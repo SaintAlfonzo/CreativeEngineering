@@ -22,6 +22,7 @@ a time, unattended). New rows: `tools/scratch_query/batches/r1225/`. Distant Hor
 | r1225x | The next rows of every server test section and the 22 reruns, 8 boots | see 7: 201 PASS, 17 outdated or dependent test rows, no pack fault |
 | r1225y | Client: the portal with Distant Horizons on, then 151 client rows | CQ-BUG-07 clean, see 5; the wide list see 8 |
 | r1225p | A client joined to a server: player settings questions, JEI pages | 4 rows, no failure, see 8 |
+| r1225z | The next rows of every server test section and the reruns, 9 boots | see 9: 122 PASS, 9 test faults, no pack fault |
 
 ## 2. r1225b verdicts
 
@@ -233,3 +234,21 @@ LOOK by test group: ABD 1, AC 1, BOT 1, BS 1, BUG 1, CBA 1, CCB 2, CDFL 2, CDFO 
 | CQ-HH-104 | the player fell through the test platform (look height is the eye, not the feet); row corrected, rerun with the last client launch |
 | CQ-JG-01 | row is for the port testing instance with another JEI version, not this client |
 | CQ-TT-04 | needs paletteDemo = true before the boot, off in this client |
+
+## 9. r1225z verdicts (third wide server run)
+
+131 rows in 9 boots, all 9 starts clean: PASS 122, BATCH-FAULT 9, FAIL 0. The faulty rows are corrected and run again after r1225zr.
+
+PASS by test group: BBQ 1, BBQ2 4, BJ 1, BOT 1, CBC 1, CDB 3, CDFW 3, CDM 1, CDM2 1, CDQ 1, CEN 1, CEQ 4, CM 4, CNG 1, CNS 2, CP 1, DD 1, ENM 3, FCK 4, FD 1, FF 3, FFH 1, FGD 8, FO 4, GAP 2, GLD 3, GLD2 1, GSH 1, HH 2, HOP 1, IP 2, JSL 1, LEM 1, LGM 2, NDM 1, OB 3, OXD 1, PS 1, PS15B 1, PTH 1, RD 2, RW 2, SALT2 4, SG 2, SLT 1, SPF 3, SSP 2, SWP 1, SY 1, TL 1, TP 1, TPF 5, TSK 1, TX 4, VDF 3, VNG 2, VP 1, VTD5 1, VTD6 1, VTDA 4, WCT 1.
+
+| ID | Test fault |
+|---|---|
+| SQ-BJ-01 | jar lines ok (count 1, empty_mason_jar) but the rdetail jam_jar dump cannot show the four removed bottles; makes lines added |
+| SQ-BJ-02 | sandwich lines ok, but no canned_goods:canned_bread recipe in the dump; rdetail canned_bread added |
+| SQ-CDB-12 | makes lines do not print ingredients; rdetail canned_pickled_pickles added |
+| SQ-CDFW-06 | grilledghast makes n=0: ghast line removed on purpose (hostile-delight #9); row stale, fixed. Other items have their lines |
+| SQ-KT-21 | coasters 7 and 9 empty: hamburger and long_black_tea left the coaster tag 2026-12-24 (AL-93); row now uses cooked_rice and honey_jar |
+| SQ-LGM-07 | no block state read after the 4th bowl (data get: not a block entity); state steps added |
+| SQ-LGM-10 | 13 manual_only = 4/6/3 ok, but no line shows the assembly start item; rdetail steps added |
+| SQ-TSK-03 | vine reverted and dropped tomatoes and seeds; the three axe loot commands mined air (Dropped 0 items): @needs SQ-SB31-01 did not run in this bundle, so no stick at -5 -60 30 |
+| SQ-VDF-09 | noodle soup nourishment, bone broth none, _broth recipes and mhadjeb unknown all hold; the golden bar recipe ingredients are not printed by cdevtest makes, so honey has no evidence (row needs rdetail) |
