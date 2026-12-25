@@ -274,6 +274,7 @@ public class CreativeCompat {
 			if (ModList.get().isLoaded("trashslot")) {
 				TrashSlotCompat.register();
 			}
+			if (ModList.get().isLoaded("konkrete")) com.SaintAlfonzo.creativecompat.client.KonkreteLastScreen.register();
 			if (ModList.get().isLoaded("mca")) {
 				event.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(
 						com.SaintAlfonzo.creativecompat.villagers.VillagerInventoryMenus.TYPE.get(),

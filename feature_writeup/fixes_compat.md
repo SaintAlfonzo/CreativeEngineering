@@ -417,6 +417,10 @@ works). Every other character types normally; holding `/` still repeats as in va
 - **Not the cause:** ImmediatelyFast's `fast_buffer_upload`. The client crashes with it on and off (r1224c `dhA`, `dhB`), so it stays on.
 - **Fix:** before each blit the quad's own vertex array is bound with the shared quad index buffer, and the remembered vertex array is dropped.
   Two GL binds per blit, no measurable frame cost expected. Only loaded with Distant Horizons.
+- **Portals, the same fault (`gameplay/tnt-and-portal #38`):** lighting a Flint and Terrasteel Nether portal killed the client under the
+  same call, from Immersive Portals' `ViewAreaRenderer.buildPortalViewAreaTrianglesBuffer` (r1225i, CQ-BUG-07, fault address 0x2). The
+  portal's area and its screen triangle are now drawn with their own vertex array and the shared triangle index buffer bound first
+  (`DhPortalAreaVertexStateMixin`, `DhPortalScreenVertexStateMixin`, `client/PortalVertexState`). Only loaded with both mods.
 
 ## 3. What the pack changes
 

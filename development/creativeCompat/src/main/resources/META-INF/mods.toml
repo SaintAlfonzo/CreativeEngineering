@@ -338,3 +338,11 @@ mandatory=false
 versionRange="*"
 ordering="NONE"
 side="BOTH"
+
+# A closed screen is forgotten when recipes reload
+[[dependencies.creativecompat]]
+modId="konkrete"
+mandatory=false
+versionRange="*"
+ordering="NONE"
+side="CLIENT"

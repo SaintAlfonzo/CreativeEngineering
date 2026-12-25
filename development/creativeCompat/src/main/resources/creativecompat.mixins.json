@@ -130,6 +130,7 @@
 	],
 	"client": [
 		"PetCardHoverMixin",
+		"KonkreteLastScreenAccessor",
 		"QuarkItemSharingMixin",
 		"GeckoItemHudBatchMixin",
 		"AnotherFurniturePlanterRenderMixin",
@@ -147,6 +148,8 @@
 		"TrashCansItemCanUseMixin",
 		"DhCloudHeightMixin",
 		"DhBlitVertexStateMixin",
+		"DhPortalAreaVertexStateMixin",
+		"DhPortalScreenVertexStateMixin",
 		"EffectiveFlowingSplashMixin",
 		"FlowingSplashSpeedMixin",
 		"SimpleHatsFaceSlotMixin",

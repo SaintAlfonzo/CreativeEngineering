@@ -87,6 +87,8 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("PortableWardrobeKeyMixin", List.of("portablewardrobe")),
 			Map.entry("BedspreadsBannerPatternMixin", List.of("bedspreads")),
 			Map.entry("CustomizableElytraBannerPatternMixin", List.of("customizableelytra")),
+			// a closed JEI page does not hold the recipes of the load before a /reload (performance-and-server #48)
+			Map.entry("KonkreteLastScreenAccessor", List.of("konkrete")),
 			Map.entry("TrashSlotGuiHandlerMixin", TRASHSLOT),
 			Map.entry("TrashSlotComponentMixin", TRASHSLOT),
 			Map.entry("TrashSlotSaveStateAccessor", TRASHSLOT),
@@ -100,6 +102,8 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("DhCloudHeightMixin", List.of("distanthorizons")),
 			Map.entry("DhNoGenerationMixin", List.of("distanthorizons")),
 			Map.entry("DhBlitVertexStateMixin", List.of("distanthorizons")),
+			Map.entry("DhPortalAreaVertexStateMixin", List.of("distanthorizons", "imm_ptl_core")),
+			Map.entry("DhPortalScreenVertexStateMixin", List.of("distanthorizons", "imm_ptl_core")),
 			Map.entry("XaeroAtlasColourMixin", List.of("xaeroworldmap")),
 			// Hats worn in the pack's Curios Face slot drawn like the head slot (curios_slots.md)
 			Map.entry("SimpleHatsFaceSlotMixin", List.of("simplehats")),

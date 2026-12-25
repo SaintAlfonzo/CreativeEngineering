@@ -297,7 +297,7 @@ do {"macro": "clean_shot_end"}
 do {"macro": "clean_shot"}
 do {"wait": "jei"}
 do [{"screen": "inventory"}, {"wait": 10}]
-do {"jei_search": "@farmersrespite black tea", "expect": "farmersrespite:black_tea"}
+do {"jei_search": "&farmersrespite black tea", "expect": "farmersrespite:black_tea"}
 do {"wait": 20}
 shot no_hunger hover=jei:farmersrespite:black_tea
 do {"jei_search": "dread nog", "expect": "brewinandchewin:dread_nog"}

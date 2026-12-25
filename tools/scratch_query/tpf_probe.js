@@ -115,7 +115,9 @@
 				let items = be.getItems()
 				for (let s = 0; s < 4; s++) {
 					let tag = new $CompoundTag()
-					tag.putString('z', str(kb * 1024, true, rng))
+					// one NBT string holds at most 65535 bytes: a longer one is written empty and the chunk stays small
+					for (let left = kb * 1024, n = 0; left > 0; left -= 16384, n++)
+						tag.putString('z' + n, str(Math.min(left, 16384), true, rng))
 					let paper = $Items.PAPER.getDefaultInstance()
 					paper.setNbt(tag)
 					items.set(s, paper)

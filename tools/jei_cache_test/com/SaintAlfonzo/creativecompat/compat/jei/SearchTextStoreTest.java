@@ -68,11 +68,17 @@ public final class SearchTextStoreTest {
 		write(g.resolve("kubejs/client_scripts/t.js"), "t");
 		write(g.resolve("config/m.toml"), "v = 1");
 		write(g.resolve("config/jei/world/w.ini"), "w");
+		write(g.resolve("config/p.properties"), "#Settings\n#first start\na=1\nb=2\n");
 		Map<String, String> before = new TreeMap<>();
 		FolderState.read(g, before);
 		check("nothing changed", List.of(), diff(g, before));
 		Files.setLastModifiedTime(g.resolve("config/m.toml"), FileTime.fromMillis(2_000_000));
 		check("a config written again with the same text", List.of(), diff(g, before));
+		write(g.resolve("config/p.properties"), "#Settings\n#second start\r\nb=2\na=1\n");
+		check("a .properties file with a new date line and another order", List.of(), diff(g, before));
+		write(g.resolve("config/p.properties"), "#Settings\n#second start\na=1\nb=3\n");
+		check("a .properties file with a new value", List.of("config/p.properties"), diff(g, before));
+		write(g.resolve("config/p.properties"), "a=1\nb=2\n");
 		write(g.resolve("config/jei/world/w.ini"), "other");
 		check("JEI's own files do not count", List.of(), diff(g, before));
 		write(g.resolve("config/m.toml"), "v = 2");

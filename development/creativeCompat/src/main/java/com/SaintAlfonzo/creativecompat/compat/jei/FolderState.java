@@ -2,6 +2,7 @@
 package com.SaintAlfonzo.creativecompat.compat.jei;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -9,6 +10,7 @@ import java.nio.file.SimpleFileVisitor;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.zip.CRC32;
 
@@ -38,9 +40,11 @@ public final class FolderState {
 			public FileVisitResult visitFile(Path file, BasicFileAttributes a) throws IOException {
 				String rel = config.relativize(file).toString().replace('\\', '/');
 				if (a.size() <= LARGEST_CONFIG && rel.matches(".*\\.(toml|json|json5|cfg|properties)") && SKIP.stream().noneMatch(rel::startsWith)) {
+					byte[] text = Files.readAllBytes(file);
+					if (rel.endsWith(".properties")) text = settings(text);
 					CRC32 crc = new CRC32();
-					crc.update(Files.readAllBytes(file));
-					parts.put("config/" + rel, a.size() + ":" + Long.toHexString(crc.getValue()));
+					crc.update(text);
+					parts.put("config/" + rel, text.length + ":" + Long.toHexString(crc.getValue()));
 				}
 				return FileVisitResult.CONTINUE;
 			}
@@ -50,6 +54,13 @@ public final class FolderState {
 				return FileVisitResult.CONTINUE;
 			}
 		});
+	}
+
+	/** The lines that set something, sorted: java.util.Properties writes the date of the start as a comment, in no fixed order. */
+	static byte[] settings(byte[] file) {
+		return new String(file, StandardCharsets.ISO_8859_1).lines().map(String::strip)
+				.filter(l -> !l.isEmpty() && l.charAt(0) != '#' && l.charAt(0) != '!').sorted()
+				.collect(Collectors.joining("\n")).getBytes(StandardCharsets.ISO_8859_1);
 	}
 
 	/** Each file or folder directly in {@code dir}. */

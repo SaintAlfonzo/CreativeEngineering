@@ -16,7 +16,7 @@ a time, unattended). New rows: `tools/scratch_query/batches/r1225/`. Distant Hor
 | r1225c client | 8 lists, Distant Horizons off, then its own list with it on | see 5 |
 | r1225h | Client reruns, Packet Fixer and Power Grid checks | see 5 |
 | r1225idle, r1225strs | Idle tick time (G02), STRS-35 with 32 bots | idle mean 5.82 ms, p95 6.44 ms ([perf.md](../perf.md) 22); STRS-35 PASS: worst tick 109.9 ms, mean 30.7 ms, 16.3 TPS (2026-12-17: watchdog kill) |
-| r1225i | Client reruns after the fixes, Distant Horizons list | see 5; one crash (CQ-BUG-07), fixed, rerun queued |
+| r1225i | Client reruns after the fixes, Distant Horizons list, Packet Fixer pair | see 5; one crash (CQ-BUG-07), fixed and rerun |
 
 ## 2. r1225b verdicts
 
@@ -102,13 +102,14 @@ Counts: PASS 10, FAIL 1
 |---|---|---|
 | CQ-PF-09 | PASS | JEI filter 11.31 s without the cache, 2.637 s with it; JEI start 8.776 s |
 | CQ-PF-10, CQ-PF-11, CSW-40b | PASS | log checks |
-| CQ-PF-12 | FAIL | the cache was never used after a restart: Packet Fixer and Rare Ice write their `.properties` files with a new date at each start; Creative Compat now compares them without comments and line order; rerun queued |
+| CQ-PF-12 | PASS | after a restart 24626 tooltips come from the file and 38 are made, filter 3.808 s (11.31 s without). First run failed: Packet Fixer and Rare Ice write their `.properties` files with a new date at each start, so the cache was never used; Creative Compat now compares them without comments and line order |
 | CQ-BUG-06 | PASS | six End entries with Distant Horizons on, no crash, no hs_err file |
-| CQ-BUG-07 | FAIL | client crash (SIGSEGV under `nglDrawElements`) at a Flint and Terrasteel portal with Distant Horizons on; the earlier pass was false, no portal was open; fix in [fixes_compat.md](../fixes_compat.md) 2.35, rerun queued |
+| CQ-BUG-07 | crash fixed, look open | first run: client crash (SIGSEGV under `nglDrawElements`) at a Flint and Terrasteel portal with Distant Horizons on; an earlier pass was false, no portal was open. With the fix ([fixes_compat.md](../fixes_compat.md) 2.35) the client drew the portal for 60 s and lived. Open: Nether terrain is drawn outside the frame against the sky ([picture](../../test_captures/judgement/qrun_r1225_dh_client_res/CQ-BUG-07_portal.png)); the same scene without Distant Horizons is queued (r1225j) |
 | CQ-PWG-69 | FAIL | a client without Power Grid could join a server that has it; fixed, see CQ-PWG-70 |
 | CQ-PWG-70 | PASS | refused with "Channels [powergrid:presence] rejected their server side version number", no crash |
+| CQ-TPF-34 | BATCH-FAULT | both big papers arrived, no disconnect; the campfire chunk was small, the probe's strings were over the length one string may have; fixed, rerun queued |
 | CQ-RLD-02 | FAIL | single player: 4069, 4796, 4772, 4663 MB over three reloads; no growth per reload, one old script load is kept once. Open: [agent note](../agent_notes/reload-memory-kept-by-startup-closures.md) |
-| CQ-RPI-127 | FAIL | `@farmersrespite black tea` finds nothing in JEI; search probe queued |
+| CQ-RPI-127 | BATCH-FAULT | JEI's `@` searches the mod's display name (`@respite` finds 26 items), `&` its id; the row used `@farmersrespite`; fixed, rerun queued |
 | CQ-CDQ-01, CQ-PL-110, CQ-AL-06, CQ-VB-44, CQ-VH-02 | owner look | text checks pass |
 | CQ-TI-38, CQ-BOT-10, CQ-BR-110, CQ-FAU-03, CQ-DDP-04, CQ-BOT-04, CQ-PJL-09, CQ-BR-04 | owner look | text checks pass |
 

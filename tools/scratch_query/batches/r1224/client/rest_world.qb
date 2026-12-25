@@ -412,6 +412,7 @@ srv> list
 srv:expect players online: .*PerfEval
 srv:reject PerfEval lost connection
 srv:reject \[ztpf\] (bignbt|heavychunk) error
+srv:reject Failed to write NBT String
 cli:reject Tried to read NBT tag that was too big|Badly compressed packet|larger than protocol maximum|Chunk Packet trying to allocate too much memory
 srv> tp PerfEval 0 -60 0
 srv> fill 4096 -60 4096 4111 -58 4111 minecraft:air
