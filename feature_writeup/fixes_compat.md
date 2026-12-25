@@ -422,6 +422,10 @@ works). Every other character types normally; holding `/` still repeats as in va
   same call, from Immersive Portals' `ViewAreaRenderer.buildPortalViewAreaTrianglesBuffer` (r1225i, CQ-BUG-07, fault address 0x2). The
   portal's area and its screen triangle are now drawn with their own vertex array and the shared triangle index buffer bound first
   (`DhPortalAreaVertexStateMixin`, `DhPortalScreenVertexStateMixin`, `client/PortalVertexState`). Only loaded with both mods.
+- **Far terrain around a portal's frame:** Distant Horizons draws into its own frame buffer and copies the result to the screen without
+  the stencil mask Immersive Portals uses, so the Nether's distant terrain covered the sky around the frame (r1225i; clean without
+  Distant Horizons, r1225j). `DhPortalPassMixin` skips its four draw calls while a portal's far side is drawn. Cost: distant terrain is not
+  visible through a portal, only loaded chunks are.
 
 ### 2.36 Server start stopped by a KubeJS log line (`performance-and-server #54`)
 

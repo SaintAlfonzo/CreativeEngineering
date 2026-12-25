@@ -149,6 +149,7 @@
 		"DhCloudHeightMixin",
 		"DhBlitVertexStateMixin",
 		"DhPortalAreaVertexStateMixin",
+		"DhPortalPassMixin",
 		"DhPortalScreenVertexStateMixin",
 		"EffectiveFlowingSplashMixin",
 		"FlowingSplashSpeedMixin",

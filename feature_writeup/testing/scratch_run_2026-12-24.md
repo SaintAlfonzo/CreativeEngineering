@@ -18,6 +18,7 @@ a time, unattended). New rows: `tools/scratch_query/batches/r1225/`. Distant Hor
 | r1225idle, r1225strs | Idle tick time (G02), STRS-35 with 32 bots | idle mean 5.82 ms, p95 6.44 ms ([perf.md](../perf.md) 22); STRS-35 PASS: worst tick 109.9 ms, mean 30.7 ms, 16.3 TPS (2026-12-17: watchdog kill) |
 | r1225i | Client reruns after the fixes, Distant Horizons list, Packet Fixer pair | see 5; one crash (CQ-BUG-07), fixed and rerun |
 | r1225w | One to three rows of every server test section, 10 boots, installed jars | see 6: 237 PASS, 22 outdated or faulty test rows, no pack fault; one start stopped by a KubeJS race, fixed (`performance-and-server #54`) |
+| r1225j | Client: drink hunger icons and the portal scene without Distant Horizons | CQ-RPI-127 icons as asked (look), CQ-BUG-07 clean without Distant Horizons, see 5 |
 
 ## 2. r1225b verdicts
 
@@ -110,7 +111,7 @@ Counts: PASS 10, FAIL 1
 | CQ-PWG-70 | PASS | refused with "Channels [powergrid:presence] rejected their server side version number", no crash |
 | CQ-TPF-34 | PASS | rerun with the probe corrected: a chunk of about 16 MB and papers of 3 MB and 6 MB arrive, no disconnect, no NBT write failure ([picture](../../test_captures/judgement/qrun_tpf_res/CQ-TPF-34_heavy_chunk.png)) |
 | CQ-RLD-02 | FAIL | single player: 4069, 4796, 4772, 4663 MB over three reloads; no growth per reload, one old script load is kept once. Open: [agent note](../agent_notes/reload-memory-kept-by-startup-closures.md) |
-| CQ-RPI-127 | BATCH-FAULT | JEI's `@` searches the mod's display name (`@respite` finds 26 items), `&` its id; the row used `@farmersrespite`; fixed, rerun queued |
+| CQ-RPI-127 | owner look | Black Tea shows no icon row ([picture](../../test_captures/judgement/qrun_r1225_setup_client_res/CQ-RPI-127_no_hunger.png)), Dread Nog half a shank and no saturation row ([picture](../../test_captures/judgement/qrun_r1225_setup_client_res/CQ-RPI-127_shanks_only.png)), Rabbit Stew both rows ([picture](../../test_captures/judgement/qrun_r1225_setup_client_res/CQ-RPI-127_both_rows.png)) |
 | CQ-CDQ-01, CQ-PL-110, CQ-AL-06, CQ-VB-44, CQ-VH-02 | owner look | text checks pass |
 | CQ-TI-38, CQ-BOT-10, CQ-BR-110, CQ-FAU-03, CQ-DDP-04, CQ-BOT-04, CQ-PJL-09, CQ-BR-04 | owner look | text checks pass |
 
