@@ -475,7 +475,7 @@ look WTHIT reads "Powdered Sugar" with mod Creative Delight (not "Snow Block" / 
 @code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox kubejs/data/creativedelight/kubejs/solapplepie
 > item replace entity @s hotbar.0 with solapplepie:lunchbox
 > item replace entity @s hotbar.1 with solapplepie:golden_lunchbox
-> item replace entity @s hotbar.2 with solapplepie:netherite_lunchbox
+> item replace entity @s hotbar.2 with creativedelight:netherite_lunchbox
 key 2
 key 1
 shot copper
