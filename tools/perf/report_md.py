@@ -986,8 +986,10 @@ def render_client(c):
 			n, n / len(cb), f(t / n, 2) if n else '-', f(max(e.get('longest') or 0 for e in cb), 1),
 			t / len(cb), max(e.get('threads') or 0 for e in cb)))
 	sl = t2_slow(c, 'RendererSlow')
+	win = c.deep_windows()
+	if win and not sl:
+		sl = 'No render call took 1 ms or more.\n'
 	if sl:
-		win = c.deep_windows()
 		out.append('\nDeep level (%s):\n\n' % (', '.join('%s to %s' % (clock(a)[11:], clock(b)[11:]) for a, b in win)
 											   if win else 'events present, no window mark') + sl)
 	if hooks:

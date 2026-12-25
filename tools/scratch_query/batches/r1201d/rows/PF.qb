@@ -548,6 +548,11 @@ look rows/SQ-PF-17.shell.txt: the measured stage table, reload listeners, script
 @pass The Client frames section has "Deep level (HH:MM:SS to HH:MM:SS)" with a "Slow render calls (over 1 ms), by place" table, or the deep window line and no slow calls when none took 1 ms; the run conditions show the deep window and its cost; Renderers say "measured" or a stride share above the normal-level one; Long frames inside the window list "slow renders" when a slow call fell in them; the frame rate during the window stays within a few frames of the rest (the deep cost line)
 @fails no Deep level line: RendererSlow is not enabled by the deep recording (ce-deep.jfc or PerfT2's deep list); the window present but renderers still at the normal stride: PerfFrames did not see the deep switch (it reads it once a second)
 @reviewed 2026-12-04
+> fill -3 100 -4 4 100 100 minecraft:stone
+> fill -3 101 -4 4 104 100 minecraft:air
+> fill 3 101 0 3 103 90 minecraft:chest[facing=west]
+> tp @s 0.5 101 0.5 0 0
+do {"wait": "chunks"}
 > cdevperf deep 60
 expect deep level on for 60 s
 do {"walk": 400, "keys": "forward", "after": 20}

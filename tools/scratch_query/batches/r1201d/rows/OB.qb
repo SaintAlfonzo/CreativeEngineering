@@ -252,13 +252,14 @@ look the Farmer's Delight "Clears 1 Effect" line shows on both (READ tooltip_tex
 @family client/tooltips/food
 @group client
 @commands Hover Farmer's Hat harvest tooltip
-@pass LOOK: Summer Hat not listed
+@pass Farmer's Hat has the "Grants XP when harvesting crops" line, Summer Hat has not
 @fails `client.js` list
 @reviewed 2026-11-16
-do {"tooltip_text": "hearthandharvest:farmers_hat", "shift": true, "reject": "Summer Hat"}
+do {"tooltip_text": "hearthandharvest:farmers_hat", "shift": true, "expect": "Grants XP when harvesting"}
+do {"tooltip_text": "simplehats:summerhat", "shift": true, "reject": "Grants XP"}
 do {"tooltip": "hearthandharvest:farmers_hat", "shift": true}
 shot farmers_hat
-look the harvest tooltip lists the hats of #hearthandharvest:farmers_hats, no Summer Hat
+do {"screen": "close"}
 ## SQ-OB-10 | wooden buckets exist; one tree tapper recipe accepts either bucket; bucket from planks
 @group B
 @commands `/give @p creativedelight:wooden_bucket`, and `wooden_water_bucket`, `wooden_sap_bucket`, `wooden_milk_bucket`, `wooden_honey_bucket`; recipe check for the tree tapper with an iron and a wooden bucket, and the wooden bucket from planks

@@ -48,7 +48,7 @@ do {"tooltip_text": "pneumaticcraft:glycerol", "reject": "Hold .*Shift|Tastes sw
 do {"tooltip_text": "pneumaticcraft:glycerol", "shift": true}
 do {"tooltip": "pneumaticcraft:air_canister"}
 shot canister_plain
-do {"tooltip": "pneumaticcraft:air_canister", "shift": true}
-shot canister_shift
+# a held modifier ends with its do list, so a picture taken after it shows no Shift: the shift text is read instead
+do {"tooltip_text": "pneumaticcraft:air_canister", "shift": true, "expect": "Charging Station"}
 kjsreject (?i)pnc_tooltips.*(error|getTranslationKey|splitString)
 look plain: gray wrapped description, no blue or aqua, no Hold Shift line; with Shift: PNC's aqua text (the two shots); Pressure Gauge Module the same by hand
