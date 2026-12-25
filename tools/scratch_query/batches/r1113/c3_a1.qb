@@ -978,9 +978,9 @@ look path moved: kubejs/data/creativecompat/paintings/minecraft (row said creati
 @feature creative_engineering
 shell grep -nE "jeiOrder|jei_order|fluid_jei" logs/kubejs/startup.log logs/kubejs/server.log | cut -c1-200 | head -12
 shell test "$(grep -c "\[jeiOrder\] defined" logs/kubejs/startup.log)" = 1
-> zq itemtag creativecompat:jei/equipment/chainmail
-waitlog \[zq\] itemtag creativecompat:jei/equipment/chainmail \(\d+\) 30
-expect itemtag creativecompat:jei/equipment/chainmail \([1-9]\d*\)
+> zq itemtag creativecompat:jei/gear/chainmail
+waitlog \[zq\] itemtag creativecompat:jei/gear/chainmail \(\d+\) 30
+expect itemtag creativecompat:jei/gear/chainmail \([1-9]\d*\)
 > zq itemtag creativecommon:jei/equipment/chainmail
 waitlog \[zq\] itemtag creativecommon:jei/equipment/chainmail \(\d+\) 30
 expect itemtag creativecommon:jei/equipment/chainmail \(0\)

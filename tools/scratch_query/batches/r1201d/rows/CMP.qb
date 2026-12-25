@@ -1037,7 +1037,7 @@ look (with the CQ-CMP-18 shots) skeleton_dressed: the skeleton wears the gold he
 ## SQ-CMP-23 | [mixins] keys written, every gated mod in its tested range, exact Breezy gate
 @group A
 @commands Boot 1; read `config/creativecompat-common.toml`; grep the log for range warnings and the Breezy mixin
-@pass `[mixins]` table with 11 keys (one per `MixinSwitches` entry; 36 until most moved to Creative Atmosphere's own table, creative-split #1), all `true`; no `is outside the tested range` and no `is not [` line from `[creativecompat]`; the `SupplementariesBreezyCompatMixin` gate passes (pack has Supplementaries 1.19.2-2.4.20, Breezy 1.0.8: no `is not [` line; the mixin itself applies only on a client, when a wind vane first ticks); `python3 $INST/tools/scratch_query/cmp_mixin_check.py` shows no mixin skipped that applied in r1122cc
+@pass `[mixins]` table with 15 keys (one per `MixinSwitches` entry; 36 until most moved to Creative Atmosphere's own table, creative-split #1), all `true`; no `is outside the tested range` and no `is not [` line from `[creativecompat]`; the `SupplementariesBreezyCompatMixin` gate passes (pack has Supplementaries 1.19.2-2.4.20, Breezy 1.0.8: no `is not [` line; the mixin itself applies only on a client, when a wind vane first ticks); `python3 $INST/tools/scratch_query/cmp_mixin_check.py` shows no mixin skipped that applied in r1122cc
 @fails a range string wrong for the installed version (the mod's mixins go missing); the config spec missing `[mixins]`
 @boot 1
 @reviewed 2026-11-25
@@ -1045,12 +1045,13 @@ look (with the CQ-CMP-18 shots) skeleton_dressed: the skeleton wears the gold he
 @owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 bootexpect \[creativecompat\] loaded \(config/
 bootreject \[creativecompat\].*(outside the tested range|is not \[)
+# r1225w: 15 keys, four chunk wait switches added (performance-and-server #40)
 # r1216t: 11 keys since the split; Creative Atmosphere has the rest in its own table
 # 2026-11-24 (r1124gate BATCH-FAULT): 36 keys since the four wave 2 melting switches (MeltingBlockState, BiomeMelt, VanillaLightMelt, EndFire)
-shell n=$(awk '/^\[mixins\]/{m=1;next} /^\[/{m=0} m && /=/' config/creativecompat-common.toml | grep -c "= true"); echo "true keys $n"; test "$n" = 11
+shell n=$(awk '/^\[mixins\]/{m=1;next} /^\[/{m=0} m && /=/' config/creativecompat-common.toml | grep -c "= true"); echo "true keys $n"; test "$n" = 15
 shell grep -c "SupplementariesBreezyCompatMixin" logs/debug.log; python3 $INST/tools/scratch_query/cmp_mixin_check.py | tail -5
 # r1123cx (2026-11-23): BreezyCompatImpl is called only by a ticking wind vane on a client, so on a dedicated server the mixin never applies; the row checks the gate
-look 11 true keys; no Breezy gate warning; cmp_mixin_check skips only absent-mod mixins and the client-only Breezy one
+look 15 true keys; no Breezy gate warning; cmp_mixin_check skips only absent-mod mixins and the client-only Breezy one
 
 ## SQ-CMP-38 | With Snow! Real Magic loaded its fall handles snow; salt layers keep the pack's fall
 @family server/blocks/pack

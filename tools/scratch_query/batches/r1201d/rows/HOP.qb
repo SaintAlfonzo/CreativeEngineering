@@ -666,6 +666,8 @@ look five fertilizers each used once and the vine one age up; the feather kept a
 @fails bone meal unchanged: the `BoneMealItem` pass (`held.getItem() instanceof BoneMealItem`) or `isValidBonemealTarget`; bag shrunk instead of damaged: `isDamageableItem` branch
 @reviewed 2026-11-20
 > forceload add 650 500 680 540
+# no random growth between placing and use
+> gamerule randomTickSpeed 0
 > setblock 666 -60 520 minecraft:oak_log
 > setblock 667 -60 520 minecraft:oak_log
 > setblock 668 -60 520 minecraft:oak_log
@@ -677,6 +679,7 @@ look five fertilizers each used once and the vine one age up; the feather kept a
 > cdevtest use 667 -60 521 held=hearthandharvest:fertilizer_bag face=north
 > cdevtest use 668 -60 521 held=create:tree_fertilizer*2 face=north
 > cdevtest items 668 -60 521 2
+> gamerule randomTickSpeed 3
 expect verb=use main=minecraft:bone_meal\*1 off=empty state="?hearthandharvest:hops_vine\[age=[123],
 expect verb=use main=hearthandharvest:fertilizer_bag\*1\{Damage:1\} off=empty state="?hearthandharvest:hops_vine\[age=2,
 expect verb=use main=create:tree_fertilizer\*2 off=empty state="?hearthandharvest:hops_vine\[age=1,

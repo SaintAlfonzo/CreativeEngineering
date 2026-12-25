@@ -55,11 +55,11 @@ shell ! grep -hiE "(jei_order|wthittags).*(rror|xception)" logs/kubejs/server.lo
 @fails `swap/ItemMerges` STAMP
 @superseded covered by SQ-SWP-01 and SQ-SWP-06 (item merges live in the world, stamp respected)
 
-## SQ-CSN-04 | no Compat / CD / Common mixin failures; Curios hands, face, feet slots registered by Equipment
+## SQ-CSN-04 | no Compat / CD / Common mixin failures; Curios hands, eyes, mouth, feet slots registered by Equipment
 @family server/load/gear
 @group A
 @commands Same boot: `grep -E "creativecompat.mixins.json\|creativedelight.mixins.json\|creativecommon.mixins.json" logs/latest.log \| grep -iE "fail\|error\|could not"`; `/curios list @p` (or the Curios screen on the bot)
-@pass No mixin failures (Compat's Jetpack and falling-block mixins, CD's two Central Kitchen mixins on the client config only); the hands, face and feet slots exist (now registered by Equipment)
+@pass No mixin failures (Compat's Jetpack and falling-block mixins, CD's two Central Kitchen mixins on the client config only); the hands, eyes, mouth and feet slots exist (now registered by Equipment)
 @fails Equipment constructor `CuriosSlots::enqueue` under the `curios` check
 @from batches/r1113/c2_a1.qb
 bootreject (creativecompat|creativedelight|creativecommon)\.mixins\.json.*(rror|ailed|could not)
@@ -67,9 +67,10 @@ bootreject (creativecompat|creativedelight|creativecommon)\.mixins\.json.*(rror|
 sleep 2
 > curios list
 expect (?i)hands
-expect (?i)face
+expect (?i)eyes
+expect (?i)mouth
 expect (?i)feet
-look the curios list output names the slot types hands, face and feet (registered by Equipment)
+look the curios list output names the slot types hands, eyes, mouth and feet (registered by Equipment)
 
 ## SQ-CSN-05 | Common's JFR events (creativecommon.ServerTick, LevelTick) are recorded
 @family server/load/food

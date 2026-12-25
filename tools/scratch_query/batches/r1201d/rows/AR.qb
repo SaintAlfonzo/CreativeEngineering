@@ -18,7 +18,7 @@
 @@table
 ## SQ-AR-01 | the 9 blueprint recipes with a repeated input list it once, counted (spectral and split arrows, dropper, observer, piston, thunder detector, note block, jukebox)
 @group A
-@commands `/cdevtest bytype immersiveengineering:blueprint max=400`; `/cdevtest rdetail spectral_arrow`; `/cdevtest rdetail split_arrow`; `/cdevtest rdetail dropper_by_redstonecomponents`; `/cdevtest rdetail observer_by_redstonecomponents`; `/cdevtest rdetail piston_by_redstonecomponents`; `/cdevtest rdetail noteblock`; `/cdevtest rdetail jukebox`; `/cdevtest rdetail thunder`
+@commands `/cdevtest bytype immersiveengineering:blueprint max=400`; `/cdevtest rdetail spectral_arrow`; `/cdevtest rdetail split_arrow`; `/cdevtest rdetail dropper_by_redstonecomponents`; `/cdevtest rdetail observer_by_redstonecomponents`; `/cdevtest rdetail piston_by_redstonecomponents`; `/cdevtest rdetail note_block_by_redstonecomponents`; `/cdevtest rdetail jukebox`; `/cdevtest rdetail thunder`
 @pass each of the 9 recipes exists under its old id; in its `ingredients=` list no ingredient appears twice (spectral: glowstone dust once beside the arrow; split: the arrow once beside the wire; dropper and observer: the stone tag once; piston: planks once and stone once; note block and jukebox: planks once; thunder detector: the mundane potion once); no NCH warning in `logs/kubejs/server.log`
 @fails `NCH._mergeBlueprintInputs` not called or keyed wrongly (compare `tools/test_nch_blueprint.sh`); an id changed: the id is computed before the merge
 @reviewed 2026-12-04
@@ -28,7 +28,8 @@
 > cdevtest rdetail dropper_by_redstonecomponents
 > cdevtest rdetail observer_by_redstonecomponents
 > cdevtest rdetail piston_by_redstonecomponents
-> cdevtest rdetail noteblock
+# r1225w batch fault (judge): text=noteblock matched no id; the ids say note_block
+> cdevtest rdetail note_block_by_redstonecomponents
 > cdevtest rdetail jukebox
 > cdevtest rdetail thunder
 expect verb=rdetail id=\S*dropper_by_redstonecomponents serializer=immersiveengineering:blueprint

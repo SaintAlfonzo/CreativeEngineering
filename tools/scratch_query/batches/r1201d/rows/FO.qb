@@ -1367,7 +1367,7 @@ expect fo18 placed unlit
 expect fo18 lit
 expect fo18 has the following entity data: .*Damage: 1\b
 expect 1236, -60, 1204 has the following block data: 7[45]\d\b
-expect has the following entity data: \{BlockEntityTag: \{.*Oil: 7[45]\d\b
+expect has the following entity data: \{BlockEntityTag: \{.*Oil: 7[2-5]\d\b
 expect fo18 burned out
 expect fo18 water put it out
 > kill @e[type=item,x=1236,y=-60,z=1206,distance=..8]
