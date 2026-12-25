@@ -38,36 +38,7 @@ if (global.CD) global.CD.genPut('placeable', 'farmersrespite', {
   "rose_hip_pie_slice"
  ],
  "placeable_on_coaster": [
-  "black_cod",
-  "black_tea",
-  "blazing_chili",
-  "coffee_cake_slice",
-  "dandelion_tea",
-  "farmersrespite_coffee",
-  "gamblers_tea",
-  "green_tea",
-  "green_tea_cookie",
   "long_apple_cider",
-  "long_black_tea",
-  "long_coffee",
-  "long_dandelion_tea",
-  "long_gamblers_tea",
-  "long_green_tea",
-  "long_purulent_tea",
-  "long_rose_hip_tea",
-  "long_yellow_tea",
-  "purulent_tea",
-  "rose_hip_pie_slice",
-  "rose_hip_tea",
-  "strong_apple_cider",
-  "strong_black_tea",
-  "strong_coffee",
-  "strong_gamblers_tea",
-  "strong_green_tea",
-  "strong_purulent_tea",
-  "strong_rose_hip_tea",
-  "strong_yellow_tea",
-  "tea_curry",
-  "yellow_tea"
+  "strong_apple_cider"
  ]
 })

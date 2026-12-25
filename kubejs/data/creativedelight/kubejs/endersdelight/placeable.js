@@ -41,24 +41,5 @@ if (global.CD) global.CD.genPut('placeable', 'endersdelight', {
  ],
  "placeable_on_small_plate": [
   "chorus_pie_slice"
- ],
- "placeable_on_coaster": [
-  "amberveil_stew",
-  "amberveiled_curry",
-  "chicken_curry",
-  "chorus_juice",
-  "chorus_pie_slice",
-  "chorus_stew",
-  "crawling_sandwich",
-  "crispy_skewer",
-  "ender_paella",
-  "endermite_stew",
-  "pearl_pasta",
-  "steak_fries",
-  "strange_eclair",
-  "stuffed_shulker_bowl",
-  "twisted_cereal",
-  "uncanny_cookies",
-  "veil_of_flames_risotto"
  ]
 })

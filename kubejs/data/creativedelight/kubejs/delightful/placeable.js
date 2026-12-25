@@ -47,29 +47,5 @@ if (global.CD) global.CD.genPut('placeable', 'delightful', {
  "placeable_on_small_plate": [
   "delightful_pumpkin_pie_slice",
   "salmonberry_pie_slice"
- ],
- "placeable_on_coaster": [
-  "berry_matcha_latte",
-  "cactus_chili",
-  "cactus_soup",
-  "cantaloupe_bread",
-  "cantaloupe_popsicle",
-  "cheeseburger",
-  "cooked_marshmallow_stick",
-  "delightful_pumpkin_pie_slice",
-  "deluxe_cheeseburger",
-  "ender_nectar",
-  "field_salad",
-  "matcha_ice_cream",
-  "matcha_latte",
-  "matcha_milkshake",
-  "nut_butter_and_jelly_sandwich",
-  "salmonberry_ice_cream",
-  "salmonberry_milkshake",
-  "salmonberry_pie_slice",
-  "sinigang",
-  "smore",
-  "stuffed_cantaloupe",
-  "wrapped_cantaloupe"
  ]
 })

@@ -22,15 +22,5 @@ if (global.CD) global.CD.genPut('placeable', 'alexsdelight', {
   "bison_burger",
   "bunfungus_sandwich",
   "gongylidia_bruschetta"
- ],
- "placeable_on_coaster": [
-  "acacia_blossom_soup",
-  "bison_burger",
-  "bunfungus_sandwich",
-  "gongylidia_bruschetta",
-  "kangaroo_pasta",
-  "kangaroo_stew",
-  "lobster_pasta",
-  "maggot_salad"
  ]
 })

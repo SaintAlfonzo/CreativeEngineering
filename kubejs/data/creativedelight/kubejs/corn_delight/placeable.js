@@ -24,15 +24,5 @@ if (global.CD) global.CD.genPut('placeable', 'corn_delight', {
   "classic_corn_dog",
   "grilled_corn",
   "taco"
- ],
- "placeable_on_coaster": [
-  "classic_corn_dog",
-  "corn_soup",
-  "cornbread_stuffing",
-  "creamed_corn",
-  "creamy_corn_drink",
-  "grilled_corn",
-  "nachos_bowl",
-  "taco"
  ]
 })

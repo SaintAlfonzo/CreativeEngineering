@@ -26,15 +26,5 @@ if (global.CD) global.CD.genPut('placeable', 'oceansdelight', {
  "placeable_on_small_plate": [
   "elder_guardian_roll",
   "fugu_roll"
- ],
- "placeable_on_coaster": [
-  "bowl_of_guardian_soup",
-  "braised_sea_pickle",
-  "cooked_stuffed_cod",
-  "elder_guardian_roll",
-  "fugu_roll",
-  "honey_fried_kelp",
-  "seagrass_salad",
-  "squid_rings"
  ]
 })

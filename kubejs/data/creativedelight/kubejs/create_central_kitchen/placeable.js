@@ -6,8 +6,5 @@
 if (global.CD) global.CD.genPut('placeable', 'create_central_kitchen', {
  "placeable": [
   "truffle_pie"
- ],
- "placeable_on_coaster": [
-  "pumpkin_pie_slice"
  ]
 })
