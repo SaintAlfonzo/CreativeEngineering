@@ -391,7 +391,7 @@ public class EffectScreen extends Screen {
 		y += 12;
 		// The hover count on the Drop button (DropPlan.count) includes a lowered Adjustment entry; so does this one (#37)
 		int count = preview.aged.size() + (preview.lowered != null ? 1 : 0);
-		drawString(pose, font, Component.translatable("solraspberrypie.confirm.aged", count), left + 8, y, 0xAAAAAA);
+		drawString(pose, font, Component.translatable(count == 1 ? "solraspberrypie.confirm.aged_one" : "solraspberrypie.confirm.aged", count), left + 8, y, 0xAAAAAA);
 		y += 10;
 		int x = left + 8;
 		List<ResourceLocation> shown = new ArrayList<>(preview.aged);
