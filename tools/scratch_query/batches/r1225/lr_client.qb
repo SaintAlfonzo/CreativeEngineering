@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1225 (2026-12-25, plan_1.4.0_setup.md): pack/server #8, the off-thread Level.random probe with Distant
+# Horizons kept (`serve --dh`, creativedevtools-common.toml sent with debug.level_random.probe = true).
+
+@@section 1
+@@title r1225 client own launch with Distant Horizons and the Level.random probe on
+@@family client/world/pack
+@@feature perf
+@@jars creativedevtools creativecommon
+@@phase client
+@@date 2026-12-25
+@@reviewed 2026-12-25
+
+## CQ-LR-03 | No off-thread Level.random caller in a client with Distant Horizons while land generates and mobs are near
+@client true
+@commands probe on, Distant Horizons on; travel to new land in the Overworld, the Nether and the End with mobs near, stay 45 s each; read the probe's lines
+@pass no `[LevelRandomProbe]` line; a line names the caller to fix (pack/server #8)
+@fails fixes_compat.md F4
+@from SQ-LR-02 pack/server #8
+shell grep -A5 'level_random' config/creativedevtools-common.toml | grep -q 'probe = true'
+shell ls mods | grep -qiE 'DistantHorizons'
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode spectator @s
+> execute in minecraft:overworld run tp @s 20000 120 20000
+sleep 2
+do {"wait": "chunks"}
+repeat 6
+> execute in minecraft:overworld run summon minecraft:zombie 20004 120 20004
+> execute in minecraft:overworld run summon minecraft:cow 20006 120 20004
+> execute in minecraft:overworld run summon minecraft:bat 20002 124 20004
+end
+sleep 45
+> say RANDOMWATCH overworld
+> execute in minecraft:the_nether run tp @s 3000 80 3000
+sleep 2
+do {"wait": "chunks"}
+sleep 45
+> say RANDOMWATCH nether
+> execute in minecraft:the_end run tp @s 3000 90 3000
+sleep 2
+do {"wait": "chunks"}
+sleep 45
+> say RANDOMWATCH end
+expect RANDOMWATCH overworld
+expect RANDOMWATCH nether
+expect RANDOMWATCH end
+reject \[LevelRandomProbe\]
+bootreject \[LevelRandomProbe\]
+> execute in minecraft:overworld run tp @s 0 101 -6
+do {"wait": "chunks"}
