@@ -8,6 +8,30 @@ plan and leaves this file. When it is empty it stays, with a note saying so, for
 
 The planning questions are rulings S1 to S26 in the plan. The run adds its new questions here.
 
+## Questions
+
+**Q1. Continued growth on fruit trees (`alcohol/vineryport #28`).** The code check found nothing in Vinery or in our jars
+that makes a grown tree grow again: a sapling places one whole tree, and the leaves only ripen fruit. Test SQ-VN-24
+([run doc](testing/scratch_run_2026-12-24.md)) counts logs and leaves over many random ticks to confirm it. So there is no "current speed" to slow down (your
+2026-12-22 answer), and continued growth would be a new feature.
+
+- a. Close the row; trees stay the size they were placed at. (rec, and what the pack does now)
+- b. Build it as your 2026-11-22 ruling describes: a switch per tree, growth speed and largest size in the config, on for
+  fruit trees only, sapling drops lowered by 75%. Needs: which trees count (Vinery's apple and cherry only, or every fruit tree
+  in the pack), and the days between two growth steps.
+- c. It was something else you saw: name the tree and place, and it is looked at there.
+
+Answer:
+
+**Q2. Whale oil from a cauldron (`dairy-fats-and-batter #4`).** The shared cauldron helper is built and the sap and salt
+cauldrons use it. A whale oil cauldron needs a boiling cauldron block with its own picture, and three values nobody has
+set. The Cooking Pot recipe makes whale oil today.
+
+- a. Keep the Cooking Pot as the only route and close this part. (rec)
+- b. Build it: give the blubber per cauldron, the boiling time and the bottles it yields, and the picture to use.
+
+Answer:
+
 ## Lists to mark
 
 Six lists (ruling S4: nothing is cut, built or changed until marked). Each line has the value now, a proposed value and

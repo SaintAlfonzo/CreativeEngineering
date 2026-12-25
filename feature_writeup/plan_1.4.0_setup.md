@@ -96,6 +96,10 @@ Step notes:
 - Step 1: `pack/server #12` is the test harness default (S18), so later server and client runs are lighter.
 - Step 2: `tools/cd_move_diff.py diff` passes after each Creative Delight move; S16 and S17 are done with `conventions #8`.
 - Step 5: owner detail for melting and kegs is [run doc](testing/scratch_run_2026-12-23b.md) 8.4; the failed looks are 8.5.
+- Fix and retest loop (owner, 2026-12-24): every FAIL or crash the runs find is fixed in this run, the jar is rebuilt and
+  installed, and the failed rows plus the rows of what the fix touches are run again, until none fails. A test fault is fixed
+  and rerun the same way. Left open only: a look, art, or a choice that is the owner's, each named in the hand-over with its
+  evidence. The final dump and `check_all.py` come after the last fix.
 - Step 9: scratch test this plan's rows (skill `scratch-test`), then `/dumpall`, then
   `python3 tools/check_all.py --docs`, writeups, test lists, one changelog bullet group for the plan.
 

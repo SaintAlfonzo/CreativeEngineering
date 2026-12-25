@@ -463,7 +463,7 @@ they use the feature's writeup prefix (section 0). Rows with no owner get one at
 | `SQ-GLD2-` | 4 | [golden_food.md](../golden_food.md) |  |
 | `SQ-GM-` | 1 | [fixes_compat.md](../fixes_compat.md) |  |
 | `SQ-GT-` | 1 | none found | no doc names it: the first lint run assigns an owner |
-| `SQ-HCS-` | 12 | [plan_hearth_crow_swap.md](../old_plans_need_execute/plan_hearth_crow_swap.md) |  |
+| `SQ-HCS-` | 13 | [plan_hearth_crow_swap.md](../old_plans_need_execute/plan_hearth_crow_swap.md) |  |
 | `SQ-HH-` | 578 | [plan_bugfix_1114.md](../old_plans_need_execute/plan_bugfix_1114.md) |  |
 | `SQ-HOP-` | 11 | [plan_bugfix_1114.md](../old_plans_need_execute/plan_bugfix_1114.md) |  |
 | `SQ-HR-` | 5 | [hearth_and_harvest.md](../hearth_and_harvest.md) |  |
@@ -510,7 +510,7 @@ they use the feature's writeup prefix (section 0). Rows with no owner get one at
 | `SQ-PS15-` | 19 | [plan_post_scratch_1115.md](../old_plans_need_execute/plan_post_scratch_1115.md) |  |
 | `SQ-PS15B-` | 12 | [plan_post_scratch_1115b.md](../old_plans_need_execute/plan_post_scratch_1115b.md) |  |
 | `SQ-PSD-` | 7 | [plan_prescratch_fixes.md](../old_plans_need_execute/plan_prescratch_fixes.md) |  |
-| `SQ-PSF-` | 9 | [crops.md](../crops.md) |  |
+| `SQ-PSF-` | 10 | [crops.md](../crops.md) |  |
 | `SQ-PSM-` | 9 | [plan_prescratch_fixes.md](../old_plans_need_execute/plan_prescratch_fixes.md) |  |
 | `SQ-PST-` | 11 | [plan_prescratch_fixes.md](../old_plans_need_execute/plan_prescratch_fixes.md) |  |
 | `SQ-PSU-` | 9 | [plan_scratch_bugfix_1103.md](../old_plans_need_execute/plan_scratch_bugfix_1103.md) |  |
