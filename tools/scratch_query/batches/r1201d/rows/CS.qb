@@ -320,6 +320,8 @@ look the inventory shows the Vinery apple sapling id; the leaves count is 0 with
 @pass lines as in CR-89 / CR-90
 @fails client tag sync or lang keys
 @from batches/r1101/c1_client.qb
+> setblock 30 -61 30 minecraft:farmland[moisture=7]
+> setblock 30 -60 30 minecraft:wheat[age=3]
 > tp @s 30 -59 27 0 30
 shot wheat_wthit
 > item replace entity @s hotbar.0 with minecraft:wheat_seeds
