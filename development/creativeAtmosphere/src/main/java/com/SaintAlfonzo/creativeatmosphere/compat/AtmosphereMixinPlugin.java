@@ -99,6 +99,9 @@ public class AtmosphereMixinPlugin extends GatedMixinPlugin {
 			Map.entry("CreateWashingWetMixin", List.of("create")),
 			// soot and wax on glass, landings on icicles and ice crystals (rows temperature #138, #139, #148)
 			Map.entry("CreateFanSootMixin", List.of("create")),
+			Map.entry("CreateFanGlassMixin", List.of("create")),
+			Map.entry("CreateFanKilnMixin", List.of("create")),
+			Map.entry("IcicleLandMixin", List.of("immersive_weathering", "frostbittenbackport")),
 			Map.entry("SuppBrickWaxMixin", SUPPLEMENTARIES),
 			Map.entry("IwIcicleSnowMixin", List.of("immersive_weathering")),
 			Map.entry("IceCrystalLandMixin", List.of("frostbittenbackport")),
