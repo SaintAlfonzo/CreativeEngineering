@@ -56,7 +56,7 @@ look shell.txt: falling_block, item and TNT at 0.5 of the overworld drop at t=20
 @family server/end/load
 @group A (same boot)
 @commands dropped item `summon item 0 120 0 {Item:{id:"minecraft:stone",Count:1b},Age:0}` and lit TNT `summon tnt 0 120 0 {Fuse:200}`, End vs overworld, as SQ-CGE-02
-@pass both drop under 40 percent of the overworld drop in the End; overworld unchanged
+@pass both drop 0.5 of the overworld drop in the End (`[gravity] end`, default 0.5); overworld unchanged
 @fails `ItemEntity` / `PrimedTnt` target in the mixin
 @from batches/r1108cge/b1_full.qb
 > say CGE03 see SQ-CGE-02c
