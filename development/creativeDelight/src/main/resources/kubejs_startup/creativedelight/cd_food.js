@@ -63,6 +63,9 @@ global.CD.FOOD = {
 	gilded: { loops: 8, xp: 125 },
 }
 
+// Food id suffix -> output. Made here, not at the first call: an object made during a server load keeps that load in memory
+global.CD._foodIds = {}
+
 global.CD.food = function (e) {
 	var R = global.NCH.forPack('creativedelight')
 	var i = global.item
@@ -84,7 +87,6 @@ global.CD.food = function (e) {
 	// Id suffix from the output's path; a second food with the same path (another mod's) gets its namespace in front
 	// (kept across reloads: the same path maps to the same id every time)
 	var suffix = (output, tail) => {
-		if (!global.CD._foodIds) global.CD._foodIds = {}
 		var id = idOf(output), s = pathOf(output) + tail
 		var seen = global.CD._foodIds[s]
 		if (seen && seen !== id) s = id.split(':')[0] + '_' + s

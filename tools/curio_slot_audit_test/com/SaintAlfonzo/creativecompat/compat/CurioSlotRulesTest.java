@@ -38,6 +38,8 @@ public final class CurioSlotRulesTest {
 				List.of("slot ring fits no item; asked for by a z")), "an empty slot");
 		check(CurioSlotRules.audit(List.of(), Map.of(), eyes, List.of()).equals(
 				List.of("no slot eyes, but its tag has 1 item(s): a:mask")), "a tag with no slot");
+		check(CurioSlotRules.audit(List.of(), Map.of(), Map.of("curio", List.of("a:hat")), List.of()).equals(
+				List.of()), "the generic curio tag fits every slot");
 		List<String> many = CurioSlotRules.audit(List.of(), Map.of(), Map.of(),
 				List.of("m:9", "m:8", "m:7", "m:6", "m:5", "m:4", "m:3", "m:2", "m:1"));
 		check(many.equals(List.of("curio items that fit no slot: 9 item(s): m:1 m:2 m:3 m:4 m:5 m:6 m:7 m:8 and 1 more")),

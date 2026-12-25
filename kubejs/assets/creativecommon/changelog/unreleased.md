@@ -389,4 +389,5 @@
 - **Fixed:** Steady is a beneficial effect [harmful].
 - **Fixed:** Honey, wool and other blocks of the same sink depth meet without a lip.
 - **Fixed:** Mobs read open air from head height.
+- **Fixed:** `/reload` no longer keeps the recipes of earlier reloads in memory [about 430 MB each time].
 - **Fixed:** Two effects of Biomancy and three blocks of Cold Sweat have names.

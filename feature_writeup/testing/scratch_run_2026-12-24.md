@@ -11,6 +11,8 @@ a time, unattended). New rows: `tools/scratch_query/batches/r1225/`. Distant Hor
 | r1225a | Baseline dumps on a client and a server before the code moves | 766 files in `perf/baselines/pack-2026-12-24`; `dumpclimatecaves` needs a normal world, not the flat test world |
 | r1225b | Step 1 and 2 rows, server | 9 PASS, SQ-LW-01 FAIL (fixed, rerun), SQ-FCB-01 and SQ-TX-25 batch faults (fixed, rerun) |
 | r1225c | Steps 3 to 6, server, 22 boots | see 3; no pack fault except the `/reload` memory growth (SQ-RLD-01), fixed; test rows fixed and rerun in r1225d |
+| r1225d | Reruns after the fixes, server, 7 boots | see 4; 10 of 11 PASS; SQ-RLD-01 no longer grew per `/reload`, one old load was still kept |
+| r1225e, f, g | `/reload` memory: heap dump, two more holders found and fixed | SQ-RLD-01 PASS: 2171, 2232, 2232, 2232 MB (+61 MB once, then 0; r1225c: 2293, 2671, 3100, 3530); SQ-CSI-03 PASS with 1 finding |
 
 ## 2. r1225b verdicts
 
@@ -71,3 +73,21 @@ Counts: PASS 9, BATCH-FAULT 2, FAIL 1
 | SQ-RLD-01 | FAIL | 2293, 2671, 3100, 3530 MB live: +378, +429, +430 MB per /reload; one more Rhino Context kept each time. Holder: NCH.forPack getters kept the _iePrunedFor event of the reload before (ServerEvents.highPriorityData -> forPack closure -> event -> old scope). Fixed, rerun |
 
 Counts: PASS 27, BATCH-FAULT 6, FAIL 1
+
+## 4. r1225d verdicts (reruns)
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-AE-34 | PASS | gearfx lines: applied 10 of 98, then 21 of 207, under one in eight; Invisibility 59 ticks and gone 4 s after; ravager Mining Fatigue II |
+| SQ-CMG-06 | PASS | 4 checks passed |
+| SQ-VN-23 | PASS | 5 checks passed |
+| SQ-W2G-02 | PASS | 6 checks passed |
+| SQ-SMK-14 | PASS | 2 checks passed |
+| SQ-WG30-E01 | PASS | 345 footprint lines, all at limit 0.0; 2 too wet, both with more water than ground; no other start holds more water than ground |
+| SQ-CSI-01 | PASS | 17 slots: hands, eyes, mouth, feet at 1 each beside head, back and the rest; no face |
+| SQ-CSI-02 | PASS | the bot saved on boot 1 (no starter kit on boot 2) has hands, eyes, mouth, feet at 1 each, no face |
+| SQ-CSI-03 | PASS | 17 slots, 7 asked for, 2 findings; lootr_shulker without a slot is real; the generic curio tag was a false alarm, removed from the audit (Creative Compat), next boot shows 1 finding |
+| SQ-RLD-01 | FAIL | 2170, 2662, 2662, 2662 MB: no growth after the first reload (was 410 MB each); the first still keeps one old load, 492 MB |
+| SQ-MELT-P2 | PASS | 86 checks passed |
+
+Counts: PASS 10, FAIL 1

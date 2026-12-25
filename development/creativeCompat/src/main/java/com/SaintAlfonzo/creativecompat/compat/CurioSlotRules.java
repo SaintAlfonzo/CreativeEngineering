@@ -52,7 +52,8 @@ public final class CurioSlotRules {
 				out.add("slot " + s.id() + " fits no item; asked for by " + String.join(" ", new TreeSet<>(s.mods())));
 		}
 		items.forEach((slot, ids) -> {
-			if (!slots.containsKey(slot) && !ids.isEmpty()) out.add("no slot " + slot + ", but its tag has " + list(ids));
+			// CuriosHelper.isStackValid: an item tagged curio fits every slot, so that tag needs no slot of its own
+			if (!slots.containsKey(slot) && !slot.equals("curio") && !ids.isEmpty()) out.add("no slot " + slot + ", but its tag has " + list(ids));
 		});
 		if (!homeless.isEmpty()) out.add("curio items that fit no slot: " + list(homeless));
 		return out;

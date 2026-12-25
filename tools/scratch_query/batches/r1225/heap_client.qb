@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1225 (2026-12-25, plan_1.4.0_setup.md step 6): heap kept by /reload in the single-player client.
+
+@@section 1
+@@title r1225 client: heap kept by /reload
+@@family client/world/pack
+@@feature perf
+@@phase client
+@@jars creativecommon creativedelight
+@@date 2026-12-25
+@@reviewed 2026-12-25
+
+## CQ-RLD-02 | Heap kept by each /reload in single player
+@client true
+@commands live heap after a full collection, before and after 1, 2 and 3 /reloads (JEI restarts each time)
+@pass `Context` stays the same from the first reload on, and the live heap grows by less than 50 MB from reload one to three
+@fails performance-and-server #48: `reload_heap.sh dump`, then HeapPath.java names the holder
+do [{"screen": "close"}, {"wait": 40}]
+shell bash $INST/tools/scratch_query/reload_heap.sh gc before
+> reload
+waitlog Added \d+ recipes 300
+waitlog Starting JEI took 300
+sleep 30
+shell bash $INST/tools/scratch_query/reload_heap.sh gc one
+> reload
+waitlog Added \d+ recipes 300
+waitlog Starting JEI took 300
+sleep 30
+shell bash $INST/tools/scratch_query/reload_heap.sh gc two
+> reload
+waitlog Added \d+ recipes 300
+waitlog Starting JEI took 300
+sleep 30
+shell bash $INST/tools/scratch_query/reload_heap.sh gc three
+look the four `[reload_heap]` lines: MB and Context before, one, two, three
