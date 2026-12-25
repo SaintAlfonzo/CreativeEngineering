@@ -579,25 +579,25 @@ stopped 2026-12-24 16:18).
 
 ### 8.3 Open questions for the owner
 
-| # | Row | Question |
-|---|---|---|
-| 1 | `food/drinks #23` | A death by the Wither from Wither Roots shows the plain wither message. Should it name the roots? |
-| 2 | `structures/rates-and-groups #13` | At which structure density is SQ-WG30-C02 judged? |
-| 3 | `gameplay/tnt-and-portal #1` | TN-08 documents 64 shrapnel pieces near a player, the shipped `maxNearby` is 32. Which one holds? |
-| 4 | `recipes/engineering #1` | The row says a Little Logistics recipe uses the Nether's Delight blast furnace; none does. Add it or drop the claim? |
-| 5 | temperature | Should the roof heat pull reach a mob that stands on soul sand or mud in the open? |
-| 6 | temperature | Should a falling icicle of Frostbitten Backport cool the body it hits? |
-| 7 | `gameplay/time #4` | The bed clock bug was not reproduced in two runs. Close the row? |
-| 8 | `creativedelight/members #14` | Pepper seeds drop in 0.03 of loot rolls; the ruling says very rare, 95th to 99th percentile. Is 0.03 right? |
-| 9 | `potions/effects #9` | Plain foods with an effect (banana, Pond Water) and the fixed smoothies list no effects in their tooltip; EF-26 and EF-33 expect them. Should they? |
-| 10 | `interface #24` | With JEI open the effect list never shows two columns, because JEI asks for the compact list. Keep or change? |
-| 11 | `cooking/kitchen #32` | The Copper Pot tooltip reads "Cooks some of what a Cooking Pot can, only fits 4 ingredients"; the ruling says "Small cooking pot, unable to cook larger meals". Which text? |
-| 12 | `ports/featureporting #3` | Bottled Air used with lava takes the older water bottle in the highest slot. Is that the order you want (FP-13)? |
-| 13 | `food/drinks #17` | No pickling recipe returns a container, so RB-16 has nothing to test. Drop the test? |
-| 14 | `interface #35` | Curios' open key and Carry Cats' drop key both default to G. The game gives the press to one mapping only, by its order Curios, so Carry Cats' key does nothing. Move it to a free key? |
-| 15 | `raspberry-pie-publish #25` | The Fleet-Footed share of the view change is applied before the game's own 1.5 limit, so 0.5 looks like 1.0 while sprint-jumping. Limit first? That also changes the shipped 0.25 look. |
-| 16 | `gameplay/blockrunner #16` | Bamboo leaf piles are solid (their texture has no transparent pixels), oak piles have gaps. Fine, or another texture? |
-| 17 | `dishes/ocean #8` | The Nourishment page shows one Oceanic bowl among 14 visible slots. Enough? |
+| # | Row | Question | Answer (owner, 2026-12-24) |
+|---|---|---|---|
+| 1 | `food/drinks #23` | A death by the Wither from Wither Roots shows the plain wither message. Should it name the roots? | Plain message is fine |
+| 2 | `structures/rates-and-groups #13` | At which structure density is SQ-WG30-C02 judged? | Density 4 |
+| 3 | `gameplay/tnt-and-portal #1` | TN-08 documents 64 shrapnel pieces near a player, the shipped `maxNearby` is 32. Which one holds? | Ship maxNearby 64 |
+| 4 | `recipes/engineering #1` | The row says a Little Logistics recipe uses the Nether's Delight blast furnace; none does. Add it or drop the claim? | Little Logistics engines require the blackstone blast furnace |
+| 5 | temperature | Should the roof heat pull reach a mob that stands on soul sand or mud in the open? | Check open air from the head; mud notes added as rows |
+| 6 | temperature | Should a falling icicle of Frostbitten Backport cool the body it hits? | No: only Immersive Weathering icicles are used; Frostbitten Backport gives textures and its built behavior |
+| 7 | `gameplay/time #4` | The bed clock bug was not reproduced in two runs. Close the row? | Not closed: find the clock icon mod, client test of the clock during sleep |
+| 8 | `creativedelight/members #14` | Pepper seeds drop in 0.03 of loot rolls; the ruling says very rare, 95th to 99th percentile. Is 0.03 right? | 0.01 |
+| 9 | `potions/effects #9` | Plain foods with an effect (banana, Pond Water) and the fixed smoothies list no effects in their tooltip; EF-26 and EF-33 expect them. Should they? | List the effects; drop Pond Water |
+| 10 | `interface #24` | With JEI open the effect list never shows two columns, because JEI asks for the compact list. Keep or change? | Two columns with JEI too |
+| 11 | `cooking/kitchen #32` | The Copper Pot tooltip reads "Cooks some of what a Cooking Pot can, only fits 4 ingredients"; the ruling says "Small cooking pot, unable to cook larger meals". Which text? | Keep the current text |
+| 12 | `ports/featureporting #3` | Bottled Air used with lava takes the older water bottle in the highest slot. Is that the order you want (FP-13)? | Take the bottle just filled |
+| 13 | `food/drinks #17` | No pickling recipe returns a container, so RB-16 has nothing to test. Drop the test? | Keep RB-16: build container returns, inactive without real recipes |
+| 14 | `interface #35` | Curios' open key and Carry Cats' drop key both default to G. The game gives the press to one mapping only, by its order Curios, so Carry Cats' key does nothing. Move it to a free key? | Carry Cats key unbound |
+| 15 | `raspberry-pie-publish #25` | The Fleet-Footed share of the view change is applied before the game's own 1.5 limit, so 0.5 looks like 1.0 while sprint-jumping. Limit first? That also changes the shipped 0.25 look. | Keep as built |
+| 16 | `gameplay/blockrunner #16` | Bamboo leaf piles are solid (their texture has no transparent pixels), oak piles have gaps. Fine, or another texture? | Keep bamboo solid |
+| 17 | `dishes/ocean #8` | The Nourishment page shows one Oceanic bowl among 14 visible slots. Enough? | Enough; the list should scroll to show all |
 
 Notes, no answer needed: the published 1.1.01 changelog names `$` as JEI's tooltip prefix, it is `#`; It Takes a Pillage illagers do not spawn in open daylight;
 Steady's hover text says "Harmful".

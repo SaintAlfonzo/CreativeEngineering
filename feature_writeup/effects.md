@@ -578,7 +578,7 @@ are immune. Milk does not cure it: Toxin has no curative items, and its hidden p
 leaves the slowness, weakness and warp on too; the description says so. Magic Resistance stops its damage ticks the way
 it stops Poison's (a tick deals nothing while Toxin's level is at most Magic Resistance's, above it the per-level cut):
 `MagicResistanceEffect` counts Toxin as listed in `[magic_resistance].negatedEffectTicks` whatever the config says.
-Icon: a placeholder copy of vanilla Poison's (DF22 asks for palette swaps for the owner to pick).
+Icon: a palette swap of vanilla Poison's, palette E (owner, 2026-12-09; DF22).
 
 Hidden parts leave at the end of the tick in which their holder was removed (`HeldEffectParts.dropLater`), never inside the
 removal event: milk and `/effect clear` post it while they walk the effect map, and a second removal there stops the server

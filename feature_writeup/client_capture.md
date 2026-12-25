@@ -402,8 +402,8 @@ golden egg odds), sound, anything that needs a real player's survival play over 
   (`GAME/xvfb.pid`, a detached reaper stops it when the client pid is gone) and records `display` in `run.json`. Only
   for tests that cannot run otherwise (unattended blocks); never for color rows.
 - D3 (default taken): copy of the instance's `config/`; `--fresh-config` for pack-default checks.
-- D4 (open, owner): test IDs for queue rows that have no writeup test ID. The first spec set uses the queue ID with a
-  letter (`CQ-NEW-04a`); alternative: give each such row a writeup test ID first.
+- D4 (closed 2026-12-24, owner): a queue row with no writeup test ID gets one before it is shot (the first spec set used
+  the queue ID with a letter, `CQ-NEW-04a`).
 - D5 (closed by [plan_scratch_fixes_1210.md](plan_scratch_fixes_1210.md) G6a): `tooltip_text` reads the gathered lines
   (after `RenderTooltipEvent.GatherComponents`); image components read as `[ClassName]`, their pixels stay captures.
 
