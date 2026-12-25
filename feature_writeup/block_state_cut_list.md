@@ -168,3 +168,13 @@ lower bounds; Every Compat runs about 2x (25,123 counted against about 50,000 re
 Rose wood is removed entirely (owner): also Create: Dreams & Desires' own 13 rose wood blocks (logs, wood, stripped,
 planks, stairs, slab, fence, gate, door, trapdoor, button, pressure plate; about 410 states, not in the CSV). Neither
 mod can switch these off by config, so the cut is a registration mixin plus save swaps: `performance-and-server #42`.
+
+**Built 2026-12-11** (`performance-and-server #42`, Every Compat; rose wood `#44`): the 613 rows now read
+`cut (owner, 2026-12-09), built 2026-12-11` (tools read any mark that starts with `cut`). Checked against the state dump
+of run r1222fx (2026-12-23): none of the 613 ids is registered; the pack holds 763,791 states in 15,115 blocks.
+
+Still open: 2,268 registered blocks, 119,117 states (real counts from the same dump, not the JSON lower bounds above).
+They are grouped into 50 lines with a recommendation each, biggest first:
+[block_states.csv](audits/2026-12-24/block_states.csv), block ids per line in
+[block_states_ids.csv](audits/2026-12-24/block_states_ids.csv) (list L2 of
+[plan_1.4.0_setup_decisions.md](plan_1.4.0_setup_decisions.md)).

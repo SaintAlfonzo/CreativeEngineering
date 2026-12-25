@@ -1,0 +1,2269 @@
+block id,line id,states
+another_furniture:black_stool,another_furniture: stool,4
+another_furniture:blue_stool,another_furniture: stool,4
+another_furniture:brown_stool,another_furniture: stool,4
+another_furniture:cyan_stool,another_furniture: stool,4
+another_furniture:gray_stool,another_furniture: stool,4
+another_furniture:green_stool,another_furniture: stool,4
+another_furniture:light_blue_stool,another_furniture: stool,4
+another_furniture:light_gray_stool,another_furniture: stool,4
+another_furniture:lime_stool,another_furniture: stool,4
+another_furniture:magenta_stool,another_furniture: stool,4
+another_furniture:orange_stool,another_furniture: stool,4
+another_furniture:pink_stool,another_furniture: stool,4
+another_furniture:purple_stool,another_furniture: stool,4
+another_furniture:red_stool,another_furniture: stool,4
+another_furniture:white_stool,another_furniture: stool,4
+another_furniture:yellow_stool,another_furniture: stool,4
+another_furniture:acacia_table,another_furniture: table,256
+another_furniture:birch_table,another_furniture: table,256
+another_furniture:crimson_table,another_furniture: table,256
+another_furniture:dark_oak_table,another_furniture: table,256
+another_furniture:jungle_table,another_furniture: table,256
+another_furniture:mangrove_table,another_furniture: table,256
+another_furniture:oak_table,another_furniture: table,256
+another_furniture:spruce_table,another_furniture: table,256
+another_furniture:warped_table,another_furniture: table,256
+architects_palette:calcite_brick_slab,architects_palette: duplicates,6
+architects_palette:calcite_brick_stairs,architects_palette: duplicates,80
+architects_palette:calcite_brick_vertical_slab,architects_palette: duplicates,10
+architects_palette:calcite_brick_wall,architects_palette: duplicates,324
+architects_palette:calcite_bricks,architects_palette: duplicates,1
+architects_palette:calcite_pillar,architects_palette: duplicates,3
+architects_palette:charcoal_block,architects_palette: duplicates,3
+architects_palette:cracked_end_stone_bricks,architects_palette: duplicates,1
+architects_palette:dripstone_brick_slab,architects_palette: duplicates,6
+architects_palette:dripstone_brick_stairs,architects_palette: duplicates,80
+architects_palette:dripstone_brick_vertical_slab,architects_palette: duplicates,10
+architects_palette:dripstone_brick_wall,architects_palette: duplicates,324
+architects_palette:dripstone_bricks,architects_palette: duplicates,1
+architects_palette:dripstone_pillar,architects_palette: duplicates,3
+architects_palette:tuff_brick_slab,architects_palette: duplicates,6
+architects_palette:tuff_brick_stairs,architects_palette: duplicates,80
+architects_palette:tuff_brick_vertical_slab,architects_palette: duplicates,10
+architects_palette:tuff_brick_wall,architects_palette: duplicates,324
+architects_palette:tuff_bricks,architects_palette: duplicates,1
+architects_palette:tuff_pillar,architects_palette: duplicates,3
+architects_palette:basalt_tile_slab,architects_palette: other shapes,6
+architects_palette:basalt_tile_stairs,architects_palette: other shapes,80
+architects_palette:basalt_tile_wall,architects_palette: other shapes,324
+architects_palette:basalt_tiles,architects_palette: other shapes,1
+architects_palette:chiseled_basalt_tiles,architects_palette: other shapes,1
+architects_palette:chiseled_calcite,architects_palette: other shapes,1
+architects_palette:chiseled_dripstone,architects_palette: other shapes,1
+architects_palette:chiseled_end_stone_bricks,architects_palette: other shapes,1
+architects_palette:chiseled_gilded_sandstone,architects_palette: other shapes,1
+architects_palette:chiseled_tuff,architects_palette: other shapes,1
+architects_palette:choral_end_stone_bricks,architects_palette: other shapes,1
+architects_palette:cracked_basalt_tiles,architects_palette: other shapes,1
+architects_palette:gilded_sandstone,architects_palette: other shapes,1
+architects_palette:gilded_sandstone_pillar,architects_palette: other shapes,3
+architects_palette:gilded_sandstone_slab,architects_palette: other shapes,6
+architects_palette:gilded_sandstone_stairs,architects_palette: other shapes,80
+architects_palette:heavy_calcite_bricks,architects_palette: other shapes,12
+architects_palette:heavy_cracked_end_stone_bricks,architects_palette: other shapes,12
+architects_palette:heavy_dripstone_bricks,architects_palette: other shapes,12
+architects_palette:heavy_end_stone_bricks,architects_palette: other shapes,12
+architects_palette:heavy_tuff_bricks,architects_palette: other shapes,12
+architects_palette:twisting_blackstone,architects_palette: other shapes,1
+architects_palette:twisting_blackstone_bricks,architects_palette: other shapes,1
+architects_palette:weeping_blackstone,architects_palette: other shapes,1
+architects_palette:weeping_blackstone_bricks,architects_palette: other shapes,1
+architects_palette:abyssaline_brick_vertical_slab,architects_palette: vertical slab,120
+architects_palette:abyssaline_tile_vertical_slab,architects_palette: vertical slab,120
+architects_palette:acacia_board_vertical_slab,architects_palette: vertical slab,10
+architects_palette:algal_brick_vertical_slab,architects_palette: vertical slab,10
+architects_palette:ancient_plating_vertical_slab,architects_palette: vertical slab,10
+architects_palette:basalt_tile_vertical_slab,architects_palette: vertical slab,10
+architects_palette:birch_board_vertical_slab,architects_palette: vertical slab,10
+architects_palette:cerebral_tile_vertical_slab,architects_palette: vertical slab,10
+architects_palette:cerebral_vertical_slab,architects_palette: vertical slab,10
+architects_palette:coal_ore_brick_vertical_slab,architects_palette: vertical slab,10
+architects_palette:craterstone_vertical_slab,architects_palette: vertical slab,10
+architects_palette:crimson_board_vertical_slab,architects_palette: vertical slab,10
+architects_palette:cut_nether_brass_vertical_slab,architects_palette: vertical slab,10
+architects_palette:dark_oak_board_vertical_slab,architects_palette: vertical slab,10
+architects_palette:dark_oracle_brick_vertical_slab,architects_palette: vertical slab,10
+architects_palette:diamond_ore_brick_vertical_slab,architects_palette: vertical slab,10
+architects_palette:emerald_ore_brick_vertical_slab,architects_palette: vertical slab,10
+architects_palette:entrails_vertical_slab,architects_palette: vertical slab,10
+architects_palette:entwine_vertical_slab,architects_palette: vertical slab,10
+architects_palette:esoterrack_brick_vertical_slab,architects_palette: vertical slab,10
+architects_palette:esoterrack_vertical_slab,architects_palette: vertical slab,10
+architects_palette:flint_tile_vertical_slab,architects_palette: vertical slab,10
+architects_palette:gilded_sandstone_vertical_slab,architects_palette: vertical slab,10
+architects_palette:gold_ore_brick_vertical_slab,architects_palette: vertical slab,10
+architects_palette:hadaline_brick_vertical_slab,architects_palette: vertical slab,120
+architects_palette:hadaline_tile_vertical_slab,architects_palette: vertical slab,120
+architects_palette:hazard_vertical_slab,architects_palette: vertical slab,10
+architects_palette:iron_ore_brick_vertical_slab,architects_palette: vertical slab,10
+architects_palette:jungle_board_vertical_slab,architects_palette: vertical slab,10
+architects_palette:lapis_ore_brick_vertical_slab,architects_palette: vertical slab,10
+architects_palette:mangrove_board_vertical_slab,architects_palette: vertical slab,10
+architects_palette:moonshale_brick_vertical_slab,architects_palette: vertical slab,10
+architects_palette:moonshale_vertical_slab,architects_palette: vertical slab,10
+architects_palette:mushy_myonite_brick_vertical_slab,architects_palette: vertical slab,10
+architects_palette:myonite_brick_vertical_slab,architects_palette: vertical slab,10
+architects_palette:myonite_vertical_slab,architects_palette: vertical slab,10
+architects_palette:nebulite_vertical_slab,architects_palette: vertical slab,10
+architects_palette:nether_brass_vertical_slab,architects_palette: vertical slab,10
+architects_palette:oak_board_vertical_slab,architects_palette: vertical slab,10
+architects_palette:olivestone_brick_vertical_slab,architects_palette: vertical slab,10
+architects_palette:olivestone_tile_vertical_slab,architects_palette: vertical slab,10
+architects_palette:onyx_brick_vertical_slab,architects_palette: vertical slab,10
+architects_palette:onyx_vertical_slab,architects_palette: vertical slab,10
+architects_palette:oracle_brick_vertical_slab,architects_palette: vertical slab,10
+architects_palette:oracle_tile_vertical_slab,architects_palette: vertical slab,10
+architects_palette:oracle_vertical_slab,architects_palette: vertical slab,10
+architects_palette:osseous_brick_vertical_slab,architects_palette: vertical slab,10
+architects_palette:overgrown_algal_brick_vertical_slab,architects_palette: vertical slab,10
+architects_palette:plating_vertical_slab,architects_palette: vertical slab,10
+architects_palette:polished_glowstone_vertical_slab,architects_palette: vertical slab,10
+architects_palette:polished_nebulite_vertical_slab,architects_palette: vertical slab,10
+architects_palette:polished_packed_ice_vertical_slab,architects_palette: vertical slab,10
+architects_palette:redstone_ore_brick_vertical_slab,architects_palette: vertical slab,10
+architects_palette:smooth_nether_brass_vertical_slab,architects_palette: vertical slab,10
+architects_palette:spruce_board_vertical_slab,architects_palette: vertical slab,10
+architects_palette:sunmetal_vertical_slab,architects_palette: vertical slab,10
+architects_palette:tread_plate_vertical_slab,architects_palette: vertical slab,10
+architects_palette:twisted_board_vertical_slab,architects_palette: vertical slab,10
+architects_palette:twisted_vertical_slab,architects_palette: vertical slab,10
+architects_palette:wardstone_brick_vertical_slab,architects_palette: vertical slab,10
+architects_palette:wardstone_vertical_slab,architects_palette: vertical slab,10
+architects_palette:warped_board_vertical_slab,architects_palette: vertical slab,10
+architects_palette:warpstone_vertical_slab,architects_palette: vertical slab,10
+architects_palette:withered_osseous_brick_vertical_slab,architects_palette: vertical slab,10
+create:acacia_window,create: other shapes,1
+create:andesite_pillar,create: other shapes,48
+create:birch_window,create: other shapes,1
+create:calcite_pillar,create: other shapes,48
+create:crimson_window,create: other shapes,1
+create:cut_andesite,create: other shapes,1
+create:cut_andesite_brick_slab,create: other shapes,6
+create:cut_andesite_bricks,create: other shapes,1
+create:cut_andesite_slab,create: other shapes,6
+create:cut_calcite,create: other shapes,1
+create:cut_calcite_brick_slab,create: other shapes,6
+create:cut_calcite_bricks,create: other shapes,1
+create:cut_calcite_slab,create: other shapes,6
+create:cut_deepslate,create: other shapes,1
+create:cut_deepslate_brick_slab,create: other shapes,6
+create:cut_deepslate_bricks,create: other shapes,1
+create:cut_deepslate_slab,create: other shapes,6
+create:cut_diorite,create: other shapes,1
+create:cut_diorite_brick_slab,create: other shapes,6
+create:cut_diorite_bricks,create: other shapes,1
+create:cut_diorite_slab,create: other shapes,6
+create:cut_dripstone,create: other shapes,1
+create:cut_dripstone_brick_slab,create: other shapes,6
+create:cut_dripstone_bricks,create: other shapes,1
+create:cut_dripstone_slab,create: other shapes,6
+create:cut_granite,create: other shapes,1
+create:cut_granite_brick_slab,create: other shapes,6
+create:cut_granite_bricks,create: other shapes,1
+create:cut_granite_slab,create: other shapes,6
+create:cut_limestone,create: other shapes,1
+create:cut_limestone_brick_slab,create: other shapes,6
+create:cut_limestone_bricks,create: other shapes,1
+create:cut_limestone_slab,create: other shapes,6
+create:cut_tuff,create: other shapes,1
+create:cut_tuff_brick_slab,create: other shapes,6
+create:cut_tuff_bricks,create: other shapes,1
+create:cut_tuff_slab,create: other shapes,6
+create:dark_oak_window,create: other shapes,1
+create:deepslate_pillar,create: other shapes,48
+create:diorite_pillar,create: other shapes,48
+create:dripstone_pillar,create: other shapes,48
+create:framed_glass,create: other shapes,1
+create:framed_glass_trapdoor,create: other shapes,64
+create:granite_pillar,create: other shapes,48
+create:horizontal_framed_glass,create: other shapes,1
+create:jungle_window,create: other shapes,1
+create:layered_andesite,create: other shapes,1
+create:layered_calcite,create: other shapes,1
+create:layered_deepslate,create: other shapes,1
+create:layered_diorite,create: other shapes,1
+create:layered_dripstone,create: other shapes,1
+create:layered_granite,create: other shapes,1
+create:layered_limestone,create: other shapes,1
+create:layered_tuff,create: other shapes,1
+create:limestone,create: other shapes,1
+create:limestone_pillar,create: other shapes,48
+create:mangrove_window,create: other shapes,1
+create:oak_window,create: other shapes,1
+create:ornate_iron_window,create: other shapes,1
+create:polished_cut_andesite,create: other shapes,1
+create:polished_cut_andesite_slab,create: other shapes,6
+create:polished_cut_calcite,create: other shapes,1
+create:polished_cut_calcite_slab,create: other shapes,6
+create:polished_cut_deepslate,create: other shapes,1
+create:polished_cut_deepslate_slab,create: other shapes,6
+create:polished_cut_diorite,create: other shapes,1
+create:polished_cut_diorite_slab,create: other shapes,6
+create:polished_cut_dripstone,create: other shapes,1
+create:polished_cut_dripstone_slab,create: other shapes,6
+create:polished_cut_granite,create: other shapes,1
+create:polished_cut_granite_slab,create: other shapes,6
+create:polished_cut_limestone,create: other shapes,1
+create:polished_cut_limestone_slab,create: other shapes,6
+create:polished_cut_tuff,create: other shapes,1
+create:polished_cut_tuff_slab,create: other shapes,6
+create:small_andesite_brick_slab,create: other shapes,6
+create:small_andesite_bricks,create: other shapes,1
+create:small_calcite_brick_slab,create: other shapes,6
+create:small_calcite_bricks,create: other shapes,1
+create:small_deepslate_brick_slab,create: other shapes,6
+create:small_deepslate_bricks,create: other shapes,1
+create:small_diorite_brick_slab,create: other shapes,6
+create:small_diorite_bricks,create: other shapes,1
+create:small_dripstone_brick_slab,create: other shapes,6
+create:small_dripstone_bricks,create: other shapes,1
+create:small_granite_brick_slab,create: other shapes,6
+create:small_granite_bricks,create: other shapes,1
+create:small_limestone_brick_slab,create: other shapes,6
+create:small_limestone_bricks,create: other shapes,1
+create:small_tuff_brick_slab,create: other shapes,6
+create:small_tuff_bricks,create: other shapes,1
+create:spruce_window,create: other shapes,1
+create:tiled_glass,create: other shapes,1
+create:tuff_pillar,create: other shapes,48
+create:vertical_framed_glass,create: other shapes,1
+create:warped_window,create: other shapes,1
+create:cut_andesite_brick_stairs,create: stairs,80
+create:cut_andesite_stairs,create: stairs,80
+create:cut_calcite_brick_stairs,create: stairs,80
+create:cut_calcite_stairs,create: stairs,80
+create:cut_deepslate_brick_stairs,create: stairs,80
+create:cut_deepslate_stairs,create: stairs,80
+create:cut_diorite_brick_stairs,create: stairs,80
+create:cut_diorite_stairs,create: stairs,80
+create:cut_dripstone_brick_stairs,create: stairs,80
+create:cut_dripstone_stairs,create: stairs,80
+create:cut_granite_brick_stairs,create: stairs,80
+create:cut_granite_stairs,create: stairs,80
+create:cut_limestone_brick_stairs,create: stairs,80
+create:cut_limestone_stairs,create: stairs,80
+create:cut_tuff_brick_stairs,create: stairs,80
+create:cut_tuff_stairs,create: stairs,80
+create:polished_cut_andesite_stairs,create: stairs,80
+create:polished_cut_calcite_stairs,create: stairs,80
+create:polished_cut_deepslate_stairs,create: stairs,80
+create:polished_cut_diorite_stairs,create: stairs,80
+create:polished_cut_dripstone_stairs,create: stairs,80
+create:polished_cut_granite_stairs,create: stairs,80
+create:polished_cut_limestone_stairs,create: stairs,80
+create:polished_cut_tuff_stairs,create: stairs,80
+create:small_andesite_brick_stairs,create: stairs,80
+create:small_calcite_brick_stairs,create: stairs,80
+create:small_deepslate_brick_stairs,create: stairs,80
+create:small_diorite_brick_stairs,create: stairs,80
+create:small_dripstone_brick_stairs,create: stairs,80
+create:small_granite_brick_stairs,create: stairs,80
+create:small_limestone_brick_stairs,create: stairs,80
+create:small_tuff_brick_stairs,create: stairs,80
+create:cut_andesite_brick_wall,create: wall,324
+create:cut_andesite_wall,create: wall,324
+create:cut_calcite_brick_wall,create: wall,324
+create:cut_calcite_wall,create: wall,324
+create:cut_deepslate_brick_wall,create: wall,324
+create:cut_deepslate_wall,create: wall,324
+create:cut_diorite_brick_wall,create: wall,324
+create:cut_diorite_wall,create: wall,324
+create:cut_dripstone_brick_wall,create: wall,324
+create:cut_dripstone_wall,create: wall,324
+create:cut_granite_brick_wall,create: wall,324
+create:cut_granite_wall,create: wall,324
+create:cut_limestone_brick_wall,create: wall,324
+create:cut_limestone_wall,create: wall,324
+create:cut_tuff_brick_wall,create: wall,324
+create:cut_tuff_wall,create: wall,324
+create:polished_cut_andesite_wall,create: wall,324
+create:polished_cut_calcite_wall,create: wall,324
+create:polished_cut_deepslate_wall,create: wall,324
+create:polished_cut_diorite_wall,create: wall,324
+create:polished_cut_dripstone_wall,create: wall,324
+create:polished_cut_granite_wall,create: wall,324
+create:polished_cut_limestone_wall,create: wall,324
+create:polished_cut_tuff_wall,create: wall,324
+create:small_andesite_brick_wall,create: wall,324
+create:small_calcite_brick_wall,create: wall,324
+create:small_deepslate_brick_wall,create: wall,324
+create:small_diorite_brick_wall,create: wall,324
+create:small_dripstone_brick_wall,create: wall,324
+create:small_granite_brick_wall,create: wall,324
+create:small_limestone_brick_wall,create: wall,324
+create:small_tuff_brick_wall,create: wall,324
+create_dd:basalt_pillar,create_dd: other shapes,48
+create_dd:blackstone_pillar,create_dd: other shapes,48
+create_dd:cut_basalt,create_dd: other shapes,1
+create_dd:cut_basalt_brick_slab,create_dd: other shapes,6
+create_dd:cut_basalt_bricks,create_dd: other shapes,1
+create_dd:cut_basalt_slab,create_dd: other shapes,6
+create_dd:cut_blackstone,create_dd: other shapes,1
+create_dd:cut_blackstone_brick_slab,create_dd: other shapes,6
+create_dd:cut_blackstone_bricks,create_dd: other shapes,1
+create_dd:cut_blackstone_slab,create_dd: other shapes,6
+create_dd:cut_netherrack,create_dd: other shapes,1
+create_dd:cut_netherrack_brick_slab,create_dd: other shapes,6
+create_dd:cut_netherrack_bricks,create_dd: other shapes,1
+create_dd:cut_netherrack_slab,create_dd: other shapes,6
+create_dd:cut_packed_mud,create_dd: other shapes,1
+create_dd:cut_packed_mud_brick_slab,create_dd: other shapes,6
+create_dd:cut_packed_mud_bricks,create_dd: other shapes,1
+create_dd:cut_packed_mud_slab,create_dd: other shapes,6
+create_dd:cut_stone,create_dd: other shapes,1
+create_dd:cut_stone_brick_slab,create_dd: other shapes,6
+create_dd:cut_stone_bricks,create_dd: other shapes,1
+create_dd:cut_stone_slab,create_dd: other shapes,6
+create_dd:cut_weathered_limestone,create_dd: other shapes,1
+create_dd:cut_weathered_limestone_brick_slab,create_dd: other shapes,6
+create_dd:cut_weathered_limestone_bricks,create_dd: other shapes,1
+create_dd:cut_weathered_limestone_slab,create_dd: other shapes,6
+create_dd:layered_basalt,create_dd: other shapes,1
+create_dd:layered_blackstone,create_dd: other shapes,1
+create_dd:layered_netherrack,create_dd: other shapes,1
+create_dd:layered_packed_mud,create_dd: other shapes,1
+create_dd:layered_stone,create_dd: other shapes,1
+create_dd:layered_weathered_limestone,create_dd: other shapes,1
+create_dd:netherrack_pillar,create_dd: other shapes,48
+create_dd:packed_mud_pillar,create_dd: other shapes,48
+create_dd:polished_cut_basalt,create_dd: other shapes,1
+create_dd:polished_cut_basalt_slab,create_dd: other shapes,6
+create_dd:polished_cut_blackstone,create_dd: other shapes,1
+create_dd:polished_cut_blackstone_slab,create_dd: other shapes,6
+create_dd:polished_cut_netherrack,create_dd: other shapes,1
+create_dd:polished_cut_netherrack_slab,create_dd: other shapes,6
+create_dd:polished_cut_packed_mud,create_dd: other shapes,1
+create_dd:polished_cut_packed_mud_slab,create_dd: other shapes,6
+create_dd:polished_cut_stone,create_dd: other shapes,1
+create_dd:polished_cut_stone_slab,create_dd: other shapes,6
+create_dd:polished_cut_weathered_limestone,create_dd: other shapes,1
+create_dd:polished_cut_weathered_limestone_slab,create_dd: other shapes,6
+create_dd:small_basalt_brick_slab,create_dd: other shapes,6
+create_dd:small_basalt_bricks,create_dd: other shapes,1
+create_dd:small_blackstone_brick_slab,create_dd: other shapes,6
+create_dd:small_blackstone_bricks,create_dd: other shapes,1
+create_dd:small_netherrack_brick_slab,create_dd: other shapes,6
+create_dd:small_netherrack_bricks,create_dd: other shapes,1
+create_dd:small_packed_mud_brick_slab,create_dd: other shapes,6
+create_dd:small_packed_mud_bricks,create_dd: other shapes,1
+create_dd:small_stone_brick_slab,create_dd: other shapes,6
+create_dd:small_stone_bricks,create_dd: other shapes,1
+create_dd:small_weathered_limestone_brick_slab,create_dd: other shapes,6
+create_dd:small_weathered_limestone_bricks,create_dd: other shapes,1
+create_dd:stone_pillar,create_dd: other shapes,48
+create_dd:weathered_limestone,create_dd: other shapes,1
+create_dd:weathered_limestone_pillar,create_dd: other shapes,48
+create_dd:cut_basalt_brick_stairs,create_dd: stairs,80
+create_dd:cut_basalt_stairs,create_dd: stairs,80
+create_dd:cut_blackstone_brick_stairs,create_dd: stairs,80
+create_dd:cut_blackstone_stairs,create_dd: stairs,80
+create_dd:cut_netherrack_brick_stairs,create_dd: stairs,80
+create_dd:cut_netherrack_stairs,create_dd: stairs,80
+create_dd:cut_packed_mud_brick_stairs,create_dd: stairs,80
+create_dd:cut_packed_mud_stairs,create_dd: stairs,80
+create_dd:cut_stone_brick_stairs,create_dd: stairs,80
+create_dd:cut_stone_stairs,create_dd: stairs,80
+create_dd:cut_weathered_limestone_brick_stairs,create_dd: stairs,80
+create_dd:cut_weathered_limestone_stairs,create_dd: stairs,80
+create_dd:polished_cut_basalt_stairs,create_dd: stairs,80
+create_dd:polished_cut_blackstone_stairs,create_dd: stairs,80
+create_dd:polished_cut_netherrack_stairs,create_dd: stairs,80
+create_dd:polished_cut_packed_mud_stairs,create_dd: stairs,80
+create_dd:polished_cut_stone_stairs,create_dd: stairs,80
+create_dd:polished_cut_weathered_limestone_stairs,create_dd: stairs,80
+create_dd:small_basalt_brick_stairs,create_dd: stairs,80
+create_dd:small_blackstone_brick_stairs,create_dd: stairs,80
+create_dd:small_netherrack_brick_stairs,create_dd: stairs,80
+create_dd:small_packed_mud_brick_stairs,create_dd: stairs,80
+create_dd:small_stone_brick_stairs,create_dd: stairs,80
+create_dd:small_weathered_limestone_brick_stairs,create_dd: stairs,80
+create_dd:cut_basalt_brick_wall,create_dd: wall,324
+create_dd:cut_basalt_wall,create_dd: wall,324
+create_dd:cut_blackstone_brick_wall,create_dd: wall,324
+create_dd:cut_blackstone_wall,create_dd: wall,324
+create_dd:cut_netherrack_brick_wall,create_dd: wall,324
+create_dd:cut_netherrack_wall,create_dd: wall,324
+create_dd:cut_packed_mud_brick_wall,create_dd: wall,324
+create_dd:cut_packed_mud_wall,create_dd: wall,324
+create_dd:cut_stone_brick_wall,create_dd: wall,324
+create_dd:cut_stone_wall,create_dd: wall,324
+create_dd:cut_weathered_limestone_brick_wall,create_dd: wall,324
+create_dd:cut_weathered_limestone_wall,create_dd: wall,324
+create_dd:polished_cut_basalt_wall,create_dd: wall,324
+create_dd:polished_cut_blackstone_wall,create_dd: wall,324
+create_dd:polished_cut_netherrack_wall,create_dd: wall,324
+create_dd:polished_cut_packed_mud_wall,create_dd: wall,324
+create_dd:polished_cut_stone_wall,create_dd: wall,324
+create_dd:polished_cut_weathered_limestone_wall,create_dd: wall,324
+create_dd:small_basalt_brick_wall,create_dd: wall,324
+create_dd:small_blackstone_brick_wall,create_dd: wall,324
+create_dd:small_netherrack_brick_wall,create_dd: wall,324
+create_dd:small_packed_mud_brick_wall,create_dd: wall,324
+create_dd:small_stone_brick_wall,create_dd: wall,324
+create_dd:small_weathered_limestone_brick_wall,create_dd: wall,324
+createframed:black_stained_framed_glass_door,createframed: door,256
+createframed:blue_stained_framed_glass_door,createframed: door,256
+createframed:brown_stained_framed_glass_door,createframed: door,256
+createframed:cyan_stained_framed_glass_door,createframed: door,256
+createframed:gray_stained_framed_glass_door,createframed: door,256
+createframed:green_stained_framed_glass_door,createframed: door,256
+createframed:light_blue_stained_framed_glass_door,createframed: door,256
+createframed:light_gray_stained_framed_glass_door,createframed: door,256
+createframed:lime_stained_framed_glass_door,createframed: door,256
+createframed:magenta_stained_framed_glass_door,createframed: door,256
+createframed:orange_stained_framed_glass_door,createframed: door,256
+createframed:pink_stained_framed_glass_door,createframed: door,256
+createframed:purple_stained_framed_glass_door,createframed: door,256
+createframed:red_stained_framed_glass_door,createframed: door,256
+createframed:tinted_framed_glass_door,createframed: door,256
+createframed:white_stained_framed_glass_door,createframed: door,256
+createframed:yellow_stained_framed_glass_door,createframed: door,256
+createframed:black_stained_framed_glass,createframed: other shapes,1
+createframed:black_stained_tiled_glass,createframed: other shapes,1
+createframed:blue_stained_framed_glass,createframed: other shapes,1
+createframed:blue_stained_tiled_glass,createframed: other shapes,1
+createframed:brown_stained_framed_glass,createframed: other shapes,1
+createframed:brown_stained_tiled_glass,createframed: other shapes,1
+createframed:cyan_stained_framed_glass,createframed: other shapes,1
+createframed:cyan_stained_tiled_glass,createframed: other shapes,1
+createframed:gray_stained_framed_glass,createframed: other shapes,1
+createframed:gray_stained_tiled_glass,createframed: other shapes,1
+createframed:green_stained_framed_glass,createframed: other shapes,1
+createframed:green_stained_tiled_glass,createframed: other shapes,1
+createframed:horizontal_black_stained_framed_glass,createframed: other shapes,1
+createframed:horizontal_blue_stained_framed_glass,createframed: other shapes,1
+createframed:horizontal_brown_stained_framed_glass,createframed: other shapes,1
+createframed:horizontal_cyan_stained_framed_glass,createframed: other shapes,1
+createframed:horizontal_gray_stained_framed_glass,createframed: other shapes,1
+createframed:horizontal_green_stained_framed_glass,createframed: other shapes,1
+createframed:horizontal_light_blue_stained_framed_glass,createframed: other shapes,1
+createframed:horizontal_light_gray_stained_framed_glass,createframed: other shapes,1
+createframed:horizontal_lime_stained_framed_glass,createframed: other shapes,1
+createframed:horizontal_magenta_stained_framed_glass,createframed: other shapes,1
+createframed:horizontal_orange_stained_framed_glass,createframed: other shapes,1
+createframed:horizontal_pink_stained_framed_glass,createframed: other shapes,1
+createframed:horizontal_purple_stained_framed_glass,createframed: other shapes,1
+createframed:horizontal_red_stained_framed_glass,createframed: other shapes,1
+createframed:horizontal_white_stained_framed_glass,createframed: other shapes,1
+createframed:horizontal_yellow_stained_framed_glass,createframed: other shapes,1
+createframed:light_blue_stained_framed_glass,createframed: other shapes,1
+createframed:light_blue_stained_tiled_glass,createframed: other shapes,1
+createframed:light_gray_stained_framed_glass,createframed: other shapes,1
+createframed:light_gray_stained_tiled_glass,createframed: other shapes,1
+createframed:lime_stained_framed_glass,createframed: other shapes,1
+createframed:lime_stained_tiled_glass,createframed: other shapes,1
+createframed:magenta_stained_framed_glass,createframed: other shapes,1
+createframed:magenta_stained_tiled_glass,createframed: other shapes,1
+createframed:orange_stained_framed_glass,createframed: other shapes,1
+createframed:orange_stained_tiled_glass,createframed: other shapes,1
+createframed:pink_stained_framed_glass,createframed: other shapes,1
+createframed:pink_stained_tiled_glass,createframed: other shapes,1
+createframed:purple_stained_framed_glass,createframed: other shapes,1
+createframed:purple_stained_tiled_glass,createframed: other shapes,1
+createframed:red_stained_framed_glass,createframed: other shapes,1
+createframed:red_stained_tiled_glass,createframed: other shapes,1
+createframed:tinted_tiled_glass,createframed: other shapes,1
+createframed:vertical_black_stained_framed_glass,createframed: other shapes,1
+createframed:vertical_blue_stained_framed_glass,createframed: other shapes,1
+createframed:vertical_brown_stained_framed_glass,createframed: other shapes,1
+createframed:vertical_cyan_stained_framed_glass,createframed: other shapes,1
+createframed:vertical_gray_stained_framed_glass,createframed: other shapes,1
+createframed:vertical_green_stained_framed_glass,createframed: other shapes,1
+createframed:vertical_light_blue_stained_framed_glass,createframed: other shapes,1
+createframed:vertical_light_gray_stained_framed_glass,createframed: other shapes,1
+createframed:vertical_lime_stained_framed_glass,createframed: other shapes,1
+createframed:vertical_magenta_stained_framed_glass,createframed: other shapes,1
+createframed:vertical_orange_stained_framed_glass,createframed: other shapes,1
+createframed:vertical_pink_stained_framed_glass,createframed: other shapes,1
+createframed:vertical_purple_stained_framed_glass,createframed: other shapes,1
+createframed:vertical_red_stained_framed_glass,createframed: other shapes,1
+createframed:vertical_white_stained_framed_glass,createframed: other shapes,1
+createframed:vertical_yellow_stained_framed_glass,createframed: other shapes,1
+createframed:white_stained_framed_glass,createframed: other shapes,1
+createframed:white_stained_tiled_glass,createframed: other shapes,1
+createframed:yellow_stained_framed_glass,createframed: other shapes,1
+createframed:yellow_stained_tiled_glass,createframed: other shapes,1
+createframed:black_stained_framed_glass_pane,createframed: pane,32
+createframed:black_stained_tiled_glass_pane,createframed: pane,32
+createframed:blue_stained_framed_glass_pane,createframed: pane,32
+createframed:blue_stained_tiled_glass_pane,createframed: pane,32
+createframed:brown_stained_framed_glass_pane,createframed: pane,32
+createframed:brown_stained_tiled_glass_pane,createframed: pane,32
+createframed:cyan_stained_framed_glass_pane,createframed: pane,32
+createframed:cyan_stained_tiled_glass_pane,createframed: pane,32
+createframed:gray_stained_framed_glass_pane,createframed: pane,32
+createframed:gray_stained_tiled_glass_pane,createframed: pane,32
+createframed:green_stained_framed_glass_pane,createframed: pane,32
+createframed:green_stained_tiled_glass_pane,createframed: pane,32
+createframed:horizontal_black_stained_framed_glass_pane,createframed: pane,32
+createframed:horizontal_blue_stained_framed_glass_pane,createframed: pane,32
+createframed:horizontal_brown_stained_framed_glass_pane,createframed: pane,32
+createframed:horizontal_cyan_stained_framed_glass_pane,createframed: pane,32
+createframed:horizontal_gray_stained_framed_glass_pane,createframed: pane,32
+createframed:horizontal_green_stained_framed_glass_pane,createframed: pane,32
+createframed:horizontal_light_blue_stained_framed_glass_pane,createframed: pane,32
+createframed:horizontal_light_gray_stained_framed_glass_pane,createframed: pane,32
+createframed:horizontal_lime_stained_framed_glass_pane,createframed: pane,32
+createframed:horizontal_magenta_stained_framed_glass_pane,createframed: pane,32
+createframed:horizontal_orange_stained_framed_glass_pane,createframed: pane,32
+createframed:horizontal_pink_stained_framed_glass_pane,createframed: pane,32
+createframed:horizontal_purple_stained_framed_glass_pane,createframed: pane,32
+createframed:horizontal_red_stained_framed_glass_pane,createframed: pane,32
+createframed:horizontal_tinted_framed_glass_pane,createframed: pane,32
+createframed:horizontal_white_stained_framed_glass_pane,createframed: pane,32
+createframed:horizontal_yellow_stained_framed_glass_pane,createframed: pane,32
+createframed:light_blue_stained_framed_glass_pane,createframed: pane,32
+createframed:light_blue_stained_tiled_glass_pane,createframed: pane,32
+createframed:light_gray_stained_framed_glass_pane,createframed: pane,32
+createframed:light_gray_stained_tiled_glass_pane,createframed: pane,32
+createframed:lime_stained_framed_glass_pane,createframed: pane,32
+createframed:lime_stained_tiled_glass_pane,createframed: pane,32
+createframed:magenta_stained_framed_glass_pane,createframed: pane,32
+createframed:magenta_stained_tiled_glass_pane,createframed: pane,32
+createframed:orange_stained_framed_glass_pane,createframed: pane,32
+createframed:orange_stained_tiled_glass_pane,createframed: pane,32
+createframed:pink_stained_framed_glass_pane,createframed: pane,32
+createframed:pink_stained_tiled_glass_pane,createframed: pane,32
+createframed:purple_stained_framed_glass_pane,createframed: pane,32
+createframed:purple_stained_tiled_glass_pane,createframed: pane,32
+createframed:red_stained_framed_glass_pane,createframed: pane,32
+createframed:red_stained_tiled_glass_pane,createframed: pane,32
+createframed:tinted_framed_glass_pane,createframed: pane,32
+createframed:tinted_tiled_glass_pane,createframed: pane,32
+createframed:vertical_black_stained_framed_glass_pane,createframed: pane,32
+createframed:vertical_blue_stained_framed_glass_pane,createframed: pane,32
+createframed:vertical_brown_stained_framed_glass_pane,createframed: pane,32
+createframed:vertical_cyan_stained_framed_glass_pane,createframed: pane,32
+createframed:vertical_gray_stained_framed_glass_pane,createframed: pane,32
+createframed:vertical_green_stained_framed_glass_pane,createframed: pane,32
+createframed:vertical_light_blue_stained_framed_glass_pane,createframed: pane,32
+createframed:vertical_light_gray_stained_framed_glass_pane,createframed: pane,32
+createframed:vertical_lime_stained_framed_glass_pane,createframed: pane,32
+createframed:vertical_magenta_stained_framed_glass_pane,createframed: pane,32
+createframed:vertical_orange_stained_framed_glass_pane,createframed: pane,32
+createframed:vertical_pink_stained_framed_glass_pane,createframed: pane,32
+createframed:vertical_purple_stained_framed_glass_pane,createframed: pane,32
+createframed:vertical_red_stained_framed_glass_pane,createframed: pane,32
+createframed:vertical_tinted_framed_glass_pane,createframed: pane,32
+createframed:vertical_white_stained_framed_glass_pane,createframed: pane,32
+createframed:vertical_yellow_stained_framed_glass_pane,createframed: pane,32
+createframed:white_stained_framed_glass_pane,createframed: pane,32
+createframed:white_stained_tiled_glass_pane,createframed: pane,32
+createframed:yellow_stained_framed_glass_pane,createframed: pane,32
+createframed:yellow_stained_tiled_glass_pane,createframed: pane,32
+createframed:black_stained_framed_glass_trapdoor,createframed: trapdoor,64
+createframed:blue_stained_framed_glass_trapdoor,createframed: trapdoor,64
+createframed:brown_stained_framed_glass_trapdoor,createframed: trapdoor,64
+createframed:cyan_stained_framed_glass_trapdoor,createframed: trapdoor,64
+createframed:gray_stained_framed_glass_trapdoor,createframed: trapdoor,64
+createframed:green_stained_framed_glass_trapdoor,createframed: trapdoor,64
+createframed:light_blue_stained_framed_glass_trapdoor,createframed: trapdoor,64
+createframed:light_gray_stained_framed_glass_trapdoor,createframed: trapdoor,64
+createframed:lime_stained_framed_glass_trapdoor,createframed: trapdoor,64
+createframed:magenta_stained_framed_glass_trapdoor,createframed: trapdoor,64
+createframed:orange_stained_framed_glass_trapdoor,createframed: trapdoor,64
+createframed:pink_stained_framed_glass_trapdoor,createframed: trapdoor,64
+createframed:purple_stained_framed_glass_trapdoor,createframed: trapdoor,64
+createframed:red_stained_framed_glass_trapdoor,createframed: trapdoor,64
+createframed:tinted_framed_glass_trapdoor,createframed: trapdoor,64
+createframed:white_stained_framed_glass_trapdoor,createframed: trapdoor,64
+createframed:yellow_stained_framed_glass_trapdoor,createframed: trapdoor,64
+design_decor:brass_catwalk,design_decor: duplicates,4
+design_decor:copper_catwalk,design_decor: duplicates,32
+design_decor:copper_lamp,design_decor: duplicates,6
+design_decor:iron_catwalk,design_decor: duplicates,4
+design_decor:metal_sheet_wall,design_decor: duplicates,324
+design_decor:stone_tiles,design_decor: duplicates,1
+design_decor:zinc_catwalk,design_decor: duplicates,4
+design_decor:andesite_castel_brick_stairs,design_decor: stairs,80
+design_decor:andesite_castel_tile_stairs,design_decor: stairs,80
+design_decor:calcite_castel_brick_stairs,design_decor: stairs,80
+design_decor:calcite_castel_tile_stairs,design_decor: stairs,80
+design_decor:deepslate_castel_brick_stairs,design_decor: stairs,80
+design_decor:deepslate_castel_tile_stairs,design_decor: stairs,80
+design_decor:diorite_castel_brick_stairs,design_decor: stairs,80
+design_decor:diorite_castel_tile_stairs,design_decor: stairs,80
+design_decor:dripstone_castel_brick_stairs,design_decor: stairs,80
+design_decor:dripstone_castel_tile_stairs,design_decor: stairs,80
+design_decor:granite_castel_brick_stairs,design_decor: stairs,80
+design_decor:granite_castel_tile_stairs,design_decor: stairs,80
+design_decor:limestone_castel_brick_stairs,design_decor: stairs,80
+design_decor:limestone_castel_tile_stairs,design_decor: stairs,80
+design_decor:tuff_castel_brick_stairs,design_decor: stairs,80
+design_decor:tuff_castel_tile_stairs,design_decor: stairs,80
+design_decor:andesite_castel_brick_wall,design_decor: wall,324
+design_decor:andesite_castel_tile_wall,design_decor: wall,324
+design_decor:calcite_castel_brick_wall,design_decor: wall,324
+design_decor:calcite_castel_tile_wall,design_decor: wall,324
+design_decor:deepslate_castel_brick_wall,design_decor: wall,324
+design_decor:deepslate_castel_tile_wall,design_decor: wall,324
+design_decor:diorite_castel_brick_wall,design_decor: wall,324
+design_decor:diorite_castel_tile_wall,design_decor: wall,324
+design_decor:dripstone_castel_brick_wall,design_decor: wall,324
+design_decor:dripstone_castel_tile_wall,design_decor: wall,324
+design_decor:granite_castel_brick_wall,design_decor: wall,324
+design_decor:granite_castel_tile_wall,design_decor: wall,324
+design_decor:limestone_castel_brick_wall,design_decor: wall,324
+design_decor:limestone_castel_tile_wall,design_decor: wall,324
+design_decor:tuff_castel_brick_wall,design_decor: wall,324
+design_decor:tuff_castel_tile_wall,design_decor: wall,324
+everycomp:af/quark/ancient_bench,everycomp: ancient furniture,256
+everycomp:af/quark/ancient_chair,everycomp: ancient furniture,16
+everycomp:af/quark/ancient_drawer,everycomp: ancient furniture,8
+everycomp:af/quark/ancient_planter_box,everycomp: ancient furniture,32
+everycomp:af/quark/ancient_shelf,everycomp: ancient furniture,32
+everycomp:af/quark/ancient_shutter,everycomp: ancient furniture,256
+everycomp:af/quark/ancient_table,everycomp: ancient furniture,256
+everycomp:ap/quark/ancient_board_slab,everycomp: ancient furniture,6
+everycomp:ap/quark/ancient_board_stairs,everycomp: ancient furniture,80
+everycomp:ap/quark/ancient_board_wall,everycomp: ancient furniture,324
+everycomp:ap/quark/ancient_boards,everycomp: ancient furniture,1
+everycomp:ap/quark/ancient_railing,everycomp: ancient furniture,32
+everycomp:bd/quark/ancient_blinds,everycomp: ancient furniture,16
+everycomp:bd/quark/ancient_picture_frame,everycomp: ancient furniture,52
+everycomp:bd/quark/ancient_trellis,everycomp: ancient furniture,72
+everycomp:c/quark/ancient_window,everycomp: ancient furniture,1
+everycomp:c/quark/ancient_window_pane,everycomp: ancient furniture,32
+everycomp:db/quark/ancient_beam,everycomp: ancient furniture,3
+everycomp:db/quark/ancient_palisade,everycomp: ancient furniture,32
+everycomp:db/quark/ancient_seat,everycomp: ancient furniture,64
+everycomp:db/quark/ancient_support,everycomp: ancient furniture,144
+everycomp:fd/quark/ancient_cabinet,everycomp: ancient furniture,8
+everycomp:hc/quark/ancient_bench,everycomp: ancient furniture,64
+everycomp:hc/quark/ancient_chair,everycomp: ancient furniture,64
+everycomp:hc/quark/ancient_corner_trim,everycomp: ancient furniture,48
+everycomp:hc/quark/ancient_couch,everycomp: ancient furniture,64
+everycomp:hc/quark/ancient_counter_1,everycomp: ancient furniture,16
+everycomp:hc/quark/ancient_counter_2,everycomp: ancient furniture,16
+everycomp:hc/quark/ancient_counter_3,everycomp: ancient furniture,16
+everycomp:hc/quark/ancient_cupboard_1,everycomp: ancient furniture,4
+everycomp:hc/quark/ancient_cupboard_2,everycomp: ancient furniture,4
+everycomp:hc/quark/ancient_desk,everycomp: ancient furniture,8
+everycomp:hc/quark/ancient_dining_bench,everycomp: ancient furniture,32
+everycomp:hc/quark/ancient_drawer_1,everycomp: ancient furniture,16
+everycomp:hc/quark/ancient_drawer_2,everycomp: ancient furniture,16
+everycomp:hc/quark/ancient_drawer_3,everycomp: ancient furniture,16
+everycomp:hc/quark/ancient_drawer_4,everycomp: ancient furniture,16
+everycomp:hc/quark/ancient_fancy_bed,everycomp: ancient furniture,64
+everycomp:hc/quark/ancient_nightstand,everycomp: ancient furniture,8
+everycomp:hc/quark/ancient_pillar_trim,everycomp: ancient furniture,24
+everycomp:hc/quark/ancient_shelf_1,everycomp: ancient furniture,16
+everycomp:hc/quark/ancient_side_table,everycomp: ancient furniture,8
+everycomp:hc/quark/ancient_table,everycomp: ancient furniture,280
+everycomp:sd/quark/ancient_full_drawers_1,everycomp: ancient furniture,4
+everycomp:sd/quark/ancient_full_drawers_2,everycomp: ancient furniture,4
+everycomp:sd/quark/ancient_full_drawers_4,everycomp: ancient furniture,4
+everycomp:sd/quark/ancient_half_drawers_1,everycomp: ancient furniture,4
+everycomp:sd/quark/ancient_half_drawers_2,everycomp: ancient furniture,4
+everycomp:sd/quark/ancient_half_drawers_4,everycomp: ancient furniture,4
+everycomp:sd/quark/ancient_trim,everycomp: ancient furniture,1
+everycomp:tw/quark/ancient_table,everycomp: ancient furniture,64
+everycomp:af/quark/azalea_bench,everycomp: azalea furniture,256
+everycomp:af/quark/azalea_chair,everycomp: azalea furniture,16
+everycomp:af/quark/azalea_drawer,everycomp: azalea furniture,8
+everycomp:af/quark/azalea_planter_box,everycomp: azalea furniture,32
+everycomp:af/quark/azalea_shelf,everycomp: azalea furniture,32
+everycomp:af/quark/azalea_shutter,everycomp: azalea furniture,256
+everycomp:af/quark/azalea_table,everycomp: azalea furniture,256
+everycomp:ap/quark/azalea_board_slab,everycomp: azalea furniture,6
+everycomp:ap/quark/azalea_board_stairs,everycomp: azalea furniture,80
+everycomp:ap/quark/azalea_board_wall,everycomp: azalea furniture,324
+everycomp:ap/quark/azalea_boards,everycomp: azalea furniture,1
+everycomp:ap/quark/azalea_railing,everycomp: azalea furniture,32
+everycomp:bd/quark/azalea_blinds,everycomp: azalea furniture,16
+everycomp:bd/quark/azalea_picture_frame,everycomp: azalea furniture,52
+everycomp:bd/quark/azalea_trellis,everycomp: azalea furniture,72
+everycomp:c/quark/azalea_window,everycomp: azalea furniture,1
+everycomp:c/quark/azalea_window_pane,everycomp: azalea furniture,32
+everycomp:db/quark/azalea_beam,everycomp: azalea furniture,3
+everycomp:db/quark/azalea_palisade,everycomp: azalea furniture,32
+everycomp:db/quark/azalea_seat,everycomp: azalea furniture,64
+everycomp:db/quark/azalea_support,everycomp: azalea furniture,144
+everycomp:fd/quark/azalea_cabinet,everycomp: azalea furniture,8
+everycomp:hc/quark/azalea_bench,everycomp: azalea furniture,64
+everycomp:hc/quark/azalea_chair,everycomp: azalea furniture,64
+everycomp:hc/quark/azalea_corner_trim,everycomp: azalea furniture,48
+everycomp:hc/quark/azalea_couch,everycomp: azalea furniture,64
+everycomp:hc/quark/azalea_counter_1,everycomp: azalea furniture,16
+everycomp:hc/quark/azalea_counter_2,everycomp: azalea furniture,16
+everycomp:hc/quark/azalea_counter_3,everycomp: azalea furniture,16
+everycomp:hc/quark/azalea_cupboard_1,everycomp: azalea furniture,4
+everycomp:hc/quark/azalea_cupboard_2,everycomp: azalea furniture,4
+everycomp:hc/quark/azalea_desk,everycomp: azalea furniture,8
+everycomp:hc/quark/azalea_dining_bench,everycomp: azalea furniture,32
+everycomp:hc/quark/azalea_drawer_1,everycomp: azalea furniture,16
+everycomp:hc/quark/azalea_drawer_2,everycomp: azalea furniture,16
+everycomp:hc/quark/azalea_drawer_3,everycomp: azalea furniture,16
+everycomp:hc/quark/azalea_drawer_4,everycomp: azalea furniture,16
+everycomp:hc/quark/azalea_fancy_bed,everycomp: azalea furniture,64
+everycomp:hc/quark/azalea_nightstand,everycomp: azalea furniture,8
+everycomp:hc/quark/azalea_pillar_trim,everycomp: azalea furniture,24
+everycomp:hc/quark/azalea_shelf_1,everycomp: azalea furniture,16
+everycomp:hc/quark/azalea_side_table,everycomp: azalea furniture,8
+everycomp:hc/quark/azalea_table,everycomp: azalea furniture,280
+everycomp:sd/quark/azalea_full_drawers_1,everycomp: azalea furniture,4
+everycomp:sd/quark/azalea_full_drawers_2,everycomp: azalea furniture,4
+everycomp:sd/quark/azalea_full_drawers_4,everycomp: azalea furniture,4
+everycomp:sd/quark/azalea_half_drawers_1,everycomp: azalea furniture,4
+everycomp:sd/quark/azalea_half_drawers_2,everycomp: azalea furniture,4
+everycomp:sd/quark/azalea_half_drawers_4,everycomp: azalea furniture,4
+everycomp:sd/quark/azalea_trim,everycomp: azalea furniture,1
+everycomp:tw/quark/azalea_table,everycomp: azalea furniture,64
+everycomp:af/quark/blossom_bench,everycomp: blossom furniture,256
+everycomp:af/quark/blossom_chair,everycomp: blossom furniture,16
+everycomp:af/quark/blossom_drawer,everycomp: blossom furniture,8
+everycomp:af/quark/blossom_planter_box,everycomp: blossom furniture,32
+everycomp:af/quark/blossom_shelf,everycomp: blossom furniture,32
+everycomp:af/quark/blossom_shutter,everycomp: blossom furniture,256
+everycomp:af/quark/blossom_table,everycomp: blossom furniture,256
+everycomp:ap/quark/blossom_board_slab,everycomp: blossom furniture,6
+everycomp:ap/quark/blossom_board_stairs,everycomp: blossom furniture,80
+everycomp:ap/quark/blossom_board_wall,everycomp: blossom furniture,324
+everycomp:ap/quark/blossom_boards,everycomp: blossom furniture,1
+everycomp:ap/quark/blossom_railing,everycomp: blossom furniture,32
+everycomp:bd/quark/blossom_blinds,everycomp: blossom furniture,16
+everycomp:bd/quark/blossom_picture_frame,everycomp: blossom furniture,52
+everycomp:bd/quark/blossom_trellis,everycomp: blossom furniture,72
+everycomp:c/quark/blossom_window,everycomp: blossom furniture,1
+everycomp:c/quark/blossom_window_pane,everycomp: blossom furniture,32
+everycomp:db/quark/blossom_beam,everycomp: blossom furniture,3
+everycomp:db/quark/blossom_palisade,everycomp: blossom furniture,32
+everycomp:db/quark/blossom_seat,everycomp: blossom furniture,64
+everycomp:db/quark/blossom_support,everycomp: blossom furniture,144
+everycomp:fd/quark/blossom_cabinet,everycomp: blossom furniture,8
+everycomp:hc/quark/blossom_bench,everycomp: blossom furniture,64
+everycomp:hc/quark/blossom_chair,everycomp: blossom furniture,64
+everycomp:hc/quark/blossom_corner_trim,everycomp: blossom furniture,48
+everycomp:hc/quark/blossom_couch,everycomp: blossom furniture,64
+everycomp:hc/quark/blossom_counter_1,everycomp: blossom furniture,16
+everycomp:hc/quark/blossom_counter_2,everycomp: blossom furniture,16
+everycomp:hc/quark/blossom_counter_3,everycomp: blossom furniture,16
+everycomp:hc/quark/blossom_cupboard_1,everycomp: blossom furniture,4
+everycomp:hc/quark/blossom_cupboard_2,everycomp: blossom furniture,4
+everycomp:hc/quark/blossom_desk,everycomp: blossom furniture,8
+everycomp:hc/quark/blossom_dining_bench,everycomp: blossom furniture,32
+everycomp:hc/quark/blossom_drawer_1,everycomp: blossom furniture,16
+everycomp:hc/quark/blossom_drawer_2,everycomp: blossom furniture,16
+everycomp:hc/quark/blossom_drawer_3,everycomp: blossom furniture,16
+everycomp:hc/quark/blossom_drawer_4,everycomp: blossom furniture,16
+everycomp:hc/quark/blossom_fancy_bed,everycomp: blossom furniture,64
+everycomp:hc/quark/blossom_nightstand,everycomp: blossom furniture,8
+everycomp:hc/quark/blossom_pillar_trim,everycomp: blossom furniture,24
+everycomp:hc/quark/blossom_shelf_1,everycomp: blossom furniture,16
+everycomp:hc/quark/blossom_side_table,everycomp: blossom furniture,8
+everycomp:hc/quark/blossom_table,everycomp: blossom furniture,280
+everycomp:sd/quark/blossom_full_drawers_1,everycomp: blossom furniture,4
+everycomp:sd/quark/blossom_full_drawers_2,everycomp: blossom furniture,4
+everycomp:sd/quark/blossom_full_drawers_4,everycomp: blossom furniture,4
+everycomp:sd/quark/blossom_half_drawers_1,everycomp: blossom furniture,4
+everycomp:sd/quark/blossom_half_drawers_2,everycomp: blossom furniture,4
+everycomp:sd/quark/blossom_half_drawers_4,everycomp: blossom furniture,4
+everycomp:sd/quark/blossom_trim,everycomp: blossom furniture,1
+everycomp:tw/quark/blossom_table,everycomp: blossom furniture,64
+everycomp:af/vinery/cherry_bench,everycomp: cherry furniture,256
+everycomp:af/vinery/cherry_chair,everycomp: cherry furniture,16
+everycomp:af/vinery/cherry_planter_box,everycomp: cherry furniture,32
+everycomp:af/vinery/cherry_shelf,everycomp: cherry furniture,32
+everycomp:af/vinery/cherry_shutter,everycomp: cherry furniture,256
+everycomp:af/vinery/cherry_table,everycomp: cherry furniture,256
+everycomp:ap/vinery/cherry_board_slab,everycomp: cherry furniture,6
+everycomp:ap/vinery/cherry_board_stairs,everycomp: cherry furniture,80
+everycomp:ap/vinery/cherry_board_wall,everycomp: cherry furniture,324
+everycomp:ap/vinery/cherry_boards,everycomp: cherry furniture,1
+everycomp:ap/vinery/cherry_railing,everycomp: cherry furniture,32
+everycomp:bd/vinery/cherry_blinds,everycomp: cherry furniture,16
+everycomp:bd/vinery/cherry_picture_frame,everycomp: cherry furniture,52
+everycomp:bd/vinery/cherry_trellis,everycomp: cherry furniture,72
+everycomp:c/vinery/cherry_window,everycomp: cherry furniture,1
+everycomp:c/vinery/cherry_window_pane,everycomp: cherry furniture,32
+everycomp:db/vinery/cherry_palisade,everycomp: cherry furniture,32
+everycomp:db/vinery/cherry_seat,everycomp: cherry furniture,64
+everycomp:db/vinery/cherry_support,everycomp: cherry furniture,144
+everycomp:hc/vinery/cherry_bench,everycomp: cherry furniture,64
+everycomp:hc/vinery/cherry_chair,everycomp: cherry furniture,64
+everycomp:hc/vinery/cherry_corner_trim,everycomp: cherry furniture,48
+everycomp:hc/vinery/cherry_couch,everycomp: cherry furniture,64
+everycomp:hc/vinery/cherry_counter_1,everycomp: cherry furniture,16
+everycomp:hc/vinery/cherry_counter_2,everycomp: cherry furniture,16
+everycomp:hc/vinery/cherry_counter_3,everycomp: cherry furniture,16
+everycomp:hc/vinery/cherry_cupboard_1,everycomp: cherry furniture,4
+everycomp:hc/vinery/cherry_cupboard_2,everycomp: cherry furniture,4
+everycomp:hc/vinery/cherry_desk,everycomp: cherry furniture,8
+everycomp:hc/vinery/cherry_dining_bench,everycomp: cherry furniture,32
+everycomp:hc/vinery/cherry_drawer_1,everycomp: cherry furniture,16
+everycomp:hc/vinery/cherry_drawer_2,everycomp: cherry furniture,16
+everycomp:hc/vinery/cherry_drawer_3,everycomp: cherry furniture,16
+everycomp:hc/vinery/cherry_drawer_4,everycomp: cherry furniture,16
+everycomp:hc/vinery/cherry_fancy_bed,everycomp: cherry furniture,64
+everycomp:hc/vinery/cherry_nightstand,everycomp: cherry furniture,8
+everycomp:hc/vinery/cherry_pillar_trim,everycomp: cherry furniture,24
+everycomp:hc/vinery/cherry_shelf_1,everycomp: cherry furniture,16
+everycomp:hc/vinery/cherry_side_table,everycomp: cherry furniture,8
+everycomp:hc/vinery/cherry_table,everycomp: cherry furniture,280
+everycomp:lc/vinery/auction_stand_cherry,everycomp: cherry furniture,1
+everycomp:lc/vinery/bookshelf_trader_cherry,everycomp: cherry furniture,4
+everycomp:lc/vinery/shelf_2x2_cherry,everycomp: cherry furniture,4
+everycomp:lc/vinery/shelf_cherry,everycomp: cherry furniture,4
+everycomp:q/vinery/cherry_bookshelf,everycomp: cherry furniture,1
+everycomp:q/vinery/cherry_chest,everycomp: cherry furniture,24
+everycomp:q/vinery/cherry_ladder,everycomp: cherry furniture,8
+everycomp:q/vinery/cherry_post,everycomp: cherry furniture,384
+everycomp:q/vinery/cherry_trapped_chest,everycomp: cherry furniture,24
+everycomp:q/vinery/hollow_cherry_log,everycomp: cherry furniture,6
+everycomp:q/vinery/stripped_cherry_post,everycomp: cherry furniture,384
+everycomp:q/vinery/vertical_cherry_planks,everycomp: cherry furniture,1
+everycomp:sd/vinery/cherry_full_drawers_1,everycomp: cherry furniture,4
+everycomp:sd/vinery/cherry_full_drawers_2,everycomp: cherry furniture,4
+everycomp:sd/vinery/cherry_full_drawers_4,everycomp: cherry furniture,4
+everycomp:sd/vinery/cherry_half_drawers_1,everycomp: cherry furniture,4
+everycomp:sd/vinery/cherry_half_drawers_2,everycomp: cherry furniture,4
+everycomp:sd/vinery/cherry_half_drawers_4,everycomp: cherry furniture,4
+everycomp:sd/vinery/cherry_trim,everycomp: cherry furniture,1
+everycomp:tw/vinery/cherry_table,everycomp: cherry furniture,64
+everycomp:af/upgrade_aquatic/driftwood_bench,everycomp: driftwood furniture,256
+everycomp:af/upgrade_aquatic/driftwood_chair,everycomp: driftwood furniture,16
+everycomp:af/upgrade_aquatic/driftwood_drawer,everycomp: driftwood furniture,8
+everycomp:af/upgrade_aquatic/driftwood_planter_box,everycomp: driftwood furniture,32
+everycomp:af/upgrade_aquatic/driftwood_shelf,everycomp: driftwood furniture,32
+everycomp:af/upgrade_aquatic/driftwood_shutter,everycomp: driftwood furniture,256
+everycomp:af/upgrade_aquatic/driftwood_table,everycomp: driftwood furniture,256
+everycomp:ap/upgrade_aquatic/driftwood_board_slab,everycomp: driftwood furniture,6
+everycomp:ap/upgrade_aquatic/driftwood_board_stairs,everycomp: driftwood furniture,80
+everycomp:ap/upgrade_aquatic/driftwood_board_wall,everycomp: driftwood furniture,324
+everycomp:ap/upgrade_aquatic/driftwood_boards,everycomp: driftwood furniture,1
+everycomp:ap/upgrade_aquatic/driftwood_railing,everycomp: driftwood furniture,32
+everycomp:bd/upgrade_aquatic/driftwood_blinds,everycomp: driftwood furniture,16
+everycomp:bd/upgrade_aquatic/driftwood_picture_frame,everycomp: driftwood furniture,52
+everycomp:bd/upgrade_aquatic/driftwood_trellis,everycomp: driftwood furniture,72
+everycomp:c/upgrade_aquatic/driftwood_window,everycomp: driftwood furniture,1
+everycomp:c/upgrade_aquatic/driftwood_window_pane,everycomp: driftwood furniture,32
+everycomp:db/upgrade_aquatic/driftwood_beam,everycomp: driftwood furniture,3
+everycomp:db/upgrade_aquatic/driftwood_palisade,everycomp: driftwood furniture,32
+everycomp:db/upgrade_aquatic/driftwood_seat,everycomp: driftwood furniture,64
+everycomp:db/upgrade_aquatic/driftwood_support,everycomp: driftwood furniture,144
+everycomp:hc/upgrade_aquatic/driftwood_bench,everycomp: driftwood furniture,64
+everycomp:hc/upgrade_aquatic/driftwood_chair,everycomp: driftwood furniture,64
+everycomp:hc/upgrade_aquatic/driftwood_corner_trim,everycomp: driftwood furniture,48
+everycomp:hc/upgrade_aquatic/driftwood_couch,everycomp: driftwood furniture,64
+everycomp:hc/upgrade_aquatic/driftwood_counter_1,everycomp: driftwood furniture,16
+everycomp:hc/upgrade_aquatic/driftwood_counter_2,everycomp: driftwood furniture,16
+everycomp:hc/upgrade_aquatic/driftwood_counter_3,everycomp: driftwood furniture,16
+everycomp:hc/upgrade_aquatic/driftwood_cupboard_1,everycomp: driftwood furniture,4
+everycomp:hc/upgrade_aquatic/driftwood_cupboard_2,everycomp: driftwood furniture,4
+everycomp:hc/upgrade_aquatic/driftwood_desk,everycomp: driftwood furniture,8
+everycomp:hc/upgrade_aquatic/driftwood_dining_bench,everycomp: driftwood furniture,32
+everycomp:hc/upgrade_aquatic/driftwood_drawer_1,everycomp: driftwood furniture,16
+everycomp:hc/upgrade_aquatic/driftwood_drawer_2,everycomp: driftwood furniture,16
+everycomp:hc/upgrade_aquatic/driftwood_drawer_3,everycomp: driftwood furniture,16
+everycomp:hc/upgrade_aquatic/driftwood_drawer_4,everycomp: driftwood furniture,16
+everycomp:hc/upgrade_aquatic/driftwood_fancy_bed,everycomp: driftwood furniture,64
+everycomp:hc/upgrade_aquatic/driftwood_nightstand,everycomp: driftwood furniture,8
+everycomp:hc/upgrade_aquatic/driftwood_pillar_trim,everycomp: driftwood furniture,24
+everycomp:hc/upgrade_aquatic/driftwood_shelf_1,everycomp: driftwood furniture,16
+everycomp:hc/upgrade_aquatic/driftwood_side_table,everycomp: driftwood furniture,8
+everycomp:hc/upgrade_aquatic/driftwood_table,everycomp: driftwood furniture,280
+everycomp:lc/upgrade_aquatic/auction_stand_driftwood,everycomp: driftwood furniture,1
+everycomp:lc/upgrade_aquatic/bookshelf_trader_driftwood,everycomp: driftwood furniture,4
+everycomp:lc/upgrade_aquatic/shelf_2x2_driftwood,everycomp: driftwood furniture,4
+everycomp:lc/upgrade_aquatic/shelf_driftwood,everycomp: driftwood furniture,4
+everycomp:q/upgrade_aquatic/driftwood_bookshelf,everycomp: driftwood furniture,1
+everycomp:q/upgrade_aquatic/driftwood_chest,everycomp: driftwood furniture,24
+everycomp:q/upgrade_aquatic/driftwood_ladder,everycomp: driftwood furniture,8
+everycomp:q/upgrade_aquatic/driftwood_post,everycomp: driftwood furniture,384
+everycomp:q/upgrade_aquatic/driftwood_trapped_chest,everycomp: driftwood furniture,24
+everycomp:q/upgrade_aquatic/hollow_driftwood_log,everycomp: driftwood furniture,6
+everycomp:q/upgrade_aquatic/stripped_driftwood_post,everycomp: driftwood furniture,384
+everycomp:q/upgrade_aquatic/vertical_driftwood_planks,everycomp: driftwood furniture,1
+everycomp:sd/upgrade_aquatic/driftwood_full_drawers_1,everycomp: driftwood furniture,4
+everycomp:sd/upgrade_aquatic/driftwood_full_drawers_2,everycomp: driftwood furniture,4
+everycomp:sd/upgrade_aquatic/driftwood_full_drawers_4,everycomp: driftwood furniture,4
+everycomp:sd/upgrade_aquatic/driftwood_half_drawers_1,everycomp: driftwood furniture,4
+everycomp:sd/upgrade_aquatic/driftwood_half_drawers_2,everycomp: driftwood furniture,4
+everycomp:sd/upgrade_aquatic/driftwood_half_drawers_4,everycomp: driftwood furniture,4
+everycomp:sd/upgrade_aquatic/driftwood_trim,everycomp: driftwood furniture,1
+everycomp:tw/upgrade_aquatic/driftwood_table,everycomp: driftwood furniture,64
+everycomp:q/architects_palette/twisted_hedge,everycomp: hedges and leaf sets,64
+everycomp:q/architects_palette/twisted_leaf_carpet,everycomp: hedges and leaf sets,1
+everycomp:q/fruitsdelight/apple_hedge,everycomp: hedges and leaf sets,64
+everycomp:q/fruitsdelight/apple_leaf_carpet,everycomp: hedges and leaf sets,1
+everycomp:q/fruitsdelight/bayberry_hedge,everycomp: hedges and leaf sets,64
+everycomp:q/fruitsdelight/bayberry_leaf_carpet,everycomp: hedges and leaf sets,1
+everycomp:q/fruitsdelight/durian_hedge,everycomp: hedges and leaf sets,64
+everycomp:q/fruitsdelight/durian_leaf_carpet,everycomp: hedges and leaf sets,1
+everycomp:q/fruitsdelight/fig_hedge,everycomp: hedges and leaf sets,64
+everycomp:q/fruitsdelight/fig_leaf_carpet,everycomp: hedges and leaf sets,1
+everycomp:q/fruitsdelight/hawberry_hedge,everycomp: hedges and leaf sets,64
+everycomp:q/fruitsdelight/hawberry_leaf_carpet,everycomp: hedges and leaf sets,1
+everycomp:q/fruitsdelight/kiwi_hedge,everycomp: hedges and leaf sets,64
+everycomp:q/fruitsdelight/kiwi_leaf_carpet,everycomp: hedges and leaf sets,1
+everycomp:q/fruitsdelight/lychee_hedge,everycomp: hedges and leaf sets,64
+everycomp:q/fruitsdelight/lychee_leaf_carpet,everycomp: hedges and leaf sets,1
+everycomp:q/fruitsdelight/mango_hedge,everycomp: hedges and leaf sets,64
+everycomp:q/fruitsdelight/mango_leaf_carpet,everycomp: hedges and leaf sets,1
+everycomp:q/fruitsdelight/mangosteen_hedge,everycomp: hedges and leaf sets,64
+everycomp:q/fruitsdelight/mangosteen_leaf_carpet,everycomp: hedges and leaf sets,1
+everycomp:q/fruitsdelight/orange_hedge,everycomp: hedges and leaf sets,64
+everycomp:q/fruitsdelight/orange_leaf_carpet,everycomp: hedges and leaf sets,1
+everycomp:q/fruitsdelight/peach_hedge,everycomp: hedges and leaf sets,64
+everycomp:q/fruitsdelight/peach_leaf_carpet,everycomp: hedges and leaf sets,1
+everycomp:q/fruitsdelight/pear_hedge,everycomp: hedges and leaf sets,64
+everycomp:q/fruitsdelight/pear_leaf_carpet,everycomp: hedges and leaf sets,1
+everycomp:q/fruitsdelight/persimmon_hedge,everycomp: hedges and leaf sets,64
+everycomp:q/fruitsdelight/persimmon_leaf_carpet,everycomp: hedges and leaf sets,1
+everycomp:q/vinery/apple_hedge,everycomp: hedges and leaf sets,64
+everycomp:q/vinery/apple_leaf_carpet,everycomp: hedges and leaf sets,1
+everycomp:q/vinery/cherry_hedge,everycomp: hedges and leaf sets,64
+everycomp:q/vinery/cherry_leaf_carpet,everycomp: hedges and leaf sets,1
+everycomp:q/vinery/grapevine_hedge,everycomp: hedges and leaf sets,64
+everycomp:q/vinery/grapevine_leaf_carpet,everycomp: hedges and leaf sets,1
+everycomp:af/create_dd/smoked_bench,everycomp: smoked furniture,256
+everycomp:af/create_dd/smoked_chair,everycomp: smoked furniture,16
+everycomp:af/create_dd/smoked_drawer,everycomp: smoked furniture,8
+everycomp:af/create_dd/smoked_planter_box,everycomp: smoked furniture,32
+everycomp:af/create_dd/smoked_shelf,everycomp: smoked furniture,32
+everycomp:af/create_dd/smoked_shutter,everycomp: smoked furniture,256
+everycomp:af/create_dd/smoked_table,everycomp: smoked furniture,256
+everycomp:ap/create_dd/smoked_board_slab,everycomp: smoked furniture,6
+everycomp:ap/create_dd/smoked_board_stairs,everycomp: smoked furniture,80
+everycomp:ap/create_dd/smoked_board_wall,everycomp: smoked furniture,324
+everycomp:ap/create_dd/smoked_boards,everycomp: smoked furniture,1
+everycomp:ap/create_dd/smoked_railing,everycomp: smoked furniture,32
+everycomp:bd/create_dd/smoked_blinds,everycomp: smoked furniture,16
+everycomp:bd/create_dd/smoked_picture_frame,everycomp: smoked furniture,52
+everycomp:bd/create_dd/smoked_trellis,everycomp: smoked furniture,72
+everycomp:c/create_dd/smoked_window,everycomp: smoked furniture,1
+everycomp:c/create_dd/smoked_window_pane,everycomp: smoked furniture,32
+everycomp:db/create_dd/smoked_beam,everycomp: smoked furniture,3
+everycomp:db/create_dd/smoked_palisade,everycomp: smoked furniture,32
+everycomp:db/create_dd/smoked_seat,everycomp: smoked furniture,64
+everycomp:db/create_dd/smoked_support,everycomp: smoked furniture,144
+everycomp:dd/create_dd/short_smoked_door,everycomp: smoked furniture,64
+everycomp:dd/create_dd/tall_smoked_door,everycomp: smoked furniture,192
+everycomp:fd/create_dd/smoked_cabinet,everycomp: smoked furniture,8
+everycomp:hc/create_dd/smoked_bench,everycomp: smoked furniture,64
+everycomp:hc/create_dd/smoked_chair,everycomp: smoked furniture,64
+everycomp:hc/create_dd/smoked_corner_trim,everycomp: smoked furniture,48
+everycomp:hc/create_dd/smoked_couch,everycomp: smoked furniture,64
+everycomp:hc/create_dd/smoked_counter_1,everycomp: smoked furniture,16
+everycomp:hc/create_dd/smoked_counter_2,everycomp: smoked furniture,16
+everycomp:hc/create_dd/smoked_counter_3,everycomp: smoked furniture,16
+everycomp:hc/create_dd/smoked_cupboard_1,everycomp: smoked furniture,4
+everycomp:hc/create_dd/smoked_cupboard_2,everycomp: smoked furniture,4
+everycomp:hc/create_dd/smoked_desk,everycomp: smoked furniture,8
+everycomp:hc/create_dd/smoked_dining_bench,everycomp: smoked furniture,32
+everycomp:hc/create_dd/smoked_drawer_1,everycomp: smoked furniture,16
+everycomp:hc/create_dd/smoked_drawer_2,everycomp: smoked furniture,16
+everycomp:hc/create_dd/smoked_drawer_3,everycomp: smoked furniture,16
+everycomp:hc/create_dd/smoked_drawer_4,everycomp: smoked furniture,16
+everycomp:hc/create_dd/smoked_fancy_bed,everycomp: smoked furniture,64
+everycomp:hc/create_dd/smoked_nightstand,everycomp: smoked furniture,8
+everycomp:hc/create_dd/smoked_pillar_trim,everycomp: smoked furniture,24
+everycomp:hc/create_dd/smoked_shelf_1,everycomp: smoked furniture,16
+everycomp:hc/create_dd/smoked_side_table,everycomp: smoked furniture,8
+everycomp:hc/create_dd/smoked_table,everycomp: smoked furniture,280
+everycomp:lc/create_dd/auction_stand_smoked,everycomp: smoked furniture,1
+everycomp:lc/create_dd/bookshelf_trader_smoked,everycomp: smoked furniture,4
+everycomp:lc/create_dd/shelf_2x2_smoked,everycomp: smoked furniture,4
+everycomp:lc/create_dd/shelf_smoked,everycomp: smoked furniture,4
+everycomp:q/create_dd/hollow_smoked_log,everycomp: smoked furniture,6
+everycomp:q/create_dd/smoked_bookshelf,everycomp: smoked furniture,1
+everycomp:q/create_dd/smoked_chest,everycomp: smoked furniture,24
+everycomp:q/create_dd/smoked_ladder,everycomp: smoked furniture,8
+everycomp:q/create_dd/smoked_post,everycomp: smoked furniture,384
+everycomp:q/create_dd/smoked_trapped_chest,everycomp: smoked furniture,24
+everycomp:q/create_dd/stripped_smoked_post,everycomp: smoked furniture,384
+everycomp:q/create_dd/vertical_smoked_planks,everycomp: smoked furniture,1
+everycomp:sd/create_dd/smoked_full_drawers_1,everycomp: smoked furniture,4
+everycomp:sd/create_dd/smoked_full_drawers_2,everycomp: smoked furniture,4
+everycomp:sd/create_dd/smoked_full_drawers_4,everycomp: smoked furniture,4
+everycomp:sd/create_dd/smoked_half_drawers_1,everycomp: smoked furniture,4
+everycomp:sd/create_dd/smoked_half_drawers_2,everycomp: smoked furniture,4
+everycomp:sd/create_dd/smoked_half_drawers_4,everycomp: smoked furniture,4
+everycomp:sd/create_dd/smoked_trim,everycomp: smoked furniture,1
+everycomp:tw/create_dd/smoked_table,everycomp: smoked furniture,64
+everycomp:af/architects_palette/twisted_bench,everycomp: twisted furniture,256
+everycomp:af/architects_palette/twisted_chair,everycomp: twisted furniture,16
+everycomp:af/architects_palette/twisted_drawer,everycomp: twisted furniture,8
+everycomp:af/architects_palette/twisted_planter_box,everycomp: twisted furniture,32
+everycomp:af/architects_palette/twisted_shelf,everycomp: twisted furniture,32
+everycomp:af/architects_palette/twisted_shutter,everycomp: twisted furniture,256
+everycomp:af/architects_palette/twisted_table,everycomp: twisted furniture,256
+everycomp:bd/architects_palette/twisted_blinds,everycomp: twisted furniture,16
+everycomp:bd/architects_palette/twisted_picture_frame,everycomp: twisted furniture,52
+everycomp:bd/architects_palette/twisted_trellis,everycomp: twisted furniture,72
+everycomp:c/architects_palette/twisted_window,everycomp: twisted furniture,1
+everycomp:c/architects_palette/twisted_window_pane,everycomp: twisted furniture,32
+everycomp:db/architects_palette/twisted_beam,everycomp: twisted furniture,3
+everycomp:db/architects_palette/twisted_palisade,everycomp: twisted furniture,32
+everycomp:db/architects_palette/twisted_seat,everycomp: twisted furniture,64
+everycomp:db/architects_palette/twisted_support,everycomp: twisted furniture,144
+everycomp:fd/architects_palette/twisted_cabinet,everycomp: twisted furniture,8
+everycomp:hc/architects_palette/twisted_bench,everycomp: twisted furniture,64
+everycomp:hc/architects_palette/twisted_chair,everycomp: twisted furniture,64
+everycomp:hc/architects_palette/twisted_corner_trim,everycomp: twisted furniture,48
+everycomp:hc/architects_palette/twisted_couch,everycomp: twisted furniture,64
+everycomp:hc/architects_palette/twisted_counter_1,everycomp: twisted furniture,16
+everycomp:hc/architects_palette/twisted_counter_2,everycomp: twisted furniture,16
+everycomp:hc/architects_palette/twisted_counter_3,everycomp: twisted furniture,16
+everycomp:hc/architects_palette/twisted_cupboard_1,everycomp: twisted furniture,4
+everycomp:hc/architects_palette/twisted_cupboard_2,everycomp: twisted furniture,4
+everycomp:hc/architects_palette/twisted_desk,everycomp: twisted furniture,8
+everycomp:hc/architects_palette/twisted_dining_bench,everycomp: twisted furniture,32
+everycomp:hc/architects_palette/twisted_drawer_1,everycomp: twisted furniture,16
+everycomp:hc/architects_palette/twisted_drawer_2,everycomp: twisted furniture,16
+everycomp:hc/architects_palette/twisted_drawer_3,everycomp: twisted furniture,16
+everycomp:hc/architects_palette/twisted_drawer_4,everycomp: twisted furniture,16
+everycomp:hc/architects_palette/twisted_fancy_bed,everycomp: twisted furniture,64
+everycomp:hc/architects_palette/twisted_nightstand,everycomp: twisted furniture,8
+everycomp:hc/architects_palette/twisted_pillar_trim,everycomp: twisted furniture,24
+everycomp:hc/architects_palette/twisted_shelf_1,everycomp: twisted furniture,16
+everycomp:hc/architects_palette/twisted_side_table,everycomp: twisted furniture,8
+everycomp:hc/architects_palette/twisted_table,everycomp: twisted furniture,280
+everycomp:lc/architects_palette/auction_stand_twisted,everycomp: twisted furniture,1
+everycomp:lc/architects_palette/bookshelf_trader_twisted,everycomp: twisted furniture,4
+everycomp:lc/architects_palette/shelf_2x2_twisted,everycomp: twisted furniture,4
+everycomp:lc/architects_palette/shelf_twisted,everycomp: twisted furniture,4
+everycomp:q/architects_palette/hollow_twisted_log,everycomp: twisted furniture,6
+everycomp:q/architects_palette/stripped_twisted_post,everycomp: twisted furniture,384
+everycomp:q/architects_palette/twisted_bookshelf,everycomp: twisted furniture,1
+everycomp:q/architects_palette/twisted_chest,everycomp: twisted furniture,24
+everycomp:q/architects_palette/twisted_ladder,everycomp: twisted furniture,8
+everycomp:q/architects_palette/twisted_post,everycomp: twisted furniture,384
+everycomp:q/architects_palette/twisted_trapped_chest,everycomp: twisted furniture,24
+everycomp:q/architects_palette/vertical_twisted_planks,everycomp: twisted furniture,1
+everycomp:sd/architects_palette/twisted_full_drawers_1,everycomp: twisted furniture,4
+everycomp:sd/architects_palette/twisted_full_drawers_2,everycomp: twisted furniture,4
+everycomp:sd/architects_palette/twisted_full_drawers_4,everycomp: twisted furniture,4
+everycomp:sd/architects_palette/twisted_half_drawers_1,everycomp: twisted furniture,4
+everycomp:sd/architects_palette/twisted_half_drawers_2,everycomp: twisted furniture,4
+everycomp:sd/architects_palette/twisted_half_drawers_4,everycomp: twisted furniture,4
+everycomp:sd/architects_palette/twisted_trim,everycomp: twisted furniture,1
+everycomp:tw/architects_palette/twisted_table,everycomp: twisted furniture,64
+handcrafted:acacia_bench,handcrafted: bench,64
+handcrafted:birch_bench,handcrafted: bench,64
+handcrafted:crimson_bench,handcrafted: bench,64
+handcrafted:dark_oak_bench,handcrafted: bench,64
+handcrafted:jungle_bench,handcrafted: bench,64
+handcrafted:mangrove_bench,handcrafted: bench,64
+handcrafted:oak_bench,handcrafted: bench,64
+handcrafted:spruce_bench,handcrafted: bench,64
+handcrafted:warped_bench,handcrafted: bench,64
+handcrafted:acacia_chair,handcrafted: chair,64
+handcrafted:birch_chair,handcrafted: chair,64
+handcrafted:crimson_chair,handcrafted: chair,64
+handcrafted:dark_oak_chair,handcrafted: chair,64
+handcrafted:jungle_chair,handcrafted: chair,64
+handcrafted:mangrove_chair,handcrafted: chair,64
+handcrafted:oak_chair,handcrafted: chair,64
+handcrafted:spruce_chair,handcrafted: chair,64
+handcrafted:warped_chair,handcrafted: chair,64
+handcrafted:acacia_table,handcrafted: table,280
+handcrafted:birch_table,handcrafted: table,280
+handcrafted:crimson_table,handcrafted: table,280
+handcrafted:dark_oak_table,handcrafted: table,280
+handcrafted:jungle_table,handcrafted: table,280
+handcrafted:mangrove_table,handcrafted: table,280
+handcrafted:oak_table,handcrafted: table,280
+handcrafted:spruce_table,handcrafted: table,280
+handcrafted:warped_table,handcrafted: table,280
+immersive_weathering:charred_vertical_slab,immersive_weathering: vertical slab,60
+immersive_weathering:cracked_brick_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:cracked_deepslate_brick_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:cracked_deepslate_tile_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:cracked_end_stone_brick_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:cracked_nether_brick_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:cracked_polished_blackstone_brick_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:cracked_prismarine_brick_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:cracked_stone_brick_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:cut_iron_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:exposed_cut_iron_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:exposed_plate_iron_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:mossy_brick_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:mossy_stone_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:rusted_cut_iron_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:rusted_plate_iron_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:sandy_cobblestone_vertical_slab,immersive_weathering: vertical slab,220
+immersive_weathering:sandy_stone_brick_vertical_slab,immersive_weathering: vertical slab,220
+immersive_weathering:sandy_stone_vertical_slab,immersive_weathering: vertical slab,220
+immersive_weathering:snow_brick_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:snowy_cobblestone_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:snowy_stone_brick_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:snowy_stone_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:waxed_cut_iron_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:waxed_exposed_cut_iron_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:waxed_exposed_plate_iron_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:waxed_plate_iron_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:waxed_rusted_cut_iron_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:waxed_rusted_plate_iron_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:waxed_weathered_cut_iron_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:waxed_weathered_plate_iron_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:weathered_cut_iron_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:weathered_plate_iron_vertical_slab,immersive_weathering: vertical slab,10
+immersive_weathering:cracked_deepslate_brick_wall,immersive_weathering: wall,324
+immersive_weathering:cracked_deepslate_tile_wall,immersive_weathering: wall,324
+immersive_weathering:cracked_end_stone_brick_wall,immersive_weathering: wall,324
+immersive_weathering:cracked_polished_blackstone_brick_wall,immersive_weathering: wall,324
+immersive_weathering:cracked_prismarine_brick_wall,immersive_weathering: wall,324
+immersive_weathering:cracked_stone_brick_wall,immersive_weathering: wall,324
+immersive_weathering:dark_prismarine_wall,immersive_weathering: wall,324
+immersive_weathering:mossy_stone_wall,immersive_weathering: wall,324
+immersive_weathering:prismarine_brick_wall,immersive_weathering: wall,324
+immersive_weathering:stone_wall,immersive_weathering: wall,972
+quark:andesite_bricks_stairs,quark: stairs,80
+quark:blackstone_bricks_stairs,quark: stairs,80
+quark:calcite_bricks_stairs,quark: stairs,80
+quark:calcite_stairs,quark: stairs,80
+quark:cobblestone_bricks_stairs,quark: stairs,80
+quark:diorite_bricks_stairs,quark: stairs,80
+quark:dripstone_block_stairs,quark: stairs,80
+quark:dripstone_bricks_stairs,quark: stairs,80
+quark:granite_bricks_stairs,quark: stairs,80
+quark:limestone_bricks_stairs,quark: stairs,80
+quark:limestone_stairs,quark: stairs,80
+quark:mossy_cobblestone_bricks_stairs,quark: stairs,80
+quark:netherrack_bricks_stairs,quark: stairs,80
+quark:polished_calcite_stairs,quark: stairs,80
+quark:polished_dripstone_stairs,quark: stairs,80
+quark:polished_limestone_stairs,quark: stairs,80
+quark:polished_tuff_stairs,quark: stairs,80
+quark:red_sandstone_bricks_stairs,quark: stairs,80
+quark:sandstone_bricks_stairs,quark: stairs,80
+quark:smooth_soul_sandstone_stairs,quark: stairs,80
+quark:soul_sandstone_bricks_stairs,quark: stairs,80
+quark:soul_sandstone_stairs,quark: stairs,80
+quark:tuff_bricks_stairs,quark: stairs,80
+quark:tuff_stairs,quark: stairs,80
+quark:acacia_vertical_slab,quark: vertical slab,10
+quark:ancient_planks_vertical_slab,quark: vertical slab,10
+quark:andesite_bricks_vertical_slab,quark: vertical slab,10
+quark:andesite_vertical_slab,quark: vertical slab,10
+quark:azalea_planks_vertical_slab,quark: vertical slab,10
+quark:bamboo_planks_vertical_slab,quark: vertical slab,10
+quark:birch_vertical_slab,quark: vertical slab,10
+quark:black_shingles_vertical_slab,quark: vertical slab,10
+quark:blackstone_bricks_vertical_slab,quark: vertical slab,10
+quark:blackstone_vertical_slab,quark: vertical slab,10
+quark:blossom_planks_vertical_slab,quark: vertical slab,10
+quark:blue_nether_bricks_vertical_slab,quark: vertical slab,10
+quark:blue_shingles_vertical_slab,quark: vertical slab,10
+quark:brick_vertical_slab,quark: vertical slab,10
+quark:brown_shingles_vertical_slab,quark: vertical slab,10
+quark:calcite_bricks_vertical_slab,quark: vertical slab,10
+quark:calcite_vertical_slab,quark: vertical slab,10
+quark:cobbled_deepslate_vertical_slab,quark: vertical slab,10
+quark:cobblestone_bricks_vertical_slab,quark: vertical slab,10
+quark:cobblestone_vertical_slab,quark: vertical slab,10
+quark:crimson_vertical_slab,quark: vertical slab,10
+quark:cut_copper_vertical_slab,quark: vertical slab,10
+quark:cut_red_sandstone_vertical_slab,quark: vertical slab,10
+quark:cut_sandstone_vertical_slab,quark: vertical slab,10
+quark:cut_soul_sandstone_vertical_slab,quark: vertical slab,10
+quark:cyan_shingles_vertical_slab,quark: vertical slab,10
+quark:dark_oak_vertical_slab,quark: vertical slab,10
+quark:dark_prismarine_vertical_slab,quark: vertical slab,10
+quark:deepslate_brick_vertical_slab,quark: vertical slab,10
+quark:deepslate_tile_vertical_slab,quark: vertical slab,10
+quark:diorite_bricks_vertical_slab,quark: vertical slab,10
+quark:diorite_vertical_slab,quark: vertical slab,10
+quark:dirt_bricks_vertical_slab,quark: vertical slab,10
+quark:dripstone_block_vertical_slab,quark: vertical slab,10
+quark:dripstone_bricks_vertical_slab,quark: vertical slab,10
+quark:duskbound_block_vertical_slab,quark: vertical slab,10
+quark:end_stone_brick_vertical_slab,quark: vertical slab,10
+quark:exposed_cut_copper_vertical_slab,quark: vertical slab,10
+quark:granite_bricks_vertical_slab,quark: vertical slab,10
+quark:granite_vertical_slab,quark: vertical slab,10
+quark:gray_shingles_vertical_slab,quark: vertical slab,10
+quark:green_shingles_vertical_slab,quark: vertical slab,10
+quark:iron_plate_vertical_slab,quark: vertical slab,10
+quark:jasper_bricks_vertical_slab,quark: vertical slab,10
+quark:jasper_vertical_slab,quark: vertical slab,10
+quark:jungle_vertical_slab,quark: vertical slab,10
+quark:light_blue_shingles_vertical_slab,quark: vertical slab,10
+quark:light_gray_shingles_vertical_slab,quark: vertical slab,10
+quark:lime_shingles_vertical_slab,quark: vertical slab,10
+quark:limestone_bricks_vertical_slab,quark: vertical slab,10
+quark:limestone_vertical_slab,quark: vertical slab,10
+quark:magenta_shingles_vertical_slab,quark: vertical slab,10
+quark:mangrove_vertical_slab,quark: vertical slab,10
+quark:midori_block_vertical_slab,quark: vertical slab,10
+quark:mossy_cobblestone_bricks_vertical_slab,quark: vertical slab,10
+quark:mossy_cobblestone_vertical_slab,quark: vertical slab,10
+quark:mossy_stone_brick_vertical_slab,quark: vertical slab,10
+quark:mud_brick_vertical_slab,quark: vertical slab,10
+quark:myalite_bricks_vertical_slab,quark: vertical slab,10
+quark:myalite_vertical_slab,quark: vertical slab,10
+quark:nether_brick_vertical_slab,quark: vertical slab,10
+quark:netherrack_bricks_vertical_slab,quark: vertical slab,10
+quark:oak_vertical_slab,quark: vertical slab,10
+quark:orange_shingles_vertical_slab,quark: vertical slab,10
+quark:oxidized_cut_copper_vertical_slab,quark: vertical slab,10
+quark:permafrost_bricks_vertical_slab,quark: vertical slab,10
+quark:permafrost_vertical_slab,quark: vertical slab,10
+quark:pink_shingles_vertical_slab,quark: vertical slab,10
+quark:polished_andesite_vertical_slab,quark: vertical slab,10
+quark:polished_blackstone_brick_vertical_slab,quark: vertical slab,10
+quark:polished_blackstone_vertical_slab,quark: vertical slab,10
+quark:polished_calcite_vertical_slab,quark: vertical slab,10
+quark:polished_deepslate_vertical_slab,quark: vertical slab,10
+quark:polished_diorite_vertical_slab,quark: vertical slab,10
+quark:polished_dripstone_vertical_slab,quark: vertical slab,10
+quark:polished_granite_vertical_slab,quark: vertical slab,10
+quark:polished_jasper_vertical_slab,quark: vertical slab,10
+quark:polished_limestone_vertical_slab,quark: vertical slab,10
+quark:polished_myalite_vertical_slab,quark: vertical slab,10
+quark:polished_shale_vertical_slab,quark: vertical slab,10
+quark:polished_tuff_vertical_slab,quark: vertical slab,10
+quark:prismarine_brick_vertical_slab,quark: vertical slab,10
+quark:prismarine_vertical_slab,quark: vertical slab,10
+quark:purple_shingles_vertical_slab,quark: vertical slab,10
+quark:purpur_vertical_slab,quark: vertical slab,10
+quark:quartz_vertical_slab,quark: vertical slab,10
+quark:raw_copper_bricks_vertical_slab,quark: vertical slab,10
+quark:raw_gold_bricks_vertical_slab,quark: vertical slab,10
+quark:raw_iron_bricks_vertical_slab,quark: vertical slab,10
+quark:red_nether_brick_vertical_slab,quark: vertical slab,10
+quark:red_sandstone_bricks_vertical_slab,quark: vertical slab,10
+quark:red_sandstone_vertical_slab,quark: vertical slab,10
+quark:red_shingles_vertical_slab,quark: vertical slab,10
+quark:rusty_iron_plate_vertical_slab,quark: vertical slab,10
+quark:sandstone_bricks_vertical_slab,quark: vertical slab,10
+quark:sandstone_vertical_slab,quark: vertical slab,10
+quark:shale_bricks_vertical_slab,quark: vertical slab,10
+quark:shale_vertical_slab,quark: vertical slab,10
+quark:shingles_vertical_slab,quark: vertical slab,10
+quark:smooth_quartz_vertical_slab,quark: vertical slab,10
+quark:smooth_red_sandstone_vertical_slab,quark: vertical slab,10
+quark:smooth_sandstone_vertical_slab,quark: vertical slab,10
+quark:smooth_soul_sandstone_vertical_slab,quark: vertical slab,10
+quark:smooth_stone_vertical_slab,quark: vertical slab,10
+quark:soul_sandstone_bricks_vertical_slab,quark: vertical slab,10
+quark:soul_sandstone_vertical_slab,quark: vertical slab,10
+quark:spruce_vertical_slab,quark: vertical slab,10
+quark:stone_brick_vertical_slab,quark: vertical slab,10
+quark:stone_vertical_slab,quark: vertical slab,10
+quark:thatch_vertical_slab,quark: vertical slab,10
+quark:tuff_bricks_vertical_slab,quark: vertical slab,10
+quark:tuff_vertical_slab,quark: vertical slab,10
+quark:warped_vertical_slab,quark: vertical slab,10
+quark:waxed_cut_copper_vertical_slab,quark: vertical slab,10
+quark:waxed_exposed_cut_copper_vertical_slab,quark: vertical slab,10
+quark:waxed_oxidized_cut_copper_vertical_slab,quark: vertical slab,10
+quark:waxed_weathered_cut_copper_vertical_slab,quark: vertical slab,10
+quark:weathered_cut_copper_vertical_slab,quark: vertical slab,10
+quark:white_shingles_vertical_slab,quark: vertical slab,10
+quark:yellow_shingles_vertical_slab,quark: vertical slab,10
+quark:andesite_bricks_wall,quark: wall,324
+quark:blackstone_bricks_wall,quark: wall,324
+quark:calcite_bricks_wall,quark: wall,324
+quark:calcite_wall,quark: wall,324
+quark:cobblestone_bricks_wall,quark: wall,324
+quark:diorite_bricks_wall,quark: wall,324
+quark:dripstone_block_wall,quark: wall,324
+quark:dripstone_bricks_wall,quark: wall,324
+quark:granite_bricks_wall,quark: wall,324
+quark:limestone_bricks_wall,quark: wall,324
+quark:limestone_wall,quark: wall,324
+quark:mossy_cobblestone_bricks_wall,quark: wall,324
+quark:netherrack_bricks_wall,quark: wall,324
+quark:red_sandstone_bricks_wall,quark: wall,324
+quark:sandstone_bricks_wall,quark: wall,324
+quark:soul_sandstone_bricks_wall,quark: wall,324
+quark:soul_sandstone_wall,quark: wall,324
+quark:tuff_bricks_wall,quark: wall,324
+quark:tuff_wall,quark: wall,324
+redeco:acacia_bench,redeco: bench,136
+redeco:birch_bench,redeco: bench,136
+redeco:crimson_bench,redeco: bench,136
+redeco:dark_oak_bench,redeco: bench,136
+redeco:jungle_bench,redeco: bench,136
+redeco:mangrove_bench,redeco: bench,136
+redeco:oak_bench,redeco: bench,136
+redeco:spruce_bench,redeco: bench,136
+redeco:warped_bench,redeco: bench,136
+redeco:acacia_cabinet,redeco: cabinet,8
+redeco:birch_cabinet,redeco: cabinet,8
+redeco:crimson_cabinet,redeco: cabinet,8
+redeco:dark_oak_cabinet,redeco: cabinet,8
+redeco:jungle_cabinet,redeco: cabinet,8
+redeco:mangrove_cabinet,redeco: cabinet,8
+redeco:oak_cabinet,redeco: cabinet,8
+redeco:spruce_cabinet,redeco: cabinet,8
+redeco:warped_cabinet,redeco: cabinet,8
+redeco:acacia_chair,redeco: chair,952
+redeco:birch_chair,redeco: chair,952
+redeco:crimson_chair,redeco: chair,952
+redeco:dark_oak_chair,redeco: chair,952
+redeco:jungle_chair,redeco: chair,952
+redeco:mangrove_chair,redeco: chair,952
+redeco:oak_chair,redeco: chair,952
+redeco:spruce_chair,redeco: chair,952
+redeco:warped_chair,redeco: chair,952
+redeco:black_lamp,redeco: lamp,12
+redeco:blue_lamp,redeco: lamp,12
+redeco:brown_lamp,redeco: lamp,12
+redeco:cyan_lamp,redeco: lamp,12
+redeco:gray_lamp,redeco: lamp,12
+redeco:green_lamp,redeco: lamp,12
+redeco:light_blue_lamp,redeco: lamp,12
+redeco:light_gray_lamp,redeco: lamp,12
+redeco:lime_lamp,redeco: lamp,12
+redeco:magenta_lamp,redeco: lamp,12
+redeco:orange_lamp,redeco: lamp,12
+redeco:pink_lamp,redeco: lamp,12
+redeco:purple_lamp,redeco: lamp,12
+redeco:red_lamp,redeco: lamp,12
+redeco:white_lamp,redeco: lamp,12
+redeco:yellow_lamp,redeco: lamp,12
+redeco:black_pet_bed,redeco: pet_bed,8
+redeco:blue_pet_bed,redeco: pet_bed,8
+redeco:brown_pet_bed,redeco: pet_bed,8
+redeco:cyan_pet_bed,redeco: pet_bed,8
+redeco:gray_pet_bed,redeco: pet_bed,8
+redeco:green_pet_bed,redeco: pet_bed,8
+redeco:light_blue_pet_bed,redeco: pet_bed,8
+redeco:light_gray_pet_bed,redeco: pet_bed,8
+redeco:lime_pet_bed,redeco: pet_bed,8
+redeco:magenta_pet_bed,redeco: pet_bed,8
+redeco:orange_pet_bed,redeco: pet_bed,8
+redeco:pink_pet_bed,redeco: pet_bed,8
+redeco:purple_pet_bed,redeco: pet_bed,8
+redeco:red_pet_bed,redeco: pet_bed,8
+redeco:white_pet_bed,redeco: pet_bed,8
+redeco:yellow_pet_bed,redeco: pet_bed,8
+redeco:acacia_side_table,redeco: side_table,16
+redeco:birch_side_table,redeco: side_table,16
+redeco:crimson_side_table,redeco: side_table,16
+redeco:dark_oak_side_table,redeco: side_table,16
+redeco:jungle_side_table,redeco: side_table,16
+redeco:mangrove_side_table,redeco: side_table,16
+redeco:oak_side_table,redeco: side_table,16
+redeco:spruce_side_table,redeco: side_table,16
+redeco:warped_side_table,redeco: side_table,16
+redeco:black_sofa,redeco: sofa,80
+redeco:blue_sofa,redeco: sofa,80
+redeco:brown_sofa,redeco: sofa,80
+redeco:cyan_sofa,redeco: sofa,80
+redeco:gray_sofa,redeco: sofa,80
+redeco:green_sofa,redeco: sofa,80
+redeco:light_blue_sofa,redeco: sofa,80
+redeco:light_gray_sofa,redeco: sofa,80
+redeco:lime_sofa,redeco: sofa,80
+redeco:magenta_sofa,redeco: sofa,80
+redeco:orange_sofa,redeco: sofa,80
+redeco:pink_sofa,redeco: sofa,80
+redeco:purple_sofa,redeco: sofa,80
+redeco:red_sofa,redeco: sofa,80
+redeco:white_sofa,redeco: sofa,80
+redeco:yellow_sofa,redeco: sofa,80
+redeco:acacia_table,redeco: table,32
+redeco:birch_table,redeco: table,32
+redeco:crimson_table,redeco: table,32
+redeco:dark_oak_table,redeco: table,32
+redeco:jungle_table,redeco: table,32
+redeco:mangrove_table,redeco: table,32
+redeco:oak_table,redeco: table,32
+redeco:spruce_table,redeco: table,32
+redeco:warped_table,redeco: table,32
+securitycraft:reinforced_acacia_button,securitycraft: other shapes,24
+securitycraft:reinforced_acacia_log,securitycraft: other shapes,3
+securitycraft:reinforced_acacia_planks,securitycraft: other shapes,1
+securitycraft:reinforced_acacia_pressure_plate,securitycraft: other shapes,2
+securitycraft:reinforced_acacia_slab,securitycraft: other shapes,6
+securitycraft:reinforced_acacia_wood,securitycraft: other shapes,3
+securitycraft:reinforced_amethyst_block,securitycraft: other shapes,1
+securitycraft:reinforced_andesite,securitycraft: other shapes,1
+securitycraft:reinforced_andesite_slab,securitycraft: other shapes,6
+securitycraft:reinforced_basalt,securitycraft: other shapes,3
+securitycraft:reinforced_birch_button,securitycraft: other shapes,24
+securitycraft:reinforced_birch_log,securitycraft: other shapes,3
+securitycraft:reinforced_birch_planks,securitycraft: other shapes,1
+securitycraft:reinforced_birch_pressure_plate,securitycraft: other shapes,2
+securitycraft:reinforced_birch_slab,securitycraft: other shapes,6
+securitycraft:reinforced_birch_wood,securitycraft: other shapes,3
+securitycraft:reinforced_black_carpet,securitycraft: other shapes,1
+securitycraft:reinforced_black_concrete,securitycraft: other shapes,1
+securitycraft:reinforced_black_glazed_terracotta,securitycraft: other shapes,4
+securitycraft:reinforced_black_stained_glass,securitycraft: other shapes,1
+securitycraft:reinforced_black_stained_glass_pane,securitycraft: other shapes,32
+securitycraft:reinforced_black_terracotta,securitycraft: other shapes,1
+securitycraft:reinforced_black_wool,securitycraft: other shapes,1
+securitycraft:reinforced_blackstone,securitycraft: other shapes,1
+securitycraft:reinforced_blackstone_slab,securitycraft: other shapes,6
+securitycraft:reinforced_blue_carpet,securitycraft: other shapes,1
+securitycraft:reinforced_blue_concrete,securitycraft: other shapes,1
+securitycraft:reinforced_blue_glazed_terracotta,securitycraft: other shapes,4
+securitycraft:reinforced_blue_ice,securitycraft: other shapes,1
+securitycraft:reinforced_blue_stained_glass,securitycraft: other shapes,1
+securitycraft:reinforced_blue_stained_glass_pane,securitycraft: other shapes,32
+securitycraft:reinforced_blue_terracotta,securitycraft: other shapes,1
+securitycraft:reinforced_blue_wool,securitycraft: other shapes,1
+securitycraft:reinforced_bone_block,securitycraft: other shapes,3
+securitycraft:reinforced_bookshelf,securitycraft: other shapes,1
+securitycraft:reinforced_brick_slab,securitycraft: other shapes,6
+securitycraft:reinforced_bricks,securitycraft: other shapes,1
+securitycraft:reinforced_brown_carpet,securitycraft: other shapes,1
+securitycraft:reinforced_brown_concrete,securitycraft: other shapes,1
+securitycraft:reinforced_brown_glazed_terracotta,securitycraft: other shapes,4
+securitycraft:reinforced_brown_stained_glass,securitycraft: other shapes,1
+securitycraft:reinforced_brown_stained_glass_pane,securitycraft: other shapes,32
+securitycraft:reinforced_brown_terracotta,securitycraft: other shapes,1
+securitycraft:reinforced_brown_wool,securitycraft: other shapes,1
+securitycraft:reinforced_calcite,securitycraft: other shapes,1
+securitycraft:reinforced_cauldron,securitycraft: other shapes,1
+securitycraft:reinforced_chain,securitycraft: other shapes,6
+securitycraft:reinforced_chiseled_crystal_quartz_block,securitycraft: other shapes,1
+securitycraft:reinforced_chiseled_deepslate,securitycraft: other shapes,1
+securitycraft:reinforced_chiseled_nether_bricks,securitycraft: other shapes,1
+securitycraft:reinforced_chiseled_polished_blackstone,securitycraft: other shapes,1
+securitycraft:reinforced_chiseled_quartz_block,securitycraft: other shapes,1
+securitycraft:reinforced_chiseled_red_sandstone,securitycraft: other shapes,1
+securitycraft:reinforced_chiseled_sandstone,securitycraft: other shapes,1
+securitycraft:reinforced_chiseled_stone_bricks,securitycraft: other shapes,1
+securitycraft:reinforced_clay,securitycraft: other shapes,1
+securitycraft:reinforced_coal_block,securitycraft: other shapes,1
+securitycraft:reinforced_coarse_dirt,securitycraft: other shapes,1
+securitycraft:reinforced_cobbled_deepslate,securitycraft: other shapes,1
+securitycraft:reinforced_cobbled_deepslate_slab,securitycraft: other shapes,6
+securitycraft:reinforced_cobblestone,securitycraft: other shapes,1
+securitycraft:reinforced_cobblestone_slab,securitycraft: other shapes,6
+securitycraft:reinforced_cobweb,securitycraft: other shapes,1
+securitycraft:reinforced_copper_block,securitycraft: other shapes,1
+securitycraft:reinforced_cracked_deepslate_bricks,securitycraft: other shapes,1
+securitycraft:reinforced_cracked_deepslate_tiles,securitycraft: other shapes,1
+securitycraft:reinforced_cracked_nether_bricks,securitycraft: other shapes,1
+securitycraft:reinforced_cracked_polished_blackstone_bricks,securitycraft: other shapes,1
+securitycraft:reinforced_cracked_stone_bricks,securitycraft: other shapes,1
+securitycraft:reinforced_crimson_button,securitycraft: other shapes,24
+securitycraft:reinforced_crimson_hyphae,securitycraft: other shapes,3
+securitycraft:reinforced_crimson_nylium,securitycraft: other shapes,1
+securitycraft:reinforced_crimson_planks,securitycraft: other shapes,1
+securitycraft:reinforced_crimson_pressure_plate,securitycraft: other shapes,2
+securitycraft:reinforced_crimson_slab,securitycraft: other shapes,6
+securitycraft:reinforced_crimson_stem,securitycraft: other shapes,3
+securitycraft:reinforced_crying_obsidian,securitycraft: other shapes,1
+securitycraft:reinforced_crystal_quartz_block,securitycraft: other shapes,1
+securitycraft:reinforced_crystal_quartz_bricks,securitycraft: other shapes,1
+securitycraft:reinforced_crystal_quartz_pillar,securitycraft: other shapes,3
+securitycraft:reinforced_crystal_quartz_slab,securitycraft: other shapes,6
+securitycraft:reinforced_cut_copper,securitycraft: other shapes,1
+securitycraft:reinforced_cut_copper_slab,securitycraft: other shapes,6
+securitycraft:reinforced_cut_red_sandstone,securitycraft: other shapes,1
+securitycraft:reinforced_cut_red_sandstone_slab,securitycraft: other shapes,6
+securitycraft:reinforced_cut_sandstone,securitycraft: other shapes,1
+securitycraft:reinforced_cut_sandstone_slab,securitycraft: other shapes,6
+securitycraft:reinforced_cyan_carpet,securitycraft: other shapes,1
+securitycraft:reinforced_cyan_concrete,securitycraft: other shapes,1
+securitycraft:reinforced_cyan_glazed_terracotta,securitycraft: other shapes,4
+securitycraft:reinforced_cyan_stained_glass,securitycraft: other shapes,1
+securitycraft:reinforced_cyan_stained_glass_pane,securitycraft: other shapes,32
+securitycraft:reinforced_cyan_terracotta,securitycraft: other shapes,1
+securitycraft:reinforced_cyan_wool,securitycraft: other shapes,1
+securitycraft:reinforced_dark_oak_button,securitycraft: other shapes,24
+securitycraft:reinforced_dark_oak_log,securitycraft: other shapes,3
+securitycraft:reinforced_dark_oak_planks,securitycraft: other shapes,1
+securitycraft:reinforced_dark_oak_pressure_plate,securitycraft: other shapes,2
+securitycraft:reinforced_dark_oak_slab,securitycraft: other shapes,6
+securitycraft:reinforced_dark_oak_wood,securitycraft: other shapes,3
+securitycraft:reinforced_dark_prismarine,securitycraft: other shapes,1
+securitycraft:reinforced_dark_prismarine_slab,securitycraft: other shapes,6
+securitycraft:reinforced_deepslate,securitycraft: other shapes,3
+securitycraft:reinforced_deepslate_brick_slab,securitycraft: other shapes,6
+securitycraft:reinforced_deepslate_bricks,securitycraft: other shapes,1
+securitycraft:reinforced_deepslate_tile_slab,securitycraft: other shapes,6
+securitycraft:reinforced_deepslate_tiles,securitycraft: other shapes,1
+securitycraft:reinforced_diamond_block,securitycraft: other shapes,1
+securitycraft:reinforced_diorite,securitycraft: other shapes,1
+securitycraft:reinforced_diorite_slab,securitycraft: other shapes,6
+securitycraft:reinforced_dirt,securitycraft: other shapes,1
+securitycraft:reinforced_dripstone_block,securitycraft: other shapes,1
+securitycraft:reinforced_emerald_block,securitycraft: other shapes,1
+securitycraft:reinforced_end_rod,securitycraft: other shapes,6
+securitycraft:reinforced_end_stone,securitycraft: other shapes,1
+securitycraft:reinforced_end_stone_brick_slab,securitycraft: other shapes,6
+securitycraft:reinforced_end_stone_bricks,securitycraft: other shapes,1
+securitycraft:reinforced_exposed_copper,securitycraft: other shapes,1
+securitycraft:reinforced_exposed_cut_copper,securitycraft: other shapes,1
+securitycraft:reinforced_exposed_cut_copper_slab,securitycraft: other shapes,6
+securitycraft:reinforced_fence_gate,securitycraft: other shapes,64
+securitycraft:reinforced_glass,securitycraft: other shapes,1
+securitycraft:reinforced_glass_pane,securitycraft: other shapes,32
+securitycraft:reinforced_glowstone,securitycraft: other shapes,1
+securitycraft:reinforced_gold_block,securitycraft: other shapes,1
+securitycraft:reinforced_granite,securitycraft: other shapes,1
+securitycraft:reinforced_granite_slab,securitycraft: other shapes,6
+securitycraft:reinforced_grass_block,securitycraft: other shapes,2
+securitycraft:reinforced_grass_path,securitycraft: other shapes,1
+securitycraft:reinforced_gravel,securitycraft: other shapes,1
+securitycraft:reinforced_gray_carpet,securitycraft: other shapes,1
+securitycraft:reinforced_gray_concrete,securitycraft: other shapes,1
+securitycraft:reinforced_gray_glazed_terracotta,securitycraft: other shapes,4
+securitycraft:reinforced_gray_stained_glass,securitycraft: other shapes,1
+securitycraft:reinforced_gray_stained_glass_pane,securitycraft: other shapes,32
+securitycraft:reinforced_gray_terracotta,securitycraft: other shapes,1
+securitycraft:reinforced_gray_wool,securitycraft: other shapes,1
+securitycraft:reinforced_green_carpet,securitycraft: other shapes,1
+securitycraft:reinforced_green_concrete,securitycraft: other shapes,1
+securitycraft:reinforced_green_glazed_terracotta,securitycraft: other shapes,4
+securitycraft:reinforced_green_stained_glass,securitycraft: other shapes,1
+securitycraft:reinforced_green_stained_glass_pane,securitycraft: other shapes,32
+securitycraft:reinforced_green_terracotta,securitycraft: other shapes,1
+securitycraft:reinforced_green_wool,securitycraft: other shapes,1
+securitycraft:reinforced_hardened_clay,securitycraft: other shapes,1
+securitycraft:reinforced_hopper,securitycraft: other shapes,10
+securitycraft:reinforced_ice,securitycraft: other shapes,1
+securitycraft:reinforced_iron_bars,securitycraft: other shapes,32
+securitycraft:reinforced_iron_block,securitycraft: other shapes,1
+securitycraft:reinforced_iron_trapdoor,securitycraft: other shapes,64
+securitycraft:reinforced_jungle_button,securitycraft: other shapes,24
+securitycraft:reinforced_jungle_log,securitycraft: other shapes,3
+securitycraft:reinforced_jungle_planks,securitycraft: other shapes,1
+securitycraft:reinforced_jungle_pressure_plate,securitycraft: other shapes,2
+securitycraft:reinforced_jungle_slab,securitycraft: other shapes,6
+securitycraft:reinforced_jungle_wood,securitycraft: other shapes,3
+securitycraft:reinforced_lantern,securitycraft: other shapes,4
+securitycraft:reinforced_lapis_block,securitycraft: other shapes,1
+securitycraft:reinforced_lava_cauldron,securitycraft: other shapes,1
+securitycraft:reinforced_lever,securitycraft: other shapes,24
+securitycraft:reinforced_light_blue_carpet,securitycraft: other shapes,1
+securitycraft:reinforced_light_blue_concrete,securitycraft: other shapes,1
+securitycraft:reinforced_light_blue_glazed_terracotta,securitycraft: other shapes,4
+securitycraft:reinforced_light_blue_stained_glass,securitycraft: other shapes,1
+securitycraft:reinforced_light_blue_stained_glass_pane,securitycraft: other shapes,32
+securitycraft:reinforced_light_blue_terracotta,securitycraft: other shapes,1
+securitycraft:reinforced_light_blue_wool,securitycraft: other shapes,1
+securitycraft:reinforced_light_gray_carpet,securitycraft: other shapes,1
+securitycraft:reinforced_light_gray_concrete,securitycraft: other shapes,1
+securitycraft:reinforced_light_gray_glazed_terracotta,securitycraft: other shapes,4
+securitycraft:reinforced_light_gray_stained_glass,securitycraft: other shapes,1
+securitycraft:reinforced_light_gray_stained_glass_pane,securitycraft: other shapes,32
+securitycraft:reinforced_light_gray_terracotta,securitycraft: other shapes,1
+securitycraft:reinforced_light_gray_wool,securitycraft: other shapes,1
+securitycraft:reinforced_lime_carpet,securitycraft: other shapes,1
+securitycraft:reinforced_lime_concrete,securitycraft: other shapes,1
+securitycraft:reinforced_lime_glazed_terracotta,securitycraft: other shapes,4
+securitycraft:reinforced_lime_stained_glass,securitycraft: other shapes,1
+securitycraft:reinforced_lime_stained_glass_pane,securitycraft: other shapes,32
+securitycraft:reinforced_lime_terracotta,securitycraft: other shapes,1
+securitycraft:reinforced_lime_wool,securitycraft: other shapes,1
+securitycraft:reinforced_magenta_carpet,securitycraft: other shapes,1
+securitycraft:reinforced_magenta_concrete,securitycraft: other shapes,1
+securitycraft:reinforced_magenta_glazed_terracotta,securitycraft: other shapes,4
+securitycraft:reinforced_magenta_stained_glass,securitycraft: other shapes,1
+securitycraft:reinforced_magenta_stained_glass_pane,securitycraft: other shapes,32
+securitycraft:reinforced_magenta_terracotta,securitycraft: other shapes,1
+securitycraft:reinforced_magenta_wool,securitycraft: other shapes,1
+securitycraft:reinforced_mangrove_button,securitycraft: other shapes,24
+securitycraft:reinforced_mangrove_log,securitycraft: other shapes,3
+securitycraft:reinforced_mangrove_planks,securitycraft: other shapes,1
+securitycraft:reinforced_mangrove_pressure_plate,securitycraft: other shapes,2
+securitycraft:reinforced_mangrove_slab,securitycraft: other shapes,6
+securitycraft:reinforced_mangrove_wood,securitycraft: other shapes,3
+securitycraft:reinforced_moss_block,securitycraft: other shapes,1
+securitycraft:reinforced_moss_carpet,securitycraft: other shapes,1
+securitycraft:reinforced_mossy_cobblestone,securitycraft: other shapes,1
+securitycraft:reinforced_mossy_cobblestone_slab,securitycraft: other shapes,6
+securitycraft:reinforced_mossy_stone_brick_slab,securitycraft: other shapes,6
+securitycraft:reinforced_mossy_stone_bricks,securitycraft: other shapes,1
+securitycraft:reinforced_moving_piston,securitycraft: other shapes,12
+securitycraft:reinforced_mud,securitycraft: other shapes,1
+securitycraft:reinforced_mud_brick_slab,securitycraft: other shapes,6
+securitycraft:reinforced_mud_bricks,securitycraft: other shapes,1
+securitycraft:reinforced_mycelium,securitycraft: other shapes,2
+securitycraft:reinforced_nether_brick_slab,securitycraft: other shapes,6
+securitycraft:reinforced_nether_bricks,securitycraft: other shapes,1
+securitycraft:reinforced_nether_wart_block,securitycraft: other shapes,1
+securitycraft:reinforced_netherite_block,securitycraft: other shapes,1
+securitycraft:reinforced_netherrack,securitycraft: other shapes,1
+securitycraft:reinforced_normal_stone_slab,securitycraft: other shapes,6
+securitycraft:reinforced_oak_button,securitycraft: other shapes,24
+securitycraft:reinforced_oak_log,securitycraft: other shapes,3
+securitycraft:reinforced_oak_planks,securitycraft: other shapes,1
+securitycraft:reinforced_oak_pressure_plate,securitycraft: other shapes,2
+securitycraft:reinforced_oak_slab,securitycraft: other shapes,6
+securitycraft:reinforced_oak_wood,securitycraft: other shapes,3
+securitycraft:reinforced_observer,securitycraft: other shapes,12
+securitycraft:reinforced_obsidian,securitycraft: other shapes,1
+securitycraft:reinforced_ochre_froglight,securitycraft: other shapes,3
+securitycraft:reinforced_orange_carpet,securitycraft: other shapes,1
+securitycraft:reinforced_orange_concrete,securitycraft: other shapes,1
+securitycraft:reinforced_orange_glazed_terracotta,securitycraft: other shapes,4
+securitycraft:reinforced_orange_stained_glass,securitycraft: other shapes,1
+securitycraft:reinforced_orange_stained_glass_pane,securitycraft: other shapes,32
+securitycraft:reinforced_orange_terracotta,securitycraft: other shapes,1
+securitycraft:reinforced_orange_wool,securitycraft: other shapes,1
+securitycraft:reinforced_oxidized_copper,securitycraft: other shapes,1
+securitycraft:reinforced_oxidized_cut_copper,securitycraft: other shapes,1
+securitycraft:reinforced_oxidized_cut_copper_slab,securitycraft: other shapes,6
+securitycraft:reinforced_packed_ice,securitycraft: other shapes,1
+securitycraft:reinforced_packed_mud,securitycraft: other shapes,1
+securitycraft:reinforced_pearlescent_froglight,securitycraft: other shapes,3
+securitycraft:reinforced_pink_carpet,securitycraft: other shapes,1
+securitycraft:reinforced_pink_concrete,securitycraft: other shapes,1
+securitycraft:reinforced_pink_glazed_terracotta,securitycraft: other shapes,4
+securitycraft:reinforced_pink_stained_glass,securitycraft: other shapes,1
+securitycraft:reinforced_pink_stained_glass_pane,securitycraft: other shapes,32
+securitycraft:reinforced_pink_terracotta,securitycraft: other shapes,1
+securitycraft:reinforced_pink_wool,securitycraft: other shapes,1
+securitycraft:reinforced_piston,securitycraft: other shapes,12
+securitycraft:reinforced_piston_head,securitycraft: other shapes,24
+securitycraft:reinforced_podzol,securitycraft: other shapes,2
+securitycraft:reinforced_polished_andesite,securitycraft: other shapes,1
+securitycraft:reinforced_polished_andesite_slab,securitycraft: other shapes,6
+securitycraft:reinforced_polished_basalt,securitycraft: other shapes,3
+securitycraft:reinforced_polished_blackstone,securitycraft: other shapes,1
+securitycraft:reinforced_polished_blackstone_brick_slab,securitycraft: other shapes,6
+securitycraft:reinforced_polished_blackstone_bricks,securitycraft: other shapes,1
+securitycraft:reinforced_polished_blackstone_button,securitycraft: other shapes,24
+securitycraft:reinforced_polished_blackstone_pressure_plate,securitycraft: other shapes,2
+securitycraft:reinforced_polished_blackstone_slab,securitycraft: other shapes,6
+securitycraft:reinforced_polished_deepslate,securitycraft: other shapes,1
+securitycraft:reinforced_polished_deepslate_slab,securitycraft: other shapes,6
+securitycraft:reinforced_polished_diorite,securitycraft: other shapes,1
+securitycraft:reinforced_polished_diorite_slab,securitycraft: other shapes,6
+securitycraft:reinforced_polished_granite,securitycraft: other shapes,1
+securitycraft:reinforced_polished_granite_slab,securitycraft: other shapes,6
+securitycraft:reinforced_powder_snow_cauldron,securitycraft: other shapes,3
+securitycraft:reinforced_prismarine,securitycraft: other shapes,1
+securitycraft:reinforced_prismarine_brick_slab,securitycraft: other shapes,6
+securitycraft:reinforced_prismarine_bricks,securitycraft: other shapes,1
+securitycraft:reinforced_prismarine_slab,securitycraft: other shapes,6
+securitycraft:reinforced_purple_carpet,securitycraft: other shapes,1
+securitycraft:reinforced_purple_concrete,securitycraft: other shapes,1
+securitycraft:reinforced_purple_glazed_terracotta,securitycraft: other shapes,4
+securitycraft:reinforced_purple_stained_glass,securitycraft: other shapes,1
+securitycraft:reinforced_purple_stained_glass_pane,securitycraft: other shapes,32
+securitycraft:reinforced_purple_terracotta,securitycraft: other shapes,1
+securitycraft:reinforced_purple_wool,securitycraft: other shapes,1
+securitycraft:reinforced_purpur_block,securitycraft: other shapes,1
+securitycraft:reinforced_purpur_pillar,securitycraft: other shapes,3
+securitycraft:reinforced_purpur_slab,securitycraft: other shapes,6
+securitycraft:reinforced_quartz_block,securitycraft: other shapes,1
+securitycraft:reinforced_quartz_bricks,securitycraft: other shapes,1
+securitycraft:reinforced_quartz_pillar,securitycraft: other shapes,3
+securitycraft:reinforced_quartz_slab,securitycraft: other shapes,6
+securitycraft:reinforced_raw_copper_block,securitycraft: other shapes,1
+securitycraft:reinforced_raw_gold_block,securitycraft: other shapes,1
+securitycraft:reinforced_raw_iron_block,securitycraft: other shapes,1
+securitycraft:reinforced_red_carpet,securitycraft: other shapes,1
+securitycraft:reinforced_red_concrete,securitycraft: other shapes,1
+securitycraft:reinforced_red_glazed_terracotta,securitycraft: other shapes,4
+securitycraft:reinforced_red_nether_brick_slab,securitycraft: other shapes,6
+securitycraft:reinforced_red_nether_bricks,securitycraft: other shapes,1
+securitycraft:reinforced_red_sand,securitycraft: other shapes,1
+securitycraft:reinforced_red_sandstone,securitycraft: other shapes,1
+securitycraft:reinforced_red_sandstone_slab,securitycraft: other shapes,6
+securitycraft:reinforced_red_stained_glass,securitycraft: other shapes,1
+securitycraft:reinforced_red_stained_glass_pane,securitycraft: other shapes,32
+securitycraft:reinforced_red_terracotta,securitycraft: other shapes,1
+securitycraft:reinforced_red_wool,securitycraft: other shapes,1
+securitycraft:reinforced_redstone_block,securitycraft: other shapes,1
+securitycraft:reinforced_redstone_lamp,securitycraft: other shapes,2
+securitycraft:reinforced_rooted_dirt,securitycraft: other shapes,1
+securitycraft:reinforced_sand,securitycraft: other shapes,1
+securitycraft:reinforced_sandstone,securitycraft: other shapes,1
+securitycraft:reinforced_sandstone_slab,securitycraft: other shapes,6
+securitycraft:reinforced_sea_lantern,securitycraft: other shapes,1
+securitycraft:reinforced_shroomlight,securitycraft: other shapes,1
+securitycraft:reinforced_smooth_basalt,securitycraft: other shapes,1
+securitycraft:reinforced_smooth_crystal_quartz,securitycraft: other shapes,1
+securitycraft:reinforced_smooth_crystal_quartz_slab,securitycraft: other shapes,6
+securitycraft:reinforced_smooth_quartz,securitycraft: other shapes,1
+securitycraft:reinforced_smooth_quartz_slab,securitycraft: other shapes,6
+securitycraft:reinforced_smooth_red_sandstone,securitycraft: other shapes,1
+securitycraft:reinforced_smooth_red_sandstone_slab,securitycraft: other shapes,6
+securitycraft:reinforced_smooth_sandstone,securitycraft: other shapes,1
+securitycraft:reinforced_smooth_sandstone_slab,securitycraft: other shapes,6
+securitycraft:reinforced_smooth_stone,securitycraft: other shapes,1
+securitycraft:reinforced_snow_block,securitycraft: other shapes,1
+securitycraft:reinforced_soul_lantern,securitycraft: other shapes,4
+securitycraft:reinforced_soul_soil,securitycraft: other shapes,1
+securitycraft:reinforced_spruce_button,securitycraft: other shapes,24
+securitycraft:reinforced_spruce_log,securitycraft: other shapes,3
+securitycraft:reinforced_spruce_planks,securitycraft: other shapes,1
+securitycraft:reinforced_spruce_pressure_plate,securitycraft: other shapes,2
+securitycraft:reinforced_spruce_slab,securitycraft: other shapes,6
+securitycraft:reinforced_spruce_wood,securitycraft: other shapes,3
+securitycraft:reinforced_sticky_piston,securitycraft: other shapes,12
+securitycraft:reinforced_stone,securitycraft: other shapes,1
+securitycraft:reinforced_stone_brick_slab,securitycraft: other shapes,6
+securitycraft:reinforced_stone_bricks,securitycraft: other shapes,1
+securitycraft:reinforced_stone_button,securitycraft: other shapes,24
+securitycraft:reinforced_stone_pressure_plate,securitycraft: other shapes,2
+securitycraft:reinforced_stone_slab,securitycraft: other shapes,6
+securitycraft:reinforced_stripped_acacia_log,securitycraft: other shapes,3
+securitycraft:reinforced_stripped_acacia_wood,securitycraft: other shapes,3
+securitycraft:reinforced_stripped_birch_log,securitycraft: other shapes,3
+securitycraft:reinforced_stripped_birch_wood,securitycraft: other shapes,3
+securitycraft:reinforced_stripped_crimson_hyphae,securitycraft: other shapes,3
+securitycraft:reinforced_stripped_crimson_stem,securitycraft: other shapes,3
+securitycraft:reinforced_stripped_dark_oak_log,securitycraft: other shapes,3
+securitycraft:reinforced_stripped_dark_oak_wood,securitycraft: other shapes,3
+securitycraft:reinforced_stripped_jungle_log,securitycraft: other shapes,3
+securitycraft:reinforced_stripped_jungle_wood,securitycraft: other shapes,3
+securitycraft:reinforced_stripped_mangrove_log,securitycraft: other shapes,3
+securitycraft:reinforced_stripped_mangrove_wood,securitycraft: other shapes,3
+securitycraft:reinforced_stripped_oak_log,securitycraft: other shapes,3
+securitycraft:reinforced_stripped_oak_wood,securitycraft: other shapes,3
+securitycraft:reinforced_stripped_spruce_log,securitycraft: other shapes,3
+securitycraft:reinforced_stripped_spruce_wood,securitycraft: other shapes,3
+securitycraft:reinforced_stripped_warped_hyphae,securitycraft: other shapes,3
+securitycraft:reinforced_stripped_warped_stem,securitycraft: other shapes,3
+securitycraft:reinforced_tinted_glass,securitycraft: other shapes,1
+securitycraft:reinforced_tuff,securitycraft: other shapes,1
+securitycraft:reinforced_verdant_froglight,securitycraft: other shapes,3
+securitycraft:reinforced_warped_button,securitycraft: other shapes,24
+securitycraft:reinforced_warped_hyphae,securitycraft: other shapes,3
+securitycraft:reinforced_warped_nylium,securitycraft: other shapes,1
+securitycraft:reinforced_warped_planks,securitycraft: other shapes,1
+securitycraft:reinforced_warped_pressure_plate,securitycraft: other shapes,2
+securitycraft:reinforced_warped_slab,securitycraft: other shapes,6
+securitycraft:reinforced_warped_stem,securitycraft: other shapes,3
+securitycraft:reinforced_warped_wart_block,securitycraft: other shapes,1
+securitycraft:reinforced_water_cauldron,securitycraft: other shapes,3
+securitycraft:reinforced_weathered_copper,securitycraft: other shapes,1
+securitycraft:reinforced_weathered_cut_copper,securitycraft: other shapes,1
+securitycraft:reinforced_weathered_cut_copper_slab,securitycraft: other shapes,6
+securitycraft:reinforced_white_carpet,securitycraft: other shapes,1
+securitycraft:reinforced_white_concrete,securitycraft: other shapes,1
+securitycraft:reinforced_white_glazed_terracotta,securitycraft: other shapes,4
+securitycraft:reinforced_white_stained_glass,securitycraft: other shapes,1
+securitycraft:reinforced_white_stained_glass_pane,securitycraft: other shapes,32
+securitycraft:reinforced_white_terracotta,securitycraft: other shapes,1
+securitycraft:reinforced_white_wool,securitycraft: other shapes,1
+securitycraft:reinforced_yellow_carpet,securitycraft: other shapes,1
+securitycraft:reinforced_yellow_concrete,securitycraft: other shapes,1
+securitycraft:reinforced_yellow_glazed_terracotta,securitycraft: other shapes,4
+securitycraft:reinforced_yellow_stained_glass,securitycraft: other shapes,1
+securitycraft:reinforced_yellow_stained_glass_pane,securitycraft: other shapes,32
+securitycraft:reinforced_yellow_terracotta,securitycraft: other shapes,1
+securitycraft:reinforced_yellow_wool,securitycraft: other shapes,1
+securitycraft:reinforced_acacia_stairs,securitycraft: stairs,80
+securitycraft:reinforced_andesite_stairs,securitycraft: stairs,80
+securitycraft:reinforced_birch_stairs,securitycraft: stairs,80
+securitycraft:reinforced_blackstone_stairs,securitycraft: stairs,80
+securitycraft:reinforced_brick_stairs,securitycraft: stairs,80
+securitycraft:reinforced_cobbled_deepslate_stairs,securitycraft: stairs,80
+securitycraft:reinforced_cobblestone_stairs,securitycraft: stairs,80
+securitycraft:reinforced_crimson_stairs,securitycraft: stairs,80
+securitycraft:reinforced_crystal_quartz_stairs,securitycraft: stairs,80
+securitycraft:reinforced_cut_copper_stairs,securitycraft: stairs,80
+securitycraft:reinforced_dark_oak_stairs,securitycraft: stairs,80
+securitycraft:reinforced_dark_prismarine_stairs,securitycraft: stairs,80
+securitycraft:reinforced_deepslate_brick_stairs,securitycraft: stairs,80
+securitycraft:reinforced_deepslate_tile_stairs,securitycraft: stairs,80
+securitycraft:reinforced_diorite_stairs,securitycraft: stairs,80
+securitycraft:reinforced_end_stone_brick_stairs,securitycraft: stairs,80
+securitycraft:reinforced_exposed_cut_copper_stairs,securitycraft: stairs,80
+securitycraft:reinforced_granite_stairs,securitycraft: stairs,80
+securitycraft:reinforced_jungle_stairs,securitycraft: stairs,80
+securitycraft:reinforced_mangrove_stairs,securitycraft: stairs,80
+securitycraft:reinforced_mossy_cobblestone_stairs,securitycraft: stairs,80
+securitycraft:reinforced_mossy_stone_brick_stairs,securitycraft: stairs,80
+securitycraft:reinforced_mud_brick_stairs,securitycraft: stairs,80
+securitycraft:reinforced_nether_brick_stairs,securitycraft: stairs,80
+securitycraft:reinforced_oak_stairs,securitycraft: stairs,80
+securitycraft:reinforced_oxidized_cut_copper_stairs,securitycraft: stairs,80
+securitycraft:reinforced_polished_andesite_stairs,securitycraft: stairs,80
+securitycraft:reinforced_polished_blackstone_brick_stairs,securitycraft: stairs,80
+securitycraft:reinforced_polished_blackstone_stairs,securitycraft: stairs,80
+securitycraft:reinforced_polished_deepslate_stairs,securitycraft: stairs,80
+securitycraft:reinforced_polished_diorite_stairs,securitycraft: stairs,80
+securitycraft:reinforced_polished_granite_stairs,securitycraft: stairs,80
+securitycraft:reinforced_prismarine_brick_stairs,securitycraft: stairs,80
+securitycraft:reinforced_prismarine_stairs,securitycraft: stairs,80
+securitycraft:reinforced_purpur_stairs,securitycraft: stairs,80
+securitycraft:reinforced_quartz_stairs,securitycraft: stairs,80
+securitycraft:reinforced_red_nether_brick_stairs,securitycraft: stairs,80
+securitycraft:reinforced_red_sandstone_stairs,securitycraft: stairs,80
+securitycraft:reinforced_sandstone_stairs,securitycraft: stairs,80
+securitycraft:reinforced_smooth_crystal_quartz_stairs,securitycraft: stairs,80
+securitycraft:reinforced_smooth_quartz_stairs,securitycraft: stairs,80
+securitycraft:reinforced_smooth_red_sandstone_stairs,securitycraft: stairs,80
+securitycraft:reinforced_smooth_sandstone_stairs,securitycraft: stairs,80
+securitycraft:reinforced_spruce_stairs,securitycraft: stairs,80
+securitycraft:reinforced_stone_brick_stairs,securitycraft: stairs,80
+securitycraft:reinforced_stone_stairs,securitycraft: stairs,80
+securitycraft:reinforced_warped_stairs,securitycraft: stairs,80
+securitycraft:reinforced_weathered_cut_copper_stairs,securitycraft: stairs,80
+securitycraft:reinforced_andesite_wall,securitycraft: wall,324
+securitycraft:reinforced_blackstone_wall,securitycraft: wall,324
+securitycraft:reinforced_brick_wall,securitycraft: wall,324
+securitycraft:reinforced_cobbled_deepslate_wall,securitycraft: wall,324
+securitycraft:reinforced_cobblestone_wall,securitycraft: wall,324
+securitycraft:reinforced_deepslate_brick_wall,securitycraft: wall,324
+securitycraft:reinforced_deepslate_tile_wall,securitycraft: wall,324
+securitycraft:reinforced_diorite_wall,securitycraft: wall,324
+securitycraft:reinforced_end_stone_brick_wall,securitycraft: wall,324
+securitycraft:reinforced_granite_wall,securitycraft: wall,324
+securitycraft:reinforced_mossy_cobblestone_wall,securitycraft: wall,324
+securitycraft:reinforced_mossy_stone_brick_wall,securitycraft: wall,324
+securitycraft:reinforced_mud_brick_wall,securitycraft: wall,324
+securitycraft:reinforced_nether_brick_wall,securitycraft: wall,324
+securitycraft:reinforced_polished_blackstone_brick_wall,securitycraft: wall,324
+securitycraft:reinforced_polished_blackstone_wall,securitycraft: wall,324
+securitycraft:reinforced_polished_deepslate_wall,securitycraft: wall,324
+securitycraft:reinforced_prismarine_wall,securitycraft: wall,324
+securitycraft:reinforced_red_nether_brick_wall,securitycraft: wall,324
+securitycraft:reinforced_red_sandstone_wall,securitycraft: wall,324
+securitycraft:reinforced_sandstone_wall,securitycraft: wall,324
+securitycraft:reinforced_stone_brick_wall,securitycraft: wall,324
+blocky_siege:permafrost,small duplicates: duplicates,1
+clayworks:chiseled_bricks,small duplicates: duplicates,1
+create:industrial_iron_block,small duplicates: duplicates,1
+create_dd:hazard_block,small duplicates: duplicates,1
+create_things_and_misc:sturdy_sheet_block,small duplicates: duplicates,1
+createdeco:gold_bars,small duplicates: duplicates,32
+createdeco:iron_ladder,small duplicates: duplicates,8
+createframed:horizontal_tinted_framed_glass,small duplicates: duplicates,1
+createframed:tinted_framed_glass,small duplicates: duplicates,1
+createframed:vertical_tinted_framed_glass,small duplicates: duplicates,1
+davebuildingmod:arrow_down_sign,small duplicates: duplicates,4
+davebuildingmod:arrow_left_sign,small duplicates: duplicates,4
+davebuildingmod:arrow_right_sign,small duplicates: duplicates,4
+davebuildingmod:arrow_up_sign,small duplicates: duplicates,4
+davebuildingmod:brass_boiler,small duplicates: duplicates,6
+davebuildingmod:copper_boiler,small duplicates: duplicates,6
+davebuildingmod:zinc_boiler,small duplicates: duplicates,6
+decorative_blocks:chain,small duplicates: duplicates,6
+decorative_blocks:stone_pillar,small duplicates: duplicates,2
+dustrial_decor:cast_iron_block,small duplicates: duplicates,1
+dustrial_decor:large_gold_chain,small duplicates: duplicates,6
+everythingcopper:copper_trapdoor,small duplicates: duplicates,64
+fairylights:paper_lantern,small duplicates: duplicates,24
+fruitsdelight:apple_crate,small duplicates: duplicates,1
+hearthandharvest:spool,small duplicates: duplicates,3
+immersive_weathering:permafrost,small duplicates: duplicates,2
+immersive_weathering:plate_iron,small duplicates: duplicates,1
+immersive_weathering:plate_iron_slab,small duplicates: duplicates,6
+immersive_weathering:plate_iron_stairs,small duplicates: duplicates,80
+immersive_weathering:plate_iron_vertical_slab,small duplicates: duplicates,10
+metalfences:iron_fence,small duplicates: duplicates,32
+metalfences:iron_fence_gate,small duplicates: duplicates,64
+quark:andesite_pillar,small duplicates: duplicates,3
+quark:beetroot_crate,small duplicates: duplicates,1
+quark:calcite_pillar,small duplicates: duplicates,3
+quark:carrot_crate,small duplicates: duplicates,1
+quark:diorite_pillar,small duplicates: duplicates,3
+quark:dripstone_pillar,small duplicates: duplicates,3
+quark:framed_glass,small duplicates: duplicates,1
+quark:granite_pillar,small duplicates: duplicates,3
+quark:limestone,small duplicates: duplicates,1
+quark:limestone_pillar,small duplicates: duplicates,3
+quark:potato_crate,small duplicates: duplicates,1
+quark:tuff_pillar,small duplicates: duplicates,3
+supplementaries:flint_block,small duplicates: duplicates,1
+upgrade_aquatic:scute_block,small duplicates: duplicates,6
+ae2:chiseled_quartz_block,small groups: rest,1
+ae2:quartz_block,small groups: rest,1
+ae2:quartz_bricks,small groups: rest,1
+ae2:quartz_glass,small groups: rest,1
+ae2:quartz_pillar,small groups: rest,3
+ae2:quartz_slab,small groups: rest,6
+ae2:quartz_stairs,small groups: rest,80
+ae2:quartz_vibrant_glass,small groups: rest,1
+ae2:smooth_quartz_slab,small groups: rest,6
+ae2:smooth_quartz_stairs,small groups: rest,80
+alexsmobs:crystalized_banana_slug_mucus,small groups: rest,14
+alexsmobs:rainbow_glass,small groups: rest,64
+bellsandwhistles:metro_window,small groups: rest,64
+botania:bifrost_perm,small groups: rest,1
+botania:elf_glass,small groups: rest,1
+botania:mana_glass,small groups: rest,1
+buzzier_bees:crystallized_honey_block,small groups: rest,2
+buzzier_bees:honeycomb_brick_vertical_slab,small groups: rest,10
+buzzier_bees:honeycomb_tile_vertical_slab,small groups: rest,10
+clayworks:black_terracotta_brick_vertical_slab,small groups: rest,10
+clayworks:black_terracotta_vertical_slab,small groups: rest,10
+clayworks:blue_terracotta_brick_vertical_slab,small groups: rest,10
+clayworks:blue_terracotta_vertical_slab,small groups: rest,10
+clayworks:brown_terracotta_brick_vertical_slab,small groups: rest,10
+clayworks:brown_terracotta_vertical_slab,small groups: rest,10
+clayworks:cyan_terracotta_brick_vertical_slab,small groups: rest,10
+clayworks:cyan_terracotta_vertical_slab,small groups: rest,10
+clayworks:gray_terracotta_brick_vertical_slab,small groups: rest,10
+clayworks:gray_terracotta_vertical_slab,small groups: rest,10
+clayworks:green_terracotta_brick_vertical_slab,small groups: rest,10
+clayworks:green_terracotta_vertical_slab,small groups: rest,10
+clayworks:light_blue_terracotta_brick_vertical_slab,small groups: rest,10
+clayworks:light_blue_terracotta_vertical_slab,small groups: rest,10
+clayworks:light_gray_terracotta_brick_vertical_slab,small groups: rest,10
+clayworks:light_gray_terracotta_vertical_slab,small groups: rest,10
+clayworks:lime_terracotta_brick_vertical_slab,small groups: rest,10
+clayworks:lime_terracotta_vertical_slab,small groups: rest,10
+clayworks:magenta_terracotta_brick_vertical_slab,small groups: rest,10
+clayworks:magenta_terracotta_vertical_slab,small groups: rest,10
+clayworks:orange_terracotta_brick_vertical_slab,small groups: rest,10
+clayworks:orange_terracotta_vertical_slab,small groups: rest,10
+clayworks:pink_terracotta_brick_vertical_slab,small groups: rest,10
+clayworks:pink_terracotta_vertical_slab,small groups: rest,10
+clayworks:purple_terracotta_brick_vertical_slab,small groups: rest,10
+clayworks:purple_terracotta_vertical_slab,small groups: rest,10
+clayworks:red_terracotta_brick_vertical_slab,small groups: rest,10
+clayworks:red_terracotta_vertical_slab,small groups: rest,10
+clayworks:terracotta_brick_vertical_slab,small groups: rest,10
+clayworks:terracotta_vertical_slab,small groups: rest,10
+clayworks:white_terracotta_brick_vertical_slab,small groups: rest,10
+clayworks:white_terracotta_vertical_slab,small groups: rest,10
+clayworks:yellow_terracotta_brick_vertical_slab,small groups: rest,10
+clayworks:yellow_terracotta_vertical_slab,small groups: rest,10
+create_crystal_clear:andesite_clear_glass_casing,small groups: rest,1
+create_crystal_clear:andesite_clear_glass_encased_cogwheel,small groups: rest,12
+create_crystal_clear:andesite_clear_glass_encased_large_cogwheel,small groups: rest,12
+create_crystal_clear:andesite_clear_glass_encased_shaft,small groups: rest,3
+create_crystal_clear:andesite_glass_casing,small groups: rest,1
+create_crystal_clear:andesite_glass_encased_cogwheel,small groups: rest,12
+create_crystal_clear:andesite_glass_encased_large_cogwheel,small groups: rest,12
+create_crystal_clear:andesite_glass_encased_shaft,small groups: rest,3
+create_crystal_clear:brass_clear_glass_casing,small groups: rest,1
+create_crystal_clear:brass_clear_glass_encased_cogwheel,small groups: rest,12
+create_crystal_clear:brass_clear_glass_encased_large_cogwheel,small groups: rest,12
+create_crystal_clear:brass_clear_glass_encased_shaft,small groups: rest,3
+create_crystal_clear:brass_glass_casing,small groups: rest,1
+create_crystal_clear:brass_glass_encased_cogwheel,small groups: rest,12
+create_crystal_clear:brass_glass_encased_large_cogwheel,small groups: rest,12
+create_crystal_clear:brass_glass_encased_shaft,small groups: rest,3
+create_crystal_clear:copper_clear_glass_casing,small groups: rest,1
+create_crystal_clear:copper_glass_casing,small groups: rest,1
+create_crystal_clear:train_clear_glass_casing,small groups: rest,1
+create_crystal_clear:train_clear_glass_encased_cogwheel,small groups: rest,12
+create_crystal_clear:train_clear_glass_encased_large_cogwheel,small groups: rest,12
+create_crystal_clear:train_clear_glass_encased_shaft,small groups: rest,3
+create_crystal_clear:train_glass_casing,small groups: rest,1
+create_crystal_clear:train_glass_encased_cogwheel,small groups: rest,12
+create_crystal_clear:train_glass_encased_large_cogwheel,small groups: rest,12
+create_crystal_clear:train_glass_encased_shaft,small groups: rest,3
+davebuildingmod:reinforced_glass,small groups: rest,1
+decorative_blocks:thatch,small groups: rest,16
+design_decor:andesite_castel_brick_slab,small groups: rest,6
+design_decor:andesite_castel_bricks,small groups: rest,1
+design_decor:andesite_castel_tile_slab,small groups: rest,6
+design_decor:andesite_castel_tiles,small groups: rest,1
+design_decor:calcite_castel_brick_slab,small groups: rest,6
+design_decor:calcite_castel_bricks,small groups: rest,1
+design_decor:calcite_castel_tile_slab,small groups: rest,6
+design_decor:calcite_castel_tiles,small groups: rest,1
+design_decor:cardboard_box,small groups: rest,6
+design_decor:deepslate_castel_brick_slab,small groups: rest,6
+design_decor:deepslate_castel_bricks,small groups: rest,1
+design_decor:deepslate_castel_tile_slab,small groups: rest,6
+design_decor:deepslate_castel_tiles,small groups: rest,1
+design_decor:diorite_castel_brick_slab,small groups: rest,6
+design_decor:diorite_castel_bricks,small groups: rest,1
+design_decor:diorite_castel_tile_slab,small groups: rest,6
+design_decor:diorite_castel_tiles,small groups: rest,1
+design_decor:dripstone_castel_brick_slab,small groups: rest,6
+design_decor:dripstone_castel_bricks,small groups: rest,1
+design_decor:dripstone_castel_tile_slab,small groups: rest,6
+design_decor:dripstone_castel_tiles,small groups: rest,1
+design_decor:granite_castel_brick_slab,small groups: rest,6
+design_decor:granite_castel_bricks,small groups: rest,1
+design_decor:granite_castel_tile_slab,small groups: rest,6
+design_decor:granite_castel_tiles,small groups: rest,1
+design_decor:horizontal_tinted_framed_glass,small groups: rest,1
+design_decor:limestone_castel_brick_slab,small groups: rest,6
+design_decor:limestone_castel_bricks,small groups: rest,1
+design_decor:limestone_castel_tile_slab,small groups: rest,6
+design_decor:limestone_castel_tiles,small groups: rest,1
+design_decor:tinted_framed_glass,small groups: rest,1
+design_decor:tuff_castel_brick_slab,small groups: rest,6
+design_decor:tuff_castel_bricks,small groups: rest,1
+design_decor:tuff_castel_tile_slab,small groups: rest,6
+design_decor:tuff_castel_tiles,small groups: rest,1
+design_decor:vertical_tinted_framed_glass,small groups: rest,1
+dustrial_decor:bolted_industrial_iron_vertical_slab,small groups: rest,10
+dustrial_decor:cardboard_box,small groups: rest,4
+dustrial_decor:cast_iron_brick_vertical_slab,small groups: rest,10
+dustrial_decor:cinder_brick_vertical_slab,small groups: rest,10
+dustrial_decor:mini_padded_vertical_slab,small groups: rest,10
+dustrial_decor:rusty_sheet_metal_plating_vertical_slab,small groups: rest,10
+dustrial_decor:rusty_sheet_metal_treading_vertical_slab,small groups: rest,10
+dustrial_decor:sheet_metal_plating_vertical_slab,small groups: rest,10
+dustrial_decor:sheet_metal_treading_vertical_slab,small groups: rest,10
+dustrial_decor:smooth_cardboard_vertical_slab,small groups: rest,10
+engineersdecor:panzerglass_block,small groups: rest,1
+engineersdecor:panzerglass_slab,small groups: rest,24
+engineersdecor:steel_framed_window,small groups: rest,12
+geode:budding_basalt_ancient_debris,small groups: rest,1
+geode:budding_basalt_glowstone,small groups: rest,1
+geode:budding_basalt_gold_nugget,small groups: rest,1
+geode:budding_basalt_quartz,small groups: rest,1
+geode:budding_blackstone_ancient_debris,small groups: rest,1
+geode:budding_blackstone_glowstone,small groups: rest,1
+geode:budding_blackstone_gold_nugget,small groups: rest,1
+geode:budding_blackstone_quartz,small groups: rest,1
+geode:budding_deepslate_diamond,small groups: rest,1
+geode:budding_deepslate_emerald,small groups: rest,1
+geode:budding_deepslate_lapis,small groups: rest,1
+geode:budding_deepslate_redstone,small groups: rest,2
+geode:budding_prismarine,small groups: rest,1
+geode:large_prismarine_bud,small groups: rest,12
+geode:medium_prismarine_bud,small groups: rest,12
+geode:prismarine_cluster,small groups: rest,12
+geode:prismarine_cluster_block,small groups: rest,1
+geode:small_prismarine_bud,small groups: rest,12
+geode:smooth_end_stone,small groups: rest,1
+geode:smooth_end_stone_slab,small groups: rest,6
+geode:smooth_end_stone_stairs,small groups: rest,80
+geode:smooth_end_stone_wall,small groups: rest,324
+immersive_weathering:chiseled_prismarine_bricks,small groups: rest,1
+immersive_weathering:cracked_deepslate_brick_slab,small groups: rest,6
+immersive_weathering:cracked_deepslate_brick_stairs,small groups: rest,80
+immersive_weathering:cracked_deepslate_tile_slab,small groups: rest,6
+immersive_weathering:cracked_deepslate_tile_stairs,small groups: rest,80
+immersive_weathering:cracked_end_stone_brick_slab,small groups: rest,6
+immersive_weathering:cracked_end_stone_brick_stairs,small groups: rest,80
+immersive_weathering:cracked_end_stone_bricks,small groups: rest,1
+immersive_weathering:cracked_mud,small groups: rest,4
+immersive_weathering:cracked_polished_blackstone_brick_slab,small groups: rest,6
+immersive_weathering:cracked_polished_blackstone_brick_stairs,small groups: rest,80
+immersive_weathering:cracked_prismarine_brick_slab,small groups: rest,6
+immersive_weathering:cracked_prismarine_brick_stairs,small groups: rest,80
+immersive_weathering:cracked_prismarine_bricks,small groups: rest,1
+immersive_weathering:cracked_stone_brick_slab,small groups: rest,6
+immersive_weathering:cracked_stone_brick_stairs,small groups: rest,80
+immersive_weathering:frosty_glass,small groups: rest,2
+immersive_weathering:mossy_chiseled_stone_bricks,small groups: rest,1
+immersive_weathering:mossy_stone,small groups: rest,1
+immersive_weathering:mossy_stone_slab,small groups: rest,6
+immersive_weathering:mossy_stone_stairs,small groups: rest,80
+immersive_weathering:vitrified_sand,small groups: rest,1
+immersiveengineering:insulating_glass,small groups: rest,1
+immersiveengineering:slab_insulating_glass,small groups: rest,6
+immersiveengineering:slag_glass,small groups: rest,1
+mosaic_masonry:mud_bond,small groups: rest,1
+mosaic_masonry:prismarine_bond,small groups: rest,1
+mosaic_masonry:stone_bond,small groups: rest,1
+neapolitan:chocolate_brick_vertical_slab,small groups: rest,10
+neapolitan:chocolate_tile_vertical_slab,small groups: rest,10
+neapolitan:frond_thatch_vertical_slab,small groups: rest,10
+philipsruins:frozen_dark_prismarine,small groups: rest,1
+philipsruins:frozen_prismarine,small groups: rest,1
+philipsruins:frozen_prismarine_bricks,small groups: rest,1
+philipsruins:frozen_sea_lantern,small groups: rest,1
+philipsruins:sandstone_tiles,small groups: rest,1
+quark:andesite_bricks,small groups: rest,1
+quark:andesite_bricks_slab,small groups: rest,6
+quark:black_framed_glass,small groups: rest,1
+quark:blackstone_bricks,small groups: rest,1
+quark:blackstone_bricks_slab,small groups: rest,6
+quark:blue_framed_glass,small groups: rest,1
+quark:brown_framed_glass,small groups: rest,1
+quark:calcite_bricks,small groups: rest,1
+quark:calcite_bricks_slab,small groups: rest,6
+quark:calcite_slab,small groups: rest,6
+quark:carved_mud_bricks,small groups: rest,1
+quark:chiseled_andesite_bricks,small groups: rest,1
+quark:chiseled_calcite_bricks,small groups: rest,1
+quark:chiseled_diorite_bricks,small groups: rest,1
+quark:chiseled_dripstone_bricks,small groups: rest,1
+quark:chiseled_granite_bricks,small groups: rest,1
+quark:chiseled_limestone_bricks,small groups: rest,1
+quark:chiseled_soul_sandstone,small groups: rest,1
+quark:chiseled_tuff_bricks,small groups: rest,1
+quark:cobblestone_bricks,small groups: rest,1
+quark:cobblestone_bricks_slab,small groups: rest,6
+quark:cut_soul_sandstone,small groups: rest,1
+quark:cut_soul_sandstone_slab,small groups: rest,6
+quark:cyan_framed_glass,small groups: rest,1
+quark:diorite_bricks,small groups: rest,1
+quark:diorite_bricks_slab,small groups: rest,6
+quark:dirty_glass,small groups: rest,1
+quark:dripstone_block_slab,small groups: rest,6
+quark:dripstone_bricks,small groups: rest,1
+quark:dripstone_bricks_slab,small groups: rest,6
+quark:granite_bricks,small groups: rest,1
+quark:granite_bricks_slab,small groups: rest,6
+quark:gray_framed_glass,small groups: rest,1
+quark:green_framed_glass,small groups: rest,1
+quark:light_blue_framed_glass,small groups: rest,1
+quark:light_gray_framed_glass,small groups: rest,1
+quark:lime_framed_glass,small groups: rest,1
+quark:limestone_bricks,small groups: rest,1
+quark:limestone_bricks_slab,small groups: rest,6
+quark:limestone_slab,small groups: rest,6
+quark:magenta_framed_glass,small groups: rest,1
+quark:mossy_cobblestone_bricks,small groups: rest,1
+quark:mossy_cobblestone_bricks_slab,small groups: rest,6
+quark:mud_brick_lattice,small groups: rest,2
+quark:mud_pillar,small groups: rest,3
+quark:netherrack_bricks,small groups: rest,1
+quark:netherrack_bricks_slab,small groups: rest,6
+quark:orange_framed_glass,small groups: rest,1
+quark:pink_framed_glass,small groups: rest,1
+quark:polished_calcite,small groups: rest,1
+quark:polished_calcite_slab,small groups: rest,6
+quark:polished_dripstone,small groups: rest,1
+quark:polished_dripstone_slab,small groups: rest,6
+quark:polished_limestone,small groups: rest,1
+quark:polished_limestone_slab,small groups: rest,6
+quark:polished_tuff,small groups: rest,1
+quark:polished_tuff_slab,small groups: rest,6
+quark:purple_framed_glass,small groups: rest,1
+quark:red_framed_glass,small groups: rest,1
+quark:red_sandstone_bricks,small groups: rest,1
+quark:red_sandstone_bricks_slab,small groups: rest,6
+quark:sandstone_bricks,small groups: rest,1
+quark:sandstone_bricks_slab,small groups: rest,6
+quark:smooth_soul_sandstone,small groups: rest,1
+quark:smooth_soul_sandstone_slab,small groups: rest,6
+quark:soul_sandstone,small groups: rest,1
+quark:soul_sandstone_bricks,small groups: rest,1
+quark:soul_sandstone_bricks_slab,small groups: rest,6
+quark:soul_sandstone_slab,small groups: rest,6
+quark:stone_brick_lamp,small groups: rest,1
+quark:tuff_bricks,small groups: rest,1
+quark:tuff_bricks_slab,small groups: rest,6
+quark:tuff_slab,small groups: rest,6
+quark:white_framed_glass,small groups: rest,1
+quark:yellow_framed_glass,small groups: rest,1
+sootychimneys:dirty_mud_brick_chimney,small groups: rest,8
+sootychimneys:mud_brick_chimney,small groups: rest,8
+sootychimneys:stone_brick_chimney,small groups: rest,8
+storagedelight:acacia_drawer,small groups: rest,8
+storagedelight:birch_drawer,small groups: rest,8
+storagedelight:crimson_drawer,small groups: rest,8
+storagedelight:dark_oak_drawer,small groups: rest,8
+storagedelight:jungle_drawer,small groups: rest,8
+storagedelight:mangrove_drawer,small groups: rest,8
+storagedelight:oak_drawer,small groups: rest,8
+storagedelight:spruce_drawer,small groups: rest,8
+storagedelight:warped_drawer,small groups: rest,8
+supplementaries:ash_bricks_vertical_slab,small groups: rest,10
+supplementaries:ashen_basalt,small groups: rest,1
+supplementaries:blackstone_tile,small groups: rest,1
+supplementaries:blackstone_tile_slab,small groups: rest,6
+supplementaries:blackstone_tile_stairs,small groups: rest,80
+supplementaries:blackstone_tile_vertical_slab,small groups: rest,10
+supplementaries:blackstone_tile_wall,small groups: rest,324
+supplementaries:checker_vertical_slab,small groups: rest,10
+supplementaries:lapis_bricks_vertical_slab,small groups: rest,10
+supplementaries:stone_tile,small groups: rest,1
+supplementaries:stone_tile_slab,small groups: rest,6
+supplementaries:stone_tile_stairs,small groups: rest,80
+supplementaries:stone_tile_vertical_slab,small groups: rest,10
+supplementaries:stone_tile_wall,small groups: rest,324
+suppsquared:daub_frame_vertical_slab,small groups: rest,10
+suppsquared:daub_vertical_slab,small groups: rest,10
+twigs:silt,small groups: rest,3
+vinery:basket,small groups: rest,8
+vinery:cherry_cabinet,small groups: rest,8
+vinery:dirt_slab,small groups: rest,6
+vinery:flower_pot,small groups: rest,1
+vinery:window,small groups: rest,128
+vinery:window_block,small groups: rest,1
+vintagedelight:salt_block,small groups: rest,1
+twigs:bamboo_mat,twigs: duplicates,8
+twigs:calcite_slab,twigs: duplicates,6
+twigs:calcite_stairs,twigs: duplicates,80
+twigs:calcite_wall,twigs: duplicates,324
+twigs:cobblestone_brick_slab,twigs: duplicates,6
+twigs:cobblestone_brick_stairs,twigs: duplicates,80
+twigs:cobblestone_brick_wall,twigs: duplicates,324
+twigs:cobblestone_bricks,twigs: duplicates,1
+twigs:cracked_bricks,twigs: duplicates,1
+twigs:mossy_brick_slab,twigs: duplicates,6
+twigs:mossy_brick_stairs,twigs: duplicates,80
+twigs:mossy_brick_wall,twigs: duplicates,324
+twigs:mossy_bricks,twigs: duplicates,1
+twigs:mossy_cobblestone_brick_slab,twigs: duplicates,6
+twigs:mossy_cobblestone_brick_stairs,twigs: duplicates,80
+twigs:mossy_cobblestone_brick_wall,twigs: duplicates,324
+twigs:mossy_cobblestone_bricks,twigs: duplicates,1
+twigs:paper_lantern,twigs: duplicates,4
+twigs:polished_calcite,twigs: duplicates,1
+twigs:polished_calcite_slab,twigs: duplicates,6
+twigs:polished_calcite_stairs,twigs: duplicates,80
+twigs:polished_tuff,twigs: duplicates,1
+twigs:polished_tuff_slab,twigs: duplicates,6
+twigs:polished_tuff_stairs,twigs: duplicates,80
+twigs:tuff_slab,twigs: duplicates,6
+twigs:tuff_stairs,twigs: duplicates,80
+twigs:tuff_wall,twigs: duplicates,324
+twigs:blackstone_column,twigs: other shapes,4
+twigs:chiseled_smooth_basalt_bricks,twigs: other shapes,1
+twigs:compacted_dripstone,twigs: other shapes,12
+twigs:cracked_cobblestone_bricks,twigs: other shapes,1
+twigs:cracked_polished_calcite_bricks,twigs: other shapes,1
+twigs:cracked_polished_tuff_bricks,twigs: other shapes,1
+twigs:deepslate_column,twigs: other shapes,4
+twigs:polished_basalt_bricks,twigs: other shapes,3
+twigs:polished_calcite_brick_slab,twigs: other shapes,6
+twigs:polished_calcite_brick_stairs,twigs: other shapes,80
+twigs:polished_calcite_brick_wall,twigs: other shapes,324
+twigs:polished_calcite_bricks,twigs: other shapes,1
+twigs:polished_tuff_brick_slab,twigs: other shapes,6
+twigs:polished_tuff_brick_stairs,twigs: other shapes,80
+twigs:polished_tuff_brick_wall,twigs: other shapes,324
+twigs:polished_tuff_bricks,twigs: other shapes,1
+twigs:smooth_basalt_brick_slab,twigs: other shapes,6
+twigs:smooth_basalt_brick_stairs,twigs: other shapes,80
+twigs:smooth_basalt_brick_wall,twigs: other shapes,324
+twigs:smooth_basalt_bricks,twigs: other shapes,1
+twigs:smooth_stone_brick_slab,twigs: other shapes,6
+twigs:smooth_stone_brick_stairs,twigs: other shapes,80
+twigs:smooth_stone_brick_wall,twigs: other shapes,324
+twigs:smooth_stone_bricks,twigs: other shapes,1
+twigs:stone_column,twigs: other shapes,4
+twigs:twisting_polished_blackstone_brick_slab,twigs: other shapes,6
+twigs:twisting_polished_blackstone_brick_stairs,twigs: other shapes,80
+twigs:twisting_polished_blackstone_brick_wall,twigs: other shapes,324
+twigs:twisting_polished_blackstone_bricks,twigs: other shapes,1
+twigs:weeping_polished_blackstone_brick_slab,twigs: other shapes,6
+twigs:weeping_polished_blackstone_brick_stairs,twigs: other shapes,80
+twigs:weeping_polished_blackstone_brick_wall,twigs: other shapes,324
+twigs:weeping_polished_blackstone_bricks,twigs: other shapes,1
+upgrade_aquatic:acan_coralstone_vertical_slab,upgrade_aquatic: other shapes,20
+upgrade_aquatic:beachgrass_thatch_vertical_slab,upgrade_aquatic: other shapes,10
+upgrade_aquatic:brain_coralstone_vertical_slab,upgrade_aquatic: other shapes,20
+upgrade_aquatic:branch_coralstone_vertical_slab,upgrade_aquatic: other shapes,20
+upgrade_aquatic:bubble_coralstone_vertical_slab,upgrade_aquatic: other shapes,20
+upgrade_aquatic:chiseled_elder_prismarine_coralstone,upgrade_aquatic: other shapes,2
+upgrade_aquatic:chiseled_prismarine_coralstone,upgrade_aquatic: other shapes,2
+upgrade_aquatic:chrome_coralstone_vertical_slab,upgrade_aquatic: other shapes,20
+upgrade_aquatic:coralstone_vertical_slab,upgrade_aquatic: other shapes,20
+upgrade_aquatic:dead_coralstone_vertical_slab,upgrade_aquatic: other shapes,20
+upgrade_aquatic:driftwood_vertical_slab,upgrade_aquatic: other shapes,10
+upgrade_aquatic:elder_prismarine_coral_block,upgrade_aquatic: other shapes,1
+upgrade_aquatic:elder_prismarine_coralstone,upgrade_aquatic: other shapes,2
+upgrade_aquatic:elder_prismarine_coralstone_slab,upgrade_aquatic: other shapes,12
+upgrade_aquatic:elder_prismarine_coralstone_stairs,upgrade_aquatic: other shapes,160
+upgrade_aquatic:elder_prismarine_coralstone_vertical_slab,upgrade_aquatic: other shapes,20
+upgrade_aquatic:elder_prismarine_coralstone_wall,upgrade_aquatic: other shapes,324
+upgrade_aquatic:finger_coralstone_vertical_slab,upgrade_aquatic: other shapes,20
+upgrade_aquatic:fire_coralstone_vertical_slab,upgrade_aquatic: other shapes,20
+upgrade_aquatic:horn_coralstone_vertical_slab,upgrade_aquatic: other shapes,20
+upgrade_aquatic:kelpy_cobblestone_vertical_slab,upgrade_aquatic: other shapes,10
+upgrade_aquatic:kelpy_stone_brick_vertical_slab,upgrade_aquatic: other shapes,10
+upgrade_aquatic:luminous_prismarine,upgrade_aquatic: other shapes,1
+upgrade_aquatic:luminous_prismarine_slab,upgrade_aquatic: other shapes,6
+upgrade_aquatic:luminous_prismarine_stairs,upgrade_aquatic: other shapes,80
+upgrade_aquatic:luminous_prismarine_vertical_slab,upgrade_aquatic: other shapes,10
+upgrade_aquatic:moss_coralstone_vertical_slab,upgrade_aquatic: other shapes,20
+upgrade_aquatic:ochre_kelpy_cobblestone_vertical_slab,upgrade_aquatic: other shapes,10
+upgrade_aquatic:ochre_kelpy_stone_brick_vertical_slab,upgrade_aquatic: other shapes,10
+upgrade_aquatic:petal_coralstone_vertical_slab,upgrade_aquatic: other shapes,20
+upgrade_aquatic:pillow_coralstone_vertical_slab,upgrade_aquatic: other shapes,20
+upgrade_aquatic:polar_kelpy_cobblestone_vertical_slab,upgrade_aquatic: other shapes,10
+upgrade_aquatic:polar_kelpy_stone_brick_vertical_slab,upgrade_aquatic: other shapes,10
+upgrade_aquatic:prismarine_coral_block,upgrade_aquatic: other shapes,1
+upgrade_aquatic:prismarine_coralstone,upgrade_aquatic: other shapes,2
+upgrade_aquatic:prismarine_coralstone_slab,upgrade_aquatic: other shapes,12
+upgrade_aquatic:prismarine_coralstone_stairs,upgrade_aquatic: other shapes,160
+upgrade_aquatic:prismarine_coralstone_vertical_slab,upgrade_aquatic: other shapes,20
+upgrade_aquatic:prismarine_coralstone_wall,upgrade_aquatic: other shapes,324
+upgrade_aquatic:prismarine_rod_bundle,upgrade_aquatic: other shapes,3
+upgrade_aquatic:river_vertical_slab,upgrade_aquatic: other shapes,10
+upgrade_aquatic:rock_coralstone_vertical_slab,upgrade_aquatic: other shapes,20
+upgrade_aquatic:scute_pavement_vertical_slab,upgrade_aquatic: other shapes,10
+upgrade_aquatic:scute_shingle_vertical_slab,upgrade_aquatic: other shapes,10
+upgrade_aquatic:silk_coralstone_vertical_slab,upgrade_aquatic: other shapes,20
+upgrade_aquatic:star_coralstone_vertical_slab,upgrade_aquatic: other shapes,20
+upgrade_aquatic:thorny_kelpy_cobblestone_vertical_slab,upgrade_aquatic: other shapes,10
+upgrade_aquatic:thorny_kelpy_stone_brick_vertical_slab,upgrade_aquatic: other shapes,10
+upgrade_aquatic:tongue_kelpy_cobblestone_vertical_slab,upgrade_aquatic: other shapes,10
+upgrade_aquatic:tongue_kelpy_stone_brick_vertical_slab,upgrade_aquatic: other shapes,10
+upgrade_aquatic:tooth_brick_vertical_slab,upgrade_aquatic: other shapes,10
+upgrade_aquatic:tooth_vertical_slab,upgrade_aquatic: other shapes,10
+upgrade_aquatic:tube_coralstone_vertical_slab,upgrade_aquatic: other shapes,20
