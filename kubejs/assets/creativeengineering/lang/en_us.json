@@ -30,5 +30,7 @@
   "effect.xaeroworldmap.no_cave_maps.description": "Disables and hides cave maps on Xaero's World Map.",
   "effect.xaeroworldmap.no_cave_maps_harmful.description": "Disables and hides cave maps on Xaero's World Map.",
   "effect.xaeroworldmap.no_world_map.description": "Disables and hides Xaero's World Map.",
-  "effect.xaeroworldmap.no_world_map_harmful.description": "Disables and hides Xaero's World Map."
+  "effect.xaeroworldmap.no_world_map_harmful.description": "Disables and hides Xaero's World Map.",
+  "effect.flesh_that_hates.shake.description": "Shakes your view while it lasts.",
+  "effect.numarevive.second_wind.description": "You were just revived: you move about 15% faster, but another deadly hit while it lasts kills you outright."
 }
