@@ -33,41 +33,42 @@ shell grep -n "\[compartment art\]" logs/latest.log | cut -c1-240
 @fails `ArtRecipes.PLANKS` path, `TOOL_RACK_HOOKS`
 @reviewed 2026-11-16
 > fill 0 100 0 10 100 6 minecraft:stone
-> setblock 0 101 2 creativedelight:oak_spice_rack
-> setblock 0 101 4 creativedelight:oak_tool_rack
-> setblock 0 101 6 creativedelight:oak_fruit_basket
-> setblock 1 101 2 creativedelight:crimson_spice_rack
-> setblock 1 101 4 creativedelight:crimson_tool_rack
-> setblock 1 101 6 creativedelight:crimson_fruit_basket
-> setblock 2 101 2 creativedelight:twisted_spice_rack
-> setblock 2 101 4 creativedelight:twisted_tool_rack
-> setblock 2 101 6 creativedelight:twisted_fruit_basket
-> setblock 3 101 2 creativedelight:dreamwood_spice_rack
-> setblock 3 101 4 creativedelight:dreamwood_tool_rack
-> setblock 3 101 6 creativedelight:dreamwood_fruit_basket
-> setblock 4 101 2 creativedelight:smoked_spice_rack
-> setblock 4 101 4 creativedelight:smoked_tool_rack
-> setblock 4 101 6 creativedelight:smoked_fruit_basket
-> setblock 5 101 2 creativedelight:treated_wood_spice_rack
-> setblock 5 101 4 creativedelight:treated_wood_tool_rack
-> setblock 5 101 6 creativedelight:treated_wood_fruit_basket
-> setblock 6 101 2 creativedelight:vertical_treated_wood_spice_rack
-> setblock 6 101 4 creativedelight:vertical_treated_wood_tool_rack
-> setblock 6 101 6 creativedelight:vertical_treated_wood_fruit_basket
-> setblock 7 101 2 creativedelight:rubberwood_spice_rack
-> setblock 7 101 4 creativedelight:rubberwood_tool_rack
-> setblock 7 101 6 creativedelight:rubberwood_fruit_basket
-> setblock 8 101 2 creativedelight:ancient_spice_rack
-> setblock 8 101 4 creativedelight:ancient_tool_rack
-> setblock 8 101 6 creativedelight:ancient_fruit_basket
-> setblock 9 101 2 creativedelight:driftwood_spice_rack
-> setblock 9 101 4 creativedelight:driftwood_tool_rack
-> setblock 9 101 6 creativedelight:driftwood_fruit_basket
-do {"look": {"from": "5 106 -4", "at": "5 101 4"}}
+> setblock 0 101 4 creativedelight:oak_spice_rack
+> setblock 0 102 4 creativedelight:oak_tool_rack
+> setblock 0 103 4 creativedelight:oak_fruit_basket
+> setblock 1 101 4 creativedelight:crimson_spice_rack
+> setblock 1 102 4 creativedelight:crimson_tool_rack
+> setblock 1 103 4 creativedelight:crimson_fruit_basket
+> setblock 2 101 4 creativedelight:twisted_spice_rack
+> setblock 2 102 4 creativedelight:twisted_tool_rack
+> setblock 2 103 4 creativedelight:twisted_fruit_basket
+> setblock 3 101 4 creativedelight:dreamwood_spice_rack
+> setblock 3 102 4 creativedelight:dreamwood_tool_rack
+> setblock 3 103 4 creativedelight:dreamwood_fruit_basket
+> setblock 4 101 4 creativedelight:smoked_spice_rack
+> setblock 4 102 4 creativedelight:smoked_tool_rack
+> setblock 4 103 4 creativedelight:smoked_fruit_basket
+> setblock 5 101 4 creativedelight:treated_wood_spice_rack
+> setblock 5 102 4 creativedelight:treated_wood_tool_rack
+> setblock 5 103 4 creativedelight:treated_wood_fruit_basket
+> setblock 6 101 4 creativedelight:vertical_treated_wood_spice_rack
+> setblock 6 102 4 creativedelight:vertical_treated_wood_tool_rack
+> setblock 6 103 4 creativedelight:vertical_treated_wood_fruit_basket
+> setblock 7 101 4 creativedelight:rubberwood_spice_rack
+> setblock 7 102 4 creativedelight:rubberwood_tool_rack
+> setblock 7 103 4 creativedelight:rubberwood_fruit_basket
+> setblock 8 101 4 creativedelight:ancient_spice_rack
+> setblock 8 102 4 creativedelight:ancient_tool_rack
+> setblock 8 103 4 creativedelight:ancient_fruit_basket
+> setblock 9 101 4 creativedelight:driftwood_spice_rack
+> setblock 9 102 4 creativedelight:driftwood_tool_rack
+> setblock 9 103 4 creativedelight:driftwood_fruit_basket
+do {"look": {"from": "5 103 -3", "at": "5 102.4 4"}}
 do {"wait": "chunks"}
 shot racks_placed
 do {"tooltip": "creativedelight:vertical_treated_wood_tool_rack"}
 shot vertical_tool_rack_item
+do {"screen": "close"}
 bootreject (?i)missing texture.*creativedelight:(\w+_)?(spice_rack|tool_rack|fruit_basket)
 look textured like the art in textureswapper/rack/ (one row per kind, 10 woods), no purple-black; tool rack hooks grey
 ## CQ-LCA-03
@@ -88,6 +89,7 @@ do {"wait": "chunks"}
 shot nests_and_crates
 do {"tooltip": "creativedelight:goose_nest"}
 shot goose_nest_item
+do {"screen": "close"}
 look nests and crates (top and side) as nests.md 4; eggs in nests: place them by hand once (the egg item per nest), no missing texture
 ## CQ-LCA-04
 @group client
