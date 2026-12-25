@@ -4653,19 +4653,19 @@ look shots: each shows its recipe with a pack input (`#forge:salts`, FD milk bot
 @fails `PitchforkItemRenderer`, `ThrownPitchforkModel`, `HHEntities` renderers in `HHClient`
 @reviewed 2026-11-20
 do {"screen": "close"}
-> fill 0 100 0 10 100 10 minecraft:stone
-> fill 0 101 0 10 104 10 minecraft:air
+> fill 0 100 0 10 100 24 minecraft:stone
+> fill 0 101 0 10 104 24 minecraft:air
 > gamemode survival
 > clear @s
 > item replace entity @s hotbar.0 with hearthandharvest:pitchfork
 > item replace entity @s hotbar.1 with hearthandharvest:iron_cleaver
-do {"look": {"from": "2.5 101 2.5", "yaw": 0, "pitch": 0}}
+do {"look": {"from": "2.5 102.62 2.5", "yaw": 0, "pitch": 0}}
 do {"slot": 0}
 shot pitchfork_in_hand
 do {"walk": 20, "keys": "forward"}
 do {"walk": 20, "keys": "forward use", "after": 2}
 shot pitchfork_charging
-do {"look": {"from": "2.5 101 2.5", "yaw": 0, "pitch": 0}}
+do {"look": {"from": "2.5 102.62 2.5", "yaw": 0, "pitch": 0}}
 do {"slot": 1}
 do {"walk": 20, "keys": "use", "after": 1}
 shot cleaver_thrown
