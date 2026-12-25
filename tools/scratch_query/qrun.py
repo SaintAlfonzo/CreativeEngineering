@@ -117,6 +117,8 @@ import sys
 import time
 import zlib
 
+from qheading import split_heading
+
 
 def picked(rid, only):
 	"""--rows ID,ID,...: an id holding a comma ('SQ-VTD8-03 (Vintage -18, strict per slot)') arrives split; it is
@@ -173,7 +175,7 @@ def parse(path, errors=None):
 					cur["meta"][word] = rest.strip()
 				continue
 			if s.startswith("## "):
-				rid, _, title = s[3:].partition("|")
+				rid, title = split_heading(s[3:])
 				cur = {"id": rid.strip(), "title": title.strip(), "line": n, "steps": [], "lines": [], "meta": dict(sec_tags),
 					   "section": section, "section_modset": sec_modset, "section_prep": sec_prep}
 				rows.append(cur)
@@ -1148,6 +1150,8 @@ def run_batch(a, mode, t=None):
 		import qfamily
 		hit = {r["id"] for r in parse(batch, errors=[]) if qfamily.row_matches(r["meta"], opt("--family"), opt("--feature"))}
 		only = hit if only is None else only & hit
+	if "--rows" in a and not any(picked(r["id"], only) for r in parse(batch, errors=[])):
+		sys.exit(f"qrun: no row of {batch} matches --rows {opt('--rows')}; nothing run")
 	start = opt("--from")
 	setup_only = set(opt("--setup", "").split(",")) - {""}
 	sections = set(opt("--section").split(",")) if "--section" in a else None

@@ -78,7 +78,7 @@ Nock Enough Arrows' quiver and torch arrow; Quark's dragon scale; IE's potion bu
 
 | File | What |
 |---|---|
-| `remove_list.txt` | ids still to add; one left (`vintageimprovements:rose_gold_rod`, [TODO](todo/todo.csv) `tooling/conventions #4`) |
+| `remove_list.txt` | ids to remove; all of them are in `removed_items.js` or no longer exist |
 | `create_ie_dict_additions.txt`, `not_in_dict.txt` | dictionary candidates, not recipe work ([TODO](todo/todo.csv) `tooling/dictionaries #3`) |
 
 ### 2.3 Dead recipes

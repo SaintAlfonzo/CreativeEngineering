@@ -102,6 +102,8 @@ import re
 import sys
 from pathlib import Path
 
+from qheading import split_heading
+
 ROOT = Path(__file__).resolve().parents[2]
 ROWS = Path(os.environ.get('QROWS_DIR', ROOT / 'tools/scratch_query/batches/r1201d/rows'))   # the row library
 BATCHES = ROOT / 'tools/scratch_query/batches'
@@ -207,7 +209,7 @@ def load(path, errors=None):
 			if sec is None:
 				bad(n, 'row before the first @@section')
 				continue
-			rid, _, title = s[3:].partition('|')
+			rid, title = split_heading(s[3:])
 			row = {'id': rid.strip(), 'title': title.strip(), 'meta': {}, 'ncells': 0, 'steps': [], 'line': n}
 			sec['items'].append(('row', row))
 			continue

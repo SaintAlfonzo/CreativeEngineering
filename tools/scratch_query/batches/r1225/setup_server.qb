@@ -8,7 +8,6 @@
 @@reviewed 2026-12-24
 @@jars creativecommon creativeequipment creativemagic creativebrewing creativeatmosphere creativedevtools
 @@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
-@@prep toml vinery-common.toml village_houses weight 100000
 
 ## SQ-AE-34 | Tool effects: a held effect lasts its own time, a thrown Dragon Trident applies its hit effect, fewer refreshes
 @group A
@@ -46,7 +45,7 @@ sleep 4
 reject GFX still_invisible\s*$
 > summon minecraft:ravager 5010.5 -60 5462.5 {NoAI:1b,PersistenceRequired:1b,Tags:["gfr"]}
 sleep 1
-> summon dragonloot:dragon_trident 5010.5 -58.6 5459.0 {Tags:["gft"],Trident:{id:"dragonloot:dragon_trident",Count:1b}}
+> summon dragonloot:dragon_trident 5010.5 -58.6 5459.0 {NoGravity:1b,Tags:["gft"],Trident:{id:"dragonloot:dragon_trident",Count:1b}}
 > data modify entity @e[tag=gft,limit=1] Owner set from entity gfb UUID
 > data merge entity @e[tag=gft,limit=1] {Motion:[0.0d,0.0d,1.5d]}
 sleep 2
@@ -83,7 +82,7 @@ sleep 4
 > cdevtest use 5042 -61 5715 as=fts held=creativemagic:flint_and_terrasteel face=up
 > cdevtest use 5044 -61 5715 as=fts held=creativemagic:flint_and_terrasteel face=up
 > cdevtest use 5046 -61 5715 as=fts held=creativemagic:flint_and_terrasteel face=up
-reject flint_and_terrasteel\S*Damage:1
+reject flint_and_terrasteel\S*Damage:1.* state="?minecraft:(stone|dirt|netherrack)\b
 > execute unless block 5042 -60 5715 minecraft:air run say FTS bad_stone
 > execute unless block 5044 -60 5715 minecraft:air run say FTS bad_dirt
 > execute unless block 5046 -60 5715 minecraft:air run say FTS bad_netherrack
@@ -100,30 +99,6 @@ expect \] FTS ok_crying\s*$
 > fill 5040 -61 5710 5055 -61 5720 minecraft:grass_block
 > pbot remove fts
 > forceload remove 5040 5704 5071 5735
-
-## SQ-VN-23 | Village houses: the Vinery houses are placed without grass slabs
-@group A
-@feature alcohol
-@commands the plains and taiga houses pools placed as jigsaws (weight 100000, so the Vinery house is picked), then a block count
-@pass a wine press or cask stands in each spot (the Vinery house was picked) and `vinery:grass_slab` counts 0
-@fails VillageHouses.noGrassSlabs (processor on the pool element)
-@from alcohol/vinery-port #8, VB-96
-@jars creativebrewing
-pace 0.5
-> forceload add 5100 5700 5227 5763
-sleep 4
-> place jigsaw minecraft:village/plains/houses minecraft:building_entrance 1 5132 -60 5732
-> place jigsaw minecraft:village/taiga/houses minecraft:building_entrance 1 5196 -60 5732
-sleep 3
-> cdevtest count 5100 -62 5700 5163 -40 5763 vinery:grass_slab
-> cdevtest count 5164 -62 5700 5227 -40 5763 vinery:grass_slab
-count verb=count block=vinery:grass_slab n=0\b == 2
-> cdevtest count 5100 -62 5700 5163 -40 5763 vinery:wine_press
-> cdevtest count 5164 -62 5700 5227 -40 5763 vinery:wine_press
-look the wine_press counts: at least one is 1 or more, so the Vinery house was placed (the block list: `cdevtest bytype` when both are 0)
-> fill 5100 -60 5700 5163 -53 5763 minecraft:air
-> fill 5164 -60 5700 5227 -53 5763 minecraft:air
-> forceload remove 5100 5700 5227 5763
 
 ## SQ-VN-24 | Vinery trees: logs and leaves do not multiply on their own
 @group A
@@ -154,7 +129,7 @@ look the second log count equals {LOGS} and is above 0; the leaf count did not r
 @group A
 @feature blockrunner
 @commands `/cdevbench passthrough` twice
-@pass tick_young_on is within 25 % or 100 ns of tick_young_off and below tick_field in both runs
+@pass tick_young_on is within 25 % or 100 ns of tick_young_off in both runs (tick_field is no reference: a young field costs more than it with the speeds off too)
 @fails PassThrough.youngWalk, PassGrowth.look
 @from blockrunner #23
 @jars creativeatmosphere creativedevtools
@@ -262,3 +237,30 @@ expect HCS destroy dropped
 > kill @e[type=minecraft:item,x=5600,y=-64,z=5700,dx=31,dy=20,dz=31]
 > fill 5600 -61 5700 5631 -58 5731 minecraft:air
 > forceload remove 5600 5700 5631 5731
+
+## SQ-VN-23 | Village houses: the Vinery houses are placed without grass slabs
+@group A
+@feature alcohol
+@commands the plains and taiga houses pools placed as jigsaws (weight 5000 in the scratch pool_config.json, so the Vinery house is picked), then a block count
+@pass a wine press or cask stands in each spot (the Vinery house was picked) and `vinery:grass_slab` counts 0
+@fails VillageHouses.noGrassSlabs (processor on the pool element)
+@from alcohol/vinery-port #8, VB-96
+@jars creativebrewing
+pace 0.5
+edit python3 $INST/tools/scratch_query/pool_weight.py minecraft:village/plains/houses vinery:vinery_plains 5000
+edit python3 $INST/tools/scratch_query/pool_weight.py minecraft:village/taiga/houses vinery:vinery_taiga 5000
+restart
+> forceload add 5100 5700 5227 5763
+sleep 4
+> place jigsaw minecraft:village/plains/houses minecraft:building_entrance 1 5132 -60 5732
+> place jigsaw minecraft:village/taiga/houses minecraft:building_entrance 1 5196 -60 5732
+sleep 3
+> cdevtest count 5100 -62 5700 5163 -40 5763 vinery:grass_slab
+> cdevtest count 5164 -62 5700 5227 -40 5763 vinery:grass_slab
+count verb=count block=vinery:grass_slab n=0\b == 2
+> cdevtest count 5100 -62 5700 5163 -40 5763 vinery:wine_press
+> cdevtest count 5164 -62 5700 5227 -40 5763 vinery:wine_press
+count verb=count block=vinery:wine_press n=[1-9] >= 1
+> fill 5100 -60 5700 5163 -53 5763 minecraft:air
+> fill 5164 -60 5700 5227 -53 5763 minecraft:air
+> forceload remove 5100 5700 5227 5763

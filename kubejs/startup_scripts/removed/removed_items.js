@@ -49,6 +49,7 @@ global.removedItems.push(
 	i.cast_iron_spring,
 	i.small_cast_iron_spring,
 	i.steel_rod,
+	i.rose_gold_rod,
 	i.steel_wire,
 	i.steel_ingot,
 	i.brass_knife,

@@ -12,7 +12,7 @@ The planning questions are rulings S1 to S26 in the plan. The run adds its new q
 
 **Q1. Continued growth on fruit trees (`alcohol/vineryport #28`).** The code check found nothing in Vinery or in our jars
 that makes a grown tree grow again: a sapling places one whole tree, and the leaves only ripen fruit. Test SQ-VN-24
-([run doc](testing/scratch_run_2026-12-24.md)) counts logs and leaves over many random ticks to confirm it. So there is no "current speed" to slow down (your
+([run doc](testing/scratch_run_2026-12-24.md)) confirms it: 51 logs and 1,926 leaves before and after about 27,000 ticks. So there is no "current speed" to slow down (your
 2026-12-22 answer), and continued growth would be a new feature.
 
 - a. Close the row; trees stay the size they were placed at. (rec, and what the pack does now)
@@ -29,6 +29,22 @@ set. The Cooking Pot recipe makes whale oil today.
 
 - a. Keep the Cooking Pot as the only route and close this part. (rec)
 - b. Build it: give the blubber per cauldron, the boiling time and the bottles it yields, and the picture to use.
+
+Answer:
+
+**Q3. Young crop speeds: keep them at this cost? (`blockrunner #23`, ruling S23.)** S23 keeps them only if the cost is within noise.
+Measured twice on the server (SQ-BR-110), one tick of a mob standing in a young wheat field:
+
+| Run | Speeds off | Speeds on | Difference |
+|---|---|---|---|
+| 1 | 544 ns | 612 ns | 68 ns (13%) |
+| 2 | 566 ns | 653 ns | 86 ns (15%) |
+
+The same case moves by 20 to 40 ns between two runs, so the cost is small but above that. 100 mobs in young crops at once
+cost about 0.009 ms of a 50 ms tick. The feature is built and on.
+
+- a. Keep it. (rec: the cost is far below anything a player or a tick report can show)
+- b. Take it out: young crops go back to no slowdown until they are grown.
 
 Answer:
 

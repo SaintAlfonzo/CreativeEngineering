@@ -251,12 +251,12 @@ expect verb=makes item=creativemagic:flint_and_terrasteel n=[1-9]\d*\b
 ## SQ-SMK-14 | Flint and Terrasteel lights Dark Fire
 @family server/player/pack
 @group A
-@commands `forceload add 9000 9000 9100 9100`; `setblock 9018 -61 9010 minecraft:stone`; `/cdevtest use 9018 -61 9010 held=creativemagic:flint_and_terrasteel face=up`; `/cdevtest state 9018 -60 9010`
-@pass the use succeeds; the block above the stone is `creativemagic:dark_fire`
+@commands `forceload add 9000 9000 9100 9100`; `setblock 9018 -61 9010 minecraft:obsidian`; `/cdevtest use 9018 -61 9010 held=creativemagic:flint_and_terrasteel face=up`; `/cdevtest state 9018 -60 9010`
+@pass the use succeeds; the block above the obsidian is `creativemagic:dark_fire`
 @fails `FlintAndTerraSteelItem.useOn` not reached, Dark Fire removed at once (`canSurvive`)
 > forceload add 9000 9000 9100 9100
 sleep 5
-> setblock 9018 -61 9010 minecraft:stone
+> setblock 9018 -61 9010 minecraft:obsidian
 > setblock 9018 -60 9010 minecraft:air
 > cdevtest use 9018 -61 9010 held=creativemagic:flint_and_terrasteel face=up
 > cdevtest state 9018 -60 9010

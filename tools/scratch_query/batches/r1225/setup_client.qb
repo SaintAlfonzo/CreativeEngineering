@@ -304,3 +304,53 @@ look no_hunger: no food icons at all; shanks_only: half a shank, no saturation i
 do {"jei_search": ""}
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot_end"}
+
+## CQ-CDQ-01 | Creative Delight switches: Placeable lines, WTHIT Growth line and JEI info pages, on and then off
+@group client
+@feature creative_delight
+@client true
+@commands tooltips of a placeable food, a plate food and a coaster drink, the JEI pages of truffle, morel and cleaned cap, WTHIT on hemp; then `placeableTooltips`, `wthitCropLine` and `jeiInfoPages` false, resource reload, the same again
+@pass on: a Placeable line on each food, an info tab on each of the three Fungi items, a Growth line on hemp; off: none of them
+@fails `kubejs/assets/creativedelight/kubejs/_qol/placeable_tooltip.js`, `fungidelight/jei_info.js`, WthitCropGrowth
+@from SQ-CDQ-04, SQ-CDQ-07, SQ-CDQ-08 (creativedelight/framework #5)
+do {"macro": "clean_shot"}
+do {"tooltip_text": "abnormals_delight:duck_noodles"}
+expect tooltip_text abnormals_delight:duck_noodles \d+: .*Placeable
+do {"tooltip_text": "abnormals_delight:mulberry_cookie"}
+expect tooltip_text abnormals_delight:mulberry_cookie \d+: .*Placeable on plate
+do {"tooltip_text": "abnormals_delight:pickerelweed_juice"}
+expect tooltip_text abnormals_delight:pickerelweed_juice \d+: .*Placeable on a coaster
+do [{"screen": "jei_recipes:fungidelight:truffle"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*jei:information(,|$))"}]
+do [{"screen": "jei_recipes:fungidelight:morel_mushroom"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*jei:information(,|$))"}]
+do [{"screen": "jei_recipes:fungidelight:cleaned_cap"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*jei:information(,|$))"}]
+do {"screen": "close"}
+> forceload add 22336 22000 22351 22015
+> fill 22336 100 22000 22351 100 22015 minecraft:farmland
+> fill 22336 101 22000 22351 106 22015 minecraft:air
+> setblock 22340 101 22006 immersiveengineering:hemp
+> tp @s 22340 102 22002
+do {"wait": "chunks"}
+do [{"look": {"from": "22340.5 102.62 22003.5", "at": "22340.5 101.05 22006.5"}}, {"wait": 20}]
+do {"target": true, "expect": "immersiveengineering:hemp"}
+shot hemp_on
+shell for k in placeableTooltips wthitCropLine jeiInfoPages; do python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml qol $k false; done
+sleep 5
+do {"reload": true}
+do {"tooltip_text": "abnormals_delight:duck_noodles"}
+count tooltip_text abnormals_delight:duck_noodles \d+: .*Placeable == 1
+do {"tooltip_text": "abnormals_delight:mulberry_cookie"}
+count tooltip_text abnormals_delight:mulberry_cookie \d+: .*Placeable on plate == 1
+do {"tooltip_text": "abnormals_delight:pickerelweed_juice"}
+count tooltip_text abnormals_delight:pickerelweed_juice \d+: .*Placeable on a coaster == 1
+do [{"screen": "jei_uses:fungidelight:truffle"}, {"wait": 5}, {"jei_tab": true}]
+do [{"screen": "jei_uses:fungidelight:morel_mushroom"}, {"wait": 5}, {"jei_tab": true}]
+do [{"screen": "jei_uses:fungidelight:cleaned_cap"}, {"wait": 5}, {"jei_tab": true}]
+count jei_tab \S+ page \S+ tabs .*jei:information == 3
+do {"screen": "close"}
+do [{"look": {"from": "22340.5 102.62 22003.5", "at": "22340.5 101.05 22006.5"}}, {"wait": 20}]
+do {"target": true, "expect": "immersiveengineering:hemp"}
+shot hemp_off
+look hemp_on has a Growth line, hemp_off has none
+shell for k in placeableTooltips wthitCropLine jeiInfoPages; do python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml qol $k true; done
+> fill 22336 100 22000 22351 106 22015 minecraft:air
+> forceload remove 22336 22000 22351 22015

@@ -6,7 +6,7 @@
 |---|---|
 | Any ordinary portal ignition fails: the portal doesn't form, the fire turns to soul fire, the obsidian frame turns to crying obsidian (`PortalFailureHandler`) | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3, live in 1.0.6); "until confirmed working" diagnostic log still in |
 | Dark Fire block (`creativemagic:dark_fire`): lights a frame into a working portal | DEPLOYED |
-| Flint and Terrasteel (`creativemagic:flint_and_terrasteel`, 65 uses, flint + terrasteel ingot) places Dark Fire | DEPLOYED, marked **"TEMPORARY testing behavior"** in its own code: no frame check (F1) |
+| Flint and Terrasteel (`creativemagic:flint_and_terrasteel`, 65 uses, flint + terrasteel ingot) places Dark Fire on obsidian and crying obsidian only | works (F1) |
 
 - **Pending:** nothing built and unshipped. NP-01 to NP-12 have never been run (the TODO list says stability isn't
   confirmed). Findings F1 to F6 (section 4) are open; F1 and F2 need your call.
@@ -70,8 +70,8 @@ any ordinary fire (owner ruling R3, plan_scratch_findings_1121 F10, 2026-11-21).
 
 - Recipe: shapeless flint + terrasteel ingot ([progression.js](../kubejs/server_scripts/magic/progression.js)).
 - 65 uses (vanilla flint and steel has 64), Miscellaneous tab.
-- Use on a block: if the space in front of the clicked face is air, places Dark Fire there and takes 1 durability.
-  **Any block, anywhere** (F1). Not on non-air spaces.
+- Use on obsidian or crying obsidian: if the space in front of the clicked face is air, places Dark Fire there and takes
+  1 durability. On any other block nothing happens and no durability is lost (F1). No frame check.
 
 ### 2.4 Enchanting Aptitude: the first failed light (`tnt-and-portal #44`, built 2026-12-17)
 
@@ -121,12 +121,12 @@ class-loading guard), text key `creativecompat.attribute.desc.creativemagic.ench
 
 ### Findings (2026-10-18)
 
-- **F1. Flint and Terrasteel places Dark Fire on any air block. Your call.** The code calls itself temporary: no
+- **F1. Flint and Terrasteel placed Dark Fire on any air block. Done: obsidian and crying obsidian only (owner, 2026-12-24).** The code calls itself temporary: no
   frame check, so it's also a permanent, unspreading fire and light source anywhere (it damages and ignites mobs
   standing in it). The intended version (per its comment) only places inside a valid obsidian frame. Also: its
   javadoc names a `TerraFireBlock` that no longer exists. DECIDED 2026-10-29: place only on solid blocks; new Dark Fire
   behaviour: faster, reversed animation, no spreading, burns wood blocks very fast with a high ash chance, sustained by
-  every fire and soul-fire sustain block (add more magic sustain blocks). Not built (TODO `gameplay/tnt-and-portal #5`).
+  every fire and soul-fire sustain block (add more magic sustain blocks). TODO `gameplay/tnt-and-portal #5`.
 - **F2. Dark Fire lights portals in any dimension. Your call.** Vanilla only lights portals in the Overworld and the
   Nether; `DarkFireBlock#onPlace` has no such check, so a frame in the End or another dimension opens (and leads to
   the Nether). Add the dimension check, or keep it. DECIDED 2026-10-29: Overworld only. Not built (TODO
@@ -183,10 +183,10 @@ Survival, Overworld, a fresh obsidian frame (4 × 5, corners optional) each time
   crying obsidian. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-02).*
 - [x] **NP-08 Open frame:** a frame with one block missing -> flint and steel just lights fire (no portal shape, so
   nothing happens to the obsidian). *2026-12-04 scratch server PASSED (r1204, SQ-W2G-02).*
-- [x] **NP-09 Dark Fire anywhere (F1):** use Flint and Terrasteel on a dirt floor -> Dark Fire stays there, lights the
-  area slightly, sets a zombie walking into it on fire, doesn't spread to nearby wood. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-02).*
-- [x] **NP-10 Dark Fire on a wall:** use it on the side of a stone wall -> Dark Fire placed beside the wall stays.
-  Break the wall -> it disappears. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-02).*
+- [ ] **NP-09 Dark Fire on obsidian (F1):** use Flint and Terrasteel on dirt -> nothing; on an obsidian floor -> Dark Fire stays there, lights the
+  area slightly, sets a zombie walking into it on fire, doesn't spread to nearby wood.
+- [ ] **NP-10 Dark Fire on a wall:** use it on the side of an obsidian wall -> Dark Fire placed beside the wall stays.
+  Break the wall -> it disappears.
 - [ ] **NP-11 Other dimension (F2):** in the End, build a frame and use Flint and Terrasteel -> note whether a portal
   forms and where it leads.
 - [ ] **NP-12 Old portal:** a portal lit before the feature (or one in an old world) still works.

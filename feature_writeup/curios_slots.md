@@ -150,7 +150,7 @@ Row `mod-integration #136` (owner ruling S12, 2026-12-24). Creative Compat `comp
 - [ ] **CS-20:** MCA's five rings (engagement, wedding, matchmaker) go in the ring slots.
 - [ ] **CS-21:** Die with a Simple Hats hat worn: it is in the corpse, not on the respawned player.
 - [ ] **CS-22:** `/dumpcurios` writes its file and says where; it lists every slot type of `/curios list`.
-- [ ] **CS-23 (server, SQ-CSI-02):** the log has one `[curios-audit]` summary line per server start and no finding about a `creativeequipment` slot.
+- [ ] **CS-23 (server, SQ-CSI-03):** the log has one `[curios-audit]` summary line per server start and no finding about a `creativeequipment` slot.
 
 ## 8. History
 

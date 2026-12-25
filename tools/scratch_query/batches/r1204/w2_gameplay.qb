@@ -775,7 +775,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @pass the open frame keeps its obsidian; 441 portal blocks; Dark Fire stays until its wall is broken
 @fails the Dark Fire block
 @jars creativemagic
-@reviewed 2026-12-03
+@reviewed 2026-12-24
 @from NP-07 NP-08 NP-09 NP-10
 pace 0.3
 > gamerule naturalRegeneration false
@@ -805,10 +805,11 @@ expect verb=count block=minecraft:crying_obsidian n=0\b
 > cdevtest use 5010 -60 5788 as=npb held=creativemagic:flint_and_terrasteel face=up
 > cdevtest count 5008 -60 5788 5030 -38 5788 minecraft:nether_portal
 expect verb=count block=minecraft:nether_portal n=441\b
-# NP-09, NP-10 Dark Fire on dirt stays, on a wall it goes with the wall
+# NP-09, NP-10 Dark Fire on an obsidian floor stays, on an obsidian wall it goes with the wall (other blocks: SQ-CMG-06)
+> setblock 5020 -61 5772 minecraft:obsidian
 > tp npb 5020.5 -60 5774.5
 > cdevtest use 5020 -61 5772 as=npb held=creativemagic:flint_and_terrasteel face=up
-> setblock 5024 -59 5772 minecraft:stone
+> setblock 5024 -59 5772 minecraft:obsidian
 > tp npb 5024.5 -60 5775.5
 > cdevtest use 5024 -59 5772 as=npb held=creativemagic:flint_and_terrasteel face=south
 sleep 4

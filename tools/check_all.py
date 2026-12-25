@@ -55,6 +55,8 @@ FAST_LIMIT = 15.0
 # unlisted test counts as 10. --fast skips a check over FAST_LIMIT unless --changed shows its own inputs changed.
 # test_perf_hooks (16 s measured) is set to 15 so --fast keeps running it (owner ruling, process #18 log). Times
 # under parallel load are higher and are only recorded for information (jar_archive/check_times.json).
+# Run after the pool, one at a time: the first measures nanoseconds, the second waits 5 to 8 s for its windows to react
+TIMED_ALONE = {'test_perf_hooks', 'test_texturetools'}
 TEST_EST = {
 	'test_bee_nests': 12,
 	'test_afk': 1,
@@ -327,7 +329,7 @@ def load_known():
 def first_error(out):
 	for line in out.splitlines():
 		if re.search(r'(?i)\b(FAIL(?:ED)?|ERROR|Exception|Traceback|error:|missing|no rule)\b', line) \
-				and not re.match(r'\s*(==|#)', line):
+				and not re.match(r'\s*(==|#)', line) and not re.search(r'\b0 failed\b', line):
 			return line.strip()[:160]
 	lines = [l.strip() for l in out.splitlines() if l.strip()]
 	return lines[-1][:160] if lines else ''
@@ -429,9 +431,11 @@ def main():
 	before = tracked_dirty()
 	results = []
 	with cf.ThreadPoolExecutor(max_workers=a.j) as ex:
-		futs = [ex.submit(run_one, n, c, a.timeout) for n, c in selected.items()]
+		futs = [ex.submit(run_one, n, c, a.timeout) for n, c in selected.items() if n not in TIMED_ALONE]
 		for f in cf.as_completed(futs):
 			results.append(f.result())
+	for n in sorted(TIMED_ALONE & set(selected)):
+		results.append(run_one(n, selected[n], a.timeout))
 	failed = 0
 	for name, rc, out, secs in sorted(results):
 		times[name] = round(secs, 1)

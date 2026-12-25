@@ -10,6 +10,7 @@ a time, unattended). New rows: `tools/scratch_query/batches/r1225/`. Distant Hor
 |---|---|---|
 | r1225a | Baseline dumps on a client and a server before the code moves | 766 files in `perf/baselines/pack-2026-12-24`; `dumpclimatecaves` needs a normal world, not the flat test world |
 | r1225b | Step 1 and 2 rows, server | 9 PASS, SQ-LW-01 FAIL (fixed, rerun), SQ-FCB-01 and SQ-TX-25 batch faults (fixed, rerun) |
+| r1225c | Steps 3 to 6, server, 22 boots | see 3; no pack fault except the `/reload` memory growth (SQ-RLD-01), fixed; test rows fixed and rerun in r1225d |
 
 ## 2. r1225b verdicts
 
@@ -29,3 +30,44 @@ a time, unattended). New rows: `tools/scratch_query/batches/r1225/`. Distant Hor
 | SQ-VN-10 | PASS | 5 checks passed |
 
 Counts: PASS 9, BATCH-FAULT 2, FAIL 1
+
+## 3. r1225c verdicts
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-LW-01 | PASS | 6 rule notes, one each, all under INFO; the 40 defineId lines are in acknowledged.log and not in latest.log; no error or crash line behind the notes |
+| SQ-FCB-01 | PASS | rdetail: taco onion/roasted bell pepper, stuffing baked potato/baked sweet potato in a bowl, vinegar 3 apple mash + mushroom 2400 t, Caesar cabbage/tomato/cheese/bread/bowl; recipescan 226 references all inputs, no output |
+| SQ-TX-25 | PASS | 4 checks passed |
+| SQ-AE-34 | BATCH-FAULT | reclassified from FAIL: agent, 2026-12-24: the trident fell to the ground before its Motion was set (ravager at 100.0f); tool effect parts pass; row fixed (NoGravity), rerun; no line matches /"minecraft:mining_fatigue", (?:(?!forge:id).)*Amplifier: 1b/; open look 1: the second gearfx line: applied at most an eighth of applied + skipped (10 ticks between refreshes; a second a bot w ... |
+| SQ-BR-110 | PASS | on/off 611.6/543.5 and 652.5/566.2 ns: +68 and +86 ns (13 and 15 %), inside 25 % or 100 ns; above the 20 to 40 ns run-to-run spread, so S23 goes back to the owner (decisions Q3); tick_field 384/403 is below the off case too, no reference |
+| SQ-CMG-06 | BATCH-FAULT | reclassified from FAIL: agent, 2026-12-24: reject read the later obsidian uses; log shows no fire and Damage:0 on stone, dirt, netherrack; row fixed, rerun; /flint_and_terrasteel\S*Damage:1/ matched: [24Dec2026 23:42:02.102] [Server thread/INFO] [com.SaintAlfonzo.creativedevtools.test.TestCtx/]: [cdevtest] verb=use main=creativemagic:flint_and_terrasteel*1{Damage:1} off=minecraft ... |
+| SQ-HCS-13 | PASS | 3 checks passed |
+| SQ-PSF-10 | PASS | 7 checks passed |
+| SQ-VN-23 | BATCH-FAULT | no Vinery house was placed: pool_config.json sets its weight back to 3; row fixed, rerun |
+| SQ-VN-24 | PASS | logs 51 before and after, leaves 1926 before and after, 4130 random block ticks (27306 game ticks) |
+| SQ-W2E-08 | PASS | 15 checks passed |
+| SQ-W2G-01 | PASS | 10 checks passed |
+| SQ-W2G-02 | BATCH-FAULT | reclassified from FAIL: agent, 2026-12-24: row expected Dark Fire on grass and stone; since S8 (owner, 2026-12-24) it lights obsidian and crying obsidian only; portal parts pass; row changed, rerun; no line matches /\] W2NPB floor_fire/; no line matches /\] W2NPB wall_fire\s*$/ |
+| SQ-NP-02 | PASS | 4 checks passed |
+| SQ-NP-03 | PASS | 2 checks passed |
+| SQ-NP-06 | PASS | 5 checks passed |
+| SQ-SMK-14 | BATCH-FAULT | reclassified from FAIL: agent, 2026-12-25: row lit Dark Fire on stone; obsidian and crying obsidian only since S8 (owner, 2026-12-24); row changed, rerun; no line matches /verb=use .*result=(CONSUME/SUCCESS)/; no line matches /verb=state pos=9018,-60,9010 state="?creativemagic:dark_fire/ |
+| SQ-CMG-04 | PASS | 2 imm_ptl_core:nether_portal_new entities, portal block at 371 -60 300; Ender Storage, CEI machine and sculk recipes under creativemagic:; not covered here: a portal of an old save (new world) |
+| SQ-ATM-81 | PASS | 14 checks passed |
+| SQ-CPP-04 | PASS | 0 recipe parse errors, swiftness bottle gives minecraft:swiftness, 0 ERROR lines in the KubeJS server log (the 23 known ones are gone) |
+| SQ-VN-11 | PASS | 2 checks passed |
+| SQ-MND-18 | PASS | both execute lines Test passed, count 1 each: flower pot and gossypium |
+| SQ-SALT2-02 | PASS | 3 Test passed; harvests 8, 5 and 3 salt dust |
+| SQ-HH-1284 | PASS | 2 checks passed |
+| SQ-HH-1285 | PASS | 3 Test passed in order: unlit level 3, lit level 2, level 1, 480 ticks each |
+| SQ-HH-1286 | PASS | 1 check passed |
+| SQ-HH-1287 | PASS | 2 checks passed |
+| SQ-HH-1288 | PASS | 2 checks passed |
+| SQ-CDNS-13 | PASS | 4 checks passed |
+| SQ-NSM-10 | PASS | old exposure_extras: ids read back as exposureextras: with contents and dye; the client half (bag accepts camera equipment) is not covered here |
+| SQ-CSI-01 | PASS | 17 slots in the bot's ForgeCaps: hands, eyes, mouth and feet beside back, belt, body, head, ring and the rest; no face |
+| SQ-CSI-02 | BATCH-FAULT | reclassified from FAIL: agent, 2026-12-25: row id used twice, and the audit line is written at start, before the row's log; the line reads 17 slots, 7 asked for, 2 findings; now SQ-CSI-03, rerun; no line matches /\[curios-audit\] \d+ slots, ([6-9]/\d\d) asked for by the Creative mods, \d+ finding/; open look 1: rows/SQ-CSI-02.log: each finding names a real gap (a slot with no ite ... |
+| SQ-LR-02 | PASS | 1 check passed |
+| SQ-RLD-01 | FAIL | 2293, 2671, 3100, 3530 MB live: +378, +429, +430 MB per /reload; one more Rhino Context kept each time. Holder: NCH.forPack getters kept the _iePrunedFor event of the reload before (ServerEvents.highPriorityData -> forPack closure -> event -> old scope). Fixed, rerun |
+
+Counts: PASS 27, BATCH-FAULT 6, FAIL 1

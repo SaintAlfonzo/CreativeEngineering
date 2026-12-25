@@ -25,8 +25,8 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * A placed cake, pie, quiche or cheese wheel takes its own slice back: a right click with it adds one bite again (owner,
- * 2026-11-18; TODO creativedelight/members #53). A full one keeps its normal use. The slice of a cake is the one of
+ * A placed cake, pie, quiche or cheese wheel takes its own slice back: a right click with it adds one bite again
+ * (TODO creativedelight/members #53). A full one keeps its normal use. The slice of a cake is the one of
  * {@link PlacedFoodSol}, of a pie its own, of cheese wheels and other placed food the
  * {@code reassemble} entry of the same file.
  */

@@ -296,8 +296,7 @@ public final class PassThrough {
 
 	/**
 	 * Walk value inside a crop below its growth rule, by its own stage only ({@link PassGrowth#look}), or NaN when it
-	 * does not slow: not a planted crop, or nothing to see yet. Never counts neighbors, so a young field costs less than
-	 * a grown one.
+	 * does not slow: not a planted crop, or nothing to see yet. Never counts neighbors.
 	 */
 	static double youngWalk(BlockState state, PassTier tier, PassTier.Values v) {
 		if (!youngCrops || (tier != PassTier.CROP && tier != PassTier.DENSE_CROP)) return Double.NaN;

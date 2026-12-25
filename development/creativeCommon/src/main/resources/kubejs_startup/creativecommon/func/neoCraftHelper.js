@@ -66,22 +66,18 @@ global.NCH = {
 		var bound = { _packNs: ns, _override: null }
 		var current = () => bound._override || bound._packNs
 		var own = { ns: true, withNamespace: true, forPack: true, logName: true }
-		Object.keys(nch).forEach(key => {
-			if (own[key] || key === '_ns') return
-			var value = nch[key]
-			if (typeof value === 'function') {
-				bound[key] = function () {
-					var args = arguments
-					return nch.withNamespace(current(), () => value.apply(nch, args))
-				}
-				return
-			}
-			try {
-				Object.defineProperty(bound, key, { get: () => nch[key], enumerable: true })
-			} catch (err) {
-				bound[key] = value
-			}
-		})
+		// A closure keeps every variable of the function it is made in. The two makers see only the key or the function:
+		// a constant's value held here would keep the scripts of the /reload before (performance-and-server #48).
+		var call = (value) => function () {
+			var args = arguments
+			return nch.withNamespace(current(), () => value.apply(nch, args))
+		}
+		var read = (key) => ({ get: () => nch[key], enumerable: true })
+		for (var key of Object.keys(nch)) {
+			if (own[key] || key === '_ns') continue
+			if (typeof nch[key] === 'function') bound[key] = call(nch[key])
+			else Object.defineProperty(bound, key, read(key))
+		}
 		bound.ns = () => current()
 		bound.withNamespace = (other, fn) => {
 			if (!/^[a-z0-9_.-]+$/.test(String(other))) throw new Error('withNamespace: invalid namespace ' + other)
@@ -781,8 +777,9 @@ global.NCH = {
 		'crusher', 'fermenter', 'metal_press', 'mixer', 'refinery', 'sawmill', 'squeezer'],
 	_iePrunedFor: null,
 	_pruneEmptyIeOutputs(e) {
-		if (!e || global.NCH._iePrunedFor === e) return
-		global.NCH._iePrunedFor = e
+		// identity hash, not the event itself, so the finished event and its scripts are not kept alive
+		if (!e || global.NCH._iePrunedFor === e.hashCode()) return
+		global.NCH._iePrunedFor = e.hashCode()
 		if (!global.has('immersiveengineering')) return
 		var emptyCache = {}
 		var tagEmpty = function (t) {

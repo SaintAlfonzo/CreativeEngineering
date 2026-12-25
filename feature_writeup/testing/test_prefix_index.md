@@ -432,7 +432,7 @@ they use the feature's writeup prefix (section 0). Rows with no owner get one at
 | `SQ-CO-` | 1 | [item_merges.md](../item_merges.md) |  |
 | `SQ-CPP-` | 5 | [creative_engineering.md](../creative_engineering.md) |  |
 | `SQ-CS2-` | 8 | none found | no doc names it: the first lint run assigns an owner |
-| `SQ-CSI-` | 2 | [curios_slots.md](../curios_slots.md) |  |
+| `SQ-CSI-` | 3 | [curios_slots.md](../curios_slots.md) |  |
 | `SQ-CUP-` | 5 | [miners_delight.md](../miners_delight.md) |  |
 | `SQ-DB-` | 3 | [oven.md](../oven.md) |  |
 | `SQ-DCM-` | 4 | [plan_cb_publish.md](../old_plans_need_execute/plan_cb_publish.md) |  |
