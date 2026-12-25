@@ -40,6 +40,7 @@ designated: `--version none --open`. Open decisions: [plan_finish_off_decisions.
 | R18 | D5 rows 1 to 24 (2026-12-22), the last 24 food rows, one prompt each: 1.4.0 `baking/sweets #7` (sticks, textures, recipes), `sweets #10`, `dishes/meals #66`, `farming/crops #14`, `farming/wild-crops #1`, `#2` (soil family audit), `#10`, `trees #8`, `#9`, `food/seasoning #12`, `#20`, `#22`, `tooltips #22`, `ports/vintageport #6`; roasting minigame split to `sweets #11` (`cooking_minigames`); `dishes/meals #61` stays skewer-tagged only (pinned); `performance-and-server #41` dropped | New keys `nether_soil` (`farming/crops #26`, `watering-and-soil #3`) and `crates_sacks` (`flowers #7`); `food_additions`: `wild-crops #13`, `food/seasoning #19`, `#23`, `seasoning #29`; `worldgen_bop`: `wild-flowers #2`; `cave`: `wild-crops #12` | 2026-12-22 | D5 |
 | R19 | D6 (2026-12-22), the 2026-10-19 feature groups, one prompt per row: "1.4.1+" (owner-defined post-1.4.0 slot, not R6's testing meaning); new keys `building`, `fishing`, `karma`, `gun` ("gun plan"), `exposure_extras`; Mod Integration and Exposure rows answered (`mod-integration #117` 1.4.1+, `#167` left empty); Creative Labels, Biomes, Nether blocks in Overworld generation and the first Dyeing rows answered; gold panning, Alex's ports and trials to `cave`; `potions/effects #18` dropped (golden milk gone) and `effects #28` closed into `#23`; Orca's Might and Oiled get no brews | Each row's version is set; rows left empty on purpose: `engineering-recipes #2`, `tooling/generators-and-tests #5`, pinned `blocks/new #8` | 2026-12-22 | D6 |
 | R20 | D6 (2026-12-23), one prompt per row: Autumnity #1 to #5 to `environmental` ("mark a note to extend system to bell peppers if implemented"); Oiled "remove effect source in 1.4.0, add new sources (dousing/chemthrower) in engineering"; Floral "is a mod, this should apply block runner speeds in 1.4.0"; Raspberry Pie ladder redesign `#34` "Close as dropped" | `generators-and-tests #84`, `potions/effects #12` (now removal only), `potions/enchanting #8`, `raspberry-pie-publish #40` to `#46`: 1.4.0. New row `potions-effects #1` (`engineering`). `raspberry-pie-publish #34` closed | 2026-12-23 | D6 |
+| R21 | D6 (2026-12-24), one prompt per row for every row left: new key `ponder` ("ponder plan"); each answer and note is on its row | Every open unversioned row not left empty on purpose has a version | 2026-12-24 | D6 |
 | R14 | D2: Blocky Siege "was part of a larger failure to spawn non-vanilla pillagers in structures, add that bug to 1.4.0" | New bug `pillagers #11` (1.4.0); `pillagers #9` closed into it | 2026-12-17 | D2 |
 
 ### Plan keys (owner-defined, R5)
@@ -80,6 +81,7 @@ A key is a future update with its own plan and an `update-plans` anchor row keye
 | `karma` | karma system | | [plan_update_karma.md](plan_update_karma.md) |
 | `gun` | guns for illagers and pillagers | | [plan_update_gun.md](plan_update_gun.md) |
 | `exposure_extras` | Exposure camera add-ons: remote camera stand and shutters, Exposure Catalog port | | [plan_update_exposure_extras.md](plan_update_exposure_extras.md) |
+| `ponder` | Ponder audit and new ponders | | [plan_update_ponder.md](plan_update_ponder.md) |
 | `drugs` | smoking and other drug content | | [plan_update_drugs.md](plan_update_drugs.md) |
 
 ## Scan (2026-12-17)
@@ -297,7 +299,7 @@ Triage first, then build by group, closest-to-complete first, then oldest first.
 |---|---|---|---|---|---|
 | 1 | Testing rows 1.4.0+ (R6); Bug and In Progress rows 1.4.0 (R4, R7) | agent | 2026-12-17 | n/a | none |
 | 2 | Pinned rows: walk-through | owner | 2026-12-17 | n/a | none |
-| 3 | Planned rows of started groups: part of the design -> 1.4.0, else empty; asked family by family, oldest group first | agent, owner | food plan 90 of 115 (2026-12-18) | n/a | D5 |
+| 3 | Planned rows of started groups: part of the design -> 1.4.0, else empty; asked family by family, oldest group first | agent, owner | 2026-12-24 | n/a | none |
 | 4 | Build order for the 1.4.0 rows | agent | no | n/a | steps 2, 3 |
 
 ## Running changes
@@ -356,3 +358,10 @@ Triage first, then build by group, closest-to-complete first, then oldest first.
   CSW-109 and CQ-TPF-34 are deferred. 75 rows Complete. Open questions: run doc 8.3.
 - 2026-12-24: owner notes after r1224 (nothing built): melt scan short-circuit (`performance-and-server #52`), kegs back to 2 sources in chilly places
   (`alcohol/pack #2`), pillager mix checked in a world before more spawn notes (`pillagers #11`). Run doc 8.4.
+- 2026-12-24: D6 finished (ruling R21): plan_raspberry_pie, plan_1.3.1 and every remaining group. New update plan `ponder`
+  (anchor row `update-plans #34`). New rows: `potions-effects #1`, `generators-and-tests #86`, `#87`, `brewin-port #9`.
+  Closed: `raspberry-pie-publish #34`, `#47`, `effect-text #3`, `seasoning #39`, `engineering-recipes #7`, `releases #2`,
+  `performance-and-server #41` (dropped in R18). Built: `textures/art #7` (felsic block texture, check in game).
+  Left empty on purpose: the plan_food_farming rows of R15, `engineering-recipes #2`, `tooling/generators-and-tests #5`,
+  `mod-integration #167`, `blocks/new #8`, `largecontent/stickynotes #5`, `gameplay/misc #18`, `food-tuning #16`,
+  `dishes/meals #61`. Next: step 4, the build order for the 1.4.0 rows.
