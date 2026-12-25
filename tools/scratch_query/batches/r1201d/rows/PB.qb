@@ -32,7 +32,8 @@ sleep 2
 expect cdevperfbot ok
 expect bot1 joined the game
 expect bot1
-reject Exception|\tat
+# a mod downloads its supporter list at the first join; the scratch server has no network (java.net.ConnectException)
+reject (NullPointer|IllegalState|IllegalArgument|ClassCast|IndexOutOfBounds|Runtime|UnsupportedOperation|Encoder|Decoder)Exception|NoSuch(Method|Field)Error|NoClassDefFoundError
 look the join line is a normal one; no stack from Forge networking, FTB, KubeJS login handlers or Lightman's in the row log
 ## SQ-PFS-02
 @group A, `gamerule randomTickSpeed 3`

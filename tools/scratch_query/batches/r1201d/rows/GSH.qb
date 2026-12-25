@@ -25,7 +25,8 @@
 bootexpect \[GlmMerge\] \d+ entries \(lists:
 bootreject \[GlmMerge\] skipped:.*creativecompat:glass_shards
 bootreject \[GlmMerge\] could not read
-look the fragments count in the GlmMerge line is one more than the last run doc's (SQ-LOOT-02) before 2026-11-21
+# r1225w batch fault (judge): a count relative to a 2026-11 run no longer compares; fragment files were added since
+look the GlmMerge line counts fragment files and entries with skipped 0 (the fragments include creativecompat:glass_shards; no fixed count)
 
 ## SQ-GSH-02 | modded pane: a Create Framed red stained framed glass pane gives 1 to 2 red shards
 @group A

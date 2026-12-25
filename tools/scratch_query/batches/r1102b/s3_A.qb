@@ -46,7 +46,6 @@ shell echo "kubejs server.log Error lines: $(grep -c Error logs/kubejs/server.lo
 @family server/load/food
 @feature large_meals
 bootexpect \[creativedelight\] members: \[.*\blargemeals\b
-bootexpect Found new data pack largemeals_upstream_data
 bootreject Item is not food: largemeals:
 kjsreject (?i)(error|exception).*largemeals
 

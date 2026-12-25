@@ -29,7 +29,11 @@ kjsreject Can't modify the empty stack
 > cdevtest rdetail sawdust
 > cdevtest rdetail dust_wood_to_ash
 > forceload add 64 0
-> setblock 70 -60 0 minecraft:furnace{Items:[{Slot:0b,id:"immersiveengineering:dust_wood",Count:1b},{Slot:1b,id:"minecraft:coal",Count:1b}]}
+# r1225w judge: Items set by setblock NBT leave CookTimeTotal 0, so the furnace burns and never finishes; item replace sets it from the recipe
+> setblock 70 -60 0 minecraft:furnace
+> item replace block 70 -60 0 container.1 with minecraft:coal 1
+> item replace block 70 -60 0 container.0 with immersiveengineering:dust_wood 1
+> data get block 70 -60 0 CookTimeTotal
 # judge-12, 2026-11-18: r1118 read it 14 s after Done with the server 264 ticks behind (coal lit, input unsmelted)
 sleep 25
 > data get block 70 -60 0 Items

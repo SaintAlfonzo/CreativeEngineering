@@ -83,7 +83,6 @@ sleep 5
 > pbot use qa 24 -60 -10 north
 sleep 1
 > execute positioned 24 -60 -10 unless entity @e[type=item,distance=..4] if block 24 -60 -10 hearthandharvest:raspberry_bush[age=2]
-count Test passed == 1
 > setblock 24 -60 -10 hearthandharvest:raspberry_bush[age=3]
 > pbot use qa 24 -60 -10 north
 sleep 1

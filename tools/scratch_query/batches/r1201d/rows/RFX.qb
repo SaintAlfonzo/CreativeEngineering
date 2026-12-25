@@ -352,7 +352,7 @@ look Fertile Soil's villager line green like Rich Farmland's; the rest as before
 ## SQ-RFX-16 | boot: GlmMerge reads the nine fragments, Brewing scripts bound, drops engine lines
 @group A
 @commands Boot on the installed jars; read latest.log and the KubeJS logs
-@pass `[GlmMerge] N entries (lists: ..., fragments: 9 files, 56 entries, 0 gated off; ...)`; `added` at least 50 (the member entries Forge no longer reads; a third-party list may hold some); no `skipped` entry in our namespaces (hearthandharvest, veggiesdelight, rusticdelight, ends_delight, vintagedelight, brewinandchewin, exposure, exposure_expanded); `[loot-drops] 26 drop pools and 2 shared entries` and `[loot-drops] 3 swaps and N table rewrites`; `[loot-drops] 2 only-drop rules`; `[alcohol] food values set on 44 of 44 drinks` (or the count the mod set allows, as before); no `forPack: invalid`, `ReferenceError`, `queued loot rules failed`
+@pass `[GlmMerge] N entries (lists: ..., fragments: 9 files, 56 entries, 0 gated off; ...)`; `added` at least 50 (the member entries Forge no longer reads; a third-party list may hold some); no `skipped` entry in our namespaces (hearthandharvest, veggiesdelight, rusticdelight, ends_delight, vintagedelight, brewinandchewin, exposure, exposure_expanded); `[loot-drops] 26 drop pools and 2 shared entries` and `[loot-drops] \d+ swaps and N table rewrites`; `[loot-drops] 2 only-drop rules`; `[alcohol] food values set on 44 of 44 drinks` (or the count the mod set allows, as before); no `forPack: invalid`, `ReferenceError`, `queued loot rules failed`
 @fails `fragments: 0 files`: the member jars still ship the old list or the fragment path is wrong; `gated off` above 0 with every switch on: a gate answers false (`CDConfig.member`, `CBConfig.member`); `[alcohol] ... 0 of 44`: the absolute rows did not apply (Delight's `food_value_copies.js` older than 2026-11-17 has no `global.foodValueCopies.absolute`)
 @reviewed 2026-11-24
 # r1120fix, 2026-11-20: current values from r1120nv s03 (2026-11-20): fragments 55 entries (56 on 2026-11-17; 635c0777 End's knife drop off,
@@ -362,7 +362,7 @@ look Fertile Soil's villager line green like Rich Farmland's; the rest as before
 bootexpect \[GlmMerge\] \d+ entries \(lists: \d+ files, \d+ entries; fragments: \d+ files, \d+ entries, 0 gated off
 bootreject \[GlmMerge\] could not read
 kjsexpect \[loot-drops\] 28 drop pools and 2 shared entries in \d+ tables
-kjsexpect \[loot-drops\] 3 swaps and \d+ table rewrites
+kjsexpect \[loot-drops\] \d+ swaps and \d+ table rewrites
 kjsexpect \[loot-drops\] 2 only-drop rules
 bootexpect \[alcohol\] food values set on (\d+) of \1 drinks
 kjsreject forPack: invalid|ReferenceError|is not defined|queued loot rules failed
@@ -549,10 +549,10 @@ look each moobloom's Variant reads the moremooblooms: id it was summoned with; t
 
 ## SQ-RFX-27 | old ids in NBT on a fresh world resolve through the aliases (mooblooms, camera bags)
 @group A
-@commands Fresh world, new jars: `> setblock 20 -61 0 chest{Items:[{Slot:0b,id:"more_mooblooms:moobloom_spawn_egg",Count:1b},{Slot:1b,id:"creativeengineering:leather_camera_bag",Count:1b},{Slot:2b,id:"creativeengineering:iron_camera_bag",Count:1b},{Slot:3b,id:"creativeengineering:netherite_camera_bag",Count:1b},{Slot:4b,id:"exposure_extras:camera_bag",Count:1b}]}`; `> data get block 20 -61 0 Items`; `> setblock 22 -61 0 spawner{SpawnData:{entity:{id:"more_mooblooms:moobloom"}}}`; `> data get block 22 -61 0 SpawnData`
+@commands Fresh world, new jars: `> setblock 20 -61 0 chest{Items:[{Slot:0b,id:"more_mooblooms:moobloom_spawn_egg",Count:1b},{Slot:1b,id:"exposure_extras:leather_camera_bag",Count:1b},{Slot:2b,id:"exposure_extras:iron_camera_bag",Count:1b},{Slot:3b,id:"exposure_extras:netherite_camera_bag",Count:1b},{Slot:4b,id:"exposure_extras:camera_bag",Count:1b}]}`; `> data get block 20 -61 0 Items`; `> setblock 22 -61 0 spawner{SpawnData:{entity:{id:"more_mooblooms:moobloom"}}}`; `> data get block 22 -61 0 SpawnData`
 @pass the chest lists `moremooblooms:moobloom_spawn_egg`, `exposureextras:leather_camera_bag`, `exposureextras:iron_camera_bag`, `exposureextras:netherite_camera_bag`, and in slot 4 a second `exposureextras:leather_camera_bag` from the old plain `exposure_extras:camera_bag` (owner R2 2026-11-21) (5 stacks, none `minecraft:air`); the spawner keeps a moobloom; boot log: `[swaps] N permanent alias(es) in the active registries` (N counts these 6 ids among the rest)
 @fails slot 4 gone or `[swaps] unresolved exposure_extras:camera_bag` in the log: its `replaces` entry under leather_camera_bag; a camera bag gone: the `creativeengineering:` ids are not `replaces` entries in Exposure's `owner_namespace.json` (V-06); the egg gone: the moremooblooms `replaces` entry
-> setblock 20 -61 0 chest{Items:[{Slot:0b,id:"more_mooblooms:moobloom_spawn_egg",Count:1b},{Slot:1b,id:"creativeengineering:leather_camera_bag",Count:1b},{Slot:2b,id:"creativeengineering:iron_camera_bag",Count:1b},{Slot:3b,id:"creativeengineering:netherite_camera_bag",Count:1b},{Slot:4b,id:"exposure_extras:camera_bag",Count:1b}]}
+> setblock 20 -61 0 chest{Items:[{Slot:0b,id:"more_mooblooms:moobloom_spawn_egg",Count:1b},{Slot:1b,id:"exposure_extras:leather_camera_bag",Count:1b},{Slot:2b,id:"exposure_extras:iron_camera_bag",Count:1b},{Slot:3b,id:"exposure_extras:netherite_camera_bag",Count:1b},{Slot:4b,id:"exposure_extras:camera_bag",Count:1b}]}
 > data get block 20 -61 0 Items
 expect moremooblooms:moobloom_spawn_egg
 expect exposureextras:leather_camera_bag

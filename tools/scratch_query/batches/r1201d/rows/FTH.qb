@@ -678,7 +678,7 @@ look the Pincher's position and health: x below 5680 or around the strip end, he
 ## SQ-FTH-59 | flesh mob loot: each mob drops its table; Looting and Harvesting raise counts; no flesh blocks
 @group A
 @commands `cdevtest kill X -60 5610 <mob> n=20` for each of the 12 mobs with a plain diamond sword; 20 Herpads and 20 Pinchers with Looting III; 20 Herpads with a Harvesting III sword
-@pass each drops line holds only that mob's flesh_loot.csv items (plus bone items from its bone rolls); Herpad Flesh Slices about 8 a kill plain, about 14 with Looting III, about 14 with Harvesting III; Herpad Elastic Fibers every kill at Harvesting II and up (75 % x level); no `biomesoplenty:flesh`, `porous_flesh` or `architects_palette:entrails`; Living Flesh shows on some of the 240 kills
+@pass each drops line holds only that mob's flesh_loot.csv items (plus bone items from its bone rolls); Herpad Flesh Slices about 8 a kill plain, about 11 with Looting III, about 11 with Harvesting III (adds 0 to 2 x level, mean 3 at III); Herpad Elastic Fibers every kill at Harvesting II and up (75 % x level); no `biomesoplenty:flesh`, `porous_flesh` or `architects_palette:entrails`; Living Flesh shows on some of the 240 kills
 @fails the tables: `tools/gen_cf_flesh_loot.py` (`--check`), served from `cfoverlay/flesh_that_hates/data/flesh_that_hates/loot_tables/entities/` by `fth/FthPackResources.java`; the loot types: `harvest/` (`harvesting_chance`, `harvesting_looting`, `bone_roll`, `optional_item`); upstream drops back: `FthCancelProceduresMixin` (die procedures)
 @absent flesh_that_hates:flesh biomancy:living_flesh biomesoplenty:flesh_tendons (Flesh That Hates and Biomancy were added 2026-11-29, after the last /dumpall)
 bootreject Couldn't parse loot table (flesh_that_hates|creativeflesh)
@@ -706,7 +706,7 @@ expect verb=kill drops=\S*biomancy:elastic_fibers:\d+
 expect verb=kill drops=\S*biomesoplenty:hair:\d+
 expect verb=kill drops=\S*biomancy:bone_fragments:\d+
 reject verb=kill drops=\S*(biomesoplenty:(flesh|porous_flesh)|architects_palette:entrails\w*):
-look RECORD: the 15 drops lines in order (12 mobs plain, Herpad and Pincher with Looting III, Herpad with Harvesting III); Herpad Flesh Slice totals about 160 / 280 / 280
+look RECORD: the 15 drops lines in order (12 mobs plain, Herpad and Pincher with Looting III, Herpad with Harvesting III); Herpad Flesh Slice totals about 160 / 220 / 220 (20-kill spread about +-30)
 
 ## SQ-FTH-50 | Entrails properties: tags, walk tier, wall slide, carver, no axe, Item Physic family, recipes
 @family server/player/mobs

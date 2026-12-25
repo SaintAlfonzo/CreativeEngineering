@@ -20,7 +20,7 @@
 ## SQ-IMS-01
 @group A
 @commands Boot; grep latest.log for `[itemMerges]`
-@pass `1 pack merges registered` at startup (woods join after); in the recipe event `pack: N merges, N recipes swapped` (327 on the full pack since the woods joined) then `creativedelight: 49 merges, N recipes swapped` (item_merges.md section 10), each once; no `already merged`, `already ran`, `chains with` line; no `Error occurred while handling event` from an `item_merges.js`
+@pass `N pack merges registered` at startup (woods join after); in the recipe event `pack: N merges, N recipes swapped` (no fixed count: it follows the merge lists) then `creativedelight: N merges, N recipes swapped` (item_merges.md section 10), each once; no `already merged`, `already ran`, `chains with` line; no `Error occurred while handling event` from an `item_merges.js`
 @fails A group logged twice: the guard keyed on `e.hashCode()` failed; `replaceItems is not a function`: the old Creative Common jar is in `mods/`
 @reviewed 2026-11-30
 # item_merges.js logs through the startup console; both KubeJS logs are read so the row does not depend on which
@@ -30,7 +30,8 @@ shell grep -qE "\[itemMerges\] [0-9]+ pack merges registered" logs/kubejs/startu
 shell p=$(cat logs/kubejs/startup.log logs/kubejs/server.log | grep -cE '\[itemMerges\] pack: [0-9]+ merges, [0-9]+ recipes swapped'); c=$(cat logs/kubejs/startup.log logs/kubejs/server.log | grep -cE '\[itemMerges\] creativedelight: [0-9]+ merges, [0-9]+ recipes swapped'); echo "pack lines $p, creativedelight lines $c"; test "$p" -ge 1 && test "$p" = "$c"
 shell ! cat logs/kubejs/startup.log logs/kubejs/server.log | grep -E "\[itemMerges\] .*(already merged|already ran|chains with)"
 bootreject Error occurred while handling event.*item_merges|replaceItems is not a function
-look the pack and creativedelight merge counts (327 and 49 on the 2026-11-30 full pack; a changed count means a list edit) and the pack-merges-registered count (4) against item_merges.md
+# r1225w batch fault (judge): counts of 2026-11-30 (327 pack, 4 registered) predate later list edits
+look the three counts are non-zero and recorded (2026-12-25 full pack: 9 pack merges registered, pack 81, creativedelight 49; a changed count means a list edit, item_merges.md)
 ## SQ-IMS-02
 @group A
 @commands Time the recipe event: `RecipeManager` / KubeJS `recipes` lines in latest.log, against the 2026-10-27 perf eval (12.2 s KubeJS recipe events)

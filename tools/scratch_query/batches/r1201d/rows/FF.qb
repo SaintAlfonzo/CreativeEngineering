@@ -121,7 +121,8 @@ sleep 3
 > cdevtest rdetail brewinandchewin:cooking/fiery_fondue_pot
 > cdevtest rdetail veggiesdelight:cooking/lasagna_pan
 > cdevtest rdetail farmersdelight:stuffed_potato
-> cdevtest rdetail _cooked_manual_only
+# r1225w batch fault (judge): 119 recipes match, the default max shows 40; the broccoli, truffle and creamy lines were cut off
+> cdevtest rdetail _cooked_manual_only max=200
 waitlog verb=rdetail text=_cooked_manual_only n= 30
 reject verb=recipes text=veggiesdelight:cooking/(broccoli_soup|pasta_with_broccoli) n=[1-9]
 reject verb=rdetail id=(corn_delight:cooking/nachos_block|fungidelight:cooking/truffle_pasta|\S*creamy_pasta\S*|brewinandchewin:cooking/fiery_fondue_pot|veggiesdelight:cooking/lasagna_pan|farmersdelight:stuffed_potato) .*ingredients=\S*milk

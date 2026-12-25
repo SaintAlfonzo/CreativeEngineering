@@ -17,6 +17,7 @@ a time, unattended). New rows: `tools/scratch_query/batches/r1225/`. Distant Hor
 | r1225h | Client reruns, Packet Fixer and Power Grid checks | see 5 |
 | r1225idle, r1225strs | Idle tick time (G02), STRS-35 with 32 bots | idle mean 5.82 ms, p95 6.44 ms ([perf.md](../perf.md) 22); STRS-35 PASS: worst tick 109.9 ms, mean 30.7 ms, 16.3 TPS (2026-12-17: watchdog kill) |
 | r1225i | Client reruns after the fixes, Distant Horizons list, Packet Fixer pair | see 5; one crash (CQ-BUG-07), fixed and rerun |
+| r1225w | One to three rows of every server test section, 10 boots, installed jars | see 6: 237 PASS, 22 outdated or faulty test rows, no pack fault; one start stopped by a KubeJS race, fixed (`performance-and-server #54`) |
 
 ## 2. r1225b verdicts
 
@@ -128,3 +129,43 @@ Pictures for the owner:
 - CQ-BOT-04, potted plants: [pots_later](../../test_captures/judgement/qrun_r1224_client_food_looks_res/CQ-BOT-04_pots_later.png), [pots_young](../../test_captures/judgement/qrun_r1224_client_food_looks_res/CQ-BOT-04_pots_young.png)
 - CQ-PJL-09, jam, smoothie and corn item art: [jam_smoothie_art](../../test_captures/judgement/qrun_r1224_client_food_looks_res/CQ-PJL-09_jam_smoothie_art.png)
 - CQ-BR-04, sunken seams between surfaces: [honey_center](../../test_captures/judgement/qrun_r1205_C2_blockrunner_res/CQ-BR-04_honey_center.png), [mud_center](../../test_captures/judgement/qrun_r1205_C2_blockrunner_res/CQ-BR-04_mud_center.png), [path_center](../../test_captures/judgement/qrun_r1205_C2_blockrunner_res/CQ-BR-04_path_center.png), [slime_center](../../test_captures/judgement/qrun_r1205_C2_blockrunner_res/CQ-BR-04_slime_center.png), [slime_honey_seam](../../test_captures/judgement/qrun_r1205_C2_blockrunner_res/CQ-BR-04_slime_honey_seam.png), [wool_center](../../test_captures/judgement/qrun_r1205_C2_blockrunner_res/CQ-BR-04_wool_center.png), [wool_edge](../../test_captures/judgement/qrun_r1205_C2_blockrunner_res/CQ-BR-04_wool_edge.png), [wool_mud_seam](../../test_captures/judgement/qrun_r1205_C2_blockrunner_res/CQ-BR-04_wool_mud_seam.png), [wool_path_seam](../../test_captures/judgement/qrun_r1205_C2_blockrunner_res/CQ-BR-04_wool_path_seam.png)
+
+## 6. r1225w verdicts (wide server run)
+
+259 rows: PASS 237, BATCH-FAULT 22, FAIL 0. The faulty rows are corrected and run again in r1225x.
+
+PASS by test group: ABD 3, AV 1, BBQ 6, BBQF 3, BBQS 3, BBQW 3, BPT 1, BRA 2, BREED 1, CAL 2, CBM 2, CBS 1, CC12 1, CDB 3, CDFW 1, CDJ 1, CDJ4 3, CDS 3, CDV 1, CEN 4, CFR 1, CFS 1, CM 10, CMG 2, CMP 6, CMV 1, CP 2, CSI 1, CSN 2, CUP 2, DCM 2, DEP 3, DRK 1, EDL 1, EFX 3, ENC 1, FCK 3, FDI 1, FF 11, FFB 3, FFH 1, FO 6, FTH 4, GF31 3, GSH 2, HH 3, HOP 3, HR 2, HTD 1, IMS 1, JC 1, KT 3, LB 2, LGM 3, LOOT 2, MG 1, MND 1, MT 1, MXS 1, NCH 1, NDM 3, NS 1, NSM 1, OXD 3, PA 1, PF16 1, PJL 3, POT 2, PROC 3, PRV 1, PS 1, PS15 1, PS15B 1, PTH 1, RC 3, RFX 4, RM 1, ROLL 1, RPI 5, RPS 1, RW 2, SALT 2, SB31 1, SG 1, SHB 5, SLT 2, SMO 2, SNP 3, SPC 2, SPF 3, SRM 4, ST 1, STK 3, STL 2, SWL 1, SY 1, TL 1, TP 2, TPF 3, TSK 1, TX 2, TXQ 1, UC 1, VDF 2, VN 2, WC 3, WCT 1, WE 1.
+
+| ID | Test fault |
+|---|---|
+| SQ-AR-01 | 8 listed blueprint recipes have no repeat, but rdetail noteblock matched nothing (id is note_block): command fixed in r1201d/rows/AR.qb, rerun queued |
+| SQ-CAL-01 | stale fixed count (13) since the Elements merge; mixins applied, none failed: text fixed in r1201d/rows/CAL.qb, rerun queued |
+| SQ-CCB-01 | the JEI tree was rebuilt (3700e0b45, plan_jei_order steps 1 and 2), the chainmail node is gone; 83 nodes defined once, 44 item tags, no creativecommon: tag |
+| SQ-CMP-23 | MixinSwitches has 15 entries since performance-and-server #40, the row expected 11; all 15 are true |
+| SQ-CSN-04 | the face slot became eyes and mouth (curios_slots.md, SQ-CSI-01 PASS r1225d); hands and feet are listed, the row expected face |
+| SQ-EX-01 | the creativeengineering: camera bag remap was removed on purpose (owner, S16, plan_1.4.0_setup); the row wrote that id |
+| SQ-FF-03 | other listed recipes use cheese, but _cooked_manual_only showed 40 of 119 and cut off broccoli, pasta with broccoli, truffle pasta, chicken creamy pasta: max=200 added to r1201d/rows/FF.qb, rerun queued |
+| SQ-FO-18 | the dropped lamp holds 739 mB, the row took only 740 to 759; a lit lamp burns with server time |
+| SQ-GSH-01 | stale relative count (now 11 fragment files, 57 entries, skipped 0): text fixed in r1201d/rows/GSH.qb, rerun queued |
+| SQ-HOP-13 | one use, one durability, one age in the code; the second age is a random tick in the 8 s before the use (about 2 percent), the row now stops random ticks |
+| SQ-IMS-01 | stale counts (327 pack, 4 registered vs 81 and 9; 81 also in r1224 and r1225b): text fixed in r1201d/rows/IMS.qb, rerun queued |
+| SQ-FF-15 | the misc baked tag has 18 foods now (eight more: scones and a donut), all ten named ones are in it; the row fixed the count at 10 |
+| SQ-LGM-01 | Large Meals is bundled in the Creative Delight jar since 0d642f2ab (releases #5), no upstream data pack any more; member loaded, SQ-LGM-11 to -13 pass |
+| SQ-PF-01 | stale: not recorded names only deep: events, which are off by default (perf.md 3.8); text fixed in r1201d/rows/PF.qb, rerun queued |
+| SQ-PFS-01 | a mod's supporter list download is refused (no network on the scratch server), the row rejected every exception; the join itself is clean |
+| SQ-RFX-16 | 4 drop swaps now, 3 when the row was written; 28 pools, 2 only-drop rules, 0 gated off, 0 skipped as before |
+| SQ-RFX-27 | the creativeengineering: camera bag remap was removed on purpose (owner, S16); the exposure_extras: id and the moobloom ids translate |
+| SQ-TX-01 | the row force-loaded 0 4000 and then expected it unloaded; the verb list has cmd between states and tickwarp |
+| SQ-FGD-00 | 12 mushroom rules now (9 in the row), 617 pairs in 12 tags, 0 rule features missing; row text not changed, FGD.qb has another session's uncommitted edits |
+| SQ-HR-03 | counts are read at the end of the row, so Test passed == 1 and == 2 cannot both hold; the bush gave nothing at age 2 and 3 raspberries at age 3 |
+| SQ-NCH-01 | furnace Items set by setblock NBT: CookTimeTotal 0, coal burns and dust never smelts; row fixed to item replace |
+| SQ-ENC-04 | all three reads are the same level 1 offers: merge Offers:{} is a no-op, levels 3 and 5 never built; row fixed to one villager per level |
+
+Notes:
+- SQ-DCM-02: 33809 recipes on the server against 33831 in the client dump of 2026-12-24 21:49. All 23 missing ids are explained: 10 are removed on
+  purpose since 452ab92e5, 12 are JEED pages of the Xaero maps and 1 is Create Questing (mods a server does not have). The syrup
+  recipe has a new id. `/reload` and a start
+  give the same script counts.
+- Step 10 stopped once at "Failed to load datapacks" and started on the second try: [fixes_compat.md](../fixes_compat.md) 2.36.
+- SQ-FGD-00 expects 9 mushroom rules, the pack has 12; its file holds another session's open edits, so the row is not changed.
+- `any_bricks` in the block dictionary named a tag that does not exist and had no use; removed.

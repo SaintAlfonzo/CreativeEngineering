@@ -19,7 +19,7 @@
 ## SQ-PF-01
 @group A
 @commands Boot; `/cdevperf status` (PF-14)
-@pass Recording `ce` running; all 10 events recorded; hooks: all run except possibly chunk wait; KubeJS handlers wrapped > 0; no mixin warning for the 9 perf mixins
+@pass Recording `ce` running; every normal-level event recorded (deep: events are off by default); hooks: all run except possibly chunk wait; KubeJS handlers wrapped > 0; no mixin warning for the 9 perf mixins
 @fails
 @reviewed 2026-11-16
 bootreject Mixin apply failed.*(?i:perf)
@@ -45,7 +45,8 @@ expect hooks: (all have run|not run yet: )
 reject hooks: not run yet: (?:[^;]*, )?(entity tick|random tick|AI goals)(,|;|$)
 expect [1-9]\d* KubeJS handlers wrapped
 expect (?<!not )recorded: \S
-look the recorded list holds all 10 events (no "not recorded:" line); the hooks line may still name the hooks this row does not set up (fluid random tick, chunk tick (weather), natural spawning, command blocks, scheduled ticks, worldgen, chunk wait), never entity tick, random tick or AI goals (checked)
+# r1225w batch fault (judge): the recorder has many more events since the row was written, and deep ones are off by default (perf.md 3.8)
+look the recorded list holds the normal-level events and any "not recorded:" line names only "deep:" events; the hooks line may still name the hooks this row does not set up (fluid random tick, chunk tick (weather), natural spawning, command blocks, scheduled ticks, worldgen, chunk wait), never entity tick, random tick or AI goals (checked)
 ## SQ-PF-02 | /cdevperf dump and the perf report
 @group A
 @commands After 2 min, `/cdevperf dump smoke`; copy the file here, `python3 tools/perf/perf_report.py <file>` (PF-15)

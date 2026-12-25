@@ -33,7 +33,7 @@ look the shell line: hits [] and the librarian keeps its four items
 ## SQ-ENC-04 | a fresh librarian at every level offers no book
 @family server/worldgen/structures
 @group B
-@commands summon a librarian with a lectern (NoAI), step `VillagerData.level` 1 to 5 with offers reset; read `Offers`
+@commands summon a librarian with a lectern (NoAI), one fresh librarian per `VillagerData.level` 1 to 5; read `Offers`
 @pass no offer at any level has `minecraft:enchanted_book` as its result or cost; at level 5 no `quark:ancient_tome` offer
 @fails Dynamic Villager Trades builds librarian books from the vanilla listing (brief enchanting #1 Now): the removal in `trades.js` did not reach `VillagerTrades.TRADES`, or DVT cached offers (restart)
 @reviewed 2026-11-24
@@ -43,12 +43,19 @@ look the shell line: hits [] and the librarian keeps its four items
 > summon minecraft:villager 2 100 3 {VillagerData:{profession:"minecraft:librarian",level:1,type:"minecraft:plains"},NoAI:1b,Tags:["enc4"]}
 sleep 2
 > data get entity @e[tag=enc4,limit=1] Offers
-> data merge entity @e[tag=enc4,limit=1] {VillagerData:{level:3},Offers:{}}
+# r1225w judge: merging Offers:{} clears nothing, so levels 3 and 5 reread the level 1 offers; a fresh villager per level builds that level's table
+> summon minecraft:villager 2 100 3 {VillagerData:{profession:"minecraft:librarian",level:2,type:"minecraft:plains"},NoAI:1b,Tags:["enc4_2"]}
 sleep 2
-> data get entity @e[tag=enc4,limit=1] Offers
-> data merge entity @e[tag=enc4,limit=1] {VillagerData:{level:5},Offers:{}}
+> data get entity @e[tag=enc4_2,limit=1] Offers
+> summon minecraft:villager 2 100 3 {VillagerData:{profession:"minecraft:librarian",level:3,type:"minecraft:plains"},NoAI:1b,Tags:["enc4_3"]}
 sleep 2
-> data get entity @e[tag=enc4,limit=1] Offers
+> data get entity @e[tag=enc4_3,limit=1] Offers
+> summon minecraft:villager 2 100 3 {VillagerData:{profession:"minecraft:librarian",level:4,type:"minecraft:plains"},NoAI:1b,Tags:["enc4_4"]}
+sleep 2
+> data get entity @e[tag=enc4_4,limit=1] Offers
+> summon minecraft:villager 2 100 3 {VillagerData:{profession:"minecraft:librarian",level:5,type:"minecraft:plains"},NoAI:1b,Tags:["enc4_5"]}
+sleep 2
+> data get entity @e[tag=enc4_5,limit=1] Offers
 reject minecraft:enchanted_book
 reject quark:ancient_tome
-look Offers may stay empty after a reset until a level-up refill: then record that and lean on SQ-ENC-03 (the table the refill draws from)
+look five Offers reads, one per level, each with offers of its own level (an empty one: record it and lean on SQ-ENC-03)

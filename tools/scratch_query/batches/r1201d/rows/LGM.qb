@@ -25,7 +25,6 @@
 @from batches/r1102b/s3_A.qb
 @reviewed 2026-12-08
 bootexpect \[creativedelight\] members: \[.*\blargemeals\b
-bootexpect Found new data pack largemeals_upstream_data
 bootreject Item is not food: largemeals:
 kjsreject (?i)(error|exception).*largemeals
 

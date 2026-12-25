@@ -255,7 +255,7 @@ look organic_mash at 0.5 in `now`, no warning line
 ## SQ-FF-15 | misc baked family tag and gingerbread baked from gingerdough in the oven
 @group A
 @commands `cdevtest tag item creativedelight:food_family/baked/misc`, `.../bread/loaf`; rdetail `gingerbread_1`, `gingerbread_3`, `gingerbread_6`
-@pass `food_family/baked/misc` holds the 10: croissant, raspberry scone, strawberry scones, adzuki bun, cider donut, honey bread, mulberry bread, glow bread, strange eclair, Hearth and Harvest waffle; `food_family/baked` holds the same; `food_family/bread/loaf` holds `create_confectionery:gingerbread`; `creativedelight:baking/gingerbread_1`, `_3`, `_6` exist, gingerdough x1 / x3 / x6 -> gingerbread x1 / x3 / x6 on the baking sheet; the upstream smelting and smoking recipes stay
+@pass `food_family/baked/misc` holds at least: croissant, raspberry scone, strawberry scones, adzuki bun, cider donut, honey bread, mulberry bread, glow bread, strange eclair, Hearth and Harvest waffle; `food_family/baked` holds the same; `food_family/bread/loaf` holds `create_confectionery:gingerbread`; `creativedelight:baking/gingerbread_1`, `_3`, `_6` exist, gingerdough x1 / x3 / x6 -> gingerbread x1 / x3 / x6 on the baking sheet; the upstream smelting and smoking recipes stay
 @fails `kubejs/generation_scripts/food/food_families.json` stale in the jar; `create_confectionery` not loaded
 @reviewed 2026-11-24
 @absent create_confectionery:gingerbread_recipe (recipe id, in exported/recipes, not a registry id)
@@ -266,8 +266,8 @@ look organic_mash at 0.5 in `now`, no warning line
 > cdevtest rdetail creativedelight:baking/gingerbread_6
 > cdevtest rdetail create_confectionery:gingerbread_recipe
 waitlog verb=rdetail text=create_confectionery:gingerbread_recipe n= 30
-expect verb=tag kind=item tag=creativedelight:food_family/baked/misc n=10 ids=.*hostiledelight:glowbread
-expect verb=tag kind=item tag=creativedelight:food_family/baked/misc n=10 ids=.*hearthandharvest:cider_donut
+expect verb=tag kind=item tag=creativedelight:food_family/baked/misc n=\d+ ids=.*hostiledelight:glowbread
+expect verb=tag kind=item tag=creativedelight:food_family/baked/misc n=\d+ ids=.*hearthandharvest:cider_donut
 expect verb=tag kind=item tag=creativedelight:food_family/bread/loaf n=\d+ ids=.*create_confectionery:gingerbread\b
 expect verb=rdetail id=creativedelight:baking/gingerbread_1 .*ingredients=\S*create_confectionery:gingerdough
 expect verb=rdetail id=creativedelight:baking/gingerbread_6
