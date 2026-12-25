@@ -309,7 +309,7 @@ look the crash report / log blames only Miner's Delight (Creative Delight) (Susp
 @family server/jarsets/gear
 @group A (Boot 1)
 @commands `grep -nE "tool_dict\|misc_dict" logs/kubejs/startup.log logs/latest.log \| grep -iE "error\|throw\|missing\|warn"`; `/kubejs eval Object.keys(global.tool).length` and `global.misc` (or a startup print)
-@pass no error or warning naming `tool_dict.js` / `misc_dict.js`; tool and misc key counts printed by the shell step from the dict source files (105 tool keys, 227 misc keys on 2026-11-23; plan E1 said 108 tool, 3 keys were dropped since); no `[item_dict]` missing key added by them
+@pass no error or warning naming `tool_dict.js` / `misc_dict.js`; tool and misc key counts printed by the shell step from the dict source files (103 tool keys, 224 misc keys on 2026-12-25; plan E1 said 108 tool, 3 keys were dropped since); no `[item_dict]` missing key added by them
 @fails A thrown check names the bad key (value not in `global.item`, a duplicate, a key outside the grammar): fix the dict entry, rerun `tools/kitchen_dicts.py`
 @reviewed 2026-11-23
 @from batches/r1102/b1_main.qb
@@ -318,8 +318,8 @@ shell grep -nE "tool_dict|misc_dict" logs/kubejs/startup.log | head -5
 shell grep -qE "Loaded script creativecommon:creativecommon/_lib/tool_dict.js" logs/kubejs/startup.log && grep -qE "Loaded script creativecommon:creativecommon/_lib/misc_dict.js" logs/kubejs/startup.log
 shell ! grep -nE "tool_dict|misc_dict" logs/kubejs/startup.log logs/latest.log | grep -iE "error|throw|missing|warn"
 shell ! grep -nE "(tool|misc) dict: [0-9]+ problem" logs/kubejs/startup.log logs/latest.log
-shell D=$INST/development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib; t=$(grep -cE "^\s*t\.[a-z_0-9]+\s*=" $D/tool_dict.js); m=$(grep -cE "^\s*m\.[a-z_0-9]+\s*=" $D/misc_dict.js); echo "tool keys=$t misc keys=$m"; test "$t" = 105 && test "$m" = 227
-look the printed counts, tool 105 and misc 227 (KubeJS 1.19.2 has no /kubejs eval and the dicts print no count at load, so the step counts the `t.` / `m.` key lines of the two source files in Creative Common's jar tree; a changed count means a dict edit since 2026-11-23, update the baseline)
+shell D=$INST/development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib; t=$(grep -cE "^\s*t\.[a-z_0-9]+\s*=" $D/tool_dict.js); m=$(grep -cE "^\s*m\.[a-z_0-9]+\s*=" $D/misc_dict.js); echo "tool keys=$t misc keys=$m"; test "$t" = 103 && test "$m" = 224
+look the printed counts, tool 103 and misc 224 (KubeJS 1.19.2 has no /kubejs eval and the dicts print no count at load, so the step counts the `t.` / `m.` key lines of the two source files in Creative Common's jar tree; a changed count means a dict edit since 2026-11-23, update the baseline)
 
 ## SQ-CDFW-11 | no Veggies recipe, tag or loot id lost in the pilot move (server dump half)
 @group A (Boot 1, last)
