@@ -26,6 +26,12 @@ shape and report tool: [jei_ordering.md](jei_ordering.md) 10 to 12. Section 2 he
 | R10 | "train decor takes train blocks first, then in building sets, then in decor" | Create Deco, Design & Decor and the like: train blocks to train decor, else building sets, else decor | 2026-12-25 | chat |
 | R11 | "when there is uncertainty fall back to default" | An item no section names goes to its mod's home section, grouped by mod in mod order | 2026-12-25 | chat |
 | R12 | outline: "all oxidized/waxed items and blocks (overrides existing)" | One section for every oxidized or waxed state; replaces R84 of the copper plan (stages beside their parent) | 2026-12-24 | outline |
+| R13 | "guns and arrows (minus tipped) get their own secions" | Sections guns and arrows, after gear; tipped arrows stay in potions | 2026-12-25 | chat |
+| R14 | "waystones goes in magic" | Waystones' home is simple_magic | 2026-12-25 | chat |
+| R15 | "framed and copycat are ordered in (framed, copycat) for the blocks that match" | Matching shapes as pairs (framed, copycat), then all unmatched framed, then all unmatched copycat | 2026-12-25 | chat |
+| R16 | "create atmosphere should fit in environmental/equipment/cosmetic/resources, not magic" | Witch hats to cosmetics, heat treated glass to resources (first guess) | 2026-12-25 | chat |
+| R17 | "this is 1.4.0" | All rows of the plan are version 1.4.0 | 2026-12-25 | chat |
+| R18 | "creative players shouldnt see technical or admin blocks in jei if not admins" | Technical and admin: operators only. Creative items: creative players and operators. Changes `jei-coverage #39` | 2026-12-25 | chat |
 
 ## 1. What has to change in code
 
@@ -46,38 +52,40 @@ Top to bottom is JEI order. "Home of" is the fallback (R11); the full list is th
 
 | # | Section | Contents, in order | Home of (main mods) |
 |---|---|---|---|
-| 1 | gear | one-off equipment, incl. maps, compasses, keys and other info tools; then material sets, start to endgame | Old Guns, Immersive Armors, Dragon Loot, Construction Wand |
-| 2 | wood | planks and main derivatives; saplings; logs, stripped logs, wood; leaves; specific derivatives | none |
-| 3 | resources | general overworld, small chains together (dyes); basic fluids near the top; mob drops (above ground, then below: passive, hostile, boss); mining (non-metal) | Geode+ |
-| 4 | metal | main chain, one full metal at a time; then decorative metal chain in the same metal order | Everything Is Copper |
-| 5 | nether_materials | | Netherless, Fortune on Netherite |
-| 6 | end_materials | | |
-| 7 | pets | | Domestication Innovation, Cozy's cats |
-| 8 | music_discs | | Etched |
-| 9 | exposure | | the four Exposure mods |
-| 10 | spawn_eggs | | |
-| 11 | bubbles | Quark and Supplementaries leftovers; Alex's Mobs grouped by animal; rails, boats and other transport (not trains) | Lightman's Currency, SecurityCraft, MCA |
-| 12 | utility | workstations, storage, other utility | vanilla leftovers, drawers, waystones |
-| 13 | engineering | redstone (basic first, then by mod); Create with trains, without decor; IE; PneumaticCraft; computing with storage; multiblocks beside their mod's machines; engineering fluids near production | Create addons, IE, AE2, Project Red |
-| 14 | farming | functional farming tools; crop chains by crop | Botany Pots |
-| 15 | food | tools and equipment; ingredients (non-crop, with milk); produce chains by crop; finished food, then drinks | Creative Delight members, Vinery, Brewin' |
-| 16 | environment | natural things that are not vegetation | Immersive Weathering |
-| 17 | vegetation | overworld (flowers, other non-sapling, non-leaf), nether, end | Floral Enchantment, Myrtrees |
-| 18 | earth | stone and dirt: main; variety; decor variants in the same order | none |
-| 19 | nether_earth | main, variety, decor | none |
-| 20 | end_earth | main, variety, decor | none |
-| 21 | building_sets | colored, crafted and misc material sets: block, stairs, slab, wall | Architect's Palette, Create Deco, Framed Blocks |
-| 22 | decor | furniture, doors and fences not placed earlier, paintings, armor stands, item frames | furniture mods, Every Compat |
-| 23 | train_decor | | Bells & Whistles |
-| 24 | oxidized | every oxidized and waxed item and block, in clean-copper order | Creative Oxidation |
-| 25 | cosmetics | hats and other wearables | Simple Hats, Wardrobe |
-| 26 | simple_magic | vanilla magic; enchanted books and tomes by level; other small magic; xp and magic fluids | XP Tome, Heartstone |
-| 27 | magic_mods | | Creative Magic, Creative Atmosphere |
-| 28 | botania | | Botania |
-| 29 | flesh | | Biomancy, Flesh That Hates |
-| 30 | potions | by effect; per effect drink, splash, lingering, bundle, bucket, fluid, arrow. Effects: positive; positive with a negative counterpart; negative with a positive counterpart; negative; other. Related effects together | Potion Bundles |
-| 31 | effects (own type) | all effects, in the potion effect order | |
-| 32 | technical | every technical, admin and creative item, from all mods | FTB Quests, Item Filters |
+| 1 | gear | one-off equipment, incl. maps, compasses, keys and other info tools; then material sets, start to endgame | Immersive Armors, Dragon Loot, Construction Wand |
+| 2 | guns | guns, gun parts in use, upgrades and ammunition | Old Guns |
+| 3 | arrows | arrows and fletching, without tipped arrows | Nock Enough Arrows |
+| 4 | wood | planks and main derivatives; saplings; logs, stripped logs, wood; leaves; specific derivatives | none |
+| 5 | resources | general overworld, small chains together (dyes); heat treated glass; basic fluids near the top; mob drops (above ground, then below: passive, hostile, boss); mining (non-metal) | Geode+ |
+| 6 | metal | main chain, one full metal at a time; then decorative metal chain in the same metal order | Everything Is Copper |
+| 7 | nether_materials | | Netherless, Fortune on Netherite |
+| 8 | end_materials | | |
+| 9 | pets | | Domestication Innovation, Cozy's cats |
+| 10 | music_discs | | Etched |
+| 11 | exposure | | the four Exposure mods |
+| 12 | spawn_eggs | | |
+| 13 | bubbles | Quark and Supplementaries leftovers; Alex's Mobs grouped by animal; rails, boats and other transport (not trains) | Lightman's Currency, SecurityCraft, MCA |
+| 14 | utility | workstations, storage, other utility | vanilla leftovers, drawers |
+| 15 | engineering | redstone (basic first, then by mod); Create with trains, without decor; IE; PneumaticCraft; computing with storage; multiblocks beside their mod's machines; engineering fluids near production | Create addons, IE, AE2, Project Red |
+| 16 | farming | functional farming tools; crop chains by crop | Botany Pots |
+| 17 | food | tools and equipment; ingredients (non-crop, with milk); produce chains by crop; finished food, then drinks | Creative Delight members, Vinery, Brewin' |
+| 18 | environment | natural things that are not vegetation | Immersive Weathering |
+| 19 | vegetation | overworld (flowers, other non-sapling, non-leaf), nether, end | Floral Enchantment, Myrtrees |
+| 20 | earth | stone and dirt: main; variety; decor variants in the same order | none |
+| 21 | nether_earth | main, variety, decor | none |
+| 22 | end_earth | main, variety, decor | none |
+| 23 | building_sets | colored, crafted and misc material sets: block, stairs, slab, wall. Framed and copycat: matching shapes as (framed, copycat) pairs, then other framed, then other copycat | Architect's Palette, Create Deco, Framed Blocks |
+| 24 | decor | furniture, doors and fences not placed earlier, paintings, armor stands, item frames | furniture mods, Every Compat |
+| 25 | train_decor | | Bells & Whistles |
+| 26 | oxidized | every oxidized and waxed item and block, in clean-copper order | Creative Oxidation |
+| 27 | cosmetics | hats and other wearables, incl. the witch hats | Simple Hats, Wardrobe, Creative Atmosphere |
+| 28 | simple_magic | vanilla magic; enchanted books and tomes by level; waystones and their items; other small magic; xp and magic fluids | XP Tome, Heartstone, Waystones |
+| 29 | magic_mods | | Creative Magic |
+| 30 | botania | | Botania |
+| 31 | flesh | | Biomancy, Flesh That Hates |
+| 32 | potions | by effect; per effect drink, splash, lingering, bundle, bucket, fluid, arrow. Effects: positive; positive with a negative counterpart; negative with a positive counterpart; negative; other. Related effects together | Potion Bundles |
+| 33 | effects (own type) | all effects, in the potion effect order | |
+| 34 | technical | every technical, admin and creative item, from all mods; visibility per R18 | FTB Quests, Item Filters |
 
 ## 3. Metal order (first guess, R4)
 
@@ -113,7 +121,7 @@ An ingredient that fits two sections takes the first rule that applies.
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
 | 1. Sorter: shared tree, fluid and multiblock entries, mod home | `jei-ordering #13`, `#14` | agent | no | not run | none |
-| 2. All 32 sections in order, empty except mod homes; first preview | `jei/jei-ordering #2` | agent, then owner | no | not run | step 1 |
+| 2. All 34 sections in order, empty except mod homes; first preview | `jei/jei-ordering #2` | agent, then owner | no | not run | step 1 |
 | 3. Fill gear, wood, resources, metal, nether, end | `jei/jei-ordering #2`, `#6` | agent | no | not run | step 2 |
 | 4. Fill engineering, farming, food, environment, vegetation | `jei/jei-ordering #2` | agent | no | not run | step 2 |
 | 5. Fill earth, building sets, decor, train decor, oxidized, cosmetics | `jei/jei-ordering #2`, `jei-ordering #9` | agent | no | not run | step 2 |
@@ -122,6 +130,11 @@ An ingredient that fits two sections takes the first rule that applies.
 
 Each fill step is checked off-game against the item dumps (ids exist, no conflicts) and by
 `python3 tools/jei_order_report.py` after a world join.
+
+## Visibility (R18)
+
+`jei-ordering #16`: split the operator-only item tag used by Creative Atmosphere's `OperatorOnlyJEI` into
+technical and admin (permission level 2+) and creative (creative mode or level 2+). Independent of steps 1 to 7.
 
 ## Later, not in this plan
 

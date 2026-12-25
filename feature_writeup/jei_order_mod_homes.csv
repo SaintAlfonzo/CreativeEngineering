@@ -1,4 +1,5 @@
 mod_id,home,items
+nock_enough_arrows,arrows,27
 botania,botania,846
 alexsabnormalities,bubbles,63
 alexsmobs,bubbles,271
@@ -37,6 +38,7 @@ framedblocks,building_sets,139
 glow_ink_plus,building_sets,32
 mosaic_masonry,building_sets,9
 philipsruins,building_sets,34
+creativeatmosphere,cosmetics,5
 simplehats,cosmetics,311
 wardrobe,cosmetics,71
 another_furniture,decor,145
@@ -179,11 +181,9 @@ immersive_armors,gear,40
 iron_fishing_rods,gear,7
 naturescompass,gear,1
 netherite_horse_armor,gear,1
-nock_enough_arrows,gear,27
-oldguns,gear,197
 portalgun,gear,3
 sophisticatedbackpacks,gear,49
-creativeatmosphere,magic_mods,5
+oldguns,guns,197
 creativemagic,magic_mods,1
 everythingcopper,metal,155
 etched,music_discs,11
@@ -198,6 +198,7 @@ potionbundles,potions,3
 geode,resources,96
 endportal,simple_magic,1
 heartstone,simple_magic,1
+waystones,simple_magic,28
 xpbook,simple_magic,2
 citadel,technical,5
 ftbquests,technical,13
@@ -227,7 +228,6 @@ storagedelight,utility,230
 storagedrawers,utility,92
 tempad,utility,21
 trashcans,utility,4
-waystones,utility,28
 bushierflowers,vegetation,13
 fireflybushport,vegetation,1
 floralench,vegetation,121
