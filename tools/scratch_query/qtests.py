@@ -861,6 +861,8 @@ BENIGN_LINES = [
 	"com.google.gson.JsonSyntaxException: Unknown item 'merequester:requester_terminal'",
 	'[26Nov2026 04:10:46.371] [main/ERROR] [net.minecraft.server.ServerAdvancementManager/]: Parsing error loading '
 	"custom advancement dramaticdoors:recipes/redstone/tall_bop_fir_door: Unknown item id 'biomesoplenty:fir_door'",
+	'java.net.ConnectException: Connection refused',
+	'\tat vazkii.quark.base.handler.ContributorRewardHandler$ThreadContributorListLoader.run(ContributorRewardHandler.java:133) [Quark-3.4-418.jar%23777!/:3.4-418]',
 ]
 KEPT_LINES = [
 	# the unknown id is not the condition's mod, a creative* mod, no condition, our recipe namespace, a command error
@@ -871,6 +873,8 @@ KEPT_LINES = [
 	BENIGN_LINES[2].replace("'merequester:requester_terminal'", "'merequester:other'"),
 	BENIGN_LINES[3].replace('dramaticdoors:', 'creativeengineering:'),
 	"[Server thread/INFO] [minecraft/DedicatedServer]: Unknown item 'creativecommon:missing'",
+	'java.net.ConnectException: Connection refused: creativecommon',
+	'\tat com.SaintAlfonzo.creativecommon.Foo.bar(Foo.java:1) ~[?:?]',
 ]
 
 

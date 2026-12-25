@@ -550,6 +550,7 @@ def compare(n, op, m):
 #     (BENIGN_RECIPES): absent merequester / amfd, missing create_confectionery walls and design_decor aluminum boiler.
 #  3. ServerAdvancementManager `Parsing error loading custom advancement <ns>:recipes/...: Unknown item id` for the
 #     dramaticdoors and fulleng recipe advancements; the pack leaves every advancement out anyway.
+#  4. The trace of Quark's contributor-list download, refused offline (QUARK_OFFLINE), started by the first player join.
 # Our own namespaces are never matched, and any other unknown id keeps a line visible. Shell steps that grep a log
 # themselves are not covered: exclude the line in the row (rows files: `^(?!.*Error parsing recipe )`).
 BENIGN_RECIPES = {
@@ -580,10 +581,15 @@ BENIGN_BOOT = [
 # capture after them ran before the locate answered. A waitlog wants a command reply, never this transformer line.
 WAITLOG_NOISE = re.compile(r"EventSubclassTransformer/EVENTBUS\]: Could not find parent ")
 
+# Whole lines only: the exception line and frames of the network classes and Quark's own loader. An exception of another
+# kind, or with a message, stays visible.
+QUARK_OFFLINE = re.compile(r"(?:java\.net\.ConnectException: Connection refused|\s+at (?:java\.net|sun\.nio\.ch|sun\.net|"
+						   r"sun\.security\.ssl|vazkii\.quark\.base\.handler\.ContributorRewardHandler)[.$].*|\s+at java\.security\.AccessController\.doPrivileged\(.*)\s*$")
 
 def benign(line):
 	"""True for a known benign boot line (BENIGN_BOOT); reject-type checks skip it."""
-	return ("Error parsing recipe " in line or "custom advancement " in line) and any(r.search(line) for r in BENIGN_BOOT)
+	return (("Error parsing recipe " in line or "custom advancement " in line) and any(r.search(line) for r in BENIGN_BOOT)) \
+		or bool(QUARK_OFFLINE.match(line))
 
 
 VARS = {}
