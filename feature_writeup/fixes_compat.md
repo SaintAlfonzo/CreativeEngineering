@@ -41,7 +41,7 @@ feature are documented with that feature and only pointed to here.
 | 2.33 | Opening chat with / (or T) sometimes typed the key into the box ("//"), MC-122477 | `ChatOpenArmMixin`, `ChatOpenCharDropMixin`, `util.ChatOpenKeyGuard` | BUILT 2026-11-12, in `mods/`; FX-50 PASS (owner observed 2026-11-13) |
 | 2.34 | Campfires: a coal or charcoal block under a campfire gives signal smoke as a hay bale does (`#creativecommon:campfire/rain_proof_fuel`, the same tag that keeps it lit in rain); the fuel blocks' tooltip says so (`gameplay/misc #2`) | Creative Common `mixin/CampfireSignalFuelMixin` (`CampfireBlock#isSmokeSource`, `m_51323_`), `client_scripts/tooltips.js` | BUILT 2026-12-18 (run r1219), not seen in game (FX-52, FX-53; SQ-CFR-09) |
 | 2.35 | Client crash on a trip into the Nether with Distant Horizons 3.0.2 | `DhBlitVertexStateMixin` (Creative Compat, client) | BUILT 2026-12-24, FX-54 |
-| 2.36 | Server start now and then stopped at "Failed to load datapacks" (KubeJS tag events on several threads) | `KubeJSConsoleSourceLineMixin` (Creative Common) | BUILT 2026-12-25, FX-55 |
+| 2.36 | Server start now and then stopped at "Failed to load datapacks" (KubeJS tag events on several threads) | `KubeJSConsoleSourceLineMixin` (Creative Common) | PASS 2026-12-25 (42 clean starts), FX-55 |
 | 2.37 | JEI had no Immersive Engineering and Petroleum multiblock pages on a client that joined a server | `IeClientTemplateMixin`, `client/LocalMultiblockTemplates` (Creative Compat, client) | BUILT 2026-12-25, FX-56 |
 | 2.38 | JEI dropped the trade pages of two villager professions without a job site block | `JerVillagerNoPoiMixin` (Creative Compat, client) | BUILT 2026-12-25, FX-57 |
 | 2.39 | The Altimeter icon turned black or showed part of another item after a resource reload | `AltimeterReload`, `AltimeterModelCacheAccessor` (Creative Compat, client) | BUILT 2026-12-25, FX-58 |
@@ -654,7 +654,7 @@ All in Creative Common `src/main/java/com/SaintAlfonzo/creativeengineering/` unl
   `/` and no `.`. No error naming `ChatOpen` in `logs/latest.log`.
 - [ ] **FX-54 Nether trips with Distant Horizons:** ten trips into the Nether and back with `/execute in ... run tp` on the full client -> no
   crash (CQ-BUG-04).
-- [ ] **FX-55 Server starts:** every scratch server start of a drive reaches `Done (` with no "Failed to load datapacks" and no `rhino_flake` log
+- [x] **FX-55 Server starts:** every scratch server start of a drive reaches `Done (` with no "Failed to load datapacks" and no `rhino_flake` log
   (one start in many failed before; a clean count of 30 starts is the pass).
 - [ ] **FX-56 Multiblock pages on a server:** join a dedicated server, open JEI for the Crusher and the Pumpjack -> both multiblock pages open;
   no "Found a broken recipe" line in the client log
