@@ -20,6 +20,7 @@ a time, unattended). New rows: `tools/scratch_query/batches/r1225/`. Distant Hor
 | r1225w | One to three rows of every server test section, 10 boots, installed jars | see 6: 237 PASS, 22 outdated or faulty test rows, no pack fault; one start stopped by a KubeJS race, fixed (`performance-and-server #54`) |
 | r1225j | Client: drink hunger icons and the portal scene without Distant Horizons | CQ-RPI-127 icons as asked (look), CQ-BUG-07 clean without Distant Horizons, see 5 |
 | r1225x | The next rows of every server test section and the 22 reruns, 8 boots | see 7: 201 PASS, 17 outdated or dependent test rows, no pack fault |
+| r1225y | Client: the portal with Distant Horizons on, then 151 client rows | CQ-BUG-07 clean, see 5; the wide list see 8 |
 
 ## 2. r1225b verdicts
 
@@ -107,7 +108,7 @@ Counts: PASS 10, FAIL 1
 | CQ-PF-10, CQ-PF-11, CSW-40b | PASS | log checks |
 | CQ-PF-12 | PASS | after a restart 24626 tooltips come from the file and 38 are made, filter 3.808 s (11.31 s without). First run failed: Packet Fixer and Rare Ice write their `.properties` files with a new date at each start, so the cache was never used; Creative Compat now compares them without comments and line order |
 | CQ-BUG-06 | PASS | six End entries with Distant Horizons on, no crash, no hs_err file |
-| CQ-BUG-07 | crash fixed, look open | first run: client crash (SIGSEGV under `nglDrawElements`) at a Flint and Terrasteel portal with Distant Horizons on; an earlier pass was false, no portal was open. With the fix ([fixes_compat.md](../fixes_compat.md) 2.35) the client drew the portal for 60 s and lived. Open: Nether terrain is drawn outside the frame against the sky ; without Distant Horizons the scene is clean (r1225j, [picture](../../test_captures/judgement/qrun_r1225_dh_client_res/CQ-BUG-07_portal_no_dh.png)), so its distant terrain causes it |
+| CQ-BUG-07 | crash fixed, look open | first run: client crash (SIGSEGV under `nglDrawElements`) at a Flint and Terrasteel portal with Distant Horizons on; an earlier pass was false, no portal was open. With the fix ([fixes_compat.md](../fixes_compat.md) 2.35) the client drew the portal for 60 s and lived. Open: Nether terrain is drawn outside the frame against the sky ; without Distant Horizons the scene is clean (r1225j, [picture](../../test_captures/judgement/qrun_r1225_dh_client_res/CQ-BUG-07_portal_no_dh.png)), so its distant terrain caused it. With the second fix (DhPortalPassMixin, 2.35) and Distant Horizons on, the client lived and no terrain is seen outside the frame (r1225y, [picture](../../test_captures/judgement/qrun_r1225_dh_client_res/CQ-BUG-07_portal.png)); owner look |
 | CQ-PWG-69 | FAIL | a client without Power Grid could join a server that has it; fixed, see CQ-PWG-70 |
 | CQ-PWG-70 | PASS | refused with "Channels [powergrid:presence] rejected their server side version number", no crash |
 | CQ-TPF-34 | PASS | rerun with the probe corrected: a chunk of about 16 MB and papers of 3 MB and 6 MB arrive, no disconnect, no NBT write failure ([picture](../../test_captures/judgement/qrun_tpf_res/CQ-TPF-34_heavy_chunk.png)) |
