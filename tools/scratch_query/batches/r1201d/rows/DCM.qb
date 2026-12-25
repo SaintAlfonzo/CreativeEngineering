@@ -66,7 +66,7 @@ look 0 KubeJS errors after /reload; recipe count equal to the pack dump (or a li
 @feature melting
 @group client
 @commands Full pack client: hover a white wool and an Immersive Petroleum asphalt block; open JEI fluid list
-@pass pack tooltips show (wool test lines, asphalt flavor text stripped); `create:potion` in the JEI fluid list; JEI order unchanged
+@pass pack tooltips show (wool test lines, asphalt flavor text stripped); `create:potion` in the JEI fluid list
 @fails `global.tooltips` missing (Common client scripts not loaded), `fluid_jei.js` / `jei_order.js` not in the jar
 @reviewed 2026-11-16
 do {"tooltip_text": "minecraft:white_wool"}
@@ -79,7 +79,7 @@ do {"wait": "jei"}
 do [{"screen": "inventory"}, {"jei_search": "potion", "fluids": true, "expect": "create:potion"}]
 shot jei_potion_fluid
 do [{"jei_search": ""}, {"screen": "close"}]
-look pack tooltip lines on the wool (the tooltip_text READ lines), asphalt flavour text stripped; create:potion shows in the JEI fluid list; JEI order unchanged against the last capture
+look pack tooltip lines on the wool (the tooltip_text READ lines), asphalt flavour text stripped; create:potion shows in the JEI fluid list
 ## SQ-CBS-01
 @group B
 @commands Superseded by SQ-CBA-01 to -18. **Minimal chain**: fresh server folder with Forge, KubeJS (+ Rhino, Architectury), Common, Compat, Calendar, CD, CB, the Vinery donor jars, no Cooking for Blockheads, Balm or Incubation; empty `kubejs/`

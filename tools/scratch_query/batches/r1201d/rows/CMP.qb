@@ -1473,6 +1473,7 @@ do {"wait": 10}
 do {"use": "block"}
 do {"wait": 10}
 do {"screen_info": true, "expect": "ContainerScreen title \"Trash Can\""}
+do {"slot_item": 0, "expect": "empty"}
 do {"slot_item": 5, "expect": "empty"}
 shot can_reopened
 do {"screen": "close"}

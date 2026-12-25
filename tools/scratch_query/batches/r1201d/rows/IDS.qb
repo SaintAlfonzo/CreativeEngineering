@@ -26,7 +26,7 @@
 @family server/worldgen/features
 @group B (full pack)
 @commands `python3 tools/id_owner_lint.py`; prep_srv with the nine builds; boot; `grep -iE "duplicate (plugin\|uid)\|Duplicate plugin\|already registered" logs/latest.log`; `grep -c "creativecommon:\|creativeengineering:" config/waila/plugin_toggle.json5` (client config, after CQ-IDS-01)
-@pass lint prints `0 flagged`; boot reaches Done; no duplicate WTHIT plugin or JEI uid line; plugin_toggle holds no `creativecommon:` / `creativeengineering:` rows
+@pass lint prints `0 flagged`; boot reaches Done; no duplicate WTHIT plugin or JEI uid line; plugin_toggle holds no `creativecommon:` rows and no `creativeengineering:crop_seasons`
 @fails an id left in the old namespace; a stale old jar in `mods/`
 @from batches/r1113/c3_b1.qb
 shell cd "$INST" && python3 tools/id_owner_lint.py | tail -1
@@ -91,8 +91,9 @@ do {"look": {"from": "4.5 102.6 -1", "at": "4.5 101.3 1.5"}}
 shot wthit_pot
 do {"look": {"from": "8.5 102.6 -1", "at": "8.5 101.2 1.5"}}
 shot wthit_crop
-shell grep -c "creativecommon:\|creativeengineering:" config/waila/plugin_toggle.json5; true
-look WTHIT lines show in world with names; the WTHIT config Plugins page (by hand): Creative Compat 15 lines and Creative Atmosphere Crop Seasons, each named (no raw config.waila.plugin_*); shell count 0 (SQ-IDS-01's client half)
+# creativeengineering:electrified is Creative Engineering's own line; only keys of moved lines are stale
+shell ! grep -E "creativecommon:|creativeengineering:crop_seasons" config/waila/plugin_toggle.json5
+look WTHIT lines show in world with names; the WTHIT config Plugins page (by hand): Creative Compat 15 lines and Creative Atmosphere Crop Seasons, each named (no raw config.waila.plugin_*); no stale key (shell line, SQ-IDS-01's client half)
 ## CQ-IDS-02
 @group client (same)
 @commands JEI: open the World tabs, Canning, Can Uses, Feast Plating, Seasoning, Baking; check the tab order against the 2026-11-06 client

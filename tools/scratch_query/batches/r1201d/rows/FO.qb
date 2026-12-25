@@ -893,6 +893,9 @@ look the ten 1.3.4 icons, no purple squares; a Display Delight plate of Vegetabl
 @fails `moredelight/toast.js` `global.fastToasts`; `tune_tools.js` More Delight block
 @reviewed 2026-11-16
 @code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client development/creativeDelight/src/main/resources/kubejs_startup/moredelight kubejs/data/creativedelight/kubejs/moredelight
+> fill 0 100 0 6 100 6 minecraft:stone
+> fill 0 101 0 6 103 6 minecraft:air
+> tp @s 3 101 3 0 0
 > gamemode survival
 > effect give @s minecraft:hunger 5 50
 > clear @s

@@ -7183,7 +7183,7 @@ look action bar `Water: <n> / 10000 mB | Fertilizer: None`, then `<n>x Bone Meal
 @family client/screens/food
 @group client
 @commands Fill a crate with a potion, an egg, a Farmer's Delight milk bottle and a juice; pick it up (sneak, empty hand) and hover it, then hold it; a crate of all eggs; a crate of mixed bottles; put 6 kinds in one crate and hover it
-@pass LOOK: 3D models for potion, egg, FD milk; flat icons for the juice; item names "<Item> Crate", "Mixed Crate"; tooltip lines with counts, capped at 5 lines plus "+N more"; the held crate renders with its contents (J50)
+@pass LOOK: 3D models for potion, egg, FD milk; flat icons for the juice; item names "<Item> Crate", "Mixed Crate"; tooltip lines with counts, capped at 5 lines plus "and N more..."; the held crate renders with its contents (J50)
 @fails `CrateRenderer`, `CrateItemRenderer`, `CrateBlockItem.getName` / `appendHoverText`
 @reviewed 2026-12-11
 # E 2026-12-11 rewrite (r1211w3a): a 2-tick sneak-use is too short for the driver's sneak-first delay, so the server saw a plain use (no pickup); walk 3
@@ -7206,9 +7206,21 @@ do {"held": true, "expect": "main hearthandharvest:crate"}
 do {"tooltip_text": "held", "expect": "Crate"}
 shot held
 > clear @s
+do {"look": {"from": "4 102.62 3", "at": "4 101 4"}}
+do {"target": true, "expect": "block hearthandharvest:crate at 4 101 4"}
+do {"walk": 3, "keys": "sneak use", "after": 2}
+do {"held": true, "expect": "main hearthandharvest:crate"}
+do {"tooltip_text": "held", "expect": "Egg Crate"}
+> clear @s
+do {"look": {"from": "6 102.62 3", "at": "6 101 4"}}
+do {"target": true, "expect": "block hearthandharvest:crate at 6 101 4"}
+do {"walk": 3, "keys": "sneak use", "after": 2}
+do {"held": true, "expect": "main hearthandharvest:crate"}
+do {"tooltip_text": "held", "expect": "and [0-9]+ more"}
+> clear @s
 > setblock 4 101 4 minecraft:air
 > setblock 6 101 4 minecraft:air
-look placed: 3D potion, egg and FD milk, flat juice icon; the 6-kind crate tooltip (pick it up the same way) caps at 5 lines plus "+N more"; the held crate renders its contents; names "<Item> Crate" for all eggs, "Mixed Crate" for mixed bottles (J50)
+look placed: 3D potion, egg and FD milk, flat juice icon; the 6-kind crate tooltip (pick it up the same way) caps at 5 lines plus "and N more..."; the held crate renders its contents; names "<Item> Crate" for all eggs, "Mixed Crate" for mixed bottles (J50)
 ## CQ-HH-207
 @group client
 @commands Stomp a basin; form a 2x2 group holding fluid; break one corner
