@@ -26,6 +26,12 @@ public final class PassMath {
 		return index * 2 >= count - 1;
 	}
 
+	/** Stage {@code index} (from 0) of {@code count} stages as a share of the full plant: first 1/count, last 1. */
+	public static double stageShare(int index, int count) {
+		if (count <= 0) return 1.0;
+		return Math.max(0.0, Math.min(1.0, (index + 1) / (double) count));
+	}
+
 	// ---- walking (plan 1.2) ----
 
 	/** The {@code MULTIPLY_TOTAL} modifier amount for a walk multiplier ({@code walk - 1}). */

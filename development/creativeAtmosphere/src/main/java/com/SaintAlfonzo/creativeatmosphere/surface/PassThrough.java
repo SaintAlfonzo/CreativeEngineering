@@ -291,9 +291,23 @@ public final class PassThrough {
 		return PassGrowth.passes(v.growth(), level, pos, state, tier);
 	}
 
+	/** Bench only ({@code /cdevbench passthrough}): off, a crop below its growth rule has no walk value at all. */
+	public static volatile boolean youngCrops = true;
+
+	/**
+	 * Walk value inside a crop below its growth rule, by its own stage only ({@link PassGrowth#look}), or NaN when it
+	 * does not slow: not a planted crop, or nothing to see yet. Never counts neighbors, so a young field costs less than
+	 * a grown one.
+	 */
+	static double youngWalk(BlockState state, PassTier tier, PassTier.Values v) {
+		if (!youngCrops || (tier != PassTier.CROP && tier != PassTier.DENSE_CROP)) return Double.NaN;
+		double walk = PassRule.youngWalk(v.walk(), PassGrowth.look(state));
+		return walk < 1.0 ? walk : Double.NaN;
+	}
+
 	/**
 	 * The rule of one block as anyone standing in it would get it (WTHIT, phase 5; items and projectiles, phase 2),
-	 * or null when the block is in no tier or below its growth or layers rule. No entity: no outline, exempt or owner
+	 * or null when the block is in no tier or below its layers rule, or below its growth rule and not a crop. No entity: no outline, exempt or owner
 	 * test.
 	 */
 	@Nullable
@@ -304,13 +318,16 @@ public final class PassThrough {
 	}
 
 	/**
-	 * The rule of one tiered block: null below its growth or layers rule, or a layer block high enough to act whole.
+	 * The rule of one tiered block: a young crop's own ({@link #youngWalk}), null below its growth or layers rule, or a layer block high enough to act whole.
 	 * Neighbor counts come baked ({@link PassCounts}).
 	 */
 	@Nullable
 	static PassRule.Cell rule(BlockGetter level, BlockPos pos, BlockState state, PassTier tier, PassTier.Values v,
 							  PassValues values) {
-		if (!grown(level, pos, state, tier, v)) return null;
+		if (!grown(level, pos, state, tier, v)) {
+			double young = youngWalk(state, tier, v);
+			return Double.isNaN(young) ? null : PassRule.youngCell(tier, young);
+		}
 		if (tier.layered()) {
 			double w = snowPile(state) ? SnowPileMotion.walk(level, pos) : layerWalk(state, v, values);
 			return Double.isNaN(w) ? null : PassRule.layerCell(tier, v, w);
@@ -423,9 +440,13 @@ public final class PassThrough {
 					if ((exemptSet & bit) != 0) continue;
 					if (leafLayerExempt(e, tier, state)) continue;
 					if (!touchesOutline(level, pos, state, e, box)) continue;
-					if (!grown(level, pos, state, tier, v)) continue;
 					double layerWalk = Double.NaN;
-					if (tier.layered()) {
+					boolean young = false;
+					if (!grown(level, pos, state, tier, v)) {
+						layerWalk = youngWalk(state, tier, v);
+						if (Double.isNaN(layerWalk)) continue;
+						young = true;
+					} else if (tier.layered()) {
 						// a snow pile slows by its depth (plan_cold_sweat.md 6.1); other layer blocks by their height
 						layerWalk = snowPile(state) && e instanceof LivingEntity le ? SnowPileMotion.walk(level, pos, le)
 								: layerWalk(state, v, values);
@@ -443,6 +464,7 @@ public final class PassThrough {
 						walkCounts = climbing == 0;
 					}
 					c.add(pos.asLong(), tier, v, walkCounts, layerWalk);
+					if (young) c.count[c.n - 1] = 0; // its density is never read
 					if (tier.layered() && SnowRealMagic.LOADED) heldPlant(level, pos, state, e, values, c);
 				}
 			}
@@ -452,7 +474,8 @@ public final class PassThrough {
 		for (int i = 0; i < c.n; i++) {
 			PassTier.Values v = c.values[i];
 			PassRule.Cell rule = Double.isNaN(c.layerWalk[i]) ? PassRule.cell(c.tier[i], v, c.count[i])
-					: PassRule.layerCell(c.tier[i], v, c.layerWalk[i]);
+					: c.tier[i].layered() ? PassRule.layerCell(c.tier[i], v, c.layerWalk[i])
+					: PassRule.youngCell(c.tier[i], c.layerWalk[i]);
 			out.add(c.pos[i], rule, c.walk[i], v.projectiles());
 		}
 		c.clearRefs();
@@ -489,7 +512,7 @@ public final class PassThrough {
 		/** Neighbor count, -1 = still to count. */
 		int[] count = new int[8];
 		PassTier.Neighbours[] mode = new PassTier.Neighbours[8];
-		/** Layer tier: the height-derived walk value; NaN otherwise. */
+		/** Layer tier: the height-derived walk value; a young crop: its stage's; NaN otherwise. */
 		double[] layerWalk = new double[8];
 
 		void add(long p, PassTier t, PassTier.Values v, boolean walkCounts, double lw) {

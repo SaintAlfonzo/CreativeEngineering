@@ -140,6 +140,14 @@ public final class PassBenchCommand {
 			put(level, saved, new BlockPos(bx - 8, y + 1, bz), Blocks.AIR.defaultBlockState());
 			put(level, saved, new BlockPos(bx - 8, y + 2, bz), Blocks.AIR.defaultBlockState());
 
+			// a young wheat field on the web cube's far side: the same field below its growth rule
+			BlockState youngWheat = ((CropBlock) Blocks.WHEAT).getStateForAge(2);
+			for (int dx = 0; dx < 5; dx++) {
+				for (int dz = 0; dz < 5; dz++) {
+					put(level, saved, new BlockPos(webX + dx, y, bz + 8 + dz), farmland);
+					put(level, saved, new BlockPos(webX + dx, y + 1, bz + 8 + dz), youngWheat);
+				}
+			}
 			BlockPos fieldMid = new BlockPos(fieldX + 8, y + 1, bz + 8);
 			BlockPos fieldEdge = new BlockPos(fieldX, y + 1, bz + 8);
 			BlockPos webMid = new BlockPos(webX + 2, y + 2, bz + 2);
@@ -148,6 +156,7 @@ public final class PassBenchCommand {
 			Entity inField = mob(level, EntityType.ZOMBIE, fieldX + 8.5, y + 1, bz + 8.5);
 			Entity inSparse = mob(level, EntityType.ZOMBIE, sparseX + 8.5, y + 1, bz + 8.5);
 			Entity inWeb = mob(level, EntityType.ZOMBIE, webX + 2.5, y + 2, bz + 2.5);
+			Entity inYoung = mob(level, EntityType.ZOMBIE, webX + 2.5, y + 0.9375, bz + 10.5);
 			Entity horse = mob(level, EntityType.HORSE, fieldX + 8.0, y + 1, bz + 8.0);
 			ItemEntity item = new ItemEntity(level, webX + 2.4, y + 4.6, bz + 2.6, new ItemStack(Items.WHEAT_SEEDS));
 			double ix = webX + 2.3, iz = bz + 2.6;
@@ -175,6 +184,8 @@ public final class PassBenchCommand {
 							() -> recount(inField)),
 					new Case("tick_web_cube_recount", "entity tick, web cube, every chunk count forgotten (after a block change or tag reload)",
 							() -> recount(inWeb)),
+					new Case("tick_young_off", "entity tick, young wheat field, no speed for young crops", () -> young(inYoung, false)),
+					new Case("tick_young_on", "entity tick, young wheat field, speed by growth stage", () -> young(inYoung, true)),
 					new Case("tick_horse_field", "entity tick, horse over 2x2 field cells (first in its cells this tick)",
 							() -> cold(horse)),
 					new Case("item_roll", "item stick roll with its path clip (top of the web cube)",
@@ -280,6 +291,15 @@ public final class PassBenchCommand {
 	private static long recount(Entity e) {
 		PassCountCache.get().clear();
 		return tick(e);
+	}
+
+	private static long young(Entity e, boolean on) {
+		PassThrough.youngCrops = on;
+		try {
+			return cold(e);
+		} finally {
+			PassThrough.youngCrops = true;
+		}
 	}
 
 	private static long stuck(double[] p) {

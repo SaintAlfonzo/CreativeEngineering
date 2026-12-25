@@ -92,7 +92,7 @@ Invisibility do the same at any level and are given at level I (owner, 2026-12-1
 | Dragon bow | Slowness IV 2.5 s, Glowing I 25 s | Invisibility I |
 | Dragon crossbow | Exsanguination II 7.5 s, Weakness III 12.5 s | Resistance II |
 
-`held` specs also carry a `duration`; it is ignored (F3). Hand-written flavor lines for the dragon tools are in
+`held` specs also carry a `duration`: how long the effect stays after the item leaves the hand (F3). Hand-written flavor lines for the dragon tools are in
 [tooltips.js](../kubejs/client_scripts/tooltips.js) around line 815 (none for the bow or crossbow).
 
 ### 2.4 Echo armor set bonus
@@ -184,7 +184,8 @@ several `onHit()` calls on one item add up; armor `piece()` / `mount()` calls re
   is just added twice a tick. Fix: delete one call.
 - **F2.** FIXED 2026-10-19 (comment says 7, MAX_EFFECTS). **Stale cap in the header:** the comment says "up to 6 entries"; `MAX_EFFECTS` is 7 and the dragon set uses all
   7. Doc fix.
-- **F3. `held()` durations are ignored.** Every held spec has a `duration` (dragon bow Invisibility 60, crossbow
+- **F3. `held()` durations are ignored.** FIXED 2026-12-24 (`potions/effects #5`): Creative Common `effect/GearEffects.keep` runs a held
+  effect at its own duration, 40 ticks without one. Before: every held spec has a `duration` (dragon bow Invisibility 60, crossbow
   Resistance 60, ...) but held effects always refresh at 40 ticks. Harmless, misleading. Fix: drop the fields or document them.
 - **F4. Dragon bow and crossbow look reversed.** FIXED 2026-10-22 (TODO `potions/effects #2`): on-hit and held swapped in
   `tool_effects.js`, durations and levels kept (Invisibility and Glowing set to level I, their level does nothing).
@@ -195,7 +196,8 @@ several `onHit()` calls on one item add up; armor `piece()` / `mount()` calls re
   - Possible reading: Slowness on the bow is a deliberate zoom (Slowness narrows the FOV) and the rest are drawbacks;
     or on-hit and held were swapped. Neither item has a flavor line in `tooltips.js`, unlike the other dragon tools.
     The tooltip shows target Resistance in green under "On hit, inflicts to target", which reads oddly either way.
-- **F5. On-hit is keyed to the main hand at damage time.**
+- **F5. On-hit is keyed to the main hand at damage time.** Trident part FIXED 2026-12-24 (`GearEffects.hitItem` reads the thrown
+  trident's own item through `AbstractArrowPickupMixin`); arrows and credited damage stay as described.
   - A thrown dragon trident has left the hand, so a thrown hit applies nothing; melee with it works.
   - Arrows apply the bow's or crossbow's on-hit only while it is still in the main hand when the arrow lands (bow in
     the off hand: never).
@@ -215,7 +217,8 @@ several `onHit()` calls on one item add up; armor `piece()` / `mount()` calls re
 - **F8. One effect packet per effect per tick, unmeasured.** Re-adding an effect with a longer duration fires
   `onEffectUpdated`, which syncs the effect to the client. A dragon set plus a held dragon tool is 8 updates a
   player a tick. [perf.md](perf.md) only measured the horse walk. A cheaper version re-adds only when under, say, 20
-  ticks remain. Not proposed until a profile shows it.
+  ticks remain. BUILT 2026-12-24: worn and held effects are added again after 10 of their ticks, about 2 syncs a
+  second instead of 20; `/cdevtest gearfx` counts adds done and saved.
 - **F9. Horse Regeneration level.** BUILT 2026-10-31: Regeneration II, Health Boost II and Resistance II (decided 2026-10-29, TODO `potions/effects #4`). A refresh that extends Health Boost re-runs its modifiers and clamps health to the un-boosted max, so `applyEffects` puts the health back after each pass (bytecode-checked `LivingEntity#onEffectUpdated`, `HealthBoostMobEffect`). Before: level I works, scratch SQ-HT-02 2026-10-28). The old registration named `minecraft:strong_regeneration` (a potion
   id, so it never worked); it was then `minecraft:regeneration` level I ([perf.md](perf.md) 7).
 - **F10. No tool on-hit effect ever applied.** FIXED 2026-10-22 (scratch run, SQ-GM-02): `tool_effects.js` called
@@ -299,7 +302,7 @@ Survival, Normal difficulty. Check hidden effects with `/data get entity @s Acti
 - [x] **AE-16 Dragon axe:** hit -> target levitates 3 s and bleeds; while held, Jump Boost III (jumps visibly
   higher). *2026-12-04 scratch server PASSED (r1204, SQ-W2E-08).*
 - [ ] **AE-17 Dragon shovel:** hit a player or mob -> all six discombobulate effects (Nausea, Trippy, Earthquake, Fear at I); while held, Knockback Resistance II. *2026-12-04 scratch server FAILED (r1204, SQ-W2E-08): same as AE-15: amplifier 0 where the text says II.*
-- [ ] **AE-18 Dragon trident:** melee hit -> Mining Fatigue II 3 s; thrown hit -> nothing (F5). While held: Slow Falling I. *2026-12-04 scratch server FAILED (r1204, SQ-W2E-08): same as AE-15: amplifier 0 where the text says II.*
+- [ ] **AE-18 Dragon trident:** melee hit -> Mining Fatigue II 3 s; thrown hit -> Mining Fatigue II 3 s as well (F5, since 2026-12-24; SQ-AE-34). While held: Slow Falling I. *2026-12-04 scratch server FAILED (r1204, SQ-W2E-08): same as AE-15: amplifier 0 where the text says II.*
 - [ ] **AE-19 Dragon bow (F4)** (on-hit tables and a main-hand hit: scratch server PASSED 2026-10-22, SQ-GM-02, slowness 3 + glowing 0, no Invisibility
   on the target; held effects need a real ticking player: in game): holding it -> Invisibility, no Slowness or Glowing on you. Shoot a zombie with the bow
   in the main hand -> it gets Slowness IV 2.5 s and Glowing 25 s; tooltip lists Invisibility under held.

@@ -72,7 +72,7 @@ ServerEvents.recipes(e => {
 		// Potato Dough (TODO dishes/ingredients #27; item: CD startup creativedelight/produce.js): the sweet potato dough's
 		// two grid recipes with potatoes (2 potatoes + wheat flour + egg or water bucket -> 3), cut into 2 gnocchi
 		R.shapeless(Item.of(fd.dough_potato, 3), [i.potato, i.potato, i.flour, i.eggs], e, 'potato_dough_from_eggs')
-		R.shapeless(Item.of(fd.dough_potato, 3), [i.potato, i.potato, i.flour, i.t_buckets_water], e, 'potato_dough_from_water')
+		R.shapeless(Item.of(fd.dough_potato, 3), [i.potato, i.potato, i.flour, R.tagFilled(i.t_buckets_water) ? i.t_buckets_water : i.water_bucket], e, 'potato_dough_from_water')
 		R.fdCutting(fd.dough_potato, i.any_knife, Item.of(fd.grain_potato_noodle, 2), e, 'gnocchi_from_potato_dough')
 		R.remove({ id: 'veggiesdelight:cooking/potato_noodles' }, e)
 		R.fdCooking([i.milk, fd.grain_potato_noodle, fd.grain_potato_noodle, [i.onion, i.t_crops_garlic, fd.veggie_pickled_onion]], fd.dish_potato_noodles, e,
@@ -131,7 +131,7 @@ ServerEvents.recipes(e => {
 		//######################### Stuffed Bell Peppers removed #########################
 		// The feast and its serving are in removedItems (veggies_items.js; TODO merges/dishes #3, M3); Rustic's stay.
 		R.remove({ output: fd.feast_stuffed_bellpeppers }, e)
-		R.remove({ output: fd.dish_stuffed_bellpepper }, e)
+		R.remove({ output: i.stuffed_bellpepper }, e)
 
 		//######################### Sweet potato dough ######################### Dough-for-bread rule (owner, TODO
 		// baking/baked-goods #17, #31): like every plain dough it bakes into bread only in the oven on a baking sheet

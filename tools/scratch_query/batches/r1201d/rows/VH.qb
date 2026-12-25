@@ -306,7 +306,7 @@ look main menu was reached and a world loaded (the driver serves); the bootrejec
 @commands In the Nether at 640 100 640 (the blocks' look does not depend on the biome): place flesh, porous flesh, pus bubble, eyebulb, hair; pour blood
 @pass LOOK: textured, no purple-black; blood renders and drips; no missing-sound warnings naming `biomesoplenty`
 @fails `HeapPackResources.ASSETS`
-@reviewed 2026-11-16
+@reviewed 2026-12-24
 > execute in minecraft:the_nether run forceload add 636 632 655 648
 > execute in minecraft:the_nether run tp @s 640 100 640
 do {"wait": "chunks"}
@@ -316,9 +316,14 @@ do {"wait": "chunks"}
 > execute in minecraft:the_nether run setblock 638 100 640 biomesoplenty:flesh
 > execute in minecraft:the_nether run setblock 640 100 640 biomesoplenty:porous_flesh
 > execute in minecraft:the_nether run setblock 642 100 640 biomesoplenty:pus_bubble
-> execute in minecraft:the_nether run setblock 644 100 640 biomesoplenty:eyebulb
-> execute in minecraft:the_nether run setblock 646 100 640 biomesoplenty:blood
-do {"look": {"yaw": 0, "pitch": 25}}
+> execute in minecraft:the_nether run setblock 644 100 640 biomesoplenty:eyebulb[half=lower]
+> execute in minecraft:the_nether run setblock 644 101 640 biomesoplenty:eyebulb[half=upper]
+# blood in a one-deep pan of stone in front of the others, and a source above it that runs down a pillar
+> execute in minecraft:the_nether run fill 639 100 638 643 100 638 minecraft:stone
+> execute in minecraft:the_nether run fill 640 100 638 642 100 638 biomesoplenty:blood
+> execute in minecraft:the_nether run setblock 646 102 641 minecraft:stone
+> execute in minecraft:the_nether run setblock 646 103 641 biomesoplenty:blood
+do {"look": {"from": "642.5 103.6 634.5", "at": "642.5 100.4 639.5"}}
 > effect give @s minecraft:night_vision 60 0 true
 do {"wait": "60"}
 shot heap_blocks

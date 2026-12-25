@@ -158,7 +158,7 @@ sleep 1
 waitlog \[recipe_scan\] Scan complete 120
 # every removed item's own recipes are gone or give the item that replaced it
 reject recipe_scan\.js#\d+: +\S+ \(output\)
-> cdevtest rdetail createaddition:mixing/electrum part=results
+> cdevtest rdetail createaddition:mixing/electrum
 expect immersiveengineering:ingot_electrum
 > cdevtest makes vintageimprovements:netherite_sheet
 expect verb=makes id=vintageimprovements:hammering/netherite_ingot

@@ -263,9 +263,11 @@ ServerEvents.recipes(e => {
 		F.mealCraft([i.raw_fish, i.cooked_fish, i.cooked_meat, i.cooked_meat, i.cooked_rice], i.cat_food)
 
 		// Mutton wrap: a tortilla, not bread (FD's grid recipe and CCK's assembly both took bread). TODO dishes/meals #2
-		R.remove({ id: 'farmersdelight:mutton_wrap' }, e)
-		R.remove({ id: 'create_central_kitchen:sequenced_assembly/mutton_wrap' }, e)
-		F.wrapAssemble([i.cooked_mutton, i.salad_ingredients, i.onion], i.mutton_wrap)
+		if (R.tagFilled(i.t_tortilla)) {
+			R.remove({ id: 'farmersdelight:mutton_wrap' }, e)
+			R.remove({ id: 'create_central_kitchen:sequenced_assembly/mutton_wrap' }, e)
+			F.wrapAssemble([i.cooked_mutton, i.salad_ingredients, i.onion], i.mutton_wrap)
+		}
 
 		// Fruit salad: any melon or fruit slice for the two melon slices (FD's and Delightful's recipes share the id)
 		R.remove({ id: 'farmersdelight:fruit_salad' }, e)

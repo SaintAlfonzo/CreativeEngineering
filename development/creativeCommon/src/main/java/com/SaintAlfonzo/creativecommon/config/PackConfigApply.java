@@ -62,6 +62,12 @@ public final class PackConfigApply {
 		} catch (Throwable t) {
 			LOG.error("Could not apply pack_config/ to config/; configs stay as they are", t);
 		}
+		try {
+			List<String> restored = com.SaintAlfonzo.creativecommon.playersettings.SettingsBundle.applyPending(FMLPaths.GAMEDIR.get());
+			if (!restored.isEmpty()) LOG.info("{} of the player's settings files restored from the server's copy: {}", restored.size(), restored);
+		} catch (Throwable t) {
+			LOG.error("Could not restore the player's settings", t);
+		}
 	}
 
 	/** What one run did, for the log and the test harness. */
@@ -186,6 +192,11 @@ public final class PackConfigApply {
 		} catch (NumberFormatException e) {
 			return 0;
 		}
+	}
+
+	/** The pack's player files (paths below config/) and their versions; empty without pack_config/. */
+	public static Map<String, Integer> playerFiles(Path game) throws IOException {
+		return readPlayerList(game.resolve(SOURCE).resolve(PLAYER_LIST));
 	}
 
 	/** Player files and their versions (0 without one). */

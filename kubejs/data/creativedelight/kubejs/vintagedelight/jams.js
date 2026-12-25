@@ -150,7 +150,7 @@ ServerEvents.recipes(e => {
 		// theirs above); 8 jars <-> 1 jam block, 8 bowls of jello <-> 1 jello block. Create: Spout and Item Drain at 125 mB
 		// a jar or bowl, 1000 mB compacts to a block; heated mixing: the pot's ingredients + 100 mB water -> 125 mB jam, a
 		// slime ball + 125 mB jam -> 125 mB melted jello. The cauldron chain is in the Vintage port (JamCauldrons).
-		packJams().filter(j => j.ok).forEach(j => {
+		packJams().filter(j => j.ok && (String(j.fruit).charAt(0) !== '#' || R.tagFilled(j.fruit))).forEach(j => {
 			var fruits = []
 			for (var k = 0; k < (j.fruitCount || 4); k++) fruits.push(j.fruit)
 			var pot = fruits.concat(j.noLemon ? [i.any_sugar] : [i.any_sugar, i.lemon_slice]) // G5 (pot only reaches NCH)

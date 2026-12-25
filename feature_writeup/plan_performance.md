@@ -73,6 +73,9 @@ Round 2 (PFR-14), after round 1 steps 1 to 4:
 - 2026-12-07: round 2 started: D4 ruled (PFR-21); runs after the round 1 session's Room for Two cap run (PFR-8 order).
 - 2026-12-08: soak extended to 10 h (PFR-22); round 2 run r2 done ([scratch_run_2026-12-07.md](testing/scratch_run_2026-12-07.md) 1): steps 6 to 9 run, rows `#36` to `#39` in Testing; `#40` (chunk waits) open.
 - 2026-12-08: findings and next open items written up (sections below); decisions D11 and D12 opened.
+- 2026-12-24: D11 and D12 closed as settled by later work (plan_1.4.0_setup A5, agent record, not an owner ruling). D11, option A: the fix
+  mixins of `performance-and-server #40` took STRS-35 at 4 players from 74.8 to 19.2 ms mean tick (Complete 2026-12-17). D12, option A:
+  SQ-STRS-01 and SQ-STRS-04 PASS in r1224w2s after `performance-and-server #33`; the four early ramp faults stay recorded ceilings.
 
 ## Findings (2026-12-08)
 

@@ -3,17 +3,27 @@ package net.satisfy.vinery.forge.upstream;
 import com.mojang.datafixers.util.Pair;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.SharedConstants;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
+import net.minecraft.world.level.levelgen.structure.templatesystem.AlwaysTrueTest;
+import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
+import net.minecraft.world.level.levelgen.structure.templatesystem.ProcessorRule;
+import net.minecraft.world.level.levelgen.structure.templatesystem.RandomBlockMatchTest;
+import net.minecraft.world.level.levelgen.structure.templatesystem.RuleProcessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
 import net.minecraftforge.event.server.ServerAboutToStartEvent;
 import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 import net.satisfy.vinery.core.Vinery;
+import net.satisfy.vinery.core.registry.ObjectRegistry;
 import net.satisfy.vinery.forge.VineryConfig;
 
 import java.io.ByteArrayInputStream;
@@ -148,6 +158,14 @@ public final class VillageHouses {
         }
     }
 
+    /** No grass slabs in generated houses: each one is a grass block or left out, half and half. */
+    private static Holder<StructureProcessorList> noGrassSlabs() {
+        Block slab = ObjectRegistry.GRASS_SLAB.get();
+        return Holder.direct(new StructureProcessorList(List.of(new RuleProcessor(List.of(
+                new ProcessorRule(new RandomBlockMatchTest(slab, 0.5F), AlwaysTrueTest.INSTANCE, Blocks.GRASS_BLOCK.defaultBlockState()),
+                new ProcessorRule(new BlockMatchTest(slab), AlwaysTrueTest.INSTANCE, Blocks.AIR.defaultBlockState()))))));
+    }
+
     @SuppressWarnings("unchecked")
     private static void append(StructureTemplatePool pool, ResourceLocation poolId, String template, int configured) throws ReflectiveOperationException {
         List<Pair<StructurePoolElement, Integer>> raw = new ArrayList<>((List<Pair<StructurePoolElement, Integer>>) RAW_TEMPLATES.get(pool));
@@ -160,7 +178,7 @@ public final class VillageHouses {
             total += pair.getSecond();
         }
         int weight = configured > 0 ? configured : Math.max(1, (int) Math.round(raw.isEmpty() ? 1 : (double) total / raw.size()));
-        StructurePoolElement element = StructurePoolElement.legacy(template).apply(StructureTemplatePool.Projection.RIGID);
+        StructurePoolElement element = StructurePoolElement.legacy(template, noGrassSlabs()).apply(StructureTemplatePool.Projection.RIGID);
         raw.add(Pair.of(element, weight));
         RAW_TEMPLATES.set(pool, raw);
         ObjectArrayList<StructurePoolElement> templates = (ObjectArrayList<StructurePoolElement>) TEMPLATES.get(pool);

@@ -17,13 +17,13 @@
 @@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/HeatRules.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/BlockHeat.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/FluidHeat.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/CreateFluids.java
 @@prep difficulty=normal spawn-monsters=false
 
-## SQ-ATM-81 | One lit furnace beside a keg gives Warm in a chilly place (32.5), not in a cold one (17.5)
+## SQ-ATM-81 | Two lit furnaces beside a keg give Warm in a chilly place (32.5), one does not; in a cold one (17.5) one does not either
 @group A
-@commands temperate list 32.5 (chilly): Pale Jane keg (runs at Warm or Hot) beside a fueled lit furnace, the same keg with nothing beside it; list 17.5 (cold): a new Pale Jane keg beside a new lit furnace; FermentTime after 10 s each; `/elementstemp` of the open air shows the stage
-@pass chilly stage reads World 32.5 chilly: FermentTime above 0 at the furnace keg, 0 at the bare keg; cold stage reads World 17.5 cold: FermentTime 0 at the furnace keg (owner, 2026-12-23: chilly places reach Warm beside one source, cold and freezing places keep the plain pull)
-@fails temperature/HeatRules.kegHeat (the lower bound of the beside-one-source rule), BlockHeat.kegAt, Brewin's BnCPackHeat; 0 at the chilly furnace keg = the old rule (comfortable bases only) or the furnace went out (FURNACE_LIT line)
+@commands temperate list 32.5 (chilly): Pale Jane keg (runs at Warm or Hot) between two fueled lit furnaces, the same keg beside one; list 17.5 (cold): a new Pale Jane keg beside a new lit furnace; FermentTime after 10 s each; `/elementstemp` of the open air shows the stage
+@pass chilly stage reads World 32.5 chilly: FermentTime above 0 at the two-furnace keg, 0 at the one-furnace keg; cold stage reads World 17.5 cold: FermentTime 0 at the furnace keg (owner, 2026-12-24: a chilly place needs two heat sources, cold and freezing places keep the plain pull)
+@fails temperature/HeatRules.kegHeat (the beside rule: one source at a comfortable base, two at a chilly one), BlockHeat.kegAt, Brewin's BnCPackHeat; above 0 at the one-furnace keg = the r1224 rule; 0 at the two-furnace keg = a furnace went out (FURNACE_LIT line)
 @from SQ-ATM-81
-@reviewed 2026-12-23
+@reviewed 2026-12-24
 pace 0.4
 > forceload add 224000 34000 224031 34015
 > fill 224000 62 34000 224031 62 34015 minecraft:stone
@@ -38,6 +38,8 @@ shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere
 waitlog \[cdevreload\] elements: 30
 > setblock 224004 63 34004 minecraft:furnace[facing=north,lit=true]{BurnTime:30000s}
 > setblock 224005 63 34004 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:rice_wine",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:honey_bottle",Count:1b},{Slot:1,id:"immersive_weathering:oak_bark",Count:1b},{Slot:2,id:"minecraft:lily_of_the_valley",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b}]}}
+> setblock 224006 63 34004 minecraft:furnace[facing=north,lit=true]{BurnTime:30000s}
+> setblock 224013 63 34004 minecraft:furnace[facing=north,lit=true]{BurnTime:30000s}
 > setblock 224014 63 34004 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:rice_wine",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:honey_bottle",Count:1b},{Slot:1,id:"immersive_weathering:oak_bark",Count:1b},{Slot:2,id:"minecraft:lily_of_the_valley",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b}]}}
 sleep 10
 > elementstemp 224009 64 34012

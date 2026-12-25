@@ -150,11 +150,13 @@ public final class RoseGoldDecor {
 		public synchronized Map<String, byte[]> get() {
 			if (files != null) return files;
 			files = Map.of();
+			long start = System.nanoTime();
 			try {
 				List<String> ids = BLOCKS.getEntries().stream().map(block -> block.getId().getPath()).toList();
 				RoseGoldFiles.Made made = maker.make(ids, BuiltInPacks::modFile);
 				files = made.files();
-				LOGGER.info("[creativeengineering] Rose gold blocks: {} files made", files.size());
+				LOGGER.info("[creativeengineering] Rose gold blocks: {} files made in {} ms", files.size(),
+						(System.nanoTime() - start) / 1_000_000);
 				if (!made.missing().isEmpty()) LOGGER.warn("[creativeengineering] Rose gold blocks: not found {}", made.missing());
 			} catch (IOException | RuntimeException e) {
 				LOGGER.error("[creativeengineering] Rose gold blocks have no looks or drops", e);

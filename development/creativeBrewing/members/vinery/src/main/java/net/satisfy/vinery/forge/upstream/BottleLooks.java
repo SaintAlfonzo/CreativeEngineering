@@ -2,6 +2,8 @@ package net.satisfy.vinery.forge.upstream;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import net.minecraft.core.Direction;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.satisfy.vinery.core.Vinery;
@@ -68,6 +70,7 @@ public final class BottleLooks {
     }
 
     static void add(Map<String, byte[]> out) {
+        fillMissingFaces(out);
         String shapeModel = wineModel(out, BOX_SHAPE);
         String shapeTexture = particle(out, shapeModel);
         JsonObject shapeJson = model(out, shapeModel);
@@ -108,6 +111,33 @@ public final class BottleLooks {
         lastTextures = Map.copyOf(textures);
         lastIndex = Map.copyOf(index);
         Vinery.LOGGER.info("[vinery-upstream] {} wine box looks", looks);
+    }
+
+    /**
+     * Four upstream wine models (aegis, glowing, stal, strad) name the texture {@code #missing} on an underside: it takes
+     * the face opposite, or the particle texture when there is none. Done before the box looks, which copy Strad's model.
+     */
+    private static void fillMissingFaces(Map<String, byte[]> out) {
+        out.replaceAll((path, bytes) -> {
+            if (!path.startsWith("assets/vinery/models/block/") || !path.endsWith("_wine.json")
+                    || !new String(bytes, StandardCharsets.UTF_8).contains("\"#missing\"")) {
+                return bytes;
+            }
+            JsonObject json = JsonParser.parseString(new String(bytes, StandardCharsets.UTF_8)).getAsJsonObject();
+            for (JsonElement element : json.getAsJsonArray("elements")) {
+                JsonObject faces = element.getAsJsonObject().getAsJsonObject("faces");
+                for (Direction side : Direction.values()) {
+                    JsonObject face = faces.getAsJsonObject(side.getName());
+                    if (face == null || !"#missing".equals(face.get("texture").getAsString())) {
+                        continue;
+                    }
+                    JsonObject across = faces.getAsJsonObject(side.getOpposite().getName());
+                    String texture = across == null ? "#missing" : across.get("texture").getAsString();
+                    face.addProperty("texture", texture.equals("#missing") ? "#particle" : texture);
+                }
+            }
+            return json.toString().getBytes(StandardCharsets.UTF_8);
+        });
     }
 
     /**

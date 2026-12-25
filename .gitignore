@@ -99,6 +99,10 @@
 /config/worldedit/sessions/
 # Player changelog read marker (patcherMod changelog/ChangelogStore): each player's own, never shipped
 /config/creativecommon/changelog_seen.txt
+# each player's own answers and restored settings (deploy.md "Player settings kept on the server"), JEI search cache
+/config/creativecommon/player_settings.csv
+/config/creativecommon/restore_pending/
+/config/creativecompat/jei_search_cache.gz*
 # Claude Code per-machine settings
 /.claude/settings.local.json
 # Personal data never tracked (feature_writeup/privacy.md PV-3): JEI per-world bookmarks are named after the worlds

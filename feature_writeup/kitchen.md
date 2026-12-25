@@ -24,7 +24,7 @@ The FD-style stations' leftover slots (pot, kettle, oven; rows #1, #3, #4, #13, 
 | Bamboo bowl | BUILT 2026-10-21 (KubeJS), scratch server PASSED | `#10` |
 | Mortar and pestle food grinding (own recipes through `foodGrinding`, other mods' through a catalog) | BUILT 2026-10-21 (KubeJS + generator), scratch server PASSED | `#10` |
 | Returned bowls that wouldn't stack | cause found elsewhere: Sticky It!'s tooltip handler, fixed by Creative Labels ([sticky_notes.md](sticky_notes.md) 3.13, SN-48) | `#5` |
-| Coaster contents: only items with a coaster model (tag 304, 208 pack models from `gen_coaster_models.py`), 2.3 | BUILT 2026-10-29 (KubeJS assets + tag), scratch server PASSED r1031 (2026-10-31, SQ-KT-21: tag count logged, coaster accepts and refuses as listed); KT-19, KT-20 in game pending | `#21` |
+| Coaster contents: only items with a coaster model (tag 167, 71 pack models from `gen_coaster_models.py`; Display Delight foods and mixing off since 2026-12-24, [alcohol.md](alcohol.md) 12), 2.3 | BUILT 2026-10-29 (KubeJS assets + tag), scratch server PASSED r1031 (2026-10-31, SQ-KT-21: tag count logged, coaster accepts and refuses as listed); KT-19, KT-20 in game pending | `#21` |
 | Stepstool | BUILT 2026-10-29 as a worn stool that lifts the player one block ([stepstool.md](stepstool.md)); scratch server PASSED r1031 (SQ-STL-01, -02); client and play open | `#17` |
 | CfB oven as a stove: Farmer's Delight heat source while it burns fuel; cook surface raised to the block top (2.10) | BUILT 2026-11-03 (blockheadsAdditions; Creative Delight jar built and installed 2026-11-04 with the wood cutting boards); scratch SQ-CFS queued, CQ-CFS-01 in game | `#28` |
 | Wood cutting boards: oak, birch, jungle, acacia, dark oak, mangrove, crimson, warped; FD's board is the spruce one (2.11) | BUILT 2026-11-04 (repackedFarmers, KubeJS; Creative Delight jar installed); scratch SQ-CBW-01 to -03 queued, CQ-CBW-01 in game | `#38` |
@@ -134,6 +134,7 @@ water".
   model so they would show white; needs a tint modifier in the port) and the color-shifted look-alikes in
   [coaster_model_candidates.md](coaster_model_candidates.md) (a borrowed model would show the wrong color). Foods
   the dumps have not seen (Creative Delight's newer foods) join after `/dumpall`, then the two generators.
+  Since 2026-12-24 the Display Delight source is off (`DISPLAY_DELIGHT`, owner): 71 files, tag 167 ([alcohol.md](alcohol.md) 12).
 
 ### 2.4 Fridge
 
@@ -491,9 +492,8 @@ Not covered offline: anything drawn (board offset, fridge), the corner's GUI on 
   coaster breaks and drops its drinks; nothing floats without a leg.
 - [ ] **KT-18 Slime block in the mixer:** a dough block + green dye in a heated basin -> slime block; JEI lists it under
   Mixing (needs the Creative Delight jar).
-- [ ] **KT-19 Block-modeled foods on a coaster:** on a Coaster put a Display Delight food (Apple Cider, Hamburger, a
-  Farmer's Respite tea), a Vinery wine (Red Wine, Stal Wine), a Vintage Delight jar (Honey Jar) and an Enchanted
-  Golden Carrot -> each shows its small 3D model (wine as a bottle, jar as a jar, carrot with glint), none lies flat as
+- [ ] **KT-19 Block-modeled foods on a coaster:** on four Coasters put a Vinery wine (Red Wine, Stal Wine), a Vintage Delight jar (Honey Jar) and an Enchanted
+  Golden Carrot (one kind per coaster since 2026-12-24) -> each shows its small 3D model (wine as a bottle, jar as a jar, carrot with glint), none lies flat as
   a sprite or is invisible, four fit without overlapping much; the tooltip says "Placeable on a coaster"; no
   `Failed to get model` in `latest.log`.
 - [ ] **KT-22 Wood racks:** JEI lists 20 spice racks and 20 tool racks in CfB's tab; 2 oak slabs in a row craft an

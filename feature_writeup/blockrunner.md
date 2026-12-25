@@ -477,6 +477,10 @@ denseResetsFall, surrounded, minLayers, walkOnlyMoving, items, itemStickChance, 
 Each tick, at the end of `Entity#checkInsideBlocks` (`InsideBlocksMixin`, after the wall slide of 3.9),
 `PassThrough` takes every tier block whose cell the entity's box overlaps and whose outline it touches, that passes
 its growth rule and `minLayers`, for an entity not exempt. Several at once: the lowest walk and the lowest fall win.
+- **Young crops (2026-12-24, `blockrunner #23`):** a crop below its growth rule slows by its own stage only: the tier's
+  slowdown times how much of the block it fills by eye (outline height, or its share of the stages when lower), read
+  once per block state. Wheat goes from 0.97x at stage 0 up to the tier's value at half grown. No neighbor is read, falling is
+  normal, WTHIT shows the line without Neighbors. `/cdevbench passthrough` measures it (`tick_young_on` / `_off`).
 - **Walk on land:** a transient `MULTIPLY_TOTAL` speed modifier (`walk - 1`, UUID
   `a1386f64-4583-4798-9b29-f040c59b8574`, "Pass-through block speed"); it multiplies with BlockRunner's surface tier.
   Momentum is kept, so 0.75 really is 0.75x.
@@ -576,7 +580,7 @@ onto asphalt never changes the field of view; sprinting and potions still do.
 neighbors) on Farmland (Tilled)` (block walk x the soil's speed; the soil named only when its speed is not 1.00),
 `Fall Through: 0.20x` or `Fall Through: stopped` (surrounded web), `Neighbors: 3 of 4` (or `of 6`) for counting
 tiers, "while moving through" on vines, "3 of 8 layers" on layered blocks (a pile high enough to act whole gets the
-Run Speed line instead). No line below the growth rule or when the viewer is exempt. Untiered inside-slowdowns keep the
+Run Speed line instead). No line below the growth rule (except on a young crop, above) or when the viewer is exempt. Untiered inside-slowdowns keep the
 `StuckInBlock` line (3.8).
 
 **Performance** (plan 7). Budget accepted for now: under 1 microsecond per entity-tick in the dense field and the web
@@ -963,7 +967,7 @@ Owner ruling R5 ([plan_scratch_fixes_1213.md](plan_scratch_fixes_1213.md), `bloc
 the tags) and a restart. `P` = `/attribute @s minecraft:generic.movement_speed modifier value get
 a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 reads -0.25, 0.50 reads -0.5; on a mob use
 `@e[type=...,limit=1,sort=nearest]`).
-- [ ] **BR-67 Wheat field:** plant a 9x9 wheat field on farmland. Freshly planted: no `P`. Bone-meal to half grown: on a corner `P` -0.25, along the edge and inside -0.5 (3 or more of 4 neighbors is dense); WTHIT `Neighbors: 2 of 4` on a corner, `3 of 4` on the edge, `4 of 4` inside; inside, the walk line reads `Walk Through: 0.40x (Dense neighbors) on Farmland (Tilled)` (0.50 x the soil's 0.80). Queue: CQ-PTH-01, CQ-PTH-04.
+- [ ] **BR-67 Wheat field:** plant a 9x9 wheat field on farmland. Freshly planted: `P` about -0.03. Bone-meal to half grown: on a corner `P` -0.25, along the edge and inside -0.5 (3 or more of 4 neighbors is dense); WTHIT `Neighbors: 2 of 4` on a corner, `3 of 4` on the edge, `4 of 4` inside; inside, the walk line reads `Walk Through: 0.40x (Dense neighbors) on Farmland (Tilled)` (0.50 x the soil's 0.80). Queue: CQ-PTH-01, CQ-PTH-04.
 - [ ] **BR-68 Corn:** corn with the lower block at age 3: no slowdown; at age 4 (the top appears): both blocks slow, the top block's WTHIT names the farmland. Queue: CQ-PTH-01.
 - [ ] **BR-69 Single-tier plants:** half-grown carrots, wild rice, tall grass, a rose bush -> -0.25 each; sugar cane and a propelplant cane -> -0.5. WTHIT shows no Neighbors line on them. Queue: SQ-PTH-20.
 - [ ] **BR-70 Tomatoes and coffee:** a 3x3 block of tomatoes on ropes at age 0 -> center -0.5 (dense, age ignored); budding tomatoes age 1 none, age 2 -0.25; a coffee stem at age 0 -0.25, no Neighbors line. Queue: SQ-PTH-22.
@@ -983,7 +987,7 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
 - [ ] **BR-84 Bushes:** a sweet berry bush feels as before (0.36x) and still hurts; a Vinery taiga grape bush now slows the same. Queue: SQ-PTH-22.
 - [ ] **BR-85 Field of view:** with BlockRunner's `disable_field_of_view_changes` on, walk onto asphalt, onto honey, into a wheat field and into a web -> the field of view does not change; sprinting still widens it. Queue: CQ-PTH-01.
 - [ ] **BR-86 Server values:** two players on the dedicated server in a wheat field; change `[surface.passthrough.dense_crop] denseWalk` to 0.2 on the server and save -> both walk at the new speed with no rubber-banding. Queue: CQ-PTH-02.
-- [ ] **BR-87 WTHIT lines:** look at ripe wheat inside a field (walk, Neighbors), wheat at age 2 (no line), a lone web (`Walk Through: 0.50x`, `Fall Through: 0.85x`, `Neighbors: 0`), the center of a web cube (`Fall Through: stopped`), a vine ("while moving through"), a 3- and a 4-layer leaf pile (line only on the 4-layer one), powder snow (the old walking-through Run Speed line). Queue: CQ-PTH-04.
+- [ ] **BR-87 WTHIT lines:** look at ripe wheat inside a field (walk, Neighbors), wheat at age 2 (`Walk Through` near 0.9x, no Neighbors line; since 2026-12-24), a lone web (`Walk Through: 0.50x`, `Fall Through: 0.85x`, `Neighbors: 0`), the center of a web cube (`Fall Through: stopped`), a vine ("while moving through"), a 3- and a 4-layer leaf pile (line only on the 4-layer one), powder snow (the old walking-through Run Speed line). Queue: CQ-PTH-04.
 - [ ] **BR-88 Performance:** `/cdevbench passthrough` -> the field and web-cube entity ticks under 1000 ns; then play a normal session (farm, village, a web build) with `[debug.passthrough] timing = true` and a JFR recording; `python3 tools/perf/passthrough_timing.py logs/latest.log` -> record the share of tick time in 3.10 Performance (decides whether the per-tick count cache is built). Queue: SQ-PTH-25 to -28, CQ-PTH-05.
 
 - [ ] **BR-89 Surface layer height:** on stone, place 1, 2, 4 and 7 layers each of IW sand, IW ash, Supplementaries ash, salt, sawdust and fodder side by side; `/data get entity @s Pos` standing on each -> the feet are 2 px per layer above the stone for every block at the same count (sawdust 2n-1 px); IW ash on ash holds you. Queue: CQ-SINK-04.

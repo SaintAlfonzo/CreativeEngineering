@@ -126,12 +126,14 @@ ServerEvents.recipes(e => {
 		if (global.CD.on('rusticdelight')) {
 			R.shapeless(i.cake_base, [i.batter, i.batter, i.batter, i.any_sweetener, i.any_sweetener], e, 'cake_base_batter_manual_only')
 		}
-		R.ceBaking([n(i.t_flour_or_cornmeal, 2), n(i.eggs, 2), n(i.any_sweetener, 2)], Item.of(i.cake_base_baked, 1), e,
-			'cake_base_baked_flour', CAKE)
-		R.ceBaking([n(i.any_dough, 2), i.eggs, n(i.any_sweetener, 2)], Item.of(i.cake_base_baked, 1), e,
-			'cake_base_baked_dough', CAKE)
-		R.ceBaking([i.cake_base], Item.of(i.cake_base_baked, 1), e, 'cake_base_baked',
-			{ exp: 0, time: 100, tool: i.t_bakeware_cake_pan })
+		if (global.has(i.cake_base_baked)) {
+			R.ceBaking([n(i.t_flour_or_cornmeal, 2), n(i.eggs, 2), n(i.any_sweetener, 2)], Item.of(i.cake_base_baked, 1), e,
+				'cake_base_baked_flour', CAKE)
+			R.ceBaking([n(i.any_dough, 2), i.eggs, n(i.any_sweetener, 2)], Item.of(i.cake_base_baked, 1), e,
+				'cake_base_baked_dough', CAKE)
+			R.ceBaking([i.cake_base], Item.of(i.cake_base_baked, 1), e, 'cake_base_baked',
+				{ exp: 0, time: 100, tool: i.t_bakeware_cake_pan })
+		}
 
 		// Pie crust, 3 a craft.
 		R.shapeless(Item.of(i.pie_crust, 3), [i.t_flour_or_cornmeal, i.t_flour_or_cornmeal, i.t_flour_or_cornmeal, i.eggs, i.milk], e, 'pie_crust_flour_manual_only')

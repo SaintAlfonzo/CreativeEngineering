@@ -98,7 +98,7 @@
 	#The category colors the effect's name in potion, food and gear tooltips (HARMFUL red, the other
 	#two blue), and AppleSkin, Quark's saturation word and isBeneficial() go by it. Empty by default
 	#(feature_writeup/effects.md 2.4). Read live.
-	categoryOverrides = ["create_confectionery:rest=BENEFICIAL", "alexsmobs:debilitating_sting=HARMFUL", "alexsmobs:fear=HARMFUL", "alexsmobs:power_down=HARMFUL", "neapolitan:slipping=HARMFUL", "vinery:trippy=HARMFUL"]
+	categoryOverrides = ["create_confectionery:rest=BENEFICIAL", "fruitsdelight:astringent=BENEFICIAL", "alexsmobs:debilitating_sting=HARMFUL", "alexsmobs:fear=HARMFUL", "alexsmobs:power_down=HARMFUL", "neapolitan:slipping=HARMFUL", "vinery:trippy=HARMFUL"]
 	#Effects that always get their HUD icon (top right), even when the mod that gave them hid it
 	#(showIcon false, mostly to drop particles). The inventory list shows them either way. Armor, held
 	#tool and aura effects are left hidden on purpose (feature_writeup/effects.md 2.6). Client, read live.

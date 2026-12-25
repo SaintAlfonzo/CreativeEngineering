@@ -13,9 +13,8 @@ ClientEvents.lang('en_us', e => {
 	if (Platform.isLoaded('fruitsdelight')) {
 		e.add(ns(ef.astringent), key(ef.astringent), 'Steady')
 		e.add(ns(ef.astringent), key(ef.astringent) + '.description',
-			'You do not slip: ice, soap blocks and slime feel like solid ground, and Slippery and Slipping cannot take hold ' +
-			'(Steady clears them). Your step is light too: pressure plates and tripwires do not trigger and big dripleaf ' +
-			'does not tip under you.')
+			'You do not slip: ice, soap blocks and slime feel like solid ground, and nothing can make you slide. Your step ' +
+			'is light too: pressure plates and tripwires do not trigger and big dripleaf does not tip under you.')
 
 		// Leaf Piercing particles (food-tuning #52, LeafPiercingTrail in Creative Common)
 		e.add(ns(ef.leaf_piercing), key(ef.leaf_piercing) + '.description',

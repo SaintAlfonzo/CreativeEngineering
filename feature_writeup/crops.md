@@ -205,7 +205,10 @@ the plant is caught by the area break when you break a plant with a hoe (breaks 
   spread leaf to leaf and some decay (Fruits Delight config `flowerDecayChance`). Ripe durians also drop on their
   own as falling blocks.
 - **Wild plants** (`corn_delight:wild_corn`, `farmersrespite:wild_tea_bush`, `wild_coffee_bush`,
-  `fruitsdelight:wild_pineapple`) are break-for-drops worldgen plants, not crops.
+  `fruitsdelight:wild_pineapple`, every other `wild_*` plant, Farmer's Delight's sandy shrub) are break-for-drops worldgen plants, not crops.
+- **Flowers, mushrooms and fronds** (Botania's flowers, petals and mushrooms, Fungi Delight's single mushrooms, beachgrass,
+  flowering rush, banana fronds, mature dandelion) break for the block; no growth stage, no replant.
+- **Column plants:** Upgrade Aquatic's kelps and Cold Sweat's soul stalk: break above the base, the base regrows.
 
 **Nether and colony crops**
 

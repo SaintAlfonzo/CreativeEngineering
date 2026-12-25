@@ -91,6 +91,7 @@ public final class RecolorPack {
 	}
 
 	private static Map<String, byte[]> build() {
+		long start = System.nanoTime();
 		Map<String, byte[]> out = new HashMap<>();
 		for (Look look : LOOKS) {
 			if (!ModList.get().isLoaded(look.mod())) continue;
@@ -106,7 +107,8 @@ public final class RecolorPack {
 				LOGGER.warn("[creativecommon] {} keeps its own look: {}", look.path(), e.toString());
 			}
 		}
-		LOGGER.info("[creativecommon] {} of {} recolored sprites made", out.size(), LOOKS.size());
+		LOGGER.info("[creativecommon] {} of {} recolored sprites made in {} ms", out.size(), LOOKS.size(),
+				(System.nanoTime() - start) / 1_000_000);
 		return out;
 	}
 

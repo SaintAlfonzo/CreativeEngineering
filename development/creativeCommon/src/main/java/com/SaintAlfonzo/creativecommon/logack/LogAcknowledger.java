@@ -6,9 +6,11 @@ import net.minecraftforge.fml.loading.FMLPaths;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Marker;
+import org.apache.logging.log4j.core.Filter;
 import org.apache.logging.log4j.core.LogEvent;
 import org.apache.logging.log4j.core.Logger;
 import org.apache.logging.log4j.core.LoggerContext;
+import org.apache.logging.log4j.core.config.Configuration;
 import org.apache.logging.log4j.core.filter.AbstractFilter;
 import org.apache.logging.log4j.message.Message;
 import org.apache.logging.log4j.message.ParameterizedMessage;
@@ -79,12 +81,24 @@ public final class LogAcknowledger extends AbstractFilter {
 		}
 		LogAcknowledger filter = new LogAcknowledger(list, FMLPaths.GAMEDIR.get().resolve("logs"));
 		filter.start();
-		context.getConfiguration().addFilter(filter);
+		addFirst(context.getConfiguration(), filter);
 		context.updateLoggers();
 		Runtime.getRuntime().addShutdownHook(new Thread(filter::close, "creativecommon log acknowledger"));
 		installed = true;
 		log.info("Known warnings go to logs/acknowledged.log and logs/in_progress.log ({} rules)",
 				list.text.size() + list.resource.size());
+	}
+
+	/** Puts the filter before the configuration's own: Forge's list starts with one that accepts every WARN and worse. */
+	public static void addFirst(Configuration config, Filter filter) {
+		Filter own = config.getFilter();
+		if (own != null) {
+			config.removeFilter(own);
+		}
+		config.addFilter(filter);
+		if (own != null) {
+			config.addFilter(own);
+		}
 	}
 
 	static String fileName(AckList.State state) {

@@ -49,6 +49,11 @@ public final class FoodTooltips {
 				word = list.remove(i);
 			}
 		}
+		// no hunger: neither row; hunger without saturation: the shanks only
+		if (apple != null && apple.right().get() instanceof FoodRow row) {
+			if (row.solrp$noHunger() || row.solrp$noSaturation()) word = null;
+			if (row.solrp$noHunger()) apple = null;
+		}
 		if (apple == null && word == null && diversity == null) return;
 		int at = afterTitle(list);
 		if (apple != null) list.add(Math.min(at++, list.size()), apple);

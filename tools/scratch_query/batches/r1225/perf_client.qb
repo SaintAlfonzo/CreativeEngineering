@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1225 (2026-12-24, plan_1.4.0_setup.md step 6): JEI search cache.
+
+@@section 1
+@@title r1225 client: JEI search cache
+@@family client/jei/interface
+@@date 2026-12-24
+@@reviewed 2026-12-24
+@@jars creativecompat
+
+## CQ-PF-09 | JEI search cache: written at the first join, used at the next JEI start, tooltips checked after it
+@feature perf
+@commands join (first join of this game folder), read the filter time; `/reload` restarts JEI; read the filter time and the cache's lines
+@pass the second start says `[jei cache] N tooltips taken from the file, 0 texts made`, and its `Building ingredient filter took` is shorter by the tooltip and color share (about two thirds); `recheck done` names few changed tooltips
+@fails Creative Compat compat/jei/JeiSearchCache, FolderState (a config a mod rewrites at start: the log names it)
+@jars creativecompat
+waitlog Building ingredient filter took .* 300
+sleep 15
+> reload
+waitlog \[jei cache\] \d+ tooltips, \d+ colors stored 300
+waitlog \[jei cache\] \d+ tooltips taken from the file, \d+ texts made 120
+sleep 5
+look the two `Building ingredient filter took` lines and the `[jei cache]` lines: seconds before and after
+
+## CQ-PF-10 | JEI searches answer the same from the cache
+@feature perf
+@commands after the cached start of CQ-PF-09: search `#placeable`, `^red`, `#sapling` in JEI
+@pass each search lists items (none empty), the same first page as on an uncached start
+@fails JeiSearchCache keys or stored strings
+@needs CQ-PF-09
+@jars creativecompat
+do {"jei_search": "#placeable"}
+do {"jei_search": "^red"}
+do {"jei_search": "#sapling"}
+do {"jei_search": ""}
+look the three `jei_search` lines: n above 0, first ids fit the search
+
+## CQ-PF-11 | Cost of the sprites recolored at game start
+@feature perf
+@commands read the two build times from the start log
+@pass both lines are there and add up to under 500 ms
+@fails RecolorPack (Creative Common), RoseGoldDecor (Creative Engineering)
+@from performance-and-server #51
+@jars creativecommon creativeengineering
+shell grep -hE "recolored sprites made in|Rose gold blocks: .* made in" logs/latest.log | cut -c1-240
+bootexpect recolored sprites made in \d+ ms
+bootexpect Rose gold blocks: \d+ files made in \d{1,3} ms
+look the milliseconds of both lines

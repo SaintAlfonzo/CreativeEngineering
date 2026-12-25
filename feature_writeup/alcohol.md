@@ -1349,9 +1349,10 @@ WTHIT shows `cold x2.0`, `cellar x2.0`, `cold cellar x4.0`.
   `#brewinandchewin:freeze_sources=17.5`, so every block of both tags still warms or chills a keg; the same running
   gates (`lit` / `active` / `on` true, a `blaze` heater fueled) apply there. Vinery's wine storage reads the same scale
   through `BnCHeatSources.climate` (step 1-2 cold, 4-5 warm).
-- **One source beside is enough:** an outdoor heat source must read warm (owner, 2026-12-23). Outdoors at a chilly or
-  comfortable base (25 to 60), one open heat source within one block (corners included) reads at least Warm; at a
-  comfortable base (40 to 60) one cold source reads at least Chilly (`BlockHeat.kegAt`, `HeatRules.kegHeat`, headless CSW-H65). The pull alone left a lit furnace or magma block
+- **Sources beside are enough:** an outdoor heat source must read warm (owner, 2026-12-23). Outdoors at a
+  comfortable base (40 to 60) one open heat source within one block (corners included) reads at least Warm and one cold
+  source at least Chilly; at a chilly base (25 to 40) it takes two heat sources to read Warm (owner, 2026-12-24)
+  (`BlockHeat.kegAt`, `HeatRules.kegHeat`, headless CSW-H65). The pull alone left a lit furnace or magma block
   (75) at Normal below 49.3, about half of all spring and autumn days. Outdoors, the keg's own contents no longer count
   as a source (water in it cooled it by 2 to 5 points, enough to read Chilly in early spring). In a cold or freezing place (under 25) the pull alone
   counts and one source gives Normal; it takes
@@ -1665,6 +1666,11 @@ Display Delight models to the coaster; add WTHIT info.
   In: the 56 Display Delight foods. This replaces the 8.3 allow-list (8.9 Q3).
   **Superseded 2026-10-29:** the generator now reads DD 1.7.0 multipart blockstates, Vinery wine bottles and
   Vintage mason jars, and borrows models for same-sprite drinks; the tag is 304. Current state: [kitchen.md](kitchen.md) 2.3.
+- **No Display Delight models, no mixing (owner, 2026-12-24; `brewin-port #9`, `#6`):** the generator writes no coaster
+  file for a food Display Delight links (`DISPLAY_DELIGHT` in the script turns them back on), so those foods leave the
+  coaster tag: 167 items. A coaster takes one kind of food or drink at a time, up to four of it; config
+  `[coaster] mixedItems` (default false) in the port's common config allows mixing again. A coaster that already holds a
+  mix or a Display Delight food keeps it; a food without a coaster file lies flat. Test CQ-PL-110.
 - **WTHIT (Creative Common `compat/WthitCoaster`, `waila_plugins.json`, needs `brewinandchewin`):** the header already shows
   the top item (the coaster's clone stack). The body adds "Coaster: 3 / 4", with "(put away)" on an invisible
   coaster (only from before 2026-12-11: a sneak-use takes the items now), and one line per item in the order they went on, repeats folded ("2x Beer"). It reads the

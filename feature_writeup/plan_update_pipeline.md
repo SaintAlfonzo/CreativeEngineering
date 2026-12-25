@@ -243,8 +243,8 @@ instance's `instance.json`).
 | 2 | `releases #5` | agent | 2026-12-13 | offline harness 16/16; Creative Delight, Creative Brewing, Creative Worldgen, Tempad installed; not run in game | none |
 | 3 | `releases #5` | agent | 2026-12-13 | compare harness 10/10; Creative Common installed (1.3.0+4019bca3b); not run in game | the first payload with `kubejs/pack_version.txt` |
 | 4 | `releases #5` | agent | 2026-12-13 | apply harness 11/11; build_deploy dry run 2026-12-13; Creative Common installed; not run in game | mixin-plugin readers apply one start late (above) |
-| 4b | `releases #5` | agent | no | not run | R13 first-run rule: early-read configs (FerriteCore, ModernFix, Rubidium, ImmediatelyFast, Packet Fixer; check each mod) ship directly in the pack's `config/` as CurseForge overrides, so a first install has them before any code runs (ATLauncher replaces override files on each update, which suits these technical files); everything else stays in `pack_config/` |
-| 4c | `releases #6` | agent | no | not run | player settings store on the server (R12); blocks the first public update that carries `pack_config/` |
+| 4b | `releases #5` | agent | 2026-12-24 | headless only | R13 first-run rule: early-read configs (FerriteCore, ModernFix, Rubidium, ImmediatelyFast, Packet Fixer; check each mod) ship directly in the pack's `config/` as CurseForge overrides, so a first install has them before any code runs (ATLauncher replaces override files on each update, which suits these technical files); everything else stays in `pack_config/` |
+| 4c | `releases #6` | agent | 2026-12-24 | headless only | player settings store on the server (R12); blocks the first public update that carries `pack_config/` |
 | 5 | `releases #5` | agent / owner | no | not run | CurseForge export: own mods as projects, pack built in the CurseForge App, resource packs in, no shaders (R3) |
 
 ## Running changes
@@ -265,3 +265,4 @@ instance's `instance.json`).
 - 2026-12-13: D11, D12 answered (R14, R15).
 - 2026-12-13: R16 keep the pack_config split; milestone writeup pass.
 - 2026-12-13: donor count is 11 since Large Meals was bundled (R11 replaced); `tooling/generators-and-tests #12` set Testing (built as R6). Milestone writeup: deploy.md "Player updates (CurseForge)", tests PLU-01 to PLU-04.
+- 2026-12-24 (plan_1.4.0_setup step 7): 4b built: `build_deploy.py --config split` is the default, `EARLY_CONFIGS` (ten files, found by scanning every mixin plugin for config file names) ship in `config/`, the rest only in `pack_config/`; files that moved are not removals. 4c built: player settings store (Creative Common `playersettings/`), deploy.md "Player settings kept on the server", PLU-05 to PLU-07. Agent defaults: one copy per player and world; the host of a single-player world is skipped; a server cannot write any file the client's own list does not name.

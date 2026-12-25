@@ -10,7 +10,7 @@ var t = global.tags
 // Chestplates that glide but aren't a vanilla ElytraItem — Creative Common's Easy Elytra
 // Takeoff mixins read this (EasyElytraTakeoffHelperMixin = rocket-takeoff is allowed at
 // all; EasyElytraTakeoffGroundCheckMixin = allowed even mid-fall / on thin blocks).
-global.tags.add(e, 'creativeequipment:elytra_chestplates', [i.upgraded_dragon_chestplate])
+global.tags.add(e, 'creativeequipment:elytra_chestplates', [i.upgraded_dragon_chestplate, i.tarantula_hawk_elytra])
 
 // Bottled Air (item.BottledAir, [bottled_air]): the "fire type" items that evaporate the filled bottle when held in the
 // other hand (the mod's list: campfires, fire charge, lava bucket, magma block).
@@ -36,12 +36,13 @@ t.add(e, i.t_trimmable_armor, trimmable)
 // too - the elytra-capable variant a player wears INSTEAD of the base chestplate (see
 // armor_effects.js's dragonEffects set, which registers the same set bonus for both
 // for the same reason). dragon_horse_armor is repaired via dragon_autorepair.js's own
-// AbstractHorse walk (worn in the horse's inventory slot, not a player slot/hand).
+// AbstractHorse walk (worn in the horse's inventory slot, not a player slot/hand). Not in: the Dragon Anvil and the
+// Air Brake, which have no durability to repair.
 global.tags.add(e, 'creativeequipment:dragon_gear', [
 	i.dragon_helmet, i.dragon_chestplate, i.upgraded_dragon_chestplate, i.dragon_leggings, i.dragon_boots,
 	i.dragon_sword, i.dragon_pickaxe, i.dragon_axe, i.dragon_shovel, i.dragon_hoe,
-	i.dragon_crossbow, i.dragon_bow, i.dragon_trident, i.dragon_anvil, i.dragon_horse_armor,
-	i.ce_dragon_shield, i.air_brake
+	i.dragon_crossbow, i.dragon_bow, i.dragon_trident, i.dragon_horse_armor,
+	i.ce_dragon_shield
 ])
 
 // Items that trigger Creative Common's BonemealCharmMixin ("infinite bonemeal" - see

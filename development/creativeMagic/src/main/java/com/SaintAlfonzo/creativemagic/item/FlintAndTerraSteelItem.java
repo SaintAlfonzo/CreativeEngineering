@@ -10,23 +10,22 @@ import net.minecraft.world.item.FlintAndSteelItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 
 /**
- * TEMPORARY testing behavior: places TerraFireBlock on any air block
- * adjacent to the clicked face, with no portal-frame validation at all.
- * This intentionally skips FlintAndSteelItem's inherited useOn (and vanilla's
- * canBePlacedAt/isPortal checks) so you can confirm the block's model, light
- * level, and general appearance without needing a real obsidian frame.
- *
- * Once that looks right, this needs to be replaced with real frame-aware
- * logic (only place on a valid obsidian frame interior, tie into the
- * PortalFailureHandler success path) - this version is a stand-in.
+ * Lights Dark Fire ({@code DarkFireBlock}) in the air next to the clicked face, on obsidian or crying obsidian only.
+ * Any other block refuses it. Whether the fire opens a portal is {@code DarkFireBlock.onPlace}'s work.
  */
 public class FlintAndTerraSteelItem extends FlintAndSteelItem {
 	public FlintAndTerraSteelItem(Properties properties) {
 		super(properties);
+	}
+
+	/** The blocks Dark Fire can be lit on. */
+	private static boolean holdsDarkFire(BlockState state) {
+		return state.is(Blocks.OBSIDIAN) || state.is(Blocks.CRYING_OBSIDIAN);
 	}
 
 	@Override
@@ -35,7 +34,7 @@ public class FlintAndTerraSteelItem extends FlintAndSteelItem {
 		BlockPos targetPos = context.getClickedPos().relative(context.getClickedFace());
 		BlockState targetState = level.getBlockState(targetPos);
 
-		if (!targetState.isAir()) {
+		if (!targetState.isAir() || !holdsDarkFire(level.getBlockState(context.getClickedPos()))) {
 			return InteractionResult.FAIL;
 		}
 

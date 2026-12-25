@@ -19,6 +19,7 @@
     "RecipeManagerMixin"
   ],
   "client": [
+    "client.AppleSkinTooltipMixin",
     "client.AppleSkinTooltipRendererMixin",
     "client.CarrotBookScreenMixin",
     "client.CarrotFoodDataMixin",

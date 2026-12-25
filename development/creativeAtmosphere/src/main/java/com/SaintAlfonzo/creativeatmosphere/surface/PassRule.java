@@ -46,6 +46,25 @@ public final class PassRule {
 		return new Cell(tier, 0, walk, v.fall(), false, false, false, false, false);
 	}
 
+	/** {@link Cell#neighbours()} of a young crop: its density is never read. */
+	public static final int NOT_COUNTED = -1;
+
+	/**
+	 * A crop below its growth rule: {@code walk} from {@link #youngWalk}, nothing else of its tier (no density, normal
+	 * falling), so it needs no look at any other block.
+	 */
+	public static Cell youngCell(PassTier tier, double walk) {
+		return new Cell(tier, NOT_COUNTED, walk, 1.0, false, false, false, false, false);
+	}
+
+	/**
+	 * Walk value inside a young crop: the tier's {@code walk} slowdown times {@code look}, how much of the block the
+	 * plant fills by eye at this stage (0 to 1). 1.0 at 0, {@code walk} at 1.
+	 */
+	public static double youngWalk(double walk, double look) {
+		return 1.0 - (1.0 - walk) * Math.max(0.0, Math.min(1.0, look));
+	}
+
 	/**
 	 * Highest walk-through layer H of a block whose layers run up to {@code max} (plan_post_scratch_1115.md G7.4):
 	 * leaf layers ({@code open}) walk through at every height, H = max; snow and any other layer block up to one layer

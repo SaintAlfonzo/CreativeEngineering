@@ -1,0 +1,138 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1225 (2026-12-24, plan_1.4.0_setup.md step 5): the two reopened native crashes with Distant Horizons kept
+# (`serve --dh`), checked with Creative Compat's DhBlitVertexStateMixin (performance-and-server #8).
+
+@@section 1
+@@title r1225 client own launch with Distant Horizons: End entry with the hud hidden, a see-through Nether portal
+@@family client/world/pack
+@@feature perf
+@@jars creativecompat creativemagic
+@@phase client
+@@date 2026-12-24
+@@reviewed 2026-12-24
+
+## CQ-BUG-06 | Distant Horizons: six End entries, the hud hidden after three of them, do not crash the client
+@client true
+@commands `/execute in minecraft:the_end run tp @s 60 90 60` and back, 6 times; a hud-less shot after trips 1, 3 and 5
+@pass 6 `ENDTRIP n back` lines, no new hs_err file
+@fails SIGSEGV in RenderTarget.blitToScreen after a level change (perf_rpack.md 9.1); keep hs_err and the trip count
+@from pack/server #33
+shell ls mods | grep -ciE 'DistantHorizons'; ls hs_err_pid*.log 2>/dev/null | wc -l | tee logs/hs_err_before.txt
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode spectator @s
+> execute in minecraft:the_end run tp @s 60 90 60
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 300}
+do {"player_pos": true, "expect": "dim minecraft:the_end"}
+shot end1 hide=hud
+> say ENDTRIP 1 there
+> execute in minecraft:overworld run tp @s 0 101 -6
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 60}
+do {"player_pos": true, "expect": "dim minecraft:overworld"}
+> say ENDTRIP 1 back
+> execute in minecraft:the_end run tp @s 60 90 60
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 300}
+do {"player_pos": true, "expect": "dim minecraft:the_end"}
+> say ENDTRIP 2 there
+> execute in minecraft:overworld run tp @s 0 101 -6
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 60}
+do {"player_pos": true, "expect": "dim minecraft:overworld"}
+> say ENDTRIP 2 back
+> execute in minecraft:the_end run tp @s 60 90 60
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 300}
+do {"player_pos": true, "expect": "dim minecraft:the_end"}
+shot end3 hide=hud
+> say ENDTRIP 3 there
+> execute in minecraft:overworld run tp @s 0 101 -6
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 60}
+do {"player_pos": true, "expect": "dim minecraft:overworld"}
+> say ENDTRIP 3 back
+> execute in minecraft:the_end run tp @s 60 90 60
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 300}
+do {"player_pos": true, "expect": "dim minecraft:the_end"}
+> say ENDTRIP 4 there
+> execute in minecraft:overworld run tp @s 0 101 -6
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 60}
+do {"player_pos": true, "expect": "dim minecraft:overworld"}
+> say ENDTRIP 4 back
+> execute in minecraft:the_end run tp @s 60 90 60
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 300}
+do {"player_pos": true, "expect": "dim minecraft:the_end"}
+shot end5 hide=hud
+> say ENDTRIP 5 there
+> execute in minecraft:overworld run tp @s 0 101 -6
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 60}
+do {"player_pos": true, "expect": "dim minecraft:overworld"}
+> say ENDTRIP 5 back
+> execute in minecraft:the_end run tp @s 60 90 60
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 300}
+do {"player_pos": true, "expect": "dim minecraft:the_end"}
+> say ENDTRIP 6 there
+> execute in minecraft:overworld run tp @s 0 101 -6
+sleep 2
+do {"wait": "chunks"}
+do {"wait": 60}
+do {"player_pos": true, "expect": "dim minecraft:overworld"}
+> say ENDTRIP 6 back
+count \[CHAT\].*ENDTRIP \d+ back$ == 6
+shell ls hs_err_pid*.log 2>/dev/null | wc -l | diff - logs/hs_err_before.txt
+> gamemode creative @s
+
+## CQ-BUG-07 | A Nether portal lit with Flint and Terrasteel renders and the client lives for 60 s in front of it
+@client true
+@commands build a 4 x 5 obsidian frame, use Flint and Terrasteel inside it, look at the portal for 60 s, step away and back
+@pass Immersive Portals opens the portal; the client still answers after 60 s, no new hs_err file
+@fails SIGSEGV in nglDrawElements via Immersive Portals' ViewAreaRenderer (scratch_run_2026-11-15.md 8 phase 10)
+@from gameplay/tnt-and-portal #38
+shell ls hs_err_pid*.log 2>/dev/null | wc -l | tee logs/hs_err_before.txt
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> forceload add 4000 4000 4015 4015
+do {"wait": 20}
+> fill 4000 119 4000 4015 119 4015 minecraft:smooth_stone
+> fill 4000 120 4000 4015 130 4015 minecraft:air
+> tp @s 4007.5 120 4002.5
+sleep 2
+do {"wait": "chunks"}
+> fill 4005 120 4008 4008 124 4008 minecraft:obsidian
+> fill 4006 121 4008 4007 123 4008 minecraft:air
+> cdevtest use 4006 120 4008 as=@s held=creativemagic:flint_and_terrasteel face=up
+sleep 5
+do [{"look": {"from": "4007.0 121.6 4003.5", "at": "4007.0 122.5 4008.5"}}, {"wait": 20}]
+sleep 20
+> say PORTALWATCH 20
+sleep 20
+> say PORTALWATCH 40
+sleep 20
+> execute if entity @e[type=imm_ptl_core:nether_portal_new,distance=..32] run say PORTALWATCH open
+> say PORTALWATCH 60
+do {"wait": 20}
+shot portal
+expect PORTALWATCH open
+expect PORTALWATCH 60
+shell ls hs_err_pid*.log 2>/dev/null | wc -l | diff - logs/hs_err_before.txt
+look the portal shows the Nether behind it (or a plain portal, if Immersive Portals makes none here)
+> kill @e[type=imm_ptl_core:nether_portal_new,distance=..32]
+> fill 4000 119 4000 4015 130 4015 minecraft:air
+> forceload remove 4000 4000 4015 4015

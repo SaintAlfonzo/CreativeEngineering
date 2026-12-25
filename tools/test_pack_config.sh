@@ -10,5 +10,6 @@ CP="$(find "$HOME/.gradle/caches/modules-2" -name 'slf4j-api-*.jar' ! -name '*so
 [ -n "$CP" ] || { echo "no slf4j-api jar in the Gradle cache"; exit 1; }
 javac -proc:none -cp "$CP" -d "$T" tools/pack_config_test/stub/net/minecraftforge/fml/loading/FMLPaths.java \
 	development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/config/PackConfigApply.java \
+	development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/playersettings/SettingsBundle.java \
 	tools/pack_config_test/com/SaintAlfonzo/creativecommon/config/PackConfigApplyTest.java
 java -cp "$T:$CP" com.SaintAlfonzo.creativecommon.config.PackConfigApplyTest 2> >(grep -v SLF4J >&2)

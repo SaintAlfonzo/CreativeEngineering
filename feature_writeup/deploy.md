@@ -146,7 +146,11 @@ Generator-only files stay home (dev): e.g. `biome_merge_proposals.json`, `bee_ne
 
 ### config classes (functional vs full)
 
-`--config functional` (the default) ships the pack's settings and leaves players' own alone; `--config full`
+`--config split` (the default since 2026-12-24, plan_update_pipeline.md step 4b) puts only `EARLY_CONFIGS` into `config/`:
+the ten files a mod or FML reads before Creative Common runs. Every other config reaches the player through `pack_config/`
+([section](#pack_config-and-config)), so an update no longer overwrites or removes them by itself. The two older modes
+stay for a hand-applied payload:
+`--config functional` ships the pack's settings and leaves players' own alone; `--config full`
 ships every config file. Each file under `config/` matches a rule in `CONFIG_CLASSES` (first match wins);
 an unmatched file is functional.
 Every shipped `config/` file is also staged in `pack_config/` ([Player updates](#player-updates-curseforge)).
@@ -337,18 +341,45 @@ copies them over at game start, before Forge loads client and common configs (R4
 - The record of applied hashes is `config/creativecommon/pack_config_applied.csv`; it is never shipped.
 - The first start with `pack_config/` on an existing install has no record, so every non-player file that differs is
   replaced once, player edits included. The first public update that carries it therefore ships together with the player
-  settings store (`releases #6`, R12, R14, R15; not built).
-- A mod that reads its config from its own mixin plugin may read it before the copy and see a change one start later
-  (FerriteCore, ModernFix, Rubidium; probably ImmediatelyFast and Packet Fixer). Step 4b, not built, ships those files
-  directly in the CurseForge pack's `config/` (R13, R16).
-- The server gets `pack_config/` too (R13). A hand-applied payload still copies `config/` as before.
+  settings store below (R12).
+- A mod that reads its config from its own mixin plugin may read it before the copy and see a change one start later.
+  Those files (`EARLY_CONFIGS` in `build_deploy.py`: FML, FerriteCore, ModernFix, Rubidium, Sodium Extra, ImmediatelyFast,
+  Packet Fixer, Debugify, Polymorph integrations, Dramatic Doors) also ship directly in `config/` (R13, R16), the only
+  ones that do.
+- The server gets `pack_config/` too (R13).
+
+### Player settings kept on the server
+
+[playersettings/](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/playersettings/) in Creative
+Common (`releases #6`; R12, R14, R15). The server a player joins can keep a copy of `options.txt` (keybinds, video, sound)
+and of the files on `pack_config/_player_files.txt`. The last server's address in `options.txt` is left out.
+
+| On join | The client |
+|---|---|
+| No answer for this server yet, no copy there | asks "Save your settings on this server?" once (save / never) |
+| Copy there, and the game folder has no answer (fresh install) or another pack version (update), and the settings differ | asks whether to restore; then "Restart the game" (close / later) |
+| Otherwise, answer "save" | sends the settings again when they changed |
+| Answer "never" | does nothing |
+
+- Escape answers nothing: the question comes back on the next join.
+- Restored files wait in `config/creativecommon/restore_pending/` and are put in place at the next start, after
+  `pack_config/`: the running game writes `options.txt` when it closes. `options.txt` is merged by key (saved values win,
+  keybinds of new mods stay).
+- A file the pack replaced since (higher version in `_player_files.txt`, `releases #7`) is not restored.
+- A client takes only `options.txt` and files on its own player list from a server, at most 256 files and 8 MiB.
+- Server side: `<world>/creativecommon/player_settings/<uuid>.zip` with a `.properties` (time, digest), at most 1 MiB,
+  one upload per player in 10 s. The host of a single-player world is skipped.
+- Commands for the player: `/playersettings save`, `restore`, `forget` (deletes the copy and stops asking). Switch:
+  `[player_settings] enabled` in `creativecommon-common.toml`.
+- The client's answers: `config/creativecommon/player_settings.csv` (random id per server, answer, pack version).
+- Offline check: `tools/test_player_settings.sh`.
 
 ### Build outputs
 
 `build_deploy.py` stages `kubejs/pack_version.txt` (`stage_pack_version`) and `pack_config/` with `_player_files.txt`
 (`stage_pack_config`) in every payload, for both sides. The CurseForge pack has to carry both, plus the resource packs
 and no shader packs (R3); our own jars and forks each need a CurseForge project (step 5, not built). Tests: PLU-01 to
-PLU-04 in [section 7](#7-in-game-test-suite).
+PLU-07 in [section 7](#7-in-game-test-suite).
 
 ## 7. In-game test suite
 
@@ -382,6 +413,17 @@ Player updates (`releases #5`), on a throwaway instance or a copy, never by edit
   Edit two files in `config/`, change one of the same two in `pack_config/`, start -> the changed one is replaced, the
   other keeps the edit. Change a file listed in `_player_files.txt` in `pack_config/` -> `config/` keeps its copy; delete
   that file from `config/`, start -> it is copied back.
+- [ ] **PLU-05 settings saved:** client joins a dedicated server for the first time -> after about two seconds the
+  question "Save your settings on this server?"; Save them here -> chat line "Your settings are saved on this server.",
+  the world has `creativecommon/player_settings/<uuid>.zip` without a `lastServer` line in its `options.txt`. Change a
+  keybind, join again -> no question, saved again. Do not save -> never asked again.
+- [ ] **PLU-06 settings restored:** second game folder with the same account and other keybinds, join -> the restore
+  question with the time of the copy; Restore -> "Restart the game"; Close game, start -> the keybinds and client configs
+  of the first folder, `latest.log` names the restored files. The same after changing `kubejs/pack_version.txt` on both
+  sides in the first folder (settings changed since the copy).
+- [ ] **PLU-07 settings commands:** `/playersettings forget` -> the zip is gone, no question on the next join;
+  `/playersettings restore` without a copy -> "This server has no copy of your settings."; single player -> "This server
+  does not keep player settings."
 
 ## 8. History
 

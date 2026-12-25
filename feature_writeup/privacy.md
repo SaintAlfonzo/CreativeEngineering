@@ -122,7 +122,11 @@ To turn off chat reporting and the rest:
    stay on the server and are never sent anywhere (PV-3). `server/perf/report.sh` masks addresses in the reports
    it builds; keep sharing those only privately. Lightman's Discord (server jar) relays chat to Discord when it is
    configured; tell players if you turn it on.
-4. **Tell players (TODO `privacy #4`).** A short line on the project page or in the pack README: what the pack sends (nothing from our
+4. **Settings kept on a server (TODO `releases #6`).** With the player's yes, a server keeps their `options.txt` (without
+   the last server's address) and their own client configs, in the world folder
+   ([deploy.md](deploy.md#player-settings-kept-on-the-server)). The server's admin can read them; they go nowhere else.
+   `/playersettings forget` deletes them. Player data: never tracked, never shipped (PV-3, PV-9).
+5. **Tell players (TODO `privacy #4`).** A short line on the project page or in the pack README: what the pack sends (nothing from our
    mods; listed third-party contacts if kept), whether chat reporting is blocked, and what the server logs.
 
 ## 5. Tests

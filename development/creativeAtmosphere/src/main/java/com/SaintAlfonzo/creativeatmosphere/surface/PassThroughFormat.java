@@ -79,7 +79,7 @@ public final class PassThroughFormat {
 		} else if (!(hideNormal && isNormal(cell.fall()))) {
 			out.add(new Line(Kind.FALL, cell.fall(), false, cell.fallDense(), false, false));
 		}
-		if (PassRule.needsCount(v)) {
+		if (PassRule.needsCount(v) && cell.neighbours() != PassRule.NOT_COUNTED) {
 			out.add(new Line(Kind.NEIGHBOURS, cell.neighbours(), false, false, false, false, v.neighbours().max(), 0));
 		}
 		return out;

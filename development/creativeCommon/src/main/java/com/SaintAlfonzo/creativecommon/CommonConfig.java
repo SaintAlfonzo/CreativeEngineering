@@ -44,6 +44,7 @@ public final class CommonConfig {
 	public static final MagicResistance MAGIC_RESISTANCE;
 	public static final Tooltips TOOLTIPS;
 	public static final Privacy PRIVACY;
+	public static final PlayerSettings PLAYER_SETTINGS;
 	public static final Logging LOGGING;
 	public static final ShockedConfig SHOCKED;
 	public static final LavaConfig LAVA;
@@ -78,6 +79,7 @@ public final class CommonConfig {
 		TOOLTIPS = new Tooltips(builder);
 		// [privacy]: unsigned chat on a dedicated server (feature_writeup/privacy.md 4.2)
 		PRIVACY = new Privacy(builder);
+		PLAYER_SETTINGS = new PlayerSettings(builder);
 		// [logging]: known warnings to a file of their own (logack/LogAcknowledger, feature_writeup/log_warnings.md 11)
 		LOGGING = new Logging(builder);
 		// [shocked]: the Shocked effect and its sources (effect/Shocked, TODO effects #29 to #31)
@@ -301,6 +303,21 @@ public final class CommonConfig {
 					"refused, as if offline. Nothing a player starts (music links, pastes) is blocked. Read at game start."
 			).define("blockModContacts", true);
 			b.pop(); // privacy
+		}
+	}
+
+	/** {@code playersettings/PlayerSettings} (plan_update_pipeline.md R14, R15). */
+	public static final class PlayerSettings {
+		public final ForgeConfigSpec.BooleanValue enabled;
+
+		private PlayerSettings(ForgeConfigSpec.Builder b) {
+			b.comment("Players' own settings kept on the server.").push("player_settings");
+			enabled = b.comment(
+					"true: the server offers each player to keep their keybinds, options and own client configs in the world",
+					"folder (creativecommon/player_settings), and gives them back after a pack update or a fresh install.",
+					"Only players who say yes send anything; /playersettings forget deletes it. Read at each login."
+			).define("enabled", true);
+			b.pop(); // player_settings
 		}
 	}
 

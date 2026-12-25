@@ -43,6 +43,9 @@ TARGET_PX = 10.0
 # Tallest a model may stand; Vinery's medium bottles are 18.
 MAX_HEIGHT_PX = 16.0
 KIND_ORDER = ('placed', 'small_plate', 'plate')
+# Display Delight's food models are not drawn on coasters for now (owner, brewin-port #9; #5 is the rework). Off: these
+# foods get no file, so they leave the placeable_on_coaster tag and cannot be put on a coaster.
+DISPLAY_DELIGHT = False
 
 # Block class (simple name) of an edible block item -> the jars its art is read from, first hit wins. Vinery's art
 # lives in the donor jars the port reads at runtime (upstream/, mod_sides.md), under the same model ids.
@@ -197,7 +200,7 @@ def build():
 	dd_jar = pc.dd_jar()
 	dd = Assets('displaydelight', [dd_jar])
 	links, _tags = pc.dd_from_jar()
-	for item_id in sorted(links):
+	for item_id in sorted(links) if DISPLAY_DELIGHT else ():
 		if not wanted(item_id):
 			continue
 		kind = next(k for k in KIND_ORDER if k in links[item_id])

@@ -32,7 +32,7 @@ import java.util.List;
  * Grape planting (code, not a recipe type; alcohol/vineryport #23): for each grape type and each way to grow it,
  * seeds + what they go on -> grapes when picked and the seeds back. Every number is read from the port's blocks:
  * <ul>
- *   <li>bush ({@link GrapeBushBlock}, red, white, savanna, taiga): seed on any full opaque block, light
+ *   <li>bush ({@link GrapeBushBlock}, red, white, savanna, taiga): seed on any soil block (#vinery:grape_soil), light
  *       {@code minLight()} or more (taiga also needs podzol, coarse dirt or grass within 4); grows on
  *       {@code grapeGrowthChance x grapeGrowthMultiplier} of random ticks, stages 0 to 3; right-click picks 0-1 at
  *       stage 2, 1-2 at stage 3, back to stage 1. Breaking drops seeds (block loot, 1.3.10's tables).</li>
@@ -114,7 +114,7 @@ public class GrapePlantingCategory extends PortCategory<GrapePlantingCategory.Di
                 } else {
                     support.add(new ItemStack(Items.GRASS_BLOCK));
                     support.add(new ItemStack(Items.DIRT));
-                    support.add(new ItemStack(Items.STONE));
+                    support.add(new ItemStack(Items.FARMLAND));
                     supportTip = LANG + ".support.ground";
                 }
             }

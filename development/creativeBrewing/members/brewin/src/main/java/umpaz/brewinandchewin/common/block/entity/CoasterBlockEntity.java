@@ -86,8 +86,14 @@ public class CoasterBlockEntity extends SyncedBlockEntity {
       return !stack.isEmpty() && (!BnCConfiguration.COMMON_CONFIG.get().coaster().taggedItemsOnly() || stack.is(BnCTags.Items.PLACEABLE_ON_COASTER));
    }
 
+   /** Port: without [coaster] mixedItems, only more of the item already on the coaster. */
+   private boolean fits(ItemStack stack) {
+      return BnCConfiguration.COMMON_CONFIG.get().coaster().mixedItems()
+         || this.inventory.stream().allMatch(held -> held.isEmpty() || held.is(stack.getItem()));
+   }
+
    private boolean addItem(Level level, BlockPos pos, BlockState state, ItemStack stack, boolean instabuild, int index) {
-      if (!accepts(stack)) {
+      if (!accepts(stack) || !fits(stack)) {
          return false;
       } else {
          level.setBlock(pos, state.setValue(CoasterBlock.SIZE, index + 1), 3);

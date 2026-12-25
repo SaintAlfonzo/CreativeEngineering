@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.Material;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -129,6 +130,12 @@ public class CreativeCommon
 		// plan_update_pipeline.md R9)
 		com.SaintAlfonzo.creativecommon.packversion.PackVersion.register();
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.packversion.PackVersion.class);
+		// Players' own settings kept on the server they join, offered back after a pack update or a fresh install
+		// (playersettings/; plan_update_pipeline.md R12, R14, R15)
+		com.SaintAlfonzo.creativecommon.playersettings.PlayerSettings.register();
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.playersettings.PlayerSettings.class);
+		if (FMLEnvironment.dist == Dist.CLIENT)
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.playersettings.client.PlayerSettingsClient.class);
 		// Gear-held effects marked for the client (armor and tool scripts -> effect/GearEffectMarks), so the inventory
 		// effect list puts them in its permanent column (plan_diet_books_r2.md B2, mixin.EffectColumnsMixin).
 		com.SaintAlfonzo.creativecommon.effect.GearEffectMarks.register();

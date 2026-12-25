@@ -20,6 +20,7 @@
     "LowGravityThrowableMixin",
     "LowGravityItemPhysicMixin",
     "MeltingBlockStateMixin",
+    "MeltSectionMixin",
     "BiomeMeltMixin",
     "VanillaLightMeltMixin",
     "RareIceLightMeltMixin",

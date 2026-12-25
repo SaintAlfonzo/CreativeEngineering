@@ -582,10 +582,6 @@ Each wants your eyes; the readings are the orchestrator's from the pictures ([ru
 - **CQ-AZW-01** JEI search `azalea`, `rack`; WTHIT on an azalea tree; look at a placed Azalea Spice Rack and Tool Rack -> the full azalea set and the three racks listed; trunk reads Azalea Log; racks show azalea planks | `farming/trees #7`
 - **CQ-PSD-08** JEI search `azalea`, `rack`; WTHIT on a placed oak-trunk azalea tree -> only bushes, leaves, carpets, hedges, leaf piles, flowers, Azalea Tea in JEI; no azalea wood, furniture, rack or track; tree trunk reads Oak Log | `farming/trees #5`
 
-## Incubation Nests (farming)
-
-- **NE-12** old world: load a world that has an emu nest from 1.0.2-1.0.4 (or duck/goose nests from a 1.0.5 test) after installing Incubation Additions -> the nests are still there, no "missing registry entries" screen. | [nests.md](../nests.md)
-
 ## Food Textures (food_rules)
 
 - **CQ-MRGT-01** Hover and hold Caesar Salad, Nut Mash and Jam Sandwich, Kimchi (and a merged old stack of each after SQ-VTDA-12) -> LOOK: Veggies' Caesar Salad art, Vintage's `pb_j` art, Vintage's kimchi art; no missing texture | `textures/merges #2`
@@ -1706,6 +1702,7 @@ Each wants your eyes; the readings are the orchestrator's from the pictures ([ru
 ## Releases (tooling)
 
 - **PLU-03** Outdated pack screen, first look check (screenshot for the owner): join a server whose pack version is newer -> dirt-background screen with "Pack update needed" above two centered paragraphs (server and client versions; close, press Play in ATLauncher, accept the update), buttons "Close game" and "Back to title screen" stacked under them; nothing overlaps at the default and largest GUI scale; Esc does nothing. | [deploy.md](../deploy.md) `releases #5`
+- **PLU-05** Player settings screens, first look check (screenshots for the owner): first join of a dedicated server -> dimmed world behind "Save your settings on this server?", one centered paragraph, buttons "Save them here" and "Do not save, do not ask again" under it; the restore question (with the time of the copy) and "Restart the game" look the same; nothing overlaps at the default and largest GUI scale; Esc closes. | [deploy.md](../deploy.md) `releases #6`
 
 ## Time (worldgen)
 

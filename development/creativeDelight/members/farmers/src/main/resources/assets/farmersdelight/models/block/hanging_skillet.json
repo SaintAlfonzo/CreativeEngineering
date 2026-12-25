@@ -1,5 +1,5 @@
 {
-  "__comment": "Hung skillet (Creative Delight, TODO cooking/kitchen #39): Farmer's Delight's skillet model (MIT) turned upright against a north wall, handle up into the block above.",
+  "__comment": "Hung skillet (Creative Delight, TODO cooking/kitchen #39): Farmer's Delight's skillet model (MIT) turned upright, 1 px off a north wall, handle up into the block above. The wall peg is the pack's own (kubejs/assets/farmersdelight, Cooking for Blockheads' tool rack colors).",
   "ambientocclusion": false,
   "textures": {
     "particle": "farmersdelight:block/skillet_top",
@@ -13,12 +13,12 @@
       "from": [
         1,
         1,
-        0
+        1
       ],
       "to": [
         15,
         15,
-        1
+        2
       ],
       "faces": {
         "down": {
@@ -75,8 +75,7 @@
             15,
             15
           ],
-          "texture": "#bottom",
-          "cullface": "north"
+          "texture": "#bottom"
         }
       }
     },
@@ -85,12 +84,12 @@
       "from": [
         1,
         1,
-        1
+        2
       ],
       "to": [
         15,
         2,
-        4
+        5
       ],
       "faces": {
         "down": {
@@ -147,12 +146,12 @@
       "from": [
         1,
         14,
-        1
+        2
       ],
       "to": [
         15,
         15,
-        4
+        5
       ],
       "faces": {
         "down": {
@@ -209,12 +208,12 @@
       "from": [
         1,
         2,
-        1
+        2
       ],
       "to": [
         2,
         14,
-        4
+        5
       ],
       "faces": {
         "east": {
@@ -253,12 +252,12 @@
       "from": [
         14,
         2,
-        1
+        2
       ],
       "to": [
         15,
         14,
-        4
+        5
       ],
       "faces": {
         "east": {
@@ -297,12 +296,12 @@
       "from": [
         7,
         15,
-        1
+        2
       ],
       "to": [
         9,
         27,
-        3
+        4
       ],
       "faces": {
         "down": {
@@ -321,7 +320,7 @@
             11,
             16
           ],
-          "rotation": 90,
+          "rotation": 180,
           "texture": "#side"
         },
         "up": {
@@ -340,7 +339,7 @@
             7,
             16
           ],
-          "rotation": 90,
+          "rotation": 180,
           "texture": "#side"
         },
         "south": {
@@ -350,7 +349,8 @@
             9,
             16
           ],
-          "texture": "#side"
+          "texture": "#side",
+          "rotation": 180
         },
         "north": {
           "uv": [

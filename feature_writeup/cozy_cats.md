@@ -196,7 +196,7 @@ hunger, genetics, homes, dimensionalCats, toggles, misc, ancientFish, classes, n
 4. **Recipes** by pack rules through `global.NCH` ([recipes_cooking.md](recipes_cooking.md)): the two ancient fish
    join the pack's fish cooking routes as cod / salmon do (smoker, campfire, Create fan if those are pack rules for
    fish). Crafting audit for Cat Food Bowl and Yarn Ball clashes. Food code under
-   `development/creativeDelight/src/main/resources/kubejs_startup/cozys-improved-cats/` (memory
+   `development/creativeDelight/src/main/resources/kubejs_startup/cozys_improved_cats/` (memory
    `creative-delight-routing`).
 5. **Mob loot** ([loot.md](loot.md)): record the GLM and the two code pools in the census; D6 drop rate (config
    `ancientFish` drop chance, no script).
@@ -243,7 +243,7 @@ CIC-10; 16 before any player-side test.
 |---|---|
 | `kubejs/startup_scripts/_lib/item_dict.js`, block dict | step 1 |
 | `kubejs/server_scripts/tags/*.js` (through `global.tags`), `blocktags.js` | steps 2, 15 |
-| `development/creativeDelight/src/main/resources/kubejs_startup/cozys-improved-cats/` (recipes, compost) | steps 4, 11 |
+| `development/creativeDelight/src/main/resources/kubejs_startup/cozys_improved_cats/` (recipes, compost) | steps 4, 11 |
 | `kubejs/generation_scripts/food/food_types.json`, `tools/food_families.py`, `tools/gen_stack_sizes.py`, `gen_can_types.py` | steps 8 to 10 |
 | `development/creativeCommon`: DI respawn skip, DI cat interact cancel, Dreamer bottles (plus B1 guard if needed) | step 12 |
 | `kubejs/client_scripts/tooltips.js`, `jei_info.js` | step 13 |

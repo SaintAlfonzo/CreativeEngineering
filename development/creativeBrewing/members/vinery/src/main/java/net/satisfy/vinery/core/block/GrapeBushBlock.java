@@ -30,6 +30,7 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.satisfy.vinery.core.registry.TagRegistry;
 import net.satisfy.vinery.core.wine.GrapeType;
 import net.satisfy.vinery.platform.PlatformHelper;
 import org.jetbrains.annotations.NotNull;
@@ -120,7 +121,7 @@ public class GrapeBushBlock extends BushBlock implements BonemealableBlock {
 
     @Override
     protected boolean mayPlaceOn(BlockState floor, BlockGetter level, BlockPos pos) {
-        return floor.isSolidRender(level, pos);
+        return floor.isSolidRender(level, pos) || floor.is(TagRegistry.GRAPE_SOIL);
     }
 
     public GrapeType grapeType() {

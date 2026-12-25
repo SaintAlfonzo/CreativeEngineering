@@ -606,11 +606,11 @@ reject Exception|\tat
 @family server/load/pack
 @reviewed 2026-12-24
 @group A
-@commands `cdevtest nbt minecraft:potion{Potion:"minecraft:swiftness"}`; `cdevtest rdetail farmersdelight:cooking/apple_cider part=container`; `cdevtest uses immersiveengineering:ingot_steel`
+@commands `cdevtest nbt minecraft:potion{Potion:"minecraft:swiftness"}`; `cdevtest rdetail farmersdelight:cooking/apple_cider`; `cdevtest uses immersiveengineering:ingot_steel`
 @pass `potion=minecraft:swiftness` with double quotes in the item data; the container of a Cooking Pot recipe is a glass bottle; `uses` lists Immersive Engineering machine recipes
 @fails `TestArgs.split` (quotes in brackets); `TestData` container part, `everyIngredient`
 > cdevtest nbt minecraft:potion{Potion:"minecraft:swiftness"}
-> cdevtest rdetail farmersdelight:cooking/apple_cider part=container
+> cdevtest rdetail farmersdelight:cooking/apple_cider
 > cdevtest uses immersiveengineering:ingot_steel
 expect verb=nbt item=minecraft:potion .*potion=minecraft:swiftness
 expect verb=rdetail .*container.*minecraft:glass_bottle

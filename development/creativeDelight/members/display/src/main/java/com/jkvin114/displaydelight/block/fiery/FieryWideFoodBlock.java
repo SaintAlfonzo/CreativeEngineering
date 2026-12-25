@@ -18,9 +18,9 @@ public class FieryWideFoodBlock extends WideFoodBlock {
       RandomSource random = level.random;
       if (random.nextFloat() < 0.3F) {
          double x = (double)pos.getX() + 0.5 + (random.nextDouble() * 0.7 - 0.35);
-         double y = (double)pos.getY() + 0.45;
+         double y = (double)pos.getY() + 0.15; // plate level
          double z = (double)pos.getZ() + 0.5 + (random.nextDouble() * 0.7 - 0.35);
-         level.addParticle(ParticleTypes.FLAME, x, y, z, 0.0, 0.0, 0.0);
+         level.addParticle(ParticleTypes.FLAME, x, y, z, 0.0, 0.01, 0.0);
       }
    }
 }

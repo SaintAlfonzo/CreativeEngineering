@@ -9,6 +9,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -25,7 +26,7 @@ import net.minecraftforge.items.ItemStackHandler;
  * keeps a loot table rolled into the slots the first time anything touches them (the RandomizableContainerBlockEntity pattern,
  * done by hand as the nest has no menu), and the game time of its last crow (plan_hearth_crow_swap.md 2.2 and 5.3).
  */
-public class NestBlockEntity extends BlockEntity {
+public class NestBlockEntity extends BlockEntity implements Clearable {
     public static final int SLOTS = 4;
 
     private final ItemStackHandler inventory = new ItemStackHandler(SLOTS) {
@@ -109,6 +110,13 @@ public class NestBlockEntity extends BlockEntity {
             }
         }
         return ItemStack.EMPTY;
+    }
+
+    /** {@code /fill}, {@code /setblock} and structure placement: the contents go with the nest instead of dropping. */
+    @Override
+    public void clearContent() {
+        lootTable = null;
+        for (int i = 0; i < SLOTS; i++) inventory.setStackInSlot(i, ItemStack.EMPTY);
     }
 
     public boolean isEmpty() {

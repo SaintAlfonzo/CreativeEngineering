@@ -67,6 +67,12 @@ Borderline rows left to the content phase (move here if wanted): `creative-compa
 - A11: `tooling/generators-and-tests #11`: foods new since the last dump were typed by hand after their closest
   neighbors (scones baked; muffins, donut and cookie sweet; Biomancy glands and withered marrow hazard; nutrient bar
   handheld; tofu and nutrient paste ingredient; soul sprout special).
+- A12: `mod-integration #136`: Tempad keeps its own three slot messages (it does not depend on our jars); the audit covers it.
+- A13: `dairy-fats-and-batter #4`: the whale oil cauldron is not built: no ruling gives its block, blubber per cauldron, time or
+  output. The Cooking Pot recipe stays the route.
+- A14: `ui/names #10`: only names a player can see were added; Immersive Portals' portal entities stay unnamed.
+- A15: `creativedelight/members #53`: golden cakes take no slice back, since theirs is the plain Cake Slice.
+- A16: `performance-and-server #13`: the search cache is on by default (`[jei] searchCache` in Creative Compat's client config).
 
 ## Order
 
@@ -74,16 +80,16 @@ Within a step, finish a shared jar's edits before building it once. One code age
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 0 | Preflight: role, jars, baseline `/dumpall`, move-diff snapshot: `pack/release #5`, `creativedelight/framework #6` | agent | no | not run | none |
-| 1 | Test harness, tools, records (later steps are checked with them): `process #15`, `generators-and-tests #53`, `generators-and-tests #55`, `generators-and-tests #69`, `generators-and-tests #83`, `generators-and-tests #84`, `generators-and-tests #86`, `tooling/generators-and-tests #3`, `tooling/generators-and-tests #11`, `tooling/generators-and-tests #14`, `tooling/generators-and-tests #15`, `tooling/conventions #4`, `tooling/process #7`, `pack/server #12`, `food/placeable #2`, `privacy #3` | agent | no | not run | none |
-| 2 | Code and data moves, shared helpers: `creativedelight/framework #4`, `creativedelight/framework #5`, `creativedelight/framework #11`, `creativedelight/members #2`, `creativedelight/members #34`, `creative-delight-members #8`, `creative-split #4`, `creativesplit/deps #27`, `licence/cb #3`, `dairy-fats-and-batter #4`, `tooling/conventions #8`, `loot/lootjs-layer #1`, `mod-integration #136` | agent | no | not run | step 0 snapshot |
-| 3 | Fixes: food, drink, farming: `alcohol/vineryport #5`, `alcohol/vineryport #25`, `alcohol/vineryport #28`, `brewin-port #4`, `brewin-port #6`, `brewin-port #9`, `vinery-port #7`, `vinery-port #8`, `creative-delight-members #6`, `creativebrewing/publish #24`, `crops #71`, `farming/crops #3`, `farming/crops #56`, `food-tuning #76`, `placeable-food #9`, `placeable-food #10`, `kitchen #47`, `kitchen #48`, `kitchen #49` | agent | no | not run | none |
-| 4 | Fixes: world, gameplay, gear, UI: `temperature #169`, `temperature #173`, `earth-fill #3`, `gameplay/time #4`, `mobs/tweaks #2`, `pillagers #11`, `blockrunner #22`, `blockrunner #23`, `gear/tuning #7`, `gameplay/tnt-and-portal #5`, `potions/effects #5`, `creative-compat-publish #64`, `ui/names #10`, `ui/effects #1`, `loot-tables #7` | agent; owner for the icon outline and looks | no | not run | none |
-| 5 | Defects noted 2026-12-24 on 1.4.0+ rows: `alcohol/pack #2`, `alcohol/brewinport #8`, `performance-and-server #52`, `pack/server #33`, `gameplay/tnt-and-portal #38`, `largecontent/mod-additions #90`, `farming/crops #36`, `farming/crops #51`, `gameplay/blockrunner #8` | agent | no | not run | none |
-| 6 | Debugging and performance: `pack/server #8`, `pack/server #21`, `pack/server #38`, `performance-and-server #5`, `performance-and-server #12`, `performance-and-server #13`, `performance-and-server #20`, `performance-and-server #21`, `performance-and-server #23`, `performance-and-server #48`, `performance-and-server #50`, `performance-and-server #51` | agent | no | not run | none |
-| 7 | Player update pipeline (steps 4b, 4c of plan_update_pipeline.md): `releases #5`, `releases #6` | agent | no | not run | none |
-| 8 | Audit lists for the owner to mark: `performance-and-server #29`, `mobs/tweaks #17`, `tooling/generators-and-tests #8`, `pack/server #35`, `merges/dishes #15` | agent, then owner | no | not run | none |
-| 9 | Close-out: integration check rows, scratch run, dumps, docs: `largecontent/mod-additions #9`, `largecontent/mod-additions #36`, `largecontent/mod-additions #73`, `largecontent/mod-additions #80`, `creativedelight/members #53`, `process #11` | agent | no | not run | none |
+| 0 | Preflight: role, jars, baseline `/dumpall`, move-diff snapshot: `pack/release #5`, `creativedelight/framework #6` | agent | yes | dumps done (r1225a) | none |
+| 1 | Test harness, tools, records (later steps are checked with them): `process #15`, `generators-and-tests #53`, `generators-and-tests #55`, `generators-and-tests #69`, `generators-and-tests #83`, `generators-and-tests #84`, `generators-and-tests #86`, `tooling/generators-and-tests #3`, `tooling/generators-and-tests #11`, `tooling/generators-and-tests #14`, `tooling/generators-and-tests #15`, `tooling/conventions #4`, `tooling/process #7`, `pack/server #12`, `food/placeable #2`, `privacy #3` | agent | yes | r1225b: 9 PASS, 3 rerun in r1225c | none |
+| 2 | Code and data moves, shared helpers: `creativedelight/framework #4`, `creativedelight/framework #5`, `creativedelight/framework #11`, `creativedelight/members #2`, `creativedelight/members #34`, `creative-delight-members #8`, `creative-split #4`, `creativesplit/deps #27`, `licence/cb #3`, `dairy-fats-and-batter #4`, `tooling/conventions #8`, `loot/lootjs-layer #1`, `mod-integration #136` | agent | yes | r1225b SMO and VN rows PASS; the rest in r1225c | step 0 snapshot |
+| 3 | Fixes: food, drink, farming: `alcohol/vineryport #5`, `alcohol/vineryport #25`, `alcohol/vineryport #28`, `brewin-port #4`, `brewin-port #6`, `brewin-port #9`, `vinery-port #7`, `vinery-port #8`, `creative-delight-members #6`, `creativebrewing/publish #24`, `crops #71`, `farming/crops #3`, `farming/crops #56`, `food-tuning #76`, `placeable-food #9`, `placeable-food #10`, `kitchen #47`, `kitchen #48`, `kitchen #49` | agent | yes | r1225c, client run | none |
+| 4 | Fixes: world, gameplay, gear, UI: `temperature #169`, `temperature #173`, `earth-fill #3`, `gameplay/time #4`, `mobs/tweaks #2`, `pillagers #11`, `blockrunner #22`, `blockrunner #23`, `gear/tuning #7`, `gameplay/tnt-and-portal #5`, `potions/effects #5`, `creative-compat-publish #64`, `ui/names #10`, `ui/effects #1`, `loot-tables #7` | agent; owner for the icon outline and looks | yes | r1225c, client run | none |
+| 5 | Defects noted 2026-12-24 on 1.4.0+ rows: `alcohol/pack #2`, `alcohol/brewinport #8`, `performance-and-server #52`, `pack/server #33`, `gameplay/tnt-and-portal #38`, `largecontent/mod-additions #90`, `farming/crops #36`, `farming/crops #51`, `gameplay/blockrunner #8` | agent | yes | r1225c, client run | none |
+| 6 | Debugging and performance: `pack/server #8`, `pack/server #21`, `pack/server #38`, `performance-and-server #5`, `performance-and-server #12`, `performance-and-server #13`, `performance-and-server #20`, `performance-and-server #21`, `performance-and-server #23`, `performance-and-server #48`, `performance-and-server #50`, `performance-and-server #51` | agent | yes | r1225c, client run | none |
+| 7 | Player update pipeline (steps 4b, 4c of plan_update_pipeline.md): `releases #5`, `releases #6` | agent | yes | offline checks PASS; PLU-05 to -07 in game | none |
+| 8 | Audit lists for the owner to mark: `performance-and-server #29`, `mobs/tweaks #17`, `tooling/generators-and-tests #8`, `pack/server #35`, `merges/dishes #15` | agent, then owner | yes | lists written, wait for marks (L1 to L6) | none |
+| 9 | Close-out: integration check rows, scratch run, dumps, docs: `largecontent/mod-additions #9`, `largecontent/mod-additions #36`, `largecontent/mod-additions #73`, `largecontent/mod-additions #80`, `creativedelight/members #53`, `process #11` | agent | partly | code in, runs going | none |
 
 Step notes:
 - Step 0: the baseline dumps and `tools/cd_move_diff.py snapshot` must exist before any step 2 move.
@@ -122,3 +128,10 @@ tests, perf scenarios), the pipe icon to trace, jars not installed, and whether 
 ## Running changes
 
 - 2026-12-24: plan written from a planning session; nothing built.
+- 2026-12-24: steps 0 and 1 done: baseline dumps `perf/baselines/pack-2026-12-24`, move-diff snapshots, test tools, privacy switches, log
+  acknowledger, agent notes ([scratch_run_2026-12-24.md](testing/scratch_run_2026-12-24.md)).
+- 2026-12-24: step 2 done in code: loot tables, soft fluid ids, dict keys, curios registration, cauldron recipes; remap inventory
+  [id_remaps.csv](id_remaps.csv) with rows `conventions #43` to `#53` (S17).
+- 2026-12-24: steps 3 to 7 done in code, 11 jars built and installed; step 8 lists in
+  [the decisions doc](plan_1.4.0_setup_decisions.md) L1 to L6; server run r1225c started.
+- 2026-12-24: `performance-and-server #5` cannot run as written: the old jar set in `perf/runs/r1120nv/s54/srv/mods` was cleaned up.

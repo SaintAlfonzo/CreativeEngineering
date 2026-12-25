@@ -25,7 +25,7 @@ ServerEvents.recipes(e => {
 		R.hhStomping({ id: f.cherry_juice, amount: 500 }, [{ id: i.cherry, count: 4 }], e, 'cherry_juice')
 		R.hhStomping({ id: f.glow_berry_juice, amount: 500 }, [{ id: i.glow_berries, count: 4 }], e, 'glow_berry_juice')
 		R.hhStomping({ id: f.melon_juice, amount: 500 }, [{ id: i.melon, count: 4 }], e, 'melon_juice')
-		R.hhStomping({ id: f.seed_oil, amount: 1000 }, [{ id: i.t_crops_corn, count: 4 }], e, 'seed_oil_from_corn')
+		if (R.tagFilled(i.t_crops_corn)) R.hhStomping({ id: f.seed_oil, amount: 1000 }, [{ id: i.t_crops_corn, count: 4 }], e, 'seed_oil_from_corn')
 		R.hhStomping({ id: f.seed_oil, amount: 500 }, [{ id: i.peanut, count: 4 }], e, 'seed_oil_from_peanuts')
 		R.hhStomping({ id: f.seed_oil, amount: 125 }, [{ id: i.t_seeds, count: 8 }], e, 'seed_oil_from_seeds')
 	})

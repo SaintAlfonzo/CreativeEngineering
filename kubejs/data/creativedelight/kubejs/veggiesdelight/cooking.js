@@ -80,20 +80,22 @@ ServerEvents.recipes(e => {
 		R.remove({ id: 'veggiesdelight:compat/vintagedelight/chicken_fajitas_wrap' }, e)   // on dough
 		var VEG_WRAP_GREENS = [fd.veggie_broccoli, i.salad_ingredients]
 		var VEG_WRAP_FILLING = [i.t_roasted_bell_pepper, fd.veggie_cooked_zucchini, i.mushrooms]
-		R.shapeless(fd.sandwich_wrap_chicken_fajitas, [i.t_tortilla, i.onion, i.cooked_chicken, i.t_roasted_bell_pepper], e, 'chicken_fajitas_wrap_manual_only')
-		R.shapeless(fd.sandwich_wrap_vegetables, [i.t_tortilla, i.onion, VEG_WRAP_GREENS, VEG_WRAP_FILLING, fd.grain_cooked_rice], e, 'vegetables_wrap_manual_only')
-		var incFajitasWrap = R.incomplete('chicken_fajitas_wrap')
-		R.createSequencedAssembly(fd.sandwich_wrap_chicken_fajitas, i.t_tortilla, [
-			e.recipes.create.deploying(incFajitasWrap, [incFajitasWrap, i.cooked_chicken]),
-			e.recipes.create.deploying(incFajitasWrap, [incFajitasWrap, i.t_roasted_bell_pepper]),
-			e.recipes.create.deploying(incFajitasWrap, [incFajitasWrap, i.onion])
-		], ['chicken_fajitas_wrap'], e, 'chicken_fajitas_wrap_sequenced_assembly', 1)
-		var incVegWrap = R.incomplete('vegetables_wrap')
-		R.createSequencedAssembly(fd.sandwich_wrap_vegetables, i.t_tortilla, [
-			e.recipes.create.deploying(incVegWrap, [incVegWrap, VEG_WRAP_GREENS]),
-			e.recipes.create.deploying(incVegWrap, [incVegWrap, VEG_WRAP_FILLING]),
-			e.recipes.create.deploying(incVegWrap, [incVegWrap, i.onion]),
-			e.recipes.create.deploying(incVegWrap, [incVegWrap, fd.grain_cooked_rice])
-		], ['vegetables_wrap'], e, 'vegetables_wrap_sequenced_assembly', 1)
+		if (R.tagFilled(i.t_tortilla)) {
+			R.shapeless(fd.sandwich_wrap_chicken_fajitas, [i.t_tortilla, i.onion, i.cooked_chicken, i.t_roasted_bell_pepper], e, 'chicken_fajitas_wrap_manual_only')
+			R.shapeless(fd.sandwich_wrap_vegetables, [i.t_tortilla, i.onion, VEG_WRAP_GREENS, VEG_WRAP_FILLING, fd.grain_cooked_rice], e, 'vegetables_wrap_manual_only')
+			var incFajitasWrap = R.incomplete('chicken_fajitas_wrap')
+			R.createSequencedAssembly(fd.sandwich_wrap_chicken_fajitas, i.t_tortilla, [
+				e.recipes.create.deploying(incFajitasWrap, [incFajitasWrap, i.cooked_chicken]),
+				e.recipes.create.deploying(incFajitasWrap, [incFajitasWrap, i.t_roasted_bell_pepper]),
+				e.recipes.create.deploying(incFajitasWrap, [incFajitasWrap, i.onion])
+			], ['chicken_fajitas_wrap'], e, 'chicken_fajitas_wrap_sequenced_assembly', 1)
+			var incVegWrap = R.incomplete('vegetables_wrap')
+			R.createSequencedAssembly(fd.sandwich_wrap_vegetables, i.t_tortilla, [
+				e.recipes.create.deploying(incVegWrap, [incVegWrap, VEG_WRAP_GREENS]),
+				e.recipes.create.deploying(incVegWrap, [incVegWrap, VEG_WRAP_FILLING]),
+				e.recipes.create.deploying(incVegWrap, [incVegWrap, i.onion]),
+				e.recipes.create.deploying(incVegWrap, [incVegWrap, fd.grain_cooked_rice])
+			], ['vegetables_wrap'], e, 'vegetables_wrap_sequenced_assembly', 1)
+		}
 	})
 })

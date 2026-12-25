@@ -186,6 +186,44 @@ class Ctx:
 				yield t, sid
 
 
+# ── the hooks' own time ──
+
+def drop_hook_cost(c):
+	"""Takes the entity and block entity hooks' own time out of the results (performance-and-server #21). Both time every
+	call: one of the two clock reads falls inside the measured time, both inside the server tick. The other timed hooks
+	time few calls (a stride) and only count towards the tick. Sets c.hook_ms_tick, None without a measured clock cost."""
+	c.hook_ms_tick = None
+	pair = next((e['timerPairNanos'] for e in reversed(c.by.get('creativecommon.' + COND_EVENT, [])) if e.get('timerPairNanos')), None)
+	if not pair or not c.n_ticks:
+		return
+	reads = sum(e.get('timed') or 0 for t in c.by for e in c.win(t) if t.startswith('creativecommon.') and t != 'creativecommon.JeiFilterPart')
+	for kind, stat in (('entities', 'EntityTypeTicks'), ('block_entities', 'BlockEntityTypeTicks')):
+		calls = collections.Counter()
+		for e in c.pack(stat):
+			key = e.get('entityType') or e.get('blockEntityType') or '?'
+			calls[key] += e.get('ticks') or 0
+		reads += sum(calls.values())
+		ce = (c.data.get('ce') or {}).get(kind)
+		if not ce:
+			continue
+		half = pair / 2e6
+		scale = lambda now, was: now / was if was else 0
+		ce['hook_ms'] = min(ce['total_ms'], half * sum(calls.values()))
+		ce['total_ms'] -= ce['hook_ms']
+		by_mod = collections.Counter()
+		for k, n in calls.items():
+			by_mod[k.split(':')[0]] += n
+		for rows, count in ((ce['types'], lambda x: calls[x['type']]), (ce['mods'], lambda x: by_mod[x['mod']])):
+			for row in rows:
+				now = max(0.0, row['total_ms'] - half * count(row))
+				k = scale(now, row['total_ms'])
+				for field in ('total_ms', 'ms_s', 'mean_us', 'pct'):
+					if row.get(field):
+						row[field] *= k
+			rows.sort(key=lambda x: -x['total_ms'])
+	c.hook_ms_tick = reads * pair / 1e6 / c.n_ticks
+
+
 # ── run conditions ──
 
 def conditions(c):
@@ -214,6 +252,9 @@ def conditions(c):
 		if e.get('timerPairNanos'):
 			rows.append(['hook timer', '%.0f ns per clock read pair (System.nanoTime); last strides: %s' % (
 				e['timerPairNanos'], e.get('strides') or '-')])
+		if c.hook_ms_tick is not None:
+			rows.append(['hook cost', '%.2f ms per tick for the timed calls (mean tick %.2f ms, about %.2f without the hooks); entity and '
+						 'block entity times below are without it' % (c.hook_ms_tick, c.mean_tick, max(0, c.mean_tick - c.hook_ms_tick))])
 	elif side.get('start', {}).get('renderDistance'):
 		s = side['start']
 		rows.append(['render / simulation distance', '%s / %s (options.txt at recording start)' % (
@@ -492,7 +533,8 @@ def render_entities(c, kind):
 	ce = (c.data.get('ce') or {}).get(kind)
 	if not ce:
 		return ''
-	out = ['Measured: %.0f ms in all, %.2f ms per tick.\n' % (ce['total_ms'], ce['total_ms'] / (c.n_ticks or 1))]
+	out = ['Measured: %.0f ms in all, %.2f ms per tick%s.\n' % (ce['total_ms'], ce['total_ms'] / (c.n_ticks or 1),
+			', without %.2f ms per tick of the hook\'s own clock reads' % (ce['hook_ms'] / (c.n_ticks or 1)) if ce.get('hook_ms') else '')]
 	out.append(table(['type', 'mod', 'per tick', 'ms/s', 'mean us', 'longest ms', 'share of tick'],
 					 [[r['type'], r['mod'], f(r['per_tick'], 1), f(r['ms_s'], 2), f(r['mean_us'], 0), f(r['max_ms'], 1),
 					   '%.1f%%' % (r['pct'] or 0)] for r in ce['types'][:15]]))
@@ -1534,6 +1576,7 @@ def drill(c, target, depth=12, prune=2.0):
 
 def render(parsed, data, at, stacks, events, args):
 	c = Ctx(parsed, data, at, stacks, events, args)
+	drop_hook_cost(c)
 	c.load_rank = []
 	n_srv = data['server']['samples']
 	# one pass over the samples: per-sample phase/mod/location for slow ticks and causes, frame matches for stand-ins

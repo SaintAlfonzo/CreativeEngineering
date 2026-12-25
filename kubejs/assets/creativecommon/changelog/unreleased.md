@@ -346,7 +346,7 @@
 - **Fixed:** Seasoned food shows the overlay of the last seasoning added; a setting switches it to the first. Six flavors use the salt overlay.
 - **Fixed:** An empty hand takes back a placed Display Delight dish. Crouch-click picks up any placed dish even with a full hand, a full feast, a full cake or pie, placed piles, coaster drinks and unripe cheese wheels.
 - **Fixed:** A lone grape stem takes seeds, and planted grapes grow leaves. The last grape juice returns its bottle.
-- **Fixed:** Kegs read heat and cold blocks with body temperature on. Outdoors in mild or chilly weather one heat block next to a keg or wine rack makes it warm [no effect].
+- **Fixed:** Kegs read heat and cold blocks with body temperature on. Outdoors a heat block next to a keg or wine rack makes it warm [no effect]: one in mild weather, two in chilly weather.
 - **Changed:** Bats drop Bat Wings only to a knife [half the time without one].
 - **Fixed:** Dyed camera bags wash in a water cauldron.
 - **Fixed:** The manasteel hoe tills 3x3 [4x4].
@@ -367,3 +367,26 @@
 - **Fixed:** JEI lists the effects of a drink in a keg recipe once [twice].
 - **Fixed:** WTHIT's plugin list names every line the pack adds [raw text for 11].
 - **Fixed:** A game with Power Grid no longer crashes on a server that runs without it.
+
+## Settings and Fixes <!-- icon: minecraft:cake -->
+
+- **New:** A server keeps a copy of your key binds, video settings and mod settings, and offers them back after a reinstall or a pack update. `/playersettings save`, `restore` and `forget` control it.
+- **New:** A slice goes back onto its placed cake, pie, quiche or cheese wheel: each right click adds one bite [slices only made a new one by crafting].
+- **New:** A hung skillet has a wall peg.
+- **Changed:** Coasters hold one kind of food or drink at a time, up to four of it, and no longer take Display Delight foods.
+- **Changed:** Drinks and foods without hunger show neither hunger nor saturation; those with hunger only show hunger.
+- **Changed:** Grapes grow on dirt blocks and farmland, and their tooltips say so.
+- **Changed:** Flint and Terrasteel lights Dark Fire on obsidian and crying obsidian only [any block], and wears only when it lights.
+- **Changed:** Young crops slow walkers less than grown ones, and WTHIT shows the speed of the stage you look at.
+- **Changed:** Hearth and boiler fuel tooltips read "Fuel: Hearth 10 heat, Boiler 10".
+- **Changed:** JEI remembers its search texts between starts, so joining a world is faster.
+- **Changed:** Mods no longer look up updates, supporter lists or addresses online.
+- **Fixed:** Effects of a held tool stay for their own time after you put it away [2 seconds for every tool], and a thrown Dragon Trident applies its hit effect [melee only].
+- **Fixed:** The clock runs while you sleep [stood still].
+- **Fixed:** Steam and flames of placed drinks and dishes start at the rim, on every hot drink.
+- **Fixed:** Faucets sit centered on jars, kettles and cooking pots, and a hung skillet sits against the wall.
+- **Fixed:** Vinery wine bottles have no missing sides, and Vinery village houses no longer use grass slabs.
+- **Fixed:** Steady is a beneficial effect [harmful].
+- **Fixed:** Honey, wool and other blocks of the same sink depth meet without a lip.
+- **Fixed:** Mobs read open air from head height.
+- **Fixed:** Two effects of Biomancy and three blocks of Cold Sweat have names.

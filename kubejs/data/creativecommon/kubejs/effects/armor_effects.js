@@ -3,7 +3,7 @@
 // have the matching armor equipped, and its mount() effects to whichever horses have the matching horse armor equipped.
 // Tooltip text for the same data lives in Common client effects/armor_effects_tooltip.js.
 //
-// Each matching effect is (re)applied every tick as a short, continuously-refreshed
+// Each matching effect is checked every tick and kept up as a short, continuously-refreshed
 // MobEffectInstance — same "while worn, effectively infinite" idiom Create: Deep
 // Dark's own echo-armor set bonus uses (EchoArmorEffectProcedure, reapplied every
 // tick at a fixed 60-tick duration — see Creative Common's EchoArmorEffectProcedureMixin).
@@ -11,7 +11,7 @@
 // bonus doesn't spam a HUD potion icon — the tooltip is the intended indicator,
 // same as CDD's own hidden set-bonus effects.
 
-const $MobEffectInstance = Java.loadClass('net.minecraft.world.effect.MobEffectInstance')
+const $ArmorGearEffects = Java.loadClass('com.SaintAlfonzo.creativecommon.effect.GearEffects')
 const $EquipmentSlot = Java.loadClass('net.minecraft.world.entity.EquipmentSlot')
 const $AbstractHorse = Java.loadClass('net.minecraft.world.entity.animal.horse.AbstractHorse')
 // Marks each effect applied to a player as gear-held, so the inventory effect list shows it in its permanent column
@@ -19,7 +19,7 @@ const $AbstractHorse = Java.loadClass('net.minecraft.world.entity.animal.horse.A
 const $ArmorGearMarks = Java.loadClass('com.SaintAlfonzo.creativecommon.effect.GearEffectMarks')
 
 const ARMOR_SLOTS = [$EquipmentSlot.HEAD, $EquipmentSlot.CHEST, $EquipmentSlot.LEGS, $EquipmentSlot.FEET]
-const REFRESH_TICKS = 40 // 2 sec — reapplied every tick, just a buffer against a brief server hiccup
+const REFRESH_TICKS = 40 // 2 sec, a buffer against a brief server hiccup; GearEffects.keep renews it twice a second
 
 // AbstractHorse.EQUIPMENT_SLOT_OFFSET (400) + AbstractHorse.INV_SLOT_ARMOR (1) — the
 // Container index Entity#getSlot(int) maps to the horse's own armor item. There's no
@@ -40,7 +40,7 @@ function applyEffects(target, effects, durationTicks) {
 	effects.forEach(spec => {
 		var me = global.armorEffects._resolveEffect(spec.effect)
 		if (!me) return
-		target.addEffect(new $MobEffectInstance(me, durationTicks || REFRESH_TICKS, spec.amplifier || 0, false, spec.visible === true))
+		$ArmorGearEffects.keep(target, me, durationTicks || REFRESH_TICKS, spec.amplifier || 0, spec.visible === true)
 		$ArmorGearMarks.mark(target, me)
 	})
 	if (target.getHealth() < health) target.setHealth(Math.min(health, target.getMaxHealth()))

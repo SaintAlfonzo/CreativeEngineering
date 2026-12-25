@@ -6,5 +6,69 @@
 Answer by id in chat or after `Answer:`; "rec" takes the recommended option. An answered item becomes a ruling in the
 plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes.
 
-No open questions: the planning questions are rulings S1 to S26 in the plan. The run adds its new questions and the
-lists to mark here.
+The planning questions are rulings S1 to S26 in the plan. The run adds its new questions here.
+
+## Lists to mark
+
+Six lists (ruling S4: nothing is cut, built or changed until marked). Each line has the value now, a proposed value and
+the reason. Answer per list: "L1 rec" takes every recommendation; "L1 rec except <ids>: <value>" changes single lines; or
+fill the `mark` column in the file (an empty mark after "rec" means the recommendation).
+
+### L1 Drinks: hunger and saturation (`brewin-port #4`)
+
+[drinks.csv](audits/2026-12-24/drinks.csv), 201 drinks, as "hunger / saturation" (hunger 2 = one shank). Recommendation: 42 drinks keep
+hunger (milkshakes, hot chocolate, milk teas and nut milk at 2 / 0.8; smoothies and hot cocoa at 1 / 0.4; honey; the two
+egg nogs at 1 / 0), 87 lose it (49 alcoholic drinks, juices, teas, lemonades, sodas), 72 have none already. The file is
+sorted in that order, so only the first 42 lines need a close look.
+Apple Pie food variety barely changes: 86 of the 87 are already left out of the food diary (Ghast Brew is the other one).
+
+Answer:
+
+### L2 Block states (`performance-and-server #29`)
+
+[block_states.csv](audits/2026-12-24/block_states.csv), 50 groups (2,268 blocks, 119,117 of the pack's 763,791 states), biggest first;
+block ids per group in [block_states_ids.csv](audits/2026-12-24/block_states_ids.csv). Your marks of 2026-12-09 are built (613 blocks
+gone, checked in the 2026-12-23 dump). Recommendation: cut 7 groups (168 blocks, 29,132 states): ReDeco chairs, the
+Create: Dreams & Desires stone walls, the Design n' Decor castle walls, smoked wood furniture (already ruled, not built)
+and the duplicates of Twigs, Architects Palette and Design n' Decor; keep the rest. The gain is small, about 0.4 s of
+world join, and each jar needs its own registration code. The furniture is taste; the chairs:
+[acacia chairs](renders/block_cut/another_furniture_acacia_chair.png) (left Another Furniture, right ReDeco; the magenta
+middle is Handcrafted, which the icon tool cannot draw). All furniture sheets:
+[block_state_cut_list.md](block_state_cut_list.md).
+
+Answer:
+
+### L3 Alex's Mobs tick cost (`mobs/tweaks #17`)
+
+[alexs_mobs.csv](audits/2026-12-24/alexs_mobs.csv), 26 lines from 1,715 recordings; for scale, a cow costs 21 us a tick, a zombie 59, a
+villager 214. Recommendation: six code changes (elephant, gorilla and leafcutter ant herd following, which retries a
+failed path every tick; grizzly beehive search; sugar glider wall check; the pupfish pool search) and no spawn cuts.
+Three mobs (hammerhead, tarantula hawk, laviathan) are measured first, and 21 mobs appear in no recording.
+
+Answer:
+
+### L4 Feature tests (`tooling/generators-and-tests #8`)
+
+[feature_tests.csv](audits/2026-12-24/feature_tests.csv), 28 features. The list of 2026-10-28 was only in the chat and is in no file, so
+this one is rebuilt from the code and from what the scratch rows and offline tests name today. Recommendation: build 6
+(pack version check, player settings screen, wrench menu, lunchbox recipes, backpack skins, ancient corpse config), skip
+or drop 22.
+
+Answer:
+
+### L5 Performance scenarios (`pack/server #35`)
+
+[perf_scenarios.csv](audits/2026-12-24/perf_scenarios.csv), 47 scenarios (C01 to C28 and W01 to W28 without the vetoed ones).
+Recommendation: build 15 as 10 scenarios (crops with the season flip, a villager village with trades and a raid, cooking
+table opens, hoe harvest, failed pot recipes, crafting menus, tree and vein felling, Lootr opens, dimension teleports,
+weathering), skip 12, drop 20 that recordings or the stress rows already answer.
+
+Answer:
+
+### L6 Recipe variants (`merges/dishes #15`)
+
+[recipe_variants.csv](audits/2026-12-24/recipe_variants.csv), 50 lines; recipe ids per line in
+[recipe_variants_ids.csv](audits/2026-12-24/recipe_variants_ids.csv). Recommendation: fold 42 lines, 413 recipes into 183 (282 of them
+are canned food, which become 125), and keep 8 where the variants are different fluids, effects or production lines.
+
+Answer:

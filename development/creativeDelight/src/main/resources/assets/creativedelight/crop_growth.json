@@ -39,7 +39,8 @@
 				"upgrade_aquatic:mulberry_vine",
 				"farmersdelight:rice", "farmersdelight:budding_tomatoes",
 				"farmersdelight:brown_mushroom_colony", "farmersdelight:red_mushroom_colony",
-				"nethersdelight:crimson_fungus_colony", "nethersdelight:warped_fungus_colony"
+				"nethersdelight:crimson_fungus_colony", "nethersdelight:warped_fungus_colony",
+				"hearthandharvest:hops_vine"
 		] }
 	]
 }

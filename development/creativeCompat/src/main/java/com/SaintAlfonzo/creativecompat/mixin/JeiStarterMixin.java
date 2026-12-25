@@ -1,5 +1,6 @@
 package com.SaintAlfonzo.creativecompat.mixin;
 
+import com.SaintAlfonzo.creativecompat.compat.jei.JeiSearchCache;
 import com.SaintAlfonzo.creativecompat.compat.jei.PackIngredientOrder;
 import mezz.jei.library.startup.JeiStarter;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,6 +19,7 @@ public abstract class JeiStarterMixin {
 	@Inject(method = "start", at = @At("HEAD"))
 	private void creativecommon$starting(CallbackInfo ci) {
 		PackIngredientOrder.onJeiStarting();
+		JeiSearchCache.onJeiStarting();
 	}
 
 	@Inject(method = "start", at = @At("RETURN"))
@@ -28,5 +30,6 @@ public abstract class JeiStarterMixin {
 	@Inject(method = "stop", at = @At("HEAD"))
 	private void creativecommon$stopping(CallbackInfo ci) {
 		PackIngredientOrder.onJeiStopped();
+		JeiSearchCache.onJeiStopped();
 	}
 }

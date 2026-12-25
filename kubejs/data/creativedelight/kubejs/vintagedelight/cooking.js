@@ -23,17 +23,19 @@ ServerEvents.recipes(e => {
 		R.shapeless(i.pb_j, [i.t_bread, i.nut_mash_jar, i.t_forge_jams], e, 'pb_j_manual_only')   // any jam (dishes/jams #3)
 		// Cucumber salad: each pickled slot also takes a pickle (TODO dishes/meals #60); the raw cucumber stays
 		R.shapeless(i.cucumber_salad, [i.salad_ingredients, [i.pickled_beetroot, i.pickle], [i.pickled_onion, i.pickle], i.cucumber, i.bowl], e, 'cucumber_salad_manual_only')
-		var VTD_BURRITO_PEPPER = [i.ghost_pepper, i.t_roasted_bell_pepper]
-		R.shapeless(i.stuffed_burrito, [i.t_tortilla, i.beef_patty, i.salad_ingredients, i.tomato, i.any_cheese, VTD_BURRITO_PEPPER], e,
-			'stuffed_burrito_manual_only')
-		var incBurrito = R.incomplete('stuffed_burrito')
-		R.createSequencedAssembly(i.stuffed_burrito, i.t_tortilla, [
-			e.recipes.create.deploying(incBurrito, [incBurrito, VTD_BURRITO_PEPPER]),
-			e.recipes.create.deploying(incBurrito, [incBurrito, i.beef_patty]),
-			e.recipes.create.deploying(incBurrito, [incBurrito, i.any_cheese]),
-			e.recipes.create.deploying(incBurrito, [incBurrito, i.salad_ingredients]),
-			e.recipes.create.deploying(incBurrito, [incBurrito, i.tomato])
-		], ['stuffed_burrito'], e, 'stuffed_burrito_sequenced_assembly', 1)
+		if (R.tagFilled(i.t_tortilla)) {
+			var VTD_BURRITO_PEPPER = [i.ghost_pepper, i.t_roasted_bell_pepper]
+			R.shapeless(i.stuffed_burrito, [i.t_tortilla, i.beef_patty, i.salad_ingredients, i.tomato, i.any_cheese, VTD_BURRITO_PEPPER], e,
+				'stuffed_burrito_manual_only')
+			var incBurrito = R.incomplete('stuffed_burrito')
+			R.createSequencedAssembly(i.stuffed_burrito, i.t_tortilla, [
+				e.recipes.create.deploying(incBurrito, [incBurrito, VTD_BURRITO_PEPPER]),
+				e.recipes.create.deploying(incBurrito, [incBurrito, i.beef_patty]),
+				e.recipes.create.deploying(incBurrito, [incBurrito, i.any_cheese]),
+				e.recipes.create.deploying(incBurrito, [incBurrito, i.salad_ingredients]),
+				e.recipes.create.deploying(incBurrito, [incBurrito, i.tomato])
+			], ['stuffed_burrito'], e, 'stuffed_burrito_sequenced_assembly', 1)
+		}
 		R.shapeless(i.cheese_pasta, [i.pasta, i.any_cheese, i.any_cheese, i.any_cheese, i.bowl], e, 'cheese_pasta_cooked_manual_only')
 		R.shapeless(i.pad_thai, [i.pasta, i.ghost_pepper, Item.of(i.chicken_cuts_cooked, 2), i.nut_mash_jar, i.roasted_peanut, i.bowl], e,
 			'pad_thai_cooked_manual_only')

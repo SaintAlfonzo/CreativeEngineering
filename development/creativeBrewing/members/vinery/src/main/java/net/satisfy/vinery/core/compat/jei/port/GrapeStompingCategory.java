@@ -9,6 +9,7 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.satisfy.vinery.core.Vinery;
@@ -44,7 +45,7 @@ public class GrapeStompingCategory extends PortCategory<GrapeStompingCategory.Di
     private final IDrawableAnimated arrow;
 
     public GrapeStompingCategory(IGuiHelper gui) {
-        super(gui, TYPE, Component.translatable(LANG), new ItemStack(ObjectRegistry.GRAPEVINE_POT.get()), WIDTH, 50);
+        super(gui, TYPE, Component.translatable(LANG), new ItemStack(ObjectRegistry.GRAPEVINE_POT.get()), WIDTH, 60);
         this.arrow = animatedArrow(200);
     }
 
@@ -87,7 +88,12 @@ public class GrapeStompingCategory extends PortCategory<GrapeStompingCategory.Di
         drawSlot(pose, BOTTLE_X, ROW_Y);
         drawArrow(pose, arrow, ARROW_X, ARROW_Y);
         drawBigSlot(pose, RESULT_X, ROW_Y);
-        drawCentered(pose, Component.translatable(LANG + ".stomps", PlatformHelper.getGrapevinePotStomps()), WIDTH / 2, TEXT_Y);
-        drawCentered(pose, Component.translatable(LANG + ".armor", PlatformHelper.getGrapevinePotHeavyArmorBonus()), WIDTH / 2, TEXT_Y + 10);
+        int y = TEXT_Y;
+        Component stomps = Component.translatable(LANG + ".stomps", PlatformHelper.getGrapevinePotStomps());
+        for (var line : Minecraft.getInstance().font.split(stomps, WIDTH - 4)) {
+            drawCentered(pose, line, WIDTH / 2, y);
+            y += 10;
+        }
+        drawCentered(pose, Component.translatable(LANG + ".armor", PlatformHelper.getGrapevinePotHeavyArmorBonus()), WIDTH / 2, y);
     }
 }

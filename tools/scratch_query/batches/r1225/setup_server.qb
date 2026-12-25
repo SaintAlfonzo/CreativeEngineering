@@ -1,0 +1,264 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1225 (2026-12-24, plan_1.4.0_setup.md): new server rows of steps 3 and 4.
+
+@@section 1
+@@title r1225 server: gear effects, Flint and Terrasteel, village houses, tree logs, young crops
+@@family server/player/gear
+@@date 2026-12-24
+@@reviewed 2026-12-24
+@@jars creativecommon creativeequipment creativemagic creativebrewing creativeatmosphere creativedevtools
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@prep toml vinery-common.toml village_houses weight 100000
+
+## SQ-AE-34 | Tool effects: a held effect lasts its own time, a thrown Dragon Trident applies its hit effect, fewer refreshes
+@group A
+@feature armor_effects
+@commands a bot holds the Dragon Bow (Invisibility 60), puts it away; a trident owned by a bot with empty hands flies into a ravager; the add count over 10 s
+@pass Invisibility runs at 50 to 60 ticks while held and is gone 4 s after; the ravager has Mining Fatigue II; `applied` is at most 1 in 8 of `applied + skipped`
+@fails GearEffects.keep / hitItem (Creative Common), tool_effects.js
+@from AE-18 AE-19 armor_effects.md F3 F5 F8
+@jars creativecommon creativeequipment
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> forceload add 5000 5448 5031 5479
+sleep 1
+> pbot spawn gfa 5002.5 -60 5456.5 minecraft:overworld survival
+> pbot spawn gfb 5010.5 -60 5456.5 minecraft:overworld survival
+sleep 5
+> clear gfa
+> effect clear gfa
+> clear gfb
+> effect clear gfb
+> pbot inv gfa set 0 dragonloot:dragon_bow 1
+> pbot inv gfa select 0
+sleep 4
+> data get entity gfa ActiveEffects
+expect "minecraft:invisibility"
+expect Duration: (5[0-9]|60)\b
+> cdevtest gearfx
+sleep 10
+> cdevtest gearfx
+capture STATS verb=gearfx .*applied=(\d+) skipped=(\d+)
+> pbot inv gfa clear
+sleep 4
+> execute if entity @a[name=gfa,nbt={ActiveEffects:[{"forge:id":"minecraft:invisibility"}]}] run say GFX still_invisible
+reject GFX still_invisible\s*$
+> summon minecraft:ravager 5010.5 -60 5462.5 {NoAI:1b,PersistenceRequired:1b,Tags:["gfr"]}
+sleep 1
+> summon dragonloot:dragon_trident 5010.5 -58.6 5459.0 {Tags:["gft"],Trident:{id:"dragonloot:dragon_trident",Count:1b}}
+> data modify entity @e[tag=gft,limit=1] Owner set from entity gfb UUID
+> data merge entity @e[tag=gft,limit=1] {Motion:[0.0d,0.0d,1.5d]}
+sleep 2
+> data get entity @e[tag=gfr,limit=1] ActiveEffects
+expect "minecraft:mining_fatigue", (?:(?!forge:id).)*Amplifier: 1b
+> data get entity @e[tag=gfr,limit=1] Health
+> kill @e[tag=gfr]
+> kill @e[tag=gft]
+> kill @e[type=minecraft:item,x=5000,y=-64,z=5448,dx=31,dy=20,dz=31]
+> pbot remove gfa
+> pbot remove gfb
+> forceload remove 5000 5448 5031 5479
+look the second gearfx line: applied at most an eighth of applied + skipped (10 ticks between refreshes; a second a bot with one effect reads 2 applied, 18 skipped)
+
+## SQ-CMG-06 | Flint and Terrasteel lights Dark Fire on obsidian and crying obsidian only
+@group A
+@feature magic
+@commands used on the top of stone, dirt, netherrack, obsidian and crying obsidian
+@pass no fire and no wear on stone, dirt and netherrack; Dark Fire on both obsidians
+@fails FlintAndTerraSteelItem.useOn
+@from gameplay/tnt-and-portal #5
+@jars creativemagic
+pace 0.3
+> forceload add 5040 5704 5071 5735
+sleep 1
+> pbot spawn fts 5042.5 -60 5712.5 minecraft:overworld survival
+sleep 4
+> pbot vulnerable fts on
+> setblock 5042 -61 5715 minecraft:stone
+> setblock 5044 -61 5715 minecraft:dirt
+> setblock 5046 -61 5715 minecraft:netherrack
+> setblock 5048 -61 5715 minecraft:obsidian
+> setblock 5050 -61 5715 minecraft:crying_obsidian
+> cdevtest use 5042 -61 5715 as=fts held=creativemagic:flint_and_terrasteel face=up
+> cdevtest use 5044 -61 5715 as=fts held=creativemagic:flint_and_terrasteel face=up
+> cdevtest use 5046 -61 5715 as=fts held=creativemagic:flint_and_terrasteel face=up
+reject flint_and_terrasteel\S*Damage:1
+> execute unless block 5042 -60 5715 minecraft:air run say FTS bad_stone
+> execute unless block 5044 -60 5715 minecraft:air run say FTS bad_dirt
+> execute unless block 5046 -60 5715 minecraft:air run say FTS bad_netherrack
+reject \] FTS bad_
+> cdevtest use 5048 -61 5715 as=fts held=creativemagic:flint_and_terrasteel face=up
+> cdevtest state 5048 -60 5715
+> cdevtest use 5050 -61 5715 as=fts held=creativemagic:flint_and_terrasteel face=up
+> cdevtest state 5050 -60 5715
+> execute unless block 5048 -60 5715 minecraft:air run say FTS ok_obsidian
+> execute unless block 5050 -60 5715 minecraft:air run say FTS ok_crying
+expect \] FTS ok_obsidian\s*$
+expect \] FTS ok_crying\s*$
+> fill 5040 -60 5710 5055 -58 5720 minecraft:air
+> fill 5040 -61 5710 5055 -61 5720 minecraft:grass_block
+> pbot remove fts
+> forceload remove 5040 5704 5071 5735
+
+## SQ-VN-23 | Village houses: the Vinery houses are placed without grass slabs
+@group A
+@feature alcohol
+@commands the plains and taiga houses pools placed as jigsaws (weight 100000, so the Vinery house is picked), then a block count
+@pass a wine press or cask stands in each spot (the Vinery house was picked) and `vinery:grass_slab` counts 0
+@fails VillageHouses.noGrassSlabs (processor on the pool element)
+@from alcohol/vinery-port #8, VB-96
+@jars creativebrewing
+pace 0.5
+> forceload add 5100 5700 5227 5763
+sleep 4
+> place jigsaw minecraft:village/plains/houses minecraft:building_entrance 1 5132 -60 5732
+> place jigsaw minecraft:village/taiga/houses minecraft:building_entrance 1 5196 -60 5732
+sleep 3
+> cdevtest count 5100 -62 5700 5163 -40 5763 vinery:grass_slab
+> cdevtest count 5164 -62 5700 5227 -40 5763 vinery:grass_slab
+count verb=count block=vinery:grass_slab n=0\b == 2
+> cdevtest count 5100 -62 5700 5163 -40 5763 vinery:wine_press
+> cdevtest count 5164 -62 5700 5227 -40 5763 vinery:wine_press
+look the wine_press counts: at least one is 1 or more, so the Vinery house was placed (the block list: `cdevtest bytype` when both are 0)
+> fill 5100 -60 5700 5163 -53 5763 minecraft:air
+> fill 5164 -60 5700 5227 -53 5763 minecraft:air
+> forceload remove 5100 5700 5227 5763
+
+## SQ-VN-24 | Vinery trees: logs and leaves do not multiply on their own
+@group A
+@feature alcohol
+@commands an apple and a dark cherry tree are placed, 6000 random ticks run on their area, logs and leaves counted before and after
+@pass the log and leaf counts do not rise
+@fails a growth rule on the leaves or logs
+@from alcohol/vineryport #28
+@jars creativebrewing
+pace 0.5
+> forceload add 5300 5700 5331 5731
+sleep 3
+> fill 5300 -61 5700 5331 -61 5731 minecraft:grass_block
+> place feature vinery:apple 5308 -60 5712
+> place feature vinery:dark_cherry 5322 -60 5712
+> cdevtest count 5300 -60 5700 5331 -30 5731 #minecraft:logs
+capture LOGS verb=count .*n=(\d+)
+> cdevtest count 5300 -60 5700 5331 -30 5731 #minecraft:leaves
+> cdevtest randomtick 5300 -60 5700 5331 -40 5731 20
+sleep 5
+> cdevtest count 5300 -60 5700 5331 -30 5731 #minecraft:logs
+> cdevtest count 5300 -60 5700 5331 -30 5731 #minecraft:leaves
+look the second log count equals {LOGS} and is above 0; the leaf count did not rise
+> fill 5300 -60 5700 5331 -35 5731 minecraft:air
+> forceload remove 5300 5700 5331 5731
+
+## SQ-BR-110 | Young crops: cost of a speed by growth stage
+@group A
+@feature blockrunner
+@commands `/cdevbench passthrough` twice
+@pass tick_young_on is within 25 % or 100 ns of tick_young_off and below tick_field in both runs
+@fails PassThrough.youngWalk, PassGrowth.look
+@from blockrunner #23
+@jars creativeatmosphere creativedevtools
+> forceload add 5400 5700 5463 5731
+sleep 3
+> execute positioned 5410 100 5712 run cdevbench passthrough
+sleep 60
+> execute positioned 5410 100 5712 run cdevbench passthrough
+sleep 60
+> forceload remove 5400 5700 5463 5731
+look tick_young_off, tick_young_on, tick_field and tick_field_shared of both runs
+
+## SQ-PSF-10 | A slice goes back onto its placed cake, pie and cheese wheel
+@group A
+@feature placeable_food
+@commands a bot uses a slice on a bitten vanilla cake, golden cake, apple pie and flaxen cheese wheel, then on a full vanilla cake
+@pass each own slice takes one bite off (cake 3 to 2, pie 2 to 1, wheel 2 to 3 servings) and uses one slice; a cake slice does not repair the golden cake
+@fails food.SliceReassembly (Creative Delight), `reassemble` in placed_food_slices.json
+@from creativedelight/members #53
+@jars creativedelight creativebrewing
+pace 0.5
+> forceload add 5500 5700 5531 5731
+sleep 1
+> fill 5500 -61 5700 5531 -61 5731 minecraft:stone
+> setblock 5504 -60 5704 minecraft:cake[bites=3]
+> setblock 5507 -60 5704 goldenfood:golden_cake[bites=3]
+> setblock 5510 -60 5704 farmersdelight:apple_pie[bites=2]
+> setblock 5513 -60 5704 brewinandchewin:flaxen_cheese_wheel[servings=2]
+> pbot spawn psa 5504.5 -60 5706.5 minecraft:overworld survival
+> pbot spawn psb 5507.5 -60 5706.5 minecraft:overworld survival
+> pbot spawn psc 5510.5 -60 5706.5 minecraft:overworld survival
+> pbot spawn psd 5513.5 -60 5706.5 minecraft:overworld survival
+sleep 4
+> clear psa
+> clear psb
+> clear psc
+> clear psd
+> pbot hunger psa 20 5
+> pbot hunger psb 20 5
+> pbot hunger psc 20 5
+> pbot hunger psd 20 5
+> pbot inv psa set 0 farmersdelight:cake_slice 5
+> pbot inv psb set 0 farmersdelight:cake_slice 5
+> pbot inv psc set 0 farmersdelight:apple_pie_slice 5
+> pbot inv psd set 0 brewinandchewin:flaxen_cheese_wedge 5
+> pbot inv psa select 0
+> pbot inv psb select 0
+> pbot inv psc select 0
+> pbot inv psd select 0
+sleep 1
+> pbot use psa 5504 -60 5704 up
+> pbot use psb 5507 -60 5704 up
+> pbot use psc 5510 -60 5704 up
+> pbot use psd 5513 -60 5704 up
+sleep 1
+> execute if block 5504 -60 5704 minecraft:cake[bites=2] run say PSF cake ok
+expect PSF cake ok
+> execute if block 5507 -60 5704 goldenfood:golden_cake[bites=2] run say PSF golden repaired
+reject PSF golden repaired\s*$
+> execute if block 5510 -60 5704 farmersdelight:apple_pie[bites=1] run say PSF pie ok
+expect PSF pie ok
+> execute if block 5513 -60 5704 brewinandchewin:flaxen_cheese_wheel[servings=3] run say PSF wheel ok
+expect PSF wheel ok
+> clear psa farmersdelight:cake_slice 0
+expect Found 4
+> clear psd brewinandchewin:flaxen_cheese_wedge 0
+expect Found 4
+> setblock 5504 -60 5704 minecraft:cake[bites=0]
+> pbot use psa 5504 -60 5704 up
+sleep 1
+> clear psa farmersdelight:cake_slice 0
+expect Found 4
+> pbot remove psa
+> pbot remove psb
+> pbot remove psc
+> pbot remove psd
+> fill 5500 -61 5700 5531 -58 5731 minecraft:air
+> forceload remove 5500 5700 5531 5731
+
+## SQ-HCS-13 | A filled crow nest replaced by /fill drops nothing; a broken one still drops its contents
+@group A
+@feature hearth_and_harvest
+@commands `/fill` and `/setblock ... destroy` over two nests holding gold nuggets
+@pass no gold nugget after the fill; one after the destroy
+@fails NestBlockEntity.clearContent (Hearth member)
+@from mod-additions #73
+@jars creativedelight
+pace 0.5
+> forceload add 5600 5700 5631 5731
+sleep 1
+> fill 5600 -61 5700 5631 -61 5731 minecraft:stone
+> kill @e[type=minecraft:item,x=5600,y=-64,z=5700,dx=31,dy=20,dz=31]
+> setblock 5604 -60 5704 hearthandharvest:nest[generated=false]{Inventory:{Size:4,Items:[{Slot:0,id:"minecraft:gold_nugget",Count:3b}]}}
+> data get block 5604 -60 5704 Inventory
+expect gold_nugget
+> fill 5603 -60 5703 5605 -60 5705 minecraft:air
+sleep 1
+> execute if entity @e[type=minecraft:item,x=5600,y=-64,z=5700,dx=31,dy=20,dz=31] run say HCS fill dropped
+reject HCS fill dropped\s*$
+> setblock 5604 -60 5704 hearthandharvest:nest[generated=false]{Inventory:{Size:4,Items:[{Slot:0,id:"minecraft:gold_nugget",Count:3b}]}}
+> setblock 5604 -60 5704 minecraft:air destroy
+sleep 1
+> execute if entity @e[type=minecraft:item,nbt={Item:{id:"minecraft:gold_nugget"}},x=5600,y=-64,z=5700,dx=31,dy=20,dz=31] run say HCS destroy dropped
+expect HCS destroy dropped
+> kill @e[type=minecraft:item,x=5600,y=-64,z=5700,dx=31,dy=20,dz=31]
+> fill 5600 -61 5700 5631 -58 5731 minecraft:air
+> forceload remove 5600 5700 5631 5731

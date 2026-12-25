@@ -6,12 +6,15 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Growth and layer rules of a pass-through block (plan 1.1; growth table in briefs/passthrough_phase0.md 2.2).
@@ -56,8 +59,12 @@ final class PassGrowth {
 
 	private static final Map<Block, Info> INFO = new ConcurrentHashMap<>();
 
+	/** How much of its block a young crop fills, per state ({@link #look}). */
+	private static final Map<BlockState, Double> LOOK = new ConcurrentHashMap<>();
+
 	static void clear() {
 		INFO.clear();
+		LOOK.clear();
 	}
 
 	private static Info info(Block block) {
@@ -134,6 +141,40 @@ final class PassGrowth {
 			}
 		}
 		return info.halfGrown(state);
+	}
+
+	/**
+	 * How much of its block a crop that is not half grown fills by eye, 0 to 1, read once per state: the height of its
+	 * outline, which most crops raise with every stage to match their texture, or the share of its stages when that is
+	 * lower (crops with one outline for every stage). 0 for a block without a growth property and for the upper block
+	 * of a tall crop.
+	 */
+	static double look(BlockState state) {
+		Double known = LOOK.get(state);
+		if (known != null) return known;
+		double v = readLook(state);
+		LOOK.put(state, v);
+		return v;
+	}
+
+	private static double readLook(BlockState state) {
+		Info info = info(state.getBlock());
+		if (info.isUpper(state)) return 0.0;
+		double stages;
+		if (info.age() != null) {
+			stages = PassMath.stageShare(state.getValue(info.age()) - info.ageMin(), info.ageMax() - info.ageMin() + 1);
+		} else if (info.growth() != null) {
+			stages = PassMath.stageShare(info.lowerStages().indexOf(valueName(state, info.growth())), info.lowerStages().size());
+		} else {
+			return 0.0;
+		}
+		VoxelShape shape;
+		try {
+			shape = state.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+		} catch (RuntimeException e) {
+			return stages; // a shape that needs its block entity or neighbors
+		}
+		return shape.isEmpty() ? stages : Math.min(stages, shape.max(Direction.Axis.Y));
 	}
 
 	/** The block's {@code layers} value, or -1 when it has none. */

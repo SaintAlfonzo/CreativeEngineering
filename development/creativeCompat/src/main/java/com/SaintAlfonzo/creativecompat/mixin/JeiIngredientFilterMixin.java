@@ -1,5 +1,6 @@
 package com.SaintAlfonzo.creativecompat.mixin;
 
+import com.SaintAlfonzo.creativecompat.compat.jei.JeiSearchCache;
 import com.SaintAlfonzo.creativecompat.compat.jei.PackIngredientOrder;
 import mezz.jei.gui.ingredients.IngredientFilter;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,6 +19,7 @@ public abstract class JeiIngredientFilterMixin {
 	@Inject(method = "<init>", at = @At("RETURN"))
 	private void creativecommon$remember(CallbackInfo ci) {
 		PackIngredientOrder.onFilterCreated((IngredientFilter) (Object) this);
+		JeiSearchCache.onFilterCreated();
 	}
 
 	@Inject(method = "onIngredientsAdded", at = @At("RETURN"))

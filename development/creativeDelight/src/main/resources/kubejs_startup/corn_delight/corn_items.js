@@ -25,10 +25,12 @@ StartupEvents.registry('item', e => {
 	// Cob Pipe (2.3): cosmetic, no stats. Head slot and Curios: Creative Common compat/CobPipe; 3D model through Forge's
 	// separate_transforms, the flat sprite in the GUI, on the ground and in frames. The model is set here with modelJson:
 	// KubeJS otherwise generates a flat item/generated model that outranks the jar's models/item/cob_pipe.json (which stays
-	// as the reference copy, and its cob_pipe_3d.json is the base model)
+	// as the reference copy, and its cob_pipe_3d.json is the base model). gui_light front: the slot sprite is lit flat;
+	// without it the outer model counts as a block and the sprite is drawn dark
 	var flat = {parent: 'minecraft:item/generated', textures: {layer0: 'creativedelight:item/cob_pipe'}}
 	reg.item(e, i.cob_pipe).displayName('Cob Pipe').maxStackSize(1).modelJson({
 		loader: 'forge:separate_transforms',
+		gui_light: 'front',
 		base: {parent: 'creativedelight:item/cob_pipe_3d'},
 		perspectives: {gui: flat, ground: flat, fixed: flat}
 	})

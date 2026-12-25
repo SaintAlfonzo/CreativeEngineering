@@ -53,7 +53,7 @@ import java.util.function.Predicate;
  * <p>Sources find, targets schedule (G8). A pair is found from either side: a target's random tick
  * ({@code mixin.MeltingBlockStateMixin}, BlockStateBase.randomTick) rolls its chance, then looks at its 6 neighbors,
  * then, only when block light reaches it, scans a sphere for fire and lava; a source that random ticks (magma, lava,
- * salt blocks) scans its own sphere, the chunk sections in reach checked by palette first. Each target found gets a
+ * salt blocks) scans its own sphere, the chunk sections in reach asked first how many targets they hold ({@link MeltSection}). Each target found gets a
  * vanilla scheduled tick ({@code meltTickInterval}, saved with the chunk by the game); on that tick
  * ({@link #onScheduledTick}) it looks for a source again, rolls, melts one stage and schedules the next, until it is gone
  * or no source is in reach. Only a tick {@link MeltTicks} says is ours and due melts (another mod's tick on the
@@ -95,6 +95,8 @@ public final class Melting {
 	private static final int[][] OFFSETS = buildOffsets();
 
 	private static volatile Reference2IntOpenHashMap<Block> flags = new Reference2IntOpenHashMap<>();
+	/** Raised when {@link #flags} is rebuilt: section counts from before it are void. */
+	private static volatile int generation;
 	private static List<? extends String> stepsSource, saltSource, productsSource;
 	private static Map<Block, BlockState> steps = Map.of(), saltProducts = Map.of(), meltProducts = Map.of();
 
@@ -248,6 +250,7 @@ public final class Melting {
 		for (var e : map.reference2IntEntrySet()) if ((e.getIntValue() & SRC_TICK) != 0) ticking++;
 		map.trim();
 		flags = map;
+		generation++;
 		if (event.getUpdateCause() == TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD) {
 			LOGGER.info("[melting] tags: {} meltable, {} slow, {} salt, {} fire, {} lava, {} ultra-warm instant, {} saltable,"
 							+ " {} keeps snow, {} magma, {} lava only, {} sluggish; {} sources scan on their own tick",
@@ -418,6 +421,21 @@ public final class Melting {
 	/** Whether the state is a melting target (meltable or meltable_slow): heat, salt or both may melt it. */
 	public static boolean isTarget(BlockState state) {
 		return (flags.getInt(state.getBlock()) & TARGET) != 0;
+	}
+
+	/** {@link MeltSection}: which tag load a section count belongs to. */
+	public static int generation() {
+		return generation;
+	}
+
+	/** {@link MeltSection}: the targets in a section, counted from its blocks (0 at once when its palette holds none). */
+	public static int countTargets(LevelChunkSection section) {
+		if (section.hasOnlyAir() || !section.maybeHas(Melting::isTarget)) return 0;
+		int[] n = {0};
+		section.getStates().count((state, count) -> {
+			if (isTarget(state)) n[0] += count;
+		});
+		return n[0];
 	}
 
 	/** Whether salt can melt the state (tag creativeatmosphere:melting/saltable, G7.11). Drives the "Saltable" tooltip. */
@@ -607,7 +625,7 @@ public final class Melting {
 		int r = Math.max(Math.max(saltR, touchR), Math.max(fastR, slowR));
 		if (r < 1) return;
 		ChunkReader reader = new ChunkReader(level);
-		if (!reader.mayHave(pos, r, ChunkReader.TARGET)) return;
+		if (!reader.hasTarget(pos, r)) return;
 		int s2 = saltR * saltR, fast2 = fastR * fastR, slow2 = slowR * slowR, touch2 = touchR, max2 = r * r;
 		int i2 = instant * instant;
 		BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
@@ -917,7 +935,6 @@ public final class Melting {
 
 	/** Reads block states only from chunks already loaded, never loading or generating one; caches the last chunk. */
 	private static final class ChunkReader {
-		static final Predicate<BlockState> TARGET = s -> (flags.getInt(s.getBlock()) & Melting.TARGET) != 0;
 		static final Predicate<BlockState> MAGMA_PRED = s -> (flags.getInt(s.getBlock()) & MAGMA) != 0;
 		private final ServerLevel level;
 		private int cx = Integer.MIN_VALUE, cz = Integer.MIN_VALUE;
@@ -942,8 +959,17 @@ public final class Melting {
 			return chunk;
 		}
 
+		/** Whether any loaded section in the cube of radius r around pos holds a melting target ({@link MeltSection}). */
+		boolean hasTarget(BlockPos pos, int r) {
+			return any(pos, r, section -> ((MeltSection) section).creativeatmosphere$meltTargets() > 0);
+		}
+
 		/** Whether any loaded section in the cube of radius r around pos may hold a matching state (palette check). */
 		boolean mayHave(BlockPos pos, int r, Predicate<BlockState> what) {
+			return any(pos, r, section -> section.maybeHas(what));
+		}
+
+		private boolean any(BlockPos pos, int r, Predicate<LevelChunkSection> what) {
 			int minY = Math.max(level.getMinBuildHeight(), pos.getY() - r);
 			int maxY = Math.min(level.getMaxBuildHeight() - 1, pos.getY() + r);
 			if (minY > maxY) return false;
@@ -953,7 +979,7 @@ public final class Melting {
 					if (c == null) continue;
 					for (int i = c.getSectionIndex(minY), top = c.getSectionIndex(maxY); i <= top; i++) {
 						LevelChunkSection section = c.getSection(i);
-						if (!section.hasOnlyAir() && section.maybeHas(what)) return true;
+						if (!section.hasOnlyAir() && what.test(section)) return true;
 					}
 				}
 			return false;

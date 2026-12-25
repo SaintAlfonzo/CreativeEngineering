@@ -357,8 +357,11 @@ per id, and the biggest ids join the top causes (by self time where the hook has
   top causes). A call inside an already timed hook is always timed, so self times stay exact; listener calls are the exception (they keep their own stride: no parent subtracts them, and with the nested rule events posted inside timed entity ticks made about 1,000 listener calls a tick timed, 2.8 ms per tick with HPET; fixed 2026-11-29, SQ-PF-16). Path searches,
   functions and command blocks are rare and always timed. The deep level times every call of its hooks; its cost
   estimate (deep timer calls x clock pair cost / server tick time of the window) is in the report header.
-  The 3.6 entity and block entity hooks time every tick, so on this machine they cost about 2.4 us per entity tick:
-  a follow-up, not changed here.
+  The 3.6 entity and block entity hooks time every tick, so on this machine they cost about 2.4 us per entity tick
+  while a recording runs. The report takes that out again (`report_md.py` `drop_hook_cost`, 2026-12-24,
+  `performance-and-server #21`): the clock cost the game measured at load times the timed calls. Run conditions show it
+  per tick beside the mean tick without it, and the entity and block entity tables, the mods and Top causes have it
+  subtracted. Without a recording a hook reads one flag (owner, 2026-12-24: hooks may cost time only while testing).
 - **Overhead with recording off:** one static boolean per hook call (0.6 ns per random tick start and end pair,
   headless). At the normal level on the HPET machine: about 165 ns per random tick at a 1/16 stride, headless; the
   live A/B is SQ-PF-16.
@@ -2043,6 +2046,15 @@ Design, baseline and rulings are in the plan; status in the TODO rows `performan
   `isSleeping` (`m_5803_`) returns it for villagers. Room For Two 0.2.0's `EntityMixin` (`getBoundingBox` TAIL) calls
   `Villager.isSleeping` on every box read; MCA's `VillagerEntityMCA` extends `Villager` and its `onSyncedDataUpdated`
   calls super, so both kinds are covered.
+- **JEI search cache** (P5, row `#13`; built 2026-12-24, Creative Compat `compat/jei/JeiSearchCache`): the tooltip
+  strings (`#`) and colors (`^`) of every JEI entry are stored in `config/creativecompat/jei_search_cache.gz` (untracked,
+  not shipped) and used at the next JEI start; in the measured join they were 7.4 of the filter step's 11.1 s. The search
+  tree is still built each time. Stale: colors when a jar, resource pack, pack asset or startup script changed; tooltips
+  also on any script, data or config change (configs by content; `FolderState` lists what is skipped), the language and
+  the advanced-tooltip setting. The log names the first five changes. After a cached start the tooltips are made again,
+  1 ms per client tick, and changed ones are stored for the next join. On-screen tooltips are always live. Known stale
+  until then: food history and tag lines. Switch `[jei] searchCache`; off deletes the file. Tests
+  `tools/test_jei_search_cache.sh`, CQ-PF-09, CQ-PF-10.
 - **JEI start cheap fixes** (P4, row `#12`; measured in the final pass):
   - The plantable tooltip line moved from `kubejs/client_scripts/plantable_tooltip.js` (now an empty stub, so a pack
     update overwrites it) to Common `client/PlantableTooltip`, run by `client/AllItemTooltips` through

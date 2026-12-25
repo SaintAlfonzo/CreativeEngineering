@@ -52,18 +52,16 @@ shot jei_iron_boots
 do {"screen": "close"}
 look CSW-44: jei_iron_boots shows the Cool clothing information page
 
-## CSW-40b | Fuel tooltip: coal, blaze rod, snowball, blue ice show the Hearth / Boiler / Icebox line; clay none
+## CSW-40b | Fuel tooltip: coal, blaze rod, snowball, blue ice show the Boiler/Hearth or Icebox/Hearth line; clay none
 @group client
 @commands tooltip text of coal, blaze rod, snowball, blue ice, clay ball, clay
-@pass coal and blaze rod `Fuel:` with `Hearth N heat` and `Boiler N`; snowball and blue ice `Hearth N cold` and `Icebox N`; clay ball and clay no `Fuel:`
+@pass coal and blaze rod `Boiler/Hearth Fuel: N Heat`; snowball and blue ice `Icebox/Hearth Fuel: N Cold`; clay ball and clay no `Fuel:`
 @fails HearthFuelTooltip (Creative Atmosphere coldsweat), the fuel audit (clay out of the cold fuel list)
 @from CSW-40
-do {"tooltip_text": "minecraft:coal", "expect": "Fuel:.*Hearth \\d+ heat"}
-do {"tooltip_text": "minecraft:coal", "expect": "Boiler \\d+"}
-do {"tooltip_text": "minecraft:blaze_rod", "expect": "Hearth \\d+ heat"}
-do {"tooltip_text": "minecraft:snowball", "expect": "Hearth \\d+ cold"}
-do {"tooltip_text": "minecraft:snowball", "expect": "Icebox \\d+"}
-do {"tooltip_text": "minecraft:blue_ice", "expect": "Hearth \\d+ cold"}
+do {"tooltip_text": "minecraft:coal", "expect": "Boiler/Hearth Fuel: \\d+ Heat"}
+do {"tooltip_text": "minecraft:blaze_rod", "expect": "Boiler/Hearth Fuel: \\d+ Heat"}
+do {"tooltip_text": "minecraft:snowball", "expect": "Icebox/Hearth Fuel: \\d+ Cold"}
+do {"tooltip_text": "minecraft:blue_ice", "expect": "Icebox/Hearth Fuel: \\d+ Cold"}
 do {"tooltip_text": "minecraft:clay_ball", "reject": "Fuel:"}
 do {"tooltip_text": "minecraft:clay", "reject": "Fuel:"}
 

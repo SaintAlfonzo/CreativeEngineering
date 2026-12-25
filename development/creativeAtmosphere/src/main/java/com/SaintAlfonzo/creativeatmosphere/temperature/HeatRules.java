@@ -83,11 +83,10 @@ public final class HeatRules {
 	private static final double BESIDE = Math.sqrt(3) + 1e-6;
 
 	/**
-	 * A keg's or wine rack's reading outside a room: {@link #applySources}, and one source beside it is enough for the
-	 * next level (alcohol.md 10.13; VB-76, AL-41): at least warm at a chilly or comfortable base when the sources
-	 * warm it and an open one of warm or more is beside it, chilly at a comfortable base when they cool it and one of
-	 * chilly or less is. A cold or freezing base keeps the pull alone (0.42 of the way), which left a
-	 * furnace or magma (75) under warm at every base below 49.3.
+	 * A keg's or wine rack's reading outside a room: {@link #applySources}, and the sources beside it are enough for the
+	 * next level (alcohol.md 10.13; VB-76, AL-41): at least warm when the sources warm it and open ones of warm or more
+	 * are beside it, one at a comfortable base, two at a chilly one; chilly at a comfortable base when they cool it and one
+	 * of chilly or less is. A cold or freezing base keeps the pull alone (0.42 of the way for one source).
 	 */
 	public static double kegHeat(double base, double[] temps, double[] weights, int count, boolean nether, boolean end,
 			TempParams p, HeatParams h) {
@@ -95,9 +94,10 @@ public final class HeatRules {
 		double low = p.edges[2], high = p.edges[3];
 		if (v == base || base < p.edges[1] || base >= high) return v;
 		double beside = falloff(BESIDE, h);
+		int warmNeeded = base >= low ? 1 : 2;
 		for (int i = 0; i < count; i++) {
 			if (weights[i] <= 0 || weights[i] < beside) continue;
-			if (v > base && temps[i] >= high) return Math.max(v, high);
+			if (v > base && temps[i] >= high && --warmNeeded == 0) return Math.max(v, high);
 			if (v < base && base >= low && temps[i] < low) return Math.min(v, Math.nextDown(low));
 		}
 		return v;

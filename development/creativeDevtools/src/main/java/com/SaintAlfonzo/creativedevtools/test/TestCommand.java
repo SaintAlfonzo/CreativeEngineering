@@ -54,6 +54,11 @@ public final class TestCommand {
 		TestSchematic.Verbs.register();
 		TestReloadRace.Verbs.register();
 		TestTickets.Verbs.register();
+		// effect adds done and saved by worn and held gear since the last call (armor_effects.md F8)
+		add("gearfx", c -> {
+			c.args.end();
+			c.emit(c.line().kv("stats", com.SaintAlfonzo.creativecommon.effect.GearEffects.takeStats()));
+		});
 		add("help", c -> {
 			c.args.end();
 			c.emit(c.line().kv("verbs", String.join(",", VERBS.keySet())));

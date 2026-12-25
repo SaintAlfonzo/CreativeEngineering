@@ -917,6 +917,8 @@ Plan and rulings: [plan_diet_books_r2.md](old_plans_need_execute/plan_diet_books
   Quark's shank row is off by config (`[client.improved_tooltips] "Food Tooltips" = false`, "Show Saturation" kept;
   backed up in `configs_edited/`). AppleSkin's saturation icons sit on the shank row after the shanks
   (`AppleSkinTooltipRendererMixin`, AppleSkin 2.4.2 only) unless client config `[tooltips] saturationOwnLine`.
+  A food without hunger shows neither row nor Quark's word; hunger without saturation shows the shanks only, where
+  AppleSkin prints "x0" (`AppleSkinTooltipMixin`; owner, 2026-12-24; `brewin-port #4`; CQ-RPI-127).
   Mechanics: [agent note](agent_notes/food-tooltip-rows.md).
 
 ### 12.8 Diversity table (plan_food_diversity_1121.md, built 2026-11-21)

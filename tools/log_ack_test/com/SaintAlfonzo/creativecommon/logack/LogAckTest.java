@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativecommon.logack;
 
+import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.core.Filter;
 import org.apache.logging.log4j.core.LoggerContext;
+import org.apache.logging.log4j.core.filter.ThresholdFilter;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -53,7 +56,10 @@ public final class LogAckTest {
 		LogAcknowledger filter = new LogAcknowledger(own, logs);
 		filter.start();
 		LoggerContext context = (LoggerContext) LogManager.getContext(false);
-		context.getConfiguration().addFilter(filter);
+		// as Forge's log4j2.xml: its first filter accepts every WARN and worse, so ours has to come before it
+		context.getConfiguration().addFilter(ThresholdFilter.createFilter(Level.WARN, Filter.Result.ACCEPT, Filter.Result.NEUTRAL));
+		context.getConfiguration().addFilter(ThresholdFilter.createFilter(Level.OFF, Filter.Result.ACCEPT, Filter.Result.NEUTRAL));
+		LogAcknowledger.addFirst(context.getConfiguration(), filter);
 		context.updateLoggers();
 		Logger log = LogManager.getLogger("t");
 		log.warn("Known thing {} of {}", 1, 2);

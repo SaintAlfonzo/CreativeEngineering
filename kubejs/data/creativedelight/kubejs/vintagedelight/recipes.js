@@ -29,9 +29,11 @@ ServerEvents.recipes(e => {
 			'display:{Name:\'{"text":"Berserker\\\'s Brew","italic":false}\'}}'),
 			[i.blaze_powder, i.salt, i.crimson_fungus, i.fermented_spider_eye, i.ghast_tear], e, 'berserks_brew',
 			{ time: 400, container: i.glass_bottle })
-		R.remove({ id: 'vintagedelight:fermenting/leather_from_fermenting' }, e)
-		R.vdPickling(Item.of(i.leather, 2), [Item.of(i.rotten_flesh, 2), Item.of(i.any_bark, 2), i.salt, i.vinegar_jar], e,
-			'leather_from_fermenting', { time: 4800 }) // the jar's leftover (empty mason jar) comes back through the leftover slots
+		if (R.tagFilled(i.any_bark)) {
+			R.remove({ id: 'vintagedelight:fermenting/leather_from_fermenting' }, e)
+			R.vdPickling(Item.of(i.leather, 2), [Item.of(i.rotten_flesh, 2), Item.of(i.any_bark, 2), i.salt, i.vinegar_jar], e,
+				'leather_from_fermenting', { time: 4800 }) // the jar's leftover (empty mason jar) comes back through the leftover slots
+		}
 		// Fermented spider eye: the sugar slot takes the plain sweetener tag like the crafting recipe (minecraft/recipes.js;
 		// replaceInput does not reach this recipe type). Rest as upstream.
 		R.remove({ id: 'vintagedelight:fermenting/fermented_spider_eye_from_fermenting' }, e)

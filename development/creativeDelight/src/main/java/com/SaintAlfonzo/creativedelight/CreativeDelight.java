@@ -183,6 +183,7 @@ public class CreativeDelight {
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.CanServingsTooltip.class);
 		// Crouch-click picks up a placed dish, a full feast or cake, a placed pile (placeable-food #7, placeable_food.md 3.4).
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.PlacedFoodPickup.class);
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.SliceReassembly.class);
 		// "Can be eaten when full" on every always-edible food (food-tuning #62).
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.AlwaysEdibleTooltip.class);
 		// Pack flavors (kubejs_startup/creativedelight/flavors.js): the craft, the bonus and the tooltip lines.

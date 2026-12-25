@@ -426,7 +426,7 @@
 		#creativeworldgen:water_fill/structures; an override with every limit -1 skips it too. Default 0
 		#(2026-10-30, was 0.5): the strictest setting, any start standing more on water than on ground goes.
 		#Range: -1.0 ~ 1000.0
-		maxWaterSurplus = 0.5
+		maxWaterSurplus = 0.0
 		#The footprint water share also judges pieces with no earth in their base: plank, wool, sandstone or brick
 		#floors, and pieces that are not jigsaw or template pieces (vanilla desert and jungle pyramids, igloos).
 		#A column of such a piece counts when the predicted surface (its topmost block) lies within the piece's

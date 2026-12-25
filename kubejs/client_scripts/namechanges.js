@@ -54,6 +54,20 @@ ClientEvents.lang('en_us', e => {
 
 	e.add('create_dd', 'block.create_dd.item_stockpile', 'Item Silo')
 
+	// Names their mods never wrote (the "missing" list of /cdevdumpnames, kubejs/exported/names.json)
+	e.add('cold_sweat', 'block.cold_sweat.minecart_insulation', 'Minecart Insulation')
+	e.add('cold_sweat', 'block.cold_sweat.slush', 'Slush')
+	e.add('cold_sweat', 'block.cold_sweat.soul_stalk', 'Soul Stalk')
+	e.add('upgrade_aquatic', 'block.upgrade_aquatic.potted_river_sapling', 'Potted Mulberry Sapling')
+	e.add('biomancy', 'effect.biomancy.adrenal_fatigue', 'Adrenal Fatigue')
+	e.add('biomancy', 'effect.biomancy.adrenaline_rush', 'Adrenaline Rush')
+	e.add('biomancy', 'entity.biomancy.acid_blob_projectile', 'Acid Blob')
+	e.add('biomancy', 'entity.biomancy.bloomberry_projectile', 'Bloomberry')
+	e.add('biomancy', 'entity.biomancy.corrosive_acid_projectile', 'Corrosive Acid')
+	e.add('biomancy', 'entity.biomancy.tooth_projectile', 'Tooth')
+	e.add('biomancy', 'entity.biomancy.wither_projectile', 'Wither Shot')
+	e.add('hearthandharvest', 'entity.hearthandharvest.manure_projectile', 'Manure')
+
 	e.renameItem(global.item.zinc_coin, 'Decorative Zinc Coin')
 	e.renameItem(global.item.zinc_coinstack, 'Decorative Zinc Coinstack')
 	e.renameItem(global.item.copper_coin, 'Decorative Copper Coin')

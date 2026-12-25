@@ -543,6 +543,7 @@ public final class CompatConfig {
 		public final ForgeConfigSpec.BooleanValue orderReport;
 		public final ForgeConfigSpec.ConfigValue<List<? extends String>> pagesOff;
 		public final ForgeConfigSpec.EnumValue<FluidScale> fluidAmountScale;
+		public final ForgeConfigSpec.BooleanValue searchCache;
 
 		/** How JEI tanks turn a fluid amount into a fill height ({@code mixin.JeiFluidTankScaleMixin}). */
 		public enum FluidScale { LOG, SQRT, LINEAR }
@@ -586,6 +587,13 @@ public final class CompatConfig {
 					"LINEAR: JEI's own (fill = amount / tank size, so small amounts are a sliver).",
 					"Takes effect at once."
 			).defineEnum("fluidAmountScale", FluidScale.LOG);
+
+			searchCache = b.comment(
+					"Keep JEI's tooltip search text (#) and colors (^) in config/creativecompat/jei_search_cache.gz, so a join",
+					"does not ask every item again. Made again after a change to mods, resource packs, scripts, configs, the",
+					"language or the tooltip setting; the texts are also checked a few per tick after each join. Tooltips on",
+					"screen are never taken from it. false deletes the file at the next JEI start."
+			).define("searchCache", true);
 
 			b.pop(); // jei
 		}

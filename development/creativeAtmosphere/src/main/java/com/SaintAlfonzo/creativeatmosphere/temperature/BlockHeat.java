@@ -345,7 +345,7 @@ public final class BlockHeat {
 
 	/**
 	 * {@link #at} for a keg or wine rack at {@code pos}: its own contents do not count, and outside a room one source
-	 * beside it is enough for warm at a chilly or comfortable base, or for chilly at a comfortable one ({@link HeatRules#kegHeat}). Brewin' and Chewin's keg
+	 * beside it is enough for warm or chilly at a comfortable base, two for warm at a chilly one ({@link HeatRules#kegHeat}). Brewin' and Chewin's keg
 	 * reads it every 80 ticks, Vinery's wine storage through BnCHeatSources.climate.
 	 */
 	public static double kegAt(Level level, BlockPos pos) {

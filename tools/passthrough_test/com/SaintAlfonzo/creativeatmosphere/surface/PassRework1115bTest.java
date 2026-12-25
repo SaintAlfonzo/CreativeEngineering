@@ -192,8 +192,24 @@ final class PassRework1115bTest {
 		PassRule.Cell g = PassThrough.cellAt(w, BlockPos.ZERO, grown, PassValues.defaults());
 		check("C2 growth: a grown crop with 3 freshly planted neighbors is dense (0.50)",
 				g != null && g.dense() && near(g.walk(), 0.50) && g.neighbours() == 3);
-		check("C2 growth: the young neighbor itself is not slowed",
+		double[] walk = new double[8];
+		for (int age = 0; age < 8; age++) {
+			PassRule.Cell c = PassThrough.cellAt(w, new BlockPos(1, 0, 0), Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, age), PassValues.defaults());
+			walk[age] = c == null ? 1.0 : c.walk();
+		}
+		// full wheat alone walks at 0.75; a seedling shows 1/8 of the plant (its outline is 2 of 16 high)
+		check("C2 growth: a seedling slows by an eighth of the tier's slowdown, whatever stands beside it",
+				near(walk[0], 1.0 - (1.0 - walk[7]) / 8));
+		PassRule.Cell seedling = PassThrough.cellAt(w, new BlockPos(1, 0, 0), young, PassValues.defaults());
+		check("C2 growth: a young crop counts no neighbors, is not dense and falls normally",
+				seedling != null && seedling.neighbours() == PassRule.NOT_COUNTED && !seedling.dense() && near(seedling.fall(), 1.0));
+		boolean falling = true;
+		for (int age = 1; age < 8; age++) falling &= walk[age] <= walk[age - 1];
+		check("C2 growth: each stage of wheat slows at least as much as the one before", falling);
+		PassThrough.youngCrops = false;
+		check("C2 growth: bench switch off, the seedling has no walk value",
 				PassThrough.cellAt(w, new BlockPos(1, 0, 0), young, PassValues.defaults()) == null);
+		PassThrough.youngCrops = true;
 		World two = new World().put(0, 0, 0, grown).put(1, 0, 0, grown).put(-1, 0, 0, grown);
 		PassRule.Cell t = PassThrough.cellAt(two, BlockPos.ZERO, grown, PassValues.defaults());
 		check("C1: dense crop with 2 of 4 side neighbours: 0.75; diagonals never count",

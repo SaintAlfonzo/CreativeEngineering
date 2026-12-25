@@ -134,6 +134,15 @@ Data flow: `/dumpplaceable` -> `kubejs/exported/food/placeable.json` -> `tools/p
   black powder cakes, the cat food bowl, Barbeques trays, planted crops. The Hearth and Harvest waffle stack keeps its own
   use: one waffle per click, crouching or not (owner, 2026-12-13, D1 of plan_scratch_fixes_1210).
 
+- **A slice goes back** (owner, 2026-11-18; row `creativedelight/members #53`; Creative Delight
+  [SliceReassembly.java](../development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/SliceReassembly.java)).
+  A right click with a food's own slice on a placed cake, pie, quiche or cheese wheel that misses a bite or serving adds
+  one back and uses the slice; a full one keeps its normal use. The slice comes from
+  `kubejs/generation_scripts/food/placed_food_slices.json`: `blocks` (cakes, the table diet logging reads) and
+  `reassemble` (cheese wheels, Carrot Cake, Sponge Cake), and a pie's own slice for every Farmer's Delight pie. Golden
+  and enchanted golden cakes take no slice, since theirs is the plain Cake Slice. A food eaten to the last bite leaves no
+  block to add to; the crafting recipes that build a whole one from its slices are unchanged. Tests SQ-PSF-10, PL-19.
+
 ## 4. Limits and decisions
 
 - **Placement only, not display holders.** Handcrafted plates/bowls/cups, Supplementaries item shelves and pedestals take
@@ -208,6 +217,9 @@ Restart the game (new item_dict keys, new client script). Hover items in JEI or 
 - [ ] **PL-18 Unripe cheese wheel (2026-12-11):** place an Unripe Flaxen Cheese Wheel and an Unripe Goat Cheese Wheel;
   wait (or `/setblock` with `age=1`) until one shows its second stage; sneak + right click each. -> Each comes back as
   its item; the aged one, placed again, shows the same stage (F3 block state `age=1`).
+- [ ] **PL-19 Slice back (2026-12-24):** eat two bites of a placed Cake, Apple Pie and Flaxen Cheese Wheel, then right
+  click each with its own slice or wedge. -> One bite comes back per click with a placing sound and one slice is used; at
+  full the click does the normal use. A Cake Slice does nothing to a bitten Golden Cake. Scratch SQ-PSF-10.
 
 ## 8. History
 

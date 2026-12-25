@@ -54,9 +54,11 @@ What goes where:
                            top (the tree is not touched). --snapshot then writes that same text into the
                            tree as <version>.md and starts a fresh unreleased.md.
   config/, defaultconfigs/ every file .gitignore doesn't ignore, minus EXCLUDE (*.toml.bak backups, ...).
-                           config/ is filtered by CONFIG_CLASSES: --config functional (default) leaves out
-                           players' own settings (keybinds, HUD/UI, minimap, video, JEI), --config full ships
-                           all of it. Player files are never removals.
+                           config/ holds only EARLY_CONFIGS (--config split, default): what mods read before
+                           Creative Common runs; it copies the rest from pack_config/ at the start.
+                           --config functional ships config/ without players' own settings (CONFIG_CLASSES:
+                           keybinds, HUD/UI, minimap, video, JEI), --config full all of it. Player files and
+                           files that moved to pack_config/ are never removals.
   server/                  the tracked server/ folder, same rules; lands in the server's root folder
   configs_edited/server_config/*   merged into defaultconfigs/ so a new server world starts with the
                            hand-edited serverconfig values (configs_edited wins on a conflict)
@@ -429,7 +431,22 @@ CONFIG_CLASSES = [
 	('transition.json', 'player'),
 	('trender.json', 'player'),
 ]
-CONFIG_MODES = ('functional', 'full')
+# Files a mod reads from its own mixin plugin (or FML before any mod), which can run before Creative Common copies
+# pack_config/ into config/: they also ship straight in config/, so a first install starts with them
+# (plan_update_pipeline.md R13, R16, step 4b). Found by scanning every mixin plugin's constants for config file names.
+EARLY_CONFIGS = frozenset((
+	'fml.toml',                      # FML itself
+	'ferritecore-mixin.toml',
+	'modernfix-mixins.properties',
+	'rubidium-mixins.properties',
+	'sodium-extra.properties',
+	'immediatelyfast.json',
+	'packetfixer.properties',
+	'debugify.json',
+	'polymorph-integrations.toml',
+	'dramaticdoors-common.toml',
+))
+CONFIG_MODES = ('split', 'functional', 'full')
 LOG_HEADER = """# Deploy log
 
 Every version staged by `tools/build_deploy.py`, newest first. Each entry lists what changed since the
@@ -502,6 +519,8 @@ def is_player_config(target_path):
 
 def config_ships(rel, mode, version):
 	cls, until = config_rule(rel)
+	if mode == 'split':
+		return rel in EARLY_CONFIGS
 	return (cls == 'functional' or mode == 'full'
 			or bool(until and version and parse_version(version) <= parse_version(until)))
 
@@ -512,7 +531,7 @@ def collect(pre, root=ROOT, unknown_side=None, config_mode='full', pack_version=
 
     root: the dev instance, or an installed game/server folder to record as a past version (then
     configs_edited isn't merged, and unknown_side is the side of jars mod_sides.md no longer lists).
-    config_mode/pack_version: which config/ files ship (CONFIG_CLASSES); 'full' takes them all."""
+    config_mode/pack_version: which config/ files ship (CONFIG_CLASSES, EARLY_CONFIGS); 'full' takes them all."""
 	files = {c: {} for c in CATEGORIES}
 	mods = {}
 	by_modid, by_jar = read_doc()
@@ -936,7 +955,8 @@ def stage_pack_version(files, version, stage_dir):
 
 # pack_config/ (plan_update_pipeline.md R4): every shipped config/ file (player-class ones too) at the same path, plus
 # PACK_CONFIG_PLAYER_LIST naming the player-class ones, which Creative Common copies only when missing
-# (config/PackConfigApply). config/ itself still ships as before (CONFIG_CLASSES, --config).
+# (config/PackConfigApply). config/ itself ships only EARLY_CONFIGS (--config split; step 4b), or as before 1.4.0 with
+# --config functional / full.
 PACK_CONFIG_PLAYER_LIST = '_player_files.txt'
 
 
@@ -1080,14 +1100,17 @@ def diff(prev, cur):
 		b = cur['files'][cat]
 		gone = a.keys() - b.keys()
 		kept = {p for p in gone if cat == 'config' and is_player_config('config/' + p)}
+		moved = {p for p in gone - kept if cat == 'config' and p in cur['files'].get('pack_config', {})}
 		d['files'][cat] = {
 			'added': sorted(b.keys() - a.keys()),
 			'changed': sorted(p for p in b.keys() & a.keys() if a[p] != b[p]),
-			'removed': sorted(gone - kept),
+			'removed': sorted(gone - kept - moved),
 			'no longer shipped (player settings, left in place)': sorted(kept),
+			'now applied from pack_config/ (left in place)': sorted(moved),
 		}
+	applied = {'config/' + p for p in cur['files'].get('pack_config', {})}
 	for target in ('server', 'client'):
-		d['removals'][target] = sorted(p for p in installed(prev, target) - installed(cur, target)
+		d['removals'][target] = sorted(p for p in installed(prev, target) - installed(cur, target) - applied
 									   if not is_player_config(p)) if prev else []
 	return d
 
@@ -1810,6 +1833,10 @@ def render_readme(cur, prev, d, dpay, base, payload):
 			  "`world_serverconfig/` into the server's `level-name` world (client: only the `--world` saves; "
 			  '`--no-world` for none). `LaunchServer.sh` keeps its `MEMORY` and `JAVAPATH` (`.bat`: `maxmemory`, '
 			  f"`javapath`). It ends with verify `--installed` against {cur['version']}.", '']
+	if pay.get('config') == 'split':
+		lines += ["`config/` holds only the files a mod reads before Creative Common runs. The other configs are in "
+				  "`pack_config/`: at the next start Creative Common copies the missing and the changed ones into "
+				  "`config/` and leaves players' own settings alone.", '']
 	if pay.get('config') == 'functional':
 		lines += ["`config/` holds the pack's functional settings only. Players' own settings (keybinds, HUD and UI, "
 				  "minimap, video, JEI layout and bookmarks) are neither shipped nor deleted.", '']
@@ -1888,8 +1915,10 @@ def main():
 					help='update from this version instead of the deployment snapshot in DEPLOYED.json')
 	ap.add_argument('--dry-run', action='store_true', help='print the log entry and payload size; write and copy nothing')
 	ap.add_argument('--full', action='store_true', help='update mode: ship every resource/shader pack anyway')
-	ap.add_argument('--config', choices=CONFIG_MODES, default='functional',
-					help="functional (default): config/ without players' own settings (CONFIG_CLASSES 'player': "
+	ap.add_argument('--config', choices=CONFIG_MODES, default='split',
+					help="split (default): config/ holds only the files mods read before Creative Common runs "
+						 '(EARLY_CONFIGS), the rest comes from pack_config/; '
+						 "functional: config/ without players' own settings (CONFIG_CLASSES 'player': "
 						 'keybinds, HUD/UI, minimap, video, JEI); full: every config file')
 	ap.add_argument('--force', action='store_true', help='build even if a preflight check fails (recorded in the log)')
 	ap.add_argument('--snapshot', nargs='?', const='', metavar='VERSION',

@@ -2,7 +2,7 @@
 // effects/tool_effects.js; rows in Equipment gear_effects.js) onHit()/held() effects. Tooltip text for the same data
 // lives in Common client effects/tool_effects_tooltip.js.
 //
-// onHit fires once per hit (EntityEvents.hurt, keyed to the attacker's main-hand item)
+// onHit fires once per hit (EntityEvents.hurt, keyed to a thrown trident's own item, else the attacker's main-hand item)
 // and applies each effect for its own configured duration — a one-shot
 // MobEffectInstance, not refreshed, since there's no "still holding it" tick to refresh
 // it from once the hit has already landed. Replaces the old dedicated
@@ -12,8 +12,8 @@
 // so piggybacking on the hurt event instead of Item#hurtEnemy avoids re-implementing
 // that per-tool logic) which still applies here.
 //
-// held is (re)applied every tick to whichever hand(s) hold a registered item, same
-// continuously-refreshed "(infinite)" idiom as armor_effects.js's PlayerEvents.tick.
+// held is kept up for whichever hand(s) hold a registered item, same continuously-refreshed "(infinite)" idiom as
+// armor_effects.js's PlayerEvents.tick. A row's `duration` is how long the effect stays after the item leaves the hand.
 
 // Named $ToolMobEffectInstance, not $MobEffectInstance - ALL server_scripts share one
 // top-level JS scope in this KubeJS/Rhino build, and server_scripts/magic/
@@ -24,17 +24,12 @@
 const $ToolMobEffectInstance = Java.loadClass('net.minecraft.world.effect.MobEffectInstance')
 // Held effects are marked gear-held for the inventory effect list's permanent column (plan_diet_books_r2.md B2).
 const $ToolGearMarks = Java.loadClass('com.SaintAlfonzo.creativecommon.effect.GearEffectMarks')
-const HELD_REFRESH_TICKS = 40 // 2 sec — same buffer-against-a-tick-hiccup idiom as armor_effects.js
+const $ToolGearEffects = Java.loadClass('com.SaintAlfonzo.creativecommon.effect.GearEffects')
+const HELD_DEFAULT_TICKS = 40 // a held row without a duration, same as armor_effects.js
 
 EntityEvents.hurt(event => {
-	let attacker
-	try { attacker = event.getSource().getActual() } catch (err) { return } // KubeJS renames DamageSource.getEntity() to getActual()
-	if (!attacker) return
-
-	let heldId
-	try { heldId = String(attacker.getMainHandItem().getItem().getId()) } catch (err) { return }
-	// ^ getMainHandItem() only exists on LivingEntity; a non-living damage source (e.g. a
-	// standalone projectile with no shooter) throws and we just bail.
+	var heldId = String($ToolGearEffects.hitItem(event.getSource()))
+	if (!heldId) return
 
 	var TE = global.toolEffects
 	if (!TE) return
@@ -72,7 +67,7 @@ PlayerEvents.tick(event => {
 		effects.forEach(spec => {
 			var me = global.armorEffects._resolveEffect(spec.effect)
 			if (!me) return
-			player.addEffect(new $ToolMobEffectInstance(me, HELD_REFRESH_TICKS, spec.amplifier || 0, false, spec.visible === true))
+			$ToolGearEffects.keep(player, me, spec.duration || HELD_DEFAULT_TICKS, spec.amplifier || 0, spec.visible === true)
 			$ToolGearMarks.mark(player, me)
 		})
 	})

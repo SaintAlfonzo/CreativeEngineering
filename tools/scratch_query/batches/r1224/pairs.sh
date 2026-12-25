@@ -4,6 +4,7 @@
 #   pairs.sh [nopwg] [full] [tpf]     (no argument: nopwg full)
 # nopwg: CQ-PWG-69, the server without Power Grid, the client with it
 # full:  CQ-FX-28, CQ-ATC-05 on the full pack, one launch (the sections joined into one batch file)
+# JARS=installed: both games run mods/ as it is, not the r1224 test builds
 # tpf:   CQ-TPF-34 alone, superflat, smaller heaps, its probe in before the boot (15 GB of RAM do not hold both games longer)
 cd "$(dirname "$0")/../../../.." || exit 1
 INST=$PWD; R=$INST/perf/runs/r1224c/pairs; G=$HOME/.cache/ce_capture/game; B=tools/scratch_query/batches/r1224/client; mkdir -p "$R"
@@ -22,13 +23,14 @@ for name, want in (('ui_pair', '2'), ('trims_pair', '1')):
 assert n == 2, n
 open(sys.argv[2], 'w').write('\n'.join(out))
 P
+[ "$JARS" = installed ] && { J=(); OVERRIDEJARS=; }
 settle() { for i in $(seq 90); do [ -z "$(bash tools/scratch_query/game_jvms.sh)" ] && return 0; sleep 5; done; echo "JVM still up"; return 1; }
 steps=("$@"); [ ${#steps[@]} -eq 0 ] && steps=(nopwg full)
 for s in "${steps[@]}"; do
 	settle || exit 1
 	echo "$(date +%H:%M) $s prep"
 	drop=; over=$OVERRIDEJARS
-	[ "$s" = nopwg ] && { drop='backportedPowerGrid-*.jar'; over=$(ls "$INST"/perf/runs/r1224/jars/*.jar | grep -v backportedPowerGrid | tr '\n' ' '); }
+	[ "$s" = nopwg ] && { drop='backportedPowerGrid-*.jar'; over=$(tr ' ' '\n' <<< "$OVERRIDEJARS" | grep -v backportedPowerGrid | tr '\n' ' '); }
 	group=B; [ "$s" = tpf ] && group=A
 	DROPJARS="$drop" OVERRIDEJARS="$over" bash tools/scratch_query/prep_srv.sh "$R/$s" "r1224p_$s" "$group" > "$R/$s.prep.log" 2>&1 || { echo "prep failed"; tail -3 "$R/$s.prep.log"; continue; }
 	batch=$R/pair_full.qb; rows=()

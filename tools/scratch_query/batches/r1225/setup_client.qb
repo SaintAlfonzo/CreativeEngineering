@@ -1,0 +1,306 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1225 (2026-12-24, plan_1.4.0_setup.md): new client rows of steps 3 and 4.
+# Reruns beside these: CQ-FAU-03, CQ-DDP-04, CQ-BOT-04 (r1224 food_looks), CQ-BR-04 (r1205 C2_blockrunner), CQ-VB-44
+# (r1205 C1_vinery), CSW-40b (r1206cs csw_client), SQ-CDQ-04 -07 -08.
+
+@@section 1
+@@title r1225 client: sleep clock, End pot plant, young crop speeds, coaster steam, sinking step
+@@family client/world/gameplay
+@@phase client
+@@date 2026-12-24
+@@reviewed 2026-12-24
+@@jars creativeatmosphere creativedelight creativebrewing creativecompat creativedevtools
+@@sources feature_writeup/time.md feature_writeup/blockrunner.md feature_writeup/botany_pots.md
+
+## CQ-TI-38 | Bed clock while sleeping at four times of night: rapid shots
+@group client
+@feature time
+@client true
+@commands survival, a clock in the hotbar; the player lies down at 12600, 15000, 18000 and 21500; per time six shots 4 ticks apart, each with the day time
+@pass the day time rises between the shots and Better Days' bed clock (top right) turns with it at every start time
+@fails day time rises and the face stands still: the clock model property on the client (time.md 3.10); day time stands still: the sleep is not fast-forwarded
+@from gameplay/time #4, TI-31
+do {"macro": "clean_shot"}
+> execute in minecraft:overworld run tp @s 41704.5 101 41709.5
+do {"wait": 20}
+> forceload add 41700 41700 41715 41715
+sleep 2
+> fill 41700 100 41700 41715 100 41715 minecraft:stone
+> fill 41700 101 41700 41715 110 41715 minecraft:air
+> clear @s
+> item replace entity @s hotbar.4 with minecraft:clock
+do {"slot": 4}
+> weather clear 100000
+> setblock 41704 101 41705 minecraft:red_bed[part=foot,facing=north]
+> setblock 41704 101 41704 minecraft:red_bed[part=head,facing=north]
+> gamemode survival
+do {"fly": false}
+> gamerule doDaylightCycle false
+> time set 12600
+> tp @s 41706 101 41705.5
+do {"wait": 30}
+> gamerule doDaylightCycle true
+> cdevtest sleep @s 41704 101 41704
+do {"wait": 4}
+> time query daytime
+shot t12600_1
+do {"wait": 4}
+> time query daytime
+shot t12600_2
+do {"wait": 4}
+> time query daytime
+shot t12600_3
+do {"wait": 4}
+> time query daytime
+shot t12600_4
+do {"wait": 4}
+> time query daytime
+shot t12600_5
+do {"wait": 4}
+> time query daytime
+shot t12600_6
+do {"wait": 4}
+> cdevtest wake @s
+do {"screen": "close"}
+do {"wait": 10}
+> gamerule doDaylightCycle false
+> time set 15000
+> tp @s 41706 101 41705.5
+do {"wait": 30}
+> gamerule doDaylightCycle true
+> cdevtest sleep @s 41704 101 41704
+do {"wait": 4}
+> time query daytime
+shot t15000_1
+do {"wait": 4}
+> time query daytime
+shot t15000_2
+do {"wait": 4}
+> time query daytime
+shot t15000_3
+do {"wait": 4}
+> time query daytime
+shot t15000_4
+do {"wait": 4}
+> time query daytime
+shot t15000_5
+do {"wait": 4}
+> time query daytime
+shot t15000_6
+do {"wait": 4}
+> cdevtest wake @s
+do {"screen": "close"}
+do {"wait": 10}
+> gamerule doDaylightCycle false
+> time set 18000
+> tp @s 41706 101 41705.5
+do {"wait": 30}
+> gamerule doDaylightCycle true
+> cdevtest sleep @s 41704 101 41704
+do {"wait": 4}
+> time query daytime
+shot t18000_1
+do {"wait": 4}
+> time query daytime
+shot t18000_2
+do {"wait": 4}
+> time query daytime
+shot t18000_3
+do {"wait": 4}
+> time query daytime
+shot t18000_4
+do {"wait": 4}
+> time query daytime
+shot t18000_5
+do {"wait": 4}
+> time query daytime
+shot t18000_6
+do {"wait": 4}
+> cdevtest wake @s
+do {"screen": "close"}
+do {"wait": 10}
+> gamerule doDaylightCycle false
+> time set 21500
+> tp @s 41706 101 41705.5
+do {"wait": 30}
+> gamerule doDaylightCycle true
+> cdevtest sleep @s 41704 101 41704
+do {"wait": 4}
+> time query daytime
+shot t21500_1
+do {"wait": 4}
+> time query daytime
+shot t21500_2
+do {"wait": 4}
+> time query daytime
+shot t21500_3
+do {"wait": 4}
+> time query daytime
+shot t21500_4
+do {"wait": 4}
+> time query daytime
+shot t21500_5
+do {"wait": 4}
+> time query daytime
+shot t21500_6
+do {"wait": 4}
+> cdevtest wake @s
+do {"screen": "close"}
+do {"wait": 10}
+look per start time: the daytime numbers beside the bed clock (top right) and the hotbar clock in its six shots; name any start time whose face stands still while the number rises
+> gamemode creative
+> clear @s
+> time set noon
+> fill 41700 100 41700 41715 110 41715 minecraft:air
+> forceload remove 41700 41700 41715 41715
+do {"macro": "clean_shot_end"}
+
+## CQ-BOT-10 | Chorus succulent in a botany pot in the End: it grows through three stages
+@group client
+@feature botany_pots
+@client true
+@commands an End platform, one terracotta pot with end stone and the succulent; shots early, at a third, two thirds and grown
+@pass the pot holds the seed; LOOK: a succulent stands on the end stone and gets taller
+@fails the recipe's dimension tag or its display phases (botanypots/crop/chorus_succulent.json)
+@from farming/crops #71, CQ-BOT-04
+do {"macro": "clean_shot"}
+> forceload remove all
+> execute in minecraft:the_end run forceload add 1008 1008 1023 1023
+do {"wait": 20}
+> execute in minecraft:the_end run fill 1008 99 1008 1023 99 1023 minecraft:end_stone
+> execute in minecraft:the_end run fill 1008 100 1008 1023 106 1023 minecraft:air
+> execute in minecraft:the_end run tp @s 1015.5 101 1012.5 0 20
+do {"wait": "chunks"}
+> execute in minecraft:the_end run setblock 1015 100 1016 botanypots:terracotta_botany_pot
+> execute in minecraft:the_end run data merge block 1015 100 1016 {Inventory:{Items:[{Slot:0b,id:"minecraft:end_stone",Count:1b},{Slot:1b,id:"ends_delight:chorus_succulent",Count:1b}]}}
+do [{"look": {"from": "1015.5 102.0 1013.5", "at": "1015.5 100.6 1016.5"}}, {"wait": 60}]
+shot stage_a hide=hand,crosshair
+do {"wait": 400}
+shot stage_b hide=hand,crosshair
+do {"wait": 400}
+shot stage_c hide=hand,crosshair
+do {"wait": 500}
+shot grown hide=hand,crosshair
+> execute in minecraft:the_end run data get block 1015 100 1016
+expect ends_delight:chorus_succulent
+look stage_a to grown: the plant stands on the end stone and grows; no purple-black
+> execute in minecraft:the_end run fill 1008 99 1008 1023 106 1023 minecraft:air
+> execute in minecraft:the_end run forceload remove all
+> execute in minecraft:overworld run tp @s 0 120 0
+do {"macro": "clean_shot_end"}
+
+## CQ-BR-110 | WTHIT: young crops show their walk speed by growth stage
+@group client
+@feature blockrunner
+@client true
+@commands wheat at ages 0 to 3 and 7, carrots at ages 0, 2 and 7; the look-at box of each
+@pass every young crop has a "Walk Through" line, closer to 1.00 the smaller the plant, and no Neighbors line; wheat 7 as before
+@fails PassThrough.youngWalk, PassThroughFormat.lines
+@from blockrunner #23, BR-87
+do {"macro": "clean_shot"}
+> forceload add 22288 22000 22303 22015
+> fill 22288 100 22000 22303 100 22015 minecraft:farmland
+> fill 22288 101 22000 22303 106 22015 minecraft:air
+> setblock 22288 101 22006 minecraft:wheat[age=0]
+> setblock 22290 101 22006 minecraft:wheat[age=1]
+> setblock 22292 101 22006 minecraft:wheat[age=2]
+> setblock 22294 101 22006 minecraft:wheat[age=3]
+> setblock 22296 101 22006 minecraft:wheat[age=7]
+> setblock 22298 101 22006 minecraft:carrots[age=0]
+> setblock 22300 101 22006 minecraft:carrots[age=2]
+> setblock 22302 101 22006 minecraft:carrots[age=7]
+> tp @s 22295 102 22002
+do {"wait": "chunks"}
+do [{"look": {"from": "22288.5 102.62 22003.5", "at": "22288.5 101.05 22006.5"}}, {"wait": 10}]
+do {"target": true, "expect": "minecraft:wheat"}
+shot wheat_0
+do [{"look": {"from": "22290.5 102.62 22003.5", "at": "22290.5 101.05 22006.5"}}, {"wait": 10}]
+do {"target": true, "expect": "minecraft:wheat"}
+shot wheat_1
+do [{"look": {"from": "22292.5 102.62 22003.5", "at": "22292.5 101.05 22006.5"}}, {"wait": 10}]
+do {"target": true, "expect": "minecraft:wheat"}
+shot wheat_2
+do [{"look": {"from": "22294.5 102.62 22003.5", "at": "22294.5 101.05 22006.5"}}, {"wait": 10}]
+do {"target": true, "expect": "minecraft:wheat"}
+shot wheat_3
+do [{"look": {"from": "22296.5 102.62 22003.5", "at": "22296.5 101.05 22006.5"}}, {"wait": 10}]
+do {"target": true, "expect": "minecraft:wheat"}
+shot wheat_7
+do [{"look": {"from": "22298.5 102.62 22003.5", "at": "22298.5 101.05 22006.5"}}, {"wait": 10}]
+do {"target": true, "expect": "minecraft:carrots"}
+shot carrots_0
+do [{"look": {"from": "22300.5 102.62 22003.5", "at": "22300.5 101.05 22006.5"}}, {"wait": 10}]
+do {"target": true, "expect": "minecraft:carrots"}
+shot carrots_2
+do [{"look": {"from": "22302.5 102.62 22003.5", "at": "22302.5 101.05 22006.5"}}, {"wait": 10}]
+do {"target": true, "expect": "minecraft:carrots"}
+shot carrots_7
+look the Walk Through value per shot: wheat 0 > 1 > 2 > 3 (closest to 1.00 first), wheat 7 the grown value with its Neighbors line; carrots 0 > 2 > 7
+> fill 22288 100 22000 22303 106 22015 minecraft:air
+> forceload remove 22288 22000 22303 22015
+do {"macro": "clean_shot_end"}
+
+## CQ-PL-110 | Coaster: steam over a hot drink, two kinds of drinks refused; cider steams
+@group client
+@feature food
+@client true
+@commands Hot Cocoa and Apple Cider placed as blocks and on coasters
+@pass LOOK: light steam starts at the cup's rim, thin, not from inside the cup or the floor
+@fails HotDrinkBlock.animateTick, CoasterBlock.animateTick
+@from food/placeable #10
+do {"macro": "clean_shot"}
+> forceload add 98720 0 98735 15
+do {"wait": 20}
+> fill 98720 119 0 98735 119 15 minecraft:smooth_stone
+> fill 98720 120 0 98735 126 15 minecraft:air
+> tp @s 98727.5 121 3
+do {"wait": "chunks"}
+> setblock 98724 120 8 displaydelight:hot_cocoa
+> setblock 98726 120 8 displaydelight:apple_cider
+> setblock 98728 120 8 brewinandchewin:coaster
+> setblock 98730 120 8 brewinandchewin:coaster
+> cdevtest use 98728 120 8 as=@s held=farmersdelight:hot_cocoa face=up
+> cdevtest use 98730 120 8 as=@s held=farmersdelight:apple_cider face=up
+> cdevtest be 98728 120 8
+> cdevtest be 98730 120 8
+expect verb=be .*farmersdelight:hot_cocoa
+do [{"look": {"from": "98727.5 121.6 5.5", "at": "98727.5 120.3 8.5"}}, {"wait": 60}]
+shot steam_a hide=hand,crosshair
+do {"wait": 10}
+shot steam_b hide=hand,crosshair
+do {"wait": 10}
+shot steam_c hide=hand,crosshair
+do {"wait": 10}
+shot steam_d hide=hand,crosshair
+look steam above the cups in at least one shot each, starting at the rim
+> clear @s
+> fill 98720 119 0 98735 126 15 minecraft:air
+> forceload remove 98720 0 98735 15
+do {"macro": "clean_shot_end"}
+
+## CQ-RPI-127 | Food rows by value: no hunger shows neither row, hunger without saturation shows shanks only
+@group client
+@client true
+@feature raspberry_pie
+@family client/tooltips/food
+@commands JEI search and hover of Coffee (0 / 0), Dread Nog (1 / 0) and Rabbit Stew (both)
+@pass Coffee has no shank and no saturation icon and no saturation word; Dread Nog has one half shank and nothing for saturation; Rabbit Stew has shanks and saturation icons
+@fails FoodRow / FoodTooltips.gather, AppleSkinTooltipMixin, AppleSkinTooltipRendererMixin (Raspberry Pie)
+@from alcohol/brewin-port #4
+@jars solraspberrypie
+@sources feature_writeup/raspberry_pie.md
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"jei_search": "farmersrespite:coffee"}
+do {"wait": 20}
+shot no_hunger hover=jei:farmersrespite:coffee
+do {"jei_search": "brewinandchewin:dread_nog"}
+do {"wait": 20}
+shot shanks_only hover=jei:brewinandchewin:dread_nog
+do {"jei_search": "minecraft:rabbit_stew"}
+do {"wait": 20}
+shot both_rows hover=jei:minecraft:rabbit_stew
+look no_hunger: no food icons at all; shanks_only: half a shank, no saturation icon, no "x0"; both_rows: shanks then saturation icons
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}

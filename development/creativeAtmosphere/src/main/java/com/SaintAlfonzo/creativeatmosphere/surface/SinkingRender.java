@@ -161,10 +161,10 @@ public final class SinkingRender {
 			return -1;
 		}
 		double top = shape.max(Direction.Axis.Y);
-		if (Math.abs(y - (by + top)) > EPS) {
-			return -1;
-		}
 		boolean fullBlock = state.isCollisionShapeFullBlock(level, pos);
+		if (Math.abs(y - (by + top)) > EPS) {
+			return crossing(level, pos, state, fullBlock, top, y - by, full, item);
+		}
 		BlockState sinking = sinkingState(level, pos, state, fullBlock);
 		if (sinking == null || (item && !sinking.is(HIDES_ITEMS) && !state.is(HIDES_ITEMS))) {
 			return 0;
@@ -181,6 +181,21 @@ public final class SinkingRender {
 		// own real sink (honey, mud); slabs, sensors and other low blocks sink deeper than this and stay put
 		double own = 1.0 - top;
 		return own > EPS && own <= full + EPS ? Math.max(0, full - own) : 0;
+	}
+
+	/**
+	 * Feet on their way between two sunken blocks of different height (wool to mud, honey to wool): lower than a full
+	 * block's top and not yet on, or still inside, the block below. The depth then makes up exactly the rest, so the eye
+	 * height stays the same through the step instead of rising for a tick. -1 for any other block or height.
+	 */
+	private static double crossing(Level level, BlockPos pos, BlockState state, boolean fullBlock, double top,
+			double height, double full, boolean item) {
+		double below = 1.0 - height;
+		if (item || below < 0 || below > full || 1.0 - top > full + EPS || SurfaceLayers.is(state)
+				|| sinkingState(level, pos, state, fullBlock) == null) {
+			return -1;
+		}
+		return full - below;
 	}
 
 	/** The block whose sinking applies at {@code pos}: the block itself, its camo, or null (doesn't sink). */

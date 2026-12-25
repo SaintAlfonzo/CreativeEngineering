@@ -265,7 +265,8 @@ public final class MobTemperature {
 			max = MobRules.maxBase(climate, p);
 			if (pr.kind() == Kind.ANIMAL) {
 				// animals feel height (R8, row temperature #132): spawn acclimation covers the spawn height
-				double h = cell(level, pos, level.canSeeSky(pos), mob.isInWater(), mp).height;
+				BlockPos head = head(mob);
+				double h = cell(level, head, level.canSeeSky(head), mob.isInWater(), mp).height;
 				if (!Double.isNaN(h)) {
 					min += h;
 					max += h;
@@ -678,8 +679,8 @@ public final class MobTemperature {
 	static double reading(Mob mob, Profile pr, MobParams mp, Level level, State s) {
 		BlockPos pos = mob.blockPosition();
 		boolean inWater = mob.isInWater();
-		boolean sky = level.canSeeSky(pos);
-		Cell c = cell(level, pos, sky, inWater, mp);
+		BlockPos head = head(mob);
+		Cell c = cell(level, head, level.canSeeSky(head), inWater, mp);
 		s.nearSource = c.sourced || level.getBlockState(pos).is(BlockTags.SNOW) || level.getBlockState(pos.below()).is(BlockTags.SNOW);
 		if (inWater && Double.isNaN(c.water)) {
 			double w = WaterTemp.base(level, pos);
@@ -732,6 +733,14 @@ public final class MobTemperature {
 				.getHolder(ResourceKey.create(Registry.BIOME_REGISTRY, id));
 		if (spawn.isEmpty()) return 0;
 		return WaterTemp.base(level, pos, here) - WaterTemp.base(level, pos, spawn.get());
+	}
+
+	/**
+	 * Where the mob's head is: the block its air is read at. The feet are inside the ground on soul sand, mud or snow,
+	 * which would read as roofed under the open sky (temperature #169).
+	 */
+	private static BlockPos head(Mob mob) {
+		return new BlockPos(mob.getX(), mob.getEyeY(), mob.getZ());
 	}
 
 	private static Cell cell(Level level, BlockPos pos, boolean sky, boolean water, MobParams mp) {

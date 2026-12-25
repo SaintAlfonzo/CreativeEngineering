@@ -20,6 +20,7 @@ the key is a future update whose number and order the owner sets.
 |---|---|---|
 | `corpses #3` | plan_1.3.1.md | key set in D2 (2026-12-17) |
 | `mod-integration #173` | - | key set in D2 (2026-12-17) |
+| `loot/lootjs-layer #1` | plan_1.4.0_setup.md | S11 (2026-12-24): keep the empty shells for loot content |
 
 ## Order
 
@@ -28,3 +29,4 @@ Not set; the owner orders keyed updates later.
 ## Running changes
 
 - 2026-12-17: plan made; 2 row(s) moved in from the finish-off pin walk-through.
+- 2026-12-24: `loot/lootjs-layer #1` moved in from plan_1.4.0_setup.

@@ -58,12 +58,13 @@ public final class PlacedFoodSol {
 
 	@SubscribeEvent
 	public static void onServerAboutToStart(ServerAboutToStartEvent event) {
-		slices = load();
+		slices = load("blocks");
 	}
 
 	private static final ResourceLocation SUPP_DIRECTIONAL_CAKE = new ResourceLocation("supplementaries", "directional_cake");
 
-	private static Map<Block, Item> load() {
+	/** One block -> slice table of the file; empty when the file has no such key. */
+	static Map<Block, Item> load(String key) {
 		Map<Block, Item> out = new HashMap<>();
 		try {
 			String text = WorldgenFiles.readText(FILE);
@@ -71,7 +72,8 @@ public final class PlacedFoodSol {
 				LOGGER.warn("PlacedFoodSol: {} is missing; only pies count", FILE);
 				return out;
 			}
-			JsonObject blocks = JsonParser.parseString(text).getAsJsonObject().getAsJsonObject("blocks");
+			JsonObject blocks = JsonParser.parseString(text).getAsJsonObject().getAsJsonObject(key);
+			if (blocks == null) return out;
 			for (var e : blocks.entrySet()) {
 				Block block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(e.getKey()));
 				Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(e.getValue().getAsString()));
@@ -122,7 +124,11 @@ public final class PlacedFoodSol {
 
 	private static Item sliceFor(Block block) {
 		Item mapped = slices.get(block);
-		if (mapped != null) return mapped;
+		return mapped != null ? mapped : pieSlice(block);
+	}
+
+	/** A Farmer's Delight pie's own slice, or null. */
+	static Item pieSlice(Block block) {
 		return FdPies.slice(block);
 	}
 

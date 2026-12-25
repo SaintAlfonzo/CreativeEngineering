@@ -35,6 +35,7 @@ public class BnCConfiguration {
    private static ForgeConfigSpec.BooleanValue stallWhenFull;
    private static ForgeConfigSpec.BooleanValue enableRecipeBookKeg;
    private static ForgeConfigSpec.BooleanValue taggedItemsOnly;
+   private static ForgeConfigSpec.BooleanValue mixedItems;
 
    private static ForgeConfigSpec.EnumValue<FluidUnit> fluidDisplayUnit;
    private static ForgeConfigSpec.EnumValue<Client.DisplaySettings> oppositeFluidDisplay;
@@ -108,6 +109,9 @@ public class BnCConfiguration {
             "The tag lists the items with their own coaster model, so nothing is drawn as a flat item. False takes any item, as in 4.5.0.",
             "Default: " + Common.Coaster.DEFAULT.taggedItemsOnly())
          .define("taggedItemsOnly", Common.Coaster.DEFAULT.taggedItemsOnly());
+      mixedItems = common.comment("Port setting: may one Coaster hold different foods or drinks? False: only more of the item already on it.",
+            "Default: " + Common.Coaster.DEFAULT.mixedItems())
+         .define("mixedItems", Common.Coaster.DEFAULT.mixedItems());
       common.pop();
       COMMON_SPEC = common.build();
 
@@ -148,7 +152,7 @@ public class BnCConfiguration {
          new Common.Keg(kegCapacityUnit.get(), kegCapacity.get(), kegCold.get(), kegChilly.get(), kegWarm.get(), kegHot.get(), kegBiomeTemp.get(), kegDimTemp.get(),
             pipeDrainOnlyWhenIdle.get(), remainderBuffer.get(), stallWhenFull.get()),
          new Common.RecipeBook(enableRecipeBookKeg.get()),
-         new Common.Coaster(taggedItemsOnly.get())
+         new Common.Coaster(taggedItemsOnly.get(), mixedItems.get())
       ));
       CLIENT_CONFIG = new Holder<>(CLIENT_SPEC, Client.DEFAULT, () -> new Client(
          fluidDisplayUnit.get(), oppositeFluidDisplay.get(), numbedHeartFlickering.get(), intoxicationFoodOverlay.get(), scrambleChat.get(),
@@ -255,8 +259,8 @@ public class BnCConfiguration {
       }
 
       /** Port: not in 4.5.0. */
-      public record Coaster(boolean taggedItemsOnly) {
-         public static final BnCConfiguration.Common.Coaster DEFAULT = new BnCConfiguration.Common.Coaster(true);
+      public record Coaster(boolean taggedItemsOnly, boolean mixedItems) {
+         public static final BnCConfiguration.Common.Coaster DEFAULT = new BnCConfiguration.Common.Coaster(true, false);
       }
    }
 }

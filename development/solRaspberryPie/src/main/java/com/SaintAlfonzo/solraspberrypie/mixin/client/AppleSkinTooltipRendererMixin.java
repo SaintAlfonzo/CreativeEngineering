@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.solraspberrypie.mixin.client;
 
+import com.SaintAlfonzo.solraspberrypie.client.FoodRow;
 import com.SaintAlfonzo.solraspberrypie.client.FoodTooltips;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.Font;
@@ -8,6 +9,7 @@ import net.minecraft.client.renderer.entity.ItemRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Coerce;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -29,16 +31,25 @@ public abstract class AppleSkinTooltipRendererMixin {
 	private int solrp$shankWidth;
 
 	@Unique
+	private boolean solrp$shanksOnly;
+
+	@Unique
 	private boolean solrp$shifted;
+
+	@Inject(method = "<init>", at = @At("RETURN"))
+	private void solrp$row(@Coerce Object tooltip, CallbackInfo ci) {
+		solrp$shanksOnly = tooltip instanceof FoodRow row && row.solrp$noSaturation();
+	}
 
 	@Inject(method = "m_142103_", at = @At("HEAD"), cancellable = true)
 	private void solrp$height(CallbackInfoReturnable<Integer> cir) {
-		if (!FoodTooltips.saturationOwnLine()) cir.setReturnValue(SOLRP_ROW);
+		if (solrp$shanksOnly || !FoodTooltips.saturationOwnLine()) cir.setReturnValue(SOLRP_ROW);
 	}
 
 	@Redirect(method = "m_142069_", at = @At(value = "INVOKE", target = "Ljava/lang/Math;max(II)I"))
 	private int solrp$width(int shanks, int saturation) {
 		solrp$shankWidth = shanks;
+		if (solrp$shanksOnly) return shanks;
 		return FoodTooltips.saturationOwnLine() ? Math.max(shanks, saturation) : shanks + SOLRP_GAP + saturation;
 	}
 

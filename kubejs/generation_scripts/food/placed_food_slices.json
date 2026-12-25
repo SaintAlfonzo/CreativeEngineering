@@ -1,28 +1,36 @@
 {
- "_readme": [
-  "Placed cakes and puddings: block id -> the item a bite from the placed block counts as for Spice of Life (patcherMod food.PlacedFoodSol).",
-  "Farmer's Delight pies (PieBlock and its subclasses) need no entry: a bite counts as the pie's own slice item.",
-  "A cake with its own slice item counts as that slice; a cake without one counts as Farmer's Delight's cake slice, like the vanilla cake.",
-  "minecraft:cake is here only for its candle cakes (Spice of Life records bites of the plain cake itself). A candle cake counts as the cake it turns into.",
-  "Supplementaries swaps a bitten cake for its directional_cake (and a cake on a cake is its double_cake): both count as the cake slice, first bite included (plan_bugfix_1114 4.3).",
-  "The item must be edible (Spice of Life drops non-food items). Read at server start; a restart applies changes."
- ],
- "blocks": {
-  "minecraft:cake": "farmersdelight:cake_slice",
-  "supplementaries:directional_cake": "farmersdelight:cake_slice",
-  "supplementaries:double_cake": "farmersdelight:cake_slice",
-  "goldenfood:golden_cake": "farmersdelight:cake_slice",
-  "goldenfood:enchanted_golden_cake": "farmersdelight:cake_slice",
-  "neapolitan:vanilla_cake": "abnormals_delight:vanilla_cake_slice",
-  "neapolitan:chocolate_cake": "abnormals_delight:chocolate_cake_slice",
-  "neapolitan:strawberry_cake": "abnormals_delight:strawberry_cake_slice",
-  "neapolitan:banana_cake": "abnormals_delight:banana_cake_slice",
-  "neapolitan:mint_cake": "abnormals_delight:mint_cake_slice",
-  "neapolitan:adzuki_cake": "abnormals_delight:adzuki_cake_slice",
-  "farmersrespite:coffee_cake": "farmersrespite:coffee_cake_slice",
-  "createaddition:chocolate_cake": "abnormals_delight:chocolate_cake_slice",
-  "createaddition:honey_cake": "create_central_kitchen:honey_cake_slice",
-  "fruitsdelight:fig_pudding": "fruitsdelight:fig_pudding_slice",
-  "fruitsdelight:mangosteen_cake": "fruitsdelight:mangosteen_cake"
- }
+  "_readme": [
+    "Placed cakes and puddings: block id -> the item a bite from the placed block counts as for Spice of Life (patcherMod food.PlacedFoodSol).",
+    "Farmer's Delight pies (PieBlock and its subclasses) need no entry: a bite counts as the pie's own slice item.",
+    "A cake with its own slice item counts as that slice; a cake without one counts as Farmer's Delight's cake slice, like the vanilla cake.",
+    "minecraft:cake is here only for its candle cakes (Spice of Life records bites of the plain cake itself). A candle cake counts as the cake it turns into.",
+    "Supplementaries swaps a bitten cake for its directional_cake (and a cake on a cake is its double_cake): both count as the cake slice, first bite included (plan_bugfix_1114 4.3).",
+    "The item must be edible (Spice of Life drops non-food items). Read at server start; a restart applies changes.",
+    "reassemble: more placed foods -> the slice a right click puts back (food.SliceReassembly, which also uses blocks; bites do not read it)."
+  ],
+  "blocks": {
+    "minecraft:cake": "farmersdelight:cake_slice",
+    "supplementaries:directional_cake": "farmersdelight:cake_slice",
+    "supplementaries:double_cake": "farmersdelight:cake_slice",
+    "goldenfood:golden_cake": "farmersdelight:cake_slice",
+    "goldenfood:enchanted_golden_cake": "farmersdelight:cake_slice",
+    "neapolitan:vanilla_cake": "abnormals_delight:vanilla_cake_slice",
+    "neapolitan:chocolate_cake": "abnormals_delight:chocolate_cake_slice",
+    "neapolitan:strawberry_cake": "abnormals_delight:strawberry_cake_slice",
+    "neapolitan:banana_cake": "abnormals_delight:banana_cake_slice",
+    "neapolitan:mint_cake": "abnormals_delight:mint_cake_slice",
+    "neapolitan:adzuki_cake": "abnormals_delight:adzuki_cake_slice",
+    "farmersrespite:coffee_cake": "farmersrespite:coffee_cake_slice",
+    "createaddition:chocolate_cake": "abnormals_delight:chocolate_cake_slice",
+    "createaddition:honey_cake": "create_central_kitchen:honey_cake_slice",
+    "fruitsdelight:fig_pudding": "fruitsdelight:fig_pudding_slice",
+    "fruitsdelight:mangosteen_cake": "fruitsdelight:mangosteen_cake"
+  },
+  "reassemble": {
+    "brewinandchewin:flaxen_cheese_wheel": "brewinandchewin:flaxen_cheese_wedge",
+    "brewinandchewin:scarlet_cheese_wheel": "brewinandchewin:scarlet_cheese_wedge",
+    "hearthandharvest:goat_cheese_wheel": "hearthandharvest:goat_cheese_slice",
+    "veggiesdelight:carrot_cake": "veggiesdelight:carrot_cake_slice",
+    "oceanic_delight:sponge_cake": "oceanic_delight:sponge_cake_slice"
+  }
 }

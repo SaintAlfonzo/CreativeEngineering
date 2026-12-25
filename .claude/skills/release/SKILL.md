@@ -48,8 +48,9 @@ release); **Distant Horizons settings are player config**, never pushed after 1.
    - mark plans whose rows are all Complete as closed;
    - `python3 tools/cleanup_check.py --report feature_writeup/status/cleanup_<date>.md`: every remaining warning is
      listed there with a reason; hand the list to the owner.
-3. **Stage**: `python3 tools/build_deploy.py --notes "..."` (add `--version X`, `--config full`, `--mode install`
-   only when asked). Report the preflight warnings and the `- Payload:` line of `deploy/DEPLOY_LOG.md`.
+3. **Stage**: `python3 tools/build_deploy.py --notes "..."` (add `--version X`, `--mode install`
+   only when asked). Configs ship split by default (`--config split`: early configs in `config/`, the rest in
+   `pack_config/`, applied at start; [deploy.md](../../../feature_writeup/deploy.md)); `--config full` only when asked. Report the preflight warnings and the `- Payload:` line of `deploy/DEPLOY_LOG.md`.
 4. **Optional scratch boot** of `deploy/latest/` only if the user asks (memory `scratch-server-verify`).
 5. **User copies the payload** and runs `sh apply.sh server|client <folder>`. Then, on their word only:
    `python3 tools/build_deploy.py --snapshot [VER] [--target server|client] [--date ...]`. This freezes
