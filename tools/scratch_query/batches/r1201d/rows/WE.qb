@@ -37,16 +37,16 @@ look the gap between the FTB Quests load line and Done is about 13 s shorter tha
 # r1120lr batch fault: WorldEdit ignores commands from the perfBot session (no reply, nothing placed), so the // half is a client row (a real player); the set / replace / undo path through the API is checked server side by /wetest in SQ-WE-03 ("[wetest] PASS SQ-WE-02 set|replace|undo")
 > gamemode creative
 > forceload add 0 0 15 15
-> /pos1 0,-60,0
-> /pos2 15,-50,15
-> /set oak_stairs[facing=east,half=top]
+> //pos1 0,-60,0
+> //pos2 15,-50,15
+> //set oak_stairs[facing=east,half=top]
 do {"wait": 40}
 > cdevtest count 0 -60 0 15 -50 15 minecraft:oak_stairs
 > cdevtest state 3 -55 3
-> /replace oak_stairs[facing=east,half=top] stone
+> //replace oak_stairs[facing=east,half=top] stone
 do {"wait": 40}
 > cdevtest count 0 -60 0 15 -50 15 minecraft:stone
-> /set air
+> //set air
 do {"wait": 40}
 > cdevtest count 0 -60 0 15 -50 15 minecraft:oak_stairs
 expect verb=state pos=3,-55,3 state="minecraft:oak_stairs\[facing=east,half=top
@@ -55,7 +55,7 @@ expect verb=count block=minecraft:stone n=2816\b
 expect verb=count block=minecraft:oak_stairs n=0\b
 reject (?i)exception
 reject \[cdevtest\] .*done=0
-look a `> /pos1` line is typed as `//pos1` by the player (WorldEdit's double-slash commands); the replies name the region and the changed block counts
+look the replies name the region and the changed block counts
 
 ## SQ-WE-03 | WorldEdit copy / paste / undo / redo through the API (the `//` commands by a player: s3_skip.md)
 @group A
