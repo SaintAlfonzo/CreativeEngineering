@@ -48,6 +48,16 @@ cost about 0.009 ms of a 50 ms tick. The feature is built and on.
 
 Answer:
 
+**Q4. Refresh the food diversity table and the food diary list?** A test run of all 69 generators on 2026-12-25 found two player-visible
+tables behind the recipes. Neither is changed yet.
+- Diversity values (`tools/food_diversity.py`, last written 2026-12-10): 249 foods change and 46 new foods get a value. Largest moves:
+  cookies 2.2 -> 1.0 (Gingerbread Man 0.7), Kebab Wrap 3.2 -> 2.3, Golden Pumpkin Pie 3.5 -> 4.6, Strawberry Scones 1.1 -> 1.8.
+- Drinks left out of the Apple Pie food diary (`tools/gen_sol_drink_blacklist.py`): 19 smoothies and lemonades, Hot Cocoa and Strong Hot
+  Cocoa join the other 162 entries, Ghast Brew leaves. Best answered with L1, which decides which of these drinks still feed you.
+- Recommendation: take the diversity values as computed; take the drink list after L1.
+
+Answer:
+
 ## Lists to mark
 
 Six lists (ruling S4: nothing is cut, built or changed until marked). Each line has the value now, a proposed value and

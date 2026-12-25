@@ -60,9 +60,6 @@ NO_DESCRIPTION = {("alexsmobs", "power_down")}
 # (display name set directly via .displayName(Text.of(...)) or a Java Component).
 # key: "mod:path" -> display name to use when generating the placeholder text.
 EXTRA_EFFECTS = {
-	# Creative Brewing's own effect: name and description ship in the CB jar (assets/creativebrewing/lang, plan_cb_publish
-	# M3), which lang_index reads from mods/, so this row only matters before that jar is installed.
-	"creativebrewing:magic_resistance": "Magic Resistance",
 	# Everything Copper ships no name for it (effects.md F1); the placeholder still needs a key to sit on.
 	"everythingcopper:copper_poisoning": "Copper Poisoning",
 }

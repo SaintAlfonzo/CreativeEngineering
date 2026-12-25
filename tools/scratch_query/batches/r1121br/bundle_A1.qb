@@ -151,7 +151,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @feature creative_engineering creative_split
 @group A
 @commands Same save: `/data get block` the chest; `/summon minecraft:tnt ~ ~ ~ {Fuse:1}` near the bot, then count `creativeatmosphere:shrapnel` entities over 5 ticks
-@pass Wooden water bucket, sawblade and sawdust keep their ids and NBT; shrapnel pieces per TNT = `[shrapnel] count` in `creativecompat-common.toml` (24 in the pack config; 12 when the save prep set it)
+@pass Wooden water bucket, sawblade and sawdust keep their ids and NBT; shrapnel pieces per TNT = `[shrapnel] count` in `creativeatmosphere-common.toml` (24 in the pack config; 12 when the save prep set it)
 @fails Compat shrapnel registry not created (`ShrapnelEntities`); config not read. r1120nv batch fault: shrapnel moved to Creative Compat (`creativeatmosphere:shrapnel`), the row counted `creativeengineering:shrapnel`
 @jars creativecommon creativeengineering
 @sources feature_writeup/creative_engineering.md feature_writeup/creative_split.md
@@ -168,7 +168,7 @@ pace 0.05
 > cdevtest entities 8 -60 8 24 type=creativeatmosphere:shrapnel
 pace 2
 waitlog \[cdevtest\] verb=entities done= 30
-shell c=$(awk '/^\[shrapnel\]/{f=1;next} /^\[/{f=0} f && $1=="count"{print $3}' config/creativecompat-common.toml); echo "config count=$c"; grep -qE "verb=entities n=$c( |$)" logs/latest.log
+shell c=$(awk '/^\[shrapnel\]/{f=1;next} /^\[/{f=0} f && $1=="count"{print $3}' config/creativeatmosphere-common.toml); echo "config count=$c"; grep -qE "verb=entities n=$c( |$)" logs/latest.log
 > kill @e[type=creativeatmosphere:shrapnel]
 > forceload remove 0 0 15 15
 reject \[cdevtest\] .*(done=0|error=)

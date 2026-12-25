@@ -115,7 +115,7 @@ look one fluid (Create liquid experience); no Cycle, Stockpile, Recovery: checke
 @family server/data/gear
 @group A
 @commands Same save: `/data get` the chest with the skinned backpack and the player inventory (tier shield, stepstool in the Curios feet slot); `/give` each tier shield; `/dumptags` item `creativeengineering:stepstools`, `curios:feet`, `creativeengineering:dragon_gear`, `creativeengineering:elytra_chestplates`, `creativeengineering:bonemeal_charms`
-@pass `creativeequipment:copper_shield` .. `dragon_shield` exist; tag sizes equal the baseline of the 2026-11-23 boot (r1123cd): stepstools 16, dragon_gear 17, elytra_chestplates 1, bonemeal_charms 1 (the r1106 boot 1 lists are not kept). Dropped 2026-11-23, no steps and no old-save build: the NBT half (skinned backpack chest and player inventory of the old save read with `/data get`)
+@pass `creativeequipment:copper_shield` .. `dragon_shield` exist; tag sizes equal the baseline of the 2026-11-23 boot (r1123cd): stepstools 16, dragon_gear 15 (the Dragon Anvil and Air Brake have no durability), elytra_chestplates 2 (Tarantula Hawk Elytra), bonemeal_charms 1 (the r1106 boot 1 lists are not kept). Dropped 2026-11-23, no steps and no old-save build: the NBT half (skinned backpack chest and player inventory of the old save read with `/data get`)
 @fails ids registered under the wrong namespace; tag script missing from the jar tree
 @reviewed 2026-11-23
 @code config/creativeequipment-common.toml development/creativeEquipment/build.gradle development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CreativeEquipment.java development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/EquipmentMixinPlugin.java development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/compat development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin development/creativeEquipment/src/main/resources development/creativeMagic/build.gradle development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/CreativeMagic.java development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/MagicMixinPlugin.java development/creativeMagic/src/main/resources kubejs/data/creativeequipment/kubejs/equipment kubejs/data/creativeequipment/kubejs/other
@@ -129,11 +129,11 @@ expect verb=reg kind=item id=creativeequipment:copper_shield
 expect verb=reg kind=item id=creativeequipment:dragon_shield
 expect verb=tag kind=item tag=creativeequipment:stepstools n=16\b
 expect verb=tag kind=item tag=curios:feet .*ids=\S*creativeequipment:\w+_stepstool
-expect verb=tag kind=item tag=creativeequipment:dragon_gear n=17\b
-expect verb=tag kind=item tag=creativeequipment:elytra_chestplates n=1\b
+expect verb=tag kind=item tag=creativeequipment:dragon_gear n=15\b
+expect verb=tag kind=item tag=creativeequipment:elytra_chestplates n=2\b
 expect verb=tag kind=item tag=creativeequipment:bonemeal_charms n=1\b
 reject verb=\S+ .*done=0
-look tag sizes 16 / 17 / 1 / 1 as printed; a larger count after a gear addition means update the baseline (2026-11-23)
+look tag sizes 16 / 15 / 2 / 1 as printed; a larger count after a gear addition means update the baseline (2026-11-23)
 ## SQ-CEQ-02 | bone meal charm refund (dragon hoe in the off hand); bottled air underwater (shield block and air brake glide: client)
 @family server/player/gear
 @group A

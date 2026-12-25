@@ -649,7 +649,7 @@ look held and set effects present (compare tool_effects / armor_effects rows for
 @feature creative_engineering creative_split
 @group A
 @commands `/summon minecraft:tnt ~ ~ ~ {Fuse:1}`, then count `creativeatmosphere:shrapnel` entities over 5 ticks. The chest half (wooden water bucket, sawblade, sawdust carried from the 1.1.09 save) is dropped: it needs the carried save, and old-id carry-over tests are dropped (owner, 2026-11-30; as SQ-CEN-02, superseded 2026-11-18)
-@pass Shrapnel pieces per TNT = `[shrapnel] count` in `creativecompat-common.toml` (24 in the pack config; 12 when the save prep set it)
+@pass Shrapnel pieces per TNT = `[shrapnel] count` in `creativeatmosphere-common.toml` (24 in the pack config; 12 when the save prep set it)
 @fails Compat shrapnel registry not created (`ShrapnelEntities`); config not read. r1120nv batch fault: shrapnel moved to Creative Compat (`creativeatmosphere:shrapnel`), the row counted `creativeengineering:shrapnel`
 @jars creativecommon creativeengineering
 @sources feature_writeup/creative_engineering.md feature_writeup/creative_split.md
@@ -666,7 +666,7 @@ pace 0.05
 > cdevtest entities 8 -60 8 24 type=creativeatmosphere:shrapnel
 pace 2
 waitlog \[cdevtest\] verb=entities done= 30
-shell c=$(awk '/^\[shrapnel\]/{f=1;next} /^\[/{f=0} f && $1=="count"{print $3}' config/creativecompat-common.toml); echo "config count=$c"; grep -qE "verb=entities n=$c( |$)" logs/latest.log
+shell c=$(awk '/^\[shrapnel\]/{f=1;next} /^\[/{f=0} f && $1=="count"{print $3}' config/creativeatmosphere-common.toml); echo "config count=$c"; grep -qE "verb=entities n=$c( |$)" logs/latest.log
 > kill @e[type=creativeatmosphere:shrapnel]
 > forceload remove 0 0 15 15
 reject \[cdevtest\] .*(done=0|error=)
