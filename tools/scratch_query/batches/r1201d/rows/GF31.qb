@@ -92,13 +92,17 @@ reject Unknown or incomplete command
 > cdevtest makes create_dd:rose_planks
 > cdevtest makes create_dd:rubber_planks
 > cdevtest makes create_dd:spirit_planks
-> cdevtest tagsof create_dd:rose_log
+> cdevtest reg item ^create_dd:(rose|rubber)_log$
+> cdevtest tagsof create_dd:rubber_log
 > cdevtest makes create_dd:smoked_planks
 expect verb=makes item=create_dd:rose_planks n=0
 expect verb=makes item=create_dd:rubber_planks n=0
 expect verb=makes item=create_dd:spirit_planks n=0
 # item tags only since r1118 (judge-8, 2026-11-18): removed items lose item tags (removed_item_tags.js); block tags stay, the blocks never generate
-reject verb=tagsof id=create_dd:rose_log .*item_tags=(?!-)\S
+# rose is never registered since 2026-12-11 (perf.md 11.4): its id reads as the oak log's, so the tag strip is read on rubber
+reject verb=reg kind=item id=create_dd:rose_log
+expect verb=reg kind=item id=create_dd:rubber_log
+reject verb=tagsof id=create_dd:rubber_log .*item_tags=(?!-)\S
 reject verb=makes item=create_dd:smoked_planks n=0
 kjsreject (removed_woods\.js).*(Error|error)
 look smoked planks keep their own recipe (RW-23); the JEI half is RW-28 in the client block
