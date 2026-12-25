@@ -206,6 +206,8 @@ look the cacciatore chicken slot reads minecraft:chicken / farmersdelight:chicke
 > cdevtest reg item canned_mhadjeb
 > cdevtest reg item canned_pickled_pickles
 > cdevtest makes creativedelight:canned_pickled_pickles
+> cdevtest rdetail canned_pickled_pickles
+expect verb=rdetail id=\S*canned_pickled_pickles
 expect verb=reg kind=item regex=canned_mhadjeb n=0\b
 expect verb=reg kind=item id=creativedelight:canned_pickled_pickles
 expect verb=makes item=creativedelight:canned_pickled_pickles n=[1-9]

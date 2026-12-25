@@ -129,11 +129,14 @@ sleep 3
 > setblock 200 -60 500 largemeals:omurice_block
 > pbot spawn lg7 200 -60 503 minecraft:overworld survival
 > pbot hold lg7 minecraft:bowl 5
-repeat 5
+repeat 4
 > pbot use lg7 200 -60 500 up
 end
+> cdevtest state 200 -60 500
+expect verb=state pos=200,-60,500 state="?largemeals:omurice_block\[\S*servings=0
+> pbot use lg7 200 -60 500 up
+> cdevtest state 200 -60 500
 > clear lg7 largemeals:omurice 0
-> data get block 200 -60 500
 expect Found 4 matching item
 # r1213b: the 5th use drops a bowl item by the block; the break reads count it unless it is gone
 > kill @e[type=minecraft:item,x=190,y=-62,z=490,dx=20,dy=8,dz=20]
@@ -200,6 +203,10 @@ reject \[cdevtest\] verb=\S+ .*error=
 @from batches/r1102b/s3_A.qb
 @reviewed 2026-12-08
 > cdevtest makes largemeals
+> cdevtest rdetail omurice_block_sequenced_assembly
+> cdevtest rdetail mushroom_pot_pie_block_sequenced_assembly
+> cdevtest rdetail roasted_mutton_rack_block_sequenced_assembly
+count verb=rdetail id=creativedelight:createsequencedassembly/\S+_block_sequenced_assembly part=start value=\S*minecraft:bowl == 3
 count verb=makes id=creativedelight:\S*_manual_only result=largemeals: == 13
 count verb=makes id=creativedelight:createsequencedassembly/\S+ result=largemeals: == 3
 look 4 soups, 6 meals and desserts, 3 feasts among the manual_only ids; the assemblies start on a bowl

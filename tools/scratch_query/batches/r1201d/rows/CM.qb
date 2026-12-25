@@ -313,7 +313,7 @@ reject verb=\S+ .*done=0
 @family server/player/food
 @group A
 @commands boot with current kubejs
-@pass latest.log has `[placeable] ... placeable_on_coaster=` with the new count and no `not item ids` warning; a Coaster accepts `vinery:red_wine`, `farmersdelight:hamburger`, `farmersrespite:long_black_tea`, refuses `fruitsdelight:apple_jelly`, `goldenfood:golden_cookie`
+@pass latest.log has `[placeable] ... placeable_on_coaster=` with the new count and no `not item ids` warning; a Coaster accepts `vinery:red_wine`, `farmersdelight:cooked_rice`, `vintagedelight:honey_jar` (Display Delight foods and Farmer's Respite drinks are off the coaster since 2026-12-24, AL-93), refuses `fruitsdelight:apple_jelly`, `goldenfood:golden_cookie`
 @fails kitchen.md 2.3, KT-20 (client half KT-19)
 @from batches/r1031/a1_world.qb
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1101 p1_server / r1031 a1_world bot row
@@ -327,9 +327,9 @@ sleep 3
 > tp qa 9 -60 -3
 > pbot hold qa vinery:red_wine
 > pbot use qa 5 -60 -5 up
-> pbot hold qa farmersdelight:hamburger
+> pbot hold qa farmersdelight:cooked_rice
 > pbot use qa 7 -60 -5 up
-> pbot hold qa farmersrespite:long_black_tea
+> pbot hold qa vintagedelight:honey_jar
 > pbot use qa 9 -60 -5 up
 > pbot hold qa fruitsdelight:apple_jelly
 > pbot use qa 11 -60 -5 up
@@ -353,6 +353,14 @@ look the first three coasters hold their item in the block entity data, the last
 > cdevtest makes fruitsdelight:cranberry_muffin
 > cdevtest makes veggiesdelight:sweet_potato_cupcake
 > cdevtest rdetail jam_jar max=300
+> cdevtest makes vintagedelight:sweet_berry_jam_bottle
+expect verb=makes item=vintagedelight:sweet_berry_jam_bottle n=0\b
+> cdevtest makes vintagedelight:glow_berry_jam_bottle
+expect verb=makes item=vintagedelight:glow_berry_jam_bottle n=0\b
+> cdevtest makes vintagedelight:pepper_jam_bottle
+expect verb=makes item=vintagedelight:pepper_jam_bottle n=0\b
+> cdevtest makes vintagedelight:relish_bottle
+expect verb=makes item=vintagedelight:relish_bottle n=0\b
 reject id=farmersdelight:cooking\S* result=(fruitsdelight:blueberry_muffin|fruitsdelight:cranberry_muffin|veggiesdelight:sweet_potato_cupcake)\*
 expect creativedelight:farmersdelightcooking/green_grape_jam_jar
 expect creativedelight:farmersdelightcooking/red_grape_jam_jar
@@ -369,6 +377,8 @@ reject verb=\S+ .*done=0
 @reviewed 2026-11-16
 > cdevtest rdetail chicken_sandwich
 > cdevtest rdetail moredelight max=300
+> cdevtest rdetail canned_bread
+expect verb=rdetail id=\S*canned_bread
 expect farmersdelight:.*chicken_sandwich
 look chicken sandwich and the More Delight slice sandwiches list #forge:bread (rdetail shows the first 3 breads); bread_slice cutting and canned_goods:canned_bread keep their own input
 kjsreject (bread_recipes\.js|jams\.js).*(Error|error)
