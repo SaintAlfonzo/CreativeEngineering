@@ -32,6 +32,9 @@ shape and report tool: [jei_ordering.md](jei_ordering.md) 10 to 12. Section 2 he
 | R16 | "create atmosphere should fit in environmental/equipment/cosmetic/resources, not magic" | Witch hats to cosmetics, heat treated glass to resources (first guess) | 2026-12-25 | chat |
 | R17 | "this is 1.4.0" | All rows of the plan are version 1.4.0 | 2026-12-25 | chat |
 | R18 | "creative players shouldnt see technical or admin blocks in jei if not admins" | Technical and admin: operators only. Creative items: creative players and operators. Changes `jei-coverage #39` | 2026-12-25 | chat |
+| R19 | wood grouping: "player config option, by form default" | Player option: wood by form (default) or by wood type | 2026-12-25 | prompt |
+| R20 | colored sets: "player config option, by color by default" | Player option: colored materials by color (default) or by material | 2026-12-25 | prompt |
+| R21 | finished food: "By dish type" | Food, then drinks, each grouped by dish type across mods | 2026-12-25 | prompt |
 
 ## 1. What has to change in code
 
@@ -55,7 +58,7 @@ Top to bottom is JEI order. "Home of" is the fallback (R11); the full list is th
 | 1 | gear | one-off equipment, incl. maps, compasses, keys and other info tools; then material sets, start to endgame | Immersive Armors, Dragon Loot, Construction Wand |
 | 2 | guns | guns, gun parts in use, upgrades and ammunition | Old Guns |
 | 3 | arrows | arrows and fletching, without tipped arrows | Nock Enough Arrows |
-| 4 | wood | planks and main derivatives; saplings; logs, stripped logs, wood; leaves; specific derivatives | none |
+| 4 | wood | planks and main derivatives; saplings; logs, stripped logs, wood; leaves; specific derivatives. By form or by wood type (R19) | none |
 | 5 | resources | general overworld, small chains together (dyes); heat treated glass; basic fluids near the top; mob drops (above ground, then below: passive, hostile, boss); mining (non-metal) | Geode+ |
 | 6 | metal | main chain, one full metal at a time; then decorative metal chain in the same metal order | Everything Is Copper |
 | 7 | nether_materials | | Netherless, Fortune on Netherite |
@@ -68,13 +71,13 @@ Top to bottom is JEI order. "Home of" is the fallback (R11); the full list is th
 | 14 | utility | workstations, storage, other utility | vanilla leftovers, drawers |
 | 15 | engineering | redstone (basic first, then by mod); Create with trains, without decor; IE; PneumaticCraft; computing with storage; multiblocks beside their mod's machines; engineering fluids near production | Create addons, IE, AE2, Project Red |
 | 16 | farming | functional farming tools; crop chains by crop | Botany Pots |
-| 17 | food | tools and equipment; ingredients (non-crop, with milk); produce chains by crop; finished food, then drinks | Creative Delight members, Vinery, Brewin' |
+| 17 | food | tools and equipment; ingredients (non-crop, with milk); produce chains by crop; finished food, then drinks, by dish type (R21): breads, sandwiches, soups and stews, meals, pies and cakes, sweets, feasts, cans; juices, teas and coffee, alcohol | Creative Delight members, Vinery, Brewin' |
 | 18 | environment | natural things that are not vegetation | Immersive Weathering |
 | 19 | vegetation | overworld (flowers, other non-sapling, non-leaf), nether, end | Floral Enchantment, Myrtrees |
 | 20 | earth | stone and dirt: main; variety; decor variants in the same order | none |
 | 21 | nether_earth | main, variety, decor | none |
 | 22 | end_earth | main, variety, decor | none |
-| 23 | building_sets | colored, crafted and misc material sets: block, stairs, slab, wall. Framed and copycat: matching shapes as (framed, copycat) pairs, then other framed, then other copycat | Architect's Palette, Create Deco, Framed Blocks |
+| 23 | building_sets | colored, crafted and misc material sets: block, stairs, slab, wall. Framed and copycat: matching shapes as (framed, copycat) pairs, then other framed, then other copycat. Colored materials by color or by material (R20) | Architect's Palette, Create Deco, Framed Blocks |
 | 24 | decor | furniture, doors and fences not placed earlier, paintings, armor stands, item frames | furniture mods, Every Compat |
 | 25 | train_decor | | Bells & Whistles |
 | 26 | oxidized | every oxidized and waxed item and block, in clean-copper order | Creative Oxidation |
@@ -135,6 +138,13 @@ Each fill step is checked off-game against the item dumps (ids exist, no conflic
 
 `jei-ordering #16`: split the operator-only item tag used by Creative Atmosphere's `OperatorOnlyJEI` into
 technical and admin (permission level 2+) and creative (creative mode or level 2+). Independent of steps 1 to 7.
+
+## Player options (R19, R20)
+
+`jei-ordering #17`: two options in Creative Compat's client config under `[jei]`: `woodGrouping` (`form` default,
+`wood`) and `colorGrouping` (`color` default, `material`). The sorter reads them and orders within the wood and
+building set sections, so tags and section membership do not change. A changed value re-sorts JEI. Built with step 1
+(sort modes) and used in steps 3 and 5.
 
 ## Later, not in this plan
 
