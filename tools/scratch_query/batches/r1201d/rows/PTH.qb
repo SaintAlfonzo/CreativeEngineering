@@ -1230,10 +1230,10 @@ expect \[cdevtest\] verb=tag kind=entity tag=creativeatmosphere:passthrough_exem
 reject \[cdevtest\] verb=tag kind=entity tag=creativeatmosphere:passthrough_exempt/layers n=\d+ ids=(\S*,)?minecraft:fox(,|$)
 reject \[cdevtest\] verb=tag .*error=
 
-## SQ-PTH-22 | rope tomatoes 3x3 age 0 center -0.5; budding age 1 none, age 2 -0.25; coffee stem age 0 -0.25; taiga grape bush -0.64
+## SQ-PTH-22 | rope tomatoes 3x3 age 0 center -0.5; budding age 1 -0.094 (young crops slow by growth stage, ruling S23), age 2 -0.25; coffee stem age 0 -0.25; taiga grape bush -0.64
 @group A
 @commands A zombie standing in each of: a 3x3 block of supplementaries rope tomatoes at age 0, FD budding tomatoes age 1 and age 2, a Farmer's Respite coffee stem age 0, a Vinery taiga grape bush; read the modifier each (`/attribute @e[type=zombie,limit=1,sort=nearest] minecraft:generic.movement_speed modifier value get <uuid>`)
-@pass rope tomatoes center -0.5 (dense, age ignored); budding age 1 none, age 2 -0.25; coffee age 0 -0.25; taiga grape bush -0.64
+@pass rope tomatoes center -0.5 (dense, age ignored); budding age 1 -0.094 (young crops slow by growth stage, ruling S23), age 2 -0.25; coffee age 0 -0.25; taiga grape bush -0.64
 @fails `passthrough_growth_any` members; `PassThrough.grown` (growth_any check before the age rule)
 @from batches/r1115/pth_a1.qb passed
 # self-contained since r1118 (judge-10, 2026-11-18): forceload (rows here had no loaded chunks: "That position is not loaded")
@@ -1263,7 +1263,7 @@ sleep 3
 > execute if block 1001 -60 1160 supplementaries:rope_tomatoes run say PTH22-rt-there
 > execute if block 1014 -60 1160 farmersrespite:coffee_stem run say PTH22-coffee-there
 expect \[zpth\] mod z22a .* mod=-0\.500
-expect \[zpth\] mod z22b .* mod=none
+expect \[zpth\] mod z22b .* mod=-0\.094
 expect \[zpth\] mod z22c .* mod=-0\.250
 expect \[zpth\] mod z22d .* mod=-0\.250
 expect \[zpth\] mod z22e .* mod=-0\.640

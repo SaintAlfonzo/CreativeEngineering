@@ -112,7 +112,7 @@ pace 1
 look z18a hp 20 -> lower (0.5 per hit), z18b (1.0 per hit), z18c/z18d 20; all mod=-0.550
 
 
-## SQ-PTH-22 | rope tomatoes 3x3 age 0 centre -0.5; budding age 1 none, age 2 -0.25; coffee stem age 0 -0.25; taiga grape bush -0.64
+## SQ-PTH-22 | rope tomatoes 3x3 age 0 centre -0.5; budding age 1 -0.094 (young crops slow by growth stage, ruling S23), age 2 -0.25; coffee stem age 0 -0.25; taiga grape bush -0.64
 @family server/entities/gameplay
 @feature blockrunner
 > fill 999 -61 1159 1020 -61 1161 minecraft:farmland
@@ -137,7 +137,7 @@ sleep 3
 > execute if block 1001 -60 1160 supplementaries:rope_tomatoes run say PTH22-rt-there
 > execute if block 1014 -60 1160 farmersrespite:coffee_stem run say PTH22-coffee-there
 expect \[zpth\] mod z22a .* mod=-0\.500
-expect \[zpth\] mod z22b .* mod=none
+expect \[zpth\] mod z22b .* mod=-0\.094
 expect \[zpth\] mod z22c .* mod=-0\.250
 expect \[zpth\] mod z22d .* mod=-0\.250
 expect \[zpth\] mod z22e .* mod=-0\.640

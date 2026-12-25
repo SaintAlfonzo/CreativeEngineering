@@ -140,7 +140,7 @@ reject \[cdevtest\] verb=\S+ done=0
 @reviewed 2026-11-23
 @from batches/r1113/c4_a.qb
 shell cd $INST && grep -rn "Empty Terrarium\|Large Flower Box\|Smooth Tinted Glass" kubejs/assets development/*/src/main/resources 2>/dev/null | cut -c1-220 | head -20; grep -rn "refinedgelatin.*Gelatin" kubejs/assets development/*/src/main/resources 2>/dev/null | cut -c1-200 | head -5
-look block.redeco.jar = Empty Terrarium; Supplementaries flower box = Large Flower Box; tinted framed glass = Smooth Tinted Glass (three variants); refined gelatin keeps its id with the name Gelatin: `item.hostiledelight.refinedgelatin = 'Gelatin'` in kubejs/assets/creativedelight/kubejs/hostiledelight/names.js (single quotes; shell output)
+look block.redeco.jar = Empty Terrarium; Supplementaries flower box = Large Flower Box; tinted framed glass = Smooth Tinted Glass (three variants); refined gelatin keeps its id with the name Gelatin: `e.renameItem(i.refinedgelatin, 'Gelatin')` in kubejs/assets/creativedelight/kubejs/hostiledelight/names.js (single quotes; shell output)
 
 ## SQ-GAP-07 | planting rules: pineapple and tea on farmland, rich soil farmland, fertile soil; grape seeds off farmland
 @family server/player/farming

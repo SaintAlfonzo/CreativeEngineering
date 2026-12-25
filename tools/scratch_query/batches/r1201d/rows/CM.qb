@@ -460,7 +460,7 @@ reject verb=\S+ .*done=0
 look each takes #forge:raw_fishes/calamari (seafood_skewer, squid_and_pickles: #forge:cooked_fishes/calamari); rdetail lists the tag's first items, so a calamari item there = PASS, a tentacle = FAIL
 reject verb=\S+ .*done=0
 
-## SQ-CM-33 | (server half) no tag error naming the Storage Delight JEI tag; the tag holds the 230 blocks (140 + 90 half cabinets)
+## SQ-CM-33 | (server half) the 230 Storage Delight blocks exist and the old JEI tag is gone (their order is a node of jei/order.js)
 @group A
 @commands boot; JEI item list (client)
 @pass the 230 Storage Delight blocks sit together in wood order (oak, spruce, birch, jungle, acacia, dark oak, mangrove, crimson, warped, bamboo); no tag error naming `creativecommon:jei/storage_delight`
@@ -470,8 +470,10 @@ reject verb=\S+ .*done=0
 # id fix: the tag is creativecompat:jei/storage_delight since the 2026-11-09 namespace move (row says creativecommon:)
 bootreject (?i)(error|fail|unknown|invalid|missing).*(creativecompat|creativecommon|creativeengineering):jei/storage_delight
 > cdevtest tag item creativecompat:jei/storage_delight
-waitlog verb=tag kind=item tag=creativecompat:jei/storage_delight n= 30
-expect verb=tag kind=item tag=creativecompat:jei/storage_delight n=230
+> cdevtest reg item ^storagedelight:
+waitlog verb=reg kind=item regex=\S+ n= 30
+expect verb=tag kind=item tag=creativecompat:jei/storage_delight n=0
+expect verb=reg kind=item regex=\^storagedelight: n=230
 look client half (JEI item list in wood order) stays open: CQ row / client run
 reject verb=\S+ .*done=0
 
