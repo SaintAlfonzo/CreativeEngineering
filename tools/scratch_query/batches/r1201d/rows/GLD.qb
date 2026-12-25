@@ -194,7 +194,7 @@ look canned_goods version 1.19.2-3-ce-19.2-01 in the debug.log mod list, found b
 @feature cans
 @group A
 @commands Boot 2: `/give @p canned_goods:canned_beef`, `canned_goods:empty_can`, `canned_goods:crushed_empty_can`, one generated can (`creativeengineering:` id from `can_types.json`); `grep -E "\[cans\] registered" logs/kubejs/startup.log`; `/kubejs hand` on a Canned Goods can
-@pass Items exist; `[cans] registered 277` (r1103; or the current count); servings NBT and tags `#creativedelight:cans/servings/*` on the held can
+@pass Items exist; `[cans] registered 277` (r1103; or the current count); tags `#creativedelight:cans/servings/*` on the generated can; full cans carry no servings NBT (cans.md: `CanServings` is set on opened cans only)
 @fails `canned_goods:` ids missing: member not nested or disabled in `creativedelight-common.toml` `[members]`
 @from batches/r1103/sA_2.qb
 @reviewed 2026-11-16
@@ -221,7 +221,7 @@ expect verb=pbot.inv bot=sacng slot=\d+ item=creativedelight:canned_beetroot\*
 expect verb=tagsof id=creativedelight:canned_beetroot .*item_tags=\S*creativedelight:cans/servings/
 shell grep -hE "\[cans\] registered" logs/kubejs/startup.log | head -3
 > pbot remove sacng
-look "[cans] registered N" (228 in r1102b, or the current count); servings NBT on the held cans in the Inventory line
+look "[cans] registered N" (299 on 2026-12-25, or the current count); the held full cans in the Inventory line carry no servings NBT
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-CNG-03 | old world: the dyed golem keeps 11b, the other 14b

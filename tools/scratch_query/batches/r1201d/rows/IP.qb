@@ -196,7 +196,7 @@ look about 4 ash from 16 planks (25% each, ash may itself burn later); the block
 ## SQ-IP-20 | skimmers rest on top of snow layers, planks sink into them as before
 @group A
 @commands `setblock 340 -60 300 snow[layers=3]`, same at 342; summon `oak_leaves` over 340 and `oak_planks` over 342 2 blocks up; read Pos after 4 s
-@pass leaves at -59.625 (the layer's outline top, 3/8); planks at -59.875 (Snow! Real Magic's thinner collision, 1/8 for 3 layers; -59.75 without Snow! Real Magic); `[item_physics] skimOnLayers = false` puts the leaves with the planks (not driven)
+@pass leaves at -59.625 (the layer's outline top, 3/8); planks at -59.75 (vanilla collision, 1/4 for 3 layers: the pack ships `snowrealmagic-common.toml` `thinnerBoundingBox = false`, snow_real_magic.md F1); `[item_physics] skimOnLayers = false` puts the leaves with the planks (not driven)
 @fails leaves with the planks: `ItemSurfaceFloat.after` not reached in the air (the updatePre inject must be RETURN, not TAIL; item-physics #9), `sinkable` false for the snow layer, or the leaves are not in `physics/skims`
 > forceload add 336 296 346 304
 sleep 2
@@ -209,11 +209,11 @@ sleep 4
 > data get entity @e[tag=ip20l,limit=1] Pos[1]
 > data get entity @e[tag=ip20p,limit=1] Pos[1]
 > execute as @e[tag=ip20l] at @s if entity @s[y=-59.64,dy=0.03] run say IP20 leaves on top
-> execute as @e[tag=ip20p] at @s if entity @s[y=-59.89,dy=0.03] run say IP20 planks in the snow
+> execute as @e[tag=ip20p] at @s if entity @s[y=-59.76,dy=0.02] run say IP20 planks in the snow
 > forceload remove 336 296 346 304
 expect IP20 leaves on top
 expect IP20 planks in the snow
-look planks about -59.875 (Snow! Real Magic collision; -59.75 without it)
+look planks about -59.75 (thinnerBoundingBox off)
 
 ## SQ-IP-21 | fire: firework rocket pops without block damage, ice burns, iron ingot survives a campfire
 @family server/jarsets/gameplay

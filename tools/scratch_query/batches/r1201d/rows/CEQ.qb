@@ -202,7 +202,7 @@ expect verb=recipes text=creativeequipment: n=\d{3}
 # step line, so the toml amounts are checked here (a toml change updates these four numbers)
 count felsic_helmet_sequenced_assembly part=step\d+ serializer=create:filling .*fluids=in:\S+@500mB == 2
 count felsic_sword_sequenced_assembly part=step\d+ serializer=create:filling .*fluids=in:\S+@250mB == 2
-look count about 167 (r1106 SPF-50); end gear, shields, stepstools, archery, bullets, camera bag, backpack skin recipes present under creativeequipment:
+look count about 198 (pack-2026-12-24 dump, 34 of them jeed gear pages); end gear, shields, stepstools, archery, bullets, camera bag, backpack skin recipes present under creativeequipment:
 reject verb=\S+ .*done=0
 
 ## SQ-CEQ-05 | harvest tiers: needs_copper_tool is gone, its blocks need a stone tool; one harvest.js run; a copper pickaxe mines them

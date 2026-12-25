@@ -244,7 +244,7 @@ sleep 3
 waitlog verb=player done= 20
 expect HOP07-lattice-hops$
 expect verb=player name=G .*main=hearthandharvest:hops\*1
-look "Test passed"
+look the HOP07-lattice-hops say line and hops left 1
 
 ## SQ-HOP-08 | hops lattice grows to age 4 in the open at randomTickSpeed 3000 in 15 s; a dark one (stone box, light 0) stays age 1
 @family server/blocks/farming

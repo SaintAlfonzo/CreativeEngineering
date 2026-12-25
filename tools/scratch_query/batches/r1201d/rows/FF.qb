@@ -501,11 +501,12 @@ reject verb=\S+ .*done=0
 > cdevtest rdetail farmersdelight:cooking/beef_stew
 > cdevtest rdetail farmersdelightcooking/potato_soup
 > cdevtest rdetail shepherds_pie_block
+> cdevtest rdetail shepherds_pie_manual_only
 > cdevtest rdetail cutting/potato_slices
 waitlog verb=rdetail id=\S*potato_slices 30
 expect verb=tag kind=item tag=creativedelight:baked_potatoes n=2 ids=.*veggiesdelight:baked_sweet_potato
 expect verb=rdetail id=farmersdelight:cooking/beef_stew serializer=\S+ result=\S+ ingredients=.*(sweet_potato|potato_slices)
-look potato_soup and shepherds_pie_block ingredients list sweet or baked sweet potato; the potato_slices cutting ingredient is minecraft:potato alone
+look potato_soup, shepherds_pie_block and shepherds_pie_manual_only ingredients list sweet or baked sweet potato; the potato_slices cutting ingredient is minecraft:potato alone
 reject verb=\S+ .*done=0
 
 ## SQ-FF-21 | Chorus crate on the Vibrating Table, melon juice mixing, cake base from batter
