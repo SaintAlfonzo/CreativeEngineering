@@ -44,6 +44,7 @@ feature are documented with that feature and only pointed to here.
 | 2.36 | Server start now and then stopped at "Failed to load datapacks" (KubeJS tag events on several threads) | `KubeJSConsoleSourceLineMixin` (Creative Common) | BUILT 2026-12-25, FX-55 |
 | 2.37 | JEI had no Immersive Engineering and Petroleum multiblock pages on a client that joined a server | `IeClientTemplateMixin`, `client/LocalMultiblockTemplates` (Creative Compat, client) | BUILT 2026-12-25, FX-56 |
 | 2.38 | JEI dropped the trade pages of two villager professions without a job site block | `JerVillagerNoPoiMixin` (Creative Compat, client) | BUILT 2026-12-25, FX-57 |
+| 2.39 | The Altimeter icon turned black or showed part of another item after a resource reload | `AltimeterReload`, `AltimeterModelCacheAccessor` (Creative Compat, client) | BUILT 2026-12-25, FX-58 |
 
 - **Pending:** nothing built and unshipped (2.22 went out with 1.0.8, 2026-10-19). FX-01 to FX-20 are new (the entries pointing elsewhere keep their tests
   there). Findings F1 to F6 (section 4); none needs a decision.
@@ -451,6 +452,12 @@ works). Every other character types normally; holding `/` still repeats as in va
   page (two professions in the pack, every launch).
 - **Fix:** no match gives an empty set; the page is drawn without a job site block.
 
+### 2.39 Altimeter icon after a resource reload (`performance-and-server #56`)
+
+- **Before:** Supplementaries builds the Altimeter's models from the item atlas once and keeps them (`AltimeterItemRenderer.MODEL_CACHE`). F3+T,
+  another resource pack or another language makes a new atlas; the old positions then show black or a part of another item.
+- **Fix:** a reload listener empties the cache, the mod fills it again at the next draw.
+
 ## 3. What the pack changes
 
 Every entry above is a Creative Common mixin or class except 2.6 (KubeJS tag script), 2.14 (exposureBackport) and 2.27 (config only). Mixins on
@@ -652,6 +659,7 @@ All in Creative Common `src/main/java/com/SaintAlfonzo/creativeengineering/` unl
 - [ ] **FX-56 Multiblock pages on a server:** join a dedicated server, open JEI for the Crusher and the Pumpjack -> both multiblock pages open;
   no "Found a broken recipe" line in the client log
 - [ ] **FX-57 Villager pages:** open JEI's villager trades -> professions without a job site have a page; no "broken recipe ... VillagerWrapper" line
+- [ ] **FX-58 Altimeter after a reload:** Altimeter in the hotbar and in the JEI list, press F3+T twice -> the icon stays the same each time (CQ-BUG-08)
 
 ## 8. History
 

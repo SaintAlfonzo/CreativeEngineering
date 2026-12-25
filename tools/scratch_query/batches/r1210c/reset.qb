@@ -26,12 +26,12 @@ do {"wait": 40}
 @group client
 do {"screen": "close"}
 do {"cmd": "gamemode creative @s", "allow_fail": true}
-do {"cmd": "tp @s 0 -60 0", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run tp @s 0 -60 0", "allow_fail": true}
 do {"wait": 20}
 do {"macro": "clean_shot"}
 do {"cmd": "gamerule fallDamage false", "allow_fail": true}
 do {"cmd": "kill @e[type=!minecraft:player]", "allow_fail": true}
 do {"cmd": "fill -16 -60 -16 16 -41 16 minecraft:air", "allow_fail": true}
 do {"cmd": "fill -16 -61 -16 16 -61 16 minecraft:grass_block", "allow_fail": true}
-do {"cmd": "tp @s 0 -60 0", "allow_fail": true}
+do {"cmd": "execute in minecraft:overworld run tp @s 0 -60 0", "allow_fail": true}
 do {"wait": 10}

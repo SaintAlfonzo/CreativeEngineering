@@ -10,17 +10,16 @@
 @@date 2026-12-25
 @@reviewed 2026-12-25
 
-## CQ-BUG-08 | Tempad icons stay drawn after a resource reload
+## CQ-BUG-08 | the Altimeter icon stays drawn after a resource reload
 @client true
-@commands Tempad, Chronometer and Screening Device in the hotbar; inventory with the JEI list; F3+T twice
+@commands Altimeter and Tempad in the hotbar; inventory with the JEI list; F3+T twice
 @pass the icons look the same in every picture, no black square in the hotbar or the JEI list
 @fails a sprite drawn before its atlas is back after the reload; item overrides lost on reload
 do {"screen": "close"}
 > gamemode creative
 > clear @s
+> give @s supplementaries:altimeter
 > give @s tempad:tempad
-> give @s tempad:chronometer
-> give @s tempad:screening_device
 do {"wait": "jei"}
 do [{"screen": "inventory"}, {"wait": 20}]
 shot before
@@ -39,4 +38,4 @@ do [{"screen": "inventory"}, {"wait": 20}]
 shot after_2
 do {"screen": "close"}
 > clear @s
-look before against after_1 and after_2: the three icons in the hotbar and the orange Tempad in the JEI list are drawn, none is a black square
+look before against after_1 and after_2: the Altimeter (copper frame) in the hotbar and in the JEI list looks the same, no black square

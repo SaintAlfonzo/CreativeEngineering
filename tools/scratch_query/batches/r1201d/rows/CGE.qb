@@ -556,6 +556,7 @@ reject ran out of air
 shot oxygen_tank
 > gamemode creative
 > item replace entity @s armor.chest with minecraft:air
+> execute in minecraft:overworld run tp @s 0 -60 0
 look with the backtank Health stays 20 past the 290 s no-tank run-out, and the backtank air bar shows
 
 ## CQ-CGE-03a/-03/-03b

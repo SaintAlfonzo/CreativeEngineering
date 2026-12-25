@@ -99,6 +99,7 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("TrashCansItemCanUseMixin", List.of("trashcans")),
 			Map.entry("EffectiveFlowingSplashMixin", List.of("effective_fg")),
 			Map.entry("SoapColorInvoker", List.of("supplementaries")),
+			Map.entry("AltimeterModelCacheAccessor", List.of("supplementaries")),
 			Map.entry("BellowsSoapyAirMixin", List.of("supplementaries")),
 			Map.entry("CreateFanSoapyAirMixin", List.of("create", "supplementaries")),
 			Map.entry("FlowingSplashSpeedMixin", List.of("effective_fg")),

@@ -163,6 +163,9 @@ public class CreativeCompat {
 		// Flower box plant models: glow berries / lichen (Supplementaries, Another Furniture, the botanist pot).
 		if (FMLEnvironment.dist == Dist.CLIENT) {
 			modEventBus.addListener(PlantBoxModelsClient::onRegisterAdditional);
+			if (ModList.get().isLoaded("supplementaries")) {
+				modEventBus.addListener(com.SaintAlfonzo.creativecompat.client.AltimeterReload::onRegister);
+			}
 		}
 		// Sacks work like bundles in inventory screens (compat.SackBundle, mixin.SupplementariesSackItemMixin): the
 		// scroll-to-rotate packet. The scroll listener is compat.SackBundleScroll (client).
