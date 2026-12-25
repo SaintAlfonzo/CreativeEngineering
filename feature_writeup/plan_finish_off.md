@@ -41,6 +41,7 @@ designated: `--version none --open`. Open decisions: [plan_finish_off_decisions.
 | R19 | D6 (2026-12-22), the 2026-10-19 feature groups, one prompt per row: "1.4.1+" (owner-defined post-1.4.0 slot, not R6's testing meaning); new keys `building`, `fishing`, `karma`, `gun` ("gun plan"), `exposure_extras`; Mod Integration and Exposure rows answered (`mod-integration #117` 1.4.1+, `#167` left empty); Creative Labels, Biomes, Nether blocks in Overworld generation and the first Dyeing rows answered; gold panning, Alex's ports and trials to `cave`; `potions/effects #18` dropped (golden milk gone) and `effects #28` closed into `#23`; Orca's Might and Oiled get no brews | Each row's version is set; rows left empty on purpose: `engineering-recipes #2`, `tooling/generators-and-tests #5`, pinned `blocks/new #8` | 2026-12-22 | D6 |
 | R20 | D6 (2026-12-23), one prompt per row: Autumnity #1 to #5 to `environmental` ("mark a note to extend system to bell peppers if implemented"); Oiled "remove effect source in 1.4.0, add new sources (dousing/chemthrower) in engineering"; Floral "is a mod, this should apply block runner speeds in 1.4.0"; Raspberry Pie ladder redesign `#34` "Close as dropped" | `generators-and-tests #84`, `potions/effects #12` (now removal only), `potions/enchanting #8`, `raspberry-pie-publish #40` to `#46`: 1.4.0. New row `potions-effects #1` (`engineering`). `raspberry-pie-publish #34` closed | 2026-12-23 | D6 |
 | R21 | D6 (2026-12-24), one prompt per row for every row left: new key `ponder` ("ponder plan"); each answer and note is on its row | Every open unversioned row not left empty on purpose has a version | 2026-12-24 | D6 |
+| R22 | D6 (2026-12-24, later), one prompt per row for the rows left empty: "add crab trap, nets, other misc fishing gear and tech" (`fishing`); manure "environmental, behavior will live in creative delight"; kitchen decor "extra delight has many of these, pin this there" | Each answer is on its row; supersedes the left-empty choices of R15 and R19 | 2026-12-24 | D6 |
 | R14 | D2: Blocky Siege "was part of a larger failure to spawn non-vanilla pillagers in structures, add that bug to 1.4.0" | New bug `pillagers #11` (1.4.0); `pillagers #9` closed into it | 2026-12-17 | D2 |
 
 ### Plan keys (owner-defined, R5)
@@ -365,3 +366,6 @@ Triage first, then build by group, closest-to-complete first, then oldest first.
   Left empty on purpose: the plan_food_farming rows of R15, `engineering-recipes #2`, `tooling/generators-and-tests #5`,
   `mod-integration #167`, `blocks/new #8`, `largecontent/stickynotes #5`, `gameplay/misc #18`, `food-tuning #16`,
   `dishes/meals #61`. Next: step 4, the build order for the 1.4.0 rows.
+- 2026-12-24 (later): the rows left empty on purpose were prompted again (ruling R22). `dishes/meals #61` closed;
+  `cooking/kitchen #11` pinned to Extra Delight. Only `cooking/kitchen #11`, `food-tuning #16` and `mod-integration #167`
+  stay without a version.
