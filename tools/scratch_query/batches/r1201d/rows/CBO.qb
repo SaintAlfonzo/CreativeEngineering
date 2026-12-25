@@ -91,6 +91,8 @@ look counts recorded; better_beacons skip lines for long_reach and phantom_bane;
 @modset port_chain chain +creativedevtools-*.jar
 shell grep -h "absent mods" logs/kubejs/server.log
 shell grep -c "failed and was skipped" logs/kubejs/server.log logs/kubejs/startup.log; true
+# a script error behind a skipped recipe ends the rest of its block (creative-delight-members #10)
+shell ! grep -hE "failed and was skipped: (Cannot|TypeError|ReferenceError)" logs/kubejs/server.log logs/kubejs/startup.log
 look the [absent mods] lines name only mods missing from the chain; failure count recorded
 
 ## SQ-CBO-04 | chain: Poison applies, reload with absent-mod config ids
