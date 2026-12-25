@@ -617,3 +617,5 @@ Notes only, nothing built.
   natively: an `hs_err` file, no crash report. Creative Compat's `DhBlitVertexStateMixin` binds the buffer first
   ([fixes_compat.md](../fixes_compat.md) 2.35). Not covered by a test: the older End-entry and Immersive Portals crashes with the same
   stack.
+- **Related crashes to check** (`pack/server #33` End entry, `gameplay/tnt-and-portal #38` Immersive Portals): same draw call as the
+  Distant Horizons crash. Check both. The fix loads only with Distant Horizons present.
