@@ -208,7 +208,6 @@ b.mushroom_pot_pie_block = 'largemeals:mushroom_pot_pie_block';     // FeastBloc
 b.roasted_mutton_rack_block = 'largemeals:roasted_mutton_rack_block'; // FeastBlock, 4 servings
 
 // Tags
-b.any_bricks = '#minecraft:bricks';
 b.t_oven_heat_sources = '#creativedelight:oven_heat_sources'; // OvenHeat.OVEN_HEAT_SOURCES
 b.t_fd_heat_sources = '#farmersdelight:heat_sources';
 b.t_fd_tray_heat_sources = '#farmersdelight:tray_heat_sources';   // fire, campfires, lava

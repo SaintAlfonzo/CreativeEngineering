@@ -108,7 +108,7 @@ Counts: PASS 10, FAIL 1
 | CQ-BUG-07 | crash fixed, look open | first run: client crash (SIGSEGV under `nglDrawElements`) at a Flint and Terrasteel portal with Distant Horizons on; an earlier pass was false, no portal was open. With the fix ([fixes_compat.md](../fixes_compat.md) 2.35) the client drew the portal for 60 s and lived. Open: Nether terrain is drawn outside the frame against the sky ([picture](../../test_captures/judgement/qrun_r1225_dh_client_res/CQ-BUG-07_portal.png)); the same scene without Distant Horizons is queued (r1225j) |
 | CQ-PWG-69 | FAIL | a client without Power Grid could join a server that has it; fixed, see CQ-PWG-70 |
 | CQ-PWG-70 | PASS | refused with "Channels [powergrid:presence] rejected their server side version number", no crash |
-| CQ-TPF-34 | BATCH-FAULT | both big papers arrived, no disconnect; the campfire chunk was small, the probe's strings were over the length one string may have; fixed, rerun queued |
+| CQ-TPF-34 | PASS | rerun with the probe corrected: a chunk of about 16 MB and papers of 3 MB and 6 MB arrive, no disconnect, no NBT write failure ([picture](../../test_captures/judgement/qrun_tpf_res/CQ-TPF-34_heavy_chunk.png)) |
 | CQ-RLD-02 | FAIL | single player: 4069, 4796, 4772, 4663 MB over three reloads; no growth per reload, one old script load is kept once. Open: [agent note](../agent_notes/reload-memory-kept-by-startup-closures.md) |
 | CQ-RPI-127 | BATCH-FAULT | JEI's `@` searches the mod's display name (`@respite` finds 26 items), `&` its id; the row used `@farmersrespite`; fixed, rerun queued |
 | CQ-CDQ-01, CQ-PL-110, CQ-AL-06, CQ-VB-44, CQ-VH-02 | owner look | text checks pass |

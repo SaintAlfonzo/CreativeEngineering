@@ -41,6 +41,7 @@ feature are documented with that feature and only pointed to here.
 | 2.33 | Opening chat with / (or T) sometimes typed the key into the box ("//"), MC-122477 | `ChatOpenArmMixin`, `ChatOpenCharDropMixin`, `util.ChatOpenKeyGuard` | BUILT 2026-11-12, in `mods/`; FX-50 PASS (owner observed 2026-11-13) |
 | 2.34 | Campfires: a coal or charcoal block under a campfire gives signal smoke as a hay bale does (`#creativecommon:campfire/rain_proof_fuel`, the same tag that keeps it lit in rain); the fuel blocks' tooltip says so (`gameplay/misc #2`) | Creative Common `mixin/CampfireSignalFuelMixin` (`CampfireBlock#isSmokeSource`, `m_51323_`), `client_scripts/tooltips.js` | BUILT 2026-12-18 (run r1219), not seen in game (FX-52, FX-53; SQ-CFR-09) |
 | 2.35 | Client crash on a trip into the Nether with Distant Horizons 3.0.2 | `DhBlitVertexStateMixin` (Creative Compat, client) | BUILT 2026-12-24, FX-54 |
+| 2.36 | Server start now and then stopped at "Failed to load datapacks" (KubeJS tag events on several threads) | `KubeJSConsoleSourceLineMixin` (Creative Common) | BUILT 2026-12-25, FX-55 |
 
 - **Pending:** nothing built and unshipped (2.22 went out with 1.0.8, 2026-10-19). FX-01 to FX-20 are new (the entries pointing elsewhere keep their tests
   there). Findings F1 to F6 (section 4); none needs a decision.
@@ -422,6 +423,14 @@ works). Every other character types normally; holding `/` still repeats as in va
   portal's area and its screen triangle are now drawn with their own vertex array and the shared triangle index buffer bound first
   (`DhPortalAreaVertexStateMixin`, `DhPortalScreenVertexStateMixin`, `client/PortalVertexState`). Only loaded with both mods.
 
+### 2.36 Server start stopped by a KubeJS log line (`performance-and-server #54`)
+
+- **Before:** about one server start in many ended with "Failed to load datapacks, can't proceed with server load"; the next start worked. KubeJS
+  runs the tag events on several threads that share one script context, and asks that context for the script line of each log message
+  (`ConsoleJS.string` -> Rhino `Interpreter.getSourcePositionFromStack`). When the other thread's script had just ended, the lookup threw
+  (`"frame" is null`, or an array index) and took the whole datapack load down (r1115, r1121, r1225w step 10).
+- **Fix:** the lookup's two exceptions are caught; that message has no script line.
+
 ## 3. What the pack changes
 
 Every entry above is a Creative Common mixin or class except 2.6 (KubeJS tag script), 2.14 (exposureBackport) and 2.27 (config only). Mixins on
@@ -618,6 +627,8 @@ All in Creative Common `src/main/java/com/SaintAlfonzo/creativeengineering/` unl
   `/` and no `.`. No error naming `ChatOpen` in `logs/latest.log`.
 - [ ] **FX-54 Nether trips with Distant Horizons:** ten trips into the Nether and back with `/execute in ... run tp` on the full client -> no
   crash (CQ-BUG-04).
+- [ ] **FX-55 Server starts:** every scratch server start of a drive reaches `Done (` with no "Failed to load datapacks" and no `rhino_flake` log
+  (one start in many failed before; a clean count of 30 starts is the pass).
 
 ## 8. History
 

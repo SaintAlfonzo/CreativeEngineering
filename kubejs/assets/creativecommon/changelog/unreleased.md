@@ -391,3 +391,6 @@
 - **Fixed:** Mobs read open air from head height.
 - **Fixed:** `/reload` no longer keeps the recipes of earlier reloads in memory [about 430 MB each time].
 - **Fixed:** Two effects of Biomancy and three blocks of Cold Sweat have names.
+- **Fixed:** The game no longer crashes beside an open portal with Distant Horizons on.
+- **Fixed:** A server with Power Grid turns away a game without it [the game crashed after joining].
+- **Fixed:** A server no longer stops now and then at "Failed to load datapacks" while it starts.

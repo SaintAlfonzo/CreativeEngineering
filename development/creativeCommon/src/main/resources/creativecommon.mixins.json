@@ -87,6 +87,7 @@
     "NeaWhistleGoalSkipMixin",
     "KubeJSEventHandlerListenMixin",
     "KubeJSEventHandlerContainerMixin",
+    "KubeJSConsoleSourceLineMixin",
     "LivingEntityEffectRemapMixin",
     "LivingEntityUseItemIconMixin",
     "MobEffectCategoryMixin",
