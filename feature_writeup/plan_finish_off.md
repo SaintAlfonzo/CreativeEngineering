@@ -369,3 +369,5 @@ Triage first, then build by group, closest-to-complete first, then oldest first.
 - 2026-12-24 (later): the rows left empty on purpose were prompted again (ruling R22). `dishes/meals #61` closed;
   `cooking/kitchen #11` pinned to Extra Delight. Only `cooking/kitchen #11`, `food-tuning #16` and `mod-integration #167`
   stay without a version.
+- 2026-12-24: step 4, first part: the structure, process, debug and fix rows have their own build order in
+  [plan_1.4.0_setup.md](plan_1.4.0_setup.md); the content order is still open.
