@@ -2120,3 +2120,25 @@ To check with the update: 3.3.3 resets the Distant Horizons config, so the pack'
 OpenGL 3.3 becomes the minimum (3.2.0); whether distant terrain already saved in a world carries over.
 Creative Compat's two mixins still find their targets in the 3.4.1 jar (`AbstractDhServerLevel.shouldDoWorldGen`, the height
 call in `CloudRenderHandler`); read from the classes only, not run. If distant terrain is still slow after that, Turbo can be ported onto 3.4.1.
+
+## 22. Idle tick time and laptop reboots (measured 2026-12-25, `performance-and-server #5`)
+
+Question: idle ticks went from 1.2-2.5 ms to 5-6 ms on 2026-11-21. Is that the machine or the pack?
+
+**Finding: the machine.** The speed changes only where the laptop was restarted, and it changed back once with the full
+pack (tick medians in [perf_digest.csv](testing/perf_digest.csv), restarts from `last -x reboot`):
+
+| Laptop started | Idle and light ticks |
+|---|---|
+| 2026-11-07 13:20 | 1.2-2.5 ms |
+| 2026-11-20 17:41, 11-26, 11-28, 12-01, 12-03 | 5-6 ms |
+| 2026-12-05 01:10 | 1.5-2.5 ms (r1206a to r1206cs6, 385 to 387 jars) |
+| 2026-12-10 01:31, 2026-12-13 15:04 | 5-6 ms; r1225idle G02: mean 5.82, p95 6.44, 2,209 chunks |
+
+- A pack that only grows cannot go fast, slow, fast, slow. The old jar set is gone, so no direct old-against-new run was made.
+- Which machine setting differs is not known. The kernel is the same (6.5.0-45), and on 2026-12-25 the energy setting and the
+  power profile both read performance.
+- `tools/perf/BurstCheck.java` times fixed work without the game. In this slow laptop start: 3.9 ms back to back, 5.4 ms at 20 a
+  second, 5.3 ms with two other cores busy. So pauses between ticks explain about a third extra, not the whole step.
+- To confirm: run it again after the next reboot, and compare when idle ticks are fast.
+- Compare tick times only between runs of the same laptop start. Before and after numbers that cross a reboot can be off by 3x.

@@ -2,8 +2,9 @@
 // Who keeps an object alive: java -Xmx7g HeapPath.java DUMP.hprof CLASS [CLASS...]
 // Reads a heap dump (jcmd PID GC.heap_dump FILE) and prints, for every live instance of each named class, the shortest
 // chain of strong references from a GC root. Weak, soft and phantom references are not followed. Limits: 8 byte ids,
-// heap and file under 8 GB each. HeapPath.java DUMP.hprof -all ADDRESS lists instead every holder of one object (an address
-// from a first run): the search stops at that object, so each stored name that leads to it shows, not only the nearest. Run it with the game stopped: give it 7 GB for a pack server's dump.
+// heap under 8 GB, file under 16 GB. HeapPath.java DUMP.hprof -all ADDRESS lists instead every holder of one object (an address
+// from a first run): the search stops at that object, so each stored name that leads to it shows, not only the nearest. Run it with the game stopped: give it 7 GB for a pack server's dump,
+// and a memory group of its own (systemd-run --user --scope -p MemoryMax=9G java ...), or systemd-oomd stops the editor it runs in.
 import java.io.RandomAccessFile;
 import java.nio.MappedByteBuffer;
 import java.nio.channels.FileChannel;
@@ -17,7 +18,7 @@ import java.util.Map;
 
 public class HeapPath {
 	static final int SEG = 30;
-	static final int POS = 33; // low bits of an entry: the place in the file; above them the address, counted from the lowest
+	static final int POS = 34; // low bits of an entry: the place in the file; above them the address, counted from the lowest
 	static long base = Long.MAX_VALUE;
 	static MappedByteBuffer[] map;
 	static long size;
@@ -64,8 +65,8 @@ public class HeapPath {
 	static void sort() {
 		for (int i = 0; i < count; i++) {
 			long key = ids[i] - base >>> 3;
-			if (key >>> 63 - POS != 0 || objs[i] >>> POS != 0) throw new IllegalStateException("heap over 8 GB or file over 8 GB");
-			objs[i] |= key << POS;
+			if (key >>> 64 - POS != 0 || objs[i] >>> POS != 0) throw new IllegalStateException("heap over 8 GB or file over 16 GB");
+			objs[i] = (objs[i] | key << POS) ^ Long.MIN_VALUE; // the flipped top bit keeps the signed sort in address order
 		}
 		ids = null;
 		Arrays.parallelSort(objs, 0, count);
@@ -77,7 +78,7 @@ public class HeapPath {
 		int lo = 0, hi = count - 1;
 		while (lo <= hi) {
 			int mid = lo + hi >>> 1;
-			long k = objs[mid] >>> POS;
+			long k = (objs[mid] ^ Long.MIN_VALUE) >>> POS;
 			if (k < key) lo = mid + 1;
 			else if (k > key) hi = mid - 1;
 			else return mid;
@@ -85,7 +86,7 @@ public class HeapPath {
 		return -1;
 	}
 
-	static long idOf(int i) { return (objs[i] >>> POS << 3) + base; }
+	static long idOf(int i) { return ((objs[i] ^ Long.MIN_VALUE) >>> POS << 3) + base; }
 
 	static long segment(long p, long end) {
 		while (p < end) {

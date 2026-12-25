@@ -32,6 +32,8 @@
 	const $ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
 	const $Payload = Java.loadClass('net.minecraft.network.protocol.game.ClientboundCustomPayloadPacket')
 	const $ChunkData = Java.loadClass('net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData')
+	// at the top: Rhino refuses a const in a function a command calls ("redeclaration of var")
+	const $Campfire = Java.loadClass('net.minecraft.world.level.block.entity.CampfireBlockEntity')
 	const $BlockPos = Java.loadClass('net.minecraft.core.BlockPos')
 	const $Args = Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType')
 	const $Int = Java.loadClass('com.mojang.brigadier.arguments.IntegerArgumentType')
@@ -59,7 +61,7 @@
 			let tag = new $CompoundTag()
 			for (let i = 0; i < n; i++) tag.putString('z' + i, str(per, rand, rng))
 			let stack = $Items.PAPER.getDefaultInstance()
-			stack.setTag(tag)
+			stack.setNbt(tag) // KubeJS renames ItemStack.setTag
 			p.getInventory().add(stack)
 			out('bignbt ' + name + ' strings=' + n + ' chars=' + (n * per) + ' quotaBytes~' + (n * (36 + 2 * per)) + ' mode=' + mode)
 		} catch (err) { out('bignbt error ' + err) }
@@ -104,7 +106,6 @@
 
 	function heavychunk(level, x, z, count, kb) {
 		try {
-			const $Campfire = Java.loadClass('net.minecraft.world.level.block.entity.CampfireBlockEntity')
 			let bx = (x >> 4) << 4, bz = (z >> 4) << 4, rng = new $JRandom(7), placed = 0
 			for (let i = 0; i < count; i++) {
 				let pos = new $BlockPos(bx + (i % 16), -60 + Math.floor(i / 256), bz + (Math.floor(i / 16) % 16))
@@ -116,7 +117,7 @@
 					let tag = new $CompoundTag()
 					tag.putString('z', str(kb * 1024, true, rng))
 					let paper = $Items.PAPER.getDefaultInstance()
-					paper.setTag(tag)
+					paper.setNbt(tag)
 					items.set(s, paper)
 				}
 				be.setChanged()

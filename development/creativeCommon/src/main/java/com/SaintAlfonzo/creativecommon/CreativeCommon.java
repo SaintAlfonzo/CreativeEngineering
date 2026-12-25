@@ -255,6 +255,7 @@ public class CreativeCommon
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.client.ShockedClient.class);
 			com.SaintAlfonzo.creativecommon.client.PerfLoadClient.register();
 			com.SaintAlfonzo.creativecommon.client.PerfFramesClient.register();
+			if (net.minecraftforge.fml.ModList.get().isLoaded("kubejs")) com.SaintAlfonzo.creativecommon.client.ScriptContextRelease.register();
 		}
 
 		// Stepstool key, tier shield item properties: Creative Equipment.

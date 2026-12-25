@@ -71,6 +71,7 @@ import java.util.List;
 public class PowerGridImpl {
     public static ModLoadingContext context;
     public static IEventBus bus;
+    private static final String PRESENCE = "1";
 
     public static final DeferredRegister<ArgumentTypeInfo<?, ?>> COMMAND_ARGUMENT_TYPES = DeferredRegister.create(Registry.COMMAND_ARGUMENT_TYPE_REGISTRY, PowerGrid.MOD_ID);
 
@@ -79,6 +80,10 @@ public class PowerGridImpl {
         bus = FMLJavaModLoadingContext.get().getModEventBus();
         bus.register(PowerGridImpl.class);
         EventBuses.registerModEventBus(PowerGrid.MOD_ID, bus);
+        // Port: Architectury's channel accepts a missing other side. This one carries no packets; Forge compares its
+        // version at the handshake, so a client and a server that do not both have Power Grid part with Forge's mod
+        // mismatch screen instead of a client crash on the missing registry entries.
+        net.minecraftforge.network.NetworkRegistry.newSimpleChannel(PowerGrid.asResource("presence"), () -> PRESENCE, PRESENCE::equals, PRESENCE::equals);
 
         // Port: upstream's Cold Sweat and TFMG bridges are not ported (mods not in the pack). Phase P8: the CC: Tweaked
         // bridge (peripherals of the gauges, energy meter, battery, clutch and redstone converter) when CC: Tweaked is

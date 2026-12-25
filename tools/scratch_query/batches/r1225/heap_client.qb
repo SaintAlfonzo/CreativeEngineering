@@ -13,8 +13,11 @@
 ## CQ-RLD-02 | Heap kept by each /reload in single player
 @client true
 @commands live heap after a full collection, before and after 1, 2 and 3 /reloads (JEI restarts each time)
-@pass `Context` stays the same from the first reload on, and the live heap grows by less than 50 MB from reload one to three
+@pass `Context` is 3 in all four lines (startup, client and current server scripts), and the live heap grows by less than 100 MB at the first reload and less than 50 MB from reload one to three
 @fails performance-and-server #48: `reload_heap.sh dump`, then HeapPath.java names the holder
+# a JEI page that was open once must not hold the old recipes either (Konkrete keeps the last screen)
+do {"wait": "jei"}
+do [{"screen": "jei_recipes:minecraft:bread"}, {"wait": 20}]
 do [{"screen": "close"}, {"wait": 40}]
 shell bash $INST/tools/scratch_query/reload_heap.sh gc before
 > reload

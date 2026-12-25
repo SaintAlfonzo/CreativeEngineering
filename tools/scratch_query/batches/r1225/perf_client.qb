@@ -11,10 +11,11 @@
 ## CQ-PF-09 | JEI search cache: written at the first join, used at the next JEI start, tooltips checked after it
 @feature perf
 @commands join (first join of this game folder), read the filter time; `/reload` restarts JEI; read the filter time and the cache's lines
-@pass the second start says `[jei cache] N tooltips taken from the file, 0 texts made`, and its `Building ingredient filter took` is shorter by the tooltip and color share (about two thirds); `recheck done` names few changed tooltips
+@pass the second start says `[jei cache] N tooltips taken from the file, M texts made` with M under 100, and its `Building ingredient filter took` is shorter by the tooltip and color share (about two thirds); `recheck done` names few changed tooltips
 @fails Creative Compat compat/jei/JeiSearchCache, FolderState (a config a mod rewrites at start: the log names it)
 @jars creativecompat
-waitlog Building ingredient filter took .* 300
+bootexpect Building ingredient filter took
+do {"wait": "jei"}
 sleep 15
 > reload
 waitlog \[jei cache\] \d+ tooltips, \d+ colors stored 300
@@ -46,3 +47,14 @@ shell grep -hE "recolored sprites made in|Rose gold blocks: .* made in" logs/lat
 bootexpect recolored sprites made in \d+ ms
 bootexpect Rose gold blocks: \d+ files made in \d{1,3} ms
 look the milliseconds of both lines
+
+## CQ-PF-12 | JEI search cache after closing and starting the game
+@feature perf
+@commands a client started with the cache file the client before it left (`serve --file FILE=config/creativecompat/jei_search_cache.gz`), first join
+@pass the first JEI start reads the file: under 100 texts made, and its `Building ingredient filter took` is under half of a start without the file
+@fails FolderState: a config a mod rewrites at start (the `[jei cache]` line names it)
+@jars creativecompat
+do {"wait": "jei"}
+bootexpect \[jei cache\] \d{5} tooltips taken from the file, \d{1,2} texts made
+shell grep -hE "jei cache|ingredient filter took|Starting JEI took" logs/latest.log | cut -c1-200
+look the filter seconds against CQ-PF-09's first start

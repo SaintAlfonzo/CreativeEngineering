@@ -240,7 +240,7 @@ look the Walk Through value per shot: wheat 0 > 1 > 2 > 3 (closest to 1.00 first
 > forceload remove 22288 22000 22303 22015
 do {"macro": "clean_shot_end"}
 
-## CQ-PL-110 | Coaster: steam over a hot drink, two kinds of drinks refused; cider steams
+## CQ-PL-110 | Coaster: steam over a hot drink, two kinds on one coaster refused; cider steams
 @group client
 @feature food
 @client true
@@ -259,11 +259,16 @@ do {"wait": "chunks"}
 > setblock 98726 120 8 displaydelight:apple_cider
 > setblock 98728 120 8 brewinandchewin:coaster
 > setblock 98730 120 8 brewinandchewin:coaster
-> cdevtest use 98728 120 8 as=@s held=farmersdelight:hot_cocoa face=up
-> cdevtest use 98730 120 8 as=@s held=farmersdelight:apple_cider face=up
+> cdevtest use 98728 120 8 as=PerfEval held=brewinandchewin:beer face=up
 > cdevtest be 98728 120 8
+> cdevtest use 98728 120 8 as=PerfEval held=farmersdelight:hot_cocoa face=up
+> cdevtest be 98728 120 8
+> cdevtest use 98730 120 8 as=PerfEval held=farmersdelight:hot_cocoa face=up
 > cdevtest be 98730 120 8
-expect verb=be .*farmersdelight:hot_cocoa
+# one kind of drink per coaster: beer alone and cocoa alone go on, never both
+expect verb=be .*brewinandchewin:beer.*x:98728
+expect verb=be .*farmersdelight:hot_cocoa.*x:98730
+reject verb=be .*(brewinandchewin:beer.*farmersdelight:hot_cocoa|farmersdelight:hot_cocoa.*brewinandchewin:beer)
 do [{"look": {"from": "98727.5 121.6 5.5", "at": "98727.5 120.3 8.5"}}, {"wait": 60}]
 shot steam_a hide=hand,crosshair
 do {"wait": 10}
@@ -283,21 +288,22 @@ do {"macro": "clean_shot_end"}
 @client true
 @feature raspberry_pie
 @family client/tooltips/food
-@commands JEI search and hover of Coffee (0 / 0), Dread Nog (1 / 0) and Rabbit Stew (both)
-@pass Coffee has no shank and no saturation icon and no saturation word; Dread Nog has one half shank and nothing for saturation; Rabbit Stew has shanks and saturation icons
+@commands JEI search and hover of Black Tea (0 / 0), Dread Nog (1 / 0) and Rabbit Stew (both)
+@pass Black Tea has no shank and no saturation icon and no saturation word; Dread Nog has one half shank and nothing for saturation; Rabbit Stew has shanks and saturation icons
 @fails FoodRow / FoodTooltips.gather, AppleSkinTooltipMixin, AppleSkinTooltipRendererMixin (Raspberry Pie)
 @from alcohol/brewin-port #4
 @jars solraspberrypie
 @sources feature_writeup/raspberry_pie.md
 do {"macro": "clean_shot"}
 do {"wait": "jei"}
-do {"jei_search": "farmersrespite:coffee"}
+do [{"screen": "inventory"}, {"wait": 10}]
+do {"jei_search": "@farmersrespite black tea", "expect": "farmersrespite:black_tea"}
 do {"wait": 20}
-shot no_hunger hover=jei:farmersrespite:coffee
-do {"jei_search": "brewinandchewin:dread_nog"}
+shot no_hunger hover=jei:farmersrespite:black_tea
+do {"jei_search": "dread nog", "expect": "brewinandchewin:dread_nog"}
 do {"wait": 20}
 shot shanks_only hover=jei:brewinandchewin:dread_nog
-do {"jei_search": "minecraft:rabbit_stew"}
+do {"jei_search": "rabbit stew", "expect": "minecraft:rabbit_stew"}
 do {"wait": 20}
 shot both_rows hover=jei:minecraft:rabbit_stew
 look no_hunger: no food icons at all; shanks_only: half a shank, no saturation icon, no "x0"; both_rows: shanks then saturation icons
@@ -318,8 +324,8 @@ do {"tooltip_text": "abnormals_delight:duck_noodles"}
 expect tooltip_text abnormals_delight:duck_noodles \d+: .*Placeable
 do {"tooltip_text": "abnormals_delight:mulberry_cookie"}
 expect tooltip_text abnormals_delight:mulberry_cookie \d+: .*Placeable on plate
-do {"tooltip_text": "abnormals_delight:pickerelweed_juice"}
-expect tooltip_text abnormals_delight:pickerelweed_juice \d+: .*Placeable on a coaster
+do {"tooltip_text": "brewinandchewin:beer"}
+expect tooltip_text brewinandchewin:beer \d+: .*Placeable on a coaster
 do [{"screen": "jei_recipes:fungidelight:truffle"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*jei:information(,|$))"}]
 do [{"screen": "jei_recipes:fungidelight:morel_mushroom"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*jei:information(,|$))"}]
 do [{"screen": "jei_recipes:fungidelight:cleaned_cap"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*jei:information(,|$))"}]
@@ -340,8 +346,8 @@ do {"tooltip_text": "abnormals_delight:duck_noodles"}
 count tooltip_text abnormals_delight:duck_noodles \d+: .*Placeable == 1
 do {"tooltip_text": "abnormals_delight:mulberry_cookie"}
 count tooltip_text abnormals_delight:mulberry_cookie \d+: .*Placeable on plate == 1
-do {"tooltip_text": "abnormals_delight:pickerelweed_juice"}
-count tooltip_text abnormals_delight:pickerelweed_juice \d+: .*Placeable on a coaster == 1
+do {"tooltip_text": "brewinandchewin:beer"}
+count tooltip_text brewinandchewin:beer \d+: .*Placeable on a coaster == 1
 do [{"screen": "jei_uses:fungidelight:truffle"}, {"wait": 5}, {"jei_tab": true}]
 do [{"screen": "jei_uses:fungidelight:morel_mushroom"}, {"wait": 5}, {"jei_tab": true}]
 do [{"screen": "jei_uses:fungidelight:cleaned_cap"}, {"wait": 5}, {"jei_tab": true}]

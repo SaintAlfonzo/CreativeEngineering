@@ -1198,3 +1198,6 @@ Gate jar `jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-20.jar` (`port_
 - 2026-12-24 (r1224, CQ-PWG-69): the join still crashed one tick later in `ThermometerItemRenderer.clientTick`. The same
   guard is now at every pack-wide client hook that reads an entry or the server config: the thermometer tick, the wire
   cutter check on the use key, Create's arm tick and air current; the chute mixin asks the block's class instead.
+- 2026-12-25 (r1225, CQ-PWG-69): it crashed again, in Create's placement helper check (`generator_housing`). Guards at
+  single entries do not end, so the join is refused now: `PowerGridImpl` registers the packet-less channel
+  `powergrid:presence`, whose version Forge compares at the handshake. The guards stay.

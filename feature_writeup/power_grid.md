@@ -579,6 +579,7 @@ other mods starts**. A config switch then picks the electricity mode:
 - [ ] **PWG-42:** Etch and fill a board (Blazing Acid, sequenced assembly, Mechanical Arm) -> the board's circuit behaves as designed in the solver
 - [ ] **PWG-43:** Boost a Portable Drill with an Integrated Circuit -> faster, double power draw, uses count down
 - [ ] **PWG-44:** Ceiling tiles (lamp, solar, wire, junction), string lights with dye pattern, Copper Plating -> place, connect and light as upstream
+- [ ] **PWG-45:** Join a server without Power Grid from a client that has it, and the other way round -> the join is refused with Forge's mod list screen; no crash (CQ-PWG-70, `testing/matrix_specs/pwg_presence.json`; PORT_NOTES.md 27)
 
 ### 8.1 Owner hand list (P11, written 2026-11-13)
 
@@ -620,6 +621,7 @@ the scratch queue row by row (the owner's run notes) and the keep / drop / merge
 
 ## 9. History
 
+- 2026-12-25: a client with Power Grid on a server without it crashed in Create's placement helper (CQ-PWG-69); the channel `powergrid:presence` now makes Forge refuse such a join (PWG-45).
 - 2026-12-02: Cold Sweat integration report written ([cold_sweat.md](cold_sweat.md), D14 covers restoring this port's Cold Sweat compat).
 - 2026-11-14: P11 fixes (plan_bugfix_1114.md 8, PORT_NOTES.md 25), gate jar `-18` (sha1 e2163c7f573f, `jar_archive/pwg_gate/` only): B36 ceiling tile drops both, B37 connector support (was B35), B38 servo full window (extends B9). Compared with the upstream 0.6.2 source: arm loose parts (#83), thyratron latch (#84) and solar re-attach (#87) match upstream, display board speed (#86) is Create; rows rewritten. Acid with rotten flesh (#82) is a pack script (`kubejs/server_scripts/other/power_grid.js`). Rows: SQ-PWG-06, -43, -80, -80b, -82, -91, -97, -54r, CQ-PWG-66.
 - 2026-11-13: P11 preparation: owner hand list (section 8.1, 17 items over 25 CQ-PWG rows); regression plan in [scratch_run_2026-11-13.md](testing/scratch_run_2026-11-13.md) section 9 (batches `tools/scratch_query/batches/r1113pwg/`); keep / drop / merge scaffolding, H7 method and D14 inputs in [energy_advanced.md](energy_advanced.md) section 8. SQ-PWG-63 (module in slot 3) is not a port fault: Create 0.5.1's value box handler replays every fake-player click as a block-center hit; probe changed, the slot check is owner item 12.

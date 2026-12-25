@@ -117,7 +117,7 @@ sleep 2
 do {"wait": "chunks"}
 > fill 4005 120 4008 4008 124 4008 minecraft:obsidian
 > fill 4006 121 4008 4007 123 4008 minecraft:air
-> cdevtest use 4006 120 4008 as=@s held=creativemagic:flint_and_terrasteel face=up
+> cdevtest use 4006 120 4008 as=PerfEval held=creativemagic:flint_and_terrasteel face=up
 sleep 5
 do [{"look": {"from": "4007.0 121.6 4003.5", "at": "4007.0 122.5 4008.5"}}, {"wait": 20}]
 sleep 20
@@ -129,7 +129,8 @@ sleep 20
 > say PORTALWATCH 60
 do {"wait": 20}
 shot portal
-expect PORTALWATCH open
+expect verb=use .*done=1
+expect \] PORTALWATCH open\s*$
 expect PORTALWATCH 60
 shell ls hs_err_pid*.log 2>/dev/null | wc -l | diff - logs/hs_err_before.txt
 look the portal shows the Nether behind it (or a plain portal, if Immersive Portals makes none here)

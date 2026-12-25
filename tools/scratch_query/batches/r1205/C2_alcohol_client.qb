@@ -292,8 +292,8 @@ look AL-71: the AppleSkin food / saturation preview icons are offset differently
 
 ## CQ-AL-06 | coaster: Display Delight foods drawn as models, WTHIT coaster lines, an old Vinery wine kept
 @group client
-@commands coaster with Hamburger, Bacon and Eggs, Cake Slice, Taco placed by right-clicks (shot); coaster beer, beer, apple (WTHIT shot), sneak-use with an empty hand (put away, WTHIT shot); an empty coaster (WTHIT shot); a coaster set with a Vinery wine in its NBT (shot), right-click it, read the inventory
-@pass AL-92: the four foods drawn with their Display Delight models at about bowl size, none flat, none past the tray. AL-94: WTHIT "Coaster: 3 / 4", "2x Beer", "Apple"; after the sneak-use "Coaster: 3 / 4 (put away)"; empty "Coaster: 0 / 4". AL-95: the old wine stays on the coaster, drawn with its bottle model, and a right-click gives it back (inventory holds `vinery:jellie_wine`). AL-52 (sneak half): note what the sneak-use did to a coaster holding a Display Delight food
+@commands coaster with Hamburger, Bacon and Eggs, Cake Slice, Taco placed by right-clicks (shot); coaster beer, beer (WTHIT shot), sneak-use with an empty hand (put away, WTHIT shot); an empty coaster (WTHIT shot); a coaster set with a Vinery wine in its NBT (shot), right-click it, read the inventory
+@pass AL-92: none of the four foods goes on. AL-94: WTHIT "Coaster: 2 / 4", "2x Beer"; an old mixed one "Coaster: 3 / 4 (put away)"; empty "Coaster: 0 / 4". AL-95: the old wine stays on the coaster, drawn with its bottle model, and a right-click gives it back (inventory holds `vinery:jellie_wine`). AL-52 (sneak half): note what the sneak-use did to a coaster holding a Display Delight food
 @fails models: `CoasterBlockEntityRenderer.parseModels` and the Display Delight model json list; WTHIT: `WthitCoaster` (Creative Compat), `[coaster] wthit` in creativecompat-common.toml; old contents: `CoasterBlockEntity.canPlace` must not eject existing items
 @from AL-92 AL-94 AL-95 AL-52
 do {"macro": "clean_shot"}
@@ -318,7 +318,7 @@ do {"use": "block"}
 > data get block 3260 100 3004 Items
 do {"wait": 10}
 shot coaster_foods
-look AL-92: four foods with their Display Delight models, bowl size, none flat or sticking past the tray
+look AL-92: the coaster stays empty: it takes no Display Delight food (owner, 2026-12-24)
 > item replace entity @s hotbar.0 with minecraft:air
 do [{"look": {"from": "3260 101.62 3003.6", "at": "3260 100.03 3004.65"}}, {"fly": false}, {"wait": 10}]
 do {"walk": 3, "keys": "sneak use", "after": 4}
@@ -326,13 +326,11 @@ do {"look": {"from": "3260 101.62 3002", "at": "3260 100.03 3004"}}
 do {"wait": 10}
 shot coaster_foods_sneak
 > data get block 3260 100 3004
-look AL-52: the sneak-use took all four foods, the empty coaster stands (placeable_food.md, owner 2026-12-11)
+look AL-52: the coaster still stands and is empty
 > item replace entity @s hotbar.0 with brewinandchewin:beer
 do {"look": {"from": "3264 101.62 3002", "at": "3264 100.03 3004"}}
 do {"use": "block"}
 > item replace entity @s hotbar.0 with brewinandchewin:beer
-do {"use": "block"}
-> item replace entity @s hotbar.0 with minecraft:apple
 do {"use": "block"}
 > item replace entity @s hotbar.0 with minecraft:air
 do {"wait": 10}
@@ -348,7 +346,7 @@ shot wthit_coaster_put_away
 do {"look": {"from": "3268 101.62 3002", "at": "3268 100.03 3004"}}
 do {"wait": 10}
 shot wthit_coaster_empty
-look AL-94: WTHIT body "Coaster: 3 / 4", "2x Beer", "Apple"; then "Coaster: 3 / 4 (put away)"; the empty one "Coaster: 0 / 4"
+look AL-94: WTHIT body "Coaster: 2 / 4", "2x Beer"; then "Coaster: 3 / 4 (put away)" for an old world's mixed coaster; the empty one "Coaster: 0 / 4"
 do {"look": {"from": "3260 101.62 3006", "at": "3260 100.03 3008"}}
 do {"wait": 10}
 shot old_wine_on_coaster

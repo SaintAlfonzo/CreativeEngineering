@@ -12,8 +12,8 @@ Desc (JEED text Y / N / Partial / Wrong, PROPOSED replacement text when not Y), 
 effect/potion/brew/event classes) and the Vinery/Brewin port sources, not guessed.
 
 - `python3 tools/effect_audit.py` (`--json` for the table): names incl. AM's `alexsmobs.potion.*` keys, JEED
-  descriptions, TODO placeholders, stale placeholders, unnamed potion/arrow keys. `EFFECT_OVERRIDES` drops the 3
-  Vinery effects the port removed until /dumppotions is rerun.
+  descriptions, TODO placeholders, stale placeholders, unnamed potion/arrow keys. A name missing from
+  every lang file is taken from the dump.
 - JEED shows every effect in JEI except `hidden_effects` in config/jeed-client.toml (Sunny).
 - Exports from 2026-10-18 predate the port swap; rerun /dumppotions + /dumpfood.
 

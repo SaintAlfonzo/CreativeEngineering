@@ -17,8 +17,7 @@ The level caps (section 3) ship in Creative Common 1.3.0 ([creative_engineering.
 | Level caps (3, 2.1 Max lv): the 87 effects that do the same at every level held at level I from every source, tooltips included (`[effects] levelCaps`) | BUILT 2026-11-19, not seen in game (EF-33, SQ-EFX-15 to -17) |
 
 - **Pending:** EF-01 to EF-20 have never been run. The 2026-10-20 work (providers, description fixes, category
-  overrides) is built but not seen in game. The exports were refreshed by the client `/dumpall` of 2026-10-30 00:40 (with the ports); left from F10:
-  empty `EFFECT_OVERRIDES` in `effect_audit.py` and rerun it.
+  overrides) is built but not seen in game. The exports were refreshed by the client `/dumpall` of 2026-10-30 00:40 (with the ports).
 - **Files to open:** the table below; [potions.md](potions.md) for how potions are brewed on every machine;
   [armor_effects.md](armor_effects.md) for effects given by gear; [alcohol.md](alcohol.md) for the Brewin and Vinery
   drinks.
@@ -759,8 +758,8 @@ Tests EF-35 to EF-43.
 - **F10. Exports predate the ports.** `mob_effects.json`, `potions.json` and `foods.json` were from 2026-10-18 18:30; the
   Vinery and Brewin ports went into `mods/` at 2026-10-19 00:50. The table uses the port sources for those two mods
   and `effect_audit.py` drops the three removed Vinery effects (`EFFECT_OVERRIDES`). Dumps refreshed 2026-10-30 00:40
-  (client `/dumpall`): the three effects are absent there, so the dump now agrees. Left: empty `EFFECT_OVERRIDES` and
-  rerun `effect_audit.py` (TODO `pack/release #5`).
+  (client `/dumpall`): the three effects are absent there. FIXED 2026-12-25: the overrides are gone and
+  `effect_audit.py` takes a name it cannot find in a lang file from the dump.
 - **F11.** FIXED 2026-10-20, and the finding was partly wrong. JEED does list every `FoodProperties` food by itself
   (`EffectInfo.buildStaticCache`). What it missed were code-applied foods, mobs, blocks, gear and brews; section 3
   adds them all. **Food sources are partial in JEI.** JEED lists items that give an effect only for vanilla effects (its own 20
@@ -864,7 +863,7 @@ pack-owned Haste potion line would be CB's, not Creative Common's. Owner choice 
     `jei_sources`, `hidden_in_jei`.
 - `python3 tools/gen_effect_descriptions.py --sources`: what the other effect-description mods say about each effect
   still on a placeholder. Writes nothing.
-- After a boot: `/dumppotions` then the audit; the effect count should be 140 with `EFFECT_OVERRIDES` emptied.
+- After a boot: `/dumppotions` then the audit.
 
 ## 7. Changes
 

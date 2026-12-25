@@ -190,7 +190,7 @@ same pass as the renames.
 | `PV-` | [privacy.md](../privacy.md) |  |  | new 2026-11-22: privacy rule ids PV-1 to PV-9 (rules, not tests) |
 | `PS-` | [perf.md](../perf.md) | SQ-PS (7) |  | not in the README index yet |
 | `PT-` | [plantable.md](../plantable.md) | CQ-PT (1), SQ-PT (1) |  |  |
-| `PWG-` | [power_grid.md](../power_grid.md) | CQ-PWG (30), SQ-PWG (101) | energy_advanced.md | energy_advanced.md has no tests of its own; its SQ-PWG-01 to -08 perf rows are in the same series |
+| `PWG-` | [power_grid.md](../power_grid.md) | CQ-PWG (31), SQ-PWG (101) | energy_advanced.md | energy_advanced.md has no tests of its own; its SQ-PWG-01 to -08 perf rows are in the same series |
 | `R4-` | [plan_1.0.4.md](../plans_archive/plan_1.0.4.md) |  |  | not in the README index yet |
 | `RA-` | [recipes_magic.md](../recipes_magic.md) |  | creative_magic.md, briefs/recipes_magic.md |  |
 | `RB-` | [remainder_buffer.md](../remainder_buffer.md) | SQ-RB (2) |  |  |

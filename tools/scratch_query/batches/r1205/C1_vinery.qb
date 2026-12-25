@@ -115,7 +115,11 @@ do {"screen": "close"}
 > forceload add 12032 12000 12047 12015
 > fill 12032 100 12000 12047 100 12015 minecraft:stone
 > setblock 12036 101 12006 vinery:fermentation_barrel
-do {"look": {"from": "12036 102.62 12004", "at": "12036 101 12006"}}
+# teleport first: the client only gets these chunks once the player is there
+> tp @s 12036.5 101 12004.5
+do {"wait": 20}
+do {"wait": "chunks"}
+do [{"look": {"from": "12036.5 102.62 12004.5", "at": "12036.5 101.5 12006.5"}}, {"wait": 20}]
 do {"use": "block"}
 do {"wait": 10}
 do {"screen_info": true}
