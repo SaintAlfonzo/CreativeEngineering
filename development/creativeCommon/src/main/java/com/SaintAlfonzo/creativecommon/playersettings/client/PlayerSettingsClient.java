@@ -122,6 +122,8 @@ public final class PlayerSettingsClient {
 			}
 			for (PlayerSettings.Part p : PlayerSettings.split(b.sha(), b.zip())) PlayerSettings.CHANNEL.sendToServer(p);
 			LOG.info("[player_settings] sent {} files", b.files().size());
+			// the login offer is from before this copy
+			if (offer != null) offer = new PlayerSettings.Offer(offer.server(), true, System.currentTimeMillis(), b.sha());
 		} catch (IOException e) {
 			LOG.warn("[player_settings] could not read the settings: {}", e.toString());
 		}

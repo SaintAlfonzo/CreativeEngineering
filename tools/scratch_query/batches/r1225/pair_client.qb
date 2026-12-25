@@ -46,10 +46,31 @@ sleep 5
 srv:shell ls */creativecommon/player_settings/*.zip | wc -l | grep -qx 1
 cli> playersettings restore
 sleep 5
-do {"screen_info": true}
+do {"screen_info": true, "expect": "Restore your settings"}
 shot restore
 do {"screen": "close"}
 look restore: the question or the restart screen after restoring an unchanged copy, nothing overlaps
+
+## CQ-PLU-06 | Restore the saved settings: files wait for the next start, the restart screen opens
+@client true
+@needs CQ-PLU-07
+@commands `/playersettings restore`, click "Restore the saved settings", then "Later"
+@pass deploy.md PLU-06 up to the restart: the save time in the question, the restart screen, the client lives; the second start with other keybinds is the owner's check
+@fails PlayerSettingsClient.restore / onPart, SettingsBundle.stage
+@from releases #6
+sleep 11
+cli> playersettings restore
+do {"wait": "screen:PlayerSettingsScreen"}
+do {"wait": 20}
+do {"screen_info": true, "expect": "Restore your settings"}
+shot restore_time
+do {"click_widget": "Restore the saved settings"}
+cli:waitlog \[player_settings\] \d+ files wait for the next start 30
+do {"wait": 40}
+do {"screen_info": true, "expect": "Restart the game"}
+shot restart
+do {"click_widget": "Later"}
+look restore_time: a date and time in the question, the button labels inside their buttons; restart: the text and two buttons
 
 ## CQ-JG-04 | JEI keeps the multiblock and villager pages on a client that joined a server
 @client true

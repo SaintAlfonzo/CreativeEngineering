@@ -13,7 +13,7 @@
   "creativecommon.player_settings.restore.title": "Restore your settings?",
   "creativecommon.player_settings.restore.text": "This server has a copy of your settings from %s: keybinds, video and sound options and your own mod settings.",
   "creativecommon.player_settings.restore.yes": "Restore the saved settings",
-  "creativecommon.player_settings.restore.no": "Keep the current ones and save them",
+  "creativecommon.player_settings.restore.no": "Keep and save the current ones",
   "creativecommon.player_settings.restart.title": "Restart the game",
   "creativecommon.player_settings.restart.text": "%s settings files are ready. They are used from the next start of the game.",
   "creativecommon.player_settings.restart.now": "Close game",
