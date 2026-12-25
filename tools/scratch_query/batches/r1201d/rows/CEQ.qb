@@ -300,7 +300,8 @@ look the verb=attrs slot/attribute/amount lines: attack damage / speed / armor v
 > give @s minecraft:shield
 > give @s creativeequipment:dragon_shield
 > give @s creativemagic:flint_and_terrasteel
-do {"tooltip_text": {"slot": 36}, "expect": "Shield"}
+do {"wait": 20}
+do {"tooltip_text": {"slot": 0}, "expect": "Shield"}
 do {"tooltip_text": "minecraft:shield", "expect": "Iron Shield"}
 do {"tooltip_text": "creativeequipment:red_stepstool"}
 do {"tooltip_text": "creativemagic:flint_and_terrasteel", "reject": "item\\.creativemagic"}

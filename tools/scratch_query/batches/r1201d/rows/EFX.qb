@@ -283,8 +283,8 @@ do {"wait": 10}
 do {"jump": 20}
 > effect clear PerfEval
 > gamemode creative PerfEval
-expect READ move \d+ pos .* moved \S+ 0\.6[12]\d*\b
-reject READ move \d+ pos .* moved \S+ 0\.5[12]\d*\b
+expect READ move 1 pos .* moved \S+ 0\.6[12]\d*\b
+reject READ move 1 pos .* moved \S+ 0\.[45]\d*\b
 
 ## SQ-EFX-13
 @group A

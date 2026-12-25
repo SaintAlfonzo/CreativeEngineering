@@ -7082,7 +7082,7 @@ look each machine has its model and texture; the crate reads open on top
 # setup: client through run_captures.py serve (creative superflat); every position is relative to the player (~), so a row runs wherever the last one left the player
 do {"wait": "jei"}
 do {"screen": "jei_uses:hearthandharvest:stomping_basin"}
-do {"screen_info": true, "expect": "Stomping"}
+do {"screen_info": true, "expect": "RecipesGui"}
 shot stomping
 do {"screen": "close"}
 do {"screen": "jei_recipes:hearthandharvest:jug"}

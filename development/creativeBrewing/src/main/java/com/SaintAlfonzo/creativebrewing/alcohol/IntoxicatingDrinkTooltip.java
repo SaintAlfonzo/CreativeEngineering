@@ -40,7 +40,8 @@ public final class IntoxicatingDrinkTooltip {
 
 	private IntoxicatingDrinkTooltip() {}
 
-	@SubscribeEvent(priority = EventPriority.LOWEST)
+	// after Quark (NORMAL), before Raspberry Pie's food rows (LOWEST), which drop Quark's word on a food without saturation
+	@SubscribeEvent(priority = EventPriority.LOW)
 	public static void onGather(RenderTooltipEvent.GatherComponents event) {
 		if (!CBConfig.ALCOHOL.quarkLine.get()) return;
 		ItemStack stack = event.getItemStack();
