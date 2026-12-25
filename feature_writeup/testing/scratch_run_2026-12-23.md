@@ -90,10 +90,10 @@ Results: `perf/runs/r1223s/`, `perf/runs/r1223sr2/`, `perf/runs/r1223c/`. Shots:
 | RC-70 | PASS | gold and rose gold in the grid, mixer, arc furnace and assembly |
 | ST-133, SQ-MDL-02, SQ-MDL-03 | PASS | regression rows |
 | SQ-TER-06 | checks PASS, look open | rerun after the fix: 27 placed, 0 show basalt or calcite (first run 2); prismarine geodes keep their height |
-| CQ-TER-06 | look open | both cliff geodes are gravel mounds |
-| CQ-ATC-02 | checks PASS, look open | 54 trimmable pieces on the page, every result slot filled in 8 shots |
-| CQ-CBW-01, CQ-CFS-01 | checks PASS, look open | shot from the door side |
-| CQ-GAP-02 | checks PASS, look open | every hovered JEI entry shows its line once; no seasoning line on the seed |
+| CQ-TER-06 | PASS (owner, 2026-12-24) | both cliff geodes are gravel mounds |
+| CQ-ATC-02 | PASS (owner, 2026-12-24) | 54 trimmable pieces on the page, every result slot filled in 8 shots |
+| CQ-CBW-01, CQ-CFS-01 | PASS (owner, 2026-12-24) | shot from the door side |
+| CQ-GAP-02 | PASS (owner, 2026-12-24) | every hovered JEI entry shows its line once; no seasoning line on the seed |
 | FBB-35 | checks PASS, look open | rerun; missing texture with Fire 0 and with Fire 151 |
 | CQ-FTW-01 | shots good, look open | camera in open lush cave air, water flowing; the item rule was wrong (Terralith's 2 moss carpets), corrected, not rerun |
 | SQ-MELT-P2 | FAIL, needs a ruling | cost holds; speed and CPU share miss their limits (section 5) |
@@ -119,6 +119,7 @@ tested. Options in TODO `performance-and-server #52`.
 - **Rulings:** SQ-MELT-P2 (above); wine and kegs in a chilly or colder place still read Normal beside one heat source; water in
   kegs and tanks still cools a sealed room, the keg's own included; AL-41 says a snow layer does not count, alcohol.md 10.13
   has snow layers in the cold tag.
-- **Looks:** CQ-ATC-02, CQ-CBW-01, CQ-CFS-01, CQ-GAP-02, FBB-35, CQ-FTW-01, CQ-TER-06.
+- **Looks:** FBB-35 and CQ-FTW-01 open; the other five passed (owner, 2026-12-24). The rulings above are answered in
+  [scratch_run_2026-12-23b.md](scratch_run_2026-12-23b.md) sections 8 and 8.4.
 - **In game after installing:** VB-76, AL-41, MND-30, KT-36, ST-305 (new chunks), the JEI Armor Trimming page.
 - **Built, not installed:** `python3 tools/jarstamp.py pending`.
