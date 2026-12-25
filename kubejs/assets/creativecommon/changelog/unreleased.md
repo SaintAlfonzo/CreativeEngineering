@@ -391,6 +391,7 @@
 - **Fixed:** Mobs read open air from head height.
 - **Fixed:** `/reload` no longer keeps the recipes of earlier reloads in memory [about 430 MB each time].
 - **Fixed:** Two effects of Biomancy and three blocks of Cold Sweat have names.
+- **Fixed:** The Altimeter icon turned black after a change of language or resource pack.
 - **Fixed:** JEI showed no Immersive Engineering and Immersive Petroleum multiblock pages on a server, and no trade page for two villager professions.
 - **Fixed:** With Distant Horizons on, the game no longer crashes beside an open portal, and the terrain behind the portal is no longer drawn around the frame.
 - **Fixed:** A server with Power Grid turns away a game without it [the game crashed after joining].
