@@ -517,6 +517,13 @@ sleep 8
 > execute in minecraft:the_end run fill 30 75 -2 34 75 2 minecraft:obsidian
 > execute in minecraft:the_end run tp @s 32 76 0
 sleep 3
+# the dragon fight spawns its dragon some seconds after the first player arrives: remove it once it is there, and its breath clouds
+sleep 25
+> execute in minecraft:the_end run kill @e[type=minecraft:ender_dragon]
+sleep 15
+> execute in minecraft:the_end run kill @e[type=minecraft:ender_dragon]
+> execute in minecraft:the_end run kill @e[type=minecraft:area_effect_cloud]
+> execute in minecraft:the_end run tp @s 32 76 0
 > effect clear @s
 > gamemode survival
 # Air ran out about 290 s after arriving (r1108cge2), then the player died within about 25 s: wait on the log, not a clock.
@@ -535,6 +542,9 @@ look the waitlog line appeared (out_of_oxygen damage or death "ran out of air")
 > gamemode creative
 > execute in minecraft:the_end run tp @s 32 76 0
 sleep 3
+> execute in minecraft:the_end run kill @e[type=minecraft:ender_dragon]
+sleep 12
+> execute in minecraft:the_end run kill @e[type=minecraft:area_effect_cloud]
 > effect give @s minecraft:instant_health 1 5
 > item replace entity @s armor.chest with creategoggles:leather_backtank{Air:900}
 sleep 2
