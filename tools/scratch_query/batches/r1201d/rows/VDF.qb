@@ -226,6 +226,7 @@ reject verb=\S+ .*done=0
 > cdevtest makes creativedelight:canned_cave_soup
 > cdevtest makes creativedelight:canned_insect_stew
 > cdevtest makes creativedelight:canned_golden_nutritional_bar
+> cdevtest rdetail creativedelight:shapeless/canned_golden_nutritional_bar
 > cdevtest item creativedelight:canned_mhadjeb
 > cdevtest food creativedelight:canned_noodle_soup
 > cdevtest food creativedelight:canned_bone_broth

@@ -120,6 +120,8 @@ sleep 2
 > execute if block -10 -59 30 creativedelight:treated_stick
 > execute positioned -10 -60 30 as @e[type=item,distance=..4] run data get entity @s Item
 > kill @e[type=item]
+# r1225z batch fault: SQ-SB31-01 was not in the bundle, so the loot mined air
+> setblock -5 -60 30 creativedelight:treated_stick
 > loot spawn -5 -55 34 mine -5 -60 30 minecraft:wooden_axe
 > loot spawn -5 -55 34 mine -5 -60 30 minecraft:iron_axe
 > loot spawn -5 -55 34 mine -5 -60 30 minecraft:netherite_axe

@@ -228,7 +228,7 @@ pace 0.05
 > kill @e[type=creativeatmosphere:shrapnel]
 pace 2
 > tp qa -20 -60 -24
-shell grep -A25 "^\[shrapnel\]" config/creativecompat-common.toml | grep -E "^\s*(count|enabled)"; true
+shell grep -A25 "^\[shrapnel\]" config/creativeatmosphere-common.toml | grep -E "^\s*(count|enabled)"; true
 look One kill prints Killed N entities with N = [shrapnel] count (24 default), the others No entity was found; vein undo (SQ-CEN-07) needs the client's vein mine key: CQ row
 
 ## SQ-SPF-14 | Compat cats and storage: feather on a stick
@@ -277,7 +277,7 @@ restart
 > ccaltime date
 > time add 24000
 > ccaltime date
-shell grep -A12 "^\[time" config/creativeatmosphere-common.toml | head -14; grep -iE "dayLength|day_length|ticks" config/betterdays-common.toml | head -5; ls world/serverconfig/ | grep -i season; grep -iE "day|duration" world/serverconfig/sereneseasons-server.toml | head -5
+shell sed -n '/^\s*\[time\.day\]/,+14p' config/creativeatmosphere-common.toml | grep -v "^\s*#"; grep -a "Better Days from \[time\]" logs/latest.log | tail -1 | cut -c1-300; grep -h day_duration */serverconfig/sereneseasons-server.toml
 look date moved one day; Better Days and Serene Seasons values match [time.day] of creativeatmosphere-common.toml
 
 ## SQ-SPF-21 | Calendar seasons: off-season cucumber vs wheat
