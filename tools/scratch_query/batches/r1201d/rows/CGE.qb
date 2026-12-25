@@ -177,13 +177,13 @@ look End drops about 20 percent of the overworld's (4.9 vs 24.6 at t=40)
 @family server/load/tech
 @group A b1 (A, full pack)
 @commands boot; batch `b1_full.qb`
-@pass no mixin / injection error; startup order `creativecommon, creativecompat_helpers, startup_scripts, ... creativecompat`; `creativecompat: 1 helper file(s) run before startup_scripts`; `[jeiOrder] defined`; 0 startup errors
+@pass no mixin / injection error; startup order `creativecommon, creativecompat_helpers, creativeengineering_helpers, startup_scripts, creativecompat, ...`; `creativecompat: 1 helper file(s) run before startup_scripts`; `[jeiOrder] defined`; 0 startup errors
 @fails the constant in the failing `LowGravity*Mixin` (javap the target), `JarStartupScripts.splitHelpers`, the header in Compat's `jei_order.js`
 @from batches/r1108cge2/b1_full.qb
 bootreject Mixin apply failed|InvalidMixinException|InjectionError|InvalidInjectionException
 bootreject (?i)(LowGravity|CreateGravity)\w*Mixin.*(error|fail|warn)
 bootexpect Done \(
-shell grep -E "packs in order" logs/kubejs/startup.log | grep -q "creativecommon, creativecompat_helpers, startup_scripts, .*creativecompat" && echo "order ok"
+shell grep -E "packs in order" logs/kubejs/startup.log | grep -q "creativecommon, creativecompat_helpers, creativeengineering_helpers, startup_scripts, creativecompat" && echo "order ok"
 shell grep -q "creativecompat: 1 helper file(s) run before startup_scripts" logs/kubejs/startup.log && echo "helper line ok"
 shell grep -q "\[jeiOrder\] defined" logs/kubejs/startup.log && echo "jeiOrder ok"
 shell test "$(grep -c '\[ERROR\]' logs/kubejs/startup.log)" = 0 && echo "0 startup errors"
