@@ -35,5 +35,12 @@
   "creativecompat:operator_blocks": true,
   "creativecompat:pot_contents": true,
   "tempad:main": true,
-  "creativeengineering:crop_seasons": true
+  "creativecompat:snowy_name": true,
+  "creativedelight:shipping_bin": true,
+  "creativeoxidation:stage": true,
+  "creativeengineering:electrified": true,
+  "creativecompat:icicles": true,
+  "creativeatmosphere:run_speed": true,
+  "creativeatmosphere:snowy_name": true,
+  "creativeatmosphere:block_heat": true
 }
