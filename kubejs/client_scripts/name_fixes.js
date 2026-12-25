@@ -17,8 +17,13 @@ ClientEvents.lang('en_us', e => {
 	Object.keys(data.namespaces).forEach(ns => {
 		var names = data.namespaces[ns]
 		Object.keys(names).forEach(key => {
-			e.add(ns, key, names[key])
-			total++
+			// an uncaught throw here ends the event and drops every name set after it
+			try {
+				e.add(ns, key, names[key])
+				total++
+			} catch (err) {
+				console.error('[name fixes] ' + ns + ' "' + key + '": ' + err)
+			}
 		})
 	})
 	console.info('[name fixes] ' + total + ' names in ' + Object.keys(data.namespaces).length + ' namespaces')
