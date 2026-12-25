@@ -15,7 +15,7 @@
 ## CQ-AL-01 | heat, cold, keg, cask and crate tooltip lines; coaster tag line; Quark "Intoxicating Drink"
 @group client
 @commands tooltip_text reads of furnace, brazier, blaze burner, campfire, snow block, ice, permafrost (Immersive Weathering; quark:permafrost is the Froststone stone, not cold, tooltips #24), keg (empty and with beer), Heating Cask, Ice Crate, beer, vodka, Bellini, Bottle of Wodka, Aegis Wine, rotten flesh, Hamburger, Hot Cocoa, Green Tea, stone
-@pass AL-77: heat blocks "Heats the surrounding environment" then "Useful for keg brewing and wine casking"; cold blocks "Cools ..." and the same line; keg "Sensitive to hot and cold blocks in the environment". AL-51: cask and crate show the keg source line (cask also stove and steam lines: LOOK at the read). AL-64 (tooltip half): keg shows "Pipes can only drain it while it isn't fermenting". AL-50 (item half): a keg item holding beer lists Tipsy and Intoxication like the beer tankard. AL-88: beer, vodka, Bellini, Wodka, Aegis Wine say "Intoxicating Drink", rotten flesh "Disgusting Snack"; effect lines read "Intoxication (m:ss)"; the wine lists its own effect, then Intoxication and Nausea. AL-93 / AL-52 (tooltip half): "Placeable on a coaster" on the Hamburger, beer, Hot Cocoa, Aegis Wine and Green Tea (teas: owner, 2026-12-16), not on stone
+@pass AL-77: heat blocks "Heats the surrounding environment" then "Useful for keg brewing and wine casking"; cold blocks "Cools ..." and the same line; keg "Sensitive to hot and cold blocks in the environment". AL-51: cask and crate show the keg source line (cask also stove and steam lines: LOOK at the read). AL-64 (tooltip half): keg shows "Pipes can only drain it while it isn't fermenting". AL-50 (item half): a keg item holding beer lists Tipsy and Intoxication like the beer tankard. AL-88: beer, vodka, Bellini, Wodka, Aegis Wine say "Intoxicating Drink", rotten flesh "Disgusting Snack"; effect lines read "Intoxication (m:ss)"; the wine lists its own effect, then Intoxication and Nausea. AL-93 / AL-52 (tooltip half): "Placeable on a coaster" on beer, Hot Cocoa and Aegis Wine, not on the Hamburger and Green Tea (Display Delight models only, brewin-port #9), not on stone
 @fails heat/cold lines: `BnCClientForgeEvents.onItemTooltip` or the `#brewinandchewin:heat_sources` / `freeze_sources` tags; Quark word: `IntoxicatingDrinkTooltip` (Creative Brewing) or `[alcohol] quarkLine`; coaster line: `placeable_tags.js` tag fill; keg effect lines: `KegItem.appendHoverText` / `BoozeItem.addFluidEffectLines`
 @reviewed 2026-12-16
 @from AL-77 AL-51 AL-64 AL-50 AL-88 AL-93 AL-52
@@ -43,11 +43,11 @@ do {"tooltip_text": "tmted:bottle_of_wodka", "expect": "Intoxicating Drink"}
 do {"tooltip_text": "vinery:aegis_wine", "expect": "Intoxicating Drink"}
 do {"tooltip_text": "vinery:aegis_wine", "expect": "Nausea"}
 do {"tooltip_text": "minecraft:rotten_flesh", "expect": "Disgusting Snack"}
-do {"tooltip_text": "farmersdelight:hamburger", "expect": "Placeable on a coaster"}
+do {"tooltip_text": "farmersdelight:hamburger", "reject": "Placeable on a coaster"}
 do {"tooltip_text": "brewinandchewin:beer", "expect": "Placeable on a coaster"}
 do {"tooltip_text": "farmersdelight:hot_cocoa", "expect": "Placeable on a coaster"}
 do {"tooltip_text": "vinery:aegis_wine", "expect": "Placeable on a coaster"}
-do {"tooltip_text": "farmersrespite:green_tea", "expect": "Placeable on a coaster"}
+do {"tooltip_text": "farmersrespite:green_tea", "reject": "Placeable on a coaster"}
 do {"tooltip_text": "minecraft:stone", "reject": "Placeable on a coaster"}
 look AL-51: Heating Cask READ lines carry the keg source line plus the stove and steam lines; Ice Crate the keg source line. AL-50: the keg-with-beer Tipsy / Intoxication durations equal the beer tankard's. AL-88: the Aegis Wine lines run its own effect, then Intoxication, then Nausea.
 
