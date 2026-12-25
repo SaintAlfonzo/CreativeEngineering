@@ -13,6 +13,8 @@ botania:flask,botania:elf_glass,botania:flask
 botania:invisibility_cloak,botania:mana_glass,botania:invisibility_cloak
 botania:prism,minecraft:glass,botania:prism
 botania:vial,botania:mana_glass,botania:vial
+cold_sweat:hearth,#forge:ingots/nether_brick,cold_sweat:hearth
+cold_sweat:thermolith,#minecraft:terracotta,cold_sweat:thermolith
 constructionwand:core_angel,#forge:glass_panes,constructionwand:core_angel
 constructionwand:core_destruction,#forge:glass_panes,constructionwand:core_destruction
 controlengineering:bus_relay,minecraft:terracotta,controlengineering:bus_relay
