@@ -148,7 +148,7 @@ look bark sides textured (no purple-black checker) on the log and the filled log
 @feature pack_tooling
 @group A
 @commands `/cdevgen` (op, console)
-@pass lists 63 generators from `tools/generators.json` with their groups (`stacks` among them) and the last run; no `[cdevgen]` error in `latest.log`
+@pass lists every entry of `tools/generators.json` (69 on 2026-12-25; 63 before the plan_jei_order generators) with their groups (`stacks` among them) and the last run; no `[cdevgen]` error in `latest.log`
 @fails pack_tooling.md TL-09, TODO `tooling/generators-and-tests #1`
 @from batches/r1101/p1_server.qb
 @reviewed 2026-11-16
@@ -158,7 +158,7 @@ shell mkdir -p tools && cp "$INST/tools/generators.json" tools/ && echo copied
 sleep 3
 reject \[(cegen|cdevgen)\].*(Error|error|failed)
 reject Unknown or incomplete command
-look the chat line `63 generators in tools/generators.json` and one line per generator with its groups (stacks among them)
+look the chat line `N generators in tools/generators.json` (N = entries in the file, 69 on 2026-12-25) and one line per generator with its groups (stacks among them)
 
 ## SQ-JRFTL-01 (r1101 PASS)
 @family server/data/mobs

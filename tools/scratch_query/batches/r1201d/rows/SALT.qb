@@ -653,6 +653,7 @@ count \[fgdtest\] FAIL == 0
 look any FAIL line: truffle pie (fungiport #3) may still fail if SQ-CM-36 is not fixed; the rows SQ-FGD-02 to -10 below are judged from these lines
 
 ## SQ-FGD-02 | tags (from the /fgdtest all lines)
+@needs SQ-FGD-01
 @group PASS except the colonies in the Serene Seasons tags: the port and fungi_delight.md list only the two mushrooms; the row's wording overreached (record, decide in `fungiport #3`)
 @superseded run-log copy of the row in RD.qb (judge-11, 2026-11-18: the P2.1 migration left its steps in this Run log, so the driver ran the copy)
 @from batches/r1102/b1_main.qb

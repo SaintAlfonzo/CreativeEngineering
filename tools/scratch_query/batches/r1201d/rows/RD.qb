@@ -76,6 +76,7 @@ look any FAIL line: truffle pie (fungiport #3) may still fail if SQ-CM-36 is not
 ## SQ-FGD-02 | tags (from the /fgdtest all lines)
 @family server/load/food
 @feature fungi_delight
+@needs SQ-FGD-01
 @group A
 @commands `/fgdtest tags`
 @pass `#forge:mushrooms/inky_cap` = inky cap, cleaned cap, cooked cap, colony; `/morel` = morel, colony; `/truffle` = truffle, slice; all three in `#forge:mushrooms`; no dish or crate in it; 5 `#forge:storage_blocks/*`; `#forge:alcohol` holds no Fungi-shipped ids; truffle in `#minecraft:piglin_food`; truffle dirt in `#minecraft:dirt` and shovel mineable; inky cap, morel, colonies in the Serene Seasons year-round and unbreakable-infertile tags
@@ -88,6 +89,7 @@ look rows/SQ-FGD-01.log, part tags: all PASS (colonies in the Serene Seasons tag
 ## SQ-FGD-03 | compost (from /fgdtest all); after /reload: SQ-FGD-03b
 @family server/load/food
 @feature fungi_delight
+@needs SQ-FGD-01
 @group A
 @commands `/fgdtest compost`
 @pass `ComposterBlock.COMPOSTABLES`: inky cap, morel 0.65; truffle, colonies, 5 crates 1.0; huge blocks and edge 0.85; stems and veil 0.65; cooked cap 0.65; cleaned cap, slice 0.5; same after `/reload` (FGD-24)
@@ -100,6 +102,7 @@ look rows/SQ-FGD-01.log, part compost: all PASS
 ## SQ-FGD-04 | mobs (from /fgdtest all)
 @family server/load/food
 @feature fungi_delight
+@needs SQ-FGD-01
 @group A
 @commands `/fgdtest mobs`
 @pass `Pig.FOOD_ITEMS` holds brown, red, inky cap, morel, truffle and the Veggies / Vintage items (`isFood` on a spawned pig); hoglin `isFood(truffle)` true; wolf hunt goal present on a tamed wolf (goal list) (FGD-11, FGD-12 logic)
