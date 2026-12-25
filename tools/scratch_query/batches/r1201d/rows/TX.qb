@@ -273,7 +273,7 @@ expect verb=food item=minecraft:bread\*1 food=true nutrition=5 modifier=0.6
 expect verb=tag kind=item tag=minecraft:logs n=([2-9]\d|\d{3,})
 expect verb=states states=\d+ ceiling=1048576 headroom=
 expect verb=attrs item=minecraft:diamond_sword\*1\S* n=([2-9]|\d\d)
-look spider eye gives awkward or nothing (the potion line for it)
+look spider eye on awkward gives poison (vanilla; the potion line for it)
 
 ## SQ-TX-10 | break, use, loot, useair as the fake player
 @family server/player/pack

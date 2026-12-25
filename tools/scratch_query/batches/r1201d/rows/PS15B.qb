@@ -356,11 +356,11 @@ look z06: -0.500, after the break -0.250 at once, after the planting -0.500 at o
 > gamerule doDaylightCycle true
 > time set noon
 
-## SQ-PS15B-07 | one ripe wheat with 3 age-0 wheat on its sides: ripe dense 0.50x, seedling none
+## SQ-PS15B-07 | one ripe wheat with 3 age-0 wheat on its sides: ripe dense 0.50x, seedling 0.97x
 @family server/entities/pack
 @group A
 @commands One ripe wheat with 3 freshly planted wheat (age 0) on its sides; bot stands in the ripe one, then in a seedling
-@pass ripe: 0.50 (dense); seedling: no slowdown
+@pass ripe: 0.50 (dense); seedling: 0.97 (young crops slow by growth stage, ruling S23)
 @fails `PassThrough.rule` (growth on the block itself only)
 @from batches/r1116/ps15b_a.qb passed
 # self-contained since r1118 (judge-10, 2026-11-18): forceload ("That position is not loaded")
@@ -381,7 +381,7 @@ sleep 3
 > zpth mod z07r
 > zpth mod z07s
 expect \[zpth\] mod z07r minecraft:zombie mod=-0\.500
-expect \[zpth\] mod z07s minecraft:zombie mod=(none|-?0\.000)
+expect \[zpth\] mod z07s minecraft:zombie mod=-0\.031
 > gamerule doDaylightCycle true
 > time set noon
 

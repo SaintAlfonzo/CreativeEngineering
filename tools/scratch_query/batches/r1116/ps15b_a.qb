@@ -202,7 +202,7 @@ sleep 3
 > tp P 1000.5 -60 990.5
 look z04x -0.65 (0.35); z04c y stays about -59 (hangs); z04o falls slowly to the bottom (not hanging); P in the cube centre: y steady, jump climbs about 0.07 b/t, sneak sinks about 0.05 b/t
 
-## SQ-PS15B-07 | one ripe wheat with 3 age-0 wheat on its sides: ripe dense 0.50x, seedling none
+## SQ-PS15B-07 | one ripe wheat with 3 age-0 wheat on its sides: ripe dense 0.50x, seedling 0.97x
 @family server/entities/pack
 @feature creative_devtools
 > fill 1079 -61 1151 1083 -61 1154 minecraft:farmland[moisture=7]
@@ -216,7 +216,7 @@ sleep 3
 > zpth mod z07r
 > zpth mod z07s
 expect \[zpth\] mod z07r minecraft:zombie mod=-0\.500 
-expect \[zpth\] mod z07s minecraft:zombie mod=(none|-?0\.000) 
+expect \[zpth\] mod z07s minecraft:zombie mod=-0\.031 
 
 ## SQ-PS15B-06 | 5x5 field: edge cell (3 of 4) dense; break its inner neighbour: 2 of 4 at once (0.75); plant it again: dense again with the seedling
 @family server/player/pack

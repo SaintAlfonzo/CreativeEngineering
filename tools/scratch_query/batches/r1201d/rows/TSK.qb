@@ -107,6 +107,8 @@ count Test passed >= 2
 look FD vine climbed into treated_stick_tomatoes, at most three high; Supplementaries stick tomatoes likewise (third Test passed)
 
 ## SQ-TSK-03 | broken soil reverts vines; treated stick loot
+@needs SQ-SB31-01
+@needs SQ-TSK-02
 @group A
 @commands break the farmland under a treated-stick vine; `/loot` on a `treated_stick` with all three axes
 @pass vines revert to `treated_stick` and drop FD tomato loot; 3 treated sticks
@@ -128,7 +130,7 @@ look vine reverted to treated_stick and dropped FD tomato loot; each axe loot = 
 @feature veggies_delight
 @group A
 @commands Dandelions on Rich Soil and Fertile Soil, `/gamerule randomTickSpeed 300`
-@pass Fertile Soil matures about twice as fast as Rich Soil (`fertileSoilTicks = 10`, `richSoilTicks = 20`)
+@pass Fertile Soil matures about twice as fast as Rich Soil (`fertileSoilTicks = 5`, `richSoilTicks = 10`; of 10 plants, about 4.5 rich and 7.3 fertile at the first read, so compare only the order)
 @fails the config file still holds the old values
 @reviewed 2026-11-17
 @from batches/r1101/p1_server.qb

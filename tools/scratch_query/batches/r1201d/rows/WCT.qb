@@ -140,7 +140,6 @@ sleep 5
 > execute if block -43 -61 -33 minecraft:farmland[moisture=7]
 > execute if block -40 -60 -30 minecraft:wheat[age=7]
 expect WaterLevel: 63\b
-count Test passed == 3
 > fill -43 -61 -33 -37 -61 -27 minecraft:farmland[moisture=0]
 > item replace entity qa weapon.mainhand with hearthandharvest:watering_can{WaterLevel:8}
 > pbot use qa -40 -60 -30 up

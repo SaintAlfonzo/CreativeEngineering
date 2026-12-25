@@ -69,6 +69,7 @@ look the second fill (unsheared patch) reports fewer than 24
 @commands Same with `farmersdelight:rich_soil` + `vintagedelight:lush_grass_block[fertile=false]` / unsheared, and `vinery:dirt_slab` + `vinery:grass_slab[fertile=false]` / unsheared
 @pass Sheared patches: 24 left; unsheared: fewer
 @fails Check the port's `isRandomlyTicking` override is in the jar (`javap`, `m_6724_`)
+@needs SQ-SG-02
 @from batches/r1031/a1_world.qb
 @reviewed 2026-11-28
 > fill -24 -56 30 -20 -56 34 minecraft:coarse_dirt replace farmersdelight:rich_soil
