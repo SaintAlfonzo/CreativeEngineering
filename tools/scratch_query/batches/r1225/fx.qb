@@ -26,14 +26,18 @@ sleep 3
 > say FX02 floor
 waitlog \] FX02 floor 300
 > summon mca:male_villager 14165.5 200 12452.5 {NoAI:1b,PersistenceRequired:1b,Tags:["fx02"],VillagerData:{profession:"lightmanscurrency:cashier",level:2,type:"minecraft:plains"}}
-sleep 2
+# r1225zs: the villager was in the world more than 2 s after its summon (terrain still generating)
+sleep 15
+> say FX02 trades
 > cdevtest trades @e[tag=fx02,limit=1]
-sleep 130
-> say FX02 second read
+waitlog Location found - updating treasure map 150
+sleep 2
 > cdevtest trades @e[tag=fx02,limit=1]
 sleep 2
 > kill @e[tag=fx02]
 > forceload remove 14160 12448 14175 12463
+# lag counts from the first look at the trades on, not while the row's own terrain generates
+shell awk '/FX02 trades/{f=1} f' logs/latest.log | grep -E "Running [0-9]{4,}ms" | grep -vE "Running [1-4][0-9]{3}ms" | head -3 | grep . && exit 1; true
 count verb=trades offer=\d+ .*filled_map.*asynclocator\.locating == 1
 count verb=trades offer=\d+ .*filled_map.*type:9b == 1
-reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No (entity|player) was found|Running ([5-9]|[1-9]\d)\d{3}ms|RejectedExecutionException)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No (entity|player) was found|RejectedExecutionException)
