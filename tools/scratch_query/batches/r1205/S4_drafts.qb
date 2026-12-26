@@ -262,6 +262,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect a
 @code development/creativeCompat/src/main/java
 @from FX-16
 @draft needs verb: a bot that takes a villager trade (`pbot trade NAME SEL INDEX` or merchant-menu clicks); `trades` only lists offers
+@superseded runnable row SQ-FX-02 in r1225/fx.qb (2026-12-25)
 
 ## SQ-FX-03 | Sophisticated Backpacks XP pump to a Create tank: Create's liquid experience at 1 mB per point
 @family server/player/tech

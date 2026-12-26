@@ -1,0 +1,39 @@
+# Scratch run r1225 (1.4.0 setup): rows made runnable from r1205/S4_drafts.qb.
+
+@@section 1
+@@title Fixes and compatibility: map trades without a player
+@@family server/player/gameplay
+@@feature fixes_compat
+@@date 2026-12-25
+@@reviewed 2026-12-25
+@@jars creativecommon creativeworldgen creativedevtools
+@@table
+
+## SQ-FX-02 | Lightman's Currency cashier map trade: a "Working..." map, then a real map, no freeze
+@group B
+@commands a level 2 cashier in unexplored land (its only level 2 trade is the ocean map); its offers read at once and again after the search
+@pass the first read is the pending map (`asynclocator.locating`), the second a map with a monument marker; the server never falls behind by 5 s
+@fails Creative Worldgen's async map trades (`AsyncMapTrades`)
+@sources feature_writeup/fixes_compat.md
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/AsyncMapTrades.java
+@from FX-16
+# `cdevtest trades` builds the offers and prints each result stack with its NBT; a search takes at most 120 s
+pace 0.5
+> forceload add 14160 12448 14175 12463
+sleep 3
+> fill 14160 199 12448 14175 199 12463 minecraft:stone
+> fill 14160 200 12448 14175 204 12463 minecraft:air
+> say FX02 floor
+waitlog \] FX02 floor 300
+> summon mca:male_villager 14165.5 200 12452.5 {NoAI:1b,PersistenceRequired:1b,Tags:["fx02"],VillagerData:{profession:"lightmanscurrency:cashier",level:2,type:"minecraft:plains"}}
+sleep 2
+> cdevtest trades @e[tag=fx02,limit=1]
+sleep 130
+> say FX02 second read
+> cdevtest trades @e[tag=fx02,limit=1]
+sleep 2
+> kill @e[tag=fx02]
+> forceload remove 14160 12448 14175 12463
+count verb=trades offer=\d+ .*filled_map.*asynclocator\.locating == 1
+count verb=trades offer=\d+ .*filled_map.*type:9b == 1
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No (entity|player) was found|Running ([5-9]|[1-9]\d)\d{3}ms|RejectedExecutionException)

@@ -98,6 +98,8 @@ public final class AsyncMapTrades {
 			MinecraftServer server = level.getServer();
 			server.tell(new TickTask(server.getTickCount(), () -> {
 				if (!merchant.isAddedToWorld() && !merchant.isRemoved()) return;
+				// A stopping server still runs its queued tasks, but Async Locator's search thread is already gone.
+				if (!server.isRunning()) return;
 				search.start(level, merchant.blockPosition(), pos -> {
 					// Fills in the map (or drops the offer) and resends the offers to a player trading right now.
 					MerchantLogic.handleLocationFound(level, merchant, map, displayName, decoration, pos);
