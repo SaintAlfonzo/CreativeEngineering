@@ -7249,7 +7249,7 @@ look gauge about 12 V before the break, about 0 V after; connector still there a
 ## SQ-PWG-80b | RECORD: water first, then redstone, blaze powder, rotten flesh at Z 1894 (which recipe runs)
 @group A
 @commands **2026-11-15 (D4): an unheated acid recipe (rotten flesh + spider eye in water) was added; SQ-PS15-15 reruns this row and adds the unheated case.** Acid, water first (records the known limit of `#82`), Z 1894, after SQ-PWG-80. `zpwg9c basin 1142 -60 1894`; `zpwg9c bfill 1142 -60 1894 minecraft:water 1000`; wait 5; `zpwg9c put 1142 -60 1894 minecraft:redstone 1`; `zpwg9c put 1142 -60 1894 minecraft:blaze_powder 1`; `zpwg9c put 1142 -60 1894 minecraft:rotten_flesh 1`; wait 200; `zpwg9c show 1142 -60 1894`
-@pass RECORD (not a FAIL either way): which recipe ran. Expected: Creative Delight's heated water to salt (`water_salt`, 1000 mB -> 2 salt) takes the water before the items land, so the basin shows salt and the three items left, no acid; if acid formed instead (250 mB, water 750), record it; no ERROR
+@pass RECORD (not a FAIL either way): which recipe ran. Expected since the plain water to salt recipe went (salt.md, `rock_salt_water_salt` needs a Rock Salt Block): Create brews the water with the redstone (`create:potion` 1000 mB), rotten flesh and blaze powder stay, no acid; if acid formed instead (250 mB, water 750), record it; no ERROR
 @fails an ERROR or a basin that never settles: the mixer (`show 1142 -58 1894`) or the burner; the limit itself is a plan decision (plan_bugfix_1114.md 8.3), not a bug
 @from batches/r1115/p2_r1.qb
 # self-contained since r1118 (judge-9, 2026-11-18): area setup of pwgr1.qb SQ-PWG-P11A / SETUP9 (batch-only rows, lost in the move to rows)
@@ -7288,7 +7288,7 @@ sleep 1
 expect \[zpwg9c\] fill minecraft:water 1000/1000 at 1142 -60 1894
 reject \[zpwg\w*\] (error|unknown subcommand)
 reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
-look RECORD which recipe ran: salt (water_salt) with the three items left, or acid 250 / water 750; basin settled; mixer speed
+look RECORD which recipe ran: potion 1000 with rotten flesh and blaze powder left, or acid 250 / water 750; basin settled; mixer speed
 
 ## SQ-PWG-54r | solar contraption after a restart: re-attaches on its first tick in a forceloaded chunk
 @family server/jarsets/tech

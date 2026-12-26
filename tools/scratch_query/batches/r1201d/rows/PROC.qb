@@ -87,6 +87,8 @@ look after the run: RES/verdicts/SQ-PROC-12.json has stamps equal to OUT/pinned.
 @@code tools/build_deploy.py tools/scratch_query/prep_srv.sh tools/jarstamp.py
 @@tier T3
 @@prep NOSWAP=1
+@@text A server updating from 1.2.02 already holds one <mod>_upstream donor folder per mod; the prep fills those (r1225zr s75).
+@@prep run for p in enders:enders goldenfood:goldenfood largemeals:largemeals miners:miners oceanic:oceanic roll:roll rustic:rustic tempad:tempad vinery:letsdo-vinery farmers:Farmers blockheads:farmingforblockheads; do mkdir -p "${p%%:*}_upstream" && cp "$INST"/upstream/"${p##*:}"*.jar "${p%%:*}_upstream/" || exit 1; done; ls -d *_upstream | wc -l
 @@prep run python3 "$INST/tools/scratch_query/update_sim.py"
 @@text
 @@text Run before `build_deploy.py` deploys (`qrun.py plan --release` lists these rows, T1 of every own jar and the owner playtest
