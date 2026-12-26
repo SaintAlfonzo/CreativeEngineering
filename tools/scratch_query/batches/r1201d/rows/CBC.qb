@@ -35,7 +35,7 @@ shell test "$(cat logs/kubejs/startup.log logs/kubejs/server.log | grep -c "not 
 ## SQ-CBC-02 | cooking: NCH failures and absent-mods summary
 @group A (cooking)
 @commands boot; `shell grep -h "failed and was skipped" logs/kubejs/startup.log logs/kubejs/server.log \| sed -E 's/[0-9]+//g' \| sort \| uniq -c \| sort -rn`; `shell grep -h "absent mods" logs/kubejs/server.log`
-@pass no `Empty array?` lines (r1106cbb: 81), no `grown_*`, `twig_nest`, `rope_to__air`, `canned_mulberry_pie_filling_pie` lines; total under 40 (was 230); record what is left; `[absent mods]` lines name absent mods (expected among them `quark`, `upgrade_aquatic`, `bushierflowers`)
+@pass no `Empty array?` lines (r1106cbb: 81), no `grown_*`, `twig_nest`, `rope_to__air`, `canned_mulberry_pie_filling_pie` lines; total under 40 (was 230); record what is left; `[absent mods]` lines name absent mods (expected among them `upgrade_aquatic`, `bushierflowers`; Quark is in this modset)
 @fails an `Empty array?` left: a filter key other than `input` / `output`, or a list filter (left to KubeJS on purpose); no `[absent mods]` line at all: `absent_mods.js` listener not running (it now always prints one line)
 @from batches/r1106cbp/p2_cooking.qb
 @modset port_chain cooking +creativedevtools-*.jar
@@ -45,7 +45,7 @@ shell ! grep -h "failed and was skipped" logs/kubejs/startup.log logs/kubejs/ser
 shell test "$(cat logs/kubejs/startup.log logs/kubejs/server.log | grep -c "failed and was skipped")" -lt 40
 shell grep -h "absent mods" logs/kubejs/server.log
 kjsexpect absent mods
-look record what is left; [absent mods] names quark, upgrade_aquatic, bushierflowers among others
+look record what is left; [absent mods] names upgrade_aquatic, bushierflowers among others
 
 ## SQ-CBC-03 | chain: failed-recipe count under 50
 @group A (chain)

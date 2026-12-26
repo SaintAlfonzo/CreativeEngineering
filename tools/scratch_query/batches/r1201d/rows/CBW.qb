@@ -52,14 +52,15 @@ reject verb=\S+ .*done=0
 sleep 3
 > setblock 300 -60 360 farmersdelight:oak_cutting_board[facing=north]
 > setblock 302 -60 360 farmersdelight:crimson_cutting_board[facing=north]
+# r1225zr batch fault: a use with no face answered FAIL / PASS item, so no beef reached a board
 > pbot hold c2b minecraft:beef 1
-> pbot use c2b 300 -60 360
+> pbot use c2b 300 -60 360 up
 > pbot hold c2b farmersdelight:iron_knife 1
-> pbot use c2b 300 -60 360
+> pbot use c2b 300 -60 360 up
 > pbot hold c2b minecraft:beef 1
-> pbot use c2b 302 -60 360
+> pbot use c2b 302 -60 360 up
 > pbot hold c2b farmersdelight:iron_knife 1
-> pbot use c2b 302 -60 360
+> pbot use c2b 302 -60 360 up
 sleep 2
 > cdevtest inv 300 -60 360
 > cdevtest inv 302 -60 360
@@ -74,6 +75,7 @@ count verb=inv via=\S+ slots=\d+ filled=0 == 2
 count verb=break who=\S+ broken=true == 4
 count verb=break drops=farmersdelight:(oak|crimson)_cutting_board:1 stacks= == 4
 reject verb=\S+ .*done=0
+reject \buse (FAIL|PASS)\b
 look the beef left both boards after the knife use (filled=0), the kill line removed the cut result items (minced beef, farmersdelight:cutting/beef) before the breaks; each break drops 1 of its own board, bare hand and axe
 > clear c2b
 
