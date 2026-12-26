@@ -23,6 +23,7 @@ a time, unattended). New rows: `tools/scratch_query/batches/r1225/`. Distant Hor
 | r1225y | Client: the portal with Distant Horizons on, then 151 client rows | CQ-BUG-07 clean, see 5; the wide list see 8 |
 | r1225p | A client joined to a server: player settings questions, JEI pages | 4 rows, no failure, see 8 |
 | r1225z | The next rows of every server test section and the reruns, 9 boots | see 9: 122 PASS, 9 test faults, no pack fault |
+| r1225zr | Rows that need their own server settings, one or two per boot, and the reruns, 92 boots | see 10: 157 PASS, 6 FAIL (all fixed or rerun), 9 test faults |
 
 ## 2. r1225b verdicts
 
@@ -252,3 +253,29 @@ PASS by test group: BBQ 1, BBQ2 4, BJ 1, BOT 1, CBC 1, CDB 3, CDFW 3, CDM 1, CDM
 | SQ-LGM-10 | 13 manual_only = 4/6/3 ok, but no line shows the assembly start item; rdetail steps added |
 | SQ-TSK-03 | vine reverted and dropped tomatoes and seeds; the three axe loot commands mined air (Dropped 0 items): @needs SQ-SB31-01 did not run in this bundle, so no stick at -5 -60 30 |
 | SQ-VDF-09 | noodle soup nourishment, bone broth none, _broth recipes and mhadjeb unknown all hold; the golden bar recipe ingredients are not printed by cdevtest makes, so honey has no evidence (row needs rdetail) |
+
+## 10. r1225zr verdicts (rows with their own server settings, and reruns)
+
+172 rows with a result in 92 boots: PASS 157, FAIL 6, BATCH-FAULT 9. Two boots never got ready and gave no result (SQ-UPG-01, -02, -03, -05, -08 and SQ-PROC-14: the older release's jars read one donor folder per mod, the setup had none; both setups fill them now), and one stopped at a planned crash test (SQ-SPFX-01b, -06 not reached). Every row below, the rows without a result and the rows near a fix run again in r1225zs.
+
+Found beside the rows and fixed: script errors in small jar sets (smoothies without a berry mod, `creative-delight-members #10`; the Divine armor script without Immersive Armors, `performance-and-server #57`) and error lines when a map-selling villager had just loaded at server stop (`performance-and-server #58`).
+
+PASS by test group: AC 3, CBA 6, CBB 4, CBC 3, CBO 4, CBP 4, CBW 1, CC 3, CC12 1, CC13 1, CCO 5, CDFL 3, CDFO 2, CDJ 2, CGE 7, CMP 4, CMV 2, CPP 1, CS 4, DEP 2, DNR 3, EFX 4, ENC 2, FCB 3, FCK 1, GFB 1, GSH 4, HCS 2, HH 7, IDS 1, IWF 1, MBX 5, MCL 1, MDP 1, MG 1, MRD 1, NDM 1, OXD 1, PS15 3, PS15B 3, PST 1, PTH 6, PWG 5, QN 1, RDB 1, RDX 4, RPI 1, RPS 5, SALT 1, SLK 1, SMO 1, SNP 3, SPD 4, SPF 1, SPFX 3, STC 2, TD 4, WO 4, WT 1.
+
+| ID | Result | Cause and fix |
+|---|---|---|
+| SQ-CBW-02 | BATCH-FAULT | both beef uses answered use FAIL item and both knife uses PASS item: no beef reached a board, so filled=0 proves no cut; the kill line found no entity (row uses pbot use without a face) |
+| SQ-CBW-03 | BATCH-FAULT | Quark's contributor download is refused offline and its trace holds the word Exception; the pie went onto the board, no block placed |
+| SQ-CC-03 | FAIL | Creative Atmosphere loaded three Create and icicle mixins without checking for those mods: a warning per class in small jar sets, nothing breaks; the plugin now names the mods they need (`performance-and-server #57`) |
+| SQ-CC12-02 | FAIL | same |
+| SQ-CDFW-10 | BATCH-FAULT | stale key counts: this plan's step 2 removed 2 tool and 3 misc duplicate keys (103 and 224 now) |
+| SQ-CGE-07 | BATCH-FAULT | stale startup order: Creative Engineering has a helper phase of its own since its split, the order is right |
+| SQ-CIF-04 | FAIL | same |
+| SQ-CIF-04b | FAIL | same |
+| SQ-ENGM-03 | BATCH-FAULT | the prep slowed the shrapnel in creativecompat-common.toml; [shrapnel] moved to Creative Atmosphere (read from creativeelements-common.toml), so the pieces flew at full speed and were gone before the kill; prep file name fixed |
+| SQ-PERFCFG-01 | BATCH-FAULT | the run's own jar drop removed Distant Horizons although the section asks for DH=1; rerun without the drop (prep_srv.sh leaves the jar out by default) |
+| SQ-PS15-27b | BATCH-FAULT | Serene Seasons melted one of three open ice blocks (random column melt outside winter, not tied to randomTickSpeed); the ice now has a roof |
+| SQ-PSF-02 | FAIL | one of 9 tomato vines was not at age 0 after the reset, most likely grown in between; the row now stops random ticks, the rerun decides |
+| SQ-PTH-29 | FAIL | a hovering bee was lifted almost six blocks out of snow layers: the climb of sunk mobs never ended without gravity; hovering mobs now fly through (`blockrunner #45`). The fox half was the row: it started inside the snow |
+| SQ-PWG-15 | BATCH-FAULT | the circuit of SQ-PWG-14 was not built, that row was not in the list; @needs added |
+| SQ-SPFX-05 | BATCH-FAULT | Creative Worldgen carries the TerraBlender stub Biomes O' Plenty needs, the row took only Worldgen out; the boots without Creative Magic and Creative Equipment were fine |
