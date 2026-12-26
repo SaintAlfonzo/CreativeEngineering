@@ -151,6 +151,8 @@ public final class SnowPileMotion {
 			}
 		}
 		if (p == null || e.isPassenger()) return null;
+		// a hovering mob (a bee, a parrot in flight) flies on through, slowed: nothing would stop the climb's lift
+		if (e.isNoGravity() && !(e instanceof Player)) return null;
 		double feet = e.getY();
 		if (fallingIn(e)) return null;
 		if (feet < p.stand() - SUNK_EPS) {

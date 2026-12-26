@@ -1631,7 +1631,8 @@ sleep 3
 # BF-FIX r1129cmr 2026-11-29 (prescreen from SQ-PTH-02, -03): summoned zombies burned in daylight -> night first
 > time set night
 > summon minecraft:zombie 1008.5 -60 1190.5 {Tags:["z29l","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
-> summon minecraft:fox 1000.5 -60 1194.5 {Tags:["f29s","pth"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}],PersistenceRequired:1b}
+# r1225zr: the fox starts on top (5 layers = 0.625): one put inside the pile stays at the stand height until it steps out
+> summon minecraft:fox 1000.5 -59.375 1194.5 {Tags:["f29s","pth"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}],PersistenceRequired:1b}
 > summon minecraft:bee 1004.5 -60 1194.5 {Tags:["b29s","pth"],NoGravity:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}],PersistenceRequired:1b}
 > summon minecraft:zombie 1008.5 -60 1194.5 {Tags:["z29s","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 sleep 4

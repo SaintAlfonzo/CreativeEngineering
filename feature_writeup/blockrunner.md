@@ -764,6 +764,7 @@ Owner ruling R5 ([plan_scratch_fixes_1213.md](plan_scratch_fixes_1213.md), `bloc
     open, 5 to 7 a step up); once sunk in, its path search sees walk-through snow as air and a path still stepping up
     onto snow is recomputed (at most once a second, vanilla's throttle). A sunk mob that walks into a block climbs at
     ladder speed (0.2 blocks per tick) until its feet leave the snow. Players do not climb (they keep the weak jump).
+    A hovering mob (bee, parrot in flight) is not lifted or held: it flies through the pile, slowed by the depth.
     `snowLightVolume` is read from each side's own toml, not synced (the client only moves the player, never light).
   - Layers: jump and fall caps, leaf thorns, leaf pile inside faces, dust particles, falling and stacking layers and the full bamboo leaves:
     [plan_passthrough.md](plans_archive/plan_passthrough.md) 2.1.
