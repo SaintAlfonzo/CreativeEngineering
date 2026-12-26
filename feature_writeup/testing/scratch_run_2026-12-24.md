@@ -24,6 +24,7 @@ a time, unattended). New rows: `tools/scratch_query/batches/r1225/`. Distant Hor
 | r1225p | A client joined to a server: player settings questions, JEI pages | 4 rows, no failure, see 8 |
 | r1225z | The next rows of every server test section and the reruns, 9 boots | see 9: 122 PASS, 9 test faults, no pack fault |
 | r1225zr | Rows that need their own server settings, one or two per boot, and the reruns, 92 boots | see 10: 157 PASS, 6 FAIL (all fixed or rerun), 9 test faults |
+| r1225zs | The reruns after the fixes, 21 boots | see 11: no pack fault, 6 test faults; 28 lost item replacements found and fixed (`performance-and-server #60`) |
 
 ## 2. r1225b verdicts
 
@@ -279,3 +280,20 @@ PASS by test group: AC 3, CBA 6, CBB 4, CBC 3, CBO 4, CBP 4, CBW 1, CC 3, CC12 1
 | SQ-PTH-29 | FAIL | a hovering bee was lifted almost six blocks out of snow layers: the climb of sunk mobs never ended without gravity; hovering mobs now fly through (`blockrunner #45`). The fox half was the row: it started inside the snow |
 | SQ-PWG-15 | BATCH-FAULT | the circuit of SQ-PWG-14 was not built, that row was not in the list; @needs added |
 | SQ-SPFX-05 | BATCH-FAULT | Creative Worldgen carries the TerraBlender stub Biomes O' Plenty needs, the row took only Worldgen out; the boots without Creative Magic and Creative Equipment were fine |
+
+## 11. r1225zs verdicts (reruns after the fixes)
+
+The rows that failed or had a test fault in r1225z and r1225zr, on the fixed jars, 21 boots. No pack fault. No result: SQ-PROC-14 (needs the staged 1.4.0 payload: run it right after `build_deploy.py`), SQ-SPFX-01b and -06 (their boot did not start without Creative Worldgen, rerun in r1225zt).
+
+Upgrade from 1.2.02 to the current files (SQ-UPG): nothing placed in the old world was lost. The log named 28 Handcrafted furniture items kept only as items (stairs, slabs and similar cuts of removed wood sets) that had lost their replacement; `tools/gen_block_cuts.py` gives them back (`performance-and-server #60`), checked again in r1225zu.
+
+PASS by test group: BJ 2, CBO 1, CBW 2, CC 1, CC12 1, CDB 1, CDFW 2, CGE 1, CIF 2, CM 1, CWG 1, ENC 2, ENGM 1, KT 1, LGM 2, MIN 1, PERFCFG 1, PS15 1, PS15B 1, PSF 1, PTH 1, PWG 2, SPFX 3, UPG 5, VDF 1.
+
+| ID | Test fault |
+|---|---|
+| SQ-FX-02 | first read 2 s after the summon found no villager yet, and the lag check counted the row's own terrain generation; the trade itself worked (pending map, search 1.8 s off the server thread, offer updated) |
+| SQ-PERFCFG-02 | the row wanted 1 thread, the pack ships 3 since 1.3.0 (owner question Q5); the corrected check (values equal to the pack's file) passes on this boot's files, idle tick 4.908 ms, limit 5.5; no rerun needed |
+| SQ-PS15B-11 | Serene Seasons melted the 7-layer snow block before the bot placed its layer (5 of 18 open snow blocks gone in 60 s, random column melt outside winter); the snow has a roof now. Sink depths follow the deep snow rules |
+| SQ-PS15B-28 | the row holds the November full-layer rules; since deep snow (blockrunner #26) bare feet stand at half the pile (y -59.5, walk 0.81x in every part, as measured); superseded by BR-99 |
+| SQ-SPFX-05 | the boots without Creative Magic and Creative Equipment pass; without Creative Worldgen the pack's own data files (creativeworldgen types) stop the registry load: performance-and-server #59, that boot left the row; rerun in r1225zt |
+| SQ-TSK-03 | row not self-contained: SQ-TSK-02 (grows the vine) was not in the boot, so 'execute if block -10 -59 30 treated_stick' is Test failed; 3 axe loots gave 1 treated stick each. Row now grows its own vine; rerun |
