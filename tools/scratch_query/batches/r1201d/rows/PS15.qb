@@ -1532,6 +1532,8 @@ sleep 2
 # so random ticks are frozen for the row and restored at its end; the config check is the shell grep's own exit code
 # (an `expect` reads the log segment, never the shell output)
 > gamerule randomTickSpeed 0
+# r1225zr: Serene Seasons melts the top block of random columns outside winter whatever randomTickSpeed is: a roof
+> fill 400 -54 930 408 -54 934 minecraft:stone
 > setblock 402 -61 932 minecraft:ice
 > setblock 404 -61 932 minecraft:ice
 > setblock 406 -61 932 minecraft:ice
