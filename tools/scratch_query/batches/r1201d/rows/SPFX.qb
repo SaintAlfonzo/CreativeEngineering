@@ -101,9 +101,9 @@ reject \[cdevtest\] .*done=0
 @fails `ModDataPacks` "+" split (Equipment); pack files left in `packs/felsic_gear/`; the end_gear.js guard
 @superseded covered by SQ-CBP-08 and SQ-CBP-11 (felsic pack, ore) and SQ-CBO-30
 
-## SQ-SPFX-05 | The server boots with Creative Magic, Equipment, Worldgen or Engineering missing, no script error
+## SQ-SPFX-05 | The server boots with Creative Magic, Equipment or Engineering missing, no script error
 @group A
-@commands Four boots, one jar out each time (Creative Flesh and Biomes O' Plenty go with Worldgen, which carries the TerraBlender stub; new world), then a boot with all back
+@commands Three boots, one jar out each time, then a boot with all back
 @pass each boots; no handler error or ReferenceError in the KubeJS logs; scripts of the missing jar are skipped
 @fails a script without `// requires: <jar>`. Compat and Calendar are required by other jars and are left out
 @client false
@@ -119,11 +119,7 @@ restart 900
 bootreject missing or unsupported mandatory dependenc
 shell ! grep -hE "Error occurred while handling event|ReferenceError" logs/kubejs/*.log
 bootexpect Mod creativeequipment is not loaded
-edit mkdir -p held_spfx && mv held_spfx/*.jar mods/ 2>/dev/null; mv mods/creativeworldgen-*.jar mods/creativeflesh-*.jar mods/BiomesOPlenty-*.jar held_spfx/ && sed -i 's/^level-name=.*/level-name=spfx05_worldgen/' server.properties
-restart 900
-bootreject missing or unsupported mandatory dependenc
-shell ! grep -hE "Error occurred while handling event|ReferenceError" logs/kubejs/*.log
-bootexpect Mod creativeworldgen is not loaded
+# r1225zs: the boot without Creative Worldgen is out: the pack's own kubejs/data uses its worldgen types, so the jar is required (performance-and-server #59)
 edit mkdir -p held_spfx && mv held_spfx/*.jar mods/ 2>/dev/null; mv mods/creativeengineering-*.jar held_spfx/ && sed -i 's/^level-name=.*/level-name=spfx05_engineering/' server.properties
 restart 900
 bootreject missing or unsupported mandatory dependenc

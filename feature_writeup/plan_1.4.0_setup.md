@@ -73,6 +73,8 @@ Borderline rows left to the content phase (move here if wanted): `creative-compa
 - A14: `ui/names #10`: only names a player can see were added; Immersive Portals' portal entities stay unnamed.
 - A15: `creativedelight/members #53`: golden cakes take no slice back, since theirs is the plain Cake Slice.
 - A16: `performance-and-server #13`: the search cache is on by default (`[jei] searchCache` in Creative Compat's client config).
+- A17: `performance-and-server #59`: the pack counts Creative Worldgen as a required jar (75 of its data files use that jar's types); moving
+  them into the jar is its own task, not done at the end of this run.
 
 ## Order
 
