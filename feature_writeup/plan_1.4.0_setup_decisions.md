@@ -63,6 +63,8 @@ Answer:
 with 3 threads: 4.9 ms per tick (limit 5.5), server generation is off, so the value matters mostly for players' own machines: 3 builds the far
 view faster, 1 leaves more of the processor to the game. Default until answered: 3 stays, nothing changed.
 
+Answer:
+
 ## Lists to mark
 
 Six lists (ruling S4: nothing is cut, built or changed until marked). Each line has the value now, a proposed value and
