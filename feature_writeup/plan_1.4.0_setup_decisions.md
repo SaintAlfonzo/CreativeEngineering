@@ -58,6 +58,11 @@ tables behind the recipes. Neither is changed yet.
 
 Answer:
 
+**Q5. Distant Horizons threads: 3 or 1?** `config/DistantHorizons.toml` ships `numberOfThreads = 3` since the 1.3.0 commit (2026-12-02);
+[perf.md](perf.md) and the backup copy in `configs_edited/` still say 1, the value picked on 2026-10-27 for less load. Measured on an idle server
+with 3 threads: 4.9 ms per tick (limit 5.5), server generation is off, so the value matters mostly for players' own machines: 3 builds the far
+view faster, 1 leaves more of the processor to the game. Default until answered: 3 stays, nothing changed.
+
 ## Lists to mark
 
 Six lists (ruling S4: nothing is cut, built or changed until marked). Each line has the value now, a proposed value and

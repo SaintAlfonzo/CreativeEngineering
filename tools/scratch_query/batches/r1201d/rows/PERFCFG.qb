@@ -32,12 +32,13 @@ look ModernFix printed its patch list (the modernfix lines above); no mixin erro
 ## SQ-PERFCFG-02
 @group A
 @commands `grep -n -E "numberOfThreads|maxGenerationRequestDistance|maxSyncOnLoadRequestDistance" config/DistantHorizons.toml` after boot; `/forge tps` idle after 4 min
-@pass 1 / 256 / 256 kept (DH did not rewrite them); idle MSPT no worse than the 5.5 ms of perf.md 10.1
+@pass the pack's three values kept (DH did not rewrite them); idle MSPT no worse than the 5.5 ms of perf.md 10.1
 @fails DH rewrote the file: check the `_version` header
 @reviewed 2026-11-16
 # real-time idle on purpose: the MSPT figure is the check
 shell grep -n -E "numberOfThreads|maxGenerationRequestDistance|maxSyncOnLoadRequestDistance" config/DistantHorizons.toml
-shell grep -qE "numberOfThreads\s*=\s*1\b" config/DistantHorizons.toml && grep -qE "maxGenerationRequestDistance\s*=\s*256\b" config/DistantHorizons.toml && grep -qE "maxSyncOnLoadRequestDistance\s*=\s*256\b" config/DistantHorizons.toml
+# r1225zs: compared with the pack's own file (it ships 3 threads since 1.3.0, the row said 1; owner question Q5 of plan_1.4.0_setup_decisions.md)
+shell f() { grep -hE "^\s*(numberOfThreads|maxGenerationRequestDistance|maxSyncOnLoadRequestDistance) *=" "$1" | tr -d ' \t'; }; [ "$(f config/DistantHorizons.toml)" = "$(f "$INST/config/DistantHorizons.toml")" ] && [ "$(f config/DistantHorizons.toml | wc -l)" = 3 ]
 sleep 240
 > forge tps
 capture PCT Overall: Mean tick time: ([\d.]+) ms
