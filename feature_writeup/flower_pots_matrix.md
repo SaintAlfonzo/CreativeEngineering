@@ -7,7 +7,7 @@ Y = accepted, blank = refused, part = accepted by one variant only (rich vs plai
 
 ## Summary: accepted plants per holder and kind
 
-| Holder | flower (71) | tall flower (5) | botania (203) | sapling (33) | mushroom (13) | grass / fern (20) | vine (65) | crop / seed (45) | water (74) | cactus / cane (8) | hedge (0) | other (20) | All |
+| Holder | flower (71) | tall flower (5) | botania (203) | sapling (33) | mushroom (13) | grass / fern (20) | vine (65) | crop / seed (45) | water (74) | cactus / cane (8) | hedge (0) | other (21) | All |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Flower pot | 48 | 4 | 0 | 29 | 5 | 10 | 7 | 14 | 1 | 4 | 0 | 2 | 124 |
 | Framed pot | 48 | 4 | 0 | 29 | 5 | 10 | 7 | 14 | 1 | 4 | 0 | 2 | 124 |
@@ -19,7 +19,7 @@ Y = accepted, blank = refused, part = accepted by one variant only (rich vs plai
 | Vinery pot | 69 | 5 | 135 | 32 | 13 | 19 | 24 | 44 | 3 | 6 | 0 | 17 | 367 |
 | Vinery box | 64 | 4 | 32 | 31 | 7 | 6 | 3 | 7 | 1 | 3 | 0 | 0 | 158 |
 | Silt pot (Twigs) | 67 | 0 | 87 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 154 |
-| Planter (Supp.) | 70 | 4 | 203 | 33 | 11 | 13 | 18 | 37 | 0 | 4 | 0 | 11 | 404 |
+| Planter (Supp.) | 70 | 4 | 203 | 33 | 11 | 13 | 18 | 37 | 0 | 4 | 0 | 12 | 405 |
 
 ## Plants no flower pot takes
 
@@ -35,7 +35,7 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 - **crop / seed** (31): `minecraft:melon`, `minecraft:pumpkin`, `corn_delight:corn_seeds`, `delightful:cantaloupe`, `delightful:cantaloupe_seeds`, `delightful:mini_melon`, `endercrop:ender_seeds`, `farmersdelight:cabbage_seeds`, `farmersdelight:onion`, `farmersdelight:tomato_seeds`, `fruitsdelight:hamimelon`, `fruitsdelight:hamimelon_seeds`, `hearthandharvest:raspberry_pips`, `immersive_weathering:weeds`, `miners_delight:cave_carrot`, `rusticdelight:bell_pepper_seeds`, `rusticdelight:coffee_beans`, `rusticdelight:cotton_seeds`, `rusticdelight:dark_bell_pepper_seeds`, `rusticdelight:pale_bell_pepper_seeds`, `veggiesdelight:broccoli_seeds`, `veggiesdelight:cauliflower_seeds`, `veggiesdelight:garlic_clove`, `veggiesdelight:sweet_potato`, `veggiesdelight:turnip_seeds`, `veggiesdelight:zucchini_seeds`, `vintagedelight:cucumber_seeds`, `vintagedelight:ghost_pepper`, `vintagedelight:ghost_pepper_seeds`, `vintagedelight:oat_seeds`, `vintagedelight:peanut`
 - **water** (73): `minecraft:brain_coral`, `minecraft:brain_coral_fan`, `minecraft:bubble_coral`, `minecraft:bubble_coral_fan`, `minecraft:dead_brain_coral`, `minecraft:dead_brain_coral_fan`, `minecraft:dead_bubble_coral`, `minecraft:dead_bubble_coral_fan`, `minecraft:dead_fire_coral`, `minecraft:dead_fire_coral_fan`, `minecraft:dead_horn_coral`, `minecraft:dead_horn_coral_fan`, `minecraft:dead_tube_coral`, `minecraft:dead_tube_coral_fan`, `minecraft:fire_coral`, `minecraft:fire_coral_fan`, `minecraft:horn_coral`, `minecraft:horn_coral_fan`, `minecraft:kelp`, `minecraft:lily_pad`, `minecraft:seagrass`, `minecraft:tube_coral`, `minecraft:tube_coral_fan`, `upgrade_aquatic:acan_coral`, `upgrade_aquatic:acan_coral_fan`, `upgrade_aquatic:branch_coral`, `upgrade_aquatic:branch_coral_fan`, `upgrade_aquatic:chrome_coral`, `upgrade_aquatic:chrome_coral_fan`, `upgrade_aquatic:dead_acan_coral`, `upgrade_aquatic:dead_acan_coral_fan`, `upgrade_aquatic:dead_branch_coral`, `upgrade_aquatic:dead_branch_coral_fan`, `upgrade_aquatic:dead_chrome_coral`, `upgrade_aquatic:dead_chrome_coral_fan`, `upgrade_aquatic:dead_finger_coral`, `upgrade_aquatic:dead_finger_coral_fan`, `upgrade_aquatic:dead_moss_coral`, `upgrade_aquatic:dead_moss_coral_fan`, `upgrade_aquatic:dead_petal_coral`, `upgrade_aquatic:dead_petal_coral_fan`, `upgrade_aquatic:dead_pillow_coral`, `upgrade_aquatic:dead_pillow_coral_fan`, `upgrade_aquatic:dead_rock_coral`, `upgrade_aquatic:dead_rock_coral_fan`, `upgrade_aquatic:dead_silk_coral`, `upgrade_aquatic:dead_silk_coral_fan`, `upgrade_aquatic:dead_star_coral`, `upgrade_aquatic:dead_star_coral_fan`, `upgrade_aquatic:elder_prismarine_coral`, `upgrade_aquatic:elder_prismarine_coral_fan`, `upgrade_aquatic:elder_prismarine_coral_shower`, `upgrade_aquatic:finger_coral`, `upgrade_aquatic:finger_coral_fan`, `upgrade_aquatic:moss_coral`, `upgrade_aquatic:moss_coral_fan`, `upgrade_aquatic:ochre_kelp`, `upgrade_aquatic:petal_coral`, `upgrade_aquatic:petal_coral_fan`, `upgrade_aquatic:pillow_coral`, `upgrade_aquatic:pillow_coral_fan`, `upgrade_aquatic:polar_kelp`, `upgrade_aquatic:prismarine_coral`, `upgrade_aquatic:prismarine_coral_fan`, `upgrade_aquatic:prismarine_coral_shower`, `upgrade_aquatic:rock_coral`, `upgrade_aquatic:rock_coral_fan`, `upgrade_aquatic:silk_coral`, `upgrade_aquatic:silk_coral_fan`, `upgrade_aquatic:star_coral`, `upgrade_aquatic:star_coral_fan`, `upgrade_aquatic:thorny_kelp`, `upgrade_aquatic:tongue_kelp`
 - **cactus / cane** (4): `minecraft:chorus_plant`, `endersdelight:chorusflame`, `ends_delight:chorus_succulent`, `twigs:bamboo_leaves`
-- **other** (18): `minecraft:big_dripleaf`, `minecraft:moss_block`, `minecraft:spore_blossom`, `alexsmobs:banana_peel`, `biomancy:primal_bloom`, `delightful:salmonberry_pips`, `endersdelight:amberveil`, `endersdelight:ethereal_saffron`, `farmersdelight:rice`, `farmersdelight:sandy_shrub`, `fruitsdelight:blueberry`, `fruitsdelight:blueberry_bush`, `fruitsdelight:cranberry`, `fruitsdelight:pineapple_sapling`, `fruitsdelight:wild_pineapple`, `neapolitan:strawberry_pips`, `nethersdelight:propelplant_cane`, `supplementaries:wild_flax`
+- **other** (19): `minecraft:big_dripleaf`, `minecraft:moss_block`, `minecraft:spore_blossom`, `alexsmobs:banana_peel`, `biomancy:primal_bloom`, `cold_sweat:soul_sprout`, `delightful:salmonberry_pips`, `endersdelight:amberveil`, `endersdelight:ethereal_saffron`, `farmersdelight:rice`, `farmersdelight:sandy_shrub`, `fruitsdelight:blueberry`, `fruitsdelight:blueberry_bush`, `fruitsdelight:cranberry`, `fruitsdelight:pineapple_sapling`, `fruitsdelight:wild_pineapple`, `neapolitan:strawberry_pips`, `nethersdelight:propelplant_cane`, `supplementaries:wild_flax`
 
 ## Probe against prediction
 
@@ -1036,6 +1036,12 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 | `buttercup` | flower | Y | Y | Y |  |  |  |  | Y |  | Y | Y |
 | `pink_clover` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
 | `white_clover` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
+
+### cold_sweat (1)
+
+| Plant | Kind | Flower pot | Framed pot | Hanging pot (Supp.) | Flower box (Supp.) | Planter box (AF) | Hanging pot (Beautify) | Large pot (Floral) | Vinery pot | Vinery box | Silt pot (Twigs) | Planter (Supp.) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `soul_sprout` | other |  |  |  |  |  |  |  |  |  |  | Y |
 
 ### corn_delight (2)
 

@@ -235,7 +235,7 @@ LOOK by test group: ABD 1, AC 1, BOT 1, BS 1, BUG 1, CBA 1, CCB 2, CDFL 2, CDFO 
 |---|---|
 | CQ-FBB-33b | needs a bare client with only Frostbitten Backport (its own launch L1/L4), ran on the full pack |
 | CQ-FBB-35b | needs a bare client with only Frostbitten Backport (its own launch L1/L4), ran on the full pack |
-| CQ-HH-104 | the player fell through the test platform (look height is the eye, not the feet); row corrected, rerun with the last client launch |
+| CQ-HH-104 | the player fell through the test platform (look height is the eye, not the feet); row corrected, rerun 2026-12-25 22:05: LOOK, walking 0.213 blocks per tick, charging the pitchfork 0.065; pictures on sheet looks_07 |
 | CQ-JG-01 | row is for the port testing instance with another JEI version, not this client |
 | CQ-TT-04 | needs paletteDemo = true before the boot, off in this client |
 

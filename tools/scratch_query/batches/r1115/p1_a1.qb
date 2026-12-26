@@ -45,6 +45,8 @@ expect No entity was found
 ## SQ-TPF-12 | MC-200418 a cured baby zombie villager on a chicken: the villager is not left riding (fixed)
 @family server/entities/pack
 @feature thirdparty_fixes
+> forceload add 1184 984 1215 1015
+sleep 3
 > fill 1198 -60 998 1202 -56 1002 minecraft:glass hollow
 > summon minecraft:chicken 1200 -59 1000 {Tags:["c200418"],Passengers:[{id:"mca:male_zombie_villager",IsBaby:1b,Age:-24000,ConversionTime:60,PersistenceRequired:1b,ArmorItems:[{},{},{},{id:"minecraft:leather_helmet",Count:1b}]}]}
 sleep 8

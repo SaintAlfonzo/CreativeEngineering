@@ -91,7 +91,7 @@ Within a step, finish a shared jar's edits before building it once. One code age
 | 6 | Debugging and performance: `pack/server #8`, `pack/server #21`, `pack/server #38`, `performance-and-server #5`, `performance-and-server #12`, `performance-and-server #13`, `performance-and-server #20`, `performance-and-server #21`, `performance-and-server #23`, `performance-and-server #48`, `performance-and-server #50`, `performance-and-server #51` | agent | yes | r1225c, client run | none |
 | 7 | Player update pipeline (steps 4b, 4c of plan_update_pipeline.md): `releases #5`, `releases #6` | agent | yes | PLU-05, -07 and the first half of -06 seen on a joined client (r1225p) | second start with other keybinds: owner |
 | 8 | Audit lists for the owner to mark: `performance-and-server #29`, `mobs/tweaks #17`, `tooling/generators-and-tests #8`, `pack/server #35`, `merges/dishes #15` | agent, then owner | yes | lists written, wait for marks (L1 to L6) | none |
-| 9 | Close-out: integration check rows, scratch run, dumps, docs: `largecontent/mod-additions #9`, `largecontent/mod-additions #36`, `largecontent/mod-additions #73`, `largecontent/mod-additions #80`, `creativedelight/members #53`, `process #11` | agent | partly | code in; server runs r1225z and r1225zr judged (run doc 9, 10), reruns r1225zs going, then the final dump | none |
+| 9 | Close-out: integration check rows, scratch run, dumps, docs: `largecontent/mod-additions #9`, `largecontent/mod-additions #36`, `largecontent/mod-additions #73`, `largecontent/mod-additions #80`, `creativedelight/members #53`, `process #11` | agent | yes | server runs to r1225zu, client lists, final dump r1225end and all checks done ([run doc](testing/scratch_run_2026-12-24.md) 1 to 12); left: SQ-PROC-14 right after staging | none |
 
 Step notes:
 - Step 0: the baseline dumps and `tools/cd_move_diff.py snapshot` must exist before any step 2 move.
@@ -151,3 +151,7 @@ tests, perf scenarios), the pipe icon to trace, jars not installed, and whether 
   and fixed: hovering mobs lifted out of snow (`blockrunner #45`), an error at server stop from map traders
   (`performance-and-server #58`), three small jar set faults (`performance-and-server #57`, `creative-delight-members #10`). Common,
   Atmosphere, Delight, Equipment and Worldgen rebuilt and installed 19:53; the rows near them run again in r1225zs.
+- 2026-12-25: last reruns r1225zs, r1225zt and r1225zu (26 boots): no failure is left on the server. The upgrade from 1.2.02 showed 28
+  furniture items without a replacement; fixed and passed (`performance-and-server #60`). Final dump r1225end (28 of 28, normal world)
+  installed; against the baseline of 2026-12-24 nothing went missing except what the plan or a ruling removed. `check_all.py` and
+  `check_all.py --docs` pass; every built jar is installed.
