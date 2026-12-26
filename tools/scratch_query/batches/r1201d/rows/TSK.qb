@@ -108,12 +108,21 @@ look FD vine climbed into treated_stick_tomatoes, at most three high; Supplement
 
 ## SQ-TSK-03 | broken soil reverts vines; treated stick loot
 @needs SQ-SB31-01
-@needs SQ-TSK-02
 @group A
 @commands break the farmland under a treated-stick vine; `/loot` on a `treated_stick` with all three axes
 @pass vines revert to `treated_stick` and drop FD tomato loot; 3 treated sticks
 @fails `TreatedStickTomatoBlock` remove path, `TreatedStickBlock.getDrops`
 @from batches/r1101/p1_server.qb
+# r1225zs: SQ-TSK-02 was not in the boot, so the row grows its own vine (same steps as TSK-02)
+> gamerule randomTickSpeed 0
+> setblock -10 -61 30 minecraft:farmland[moisture=7]
+> setblock -10 -60 30 farmersdelight:tomatoes[age=1]
+> setblock -10 -59 30 creativedelight:treated_stick
+> setblock -10 -58 30 creativedelight:treated_stick
+> cdevtest randomtick -10 -60 30 -10 -57 30 300
+> gamerule randomTickSpeed 3
+> execute if block -10 -59 30 creativedelight:treated_stick_tomatoes
+expect Test passed
 > kill @e[type=item]
 > setblock -10 -61 30 minecraft:air destroy
 sleep 2
