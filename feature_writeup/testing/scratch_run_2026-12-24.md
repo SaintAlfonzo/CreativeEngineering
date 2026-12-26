@@ -25,6 +25,7 @@ a time, unattended). New rows: `tools/scratch_query/batches/r1225/`. Distant Hor
 | r1225z | The next rows of every server test section and the reruns, 9 boots | see 9: 122 PASS, 9 test faults, no pack fault |
 | r1225zr | Rows that need their own server settings, one or two per boot, and the reruns, 92 boots | see 10: 157 PASS, 6 FAIL (all fixed or rerun), 9 test faults |
 | r1225zs | The reruns after the fixes, 21 boots | see 11: no pack fault, 6 test faults; 28 lost item replacements found and fixed (`performance-and-server #60`) |
+| r1225zt | The corrected rows of r1225zs, 4 boots | see 12: 10 PASS, nothing else |
 
 ## 2. r1225b verdicts
 
@@ -297,3 +298,7 @@ PASS by test group: BJ 2, CBO 1, CBW 2, CC 1, CC12 1, CDB 1, CDFW 2, CGE 1, CIF 
 | SQ-PS15B-28 | the row holds the November full-layer rules; since deep snow (blockrunner #26) bare feet stand at half the pile (y -59.5, walk 0.81x in every part, as measured); superseded by BR-99 |
 | SQ-SPFX-05 | the boots without Creative Magic and Creative Equipment pass; without Creative Worldgen the pack's own data files (creativeworldgen types) stop the registry load: performance-and-server #59, that boot left the row; rerun in r1225zt |
 | SQ-TSK-03 | row not self-contained: SQ-TSK-02 (grows the vine) was not in the boot, so 'execute if block -10 -59 30 treated_stick' is Test failed; 3 axe loots gave 1 treated stick each. Row now grows its own vine; rerun |
+
+## 12. r1225zt and r1225zu verdicts (last reruns)
+
+r1225zt: the test faults of section 11 on the corrected rows, 4 boots, 10 of 10 rows PASS: BR-99, SQ-FX-02, SQ-PS15B-11, SQ-SPFX-01, SQ-SPFX-01b, SQ-SPFX-02, SQ-SPFX-03, SQ-SPFX-05, SQ-SPFX-06, SQ-TSK-03. The pack starts without Creative Magic and Creative Equipment, and without Immersive Portals and Portal Gun; without Creative Worldgen it does not (`performance-and-server #59`).
