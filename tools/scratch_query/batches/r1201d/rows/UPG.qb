@@ -143,6 +143,9 @@ expect verb=player name=nsmA .*off="?creativeequipment:\S*shield
 # r1203c batch fault (2026-12-03): the weathered cardboard box is Engineering's again since 2026-11-24 (compat_return.json; SQ-UPG-03 expects it there)
 reject item="?creativeengineering:(?!weathered_cardboard_box)|id:\\"creativeengineering:(?!weathered_cardboard_box)|id:\\"solapplepie:netherite_lunchbox|state="?creativeengineering:
 reject \[cdevtest\] verb=\S+ done=0
+# r1225zs: 28 cut Handcrafted counters, cupboards, drawers and shelves had lost their swaps (gen_block_cuts.py): Forge names
+# such ids below "Missing minecraft:item:"; removed mods may be there, an Every Compat id may not
+shell awk '/Missing minecraft:item:/{f=1;next} /^\[/{f=0} f' logs/latest.log | grep everycomp: | head -5 | grep . && exit 1; true
 look swaps lines: every creativeengineering Equipment and Magic id remapped, 0 unresolved; Curios feet slot in the ForgeCaps line holds a creativeequipment stepstool (a crow may carry the red one, scratch_run_2026-11-11); Dark Fire and stepstool behaviour unchanged
 
 ## SQ-UPG-03 | old block entities: cardboard box, Botanist Pot, jar, nightstand keep contents and caps

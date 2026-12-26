@@ -300,7 +300,9 @@ def hc_item_swaps(cut_ids):
 				continue
 			for name in HC_ITEM_ONLY:
 				old = prefix + name
-				if old not in dumped or old in MOD_CUTS or old in cut:
+				# the dump is of the current jars, where a cut item is gone: its `_1` block on the cut list says it existed
+				# (asking the dump alone lost 28 swaps at the first regeneration after the cut, SQ-UPG-02)
+				if (old not in dumped and f'{old}_1' not in cut) or old in MOD_CUTS or old in cut:
 					continue
 				for k_ns, k_wood in [NEAREST[token]] + FALLBACK:
 					cand = f'everycomp:hc/{k_ns}/{k_wood}_{name}'
