@@ -89,7 +89,7 @@ Within a step, finish a shared jar's edits before building it once. One code age
 | 6 | Debugging and performance: `pack/server #8`, `pack/server #21`, `pack/server #38`, `performance-and-server #5`, `performance-and-server #12`, `performance-and-server #13`, `performance-and-server #20`, `performance-and-server #21`, `performance-and-server #23`, `performance-and-server #48`, `performance-and-server #50`, `performance-and-server #51` | agent | yes | r1225c, client run | none |
 | 7 | Player update pipeline (steps 4b, 4c of plan_update_pipeline.md): `releases #5`, `releases #6` | agent | yes | PLU-05, -07 and the first half of -06 seen on a joined client (r1225p) | second start with other keybinds: owner |
 | 8 | Audit lists for the owner to mark: `performance-and-server #29`, `mobs/tweaks #17`, `tooling/generators-and-tests #8`, `pack/server #35`, `merges/dishes #15` | agent, then owner | yes | lists written, wait for marks (L1 to L6) | none |
-| 9 | Close-out: integration check rows, scratch run, dumps, docs: `largecontent/mod-additions #9`, `largecontent/mod-additions #36`, `largecontent/mod-additions #73`, `largecontent/mod-additions #80`, `creativedelight/members #53`, `process #11` | agent | partly | code in, third wide server run (r1225z) going, then the final dump | none |
+| 9 | Close-out: integration check rows, scratch run, dumps, docs: `largecontent/mod-additions #9`, `largecontent/mod-additions #36`, `largecontent/mod-additions #73`, `largecontent/mod-additions #80`, `creativedelight/members #53`, `process #11` | agent | partly | code in; server runs r1225z and r1225zr judged (run doc 9, 10), reruns r1225zs going, then the final dump | none |
 
 Step notes:
 - Step 0: the baseline dumps and `tools/cd_move_diff.py snapshot` must exist before any step 2 move.
@@ -145,3 +145,7 @@ tests, perf scenarios), the pipe icon to trace, jars not installed, and whether 
 - 2026-12-25: faults the runs found, fixed, installed and rerun: `/reload` memory (three holders), a KubeJS start race
   (`performance-and-server #54`), JEI multiblock and villager pages on a joined client (`performance-and-server #55`), the portal with
   Distant Horizons (CQ-BUG-07), the drink label, the Altimeter icon, the restore question's time.
+- 2026-12-25: servers with their own settings (r1225z, r1225zr: 101 boots; [run doc](testing/scratch_run_2026-12-24.md) 9 and 10). Found
+  and fixed: hovering mobs lifted out of snow (`blockrunner #45`), an error at server stop from map traders
+  (`performance-and-server #58`), three small jar set faults (`performance-and-server #57`, `creative-delight-members #10`). Common,
+  Atmosphere, Delight, Equipment and Worldgen rebuilt and installed 19:53; the rows near them run again in r1225zs.
