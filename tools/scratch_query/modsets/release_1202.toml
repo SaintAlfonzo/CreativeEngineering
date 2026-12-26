@@ -11,4 +11,6 @@ source = "deploy"
 kubejs = "release"
 config = "release"
 release_commit = "40ed32be"
+# its jars read one NAME_upstream donor folder per mod
+upstream = "legacy"
 unlisted_ok = true

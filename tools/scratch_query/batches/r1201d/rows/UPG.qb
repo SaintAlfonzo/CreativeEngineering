@@ -17,7 +17,6 @@
 @@modset release_1202
 @@prep spawn-animals=true
 @@prep run python3 "$INST/tools/scratch_query/update_sim.py" --base-only
-@@prep run for p in enders:enders goldenfood:goldenfood largemeals:largemeals miners:miners oceanic:oceanic roll:roll rustic:rustic tempad:tempad vinery:letsdo-vinery farmers:Farmers blockheads:farmingforblockheads; do mkdir -p "${p%%:*}_upstream" && cp "$INST"/upstream/"${p##*:}"*.jar "${p%%:*}_upstream/" || exit 1; done; ls -d *_upstream | wc -l
 @@prep toml hearthandharvest-common.toml crow spawnRadius 0
 @@prep copy tools/scratch_query/nsm_fixture.js kubejs/server_scripts/zz_nsm_fixture.js
 @@prep toml creative_labels-common.toml notes noteLength 20
@@ -30,7 +29,7 @@
 @@prep boot=2: run for p in creative_labels-common:creativelabels-common creative_labels-client:creativelabels-client exposure_extras-common:exposureextras-common baby_mobs-common:babymobs-common more_mooblooms-common:moremooblooms-common; do cp "$OUT/config_b1/${p%%:*}.toml" config/ && rm -f "config/${p##*:}.toml" || exit 1; done; ls config | grep -E "labels|exposure_?extras|baby_?mobs|mooblooms"
 @@prep boot=2: copy tools/scratch_query/nsm_probe.js kubejs/server_scripts/zz_nsm_probe.js
 @@text
-@@text The 1.2.02 jars read their donor jars from one <mod>_upstream folder each; the prep fills those from upstream/.
+@@text The 1.2.02 jars read their donor jars from one <mod>_upstream folder each; `upstream = "legacy"` of the mod set fills those.
 @@text r1201d fixer (2026-12-02, generators-and-tests #46, briefs/plan131_crashes_upgrade.md): deploy/latest is the 1.3.0 update
 @@text payload now, so `release_1202` alone would boot 1.3.0 jars. The prep rebuilds srv/mods as the 1.2.02 server set by sha1
 @@text (`update_sim.py --base-only`: verify/server.sha1, checked with the payload's verify.sh, perfBot kept), with the
@@ -387,7 +386,6 @@ look RECORD: locate answer and distance from 3000 3000; flesh present in the new
 @@tier T3
 @@modset release_1202
 @@prep run python3 "$INST/tools/scratch_query/update_sim.py" --base-only
-@@prep run for p in enders:enders goldenfood:goldenfood largemeals:largemeals miners:miners oceanic:oceanic roll:roll rustic:rustic tempad:tempad vinery:letsdo-vinery farmers:Farmers blockheads:farmingforblockheads; do mkdir -p "${p%%:*}_upstream" && cp "$INST"/upstream/"${p##*:}"*.jar "${p%%:*}_upstream/" || exit 1; done; ls -d *_upstream | wc -l
 @@prep toml hearthandharvest-common.toml crow spawnRadius 0
 @@prep run bash "$INST/tools/scratch_query/cdns_fixture.sh" "$OUT" "$INST/development/creativeDelight/src/main/resources/data/creativedelight/swaps/cd_namespace.json"
 @@prep boot=2: modset pack
