@@ -26,6 +26,7 @@ a time, unattended). New rows: `tools/scratch_query/batches/r1225/`. Distant Hor
 | r1225zr | Rows that need their own server settings, one or two per boot, and the reruns, 92 boots | see 10: 157 PASS, 6 FAIL (all fixed or rerun), 9 test faults |
 | r1225zs | The reruns after the fixes, 21 boots | see 11: no pack fault, 6 test faults; 28 lost item replacements found and fixed (`performance-and-server #60`) |
 | r1225zt | The corrected rows of r1225zs, 4 boots | see 12: 10 PASS, nothing else |
+| r1225zu | Upgrade 1.2.02 -> current after the furniture fix | see 12: 5 PASS, 881 items replaced (853 before) |
 
 ## 2. r1225b verdicts
 
@@ -302,3 +303,5 @@ PASS by test group: BJ 2, CBO 1, CBW 2, CC 1, CC12 1, CDB 1, CDFW 2, CGE 1, CIF 
 ## 12. r1225zt and r1225zu verdicts (last reruns)
 
 r1225zt: the test faults of section 11 on the corrected rows, 4 boots, 10 of 10 rows PASS: BR-99, SQ-FX-02, SQ-PS15B-11, SQ-SPFX-01, SQ-SPFX-01b, SQ-SPFX-02, SQ-SPFX-03, SQ-SPFX-05, SQ-SPFX-06, SQ-TSK-03. The pack starts without Creative Magic and Creative Equipment, and without Immersive Portals and Portal Gun; without Creative Worldgen it does not (`performance-and-server #59`).
+
+r1225zu: the upgrade from 1.2.02 to the current files again, with the furniture replacements in the jar: SQ-UPG-01, -02, -03, -05 and -08 PASS. 881 old items get their replacement (853 before) and no furniture item is missing. Still without one, as intended: items of removed mods (Witch Mobility, Dimensional Paintings), Display Delight's onion soup and three half-made enchanted golden soups.
