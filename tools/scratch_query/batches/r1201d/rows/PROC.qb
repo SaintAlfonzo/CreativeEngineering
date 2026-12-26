@@ -90,6 +90,8 @@ look after the run: RES/verdicts/SQ-PROC-12.json has stamps equal to OUT/pinned.
 @@text A server updating from 1.2.02 already holds one <mod>_upstream donor folder per mod; the prep fills those (r1225zr s75).
 @@prep run for p in enders:enders goldenfood:goldenfood largemeals:largemeals miners:miners oceanic:oceanic roll:roll rustic:rustic tempad:tempad vinery:letsdo-vinery farmers:Farmers blockheads:farmingforblockheads; do mkdir -p "${p%%:*}_upstream" && cp "$INST"/upstream/"${p##*:}"*.jar "${p%%:*}_upstream/" || exit 1; done; ls -d *_upstream | wc -l
 @@prep run python3 "$INST/tools/scratch_query/update_sim.py"
+@@text Only right after `build_deploy.py` staged a payload from the current tree: prep_srv.sh lays today's kubejs/ data under the payload's jars, so an
+@@text older payload fails on data its jars do not know (r1225zs s15: 1.3.0 jars, biome modifier type `creativeworldgen:off` from 2026-12-05).
 @@text
 @@text Run before `build_deploy.py` deploys (`qrun.py plan --release` lists these rows, T1 of every own jar and the owner playtest
 @@text list). The server is prepared from the staged payload, not from `mods/`: `NOSWAP=1 prep_srv.sh OUT LEVEL A`, then
