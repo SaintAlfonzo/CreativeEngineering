@@ -698,6 +698,8 @@ reject \[cdevtest\] .*done=0
 > execute unless entity P run pbot spawn P 1000.5 -60 990.5 minecraft:overworld survival
 sleep 3
 > pbot moveto-stop P
+# r1225zs: Serene Seasons melts the top block of random columns outside winter (a whole snow stack at once): a roof
+> fill 1099 -50 1144 1113 -50 1151 minecraft:stone
 > fill 1100 -60 1145 1104 -60 1147 minecraft:snow[layers=5]
 > item replace entity P armor.feet with minecraft:air
 > tp P 1102.5 -59 1146.5
@@ -741,6 +743,7 @@ sleep 2
 > zpth attrs P
 > item replace entity P weapon.mainhand with minecraft:air
 > fill 1100 -60 1145 1112 -60 1150 minecraft:air
+> fill 1099 -50 1144 1113 -50 1151 minecraft:air
 expect ps15b11 placed 8th layer stays a full layer
 reject verb=pbot\.\S+ .*error=
 look attrs: bare feet only a1386f64 at -0.343 (no 23237052 Block speed boost) and Pos[1] -60.0; boots: no a1386f64, BlockRunner snow modifier, Pos[1] -59.375; sneaking: a1386f64 back and Pos[1] -60.0 (the second `[zpth] pass P` line: fresh any=true, walk below 1; if fresh is true and stored is not, the hook did not run that tick); sand 3 and 5: BlockRunner only (dust), no a1386f64.
@@ -1563,6 +1566,7 @@ do {"macro": "clean_shot_end"}
 @pass from 4 layers: P ends inside the 8-layer strip at y -60.0 with the pass-through modifier a1386f64 at -0.600 (walk 0.40); from grass and from 3 layers: P ends on top of the 8-layer strip at y -59.0 (full block height, 16 px); sneaking on top of 8 layers: y stays -59.0; jump from 6 layers: highest y below -59.3 (the 0.63-block powder snow hop cannot reach the top)
 @fails first the "strip intact" say lines (a missing one = the fixture changed, row fault); then `SnowLayers.collision` full-layer branch, `SnowLayers.entersFull` / `deepIn` (`snowFullEnterLayers` 4), `PassRule.layerWalk` fullWalks (H = 8), `PassValues` sync format 5
 @reviewed 2026-11-30
+@superseded BR-99 in r1206cs/snow.qb (2026-12-25: full layers are part of the pile since deep snow, blockrunner #26; bare feet stand at half of it)
 > difficulty normal
 > time set noon
 > gamerule doDaylightCycle false
@@ -1585,6 +1589,8 @@ sleep 3
 # [-60,-59] vs feet -59; the intersect is strict), so no say fired. The volume now starts at the feet's block (A y=-60,
 # B/C/D y=-59); inside vs on top is told apart by the block checks at the feet
 # A: from 4 layers into 8 -> inside, wading
+# r1225zs: Serene Seasons melts the top block of random columns outside winter (a whole snow stack at once): a roof
+> fill 1148 -50 1196 1170 -50 1212 minecraft:stone
 > fill 1150 -60 1200 1152 -60 1200 minecraft:snow[layers=4]
 > fill 1153 -60 1200 1158 -60 1200 minecraft:snow[layers=8]
 > tp P 1150.5 -60 1200.5 -90 0
@@ -1641,6 +1647,7 @@ sleep 3
 sleep 1
 > execute if block 1162 -60 1210 minecraft:snow[layers=6] run say ps15b28 E cell intact after
 > fill 1148 -60 1196 1170 -60 1212 minecraft:air
+> fill 1148 -50 1196 1170 -50 1212 minecraft:air
 > gamerule randomTickSpeed 3
 expect ps15b28 A strip intact
 expect ps15b28 A entered 8 from 4
