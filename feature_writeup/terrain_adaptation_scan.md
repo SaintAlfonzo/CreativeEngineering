@@ -1,13 +1,13 @@
 # Terrain adaptation scan: structures that could use the soft beard or template trim
 
-Generated 2026-11-05 by `python3 tools/terrain_adaptation_scan.py` (re-run after adding or updating structure mods). What the tags do: [structure_tuning.md 3.15](structure_tuning.md). Data: `kubejs/generation_scripts/worldgen/terrain_adaptation_scan.json`.
+Generated 2026-12-25 by `python3 tools/terrain_adaptation_scan.py` (re-run after adding or updating structure mods). What the tags do: [structure_tuning.md 3.15](structure_tuning.md). Data: `kubejs/generation_scripts/worldgen/terrain_adaptation_scan.json`.
 
 **How it reads a structure.** It follows the start pool and every jigsaw link (up to the structure's `size`) to the templates the structure can place, and measures each rigid template (terrain-matching street pieces are left out, they follow the ground anyway) the way `TemplateTrim` does:
 - **Box cols**: template width x depth, summed over the templates; **Built**: columns with a built block.
 - **Pad cols**: columns with only pad (grass, dirt, sand, gravel...) and plants: a flat slab around the building.
 - **Air-only cols**: columns with only saved air: a rectangular notch cut into any slope.
 - **Air outside built**: air blocks trim would stop placing. **Unbuilt**: share of the box that isn't built on (what vanilla's beard flattens for nothing).
-- Pad and plants are the `template_trim/*` block tags as `blocktags.js` builds them (34 pad blocks, 152 plants), resolved through the live tag export.
+- Pad and plants are the `template_trim/*` block tags as `blocktags.js` builds them (34 pad blocks, 161 plants), resolved through the live tag export.
 - **Strong**: surface structure, at least 30% of the box unbuilt and 12+ pad or air-only columns. **Mild**: 15% and 6+. Totals over multi-template structures add every reachable variant once, so a jigsaw structure with many alternatives counts each of them.
 
 **Choosing tags** (add ids to `kubejs/data/creativeworldgen/kubejs/worldgen/terrain_adaptation.js`, then rejoin; new chunks only):
@@ -26,10 +26,8 @@ Generated 2026-11-05 by `python3 tools/terrain_adaptation_scan.py` (re-run after
 | Ships, rafts and sky structures (earth_fill/exempt) | 32 |
 | Not surface (buried, seabed, sky, underground, Nether, End, mostly water) | 195 |
 | Terrain-matching only (already follow the ground) | 6 |
-| Built in code (no templates) | 5 |
+| Built in code (no templates) | 6 |
 | Templates not found | 3 |
-
-## 0. At a glance
 
 ## 1. Strong candidates
 
@@ -101,11 +99,11 @@ They float on the sea or in the sky (`earth_fill/exempt`). At sea, trim would st
 | `antiquetradingship:antique_trading_ship` | none | 1 | 1152 | 482 | 0 | 670 | 19,430 | 58% | template_trim |
 | `philipsruins:ocean_ruins` | beard_thin | 12 | 1843 | 1163 | 632 | 0 | 262 | 37% | soft + template_trim |
 | `illager_viking_longship:illager_longship` | none | 1 | 759 | 357 | 0 | 402 | 9,648 | 53% | template_trim |
-| `creativeengineering:sky_island` | none | 9 | 697 | 352 | 201 | 144 | 4,394 | 50% | template_trim (+ soft if the pad hangs on slopes) |
 | `mes:starlight_voyager` | none | 1 | 512 | 219 | 0 | 293 | 7,032 | 57% | template_trim |
 | `towns_and_towers:village_badlands` | beard_thin | 53 | 1981 | 1711 | 7 | 263 | 2,518 | 14% | soft + template_trim |
 | `towns_and_towers:village_wooded_badlands` | beard_thin | 17 | 724 | 509 | 0 | 215 | 1,324 | 30% | soft + template_trim |
 | `towns_and_towers:wreckage_ocean` | none | 1 | 196 | 43 | 0 | 153 | 459 | 78% | template_trim |
+| `creativeworldgen:sky_island` | none | 2 | 224 | 108 | 85 | 31 | 1,494 | 52% | template_trim (+ soft if the pad hangs on slopes) |
 | `blocky_siege:pillager_ship` | none | 1 | 308 | 212 | 0 | 96 | 1,728 | 31% | template_trim |
 | `eugene:ruined_drum_tower` | beard_thin | 1 | 2205 | 2177 | 4 | 24 | 1,228 | 1% | soft + template_trim |
 | `philipsruins:desert_structures` | bury | 1 | 100 | 72 | 28 | 0 | 0 | 28% | template_trim (keep bury) |
@@ -260,7 +258,7 @@ Built edge to edge; neither tag would change much.
 | `towns_and_towers:pillager_outpost_snowy_slopes` | beard_thin | 4 | 496 | 445 | 0 | 51 | 1,920 | 10% | 10% unbuilt |
 | `towns_and_towers:pillager_outpost_birch_forest` | beard_thin | 4 | 444 | 409 | 9 | 26 | 981 | 8% | 8% unbuilt |
 | `eugene:witch_wagon` | beard_thin | 1 | 91 | 79 | 12 | 0 | 120 | 13% | 13% unbuilt |
-| `creativeengineering:waystone_ruin_part` | beard_thin | 1 | 30 | 25 | 0 | 5 | 24 | 17% | 17% unbuilt |
+| `creativeworldgen:waystone_ruin_part` | beard_thin | 1 | 30 | 25 | 0 | 5 | 24 | 17% | 17% unbuilt |
 | `towns_and_towers:exclusives/pillager_outpost_classic` | beard_thin | 4 | 532 | 529 | 0 | 3 | 0 | 1% | 1% unbuilt |
 | `towns_and_towers:exclusives/pillager_outpost_tudor` | beard_thin | 4 | 228 | 225 | 0 | 3 | 0 | 1% | 1% unbuilt |
 | `towns_and_towers:pillager_outpost_flower_forest` | beard_thin | 4 | 172 | 169 | 0 | 3 | 0 | 2% | 2% unbuilt |
@@ -489,6 +487,7 @@ Their air carves rooms, their water belongs, or they float on purpose: trim woul
 | `betterdungeons:spider_dungeon` | `betterdungeons:spider_dungeon` | built in code, no templates to read |
 | `cloudstorage:big_balloon` | `cloudstorage:big_balloon` | built in code, no templates to read |
 | `cloudstorage:sky_temple` | `cloudstorage:sky_temple` | built in code, no templates to read |
+| `hearthandharvest:corn_maze` | `hearthandharvest:corn_maze` | built in code, no templates to read |
 | `minecraft:shipwreck` | `minecraft:shipwreck` | built in code, no templates to read |
 | `minecraft:shipwreck_beached` | `minecraft:shipwreck` | built in code, no templates to read |
 | `philipsruins:level_two_ruins` | `minecraft:jigsaw` | no rigid template found (missing philipsruins:ruin_grave) |

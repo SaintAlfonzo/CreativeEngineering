@@ -66,7 +66,7 @@ Biome tags `creativeatmosphere:seasons/<type>` from `kubejs/generation_scripts/w
 
 Rows `temperature #117` (built) and `temperature #107`; rulings [plan_cold_sweat.md](plan_cold_sweat.md) 11.16. Creative Atmosphere sits at RETURN of Serene Seasons' `getBiomeTemperature(Level, ...)` (`SereneSeasonsPrecipitationMixin`, after Creative Atmosphere has swapped a river or beach for its land) and holds the temperature at 0.1 where it snows and 0.15 or warmer where it rains, so the renderer, Pretty Rain, snow layers, ice and melting all follow one answer. In Serene Seasons' seasonal dimensions only, and only for a biome with a season type, in the extreme cold tag (`creativeatmosphere:snow_height/frozen`: 9 biomes) or on the cave list; every other biome keeps Serene Seasons' answer.
 
-- **Cave biomes** (`[temperature.underground] caves`, 18 listed): a column open to the sky at y48 takes the surface biome's season answer (the pit rule, CS-214); in a covered column the cave value decides: snow under 25 (cold's top edge), rain otherwise, `depth` (temperature by depth) rain (section 3, cave group).
+- **Cave biomes** (`[temperature.underground] caves`, 0 listed): a column open to the sky at y48 takes the surface biome's season answer (the pit rule, CS-214); in a covered column the cave value decides: snow under 25 (cold's top edge), rain otherwise, `depth` (temperature by depth) rain (section 3, cave group).
 - **Blizzards** (snow with thunder: storm snow piling, Snow! Real Magic's falling snow, the blizzard temperature): every thunderstorm that snows, the same in every biome and season (CA-28, owner, 2026-12-16). Thunder in winter stays on (CS-127).
 - **Height snowline** (`[temperature.precipitation]`): from this y up it always snows, whatever the season: temperate and permanent spring and autumn y320, cold y192, frozen, extreme cold and permanent winter all, arid, dry, tropical and permanent summer y448. The build height is y320, so the warm line only shows in the air.
 - **Below the snowline** (from y48 up): the season value (season gradient over 3 days, the snow-season lowering of temperate and cold, a day fluctuation of 0.25 of the gap to the next value, picked per half day) plus the time of day (night -15) snows under 25. Height temperature never decides (it still cools players and mobs). A permanent spring or autumn island snows in the world's winter.
@@ -96,8 +96,7 @@ Computed from the tables below, for the pack server config (`configs_edited/serv
 
 No unknown ids, no biome in two lists.
 
-- Cave biomes (by name) not on `[temperature.underground] caves` (they keep Serene Seasons' answer, CS-208): none.
-- **unknown id** on `[temperature.underground] caves`: `frostbittenbackport:ice_caves`.
+- Cave biomes (by name) not on `[temperature.underground] caves` (they keep Serene Seasons' answer, CS-208): `minecraft:deep_dark`, `minecraft:dripstone_caves`, `minecraft:lush_caves`, `terralith:cave/andesite_caves`, `terralith:cave/deep_caves`, `terralith:cave/diorite_caves`, `terralith:cave/frostfire_caves`, `terralith:cave/fungal_caves`, `terralith:cave/granite_caves`, `terralith:cave/infested_caves`, `terralith:cave/mantle_caves`, `terralith:cave/thermal_caves`, `terralith:cave/tuff_caves`, `terralith:cave/underground_jungle`.
 - Cold biomes (below 0.15 or declared snow) not tagged frozen: none.
 - Biomes declaring no precipitation not tagged: none.
 - Tagged tropical but declaring no precipitation (rain in Mid Wet only, like dry; move them to dry): none.
@@ -173,9 +172,9 @@ The pack ships its Serene Seasons server config only to the dedicated server (`c
 | `terralith:cave/tuff_caves` | 1 | off | ss-tropical |
 | `terralith:cave/underground_jungle` | 0.5 | off | ss-temperate |
 
-### 2.7 What the season types and Creative Atmosphere change (94 biomes)
+### 2.7 What the season types and Creative Atmosphere change (93 biomes)
 
-Cells with Serene Seasons alone (server config) against cells with the season types and Creative Atmosphere's rain or snow. Adaptive biomes show `~` (they take the land's row).
+Cells with Serene Seasons alone (server config) against cells with the season types and Creative Atmosphere' rain or snow. Adaptive biomes show `~` (they take the land's row).
 
 | Biome | Before | After |
 |---|---|---|
@@ -239,7 +238,6 @@ Cells with Serene Seasons alone (server config) against cells with the season ty
 | `terralith:siberian_taiga` (ss-temperate -> frozen) | `S S S R R R S S S S S S` | `S S S S S S S S S S S S` |
 | `minecraft:mushroom_fields` (off -> fungal) | `R R R R R R R R R R R R` | `- - - - - - - - - - - -` |
 | `terralith:mirage_isles` (off -> fungal) | `R R R R R R R R R R R R` | `- - - - - - - - - - - -` |
-| `terralith:cave/frostfire_caves` (off -> off) | `R R R R R R R R R R R R` | `S S S S S S S S S S S S` |
 | `terralith:skylands_autumn` (ss-temperate -> permanent_autumn) | `S R R R R R R R S S S S` | `R R R R R R R R R S S S` |
 | `terralith:skylands_spring` (ss-temperate -> permanent_spring) | `S R R R R R R R S S S S` | `R R R R R R R R R S S S` |
 | `terralith:skylands_summer` (ss-temperate -> permanent_summer) | `S R R R R R R R S S S S` | `R R R R R R R R R R R R` |
@@ -515,28 +513,7 @@ Cells: what falls during a storm (the world is raining) on the ground below the 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `terralith:skylands_winter` | 0.2 |  | snow | cold 100 (n=1) | <0.1% | all | S | S | S | S | S | S | S | S | S | S | S | S |
 
-### 3.12 Cave biomes (Creative Atmosphere cave value decides rain or snow) (14, -)
-
-Listed on `[temperature.underground] caves`: where the column is open to the sky at y48 the surface biome's season answer falls (the pit rule, CS-214); the cells show a covered column, where the value decides (snow when cold; `depth` rains) (1.4). Value and season type in the Mod column.
-
-| Biome | Base | Mod | Declared | Bands | Share | Snow line | ESp | MSp | LSp | ESu | MSu | LSu | EAu | MAu | LAu | EWi | MWi | LWi |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `terralith:cave/mantle_caves` | 2 | 95, off | rain | - | - | cave value | R | R | R | R | R | R | R | R | R | R | R | R |
-| `terralith:cave/andesite_caves` | 1 | depth, off | rain | - | - | cave value | R | R | R | R | R | R | R | R | R | R | R | R |
-| `terralith:cave/diorite_caves` | 1 | depth, off | rain | - | - | cave value | R | R | R | R | R | R | R | R | R | R | R | R |
-| `terralith:cave/fungal_caves` | 1 | 50, off | rain | - | - | cave value | R | R | R | R | R | R | R | R | R | R | R | R |
-| `terralith:cave/granite_caves` | 1 | depth, off | rain | - | - | cave value | R | R | R | R | R | R | R | R | R | R | R | R |
-| `terralith:cave/infested_caves` | 1 | depth, off | rain | - | - | cave value | R | R | R | R | R | R | R | R | R | R | R | R |
-| `terralith:cave/tuff_caves` | 1 | depth, off | rain | - | - | cave value | R | R | R | R | R | R | R | R | R | R | R | R |
-| `minecraft:deep_dark` | 0.8 | 32.5, off | rain | - | - | cave value | R | R | R | R | R | R | R | R | R | R | R | R |
-| `minecraft:dripstone_caves` | 0.8 | 32.5, off | rain | - | - | cave value | R | R | R | R | R | R | R | R | R | R | R | R |
-| `terralith:cave/frostfire_caves` | 0.8 | 17.5, off | rain | - | - | cave value | S | S | S | S | S | S | S | S | S | S | S | S |
-| `terralith:cave/thermal_caves` | 0.8 | 82.5, off | rain | - | - | cave value | R | R | R | R | R | R | R | R | R | R | R | R |
-| `terralith:cave/deep_caves` | 0.6 | 32.5, off | rain | - | - | cave value | R | R | R | R | R | R | R | R | R | R | R | R |
-| `minecraft:lush_caves` | 0.5 | 67.5, off | rain | temperate 100 (n=1) | - | cave value | R | R | R | R | R | R | R | R | R | R | R | R |
-| `terralith:cave/underground_jungle` | 0.5 | 67.5, off | rain | - | - | cave value | R | R | R | R | R | R | R | R | R | R | R | R |
-
-### 3.13 Adaptive (rivers and beaches) (7, 5.9%)
+### 3.12 Adaptive (rivers and beaches) (7, 5.9%)
 
 Each column takes the nearest land biome's type and temperature (rings of 8 directions out to the Calendar config `[seasons] adaptiveRadius`). "Land in its bands" is what the climate samples put around it: the most common land classes in the bands where the biome was sampled.
 
@@ -549,6 +526,25 @@ Each column takes the nearest land biome's type and temperature (rings of 8 dire
 | `terralith:warm_river` | 0.5 | hot 73, warm 26 (n=234) | 1.2% | arid 73%, dry 13%, tropical 9% |
 | `minecraft:snowy_beach` | 0.05 | frozen 100 (n=54) | 0.3% | frozen 85%, cold 13% |
 | `minecraft:frozen_river` | 0 | frozen 100 (n=63) | 0.3% | frozen 85%, cold 13% |
+
+### 3.13 Seasons off (blacklisted) (14, -)
+
+| Biome | Base | Mod | Declared | Bands | Share | Snow line | ESp | MSp | LSp | ESu | MSu | LSu | EAu | MAu | LAu | EWi | MWi | LWi |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `terralith:cave/mantle_caves` | 2 |  | rain | - | - | y1560 (above build height) | R | R | R | R | R | R | R | R | R | R | R | R |
+| `terralith:cave/andesite_caves` | 1 |  | rain | - | - | y760 (above build height) | R | R | R | R | R | R | R | R | R | R | R | R |
+| `terralith:cave/diorite_caves` | 1 |  | rain | - | - | y760 (above build height) | R | R | R | R | R | R | R | R | R | R | R | R |
+| `terralith:cave/fungal_caves` | 1 |  | rain | - | - | y760 (above build height) | R | R | R | R | R | R | R | R | R | R | R | R |
+| `terralith:cave/granite_caves` | 1 |  | rain | - | - | y760 (above build height) | R | R | R | R | R | R | R | R | R | R | R | R |
+| `terralith:cave/infested_caves` | 1 |  | rain | - | - | y760 (above build height) | R | R | R | R | R | R | R | R | R | R | R | R |
+| `terralith:cave/tuff_caves` | 1 |  | rain | - | - | y760 (above build height) | R | R | R | R | R | R | R | R | R | R | R | R |
+| `minecraft:deep_dark` | 0.8 |  | rain | - | - | y600 (above build height) | R | R | R | R | R | R | R | R | R | R | R | R |
+| `minecraft:dripstone_caves` | 0.8 |  | rain | - | - | y600 (above build height) | R | R | R | R | R | R | R | R | R | R | R | R |
+| `terralith:cave/frostfire_caves` | 0.8 |  | rain | - | - | y600 (above build height) | R | R | R | R | R | R | R | R | R | R | R | R |
+| `terralith:cave/thermal_caves` | 0.8 |  | rain | - | - | y600 (above build height) | R | R | R | R | R | R | R | R | R | R | R | R |
+| `terralith:cave/deep_caves` | 0.6 |  | rain | - | - | y440 (above build height) | R | R | R | R | R | R | R | R | R | R | R | R |
+| `minecraft:lush_caves` | 0.5 |  | rain | temperate 100 (n=1) | - | y360 (above build height) | R | R | R | R | R | R | R | R | R | R | R | R |
+| `terralith:cave/underground_jungle` | 0.5 |  | rain | - | - | y360 (above build height) | R | R | R | R | R | R | R | R | R | R | R | R |
 
 ## 4. Other dimensions (no seasons, vanilla rules)
 
@@ -570,7 +566,7 @@ Overworld biomes reused in the pack's own dimensions (`creativeworldgen:*`) are 
 | `minecraft:soul_sand_valley` | minecraft:the_nether | 2 | none | nothing | - |
 | `minecraft:warped_forest` | minecraft:the_nether | 2 | none | nothing | - |
 
-Overworld biomes also placed in: `creativeengineering:paintedmountains`, `creativeengineering:steppe`, `creativeengineering:vulcanus`, `creativeengineering:warped_mesa`, `creativeengineering:white_cliffs`, `creativeworldgen:autumnsky`, `creativeworldgen:desert`, `creativeworldgen:flowergrove`, `creativeworldgen:flowerhills`, `creativeworldgen:flowerridge`, `creativeworldgen:hub`, `creativeworldgen:shield`, `creativeworldgen:springsky`, `creativeworldgen:summersky`, `creativeworldgen:wintersky`, `creativeworldgen:yellowstone`, `l2library:maze`.
+Overworld biomes also placed in: `creativeworldgen:autumnsky`, `creativeworldgen:desert`, `creativeworldgen:flowergrove`, `creativeworldgen:flowerhills`, `creativeworldgen:flowerridge`, `creativeworldgen:hub`, `creativeworldgen:shield`, `creativeworldgen:springsky`, `creativeworldgen:summersky`, `creativeworldgen:wintersky`, `creativeworldgen:yellowstone`, `l2library:maze`.
 
 ## 5. Calendar and local worlds
 
@@ -602,5 +598,6 @@ Sleeping skips weather (Better Days `weatherEffect = SLEEPING` runs the weather 
 | Copper | Serene Seasons default | 9513 | Early Spring | Mid Wet | 1 of 8 |
 | Structures | Serene Seasons default | 7727 | Early Spring | Mid Wet | 1 of 8 |
 | Workspace | pack | 296508 | Mid Spring | Late Wet | 5 of 8 |
+| WorldGen | Serene Seasons default | 58301 | Early Spring | Mid Wet | 3 of 8 |
 
 The dedicated server's season lives on the server (`<world>/data/seasons.dat`) and is not read here.

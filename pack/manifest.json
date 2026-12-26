@@ -15,7 +15,6 @@
     "roll_upstream_assets",
     "oceanic_upstream_assets",
     "miners_upstream_assets",
-    "largemeals_upstream_assets",
     "goldenfood_upstream_assets",
     "enders_upstream_assets",
     "creativedelight_compartment_art",
@@ -518,6 +517,29 @@
       }
     },
     {
+      "file": "ColdSweat-2.4.5.jar",
+      "name": "Cold Sweat",
+      "version": "2.4.5",
+      "sha1": "7770d448b35dd327742d3e75fbd6e6696d62b5a9",
+      "modId": "cold_sweat",
+      "side": "both",
+      "source": {
+        "curseforge": {
+          "projectId": 506194,
+          "fileId": 9391561,
+          "slug": "cold-sweat",
+          "url": "https://www.curseforge.com/minecraft/mc-mods/cold-sweat/files/9391561"
+        },
+        "modrinth": {
+          "projectId": "uXhSmPjd",
+          "versionId": "5easv7vz",
+          "slug": "cold-sweat",
+          "url": "https://modrinth.com/mod/cold-sweat/version/5easv7vz",
+          "download": "https://cdn.modrinth.com/data/uXhSmPjd/versions/5easv7vz/ColdSweat-2.4.5.jar"
+        }
+      }
+    },
+    {
       "file": "Colored Water-1.19.2-1.3.7.jar",
       "name": "ColoredWater",
       "version": "1.19.2-1.3.7",
@@ -815,29 +837,6 @@
           "slug": "detail-armor-bar",
           "url": "https://modrinth.com/mod/detail-armor-bar/version/kKIctwmh",
           "download": "https://cdn.modrinth.com/data/hAt6ty93/versions/2.6.4%2B1.19.2-forge/DetailArmorBar-2.6.4%2B1.19.2-forge.jar"
-        }
-      }
-    },
-    {
-      "file": "Dimensional-Paintings-1.19.2-1.4.1.jar",
-      "name": "Dimensional Paintings",
-      "version": "1.4.1",
-      "sha1": "8a49ef49dc34b9a5d18eacc3f9bb3f25b5754604",
-      "modId": "dimpaintings",
-      "side": "both",
-      "source": {
-        "curseforge": {
-          "projectId": 480500,
-          "fileId": 4363227,
-          "slug": "dimensional-paintings",
-          "url": "https://www.curseforge.com/minecraft/mc-mods/dimensional-paintings/files/4363227"
-        },
-        "modrinth": {
-          "projectId": "Fp8IRgq4",
-          "versionId": "tc7irVxA",
-          "slug": "dimensional-paintings",
-          "url": "https://modrinth.com/mod/dimensional-paintings/version/tc7irVxA",
-          "download": "https://cdn.modrinth.com/data/Fp8IRgq4/versions/tc7irVxA/Dimensional-Paintings-1.19.2-1.4.1.jar"
         }
       }
     },
@@ -3102,19 +3101,28 @@
       }
     },
     {
-      "file": "backportedTempad-3.0.4-ce-19.2-01.jar",
-      "name": "backportedTempad-3.0.4-ce-19.2-01.jar",
-      "version": "Unknown",
-      "sha1": "03762898fda9b43dff88f5a4d8fdd667613bfde2",
+      "file": "backportedTempad-3.0.4-ce-19.2-02.jar",
+      "name": "backportedTempad-3.0.4-ce-19.2-02",
+      "version": "",
+      "sha1": "a2dda0f4a58c1dfcc706e5a2786b569067b55a24",
       "modId": "tempad",
       "side": "both",
       "source": "local"
     },
     {
-      "file": "backportedYuushyaModelling-2.4.1-ce-19.2-02.jar",
-      "name": "backportedYuushyaModelling-2.4.1-ce-19.2-02",
+      "file": "backportedVibrantVaults-0.2.0-ce-19.2-02.jar",
+      "name": "backportedVibrantVaults-0.2.0-ce-19.2-02",
       "version": "",
-      "sha1": "e38e8643d114200d027ff3aada828205ec274dc8",
+      "sha1": "a2795b0d3c71b465d356f09d99b181550484eacd",
+      "modId": "create_vibrant_vaults",
+      "side": "both",
+      "source": "local"
+    },
+    {
+      "file": "backportedYuushyaModelling-2.4.1-ce-19.2-07.jar",
+      "name": "backportedYuushyaModelling-2.4.1-ce-19.2-07",
+      "version": "",
+      "sha1": "cfd04f6e6b14f85b2da6a3672d32566d0655360f",
       "modId": "yuushya_modelling",
       "side": "both",
       "source": "local"
@@ -4598,8 +4606,26 @@
       "file": "creativeLabels-1.0.1.jar",
       "name": "creativeLabels-1.0.1.jar",
       "version": "Unknown",
-      "sha1": "889e77f5593ba8cd028ab2ef2260674b7f242131",
+      "sha1": "96deb2481660158211fdbcfb0a3acc0bc69321ff",
       "modId": "creativelabels",
+      "side": "both",
+      "source": "local"
+    },
+    {
+      "file": "creativePaths-0.1.0.jar",
+      "name": "creativePaths-0.1.0",
+      "version": "",
+      "sha1": "4f559b8e8e2e7b9f7bd26530d00572299bff4d65",
+      "modId": "creativepaths",
+      "side": "both",
+      "source": "local"
+    },
+    {
+      "file": "creativeatmosphere-1.0.0.jar",
+      "name": "creativeatmosphere-1.0.0",
+      "version": "",
+      "sha1": "24df4a4179af56f673754e12061396e47362d5c4",
+      "modId": "creativeatmosphere",
       "side": "both",
       "source": "local"
     },
@@ -4607,7 +4633,7 @@
       "file": "creativebrewing-1.0.0.jar",
       "name": "creativebrewing-1.0.0.jar",
       "version": "Unknown",
-      "sha1": "c712df9f9467416f8addaedd6d96f65b3995e9c9",
+      "sha1": "bc896ad1d9d04fd4f5d7863929351561ac446d60",
       "modId": "creativebrewing",
       "side": "both",
       "source": "local",
@@ -4616,39 +4642,30 @@
           "file": "backportedVinery-1.5.5-ce-19.2-09.jar",
           "modId": "vinery",
           "version": "1.5.5-ce-19.2-09",
-          "sha1": "2dbe9a9922b9a1446cbc398a5e7971d41b29b7b0"
+          "sha1": "ea40588f5c7523ce2966ff75247ff38fe489f6ba"
         },
         {
           "file": "backportedBrewin-4.5.0-ce-19.2-05.jar",
           "modId": "brewinandchewin",
           "version": "4.5.0-ce-19.2-05",
-          "sha1": "e7eaa7dfcbf9a4ae4d6feba1b2c258cbb96c79c6"
+          "sha1": "33fde8b33757486bf5a87aeac951b273c0f0c3ae"
         }
       ]
-    },
-    {
-      "file": "creativecalendar-1.0.0.jar",
-      "name": "creativecalendar-1.0.0.jar",
-      "version": "Unknown",
-      "sha1": "b3b94d67d11a541c7d93fcdef80ed1518684adab",
-      "modId": "creativecalendar",
-      "side": "both",
-      "source": "local"
     },
     {
       "file": "creativecommon-1.3.0.jar",
       "name": "creativecommon-1.3.0",
       "version": "",
-      "sha1": "5eb66ada5df9de2d7950485cf9425a516ab95776",
+      "sha1": "6e960e52f8c5cd5d9155fb12a748acd68b85b1c7",
       "modId": "creativecommon",
       "side": "both",
       "source": "local"
     },
     {
-      "file": "creativecompat-1.0.0.jar",
-      "name": "creativecompat-1.0.0.jar",
-      "version": "Unknown",
-      "sha1": "496617480b810b7eeaf2680b9302b422b7948cb8",
+      "file": "creativecompat-1.1.0.jar",
+      "name": "creativecompat-1.1.0",
+      "version": "",
+      "sha1": "5a15d935b47eff1f3f3f64873052fddaa88c7a2a",
       "modId": "creativecompat",
       "side": "both",
       "source": "local"
@@ -4657,7 +4674,7 @@
       "file": "creativedelight-1.1.0.jar",
       "name": "creativedelight-1.1.0.jar",
       "version": "Unknown",
-      "sha1": "8c762aa2b41aaec55ee94567005328792c97cd4a",
+      "sha1": "5d59a89eae7638733859e743a47adecdc4c89495",
       "modId": "creativedelight",
       "side": "both",
       "source": "local",
@@ -4666,121 +4683,121 @@
           "file": "repackedFarmers-1.19.2-1.2.4-ce-19.2-04.jar",
           "modId": "farmersdelight",
           "version": "1.19.2-1.2.4-ce-19.2-04",
-          "sha1": "566b375474e376fa00c7c664eadb38edd2955125"
+          "sha1": "e1c865cdfb574dd10af4cbd067107d84275798f9"
         },
         {
           "file": "repackedOceans-1.0.2-1.19.2-ce-19.2-02.jar",
           "modId": "oceansdelight",
           "version": "1.0.2-1.19.2-ce-19.2-02",
-          "sha1": "1e73c1003a880aea9ae764074840b2dce9d9c101"
+          "sha1": "af5af5cdb3775e1630a64f4adc2c794767eeb7c4"
         },
         {
           "file": "portedOceanic-1.0.1-ce-19.2-02.jar",
           "modId": "oceanic_delight",
           "version": "1.0.1-ce-19.2-02",
-          "sha1": "d970d301b34d24c5bf96652f675c36c7a15783ce"
+          "sha1": "c969a25f953b5e19de6b82a5665eeaef4575b0ca"
         },
         {
           "file": "repackedEnds-1.19.2-2.1-ce-19.2-04.jar",
           "modId": "ends_delight",
           "version": "1.19.2-2.1-ce-19.2-04",
-          "sha1": "5a15c87b25f504abc157e40291ed44796b0eeefe"
+          "sha1": "f3ec384618907c546814c3f55e31472a67785ae7"
         },
         {
           "file": "repackedNethers-1.19-3.1-ce-19.2-01.jar",
           "modId": "nethersdelight",
           "version": "1.19-3.1-ce-19.2-01",
-          "sha1": "8a48a2ae71d288b2a8d8c7e0a01ae6e868c23017"
+          "sha1": "c7471393d95a36b24686757bc248aa8c35d1c569"
         },
         {
           "file": "backportedRustic-1.7.0-ce-19.2-02.jar",
           "modId": "rusticdelight",
           "version": "1.7.0-ce-19.2-02",
-          "sha1": "2b5d114d5339ed66d60dadc44c894b09c8aec813"
+          "sha1": "9882b84924e3347daf3acaab1dde4ea48b1ccb1e"
         },
         {
           "file": "repackedDelightful-3.4.1-ce-19.2-01.jar",
           "modId": "delightful",
           "version": "3.4.1-ce-19.2-01",
-          "sha1": "2c503b55081a1bc4ad32d64f67c99bf07c687848"
+          "sha1": "bb9b3da90e3224975ada4cac93e851bbd70e6eba"
         },
         {
           "file": "backportedHearth-1.4.1-ce-19.2-04.jar",
           "modId": "hearthandharvest",
           "version": "1.4.1-ce-19.2-04",
-          "sha1": "dfc55955336ae5037f0e815a9a0be7735ec05ecf"
+          "sha1": "5a4c6d100aa6cf38aba18f21575f80319d48090d"
         },
         {
           "file": "backportedRoll-1.3.1-ce-19.2-01.jar",
           "modId": "roll_delight",
           "version": "1.3.1-ce-19.2-01",
-          "sha1": "e0e1043a55b71743df369f9fcc3a197189b3b652"
+          "sha1": "0abfeec8a78e3ea439a8536fab870c52e5d6463a"
         },
         {
-          "file": "backportedLargeMeals-1.3.0-ce-19.2-01.jar",
+          "file": "backportedLargeMeals-1.3.0-ce-19.2-02.jar",
           "modId": "largemeals",
-          "version": "1.3.0-ce-19.2-01",
-          "sha1": "e9389f487857cfa3b18d2f782606ad18d73173db"
+          "version": "1.3.0-ce-19.2-02",
+          "sha1": "70bc304b3cdefeb4c72f68e1d784f41091b1c373"
         },
         {
           "file": "backportedBarbeques-1.3.0-ce-19.2-01.jar",
           "modId": "barbequesdelight",
           "version": "1.3.0-ce-19.2-01",
-          "sha1": "1d19e6cc21248de17125597a13a96835b3e5d027"
+          "sha1": "d1a32f549b78d8be0f21df32d9ccf9a118c40bc1"
         },
         {
           "file": "backportedVeggies-1.9.2-ce-19.2-05.jar",
           "modId": "veggiesdelight",
           "version": "1.9.2-ce-19.2-05",
-          "sha1": "1df6b47a8b28956ed3b204cbb0866dfa7c3075cb"
+          "sha1": "19ae01ba2092767373f1758d854b0735ac843af0"
         },
         {
           "file": "backportedVintage-0.1.6-ce-19.2-18.jar",
           "modId": "vintagedelight",
           "version": "0.1.6-ce-19.2-18",
-          "sha1": "3343471e0fc83db90da45e7f6ce9b812ed318938"
+          "sha1": "97c1b0f969c60c83ac4aa354140ac2951ea81e45"
         },
         {
           "file": "backportedFungi-1.3-ce-19.2-02.jar",
           "modId": "fungidelight",
           "version": "1.3-ce-19.2-02",
-          "sha1": "ea5ed534bc54a7a5600995fac2c7b781f027291d"
+          "sha1": "39483ddc1b9d0e17dff5d913888de43c5a25d15d"
         },
         {
           "file": "backportedMiners-1.4.5-ce-19.2-06.jar",
           "modId": "miners_delight",
           "version": "1.4.5-ce-19.2-06",
-          "sha1": "e49fe9fffc0cde23a16eb3487e318fe582c18264"
+          "sha1": "16a0ca29e4ae118a4362a2e27a31a547404b89c8"
         },
         {
           "file": "backportedDisplay-1.7.0-ce-19.2-03.jar",
           "modId": "displaydelight",
           "version": "1.7.0-ce-19.2-03",
-          "sha1": "2e60c63f54f96bec0da72d830f4b61ee3c307e28"
+          "sha1": "40829bef5db24eba1bcb59ccdd01e26bfaa242e2"
         },
         {
           "file": "repackedSalt-1.2.4.1-ce-19.2-04.jar",
           "modId": "salt",
           "version": "1.2.4.1-ce-19.2-04",
-          "sha1": "1fb134ceb30fc395fb6be386bc11b91e2b6ee897"
+          "sha1": "248785c29999d90ead69c70f93606b567fc921a0"
         },
         {
           "file": "repackedCreateSalt-1.19.2-1.1.0-ce-19.2-01.jar",
           "modId": "create__the_salt",
           "version": "1.19.2-1.1.0-ce-19.2-01",
-          "sha1": "c677968206ef8e6d7179b3673863b66763afffba"
+          "sha1": "c46e9568af95da73646551471e92f7ef094c826c"
         },
         {
           "file": "repackedCannedGoods-1.19.2-3-ce-19.2-01.jar",
           "modId": "canned_goods",
           "version": "1.19.2-3-ce-19.2-01",
-          "sha1": "c7519b486d1dbc99aedf3e7e05b4524ce85feff7"
+          "sha1": "fdb0b1b9b5c6abd788aedffe85f9f3b4f03ce2ba"
         },
         {
           "file": "portedGolden-2.0.0-ce-19.2-02.jar",
           "modId": "goldenfood",
           "version": "2.0.0-ce-19.2-02",
-          "sha1": "48d9591aec1fdbb373fa04db4b7ede75f8379962"
+          "sha1": "9955d5c2b606cbe1d135c002519e3089b5c4876e"
         }
       ]
     },
@@ -4788,16 +4805,16 @@
       "file": "creativeengineering-2.0.0.jar",
       "name": "creativeengineering-2.0.0.jar",
       "version": "Unknown",
-      "sha1": "b7b5df511b923d48df83c946d87c8aec5a77ff20",
+      "sha1": "2edb7423a5346414caa3922b26b184ea8eeb988b",
       "modId": "creativeengineering",
       "side": "both",
       "source": "local",
       "nested": [
         {
-          "file": "creativeoxidation-1.0.0-ce-19.2-05.jar",
+          "file": "creativeoxidation-1.0.0-ce-19.2-15.jar",
           "modId": "creativeoxidation",
-          "version": "1.0.0-ce-19.2-05",
-          "sha1": "ce07a6cfeb747d65996ed929978ac4ea184d0098"
+          "version": "1.0.0-ce-19.2-15",
+          "sha1": "dc8e6df641104a882f8208f68d86e019b3a95efc"
         }
       ]
     },
@@ -4805,7 +4822,7 @@
       "file": "creativeequipment-1.0.0.jar",
       "name": "creativeequipment-1.0.0.jar",
       "version": "Unknown",
-      "sha1": "0a720615482d7f966cb3464c69b1b87e92d5b7a0",
+      "sha1": "4c35c803af4a21f67bbd8b5fc23bbc310ad32d08",
       "modId": "creativeequipment",
       "side": "both",
       "source": "local"
@@ -4814,7 +4831,7 @@
       "file": "creativeflesh-1.0.0.jar",
       "name": "creativeflesh-1.0.0",
       "version": "",
-      "sha1": "7ecb465887a87ba1841144ba5aeccb9e6a1033a5",
+      "sha1": "1b38d907d961f233d78523b7ef64d8b7f7b25c11",
       "modId": "creativeflesh",
       "side": "both",
       "source": "local"
@@ -4823,7 +4840,7 @@
       "file": "creativeloot-1.0.0.jar",
       "name": "creativeloot-1.0.0",
       "version": "",
-      "sha1": "e66019a40891056271908a30ae29d38f5c1bcc70",
+      "sha1": "5100c78c94410f4b9c281a4fe15f199970049312",
       "modId": "creativeloot",
       "side": "both",
       "source": "local"
@@ -4832,7 +4849,7 @@
       "file": "creativemagic-1.0.0.jar",
       "name": "creativemagic-1.0.0.jar",
       "version": "Unknown",
-      "sha1": "ed391ef42af97ffd3b08a24e47a2f9ef26423303",
+      "sha1": "cc24f8baef5c95f7900cdd450184bd18d6b2c8c6",
       "modId": "creativemagic",
       "side": "both",
       "source": "local"
@@ -4841,7 +4858,7 @@
       "file": "creativeworldgen-1.0.0.jar",
       "name": "creativeworldgen-1.0.0.jar",
       "version": "Unknown",
-      "sha1": "5f4cb8d44d6a6195145db3d9b72934e2593f069d",
+      "sha1": "d2d2f7cc8634f81bb942735b4c8f678073c0d49e",
       "modId": "creativeworldgen",
       "side": "both",
       "source": "local",
@@ -4850,19 +4867,19 @@
           "file": "moreMooblooms-1.1.0.jar",
           "modId": "moremooblooms",
           "version": "1.1.0",
-          "sha1": "cd8e8043f0b0bc1c57599526abaaad2979087361"
+          "sha1": "6008a9e176e39b9f10fa030e83e15755c4698912"
         },
         {
           "file": "babyMobs-1.1.0.jar",
           "modId": "babymobs",
           "version": "1.1.0",
-          "sha1": "87ae7fa8b72cd2a0ab289030c2b3e112f82583e3"
+          "sha1": "9205b9d8646de1251d6475ea8b1cf5bdf718d816"
         },
         {
           "file": "terrablenderStub-2.0.1.128.jar",
           "modId": "terrablender",
           "version": "2.0.1.128",
-          "sha1": "50ac5a91d11027a805877d8775552a3a49d0b74d"
+          "sha1": "6ac82c9667187a26703827beb994d5a7a97ad734"
         }
       ]
     },
@@ -5404,10 +5421,10 @@
       }
     },
     {
-      "file": "exposureBackport-1.9.19-ce-19.2-04.jar",
-      "name": "exposureBackport-1.9.19-ce-19.2-04.jar",
-      "version": "Unknown",
-      "sha1": "dbb0633e86491ee334bfd339cf811d3e462067e4",
+      "file": "exposureBackport-1.9.19-ce-19.2-05.jar",
+      "name": "exposureBackport-1.9.19-ce-19.2-05",
+      "version": "",
+      "sha1": "67338a6a11ea2a4306f64b93f901f3425cfc46f1",
       "modId": "exposure",
       "side": "both",
       "source": "local"
@@ -5567,6 +5584,15 @@
           "url": "https://www.curseforge.com/minecraft/mc-mods/fortune-on-netherite/files/5312984"
         }
       }
+    },
+    {
+      "file": "frostbittenbackport-1.0.0.jar",
+      "name": "frostbittenbackport-1.0.0",
+      "version": "",
+      "sha1": "8a70fe1fb5a50d3d5d010ccde87aaa9a80300837",
+      "modId": "frostbittenbackport",
+      "side": "both",
+      "source": "local"
     },
     {
       "file": "fruitsdelight-0.5.11.jar",
@@ -5886,22 +5912,6 @@
           "fileId": 6497257,
           "slug": "hobbit-house",
           "url": "https://www.curseforge.com/minecraft/mc-mods/hobbit-house/files/6497257"
-        }
-      }
-    },
-    {
-      "file": "iceboatnerf-1.1.1.jar",
-      "name": "Ice Boat Nerf - Reforged",
-      "version": " [Forge 1.17 - 1.20.5] Ice Boat Nerf",
-      "sha1": "603c9b1a9f390153c1b3c68968fe2c1bfe883225",
-      "modId": "iceboatnerf",
-      "side": "both",
-      "source": {
-        "curseforge": {
-          "projectId": 897459,
-          "fileId": 5097023,
-          "slug": "ice-boat-nerf-reforged",
-          "url": "https://www.curseforge.com/minecraft/mc-mods/ice-boat-nerf-reforged/files/5097023"
         }
       }
     },
@@ -7539,7 +7549,7 @@
       "file": "repackedStorage-25.12.09-1.19-forge-ce-19.2-03.jar",
       "name": "repackedStorage-25.12.09-1.19-forge-ce-19.2-03",
       "version": "",
-      "sha1": "d4bddf59d89e163b9479d2859970240f88ba2e15",
+      "sha1": "780f605de121f559fcf3bc44e1b4673f5ce3dd16",
       "modId": "storagedelight",
       "side": "both",
       "source": "local"
@@ -7637,27 +7647,13 @@
       }
     },
     {
-      "file": "roomfortwo-forge-1.19.2-0.2.0.jar",
-      "name": "Room For Two",
-      "version": "0.2.0",
-      "sha1": "b441e96461559de385fce9de39810490c9f4cf5d",
+      "file": "roomForTwo-0.2.0-ce-19.2-01.jar",
+      "name": "roomForTwo-0.2.0-ce-19.2-01",
+      "version": "",
+      "sha1": "a0c5fcdcc8ed38450f1b34c397f3098351cd0da5",
       "modId": "roomfortwo",
       "side": "both",
-      "source": {
-        "curseforge": {
-          "projectId": 1548166,
-          "fileId": 8645068,
-          "slug": "room-for-two",
-          "url": "https://www.curseforge.com/minecraft/mc-mods/room-for-two/files/8645068"
-        },
-        "modrinth": {
-          "projectId": "YZlvzIFq",
-          "versionId": "pizN6IUM",
-          "slug": "room-for-two",
-          "url": "https://modrinth.com/mod/room-for-two/version/pizN6IUM",
-          "download": "https://cdn.modrinth.com/data/YZlvzIFq/versions/pizN6IUM/roomfortwo-forge-1.19.2-0.2.0.jar"
-        }
-      }
+      "source": "local"
     },
     {
       "file": "rubidium-extra-0.4.19+mc1.19.2-build.105.jar",
@@ -7971,7 +7967,7 @@
       "file": "solRaspberryPie-1.0.0.jar",
       "name": "solRaspberryPie-1.0.0.jar",
       "version": "Unknown",
-      "sha1": "ac1269e1ae723d5129af4a0141b9d7b1cdd78f90",
+      "sha1": "03253482527e42cc542bd9d7e76f5375fecb7b2e",
       "modId": "solraspberrypie",
       "side": "both",
       "source": "local",
@@ -8673,22 +8669,6 @@
       }
     },
     {
-      "file": "witchmobility-1.3.2-1.19.2.jar",
-      "name": "Witch Mobility [Forge & Fabric]",
-      "version": "witchmobility-1.3.2-1.19.2-FORGE",
-      "sha1": "84e640f58c8625c4338504483e6bf05e57d1eb38",
-      "modId": "witchmobility",
-      "side": "both",
-      "source": {
-        "curseforge": {
-          "projectId": 782330,
-          "fileId": 4565083,
-          "slug": "witch-mobility",
-          "url": "https://www.curseforge.com/minecraft/mc-mods/witch-mobility/files/4565083"
-        }
-      }
-    },
-    {
       "file": "worldedit-mod-7.2.12.jar",
       "name": "WorldEdit",
       "version": "WorldEdit 7.2.12 (Forge/Fabric for MC 1.19.2)",
@@ -8856,28 +8836,6 @@
           "fileId": 4393695,
           "slug": "ctm",
           "url": "https://www.curseforge.com/minecraft/mc-mods/ctm/files/4393695"
-        }
-      }
-    },
-    {
-      "file": "ColdSweat-2.4.5.jar",
-      "name": "Cold Sweat",
-      "version": "2.4.5",
-      "sha1": "7770d448b35dd327742d3e75fbd6e6696d62b5a9",
-      "modId": "cold_sweat",
-      "source": {
-        "curseforge": {
-          "projectId": 506194,
-          "fileId": 9391561,
-          "slug": "cold-sweat",
-          "url": "https://www.curseforge.com/minecraft/mc-mods/cold-sweat/files/9391561"
-        },
-        "modrinth": {
-          "projectId": "uXhSmPjd",
-          "versionId": "5easv7vz",
-          "slug": "cold-sweat",
-          "url": "https://modrinth.com/mod/cold-sweat/version/5easv7vz",
-          "download": "https://cdn.modrinth.com/data/uXhSmPjd/versions/5easv7vz/ColdSweat-2.4.5.jar"
         }
       }
     },
@@ -9809,7 +9767,7 @@
       "version": "Unknown",
       "sha1": "1fa70b09b66dd113b68f20c5966f60c96dbd6e05",
       "enabled": true,
-      "loadOrder": 23,
+      "loadOrder": 22,
       "flaggedIncompatible": false,
       "source": "local"
     },
@@ -9836,7 +9794,7 @@
       "version": "Copycat Framed Block.zip",
       "sha1": "fcd00b376cd85489fdb3bff50d7cef7f48c34628",
       "enabled": true,
-      "loadOrder": 24,
+      "loadOrder": 23,
       "flaggedIncompatible": true,
       "source": {
         "curseforge": {
@@ -9853,7 +9811,7 @@
       "version": "1.2.1",
       "sha1": "2f7e22eb0ca0a3ab7382c290b49995df66bba97e",
       "enabled": true,
-      "loadOrder": 25,
+      "loadOrder": 24,
       "flaggedIncompatible": false,
       "source": {
         "curseforge": {
@@ -9875,9 +9833,9 @@
       "file": "Create Tweaks Compats.zip",
       "name": "Create Tweaks & Compats",
       "version": "Create Tweaks Compats v17.zip",
-      "sha1": "a52384c905017e4ba35a3cfa315a0876f5c3ee4c",
+      "sha1": "b53041f7954bc34ff1ff52cd848e6de83227f4fa",
       "enabled": true,
-      "loadOrder": 26,
+      "loadOrder": 25,
       "flaggedIncompatible": true,
       "source": {
         "curseforge": {
@@ -9894,7 +9852,7 @@
       "version": "1.1.2",
       "sha1": "37230d133003a3574a2380326bfd6faf8a1c3124",
       "enabled": true,
-      "loadOrder": 27,
+      "loadOrder": 26,
       "flaggedIncompatible": true,
       "source": {
         "curseforge": {
@@ -9942,7 +9900,7 @@
       "version": "1.0",
       "sha1": "6d5ac607061fa5aedea571ec0c3ae842327dbf7c",
       "enabled": true,
-      "loadOrder": 28,
+      "loadOrder": 27,
       "flaggedIncompatible": false,
       "source": {
         "curseforge": {
@@ -9966,7 +9924,7 @@
       "version": "1.3.0",
       "sha1": "e960b4770f08761c294dd67530f94232acadc68e",
       "enabled": true,
-      "loadOrder": 29,
+      "loadOrder": 28,
       "flaggedIncompatible": false,
       "source": {
         "curseforge": {
@@ -9990,7 +9948,7 @@
       "version": " \tEngineers_GUIs_1.18.2_v.01.0",
       "sha1": "cdb59cac42a434bb74359f5b1bfa90c44733d9e0",
       "enabled": true,
-      "loadOrder": 30,
+      "loadOrder": 29,
       "flaggedIncompatible": true,
       "source": {
         "curseforge": {
@@ -10007,7 +9965,7 @@
       "version": "1.2",
       "sha1": "b7b75543839378884e4e86aa8c0d445f8cf354e4",
       "enabled": true,
-      "loadOrder": 45,
+      "loadOrder": 44,
       "flaggedIncompatible": false,
       "source": {
         "curseforge": {
@@ -10055,7 +10013,7 @@
       "version": "Golden crit.zip",
       "sha1": "2780c0d9711aeca8073ed10d441a7d0c78789fc9",
       "enabled": true,
-      "loadOrder": 31,
+      "loadOrder": 30,
       "flaggedIncompatible": true,
       "source": {
         "curseforge": {
@@ -10072,7 +10030,7 @@
       "version": "IE Breaker Switch Sound.zip",
       "sha1": "64b43eeeddee345082edce2f7ac7dfeb2ea5d546",
       "enabled": true,
-      "loadOrder": 43,
+      "loadOrder": 42,
       "flaggedIncompatible": true,
       "source": {
         "curseforge": {
@@ -10123,7 +10081,7 @@
       "version": "LootrChestRetexture_v1.1_1.19.zip",
       "sha1": "89baa371773d4783c5b2a21ada4aa0a032e289ff",
       "enabled": true,
-      "loadOrder": 32,
+      "loadOrder": 31,
       "flaggedIncompatible": false,
       "source": {
         "curseforge": {
@@ -10140,7 +10098,7 @@
       "version": "26.2",
       "sha1": "96932a034fff4cd0cad08ba12db730450c4772da",
       "enabled": true,
-      "loadOrder": 33,
+      "loadOrder": 32,
       "flaggedIncompatible": true,
       "source": {
         "curseforge": {
@@ -10164,7 +10122,7 @@
       "version": "Lower Shield.zip",
       "sha1": "b9f51386e4bcac7f402c15ea9fd4194c05b6dfc3",
       "enabled": true,
-      "loadOrder": 34,
+      "loadOrder": 33,
       "flaggedIncompatible": true,
       "source": {
         "curseforge": {
@@ -10215,7 +10173,7 @@
       "version": "v1",
       "sha1": "ee536a8763d6475231dce48b080eed8b20cefc3b",
       "enabled": true,
-      "loadOrder": 42,
+      "loadOrder": 41,
       "flaggedIncompatible": true,
       "source": {
         "curseforge": {
@@ -10256,7 +10214,7 @@
       "version": "SquirmingSilverfish [1.13 - 26.3]   (v2).zip",
       "sha1": "f0b0ff9fef3f5e5371ce926a7ab1bbea67d31abf",
       "enabled": true,
-      "loadOrder": 44,
+      "loadOrder": 43,
       "flaggedIncompatible": true,
       "source": {
         "curseforge": {
@@ -10273,7 +10231,7 @@
       "version": "Updated_Engineering_v1.7.zip",
       "sha1": "63c38fd48f109d949ddcb0359073c2a16fe8d558",
       "enabled": true,
-      "loadOrder": 41,
+      "loadOrder": 40,
       "flaggedIncompatible": false,
       "source": {
         "curseforge": {
@@ -10314,7 +10272,7 @@
       "version": "create_style_pretty_fluid_pipes-1.0.0",
       "sha1": "2c61693b522ffcab036cb850ec9e973fa2de54cf",
       "enabled": true,
-      "loadOrder": 40,
+      "loadOrder": 39,
       "flaggedIncompatible": true,
       "source": {
         "curseforge": {
