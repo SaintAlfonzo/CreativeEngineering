@@ -1,4 +1,5 @@
-// requires: creativeequipment, immersive_armors
+// requires: creativeequipment
+// requires: immersive_armors
 // SPDX-License-Identifier: GPL-3.0-only
 // Creative Equipment. The Divine set is made from the robe pieces (row temperature #100; owner, 2026-12-15) in place of
 // Immersive Armors' emerald recipes. Dyeing already comes from Immersive Armors.
