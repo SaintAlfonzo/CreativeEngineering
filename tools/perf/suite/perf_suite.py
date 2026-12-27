@@ -17,6 +17,10 @@
 A scenario with ramp=dict(start=, factor=, cap=) runs as steps ID@start, ID@start*factor ... until a PFR-3 fault or
 the cap (see "ramps" below; plans/stress.py). --only takes a ramp's id (all its steps) or one step (ID@4).
 
+Small extras a plan may use (2026-12-26, plans/followup.py): a command "@wait N" in any command list pauses N seconds
+(in `start` the pause comes on top of `measure`); a group's probes=[repo-relative .js] are copied into the scratch
+server's kubejs/server_scripts; a scenario with parts=True gets one stats row per `pbot mark part:NAME` piece.
+
 PLAN is a module in plans/ (general, ...). RUN is a name; everything lands in perf/suite/RUN/ (untracked): state.json,
 results.jsonl (one line per scenario attempt, written as soon as it ends), runner.log, <group>/srv (the scratch
 server, deleted when the group is done), <group>/ticks/ (tick logs), jfr/, census/, <group>/endings/ (triage of every
@@ -229,8 +233,16 @@ def as_list(v, ctx):
 	return list(v(ctx) if callable(v) else v)
 
 
+def wait_s(cmd):
+	"""Seconds of an "@wait N" entry in a command list, None for a real command."""
+	return float(cmd[6:]) if cmd.startswith("@wait ") else None
+
+
 def send_all(srv, cmds, run, sid):
 	for c in cmds:
+		if wait_s(c) is not None:
+			srv.watch(wait_s(c))
+			continue
 		out = srv.cmd(c)
 		low = out.lower()
 		if "unknown" in low or "incorrect argument" in low or "error" in low or "no such" in low:
@@ -363,6 +375,8 @@ def run_scenario(run, srv, gid, sc, ctx, attempt):
 		row["window"] = ticklog.window(tick_file, f"start:{label}", f"end:{label}")
 		if sc.get("slices"):
 			row["slices"] = ticklog.slices(tick_file, f"start:{label}", f"end:{label}", sc["slices"])
+		if sc.get("parts"):
+			row["parts"] = ticklog.parts(tick_file, f"start:{label}", f"end:{label}")
 		if sc.get("jfr", True):
 			os.makedirs(os.path.join(run.dir, "jfr"), exist_ok=True)
 			row["jfr"] = srv.jfr_dump(os.path.join(run.dir, "jfr", f"{sid}-{attempt}.jfr"), time.time() - t0 + 5)
@@ -416,6 +430,9 @@ def run_group(run, group, opts):
 			raise Aborted(f"only {free:.1f} GB free (need {MIN_FREE_GB})")
 		info = srv.setup(f"{group['level']}_{run.name}", group["world"], props=group.get("props"),
 						 watchdog=group.get("watchdog", True))
+		for p in group.get("probes", []):
+			shutil.copy2(os.path.join(INST, p),
+						 os.path.join(srv.srv, "kubejs/server_scripts", "zz_" + os.path.basename(p)))
 		gs.update(setup_done=True, setup=info)
 		run.save()
 		run.log(f"{gid}: setup {info}")
@@ -720,11 +737,13 @@ def cmd_status(a):
 ID_RE = None
 VANILLA_ENTITIES = {"minecraft:item", "minecraft:tnt", "minecraft:zombie", "minecraft:skeleton", "minecraft:spider",
 					"minecraft:creeper", "minecraft:villager"}
+VANILLA_DIMENSIONS = {"minecraft:overworld", "minecraft:the_nether", "minecraft:the_end"}
 
 
 def known_ids():
-	"""Every registry id the dumps in kubejs/exported show (items by mod, block / entity / fluid tags, effects)."""
-	ids = set(VANILLA_ENTITIES)
+	"""Every id the dumps in kubejs/exported show (items by mod, block / entity / fluid tags, effects,
+	biomes, loot tables, tag names, the entities spawn eggs name)."""
+	ids = VANILLA_ENTITIES | VANILLA_DIMENSIONS
 	ex = os.path.join(INST, "kubejs/exported")
 	for p in glob.glob(os.path.join(ex, "items_by_mod/*.json")):
 		with open(p) as fh:
@@ -735,7 +754,7 @@ def known_ids():
 			with open(p) as fh:
 				for per_ns in json.load(fh).values():
 					ids.update(per_ns)
-	for name in ("fluids.json",):
+	for name in ("fluids.json", "biome_data.json", "tags/block_tags.json", "tags/entity_type_tags.json", "tags/item_tags.json"):
 		p = os.path.join(ex, name)
 		if os.path.exists(p):
 			with open(p) as fh:
@@ -745,6 +764,16 @@ def known_ids():
 		with open(p) as fh:
 			for per_ns in json.load(fh).values():
 				ids.update(per_ns)
+	# entities in no entity tag: NS:spawn_egg_X and NS:X_spawn_egg name them
+	for x in list(ids):
+		ns, _, path = x.partition(":")
+		if path.startswith("spawn_egg_"):
+			ids.add(f"{ns}:{path[10:]}")
+		elif path.endswith("_spawn_egg"):
+			ids.add(f"{ns}:{path[:-10]}")
+	for p in glob.glob(os.path.join(ex, "loot_tables/*.json")):
+		with open(p) as fh:
+			ids.update(f"{os.path.basename(p)[:-5]}:{k}" for k in json.load(fh))
 	return ids
 
 
@@ -781,9 +810,9 @@ def cmd_plan(a):
 			if sc.get("ramp_of"):
 				head += f", ramp {sc['ramp_of']} step x{sc['ramp_step']}, site row {sc['ramp_i']}"
 			print(head)
-			for phase in ("prep", "setup", "start", "teardown"):
+			for phase in ("prep", "setup", "start", "probe", "teardown"):
 				cmds = as_list(sc.get(phase), ctx)
-				total += len(cmds)
+				total += 0 if phase == "probe" else len(cmds)
 				longest = max((len(c) for c in cmds), default=0)
 				if cmds:
 					print(f"   {phase}: {len(cmds)} commands, longest {longest} chars")
@@ -862,6 +891,12 @@ def write_summary(run_dir, name, baseline=None):
 				   f"{w.get('over_50ms', '')} | {w.get('tps', '')} | {w.get('entities_mean', '')} | "
 				   f"{w.get('heap_floor_mb', '')} | {'; '.join(extra)} | {vs} |")
 	for r in rows:
+		if r.get("parts"):
+			out += ["", f"## {r['id']} parts ({r.get('title')})", "", "| part | wall s | MSPT mean | p95 | max | over 50 ms |",
+					"|---|---|---|---|---|---|"]
+			for s in r["parts"]:
+				out.append(f"| {s['part']} | {s['wall_s']} | {s['mspt_mean']} | {s['mspt_p95']} | {s['mspt_max']} | "
+						   f"{s['over_50ms']} |")
 		if r.get("slices"):
 			out += ["", f"## {r['id']} slices ({r.get('title')})", "", "| from s | MSPT mean | p95 | max | heap floor MB | entities |",
 					"|---|---|---|---|---|---|"]

@@ -91,6 +91,25 @@ def window(path, start_label, end_label=None):
 	return out
 
 
+def parts(path, start_label, end_label):
+	"""A window cut at its `pbot mark part:NAME` markers (a scenario with parts=True): one stats row per piece. The
+	first piece, before any marker, is called `before`; a name used twice gives two rows."""
+	ticks, status, marks = read(path)
+	start = next((m for m in reversed(marks) if m[2] == start_label), None)
+	if start is None:
+		return []
+	end = next((m for m in marks if m[2] == end_label and m[1] >= start[1]), None)
+	last = (end[0], end[1]) if end else (None, ticks[-1][0] if ticks else start[1])
+	cuts = [(start[0], start[1], "before")]
+	cuts += [(m[0], m[1], m[2][5:]) for m in marks if m[2].startswith("part:") and start[1] <= m[1] <= last[1]]
+	out = []
+	for i, (ms, tick, name) in enumerate(cuts):
+		to_ms, to_tick = (cuts[i + 1][0], cuts[i + 1][1]) if i + 1 < len(cuts) else last
+		if to_tick > tick:
+			out.append(dict(stats(ticks, status, tick, to_tick, ms, to_ms), part=name))
+	return out
+
+
 def slices(path, start_label, end_label, slice_s):
 	"""Per-slice stats inside a window (soak drift)."""
 	ticks, status, marks = read(path)

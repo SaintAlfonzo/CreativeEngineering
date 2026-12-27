@@ -27,14 +27,16 @@ import perf_suite  # noqa: E402
 import server  # noqa: E402
 
 PLAN = types.ModuleType("selftest_plan")
-PLAN.GROUPS = [dict(id="T", title="fake", world="flat", level="t", scenarios=[
+PROBE = "tools/perf/suite/probes/fu_probe.js"
+PLAN.GROUPS = [dict(id="T", title="fake", world="flat", level="t", probes=[PROBE], scenarios=[
 	dict(id="T01", title="clean window", settle=2, measure=5, jfr=False),
 	dict(id="T02", title="kill -9 mid-window", settle=1, measure=10, jfr=False, start=["fake die9"]),
 	dict(id="T03", title="hung tick log", settle=1, measure=30, jfr=False, retries=0, start=["fake hang"]),
 	dict(id="T04", title="next boot crashes, then OOM", settle=1, measure=10, jfr=False, retries=0,
 		 start=["fake crashnext", "fake oom"]),
 	dict(id="T05", title="runner killed here, resumed", settle=1, measure=20, jfr=False),
-	dict(id="T06", title="after resume", settle=1, measure=3, jfr=False),
+	dict(id="T06", title="after resume; pause, parts and probe file", settle=1, measure=3, jfr=False, parts=True,
+		 start=["@wait 2", "pbot mark part:a", "@wait 2"], probe=["fake exists kubejs/server_scripts/zz_fu_probe.js"]),
 ])]
 sys.modules["selftest_plan"] = PLAN
 
@@ -42,7 +44,7 @@ sys.modules["selftest_plan"] = PLAN
 def fake_setup(self, level, world, watchdog=True, props=None, jfr_max="400m"):
 	if os.path.exists(self.srv):
 		shutil.rmtree(self.srv)
-	os.makedirs(self.srv)
+	os.makedirs(os.path.join(self.srv, "kubejs/server_scripts"))
 	shutil.copy(os.path.realpath(shutil.which("python3")), os.path.join(self.srv, "java"))
 	shutil.copy(os.path.join(HERE, "fake_server.py"), self.srv)
 	with open(os.path.join(self.srv, "run.sh"), "w") as fh:
@@ -147,6 +149,11 @@ def main():
 	check("resume adopted the left-over server", "adopted running server" in log)
 	check("T05 and T06 ok after resume", st["scenarios"]["T05"]["status"] == "ok" and st["scenarios"]["T06"]["status"] == "ok",
 		  str(st["scenarios"]))
+	t06 = rows_of("T06")
+	parts = [(x["part"], x["ticks"]) for x in (t06[0].get("parts") or [])] if t06 else []
+	check("T06 window cut at its part marker, pauses kept", [n for n, _ in parts] == ["before", "a"]
+		  and parts[0][1] > 20 and parts[1][1] > 60 and t06[0]["window"]["ticks"] == sum(n for _, n in parts), str(parts))
+	check("T06 probe script copied into the server", t06 and t06[0]["probe"][0][1] == "True", str(t06[0].get("probe") if t06 else None))
 	check("run done, resume exit 0", st["status"] == "done" and r.returncode == 0, st["status"])
 	check("no fake server left running", subprocess.run(["pgrep", "-x", "java"], capture_output=True, text=True).stdout.strip() == ""
 		  or all(not os.readlink(f"/proc/{q}/cwd").startswith(workdir)
