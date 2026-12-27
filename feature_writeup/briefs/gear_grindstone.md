@@ -75,7 +75,7 @@ repair click removes a rune color left on an unenchanted item (R4); a click at t
 | 3 | Metal check: the item accepts something from `forge:ingots` as its anvil repair item, so `global.tuneTools` `repairWith` values and new mods work without a list; cache per item, clear on tag reload | Easy |
 | 4 | Remove `quark:RuneAttached` and `quark:RuneColor`, in the click and in a mixin on the grindstone screen's own strip step (`GrindstoneMenu.removeNonCurses`), which already handles enchantments. The click also resets the repair cost. Never wipe all item data: that deletes stored contents | Easy to medium |
 | 5 | Gamerule, ignore tag, enchantment check with its hotbar message, deployer and other fake player check, sound and particles, lang | Easy |
-| 6 | JEI info, tooltip and loading tip (`tooltips #26`) | Easy |
+| 6 | JEI info; tooltip and loading tips (`tooltips #26`), both with the deployer use. Later: a Ponder scene (`ponder #3`) | Easy |
 
 Overall: easy to medium. Repairing by click avoids the grindstone screen, where Pollen cancels the result for any plain
 material before Forge's grindstone event fires, and where taking the result empties both slots.
