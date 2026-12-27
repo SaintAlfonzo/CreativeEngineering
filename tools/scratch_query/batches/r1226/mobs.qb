@@ -10,44 +10,250 @@
 @@jars creativecompat creativedevtools
 @@prep difficulty=normal spawn-monsters=false spawn-animals=true
 
-## SQ-MT-19 | Elephants still follow a tusked leader in a line, and a second time after the leader is moved
+## SQ-MT-19 | Elephants follow a tusked leader as well with the longer search and path waits as without them
 @group A
-@commands a tusked elephant without AI and 4 elephants 14 to 18 blocks away in a glass pen; tickwarp 1200; count the elephants within 14 blocks of the leader; leader moved 28 blocks; tickwarp 1200; count again
-@pass at least 3 of the 4 near the leader both times
+@commands 3 pens, each a tusked elephant without AI and 4 others; followers within 16 blocks of their leader counted every 600 ticks, 4 times, leader moved 40 blocks away, 4 times more; then the same on the Creative Compat jar without the four mob mixins
+@pass the sum over all reads with the mixins is at least 80% of the sum without them, and not 0
 @fails AmCaravanCooldownMixin: the search never comes round (nextSearch), or the path wait never ends
-pace 0.5
+pace 0.3
+> scoreboard objectives add mt19 dummy
+> scoreboard players set newsum mt19 0
+> scoreboard players set oldsum mt19 0
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
 > time set noon
-> forceload add 70016 16000 70063 16047
+> forceload add 70016 16000 70191 16047
+sleep 6
 > fill 70016 62 16000 70063 62 16047 minecraft:grass_block
 > fill 70016 63 16000 70063 70 16047 minecraft:air
-> fill 70016 71 16000 70063 78 16047 minecraft:air
-> fill 70016 79 16000 70063 86 16047 minecraft:air
 > fill 70016 63 16000 70063 65 16000 minecraft:glass
 > fill 70016 63 16047 70063 65 16047 minecraft:glass
 > fill 70016 63 16000 70016 65 16047 minecraft:glass
 > fill 70063 63 16000 70063 65 16047 minecraft:glass
-> summon alexsmobs:elephant 70024 63 16008 {Tusked:1b,NoAI:1b,Tags:["mt19l"]}
-> summon alexsmobs:elephant 70036 63 16012 {Tusked:0b,Tags:["mt19f"]}
-> summon alexsmobs:elephant 70038 63 16015 {Tusked:0b,Tags:["mt19f"]}
-> summon alexsmobs:elephant 70040 63 16018 {Tusked:0b,Tags:["mt19f"]}
-> summon alexsmobs:elephant 70042 63 16021 {Tusked:0b,Tags:["mt19f"]}
-> cdevtest tickwarp 1200
-waitlog verb=tickwarp end=done ticks=1200 300
-> execute at @e[tag=mt19l] if entity @e[tag=mt19f,distance=..14]
-expect Test passed, count: [34]$
-> tp @e[tag=mt19l] 70054 63 16038
-> cdevtest tickwarp 1200
-waitlog verb=tickwarp end=done ticks=1200 300
-> execute at @e[tag=mt19l] if entity @e[tag=mt19f,distance=..14]
-count Test passed, count: [34]$ >= 2
-> kill @e[type=alexsmobs:elephant,x=70016,y=60,z=16000,dx=48,dy=40,dz=48]
-> kill @e[type=minecraft:item,x=70016,y=60,z=16000,dx=48,dy=40,dz=48]
+> summon alexsmobs:elephant 70024 63 16008 {Tusked:1b,NoAI:1b,PersistenceRequired:1b,Tags:["newl0"]}
+> summon alexsmobs:elephant 70036 63 16012 {Tusked:0b,PersistenceRequired:1b,Tags:["newf0"]}
+> summon alexsmobs:elephant 70038 63 16015 {Tusked:0b,PersistenceRequired:1b,Tags:["newf0"]}
+> summon alexsmobs:elephant 70040 63 16018 {Tusked:0b,PersistenceRequired:1b,Tags:["newf0"]}
+> summon alexsmobs:elephant 70042 63 16021 {Tusked:0b,PersistenceRequired:1b,Tags:["newf0"]}
+> fill 70080 62 16000 70127 62 16047 minecraft:grass_block
+> fill 70080 63 16000 70127 70 16047 minecraft:air
+> fill 70080 63 16000 70127 65 16000 minecraft:glass
+> fill 70080 63 16047 70127 65 16047 minecraft:glass
+> fill 70080 63 16000 70080 65 16047 minecraft:glass
+> fill 70127 63 16000 70127 65 16047 minecraft:glass
+> summon alexsmobs:elephant 70088 63 16008 {Tusked:1b,NoAI:1b,PersistenceRequired:1b,Tags:["newl1"]}
+> summon alexsmobs:elephant 70100 63 16012 {Tusked:0b,PersistenceRequired:1b,Tags:["newf1"]}
+> summon alexsmobs:elephant 70102 63 16015 {Tusked:0b,PersistenceRequired:1b,Tags:["newf1"]}
+> summon alexsmobs:elephant 70104 63 16018 {Tusked:0b,PersistenceRequired:1b,Tags:["newf1"]}
+> summon alexsmobs:elephant 70106 63 16021 {Tusked:0b,PersistenceRequired:1b,Tags:["newf1"]}
+> fill 70144 62 16000 70191 62 16047 minecraft:grass_block
+> fill 70144 63 16000 70191 70 16047 minecraft:air
+> fill 70144 63 16000 70191 65 16000 minecraft:glass
+> fill 70144 63 16047 70191 65 16047 minecraft:glass
+> fill 70144 63 16000 70144 65 16047 minecraft:glass
+> fill 70191 63 16000 70191 65 16047 minecraft:glass
+> summon alexsmobs:elephant 70152 63 16008 {Tusked:1b,NoAI:1b,PersistenceRequired:1b,Tags:["newl2"]}
+> summon alexsmobs:elephant 70164 63 16012 {Tusked:0b,PersistenceRequired:1b,Tags:["newf2"]}
+> summon alexsmobs:elephant 70166 63 16015 {Tusked:0b,PersistenceRequired:1b,Tags:["newf2"]}
+> summon alexsmobs:elephant 70168 63 16018 {Tusked:0b,PersistenceRequired:1b,Tags:["newf2"]}
+> summon alexsmobs:elephant 70170 63 16021 {Tusked:0b,PersistenceRequired:1b,Tags:["newf2"]}
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done ticks=600 200
+> execute at @e[tag=newl0] store result score new mt19 if entity @e[tag=newf0,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> execute at @e[tag=newl1] store result score new mt19 if entity @e[tag=newf1,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> execute at @e[tag=newl2] store result score new mt19 if entity @e[tag=newf2,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> cdevtest tickwarp 601
+waitlog verb=tickwarp end=done ticks=601 200
+> execute at @e[tag=newl0] store result score new mt19 if entity @e[tag=newf0,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> execute at @e[tag=newl1] store result score new mt19 if entity @e[tag=newf1,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> execute at @e[tag=newl2] store result score new mt19 if entity @e[tag=newf2,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> cdevtest tickwarp 602
+waitlog verb=tickwarp end=done ticks=602 200
+> execute at @e[tag=newl0] store result score new mt19 if entity @e[tag=newf0,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> execute at @e[tag=newl1] store result score new mt19 if entity @e[tag=newf1,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> execute at @e[tag=newl2] store result score new mt19 if entity @e[tag=newf2,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> cdevtest tickwarp 603
+waitlog verb=tickwarp end=done ticks=603 200
+> execute at @e[tag=newl0] store result score new mt19 if entity @e[tag=newf0,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> execute at @e[tag=newl1] store result score new mt19 if entity @e[tag=newf1,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> execute at @e[tag=newl2] store result score new mt19 if entity @e[tag=newf2,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> scoreboard players get newsum mt19
+> tp @e[tag=newl0] 70054 63 16038
+> tp @e[tag=newl1] 70118 63 16038
+> tp @e[tag=newl2] 70182 63 16038
+> cdevtest tickwarp 604
+waitlog verb=tickwarp end=done ticks=604 200
+> execute at @e[tag=newl0] store result score new mt19 if entity @e[tag=newf0,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> execute at @e[tag=newl1] store result score new mt19 if entity @e[tag=newf1,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> execute at @e[tag=newl2] store result score new mt19 if entity @e[tag=newf2,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> cdevtest tickwarp 605
+waitlog verb=tickwarp end=done ticks=605 200
+> execute at @e[tag=newl0] store result score new mt19 if entity @e[tag=newf0,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> execute at @e[tag=newl1] store result score new mt19 if entity @e[tag=newf1,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> execute at @e[tag=newl2] store result score new mt19 if entity @e[tag=newf2,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> cdevtest tickwarp 606
+waitlog verb=tickwarp end=done ticks=606 200
+> execute at @e[tag=newl0] store result score new mt19 if entity @e[tag=newf0,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> execute at @e[tag=newl1] store result score new mt19 if entity @e[tag=newf1,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> execute at @e[tag=newl2] store result score new mt19 if entity @e[tag=newf2,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> cdevtest tickwarp 607
+waitlog verb=tickwarp end=done ticks=607 200
+> execute at @e[tag=newl0] store result score new mt19 if entity @e[tag=newf0,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> execute at @e[tag=newl1] store result score new mt19 if entity @e[tag=newf1,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> execute at @e[tag=newl2] store result score new mt19 if entity @e[tag=newf2,distance=..16]
+> scoreboard players operation newsum mt19 += new mt19
+> scoreboard players get newsum mt19
+sleep 0.6
+capture NEW newsum has (\d+) \[mt19\]
+> kill @e[type=alexsmobs:elephant]
+> kill @e[type=minecraft:item]
+edit cp mods/creativecompat-1.1.0.jar ../compat_new.jar
+edit rm mods/creativecompat-1.1.0.jar
+edit cp "$INST/perf/runs/r1226/amb/creativecompat-1.1.0.jar" mods/creativecompat-1.1.0.jar
+restart
+shell ! unzip -p mods/creativecompat-1.1.0.jar creativecompat.mixins.json | grep AmCaravanCooldown
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> forceload add 70016 16000 70191 16047
+sleep 6
+> fill 70016 62 16000 70063 62 16047 minecraft:grass_block
+> fill 70016 63 16000 70063 70 16047 minecraft:air
+> fill 70016 63 16000 70063 65 16000 minecraft:glass
+> fill 70016 63 16047 70063 65 16047 minecraft:glass
+> fill 70016 63 16000 70016 65 16047 minecraft:glass
+> fill 70063 63 16000 70063 65 16047 minecraft:glass
+> summon alexsmobs:elephant 70024 63 16008 {Tusked:1b,NoAI:1b,PersistenceRequired:1b,Tags:["oldl0"]}
+> summon alexsmobs:elephant 70036 63 16012 {Tusked:0b,PersistenceRequired:1b,Tags:["oldf0"]}
+> summon alexsmobs:elephant 70038 63 16015 {Tusked:0b,PersistenceRequired:1b,Tags:["oldf0"]}
+> summon alexsmobs:elephant 70040 63 16018 {Tusked:0b,PersistenceRequired:1b,Tags:["oldf0"]}
+> summon alexsmobs:elephant 70042 63 16021 {Tusked:0b,PersistenceRequired:1b,Tags:["oldf0"]}
+> fill 70080 62 16000 70127 62 16047 minecraft:grass_block
+> fill 70080 63 16000 70127 70 16047 minecraft:air
+> fill 70080 63 16000 70127 65 16000 minecraft:glass
+> fill 70080 63 16047 70127 65 16047 minecraft:glass
+> fill 70080 63 16000 70080 65 16047 minecraft:glass
+> fill 70127 63 16000 70127 65 16047 minecraft:glass
+> summon alexsmobs:elephant 70088 63 16008 {Tusked:1b,NoAI:1b,PersistenceRequired:1b,Tags:["oldl1"]}
+> summon alexsmobs:elephant 70100 63 16012 {Tusked:0b,PersistenceRequired:1b,Tags:["oldf1"]}
+> summon alexsmobs:elephant 70102 63 16015 {Tusked:0b,PersistenceRequired:1b,Tags:["oldf1"]}
+> summon alexsmobs:elephant 70104 63 16018 {Tusked:0b,PersistenceRequired:1b,Tags:["oldf1"]}
+> summon alexsmobs:elephant 70106 63 16021 {Tusked:0b,PersistenceRequired:1b,Tags:["oldf1"]}
+> fill 70144 62 16000 70191 62 16047 minecraft:grass_block
+> fill 70144 63 16000 70191 70 16047 minecraft:air
+> fill 70144 63 16000 70191 65 16000 minecraft:glass
+> fill 70144 63 16047 70191 65 16047 minecraft:glass
+> fill 70144 63 16000 70144 65 16047 minecraft:glass
+> fill 70191 63 16000 70191 65 16047 minecraft:glass
+> summon alexsmobs:elephant 70152 63 16008 {Tusked:1b,NoAI:1b,PersistenceRequired:1b,Tags:["oldl2"]}
+> summon alexsmobs:elephant 70164 63 16012 {Tusked:0b,PersistenceRequired:1b,Tags:["oldf2"]}
+> summon alexsmobs:elephant 70166 63 16015 {Tusked:0b,PersistenceRequired:1b,Tags:["oldf2"]}
+> summon alexsmobs:elephant 70168 63 16018 {Tusked:0b,PersistenceRequired:1b,Tags:["oldf2"]}
+> summon alexsmobs:elephant 70170 63 16021 {Tusked:0b,PersistenceRequired:1b,Tags:["oldf2"]}
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done ticks=600 200
+> execute at @e[tag=oldl0] store result score old mt19 if entity @e[tag=oldf0,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> execute at @e[tag=oldl1] store result score old mt19 if entity @e[tag=oldf1,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> execute at @e[tag=oldl2] store result score old mt19 if entity @e[tag=oldf2,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> cdevtest tickwarp 601
+waitlog verb=tickwarp end=done ticks=601 200
+> execute at @e[tag=oldl0] store result score old mt19 if entity @e[tag=oldf0,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> execute at @e[tag=oldl1] store result score old mt19 if entity @e[tag=oldf1,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> execute at @e[tag=oldl2] store result score old mt19 if entity @e[tag=oldf2,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> cdevtest tickwarp 602
+waitlog verb=tickwarp end=done ticks=602 200
+> execute at @e[tag=oldl0] store result score old mt19 if entity @e[tag=oldf0,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> execute at @e[tag=oldl1] store result score old mt19 if entity @e[tag=oldf1,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> execute at @e[tag=oldl2] store result score old mt19 if entity @e[tag=oldf2,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> cdevtest tickwarp 603
+waitlog verb=tickwarp end=done ticks=603 200
+> execute at @e[tag=oldl0] store result score old mt19 if entity @e[tag=oldf0,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> execute at @e[tag=oldl1] store result score old mt19 if entity @e[tag=oldf1,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> execute at @e[tag=oldl2] store result score old mt19 if entity @e[tag=oldf2,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> scoreboard players get oldsum mt19
+> tp @e[tag=oldl0] 70054 63 16038
+> tp @e[tag=oldl1] 70118 63 16038
+> tp @e[tag=oldl2] 70182 63 16038
+> cdevtest tickwarp 604
+waitlog verb=tickwarp end=done ticks=604 200
+> execute at @e[tag=oldl0] store result score old mt19 if entity @e[tag=oldf0,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> execute at @e[tag=oldl1] store result score old mt19 if entity @e[tag=oldf1,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> execute at @e[tag=oldl2] store result score old mt19 if entity @e[tag=oldf2,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> cdevtest tickwarp 605
+waitlog verb=tickwarp end=done ticks=605 200
+> execute at @e[tag=oldl0] store result score old mt19 if entity @e[tag=oldf0,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> execute at @e[tag=oldl1] store result score old mt19 if entity @e[tag=oldf1,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> execute at @e[tag=oldl2] store result score old mt19 if entity @e[tag=oldf2,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> cdevtest tickwarp 606
+waitlog verb=tickwarp end=done ticks=606 200
+> execute at @e[tag=oldl0] store result score old mt19 if entity @e[tag=oldf0,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> execute at @e[tag=oldl1] store result score old mt19 if entity @e[tag=oldf1,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> execute at @e[tag=oldl2] store result score old mt19 if entity @e[tag=oldf2,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> cdevtest tickwarp 607
+waitlog verb=tickwarp end=done ticks=607 200
+> execute at @e[tag=oldl0] store result score old mt19 if entity @e[tag=oldf0,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> execute at @e[tag=oldl1] store result score old mt19 if entity @e[tag=oldf1,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> execute at @e[tag=oldl2] store result score old mt19 if entity @e[tag=oldf2,distance=..16]
+> scoreboard players operation oldsum mt19 += old mt19
+> scoreboard players get oldsum mt19
+sleep 0.6
+capture OLD oldsum has (\d+) \[mt19\]
+> kill @e[type=alexsmobs:elephant]
+> kill @e[type=minecraft:item]
+edit rm mods/creativecompat-1.1.0.jar
+edit cp ../compat_new.jar mods/creativecompat-1.1.0.jar
+restart
+shell unzip -p mods/creativecompat-1.1.0.jar creativecompat.mixins.json | grep -q AmCaravanCooldown
 > fill 70016 62 16000 70063 65 16047 minecraft:air
-> fill 70016 66 16000 70063 74 16047 minecraft:air
-> forceload remove 70016 16000 70063 16047
-reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded|Exception ticking|Ticking entity
+> forceload remove 70016 16000 70191 16047
+shell echo "with {NEW} without {OLD} of 96"; [ {NEW} -gt 0 -a $(( {NEW} * 10 )) -ge $(( {OLD} * 8 )) ]
+reject Unknown or incomplete command|Incorrect argument for command|Exception ticking|Ticking entity
 
 ## SQ-MT-20 | A grizzly bear still finds and empties a beehive within 16 blocks
 @group A

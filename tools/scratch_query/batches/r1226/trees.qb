@@ -479,7 +479,7 @@ shell [ {S2} -ge {S1} ] && echo ok || { echo "NOT {S2} -ge {S1}"; exit 1; }
 
 ## SQ-VN-30 | Fruit tree leaves drop a quarter of the saplings; other trees and every other drop as before
 @group A
-@commands loot of one leaf of each fruit tree 8,000 times, and of oak leaves
+@commands loot of one leaf of each fruit tree but durian (its leaves never drop saplings) 8,000 times, and of oak leaves
 @pass 55 to 150 saplings each (5 % x 0.25 = 100); oak 320 to 480 (5 %)
 @fails FruitTreeSaplingsModifier, glm_entries.json, a leaf table without a sapling
 @from alcohol/vineryport #28
@@ -498,10 +498,6 @@ capture Ncherry verb=loot state=.*vinery:cherry_leaves.*vinery:cherry_sapling:(\
 > cdevtest loot 20068 -60 20100 rolls=8000
 sleep 0.6
 capture Nbayberry verb=loot state=.*fruitsdelight:bayberry_leaves.*fruitsdelight:bayberry_sapling:(\d+)
-> setblock 20068 -60 20100 fruitsdelight:durian_leaves[persistent=false,distance=1]
-> cdevtest loot 20068 -60 20100 rolls=8000
-sleep 0.6
-capture Ndurian verb=loot state=.*fruitsdelight:durian_leaves.*fruitsdelight:durian_sapling:(\d+)
 > setblock 20068 -60 20100 fruitsdelight:fig_leaves[persistent=false,distance=1]
 > cdevtest loot 20068 -60 20100 rolls=8000
 sleep 0.6
@@ -546,7 +542,7 @@ capture Npersimmon verb=loot state=.*fruitsdelight:persimmon_leaves.*fruitsdelig
 > cdevtest loot 20068 -60 20100 rolls=8000
 sleep 0.6
 capture Noak verb=loot state=.*minecraft:oak_leaves.*minecraft:oak_sapling:(\d+)
-shell echo "apple:{Napple} cherry:{Ncherry} bayberry:{Nbayberry} durian:{Ndurian} fig:{Nfig} hawberry:{Nhawberry} kiwi:{Nkiwi} lychee:{Nlychee} mango:{Nmango} mangosteen:{Nmangosteen} orange:{Norange} peach:{Npeach} pear:{Npear} persimmon:{Npersimmon}" | tr " " "\n" | awk -F: '{print; if ($2<55 || $2>150) bad=1} END {exit bad}'
+shell echo "apple:{Napple} cherry:{Ncherry} bayberry:{Nbayberry} fig:{Nfig} hawberry:{Nhawberry} kiwi:{Nkiwi} lychee:{Nlychee} mango:{Nmango} mangosteen:{Nmangosteen} orange:{Norange} peach:{Npeach} pear:{Npear} persimmon:{Npersimmon}" | tr " " "\n" | awk -F: '{print; if ($2<55 || $2>150) bad=1} END {exit bad}'
 shell [ {Noak} -ge 320 -a {Noak} -le 480 ] && echo ok || { echo "NOT {Noak} -ge 320 -a {Noak} -le 480"; exit 1; }
 > setblock 20068 -60 20100 minecraft:air
 

@@ -12,6 +12,9 @@ Horizons is off except where a row needs it.
 | r1226 | First boot, stopped early | three merged recipes did not load (cutting board and crusher take no list of items); fixed, row SQ-RC-23 checks it |
 | r1226b | 30 rows, server, 5 boots | see 3: no pack fault left, 8 faulty test rows repaired, 4 looks to read |
 | r1226c | Repaired rows and 117 older rows near the changes, 16 boots | stopped at the owner's pause 2026-12-26 22:16 after 1 row; estimate 275 min, trim before the restart |
+| r1226d | The 9 repaired rows | 7 PASS; SQ-VN-30 and SQ-MT-19 corrected once more |
+| r1226e | SQ-VN-30, SQ-MT-19 | both PASS, 22:51 |
+| r1226f | SQ-BS-22 with the current salt, SQ-FO-30 (200 cans) | SQ-BS-22 PASS, SQ-FO-30 FAIL, 22:59 |
 
 ## 2. Run notes
 
@@ -27,15 +30,34 @@ PASS: FO-28, FO-31, SQ-FO-20 to -23, SQ-FO-28, SQ-FO-29, SQ-RC-20 to -23, SQ-RSP
 
 | Row | Result | What |
 |---|---|---|
-| SQ-FO-24, SQ-FO-25, SQ-FO-26, SQ-BS-22 | LOOK | checks pass, a log look is open each |
-| SQ-FO-27 | BATCH-FAULT | read before the time skip ended; the oil did boil down (level 2 after 456 ticks) |
-| SQ-DRK-12 | BATCH-FAULT | 182 of 201 drinks as listed; the other 19 have no food values, which fills nothing either |
-| SQ-MT-19, SQ-MT-20, SQ-MT-21 | BATCH-FAULT | `spawn-animals=false` removes the animals |
-| SQ-VN-28 to SQ-VN-31 | BATCH-FAULT | replies read too early; SQ-VN-28's numbers are good (pear 7 -> 108 logs, peach 5 -> 105, apple 60 -> 159, no leaf losing its log) |
+| SQ-FO-24 | PASS | 12 empty, 4 crushed, 4 nothing of 20 cans; more nothing than the expected 1, so SQ-FO-30 takes 200 cans |
+| SQ-FO-25 | PASS | both servings give regeneration and absorption |
+| SQ-FO-26 | PASS | flavored popcorn: same hunger as plain, 2 more saturation, paid when eaten |
+| SQ-BS-22 | BATCH-FAULT | an old copy of the row used `salt:salt`, which is no salt of the recipe since 2026-12-17; the current copy ran in r1226f |
+
+## 3b. Rerun of the faulty rows (owner, 2026-12-26: "rerun the faulty test rows now")
+
+| Row | Result | What was wrong, what it shows now |
+|---|---|---|
+| SQ-DRK-12 | PASS | the list counted 19 drinks without food values; all 201 drinks as listed |
+| SQ-FO-27 | PASS | read before the time skip ended; oil 2 after 480 ticks, oil 1 after 960, bottled at oil 1 |
+| SQ-VN-28 | PASS | replies read too early; logs pear 6 to 109, peach 5 to 100, apple 31 to 128 |
+| SQ-VN-29, SQ-VN-31 | PASS | replies read too early |
+| SQ-VN-30 | PASS | 13 kinds; durian left out, its leaves never drop saplings in Fruits Delight itself |
+| SQ-MT-19 | PASS | now a comparison: elephants near their leader 56 of 96 with the mob mixins, 60 of 96 without |
+| SQ-MT-20, SQ-MT-21 | PASS | `spawn-animals=false` had removed the animals |
+| SQ-BS-22 | PASS | popcorn in both orders and bread come out salted through `salt:salting` |
+| SQ-FO-30 (new) | FAIL | 200 cans: 131 empty, 48 crushed, 21 nothing; expected 140 / 50 / 10, at most 20 nothing |
+
+SQ-FO-30: about 1 in 900 by chance, with the two earlier 20-can samples (6 nothing of 40) about 1 in 12,000. Checked and
+ruled out: the config (0.7 / 0.25), the installed `CanServings.rollReturn` bytecode, a bad item id warning, and a mod that
+replaces the result in the item finish event (none of the installed jars does). The nothing results are spread over bots and
+time. 131 / 48 / 21 is what the right roll plus one more 5 percent loss would give. Cause not found, nothing changed.
+
 
 ## 4. To resume
 
-1. Rerun the repaired rows: `perf/runs/r1226c/ids.txt` (first 9 lines), then a trimmed set of the older rows in it.
+1. A trimmed set of the older rows in `perf/runs/r1226c/ids.txt` (the first 9 lines are done, see 3b).
 2. Client: `tools/scratch_query/batches/r1226/client.qb`; settings1, settings2 and settings3 with `qrun.py pair`.
 3. Rebuild and install Creative Delight (a comment changed since the installed jar).
 4. `/dumpall`, `tools/food_diversity.py`, `tools/gen_sol_drink_blacklist.py`.

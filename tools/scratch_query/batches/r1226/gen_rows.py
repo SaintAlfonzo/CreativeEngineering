@@ -105,13 +105,15 @@ def trees():
 
 	x, z = X0 + 64, Z0 + 96
 	o += ["## SQ-VN-30 | Fruit tree leaves drop a quarter of the saplings; other trees and every other drop as before",
-		  "@group A", "@commands loot of one leaf of each fruit tree 8,000 times, and of oak leaves",
+		  "@group A", "@commands loot of one leaf of each fruit tree but durian (its leaves never drop saplings) 8,000 times, and of oak leaves",
 		  "@pass 55 to 150 saplings each (5 % x 0.25 = 100); oak 320 to 480 (5 %)", "@fails FruitTreeSaplingsModifier, glm_entries.json, a leaf table without a sapling",
 		  "@from alcohol/vineryport #28", "pace 0.1", f"> forceload add {x} {z} {x + 15} {z + 15}", "sleep 3"]
-	for k, _, leaves, log, sap in TREES + [("oak", "", "minecraft:oak_leaves", "", "minecraft:oak_sapling")]:
+	# durian leaves never drop a sapling (Fruits Delight's own table)
+	drop = [t for t in TREES if t[0] != "durian"]
+	for k, _, leaves, log, sap in drop + [("oak", "", "minecraft:oak_leaves", "", "minecraft:oak_sapling")]:
 		o += [f"> setblock {x + 4} {Y} {z + 4} {leaves}[persistent=false,distance=1]", f"> cdevtest loot {x + 4} {Y} {z + 4} rolls=8000",
 			  f"capture N{k} verb=loot state=.*{leaves}.*{sap}:(\\d+)"]
-	o += [f'shell echo "{" ".join(f"{t[0]}:{{N{t[0]}}}" for t in TREES)}" | tr " " "\\n" | awk -F: \'{{print; if ($2<55 || $2>150) bad=1}} END {{exit bad}}\'',
+	o += [f'shell echo "{" ".join(f"{t[0]}:{{N{t[0]}}}" for t in drop)}" | tr " " "\\n" | awk -F: \'{{print; if ($2<55 || $2>150) bad=1}} END {{exit bad}}\'',
 		  lots("{Noak} -ge 320 -a {Noak} -le 480"), f"> setblock {x + 4} {Y} {z + 4} minecraft:air", ""]
 
 	x, z = X0 + 128, Z0 + 96
@@ -139,7 +141,7 @@ def trees():
 def drinks():
 	rows = list(csv.DictReader(open(os.path.join(INST, "feature_writeup/audits/2026-12-24/drinks.csv"))))
 	o = [LICENSE + "@@section 1", "@@title r1226 server: drink values", "@@family server/data/food", "@@feature creative_delight_drinks alcohol raspberry_pie",
-		 "@@date 2026-12-26", "@@reviewed 2026-12-26", "@@jars creativedelight creativebrewing creativedevtools", "@@prep difficulty=normal", "",
+		 "@@date 2026-12-26", "@@reviewed 2026-12-26", "@@jars creativedelight creativebrewing creativedevtools", "@@prep difficulty=normal spawn-monsters=false spawn-animals=false", "",
 		 "## SQ-DRK-12 | Every drink has the hunger and saturation of the owner's table",
 		 "@group A", f"@commands `cdevtest food` for the {len(rows)} drinks of audits/2026-12-24/drinks.csv", "@pass hunger and saturation as in the column `proposed` (both egg nogs 4 hunger)",
 		 "@fails alcohol_drinks.js, drinks.js, food_value_copies.js, delightful_foods.js", "@from brewin-port #4 S32", "pace 0.03"]
