@@ -956,8 +956,10 @@ are picked.
   bayberry, lychee. Semi-rare (rarer inside their biomes than the common trees): kiwi, orange, fig, rubber, banana.
   Common: cherry, lemon, pear, peach, mango.
 - Snowy biomes: only berries, trees and mint spawn. Frozen biomes: no wild crops. Underground spawns are not affected.
-- Common fruit trees are rarer overall than common wild crops: common trees a little lower, common wild crops a little
-  higher. Rare and semi-rare trees a little higher, to make up for failed placements. Apple is a common tree.
+- Common fruit trees a little lower; no world-wide target against wild crops, and wild crops are not raised for it.
+  Rare and semi-rare trees a little higher, to make up for failed placements. Apple is a common tree.
+- Pear: a higher rate in birch forests, to offset how little of the world they cover.
+- Truffles and cactus stay out of snowy biomes.
 - Broccoli beating cabbage inside temperate grassland is accepted.
 - A rare orchard biome is wanted in Creative Worldgen (its own TODO row in Biomes), not part of this row.
 - Cabbage: higher on beaches and cliffs, and a low chance in temperate grassland. Broccoli and cauliflower a little
