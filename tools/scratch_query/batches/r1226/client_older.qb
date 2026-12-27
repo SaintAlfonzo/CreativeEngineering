@@ -127,7 +127,7 @@ do {"slot": 8}
 do {"use": "block"}
 do {"wait": 10}
 do {"screen_info": true}
-do {"hover": {"anchor": "gui", "x": 90, "y": 40}}
+do {"hover": {"anchor": "gui", "x": 35, "y": 32}}
 shot kettle_gui_bar
 do {"screen": "close"}
 > cdevtest break 12100 102 12134 keep
@@ -136,7 +136,7 @@ do {"screen": "jei_uses:farmersrespite:kettle"}
 shot kettle_jei
 do {"screen": "close"}
 do {"macro": "clean_shot_end"}
-look tank after 3 water bottles reads 3 / 4 steps of water (mB), after the glass bottle one less; WTHIT tank line in kettle_wthit; the bar tooltip in kettle_gui_bar (hover position may need moving); the kettle item tooltip "Tank: Water, 2 / 4" style line (break kept the tank); kettle_jei lists Rustic coffees and Fruits Delight teas. Black Tea pours, empty box flip, empty bucket (RSP-04, RSP-08 rest) by hand
+look tank after 3 water bottles reads 3 / 4 steps of water (mB), after the glass bottle one less; WTHIT tank line in kettle_wthit; the bar tooltip in kettle_gui_bar ; the kettle item tooltip "Tank: Water, 2 / 4" style line (break kept the tank); kettle_jei lists Rustic coffees and Fruits Delight teas. Black Tea pours, empty box flip, empty bucket (RSP-04, RSP-08 rest) by hand
 
 ## CQ-FO-73 | Fats: Blubber and Whale Oil names, animal fat and seed oil to cooking oil in JEI (dishes/ingredients #10)
 @feature botany_pots comfort_nourishment composting food_families raspberry_pie roll_delight tooltips

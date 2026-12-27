@@ -241,7 +241,7 @@ do {"tooltip": "felsic_gear:felsic_helmet"}
 shot tooltip_felsic_helmet
 do {"screen": "close", "allow_fail": true}
 do {"macro": "clean_shot_end"}
-look CSW-75: the three tooltip shots read in F with the degree sign (owner)
+look CSW-75: the three tooltip shots show the pack unit (plus and minus, 0 = comfortable)
 
 ## CQ-RSP-24 | Kettle page: Sea Pickle Tea is one recipe whose juice changes between the two; the milk drinks are one recipe each
 @group client

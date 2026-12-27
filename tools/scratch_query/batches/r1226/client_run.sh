@@ -13,6 +13,7 @@ rows)
 settings)
 	export CE_PAIR_XMX=5G NOSWAP=1
 	settle || exit 1
+	rm -rf "$R/set"  # a fresh server world: no saved settings yet
 	bash tools/scratch_query/prep_srv.sh "$R/set" r1226set A > "$R/set.prep.log" 2>&1 || { tail -3 "$R/set.prep.log"; exit 1; }
 	for n in 1 2 3; do
 		settle || exit 1

@@ -18,6 +18,7 @@ Horizons is off except where a row needs it.
 | r1226g | 47 of the older rows near the changes, 8 boots | 37 PASS, 10 BATCH-FAULT (3c) |
 | r1226h | The other 70 older rows and the 10 repaired ones, 12 boots, 2026-12-26 23:55 to 2026-12-27 00:59 | 73 PASS, 7 to repair (3d) |
 | r1226i | Those 7 repaired | 7 PASS, 01:15 |
+| r1226k | Client: 15 rows, then 3 settings starts, then 5 rows again (3e) | 18 rows PASS; the Kettle bar tooltip (CQ-RSP-02) once more (3e) |
 
 ## 2. Run notes
 
@@ -91,6 +92,22 @@ No product fault. All rows pass, seven of them only after a repair of the row (c
 
 Two old ids, SQ-PRI-01b and SQ-GLD-01o, are in no rows file any more. The Kettle brews in every row, which closes the
 suspicion in drinks #22.
+
+## 3e. r1226k: client rows and the settings screen
+
+15 client rows (01:18 to 01:28), three client starts on one server for the settings a player keeps (01:44 to 01:55), then
+the rows that failed or were faulty, again on the fixed jars.
+
+Two faults of this follow-up's own tooltip work, both fixed (Creative Brewing and Creative Atmosphere installed 01:37):
+
+- Most drinks have no hunger now, and Quark writes no word on such food, so there was nothing to replace with
+  "Intoxicating Drink". The line is now added when Quark's word is missing (CQ-AL-01, CQ-HH-107).
+- Soul Sprout kept Cold Sweat's own "When Consumed" line under ours: both listeners ran at the last priority and Cold
+  Sweat's came second. Ours is registered later now (CQ-CSW-251).
+
+Test faults: CSW-75 and CQ-CSW-251 expected the 0 to 100 unit where the pack shows plus and minus; CQ-RSP-02 asked for a stack
+of 3 water bottles, which the game refuses, so the hand was empty; the first two tries of the settings starts lost the changed key to
+the launcher (it rewrites `options.txt`; `--option` and `--keep` are new) and met a copy saved by the try before.
 
 ## 4. To resume
 
