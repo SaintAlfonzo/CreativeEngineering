@@ -7,11 +7,5 @@ Answer by id in chat or after `Answer:`; "rec" takes the recommended option. An 
 plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes. Every
 recommendation is an agent proposal.
 
-## Questions (asked in the run's start round)
-
-- **OB1** (`blocks/new #12`, Rare Ice): its rework is now in the loot plan (`loot-tables #5`, not 1.4.0). Rec: close
-  `#12` as superseded. Alt: keep it open for 1.4.0. Answer:
-- **OB2** (`mob-and-block-tweaks #8`, leaf texture cross inside leaf layers): build it in this run and show screenshots?
-  Rec: yes. Alt: leave it. Answer:
-- **OB3** (`tooltips #17`, announce tooltips in chat): only an idea, overlaps `ui/loadingtips #2`. Rec: leave unbuilt.
-  Alt: describe what to announce. Answer:
+No open questions (2026-12-27): OB1 to OB3 are rulings B27 to B29 in the plan. This file stays for reuse by testing
+and fixes.

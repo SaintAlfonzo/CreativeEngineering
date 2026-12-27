@@ -24,14 +24,14 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | # | Rows | Ruling |
 |---|---|---|
 | B1 | run | Scope: all ready rows. Testing: throwaway servers and clients. Questions: one round at the start of the run, then none |
-| B2 | `gear/echo #1` | "use weakness, darkness, and blinding on all tool hit": the four echo tools and the echo sword |
+| B2 | `gear/echo #1` | "use weakness, darkness, and blinding on all tool hit": the four echo tools and the echo sword. Weakness II, Darkness II, Blindness I for 5 s, plus Slowness II for 3 s so they act on mobs; no echo Haste |
 | B3 | `gear/tuning #5` | "horse armor should be the next step in the increases from leather to netherite horse armor. bow, crossbow, and trident should be roughly 2x better than their plain version, rounding down when needed, and values following the dragon family when possible" |
 | B4 | `potions/effects #6` | Haste while held and not crouching: I on the felsic pickaxe, axe and shovel, II on the dragon ones |
 | B5 | `gear/tuning #17`, `#22` | Proposal only (damage table, recipe); nothing built |
 | B6 | `structures/rates #1` | Pillager structures keep 8 chunks from villages; siege metas and siege vehicles half as common; camps and towers unchanged |
 | B7 | `structures/rates-and-groups #2` | Both shipwrecks to 40 % of today's rate; jungle temples in their own group at about 1 per 45 chunks; fresh watchtower back to 1 per 67; sky village unchanged |
 | B8 | `structures/rates-and-groups #4` | Landmark tier at 97 (big villages 100, villages 95): the list in the [rate brief](briefs/structures_rates-and-groups.md) |
-| B9 | `structures/sky #1`, `#3`, `#4` | AE2 meteorite 1 per 600; sky group separation 16 -> 12 chunks; sky islands at y 150 to 230, 1 per 400, none in mountain peak biomes |
+| B9 | `structures/sky #1`, `#3`, `#4` | AE2 meteorite 1 per 600; sky group separation 16 -> 12 chunks; sky islands at y 150 to 230, 1 per 400; no floating structure (sky islands, sky villages, cloud balloons, sky temples) in mountain peak biomes |
 | B10 | `structures/metas #3`, `structures/contents #2` | The rates of the [driftwood brief](briefs/structures_metas.md); the driftwood log stays and crafts to oak planks |
 | B11 | `structures/rates-and-groups #8`, `structure-contents #1` | Remove the Advanced Peripherals structures; mining dredge at half its rate, ore pile by depth (2026-12-22) |
 | B12 | `potions/potions #4`, `#10` | Keep both placeholder reagents (close `#4`, drop the TODO comment); Conduit Power, Dolphin's Grace and Hero of the Village stay unbrewable |
@@ -49,16 +49,17 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B24 | `textures/food #5` | Build [comfort_nourishment.md](comfort_nourishment.md) section 11 and list every change |
 | B25 | `gear/tuning #16` | Measure render and client memory per trimmable set, propose exclusions |
 | B26 | art rows | No art or palette for this run; build the code parts that work without it |
+| B27 | `blocks/new #12` | "disable rare ice mod for now, loot-tables #5 handles its integration" |
+| B28 | `mob-and-block-tweaks #8` | "build it, only render the cross for a player when a player is in that leaf pile, show captures" |
+| B29 | `tooltips #17`, `ui/loadingtips #2` | The timed tip is shown in chat; `tooltips #17` folds into `ui/loadingtips #2` and closes |
 
 Ruled earlier and part of this run: `alcohol/vineryport #29`, `gear/shields #3`, `gameplay/misc #9` (renaming goes in
 the grindstone, `gear-tuning #6`), `misc-gameplay #5` (End only), `potions/potions #7` (the two brews of food plan 4.20).
 
 ## Agent defaults (unconfirmed)
 
-- A1: B2 keeps 5 s, Weakness II, Darkness II, Blindness I. As far as known, Darkness and Blindness do little or nothing
-  to mobs, so against mobs only Weakness acts; check in game and report.
-- A2: B4 echo pickaxes get no Haste.
-- A3: B9 "none in mountain peak biomes" applies to the sky islands only.
+- A1: B27 existing Rare Ice blocks in worlds become vanilla ice through a swap, so removing the mod leaves no holes.
+  Items a Rare Ice block held are not carried over.
 
 ## Order
 
@@ -73,7 +74,7 @@ ruled above join the step of the jar they touch.
 | 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java) | agent | no | not run | step 1 |
 | 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B22 renders, B24 | agent | no | not run | step 3 |
 | 5 | Raspberry Pie (R4 wave 6) | agent | no | not run | step 3 |
-| 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21 | agent | no | not run | step 3 |
+| 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29 | agent | no | not run | step 3 |
 | 7 | Food families, one dump, can types (R4 wave 8) | agent | no | not run | steps 2, 4, 5 |
 | 8 | Lists and proposals for the owner: B5, B13 leaf list, B14 report, B15 books, B22 renders, B24 changes, B25 table, audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
 | 9 | Server runs, then client runs, fix and retest until none fails; perf last and alone | agent | no | not run | steps 2 to 7 |
