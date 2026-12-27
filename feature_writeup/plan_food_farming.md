@@ -896,6 +896,19 @@ Sheets: [food_drafts](todo/food_drafts/). Rows `food-tuning #80` to `#83`.
 - Ender bamboo rice keeps its recipe (dragon meat stays), so it sorts as a meat meal. The other meals the draft
   opened take the meals sheet's `open_to` column (not separately confirmed).
 
+### 4.20 Answers at the start of the 1.4.0 build run (owner, 2026-12-27)
+
+- Burgers (`dish-merges #1`): only Loaded Hamburger -> Loaded Burger (any cheese) and the patty family now; the owner
+  picks the other merges in game.
+- Dragon Brew (`mod-integration #107`): the second keg step takes popped chorus fruit and 2 hops.
+- Fried Dragon Egg (`food-tuning #1`): effects 60 s (was 240 s); the other dragon foods stay.
+- Enzymes texture (`dishes/pickles-and-ferments #5`): the garlic powder shape is rejected; pick pending from the grid
+  `textureswapper/eval/enzymes_piles/enzymes_grid.png` (git-ignored; pile sprites on mushroom palettes,
+  `palette_swap.py --mode even`).
+- Outside food: `misc-gameplay #5` End only; `gear/shields #3` powder snow passes shields below echo;
+  `potions/potions #7` Speed II + roadrunner feather -> Fleet-Footed, Jump Boost + dried banana -> Climbing, which keeps
+  Jump Boost I.
+
 ## Execution prompt: 1.4.0 cooking and open rows (2026-12-27)
 
 Paste into a new session:
