@@ -312,10 +312,12 @@ public final class ClothingRulesTest {
 	// CSW-H05
 	static void food() {
 		near("warm food in the cold: 1 level", 15, ClothingRules.foodOffset(17.5, true, false, P));
-		near("warm food never past comfortable's top", 59.99 - 50, ClothingRules.foodOffset(50, true, false, P));
+		near("warm food up to 65", 5, ClothingRules.foodOffset(60, true, false, P));
+		near("warm food from the middle: +15", 15, ClothingRules.foodOffset(50, true, false, P));
 		near("warm food when already warm: nothing", 0, ClothingRules.foodOffset(67.5, true, false, P));
 		near("cold food in the heat: 1 level", -15, ClothingRules.foodOffset(82.5, false, true, P));
-		near("cold food never past comfortable's bottom", -10, ClothingRules.foodOffset(50, false, true, P));
+		near("cold food down to 35", -5, ClothingRules.foodOffset(40, false, true, P));
+		near("cold food from the middle: -15", -15, ClothingRules.foodOffset(50, false, true, P));
 		near("cold food when chilly: nothing", 0, ClothingRules.foodOffset(32.5, false, true, P));
 		near("Cold Sweat body units", -10, ClothingRules.fromColdSweatBody(-20, P));
 	}
@@ -437,8 +439,13 @@ public final class ClothingRulesTest {
 		eq("thermoweave: toward", k + "toward", TempTooltips.insulation(kinds.get("thermoweave"), 0, X, PM, P).key());
 		eq("dragon scales: immune", k + "immune", TempTooltips.insulation(kinds.get("dragon_scales"), 0, X, PM, P).key());
 		var food = TempTooltips.food(true, false, false, X, PM, P);
-		eq("warm food: +15 up to comfortable's top", java.util.List.of("+15", "+10"), food.get(0).args());
-		eq("cold food simple", k + "lowers", TempTooltips.food(false, true, false, S, PM, P).get(0).key());
+		eq("warm food: +15 up to 65, shown from the middle", java.util.List.of("+15", "+15", "3:00"), food.get(0).args());
+		eq("warm food on the 0 to 100 scale", java.util.List.of("+15", "65", "3:00"),
+				TempTooltips.food(true, false, false, X, TempScale.Unit.RAW, P).get(0).args());
+		eq("cold food on the 0 to 100 scale", java.util.List.of("-15", "35", "3:00"),
+				TempTooltips.food(false, true, false, X, TempScale.Unit.RAW, P).get(0).args());
+		eq("soul sprout pull", java.util.List.of("10", "67.5", "0:15"), TempTooltips.soulSprout(X, TempScale.Unit.RAW, P).args());
+		eq("cold food simple", k + "food_cold_simple", TempTooltips.food(false, true, false, S, PM, P).get(0).key());
 		eq("style parse", TempTooltips.Style.SIMPLE, TempTooltips.Style.of("Simple"));
 		eq("style default exact", TempTooltips.Style.EXACT, TempTooltips.Style.of("x"));
 	}

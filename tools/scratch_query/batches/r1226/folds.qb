@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1226 (2026-12-26): recipe folds of merges/dishes #15 and dish-merges #2 to #4.
+
+@@section 1
+@@title r1226 server: folded recipes
+@@family server/data/food
+@@feature item_merges
+@@date 2026-12-26
+@@reviewed 2026-12-26
+@@jars creativedelight creativecommon creativedevtools
+@@prep difficulty=normal spawn-monsters=false spawn-animals=false
+
+## SQ-RC-21 | The recipes that were folded away are gone
+@group A
+@commands `/cdevtest rdetail ID` on each id that lost to a merged recipe
+@pass every reply says n=0
+@fails recipe_folds.js, baking.js, cheese_for_milk.js, bread_recipes.js: the id is wrong or the remove ran before the recipe existed
+pace 0.2
+> cdevtest rdetail moredelight:cutting/bread_slice
+> cdevtest rdetail veggiesdelight:compat/moredelight/cutting/bread_slice
+> cdevtest rdetail create_central_kitchen:cutting/chocolate_cake_slice
+> cdevtest rdetail create_central_kitchen:crafting/chocolate_cake_from_slices
+> cdevtest rdetail create_central_kitchen:crafting/banana_bread_from_dough
+> cdevtest rdetail veggiesdelight:cooking/cauliflower_kuku
+> cdevtest rdetail veggiesdelight:cooking/cauliflower_soup
+> cdevtest rdetail veggiesdelight:cooking/garlic_chicken_stew
+> cdevtest rdetail veggiesdelight:compat/moredelight/cooking/creamy_pasta_with_chicken_cuts
+> cdevtest rdetail veggiesdelight:compat/moredelight/cooking/creamy_pasta_with_ham
+> cdevtest rdetail veggiesdelight:cooking/turnip_cake
+> cdevtest rdetail veggiesdelight:compat/vintagedelight/cooking/ghostly_chili
+> cdevtest rdetail veggiesdelight:compat/vintagedelight/cooking/pad_thai
+> cdevtest rdetail twigs:azalea_flowers_from_flowering_azalea_leaves
+> cdevtest rdetail minecraft:rabbit_stew_from_red_mushroom
+> cdevtest rdetail neapolitan:strawberry/strawberry_pips_from_white_strawberries
+> cdevtest rdetail upgrade_aquatic:ochre_kelp_campfire
+> cdevtest rdetail upgrade_aquatic:ochre_kelp_smelting
+> cdevtest rdetail upgrade_aquatic:ochre_kelp_smoking
+> cdevtest rdetail upgrade_aquatic:polar_kelp_campfire
+> cdevtest rdetail upgrade_aquatic:polar_kelp_smelting
+> cdevtest rdetail upgrade_aquatic:polar_kelp_smoking
+> cdevtest rdetail upgrade_aquatic:thorny_kelp_campfire
+> cdevtest rdetail upgrade_aquatic:thorny_kelp_smelting
+> cdevtest rdetail upgrade_aquatic:thorny_kelp_smoking
+> cdevtest rdetail upgrade_aquatic:tongue_kelp_campfire
+> cdevtest rdetail upgrade_aquatic:tongue_kelp_smelting
+> cdevtest rdetail upgrade_aquatic:tongue_kelp_smoking
+> cdevtest rdetail creativedelight:cake_berry_manual_only
+> cdevtest rdetail creativedelight:cake_berry
+> cdevtest rdetail creativedelight:cake_frosting_spout
+> cdevtest rdetail creativedelight:whale_oil_manual_only
+> cdevtest rdetail creativedelight:field_salad_flowers_manual_only
+> cdevtest rdetail creativedelight:gnocchi_from_potato_dough
+> cdevtest rdetail creativedelight:gnocchi_from_sweet_potato_dough
+> cdevtest rdetail creativedelight:corn_husk_cornmeal
+count verb=rdetail text=\S+ n=0 shown=0 >= 36
+reject Unknown or incomplete command|Incorrect argument for command
+
+## SQ-RC-22 | The kept recipe takes the ingredient of the one that went
+@group A
+@commands `/cdevtest uses ITEM` for the second ingredient of each fold
+@pass each list names the kept recipe
+@fails recipe_folds.js replaceInput: the id or the old ingredient did not match
+pace 0.4
+> cdevtest uses minecraft:red_mushroom
+> cdevtest uses minecraft:flowering_azalea_leaves
+> cdevtest uses neapolitan:white_strawberries
+> cdevtest uses upgrade_aquatic:ochre_kelp
+> cdevtest uses upgrade_aquatic:tongue_kelp
+> cdevtest uses upgrade_aquatic:polar_kelp
+> cdevtest uses farmersdelight:rice
+> cdevtest uses veggiesdelight:garlic_clove
+expect verb=uses id=minecraft:rabbit_stew_from_brown_mushroom( |$)
+expect verb=uses id=twigs:azalea_flowers_from_flowering_azalea( |$)
+expect verb=uses id=neapolitan:strawberry/strawberry_pips( |$)
+expect verb=uses id=minecraft:dried_kelp_from_smelting( |$)
+expect verb=uses id=minecraft:dried_kelp_from_campfire_cooking( |$)
+expect verb=uses id=minecraft:dried_kelp_from_smoking( |$)
+expect verb=uses id=veggiesdelight:compat/corndelight/cooking/turnip_cake( |$)
+expect verb=uses id=moredelight:cooking/creamy_pasta_with_ham( |$)
+expect verb=uses id=vintagedelight:cooking/ghostly_chili( |$)
+expect verb=uses id=vintagedelight:cooking/pad_thai( |$)
+reject Unknown or incomplete command|Incorrect argument for command

@@ -1,0 +1,482 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Written by gen_rows.py (run r1226, plan_1.4.0_setup.md follow-up).
+
+@@section 1
+@@title r1226 server: fruit trees keep growing
+@@family server/blocks/farming
+@@feature vinery
+@@date 2026-12-26
+@@reviewed 2026-12-26
+@@jars creativedelight creativebrewing creativedevtools
+@@prep difficulty=normal spawn-monsters=false spawn-animals=false
+
+## SQ-VN-27 | Fruit trees: each of the 14 kinds grows one branch per 7 days, none before, one after a long absence
+@group A
+@commands one natural tree of each kind on grass; random ticks today, after 7 days, again the same day, after 100 more days; logs counted each time
+@pass no log on the first day; 2 or 3 more logs after 7 days (a tree whose ends were all blocked may need the next day); none again the same day; at most 3 more after 100 days
+@fails trees/FruitTreeGrowth, the two leaf mixins, [fruit_tree_growth.trees] in creativedelight-common.toml
+@from alcohol/vineryport #28
+pace 0.1
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> forceload add 20000 20000 20447 20031
+sleep 6
+> time set 1000
+> fill 20000 -61 20000 20031 -61 20031 minecraft:grass_block
+> place feature vinery:apple 20016 -60 20016
+> cdevtest count 20000 -60 20000 20031 -15 20031 vinery:apple_log
+capture A0 verb=count .*\bn=([1-9]\d*)
+> fill 20032 -61 20000 20063 -61 20031 minecraft:grass_block
+> place feature vinery:dark_cherry 20048 -60 20016
+> cdevtest count 20032 -60 20000 20063 -15 20031 vinery:cherry_log
+capture A1 verb=count .*\bn=([1-9]\d*)
+> fill 20064 -61 20000 20095 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/bayberry_tree 20080 -60 20016
+> cdevtest count 20064 -60 20000 20095 -15 20031 minecraft:spruce_log
+capture A2 verb=count .*\bn=([1-9]\d*)
+> fill 20096 -61 20000 20127 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/durian_tree 20112 -60 20016
+> cdevtest count 20096 -60 20000 20127 -15 20031 minecraft:jungle_log
+capture A3 verb=count .*\bn=([1-9]\d*)
+> fill 20128 -61 20000 20159 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/fig_tree 20144 -60 20016
+> cdevtest count 20128 -60 20000 20159 -15 20031 minecraft:oak_log
+capture A4 verb=count .*\bn=([1-9]\d*)
+> fill 20160 -61 20000 20191 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/hawberry_tree 20176 -60 20016
+> cdevtest count 20160 -60 20000 20191 -15 20031 minecraft:spruce_log
+capture A5 verb=count .*\bn=([1-9]\d*)
+> fill 20192 -61 20000 20223 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/kiwi_tree 20208 -60 20016
+> cdevtest count 20192 -60 20000 20223 -15 20031 minecraft:jungle_log
+capture A6 verb=count .*\bn=([1-9]\d*)
+> fill 20224 -61 20000 20255 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/lychee_tree 20240 -60 20016
+> cdevtest count 20224 -60 20000 20255 -15 20031 minecraft:jungle_log
+capture A7 verb=count .*\bn=([1-9]\d*)
+> fill 20256 -61 20000 20287 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/mango_tree 20272 -60 20016
+> cdevtest count 20256 -60 20000 20287 -15 20031 minecraft:jungle_log
+capture A8 verb=count .*\bn=([1-9]\d*)
+> fill 20288 -61 20000 20319 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/mangosteen_tree 20304 -60 20016
+> cdevtest count 20288 -60 20000 20319 -15 20031 minecraft:oak_log
+capture A9 verb=count .*\bn=([1-9]\d*)
+> fill 20320 -61 20000 20351 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/orange_tree 20336 -60 20016
+> cdevtest count 20320 -60 20000 20351 -15 20031 minecraft:oak_log
+capture A10 verb=count .*\bn=([1-9]\d*)
+> fill 20352 -61 20000 20383 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/peach_tree 20368 -60 20016
+> cdevtest count 20352 -60 20000 20383 -15 20031 minecraft:jungle_log
+capture A11 verb=count .*\bn=([1-9]\d*)
+> fill 20384 -61 20000 20415 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/pear_tree 20400 -60 20016
+> cdevtest count 20384 -60 20000 20415 -15 20031 minecraft:birch_log
+capture A12 verb=count .*\bn=([1-9]\d*)
+> fill 20416 -61 20000 20447 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/persimmon_tree 20432 -60 20016
+> cdevtest count 20416 -60 20000 20447 -15 20031 minecraft:spruce_log
+capture A13 verb=count .*\bn=([1-9]\d*)
+> cdevtest randomtick 20000 -60 20000 20031 -15 20031 3
+> cdevtest randomtick 20032 -60 20000 20063 -15 20031 3
+> cdevtest randomtick 20064 -60 20000 20095 -15 20031 3
+> cdevtest randomtick 20096 -60 20000 20127 -15 20031 3
+> cdevtest randomtick 20128 -60 20000 20159 -15 20031 3
+> cdevtest randomtick 20160 -60 20000 20191 -15 20031 3
+> cdevtest randomtick 20192 -60 20000 20223 -15 20031 3
+> cdevtest randomtick 20224 -60 20000 20255 -15 20031 3
+> cdevtest randomtick 20256 -60 20000 20287 -15 20031 3
+> cdevtest randomtick 20288 -60 20000 20319 -15 20031 3
+> cdevtest randomtick 20320 -60 20000 20351 -15 20031 3
+> cdevtest randomtick 20352 -60 20000 20383 -15 20031 3
+> cdevtest randomtick 20384 -60 20000 20415 -15 20031 3
+> cdevtest randomtick 20416 -60 20000 20447 -15 20031 3
+> cdevtest count 20000 -60 20000 20031 -15 20031 vinery:apple_log
+capture B0 verb=count .*\bn=(\d+)
+> cdevtest count 20032 -60 20000 20063 -15 20031 vinery:cherry_log
+capture B1 verb=count .*\bn=(\d+)
+> cdevtest count 20064 -60 20000 20095 -15 20031 minecraft:spruce_log
+capture B2 verb=count .*\bn=(\d+)
+> cdevtest count 20096 -60 20000 20127 -15 20031 minecraft:jungle_log
+capture B3 verb=count .*\bn=(\d+)
+> cdevtest count 20128 -60 20000 20159 -15 20031 minecraft:oak_log
+capture B4 verb=count .*\bn=(\d+)
+> cdevtest count 20160 -60 20000 20191 -15 20031 minecraft:spruce_log
+capture B5 verb=count .*\bn=(\d+)
+> cdevtest count 20192 -60 20000 20223 -15 20031 minecraft:jungle_log
+capture B6 verb=count .*\bn=(\d+)
+> cdevtest count 20224 -60 20000 20255 -15 20031 minecraft:jungle_log
+capture B7 verb=count .*\bn=(\d+)
+> cdevtest count 20256 -60 20000 20287 -15 20031 minecraft:jungle_log
+capture B8 verb=count .*\bn=(\d+)
+> cdevtest count 20288 -60 20000 20319 -15 20031 minecraft:oak_log
+capture B9 verb=count .*\bn=(\d+)
+> cdevtest count 20320 -60 20000 20351 -15 20031 minecraft:oak_log
+capture B10 verb=count .*\bn=(\d+)
+> cdevtest count 20352 -60 20000 20383 -15 20031 minecraft:jungle_log
+capture B11 verb=count .*\bn=(\d+)
+> cdevtest count 20384 -60 20000 20415 -15 20031 minecraft:birch_log
+capture B12 verb=count .*\bn=(\d+)
+> cdevtest count 20416 -60 20000 20447 -15 20031 minecraft:spruce_log
+capture B13 verb=count .*\bn=(\d+)
+shell [ {B0} -eq {A0} -a {B1} -eq {A1} -a {B2} -eq {A2} -a {B3} -eq {A3} -a {B4} -eq {A4} -a {B5} -eq {A5} -a {B6} -eq {A6} -a {B7} -eq {A7} -a {B8} -eq {A8} -a {B9} -eq {A9} -a {B10} -eq {A10} -a {B11} -eq {A11} -a {B12} -eq {A12} -a {B13} -eq {A13} ] && echo ok || { echo "NOT {B0} -eq {A0} -a {B1} -eq {A1} -a {B2} -eq {A2} -a {B3} -eq {A3} -a {B4} -eq {A4} -a {B5} -eq {A5} -a {B6} -eq {A6} -a {B7} -eq {A7} -a {B8} -eq {A8} -a {B9} -eq {A9} -a {B10} -eq {A10} -a {B11} -eq {A11} -a {B12} -eq {A12} -a {B13} -eq {A13}"; exit 1; }
+> time add 168000
+> cdevtest randomtick 20000 -60 20000 20031 -15 20031 3
+> cdevtest randomtick 20032 -60 20000 20063 -15 20031 3
+> cdevtest randomtick 20064 -60 20000 20095 -15 20031 3
+> cdevtest randomtick 20096 -60 20000 20127 -15 20031 3
+> cdevtest randomtick 20128 -60 20000 20159 -15 20031 3
+> cdevtest randomtick 20160 -60 20000 20191 -15 20031 3
+> cdevtest randomtick 20192 -60 20000 20223 -15 20031 3
+> cdevtest randomtick 20224 -60 20000 20255 -15 20031 3
+> cdevtest randomtick 20256 -60 20000 20287 -15 20031 3
+> cdevtest randomtick 20288 -60 20000 20319 -15 20031 3
+> cdevtest randomtick 20320 -60 20000 20351 -15 20031 3
+> cdevtest randomtick 20352 -60 20000 20383 -15 20031 3
+> cdevtest randomtick 20384 -60 20000 20415 -15 20031 3
+> cdevtest randomtick 20416 -60 20000 20447 -15 20031 3
+> cdevtest count 20000 -60 20000 20031 -15 20031 vinery:apple_log
+capture C0 verb=count .*\bn=(\d+)
+> cdevtest count 20032 -60 20000 20063 -15 20031 vinery:cherry_log
+capture C1 verb=count .*\bn=(\d+)
+> cdevtest count 20064 -60 20000 20095 -15 20031 minecraft:spruce_log
+capture C2 verb=count .*\bn=(\d+)
+> cdevtest count 20096 -60 20000 20127 -15 20031 minecraft:jungle_log
+capture C3 verb=count .*\bn=(\d+)
+> cdevtest count 20128 -60 20000 20159 -15 20031 minecraft:oak_log
+capture C4 verb=count .*\bn=(\d+)
+> cdevtest count 20160 -60 20000 20191 -15 20031 minecraft:spruce_log
+capture C5 verb=count .*\bn=(\d+)
+> cdevtest count 20192 -60 20000 20223 -15 20031 minecraft:jungle_log
+capture C6 verb=count .*\bn=(\d+)
+> cdevtest count 20224 -60 20000 20255 -15 20031 minecraft:jungle_log
+capture C7 verb=count .*\bn=(\d+)
+> cdevtest count 20256 -60 20000 20287 -15 20031 minecraft:jungle_log
+capture C8 verb=count .*\bn=(\d+)
+> cdevtest count 20288 -60 20000 20319 -15 20031 minecraft:oak_log
+capture C9 verb=count .*\bn=(\d+)
+> cdevtest count 20320 -60 20000 20351 -15 20031 minecraft:oak_log
+capture C10 verb=count .*\bn=(\d+)
+> cdevtest count 20352 -60 20000 20383 -15 20031 minecraft:jungle_log
+capture C11 verb=count .*\bn=(\d+)
+> cdevtest count 20384 -60 20000 20415 -15 20031 minecraft:birch_log
+capture C12 verb=count .*\bn=(\d+)
+> cdevtest count 20416 -60 20000 20447 -15 20031 minecraft:spruce_log
+capture C13 verb=count .*\bn=(\d+)
+> cdevtest randomtick 20000 -60 20000 20031 -15 20031 3
+> cdevtest randomtick 20032 -60 20000 20063 -15 20031 3
+> cdevtest randomtick 20064 -60 20000 20095 -15 20031 3
+> cdevtest randomtick 20096 -60 20000 20127 -15 20031 3
+> cdevtest randomtick 20128 -60 20000 20159 -15 20031 3
+> cdevtest randomtick 20160 -60 20000 20191 -15 20031 3
+> cdevtest randomtick 20192 -60 20000 20223 -15 20031 3
+> cdevtest randomtick 20224 -60 20000 20255 -15 20031 3
+> cdevtest randomtick 20256 -60 20000 20287 -15 20031 3
+> cdevtest randomtick 20288 -60 20000 20319 -15 20031 3
+> cdevtest randomtick 20320 -60 20000 20351 -15 20031 3
+> cdevtest randomtick 20352 -60 20000 20383 -15 20031 3
+> cdevtest randomtick 20384 -60 20000 20415 -15 20031 3
+> cdevtest randomtick 20416 -60 20000 20447 -15 20031 3
+> cdevtest count 20000 -60 20000 20031 -15 20031 vinery:apple_log
+capture D0 verb=count .*\bn=(\d+)
+> cdevtest count 20032 -60 20000 20063 -15 20031 vinery:cherry_log
+capture D1 verb=count .*\bn=(\d+)
+> cdevtest count 20064 -60 20000 20095 -15 20031 minecraft:spruce_log
+capture D2 verb=count .*\bn=(\d+)
+> cdevtest count 20096 -60 20000 20127 -15 20031 minecraft:jungle_log
+capture D3 verb=count .*\bn=(\d+)
+> cdevtest count 20128 -60 20000 20159 -15 20031 minecraft:oak_log
+capture D4 verb=count .*\bn=(\d+)
+> cdevtest count 20160 -60 20000 20191 -15 20031 minecraft:spruce_log
+capture D5 verb=count .*\bn=(\d+)
+> cdevtest count 20192 -60 20000 20223 -15 20031 minecraft:jungle_log
+capture D6 verb=count .*\bn=(\d+)
+> cdevtest count 20224 -60 20000 20255 -15 20031 minecraft:jungle_log
+capture D7 verb=count .*\bn=(\d+)
+> cdevtest count 20256 -60 20000 20287 -15 20031 minecraft:jungle_log
+capture D8 verb=count .*\bn=(\d+)
+> cdevtest count 20288 -60 20000 20319 -15 20031 minecraft:oak_log
+capture D9 verb=count .*\bn=(\d+)
+> cdevtest count 20320 -60 20000 20351 -15 20031 minecraft:oak_log
+capture D10 verb=count .*\bn=(\d+)
+> cdevtest count 20352 -60 20000 20383 -15 20031 minecraft:jungle_log
+capture D11 verb=count .*\bn=(\d+)
+> cdevtest count 20384 -60 20000 20415 -15 20031 minecraft:birch_log
+capture D12 verb=count .*\bn=(\d+)
+> cdevtest count 20416 -60 20000 20447 -15 20031 minecraft:spruce_log
+capture D13 verb=count .*\bn=(\d+)
+shell [ {D0} -eq {C0} -a {D1} -eq {C1} -a {D2} -eq {C2} -a {D3} -eq {C3} -a {D4} -eq {C4} -a {D5} -eq {C5} -a {D6} -eq {C6} -a {D7} -eq {C7} -a {D8} -eq {C8} -a {D9} -eq {C9} -a {D10} -eq {C10} -a {D11} -eq {C11} -a {D12} -eq {C12} -a {D13} -eq {C13} ] && echo ok || { echo "NOT {D0} -eq {C0} -a {D1} -eq {C1} -a {D2} -eq {C2} -a {D3} -eq {C3} -a {D4} -eq {C4} -a {D5} -eq {C5} -a {D6} -eq {C6} -a {D7} -eq {C7} -a {D8} -eq {C8} -a {D9} -eq {C9} -a {D10} -eq {C10} -a {D11} -eq {C11} -a {D12} -eq {C12} -a {D13} -eq {C13}"; exit 1; }
+> time add 24000
+> cdevtest randomtick 20000 -60 20000 20031 -15 20031 3
+> cdevtest randomtick 20032 -60 20000 20063 -15 20031 3
+> cdevtest randomtick 20064 -60 20000 20095 -15 20031 3
+> cdevtest randomtick 20096 -60 20000 20127 -15 20031 3
+> cdevtest randomtick 20128 -60 20000 20159 -15 20031 3
+> cdevtest randomtick 20160 -60 20000 20191 -15 20031 3
+> cdevtest randomtick 20192 -60 20000 20223 -15 20031 3
+> cdevtest randomtick 20224 -60 20000 20255 -15 20031 3
+> cdevtest randomtick 20256 -60 20000 20287 -15 20031 3
+> cdevtest randomtick 20288 -60 20000 20319 -15 20031 3
+> cdevtest randomtick 20320 -60 20000 20351 -15 20031 3
+> cdevtest randomtick 20352 -60 20000 20383 -15 20031 3
+> cdevtest randomtick 20384 -60 20000 20415 -15 20031 3
+> cdevtest randomtick 20416 -60 20000 20447 -15 20031 3
+> cdevtest count 20000 -60 20000 20031 -15 20031 vinery:apple_log
+capture E0 verb=count .*\bn=(\d+)
+> cdevtest count 20032 -60 20000 20063 -15 20031 vinery:cherry_log
+capture E1 verb=count .*\bn=(\d+)
+> cdevtest count 20064 -60 20000 20095 -15 20031 minecraft:spruce_log
+capture E2 verb=count .*\bn=(\d+)
+> cdevtest count 20096 -60 20000 20127 -15 20031 minecraft:jungle_log
+capture E3 verb=count .*\bn=(\d+)
+> cdevtest count 20128 -60 20000 20159 -15 20031 minecraft:oak_log
+capture E4 verb=count .*\bn=(\d+)
+> cdevtest count 20160 -60 20000 20191 -15 20031 minecraft:spruce_log
+capture E5 verb=count .*\bn=(\d+)
+> cdevtest count 20192 -60 20000 20223 -15 20031 minecraft:jungle_log
+capture E6 verb=count .*\bn=(\d+)
+> cdevtest count 20224 -60 20000 20255 -15 20031 minecraft:jungle_log
+capture E7 verb=count .*\bn=(\d+)
+> cdevtest count 20256 -60 20000 20287 -15 20031 minecraft:jungle_log
+capture E8 verb=count .*\bn=(\d+)
+> cdevtest count 20288 -60 20000 20319 -15 20031 minecraft:oak_log
+capture E9 verb=count .*\bn=(\d+)
+> cdevtest count 20320 -60 20000 20351 -15 20031 minecraft:oak_log
+capture E10 verb=count .*\bn=(\d+)
+> cdevtest count 20352 -60 20000 20383 -15 20031 minecraft:jungle_log
+capture E11 verb=count .*\bn=(\d+)
+> cdevtest count 20384 -60 20000 20415 -15 20031 minecraft:birch_log
+capture E12 verb=count .*\bn=(\d+)
+> cdevtest count 20416 -60 20000 20447 -15 20031 minecraft:spruce_log
+capture E13 verb=count .*\bn=(\d+)
+shell echo "apple:{A0}:{E0} cherry:{A1}:{E1} bayberry:{A2}:{E2} durian:{A3}:{E3} fig:{A4}:{E4} hawberry:{A5}:{E5} kiwi:{A6}:{E6} lychee:{A7}:{E7} mango:{A8}:{E8} mangosteen:{A9}:{E9} orange:{A10}:{E10} peach:{A11}:{E11} pear:{A12}:{E12} persimmon:{A13}:{E13}" | tr " " "\n" | awk -F: '{d=$3-$2; print $1, $2, $3; if (d<2 || d>3) bad=1} END {exit bad}'
+> time add 2400000
+> cdevtest randomtick 20000 -60 20000 20031 -15 20031 3
+> cdevtest randomtick 20032 -60 20000 20063 -15 20031 3
+> cdevtest randomtick 20064 -60 20000 20095 -15 20031 3
+> cdevtest randomtick 20096 -60 20000 20127 -15 20031 3
+> cdevtest randomtick 20128 -60 20000 20159 -15 20031 3
+> cdevtest randomtick 20160 -60 20000 20191 -15 20031 3
+> cdevtest randomtick 20192 -60 20000 20223 -15 20031 3
+> cdevtest randomtick 20224 -60 20000 20255 -15 20031 3
+> cdevtest randomtick 20256 -60 20000 20287 -15 20031 3
+> cdevtest randomtick 20288 -60 20000 20319 -15 20031 3
+> cdevtest randomtick 20320 -60 20000 20351 -15 20031 3
+> cdevtest randomtick 20352 -60 20000 20383 -15 20031 3
+> cdevtest randomtick 20384 -60 20000 20415 -15 20031 3
+> cdevtest randomtick 20416 -60 20000 20447 -15 20031 3
+> cdevtest count 20000 -60 20000 20031 -15 20031 vinery:apple_log
+capture F0 verb=count .*\bn=(\d+)
+> cdevtest count 20032 -60 20000 20063 -15 20031 vinery:cherry_log
+capture F1 verb=count .*\bn=(\d+)
+> cdevtest count 20064 -60 20000 20095 -15 20031 minecraft:spruce_log
+capture F2 verb=count .*\bn=(\d+)
+> cdevtest count 20096 -60 20000 20127 -15 20031 minecraft:jungle_log
+capture F3 verb=count .*\bn=(\d+)
+> cdevtest count 20128 -60 20000 20159 -15 20031 minecraft:oak_log
+capture F4 verb=count .*\bn=(\d+)
+> cdevtest count 20160 -60 20000 20191 -15 20031 minecraft:spruce_log
+capture F5 verb=count .*\bn=(\d+)
+> cdevtest count 20192 -60 20000 20223 -15 20031 minecraft:jungle_log
+capture F6 verb=count .*\bn=(\d+)
+> cdevtest count 20224 -60 20000 20255 -15 20031 minecraft:jungle_log
+capture F7 verb=count .*\bn=(\d+)
+> cdevtest count 20256 -60 20000 20287 -15 20031 minecraft:jungle_log
+capture F8 verb=count .*\bn=(\d+)
+> cdevtest count 20288 -60 20000 20319 -15 20031 minecraft:oak_log
+capture F9 verb=count .*\bn=(\d+)
+> cdevtest count 20320 -60 20000 20351 -15 20031 minecraft:oak_log
+capture F10 verb=count .*\bn=(\d+)
+> cdevtest count 20352 -60 20000 20383 -15 20031 minecraft:jungle_log
+capture F11 verb=count .*\bn=(\d+)
+> cdevtest count 20384 -60 20000 20415 -15 20031 minecraft:birch_log
+capture F12 verb=count .*\bn=(\d+)
+> cdevtest count 20416 -60 20000 20447 -15 20031 minecraft:spruce_log
+capture F13 verb=count .*\bn=(\d+)
+shell echo "apple:{E0}:{F0} cherry:{E1}:{F1} bayberry:{E2}:{F2} durian:{E3}:{F3} fig:{E4}:{F4} hawberry:{E5}:{F5} kiwi:{E6}:{F6} lychee:{E7}:{F7} mango:{E8}:{F8} mangosteen:{E9}:{F9} orange:{E10}:{F10} peach:{E11}:{F11} pear:{E12}:{F12} persimmon:{E13}:{F13}" | tr " " "\n" | awk -F: '{d=$3-$2; print $1, $2, $3; if (d<0 || d>3) bad=1; if (d>1) ok++} END {exit bad || ok<10}'
+look shell output: every tree gained 2 or 3 logs after 7 days and most again after 100 days
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-VN-28 | Fruit trees: 40 weeks of growth stay sound: more logs and leaves, no bare branch, no leaf rotting away
+@group A
+@commands a pear, a peach and an apple tree with 72 x 72 blocks of room each, random ticks 40 times a week apart
+@pass each gains 40 to 125 logs and more leaves; no leaves are left at distance 7
+@fails FruitTreeGrowth.openEnd / touches (runs out of ends), leaf distances
+@from alcohol/vineryport #28
+pace 0.05
+> gamerule doDaylightCycle false
+> forceload add 19984 20240 20079 20335
+sleep 4
+> fill 20000 -61 20256 20071 -61 20327 minecraft:grass_block
+> place feature fruitsdelight:tree/pear_tree 20036 -60 20292
+> cdevtest count 20000 -60 20256 20071 -11 20327 minecraft:birch_log
+capture G0 verb=count .*\bn=([1-9]\d*)
+> cdevtest count 20000 -60 20256 20071 -11 20327 fruitsdelight:pear_leaves
+capture L0 verb=count .*\bn=(\d+)
+> forceload add 20080 20240 20175 20335
+sleep 4
+> fill 20096 -61 20256 20167 -61 20327 minecraft:grass_block
+> place feature fruitsdelight:tree/peach_tree 20132 -60 20292
+> cdevtest count 20096 -60 20256 20167 -11 20327 minecraft:jungle_log
+capture G1 verb=count .*\bn=([1-9]\d*)
+> cdevtest count 20096 -60 20256 20167 -11 20327 fruitsdelight:peach_leaves
+capture L1 verb=count .*\bn=(\d+)
+> forceload add 20176 20240 20271 20335
+sleep 4
+> fill 20192 -61 20256 20263 -61 20327 minecraft:grass_block
+> place feature vinery:apple 20228 -60 20292
+> cdevtest count 20192 -60 20256 20263 -11 20327 vinery:apple_log
+capture G2 verb=count .*\bn=([1-9]\d*)
+> cdevtest count 20192 -60 20256 20263 -11 20327 vinery:apple_leaves
+capture L2 verb=count .*\bn=(\d+)
+repeat 41
+> time add 168000
+> cdevtest randomtick 20016 -60 20272 20055 -30 20311 2
+> cdevtest randomtick 20112 -60 20272 20151 -30 20311 2
+> cdevtest randomtick 20208 -60 20272 20247 -30 20311 2
+end
+> cdevtest count 20000 -60 20256 20071 -11 20327 minecraft:birch_log
+capture H0 verb=count .*\bn=(\d+)
+> cdevtest count 20000 -60 20256 20071 -11 20327 fruitsdelight:pear_leaves
+capture M0 verb=count .*\bn=(\d+)
+> cdevtest ages 20000 -60 20256 20071 -11 20327 fruitsdelight:pear_leaves prop=distance
+> cdevtest count 20096 -60 20256 20167 -11 20327 minecraft:jungle_log
+capture H1 verb=count .*\bn=(\d+)
+> cdevtest count 20096 -60 20256 20167 -11 20327 fruitsdelight:peach_leaves
+capture M1 verb=count .*\bn=(\d+)
+> cdevtest ages 20096 -60 20256 20167 -11 20327 fruitsdelight:peach_leaves prop=distance
+> cdevtest count 20192 -60 20256 20263 -11 20327 vinery:apple_log
+capture H2 verb=count .*\bn=(\d+)
+> cdevtest count 20192 -60 20256 20263 -11 20327 vinery:apple_leaves
+capture M2 verb=count .*\bn=(\d+)
+> cdevtest ages 20192 -60 20256 20263 -11 20327 vinery:apple_leaves prop=distance
+look the three distance histograms have no 7 (or a handful about to fall)
+shell echo "pear:{G0}:{H0}:{L0}:{M0} peach:{G1}:{H1}:{L1}:{M1} apple:{G2}:{H2}:{L2}:{M2}" | tr " " "\n" | awk -F: '{print; if ($3-$2<40 || $3-$2>125 || $5<=$4) bad=1} END {exit bad}'
+
+## SQ-VN-29 | Fruit trees: a branch takes nothing built: stone, planks and glass around a tree stay
+@group A
+@commands a pear and an orange tree with every air block around them filled with stone, 30 weeks of random ticks
+@pass the stone count does not change
+@fails FruitTreeGrowth.givesWay
+@from alcohol/vineryport #28
+pace 0.1
+> gamerule doDaylightCycle false
+> forceload add 20000 20096 20031 20111
+sleep 3
+> fill 20000 -61 20096 20031 -61 20111 minecraft:grass_block
+> place feature fruitsdelight:tree/pear_tree 20008 -60 20104
+> place feature fruitsdelight:tree/orange_tree 20024 -60 20104
+> fill 20000 -60 20096 20031 -46 20111 minecraft:stone replace minecraft:air
+> cdevtest count 20000 -60 20096 20031 -46 20111 minecraft:stone
+capture S1 verb=count .*\bn=(\d+)
+repeat 30
+> time add 168000
+> cdevtest randomtick 20000 -60 20096 20031 -46 20111 2
+end
+> cdevtest count 20000 -60 20096 20031 -46 20111 minecraft:stone
+capture S2 verb=count .*\bn=(\d+)
+shell [ {S2} -ge {S1} ] && echo ok || { echo "NOT {S2} -ge {S1}"; exit 1; }
+> fill 20000 -60 20096 20031 -46 20111 minecraft:air
+
+## SQ-VN-30 | Fruit tree leaves drop a quarter of the saplings; other trees and every other drop as before
+@group A
+@commands loot of one leaf of each fruit tree 8,000 times, and of oak leaves
+@pass 55 to 150 saplings each (5 % x 0.25 = 100); oak 320 to 480 (5 %)
+@fails FruitTreeSaplingsModifier, glm_entries.json, a leaf table without a sapling
+@from alcohol/vineryport #28
+pace 0.1
+> forceload add 20064 20096 20079 20111
+sleep 3
+> setblock 20068 -60 20100 vinery:apple_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Napple verb=loot state=.*vinery:apple_leaves.*vinery:apple_tree_sapling:(\d+)
+> setblock 20068 -60 20100 vinery:cherry_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Ncherry verb=loot state=.*vinery:cherry_leaves.*vinery:cherry_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:bayberry_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Nbayberry verb=loot state=.*fruitsdelight:bayberry_leaves.*fruitsdelight:bayberry_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:durian_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Ndurian verb=loot state=.*fruitsdelight:durian_leaves.*fruitsdelight:durian_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:fig_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Nfig verb=loot state=.*fruitsdelight:fig_leaves.*fruitsdelight:fig_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:hawberry_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Nhawberry verb=loot state=.*fruitsdelight:hawberry_leaves.*fruitsdelight:hawberry_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:kiwi_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Nkiwi verb=loot state=.*fruitsdelight:kiwi_leaves.*fruitsdelight:kiwi_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:lychee_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Nlychee verb=loot state=.*fruitsdelight:lychee_leaves.*fruitsdelight:lychee_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:mango_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Nmango verb=loot state=.*fruitsdelight:mango_leaves.*fruitsdelight:mango_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:mangosteen_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Nmangosteen verb=loot state=.*fruitsdelight:mangosteen_leaves.*fruitsdelight:mangosteen_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:orange_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Norange verb=loot state=.*fruitsdelight:orange_leaves.*fruitsdelight:orange_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:peach_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Npeach verb=loot state=.*fruitsdelight:peach_leaves.*fruitsdelight:peach_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:pear_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Npear verb=loot state=.*fruitsdelight:pear_leaves.*fruitsdelight:pear_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:persimmon_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Npersimmon verb=loot state=.*fruitsdelight:persimmon_leaves.*fruitsdelight:persimmon_sapling:(\d+)
+> setblock 20068 -60 20100 minecraft:oak_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Noak verb=loot state=.*minecraft:oak_leaves.*minecraft:oak_sapling:(\d+)
+shell echo "apple:{Napple} cherry:{Ncherry} bayberry:{Nbayberry} durian:{Ndurian} fig:{Nfig} hawberry:{Nhawberry} kiwi:{Nkiwi} lychee:{Nlychee} mango:{Nmango} mangosteen:{Nmangosteen} orange:{Norange} peach:{Npeach} pear:{Npear} persimmon:{Npersimmon}" | tr " " "\n" | awk -F: '{print; if ($2<55 || $2>150) bad=1} END {exit bad}'
+shell [ {Noak} -ge 320 -a {Noak} -le 480 ] && echo ok || { echo "NOT {Noak} -ge 320 -a {Noak} -le 480"; exit 1; }
+> setblock 20068 -60 20100 minecraft:air
+
+## SQ-VN-31 | Fruit tree settings: a tree switched off stands still and keeps its saplings, largestSize stops a tree
+@group A
+@commands pear = false and largestSize = 8, restart; a pear, an orange and a persimmon tree, 6 weeks of random ticks; loot of a pear leaf
+@pass the pear keeps its logs and gives 320 to 480 saplings of 8,000; the orange stops at 8 logs; the persimmon (over 8 from the start) gains none
+@fails FruitTrees.build (read at server start), FruitTreeGrowth largestSize
+@from alcohol/vineryport #28
+pace 0.1
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml fruit_tree_growth.trees pear false
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml fruit_tree_growth largestSize 8
+restart
+> gamerule doDaylightCycle false
+> forceload add 20128 20096 20223 20127
+sleep 4
+> fill 20128 -61 20096 20223 -61 20127 minecraft:grass_block
+> place feature fruitsdelight:tree/pear_tree 20144 -60 20112
+> cdevtest count 20128 -60 20096 20159 -20 20127 minecraft:birch_log
+capture P0 verb=count .*\bn=([1-9]\d*)
+> place feature fruitsdelight:tree/orange_tree 20176 -60 20112
+> cdevtest count 20160 -60 20096 20191 -20 20127 minecraft:oak_log
+capture P1 verb=count .*\bn=([1-9]\d*)
+> place feature fruitsdelight:tree/persimmon_tree 20208 -60 20112
+> cdevtest count 20192 -60 20096 20223 -20 20127 minecraft:spruce_log
+capture P2 verb=count .*\bn=([1-9]\d*)
+repeat 6
+> time add 168000
+> cdevtest randomtick 20128 -60 20096 20159 -20 20127 3
+> cdevtest randomtick 20160 -60 20096 20191 -20 20127 3
+> cdevtest randomtick 20192 -60 20096 20223 -20 20127 3
+end
+> cdevtest count 20128 -60 20096 20159 -20 20127 minecraft:birch_log
+capture Q0 verb=count .*\bn=(\d+)
+> cdevtest count 20160 -60 20096 20191 -20 20127 minecraft:oak_log
+capture Q1 verb=count .*\bn=(\d+)
+> cdevtest count 20192 -60 20096 20223 -20 20127 minecraft:spruce_log
+capture Q2 verb=count .*\bn=(\d+)
+shell [ {Q0} -eq {P0} -a {Q1} -eq 8 -a {Q2} -eq {P2} ] && echo ok || { echo "NOT {Q0} -eq {P0} -a {Q1} -eq 8 -a {Q2} -eq {P2}"; exit 1; }
+> setblock 20130 -60 20098 fruitsdelight:pear_leaves[persistent=false,distance=1]
+> cdevtest loot 20130 -60 20098 rolls=8000
+capture R verb=loot .*fruitsdelight:pear_sapling:(\d+)
+shell [ {R} -ge 320 -a {R} -le 480 ] && echo ok || { echo "NOT {R} -ge 320 -a {R} -le 480"; exit 1; }
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml fruit_tree_growth.trees pear true
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml fruit_tree_growth largestSize 0
+restart

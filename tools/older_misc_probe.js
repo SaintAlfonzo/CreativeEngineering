@@ -224,7 +224,7 @@
 			let drunk = tipsy || A.ownDrunkEffect.indexOf(key) >= 0
 			let wantNausea = drunk ? -1 : (A.mixed.indexOf(key) >= 0 ? A.mixedNauseaTicks : A.nauseaTicks)
 			let why = []
-			if (f.getNutrition() != A.hunger) why.push('hunger ' + f.getNutrition())
+			if (f.getNutrition() != (A.ownHunger[key] || A.hunger)) why.push('hunger ' + f.getNutrition())
 			if (f.getSaturationModifier() != 0) why.push('saturation ' + f.getSaturationModifier())
 			if (!f.canAlwaysEat()) why.push('not alwaysEat')
 			if (intox == null) why.push('no Intoxication')
