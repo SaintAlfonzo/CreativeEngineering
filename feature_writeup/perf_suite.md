@@ -196,7 +196,7 @@ setup. View distance 10, simulation distance 8, `-Xmx6G`, JFR on, as shipped.
 | G12 | N | Soak: two bots for 45 min; 5-minute slices show MSPT drift and the heap floor trend (leaks, the G1Full spiral of perf.md 7) | 60 / 2700 s |
 | G01b | N | Restart of the same world, twice | |
 
-### 5.1 Pass-through blocks (PT-, built 2026-11-15, not run)
+### 5.1 Pass-through blocks (PT-, built 2026-11-15; run pt2 2026-11-15 over budget, no rerun after the fix)
 
 Plan `tools/perf/suite/plans/passthrough.py`, group P (flat lab, `enable-command-block`, `randomTickSpeed 0`), for
 [plan_passthrough.md](plans_archive/plan_passthrough.md) 7.2 and [blockrunner.md](blockrunner.md) 3.10. Every scene runs twice on
@@ -208,14 +208,14 @@ PT05 100 arrows a second (five repeating command blocks) into a 9x9x9 web block;
 (one `pbot path` target, so a line, not circles); PT99 switches the system back on. Budget: each `a` minus its `b`
 under 0.5 ms mean tick time. Run: `perf_suite.py run passthrough pt1` (about 40 min), queue row SQ-PTH-28.
 
-### 5.2 Loot piles (IP, built and run 2026-12-27: ip1, results in [plan_item_piles.md](plan_item_piles.md))
+### 5.2 Loot piles (IP, built and run 2026-12-27: ip1 and ip2, results in [plan_item_piles.md](plan_item_piles.md))
 
 Plan `tools/perf/suite/plans/lootpiles.py` for [plan_item_piles.md](plan_item_piles.md): before and after on one jar, the
 `[perf.loot_piles]` switches set by `/cdevbench lootpiles`. IP00 baseline; IP01 2,048 resting stacks (six states, off
 again last); IP02 1,024 stacks in 8 x 4 blocks; IP03 512 stacks in water; IP04 the IP01 pile among 48 boats and
 16 shulkers; IP05 the hoe harvest (C12); IP06 the tree felling (W18-tree), IP02 to IP06 off, without `restingFluids`, and
-with the defaults. Next run (queued, `performance-and-server #64`):
-`setsid nohup python3 tools/perf/suite/perf_suite.py run lootpiles ip2 > /dev/null 2>&1 &` (about 40 min).
+with the defaults. Run it (none queued):
+`setsid nohup python3 tools/perf/suite/perf_suite.py run lootpiles NAME > /dev/null 2>&1 &` (about 40 min).
 
 ## 6. Offline checks
 

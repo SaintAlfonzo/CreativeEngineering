@@ -119,7 +119,7 @@ Rounds 1 and 2 are run. Detail and numbers: [scratch_run_2026-12-06d.md](testing
 | # | Item | Owner of next step | Needs |
 |---|---|---|---|
 | 1 | Chunk waits on player movement (`performance-and-server #40`, third-party mixins) | owner | D11 |
-| 2 | Re-measure Distant Horizons heap with LOD building off: rerun STRS-01 and -04 (`#32`, `#33` stay Testing until then) | agent, needs server slot | D12 |
+| 2 | Done 2026-12-24 (r1224w2s): STRS-01 and -04 rerun, both PASS (`performance-and-server #32`, `#33`) | none | none |
 | 3 | RFT-08: sleep positions seen in a client ([user_checks.md](testing/user_checks.md)) | owner | in game |
 | 4 | Room for Two fork rows `#1` to `#5`, `#7` in Testing; close when RFT-08 passes | agent | item 3 |
 | 5 | STRS-13 shrapnel probe (round 1 INCONCLUSIVE) and STRS-43 pylons (scene has none) | agent | none |

@@ -52,7 +52,7 @@ ticks by entity id. An item found stuck is checked every tick until it is free.
 |---|---|---|---|---|---|
 | 1 | `performance-and-server #61` (A), `performance-and-server #62` (B) | agent | 2026-12-27 | not run | none |
 | 2 | `performance-and-server #63` (C) | agent | 2026-12-27 | not run | none |
-| 3 | `performance-and-server #64` (D) | agent | 2026-12-27 | not run; perf run ip2 queued | owner starts the run |
+| 3 | `performance-and-server #64` (D) | agent | 2026-12-27 | perf run ip2 done 2026-12-27; IP-68, IP-69 not run | none |
 | 4 | A to C: perf suite plan `lootpiles` ([perf_suite.md](perf_suite.md) 5.2), then IP-66 to IP-70 | agent | plan ready | perf run ip1 done 2026-12-27; IP-66 to IP-70 not run | none |
 
 Expected, from the profile and not measured: A up to 12 ms, B about 5 ms, C a few ms; 40 ms down to about 20 to 23 ms.
@@ -76,6 +76,28 @@ Mean tick time in ms, one jar, switches off and on; the empty scene takes 11.3. 
 - Less than expected: the estimate was 40 -> 20 to 23 ms after a harvest, measured 39 -> 27.
 - What is left with all on (profile of IP05, about): water and lava checks with ItemPhysic 8 ms, movement 5, stuck check 2.7.
 
+## Result with the fluid wait (run ip2, 2026-12-27, 21 windows, no failure)
+
+Pile cost in ms, worked out as above; the empty scene takes 11.2. Defaults = A, B and D on, C off.
+
+| Scene | All off | A and B | Defaults | Change off -> defaults |
+|---|---|---|---|---|
+| IP01 2,048 resting stacks | 20.2 (repeat 20.3) | 15.1 | 13.5 | -33% |
+| IP02 1,024 stacks in 8 x 4 blocks | 18.4 | 6.9 | 5.9 | -68% |
+| IP03 512 stacks in water | 6.2 | 4.6 | 4.7 | -25% |
+| IP04 boats and shulkers | not usable | not usable | not usable | other work on the machine (load 5 to 8, 12:36 to 12:42) |
+| IP05 hoe harvest | 44.0 | 30.2 | 25.7 | -42% |
+| IP06 50 trees felled | 16.1 | 12.2 | 11.5 | -28% |
+
+- D saves 4.6 ms after a harvest, 1.7 on IP01, 1.0 on IP02, 0.6 after the trees, nothing on items in water (they look every
+  tick by design). Profiles agree: water and lava checks 4.3 -> 0.7 ms a tick on IP05, 2.8 -> 0.7 on IP01.
+- Harvest: 18.2 -> 20 ticks per second, ticks over 50 ms 673 -> 9.
+- C on top of the defaults on IP01: -1.3 ms (ip1 alone: -0.4). One window each, load 3.9 at the start of the defaults
+  window, so not a firm gain; it stays off (R4).
+- ip2 ran 1 to 5 ms slower than ip1 with all switches off, so compare columns inside a run, not between runs.
+- Left after a harvest with the defaults (IP05 profile, about 17 ms of item ticks averaged over the scene): movement 5.8, stuck
+  check 2.5, merging 1.0, fluids 0.7, ItemPhysic's rules and the rest 7.5.
+
 ## Bundling items in the same space (investigation, 2026-12-27; not built)
 
 Question: "can items in the same space be combined for certain checks?" Numbers are estimates from the ip1 profiles.
@@ -97,3 +119,4 @@ Declined by the owner (R6).
 - 2026-12-27 11:28 to 11:57: perf run ip1 (first boot with the fixes: no mixin or script error from them). Results above.
 - 2026-12-27: `cachedRules` off by default; D (`restingFluids`) built and installed, not booted. Plan `lootpiles` now measures off, A+B
   and the defaults.
+- 2026-12-27 12:18 to 12:56: perf run ip2 (first boot of D: no mixin error). Results above; bundling declined (R6).
