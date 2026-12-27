@@ -140,3 +140,9 @@ feature_writeup/texture_sources/source_unknown.csv
 
 - wear wooden, iron buckets on head
     - give defense, set bonuses (only show set bonus tooltip when equipped)
+
+- use iso renders for game icons, button art, previews, pack showcases
+
+- animals killed by other animals for food drop less meat and bones in place of those that dont drop
+
+- steel cauldron holds more

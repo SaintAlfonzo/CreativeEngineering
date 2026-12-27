@@ -700,6 +700,51 @@ From [plan_food_cooking_batch.md](old_plans_need_execute/plan_food_cooking_batch
 
 The sushi medleys were pinned later the same day (`dishes/meals #40`).
 
+### 4.15 Bread, sandwich and wrap family rules (owner, 2026-12-26)
+
+Owner rulings from the walk of food_families.md 3.1 (question FF-D1, answered "walk every family group"). They replace
+the matching Decision and Planned entries there; `tools/food_families.py` `RULES` is not yet updated. Rows: `todo.py
+find "4.15"`, plus `dish-merges #3`.
+
+| # | Ruling | Version |
+|---|---|---|
+| R1 | Family rule: dough cooks to bread in the Smoker, Furnace and Campfire | 1.4.0 |
+| R2 | Family rule: breads and sandwiches are placeable, extending to small plate and coaster when possible; the display delight plan merges all food placement items for consistent logic and rendering | display_delight |
+| R3 | Every dough block smokes into its bread block | 1.4.0 |
+| R4 | Placed dough blocks convert to bread blocks in the path of a smoking fan or next to the path of a smelting fan, burn in the path of a smelting fan (owner wrote "smelting pan"), and convert when a nearby dough block burns | food_additions |
+| R5 | Every standard loaf (all but gingerbread) is cut into slices: the plain Bread Slice now; later its own slice per loaf, each able to carry a flavor, all toasting to Toast | 1.4.0; variants food_additions |
+| R6 | All sandwiches (square, long roll, burger) craft from a loaf or two slices/toast, shaped: the loaf in the bottom center, or slices in the top and bottom center; the other ingredients fill the middle row first, then the upper and lower slots. This includes the square type, which takes any bread in this layout | 1.4.0 |
+| R7 | Sequenced assembly starts with a loaf, or starts and ends with a slice | 1.4.0 |
+| R8 | Burgers follow the same bread rules, patty in the center, at most patty + 6 ingredients (room for two buns) | 1.4.0 |
+| R9 | An open toast requires toast (crafted from toast plus topping, not a plain slice); toast and slices work in any sandwich | 1.4.0 |
+| R10 | Wraps take only tortillas, in the lower center slot of the shaped recipe (narrows `baking/baked-goods #28`) | 1.4.0 |
+| R11 | Sandwiches made with toast get a "toasted bun" flavor | food_additions |
+| R12 | Burger bun top and bottom come later and may change the burger bread rule | food_additions |
+| R13 | Bowl meals are themed bowl dishes, not meals on plates: which is which, plate meals' methods by item and the Oven use of roasted and baked dishes are reviewed later. For 1.4.0 every meal, plate meals included, keeps the Cooking Pot rule | 1.4.0; review food_additions |
+| R14 | Salads are crafted from raw parts and a bowl; feast servings have no recipe (taken from the block with a bowl) and get a JEI page | 1.4.0 |
+| R15 | Pie, cake, pizza, quiche and brownie slices are cut on the Cutting Board and can be taken from existing placed blocks; missing blocks (all placeable where possible) and JEI world interaction entries come later | 1.4.0; blocks and JEI food_additions |
+| R16 | Jam and spread: fruit and sugar in a jar in the Cooking Pot (Mixer mirrors); jello: jam and gelatin crafted in a bowl (Spout mirrors). A craft review is pinned | 1.4.0; review food_additions |
+| R17 | Pickles keep today's method; Keg recipes are added and the jar recipes reviewed later | 1.4.0; Keg food_additions |
+| R18 | Every food family is placeable; per-group placement choices wait for the display delight plan | display_delight |
+| R19 | Drinks: all should be brewable in the Kettle if possible (migrate every drink recipe; substitutions and other subfluids allowed); the Kettle brews 1 drink at a time at the best efficiency; Cooking Pot and so Create Mixer recipes target bulk, simpler and less efficient; a faucet above can fill the Kettle | 1.4.0 |
+| R20 | Alcohol: wine in the Fermentation Barrel, brews in the Keg poured into a tankard, spirits in the Keg, mixed drinks in the Keg from other drinks | 1.4.0 |
+| R21 | Taking slices from existing blocks is 1.4.0, adding missing placeable blocks is food_additions | see R15 |
+| R22 | Lasagna is cooked in the Oven | 1.4.0 |
+| R23 | Note: raw pizza (crust and ingredients) will need the Oven to turn into pizza | food_additions |
+| R23a | A raw pizza item exists for every pizza (baked in the Oven, R23); note: a "personal pizza" made from a list of ingredients, its hunger and saturation added from them | food_additions |
+| R24 | Rolls and dumplings: wrapper and filling, crafted; whole pizza: one shaped recipe and one sequenced assembly; quiche in the Oven. Stuffed vegetables get no family rule until their review (R25) | 1.4.0 |
+| R25 | Note: review the stuffed vegetable recipes and whether they can move to the Oven | food_additions |
+| R26 | Candy: Create Spout coatings and fillings, chocolate bars pressed in a Basin; candy can also be melted with the topping in the Cooking Pot to top it; gummies keep their recipes until unified | 1.4.0 |
+| R27 | Family list: split sweet and savory pies; move as many foods as possible out of meal and review plate; redefine drink families when the drink crafts change | 1.4.0 |
+| R28 | Desserts: the untopped bake is called the "baked base" (replaces "plain bake"), made in the Oven, toppings by Spout; brownie trays in the cake pan cut on the board; bowl puddings in the Cooking Pot, fig pudding in the Oven | 1.4.0 |
+| R29 | FF-D3 and D4: every sandwich and the 24 foods without a family are reviewed by the owner ([sheet](food_family_review.csv)) | 1.4.0 |
+| R30 | Gilded sweets and meals: Regeneration III 20 s, Speed III 60 s, Nourishment I 60 s (fruit's durations) | 1.4.0 |
+| R31 | Square, long roll, burger and open toast are one family type, "sandwich"; wraps stay their own type. Recipe rules R6 to R9 are unchanged | 1.4.0 |
+| R32 | Twisted Cereal is fine as it is for now; the food additions update removes the meal family | food_additions |
+
+Also accepted: the Cutting Board cuts a loaf into slices and toast is a slice cooked in the three stations. "Cooking
+additions" in the owner's answers means the `food_additions` key.
+
 ## 5. Merged from
 
 Records only, not edited any more: the plans linked in section 4 whose first lines say "Superseded". The others are
@@ -723,6 +768,7 @@ mixed batches that still hold rows of other subjects.
 - 2026-12-05: 7 rows (section 1.4), questions HH4 and FM17 and the parked art list moved here (owner, 2026-12-05).
 - 2026-12-05: scratchpad intake: rows `kitchen #44`, `dairy-fats-and-batter #5`, `#6`, `tooltips #22`, `creative-brewing #3`, unordered.
 - 2026-12-08: scratch run r1208fr (section 8); HH5 answered, `hearth-and-harvest #8` closed.
+- 2026-12-26: bread, sandwich and wrap family rulings (section 4.15).
 
 ## 8. Test findings (r1208fr, 2026-12-08)
 
@@ -740,3 +786,175 @@ steps; resume steps are in its section 8.
 | SQ-W3G-06 (`hostile-delight #5`) | not run: its server had not booted when the run stopped |
 | SQ-LGM-07 (`mod-updates #1`), SQ-HH-307 (`largecontent/mod-additions #71`) | not reached |
 
+### 4.16 Salads, soup names, can values, wild crops (owner, 2026-12-26)
+
+- Salads use the pack's own tags. The Field Salad and the Candied Salad both take a greens tag (DI13, HD1).
+- The Field Salad's nut slot is expanded and uses nuts.
+- New `foraged` tag: hanging roots, mushrooms, vines, glow lichen, seeds.
+- Soup and stew names (DI12): every dish that breaks "stew has meat, soup does not" is listed for approval before a rename.
+- Can values (CK2): meal, pie, feast and drink cans are derived after the Raspberry Pie food value pass.
+- Wild crop rarity (FM12): the agent proposes a number per crop, shown next to the values of the crops that already pass.
+- The `foraged` tag replaces the Field Salad's root slot, so all three slots (foraged, nut, green) are pack tags.
+- Pillager camps, ruins and remote structures get biome-fitting crops, wheat where nothing fits (FM8).
+- Grill (SE2): any smokable or smeltable meat.
+- Enzymes (PK1): any mushroom; a second recipe mirrors it with any mushroom block; mycelium crushes into dirt and
+  enzymes with high losses.
+- Flavor slots (SE2 follow-up): the default cap is 1 (was 2). Grilled adds 2 slots and 1 shank of saturation. Skewers
+  and meats take the same flavors; sugar is dropped from that list. Mint is a planned flavor for food_additions.
+- Butcher trades (SE1): as now for now. Every flavor gets recipes in food_additions; butcher tables are tuned then,
+  and some flavors may move or expand to the cook and chef professions.
+- Veggie omelette (DI11): the normal omelette recipe with tomato, beetroot or any pepper in place of its vegetable.
+- Fake Meatloaf (DI14): takes baked cave carrot only.
+- Flavor cap, final: Grilled's saturation is 2 points (1 shank). Salt takes a flavor slot. Grilled takes no slot and
+  raises the cap from 1 to 3. Flavor pair bonuses are removed for 1.4.0; they wait for food_additions, where they may
+  be crafted from 2 seasonings into 2 of a new seasoning with half the effect of each ingredient.
+- Patty food type (DI10): a patty family holds the patties that survive the merge, meat and veggie, and burger recipes
+  accept any of them.
+- Gelatin (DI5): one Gelatin, the block-shaped item (`hostiledelight:refinedgelatin`), made in the Cooking Pot from a
+  slime ball, bone meal and sugar; the Bone Gelatin bottle goes. Its texture gets a palette swap to a pale
+  white-yellow (the owner picks the palette before it is run). Fruits Delight jello takes gelatin in place of the slime
+  ball.
+- Planters (FM6): no rich planter bone meal boost. Mini melon (FM5): build it; the owner gives the palette or art. The
+  berry-less cake recipe is already gone (BK1). Fertile Soul Soil (FM9) is left for last (Nether content, low
+  priority).
+- Endermite meat (HD2): only Mite Crust is the meat drop and ingredient. The End food texture tweaks must account for
+  the Mite Crust texture in every recipe that takes endermite meat.
+- Ender Cream (HD3): 55 XP points, flat. Its cookie (HD4) is renamed Ender Cream Cookie, joins the cookie family and
+  gives about 1.5x the cream's XP per bake, divided among the cookies produced.
+- Wild crop ground (FM13): when spawning, cabbages and sea beets may turn stony blocks under them into gravel, and
+  pineapples may turn dirt-type blocks under them into sand.
+- Mite Crust (HD2 follow-up): drops only from knife kills; recipes take the plain crust, no cooked item. Fertile Soul
+  Soil (FM9) is decided with the nether_soil update.
+- Guardian foods (CD2): Ocean's and Oceanic Delight share no dishes; both knife-kill drops (slab and eye) stay.
+
+### 4.17 Mini crop art (approved by the owner, 2026-12-26)
+
+Art only; nothing is in the pack yet. Rows: melons-and-stems #1 (cantaloupe stem), farming/crops #25 (mini melon),
+melons-and-stems #4 (mini pumpkin). Previews are in `textureswapper/eval/mini_melon/` and
+`textureswapper/eval/mini_pumpkin/` (git-ignored, so the recipes below are the record; each was rerun and matched its
+preview pixel for pixel on 2026-12-26).
+
+All swaps are `textureswapper/palette_swap.py --mode even SOURCE PALETTE OUT`, plus the flags listed. Sources and
+palettes are extracted unchanged from the installed mods, vanilla and Fancy Crops v1.2 (the enabled resource pack).
+`stem_game` is the one exception: Fancy Crops `attached_pumpkin_stem` multiplied by the game's stem tint `#e0c71c`
+(made by a short script; the owner picked this palette from the preview).
+
+| Output | Source | Palette | Extra flags |
+|---|---|---|---|
+| Cantaloupe stem | Fancy Crops `pumpkin_stem` | Fancy Crops `attached_melon_stem` | `--hue-shift -22 --sat-shift 0 --val-shift 0.0` |
+| Cantaloupe attached stem | Fancy Crops `attached_pumpkin_stem` | Fancy Crops `attached_melon_stem` | same as above |
+| Mini cantaloupe leaves (paler) | Delightful `cantaloupe_plant` | Delightful `cantaloupe_side_small` | `--preserve 0.6` |
+| Mini melon young fruit | Delightful `cantaloupe_medium` | vanilla `melon_side` | - |
+| Mini melon seeds | Delightful `cantaloupe_seeds` | vanilla `melon_seeds` | - |
+| Mini pumpkin leaves | Delightful `cantaloupe_plant` | `stem_game` | `--palette-exclude '#c1920b,#926a06,#a07d08' --palette-tol 4` |
+| Mini pumpkin side (plant 3, fruit) | vanilla `melon_side` | vanilla `pumpkin_side` | - |
+| Mini pumpkin top (all sizes) | vanilla `melon_top` | vanilla `pumpkin_top` | - |
+| Mini pumpkin side (plant 2) | vanilla `melon_side` | vanilla `pumpkin_side` | `--palette-exclude '#8e4d0e' --palette-tol 0` |
+| Mini pumpkin seeds | Delightful `cantaloupe_seeds` | vanilla `pumpkin_seeds` | - |
+
+Model use:
+
+- **Cantaloupe stem:** the Fancy Crops `pumpkin_stem_fruit` shape and `stem_growth0` to `7`, with the tint index
+  removed.
+- **Mini melon:** plant stages 0 and 1 and the leaves of stages 2 and 3 are Delightful's current
+  `cantaloupe_plant`; the fruit is the existing `delightful:mini_melon`.
+- **Mini pumpkin:** Delightful's four `cantaloupe_plant` stage models and its `cantaloupe` block model for the fruit.
+  Plant 2 is a smaller plant 3: its 6x6x6 cube takes a 6x6 area of the plant 2 side (from pixel 5,9) and of the top
+  (from pixel 5,5), by model UVs. Do not ship separate 6x6 texture files (not a power of two).
+
+Each approved preview PNG also carries its recipe in a `recipe` text field (read with Pillow:
+`Image.open(path).text`); a plain file copy keeps it, re-saving in an image editor may drop it.
+
+When a build session adds these to the pack, each texture gets its `sources.csv` row.
+
+### 4.18 Food family sheet, blanks (owner, 2026-12-27)
+
+- Golden means a food with a resource added to it that gives a new effect; the resource need not be gold. Gilded is a
+  golden with more resources for a better effect.
+- The 29 blank rows of [food_family_review.csv](food_family_review.csv) are filled in its `your_change` column.
+- Fish oil is a cooking oil (`ingredient/sauce`); it becomes a flavor in food_additions.
+- Magma gelatin is a sweet; its recipe is reviewed in food_additions.
+- Sweet berry meatballs are glazed meat (family `meat/cooked`, which holds glazed cuts).
+
+### 4.19 Honey, seafood, meal and caviar drafts (owner, 2026-12-27)
+
+Sheets: [food_drafts](todo/food_drafts/). Rows `food-tuning #80` to `#83`.
+
+- Honey: the drafted baked and dry recipes take a honey bottle or honeycomb; glazes (glazed porkchop, maple glazed
+  bacon, honey fried kelp, honey waffle) stay liquid honey.
+- Seafood effects, by ingredient: salmon and cod give Speed 5 s; shrimp Dolphin's Grace 15 s; kelp Water Breathing
+  5 s; guardian Water Breathing 30 s and Regeneration 5 s; caviar Regeneration 15 s; nether sushi Fire Resistance
+  15 s; crab Resistance 15 s; sea pickle Night Vision 15 s; squid Water Breathing 15 s. A food with several of these
+  ingredients gets each effect. Chopsticks lengthen effects 1.5x (already the built value).
+- Meals are meat, fish, veggie or fruit meals, decided in that order by what the meal contains. Meals that fit none are
+  marked after the move.
+- Caviar: the five drafted dishes take it as an alternative. food_additions gives foods that optionally take caviar the
+  "rich" flavor.
+- Seafood, later answers: a whole roll gets twice its slice's time; a roll cuts into 3 slices, so slicing is the more
+  efficient way. Fugu gives poison immunity (Alex's Mobs Poison Resistance) 60 s and Water Breathing 15 s.
+- Meals that fit no type form a meal/other family; grilled strider is meat.
+- Ender bamboo rice keeps its recipe (dragon meat stays), so it sorts as a meat meal. The other meals the draft
+  opened take the meals sheet's `open_to` column (not separately confirmed).
+
+## Execution prompt: 1.4.0 cooking and open rows (2026-12-27)
+
+Paste into a new session:
+
+```
+Build, fix and test the 1.4.0 cooking additions and the other 1.4.0 rows that need no design. You may ask me
+questions once, at the start, in one round; after that I am away, so never prompt me again.
+
+Start
+1. python3 tools/session_role.py impl (no other session may be in impl). Read CLAUDE.md, plan_food_farming.md
+   sections 1, 2.1 and 4.15 to 4.19 with its decisions doc, plan_raspberry_pie.md and its decisions doc, the sheets
+   in feature_writeup/todo/food_drafts/, food_family_review.csv, skill scratch-test and its gotchas.
+2. Check that no game JVM runs (redacted ps, CLAUDE.md) and RUNNER.md says idle. Commit the uncommitted docs, rows
+   and sheets in feature_writeup/ by path and push to agent_staging. Leave config/ and tools/ changes alone.
+3. Check each row below against the code before building it; a row already done is closed with evidence. Then ask
+   your one round of questions: only values you cannot build without (for example farming/crops #44 penalty size,
+   #45 which crops, food-tuning #68, the gelatin palette).
+4. Start the resource watch below.
+
+Scope, in this order
+A. Bugs and failed tests: plan_food_farming.md 2.1.
+B. The 2026-12-26 and 2026-12-27 food rulings: 4.15 to 4.19, every line marked 1.4.0 (breads-and-dough #3 to #5,
+   cakes-and-pies #3 and #6, sweets #13, meals, gelatin, patties, flavor cap and grill, enzymes, salads and the
+   foraged tag, Lasagna in the Oven, Kettle drinks, Ender Cream). Mini crops with the approved art in 4.17, one
+   sources.csv row per texture. tools/food_families.py RULES follows the rulings and the two sheets.
+C. Food drafts, rows food-tuning #79 to #83: the family sheet, honey.csv, seafood_effects.csv, meals.csv and
+   caviar.csv, as ruled in 4.18 and 4.19 (your_change and the plan win over a sheet's proposed column).
+   seafood_effects.csv still shows the draft effects and times: replace them with the 4.19 values by ingredient,
+   then apply that to every food it lists or the ingredients cover.
+D. Older food rows with no open question: plan_food_farming.md 1.1, version 1.4.0 only.
+E. Raspberry Pie screens and food values, version 1.4.0 only: raspberry-pie-publish #40, #41, #46, #48, #50, #51,
+   food/types-and-tuning #3, #8, #9, #19, #20, #24, food-tuning #73, then cans/canning #1.
+F. Every other version 1.4.0 row that needs no owner design, art or choice
+   (python3 tools/todo.py find --version 1.4.0 --open). Where unsure, leave it and list it.
+
+Not in scope: any other version key (food_additions, display_delight, drugs, crates_sacks, 1.4.1+ and the rest),
+rows waiting on owner art, food-tuning #85 and #86 (after the texture work), and the older 1.4.0+ test backlog
+beyond rows near what you change. Never draw or recolor a texture without the palette I named.
+
+Order: shared helpers and dicts first; finish a shared jar's edits before building it once. One code-writing agent
+at a time. Per step: build, installToMods, log the rows, commit that step's files by path, push to agent_staging.
+
+Test: write rows for everything built, run them on throwaway servers only (authorized; one game JVM at a time,
+Distant Horizons off unless the row needs it; no client launches). Fix every FAIL or crash, rebuild and rerun it
+and the rows near it until none fails. Client, screen, tooltip and JEI checks go in testing/user_checks.md. Then
+/dumpall, python3 tools/check_all.py and python3 tools/check_all.py --docs.
+
+Resource watch (whole run, with Monitor)
+- Disk: / had 9.8 GB free on 2026-12-27. Keep 8 GB free before every boot, build and dump. To clear space, process
+  old perf/runs folders first (write their reports, then delete the raw data), then delete the oldest, without
+  asking. Keep perf/baselines, this run's folders and anything a run doc links. Never delete saves/, simplebackups/
+  or anything outside test output.
+- Memory: no Gradle while a game is up. If available memory stays under 1.5 GB or swap keeps climbing, stop your own
+  game by pid, find the cause, rerun.
+- Hangs: a boot or row with no log output for 10 minutes is stopped by pid, diagnosed from its log and rerun.
+
+A new question gets the safest default, is written in the plan or its decisions doc, and work goes on. Never take an
+action that loses data.
+
+End: update rows (tools/todo.py), writeups, test lists and the changelog bullets; commit and push. Hand over test
+ids, my looks, unbuilt rows and why, jars not installed, disk cleared, and whether a changelog bullet was added.
+```

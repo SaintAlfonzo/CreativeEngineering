@@ -243,15 +243,15 @@ Scratch queue 2026-11-16: SQ-RC-01 ([recipes_cooking.md](recipes_cooking.md) RC-
 ## 9. Buff family plan (owner draft, scratchpad 2026-11-13, NOT built)
 
 TODO `food/types-and-tuning #24`. Today's effects stay until the owner settles this table. Rule: all effects and
-hunger/saturation are identical inside a family. Sweets and meals gilded rows are still empty (owner has not filled them).
+hunger/saturation are identical inside a family. Sweets and meals gilded rows: owner, 2026-12-26.
 
 | Family | Golden | Gilded |
 |---|---|---|
 | Fruit | Regeneration II 5 s, Speed II 30 s, Nourishment I 30 s | Regeneration III 20 s, Speed III 60 s, Nourishment I 60 s |
 | Veggie | Regeneration II 5 s, Jump Boost II 30 s, Nourishment I 30 s | Regeneration III 20 s, Jump Boost III 60 s, Nourishment I 60 s |
 | Meat and fish | Absorption II 60 s, Resistance II 15 s, Nourishment I 60 s | Absorption IV 120 s, Resistance IV 60 s, Nourishment I 120 s |
-| Sweets | Regeneration II 5 s, Speed II 15 s, Nourishment I 30 s | open |
-| Meals | Regeneration II 5 s, Speed II 15 s, Nourishment I 30 s | open |
+| Sweets | Regeneration II 5 s, Speed II 15 s, Nourishment I 30 s | Regeneration III 20 s, Speed III 60 s, Nourishment I 60 s |
+| Meals | Regeneration II 5 s, Speed II 15 s, Nourishment I 30 s | Regeneration III 20 s, Speed III 60 s, Nourishment I 60 s |
 
 Exception: the golden carrot gives Night Vision instead of Jump Boost (60 s golden, 120 s gilded).
 

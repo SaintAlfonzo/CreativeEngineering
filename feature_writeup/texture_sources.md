@@ -50,6 +50,12 @@ were preview and contact sheets only.
 - Every new or altered texture the pack or its mods use or distribute (human-made, copied or derived) gets a row in
   `sources.csv` in the same session: source file(s) and jar, tool and its arguments, and what it is used for. Rerun
   `python3 tools/texture_provenance.py --write` after adding or changing textures.
+- Recipe in the file (owner, 2026-12-26): a texture is approved when its `sources.csv` row has status `ok`, and written
+  up when that row names its source and tool. `texture_provenance.py --write` then stores both in the PNG's `recipe`
+  metadata (pixels unchanged); any repo PNG named in `source` that has a recipe is nested, so steps chain. It covers rows
+  added or changed after commit b34a3e607; older textures are the backfill row under Texture Tooling. By hand:
+  `python3 textureswapper/recipe_tex.py show|set|sync`. Machine paths and email addresses are refused. An image editor
+  may drop the field; the next `--write` restores it from the row.
 - Enforced since 2026-12-01: `texture_provenance.py --commits` (check_all `texture_rows`, git only) FAILs when a texture
   under `development/` or `kubejs/assets/` added or changed after commit 819129056 has no row. Older textures: pixel
   copies are covered by the ledger's match; the rest were backfilled (240 rows, notes "backfill 2026-12-01", source by
