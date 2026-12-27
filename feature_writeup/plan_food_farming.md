@@ -916,65 +916,150 @@ Sheets: [food_drafts](todo/food_drafts/). Rows `food-tuning #80` to `#83`.
   `potions/potions #7` Speed II + roadrunner feather -> Fleet-Footed, Jump Boost + dried banana -> Climbing, which keeps
   Jump Boost I.
 
-## Execution prompt: 1.4.0 cooking and open rows (2026-12-27)
+### 4.21 Meal ingredient slots and soup names (owner, 2026-12-27)
 
-Paste into a new session:
+`dishes/meals #66` (built): stew has meat (fish counts), soup does not; endermite dishes are soups; Noodle Soup is Pork
+Stew. `dishes/meals #21` (not built), per dish in [meal_ingredient_audit.csv](meal_ingredient_audit.csv) column
+`proposal`. Ingredients a dish is named after stay fixed.
+
+- Any meat: Cactus Chili, Blazing Chili, Ghostly Chili, Sinigang, Pumpkin Stew, Pad Thai. Any fish: Glowing Ink Pasta.
+  Tea Curry, Hearty Lunch and Ender Bamboo Rice keep their meat.
+- Unnamed carrot, potato, beetroot and turnip slots take any root vegetable (potato, carrot, beetroot, sweet potato,
+  turnip; one new pack tag).
+- Salads only: cabbage slots take any salad green (`#forge:salad_ingredients`). Other base flavors (onion, tomato,
+  garlic, kelp) stay.
+- Cornbread Stuffing and Grilled Salmon take any berry. Adzuki Curry keeps banana and pumpkin slice as fruit.
+- Fruit Salad: 1 tree fruit, 2 sliced fruit, 2 berries, 1 vine fruit, bowl (craft and assembly). Tree: apple, pear,
+  peach, persimmon, fig, mango, mangosteen, lychee, banana, whole orange and lemon. Vine: every grape, kiwi.
+- Newer than the `meals.csv` `open_to` column (4.19) where they touch the same slot; its other openings stand (Pad
+  Thai pepper, Adzuki Curry pumpkin to any vegetable, zucchini in Rice and Vegetables, the mushroom slots).
+
+## Build plan: 1.4.0 cooking, for a runner (2026-12-27)
+
+Owner, 2026-12-27: building stops; every current build plan is merged here for a runner to take over. It merges the
+owner's execution prompt of 2026-12-27 (git `840e4ff15`), the 1.4.0 build run's handover and audits, and the
+`dishes/meals #21` build notes. Nothing below was built, installed or tested unless it says so.
+
+### R1. Start
+
+1. `python3 tools/session_role.py impl` (no other session in impl). Read CLAUDE.md; sections 1, 2.1 and 4.15 to 4.21
+   here with the decisions doc; [plan_raspberry_pie.md](plan_raspberry_pie.md) and its decisions doc; the sheets in
+   [food_drafts](todo/food_drafts/) and [food_family_review.csv](food_family_review.csv); skill `scratch-test`.
+2. No game JVM and RUNNER.md idle before any Gradle run, boot or dump; never stop another session's JVM.
+3. Review wave 1 (R3).
+4. Questions: the one round of the 2026-12-27 run is used up (4.20). Take the safest default, write it here or in the
+   decisions doc, and go on. Never take an action that loses data.
+
+### R2. Scope and order
+
+A. Bugs and failed tests (2.1). B. Food rulings of 4.15 to 4.21 marked 1.4.0. C. Food drafts, `food-tuning #79` to
+`#83`. D. Older food rows with no open question (1.1). E. Raspberry Pie screens and food values:
+`raspberry-pie-publish #40, #41, #48, #50, #51`, `food/types-and-tuning #3, #8, #9, #19, #20, #24`,
+`food-tuning #73`, then `cans/canning #1`. F. Every other version 1.4.0 row that needs no owner design, art or choice
+(`python3 tools/todo.py find --version 1.4.0 --open`); where unsure, leave it and list it.
+
+Not in scope: other version keys (food_additions, display_delight, drugs, crates_sacks, 1.4.1+), rows waiting on owner
+art, `food-tuning #85` and `#86`, the older 1.4.0+ test backlog beyond rows near a change. Never draw or recolor a
+texture without the palette the owner named.
+
+Rows checked against the code on 2026-12-27 (read-only; verify each line before editing):
+[audit_B](todo/cooking_1_4_0/audit_B.md) (rulings 4.15 to 4.19), [audit_D](todo/cooking_1_4_0/audit_D.md) (older food
+rows), [audit_E](todo/cooking_1_4_0/audit_E.md) (Raspberry Pie, food values, cans),
+[audit_F](todo/cooking_1_4_0/audit_F.md) (other 1.4.0 rows, BUILD rows grouped by jar). Paths in them that start
+`<scratchpad>` were temporary helpers and are gone or going. From 2.1 only `largecontent/mod-additions #21` still
+fails, and its test is stale (86 recipes, not 95; 88 once the two Kettle drinks of `food/drinks #7` are in);
+`cooking/kitchen #35` is fixed and waits on the owner's play check.
+
+### R3. Wave 1: half done, uncommitted, unchecked
+
+Scope: the patties bug (`patties.js` swapped wide meat tags, about 41 recipes lost steak), patty family and Loaded
+Hamburger -> Loaded Burger only, `breads-and-dough #1` to `#5`, the R5 sourdough knife conflict, `dishes/meals #29`,
+`baking/baked-goods #1` and `#10`. Which of these are finished is unknown. The changed scripts pass `node --check`;
+nothing else was checked. It is in the shared working tree only: `git status --short -- development kubejs tools`.
+Untracked parts: `swaps/merges_moredelight_vintagedelight.json`, `kubejs_startup/create_factory/factory_items.js`,
+`miners_delight/names.js` (KubeJS assets), `creativedelight/sandwiches.js`. Not part of it: the three cucumber dough
+and noodle PNGs, `config/`, `d5_images`, `d6_images`, RUNNER.md. It added these `item_dict.js` keys, to reuse:
+`t_onion_any`, `t_garlic_any`, `t_cooked_bunfungus`, `t_cooked_squid`, `t_raw_insect_meat`, `t_cooked_insect_meat`,
+`t_baked_cave_carrot`, `t_sandwich_loaf`, `t_bread_slices`.
+
+First job: review the diff against audit_B, finish what is missing, check that no two foods share a grid or an
+assembly start plus first step, run `check_all --fast --changed --code`, commit by path.
+
+### R4. Waves
+
+One code-writing agent at a time; shared dicts and helpers first; each shared jar built once per batch.
+
+1. Wave 1 (R3).
+2. Scripts (audit_B): Lasagna in the Oven, Veggie Meatloaf (`meals #68`, `#70`), gelatin merge and jello, honeycomb
+   (`#22`, `#80`), foraged / nut / greens tags and both salads, veggie omelette, meals opened (`#82`) together with
+   `dishes/meals #21` (R5), caviar (`#83`, ONE slot only), candy pot recipes (`sweets #13`), cake and pie leftovers
+   (R14, R20, R24, R28), Mite Crust and Ender Cream, enzymes item, recipes and vinegar (texture recipe in 4.20; needs a
+   `sources.csv` row).
+3. Kettle drinks (`drinks #25`, `food/drinks #7`), `drinks #19`, `food/drinks #13`.
+4. Creative Delight Java: flavor cap 1 -> 3, salt slot, Grill any meat (also `config/creativedelight-common.toml` and
+   `configs_edited`); slices from placed blocks; End crops need tilled End Stone for planting and growth only; wild
+   crop soil and FM13; mini melon, mini pumpkin, cantaloupe stem and eaten levels as one build (art in 4.17); village
+   farms FM8; `crops #44` is in Creative Atmosphere.
+5. Food values: a generator for soups (1.5x ingredients, 6 to 14) and skewers (1.2x, raw half) that records base values
+   once so a rerun does not compound; cultures as raw chicken, pot yield 2; golden and gilded sets and the generated
+   Comfort / Nourishment table that overwrites Nourishment later; always-eat flags (`mod-integration #108`); seafood
+   effects by ingredient (4.19 values, the sheet's times are stale; all 32 foods in audit_E); Fried Dragon Egg 60 s;
+   Steady (`food-tuning #68`) is in Creative Common and Creative Atmosphere.
+6. Raspberry Pie jar: `#40`, `#41`, `#42` with `#44`, `#45`, `#48`, `#50`, `#51`, `#54`.
+7. Older food rows (audit_D): hostile rows in the order `#50`, `#44`, then `#43`, `#45`, `mod-integration #107`.
+8. `tools/food_families.py` RULES (R27, R31, both sheets), one dump, then `gen_can_types.py` once for all can rows,
+   `cans/canning #1`.
+9. audit_F BUILD rows, jar by jar.
+10. Test rows, runs, fixes, `/dumpall`, `check_all`, `check_all --docs`, writeups, test lists, changelog, hand-over.
+
+### R5. Notes for `dishes/meals #21`
+
+- `R.replaceInput` swaps every slot that CONTAINS the old item (KubeJS 1902.6 ignores its exact flag): replacing
+  carrot also wipes `#forge:vegetables` and soup-veggie slots. Remove the recipe by id and re-add it with
+  `R.fdCooking` / `F.*` keeping time, XP, container and count. Audit_B's "replaceInput by output" for `#82` has the
+  same fault wherever a broader slot holds the old item.
+- Script-added recipes are changed where they are written (the dish's `i.` key under `kubejs/data/creativedelight/`),
+  including assemblies and heatless crafts. Slice and Dice mixing copies follow by themselves.
+- Recipe inputs, time and XP: mod jars (also nested jars and `packs/`), and `upstream/oceanic_delight-1.0.1-forge-1.19.2.jar`
+  for Oceanic Delight. Final inputs: `kubejs/exported/food/recipes.json`.
+- New dict keys for the root, tree fruit and vine fruit tags need a Creative Common rebuild.
+- Heatless baked potato slots already take sweet potato; leave them unless `meals.csv` opens them.
+- Check the new recipes against each other and the dump for two recipes with the same inputs on one station.
+
+### R6. Rules for build agents
+
+- Recipes only through `global.NCH`, tags through `global.tags`, ids through dict keys; extend a helper that lacks
+  something. CD server scripts: `kubejs/data/creativedelight/kubejs/<mod>/`. Startup scripts and Java:
+  `development/creativeDelight/src/main` (`members/` for ports). Shared dicts and helpers: `development/creativeCommon`.
+- Never delete an item id without a swap entry. Build agents do not commit or edit rows, changelog or writeups; the
+  runner does, per step: build, `installToMods`, log the rows, commit that step's files by path, push to
+  `agent_staging`. Each build agent returns per row built / partial / not built, files, defaults taken, jars to
+  rebuild and exact test lines.
+
+### R7. Open, safest default in the audits (not ruled)
+
+Lunchbox tiers (`items/storage-and-item-loss #14`), Comfort / Nourishment by form (`textures/food #5`), rotten flesh
+list (`creative-delight-members #3`), the OWNER rows of audit_F. `food-tuning #15` stays blocked on
+`jei/jei-ordering #2`.
+
+### R8. Test and resource watch
+
+Write rows for everything built; run them on throwaway servers only (authorized; one game JVM at a time, Distant
+Horizons off unless the row needs it; no client launches). Fix every FAIL or crash and rerun it and the rows near it.
+Client, screen, tooltip and JEI checks go in `testing/user_checks.md`.
+
+- Disk: keep 8 GB free before every boot, build and dump (about 9.0 GB free 2026-12-27 13:30). Process old
+  `perf/runs` folders first (write reports, then delete raw data), then delete the oldest, without asking;
+  `perf/sessions/r1224` holds about 4 GB with no `summary.md`. Keep `perf/baselines`, this run's folders and anything a
+  run doc links. Never delete `saves/`, `simplebackups/` or anything outside test output.
+- Memory: no Gradle while a game is up; under 1.5 GB available or climbing swap, stop your own game by pid.
+- Hangs: a boot or row with no log output for 10 minutes is stopped by pid, diagnosed and rerun.
+
+End: update rows, writeups, test lists and the changelog bullets; commit and push. Hand over test ids, owner looks,
+unbuilt rows and why, jars not installed, disk cleared, and whether a changelog bullet was added.
+
+### R9. Prompt for the runner
 
 ```
-Build, fix and test the 1.4.0 cooking additions and the other 1.4.0 rows that need no design. You may ask me
-questions once, at the start, in one round; after that I am away, so never prompt me again.
-
-Start
-1. python3 tools/session_role.py impl (no other session may be in impl). Read CLAUDE.md, plan_food_farming.md
-   sections 1, 2.1 and 4.15 to 4.19 with its decisions doc, plan_raspberry_pie.md and its decisions doc, the sheets
-   in feature_writeup/todo/food_drafts/, food_family_review.csv, skill scratch-test and its gotchas.
-2. Check that no game JVM runs (redacted ps, CLAUDE.md) and RUNNER.md says idle. Commit the uncommitted docs, rows
-   and sheets in feature_writeup/ by path and push to agent_staging. Leave config/ and tools/ changes alone.
-3. Check each row below against the code before building it; a row already done is closed with evidence. Then ask
-   your one round of questions: only values you cannot build without (for example farming/crops #44 penalty size,
-   #45 which crops, food-tuning #68, the gelatin palette).
-4. Start the resource watch below.
-
-Scope, in this order
-A. Bugs and failed tests: plan_food_farming.md 2.1.
-B. The 2026-12-26 and 2026-12-27 food rulings: 4.15 to 4.19, every line marked 1.4.0 (breads-and-dough #3 to #5,
-   cakes-and-pies #3 and #6, sweets #13, meals, gelatin, patties, flavor cap and grill, enzymes, salads and the
-   foraged tag, Lasagna in the Oven, Kettle drinks, Ender Cream). Mini crops with the approved art in 4.17, one
-   sources.csv row per texture. tools/food_families.py RULES follows the rulings and the two sheets.
-C. Food drafts, rows food-tuning #79 to #83: the family sheet, honey.csv, seafood_effects.csv, meals.csv and
-   caviar.csv, as ruled in 4.18 and 4.19 (your_change and the plan win over a sheet's proposed column).
-   seafood_effects.csv still shows the draft effects and times: replace them with the 4.19 values by ingredient,
-   then apply that to every food it lists or the ingredients cover.
-D. Older food rows with no open question: plan_food_farming.md 1.1, version 1.4.0 only.
-E. Raspberry Pie screens and food values, version 1.4.0 only: raspberry-pie-publish #40, #41, #46, #48, #50, #51,
-   food/types-and-tuning #3, #8, #9, #19, #20, #24, food-tuning #73, then cans/canning #1.
-F. Every other version 1.4.0 row that needs no owner design, art or choice
-   (python3 tools/todo.py find --version 1.4.0 --open). Where unsure, leave it and list it.
-
-Not in scope: any other version key (food_additions, display_delight, drugs, crates_sacks, 1.4.1+ and the rest),
-rows waiting on owner art, food-tuning #85 and #86 (after the texture work), and the older 1.4.0+ test backlog
-beyond rows near what you change. Never draw or recolor a texture without the palette I named.
-
-Order: shared helpers and dicts first; finish a shared jar's edits before building it once. One code-writing agent
-at a time. Per step: build, installToMods, log the rows, commit that step's files by path, push to agent_staging.
-
-Test: write rows for everything built, run them on throwaway servers only (authorized; one game JVM at a time,
-Distant Horizons off unless the row needs it; no client launches). Fix every FAIL or crash, rebuild and rerun it
-and the rows near it until none fails. Client, screen, tooltip and JEI checks go in testing/user_checks.md. Then
-/dumpall, python3 tools/check_all.py and python3 tools/check_all.py --docs.
-
-Resource watch (whole run, with Monitor)
-- Disk: / had 9.8 GB free on 2026-12-27. Keep 8 GB free before every boot, build and dump. To clear space, process
-  old perf/runs folders first (write their reports, then delete the raw data), then delete the oldest, without
-  asking. Keep perf/baselines, this run's folders and anything a run doc links. Never delete saves/, simplebackups/
-  or anything outside test output.
-- Memory: no Gradle while a game is up. If available memory stays under 1.5 GB or swap keeps climbing, stop your own
-  game by pid, find the cause, rerun.
-- Hangs: a boot or row with no log output for 10 minutes is stopped by pid, diagnosed from its log and rerun.
-
-A new question gets the safest default, is written in the plan or its decisions doc, and work goes on. Never take an
-action that loses data.
-
-End: update rows (tools/todo.py), writeups, test lists and the changelog bullets; commit and push. Hand over test
-ids, my looks, unbuilt rows and why, jars not installed, disk cleared, and whether a changelog bullet was added.
+Run feature_writeup/plan_food_farming.md, "Build plan: 1.4.0 cooking, for a runner". Never prompt me.
 ```
