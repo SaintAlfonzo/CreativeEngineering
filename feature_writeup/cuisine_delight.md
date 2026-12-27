@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Cuisine Delight and other cooking minigame mods: overlap and integration report
 
-Written 2026-12-16; investigation only, nothing built. TODO row `mod-integration #209`; the wish behind it is
+Written 2026-12-16; **closed: install nothing** (D93 a, owner, 2026-12-16, R88 in
+[plan_scratchpad_1214.md](plan_scratchpad_1214.md)). TODO row `mod-integration #209`; the wish behind it is
 `kitchen #45` (optional minigames at the existing stations, pinned by R54). Main jar: `cuisinedelight-1.0.1.jar` (mod id
 `cuisinedelight`, Forge 1.19.2, 2023-09-06), LGPL-2.1 on [GitHub](https://github.com/Minecraft-LightLand/Cuisine-Delight), Modrinth and
 CurseForge; the jar itself still says "All rights reserved". No port is needed to load it. Short names: **Cuisine** and, for Hands-On
@@ -23,7 +24,7 @@ switched off), but it is for 1.20.1 and newer and a port would be very large. Re
 | Overlap: fried rice, pasta, skillet | 2 | 6 rows |
 | Conflicts with pack systems: food values, cans, flavors, comfort | 2 | 4 |
 | Fold-in steps, only if Cuisine is installed | 4 | 9 steps |
-| Decision | 5 | D93 open |
+| Decision | 5 | D93 answered: a, no new mod; the `kitchen #45` design starts from Cuisine's skillet rules when unpinned |
 | Tests | 8 | CUD-01 to CUD-06 drafted |
 
 - Dependencies: Farmer's Delight 1.2.3 or newer and L2 Library 1.9.4 or newer. The pack has both (L2 Library 1.9.7 inside Fruits
@@ -133,7 +134,7 @@ Options and answer: [plan_scratchpad_1214_decisions.md](plan_scratchpad_1214_dec
 
 ## 6. File map (planned)
 
-None until D93 is answered. A skillet game would live in Creative Delight, with Cuisine's LGPL-2.1 notice on any code taken from it.
+None: D93 a installs nothing. A skillet game would live in Creative Delight, with Cuisine's LGPL-2.1 notice on any code taken from it.
 
 ## 7. Offline checks (once built)
 
@@ -152,4 +153,5 @@ For D93 c; with D93 a the design of `kitchen #45` writes its own.
 
 ## 9. History
 
+- 2026-12-26: D93 answered (R88): install nothing; status lines corrected.
 - 2026-12-16: investigation written, nothing built (`mod-integration #209`).

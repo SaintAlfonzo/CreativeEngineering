@@ -1,6 +1,6 @@
 # Cold Sweat: overlap and integration report
 
-Written 2026-12-02; investigation only, nothing built. Jar `disabledmods/ColdSweat-2.4.5.jar` (mod id `cold_sweat`,
+Report written 2026-12-02; **built since and in test** (see Scope below). Jar `mods/ColdSweat-2.4.5.jar` (mod id `cold_sweat`,
 Forge 1.19.2), license GPL-3.0 (its `mods.toml` says "GNU General Public License v3.1", a
 version that does not exist; read as GPL-3.0, to confirm against the upstream repository), so a fork is allowed, but none is needed: the jar runs
 on 1.19.2 as is and every change below is config or data. Short name in this file: Cold Sweat. Test prefix `CSW-`.
@@ -25,18 +25,18 @@ Cold Sweat's temperature rules is in [creative_elements.md](creative_elements.md
 | Inventory: 30 items, 8 blocks + 1 fluid, 1 entity, 4 effects, 2 potions, 28 data recipes + 2 brewing, 14 loot tables, 3 loot modifiers, 3 biome modifiers, 21 advancements | section 1, 3 | read |
 | Upstream bugs and oddities B1-B5 | 3.6 | found, none fixed |
 | Overlap: 2 duplicate items (goat fur, hoglin hide), 1 parallel armor line (Wardrobe), seasons, water freezing, ice melting, ice drops, sleep, mob drops and spawns | section 2 | read |
-| Fold-in, 18 steps | section 4 | planned |
-| Decisions D1-D14 | section 5 | moved to the plan |
+| Fold-in, 18 steps | section 4 | built and reworked; what is built is in section 7, status in the TODO rows |
+| Decisions D1-D14 | section 5 | moved to [plan_cold_sweat.md](plan_cold_sweat.md) |
 | Tests CSW-01 to CSW-246 (and headless CSW-H01 to CSW-H65, defined in `tools/temperature_test`) | section 8 | snow tests SRM-33 to SRM-45 in snow_real_magic.md |
 
-- **Jar:** `ColdSweat-2.4.5.jar`, 1456 files, in `disabledmods/` since 2026-11-13. Never loaded in this instance: no
-  `config/coldsweat/`, no log lines.
+- **Jar:** `ColdSweat-2.4.5.jar`, 1456 files, in `mods/`. When the report was written it was in
+  `disabledmods/` and had never been loaded.
 - **Dependencies:** Forge 43+ and Minecraft 1.19.2 only. Optional hooks for installed mods: Create, Curios, Immersive
   Engineering, Serene Seasons, Supplementaries, Biomes O' Plenty, Terralith (biome table), Legendary Tooltips, Iceberg.
   Ships a KubeJS plugin (`kubejs.plugins.txt`: temperature events, insulation and modifier registration).
-- **Pack references:** none in `kubejs/`, `development/*/src` or `item_dict.js`. [power_grid.md](power_grid.md)
+- **Pack references (at report time):** none in `kubejs/`, `development/*/src` or `item_dict.js`. [power_grid.md](power_grid.md)
   dropped Power Grid's Cold Sweat compat because the mod was not installed (power_grid.md lines 37 and 373).
-- **Already live:** nothing. The dumps in `kubejs/exported/` (display names 2026-10-20) predate any Cold Sweat load, so
+- **Already live (at report time):** nothing. The dumps in `kubejs/exported/` (display names 2026-10-20) predate any Cold Sweat load, so
   `/dumpall` is step 0 of the fold-in.
 
 ## 1. Overview
@@ -937,6 +937,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
 
 ## 9. History
 
+- 2026-12-26: status lines at the top corrected: the integration is built and in test, the jar is in `mods/`.
 - 2026-12-02: investigation written, nothing built. Jar read from `disabledmods/`, decompiled to
   `DecompiledMods/ColdSweat-2.4.5/src`; prefix `CSW-` added to the prefix index.
 - 2026-12-06: phase 1 of plan_cold_sweat.md built (jar in `mods/`, configs, merges, loot modifier overrides, Ice

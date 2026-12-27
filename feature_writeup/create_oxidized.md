@@ -1,7 +1,8 @@
 # Create: Oxidized (createoxidized): overlap and integration report
 
-Written 2026-11-25; investigation only, nothing built. Jar: `DecompiledMods/createoxidized-forge-1.20.1-1.0.0.jar`
-(Forge 1.20.1, Create 6.0), MIT license, author Mr.Mulle. A port to Forge 1.19.2 / Create 0.5.1 is needed (MIT:
+Report written 2026-11-25; **built since** as the Creative Engineering member `creativeoxidation`, in test
+([plan_creative_oxidation.md](old_plans_need_execute/plan_creative_oxidation.md); rows `mod-integration #28`, `#31` to `#35`). Jar: `DecompiledMods/createoxidized-forge-1.20.1-1.0.0.jar`
+(Forge 1.20.1, Create 6.0), MIT license, author Mr.Mulle. The port to Forge 1.19.2 / Create 0.5.1 was allowed by the license (MIT:
 fork allowed, route `development/backported<Name>`, skill `port`). Short name in this file: **Oxidized**. Not to be
 confused with the installed **Create: Oxidized 0.1.1** (`create_oxidized`, Pyzpre, MIT), a recipe-only jar with the
 same display name; this file calls it **old Oxidized**. Test prefix `OXD-`.
@@ -16,8 +17,8 @@ asks by name; upstream bugs are fixed.
 | Inventory: 0 items, 0 blocks, 2 blockstate properties on 48 block classes, 72 target ids (32 present in the pack), 1 block tag, 312 textures, 21 partial models, 1 config | section 1, 3 | read |
 | Upstream bugs B1 to B4 | section 3.5 | found in code, B3 needs a live check |
 | Overlap: old Oxidized, Create Copper Splashing port, JEI world tabs, Design n' Decor, everythingcopper, Soap | section 2 | 7 rows |
-| Fold-in | section 4 | 14 steps |
-| Decisions | section 5 | D1 to D8 open |
+| Fold-in | section 4 | 14 steps; built by the plan, which replaces section 4 where they differ |
+| Decisions | section 5 | D1 to D8 ruled 2026-11-25 |
 | Tests | section 8 | OXD-01 to OXD-12 drafted |
 
 - Jar: `createoxidized-forge-1.20.1-1.0.0.jar` (a jar, not a decompile; decompiled to the session scratchpad with
@@ -238,5 +239,6 @@ queue rows in [rows/OXD.qb](testing/rows/OXD.qb)).
 
 ## 9. History
 
+- 2026-12-26: status lines at the top corrected: ported as `creativeoxidation`, D1 to D8 ruled.
 - 2026-11-25: investigation written from `createoxidized-forge-1.20.1-1.0.0.jar`, nothing built.
 - 2026-11-25: owner rulings and plan in [plan_creative_oxidation.md](old_plans_need_execute/plan_creative_oxidation.md); the port becomes the Creative Engineering member `creativeoxidation`, with iron rusting recipes added. Section 4 home and namespace superseded by the plan.

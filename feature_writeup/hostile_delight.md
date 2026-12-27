@@ -1,6 +1,8 @@
 # Hostile Delight: inventory, overlaps and integration plan
 
-Investigation written 2026-10-23; **the plan (section 4) is not built** (deep scan 2026-11-02). Pack-wide rules already touch Hostile items: soups and
+Investigation written 2026-10-23; **the plan (section 4) is partly built** (2026-12-26): done and in
+test are the brownies, rotten ham tags, rotten food rules and the Suspicious Bacon and Eggs assembly (`largecontent/mod-additions #46` to
+`#49`), and Frozen Flesh is removed (part of `#44`). Open: the rest of `#44`, and `#43`, `#45`, `#50`, `#51`. Pack-wide rules already touch Hostile items: soups and
 stews in jars (1.1.03), the seven cookies in the Oven (1.1.04), JEED `TODO` placeholders for Dioxide and Collapsing
 ([effects.md](effects.md) F2); CD `hostiledelight/` scripts: sandwiches and burger on any bread (1.1.04), Cooked Rotten Ham / Fried Turtle Egg in furnace, smoker and campfire (the ghast line is out since 2026-12-10, 2.2) (cooking trio, unreleased), B2 recipe removed, food types; since 2026-11-02 Prepared Sea Pickle is a removed item (TODO `dishes/pickles-and-ferments #12`, scratch PASSED r1102b SQ-FCB-01); the D-list below is not untouched ground. Hostile Delight 0.2.2 (`hostiledelight`, MCreator, author
 "SAMSUNG") is a native 1.19.2 build and is already in `mods/` (added 2026-10-23, `mod_sides.md` row, TODO
@@ -28,9 +30,9 @@ This file has three parts, as asked:
 | Mod inventory (68 items + 1 block, 2 effects, 1 potion with splash / lingering / arrow, 74 recipe files, 3 replaced vanilla mob loot tables, 65 advancements, no tags, no worldgen, no entities) | section 2 | reference, from `Hostile_Delight_0.2.2_1.19.2.jar` |
 | Upstream bugs | 2.8 | 12 found; 2 recipes already fail at load in `logs/latest.log` |
 | Overlap list | section 3 | analysis; three mobs shared with End's, Ender's, Ocean's Delight and Upgrade Aquatic |
-| Integration list in build order | section 4 | planned |
-| Decisions for the owner | section 5 | D1 to D16, each with a recommendation and a default |
-| Tests | section 8 | HTD-01 to HTD-31 drafted, none run |
+| Integration list in build order | section 4 | partly built; see the TODO rows above |
+| Decisions for the owner | section 5 | most of D1 to D16 ruled, in 5.1 and 5.2 |
+| Tests | section 8 | drafted; some run on scratch servers, results on the test lines |
 
 - **Jar:** `mods/Hostile_Delight_0.2.2_1.19.2.jar` (`mods.toml` version string says 1.0.0). Decompile with
   `python3 tools/decompile_mod.py <jar> <out dir>` (123 classes; 45 are on-eat procedures).
@@ -533,12 +535,12 @@ Where these differ from 5.1, these apply. Nothing here is built.
 | # | Item | Class | Ruling | Date | Source |
 |---|---|---|---|---|---|
 | H1 | Guardian Ratty: removal list or new recipe | conflict | "drop guardian ratty, use the guardian fillet in any recipes the ratty is currently used for" | 2026-11-25 | AskUserQuestion 2026-11-25 |
-| H2 | D2, which endermite item survives | open | Not ruled: "do an audit of the recipes that use each, then present me with the textures for each ender mite food and their uses" ([sheet](endermite_foods_sheet.png)); pinned as TODO `hostile-delight #1` | 2026-11-25 | AskUserQuestion 2026-11-25 |
+| H2 | D2, which endermite item survives | ruled | Only Mite Crust is the endermite meat drop and ingredient; it drops from knife kills only, recipes take the plain crust, no cooked form (owner, 2026-12-26). Earlier: "do an audit of the recipes that use each, then present me with the textures for each ender mite food and their uses" ([sheet](endermite_foods_sheet.png)); pinned as TODO `hostile-delight #1` | 2026-11-25 | AskUserQuestion 2026-11-25 |
 | H3 | Ender Substance after its ingredients' removal | premise | "keep magic butter and call it ender cream, use ender cream in ender substance, and dragon breath instead of tonic" (Magical Butter leaves the removal list; Dragon Tonic stays on it) | 2026-11-25 | AskUserQuestion 2026-11-25 |
 | H4 | Guardian vanilla cod and fish drops | open | Leave as is: not restored | 2026-11-25 | AskUserQuestion 2026-11-25 |
 | H5 | Spiked Tartare without Guardian Ratty | open | 2 guardian fillets | 2026-11-25 | AskUserQuestion 2026-11-25 |
-| H6 | D6, Ender Cream XP | open | "keep a flat xp value gain on the cream, break down current crafting recipe" (amount not yet ruled) | 2026-11-25 | AskUserQuestion 2026-11-25 |
-| H7 | Magical Butter Cookie | open | Not ruled: "break down all end cookies, crafting recipes, and textures" ([sheet](end_cookies_sheet.png), local and untracked) | 2026-11-25 | AskUserQuestion 2026-11-25 |
+| H6 | D6, Ender Cream XP | ruled | 55 XP points (owner, 2026-12-26). Earlier: "keep a flat xp value gain on the cream, break down current crafting recipe" | 2026-11-25 | AskUserQuestion 2026-11-25 |
+| H7 | Magical Butter Cookie | ruled | Renamed Ender Cream Cookie, in the cookie family; about 1.5x the cream XP per bake, divided among the output (owner, 2026-12-26). Earlier: "break down all end cookies, crafting recipes, and textures" ([sheet](end_cookies_sheet.png), local and untracked) | 2026-11-25 | AskUserQuestion 2026-11-25 |
 | H8 | D8, D16, Ender Substance damage and stack | open | Keep both: 8 void damage, stack 1, with the tooltip and JEI warning | 2026-11-25 | AskUserQuestion 2026-11-25 |
 
 ### 5.3 Endermite items and their uses (2026-11-25, for TODO `hostile-delight #1`)
@@ -619,6 +621,7 @@ All three raw items are cabbage roll ingredients. The pack's End barbecue stick 
 
 ## 9. History
 
+- 2026-12-26: status lines corrected to partly built; H2, H6 and H7 rulings of 2026-12-26 recorded in 5.2.
 - 2026-10-23: investigation and plan written (inventory from the jar and decompiled code, overlap search against the
   2026-10-20 name dump and the four other 2026-10-23 jars, 12 upstream bugs, D1 to D16; later the same day: counts corrected, B12 added). Nothing built.
 - 2026-10-31: scratchpad notes translated into TODO rows (ghast foods removal added to `largecontent/mod-additions #6`). No code changed.
