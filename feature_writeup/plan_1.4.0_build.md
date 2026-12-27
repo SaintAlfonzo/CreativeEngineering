@@ -63,20 +63,38 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B38 | `creative-brewing #5` | Keg ferments while unloaded; "keg times increased to match similar wine times, wehere multiple days may be needed to brew" |
 | B39 | `food-tuning #85`, `dishes/meals #66` | Unpinned: "these should have been audited and address already". Stew has meat or fish, soup does not: chicken, corn and guardian are stews, mushroom is soup; guardian stew is only the feast and the Guardian Soup item is removed |
 | B40 | `mod-integration #146`, `largecontent/mod-additions #7` | Add both: remove the bear dust; Miner's overlap review and cave carrot rates |
+| B41 | `food/types-and-tuning #1` | Raw chicken also has a 10 % chance of Poison I 5 s |
+| B42 | `largecontent/mod-additions #5`, `creativedelight/members #6` | Report of what is left to merge; nothing changed |
+| B43 | `dishes/ocean #6` | Recipe list only (the caviar recipes of food plan 4.19 are still built) |
+| B44 | `baking/baked-goods #2`, `dishes/ingredients #9` | Build all with copied art; the art is replaced in a new 1.4.0 row |
+| B45 | `blocks/new #12` (A1) | Existing Rare Ice blocks become vanilla ice |
+| B46 | `food/types-and-tuning #1` (A2) | Raw fish lose Hunger, pufferfish keeps its vanilla effects |
+| B47 | `items/jars #2` (A3) | All dusts = `#forge:dusts` plus gunpowder; redstone, glowstone and gunpowder glow slightly |
+| B48 | `food-tuning #85` (A4) | Endermite dishes stay soups, Bone Broth keeps its name, Pufferfish Broth becomes a stew |
+| B49 | `creative-brewing #5` (A5) | The run picks the new keg times and lists them |
+| B50 | seafood effects | "only apply seafood effects to dedicated prepared seafood meals using raw fish, lobster behaves as crab"; meaning dishes served raw only (sushi, rolls and the like) |
+| B51 | burnt meat, flavors | "use burn skewer as burnt meat, rename to burnt food and add a low compost value". "Only combinations wait" (food additions): the limit of 3 and the salt slot are built, "salt should be built to occupy one of the flavor slots like any other flavor", combining pairs stay as today; Grill any meat is built |
+| B52 | farming | "all melon/pumpkin/cantalope plants grow on farmland, wild keeps current rules. all mini cut into 4 slices and can be crafted from 4 slices" |
+| B53 | `largecontent/mod-additions #14` | "dont change roll medley recipes" |
+| B54 | food values | As audit E describes; "kebabs and bibimbap are removed from pack": kebab wrap, kebab sandwich and bibimbap removed, stacks become nothing (owner accepts that this cannot be undone) |
+| B55 | golden food | Family tag only on Blazing Apple, Glowing Apple, Copper Carrot. "vanilla glistering is renamed to golden, existing golden slice is renamed to gilded". Blazing Apple: 1.5x a plain apple's food values and Fire Resistance 3 min |
+| B56 | drinks | Subtypes of audit B plus a lemonade family; smoothie and soda work waits for food additions (`sweets #10` moves there) |
+| B57 | small numbers | Enzyme vinegar 6 per craft; ghost pepper Rage Aura 10 s; iron tool break sound on opening a full can; canned salads take vinegar |
+| B58 | Raspberry Pie screens | Ladder cell icons as in audit E; no joke line |
+| B59 | `food-tuning #68` | Steady "cancels all but slowness": every slowdown of audit E's table and left-out list, honey jumps included |
+| B60 | audit F numbers | Skyland cows 3x; Floralench bushes slow like wild crops; squid 0.75; waystone list 85 %; phantoms flee within 16 blocks and despawn after 10 s (config) |
+| B61 | `creative-compat-publish #49` | The run picks a shade per color name, config editable, a screenshot per biome |
+| B62 | `mobs/tweaks #20` | The hummingbird feeder also accepts honey |
 
 Ruled earlier and part of this run: `alcohol/vineryport #29`, `gear/shields #3`, `gameplay/misc #9` (renaming goes in
 the grindstone, `gear-tuning #6`), `misc-gameplay #5` (End only), `potions/potions #7` (the two brews of food plan 4.20).
 
 ## Agent defaults (unconfirmed)
 
-- A1: B27 existing Rare Ice blocks in worlds become vanilla ice through a swap, so removing the mod leaves no holes.
-  Items a Rare Ice block held are not carried over.
-- A2: B34 also takes Hunger off raw fish that have it today; pufferfish keeps its vanilla effects.
-- A3: B37 "all dusts" is `#forge:dusts` plus gunpowder; redstone, glowstone and gunpowder glow slightly in the jar.
-- A4: B39 endermite dishes stay soups (2026-12-27 ruling of `dishes/meals #66`); broths keep their names. The dump of
-  2026-12-27 still shows Chicken, Corn, Pumpkin, Bat, Shulker, Calamari, Caviar Noodle and Noodle Soup, Endermite Stew
-  and `hostiledelight:guardiansoup`: check each against its recipe, rename or remove, and list the changes.
-- A5: B38 the run lists old and new keg times with the wine time each one follows.
+None open. A1 to A5 are rulings B45 to B49. Where an audit or the food plan differs from a ruling here, the ruling
+wins; audit defaults no ruling names stand as written there.
+
+- A6: B50 "served raw" includes rolls with kelp or sea pickle; the run lists every food that gets or loses an effect.
 
 ## Order
 
@@ -89,11 +107,11 @@ ruled above join the step of the jar they touch.
 | 1 | Wave 1 of the food plan (R3): review the uncommitted diff, finish, check, commit | agent | no | not run | none |
 | 2 | Food plan R4 wave 2 (scripts) and audit F BUILD 1; rulings that need no jar: B6 to B11 worldgen data, B13, B14 | agent | no | not run | step 1 |
 | 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java) | agent | no | not run | step 1 |
-| 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B22 renders, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38 | agent | no | not run | step 3 |
+| 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B22 renders, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38, B41, B44, B48, B50 to B57, B59, B62 | agent | no | not run | step 3 |
 | 5 | Raspberry Pie (R4 wave 6), B30 | agent | no | not run | step 3 |
-| 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust) | agent | no | not run | step 3 |
+| 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust), B59 to B62 | agent | no | not run | step 3 |
 | 7 | Food families, one dump, can types (R4 wave 8) | agent | no | not run | steps 2, 4, 5 |
-| 8 | Lists and proposals for the owner: B5, B13 leaf list, B14 report, B15 books, B22 renders, B24 changes, B25 table, B38 keg table, B39 renames, B40 overlap review, audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
+| 8 | Lists and proposals for the owner: B5, B13 leaf list, B14 report, B15 books, B22 renders, B24 changes, B25 table, B38 keg table, B39 renames, B40 overlap review, B42 report, B43 caviar list, audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
 | 9 | Server runs, then client runs, fix and retest until none fails; perf last and alone | agent | no | not run | steps 2 to 7 |
 | 10 | Final `/dumpall`, `check_all`, `check_all --docs`, writeups, test lists, user checks, changelog, hand-over | agent | no | not run | step 9 |
 
@@ -124,7 +142,7 @@ Start
 Work steps 1 to 10 of the Order table. The owner rulings are settled; do not ask them again. One code-writing agent at
 a time; other subagents where they help. Rules for build agents: food plan R6. Never draw, recolor or generate a
 texture without the source and palette I named. Never delete an item id without a swap entry (only exception:
-delightful:chunkwich, B33).
+delightful:chunkwich, B33, and the kebab and bibimbap items, B54).
 
 Test: write rows for everything built (test prefixes from testing/test_prefix_index.md). Throwaway servers and clients
 are authorized, one game JVM at a time, Distant Horizons off unless the row needs it. Fix every FAIL or crash, rebuild,
