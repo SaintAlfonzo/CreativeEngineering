@@ -50,10 +50,10 @@ ticks by entity id. An item found stuck is checked every tick until it is free.
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1 | `performance-and-server #61` (A), `performance-and-server #62` (B) | agent | 2026-12-27 | not run | none |
-| 2 | `performance-and-server #63` (C) | agent | 2026-12-27 | not run | none |
-| 3 | `performance-and-server #64` (D) | agent | 2026-12-27 | perf run ip2 done 2026-12-27; IP-68, IP-69 not run | none |
-| 4 | A to C: perf suite plan `lootpiles` ([perf_suite.md](perf_suite.md) 5.2), then IP-66 to IP-70 | agent | plan ready | perf run ip1 done 2026-12-27; IP-66 to IP-70 not run | none |
+| 1 | `performance-and-server #61` (A), `performance-and-server #62` (B) | agent | 2026-12-27 | r1227lp2: A passed, B but for a fast boat | D1 |
+| 2 | `performance-and-server #63` (C) | agent | 2026-12-27 | r1227lp2 passed | none |
+| 3 | `performance-and-server #64` (D) | agent | 2026-12-27 | perf run ip2 and r1227lp2 passed 2026-12-27 | none |
+| 4 | A to C: perf suite plan `lootpiles` ([perf_suite.md](perf_suite.md) 5.2), then IP-66 to IP-70 | agent | plan ready | ip1 done 2026-12-27; IP-66 to IP-70 run 2026-12-27 ([results](testing/scratch_run_2026-12-26.md) section 5) | none |
 
 Expected, from the profile and not measured: A up to 12 ms, B about 5 ms, C a few ms; 40 ms down to about 20 to 23 ms.
 
@@ -120,3 +120,4 @@ Declined by the owner (R6).
 - 2026-12-27: `cachedRules` off by default; D (`restingFluids`) built and installed, not booted. Plan `lootpiles` now measures off, A+B
   and the defaults.
 - 2026-12-27 12:18 to 12:56: perf run ip2 (first boot of D: no mixin error). Results above; bundling declined (R6).
+- 2026-12-27 15:07 to 15:13: behavior runs r1227lp and r1227lp2, 88 of 91 comparisons pass; a fast boat passes over a lying item (D1).

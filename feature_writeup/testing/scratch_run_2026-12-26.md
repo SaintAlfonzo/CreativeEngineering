@@ -159,11 +159,31 @@ buildings, fruit trees and vines among the crops.
 Added 2026-12-27 14:20, after the perf runs ip1, ip2 ([plan_item_piles.md](../plan_item_piles.md)) and pt3, pt4
 ([perf_suite.md](../perf_suite.md) 5.1). Testing stopped here (owner); nothing is running or queued.
 
-- Never tested, server: IP-66 to IP-70 (loot piles, `performance-and-server #61` to `#64`), SQ-FO-27 and SQ-FO-28 (whale oil
-  cauldron, now in Creative Delight).
+- Never tested, server: SQ-FO-27 and SQ-FO-28 (whale oil cauldron, now in Creative Delight). Loot piles: section 5.
 - Never tested, client: CQ-FO-80 (whale oil looks), CQ-FF-06 (drinks tooltip), the new Pork Stew name (`dishes/meals #66`).
 - Looks and play by hand: CQ-BUG-07 (Flint and Terrasteel portal, `gameplay/tnt-and-portal #38`), RSP-09, normal play of
   `alcohol/vineryport #28` and `merges/dishes #15`.
 - Perf runs that need setup first: STRS-13 shrapnel, SQ-IWF-05, SQ-MCL-06, armored mobs (`pack/server #34`), Distant Horizons 3.4.1
   (`performance-and-server #49`); no working scene yet for the iron farm, Ore Excavation packets, Minecraft Comes Alive's own
   buildings, fruit trees and vines.
+
+## 5. Loot pile behavior (runs r1227lp and r1227lp2, 2026-12-27 15:07 to 15:13)
+
+Batch `tools/scratch_query/batches/r1227/lootpiles.qb`, probe `tools/scratch_query/lootpiles_probe.js`: 13 scenes in eight switch
+states, each item's reaction timed to the tick. Pass = the same outcome as with all switches off, at most 4 ticks later. 88 of 91
+comparisons pass. Longest reaction in ticks:
+
+| Test | Scene | Switches off | Defaults | Result |
+|---|---|---|---|---|
+| IP-66 | block placed on 8 items: free of the block | 3 | 4 | PASS |
+| IP-67 | on a boat, on a closed shulker | on top | on top | PASS |
+| IP-67 | boat put on a lying item: starts to move | 1 | 4 | PASS |
+| IP-67 | boat at 18 blocks a second over a lying item | moved aside | stays, the boat passes over it | FAIL with `restingChecks` on (one item, the same in all three states with it) |
+| IP-68 | lava reaches bread / glass bottle: gone | 1 / 0 | 4 / 3 | PASS |
+| IP-68 | netherite ingot in lava | stays | stays | PASS |
+| IP-68 | fire under bread: gone | 16 | 16 | PASS |
+| IP-69 | stick / cobblestone in a pool | floats / sinks | floats / sinks | PASS |
+| IP-69 | water reaches stick / cobblestone: carried off | 0 / 0 | 2 / 3 | PASS |
+| IP-70 | keys changed in the file of the running server | - | taken up, no error | PASS |
+
+r1227lp ran IP-70 only; its IP-66 stopped on a fault in the probe (a method call), fixed for r1227lp2.
