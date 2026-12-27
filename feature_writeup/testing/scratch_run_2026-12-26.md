@@ -15,6 +15,8 @@ Horizons is off except where a row needs it.
 | r1226d | The 9 repaired rows | 7 PASS; SQ-VN-30 and SQ-MT-19 corrected once more |
 | r1226e | SQ-VN-30, SQ-MT-19 | both PASS, 22:51 |
 | r1226f | SQ-BS-22 with the current salt, SQ-FO-30 (200 cans) | SQ-BS-22 PASS, SQ-FO-30 FAIL, 22:59 |
+| r1226g | 47 of the older rows near the changes, 8 boots | 37 PASS, 10 BATCH-FAULT (3c) |
+| r1226h | The other 70 older rows, the 10 repaired ones, 11 boots | running since 2026-12-26 23:55 |
 
 ## 2. Run notes
 
@@ -55,10 +57,27 @@ replaces the result in the item finish event (none of the installed jars does). 
 time. 131 / 48 / 21 is what the right roll plus one more 5 percent loss would give. Cause not found, nothing changed.
 
 
+## 3c. r1226g: older rows
+
+No product fault. PASS: all 47 but these ten, whose repaired copies are in `batches/r1226/older.qb` and run in r1226h:
+
+| Row | Why it failed |
+|---|---|
+| SQ-AL-21, SQ-CP-05 | can recipes that differ in one slot are one recipe now (merges/dishes #15) |
+| SQ-CM-20 | field salad with flowers is part of the one field salad recipe |
+| SQ-DRK-03 | sea pickle tea is one Kettle recipe on either juice (dish-merges #2) |
+| SQ-DRK-11 | lemonade gives no hunger (S31) |
+| SQ-RE-46, SQ-RSP-02 | one Kettle recipe for any milk; 86 Kettle recipes, was 95 |
+| SQ-VTDA-11 | one kimchi recipe (S38) |
+| SQ-RSP-18, SQ-RSP-22 | the row put both tea leaves in one slot; the Kettle wants one in each of two (also the cause of drinks #22) |
+
+SQ-CN-09 opened 20 more cans: 10 empty, 9 crushed, 1 nothing (canning #28).
+Owner, 2026-12-26: run the remaining older rows after these, then the rest of section 4 in order.
+
 ## 4. To resume
 
-1. A trimmed set of the older rows in `perf/runs/r1226c/ids.txt` (the first 9 lines are done, see 3b).
-2. Client: `tools/scratch_query/batches/r1226/client.qb`; settings1, settings2 and settings3 with `qrun.py pair`.
+1. The older rows: r1226g done (3c), r1226h running (`qrun.py drive status r1226h`).
+2. Client: `tools/scratch_query/batches/r1226/client.qb` and `client_older.qb`; settings1, settings2 and settings3 with `qrun.py pair`.
 3. Rebuild and install Creative Delight (a comment changed since the installed jar).
 4. `/dumpall`, `tools/food_diversity.py`, `tools/gen_sol_drink_blacklist.py`.
 5. Performance, last and alone: plan `followup`; the "before" Compat jar (new jar without the four mob mixins) is

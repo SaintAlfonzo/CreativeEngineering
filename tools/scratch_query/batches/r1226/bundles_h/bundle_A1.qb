@@ -1,0 +1,574 @@
+@@section 1
+@@title bundle A1 (run batch, not queue rows): BUILD.qb CDB.qb DRK.qb FDI.qb FO.qb GLD.qb OXD.qb S2_vinery.qb STN.qb WCT.qb c2_crops.qb c3b_kitchen.qb p2_data.qb server_tail.qb
+@@date 2026-12-26
+@@phase server
+@@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@table
+
+## SQ-DRK-04 | spout fills a bottle from Kiwi Tea (diagnostic: recipe presence)
+@group A
+@commands Spout and Item Drain: fill a glass bottle from 250 mB of `creativeengineering:kiwi_tea`, `lychee_juice`, `chorus_tea`, `sea_grape_juice` (creative fluid tank); drain a Kiwi Tea back
+@pass each fills one bottle of the matching item and drains back to 250 mB
+@fails createBottle pair missing for that fluid
+@jars creativedelight
+@sources feature_writeup/creative_delight_drinks.md
+@tier T2
+@reviewed 2026-11-20
+@from batches/r1103/p2_R2.qb
+@family server/data/food
+@feature creative_delight_drinks
+# r1103 p2: every spout line read "needs -1 mB, gives nothing" (no filling recipe matched) while the drain worked;
+# NCH createBottle makes the filling and emptying pair together. List both recipes and retry the spout.
+> cdevtest recipes kiwi_tea
+> cdevtest recipes lychee_juice
+# r1120fix (2026-11-20): bytype create:filling stops at 500 shown lines (kiwi_tea not among them); the recipes lines
+# name the filling and emptying pair directly. The s5 spout probe reads "needs -1 mB" even for the water control
+# (r1120nv judge-2): its lines are diagnostic only until the probe is fixed.
+> cdevtest rdetail creativedelight:createfilling/kiwi_tea
+> s5 spout creativedelight:kiwi_tea 250 minecraft:glass_bottle
+> s5 spout minecraft:water 250 minecraft:glass_bottle
+expect \[cdevtest\] verb=recipes id=creativedelight:createfilling/kiwi_tea result=creativedelight:kiwi_tea\*1
+expect \[cdevtest\] verb=recipes id=creativedelight:createemptying/kiwi_tea result=minecraft:glass_bottle\*1
+expect \[cdevtest\] verb=recipes id=creativedelight:createfilling/lychee_juice result=creativedelight:lychee_juice\*1
+expect \[cdevtest\] verb=recipes id=creativedelight:createemptying/lychee_juice result=minecraft:glass_bottle\*1
+look the rdetail of createfilling/kiwi_tea takes a glass bottle and 250 mB creativedelight:kiwi_tea; the two s5 spout lines are diagnostic (probe control reads -1 for water too: probe fault, not the pack)
+
+## SQ-DRK-07 | Bayberry Juice: drink type, stack 32, canned, no soft fluid or recipe error
+@group A
+@commands `/zq tagsof fruitsdelight:bayberry_soup`; `/zq item fruitsdelight:bayberry_soup`; `/zq tagsof creativeengineering:canned_bayberry_soup`; `/zq recipes canned_bayberry`; `grep -niE "bayberry_soup" logs/latest.log \| grep -iE "error\|warn" \| head`
+@pass tags include `creativeengineering:food_type/drink`, not `food_type/soup`; max stack 32; the can is in `creativeengineering:food_type/canned` and has a canning recipe; no soft fluid or recipe error naming `bayberry_soup`
+@fails `food_types.json` / CD `fruitsdelight/food_types.js` not regenerated; `moonlight/soft_fluids/bayberry_soup.json`
+@jars creativedelight
+@tier T2
+@reviewed 2026-11-16
+@from batches/r1103/sB_2.qb
+@code development/creativeDelight/src/main/resources/data/creativedelight/moonlight/soft_fluids development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/generation_scripts/food/food_types.json
+@family server/data/food
+@feature creative_delight_drinks
+> cdevtest tagsof fruitsdelight:bayberry_soup
+> cdevtest item fruitsdelight:bayberry_soup
+> cdevtest tagsof creativedelight:canned_bayberry_soup
+> cdevtest recipes canned_bayberry
+waitlog verb=recipes text=canned_bayberry n= 30
+expect verb=tagsof id=fruitsdelight:bayberry_soup .*item_tags=.*\bcreativedelight:food_type/drink\b
+reject verb=tagsof id=fruitsdelight:bayberry_soup .*item_tags=.*\bcreativedelight:food_type/soup\b
+expect verb=item item=fruitsdelight:bayberry_soup .*max_stack=32\b
+expect verb=tagsof id=creativedelight:canned_bayberry_soup .*item_tags=.*\bcreativedelight:food_type/canned\b
+expect verb=recipes text=canned_bayberry n=[1-9]
+bootreject (?i)^(?=.*bayberry_soup)(?=.*\b(error|warn)).*
+reject (Unknown (item|block|entity)|Unknown or incomplete command|Incorrect argument for command|\[(zsb|zlbs)\] (error|unknown)|verb=\S+ .*done=0)
+look the canned_bayberry recipe lines include the canning recipe
+
+## SQ-DRK-08 | sea pickle tea and skewers still read #creativedelight:sea_pickles
+@group A
+@commands `/cdevtest tag item creativedelight:sea_pickles`; `/cdevtest uses minecraft:sea_pickle`; `/cdevtest rdetail creativedelight:createmixing/sea_pickle_tea_on_sea_grape`
+@pass the tag holds the sea pickle (and Oceanic's sea pickle slices when that member is on); `uses` lists the sea pickle tea Kettle, mixing and pot recipes; rdetail shows the tag as the pickle ingredient
+@fails a script still reading `#forge:sea_pickles` (grep), or Common older than the dict edit
+@jars creativecommon creativedelight
+@sources development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js kubejs/data/creativedelight/kubejs/creativedelight/drink_tags.js kubejs/data/creativedelight/kubejs/creativedelight/drinks.js
+@tier T2
+@reviewed 2026-11-24
+@family server/data/food
+@feature creative_delight_drinks
+> cdevtest tag item creativedelight:sea_pickles
+waitlog \[cdevtest\] verb=tag kind=item tag=creativedelight:sea_pickles n= 30
+expect verb=tag kind=item tag=creativedelight:sea_pickles n=[1-9]\d* ids=.*minecraft:sea_pickle
+> cdevtest uses minecraft:sea_pickle
+sleep 2
+expect verb=uses id=creativedelight:[a-z_]+/sea_pickle_tea_on_
+> cdevtest rdetail creativedelight:createmixing/sea_pickle_tea_on_sea_grape
+waitlog \[cdevtest\] verb=rdetail text= 30
+reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player)|\[cdevtest\] .*(done=0|error=))
+look rdetail: the pickle ingredient is #creativedelight:sea_pickles (three of them), not #forge:sea_pickles
+
+## SQ-VN-04 | Breaking a planted stem by hand loses the seed
+@group A
+@commands a 2-high `vinery:grapevine_stem`, the upper one planted (`age=1,grape=red`); `/cdevtest break` the upper stem
+@pass the break drops no `vinery:red_grape_seeds` (VN-11)
+@fails a seed dropped: `StemBlock.playerWillDestroy` or the stem loot table returns it (the writeup keeps the loss, 4)
+@jars creativebrewing
+@sources feature_writeup/vinery.md
+@tier T2
+@reviewed 2026-12-04
+@from VN-11
+@family server/player/food
+@feature vinery
+pace 0.3
+> forceload add 60000 52064 60031 52095
+sleep 1
+> setblock 60004 -60 52068 vinery:grapevine_stem
+> setblock 60004 -59 52068 vinery:grapevine_stem[age=1,grape=red]
+> cdevtest break 60004 -59 52068
+expect verb=break who=\S+ broken=true
+reject verb=break drops=.*grape_seeds
+> fill 60004 -60 52068 60004 -59 52068 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VN-05 | Taiga seeds plant and grow on an upper stem with no podzol, coarse dirt or grass near
+@group A
+@commands an 11 x 11 stone floor (no grass within 5), a 2-high stem in its middle; taiga seeds on the upper stem; `/cdevtest randomtick` 8 rounds
+@pass the seed is taken (`grape=taiga_red`, age 1); the stem then reaches age 4 (VN-12)
+@fails refused: `PaleStemBlock.useItemOn` applies the bush soil rule; planted but no growth: light (open sky here) or the pack's crop seasons cancelling `onCropsGrowPre` (crops.md 2.12.1)
+@jars creativebrewing
+@sources feature_writeup/vinery.md
+@tier T2
+@reviewed 2026-12-04
+@from VN-12
+@family server/player/food
+@feature vinery
+pace 0.3
+> forceload add 60032 52064 60063 52095
+sleep 1
+> fill 60036 -61 52068 60046 -61 52078 minecraft:stone
+> setblock 60041 -60 52073 vinery:grapevine_stem
+> setblock 60041 -59 52073 vinery:grapevine_stem
+> cdevtest use 60041 -59 52073 held=vinery:taiga_grape_seeds_red face=up stand=60041,-61,52075
+expect verb=use main=empty off=empty state="vinery:grapevine_stem\[age=1,grape=taiga_red
+> cdevtest randomtick 60041 -59 52073 60041 -59 52073 8
+> execute if block 60041 -59 52073 vinery:grapevine_stem[age=4,grape=taiga_red] run say VN04 GREW
+expect \] VN04 GREW\s*$
+> fill 60041 -60 52073 60041 -59 52073 minecraft:air
+> fill 60036 -61 52068 60046 -61 52078 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VN-06 | Savanna seeds need raw light 14: refused under a roof, red seeds still plant there
+@group A
+@commands a 9 x 9 stone roof two blocks over the ground; savanna seeds on the ground under its middle, red seeds beside them, savanna seeds in the open
+@pass under the roof the sky light reads 13 or less, the savanna seed is refused (air stays), the red seed plants; in the open the savanna seed plants (VN-15)
+@fails savanna planted under the roof: `SavannaGrapeBush.minLight` not 14 or the seed item skips `canSurvive`; red refused: light under the roof below 10 (move it nearer the edge)
+@jars creativebrewing
+@sources feature_writeup/vinery.md
+@tier T2
+@reviewed 2026-12-04
+@from VN-15
+@family server/player/food
+@feature vinery
+pace 0.3
+> gamerule doDaylightCycle false
+> time set midnight
+> forceload add 60064 52064 60095 52095
+sleep 1
+> fill 60068 -58 52068 60076 -58 52076 minecraft:stone
+sleep 2
+> cdevtest state 60072 -60 52072
+expect verb=state pos=60072,-60,52072 .* light_sky=([0-9]|1[0-3])\b
+> cdevtest use 60072 -61 52072 held=vinery:savanna_grape_seeds_red face=up stand=60072,-61,52074
+> execute if block 60072 -60 52072 minecraft:air run say VN05 SAVANNA_REFUSED
+expect \] VN05 SAVANNA_REFUSED\s*$
+> cdevtest use 60073 -61 52072 held=vinery:red_grape_seeds face=up stand=60073,-61,52074
+> execute if block 60073 -60 52072 vinery:red_grape_bush run say VN05 RED_PLANTED
+expect \] VN05 RED_PLANTED\s*$
+> cdevtest use 60082 -61 52072 held=vinery:savanna_grape_seeds_red face=up stand=60082,-61,52074
+> execute if block 60082 -60 52072 vinery:savanna_grape_bush_red run say VN05 SAVANNA_OPEN
+expect \] VN05 SAVANNA_OPEN\s*$
+> fill 60068 -60 52068 60082 -58 52076 minecraft:air
+> time set noon
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-VN-07 | Grape bush break: nothing at stage 1, 2 or 3 seeds at stage 3
+@group A
+@commands `vinery:white_grape_bush[age=1]` and `vinery:red_grape_bush[age=3]` on grass (two kinds, so the seed lines tell apart); `/cdevtest break` each
+@pass stage 1 drops no seed; stage 3 drops 2 or 3 `vinery:red_grape_seeds` (VN-16; upstream loot uniform 2 to 3, kept: owner, 2026-12-10)
+@fails the bush loot table (port data) or `GrapeBushBlock` drops
+@jars creativebrewing
+@sources feature_writeup/vinery.md
+@tier T2
+@reviewed 2026-12-04
+@from VN-16
+@family server/player/food
+@feature vinery
+pace 0.3
+> forceload add 60096 52064 60127 52095
+sleep 1
+> setblock 60100 -60 52068 vinery:white_grape_bush[age=1]
+> cdevtest break 60100 -60 52068
+expect verb=break who=\S+ broken=true before="?vinery:white_grape_bush
+reject verb=break drops=.*vinery:white_grape_seeds
+> setblock 60106 -60 52068 vinery:red_grape_bush[age=3]
+> cdevtest break 60106 -60 52068
+expect verb=break drops=.*vinery:red_grape_seeds:[23]\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-MG-66 | Rope Netting (Supplementaries' rope) is made from 3 Farmer's Delight ropes, not from string
+@group A
+@commands recipes that make supplementaries:rope
+@pass one shaped recipe, 3 Farmer's Delight ropes -> 3; no supplementaries:rope_2 (3 string)
+@fails misc_mods.js rope lines (R.remove rope_2, R.shaped rope_netting_from_rope)
+@jars creativecommon creativecompat creativedevtools
+@sources feature_writeup/item_merges.md
+@tier T2
+@family server/data/tech
+@feature item_merges
+> cdevtest makes supplementaries:rope
+> cdevtest rdetail rope_netting_from_rope
+waitlog verb=rdetail 30
+expect verb=makes item=supplementaries:rope n=[1-9]
+expect verb=rdetail id=\S*rope_netting_from_rope serializer=minecraft:crafting_shaped result=supplementaries:rope\*3 ingredients=\S*farmersdelight:rope
+reject id=supplementaries:rope_2\b
+
+## SQ-MG-67 | The Design n' Decor cardboard sheet has no recipe and is a removed item
+@group A
+@commands recipes that make or use design_decor:cardboard_sheet; the old sheet recipe id
+@pass nothing makes the sheet, nothing uses it, design_decor:crafting/cardboard_sheet is gone
+@fails startup_scripts/removed/item_merges.js pair, misc_mods.js R.remove of the sheet craft
+@jars creativecommon creativecompat creativedevtools
+@sources feature_writeup/item_merges.md
+@tier T2
+@absent design_decor:cardboard_sheet (merged into dustrial_decor:cardboard)
+@family server/data/tech
+@feature item_merges
+> cdevtest makes design_decor:cardboard_sheet
+> cdevtest uses design_decor:cardboard_sheet
+> cdevtest recipes cardboard_sheet
+waitlog verb=recipes text=cardboard_sheet 30
+expect verb=makes item=design_decor:cardboard_sheet n=0\b
+expect verb=uses item=design_decor:cardboard_sheet alone=0 shared=0
+reject id=design_decor:crafting/cardboard_sheet\b
+
+## SQ-MG-68 | Prepared flesh block: registered under the pack's id, places and drops itself, 9 to 1 both ways, creosote and smoking recipes
+@group A
+@commands `reg`, `makes` and `rdetail` of the block's recipes; the block placed and broken with a hoe
+@pass `creativeengineering:prepared_flesh_block`: 9 prepared flesh -> 1 and back; creosote filling (Create) and bottling (IE) of Architect's Palette's rotten flesh block; smoking -> `leather_block`; placed it is that block, broken it drops itself (item_merges.md 5). Item half: SQ-JRFTL-01
+@fails misc_items.js registration, engineering/mob_resources.js
+@jars creativecommon creativecompat creativeengineering creativeworldgen creativedevtools
+@sources feature_writeup/gear_tuning.md feature_writeup/curios_slots.md feature_writeup/creative_compat.md feature_writeup/blockrunner.md feature_writeup/recipes_metal.md feature_writeup/recipes_engineering.md feature_writeup/item_merges.md feature_writeup/structure_tuning.md
+@tier T2
+@from merges/materials #3
+@family server/blocks/tech
+@feature item_merges
+> cdevtest makes creativeengineering:prepared_flesh_block
+expect verb=makes id=\S*9_prepared_flesh_to_1_prepared_flesh_block\S* result=creativeengineering:prepared_flesh_block\*1 serializer=minecraft:crafting_shapeless
+expect verb=makes id=\S+ result=creativeengineering:prepared_flesh_block\*1 serializer=create:filling
+> cdevtest rdetail prepared_flesh_block
+expect verb=rdetail id=\S+ serializer=\S+ result=jrftl:prepared_flesh\*9 ingredients=creativeengineering:prepared_flesh_block
+expect verb=rdetail id=\S+ serializer=immersiveengineering:bottling_machine
+expect verb=rdetail id=\S+ serializer=minecraft:smoking result=\S+ ingredients=creativeengineering:prepared_flesh_block
+> forceload add 240032 36000 240047 36015
+sleep 2
+> setblock 240040 -61 36008 minecraft:stone
+> cdevtest use 240040 -61 36008 held=creativeengineering:prepared_flesh_block face=up stand=240038,-60,36008
+> cdevtest state 240040 -60 36008
+expect verb=state pos=240040,-60,36008 state="?creativeengineering:prepared_flesh_block
+> cdevtest break 240040 -60 36008 held=minecraft:iron_hoe
+expect verb=break drops=creativeengineering:prepared_flesh_block:1\b
+> forceload remove 240032 36000 240047 36015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
+
+## SQ-WCT-01 | six watering can ids, recipes
+@group A
+@commands Boot; grep latest.log for `hearthandharvest`, `watering_can`, `Error occurred while handling event`, `duplicate`
+@pass six can ids registered once; recipes `creativedelight:...watering_can` and the five `smithing/..._watering_can` loaded; no error
+@fails stale Creative Common still registering the id; NCH key missing in item_dict
+@jars creativedelight
+@sources feature_writeup/hearth_and_harvest.md
+@tier T2
+@reviewed 2026-12-04
+@from batches/r1101/p1_server.qb
+@family server/data/farming
+@feature hearth_and_harvest
+bootreject (?i)duplicate.*watering_can
+> cdevtest item hearthandharvest:watering_can
+> cdevtest item hearthandharvest:iron_watering_can
+> cdevtest item hearthandharvest:golden_watering_can
+> cdevtest item hearthandharvest:diamond_watering_can
+> cdevtest item hearthandharvest:netherite_watering_can
+> cdevtest item hearthandharvest:dragon_watering_can
+> cdevtest makes watering_can
+reject Unknown item
+expect id=creativedelight:.*watering_can result=hearthandharvest:watering_can\*
+count id=creativedelight:smithing/[a-z_]*watering_can == 5
+count verb=item item=hearthandharvest:([a-z]+_)?watering_can == 6
+reject verb=\S+ .*done=0
+
+## SQ-WCT-02 | cauldron fills by tier
+@group A
+@commands `/fill ~ ~ ~ ~ ~ ~ minecraft:water_cauldron[level=3]`; bot holds `hearthandharvest:watering_can`, uses it on the cauldron; `data get entity <bot> SelectedItem`; `/execute if block ~ ~ ~ minecraft:water_cauldron[level=2]`. Repeat with `diamond_watering_can` (level 3 -> 1), `netherite_watering_can` (-> `minecraft:cauldron`), and an empty `diamond_watering_can` on `level=1`, an empty `netherite_watering_can` on `level=2`
+@pass WaterLevel 8, cauldron level 2; diamond WaterLevel 20, level 1; netherite WaterLevel 32, empty cauldron; diamond on level 1: WaterLevel 10, empty cauldron; netherite on level 2: WaterLevel 21, empty cauldron
+@fails cauldron interaction map claimed the click; level or partial-fill math
+@jars creativedelight
+@sources feature_writeup/hearth_and_harvest.md
+@tier T2
+@reviewed 2026-12-04
+@from batches/r1101/p1_server.qb passed
+@family server/player/farming
+@feature hearth_and_harvest
+# self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1101 p1_server / r1031 a1_world bot row
+> forceload add -32 -32 -17 -1
+> execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld survival
+sleep 5
+# the starter kit arrives after the spawn
+> clear qa
+> setblock -30 -60 -15 minecraft:water_cauldron[level=3]
+> tp qa -30 -60 -13
+> item replace entity qa weapon.mainhand with hearthandharvest:watering_can
+> pbot use qa -30 -60 -15 up
+> data get entity qa SelectedItem
+> execute if block -30 -60 -15 minecraft:water_cauldron[level=2]
+expect WaterLevel: 8\b
+> setblock -30 -60 -15 minecraft:water_cauldron[level=3]
+> item replace entity qa weapon.mainhand with hearthandharvest:diamond_watering_can
+> pbot use qa -30 -60 -15 up
+> data get entity qa SelectedItem
+> execute if block -30 -60 -15 minecraft:water_cauldron[level=1]
+expect WaterLevel: 20\b
+> setblock -30 -60 -15 minecraft:water_cauldron[level=3]
+> item replace entity qa weapon.mainhand with hearthandharvest:netherite_watering_can
+> pbot use qa -30 -60 -15 up
+> data get entity qa SelectedItem
+> execute if block -30 -60 -15 minecraft:cauldron
+expect WaterLevel: 32\b
+> setblock -30 -60 -15 minecraft:water_cauldron[level=1]
+> item replace entity qa weapon.mainhand with hearthandharvest:diamond_watering_can
+> pbot use qa -30 -60 -15 up
+> data get entity qa SelectedItem
+> execute if block -30 -60 -15 minecraft:cauldron
+expect WaterLevel: 10\b
+> setblock -30 -60 -15 minecraft:water_cauldron[level=2]
+> item replace entity qa weapon.mainhand with hearthandharvest:netherite_watering_can
+> pbot use qa -30 -60 -15 up
+> data get entity qa SelectedItem
+> execute if block -30 -60 -15 minecraft:cauldron
+expect WaterLevel: 21\b
+count Test passed == 5
+
+## HNH-48 | Salt lick by hand: empty-hand licks wear a placed Rock Salt Block through three stages, the last pops 1 salt
+@group A
+@commands config read (`[salt] playerLicking`, `saltPlayerLickChance`); The Salt's raw rock salt block set by command (becomes stage 0); `saltPlayerLickChance = 1.0` (watcher reload): four empty-hand licks by the fake player; `0.0`: 40 licks on a fresh block; 0.05 restored
+@pass defaults `playerLicking = true`, `saltPlayerLickChance = 0.05` (the "about 5 % of licks" of the test); the set block reads hearthandharvest:placed_rock_salt_block; at 1.0 the licks give lightly, well, heavily licked, then air with 1 vintagedelight:salt_dust dropped; at 0.0 the block is still stage 0 after 40 licks
+@fails `SaltEvents.onRightClickBlock` (both hands empty, main hand), `SaltLick.wear` (NEXT map; the last stage pops salt_dust, else salt:salt), `SaltEvents.afterPlace` (BlockPlaceLickMixin); stages are separate blocks, not block-state properties (`LickableSaltBlock`, HHSaltRegistry); config `SaltConfig` in hearthandharvest-common.toml
+@jars creativedelight creativebrewing creativedevtools
+@sources feature_writeup/can_parity.md feature_writeup/display_delight.md feature_writeup/old_plans_need_execute/plan_hearth_crow_salt.md feature_writeup/kitchen.md
+@tier T2
+@family server/player/food
+@feature hearth_and_harvest
+pace 0.3
+> forceload add 194128 47300 194143 47315
+sleep 2
+shell grep -qE "^[[:space:]]*playerLicking = true" config/hearthandharvest-common.toml && grep -qE "^[[:space:]]*saltPlayerLickChance = 0\.05" config/hearthandharvest-common.toml
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/hearthandharvest-common.toml salt saltPlayerLickChance 1.0
+waitlog \[creativecommon\] hearthandharvest-common\.toml reloaded 40
+> setblock 194132 -60 47304 salt:raw_rock_salt_block
+sleep 1
+> execute if block 194132 -60 47304 hearthandharvest:placed_rock_salt_block run say C3B HNH48 STAGE0
+expect \] C3B HNH48 STAGE0$
+> cdevtest use 194132 -60 47304 hand=main face=up stand=194132,-60,47306
+expect verb=use .*state="?hearthandharvest:lightly_licked_salt_block\b
+> cdevtest use 194132 -60 47304 hand=main face=up stand=194132,-60,47306
+expect verb=use .*state="?hearthandharvest:well_licked_salt_block\b
+> cdevtest use 194132 -60 47304 hand=main face=up stand=194132,-60,47306
+expect verb=use .*state="?hearthandharvest:heavily_licked_salt_block\b
+> cdevtest use 194132 -60 47304 hand=main face=up stand=194132,-60,47306
+expect verb=use .*state="?minecraft:air\b
+sleep 1
+> cdevtest items 194132 -60 47304 3
+expect verb=items items=\S*vintagedelight:salt_dust:1\b
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/hearthandharvest-common.toml salt saltPlayerLickChance 0.0
+waitlog \[creativecommon\] hearthandharvest-common\.toml reloaded 40
+> setblock 194138 -60 47304 salt:raw_rock_salt_block
+sleep 1
+repeat 40
+> cdevtest use 194138 -60 47304 hand=main face=up stand=194138,-60,47306
+end
+> execute if block 194138 -60 47304 hearthandharvest:placed_rock_salt_block run say C3B HNH48 NO_WEAR
+expect \] C3B HNH48 NO_WEAR$
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/hearthandharvest-common.toml salt saltPlayerLickChance 0.05
+waitlog \[creativecommon\] hearthandharvest-common\.toml reloaded 40
+> fill 194128 -60 47300 194143 -58 47315 minecraft:air
+> forceload remove 194128 47300 194143 47315
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-CNG-01 | Canned Goods repack nested in Creative Delight, no golem mixins
+@group A
+@commands Boot 2: `grep -E "canned_goods\|repackedCannedGoods\|creativedelight.mixins.json" logs/latest.log \| head -20`; `grep -i "canned_golem\|CannedGolem" logs/latest.log`
+@pass `repackedCannedGoods-1.19.2-3-ce-19.2-01` found by `JarInJarDependencyLocator`; mod `canned_goods` version `1.19.2-3-ce-19.2-01`; no mixin error, no `CannedGolemColorMixin` / `CannedGolemRendererMixin` line (removed); no "member canned_goods is loaded from CannedGoods-..." error
+@fails Stale `CannedGoods-*.jar` in `mods/` (`replaces_jars`), or CD built from a tree that still lists the mixins (double definition of the color data)
+@jars creativecommon creativedelight creativeworldgen
+@sources feature_writeup/old_plans_need_execute/plan_creative_delight.md
+@tier T2
+@reviewed 2026-11-20
+@from batches/r1103/sA_2.qb
+@family server/load/food
+@feature cans
+# the JarInJar "Found valid mod file" line is in debug.log only; the builds line in latest.log names the nested version
+bootexpect \[creativecommon\] builds: .*\bcanned_goods 1\.19\.2-3-ce-19\.2-01\+
+bootreject CannedGolemColorMixin|CannedGolemRendererMixin
+bootreject member canned_goods is loaded from CannedGoods
+shell grep -hE "canned_goods|repackedCannedGoods|creativedelight.mixins.json" logs/latest.log logs/debug.log | head -20
+shell grep -hiE "canned_golem|CannedGolem" logs/latest.log | head -10 || true
+shell ! ls mods | grep -i "^CannedGoods-"
+look canned_goods version 1.19.2-3-ce-19.2-01 in the debug.log mod list, found by JarInJarDependencyLocator
+
+## CORN-11 | Corn Popsicle is in the frozen/popsicle family
+@group A
+@commands `/cdevtest tagsof creativedelight:corn_popsicle`
+@pass item_tags hold creativedelight:food_family/frozen/popsicle and a creativedelight:food_type/ tag. The can rule (`tools/gen_can_types.py`, corn_delight.md section 5 open item) stays offline
+@fails food_families.json `frozen/popsicle` list, the generated food family tag script; food_catalog.py classification
+@jars creativecommon creativedelight creativedevtools
+@sources feature_writeup/corn_delight.md feature_writeup/veggies_delight.md feature_writeup/vintage_delight.md feature_writeup/roll_delight.md feature_writeup/plan_1.3.1.md
+@tier T2
+@family server/data/food
+@feature corn_delight veggies_delight vintage_delight roll_delight
+pace 0.5
+> cdevtest tagsof creativedelight:corn_popsicle
+waitlog verb=tagsof id=creativedelight:corn_popsicle 30
+expect verb=tagsof id=creativedelight:corn_popsicle item_tags=\S*creativedelight:food_family/frozen/popsicle\b
+expect verb=tagsof id=creativedelight:corn_popsicle item_tags=\S*creativedelight:food_type/
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-STN-03 | Pickling Jar progress restarts when the recipe changes; kimchi only after its full time
+@group A
+@commands Jar: `/data merge block` 5 cucumbers and `#forge:salt` salt (a pickle recipe, 2400 ticks); wait 1400 ticks; `/data get block ... "fermenting_jar.progress"`; replace the inputs with 4 cabbage leaves, 1 salt, 1 onion (kimchi from onion, 2400 ticks); wait 20 ticks; read progress again; wait 2300 more ticks; `/data get block`
+@pass First read about 1400; after the swap the progress is under 40 (restarted); no kimchi in slot 7 before 2400 ticks after the swap, 4 kimchi by 2420
+@fails `FermentingJarBlockEntity.tick` `progressRecipe` check; if the kimchi still comes early, log `recipe.getId()` and `getProcessingTime()` per tick
+@jars creativecommon creativedelight
+@sources feature_writeup/remainder_buffer.md
+@tier T2
+@reviewed 2026-11-16
+@from batches/r1113/fix_c2a1.qb
+@family server/blocks/food
+@feature remainder_buffer
+> forceload add 296 336 311 351
+> cdevtest rdetail pickle_from_fermenting
+> cdevtest rdetail kimchi_from_onion
+> setblock 300 -60 340 vintagedelight:fermenting_jar{inventory:{Items:[{Slot:0,id:"vintagedelight:cucumber",Count:1b},{Slot:1,id:"vintagedelight:cucumber",Count:1b},{Slot:2,id:"vintagedelight:cucumber",Count:1b},{Slot:3,id:"vintagedelight:cucumber",Count:1b},{Slot:4,id:"vintagedelight:cucumber",Count:1b},{Slot:5,id:"vintagedelight:salt_dust",Count:1b}]}}
+> cdevtest tickwarp 1400
+waitlog \[cdevtest\] verb=tickwarp end=done ticks=1400 120
+> cdevtest be 300 -60 340
+> data merge block 300 -60 340 {inventory:{Items:[{Slot:0,id:"farmersdelight:cabbage_leaf",Count:1b},{Slot:1,id:"farmersdelight:cabbage_leaf",Count:1b},{Slot:2,id:"farmersdelight:cabbage_leaf",Count:1b},{Slot:3,id:"farmersdelight:cabbage_leaf",Count:1b},{Slot:4,id:"vintagedelight:salt_dust",Count:1b},{Slot:5,id:"farmersdelight:onion",Count:1b}]}}
+sleep 1
+> cdevtest be 300 -60 340
+> cdevtest tickwarp 2001
+waitlog \[cdevtest\] verb=tickwarp end=done ticks=2001 120
+> cdevtest be 300 -60 340
+> cdevtest tickwarp 422
+waitlog \[cdevtest\] verb=tickwarp end=done ticks=422 120
+> cdevtest be 300 -60 340
+reject \[cdevtest\] .*(done=0|error=)
+look (1) rdetail: pickle_from_fermenting inputs are 5 cucumbers + salt_dust (if not, BATCH-FAULT again: rerun with them) and its time; kimchi_from_onion 4 cabbage leaves + salt + onion. (2) first `verb=be` nbt (after a 1400-tick warp): progress about 1400 (not 0). (3) 20 ticks after the swap: under 40. (4) at about 2020 ticks after the swap: no kimchi in slot 7. (5) at about 2440: 4 kimchi in slot 7
+
+## SQ-FDI-02 | which of the 20 foods fdj ate (c4_ar) did not count (carrot=19 applepie=19)
+@group A
+@commands Eat 20 different foods, `/attribute @s minecraft:generic.max_health get`
+@pass 20.0 (no Carrot hearts)
+@fails `heartsPerMilestone` not read from the world's serverconfig copy: edit `saves/<world>/serverconfig/solcarrot-server.toml`
+@jars creativecommon creativedelight
+@sources feature_writeup/food_dictionary.md
+@tier T2
+@from batches/r1113/c4_ar2.qb
+@family server/blocks/food
+@feature food_dictionary
+> forceload add 40592 40002 40608 40018
+sleep 2
+> pbot spawn fdj 40600.5 -60 40010.5 minecraft:overworld survival
+sleep 3
+# self-contained since r1118 (judge-8, 2026-11-18): the 20 bites came from r1113 c4_ar SQ-FDI-02 (world data kept)
+> clear fdj
+> zc4 eat fdj minecraft:apple
+> zc4 eat fdj minecraft:bread
+> zc4 eat fdj minecraft:cooked_beef
+> zc4 eat fdj minecraft:baked_potato
+> zc4 eat fdj minecraft:carrot
+> zc4 eat fdj minecraft:cooked_chicken
+> zc4 eat fdj minecraft:cooked_porkchop
+> zc4 eat fdj minecraft:cooked_mutton
+> zc4 eat fdj minecraft:cooked_cod
+> zc4 eat fdj minecraft:cooked_salmon
+> zc4 eat fdj minecraft:cookie
+> zc4 eat fdj minecraft:melon_slice
+> zc4 eat fdj minecraft:pumpkin_pie
+> zc4 eat fdj minecraft:mushroom_stew
+> zc4 eat fdj minecraft:beetroot
+> zc4 eat fdj minecraft:sweet_berries
+> zc4 eat fdj minecraft:rabbit_stew
+> zc4 eat fdj minecraft:dried_kelp
+> zc4 eat fdj minecraft:golden_carrot
+> zc4 eat fdj minecraft:potato
+waitlog \[zc4\] eat fdj minecraft:potato 30
+> zc4 sol fdj minecraft:apple
+> zc4 sol fdj minecraft:bread
+> zc4 sol fdj minecraft:cooked_beef
+> zc4 sol fdj minecraft:baked_potato
+> zc4 sol fdj minecraft:carrot
+> zc4 sol fdj minecraft:cooked_chicken
+> zc4 sol fdj minecraft:cooked_porkchop
+> zc4 sol fdj minecraft:cooked_mutton
+> zc4 sol fdj minecraft:cooked_cod
+> zc4 sol fdj minecraft:cooked_salmon
+> zc4 sol fdj minecraft:cookie
+> zc4 sol fdj minecraft:melon_slice
+> zc4 sol fdj minecraft:pumpkin_pie
+> zc4 sol fdj minecraft:mushroom_stew
+> zc4 sol fdj minecraft:beetroot
+> zc4 sol fdj minecraft:sweet_berries
+> zc4 sol fdj minecraft:rabbit_stew
+> zc4 sol fdj minecraft:dried_kelp
+> zc4 sol fdj minecraft:golden_carrot
+> zc4 sol fdj minecraft:potato
+waitlog \[zc4\] sol fdj .*maxhealth 20
+> pbot remove fdj
+count \[zc4\] sol fdj .*carrotHas=true >= 19
+look the one line with carrotHas=false (and applepieHas=false) names the food neither book counted; check that item for a food blacklist or a non-food override in the pack before calling it a bug. Max health 22 is Spice of Life: Raspberry Pie's health rung at 5 diet foods (ladder.json), not Carrot hearts
+
+## SQ-CDB-10 | 
+@group A
+@commands JEI: mhadjeb, potato noodle (RC-132, RC-133)
+@pass No mhadjeb or uncooked mhadjeb; Gnocchi and Creamy Gnocchi names; knife on sweet potato dough gives 2 gnocchi; Creamy Gnocchi takes milk, 2 gnocchi, onion / garlic / pickled onion
+@jars creativecommon creativedelight
+@tier T2
+@reviewed 2026-11-20
+@family server/data/food
+@feature creative_delight
+> cdevtest makes veggiesdelight:mhadjeb
+> cdevtest makes veggiesdelight:uncooked_mhadjeb
+> cdevtest rdetail gnocchi
+expect verb=makes item=veggiesdelight:mhadjeb n=0\b
+expect verb=makes item=veggiesdelight:uncooked_mhadjeb n=0\b
+# r1120lr batch fault: Gnocchi is a name only, the item id is veggiesdelight:potato_noodle (recipe creativedelight:farmersdelightcutting/gnocchi_from_sweet_potato_dough)
+expect verb=rdetail id=\S*gnocchi\S* serializer=farmersdelight:cutting result=veggiesdelight:potato_noodle\*2\b ingredients=veggiesdelight:sweet_potato_dough
+reject \[cdevtest\] .*done=0
+look Creamy Gnocchi's ingredients: milk, 2 gnocchi, onion / garlic / pickled onion; names and JEI hiding are client
+
+## SQ-OXD-16 | staged and waxed items work as the plain item in recipes (R15)
+@group A
+@commands Encase a Fluid Pipe by `cdevtest use` with an oxidized Copper Casing stack; `cdevtest uses create:fluid_pipe` lists its recipes; LOOK: craft a Mechanical Pump from a weathered waxed Fluid Pipe and a cogwheel at a crafting table, and a Mechanical Crafter recipe with an oxidized Copper Casing
+@pass the pipe becomes `create:encased_fluid_pipe` and the casing is used up; crafting and mechanical crafting accept the staged items (LOOK)
+@fails casing refused: Create's encasing compares the stack with NBT (not expected in 0.5.1); a recipe refuses a staged item: a strict-NBT ingredient names it (the P3 recipe check found none, plan section 6)
+@jars creativeengineering
+@sources development/creativeEngineering/members/creativeoxidation/src
+@tier T2
+@family server/player/tech
+@feature create_oxidized
+> forceload add 0 144 16 160
+> setblock 0 100 148 create:fluid_pipe[creativeoxidation_stage=weathered,creativeoxidation_waxed=true]
+> cdevtest use 0 100 148 held=create:copper_casing{CreativeOxidationStage:'oxidized',CreativeOxidationWaxed:0b} face=north stand=0,100,146
+expect verb=use who=fake hand=main action=block result=(SUCCESS|CONSUME)
+> execute if block 0 100 148 create:encased_fluid_pipe run say oxd16-encased
+waitlog oxd16-encased 10
+# 2026-12-02 r1203 bf2: the crafting half runs through zc3 craft (a crafting grid on a bot) in place of the hand look
+> forceload add 0 0
+> execute unless entity G run pbot spawn G 0 100 0 minecraft:overworld creative
+sleep 3
+> zc3 craft G create:fluid_pipe{CreativeOxidationStage:'weathered',CreativeOxidationWaxed:1b}|create:cogwheel|-|-|-|-|-|-|-
+> zc3 craft G create:copper_casing{CreativeOxidationStage:'oxidized',CreativeOxidationWaxed:0b}|-|-|minecraft:dried_kelp|-|-|-|-|-
+sleep 1
+expect \[c3\] .*craft: recipe \S*mechanical_pump -> \d+ create:mechanical_pump
+expect \[c3\] .*craft: recipe \S*spout -> \d+ create:spout
+> cdevtest uses create:fluid_pipe
+expect verb=uses item=create:fluid_pipe
+
+## SQ-CBA-19 | culture and dough blocks registered, jar holds their textures and the startup scripts point there (creativedelight/framework #14)
+@group A
+@commands `/cdevtest reg block` for the 7 culture and 6 dough blocks; shell: the srv Creative Delight jar's `block/culture_block/` and `block/dough_block/` textures and the `.textureAll(...)` lines of `cultures.js` and `baking_ingredients.js`
+@pass 7 culture blocks and 6 dough blocks registered; the jar holds all 13 textures under `textures/block/culture_block/` and `textures/block/dough_block/`; both scripts set `.textureAll(<ns>:block/culture_block/<id>)` / `block/dough_block/<id>` (shell exits 0, `CBA19 textures=13 textureAll=2`); the missing-texture look itself is client (SQ-MIN-05, CQ-CBA-01)
+@fails jar built before 2026-11-06 (no `textureAll`), textures moved in the jar; `cultures.js`, `baking_ingredients.js` in development/creativeDelight kubejs_startup
+@jars creativedelight
+@sources feature_writeup/old_plans_need_execute/plan_cb_publish.md feature_writeup/raspberry_pie.md
+@tier T2
+@family server/data/food
+@feature raspberry_pie
+> cdevtest reg block ^creativedelight:(beef|pork|mutton|poultry|rabbit|cod|salmon)_culture_block$
+> cdevtest reg block ^creativedelight:(gingerdough|cookie_dough|sweet_potato_dough|oat_dough|cucumber_dough|sourdough)_block$
+expect verb=reg kind=block regex=\S*culture_block\S* n=7\b
+expect verb=reg kind=block regex=\S*sourdough\S* n=6\b
+shell J=$(ls mods/creativedelight-*.jar | head -1); n=$(unzip -l "$J" | grep -cE 'assets/creativedelight/textures/block/(culture_block/(beef|pork|mutton|poultry|rabbit|cod|salmon)_culture_block|dough_block/(gingerdough|cookie_dough|sweet_potato_dough|oat_dough|cucumber_dough|sourdough)_block)\.png$'); t=$(unzip -p "$J" kubejs_startup/creativedelight/cultures.js kubejs_startup/creativedelight/baking_ingredients.js | grep -cE "textureAll\([cd]\[0\]\.replace\(':', ':block/(culture|dough)_block/'\)\)"); echo "CBA19 jar=$J textures=$n textureAll=$t"; [ "$n" = 13 ] && [ "$t" = 2 ]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

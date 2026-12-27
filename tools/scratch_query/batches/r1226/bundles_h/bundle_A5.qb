@@ -1,0 +1,59 @@
+@@section 1
+@@title bundle A5 (run batch, not queue rows): w3_data.qb
+@@date 2026-12-26
+@@phase server
+@@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@prep difficulty=peaceful spawn-animals=false spawn-monsters=false spawn-npcs=false
+@@table
+
+## SQ-W3D-01 | Magic: disenchanter, printer, rotor, sculk, ender chest, pouch, cloud chest, compass
+@group A
+@commands `/cdevtest rdetail`, `makes` and `uses` of the recipes the writeups name
+@pass every check matches the value of the writeup
+@fails the recipes of Creative Magic
+@jars creativemagic creativecommon
+@tier T2
+@reviewed 2026-12-04
+@from RA-01 RA-02 RA-03 RA-04 RA-05 RA-06 RA-08 RA-07
+@family server/data/food
+pace 0.5
+# RA-01
+> cdevtest rdetail creativemagic:shaped/create_sandpaper_to_1_disenchanter_by_shaped
+expect verb=rdetail id=creativemagic:shaped/create_sandpaper_to_1_disenchanter_by_shaped serializer=\S+ result="?create_enchantment_industry:disenchanter\*
+> cdevtest uses create:experience_block
+expect verb=uses id=creativemagic:shaped/create_sandpaper_to_1_disenchanter_by_shaped .*
+> cdevtest uses create:item_drain
+expect verb=uses id=creativemagic:shaped/create_sandpaper_to_1_disenchanter_by_shaped .*
+# RA-02
+> cdevtest rdetail creativemagic:shaped/fluid_tank_to_1_printer_by_shaped
+expect verb=rdetail id=creativemagic:shaped/fluid_tank_to_1_printer_by_shaped serializer=\S+ result="?create_enchantment_industry:printer\*
+> cdevtest uses minecraft:dried_kelp
+expect verb=uses id=creativemagic:shaped/fluid_tank_to_1_printer_by_shaped .*
+> cdevtest rdetail creativemagic:shaped/propeller_to_1_experience_rotor_by_shaped
+expect verb=rdetail id=creativemagic:shaped/propeller_to_1_experience_rotor_by_shaped serializer=\S+ result="?create_enchantment_industry:experience_rotor\*
+> cdevtest uses create:propeller
+expect verb=uses id=creativemagic:shaped/propeller_to_1_experience_rotor_by_shaped .*
+# RA-03
+> cdevtest rdetail creativemagic:createmixing/experience_50_to_4_sculk_by_mixing
+expect verb=rdetail id=creativemagic:createmixing/experience_50_to_4_sculk_by_mixing serializer=\S+ result="?minecraft:sculk\*4\b
+expect verb=rdetail id=creativemagic:createmixing/experience_50_to_4_sculk_by_mixing part=fluids .*in:\S*experience\S*@50mB
+# RA-04
+> cdevtest uses botania:third_eye
+expect verb=uses id=minecraft:ender_chest .*
+> cdevtest uses minecraft:ender_pearl
+expect verb=uses id=botania:third_eye .*
+# RA-05 (the recipe; the pouch in use needs a client)
+> cdevtest rdetail creativemagic:enderstorage/ender_pouch
+expect verb=rdetail id=creativemagic:enderstorage/ender_pouch serializer=\S+ result="?enderstorage:ender_pouch\*
+> cdevtest uses immersiveengineering:hemp_fabric
+expect verb=uses id=creativemagic:enderstorage/ender_pouch .*
+# RA-06
+> cdevtest uses minecraft:ender_chest
+expect verb=uses id=cloudstorage:cloud_chest .*
+# RA-08
+> cdevtest uses botania:terrasteel_ingot
+expect verb=uses id=naturescompass:natures_compass .*
+# RA-07 note test: whether any recipe exists
+> cdevtest recipes explorerscompass
+expect verb=recipes text=explorerscompass n=\d+
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

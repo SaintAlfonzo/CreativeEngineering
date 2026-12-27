@@ -1,0 +1,237 @@
+@@section 1
+@@title bundle A2 (run batch, not queue rows): bundle_A6.qb
+@@date 2026-12-26
+@@phase server
+@@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@prep difficulty=normal spawn-animals=true spawn-npcs=true
+@@table
+
+## SQ-MG-55 | Cider tiers: heated Create mixer and IE Mixer recipes, IE base cider, Bottling Machine per tier
+@group A
+@commands `/cdevtest rdetail` of the Create and IE cider recipes, `makes` of the three cider bottles
+@pass MG-18: `createmixing/long_apple_cider` takes 1000 mB cider + a milk bottle (FD or goat) and gives 1000 mB long cider, `strong_apple_cider` a honey bottle; MG-19: `iemixer/apple_cider` (250 mB water + 2 apples + sweetener), `iemixer/long_apple_cider` and `strong_apple_cider` (1500 mB, 6400 RF/t) exist; each cider bottle has an IE Bottling Machine recipe
+@fails `kubejs/data/creativedelight/kubejs/farmersrespite/recipes.js` (tiers), `kubejs/data/creativedelight/kubejs/farmersdelight/recipes.js` (base, bottling), `NCH.ieMixer` / `ieBottling`
+@jars creativedelight creativecommon
+@sources feature_writeup/item_merges.md feature_writeup/mixed_jars.md feature_writeup/can_parity.md feature_writeup/large_meals.md feature_writeup/potions.md
+@tier T2
+@reviewed 2026-12-04
+@from MG-18 MG-19
+@code kubejs/data/creativedelight/kubejs/farmersrespite/recipes.js kubejs/data/creativedelight/kubejs/farmersdelight/recipes.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
+@family server/data/food
+@feature can_parity item_merges large_meals mixed_jars potions
+pace 0.5
+> cdevtest rdetail creativedelight:createmixing/long_apple_cider
+expect verb=rdetail id=creativedelight:createmixing/long_apple_cider serializer=create:mixing result=\S+ ingredients=\S*farmersdelight:milk_bottle
+expect verb=rdetail id=creativedelight:createmixing/long_apple_cider part=fluids value=in:create_central_kitchen:apple_cider@1000mB,out:create_central_kitchen:long_apple_cider@1000mB
+> cdevtest rdetail creativedelight:createmixing/strong_apple_cider
+expect verb=rdetail id=creativedelight:createmixing/strong_apple_cider serializer=create:mixing result=\S+ ingredients=minecraft:honey_bottle
+expect verb=rdetail id=creativedelight:createmixing/strong_apple_cider part=fluids value=in:create_central_kitchen:apple_cider@1000mB,out:create_central_kitchen:strong_apple_cider@1000mB
+> cdevtest rdetail creativedelight:iemixer/apple_cider
+expect verb=rdetail id=creativedelight:iemixer/apple_cider serializer=immersiveengineering:mixer
+> cdevtest rdetail creativedelight:iemixer/long_apple_cider
+expect verb=rdetail id=creativedelight:iemixer/long_apple_cider serializer=immersiveengineering:mixer
+> cdevtest rdetail creativedelight:iemixer/strong_apple_cider
+expect verb=rdetail id=creativedelight:iemixer/strong_apple_cider serializer=immersiveengineering:mixer
+> cdevtest makes farmersdelight:apple_cider
+expect verb=makes id=\S+ result=farmersdelight:apple_cider\S* serializer=immersiveengineering:bottling_machine
+> cdevtest makes farmersrespite:long_apple_cider
+expect verb=makes id=\S+ result=farmersrespite:long_apple_cider\S* serializer=immersiveengineering:bottling_machine
+> cdevtest makes farmersrespite:strong_apple_cider
+expect verb=makes id=\S+ result=farmersrespite:strong_apple_cider\S* serializer=immersiveengineering:bottling_machine
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
+look the `part=fields` lines of the Create tiers name the heated requirement and the IE lines 1500 mB (tiers) / 250 mB (base) and energy 6400; the glass bottle left in the basin (MG-18) is Create's container remainder and needs a live mixer: owner play check
+
+## SQ-CP-05 | Can recipes: Canned Cactus Flesh, the five raw Veggies Delight cans with their salt and vinegar versions, Vintage cans
+@group A
+@commands `/cdevtest rdetail` of each can recipe, `/cdevtest reg item` of the Vintage cans
+@pass CP-03: cactus flesh 4 (plain), 3 + salt or bone broth, 3 + vinegar; CP-27: broccoli, sweet potato, turnip 5 / 3 + additive, cauliflower 2 / 1 + additive, zucchini 3 / 2 + additive; CP-31: 19 Vintage cans registered (the writeup says 16: the can list grew), kimchi fills Canned Kimchi (6, 5 + salt), pickle fills Canned Pickled Pickles (the salted cod and salmon half was dropped: both items are removed, owner 2026-12-13 O12)
+@fails `tools/gen_can_types.py` output (`kubejs_startup/<mod>/can_types.js` in the Creative Delight jar) not rebuilt; the dict keys of the inputs
+@jars creativedelight
+@sources feature_writeup/item_merges.md feature_writeup/mixed_jars.md feature_writeup/can_parity.md feature_writeup/large_meals.md feature_writeup/potions.md
+@tier T2
+@reviewed 2026-12-13
+@from CP-03 CP-27 CP-31
+@absent creativedelight:canned_ (the prefix of the CP-31 reg regex, not an id)
+@code development/creativeDelight/src/main/resources/kubejs_startup/delightful/can_types.js development/creativeDelight/src/main/resources/kubejs_startup/veggiesdelight/can_types.js development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight/can_types.js kubejs/generation_scripts/food/can_types.json
+@family server/data/food
+@feature can_parity item_merges large_meals mixed_jars potions
+pace 0.4
+> cdevtest rdetail creativedelight:shapeless/canned_cactus_flesh
+expect verb=rdetail id=creativedelight:shapeless/canned_cactus_flesh serializer=\S+ result="?creativedelight:canned_cactus_flesh\*1 ingredients=(?=(?:\S*?delightful:cactus_flesh(?![a-z_])){4})(?!(?:\S*?delightful:cactus_flesh(?![a-z_])){5})
+> cdevtest rdetail creativedelight:shapeless/canned_cactus_flesh_salt
+expect verb=rdetail id=creativedelight:shapeless/canned_cactus_flesh_salt serializer=\S+ result="?creativedelight:canned_cactus_flesh\*1 ingredients=(?=(?:\S*?delightful:cactus_flesh(?![a-z_])){3})(?!(?:\S*?delightful:cactus_flesh(?![a-z_])){4})
+> cdevtest rdetail creativedelight:shapeless/canned_cactus_flesh_vinegar
+expect verb=rdetail id=creativedelight:shapeless/canned_cactus_flesh_vinegar serializer=\S+ result="?creativedelight:canned_cactus_flesh\*1 ingredients=(?=(?:\S*?delightful:cactus_flesh(?![a-z_])){3})(?!(?:\S*?delightful:cactus_flesh(?![a-z_])){4})
+> cdevtest rdetail creativedelight:shapeless/canned_broccoli
+expect verb=rdetail id=creativedelight:shapeless/canned_broccoli serializer=\S+ result="?creativedelight:canned_broccoli\*1 ingredients=(?=(?:\S*?veggiesdelight:broccoli(?![a-z_])){5})(?!(?:\S*?veggiesdelight:broccoli(?![a-z_])){6})
+> cdevtest rdetail creativedelight:shapeless/canned_broccoli_salt
+expect verb=rdetail id=creativedelight:shapeless/canned_broccoli_salt serializer=\S+ result="?creativedelight:canned_broccoli\*1 ingredients=(?=(?:\S*?veggiesdelight:broccoli(?![a-z_])){3})(?!(?:\S*?veggiesdelight:broccoli(?![a-z_])){4})
+> cdevtest rdetail creativedelight:shapeless/canned_broccoli_vinegar
+expect verb=rdetail id=creativedelight:shapeless/canned_broccoli_vinegar serializer=\S+ result="?creativedelight:canned_broccoli\*1 ingredients=(?=(?:\S*?veggiesdelight:broccoli(?![a-z_])){3})(?!(?:\S*?veggiesdelight:broccoli(?![a-z_])){4})
+> cdevtest rdetail creativedelight:shapeless/canned_sweet_potato
+expect verb=rdetail id=creativedelight:shapeless/canned_sweet_potato serializer=\S+ result="?creativedelight:canned_sweet_potato\*1 ingredients=(?=(?:\S*?veggiesdelight:sweet_potato(?![a-z_])){5})(?!(?:\S*?veggiesdelight:sweet_potato(?![a-z_])){6})
+> cdevtest rdetail creativedelight:shapeless/canned_sweet_potato_salt
+expect verb=rdetail id=creativedelight:shapeless/canned_sweet_potato_salt serializer=\S+ result="?creativedelight:canned_sweet_potato\*1 ingredients=(?=(?:\S*?veggiesdelight:sweet_potato(?![a-z_])){3})(?!(?:\S*?veggiesdelight:sweet_potato(?![a-z_])){4})
+> cdevtest rdetail creativedelight:shapeless/canned_sweet_potato_vinegar
+expect verb=rdetail id=creativedelight:shapeless/canned_sweet_potato_vinegar serializer=\S+ result="?creativedelight:canned_sweet_potato\*1 ingredients=(?=(?:\S*?veggiesdelight:sweet_potato(?![a-z_])){3})(?!(?:\S*?veggiesdelight:sweet_potato(?![a-z_])){4})
+> cdevtest rdetail creativedelight:shapeless/canned_turnip
+expect verb=rdetail id=creativedelight:shapeless/canned_turnip serializer=\S+ result="?creativedelight:canned_turnip\*1 ingredients=(?=(?:\S*?veggiesdelight:turnip(?![a-z_])){5})(?!(?:\S*?veggiesdelight:turnip(?![a-z_])){6})
+> cdevtest rdetail creativedelight:shapeless/canned_turnip_salt
+expect verb=rdetail id=creativedelight:shapeless/canned_turnip_salt serializer=\S+ result="?creativedelight:canned_turnip\*1 ingredients=(?=(?:\S*?veggiesdelight:turnip(?![a-z_])){3})(?!(?:\S*?veggiesdelight:turnip(?![a-z_])){4})
+> cdevtest rdetail creativedelight:shapeless/canned_turnip_vinegar
+expect verb=rdetail id=creativedelight:shapeless/canned_turnip_vinegar serializer=\S+ result="?creativedelight:canned_turnip\*1 ingredients=(?=(?:\S*?veggiesdelight:turnip(?![a-z_])){3})(?!(?:\S*?veggiesdelight:turnip(?![a-z_])){4})
+> cdevtest rdetail creativedelight:shapeless/canned_cauliflower
+expect verb=rdetail id=creativedelight:shapeless/canned_cauliflower serializer=\S+ result="?creativedelight:canned_cauliflower\*1 ingredients=(?=(?:\S*?veggiesdelight:cauliflower(?![a-z_])){2})(?!(?:\S*?veggiesdelight:cauliflower(?![a-z_])){3})
+> cdevtest rdetail creativedelight:shapeless/canned_cauliflower_salt
+expect verb=rdetail id=creativedelight:shapeless/canned_cauliflower_salt serializer=\S+ result="?creativedelight:canned_cauliflower\*1 ingredients=(?=(?:\S*?veggiesdelight:cauliflower(?![a-z_])){1})(?!(?:\S*?veggiesdelight:cauliflower(?![a-z_])){2})
+> cdevtest rdetail creativedelight:shapeless/canned_cauliflower_vinegar
+expect verb=rdetail id=creativedelight:shapeless/canned_cauliflower_vinegar serializer=\S+ result="?creativedelight:canned_cauliflower\*1 ingredients=(?=(?:\S*?veggiesdelight:cauliflower(?![a-z_])){1})(?!(?:\S*?veggiesdelight:cauliflower(?![a-z_])){2})
+> cdevtest rdetail creativedelight:shapeless/canned_zucchini
+expect verb=rdetail id=creativedelight:shapeless/canned_zucchini serializer=\S+ result="?creativedelight:canned_zucchini\*1 ingredients=(?=(?:\S*?veggiesdelight:zucchini(?![a-z_])){3})(?!(?:\S*?veggiesdelight:zucchini(?![a-z_])){4})
+> cdevtest rdetail creativedelight:shapeless/canned_zucchini_salt
+expect verb=rdetail id=creativedelight:shapeless/canned_zucchini_salt serializer=\S+ result="?creativedelight:canned_zucchini\*1 ingredients=(?=(?:\S*?veggiesdelight:zucchini(?![a-z_])){2})(?!(?:\S*?veggiesdelight:zucchini(?![a-z_])){3})
+> cdevtest rdetail creativedelight:shapeless/canned_zucchini_vinegar
+expect verb=rdetail id=creativedelight:shapeless/canned_zucchini_vinegar serializer=\S+ result="?creativedelight:canned_zucchini\*1 ingredients=(?=(?:\S*?veggiesdelight:zucchini(?![a-z_])){2})(?!(?:\S*?veggiesdelight:zucchini(?![a-z_])){3})
+> cdevtest rdetail creativedelight:shapeless/canned_cactus_flesh_salt
+expect verb=rdetail id=creativedelight:shapeless/canned_cactus_flesh_salt .*ingredients=\S*farmersdelight:bone_broth
+# CP-31
+> cdevtest reg item ^creativedelight:canned_(cheese_pasta|cheese_pizza|cheese_slice|cucumber|cucumber_salad|ghost_pepper|ghostly_chili|kimchi|meat_pizza|oatmeal|oatmeal_cookie|pad_thai|pickle_soup|pickled_beetroot|pickled_onion|pickled_pepper|pickled_pickles|roasted_peanut|surstromming)$
+expect verb=reg kind=item regex=\S+ n=19\b
+> cdevtest rdetail creativedelight:shapeless/canned_kimchi
+expect verb=rdetail id=creativedelight:shapeless/canned_kimchi serializer=\S+ result="?creativedelight:canned_kimchi\*1 ingredients=(?=(?:\S*?vintagedelight:kimchi(?![a-z_])){6})
+> cdevtest rdetail creativedelight:shapeless/canned_kimchi_salt
+expect verb=rdetail id=creativedelight:shapeless/canned_kimchi_salt serializer=\S+ result="?creativedelight:canned_kimchi\*1
+> cdevtest makes creativedelight:canned_pickled_pickles
+expect verb=makes id=\S+ result=creativedelight:canned_pickled_pickles\*1
+> cdevtest rdetail creativedelight:shapeless/canned_pickled_pickles
+expect verb=rdetail id=creativedelight:shapeless/canned_pickled_pickles .*ingredients=\S*vintagedelight:pickle
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
+
+## SQ-CN-08 | Cans: a golden can gives golden-food effects on every serving and holds 10
+@group A
+@commands a fresh bot eats a Canned Golden Apple twice; `/cdevtest player` and the stack's `CanServings` after each
+@pass CN-02: absorption (the golden apple's effect) after each serving; `CanServings` 9 after the first and 8 after the second; `cdevtest food` shows the effects
+@fails CanServings.finishServing (the ItemStack finishUsingItem mixin) or can_types.json effects of canned_golden_apple
+@jars creativedelight creativedevtools
+@sources feature_writeup/cans.md
+@tier T2
+@reviewed 2026-12-04
+@from CN-02
+@family server/player/food
+@feature cans
+pace 0.5
+> gamerule naturalRegeneration false
+> gamerule doDaylightCycle false
+> time set noon
+> forceload add 11064 11000 11095 11031
+sleep 1
+> fill 11064 -61 11000 11095 -61 11031 minecraft:stone
+> pbot spawn cn1 11070.5 -60 11010.5 minecraft:overworld survival
+sleep 5
+> clear cn1
+> effect clear cn1
+> pbot pickup cn1 off
+> cdevtest food creativedelight:canned_golden_apple
+expect verb=food item=creativedelight:canned_golden_apple\S* food=true .*effects=.*minecraft:absorption
+> pbot hunger cn1 6
+> item replace entity cn1 hotbar.0 with creativedelight:canned_golden_apple
+> pbot inv cn1 select 0
+> pbot eat cn1 main
+waitlog verb=pbot\.useitem bot=cn1 end=finish 30
+> cdevtest player cn1
+expect verb=player name=cn1 .*effects=\S*minecraft:absorption
+> data get entity cn1 Inventory[{Slot:0b}].tag.CanServings
+expect cn1 has the following entity data: 9$
+> effect clear cn1
+> pbot hunger cn1 6
+> pbot eat cn1 main
+waitlog verb=pbot\.useitem bot=cn1 end=finish 30
+> cdevtest player cn1
+waitlog verb=player name=cn1 .*effects=\S*minecraft:absorption 10
+> data get entity cn1 Inventory[{Slot:0b}].tag.CanServings
+expect cn1 has the following entity data: 8$
+> pbot remove cn1
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|No entity was found)
+
+## SQ-CN-09 | Cans: 20 last servings leave about 5 crushed cans; the canned golem recipe takes crushed cans
+@group A
+@commands a bot eats the last serving of 20 cans (`CanServings:1`); `clear BOT ID 0` counts empty and crushed cans; `/cdevtest makes canned_goods:canned_golem`
+@pass CN-03: 1 to 12 crushed cans (25 %; 5 expected), the rest mostly empty cans; a canned golem recipe exists and lists the crushed can
+@fails CanServings return roll (CDConfig [canning] emptyCanChance 0.7, crushedCanChance 0.25, crushedCanItem) or the Canned Goods golem recipe
+@jars creativedelight creativedevtools
+@sources feature_writeup/cans.md
+@tier T2
+@reviewed 2026-12-04
+@from CN-03
+@odds 0.25 20
+@family server/player/food
+@feature cans
+pace 0.3
+> gamerule naturalRegeneration false
+> forceload add 11064 11032 11095 11063
+sleep 1
+> fill 11064 -61 11032 11095 -61 11063 minecraft:stone
+> pbot spawn cn2 11070.5 -60 11040.5 minecraft:overworld survival
+sleep 5
+> clear cn2
+> effect clear cn2
+> pbot pickup cn2 off
+repeat 20
+> pbot hunger cn2 4
+> item replace entity cn2 hotbar.0 with creativedelight:canned_corn{CanServings:1}
+> pbot inv cn2 select 0
+> pbot eat cn2 main
+waitlog verb=pbot\.useitem bot=cn2 end=finish 30
+end
+count verb=pbot\.useitem bot=cn2 end=finish .*result=canned_goods:crushed_empty_can >= 1
+count verb=pbot\.useitem bot=cn2 end=finish .*result=canned_goods:crushed_empty_can <= 12
+count verb=pbot\.useitem bot=cn2 end=finish .*result=canned_goods:empty_can >= 5
+> cdevtest uses canned_goods:crushed_empty_can
+expect verb=uses id=canned_goods:craftgolem
+look CN-03: one of the `uses` lines of the crushed can is the canned golem recipe
+> pbot remove cn2
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-CN-12 | Feast cans: a serving of Canned Cheese Pizza and Canned Bell Pepper Medley gives the serving item's food value
+@group A
+@commands `/cdevtest food` on the serving item and the can (values compared by capture); a bot at food 4 eats one serving of each
+@pass CN-11: each can's nutrition and modifier equal its serving item's (vintagedelight:cheese_pizza_slice, rusticdelight:stuffed_bell_pepper_red); food after eating 4 + nutrition (7 and 14 by can_types.json; the cheese pizza slice is 3 since pizza_values.js, canning #24)
+@fails gen_can_types.py feast section values or the pack's food values for the serving items (food_values.js)
+@jars creativedelight creativedevtools
+@sources feature_writeup/cans.md
+@tier T2
+@reviewed 2026-12-04
+@from CN-11
+@code kubejs/generation_scripts/food/can_types.json tools/gen_can_types.py development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/CanServings.java
+@family server/player/food
+@feature cans
+pace 0.5
+> gamerule naturalRegeneration false
+> forceload add 11064 11128 11095 11159
+sleep 1
+> fill 11064 -61 11128 11095 -61 11159 minecraft:stone
+> cdevtest food vintagedelight:cheese_pizza_slice
+capture PZ verb=food item=vintagedelight:cheese_pizza_slice\S* food=true nutrition=(\d+) modifier=([0-9.]+)
+> cdevtest food creativedelight:canned_cheese_pizza
+waitlog verb=food item=creativedelight:canned_cheese_pizza\S* food=true nutrition={PZ1} modifier={PZ2}\b 10
+> cdevtest food rusticdelight:stuffed_bell_pepper_red
+capture BP verb=food item=rusticdelight:stuffed_bell_pepper_red\S* food=true nutrition=(\d+) modifier=([0-9.]+)
+> cdevtest food creativedelight:canned_bell_pepper_medley
+waitlog verb=food item=creativedelight:canned_bell_pepper_medley\S* food=true nutrition={BP1} modifier={BP2}\b 10
+> pbot spawn cn5 11070.5 -60 11140.5 minecraft:overworld survival
+sleep 5
+> clear cn5
+> effect clear cn5
+> pbot pickup cn5 off
+> pbot hunger cn5 4 0
+> item replace entity cn5 hotbar.0 with creativedelight:canned_cheese_pizza
+> pbot inv cn5 select 0
+> pbot eat cn5 main
+waitlog verb=pbot\.useitem bot=cn5 end=finish .*food=7\b 30
+> pbot hunger cn5 4 0
+> item replace entity cn5 hotbar.0 with creativedelight:canned_bell_pepper_medley
+> pbot inv cn5 select 0
+> pbot eat cn5 main
+waitlog verb=pbot\.useitem bot=cn5 end=finish .*food=14\b 30
+> pbot remove cn5
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
