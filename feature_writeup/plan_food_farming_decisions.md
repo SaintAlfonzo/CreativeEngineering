@@ -53,12 +53,12 @@ OC1, WC1, HH1 and CK1 were answered 2026-12-05 (owner); rulings in [plan_1.3.1.m
 - **FM16** (`mobs/bees #2`): design of the anchored bee hive. Rec: bees that die respawn in their hive the next day, and
   bees in a crafted hive get a random name. Alt: drop. Answer:
 
-- **FM18** (`farming/wild-crops #1`): exact rates and biomes for the rulings in plan 4.22, as inside-biome attempts per
-  1000 chunks. Rec: melon 83, pumpkin 42, broccoli / cauliflower / cabbage 33, garlic and onion 10, oats and corn 91,
-  rice 200, tea 67, morel / inky cap / colonies 100, huge morel and huge inky cap 25, mint 16, the five rare trees 25,
-  sugar cane plain rivers 83 and jungle rivers 167, beaches and swamps 1000. Broccoli, cauliflower and cabbage all take
-  cabbage's beach and cliff rule (alt: all take `temperate grassy !swamp`). Rice adds the coasts that are not snowy.
-  Answer:
+- **FM18** (`farming/wild-crops #1`): exact rates for plan 4.22, as inside-biome attempts per 1000 chunks. Rec: trees
+  rare 10 (hawberry 3), semi-rare 40, common 125 (apple counted as common); melon 83, pumpkin 42; broccoli and
+  cauliflower 20; cabbage 67 coast, 8 temperate grassland; garlic and onion 10; oats 62, corn 224; rice 81 (jungle rivers
+  167); tea 67; morel, inky cap, colonies 100; huge morel and inky cap 25; mint 16; sugar cane plain rivers 83, jungle
+  rivers 167, beaches and swamps 1000. Also: are the cave mushrooms and cave carrots under snowy and frozen biomes wild
+  crops? Rec: no, keep them. Answer:
 - **FM17** (no row): [crop_yields.md](crop_yields.md) says Fortune is stripped from 77 crop tables, the boot log of run
   r1204w says 71. Rec: the agent counts the tables and fixes whichever is wrong. Alt: leave it. Answer:
 

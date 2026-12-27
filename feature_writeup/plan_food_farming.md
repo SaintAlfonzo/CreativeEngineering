@@ -952,21 +952,21 @@ Wild crop rarity (`farming/wild-crops #1`, owner, 2026-12-27; "inside" = patch a
 own biomes, [wild_crop_rarity.csv](todo/wild_crop_rarity.csv)). Exact figures are open (FM18): do not build before they
 are picked.
 
-- Pumpkin, broccoli, cauliflower, garlic: raise inside their biomes to match similar crops. Pumpkin about half of melon.
-- Tea: lower to coffee's inside rate.
-- Morel, inky cap and the mushroom colonies: lower everywhere.
-- Mint ponds: a rare feature, about as rare as giant bell peppers.
-- Persimmon: match other tree rates. Hawberry, persimmon, lychee, mangosteen and durian are rarer than the other fruit
-  trees.
-- Wild rice and corn: raise to 4x wild crops like potato and carrot.
-- Sugar cane: rivers lower (about half vanilla), beaches and swamps higher.
-- Sugar cane in jungle rivers, at about the vanilla sugar cane rate (167 inside). Java requires a jungle by the river
-  for that spawn (no biome is a jungle river).
-- Wild rice grows only on coasts or in warm wet ground (also asked in jungle rivers).
-- Huge morel and huge inky cap: rare next to the common giant mushrooms.
-- Onion: up to the other plain crops. Oats: up to corn's rate.
-- Melon: half its current rate; pumpkin follows at half of melon.
-- Broccoli, cauliflower and cabbage share their biomes (one kind of crop).
+- Fruit trees, three tiers. Rarest, world-wide and inside their biomes: durian, persimmon, mangosteen, hawberry,
+  bayberry, lychee. Semi-rare (rarer inside their biomes than the common trees): kiwi, orange, fig, rubber, banana.
+  Common: cherry, lemon, pear, peach, mango.
+- Snowy biomes: only berries and trees spawn. Frozen biomes: no wild crops.
+- Cabbage: higher on beaches and cliffs, and a low chance in temperate grassland. Broccoli and cauliflower a little
+  lower than first proposed, so cabbage is more likely to be found first (replaces "the three share their biomes").
+- Pumpkin: about half of melon inside its biomes; melon halved. Pumpkins also in cold forests.
+- Garlic, onion: up to the other plain crops.
+- Oats lower inside its biomes, corn higher, both about 15 per 1000 chunks world-wide.
+- Wild rice: warm wet ground, temperate or warmer coasts, jungle rivers; about 4x potato and carrot.
+- Sugar cane: plain rivers about half vanilla, beaches and swamps higher; in jungle rivers about the vanilla rate, with
+  Java requiring a jungle by the river.
+- Tea: down to coffee's inside rate. Morel, inky cap and the mushroom colonies lower everywhere; huge morel and huge
+  inky cap rare next to the common giant mushrooms.
+- Mint ponds: about as rare as giant bell peppers.
 - Nether and End wild crops wait for their biome work.
 
 ## Build plan: 1.4.0 cooking, for a runner (2026-12-27)
