@@ -314,6 +314,10 @@ behavior changes (soap target, banner limit) count as player-visible fixes.
 Still open: crushed glow dye ratio and recipe; chalk-on-wool limits; glow chalk colors and light level; whether
 glow chalk marks wash off with soap like plain marks (assumed yes, to nothing).
 
+Answered 2026-12-27 (owner): no chalk dyeing of wool or carpet; crushed glow ink dye and glow chalk move to 1.4.1+
+(glow chalk: light 7, marks only, dyes no block, washes off fully). Nothing is open. The rest builds by
+[plan_1.4.0_build.md](plan_1.4.0_build.md) B63 and B64; the chalk and crushed dye parts of DY-14 wait for 1.4.1+.
+
 ### 3.9 In-game checks (add to 2.9)
 
 - [ ] **DY-07:** dye a filled shulker box, sack, present and Lightman's vending machine in world: contents kept, no duplicate on

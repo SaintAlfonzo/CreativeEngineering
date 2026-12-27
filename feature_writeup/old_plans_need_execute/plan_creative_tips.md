@@ -99,6 +99,9 @@ owner notes applied 2026-11-07 (section 6); agent proposals for all 199 drafts a
 | R6 | Admin-only tips | Tips carry an optional "admin" flag and the draw skips them for non-operators; CT-096 is the only candidate and is dropped until the flag exists |
 | R7 | CT-097 "flip to be hoe function, where to check in order" (wording unclear) | Read as: tip describes the hoe function (harvest and replant, then area), and the tooltip shows area first; merged into CT-046. Confirm the meaning |
 
+Answered 2026-12-27 (owner): all seven notes and the verdict method are ruled in
+[plan_1.4.0_build.md](../plan_1.4.0_build.md) B65 to B68, which win over the proposed defaults above.
+
 ## 4. Draft tips from UI text
 
 Harvested 2026-11-06 by three read-only scans (151 item tooltip rows, 38 WTHIT rows, 29 JEI info rows), merged

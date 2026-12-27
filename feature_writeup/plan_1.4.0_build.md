@@ -85,6 +85,13 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B60 | audit F numbers | Skyland cows 3x; Floralench bushes slow like wild crops; squid 0.75; waystone list 85 %; phantoms flee within 16 blocks and despawn after 10 s (config) |
 | B61 | `creative-compat-publish #49` | The run picks a shade per color name, config editable, a screenshot per biome |
 | B62 | `mobs/tweaks #20` | The hummingbird feeder also accepts honey |
+| B63 | `blocks/dyeing #1` | Build the dyeing plan (dyeing.md 3.8 steps 1 to 7). No chalk dyeing of wool or carpet ("disable chalk dyeing"; if a mod already does it, turn it off) |
+| B64 | `blocks/dyeing #4`, `dyeing #11` | Crushed glow ink dye is 1.4.1+. Glow chalk is 1.4.1+: light 7, marks only, "doesnt dye wool or other blocks", washes off fully with soap. Glow ink on wool and carpet stays 1 ink per block in this run |
+| B65 | `ui/loadingtips #3` | "accept, show me first, including the dropped tips": fact-check the proposals, hand over kept, edited and dropped tips; tip files are written only after the owner approves |
+| B66 | `ui/loadingtips #3` (R1) | Key placeholder if Loading Tips supports one. If not, use default keys and leave `interface #44` (current keybinds in tips) as 1.4.0 work in this run |
+| B67 | `ui/loadingtips #3` (R2, R4, R5, R6, R7) | R2: check which containers keep contents, tip matches them. R4: tips about a configurable behavior hide when the config is off. R5: make sticky notes keep their text when picked up, with tooltip line and tip. R6: build the admin flag, CT-096 ships to operators. R7: merge CT-097 into CT-046 and list area first in the hoe tooltip |
+| B68 | `misc-gameplay #19` | Campfire fuel: coal, charcoal and bale-like blocks keep the fire lit in rain and give tall signal smoke: coal block, both charcoal blocks, hay bale, straw bale (not rice or oat), all full thatch blocks, coal coke and petcoke blocks, biomass pellet block, dried kelp blocks (vanilla and Upgrade Aquatic). Not log piles. JEI page and tips match |
+| B69 | `jei/jei-ordering #2` | The run captures the JEI pages as links and fills all sections in the current order; the owner revises afterward |
 
 Ruled earlier and part of this run: `alcohol/vineryport #29`, `gear/shields #3`, `gameplay/misc #9` (renaming goes in
 the grindstone, `gear-tuning #6`), `misc-gameplay #5` (End only), `potions/potions #7` (the two brews of food plan 4.20).
@@ -106,12 +113,12 @@ ruled above join the step of the jar they touch.
 | 0 | Preflight, premise checks, the start round of questions | agent, owner | no | not run | none |
 | 1 | Wave 1 of the food plan (R3): review the uncommitted diff, finish, check, commit | agent | no | not run | none |
 | 2 | Food plan R4 wave 2 (scripts) and audit F BUILD 1; rulings that need no jar: B6 to B11 worldgen data, B13, B14 | agent | no | not run | step 1 |
-| 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java) | agent | no | not run | step 1 |
+| 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java), B63 dyeing, B66, B67 (tip code), B68 | agent | no | not run | step 1 |
 | 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B22 renders, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38, B41, B44, B48, B50 to B57, B59, B62 | agent | no | not run | step 3 |
 | 5 | Raspberry Pie (R4 wave 6), B30 | agent | no | not run | step 3 |
 | 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust), B59 to B62 | agent | no | not run | step 3 |
-| 7 | Food families, one dump, can types (R4 wave 8) | agent | no | not run | steps 2, 4, 5 |
-| 8 | Lists and proposals for the owner: B5, B13 leaf list, B14 report, B15 books, B22 renders, B24 changes, B25 table, B38 keg table, B39 renames, B40 overlap review, B42 report, B43 caviar list, audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
+| 7 | Food families, one dump, can types (R4 wave 8); then JEI order fill, [plan_jei_order.md](plan_jei_order.md) steps 3 to 6 (B69) | agent | no | not run | steps 2, 4, 5 |
+| 8 | Lists and proposals for the owner: B5, B13 leaf list, B14 report, B15 books, B22 renders, B24 changes, B25 table, B38 keg table, B39 renames, B40 overlap review, B42 report, B43 caviar list, B65 tip list (kept, edited, dropped), audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
 | 9 | Server runs, then client runs, fix and retest until none fails; perf last and alone | agent | no | not run | steps 2 to 7 |
 | 10 | Final `/dumpall`, `check_all`, `check_all --docs`, writeups, test lists, user checks, changelog, hand-over | agent | no | not run | step 9 |
 
@@ -130,7 +137,8 @@ Execute feature_writeup/plan_1.4.0_build.md (the 1.4.0 build plan and run doc).
 
 Start
 1. python3 tools/session_role.py impl (no other session in impl). Read CLAUDE.md, the plan, its decisions doc,
-   plan_food_farming.md "Build plan: 1.4.0 cooking" (R2 to R7), the four audits in feature_writeup/todo/cooking_1_4_0/
+   plan_food_farming.md "Build plan: 1.4.0 cooking" (R2 to R7), the four audits in feature_writeup/todo/cooking_1_4_0/,
+   dyeing.md 3, old_plans_need_execute/plan_creative_tips.md, plan_jei_order.md
    and skill scratch-test with its gotchas.
 2. No game JVM (redacted ps, CLAUDE.md) and testing/RUNNER.md idle before any Gradle run, boot or dump.
 3. Run git status. The uncommitted development/ and kubejs/ recipe changes are wave 1 (food plan R3): yours to finish.
@@ -166,3 +174,4 @@ installed, disk cleared, and whether a changelog bullet was added.
 ## Running changes
 
 - 2026-12-27: plan written in a planning session with the owner's rulings; nothing built.
+- 2026-12-27: B63 to B69 added (dyeing, loading tips, campfire fuel, JEI order); nothing built.

@@ -125,7 +125,7 @@ An ingredient that fits two sections takes the first rule that applies.
 |---|---|---|---|---|---|
 | 1. Sorter: shared tree, fluid and multiblock entries, mod home, player options | `jei-ordering #13`, `#14`, `#17` | agent | 2026-12-25 | off-game only | none |
 | 2. All 34 sections in order, empty except mod homes and the older equipment lists; first preview | `jei/jei-ordering #2` | agent, then owner | 2026-12-25 | off-game only | owner preview (JO-20 to JO-22) |
-| 3. Fill gear, wood, resources, metal, nether, end | `jei/jei-ordering #2`, `#6` | agent | no | not run | owner's ruling on the section order |
+| 3. Fill gear, wood, resources, metal, nether, end | `jei/jei-ordering #2`, `#6` | agent | no | not run | none: fill in the current order, [plan_1.4.0_build.md](plan_1.4.0_build.md) B69 |
 | 4. Fill engineering, farming, food, environment, vegetation | `jei/jei-ordering #2` | agent | no | not run | step 2 |
 | 5. Fill earth, building sets, decor, train decor, oxidized, cosmetics | `jei/jei-ordering #2`, `jei-ordering #9` | agent | no | not run | step 2 |
 | 6. Potion and book sort modes; fill magic, potions, effects, bubbles, technical | `jei-ordering #15`, `#11`, `jei/jei-ordering #3` | agent | no | not run | step 1 |
