@@ -960,6 +960,9 @@ are picked.
   trees.
 - Wild rice and corn: raise to 4x wild crops like potato and carrot.
 - Sugar cane: rivers lower (about half vanilla), beaches and swamps higher.
+- Wild rice and sugar cane both spawn in jungle rivers, at about the vanilla sugar cane rate (1 in 6 chunks, 167 inside).
+  No biome is a jungle river (rivers are `minecraft:river` or `terralith:warm_river` whatever surrounds them); how to
+  place them there is in FM18.
 - Nether and End wild crops wait for their biome work.
 
 ## Build plan: 1.4.0 cooking, for a runner (2026-12-27)

@@ -56,7 +56,9 @@ OC1, WC1, HH1 and CK1 were answered 2026-12-05 (owner); rulings in [plan_1.3.1.m
 - **FM18** (`farming/wild-crops #1`): exact rates for the rulings in plan 4.22, as inside-biome attempts per 1000
   chunks. Rec: pumpkin 83, broccoli and cauliflower 33, garlic 10, tea 67, morel / inky cap / colonies a quarter of now,
   mint 16, the five rare trees 25, rice and corn about 6 per 1000 world-wide (inside 200 and 91), sugar cane rivers 83
-  with beaches, swamps and tropics unchanged at 1000. Alt: rice and corn 68 inside (4x carrot). Answer:
+  with beaches and swamps unchanged at 1000. Jungle rivers: rice and cane at 167 in the jungle biomes and
+  `terralith:warm_river`; plain `minecraft:river` stays at 83. Alt: rice and corn 68 inside (4x carrot); a placement
+  check for a jungle next to the river (Java) instead of the warm river. Answer:
 - **FM17** (no row): [crop_yields.md](crop_yields.md) says Fortune is stripped from 77 crop tables, the boot log of run
   r1204w says 71. Rec: the agent counts the tables and fixes whichever is wrong. Alt: leave it. Answer:
 
