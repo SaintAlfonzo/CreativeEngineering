@@ -955,12 +955,16 @@ are picked.
 - Fruit trees, three tiers. Rarest, world-wide and inside their biomes: durian, persimmon, mangosteen, hawberry,
   bayberry, lychee. Semi-rare (rarer inside their biomes than the common trees): kiwi, orange, fig, rubber, banana.
   Common: cherry, lemon, pear, peach, mango.
-- Snowy biomes: only berries and trees spawn. Frozen biomes: no wild crops.
+- Snowy biomes: only berries, trees and mint spawn. Frozen biomes: no wild crops. Underground spawns are not affected.
+- Common fruit trees are rarer overall than common wild crops: common trees a little lower, common wild crops a little
+  higher. Rare and semi-rare trees a little higher, to make up for failed placements. Apple is a common tree.
+- Broccoli beating cabbage inside temperate grassland is accepted.
+- A rare orchard biome is wanted in Creative Worldgen (its own TODO row in Biomes), not part of this row.
 - Cabbage: higher on beaches and cliffs, and a low chance in temperate grassland. Broccoli and cauliflower a little
   lower than first proposed, so cabbage is more likely to be found first (replaces "the three share their biomes").
 - Pumpkin: about half of melon inside its biomes; melon halved. Pumpkins also in cold forests.
 - Garlic, onion: up to the other plain crops.
-- Oats lower inside its biomes, corn higher, both about 15 per 1000 chunks world-wide.
+- Oats lower inside its biomes, about 15 per 1000 chunks world-wide; corn about 8.
 - Wild rice: warm wet ground, temperate or warmer coasts, jungle rivers; about 4x potato and carrot.
 - Sugar cane: plain rivers about half vanilla, beaches and swamps higher; in jungle rivers about the vanilla rate, with
   Java requiring a jungle by the river.

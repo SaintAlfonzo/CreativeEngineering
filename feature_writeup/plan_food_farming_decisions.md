@@ -54,11 +54,11 @@ OC1, WC1, HH1 and CK1 were answered 2026-12-05 (owner); rulings in [plan_1.3.1.m
   bees in a crafted hive get a random name. Alt: drop. Answer:
 
 - **FM18** (`farming/wild-crops #1`): exact rates for plan 4.22, as inside-biome attempts per 1000 chunks. Rec: trees
-  rare 10 (hawberry 3), semi-rare 40, common 125 (apple counted as common); melon 83, pumpkin 42; broccoli and
-  cauliflower 20; cabbage 67 coast, 8 temperate grassland; garlic and onion 10; oats 62, corn 224; rice 81 (jungle rivers
-  167); tea 67; morel, inky cap, colonies 100; huge morel and inky cap 25; mint 16; sugar cane plain rivers 83, jungle
-  rivers 167, beaches and swamps 1000. Also: are the cave mushrooms and cave carrots under snowy and frozen biomes wild
-  crops? Rec: no, keep them. Answer:
+  rare 13 (hawberry 4), semi-rare 45 (fig 25), common 75; common wild crops at about 3 per 1000 world-wide (potato 25,
+  carrot 26, onion and garlic 26, tomato, zucchini, sweet potato, peanuts and cotton 45, hops 40, broccoli and
+  cauliflower 26); cabbage 67 coast, 15 temperate grassland; melon 83, pumpkin 42; oats 62, corn 120; rice 81 (jungle
+  rivers 167); tea 67; morel, inky cap, colonies 100; huge morel and inky cap 25; mint 16; sugar cane plain rivers 83,
+  jungle rivers 167, beaches and swamps 1000. Answer:
 - **FM17** (no row): [crop_yields.md](crop_yields.md) says Fortune is stripped from 77 crop tables, the boot log of run
   r1204w says 71. Rec: the agent counts the tables and fixes whichever is wrong. Alt: leave it. Answer:
 
