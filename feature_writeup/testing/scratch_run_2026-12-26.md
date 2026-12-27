@@ -16,7 +16,8 @@ Horizons is off except where a row needs it.
 | r1226e | SQ-VN-30, SQ-MT-19 | both PASS, 22:51 |
 | r1226f | SQ-BS-22 with the current salt, SQ-FO-30 (200 cans) | SQ-BS-22 PASS, SQ-FO-30 FAIL, 22:59 |
 | r1226g | 47 of the older rows near the changes, 8 boots | 37 PASS, 10 BATCH-FAULT (3c) |
-| r1226h | The other 70 older rows, the 10 repaired ones, 11 boots | running since 2026-12-26 23:55 |
+| r1226h | The other 70 older rows and the 10 repaired ones, 12 boots, 2026-12-26 23:55 to 2026-12-27 00:59 | 73 PASS, 7 to repair (3d) |
+| r1226i | Those 7 repaired | 7 PASS, 01:15 |
 
 ## 2. Run notes
 
@@ -74,10 +75,27 @@ No product fault. PASS: all 47 but these ten, whose repaired copies are in `batc
 SQ-CN-09 opened 20 more cans: 10 empty, 9 crushed, 1 nothing (canning #28).
 Owner, 2026-12-26: run the remaining older rows after these, then the rest of section 4 in order.
 
+## 3d. r1226h and r1226i: the rest of the older rows
+
+No product fault. All rows pass, seven of them only after a repair of the row (copies in `batches/r1226/older.qb`):
+
+| Row | What was wrong with it |
+|---|---|
+| SQ-CDB-10 | one gnocchi recipe takes both potato doughs now |
+| SQ-CP-05 | the salt, broth and vinegar versions of every vegetable can are one recipe, not only for cactus flesh |
+| SQ-RSP-18 | the second tea leaf was written by NBT, which skips the Kettle's recipe check; a hopper brings it now |
+| SQ-MG-57 | rock salt set by a feature stays the natural block (`seasoning #31`); the row counted the lick block |
+| CSW-84 | an oven without fuel went out between lighting and reading |
+| SQ-CORN-05 | wanted the old face slot; the Cob Pipe uses the Mouth slot |
+| CSW-238 | read the surface height before the reply |
+
+Two old ids, SQ-PRI-01b and SQ-GLD-01o, are in no rows file any more. The Kettle brews in every row, which closes the
+suspicion in drinks #22.
+
 ## 4. To resume
 
-1. The older rows: r1226g done (3c), r1226h running (`qrun.py drive status r1226h`).
-2. Client: `tools/scratch_query/batches/r1226/client.qb` and `client_older.qb`; settings1, settings2 and settings3 with `qrun.py pair`.
+1. The older rows are done (3c, 3d).
+2. Client, run r1226k (`batches/r1226/client_run.sh rows`, then `settings`): `tools/scratch_query/batches/r1226/client.qb` and `client_older.qb`; settings1, settings2 and settings3 with `qrun.py pair`.
 3. Rebuild and install Creative Delight (a comment changed since the installed jar).
 4. `/dumpall`, `tools/food_diversity.py`, `tools/gen_sol_drink_blacklist.py`.
 5. Performance, last and alone: plan `followup`; the "before" Compat jar (new jar without the four mob mixins) is
