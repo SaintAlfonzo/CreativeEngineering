@@ -140,8 +140,9 @@ no clear difference (the squid change was already in the old jar).
 
 **What costs something:**
 
-- Loot on the ground: about 2,000 stacks after a 64 x 64 harvest cost 40 ms per tick with nobody doing anything. Nearly all of it is
-  vanilla: each item checks every tick whether it is stuck in a block or another entity. TODO `performance-and-server #61`.
+- Loot on the ground: about 2,000 stacks after a 64 x 64 harvest cost 40 ms per tick with nobody doing anything. Item tick samples:
+  stuck-in-entity check 31%, stuck-in-block check 18%, movement 21%, water and lava checks with ItemPhysic's hooks (ours
+  included) 22%, rest 8%. TODO `performance-and-server #61`.
 - Opening the cooking table over 1,000 foods in counters: 76 ms, at most 164 ms, each time.
 - 10 void worms: +6.7 ms (293 parts). Bone serpents: +2.6 ms. The other never measured Alex's Mobs: under 1.2 ms for ten.
 - A raid on a village of 40: +7.8 ms. A dimension change: 43 ms on average, 111 ms at most.
