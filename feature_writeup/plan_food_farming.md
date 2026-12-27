@@ -497,7 +497,7 @@ From [plan_wood_bucket_batch_1121.md](old_plans_need_execute/plan_wood_bucket_ba
 
 From [plan_unblocked_batch_1121.md](old_plans_need_execute/plan_unblocked_batch_1121.md).
 
-- **UB-R1**: Skewer food type -> "Defer": left out of this plan (2026-11-21)
+- **UB-R1**: Skewer food type -> "Defer": left out of this plan (2026-11-21; superseded by 4.22, 2026-12-27)
 - **UB-R2**: Coaster compatibility -> "a, mark other non food related plates for review and possible removal": other
   mods' items go on our coaster (tag entries plus a model file each); other mods' non-food plates are listed for review
   and possible removal (2026-11-21)
@@ -934,6 +934,23 @@ Stew. `dishes/meals #21` (not built), per dish in [meal_ingredient_audit.csv](me
 - Newer than the `meals.csv` `open_to` column (4.19) where they touch the same slot; its other openings stand (Pad
   Thai pepper, Adzuki Curry pumpkin to any vegetable, zucchini in Rice and Vegetables, the mushroom slots).
 
+### 4.22 Skewer food type and wild crop rarity (owner, 2026-12-27)
+
+Skewer food type (`dishes/meals #13`, 1.4.0; supersedes UB-R1 in 4.9):
+
+- New food type `handheld/skewer`, nested as `sweet/pancake` is, so skewers stay in the `handheld` tag and keep its
+  stack sizes.
+- Members: the 18 skewers of the skewer family. Corn Dog and Classic Corn Dog stay plain `handheld`; Burnt Skewer stays
+  `hazard`; raw skewers are not food.
+- No recipe and no food value changes. Skewer family recipe rules are left to food_additions; values stay with
+  `food/types-and-tuning #19`.
+- Build notes: `food_types.json` and the classifier in `tools/food_catalog.py`; scripts that match `handheld` exactly
+  (`tools/food_families.py`, `tools/gen_stack_sizes.py`) must still take the skewers; food.md 2.1 table; `/dumpall`
+  before the family sheet is regenerated.
+
+Wild crop rarity (`farming/wild-crops #1`): targets not picked. The owner wants a table of every wild crop's rarity,
+world-wide and inside its spawn biomes, before picking (FM18 in the decisions doc). Do not build a default.
+
 ## Build plan: 1.4.0 cooking, for a runner (2026-12-27)
 
 Owner, 2026-12-27: building stops; every current build plan is merged here for a runner to take over. It merges the
@@ -942,7 +959,7 @@ owner's execution prompt of 2026-12-27 (git `840e4ff15`), the 1.4.0 build run's 
 
 ### R1. Start
 
-1. `python3 tools/session_role.py impl` (no other session in impl). Read CLAUDE.md; sections 1, 2.1 and 4.15 to 4.21
+1. `python3 tools/session_role.py impl` (no other session in impl). Read CLAUDE.md; sections 1, 2.1 and 4.15 to 4.22
    here with the decisions doc; [plan_raspberry_pie.md](plan_raspberry_pie.md) and its decisions doc; the sheets in
    [food_drafts](todo/food_drafts/) and [food_family_review.csv](food_family_review.csv); skill `scratch-test`.
 2. No game JVM and RUNNER.md idle before any Gradle run, boot or dump; never stop another session's JVM.
@@ -952,7 +969,7 @@ owner's execution prompt of 2026-12-27 (git `840e4ff15`), the 1.4.0 build run's 
 
 ### R2. Scope and order
 
-A. Bugs and failed tests (2.1). B. Food rulings of 4.15 to 4.21 marked 1.4.0. C. Food drafts, `food-tuning #79` to
+A. Bugs and failed tests (2.1). B. Food rulings of 4.15 to 4.22 marked 1.4.0. C. Food drafts, `food-tuning #79` to
 `#83`. D. Older food rows with no open question (1.1). E. Raspberry Pie screens and food values:
 `raspberry-pie-publish #40, #41, #48, #50, #51`, `food/types-and-tuning #3, #8, #9, #19, #20, #24`,
 `food-tuning #73`, then `cans/canning #1`. F. Every other version 1.4.0 row that needs no owner design, art or choice
@@ -993,7 +1010,7 @@ One code-writing agent at a time; shared dicts and helpers first; each shared ja
 2. Scripts (audit_B): Lasagna in the Oven, Veggie Meatloaf (`meals #68`, `#70`), gelatin merge and jello, honeycomb
    (`#22`, `#80`), foraged / nut / greens tags and both salads, veggie omelette, meals opened (`#82`) together with
    `dishes/meals #21` (R5), caviar (`#83`, ONE slot only), candy pot recipes (`sweets #13`), cake and pie leftovers
-   (R14, R20, R24, R28), Mite Crust and Ender Cream, enzymes item, recipes and vinegar (texture recipe in 4.20; needs a
+   (R14, R20, R24, R28), skewer food type (4.22), Mite Crust and Ender Cream, enzymes item, recipes and vinegar (texture recipe in 4.20; needs a
    `sources.csv` row).
 3. Kettle drinks (`drinks #25`, `food/drinks #7`), `drinks #19`, `food/drinks #13`.
 4. Creative Delight Java: flavor cap 1 -> 3, salt slot, Grill any meat (also `config/creativedelight-common.toml` and
