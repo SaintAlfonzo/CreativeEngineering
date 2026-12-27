@@ -61,7 +61,7 @@ Worked example, iron sword (250 durability), from 1 left:
 | R10 | Nothing beyond enchantments and rune colors is removed: armor trims and added attribute modifiers stay |
 | R11 | Item tag `creativeequipment:grindstone_ignore`, empty; blocks the sneak-click only, not the grindstone screen |
 | R12 | A repair click resets the anvil repair cost, as the grindstone screen does |
-| R13 | Players only: fake players (Create deployers and other machines) are ignored |
+| R13 | Create deployers can do the free repair (owner, 2026-12-26, replaces "players only"): a deployer that uses a tool on a grindstone repairs it 10% per use up to the free cap, no sneaking needed, under the same gamerule (off: metal swords and axes only). Never the material repair. Other machines are ignored |
 
 Follows from these, not asked: the message shows only when the click would otherwise repair (right item, under its cap); a
 repair click removes a rune color left on an unenchanted item (R4); a click at the cap changes nothing and uses no material.
@@ -74,11 +74,15 @@ repair click removes a rune color left on an unenchanted item (R4); a click at t
 | 2 | Right-click handler in Creative Equipment `gear/`. It must cancel the click on both sides whenever it repairs or refuses: with planks or cobblestone in the other hand, an uncancelled click places the block on the grindstone | Easy |
 | 3 | Metal check: the item accepts something from `forge:ingots` as its anvil repair item, so `global.tuneTools` `repairWith` values and new mods work without a list; cache per item, clear on tag reload | Easy |
 | 4 | Remove `quark:RuneAttached` and `quark:RuneColor`, in the click and in a mixin on the grindstone screen's own strip step (`GrindstoneMenu.removeNonCurses`), which already handles enchantments. The click also resets the repair cost. Never wipe all item data: that deletes stored contents | Easy to medium |
-| 5 | Gamerule, ignore tag, enchantment check with its hotbar message, fake player check, sound and particles, lang | Easy |
+| 5 | Gamerule, ignore tag, enchantment check with its hotbar message, deployer and other fake player check, sound and particles, lang | Easy |
 | 6 | JEI info, tooltip and loading tip (`tooltips #26`) | Easy |
 
 Overall: easy to medium. Repairing by click avoids the grindstone screen, where Pollen cancels the result for any plain
 material before Forge's grindstone event fires, and where taking the result empties both slots.
+
+Deployer (read from Create 0.5.1.i): in use mode it fires the same right-click event but never sneaks, so the handler skips the
+sneak check for it. It ignores a plain cancel and reads the event's block and item results, so both must be denied. An
+enchanted tool is refused without a message, since there is no player to show it to.
 
 ## 4. Decisions
 
@@ -98,7 +102,10 @@ None open; the owner answered D1 to D6 and the details on 2026-12-26 (section 3,
 - [ ] **Screen strips:** named, trimmed armor with Protection, a curse and a rune color, in the grindstone screen -> name, trim
   and curse kept; Protection and rune color gone.
 - [ ] **Anvil cost:** worn sword with a raised anvil cost, one repair click -> cost back to the start.
-- [ ] **Deployer:** a deployer holding a worn iron sword, facing a grindstone -> no repair.
+- [ ] **Deployer, free repair:** deployer in use mode with a worn iron sword, facing a grindstone, gamerule off -> repaired 10% per
+  use, stops at 83 of 250.
+- [ ] **Deployer, gamerule:** the same with an iron pickaxe -> no repair with the gamerule off, repaired to the free cap with it on.
+- [ ] **Deployer, limits:** enchanted sword -> unchanged; punch mode -> no repair; never above the free cap.
 - [ ] **Contents:** a damageable item with stored contents or dye, gamerule on -> contents and dye kept.
 - [ ] **Ignore tag:** a tagged sword -> no click repair.
 - [ ] **Unchanged:** combining two worn pickaxes; enchanted golden apple; removing an album cover; plain right-click opens the
