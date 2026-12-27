@@ -46,7 +46,7 @@ A player can make a smoker before the Nether, because smoking makes bread blocks
 (prepared flesh, [recipes_engineering.md](../recipes_engineering.md) RE-19).
 
 ### Now
-- cooking.js 12-13: `//Remove stone smoker recipe` / `R.remove({ id: 'minecraft:smoker' }, e)`. Nothing else in
+- cooking.js 12 to 13: `//Remove stone smoker recipe` / `R.remove({ id: 'minecraft:smoker' }, e)`. Nothing else in
   `kubejs/server_scripts` or `kubejs/data` touches smoker recipes. The old `global.CE` copy, cooking.js 573-575,
   read "Remove smoker recipes minus blackstone" and also removed `quark:building/crafting/furnaces/deepslate_smoker`.
   The live code dropped that second removal.

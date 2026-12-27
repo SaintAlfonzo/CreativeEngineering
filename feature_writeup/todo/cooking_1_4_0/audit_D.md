@@ -139,7 +139,7 @@ hostiledelight:grollrecp and grolllrecp do not parse (shapeless with pattern/key
 
 ### mod-additions #59 - built since 2026-11-14 (hearth/salt/LickableSaltBlock.java 16/12/8/4 px stages, then air + 1 salt). HH1's "four textures" premise was stale. Owner look and docs left. S
 ### mod-additions #61 - partial. S
-K/hearthandharvest/machine_tags.js 12-19: t_hh_crateable has only egg and turtle egg: add #forge:eggs. t_hh_bottles has 26 items: add foods whose remainder is minecraft:glass_bottle (106 missing in the dump) minus the wines and alcohol, which belong on racks (J49).
+K/hearthandharvest/machine_tags.js 12 to 19: t_hh_crateable has only egg and turtle egg: add #forge:eggs. t_hh_bottles has 26 items: add foods whose remainder is minecraft:glass_bottle (106 missing in the dump) minus the wines and alcohol, which belong on racks (J49).
 ### mod-additions #64 - partial. S
 Wheat is in 3 keg recipes: creativebrewing:fermenting/beer_from_water and mead_from_honey (B/brewinandchewin/alcohol.js 46-51), brewinandchewin:fermenting/vodka_from_water (remove and re-add). Wheat -> 2 hops, only when Hearth is on. 4 ingredient slots: all three fit. WTHIT growth line for the hops vine in CD compat/wthit. Paler vine texture: see missing art.
 

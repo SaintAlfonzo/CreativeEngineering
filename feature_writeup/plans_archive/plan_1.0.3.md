@@ -523,7 +523,7 @@ each tick. Logs are in `tools/item_repro/runs/2026-09-30/`.
   `accessLogRecords` of `sophisticatedbackpacks.dat` (`/sbp list <player>` shows them, one with item name
   "Air" at the wipe time). `/sbp give` reported success but the backpack didn't show up; not investigated.
 - **No vanilla click path lost items.** With lag, the client's screen more often shows a different or
-  stale menu (12-16 rounds per phase against 1 without lag), and now and then items look missing until
+  stale menu (12 to 16 rounds per phase against 1 without lag), and now and then items look missing until
   the screen is reopened. That is the "comes back after reopening" kind.
 - **Harness artifacts, not bugs:** thrown items despawning after 6000 ticks because the test player never
   walks (now pulled back to the player); SB's two in-memory copies of a backpack's contents, which can

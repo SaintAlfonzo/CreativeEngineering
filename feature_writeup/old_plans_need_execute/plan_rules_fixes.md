@@ -630,8 +630,8 @@ Items the P1 agent did not guess (2026-11-17). Nothing here blocks P2.
    `CNS.qb` held Creative Common wave 9 text under Comfort / Nourishment titles; the Comfort rows stay in RD.qb and FO.qb
    and the Common rows became `SQ-CSN-` / `CQ-CSN-` (`@draft`, no steps yet).
 2. **Number ranges the date tool reports** (not dates, left as written): `briefs/recipes_cooking.md` "cooking.js 12-13",
-   `plan_1.0.3.md` "12-16 rounds", `split/F_pack_scripts.md` "- 12-18:" (line numbers), `testing/structures/02_new_mods_tests.md`
-   "30 and 12-15", `todo/rows/kitchen_and_cooking.csv` "12-14 (moved from cooking...)" (line numbers). No impossible
+   `plan_1.0.3.md` "12 to 16 rounds", `split/F_pack_scripts.md` "- 12 to 18:" (line numbers), `testing/structures/02_new_mods_tests.md`
+   "30 and 12 to 15", `todo/rows/kitchen_and_cooking.csv` "12 to 14 (moved from cooking...)" (line numbers). No impossible
    dates were found (D5): every year-less date that is a date resolved to 2026 on or before its file's last change.
 3. **V-61 "Create Confectionery"**: the jar's own display name is "Create Confectionery", so `unreleased.md` was not
    changed; confirm, or name the pack form if there is one.
