@@ -15,8 +15,7 @@ a ruling in the plan and leaves this file. When it is empty it stays, with a not
 
 RP-D1 to RP-D3 and RP-D6 answered (owner, 2026-12-26): rows `raspberry-pie-publish #40`, `#41`, `#43`, `#46`.
 
-- **RP-D9** (`raspberry-pie-publish #52`): permanent and timed effects in the inventory. Rec: two rows of small icons, permanent
-  on top. Alt: keep the two columns, closer together; or the note meant the Raspberry Pie window. Answer:
+RP-D9 answered (owner, 2026-12-27): [plan_1.4.0_build.md](plan_1.4.0_build.md) B30.
 
 ## Effects
 

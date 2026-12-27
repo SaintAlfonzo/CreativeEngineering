@@ -52,6 +52,17 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B27 | `blocks/new #12` | "disable rare ice mod for now, loot-tables #5 handles its integration" |
 | B28 | `mob-and-block-tweaks #8` | "build it, only render the cross for a player when a player is in that leaf pile, show captures" |
 | B29 | `tooltips #17`, `ui/loadingtips #2` | The timed tip is shown in chat; `tooltips #17` folds into `ui/loadingtips #2` and closes |
+| B30 | `raspberry-pie-publish #52` | Inventory effects keep two columns, closer together |
+| B31 | `jei/jei-ordering #6` | Guns sit in misc after arrows: old guns, then Immersive Engineering |
+| B32 | `largecontent/mod-additions #41`, `#42` | FTB Essentials: home, sethome, delhome, back, tpa, spawn for players; other commands operator only or off. FTB Chunks: "claims only, claims should be drawable on xaeros as well" |
+| B33 | `breads-and-dough #4` | Deluxe cheeseburger uses one cheese fewer. Remove `delightful:chunkwich`; existing stacks become nothing (owner accepts that this cannot be undone; the one exception to the swap rule) |
+| B34 | `food/types-and-tuning #1` | "no hunger on raw fish, just raw meat" |
+| B35 | `pizza-pasta-and-pancakes #1` | Not built until there is pizza art |
+| B36 | big rows of audit F | None added |
+| B37 | `items/jars #2` | "use the original textures for all"; "dusts should fit into jars as 36, render as a fluid w/ dust texture, increase levels for every 3 dust"; redstone: "just dust texture, apply to all dusts" (replaces "red with black accents") |
+| B38 | `creative-brewing #5` | Keg ferments while unloaded; "keg times increased to match similar wine times, wehere multiple days may be needed to brew" |
+| B39 | `food-tuning #85`, `dishes/meals #66` | Unpinned: "these should have been audited and address already". Stew has meat or fish, soup does not: chicken, corn and guardian are stews, mushroom is soup; guardian stew is only the feast and the Guardian Soup item is removed |
+| B40 | `mod-integration #146`, `largecontent/mod-additions #7` | Add both: remove the bear dust; Miner's overlap review and cave carrot rates |
 
 Ruled earlier and part of this run: `alcohol/vineryport #29`, `gear/shields #3`, `gameplay/misc #9` (renaming goes in
 the grindstone, `gear-tuning #6`), `misc-gameplay #5` (End only), `potions/potions #7` (the two brews of food plan 4.20).
@@ -60,6 +71,12 @@ the grindstone, `gear-tuning #6`), `misc-gameplay #5` (End only), `potions/potio
 
 - A1: B27 existing Rare Ice blocks in worlds become vanilla ice through a swap, so removing the mod leaves no holes.
   Items a Rare Ice block held are not carried over.
+- A2: B34 also takes Hunger off raw fish that have it today; pufferfish keeps its vanilla effects.
+- A3: B37 "all dusts" is `#forge:dusts` plus gunpowder; redstone, glowstone and gunpowder glow slightly in the jar.
+- A4: B39 endermite dishes stay soups (2026-12-27 ruling of `dishes/meals #66`); broths keep their names. The dump of
+  2026-12-27 still shows Chicken, Corn, Pumpkin, Bat, Shulker, Calamari, Caviar Noodle and Noodle Soup, Endermite Stew
+  and `hostiledelight:guardiansoup`: check each against its recipe, rename or remove, and list the changes.
+- A5: B38 the run lists old and new keg times with the wine time each one follows.
 
 ## Order
 
@@ -72,11 +89,11 @@ ruled above join the step of the jar they touch.
 | 1 | Wave 1 of the food plan (R3): review the uncommitted diff, finish, check, commit | agent | no | not run | none |
 | 2 | Food plan R4 wave 2 (scripts) and audit F BUILD 1; rulings that need no jar: B6 to B11 worldgen data, B13, B14 | agent | no | not run | step 1 |
 | 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java) | agent | no | not run | step 1 |
-| 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B22 renders, B24 | agent | no | not run | step 3 |
-| 5 | Raspberry Pie (R4 wave 6) | agent | no | not run | step 3 |
-| 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29 | agent | no | not run | step 3 |
+| 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B22 renders, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38 | agent | no | not run | step 3 |
+| 5 | Raspberry Pie (R4 wave 6), B30 | agent | no | not run | step 3 |
+| 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust) | agent | no | not run | step 3 |
 | 7 | Food families, one dump, can types (R4 wave 8) | agent | no | not run | steps 2, 4, 5 |
-| 8 | Lists and proposals for the owner: B5, B13 leaf list, B14 report, B15 books, B22 renders, B24 changes, B25 table, audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
+| 8 | Lists and proposals for the owner: B5, B13 leaf list, B14 report, B15 books, B22 renders, B24 changes, B25 table, B38 keg table, B39 renames, B40 overlap review, audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
 | 9 | Server runs, then client runs, fix and retest until none fails; perf last and alone | agent | no | not run | steps 2 to 7 |
 | 10 | Final `/dumpall`, `check_all`, `check_all --docs`, writeups, test lists, user checks, changelog, hand-over | agent | no | not run | step 9 |
 
@@ -106,7 +123,8 @@ Start
 
 Work steps 1 to 10 of the Order table. The owner rulings are settled; do not ask them again. One code-writing agent at
 a time; other subagents where they help. Rules for build agents: food plan R6. Never draw, recolor or generate a
-texture without the source and palette I named. Never delete an item id without a swap entry.
+texture without the source and palette I named. Never delete an item id without a swap entry (only exception:
+delightful:chunkwich, B33).
 
 Test: write rows for everything built (test prefixes from testing/test_prefix_index.md). Throwaway servers and clients
 are authorized, one game JVM at a time, Distant Horizons off unless the row needs it. Fix every FAIL or crash, rebuild,
