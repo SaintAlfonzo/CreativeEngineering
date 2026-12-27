@@ -997,14 +997,14 @@ Rates (inside), accepted by the owner 2026-12-27 until the world generation chec
 Crops not listed keep their rate. Build order: `wild-crops #23` (biomes), `#24` (data rates), `#25` (code rates),
 `#26` (jungle river check), `#27` (world generation check, which may retune any rate).
 
-### 4.23 Wild crop soil audit (draft, 2026-12-27)
+### 4.23 Wild crop soil audit (2026-12-27)
 
 `farming/wild-crops #2`: [wild_crop_soils.csv](wild_crop_soils.csv) gives each wild crop a soil family and the ground its
-spawn tests, read from the feature files (Java features from crops.md 2.7.1). Draft until FM19 is answered; three grounds
-were not read (huge mushrooms, hops and jungle grapes, Chorus Succulent).
+spawn tests, read from the feature files (Java features from crops.md 2.7.1). The owner accepted the families (2026-12-27); three grounds were not read (huge mushrooms, hops and jungle grapes,
+Chorus Succulent).
 
-- FM13 turns stone under cabbages and sea beets into gravel, but Farmer's Delight's wild crop block stands only on sand
-  or dirt tags, so gravel alone still gives none.
+- Wild cabbages and sea beets may spawn on gravel (owner, 2026-12-27). Farmer's Delight's wild crop block stands only on
+  sand or dirt tags, so the build extends what it accepts, beside FM13's stone-to-gravel on spawn.
 - Gravel beaches and ice give no sugar cane; mangrove mud gives no melons; pineapple biomes have little plain sand.
 - Rice accepts sand under its water, so sandy coasts can grow it.
 

@@ -53,10 +53,6 @@ OC1, WC1, HH1 and CK1 were answered 2026-12-05 (owner); rulings in [plan_1.3.1.m
 - **FM16** (`mobs/bees #2`): design of the anchored bee hive. Rec: bees that die respawn in their hive the next day, and
   bees in a crafted hive get a random name. Alt: drop. Answer:
 
-- **FM19** (`farming/wild-crops #2`): are the soil families in [wild_crop_soils.csv](wild_crop_soils.csv) right, and what
-  becomes of cabbages and sea beets on stone, since gravel alone does not hold them? Rec: accept the families, and let
-  wild cabbages and sea beets also stand on gravel (a block tag or a pack block rule). Alt: turn the stone into coarse
-  dirt instead of gravel. Answer:
 - **FM17** (no row): [crop_yields.md](crop_yields.md) says Fortune is stripped from 77 crop tables, the boot log of run
   r1204w says 71. Rec: the agent counts the tables and fixes whichever is wrong. Alt: leave it. Answer:
 
