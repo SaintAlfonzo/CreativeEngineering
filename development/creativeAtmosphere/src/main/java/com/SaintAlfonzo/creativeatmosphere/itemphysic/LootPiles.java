@@ -4,7 +4,9 @@ package com.SaintAlfonzo.creativeatmosphere.itemphysic;
 import com.SaintAlfonzo.creativeatmosphere.AtmosphereConfig;
 import com.SaintAlfonzo.creativeatmosphere.CalendarConfig;
 import java.util.function.Predicate;
+import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -12,13 +14,15 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
 /**
- * Less work per tick for items lying on the ground (feature_writeup/item_physics.md 11, plan_item_piles.md): three
+ * Less work per tick for items lying on the ground (feature_writeup/item_physics.md 11, plan_item_piles.md): four
  * switches in {@code [perf.loot_piles]}, read here as plain fields.
  * <ul>
  * <li>{@code collidableOnly}: items look for entities they collide with in {@link CollidableIndex}, not in every entity
  * around them (mixin {@code ServerLevelItemCollisionMixin});</li>
  * <li>{@code restingChecks}: the stuck check of an item that has not moved waits up to {@code checkTicks} ticks (mixin
  * {@code ItemEntityRestMixin});</li>
+ * <li>{@code restingFluids}: a dry item that has not moved looks for fluids every {@code checkTicks} ticks (same mixin,
+ * and ItemPhysic's own lookup in {@code ItemPhysicServerMixin});</li>
  * <li>{@code cachedRules}: the burn, float and sink rules of the stack are worked out every {@code checkTicks} ticks.</li>
  * </ul>
  */
@@ -27,7 +31,7 @@ public final class LootPiles {
 	public static final int BURN_FIRE = 1, BURN_LAVA = 2, SWIMS = 4, SINKS = 8, SKIMS = 16, LAVA_SKIMS = 32, LAVA_RISES = 64,
 			FLOATS = 128;
 
-	private static volatile boolean collidableOnly, restingChecks, cachedRules;
+	private static volatile boolean collidableOnly, restingChecks, restingFluids, cachedRules;
 	private static volatile int wait = 1;
 
 	private LootPiles() {}
@@ -38,6 +42,7 @@ public final class LootPiles {
 		CalendarConfig.Perf cfg = CalendarConfig.PERF;
 		collidableOnly = cfg.collidableOnly.get();
 		restingChecks = cfg.restingChecks.get();
+		restingFluids = cfg.restingFluids.get();
 		cachedRules = cfg.cachedRules.get();
 		wait = cfg.checkTicks.get();
 	}
@@ -65,6 +70,37 @@ public final class LootPiles {
 		return r.free;
 	}
 
+	/** True while the last look for fluids of a resting item, which found none, still counts. Server only. */
+	public static boolean dry(ItemEntity item) {
+		if (!restingFluids || item.level.isClientSide) return false;
+		ItemRest r = rest(item);
+		return r != null && !r.dry.moved(item)
+				&& (r.dry.at == item.tickCount || RestRule.fresh(r.dry.at, item.tickCount, item.getId(), wait));
+	}
+
+	/** After a full look for fluids that reported {@code inFluid}. */
+	public static void lookedForFluids(ItemEntity item, boolean inFluid) {
+		if (!restingFluids || item.level.isClientSide) return;
+		ItemRest r = rest(item);
+		if (r == null) return;
+		if (inFluid || touchesFluid(item)) r.dry.clear();
+		else r.dry.set(item);
+	}
+
+	/**
+	 * Any fluid in the blocks the item is in (ItemPhysic reports none for a sinking item in water) or under them (lava there
+	 * counts for {@link ItemPhysicSplit#touchingLava}).
+	 */
+	private static boolean touchesFluid(ItemEntity item) {
+		if (item.touchingUnloadedChunk()) return true;   // unknown: look again next tick
+		AABB box = item.getBoundingBox();
+		for (BlockPos pos : BlockPos.betweenClosed(Mth.floor(box.minX), Mth.floor(box.minY) - 1, Mth.floor(box.minZ),
+				Mth.floor(box.maxX), Mth.floor(box.maxY), Mth.floor(box.maxZ))) {
+			if (!item.level.getFluidState(pos).isEmpty()) return true;
+		}
+		return false;
+	}
+
 	/** A rule of the item's stack ({@code bit}), from memory while it is fresh. */
 	public static boolean rule(ItemEntity item, ItemStack stack, int bit, Predicate<ItemStack> rule) {
 		ItemRest r = cachedRules ? rest(item) : null;
@@ -78,6 +114,7 @@ public final class LootPiles {
 	 * that has reached the item (its fluid height) counts at once.
 	 */
 	public static boolean touchingLava(ItemEntity item) {
+		if (dry(item)) return false;
 		ItemRest r = cachedRules ? rest(item) : null;
 		if (r == null) return ItemPhysicSplit.touchingLava(item);
 		if (item.getFluidHeight(FluidTags.LAVA) > 0.0D) return true;

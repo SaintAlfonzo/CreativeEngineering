@@ -239,6 +239,7 @@ public final class CalendarConfig {
 		public final ForgeConfigSpec.IntValue seasonsMeltIntervalTicks;
 		public final ForgeConfigSpec.BooleanValue collidableOnly;
 		public final ForgeConfigSpec.BooleanValue restingChecks;
+		public final ForgeConfigSpec.BooleanValue restingFluids;
 		public final ForgeConfigSpec.BooleanValue cachedRules;
 		public final ForgeConfigSpec.IntValue checkTicks;
 
@@ -260,9 +261,12 @@ public final class CalendarConfig {
 			restingChecks = b.comment("An item that has not moved checks only every checkTicks ticks whether it is stuck in a block or an",
 					"entity. A block placed on it pushes it out that much later. An item that moves or is stuck checks every tick.")
 					.define("restingChecks", true);
+			restingFluids = b.comment("A dry item that has not moved looks only every checkTicks ticks for water, lava and other fluids.",
+					"A fluid that reaches it moves or burns it that much later. An item in a fluid looks every tick.")
+					.define("restingFluids", true);
 			cachedRules = b.comment("The burn, float and sink rules of a dropped item, and whether lava is under it, are worked out every",
-					"checkTicks ticks. Lava that has reached the item and fire damage count at once.").define("cachedRules", true);
-			checkTicks = b.comment("Longest wait of restingChecks and cachedRules, in ticks. 1 = every tick.")
+					"checkTicks ticks. Fire damage counts at once. Off: it saves very little.").define("cachedRules", false);
+			checkTicks = b.comment("Longest wait of the resting and cached switches, in ticks. 1 = every tick.")
 					.defineInRange("checkTicks", 4, 1, 20);
 			b.pop(); // loot_piles
 

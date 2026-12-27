@@ -25,6 +25,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import team.creative.creativecore.common.util.type.list.SortingList;
 import team.creative.itemphysic.ItemPhysic;
 import team.creative.itemphysic.ItemPhysicConfig;
+import team.creative.itemphysic.common.CommonPhysic;
 import team.creative.itemphysic.server.ItemPhysicServer;
 
 /**
@@ -79,6 +80,13 @@ public class ItemPhysicServerMixin {
 		} catch (Throwable t) {
 			HookFaults.once("ItemPhysicServerMixin.weight", t);
 		}
+	}
+
+	/** ItemPhysic's own look for the fluid at the item: none for a dry resting item ({@link LootPiles#dry}). */
+	@Redirect(method = "updatePre", remap = false, at = @At(value = "INVOKE", remap = false,
+			target = "Lteam/creative/itemphysic/common/CommonPhysic;getFluid(Lnet/minecraft/world/entity/item/ItemEntity;)Lnet/minecraft/world/level/material/Fluid;"))
+	private static Fluid creativeatmosphere$restingFluid(ItemEntity target, ItemEntity item, RandomSource rand) {
+		return LootPiles.dry(target) ? null : CommonPhysic.getFluid(target);
 	}
 
 	/** Surface floating ({@link ItemSurfaceFloat}) needs the vertical speed before ItemPhysic changes it. */

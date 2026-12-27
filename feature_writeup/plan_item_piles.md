@@ -19,6 +19,8 @@ water and lava checks with ItemPhysic's hooks (ours included) 22%, movement 21%,
 | R1 | "fix a, b, c (slow down the checks)" | Build all three; all three run their checks less often, A included | 2026-12-27 | AskUserQuestion |
 | R2 | wait between checks | A resting item waits at most 4 ticks (0.2 s) | 2026-12-27 | AskUserQuestion |
 | R3 | "build it, queue a perf test with the before and after of these fixes, and build config switches to enable/disable these" | One switch per fix; before and after measured on one jar by the switches | 2026-12-27 | chat |
+| R4 | "keep c off by default" | `cachedRules` defaults to false; the switch stays | 2026-12-27 | chat |
+| R5 | ".2 second fluid delay is ok" | Resting items look for water and lava every 4 ticks too (fix D) | 2026-12-27 | chat |
 
 ## Design
 
@@ -40,6 +42,8 @@ ticks by entity id. An item found stuck is checked every tick until it is free.
   The `hurt` hook and the movement physics (floating, skimming, weight) still run every tick. ItemPhysic's own fluid
   scan is not touched. Effect: a tag, name or enchantment change on a lying item, or lava reaching it, counts up to
   0.2 s later for the burn and float decision.
+- **D, fluids.** An item found dry that has not moved skips the fluid lookups for up to 4 ticks: vanilla's scan (twice per
+  tick), ItemPhysic's lookup and the lava look of the burn rules. Effect: water or lava reaching it acts up to 0.2 s later.
 
 ## Order
 
@@ -47,7 +51,8 @@ ticks by entity id. An item found stuck is checked every tick until it is free.
 |---|---|---|---|---|---|
 | 1 | `performance-and-server #61` (A), `performance-and-server #62` (B) | agent | 2026-12-27 | not run | none |
 | 2 | `performance-and-server #63` (C) | agent | 2026-12-27 | not run | none |
-| 3 | all three: perf suite plan `lootpiles` ([perf_suite.md](perf_suite.md) 5.2), then IP-66 to IP-70 | agent | plan ready | perf run ip1 done 2026-12-27; IP-66 to IP-70 not run | none |
+| 3 | `performance-and-server #64` (D) | agent | 2026-12-27 | not run; perf run ip2 queued | owner starts the run |
+| 4 | A to C: perf suite plan `lootpiles` ([perf_suite.md](perf_suite.md) 5.2), then IP-66 to IP-70 | agent | plan ready | perf run ip1 done 2026-12-27; IP-66 to IP-70 not run | none |
 
 Expected, from the profile and not measured: A up to 12 ms, B about 5 ms, C a few ms; 40 ms down to about 20 to 23 ms.
 
@@ -70,9 +75,25 @@ Mean tick time in ms, one jar, switches off and on; the empty scene takes 11.3. 
 - Less than expected: the estimate was 40 -> 20 to 23 ms after a harvest, measured 39 -> 27.
 - What is left with all on (profile of IP05, about): water and lava checks with ItemPhysic 8 ms, movement 5, stuck check 2.7.
 
+## Bundling items in the same space (investigation, 2026-12-27; not built)
+
+Question: "can items in the same space be combined for certain checks?" Numbers are estimates from the ip1 profiles.
+
+| Form | What it does | Gain | Trade-off |
+|---|---|---|---|
+| Shared answers per block | items in one block ask once for "any block or fluid here" | dense pile about 2 of 4 ms left after D; spread pile or harvest (about one stack per block) none, the lookup costs as much as it saves | none for the player; more code |
+| One leader moves the bundle | the others copy its movement | dense pile about 1 ms more | items differ in float, sink, weight, bounce and burn; pickup, hoppers, fans and magnets take single items, so bundles split all the time |
+| One entity holds many stacks | a real loot bag | largest, clients too | every mod that looks for item entities misses the stacks inside |
+| Sleeping items | a resting item stops its own checks until a block or fluid next to it changes, something pushes it, or a slow safety check (1 s) runs | any pile: about 5 to 6 of 8 to 9 ms left after D | hooks on block changes; a missed wake-up leaves an item hanging for up to 1 s |
+
+Recommended if more is wanted after ip2: sleeping items. It keeps the owner's idea of a trigger, and works for one item per
+block as well as for a pile.
+
 ## Running changes
 
 - 2026-12-27: plan written; nothing built.
 - 2026-12-27: A, B, C and their switches built and installed (Creative Atmosphere, Creative Devtools); perf plan `lootpiles` written and
   dry-run. Not booted yet.
 - 2026-12-27 11:28 to 11:57: perf run ip1 (first boot with the fixes: no mixin or script error from them). Results above.
+- 2026-12-27: `cachedRules` off by default; D (`restingFluids`) built and installed, not booted. Plan `lootpiles` now measures off, A+B
+  and the defaults.

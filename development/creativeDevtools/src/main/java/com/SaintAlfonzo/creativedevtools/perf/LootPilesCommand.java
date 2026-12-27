@@ -16,7 +16,7 @@ import net.minecraftforge.event.RegisterCommandsEvent;
 
 /**
  * {@code /cdevbench lootpiles}: shows the {@code [perf.loot_piles]} switches of creativeatmosphere-common.toml;
- * {@code /cdevbench lootpiles <collidableOnly|restingChecks|cachedRules|all> <true|false>} sets one or all of them, saves
+ * {@code /cdevbench lootpiles <collidableOnly|restingChecks|restingFluids|cachedRules|all> <true|false>} sets one or all of them, saves
  * the file and applies it at once. The perf suite plan {@code tools/perf/suite/plans/lootpiles.py} measures the same pile
  * with them on and off. Registered only with Creative Atmosphere loaded. Permission level 3.
  */
@@ -29,6 +29,7 @@ public final class LootPilesCommand {
 		Map<String, ForgeConfigSpec.BooleanValue> out = new LinkedHashMap<>();
 		out.put("collidableOnly", cfg.collidableOnly);
 		out.put("restingChecks", cfg.restingChecks);
+		out.put("restingFluids", cfg.restingFluids);
 		out.put("cachedRules", cfg.cachedRules);
 		return out;
 	}

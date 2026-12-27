@@ -38,6 +38,8 @@ public final class ItemRest {
 	/** The last stuck check, and whether the item was free. */
 	final Spot stuck = new Spot();
 	boolean free;
+	/** The last look for fluids that found none. */
+	final Spot dry = new Spot();
 	/** The last look for lava at and under the item that found none. */
 	final Spot noLava = new Spot();
 

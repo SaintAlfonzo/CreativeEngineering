@@ -211,10 +211,11 @@ under 0.5 ms mean tick time. Run: `perf_suite.py run passthrough pt1` (about 40 
 ### 5.2 Loot piles (IP, built and run 2026-12-27: ip1, results in [plan_item_piles.md](plan_item_piles.md))
 
 Plan `tools/perf/suite/plans/lootpiles.py` for [plan_item_piles.md](plan_item_piles.md): before and after on one jar, the
-`[perf.loot_piles]` switches set by `/cdevbench lootpiles`. IP00 baseline; IP01 2,048 resting stacks (off, each switch
-alone, all on, off again); IP02 1,024 stacks in 8 x 4 blocks; IP03 512 stacks in water; IP04 the IP01 pile among 48 boats and
-16 shulkers; IP05 the hoe harvest (C12); IP06 the tree felling (W18-tree), IP02 to IP06 off and on. Run:
-`setsid nohup python3 tools/perf/suite/perf_suite.py run lootpiles ip1 > /dev/null 2>&1 &` (about 30 min).
+`[perf.loot_piles]` switches set by `/cdevbench lootpiles`. IP00 baseline; IP01 2,048 resting stacks (six states, off
+again last); IP02 1,024 stacks in 8 x 4 blocks; IP03 512 stacks in water; IP04 the IP01 pile among 48 boats and
+16 shulkers; IP05 the hoe harvest (C12); IP06 the tree felling (W18-tree), IP02 to IP06 off, without `restingFluids`, and
+with the defaults. Next run (queued, `performance-and-server #64`):
+`setsid nohup python3 tools/perf/suite/perf_suite.py run lootpiles ip2 > /dev/null 2>&1 &` (about 40 min).
 
 ## 6. Offline checks
 

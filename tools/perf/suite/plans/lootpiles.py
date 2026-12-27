@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Loot piles before and after (feature_writeup/plan_item_piles.md; rows performance-and-server #61 to #63). One jar:
 Creative Atmosphere's [perf.loot_piles] switches go off (before) and on (after) with `/cdevbench lootpiles` (Creative
-Devtools), so nothing else differs. IP01 measures one and the same pile with each switch alone, all on, and off again at
-the end (drift). IP02 to IP04 and the harvest and felling of plans/followup.py run off and on.
+Devtools), so nothing else differs. IP01 measures one and the same pile in six states, off again at the end (drift). IP02 to
+IP04 and the harvest and felling of plans/followup.py run three times: off, without restingFluids, with the defaults.
+Run ip1 (2026-12-27) had the first three switches only: its -on is all of them, its rows -KEY one switch alone.
 
     python3 tools/perf/suite/perf_suite.py plan lootpiles --check-ids      dry print, no server
-    setsid nohup python3 tools/perf/suite/perf_suite.py run lootpiles ip1 > /dev/null 2>&1 &
+    setsid nohup python3 tools/perf/suite/perf_suite.py run lootpiles ip2 > /dev/null 2>&1 &
 
 Every probe repeats the switches and the item count: a row counts only when both are as its title says.
 """
@@ -14,7 +15,8 @@ from builders import FLAT_Y, gamerules_fixed
 
 ITEMS = ["wheat", "wheat_seeds", "spruce_log", "stick", "cobblestone", "raw_iron", "bread", "glass_bottle"]
 NBT = '{Item:{id:"minecraft:%s",Count:64b},Tags:["%s"],Age:-32768s,PickupDelay:32767s}'
-KEYS = ("collidableOnly", "restingChecks", "cachedRules")
+FIRST = ("collidableOnly", "restingChecks")  # the pack as measured in ip1, less cachedRules
+SHIPPED = FIRST + ("restingFluids",)  # the defaults
 
 
 def switch(*on):
@@ -99,9 +101,9 @@ def played(sid, title, k, half, build, stand, measure, start, checks):
 	return out
 
 
-BEFORE_AFTER = [("off", (), "before (all off)"), ("on", ("all",), "after (all on)")]
-EACH = ([("off", (), "before (all off)")] + [(k, (k,), f"only {k}") for k in KEYS]
-		+ [("on", ("all",), "after (all on)"), ("off2", (), "all off again")])
+BEFORE_AFTER = [("off", (), "all off"), ("ab", FIRST, "without restingFluids"), ("on", SHIPPED, "the defaults")]
+EACH = [("off", (), "all off"), ("fluids", ("restingFluids",), "only restingFluids"), ("ab", FIRST, "without restingFluids"),
+		("on", SHIPPED, "the defaults"), ("all", ("all",), "cachedRules too"), ("off2", (), "all off again")]
 
 SCENES = [dict(id="IP00", title="baseline: one bot, no items", features=["items"],
 			   **F.scene(0, 16, lambda x, z: [], measure=60))]
@@ -110,7 +112,7 @@ SCENES += pile_scenes("IP02", "1,024 stacks in 8 x 4 blocks", dense, 2, 16, "ipb
 SCENES += pile_scenes("IP03", "512 stacks in water", pond, 3, 24, "ipc", BEFORE_AFTER)
 SCENES += pile_scenes("IP04", "2,048 stacks among 48 boats and 16 shulkers", boats, 4, 40, "ipd", BEFORE_AFTER)
 SCENES += played("IP05", "hoe harvest of 64 x 64 ripe wheat (C12)", 5, 40, F.hoe_field, (0, -34), 94, F.hoe_start, probe())
-SCENES += played("IP06", "TreeChop: 50 spruces of 60 logs (W18-tree)", 7, 60, F.trees, (-46, -22), 125, F.trees_start, probe())
+SCENES += played("IP06", "TreeChop: 50 spruces of 60 logs (W18-tree)", 8, 60, F.trees, (-46, -22), 125, F.trees_start, probe())
 
 GROUPS = [dict(id="IP", title="loot piles, flat lab", world="flat", level="ip", props=F.FLAT, init=F.INIT,
 			   probes=[F.PROBE], scenarios=SCENES)]

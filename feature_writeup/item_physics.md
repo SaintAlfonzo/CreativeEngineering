@@ -841,21 +841,22 @@ Creative Common, `effect/LavaMovement` with `LivingEntityLavaTravelMixin` on the
 
 ## 11. Loot piles: less work per lying item (built 2026-12-27)
 
-Rows `performance-and-server #61`, `#62`, `#63`; plan [plan_item_piles.md](plan_item_piles.md). Four keys in
+Rows `performance-and-server #61` to `#64`; plan [plan_item_piles.md](plan_item_piles.md). Five keys in
 `creativeatmosphere-common.toml` `[perf.loot_piles]`, read at once when the file is saved:
 
 | Key | Default | On |
 |---|---|---|
 | `collidableOnly` | true | Items look for entities to collide with (stuck check and movement) in `CollidableIndex`: per level, the entities whose class has its own `canBeCollidedWith` (boats, shulkers, modded ones), by chunk, filled once per tick. Same search range and tests as vanilla |
 | `restingChecks` | true | `ItemEntity.tick`'s stuck check: an item found free that has not moved reuses the answer for up to `checkTicks` ticks. A moved or stuck item checks every tick |
-| `cachedRules` | true | Burn, float, sink and skim rules of the stack, and the look for lava at and under a resting item, are kept for up to `checkTicks` ticks or until the stack or its tag changes. No Allurement lookup for items without enchantments. Fire damage and lava that touches the item are never answered from memory |
+| `restingFluids` | true | A dry item (no fluid in the blocks it is in or under them) that has not moved skips vanilla's water and lava scan (twice per tick), ItemPhysic's fluid lookup and the lava look of the burn rules for up to `checkTicks` ticks. An item in a fluid looks every tick |
+| `cachedRules` | false (saved 0.4 of 18.8 ms; owner, 2026-12-27) | Burn, float, sink and skim rules of the stack, and the look for lava at and under a resting item, are kept for up to `checkTicks` ticks or until the stack or its tag changes. No Allurement lookup for items without enchantments. Fire damage and lava that touches the item are never answered from memory |
 | `checkTicks` | 4 | Longest wait, 1 to 20 ticks |
 
 - Code: `itemphysic/LootPiles` (switches and entry points), `RestRule` (timing, no game classes), `ItemRest` (what an item
   remembers, not saved), `CollidableIndex`; mixins `ItemEntityRestMixin` and `ServerLevelItemCollisionMixin`, each with
   a key in `[mixins]`. The checks of a pile spread over the ticks by entity id.
 - Server only, except `cachedRules`, which also serves the client's own item physics.
-- `/cdevbench lootpiles [<key>|all <bool>]` (Creative Devtools) shows and sets the three switches.
+- `/cdevbench lootpiles [<key>|all <bool>]` (Creative Devtools) shows and sets the four switches.
 - Offline: `bash tools/test_loot_piles.sh`. Performance: plan `lootpiles` of the suite
   ([perf_suite.md](perf_suite.md) 5.2).
 
@@ -865,6 +866,7 @@ Tests:
 - [ ] **IP-67 Boats and shulkers:** drop an item on a boat and on a closed shulker -> it lies on top, as with
   `collidableOnly = false`. Push a boat into a lying item -> it is moved out.
 - [ ] **IP-68 Fire and lava:** drop bread, a glass bottle and a netherite ingot; let lava flow over them -> bread and
-  bottle go, the ingot stays, no visible delay against `cachedRules = false`. Light a fire under bread -> it burns.
-- [ ] **IP-69 Water:** a stick and a stone in water -> the stick floats and rests, the stone sinks.
+  bottle go, the ingot stays, at most 0.2 s later than with `restingFluids = false`. Light a fire under bread -> it burns.
+- [ ] **IP-69 Water:** a stick and a stone in water -> the stick floats and rests, the stone sinks. Let water flow onto lying
+  items -> it carries them off, as with `restingFluids = false`.
 - [ ] **IP-70 Switches:** set each key to false in the file while in a world -> no error in the log, items behave the same.
