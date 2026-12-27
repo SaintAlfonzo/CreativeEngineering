@@ -863,10 +863,10 @@ Rows `performance-and-server #61` to `#64`; plan [plan_item_piles.md](plan_item_
 Tests:
 
 - [x] **IP-66 Buried item:** drop an item, wait 2 s, place a block on it -> it pops out within half a second.
-- [ ] **IP-67 Boats and shulkers:** drop an item on a boat and on a closed shulker -> it lies on top, as with
+- [x] **IP-67 Boats and shulkers:** drop an item on a boat and on a closed shulker -> it lies on top, as with
   `collidableOnly = false`. Push a boat into a lying item -> it is moved out.
   Run r1227lp2: passed but for a boat at 18 blocks a second on ice, which passes over the item without moving it when
-  `restingChecks` is on (`performance-and-server #62`).
+  `restingChecks` is on (`performance-and-server #62`); accepted (owner, 2026-12-27).
 - [x] **IP-68 Fire and lava:** drop bread, a glass bottle and a netherite ingot; let lava flow over them -> bread and
   bottle go, the ingot stays, at most 0.2 s later than with `restingFluids = false`. Light a fire under bread -> it burns.
 - [x] **IP-69 Water:** a stick and a stone in water -> the stick floats and rests, the stone sinks. Let water flow onto lying

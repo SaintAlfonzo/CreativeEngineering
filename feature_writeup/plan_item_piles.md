@@ -22,6 +22,7 @@ water and lava checks with ItemPhysic's hooks (ours included) 22%, movement 21%,
 | R4 | "keep c off by default" | `cachedRules` defaults to false; the switch stays | 2026-12-27 | chat |
 | R5 | ".2 second fluid delay is ok" | Resting items look for water and lava every 4 ticks too (fix D) | 2026-12-27 | chat |
 | R6 | "dont add any of the new suggested item bundling logic" | None of the four forms below is built, sleeping items included | 2026-12-27 | chat |
+| R7 | "fast boot is ok" (D1, the fast boat) | A boat faster than about 8 blocks a second may pass over a lying item without pushing it; nothing is changed | 2026-12-27 | chat |
 
 ## Design
 
@@ -50,7 +51,7 @@ ticks by entity id. An item found stuck is checked every tick until it is free.
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1 | `performance-and-server #61` (A), `performance-and-server #62` (B) | agent | 2026-12-27 | r1227lp2: A passed, B but for a fast boat | D1 |
+| 1 | `performance-and-server #61` (A), `performance-and-server #62` (B) | agent | 2026-12-27 | r1227lp2 passed; the fast boat case is accepted (R7) | none |
 | 2 | `performance-and-server #63` (C) | agent | 2026-12-27 | r1227lp2 passed | none |
 | 3 | `performance-and-server #64` (D) | agent | 2026-12-27 | perf run ip2 and r1227lp2 passed 2026-12-27 | none |
 | 4 | A to C: perf suite plan `lootpiles` ([perf_suite.md](perf_suite.md) 5.2), then IP-66 to IP-70 | agent | plan ready | ip1 done 2026-12-27; IP-66 to IP-70 run 2026-12-27 ([results](testing/scratch_run_2026-12-26.md) section 5) | none |

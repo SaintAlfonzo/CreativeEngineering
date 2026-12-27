@@ -178,7 +178,7 @@ comparisons pass. Longest reaction in ticks:
 | IP-66 | block placed on 8 items: free of the block | 3 | 4 | PASS |
 | IP-67 | on a boat, on a closed shulker | on top | on top | PASS |
 | IP-67 | boat put on a lying item: starts to move | 1 | 4 | PASS |
-| IP-67 | boat at 18 blocks a second over a lying item | moved aside | stays, the boat passes over it | FAIL with `restingChecks` on (one item, the same in all three states with it) |
+| IP-67 | boat at 18 blocks a second over a lying item | moved aside | stays, the boat passes over it | FAIL with `restingChecks` on (one item, the same in all three states with it); accepted (owner, 2026-12-27) |
 | IP-68 | lava reaches bread / glass bottle: gone | 1 / 0 | 4 / 3 | PASS |
 | IP-68 | netherite ingot in lava | stays | stays | PASS |
 | IP-68 | fire under bread: gone | 16 | 16 | PASS |
