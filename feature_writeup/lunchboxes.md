@@ -143,6 +143,7 @@ with no step for the skin, and Supplementaries' recipe would compete with the pa
 ## 6. Offline checks
 
 - `python3 tools/gen_lunchbox_looks.py --check` (exit 0 = textures and models match the source art).
+- `tools/test_lunchbox_recipes.sh`: offline test of the lunchbox recipes.
 - `./gradlew :creativeCommon:build --offline` (2026-10-29: clean, no mixin target warnings for the seagull mixins).
 - `node --check` on `lunchboxes.js`, `neoCraftHelper.js`, `namechanges.js`.
 

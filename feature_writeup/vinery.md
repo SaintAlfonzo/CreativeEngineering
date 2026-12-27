@@ -279,6 +279,26 @@ Wild jungle vines spawn at a random stage from 0 to 2.
   a wine bottle; 2x2 basin), `kubejs/data/creativedelight/kubejs/hearthandharvest/vinery_stomping.js`. SQ-HH-266b.
 - **Textures:** `vinery:item/mash` is the generic fallback texture for incomplete sequenced-assembly items ([transition_items.js](../development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering/changes/transition_items.js)).
 
+### 3.1 Fruit trees keep growing (`alcohol/vineryport #28`, owner 2026-12-26)
+
+Standing fruit trees, wild and planted alike, grow one branch of 2 or 3 logs with leaves from the end of a log every
+`daysPerBranch` game days (7), while their chunk ticks; a long absence gives one branch, not several. Trees: Vinery's apple
+and cherry and Fruits Delight's bayberry, durian, fig, hawberry, kiwi, lychee, mango, mangosteen, orange, peach, pear and
+persimmon (14). Fruits Delight's own apple tree (merged away) is not covered.
+
+- Config `config/creativedelight-common.toml` `[fruit_tree_growth]`: `daysPerBranch` 7, `largestSize` 0 (logs; 0 = no
+  limit), `saplingDropFactor` 0.25, and one switch per tree under `trees` (on in the pack's file, off in the jar's
+  default). The switches are read at server start.
+- A tree's first branch comes 1 to 7 days after it is first seen. A tree whose lowest log floats does not grow. One search
+  reads at most 4096 logs.
+- A branch takes only air, replaceable plants, snow layers and the tree's own natural leaves, keeps away from other logs
+  and never closes on a living thing. New leaves carry no fruit; new peach leaves are fertile.
+- Sapling drops from the leaves of a switched-on tree are cut to 25 % (global loot modifier `fruit_tree_saplings`).
+- Code: [trees/](../development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/trees/) (`FruitTrees`,
+  `FruitTreeGrowth`, `FruitTreeDays`, `FruitTreeSaplingsModifier`), driven by the leaves' random ticks
+  (`mixin/fruitsdelight/FruitsDelightLeafGrowthMixin`, `mixin/vinery/VineryLeafGrowthMixin`). Last-grown days are saved per
+  level in `data/creativedelight_fruit_trees.dat`.
+
 ## 4. Limits and decisions
 
 - **JEI shows the wrong barrel time.** `VineryIds.FERMENTATION_TICKS = 1800` (hover "90 seconds") copies Vinery's dead constant. The real time is about 50 ticks (§2.3). Open; fix the constant and VJ-04 together.
@@ -315,6 +335,18 @@ Wild jungle vines spawn at a random stage from 0 to 2.
 - **Dict keys:** every `i.*` key used in the Vinery tooltip section resolves to a `vinery:` id in item_dict.js. Checked 2026-10-01.
 
 ## 7. In-game test suite
+
+Fruit tree growth (3.1):
+
+- [ ] **SQ-VN-27:** one tree of each of the 14 kinds: no log on the first day; 2 or 3 more after 7 days; none again the same
+  day; at most 3 more after 100 days.
+- [ ] **SQ-VN-28:** pear, peach and apple with room, 40 weeks of random ticks -> 40 to 125 more logs and more leaves, no
+  leaf left at distance 7.
+- [ ] **SQ-VN-29:** pear and orange with all air around them filled with stone, 30 weeks -> the stone count is unchanged.
+- [ ] **SQ-VN-30:** 8,000 loot rolls per fruit leaf -> 55 to 150 saplings; oak 320 to 480, as before.
+- [ ] **SQ-VN-31:** `pear = false`, `largestSize = 8`, restart -> the pear keeps its logs and usual sapling rate, the orange
+  stops at 8 logs, a persimmon already over 8 gains none.
+- [ ] **CQ-VN-04:** an apple tree after 8 weeks of growth beside a new one (look).
 
 Tooltip tests are TT-14 and TT-15 in [tooltips.md](tooltips.md). JEI tests are VJ- in [vinery_jei.md](vinery_jei.md).
 

@@ -321,6 +321,18 @@ blocks and the tripwire hook dupe. Off: Nerf Mending, No Nerf for Mending II, di
 Farms (iron golems would drop no iron; 2.11 limits farms instead), Disable Ice Roads (boats would not glide on ice;
 2.12 slows them instead).
 
+### 2.14 Alex's Mobs searches run less often (added 2026-12-26, `mobs/tweaks #17`)
+
+Marked list: [alexs_mobs.csv](audits/2026-12-24/alexs_mobs.csv). Creative Compat mixins, gated on Alex's Mobs in
+`CompatMixinPlugin`:
+
+| Mixin | Change |
+|---|---|
+| `AmCaravanCooldownMixin` | elephant, gorilla and leafcutter ant caravan goals: the entity search at most once per 20 ticks per animal; 20 ticks' wait after a failed or unreachable path |
+| `AmSearchRangeMixin` | gorilla leaf search and grizzly bear beehive search range 32 -> 16 |
+| `AmSugarGliderWallMixin` | sugar glider keeps each wall check for 5 ticks (was every tick); a new block is checked at once |
+| `AmPupfishSearchMixin` | devils hole pupfish pool search every 200 ticks (was 10) until it is found |
+
 ## 3. What the pack changes
 
 - **Bubble columns:** `BubbleColumnImmunityMixin` cancels `BubbleColumnBlock#entityInside` (SRG `m_7892_`) at the head
@@ -449,6 +461,10 @@ Farms (iron golems would drop no iron; 2.11 limits farms instead), Disable Ice R
 
 ## 7. In-game test suite
 
+- [ ] **SQ-MT-19 Elephant caravan:** 4 elephants near a tusked leader in a pen follow it within 1200 ticks (at least 3 of 4
+  within 14 blocks), and again after the leader is moved 28 blocks.
+- [ ] **SQ-MT-20 Grizzly beehive:** bears find and empty a full bee nest 10 blocks away.
+- [ ] **SQ-MT-21 Gorillas and sugar gliders:** gorillas still pick leaves within 16 blocks; sugar gliders still climb a log wall.
 - [ ] **MT-01 Squid ignore columns:** soul sand column in a 1 × 1 water pillar, push a squid in -> it swims normally,
   not shot up. Same for a dolphin and a turtle.
 - [ ] **MT-02 Magma column:** magma column, a glow squid inside -> not pulled to the floor.

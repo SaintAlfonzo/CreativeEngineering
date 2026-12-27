@@ -85,6 +85,10 @@ Not counted: blocks outside the plant audit. A class scan for empty `randomTick`
   queue rows SQ-FCK-20 (stopped vs growing states, log line), SQ-FCK-21 (rope climb after growth, picked vine ticks),
   SQ-FCK-22 (perf suite C04 before / after, a perf session).
 
+Added random tick work (2026-12-26): fruit tree branch growth runs from the natural leaves' random tick of the switched-on
+fruit trees (`trees/FruitTreeGrowth`, [vinery.md](vinery.md) 3.1), throttled to one tree search per 8x8x8 cell of leaves a
+day (`FruitTreeDays`); those leaves tick whatever their fruit state.
+
 ## How to stop them (design notes)
 
 - One Creative Common mixin on `BlockBehaviour.BlockStateBase.isRandomlyTicking` driven by a table (block id ->

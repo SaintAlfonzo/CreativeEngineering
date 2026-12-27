@@ -835,14 +835,23 @@ Owner R12, R19, R22 (plan_food_batch_1119.md wave D). Each part has a `[fats]` s
 | Part (switch) | What |
 |---|---|
 | Blubber (`blubber`) | `creativedelight:blubber` (own recolored texture, 3.22.1). The Alex's Mobs cachalot whale drops 3-6 (Creative Loot drop rule; its own table is empty). A Knife cuts one into 2 animal fat. In `#forge:animal_fat`; soap fat (Compat `other/misc_mods.js`) |
-| Whale oil (`whaleOil`) | `creativedelight:whale_oil` bottle (container glass bottle) and fluid (own recolored textures, 3.22.1). Heated mixer 1 blubber -> 250 mB; Cooking Pot 2 blubber + bottle -> 1 (`_manual_only`); Spout / Item Drain 250 mB. Fluid in `#forge:lubricant`; soap fat |
+| Whale oil (`whaleOil`) | `creativedelight:whale_oil` bottle (container glass bottle) and fluid (own recolored textures, 3.22.1). Made only in the whale oil cauldron (3.22.1); Spout / Item Drain move 250 mB between bottle and fluid. Fluid in `#forge:lubricant`; soap fat |
 | Animal fat oil (`animalFatOil`) | 2 animal fat + bottle -> 1 Cooking Oil in the pot; Delightful's animal oil bottle recipe removed and the item merged into Cooking Oil (swaps `merges_delightful_oil.json`) |
 | Seed oil (`seedOil`) | `#forge:seeds` joins `#rusticdelight:cooking_oil_ingredients` (Rustic's pot and mixer cooking oil recipes); Spout: bottle + 250 mB Crafts & Additions seed oil -> Cooking Oil |
 | Fish oil (`fishOil`) | `alexsmobs:fish_oil` joins `#rusticdelight:cooking_oil`; 2 raw fish (`#forge:raw_fishes`) + bottle -> 1 fish oil in the pot (its 4-blobfish craft stays). Recipes that took the Cooking Oil item take the tag (fried eggs, cultured meats, cider donut, hops salad) |
 
 #### 3.22.1 Whale oil cauldron (`dairy-fats-and-batter #4`, owner 2026-12-26)
 
-Not built yet: the block and its recipe need Java. The Cooking Pot and mixer recipes above are the routes until then.
+Built 2026-12-26: block `hearthandharvest:whale_oil_cauldron` (hearth member `block/WhaleOilCauldronBlock`), recipe
+`R.cauldronBoiling(whale_oil, glass_bottle, whale_oil_cauldron, 480)` in CD `fats.js` behind `whaleOil`. This is the only
+route (owner, 2026-12-26): no Cooking Pot and no mixer recipe.
+
+- A Blubber used on an empty cauldron starts level 1; 3 Blubber fill it. Fewer than 3 do not boil.
+- Over heat (the sap cauldron's sources) a full cauldron loses one level every 480 ticks, showing oil from the first
+  step, down to level 1; a Glass Bottle then takes one Whale Oil and leaves an empty cauldron.
+- Broken with Blubber in it, it drops the cauldron and the Blubber; with oil, the cauldron alone. It and the sap cauldron
+  are mined with a pickaxe.
+- JEI information page on Whale Oil and Blubber (`hearthandharvest/jei_info.js`).
 
 Ruled:
 - Template: Hearth & Harvest's sap boiling (`SapCauldronBlock`, `R.cauldronBoiling`), same times and rates; the vanilla
@@ -891,8 +900,17 @@ Owner T-OJ2. Two helpers in `neoCraftHelper.js`, one per mechanic; the numbers l
 | `R.cauldronBoiling(output, container, cauldron, stepTicks, e, id)` | A `hearthandharvest:cauldron_boiling` recipe (hearth member `machine/CauldronBoilingRecipe`, synced to clients): over heat the block loses a level per `stepTicks`, at the last level the container item takes the output | Sap: `sap_cauldron`, 480 ticks a level, glass bottle -> 1 syrup (CD `hearthandharvest/recipes.js`; same numbers as before) |
 | `R.cauldronEvaporation(output, [1 level, 2 levels, full], e)` | The Salt's three `cauldron_evaporation` loot tables, in `ServerEvents.highPriorityData` | Salt 3, 5, 8 (CD `creativedelight/salt.js`) |
 
-A new boiling cauldron also needs its block: fill, levels and art are Java (`SapCauldronBlock`). Without a recipe a filled
+The whale oil cauldron (3.22.1) is the helper's second user. A new boiling cauldron also needs its block: fill, levels and art are Java (`SapCauldronBlock`). Without a recipe a filled
 cauldron stays as it is. The sap recipe does not depend on the `[recipes]` switch. Tests: SQ-SALT2-02, HNH-69 and its SQ-HH rows.
+
+### 3.24 Bread slicing (`dish-merges #3`, 2026-12-26)
+
+One cutting recipe (CD `creativedelight/bread_recipes.js` `bread_slice`, knife, with More Delight loaded): any loaf in
+`#creativedelight:sliceable_bread` -> 4 Bread Slice. It replaces More Delight's and Veggies Delight's slicing recipes. The
+tag (`bread_tags.js`): `#creativedelight:bread_loaf` (bread, cornbread, cauliflower bread, sourdough) plus banana,
+cantaloupe and nether wart sourdough bread. Not gingerbread (owner), and not garlic bread (a slice toasts and toast makes
+garlic bread, which would copy items). Sandwiches taking slices waits for
+[plan_food_farming.md](plan_food_farming.md) 4.15. Test SQ-RC-20 ([recipes_cooking.md](recipes_cooking.md) 7).
 
 ## 4. Limits and decisions
 
@@ -1032,6 +1050,15 @@ Answered by the owner 2026-11-02 except D3 (pinned) and D4 (open).
 
 ## 7. In-game test suite
 
+- [ ] **SQ-FO-27 Whale oil cauldron boils:** 4 Blubber on a cauldron over a lit campfire, one by one -> levels 1, 2, 3, the
+  fourth refused; oil at level 2 after 480 ticks, level 1 after 960, still 1 later; a Glass Bottle takes nothing at level
+  2, one Whale Oil at level 1, leaving an empty cauldron.
+- [ ] **SQ-FO-28 Whale oil cauldron, no heat and drops:** a full Blubber cauldron on stone for 3000 ticks does not boil;
+  broken it drops the cauldron and 1, 2, 3 Blubber, with oil the cauldron alone; both filled cauldrons need a pickaxe.
+- [ ] **SQ-FO-29 One route:** one boiling recipe and the Spout filling make Whale Oil; Blubber is used only by the Knife
+  cut and soap; no Cooking Pot, no mixer.
+- [ ] **CQ-FO-80 Whale oil looks:** seven cauldrons on campfires (3 Blubber heights, 3 oil heights) each with its model;
+  the JEI pages of Whale Oil and Blubber show the cauldron route only.
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): PASS SQ-PS-03, -04.
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-CF-02, SQ-FO-01, -05, -02, -03, -04, SQ-PS-06.
 

@@ -106,6 +106,17 @@ Borderline rows left to the content phase (move here if wanted): `creative-compa
 - A21: `mobs/tweaks #17`: the three "measure first" mobs are measured and reported, not changed.
 - A22: `temperature #174`: the 0 to 100 scale becomes the default of the `unit` setting and of the pack's config; the gauge by the hotbar stays in
   degrees Fahrenheit.
+- A23: `dish-merges #3`: the loaves that slice are bread, cornbread, cauliflower bread, sourdough, and banana, cantaloupe and nether wart
+  sourdough bread; garlic bread is left out (slice -> toast -> garlic bread would copy items), gingerbread too (owner).
+- A24: `dairy-fats-and-batter #4`: a broken cauldron with blubber gives the blubber back; the block is `hearthandharvest:whale_oil_cauldron`;
+  it and the sap cauldron are mined with a pickaxe.
+- A25: `merges/dishes #15`: the one kimchi recipe gives no pickled pepper on the side.
+- A26: `merges/dishes #15`: the plain cake's Spout recipe (750 mB frosting) became a Create mixer recipe (500 mB frosting fluid, baked base,
+  red berry), because a Spout takes no berry (S38).
+- A27: `alcohol/vineryport #28`: the switches are read at server start; a tree's first branch comes 1 to 7 days after it is first seen, then
+  one per `daysPerBranch`; floating trees do not grow; branches take only air, replaceable plants, snow layers and the tree's own natural
+  leaves, never a spot with a living thing in it; new peach leaves are fertile; saplings are cut to 25% only for trees switched on; one search
+  reads at most 4096 logs; Fruits Delight's own apple tree (merged) is not covered.
 
 ## Order
 

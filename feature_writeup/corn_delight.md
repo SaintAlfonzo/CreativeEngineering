@@ -40,6 +40,7 @@ Where it goes: the installed 1.0.3 jar stays. New items are KubeJS items in the 
 |---|---|
 | Item | `creativeengineering:corncob`, stack 64 |
 | Kernel routes | 1 Corncob -> 2 corn kernels on the cutting board (knife), 3 from the mortar and pestle, 4 + 0.5 cornmeal from Create crushing, the Millstone and the IE crusher (owner change 2026-11-04 [6 on the board, no other route]). Board: `corn_delight/recipes.js`; Create and mortar: `creativedelight/recipes.js` (`foodGrinding` `corncob_kernels`, mortar fixed at 3); IE: `immersiveengineering/recipes.js` |
+| Corn Husk | With Hearth and Harvest, a Corn Husk is processed as a Corncob on every route above (tag `#creativedelight:corncobs`, `corn_delight/tags.js`; owner, 2026-12-26); it has no cornmeal recipe of its own |
 | Cornmeal routes | Corn and wild corn through Create milling, the Millstone and the IE crusher: existing cornmeal outputs plus a 10% Corncob secondary (`foodGrinding` and `ieCrushing` secondaries in the Cornmeal block). The mortar mirror is the machine average rounded down, so it gives no cob. Crates, kernel bags, kernels and PneumaticCraft get none |
 | Compost | Same chance as Straw (0.3 in the Farmer's Delight compost rows), as a row in CD's `corn_delight/compost.js` beside the existing one |
 | Other 1.2.11 uses (Paper, Organic Compost, fuel, IE ethanol, pig food) | not taken |

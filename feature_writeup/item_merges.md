@@ -411,9 +411,10 @@ kimchi: removed item (CD `vintage_items.js`, only while Brewin' is loaded), id i
 `swaps/removed.json`; the pack's `brewin_kimchi` jar recipe is gone (Creative Brewing `brewinandchewin/alcohol.js`), the
 keg recipe was already removed. Tags: Brewin's kimchi left `#creativedelight:pickled_veg` and the heatless soup veggie
 tag, Vintage's kimchi joins the latter. Canned Kimchi holds only Vintage's kimchi (`tools/gen_can_types.py`; values now
-from Vintage's kimchi: 8 hunger, 0.3, fast). New jar recipes (CD `vintagedelight/recipes.js`, `kimchi_from_<base>`), the
-upstream ghost pepper recipe kept: 4 cabbage leaves + salt + one of cucumber or zucchini (one recipe), onion, `#forge:eggs`,
-sea pickle, beetroot, `#creativedelight:whole_raw_fish` -> 4, upstream time, no pickled pepper side output. The fish
+from Vintage's kimchi: 8 hunger, 0.3, fast). One jar recipe since 2026-12-26
+(`merges/dishes #15`; CD `vintagedelight/recipes.js`, `kimchi`; upstream's ghost pepper recipe removed): 4 cabbage leaves +
+salt + one of `#forge:chilipepper`, cucumber, zucchini, onion, `#forge:eggs`, sea pickle, beetroot or
+`#creativedelight:whole_raw_fish` -> 4, upstream time, no pickled pepper side output. The fish
 tag (CD `vintagedelight/tags.js`): cod, salmon, tropical fish, lionfish, perch, pike, blobfish, flying fish, catfish; no
 slices, squid or shellfish, no pufferfish. Texture: Vintage's own item (`textures/merges #4` needs nothing more).
 
@@ -489,6 +490,12 @@ Ocean's Delight's `oceansdelight:guardian_tail` merges into Hostile Delight's `h
 Creative Delight jar, requires `oceansdelight` and `hostiledelight`; owner 2026-11-20, plan_owner_rows_1120.md R6, the
 cooked pair added so a fillet has one furnace result). Ocean's three cooked tail recipes are removed
 (`oceansdelight/recipes.js`); the Guardian Shell is cut into fillets ([ocean_delight.md](ocean_delight.md) 9).
+
+### 2.25 Chocolate cake slice (built 2026-12-26; TODO `dish-merges #4`)
+
+`create_central_kitchen:chocolate_cake_slice` merges into `abnormals_delight:chocolate_cake_slice`
+(`swaps/merges_create_central_kitchen.json` in the Creative Delight jar, requires both mods). Central Kitchen's cutting
+recipe and its cake-from-slices craft are removed first (`neapolitan/item_merges.js`).
 
 ## 3. Known limits
 

@@ -267,6 +267,7 @@ just stops working (at most a log warning) or breaks later in play. The pack's m
 
 ## 6. Offline checks (2026-09-30)
 
+- `tools/test_pack_version.sh`: offline test of the pack version handshake's version comparison.
 - `deploy/latest/` (the 1.0.2 payload) matched `history/1.0.2.json` file for file before the snapshot (1974 files, 0 mismatches).
 - Headless BiomeLayoutTuner run (scratch copies, gz only vs legacy only): identical override files for all three dimensions, 0 errors, `biome_config.json` stats identical apart from `samples.file`.
 - Rhino (the pack's fork): the dump writer keeps integers as integers, `writeGzipText` skips unchanged content, and probing a missing static method reads as absent.
@@ -424,6 +425,11 @@ Player updates (`releases #5`), on a throwaway instance or a copy, never by edit
 - [ ] **PLU-07 settings commands:** `/playersettings forget` -> the zip is gone, no question on the next join;
   `/playersettings restore` without a copy -> "This server has no copy of your settings."; single player -> "This server
   does not keep player settings."
+- [ ] **CQ-PLU-08 settings, first start:** jump bound to J before the start; join, "Save them here" -> the server's copy
+  holds jump on J.
+- [ ] **CQ-PLU-09 settings, fresh install:** answers file gone and jump back on Space; join, "Restore the saved settings",
+  "Later" -> the restore question, then "Restart the game".
+- [ ] **CQ-PLU-10 settings, third start:** jump is on J in `options.txt`; no settings question within 10 s.
 
 ## 8. History
 

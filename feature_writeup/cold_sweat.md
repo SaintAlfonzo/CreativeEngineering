@@ -375,6 +375,12 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   slows (CS-217); sticky fluids (Create honey, chocolate, milk, slime) give Sticky I and II with fluid drag, fog and a
   per-fluid drip overlay, slime green included (CS-164, CS-200); soul fire damages at half fire's rate under a lowered
   soul flame overlay (CS-183).
+- *Food numbers* (`temperature #174`, owner 2026-12-26): warm food gives Warmed, +15 body temperature up to 65; cold food
+  Chilled, -15 down to 35; 3 minutes each (`[temperature.food]` `warm`, `cold`, `warmCap`, `coldCap`; a body already past
+  the limit is left alone). No food changes the body at once: one without a time of its own gets the pack's. The Soul
+  Sprout's 15 s pull, Spicy and the waterskin's direct change stay. Tooltips: "When consumed: +15 body temp, up to 65
+  (3:00)", "-15 body temp, down to 35 (3:00)", Soul Sprout "+/-10 body temp toward 67.5 (0:15)" in place of Cold Sweat's
+  own line (`TempTooltips`, `SproutTooltip`). The `unit` setting's default is the 0 to 100 scale.
 - *Season and weather:* a 3-day gradient and a day and night fluctuation (share 0.25) in `[temperature.season]`
   (CS-138, CS-174, CS-196); rain or snow is `Precipitation`, one bool per column with fixed height snowlines, pits and cave
   values (CS-197, CS-214; [weather.md](weather.md), [creative_elements.md](creative_elements.md)); every thunderstorm that snows is a blizzard,
@@ -579,12 +585,16 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   are no fuel; hover coal, blaze rod, snowball, blue ice -> "Fuel: Hearth 55 heat, Boiler 55" style line. (`temperature
   #18`)
 - [ ] **CSW-41 Waterskin and soul sprout:** drink a hot and a cold waterskin, pour one over the head -> the pack's body
-  value (`/elementstemp`) jumps; eat a soul sprout -> no effect icon, the body moves toward warm over 15 s (CSW-228);
-  Cold Sweat's own body readout stays 0. (`temperature #18`, `#19`, `#102`)
-- [ ] **CSW-42 Food:** in the cold eat a stew -> Warmed (3:00), the body level 1 warmer but not past comfortable; in a
-  desert eat ice cream -> Chilled; eat blazing chili -> Spicy: 2 levels warmer, hot penalties (slowness, mining fatigue,
-  sway, sweat, hunger) gone, speed bonus kept; at burning heat damage every second, on fire too. Tooltips "Warming
-  food", "Cooling food", "Spicy food"; JEI pages. (`temperature #19`)
+  value (`/elementstemp`) jumps; eat a soul sprout -> no effect icon, the body moves toward 67.5 over 15 s (CSW-228),
+  from above as from below; its tooltip reads "When consumed: +/-10 body temp toward 67.5 (0:15)"; the empty waterskin
+  comes back; Cold Sweat's own body readout stays 0. (`temperature #18`, `#19`, `#102`)
+- [ ] **CSW-42 Food:** in the cold eat a stew -> Warmed (3:00), the body +15 (never past 65) while it lasts; in a
+  desert eat ice cream -> Chilled, -15 (never past 35); eat blazing chili -> Spicy: the body rises to hot, hot penalties
+  (slowness, mining fatigue, sway, sweat, hunger) gone, speed bonus kept; at burning heat damage every second, on fire
+  too. Tooltips "Warm food", "Cold food", "Spicy food" with "When consumed: ..."; JEI pages. (`temperature #19`, `#174`)
+- [ ] **CQ-CSW-251 Food warmth lines:** hover a warm meal, a cold one, a spicy one and the Soul Sprout -> "When consumed:
+  +15 body temp, up to 65 (3:00)", "-15 ... down to 35", Soul Sprout "toward 67.5 (0:15)"; no Cold Sweat line of its own.
+  (`temperature #174`)
 - [ ] **CSW-43 Acclimation:** spend 3 in-game days in a desert with a Thermometer -> "Acclimation: +6, used to heat" (about 6: the target is share 0.5 x the distance from the comfort center, capped at 10; `ClothingRules.acclimationTarget`),
   the hot level reads warm; die -> kept; go to a snowy biome -> it moves back. (CS-59, CS-65)
 - [ ] **CSW-44 Warm and Cool clothing tooltips:** hover leather boots -> "Warm clothing" and "Works in a cosmetic armor
@@ -723,7 +733,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   chestplate -> "[10.8°F toward 68°F]"; an elytra, a cardboard piece and a wardrobe hat -> "[no temperature effect]"; a
   dragon piece -> "[immune to temperature]"; a Felsic piece also says "[25% less cold below 32°F]" (per piece, CS-135);
   white wool -> "Sewn into armor, per piece: [+4°F body temp while colder than 68°F]"; a wool-sewn piece shows "Insulated with White Wool" and the
-  same share on an indented line under it; a warm food -> "When eaten: [...]". Set `simple` on the server and rejoin -> the same items read
+  same share on an indented line under it; a warm food -> "When consumed: +15 body temp, up to 65 (3:00)". Set `simple` on the server and rejoin -> the same items read
   raises, lowers, keeps comfortable. (`temperature #57`, CS-117, CS-135)
 - [ ] **CSW-76 Thermoweave and no chameleon:** JEI search `thermoweave` -> Thermoweave Fiber, Helmet, Chestplate,
   Leggings, Boots (old chameleon art until the owner's texture); no chameleon spawn egg; `/summon cold_sweat:chameleon`

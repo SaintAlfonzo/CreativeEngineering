@@ -676,7 +676,7 @@ temperature 3, 9600 ticks. The recipe is only active when Farmer's Respite is lo
 - [ ] **AL-82 Slot rules (10.16):** *Logic: scratch server PASSED 2026-10-22 (SQ-OM-01).* dirt won't go in the ingredient grid or the container slot by hand or shift-click; a tankard goes in the container slot; a honey bottle goes in the fluid slot by shift-click
 - [ ] **AL-83 Input from every face (10.16):** *Logic: scratch server PASSED 2026-10-22 (SQ-OM-01).* hoppers into the side and the bottom feed wheat to the grid, tankards to the container slot and honey bottles to the fluid slot; a hopper on top still feeds the grid
 - [ ] **AL-84 Leftovers by hopper (10.16):** *Logic: scratch server PASSED 2026-10-22 (SQ-OM-01).* a hopper under the keg pulls finished items, empty bottles from the fluid slot and the leftover slot
-- [ ] **AL-85 Drink food values (11):** *Logic: scratch server PASSED 2026-10-22 (SQ-OM-04).* hover Beer, Red Wine, the Bellini and Bottle of Wodka -> AppleSkin shows half a rotten (green) shank and no saturation; drink one at full hunger -> it can be drunk, hunger goes up by half a shank, saturation doesn't
+- [ ] **AL-85 Drink food values (11):** *Rewritten 2026-12-26.* hover Beer, Red Wine, the Bellini and Bottle of Wodka -> no food icons; hover Egg Grog and Dread Nog -> 2 plain shanks, no saturation; drink a beer at full hunger -> it can be drunk, hunger and saturation do not change
 - [ ] **AL-86 Intoxication everywhere (11):** *Server half: scratch server PASSED 2026-10-22 (SQ-OM-04).* drink Red Wine, the Bellini and Bottle of Wodka (one at a time, after milk) -> the hunger bar turns Intoxicated for 1:30, no Intoxication icon or particles; eat bread -> hunger fills, saturation doesn't
 - [ ] **AL-87 Nausea (11):** *Server half: scratch server PASSED 2026-10-22 (SQ-OM-04).* Red Wine -> Nausea 0:05; Jellie Wine and Mojang Noir -> 0:10; the Bellini -> one Nausea 0:05 (not two); Beer -> no Nausea; Bottle of Wodka -> its own Nausea 1:00 only
 - [ ] **AL-88 Tooltip name (11):** Beer, Vodka, the Bellini, Bottle of Wodka and a wine show Quark's gray saturation word as "Intoxicating Drink" (not "Disgusting Snack"); rotten flesh still says "Disgusting Snack"; the effect lines read "Intoxication (m:ss)"; a wine lists its own effect, then Intoxication and Nausea; `[alcohol] quarkLine = false` brings "Disgusting Snack" back
@@ -1592,13 +1592,16 @@ included; every drink gives half a shank of rotten hunger and no saturation and 
 without a Tipsy / drunk effect also give 5 s of Nausea (10 s for drinks made from other drinks); the tooltip line
 reads "Intoxicating Drink".
 
+- **Changed 2026-12-26 (`brewin-port #4`, owner):** alcoholic drinks fill nothing (0 hunger, no saturation, no food icons);
+  Egg Grog and Dread Nog fill 4 hunger, no saturation, with plain shanks: Raspberry Pie keeps AppleSkin's green shanks for
+  bad food only. "Half a rotten shank" in this section's title, text and older tests describes the 2026-10-20 build.
 - **Which drinks (44 when built; 51 since Hearth and Harvest D16, the chain's `[alcohol]` line reads 49 of 51 because Fruits Delight's Bellini and Engineer's Delight's Wodka are absent on it):** the 16 Brewin' drinks, the 26 Vinery wines and ciders, Fruits Delight's Bellini Cocktail and
   Engineer's Delight's Bottle of Wodka. Farmer's Delight / Farmer's Respite apple ciders are left out: they aren't
   alcoholic (no Intoxication, no Nausea, their food values unchanged).
 - **Food values ([alcohol_drinks.js](../kubejs/startup_scripts/cooking/alcohol_drinks.js), `global.alcohol`):**
-  hunger 1, saturation modifier 0, `alwaysEat`, the drink's own effects kept. AppleSkin draws a food's shanks rotten
-  when one of its food effects is harmful (`FoodHelper.isRotten`), and Intoxication is, so every drink shows half a
-  rotten shank. Built with vanilla's `FoodProperties.Builder` rather than KubeJS's `FoodBuilder`, whose `effect()`
+  hunger 0 (`ownHunger`: 4 for Egg Grog and Dread Nog), saturation modifier 0, `alwaysEat`, the drink's own effects
+  kept. AppleSkin draws a food's shanks rotten when one of its food effects is harmful (`FoodHelper.isRotten`), and
+  Intoxication is; Raspberry Pie's `AppleSkinTooltipRendererMixin` leaves a drink without saturation its plain shanks. Built with vanilla's `FoodProperties.Builder` rather than KubeJS's `FoodBuilder`, whose `effect()`
   can't make a hidden effect; the two-overload `effect(...)` call was checked in the pack's Rhino build with a mock
   class (the `MobEffectInstance` overload is picked).
 - **Intoxication:** Brewin's drinks keep theirs (90 to 210 s, hidden). The others get 90 s (Beer's), hidden the same

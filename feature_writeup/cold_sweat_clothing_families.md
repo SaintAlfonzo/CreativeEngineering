@@ -13,9 +13,9 @@ owner rulings of 2026-12-08 (CS-104 to CS-108), readings CS-129 to CS-131, CS-18
   inside it queue one evaluation after it. Any reload, join, respawn, gamemode switch and death re-evaluate; a safety
   check runs once a minute. The body value is saved across sessions.
 - `/effect give` of a level effect also sets the body temperature to the middle of that level.
-- Warmed and Chilled (CS-137, CS-195; they replace Cold Sweat's Warmth and Frigidness): level I from a meal shifts
-  the body target 1 level, level II from a Hearth, Boiler or Icebox 2.5 levels, capped at warm and chilly
-  respectively (they never push past it). The soul sprout is not an effect: it moves the body 10 points toward warm's
+- Warmed and Chilled (CS-137, CS-195; they replace Cold Sweat's Warmth and Frigidness): level I from food adds 15
+  (up to 65) or takes 15 (down to 35) since 2026-12-26 (`temperature #174`), level II from a Hearth, Boiler or Icebox
+  shifts 2.5 levels, capped at warm and chilly respectively. The soul sprout is not an effect: it moves the body 10 points toward warm's
   middle over 15 seconds (`[temperature.food] soulSproutSeconds`).
 - (Replaced: drift is constant, see section 2b.)
 
@@ -78,7 +78,7 @@ Rates are TBD unless a number is given. Members are last.
 | elytra | yes | none | none | none | tooltip says it has no temperature effect, like cardboard | vanilla elytra, AM tarantula hawk elytra, custom elytra |
 | insulation: sewn | no | pull | one kind per piece, set bonus by kind in section 3d, split 25% per piece | toward comfortable's middle, never past it | Cold Sweat sewing table opens the pack's menu (section 3c); second armor layer, applied after the outer armor; the items of a kind are the tag `creativeatmosphere:insulation/<kind>` | section 3d |
 | insulation: carried | no | TBD | TBD | TBD | Cold Sweat curio list is empty by default; Create backtanks and diving gear are armor-side | curios (Botania ice pendant today only freezes less), insulated minecart |
-| Warmed and Chilled (`temperature #102`, CS-137) | no | flat, capped | I 1 level (meal), II 2.5 levels (Boiler and pipes; a Hearth, Boiler or Icebox in a closed room moves the room itself instead, creative_atmosphere.md section 3) | warm for Warmed, chilly for Chilled | applied after armor and insulation, with other effects and foods | meals, Hearth, Boiler, Icebox; Cold Sweat's Warmth and Frigidness are not used |
+| Warmed and Chilled (`temperature #102`, CS-137) | no | flat, capped | I 15 points (food; up to 65, down to 35), II 2.5 levels (Boiler and pipes; a Hearth, Boiler or Icebox in a closed room moves the room itself instead, creative_atmosphere.md section 3) | warm for Warmed, chilly for Chilled | applied after armor and insulation, with other effects and foods | meals, Hearth, Boiler, Icebox; Cold Sweat's Warmth and Frigidness are not used |
 
 ## 3b. Sewing
 

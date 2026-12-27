@@ -96,6 +96,7 @@ Curios note: 5.1.6.4 posts `CurioEquipEvent` with a result; DENY blocks the slot
 ## 6. Offline checks
 
 Compiles; mixin descriptors checked with javap against SB 3.20.2. Recipes not yet run (scratch server: give the result, read the NBT).
+`tools/test_backpack_skins.sh`: offline test of the skin recipes' logic.
 
 ## 7. In-game test suite
 

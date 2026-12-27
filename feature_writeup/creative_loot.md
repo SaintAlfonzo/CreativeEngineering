@@ -139,6 +139,8 @@ decay, names and render are Creative Compat's ([creative_compat.md](creative_com
   sets on Immersive Armors and Everything Is Copper, the bone chunk and cracked bone drops on Philip's Ruins), which
   keeps `tools/optional_ref_audit.py` clean. Loot tables in the jar: `corpse/cave`, `corpse/ocean`, `corpse/frozen` and
   `chests/cold_equipment` (below).
+- **Offline check:** `tools/test_corpse_config.sh`: every value of the `ancient_corpses` block is read (a misspelled key
+  keeps its default silently) and fits the others.
 - **Cold equipment and frozen corpses** (2026-12-06, rows `loot-tables #4`, `biomes #21`; plan_cold_sweat.md 4, 6.6.4):
   `chests/cold_equipment` is one warm piece (the curated item tag `#creativeloot:loot/cold_warm_wear`, 21 pieces at weight 1 each, dict key `i.t_loot_cold_warm_wear`, CS-124, `corpses #11`; extra weight on leather boots 7 and the other
   leather pieces 1 each; leather worn 30% to 90%) and 1 to 3 cold supplies (snowballs, torches, coal, leather, rabbit

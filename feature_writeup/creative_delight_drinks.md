@@ -121,8 +121,25 @@ additive in the same craft, and (mixing) the same chain below. Dark coffee keeps
 Family `drink/warm` (food_families.py `WARM_DRINKS`): Farmer's Delight hot cocoa, Farmer's Respite strong hot cocoa and
 Farmer's Delight apple cider (out of `drink/soda`). Tea values: 1 hunger, 0.2 modifier, always drinkable, 32 per stack,
 the bottle back; their own effects stay (hot cocoa clears a bad effect, cider gives Absorption). Values: CD startup
-`creativedelight/drinks.js` (rows read by `food_value_copies.js`). Respite's long and strong apple cider are not in the
+`creativedelight/drinks.js` (rows read by `food_value_copies.js`). Since 2026-12-26 (4.4) only the two hot cocoas keep
+these values; apple cider fills nothing. Respite's long and strong apple cider are not in the
 family (not named in the ruling). Test: SQ-FF-10.
+
+### 4.4 Food values of every drink (`brewin-port #4`, owner 2026-12-26)
+
+Few drinks give hunger. The marked list is [drinks.csv](audits/2026-12-24/drinks.csv).
+
+| Drinks | Hunger / saturation |
+|---|---|
+| milkshakes, matcha lattes and milk teas, hot chocolates, nut milk | 2 / 0.8 |
+| hot cocoa (Farmer's Delight, strong) | 1 / 0.4, always drinkable |
+| fermented garlic honey | 6, modifier 0.1 |
+| teas, juices, lemonade, coffee with honey, apple cider, Hostile Delight's sodas | 0 / 0, always drinkable |
+| Egg Grog, Dread Nog | 4 hunger, no saturation |
+| other alcoholic drinks | 0 / 0, always drinkable ([alcohol.md](alcohol.md) 11) |
+
+Effects stay. Values: CD startup `creativedelight/drinks.js` (`global.drinkValues` and the pack's own teas and juices,
+registered at 0); alcohol: CB `alcohol_drinks.js`. Tooltips: [raspberry_pie.md](raspberry_pie.md) 12.7.
 
 ## 5. Parked
 
@@ -251,7 +268,7 @@ bucket and the wooden cauldron carry it), and the Nut Milk jar soft fluid takes 
   and chorus milk tea mixing (`creativedelight/drinks.js`), egg solution, frosting, ruby chocolate, cornbread batter,
   pancakes, the stuffed zucchini boat's milk step, Brewin's flaxen cheese keg.
 - Kettle: the tank matches one fluid exactly, so its milk recipes (hot cocoa, Builder's Tea from leaves, matcha latte,
-  chorus fruit milk tea) come once per milk (`frBrewing` base list, ids `<id>`, `<id>_goat_milk`, `<id>_nut_milk`).
+  chorus fruit milk tea) are one recipe each that takes any of the three (`frBrewing` base list, since 2026-12-26).
 - Slice & Dice's mixer copies of pot recipes (51 took cow milk only) take the tag through Creative Delight's
   `mixin/sliceanddice/SliceAndDiceMilkTagMixin`.
 - Item tag `#forge:milk` holds the three wooden milk buckets (every pot, grid, Kettle and basin recipe with a milk item
@@ -263,6 +280,10 @@ bucket and the wooden cauldron carry it), and the Nut Milk jar soft fluid takes 
   bottles take cow milk only (`#forge:buckets/milk`). The golden milk bucket was removed (owner, 2026-11-22); no
   recipe takes it.
 - Files: `kubejs/data/creativedelight/kubejs/creativedelight/milk.js` (tags, nut milk bottle pair, bucket swaps).
+
+- [ ] **SQ-DRK-12:** every drink of drinks.csv has the hunger and saturation of the table in 4.4.
+- [ ] **CQ-DRK-04:** tooltips: tea, juice and wine show no food icons; Egg Grog and Dread Nog 2 shanks and no saturation; hot
+  chocolate 1 shank and saturation.
 
 Tests: SQ-RE-45 (tags, nut milk bottle, Item Drain), SQ-RE-46 (milk recipe inputs; the golden milk bucket is rejected), SQ-RE-47 (Slice &
 Dice mixin), CQ-RE-02 (machine and grid runs by hand); jar by pipe SQ-MJ-04.

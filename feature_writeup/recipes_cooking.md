@@ -21,7 +21,7 @@ fixes in [food.md](food.md); the sample syringe in [engineering.md](engineering.
 | Meals (TODO `dishes/meals` #4, #7, #8): grid routes for 8 more pot meals plus dog food; squid ink pasta by two-fluid heated mixing; Fish and Chips fried in the pot with cooking oil from any whole fish (Fish Tempura and Fries removed since), PneumaticCraft's Thermopneumatic frying removed | built, scratch server PASSED 2026-10-22 (SQ-OF-09 to SQ-OF-11), DEPLOYED 1.1.01 (2.3); in game RC-66 to RC-69 |
 | Drinks (TODO `food/drinks` #4 to #6): chorus juice fluid and its routes; berry matcha latte in the kettle and a grid recipe that keeps its bottle; glass bottles on CfB milk and cow jars | built, scratch server PASSED 2026-10-22 (SQ-DR-00 to SQ-DR-03: load, recipe ids, jar clicks), DEPLOYED 1.1.01 (2.2); in game RC-71 to RC-74 (JEI, kettle screen, sounds) |
 | Bone broth routes and ice cubes (TODO `dishes/ingredients` #4, #5): grid routes for 6 more soups and stews (bone broth) and 7 mod pastas; ice hammered into 4 cubes, IE crusher 3; every ice food takes ice or cubes | built, scratch server PASSED 2026-10-22 (SQ-IN-01, SQ-IN-02), DEPLOYED 1.1.01 (2.3); in game RC-75, RC-76 |
-| Cooking fluids (TODO `dishes/ingredients #2`): egg solution (1 egg + 250 mB milk -> 500 mB) with Create routes for dough, cornbread batter, pancakes, batter, scrambled eggs, vegetable omelet, potato salad, two custards, vanilla pudding and quiche; frosting fluid (mixer, compactor, cake spout) | built, scratch server PASSED 2026-10-22 (SQ-FL-01, SQ-FL-02), DEPLOYED 1.1.01 (2.2); in game RC-77, RC-78. Needs a restart (new fluids) |
+| Cooking fluids (TODO `dishes/ingredients #2`): egg solution (1 egg + 250 mB milk -> 500 mB) with Create routes for dough, cornbread batter, pancakes, batter, scrambled eggs, vegetable omelet, potato salad, two custards, vanilla pudding and quiche; frosting fluid (mixer, compactor; the plain cake by mixer since 2026-12-26) | built, scratch server PASSED 2026-10-22 (SQ-FL-01, SQ-FL-02), DEPLOYED 1.1.01 (2.2); in game RC-77, RC-78. Needs a restart (new fluids) |
 | Golden food real gold only, smaller machine discount (TODO `dishes/meals #9`) | BUILT 2026-10-21, scratch probe PASSED 2026-10-22, DEPLOYED 1.1.01 (2.4); RC-70 |
 | Feast Plating JEI tab (TODO `dishes/meals #5` part a): what a placed feast gives per right-click, the container it takes and its leftovers | BUILT 2026-10-21, DEPLOYED 1.1.01 (2.3); RC-65 |
 | Food grinding by hand: every grinding recipe of the pack's own goes through NCH `foodGrinding` (crushing wheels + Millstone + a mortar and pestle craft with the pack's own mortar); other mods' food milling gets mortar crafts from a generated catalog; hay bale on the Millstone | BUILT 2026-10-21, `mortar_probe.js` 33 checks pass, DEPLOYED 1.1.01 (2.1; the mortar and the catalog are written up in [kitchen.md](kitchen.md) 2.6) |
@@ -115,8 +115,9 @@ loops of its own: gilding food with gold in machines, and growing meat from mob 
   user): tank-only, 500 mB per egg.
 - **Frosting fluid** (TODO `dishes/ingredients #2`): `creativeengineering:frosting` (tank-only, `#forge:fluid/frosting`),
   the Create route to oven.md 2.6's frosting item (baking.js): heated mixer sugar + 250 mB milk -> 500 mB (the grid's
-  sugar + 2 milk -> 2); compacting 250 mB -> 1 frosting (fluid-only, like Create's chocolate bar); spout 750 mB on a
-  baked cake base -> plain cake (`cake_frosting_spout`, beside the chocolate cake spout). Flavored cakes stay on the
+  sugar + 2 milk -> 2); compacting 250 mB -> 1 frosting (fluid-only, like Create's chocolate bar); mixer 500 mB + a baked
+  cake base + a red berry -> plain cake (`cake_frosting`; a mixer since 2026-12-26 because a Spout takes no berry, the
+  grid and oven forms take 2 frosting + a berry only). Flavored cakes stay on the
   item. Beetroot soup as an efficient beetroot was deferred to `ingredients #13` (the user, 2026-10-22).
 - **Bone broth fluid** (2026-11-20, TODO `dishes/ingredients #36`, owner R10): `creativedelight:bone_broth` (CD
   `fluids.js`, no bucket, no block; `f.bone_broth`, `#forge:fluid/bone_broth` in CD `fluid_tags.js`). Spout bowl + 250
@@ -252,6 +253,34 @@ reverted.
   (`creativedelight:fdcutting/banana_bunch`, CD `neapolitan/recipes.js`). Neapolitan's own right-click opening of the bunch
   is unchanged. RC-188.
 - Egg recipes of the same batch: [food.md](food.md) 3.7. Vinegar: [vintage_delight.md](vintage_delight.md).
+
+### 2.7 Folded recipes and bread slicing (2026-12-26)
+
+Recipes that gave the same food for the same cost and differed in one ingredient are one recipe that takes any of them
+(`merges/dishes #15`; list and marks: [recipe_variants.csv](audits/2026-12-24/recipe_variants.csv)). Folds of other mods'
+recipes: CD `creativedelight/recipe_folds.js`; the pack's own recipes are folded in their own scripts.
+
+| Recipe | Takes |
+|---|---|
+| cans (`canning.js` `foldVariants`) | recipes of one can that differ in one slot (own food, salt or broth, vinegar, sugar or honey) are one recipe, under the first one's id |
+| dried kelp (campfire, furnace, smoker) | kelp or the four Upgrade Aquatic kelps |
+| creamy pasta with chicken cuts / with ham | onion or garlic (the milk slot is cheese) |
+| turnip cake | corn or rice |
+| ghostly chili; pad thai | carrot or garlic; ghost pepper or garlic |
+| azalea flowers; rabbit stew; strawberry pips | bush or leaves; brown or red mushroom; red or white strawberries |
+| raisins; cooked calamari and calamari slice | red or white grapes; plain or glowing |
+| banana bread | flour or wheat dough |
+| field salad | each leaf slot also takes a flower |
+| gnocchi | potato dough or sweet potato dough |
+| cauliflower kuku, cauliflower soup, garlic chicken stew | cheese only (the milk forms go) |
+| plain cake | 2 frosting + a red berry only (2.2 for the mixer form) |
+| kimchi | one recipe: 4 cabbage leaves + salt + one pickleable ([item_merges.md](item_merges.md) 2.19) |
+| Corn Husk | processed as a Corncob everywhere (`#creativedelight:corncobs`, [corn_delight.md](corn_delight.md) 2.1) |
+
+Kept apart by the owner: raw sausage, bell and ghost pepper (cacciatore, roasted vegetables), quiche, wild and grown crop
+processing, doughs with water or egg; the chocolate cake merges its slice items instead
+([item_merges.md](item_merges.md) 2.25). Slice & Dice's mixer copies follow the pot recipes. Bread slicing from any
+standard loaf: [food.md](food.md) 3.24.
 
 ## 3. What the pack changes
 
@@ -413,6 +442,13 @@ None.
 
 ## 7. In-game test suite
 
+- [ ] **SQ-RC-20 Bread slices:** one cutting recipe for Bread Slice from `#creativedelight:sliceable_bread`, 4 a cut; bread,
+  cornbread and the sourdough loaves in the tag; gingerbread, garlic bread and hardtack not.
+- [ ] **SQ-RC-21 Folded recipes are gone:** every recipe id that lost to a merged recipe reads `n=0` (`/cdevtest rdetail`).
+- [ ] **SQ-RC-22 Kept recipe takes the other ingredient:** `/cdevtest uses` on each fold's second ingredient names the
+  kept recipe.
+- [ ] **SQ-RC-23 Merged recipes load:** no "Error parsing recipe" of our namespaces in the KubeJS server log; the merged
+  corn, gnocchi, cake and dried kelp recipes exist once each; Corn Husk and both potato doughs are taken.
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-RCO-01, -02.
 
 - [ ] **RC-01 Smoker (F1):** (recipe level: SQ-RCO-01) JEI `minecraft:smoker` -> Quark's deepslate and blackstone smoker (furnace in a plus of 4
@@ -509,7 +545,7 @@ None.
   250 mB -> 5 pancakes; bowl + 750 mB -> scrambled eggs. JEI shows no quiche assembly (quiche is oven only).
   No KubeJS errors for cooking.js in `logs/kubejs/server.log`.
 - [ ] **RC-78 Frosting fluid:** (fluid, tag and ids: scratch server PASSED 2026-10-22, SQ-FL-02; client: the machine runs, JEI) heated basin sugar + 250 mB milk -> 500 mB frosting; compactor over a basin with
-  250 mB -> 1 Frosting item; spout 750 mB on a Baked Cake Base -> Cake. JEI lists the Frosting fluid next to the item.
+  250 mB -> 1 Frosting item; mixer 500 mB + Baked Cake Base + sweet berries -> Cake (no Spout cake). JEI lists the Frosting fluid next to the item.
 - [x] **RC-14 Cultivated beef:** cow sample syringe + culture base + slime ball -> beef culture; heated mixer with diluted
   bone meal and plant oil -> 3; knife -> 4 raw beef. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-01).*
 - [ ] **RC-82 Culture in the cooking pot:** JEI beef culture -> U: a cooking pot recipe beef culture + bone meal +
@@ -529,7 +565,7 @@ None.
   sandwiches, More Delight's slice sandwiches, the ham and cheese sandwich (hand and sequenced assembly) all accept a
   bread slice, toast, cornbread, garlic bread and plain bread in their bread slot. A toast-only recipe (cheese toast,
   caviar toast) still asks for toast.
-- [ ] **RC-171 Bread does not copy:** (recipe level: scratch server PASSED r1031, SQ-BJ-02, -02b; Canned Bread has no recipe under its own id: client check) a knife on garlic bread or banana bread on the cutting board does nothing; bread
+- [ ] **RC-171 Bread does not copy:** (recipe level: scratch server PASSED r1031, SQ-BJ-02, -02b; Canned Bread has no recipe under its own id: client check) a knife on garlic bread on the cutting board does nothing (banana bread slices since 2026-12-26, 2.7); bread
   slice cutting and toasting still take only their own input; Canned Bread still takes plain bread only; the
   Architect's Palette bread block still takes 9 plain bread.
 - [ ] **RC-172 Jam bottles gone (dishes/jams #1, #3):** (recipe level: scratch server PASSED r1031, SQ-BJ-01, -01b; "jam bottle" also matches Upgrade Aquatic's mulberry jam bottle, not removed; JEI: in game) JEI search "jam bottle", "relish bottle", "sweet berries jam",

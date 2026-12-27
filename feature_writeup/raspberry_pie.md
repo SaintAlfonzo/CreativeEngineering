@@ -915,8 +915,10 @@ Plan and rulings: [plan_diet_books_r2.md](old_plans_need_execute/plan_diet_books
   Apple Pie's own bottom line ("Food Diversity: X" uneaten, "Diversity Contribution: X" eaten) is removed by its
   localized label prefix (since 2026-11-20, owner); its "Last eaten: N meals ago" and "does not contribute" lines stay.
   Quark's shank row is off by config (`[client.improved_tooltips] "Food Tooltips" = false`, "Show Saturation" kept;
-  backed up in `configs_edited/`). AppleSkin's saturation icons sit on the shank row after the shanks
-  (`AppleSkinTooltipRendererMixin`, AppleSkin 2.4.2 only) unless client config `[tooltips] saturationOwnLine`.
+  backed up in `configs_edited/`). AppleSkin's saturation icons have their own line under the
+  shanks (client config `[tooltips] saturationOwnLine`, default true since 2026-12-26); off, they sit on the shank row
+  after the shanks (`AppleSkinTooltipRendererMixin`, AppleSkin 2.4.2 only). A drink without saturation shows plain shanks;
+  AppleSkin's green shanks stay for bad food such as rotten flesh.
   A food without hunger shows neither row nor Quark's word; hunger without saturation shows the shanks only, where
   AppleSkin prints "x0" (`AppleSkinTooltipMixin`; owner, 2026-12-24; `brewin-port #4`; CQ-RPI-127).
   Mechanics: [agent note](agent_notes/food-tooltip-rows.md).

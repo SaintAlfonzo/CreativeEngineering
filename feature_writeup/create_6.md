@@ -172,6 +172,7 @@ Nothing exists yet. Planned: a member under `development/creativeEngineering/mem
 
 - Recipe JSON of P5 through the headless `NCH` harness (`tools/test_nch_blueprint.sh` pattern): 70 recipes, axe kept.
 - P3 copy rules in a plain Java harness: blank target, written target, mixed items, 9 slots.
+- `tools/test_wrench_menu.sh`: which blocks the wrench menu opens on and which values it offers.
 - `python3 tools/check_all.py --fast --changed`.
 
 ## 8. In-game test suite

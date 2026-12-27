@@ -589,7 +589,7 @@ Everything here is in the member (`backportedHearth-1.4.1-ce-19.2-04`) unless na
 | Pitchfork | 250 durability, 3D in hand, flat in GUI. Instant on hay, straw, rugs, manure block, crops, leaves. Grass and ferns give 2 to 4 straw instead of their drops; mature wheat, rice, oats and hemp give straw **on top of** normal drops (N23-17, B8). Thrown: hits up to 3 entities; Pinned 10 s, 3 s on players; bosses, flying and swimming mobs exempt (N25, `#hearthandharvest:pinned_immune` for the ones class checks miss); melee applies nothing |
 | Tapper and sap | Tree Tapper on spruce, dark oak or birch log: 50 % per 2 s for 10 mB, 1000 mB tank, buckets and pipes drain it, comparator output. Sap bucket on a cauldron, over fire: 2 steps of 24 s, then a bottle takes 1 Rustic Delight syrup. B6 fixed. **Not ported:** the tapper's fluid preview renderer, own sap particle (vanilla honey drip). The waterlogged state is dropped |
 | Pungent, Tempting | Behavior added with B10 fixed: holders scan once a second; a mob gets its goal only when first near a holder. Brain mobs ignore Pungent as upstream |
-| Corn husk | 25 % on harvest (config, loot modifier, so hand, hoe and Create harvesters), 25 % on milling and crushing, 75 % on the cutting board; a husk grinds to 20 % cornmeal on the machines. Chances are the build's choice (N23-1 left them open) |
+| Corn husk | 25 % on harvest (config, loot modifier, so hand, hoe and Create harvesters), 25 % on milling and crushing, 75 % on the cutting board; since 2026-12-26 a husk is processed as a Corncob (`#creativedelight:corncobs`, [corn_delight.md](corn_delight.md) 2.1) and no longer grinds to 20 % cornmeal. Chances are the build's choice (N23-1 left them open) |
 | Crow feather | Replaces the feather on Alex's Mobs' crow (step 5) **2026-11-10: from the H&H crow's own loot table (0 to 1, looting); the AM loot modifier is gone.** |
 | Drinks | Juices: Apple Press, 1 fruit + glass bottle (upstream cost 2 fruit a bottle; the press takes one item). Wines: Fermentation Barrel, 3 fruit + 15 juice + wine bottle, red juice for blueberry, raspberry, sweet berry, white for glow berry, melon, lemon. Root Beer and Moonshine: Brewin' keg. Wines and Moonshine in `global.alcohol` (Creative Brewing). New helpers `R.vineryFermenting` and `R.vineryPressing` |
 | Fixed from tranche 1 | The syrup waffle models failed to load in the installed jar (`neoforge:composite`). The rebuilt jar has none |
@@ -956,6 +956,9 @@ Nothing is built. Each answer is also written into the row it concerns.
 
 ## 8. In-game test suite (drafted)
 
+- [ ] **CQ-HH-107:** hover Blueberry Wine, Lemon Wine, Moonshine -> each reads "Intoxicating Drink" (none "Disgusting Snack"), no
+  food icons.
+
 Scratch run r1115 (2026-11-15, [scratch_run_2026-11-15.md](testing/scratch_run_2026-11-15.md) 8): SQ-HH-328 PASS on three seeds within the shipped 120 s (77 s, 7.9 s, 39.4 s); SQ-HH-309, -434, -440, -440b, -1505, -1507, -1534, -1546, -1546b, -1546c, -1574, -1575, -1593, -266, -266b, -266c PASS; SQ-HH-482 PASS (a cow at 24 that strolls to 22 is pulled in too). Hops: SQ-HOP-01 to -03, -07 to -11 PASS; SQ-HOP-04 FAIL (a stick replaces an age-1 vine, owner); SQ-HOP-05 FAIL (Compat vine shearing sets `fertile` first, `sterilized` needs a second use; fix with the pass-through session); SQ-HOP-06 / SQ-HH-304 FAIL (0 wild hops over about 740 forest chunks, owner). Salt lick: SQ-SLK-02 to -04 PASS, SQ-SLK-01 fixed by fix-2 (reach), rerun -01c PASS. SQ-HCS-10 PASS (aggregate), SQ-OB-05, -07, -08, -10, -11 PASS (row texts updated). Client: CQ-HOP-01, CQ-SLK-01, SQ-OB-02 PASS.
 
 Scratch run r1124fx (2026-11-24, [scratch_run_2026-11-24.md](testing/scratch_run_2026-11-24.md) 1): SQ-HH-228, -1606 to -1611, SQ-HOP-04, -12 PASS; SQ-HH-304 FAIL (wild_hops 0 at two 256-chunk sites; TODO scratch-1115-follow-ups #13); SQ-HH-227, -262, -1232, -1273, -1292 FAIL again; SQ-HCS-03 INCONCLUSIVE (9 nests, about 20 expected).
@@ -1039,7 +1042,7 @@ Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_
 | HNH-94 | Harvesting enchantment (N26-8) does not exist in JEI, the enchanting table or loot; hoe harvest areas are unchanged | |
 | HNH-95 | Clarity (N26-9): refuses and clears Blindness and Darkness; compare with Brightening for the eval | |
 | HNH-97 | Pigs and rabbits bred 30 times each: litters of 1 to 3, about 2 on average, never a Quark litter on top; truffle-fed pigs larger on average, on top of Fungi Delight's extra piglets | |
-| HNH-98 | Corn Husk from harvesting mature corn (about 1 in 4), cutting corn (about 3 in 4), milling corn; a husk ground to cornmeal 1 in 5 | |
+| HNH-98 | Corn Husk from harvesting mature corn (about 1 in 4), cutting corn (about 3 in 4), milling corn; a husk ground, cut or crushed gives what a Corncob gives | |
 | HNH-99 | Alex's Mobs crow drops Crow Feathers, not feathers | |
 | HNH-100 | Waffle with Syrup shows its syrup model at each stack size | |
 | HNH-96 | Crow nests (N26-2): nest generates, crows use it alongside both crows in the eval; if kept, nests appear more often in villages | |
@@ -1064,7 +1067,7 @@ Rows are in the "SQ-HH full suite" section of `scratch_queue.md` (removed 2026-1
 | HNH-4 | existing SQ-HR-05; SQ-HH-302 to -304 (hops) |
 | HNH-5 | 1547 to -1557, CQ-HH-503 |
 | HNH-6 | 305 to -308, CQ-HH-302 |
-| HNH-7 | 1114 to -1117, -1205, CQ-HH-102 (stale: wines ferment in Vinery's barrel, only Root Beer and Moonshine use the keg) |
+| HNH-7 | 1114 to -1117, -1205, CQ-HH-107 (replaces CQ-HH-102; wines ferment in Vinery's barrel, only Root Beer and Moonshine use the keg) |
 | HNH-8 | 1140 (stale: Pickled Cabbage dropped) |
 | HNH-9 | 1322 (Vintage's jam family; no H&H jam ids) |
 | HNH-10 | 1121, -1133, -1217 to -1219, -1308 |
