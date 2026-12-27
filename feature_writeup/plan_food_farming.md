@@ -985,7 +985,7 @@ Rates (inside), accepted by the owner 2026-12-27 until the world generation chec
 | Carrot | 17 |
 | Broccoli, cauliflower | 20 |
 | Cabbage: coast / temperate grassland | 67 / 8 |
-| Melon / pumpkin | 83 / 42 |
+| Melon / pumpkin, each with its mini | 83 / 42 |
 | Oats / corn | 62 / 120 |
 | Rice (jungle rivers 167) | 81 |
 | Sugar cane: plain rivers / jungle rivers / beaches and swamps | 83 / 167 / 1000 |
@@ -1008,6 +1008,8 @@ Chorus Succulent).
 - Sugar cane may spawn on gravel, melons on mud, and turnips on gravel and sand (owner, 2026-12-27).
 - Mini melons, mini cantaloupes and mini pumpkins spawn in the same locations as the full ones (owner, 2026-12-27).
   Mini pumpkin has no wild spawn yet (`melons-and-stems #4`).
+- A mini takes the place of its full crop about 25% of the time (owner, 2026-12-27): the full crop's rate is the total,
+  so inside rates are melon 62 + mini 21, pumpkin 32 + mini 10, cantaloupe 43 + mini 14.
 - Pineapple biomes have little plain sand (FM13 covers it).
 - Rice accepts sand under its water, so sandy coasts can grow it.
 

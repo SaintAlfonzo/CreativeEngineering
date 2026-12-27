@@ -53,9 +53,6 @@ OC1, WC1, HH1 and CK1 were answered 2026-12-05 (owner); rulings in [plan_1.3.1.m
 - **FM16** (`mobs/bees #2`): design of the anchored bee hive. Rec: bees that die respawn in their hive the next day, and
   bees in a crafted hive get a random name. Alt: drop. Answer:
 
-- **FM20** (`farming/wild-crops #1`): how often do the mini melons and mini pumpkins spawn? Mini cantaloupe already
-  spawns as often as cantaloupe. Rec: each mini as often as its full crop (melon 83, pumpkin 42). Alt: keep mini melon
-  at 29 and give mini pumpkin half of that ratio. Answer:
 - **FM17** (no row): [crop_yields.md](crop_yields.md) says Fortune is stripped from 77 crop tables, the boot log of run
   r1204w says 71. Rec: the agent counts the tables and fixes whichever is wrong. Alt: leave it. Answer:
 
