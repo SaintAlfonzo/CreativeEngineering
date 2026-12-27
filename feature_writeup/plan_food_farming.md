@@ -949,9 +949,7 @@ Skewer food type (`dishes/meals #13`, 1.4.0; supersedes UB-R1 in 4.9):
   before the family sheet is regenerated.
 
 Wild crop rarity (`farming/wild-crops #1`, owner, 2026-12-27; "inside" = patch attempts per 1000 chunks of the crop's
-own biomes, [wild_crop_rarity.csv](todo/wild_crop_rarity.csv)). Exact figures are open (FM18): do not build before they
-are picked.
-
+own biomes, [wild_crop_rarity.csv](todo/wild_crop_rarity.csv)). The rulings, then the rates that meet them.
 - Fruit trees, three tiers. Rarest, world-wide and inside their biomes: durian, persimmon, mangosteen, hawberry,
   bayberry, lychee. Semi-rare (rarer inside their biomes than the common trees): kiwi, orange, fig, rubber, banana.
   Common: cherry, lemon, pear, peach, mango.
@@ -974,6 +972,41 @@ are picked.
   inky cap rare next to the common giant mushrooms.
 - Mint ponds: about as rare as giant bell peppers.
 - Nether and End wild crops wait for their biome work.
+
+Rates (inside), accepted by the owner 2026-12-27 until the world generation check:
+
+| Crops | Inside |
+|---|---|
+| Rare trees: durian, persimmon, mangosteen, bayberry, lychee (hawberry 4) | 13 |
+| Semi-rare trees: kiwi, orange, fig, rubber, banana | 45 |
+| Common trees: cherry, lemon, peach, mango, apple | 100 |
+| Pear | 125 |
+| Potato, onion, garlic, tomato, zucchini, sweet potato, peanuts, cotton, hops | 10 |
+| Carrot | 17 |
+| Broccoli, cauliflower | 20 |
+| Cabbage: coast / temperate grassland | 67 / 8 |
+| Melon / pumpkin | 83 / 42 |
+| Oats / corn | 62 / 120 |
+| Rice (jungle rivers 167) | 81 |
+| Sugar cane: plain rivers / jungle rivers / beaches and swamps | 83 / 167 / 1000 |
+| Tea | 67 |
+| Morel, inky cap, mushroom colonies | 100 |
+| Huge morel, huge inky cap | 25 |
+| Mint | 16 |
+
+Crops not listed keep their rate. Build order: `wild-crops #23` (biomes), `#24` (data rates), `#25` (code rates),
+`#26` (jungle river check), `#27` (world generation check, which may retune any rate).
+
+### 4.23 Wild crop soil audit (draft, 2026-12-27)
+
+`farming/wild-crops #2`: [wild_crop_soils.csv](wild_crop_soils.csv) gives each wild crop a soil family and the ground its
+spawn tests, read from the feature files (Java features from crops.md 2.7.1). Draft until FM19 is answered; three grounds
+were not read (huge mushrooms, hops and jungle grapes, Chorus Succulent).
+
+- FM13 turns stone under cabbages and sea beets into gravel, but Farmer's Delight's wild crop block stands only on sand
+  or dirt tags, so gravel alone still gives none.
+- Gravel beaches and ice give no sugar cane; mangrove mud gives no melons; pineapple biomes have little plain sand.
+- Rice accepts sand under its water, so sandy coasts can grow it.
 
 ## Build plan: 1.4.0 cooking, for a runner (2026-12-27)
 
@@ -1034,7 +1067,7 @@ One code-writing agent at a time; shared dicts and helpers first; each shared ja
 2. Scripts (audit_B): Lasagna in the Oven, Veggie Meatloaf (`meals #68`, `#70`), gelatin merge and jello, honeycomb
    (`#22`, `#80`), foraged / nut / greens tags and both salads, veggie omelette, meals opened (`#82`) together with
    `dishes/meals #21` (R5), caviar (`#83`, ONE slot only), candy pot recipes (`sweets #13`), cake and pie leftovers
-   (R14, R20, R24, R28), skewer food type (4.22), Mite Crust and Ender Cream, enzymes item, recipes and vinegar (texture recipe in 4.20; needs a
+   (R14, R20, R24, R28), skewer food type (4.22), wild crop rates (`wild-crops #23` to `#27`), Mite Crust and Ender Cream, enzymes item, recipes and vinegar (texture recipe in 4.20; needs a
    `sources.csv` row).
 3. Kettle drinks (`drinks #25`, `food/drinks #7`), `drinks #19`, `food/drinks #13`.
 4. Creative Delight Java: flavor cap 1 -> 3, salt slot, Grill any meat (also `config/creativedelight-common.toml` and

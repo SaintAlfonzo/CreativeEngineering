@@ -53,11 +53,10 @@ OC1, WC1, HH1 and CK1 were answered 2026-12-05 (owner); rulings in [plan_1.3.1.m
 - **FM16** (`mobs/bees #2`): design of the anchored bee hive. Rec: bees that die respawn in their hive the next day, and
   bees in a crafted hive get a random name. Alt: drop. Answer:
 
-- **FM18** (`farming/wild-crops #1`): exact rates for plan 4.22, as inside-biome attempts per 1000 chunks. Rec: trees
-  rare 13 (hawberry 4), semi-rare 45, common 100 (pear 125); potato, onion, garlic, tomato, zucchini, sweet potato,
-  peanuts, cotton and hops 10, carrot 17; broccoli and cauliflower 20; cabbage 67 coast, 8 temperate grassland; melon
-  83, pumpkin 42; oats 62, corn 120; rice 81 (jungle rivers 167); tea 67; morel, inky cap, colonies 100; huge morel and
-  inky cap 25; mint 16; sugar cane plain rivers 83, jungle rivers 167, beaches and swamps 1000. Answer:
+- **FM19** (`farming/wild-crops #2`): are the soil families in [wild_crop_soils.csv](wild_crop_soils.csv) right, and what
+  becomes of cabbages and sea beets on stone, since gravel alone does not hold them? Rec: accept the families, and let
+  wild cabbages and sea beets also stand on gravel (a block tag or a pack block rule). Alt: turn the stone into coarse
+  dirt instead of gravel. Answer:
 - **FM17** (no row): [crop_yields.md](crop_yields.md) says Fortune is stripped from 77 crop tables, the boot log of run
   r1204w says 71. Rec: the agent counts the tables and fixes whichever is wrong. Alt: leave it. Answer:
 

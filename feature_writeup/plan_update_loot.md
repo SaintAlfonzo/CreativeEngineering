@@ -30,3 +30,6 @@ Not set; the owner orders keyed updates later.
 
 - 2026-12-17: plan made; 2 row(s) moved in from the finish-off pin walk-through.
 - 2026-12-24: `loot/lootjs-layer #1` moved in from plan_1.4.0_setup.
+
+- 2026-12-27 (owner): the loot work includes a full audit of the wandering trader's seeds and crops (`todo.csv`,
+  Wandering Trader family). Berry seeds stay in the trader's trades.
