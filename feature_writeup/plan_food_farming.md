@@ -902,9 +902,16 @@ Sheets: [food_drafts](todo/food_drafts/). Rows `food-tuning #80` to `#83`.
   picks the other merges in game.
 - Dragon Brew (`mod-integration #107`): the second keg step takes popped chorus fruit and 2 hops.
 - Fried Dragon Egg (`food-tuning #1`): effects 60 s (was 240 s); the other dragon foods stay.
-- Enzymes texture (`dishes/pickles-and-ferments #5`): the garlic powder shape is rejected; pick pending from the grid
-  `textureswapper/eval/enzymes_piles/enzymes_grid.png` (git-ignored; pile sprites on mushroom palettes,
-  `palette_swap.py --mode even`).
+- Enzymes texture (`dishes/pickles-and-ferments #5`): picked B +30% (owner, 2026-12-27), art only, not in the pack yet.
+  Preview `textureswapper/eval/enzymes_piles/out3/B_30_powdered_sugar.png` (git-ignored, so this recipe is the record).
+  - Source: `development/creativeDelight/src/main/resources/assets/creativedelight/textures/item/powdered_sugar.png` (the
+    ledger matches its shape to Create Confectionery `cocoao_powder`, Academic Free License 3.0: credit it).
+  - Tool: `textureswapper/palette_swap.py SOURCE PALETTE OUT --mode even`.
+  - Palette, one pixel per color in this order: vanilla `brown_mushroom` and `mushroom_stem` colors, the five darkest
+    moved 30% toward `#b5947d`:
+    `#6c5749` `#80634f` `#7d6859` `#866954` `#9c7961` `#b5947d` `#cc9978` `#c2bcac` `#c7c1b4` `#cdc6bd`
+    `#d3ccc4`
+  - Rejected: garlic powder shape; Immersive Petroleum paraffin wax shape (All rights reserved).
 - Outside food: `misc-gameplay #5` End only; `gear/shields #3` powder snow passes shields below echo;
   `potions/potions #7` Speed II + roadrunner feather -> Fleet-Footed, Jump Boost + dried banana -> Climbing, which keeps
   Jump Boost I.
