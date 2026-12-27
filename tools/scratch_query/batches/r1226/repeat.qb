@@ -35,11 +35,11 @@ look C2: the result NBT of the three grids carries the salted mark
 > pbot remove bs22
 > forceload remove 40400 40400 40415 40415
 
-## SQ-FO-30 | Last serving, large sample: 200 cans near 140 empty, 50 crushed, 10 nothing
+## SQ-FO-30 | Last serving, large sample: 200 cans near 130 empty, 50 crushed, 20 nothing
 @group A
 @feature food
 @commands 10 bots eat 20 Canned Beef each at `CanServings:1`; the finish line of each eat names what the hand gets back
-@pass 200 finished eats; empty 120 to 160, crushed 32 to 68, nothing 1 to 20 (0.7 / 0.25 / 0.05, about three standard deviations)
+@pass 200 finished eats; empty 110 to 150, crushed 32 to 68, nothing 8 to 33 (wanted 65 / 25 / 10 percent, about three standard deviations)
 @fails `[canning]` chances in `creativedelight-common.toml`, `CanServings.rollReturn`
 @from SQ-FO-24 (6 nothing in 40 over two runs)
 pace 0.05
@@ -83,12 +83,12 @@ sleep 3
 end
 sleep 2
 count end=finish item=canned_goods:canned_beef == 200
-count end=finish item=canned_goods:canned_beef result=canned_goods:empty_can >= 120
-count end=finish item=canned_goods:canned_beef result=canned_goods:empty_can <= 160
+count end=finish item=canned_goods:canned_beef result=canned_goods:empty_can >= 110
+count end=finish item=canned_goods:canned_beef result=canned_goods:empty_can <= 150
 count end=finish item=canned_goods:canned_beef result=canned_goods:crushed_empty_can >= 32
 count end=finish item=canned_goods:canned_beef result=canned_goods:crushed_empty_can <= 68
-count end=finish item=canned_goods:canned_beef result=minecraft:air >= 1
-count end=finish item=canned_goods:canned_beef result=minecraft:air <= 20
+count end=finish item=canned_goods:canned_beef result=minecraft:air >= 8
+count end=finish item=canned_goods:canned_beef result=minecraft:air <= 33
 > pbot remove cn0
 > pbot remove cn1
 > pbot remove cn2

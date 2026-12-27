@@ -153,7 +153,7 @@ buildings, fruit trees and vines among the crops.
 
 ## 4. Open after this run
 
-- `canning #28`: cans that vanish about twice as often as configured (SQ-FO-30); next step is in the row.
+- `canning #28` closed: the measured 65 / 24 / 10 is what the owner wants (2026-12-27); SQ-FO-30 now expects it.
 - The Kettle's tank bar tooltip by hand (RSP-09).
 
 Added 2026-12-27 14:20, after the perf runs ip1, ip2 ([plan_item_piles.md](../plan_item_piles.md)) and pt3, pt4

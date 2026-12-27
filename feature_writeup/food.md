@@ -406,7 +406,9 @@ can that code hands back is discarded. Then one serving is taken:
 Creative mode takes nothing. Spice of Life counts each serving as eating that can.
 
 **Return roll.** On the last serving, CEConfig `[canning]`: `emptyCanChance` 0.7 empty can,
-`crushedCanChance` 0.25 crushed can, the rest nothing. If the two add up past 1, the crushed chance is cut to
+`crushedCanChance` 0.25 crushed can, the rest nothing. Wanted result (owner,
+2026-12-27): 25% crushed, about 10% nothing, the rest the whole empty can. 200 eaten cans gave 65.5 / 24 / 10.5% with these
+settings (`canning #28`), so they stay; lowering `emptyCanChance` could make more cans vanish. If the two add up past 1, the crushed chance is cut to
 fit. `emptyCanItem` and `crushedCanItem` name the items. `enabled = false` turns everything off. Crushed cans
 now have a source again, so canned dirt and the canned golem can be made again, and crushed can -> iron nugget
 recycles them.
