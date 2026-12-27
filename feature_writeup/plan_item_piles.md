@@ -21,6 +21,7 @@ water and lava checks with ItemPhysic's hooks (ours included) 22%, movement 21%,
 | R3 | "build it, queue a perf test with the before and after of these fixes, and build config switches to enable/disable these" | One switch per fix; before and after measured on one jar by the switches | 2026-12-27 | chat |
 | R4 | "keep c off by default" | `cachedRules` defaults to false; the switch stays | 2026-12-27 | chat |
 | R5 | ".2 second fluid delay is ok" | Resting items look for water and lava every 4 ticks too (fix D) | 2026-12-27 | chat |
+| R6 | "dont add any of the new suggested item bundling logic" | None of the four forms below is built, sleeping items included | 2026-12-27 | chat |
 
 ## Design
 
@@ -86,8 +87,7 @@ Question: "can items in the same space be combined for certain checks?" Numbers 
 | One entity holds many stacks | a real loot bag | largest, clients too | every mod that looks for item entities misses the stacks inside |
 | Sleeping items | a resting item stops its own checks until a block or fluid next to it changes, something pushes it, or a slow safety check (1 s) runs | any pile: about 5 to 6 of 8 to 9 ms left after D | hooks on block changes; a missed wake-up leaves an item hanging for up to 1 s |
 
-Recommended if more is wanted after ip2: sleeping items. It keeps the owner's idea of a trigger, and works for one item per
-block as well as for a pile.
+Declined by the owner (R6).
 
 ## Running changes
 
