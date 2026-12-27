@@ -1,0 +1,131 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+# 1.4.0 build plan: builds, tests and fixes for the ready rows (2026-12-27)
+
+**Type:** plan ([layout.md](todo/layout.md) type b) and the run doc of its execution. It is step 4 (build order) of
+[plan_finish_off.md](plan_finish_off.md) for the content rows left after [plan_1.4.0_setup.md](plan_1.4.0_setup.md).
+The running record of this batch; any agent working on it adds to it. Row status and row text stay in `todo.csv`: link
+row ids. Open decisions: [plan_1.4.0_build_decisions.md](plan_1.4.0_build_decisions.md).
+
+## Scope
+
+| Set | Source (read it, it is not copied here) |
+|---|---|
+| Food and cooking rows | [plan_food_farming.md](plan_food_farming.md) "Build plan: 1.4.0 cooking", R2 to R7, with [audit B](todo/cooking_1_4_0/audit_B.md), [D](todo/cooking_1_4_0/audit_D.md), [E](todo/cooking_1_4_0/audit_E.md) |
+| Ready non-food rows | [audit F](todo/cooking_1_4_0/audit_F.md), BUILD 1 to 8, and its DONE list |
+| Rows ruled ready 2026-12-27 | Owner rulings below |
+
+Left out: the BIG list of audit F, rows that need owner art, other version keys, and the older 1.4.0+ test backlog
+beyond rows near a change. R1, R8 (testing part) and R9 of the food plan are replaced by this plan.
+
+## Owner rulings
+
+All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owner's.
+
+| # | Rows | Ruling |
+|---|---|---|
+| B1 | run | Scope: all ready rows. Testing: throwaway servers and clients. Questions: one round at the start of the run, then none |
+| B2 | `gear/echo #1` | "use weakness, darkness, and blinding on all tool hit": the four echo tools and the echo sword |
+| B3 | `gear/tuning #5` | "horse armor should be the next step in the increases from leather to netherite horse armor. bow, crossbow, and trident should be roughly 2x better than their plain version, rounding down when needed, and values following the dragon family when possible" |
+| B4 | `potions/effects #6` | Haste while held and not crouching: I on the felsic pickaxe, axe and shovel, II on the dragon ones |
+| B5 | `gear/tuning #17`, `#22` | Proposal only (damage table, recipe); nothing built |
+| B6 | `structures/rates #1` | Pillager structures keep 8 chunks from villages; siege metas and siege vehicles half as common; camps and towers unchanged |
+| B7 | `structures/rates-and-groups #2` | Both shipwrecks to 40 % of today's rate; jungle temples in their own group at about 1 per 45 chunks; fresh watchtower back to 1 per 67; sky village unchanged |
+| B8 | `structures/rates-and-groups #4` | Landmark tier at 97 (big villages 100, villages 95): the list in the [rate brief](briefs/structures_rates-and-groups.md) |
+| B9 | `structures/sky #1`, `#3`, `#4` | AE2 meteorite 1 per 600; sky group separation 16 -> 12 chunks; sky islands at y 150 to 230, 1 per 400, none in mountain peak biomes |
+| B10 | `structures/metas #3`, `structures/contents #2` | The rates of the [driftwood brief](briefs/structures_metas.md); the driftwood log stays and crafts to oak planks |
+| B11 | `structures/rates-and-groups #8`, `structure-contents #1` | Remove the Advanced Peripherals structures; mining dredge at half its rate, ore pile by depth (2026-12-22) |
+| B12 | `potions/potions #4`, `#10` | Keep both placeholder reagents (close `#4`, drop the TODO comment); Conduit Power, Dolphin's Grace and Hero of the Village stay unbrewable |
+| B13 | `recipes/materials #7` | "every recipe that takes them, determine which single leaf crafts should stay, like cherry blossom tea": list the single-leaf crafts kept |
+| B14 | `recipes/wood #5`, `recipes/engineering #9` | Every Compat report only; the wooden water bucket works in every water bucket recipe |
+| B15 | `items/starter-kit #1` | Only the animal and food dictionaries. "compile a list of all the documentation books and list it next to the kit notes on what was excluded, and which needed to be manually removed vs just not given" |
+| B16 | `storage-and-item-loss #16`, `kitchen #43`, `items/storage-and-item-loss #14` | Lunchboxes eat in loop order by default, button for the others. "keep current tiers as final": `#14` closed without a build |
+| B17 | `interface #28`, `ui/effects #10` | Bigger JEI effect box (about 1.5x height); long provider lists of Dioxide and Collapsing collapse to one entry |
+| B18 | `mob-and-block-tweaks #21` | "colored 1 pixel line in the color of the golden outline used elsewhere with engineers guis" |
+| B19 | `mobs/tweaks #26`, `worldgen/biomes #2` | Spiders path through every web block; missed biome size targets accepted, `#2` closes |
+| B20 | `biomes/netherblocks #2` | "drop fire": remove the Frostfire soul fire patches, keep the lanterns |
+| B21 | `engineering/dreams-and-desires #5` | "no budding drop, note new tier for blocks that dont drop with silktouch in wthit 'Doesn't drop' as language" |
+| B22 | `merges/materials #4` | "render all 3 for me to decided the preffered for 1.4.0, reevaluate during crate and sack work": renders only, no merge |
+| B23 | `creative-delight-members #3`, `mobs/tweaks #13` | Rotten flesh pinned to the cave update; mob food overhaul is 1.4.1+ |
+| B24 | `textures/food #5` | Build [comfort_nourishment.md](comfort_nourishment.md) section 11 and list every change |
+| B25 | `gear/tuning #16` | Measure render and client memory per trimmable set, propose exclusions |
+| B26 | art rows | No art or palette for this run; build the code parts that work without it |
+
+Ruled earlier and part of this run: `alcohol/vineryport #29`, `gear/shields #3`, `gameplay/misc #9` (renaming goes in
+the grindstone, `gear-tuning #6`), `misc-gameplay #5` (End only), `potions/potions #7` (the two brews of food plan 4.20).
+
+## Agent defaults (unconfirmed)
+
+- A1: B2 keeps 5 s, Weakness II, Darkness II, Blindness I. As far as known, Darkness and Blindness do little or nothing
+  to mobs, so against mobs only Weakness acts; check in game and report.
+- A2: B4 echo pickaxes get no Haste.
+- A3: B9 "none in mountain peak biomes" applies to the sky islands only.
+
+## Order
+
+One code-writing agent at a time. Shared dicts and helpers first; finish a jar's edits before building it once. Rows
+ruled above join the step of the jar they touch.
+
+| Step | Work | Who | Built | Run state | Blocker |
+|---|---|---|---|---|---|
+| 0 | Preflight, premise checks, the start round of questions | agent, owner | no | not run | none |
+| 1 | Wave 1 of the food plan (R3): review the uncommitted diff, finish, check, commit | agent | no | not run | none |
+| 2 | Food plan R4 wave 2 (scripts) and audit F BUILD 1; rulings that need no jar: B6 to B11 worldgen data, B13, B14 | agent | no | not run | step 1 |
+| 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java) | agent | no | not run | step 1 |
+| 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B22 renders, B24 | agent | no | not run | step 3 |
+| 5 | Raspberry Pie (R4 wave 6) | agent | no | not run | step 3 |
+| 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21 | agent | no | not run | step 3 |
+| 7 | Food families, one dump, can types (R4 wave 8) | agent | no | not run | steps 2, 4, 5 |
+| 8 | Lists and proposals for the owner: B5, B13 leaf list, B14 report, B15 books, B22 renders, B24 changes, B25 table, audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
+| 9 | Server runs, then client runs, fix and retest until none fails; perf last and alone | agent | no | not run | steps 2 to 7 |
+| 10 | Final `/dumpall`, `check_all`, `check_all --docs`, writeups, test lists, user checks, changelog, hand-over | agent | no | not run | step 9 |
+
+Step notes:
+- Every row: check the premise against the code first; a row already done is closed with evidence.
+- Each step ends with build, `installToMods`, `tools/todo.py` log, commit of that step's files by path and push to
+  `agent_staging`, then the Order table and Running changes. A later session resumes from there.
+- Steps 4 to 6 build each jar once; step 7 may need a second Creative Delight build.
+
+## Execution prompt
+
+Close the game first; no other session may build or test. Paste into a new session:
+
+```
+Execute feature_writeup/plan_1.4.0_build.md (the 1.4.0 build plan and run doc).
+
+Start
+1. python3 tools/session_role.py impl (no other session in impl). Read CLAUDE.md, the plan, its decisions doc,
+   plan_food_farming.md "Build plan: 1.4.0 cooking" (R2 to R7), the four audits in feature_writeup/todo/cooking_1_4_0/
+   and skill scratch-test with its gotchas.
+2. No game JVM (redacted ps, CLAUDE.md) and testing/RUNNER.md idle before any Gradle run, boot or dump.
+3. Run git status. The uncommitted development/ and kubejs/ recipe changes are wave 1 (food plan R3): yours to finish.
+   Leave the owner's other uncommitted files (config/, textures, texturetools/, tools/) out of every commit.
+4. Check premises for the whole plan, then ask me every question in one round, including the open ones in the
+   decisions doc. After that round never prompt me again: take the safest default, write it under Agent defaults or in
+   the decisions doc, and continue. Never take an action that loses data.
+
+Work steps 1 to 10 of the Order table. The owner rulings are settled; do not ask them again. One code-writing agent at
+a time; other subagents where they help. Rules for build agents: food plan R6. Never draw, recolor or generate a
+texture without the source and palette I named. Never delete an item id without a swap entry.
+
+Test: write rows for everything built (test prefixes from testing/test_prefix_index.md). Throwaway servers and clients
+are authorized, one game JVM at a time, Distant Horizons off unless the row needs it. Fix every FAIL or crash, rebuild,
+rerun it and the rows near it until none fails; a test fault is fixed and rerun the same way. Looks, art and choices of
+mine stay open with a screenshot link, listed in testing/user_checks.md. New worldgen rates: report a before and after
+table from tools/gen_structure_groups.py and a locate check on a fresh world.
+
+Resource watch (with Monitor): keep 8 GB free on / before every boot, build and dump (process old perf/runs folders,
+write reports, then delete raw data, oldest first; keep perf/baselines, this run's folders and anything a run doc
+links; never delete saves/, simplebackups/ or anything outside test output). No Gradle while a game is up. Under 1.5 GB
+available memory or climbing swap: stop your own game by pid. No log output for 10 minutes: stop that game by pid,
+diagnose, rerun.
+
+If context or time runs short, finish the current step, commit, record the state in the plan and say where to resume;
+the same prompt resumes it.
+
+End: hand over test ids, my looks and lists to mark (with links), agent defaults, unbuilt rows and why, jars not
+installed, disk cleared, and whether a changelog bullet was added.
+```
+
+## Running changes
+
+- 2026-12-27: plan written in a planning session with the owner's rulings; nothing built.

@@ -1026,6 +1026,9 @@ Chorus Succulent).
 
 ## Build plan: 1.4.0 cooking, for a runner (2026-12-27)
 
+Run through [plan_1.4.0_build.md](plan_1.4.0_build.md) (2026-12-27): it takes R2 to R7 and replaces R1, the testing
+rules of R8 and the R9 prompt.
+
 Owner, 2026-12-27: building stops; every current build plan is merged here for a runner to take over. It merges the
 owner's execution prompt of 2026-12-27 (git `840e4ff15`), the 1.4.0 build run's handover and audits, and the
 `dishes/meals #21` build notes. Nothing below was built, installed or tested unless it says so.

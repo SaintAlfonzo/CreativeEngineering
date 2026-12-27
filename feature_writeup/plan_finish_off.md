@@ -303,7 +303,7 @@ Triage first, then build by group, closest-to-complete first, then oldest first.
 | 1 | Testing rows 1.4.0+ (R6); Bug and In Progress rows 1.4.0 (R4, R7) | agent | 2026-12-17 | n/a | none |
 | 2 | Pinned rows: walk-through | owner | 2026-12-17 | n/a | none |
 | 3 | Planned rows of started groups: part of the design -> 1.4.0, else empty; asked family by family, oldest group first | agent, owner | 2026-12-24 | n/a | none |
-| 4 | Build order for the 1.4.0 rows | agent | no | n/a | steps 2, 3 |
+| 4 | Build order for the 1.4.0 rows ([setup](plan_1.4.0_setup.md), then [build](plan_1.4.0_build.md)) | agent | 2026-12-27 | n/a | none |
 
 ## Running changes
 
