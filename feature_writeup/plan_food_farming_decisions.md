@@ -53,8 +53,10 @@ OC1, WC1, HH1 and CK1 were answered 2026-12-05 (owner); rulings in [plan_1.3.1.m
 - **FM16** (`mobs/bees #2`): design of the anchored bee hive. Rec: bees that die respawn in their hive the next day, and
   bees in a crafted hive get a random name. Alt: drop. Answer:
 
-- **FM18** (`farming/wild-crops #1`): target rarity per wild crop (patch attempts per 1000 chunks). Waits on the
-  rarity table of every wild crop, world-wide and in its spawn biomes (owner, 2026-12-27). Answer:
+- **FM18** (`farming/wild-crops #1`): exact rates for the rulings in plan 4.22, as inside-biome attempts per 1000
+  chunks. Rec: pumpkin 83, broccoli and cauliflower 33, garlic 10, tea 67, morel / inky cap / colonies a quarter of now,
+  mint 16, the five rare trees 25, rice and corn about 6 per 1000 world-wide (inside 200 and 91), sugar cane rivers 83
+  with beaches, swamps and tropics unchanged at 1000. Alt: rice and corn 68 inside (4x carrot). Answer:
 - **FM17** (no row): [crop_yields.md](crop_yields.md) says Fortune is stripped from 77 crop tables, the boot log of run
   r1204w says 71. Rec: the agent counts the tables and fixes whichever is wrong. Alt: leave it. Answer:
 

@@ -948,8 +948,19 @@ Skewer food type (`dishes/meals #13`, 1.4.0; supersedes UB-R1 in 4.9):
   (`tools/food_families.py`, `tools/gen_stack_sizes.py`) must still take the skewers; food.md 2.1 table; `/dumpall`
   before the family sheet is regenerated.
 
-Wild crop rarity (`farming/wild-crops #1`): targets not picked. The owner wants a table of every wild crop's rarity,
-world-wide and inside its spawn biomes, before picking (FM18 in the decisions doc). Do not build a default.
+Wild crop rarity (`farming/wild-crops #1`, owner, 2026-12-27; "inside" = patch attempts per 1000 chunks of the crop's
+own biomes, [wild_crop_rarity.csv](todo/wild_crop_rarity.csv)). Exact figures are open (FM18): do not build before they
+are picked.
+
+- Pumpkin, broccoli, cauliflower, garlic: raise inside their biomes to match similar crops. Pumpkin about half of melon.
+- Tea: lower to coffee's inside rate.
+- Morel, inky cap and the mushroom colonies: lower everywhere.
+- Mint ponds: a rare feature, about as rare as giant bell peppers.
+- Persimmon: match other tree rates. Hawberry, persimmon, lychee, mangosteen and durian are rarer than the other fruit
+  trees.
+- Wild rice and corn: raise to 4x wild crops like potato and carrot.
+- Sugar cane: rivers lower (about half vanilla), beaches and swamps higher.
+- Nether and End wild crops wait for their biome work.
 
 ## Build plan: 1.4.0 cooking, for a runner (2026-12-27)
 
