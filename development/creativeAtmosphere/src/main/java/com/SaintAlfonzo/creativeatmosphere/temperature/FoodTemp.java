@@ -25,8 +25,8 @@ import net.minecraftforge.registries.RegistryObject;
 
 /**
  * Food temperature (plan_cold_sweat.md 2.13, row temperature #19): eating or drinking an item in
- * {@code #creativeatmosphere:food/warm} gives Warmed (up 1 level, never past comfortable's top), in {@code food/cold}
- * Chilled (down 1 level, never past its bottom), each for 3 minutes, in {@code food/spicy} Spicy for 30 s (CA-15, CA-16,
+ * {@code #creativeatmosphere:food/warm} gives Warmed (+15, up to 65), in {@code food/cold} Chilled (-15, down to 35), each
+ * for 3 minutes (temperature #174), in {@code food/spicy} Spicy for 30 s (CA-15, CA-16,
  * row temperature #130): half a heart of {@link #SPICY_BURN} every 3 s past armor and shields, no damage from fire, lava or
  * heatstroke, the heat penalties canceled, and the body rising to mid hot ({@link ClothingRules#spicyStep}). The three are
  * mob effects so the client sees them (the penalty handlers run on both sides). The offset is

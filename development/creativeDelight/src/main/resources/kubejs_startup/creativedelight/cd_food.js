@@ -128,9 +128,10 @@ global.CD.food = function (e) {
 		//######################### Cooking trio #########################
 		_cook(family, input, output) {
 			var c = V.cook[family]
+			var inputs = Array.isArray(input) ? input : [input]   // a list is one recipe that takes any of them
 			;['minecraft:smelting', 'minecraft:smoking', 'minecraft:campfire_cooking'].forEach(t =>
-				R.remove({ type: t, input: input, output: output, not: OURS }, e))
-			var s = suffix(output, '_from_' + pathOf(input))
+				inputs.forEach(one => R.remove({ type: t, input: one, output: output, not: OURS }, e)))
+			var s = suffix(output, Array.isArray(input) ? '' : '_from_' + pathOf(input))
 			if (c.furnace) R.smelting(output, input, e, s, c.xp, c.furnace) // furnace 0 = smoker and campfire only (eggs)
 			R.smoking(output, input, e, s, c.xp, c.smoker)
 			R.campfireCooking(output, input, e, s, c.xp, c.campfire)

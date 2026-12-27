@@ -1649,15 +1649,21 @@
 	#Food (2.13): items in #creativeatmosphere:food/warm, food/cold and food/spicy, and Cold Sweat's own food
 	#temperatures. In points (15 = 1 level).
 	[temperature.food]
-		#Warm food: up this much, never past comfortable's top.
+		#Warm food (Warmed): up this much while it lasts, never past warmCap.
 		#Range: 0.0 ~ 100.0
 		warm = 15.0
 		#How long it lasts, ticks (3600 = 3 minutes).
 		#Range: 1 ~ 1000000
 		ticks = 3600
-		#Cold food: down this much, never past comfortable's bottom.
+		#Cold food (Chilled): down this much while it lasts, never past coldCap.
 		#Range: 0.0 ~ 100.0
 		cold = 15.0
+		#Warm food warms no further than this (0 to 100 scale).
+		#Range: 0.0 ~ 100.0
+		warmCap = 65.0
+		#Cold food cools no further than this (0 to 100 scale).
+		#Range: 0.0 ~ 100.0
+		coldCap = 35.0
 		#Spicy food: how long Spicy lasts, ticks (600 = 30 s). The body rises to the middle of hot by its end; fire,
 		#lava and heatstroke do no damage meanwhile.
 		#Range: 1 ~ 1000000

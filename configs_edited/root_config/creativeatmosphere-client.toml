@@ -7,7 +7,7 @@
 	#How temperatures are shown: PLUS_MINUS (-50 to +50, 0 = the middle of comfortable), CELSIUS,
 	#FAHRENHEIT, KELVIN, or RAW (the 0 to 100 scale itself). Only the display changes.
 	#Allowed Values: PLUS_MINUS, CELSIUS, FAHRENHEIT, KELVIN, RAW
-	unit = "PLUS_MINUS"
+	unit = "RAW"
 	#Show the temperature icons between the hearts and the food bar (2.6, 11.1; hidden while body and
 	#surroundings are comfortable).
 	hud = true

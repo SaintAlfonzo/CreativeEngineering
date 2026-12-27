@@ -1,7 +1,7 @@
 // requires: delightful
 // Delightful 3.8.1 hunger and saturation on the installed 3.4.1 (feature_writeup/delightful.md 2.4). Creative Delight
 // startup script. Effects are not touched: the 3.8.1 effect changes wait for the effects review. Restart to apply.
-// item key -> [hunger, saturation modifier]
+// item key -> [hunger, saturation modifier]. Its drinks (ender_nectar) are in creativedelight/drinks.js.
 global.delightfulFoodValues = {
 	cheeseburger: [11, 0.85],
 	deluxe_cheeseburger: [13, 1.0],
@@ -16,7 +16,6 @@ global.delightfulFoodValues = {
 	rock_candy: [4, 0.5],
 	honey_glazed_walnut: [6, 1.0],
 	nut_butter_bottle: [6, 0.6],
-	ender_nectar: [4, 0.0],
 	chunkwich: [11, 0.4],
 	green_tea_leaf: [1, 0.1],
 	chopped_clover: [1, 0.35],

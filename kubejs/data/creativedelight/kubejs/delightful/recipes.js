@@ -31,12 +31,12 @@ ServerEvents.recipes(e => {
 		//######################### Field salad #########################
 		// (TODO dishes/meals #39) Upstream: 2 salad ingredients, cactus steak, carrot, salmonberries, acorn, bowl. Each
 		// slot takes a set (delightful/tags.js): any berry; carrot, onion, beetroot, corn or turnip; acorn or peanut;
-		// cactus steak, broccoli, cauliflower, zucchini, cucumber or green bell pepper. A second recipe takes 2 flowers
-		// in place of the 2 salad ingredients (cabbage, lettuce, dandelion leaves).
+		// cactus steak, broccoli, cauliflower, zucchini, cucumber or green bell pepper. Each of the 2 salad ingredient
+		// slots (cabbage, lettuce, dandelion leaves) also takes a flower (one recipe, merges/dishes #15).
 		R.remove({ id: 'delightful:food/field_salad' }, e)
 		var FIELD_SALAD = [i.t_field_salad_green, i.t_field_salad_root, i.t_berries, i.t_field_salad_nut, i.bowl]
-		R.shapeless(i.field_salad, [i.salad_ingredients, i.salad_ingredients].concat(FIELD_SALAD), e, 'field_salad_manual_only')
-		R.shapeless(i.field_salad, [i.t_flowers, i.t_flowers].concat(FIELD_SALAD), e, 'field_salad_flowers_manual_only')
+		var LEAF = [i.salad_ingredients, i.t_flowers]
+		R.shapeless(i.field_salad, [LEAF, LEAF].concat(FIELD_SALAD), e, 'field_salad_manual_only')
 
 		//######################### Gummies #########################
 		// Pot: 1 each; heated mixer with a honey block: 9

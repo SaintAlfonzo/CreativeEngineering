@@ -88,8 +88,7 @@ public final class ColdSweatBridge {
 	 * Phase 4 (rows temperature #18, #19): Cold Sweat's waterskins and foods change its own body temperature, which the
 	 * bridge holds at 0 for players, so they would do nothing. Their modifiers are turned into the pack's: a waterskin
 	 * (drunk or poured over the head) moves the pack's body temperature by its total, in points
-	 * ({@code coldSweatBodyPoints}); a timed food becomes Warmed or Chilled for its duration, an instant one moves the
-	 * body. A waterskin's food entry is skipped (the waterskin itself is counted once). Hearth, Boiler and Icebox need
+	 * ({@code coldSweatBodyPoints}); a food becomes Warmed or Chilled, for its duration or the pack's food time. A waterskin's food entry is skipped (the waterskin itself is counted once). Hearth, Boiler and Icebox need
 	 * nothing here: Clothing reads their Warmth and Frigidness effects.
 	 */
 	private static void onModifierAdd(TempModifierEvent.Add event) {
@@ -114,12 +113,8 @@ public final class ColdSweatBridge {
 				BodyTemperature.addSoulSprout(player, Math.abs(ClothingRules.fromColdSweatBody(units, p)), p);
 				return;
 			}
-			if (duration > 0) {
-				FoodTemp.apply(player, units > 0, duration);
-			} else {
-				TempParams p = WorldTemperature.params();
-				BodyTemperature.set(player, BodyTemperature.get(player) + ClothingRules.fromColdSweatBody(units, p));
-			}
+			// no food changes the body at once (temperature #174): one without a time gets the pack's
+			FoodTemp.apply(player, units > 0, duration > 0 ? duration : WorldTemperature.params().foodTicks);
 		}
 	}
 

@@ -36,6 +36,9 @@ public final class HHBlocks {
             () -> new TreeTapperBlock(Properties.copy(Blocks.OAK_PLANKS).strength(2.0F).sound(SoundType.WOOD).noOcclusion()));
     public static final RegistryObject<Block> SAP_CAULDRON = BLOCKS.register("sap_cauldron",
             () -> new SapCauldronBlock(Properties.copy(Blocks.CAULDRON).strength(2.0F, 3.0F).sound(SoundType.METAL)));
+    // Pack addition: Blubber boiled to whale oil (food.md 3.22.1)
+    public static final RegistryObject<Block> WHALE_OIL_CAULDRON = BLOCKS.register("whale_oil_cauldron",
+            () -> new WhaleOilCauldronBlock(Properties.copy(Blocks.CAULDRON).strength(2.0F, 3.0F).sound(SoundType.METAL)));
 
     // Pies, waffle, cheese
     public static final RegistryObject<Block> RASPBERRY_PIE = BLOCKS.register("raspberry_pie",

@@ -1555,9 +1555,8 @@ global.NCH = {
 	// 250 mB unit; default water; 'none' for a brew that uses no fluid), container (default glass bottle), time (ticks;
 	// left out = Creative Delight's [cooking] kettleBrewTicks, default 600 = 30 s), exp (0.35), tab ('drinks') }. One brew makes one result. A drink
 	// tier like Respite's long / strong teas is the tea's fluid as base plus one ingredient.
-	// base may also be a list of fluids (any milk: cow, goat, nut): the tank holds one fluid and matches it exactly, not
-	// by tag, so each gets its own recipe, the first under the id and the others under <id>_<fluid path>. A fluid of an
-	// absent mod skips its copy only (plan_wood_bucket_batch_1121.md R11).
+	// base may also be a list of fluids (any milk: cow, goat, nut): one recipe that brews on any one of them (Creative
+	// Delight's KettleBases; dish-merges #2). A fluid of an absent mod is left out (plan_wood_bucket_batch_1121.md R11).
 	//   R.frBrewing([i.t_fruits_berries], i.berry_matcha_latte, e, 'berry_matcha_latte', { base: f.matcha_latte })
 	//   R.frBrewing([i.cocoa_beans, sweet], i.hot_cocoa, e, 'hot_cocoa', { base: [f.milk, f.goat_milk, f.nut_milk] })
 	frBrewing(input, output, e, idOverride, opts) {
@@ -1566,21 +1565,22 @@ global.NCH = {
 		opts = opts || {}
 		var inputs = Array.isArray(input) ? input : [input]
 		var idSuffix = idOverride ?? global.NCH.toId(output, input, 'frbrewing')
-		if (Array.isArray(opts.base)) {
-			opts.base.forEach((b, n) => global.NCH.frBrewing(input, output, e,
-				n === 0 ? idSuffix : idSuffix + '_' + String(b).split(':').pop(), Object.assign({}, opts, { base: b })))
-			return
-		}
 		var ctx = 'frBrewing ' + idSuffix
 		if (inputs.length < 1 || inputs.length > 2) global.NCH._warn(ctx, 'the kettle takes 1-2 ingredients')
 		if (opts.needWater !== undefined) global.NCH._warn(ctx, 'needWater is gone: give base (a fluid, or \'none\')')
 		var base = opts.base ?? global.fluid.water
-		if (base !== 'none') global.NCH._checkFluid(base, ctx + ' base')
+		if (Array.isArray(base)) {
+			var all = base
+			base = all.filter(b => b && global.has(b))
+			if (!base.length) return global.NCH._skip(String(all[0]).split(':')[0])
+		}
+		if (base !== 'none') (Array.isArray(base) ? base : [base]).forEach(b => global.NCH._checkFluid(b, ctx + ' base'))
+		var baseJson = b => ({ fluid: b, count: 250 })
 
 		var json = {
 			type: 'farmersrespite:brewing',
 			recipe_book_tab: opts.tab ?? 'drinks',
-			base: base === 'none' ? 'none' : { fluid: base, count: 250 },
+			base: base === 'none' ? 'none' : Array.isArray(base) ? base.map(baseJson) : baseJson(base),
 			ingredients: inputs.map((v, n) => global.NCH._itemJson(v, { countMode: 'none', context: ctx + ' input[' + n + ']' })),
 			result: global.NCH._itemJson(output, { allowTag: false, context: ctx + ' result' }),
 			container: global.NCH._itemJson(opts.container ?? global.item.glass_bottle, { allowTag: false, countMode: 'none', context: ctx + ' container' }),
@@ -1743,8 +1743,8 @@ global.NCH = {
 	},
 
 	// Cauldrons (food.md 3.23). Boiling: a filled cauldron block over heat loses one level per stepTicks; at the last level
-	// one container item takes the output. The block (its fill, levels and art) is Java: hearthandharvest:sap_cauldron is
-	// the only one. Id: <ns>:cauldron_boiling/<idOverride>.
+	// one container item takes the output. The block (its fill, levels and art) is Java: hearthandharvest:sap_cauldron and
+	// hearthandharvest:whale_oil_cauldron. Id: <ns>:cauldron_boiling/<idOverride>.
 	//   R.cauldronBoiling(i.syrup, i.glass_bottle, global.blocks.sap_cauldron, 480, e, 'syrup')
 	cauldronBoiling(output, container, cauldron, stepTicks, e, idOverride) {
 		if (!global.has('hearthandharvest', output)) return global.NCH._skip('hearthandharvest', global.has.namespace(output))

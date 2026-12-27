@@ -15,11 +15,10 @@ ServerEvents.recipes(e => {
 	global.CD.recipes(() => {
 
 		//######################### Bread ####################
-		// #forge:bread takes every bread, slice and toast (creativedelight/bread_tags.js). Garlic bread and the slicing
-		// recipe turn a bread into more bread, so they stay on the plain loaves (4 garlic bread from a garlic bread, or 4
-		// slices from a slice, would copy items).
+		// #forge:bread takes every bread, slice and toast (creativedelight/bread_tags.js). Garlic bread turns a bread into
+		// more bread, so it stays on the plain loaves (4 garlic bread from a garlic bread would copy items). Slicing:
+		// creativedelight/bread_recipes.js.
 		R.replaceInput({ id: 'veggiesdelight:garlic_bread' }, i.t_bread, i.t_bread_loaf, e)
-		R.replaceInput({ id: 'veggiesdelight:compat/moredelight/cutting/bread_slice' }, i.t_bread, i.t_bread_loaf, e)
 
 		//######################### Garlic cloves #########################
 		// A bulb gives 2 cloves by hand and 5 on the cutting board or in the mixer; 6 cloves craft back into a bulb, so no
@@ -68,12 +67,11 @@ ServerEvents.recipes(e => {
 		// Potato noodle is Gnocchi and potato noodles are Creamy Gnocchi (namechanges.js; TODO dishes/meals #33). Gnocchi:
 		// the potato pot recipe as before, or 2 from sweet potato dough or potato dough on the board.
 		// Creamy Gnocchi: milk, 2 gnocchi and onion, garlic or pickled onion; Vintage's cheese variant stays.
-		R.fdCutting(fd.dough_sweet_potato, i.any_knife, Item.of(fd.grain_potato_noodle, 2), e, 'gnocchi_from_sweet_potato_dough')
 		// Potato Dough (TODO dishes/ingredients #27; item: CD startup creativedelight/produce.js): the sweet potato dough's
 		// two grid recipes with potatoes (2 potatoes + wheat flour + egg or water bucket -> 3), cut into 2 gnocchi
 		R.shapeless(Item.of(fd.dough_potato, 3), [i.potato, i.potato, i.flour, i.eggs], e, 'potato_dough_from_eggs')
 		R.shapeless(Item.of(fd.dough_potato, 3), [i.potato, i.potato, i.flour, R.tagFilled(i.t_buckets_water) ? i.t_buckets_water : i.water_bucket], e, 'potato_dough_from_water')
-		R.fdCutting(fd.dough_potato, i.any_knife, Item.of(fd.grain_potato_noodle, 2), e, 'gnocchi_from_potato_dough')
+		R.fdCutting([fd.dough_potato, fd.dough_sweet_potato], i.any_knife, Item.of(fd.grain_potato_noodle, 2), e, 'gnocchi')
 		R.remove({ id: 'veggiesdelight:cooking/potato_noodles' }, e)
 		R.fdCooking([i.milk, fd.grain_potato_noodle, fd.grain_potato_noodle, [i.onion, i.t_crops_garlic, fd.veggie_pickled_onion]], fd.dish_potato_noodles, e,
 			'creamy_gnocchi', 1.0, 200, i.bowl)

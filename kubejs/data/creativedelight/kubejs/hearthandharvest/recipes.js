@@ -45,8 +45,7 @@ ServerEvents.recipes(e => {
 
 		// Fruit and pickles
 		F.fruitCook(i.apple, i.baked_apple)
-		F.fruitCook(i.t_red_grapes, i.raisins)
-		F.fruitCook(i.t_white_grapes, i.raisins)
+		F.fruitCook(grape, i.raisins)   // red or white, one recipe (merges/dishes #15)
 		R.fdCutting(i.sunflower, i.any_knife, n(i.sunflower_seeds, 2), e, 'sunflower_seeds')
 		R.vdPickling(i.pickled_carrots, [F.slot(i.carrot, 5), i.t_salts], e, 'pickled_carrots')
 		R.vdPickling(i.pickled_potatoes, [F.slot(i.any_potato, 5), i.t_salts], e, 'pickled_potatoes')
@@ -146,9 +145,8 @@ ServerEvents.recipes(e => {
 		R.bncFermenting(i.root_beer, [i.hanging_roots, i.hanging_roots, i.sugar], f.water, e, 'root_beer')
 		R.bncFermenting(i.moonshine, [i.cornmeal, i.cornmeal, i.sugar], f.water, e, 'moonshine')
 
-		// Corn husk grinds to 0.2 cornmeal (N23-1); its sources are in corn_delight/recipes.js, creativedelight/recipes.js
-		// and the corn harvest loot modifier.
-		R.foodGrinding([Item.of(i.cornmeal, 1).withChance(0.2)], i.corn_husk, e, 'corn_husk_cornmeal', { mortar: false })
+		// Corn husk is processed as a Corncob (corn_delight/recipes.js, creativedelight/recipes.js); its sources are there too
+		// and in the corn harvest loot modifier.
 
 		// Gear tranche (4.6). Fertilizer Bag: 4 bone meal + 4 manure + binder, 8 uses (N24-3).
 		R.shaped(n(i.horseshoe, 2), ['n n', 'n n', 'nnn'], { n: i.nugget_iron }, e, 'horseshoe')

@@ -28,6 +28,45 @@ global.CD.recipes(() => {
 	// Cans with no recipe (Canned Goods' own cans the pack doesn't make) only get their food values (cans.js).
 	var canTypes = global.CD.genMerge('can_types').cans || {}
 	if (!Object.keys(canTypes).length) console.error('[canning] no can_types member scripts loaded (CD jar startup scripts), run tools/gen_can_types.py --members')
+	// Recipes of one can that differ in a single slot are one recipe whose slot takes all of them (its own food, salt,
+	// vinegar, sugar...; merges/dishes #15). The data keeps its variants; the merged recipe has the first one's id.
+	function foldVariants(recipes) {
+		if (recipes.length < 2) return recipes
+		var slotsOf = rec => {
+			var slots = []
+			rec.inputs.forEach(inp => { for (var n = 0; n < inp.n; n++) slots.push(inp.any.slice().sort().join('|')) })
+			return slots.sort()
+		}
+		var left = recipes.map(rec => ({ rec: rec, slots: slotsOf(rec) }))
+		var out = []
+		while (left.length) {
+			// the shared slots (all but one) that most of the recipes left agree on
+			var cores = {}
+			left.forEach((r, idx) => {
+				var seen = {}
+				r.slots.forEach((slot, at) => {
+					if (seen[slot]) return
+					seen[slot] = true
+					var core = r.slots.filter((s, other) => other !== at).join(' ')
+					;(cores[core] = cores[core] || []).push({ idx: idx, slot: slot, at: at })
+				})
+			})
+			var best = null
+			Object.keys(cores).forEach(core => { if (!best || cores[core].length > best.length) best = cores[core] })
+			if (!best || best.length < 2) { left.forEach(r => out.push(r.rec)); break }
+			var first = left[best[0].idx]
+			var any = []
+			best.forEach(b => b.slot.split('|').forEach(k => { if (any.indexOf(k) < 0) any.push(k) }))
+			var counts = {}
+			first.slots.forEach((slot, at) => { if (at !== best[0].at) counts[slot] = (counts[slot] || 0) + 1 })
+			var inputs = Object.keys(counts).map(slot => ({ any: slot.split('|'), n: counts[slot] }))
+			inputs.push({ any: any, n: 1 })
+			out.push({ suffix: first.rec.suffix, inputs: inputs })
+			var used = best.map(b => b.idx)
+			left = left.filter((r, idx) => used.indexOf(idx) < 0)
+		}
+		return out
+	}
 	function canSection(section) {
 		var made = 0
 		Object.keys(canTypes).forEach(key => {
@@ -35,7 +74,7 @@ global.CD.recipes(() => {
 			if (can.section !== section) return
 			// a can purged by an item merge gets no recipes (canned_hamimelon: item_merges.md 2.10)
 			if (global.removedItems.indexOf(i[key]) >= 0) return
-			can.recipes.forEach(rec => {
+			foldVariants(can.recipes).forEach(rec => {
 				try {
 					var input = can.pot ? [] : [i.empty_can]
 					rec.inputs.forEach(inp => {

@@ -14,14 +14,14 @@ ServerEvents.recipes(e => {
 	global.CD.recipes(() => {
 		var swap = ids => ids.forEach(id => R.replaceInput({ id: id }, i.milk, i.any_cheese, e))
 
-		// Veggies Delight: broccoli soup and pasta with broccoli already have the mod's Vintage compat versions with
-		// cheese beside the milk ones, so the milk ones go. The lasagna takes any cheese (baking/baked-goods #21).
+		// Veggies Delight: these already have the mod's Vintage compat versions with cheese beside the milk ones, so the milk
+		// ones go (the last three: merges/dishes #15, S38). The lasagna takes any cheese (baking/baked-goods #21).
 		if (global.CD.on('veggiesdelight')) {
 			R.remove({ id: 'veggiesdelight:cooking/broccoli_soup' }, e)
 			R.remove({ id: 'veggiesdelight:cooking/pasta_with_broccoli' }, e)
+			if (global.CD.on('vintagedelight')) ['cauliflower_kuku', 'cauliflower_soup', 'garlic_chicken_stew'].forEach(d =>
+				R.remove({ id: 'veggiesdelight:cooking/' + d }, e))
 			swap(['veggiesdelight:cooking/lasagna_pan'])
-			if (global.has('moredelight')) swap(['veggiesdelight:compat/moredelight/cooking/creamy_pasta_with_chicken_cuts',
-				'veggiesdelight:compat/moredelight/cooking/creamy_pasta_with_ham'])
 		}
 		if (global.has('corn_delight')) swap(['corn_delight:cooking/nachos_block'])
 		swap(['farmersdelight:stuffed_potato'])

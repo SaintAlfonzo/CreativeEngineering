@@ -18,6 +18,9 @@ ServerEvents.recipes(e => {
 			'neapolitan:banana/banana_bread']   // adzuki bun, strawberry scones, strange eclair: oven (neapolitan, endersdelight recipes.js)
 		// G5 end
 		R.replaceInput(BREADS.map(id => ({ id: id })), i.wheat, i.flour, e)
+		// Banana bread: flour or wheat dough in one recipe (merges/dishes #15); Create Central Kitchen's dough one goes
+		R.remove({ id: 'create_central_kitchen:crafting/banana_bread_from_dough' }, e)
+		R.replaceInput({ id: 'neapolitan:banana/banana_bread' }, i.flour, [i.flour, i.dough], e)
 
 		//######################### Doughs and batter ######################### Sweet potato dough (tag form) and
 		// Rustic's batter: pot, and Slice & Dice's mixer copy of it. The pack's own egg solution batter is written the

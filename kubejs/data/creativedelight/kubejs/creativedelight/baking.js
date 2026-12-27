@@ -141,23 +141,22 @@ ServerEvents.recipes(e => {
 
 		R.shapeless(Item.of(i.frosting, 2), [i.any_sweetener, i.milk, i.milk], e, 'frosting_manual_only')
 		// Frosting fluid (TODO dishes/ingredients #2): the Create route. Heated mixer sugar + 250 mB milk -> 500 mB, the
-		// grid's 2 frosting; the compactor presses 250 mB into 1 frosting; a spout tops a baked base with 750 mB (below).
+		// grid's 2 frosting; the compactor presses 250 mB into 1 frosting; a mixer tops a baked base with 500 mB and a berry (below).
 		R.createMixing(Fluid.of(global.fluid.frosting, 500), [i.any_sweetener, R.createFluidTag(global.fluid.t_milk, 250)], e, 'frosting', 'heated')
 		R.createCompacting(i.frosting, [Fluid.of(global.fluid.frosting, 250)], e, 'frosting')
 		R.shapeless(i.cookie_dough, [i.any_dough, i.any_sweetener, i.any_sweetener], e, 'cookie_dough_manual_only')
 
 		//######################### Cakes (cake pan) #########################
-		// Plain cake: 3 frosting, or 2 frosting and a red berry on top (the vanilla look).
+		// Plain cake: 2 frosting and a red berry on top (the vanilla look); no all-frosting recipe (merges/dishes #15, S38).
 		var RED_BERRY = [i.sweet_berries, i.t_fruits_cranberry].concat(global.has(i.cherry) ? [i.cherry] : [])
-		R.shapeless(i.cake, [i.cake_base_baked, Item.of(i.frosting, 3)], e, 'cake_manual_only')
-		R.shapeless(i.cake, [i.cake_base_baked, Item.of(i.frosting, 2), RED_BERRY], e, 'cake_berry_manual_only')
-		R.ceBaking([i.cake_base, n(i.frosting, 3)], Item.of(i.cake, 1), e, 'cake', CAKE)
-		R.ceBaking([i.cake_base, n(i.frosting, 2), RED_BERRY], Item.of(i.cake, 1), e, 'cake_berry', CAKE)
+		R.shapeless(i.cake, [i.cake_base_baked, Item.of(i.frosting, 2), RED_BERRY], e, 'cake_manual_only')
+		R.ceBaking([i.cake_base, n(i.frosting, 2), RED_BERRY], Item.of(i.cake, 1), e, 'cake', CAKE)
 		CAKES.forEach(c => F.cakeBake(c[1], i[c[0]], c[2]))
 		// Chocolate cake also spouts: baked base + 500 mB chocolate (Crafts & Additions' recipe, swept by the removals).
 		R.createFilling(i.chocolate_cake, [Fluid.of(global.fluid.chocolate, 500), i.cake_base_baked], e, 'chocolate_cake_spout')
-		// Plain cake spouts too: baked base + 750 mB frosting fluid (3 frosting).
-		R.createFilling(i.cake, [Fluid.of(global.fluid.frosting, 750), i.cake_base_baked], e, 'cake_frosting_spout')
+		// Plain cake by machine: the grid's parts with the frosting as fluid (2 frosting = 500 mB). A mixer, because a Spout
+		// takes no berry (S38).
+		R.createMixing(i.cake, [Fluid.of(global.fluid.frosting, 500), i.cake_base_baked, RED_BERRY], e, 'cake_frosting')
 
 		//######################### Pies (pie tin) #########################
 		// The oven refuses an opened can (BakingRecipe skips partial CanServings), so only a full filling bakes a pie.

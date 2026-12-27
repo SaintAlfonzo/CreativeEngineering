@@ -51,20 +51,13 @@ ServerEvents.recipes(e => {
 			'pickle_from_fermenting', { time: 2400 })
 
 		//######################### Kimchi ######################### One kimchi (merges/dishes #9, owner): Vintage's kimchi
-		// wins, Brewin's is removed (vintage_items.js). Beside upstream's ghost pepper recipe (kept), one recipe per
-		// pickleable in the pepper's slot: 4 cabbage leaves + salt + it -> 4 kimchi, upstream's time; no pickled pepper on
-		// the side (no pepper goes in).
-		var kimchiBases = [
-			['cucumber', global.CD.on('veggiesdelight') ? [i.cucumber, i.zucchini] : i.cucumber],
-			['onion', i.onion],
-			['egg', i.eggs],
-			['sea_pickle', i.sea_pickle],
-			['beetroot', i.beetroot],
-			['fish', i.t_whole_raw_fish]
-		]
-		kimchiBases.forEach(b => {
-			R.vdPickling(Item.of(i.vintagedelight_kimchi, 4), [Item.of(i.cabbage_leaf, 4), i.salt, b[1]], e, 'kimchi_from_' + b[0])
-		})
+		// wins, Brewin's is removed (vintage_items.js). One recipe (merges/dishes #15, S38): 4 cabbage leaves + salt + any one
+		// pickleable -> 4 kimchi, upstream's time. Upstream's ghost pepper recipe goes into it, so no pickled pepper comes on
+		// the side any more.
+		R.remove({ id: 'vintagedelight:fermenting/kimchi_from_fermenting' }, e)
+		R.vdPickling(Item.of(i.vintagedelight_kimchi, 4), [Item.of(i.cabbage_leaf, 4), i.salt,
+			[i.t_chilipepper, i.cucumber, i.onion, i.eggs, i.sea_pickle, i.beetroot, i.t_whole_raw_fish]
+				.concat(global.CD.on('veggiesdelight') ? [i.zucchini] : [])], e, 'kimchi')
 
 		//######################### Nut mash ######################### One nut butter (merges/dishes #7, owner): Vintage's nut
 		// mash, mason jar only. The bottle and Delightful's nut butter merge into the jar (swaps); the bottle <-> jar crafts

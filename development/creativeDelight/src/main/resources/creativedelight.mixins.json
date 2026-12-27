@@ -13,6 +13,8 @@
     "fruitsdelight.FruitsDelightLeafCheckMixin",
     "fruitsdelight.MangosteenCakeEffectMixin",
     "fruitsdelight.LemonTreePickYieldMixin",
+    "fruitsdelight.FruitsDelightLeafGrowthMixin",
+    "vinery.VineryLeafGrowthMixin",
     "vintagedelight.VintagePickSoilYieldMixin",
     "veggiesdelight.VeggiesPickSoilYieldMixin",
     "farmersdelight.TomatoPickSoilYieldMixin",

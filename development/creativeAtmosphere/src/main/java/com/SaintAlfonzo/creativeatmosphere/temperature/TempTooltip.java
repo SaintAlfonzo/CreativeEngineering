@@ -98,5 +98,16 @@ public final class TempTooltip {
 				tip.add(at++, Component.translatable(TempTooltips.PREFIX + "eaten", component(l)).withStyle(ChatFormatting.GRAY));
 			}
 		}
+		if (isSoulSprout(stack)) {
+			tip.add(at, Component.translatable(TempTooltips.PREFIX + "eaten", component(TempTooltips.soulSprout(style, unit, p)))
+					.withStyle(ChatFormatting.GRAY));
+		}
+	}
+
+	private static final net.minecraft.resources.ResourceLocation SOUL_SPROUT =
+			new net.minecraft.resources.ResourceLocation("cold_sweat", "soul_sprout");
+
+	public static boolean isSoulSprout(ItemStack stack) {
+		return SOUL_SPROUT.equals(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(stack.getItem()));
 	}
 }

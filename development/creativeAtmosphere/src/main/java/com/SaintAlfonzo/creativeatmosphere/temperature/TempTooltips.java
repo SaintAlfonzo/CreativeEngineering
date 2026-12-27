@@ -151,22 +151,44 @@ public final class TempTooltips {
 		};
 	}
 
-	/** Food lines: warm food up to comfortable's top, cold food down to its bottom, spicy (2.13, CA-15). */
+	/** Food lines: Warmed ("+15, up to 65, 3:00"), Chilled ("-15, down to 35, 3:00") and Spicy (temperature #174, CA-15). */
 	public static List<Line> food(boolean warm, boolean cold, boolean spicy, Style style, Unit unit, TempParams p) {
 		List<Line> out = new ArrayList<>();
 		double lv = p.levelPoints;
-		if (warm) out.add(raises(p.foodWarm / lv, p.edges[3], style, unit, p));
-		if (cold) out.add(lowers(p.foodCold / lv, p.edges[2], style, unit, p));
+		String time = clock(p.foodTicks);
+		if (warm) out.add(style == Style.SIMPLE ? Line.of("food_warm_simple", time)
+				: Line.of("food_warm", delta(p.foodWarm / lv, unit, p), at(p.foodWarmCap, unit, p), time)
+						.tones(Level.WARM, TempScale.levelOf(p.foodWarmCap, p)));
+		if (cold) out.add(style == Style.SIMPLE ? Line.of("food_cold_simple", time)
+				: Line.of("food_cold", delta(-p.foodCold / lv, unit, p), at(p.foodColdCap, unit, p), time)
+						.tones(Level.CHILLY, TempScale.levelOf(p.foodColdCap, p)));
 		// Spicy (row temperature #130, CA-15, CA-16): time and hearts lost
 		if (spicy) out.add(style == Style.SIMPLE ? Line.of("spicy_simple")
 				: Line.of("spicy", duration(p.spicyTicks), hearts(p)));
 		return out;
 	}
 
+	/** Cold Sweat's size of a soul sprout, in its body units (its default food entry). */
+	private static final double SOUL_SPROUT_UNITS = 20;
+
+	/** The soul sprout's pull toward warm's middle from either side: "+/-10 body temp toward 67.5 (0:15)" (CS-195, temperature #174). */
+	public static Line soulSprout(Style style, Unit unit, TempParams p) {
+		String time = clock(p.soulSproutSeconds * 20);
+		if (style == Style.SIMPLE) return Line.of("soul_sprout_simple", time);
+		double mid = TempScale.center(Level.WARM, p), points = ClothingRules.fromColdSweatBody(SOUL_SPROUT_UNITS, p);
+		return Line.of("soul_sprout", amount(points / p.levelPoints, unit, p), at(mid, unit, p), time).tones(null, Level.WARM);
+	}
+
 	/** Hearts one Spicy costs: "5", "2.5". */
 	private static String hearts(TempParams p) {
 		double h = p.spicyTicks / Math.max(1, p.spicyDamageTicks) * p.spicyDamage / 2;
 		return h == Math.rint(h) ? String.valueOf((long) h) : String.format(java.util.Locale.ROOT, "%.1f", h);
+	}
+
+	/** Ticks as effect times show: "3:00". */
+	static String clock(int ticks) {
+		int sec = Math.round(ticks / 20f);
+		return sec / 60 + ":" + (sec % 60 < 10 ? "0" : "") + sec % 60;
 	}
 
 	/** Ticks as "30 s" or "3 min". */

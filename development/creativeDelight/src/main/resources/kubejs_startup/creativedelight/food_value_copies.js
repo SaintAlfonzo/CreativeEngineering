@@ -27,7 +27,7 @@
 //   creativedelight/cheese_values.js absolute: the dishes whose milk became cheese (dishes/meals #45)
 //   creativedelight/pizza_values.js  absolute: the five pizza slices (baking/baked-goods #20, 0.75x the mod slice)
 //   creativedelight/edible_seeds.js  absolute: the five edible seeds (dishes/ingredients #40)
-//   creativedelight/drinks.js        absolute: the warm drinks (food/drinks #14)
+//   creativedelight/drinks.js        absolute: the drinks of every mod (brewin-port #4)
 // The effect swaps and Farmer's Respite cake slice effects: Creative Brewing's kubejs_startup/creativeengineering/
 // effect_swaps.js (moved from the pack's cooking/food_values.js).
 global.foodValueCopies = global.foodValueCopies || {}

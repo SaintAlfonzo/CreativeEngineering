@@ -148,8 +148,8 @@ ServerEvents.recipes(e => {
 		if (on('hostiledelight')) {
 			R.remove({ id: 'hostiledelight:cucumbertearecp' }, e)
 			pot(x(i.t_sea_pickles, 3), i.seacucumbertea, 'sea_pickle_tea_manual_only')
+			if (SEA.length) kettle([i.t_sea_pickles, i.t_sea_pickles], i.seacucumbertea, 'sea_pickle_tea', SEA.map(j => j[2]))   // either juice (dish-merges #2)
 			SEA.forEach(j => {
-				kettle([i.t_sea_pickles, i.t_sea_pickles], i.seacucumbertea, 'sea_pickle_tea_on_' + j[0], j[2])
 				mixHot(i.seacucumbertea, [mb(j[2]), i.t_sea_pickles, i.t_sea_pickles, i.t_sea_pickles, bottle], 'sea_pickle_tea_on_' + j[0])
 			})
 		}

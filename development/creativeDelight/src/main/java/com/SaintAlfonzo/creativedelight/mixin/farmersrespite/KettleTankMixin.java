@@ -225,8 +225,7 @@ public abstract class KettleTankMixin extends SyncedBlockEntity implements Kettl
 
 	@Unique
 	private static boolean ce$baseMatches(KettleRecipe recipe, FluidStack tank) {
-		FluidStack base = KettleBases.get(recipe);
-		return base.isEmpty() || (!tank.isEmpty() && tank.isFluidEqual(base));
+		return KettleBases.matches(recipe, tank);
 	}
 
 	// ---------------------------------------------------------------------------------------------------------

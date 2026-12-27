@@ -7,7 +7,8 @@
 // - "Cool clothing" on every item in #creativeatmosphere:cool_clothing, "Temperate clothing" on every item in
 //   #creativeatmosphere:temperate_clothing (temperature_tags.js).
 // - Each kind also gets "Works in a cosmetic armor slot" (Cosmetic Armor Reworked slots count for temperature).
-// - "Warming food", "Cooling food", "Spicy food" on the food/warm, food/cold and food/spicy tags.
+// - "Warm food", "Cold food", "Spicy food" on the food/warm, food/cold and food/spicy tags; the numbers are the jar's own
+//   line ("When consumed: ...", TempTooltip).
 // Tags sync from the server on join, so each tooltip checks the tags (addAdvancedToAll), as Creative Delight's
 // placeable_tooltip.js does. Helpers and palette: global.tooltips (Creative Common), read at event time.
 
@@ -31,8 +32,8 @@ ItemEvents.tooltip(e => {
 	var cool = named('Cool clothing', tone.chilly)
 	var temperate = named('Temperate clothing', tone.comfortable)
 	var cosmetic = Text.of(T.buildTooltipLine(['Works in a cosmetic armor slot', T.col.dark_gray]))
-	var foodWarm = named('Warming food', tone.warm, ': 1 level warmer for 3 minutes')
-	var foodCold = named('Cooling food', tone.chilly, ': 1 level cooler for 3 minutes')
+	var foodWarm = named('Warm food', tone.warm)
+	var foodCold = named('Cold food', tone.chilly)
 	var foodSpicy = named('Spicy food', tone.hot, ': burns half a heart every 3 seconds for 30 seconds; warms you to hot, fire and heat do not hurt')
 	e.addAdvancedToAll((item, advanced, text) => {
 		var w = item.hasTag(WARM), c = item.hasTag(COOL), m = item.hasTag(TEMPERATE)
@@ -68,8 +69,8 @@ if (Platform.isLoaded('jei')) {
 			Text.of('Wooden: half a level when cold or hot. Aprons, explorer and fishing hats, fez, bandanas: 1 level.'),
 			Text.of('Values are for a full set; each piece does its share. A cosmetic armor slot replaces the real one for temperature.'),
 		])
-		e.addItem(i.t_food_warm, [Text.of('Warming food: body temperature 1 level warmer for 3 minutes, never past comfortable.')])
-		e.addItem(i.t_food_cold, [Text.of('Cooling food: body temperature 1 level cooler for 3 minutes, never past comfortable.')])
+		e.addItem(i.t_food_warm, [Text.of('Warm food: gives Warmed for 3 minutes, +15 body temperature, up to 65.')])
+		e.addItem(i.t_food_cold, [Text.of('Cold food: gives Chilled for 3 minutes, -15 body temperature, down to 35.')])
 		e.addItem(i.t_food_spicy, [Text.of('Spicy food: Spicy for 30 seconds. It burns you from the inside, half a heart every 3 seconds, past armor and shields. Fire, lava and heat do not hurt meanwhile, there are no heat penalties, and body temperature rises to hot.')])
 	})
 }

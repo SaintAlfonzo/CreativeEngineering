@@ -46,7 +46,7 @@ public final class TempClientConfig {
 		b.comment("Temperature display (plan_cold_sweat.md 2.1).").push("temperature");
 		UNIT = b.comment("How temperatures are shown: PLUS_MINUS (-50 to +50, 0 = the middle of comfortable), CELSIUS,",
 				"FAHRENHEIT, KELVIN, or RAW (the 0 to 100 scale itself). Only the display changes.")
-				.defineEnum("unit", TempScale.Unit.PLUS_MINUS);
+				.defineEnum("unit", TempScale.Unit.RAW);
 		HUD = b.comment("Show the temperature icons between the hearts and the food bar (2.6, 11.1; hidden while body and",
 				"surroundings are comfortable).")
 				.define("hud", true);

@@ -1,0 +1,12 @@
+{
+  "_comment": "Item merge list (swap lists 'merges', SwapLists.java; feature_writeup/item_merges.md 6, 2.25). One chocolate cake slice (dish-merges #4, owner 2026-12-26): Create Central Kitchen's goes into Abnormals Delight's. Its own two recipes are removed first (creativedelight/kubejs/neapolitan/item_merges.js). Never prune.",
+  "requires": [
+    "create_central_kitchen",
+    "abnormals_delight"
+  ],
+  "merges": {
+    "abnormals_delight:chocolate_cake_slice": [
+      "create_central_kitchen:chocolate_cake_slice"
+    ]
+  }
+}

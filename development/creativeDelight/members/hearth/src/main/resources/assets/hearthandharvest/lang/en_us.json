@@ -176,6 +176,7 @@
   "tooltip.hearthandharvest.cleaver.butchering": "Butchering",
   "item.hearthandharvest.pitchfork": "Pitchfork",
   "block.hearthandharvest.sap_cauldron": "Sap Cauldron",
+  "block.hearthandharvest.whale_oil_cauldron": "Whale Oil Cauldron",
   "block.hearthandharvest.jug": "Fluid Jug",
   "tooltip.hearthandharvest.jug.empty": "Empty",
   "tooltip.hearthandharvest.jug.amount": "%1$d mB",

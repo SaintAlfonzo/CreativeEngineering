@@ -26,7 +26,7 @@ ServerEvents.recipes(e => {
 			R.ieCrushing(Item.of(i.cornmeal, 4), i.corn_kernel_bag, e, 'corn_kernel_bag_cornmeal',
 				[{ chance: 0.5, output: i.cornmeal }], 3200)
 			// Corncob: 3 kernels + 0.5 cornmeal, as the Create machines (creativedelight/recipes.js)
-			R.ieCrushing(Item.of(i.corn_seeds, 3), i.corncob, e, 'corncob_kernels', [{ chance: 0.5, output: i.cornmeal }], 3200)
+			R.ieCrushing(Item.of(i.corn_seeds, 3), global.CD.on('hearthandharvest') ? [i.corncob, i.corn_husk] : i.corncob, e, 'corncob_kernels', [{ chance: 0.5, output: i.cornmeal }], 3200)
 		}
 	})
 })

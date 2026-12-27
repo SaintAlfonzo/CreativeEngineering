@@ -3,6 +3,7 @@ package com.SaintAlfonzo.creativedelight.hearth;
 import com.SaintAlfonzo.creativedelight.hearth.block.HHBlockEntities;
 import com.SaintAlfonzo.creativedelight.hearth.block.HHBlocks;
 import com.SaintAlfonzo.creativedelight.hearth.block.SapCauldronBlock;
+import com.SaintAlfonzo.creativedelight.hearth.block.WhaleOilCauldronBlock;
 import com.SaintAlfonzo.creativedelight.hearth.client.HHClient;
 import com.SaintAlfonzo.creativedelight.hearth.effect.EffectAuras;
 import com.SaintAlfonzo.creativedelight.hearth.effect.HHEffects;
@@ -87,6 +88,7 @@ public class HearthAndHarvestMod {
         // last: other mods add drops too (Creative Compat's chicken feathers at LOW), and a cleaver leaves only meat
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, CleaverEvents::onDrops);
         MinecraftForge.EVENT_BUS.addListener(SapCauldronBlock::onRightClickBlock);
+        MinecraftForge.EVENT_BUS.addListener(WhaleOilCauldronBlock::onRightClickBlock);
         MinecraftForge.EVENT_BUS.addListener(HorseshoeEvents::onLivingTick);
         MinecraftForge.EVENT_BUS.addListener(HorseshoeEvents::onEntityInteract);
         MinecraftForge.EVENT_BUS.addListener(HorseshoeEvents::onAttack);

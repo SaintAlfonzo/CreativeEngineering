@@ -312,18 +312,16 @@ public final class ClothingRules {
 	// ── food (2.13) ─────────────────────────────────────────────────────
 
 	/**
-	 * Offset food adds to the body: warm food up to foodWarm but never past comfortable's top edge, cold food down to
-	 * foodCold but never past its bottom edge.
+	 * Offset food adds to the body: warm food up to foodWarm but never past foodWarmCap, cold food down to foodCold but
+	 * never past foodColdCap (temperature #174). A body already past the cap is left alone.
 	 */
 	public static double foodOffset(double body, boolean warmed, boolean chilled, TempParams p) {
 		double t = body;
 		if (warmed) {
-			double top = p.edges[3] - 0.01;
-			if (t < top) t = Math.min(top, t + p.foodWarm);
+			if (t < p.foodWarmCap) t = Math.min(p.foodWarmCap, t + p.foodWarm);
 		}
 		if (chilled) {
-			double bottom = p.edges[2];
-			if (t > bottom) t = Math.max(bottom, t - p.foodCold);
+			if (t > p.foodColdCap) t = Math.max(p.foodColdCap, t - p.foodCold);
 		}
 		return TempScale.clamp(t) - body;
 	}

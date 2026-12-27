@@ -110,6 +110,7 @@ public final class CDConfig {
 	public static final BrainFreezeConfig BRAIN_FREEZE;
 	public static final ShippingBin SHIPPING_BIN;
 	public static final RabbitTrap RABBIT_TRAP;
+	public static final FruitTreeGrowth FRUIT_TREES;
 	public static final Incubation INCUBATION;
 	private static final Map<String, ForgeConfigSpec.BooleanValue> MEMBER_SWITCHES = new LinkedHashMap<>();
 	private static final Map<String, ForgeConfigSpec.BooleanValue> QOL = new LinkedHashMap<>();
@@ -168,7 +169,7 @@ public final class CDConfig {
 				"read them on /reload. Off: that part's recipes, drops and tags are not added (the items stay registered).").push("fats");
 		FATS.put(FAT_BLUBBER, b.comment("Blubber: dropped by the Alex's Mobs cachalot whale, cut into animal fat, soap fat.")
 				.define(FAT_BLUBBER, true));
-		FATS.put(FAT_WHALE_OIL, b.comment("Whale oil: rendered from blubber (Create mixer, Cooking Pot), its fluid a lubricant, soap fat.")
+		FATS.put(FAT_WHALE_OIL, b.comment("Whale oil: boiled from blubber in a cauldron over heat, its fluid a lubricant, soap fat.")
 				.define(FAT_WHALE_OIL, true));
 		FATS.put(FAT_ANIMAL_FAT_OIL, b.comment("Animal fat cooks into cooking oil (in place of Delightful's animal oil bottle).")
 				.define(FAT_ANIMAL_FAT_OIL, true));
@@ -208,6 +209,7 @@ public final class CDConfig {
 		BRAIN_FREEZE = new BrainFreezeConfig(b);
 		SHIPPING_BIN = new ShippingBin(b);
 		RABBIT_TRAP = new RabbitTrap(b);
+		FRUIT_TREES = new FruitTreeGrowth(b);
 		SPEC = b.build();
 		com.SaintAlfonzo.creativedelight.compat.SaltConfigBridge.bind(SPEC);
 	}
@@ -1107,5 +1109,33 @@ public final class CDConfig {
 
 		public int passiveSpacing() { return SPEC.isLoaded() ? passiveSpacing.get() : 8; }
 		public int fullChanceTicks() { return SPEC.isLoaded() ? fullChanceTicks.get() : 24000; }
+	}
+
+	/** {@code [fruit_tree_growth]}: fruit trees that keep growing ({@code trees.FruitTreeGrowth}, vinery.md). */
+	public static final class FruitTreeGrowth {
+		private final Map<String, ForgeConfigSpec.BooleanValue> trees = new LinkedHashMap<>();
+		public final ForgeConfigSpec.IntValue daysPerBranch;
+		public final ForgeConfigSpec.IntValue largestSize;
+		public final ForgeConfigSpec.DoubleValue saplingDropFactor;
+
+		private FruitTreeGrowth(ForgeConfigSpec.Builder b) {
+			b.comment("Standing fruit trees, wild and planted, keep growing: now and then one branch of 2 or 3 logs with leaves",
+					"from the end of a log, while their chunk is loaded. A branch only takes air, grass and the tree's own leaves.")
+					.push("fruit_tree_growth");
+			daysPerBranch = b.comment("Game days between two branches of one tree.").defineInRange("daysPerBranch", 7, 1, 365);
+			largestSize = b.comment("A tree with this many logs grows no more branches. 0 = no limit.")
+					.defineInRange("largestSize", 0, 0, 4096);
+			saplingDropFactor = b.comment("Sapling drops from the leaves of the trees switched on below, as a part of the usual chance",
+					"(0.25 = 75 % fewer, 1 = unchanged).").defineInRange("saplingDropFactor", 0.25, 0.0, 1.0);
+			b.comment("Which trees keep growing. Read when the world starts. apple and cherry are Vinery's, the rest Fruits Delight's.")
+					.push("trees");
+			for (String key : com.SaintAlfonzo.creativedelight.trees.FruitTrees.keys()) trees.put(key, b.define(key, false));
+			b.pop(2);
+		}
+
+		public boolean on(String tree) {
+			ForgeConfigSpec.BooleanValue v = trees.get(tree);
+			return v != null && v.get();
+		}
 	}
 }

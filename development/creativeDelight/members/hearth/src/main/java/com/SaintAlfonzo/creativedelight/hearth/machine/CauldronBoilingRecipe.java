@@ -21,7 +21,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 /**
  * hearthandharvest:cauldron_boiling, pack addition: what a filled cauldron block boils down to over heat. The block loses
  * one level per {@code step_ticks}; at the last level one {@code container} item takes the result. Read by
- * {@link com.SaintAlfonzo.creativedelight.hearth.block.SapCauldronBlock}; written by Creative Common's
+ * {@link com.SaintAlfonzo.creativedelight.hearth.block.SapCauldronBlock} and
+ * {@link com.SaintAlfonzo.creativedelight.hearth.block.WhaleOilCauldronBlock}; written by Creative Common's
  * {@code NCH.cauldronBoiling}. The fill, the levels and the look belong to the block.
  */
 public record CauldronBoilingRecipe(ResourceLocation id, Block cauldron, Ingredient container, ItemStack result, int stepTicks)

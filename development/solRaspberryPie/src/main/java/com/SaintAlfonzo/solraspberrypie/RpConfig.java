@@ -118,7 +118,7 @@ public final class RpConfig {
 			b.push("tooltips");
 			saturationOwnLine = b.comment("Food tooltips: AppleSkin's saturation icons on their own line under the shanks (AppleSkin's own layout).",
 							"Off: on the shank row, after the shanks.")
-					.define("saturationOwnLine", false);
+					.define("saturationOwnLine", true);
 			b.pop();
 			// [effects] fleetFootedFov: Creative Compat's [fleet_footed] fov (plan_wave2_publish.md W2-3), which carries the value over
 			b.push("widget");

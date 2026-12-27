@@ -189,8 +189,8 @@ public final class TempParams {
 	public double acclimationDays = 3;
 
 	// ── food (2.13, row temperature #19), in points ─────────────────────
-	/** Warm foods: up, never past comfortable's top; cold foods: down, never past its bottom. */
-	public double foodWarm = 15, foodCold = 15;
+	/** Warm foods: up, never past foodWarmCap; cold foods: down, never past foodColdCap (temperature #174). */
+	public double foodWarm = 15, foodCold = 15, foodWarmCap = 65, foodColdCap = 35;
 	/** How long a food's temperature lasts, ticks (3 minutes). */
 	public int foodTicks = 3600;
 	/**

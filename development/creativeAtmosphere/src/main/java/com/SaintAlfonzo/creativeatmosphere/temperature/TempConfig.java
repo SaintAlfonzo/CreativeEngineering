@@ -54,7 +54,7 @@ public final class TempConfig {
 	private final ForgeConfigSpec.BooleanValue acclimation;
 	private final ForgeConfigSpec.DoubleValue acclimationMax, acclimationShare, acclimationDays;
 	/** [temperature.food] (row temperature #19). */
-	private final ForgeConfigSpec.DoubleValue foodWarm, foodCold, coldSweatBodyPoints;
+	private final ForgeConfigSpec.DoubleValue foodWarm, foodCold, foodWarmCap, foodColdCap, coldSweatBodyPoints;
 	private final ForgeConfigSpec.IntValue foodTicks, spicyTicks, spicyDamageTicks, soulSproutSeconds;
 	private final ForgeConfigSpec.DoubleValue spicyDamage, immunitySeconds;
 	public final ForgeConfigSpec.BooleanValue enabled, coldSweatWorld;
@@ -255,8 +255,10 @@ public final class TempConfig {
 
 		b.comment("Food (2.13): items in #creativeatmosphere:food/warm, food/cold and food/spicy, and Cold Sweat's own food",
 				"temperatures. In points (15 = 1 level).").push("food");
-		foodWarm = dbl(b, "warm", "Warm food: up this much, never past comfortable's top.", d.foodWarm, 0, 100);
-		foodCold = dbl(b, "cold", "Cold food: down this much, never past comfortable's bottom.", d.foodCold, 0, 100);
+		foodWarm = dbl(b, "warm", "Warm food (Warmed): up this much while it lasts, never past warmCap.", d.foodWarm, 0, 100);
+		foodCold = dbl(b, "cold", "Cold food (Chilled): down this much while it lasts, never past coldCap.", d.foodCold, 0, 100);
+		foodWarmCap = dbl(b, "warmCap", "Warm food warms no further than this (0 to 100 scale).", d.foodWarmCap, 0, 100);
+		foodColdCap = dbl(b, "coldCap", "Cold food cools no further than this (0 to 100 scale).", d.foodColdCap, 0, 100);
 		foodTicks = b.comment("How long it lasts, ticks (3600 = 3 minutes).").defineInRange("ticks", d.foodTicks, 1, 1_000_000);
 		spicyTicks = b.comment("Spicy food: how long Spicy lasts, ticks (600 = 30 s). The body rises to the middle of hot by its end; fire,",
 				"lava and heatstroke do no damage meanwhile.").defineInRange("spicyTicks", d.spicyTicks, 1, 1_000_000);
@@ -417,6 +419,8 @@ public final class TempConfig {
 		p.acclimationDays = acclimationDays.get();
 		p.foodWarm = foodWarm.get();
 		p.foodCold = foodCold.get();
+		p.foodWarmCap = foodWarmCap.get();
+		p.foodColdCap = foodColdCap.get();
 		p.foodTicks = foodTicks.get();
 		p.spicyTicks = spicyTicks.get();
 		p.spicyDamageTicks = spicyDamageTicks.get();

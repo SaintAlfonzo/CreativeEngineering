@@ -20,6 +20,7 @@ public final class TempClient {
 		modBus.addListener(FrostLayer::registerLayers);
 		// Sticky drips and sticky fluid fog (CS-164, row temperature #74)
 		modBus.addListener(StickyClient::registerOverlay);
+		MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOW, SproutTooltip::gather);
 		MinecraftForge.EVENT_BUS.addListener(StickyClient::onClientTick);
 		MinecraftForge.EVENT_BUS.addListener(StickyClient::onFog);
 		MinecraftForge.EVENT_BUS.addListener(StickyClient::onFogColor);

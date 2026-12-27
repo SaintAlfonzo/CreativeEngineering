@@ -18,7 +18,7 @@ ServerEvents.recipes(e => {
 	var i = global.item
 	var f = global.fluid
 	var R = global.NCH.forPack('creativedelight')
-	// Any milk in the tank (plan_wood_bucket_batch_1121.md R11): cow, goat or nut milk, one recipe each (frBrewing)
+	// Any milk in the tank (plan_wood_bucket_batch_1121.md R11): cow, goat or nut milk, in one recipe (frBrewing)
 	var MILKS = [f.milk, f.goat_milk, f.nut_milk]
 	var kettle = (removeId, input, output, id, base, opts) => {
 		if (removeId) R.remove({ id: removeId }, e)

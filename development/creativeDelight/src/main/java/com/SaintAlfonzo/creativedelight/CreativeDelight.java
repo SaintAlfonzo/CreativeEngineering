@@ -88,6 +88,9 @@ public class CreativeDelight {
 		VillageFarmCrops.PROCESSORS.register(FMLJavaModLoadingContext.get().getModEventBus());
 		VillageFarmCrops.LEGACY_PROCESSORS.register(FMLJavaModLoadingContext.get().getModEventBus());
 		MinecraftForge.EVENT_BUS.addListener(VillageFarmCrops::onServerAboutToStart);
+		// Fruit trees that keep growing (trees/, [fruit_tree_growth]) and their fewer saplings
+		com.SaintAlfonzo.creativedelight.trees.FruitTreeSaplingsModifier.register(FMLJavaModLoadingContext.get().getModEventBus());
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedelight.trees.FruitTrees::onServerAboutToStart);
 		TreatedSticks.register(FMLJavaModLoadingContext.get().getModEventBus());
 		// Wooden bucket and its farm fluids (farm/bucket/)
 		com.SaintAlfonzo.creativedelight.farm.bucket.WoodenBuckets.register(FMLJavaModLoadingContext.get().getModEventBus());

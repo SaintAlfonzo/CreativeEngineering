@@ -5,7 +5,7 @@
 //
 // - Fluid tag #forge:milk: minecraft:milk (Forge), goat milk (hearthandharvest/tags.js) and nut milk (here). Every pack
 //   recipe that takes milk fluid takes the tag (f.t_milk through R.createFluidTag / bncFermenting); the Kettle tank
-//   matches one fluid, so its milk recipes come once per milk (farmersrespite/kettle.js, NCH frBrewing base list).
+//   matches fluids by id, so its milk recipes list the three milks (farmersrespite/kettle.js, NCH frBrewing base list).
 //   Slice & Dice's mixer copies of pot recipes take the tag through Creative Delight's SliceAndDiceMilkTagMixin.
 // - Item tag #forge:milk (every #forge:milk recipe input: pot, grid, Kettle, basin): the three wooden milk buckets join
 //   the iron ones and the bottles. A wooden bucket's remainder is the empty wooden bucket, so it comes back.

@@ -14,6 +14,15 @@ ServerEvents.recipes(e => {
 	var R = global.NCH.forPack('creativedelight')
 
 	global.CD.recipes(() => {
+		// Slicing (dish-merges #3, S49): any loaf in #creativedelight:sliceable_bread -> 4 Bread Slice, one recipe in place of
+		// More Delight's (wheat bread) and Veggies Delight's (its bread tag). Never a slice, toast or garlic bread
+		// (bread_tags.js), which would copy items.
+		if (global.has('moredelight')) {
+			R.remove({ id: 'moredelight:cutting/bread_slice' }, e)
+			R.remove({ id: 'veggiesdelight:compat/moredelight/cutting/bread_slice' }, e)
+			R.fdCutting(i.t_sliceable_bread, i.any_knife, Item.of(i.bread_slice, 4), e, 'bread_slice')
+		}
+
 		var keep = [ // G5 begin (R.replaceInput filters)
 			{ output: i.t_bread }, { output: i.t_bread_loaf }, { output: i.bread_slice }, { output: i.toast },
 			{ output: i.bread_block }, { output: i.crustless_bread_block }, { output: i.bread_slab }, { output: i.bread_nub },

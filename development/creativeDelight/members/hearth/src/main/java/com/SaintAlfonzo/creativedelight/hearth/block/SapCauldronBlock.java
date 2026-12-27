@@ -82,7 +82,7 @@ public class SapCauldronBlock extends AbstractCauldronBlock {
         return recipe == null ? NO_RECIPE_WAIT : recipe.stepTicks();
     }
 
-    private static boolean heated(Level level, BlockPos pos) {
+    static boolean heated(Level level, BlockPos pos) {
         BlockState below = level.getBlockState(pos.below());
         return below.is(Blocks.FIRE) || (below.hasProperty(BlockStateProperties.LIT) && below.getValue(BlockStateProperties.LIT));
     }

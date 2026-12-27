@@ -1,0 +1,90 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "minecraft:block/cauldron"
+      }
+    },
+    {
+      "when": {
+        "oil": "false",
+        "level": "1"
+      },
+      "apply": {
+        "model": "hearthandharvest:block/whale_oil_cauldron_blubber1"
+      }
+    },
+    {
+      "when": {
+        "oil": "false",
+        "level": "1"
+      },
+      "apply": {
+        "model": "hearthandharvest:block/whale_oil_cauldron_bubbles1"
+      }
+    },
+    {
+      "when": {
+        "oil": "true",
+        "level": "1"
+      },
+      "apply": {
+        "model": "hearthandharvest:block/whale_oil_cauldron_oil1"
+      }
+    },
+    {
+      "when": {
+        "oil": "false",
+        "level": "2"
+      },
+      "apply": {
+        "model": "hearthandharvest:block/whale_oil_cauldron_blubber2"
+      }
+    },
+    {
+      "when": {
+        "oil": "false",
+        "level": "2"
+      },
+      "apply": {
+        "model": "hearthandharvest:block/whale_oil_cauldron_bubbles2"
+      }
+    },
+    {
+      "when": {
+        "oil": "true",
+        "level": "2"
+      },
+      "apply": {
+        "model": "hearthandharvest:block/whale_oil_cauldron_oil2"
+      }
+    },
+    {
+      "when": {
+        "oil": "false",
+        "level": "3"
+      },
+      "apply": {
+        "model": "hearthandharvest:block/whale_oil_cauldron_blubber3"
+      }
+    },
+    {
+      "when": {
+        "oil": "false",
+        "level": "3"
+      },
+      "apply": {
+        "model": "hearthandharvest:block/whale_oil_cauldron_bubbles3"
+      }
+    },
+    {
+      "when": {
+        "oil": "true",
+        "level": "3"
+      },
+      "apply": {
+        "model": "hearthandharvest:block/whale_oil_cauldron_oil3"
+      }
+    }
+  ]
+}

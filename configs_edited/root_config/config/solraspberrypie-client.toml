@@ -93,4 +93,4 @@
 [tooltips]
 	#Food tooltips: AppleSkin's saturation icons on their own line under the shanks (AppleSkin's own layout).
 	#Off: on the shank row, after the shanks.
-	saturationOwnLine = false
+	saturationOwnLine = true

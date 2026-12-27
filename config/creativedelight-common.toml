@@ -588,3 +588,33 @@
 	#Range: 1200 ~ 1200000
 	rabbitTrapFullChanceTicks = 24000
 
+#Standing fruit trees, wild and planted, keep growing: now and then one branch of 2 or 3 logs with leaves
+#from the end of a log, while their chunk is loaded. A branch only takes air, grass and the tree's own leaves.
+[fruit_tree_growth]
+	#Game days between two branches of one tree.
+	#Range: 1 ~ 365
+	daysPerBranch = 7
+	#A tree with this many logs grows no more branches. 0 = no limit.
+	#Range: 0 ~ 4096
+	largestSize = 0
+	#Sapling drops from the leaves of the trees switched on below, as a part of the usual chance
+	#(0.25 = 75 % fewer, 1 = unchanged).
+	#Range: 0.0 ~ 1.0
+	saplingDropFactor = 0.25
+
+	#Which trees keep growing. Read when the world starts. apple and cherry are Vinery's, the rest Fruits Delight's.
+	[fruit_tree_growth.trees]
+		apple = true
+		cherry = true
+		bayberry = true
+		durian = true
+		fig = true
+		hawberry = true
+		kiwi = true
+		lychee = true
+		mango = true
+		mangosteen = true
+		orange = true
+		peach = true
+		pear = true
+		persimmon = true

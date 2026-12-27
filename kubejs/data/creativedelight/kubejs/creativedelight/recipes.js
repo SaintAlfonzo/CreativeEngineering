@@ -60,7 +60,9 @@ ServerEvents.recipes(e => {
 			R.foodGrinding([Item.of(i.cornmeal, 1).withChance(0.333)], i.t_seeds_corn, e, 'corn_kernels_cornmeal')
 			R.foodGrinding([Item.of(i.cornmeal, 3)], i.corn_kernel_bag, e, 'corn_kernel_bag_cornmeal', { mortar: false })
 			// Corncob: 3 kernels + 0.5 cornmeal on the machines, 3 kernels from the mortar (cutting board 2: corn_delight/recipes.js)
-			R.foodGrinding([Item.of(i.corn_seeds, 3), Item.of(i.cornmeal, 1).withChance(0.5)], i.corncob, e, 'corncob_kernels',
+			// A Corn Husk counts as a cob (merges/dishes #15, S48; was 20% cornmeal)
+			R.foodGrinding([Item.of(i.corn_seeds, 3), Item.of(i.cornmeal, 1).withChance(0.5)],
+				global.CD.on('hearthandharvest') ? [i.corncob, i.corn_husk] : i.corncob, e, 'corncob_kernels',
 				{ mortar: { count: 3, inputs: 1 } })
 		}
 

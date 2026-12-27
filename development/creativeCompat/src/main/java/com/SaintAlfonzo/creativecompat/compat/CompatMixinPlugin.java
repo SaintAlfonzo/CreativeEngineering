@@ -142,6 +142,11 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("CozyCatReplaceDeferMixin", COZY),
 			// Alex's Mobs giant squid never flees cachalot whales (it fights them, mobs/SquidsAndWhales)
 			Map.entry("AmGiantSquidAvoidWhalesMixin", List.of("alexsmobs")),
+			// Alex's Mobs' costly searches run less often (mobs/tweaks #17)
+			Map.entry("AmCaravanCooldownMixin", List.of("alexsmobs")),
+			Map.entry("AmSearchRangeMixin", List.of("alexsmobs")),
+			Map.entry("AmSugarGliderWallMixin", List.of("alexsmobs")),
+			Map.entry("AmPupfishSearchMixin", List.of("alexsmobs")),
 			// Alex's Mobs Fleet-Footed fix, from Raspberry Pie (W2-3); also needs its target's members (fleetFootedMatches)
 			Map.entry("FleetFootedMixin", List.of("alexsmobs")),
 			// Rare Ice from world generation only: no hand insertion into ice (melting.md)

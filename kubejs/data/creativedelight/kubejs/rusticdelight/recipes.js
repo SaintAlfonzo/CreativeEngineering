@@ -72,8 +72,9 @@ ServerEvents.recipes(e => {
 		// soup take it through #forge:raw_fishes/calamari (tags.js).
 		// The cut is the fish family's (CD.food fishSlice, with the bone meal), at Rustic's calamari count of 2.
 		F.fishSlice(i.glowing_calamari, i.glowing_calamari_slice, 2)
-		F.fishCook(i.glowing_calamari, i.cooked_calamari)
-		F.fishCook(i.glowing_calamari_slice, i.cooked_calamari_slice)
+		// Cooked with the plain ones, one recipe each (merges/dishes #15)
+		F.fishCook([i.calamari, i.glowing_calamari], i.cooked_calamari)
+		F.fishCook([i.calamari_slice, i.glowing_calamari_slice], i.cooked_calamari_slice)
 		R.shapeless(Item.of(i.glowing_calamari_roll, 2), [i.glowing_calamari_slice, i.glowing_calamari_slice, i.cooked_rice], e,
 			'glowing_calamari_roll')
 		// Glowing Calamari Crate (creativedelight/members #25): 9 glowing calamari, as Rustic's Calamari Crate
