@@ -375,6 +375,7 @@
 - **Changed:** Fruit tree leaves drop a quarter of the saplings.
 - **Changed:** 3 Blubber in a cauldron over heat boil down to 1 Whale Oil in 48 seconds [Cooking Pot or heated mixer].
 - **Changed:** Teas, juices, sodas, wines and other alcohol fill no hunger [half a shank or more]. Milk drinks and hot chocolate fill 1 shank, Egg Grog and Dread Nog 2.
+- **Changed:** Drinks that can be used when full say "Can be drank when full" [eaten].
 - **Changed:** Warm food raises body temperature by 15, up to 65, and cold food lowers it by 15, down to 35 [1 level]. No food changes it at once.
 - **Changed:** Tooltips of warm and cold food give these numbers and the time.
 - **Changed:** Recipes that differed in one ingredient are one recipe that takes any of them: cans, dried kelp, creamy pastas, rabbit stew, raisins, gnocchi, Field Salad, Kimchi, milk drinks in the Kettle and more.

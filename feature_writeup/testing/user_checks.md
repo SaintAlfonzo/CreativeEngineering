@@ -279,6 +279,7 @@ Each wants your eyes; the readings are the orchestrator's from the pictures ([ru
 ## Cookies and Muffins (baking_and_sweets)
 
 - **CQ-FF-05** creative inventory search for the new items; hover a golden apple, a Golden Roll slice and bread -> each new item shows its copied placeholder sprite (no purple-black missing texture); Boxed Raw Pasta places as a crate-bottom cube; "Can be eaten when full" under the name of the golden apple and the Golden Roll slice, not on bread | `baking/baked-goods #2`
+- **CQ-FF-06** hover a drink that can be used when full (for example a milk bottle) and a golden apple -> the drink reads "Can be drank when full", the apple "Can be eaten when full" | `food-tuning #62`
 
 ## Jams (baking_and_sweets)
 
@@ -2021,4 +2022,3 @@ passed. "(hand look, no shot)" rows are owner hand checks in a client.
 
 - **SQ-SB-09** (by eye): at a fort, tower, camp and boat, note the mix of pillagers, archers, skirmishers and legioners that
   respawn. Do this before any more spawn notes.
-

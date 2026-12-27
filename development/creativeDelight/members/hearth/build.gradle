@@ -7,6 +7,8 @@ plugins {
 }
 
 dependencies {
+    // Creative Delight itself (compile only): the cauldron boiling recipe type, shared with the whale oil cauldron.
+    compileOnly project(':creativeDelight')
     // Farmer's Delight: the creative tab (ModItems.basicItem()), as the other Creative Delight members.
     // flatDir notation: 'local:<file name without -version>:<version>'
     compileOnly fg.deobf('local:FarmersDelight-1.19.2:1.2.4')

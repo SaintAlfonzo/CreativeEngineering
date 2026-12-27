@@ -842,7 +842,7 @@ Owner R12, R19, R22 (plan_food_batch_1119.md wave D). Each part has a `[fats]` s
 
 #### 3.22.1 Whale oil cauldron (`dairy-fats-and-batter #4`, owner 2026-12-26)
 
-Built 2026-12-26: block `hearthandharvest:whale_oil_cauldron` (hearth member `block/WhaleOilCauldronBlock`), recipe
+Built 2026-12-26: block `creativedelight:whale_oil_cauldron` (CD `fats/WhaleOilCauldronBlock`; recipe type `creativedelight:cauldron_boiling`, shared with the sap cauldron), recipe
 `R.cauldronBoiling(whale_oil, glass_bottle, whale_oil_cauldron, 480)` in CD `fats.js` behind `whaleOil`. This is the only
 route (owner, 2026-12-26): no Cooking Pot and no mixer recipe.
 

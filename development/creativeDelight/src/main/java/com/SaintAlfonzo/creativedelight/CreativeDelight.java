@@ -96,6 +96,8 @@ public class CreativeDelight {
 		com.SaintAlfonzo.creativedelight.farm.bucket.WoodenBuckets.register(FMLJavaModLoadingContext.get().getModEventBus());
 		// Whale Oil Lamp (fats/)
 		com.SaintAlfonzo.creativedelight.fats.WhaleOilLamp.register(FMLJavaModLoadingContext.get().getModEventBus());
+		com.SaintAlfonzo.creativedelight.cooking.CauldronBoiling.register(FMLJavaModLoadingContext.get().getModEventBus());
+		com.SaintAlfonzo.creativedelight.fats.WhaleOilCauldron.register(FMLJavaModLoadingContext.get().getModEventBus());
 		// Placeable plain and flavored popcorn boxes (food/seasoning #3), with Corn Delight only
 		com.SaintAlfonzo.creativedelight.food.popcorn.PopcornBoxes.register(FMLJavaModLoadingContext.get().getModEventBus());
 		// Wood composters, one per species (farm/composter/, feature_writeup/composting.md); moved from Creative Common (W2-9)

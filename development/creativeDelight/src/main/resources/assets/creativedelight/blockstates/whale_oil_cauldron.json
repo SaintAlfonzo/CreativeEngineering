@@ -11,7 +11,7 @@
         "level": "1"
       },
       "apply": {
-        "model": "hearthandharvest:block/whale_oil_cauldron_blubber1"
+        "model": "creativedelight:block/whale_oil_cauldron_blubber1"
       }
     },
     {
@@ -20,7 +20,7 @@
         "level": "1"
       },
       "apply": {
-        "model": "hearthandharvest:block/whale_oil_cauldron_bubbles1"
+        "model": "creativedelight:block/whale_oil_cauldron_bubbles1"
       }
     },
     {
@@ -29,7 +29,7 @@
         "level": "1"
       },
       "apply": {
-        "model": "hearthandharvest:block/whale_oil_cauldron_oil1"
+        "model": "creativedelight:block/whale_oil_cauldron_oil1"
       }
     },
     {
@@ -38,7 +38,7 @@
         "level": "2"
       },
       "apply": {
-        "model": "hearthandharvest:block/whale_oil_cauldron_blubber2"
+        "model": "creativedelight:block/whale_oil_cauldron_blubber2"
       }
     },
     {
@@ -47,7 +47,7 @@
         "level": "2"
       },
       "apply": {
-        "model": "hearthandharvest:block/whale_oil_cauldron_bubbles2"
+        "model": "creativedelight:block/whale_oil_cauldron_bubbles2"
       }
     },
     {
@@ -56,7 +56,7 @@
         "level": "2"
       },
       "apply": {
-        "model": "hearthandharvest:block/whale_oil_cauldron_oil2"
+        "model": "creativedelight:block/whale_oil_cauldron_oil2"
       }
     },
     {
@@ -65,7 +65,7 @@
         "level": "3"
       },
       "apply": {
-        "model": "hearthandharvest:block/whale_oil_cauldron_blubber3"
+        "model": "creativedelight:block/whale_oil_cauldron_blubber3"
       }
     },
     {
@@ -74,7 +74,7 @@
         "level": "3"
       },
       "apply": {
-        "model": "hearthandharvest:block/whale_oil_cauldron_bubbles3"
+        "model": "creativedelight:block/whale_oil_cauldron_bubbles3"
       }
     },
     {
@@ -83,7 +83,7 @@
         "level": "3"
       },
       "apply": {
-        "model": "hearthandharvest:block/whale_oil_cauldron_oil3"
+        "model": "creativedelight:block/whale_oil_cauldron_oil3"
       }
     }
   ]

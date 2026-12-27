@@ -1,7 +1,7 @@
 package com.SaintAlfonzo.creativedelight.hearth.block;
 
 import com.SaintAlfonzo.creativedelight.hearth.item.HHItems;
-import com.SaintAlfonzo.creativedelight.hearth.machine.CauldronBoilingRecipe;
+import com.SaintAlfonzo.creativedelight.cooking.CauldronBoilingRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -82,17 +82,12 @@ public class SapCauldronBlock extends AbstractCauldronBlock {
         return recipe == null ? NO_RECIPE_WAIT : recipe.stepTicks();
     }
 
-    static boolean heated(Level level, BlockPos pos) {
-        BlockState below = level.getBlockState(pos.below());
-        return below.is(Blocks.FIRE) || (below.hasProperty(BlockStateProperties.LIT) && below.getValue(BlockStateProperties.LIT));
-    }
-
     /** Fix B6: upstream stops for good if the first tick finds no fire; this keeps checking while there is sap to boil. */
     @Override
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         int sap = state.getValue(SAP_LEVEL);
         if (sap <= 1) return;
-        if (!heated(level, pos) || CauldronBoilingRecipe.of(level, this) == null) {
+        if (!CauldronBoilingRecipe.heated(level, pos) || CauldronBoilingRecipe.of(level, this) == null) {
             level.scheduleTick(pos, this, stepTicks(level));
             return;
         }
@@ -102,7 +97,7 @@ public class SapCauldronBlock extends AbstractCauldronBlock {
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (state.getValue(SAP_LEVEL) > 0 && heated(level, pos) && random.nextFloat() < 0.2F) {
+        if (state.getValue(SAP_LEVEL) > 0 && CauldronBoilingRecipe.heated(level, pos) && random.nextFloat() < 0.2F) {
             level.addParticle(ParticleTypes.BUBBLE_POP, pos.getX() + 0.5D + (random.nextDouble() * 0.6D - 0.3D), pos.getY() + 1.0D, pos.getZ() + 0.5D + (random.nextDouble() * 0.6D - 0.3D), 0.0D, 0.1D, 0.0D);
         }
     }

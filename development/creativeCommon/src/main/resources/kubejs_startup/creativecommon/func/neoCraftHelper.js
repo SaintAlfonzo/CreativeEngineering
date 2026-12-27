@@ -1755,15 +1755,15 @@ global.NCH = {
 
 	// Cauldrons (food.md 3.23). Boiling: a filled cauldron block over heat loses one level per stepTicks; at the last level
 	// one container item takes the output. The block (its fill, levels and art) is Java: hearthandharvest:sap_cauldron and
-	// hearthandharvest:whale_oil_cauldron. Id: <ns>:cauldron_boiling/<idOverride>.
+	// creativedelight:whale_oil_cauldron. Id: <ns>:cauldron_boiling/<idOverride>.
 	//   R.cauldronBoiling(i.syrup, i.glass_bottle, global.blocks.sap_cauldron, 480, e, 'syrup')
 	cauldronBoiling(output, container, cauldron, stepTicks, e, idOverride) {
-		if (!global.has('hearthandharvest', output)) return global.NCH._skip('hearthandharvest', global.has.namespace(output))
+		if (!global.has(output)) return global.NCH._skip('creativedelight', global.has.namespace(output))
 		if (!e) throw new Error('cauldronBoiling called without event object!')
 		var idSuffix = idOverride ?? global.NCH.toId(output, container, "boiling")
 		var ctx = 'cauldronBoiling ' + idSuffix
 		e.custom({
-			type: 'hearthandharvest:cauldron_boiling',
+			type: 'creativedelight:cauldron_boiling',
 			cauldron: String(cauldron),
 			container: global.NCH._itemJson(container, { countMode: 'none', context: ctx + ' container' }),
 			result: global.NCH._itemJson(output, { allowTag: false, context: ctx + ' result' }),

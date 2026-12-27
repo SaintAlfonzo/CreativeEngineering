@@ -5,7 +5,7 @@
 //   blubber       the Alex's Mobs cachalot whale drops 3-6 Blubber; a Knife cuts one into 2 animal fat; it is a
 //                 #forge:animal_fat (soap: Compat other/misc_mods.js)
 //   whaleOil      3 Blubber in a cauldron over heat boil down to 1 Whale Oil, 480 ticks a level, the way sap makes syrup
-//                 (hearth member WhaleOilCauldronBlock; food.md 3.22.1; the only route, owner S47); bottle <-> 250 mB by
+//                 (fats/WhaleOilCauldronBlock; food.md 3.22.1; the only route, owner S47); bottle <-> 250 mB by
 //                 Spout and Item Drain; the fluid is a #forge:lubricant
 //   animalFatOil  2 animal fat + a bottle cook into Cooking Oil (Delightful's animal oil bottle is merged into Cooking
 //                 Oil: swaps/merges_delightful_oil.json)
@@ -28,7 +28,8 @@ ServerEvents.tags('block', e => {
 	if (!global.CD || !global.CD.fats('whaleOil')) return
 	global.tags.add(e, global.blocks.t_mineable_pickaxe, global.blocks.whale_oil_lamp)
 	// both filled cauldrons drop the cauldron to a pickaxe, as the empty one does
-	if (global.CD.on('hearthandharvest')) global.tags.add(e, global.blocks.t_mineable_pickaxe, [global.blocks.whale_oil_cauldron, global.blocks.sap_cauldron])
+	global.tags.add(e, global.blocks.t_mineable_pickaxe, global.blocks.whale_oil_cauldron)
+	if (global.CD.on('hearthandharvest')) global.tags.add(e, global.blocks.t_mineable_pickaxe, global.blocks.sap_cauldron)
 })
 
 ServerEvents.tags('fluid', e => {
