@@ -378,9 +378,10 @@
 - **Changed:** Warm food raises body temperature by 15, up to 65, and cold food lowers it by 15, down to 35 [1 level]. No food changes it at once.
 - **Changed:** Tooltips of warm and cold food give these numbers and the time.
 - **Changed:** Recipes that differed in one ingredient are one recipe that takes any of them: cans, dried kelp, creamy pastas, rabbit stew, raisins, gnocchi, Field Salad, Kimchi, milk drinks in the Kettle and more.
+- **Changed:** Food diversity values calculated again from the current recipes: 249 foods change, 46 new foods get one. Most cookies give 1 or less [2.2].
 - **Changed:** Corn Husk is processed as a Corncob: same yield, same speed.
 - **Changed:** A plain cake takes 2 Frosting and a red berry in every recipe [or 3 Frosting]. By machine a mixer makes it [Spout].
-- **Changed:** Grizzly bears look for beehives, and gorillas for leaves, up to 16 blocks away [32]. Elephants, gorillas and sugar gliders cost less server time.
+- **Changed:** Grizzly bears look for beehives, and gorillas for leaves, up to 16 blocks away [32]. Elephants and gorillas cost less server time.
 
 ## Settings and Fixes <!-- icon: minecraft:cake -->
 

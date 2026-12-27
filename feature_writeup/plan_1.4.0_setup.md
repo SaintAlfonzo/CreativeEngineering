@@ -274,3 +274,11 @@ test ids, owner looks, unbuilt lines, jars not installed, disk cleared, and whet
   furniture items without a replacement; fixed and passed (`performance-and-server #60`). Final dump r1225end (28 of 28, normal world)
   installed; against the baseline of 2026-12-24 nothing went missing except what the plan or a ruling removed. `check_all.py` and
   `check_all.py --docs` pass; every built jar is installed.
+- 2026-12-26: follow-up S27 to S49 built and installed (`e674aa9c4`): `temperature #174`, `brewin-port #4`, `alcohol/vineryport #28`,
+  `dairy-fats-and-batter #4`, `mobs/tweaks #17`, `tooling/generators-and-tests #8`, `pack/server #35`, `merges/dishes #15`,
+  `dish-merges #2`, `#3` (slicing only) and `#4`. Defaults A18 to A27.
+- 2026-12-27: follow-up tested ([run doc](testing/scratch_run_2026-12-26.md)): its server rows, 117 older rows near the changes, 19 client
+  rows and the performance plan `followup`. Faults found and fixed: "Intoxicating Drink" missing on drinks without hunger, Cold Sweat's own
+  line on the Soul Sprout, the pack's settings file still on the plus and minus scale. Open: `canning #28` and
+  `performance-and-server #61`. Dump `pack-2026-12-27` installed; the diversity table and drink list (S31) come from it.
+- 2026-12-27: not built: sandwiches, wraps and toast taking slices, garlic bread slicing (breads-and-dough #3 to #10 rule on them).

@@ -83,15 +83,15 @@ do {"macro": "clean_shot_end"}
 @client true
 @feature cold_sweat
 @commands tooltip text of a warm meal, a cold one, a spicy one and the Soul Sprout
-@pass warm "When consumed: +15 body temp, up to +15 (3:00)", cold "-15 ... down to -15", Soul Sprout "toward +17.5 (0:15)" (the pack client unit PLUS_MINUS: distance from comfortable; 65, 35 and 67.5 on the 0 to 100 scale); no Cold Sweat line of its own
+@pass warm "When consumed: +15 body temp, up to 65 (3:00)", cold "-15 ... down to 35", Soul Sprout "toward 67.5 (0:15)" (the pack shows the 0 to 100 scale); no Cold Sweat line of its own
 @fails TempTooltips, TempTooltip, SproutTooltip, clothing_tooltips.js
 @from temperature #174
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot"}
 do {"wait": "jei"}
-do {"tooltip_text": "farmersdelight:beef_stew", "expect": "When consumed: \\+15 body temp, up to \\+15 \\(3:00\\)"}
-do {"tooltip_text": "farmersdelight:melon_popsicle", "expect": "When consumed: -15 body temp, down to -15 \\(3:00\\)"}
-do {"tooltip_text": "cold_sweat:soul_sprout", "expect": "body temp toward \\+17\\.5 \\(0:15\\)"}
+do {"tooltip_text": "farmersdelight:beef_stew", "expect": "When consumed: \\+15 body temp, up to 65 \\(3:00\\)"}
+do {"tooltip_text": "farmersdelight:melon_popsicle", "expect": "When consumed: -15 body temp, down to 35 \\(3:00\\)"}
+do {"tooltip_text": "cold_sweat:soul_sprout", "expect": "body temp toward 67\\.5 \\(0:15\\)"}
 do {"tooltip_text": "delightful:coconut_curry", "expect": "Spicy"}
 do {"screen": "inventory"}
 do {"wait": 10}
@@ -241,7 +241,7 @@ do {"tooltip": "felsic_gear:felsic_helmet"}
 shot tooltip_felsic_helmet
 do {"screen": "close", "allow_fail": true}
 do {"macro": "clean_shot_end"}
-look CSW-75: the three tooltip shots show the pack unit (plus and minus, 0 = comfortable)
+look CSW-75: the three tooltip shots show the 0 to 100 scale (50 = comfortable)
 
 ## CQ-RSP-24 | Kettle page: Sea Pickle Tea is one recipe whose juice changes between the two; the milk drinks are one recipe each
 @group client

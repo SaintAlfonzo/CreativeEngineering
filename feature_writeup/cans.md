@@ -19,7 +19,7 @@ picture, the current numbers, and the canned golem dye in full.
   slice values) shipped with 1.1.01 (deep scan 2026-11-02; was: built but not shipped). CN-01 to CN-06 are new; rows for the grid can guard: SQ-CNP-01 (CP-24, server), CQ-CNP-01 (CP-23, grid craft); the rest of the tests stay in food.md (FO-),
   can_parity.md (CP-) and plan_1.0.4.md (R4-07). Findings F1 to F4 (section 4); the open decisions are can
   parity's (`Want = ?` cells, values) and food tuning's D1 to D6.
-- **Knobs:** `[canning]` in `config/creativeengineering-common.toml` (`enabled`, `emptyCanChance` 0.7,
+- **Knobs:** `[canning]` in `config/creativedelight-common.toml` (`enabled`, `emptyCanChance` 0.7,
   `crushedCanChance` 0.25, `emptyCanItem`, `crushedCanItem`; live); `can_servings.json` (`/reload`);
   `can_types.json` via `python3 tools/gen_can_types.py` (new items: restart).
 

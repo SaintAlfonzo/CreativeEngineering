@@ -371,7 +371,7 @@ def run_scenario(run, srv, gid, sc, ctx, attempt):
 		if sc.get("probe"):
 			# scene checks after the window (round 2, r1207): each command's reply kept, first 1500 chars
 			row["probe"] = [[c, srv.cmd(c).strip()[:1500]] for c in as_list(sc["probe"], ctx)]
-			# fu_probe jobs that did not run, did not finish or failed: the MSPT then measures an idle scene (fucheck, 2026-12-27)
+			# fu_probe jobs that did not run, did not finish or failed: the MSPT then measures an idle scene
 			bad = [m.group(0) for _, r in row["probe"] for m in re.finditer(r"^\S+ \S+ n=(\d+)/(\d+) fails=(\d+)", r, re.M)
 				   if m.group(1) != m.group(2) or m.group(3) != "0"]
 			if bad:

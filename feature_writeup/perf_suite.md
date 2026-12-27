@@ -246,7 +246,11 @@ the night-mob half is G03b). PFS-05 is the g1 run.
 - [x] **PFS-05 general run:** *(PASSED 2026-10-28, run g1: every row ok, G02 5.55 ms; G09 rerun in g1s after the group S fix)* `perf_suite.py run general g1` end to end -> every G row `ok` or a triaged ending;
   `report g1` writes `summary.md`; the G02 idle reading matches perf.md 12.1 (about 5-6 ms on a fresh world).
 
-## 8. Proposed: cooking and farming scenarios (C-), owner veto pending
+## 8. Cooking and farming scenarios (C-)
+
+The owner picked C02, C04, C12, C14, C17, C23 and C26 (2026-12-26); they are in `plans/followup.py`, run fu1 of 2026-12-27, results in
+[perf_followup_results.csv](audits/2026-12-24/perf_followup_results.csv), read in [scratch_run_2026-12-26.md](testing/scratch_run_2026-12-26.md) 3f.
+The rest of this list is not built.
 
 Vetoed 2026-10-28 (ids not reused): C15, C16 (Create / AE2 engineering).
 
@@ -283,7 +287,9 @@ probes) does the setup that commands can't.
 | C27 | Storage Delight and repacked storage: 100 cabinets full of food, hoppers pulling | Container block entities |
 | C28 | Moobloom and mooshroom herds: 100 mooblooms placing flowers | Moobloom flower placement |
 
-## 9. Proposed: world interaction scenarios (W-), owner veto pending
+## 9. World interaction scenarios (W-)
+
+Built and run with section 8: W04, W11 to W14, W18, W19 and W20. The rest of this list is not built.
 
 Vetoed 2026-10-28 (ids not reused): W05 to W07 (Create, AE2, IE), W08 (pipes and barges), W22 (CC computers), W23 (Pneumaticcraft drones), W24 (Botania). No engineering-mod scenarios.
 
@@ -351,11 +357,14 @@ The queue in `scratch_queue.md` (removed 2026-12-01) runs first. Read 2026-10-28
 | `tools/perf/suite/rcon.py`, `ticklog.py`, `builders.py` | RCON client, tick log reader and window stats, command builders |
 | `tools/perf/suite/plans/general.py` | the G- scenarios |
 | `tools/perf/suite/plans/passthrough.py` | the PT- scenarios (5.1) |
+| `tools/perf/suite/plans/followup.py` | the C- and W- scenarios picked 2026-12-26, Alex's Mobs one by one, and an old against new jar set (`PERF_JARS`) |
+| `tools/perf/suite/probes/fu_probe.js` | player actions inside the server tick (`/fu job`, `/fu stat`); the suite logs `PROBE WARNING` when one did not run |
 | `tools/perf/suite/selftest/` | offline self-test and the fake server |
 | `perf/suite/<run>/` (untracked) | state, results, runner log, tick logs, JFR windows, census, endings |
 
 ## 12. History
 
+- 2026-12-27: plan `followup` run (fu1, fu1old, fu1new): 53 scenarios, no failure; loot piles and the cooking table are the two costs found.
 - 2026-10-28 night: run g1 (baseline): G02 5.55, G03a 18.5, G04 50.1 ms (four spread bots reach the budget), G12
   no drift but heap floor 5.4-5.8 GB of 6 GB with 1.7 s GC-pause ticks; group S animal fix, G09 rerun g1s 16.2 ms.
 - 2026-10-28 night: live tests PFS-01 to -04 PASS; bots now move their chunk tickets from the server tick (bug: a bot

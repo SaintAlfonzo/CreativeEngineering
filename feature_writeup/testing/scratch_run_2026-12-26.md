@@ -18,7 +18,7 @@ Horizons is off except where a row needs it.
 | r1226g | 47 of the older rows near the changes, 8 boots | 37 PASS, 10 BATCH-FAULT (3c) |
 | r1226h | The other 70 older rows and the 10 repaired ones, 12 boots, 2026-12-26 23:55 to 2026-12-27 00:59 | 73 PASS, 7 to repair (3d) |
 | r1226i | Those 7 repaired | 7 PASS, 01:15 |
-| r1226k | Client: 15 rows, then 3 settings starts, then 5 rows again (3e) | 18 rows PASS; the Kettle bar tooltip (CQ-RSP-02) once more (3e) |
+| r1226k | Client: 15 rows, then 3 settings starts, then 5 rows again (3e) | all 19 rows PASS (3e) |
 
 ## 2. Run notes
 
@@ -98,23 +98,59 @@ suspicion in drinks #22.
 15 client rows (01:18 to 01:28), three client starts on one server for the settings a player keeps (01:44 to 01:55), then
 the rows that failed or were faulty, again on the fixed jars.
 
-Two faults of this follow-up's own tooltip work, both fixed (Creative Brewing and Creative Atmosphere installed 01:37):
+Three faults of this follow-up's own tooltip work, all fixed (Creative Brewing and Creative Atmosphere installed 01:37):
 
 - Most drinks have no hunger now, and Quark writes no word on such food, so there was nothing to replace with
   "Intoxicating Drink". The line is now added when Quark's word is missing (CQ-AL-01, CQ-HH-107).
 - Soul Sprout kept Cold Sweat's own "When Consumed" line under ours: both listeners ran at the last priority and Cold
   Sweat's came second. Ours is registered later now (CQ-CSW-251).
 
-Test faults: CSW-75 and CQ-CSW-251 expected the 0 to 100 unit where the pack shows plus and minus; CQ-RSP-02 asked for a stack
+- The pack's own settings file for Creative Atmosphere was missing, so the old `creativeelements-client.toml` was carried over with the plus and
+  minus scale: food showed "up to +15" instead of "up to 65". `config/creativeatmosphere-client.toml` added (04:33) and CQ-CSW-251,
+  CSW-75 and CSW-42b run again on it.
+
+Test faults: CQ-RSP-02 asked for a stack
 of 3 water bottles, which the game refuses, so the hand was empty; the first two tries of the settings starts lost the changed key to
 the launcher (it rewrites `options.txt`; `--option` and `--keep` are new) and met a copy saved by the try before.
 
-## 4. To resume
+The dump of 2026-12-27 (r1226dump, baseline `pack-2026-12-27`) gave the diversity table of ruling S31 (46 new foods, 249 changed) and
+the food diary drink list; Creative Delight installed 02:33, CQ-RPI-128 PASS. Left for a look by hand: the tooltip of the Kettle's tank bar
+(RSP-09), which the harness does not trigger.
 
-1. The older rows are done (3c, 3d).
-2. Client, run r1226k (`batches/r1226/client_run.sh rows`, then `settings`): `tools/scratch_query/batches/r1226/client.qb` and `client_older.qb`; settings1, settings2 and settings3 with `qrun.py pair`.
-3. Rebuild and install Creative Delight (a comment changed since the installed jar).
-4. `/dumpall`, `tools/food_diversity.py`, `tools/gen_sol_drink_blacklist.py`.
-5. Performance, last and alone: plan `followup`; the "before" Compat jar (new jar without the four mob mixins) is
-   `perf/runs/r1226/amb/creativecompat-1.1.0.jar`.
-6. `check_all.py`, `check_all.py --docs`, row statuses, plan close-out.
+## 3f. Performance: plan `followup` (runs fu1, fu1old, fu1new; 2026-12-27 02:36 to 04:30)
+
+53 scenarios in three boots, all at 20 ticks per second except the hoe harvest (18.6). Every number:
+[perf_followup_results.csv](../audits/2026-12-24/perf_followup_results.csv). An idle scene takes 11.2 to 11.5 ms. A short trial first showed
+every scripted action count at 0 (a script fault in the probe, fixed); the suite now logs `PROBE WARNING` when an action did not run.
+
+**Alex's Mobs changes, old jar against new jar** (the same Creative Compat with and without the four mob mixins; empty pens 11.48 ms):
+
+| Mobs | Old mean | New mean | Old p95 | New p95 |
+|---|---|---|---|---|
+| 20 elephants, half behind a wall | 22.95 | 14.28 | 32.66 | 27.94 |
+| 20 gorillas, half behind a wall | 13.65 | 11.83 | 15.75 | 13.64 |
+| 20 grizzly bears | 12.50 | 11.92 | 22.13 | 13.48 |
+| 40 sugar gliders | 12.17 | 12.18 | 13.01 | 12.92 |
+| 40 leafcutter ants | 12.48 | 12.50 | 13.53 | 13.74 |
+| giant squid and cachalot whales | 12.23 | 12.47 | 13.88 | 13.98 |
+| pupfish pool search | 10.98 | 10.79 | 27.03 | 23.37 |
+
+Elephants cost about a quarter of what they did, gorillas a sixth, and the grizzly spikes are gone. Gliders, ants, squid and the pupfish search show
+no clear difference (the squid change was already in the old jar).
+
+**What costs something:**
+
+- Loot on the ground: about 2,000 stacks after a 64 x 64 harvest cost 40 ms per tick with nobody doing anything. Nearly all of it is
+  vanilla: each item checks every tick whether it is stuck in a block or another entity. TODO `performance-and-server #61`.
+- Opening the cooking table over 1,000 foods in counters: 76 ms, at most 164 ms, each time.
+- 10 void worms: +6.7 ms (293 parts). Bone serpents: +2.6 ms. The other never measured Alex's Mobs: under 1.2 ms for ten.
+- A raid on a village of 40: +7.8 ms. A dimension change: 43 ms on average, 111 ms at most.
+- Cheap: 4,096 crops, soils and compost, season changes, a village at work, weathering blocks, Lootr chests, ore excavation.
+
+**Not measured:** the iron farm (no golem ever came with the village's own villagers), Ore Excavation's packets to a client, Minecraft Comes Alive's own
+buildings, fruit trees and vines among the crops.
+
+## 4. Open after this run
+
+- `canning #28`: cans that vanish about twice as often as configured (SQ-FO-30); next step is in the row.
+- The Kettle's tank bar tooltip by hand (RSP-09).
