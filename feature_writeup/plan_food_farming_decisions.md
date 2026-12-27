@@ -53,12 +53,12 @@ OC1, WC1, HH1 and CK1 were answered 2026-12-05 (owner); rulings in [plan_1.3.1.m
 - **FM16** (`mobs/bees #2`): design of the anchored bee hive. Rec: bees that die respawn in their hive the next day, and
   bees in a crafted hive get a random name. Alt: drop. Answer:
 
-- **FM18** (`farming/wild-crops #1`): exact rates for the rulings in plan 4.22, as inside-biome attempts per 1000
-  chunks. Rec: pumpkin 83, broccoli and cauliflower 33, garlic 10, tea 67, morel / inky cap / colonies a quarter of now,
-  mint 16, the five rare trees 25, rice and corn about 6 per 1000 world-wide (inside 200 and 91), sugar cane rivers 83
-  with beaches and swamps unchanged at 1000. Jungle rivers: rice and cane at 167 in the jungle biomes and
-  `terralith:warm_river`; plain `minecraft:river` stays at 83. Alt: rice and corn 68 inside (4x carrot); a placement
-  check for a jungle next to the river (Java) instead of the warm river. Answer:
+- **FM18** (`farming/wild-crops #1`): exact rates and biomes for the rulings in plan 4.22, as inside-biome attempts per
+  1000 chunks. Rec: melon 83, pumpkin 42, broccoli / cauliflower / cabbage 33, garlic and onion 10, oats and corn 91,
+  rice 200, tea 67, morel / inky cap / colonies 100, huge morel and huge inky cap 25, mint 16, the five rare trees 25,
+  sugar cane plain rivers 83 and jungle rivers 167, beaches and swamps 1000. Broccoli, cauliflower and cabbage all take
+  cabbage's beach and cliff rule (alt: all take `temperate grassy !swamp`). Rice adds the coasts that are not snowy.
+  Answer:
 - **FM17** (no row): [crop_yields.md](crop_yields.md) says Fortune is stripped from 77 crop tables, the boot log of run
   r1204w says 71. Rec: the agent counts the tables and fixes whichever is wrong. Alt: leave it. Answer:
 

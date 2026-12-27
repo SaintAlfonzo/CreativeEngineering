@@ -960,9 +960,13 @@ are picked.
   trees.
 - Wild rice and corn: raise to 4x wild crops like potato and carrot.
 - Sugar cane: rivers lower (about half vanilla), beaches and swamps higher.
-- Wild rice and sugar cane both spawn in jungle rivers, at about the vanilla sugar cane rate (1 in 6 chunks, 167 inside).
-  No biome is a jungle river (rivers are `minecraft:river` or `terralith:warm_river` whatever surrounds them); how to
-  place them there is in FM18.
+- Sugar cane in jungle rivers, at about the vanilla sugar cane rate (167 inside). Java requires a jungle by the river
+  for that spawn (no biome is a jungle river).
+- Wild rice grows only on coasts or in warm wet ground (also asked in jungle rivers).
+- Huge morel and huge inky cap: rare next to the common giant mushrooms.
+- Onion: up to the other plain crops. Oats: up to corn's rate.
+- Melon: half its current rate; pumpkin follows at half of melon.
+- Broccoli, cauliflower and cabbage share their biomes (one kind of crop).
 - Nether and End wild crops wait for their biome work.
 
 ## Build plan: 1.4.0 cooking, for a runner (2026-12-27)
