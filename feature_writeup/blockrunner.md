@@ -585,8 +585,9 @@ Run Speed line instead). No line below the growth rule (except on a young crop, 
 
 **Performance** (plan 7). Budget accepted for now: under 1 microsecond per entity-tick in the dense field and the web
 cube; under 0.5 ms added mean tick time at 500 affected entities. Since 2026-11-15 (plan_post_scratch_1115b.md C)
-counts are 4 or 6 cells and baked into the chunk, so after the first entity a counted cell is a map lookup; new
-numbers pending (SQ-PTH-25c, SQ-PTH-28c). Tools:
+counts are 4 or 6 cells and baked into the chunk, so after the first entity a counted cell is a map lookup. Both budgets
+met: 391 ns field and 381 ns web cube (SQ-PTH-25, 2026-12-12), at most 0.2 ms added in any scene (perf runs pt3 and pt4,
+2026-12-27, [perf_suite.md](perf_suite.md) 5.1). Tools:
 - `/cdevbench passthrough [calls]` (Creative Devtools, dev-only, op 3): fixtures near the build limit above the
   caller (16x16 ripe wheat field, a sparse field, a 5x5x5 web cube, a lone carrot, air), 12 cases (ring and cube
   counts, entity ticks in air, lone crop, field middle, sparse field, web cube middle, a horse over 2x2 field cells,
@@ -594,8 +595,8 @@ numbers pending (SQ-PTH-25c, SQ-PTH-28c). Tools:
   path clip; the field, web cube and horse cases empty the per-tick count cache before each call), median and p99 of 20 batches, to chat and
   `kubejs/exported/perf/passthrough_bench.json`; blocks restored after. `/cdevbench passthrough enabled <bool>` sets
   the master switch, saves and re-sends it (used by the suite).
-- Perf suite plan `tools/perf/suite/plans/passthrough.py` (group P, PT00 to PT06, each scene `a` on and `b` off on
-  twin sites): 200 cows in a 32x32 corn field, 50 farmer villagers in a wheat field, 100 zombies in a 9x9x5 web block,
+- Perf suite plan `tools/perf/suite/plans/passthrough.py` (group P, PT00 to PT06, each scene
+  on and off): 200 cows in a 32x32 corn field, 50 farmer villagers in a wheat field, 100 zombies in a 9x9x5 web block,
   500 items thrown into webs, 100 arrows a second into a 9x9x9 web block, a bot walking a corn strip.
 - `[debug.passthrough] timing` (Compat, off): every 200 ticks one `[passthrough-timing]` line per side (server and
   client separately): hook calls, total and longest time, entity-ticks inside a tier block and the peak per tick,

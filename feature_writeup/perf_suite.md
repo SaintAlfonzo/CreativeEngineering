@@ -196,17 +196,31 @@ setup. View distance 10, simulation distance 8, `-Xmx6G`, JFR on, as shipped.
 | G12 | N | Soak: two bots for 45 min; 5-minute slices show MSPT drift and the heap floor trend (leaks, the G1Full spiral of perf.md 7) | 60 / 2700 s |
 | G01b | N | Restart of the same world, twice | |
 
-### 5.1 Pass-through blocks (PT-, built 2026-11-15; run pt2 2026-11-15 over budget, no rerun after the fix)
+### 5.1 Pass-through blocks (PT-, run 2026-12-27: pt3 and pt4, within budget)
 
 Plan `tools/perf/suite/plans/passthrough.py`, group P (flat lab, `enable-command-block`, `randomTickSpeed 0`), for
-[plan_passthrough.md](plans_archive/plan_passthrough.md) 7.2 and [blockrunner.md](blockrunner.md) 3.10. Every scene runs twice on
-twin sites: `a` with `[surface.passthrough] enabled = true`, `b` with false, switched over RCON by
-`cdevbench passthrough enabled <bool>` (Creative Devtools, so Devtools and the Compat jar with the pass-through tags
-must be in the scratch server's mods). PT00 baseline; PT01 200 cows in a 32x32 corn field; PT02 50 farmer villagers in
-a wheat field with composters; PT03 100 zombies in a roofed 9x9x5 web block; PT04 500 items thrown into a web slab;
-PT05 100 arrows a second (five repeating command blocks) into a 9x9x9 web block; PT06 a bot walking a 16x96 corn strip
-(one `pbot path` target, so a line, not circles); PT99 switches the system back on. Budget: each `a` minus its `b`
-under 0.5 ms mean tick time. Run: `perf_suite.py run passthrough pt1` (about 40 min), queue row SQ-PTH-28.
+[plan_passthrough.md](plans_archive/plan_passthrough.md) 7.2 and [blockrunner.md](blockrunner.md) 3.10. Every scene is measured
+with `[surface.passthrough] enabled` on and off (`cdevbench passthrough enabled <bool>`, Creative Devtools). PT01 to PT03 keep
+one herd and switch in place, on, off, on, off; the others use a fresh site per window. Each row's probe repeats the
+switch, four block corners and the mob or item count. Budget: under 0.5 ms added mean tick time.
+
+| Scene | On | Off | Added ms | Run |
+|---|---|---|---|---|
+| PT01 200 cows in a 32x32 corn field | 18.07, 17.89 | 17.96, 17.91 | 0.0 | pt4 |
+| PT02 50 farmer villagers in a wheat field | 13.86, 13.66 | 13.59, 13.58 | +0.2 | pt4 |
+| PT03 100 zombies in a roofed 9x9x5 web block | 14.06, 13.60 | 13.66, 13.99 | 0.0 | pt3 |
+| PT04 500 items thrown into webs | 12.39, 12.08 | 13.13, 13.47 | -1.1 | pt3 |
+| PT05 100 arrows a second into a 9x9x9 web block | 40.38 | 44.06 | -3.7 (one window each) | pt3 |
+| PT06 a bot walking a 16x96 corn strip | 9.92 | 9.89 | 0.0 (one window each) | pt3 |
+
+- The empty scene takes 10.3 ms. No failure; every block, count and switch check passed.
+- Cows: the pass-through code itself takes about 1.7 ms (0.6 of it the outline test, `PassThrough#touchesOutline`), and the
+  slowed cows' movement takes 1.3 ms less, so the net is about zero.
+- pt3's own PT01 and PT02 windows are not used: the herd was still settling, and other work on the machine took the load to 13.
+- pt2 (2026-11-15: cows +0.57, items +3.17) is void: it built before its chunks were loaded, had no scene checks, and its
+  empty scene read 2.5 ms against 10.3 in every other run.
+
+Run: `perf_suite.py run passthrough NAME` (about 45 min).
 
 ### 5.2 Loot piles (IP, built and run 2026-12-27: ip1 and ip2, results in [plan_item_piles.md](plan_item_piles.md))
 

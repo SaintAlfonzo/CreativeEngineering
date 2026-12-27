@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-27 12:56
+Updated: 2026-12-27 14:08
 State: idle
 Runner: -
 ETA: -
 Phase: done
-Run: ip2 finished 2026-12-27 12:56: ip2 perf suite lootpiles: see plan_item_piles.md
+Run: pt3 finished 2026-12-27 14:08: pt3 and pt4 perf suite passthrough: perf_suite.md 5.1
+Previous: ip2 finished 2026-12-27 12:56: ip2 perf suite lootpiles: see plan_item_piles.md
 Previous: ip1 finished 2026-12-27 11:57: ip1 perf suite lootpiles: 17 windows, no failure
 Previous: r1226i finished 2026-12-27 01:14: 2/2 steps done; qrun.py drive status r1226i
 Previous: r1225a finished 2026-12-24 21:51: r1225a finished: baseline client dump, 27/28 server dumps and all client dumps; dumpclimatecaves needs a normal world
