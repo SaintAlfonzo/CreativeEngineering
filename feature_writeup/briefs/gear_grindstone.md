@@ -6,14 +6,14 @@ Reserved: behavior described here, no code copied), the Forge 43.3.9 grindstone 
 installed Pollen, Supplementaries, Moonlight and Etched jars. Nothing was run in game.
 
 **Plan (owner, 2026-12-26):** do not add the jar. Build our own sneak + right-click repair on the grindstone: free up to
-1/3 durability, with a material up to 2/3. Grinding strips enchantments and enchant colors. Rules in section 3; planned
-only, no code yet.
+1/3 durability, with a material up to 2/3. Enchanted items are refused until ground clean in the grindstone screen.
+Rules in section 3; planned only, no code yet.
 
 ## 1. What Better Grindstone does
 
 | # | Feature | Behavior in the code | Difficulty to build ourselves | Verdict |
 |---|---|---|---|---|
-| F1 | Sneak + right-click repair, swords and axes | Main-hand item with less than 30% durability left gains 10% of max per click, free. It stops at 30% left or more, so it never ends above 40% | Easy: one right-click handler | Build, with our own caps and stripping (R1, R4) |
+| F1 | Sneak + right-click repair, swords and axes | Main-hand item with less than 30% durability left gains 10% of max per click, free. It stops at 30% left or more, so it never ends above 40% | Easy: one right-click handler | Build, with our own caps (R1), enchanted items refused (R6) |
 | F2 | The same for every damageable item | Behind gamerule `grindstoneRepairTools`, off by default. Swords and axes ignore the gamerule | Easy: a config key instead of a gamerule | Build as a gamerule (R3) |
 | F3 | Ignore tag `grindstone_ignore` | **Does nothing.** The jar ships the tag (wooden sword, wooden axe) but no class reads it | Easy: one tag check | Build, working |
 | F4 | Crit particles and grindstone sound | On each repair | Trivial | Build |
@@ -50,28 +50,31 @@ Worked example, iron sword (250 durability), from 1 left:
 | 3 | 76 | 158 |
 | 4 | 83 (cap) | 166 (cap) |
 
-### Defaults filled in (change any of them)
+### Details (owner, 2026-12-26)
 
-- **The repair click strips too.** An enchanted sword loses its enchantments on the first click that repairs it. A click that
-  repairs nothing (already at the cap) changes nothing and uses no material.
-- **Free cap:** rounded down to stay just under 1/3. Burning a tool gives nuggets below 1/3 and a whole ingot from 1/3 up
-  (`item-physics #12`), so a free repair to exactly 1/3 would make metal from nothing. The 2/3 cap has no such gain.
-- **Above 1/3 with the wrong or no material:** nothing happens.
-- **Gamerule:** `grindstoneRepairsAll`, off by default. **Ignore tag:** `creativeequipment:grindstone_ignore`, empty; blocks
-  the sneak-click repair only.
-- **Items without a repair material** (bow, fishing rod, shears): free repair only, with the gamerule on.
-- **Armor trims and added attribute modifiers stay**, since R4 does not name them.
-- **Anvil repair cost** resets, as the grindstone screen already does.
+| # | Rule |
+|---|---|
+| R6 | The sneak-click refuses an item with a non-curse enchantment and shows a hotbar message: "Grind off enchantments first". No durability, material or enchantment changes. An item with only curses is repaired and keeps them |
+| R7 | The free cap stays just under 1/3: burning a tool gives nuggets below 1/3 and a whole ingot from 1/3 up (`item-physics #12`), so exactly 1/3 would make metal from nothing |
+| R8 | Gamerule `grindstoneRepairsAll`, off by default |
+| R9 | Items without a repair material (bow, fishing rod, shears): free repair only, with the gamerule on |
+| R10 | Nothing beyond enchantments and rune colors is removed: armor trims and added attribute modifiers stay |
+| R11 | Item tag `creativeequipment:grindstone_ignore`, empty; blocks the sneak-click only, not the grindstone screen |
+| R12 | A repair click resets the anvil repair cost, as the grindstone screen does |
+| R13 | Players only: fake players (Create deployers and other machines) are ignored |
+
+Follows from these, not asked: the message shows only when the click would otherwise repair (right item, under its cap); a
+repair click removes a rune color left on an unenchanted item (R4); a click at the cap changes nothing and uses no material.
 
 ### Build steps
 
 | Step | Work | Difficulty |
 |---|---|---|
 | 1 | Pure repair math (current, max, has material -> new durability) with a headless test | Easy |
-| 2 | Right-click handler in Creative Equipment `gear/`. It must cancel the click on both sides whenever it repairs: with planks or cobblestone in the other hand, an uncancelled click places the block on the grindstone | Easy |
+| 2 | Right-click handler in Creative Equipment `gear/`. It must cancel the click on both sides whenever it repairs or refuses: with planks or cobblestone in the other hand, an uncancelled click places the block on the grindstone | Easy |
 | 3 | Metal check: the item accepts something from `forge:ingots` as its anvil repair item, so `global.tuneTools` `repairWith` values and new mods work without a list; cache per item, clear on tag reload | Easy |
-| 4 | One shared strip function (non-curse enchantments, `quark:RuneAttached`, `quark:RuneColor`, repair cost), used by the click and by a mixin on the grindstone screen's own strip step (`GrindstoneMenu.removeNonCurses`). Never wipe all item data: that deletes stored contents | Easy to medium |
-| 5 | Gamerule, ignore tag, sound and particles, lang | Easy |
+| 4 | Remove `quark:RuneAttached` and `quark:RuneColor`, in the click and in a mixin on the grindstone screen's own strip step (`GrindstoneMenu.removeNonCurses`), which already handles enchantments. The click also resets the repair cost. Never wipe all item data: that deletes stored contents | Easy to medium |
+| 5 | Gamerule, ignore tag, enchantment check with its hotbar message, fake player check, sound and particles, lang | Easy |
 | 6 | JEI info, tooltip and loading tip (`tooltips #26`) | Easy |
 
 Overall: easy to medium. Repairing by click avoids the grindstone screen, where Pollen cancels the result for any plain
@@ -79,7 +82,7 @@ material before Forge's grindstone event fires, and where taking the result empt
 
 ## 4. Decisions
 
-None open; the owner answered D1 to D6 on 2026-12-26 (section 3).
+None open; the owner answered D1 to D6 and the details on 2026-12-26 (section 3, R1 to R13).
 
 ## 5. Tests (drafted, ids given when built)
 
@@ -90,8 +93,12 @@ None open; the owner answered D1 to D6 on 2026-12-26 (section 3).
 - [ ] **Gamerule off:** diamond sword, stone axe, iron pickaxe, iron helmet, bow -> no repair, no material used.
 - [ ] **Gamerule on:** the same items repair; the bow only to the free cap.
 - [ ] **Other hand:** wooden sword with planks, gamerule on -> repaired, no plank block placed.
-- [ ] **Stripping:** named sword with Sharpness, Curse of Vanishing and a rune color -> name and curse kept, the rest gone, by
-  click and in the grindstone screen.
+- [ ] **Enchanted refused:** worn sword with Sharpness, ingot in the other hand -> hotbar message, sword and ingot unchanged.
+- [ ] **Curse only:** worn sword with only Curse of Vanishing -> repaired, curse kept.
+- [ ] **Screen strips:** named, trimmed armor with Protection, a curse and a rune color, in the grindstone screen -> name, trim
+  and curse kept; Protection and rune color gone.
+- [ ] **Anvil cost:** worn sword with a raised anvil cost, one repair click -> cost back to the start.
+- [ ] **Deployer:** a deployer holding a worn iron sword, facing a grindstone -> no repair.
 - [ ] **Contents:** a damageable item with stored contents or dye, gamerule on -> contents and dye kept.
 - [ ] **Ignore tag:** a tagged sword -> no click repair.
 - [ ] **Unchanged:** combining two worn pickaxes; enchanted golden apple; removing an album cover; plain right-click opens the
