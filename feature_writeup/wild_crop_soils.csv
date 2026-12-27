@@ -1,6 +1,6 @@
 family,crop,spawn_ground,note
 meadow,Adzuki Beans,grass block or grass-like soil,Melons get nothing on mangrove mud
-meadow,Melon,grass block or grass-like soil,Melons get nothing on mangrove mud
+meadow,Melon,"grass block or grass-like soil, or mud",
 meadow,Pumpkin,grass block or grass-like soil,Melons get nothing on mangrove mud
 meadow,Sweet Berries,grass block or grass-like soil,Melons get nothing on mangrove mud
 meadow,Blueberry,grass block,jungle grape feature ground not read
@@ -29,9 +29,9 @@ dirt,Sweet Potato,#minecraft:dirt,
 dirt,Tea,#minecraft:dirt,
 dirt,Zucchini,#minecraft:dirt,
 dirt,Mini Melon,#minecraft:dirt,
-shore,Cabbage,sand or dirt,"stone cliffs give none; gravel is neither, so stone turned to gravel would still give none"
-shore,Sea Beet,sand or dirt,"stone cliffs give none; gravel is neither, so stone turned to gravel would still give none"
-shore,Turnip,sand or dirt,"stone cliffs give none; gravel is neither, so stone turned to gravel would still give none"
+shore,Cabbage,"sand, dirt or gravel",bare stone gives none
+shore,Sea Beet,"sand, dirt or gravel",bare stone gives none
+shore,Turnip,"sand, dirt or gravel",bare stone gives none
 shore,Cantaloupe,"sand, terracotta or grass-like soil",
 shore,Mini Cantaloupe,"sand, terracotta or grass-like soil",
 shore,Tomato,"#farmersdelight:terrain (dirt, grass, sand, mud)",
@@ -40,7 +40,7 @@ sand,Pineapple,sand,pineapple biomes have little plain sand
 sand,Cactus,sand,pineapple biomes have little plain sand
 sand,Sea Grape,sea floor sand,
 water,Rice,water 1 deep on dirt or sand,
-water,Sugar Cane,dirt or sand beside water,gravel beach and ice give none
+water,Sugar Cane,"dirt, sand or gravel beside water",ice gives none (frozen biomes have no wild crops)
 fungal,Morel,"mushroom grow blocks, dirt or moss",underground and surface features
 fungal,Inky Cap,"mushroom grow blocks, dirt or moss",underground and surface features
 fungal,mushroom colonies,"mushroom grow blocks, dirt or moss",underground and surface features

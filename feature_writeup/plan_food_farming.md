@@ -1005,7 +1005,10 @@ Chorus Succulent).
 
 - Wild cabbages and sea beets may spawn on gravel (owner, 2026-12-27). Farmer's Delight's wild crop block stands only on
   sand or dirt tags, so the build extends what it accepts, beside FM13's stone-to-gravel on spawn.
-- Gravel beaches and ice give no sugar cane; mangrove mud gives no melons; pineapple biomes have little plain sand.
+- Sugar cane may spawn on gravel, melons on mud, and turnips on gravel and sand (owner, 2026-12-27).
+- Mini melons, mini cantaloupes and mini pumpkins spawn in the same locations as the full ones (owner, 2026-12-27).
+  Mini pumpkin has no wild spawn yet (`melons-and-stems #4`).
+- Pineapple biomes have little plain sand (FM13 covers it).
 - Rice accepts sand under its water, so sandy coasts can grow it.
 
 ## Build plan: 1.4.0 cooking, for a runner (2026-12-27)
