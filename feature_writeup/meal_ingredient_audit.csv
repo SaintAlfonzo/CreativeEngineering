@@ -109,7 +109,7 @@ Glow Squid Stew,oceanic_delight:glow_squid_stew,soup,cooking,,,calamari,,,onion,
 Pasta with Eyeball,oceanic_delight:pasta_with_eyeball,meal,cooking,Elder Guardian Eye,,,,,Dried Kelp,keep,
 Shrimp Rice,oceanic_delight:shrimp_rice,meal,cooking,,,,,,tomato,keep,
 Shrimp Stew,oceanic_delight:shrimp_stew,soup,cooking,,,raw_fishes,Potato,,onion,any root vegetable for Potato,
-Squid and Pickles,oceanic_delight:squid_and_pickles,meal,crafting_shapeless,,,calamari,Baked Potato,,onion,any root vegetable for Baked Potato,
+Squid and Pickles,oceanic_delight:squid_and_pickles,meal,crafting_shapeless,,,calamari,Baked Potato,,onion,any root vegetable for Baked Potato,root vegetable; any pickle; any vegetable for onion; slices ok (plan 4.24)
 Squid Salad,oceanic_delight:squid_salad,salad,crafting_shapeless,,,,Sea Grape,,cabbage,any salad green for cabbage,
 Steamed Beef,oceanic_delight:steamed_beef,meal,cooking,raw_beef,,,Potato,,onion,any root vegetable for Potato,
 Braised Sea Pickle,oceansdelight:braised_sea_pickle,meal,cooking,Sea Pickle Slices,,,,,,keep,
@@ -137,7 +137,7 @@ Garlic Chicken Stew,veggiesdelight:garlic_chicken_stew,soup,cooking,garlic; cook
 Garlic Rice with Cauliflower,veggiesdelight:garlic_rice_with_cauliflower,meal,crafting_shapeless,Roasted Garlic Clove; Roasted Cauliflower Floret,,,,,,keep,
 Pasta with Broccoli,veggiesdelight:pasta_with_broccoli,meal,cooking,broccoli,,,,,,keep,
 Rice and Vegetables,veggiesdelight:rice_and_vegetables,meal,cooking,,,,carrot; zucchini,,onion,any root vegetable for carrot,
-Roasted Vegetables,veggiesdelight:roasted_vegetables,meal,cooking,,,,potato; Carrot,,onion; tomato; Ghost Pepper,"any root vegetable for potato, Carrot",
+Roasted Vegetables,veggiesdelight:roasted_vegetables,meal,cooking,,,,potato; Carrot,,onion; tomato; Ghost Pepper,"any root vegetable for potato, Carrot","2 root, 3 non-root veg, any bell pepper or ghost pepper; slices ok (plan 4.24)"
 Steak and Broccoli,veggiesdelight:steak_and_broccoli,meal,crafting_shapeless,Broccoli,,,,,,keep,
 Turnip Beef Stew,veggiesdelight:turnip_beef_stew,soup,cooking,turnip; raw_beef,,,Carrot,,,any root vegetable for Carrot,
 Turnip Cake,veggiesdelight:turnip_cake,meal,cooking,turnip,,,,,,keep,

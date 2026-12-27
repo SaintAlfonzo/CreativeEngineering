@@ -756,7 +756,7 @@ mixed batches that still hold rows of other subjects.
 |---|---|
 | Baking and sweets | `baking/baked-goods #20`, `#32`, `#36`; `baking/sweets #3` |
 | Dishes and ingredients | `dishes/ingredients #7`, `#15`, `#42`; `dishes/meals #40`; `dishes/ocean #14` |
-| Drinks and drugs | `food/drinks #13` |
+| Drinks and drugs | `food/drinks #13` (moved to food_additions, 2026-12-27) |
 | Hostile Delight | `hostile-delight #1` |
 | Kitchen, oven, cans | `cooking/kitchen #16`, `#33` |
 | Seasoning, placeable food, textures | `food/placeable #5`; `food/seasoning #17`; `placeable-food #1` |
@@ -1013,6 +1013,17 @@ Chorus Succulent).
 - Pineapple biomes have little plain sand (FM13 covers it).
 - Rice accepts sand under its water, so sandy coasts can grow it.
 
+### 4.24 Squid and Pickles, Roasted Vegetables (owner, 2026-12-27)
+
+`dishes/meals #21`, not built. Replaces the 4.19 `open_to` entries and 4.21 openings for these two dishes.
+
+- Squid and Pickles: cooked calamari, any root vegetable (potato slot), any pickle (was sea pickle), any vegetable (was
+  onion), bowl. Sliced forms count.
+- Roasted Vegetables, pot: 2 root vegetables, 3 non-root vegetables, any bell pepper or ghost pepper. One recipe: the
+  Vintage Delight ghost pepper duplicate goes.
+- Roasted Vegetables, crafting: the same from cooked parts (2 cooked root, 4 cooked non-root vegetables, roasted bell pepper);
+  tomato sauce is no longer needed. Sliced forms count in every slot.
+
 ## Build plan: 1.4.0 cooking, for a runner (2026-12-27)
 
 Owner, 2026-12-27: building stops; every current build plan is merged here for a runner to take over. It merges the
@@ -1074,7 +1085,7 @@ One code-writing agent at a time; shared dicts and helpers first; each shared ja
    `dishes/meals #21` (R5), caviar (`#83`, ONE slot only), candy pot recipes (`sweets #13`), cake and pie leftovers
    (R14, R20, R24, R28), skewer food type (4.22), wild crop rates (`wild-crops #23` to `#27`), Mite Crust and Ender Cream, enzymes item, recipes and vinegar (texture recipe in 4.20; needs a
    `sources.csv` row).
-3. Kettle drinks (`drinks #25`, `food/drinks #7`), `drinks #19`, `food/drinks #13`.
+3. Kettle drinks (`drinks #25`, `food/drinks #7`), `drinks #19`. (`food/drinks #13` moved to food_additions, 2026-12-27.)
 4. Creative Delight Java: flavor cap 1 -> 3, salt slot, Grill any meat (also `config/creativedelight-common.toml` and
    `configs_edited`); slices from placed blocks; End crops need tilled End Stone for planting and growth only; wild
    crop soil and FM13; mini melon, mini pumpkin, cantaloupe stem and eaten levels as one build (art in 4.17); village
