@@ -155,3 +155,15 @@ buildings, fruit trees and vines among the crops.
 
 - `canning #28`: cans that vanish about twice as often as configured (SQ-FO-30); next step is in the row.
 - The Kettle's tank bar tooltip by hand (RSP-09).
+
+Added 2026-12-27 14:20, after the perf runs ip1, ip2 ([plan_item_piles.md](../plan_item_piles.md)) and pt3, pt4
+([perf_suite.md](../perf_suite.md) 5.1). Testing stopped here (owner); nothing is running or queued.
+
+- Never tested, server: IP-66 to IP-70 (loot piles, `performance-and-server #61` to `#64`), SQ-FO-27 and SQ-FO-28 (whale oil
+  cauldron, now in Creative Delight).
+- Never tested, client: CQ-FO-80 (whale oil looks), CQ-FF-06 (drinks tooltip), the new Pork Stew name (`dishes/meals #66`).
+- Looks and play by hand: CQ-BUG-07 (Flint and Terrasteel portal, `gameplay/tnt-and-portal #38`), RSP-09, normal play of
+  `alcohol/vineryport #28` and `merges/dishes #15`.
+- Perf runs that need setup first: STRS-13 shrapnel, SQ-IWF-05, SQ-MCL-06, armored mobs (`pack/server #34`), Distant Horizons 3.4.1
+  (`performance-and-server #49`); no working scene yet for the iron farm, Ore Excavation packets, Minecraft Comes Alive's own
+  buildings, fruit trees and vines.
