@@ -834,15 +834,36 @@ Owner R12, R19, R22 (plan_food_batch_1119.md wave D). Each part has a `[fats]` s
 
 | Part (switch) | What |
 |---|---|
-| Blubber (`blubber`) | `creativedelight:blubber` (Delightful's animal fat sprite read in place). The Alex's Mobs cachalot whale drops 3-6 (Creative Loot drop rule; its own table is empty). A Knife cuts one into 2 animal fat. In `#forge:animal_fat`; soap fat (Compat `other/misc_mods.js`) |
-| Whale oil (`whaleOil`) | `creativedelight:whale_oil` bottle (Rustic's cooking oil sprite, container glass bottle) and fluid (Crafts & Additions' seed oil textures, untinted). Heated mixer 1 blubber -> 250 mB; Cooking Pot 2 blubber + bottle -> 1 (`_manual_only`); Spout / Item Drain 250 mB. Fluid in `#forge:lubricant`; soap fat |
+| Blubber (`blubber`) | `creativedelight:blubber` (own recolored texture, 3.22.1). The Alex's Mobs cachalot whale drops 3-6 (Creative Loot drop rule; its own table is empty). A Knife cuts one into 2 animal fat. In `#forge:animal_fat`; soap fat (Compat `other/misc_mods.js`) |
+| Whale oil (`whaleOil`) | `creativedelight:whale_oil` bottle (container glass bottle) and fluid (own recolored textures, 3.22.1). Heated mixer 1 blubber -> 250 mB; Cooking Pot 2 blubber + bottle -> 1 (`_manual_only`); Spout / Item Drain 250 mB. Fluid in `#forge:lubricant`; soap fat |
 | Animal fat oil (`animalFatOil`) | 2 animal fat + bottle -> 1 Cooking Oil in the pot; Delightful's animal oil bottle recipe removed and the item merged into Cooking Oil (swaps `merges_delightful_oil.json`) |
 | Seed oil (`seedOil`) | `#forge:seeds` joins `#rusticdelight:cooking_oil_ingredients` (Rustic's pot and mixer cooking oil recipes); Spout: bottle + 250 mB Crafts & Additions seed oil -> Cooking Oil |
 | Fish oil (`fishOil`) | `alexsmobs:fish_oil` joins `#rusticdelight:cooking_oil`; 2 raw fish (`#forge:raw_fishes`) + bottle -> 1 fish oil in the pot (its 4-blobfish craft stays). Recipes that took the Cooking Oil item take the tag (fried eggs, cultured meats, cider donut, hops salad) |
 
-The plan's cauldron route for whale oil is the Cooking Pot recipe for now: `R.cauldronBoiling` (3.23) can write its recipe,
-but the route needs a cauldron block with its own art and numbers nobody ruled (blubber per cauldron, time per level, oil out);
-`dairy-fats-and-batter #2`. Tests SQ-FO-08 to SQ-FO-11.
+#### 3.22.1 Whale oil cauldron (`dairy-fats-and-batter #4`, owner 2026-12-26)
+
+Not built yet: the block and its recipe need Java. The Cooking Pot and mixer recipes above are the routes until then.
+
+Ruled:
+- Template: Hearth & Harvest's sap boiling (`SapCauldronBlock`, `R.cauldronBoiling`), same times and rates; the vanilla
+  iron cauldron.
+- Blubber goes in, one level per blubber, 3 levels. One glass bottle takes one level of whale oil.
+- Blubber in the cauldron is the blubber slime block shrunk to 12 px (3/4), inside the walls (x, z 2 to 14), its top at
+  the vanilla fill heights y 9, 12 and 15 (levels 1 to 3), cut off below the cauldron floor. It is translucent, with the
+  Banana Slug Slime Block's inner bubbles.
+- Whale oil uses the still fluid texture at the same heights.
+
+Textures (sources in [sources.csv](texture_sources/sources.csv), authors in the jar's NOTICE):
+
+| Use | Texture |
+|---|---|
+| Blubber item | [item/blubber.png](../development/creativeDelight/src/main/resources/assets/creativedelight/textures/item/blubber.png) |
+| Blubber block side | [block/blubber_slime.png](../development/creativeDelight/src/main/resources/assets/creativedelight/textures/block/blubber_slime.png) |
+| Blubber block top and bottom | [block/blubber_slime_top.png](../development/creativeDelight/src/main/resources/assets/creativedelight/textures/block/blubber_slime_top.png) |
+| Blubber bubbles | [block/blubber_slime_bubble.png](../development/creativeDelight/src/main/resources/assets/creativedelight/textures/block/blubber_slime_bubble.png) |
+| Whale Oil item | [item/whale_oil.png](../development/creativeDelight/src/main/resources/assets/creativedelight/textures/item/whale_oil.png) |
+| Whale oil fluid, still | [fluid/whale_oil_still.png](../development/creativeDelight/src/main/resources/assets/creativedelight/textures/fluid/whale_oil_still.png) |
+| Whale oil fluid, flowing | [fluid/whale_oil_flow.png](../development/creativeDelight/src/main/resources/assets/creativedelight/textures/fluid/whale_oil_flow.png) |
 
 **Whale Oil Lamp** (`dairy-fats-and-batter #1`, 2026-11-22, plan_unblocked_batch_1121.md R13). `creativedelight:whale_oil_lamp`
 (CD `fats/WhaleOilLamp`, `WhaleOilLampBlock`, a `LanternBlock` with `lit`): stands or hangs and waterlogs like a lantern,

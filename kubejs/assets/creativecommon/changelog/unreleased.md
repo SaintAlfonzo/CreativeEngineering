@@ -396,3 +396,7 @@
 - **Fixed:** With Distant Horizons on, the game no longer crashes beside an open portal, and the terrain behind the portal is no longer drawn around the frame.
 - **Fixed:** A server with Power Grid turns away a game without it [the game crashed after joining].
 - **Fixed:** A server no longer stops now and then at "Failed to load datapacks" while it starts.
+
+## Bleed Out and Revive <!-- icon: minecraft:totem_of_undying -->
+
+- **Removed:** Bleeding out and reviving (NumaRevive) is disabled until it is integrated.

@@ -6,6 +6,8 @@ Investigation written 2026-10-30 for TODO `largecontent/mod-additions #12` (the 
 applies: a port is needed (1.21.1 NeoForge -> 1.19.2 Forge) and may reuse upstream code and assets with the notice kept.
 Short name in this file: **BBQ**. Test prefix: **BBQ-** (unused in `feature_writeup/`).
 
+**Current state (owner, 2026-11-22, restated 2026-12-17):** the Kebab Wrap, Kebab Sandwich and Bibimbap exist only in old saves. They are registered and hidden (`removed_items.js`), have no recipes and are not craftable; the combine recipes, contents and skewer-effect text below are upstream's and history. Test SQ-BBQ2-05 (eating them) is cut.
+
 Scope rule: integration adds no recipe or mechanic that is not in the mod or defined by a pack rule unless the owner
 asks for it by name. Upstream bugs are fixed.
 
@@ -718,7 +720,7 @@ raw cod skewer sprite as their models do).
 
 ### 4.9 Kebab Sandwich kept, Bibimbap dropped (2026-11-21, `dishes/meals #48`, plan_wood_bucket_batch_1121.md R18)
 
-- Kebab Sandwich: already met the sandwich rule since 4.7 (shaped `[' C ', 'KOK', ' B ']` on whole bread,
+- Kebab Sandwich (dropped later, 2026-11-22, `skewers #1`: no recipe, hidden, kept for old saves; this section is history): already met the sandwich rule since 4.7 (shaped `[' C ', 'KOK', ' B ']` on whole bread,
   `_manual_only`, plus one Create sequenced assembly on bread). No change.
 - Bibimbap: dropped from the pack (owner, 2026-11-21). `i.bibimbap` is in Creative Common's `removed_items.js` (hidden,
   its recipes removed) and its heatless grid recipe is gone from `recipes.js`. The item stays registered by the member,
@@ -807,7 +809,7 @@ grill). SQ-BBQ-08 not run (bots cannot craft).
   saturation (no heal; the placeholder bonus of most flavors, owner 2026-12-10, `seasoning #34`); fast eat
 - [ ] **BBQ-11:** Barbeque sauce on beef skewer -> Strength 3:00
 - [ ] **BBQ-12:** Eat a cooked skewer -> stick returned
-- [ ] **BBQ-13:** Kebab wrap (on bread), sandwich, bibimbap by the upstream combine recipes -> contents tooltip; skewer effects applied on eating; sticks returned from crafting
+- [ ] **BBQ-13:** (obsolete 2026-12-17: wrap, sandwich and bibimbap have no recipes, old saves only) Kebab wrap (on bread), sandwich, bibimbap by the upstream combine recipes -> contents tooltip; skewer effects applied on eating; sticks returned from crafting
 - [ ] **BBQ-14:** JEI: Skewering and Grilling categories -> pages present with times "each side"; no family mirror recipes
 - [ ] **BBQ-15:** (replaced 2026-11-03 by BBQ-27: trades restored) -> -
 - [ ] **BBQ-16:** Compost a raw skewer, a cooked skewer, the sandwich, bibimbap; seasoning and tray -> 25%, 50%, 75%, 100% chance; seasoning and tray not accepted; JEI/`/dumpcompost` lists 24 rows
@@ -818,19 +820,19 @@ grill). SQ-BBQ-08 not run (bots cannot craft).
 - [ ] **BBQ-23:** Chili skewer + pepper craft; set `[food] maxSeasonings = 1` and retry -> refused (no pair defined); with onion + garlic popcorn at cap 1 the pair craft is refused
 - [ ] **BBQ-24:** Grill a raw skewer seasoned with cumin -> cooked skewer has Cumin and Grilled lines, AppleSkin +2 saturation; eating does not heal (flavors give saturation only, the cumin heal went: seasonings.md Values)
 - [ ] **BBQ-25:** Smelt, smoke and campfire-cook a raw beef skewer; craft one from 3 cooked beef, 2 cabbage, stick -> Beef Skewer without a Grilled line; does not stack with a grilled one
-- [ ] **BBQ-26:** Kebab wrap from a grilled skewer -> wrap's stored skewer has no Grilled line; a crafted (not grilled) skewer is accepted too
+- [ ] **BBQ-26:** (obsolete 2026-12-17: wrap, sandwich and bibimbap have no recipes, old saves only) Kebab wrap from a grilled skewer -> wrap's stored skewer has no Grilled line; a crafted (not grilled) skewer is accepted too
 - [ ] **BBQ-27:** Butcher level 1 offers -> BBQ seasonings at 12 emeralds, 64 powders or 16 sauces, 4 uses
 - [ ] **BBQ-28:** Right-click a skewer on the grill or a cutting board with a seasoning -> nothing happens (use retired); seasonings stack to 64
 - [x] **BBQ-29:** Eat pepper, buffalo, barbeque sauce beef skewers -> eaten fast; Strength II 0:45 and 1 heart burn; Strength 3:00 *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-10).*
 - [x] **BBQ-30:** Basin: 2 sweet potatoes, stick in main hand, 2 bacon in off hand; then 2 FD minced beef + 2 cabbage leaves -> Raw Potato Skewer; Raw Beef Skewer *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-09).*
 - [ ] **BBQ-31:** Sneak + right click a filled basin well holding a stick (and an off-hand item); then with empty hands -> one item into the inventory, hands unchanged; empty-handed: one item into the hand
 - [ ] **BBQ-32:** JEI Skewering page -> off-hand shield icon left of the lower input slot; slots line up with their frames
-- [ ] **BBQ-33:** JEI Grilling page result; Kebab Sandwich with two different cooked skewers -> result tooltip has the Grilled line; sandwich crafts
+- [ ] **BBQ-33:** (obsolete 2026-12-17: wrap, sandwich and bibimbap have no recipes, old saves only) JEI Grilling page result; Kebab Sandwich with two different cooked skewers -> result tooltip has the Grilled line; sandwich crafts
 - [ ] **BBQ-34:** Hover each of the six seasoning items, then a skewer seasoned with each -> the item's line reads exactly as the food's seasoning line (name, colors, numbers)
 - [ ] **BBQ-35:** Each of the eight pack skewers: craft the raw one, then grill, smelt, smoke and campfire-cook it -> the cooked pack skewer each time; Nether and Cave have no heatless craft, the other six do; End Skewer craft gives 1
 - [ ] **BBQ-36:** Raw pack skewer + a powder, then + a sauce; grill the powdered one -> powder accepted, sauce refused; the cooked skewer keeps the powder line
 - [ ] **BBQ-37:** Family dump and can list -> every cooked skewer (10 BBQ + 8 pack) in `skewer`; no skewer can
-- [ ] **BBQ-38:** Craft Kebab Wrap, Kebab Sandwich, Bibimbap from seasoned skewers; eat each (AppleSkin) -> normal JEI pages; no skewer names or effects on the result; 10 / 0.6, 16 / 0.6, 16 / 0.8
+- [ ] **BBQ-38:** (obsolete 2026-12-17: wrap, sandwich and bibimbap have no recipes, old saves only) Craft Kebab Wrap, Kebab Sandwich, Bibimbap from seasoned skewers; eat each (AppleSkin) -> normal JEI pages; no skewer names or effects on the result; 10 / 0.6, 16 / 0.6, 16 / 0.8
 - [ ] **BBQ-39:** Recipe dump before and after: the ten BBQ lines -> same ids (`creativedelight:` skewering, grilling, smelting, smoking, campfire, `_from_cooked_manual_only`)
 - [ ] **BBQ-40:** Kill a shulker with a knife; cut a Shulker Mollusk; JEI uses of the mollusk -> mollusk drops (and End's meat); 2 filets; End Skewer and its heatless craft, stuffed shulker on End's meat
 - [x] **BBQ-41:** JEI uses of a stick and a blaze rod, Create sequenced assembly tab -> one assembly per raw skewer (18), each ending in the raw skewer; beef shows beef, cabbage, beef, cabbage; the incomplete item shows the raw skewer sprite *2026-12-04 scratch server PASSED (r1204, SQ-W3D-05).*

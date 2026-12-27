@@ -450,5 +450,4 @@ Mods are matched by **mod id**, so updating a mod to a new version needs no edit
 | dev | Loading Screen Tips | `loadingscreentips` | `loadingscreentips-1.1.0.jar` | Fabric jar (fabric.mod.json only), never loads on Forge; Creative Common's own loading tips replace it. Not shipped |
 | both | Chest Bubbles Revived | `chestbubbles` | `chestbubblesrevived-forge-1.19.2-1.0.4.jar` | Bubbles when a chest opens underwater; mods.toml sides BOTH |
 | both | KleeSlabs | `kleeslabs` | `kleeslabs-forge-1.19.2-12.3.0.jar` | Breaks the looked-at half of a double slab; client sends the hit half |
-| both | NumaRevive | `numarevive` | `numarevive-1.19-1.2-RELEASE.jar` | Downed and revive state synced to clients |
 | both | Pretty Beaches | `prettybeaches` | `prettybeaches-forge-1.19-8.0.0.jar` | Water physics when digging sand next to water; mods.toml sides BOTH |

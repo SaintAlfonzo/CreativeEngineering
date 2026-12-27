@@ -28,3 +28,4 @@ Not set; the owner orders keyed updates later.
 ## Running changes
 
 - 2026-12-22: plan made during the plan_finish_off D6 walk-through.
+- 2026-12-24: owner notes from the r1224 screenshot checks: furniture hammer unification (`decor-and-framed-blocks #11`), weathered box shapes (`decor-and-framed-blocks #12`), cabinet cycling (`mod-updates #7`).

@@ -10,10 +10,7 @@ The questions of the planning session are R1 to R13 in the plan.
 
 ## Open
 
-- **D1, Nether loot** (2026-12-17): mobs in the Nether drop no loot and no XP. `config/pdgamerules-common.toml` still holds the
-  example that Per-Dimension Game Rules ships as its default (`doMobLoot` off in the Nether); no ruling or doc asks for it.
-  Turn loot on there? Rec: yes (patch ready, not applied: `tools/scratch_query/batches/r1217/step4_nether_loot_held.patch`).
-  Alt: keep it off; then conversions in the Visceral Heap leave no drops either. Answer:
+No open questions. D1 (Nether loot) is ruling R21 in the plan (owner, 2026-12-17).
 
 Unattended run 2026-12-16: anything that comes up is added here as "(agent default, date)".
 

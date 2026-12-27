@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Travel map, path speed and drawn terrain of Creative Paths (2026-12-17)
 
+**Ruling 2026-12-17 (R107, owner): this design's drawn terrain (section 5) and the 1.40/1.25 speed (section 4) are dropped.** Terrain comes only from Xaero's: a fixed-zoom map window draggable to the edges of the discovered Xaero's map, paths on top in two colors (discovered, undiscovered), undiscovered paths cut off at unknown terrain; the same drawing can be toggled on Xaero's World Map. Via Romana never changes road speed. No paths in caves (no path point below y=48) or other dimensions. A sign is discovered when charted, added, clicked or passed within 10 blocks; travel through the GUI is instant. Row `mod-integration #246`; ruling text in [plan_scratchpad_1214.md](plan_scratchpad_1214.md) R107. Sections below are history.
+
 **Type:** design doc ([layout.md](todo/layout.md) type d). Rows: `mod-integration #229` (sections 1 to 6), `#230`
 (section 7, finding). Parent: [design_via_romana_addon.md](design_via_romana_addon.md). Ruling R100: define, then stop.
 **No code from this document before the owner's review.** Questions: D117 to D121 in
@@ -116,3 +118,4 @@ could stand in for drawn terrain: D121 asks whether A comes first and section 5 
 |---|---|---|---|
 | R76 | Undiscovered signs cannot be traveled to, no road drawn to them | owner | 2026-12-16 |
 | R100 | Define here, then stop for the review | owner | 2026-12-16 |
+| R107 | Xaero's-only terrain, no speed change, discovery within 10 blocks, no caves or other dimensions (see top) | owner | 2026-12-17 |

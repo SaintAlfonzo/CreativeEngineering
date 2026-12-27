@@ -27,6 +27,12 @@ Run doc: [scratch_run_2026-12-22.md](scratch_run_2026-12-22.md) section 8.
 - **ST-335** End fly-over past 1050 blocks, spire clusters seen from below -> every base sits on end stone, none hangs over the void (positions in `perf/runs/r1222long/s01_res/rows/ST-335.shell.txt`) | `structures/contents #5`, [structure_tuning.md](../structure_tuning.md)
 - **UPW-02** Single player with the Farmer's Structures donor jar missing -> the chat line about the missing jar shows | `publish-readiness #12`, [missing-upstream-warning.md](../agent_notes/missing-upstream-warning.md)
 
+## Portal look of the r1225 run (owner, 2026-12-26)
+
+Run doc: [scratch_run_2026-12-24.md](scratch_run_2026-12-24.md) section 5.
+
+- **CQ-BUG-07** Light a Flint and Terrasteel Nether portal with Distant Horizons on ([picture](../../test_captures/judgement/qrun_r1225_dh_client_res/CQ-BUG-07_portal.png)) -> no crash, no terrain outside the frame; look at the lighter square inside the portal | `gameplay/tnt-and-portal #38`, [fixes_compat.md](../fixes_compat.md)
+
 ## Looks of the 2026-12-16 run
 
 Shots of the run ([scratch_run_2026-12-16.md](scratch_run_2026-12-16.md)); nothing here is passed, each wants your eyes.

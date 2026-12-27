@@ -3,7 +3,7 @@
 
 **Type:** plan ([layout.md](todo/layout.md) type b). The running record of one build and test session that closes as many
 bug rows as possible, lowest effort first. Row status and row text stay in `todo.csv`: this plan links row ids. Causes
-marked "suspect" are not proven. Everything here was read from code, logs and run verdicts. **Finished 2026-12-17**, except D1 (Nether mob loot), which waits for the owner.
+marked "suspect" are not proven. Everything here was read from code, logs and run verdicts. **Finished 2026-12-17**, except the D1 work (R21, `mob-and-block-tweaks #16`).
 
 Open decisions: [plan_bug_session_1216_decisions.md](plan_bug_session_1216_decisions.md). Rows that keep another plan in
 their `plan` field are worked here too; log them in the row as "plan_bug_session_1216".
@@ -27,6 +27,7 @@ All by AskUserQuestion, 2026-12-16.
 | R11 | `earth-fill #1` | Ground matching leaves gravel alone; the test accepts it. |
 | R12 | `biomes #23` | Probe the wet drift column once more, during generation. |
 | R13 | `performance-and-server #40` | Mixins for both causes; chunks that are not loaded are skipped. |
+| R21 | `mob-and-block-tweaks #15`, D1 | Nether mob loot ON (also XP). All example configs of Per-Dimension Game Rules are dropped from `config/pdgamerules-common.toml` too (owner, 2026-12-17). Task: new row `mob-and-block-tweaks #16`. The patch `tools/scratch_query/batches/r1217/step4_nether_loot_held.patch` only flips loot and is not applied; the example removal is extra work. Copy the edited config to `configs_edited/root_config/config/` |
 
 ## Before the first build
 
@@ -50,7 +51,7 @@ Steps 1 and 2 share one build and one test run; steps 4 and 5 share the second.
 | 4 | Group C: fix what run 1 explains | agent | built 2026-12-17 (79d8dd642, 1fcba3fd8, 46f77f559, 29a392f63; client fixes 802cb61ca to cbe7e4bc7) | judged 2026-12-17 (r1217b, r1217br): rows closed or tiered, see the item table below | step 3 |
 | 5 | Ruled changes (R3) | agent | built 2026-12-17 (211098a8b, dcd672d9c, 9232f2325, 91f49531e; held halves 0fa348992) | judged 2026-12-17 (r1217b, r1217br): wild crops, mushrooms, End gravity PASS; waystones PASS, name screen by the owner | step 3 |
 | 6 | Build, install, run 2, reruns | agent | installed 2026-12-17 | r1217b, r1217br, r1217c, the client reruns and STRS-35 judged: all pass ([run doc](testing/scratch_run_2026-12-17.md) sections 3 to 7) | none |
-| 7 | Finish: rows, writeups, test lists, changelog, `check_all.py --docs` | agent | done 2026-12-17 | docs only | D1 (owner); owner looks in [user_checks.md](testing/user_checks.md) |
+| 7 | Finish: rows, writeups, test lists, changelog, `check_all.py --docs` | agent | done 2026-12-17 | docs only | D1 ruled (R21), work in `mob-and-block-tweaks #16`; owner looks in [user_checks.md](testing/user_checks.md) |
 
 If the session has to end early, stop after step 3 or step 6: both leave installed, tested jars.
 

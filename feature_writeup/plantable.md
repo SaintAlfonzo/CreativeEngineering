@@ -56,6 +56,7 @@ glowing mushrooms pass vanilla's huge brown mushroom feature; Fungi Delight's ba
 From an offline run of the same rules over the 2026-10-30 `/dumpplaceable` block-item list with block classes resolved
 from the jars (scratch work, not a pack tool). Counts: Seed Item 47 (+ adzuki beans, + Hearth and Harvest raspberry pips
 added after that dump), Plantable Crop 14, Sapling 37, Fungi Sapling 23, Water Plant 11, Vertical Crop 5, Vine 23.
+Live counts in `latest.log` (reload line, checked 2026-12-17): Seed Item 50, Plantable Crop 14, Sapling 37, Fungi Sapling 23, Water Plant 11, Vertical Crop 5, Vine 24.
 The live counts print in `logs/latest.log` as `[plantable] seed=.., crop=.., ...`.
 
 - **Seed Item:** berry_good glow berry and sweet berry pips; Delightful cantaloupe seeds, salmonberry pips; Ender Crop

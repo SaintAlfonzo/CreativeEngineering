@@ -14,6 +14,36 @@ dark oak, jungle, acacia, mangrove, crimson and warped; Quark 3.4-418 by Vazkii 
 and azalea; Architect's Palette 1.3.5 by Slomaxonical and contributors for twisted. Only the planks' colors are used;
 no pixels are copied from those mods.
 
+Blubber and whale oil textures (assets/creativedelight/textures/item/blubber.png and whale_oil.png,
+block/blubber_slime*.png, fluid/whale_oil_*.png) are recolors of:
+
+- block/blubber_slime*.png: the Banana Slug Slime Block of Alex's Mobs by Alexthe668, GNU LGPL (text below).
+- item/blubber.png: Cocoa Butter of Create Confectionery by Furti_Two (its mods.toml declares Academic Free License
+  3.0, its Modrinth page MIT).
+- item/whale_oil.png: the Cooking Oil item of Rustic Delight, Copyright (c) 2025 PhantomWing, MIT License (below).
+  Only the liquid is recolored.
+- fluid/whale_oil_still.png and whale_oil_flow.png: the Sap fluid of Hearth and Harvest by AlabasterLeking, MIT
+  License (below).
+
+Only colors (no pixels) are taken from Biomes O' Plenty's white sand (blubber) and Botania's sunny quartz pillar
+(whale oil).
+
+MIT License (Rustic Delight: Copyright (c) 2025 PhantomWing; Hearth and Harvest: Copyright (c) AlabasterLeking;
+Create Confectionery: Copyright (c) Furti_Two)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
 The Cooking for Blockheads rack and fruit basket textures and the Incubation nest, egg and crate textures are not in
 this jar: they are built on the player's client from the installed mods' own art when resources load.
 

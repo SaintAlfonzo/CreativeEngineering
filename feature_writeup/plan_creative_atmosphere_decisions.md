@@ -18,27 +18,11 @@ CA-Q4 to CA-Q7 are rulings CA-28 to CA-31, CA-Q1 is CA-32 and CA-Q3 is CA-33, al
 
 The last open item, CA-Q2 (snow shoes art), moved 2026-12-16 into the decisions field of `temperature #99`.
 
-Asked 2026-12-17, from [the build brief](briefs/atmosphere_2026-12-17.md). The build starts on each "Rec".
+CA-Q7 to CA-Q13 are rulings CA-35 to CA-40 in plan section 16.2 (owner, 2026-12-17). No open questions; this file stays for reuse by testing and fixes.
 
-- **CA-Q8** (`temperature #136`): how much air does a campfire or furnace heat at full strength? Cold Sweat gives room sizes
-  only for its machines (Hearth 12000 blocks, Boiler and Icebox 2000). Today it is 200. Rec: 2000, so a 20 x 5 x 20 hall with
-  one campfire is as warm as a hut. Alt: keep 200 for plain heaters, so big halls need several fires or a machine. Answer:
-- **CA-Q9** (`temperature #136`): how big may a room be? Today 2000 blocks of air; bigger ones count as outdoors. Rec: 12000,
-  the Hearth's volume in Cold Sweat (about 34 x 10 x 34), with a config value up to 65536. Alt: larger by default, at more
-  server time for caves and open halls. Answer:
-- **CA-Q10** (`temperature #130`): the icon picked for Frost Immunity
-  ([ice_resistance.png](cold_sweat/ice_resistance.png)) is the same picture the Chilled effect already uses. Rec: use it as
-  picked, both effects look alike. Alt: another icon for Chilled; another icon for Frost Immunity. Answer:
-- **CA-Q11** (`temperature #130`): does Spicy still cancel the penalties of the warm, hot and burning levels (CS-63)? CA-15
-  does not say. Rec: keep. Alt: no, only fire immunity and the burn. Answer:
-- **CA-Q12** (`temperature #160`): the two stacked icons are "off by default, on while debugging". Rec: the config option is
-  off, and the stack also shows while F3 is open. Alt: the config option only. Answer:
-- **CA-Q13** (`temperature #150`): does the wall thermometer show a number? Rec: in the look-at tooltip, nothing drawn in the
-  world. Alt: a number drawn on the block; no number. Answer:
+## Defaults of the unattended run (agent default, 2026-12-17; answered, see the note above)
 
-## Defaults of the unattended run (agent default, 2026-12-17)
-
-The owner is away and asked for no prompts, so plan 2 is built with the safest default of each open item above. Each stays open for the owner:
+The owner is away and asked for no prompts, so plan 2 is built with the safest default of each open item above. Answered 2026-12-17 (CA-35 to CA-40): CA-Q8 is 1000 blocks (not 2000), CA-Q10 and CA-Q13 differ from the defaults; CA-Q9, CA-Q11 and CA-Q12 are as built. Defaults then:
 CA-Q8 2000 blocks; CA-Q9 12000, config up to 65536; CA-Q10 the owner's picked icon stays; CA-Q11 Spicy keeps canceling heat-level penalties;
 CA-Q12 config off, also shown while F3 is open; CA-Q13 number in the look-at tooltip only.
 

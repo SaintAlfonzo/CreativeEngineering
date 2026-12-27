@@ -619,3 +619,32 @@ Notes only, nothing built.
   stack.
 - **Related crashes to check** (`pack/server #33` End entry, `gameplay/tnt-and-portal #38` Immersive Portals): same draw call as the
   Distant Horizons crash. Check both. The fix loads only with Distant Horizons present.
+
+### 8.5 Owner looks, first pass (2026-12-24)
+
+All 100 LOOK ids of 8.2. Notes and new work are in the TODO rows.
+
+- **Pass:** CQ-FX-28, CQ-DCM-01, CQ-CR-05, CQ-VS-10, CQ-PB-01, CQ-VB-43, CQ-AL-02, CQ-PET-02, CQ-VH-30, CQ-RPI-125, CQ-RPI-126,
+  CQ-SMO-10, CQ-CP-09, CQ-FF-23, CQ-FO-78, CQ-KT-37, CQ-PJL-10, CQ-PSF-02, CQ-RFX-40, CQ-STD-13,
+  CQ-VB-56, CQ-VB-57, CQ-DA-03 (by the ruling
+  to question 17 of 8.3), CQ-WL-43, AL-78, AL-79, BBQ-14, CQ-BBQ2-01 (placeholders),
+  CQ-FCK-01, CQ-FO-62 (the JEI page; powder textures are textures/food #11),
+  CQ-RPI-41, CQ-RPI-67, FO-30, MJ-12 (jar readout follow-up), WL-32
+  (two WTHIT follow-ups), WL-33, CQ-EN-19, CQ-HOP-02, RFT-08, CQ-JO-06, CQ-VTD-07, CQ-ELB-46, CQ-EN-29,
+  CQ-SHB-05 (value row colors and mod name to fix), CQ-STD-03,
+  CQ-TT-30, CQ-VD-02, CQ-WL-21, CQ-WL-22,
+  UPW-02, CQ-CSW-103, CQ-CSW-106, CQ-FX-27, CQ-FBB-16, CQ-MG-55,
+  CQ-NS-02 (check every sheet variant later), CQ-PB-23,
+  CQ-POT-15, CQ-SVA-01, CQ-PRT-04, CQ-BR-13, CQ-PG-02,
+  CQ-PG-03, CQ-PRT-01 (fog follow-up),
+  CQ-PRT-03 (advanced tests are owner run), CQ-PS15B-05 (solid bamboo piles are ok at all heights), CQ-WL-36.
+- **Fail:** CQ-VH-02, CQ-AL-06, CQ-BOT-04, CQ-DDP-04, CQ-FAU-03, CQ-PJL-09 (corn pipe darkened; smoothie
+  sprite shape and no variation), CQ-MG-60 (two chocolate cake slices), CQ-JT-07 (page colors and centering), CQ-EF-07
+  (armor listed twice), CQ-EF-08 (hotbar dimmed; two columns
+  with JEI not built yet, interface #24), CQ-MT-39 (only adults seen, no baby in the shots).
+- **Open:** CQ-RPI-94, TI-30 and CQ-RPI-76 (judge in live play), CQ-WE-39 (left for a player check), CQ-EF-03 (no shot, check by hand), CQ-MG-51 (retake with tooltips hovered), CQ-MG-56
+  (retake showing the smithing page), CQ-TP-18 (retake the worn Tempad from
+  the side).
+- **Notes, no plain verdict:** CQ-DDP-03, CQ-FO-79, CQ-MG-61, CQ-BOT-03 (Botany Pots output tooltips), BBQ-32 (new input layout), CQ-VTDA-01
+  (organic mash page pinned), FO-54 (seasoning icon position), TT-17
+  (bread crafting shapes), CQ-CL-16 (pause menu buttons), SRM-44 (snow seam), CQ-CSW-244 (text box scrollbar, trade-off order), CQ-CSW-233 (recolor Cold Sweat's drops instead), CQ-LOOT-10 (corpse slot hovers), CQ-PS15B-06 (darker copper dust color).

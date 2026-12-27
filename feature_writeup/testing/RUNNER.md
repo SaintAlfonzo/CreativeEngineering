@@ -1,12 +1,14 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-24 16:50
+Updated: 2026-12-25 22:05
 State: idle
 Runner: -
 ETA: -
 Phase: done
-Run: r1224 finished 2026-12-24 16:50 (drives r1224w1 to w3r, client r1224c, r1224atm): client testing stopped by the owner; CQ-PWG-69, CSW-109, CQ-TPF-34 deferred; scratch_run_2026-12-23b.md
+Run: r1225y wide client run ended 2026-12-25 22:05
+Previous: r1225a finished 2026-12-24 21:51: r1225a finished: baseline client dump, 27/28 server dumps and all client dumps; dumpclimatecaves needs a normal world
+Previous: r1224 finished 2026-12-24 16:50 (drives r1224w1 to w3r, client r1224c, r1224atm): client testing stopped by the owner; CQ-PWG-69, CSW-109, CQ-TPF-34 deferred; scratch_run_2026-12-23b.md
 Previous: r1224w3r finished 2026-12-24 15:25: 2/2 steps done; qrun.py drive status r1224w3r
 Previous: r1224w3 finished 2026-12-24 12:56: 6/6 steps done; qrun.py drive status r1224w3
 Previous: r1224w3s finished 2026-12-24 11:39: 1/1 steps done; qrun.py drive status r1224w3s

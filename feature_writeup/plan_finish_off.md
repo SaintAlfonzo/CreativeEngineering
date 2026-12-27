@@ -128,6 +128,8 @@ Groups with a few build rows left:
 | Vintage Delight backport | 1 | 24 |
 | TNT and Portal | 1 | 16 |
 | Rustic Delight 1.7.0 backport | 1 | 15 |
+| R23 | "prompt me on all the new features for decision making" | 48 new-feature choices: 38 rows moved out of 1.4.0 to food_additions, crates_sacks, worldgen_bop, building, engineering, structure_addition and 1.4.1+ (each row's log); unticked features stay; butter is milk and salt mixed in an unheated basin for now; bleed out and revive disabled until integrated | 2026-12-26 | chat |
+| R24 | "do you have any other suggestions for features that could logically wait" | Heavy-row review: 12 rows moved out (cake assemblies and candles, jar rework, ice cream, Slimy Stuff / Create Logistics / Dynamo reports, slippery blocks and swim speed); Nether and End grouping split to structure-rates-and-groups #2 (1.4.1+), underground grouping stays; all-wood compat, leaves and mob food, modded crafting and sorting, performance, Creative Tips stay | 2026-12-26 | chat |
 | Flower pots and planters | 1 | 13 |
 | Food families | 1 | 11 |
 | [publish_readiness.md](publish_readiness.md) | 3 | 29 |
@@ -371,3 +373,5 @@ Triage first, then build by group, closest-to-complete first, then oldest first.
   stay without a version.
 - 2026-12-24: step 4, first part: the structure, process, debug and fix rows have their own build order in
   [plan_1.4.0_setup.md](plan_1.4.0_setup.md); the content order is still open.
+- 2026-12-26: new-feature review (R23): 38 rows moved out, 382 open 1.4.0 rows left.
+- 2026-12-26: heavy-row review (R24): 12 rows moved out and one split, 370 open 1.4.0 rows left.

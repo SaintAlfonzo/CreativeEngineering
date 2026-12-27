@@ -131,10 +131,12 @@ The counts include setup rows and, in the reruns, rows that ran before.
 
 ## 6. Open for the owner
 
-1. SQ-BBQ2-05 tests eating the kebab wrap and sandwich, which exist only for old saves: keep or cut the test?
-2. The golden egg floats on water: should it sink like metal?
-3. `barbeques_delight.md` and the 1.2.02 changelog still describe the kebab wrap and sandwich as craftable: correct them?
-4. A full regeneration of the stack sizes would also change other items (hats, buckets): wanted?
-5. `plantable.md` counts are behind the game (seeds 50, vines 24): update them?
+All five answered 2026-12-17 (owner):
+
+1. SQ-BBQ2-05: CUT. The row is removed from `tools/scratch_query/batches/r1201d/rows/BBQ2.qb`.
+2. Golden egg: sinks like metal. Row `item-physics #30`.
+3. `barbeques_delight.md` corrected (kebab wrap and sandwich exist only in old saves). The released 1.2.02 changelog file is not edited; a future `unreleased.md` bullet may say the wrap and sandwich are gone from the pack, old ones stay in saves.
+4. Regenerate all stack sizes, hats and buckets too. Row `stack-sizes #4`.
+5. `plantable.md` counts updated (seeds 50, vines 24, from the `latest.log` reload line).
 
 Row texts that still name a fixed jar version, not touched: CBJ4, CC12, CDJ, CM, CMV, FGD, FO, GLD, HH, MXS, RD, RFX, SALT.

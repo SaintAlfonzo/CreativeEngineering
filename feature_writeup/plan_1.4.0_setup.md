@@ -47,6 +47,29 @@ Borderline rows left to the content phase (move here if wanted): `creative-compa
 | S24 | `tooling/generators-and-tests #14` | log4j filter in Creative Common, driven by the acknowledge list | 2026-12-24 | chat |
 | S25 | `largecontent/mod-additions #80` | Keep our chat key fix (MC-122477); finish the CQ-TPF checks | 2026-12-24 | chat |
 | S26 | Dumps | "dumps are always authorized when needed", "but dumps dont override run rules" (a dump boot follows the one-game, jar and runner-claim rules); the run's end dump replaces the comparison baseline | 2026-12-24 | chat |
+| S27 | CQ-RPI-127 | Food temperature and tooltip changes as in brewin-port #4 and the new temperature row; Dread Nog layout accepted | 2026-12-26 | chat |
+| S28 | Q1 `alcohol/vineryport #28` | Continued growth on every fruit tree: a branch from the end of an existing log, about every 7 days; per-tree switch, size and sapling drops per the 2026-11-22 ruling | 2026-12-26 | chat |
+| S29 | Q2 `dairy-fats-and-batter #4` | Build the cauldron on the sap boiling template (textures, times, rates); owner directs the texture swap | 2026-12-26 | chat |
+| S30 | Q3 `blockrunner #23` | Keep the young crop speeds | 2026-12-26 | chat |
+| S31 | Q4 | Apply the diversity values; regenerate the food diary drink list after the L1 values are in | 2026-12-26 | chat |
+| S32 | L1 | Take the list; both egg nogs at 2 shanks | 2026-12-26 | chat |
+| S33 | L2 | Nothing cut yet; rows to merge duplicates and to review each planned cut (building update) | 2026-12-26 | chat |
+| S34 | L3 | Take all | 2026-12-26 | chat |
+| S35 | L4 | Build the 6; row to review the other 22 later | 2026-12-26 | chat |
+| S36 | L5 | Build the 10 runs | 2026-12-26 | chat |
+| S37 | L6 keep unfolded | Sausage (needs a recipe review); bell pepper / ghost pepper; quiche; wild and grown crop processing; doughs with water or egg (rates mirror plain dough); chocolate cake (merge the slice items instead) | 2026-12-26 | chat |
+| S38 | L6 changes | "milk or cheese" becomes cheese only; cakes take no third frosting and require the berry; corn husk and cob get identical processing rates, husk folded into the cob recipes; one kimchi recipe (4 cabbage leaves + salt + any of ghost pepper, cucumber, zucchini, onion, egg, sea pickle, beetroot, raw fish -> 4) | 2026-12-26 | chat |
+| S39 | L6 rest | All other lines are folded | 2026-12-26 | chat |
+| S40 | CQ-RLD-02 | Chase later | 2026-12-26 | chat |
+| S41 | Owner looks r1225 | Later | 2026-12-26 | chat |
+| S42 | Follow-up scope | S27 to S41 (whale oil and older). The later food family changes (plan_food_farming.md 4.15 and after) are not in it | 2026-12-26 | chat |
+| S43 | Uncommitted work | The follow-up run commits the rulings, rows and textures first | 2026-12-26 | chat |
+| S44 | `alcohol/vineryport #28` | One branch per 7 game days, no largest size (the size setting stays, unlimited in the pack) | 2026-12-26 | chat |
+| S45 | Open items session | It may stay open and keep writing; the follow-up run works around it | 2026-12-26 | chat |
+| S46 | `temperature #174` | Soul Sprout's pull, Spicy and the waterskin's direct change stay as they are; every other warm or cold food gives Warmed or Chilled | 2026-12-26 | chat |
+| S47 | `dairy-fats-and-batter #4` | "exactly like sap, drop cooking pot recipe and only use cauldron": a full cauldron (3 blubber) boils down one level every 480 ticks to 1 level, which fills 1 bottle; no other route makes whale oil | 2026-12-26 | chat |
+| S48 | L6 corn husk | The "cob" is the Corncob: Corn Husk joins the four Corncob recipes, its own 20% cornmeal recipes go | 2026-12-26 | chat |
+| S49 | `dish-merges #3` | Build the slicing (any standard loaf but gingerbread cuts into 4 Bread Slice); sandwiches taking slices waits for plan_food_farming.md 4.15 | 2026-12-26 | chat |
 
 ## Agent defaults (unconfirmed)
 
@@ -75,6 +98,14 @@ Borderline rows left to the content phase (move here if wanted): `creative-compa
 - A16: `performance-and-server #13`: the search cache is on by default (`[jei] searchCache` in Creative Compat's client config).
 - A17: `performance-and-server #59`: the pack counts Creative Worldgen as a required jar (75 of its data files use that jar's types); moving
   them into the jar is its own task, not done at the end of this run.
+- A18: `alcohol/vineryport #28`: the fruit trees are the 12 Fruits Delight ones and Vinery's apple and cherry, wild and planted alike; a tree
+  grows only while its chunk is loaded, one branch per 7 world days, and a branch only takes air, plants that give way and the tree's own leaves.
+- A19: `dairy-fats-and-batter #4`: "only use cauldron" (S47) also drops the heated mixer recipe; the Spout and Item Drain still move oil between
+  bottle and fluid. Fewer than 3 blubber do not boil. While it boils the cauldron shows oil.
+- A20: `dish-merges #4`: Abnormals Delight's slice stays, Create Central Kitchen's is swapped into it.
+- A21: `mobs/tweaks #17`: the three "measure first" mobs are measured and reported, not changed.
+- A22: `temperature #174`: the 0 to 100 scale becomes the default of the `unit` setting and of the pack's config; the gauge by the hotbar stays in
+  degrees Fahrenheit.
 
 ## Order
 
@@ -129,6 +160,83 @@ files in the tree alone.
 
 End: a hand-over with test ids to run, owner looks, the lists to mark (drink hunger, block states, mob cost, feature
 tests, perf scenarios), the pipe icon to trace, jars not installed, and whether a changelog bullet was added.
+```
+
+## Follow-up execution prompt
+
+Before pasting: close the game. The "Open items for 1.4.0 update" session may stay open; no other session may build or
+test. Paste into a new session:
+
+```
+Execute the follow-up of feature_writeup/plan_1.4.0_setup.md: rulings S27 to S45. I can answer at the start only;
+after that I am away, so never prompt me again.
+
+Start
+1. python3 tools/session_role.py impl. Read CLAUDE.md, the plan, its decisions doc, skill scratch-test and its gotchas.
+2. Check that no game JVM runs (redacted ps, CLAUDE.md) and RUNNER.md says idle. Run ListAgents and send the open
+   items session one message (see below; do not wait for a reply). Read the rows below and check each premise against
+   the code. Ask me every question this raises in one round, now.
+3. Commit the uncommitted docs, rows, textures, NOTICE, fats.js, changelog, generation reports and mod_sides.md (S43),
+   by path, and push to agent_staging. Leave config/, tools/ and the open items session's files alone.
+4. Start the resource watch below.
+
+The open items session (S45) records my later food rulings while you work. It is not a blocker.
+- Message to it: you are the follow-up run of this plan; ask it to write only docs and TODO rows, through
+  tools/todo.py, and to run no build, game, dump, git add or commit while you run.
+- Its files: plan_food_farming.md and its decisions doc, food_families.md, food_family_review.csv, golden_food.md,
+  plan_golden_buffs_decisions.md, plan_raspberry_pie_decisions.md, and any other file that changes without you
+  writing it. Never edit, commit, revert or fix them, their lint FAILs included.
+- Shared files: todo.csv only through tools/todo.py (it locks the file); committing it with that session's rows in it
+  is fine. In any other shared doc, re-read just before a targeted edit; never rewrite the whole file.
+- Shared git tree: commit with `git commit -- <your paths>` so its staged files stay out. No `git add -A`, stash,
+  reset, checkout or restore. If index.lock exists, wait and retry.
+- Re-read a row before building it. Rows it adds, and later rulings it records, are not in scope (S42); where one
+  changes a row you are about to build, leave that part unbuilt and list it.
+- If an install is refused only by checks on its files, use -PskipChecks for that install and say so in the hand-over.
+  If it leaves uncommitted source under development/ or kubejs/ that a build or test would pick up, do the other steps
+  first; if it is still there afterwards, leave that jar unbuilt and list it. Do not record perf numbers while it
+  is loading the machine.
+
+Scope (S42). Not in scope: plan_food_farming.md 4.15, the food family walk and any food ruling made after the whale
+oil cauldron; breads-and-dough #3 to #10; the 1.4.0 content phase. Where a fold or merge below is reworked by one of
+those later rulings (bread, dough, sandwich, wrap, toast), leave that line unbuilt and list it in the hand-over.
+
+Build
+- temperature #174 (S27), with brewin-port #4 (S32: audits/2026-12-24/drinks.csv; both egg nogs 4 hunger; the row
+  log has the saturation display rules). Rerun CQ-HH-102.
+- Food diversity values, then the food diary drink list (S31, after brewin-port #4).
+- alcohol/vineryport #28 (S28, S44): every fruit tree; per-tree switch; growth speed (7 game days a branch) and
+  largest size in config, no cap in the pack; sapling drops per the 2026-11-22 ruling.
+- dairy-fats-and-batter #4 (S29): whale oil cauldron, food.md 3.22.1. Textures are already in the source.
+- mobs/tweaks #17 (S34: audits/2026-12-24/alexs_mobs.csv, all of it). Measure before and after.
+- tooling/generators-and-tests #8 (S35: the 6 lines marked build in feature_tests.csv).
+- pack/server #35 (S36: the 10 runs in perf_scenarios.csv): build the plans, run them, report.
+- merges/dishes #15 (S37 to S39: recipe_variants.csv, minus the kept-unfolded lines), dish-merges #2 and #4, and
+  dish-merges #3 only as L6 ruled it.
+- S30 (keep young crop speeds) and S33, S40, S41: record only; nothing to cut, chase or look at.
+
+Order: shared helpers and dicts first; finish a shared jar's edits before building it once. One code-writing agent
+at a time. Build, installToMods, then commit that step's files by path and push.
+
+Test: write rows for everything above, run them on throwaway server and client (authorized, one game JVM at a time,
+Distant Horizons off unless the row needs it). Fix every FAIL or crash, rebuild, rerun it and the rows near it until
+none fails. Perf runs go last and alone on the machine. Then /dumpall, python3 tools/check_all.py and
+python3 tools/check_all.py --docs.
+
+Resource watch (whole run, with Monitor)
+- Disk: / was 99% full with 5.4 GB free on 2026-12-26. Keep 8 GB free before every boot, build and dump. Below that,
+  delete old run folders under perf/runs, oldest first, without asking. Keep perf/baselines, this run's folders and
+  anything a run doc links. Never delete saves/, simplebackups/ or anything outside test output.
+- Memory: 14 GB RAM, 4 GB swap already in use. No Gradle while a game is up. If available memory stays under 1.5 GB
+  or swap keeps climbing, stop your own game by pid, find the cause, rerun.
+- Hangs: a boot or row with no log output for 10 minutes is stopped by pid, diagnosed from its log and rerun.
+- Load: if something else is loading the machine, do not record perf numbers; wait.
+
+A new question gets the safest default, is written under Agent defaults or in the decisions doc, and work goes on.
+Never take an action that loses data.
+
+End: update rows (tools/todo.py), writeups, test lists and the plan's changelog bullets; commit and push. Hand over
+test ids, owner looks, unbuilt lines, jars not installed, disk cleared, and whether a changelog bullet was added.
 ```
 
 ## Running changes
