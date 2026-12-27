@@ -8,7 +8,6 @@ ClientEvents.lang('en_us', e => {
 	e.renameItem(global.item.caviar, 'Caviar')
 	e.renameItem(global.item.fish_egg_roll, 'Caviar Roll')
 	e.renameItem(global.item.fish_egg_roll_slice, 'Caviar Roll Slice')
-	e.renameItem(global.item.fish_egg_noodle_soup, 'Caviar Noodle Soup')
 	e.add('jei.oceanic_delight.salmon_eggs_information',
 		'Salmon roe.\n\nDrops from Salmon killed with a Knife, and from a Fishing Net used on kelp or seagrass in rivers.')
 	e.add('jei.oceanic_delight.shrimp_information',
@@ -55,7 +54,7 @@ ClientEvents.lang('en_us', e => {
 		'block.endersdelight.chorus_flame_block': 'Chorusflame',
 		'block.endersdelight.voidpepper_block': 'Void Pepper Sprout',
 		'item.endersdelight.crushed_voidpepper': 'Crushed Void Pepper',
-		'item.endersdelight.amberveil_stew': 'Amberveil Stew',
+		'item.endersdelight.amberveil_stew': 'Amberveil Soup',
 		'item.endersdelight.amberveiled_curry': 'Amberveiled Curry',
 		'item.endersdelight.chicken_curry': 'End Chicken Curry',
 		'item.endersdelight.steak_fries': 'Steak with French Fries',
@@ -68,6 +67,31 @@ ClientEvents.lang('en_us', e => {
 		e.add('veggiesdelight', 'block.veggiesdelight.' + c + '_crop',
 			c.split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') + ' Plant'))
 
+	// Stew has meat (fish counts), soup does not (dishes/meals #66). Endermite dishes are soups. Ids unchanged.
+	var soups = {
+		chicken_soup: 'Chicken Stew', canned_chicken_soup: 'Canned Chicken Stew',
+		pumpkin_soup: 'Pumpkin Stew', canned_pumpkin_soup: 'Canned Pumpkin Stew',
+		corn_soup: 'Corn Stew', canned_corn_soup: 'Canned Corn Stew',
+		bat_soup: 'Bat Stew', canned_bat_soup: 'Canned Bat Stew',
+		shulker_soup: 'Shulker Stew',
+		guardiansoup: 'Guardian Stew', guardian_soup: 'Guardian Stew',
+		bowl_of_guardian_soup: 'Bowl of Guardian Stew', canned_guardian_soup: 'Canned Guardian Stew',
+		calamari_soup: 'Calamari Stew', canned_calamari_soup: 'Canned Calamari Stew',
+		fish_egg_noodle_soup: 'Caviar Noodle Stew',
+		mushroom_stew: 'Mushroom Soup', canned_mushrooms: 'Canned Mushroom Soup',
+		decorations_bowl_mushroom_stew: 'Mushroom Soup Bowl',
+		suspicious_stew: 'Suspicious Soup', canned_suspicious_stew: 'Canned Suspicious Soup',
+		adzuki_stew: 'Adzuki Soup', canned_adzuki_stew: 'Canned Adzuki Soup',
+		cavern_explorer_stew: 'Cavern Explorer Soup',
+		chorus_stew: 'Chorus Soup', chorus_stew_wood: 'Chorus Soup', canned_chorus_stew: 'Canned Chorus Soup',
+		amberveil_stew: 'Amberveil Soup', canned_amberveil_stew: 'Canned Amberveil Soup',
+		slimestew: 'Slime Soup',
+		endermite_stew: 'Endermite Soup', endermite_stew_wood: 'Endermite Soup', canned_endermite_stew: 'Canned Endermite Soup'
+	}
+	Object.keys(soups).forEach(k => {
+		if (global.has(global.item[k])) e.renameItem(global.item[k], soups[k])
+	})
+	e.add('create_central_kitchen', 'fluid.create_central_kitchen.corn_soup', 'Corn Stew')
 	// Dish renames (scratchpad). Ids unchanged.
 	if (global.has('brewinandchewin')) e.renameItem(global.item.cheesy_pasta, 'Cheesy Fish Pasta')  // Brewin's; merges/dishes #5
 	e.renameItem(global.item.canned_cheesy_pasta, 'Canned Cheesy Fish Pasta')
