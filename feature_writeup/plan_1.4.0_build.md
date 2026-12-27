@@ -15,7 +15,8 @@ row ids. Open decisions: [plan_1.4.0_build_decisions.md](plan_1.4.0_build_decisi
 | Rows ruled ready 2026-12-27 | Owner rulings below |
 
 Left out: the BIG list of audit F, rows that need owner art, other version keys, and the older 1.4.0+ test backlog
-beyond rows near a change. R1, R8 (testing part) and R9 of the food plan are replaced by this plan.
+beyond rows near a change. Audits, reports, proposals and renders are in
+[plan_1.4.0_investigations.md](plan_1.4.0_investigations.md), `gear/shields #4` (audit F BUILD 1) among them. R1, R8 (testing part) and R9 of the food plan are replaced by this plan.
 
 ## Owner rulings
 
@@ -27,7 +28,7 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B2 | `gear/echo #1` | "use weakness, darkness, and blinding on all tool hit": the four echo tools and the echo sword. Weakness II, Darkness II, Blindness I for 5 s, plus Slowness II for 3 s so they act on mobs; no echo Haste |
 | B3 | `gear/tuning #5` | "horse armor should be the next step in the increases from leather to netherite horse armor. bow, crossbow, and trident should be roughly 2x better than their plain version, rounding down when needed, and values following the dragon family when possible" |
 | B4 | `potions/effects #6` | Haste while held and not crouching: I on the felsic pickaxe, axe and shovel, II on the dragon ones |
-| B5 | `gear/tuning #17`, `#22` | Proposal only (damage table, recipe); nothing built |
+| B5 | `gear/tuning #17`, `#22` | Moved to the [investigation plan](plan_1.4.0_investigations.md) |
 | B6 | `structures/rates #1` | Pillager structures keep 8 chunks from villages; siege metas and siege vehicles half as common; camps and towers unchanged |
 | B7 | `structures/rates-and-groups #2` | Both shipwrecks to 40 % of today's rate; jungle temples in their own group at about 1 per 45 chunks; fresh watchtower back to 1 per 67; sky village unchanged |
 | B8 | `structures/rates-and-groups #4` | Landmark tier at 97 (big villages 100, villages 95): the list in the [rate brief](briefs/structures_rates-and-groups.md) |
@@ -36,18 +37,18 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B11 | `structures/rates-and-groups #8`, `structure-contents #1` | Remove the Advanced Peripherals structures; mining dredge at half its rate, ore pile by depth (2026-12-22) |
 | B12 | `potions/potions #4`, `#10` | Keep both placeholder reagents (close `#4`, drop the TODO comment); Conduit Power, Dolphin's Grace and Hero of the Village stay unbrewable |
 | B13 | `recipes/materials #7` | "every recipe that takes them, determine which single leaf crafts should stay, like cherry blossom tea": list the single-leaf crafts kept |
-| B14 | `recipes/wood #5`, `recipes/engineering #9` | Every Compat report only; the wooden water bucket works in every water bucket recipe |
-| B15 | `items/starter-kit #1` | Only the animal and food dictionaries. "compile a list of all the documentation books and list it next to the kit notes on what was excluded, and which needed to be manually removed vs just not given" |
+| B14 | `recipes/wood #5`, `recipes/engineering #9` | The wooden water bucket works in every water bucket recipe (the Every Compat report is in the investigation plan) |
+| B15 | `items/starter-kit #1` | Only the animal and food dictionaries (the book list is in the investigation plan) |
 | B16 | `storage-and-item-loss #16`, `kitchen #43`, `items/storage-and-item-loss #14` | Lunchboxes eat in loop order by default, button for the others. "keep current tiers as final": `#14` closed without a build |
 | B17 | `interface #28`, `ui/effects #10` | Bigger JEI effect box (about 1.5x height); long provider lists of Dioxide and Collapsing collapse to one entry |
 | B18 | `mob-and-block-tweaks #21` | "colored 1 pixel line in the color of the golden outline used elsewhere with engineers guis" |
 | B19 | `mobs/tweaks #26`, `worldgen/biomes #2` | Spiders path through every web block; missed biome size targets accepted, `#2` closes |
 | B20 | `biomes/netherblocks #2` | "drop fire": remove the Frostfire soul fire patches, keep the lanterns |
 | B21 | `engineering/dreams-and-desires #5` | "no budding drop, note new tier for blocks that dont drop with silktouch in wthit 'Doesn't drop' as language" |
-| B22 | `merges/materials #4` | "render all 3 for me to decided the preffered for 1.4.0, reevaluate during crate and sack work": renders only, no merge |
+| B22 | `merges/materials #4` | Moved to the [investigation plan](plan_1.4.0_investigations.md) |
 | B23 | `creative-delight-members #3`, `mobs/tweaks #13` | Rotten flesh pinned to the cave update; mob food overhaul is 1.4.1+ |
 | B24 | `textures/food #5` | Build [comfort_nourishment.md](comfort_nourishment.md) section 11 and list every change |
-| B25 | `gear/tuning #16` | Measure render and client memory per trimmable set, propose exclusions |
+| B25 | `gear/tuning #16` | Moved to the [investigation plan](plan_1.4.0_investigations.md) |
 | B26 | art rows | No art or palette for this run; build the code parts that work without it |
 | B27 | `blocks/new #12` | "disable rare ice mod for now, loot-tables #5 handles its integration" |
 | B28 | `mob-and-block-tweaks #8` | "build it, only render the cross for a player when a player is in that leaf pile, show captures" |
@@ -62,10 +63,10 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B37 | `items/jars #2` | "use the original textures for all"; "dusts should fit into jars as 36, render as a fluid w/ dust texture, increase levels for every 3 dust"; redstone: "just dust texture, apply to all dusts" (replaces "red with black accents") |
 | B38 | `creative-brewing #5` | Keg ferments while unloaded; "keg times increased to match similar wine times, wehere multiple days may be needed to brew" |
 | B39 | `food-tuning #85`, `dishes/meals #66` | Unpinned: "these should have been audited and address already". Stew has meat or fish, soup does not: chicken, corn and guardian are stews, mushroom is soup; guardian stew is only the feast and the Guardian Soup item is removed |
-| B40 | `mod-integration #146`, `largecontent/mod-additions #7` | Add both: remove the bear dust; Miner's overlap review and cave carrot rates |
+| B40 | `mod-integration #146`, `largecontent/mod-additions #7` | Remove the bear dust; cave carrot rates (the Miner's overlap review is in the investigation plan) |
 | B41 | `food/types-and-tuning #1` | Raw chicken also has a 10 % chance of Poison I 5 s |
-| B42 | `largecontent/mod-additions #5`, `creativedelight/members #6` | Report of what is left to merge; nothing changed |
-| B43 | `dishes/ocean #6` | Recipe list only (the caviar recipes of food plan 4.19 are still built) |
+| B42 | `largecontent/mod-additions #5`, `creativedelight/members #6` | Moved to the [investigation plan](plan_1.4.0_investigations.md) |
+| B43 | `dishes/ocean #6` | Moved to the [investigation plan](plan_1.4.0_investigations.md); the caviar recipes of food plan 4.19 are still built here |
 | B44 | `baking/baked-goods #2`, `dishes/ingredients #9` | Build all with copied art; the art is replaced in a new 1.4.0 row |
 | B45 | `blocks/new #12` (A1) | Existing Rare Ice blocks become vanilla ice |
 | B46 | `food/types-and-tuning #1` (A2) | Raw fish lose Hunger, pufferfish keeps its vanilla effects |
@@ -87,7 +88,7 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B62 | `mobs/tweaks #20` | The hummingbird feeder also accepts honey |
 | B63 | `blocks/dyeing #1` | Build the dyeing plan (dyeing.md 3.8 steps 1 to 7). No chalk dyeing of wool or carpet ("disable chalk dyeing"; if a mod already does it, turn it off) |
 | B64 | `blocks/dyeing #4`, `dyeing #11` | Crushed glow ink dye is 1.4.1+. Glow chalk is 1.4.1+: light 7, marks only, "doesnt dye wool or other blocks", washes off fully with soap. Glow ink on wool and carpet stays 1 ink per block in this run |
-| B65 | `ui/loadingtips #3` | "accept, show me first, including the dropped tips": fact-check the proposals, hand over kept, edited and dropped tips; tip files are written only after the owner approves |
+| B65 | `ui/loadingtips #3` | Moved to the [investigation plan](plan_1.4.0_investigations.md); no tip files are written in this run |
 | B66 | `ui/loadingtips #3` (R1) | Key placeholder if Loading Tips supports one. If not, use default keys and leave `interface #44` (current keybinds in tips) as 1.4.0 work in this run |
 | B67 | `ui/loadingtips #3` (R2, R4, R5, R6, R7) | R2: check which containers keep contents, tip matches them. R4: tips about a configurable behavior hide when the config is off. R5: make sticky notes keep their text when picked up, with tooltip line and tip. R6: build the admin flag, CT-096 ships to operators. R7: merge CT-097 into CT-046 and list area first in the hoe tooltip |
 | B68 | `misc-gameplay #19` | Campfire fuel: coal, charcoal and bale-like blocks keep the fire lit in rain and give tall signal smoke: coal block, both charcoal blocks, hay bale, straw bale (not rice or oat), all full thatch blocks, coal coke and petcoke blocks, biomass pellet block, dried kelp blocks (vanilla and Upgrade Aquatic). Not log piles. JEI page and tips match |
@@ -114,11 +115,11 @@ ruled above join the step of the jar they touch.
 | 1 | Wave 1 of the food plan (R3): review the uncommitted diff, finish, check, commit | agent | no | not run | none |
 | 2 | Food plan R4 wave 2 (scripts) and audit F BUILD 1; rulings that need no jar: B6 to B11 worldgen data, B13, B14 | agent | no | not run | step 1 |
 | 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java), B63 dyeing, B66, B67 (tip code), B68 | agent | no | not run | step 1 |
-| 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B22 renders, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38, B41, B44, B48, B50 to B57, B59, B62 | agent | no | not run | step 3 |
+| 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38, B41, B44, B48, B50 to B57, B59, B62 | agent | no | not run | step 3 |
 | 5 | Raspberry Pie (R4 wave 6), B30 | agent | no | not run | step 3 |
 | 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust), B59 to B62 | agent | no | not run | step 3 |
 | 7 | Food families, one dump, can types (R4 wave 8); then JEI order fill, [plan_jei_order.md](plan_jei_order.md) steps 3 to 6 (B69) | agent | no | not run | steps 2, 4, 5 |
-| 8 | Lists and proposals for the owner: B5, B13 leaf list, B14 report, B15 books, B22 renders, B24 changes, B25 table, B38 keg table, B39 renames, B40 overlap review, B42 report, B43 caviar list, B65 tip list (kept, edited, dropped), audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
+| 8 | Lists from the build for the owner: B13 leaf list, B24 changes, B38 keg table, B39 renames; audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
 | 9 | Server runs, then client runs, fix and retest until none fails; perf last and alone | agent | no | not run | steps 2 to 7 |
 | 10 | Final `/dumpall`, `check_all`, `check_all --docs`, writeups, test lists, user checks, changelog, hand-over | agent | no | not run | step 9 |
 
@@ -150,7 +151,8 @@ Start
 Work steps 1 to 10 of the Order table. The owner rulings are settled; do not ask them again. One code-writing agent at
 a time; other subagents where they help. Rules for build agents: food plan R6. Never draw, recolor or generate a
 texture without the source and palette I named. Never delete an item id without a swap entry (only exception:
-delightful:chunkwich, B33, and the kebab and bibimbap items, B54).
+delightful:chunkwich, B33, and the kebab and bibimbap items, B54). Skip everything in
+plan_1.4.0_investigations.md, including gear/shields #4 in audit F.
 
 Test: write rows for everything built (test prefixes from testing/test_prefix_index.md). Throwaway servers and clients
 are authorized, one game JVM at a time, Distant Horizons off unless the row needs it. Fix every FAIL or crash, rebuild,
@@ -175,3 +177,4 @@ installed, disk cleared, and whether a changelog bullet was added.
 
 - 2026-12-27: plan written in a planning session with the owner's rulings; nothing built.
 - 2026-12-27: B63 to B69 added (dyeing, loading tips, campfire fuel, JEI order); nothing built.
+- 2026-12-27: audits and investigations split into [plan_1.4.0_investigations.md](plan_1.4.0_investigations.md).
