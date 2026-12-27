@@ -80,3 +80,26 @@ expect verb=uses id=moredelight:cooking/creamy_pasta_with_ham( |$)
 expect verb=uses id=vintagedelight:cooking/ghostly_chili( |$)
 expect verb=uses id=vintagedelight:cooking/pad_thai( |$)
 reject Unknown or incomplete command|Incorrect argument for command
+
+## SQ-RC-23 | No Creative Delight recipe fails to load; Corn Husk and both potato doughs are taken by the merged recipes
+@group A
+@commands grep of the KubeJS server log; the merged corn, gnocchi, cake and dried kelp recipes; can recipes counted
+@pass no "Error parsing recipe" of our namespaces; each merged recipe exists once
+@fails fdCutting with a list, ieCrushing input (one object only), corn_delight/tags.js corncobs
+pace 0.4
+shell ! grep -E "Error parsing recipe creative" logs/kubejs/server.log | cut -c1-300 | grep .
+> cdevtest tag item creativedelight:corncobs
+expect tag=creativedelight:corncobs n=2
+> cdevtest rdetail creativedelight:farmersdelightcutting/corncob_kernels
+> cdevtest rdetail creativedelight:iecrushing/corncob_kernels
+> cdevtest rdetail creativedelight:farmersdelightcutting/gnocchi
+count verb=rdetail text=creativedelight:(farmersdelightcutting|iecrushing)/(corncob_kernels|gnocchi) n=1 == 3
+> cdevtest uses hearthandharvest:corn_husk
+expect verb=uses id=creativedelight:iecrushing/corncob_kernels( |$)
+> cdevtest uses veggiesdelight:sweet_potato_dough
+expect verb=uses id=creativedelight:farmersdelightcutting/gnocchi( |$)
+> cdevtest makes minecraft:cake
+> cdevtest makes vintagedelight:kimchi
+> cdevtest recipes creativedelight:shapeless/canned_ max=1
+look cake: grid (2 frosting and a berry), baking, one mixer recipe, no Spout; kimchi: one recipe; canned: 418 or close (576 before)
+reject Unknown or incomplete command|Incorrect argument for command

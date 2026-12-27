@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1226 (2026-12-26), feature_tests.csv FT02: the settings a player changes come back on a fresh install. Three client
+# starts on one server world and one game folder: settings1.qb, then settings_fresh.sh GAME, settings2.qb, settings3.qb.
+
+@@section 1
+@@title r1226 settings, third start: the value is kept
+@@family client/screens/pack
+@@feature fixes_compat
+@@jars creativecommon
+@@phase client
+@@date 2026-12-26
+@@reviewed 2026-12-26
+
+## CQ-PLU-10 | Settings, third start: the restored key is in use and nothing is asked
+@client true
+@commands join again
+@pass jump is on J in options.txt; no settings question within 10 s
+@fails SettingsBundle: staged files not moved in at start
+@from releases #6
+do {"wait": 200}
+do {"screen_info": true, "reject": "PlayerSettingsScreen"}
+cli:shell grep -qx 'key_key.jump:key.keyboard.j' options.txt

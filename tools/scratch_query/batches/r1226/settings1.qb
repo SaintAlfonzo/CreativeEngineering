@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1226 (2026-12-26), feature_tests.csv FT02: the settings a player changes come back on a fresh install. Three client
+# starts on one server world and one game folder: settings1.qb, then settings_fresh.sh GAME, settings2.qb, settings3.qb.
+
+@@section 1
+@@title r1226 settings, first start: change a key, save
+@@family client/screens/pack
+@@feature fixes_compat
+@@jars creativecommon
+@@phase client
+@@date 2026-12-26
+@@reviewed 2026-12-26
+
+## CQ-PLU-08 | Settings, first start: the changed key is in the server's copy
+@client true
+@commands jump is on J in options.txt before the start; join, click "Save them here"
+@pass the zip on the server holds jump on J
+@fails SettingsBundle.collect, PlayerSettingsClient.upload
+@from releases #6
+do {"wait": "screen:PlayerSettingsScreen"}
+do {"wait": 20}
+do {"click_widget": "Save them here"}
+cli:waitlog Your settings are saved on this server 60
+srv:shell unzip -p "$(ls */creativecommon/player_settings/*.zip | head -1)" options.txt | grep -qx 'key_key.jump:key.keyboard.j'

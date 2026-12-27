@@ -13,6 +13,9 @@ ServerEvents.tags('item', e => {
 	// the head slot, then a Curios head slot (Creative Delight compat/CornDelightCompat).
 	t.add(e, i.t_curios_mouth, i.cob_pipe)
 	t.add(e, i.t_curios_head, i.cob_pipe)
+
+	// Corn Husk is processed as a cob: cutting board, millstone, crusher (merges/dishes #15)
+	t.add(e, i.t_corncobs, [i.corncob].concat(global.CD.on('hearthandharvest') ? [i.corn_husk] : []))
 })
 
 ServerEvents.tags('block', e => {

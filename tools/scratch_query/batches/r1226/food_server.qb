@@ -10,6 +10,7 @@
 @@prep difficulty=normal spawn-monsters=false spawn-animals=false
 
 ## SQ-FO-27 | Whale oil: 3 Blubber boil in a heated cauldron to 1 Whale Oil, one level per 480 ticks, a bottle takes it
+@absent hearthandharvest:whale_oil_cauldron
 @group A
 @feature food
 @commands a bot puts 4 Blubber on a cauldron over a lit campfire, one by one; ticks; a glass bottle on oil 2 and on oil 1
@@ -65,6 +66,7 @@ look one Whale Oil and one glass bottle
 > pbot remove wob
 
 ## SQ-FO-28 | Whale oil cauldron: no heat, no boiling; breaking it gives cauldron and Blubber; both filled cauldrons need a pickaxe and drop
+@absent hearthandharvest:whale_oil_cauldron
 @group A
 @feature food
 @commands a full blubber cauldron on stone for 3000 ticks; loot of every state; a pickaxe on a sap cauldron
@@ -95,6 +97,7 @@ expect verb=break .*minecraft:cauldron
 count verb=break .*minecraft:cauldron >= 2
 
 ## SQ-FO-29 | Whale oil has one route: the cauldron; the bottle and fluid convert both ways
+@absent hearthandharvest:whale_oil_cauldron
 @group A
 @feature food
 @commands every recipe that makes Whale Oil or uses Blubber

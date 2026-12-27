@@ -1545,6 +1545,17 @@ global.NCH = {
 		global.NCH._validateAny(tool, ctx + ' tool')
 		global.NCH._validateAny(output, ctx + ' output')
 
+		// any one of several items: Farmer's Delight reads one ingredient only, so the list goes in as that one
+		if (Array.isArray(input) && input.length > 1) {
+			var one = v => global.NCH._itemJson(v, { countMode: 'none', context: ctx })
+			e.custom({
+				type: 'farmersdelight:cutting',
+				ingredients: [input.map(one)],
+				tool: one(tool),
+				result: (Array.isArray(output) ? output : [output]).map(o => global.NCH._itemJson(o, { allowTag: false, context: ctx + ' output' }))
+			}).id(`${global.NCH.ns()}:farmersdelightcutting/${idSuffix}`)
+			return
+		}
 		e.recipes.farmersdelight
 		.cutting(input, tool, output)
 		.id(`${global.NCH.ns()}:farmersdelightcutting/${idSuffix}`)

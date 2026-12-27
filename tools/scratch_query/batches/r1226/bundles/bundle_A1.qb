@@ -1,0 +1,113 @@
+@@section 1
+@@title bundle A1 (run batch, not queue rows): bundle_A1.qb
+@@date 2026-12-26
+@@phase server
+@@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@table
+
+## SQ-FO-20 | an egg cooks to a fried egg in a smoker and on a campfire, not in a furnace (FO-23 world half)
+@group A
+@commands a smoker and a furnace loaded with an egg and coal, a lit campfire given an egg by the fake player; `tickwarp` 700; read the furnaces and the dropped items
+@pass FO-23: the smoker's output slot holds `farmersdelight:fried_egg`; the campfire drops a fried egg; the furnace leaves the egg uncooked (no smelting recipe since 2026-11-16, FO-62)
+@fails the recipe removals of SQ-FO-07 (CD `farmersdelight` recipe scripts); a pack `minecraft:smelting` egg recipe left; campfire: the cooked egg burned on its own campfire (Creative Atmosphere CampfireCookTickMixin and CampfireItemBurnMixin, rice-egg-and-sushi #2)
+@jars creativedelight creativeatmosphere
+@sources feature_writeup/food.md
+@tier T2
+@reviewed 2026-12-04
+@from FO-23
+@family server/player/food
+@feature food
+> weather clear 1000000
+> forceload add 4192 4000 4223 4031
+> fill 4192 -61 4000 4223 -61 4031 minecraft:stone
+> fill 4192 -60 4000 4223 -55 4031 minecraft:air
+# r1209ff: a furnace placed with its input in NBT loads CookTimeTotal 0 and never cooks; the input goes in by
+# `item replace` (Container.setItem sets the cook time)
+> setblock 4196 -60 4004 minecraft:smoker{Items:[{Slot:1b,id:"minecraft:coal",Count:1b}]}
+> item replace block 4196 -60 4004 container.0 with minecraft:egg
+> setblock 4200 -60 4004 minecraft:furnace{Items:[{Slot:1b,id:"minecraft:coal",Count:1b}]}
+> item replace block 4200 -60 4004 container.0 with minecraft:egg
+> setblock 4204 -60 4004 minecraft:campfire[lit=true]
+> cdevtest use 4204 -60 4004 held=minecraft:egg face=up
+> cdevtest tickwarp 700
+waitlog verb=tickwarp end=done 120
+> cdevtest inv 4196 -60 4004
+> cdevtest inv 4200 -60 4004
+> cdevtest items 4204 -60 4004 3
+count verb=inv slot=2 item=farmersdelight:fried_egg == 1
+expect verb=inv slot=0 item=minecraft:egg
+expect verb=items .*farmersdelight:fried_egg
+reject verb=\S+ .*done=0
+> fill 4192 -61 4000 4223 -55 4031 minecraft:air
+> forceload remove 4192 4000 4223 4031
+
+## SQ-FO-21 | powdered sugar: crushing, milling and mortar recipes, `#forge:sugar`, bucket recipes, no Tactical Fishing catch (FO-50, FO-51 server half)
+@group A
+@commands `/cdevtest makes creativedelight:powdered_sugar`, `makes creativedelight:powdered_sugar_bucket`, `uses creativedelight:powdered_sugar_bucket`, `tagsof creativedelight:powdered_sugar`, `makes creativedelight:frosting`
+@pass FO-50: a `create:crushing` and a `create:milling` recipe from sugar (1 plus a 50% second, rdetail), a crafting recipe 3 sugar + mortar -> 4; `forge:sugar` in tagsof; frosting takes `#forge:sugar`. FO-51: a vacuumizing recipe (bucket + 4 sugar) makes the bucket and no 3-sugar one; bucket alone -> 8 powdered sugar (bucket stays), bucket + 8 powdered sugar -> bucket; no `tactical_fishing` use of the bucket
+@fails CD `ingredients` scripts (powdered sugar), the mortar recipe helper, the Tactical Fishing catch removal
+@jars creativedelight creativecommon creativedevtools
+@sources feature_writeup/food.md
+@tier T2
+@reviewed 2026-12-04
+@from FO-50 FO-51
+@family server/data/food
+@feature food
+> cdevtest makes creativedelight:powdered_sugar
+> cdevtest makes creativedelight:powdered_sugar_bucket
+> cdevtest uses creativedelight:powdered_sugar_bucket
+> cdevtest tagsof creativedelight:powdered_sugar
+> cdevtest makes creativedelight:frosting
+> cdevtest rdetail powdered_sugar
+waitlog verb=rdetail .*done=1 30
+expect verb=makes id=\S+ result=creativedelight:powdered_sugar\S* serializer=create:crushing
+expect verb=makes id=\S+ result=creativedelight:powdered_sugar\S* serializer=create:milling
+expect verb=makes id=\S+ result=creativedelight:powdered_sugar\*4 serializer=kubejs:shapeless
+reject verb=makes id=tactical_fishing:\S+ result=creativedelight:powdered_sugar_bucket
+expect verb=makes id=\S+ result=creativedelight:powdered_sugar_bucket\S* serializer=vintageimprovements:vacuumizing
+expect verb=tagsof .*forge:sugar
+reject verb=uses .*serializer=tactical_fishing
+reject verb=\S+ .*done=0
+look rdetail: crushing and milling give 1 powdered sugar plus a 50% second; the vacuumizing recipe takes 4 sugar; the bucket's shapeless recipes give 8 powdered sugar back with the bucket kept and take 8 to fill it; frosting's ingredient is `#forge:sugar`
+
+## FO-28 | Eggs stack to 64: hen, Quark parrot and emu eggs; stack sizes set at startup
+@group A
+@commands item reads of minecraft:egg, quark:egg_parrot_blue, alexsmobs:emu_egg; logs/kubejs/startup.log
+@pass max_stack=64 for all three; startup log has `[stack_sizes] set N stack sizes` and no `no item_dict key` line
+@fails Creative Common stack size startup script and tools/gen_stack_sizes.py output (item_dict keys); r1219 boots logged "no item_dict key for: hanging_sign_rose"
+@jars creativecommon creativedelight creativeengineering creativedevtools
+@sources feature_writeup/food.md feature_writeup/oven.md feature_writeup/briefs/baking_baked-goods.md feature_writeup/recipes_cooking.md feature_writeup/recipe_progression.md feature_writeup/recipes_wood.md
+@tier T2
+@family server/data/food
+@feature food oven recipe_progression recipes_cooking recipes_wood
+> cdevtest item minecraft:egg
+> cdevtest item quark:egg_parrot_blue
+> cdevtest item alexsmobs:emu_egg
+expect verb=item item=minecraft:egg class=\S+ .*max_stack=64\b
+expect verb=item item=quark:egg_parrot_blue class=\S+ .*max_stack=64\b
+expect verb=item item=alexsmobs:emu_egg class=\S+ .*max_stack=64\b
+shell grep -hoE "\[stack_sizes\] set [0-9]+ stack sizes" logs/kubejs/startup.log | tail -1 | grep .
+shell ! grep -hE "\[stack_sizes\] no item_dict key" logs/kubejs/startup.log
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## FO-31 | Salting still crafts in the grid and in the mixer (server half; the JEI Seasoning tab is a client check)
+@group A
+@commands a bot crafts cooked beef + salt dust (`zc3 craft`; salt:salt is merged into it, item_merges.md 2.9); the Create: The Salt mixing recipe read
+@pass the grid gives a salted cooked beef (a recipe, result cooked beef with its salt tag); create__the_salt:cooked_beef_salted is a create:mixing recipe
+@fails Salt mod crafting recipe or its removal (removed_items.js), Create: The Salt mixing recipes; the `[jei] seasoningCategory` switch only moves pages in JEI
+@jars creativecommon creativedelight creativeengineering creativedevtools
+@sources feature_writeup/food.md feature_writeup/oven.md feature_writeup/briefs/baking_baked-goods.md feature_writeup/recipes_cooking.md feature_writeup/recipe_progression.md feature_writeup/recipes_wood.md
+@tier T2
+@family server/data/food
+@feature food oven recipe_progression recipes_cooking recipes_wood
+pace 0.3
+> forceload add 193768 47300 193799 47315
+sleep 2
+> pbot spawn fo31 193772.5 -60 47304.5 minecraft:overworld survival
+sleep 3
+> zc3 craft fo31 minecraft:cooked_beef|vintagedelight:salt_dust|-|-|-|-|-|-|-
+expect craft: recipe \S+ -> 1 minecraft:cooked_beef nbt \{.+\}
+> cdevtest rdetail create__the_salt:cooked_beef_salted
+expect verb=rdetail id=create__the_salt:cooked_beef_salted serializer=create:mixing .*minecraft:cooked_beef
+> pbot remove fo31
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found)

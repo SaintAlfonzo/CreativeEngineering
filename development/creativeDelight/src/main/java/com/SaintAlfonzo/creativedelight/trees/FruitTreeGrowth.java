@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.AABB;
 
 /**
- * Fruit trees that keep growing (alcohol/vineryport #28, owner 2026-12-26; feature_writeup/vinery.md): every
+ * Fruit trees that keep growing (alcohol/vineryport #28; feature_writeup/vinery.md): every
  * {@code daysPerBranch} world days a standing tree of a switched-on kind ({@link FruitTrees}) grows one branch of two or
  * three logs with leaves from the end of one of its logs. Wild and planted trees alike, only while the chunk ticks, and
  * one branch at most however long the tree was away.

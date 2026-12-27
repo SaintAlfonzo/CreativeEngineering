@@ -2623,6 +2623,7 @@ i.t_bread = '#forge:bread';
 i.t_bread_loaf = '#creativedelight:bread_loaves';
 // every loaf the Cutting Board slices into bread slices (dish-merges #3)
 i.t_sliceable_bread = '#creativedelight:sliceable_bread';
+i.t_corncobs = '#creativedelight:corncobs';               // Corncob, and Corn Husk where Hearth and Harvest is in (merges/dishes #15)
 i.t_tortilla = '#forge:tortilla';
 i.t_can_be_salted = '#salt:can_be_salted';  // The Salt's Salting craft takes any food in it (food/seasoning #1)
 i.t_salts = '#forge:salts';  // The Salt's salt tag (Salting craft, Create: The Salt mixes); salt dust only since the merge

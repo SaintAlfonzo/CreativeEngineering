@@ -1,0 +1,692 @@
+@@section 1
+@@title bundle A3 (run batch, not queue rows): bundle_A3.qb
+@@date 2026-12-26
+@@phase server
+@@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@prep difficulty=normal spawn-monsters=false
+@@table
+
+## CSW-228 | Soul sprout: no Chilled; 10 points toward warm's middle over 15 s, never at once; a second sprout adds 10 and restarts the 15 s; not past 67.5
+@group A
+@commands [temperature.dimension] nether 95 so a bare bot in the Nether settles at 95 (stand-in for a hot Nether spot); bot n228 on a Nether stone pad at y 100, `tickwarp 1200`, eats `cold_sweat:soul_sprout`, body, soul_sprout_points and soul_sprout_seconds read about once a second; a second sprout 5 s in. Overworld: temperate list 20 (snowy plains stand-in), bot o228 settled at 20, one sprout, body read for 16 s; list 62, bot o228b settled at 62, one sprout, body read for 16 s
+@pass n228 gets no creativeatmosphere:chilled (and no cold_sweat:frigidness); the first read after the sprout has points 8 to 10 (spread, not at once); after the second sprout points 10 to 15 (the remaining 3 to 5 plus 10, less about 3 s of drift while the bot eats) and seconds back at 14 or 15; n228 body 87 to 94 at the fifth read, about 75 at its lowest (two sprouts, 20 points in all) and never under it; o228 reaches 27 to 30 and never more; o228b reaches 67.5 and never more
+@fails BodyTemperature.soulSproutSecond / ClothingRules.soulSproutStep and soulSprout (cap at warm's middle), [temperature.food] soulSproutSeconds 15; points 0 at the first read = applied at once (soulSproutSeconds 0); n228 staying above 85 or o228 under 25 = the drift takes the sprout's points back again (BodyTemperature SPROUT_MOVED, ClothingRules.soulSproutOver)
+@jars creativeatmosphere creativedevtools
+@sources feature_writeup/cold_sweat.md
+@tier T2
+@reviewed 2026-12-23
+@family server/player/gameplay
+@feature cold_sweat
+# r1224 (2026-12-23): the drift no longer pulls the sprout's points back while it runs (temperature #102, CS-195), so the
+# writeup's body values are expects. Once the 15 s are over the body drifts home again: the last reads may be higher (n) or lower (o)
+pace 0.5
+> forceload add 68320 34000 68351 34031
+> fill 68320 62 34000 68351 62 34031 minecraft:stone
+> fill 68320 63 34000 68351 72 34031 minecraft:air
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.dimension nether 95.0
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> execute in minecraft:the_nether run forceload add 68304 33984 68351 34031
+> execute in minecraft:the_nether run fill 68320 99 34000 68335 99 34015 minecraft:stone
+> execute in minecraft:the_nether run fill 68320 100 34000 68335 106 34015 minecraft:air
+> execute in minecraft:the_nether run fill 68319 100 33999 68336 106 33999 minecraft:stone
+> execute in minecraft:the_nether run fill 68319 100 34016 68336 106 34016 minecraft:stone
+> execute in minecraft:the_nether run fill 68319 100 34000 68319 106 34015 minecraft:stone
+> execute in minecraft:the_nether run fill 68336 100 34000 68336 106 34015 minecraft:stone
+> pbot spawn n228 68324.5 100 34004.5 minecraft:the_nether survival
+> tag n228 add ce_temp_on
+waitlog \[starter-kit\] .* kit given to n228 30
+sleep 1
+> clear n228
+> effect clear n228
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N0B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N0P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N0S n228 has the following entity data: (\S+)
+> say CSW228 N0 body {N0B} points {N0P} seconds {N0S}
+> pbot hunger n228 10
+> pbot inv n228 set 0 cold_sweat:soul_sprout 1
+> pbot inv n228 select 0
+> pbot eat n228 main
+waitlog verb=pbot\.useitem bot=n228 end=\S+ 30
+pace 0
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N1B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N1P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N1S n228 has the following entity data: (\S+)
+> say CSW228 N1 body {N1B} points {N1P} seconds {N1S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N2B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N2P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N2S n228 has the following entity data: (\S+)
+> say CSW228 N2 body {N2B} points {N2P} seconds {N2S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N3B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N3P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N3S n228 has the following entity data: (\S+)
+> say CSW228 N3 body {N3B} points {N3P} seconds {N3S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N4B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N4P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N4S n228 has the following entity data: (\S+)
+> say CSW228 N4 body {N4B} points {N4P} seconds {N4S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N5B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N5P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N5S n228 has the following entity data: (\S+)
+> say CSW228 N5 body {N5B} points {N5P} seconds {N5S}
+pace 0.5
+> pbot hunger n228 10
+> pbot inv n228 set 0 cold_sweat:soul_sprout 1
+> pbot inv n228 select 0
+> pbot eat n228 main
+waitlog verb=pbot\.useitem bot=n228 end=\S+ 30
+pace 0
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N6B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N6P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N6S n228 has the following entity data: (\S+)
+> say CSW228 N6 body {N6B} points {N6P} seconds {N6S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N7B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N7P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N7S n228 has the following entity data: (\S+)
+> say CSW228 N7 body {N7B} points {N7P} seconds {N7S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N8B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N8P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N8S n228 has the following entity data: (\S+)
+> say CSW228 N8 body {N8B} points {N8P} seconds {N8S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N9B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N9P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N9S n228 has the following entity data: (\S+)
+> say CSW228 N9 body {N9B} points {N9P} seconds {N9S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N10B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N10P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N10S n228 has the following entity data: (\S+)
+> say CSW228 N10 body {N10B} points {N10P} seconds {N10S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N11B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N11P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N11S n228 has the following entity data: (\S+)
+> say CSW228 N11 body {N11B} points {N11P} seconds {N11S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N12B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N12P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N12S n228 has the following entity data: (\S+)
+> say CSW228 N12 body {N12B} points {N12P} seconds {N12S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N13B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N13P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N13S n228 has the following entity data: (\S+)
+> say CSW228 N13 body {N13B} points {N13P} seconds {N13S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N14B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N14P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N14S n228 has the following entity data: (\S+)
+> say CSW228 N14 body {N14B} points {N14P} seconds {N14S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N15B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N15P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N15S n228 has the following entity data: (\S+)
+> say CSW228 N15 body {N15B} points {N15P} seconds {N15S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N16B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N16P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N16S n228 has the following entity data: (\S+)
+> say CSW228 N16 body {N16B} points {N16P} seconds {N16S}
+sleep 1
+> data get entity n228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture N17B n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture N17P n228 has the following entity data: (\S+)
+> data get entity n228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture N17S n228 has the following entity data: (\S+)
+> say CSW228 N17 body {N17B} points {N17P} seconds {N17S}
+pace 0.5
+> cdevtest player n228
+reject verb=player name=n228 effects=\S*(creativeatmosphere:chilled|cold_sweat:frigidness)
+expect \] CSW228 N0 body (9[4-6])\.\d+d
+expect \] CSW228 N1 body \S+ points ([89]\.\d+|10\.0)d
+expect \] CSW228 N5 body (8[7-9]|9[0-4])\.\d+d
+expect \] CSW228 N1\d body 7[4-8]\.\d+d
+reject \] CSW228 N\d+ body ([0-6]\d|7[0-3])\.\d+d
+expect \] CSW228 N6 body \S+ points 1[0-5]\.\d+d seconds 1[45]$
+> pbot remove n228
+> execute in minecraft:the_nether run fill 68319 99 33999 68336 106 34016 minecraft:air
+> execute in minecraft:the_nether run forceload remove 68304 33984 68351 34031
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.dimension nether 82.5
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> pbot spawn o228 68324.5 63 34004.5 minecraft:overworld survival
+> tag o228 add ce_temp_on
+waitlog \[starter-kit\] .* kit given to o228 30
+sleep 1
+> clear o228
+> effect clear o228
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O0B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O0P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O0S o228 has the following entity data: (\S+)
+> say CSW228 O0 body {O0B} points {O0P} seconds {O0S}
+> pbot hunger o228 10
+> pbot inv o228 set 0 cold_sweat:soul_sprout 1
+> pbot inv o228 select 0
+> pbot eat o228 main
+waitlog verb=pbot\.useitem bot=o228 end=\S+ 30
+pace 0
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O1B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O1P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O1S o228 has the following entity data: (\S+)
+> say CSW228 O1 body {O1B} points {O1P} seconds {O1S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O2B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O2P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O2S o228 has the following entity data: (\S+)
+> say CSW228 O2 body {O2B} points {O2P} seconds {O2S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O3B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O3P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O3S o228 has the following entity data: (\S+)
+> say CSW228 O3 body {O3B} points {O3P} seconds {O3S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O4B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O4P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O4S o228 has the following entity data: (\S+)
+> say CSW228 O4 body {O4B} points {O4P} seconds {O4S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O5B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O5P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O5S o228 has the following entity data: (\S+)
+> say CSW228 O5 body {O5B} points {O5P} seconds {O5S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O6B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O6P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O6S o228 has the following entity data: (\S+)
+> say CSW228 O6 body {O6B} points {O6P} seconds {O6S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O7B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O7P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O7S o228 has the following entity data: (\S+)
+> say CSW228 O7 body {O7B} points {O7P} seconds {O7S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O8B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O8P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O8S o228 has the following entity data: (\S+)
+> say CSW228 O8 body {O8B} points {O8P} seconds {O8S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O9B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O9P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O9S o228 has the following entity data: (\S+)
+> say CSW228 O9 body {O9B} points {O9P} seconds {O9S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O10B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O10P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O10S o228 has the following entity data: (\S+)
+> say CSW228 O10 body {O10B} points {O10P} seconds {O10S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O11B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O11P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O11S o228 has the following entity data: (\S+)
+> say CSW228 O11 body {O11B} points {O11P} seconds {O11S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O12B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O12P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O12S o228 has the following entity data: (\S+)
+> say CSW228 O12 body {O12B} points {O12P} seconds {O12S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O13B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O13P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O13S o228 has the following entity data: (\S+)
+> say CSW228 O13 body {O13B} points {O13P} seconds {O13S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O14B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O14P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O14S o228 has the following entity data: (\S+)
+> say CSW228 O14 body {O14B} points {O14P} seconds {O14S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O15B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O15P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O15S o228 has the following entity data: (\S+)
+> say CSW228 O15 body {O15B} points {O15P} seconds {O15S}
+sleep 1
+> data get entity o228 ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture O16B o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture O16P o228 has the following entity data: (\S+)
+> data get entity o228 ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture O16S o228 has the following entity data: (\S+)
+> say CSW228 O16 body {O16B} points {O16P} seconds {O16S}
+pace 0.5
+> pbot remove o228
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> pbot spawn o228b 68328.5 63 34004.5 minecraft:overworld survival
+> tag o228b add ce_temp_on
+waitlog \[starter-kit\] .* kit given to o228b 30
+sleep 1
+> clear o228b
+> effect clear o228b
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q0B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q0P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q0S o228b has the following entity data: (\S+)
+> say CSW228 Q0 body {Q0B} points {Q0P} seconds {Q0S}
+> pbot hunger o228b 10
+> pbot inv o228b set 0 cold_sweat:soul_sprout 1
+> pbot inv o228b select 0
+> pbot eat o228b main
+waitlog verb=pbot\.useitem bot=o228b end=\S+ 30
+pace 0
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q1B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q1P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q1S o228b has the following entity data: (\S+)
+> say CSW228 Q1 body {Q1B} points {Q1P} seconds {Q1S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q2B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q2P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q2S o228b has the following entity data: (\S+)
+> say CSW228 Q2 body {Q2B} points {Q2P} seconds {Q2S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q3B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q3P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q3S o228b has the following entity data: (\S+)
+> say CSW228 Q3 body {Q3B} points {Q3P} seconds {Q3S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q4B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q4P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q4S o228b has the following entity data: (\S+)
+> say CSW228 Q4 body {Q4B} points {Q4P} seconds {Q4S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q5B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q5P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q5S o228b has the following entity data: (\S+)
+> say CSW228 Q5 body {Q5B} points {Q5P} seconds {Q5S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q6B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q6P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q6S o228b has the following entity data: (\S+)
+> say CSW228 Q6 body {Q6B} points {Q6P} seconds {Q6S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q7B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q7P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q7S o228b has the following entity data: (\S+)
+> say CSW228 Q7 body {Q7B} points {Q7P} seconds {Q7S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q8B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q8P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q8S o228b has the following entity data: (\S+)
+> say CSW228 Q8 body {Q8B} points {Q8P} seconds {Q8S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q9B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q9P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q9S o228b has the following entity data: (\S+)
+> say CSW228 Q9 body {Q9B} points {Q9P} seconds {Q9S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q10B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q10P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q10S o228b has the following entity data: (\S+)
+> say CSW228 Q10 body {Q10B} points {Q10P} seconds {Q10S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q11B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q11P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q11S o228b has the following entity data: (\S+)
+> say CSW228 Q11 body {Q11B} points {Q11P} seconds {Q11S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q12B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q12P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q12S o228b has the following entity data: (\S+)
+> say CSW228 Q12 body {Q12B} points {Q12P} seconds {Q12S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q13B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q13P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q13S o228b has the following entity data: (\S+)
+> say CSW228 Q13 body {Q13B} points {Q13P} seconds {Q13S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q14B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q14P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q14S o228b has the following entity data: (\S+)
+> say CSW228 Q14 body {Q14B} points {Q14P} seconds {Q14S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q15B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q15P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q15S o228b has the following entity data: (\S+)
+> say CSW228 Q15 body {Q15B} points {Q15P} seconds {Q15S}
+sleep 1
+> data get entity o228b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture Q16B o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_points"
+sleep 0.2
+capture Q16P o228b has the following entity data: (\S+)
+> data get entity o228b ForgeData."creativeatmosphere:soul_sprout_seconds"
+sleep 0.2
+capture Q16S o228b has the following entity data: (\S+)
+> say CSW228 Q16 body {Q16B} points {Q16P} seconds {Q16S}
+pace 0.5
+expect \] CSW228 O0 body (19\.[5-9]|20\.[0-5])\d*d
+expect \] CSW228 O\d+ body (2[7-9]\.|30\.0)\d*d
+reject \] CSW228 O\d+ body (30\.[1-9]|3[1-9]\.|[4-9]\d\.)\d*d
+expect \] CSW228 Q0 body (61\.[5-9]|62\.[0-5])\d*d
+expect \] CSW228 Q\d+ body 67\.(4[5-9]|5)\d*d
+reject \] CSW228 Q\d+ body (6[89]|[7-9]\d)\.\d+d
+reject \] CSW228 Q\d+ body 67\.(5\d*[1-9]|[6-9])\d*d
+> pbot remove o228b
+> fill 68320 62 34000 68351 72 34031 minecraft:air
+> forceload remove 68320 34000 68351 34031
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 1.0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.dimension nether 82.5
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+reject Unknown or incomplete command|Incorrect argument for command|Unknown block|Unknown item|That position is not loaded

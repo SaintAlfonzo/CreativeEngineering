@@ -1,0 +1,1498 @@
+@@section 1
+@@title bundle A2 (run batch, not queue rows): drinks.qb folds.qb food_server.qb mobs.qb temp.qb trees.qb
+@@date 2026-12-26
+@@phase server
+@@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@prep difficulty=normal spawn-animals=false spawn-monsters=false
+@@table
+
+## SQ-DRK-12 | Every drink has the hunger and saturation of the owner's table
+@group A
+@commands `cdevtest food` for the 201 drinks of audits/2026-12-24/drinks.csv
+@pass hunger and saturation as in the column `proposed` (both egg nogs 4 hunger)
+@fails alcohol_drinks.js, drinks.js, food_value_copies.js, delightful_foods.js
+@jars creativedelight creativebrewing creativedevtools
+@tier T2
+@from brewin-port #4 S32
+@family server/data/food
+@feature creative_delight_drinks alcohol raspberry_pie
+pace 0.03
+> cdevtest food brewinandchewin:dread_nog
+expect verb=food item=brewinandchewin:dread_nog\*1 food=true nutrition=4 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food brewinandchewin:egg_grog
+expect verb=food item=brewinandchewin:egg_grog\*1 food=true nutrition=4 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food corn_delight:creamy_corn_drink
+expect verb=food item=corn_delight:creamy_corn_drink\*1 food=true nutrition=2 modifier=\S+ saturation=2\.4\d*
+> cdevtest food minecraft:honey_bottle
+expect verb=food item=minecraft:honey_bottle\*1 food=true nutrition=6 modifier=\S+ saturation=1\.2\d*
+> cdevtest food rusticdelight:syrup
+expect verb=food item=rusticdelight:syrup\*1 food=true nutrition=2 modifier=\S+ saturation=0\.8\d*
+> cdevtest food veggiesdelight:fermented_garlic_honey
+expect verb=food item=veggiesdelight:fermented_garlic_honey\*1 food=true nutrition=6 modifier=\S+ saturation=1\.2\d*
+> cdevtest food vintagedelight:honey_jar
+expect verb=food item=vintagedelight:honey_jar\*1 food=true nutrition=10 modifier=\S+ saturation=2(\.0+)?
+> cdevtest food create_confectionery:hot_chocolate_bottle
+expect verb=food item=create_confectionery:hot_chocolate_bottle\*1 food=true nutrition=2 modifier=\S+ saturation=0\.8\d*
+> cdevtest food create_confectionery:soothing_hot_chocolate
+expect verb=food item=create_confectionery:soothing_hot_chocolate\*1 food=true nutrition=2 modifier=\S+ saturation=0\.8\d*
+> cdevtest food farmersdelight:hot_cocoa
+expect verb=food item=farmersdelight:hot_cocoa\*1 food=true nutrition=1 modifier=\S+ saturation=0\.4\d*
+> cdevtest food farmersrespite:strong_hot_cocoa
+expect verb=food item=farmersrespite:strong_hot_cocoa\*1 food=true nutrition=1 modifier=\S+ saturation=0\.4\d*
+> cdevtest food delightful:berry_matcha_latte
+expect verb=food item=delightful:berry_matcha_latte\*1 food=true nutrition=2 modifier=\S+ saturation=0\.8\d*
+> cdevtest food delightful:matcha_latte
+expect verb=food item=delightful:matcha_latte\*1 food=true nutrition=2 modifier=\S+ saturation=0\.8\d*
+> cdevtest food ends_delight:bubble_tea
+expect verb=food item=ends_delight:bubble_tea\*1 food=true nutrition=2 modifier=\S+ saturation=0\.8\d*
+> cdevtest food ends_delight:chorus_fruit_milk_tea
+expect verb=food item=ends_delight:chorus_fruit_milk_tea\*1 food=true nutrition=2 modifier=\S+ saturation=0\.8\d*
+> cdevtest food delightful:matcha_milkshake
+expect verb=food item=delightful:matcha_milkshake\*1 food=true nutrition=2 modifier=\S+ saturation=0\.8\d*
+> cdevtest food delightful:salmonberry_milkshake
+expect verb=food item=delightful:salmonberry_milkshake\*1 food=true nutrition=2 modifier=\S+ saturation=0\.8\d*
+> cdevtest food fruitsdelight:mango_milkshake
+expect verb=food item=fruitsdelight:mango_milkshake\*1 food=true nutrition=2 modifier=\S+ saturation=0\.8\d*
+> cdevtest food neapolitan:adzuki_milkshake
+expect verb=food item=neapolitan:adzuki_milkshake\*1 food=true nutrition=2 modifier=\S+ saturation=0\.8\d*
+> cdevtest food neapolitan:banana_milkshake
+expect verb=food item=neapolitan:banana_milkshake\*1 food=true nutrition=2 modifier=\S+ saturation=0\.8\d*
+> cdevtest food neapolitan:chocolate_milkshake
+expect verb=food item=neapolitan:chocolate_milkshake\*1 food=true nutrition=2 modifier=\S+ saturation=0\.8\d*
+> cdevtest food neapolitan:mint_milkshake
+expect verb=food item=neapolitan:mint_milkshake\*1 food=true nutrition=2 modifier=\S+ saturation=0\.8\d*
+> cdevtest food neapolitan:strawberry_milkshake
+expect verb=food item=neapolitan:strawberry_milkshake\*1 food=true nutrition=2 modifier=\S+ saturation=0\.8\d*
+> cdevtest food neapolitan:vanilla_milkshake
+expect verb=food item=neapolitan:vanilla_milkshake\*1 food=true nutrition=2 modifier=\S+ saturation=0\.8\d*
+> cdevtest food vintagedelight:nut_milk_bottle
+expect verb=food item=vintagedelight:nut_milk_bottle\*1 food=true nutrition=2 modifier=\S+ saturation=0\.8\d*
+> cdevtest food vintagedelight:nut_milk_jar
+expect verb=food item=vintagedelight:nut_milk_jar\*1 food=true nutrition=2 modifier=\S+ saturation=0\.8\d*
+> cdevtest food creativedelight:blueberry_lemon_smoothie
+expect verb=food item=creativedelight:blueberry_lemon_smoothie\*1 food=true nutrition=1 modifier=\S+ saturation=0\.4\d*
+> cdevtest food creativedelight:cherry_lemon_smoothie
+expect verb=food item=creativedelight:cherry_lemon_smoothie\*1 food=true nutrition=1 modifier=\S+ saturation=0\.4\d*
+> cdevtest food creativedelight:cherry_smoothie
+expect verb=food item=creativedelight:cherry_smoothie\*1 food=true nutrition=1 modifier=\S+ saturation=0\.4\d*
+> cdevtest food creativedelight:chorus_smoothie
+expect verb=food item=creativedelight:chorus_smoothie\*1 food=true nutrition=1 modifier=\S+ saturation=0\.4\d*
+> cdevtest food creativedelight:cran_apple_smoothie
+expect verb=food item=creativedelight:cran_apple_smoothie\*1 food=true nutrition=1 modifier=\S+ saturation=0\.4\d*
+> cdevtest food creativedelight:glowberry_smoothie
+expect verb=food item=creativedelight:glowberry_smoothie\*1 food=true nutrition=1 modifier=\S+ saturation=0\.4\d*
+> cdevtest food creativedelight:hawberry_smoothie
+expect verb=food item=creativedelight:hawberry_smoothie\*1 food=true nutrition=1 modifier=\S+ saturation=0\.4\d*
+> cdevtest food creativedelight:kiwi_strawberry_smoothie
+expect verb=food item=creativedelight:kiwi_strawberry_smoothie\*1 food=true nutrition=1 modifier=\S+ saturation=0\.4\d*
+> cdevtest food creativedelight:mango_pineapple_smoothie
+expect verb=food item=creativedelight:mango_pineapple_smoothie\*1 food=true nutrition=1 modifier=\S+ saturation=0\.4\d*
+> cdevtest food creativedelight:melon_smoothie
+expect verb=food item=creativedelight:melon_smoothie\*1 food=true nutrition=1 modifier=\S+ saturation=0\.4\d*
+> cdevtest food creativedelight:mixed_berry_smoothie
+expect verb=food item=creativedelight:mixed_berry_smoothie\*1 food=true nutrition=1 modifier=\S+ saturation=0\.4\d*
+> cdevtest food creativedelight:orange_mango_smoothie
+expect verb=food item=creativedelight:orange_mango_smoothie\*1 food=true nutrition=1 modifier=\S+ saturation=0\.4\d*
+> cdevtest food creativedelight:orange_peach_smoothie
+expect verb=food item=creativedelight:orange_peach_smoothie\*1 food=true nutrition=1 modifier=\S+ saturation=0\.4\d*
+> cdevtest food creativedelight:peach_mango_smoothie
+expect verb=food item=creativedelight:peach_mango_smoothie\*1 food=true nutrition=1 modifier=\S+ saturation=0\.4\d*
+> cdevtest food creativedelight:pear_smoothie
+expect verb=food item=creativedelight:pear_smoothie\*1 food=true nutrition=1 modifier=\S+ saturation=0\.4\d*
+> cdevtest food creativedelight:raspberry_peach_smoothie
+expect verb=food item=creativedelight:raspberry_peach_smoothie\*1 food=true nutrition=1 modifier=\S+ saturation=0\.4\d*
+> cdevtest food brewinandchewin:beer
+expect verb=food item=brewinandchewin:beer\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food brewinandchewin:bloody_mary
+expect verb=food item=brewinandchewin:bloody_mary\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food brewinandchewin:glittering_grenadine
+expect verb=food item=brewinandchewin:glittering_grenadine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food brewinandchewin:kombucha
+expect verb=food item=brewinandchewin:kombucha\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food brewinandchewin:mead
+expect verb=food item=brewinandchewin:mead\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food brewinandchewin:pale_jane
+expect verb=food item=brewinandchewin:pale_jane\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food brewinandchewin:red_rum
+expect verb=food item=brewinandchewin:red_rum\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food brewinandchewin:rice_wine
+expect verb=food item=brewinandchewin:rice_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food brewinandchewin:saccharine_rum
+expect verb=food item=brewinandchewin:saccharine_rum\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food brewinandchewin:salty_folly
+expect verb=food item=brewinandchewin:salty_folly\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food brewinandchewin:steel_toe_stout
+expect verb=food item=brewinandchewin:steel_toe_stout\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food brewinandchewin:strongroot_ale
+expect verb=food item=brewinandchewin:strongroot_ale\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food brewinandchewin:vodka
+expect verb=food item=brewinandchewin:vodka\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food brewinandchewin:withering_dross
+expect verb=food item=brewinandchewin:withering_dross\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food fruitsdelight:bellini_cocktail
+expect verb=food item=fruitsdelight:bellini_cocktail\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hearthandharvest:blueberry_wine
+expect verb=food item=hearthandharvest:blueberry_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hearthandharvest:glow_berry_wine
+expect verb=food item=hearthandharvest:glow_berry_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hearthandharvest:lemon_wine
+expect verb=food item=hearthandharvest:lemon_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hearthandharvest:melon_wine
+expect verb=food item=hearthandharvest:melon_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hearthandharvest:moonshine
+expect verb=food item=hearthandharvest:moonshine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hearthandharvest:raspberry_wine
+expect verb=food item=hearthandharvest:raspberry_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hearthandharvest:sweet_berry_wine
+expect verb=food item=hearthandharvest:sweet_berry_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food tmted:bottle_of_wodka
+expect verb=food item=tmted:bottle_of_wodka\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:aegis_wine
+expect verb=food item=vinery:aegis_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:apple_cider
+expect verb=food item=vinery:apple_cider\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:apple_wine
+expect verb=food item=vinery:apple_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:bolvar_wine
+expect verb=food item=vinery:bolvar_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:bottle_mojang_noir
+expect verb=food item=vinery:bottle_mojang_noir\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:chenet_wine
+expect verb=food item=vinery:chenet_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:cherry_wine
+expect verb=food item=vinery:cherry_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:chorus_wine
+expect verb=food item=vinery:chorus_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:clark_wine
+expect verb=food item=vinery:clark_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:creepers_crush
+expect verb=food item=vinery:creepers_crush\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:cristel_wine
+expect verb=food item=vinery:cristel_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:eiswein
+expect verb=food item=vinery:eiswein\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:glowing_wine
+expect verb=food item=vinery:glowing_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:jellie_wine
+expect verb=food item=vinery:jellie_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:jo_special_mixture
+expect verb=food item=vinery:jo_special_mixture\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:kelp_cider
+expect verb=food item=vinery:kelp_cider\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:lilitu_wine
+expect verb=food item=vinery:lilitu_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:magnetic_wine
+expect verb=food item=vinery:magnetic_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:mellohi_wine
+expect verb=food item=vinery:mellohi_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:noir_wine
+expect verb=food item=vinery:noir_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:praetorian_wine
+expect verb=food item=vinery:praetorian_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:red_wine
+expect verb=food item=vinery:red_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:solaris_wine
+expect verb=food item=vinery:solaris_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:stal_wine
+expect verb=food item=vinery:stal_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:strad_wine
+expect verb=food item=vinery:strad_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:villagers_fright
+expect verb=food item=vinery:villagers_fright\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food rusticdelight:honey_coffee
+expect verb=food item=rusticdelight:honey_coffee\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food creativedelight:blue_lemonade
+expect verb=food item=creativedelight:blue_lemonade\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food creativedelight:hawberry_juice
+expect verb=food item=creativedelight:hawberry_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food creativedelight:lemonade
+expect verb=food item=creativedelight:lemonade\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food creativedelight:lychee_juice
+expect verb=food item=creativedelight:lychee_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food creativedelight:mango_juice
+expect verb=food item=creativedelight:mango_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food creativedelight:mangosteen_juice
+expect verb=food item=creativedelight:mangosteen_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food creativedelight:peach_juice
+expect verb=food item=creativedelight:peach_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food creativedelight:pink_lemonade
+expect verb=food item=creativedelight:pink_lemonade\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food fruitsdelight:bayberry_soup
+expect verb=food item=fruitsdelight:bayberry_soup\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food fruitsdelight:hamimelon_juice
+expect verb=food item=fruitsdelight:hamimelon_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food fruitsdelight:kiwi_juice
+expect verb=food item=fruitsdelight:kiwi_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food fruitsdelight:lemon_juice
+expect verb=food item=fruitsdelight:lemon_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food fruitsdelight:orange_juice
+expect verb=food item=fruitsdelight:orange_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food fruitsdelight:pear_juice
+expect verb=food item=fruitsdelight:pear_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersdelight:apple_cider
+expect verb=food item=farmersdelight:apple_cider\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hostiledelight:blazingale
+expect verb=food item=hostiledelight:blazingale\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hostiledelight:dragontonic
+expect verb=food item=hostiledelight:dragontonic\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hostiledelight:ghastbrew
+expect verb=food item=hostiledelight:ghastbrew\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hostiledelight:marinecocktale
+expect verb=food item=hostiledelight:marinecocktale\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hostiledelight:soda
+expect verb=food item=hostiledelight:soda\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hostiledelight:sunsetade
+expect verb=food item=hostiledelight:sunsetade\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food creativedelight:bayberry_tea
+expect verb=food item=creativedelight:bayberry_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food creativedelight:carrot_tea
+expect verb=food item=creativedelight:carrot_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food creativedelight:hamimelon_tea
+expect verb=food item=creativedelight:hamimelon_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food creativedelight:kiwi_tea
+expect verb=food item=creativedelight:kiwi_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food creativedelight:lemon_tea
+expect verb=food item=creativedelight:lemon_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food creativedelight:melon_tea
+expect verb=food item=creativedelight:melon_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food creativedelight:orange_tea
+expect verb=food item=creativedelight:orange_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food creativedelight:pear_tea
+expect verb=food item=creativedelight:pear_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food creativedelight:turnip_tea
+expect verb=food item=creativedelight:turnip_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food delightful:ender_nectar
+expect verb=food item=delightful:ender_nectar\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food fruitsdelight:hawberry_tea
+expect verb=food item=fruitsdelight:hawberry_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food fruitsdelight:lychee_cherry_tea
+expect verb=food item=fruitsdelight:lychee_cherry_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food fruitsdelight:mango_tea
+expect verb=food item=fruitsdelight:mango_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food fruitsdelight:mangosteen_tea
+expect verb=food item=fruitsdelight:mangosteen_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food fruitsdelight:peach_tea
+expect verb=food item=fruitsdelight:peach_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hostiledelight:seacucumbertea
+expect verb=food item=hostiledelight:seacucumbertea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food ends_delight:chorus_fruit_wine
+expect verb=food item=ends_delight:chorus_fruit_wine\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:coffee
+expect verb=food item=farmersrespite:coffee\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:long_coffee
+expect verb=food item=farmersrespite:long_coffee\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:strong_coffee
+expect verb=food item=farmersrespite:strong_coffee\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food quarkdelight:cloud_latte
+expect verb=food item=quarkdelight:cloud_latte\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food rusticdelight:cherry_blossom_coffee
+expect verb=food item=rusticdelight:cherry_blossom_coffee\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food rusticdelight:chocolate_coffee
+expect verb=food item=rusticdelight:chocolate_coffee\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food rusticdelight:coffee
+expect verb=food item=rusticdelight:coffee\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food rusticdelight:dark_coffee
+expect verb=food item=rusticdelight:dark_coffee\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food rusticdelight:milk_coffee
+expect verb=food item=rusticdelight:milk_coffee\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food rusticdelight:pumpkin_coffee
+expect verb=food item=rusticdelight:pumpkin_coffee\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food rusticdelight:syrup_coffee
+expect verb=food item=rusticdelight:syrup_coffee\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food abnormals_delight:cherry_cream_soda
+expect verb=food item=abnormals_delight:cherry_cream_soda\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food abnormals_delight:passion_aloe_nectar
+expect verb=food item=abnormals_delight:passion_aloe_nectar\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food abnormals_delight:pickerelweed_juice
+expect verb=food item=abnormals_delight:pickerelweed_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food create:builders_tea
+expect verb=food item=create:builders_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersdelight:melon_juice
+expect verb=food item=farmersdelight:melon_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersdelight:milk_bottle
+expect verb=food item=farmersdelight:milk_bottle\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:gamblers_tea
+expect verb=food item=farmersrespite:gamblers_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:long_gamblers_tea
+expect verb=food item=farmersrespite:long_gamblers_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:strong_gamblers_tea
+expect verb=food item=farmersrespite:strong_gamblers_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:strong_melon_juice
+expect verb=food item=farmersrespite:strong_melon_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:apple_juice
+expect verb=food item=vinery:apple_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:jungle_red_grapejuice_bottle
+expect verb=food item=vinery:jungle_red_grapejuice_bottle\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:jungle_white_grapejuice_bottle
+expect verb=food item=vinery:jungle_white_grapejuice_bottle\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:red_grapejuice_wine_bottle
+expect verb=food item=vinery:red_grapejuice_wine_bottle\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:savanna_red_grapejuice_bottle
+expect verb=food item=vinery:savanna_red_grapejuice_bottle\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:savanna_white_grapejuice_bottle
+expect verb=food item=vinery:savanna_white_grapejuice_bottle\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:taiga_red_grapejuice_bottle
+expect verb=food item=vinery:taiga_red_grapejuice_bottle\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:taiga_white_grapejuice_bottle
+expect verb=food item=vinery:taiga_white_grapejuice_bottle\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food vinery:white_grapejuice_wine_bottle
+expect verb=food item=vinery:white_grapejuice_wine_bottle\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food canned_goods:oculemonade
+expect verb=food item=canned_goods:oculemonade\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food delightful:prickly_pear_juice
+expect verb=food item=delightful:prickly_pear_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food endersdelight:chorus_juice
+expect verb=food item=endersdelight:chorus_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hearthandharvest:blueberry_juice
+expect verb=food item=hearthandharvest:blueberry_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hearthandharvest:cherry_juice
+expect verb=food item=hearthandharvest:cherry_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hearthandharvest:glow_berry_juice
+expect verb=food item=hearthandharvest:glow_berry_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hearthandharvest:raspberry_juice
+expect verb=food item=hearthandharvest:raspberry_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hearthandharvest:sweet_berry_juice
+expect verb=food item=hearthandharvest:sweet_berry_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food oceanic_delight:nautilus_juice
+expect verb=food item=oceanic_delight:nautilus_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food oceanic_delight:sea_grape_juice
+expect verb=food item=oceanic_delight:sea_grape_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food veggiesdelight:carrot_juice
+expect verb=food item=veggiesdelight:carrot_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food veggiesdelight:dandelion_juice
+expect verb=food item=veggiesdelight:dandelion_juice\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food veggiesdelight:turnip_water
+expect verb=food item=veggiesdelight:turnip_water\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food canned_goods:reef_cola
+expect verb=food item=canned_goods:reef_cola\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food canned_goods:soda
+expect verb=food item=canned_goods:soda\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food ends_delight:dragon_breath_soda
+expect verb=food item=ends_delight:dragon_breath_soda\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:long_apple_cider
+expect verb=food item=farmersrespite:long_apple_cider\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:strong_apple_cider
+expect verb=food item=farmersrespite:strong_apple_cider\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hearthandharvest:chocolate_milk_bottle
+expect verb=food item=hearthandharvest:chocolate_milk_bottle\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hearthandharvest:goat_milk_bottle
+expect verb=food item=hearthandharvest:goat_milk_bottle\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food hearthandharvest:root_beer
+expect verb=food item=hearthandharvest:root_beer\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food delightful:azalea_tea
+expect verb=food item=delightful:azalea_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food delightful:lavender_tea
+expect verb=food item=delightful:lavender_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food ends_delight:chorus_flower_tea
+expect verb=food item=ends_delight:chorus_flower_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:black_tea
+expect verb=food item=farmersrespite:black_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:dandelion_tea
+expect verb=food item=farmersrespite:dandelion_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:green_tea
+expect verb=food item=farmersrespite:green_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:long_black_tea
+expect verb=food item=farmersrespite:long_black_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:long_dandelion_tea
+expect verb=food item=farmersrespite:long_dandelion_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:long_green_tea
+expect verb=food item=farmersrespite:long_green_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:long_purulent_tea
+expect verb=food item=farmersrespite:long_purulent_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:long_rose_hip_tea
+expect verb=food item=farmersrespite:long_rose_hip_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:long_yellow_tea
+expect verb=food item=farmersrespite:long_yellow_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:purulent_tea
+expect verb=food item=farmersrespite:purulent_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:rose_hip_tea
+expect verb=food item=farmersrespite:rose_hip_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:strong_black_tea
+expect verb=food item=farmersrespite:strong_black_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:strong_green_tea
+expect verb=food item=farmersrespite:strong_green_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:strong_purulent_tea
+expect verb=food item=farmersrespite:strong_purulent_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:strong_rose_hip_tea
+expect verb=food item=farmersrespite:strong_rose_hip_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:strong_yellow_tea
+expect verb=food item=farmersrespite:strong_yellow_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+> cdevtest food farmersrespite:yellow_tea
+expect verb=food item=farmersrespite:yellow_tea\*1 food=true nutrition=0 modifier=\S+ saturation=0(\.0+)?
+
+## SQ-RC-21 | The recipes that were folded away are gone
+@group A
+@commands `/cdevtest rdetail ID` on each id that lost to a merged recipe
+@pass every reply says n=0
+@fails recipe_folds.js, baking.js, cheese_for_milk.js, bread_recipes.js: the id is wrong or the remove ran before the recipe existed
+@jars creativedelight creativecommon creativedevtools
+@tier T2
+@family server/data/food
+@feature item_merges
+pace 0.2
+> cdevtest rdetail moredelight:cutting/bread_slice
+> cdevtest rdetail veggiesdelight:compat/moredelight/cutting/bread_slice
+> cdevtest rdetail create_central_kitchen:cutting/chocolate_cake_slice
+> cdevtest rdetail create_central_kitchen:crafting/chocolate_cake_from_slices
+> cdevtest rdetail create_central_kitchen:crafting/banana_bread_from_dough
+> cdevtest rdetail veggiesdelight:cooking/cauliflower_kuku
+> cdevtest rdetail veggiesdelight:cooking/cauliflower_soup
+> cdevtest rdetail veggiesdelight:cooking/garlic_chicken_stew
+> cdevtest rdetail veggiesdelight:compat/moredelight/cooking/creamy_pasta_with_chicken_cuts
+> cdevtest rdetail veggiesdelight:compat/moredelight/cooking/creamy_pasta_with_ham
+> cdevtest rdetail veggiesdelight:cooking/turnip_cake
+> cdevtest rdetail veggiesdelight:compat/vintagedelight/cooking/ghostly_chili
+> cdevtest rdetail veggiesdelight:compat/vintagedelight/cooking/pad_thai
+> cdevtest rdetail twigs:azalea_flowers_from_flowering_azalea_leaves
+> cdevtest rdetail minecraft:rabbit_stew_from_red_mushroom
+> cdevtest rdetail neapolitan:strawberry/strawberry_pips_from_white_strawberries
+> cdevtest rdetail upgrade_aquatic:ochre_kelp_campfire
+> cdevtest rdetail upgrade_aquatic:ochre_kelp_smelting
+> cdevtest rdetail upgrade_aquatic:ochre_kelp_smoking
+> cdevtest rdetail upgrade_aquatic:polar_kelp_campfire
+> cdevtest rdetail upgrade_aquatic:polar_kelp_smelting
+> cdevtest rdetail upgrade_aquatic:polar_kelp_smoking
+> cdevtest rdetail upgrade_aquatic:thorny_kelp_campfire
+> cdevtest rdetail upgrade_aquatic:thorny_kelp_smelting
+> cdevtest rdetail upgrade_aquatic:thorny_kelp_smoking
+> cdevtest rdetail upgrade_aquatic:tongue_kelp_campfire
+> cdevtest rdetail upgrade_aquatic:tongue_kelp_smelting
+> cdevtest rdetail upgrade_aquatic:tongue_kelp_smoking
+> cdevtest rdetail creativedelight:cake_berry_manual_only
+> cdevtest rdetail creativedelight:cake_berry
+> cdevtest rdetail creativedelight:cake_frosting_spout
+> cdevtest rdetail creativedelight:whale_oil_manual_only
+> cdevtest rdetail creativedelight:field_salad_flowers_manual_only
+> cdevtest rdetail creativedelight:gnocchi_from_potato_dough
+> cdevtest rdetail creativedelight:gnocchi_from_sweet_potato_dough
+> cdevtest rdetail creativedelight:corn_husk_cornmeal
+count verb=rdetail text=\S+ n=0 shown=0 >= 36
+reject Unknown or incomplete command|Incorrect argument for command
+
+## SQ-RC-22 | The kept recipe takes the ingredient of the one that went
+@group A
+@commands `/cdevtest uses ITEM` for the second ingredient of each fold
+@pass each list names the kept recipe
+@fails recipe_folds.js replaceInput: the id or the old ingredient did not match
+@jars creativedelight creativecommon creativedevtools
+@tier T2
+@family server/data/food
+@feature item_merges
+pace 0.4
+> cdevtest uses minecraft:red_mushroom
+> cdevtest uses minecraft:flowering_azalea_leaves
+> cdevtest uses neapolitan:white_strawberries
+> cdevtest uses upgrade_aquatic:ochre_kelp
+> cdevtest uses upgrade_aquatic:tongue_kelp
+> cdevtest uses upgrade_aquatic:polar_kelp
+> cdevtest uses farmersdelight:rice
+> cdevtest uses veggiesdelight:garlic_clove
+expect verb=uses id=minecraft:rabbit_stew_from_brown_mushroom( |$)
+expect verb=uses id=twigs:azalea_flowers_from_flowering_azalea( |$)
+expect verb=uses id=neapolitan:strawberry/strawberry_pips( |$)
+expect verb=uses id=minecraft:dried_kelp_from_smelting( |$)
+expect verb=uses id=minecraft:dried_kelp_from_campfire_cooking( |$)
+expect verb=uses id=minecraft:dried_kelp_from_smoking( |$)
+expect verb=uses id=veggiesdelight:compat/corndelight/cooking/turnip_cake( |$)
+expect verb=uses id=moredelight:cooking/creamy_pasta_with_ham( |$)
+expect verb=uses id=vintagedelight:cooking/ghostly_chili( |$)
+expect verb=uses id=vintagedelight:cooking/pad_thai( |$)
+reject Unknown or incomplete command|Incorrect argument for command
+
+## SQ-RC-23 | No Creative Delight recipe fails to load; Corn Husk and both potato doughs are taken by the merged recipes
+@group A
+@commands grep of the KubeJS server log; the merged corn, gnocchi, cake and dried kelp recipes; can recipes counted
+@pass no "Error parsing recipe" of our namespaces; each merged recipe exists once
+@fails fdCutting with a list, ieCrushing input (one object only), corn_delight/tags.js corncobs
+@jars creativedelight creativecommon creativedevtools
+@tier T2
+@family server/data/food
+@feature item_merges
+pace 0.4
+shell ! grep -E "Error parsing recipe creative" logs/kubejs/server.log | cut -c1-300 | grep .
+> cdevtest tag item creativedelight:corncobs
+expect tag=creativedelight:corncobs n=2
+> cdevtest rdetail creativedelight:farmersdelightcutting/corncob_kernels
+> cdevtest rdetail creativedelight:iecrushing/corncob_kernels
+> cdevtest rdetail creativedelight:farmersdelightcutting/gnocchi
+count verb=rdetail text=creativedelight:(farmersdelightcutting|iecrushing)/(corncob_kernels|gnocchi) n=1 == 3
+> cdevtest uses hearthandharvest:corn_husk
+expect verb=uses id=creativedelight:iecrushing/corncob_kernels( |$)
+> cdevtest uses veggiesdelight:sweet_potato_dough
+expect verb=uses id=creativedelight:farmersdelightcutting/gnocchi( |$)
+> cdevtest makes minecraft:cake
+> cdevtest makes vintagedelight:kimchi
+> cdevtest recipes creativedelight:shapeless/canned_ max=1
+look cake: grid (2 frosting and a berry), baking, one mixer recipe, no Spout; kimchi: one recipe; canned: 418 or close (576 before)
+reject Unknown or incomplete command|Incorrect argument for command
+
+## SQ-FO-27 | Whale oil: 3 Blubber boil in a heated cauldron to 1 Whale Oil, one level per 480 ticks, a bottle takes it
+@group A
+@commands a bot puts 4 Blubber on a cauldron over a lit campfire, one by one; ticks; a glass bottle on oil 2 and on oil 1
+@pass blubber levels 1, 2, 3; the fourth is refused; oil 2 after 480 ticks, oil 1 after 960, still oil 1 later; the bottle takes nothing at oil 2, one Whale Oil at oil 1 and leaves an empty cauldron
+@fails WhaleOilCauldronBlock (hearth member), fats.js cauldronBoiling
+@jars creativedelight creativecommon creativedevtools
+@tier T2
+@from dairy-fats-and-batter #4 S29 S47
+@absent hearthandharvest:whale_oil_cauldron
+@family server/blocks/food
+@feature food
+pace 0.3
+> forceload add 21000 21000 21031 21015
+sleep 3
+> fill 21000 -61 21000 21031 -61 21015 minecraft:stone
+> setblock 21004 -60 21004 minecraft:campfire[lit=true]
+> setblock 21004 -59 21004 minecraft:cauldron
+> pbot spawn wob 21004.5 -60 21001.5 minecraft:overworld survival
+sleep 3
+> clear wob
+> pbot pickup wob off
+> pbot inv wob set 0 creativedelight:blubber 4
+> pbot inv wob select 0
+> pbot use wob 21004 -59 21004 north
+> cdevtest state 21004 -59 21004
+expect state="hearthandharvest:whale_oil_cauldron\[level=1,oil=false\]"
+> pbot use wob 21004 -59 21004 north
+> cdevtest state 21004 -59 21004
+expect state="hearthandharvest:whale_oil_cauldron\[level=2,oil=false\]"
+> cdevtest tickwarp 1200
+waitlog end=done 60
+> cdevtest state 21004 -59 21004
+count state="hearthandharvest:whale_oil_cauldron\[level=2,oil=false\]" == 2
+> pbot use wob 21004 -59 21004 north
+> cdevtest state 21004 -59 21004
+expect state="hearthandharvest:whale_oil_cauldron\[level=3,oil=false\]"
+> pbot use wob 21004 -59 21004 north
+> pbot inv wob get
+capture LEFT creativedelight:blubber\D*(\d+)
+look exactly 1 Blubber is left in the bot's hand
+> cdevtest waituntil 21004 -59 21004 hearthandharvest:whale_oil_cauldron[level=2,oil=true] 700
+> cdevtest tickwarp 500
+waitlog verb=waituntil .*end=ok t=(3[5-9]\d|4[0-8]\d)\b 60
+> pbot inv wob set 1 minecraft:glass_bottle 2
+> pbot inv wob select 1
+> pbot use wob 21004 -59 21004 north
+> cdevtest state 21004 -59 21004
+> cdevtest tickwarp 1500
+waitlog end=done 60
+> cdevtest state 21004 -59 21004
+expect state="hearthandharvest:whale_oil_cauldron\[level=1,oil=true\]"
+> pbot use wob 21004 -59 21004 north
+> cdevtest state 21004 -59 21004
+expect state="?minecraft:cauldron"?
+> pbot inv wob get
+expect creativedelight:whale_oil
+look one Whale Oil and one glass bottle
+> pbot remove wob
+
+## SQ-FO-28 | Whale oil cauldron: no heat, no boiling; breaking it gives cauldron and Blubber; both filled cauldrons need a pickaxe and drop
+@group A
+@commands a full blubber cauldron on stone for 3000 ticks; loot of every state; a pickaxe on a sap cauldron
+@pass still blubber 3; loot: cauldron plus 1, 2, 3 Blubber, cauldron alone with oil; the sap cauldron drops a cauldron
+@fails the loot table, the mineable tag in fats.js, SapCauldronBlock.heated
+@jars creativedelight creativecommon creativedevtools
+@tier T2
+@from dairy-fats-and-batter #4
+@absent hearthandharvest:whale_oil_cauldron
+@family server/blocks/food
+@feature food
+pace 0.3
+> forceload add 21032 21000 21047 21015
+sleep 2
+> fill 21032 -61 21000 21047 -61 21015 minecraft:stone
+> setblock 21036 -60 21004 hearthandharvest:whale_oil_cauldron[level=3,oil=false]
+> cdevtest tickwarp 3000
+waitlog end=done 90
+> cdevtest state 21036 -60 21004
+expect state="hearthandharvest:whale_oil_cauldron\[level=3,oil=false\]"
+> cdevtest loot 21036 -60 21004 tool=minecraft:iron_pickaxe
+expect drops=(creativedelight:blubber:3,minecraft:cauldron:1|minecraft:cauldron:1,creativedelight:blubber:3)
+> setblock 21036 -60 21004 hearthandharvest:whale_oil_cauldron[level=1,oil=false]
+> cdevtest loot 21036 -60 21004 tool=minecraft:iron_pickaxe
+expect drops=(creativedelight:blubber:1,minecraft:cauldron:1|minecraft:cauldron:1,creativedelight:blubber:1)
+> setblock 21036 -60 21004 hearthandharvest:whale_oil_cauldron[level=2,oil=true]
+> cdevtest loot 21036 -60 21004 tool=minecraft:iron_pickaxe
+expect drops=minecraft:cauldron:1$
+> cdevtest break 21036 -60 21004 held=minecraft:iron_pickaxe
+expect verb=break .*minecraft:cauldron
+> setblock 21040 -60 21004 hearthandharvest:sap_cauldron
+> cdevtest break 21040 -60 21004 held=minecraft:iron_pickaxe
+count verb=break .*minecraft:cauldron >= 2
+
+## SQ-FO-29 | Whale oil has one route: the cauldron; the bottle and fluid convert both ways
+@group A
+@commands every recipe that makes Whale Oil or uses Blubber
+@pass one boiling recipe and the Spout filling; Blubber: the Knife cut and soap only; no Cooking Pot, no mixer
+@fails fats.js, neoCraftHelper cauldronBoiling
+@jars creativedelight creativecommon creativedevtools
+@tier T2
+@from S47
+@absent hearthandharvest:whale_oil_cauldron
+@family server/blocks/food
+@feature food
+pace 0.3
+> cdevtest makes creativedelight:whale_oil
+expect serializer=hearthandharvest:cauldron_boiling
+reject verb=makes id=\S+ result=creativedelight:whale_oil\S* serializer=(farmersdelight:cooking|create:mixing)
+> cdevtest uses creativedelight:blubber
+look the recipes that use Blubber: cutting into animal fat, the boiling, soap or tallow through #forge:animal_fat
+
+## SQ-RC-20 | Bread slices: any standard loaf cuts into 4 Bread Slices; gingerbread and garlic bread do not
+@group A
+@commands the slicing recipe's ingredients and the tag
+@pass one cutting recipe for bread slices from #creativedelight:sliceable_bread, 4 a cut; bread, cornbread and the sourdough loaves in the tag; gingerbread, garlic bread and hardtack not
+@fails bread_recipes.js bread_slice, bread_tags.js
+@jars creativedelight creativecommon creativedevtools
+@tier T2
+@from dish-merges #3 S49
+@family server/blocks/food
+@feature item_merges
+pace 0.3
+> cdevtest makes moredelight:bread_slice
+expect verb=makes id=\S+ result=moredelight:bread_slice\*4 serializer=farmersdelight:cutting
+look one cutting recipe `bread_slice` gives 4 slices
+> cdevtest tag item creativedelight:sliceable_bread
+expect tag=creativedelight:sliceable_bread n=[5-9]
+expect tag=creativedelight:sliceable_bread .*minecraft:bread
+reject tag=creativedelight:sliceable_bread .*(ginger|garlic|hardtack|slice)
+
+## SQ-RSP-23 | Kettle: Sea Pickle Tea is one recipe that brews on either of its two juices
+@group A
+@commands two heated kettles, one filled with each juice of the recipe, the same leaves and bottle
+@pass both brew Sea Pickle Tea and lose one level; on plain water nothing brews
+@fails KettleBases.matches (list of fluids), frBrewing base list
+@jars creativedelight creativecommon creativedevtools
+@tier T2
+@from dish-merges #2
+@family server/blocks/food
+@feature farmers_respite
+pace 0.4
+> forceload add 21064 21000 21095 21015
+sleep 2
+> fill 21064 -61 21000 21095 -61 21015 minecraft:stone
+> cdevtest makes hostiledelight:seacucumbertea
+> cdevtest recipes sea_pickle_tea
+look exactly one farmersrespite:brewing recipe, with both juices
+> pbot spawn spt 21066.5 -60 21001.5 minecraft:overworld survival
+sleep 3
+> clear spt
+> pbot pickup spt off
+> setblock 21068 -60 21004 minecraft:campfire[lit=true]
+> setblock 21068 -59 21004 farmersrespite:kettle
+> setblock 21074 -60 21004 minecraft:campfire[lit=true]
+> setblock 21074 -59 21004 farmersrespite:kettle
+> setblock 21080 -60 21004 minecraft:campfire[lit=true]
+> setblock 21080 -59 21004 farmersrespite:kettle[water_level=2]
+> tp spt 21068.5 -60 21001.5
+> item replace entity spt weapon.mainhand with oceanic_delight:sea_grape_juice 2
+> pbot use spt 21068 -59 21004 north
+> pbot use spt 21068 -59 21004 north
+> tp spt 21074.5 -60 21001.5
+> item replace entity spt weapon.mainhand with abnormals_delight:pickerelweed_juice 2
+> pbot use spt 21074 -59 21004 north
+> pbot use spt 21074 -59 21004 north
+> data merge block 21068 -59 21004 {Inventory:{Size:5,Items:[{Slot:0,id:"minecraft:sea_pickle",Count:1b},{Slot:1,id:"minecraft:sea_pickle",Count:1b},{Slot:3,id:"minecraft:glass_bottle",Count:1b}]}}
+> data merge block 21074 -59 21004 {Inventory:{Size:5,Items:[{Slot:0,id:"minecraft:sea_pickle",Count:1b},{Slot:1,id:"minecraft:sea_pickle",Count:1b},{Slot:3,id:"minecraft:glass_bottle",Count:1b}]}}
+> data merge block 21080 -59 21004 {Inventory:{Size:5,Items:[{Slot:0,id:"minecraft:sea_pickle",Count:1b},{Slot:1,id:"minecraft:sea_pickle",Count:1b},{Slot:3,id:"minecraft:glass_bottle",Count:1b}]}}
+> cdevtest tickwarp 3000
+waitlog end=done 90
+> data get block 21068 -59 21004
+expect 21068, -59, 21004 has the following block data: .*hostiledelight:seacucumbertea
+> data get block 21074 -59 21004
+expect 21074, -59, 21004 has the following block data: .*hostiledelight:seacucumbertea
+> data get block 21080 -59 21004
+reject 21080, -59, 21004 has the following block data: .*hostiledelight:seacucumbertea
+> cdevtest state 21068 -59 21004
+> cdevtest state 21074 -59 21004
+count state="farmersrespite:kettle\[.*water_level=1 == 2
+> pbot remove spt
+
+## SQ-MT-19 | Elephants still follow a tusked leader in a line, and a second time after the leader is moved
+@group A
+@commands a tusked elephant without AI and 4 elephants 14 to 18 blocks away in a glass pen; tickwarp 1200; count the elephants within 14 blocks of the leader; leader moved 28 blocks; tickwarp 1200; count again
+@pass at least 3 of the 4 near the leader both times
+@fails AmCaravanCooldownMixin: the search never comes round (nextSearch), or the path wait never ends
+@jars creativecompat creativedevtools
+@tier T2
+@family server/entities/mobs
+@feature mob_block_tweaks
+pace 0.5
+> gamerule doDaylightCycle false
+> time set noon
+> forceload add 70016 16000 70063 16047
+> fill 70016 62 16000 70063 62 16047 minecraft:grass_block
+> fill 70016 63 16000 70063 70 16047 minecraft:air
+> fill 70016 71 16000 70063 78 16047 minecraft:air
+> fill 70016 79 16000 70063 86 16047 minecraft:air
+> fill 70016 63 16000 70063 65 16000 minecraft:glass
+> fill 70016 63 16047 70063 65 16047 minecraft:glass
+> fill 70016 63 16000 70016 65 16047 minecraft:glass
+> fill 70063 63 16000 70063 65 16047 minecraft:glass
+> summon alexsmobs:elephant 70024 63 16008 {Tusked:1b,NoAI:1b,Tags:["mt19l"]}
+> summon alexsmobs:elephant 70036 63 16012 {Tusked:0b,Tags:["mt19f"]}
+> summon alexsmobs:elephant 70038 63 16015 {Tusked:0b,Tags:["mt19f"]}
+> summon alexsmobs:elephant 70040 63 16018 {Tusked:0b,Tags:["mt19f"]}
+> summon alexsmobs:elephant 70042 63 16021 {Tusked:0b,Tags:["mt19f"]}
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> execute at @e[tag=mt19l] if entity @e[tag=mt19f,distance=..14]
+expect Test passed, count: [34]$
+> tp @e[tag=mt19l] 70054 63 16038
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 300
+> execute at @e[tag=mt19l] if entity @e[tag=mt19f,distance=..14]
+count Test passed, count: [34]$ >= 2
+> kill @e[type=alexsmobs:elephant,x=70016,y=60,z=16000,dx=48,dy=40,dz=48]
+> kill @e[type=minecraft:item,x=70016,y=60,z=16000,dx=48,dy=40,dz=48]
+> fill 70016 62 16000 70063 65 16047 minecraft:air
+> fill 70016 66 16000 70063 74 16047 minecraft:air
+> forceload remove 70016 16000 70063 16047
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded|Exception ticking|Ticking entity
+
+## SQ-MT-20 | A grizzly bear still finds and empties a beehive within 16 blocks
+@group A
+@commands 3 grizzly bears in a pen, a full bee nest on a log 10 blocks away; tickwarp 4000 (twice at most)
+@pass the nest's honey is gone (honey_level 0, or the nest is gone)
+@fails AmSearchRangeMixin: range constant hit the wrong argument
+@jars creativecompat creativedevtools
+@tier T2
+@family server/entities/mobs
+@feature mob_block_tweaks
+pace 0.5
+> time set noon
+> forceload add 70016 16064 70063 16111
+> fill 70016 62 16064 70063 62 16111 minecraft:grass_block
+> fill 70016 63 16064 70063 70 16111 minecraft:air
+> fill 70016 71 16064 70063 78 16111 minecraft:air
+> fill 70016 79 16064 70063 86 16111 minecraft:air
+> fill 70016 63 16064 70063 65 16064 minecraft:glass
+> fill 70016 63 16111 70063 65 16111 minecraft:glass
+> fill 70016 63 16064 70016 65 16111 minecraft:glass
+> fill 70063 63 16064 70063 65 16111 minecraft:glass
+> setblock 70040 63 16088 minecraft:oak_log
+> setblock 70040 64 16088 minecraft:bee_nest[honey_level=5]
+> summon alexsmobs:grizzly_bear 70030 63 16082 {Honeyed:0b}
+> summon alexsmobs:grizzly_bear 70032 63 16082 {Honeyed:0b}
+> summon alexsmobs:grizzly_bear 70034 63 16082 {Honeyed:0b}
+> cdevtest tickwarp 4000
+waitlog verb=tickwarp end=done ticks=4000 400
+> cdevtest tickwarp 4000
+count verb=tickwarp end=done ticks=4000 >= 1
+sleep 60
+> execute unless block 70040 64 16088 minecraft:bee_nest[honey_level=5] run say MT20 emptied
+expect MT20 emptied
+> kill @e[type=alexsmobs:grizzly_bear,x=70016,y=60,z=16064,dx=48,dy=40,dz=48]
+> kill @e[type=minecraft:item,x=70016,y=60,z=16064,dx=48,dy=40,dz=48]
+> fill 70016 62 16064 70063 65 16111 minecraft:air
+> fill 70016 66 16064 70063 74 16111 minecraft:air
+> forceload remove 70016 16064 70063 16111
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded|Exception ticking|Ticking entity
+
+## SQ-MT-21 | Gorillas still pick leaves within 16 blocks; sugar gliders still climb a log wall
+@group A
+@commands 4 gorillas with a 9x3x9 oak leaf canopy at y 65 within 12 blocks; 8 sugar gliders at the foot of a 5x12x5 log tower; tickwarp 600 six times, gliders above y 66 counted after each
+@pass fewer leaves than placed; at least one glider above y 66 in one of the six reads
+@fails AmSearchRangeMixin (gorilla), AmSugarGliderWallMixin (the kept answer is never true, or never refreshed)
+@jars creativecompat creativedevtools
+@tier T2
+@family server/entities/mobs
+@feature mob_block_tweaks
+pace 0.5
+> time set midnight
+> forceload add 70016 16128 70063 16175
+> fill 70016 62 16128 70063 62 16175 minecraft:grass_block
+> fill 70016 63 16128 70063 70 16175 minecraft:air
+> fill 70016 71 16128 70063 78 16175 minecraft:air
+> fill 70016 79 16128 70063 86 16175 minecraft:air
+> fill 70016 63 16128 70063 65 16128 minecraft:glass
+> fill 70016 63 16175 70063 65 16175 minecraft:glass
+> fill 70016 63 16128 70016 65 16175 minecraft:glass
+> fill 70063 63 16128 70063 65 16175 minecraft:glass
+> fill 70026 65 16138 70034 67 16146 minecraft:oak_leaves[persistent=true]
+> cdevtest count 70026 65 16138 70034 67 16146 minecraft:oak_leaves
+> fill 70050 63 16162 70054 74 16166 minecraft:oak_log
+> summon alexsmobs:gorilla 70022 63 16134
+> summon alexsmobs:gorilla 70025 63 16134
+> summon alexsmobs:gorilla 70028 63 16134
+> summon alexsmobs:gorilla 70031 63 16134
+> summon alexsmobs:sugar_glider 70048 63 16160
+> summon alexsmobs:sugar_glider 70049 63 16160
+> summon alexsmobs:sugar_glider 70050 63 16160
+> summon alexsmobs:sugar_glider 70051 63 16160
+> summon alexsmobs:sugar_glider 70052 63 16160
+> summon alexsmobs:sugar_glider 70053 63 16160
+> summon alexsmobs:sugar_glider 70054 63 16160
+> summon alexsmobs:sugar_glider 70055 63 16160
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done ticks=600 200
+> execute if entity @e[type=alexsmobs:sugar_glider,x=70016,y=66,z=16128,dx=48,dy=20,dz=48] run say MT21 glider up
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done ticks=600 200
+> execute if entity @e[type=alexsmobs:sugar_glider,x=70016,y=66,z=16128,dx=48,dy=20,dz=48] run say MT21 glider up
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done ticks=600 200
+> execute if entity @e[type=alexsmobs:sugar_glider,x=70016,y=66,z=16128,dx=48,dy=20,dz=48] run say MT21 glider up
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done ticks=600 200
+> execute if entity @e[type=alexsmobs:sugar_glider,x=70016,y=66,z=16128,dx=48,dy=20,dz=48] run say MT21 glider up
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done ticks=600 200
+> execute if entity @e[type=alexsmobs:sugar_glider,x=70016,y=66,z=16128,dx=48,dy=20,dz=48] run say MT21 glider up
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done ticks=600 200
+> execute if entity @e[type=alexsmobs:sugar_glider,x=70016,y=66,z=16128,dx=48,dy=20,dz=48] run say MT21 glider up
+> cdevtest count 70026 65 16138 70034 67 16146 minecraft:oak_leaves
+count MT21 glider up >= 1
+count verb=count .*n=243 <= 1
+> kill @e[type=alexsmobs:gorilla,x=70016,y=60,z=16128,dx=48,dy=40,dz=48]
+> kill @e[type=alexsmobs:sugar_glider,x=70016,y=60,z=16128,dx=48,dy=40,dz=48]
+> kill @e[type=minecraft:item,x=70016,y=60,z=16128,dx=48,dy=40,dz=48]
+> fill 70016 62 16128 70063 65 16175 minecraft:air
+> fill 70016 66 16128 70063 74 16175 minecraft:air
+> forceload remove 70016 16128 70063 16175
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded|Exception ticking|Ticking entity
+
+## CSW-41 | Waterskin and soul sprout: a hot skin warms the pack's body at once, a cold one cools; soul sprout pulls toward warm over 15 s, no effect
+@group A
+@commands spring noon (comfortable); bot c41 drinks `cold_sweat:filled_waterskin{Temperature:50d}`, Body before and after; bot c41b drinks one with Temperature -50; bot c41c eats `cold_sweat:soul_sprout`
+@pass c41 Body above 50 right after drinking; c41b below 50; c41c has no `creativeatmosphere:chilled`, and its Body moves up toward 67.5 over 15 s; an empty `cold_sweat:waterskin` back in the drinkers' hands. LOOK: pour over the head (wet at its temperature), Cold Sweat's own body readout stays 0 (client, CQ-CSW-32b)
+@fails WaterskinBridge (Cold Sweat skin -> pack body), FoodTemp (soul sprout), ColdSweatBridge holding Cold Sweat's body at 0
+@jars creativeatmosphere creativedevtools
+@tier T2
+@from CSW-41
+@family server/player/gameplay
+@feature cold_sweat
+pace 0.5
+> forceload add 17312 16000 17327 16015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SPRING
+> time set noon
+> fill 17312 62 16000 17327 62 16015 minecraft:stone
+> fill 17312 63 16000 17327 70 16015 minecraft:air
+> pbot spawn c41 17314.5 63 16004.5 minecraft:overworld survival
+> tag c41 add ce_temp_on
+> pbot spawn c41b 17318.5 63 16004.5 minecraft:overworld survival
+> tag c41b add ce_temp_on
+> pbot spawn c41c 17322.5 63 16004.5 minecraft:overworld survival
+> tag c41c add ce_temp_on
+sleep 4
+> clear c41
+> clear c41b
+> clear c41c
+> effect clear c41
+> effect clear c41b
+> effect clear c41c
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done ticks=200 120
+> item replace entity c41 weapon.mainhand with cold_sweat:filled_waterskin{Temperature:50d}
+> item replace entity c41b weapon.mainhand with cold_sweat:filled_waterskin{Temperature:-50d}
+> pbot useitem c41 main 40
+> pbot useitem c41b main 40
+waitlog verb=pbot\.useitem bot=c41 end=\S+ 30
+waitlog verb=pbot\.useitem bot=c41b end=\S+ 30
+> execute as c41 run elementstemp
+> execute as c41b run elementstemp
+> pbot hunger c41c 10
+> pbot inv c41c set 0 cold_sweat:soul_sprout 1
+> pbot inv c41c select 0
+> data get entity c41c ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture S0 c41c has the following entity data: (\S+)
+> say C41C before {S0}
+> pbot eat c41c main
+waitlog verb=pbot\.useitem bot=c41c end=\S+ 30
+> cdevtest tickwarp 300
+waitlog verb=tickwarp end=done ticks=300 120
+> data get entity c41c ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+> cdevtest player c41c
+expect verb=pbot\.useitem bot=c41 end=finish item=cold_sweat:filled_waterskin result=cold_sweat:waterskin
+expect verb=pbot\.useitem bot=c41b end=finish item=cold_sweat:filled_waterskin result=cold_sweat:waterskin
+count Body (5[1-9]|[6-9]\d)\.\d \w+ \| >= 1
+count Body ([0-4]\d)\.\d \w+ \| >= 1
+reject name=c41c effects=\S*creativeatmosphere:chilled
+expect c41c has the following entity data: (5[5-9]|6\d)(\.\d+)?d$
+> pbot remove c41
+> pbot remove c41b
+> pbot remove c41c
+> fill 17312 62 16000 17327 70 16015 minecraft:air
+> forceload remove 17312 16000 17327 16015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-42 | Food: warming food gives Warmed and lifts a cold body one level; cooling food Chilled; spicy food Spicy
+@group A
+@commands winter midnight (17.5 cold), bot c42 cold, eats the first item of `#creativeatmosphere:food/warm`; summer noon bot c42b eats the first of `food/cold`; bot c42c eats the first of `food/spicy`; effects and Body after
+@pass c42 gets `creativeatmosphere:warmed` (about 3600 ticks) and its level effect moves from cold to chilly while Body stays cold; c42b gets `creativeatmosphere:chilled`; c42c gets `creativeatmosphere:spicy`. LOOK: spicy at burning (damage every second) and hot penalties gone (not driven here), tooltips and JEI (CQ-CSW-42b)
+@fails FoodTemp (tags, offset, cap at comfortable), BodyTemperature.felt; no effect = the tag is empty (`verb=tag` n=0)
+@jars creativeatmosphere creativedevtools
+@tier T2
+@from CSW-42
+@family server/player/gameplay
+@feature cold_sweat
+pace 0.5
+> forceload add 17344 16000 17359 16015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_WINTER
+> time set midnight
+# r1211w3: plains is temperate now (temperature #39 / #60); its snow line region (snowRegion, from y48) lowers the winter value and adds a -3 offset from y48, so the row switches the region off to read the plain season values; reset at the end
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 17344 62 16000 17359 62 16015 minecraft:stone
+> fill 17344 63 16000 17359 70 16015 minecraft:air
+> cdevtest tag item creativeatmosphere:food/warm
+capture FW verb=tag kind=item tag=creativeatmosphere:food/warm n=[1-9]\d* ids=([^,\s]+)
+> cdevtest tag item creativeatmosphere:food/cold
+capture FC verb=tag kind=item tag=creativeatmosphere:food/cold n=[1-9]\d* ids=([^,\s]+)
+> cdevtest tag item creativeatmosphere:food/spicy
+capture FS verb=tag kind=item tag=creativeatmosphere:food/spicy n=[1-9]\d* ids=([^,\s]+)
+> pbot spawn c42 17346.5 63 16004.5 minecraft:overworld survival
+> tag c42 add ce_temp_on
+sleep 4
+> clear c42
+> effect clear c42
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done ticks=600 300
+> execute as c42 run elementstemp
+> cdevtest player c42
+> pbot hunger c42 10
+> pbot inv c42 set 0 {FW} 1
+> pbot inv c42 select 0
+> pbot eat c42 main
+waitlog verb=pbot\.useitem bot=c42 end=\S+ 30
+sleep 2
+> execute as c42 run elementstemp
+> cdevtest player c42
+> season set MID_SUMMER
+> time set noon
+> pbot spawn c42b 17350.5 63 16004.5 minecraft:overworld survival
+> tag c42b add ce_temp_on
+> pbot spawn c42c 17354.5 63 16004.5 minecraft:overworld survival
+> tag c42c add ce_temp_on
+sleep 4
+> clear c42b
+> clear c42c
+> effect clear c42b
+> effect clear c42c
+> pbot hunger c42b 10
+> pbot hunger c42c 10
+> pbot inv c42b set 0 {FC} 1
+> pbot inv c42b select 0
+> pbot inv c42c set 0 delightful:coconut_curry 1
+> pbot inv c42c select 0
+> pbot eat c42b main
+> pbot eat c42c main
+waitlog verb=pbot\.useitem bot=c42b end=\S+ 30
+waitlog verb=pbot\.useitem bot=c42c end=\S+ 30
+> cdevtest player c42b
+> cdevtest player c42c
+count Body (1\d|2[0-4])\.\d cold \| >= 2
+expect name=c42 effects=\S*creativeatmosphere:cold:0:
+expect name=c42 effects=\S*creativeatmosphere:warmed:0:(3[3-6]\d\d)
+expect name=c42 effects=\S*creativeatmosphere:chilly:0:
+expect name=c42b effects=\S*creativeatmosphere:chilled:0:
+expect name=c42c effects=\S*creativeatmosphere:spicy:0:
+> pbot remove c42
+> pbot remove c42b
+> pbot remove c42c
+> fill 17344 62 16000 17359 70 16015 minecraft:air
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion true
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> forceload remove 17344 16000 17359 16015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## SQ-VN-27 | Fruit trees: each of the 14 kinds grows one branch per 7 days, none before, one after a long absence
+@group A
+@commands one natural tree of each kind on grass; random ticks today, after 7 days, again the same day, after 100 more days; logs counted each time
+@pass no log on the first day; 2 or 3 more logs after 7 days (a tree whose ends were all blocked may need the next day); none again the same day; at most 3 more after 100 days
+@fails trees/FruitTreeGrowth, the two leaf mixins, [fruit_tree_growth.trees] in creativedelight-common.toml
+@jars creativedelight creativebrewing creativedevtools
+@tier T2
+@from alcohol/vineryport #28
+@family server/blocks/farming
+@feature vinery
+pace 0.1
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> forceload add 20000 20000 20447 20031
+sleep 6
+> time set 1000
+> fill 20000 -61 20000 20031 -61 20031 minecraft:grass_block
+> place feature vinery:apple 20016 -60 20016
+> cdevtest count 20000 -60 20000 20031 -15 20031 vinery:apple_log
+capture A0 verb=count .*\bn=([1-9]\d*)
+> fill 20032 -61 20000 20063 -61 20031 minecraft:grass_block
+> place feature vinery:dark_cherry 20048 -60 20016
+> cdevtest count 20032 -60 20000 20063 -15 20031 vinery:cherry_log
+capture A1 verb=count .*\bn=([1-9]\d*)
+> fill 20064 -61 20000 20095 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/bayberry_tree 20080 -60 20016
+> cdevtest count 20064 -60 20000 20095 -15 20031 minecraft:spruce_log
+capture A2 verb=count .*\bn=([1-9]\d*)
+> fill 20096 -61 20000 20127 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/durian_tree 20112 -60 20016
+> cdevtest count 20096 -60 20000 20127 -15 20031 minecraft:jungle_log
+capture A3 verb=count .*\bn=([1-9]\d*)
+> fill 20128 -61 20000 20159 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/fig_tree 20144 -60 20016
+> cdevtest count 20128 -60 20000 20159 -15 20031 minecraft:oak_log
+capture A4 verb=count .*\bn=([1-9]\d*)
+> fill 20160 -61 20000 20191 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/hawberry_tree 20176 -60 20016
+> cdevtest count 20160 -60 20000 20191 -15 20031 minecraft:spruce_log
+capture A5 verb=count .*\bn=([1-9]\d*)
+> fill 20192 -61 20000 20223 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/kiwi_tree 20208 -60 20016
+> cdevtest count 20192 -60 20000 20223 -15 20031 minecraft:jungle_log
+capture A6 verb=count .*\bn=([1-9]\d*)
+> fill 20224 -61 20000 20255 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/lychee_tree 20240 -60 20016
+> cdevtest count 20224 -60 20000 20255 -15 20031 minecraft:jungle_log
+capture A7 verb=count .*\bn=([1-9]\d*)
+> fill 20256 -61 20000 20287 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/mango_tree 20272 -60 20016
+> cdevtest count 20256 -60 20000 20287 -15 20031 minecraft:jungle_log
+capture A8 verb=count .*\bn=([1-9]\d*)
+> fill 20288 -61 20000 20319 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/mangosteen_tree 20304 -60 20016
+> cdevtest count 20288 -60 20000 20319 -15 20031 minecraft:oak_log
+capture A9 verb=count .*\bn=([1-9]\d*)
+> fill 20320 -61 20000 20351 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/orange_tree 20336 -60 20016
+> cdevtest count 20320 -60 20000 20351 -15 20031 minecraft:oak_log
+capture A10 verb=count .*\bn=([1-9]\d*)
+> fill 20352 -61 20000 20383 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/peach_tree 20368 -60 20016
+> cdevtest count 20352 -60 20000 20383 -15 20031 minecraft:jungle_log
+capture A11 verb=count .*\bn=([1-9]\d*)
+> fill 20384 -61 20000 20415 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/pear_tree 20400 -60 20016
+> cdevtest count 20384 -60 20000 20415 -15 20031 minecraft:birch_log
+capture A12 verb=count .*\bn=([1-9]\d*)
+> fill 20416 -61 20000 20447 -61 20031 minecraft:grass_block
+> place feature fruitsdelight:tree/persimmon_tree 20432 -60 20016
+> cdevtest count 20416 -60 20000 20447 -15 20031 minecraft:spruce_log
+capture A13 verb=count .*\bn=([1-9]\d*)
+> cdevtest randomtick 20000 -60 20000 20031 -15 20031 3
+> cdevtest randomtick 20032 -60 20000 20063 -15 20031 3
+> cdevtest randomtick 20064 -60 20000 20095 -15 20031 3
+> cdevtest randomtick 20096 -60 20000 20127 -15 20031 3
+> cdevtest randomtick 20128 -60 20000 20159 -15 20031 3
+> cdevtest randomtick 20160 -60 20000 20191 -15 20031 3
+> cdevtest randomtick 20192 -60 20000 20223 -15 20031 3
+> cdevtest randomtick 20224 -60 20000 20255 -15 20031 3
+> cdevtest randomtick 20256 -60 20000 20287 -15 20031 3
+> cdevtest randomtick 20288 -60 20000 20319 -15 20031 3
+> cdevtest randomtick 20320 -60 20000 20351 -15 20031 3
+> cdevtest randomtick 20352 -60 20000 20383 -15 20031 3
+> cdevtest randomtick 20384 -60 20000 20415 -15 20031 3
+> cdevtest randomtick 20416 -60 20000 20447 -15 20031 3
+> cdevtest count 20000 -60 20000 20031 -15 20031 vinery:apple_log
+capture B0 verb=count .*\bn=(\d+)
+> cdevtest count 20032 -60 20000 20063 -15 20031 vinery:cherry_log
+capture B1 verb=count .*\bn=(\d+)
+> cdevtest count 20064 -60 20000 20095 -15 20031 minecraft:spruce_log
+capture B2 verb=count .*\bn=(\d+)
+> cdevtest count 20096 -60 20000 20127 -15 20031 minecraft:jungle_log
+capture B3 verb=count .*\bn=(\d+)
+> cdevtest count 20128 -60 20000 20159 -15 20031 minecraft:oak_log
+capture B4 verb=count .*\bn=(\d+)
+> cdevtest count 20160 -60 20000 20191 -15 20031 minecraft:spruce_log
+capture B5 verb=count .*\bn=(\d+)
+> cdevtest count 20192 -60 20000 20223 -15 20031 minecraft:jungle_log
+capture B6 verb=count .*\bn=(\d+)
+> cdevtest count 20224 -60 20000 20255 -15 20031 minecraft:jungle_log
+capture B7 verb=count .*\bn=(\d+)
+> cdevtest count 20256 -60 20000 20287 -15 20031 minecraft:jungle_log
+capture B8 verb=count .*\bn=(\d+)
+> cdevtest count 20288 -60 20000 20319 -15 20031 minecraft:oak_log
+capture B9 verb=count .*\bn=(\d+)
+> cdevtest count 20320 -60 20000 20351 -15 20031 minecraft:oak_log
+capture B10 verb=count .*\bn=(\d+)
+> cdevtest count 20352 -60 20000 20383 -15 20031 minecraft:jungle_log
+capture B11 verb=count .*\bn=(\d+)
+> cdevtest count 20384 -60 20000 20415 -15 20031 minecraft:birch_log
+capture B12 verb=count .*\bn=(\d+)
+> cdevtest count 20416 -60 20000 20447 -15 20031 minecraft:spruce_log
+capture B13 verb=count .*\bn=(\d+)
+shell [ {B0} -eq {A0} -a {B1} -eq {A1} -a {B2} -eq {A2} -a {B3} -eq {A3} -a {B4} -eq {A4} -a {B5} -eq {A5} -a {B6} -eq {A6} -a {B7} -eq {A7} -a {B8} -eq {A8} -a {B9} -eq {A9} -a {B10} -eq {A10} -a {B11} -eq {A11} -a {B12} -eq {A12} -a {B13} -eq {A13} ] && echo ok || { echo "NOT {B0} -eq {A0} -a {B1} -eq {A1} -a {B2} -eq {A2} -a {B3} -eq {A3} -a {B4} -eq {A4} -a {B5} -eq {A5} -a {B6} -eq {A6} -a {B7} -eq {A7} -a {B8} -eq {A8} -a {B9} -eq {A9} -a {B10} -eq {A10} -a {B11} -eq {A11} -a {B12} -eq {A12} -a {B13} -eq {A13}"; exit 1; }
+> time add 168000
+> cdevtest randomtick 20000 -60 20000 20031 -15 20031 3
+> cdevtest randomtick 20032 -60 20000 20063 -15 20031 3
+> cdevtest randomtick 20064 -60 20000 20095 -15 20031 3
+> cdevtest randomtick 20096 -60 20000 20127 -15 20031 3
+> cdevtest randomtick 20128 -60 20000 20159 -15 20031 3
+> cdevtest randomtick 20160 -60 20000 20191 -15 20031 3
+> cdevtest randomtick 20192 -60 20000 20223 -15 20031 3
+> cdevtest randomtick 20224 -60 20000 20255 -15 20031 3
+> cdevtest randomtick 20256 -60 20000 20287 -15 20031 3
+> cdevtest randomtick 20288 -60 20000 20319 -15 20031 3
+> cdevtest randomtick 20320 -60 20000 20351 -15 20031 3
+> cdevtest randomtick 20352 -60 20000 20383 -15 20031 3
+> cdevtest randomtick 20384 -60 20000 20415 -15 20031 3
+> cdevtest randomtick 20416 -60 20000 20447 -15 20031 3
+> cdevtest count 20000 -60 20000 20031 -15 20031 vinery:apple_log
+capture C0 verb=count .*\bn=(\d+)
+> cdevtest count 20032 -60 20000 20063 -15 20031 vinery:cherry_log
+capture C1 verb=count .*\bn=(\d+)
+> cdevtest count 20064 -60 20000 20095 -15 20031 minecraft:spruce_log
+capture C2 verb=count .*\bn=(\d+)
+> cdevtest count 20096 -60 20000 20127 -15 20031 minecraft:jungle_log
+capture C3 verb=count .*\bn=(\d+)
+> cdevtest count 20128 -60 20000 20159 -15 20031 minecraft:oak_log
+capture C4 verb=count .*\bn=(\d+)
+> cdevtest count 20160 -60 20000 20191 -15 20031 minecraft:spruce_log
+capture C5 verb=count .*\bn=(\d+)
+> cdevtest count 20192 -60 20000 20223 -15 20031 minecraft:jungle_log
+capture C6 verb=count .*\bn=(\d+)
+> cdevtest count 20224 -60 20000 20255 -15 20031 minecraft:jungle_log
+capture C7 verb=count .*\bn=(\d+)
+> cdevtest count 20256 -60 20000 20287 -15 20031 minecraft:jungle_log
+capture C8 verb=count .*\bn=(\d+)
+> cdevtest count 20288 -60 20000 20319 -15 20031 minecraft:oak_log
+capture C9 verb=count .*\bn=(\d+)
+> cdevtest count 20320 -60 20000 20351 -15 20031 minecraft:oak_log
+capture C10 verb=count .*\bn=(\d+)
+> cdevtest count 20352 -60 20000 20383 -15 20031 minecraft:jungle_log
+capture C11 verb=count .*\bn=(\d+)
+> cdevtest count 20384 -60 20000 20415 -15 20031 minecraft:birch_log
+capture C12 verb=count .*\bn=(\d+)
+> cdevtest count 20416 -60 20000 20447 -15 20031 minecraft:spruce_log
+capture C13 verb=count .*\bn=(\d+)
+> cdevtest randomtick 20000 -60 20000 20031 -15 20031 3
+> cdevtest randomtick 20032 -60 20000 20063 -15 20031 3
+> cdevtest randomtick 20064 -60 20000 20095 -15 20031 3
+> cdevtest randomtick 20096 -60 20000 20127 -15 20031 3
+> cdevtest randomtick 20128 -60 20000 20159 -15 20031 3
+> cdevtest randomtick 20160 -60 20000 20191 -15 20031 3
+> cdevtest randomtick 20192 -60 20000 20223 -15 20031 3
+> cdevtest randomtick 20224 -60 20000 20255 -15 20031 3
+> cdevtest randomtick 20256 -60 20000 20287 -15 20031 3
+> cdevtest randomtick 20288 -60 20000 20319 -15 20031 3
+> cdevtest randomtick 20320 -60 20000 20351 -15 20031 3
+> cdevtest randomtick 20352 -60 20000 20383 -15 20031 3
+> cdevtest randomtick 20384 -60 20000 20415 -15 20031 3
+> cdevtest randomtick 20416 -60 20000 20447 -15 20031 3
+> cdevtest count 20000 -60 20000 20031 -15 20031 vinery:apple_log
+capture D0 verb=count .*\bn=(\d+)
+> cdevtest count 20032 -60 20000 20063 -15 20031 vinery:cherry_log
+capture D1 verb=count .*\bn=(\d+)
+> cdevtest count 20064 -60 20000 20095 -15 20031 minecraft:spruce_log
+capture D2 verb=count .*\bn=(\d+)
+> cdevtest count 20096 -60 20000 20127 -15 20031 minecraft:jungle_log
+capture D3 verb=count .*\bn=(\d+)
+> cdevtest count 20128 -60 20000 20159 -15 20031 minecraft:oak_log
+capture D4 verb=count .*\bn=(\d+)
+> cdevtest count 20160 -60 20000 20191 -15 20031 minecraft:spruce_log
+capture D5 verb=count .*\bn=(\d+)
+> cdevtest count 20192 -60 20000 20223 -15 20031 minecraft:jungle_log
+capture D6 verb=count .*\bn=(\d+)
+> cdevtest count 20224 -60 20000 20255 -15 20031 minecraft:jungle_log
+capture D7 verb=count .*\bn=(\d+)
+> cdevtest count 20256 -60 20000 20287 -15 20031 minecraft:jungle_log
+capture D8 verb=count .*\bn=(\d+)
+> cdevtest count 20288 -60 20000 20319 -15 20031 minecraft:oak_log
+capture D9 verb=count .*\bn=(\d+)
+> cdevtest count 20320 -60 20000 20351 -15 20031 minecraft:oak_log
+capture D10 verb=count .*\bn=(\d+)
+> cdevtest count 20352 -60 20000 20383 -15 20031 minecraft:jungle_log
+capture D11 verb=count .*\bn=(\d+)
+> cdevtest count 20384 -60 20000 20415 -15 20031 minecraft:birch_log
+capture D12 verb=count .*\bn=(\d+)
+> cdevtest count 20416 -60 20000 20447 -15 20031 minecraft:spruce_log
+capture D13 verb=count .*\bn=(\d+)
+shell [ {D0} -eq {C0} -a {D1} -eq {C1} -a {D2} -eq {C2} -a {D3} -eq {C3} -a {D4} -eq {C4} -a {D5} -eq {C5} -a {D6} -eq {C6} -a {D7} -eq {C7} -a {D8} -eq {C8} -a {D9} -eq {C9} -a {D10} -eq {C10} -a {D11} -eq {C11} -a {D12} -eq {C12} -a {D13} -eq {C13} ] && echo ok || { echo "NOT {D0} -eq {C0} -a {D1} -eq {C1} -a {D2} -eq {C2} -a {D3} -eq {C3} -a {D4} -eq {C4} -a {D5} -eq {C5} -a {D6} -eq {C6} -a {D7} -eq {C7} -a {D8} -eq {C8} -a {D9} -eq {C9} -a {D10} -eq {C10} -a {D11} -eq {C11} -a {D12} -eq {C12} -a {D13} -eq {C13}"; exit 1; }
+> time add 24000
+> cdevtest randomtick 20000 -60 20000 20031 -15 20031 3
+> cdevtest randomtick 20032 -60 20000 20063 -15 20031 3
+> cdevtest randomtick 20064 -60 20000 20095 -15 20031 3
+> cdevtest randomtick 20096 -60 20000 20127 -15 20031 3
+> cdevtest randomtick 20128 -60 20000 20159 -15 20031 3
+> cdevtest randomtick 20160 -60 20000 20191 -15 20031 3
+> cdevtest randomtick 20192 -60 20000 20223 -15 20031 3
+> cdevtest randomtick 20224 -60 20000 20255 -15 20031 3
+> cdevtest randomtick 20256 -60 20000 20287 -15 20031 3
+> cdevtest randomtick 20288 -60 20000 20319 -15 20031 3
+> cdevtest randomtick 20320 -60 20000 20351 -15 20031 3
+> cdevtest randomtick 20352 -60 20000 20383 -15 20031 3
+> cdevtest randomtick 20384 -60 20000 20415 -15 20031 3
+> cdevtest randomtick 20416 -60 20000 20447 -15 20031 3
+> cdevtest count 20000 -60 20000 20031 -15 20031 vinery:apple_log
+capture E0 verb=count .*\bn=(\d+)
+> cdevtest count 20032 -60 20000 20063 -15 20031 vinery:cherry_log
+capture E1 verb=count .*\bn=(\d+)
+> cdevtest count 20064 -60 20000 20095 -15 20031 minecraft:spruce_log
+capture E2 verb=count .*\bn=(\d+)
+> cdevtest count 20096 -60 20000 20127 -15 20031 minecraft:jungle_log
+capture E3 verb=count .*\bn=(\d+)
+> cdevtest count 20128 -60 20000 20159 -15 20031 minecraft:oak_log
+capture E4 verb=count .*\bn=(\d+)
+> cdevtest count 20160 -60 20000 20191 -15 20031 minecraft:spruce_log
+capture E5 verb=count .*\bn=(\d+)
+> cdevtest count 20192 -60 20000 20223 -15 20031 minecraft:jungle_log
+capture E6 verb=count .*\bn=(\d+)
+> cdevtest count 20224 -60 20000 20255 -15 20031 minecraft:jungle_log
+capture E7 verb=count .*\bn=(\d+)
+> cdevtest count 20256 -60 20000 20287 -15 20031 minecraft:jungle_log
+capture E8 verb=count .*\bn=(\d+)
+> cdevtest count 20288 -60 20000 20319 -15 20031 minecraft:oak_log
+capture E9 verb=count .*\bn=(\d+)
+> cdevtest count 20320 -60 20000 20351 -15 20031 minecraft:oak_log
+capture E10 verb=count .*\bn=(\d+)
+> cdevtest count 20352 -60 20000 20383 -15 20031 minecraft:jungle_log
+capture E11 verb=count .*\bn=(\d+)
+> cdevtest count 20384 -60 20000 20415 -15 20031 minecraft:birch_log
+capture E12 verb=count .*\bn=(\d+)
+> cdevtest count 20416 -60 20000 20447 -15 20031 minecraft:spruce_log
+capture E13 verb=count .*\bn=(\d+)
+shell echo "apple:{A0}:{E0} cherry:{A1}:{E1} bayberry:{A2}:{E2} durian:{A3}:{E3} fig:{A4}:{E4} hawberry:{A5}:{E5} kiwi:{A6}:{E6} lychee:{A7}:{E7} mango:{A8}:{E8} mangosteen:{A9}:{E9} orange:{A10}:{E10} peach:{A11}:{E11} pear:{A12}:{E12} persimmon:{A13}:{E13}" | tr " " "\n" | awk -F: '{d=$3-$2; print $1, $2, $3; if (d<2 || d>3) bad=1} END {exit bad}'
+> time add 2400000
+> cdevtest randomtick 20000 -60 20000 20031 -15 20031 3
+> cdevtest randomtick 20032 -60 20000 20063 -15 20031 3
+> cdevtest randomtick 20064 -60 20000 20095 -15 20031 3
+> cdevtest randomtick 20096 -60 20000 20127 -15 20031 3
+> cdevtest randomtick 20128 -60 20000 20159 -15 20031 3
+> cdevtest randomtick 20160 -60 20000 20191 -15 20031 3
+> cdevtest randomtick 20192 -60 20000 20223 -15 20031 3
+> cdevtest randomtick 20224 -60 20000 20255 -15 20031 3
+> cdevtest randomtick 20256 -60 20000 20287 -15 20031 3
+> cdevtest randomtick 20288 -60 20000 20319 -15 20031 3
+> cdevtest randomtick 20320 -60 20000 20351 -15 20031 3
+> cdevtest randomtick 20352 -60 20000 20383 -15 20031 3
+> cdevtest randomtick 20384 -60 20000 20415 -15 20031 3
+> cdevtest randomtick 20416 -60 20000 20447 -15 20031 3
+> cdevtest count 20000 -60 20000 20031 -15 20031 vinery:apple_log
+capture F0 verb=count .*\bn=(\d+)
+> cdevtest count 20032 -60 20000 20063 -15 20031 vinery:cherry_log
+capture F1 verb=count .*\bn=(\d+)
+> cdevtest count 20064 -60 20000 20095 -15 20031 minecraft:spruce_log
+capture F2 verb=count .*\bn=(\d+)
+> cdevtest count 20096 -60 20000 20127 -15 20031 minecraft:jungle_log
+capture F3 verb=count .*\bn=(\d+)
+> cdevtest count 20128 -60 20000 20159 -15 20031 minecraft:oak_log
+capture F4 verb=count .*\bn=(\d+)
+> cdevtest count 20160 -60 20000 20191 -15 20031 minecraft:spruce_log
+capture F5 verb=count .*\bn=(\d+)
+> cdevtest count 20192 -60 20000 20223 -15 20031 minecraft:jungle_log
+capture F6 verb=count .*\bn=(\d+)
+> cdevtest count 20224 -60 20000 20255 -15 20031 minecraft:jungle_log
+capture F7 verb=count .*\bn=(\d+)
+> cdevtest count 20256 -60 20000 20287 -15 20031 minecraft:jungle_log
+capture F8 verb=count .*\bn=(\d+)
+> cdevtest count 20288 -60 20000 20319 -15 20031 minecraft:oak_log
+capture F9 verb=count .*\bn=(\d+)
+> cdevtest count 20320 -60 20000 20351 -15 20031 minecraft:oak_log
+capture F10 verb=count .*\bn=(\d+)
+> cdevtest count 20352 -60 20000 20383 -15 20031 minecraft:jungle_log
+capture F11 verb=count .*\bn=(\d+)
+> cdevtest count 20384 -60 20000 20415 -15 20031 minecraft:birch_log
+capture F12 verb=count .*\bn=(\d+)
+> cdevtest count 20416 -60 20000 20447 -15 20031 minecraft:spruce_log
+capture F13 verb=count .*\bn=(\d+)
+shell echo "apple:{E0}:{F0} cherry:{E1}:{F1} bayberry:{E2}:{F2} durian:{E3}:{F3} fig:{E4}:{F4} hawberry:{E5}:{F5} kiwi:{E6}:{F6} lychee:{E7}:{F7} mango:{E8}:{F8} mangosteen:{E9}:{F9} orange:{E10}:{F10} peach:{E11}:{F11} pear:{E12}:{F12} persimmon:{E13}:{F13}" | tr " " "\n" | awk -F: '{d=$3-$2; print $1, $2, $3; if (d<0 || d>3) bad=1; if (d>1) ok++} END {exit bad || ok<10}'
+look shell output: every tree gained 2 or 3 logs after 7 days and most again after 100 days
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-VN-28 | Fruit trees: 40 weeks of growth stay sound: more logs and leaves, no bare branch, no leaf rotting away
+@group A
+@commands a pear, a peach and an apple tree with 72 x 72 blocks of room each, random ticks 40 times a week apart
+@pass each gains 40 to 125 logs and more leaves; no leaves are left at distance 7
+@fails FruitTreeGrowth.openEnd / touches (runs out of ends), leaf distances
+@jars creativedelight creativebrewing creativedevtools
+@tier T2
+@from alcohol/vineryport #28
+@family server/blocks/farming
+@feature vinery
+pace 0.05
+> gamerule doDaylightCycle false
+> forceload add 19984 20240 20079 20335
+sleep 4
+> fill 20000 -61 20256 20071 -61 20327 minecraft:grass_block
+> place feature fruitsdelight:tree/pear_tree 20036 -60 20292
+> cdevtest count 20000 -60 20256 20071 -11 20327 minecraft:birch_log
+capture G0 verb=count .*\bn=([1-9]\d*)
+> cdevtest count 20000 -60 20256 20071 -11 20327 fruitsdelight:pear_leaves
+capture L0 verb=count .*\bn=(\d+)
+> forceload add 20080 20240 20175 20335
+sleep 4
+> fill 20096 -61 20256 20167 -61 20327 minecraft:grass_block
+> place feature fruitsdelight:tree/peach_tree 20132 -60 20292
+> cdevtest count 20096 -60 20256 20167 -11 20327 minecraft:jungle_log
+capture G1 verb=count .*\bn=([1-9]\d*)
+> cdevtest count 20096 -60 20256 20167 -11 20327 fruitsdelight:peach_leaves
+capture L1 verb=count .*\bn=(\d+)
+> forceload add 20176 20240 20271 20335
+sleep 4
+> fill 20192 -61 20256 20263 -61 20327 minecraft:grass_block
+> place feature vinery:apple 20228 -60 20292
+> cdevtest count 20192 -60 20256 20263 -11 20327 vinery:apple_log
+capture G2 verb=count .*\bn=([1-9]\d*)
+> cdevtest count 20192 -60 20256 20263 -11 20327 vinery:apple_leaves
+capture L2 verb=count .*\bn=(\d+)
+repeat 41
+> time add 168000
+> cdevtest randomtick 20016 -60 20272 20055 -30 20311 2
+> cdevtest randomtick 20112 -60 20272 20151 -30 20311 2
+> cdevtest randomtick 20208 -60 20272 20247 -30 20311 2
+end
+> cdevtest count 20000 -60 20256 20071 -11 20327 minecraft:birch_log
+capture H0 verb=count .*\bn=(\d+)
+> cdevtest count 20000 -60 20256 20071 -11 20327 fruitsdelight:pear_leaves
+capture M0 verb=count .*\bn=(\d+)
+> cdevtest ages 20000 -60 20256 20071 -11 20327 fruitsdelight:pear_leaves prop=distance
+> cdevtest count 20096 -60 20256 20167 -11 20327 minecraft:jungle_log
+capture H1 verb=count .*\bn=(\d+)
+> cdevtest count 20096 -60 20256 20167 -11 20327 fruitsdelight:peach_leaves
+capture M1 verb=count .*\bn=(\d+)
+> cdevtest ages 20096 -60 20256 20167 -11 20327 fruitsdelight:peach_leaves prop=distance
+> cdevtest count 20192 -60 20256 20263 -11 20327 vinery:apple_log
+capture H2 verb=count .*\bn=(\d+)
+> cdevtest count 20192 -60 20256 20263 -11 20327 vinery:apple_leaves
+capture M2 verb=count .*\bn=(\d+)
+> cdevtest ages 20192 -60 20256 20263 -11 20327 vinery:apple_leaves prop=distance
+look the three distance histograms have no 7 (or a handful about to fall)
+shell echo "pear:{G0}:{H0}:{L0}:{M0} peach:{G1}:{H1}:{L1}:{M1} apple:{G2}:{H2}:{L2}:{M2}" | tr " " "\n" | awk -F: '{print; if ($3-$2<40 || $3-$2>125 || $5<=$4) bad=1} END {exit bad}'
+
+## SQ-VN-29 | Fruit trees: a branch takes nothing built: stone, planks and glass around a tree stay
+@group A
+@commands a pear and an orange tree with every air block around them filled with stone, 30 weeks of random ticks
+@pass the stone count does not change
+@fails FruitTreeGrowth.givesWay
+@jars creativedelight creativebrewing creativedevtools
+@tier T2
+@from alcohol/vineryport #28
+@family server/blocks/farming
+@feature vinery
+pace 0.1
+> gamerule doDaylightCycle false
+> forceload add 20000 20096 20031 20111
+sleep 3
+> fill 20000 -61 20096 20031 -61 20111 minecraft:grass_block
+> place feature fruitsdelight:tree/pear_tree 20008 -60 20104
+> place feature fruitsdelight:tree/orange_tree 20024 -60 20104
+> fill 20000 -60 20096 20031 -46 20111 minecraft:stone replace minecraft:air
+> cdevtest count 20000 -60 20096 20031 -46 20111 minecraft:stone
+capture S1 verb=count .*\bn=(\d+)
+repeat 30
+> time add 168000
+> cdevtest randomtick 20000 -60 20096 20031 -46 20111 2
+end
+> cdevtest count 20000 -60 20096 20031 -46 20111 minecraft:stone
+capture S2 verb=count .*\bn=(\d+)
+shell [ {S2} -ge {S1} ] && echo ok || { echo "NOT {S2} -ge {S1}"; exit 1; }
+> fill 20000 -60 20096 20031 -46 20111 minecraft:air
+
+## SQ-VN-30 | Fruit tree leaves drop a quarter of the saplings; other trees and every other drop as before
+@group A
+@commands loot of one leaf of each fruit tree 8,000 times, and of oak leaves
+@pass 55 to 150 saplings each (5 % x 0.25 = 100); oak 320 to 480 (5 %)
+@fails FruitTreeSaplingsModifier, glm_entries.json, a leaf table without a sapling
+@jars creativedelight creativebrewing creativedevtools
+@tier T2
+@from alcohol/vineryport #28
+@family server/blocks/farming
+@feature vinery
+pace 0.1
+> forceload add 20064 20096 20079 20111
+sleep 3
+> setblock 20068 -60 20100 vinery:apple_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Napple verb=loot state=.*vinery:apple_leaves.*vinery:apple_tree_sapling:(\d+)
+> setblock 20068 -60 20100 vinery:cherry_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Ncherry verb=loot state=.*vinery:cherry_leaves.*vinery:cherry_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:bayberry_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Nbayberry verb=loot state=.*fruitsdelight:bayberry_leaves.*fruitsdelight:bayberry_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:durian_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Ndurian verb=loot state=.*fruitsdelight:durian_leaves.*fruitsdelight:durian_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:fig_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Nfig verb=loot state=.*fruitsdelight:fig_leaves.*fruitsdelight:fig_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:hawberry_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Nhawberry verb=loot state=.*fruitsdelight:hawberry_leaves.*fruitsdelight:hawberry_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:kiwi_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Nkiwi verb=loot state=.*fruitsdelight:kiwi_leaves.*fruitsdelight:kiwi_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:lychee_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Nlychee verb=loot state=.*fruitsdelight:lychee_leaves.*fruitsdelight:lychee_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:mango_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Nmango verb=loot state=.*fruitsdelight:mango_leaves.*fruitsdelight:mango_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:mangosteen_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Nmangosteen verb=loot state=.*fruitsdelight:mangosteen_leaves.*fruitsdelight:mangosteen_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:orange_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Norange verb=loot state=.*fruitsdelight:orange_leaves.*fruitsdelight:orange_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:peach_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Npeach verb=loot state=.*fruitsdelight:peach_leaves.*fruitsdelight:peach_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:pear_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Npear verb=loot state=.*fruitsdelight:pear_leaves.*fruitsdelight:pear_sapling:(\d+)
+> setblock 20068 -60 20100 fruitsdelight:persimmon_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Npersimmon verb=loot state=.*fruitsdelight:persimmon_leaves.*fruitsdelight:persimmon_sapling:(\d+)
+> setblock 20068 -60 20100 minecraft:oak_leaves[persistent=false,distance=1]
+> cdevtest loot 20068 -60 20100 rolls=8000
+capture Noak verb=loot state=.*minecraft:oak_leaves.*minecraft:oak_sapling:(\d+)
+shell echo "apple:{Napple} cherry:{Ncherry} bayberry:{Nbayberry} durian:{Ndurian} fig:{Nfig} hawberry:{Nhawberry} kiwi:{Nkiwi} lychee:{Nlychee} mango:{Nmango} mangosteen:{Nmangosteen} orange:{Norange} peach:{Npeach} pear:{Npear} persimmon:{Npersimmon}" | tr " " "\n" | awk -F: '{print; if ($2<55 || $2>150) bad=1} END {exit bad}'
+shell [ {Noak} -ge 320 -a {Noak} -le 480 ] && echo ok || { echo "NOT {Noak} -ge 320 -a {Noak} -le 480"; exit 1; }
+> setblock 20068 -60 20100 minecraft:air
+
+## SQ-VN-31 | Fruit tree settings: a tree switched off stands still and keeps its saplings, largestSize stops a tree
+@group A
+@commands pear = false and largestSize = 8, restart; a pear, an orange and a persimmon tree, 6 weeks of random ticks; loot of a pear leaf
+@pass the pear keeps its logs and gives 320 to 480 saplings of 8,000; the orange stops at 8 logs; the persimmon (over 8 from the start) gains none
+@fails FruitTrees.build (read at server start), FruitTreeGrowth largestSize
+@jars creativedelight creativebrewing creativedevtools
+@tier T2
+@from alcohol/vineryport #28
+@family server/blocks/farming
+@feature vinery
+pace 0.1
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml fruit_tree_growth.trees pear false
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml fruit_tree_growth largestSize 8
+restart
+> gamerule doDaylightCycle false
+> forceload add 20128 20096 20223 20127
+sleep 4
+> fill 20128 -61 20096 20223 -61 20127 minecraft:grass_block
+> place feature fruitsdelight:tree/pear_tree 20144 -60 20112
+> cdevtest count 20128 -60 20096 20159 -20 20127 minecraft:birch_log
+capture P0 verb=count .*\bn=([1-9]\d*)
+> place feature fruitsdelight:tree/orange_tree 20176 -60 20112
+> cdevtest count 20160 -60 20096 20191 -20 20127 minecraft:oak_log
+capture P1 verb=count .*\bn=([1-9]\d*)
+> place feature fruitsdelight:tree/persimmon_tree 20208 -60 20112
+> cdevtest count 20192 -60 20096 20223 -20 20127 minecraft:spruce_log
+capture P2 verb=count .*\bn=([1-9]\d*)
+repeat 6
+> time add 168000
+> cdevtest randomtick 20128 -60 20096 20159 -20 20127 3
+> cdevtest randomtick 20160 -60 20096 20191 -20 20127 3
+> cdevtest randomtick 20192 -60 20096 20223 -20 20127 3
+end
+> cdevtest count 20128 -60 20096 20159 -20 20127 minecraft:birch_log
+capture Q0 verb=count .*\bn=(\d+)
+> cdevtest count 20160 -60 20096 20191 -20 20127 minecraft:oak_log
+capture Q1 verb=count .*\bn=(\d+)
+> cdevtest count 20192 -60 20096 20223 -20 20127 minecraft:spruce_log
+capture Q2 verb=count .*\bn=(\d+)
+shell [ {Q0} -eq {P0} -a {Q1} -eq 8 -a {Q2} -eq {P2} ] && echo ok || { echo "NOT {Q0} -eq {P0} -a {Q1} -eq 8 -a {Q2} -eq {P2}"; exit 1; }
+> setblock 20130 -60 20098 fruitsdelight:pear_leaves[persistent=false,distance=1]
+> cdevtest loot 20130 -60 20098 rolls=8000
+capture R verb=loot .*fruitsdelight:pear_sapling:(\d+)
+shell [ {R} -ge 320 -a {R} -le 480 ] && echo ok || { echo "NOT {R} -ge 320 -a {R} -le 480"; exit 1; }
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml fruit_tree_growth.trees pear true
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml fruit_tree_growth largestSize 0
+restart

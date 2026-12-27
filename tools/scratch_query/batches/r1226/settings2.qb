@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1226 (2026-12-26), feature_tests.csv FT02: the settings a player changes come back on a fresh install. Three client
+# starts on one server world and one game folder: settings1.qb, then settings_fresh.sh GAME, settings2.qb, settings3.qb.
+
+@@section 1
+@@title r1226 settings, second start: fresh install, restore
+@@family client/screens/pack
+@@feature fixes_compat
+@@jars creativecommon
+@@phase client
+@@date 2026-12-26
+@@reviewed 2026-12-26
+
+## CQ-PLU-09 | Settings, second start with a fresh install: the restore question brings the copy back
+@client true
+@commands the answers file is gone and jump is back on Space; join, click "Restore the saved settings", then "Later"
+@pass the restore question, then "Restart the game"
+@fails PlayerSettingsClient.onOffer / onPart, SettingsBundle.stage
+@from releases #6
+do {"wait": "screen:PlayerSettingsScreen"}
+do {"wait": 20}
+do {"screen_info": true, "expect": "Restore your settings"}
+shot restore
+do {"click_widget": "Restore the saved settings"}
+do {"wait": 60}
+do {"screen_info": true, "expect": "Restart the game"}
+shot restart
+do {"click_widget": "Later"}
+cli:expect files wait for the next start
+look restore: question with the time of the copy, two buttons; restart: the file count, "Close game" and "Later"

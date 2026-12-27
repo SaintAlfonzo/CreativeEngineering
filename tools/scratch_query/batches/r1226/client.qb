@@ -1,0 +1,217 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1226 (2026-12-26, plan_1.4.0_setup.md follow-up): client looks and tooltips.
+
+@@section 1
+@@title r1226 client: drink rows, food warmth lines, whale oil cauldron, grown trees
+@@family client/tooltips/food
+@@feature food
+@@phase client
+@@date 2026-12-26
+@@reviewed 2026-12-26
+@@jars creativecommon creativedelight creativebrewing creativeatmosphere solraspberrypie creativedevtools
+
+## CQ-DRK-04 | Drinks show no hunger; the few that fill show shanks, and saturation only where there is some
+@group client
+@client true
+@commands tooltip text and hovers of teas, juice, wine, egg nog, hot chocolate
+@pass tea, juice and wine: no food icons; Egg Grog and Dread Nog: 2 shanks (4 hunger), no saturation; hot chocolate: 1 shank and saturation
+@fails drinks.js, alcohol_drinks.js, FoodRow, AppleSkinTooltipRendererMixin
+@from alcohol/brewin-port #4
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "black tea", "expect": "farmersrespite:black_tea"}
+do {"wait": 20}
+shot tea hover=jei:farmersrespite:black_tea
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "melon juice", "expect": "farmersdelight:melon_juice"}
+do {"wait": 20}
+shot juice hover=jei:farmersdelight:melon_juice
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "lilitu wine", "expect": "vinery:lilitu_wine"}
+do {"wait": 20}
+shot wine hover=jei:vinery:lilitu_wine
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "egg grog", "expect": "brewinandchewin:egg_grog"}
+do {"wait": 20}
+shot egg_grog hover=jei:brewinandchewin:egg_grog
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "dread nog", "expect": "brewinandchewin:dread_nog"}
+do {"wait": 20}
+shot dread_nog hover=jei:brewinandchewin:dread_nog
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "hot cocoa", "expect": "farmersdelight:hot_cocoa"}
+do {"wait": 20}
+shot hot_chocolate hover=jei:farmersdelight:hot_cocoa
+look tea, juice, wine: no shank and no saturation icon; egg_grog, dread_nog: two whole shanks in the normal brown, no green, no saturation row; hot_chocolate: shanks and saturation
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-HH-107 | Hearth and Harvest wines: "Intoxicating Drink", no food icons
+@group client
+@client true
+@commands tooltip text of Blueberry Wine, Lemon Wine, Moonshine
+@pass each has "Intoxicating Drink", none "Disgusting Snack"
+@fails alcohol_drinks.js
+@from alcohol/brewin-port #4, temperature #174 (replaces CQ-HH-102)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "hearthandharvest:blueberry_wine", "expect": "Intoxicating Drink", "reject": "Disgusting Snack"}
+do {"tooltip_text": "hearthandharvest:lemon_wine", "expect": "Intoxicating Drink", "reject": "Disgusting Snack"}
+do {"tooltip_text": "hearthandharvest:moonshine", "expect": "Intoxicating Drink", "reject": "Disgusting Snack"}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "moonshine", "expect": "hearthandharvest:moonshine"}
+do {"wait": 20}
+shot moonshine hover=jei:hearthandharvest:moonshine
+look moonshine: no shank icons
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-CSW-251 | Food warmth lines name the change and its limit
+@group client
+@client true
+@feature cold_sweat
+@commands tooltip text of a warm meal, a cold one, a spicy one and the Soul Sprout
+@pass warm "When consumed: +15 body temp, up to 65 (3:00)", cold "-15 ... down to 35", Soul Sprout "toward 67.5 (0:15)"; no Cold Sweat line of its own
+@fails TempTooltips, TempTooltip, SproutTooltip, clothing_tooltips.js
+@from temperature #174
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "farmersdelight:beef_stew", "expect": "When consumed: \\+15 body temp, up to 65 \\(3:00\\)"}
+do {"tooltip_text": "farmersdelight:melon_popsicle", "expect": "When consumed: -15 body temp, down to 35 \\(3:00\\)"}
+do {"tooltip_text": "cold_sweat:soul_sprout", "expect": "body temp toward 67\\.5 \\(0:15\\)"}
+do {"tooltip_text": "delightful:coconut_curry", "expect": "Spicy"}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "beef stew", "expect": "farmersdelight:beef_stew"}
+do {"wait": 20}
+shot stew hover=jei:farmersdelight:beef_stew
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "soul sprout", "expect": "cold_sweat:soul_sprout"}
+do {"wait": 20}
+shot sprout hover=jei:cold_sweat:soul_sprout
+look stew: one line, the number in the warm color; sprout: one line, no second Cold Sweat line
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-FO-80 | Whale oil cauldron: 3 Blubber heights, 3 oil heights; JEI pages of Whale Oil and Blubber
+@absent hearthandharvest:whale_oil_cauldron
+@group client
+@client true
+@commands seven cauldrons on campfires, one shot; JEI pages
+@pass every state has its model; JEI shows the cauldron route only
+@fails hearth member blockstates/models, jei_info.js, cauldronBoiling
+@from dairy-fats-and-batter #4
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 99000 0 99015 15
+do {"wait": 20}
+> fill 99000 120 0 99015 128 15 minecraft:air
+> fill 99000 119 0 99015 119 15 minecraft:smooth_stone
+> tp @s 99000.5 122 1.5 0 30
+do {"wait": "chunks"}
+> fill 99001 120 6 99013 120 6 minecraft:campfire[lit=true]
+> setblock 99001 121 6 hearthandharvest:whale_oil_cauldron[level=1,oil=false]
+> setblock 99003 121 6 hearthandharvest:whale_oil_cauldron[level=2,oil=false]
+> setblock 99005 121 6 hearthandharvest:whale_oil_cauldron[level=3,oil=false]
+> setblock 99007 121 6 hearthandharvest:whale_oil_cauldron[level=3,oil=true]
+> setblock 99009 121 6 hearthandharvest:whale_oil_cauldron[level=2,oil=true]
+> setblock 99011 121 6 hearthandharvest:whale_oil_cauldron[level=1,oil=true]
+> setblock 99013 121 6 hearthandharvest:sap_cauldron
+do [{"look": {"from": "99007.5 124 2.5", "at": "99007.5 121 6.5"}}, {"wait": 20}]
+shot cauldrons
+do {"screen": "jei_recipes:hearthandharvest:whale_oil"}
+do {"wait": 20}
+shot whale_oil_page
+do [{"screen": "close"}, {"wait": 3}]
+do {"screen": "jei_uses:hearthandharvest:blubber"}
+do {"wait": 20}
+shot blubber_page
+do [{"screen": "close"}, {"wait": 3}]
+> fill 99000 119 0 99015 122 15 minecraft:air
+> forceload remove 99000 0 99015 15
+reject Unknown block type|Unknown item|could not
+look cauldrons, left to right: Blubber at 3 heights, then oil at 3 falling heights, each with bubbles over the fire, then the sap cauldron; no missing texture. whale_oil_page: the boiling recipe or the info text, no Cooking Pot and no mixer recipe
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-VN-04 | An apple tree after 8 weeks of growth beside a new one
+@group client
+@client true
+@feature vinery
+@family client/world/farming
+@commands two placed apple trees, one gets 8 times 7 days of random ticks
+@pass LOOK
+@fails trees/FruitTreeGrowth
+@from alcohol/vineryport #28
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 99100 0 99147 31
+do {"wait": 20}
+> tp @s 99124.5 90 -18.5 0 10
+do {"wait": "chunks"}
+> fill 99100 79 0 99147 79 31 minecraft:grass_block
+> fill 99100 80 0 99147 95 15 minecraft:air
+> fill 99100 80 16 99147 95 31 minecraft:air
+> place feature vinery:apple 99108 80 10
+> place feature vinery:apple 99130 80 10
+do {"wait": 40}
+> time add 7d
+> cdevtest randomtick 99120 80 0 99142 100 22 60
+do {"wait": 10}
+> time add 7d
+> cdevtest randomtick 99120 80 0 99142 100 22 60
+do {"wait": 10}
+> time add 7d
+> cdevtest randomtick 99120 80 0 99142 100 22 60
+do {"wait": 10}
+> time add 7d
+> cdevtest randomtick 99120 80 0 99142 100 22 60
+do {"wait": 10}
+> time add 7d
+> cdevtest randomtick 99120 80 0 99142 100 22 60
+do {"wait": 10}
+> time add 7d
+> cdevtest randomtick 99120 80 0 99142 100 22 60
+do {"wait": 10}
+> time add 7d
+> cdevtest randomtick 99120 80 0 99142 100 22 60
+do {"wait": 10}
+> time add 7d
+> cdevtest randomtick 99120 80 0 99142 100 22 60
+do {"wait": 10}
+do [{"look": {"from": "99119.5 90 -14.5", "at": "99119.5 85 10.5"}}, {"wait": 20}]
+shot trees
+> fill 99100 79 0 99147 90 15 minecraft:air
+> fill 99100 79 16 99147 90 31 minecraft:air
+> fill 99100 91 0 99147 104 31 minecraft:air
+> forceload remove 99100 0 99147 31
+reject Unknown or incomplete command|Incorrect argument for command
+look trees: left a new apple tree, right one 8 weeks old: more branches with leaves and no bare log ends, still looks like a tree
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
