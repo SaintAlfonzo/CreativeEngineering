@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Run r1226 (2026-12-26), feature_tests.csv FT02: the settings a player changes come back on a fresh install. Three client
-# starts on one server world and one game folder: settings1.qb, then settings_fresh.sh GAME, settings2.qb, settings3.qb.
+# starts on one server world and one game folder (client_run.sh settings).
 
 @@section 1
 @@title r1226 settings, first start: change a key, save
@@ -13,6 +13,7 @@
 
 ## CQ-PLU-08 | Settings, first start: the changed key is in the server's copy
 @client true
+@group client (pair)
 @commands jump is on J in options.txt before the start; join, click "Save them here"
 @pass the zip on the server holds jump on J
 @fails SettingsBundle.collect, PlayerSettingsClient.upload

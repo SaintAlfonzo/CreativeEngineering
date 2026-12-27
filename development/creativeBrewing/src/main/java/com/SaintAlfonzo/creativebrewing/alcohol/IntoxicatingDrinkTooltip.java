@@ -25,10 +25,11 @@ import java.util.List;
 
 /**
  * Quark's food tooltip ends with a saturation word ("Light Snack", or "Disgusting Snack" when a food effect is
- * harmful): one of six buckets of saturation x nutrition x 2, so no food value can give a word of its own. Every
- * alcoholic drink (alcohol.md 11: hunger 1, saturation 0, hidden Intoxication) lands in the lowest bad bucket with
- * rotten flesh and raw chicken. This listener runs after Quark's and replaces that word with "Intoxicating Drink" on
- * any food whose effects hold Brewin' and Chewin's Intoxication. Client only; {@code [alcohol] quarkLine}.
+ * harmful): one of six buckets of saturation x nutrition x 2, so no food value can give a word of its own. An
+ * alcoholic drink with hunger (alcohol.md 11) lands in the lowest bad bucket with rotten flesh and raw chicken, and
+ * Quark writes no word at all on one without hunger, which most are. This listener runs after Quark's and shows
+ * "Intoxicating Drink" on any food whose effects hold Brewin' and Chewin's Intoxication: in place of Quark's word, or
+ * under the name when there is none. Client only; {@code [alcohol] quarkLine}.
  */
 @Mod.EventBusSubscriber(modid = CreativeBrewing.MOD_ID, value = Dist.CLIENT)
 public final class IntoxicatingDrinkTooltip {
@@ -49,14 +50,16 @@ public final class IntoxicatingDrinkTooltip {
 		FoodProperties food = stack.getItem().getFoodProperties();
 		if (food == null || !intoxicating(food)) return;
 		List<Either<FormattedText, TooltipComponent>> elements = event.getTooltipElements();
+		Either<FormattedText, TooltipComponent> line = Either.left(
+				Component.translatable("tooltip.creativebrewing.intoxicating_drink").withStyle(ChatFormatting.GRAY));
 		for (int i = 0; i < elements.size(); i++) {
 			Either<FormattedText, TooltipComponent> element = elements.get(i);
 			if (element.left().isEmpty()) continue;
 			if (!isQuarkSaturation(element.left().get())) continue;
-			elements.set(i, Either.left(Component.translatable("tooltip.creativebrewing.intoxicating_drink")
-					.withStyle(ChatFormatting.GRAY)));
+			elements.set(i, line);
 			return;
 		}
+		elements.add(Math.min(1, elements.size()), line);
 	}
 
 	static boolean isQuarkSaturation(FormattedText text) {

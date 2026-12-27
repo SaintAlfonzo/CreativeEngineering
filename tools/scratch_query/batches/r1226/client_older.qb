@@ -110,14 +110,17 @@ do {"wait": "chunks"}
 > fill 12096 101 12128 12111 106 12143 minecraft:air
 > setblock 12100 101 12134 minecraft:campfire[lit=true]
 > setblock 12100 102 12134 farmersrespite:kettle
-> item replace entity @s hotbar.0 with minecraft:potion{Potion:"minecraft:water"} 3
+> item replace entity @s hotbar.0 with minecraft:potion{Potion:"minecraft:water"} 1
+> item replace entity @s hotbar.2 with minecraft:potion{Potion:"minecraft:water"} 1
+> item replace entity @s hotbar.3 with minecraft:potion{Potion:"minecraft:water"} 1
 > item replace entity @s hotbar.1 with minecraft:glass_bottle 2
 do {"slot": 0}
 do {"look": {"from": "12100 104 12132", "at": "12100 101.8 12134"}}
-do [{"use": "block"}, {"use": "block"}, {"use": "block"}]
+do [{"use": "block"}, {"wait": 10}, {"slot": 2}, {"use": "block"}, {"wait": 10}, {"slot": 3}, {"use": "block"}, {"wait": 10}]
 > cdevtest tank 12100 102 12134
 do {"slot": 1}
 do {"use": "block"}
+do {"wait": 10}
 > cdevtest tank 12100 102 12134
 shot kettle_wthit
 do {"slot": 8}

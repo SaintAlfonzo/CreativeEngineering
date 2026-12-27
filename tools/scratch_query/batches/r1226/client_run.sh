@@ -16,9 +16,14 @@ settings)
 	bash tools/scratch_query/prep_srv.sh "$R/set" r1226set A > "$R/set.prep.log" 2>&1 || { tail -3 "$R/set.prep.log"; exit 1; }
 	for n in 1 2 3; do
 		settle || exit 1
-		[ $n = 1 ] && bash "$B/settings_fresh.sh" "$G" change
-		[ $n = 2 ] && bash "$B/settings_fresh.sh" "$G" fresh
-		python3 tools/scratch_query/qrun.py pair "$R/set" "$G" "$B/settings$n.qb" "$R/set${n}_res" --drop "DistantHorizons*" > "$R/set$n.out" 2>&1 < /dev/null
+		# the launcher wipes config/ and options.txt before each start (a fresh install): start 1 gets the changed key,
+		# start 3 keeps what start 2 left for it
+		case $n in
+			1) X=(--option key_key.jump=key.keyboard.j) ;;
+			2) X=() ;;
+			3) X=(--keep config/creativecommon/restore_pending --keep config/creativecommon/player_settings.csv) ;;
+		esac
+		python3 tools/scratch_query/qrun.py pair "$R/set" "$G" "$B/settings$n.qb" "$R/set${n}_res" --drop "DistantHorizons*" "${X[@]}" > "$R/set$n.out" 2>&1 < /dev/null
 		echo "$(date +%H:%M) settings$n rc=$?"; grep -E '^\S+ \.\.\. ' "$R/set$n.out" | cut -c1-260
 	done ;;
 esac

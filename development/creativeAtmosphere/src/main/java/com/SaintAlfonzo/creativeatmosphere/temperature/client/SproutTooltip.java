@@ -17,7 +17,7 @@ final class SproutTooltip {
 
 	private SproutTooltip() {}
 
-	/** GatherComponents, LOW: after Cold Sweat's own listener. */
+	/** GatherComponents, LOWEST and registered last (TempClient): after Cold Sweat's own LOWEST listener. */
 	static void gather(RenderTooltipEvent.GatherComponents event) {
 		if (!TempTooltip.isSoulSprout(event.getItemStack())) return;
 		event.getTooltipElements().removeIf(SproutTooltip::coldSweatFood);

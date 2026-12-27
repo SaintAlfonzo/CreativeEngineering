@@ -1623,7 +1623,9 @@ reads "Intoxicating Drink".
   and a lang override of any bucket renames every other food in it), so the listener runs after Quark's on
   `RenderTooltipEvent.GatherComponents` and swaps that word for "Intoxicating Drink" (gray, lang key
   `tooltip.creativeengineering.intoxicating_drink`) on any food whose effects hold Intoxication: the drink list in
-  `global.alcohol` stays the single source. The earlier KubeJS rename of the effect line (`alcohol_tooltip.js`,
+  `global.alcohol` stays the single source. Most drinks have no hunger since 2026-12-26 and Quark writes no word on
+  such food, so the listener then adds the line itself, under the name (found by CQ-AL-01 and CQ-HH-107, run r1226k).
+  The earlier KubeJS rename of the effect line (`alcohol_tooltip.js`,
   "Intoxicating Drink (m:ss)") is retired so the two lines don't repeat each other: the effect line reads
   "Intoxication (m:ss)" like every other food effect. Not renamed: the keg tank and JEI Fermenting tooltips (8.2),
   the effect itself (HUD, JEED).

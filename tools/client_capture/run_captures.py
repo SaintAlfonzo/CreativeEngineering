@@ -12,6 +12,7 @@ running the cdevcapture driver -> crop.py -> test_captures/judgement/<run>/ for 
     run_captures.py serve [--game DIR] [--join HOST:PORT] [--ownsrv PID] [--jar PATH]... [--world NAME]
                           [--drop GLOB]... [--config FILE:SECTION:KEY=VALUE]... [--display real|xvfb] [--bare] [--dh]
                           [--world-src DIR] [--option KEY=VALUE]... [--file SRC=RELPATH]...
+                          [--keep RELPATH]...
                                                            --drop: unlink matching jars from GAME/mods; --config: set
                                                            a toml key in GAME (VALUE is raw toml); both per launch;
                                                            --world-src: copy DIR to GAME/saves/NAME once and keep
@@ -20,6 +21,9 @@ running the cdevcapture driver -> crop.py -> test_captures/judgement/<run>/ for 
                                                            capture defaults (renderDistance=32 for perf captures);
                                                            --file: copy SRC over GAME/RELPATH after setup (an older
                                                            pack script for an A/B pass)
+                                                           --keep: GAME/RELPATH survives the setup, which else
+                                                           wipes config/ (a feature that hands files to the next
+                                                           start)
                                                            --bare: no pack kubejs/, config/, defaultconfigs/ or
                                                            resourcepacks/ (reduced-set rows, with --drop)
                                                            --dh: keep Distant Horizons (off by default), for
@@ -53,6 +57,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -279,11 +284,22 @@ def toml_value(v):
 	return json.dumps(v)
 
 
-def prepare_game(game, jars=(), fresh_config=False, client_config=None, world=None, world_src=None, options=None):
+def prepare_game(game, jars=(), fresh_config=False, client_config=None, world=None, world_src=None, options=None, keep=()):
 	"""eval_client setup + capture specifics. Returns {jar name: md5} of our jars in GAME/mods."""
 	import eval_client
+	held = tempfile.mkdtemp(prefix="ce_keep_")
+	kept = [r for r in keep if os.path.exists(os.path.join(game, r))]
+	for i, r in enumerate(kept):
+		shutil.move(os.path.join(game, r), os.path.join(held, str(i)))
 	with contextlib.redirect_stdout(io.StringIO()):
 		eval_client.setup(game)
+	for i, r in enumerate(kept):
+		dst = os.path.join(game, r)
+		os.makedirs(os.path.dirname(dst), exist_ok=True)
+		if os.path.isdir(dst):
+			shutil.rmtree(dst)
+		shutil.move(os.path.join(held, str(i)), dst)
+	os.rmdir(held)
 	for s in ("kubejs/client_scripts/zz_perfeval_fps.js", "kubejs/server_scripts/zz_perfeval_drive.js"):
 		p = os.path.join(game, s)
 		if os.path.exists(p):
@@ -555,7 +571,7 @@ def serve(a):
 	chan_dir = os.path.join(game, "cdev_channel")
 	shutil.rmtree(chan_dir, ignore_errors=True)
 	prepare_game(game, jars, world=None if join else world, fresh_config=bare, world_src=opt(a, "--world-src"),
-				 options=opts(a, "--option"))
+				 options=opts(a, "--option"), keep=opts(a, "--keep"))
 	if bare:
 		make_bare(game)
 	apply_client_changes(game, drops, configs)

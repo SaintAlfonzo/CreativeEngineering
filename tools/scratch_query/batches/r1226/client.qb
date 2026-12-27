@@ -83,15 +83,15 @@ do {"macro": "clean_shot_end"}
 @client true
 @feature cold_sweat
 @commands tooltip text of a warm meal, a cold one, a spicy one and the Soul Sprout
-@pass warm "When consumed: +15 body temp, up to 65 (3:00)", cold "-15 ... down to 35", Soul Sprout "toward 67.5 (0:15)"; no Cold Sweat line of its own
+@pass warm "When consumed: +15 body temp, up to +15 (3:00)", cold "-15 ... down to -15", Soul Sprout "toward +17.5 (0:15)" (the pack client unit PLUS_MINUS: distance from comfortable; 65, 35 and 67.5 on the 0 to 100 scale); no Cold Sweat line of its own
 @fails TempTooltips, TempTooltip, SproutTooltip, clothing_tooltips.js
 @from temperature #174
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot"}
 do {"wait": "jei"}
-do {"tooltip_text": "farmersdelight:beef_stew", "expect": "When consumed: \\+15 body temp, up to 65 \\(3:00\\)"}
-do {"tooltip_text": "farmersdelight:melon_popsicle", "expect": "When consumed: -15 body temp, down to 35 \\(3:00\\)"}
-do {"tooltip_text": "cold_sweat:soul_sprout", "expect": "body temp toward 67\\.5 \\(0:15\\)"}
+do {"tooltip_text": "farmersdelight:beef_stew", "expect": "When consumed: \\+15 body temp, up to \\+15 \\(3:00\\)"}
+do {"tooltip_text": "farmersdelight:melon_popsicle", "expect": "When consumed: -15 body temp, down to -15 \\(3:00\\)"}
+do {"tooltip_text": "cold_sweat:soul_sprout", "expect": "body temp toward \\+17\\.5 \\(0:15\\)"}
 do {"tooltip_text": "delightful:coconut_curry", "expect": "Spicy"}
 do {"screen": "inventory"}
 do {"wait": 10}
@@ -210,7 +210,7 @@ shot trees
 > fill 99100 91 0 99147 104 31 minecraft:air
 > forceload remove 99100 0 99147 31
 reject Unknown or incomplete command|Incorrect argument for command
-look trees: left a new apple tree, right one 8 weeks old: more branches with leaves and no bare log ends, still looks like a tree
+look trees (camera south, so the grown one is on the left): wider than the new one on the right, more branches with leaves and no bare log ends, still looks like a tree
 do {"jei_search": ""}
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot_end"}
@@ -231,8 +231,8 @@ do {"tooltip_text": "wardrobe:hat_helmet", "expect": "\\[no temperature effect\\
 do {"tooltip_text": "dragonloot:dragon_helmet", "expect": "\\[immune to temperature\\]"}
 do {"tooltip_text": "felsic_gear:felsic_helmet", "expect": "\\[\\d+% less cold below [-+]?[\\d.]+\\S*\\]"}
 do {"tooltip_text": "minecraft:white_wool", "expect": "Sewn into armor, per piece: \\[\\+[\\d.]+\\S* body temp while colder than [-+]?[\\d.]+\\S*\\]"}
-do {"tooltip_text": "brewinandchewin:creamy_onion_soup", "expect": "When consumed: \\["}
-do {"tooltip_text": "creativedelight:cherry_smoothie", "expect": "When consumed: \\["}
+do {"tooltip_text": "brewinandchewin:creamy_onion_soup", "expect": "When consumed: \\+15 body temp, up to"}
+do {"tooltip_text": "creativedelight:cherry_smoothie", "expect": "When consumed: -15 body temp, down to"}
 do {"tooltip": "minecraft:iron_helmet"}
 shot tooltip_iron_helmet
 do {"tooltip": "minecraft:white_wool"}

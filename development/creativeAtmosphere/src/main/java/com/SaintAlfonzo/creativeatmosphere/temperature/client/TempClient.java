@@ -20,7 +20,9 @@ public final class TempClient {
 		modBus.addListener(FrostLayer::registerLayers);
 		// Sticky drips and sticky fluid fog (CS-164, row temperature #74)
 		modBus.addListener(StickyClient::registerOverlay);
-		MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOW, SproutTooltip::gather);
+		// LOWEST as Cold Sweat's own listener, and registered in client setup, so it runs after that one
+		modBus.addListener((net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(() ->
+				MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, SproutTooltip::gather)));
 		MinecraftForge.EVENT_BUS.addListener(StickyClient::onClientTick);
 		MinecraftForge.EVENT_BUS.addListener(StickyClient::onFog);
 		MinecraftForge.EVENT_BUS.addListener(StickyClient::onFogColor);
