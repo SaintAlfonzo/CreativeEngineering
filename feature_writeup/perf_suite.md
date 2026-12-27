@@ -208,7 +208,7 @@ PT05 100 arrows a second (five repeating command blocks) into a 9x9x9 web block;
 (one `pbot path` target, so a line, not circles); PT99 switches the system back on. Budget: each `a` minus its `b`
 under 0.5 ms mean tick time. Run: `perf_suite.py run passthrough pt1` (about 40 min), queue row SQ-PTH-28.
 
-### 5.2 Loot piles (IP, built 2026-12-27, not run)
+### 5.2 Loot piles (IP, built and run 2026-12-27: ip1, results in [plan_item_piles.md](plan_item_piles.md))
 
 Plan `tools/perf/suite/plans/lootpiles.py` for [plan_item_piles.md](plan_item_piles.md): before and after on one jar, the
 `[perf.loot_piles]` switches set by `/cdevbench lootpiles`. IP00 baseline; IP01 2,048 resting stacks (off, each switch

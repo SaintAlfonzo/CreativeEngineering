@@ -47,12 +47,32 @@ ticks by entity id. An item found stuck is checked every tick until it is free.
 |---|---|---|---|---|---|
 | 1 | `performance-and-server #61` (A), `performance-and-server #62` (B) | agent | 2026-12-27 | not run | none |
 | 2 | `performance-and-server #63` (C) | agent | 2026-12-27 | not run | none |
-| 3 | all three: perf suite plan `lootpiles` ([perf_suite.md](perf_suite.md) 5.2), then IP-66 to IP-70 | agent | plan ready | queued | owner starts the run |
+| 3 | all three: perf suite plan `lootpiles` ([perf_suite.md](perf_suite.md) 5.2), then IP-66 to IP-70 | agent | plan ready | perf run ip1 done 2026-12-27; IP-66 to IP-70 not run | none |
 
 Expected, from the profile and not measured: A up to 12 ms, B about 5 ms, C a few ms; 40 ms down to about 20 to 23 ms.
+
+## Result (run ip1, 2026-12-27, 17 windows, no failure)
+
+Mean tick time in ms, one jar, switches off and on; the empty scene takes 11.3. "Pile cost" is the mean minus the empty scene
+(harvest and trees: the quiet window after the work minus the one before it).
+
+| Scene | Off | On | Pile cost off | Pile cost on | Change |
+|---|---|---|---|---|---|
+| IP01 2,048 resting stacks over 64 x 64 | 30.1 (repeat 30.1) | 24.0 | 18.8 | 12.7 | -33% |
+| IP02 1,024 stacks in 8 x 4 blocks | 26.5 | 16.9 | 15.2 | 5.6 | -63% |
+| IP03 512 stacks in water | 16.9 | 14.5 | 5.6 | 3.2 | -42% |
+| IP04 2,048 stacks, 48 boats, 16 shulkers | 34.4 | 25.7 | 23.1 | 14.4 | -38% |
+| IP05 hoe harvest of 4,096 wheat | 38.9 | 29.6 | 39.0 | 26.7 | -31% |
+| IP06 50 trees felled | 20.2 | 18.1 | 14.7 | 10.6 | -28% |
+
+- Harvest: 18.8 -> 20 ticks per second, ticks over 50 ms 401 -> 13.
+- Each switch alone on IP01: A -4.1 ms, B -4.0 ms, C -0.4 ms. A and B overlap (B also spares the entity half).
+- Less than expected: the estimate was 40 -> 20 to 23 ms after a harvest, measured 39 -> 27.
+- What is left with all on (profile of IP05, about): water and lava checks with ItemPhysic 8 ms, movement 5, stuck check 2.7.
 
 ## Running changes
 
 - 2026-12-27: plan written; nothing built.
 - 2026-12-27: A, B, C and their switches built and installed (Creative Atmosphere, Creative Devtools); perf plan `lootpiles` written and
   dry-run. Not booted yet.
+- 2026-12-27 11:28 to 11:57: perf run ip1 (first boot with the fixes: no mixin or script error from them). Results above.

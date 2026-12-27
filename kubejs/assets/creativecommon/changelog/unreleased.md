@@ -334,6 +334,7 @@
 - **Fixed:** Players moving or flying into land that is still generating no longer stall the server for seconds.
 - **Fixed:** Starting a second /reload before the first was done could crash the server.
 - **Fixed:** Servers free the memory of unloaded chunks while no player is online [kept it until a player joined].
+- **Changed:** Large piles of dropped items cost the server about a third less time, dense piles over half less.
 
 ## Food and Farming Fixes <!-- icon: minecraft:cooked_beef -->
 
