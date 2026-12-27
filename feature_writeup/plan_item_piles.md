@@ -18,19 +18,20 @@ water and lava checks with ItemPhysic's hooks (ours included) 22%, movement 21%,
 |---|---|---|---|---|
 | R1 | "fix a, b, c (slow down the checks)" | Build all three; all three run their checks less often, A included | 2026-12-27 | AskUserQuestion |
 | R2 | wait between checks | A resting item waits at most 4 ticks (0.2 s) | 2026-12-27 | AskUserQuestion |
+| R3 | "build it, queue a perf test with the before and after of these fixes, and build config switches to enable/disable these" | One switch per fix; before and after measured on one jar by the switches | 2026-12-27 | chat |
 
 ## Design
 
-All three live in Creative Atmosphere, which owns the dropped-item physics (agent default, unconfirmed).
-`creativeatmosphere-common.toml` gets `[itemPhysics] restingCheckTicks = 4` (1 = every tick, the old behavior) and
-`collidableOnly = true` (agent default, unconfirmed).
+All three live in Creative Atmosphere, which owns the dropped-item physics. Switches, defaults and code:
+[item_physics.md](item_physics.md) 11 (`[perf.loot_piles]` `collidableOnly` = A, `restingChecks` = B and the wait of A's
+stuck check, `cachedRules` = C, `checkTicks` = 4).
 
-**Resting item** (agent default, unconfirmed): speed close to zero and position unchanged since its last check.
+**Resting item:** position unchanged since its last check (speed is not asked: gravity gives a lying item some each tick).
 Anything that moves it (water, a piston, an explosion, a throw) is checked again that tick. Checks are spread over
 ticks by entity id. An item found stuck is checked every tick until it is free.
 
-- **A, collidable entities only.** Keep, per level, the entities that can block an item: those whose class overrides
-  `canBeCollidedWith` or `canCollideWith` (boats, shulkers, some modded ones), added on join and removed on leave.
+- **A, collidable entities only.** Once per tick, list per level the entities that can block an item: those whose class
+  overrides `canBeCollidedWith` (boats, shulkers, some modded ones).
   A dropped item's stuck check and movement test only those. The result of the stuck check follows the resting rule.
 - **B, block check.** The same mixin on the `noCollision` call in `ItemEntity#tick`: a resting, unstuck item reuses
   its last answer for up to 4 ticks. Effect: a block placed on an item pushes it out up to 0.2 s later.
@@ -44,18 +45,14 @@ ticks by entity id. An item found stuck is checked every tick until it is free.
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1 | `performance-and-server #61` (A), `performance-and-server #62` (B) | agent | no | not run | none |
-| 2 | `performance-and-server #63` (C) | agent | no | not run | none |
-| 3 | all three: rerun C12 and W18-tree of the performance plan `followup`, old jar against new | agent | no | not run | owner asks for a run |
+| 1 | `performance-and-server #61` (A), `performance-and-server #62` (B) | agent | 2026-12-27 | not run | none |
+| 2 | `performance-and-server #63` (C) | agent | 2026-12-27 | not run | none |
+| 3 | all three: perf suite plan `lootpiles` ([perf_suite.md](perf_suite.md) 5.2), then IP-66 to IP-70 | agent | plan ready | queued | owner starts the run |
 
 Expected, from the profile and not measured: A up to 12 ms, B about 5 ms, C a few ms; 40 ms down to about 20 to 23 ms.
-
-## Checks at build
-
-Headless: a test of the resting rule (moved, stuck, age of the cached answer). In game: an item under a placed block
-pops out; items in a boat and on a shulker behave as before; an item thrown into lava and fire burns or survives as
-before; a floating item still floats.
 
 ## Running changes
 
 - 2026-12-27: plan written; nothing built.
+- 2026-12-27: A, B, C and their switches built and installed (Creative Atmosphere, Creative Devtools); perf plan `lootpiles` written and
+  dry-run. Not booted yet.

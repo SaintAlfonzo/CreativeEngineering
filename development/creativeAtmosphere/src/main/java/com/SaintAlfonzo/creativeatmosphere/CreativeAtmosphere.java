@@ -120,6 +120,8 @@ public class CreativeAtmosphere {
 		modEventBus.addListener(PassValues::onConfig);
 		modEventBus.addListener((net.minecraftforge.fml.event.config.ModConfigEvent event) ->
 				com.SaintAlfonzo.creativeatmosphere.itemphysic.ItemWeight.clear());
+		modEventBus.addListener((net.minecraftforge.fml.event.config.ModConfigEvent event) ->
+				com.SaintAlfonzo.creativeatmosphere.itemphysic.LootPiles.refresh());
 		// layers fall and stack, the full bamboo leaves, leaf thorns (plan_post_scratch_1115.md G7.5, G7.9, G7.14)
 		com.SaintAlfonzo.creativeatmosphere.surface.FallingLayerEntities.register(modEventBus);
 		com.SaintAlfonzo.creativeatmosphere.temperature.BreathType.PARTICLES.register(modEventBus); // visible breath (row temperature #145)

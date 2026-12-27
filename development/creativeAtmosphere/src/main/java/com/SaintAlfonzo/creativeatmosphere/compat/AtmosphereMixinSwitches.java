@@ -68,6 +68,10 @@ public final class AtmosphereMixinSwitches {
 		put("SkeletonAimMixin", "Temperature: cold skeletons aim worse ([temperature.mobs]).");
 		put("WaterFreezeBlockStateMixin", "Water freezing: ice touching water thaws above its edge ([temperature.freezing]).");
 		put("WaterRandomTickMixin", "Water freezing: water sources random tick and freeze below their edge ([temperature.freezing]).");
+		put("ItemEntityRestMixin", "Loot piles: dropped items remember their last checks ([perf.loot_piles] restingChecks, "
+				+ "cachedRules).");
+		put("ServerLevelItemCollisionMixin", "Loot piles: dropped items look only for entities that can stop them "
+				+ "([perf.loot_piles] collidableOnly).");
 		put("FrozenOceanPatchMixin", "Water freezing: frozen ocean warm patches freeze slowly ([temperature.freezing]).");
 	}
 

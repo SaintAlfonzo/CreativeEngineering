@@ -8,6 +8,7 @@ import com.SaintAlfonzo.creativeatmosphere.itemphysic.ItemFireBurn;
 import com.SaintAlfonzo.creativeatmosphere.itemphysic.ItemPhysicSplit;
 import com.SaintAlfonzo.creativeatmosphere.itemphysic.ItemSurfaceFloat;
 import com.SaintAlfonzo.creativeatmosphere.itemphysic.ItemWeight;
+import com.SaintAlfonzo.creativeatmosphere.itemphysic.LootPiles;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
@@ -130,25 +131,25 @@ public class ItemPhysicServerMixin {
 
 	@Redirect(method = "fireImmune", at = @At(value = "INVOKE", target = CAN_PASS, remap = false), remap = false)
 	private static boolean creativeengineering$fireImmune(SortingList list, ItemStack stack, ItemEntity item) {
-		return creativeengineering$route(list, stack, item);
+		return creativeengineering$route(list, stack, item, true);
 	}
 
 	@Redirect(method = "hurt", at = @At(value = "INVOKE", target = CAN_PASS, remap = false), remap = false)
 	private static boolean creativeengineering$hurt(SortingList list, ItemStack stack,
 												   ItemEntity item, DamageSource source, float amount) {
-		return creativeengineering$route(list, stack, item);
+		return creativeengineering$route(list, stack, item, false);
 	}
 
 	@Redirect(method = "updatePre", at = @At(value = "INVOKE", target = CAN_PASS, remap = false), remap = false)
 	private static boolean creativeengineering$updatePre(SortingList list, ItemStack stack,
 														ItemEntity item, RandomSource rand) {
-		return creativeengineering$route(list, stack, item);
+		return creativeengineering$route(list, stack, item, true);
 	}
 
 	@Redirect(method = "updateFluidHeightAndDoFluidPushing", at = @At(value = "INVOKE", target = CAN_PASS, remap = false), remap = false)
 	private static boolean creativeengineering$fluidPush(SortingList list, ItemStack stack,
 														ItemEntity item, TagKey<Fluid> fluidTag, double scale) {
-		return creativeengineering$route(list, stack, item);
+		return creativeengineering$route(list, stack, item, true);
 	}
 
 	/**
@@ -186,22 +187,39 @@ public class ItemPhysicServerMixin {
 		discardTarget.discard();
 	}
 
+	/**
+	 * {@code eachTick}: one of the per-tick questions, answered through {@link LootPiles} (remembered for a few ticks);
+	 * a hit is always worked out anew.
+	 */
 	@Unique
-	private static boolean creativeengineering$route(SortingList list, ItemStack stack, ItemEntity item) {
+	private static boolean creativeengineering$route(SortingList list, ItemStack stack, ItemEntity item, boolean eachTick) {
 		ItemPhysicConfig.General cfg = ItemPhysic.CONFIG.general;
 
 		if (list == cfg.burningItems) {
-			Boolean decision = ItemPhysicSplit.burnDecision(stack, ItemPhysicSplit.touchingLava(item));
-			return (decision != null) ? decision.booleanValue()
-									  : list.canPass(stack);          // BURN — honor ItemPhysic's list
+			if (!eachTick) return creativeatmosphere$burns(list, stack, ItemPhysicSplit.touchingLava(item));
+			boolean lava = LootPiles.touchingLava(item);
+			return LootPiles.rule(item, stack, lava ? LootPiles.BURN_LAVA : LootPiles.BURN_FIRE,
+					s -> creativeatmosphere$burns(list, s, lava));
 		}
 
 		if (list == cfg.swimmingItems) {
-			if (ItemPhysicSplit.forcedSink(stack)) return false;   // physics/sinks tag wins
-			return ItemPhysicSplit.isFloat(stack) || list.canPass(stack);
+			return eachTick ? LootPiles.rule(item, stack, LootPiles.SWIMS, s -> creativeatmosphere$swims(list, s))
+					: creativeatmosphere$swims(list, stack);
 		}
 
 		// undestroyableItems, or any list we don't manage — untouched
 		return list.canPass(stack);
+	}
+
+	@Unique
+	private static boolean creativeatmosphere$burns(SortingList list, ItemStack stack, boolean lava) {
+		Boolean decision = ItemPhysicSplit.burnDecision(stack, lava);
+		return decision != null ? decision.booleanValue() : list.canPass(stack);   // BURN: honor ItemPhysic's list
+	}
+
+	@Unique
+	private static boolean creativeatmosphere$swims(SortingList list, ItemStack stack) {
+		if (ItemPhysicSplit.forcedSink(stack)) return false;   // physics/sinks tag wins
+		return ItemPhysicSplit.isFloat(stack) || list.canPass(stack);
 	}
 }

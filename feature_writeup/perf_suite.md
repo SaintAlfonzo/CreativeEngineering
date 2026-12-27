@@ -208,6 +208,14 @@ PT05 100 arrows a second (five repeating command blocks) into a 9x9x9 web block;
 (one `pbot path` target, so a line, not circles); PT99 switches the system back on. Budget: each `a` minus its `b`
 under 0.5 ms mean tick time. Run: `perf_suite.py run passthrough pt1` (about 40 min), queue row SQ-PTH-28.
 
+### 5.2 Loot piles (IP, built 2026-12-27, not run)
+
+Plan `tools/perf/suite/plans/lootpiles.py` for [plan_item_piles.md](plan_item_piles.md): before and after on one jar, the
+`[perf.loot_piles]` switches set by `/cdevbench lootpiles`. IP00 baseline; IP01 2,048 resting stacks (off, each switch
+alone, all on, off again); IP02 1,024 stacks in 8 x 4 blocks; IP03 512 stacks in water; IP04 the IP01 pile among 48 boats and
+16 shulkers; IP05 the hoe harvest (C12); IP06 the tree felling (W18-tree), IP02 to IP06 off and on. Run:
+`setsid nohup python3 tools/perf/suite/perf_suite.py run lootpiles ip1 > /dev/null 2>&1 &` (about 30 min).
+
 ## 6. Offline checks
 
 `python3 tools/perf/suite/selftest/selftest.py [WORKDIR]` (2026-10-28: 12/12 PASS, twice) runs the real runner
@@ -357,6 +365,7 @@ The queue in `scratch_queue.md` (removed 2026-12-01) runs first. Read 2026-10-28
 | `tools/perf/suite/rcon.py`, `ticklog.py`, `builders.py` | RCON client, tick log reader and window stats, command builders |
 | `tools/perf/suite/plans/general.py` | the G- scenarios |
 | `tools/perf/suite/plans/passthrough.py` | the PT- scenarios (5.1) |
+| `tools/perf/suite/plans/lootpiles.py` | loot piles with the `[perf.loot_piles]` switches off and on (5.2) |
 | `tools/perf/suite/plans/followup.py` | the C- and W- scenarios picked 2026-12-26, Alex's Mobs one by one, and an old against new jar set (`PERF_JARS`) |
 | `tools/perf/suite/probes/fu_probe.js` | player actions inside the server tick (`/fu job`, `/fu stat`); the suite logs `PROBE WARNING` when one did not run |
 | `tools/perf/suite/selftest/` | offline self-test and the fake server |

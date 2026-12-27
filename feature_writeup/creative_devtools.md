@@ -65,6 +65,7 @@ Package `com.SaintAlfonzo.creativedevtools` (PM = Creative Common's `com.SaintAl
 | PM `worldgen/SpawnDump` | `dump/` | `/dumpspawns` backing class (script loads the new class name) |
 | PM `perf/PerfCommand` | `perf/` | `/cdevperf`; `PerfEvents`, `PerfJfrEvents`, `MobCapLevels` stay (Common perf mixins use them) |
 | new 2026-11-15 `perf/PassBenchCommand` | `perf/` | `/cdevbench passthrough [calls]` and `... enabled <bool>`: pass-through micro benchmark and master switch (blockrunner.md 3.10, plan_passthrough.md 7.1); registered only with Creative Compat loaded |
+| new 2026-12-27 `perf/LootPilesCommand` | `perf/` | `/cdevbench lootpiles` shows and `... lootpiles <collidableOnly\|restingChecks\|cachedRules\|all> <bool>` sets the `[perf.loot_piles]` switches at once (item_physics.md 11); registered only with Creative Atmosphere loaded |
 | PM `worldgen/MassPlacer` | `cdevplace/` | `/cdevplace`; `CEConfig.VerticalAlign` and the `WorldgenConfig.place*` readers moved into `DevtoolsConfig`; `BiomeLayoutTuner.WORLDGEN_DIR` and `PoolTuner.parseLenient` made public for it; its offline test is `tools/worldgen_test/com/SaintAlfonzo/creativedevtools/cdevplace/MassPlacerTest.java` (`tools/test_worldgen_tools.sh` test 2) |
 | `CreativeEngineering.onServerStarted` IE recycling log | `ie/IeRecyclingDiagnostics` | same log lines, registered only when IE is loaded |
 | `kubejs/server_scripts/_lib/dump_*.js`, `loot_dump.js`, `structure_dump.js`, `villager_trades_dump.js` (25 files) | `kubejs/data/creativedevtools/kubejs/dump/` | command names unchanged |

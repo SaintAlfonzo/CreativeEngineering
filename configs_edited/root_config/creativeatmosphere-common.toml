@@ -2127,6 +2127,22 @@
 	#Range: 1 ~ 40
 	seasonsMeltIntervalTicks = 4
 
+	#Big piles of dropped items: less work per item and tick. Each switch works on its own and at once, without a
+	#restart. See feature_writeup/item_physics.md section 11.
+	[perf.loot_piles]
+		#Dropped items test for collisions only with entities that can stop them (boats, shulkers and the
+		#like) instead of every entity around them, other items included.
+		collidableOnly = true
+		#An item that has not moved checks only every checkTicks ticks whether it is stuck in a block or an
+		#entity. A block placed on it pushes it out that much later. An item that moves or is stuck checks every tick.
+		restingChecks = true
+		#The burn, float and sink rules of a dropped item, and whether lava is under it, are worked out every
+		#checkTicks ticks. Lava that has reached the item and fire damage count at once.
+		cachedRules = true
+		#Longest wait of restingChecks and cachedRules, in ticks. 1 = every tick.
+		#Range: 1 ~ 20
+		checkTicks = 4
+
 #Wind and sandstorms.
 [weather]
 

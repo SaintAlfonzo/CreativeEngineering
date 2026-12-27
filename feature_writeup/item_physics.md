@@ -838,3 +838,33 @@ Creative Common, `effect/LavaMovement` with `LivingEntityLavaTravelMixin` on the
   moscos, and magma cubes no wider than `lavaWalkerMaxWidth` (a small one). Striders walk by vanilla code; ghasts and
   the other fire-immune mobs swim.
 - The Spice of Life unlock tagline reads "Swim in lava as in water; fire and lava immunity" (2026-12-09).
+
+## 11. Loot piles: less work per lying item (built 2026-12-27)
+
+Rows `performance-and-server #61`, `#62`, `#63`; plan [plan_item_piles.md](plan_item_piles.md). Four keys in
+`creativeatmosphere-common.toml` `[perf.loot_piles]`, read at once when the file is saved:
+
+| Key | Default | On |
+|---|---|---|
+| `collidableOnly` | true | Items look for entities to collide with (stuck check and movement) in `CollidableIndex`: per level, the entities whose class has its own `canBeCollidedWith` (boats, shulkers, modded ones), by chunk, filled once per tick. Same search range and tests as vanilla |
+| `restingChecks` | true | `ItemEntity.tick`'s stuck check: an item found free that has not moved reuses the answer for up to `checkTicks` ticks. A moved or stuck item checks every tick |
+| `cachedRules` | true | Burn, float, sink and skim rules of the stack, and the look for lava at and under a resting item, are kept for up to `checkTicks` ticks or until the stack or its tag changes. No Allurement lookup for items without enchantments. Fire damage and lava that touches the item are never answered from memory |
+| `checkTicks` | 4 | Longest wait, 1 to 20 ticks |
+
+- Code: `itemphysic/LootPiles` (switches and entry points), `RestRule` (timing, no game classes), `ItemRest` (what an item
+  remembers, not saved), `CollidableIndex`; mixins `ItemEntityRestMixin` and `ServerLevelItemCollisionMixin`, each with
+  a key in `[mixins]`. The checks of a pile spread over the ticks by entity id.
+- Server only, except `cachedRules`, which also serves the client's own item physics.
+- `/cdevbench lootpiles [<key>|all <bool>]` (Creative Devtools) shows and sets the three switches.
+- Offline: `bash tools/test_loot_piles.sh`. Performance: plan `lootpiles` of the suite
+  ([perf_suite.md](perf_suite.md) 5.2).
+
+Tests:
+
+- [ ] **IP-66 Buried item:** drop an item, wait 2 s, place a block on it -> it pops out within half a second.
+- [ ] **IP-67 Boats and shulkers:** drop an item on a boat and on a closed shulker -> it lies on top, as with
+  `collidableOnly = false`. Push a boat into a lying item -> it is moved out.
+- [ ] **IP-68 Fire and lava:** drop bread, a glass bottle and a netherite ingot; let lava flow over them -> bread and
+  bottle go, the ingot stays, no visible delay against `cachedRules = false`. Light a fire under bread -> it burns.
+- [ ] **IP-69 Water:** a stick and a stone in water -> the stick floats and rests, the stone sinks.
+- [ ] **IP-70 Switches:** set each key to false in the file while in a world -> no error in the log, items behave the same.

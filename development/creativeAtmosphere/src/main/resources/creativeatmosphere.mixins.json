@@ -31,6 +31,8 @@
     "BoatIceFrictionMixin",
     "FrozenMobGripMixin",
     "ItemPhysicServerMixin",
+    "ItemEntityRestMixin",
+    "ServerLevelItemCollisionMixin",
     "BreezyBalloonWindMixin",
     "CampfireItemBurnMixin",
     "CampfireCookTickMixin",

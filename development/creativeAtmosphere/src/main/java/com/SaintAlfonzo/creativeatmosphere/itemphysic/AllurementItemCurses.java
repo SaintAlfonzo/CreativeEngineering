@@ -48,6 +48,7 @@ public final class AllurementItemCurses {
 	public static void tick(ItemEntity item) {
 		if (!resolved) resolve();
 		if (ascend == null) return;
+		if (LootPiles.cachedRules() && !item.getItem().isEnchanted()) return;   // no enchantment to look up
 		try {
 			if (level(item, ASCENSION) > 0) ascend.invoke(item);
 			if (level(item, FLEETING) > 0) repel.invoke(item);

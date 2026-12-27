@@ -115,7 +115,7 @@ public final class ItemSurfaceFloat {
 	}
 
 	private static void inFluid(ItemEntity item, ItemStack stack, Fluid fluid, AtmosphereConfig.ItemPhysics cfg) {
-		AtmosphereConfig.ItemPhysics.Motion m = motion(stack, fluid.is(FluidTags.LAVA), cfg);
+		AtmosphereConfig.ItemPhysics.Motion m = motion(item, stack, fluid.is(FluidTags.LAVA), cfg);
 		if (m == null) return;
 		double surface = surface(item.level, item.blockPosition(), fluid.is(FluidTags.LAVA) ? LAVA : WATER);
 		if (Double.isNaN(surface)) return;
@@ -131,15 +131,15 @@ public final class ItemSurfaceFloat {
 	}
 
 	/** The motion for this stack in water or lava, or null to keep ItemPhysic's. */
-	private static AtmosphereConfig.ItemPhysics.Motion motion(ItemStack stack, boolean lava, AtmosphereConfig.ItemPhysics cfg) {
+	private static AtmosphereConfig.ItemPhysics.Motion motion(ItemEntity item, ItemStack stack, boolean lava, AtmosphereConfig.ItemPhysics cfg) {
 		if (lava) {
 			if (!cfg.surfaceFloat.get()) return null;
-			if (ItemPhysicSplit.lavaSkims(stack)) return cfg.lava;
-			return ItemPhysicSplit.lavaRises(stack) ? cfg.lavaRise : null;   // P8: heavy survivors dip, then rise
+			if (lavaSkims(item, stack)) return cfg.lava;
+			return LootPiles.rule(item, stack, LootPiles.LAVA_RISES, ItemPhysicSplit::lavaRises) ? cfg.lavaRise : null;   // P8: heavy survivors dip, then rise
 		}
-		if (ItemPhysicSplit.forcedSink(stack)) return null;
-		if (cfg.surfaceFloat.get() && ItemPhysicSplit.skims(stack)) return cfg.skim;
-		if (cfg.damping.get() && floats(stack)) return cfg.floating;
+		if (LootPiles.rule(item, stack, LootPiles.SINKS, ItemPhysicSplit::forcedSink)) return null;
+		if (cfg.surfaceFloat.get() && skims(item, stack)) return cfg.skim;
+		if (cfg.damping.get() && LootPiles.rule(item, stack, LootPiles.FLOATS, ItemSurfaceFloat::floats)) return cfg.floating;
 		return null;
 	}
 
@@ -148,12 +148,20 @@ public final class ItemSurfaceFloat {
 		return ItemPhysicSplit.isFloat(stack) || ItemPhysic.CONFIG.general.swimmingItems.canPass(stack);
 	}
 
+	private static boolean skims(ItemEntity item, ItemStack stack) {
+		return LootPiles.rule(item, stack, LootPiles.SKIMS, ItemPhysicSplit::skims);
+	}
+
+	private static boolean lavaSkims(ItemEntity item, ItemStack stack) {
+		return LootPiles.rule(item, stack, LootPiles.LAVA_SKIMS, ItemPhysicSplit::lavaSkims);
+	}
+
 	private static void inAir(ItemEntity item, ItemStack stack, AtmosphereConfig.ItemPhysics cfg) {
 		double vy = item.getDeltaMovement().y;
 		if (vy >= 0.0) return;
-		boolean water = cfg.surfaceFloat.get() && ItemPhysicSplit.skims(stack);
-		boolean lava = cfg.surfaceFloat.get() && ItemPhysicSplit.lavaSkims(stack);
-		boolean layers = cfg.skimOnLayers.get() && (ItemPhysicSplit.skims(stack) || ItemPhysicSplit.lavaSkims(stack));
+		boolean water = cfg.surfaceFloat.get() && skims(item, stack);
+		boolean lava = cfg.surfaceFloat.get() && lavaSkims(item, stack);
+		boolean layers = cfg.skimOnLayers.get() && (skims(item, stack) || lavaSkims(item, stack));
 		if (!water && !lava && !layers) return;
 		Level level = item.level;
 		double y = item.getY();

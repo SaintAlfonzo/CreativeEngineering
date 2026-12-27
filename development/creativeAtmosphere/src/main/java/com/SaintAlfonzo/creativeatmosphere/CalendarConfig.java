@@ -237,6 +237,10 @@ public final class CalendarConfig {
 	 */
 	public static final class Perf {
 		public final ForgeConfigSpec.IntValue seasonsMeltIntervalTicks;
+		public final ForgeConfigSpec.BooleanValue collidableOnly;
+		public final ForgeConfigSpec.BooleanValue restingChecks;
+		public final ForgeConfigSpec.BooleanValue cachedRules;
+		public final ForgeConfigSpec.IntValue checkTicks;
 
 		private Perf(ForgeConfigSpec.Builder b) {
 			b.comment("Performance throttles for other mods' per-tick work. See feature_writeup/perf.md section 7.")
@@ -248,6 +252,19 @@ public final class CalendarConfig {
 					"is capped at 1, so N above 4 melts slightly slower in summer). Walking every loaded chunk on",
 					"every tick was the cost. Cost: melting is a little lumpier. 1 = off."
 			).defineInRange("seasonsMeltIntervalTicks", 4, 1, 40);
+
+			b.comment("Big piles of dropped items: less work per item and tick. Each switch works on its own and at once, without a",
+					"restart. See feature_writeup/item_physics.md section 11.").push("loot_piles");
+			collidableOnly = b.comment("Dropped items test for collisions only with entities that can stop them (boats, shulkers and the",
+					"like) instead of every entity around them, other items included.").define("collidableOnly", true);
+			restingChecks = b.comment("An item that has not moved checks only every checkTicks ticks whether it is stuck in a block or an",
+					"entity. A block placed on it pushes it out that much later. An item that moves or is stuck checks every tick.")
+					.define("restingChecks", true);
+			cachedRules = b.comment("The burn, float and sink rules of a dropped item, and whether lava is under it, are worked out every",
+					"checkTicks ticks. Lava that has reached the item and fire damage count at once.").define("cachedRules", true);
+			checkTicks = b.comment("Longest wait of restingChecks and cachedRules, in ticks. 1 = every tick.")
+					.defineInRange("checkTicks", 4, 1, 20);
+			b.pop(); // loot_piles
 
 			b.pop(); // perf
 		}

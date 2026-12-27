@@ -65,6 +65,7 @@ public class CreativeDevtools {
 		// elements and /cdevreloadclient elements: AtmosphereConfigReload (creative-split #1)
 		if (ModList.get().isLoaded("creativeatmosphere")) {
 			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.perf.PassBenchCommand::onRegisterCommands);
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.perf.LootPilesCommand::onRegisterCommands);
 			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.compat.ElementsReloadCommand::onRegisterCommands);
 			if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {
 				MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.compat.ElementsReloadClient::onRegisterClientCommands);
