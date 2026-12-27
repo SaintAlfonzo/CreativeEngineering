@@ -206,7 +206,7 @@
 
 	function act(server, job) {
 		let bot = server.getPlayerList().getPlayerByName('bot1')
-		if (bot != null) add(job.dims, String(bot.getLevel().dimension().location()), 1)
+		if (bot != null) add(job.dims, String(bot.getLevel().dimension), 1)
 		let t = $FUtil.getNanos()
 		try {
 			ACTIONS[job.action](server, job, fill(job.args, job.i))

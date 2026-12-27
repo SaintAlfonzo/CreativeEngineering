@@ -38,6 +38,22 @@ do {"jei_search": ""}
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot_end"}
 
+## CQ-RPI-128 | The food diversity table of 2026-12-27 is in the game (S31)
+@group client
+@client true
+@feature raspberry_pie
+@family client/tooltips/food
+@commands tooltip of a cookie, a Soul Sprout, an Apple Scone and a Blue Lemonade
+@pass Diversity 1.03 (was 2.21), 0.87 (was 0.45), 2.1 (new) and "does not contribute to food diversity"
+@fails tools/food_diversity.py output not in the Creative Delight jar
+@from S31
+@jars creativedelight
+@sources feature_writeup/raspberry_pie.md
+do {"tooltip_text": "minecraft:cookie", "expect": "Diversity: 1.03"}
+do {"tooltip_text": "cold_sweat:soul_sprout", "expect": "Diversity: 0.8"}
+do {"tooltip_text": "creativedelight:apple_scone", "expect": "Diversity: 2.1"}
+do {"tooltip_text": "creativedelight:blue_lemonade", "expect": "does not contribute to food diversity"}
+
 ## CQ-AL-01 | heat, cold, keg, cask and crate tooltip lines; coaster tag line; Quark "Intoxicating Drink"
 @feature alcohol
 @family client/tooltips/food
@@ -128,6 +144,7 @@ do {"use": "block"}
 do {"wait": 10}
 do {"screen_info": true}
 do {"hover": {"anchor": "gui", "x": 35, "y": 32}}
+do {"wait": 5}
 shot kettle_gui_bar
 do {"screen": "close"}
 > cdevtest break 12100 102 12134 keep
