@@ -74,6 +74,7 @@ ClientEvents.lang('en_us', e => {
 		corn_soup: 'Corn Stew', canned_corn_soup: 'Canned Corn Stew',
 		bat_soup: 'Bat Stew', canned_bat_soup: 'Canned Bat Stew',
 		shulker_soup: 'Shulker Stew',
+		noodle_soup: 'Pork Stew', canned_noodle_soup: 'Canned Pork Stew',
 		guardiansoup: 'Guardian Stew', guardian_soup: 'Guardian Stew',
 		bowl_of_guardian_soup: 'Bowl of Guardian Stew', canned_guardian_soup: 'Canned Guardian Stew',
 		calamari_soup: 'Calamari Stew', canned_calamari_soup: 'Canned Calamari Stew',
