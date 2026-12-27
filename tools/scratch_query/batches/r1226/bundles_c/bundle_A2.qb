@@ -1,0 +1,180 @@
+@@section 1
+@@title bundle A2 (run batch, not queue rows): c3b_kitchen.qb p2_data.qb
+@@date 2026-12-26
+@@phase server
+@@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@table
+
+## CP-23 | An opened Canned Apple Pie Filling and a Pie Crust craft nothing; a full can makes an Apple Pie
+@group A
+@commands a bot crafts (tools/scratch_query/c3_probe.js `zc3 craft`) a Canned Apple Pie Filling with `CanServings:2` (2 of 4 left) + Pie Crust, then a full can (no NBT) + Pie Crust
+@pass opened can: `craft: no recipe` (or a 0 result); full can: a recipe -> 1 farmersdelight:apple_pie
+@fails NCH `cans { whole }` guard (neoCraftHelper.js about line 1187) and `CanServings.isPartial` (NBT key `CanServings`, max from the `#creativedelight:cans/servings/4` tag); the can + crust pie recipe (creativedelight baking.js / canning)
+@jars creativedelight creativebrewing creativedevtools
+@sources feature_writeup/can_parity.md feature_writeup/display_delight.md feature_writeup/old_plans_need_execute/plan_hearth_crow_salt.md feature_writeup/kitchen.md
+@tier T2
+@family server/data/food
+@feature can_parity cans
+pace 0.3
+> forceload add 194000 47300 194015 47315
+sleep 2
+> pbot spawn cp23 194004.5 -60 47304.5 minecraft:overworld survival
+sleep 3
+> zc3 craft cp23 creativedelight:canned_apple_pie_filling{CanServings:2}|farmersdelight:pie_crust|-|-|-|-|-|-|-
+sleep 1
+expect \[c3\] craft: (no recipe|recipe \S+ -> 0 )
+> zc3 craft cp23 creativedelight:canned_apple_pie_filling|farmersdelight:pie_crust|-|-|-|-|-|-|-
+sleep 1
+expect \[c3\] craft: recipe \S+ -> 1 farmersdelight:apple_pie
+> pbot remove cp23
+> forceload remove 194000 47300 194015 47315
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found)
+
+## HNH-48 | Salt lick by hand: empty-hand licks wear a placed Rock Salt Block through three stages, the last pops 1 salt
+@group A
+@commands config read (`[salt] playerLicking`, `saltPlayerLickChance`); The Salt's raw rock salt block set by command (becomes stage 0); `saltPlayerLickChance = 1.0` (watcher reload): four empty-hand licks by the fake player; `0.0`: 40 licks on a fresh block; 0.05 restored
+@pass defaults `playerLicking = true`, `saltPlayerLickChance = 0.05` (the "about 5 % of licks" of the test); the set block reads hearthandharvest:placed_rock_salt_block; at 1.0 the licks give lightly, well, heavily licked, then air with 1 vintagedelight:salt_dust dropped; at 0.0 the block is still stage 0 after 40 licks
+@fails `SaltEvents.onRightClickBlock` (both hands empty, main hand), `SaltLick.wear` (NEXT map; the last stage pops salt_dust, else salt:salt), `SaltEvents.afterPlace` (BlockPlaceLickMixin); stages are separate blocks, not block-state properties (`LickableSaltBlock`, HHSaltRegistry); config `SaltConfig` in hearthandharvest-common.toml
+@jars creativedelight creativebrewing creativedevtools
+@sources feature_writeup/can_parity.md feature_writeup/display_delight.md feature_writeup/old_plans_need_execute/plan_hearth_crow_salt.md feature_writeup/kitchen.md
+@tier T2
+@family server/player/food
+@feature hearth_and_harvest
+pace 0.3
+> forceload add 194128 47300 194143 47315
+sleep 2
+shell grep -qE "^[[:space:]]*playerLicking = true" config/hearthandharvest-common.toml && grep -qE "^[[:space:]]*saltPlayerLickChance = 0\.05" config/hearthandharvest-common.toml
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/hearthandharvest-common.toml salt saltPlayerLickChance 1.0
+waitlog \[creativecommon\] hearthandharvest-common\.toml reloaded 40
+> setblock 194132 -60 47304 salt:raw_rock_salt_block
+sleep 1
+> execute if block 194132 -60 47304 hearthandharvest:placed_rock_salt_block run say C3B HNH48 STAGE0
+expect \] C3B HNH48 STAGE0$
+> cdevtest use 194132 -60 47304 hand=main face=up stand=194132,-60,47306
+expect verb=use .*state="?hearthandharvest:lightly_licked_salt_block\b
+> cdevtest use 194132 -60 47304 hand=main face=up stand=194132,-60,47306
+expect verb=use .*state="?hearthandharvest:well_licked_salt_block\b
+> cdevtest use 194132 -60 47304 hand=main face=up stand=194132,-60,47306
+expect verb=use .*state="?hearthandharvest:heavily_licked_salt_block\b
+> cdevtest use 194132 -60 47304 hand=main face=up stand=194132,-60,47306
+expect verb=use .*state="?minecraft:air\b
+sleep 1
+> cdevtest items 194132 -60 47304 3
+expect verb=items items=\S*vintagedelight:salt_dust:1\b
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/hearthandharvest-common.toml salt saltPlayerLickChance 0.0
+waitlog \[creativecommon\] hearthandharvest-common\.toml reloaded 40
+> setblock 194138 -60 47304 salt:raw_rock_salt_block
+sleep 1
+repeat 40
+> cdevtest use 194138 -60 47304 hand=main face=up stand=194138,-60,47306
+end
+> execute if block 194138 -60 47304 hearthandharvest:placed_rock_salt_block run say C3B HNH48 NO_WEAR
+expect \] C3B HNH48 NO_WEAR$
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/hearthandharvest-common.toml salt saltPlayerLickChance 0.05
+waitlog \[creativecommon\] hearthandharvest-common\.toml reloaded 40
+> fill 194128 -60 47300 194143 -58 47315 minecraft:air
+> forceload remove 194128 47300 194143 47315
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-AL-21 | Brewin' leftovers: compost values, BlockRunner wood tier of the heating cask and ice crate, Canned Kimchi
+@group A
+@commands `/dumpcompost`; `tagsof` the two blocks and the coaster; the two Canned Kimchi recipes; `food` of the can
+@pass kimchi and pickled pickles 0.5, quiche and slice 0.85; both blocks in `blockrunner:surface/wood`, the coaster in no surface tier; Canned Kimchi takes Vintage Delight kimchi and the empty can and gives no effects (alcohol.md 10.16)
+@fails compost.json rows of brewinandchewin; surface_tags.js; creativedelight cans.js canned_kimchi (Brewin's kimchi in place of Vintage's)
+@jars creativebrewing creativedelight creativecommon creativedevtools
+@sources feature_writeup/alcohol.md feature_writeup/alcohol_part_b.md feature_writeup/composting.md feature_writeup/rustic_delight.md feature_writeup/hostile_delight.md feature_writeup/ends_delight.md
+@tier T2
+@from alcohol/brewinport #4
+@family server/data/food
+@feature alcohol
+> dumpcompost
+waitlog Dumped compost table 300
+shell python3 -I $INST/tools/scratch_query/dumpq.py compost brewinandchewin:kimchi=0.5 brewinandchewin:pickled_pickles=0.5 brewinandchewin:quiche=0.85 brewinandchewin:quiche_slice=0.85
+> cdevtest tagsof brewinandchewin:heating_cask
+> cdevtest tagsof brewinandchewin:ice_crate
+> cdevtest tagsof brewinandchewin:coaster
+> cdevtest rdetail creativedelight:shapeless/canned_kimchi
+> cdevtest food creativedelight:canned_kimchi
+expect verb=tagsof id=brewinandchewin:heating_cask block_tags=\S*blockrunner:surface/wood\b
+expect verb=tagsof id=brewinandchewin:ice_crate block_tags=\S*blockrunner:surface/wood\b
+reject verb=tagsof id=brewinandchewin:coaster .*blockrunner:surface/
+expect verb=rdetail id=creativedelight:shapeless/canned_kimchi serializer=\S+ result=creativedelight:canned_kimchi\*1 ingredients=canned_goods:empty_can(,vintagedelight:kimchi){6}$
+reject verb=rdetail id=creativedelight:shapeless/canned_kimchi\S* .*brewinandchewin:kimchi
+expect verb=food item=creativedelight:canned_kimchi\S* food=true .*effects=-$
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-FCB-11 | Pack jam pot recipes: 4 fruit, 1 sugar, 1 lemon slice -> 1 jar; every jam and jelly pot recipe cooks 400 ticks
+@group A
+@commands `rdetail` of the 5 jams of dishes/jams #2, of the other pack jams and of Fruits Delight's 22 jellies
+@pass red and green grape, cherry, salmonberry and raspberry: four of the fruit, sugar, `fruitsdelight:lemon_slice`, 1 jar (dishes/jams #5, #7); `getCookTime=400` on the 9 pack jams, the pepper jam and the 22 jellies (dishes/jams #10)
+@fails vintagedelight/jams.js (fruit count, time); the Fruits Delight cooking time override
+@jars creativebrewing creativedelight creativecommon creativedevtools
+@sources feature_writeup/fruits_delight.md
+@tier T2
+@from dishes/jams #2 dishes/jams #10
+@family server/data/food
+@feature alcohol
+> cdevtest rdetail creativedelight:farmersdelightcooking/red_grape_jam_jar
+> cdevtest rdetail creativedelight:farmersdelightcooking/green_grape_jam_jar
+> cdevtest rdetail creativedelight:farmersdelightcooking/cherry_jam_jar
+> cdevtest rdetail creativedelight:farmersdelightcooking/salmonberry_jam_jar
+> cdevtest rdetail creativedelight:farmersdelightcooking/raspberry_jam_jar
+count verb=rdetail id=creativedelight:farmersdelightcooking/(red_grape|green_grape|cherry|salmonberry|raspberry)_jam_jar serializer=farmersdelight:cooking result=vintagedelight:\w+_jam_jar\*1 ingredients=([^, ]+)(,\2){3},[^, ]*sugar[^, ]*,fruitsdelight:lemon_slice$ == 5
+> cdevtest rdetail creativedelight:farmersdelightcooking/ancient_fruit_jam_jar
+> cdevtest rdetail creativedelight:farmersdelightcooking/banana_jam_jar
+> cdevtest rdetail creativedelight:farmersdelightcooking/mulberry_jam_jar
+> cdevtest rdetail creativedelight:farmersdelightcooking/strawberry_jam_jar
+> cdevtest rdetail vintagedelight:cooking/pepper_jam_jar
+count verb=rdetail id=(creativedelight:farmersdelightcooking|vintagedelight:cooking)/\w+_jam_jar part=numbers value="[^"]*getCookTime=400\b == 10
+> cdevtest rdetail _jelly max=400
+count verb=rdetail id=farmersdelight:cooking/\w+_jelly serializer=farmersdelight:cooking == 22
+count verb=rdetail id=farmersdelight:cooking/\w+_jelly part=numbers value="[^"]*getCookTime=400\b == 22
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-HH-1618 | Hops Salad is a shapeless bowl salad: food type salad, 6 / 0.6
+@group A
+@commands `makes`, `tagsof` and `food` of Hops Salad
+@pass one shapeless recipe with a bowl; tag `creativedelight:food_type/salad`; nutrition 6, modifier 0.6
+@fails `F.saladCraft` of the hops salad, food_types.json
+@jars creativebrewing creativedelight creativecommon creativedevtools
+@sources feature_writeup/hearth_and_harvest.md
+@tier T2
+@from dishes/meals #65
+@family server/data/food
+@feature hearth_and_harvest
+> cdevtest rdetail shapeless/hops_salad
+> cdevtest tagsof hearthandharvest:hops_salad
+> cdevtest food hearthandharvest:hops_salad
+expect verb=rdetail id=\S+hops_salad\S* serializer=minecraft:crafting_shapeless result=hearthandharvest:hops_salad\*1 ingredients=hearthandharvest:hops,\S*minecraft:bowl
+expect verb=tagsof id=hearthandharvest:hops_salad .*creativedelight:food_type/salad\b
+expect verb=food item=hearthandharvest:hops_salad\S* food=true nutrition=6 modifier=0\.6\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-MG-68 | Prepared flesh block: registered under the pack's id, places and drops itself, 9 to 1 both ways, creosote and smoking recipes
+@group A
+@commands `reg`, `makes` and `rdetail` of the block's recipes; the block placed and broken with a hoe
+@pass `creativeengineering:prepared_flesh_block`: 9 prepared flesh -> 1 and back; creosote filling (Create) and bottling (IE) of Architect's Palette's rotten flesh block; smoking -> `leather_block`; placed it is that block, broken it drops itself (item_merges.md 5). Item half: SQ-JRFTL-01
+@fails misc_items.js registration, engineering/mob_resources.js
+@jars creativecommon creativecompat creativeengineering creativeworldgen creativedevtools
+@sources feature_writeup/gear_tuning.md feature_writeup/curios_slots.md feature_writeup/creative_compat.md feature_writeup/blockrunner.md feature_writeup/recipes_metal.md feature_writeup/recipes_engineering.md feature_writeup/item_merges.md feature_writeup/structure_tuning.md
+@tier T2
+@from merges/materials #3
+@family server/blocks/tech
+@feature item_merges
+> cdevtest makes creativeengineering:prepared_flesh_block
+expect verb=makes id=\S*9_prepared_flesh_to_1_prepared_flesh_block\S* result=creativeengineering:prepared_flesh_block\*1 serializer=minecraft:crafting_shapeless
+expect verb=makes id=\S+ result=creativeengineering:prepared_flesh_block\*1 serializer=create:filling
+> cdevtest rdetail prepared_flesh_block
+expect verb=rdetail id=\S+ serializer=\S+ result=jrftl:prepared_flesh\*9 ingredients=creativeengineering:prepared_flesh_block
+expect verb=rdetail id=\S+ serializer=immersiveengineering:bottling_machine
+expect verb=rdetail id=\S+ serializer=minecraft:smoking result=\S+ ingredients=creativeengineering:prepared_flesh_block
+> forceload add 240032 36000 240047 36015
+sleep 2
+> setblock 240040 -61 36008 minecraft:stone
+> cdevtest use 240040 -61 36008 held=creativeengineering:prepared_flesh_block face=up stand=240038,-60,36008
+> cdevtest state 240040 -60 36008
+expect verb=state pos=240040,-60,36008 state="?creativeengineering:prepared_flesh_block
+> cdevtest break 240040 -60 36008 held=minecraft:iron_hoe
+expect verb=break drops=creativeengineering:prepared_flesh_block:1\b
+> forceload remove 240032 36000 240047 36015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)

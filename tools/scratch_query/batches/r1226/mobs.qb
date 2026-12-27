@@ -8,7 +8,7 @@
 @@date 2026-12-26
 @@reviewed 2026-12-26
 @@jars creativecompat creativedevtools
-@@prep difficulty=normal spawn-monsters=false spawn-animals=false
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true
 
 ## SQ-MT-19 | Elephants still follow a tusked leader in a line, and a second time after the leader is moved
 @group A
@@ -16,6 +16,7 @@
 @pass at least 3 of the 4 near the leader both times
 @fails AmCaravanCooldownMixin: the search never comes round (nextSearch), or the path wait never ends
 pace 0.5
+> gamerule doMobSpawning false
 > gamerule doDaylightCycle false
 > time set noon
 > forceload add 70016 16000 70063 16047
@@ -54,6 +55,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @pass the nest's honey is gone (honey_level 0, or the nest is gone)
 @fails AmSearchRangeMixin: range constant hit the wrong argument
 pace 0.5
+> gamerule doMobSpawning false
 > time set noon
 > forceload add 70016 16064 70063 16111
 > fill 70016 62 16064 70063 62 16111 minecraft:grass_block
@@ -71,9 +73,8 @@ pace 0.5
 > summon alexsmobs:grizzly_bear 70034 63 16082 {Honeyed:0b}
 > cdevtest tickwarp 4000
 waitlog verb=tickwarp end=done ticks=4000 400
-> cdevtest tickwarp 4000
-count verb=tickwarp end=done ticks=4000 >= 1
-sleep 60
+> cdevtest tickwarp 4001
+waitlog verb=tickwarp end=done ticks=4001 400
 > execute unless block 70040 64 16088 minecraft:bee_nest[honey_level=5] run say MT20 emptied
 expect MT20 emptied
 > kill @e[type=alexsmobs:grizzly_bear,x=70016,y=60,z=16064,dx=48,dy=40,dz=48]
@@ -89,6 +90,7 @@ reject Unknown or incomplete command|Incorrect argument for command|That positio
 @pass fewer leaves than placed; at least one glider above y 66 in one of the six reads
 @fails AmSearchRangeMixin (gorilla), AmSugarGliderWallMixin (the kept answer is never true, or never refreshed)
 pace 0.5
+> gamerule doMobSpawning false
 > time set midnight
 > forceload add 70016 16128 70063 16175
 > fill 70016 62 16128 70063 62 16175 minecraft:grass_block

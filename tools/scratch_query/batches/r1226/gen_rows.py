@@ -132,6 +132,7 @@ def trees():
 		  f"> cdevtest loot {x + 2} {Y} {z + 2} rolls=8000", "capture R verb=loot .*fruitsdelight:pear_sapling:(\\d+)", lots("{R} -ge 320 -a {R} -le 480"),
 		  'edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml fruit_tree_growth.trees pear true',
 		  'edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml fruit_tree_growth largestSize 0', "restart", ""]
+	o = [y for x in o for y in (["sleep 0.6", x] if x.startswith("capture ") else [x])]  # the reply comes a moment after the command
 	open(os.path.join(HERE, "trees.qb"), "w").write("\n".join(o))
 
 
@@ -151,7 +152,9 @@ def drinks():
 		sat = float(sat)
 		pat = rf"{sat:.4f}".rstrip("0").rstrip(".")
 		pat = re.escape(pat) + (r"(\.0+)?" if "." not in pat else r"\d*")
-		o.append(f"expect verb=food item={r['id']}\\*1 food=true nutrition={hunger} modifier=\\S+ saturation={pat} " + (f"  # {mark}" if False else ""))
+		want = f"food=true nutrition={hunger} modifier=\\S+ saturation={pat}"
+		if hunger == "0" and sat == 0: want = f"(food=false|{want})"  # a drink without food values fills nothing either
+		o.append(f"expect verb=food item={r['id']}\\*1 {want}")
 	o = [x.rstrip() for x in o] + [""]
 	open(os.path.join(HERE, "drinks.qb"), "w").write("\n".join(o))
 	return rows

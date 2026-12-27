@@ -138,11 +138,11 @@ do {"wait": "chunks"}
 > setblock 99013 121 6 hearthandharvest:sap_cauldron
 do [{"look": {"from": "99007.5 124 2.5", "at": "99007.5 121 6.5"}}, {"wait": 20}]
 shot cauldrons
-do {"screen": "jei_recipes:hearthandharvest:whale_oil"}
+do {"screen": "jei_recipes:creativedelight:whale_oil"}
 do {"wait": 20}
 shot whale_oil_page
 do [{"screen": "close"}, {"wait": 3}]
-do {"screen": "jei_uses:hearthandharvest:blubber"}
+do {"screen": "jei_uses:creativedelight:blubber"}
 do {"wait": 20}
 shot blubber_page
 do [{"screen": "close"}, {"wait": 3}]
@@ -215,3 +215,53 @@ do {"jei_search": ""}
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot_end"}
 
+## CSW-75 | Temperature tooltips (exact style, the client unit): metal, leather, netherite, no effect, dragon, Felsic, wool, warm food, cold food
+@group client
+@client true
+@commands tooltip text of iron helmet, leather boots, netherite chestplate, elytra, a Wardrobe hat, dragon helmet, Felsic helmet, white wool, a warm soup, a cold smoothie; shots of three
+@pass READ: iron helmet `[-N body temp while warmer than N]`; leather boots `[+N body temp while colder than N]`; netherite `[N toward N]`; elytra and the Wardrobe hat `[no temperature effect]`; dragon `[immune to temperature]`; Felsic `[25% less cold below N]` (per piece, cold_sweat.md CSW-75, CS-135); white wool `Sewn into armor, per piece: [+N body temp while colder than N]`; the soup and the smoothie `When consumed: [`. LOOK: degrees in F with the degree sign. The `simple` half (server config, rejoin) is not driven
+@fails temperature/TempTooltip.java, TempTooltips.java (lines per family, unit), TempClientState (style from TempSync), lang tooltip.creativeatmosphere.temp.*
+@from CSW-75
+do {"macro": "clean_shot"}
+do {"tooltip_text": "minecraft:iron_helmet", "expect": "\\[-[\\d.]+\\S* body temp while warmer than -?[\\d.]+\\S*\\]"}
+do {"tooltip_text": "minecraft:leather_boots", "expect": "\\[\\+[\\d.]+\\S* body temp while colder than [-+]?[\\d.]+\\S*\\]"}
+do {"tooltip_text": "minecraft:netherite_chestplate", "expect": "\\[[\\d.]+\\S* toward -?[\\d.]+\\S*\\]"}
+do {"tooltip_text": "minecraft:elytra", "expect": "\\[no temperature effect\\]"}
+do {"tooltip_text": "wardrobe:hat_helmet", "expect": "\\[no temperature effect\\]"}
+do {"tooltip_text": "dragonloot:dragon_helmet", "expect": "\\[immune to temperature\\]"}
+do {"tooltip_text": "felsic_gear:felsic_helmet", "expect": "\\[\\d+% less cold below [-+]?[\\d.]+\\S*\\]"}
+do {"tooltip_text": "minecraft:white_wool", "expect": "Sewn into armor, per piece: \\[\\+[\\d.]+\\S* body temp while colder than [-+]?[\\d.]+\\S*\\]"}
+do {"tooltip_text": "brewinandchewin:creamy_onion_soup", "expect": "When consumed: \\["}
+do {"tooltip_text": "creativedelight:cherry_smoothie", "expect": "When consumed: \\["}
+do {"tooltip": "minecraft:iron_helmet"}
+shot tooltip_iron_helmet
+do {"tooltip": "minecraft:white_wool"}
+shot tooltip_white_wool
+do {"tooltip": "felsic_gear:felsic_helmet"}
+shot tooltip_felsic_helmet
+do {"screen": "close", "allow_fail": true}
+do {"macro": "clean_shot_end"}
+look CSW-75: the three tooltip shots read in F with the degree sign (owner)
+
+## CQ-RSP-24 | Kettle page: Sea Pickle Tea is one recipe whose juice changes between the two; the milk drinks are one recipe each
+@group client
+@client true
+@feature farmers_respite
+@commands JEI recipe page of Sea Pickle Tea on the Kettle tab, two shots 1.5 s apart; hot cocoa the same way
+@pass LOOK
+@fails KettleJeiBaseMixin, KettleBases
+@from dish-merges #2
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do [{"screen": "jei_recipes:hostiledelight:seacucumbertea"}, {"wait": 5}, {"jei_tab": "farmersrespite:brewing"}, {"wait": 15}]
+shot sea_pickle_1
+do {"wait": 30}
+shot sea_pickle_2
+do [{"screen": "jei_recipes:farmersdelight:hot_cocoa"}, {"wait": 5}, {"jei_tab": "farmersrespite:brewing"}, {"wait": 15}]
+shot hot_cocoa_1
+do {"wait": 30}
+shot hot_cocoa_2
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+look sea_pickle_1 and _2: one recipe on the page, the tank's juice differs or cycles; hot_cocoa: the milk cycles, each page has one kettle recipe per flavor

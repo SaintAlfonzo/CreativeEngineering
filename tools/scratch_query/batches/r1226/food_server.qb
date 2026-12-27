@@ -54,7 +54,7 @@ waitlog verb=waituntil .*end=ok t=(3[5-9]\d|4[0-8]\d)\b 60
 > pbot use wob 21004 -59 21004 north
 > cdevtest state 21004 -59 21004
 > cdevtest tickwarp 1500
-waitlog end=done 60
+waitlog verb=tickwarp end=done ticks=1500 200
 > cdevtest state 21004 -59 21004
 expect state="hearthandharvest:whale_oil_cauldron\[level=1,oil=true\]"
 > pbot use wob 21004 -59 21004 north

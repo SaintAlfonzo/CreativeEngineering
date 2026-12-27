@@ -368,6 +368,20 @@
 - **Fixed:** WTHIT's plugin list names every line the pack adds [raw text for 11].
 - **Fixed:** A game with Power Grid no longer crashes on a server that runs without it.
 
+## Drinks, Fruit Trees and Recipes <!-- icon: vinery:apple_tree_sapling -->
+
+- **New:** All 14 kinds of fruit tree keep growing: one branch every 7 days, without a size limit. Branches take only air, plants and snow, never your blocks.
+- **New:** Banana Bread, Cantaloupe Bread and Nether Wart Sourdough cut into 4 Bread Slices [plain loaves only].
+- **Changed:** Fruit tree leaves drop a quarter of the saplings.
+- **Changed:** 3 Blubber in a cauldron over heat boil down to 1 Whale Oil in 48 seconds [Cooking Pot or heated mixer].
+- **Changed:** Teas, juices, sodas, wines and other alcohol fill no hunger [half a shank or more]. Milk drinks and hot chocolate fill 1 shank, Egg Grog and Dread Nog 2.
+- **Changed:** Warm food raises body temperature by 15, up to 65, and cold food lowers it by 15, down to 35 [1 level]. No food changes it at once.
+- **Changed:** Tooltips of warm and cold food give these numbers and the time.
+- **Changed:** Recipes that differed in one ingredient are one recipe that takes any of them: cans, dried kelp, creamy pastas, rabbit stew, raisins, gnocchi, Field Salad, Kimchi, milk drinks in the Kettle and more.
+- **Changed:** Corn Husk is processed as a Corncob: same yield, same speed.
+- **Changed:** A plain cake takes 2 Frosting and a red berry in every recipe [or 3 Frosting]. By machine a mixer makes it [Spout].
+- **Changed:** Grizzly bears look for beehives, and gorillas for leaves, up to 16 blocks away [32]. Elephants, gorillas and sugar gliders cost less server time.
+
 ## Settings and Fixes <!-- icon: minecraft:cake -->
 
 - **New:** A server keeps a copy of your key binds, video settings and mod settings, and offers them back after a reinstall or a pack update. `/playersettings save`, `restore` and `forget` control it.
