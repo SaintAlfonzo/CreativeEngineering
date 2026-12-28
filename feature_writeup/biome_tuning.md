@@ -324,6 +324,16 @@ before), only when an input changed: the result is cached on the input hashes in
 - [ ] **WG-13 Cave biomes:** in a new world, `/locate biome terralith:cave/frostfire_caves` and
   `terralith:cave/mantle_caves` -> found (they were never sampled before).
 
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **WG-42:** ([f_world.qb](todo/build_1_4_0/tests_draft/f_world.qb)) New chunks of Frostfire Caves: no soul fire, the ice patches and the soul lanterns stay. Action: Chunky radius 220 in a dimension that is all Frostfire Caves; soul fire beside blue ice, soul lanterns and blue ice counted in the saved chunks. Expected: every count line ends in OK: 0 soul fire on blue ice, at least 20 soul lanterns, at least 100 blue ice.
+- [ ] **WG-43:** ([b_world.qb](todo/build_1_4_0/tests_draft/b_world.qb)) Sky island features: about 4 on 40000 chunks, bottom at y 150 to 230. Action: Chunky radius 1600 around 1700 1500 (200 x 200 chunks); the `[sky-islands]` lines of logs/debug.log; then twelve `/place feature sky_structures:grass_island_oak`. Expected: at most 9 natural islands (3.9 expected, 17.7 before); every island at y 150 to 230, or 16 above the ground where that is higher; the twelve by hand spread over at least 20 blocks.
+- [ ] **WG-44:** ([b_world.qb](todo/build_1_4_0/tests_draft/b_world.qb)) Driftwood: half the tries on beach, river and swamp, a quarter in the ocean. Action: the rarity values in the installed Creative Worldgen jar and the enabled pack; 32 x 32 chunks of each of four one-biome dimensions; `structure_check.py driftwood`. Expected: rarity 512 ocean, 32 beach, 4 river, 2 swamp and rainforest basin (128, 16, 2, 1 and 0.8 before); in each dimension no more chunks with driftwood than these tries allow.
+- [ ] **WG-45:** ([f_world.qb](todo/build_1_4_0/tests_draft/f_world.qb)) Rivers beside a jungle: rice in 1 of 6 chunks and sugar cane twice as often; rivers beside plains have neither change. Action: two checkerboard dimensions of 64 block squares, river with jungle and river with plains; the placement rules of the three features run 6000 times each on river chunks; then Chunky radius 384 in both, rice and sugar cane counted in the middle of the river squares. Expected: per 1000 tries beside a jungle: rice 140 to 190 (expected 167, a little less at the edges), the extra sugar cane 68 to 98 (83), the usual river sugar cane 68 to 98; beside plains 0, 0 and 68 to 98. Generated: rice beside jungle, none beside plains.
+
 ## 8. History
 
 - By 2026-09-27 (initial git commit): Java solver (port of the node script), the current 17 edits.

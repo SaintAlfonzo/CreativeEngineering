@@ -226,6 +226,15 @@ Live tests are queued as SQ-DF in `scratch_queue.md` (removed 2026-12-01). Scrat
 | DF-10 | The 3 knives on a cutting board | they cut (in `forge:tools/knives`) |
 | DF-11 | Names | Iced Berry Matcha Latte, Nut Butter, Rose Rock Candy |
 
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **DF-12:** ([f_food.qb](todo/build_1_4_0/tests_draft/f_food.qb)) Mini fruit recipes: whole to 4 slices by knife and by hand, 4 slices to whole, seed swaps, Botany Pots. Action: 17 recipe dumps; the four recipes Delightful had for the same crafts. Expected: every recipe is there with 4 slices or 1 fruit; the four old recipe ids are gone.
+- [ ] **DF-13:** ([f_food.qb](todo/build_1_4_0/tests_draft/f_food.qb)) Mini fruits: planted on farmland only, picked by hand, cut into 4 slices with a knife. Action: the three seeds used on farmland, dirt and sand by water; old cantaloupe plants on sand and grass get a new neighbor; three grown plants clicked; each placed fruit clicked with a flint knife, then its loot rolled ten times with the knife. Expected: one plant of each kind, all on farmland; the old plant on sand stays, the one on grass breaks; a click drops the fruit and leaves age 0; the knife click removes the block and gives 4 slices; the knife loot is 40 slices in ten rolls.
+- [ ] **DF-14:** ([f_client.qb](todo/build_1_4_0/tests_draft/f_client.qb)) Looks: mini melon, mini pumpkin and mini cantaloupe plants at four stages, and the placed fruits. Action: the three plants at ages 0 to 3 in rows, shot together and row by row; the three small fruits between a pumpkin and a cantaloupe. Expected: LOOK: four distinct stages each, right fruit, no missing texture.
+
 ## 5. Names (2026-11-03, `ui/names #14`)
 
 The Mini Cantaloupe Plant, Sliced Mini Cantaloupe, the cantaloupe JEI and description texts and Fruits Delight's Cantaloupe Stem,

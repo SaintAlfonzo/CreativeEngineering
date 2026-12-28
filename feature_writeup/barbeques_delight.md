@@ -837,6 +837,14 @@ grill). SQ-BBQ-08 not run (bots cannot craft).
 - [ ] **BBQ-40:** Kill a shulker with a knife; cut a Shulker Mollusk; JEI uses of the mollusk -> mollusk drops (and End's meat); 2 filets; End Skewer and its heatless craft, stuffed shulker on End's meat
 - [x] **BBQ-41:** JEI uses of a stick and a blaze rod, Create sequenced assembly tab -> one assembly per raw skewer (18), each ending in the raw skewer; beef shows beef, cabbage, beef, cabbage; the incomplete item shows the raw skewer sprite *2026-12-04 scratch server PASSED (r1204, SQ-W3D-05).*
 
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **BBQ-55:** ([f_food.qb](todo/build_1_4_0/tests_draft/f_food.qb)) The Grill cooks raw beef and cod to Grilled food, burns what stays, refuses a potato. Action: four lit grills: beef, cod, beef, potato; two flipped by sneak with an empty hand after 52 ticks, taken off after 52 more; the third stays past 200 ticks. Expected: cooked beef and cooked cod, each with only the Grilled flavor; the unflipped beef is barbequesdelight:burnt_skewer; the potato never enters.
+- [ ] **BBQ-56:** ([f_client.qb](todo/build_1_4_0/tests_draft/f_client.qb)) JEI: Grilling pages list raw meat and fish; Burnt Food. Action: the Grilling tab from the uses of raw beef, its first two pages, a JEI search for the burnt item by new and old name. Expected: raw beef has a Grilling page; "burnt food" finds the item and "burnt skewer" does not; LOOK: the pages read well.
+
 ## 9. History
 
 - 2026-11-21 (`dishes/meals #48`, 4.9): Bibimbap dropped from the pack (removed items); Kebab Sandwich unchanged.

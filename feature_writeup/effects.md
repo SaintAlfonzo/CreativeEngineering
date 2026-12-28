@@ -116,7 +116,7 @@ Mods are in alphabetical order after vanilla. Numbers are per level unless state
 | Ender Flu `alexsmobs:ender_flu` | Alex's Mobs | N | - | N | Y |  | Y | V (Enderiophage; each infection +1) | When it runs out: 10 damage and one Enderiophage per level (stacks to V) | N |  |  | When it runs out: 10 damage per level and one Enderiophage per level. | After the effect runs out naturally, the user takes massive damage and an Enderiophage will spawn. Inflicted by an Enderiophage. |
 | Exsanguination `alexsmobs:exsanguination` | Alex's Mobs | N | - | N | Y |  | Y | III (Frilled Shark; Shield of the Deep) | Each second: magic damage = level; never more than the seconds left (III for 3 s = 3+2+1) | N |  | Wither, Poison: slight | Each second: magic damage = level, never more than the seconds left; can kill. Frilled Shark bite. | Gradually drains health. |
 | Scared Still `alexsmobs:fear` | Alex's Mobs | N | - | N | Y |  | N | I (capped) |  (no walking or jumping at I) | N |  | Power Outage: total; Shocked: total; Concrete Feet: slight | Can't move or jump; a Tiger revealing itself. | Makes the target unable to move. Effect applied when a Tiger reveals itself to the user. |
-| Fleet-Footed `alexsmobs:fleet_footed` | Alex's Mobs | N | - | N | Y |  | N | I (capped) | Y | Feather Feet (applied, hidden; HeldEffectParts) |  | Speed: slight | +0.2 speed (about 3x walk) while sprinting in the air; from Jerboas. | Increases player speed whilst jumping and sprinting. |
+| Fleet-Footed `alexsmobs:fleet_footed` | Alex's Mobs | Y (pack) | Y | N | Y |  | N | I (capped) | Y | Feather Feet (applied, hidden; HeldEffectParts) |  | Speed: slight | +0.2 speed (about 3x walk) while sprinting in the air; from Jerboas. | Increases player speed whilst jumping and sprinting. |
 | Knockback Resistance `alexsmobs:knockback_resistance` | Alex's Mobs | Y | Y | Y | Y (pack) |  | Y | II (potion) | +50% knockback resistance per level; immune at II | N |  | Resilience (Quark): total | +50% knockback resistance; level II ignores knockback. | Gives 50% knockback resistance per level; at level II and above you ignore knockback entirely. |
 | Lava Vision `alexsmobs:lava_vision` | Alex's Mobs | Y | Y | Y | Y |  | N | I (capped) |  | N |  | Night Vision: slight | See through lava. | Allows seeing through lava. |
 | Oiled `alexsmobs:oiled` | Alex's Mobs | N | - | N | Y |  | N | I (capped) |  | N |  | Water Walker: total; Dolphin's Grace: slight | Float up in water and rain; sneak to sink. | Oil floats on water. Cover yourself in oil to float on the surface of water and outside in the rain. |
@@ -153,7 +153,7 @@ Mods are in alphabetical order after vanilla. Numbers are per level unless state
 | Caffeinated `farmersrespite:caffeinated` | Farmer's Respite | N | - | N | Y (pack) | Coffee Berries | Y | III (Coffee) | +10% walk speed and +20% attack speed per level; phantom part  | N |  | Phantom Bane: total (phantom spawns); Restfulness: total; Speed, Haste: slight | +10% walk speed, +20% attack speed, keeps resetting time since rest. | Increases walk speed by 10% and attack speed by 20%, and keeps resetting the time since you last slept, so phantoms don't come. |
 | Alienating `fruitsdelight:alienating` | Fruits Delight | N | - | N | Y | Durian | N | I (capped) |  | Y | Weakness, Disgusted (on others) |  | Every second, mobs within 12 blocks get Weakness and Disgusted. | Apply disgusted and weakness effect to surrounding entities without this effect |
 | Appetizing `fruitsdelight:appetizing` | Fruits Delight | N | - | N | Y | Hawberry | N | I (capped) |  | N |  |  | Eat when full. | Eat and drink even when you are full. |
-| Steady (was Astringent) `fruitsdelight:astringent` | Fruits Delight | N | - | N | Y | Persimmon | N | I (capped) |  | N |  |  | No slipping; does not trigger plates, tripwires or dripleaf. | Grant more friction when walking on low-friction blocks, such as ice. |
+| Steady (was Astringent) `fruitsdelight:astringent` | Fruits Delight | N | - | N | Y | Persimmon | N | I (capped) |  | N |  |  | No slipping, no slowdowns but Slowness; does not trigger plates, tripwires or dripleaf (2.10). | Grant more friction when walking on low-friction blocks, such as ice. |
 | Brightening `fruitsdelight:brightening` | Fruits Delight | N | - | N | Y | Blueberry | N | I (capped) |  | N |  |  | Immune to Blindness and Darkness. | Make player immune to blindness and darkness |
 | Chorus `fruitsdelight:chorus` | Fruits Delight | N | - | N | Y |  | N | I (capped) | ; the pack remaps it to Teleport (Vinery) | N |  | Teleport (Vinery): total | One random chorus-fruit teleport. | Teleport player randomly |
 | Cycling `fruitsdelight:cycling` | Fruits Delight | N | - | N | Y | Kiwi | Y | I | Drops 1 level as XP every 1 s at I; interval doubles per level (2 s at II; 4 s at III) | N |  |  | Drops 1 level as XP orbs every second (slower per level). | Player will drop 1 level of experience as orbs every second |
@@ -167,7 +167,7 @@ Mods are in alphabetical order after vanilla. Numbers are per level unless state
 | Refreshing `fruitsdelight:refreshing` | Fruits Delight | N | - | N | Y | Lemon | N | I (capped) |  | N |  | Stimulation: total | Immune to Mining Fatigue. | Make player immune to mining fatigue |
 | Shrinking `fruitsdelight:shrinking` | Fruits Delight | N | - | N | Y | Cranberry | N | I (capped) |  | N |  |  | Half size while sneaking; crawl through 1-block gaps. | You can crawl into 1-block space when sneaking. |
 | Sliding `fruitsdelight:sliding` | Fruits Delight | N | - | N | Y | Mangosteen | N | I (capped) |  | N |  |  | Boats slide on land like on ice. | Reduce friction between your boat and blocks. |
-| Suspicious Smell `fruitsdelight:suspicious_smell` | Fruits Delight | N | - | N | Y | Durian | N | I (capped) |  | N |  |  | See suspicious stew effects; spot suspicious sand. | You can see effects in suspicious stew and find suspicious sand easily |
+| Suspicious Smell (removed, 2.6) `fruitsdelight:suspicious_smell` | Fruits Delight | N | - | N | Y | Durian | N | I (capped) |  | N |  |  | See suspicious stew effects; spot suspicious sand. | You can see effects in suspicious stew and find suspicious sand easily |
 | Sweetening `fruitsdelight:sweetening` | Fruits Delight | N | - | N | Y | Pineapple | N | I (capped) |  | N |  | Stimulation: total | Immune to Slowness. | Make player immune to slowness |
 | Burrowing `fungidelight:burrowing` | Fungi's Delight | Y | Y | Y | Y |  | Y | II (potion) | +50% mining speed per level on shovel blocks | N |  | Haste: slight | +50% mining speed on shovel blocks. | +50% Mining Speed on soil (level I), +100% (level II): blocks a shovel mines. |
 | Weak Stomach `fungidelight:weak_stomach` | Fungi's Delight | N | - | N | Y |  | N | I (capped) |  | N |  | Intoxication: slight | Drinking alcohol or a potion gives Nausea I, Poison II and Weakness II for 10 s. | Drinking alcohol or any potion other than water while it lasts gives Nausea I, Poison II and Weakness II for 10 seconds. |
@@ -204,7 +204,7 @@ Mods are in alphabetical order after vanilla. Numbers are per level unless state
 | Vibing `upgrade_aquatic:vibing` | Upgrade Aquatic | Y | Y | Y | Y |  | Y | II (potion) | Mobs touching you get Regeneration one level above it (Regeneration II at I) | Y | Regeneration (on whatever touches you) |  | Mobs touching you get Regeneration one level higher. | Inflicts regeneration on mobs that physically touch the user; higher levels increase the given regeneration effect level. |
 | Travel Fatigue `via_romana:travellers_fatigue` | Via Romana | N | - | N | Y (ported) |  | N | I (capped) |  | N |  |  | Cooldown after fast travel along a road. | Prevents fast travel. (Effect Insights 26.3.1) |
 | Armor `vinery:armor_effect` | Vinery (port) | N | - | N | Y |  | Y | VI (Aegis Wine aged) | +2 armor and +3 armor toughness per level | N |  | Resistance, Frosty Armor, Berserking: slight | +2 armor, +3 armor toughness. | Increases Armor and Armor Toughness. |
-| Climbing `vinery:climbing_effect` | Vinery (port) | N | - | N | Y | Banana (raw and most foods) | N | I (capped) |  | N |  | Agility: total; Clinging: slight | Walk into a wall to climb it. | Allows climbing Walls. |
+| Climbing `vinery:climbing_effect` | Vinery (port) | Y (pack) | Y | N | Y | Banana (raw and most foods) | N | I (capped) |  | N |  | Agility: total; Clinging: slight | Walk into a wall to climb it. | Allows climbing Walls. |
 | Explosion `vinery:creeper_effect` | Vinery (port) | N | - | N | Y |  | Y | I | Explosion power 1 per level (a creeper is 3); self damage 50 at every level | N |  | Instant Damage: slight | You explode (power = level) and take 50 damage. | Causes the player to explode after a few seconds. Kaboom! |
 | Double Jump `vinery:double_jump` | Vinery (port) | N | - | N | Y (pack) |  | Y | VI (Clark Wine aged) | +0.1 jump velocity per level (as Jump Boost); fall damage -1 block and the mid-air jump  | Y | Jump Boost (plus a mid-air jump) | Jump Boost: total | Jump Boost's height and less fall damage, plus a second jump in mid-air. | Jump as high as Jump Boost of the same level, take a little less fall damage, and press jump again in mid-air to jump a second time. |
 | Experience `vinery:experience_effect` | Vinery (port) | N | - | N | Y |  | Y | VI (Mojang Noir aged) | +50% XP from orbs per level (rounded down) | N |  |  | +50% XP from orbs. | Increases Experience gained. |
@@ -502,9 +502,9 @@ rule above off (the `farmersrespite` entry had turned Phantom Bane's HUD icon on
 | Builder's Tea Haste (Create), Canned Pufferfish (Canned Goods), Farmer's Respite foods, Immersive Weathering foods | third-party | 5- or 6-arg, hidden | **shown** (`forceHudIconItems`, 2026-10-31); Builder's Tea from an open-ended pipe: `mixin/CreateTeaPipeIconMixin` |
 | Anti-Fire (Immersive Petroleum) | `isVisibleInGui` / `isVisibleInInventory` false | client extension | hidden: internal marker |
 
-Open (owner, 2026-10-31, not built): the open-ended pipe's Builder's Tea Haste lasts 21 ticks, refreshed every 5; make it
-20 s from a CEConfig value (TODO `potions/effects #15`). More fluids drinkable from an open-ended pipe (the pack's drink
-fluids, `OpenEndedPipe.registerEffectHandler`; TODO `potions/effects #16`).
+Builder's Tea spilling out of an open-ended pipe gives Haste for `[effects] pipeTeaHasteSeconds` (20;
+`potions/effects #15`, `development/creativeEngineering` `CreateTeaPipeIconMixin`). Open: more fluids drinkable from an
+open-ended pipe (the pack's drink fluids, `OpenEndedPipe.registerEffectHandler`; TODO `potions/effects #16`).
 
 ### 2.6 Swaps and removals (TODO `potions/effects #9`, built 2026-10-31)
 
@@ -520,6 +520,8 @@ tooltips name the new effect; `global.foodEffectSwaps` (`food_values.js`) does i
 | Resilience (Quark) -> Knockback Resistance (Alex's Mobs) | remap (Quark Delight's crab gives it by command); Resilience mixes removed (`potions.js` REMOVED_POTIONS); new mix Awkward + Crab Shell -> Knockback Resistance (no crab claw exists; decided 2026-10-31) |
 | Restfulness and Insomnia (Upgrade Aquatic) removed, with the Flare | removed; their 4 potions' mixes removed; the Flare only came from Insomnia on a Phantom (no natural spawn); `removed_mobs.js` refuses it joining a level; spawn egg in `global.removedItems` |
 | Power Outage (Alex's Mobs) removed | removed (only source: the April Fools grizzly bear AI) |
+| Suspicious Smell (Fruits Delight) removed (1.4.0) | registered but no longer applied (`[effects] removed`), hidden in JEED; running ones end by themselves |
+| Rustic Delight and Miner's Delight Haste potion ids (1.4.0) | potion ids remapped to Creative Common's Haste potions (2.10) |
 
 All six old effects are in JEED's `hidden_effects` (`config/jeed-client.toml`). The effects stay registered (other mods'
 code names them).
@@ -614,6 +616,39 @@ parts) and Poison; splash, lingering and tipped-arrow forms come from the vanill
 the mixes are item-agnostic, so Create's Automatic Brewing, the Mechanical Mixer and the IE Mixer brew them too. The
 Antidote effect has no icon texture yet (an instant effect never shows in the HUD; JEED's page shows a missing sprite).
 Tests EF-35 to EF-43.
+
+### 2.10 Steady, Haste, potions and worn effects (1.4.0)
+
+**Steady** (`fruitsdelight:astringent`, row `food-tuning #68`): no slipping, no plate, tripwire or dripleaf triggers, and
+nothing slows the holder but the Slowness effect. Canceled: soul sand and honey speed and jump factors; slime, flesh, soap
+and entrails brakes; webs, bushes, powder snow, bamboo spikes, sticky basket, razor wire; every speed modifier below zero
+from any mod (the modifiers stay but do not count); wading, falling, climbing and air drag in snow, leaf layers and thick
+webs; weak jumps; sinking into soft ground; sprint lock while freezing. Leaf thorns do not prick a Steady walker (sprinting
+still does). Kept: Slowness, Pinned, Shocked and wire holds, slow falls (wall and honey slides, Slow Falling), water, lava,
+sneaking, item use and fall cushioning. Code: Creative Common `effect/SteadyRules`, Creative Atmosphere `surface/`.
+
+**One Haste potion** (`potions/effects #17`): Creative Common's `haste`, `long_haste`, `strong_haste`. Rustic Delight's and
+Miner's Delight's old potion ids are remapped to them (`swaps/effects_potions.json`), so old bottles still work. Haste +
+fermented spider eye gives Miner's Delight's Mining Fatigue (3 min); Creative Common's own Mining Fatigue (prismarine
+crystals, 1.5 min) stays. Haste is also given by held Felsic (I) and Dragon (II) tools ([armor_effects.md](armor_effects.md)).
+
+**New potions** (`potions/potions #7`): Potion of Fleet-Footed (Swiftness II + roadrunner feather) and Potion of Climbing
+(Leaping + dried banana; with Jump Boost I for the same time). 3 min, 8 min with redstone, no strong form. Fleet-Footed
+widens the view by 12.5 % (was 25 %).
+
+**Worn armor effects** run `[effects] armorEffectSeconds` (40) and are given again at `armorEffectRenewSeconds` (10) left
+([armor_effects.md](armor_effects.md), `effects #23`).
+
+**Mango:** Mango Jello, Jelly, Milkshake, Salad and Tea and the Orange Mango, Peach Mango and Mango Pineapple Smoothies no
+longer give Rage Aura (`fruit #5`); a raw ghost pepper gives it for 10 s.
+
+### 2.11 Phantoms (`mob-and-block-tweaks #14`)
+
+Creative Common, `[phantoms]` in `creativecommon-common.toml`: phantoms attack only players with more than
+`sleeplessNights` (5) nights in a row without sleep, counted at sunrise (`onlySleepless`, true). A slept night starts again.
+A phantom flees a player with Phantom Bane within `baneFleeRange` (16) blocks and is gone after `baneDespawnSeconds` (10),
+without drops; a named or persistent one flees but stays. Phantom Bane ending still resets the time without sleep.
+Code: `effect/PhantomRules`, `effect/PhantomFear`.
 
 ## 3. What the pack changes
 
@@ -768,7 +803,7 @@ Tests EF-35 to EF-43.
 - **F12. Unbrewable beneficial effects. Your call** whether any should get a potion: Fleet-Footed, Orca's Might, Oiled,
   Agility/Climbing, Water Walker, Lava Walker, Magnet, Experience, Allure. The 18 Fruits Delight effects, Neapolitan and
   Vinery are food-only by design. Agility is remapped to Climbing since 2026-10-31 (2.6), so only Climbing is left of
-  that pair.
+  that pair. Fleet-Footed and Climbing have potions since 1.4.0 (2.10).
 - **F13.** FIXED 2026-10-20: CEConfig `[effects]` makes it BENEFICIAL (blue), with 5 more recolours from the 2.4
   audit. **Rest is filed as harmful.** Create Confectionery registers it `HARMFUL`, so it shows red, although all it does
   is remove nearby phantoms. Cosmetic.
@@ -813,24 +848,10 @@ Brief: [briefs/ui_effects.md](briefs/ui_effects.md). Nothing here is built.
 - [TODO](todo/todo.csv) `ui/effects #11`: Weak Stomach (`fungidelight:weak_stomach`) gets a provider listing the cap foods; the cause (foods in
   `fungidelight:alcohol_reaction`) and the trigger (alcohol or any non-water potion) are worded separately.
 
-### One Haste effect (2026-11-01, `potions/effects #17`): finding, nothing built
+### One Haste effect (2026-11-01, `potions/effects #17`)
 
-Checked what registers Haste and who gives it. The effect is vanilla `minecraft:haste` (`MobEffects.DIG_SPEED`); no
-mod in the pack registers a second Haste effect, and every source already gives the vanilla one:
-
-| Source | Where | Effect |
-|---|---|---|
-| Rustic Delight haste potions (`rusticdelight:haste`, `long_haste`, `strong_haste`) | CD member `rustic`, `RDPotions` | vanilla Haste |
-| Rustic haste foods and coffees | CD member `rustic`, `RDFoods` (coffees then swap to Caffeinated in `food_values.js`, 2.1) | vanilla Haste |
-| Miner's Delight haste potions (`miners_delight:haste`, `long_haste`, `strong_haste`) | `backportedMiners` `MDPotions` | vanilla Haste |
-| Builder's Tea (open-ended pipe) | Create; icon from CB `CreateTeaPipeIconMixin` | vanilla Haste |
-
-So there is nothing to unify at the effect level, and no new effect was made. The real overlap is two **potion**
-lines with the same effect (Miner's D7, `MND-40`): one of them would have to stop registering, which leaves stacks in
-old worlds without a potion (no conversions) and, by Miner's D4, is decided only after an in-game test. Also, potion
-registration left Creative Common in wave 4: the pack's own potions are CB's `CommonPotions` (creative_split.md 7.8), so a
-pack-owned Haste potion line would be CB's, not Creative Common's. Owner choice needed: keep both lines, or drop one
-(which, and whether its brewing ingredient then brews the survivor).
+No mod in the pack registers a second Haste effect; the overlap was two potion lines with the same effect. Built in 1.4.0
+as one potion line (2.10).
 
 ## 5. File map
 
@@ -1002,6 +1023,24 @@ ingredient type.
   Nullifier, Phantom Bane, Copper Poisoning, Collapsing, Dioxide, Anti-Fire and the four Xaero switches show the 2.1
   texts (no "TODO", no "From ..." sentence); Copper Poisoning says Poison I for 4 seconds per level (SQ-EFX-21 for the
   lang file; the page look is a hand check in user_checks.md).
+
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **EF-53:** ([c_gameplay.qb](todo/build_1_4_0/tests_draft/c_gameplay.qb)) Phantoms: none after 4 sleepless nights, some after 5, a slept night starts the count again (B117). Action: a bot on a platform at y 70 at midnight; `time add 24000` with a pause, four times, `/zph 100`; a fifth time, `/zph 100`; a night in a bed; `/zph 100`. Expected: the count reads 4: 100 spawner passes make no phantom; 5: they make some; after the bed 0 and none again.
+- [ ] **EF-54:** ([c_gameplay.qb](todo/build_1_4_0/tests_draft/c_gameplay.qb)) A phantom leaves a player with 4 sleepless nights alone and attacks one with 5. Action: a vulnerable bot at midnight with 4 nights; a phantom summoned 12 blocks above it, hits on the bot listed for 40 s; one more night, the same again. Expected: no hit at 4 nights; at least one phantom hit at 5.
+- [ ] **EF-55:** ([c_gameplay.qb](todo/build_1_4_0/tests_draft/c_gameplay.qb)) Phantom Bane: phantoms fly away and are gone after 10 s without drops; a named one stays. Action: a bot with Phantom Bane on a platform; one plain phantom and one named, 8 blocks away; distances after 6 s, count after 14 s; `/zph 50` with 5 nights. Expected: after 6 s neither is within 14 blocks; after 14 s the plain one is gone and no membrane lies there; the named one still exists; no phantom spawns for the bot.
+- [ ] **EF-56:** ([c_gameplay.qb](todo/build_1_4_0/tests_draft/c_gameplay.qb)) Durian foods no longer give Suspicious Smell. Action: `/cdevtest food` on baked durian, durian pie, jello and jelly; a bot eats jelly bread with durian jelly; `effect give` of the effect. Expected: no food lists `fruitsdelight:suspicious_smell`; the bot does not get it from the bread nor from the command.
+- [ ] **EF-57:** ([e_steady_after_step6.qb](todo/build_1_4_0/tests_draft/e_steady_after_step6.qb)) Steady: cobwebs, soul sand and honey do not slow its holder; without it they do. Action: two pigs fall through 14 layers of cobweb, one with Steady; two bots walk 14 blocks of soul sand, one with Steady. Expected: the Steady pig stands on the ground after 4 s with 10 health, the other still hangs in the webs; the Steady bot walks at normal speed (about 0.2 blocks a tick), the other clearly slower.
+- [ ] **EF-58:** ([e_steady_after_step6.qb](todo/build_1_4_0/tests_draft/e_steady_after_step6.qb)) Steady walks every slowing block at the speed of grass; without it each of them slows. Action: two bots, one with Steady, walk 24 lanes of 16 blocks side by side; `steady_check.py lanes` compares the speeds. Expected: Steady: at least 0.88 of its grass speed in every lane on dry ground (0.85 in powder snow and powdered sugar); the plain bot is slower than it in each; water slows both alike, honey fluid and rice slow only the plain one.
+- [ ] **EF-59:** ([e_steady_after_step6.qb](todo/build_1_4_0/tests_draft/e_steady_after_step6.qb)) Steady starts and ends without a step; gains, Slowness and holds still count; sprint while freezing. Action: a bot standing still: the speed attribute on grass, in a web, with Steady, cleared again, with a foreign loss, gain and hold, with Slowness; then a sprint while freezing, with and without Steady. Expected: speeds in order 0.1, 0.05, 0.1, 0.05, 0.1 (loss of 40 % ignored), 0.12 (gain of 20 % kept), 0 (hold kept), 0.085 (Slowness I kept), 0.05 at the end; freezing: sprints at 0.26 or more with Steady, 0.22 or less without.
+- [ ] **EF-60:** ([e_steady_after_step6.qb](todo/build_1_4_0/tests_draft/e_steady_after_step6.qb)) Steady jumps full height from honey, snow, powder snow, with Sticky and freezing, and climbs a thick web at ladder speed. Action: two bots jump side by side on each surface, `/zpth watch` every tick; `steady_check.py jump` compares the highest points. Expected: Steady rises at least 1.15 blocks everywhere (grass jump: 1.25); without it honey, 6 snow layers, powder snow and Sticky give at most 0.85 of that; in a web of 5 x 5 x 8 Steady climbs at least 2.5 blocks in 30 ticks, the plain bot at most 0.7 of it.
+- [ ] **EF-61:** ([e_steady_after_step6.qb](todo/build_1_4_0/tests_draft/e_steady_after_step6.qb)) Steady keeps the fall cushion of leaf and snow piles, is not locked in snow, and Slow Falling still slows. Action: husks fall 14 blocks onto stone, a full leaf pile and a 3 block snow pile, each with and without Steady; one pushed sideways deep in the snow pile; one Steady husk with Slow Falling. Expected: each pair ends with the same health; stone hurts (under 15 of 20), leaves and snow hurt less; the push moves only the Steady husk; Slow Falling: still in the air after 2 s.
+- [ ] **EF-62:** ([e_steady_after_step6.qb](todo/build_1_4_0/tests_draft/e_steady_after_step6.qb)) Steady in razor wire and in a 6 layer leaf pile: the wire hurts but does not slow, a walk is not pricked, a sprint is (fixed in step 6 part 3b). Action: bots with and without Steady walk 14 blocks of razor wire; a vulnerable bot walks 10 times through 22 blocks of 6 layer oak leaves, without and then with Steady, and then sprints through them 10 times with Steady. Expected: in razor wire the Steady bot walks at 0.19 blocks a tick or more and loses health, the other one is far slower; a walker in 6 layers keeps full health with Steady as without it; the sprinter with Steady loses some.
+- [ ] **EF-63:** ([h_engineering_server.qb](todo/build_1_4_0/tests_draft/h_engineering_server.qb)) Builder's Tea spilling from an open pipe gives Haste for 20 s, not 1 s. Action: a Fluid Tank of tea, a Mechanical Pump on a creative motor and one open pipe; a bot stands in the outflow; its effect read. Expected: Haste with 300 to 400 ticks left (20 s, given again while the tea flows); it was 21.
+- [ ] **CQ-EF-64** ([h_client.qb](todo/build_1_4_0/tests_draft/h_client.qb)): Steady: effect page, ladder line, WTHIT without a slowdown, not sunk into mud. Action: the JEED page of Steady; the ladder text in the language file; WTHIT on corn and a third person view on mud, each without and with Steady. Expected: text: the ladder line as built; LOOK: as the look lines say.
 
 ## 9. History
 

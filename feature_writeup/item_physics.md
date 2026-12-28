@@ -416,6 +416,13 @@ Item physics 2 (2026-12-04). "Fire" is a fire block or a lit campfire.
 - [ ] **IP-65 Unruled item warning:** server start: `logs/latest.log` has `[itemphysic-unruled] 0 unruled items` and no `[itemphysic-unruled]` WARN line; a Cold Sweat waterskin and a thermometer are in `creativeatmosphere:physics/family/container` and `/machine` (R49). Dev side: `python3 tools/check_all.py --only item_physics_unruled` passes. (`item-physics #26`, R49, R50)
 - [ ] **IP-50 Magma cube on lava:** summon a size 0 magma cube (`{Size:0}`) and a size 1 one over a lava pool -> both stand and hop on the surface; neither swims (all magma cubes stand on lava, owner, 2026-12-23). (`items/item-physics #7`)
 
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **IP-71:** ([a_data.qb](todo/build_1_4_0/tests_draft/a_data.qb)) Golden egg and Floral Enchantment bushes: physics and passthrough tags. Action: `/cdevtest tagsof` on the golden egg, the enzymes and two bushes. Expected: the golden egg is in the sinks tag; enzymes are a light powder; the bushes are in the wild crop passthrough tag (0.75) and in no other passthrough tag.
+
 ## 8. History
 
 - 2026-12-13: JEI operator-only items (R51 Q6, `jei-coverage #39`): shown to creative-mode players anywhere (also on a

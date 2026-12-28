@@ -240,6 +240,13 @@ Scratch queue section SQ-CDJ7 (2026-11-03): SQ-GLD2-01 (nugget recipes), -02 (gi
 (gilded cans, after `/dumpfood` and `gen_can_types.py`); CQ-GLD2-04 (gilded names, client).
 Scratch queue 2026-11-16: SQ-RC-01 ([recipes_cooking.md](recipes_cooking.md) RC-186; Arc Furnace gilding takes 4 gold, golden carrot, apple and a goldenfood food).
 
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **GLD-18:** ([f_food.qb](todo/build_1_4_0/tests_draft/f_food.qb)) Golden and Gilded Cake slices: 4 and 8 hunger, the sweets' effects, also at full hunger; golden food eaten at full hunger. Action: a bot at 4 hunger eats a slice of each placed cake; at 20 hunger a second slice of each, a Golden Apple, a Golden Nutritional Bar and, as control, bread. Expected: food 8 and 12; Regeneration II 5 s, Speed II 15 s, Nourishment 30 s, then III 20 s, III 60 s, 60 s; two bites gone from each cake; apple and bar eaten at 20 hunger, bread not; no Absorption, Resistance or Fire Resistance.
+
 ## 9. Buff family plan (owner draft, scratchpad 2026-11-13, NOT built)
 
 TODO `food/types-and-tuning #24`. Today's effects stay until the owner settles this table. Rule: all effects and

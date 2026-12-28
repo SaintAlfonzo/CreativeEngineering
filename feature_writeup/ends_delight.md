@@ -453,6 +453,14 @@ Tests (scratch queue SQ-ENM-01 to -05; SQ-DNR-E-01 to -04 and SQ-EDL-01, -03, -0
 | ENM-06 | Old save and configs from the release jars (`enders_additions`): blocks and items stay, the config file and `[members]` switch carry over to `endersadditions` (queue SQ-RFX-34) |
 | ENM-05 | Spice and soil tags present with and without Ender's 1.2.2 |
 
+## Tests
+
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **EDL-32:** ([f_food.qb](todo/build_1_4_0/tests_draft/f_food.qb)) End crops: planted and growing on tilled end stone only, standing plants stay on end stone. Action: six End plants used on end stone and on tilled end stone; four plants set on end stone get a new neighbor; 80 random ticks on chorusflame and void pepper on both soils. Expected: amberveil, ethereal saffron, chorusflame and void pepper are planted on tilled end stone only, chorus succulent and chorus flower on both; the standing plants stay; on end stone nothing grows (mean age 0, no pepper), on tilled end stone both do.
 
 ## Owner note (scratchpad 2026-11-13, not built)
 

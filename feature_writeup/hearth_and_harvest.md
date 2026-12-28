@@ -1177,6 +1177,13 @@ Rows are in the "SQ-HH full suite" section of `scratch_queue.md` (removed 2026-1
 | Fungi Delight `onPigInteract` | Cancels the truffle feed at default priority, so `ManureDrops.onEntityInteract` may be skipped for truffle feeds | no row; needs a live check |
 | J22, J23 | J22's "not yet copied" is out of date (backup exists); J23 now reads `-04`, matching the jar (J89; checked 2026-11-28) | none |
 
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **HNH-103:** ([f_food.qb](todo/build_1_4_0/tests_draft/f_food.qb)) Stomping Basin: three landings in iron press 4 recipes, without armor 3; a placed Grapevine Pot still works and gives its grapes back. Action: two basins with 20 sweet berries, three landings each by an armor stand in full iron and one without; a filled Grapevine Pot landed on five times, tapped once with a wine bottle and broken; a second broken unpressed. Expected: 2000 and 1500 mB of juice; the pot reaches stage 6, one bottle of juice leaves 9 grapes; broken they give 9 and 12 red grapes and one pot or basin item each; the pot has no recipe.
+
 ## 9. History
 
 - 2026-10-30: investigation written (overlap and integration process only), nothing built. Jar unpacked and

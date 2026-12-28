@@ -646,8 +646,7 @@ has no home comes after all sections except `technical` (`atEnd`), and the repor
 `facets` read a property off an id's path (wood type, form, color, material, shape); the longest match wins, so `dark_oak`
 is not `oak`. A node sorts by one (`facet:color`) or by a player option (`group:wood`, `group:color`), which picks the
 facet order: wood by form (default) or wood type, colored sets by color (default) or material. Membership and tags do not
-change, and saving the config file sorts a running JEI again. Used by the `wood` and `building_sets` sections, which hold
-no members of their own until steps 3 and 5 of the plan, so the options change nothing visible before that.
+change, and saving the config file sorts a running JEI again. The `wood` section sorts by `group:wood` and `building_sets` by `group:color`.
 
 ### 14.4 Technical and creative items
 
@@ -655,7 +654,34 @@ Creative Atmosphere's `OperatorOnlyJEI` reads two generated tags (`tools/item_ph
 (28 technical, admin and debug items; permission level 2 or more) and `physics/jei_creative_only` (22 creative versions of
 real items; also creative mode). Test IP-64.
 
-### 14.5 Tests
+### 14.5 Rules and sort modes in `order.js`
+
+A node's `from` is a list of globs, turned into one pattern per node at load (`jeiRules`):
+
+- `*` is any run of characters, `{a,b}` one of them (nestable), `@mod` a whole mod. A leading `*:` skips the mods that stay
+  together in their home (`jeiWhole`); `**:` covers every mod.
+- One id, one node, so no node needs an `except` to avoid another. An id in a `list` belongs to that node. Then the
+  sections in `jeiFirst` win (technical, oxidized, spawn eggs, music discs, potions, train decor), then the file's order. A
+  node with `rest: true` takes only what no other node wants. A deeper node of the same branch beats its parent.
+- `food: [...]` adds to a node's `list` the members of those food families (and their subfamilies, from
+  `food_families.json`) that no list names; the first node that asks gets them.
+
+`sort` of a node is a chain of modes, ties going to the next (default `mod`, `creative`):
+
+| Mode | Order |
+|---|---|
+| `list` | position in the node's `list` |
+| `mod` | mod order (the node's `modOrder`, else the pack's) |
+| `name` | display name |
+| `creative` | the order JEI registered them |
+| `facet:<name>` | a facet read off the id |
+| `group:<name>` | the facets of the player's option |
+| `potion` | by effect in the effects' own order, then form in the `list` order, level and length; potions without effects first |
+| `enchantment` | each enchantment from its lowest level up |
+
+`atEnd: true` puts a node after everything without a home (the `technical` section, filled by globs and a list).
+
+### 14.6 Tests
 
 - [ ] **JO-20:** JEI with an empty search runs through the sections in the order of plan_jei_order.md section 2: one-off
   equipment, material sets, guns, arrows, resources, ... effects. Empty until the fill steps: wood, end materials, spawn

@@ -317,6 +317,16 @@ Creative for setup, survival-like for the machines. Use JEI (R / U) and F3+H.
 - [ ] **PO-32 Lingerification rate:** IE Refinery, 1000 mB splash Resistance + 250 mB dragon's breath -> 1000 mB lingering
   Resistance, as the Create mixer and the IE Mixer.
 
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **PO-39:** ([c_gameplay.qb](todo/build_1_4_0/tests_draft/c_gameplay.qb)) One Haste potion: brewing in the stand. Action: `/cdevtest potion` for the brewing steps, also with a splash bottle; one brewing stand with golden coffee beans. Expected: Awkward + golden coffee beans = creativecommon:haste, redstone long, glowstone strong, fermented spider eye Miner's Delight Mining Fatigue; the splash bottle keeps its kind; Awkward + Copper Carrot = Night Vision; Awkward + prismarine crystals = Creative Common's Mining Fatigue; the stand makes it.
+- [ ] **PO-40:** ([c_gameplay.qb](todo/build_1_4_0/tests_draft/c_gameplay.qb)) Old Haste bottles of Rustic Delight and Miner's Delight work as the new one. Action: a bot drinks a bottle of `rusticdelight:strong_haste`, then, cleared, one of `miners_delight:haste` and one of `miners_delight:long_haste`. Expected: Haste II for 90 s; Haste I for 3 min; Haste I for 8 min.
+- [ ] **PO-41:** ([h_brewing_server.qb](todo/build_1_4_0/tests_draft/h_brewing_server.qb)) Potions of Fleet-Footed and Climbing: the brewing steps, 3 and 8 minutes, no strong form. Action: `potion` with each ingredient; six brewing stands; a bot drinks all four. Expected: Swiftness II + roadrunner feather, Leaping + dried banana, redstone on both, gunpowder on Climbing; glowstone does nothing; 3600 and 9600 ticks, Climbing with Jump Boost I for the same time.
+- [ ] **CQ-PO-42** ([h_client.qb](todo/build_1_4_0/tests_draft/h_client.qb)): Names and times of the Fleet-Footed and Climbing potions, all four bottle kinds; their JEI brewing pages. Action: tooltip texts of the drinkable, splash and lingering bottle and the arrow, short and long; the JEI uses of the roadrunner feather and the dried banana. Expected: text: eight names without a raw key, 3:00 and 8:00, Climbing lists Jump Boost; LOOK: the brewing pages.
+
 ## 8. History
 
 - 2026-09-06 to 2026-09-08: potion fluid rework: IE Mixer, Bottler and Refinery on `create:potion`, splash/lingering parity,

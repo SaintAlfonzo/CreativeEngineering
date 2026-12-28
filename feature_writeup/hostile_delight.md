@@ -619,6 +619,14 @@ All three raw items are cabbage roll ingredients. The pack's End barbecue stick 
 - [ ] **HTD-31:** Drink Ghast Brew at 4 health -> heals 8 once, not to full (B12) *2026-12-04 scratch server FAILED (r1204, SQ-W3G-06): Ghast Brew at 8 of 40 health heals to 40 (effects line `instant_health:1:26`, B12: the duration effect applies every tick), expected 16.*
 - [x] **HTD-32:** JEI search "Frozen Flesh", recipes of a snowball and rotten flesh -> hidden, no recipe, in no item tag *2026-12-04 scratch server PASSED (r1204, SQ-W3D-12).*
 
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **HTD-48:** ([a_live.qb](todo/build_1_4_0/tests_draft/a_live.qb)) Endermites drop Mite Crust to a knife and no meat without one. Action: `/cdevtest kill` 20 endermites with an iron knife, 20 with an empty hand, drops summed. Expected: with the knife 20 or more Mite Crust and no other endermite meat; with the empty hand none of them.
+- [ ] **HTD-49:** ([a_live.qb](todo/build_1_4_0/tests_draft/a_live.qb)) Magical Butter gives 55 experience points, its cookie 7, at level 0 and at level 20. Action: a survival bot eats one of each, is set to 20 levels, eats one of each again; `xp_total` read before and after every meal. Expected: xp_total rises by 55, 7, 55 and 7.
+
 ## 9. History
 
 - 2026-12-26: status lines corrected to partly built; H2, H6 and H7 rulings of 2026-12-26 recorded in 5.2.

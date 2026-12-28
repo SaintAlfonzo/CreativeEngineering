@@ -1025,6 +1025,14 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
 **Server side (only when the dedicated server is back)**
 - [ ] **BR-27 Server parity:** with the new Creative Common jar on the server, repeat BR-11, BR-15 and BR-17 while connected. -> Same values, and no rubber-banding when walking across camo'd frames.
 
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **CQ-BR-111** ([h_client.qb](todo/build_1_4_0/tests_draft/h_client.qb)): Leaf cross: leaves fill the pile the player stands in, in its own leaf and height, not the pile beside it; off switch. Action: pairs of equal piles of Oak, Cherry and Azalea leaves at 2, 5 and 8 layers; the player stands in the left one of each, seen in first person looking down and in third person from behind; then `leafCross` off. Expected: LOOK: as the look lines say.
+- [ ] **CQ-BR-112** ([h_client.qb](todo/build_1_4_0/tests_draft/h_client.qb)): Fruit tree leaf piles show plain leaves: no flowers, no fruit. Action: the 13 Fruits Delight leaf piles in a row, 2 layers in front, 8 layers behind, in two halves. Expected: LOOK: every pile shows its plain leaf.
+
 ## 8. History
 
 - **2026-12-17:** a mob sunk in a pile no longer hops on the spot (`MobLayerHopMixin`, `LivingClimbMixin`); it still climbs out when it walks into the side of a pile; calves and the open-field adult read in SQ-BS-24 (`tooling/scratch-1115-follow-ups #23`, agent default). Falls onto up to one block of snow keep full damage (BR-100). Cobwebs: one speed in a fully surrounding web (`blockrunner #25`, BR-98).

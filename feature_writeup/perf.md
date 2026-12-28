@@ -726,6 +726,23 @@ Tests:
   still being written.
 - **Mixin resolver.** Checked against the `.mixin.out` ground truth (numbers in 3.4).
 
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **PF-125:** ([d_wood_before.qb](todo/build_1_4_0/tests_draft/d_wood_before.qb)) Wood world, before: every row of the step 3c table placed and filled. Action: `wood_world.py feed table`: 72 blocks placed without neighbor updates, contents merged in; the old jars checked by the boot log. Expected: fixture: every block placed, every content accepted, the 7 traders registered with their stock and money; the log shows the old cut (613 Every Compat blocks, 28 other ids).
+- [ ] **PF-126:** ([d_wood_before.qb](todo/build_1_4_0/tests_draft/d_wood_before.qb)) Wood world, before: every cut block once, every cut item in a chest. Action: `wood_world.py feed sweep` (410 blocks in their default state, 2 apart) and `feed items` (19 chests; the last holds two filled drawers as items). Expected: fixture: every id of step3c_cuts.csv and the three smoked racks exists on the old jars and is placed.
+- [ ] **PF-127:** ([d_wood_before.qb](todo/build_1_4_0/tests_draft/d_wood_before.qb)) Wood world, before: a train on a curved track in smoked and in fir, standard, wide and narrow. Action: six lanes: two straight legs, a bot joins them with a curve, two stations, a one-bogey train assembled and sent round by a computer; the first train carries a filled smoked chest and smoked planks. Expected: fixture: six curves with the right track material, six trains assembled, each seen at both ends of its lane.
+- [ ] **PF-128:** ([d_wood_before.qb](todo/build_1_4_0/tests_draft/d_wood_before.qb)) Wood world, before: a picked-up drawer, a bot's inventory, then saved, checked and copied. Action: a survival bot breaks a filled smoked drawer and keeps it; another holds six kinds of cut items and one in its ender chest; both leave; `save-all flush`; `wood_world.py snapshot` and `known`; the world copied with saving off. Expected: the saved world holds exactly what wood_world.py placed (`known ok=N bad=0`); perf/runs/wood140/before_world and before.json exist.
+- [ ] **PF-129:** ([d_wood_after.qb](todo/build_1_4_0/tests_draft/d_wood_after.qb)) Wood cut: boot log on an old world. Action: boot log of the current jars on the saved before world. Expected: 698 Every Compat blocks and 409 other ids cut, one wood merged into oak, the four Create: Dreams & Desires woods, Lightman's Currency and Dramatic Doors Biomes O' Plenty parts and river left out; no survivor missing, no track material lost, no dictionary id missing.
+- [ ] **PF-130:** ([d_wood_after.qb](todo/build_1_4_0/tests_draft/d_wood_after.qb)) Wood cut: the old world loads as oak, nothing lost. Action: all chunks of the fixture loaded, the two bots join and leave, every chunk, the trader data and the track graph touched (`feed marks`), `save-all flush`; `wood_world.py snapshot`, then `compare` with the before save. Expected: `compare ... bad=0`: every cut block and item is its oak one with the same state; contents, cushions, sheets, drawer counts, upgrade, lock, sign text, trader stock, price and money kept; curves keep their gauge; kept woods unchanged; one retype line per old block entity type.
+- [ ] **PF-131:** ([d_wood_after.qb](todo/build_1_4_0/tests_draft/d_wood_after.qb)) Wood cut: the swapped containers, doors and traders work in play. Action: `/cdevtest inv`, `state` and `be` on one block of each table row; a bot opens the double chest, the cupboard and a trapped chest; the smoked drawer takes one more item; the open door closes. Expected: the double chest is one of 54 slots; each opens a menu; the drawer counts one more cobblestone; doors keep half, hinge and open; the trader still knows its trader id.
+- [ ] **PF-132:** ([d_wood_after.qb](todo/build_1_4_0/tests_draft/d_wood_after.qb)) Wood cut: the six trains still run on oak track of the same gauge. Action: after the load, `wood_world.py trains 90` looks at both ends of every lane; the curve material and the first train's cargo read with `data get`. Expected: every lane that ran in PF-127 is seen at WEST and at EAST; curves read `railways:oak`, `_wide`, `_narrow`; the train carries a Quark oak chest and oak planks.
+- [ ] **PF-133:** ([d_wood_after.qb](todo/build_1_4_0/tests_draft/d_wood_after.qb)) Wood cut: saved, loaded again and compared again. Action: a restart on the same world; the chunks loaded and touched again (`feed marks2`), `save-all flush`; compared with the before save and with the first after save. Expected: both comparisons `bad=0`; the second load retypes nothing: no `saved block entity` line; the trains still run.
+- [ ] **PF-134:** ([d_wood_after.qb](todo/build_1_4_0/tests_draft/d_wood_after.qb)) Wood cut: a filled smoked drawer picked up before the cut keeps its contents when placed. Action: the bot that broke the drawer in PF-128 puts it down again. Expected: a Storage Drawers oak drawer with 432 cobblestone and 21 wheat.
+- [ ] **PF-135:** ([d_wood_after.qb](todo/build_1_4_0/tests_draft/d_wood_after.qb)) Wood cut: rubber, treated wood, driftwood washing, river bark and the Banker without the cut woods. Action: `/cdevtest makes` and `rdetail`; a river log stripped with an axe; four Bankers at each of levels 2, 3 and 4, their offers listed. Expected: rubber has its recipes; treated wood from `minecraft:planks` with 125 mB creosote in a Spout and a Bottling Machine; driftwood planks still come from washing; the stripped river log drops nothing; no Banker offer has an empty item.
+
 ## 7. Known issues: third-party hot spots (fixed 2026-10-03)
 
 Found in the first server profile. Each is a throttle in Creative Common (the jar, 1.0.4, built, not in `mods/`) or
@@ -2022,6 +2039,14 @@ work) cut the "via portals" share, fog color sampling most of all.
   redirect on a call Rubidium already redirects. Owner request 2026-11-07. Test CQ-PNE-09.
 
 Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-HT-02 BATCH-FAULT (not judged: scratch server spawn-animals=false discards summoned horses; needs @@prep spawn-animals=true on HT.qb section 1, rerun in R2); SQ-IPO-01 BATCH-FAULT (not judged, stale 770,959 baseline in the shell guard, now the 2^20 ceiling, rerun queued); SQ-IPO-02 BATCH-FAULT (not judged: no truss formed at 2706 -57, needs Immersive Posts truss mechanics, rewrite pass).
+
+### 19.4 Distant terrain in the Nether since 1.4.0
+
+With `[fog] nether` on (Creative Compat, default), `DhDimensionView` draws distant terrain in the Nether to
+`[fog] netherFarTerrain` chunks (12, was 32 of 19.1) with Distant Horizons fog off (`netherFarTerrainFog` false); the
+game's own Nether fog starts and ends at `[fog] netherStart` and `netherEnd` ([creative_compat.md](creative_compat.md)
+1.3). With `nether` off, the 19.1 settings apply (32 chunks, thick at the edge). The overrides are cleared in every other
+dimension, also when another world is seen through an Immersive Portals portal.
 
 ## 20. World load and server tick fixes (2026-11-29, [plan_load_tick_perf.md](old_plans_need_execute/plan_load_tick_perf.md))
 

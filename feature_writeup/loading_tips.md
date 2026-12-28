@@ -132,6 +132,14 @@ Built-in packs (`resourcepacks/<folder>/` in the Creative Common jar, registered
 | LTP-13 | client, a test pack with a plain-string tip | F3+T | the tip shows; the count rises by one |
 | LTP-14 | client, small window, GUI scale 4 | join a server | the bar never covers the Cancel button (it moves below or hides) |
 
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **LTP-19:** ([c_gameplay.qb](todo/build_1_4_0/tests_draft/c_gameplay.qb)) Tips in chat: one a minute of play when set so, none after `/playersettings tips off`. Action: [chat_tips] minutes set to 1 in the running server; a bot online for 75 s; the bot turns its tips off, 75 s more; replies of `/playersettings tips`; the tip lines read from debug.log. Expected: the boot log counts the pack's own tips; the bot gets a tip within 75 s, none after `off`; the replies name the minutes and the command to undo it.
+- [ ] **LTP-20:** ([c_gameplay.qb](todo/build_1_4_0/tests_draft/c_gameplay.qb)) Tips in chat: the player's switch survives death and logout; the world switch wins. Action: a bot turns its tips off, dies, leaves and joins; then [chat_tips] enabled false, asked with tips on; config put back. Expected: still off after death and after rejoining; with the world switch off the reply says so even after `tips on`; on again when the switch is back.
+
 ## 8. History
 
 - 2026-11-06: investigated (Loading Screen Tips, Tips, Loading Tips; Notify, Broadcasty for chat). Loading Screen

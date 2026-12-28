@@ -90,8 +90,8 @@ has the block entity, and every pet links to that one. They are no cat homes. Mo
   starts a 1 day cooldown for that cat. Sitting, following and wild cats drop none on their own. Wander is Cozy's mode,
   which needs a home; on a cat without Cozy it is Domestication Innovation's wander command.
 - **Click modes** (`CatCozyCommandMixin`): an empty hand on your own cat goes Sit, Follow, Wander, Guard, Sit; a cat
-  without a usable Pet Bed goes Sit and Follow only, with a hint to link a bed. A hotbar line names the mode. Cozy's Stay
-  stays in the bed menu.
+  without a usable Pet Bed goes Sit and Follow only (the line "%s follows you", then the bed hint). A hotbar line names the
+  mode. Cozy's Stay stays in the bed menu. A guarding cat marks a hostile with "%s has marked a hostile".
 - **Genders and breeding:** cat gender is off (PET-60, row `mod-integration #242`; Cozy's `genderSystemEnabled = false`):
   stats, tooltips and the Cat Care Guide name no gender, and any two tame cats breed. The totem re-roll (class and
   health; costs the totem and 50 to 100 % of affinity and bond) is on, only while sneaking.
@@ -110,6 +110,24 @@ has the block entity, and every pet links to that one. They are no cat homes. Mo
 - **Cat Care Guide:** 16 pages of the pack's own text; tooltips on the Cat Treat, Yarn Ball and Cat Food Bowl.
 - **Cat's Grace** (Creative Common `effect/CatsGrace`, [effects.md](effects.md) 2.7): Potion of Swiftness II + Cat Whisker,
   90 s; redstone makes it 4 min; no level II.
+
+## 5a. Modes and guard for other pets (`mod-integration #257`; B100, B114, B116, A17)
+
+Code: `pets/PetGuard`, `pets/GuardRules`; `[pets]` in `creativecompat-common.toml` (`guard` true, `guardRadius` 10,
+`guardLeash` 16, `guardPostRange` 32).
+
+- A pet that never slept in a pet bed only stays or follows ("Sleeping at a pet bed unlocks more modes"); no pet wanders
+  without a bed, cats included. A new pet sits if taming made it sit, else follows. A pet that already wanders keeps it
+  until the next click; pets tamed without vanilla's taming call (foxes, rabbits, axolotls, frogs) start in their mod's mode.
+- After wander a slept pet has one more mode, guard. It goes to its bed when within 32 blocks, else guards where it stands.
+- Pets of the entity type tag `creativecompat:guard_pets` attack hostile mobs within 10 blocks of the post and let go at
+  16; all others, axolotls and frogs among them, make the mob glow for 3 s. Both send "PETNAME has marked a hostile", at
+  most every 10 s for a pet. Hostile means monsters; neutral ones only once angry. With the owner offline, guards leave
+  Creepers and Ghasts.
+- Where a plain click mounts (elephant, grizzly bear, saddled komodo dragon), sneak and click gives guard. Horses, their
+  kin and chested elephants have no guard mode.
+- Command Drum: wander only for pets that slept in a bed; any command ends a guard. The guard state is in Citadel's synced
+  data, so client and server read a click alike.
 
 ## 6. Known limits
 
@@ -137,7 +155,9 @@ owners). In game:
 - [ ] **PETS-12:** Hover the potion and look the effect up in JEI -> Speed II, Jump Boost II, Fleet-Footed, Feather Feet and Invisibility while Still are listed
 - [ ] **PETS-13:** Cat Whisker in the inventory and on the ground -> your whisker art; the item floats and burns
 - [ ] **PETS-14:** Shift + T over a sword in the inventory, then in the world facing a pet and a cow -> one chat line each; hover shows the item tooltip, the pet's card, the cow's name, type and health
-- [ ] **PETS-15:** Click an own cat with an empty hand five times, with and without a linked Pet Bed -> Sit, Follow, Wander, Guard, Sit with a hotbar line each; without a bed Sit and Follow only
+- [ ] **PETS-15:** Click an own cat with an empty hand five times, with and without a linked Pet Bed -> Sit, Follow, Wander,
+  Guard, Sit with a hotbar line each ("%s has marked a hostile" is the guard's warning line). Without a bed: Sit and Follow
+  only, "%s follows you" then the bed hint; a cat in Follow walks after you and teleports (open)
 - [ ] **PETS-16:** Drop sticks near a tame cat for a few minutes -> it carries or bats them, none ends on an edge above lava
 - [ ] **PETS-17:** Sneak-use a Training String on your cat, hover the cat's name in a pet news line (its stats card), read the Cat Care Guide, then feed two of your cats a Cat Treat each -> no gender anywhere; a kitten is born (server half SQ-PET-79 in `r1218/compat_build.qb`; look CQ-PET-17)
 - [ ] **PETS-18:** Drop a diamond, an iron ingot, a book and a poppy near a tame cat for a few minutes -> only the poppy is carried or batted (server rows SQ-PET-80, SQ-PET-81 in `r1218/compat_build.qb`)
@@ -146,6 +166,19 @@ owners). In game:
 
 - CQ-PET-11 (shared wolf card) passed.
 - Planned changes from CQ-PET-13 and CQ-PET-16, not built: the Cat Treat heals instead of breeding (`mod-integration #262`),
-  Cozy Cats gets a proper mod display name (`mod-integration #263`), and every pet needs to have slept in a pet bed to wander,
-  with a new hotbar line (`mod-integration #257`). Sections above describe the current build.
+  Cozy Cats gets a proper mod display name (`mod-integration #263`). The pet bed rule for wandering (`mod-integration #257`)
+  is built in 1.4.0 (5a).
 - CQ-PET-15 (cat and sticks) was not judged: cats play only with toy items since 2026-12-18, so the shots are stale.
+
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **PETS-19:** ([j_compat_server.qb](todo/build_1_4_0/tests_draft/j_compat_server.qb)) A pet that never slept in a pet bed: wolf, grizzly bear and crow only stay and follow; feeding keeps follow; a new pet does not wander. Action: own wolf, crow and (sneaking) grizzly bear clicked six times with an empty hand; the wolf in follow and hurt fed cooked beef; a wolf and a crow tamed through the game's own call. Expected: commands 1 and 2 (crow 1 to 3) come up, 0 never; the fed wolf still has command 2, more health and the bot one beef less; the new wolf has 1 and sits, the new crow 2.
+- [ ] **PETS-20:** ([j_compat_server.qb](todo/build_1_4_0/tests_draft/j_compat_server.qb)) Command Drum: wander only for the pet that slept, stay and follow for both; it ends a wolf's guard, a goose's too. Action: two wolves in follow, one that slept in a bed, a third on guard, and a goose on guard; the drum struck three times (wander, stay, follow). Expected: after wander: slept 0, the other still 2, the guard over; after stay 1 and 1; after follow 2 and 2; the goose, on guard before the first and again before the third, is off guard after both.
+- [ ] **PETS-21:** ([j_compat_server.qb](todo/build_1_4_0/tests_draft/j_compat_server.qb)) Wolf on guard: kills a zombie 8 blocks from the bed, leaves one at 20, a calm Enderman and an iron golem, gives up beyond 16, stays when the owner goes, still guards after its chunk was unloaded. Action: a wolf that slept, 4 blocks from its bed, clicked in wander; a zombie at 8; then a zombie at 20, an Enderman and an iron golem within 8; a zombie with 1000 health moved from 6 to 19 while the wolf bites; the owner 60 blocks off; the chunk unloaded and loaded. Expected: guard with the bed as post; the first zombie dead within 40 s after the 3 s glow; the other three untouched after 12 s; the far zombie no longer the target and the wolf back within 12 blocks; guard and post unchanged at the end.
+- [ ] **PETS-22:** ([j_compat_server.qb](todo/build_1_4_0/tests_draft/j_compat_server.qb)) Marking: sugar glider, axolotl and frog on guard make a zombie glow and do not fight it; at most one mark in 10 s. Action: the three pets that slept, each alone in a glass pen 40 blocks from the next, clicked in wander; a zombie at 6 blocks; the ticks until its next line read about 4, 8 and 14 s after the zombie came. Expected: guard=true for all three; each zombie glows once, keeps 20 health and is no target; the wait runs down from 4 to 8 s and is long again at 14 s: one mark in 10 s.
+- [ ] **PETS-23:** ([j_compat_server.qb](todo/build_1_4_0/tests_draft/j_compat_server.qb)) A guard ends: the next click, a Poisonous Potato; goose and gorilla go stand, guard, sit; the gorilla's own sitting ends nothing. Action: a wolf that slept clicked four times, guarding again after two more, then fed a Poisonous Potato; a goose and a gorilla that slept clicked three times; the gorilla left on guard for 60 s. Expected: wolf: guard, stay (guard over), follow, wander, guard; the potato: guard=false slept=false. Goose and gorilla: guard, then sitting without guard, then standing; the gorilla's guard is still on after 60 s.
+- [ ] **PETS-24:** ([j_compat_server.qb](todo/build_1_4_0/tests_draft/j_compat_server.qb)) Cozy cat: follows its owner without a bed, by foot and by teleport; on guard it marks a zombie and does not attack it. Action: an own cat without a bed, clicked from sitting to follow, the bot walks 14 blocks, then is moved 40; a second cat with a linked bed in Guard, a zombie at 5 blocks. Expected: the first cat within 6 blocks both times; the zombie keeps 20 health for 12 s; LOOK: glow=true in one of the six lines (whether Cozy itself makes it glow was not found in the code).
+- [ ] **CQ-PETS-25** ([j_client.qb](todo/build_1_4_0/tests_draft/j_client.qb)): Pets that also carry you: a click mounts a grizzly bear and an elephant, sneak and click sets them on guard; the lines of guard, marking and the missing bed. Action: an own grizzly bear and an own elephant that slept, without AI: click, dismount, sneak and click; a wolf without a bed clicked twice; a wolf on guard and a zombie at 6 blocks. Expected: text: riding after the click and no guard; the guard mark after the sneak click and not riding. LOOK: "Bear guards this place", "Sleeping at a pet bed unlocks more modes", "Guardwolf has marked a hostile" above the hotbar, the zombie outlined.

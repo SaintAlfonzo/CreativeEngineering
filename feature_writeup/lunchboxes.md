@@ -93,6 +93,13 @@ The ids keep Spice of Life's names so existing boxes and their contents carry ov
    pack's placeable pumpkin pie (r1115 SQ-FDI-04). `LunchboxFoodOnlyMixin` (Creative Delight, `mixin/solapplepie/`)
    applies the same food check there: a food check, not a tag, so an item that is not food in this pack stays out.
 
+10. **Eating order (1.4.0).** A button above the open box picks the order, saved on the box: **slot by slot** (in slot
+    order, going round), **random slot**, or **best for diversity**. An empty box keeps its order and forgets its place.
+11. **"Next:" tooltip (1.4.0).** In every order the tooltip names the next food, also on a dedicated server and for a box
+    that was never opened: the server sends the foods in the item's share tag, and a random box rolls its seed
+    (`CELunchboxSeed`) when the order is set, the box is closed and after a meal. Known limit: a filled box moved in the
+    creative inventory loses its food. Code: `LunchboxOrder`, `LunchboxSync`; tests LB-17 to LB-24.
+
 Rendering: two item properties, `creativeengineering:lunchbox_skin` (position in `Lunchboxes.SKINS` + 1) and
 `creativeengineering:lunchbox_dyed`, drive the model overrides. Each look has a plain model (the drawn texture) and a
 dyed model: layer 0 is a greyscale copy of the base (tinted by the item color handler), layer 1 the outline and
@@ -178,6 +185,21 @@ with no step for the skin, and Supplementaries' recipe would compete with the pa
 - [ ] **LB-15 Food only:** a pumpkin pie, an apple pie and a stick are refused by the screen and by a script insert
   through the item handler; cooked beef goes in both ways (SQ-PS15-13).
 - [ ] **LB-13 Camera bags unchanged:** iron and netherite camera bags still show the old Spice of Life textures.
+
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **LB-17:** ([f_food.qb](todo/build_1_4_0/tests_draft/f_food.qb)) Lunchbox, slot by slot: meals come from slots 2, 5, 9 and 2 again, an empty box forgets its place. Action: a 9 slot lunchbox with 3 apples in slot 2, bread in slot 5, a cookie in slot 9; five full meals by a hungry bot, the box read after each. Expected: the foods go in the order apple, bread, cookie, apple, apple, one per meal; CELunchboxLast is 1, 4, 8, 1 (0-based), then the empty box has no tag.
+- [ ] **LB-18:** ([f_food.qb](todo/build_1_4_0/tests_draft/f_food.qb)) Lunchbox, random slot and best for diversity. Action: a box in random order, seed 7, with nine foods, five meals, the seed read before each; a random box with one food; three apples eaten by hand, then one meal from a box in best order with apples in slot 1 and bread in slot 2. Expected: seed 7 of nine foods eats slot 8 (cooked cod); every later meal eats the slot its seed names (lb_random.py: seed modulo the filled slots); each meal writes a new seed, never CELunchboxLast; the emptied random box keeps its order and has no seed; the best order takes the bread.
+- [ ] **LB-19:** ([f_client.qb](todo/build_1_4_0/tests_draft/f_client.qb)) Lunchbox order button and tooltip in single player, main hand and off hand. Action: open a filled lunchbox, click the order button through all three orders with a reopen after each, read the tooltip each time; eat one meal; repeat one click with the box in the off hand. Expected: the label, the tooltip and the saved tag follow each click and survive a reopen; after the apple the tooltip says "Next: Bread"; LOOK: button place and fit at both GUI scales.
+- [ ] **LB-20:** ([f_pair.qb](todo/build_1_4_0/tests_draft/f_pair.qb)) Lunchbox order button on a dedicated server: every click reaches it, from either hand. Action: the button clicked through the three orders with the box in the main hand, closed and read after each; one click with the box in the off hand. Expected: the server has each order the client chose; in every setting the tooltip names a next food and its diversity.
+- [ ] **LB-21:** ([f_pair.qb](todo/build_1_4_0/tests_draft/f_pair.qb)) Lunchbox slot by slot on a dedicated server: after a relog the closed box names its next food; three meals follow the names, the last leaves no Next line. Action: a box with apple, bread, cookie in slots 2, 5, 7; disconnect and join again; hover, eat, hover until it is empty; the box is never opened. Expected: Next: Apple before and after the relog, then Bread, then Cookie, each right after the meal; the meals come from slots 2 and 5; the empty box has no Next line and no lunchbox tag; CELunchboxFood is in no saved stack.
+- [ ] **LB-22:** ([f_pair.qb](todo/build_1_4_0/tests_draft/f_pair.qb)) Lunchbox random slot on a dedicated server: five times in a row the named food is the eaten one; one food eaten leaves no seed. Action: a box with eight foods set to random with the button; hover, eat, five times; then a random box with one bread, eaten. Expected: lb_named.py: each of the five names is the food that left the server's box in that meal; the emptied box keeps its order, has no CELunchboxSeed and no Next line.
+- [ ] **LB-23:** ([f_pair.qb](todo/build_1_4_0/tests_draft/f_pair.qb)) Lunchbox best for diversity on a dedicated server: food eaten outside the box changes the name, and the meal takes the named food. Action: the food list cleared; a box in best order with 2 apples and 2 breads; 3 breads eaten by hand, hover; 3 apples by hand, hover; one meal from the box. Expected: Next: Apple after the breads, Next: Bread after the apples, without touching the box; the meal leaves 2 apples and 1 bread.
+- [ ] **LB-24:** ([f_pair.qb](todo/build_1_4_0/tests_draft/f_pair.qb)) Lunchbox on a dedicated server: foods swapped, a food taken out and the order changed in the open box show at once; the last food eaten leaves no Next line. Action: apple and bread swapped, closed, hover; set to best and the bread taken out, closed, hover; the apple eaten. Expected: Next: Bread after the swap, Next: Apple after the bread is out; the bread is once in the inventory; the empty box names nothing.
+- [ ] **LB-25:** ([f_pair.qb](todo/build_1_4_0/tests_draft/f_pair.qb)) A filled lunchbox moved in the creative menu on a dedicated server: is its food kept, lost or doubled?. Action: a client started with the creative menu on (README, boot F4); a box with 2 apples and 1 bread moved one hotbar slot in the menu; the server's inventory read before and after. Expected: one box, 2 apples and 1 bread on the server after the move.
 
 ## 8. History
 

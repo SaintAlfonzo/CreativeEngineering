@@ -537,6 +537,14 @@ Not covered offline: anything drawn (board offset, fridge), the corner's GUI on 
   empty hand -> one more knife in the inventory, with its damage, name and enchantments, whether or not the hotbar still
   holds the first; on the plain, wood and stone boards. An apple with the same apple in the hotbar is not added (SQ-KT-37).
 
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **KT-38:** ([f_food.qb](todo/build_1_4_0/tests_draft/f_food.qb)) Cherry and blossom racks and baskets, the cherry composter and five new basins: made, placed, dropped; the basins skewer beef. Action: seven crafts; the seven blocks placed by a bot and broken; the stonecutter recipes of five logs and oak; on each basin 2 beef, a stick with cabbage in the off hand, 2 cod, then broken. Expected: every craft gives its block, every block drops itself once; each log makes 2 of its own basin and the oak tray but no oak basin; each basin makes a raw beef skewer and drops itself with the cod.
+- [ ] **KT-39:** ([f_client.qb](todo/build_1_4_0/tests_draft/f_client.qb)) Looks: cherry and blossom kitchen blocks, five new basins, Chalky and Cyan Cheese. Action: all of them set in rows on one platform, three shots; the client log searched for missing models and textures. Expected: no missing model or texture for the new ids; LOOK: right wood on each, cheeses tell apart.
+
 ## 8. History
 
 - 2026-10-21: writeup started from the kitchen brief's built sections. Built the same day (Creative Common 1.1.01, not

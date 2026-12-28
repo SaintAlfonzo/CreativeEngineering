@@ -92,6 +92,13 @@ hit the solver's penalty range (offset 0.6) and note as unreachable; SQ-VH-05 re
 | VH-21 | Eyebulb drop places | CQ-FLR-03 |
 | VH-22 | Bone teeth on flesh floors and ceilings | SQ-VH-22 |
 
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **VH-38:** ([b_world.qb](todo/build_1_4_0/tests_draft/b_world.qb)) No flesh outside the Heap in the crimson and warped forests beside it; rotten flesh blocks instead. Action: `locate biome` for the Heap, then for both forests from there; 7 x 7 chunks around each; `/zqh` counts. Expected: no flesh and no porous flesh in the interior of either forest (708 in the crimson and 1803 in the warped forest before, run r1216sr); rotten flesh blocks in at least one.
+
 ## 6. Still to do
 
 All flesh (2026-11-14, owner; [plan_bugfix_1114.md](old_plans_need_execute/plan_bugfix_1114.md) 6.4, was TODO `#73` item 8): BUILT, Creative

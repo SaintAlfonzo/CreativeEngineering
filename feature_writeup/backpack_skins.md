@@ -15,7 +15,7 @@ sub `#4` ([TODO.md](todo/todo.csv)). Investigated 2026-10-22 against Sophisticat
 | Placed look and hitbox | Built, untested | `#4` |
 | Equip block with a config switch (off by default) | Built, untested | `#4` |
 | Worn look (only reachable with the switch on) | Built, untested | `#4` |
-| Skin tag: only the Vinery backport basket | Built, untested | `#4` |
+| Skin tag: the Vinery backport basket and storage pot | Built, untested | `#4` |
 
 - **Pending:** the in-game suite (section 7). Worn position/scale (constants in `BackpackSkinsClient`) are a guess and
   need tuning by eye with the switch on; check the basket's hitbox for odd edges.
@@ -61,7 +61,9 @@ look is drawn from that value, so storage, upgrades, dyeing, tier upgrades and t
 
 Decided 2026-10-22:
 
-- **Tag contents: only the Vinery backport basket** (`i.basket`, `vinery:basket`) for now. More blocks are added to the
+- **Tag contents: the Vinery backport basket** (`vinery:basket`) and, since 1.4.0, the **storage pot**. The pot is drawn
+  from its block model, so as a skin it is an empty pot; contents are not shown in the placed backpack (the backpack
+  does not send them to the client; the basket does not show them either). More blocks are added to the
   tag later, one at a time. Blocks drawn by their own renderer (chests and the like) draw as nothing, so each entry
   needs a look in game before it goes in.
 - **Hitbox: the skin's.** The placed skinned backpack uses the skin block's shape, so what you see is what you can hit
@@ -105,6 +107,13 @@ Compiles; mixin descriptors checked with javap against SB 3.20.2. Recipes not ye
 - [ ] **BP-03 Held and dropped:** held, in the inventory, dropped and in an item frame the backpack shows the basket.
 - [ ] **BP-04 Placed:** placed it shows the basket, the hitbox is the basket's, it faces the backpack's facing; pick it up and the skin is kept; no upgrade, tank or display drawing.
 - [ ] **BP-05 Equip switch:** switch off (default): chest slot, shift-click and Curios slot refuse the skinned backpack; switch on: both accept it and the basket is drawn on the back.
+
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **CQ-BP-06** ([i_client.qb](todo/build_1_4_0/tests_draft/i_client.qb)): Backpack with the storage pot skin: held, placed beside a real pot, opened. Action: a backpack with the skin tag in the hand, placed, compared with a Storage Pot, opened. Expected: text: the placed block keeps the skin; LOOK: an empty pot in the hand and on the ground, the screen opens. Contents do not show: known.
 
 ## 8. History
 

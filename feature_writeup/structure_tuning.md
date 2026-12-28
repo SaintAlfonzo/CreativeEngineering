@@ -509,36 +509,31 @@ plate. The plate's only jigsaw leads to `ipo:pillager_outpost/towers`, so every 
   the names corrected. Delete them if IPO fixes this.
 
 **Driftwood** (Upgrade Aquatic) is a placed feature, not a structure. Its 5 placed features are registered in Java,
-so `development/creativeWorldgen/src/main/resources/packs/upgrade_aquatic/data/upgrade_aquatic/worldgen/placed_feature/driftwood_*.json` override them. Each file keeps the feature,
-the square spread, the `WORLD_SURFACE_WG` heightmap and the biome filter, at 0.25x the mod's rate (2026-10-03 morning),
-and since 2026-10-03 evening each one also has a `block_predicate_filter`: the block under the spot must be water, so
-these five only ever place floating driftwood.
+so `development/creativeWorldgen/src/main/resources/packs/upgrade_aquatic/data/upgrade_aquatic/worldgen/placed_feature/driftwood_*.json`
+override them. Each file keeps the feature, the square spread, the `WORLD_SURFACE_WG` heightmap and the biome filter and
+lowers the rarity. The ocean version places floating driftwood only (the block under the spot must be water); the beach,
+river, swamp and extra versions need a bank next to water, as Upgrade Aquatic cannot float a log outside oceans.
 
-| Feature | Upgrade Aquatic | In the water now |
+| Feature | Upgrade Aquatic | Water version |
 |---|---|---|
-| ocean | rarity 1/32 per chunk | 1/128 |
-| beach | rarity 1/4 per chunk | 1/16 |
-| river | 2 per chunk | 1 in 2 chunks |
-| swamp | 4 per chunk | 1 per chunk |
-| extra (Atmospheric rainforest basins) | 5 per chunk | 1 or 2 (3:1), mean 1.25 |
+| ocean | rarity 1/32 per chunk | 1/512 |
+| beach | rarity 1/4 per chunk | 1/32 |
+| river | 2 per chunk | 1 in 4 chunks |
+| swamp | 4 per chunk | 1 in 2 chunks |
+| extra (Atmospheric rainforest basins) | 5 per chunk | 1 in 2 chunks |
 
-Each attempt picks one random column, so a beach attempt that lands on sand no longer places anything: the
-water version only fires where that column is water. Driftwood on dry ground (sand, grass, dirt) comes from three
-new placed features, `kubejs/data/creativeengineering/worldgen/placed_feature/driftwood_land/{beach,swamp,extra}.json`,
-added to the same biomes by `forge/biome_modifier/driftwood_land_*.json`. They run the same `upgrade_aquatic:driftwood`
-feature with the opposite filter (`not` water below) at one tenth of the attempts:
+Driftwood on dry ground (sand, grass, dirt) comes from three placed features of the same pack,
+`data/creativeworldgen/worldgen/placed_feature/driftwood_land/{beach,swamp,extra}.json`, added by
+`forge/biome_modifier/driftwood_land_*.json`, with the opposite filter:
 
 | Land driftwood | Attempts |
 |---|---|
-| beach | 1 in 160 chunks (was 1 in 16, and 1 in 4 from the mod) |
+| beach | 1 in 160 chunks |
 | swamp | 1 in 10 chunks |
 | extra | 1 in 8 chunks, 1 or 2 logs (3:1) |
 
-Since 1.0.7 (data, DEPLOYED 2026-10-18, 3.23) the beach, river, swamp and extra versions filter for a bank next to water instead
-of water below: Upgrade Aquatic can't float a log outside oceans, so the old filter never placed anything. Rivers and
-oceans have no land version, so a river bank only gets the water-adjacent version. Edit the `chance` in a land file (or
-delete the file and its biome modifier) to change it. Upgrade Aquatic's own feature decides what actually fits (it
-needs sand, or dirt near water, or open water), so the real number is lower than the attempts.
+Rivers and oceans have no land version. Upgrade Aquatic's own feature decides what fits (sand, or dirt near water, or
+open water), so the real number is lower than the attempts.
 
 **Banks** (Monobank's vault) are two kinds of village piece: a house, `monobank:village/houses/<biome>_vault` (weight
 15), and a straight street with a vault attached, `monobank:village/streets/<biome>_straight_fix_01` (weight 15). With
@@ -2037,9 +2032,9 @@ BUILT 2026-11-02 (Creative Common 1.1.07 build/libs 00:42, not in `mods/`; Earth
 
 **Water depth (user: "lower the water depth required for canceled to 2, not 6").** Earth over water counted toward
 `maxOverWater` only where the water ran deeper than the beard's reach (`beardReach` 6, `buryReach` 10), because the beard
-fills shallower water. Now water has its own reach, `[worldgen.earth_fill] waterReach` (default 2, never past the beard's
-reach): earth over water 3 or more deep counts. Air keeps `beardReach`. Pruning counts the same way (`pruneMaxHanging` 8
-counts water past 2), so a village drops a house on a deep fill before the whole start is judged. Expect more cancels and
+fills shallower water. Now water has its own reach, `[worldgen.earth_fill] waterReach` (default 1 since 1.4.0, `structures/earthfill #20`; 2 before, never past the beard's
+reach): earth over water 2 or more deep counts. Air keeps `beardReach`. Pruning counts the same way (`pruneMaxHanging` 8
+counts water past 1), so a village drops a house on a deep fill before the whole start is judged. Expect more cancels and
 prunes at rivers, lakes and coasts (SQ-EFB-19 measures it against a `waterReach = 6` world).
 
 **Desert and badlands bases.** Only `earth_fill/earth` blocks (dirt, sand, gravel, clay, path) are counted, so a structure on
@@ -2098,10 +2093,10 @@ meta's core, so did the meta. `AeMeteoriteHeightMixin` redirects that flip to tr
 **Floating islands (`creativeengineering:sky_island`).** Sky Structures' islands are features (3.26), which a meta can't
 place at a chosen spot (the feature rolls 150 in a million and picks its own spot in the chunk). So
 `kubejs/data/creativeengineering/worldgen/structure/sky_island.json` is a one-piece jigsaw over the mod's 9 templates
-(pool `creativeengineering:sky_island`: plain and the 6 tree islands weight 2, bees and blacksmith 1), 135 to 165 blocks
+(pool `creativeengineering:sky_island`: plain and the 6 tree islands weight 2, bees and blacksmith 1), y 150 to 230 (3.35),
 above `WORLD_SURFACE_WG`, like the sky village's +150. It is in the earth-fill exempt list. Until 2026-11-06 it had no
 structure set and spawned only as a part; since then the Worldgen jar ships `structure_set/sky_island.json` (baseline
-64 / 16) and the island is a member of group `sky` (weight 100, frequency 0.985, like the balloons and temples; about
+64 / 16) and the island is a member of group `sky` (weight 33, frequency 0.293, see 3.35; about
 0.22 of the group's slots, structure_group_estimates.md), so lone islands also generate (owner request after scratch
 r1106spf). It is still a part of `meta/sky_village_islands`.
 
@@ -2361,6 +2356,41 @@ village waystone (`waystones:village/common/waystone`, `waystones:village/desert
 - [ ] **ST-336 Waystone light block [scratch]:** `/place template waystones:village/common/waystone` and the desert
   piece: the block under the waystone at [2, 0, 3] is yellow corundum, not glowstone; a village with a waystone shows
   the same; no `no longer hold` warning for either template. Queue SQ-ST-01, SQ-ST-02.
+
+### 3.35 Rates, islands and ore piles of 1.4.0
+
+Rows: `structures/rates-and-groups #2`, `#4`, `#8`, `structures/rates #1`, `structures/sky #1`, `#3`, `#4`,
+`structures/metas #3`; rulings B6 to B11, B77 of [plan_1.4.0_build.md](plan_1.4.0_build.md). Estimates of
+`tools/gen_structure_groups.py`, one structure per N x N chunks of a biome it fits (not measured in a world). Where this
+differs from older tables above, this one is current. New chunks only.
+
+| Structure | N before | N now | How |
+|---|---|---|---|
+| Siege weapons (6, each) | 165 | 245 | frequency 0.5 |
+| Pillager tower, great tower, stronghold, camp siege | 88, 276, 105, 138 | 131, 410, 157, 205 | share halved |
+| Village siege ring, siege camp (each) | 294 | 415 | share 0.02 |
+| Shipwreck, beached shipwreck | 20, 12 | 31, 19 | frequency 0.4, 0.1778 |
+| Shipwreck debris, graveyard | 35, 53 | 55, 84 | follow the shipwreck |
+| Jungle temple (YUNG's), vanilla pyramid, temple ruins | 19, 58, 31 | 45, 135, 72 | own group `jungle_temples` (32 / 20) |
+| Fresh watchtower | 80 | 67 | weight 245 |
+| AE2 meteorite | 125 | 600 | frequency 0.04 |
+| Sky island (structure) | 218 | 401 | frequency 0.293 |
+| Big balloon, sky temple | 125 | 126 | off the peak biomes |
+| Driftwood flotilla | 32 | 24 | `flotsam` spacing 24 |
+| Old refinery (Terralith) | 14 | 20 | frequency 0.0583 |
+
+`pillager_settlements` and `vehicles` keep 8 chunks from settlements (4 before). Landmarks rank above the hostile
+structures beside them.
+
+**Sky islands.** The island structure and the nine older island features lie at y 150 to 230, higher only where the
+ground would come within 16 blocks, none where they would reach the build limit. The nine features are about 1 per
+101 x 101 chunks (47 x 47 before) and none stands over the 11 mountain peak biomes (`creativeworldgen:land/peaks`).
+
+**Old refinery ore pile** (9 blocks). One ore per pile, by its lowest layer: y 17 and up coal, copper or iron; y 0 to 16
+iron, gold or redstone; below 0 deepslate gold 4/12, redstone 4/12, lapis 3/12, diamond 1/12
+(`worldgen/OreByDepthProcessor`, pool file `kubejs/data/terralith/.../old_refinery.json`, which needs the Creative Worldgen jar).
+
+**Wild cave carrots:** 6 tries a chunk in lush caves (60 before), about 1.1 % of the moss, as in other caves.
 
 ## 4. Limits and decisions
 
@@ -3820,6 +3850,18 @@ estimates, the harsh/ordinary ratio in ST-185 skipped). Every correctness part s
 - [ ] **ST-53 A cancel:** set every `[worldgen.earth_fill.sizes]` list to `[0, 0]`, `maxOverWater = 0` and `beardReach = 0`, rejoin, fly into new terrain: structures with any earth over a gap in their base now log `CANCELLED` and are missing on slopes and shores, and the set's next member may take the slot (a one-structure set leaves it empty). Put the values back. *(Text corrected 2026-10-19 after the phase 7 run.)* *(Keys changed 2026-10-13, 7.3.1.)* *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, Creative Common 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PASSED except one clause: at zero, every start with any water/air/mound gap cancels (85 of 498 that stood at the defaults) and none without one; canceled starts are missing from their chunks. "The slot stays empty" holds only for one-structure sets: in a group the set tries its next member (vanilla loop), e.g. jungle cabin -> deepslate cabin, taiga village -> T&T OGT village, judged by earth fill too.*
 - [x] **ST-54 Overrides and exempt:** set `overrides = ["minecraft:village_plains=-1,-1,-1", "philipsruins:ancient_ruins=0,0,0"]`: plains villages never log a cancel, ruins cancel at any earth over water or air past the beard, or any mound column. A structure in `earth_fill/exempt` (a ship, a sky balloon, the mansion) never logs, even at 0. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, Creative Common 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PASSED: `-1,-1,-1` tested on village_savanna (no plains in the square): 5 starts with gaps, none canceled; `philipsruins:ancient_ruins=0,0,0` cancels at 3 and 7 air, keeps 0; no exempt id logged a line (Hopo ruins in the square logged only water-fill lines).*
 - [x] **ST-55 Switch:** `[worldgen.systems] earthFill = false` -> no `[earth-fill]` lines, nothing cancelled. A world with the switch on at the default limits still has villages (simulated with the 7.3.1 rules: 22 to 40% canceled, nearly all over water deeper than 6; see 3.13). *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: no `[earth-fill]` line over 18 new starts that earth fill normally logs; villages exist with it on (Phase 3).*
+
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **ST-338:** ([b_world.qb](todo/build_1_4_0/tests_draft/b_world.qb)) Structure sets as loaded: jungle temple group, sky, flotilla, clouds off the peaks. Action: `/dumpstructuregen`; `structure_check.py sets`; the boot log. Expected: jungle temples 32/20 with the YUNG temple, the vanilla temple and the ruins, none left in the surface dungeons; sky separation 12; flotilla spacing 24; big balloon and sky temple have no peak biome.
+- [ ] **ST-339:** ([b_world.qb](todo/build_1_4_0/tests_draft/b_world.qb)) Structure census of 257 x 257 chunks: refineries, shipwrecks, temples, sieges and meteorites rarer, flotillas more common. Action: `/cwglocate census 128 -1712 1488`; `census_check.py` against the r1224w2 census of the same square. Expected: every line ok: built counts inside the bounds of the new rates.
+- [ ] **ST-340:** ([f_food.qb](todo/build_1_4_0/tests_draft/f_food.qb)) Crops in outposts, ruins, bastilles and bunkers become one crop of the biome. Action: each of the 8 whole templates of village_farms.json placed once on the superflat through its own test pool, then its box read from the saved world. Expected: every piece holds exactly one crop of the temperate group and no wheat, carrots, potatoes or beetroots; the boot log counts 62 listed templates.
+- [ ] **ST-341:** ([f_world.qb](todo/build_1_4_0/tests_draft/f_world.qb)) Woodland mansion farm rooms grow a crop of the biome, no wheat. Action: a mansion placed in a dark forest dimension; the prep turned every 1x2 room into the wheat room, so farm rooms are certain; farmland, biome crops and old crops counted. Expected: farmland and biome crops on it are there, no wheat, carrots, potatoes or beetroots in the mansion box.
+- [ ] **ST-342:** ([b_world.qb](todo/build_1_4_0/tests_draft/b_world.qb)) Island structure at y 150 to 230, at least 16 above high ground. Action: `/place structure creativeworldgen:sky_island` eight times in a flat world with ground at y 64 and four times in one with ground at y 200; the lowest block of each read from the saved chunks. Expected: low ground: every lowest block at y 150 to 230, not all alike; high ground: at y 216 to 230.
+- [ ] **ST-343:** ([b_world.qb](todo/build_1_4_0/tests_draft/b_world.qb)) Old refinery: one ore a pile, by depth. Action: `/place structure terralith:underground/old_refinery` 30 times in the flat stone world; `structure_check.py piles`. Expected: 30 piles of 9 blocks, each of one ore of its band: y 17 and up coal, copper or iron; 0 to 16 iron, gold or redstone; below 0 deepslate gold, redstone, lapis or diamond; at least four kinds in all (before: iron everywhere).
 
 ## 9. History
 

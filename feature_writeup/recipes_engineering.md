@@ -337,6 +337,13 @@ Use JEI (recipe and usage views) and a creative test world with Create, IE and P
 
 - CQ-RE-01 (wooden cauldrons with each fluid, wooden bucket icons) passed.
 
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **RE-49:** ([a_data.qb](todo/build_1_4_0/tests_draft/a_data.qb)) Wooden water bucket and interchangeable grass and leaves in recipes. Action: `/dumpfood`; `recipe_check.py bucket leaf`; the tags `forge:buckets/water`, `grass_like`, `tall_grass_like`; the nest recipes. Expected: 29 recipes take `#forge:buckets/water`, which holds the iron and the wooden water bucket; Sprouting Dirt takes any leaves, Redstone Root any of the four grasses, the duck and goose nests grass or fern.
+
 ## 8. History
 
 - By 2026-09-27 (initial git commit): the folder built, first on `global.CE` (the commented copy in

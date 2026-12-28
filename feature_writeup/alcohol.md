@@ -358,6 +358,32 @@ permafrost and cryosol, which this table had as "no".
 - The port's own data ships 4.5.0's tag unchanged.
 - Rerun `/dumptags` afterwards and check the counts (AL-41).
 
+### 2.8 The pack's keg since 1.4.0
+
+This replaces the times of 2.3 and 8.6.
+
+| Brew | Days |
+|---|---|
+| Beer, Mead, Rice Wine, Vodka, Egg Grog, Glittering Grenadine, Withering Dross, Moonshine, Dragon Tonic | 4 |
+| Bloody Mary, Dread Nog, Pale Jane, Red Rum, Saccharine Rum, Salty Folly, Steel-Toe Stout, Strongroot Ale, Bellini Cocktail, Dragon Brew | 2 |
+| The cheeses, Brine Bottle, Kombucha, Root Beer, Jerky, Cocoa Fudge | 1 |
+
+- **Clock.** A day is 24000 ticks of the clock wine ages on (`KegClock`): sleep and `/time add` move it, a stopped day
+  clock (`doDaylightCycle false`) stops it. Warmth still speeds a keg up. A keg in an unloaded chunk makes on load the
+  batches a loaded one would have made, as far as ingredients, water and output slot allow (`KegBrew`), with the heat read
+  once.
+- **Pausing.** A keg with a missing ingredient, the wrong temperature or a full output slot keeps its progress; another
+  recipe starts from zero. Progress from before 1.4.0 keeps its share of the new time.
+- **Display.** WTHIT shows "Time left" in days, JEI the times in days; a red line says when the ingredient fits another
+  heat.
+- **Hops.** Beer, Mead and Vodka take 2 hops in place of the second grain (wheat without Hearth and Harvest). Bellini
+  Cocktail is brewed in the keg from 2 peaches, a brewing sweetener and ice on Rice Wine.
+- **Dragon Brew** (needs Hostile Delight and Create: Central Kitchen; keg only). A bottle of dragon's breath fills the
+  keg; chorus fruit, amethyst shard and Ender Cream make 1000 mB Dragon Tonic, which pours into nothing; popped chorus
+  fruit and the grain (2 hops) on it make Dragon Brew. A tankard gives Strength IV and Regeneration III for 30 s,
+  Blindness II for 3 s, Tipsy III for 2 min and Intoxication for 90 s; no hunger. The old Dragon Tonic item becomes it.
+- Tests AL-99 to AL-101, CQ-AL-103.
+
 ## 3. Port plan
 
 ### 3.1 The mod
@@ -737,6 +763,18 @@ temperature 3, 9600 ticks. The recipe is only active when Farmer's Respite is lo
 - [ ] **AL-63 Spout and drain (8.7):** spout 250 mB of beer into a tankard -> beer; drain a beer -> tankard + 250 mB; no spout or drain recipe for the cheese fluids *2026-12-04 scratch server (r1204, SQ-W3D-09): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **AL-64 Keg pipe rule (8.7):** a pump on a fermenting keg takes nothing; after the drink is done it pumps the drink out; piping lava in is refused; the keg tooltip shows the idle-only line; with `pipeDrainOnlyWhenIdle = false` the pump drains mid-ferment and the line is gone
 - [ ] ~~**AL-65 Mead merge:**~~ retired 2026-10-18 (no conversions); Vinery mead removal is VB-54
+
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **AL-99:** ([h_brewing_server.qb](todo/build_1_4_0/tests_draft/h_brewing_server.qb)) Keg on the day clock: loaded and unloaded equal, a pause keeps its progress, one batch of Beer after 40 days away. Action: two Beer kegs 160 blocks apart; clock off, on for 10 s, off; the far chunk unloaded over `/time add 48000`; one ingredient taken out and put back; unloaded again over `/time add 960000`. Expected: no progress while the clock stands, some while it runs; after 2 days both kegs are within 2% of each other at 36000 to 60000 of 96000; a missing ingredient costs nothing and the brew goes on; after 40 days each holds 1000 mB Beer, one of each input used, progress 0.
+- [ ] **AL-100:** ([h_brewing_server.qb](todo/build_1_4_0/tests_draft/h_brewing_server.qb)) Keg with a food result: the same number of Jerky loaded and unloaded over 40 days; a full output slot pauses. Action: three Jerky kegs beside lit campfires with 4 of each input: near, far and unloaded over `/time add 960000`, and one whose output slot is full. Expected: near and far hold the same Jerky, 3 for each set of inputs used, on both; the full one still has its 12 beef and no progress.
+- [ ] **AL-101:** ([h_brewing_server.qb](todo/build_1_4_0/tests_draft/h_brewing_server.qb)) Keg times of 1, 2 and 4 days read from eight recipes; Cyan Cheese ferments on sugar, not on honey. Action: seven kegs filled for a recipe each and read; two kegs between four lit campfires with milk, warped fungus and nether wart, one with sugar, one with a honey bottle; `/time add 48000`. Expected: times 24000 (Root Beer, Kombucha, Cocoa Fudge, Cyan Cheese), 48000 (Strongroot Ale, Pale Jane) and 96000 (Moonshine, Withering Dross) as in the table; the sugar keg ends with 1000 mB Cyan Cheese, the honey keg has no recipe and keeps its milk.
+- [ ] **AL-102:** ([h_brewing_server.qb](todo/build_1_4_0/tests_draft/h_brewing_server.qb)) Dragon Brew in two steps from four bottles of dragon's breath; the drink, its effects and its tankard back. Action: a keg with 4 dragon's breath in the fluid slot, chorus fruit, amethyst shard and Ender Cream; `/time add 144000`; a tankard on the tonic; popped chorus fruit, 2 hops and 4 tankards in; `/time add 72000`; a bot drinks one; a bottle filled from a keg of dragon's breath. Expected: 1000 mB Dragon Tonic and 4 empty bottles; the tankard stays empty; then 4 Dragon Brews and an empty tank; stacks to 32, no hunger; Tipsy III 2 min, Intoxication 90 s, Strength IV and Regeneration III 30 s, Blindness II 3 s; a tankard comes back; the bottle becomes dragon's breath for 250 mB.
+- [ ] **CQ-AL-103** ([h_client.qb](todo/build_1_4_0/tests_draft/h_client.qb)): Keg: moving bar, WTHIT "Time left" in days, a red line when the ingredient fits another heat, JEI times in days. Action: a Beer keg at 72000 of 96000: WTHIT, its screen, the screen again after `/time add 12000`, WTHIT again; a Jerky keg without heat; the JEI time of Beer, Strongroot Ale and Flaxen Cheese. Expected: text: 72000 of 96000, then 81000 to 87000; LOOK: as the look lines say.
+- [ ] **CQ-AL-104** ([h_client.qb](todo/build_1_4_0/tests_draft/h_client.qb)): Looks: Dragon Brew in the hand and on a coaster, Chalky and Cyan wedges put on coasters, the four new Keg fluids. Action: the drink held and its tooltip; a wedge of each cheese clicked onto a coaster of its own, beside one with a Dragon Brew and one with a Beer; the screens of four kegs with the two cheeses, Dragon Tonic and Dragon Brew. Expected: text: names, no missing model or texture, both wedges leave the hand and lie on their coasters; LOOK: as the look line says.
 
 ## 8. Changes to make (planned 2026-10-18, BUILT 2026-10-18)
 
@@ -1725,4 +1763,3 @@ Reverses alcohol_part_b.md 5 D8 (skipped 2026-10-19). [TODO](todo/todo.csv) `alc
 - **Config (`vinery-common.toml`):** `[village_houses] enabled` (true), `weight` (0 = pool average). A world needs a
   restart for either (pools are read at server start).
 - **Tests:** VB-95 to VB-98.
-

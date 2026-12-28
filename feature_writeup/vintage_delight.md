@@ -884,6 +884,16 @@ Port `-14` and the CD scripts are in the CD jar installed 2026-11-03 00:08 (Crea
   mash + a brown or red mushroom -> 1 Vinegar Jar + 3 Organic Mash after 2 minutes; a jam jar + mushroom makes nothing; JEI
   shows no vinegar recipe from jam.
 
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **VTD-88:** ([a_data.qb](todo/build_1_4_0/tests_draft/a_data.qb)) Enzymes and vinegar recipes: crusher, millstone, mortar, two richer vinegar starters. Action: `/dumpfood`; `recipe_check.py enzyme`; the mycelium roll and the mushroom vinegar read from the dump. Expected: 1 enzyme from a mushroom, 2 from a mushroom block; mycelium crushes into dirt with a 10 % enzyme; 6 vinegar from apple mash or apple jam with enzymes, 1 from the mushroom versions.
+- [ ] **VTD-89:** ([a_data.qb](todo/build_1_4_0/tests_draft/a_data.qb)) Magic Peanut: rare Wandering Trader offer, 48 emeralds, 3 uses. Action: `/dumptrades`; the wandering trader pools read. Expected: one offer with `vintagedelight:magic_peanut`, 48 emeralds, at most 3 trades, in the rare pool (`pool_2`).
+- [ ] **VTD-90:** ([a_live.qb](todo/build_1_4_0/tests_draft/a_live.qb)) Millstone grinds mushrooms into enzymes; the Fermenting Jar makes 6 vinegar from mash or jam with enzymes. Action: two Millstones on creative motors with 4 brown mushrooms and 1 red mushroom block; two Fermenting Jars, 3 apple mash or 1 apple jam with one enzymes; 2600 ticks; all read. Expected: 4 enzymes and 2 enzymes; 6 vinegar jars in each Fermenting Jar.
+- [ ] **VTD-91:** ([f_food.qb](todo/build_1_4_0/tests_draft/f_food.qb)) Pickling Jar keeps its contents: picked up, placed and broken in survival, picked up and broken in creative, blown up; never doubled. Action: a jar with 3 diamonds and 2 emeralds: sneak and empty hand, placed, broken; the same pick up and a break in creative; TNT. Expected: survival pick up and break give one jar holding all, nothing loose; placed it holds 3 and 2 again; creative pick up the same; creative break and TNT drop 3 and 2 loose, and no jar on the ground holds them too.
+
 ## 9. History
 
 - 2026-10-22: plan written from the 0.1.6 Forge 1.20.1 jar (decompiled, 94 sources, 237 recipe files) and the KOTS

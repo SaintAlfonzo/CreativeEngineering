@@ -164,6 +164,14 @@ Natural Mulberry trees are therefore rare (UA's placement, not the merge). Since
 dry land still get none, since the tree needs an open, dry column on sapling ground. The driftwood half of the cleanup is still
 open: TODO `structures/contents #2`.
 
+### 2.7 Washing to driftwood (1.4.0)
+
+76 wooden forms (1188 items) wash into their driftwood version: one item tag (`creativeengineering:washes_to_driftwood/<form>`)
+and one washing recipe per form. Not washed: storage drawers, beehives, Lightman's Currency traders and shelves, Redeco and
+Storage Delight furniture. A washed item loses its name and other item data. Forms that had no driftwood recipe got one:
+Handcrafted board (Create saw) and cupboard, the beehive (driftwood boards and honeycomb), and the Upgrade Aquatic boards
+and Every Compat posts 1 to 1 from their twin and back. The four Lightman's Currency items have none.
+
 ## 3. What the pack changes
 
 Species tables (`species`, `compatSpecies`) drive `R.bulk('remove' | 'createSaw' | 'fdCutting' | 'shapeless', ...)`. Ids
@@ -278,6 +286,15 @@ None.
 - [ ] **RW-30 Mulberry leaves on oak [game]:** `/place feature upgrade_aquatic:river_tree` (or bone-meal a Mulberry Sapling),
   wait 2 minutes: no Mulberry Leaves decay. Break one leaf next to the trunk: the rest stay. Break the trunk: the leaves
   decay as other leaves do.
+
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **RW-35:** ([a_data.qb](todo/build_1_4_0/tests_draft/a_data.qb)) Driftwood: 76 washing recipes, one per form, no item in two forms, the set craftable. Action: `/dumpfood`; `recipe_check.py driftwood`; `/dumptags item`; the `washes_to_driftwood` tags compared. Expected: every form washes into its driftwood item; the tags hold about 1188 items, none twice, no driftwood item, no storage drawer, beehive or coin trader.
+- [ ] **RW-36:** ([a_data.qb](todo/build_1_4_0/tests_draft/a_data.qb)) Cherry, ancient, azalea, blossom and twisted: saw, bark, board and cupboard recipes. Action: `/dumpfood`; `recipe_check.py wood`; the IE sawmill recipes of cherry listed. Expected: the 34 listed recipes exist with their counts; IE sawmill makes cherry planks and the shapes by blade.
+- [ ] **RW-37:** ([a_live.qb](todo/build_1_4_0/tests_draft/a_live.qb)) Encased Fan washing turns wood into driftwood, form by form. Action: four glass lanes: motor, Encased Fan, a water source, a stack on the ground in the stream (oak planks, spruce stairs, birch doors, dark oak trapdoors); 600 ticks; items read. Expected: every stack is the driftwood item of its own form, count kept.
 
 ## 8. History
 

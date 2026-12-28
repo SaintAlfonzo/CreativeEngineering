@@ -355,10 +355,12 @@ nothing is made up when the chunk loads again.
 DI's `CatMixin` replaces the owner's sit toggle in `Cat.mobInteract` with its follow / wander / stay cycle. A DI
 "stay" sits the cat, which turns Cozy's home goal off (Guard and Wander stop), and DI "wander" fights Cozy's Follow.
 `mixin/CatCozyCommandMixin` injects at the same call (first `setOrderedToSit`, m_21839_) with priority 900, so it is
-applied before DI's (1000) and runs first: on a Cozy cat it does the vanilla toggle and returns vanilla's result;
-other cats keep DI's cycle. A DI command already saved on a Cozy cat is reset to 0 when the cat joins a level
-(`CozyCats.clearDiCommand`). Guard itself is Cozy's (Cat Bed GUI: patrol the home radius, warn the owner, glow the
-first monster inside); nothing is added to it.
+applied before DI's (1000) and runs first: a Cozy cat goes to its next mode (`cats/CatModes`: Sit, Follow, Wander,
+Guard; without a linked bed Sit and Follow) and vanilla's result is returned; other cats keep DI's cycle. DI holds a cat's
+follow goal unless its saved command is follow, so `mixin/CozyCatDiCommandMixin` answers `getCommand` from Cozy's mode
+(`CozyCats.diCommand`): Cozy cats in Follow follow and teleport. Guard itself is Cozy's (patrol the home radius, warn the
+owner with "%s has marked a hostile", glow the first monster inside). Pet rules for other animals:
+[pets.md](pets.md) 5a.
 
 ### 10.4 Feather on a Stick lure on Cozy cats
 

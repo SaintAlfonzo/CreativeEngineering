@@ -645,6 +645,13 @@ UI
 - [ ] **VD-41:** Place a carrot cake and eat one slice, then more: the cut face shows the cake's inside texture, not the
   frosted top.
 
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **VD-55:** ([a_data.qb](todo/build_1_4_0/tests_draft/a_data.qb)) Vegetable, fruit and salad tags: members and the ones left out. Action: `/cdevtest tag item` on the tags of meal_tags.js. Expected: roots: potato, carrot, beetroot, turnip, sweet potato, no cave carrot; heatless roots: baked potato, raw carrot, no raw potato; raw fish without eggs; insect meat with maggot and mite crust; any onion with the pickled one.
+
 ## 9. History
 
 - 2026-10-22: built. Port jar (`development/creativeDelight/members/veggies`), pack integration (§4.0). Found while building: zucchini

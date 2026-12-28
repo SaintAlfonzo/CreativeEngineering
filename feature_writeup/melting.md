@@ -14,6 +14,10 @@ and E1 frozen decor built 2026-11-17 (lane C1, plan G12; TODO `#20`, `#22`, `#9`
 
 ## 0. At a glance
 
+Rare Ice left the pack in 1.4.0 (B27, B45, B81): placed rare ice becomes ice and items frozen inside are lost (swap list
+`creativecompat/swaps/rare_ice.json`); delete the jar and `config/rare-ice.properties` with it. The Rare Ice rules, tags, mixins
+and ice cave pack below do nothing without the mod and serve if it returns. Test CSW-240 and FBB-39 are obsolete.
+
 ## 1. Rules
 
 Three source kinds melt two target kinds. A target near a source melts on a steady pace: one roll on each of its

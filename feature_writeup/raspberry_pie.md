@@ -17,6 +17,8 @@ and Forge 1.19.2-43.5.1. Pack Apple Pie settings: `queueSize` 256, `startDecay` 
 
 ## 0. At a glance
 
+Built parts are described in the sections below; 1.4.0's screen and ladder changes are in 12.18.
+
 ## 1. What it is
 
 A new in-tree mod that adds selectable diet bonuses on top of Spice of Life: Apple Pie Edition. It is an add-on that
@@ -502,7 +504,8 @@ Losses from a confirmed paid action were already listed on the confirm panel; th
 
 ### 11.1 Inventory slot widget
 
-- A bar (rectangle) attached to the survival inventory screen only (not the creative inventory, not other screens).
+- A bar (rectangle) attached to the survival inventory screen and to the creative screen's inventory tab (12.18); not to
+  other tabs or screens.
 - Shows only what is active: flat bonuses first (own style), then active slots (effect icon, level). Grayed slots
   are not shown here (they appear grayed on the effect screen). Hover gives the tooltip
   (effect, level, source, threshold).
@@ -687,6 +690,19 @@ Scratch run r1123rp (2026-11-23, [scratch_run_2026-11-23.md](testing/scratch_run
 911197e7c.2611222309, publish gate): 16 server rows PASS: SQ-RPS-01, -04, -06, -07, -08, -10 (isolation set,
 plan_rp_standalone.md 6) and SQ-RPI-01 to -08, -14 (boot half), -16; pack ladder `82 rungs, 5 slots, 38 pool effects`.
 Client rows (all `@draft`) not run; the owner's 2026-11-23 ruling "UI looks good" covers the UI-look ones (run doc 11).
+
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **CQ-RPI-129** ([g_rp_client.qb](todo/build_1_4_0/tests_draft/g_rp_client.qb)): Diet Ladder page: 3, 4, 5 and 8 rewards on one point; the ones on the first and last point stay on the paper. Action: gate open; the Diet Ladder page at diversity 0.5 and at 1.5 (the point at 1 is then the left end and hides its reached unlock); five icons hovered. Expected: the test ladder loaded without a warning; LOOK: as the look line says.
+- [ ] **CQ-RPI-130** ([g_rp_client.qb](todo/build_1_4_0/tests_draft/g_rp_client.qb)): Drop and change panels: one hearts line, one line per stat, the source of each effect, three columns, "+N". Action: diversity 30, slots filled with Night Vision, Jump Boost and Water Breathing; Drop of slot 1 read and canceled; Change of slot 1 read and canceled; Drop confirmed. Expected: both cancels leave diversity 30 and all three effects; the drop leaves 29.99, takes Night Vision only; LOOK: the lists as the look lines say.
+- [ ] **CQ-RPI-131** ([g_rp_client.qb](todo/build_1_4_0/tests_draft/g_rp_client.qb)): Food Dictionary: the sort button on the foods not eaten yet goes through seven orders; eaten foods keep their own. Action: 5 foods eaten; one click on the eaten page; seven clicks on the first page of foods not eaten, the config file read after each. Expected: the eaten click changes `eatenSort` only; the seven clicks give NAME, EASIEST, HARDEST, HIGHEST_FOOD, HIGHEST_SATURATION, HIGHEST_DIVERSITY, MOD_NAME in `uneatenSort` and leave `eatenSort`; LOOK: icon, tooltip and order.
+- [ ] **CQ-RPI-132** ([g_rp_client.qb](todo/build_1_4_0/tests_draft/g_rp_client.qb)): Liquid Diet Log: overview, tasted and untried pages, 8 columns with the wide book and 6 without. Action: hot cocoa, apple cider and a water bottle drunk; the book paged by arrow and wheel with `[dietLog] extraWidth` 48 and 0. Run it a second time on the launch with GUI scale 4. Expected: the server lists the three drinks, the potion last; the arrows stand further apart at 48 than at 0; the Done button is inside the window; LOOK: as the look lines say.
+- [ ] **CQ-RPI-133** ([g_rp_client.qb](todo/build_1_4_0/tests_draft/g_rp_client.qb)): Creative inventory: the diet widget on the inventory tab only; other tabs list every effect. Action: diversity 5 (permanent Speed, Night Vision in slot 1) in creative mode; the inventory tab: hover, Shift+T twice, click; the same on the Combat tab; the widget put to the right by config. Needs the launch with the creative menu on. Expected: on the inventory tab the click opens the Diet Bonuses screen and Shift+T switches `[widget] locked`; on the Combat tab neither happens; LOOK: as the look lines say.
+- [ ] **SQ-RPS-17** ([g_rp_server.qb](todo/build_1_4_0/tests_draft/g_rp_server.qb)): Standalone: first unlock at 1, no permanent buff before 8.8; an edited world ladder stays, an unedited old one is replaced. Action: new world: its `ladder.json` read; the file edited, restart, read; the edited file declared unedited (its hash written beside it), restart, read. Expected: 44 rungs without a warning; Jump Boost unlocks at 1, Luck 3.5, Night Vision and Water Breathing at 5, the first slot at 5, the first permanent buff at 8.8; the edited file is byte for byte the same after the restart and the log says "kept"; the last boot writes the new default and keeps a backup.
+- [ ] **CQ-RPS-17** ([g_rp_server.qb](todo/build_1_4_0/tests_draft/g_rp_server.qb)): Standalone client: two by two icons at 5; creative inventory with the widget, other tabs with every effect. Action: Diet Ladder page at diversity 4; then diversity 9 (permanent Speed) with Jump Boost in slot 1, creative mode, inventory tab and Combat tab. Expected: the click on the widget opens the Diet Bonuses screen on the inventory tab and does nothing on the Combat tab; LOOK: as the look line says.
 
 ## 15. Build notes (2026-11-12)
 
@@ -1110,6 +1126,8 @@ member's); no Raspberry Pie code changed. Names only: every effect and potion id
   ignore the holder, big dripleaf does not tilt (`mixin/SteadyBlockTriggersMixin` on `Entity.isIgnoringBlockTriggers`,
   `SteadyWeightedPlateMixin`, `SteadyDripleafMixin`). Fruits Delight's Sliding (boats) is not a slip effect and stays.
   Modded pressure plates that do not ask `isIgnoringBlockTriggers` still trigger.
+  Since 1.4.0 nothing but the Slowness effect slows the holder ([effects.md](effects.md) 2.10); the ladder tagline
+  says so.
 - **Leaf Piercing particles** (`#52`). `mixin/LeafPiercingTrailMixin` (end of every arrow tick, server) hands
   `effect.LeafPiercingTrail` the stretch the arrow flew: an arrow tagged `fruitsdelight:leaf_piercing` sends a puff of
   the leaf block's particles where it enters a leaf block (12) and a thin trail (2 every half block) while inside.
@@ -1239,6 +1257,26 @@ W-P3, [plan_wave2_publish.md](old_plans_need_execute/plan_wave2_publish.md) I12,
   optional (`required: false`); kept, like the Farmer's Delight and Brewin' entries.
 - **Sources** (`#19`, PR-RP-25): SPDX header on all 68 files; four history phrases in comments reworded.
 - `tools/test_rp_ladder.sh` ALL 59 OK (ageing out removes foods; the drop keeps a heavy oldest food).
+
+### 12.18 1.4.0 (`raspberry-pie-publish #40` to `#45`, `#48`, `#50`, `#51`)
+
+- **Ladder page icons (`#40`):** up to 3 rewards on one point stand in a column; 4 stand 2 by 2, more in a block 2 wide.
+  From 7 on, the sixth cell shows "+N" and its hover lists the rest.
+- **Standalone ladder (`#41`):** the jar's `default_ladder.json` unlocks Jump Boost I at 1, Luck I at 3.5, Night Vision and
+  Water Breathing at 5, Regeneration at 10; permanent Speed I at 8.8, Haste I at 12.8, Strength I at 17.1, Regeneration I at
+  21.5. An edited world ladder stays. The pack's ladder is unchanged.
+- **Confirm panel (`#42`, `#44`, `#45`):** lost hearts and each stat are one line with their sum; a lost effect names its
+  source ("this slot", "slot 2", "permanent buff"). Order: hearts, stats, then permanent buffs and slots in ladder order,
+  then slot effects. Long lists use up to 3 columns; beyond them the last cell shows "+N". No line is cut.
+- **Food Dictionary sorts (`#48`):** the foods not eaten yet can be sorted too, by the button on the open page.
+- **Liquid Diet Log (`#50`):** a book with an overview (N of M, last drink, counts per drink type), the tasted drinks,
+  latest first, and the drinks not tasted yet. 8 columns need `[dietLog] extraWidth`; at 0 the paper holds 6. Without
+  drink type tags the per-type counts are hidden. All potions are one entry, "Any Potion". "Already Tasted" counts like
+  the overview.
+- **Creative inventory (`#51`):** the diet widget shows on the inventory tab; on other tabs every effect is in the vanilla
+  list. A widget moved above or below the inventory can cover creative tabs; the Curios screen still hides diet effects.
+
+Not built: `raspberry-pie-publish #46`, `#52`, `#54`. Offline: `tools/test_rp_ladder.sh`.
 
 ### 12.17 XP from new foods (planned for 2.0.0)
 

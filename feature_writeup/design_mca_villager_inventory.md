@@ -94,6 +94,12 @@ Decisions D137 to D160 were agent defaults found while building; the owner ruled
   and skips a chest a player has open. NBT-summoned villagers skip MCA setup (magenta clothes, age state 0): test rows must give MCA's own looks in the NBT. Notes:
   [agent_notes/mca-villager-inventory.md](agent_notes/mca-villager-inventory.md).
 
+## 7a. 1.4.0 (`mob-and-block-tweaks #21`)
+
+The villager box is a 1 px gold line (36 x 60, centered) instead of the slot-style frame; Title, Armor, Clothes and the level
+are 18 px apart; besides the temperature text the figure shows frost or shivering when cold, sweat when warm and flames
+when burning. Tests CQ-CMP-101 in [creative_compat.md](creative_compat.md).
+
 ## 8. Tests
 
 The tests CMP-70 to CMP-75 (access, armor and drops, the screen, weather clothing, temperature from clothes and stand-in armor, the dimmed stand-in) are defined in

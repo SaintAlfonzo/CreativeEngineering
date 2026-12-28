@@ -12,7 +12,7 @@ directly; nothing regenerates this file.
 |---|---|
 | Raw veggie / fruit / meat cans (hand-written, [cans.js](../development/creativeDelight/src/main/resources/kubejs_startup/creativeengineering/cans.js)) | 2026-10-13: removed mint, acorn, grapes, mite crust, raw ham/chevon/hoglin/kangaroo/moose/bison/bunfungus; White Strawberries got their own can; Canned Cactus is now Canned Cactus Flesh (and the item Cactus Chunk is renamed Cactus Flesh). Not run in game (CP-01 to CP-05) |
 | Generated cans (cookies, cooked, bread, salad, soup, golden; [can_types.json](../kubejs/generation_scripts/food/can_types.json)) | DEPLOYED with 1.0.6, untested in game (see [food.md](food.md)) |
-| Every remaining `x` row, `/` removals, alt inputs (2026-10-13) | BUILT, not run in game (CP-07 to CP-14): 17 raw fruit, shulker, 12 raw fish, 4 hazard, 2 special, 11 cookies, 10 cooked veggie, 3 cooked meat, 11 pastas, 9 pie fillings, 9 feasts, 2 drinks; 15 `/` cans removed; sliced alt inputs. 6 pie slices skipped (no source). Meal/pie/feast/drink/hazard values are placeholders ([3.1](#new-sections)) |
+| Every remaining `x` row, `/` removals, alt inputs (2026-10-13) | BUILT, not run in game (CP-07 to CP-14): 17 raw fruit, shulker, 12 raw fish, 4 hazard, 2 special, 11 cookies, 10 cooked veggie, 3 cooked meat, 11 pastas, 9 pie fillings, 9 feasts, 2 drinks; 15 `/` cans removed; sliced alt inputs. 6 pie slices skipped (no source); Cherry and Blueberry have one since 1.4.0 ([2.13](#pie)). Meal/pie/feast/drink/hazard values are placeholders ([3.1](#new-sections)) |
 | Can crafts, family sprites, values (2026-10-21) | BUILT; values, recipes and removals scratch server PASSED 2026-10-22 (SQ-OF-00 to SQ-OF-03); not run in game (CP-15 to CP-21): the 20 buildable `Want x` rows without a can ([TODO](todo/todo.csv) `cans/canning #14`); the hand-written raw veggie / fruit / meat cans moved into gen_can_types.py (same items, recipes, values and servings; they now carry their food's effects, `#4`; Cactus Flesh follows the rule); Canned Cake 1 cake or 4 slices + sugar / honey (`#15`); Canned Goods' 13 cans that no recipe makes get their family's values, Canned Food and the Hot Hot Hotpot are removed; can-consuming recipes (filling + crust -> pie) are manual only and take full cans only (CP-22 to CP-25); every can without a sprite borrows its family's ([5.1](#sprites)). The 6 pie slices stay without a can (no source) |
 | Hunger/saturation columns | FILLED 2026-10-21 by `tools/can_audit.py` (rerun after `gen_can_types.py`): Food / Craft sum / Canned h/s, In -> out and Out vs target per row, the full table in [4.3](#value-vs-goal). Values are what the files build; the game confirms them after a restart and `/dumpfood` |
 | Priorities (scratchpad 2026-10-21) | can textures (48 of 235 built cans have their own sprite, [5.1](#sprites); [TODO](todo/todo.csv) `textures/food #1`) and can crafts (recipes for the rest of the `Want x` rows, then the `?` rows; `cans/canning #14`) |
@@ -539,8 +539,8 @@ Sweet Berry Pie is Farmer's Delight's cheesecake, renamed. Source mods of the sl
 | Want | Item | Can | Input (basic / +additive) | Alt input (sliced) | Impl | Texture | Recipe | Food audit | Effects | Food h/s | Craft sum h/s | Canned h/s | In -> out | Out vs target |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | x | Slice of Apple Pie `farmersdelight:apple_pie_slice` | Canned Apple Pie Filling | 4 | - | x | / | x | x | x | 3 / 1.8 | 12 / 7.2 | 12 / 7.2 | 100% / 100% | 100% / 100% |
-| x | Slice of Blueberry Pie `delightful:blueberry_pie_slice` (no source in the pack: the whole pie is BYG `byg:blueberry_pie`, not installed) | Canned Blueberry Pie Filling | - | - | / | / | / | / | / | later | later | later | - | - |
-| x | Slice of Cherry Pie `create_central_kitchen:cherry_pie_slice` (no source in the pack: the whole pie is Environmental `environmental:cherry_pie`, not installed) | Canned Cherry Pie Filling | - | - | / | / | / | / | / | later | later | later | - | - |
+| x | Slice of Blueberry Pie `delightful:blueberry_pie_slice` | Canned Blueberry Pie Filling | 4 | - | x | / | x | x | x | 3 / 1.8 | 12 / 7.2 | 12 / 7.2 | 100% / 100% | 100% / 100% |
+| x | Slice of Cherry Pie `create_central_kitchen:cherry_pie_slice` | Canned Cherry Pie Filling | 4 | - | x | / | x | x | x | 3 / 1.8 | 12 / 7.2 | 12 / 7.2 | 100% / 100% | 100% / 100% |
 | x | Slice of Chocolate Pie `farmersdelight:chocolate_pie_slice` | Canned Chocolate Pie Filling | 4 | - | x | / | x | x | x | 3 / 1.8 | 12 / 7.2 | 12 / 7.2 | 100% / 100% | 100% / 100% |
 | x | Chorus Pie Slice `endersdelight:chorus_pie_slice` | Canned Chorus Pie Filling | 4 | - | x | / | x | x | x | 3 / 1.8 | 12 / 7.2 | 12 / 7.2 | 100% / 100% | 100% / 100% |
 | x | Slice of Crimson Berry Pie `delightful:crimson_berry_pie_slice` (no source in the pack: the whole pie is BYG `byg:crimson_berry_pie`, not installed) | Canned Crimson Berry Pie Filling | - | - | / | / | / | / | / | later | later | later | - | - |
@@ -574,6 +574,10 @@ Sweet Berry Pie is Farmer's Delight's cheesecake, renamed. Source mods of the sl
     Environmental; Delightful blueberry, crimson berry, green apple, nightshade berry from BYG, gloomgourd from The
     Undergarden, source berry from Ars Nouveau. Sweet berry (Farmer's Delight's cheesecake, renamed Sweet Berry Pie)
     added. Durian and pineapple marked for a rework (not really pies). Open: TODO `baking/baked-goods #12`, `#14`.
+  - 1.4.0: Cherry Pie (Central Kitchen's block) and Blueberry Pie (Delightful's block) have pack items, are baked from
+    cherries and blueberries in the Oven and cut into slices, so both fillings are built. Still without a source: crimson
+    berry, green apple, nightshade berry, truffle, gloomgourd, source berry. The statements above that nothing in the pack
+    makes the cherry and blueberry slices are dated.
 
 ### 2.14 Feasts <a id="feast"></a>
 

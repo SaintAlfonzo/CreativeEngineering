@@ -14,6 +14,8 @@
 | Magic Resistance potions (base, long, strong) and their brewing | DEPLOYED; brewing and reagent belong to the potions writeup (backlog row 4); reagent is a placeholder |
 | Tooltip lines for all of the above (`armor_effects_tooltip.js`, `tool_effects_tooltip.js`) | DEPLOYED |
 
+- **1.4.0:** worn and mount effects 40 s renewed at about 11 s; echo tools and sword share one on-hit row with four
+  effects; Haste on felsic and dragon digging tools. Tests AE-35, AE-36, GT-313, GT-314.
 - **Pending:** F4 (dragon bow and crossbow swap, `tool_effects.js`, startup script: restart) built 2026-10-22, unshipped;
   on-hit half scratch server PASSED 2026-10-22 (SQ-GM-02, after F10). AE-01 to AE-24 have never been run. Findings F1 to F10 (section 4) are
   open; F6 needs your call (F4 done 2026-10-22).
@@ -68,7 +70,7 @@ No `piece()` entries are registered today.
 
 | Item | Effect | How |
 |---|---|---|
-| `dragonloot:dragon_horse_armor` | Regeneration II, Health Boost II, Resistance II | every `mountEffectIntervalTicks` (100) the server walks every entity in the level; each `AbstractHorse` wearing it gets the effect for interval + 40 ticks |
+| `dragonloot:dragon_horse_armor` | Regeneration II, Health Boost II, Resistance II | every `mountEffectIntervalTicks` (100) the server walks every entity in the level; each `AbstractHorse` wearing it gets the effect for `armorEffectSeconds` + the interval |
 
 Tooltip "When worn:" on the item.
 
@@ -83,8 +85,9 @@ Invisibility do the same at any level and are given at level I (owner, 2026-12-1
 
 | Tool | On hit (to target) | While held (to wielder) |
 |---|---|---|
-| Echo pickaxe / axe / shovel / hoe (`creativeengineering:echo_*`) | Weakness II 5 s, Darkness I 5 s | |
-| Echo sword (`create_deep_dark:echo_sword`) | CDD's own, not the framework | |
+| Echo sword, pickaxe, axe, shovel, hoe | Weakness II 5 s, Darkness I 5 s, Blindness I 5 s, Slowness II 3 s (the sword's own CDD effects are off) | |
+| Felsic pickaxe, axe, shovel | | Haste I, not while crouching |
+| Dragon pickaxe, axe, shovel | | Haste II, not while crouching (besides the rows below) |
 | Dragon sword | Weakness III 10 s, Exsanguination II 7.5 s | Soul Cross I (Botania: heal on kill) |
 | Dragon axe | Levitation II 3 s, Exsanguination II 7.5 s | Jump Boost III |
 | Dragon shovel ("discombobulate") | Nausea I 5 s, Hunger II 5 s, Overencumbered II 5 s, Trippy I 5.5 s, Earthquake I 0.5 s, Fear I 0.5 s | Knockback Resistance II (AM) |
@@ -151,7 +154,8 @@ several `onHit()` calls on one item add up; armor `piece()` / `mount()` calls re
     as raw `§` strings, because the `{text, color}` convention in `tooltips.js` can't do CDD's two-tone line.
   - `server_scripts/magic/armor_effects.js` and `magic/tool_effects.js` apply them.
 - **Armor apply:** `PlayerEvents.tick`, server only. Reads the four armor slots; a `piece()` matches when its item is
-  in any slot, a `set()` when every id is worn. Each match is re-added every tick for 40 ticks, not ambient, hidden.
+  in any slot, a `set()` when every id is worn. Each match runs for `[effects] armorEffectSeconds` (40) and is given again at about 11 s left (`armorEffectRenewSeconds`
+  10, one second earlier so the icon does not blink); it is not ambient and hidden.
 - **Mount apply:** `LevelEvents.tick` every `mountEffectIntervalTicks`; the horse armor is read through
   `entity.getSlot(401)` (`AbstractHorse` armor slot), the public route `/item replace` uses, so no mixin.
 - **Tool apply:**
@@ -231,7 +235,8 @@ several `onHit()` calls on one item add up; armor `piece()` / `mount()` calls re
   Any future Night Vision entry needs its own path (the echo mixin uses 300).
 - **Players only for armor and held effects:** a mob wearing a full dragon set gets nothing. Horses get `mount()`.
 - **Mount effects start late:** newly equipped horse armor works within one interval (5 s by default).
-- **Effects never strip:** taking a piece off just lets the 40-tick effect run out.
+- **Effects never strip:** taking a piece off lets the effect run out, so worn effects outlast the armor by up to 40 s.
+  Held effects still run 2 s past the item (F3), Haste 1 s.
 - **Real potions of the same effect:** vanilla merges the two. A longer or stronger potion keeps its own duration and
   level, but every re-add copies the framework's hidden flags, so the potion's HUD icon disappears while the gear is
   worn.
@@ -317,6 +322,14 @@ Survival, Normal difficulty. Check hidden effects with `/data get entity @s Acti
 - [ ] **AE-30 Tag-driven cut:** with Magic Resistance I, another player's Botania relic damage (2) -> 1.6.
 - [ ] **AE-24 Live knob:** `[magic_resistance] reductionPerLevel = 0.5` in the config screen -> Instant Damage I now
   does 3. Put it back to 0.2.
+
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **AE-35:** ([c_gameplay.qb](todo/build_1_4_0/tests_draft/c_gameplay.qb)) Worn armor effects run 40 s, are renewed near 11 s left and outlast the armor. Action: a bot puts on full diamond armor; its Speed is read at 3 s, 15 s and every second from 24 to 36 s; the boots come off; read again 45 s later; gold armor the same way once. Expected: Speed I starts near 800 ticks, runs down (350 to 620 left at 15 s), never drops below 200 and is back above 600 after the renewal; without the boots it runs out by itself within 41 s; gold gives Luck.
+- [ ] **AE-36:** ([c_gameplay.qb](todo/build_1_4_0/tests_draft/c_gameplay.qb)) Echo armor and dragon horse armor follow the same rule. Action: a bot in the four echo pieces; a horse summoned in dragon horse armor, its effects read after 8 s. Expected: the bot has Night Vision I and Phantom Bane I near 800 ticks and no Resistance or Strength; the horse has Regeneration II, Health Boost II and Resistance II between 700 and 900 ticks.
 
 ## 8. History
 

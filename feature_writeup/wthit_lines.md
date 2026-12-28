@@ -182,7 +182,8 @@ inventory changes, so the server sends: temperature, and for a matching recipe i
 progress.
 
 - "Temperature: Warm" (the keg GUI's names: Cold, Chilly, Normal, Warm, Hot), always. Since 2026-12-06 (`temperature #15`, plan_cold_sweat.md phase 5) the keg reads the pack's 0 to 100 scale and the line is "Temperature: Comfortable (50)" with the level name, followed by "Keg speed: 110%" (75% to 125%); the five steps for recipes are unchanged.
-- "Fermenting: Beer 45%" while a recipe matches at the right temperature.
+- "Fermenting: Beer 45%" while a recipe matches at the right temperature, with "Time left: X days" at the current speed
+  (1.4.0, `creative-brewing #5`: keg times are days, [alcohol.md](alcohol.md)).
 - "Beer: Must Be Cold" in red when the temperature is wrong (the recipe book's words).
 
 The keg's items and tank already show through WTHIT's Forge lines. Off with `wthitKeg` in brewinandchewin-client.toml, or WTHIT's plugin list ("Keg Fermentation").
@@ -236,7 +237,11 @@ drops and Silk Touch gives the block) and "Silk Touch Required: False" (red, eve
 - **Rule:** the table `blocks/<id>` gives the item `<id>`, and every entry that gives it has a `match_tool`
   condition naming Silk Touch on the pool, the entry or a parent entry (an `alternative` counts only when all its
   terms are Silk Touch). Leaves with a shears OR Silk Touch path, blocks that never drop themselves (budding
-  amethyst, spawners) and blocks that always drop themselves are left out.
+  amethyst, spawners) and blocks that always drop themselves are left out. Since 1.4.0
+  (B21) a fourth state, red "Doesn't drop" (tag `creativecommon:wthit/doesnt_drop`), shows on the 28 Geode budding
+  blocks and vanilla Budding Amethyst, which drop nothing with any tool; it shows also with Silk Touch in hand. Other
+  blocks with empty tables are left out, as many drop from code. The generator lays the pack's own loot tables over the
+  dump.
 - **Count:** 341 blocks in `required`, 362 in `differs` (the lists in `silk_touch_blocks.json`).
 - **Not seen:** global loot modifiers and drops made in code. A mod update needs the generator rerun.
 - `[wthit] silkTouch`.
@@ -276,6 +281,13 @@ and single player with cheats on); everyone else falls through to the blacklist 
 - The client knows its own permission level (the server sends it on login and on `/op`, `/deop`).
 - A light block can only be looked at while holding a light item (its shape is empty otherwise), as in vanilla.
 - `[wthit] operatorBlocks`, `operatorBlockList` (ids; default the three), `operatorBlockLevel` (0 to 4).
+
+### 2.14 Lines that need goggles (1.4.0, `wthit #18`)
+
+`compat/GoggleRules` / `GoggleLines` (Creative Compat, `mixin/WthitGoggleLinesMixin`). The wire (electrified) and kitchen
+station lines, and the energy, fluid and progress bars on engineering blocks, show only with goggles worn. Lists in
+`[wthit]` of `creativecompat-common.toml`: `goggleLines`, `goggleBars`, `goggleMods`. Left visible: block heat, mob
+temperature and thermometer, cooking pot leftover slots, the harvest line, SecurityCraft, Tempad and item lists.
 
 ## 3. What the pack changes
 
@@ -523,6 +535,14 @@ Line-specific tests elsewhere: BR-44 to BR-47 ([blockrunner.md](blockrunner.md))
   "2 Bee" line back and Bees at the end; `[wthit.state_lines] slices` -> no Slices on a cake while feasts keep Servings;
   `campfireBurn` / `campfireRain` -> that line only; `sheetmetalTank` -> the bar only on the two ports; `kitchenStation`
   -> no station lines; `remainderBuffer` -> no Holding / Waiting lines; `sheared` -> no Sheared line; `wthitKeg` (brewinandchewin-client.toml) -> no keg lines. Set them all back to true.
+
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **WL-44:** ([h_brewing_server.qb](todo/build_1_4_0/tests_draft/h_brewing_server.qb)) The 28 budding blocks of Geode and vanilla's never drop, with or without Silk Touch; the "Doesn't drop" tag holds them. Action: the 29 blocks placed; `loot` of each with a Silk Touch pickaxe; three broken by a bot, with Silk Touch, without, and by hand; stone as the control. Expected: tag of 29; 29 times no drop; the breaks drop nothing; the control gives stone, not cobblestone.
+- [ ] **CQ-WL-45** ([h_client.qb](todo/build_1_4_0/tests_draft/h_client.qb)): WTHIT: "Doesn't drop" in red on budding blocks, with and without a Silk Touch tool in hand. Action: Geode's Budding Diamond by hand and with a Silk Touch pickaxe, vanilla Budding Amethyst, a glass block as the control. Expected: LOOK: as the look line says.
 
 ## 8. History
 

@@ -340,6 +340,12 @@ Left to vanilla: sneaking, a side-face click (water placed in a channel), and so
 the bucket places water and the bottle is drunk as before). Creative mode keeps the bucket or bottle. It runs before
 Quark's right-click harvest, so a bucket on a ripe crop over dry soil waters instead of harvesting. Tests CR-105 to CR-107.
 
+**Where crops are planted and stand (1.4.0).** Melon, pumpkin and cantaloupe stems and the Mini Melon and Mini Pumpkin
+plants go on farmland; the Mini Cantaloupe plant on farmland or sand. Amberveil, saffron, chorusflame and void pepper are
+planted on tilled end stone and grow only there (end stone takes its place without Ender Crop); chorus plants, flowers and
+succulents also stand on tilled end stone. Wild cabbage, sea beet and turnip stand on sand, dirt and gravel; sugar cane
+also on gravel with water beside it. Test: `tools/test_crop_placement.sh`.
+
 ### 2.5 Tobacco in detail (`the_dirty_stuff:tobacco_seeds`)
 
 - **Class:** `net.mcreator.thedirtystuff.block.TobaccoSeedsBlock extends Block`, with a block entity.
@@ -595,9 +601,9 @@ Scope for the planned vegetation system, not yet broken down per biome:
 **Status: BUILT 2026-10-03, offline-tested (`tools/test_wild_crops.sh`), DEPLOYED with 1.0.4; rules revised
 2026-10-10 (DEPLOYED with 1.0.6) and 2026-10-22 (tea, grapes, flax; DEPLOYED 1.1.01); not looked at in game. Moved into
 Creative Delight 2026-10-25 (same rules, ids now `creativedelight:*`; [creative_delight.md](creative_delight.md) 24,
-SQ-WCD queued).** Your 2026-10-03 spec
-decides which biomes each wild crop and fruit tree goes to. The mods' own rates stay (except wild carrots 1/60 and adzuki 1/64,
-owner 2026-11-22: r1115 found neither in about 740 forest chunks, most attempts landing on the canopy); only the biomes change. §2.7
+SQ-WCD queued).** Rules and rates were redone in 1.4.0 (built 2026-12-28, tests CR-120 to CR-124 open). Your 2026-10-03 spec
+decides which biomes each wild crop and fruit tree goes to. The rates are the pack's too (table below; Creative Delight has its
+own placed copies of the features whose rate sat in mod code). §2.7
 describes what the mods do on their own, which is what you get with the switch off.
 
 **How it works**
@@ -639,8 +645,7 @@ where a mod's ground test would block the spec:
 | `wild/cocoa_jungle_tree` | cocoa only grows on vanilla jungle trees (CocoaDecorator 0.2) | a vanilla jungle tree in 1 chunk of 3, dry land, where a jungle sapling survives |
 | `wild/sweet_berries`, `wild/pumpkin`, `wild/melon`, `wild/sugar_cane` | copies of the vanilla patches (see above); `wild/melon` uses heightmap `OCEAN_FLOOR_WG` since 2026-11-03 (was `MOTION_BLOCKING`, which lands on the jungle canopy: 0 melons in 98 jungle chunks, SQ-WCD-02) | vanilla's: grass for berries, pumpkins and melons; dirt/sand next to water for cane |
 
-Same rarities as the mods: FD's config chances as the pack sets them (30, 15), Fruits Delight's 64, vanilla's 32, 300
-and 6. A change to `farmersdelight-common.toml` `[world.wild_cabbages]` or `[world.wild_beetroots]` no longer
+A change to `farmersdelight-common.toml` `[world.wild_cabbages]` or `[world.wild_beetroots]` no longer
 reaches these two crops; edit the placed feature json instead.
 
 Canopy-proof switch (plan_post_scratch_1115 C4, E2; built 2026-11-17, default off): `[worldgen]
@@ -653,44 +658,93 @@ for `MOTION_BLOCKING`, so patches under trees start on the ground. Mixin `mixin/
 (redirect of the heightmap read in `HeightmapPlacement.getPositions`, keyed on `PlacementContext.topFeature()`),
 `crops/CanopyProofHeightmap`. Java-registered features (FD) are covered. Only new chunks change. Tests SQ-PS15-28, -29.
 
-**Where each crop goes** (exact lists: [crops_by_biome.md](crops_by_biome.md) §3, generated from the current `wild_crops.json`;
-rows corrected 2026-10-21 to the 2026-10-10 rules)
+**Where each crop goes** (rules from `wild_crops.json`; exact biome lists in [crops_by_biome.md](crops_by_biome.md)
+§3). The rate is patch attempts per 1000 chunks of the crop's own biomes; blank means the placed feature's own rate, listed
+in [crops_by_biome.md](crops_by_biome.md). Rates and tiers: [plan_food_farming.md](plan_food_farming.md) 4.22; rows
+`farming/wild-crops #23` to `#26`.
 
-| Crop | Rule | Biomes |
+| Crop | Rule | Attempts inside |
 |---|---|---|
-| Cabbage, Sea Beet | sandy beaches + cliffs | 7: beach, snowy beach, stony shore, basalt/frozen/granite/white cliffs |
-| Carrot, Onion | temperate grassy, not swamp | 25: plains, meadow, every temperate forest (birch, dark, flower), Terralith flower/sakura/lavender/moonlight, steppe, clearings, Yosemite, skylands spring/autumn |
-| Sweet Berries | cold grassy (snowy too) | 33: taigas, groves, snowy plains/taiga, windswept hills/forest, Terralith cold forests, highlands, shrublands, Yellowstone, Ice Marsh |
-| Potato, Salmonberries | cold grassy, not snowy | 15 |
-| Blueberry | cold grassy snowy | 18 |
-| Pumpkin | cold grassy forest, not snowy + "autumn" | 11: taigas, windswept forest, birch taiga, cloud forest, forested highlands, haze mountain, shield, siberian taiga, Yellowstone, skylands autumn |
-| Melon, Mini Melon, Vanilla, Rice, Bell Pepper, Coffee (RD) | warm wet, not cliff | 11: the 8 jungles, mangrove and orchid swamps, skylands summer |
-| Cocoa | warm wet, not cliff, minus biomes that already grow cocoa trees | 3 new: bamboo jungle, mangrove swamp, orchid swamp (the 8 others keep their own trees) |
-| Sugar Cane | rivers, beaches, swamps and every warm wet biome, never cold ones (`wild-crops #18`, `#19`, 2026-12-11, 2026-12-17) | 16 on 2026-12-17: river, warm river, beach, gravel beach, swamps, the jungles and the other warm wet biomes; frozen river, snowy beach and ice marsh are out |
-| Tomato, Cotton, Cantaloupe, Corn | warm dry grassy | 12: savannas (plateau, windswept, slopes, ashen, fractured, badlands), wooded badlands, arid highlands, brushland, shrublands |
-| Brown/Red Mushroom Colony | mushroom + dark forest | 2: mushroom fields, dark forest |
-| Tea | temperate wet grassy + every swamp + every jungle + cherry (sakura) + dark forest, Lush Valley, Cloud Forest (2026-10-22) | 20: swamp, mangrove, orchid swamp, ice marsh, the 9 jungles, sakura grove and valley, dark forest, Lush Valley, Cloud Forest, Blooming Valley, Mirage Isles |
-| Strawberries | cold grassy mountain, not snowy | 6 |
-| Adzuki | temperate grassy forest | 18 |
-| Mint | cold grassy mountain | 11 |
-| Banana | warm wet forest | 9: common rate in jungle, bamboo jungle, tropical jungle, amethyst rainforest; uncommon rate in the other 5 |
-| Lemon | warm wet forest | 9 jungles |
-| Cranberry | cold wet grassy | 5: Caldera, Cloud Forest, Ice Marsh, Siberian Taiga, Yellowstone |
-| Pineapple | warm beach + warm wet coastal | 4: beach, mangrove swamp, granite cliffs, tropical jungle |
-| Hamimelon | warm sand or terracotta desert | 15: deserts, badlands, Terralith canyons/oases/mesas, painted mountains |
-| Lychee, Mango, Peach, Orange, Kiwi trees | jungle | 9 jungles |
-| Bayberry, Mangosteen, Durian trees | swamp, not cold | 3: swamp, mangrove, orchid swamp |
-| Pear tree | birch | 3: birch forest, old-growth birch, birch taiga |
-| Apple tree (Vinery only; Fruits Delight's apple modifier is off) | oak forest | 6: forest, flower forest, alpha islands (+ winter), temperate highlands, Yosemite lowlands |
-| Fig, Hawberry trees | cold forest, not snowy | 10 |
-| Rubber tree (Myrtrees, pack copy `wild/rubber_tree`) | jungle | 9 jungles |
-| Cherry tree (Vinery) | mountain forest | 15 |
-| Persimmon tree | snowy forest | 13 |
-| Grapes, red and white bushes (Vinery, 2026-10-22) | temperate grassy, not swamp, not dark oak | 23: plains, meadow, forests, flower and birch forests, the lavender, moonlight, sakura, blooming and Yosemite biomes, steppe, valley clearing, alpha islands, Mirage Isles, skylands spring and autumn |
-| Grapes, savanna bushes (Vinery) | warm dry grassy | 12: the savanna group (as tomato) |
-| Grapes, taiga bushes (Vinery) | cold grassy forest, not snowy | 10: taigas, windswept forest, Cloud Forest, forested highlands, Haze Mountain, Lush Valley, Shield, Yellowstone |
-| Grapes, jungle vines (Vinery) | jungle + warm wet swamp | 11: the 9 jungles, mangrove and orchid swamps |
-| Wild flax (Supplementaries) | none: modifier off (2026-10-22) | 0 |
+| Cabbage | `sandy beach !snowy` or `cliff !snowy` | 66.7 |
+| Cabbage (grassland) | `temperate grassy !swamp` plus `skylands_spring` | 8 |
+| Beetroot (Sea Beet) | `sandy beach !snowy` or `cliff !snowy` | 33.3 |
+| Turnip | `sandy beach !snowy` or `cliff !snowy` | 33.3 |
+| Carrot | `temperate grassy !swamp` | 17 |
+| Onion | `temperate grassy !swamp` plus `skylands_spring` | 10 |
+| Broccoli | `temperate grassy !swamp` | 20 |
+| Cauliflower | `temperate grassy !swamp` | 20 |
+| Garlic | `temperate grassy !swamp` | 10 |
+| Oats | `cold grassy !snowy` or `temperate grassy` plus `skylands_autumn` | 62.5 |
+| Peanuts | `warm dry grassy` | 10 |
+| Cucumbers | `wet grassy !snowy` or `wet muddy !snowy` or `swamp !snowy` or `cold grassy !snowy` or `temperate grassy` | 13.3 |
+| Sweet Berries | `cold grassy` plus `skylands_winter` |  |
+| Pumpkin | `cold forest !snowy` | 32.3 |
+| Mini Pumpkin | `cold forest !snowy` | 1 in 100 chunks |
+| Melon | `warm wet !cliff` plus `skylands_summer` | 62.5 |
+| Mini Melon | `warm wet !cliff` plus `skylands_summer` | 20.8 |
+| Cocoa | `warm wet !cliff`, minus 8 biomes that grow it already |  |
+| Vanilla | `warm wet !cliff` |  |
+| Potato | `cold grassy !snowy` plus `skylands_autumn` | 10 |
+| Salmonberries | `cold grassy !snowy` |  |
+| Raspberry | `temperate grassy` or `cold grassy snowy` |  |
+| Wild Hops | `temperate grassy forest` plus `skylands_autumn` | 10 |
+| Blueberry | `cold grassy snowy` plus `skylands_winter` |  |
+| Sugar Cane | `beach !cold` or `swamp !cold` or `warm wet` | 1000 |
+| Sugar Cane (rivers) | `river !cold` | 83.3 |
+| Sugar Cane (jungle rivers) | `river !cold`, jungle within 32 blocks | +83.3 (167 with the river rule) |
+| Tomato | `warm dry grassy` | 10 |
+| Cotton | `warm dry grassy` | 10 |
+| Sweet Potato | `warm dry grassy` | 10 |
+| Zucchini | `warm dry grassy` | 10 |
+| Mini Cantaloupe | `warm desert` or `warm badlands` | 14.1 |
+| Corn | `warm dry grassy` | 125 |
+| Rice | `warm wet !cliff` or `coastal !cold !cliff !mushroom` plus `skylands_summer` | 83.3 |
+| Rice (jungle rivers) | `river !cold`, jungle within 32 blocks | 167 |
+| Bell Pepper | `warm dry grassy` plus `skylands_summer` |  |
+| Giant Bell Peppers | `warm dry grassy` |  |
+| Coffee (Rustic Delight) | `warm dry grassy` |  |
+| Tea | `temperate wet grassy` or `swamp !snowy` or `jungle` or `cherry` plus `dark_forest`, `lush_valley`, `cloud_forest` | 66.7 |
+| Flax (off) | nowhere (modifier off) |  |
+| Strawberries | `cold grassy mountain !snowy` plus `skylands_spring` |  |
+| Adzuki Beans | `temperate grassy forest` plus `skylands_spring` |  |
+| Mint | `cold grassy mountain` | 16.1 |
+| Banana | `warm wet forest` plus `jungle`, `bamboo_jungle`, `tropical_jungle`, `amethyst_rainforest`, `skylands_summer` | 45.5 |
+| Lemon | `warm wet forest` | 100 |
+| Cranberry | `cold wet grassy` |  |
+| Pineapple | `warm beach` or `warm wet coastal` |  |
+| Cantaloupe | `warm desert` or `warm badlands` | 43.5 |
+| Lychee (tree) | `jungle` | 13 |
+| Mango (tree) | `jungle` plus `skylands_summer` | 100 |
+| Peach (tree) | `jungle` plus `skylands_summer` | 100 |
+| Orange (tree) | `jungle` | 45.5 |
+| Kiwi (tree) | `jungle` | 45.5 |
+| Bayberry (tree) | `swamp !cold` | 13 |
+| Mangosteen (tree) | `swamp !cold` | 13 |
+| Durian (tree) | `swamp !cold` | 13 |
+| Pear (tree) | `birch` | 125 |
+| Apple (tree) | `oak forest` plus `skylands_autumn` | 100 |
+| Grapes (red and white bushes) | `temperate grassy !swamp !dark_oak` plus `skylands_autumn` |  |
+| Grapes (savanna bushes) | `warm dry grassy` |  |
+| Grapes (taiga bushes) | `cold grassy forest !snowy` | 45.5 each color |
+| Grapes (jungle vines) | `jungle` or `warm wet swamp` |  |
+| Cherry (tree) | `mountain forest` plus `skylands_spring` | 100 |
+| Rubber tree | `jungle` | 45.5 |
+| Fig (tree) | `cold forest !snowy` plus `skylands_winter` | 45.5 |
+| Sea Grape | only `warm_ocean`, `lukewarm_ocean`, `deep_lukewarm_ocean` |  |
+| Hawberry (tree) | `cold forest !snowy` | 4 |
+| Persimmon (tree) | `snowy forest` | 13 |
+| Rooted Dirt and Truffle Dirt (truffle ground) | `dark_oak !snowy` or `cold forest !snowy` or `birch !snowy` |  |
+
+- Snowy biomes keep only berries, trees and mint. Icy biomes and Frozen River have no wild crops, and Snowy Badlands has
+  no cactus.
+- Morel, inky cap and the mushroom colonies are about 100 attempts per 1000 chunks of a biome, caves counted; rooted dirt
+  patches in caves are 1 in 96 chunks; huge morel and huge inky cap 1 in 40.
+- **Jungle rivers.** Rivers are one biome everywhere, so sugar cane and rice use the placement modifier
+  `creativedelight:biome_nearby` (`crops/BiomeNearby`): a second sugar cane patch and the only river rice place where a
+  biome of `#minecraft:is_jungle` lies within 32 blocks. Cold rivers have neither. New chunks only.
+- **Gravel.** Wild cabbage, sea beet and turnip stand on gravel as well as sand and dirt; sugar cane stands on gravel with
+  water beside it. Melons generate on mud.
+- **Mini pumpkin** patches lie beside pumpkins, 1 in 100 chunks.
 
 **Cold wet biomes (for cranberries):** Terralith Caldera (crater lake, tagged wet), Cloud Forest (misty mountain forest),
 Ice Marsh (the cold swamp), Siberian Taiga (downfall 1.2, the wettest cold biome) and Yellowstone (hot-spring wetlands,
@@ -891,6 +945,9 @@ grow more fruit on its other sides. Applies to every `AttachedStemBlock`: melon,
   fruits around). Stems from before the change load with all sides off: they keep pointing at their first fruit and
   their older extra fruits show unconnected; a mirrored or rotated structure keeps the sides as saved (only `facing`
   turns).
+- **Mini fruits** (1.4.0): mini melon, mini pumpkin and mini cantaloupe give 4 servings on a cutting board, by hand or
+  with a knife on the placed fruit, and 4 go back into one; their seeds swap 1:1 with the full fruit's in the crafting
+  grid. Sliced blocks already placed keep working.
 - **Harvesting:** when the fruit the stem points at is taken and another fruit it grew is still next to it, the stem
   points at that one instead of turning back into a plain stem (a hand-placed fruit is never taken over, since
   2026-11-02; before, any same-kind fruit beside it was). The wait keeps counting from the last fruit, so after
@@ -1052,6 +1109,9 @@ Findings (2026-10-30):
   Fertile: 25 % of checks get a second random tick of the same block at the end of the level tick (`fertileBonus`), so
   the crop's own odds, light and soil still apply; the second tick never queues a third. Neutral and untyped: unchanged.
   Bone meal is not limited (as before).
+- **Deep crops** (1.4.0, `farming/crops #44`): in the Overworld a crop below Y 48 grows at half speed, also with crop
+  seasons off (`[crop_seasons] deepPenalty`, `deepBelowY`). Nether, End, cave and mushroom crops, blocks without a crop
+  type, bone meal and growth that fires no crop event are not slowed. Test CR-126.
 - **Calendar:** the column's biome after the pack's season types (rivers and beaches take the land's). Temperate, cold
   and untyped temperate biomes: the four seasons; frozen and permanent winter biomes and any spot too cold to rain count
   as winter; a permanent season as that season. Tropical, dry, arid and untyped tropical biomes: wet (Early, Mid, Late Wet)
@@ -1899,6 +1959,19 @@ potato no longer off in a jungle, grapes on the family chain).
   so one square can hold none (2026-12-17, `wild-crops #19`).
 - [ ] **CR-97 Reload [game]:** move `minecraft:wheat` from temperate to cold in crop_seasons.json, `/reload`: wheat seeds
   tooltip and WTHIT change to the cold lines without a restart. Put it back, `/reload`.
+
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **CR-120:** ([b_crops.qb](todo/build_1_4_0/tests_draft/b_crops.qb)) Wild crops of forest, birch forest, taiga and beach: the listed crops at the listed rates, none else. Action: Chunky radius 320 in four fixed-biome dimensions; `crop_check.py`. Expected: no BAD line: crops with 10 or more expected tries are there, none stands where its rate is 0, none is far over its rate.
+- [ ] **CR-121:** ([b_crops.qb](todo/build_1_4_0/tests_draft/b_crops.qb)) Wild crops of jungle, swamp, savanna and desert: the listed crops at the listed rates, none else. Action: the same in four dimensions. Expected: no BAD line.
+- [ ] **CR-122:** ([b_crops.qb](todo/build_1_4_0/tests_draft/b_crops.qb)) Snowy biomes grow only berries, trees and mint; no cactus in Snowy Badlands. Action: the same in five cold dimensions; cactus counted in snowy_badlands. Expected: no BAD line; no cactus block.
+- [ ] **CR-123:** ([f_food.qb](todo/build_1_4_0/tests_draft/f_food.qb)) Sugar cane by water, wild cabbages, sea beets and wild turnips stand on gravel. Action: sugar cane used on gravel with and without water beside it; the three wild plants and a poppy set on gravel, then a neighbor block changes. Expected: one sugar cane (the one by water) and all three wild plants stand on gravel; the poppy, the control, breaks.
+- [ ] **CR-124:** ([f_world.qb](todo/build_1_4_0/tests_draft/f_world.qb)) Wild mini pumpkins, pineapples, and cliff cabbages, sea beets and turnips on gravel. Action: Chunky radius 320 in taiga, beach, granite cliffs and tropical jungle; the plants counted in the saved chunks, with the ground beside them. Expected: every count line ends in OK: each plant is there, some pineapples of the tropical jungle stand on sand and some cliff plants on gravel.
+- [ ] **CR-125:** ([f_client.qb](todo/build_1_4_0/tests_draft/f_client.qb)) Looks: the cantaloupe stem with 0 to 4 fruits. Action: a grown stem and four attached stems with one to four cantaloupes beside them. Expected: the four-fruit stem keeps all four sides; LOOK: one arm per fruit, new stem art without missing textures.
+- [ ] **CR-126:** ([h_engineering_server.qb](todo/build_1_4_0/tests_draft/h_engineering_server.qb)) Crops below Y 48 grow at half speed, also with crop seasons off; Nether Wart is not slowed. Action: 200 Wheat at Y 47 and 200 at Y 48 in the open sky, 12 random ticks each, `/cdevtest ages`; the same with Nether Wart, 10 ticks; Wheat once more with `[crop_seasons] enabled` off. Expected: mean age at Y 47 over Y 48: 0.35 to 0.65 for Wheat, twice; 0.75 to 1.25 for Nether Wart.
 
 ## 8. History
 

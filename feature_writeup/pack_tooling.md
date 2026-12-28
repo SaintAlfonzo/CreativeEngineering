@@ -421,6 +421,14 @@ Everything here is the pack's own; nothing replaces a mod. The conventions and t
 - [ ] **TL-18 Tag result refused:** boot -> a bare tag in a result slot logs `in a result slot` and the recipe is skipped;
   after Creative Delight's dough swap (G2) none are left. Queue: SQ-NCH-02. Headless: `tools/test_nch_blueprint.sh`.
 
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **CQ-UI-05** ([h_client.qb](todo/build_1_4_0/tests_draft/h_client.qb)): Window icon: the pack's four sizes on the game window. Action: the X11 property _NET_WM_ICON of the running client's window, read by icon_check.py and compared with the PNGs. Expected: `sizes 256x256 128x128 64x64 32x32`, all four `same`, `pack OK`.
+- [ ] **CQ-UI-06** ([h_client.qb](todo/build_1_4_0/tests_draft/h_client.qb)): Window icon switched off: Minecraft's own icon stays. Action: the same reading on a launch with `[window] icon = false` in creativecommon-client.toml. Expected: none of the sizes 256, 128 and 64 is there, `vanilla OK`.
+
 ## 8. History
 
 - Before 2026-09-27: dictionaries, NCH (migrated from the older `global.CE`, whose commented-out blocks in

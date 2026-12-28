@@ -600,6 +600,14 @@ Needs a Creative Common build in `mods/`.
   which smokes into a Waffle.
 - [ ] **OV-14 Server:** the same on a dedicated server with a client (menu opens, slots sync, JEI page present).
 
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **OV-43:** ([f_client.qb](todo/build_1_4_0/tests_draft/f_client.qb)) Oven, Steel Oven, Rustic Oven and the Fantasy Furniture ovens: names and what each cooks. Action: JEI searches "steel oven", "rustic oven", "oven"; the tooltip lines of the ten ovens read as text. Expected: both new names are found; every oven says what it cooks: Steel smelts and smokes, Oven only bakes and needs heat, the other eight only smoke.
+- [ ] **OV-44:** ([f_food.qb](todo/build_1_4_0/tests_draft/f_food.qb)) The Oven cooks a food on its own like a smoker; not with a second food, not on a baking sheet. Action: four ovens over lit campfires for 400 ticks: one raw beef; beef and cod; beef with a baking sheet; three potatoes. Expected: the lone beef is cooked and the potatoes bake one by one; the other two ovens still hold raw beef.
+
 ## 8. History
 
 - 2026-10-18: written as a plan with a KubeJS placeholder block on the FD stove textures.

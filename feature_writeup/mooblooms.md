@@ -1142,6 +1142,13 @@ MB-50, MB-57 and MB-75. Tick a test once it has passed in a client; `[x]` with "
 - [ ] **MB-34 Milk tag:** a tag-based milker (if one is in the pack) milks a moobloom; the bucket still works
 - [ ] **MB-35 Beef sample:** syringe on a moobloom -> "Sampled Moobloom.", the cow syringe -> crafts culture beef *2026-12-04 scratch server (r1204, SQ-W3G-04): the recipe, tag, data or server half only passed; the rest needs the game.*
 
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **MB-106:** ([b_world.qb](todo/build_1_4_0/tests_draft/b_world.qb)) Skylands of spring, summer and autumn: cow weight 24, pack of 4 (three times the mooblooms). Action: `/dumpspawns`; `structure_check.py cows`. Expected: minecraft:cow at weight 24, 4 to 4 in the three biomes; `skylands` and `skylands_winter` not raised.
+
 ## 9. History - DO NOT REMOVE
 
 - 2026-10-05: written from the decompiled Buzzier Bees 5.0.1 jar plus the exported tag and loot dumps. Gaps G1-G4,

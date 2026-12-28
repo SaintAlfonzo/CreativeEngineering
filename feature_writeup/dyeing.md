@@ -4,6 +4,10 @@ Block and item dyeing ideas, and the in-world dye and soap audit. Open work: `bl
 
 ## 0. At a glance
 
+Dye and soap work on placed blocks, with contents kept (Creative Compat, `dyeing/`, section 3). Section 2 is the audit of
+2026-10-27, made before the build: it records what the pack did then. Built, not tested in game. Tests: 2.9, 3.9 and
+[Tests](#tests).
+
 ## 1. Owner ideas (scratchpad 2026-10-26)
 
 - Glow dye item (`blocks/dyeing #4`): an efficient glow-to-dye ratio, and glow plus dye in one step instead of two.
@@ -92,12 +96,12 @@ asked about shulker boxes, banners and presents in the TODO row.
 
 ### 2.5 Wrong or risky results (verify)
 
-1. **Tag-joined members change variant when dyed.** Moonlight color sets include blocks added through tags. D1 calls
-   `changeColor` with no variant check, so dye on these probably turns them into the vanilla colored block: Fantasy
-   Furniture beds (14, no block entity, so D1 does not skip them; dyeing one half of a two-block bed), Fantasy
-   Furniture venthyr and bone candles, Buzzier Bees soul candle, Supplementaries soul candle holder, and the Farmer's
-   Respite coffee candle cakes in the vanilla candle cake set. Soap leaves them alone (no pair). Likely fix: put
-   them in `#creativecompat:no_world_dye` (DY-01, DY-02).
+1. **Tag-joined members may change variant when dyed.** Moonlight color sets include blocks added through tags: Fantasy
+   Furniture venthyr and bone candles, Buzzier Bees soul candle, Supplementaries soul candle holder, Farmer's Respite
+   coffee candle cakes. The audit expected dye to turn them into the vanilla colored block; that was not checked in game
+   (DY-01, DY-02). Beds are now left alone by dye and soap (`ColorFamilies`), and so is every block with a block entity
+   outside `#creativecompat:world_dye_keeps_data`. Membership in a Moonlight set does not by itself make dye work on a
+   block: the families the sets miss are listed in `ColorFamilies.OWN`, not registered with Moonlight (3.5).
 2. **Valve handles** wash to the copper valve handle (fixed: `UndyedLook`, DF2; before it was the white handle).
 3. **Toolboxes** wash to the brown toolbox, Create's crafted one (fixed the same way; before it was white).
 4. **Rusted iron does not wash, oxidized copper does.** S2 takes exposed and weathered Immersive Weathering iron
@@ -170,153 +174,112 @@ Not soap cases: Botania mossy apothecary (its own block), sandy waystone (a styl
 - [ ] **DY-06:** shear a Create Deco mossy brick, a Quark mossy cobblestone brick and a SecurityCraft reinforced mossy
   cobblestone. Record which lose their moss (IW shears coverage, 2.7).
 
-## 3. Owner decisions (2026-10-27, `blocks/dyeing #1`)
+## 3. How it works (owner decisions of 2026-10-27, built 2026-12-28)
 
-Owner notes after the audit in section 2. They replace proposals P1 to P6 (2.8) with a build list. Section numbers
-below point back to the audit tables. Nothing is built yet.
+Row: `blocks/dyeing #1`; rulings B63 and B64 of [plan_1.4.0_build.md](plan_1.4.0_build.md); build record:
+[step6_3d_results.md](todo/build_1_4_0/step6_3d_results.md). Code: `development/creativeCompat`, `dyeing/`. A dye click is
+answered by `WorldDye` (in place of Supplementaries' dye tweak), soap by the same class; `ColorFamilies` says what a block
+becomes, `BlockOwners` who may do it, `BlockSwap` changes it. One dye or one soap is used, and only when a block changed.
+The client shows the new color when the server answers. Dye also works on the undyed block of a family.
 
-### 3.1 Disable
+**Who may.** A claim or another owner's block (FTB Chunks, SecurityCraft, another player's trader) refuses dye and soap:
+nothing changes, nothing is used. Lightman's machines ask for the trader's `editSettings` right. Sharestones follow
+Waystones (`restrictRenameToOwner = false` in this pack: anyone).
+
+### 3.1 Off
 
 | What | Rule |
 |---|---|
-| Colored Water interaction | Disable the in-world dye interaction of colored water (the Colored Water fluid block and cauldrons, 2.2 "Light and misc"). Colored water dyeing by fan (`blocks/dyeing #2`) is a separate recipe and stays planned |
-| Turtle water bucket washing | Disable W1 for CC: Tweaked turtles (water bucket no longer clears the dye) |
-| Banners with more than one color | In-world dye and in-world soap do nothing on a banner (or wall banner, ceiling banner, flag) that has any pattern layer. Only a plain single-color banner can be dyed or soaped in world. The crafting-table recipes (banner + dye, banner + soap) are not touched and still work on any banner |
-| Botania flowers | Not dyed and not soaped in world: mystical, shiny, double flowers, buried petals, mushrooms, petal blocks, floating flowers (2.2 Botania row, 2.3). Add them to `#creativecompat:no_world_dye` and to a soap block list (a `no_world_soap` tag, or the existing `clean_blacklist`) |
+| Colored Water fluid block and cauldrons | no in-world dye (`#creativecompat:no_world_dye`) |
+| Botania flowers, mushrooms, petal blocks, floating flowers | neither dye nor soap (`no_world_dye`, `no_soap_wash`) |
+| Canvas signs | dye colors the text only; soap makes a plain sign and keeps the text |
+| Banners and flags with a pattern | neither dye nor soap in the world; the crafting table recipes work on any banner |
+| Water on belts, water bucket on CC: Tweaked turtles | no longer washes the color off; soap does |
+| Vibrant vaults, shipping containers | neither: storage of many blocks that spills on a block change |
+| Beds, bedrolls, hammocks, sleeping bags, skull candles | left alone (one half would change, or the skull is lost) |
+| Reinforced SecurityCraft and Colored Water cauldron families | no dye; soap on reinforced mossy blocks works for their owner only |
 
-### 3.2 Port the "soap works" list to dye (P6)
+### 3.2 Contents
 
-Section 2.3 blocks washed by soap but not dyed in world get in-world dye, with block-entity carry-over (as S1 already
-does for soap): shulker boxes, Supp Squared sacks, presents and trapped presents, sharestones, wells, silt pots, Tinted
-Campfires, ProjectRed lamps, pet beds, Framed glass doors, single-color banners and flags, Create toolboxes and valve
-handles. Botania floating flowers are excluded (3.1). Multi-color banners are excluded (3.1). Replace the D1 block-entity
-skip in `SupplementariesDyeBlocksMixin` with a copying swap; the canvas sign stays text-dye only (D4).
+A block with a block entity takes part only when it is in `#creativecompat:world_dye_keeps_data`
+(`kubejs/data/creativecompat/kubejs/tags/blocktags.js`): shulker boxes, sacks, presents, sharestones, wells, silt and
+botany pots, campfires (vanilla, soul, tinted), banners and flags, ProjectRed lamps, pet beds, Framed glass doors,
+toolboxes, valve handles, placards, canvas signs, Lightman's vending machines, freezers and card displays.
 
-Needs a dupe check before it ships (a container that drops its contents when swapped): the sack bug of 2026-10-20
-(`blocks/dyeing #2` in TODO history) must stay fixed. New check DY-07 (3.8).
+- When the new block uses the same kind of block entity, that block entity stays in the world; the old block's removal code
+  does not run. Nothing is copied, spilled or doubled.
+- When the kind differs or the color is part of it (banners), a new one is filled first; the block changes only when it holds
+  every tag of the old one. One tag may go: Unlit Campfire's burn time, from a vanilla campfire to a tinted one
+  (`BlockSwap.mayGo`). A dyed campfire burns without end; soap gives a plain campfire with a full burn time (in this pack
+  every campfire burns without end).
+- All parts of a block change together; if the level refuses one part, all are put back.
+- Trader stock, trades, money, owner and number stay; a sharestone keeps name, owner and id and links to its new color.
 
-### 3.3 Fix soap targets (P3)
+**Other mods' own dyeing** is stopped where it gave free dye or ignored claims: Tinted Campfires' click listener
+(`TintedCampfiresNoOwnDyeMixin`), Create toolboxes, valve handles and seats (`CreateNoFreeDyeMixin`). Create sails still
+pass a color to the sails beside them for free, but only for players who may build there (`CreateSailDyeMixin`). A
+dispenser with a dye before a campfire works as Tinted Campfires has it.
+
+### 3.3 Soap targets
 
 | Block | Soap result |
 |---|---|
-| Create toolbox (any color) | Brown toolbox (Create's crafted color), contents kept |
-| Create valve handle (any color) | Copper valve handle |
-| Any dyed glass: Create Framed glass and panes, stained glass, Quark framed glass | The clear (undyed) glass, never white |
+| Create toolbox (any color) | brown toolbox (Create's crafted color), contents kept |
+| Create valve handle (any color) | copper valve handle |
+| Any dyed glass (Create Framed, stained glass, Quark framed glass) | clear glass, never white |
+| Glazed terracotta | nothing (no undyed target) |
 
-The glass rule applies to every glass color set (vanilla stained glass and pane, Quark, Twigs, Create Framed 3.5, and
-any set whose undyed member is a glass). In S1 terms: where the set has an undyed glass base, use it; the "white member"
-fallback must never pick a glass.
+### 3.4 Soap for blocks that keep their own color
 
-### 3.4 Soap for everything dye reaches (P4)
-
-Add soap to every block in 2.4 "Dye works, soap does not", except sign text:
+`SoapAdapters`, one per mod:
 
 | Blocks | Soap result |
 |---|---|
-| CfB cooking table, counter, corners, fridge, sink | CfB default color |
-| Create belts, flap displays | Color cleared (belt: also drop the W1 water path if it exists) |
-| Create nixie tubes | Orange (the undyed nixie tube) |
-| Steam Rails smokestacks, buffers, headstocks | Color cleared |
-| PneumaticCraft pneumatic door, aphorism tile | Default color |
-| FramedBlocks framed target | Default overlay |
-| CC: Tweaked turtles | Color cleared (soap becomes the only wash, 3.1) |
-| Cat collars (all pets) | Collar back to red |
-| Glazed terracotta | No (no undyed target), unchanged |
-| Sign text | Excluded: soap keeps wiping the whole text |
+| CfB cooking table, counter, corners, fridge, sink | CfB default color, both halves of a fridge |
+| Create belts, flap displays | color cleared |
+| Create nixie tubes | orange |
+| Steam Rails smokestacks, buffers, headstocks | color cleared |
+| PneumaticCraft pneumatic door, aphorism tile | default color |
+| FramedBlocks framed target | default overlay |
+| CC: Tweaked turtles | color cleared |
+| Own wolf, cat, shiba collars; sheep | collar red; sheep white; other players' pets unchanged |
+| Sign text | unchanged: soap wipes the whole text |
 
-One adapter per mod in Creative Common, on the same soap hook as S1 (`SoapWashableHelper`).
+Soap on a waxed or oxidized door changes both halves. Soapy air (section 5) runs no adapters and no unclean pairs, and leaves
+owned blocks alone.
 
-### 3.5 New dye and soap families (P5)
+### 3.5 Families outside Moonlight's color sets
 
-Register as color sets (Moonlight lets addons add sets) or handle with their own adapter, so both dye and soap work:
+Listed in `ColorFamilies.OWN` (registering a set with Moonlight does not make dye work on it): Clayworks chiseled terracotta
+bricks, Create Framed horizontal and vertical stained framed glass and panes, glow wool and glow carpet, D&D blueprint
+blocks, Create Deco placards (the plain one is white), Dave's gilded boilers, Dustrial Decor neon lights (dye within the 8,
+no soap), Lightman's vending machines, large vending machines, freezers and card displays.
 
-- Clayworks chiseled terracotta bricks (16, infix; undyed `chiseled_terracotta_bricks` is the base).
-- Create Framed stained framed glass: horizontal and vertical, glass and panes (16 x 4, infix). Soap goes to the clear
-  framed glass (3.3).
-- Glow wool and glow carpet (Glow Ink Plus, 16 x 2, infix). Two-step soap: the first soap removes the color and keeps the
-  glow (colored glow wool to white glow wool); the second removes the glow (white glow wool to plain white wool). New dye
-  interaction: glow ink on wool and carpet makes the glow version of the same color, and on plain white wool or carpet
-  gives white glow wool.
-- Create nixie tubes (dye is Create's own D2; soap in 3.4).
-- Create D&D blueprint blocks (14, short set), with soap back to the base block where one exists.
-- Create Deco placards (15; holds an item, so carry the block entity over).
-- Dave's Building gilded boilers (14, short set).
-- Dustrial Decor neon lights (8, short set, dye within the 8 only).
-- Lightman's Currency blocks (vending machines, large vending machines, freezers, card displays, 13 woods x 15). Block
-  entities with stock, so carry-over is mandatory; dupe check DY-07.
+Glow wool and carpet wash in two steps (color off, then glow off). Glow ink on wool or carpet gives the glow version of the
+same color, 1 ink each; plain white gives white glow wool.
 
-Reinforced SecurityCraft and Colored Water cauldron families (2.6) are not in the owner's notes and stay out.
+### 3.6 Soap on unclean blocks
 
-### 3.6 Soap cleaning for unclean blocks (P2)
+Soap turns mossy, overgrown, rusty, dirty, sooty, sandy, ashen, muddy and floral-mossy blocks into their clean twin, shape
+kept. The pair list (296 pairs) comes from `tools/gen_unclean_blocks.py`; `UncleanBlocks` applies it. A mossy waystone stays
+a waystone.
 
-Soap turns the block into its clean twin (shape kept: stairs, slabs, walls, vertical slabs). Generate the pair list from
-the dump like the existing soap pairs.
-
-| State | Blocks (2.7) | Result |
-|---|---|---|
-| Mossy | All of them: vanilla, Immersive Weathering, Quark, Twigs, SecurityCraft, Botania livingrock / livingwood / dreamwood, Create Deco (140), Architect's Palette, Philips Ruins, Redeco stepping stones, mossy waystone | Clean twin |
-| Overgrown | Architect's Palette overgrown algal bricks (5 shapes) | Algal bricks; also cleared by shears (3.7) |
-| Rusty | Dustrial Decor 16, Quark rusty iron plate 4, Dramatic Doors rusty doors 4, IW rusted 11 | Clean twin |
-| Dirty | Quark dirty glass and pane | Glass and pane |
-| Sooty | Sooty Chimneys dirty chimneys 7 | Clean chimney (scraping stays) |
-| Sandy | IW sandy stone family (16 shapes) | Stone family twin |
-| Ashen | Supplementaries ashen basalt | Basalt |
-| Muddy | Muddy mangrove roots | Mangrove roots (the hoe path in 3.7 also works) |
-| Floral | Floral Enchantment flower mossy cobblestone and stone brick (34) | Mossy block, flowers off (shears also work, 3.7) |
-
-Floral and Botania mossy apothecary: the apothecary is its own block and is not a soap case.
-
-### 3.7 Tool interactions
+### 3.7 Tools
 
 | Tool | Block | Result |
 |---|---|---|
-| Shears | Overgrown blocks (Architect's Palette) | Clean twin; nothing drops (owner, 2026-10-27) |
-| Steel wool | Rusty blocks | Already works for rusty blocks; no change |
-| Shovel, right-click | IW sandy blocks | Already built into Immersive Weathering 1.2.10: `Sandy.interactWithPlayer` takes a `ShovelItem` in hand and steps the block down (SANDINESS) with a dig sound and sand particles. Checked 2026-10-27 in the jar's bytecode. No work needed beyond DY-09 and the soap in 3.6. Modded shovels that do not extend `ShovelItem` would not work (not checked) |
-| Hoe, right-click | Muddy mangrove roots | Mangrove roots; hoe takes durability (like tilling) |
-| Shears | Floral blocks (Floral Enchantment 34) | Mossy cobblestone / stone bricks, flowers off; nothing drops |
+| Shears | overgrown blocks, Floral Enchantment flower mossy blocks | clean twin, 1 durability, nothing drops |
+| Hoe | muddy mangrove roots | mangrove roots, 1 durability |
+| Shovel | Immersive Weathering sandy blocks | steps down (the mod's own) |
+| Steel wool | rusty blocks | as before |
 
-Overgrown and floral shears reuse IW's `moss_shearing` approach where it fits (W3), as a tool-action hook in Creative Common.
+### 3.8 Not built (1.4.1 or later)
 
-### 3.8 Plan
+Crushed glow ink dye (dye and glow in one use) and glow chalk (light 7, marks only, dyes no block, washes off fully). No
+chalk dyeing of wool or carpet (owner, 2026-12-27). The chalk and crushed dye parts of DY-14 wait with them.
 
-| Step | Work | Where |
-|---|---|---|
-| 1 | Disables (3.1) and the Botania tag entries | KubeJS tag via `global.tags`; Creative Common for colored water, turtle, banner pattern checks |
-| 2 | Soap targets (3.3) | Creative Common soap hook |
-| 3 | Dye with block-entity carry-over (3.2) | Creative Common, `SupplementariesDyeBlocksMixin` |
-| 4 | Soap adapters (3.4) | Creative Common, one per mod |
-| 5 | New families (3.5), glow two-step, glow ink (1 per block) | Creative Common |
-| 5b | Crushed glow ink dye, chalk dyeing wool / carpet, glow chalk (3.8a) | KubeJS / Creative Common items, `global.item` keys |
-| 6 | Unclean pairs and tool interactions (3.6, 3.7) | Creative Common hook plus generator `tools/*.py` |
-| 7 | Regenerate the JEI world tabs (`/dumpworldjei`, `/cdevgen run jei_world`); rows for the new pairs | tools |
-
-Player changelog: add bullets under the dyeing family when each step is built (none yet: nothing built). Banner and glass
-behavior changes (soap target, banner limit) count as player-visible fixes.
-
-### 3.8a Owner answers (2026-10-27, second pass)
-
-- Lightman's blocks: the block entity (stock) is kept; dye and soap only change the colour. Carry-over is a plain
-  state swap with the block entity moved across, DY-07 checks the stock.
-- Overgrown and floral blocks: shears drop nothing (3.7 updated).
-- Glow ink on wool and carpet costs 1 glow ink per block (the dye is used up, not durability).
-- New item **crushed glow ink dye** (the glow dye of `blocks/dyeing #4`): made by crushing glow ink; it dyes like a
-  normal dye and also gives the glow version in one step (dye + glow in one use, instead of dye then glow ink). Crush
-  route and ratio still to set (Create milling / crushing and IE crusher, as for the other pack dyes); one glow ink per
-  dye to start.
-- Chalk dyes wool and carpet in world (assumed: a chalk item right-click on wool or carpet gives the chalk's color; the
-  Chalk mod's colors match the 16 dyes, one chalk use per block, chalk durability used). To confirm: chalk dyeing
-  undyed wool only, or any wool.
-- New **glow chalk**: a chalk that draws glowing marks (made from chalk + glow ink; one per color or the same
-  colors as chalk, to set). Glow chalk on wool and carpet gives the glow version of that color, same as crushed glow
-  dye. Glow chalk marks are light level 0..? (to set, probably 7).
-
-Still open: crushed glow dye ratio and recipe; chalk-on-wool limits; glow chalk colors and light level; whether
-glow chalk marks wash off with soap like plain marks (assumed yes, to nothing).
-
-Answered 2026-12-27 (owner): no chalk dyeing of wool or carpet; crushed glow ink dye and glow chalk move to 1.4.1+
-(glow chalk: light 7, marks only, dyes no block, washes off fully). Nothing is open. The rest builds by
-[plan_1.4.0_build.md](plan_1.4.0_build.md) B63 and B64; the chalk and crushed dye parts of DY-14 wait for 1.4.1+.
+Offline check: `tools/test_dyeing.sh` (in `check_all.py`) runs the swaps on the real mod jars without the game. JEI: the
+dyeing and soap tabs are generated from `/dumpworldjei` (`tools/gen_jei_world.py`).
 
 ### 3.9 In-game checks (add to 2.9)
 
@@ -354,3 +317,30 @@ once. Copper keeps its patina: only soap in the hand takes that off. Fans blow t
 - [ ] **DY-40 Soapy fan:** fan, wet sponge in front of it, soap block on the sponge, red wool three blocks on -> bubbles in
   the airflow, the wool turns white. Throw dyed terracotta in between -> it comes out undyed. Take the soap away -> nothing.
 - [ ] **DY-41 Soapy bellows:** the same with powered bellows; also dirty glass.
+
+## Tests
+
+### 1.4.0 build tests (open)
+
+DY-16 to DY-28 and CQ-DY-29 to -31 are the drafted form of DY-07 and DY-09 to DY-13. The draft README expects
+DY-18 and DY-22 to fail; their causes are fixed (3.2) and the rows state the fixed result.
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **DY-16:** ([l_dyeing_server.qb](todo/build_1_4_0/tests_draft/l_dyeing_server.qb)) Filled blocks keep everything through dye, a saved and reloaded area, soap and breaking: shulker box, sack, presents, toolbox, pots, placard, well, valve handle, glass door. Action: a bot places 14 kinds twice each and fills them (up to 5 stacks with a named worn sword and a potion, a present with names and note, a full well). The first of each: lime dye twice, blue dye twice, the area unloaded and loaded, compared, soap twice, lime dye, broken. The second is broken as it is. Expected: 7 of 7 clicks per kind say ok=true: right color, all parts, same items and data, nothing on the ground, 1 item used, 0 for the repeated click; the read after the reload is ok=true; the drops of the dyed one equal those of the never dyed one, item by item.
+- [ ] **DY-17:** ([l_dyeing_server.qb](todo/build_1_4_0/tests_draft/l_dyeing_server.qb)) Lightman's machines with stock, money, a trade and a name keep all of it through dye, reload, soap and breaking; every part changes. Action: the owner places each machine twice; 640 diamonds, a named worn sword, coins worth 12345, one trade with a price, a shop name; the first one gets the walk of DY-16, the second is only broken. Expected: as DY-16; parts=2, 4, 2 and 1 at every step; the drops hold at least 641 items and are equal to the never dyed machine.
+- [ ] **DY-18:** ([l_dyeing_server.qb](todo/build_1_4_0/tests_draft/l_dyeing_server.qb)) Campfires with food: vanilla and soul ones take a dye, tinted ones another color, soap gives the plain campfire; the food stays; the same dye again is not used up. Action: a lit campfire and a lit soul campfire with beef and a potato get the walk of DY-16 (soul: soap gives a normal campfire); a red tinted one gets red dye, blue dye, soap. Expected: 7 of 7 steps ok=true for both, the read after the reload too, drops equal; tinted: red dye used 0, blue dye gives the blue one, soap the plain one, beef inside each time.
+- [ ] **DY-19:** ([l_dyeing_server.qb](todo/build_1_4_0/tests_draft/l_dyeing_server.qb)) A second player dyes and soaps a block while the first has its screen open: the screen stays valid, taking items out neither loses nor doubles any. Action: bot 1 opens a filled sack, shulker box, toolbox, present; bot 2 dyes it lime; a second later bot 1 shift-clicks a stack out; bot 2 soaps it; bot 1 takes another. Then bot 2 has the trade screen of bot 1's vending machine open while bot 1 dyes it. Expected: every menu line says valid=true and not InventoryMenu; every take line equal=true (block, bag and ground counted together), the first with taken above 0.
+- [ ] **DY-20:** ([l_dyeing_server.qb](todo/build_1_4_0/tests_draft/l_dyeing_server.qb)) Blocks left out stay as they are: vaults, shipping containers, beds, sleeping bags, skull candles take neither dye nor soap; soapy air washes a filled sack and leaves an owned machine and a sharestone. Action: a filled red item vault, a filled red shipping container, a red bed, a red sleeping bag and a skull candle get blue dye and soap; three fan lanes with a wet sponge and a soap block blow on a filled red sack, a blue vending machine and a red sharestone. Expected: 10 clicks with the block unchanged and nothing used, both stores still hold every item, nothing on the ground; after 20 s the sack is plain with its 23 diamonds, the machine blue and the sharestone red.
+- [ ] **DY-21:** ([l_dyeing_server.qb](todo/build_1_4_0/tests_draft/l_dyeing_server.qb)) Dye and soap where a player may not build: another team's claim, a reinforced block, another's shop: nothing changes and nothing is used up; the owner can. Action: bot 1 claims a chunk with red wool, a filled red sack, a toolbox and mossy cobblestone; bot 2 clicks each with dye and soap, shears on overgrown bricks and glow ink on wool too; then bot 1. Outside the claim: reinforced mossy cobblestone and a stocked vending machine of bot 1, both halves. Expected: stranger: every click leaves block, contents and item as they were; owner: every click works for 1 item, the reinforced block becomes reinforced cobblestone and still names its owner. Reinforced red wool takes neither from anybody.
+- [ ] **DY-22:** ([l_dyeing_server.qb](todo/build_1_4_0/tests_draft/l_dyeing_server.qb)) A claim that lets others use blocks but not change them: dye and soap still do nothing there. Action: the owner sets "block interact" to public and leaves "block edit" at allies; a stranger clicks red wool, a filled sack, a toolbox, a valve handle and a red tinted campfire with blue dye, then wool and sack with soap. Expected: 7 clicks with the block unchanged and nothing used, the sack still full.
+- [ ] **DY-23:** ([l_dyeing_server.qb](todo/build_1_4_0/tests_draft/l_dyeing_server.qb)) Every block of the pack that has a color family: blue dye gives its blue member, soap its undyed one, glass never turns white. Action: the probe sets every block of the registry that ColorFamilies knows, clicks it with dye, sets it again, clicks it with soap; in 8 parts. Expected: bad=0, white_glass=0 and ground=0 in all 8 parts; no bad line.
+- [ ] **DY-24:** ([l_dyeing_server.qb](todo/build_1_4_0/tests_draft/l_dyeing_server.qb)) Moss, rust, sand, flowers and dirt: soap cleans each of the listed pairs; shears and hoe where the list names them; glow ink and the two soap steps of glow wool; a shovel on sandy bricks. Action: every row of unclean_blocks.csv except the mossy waystone (DY-28), as an owned block where it is a reinforced one; then wool and carpet with glow ink, dye, soap, soap; sandy stone bricks with a shovel. Expected: pairs good=335 bad=0 with_tool=40 (295 with soap, 40 with a tool), 1 soap or 1 durability each, nothing on the ground; glow ink costs 1 each time; glow wool loses the color first, then the glow.
+- [ ] **DY-25:** ([l_dyeing_server.qb](todo/build_1_4_0/tests_draft/l_dyeing_server.qb)) Banners and flags: plain ones take dye and soap in every form; one with a pattern takes neither and keeps its pattern. Action: a standing, wall and ceiling banner and a flag, all red without pattern, get blue dye and soap; a red standing banner and a red flag with a white stripe get both. Expected: plain: blue, then white, 1 item each; patterned: nothing changes, nothing used, Patterns still there.
+- [ ] **DY-26:** ([l_dyeing_server.qb](todo/build_1_4_0/tests_draft/l_dyeing_server.qb)) Families and own-color blocks that were only read: lamps, chiseled bricks, blueprints, boilers, neon, cauldrons, large pet beds; Rails, Pneumatic, framed target, turtle and fridge give their first look back with soap. Action: 9 blocks get blue dye and soap, the boiler and the neon also a color they do not have; a large pet bed one click of each; 12 blocks with a color of their own are placed, dyed by their mod, soaped twice; a dyed turtle gets a water bucket. Expected: the 9 as listed (glazed terracotta, blueprints and neon take no soap, the flower neither, the cauldron no dye); the pet bed changes all 4 parts; adapt lines dyed=true back=true used=1 again=0 same_block=true; the fridge has_color=false; the turtle still red after the water.
+- [ ] **DY-27:** ([l_dyeing_server.qb](todo/build_1_4_0/tests_draft/l_dyeing_server.qb)) Soap on animals: an own wolf's, cat's and shiba's collar goes back to red, a sheep to white; a stranger's pet stays. Action: blue collars on a wolf, a cat and a shiba, tamed by bot 1; bot 2 uses soap on each, then bot 1 twice; bot 2 soaps a red sheep twice. Expected: stranger: blue, used=0; owner: red, used=1, the second time used=0; sheep: white, used=1, then used=0.
+- [ ] **DY-28:** ([l_dyeing_server.qb](todo/build_1_4_0/tests_draft/l_dyeing_server.qb)) A dyed sharestone links to its new color and keeps name, id and owner, also after a reload; a mossy waystone soaped from either half stays the same waystone. Action: two sharestones, a plain and a red one, get names; red dye on the plain one, blue on its upper half, area unloaded and loaded, soap; the list of each color is read after every step; two named mossy waystones get soap on the lower and on the upper half. Expected: dyStoneA is listed under red, then blue, then plain, and only there; both halves show the same type, name, id and owner before and after; the waystones are waystones:waystone on both halves with name and id as before.
+- [ ] **CQ-DY-29** ([l_client.qb](todo/build_1_4_0/tests_draft/l_client.qb)): Dyed and soaped blocks as a client draws them: color on all parts, contents still shown. Action: fourteen filled blocks in two rows, one shot as placed, one after lime dye, one after soap; a close shot of campfire, placard, banner and sharestone each time. Expected: every click ok=true. LOOK: in the dyed shots every block is lime on all its parts, in the soaped ones back to the plain look; beef on the fire, the sword on the placard, the goods in the machine and freezer windows, the water in the well and the stone above the sharestone are there in all of them.
+- [ ] **CQ-DY-30** ([l_client.qb](todo/build_1_4_0/tests_draft/l_client.qb)): Dye and soap with the hand: the client shows the new color, one item is gone, the same dye again and a block that takes none do nothing. Action: lime dye, the same again (sneaking is not needed on wool), then soap on wool, a stocked sack and a toolbox; dye on a red vault and a vanilla bed is not used. Expected: after each click the block under the crosshair, as the client sees it, has the new id, and the hand holds one item less; no screen opens at a click that worked; the second click on lime wool leaves the count; vault and bed unchanged.
+- [ ] **CQ-DY-31** ([l_client.qb](todo/build_1_4_0/tests_draft/l_client.qb)): The screen of a sack, shulker box and toolbox stays open and right while somebody else dyes and soaps the block. Action: the client opens each block; a fake player dyes it blue, then soaps it; after each the first slot is read, then a stack is taken out with a shift-click. Expected: the same screen is still open, the slots show the same items; the taken stack is in the bag and not in the block after opening it again; the block behind the screen has its new color. LOOK: the sack and toolbox screens are drawn as before.

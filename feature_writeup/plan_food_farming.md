@@ -997,6 +997,9 @@ Rates (inside), accepted by the owner 2026-12-27 until the world generation chec
 Crops not listed keep their rate. Build order: `wild-crops #23` (biomes), `#24` (data rates), `#25` (code rates),
 `#26` (jungle river check), `#27` (world generation check, which may retune any rate).
 
+Built in 1.4.0: the skewer food type, `#23` to `#25` and the `#26` jungle river check (`creativedelight:biome_nearby`,
+jungle within 32 blocks). How wild crops place now: [crops.md](crops.md) 2.8. `#27` is open.
+
 ### 4.23 Wild crop soil audit (2026-12-27)
 
 `farming/wild-crops #2`: [wild_crop_soils.csv](wild_crop_soils.csv) gives each wild crop a soil family and the ground its

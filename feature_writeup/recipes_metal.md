@@ -199,6 +199,13 @@ None.
 - [x] **RM-14 Red electrum:** heated mixer, electrum + 4 redstone -> red electrum ingot. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-08).*
 - [ ] **RM-15 Polished iron bars:** sandpaper polishing iron bars (held sandpaper or a deployer) -> polished iron bars; no stonecutter recipe for them; an iron catwalk crafts (SQ-RM-15).
 
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **RM-23:** ([a_data.qb](todo/build_1_4_0/tests_draft/a_data.qb)) Plate blocks: 9 plates to a block and back; the water wheel takes 8 water wheel segments. Action: `/dumpfood`; `recipe_check.py plates`. Expected: steel, cast iron, constantan, electrum and netherite plates pack 9 to 1 and back; Create's water wheel takes 8 IE segments and no planks.
+
 ## 8. History
 
 - By 2026-09-27 (initial git commit): unification, ore tables, parts, coils, bars and misc crafts; shipped with 1.0.3.

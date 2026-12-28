@@ -98,7 +98,7 @@ Tooltip numbers (bare fist = 1 damage / 4.0 speed). All epic and fireproof.
 | Dragon sword | 11 | 1.75 | | 3350 | 25 | 4 |
 | Dragon pickaxe / axe / shovel / hoe | 8 / 16 / 8 / 1 | 1.2 / 1.2 / 1.6 / 5.5 | 12 | 3350 | 25 | 4 |
 
-Not tuned (DragonLoot defaults): dragon bow, crossbow, trident, horse armor (F10). For comparison, vanilla netherite:
+The dragon bow, crossbow, trident and horse armor are set by `[dragon_gear.specials]` (2.13). For comparison, vanilla netherite:
 sword 8 / 1.6, pickaxe 6 / 1.2, mining speed 9, 2031 uses, enchantability 15.
 
 ### 2.3 Armor stats (`tune_armor.js`)
@@ -157,123 +157,49 @@ KubeJS build and silently did nothing.
 `SequencedAssemblyRecipeMixin` lifts these tags off the input on step 0, carries them on the incomplete item as
 `CEStash`, and puts them on the finished item:
 
-`Enchantments`, `StoredEnchantments`, `display` (name, lore, dye), `RepairCost`, `Unbreakable`, `AttributeModifiers`.
+`Enchantments`, `StoredEnchantments`, `display` (name, lore, dye), `RepairCost`, `Unbreakable`, `AttributeModifiers`,
+`trim`, `quark:RuneAttached`, `quark:RuneColor` and a shield's banner (`BlockEntityTag`; a block's own contents are never
+taken). The list is Creative Common `util/GearNbt`, also used by PneumaticCraft's armor recipes and `NCH.shaped`'s
+`keepNbtFrom` (the crafted upgrades).
 
-Not kept: `Damage` (the output is at full durability), `trim` (Armor Trims Backport's lowercase key, checked in the
-1.3.3 jar), `quark:RuneAttached` / `quark:RuneColor` (Quark rune glint), `BlockEntityTag` (shield banners), any
-other mod data (F5). Applies to every sequenced assembly, but only does anything when the input has one of those tags.
+Not kept: `Damage` (the output is at full durability) and any other mod data (F5). Applies to every sequenced assembly,
+but only does anything when the input has one of the kept tags.
 
-### 2.8 Elytra: dragon scale duplication and rocket takeoff
+### 2.13 Dragon specials, End knives and tool effects (1.4.0)
 
-- **Duplication:** crafting grid, any `ElytraItem` + a dragon scale -> a fresh vanilla elytra; the original stays in the
-  grid untouched (enchantments, durability, Customizable Elytra styling). Any third item breaks the recipe. Quark's
-  own version needs `quark:dragon_scale`, which is removed. Recipe id
-  `creativeengineering:elytraduplication/dragon_scale_elytra`, type `creativeequipment:elytra_duplication`
-  (catalyst and result from the JSON).
-- **Rocket takeoff, elytra:** Quark's `Better Elytra Rocket` (on in `quark-common.toml`) answers first: a firework used with
-  anything on the chest for which Forge's `canElytraFly` is true jumps and glides at once, from any ground or in the
-  air, and cancels the event, so Easy Elytra Takeoff never sees it.
-- **Rocket takeoff, the rest:** Easy Elytra Takeoff 4.2 launches you with a firework only if you wear an `ElytraItem` and
-  something other than air is in the 3x3 layer two blocks under your feet. Two Creative Equipment mixins:
-  - `EasyElytraTakeoffHelperMixin`: "wearing an elytra" also counts any armor stack in
-    `#creativeequipment:elytra_chestplates` or for which Forge's `canElytraFly` is true.
-  - `EasyElytraTakeoffGroundCheckMixin`: for tagged chestplates the ground check is skipped, so the rocket works
-    from a single glass block or mid-fall, as it does for elytra through Quark.
-  - Tag today: `dragonloot:upgraded_dragon_chestplate` only.
+| Item | Stats |
+|---|---|
+| Dragon bow, crossbow | arrow base damage 4 (plain: 2), enchantability 25, epic |
+| Dragon trident | melee 18 (trident: 9), thrown 16 (8), enchantability 25, epic |
+| Dragon horse armor | 15 armor (diamond 11, netherite 13), epic |
+| Dragon Tooth Knife | 6.5 magic damage (ignores armor; a shield counts it as magic), attack speed 2.0, mining speed 12, mining level 4, 3350 durability, enchantability 25, epic, fireproof |
+| Purpur knife | 131 durability (as flint) |
+| End stone knife | as the stone knife |
 
-### 2.9 Air brake
+Keys: `[dragon_gear.specials]` in `config/creativeequipment-common.toml` (`arrowDamage` as a multiple of the plain bow's,
+`tridentMelee`, `tridentThrown`, `enchantability`, `horseArmorProtection`; a worn horse armor picks up a change when put
+on again). Code: `gear/DragonSpecials`, `gear/MagicWeapons`, `func/tune_tools.js`.
 
-`creativeequipment:air_brake`, unstackable, Tools tab, made by dragon assembly (2.1). Hold right click (bow pose)
-while gliding. Every tick held, on both the client and the server:
+**On hit and while held** (`gear_effects.js`): the echo sword and the four echo tools give Weakness II, Darkness I and
+Blindness for 5 s and Slowness II for 3 s (Create: Deep Dark's own sword effects are off). The felsic pickaxe, axe and
+shovel give Haste I, the dragon ones Haste II, while held and not crouching.
 
-| Key | Default | Effect |
-|---|---|---|
-| `enabled` | true | master switch |
-| `requireFallFlying` | true | only while gliding |
-| `horizontalDecelerationPerTick` | 0.05 | flat cut to horizontal speed (blocks/tick) |
-| `minHorizontalSpeed` | 0.0 | floor |
-| `upwardDecelerationPerTick` | 0.05 | flat cut while climbing |
-| `minUpwardSpeed` | 0.0 | floor |
-| `terminalDownwardSpeed` | 3.0 | cap on fall speed while braking (0 = off) |
-| `downwardSlowFactorPerTick` | 0.02 | 2% of fall speed removed per tick |
-| `stallEnabled` | true | drop out of gliding when slow |
-| `stallSpeedThreshold` | 0.5 | horizontal speed at or under which you stall |
-| `useDurationTicks` | 72000 | max hold, read once at startup (F7) |
+**Armor bar.** Above 20 armor points the bar draws more rows over the full one.
 
-From a typical 1.5 blocks/tick glide, the default brake reaches the stall speed in about 20 ticks (1 s).
+### 2.14 Grindstone (1.4.0, rows `gear-tuning #6`, `gameplay/misc #9`)
 
-### 2.10 Armor trims: standard armor only (`gear/tuning #14`, built 2026-11-02)
+Rules R1 to R13: [briefs/gear_grindstone.md](briefs/gear_grindstone.md) section 3.
 
-Armor Trims Backport 1.3.3 makes every `ArmorItem` trimmable (226 items, `kubejs/exported/gear/armor.csv`), including
-hats, goggles, backtanks, diving gear and custom-model sets where a trim is invisible or a "mystery belt". The pack keeps
-only standard armor drawn on the vanilla armor model:
-
-| Kept (item tag `creativecommon:trimmable_armor`, `server_scripts/tags/equipmenttags.js`) |
-|---|
-| Vanilla leather, chainmail, iron, gold, diamond, netherite (4 pieces each) and the turtle shell |
-| Everything Copper copper, rose gold, Create: Dreams & Desires echo, Felsic, Dragon Loot dragon (plus the upgraded dragon chestplate) |
-| Immersive Engineering steel, PneumaticCraft compressed iron |
-
-The tag holds 54 items (50 on 2026-11-19, rose gold added 2026-12-16); the cached Armor Trims list was exactly the 50 (SQ-ATC-02, whose
-ArmorItem reference reports the other sets as missing by design).
-
-Out: Immersive Armors, Wardrobe, Botania, Alex's Mobs, Railways caps, Create Goggles, backtanks and diving gear, hats,
-PneumaticCraft pneumatic armor, IE faraday, cardboard. The list is the brief's recommendation; the render audit
-(`gear/tuning #16`) can move sets in or out with one tag line.
-
-How: Creative Common `compat/ArmorTrimsItemCache` already caches Armor Trims' `LargeItemLists.getAllTrimmable` (perf.md
-10.3). When the tag has members, the cached list keeps only them. That one list is what `TrimmableItem.applyTrim`
-checks (smithing table result), and what the JEI trim and untrimming pages, the untrimming recipe and the trimmed-item
-decorator read, so all of them narrow together and follow `/reload` (the cache resets on every tag load). An empty tag
-means Armor Trims' full list. Trim materials were already cut to 8 (`gear/tuning #18`).
-
-JEI Armor Trimming page (`jei-coverage #35`, 2026-12-23): its base armor came from the config key "Hardcoded JEI List
-(Armor)", which still listed diving gear, faraday and cardboard (empty result slots, `applyTrim` refuses them) and lacked rose
-gold. Creative Compat `compat/jei/ArmorTrimsSmithing` now lists the trimmable armor above instead, less "Untrimmable Items",
-so armor that takes no trim is not on the page (owner, 2026-12-23); the config key no longer changes the page. CQ-ATC-02.
-
-Limits: a piece trimmed before the change keeps its `trim` NBT; whether it still draws the trim or the decorator is
-unknown until checked (GR-44). Appearance of the kept sets was not checked in a client (GR-43).
-
-### 2.11 Copper and rose gold gear (`gear-tuning #9`, `#11`, built 2026-12-16)
-
-All five Everything Copper tools share one tier, a step between stone and iron (`CEQTiers.COPPER`, swapped in by
-`CopperToolTierMixin`): mining level 1, 180 uses, speed 5.0, damage bonus 1.5, enchantability 9 (the mod's own: level 2,
-speed 7, 1.8, 18). The tier is not in Forge's tier list, so the level alone decides: copper mines what stone mines. The
-former level between stone and iron (`needs_copper_tool`) is gone; its 14 iron and aluminum blocks need a stone tool
-(`harvest.js`). Delightful's copper knife has the same level, uses, speed and enchantability (`tune_tools.js`), damage 3. Create: Things and Misc's copper knife is a sword and keeps its values (agent default, 2026-12-16).
-
-`gear/RoseGoldGear` in Creative Equipment: sword, pickaxe, axe, shovel, hoe and four armor pieces with copper's strength
-and gold's handling. Crafted from rose gold ingots in the vanilla shapes; golden tools, armor and the golden knife need
-gold itself (`rose_gold_interchange.js`), so both sets stay craftable.
-
-| | Value | Taken from |
-|---|---|---|
-| Attack damage, mining level, uses | as copper (bonus 1.5; the hoe hits for 1 as gold's), level 1, 180 | copper |
-| Mining speed, tool / armor enchantability | 12, 22 / 25 | gold |
-| Armor (H / C / L / B) | 2 / 5 / 4 / 2 | copper |
-| Knockback resistance | 0.1 a piece | pack |
-| Effects | Luck and Conductive | pack (`gear_effects.js`) |
-
-Piglins stay neutral and pick the pieces up. The armor takes trims (2.10). Art: the vanilla golden gear
-run through `palette_swap.py` with MCA Reborn's rose gold ingot palette (owner, 2026-12-16), sticks kept; rows in `sources.csv`,
-[sheet](renders/rose_gold_gear/sheet.png). No horse armor and no shears.
-
-### 2.12 Witch hats: novice and master (`gear-tuning #7`, built 2026-12-17)
-
-Creative Atmosphere (`mobs/witchhat/WitchHatRules`, `WitchHats.Material`). Two tiers (R8, R75, D100): the novice hat (id
-`apprentice_witch_hat`, shown as "Novice Witch Hat", was "Apprentice") and the master hats, gold, amethyst and diamond. Armor follows the
-matching helmet, slightly lower; magic cut, durability and enchantability are unchanged.
-
-| Hat | Armor | Toughness | Magic damage cut |
-|---|---|---|---|
-| Novice (leather helmet value) | 1 [2] | 0 | 10 % |
-| Gold | 2 | 0 | 25 % |
-| Amethyst (between gold and diamond) | 2 | 1 | 25 % |
-| Diamond | 3 | 2 | 25 % |
-
-There is no iron hat (D101), so R75's iron value has no hat to go on. `MobRules` gives witches a hat, so a witch's armor changes with it;
-`tools/temperature_test` `MobRulesTest` holds the numbers. The new high-tier hats (sculk, End, Nether, Botania) are pinned (`gear-tuning #8`).
+- **Click repair:** sneak + use a grindstone with a damaged metal sword or axe: free, 10 % of its durability per click, up
+  to just under a third. With its ingot in the other hand each click uses one, jumps to a third first and goes on to two
+  thirds. Gamerule `grindstoneRepairsAll` (off) opens every damageable item. Enchanted items are refused until ground
+  clean; a click resets the anvil cost and removes rune colors. Items of `#creativeequipment:grindstone_ignore` are left
+  alone. A Deployer does the free repair.
+- **Renaming:** the grindstone screen has a name box when it holds one item; renaming is free, keeps enchantments and
+  contents, and gives no experience. An empty name removes a custom name. With two items it repairs as in vanilla.
+- **Removing enchantments** in the screen also removes Quark rune colors.
+- Shown in an item tooltip, a JEI information page and loading tips. Code: `gear/GrindstoneRepair`,
+  `gear/GrindstoneRename`, `gear/client/GrindstoneNameBox`, `mixin/GrindstoneMenuMixin`. Tests GR-54 to GR-57, CQ-GR-58, CQ-GR-59.
 
 ## 3. What the pack changes
 
@@ -506,6 +432,27 @@ Survival unless noted. `/dumpgear` after a restart gives every stat for GR-01 to
   diamond ore do not, nor does iron ore with a wooden pickaxe. Delightful's copper knife follows. Enchant
   table: copper tools offer 9 enchantability, rose gold 22. *Server half PASSED in run 1 (SQ-BS-05, 23 checks, r1217).*
 - [ ] **GT-11 Witch hats (`gear-tuning #7`, 2026-12-17):** read the armor attributes of the novice, gold, amethyst and diamond hats -> armor 1, 2, 2, 3; toughness 1 on amethyst and 2 on diamond, none on the other two; the novice hat is named "Novice Witch Hat". *Server half PASSED (r1221a, SQ-GT-310).*
+
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **GR-54:** ([i_equipment_server.qb](todo/build_1_4_0/tests_draft/i_equipment_server.qb)) Grindstone click repair: 26, 51, 76, 83; with ingots 108, 133, 158, 166; enchanted refused; other items only by the gamerule. Action: a sneaking bot right-clicks a grindstone with worn items, with and without the material in the off hand, gamerule off and on; one click without sneaking. Expected: iron sword with 1 use left: 26, 51, 76, 83, 83 and no anvil cost; with ingots 108, 133, 158, 166, 166 for four ingots; Sharpness: nothing changes; a curse does not matter; iron pickaxe and wooden sword unchanged, with the gamerule on 26 and 24 (one plank used); without sneaking the screen opens and nothing is repaired.
+- [ ] **GR-55:** ([i_equipment_server.qb](todo/build_1_4_0/tests_draft/i_equipment_server.qb)) A deployer repairs a sword on a grindstone up to a third, and nothing else. Action: three Deployers in use mode at 64 rpm over grindstones: worn iron sword, iron pickaxe, Sharpness sword; 20 s. Expected: the sword stops at 83 uses left (Damage 167); pickaxe and enchanted sword unchanged.
+- [ ] **GR-56:** ([i_equipment_server.qb](todo/build_1_4_0/tests_draft/i_equipment_server.qb)) Renaming 64 stone in the grindstone: 64 stay 64, whatever way they are taken. Action: 64 stone in the grindstone with a typed name: right-click and click on the result, shift-click with room and with a full inventory, number key, drop key, close, break the block; a pair by shift-click; the stone in inventory, inputs, cursor and on the ground counted each time. Expected: every count is 64 (2 for the pair); a right-click takes all 64, and a click after it changes nothing; with a full inventory nothing moves and the stone drops on closing; no name, no result.
+- [ ] **GR-57:** ([i_equipment_server.qb](todo/build_1_4_0/tests_draft/i_equipment_server.qb)) Renaming keeps enchantments and contents and gives no experience; without a name the grindstone works as before. Action: a Sharpness sword with and without a typed name; a named sword with an empty name; two swords after a name was typed; a filled Shulker Box. Expected: named: Sharpness kept, 0 experience; without a name: Sharpness gone, experience given; empty name: the custom name goes; two items: plain repair, no name; the Shulker Box keeps its 7 diamonds.
+- [ ] **CQ-GR-58** ([i_client.qb](todo/build_1_4_0/tests_draft/i_client.qb)): Grindstone name box: place, typing a name with "e", sword renamed with its enchantment; without a name as before. Action: the screen empty, with one Sharpness sword, with the name "Eel Edge" typed and the key E pressed, the result taken; a second sword without a name; two plain swords. Expected: text: E does not close the screen while the box has the focus and does without it; the renamed sword keeps Sharpness and gives 0 experience, the other loses it and gives some; LOOK: the box.
+- [ ] **CQ-GR-59** ([i_client.qb](todo/build_1_4_0/tests_draft/i_client.qb)): Grindstone clicks as a player: refusal message, one ingot, wooden sword with planks only by the gamerule and no plank placed; JEI page. Action: sneak and use with a worn Sharpness sword, an iron sword with ingots, and with the gamerule on a wooden sword with planks; the JEI information page of the grindstone. Expected: text: Sharpness sword and ingots unchanged; iron sword 249 -> 142 used; wooden sword 58 -> 35 with one plank used and none placed; LOOK: the message, the page.
+- [ ] **GT-311:** ([h_engineering_server.qb](todo/build_1_4_0/tests_draft/h_engineering_server.qb)) Crafted upgrades keep enchantments, name and trim and come out whole: Compressed Iron and Pneumatic armor, three rods. Action: `/zc3 craft` with a worn, enchanted, named and trimmed piece in the middle: four Compressed Iron pieces from leather, Pneumatic Boots from Compressed Iron, the iron, gold and diamond rod. Expected: eight crafts, each result with Unbreaking III, the name and the trim, and no damage.
+- [ ] **GT-312:** ([h_engineering_server.qb](todo/build_1_4_0/tests_draft/h_engineering_server.qb)) Assembly upgrades keep the trim too: a Netherite Chestplate under a Spout of lava, then the whole Echo assembly. Action: a Depot with an enchanted, named and trimmed Netherite Chestplate under a Spout with lava, the item read; `/zsa` walks the whole Echo Chestplate assembly. Expected: the Depot holds the incomplete Echo Chestplate with enchantment, name, trim and its assembly progress; the walk ends in an Echo Chestplate with enchantment and name.
+- [ ] **GT-313:** ([i_equipment_server.qb](todo/build_1_4_0/tests_draft/i_equipment_server.qb)) Echo sword, pickaxe, axe, shovel and hoe: four effects on hit, nothing else, for 5 and 3 s. Action: one bot hits five iron golems, each with another echo tool; the effects read at once, after 3.5 s and after 7 s. Expected: each golem: Weakness II, Darkness I and Blindness I for 5 s, Slowness II for 3 s, and no other effect; Slowness goes first, then all.
+- [ ] **GT-314:** ([i_equipment_server.qb](todo/build_1_4_0/tests_draft/i_equipment_server.qb)) Haste I with felsic, II with dragon pickaxe, axe and shovel; gone while crouching and when put away; a potion of Haste stays. Action: a bot holds each tool: standing, crouching, then a stick; at the end Haste III from a potion while it crouches with the felsic pickaxe. Expected: Haste I or II while standing; none 1.2 s after crouching or switching; the potion's Haste III untouched.
+- [ ] **GT-315:** ([i_equipment_server.qb](todo/build_1_4_0/tests_draft/i_equipment_server.qb)) Dragon Tooth Knife: 6.5 magic damage, netherite armor takes nothing off, a netherite shield half. Action: a bot hits a bot in full netherite armor, a bare one, and one with a raised netherite shield that faces it; then the first two with a netherite knife as control. Expected: dragon tooth: 6.5 on both, 3.25 past the shield (magic 50 %, physical would be 1.3); netherite knife: 5.5 on the bare one, clearly less on the armored one.
+- [ ] **GT-316:** ([i_equipment_server.qb](todo/build_1_4_0/tests_draft/i_equipment_server.qb)) Dragon bow, crossbow and trident hit twice as hard as the plain ones. Action: a bot shoots one arrow of each bow and crossbow at a wall and the arrow is read; it hits an iron golem with each trident and throws it. Expected: arrow base damage 2 from the plain bow and crossbow, 4 from the dragon ones (before: 3.5); trident 9 and 18 in melee, 8 and 16 thrown.
+- [ ] **GT-317:** ([i_equipment_server.qb](todo/build_1_4_0/tests_draft/i_equipment_server.qb)) Gear stats: dragon specials epic with enchantability 25, horse armor 15, End knives. Action: item stats read; three horses summoned in dragon, diamond and netherite horse armor. Expected: dragon bow, crossbow, trident: 3350 uses, enchantability 25, epic; horse armor epic, 15 armor on the horse (diamond 11, netherite 13); purpur and end stone knife 131 uses and the stone knife's damage; dragon tooth knife 3350, 25, epic.
+- [ ] **CQ-GT-318** ([i_client.qb](todo/build_1_4_0/tests_draft/i_client.qb)): JEI tooltips: dragon trident 18, epic names, horse armor +15, tooth knife 6.5, echo sword and felsic pickaxe effects. Action: JEI hover of seven items. Expected: text: 18 and 6.5 Attack Damage, the four echo effects once each; LOOK: colors, +15, layout.
+- [ ] **CQ-GT-319** ([i_client.qb](todo/build_1_4_0/tests_draft/i_client.qb)): Armor bar: 20, 25 and 41 points: the lower rows are full, the rest stands above. Action: diamond armor (20), 5 points more, dragon armor plus 1 (41), then creative mode. Expected: text: 20 and 41 points; LOOK: rows as the look line says.
 
 ## 8. History
 

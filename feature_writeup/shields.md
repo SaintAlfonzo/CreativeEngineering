@@ -38,8 +38,7 @@
 - **New keys:** `blocksBurnTicks`, `blocksContactTicks` and `unblockableEffectTicks` are not in the toml until the new jar has run
   once; Forge then writes their defaults.
 - **The toml wins.** The live toml is what plays and what ships. The `ShieldTier.java` defaults only fill a
-  fresh toml, and they differ (physical copper 40 in code, 20 in the toml). `python3 tools/shield_check.py`
-  prints both.
+  fresh toml; where they differ, `python3 tools/shield_check.py` prints both (and the live ladder).
 - **How to measure:** F3+H shows durability; hold Shift on a shield for the full stat block; turn on
   `logSeenSources` to see how a damage source is tagged.
 
@@ -57,23 +56,23 @@ for three damage groups (physical, elemental, magic), and can block damage vanil
 
 ## 2. Reference
 
-### 2.1 Tiers (live toml, 2026-10-05)
+### 2.1 Tiers (live toml, 2026-12-28)
 
-| Tier | Item | Durability | Physical | Elemental | Magic | KB threshold | Burn / thorn ticks | Repair item | Extras |
+| Tier | Item | Durability | Physical | Elemental: fire / electric / cold / chemical | Magic | KB threshold | Burn / thorn / freeze ticks | Repair item | Extras |
 |---|---|---|---|---|---|---|---|---|---|
-| copper | `creativeequipment:copper_shield` | 242 | 20 | electric 50, rest 0 | 0 | 1 | no / no | copper ingot | |
-| gold | `creativeequipment:gold_shield` | 168 | 30 | 30 (blanket) | 30 | 2 | no / no | gold ingot | |
-| iron | `minecraft:shield` (renamed "Iron Shield") | 336 | 40 | fire 25, rest 0 | 0 | 3 | no / no | iron ingot (not planks) | |
-| diamond | `creativeequipment:diamond_shield` | 1561 | 50 | fire 50, rest 0 | 25 | 4 | no / yes | diamond | rare |
-| netherite | `creativeequipment:netherite_shield` | 2031 | 60 | fire 100, rest 0 | 50 | 5 | yes / yes | netherite ingot | rare, fireproof |
-| echo | `creativeequipment:echo_shield` | 2124 | 70 | 50 (blanket) | 60 | 6 | yes / yes | echo ingot | epic, fireproof |
-| felsic | `creativeequipment:felsic_shield` | 2501 | 80 | 75 (blanket) | 75 | 7 | yes / yes | felsic ingot | epic, fireproof |
-| dragon | `creativeequipment:dragon_shield` | 3350 | 100 | 100 (blanket) | 100 | 8 | yes / yes | dragon scale | epic, fireproof; holder gets Regeneration I 5 s, attacker gets Poison I 5 s; dragon-gear autorepair |
+| copper | `creativeequipment:copper_shield` | 242 | 40 | 0 / 50 / 0 / 0 | 0 | 1 | no / no / no | copper ingot | |
+| gold | `creativeequipment:gold_shield` | 168 | 50 | 50 / 30 / 0 / 30 | 30 | 2 | no / no / no | gold ingot | |
+| iron | `minecraft:shield` (renamed "Iron Shield") | 336 | 60 | 25 / 0 / 0 / 0 | 0 | 3 | no / no / no | iron ingot (not planks) | |
+| diamond | `creativeequipment:diamond_shield` | 1561 | 70 | 65 / 0 / 0 / 0 | 25 | 4 | no / yes / no | diamond | rare |
+| netherite | `creativeequipment:netherite_shield` | 2031 | 80 | 100 / 0 / 0 / 0 | 50 | 5 | yes / yes / no | netherite ingot | rare, fireproof |
+| echo | `creativeequipment:echo_shield` | 2124 | 90 | 100 / 50 / 50 / 50 | 60 | 6 | yes / yes / yes | echo ingot | epic, fireproof |
+| felsic | `creativeequipment:felsic_shield` | 2501 | 95 | 100 / 75 / 75 / 75 | 75 | 7 | yes / yes / yes | felsic ingot | epic, fireproof |
+| dragon | `creativeequipment:dragon_shield` | 3350 | 100 | 100 (blanket) | 100 | 8 | yes / yes / yes | dragon scale | epic, fireproof; holder gets Regeneration I 5 s, attacker gets Poison I 5 s; dragon-gear autorepair |
 
 Wear is 100% (vanilla) for every tier and group. Global: `wearThreshold = 3.0`, `disableCooldownTicks = 20`,
 `unblockableEffectTicks` = poison, wither, `everythingcopper:copper_poisoning`, `alexsmobs:debilitating_sting`,
-`alexsmobs:exsanguination`, `alexsmobs:ender_flu`, `endersdelight:phasing`; facing physical `REQUIRED`,
-elemental and magic `IF_POSITIONED`. "Burn / thorn ticks" are `blocksBurnTicks` (default from netherite up) and
+`alexsmobs:exsanguination`, `alexsmobs:ender_flu`, `endersdelight:phasing`, `creativecommon:toxin`; facing physical
+`REQUIRED`, elemental and magic `IF_POSITIONED`, `lookAngle = 45`. "Burn / thorn ticks" are `blocksBurnTicks` (default from netherite up) and
 `blocksContactTicks` (default from diamond up).
 
 ### 2.2 How a hit is classified
@@ -83,14 +82,15 @@ The hit's damage tags (section 2.4) decide its category; the first match wins, i
 | Category | Tag | Group | Example |
 |---|---|---|---|
 | explosion | `explosion` | physical | creeper, TNT, Supplementaries bomb |
-| projectile | `projectile` | physical | arrow, trident, ghast/blaze fireball, potato cannon |
-| magic | `magic` | magic | poison, instant damage, evoker fangs, thorns, warden boom, Farseer, Botania relic, health siphon |
-| elemental | `elemental` | elemental | burning, lava, campfire, powder snow, icicle, lightning, IE tesla, acid |
+| fire_physical | `fire_physical`, or `fire` on a projectile or melee hit | half fire, half physical | ghast or blaze fireball, Dragon's Breath shot, foxhound bite, incendiary minigun |
+| elemental | `chemical` on a projectile hit | elemental | Biomancy's corrosive acid shot |
+| projectile | `projectile` | physical | arrow, trident, potato cannon |
+| magic | `magic` | magic | poison, instant damage, evoker fangs, thorns, warden boom, dragon breath, Farseer, Botania relic, health siphon |
+| elemental | `elemental` | elemental | burning, campfire, powder snow, lightning, IE tesla, acid, lava that is not a lava pool |
 | melee | `melee` | physical | zombie, player sword, slap |
 | other | none | physical | cactus, falling block, wither effect |
 
-A fireball is in both `projectile` and `fire`; projectile comes first, so it is physical. That is the only
-message id in two category tags today (`tools/shield_check.py` section 4).
+A `fire_physical` hit is absorbed by the average of the tier's fire and physical percentages.
 
 Elemental hits then pick one kind, first match in the order fire, electric, cold, chemical. That only matters
 for a tier in breakdown mode.
@@ -105,15 +105,24 @@ untouched. In order:
 3. Damage from a ticking effect listed in `unblockableEffectTicks`: no. Recognized by which effect is ticking
    on the holder (`EffectTickContext`), because poison hurts with the same `magic` source as Instant Damage, so
    no tag can tell them apart.
-4. A tick gate (`ShieldTickGate`) the tier doesn't have: no. `burn_tick` (fire, campfires, magma, stoves) needs
-   `blocksBurnTicks`; `contact_tick` (cactus, berry bushes, thorny plants, barbed panes) needs
-   `blocksContactTicks`. Projectiles never count (an ownerless fireball also uses the `onFire` id).
-5. The tier's reduction for this hit is 0: no. The hit is ordinary damage, no shield sound.
-6. A gated tick the tier does have: yes, from any direction, armor-piercing or not.
-7. Physical hit tagged `armor_piercing`: no (vanilla's rule). Elemental and magic ignore this tag, because
-   almost all of them carry it.
-8. Facing for the group:
-   - `REQUIRED`: the source needs a position in front (vanilla).
+4. Lava from standing in a lava pool or cauldron: no (`Entity.lavaHurt` marks it). Lava damage from anything else
+   (IE Chemthrower, the seething fan) is ordinary fire.
+5. A tick gate (`ShieldTickGate`) the tier doesn't have: no. `burn_tick` (fire, campfires, magma, stoves) needs
+   `blocksBurnTicks` (netherite up); `contact_tick` (cactus, berry bushes, thorny plants, barbed panes and wire,
+   bamboo spikes, guardian spines) needs `blocksContactTicks` (diamond up); `freeze_tick` (powder snow, the freezing fan,
+   PneumaticCraft's cold heat sink) needs `blocksFreezeTicks` (echo up). Projectiles never count.
+6. The tier's reduction for this hit is 0: no. The hit is ordinary damage, no shield sound.
+7. A gated tick the tier does have: yes, from any direction, armor-piercing or not.
+   - `from_above` hits (anvil, falling block, stalactite, icicle) need the holder looking up at least `lookAngle`;
+     `from_below` hits (stalagmite, spikes) looking down.
+   - `machine_hit` hits (Create saw, drill, roller and crushing wheels, IE sawmill and crusher, turbine rotors, Biomancy
+     spikes) need the holder facing the nearest block of `#creativeequipment:shield_machines`; on top of it, or with a
+     moving contraption, any side counts.
+8. Physical hit tagged `armor_piercing`: no (vanilla's rule). Elemental and magic ignore this tag, because
+   almost all of them carry it. The vertical and machine checks of step 7 skip this rule.
+9. Facing for the group:
+   - `REQUIRED`: the source needs a position in front (vanilla). Explosions count from the blast, an Immersive Engineering
+     turret bullet from the bullet.
    - `IF_POSITIONED`: front only when the source has a position; positionless hits (lava, magma, burning,
      lightning) are blocked from any side.
    - `NONE`: any side.
@@ -121,19 +130,19 @@ untouched. In order:
 ### 2.4 What a block does (`ShieldBlockHandler`)
 
 - **Absorbs** `incoming x reduction%`. If less than 1 damage would get through, it absorbs the whole hit.
-  - Zombie (3) on copper (20%): 2.4 gets through.
-  - Lava tick (4) on netherite (fire 100%): 0.
-  - Magma tick (1) on netherite (fire 100%): 0. On diamond (fire 50%) it isn't attempted at all
+  - Zombie (3) on copper (40%): 1.8 gets through.
+  - Lava-like fire hit (4) on netherite (fire 100%): 0.
+  - Magma tick (1) on netherite (fire 100%): 0. On diamond (fire 65%) it isn't attempted at all
     (`blocksBurnTicks = false`).
-  - Cactus tick (1) on diamond (physical 50%): 0.5 would get through, under 1, so the whole tick is blocked.
+  - Cactus tick (1) on diamond (physical 70%): 0.3 would get through, under 1, so the whole tick is blocked.
 - **Wear** (players only): `(1 + floor(incoming)) x durabilityCost%` on hits of `wearThreshold` or more. The
   fraction is rolled, so 50% averages out exactly. Uses the incoming damage, not the reduced damage. Mobs
   holding shields use vanilla wear (MineColonies guards keep their own bleed-through).
 - **Knockback:** if the damage that gets through is under the tier's `knockbackThreshold`, the next
   knockback the holder takes is cancelled. That's the push from the attacker's hit. The attacker's own recoil
   from hitting a shield is still vanilla.
-  - Zombie (3) on netherite (60%): 1.2 gets through, under 5, so no push.
-  - The same zombie on copper: 2.4 gets through, over 1, so you are pushed.
+  - Zombie (3) on netherite (80%): 0, so no push.
+  - The same zombie on copper: 1.8 gets through, over 1, so you are pushed.
 - **Effects:** `shielderEffects` go to the holder and `attackerEffects` to the living attacker, on every
   blocked hit. Format: `effectId;ticks[;amplifier[;category|category]]`, comma separated. The filter takes
   group names (physical, elemental, magic) or categories (melee, projectile, explosion, other, ...). Bad
@@ -194,17 +203,17 @@ any tier that blocks one of these at all blocks it completely, with a shield sou
 | `everythingcopper.copper_poisoning*` | Copper Poisoning effect | never (`unblockableEffectTicks`) |
 | `magic` | Alex's Mobs Debilitating Sting, Exsanguination, Ender Flu effects | never (`unblockableEffectTicks`) |
 | `wasWatered` | Ender's Delight Phasing effect | never (`unblockableEffectTicks`) |
-| `freeze` | powder snow, every 40 ticks (5 to freeze-vulnerable mobs) | cold %: gold, echo, felsic, dragon |
+| `freeze` | powder snow, every 40 ticks (5 to freeze-vulnerable mobs) | `freeze_tick`: echo and above |
 | `acid` | PneumaticCraft etching acid | chemical %: gold, echo, felsic, dragon (kept, by request) |
+| `barbed_wire`, `ieRazorWire`, `supplementaries.bamboo_spikes`, guardian spines | wires, spikes, Upgrade Aquatic spines | `contact_tick`: diamond and above |
 | `inWall`, `starve` | suffocation, hunger | never (armor-piercing physical) |
 
 Other periodic sources that aren't 1 damage: `drown` 2, `create.fan_fire` 2, `lava` 4, `create.fan_lava` 4,
-`cramming` 6, Botania relic 2, Upgrade Aquatic guardian spine 3, SecurityCraft fake water 4, Create Addition
-barbed wire and Supplementaries bamboo spikes (speed-based).
+`cramming` 6, Botania relic 2, SecurityCraft fake water 4.
 
 To change a row: an effect goes in `unblockableEffectTicks`; a block source goes in `burn_tick.json`
-(netherite+) or `contact_tick.json` (diamond+); the per-tier switches are `blocksBurnTicks` and
-`blocksContactTicks`.
+(netherite+) or `contact_tick.json` (diamond+) or `freeze_tick.json` (echo+); the per-tier switches are `blocksBurnTicks`,
+`blocksContactTicks` and `blocksFreezeTicks`.
 
 ### 2.9 Damage tags
 
@@ -219,7 +228,9 @@ message ids in `data/creativecommon/damage_tags/<name>.json`:
   flag sets.
 - **Meta tags:** `elemental` = fire + cold + electric + chemical. `physical` = melee + machinery + piercing +
   firearm + explosion + projectile. `magic` = the vanilla magic ids + psychic + life_drain.
-- **All 32:** armor_piercing, blunt, burn_tick, bypasses_enchantments, bypasses_invulnerability, bypasses_resistance,
+- **1.4.0 tags:** `fire_physical`, `freeze_tick`, `from_above`, `from_below`, `machine_hit` are read by the shield
+  checks ([ShieldCategory](../development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/shield)).
+- **All tags before 1.4.0:** armor_piercing, blunt, burn_tick, bypasses_enchantments, bypasses_invulnerability, bypasses_resistance,
   chemical, cold, contact_tick, cutting, difficulty_scaled, electric, elemental, environmental, explosion, fall, fire,
   firearm, helmet_damage, life_drain, machinery, magic, melee, misc, physical, piercing, pneumatic,
   projectile, psychic, security, suffocation, void.
@@ -557,6 +568,17 @@ on F3+H. "Raise" means hold right click.
 ### Owner looks on client captures (2026-12-28)
 
 - CQ-SH-45 (copper shield stage colors) and CQ-SH-03 (netherite shield Item Upgrading page) passed.
+
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **SH-47:** ([a_data.qb](todo/build_1_4_0/tests_draft/a_data.qb)) Shield values: physical block by tier. Action: the boot's config/creativeequipment-common.toml read. Expected: physical: copper 40, gold 50, iron 60, diamond 70, netherite 80, echo 90, felsic 95, dragon 100.
+- [ ] **SH-48:** ([i_equipment_server.qb](todo/build_1_4_0/tests_draft/i_equipment_server.qb)) Shields: physical, fire, half fire and small hits, eight tiers. Action: nine bots raise copper, gold, iron, diamond, netherite, echo, felsic, dragon and nothing; one hit of 40 per kind from an iron golem in front or without a place; then a zombie hit of 3. Expected: left of 40, copper to dragon. Physical: 24, 20, 16, 12, 8, 4, 2, 0. Fireball and burning bite: 32, 20, 23, 13, 4, 2, 1, 0. Fan lava, fan fire: 40, 20, 30, 14, 0, 0, 0, 0. Of 3: 1.8, 1.5, 1.2, then 0 (under 1 becomes 0).
+- [ ] **SH-49:** ([i_equipment_server.qb](todo/build_1_4_0/tests_draft/i_equipment_server.qb)) Shields: magic, electric, cold, chemical, and the burning, thorn and freezing ticks. Action: the bots of SH-48; one hit of 40 per kind. Expected: left of 40, copper to dragon. Magic: 40, 28, 40, 30, 20, 16, 10, 0. Electric: 20, 28, 40, 40, 40, 20, 10, 0. Acid: 40, 28, 40, 40, 40, 20, 10, 0. Freezing: 40 up to netherite, then 20, 10, 0. Burning, fire, magma: 40 up to diamond, then 0. Cactus, berry bush: 40 up to iron, then 12, 8, 4, 2, 0.
+- [ ] **SH-50:** ([i_equipment_server.qb](todo/build_1_4_0/tests_draft/i_equipment_server.qb)) Shields: where a hit comes from: behind, above, below, a saw in front and behind. Action: the bots of SH-48 look ahead, 45, 44 and 90 degrees up and down; Mechanical Saws without power stand in front of them, then behind. Expected: nothing blocked from behind; anvil, falling block and stalactite blocked as physical only from 45 degrees up on; stalagmite only from 45 degrees down on; a fall never; the saw blocked as physical when no machine is near or it stands in front, not from behind.
+- [ ] **SH-51:** ([i_equipment_server.qb](todo/build_1_4_0/tests_draft/i_equipment_server.qb)) Shields in the world: falling anvil, lava, burning, powder snow, poison, TNT. Action: eight bots with raised shields and three around a TNT; an anvil falls 10 blocks on two iron holders and a bare bot; one block of lava under netherite and iron, then gone; powder snow around netherite and echo; Poison and Instant Damage on netherite; TNT 4 blocks from a netherite holder facing it, one facing away, one bare. Expected: the anvil: full on the holder looking ahead, 0.4 on the one looking up; lava 4 a hit through both shields; burning afterwards 1 a hit on iron, none on netherite; freezing 1 on netherite, none on echo; Poison 1 a hit, Instant Damage 3 of 6; TNT: 0.2 from the front, full from behind.
 
 ## 8. History
 

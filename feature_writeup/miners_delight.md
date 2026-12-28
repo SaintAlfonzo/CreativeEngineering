@@ -413,6 +413,13 @@ run of `09_drops.js` + `loot.js` against the vanilla tables (every row above lan
 Installed together 2026-11-02 23:16 (`mods/creativeworldgen-1.0.0.jar`, first install, and the CD jar with Miner's `-05`;
 CD jar again 2026-11-03 00:08); not booted. Live rows SQ-MDL-01 to -05 (queue section SQ-CDJ6); MND-30, -31, -33, -42.
 
+### 1.4.0 build tests (open)
+
+Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
+[draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
+
+- [ ] **MND-61:** ([b_world.qb](todo/build_1_4_0/tests_draft/b_world.qb)) Wild cave carrots: lush moss holds about as many per open floor as other caves. Action: Chunky radius 400 around 1700 1500 and radius 250 around the nearest lush caves; `cave_floors.py carrots`, its two rates compared. Expected: carrots on lush moss and elsewhere; the lush rate is 0.4 to 3 times the other one (it was more than 4 times); on lush moss at most 2.5 % (5.2 % before, about 1.1 % expected: 6 tries a chunk in place of 60).
+
 ## 9. History
 
 - 2026-10-24: plan written. Base chosen (Forge 1.20.1 1.4.5 build, mod id `miners_delight`); four builds compared;

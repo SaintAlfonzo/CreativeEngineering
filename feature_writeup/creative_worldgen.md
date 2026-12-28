@@ -81,7 +81,7 @@ own Java plus two nested members. Same behavior as before the carve; every regis
 - `compat/ModDataPacks`: a `packs/<modA>+<modB>/` folder is added only while every listed mod is loaded (same change in
   Equipment).
 - `creativeengineering:sky_island` has a structure set (`structure_set/sky_island.json`, baseline 64 / 16) and is a member
-  of group `sky` (weight 100, since 2026-12-16 33, frequency 0.985; structure_tuning.md "Floating islands"), so lone islands generate as well as
+  of group `sky` (weight 33, frequency 0.293, at y 150 to 230; [structure_tuning.md](structure_tuning.md) 3.35), so lone islands generate as well as
   the sky village's. `structure_config.json` regenerated with the new jar (only that set added).
 - Every Worldgen script already had `// requires: creativeworldgen`; Devtools' `dump_bee_nests.js` and
   `dump_structuregen.js` now also require Worldgen.
@@ -191,6 +191,17 @@ crevasses is in [frostbitten_backport.md](frostbitten_backport.md); this jar hol
 
 Tests: CWG-H01 (headless), the frozen_snowfall check is CSW-242 in [cold_sweat.md](cold_sweat.md), the rest FBB-39 and
 the ice cave tests in [frostbitten_backport.md](frostbitten_backport.md).
+
+## 4e. 1.4.0 changes
+
+- Floating islands higher (y 150 to 230) and rarer, island structure and refinery rates, driftwood, refinery ore by depth:
+  [structure_tuning.md](structure_tuning.md) 3.35 and 3.12.
+- Earth fill counts earth over water deeper than 1 (`[worldgen.earth_fill] waterReach`, `structures/earthfill #20`).
+- Visceral Heap: flesh and porous flesh that land outside the Heap in the Nether are placed as rotten flesh blocks
+  (`biomes #22`, `visceralheap/HeapSpill`).
+- Frostfire Caves: no soul fire on the ice patches, lanterns stay (B20); the Frosted Dungeon structure keeps its own.
+- Hanging Cobweb stays unregistered (`HeapAllowlist`).
+- Rare Ice left the pack (B27, B45, B81): the Rare Ice bullet in 4d applies only when the mod is installed ([melting.md](melting.md)).
 
 ## 5. Tests
 
