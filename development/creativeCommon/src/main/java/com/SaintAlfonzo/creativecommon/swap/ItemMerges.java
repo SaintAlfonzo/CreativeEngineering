@@ -176,16 +176,23 @@ public final class ItemMerges {
 
 	/**
 	 * Rewrites every slot; overflow beyond the survivor's stack size goes to empty slots, then to {@code sink} (returns
-	 * true when it took the stack). What the sink refuses stays in its slot, over-stacked. Returns stacks rewritten.
+	 * true when it took the stack). What the sink refuses stays in its slot, over-stacked. Without a sink a stack whose
+	 * overflow has no free slot stays as it was: carts and boats cut an over-sized stack down. Returns stacks rewritten.
 	 */
 	private static int rewrite(Slots slots, Predicate<ItemStack> sink) {
 		int n = 0;
 		List<ItemStack> overflow = new ArrayList<>();
+		int free = 0;
+		if (sink == null) for (int i = 0; i < slots.size(); i++) if (slots.get(i).isEmpty()) free++;
 		for (int i = 0; i < slots.size(); i++) {
 			ItemStack s = slots.get(i);
 			ItemStack out = convert(s);
 			if (out == s) continue;
 			int[] parts = ItemMergeCore.split(out.getCount(), out.getMaxStackSize());
+			if (sink == null && parts.length > 1) {
+				if (parts.length - 1 > free) continue;
+				free -= parts.length - 1;
+			}
 			ItemStack first = out.copy();
 			first.setCount(parts[0]);
 			slots.set(i, first);   // throws before anything moved when the slot cannot be written
@@ -320,7 +327,10 @@ public final class ItemMerges {
 			ItemStack s = item.getItem();
 			ItemStack out = convert(s);
 			if (out == s) return 0;
-			item.setItem(out);   // an over-sized dropped stack is fine: pickup splits it
+			// Over-sized by a smaller stack size is fine: pickup splits it. Doubled past 64 is not: the save writes Count as a
+			// byte, and past 127 the entity would load empty. It stays old; picked up, it changes at the next login or container opening.
+			if (out.getCount() > Math.max(64, out.getMaxStackSize())) return 0;
+			item.setItem(out);
 			return 1;
 		}
 		if (e instanceof ContainerEntity ce && ce.getLootTable() != null) return 0;   // loot not rolled yet, as above

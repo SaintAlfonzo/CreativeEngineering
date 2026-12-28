@@ -49,8 +49,8 @@ public final class Conversion {
 	private static volatile Set<String> oldIds;
 	/** Reason -> number of blocks since the last report; {@code null} reasons are under "converted". */
 	private static final Map<String, AtomicInteger> COUNTS = new ConcurrentHashMap<>();
-	/** Positions to light again, per chunk, between its data event and its load event. */
-	private static final Map<LevelChunk, List<BlockPos>> RELIGHT = java.util.Collections.synchronizedMap(new IdentityHashMap<>());
+	/** Positions to light again, per chunk, between its data event and its load event. Weak: a chunk read only for its neighbors never gets the second event. */
+	private static final Map<LevelChunk, List<BlockPos>> RELIGHT = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
 
 	private Conversion() {}
 

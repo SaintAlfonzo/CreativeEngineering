@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** The lowest part of a framed or copycat door brings the inner blocks of the parts above it. */
+/** The lowest part of a framed door brings the inner blocks of the parts above it; copycat blocks keep glow, walk-through and reinforcement. */
 @Mixin(value = BlockHelper.class, remap = false)
 public abstract class PrintPartsMixin {
 
@@ -24,7 +24,7 @@ public abstract class PrintPartsMixin {
 		if (be != null) cir.setReturnValue(FrameSchematics.extend(cir.getReturnValue(), state, be));
 	}
 
-	@Inject(method = "placeSchematicBlock", at = @At("TAIL"))
+	@Inject(method = "placeSchematicBlock", at = @At("RETURN"))
 	private static void creativeframes$place(Level level, BlockState state, BlockPos pos, ItemStack stack, CompoundTag data, CallbackInfo ci) {
 		FrameSchematics.placeParts(level, state, pos, data);
 	}

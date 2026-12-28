@@ -164,6 +164,8 @@ public final class Lines implements IPlacementHelper {
 			return out;
 		}
 		Set<Axis> even = even(s.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO, CollisionContext.empty()));
+		// A slab or panel with a half slope that runs the other way: to both sides
+		if (even.isEmpty() && s.hasProperty(FramedProperties.FACING_HOR)) return EnumSet.of(s.getValue(FramedProperties.FACING_HOR).getClockWise().getAxis());
 		if (even.size() < 3) return even;
 		return s.hasProperty(BlockStateProperties.FACING) ? EnumSet.of(s.getValue(BlockStateProperties.FACING).getAxis()) : out;   // a half pillar
 	}

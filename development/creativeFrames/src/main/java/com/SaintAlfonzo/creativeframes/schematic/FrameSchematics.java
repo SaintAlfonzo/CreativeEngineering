@@ -112,7 +112,14 @@ public final class FrameSchematics {
 
 	/** After Create placed a block: fills the upper parts its lowest part brought along. */
 	public static void placeParts(Level level, BlockState state, BlockPos pos, CompoundTag data) {
-		if (data == null || !data.contains(PARTS)) return;
+		if (data == null) return;
+		// Onto a copycat that stands there already Create hands over the inner block only
+		BlockEntity own = level.getBlockEntity(pos);
+		if (own instanceof ICopycatBlockEntity) {
+			CompoundTag extra = data.getCompound("ForgeData").getCompound(FrameConverter.EXTRA);
+			for (String key : List.of(FrameConverter.REINFORCED, FrameConverter.GLOWING, FrameConverter.INTANGIBLE)) if (extra.getBoolean(key)) FrameExtras.set(own, key, true);
+		}
+		if (!data.contains(PARTS)) return;
 		ListTag parts = data.getList(PARTS, Tag.TAG_COMPOUND);
 		for (int i = 0; i < parts.size(); i++) {
 			BlockPos at = pos.above(i + 1);
@@ -137,7 +144,12 @@ public final class FrameSchematics {
 
 	/** What Create's list lacks for this block: values of a copycat block, inner blocks of the upper door parts. */
 	public static ItemRequirement cost(ItemRequirement own, BlockState state, BlockEntity be) {
-		ItemRequirement out = own.union(extras(be));
+		ItemRequirement out = own;
+		if (state.getBlock() instanceof ICopycatBlock && state.getBlock() instanceof DoorBlock && state.getValue(DoorBlock.HALF) == DoubleBlockHalf.UPPER) {
+			// Copycats+ prints the upper half on its own, but the lower one paid for the door
+			out = be instanceof ISpecialBlockEntityItemRequirement special ? special.getRequiredItems(state) : ItemRequirement.NONE;
+		}
+		out = out.union(extras(be));
 		for (BlockEntity upper : upperParts(state, be)) {
 			if (upper instanceof ISpecialBlockEntityItemRequirement special) out = out.union(special.getRequiredItems(upper.getBlockState()));
 			else if (framed(upper.getBlockState().getBlock())) out = out.union(FramedBlocksInSchematics.getRequiredItems(upper.getBlockState(), upper));
@@ -174,9 +186,9 @@ public final class FrameSchematics {
 		return out;
 	}
 
-	/** How many more parts stand on this lowest part of a framed or copycat door; 0 for anything else. */
+	/** How many more parts stand on this lowest part of a framed door; 0 for anything else, copycat doors too: Copycats+ prints their halves apart. */
 	public static int partsAbove(BlockState state) {
-		if (!framed(state.getBlock()) && !(state.getBlock() instanceof ICopycatBlock)) return 0;
+		if (!framed(state.getBlock())) return 0;
 		if (state.getBlock() instanceof DoorBlock) return state.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER ? 1 : 0;
 		return "lower".equals(third(state)) ? 2 : 0;
 	}

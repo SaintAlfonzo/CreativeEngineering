@@ -31,15 +31,19 @@ public record DoorBlueprint(int parts) implements BlueprintCopyBehaviour {
 		if (tall.length > 0) api.registerBlueprintCopyBehaviour(new DoorBlueprint(3), tall);
 	}
 
-	private static String key(int part) {
-		return part == 0 ? MAIN_CAMO_KEY : MAIN_CAMO_KEY + "_part" + part;
+	/** The upper parts lie inside the first one's tag, so clearing the Blueprint clears them too. */
+	private static CompoundTag tag(CompoundTag data, int part) {
+		CompoundTag first = data.getCompound(MAIN_CAMO_KEY);
+		return part == 0 ? first : first.getCompound("part" + part);
 	}
 
 	@Override
 	public boolean writeToBlueprint(Level level, BlockPos pos, BlockState state, FramedBlockEntity be, CompoundTag data) {
 		BlockPos lowest = pos.below(part(state));
 		for (int part = 0; part < parts; part++) {
-			data.put(key(part), level.getBlockEntity(lowest.above(part)) instanceof FramedBlockEntity tile ? tile.writeToBlueprint() : new CompoundTag());
+			CompoundTag tag = level.getBlockEntity(lowest.above(part)) instanceof FramedBlockEntity tile ? tile.writeToBlueprint() : new CompoundTag();
+			if (part == 0) data.put(MAIN_CAMO_KEY, tag);
+			else data.getCompound(MAIN_CAMO_KEY).put("part" + part, tag);
 		}
 		return true;
 	}
@@ -55,14 +59,14 @@ public record DoorBlueprint(int parts) implements BlueprintCopyBehaviour {
 	}
 
 	private int count(CompoundTag data, String flag) {
-		return (int) IntStream.range(0, parts).filter(part -> data.getCompound(key(part)).getBoolean(flag)).count();
+		return (int) IntStream.range(0, parts).filter(part -> tag(data, part).getBoolean(flag)).count();
 	}
 
 	@Override
 	public Optional<Set<CamoContainer>> getCamos(CompoundTag data) {
 		// By identity: two parts with the same block cost two
 		Set<CamoContainer> camos = Collections.newSetFromMap(new IdentityHashMap<>());
-		for (int part = 0; part < parts; part++) camos.add(CamoContainer.load(data.getCompound(key(part)).getCompound(CAMO_CONTAINER_KEY)));
+		for (int part = 0; part < parts; part++) camos.add(CamoContainer.load(tag(data, part).getCompound(CAMO_CONTAINER_KEY)));
 		return Optional.of(camos);
 	}
 
@@ -85,8 +89,8 @@ public record DoorBlueprint(int parts) implements BlueprintCopyBehaviour {
 	public void postProcessPaste(Level level, BlockPos pos, Player player, CompoundTag data, ItemStack dummy) {
 		for (int part = 1; part < parts; part++) {
 			BlockPos at = pos.above(part);
-			if (!data.contains(key(part)) || !(level.getBlockEntity(at) instanceof FramedBlockEntity)) continue;
-			dummy.getOrCreateTag().put("BlockEntityTag", data.getCompound(key(part)).copy());
+			if (tag(data, part).isEmpty() || !(level.getBlockEntity(at) instanceof FramedBlockEntity)) continue;
+			dummy.getOrCreateTag().put("BlockEntityTag", tag(data, part).copy());
 			BlockItem.updateCustomBlockEntityTag(level, player, at, dummy);
 		}
 	}

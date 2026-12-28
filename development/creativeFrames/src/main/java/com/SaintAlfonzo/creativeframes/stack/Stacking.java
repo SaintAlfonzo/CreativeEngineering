@@ -63,7 +63,12 @@ public final class Stacking {
 			PlacementOffset next = Lines.next(level, player, stack, event.getHitVec());
 			if (next == null) return;
 			event.setCanceled(true);
-			event.setCancellationResult(next.placeInWorld(level, (BlockItem) stack.getItem(), player, event.getHand(), event.getHitVec()));
+			boolean fill = event.getHand() == InteractionHand.MAIN_HAND && stack.getTagElement("BlockEntityTag") == null;
+			InteractionResult result = next.placeInWorld(level, (BlockItem) stack.getItem(), player, event.getHand(), event.getHitVec());
+			// FramedBlocks fills a new block from the other hand only when it sees the held stack itself; Create hands it a copy
+			if (fill && !level.isClientSide && result.consumesAction() && level.getBlockState(next.getBlockPos()).getBlock() instanceof IFramedBlock framed)
+				framed.tryApplyCamoImmediately(level, next.getBlockPos(), player, player.getMainHandItem());
+			event.setCancellationResult(result);
 			return;
 		}
 		event.setCanceled(true);
