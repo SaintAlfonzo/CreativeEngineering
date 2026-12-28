@@ -25,6 +25,8 @@
 		"PrintLookMixin",
 		"PrintPartsMixin",
 		"PrintTallDoorMixin",
+		"SawOrderMixin",
+		"SawRecipeMixin",
 		"SlopeRowMixin",
 		"SlopeShapeMixin",
 		"TallDoorFillMixin",
@@ -37,6 +39,8 @@
 		"client.OverlayToolsMixin",
 		"client.PlacementPreviewMixin",
 		"client.RowPreviewMixin",
+		"client.SawJeiMixin",
+		"client.SawScreenMixin",
 		"client.TallDoorPreviewMixin"
 	],
 	"injectors": {

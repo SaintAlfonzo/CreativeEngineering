@@ -94,7 +94,7 @@ The main ones were listed to the owner on 2026-12-28; the owner answered with th
 - CF19: now that both show in JEI (CF44), they are Divided Vertical Slab (Horizontal) and (Vertical), the endings FramedBlocks uses.
 - CF44: double items keep today's recipes (their two pieces, or the Framing Saw) and drop themselves when broken.
 - Crafting patterns only where the block is made straight from Framed Blocks (or by CF2, CF3, CF12, CF25); pairs such as Stairs and
-  Vertical Stairs turn into each other 1 to 1; every other shape is made in the Framing Saw only. Trapdoor: 6 Framed Blocks -> 2.
+  Vertical Stairs turn into each other 1 to 1; every other shape is made in the Framing Saw only. Trapdoor: 6 Framed Slabs -> 1 (6 Framed Blocks in that shape are the Wall).
 - The saw gives as much as today, or as Copycats+ gives per zinc for shapes only it has. For slabs, bouncy and glowing cubes that equals crafting.
 - A second piece on the slanted side fills the block; on the flat side it makes the inverted form.
 - Where two pieces can make more than one double block, the way the second piece is placed decides (half slope: onto the
@@ -138,6 +138,20 @@ The main ones were listed to the owner on 2026-12-28; the owner answered with th
   FramedBlocks' preview, which its setting `showGhostBlocks` turns off.
 - 3f: the Schematicannon prints the inner blocks of all door parts by the lowest part, and a tall framed door as one door. A framed item frame
   stays empty when its item carries data (a map, a filled bag), a sign loses lines with a click action, chests come out empty.
+- 3f: half shapes go on in a row one block further, so their gaps repeat. A row of sloped stairs runs across the way they face.
+- 3f: a dropped stack of more than 32 double blocks, and one in a cart or chest boat without free slots, stays old; it changes in the inventory of the
+  player who takes it. Blueprints written before the update that hold a replaced block have to be copied again.
+- 4a: the Framed Trapdoor takes 6 Framed Slabs, as today. No recipe takes zinc; every framed block comes from the Framed Block.
+- 4a: double blocks that needed the Framed Hammer use the same pattern without it. The Framed Wrench's rotation recipes are gone.
+- 4a: a waxed Iron Door or Trapdoor also makes the framed iron one.
+- 4a: the saw makes the plain Framed Headstock; the 6 other styles only go in, at the same value. The 23 old shapes still go in at their old value.
+- 4a: with the switch `sawRecipe` off, the script leaves out what FramedBlocks' own saw refuses and logs one warning. Both saw switches have to be the
+  same on server and client. A saw recipe takes 3 extra items at most.
+- 4c: the 7 headstocks are "Framed Headstock (style)". Hidden old items keep their old names, so a block that stayed old can be told apart.
+- 4c: Copycats+' "Hold Shift" lines stay, reworded. The Schematicannon line stands on the Framed Block and in a loading tip only.
+- 4c: the new blocks count as wood when dropped (they float and burn), as FramedBlocks' do; copycat shapes stay metal, as before.
+- 4d: the shown list and the hidden items come from the block table (`tools/gen_frame_jei.py`). Old items hide whenever the mod is there, also with
+  the conversion switched off.
 - 3f: Slope Layer keeps Copycats+' half-high collision: CF31 names only Slope and Vertical Slope.
 - 3f: plants stand on a full side of a copycat block whose inner blocks there are in FramedBlocks' soil tag.
 
@@ -200,10 +214,10 @@ one before. They finish before steps 7 (JEI order), 9 (runs) and 10 (hand-over) 
 | 3d | Stacking: 38 double blocks by placement | agent | done 2026-12-28 | headless only | 3b |
 | 3e | New blocks: 24, the Horizontal Layer item, the tall door fixes | agent | done 2026-12-28, models follow in 4b | headless only | 3b |
 | 3f | Placement outline, Schematicannon, slope collision, rails on slopes | agent | done 2026-12-28 | headless only | 3d, 3e |
-| 4a | Framing Saw change, recipes | agent | no | not run | 3e |
+| 4a | Framing Saw change, recipes | agent | done 2026-12-28 | headless only | 3e |
 | 4b | Textures, models, item icons | agent | no | not run | 3e |
-| 4c | Names, tooltips, tool guide, loading tip | agent | no | not run | 3c, 3e |
-| 4d | JEI: hidden items, order; old recipes off | agent | no | not run | 4a |
+| 4c | Names, tooltips, tool guide, loading tip | agent | done 2026-12-28 | headless only | 3c, 3e |
+| 4d | JEI: hidden items, order; old recipes off | agent | done 2026-12-28 | headless only | 4a |
 | 5a | Headless checks complete, `check_all` | agent | no | not run | 4d |
 | 5b | Server run, then client run, fix and rerun | agent | no | not run | 5a, no other run |
 | 5c | Writeup, test list, user checks, changelog bullet, hand-over | agent | no | not run | 5b |

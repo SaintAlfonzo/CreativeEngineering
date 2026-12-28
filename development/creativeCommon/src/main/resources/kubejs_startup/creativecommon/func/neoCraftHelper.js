@@ -3564,6 +3564,35 @@ global.NCH = {
 		}).id(`${global.NCH.ns()}:soot_scraping/${idSuffix}`)
 	},
 
+	// FramedBlocks' Framing Saw (framedblocks:frame). material = what one craft uses, in the saw's units: one Framed Block is
+	// global.NCH.FRAMED_BLOCK (6144), and the material of a result divided by its count is what the saw gives credit for when that item
+	// goes back in. additives: [ingredient, count] pairs, at most 3, each used once per craft; an ingredient is an item id, a
+	// '#tag' or a list of item ids. disabled: the item can still go in, but the saw does not make it.
+	// A result outside FramedBlocks needs Creative Frames' saw mixin (FrameSaw.anyResult() there answers).
+	//   R.framingSaw(i.copycat_beam, R.FRAMED_BLOCK / 4, null, e)
+	//   R.framingSaw(Item.of(i.framed_torch, 4), R.FRAMED_BLOCK / 4, [[i.t_coals, 1]], e, 'framed_torch')
+	FRAMED_BLOCK: 6144,
+	framingSaw(output, material, additives, e, idOverride, disabled) {
+		if (!global.has('framedblocks')) return global.NCH._skip('framedblocks')
+		if (!e) throw new Error('framingSaw called without event object!')
+		var idSuffix = idOverride ?? String(global.NCH._resolveIdCount(output).id).split(':').pop()
+		var ctx = 'framingSaw ' + idSuffix
+		if (!(material > 0) || Math.round(material) !== material) throw new Error(ctx + ': material must be a whole number above 0, got ' + material)
+		var adds = additives || []
+		if (adds.length > 3) throw new Error(ctx + ': the saw takes at most 3 additives')
+		var json = {
+			type: 'framedblocks:frame',
+			material: material,
+			result: global.NCH._itemJson(output, { countMode: 'flat', allowTag: false, context: ctx + ' output' })
+		}
+		if (adds.length) json.additives = adds.map((a, idx) => {
+			if (!(a[1] > 0)) throw new Error(ctx + ': additive[' + idx + '] needs a count')
+			return { ingredient: global.NCH._itemJson(a[0], { countMode: 'none', context: ctx + ' additive[' + idx + ']' }), count: a[1] }
+		})
+		if (disabled) json.disabled = true
+		return e.custom(json).id(`${global.NCH.ns()}:framing_saw/${idSuffix}`)
+	},
+
 	// ========================================================================
 	// Creative Labels (development/creativeLabels, feature_writeup/sticky_notes.md 3.6)
 	// ========================================================================

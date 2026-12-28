@@ -55,6 +55,10 @@ public final class FramesSwitches {
 		put("PrintTallDoorMixin", "The Schematicannon prints a tall framed door as one door.", "framedblocks", "create");
 		put("PlacementPreviewMixin", "The placement preview shows the second piece of a double block in its place.", "framedblocks", "copycats", "create");
 		put("RowPreviewMixin", "Only one placement preview shows at a time.", "framedblocks", "copycats", "create");
+		put("SawRecipeMixin", "The Framing Saw makes blocks of other mods too. Must be the same on server and client.", "framedblocks");
+		put("SawOrderMixin", "The Framing Saw lists its shapes in the order of JEI. Must be the same on server and client.", "framedblocks");
+		put("SawScreenMixin", "The empty Framing Saw shows the Framed Block as input.", "framedblocks");
+		put("SawJeiMixin", "The Framing Saw's JEI page shows the Framed Block as input and no hidden block.", "framedblocks");
 		put("CopycatGlowMixin", "Copycat blocks made to glow light up at once.", "copycats", "create");
 		put("OverlayToolsMixin", "Hints at the crosshair show for the new tools.", "framedblocks");
 		put("OverlayItemToolsMixin", "The rest of these hints.", "framedblocks");

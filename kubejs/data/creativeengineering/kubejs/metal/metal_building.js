@@ -74,7 +74,7 @@ R.shaped(Item.of(i.brass_bars, 3), ['B', 'B', 'B'], {B: i.ornate_brass_bars}, e,
 
 R.viLaserCutting(Item.of(i.netherite_bars, 64),i.block_netherite, e, 'netherite_bar_laser_cutting', 16000, 800)
 
-R.viLaserCutting(Item.of(i.framed_bars, 8), i.framed_cube, e, 'framed_bar_laser_cutting', 2500, 400)
+R.viLaserCutting(Item.of(i.framed_bars, 8), i.copycat_block, e, 'framed_bar_laser_cutting', 2500, 400)
 
 // Create 6's industrial iron window (#234), priced like Create's ornate iron window; no weathered set, so no washing recipe (R86).
 R.shaped(Item.of(i.industrial_iron_window, 2), [' I ', 'IGI'], {I: i.block_industrial_iron, G: i.t_glass_colorless}, e)
