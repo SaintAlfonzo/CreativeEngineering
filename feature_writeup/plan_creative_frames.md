@@ -7,7 +7,7 @@
 [copycat_framed_map.md](investigations_1.4.0/copycat_framed_map.md). Sheets:
 [framed and copycat look](renders/creative_frames/framed_vs_copycat.png),
 [all 38 doubles with their pieces](renders/creative_frames/doubles_38.png),
-[tall and short doors](renders/creative_frames/tall_short_doors.png), [steel plate textures](renders/creative_frames/steel_plate_textures.png),
+[tall and short doors](renders/creative_frames/tall_short_doors.png), [JEI order](renders/creative_frames/jei_order.png), [steel plate textures](renders/creative_frames/steel_plate_textures.png),
 [overlap](renders/investigations_1.4.0/copycat_framed_iso_1_overlap.png),
 [framed slopes](renders/investigations_1.4.0/copycat_framed_iso_2_framed_slopes.png),
 [framed other](renders/investigations_1.4.0/copycat_framed_iso_3_framed_other.png),
@@ -57,6 +57,11 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 | CF35 | "use the immersive steel block texture and mirror the iron pressure plate recipe for the steel pressure plate recipe. dont add a framed steel pressure plate if it behaves the same as wood" | It does behave like wood, so no framed one. The normal steel plate: 2 pack steel ingots -> 1, Immersive steel block texture. Not part of this mod: row `metal-and-materials #5` | 2026-12-27 | AskUserQuestion |
 | CF36 | "None of these" | No framed large metal buttons, iron hatch or fleshkin plate | 2026-12-27 | AskUserQuestion |
 | CF37 | "All three stages" | Framed Exposed, Weathered and Rusted Iron Door and Trapdoor (6), made from the waxed or unwaxed one. Waxed Iron works like an iron door and can make the Framed Iron Door | 2026-12-27 | AskUserQuestion |
+| CF38 | "apply the copycat style texture applying to the tall framed door, and fix the offhand placement bug and placement preview" | Tall Framed Door and Tall Framed Iron Door follow CF26: framed while empty, copycat style when filled, with the border around the whole door over all three blocks. Two fixes: a block in the other hand fills all three parts, and the preview shows the top part. [Render](renders/creative_frames/tall_short_doors.png) | 2026-12-28 | chat |
+| CF39 | "the framed gate and framed short door are not the same" | They are two blocks and both stay; the tooltips say how they differ (compared under Jar findings) | 2026-12-28 | chat |
+| CF40 | "allow the copper pressure plate to be crafted into the light weighted framed plate" | Framed Pressure Plate + a copper plate of any stage, waxed or not -> Framed Light Weighted Pressure Plate. No framed copper plate (changes CF33) | 2026-12-28 | chat |
+| CF41 | "drop the unweatehred copper button" | No Framed Copper Button; the exposed, weathered and oxidized ones stay (changes CF33) | 2026-12-28 | chat |
+| CF42 | "change steel pressure plate in building ypdate" | Row `metal-and-materials #5` belongs to the building update ([plan_update_building.md](plan_update_building.md)) | 2026-12-28 | chat |
 
 ## Earlier rulings this replaces
 
@@ -100,14 +105,24 @@ Read from the code of FramedBlocks 6.8.6, Copycats+ 2.2.2 and Create 0.5.1.i, th
 - **Tall framed doors (Dramatic Doors 3.2.7):** hold a block in each of the 3 parts, open like the normal framed doors (wood by hand, iron by redstone
   only), and use the same model code. Two differences: placed with a block in the other hand, only the lower 2 parts are filled, and
   the FramedBlocks preview misses the top part. The mod ships names and icons for short framed doors but no such blocks.
+- **Framed Gate and short door (Dramatic Doors):** same size, opening and redstone. The gate opens alone and is broken by pistons.
+  The short door opens together with a matching door beside it, lies flat against a wall it is placed on, holds water, is opened by
+  villagers (wood), and can be pushed by pistons, since its method against that does not take effect in the jar.
 - **Outline:** Copycats+ has it on 9 blocks and Create on 2; the lists say where it must be added.
+
+## JEI: what leaves, what stays
+
+[Grid of all items in order](renders/creative_frames/jei_order.png). FramedBlocks, Copycats+, Create's two copycats and the seven headstocks
+show 193 items today. 68 leave: 35 doubles, 23 framed items whose shape the copycat block takes over, 7 copycat items whose framed version
+stays (CF27), 3 tools. 26 are new: 23 blocks, the Horizontal Layer item, and the two tall framed doors, counted here because they move
+over from Dramatic Doors. Result: 151 items in 145 list rows. Hidden items keep working until converted.
 
 ## Order
 
 | Step | Work | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
 | 1 | Previews for CF9: palette swaps outside the shipped assets, sheet for the listed shapes | agent | wood preview 2026-12-27; recolor dropped (CF21) | not run | none |
-| 2 | Block list: one line per final block (name, source shape, inputs, orientations, recipe, JEI place), with the CF3 list | agent / owner | lists written 2026-12-27 | not run | owner approval of the lists |
+| 2 | Block list: one line per final block (name, source shape, inputs, orientations, recipe, JEI place), with the CF3 list | agent / owner | lists written 2026-12-27, changed 2026-12-28 | not run | owner approval of the lists |
 | 3 | Mod: blocks, stacking, conversion of placed blocks and stacks, tools, placement preview, Schematicannon | agent | no | not run | step 2 approval |
 | 4 | Textures, names, recipes, tooltips (tool guide, CF23), loading tip, JEI order | agent | no | not run | step 3 |
 | 5 | Tests, writeup, changelog | agent | no | not run | step 4 |
