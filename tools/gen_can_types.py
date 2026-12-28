@@ -10,7 +10,7 @@ Two kinds of section (SECTIONS below, mirroring the Goal comments in kubejs/data
         sliced forms and share the same slots and count. No recipe makes a partly full can.
 Effects are copied with scaled durations, except for Canned Goods cans whose own code applies them (code_fx).
 Cans without their own sprite (Creative Delight's assets/creativedelight/textures/item/<key>.png) get their family's sprite
-(GROUP_SPRITE, one per section).
+(GROUP_SPRITE, one per section); a can whose label the owner still has to pick waits for its sprite (opt needs_sprite).
 
 Input (run /dumpfood in game first):  kubejs/exported/food/catalog.json, foods.json
 Output:
@@ -98,7 +98,7 @@ SECTIONS = OrderedDict([
 	('pie',          dict(mult=1,    servings=4,  n=4, dur=1.0,  fast=False, extra=[])),
 	('feast',        dict(mult=1,    servings=6,  n=1, dur=1.0,  fast=False, extra=[])),
 	('drink',        dict(mult=1,    servings=4,  n=4, dur=1.0,  fast=False, extra=[])),
-	('golden',       dict(mult=0.25, servings=10, n=2, dur=0.25, fast=False, extra=[])),   # honey is required, see below
+	('golden',       dict(mult=0.25, servings=10, n=2, dur=1 / 3, fast=False, extra=[])),   # honey is required, see below
 	# dairy and desserts (can_parity 2.20-2.23): cheese is processed in the Cooking Pot; tomato sauce and dough keep their value; desserts
 	# like soups; cake: 1 cake -> 4 servings of 1.75 slices (7 slices a cake), see the cake recipes below
 	('dairy',        dict(mult=1.25, servings=4,  n=4, dur=1.0,  fast=False, extra=[], pot=True)),
@@ -145,6 +145,7 @@ CAN_OPTS = {
 #       catalog (hunger, modifier, meat, always, clear_effects); meal = this can's own (hunger, saturation points) meal
 #       in a meal section, instead of the section's; adv / n / servings = this can's own additive ratio, recipe count,
 #       servings; counts = (basic, additive) item counts in a meal section instead of the sizing rule; fx_ticks = {effect id: ticks} fixed effect lengths; extra_fx = [(effect id, ticks, amp, chance)] effects added after the copied ones; food = False: not edible (an ingredient can);
+#       needs_sprite = leave the can out (WAITING_ART) until its own <key>.png exists, instead of the section's sprite
 #       norecipe = values only (Canned Goods cans that no recipe makes: a pack can of the same food has the recipe)
 EXPLICIT = [
 	# raw veggie: Baked Potato meals. Whole and sliced share a tag (cabbage leaf, potato slices) or the slots (kernels)
@@ -236,6 +237,9 @@ EXPLICIT = [
 	('raw_fish', 'canned_raw_pike', 'Canned Raw Pike', ['pike', 'pike_slice'], False),
 	('raw_fish', 'canned_raw_salmon', 'Canned Raw Salmon', ['salmon', 'salmon_slice'], False),
 	('raw_fish', 'canned_tropical_fish', None, ['tropical_fish'], True),
+	# Oceanic Delight: only these two are canned (canning #29); their labels wait for the owner's source and palette
+	('raw_fish', 'canned_caviar', 'Canned Caviar', ['caviar'], False, dict(needs_sprite=True)),
+	('raw_fish', 'canned_shrimp', 'Canned Shrimp', ['shrimp', 'shrimp_slices'], False, dict(needs_sprite=True)),
 
 	# Canned Goods' hazard cans: its code applies the bad effects on eating
 	('hazard', 'canned_pufferfishs', None, ['pufferfish'], True, dict(code_fx=True, meal=(4, 2))),   # a fish: Fish Meal
@@ -356,9 +360,12 @@ EXPLICIT = [
 	('meal', 'canned_mashed_sweet_potatoes', 'Canned Mashed Sweet Potatoes', ['veggiesdelight_mashed_potatoes'], False),
 
 	# pie filling: 4 slices (or 4 fruitsdelight pies). Slices whose whole pie comes from a mod not in the pack get no
-	# can: cherry and truffle (Central Kitchen, pies from Environmental), blueberry, crimson berry, green apple and
-	# nightshade berry (Delightful, pies from BYG), gloomgourd (Undergarden), source berry (Ars Nouveau).
+	# can: truffle (Central Kitchen, pie from Environmental), crimson berry, green apple and nightshade berry
+	# (Delightful, pies from BYG), gloomgourd (Undergarden), source berry (Ars Nouveau).
 	('pie', 'canned_apple_pie_filling', 'Canned Apple Pie Filling', ['apple_pie_slice'], False, dict(pie='apple_pie')),
+	('pie', 'canned_blueberry_pie_filling', 'Canned Blueberry Pie Filling', ['blueberry_pie_slice'], False,
+	 dict(pie='blueberry_pie')),
+	('pie', 'canned_cherry_pie_filling', 'Canned Cherry Pie Filling', ['cherry_pie_slice'], False, dict(pie='cherry_pie')),   # baked-goods #13
 	('pie', 'canned_chocolate_pie_filling', 'Canned Chocolate Pie Filling', ['chocolate_pie_slice'], False,
 	 dict(pie='chocolate_pie')),
 	('pie', 'canned_chorus_pie_filling', 'Canned Chorus Pie Filling', ['chorus_pie_slice'], False, dict(pie='chorus_pie')),
@@ -434,8 +441,7 @@ EXPLICIT = [
 	 ['stuffed_bell_pepper_black', 'stuffed_bell_pepper_blue', 'stuffed_bell_pepper_purple'], False,
 	 dict(input=['dark_bell_pepper_medley'])),
 	('feast', 'canned_lasagna', 'Canned Lasagna', ['lasagna_slice'], False, dict(input=['lasagna_pan'])),
-	('feast', 'canned_stuffed_bell_peppers', 'Canned Stuffed Bell Peppers', ['stuffed_bellpepper'], False,
-	 dict(input=['stuffed_bellpeppers_block'])),
+	# Canned Stuffed Bell Peppers is gone (canning #23): CD swaps/cans.json turns old ones into Canned Bell Pepper Medley
 
 	# drinks: honey clears poison in Canned Goods' code; milk is not a food, the can clears effects itself
 	('drink', 'canned_honey_bottles', None, ['honey_bottle'], True, dict(code_fx=True)),
@@ -446,9 +452,11 @@ EXPLICIT = [
 	# cheese wedges: 4 in a Cooking Pot, the empty can in its container slot
 	('dairy', 'canned_flaxen_cheese', 'Canned Flaxen Cheese', ['flaxen_cheese_wedge'], False),
 	('dairy', 'canned_scarlet_cheese', 'Canned Scarlet Cheese', ['scarlet_cheese_wedge'], False),
-	# any cheese without a can of its own (#forge:cheese less the flaxen wedge); Vintage Delight's cheese slice is removed
-	('dairy', 'canned_cheese_slice', 'Canned Cheese Slices', ['goat_cheese_slice'], False,
-	 dict(input=['goat_cheese_slice', 'red_mushroom_cheese_wedge'])),
+	# Chalky and Cyan Cheese (dishes/ingredients #9, B122)
+	('dairy', 'canned_red_mushroom_cheese', 'Canned Chalky Cheese', ['red_mushroom_cheese_wedge'], False),
+	('dairy', 'canned_warped_cheese', 'Canned Cyan Cheese', ['warped_cheese_wedge'], False),
+	# the goat cheese; Vintage Delight's cheese slice is removed
+	('dairy', 'canned_cheese_slice', 'Canned Cheese Slices', ['goat_cheese_slice'], False),
 	('preserve', 'canned_tomato_sauce', 'Canned Tomato Sauce', ['tomato_sauce'], False),
 	# Create's dough, 8 a can; not a food (like the dough): an ingredient can for crafts that take it a serving at a time
 	('preserve', 'canned_dough', 'Canned Dough', ['in_dough'], False, dict(food=False, n=8, servings=8)),
@@ -480,20 +488,23 @@ EXPLICIT = [
 SKIP = {
 	'salad': {'maggot_salad', 'potato_salad', 'moredelight_potato_salad'},
 	'soup': {'cavern_explorer_stew', 'chorus_stew_wood', 'endermite_stew_wood', 'suspicious_stew'},
-	'bread': {'strawberry_scones', 'bread_slice', 'toast', 'tortilla'},
+	# scones are never canned (can_parity.md 2.9); croissant and waffle are pastry, whose cans are not decided
+	'bread': {'strawberry_scones', 'bread_slice', 'toast', 'tortilla', 'croissant', 'hh_waffle', 'apple_scone', 'blueberry_scone',
+			  'cherry_scone', 'cranberry_scone', 'lemon_scone', 'orange_scone', 'peach_scone', 'raspberry_scone'},
 	# golden handhelds: the roll family is never canned (roll_delight.md 4 step 13)
 	'golden': {'golden_roll', 'golden_roll_slice'},
 }
 # Mod namespaces installed but not yet in a /dumpfood: their cans are configured above and skipped (listed as waiting)
 # until the catalog has their foods. Empty this once the dump is taken. Vintage Delight: vintage_delight.md 4.0 step 8;
 # Fungi Delight: fungi_delight.md step 8.
-AWAIT_DUMP = {'roll_delight', 'largemeals'}   # Roll Delight; Large Meals (its 4 soup cans)
+AWAIT_DUMP = set()
 # Mods whose foods are typed but whose cans are not decided yet (each mod page's "Cans" row: hostile_delight.md step
 # 12, ends_delight.md, ocean_delight.md, miners_delight.md I3 "cups are not cans"). The type loops skip their foods;
 # explicit cans above still apply. Take a mod out once its cans are decided (Miner's has four explicit cans only, so it
 # stays listed).
 UNDECIDED_MODS = {'hostiledelight', 'ends_delight', 'miners_delight', 'oceanic_delight', 'oceansdelight'}
 WAITING = []
+WAITING_ART = []   # needs_sprite cans whose sprite is not there yet
 # sources that already have an explicit can above (not repeated by the type loops)
 STRIP_NAME = re.compile(r'^(Bowl of|Plate of|Slice of|Bar of)\s+')
 CAN_SPRITE_NOTE = 'canned_goods:items/canned_food'   # fallback sprite (a section without a GROUP_SPRITE entry)
@@ -501,14 +512,7 @@ CAN_SPRITE_NOTE = 'canned_goods:items/canned_food'   # fallback sprite (a sectio
 REMOVED = ['canned_food', 'hot_hot_hotpot']
 # Pack items newer than the last /dumpfood: catalog entries from their startup definitions, used only while the
 # catalog lacks them (drop a row once a dump has it). Same fields as catalog.json; saturation = nutrition x mod x 2.
-PENDING_FOODS = [
-	# CD veggiesdelight/veggies_items.js (dishes/ingredients #20)
-	dict(id='creativedelight:sliced_sweet_potato', type='raw/veggie/sliced', nutrition=1, saturationModifier=0.3,
-		 saturation=0.6, flags='', effects=[], codeEffects=None, remainder=None),
-	# CD vintagedelight/vintage_items.js (dishes/pickles-and-ferments #1)
-	dict(id='creativedelight:pickled_sea_pickle', type='cooked/veggie', nutrition=4, saturationModifier=0.3,
-		 saturation=2.4, flags='F', effects=[], codeEffects=None, remainder=None),
-]
+PENDING_FOODS = []
 
 
 def load_json(path):
@@ -636,6 +640,9 @@ def build(foods, names, keymap_all, keymap_base, types):
 
 	def add(section, can_key, display, sources, existing, opts=None):
 		opts = dict(CAN_OPTS.get(can_key, {}), **(opts or {}))
+		if opts.get('needs_sprite') and not (SPRITES / (can_key + '.png')).exists():
+			WAITING_ART.append(can_key)
+			return None
 		spec = SECTIONS[section]
 		if 'meal' in opts:
 			spec = dict(spec, meal=opts['meal'])   # this can's own meal size in a meal section
@@ -879,6 +886,8 @@ def main():
 	cans, problems = build(foods, names, keymap_base, keymap_base, types)
 	if WAITING:
 		print('waiting for /dumpfood (%s): %s' % (', '.join(sorted(AWAIT_DUMP)), ', '.join(WAITING)))
+	if WAITING_ART:
+		print('waiting for a label sprite: ' + ', '.join(WAITING_ART))
 	if problems:
 		print('PROBLEMS:')
 		for p in problems:

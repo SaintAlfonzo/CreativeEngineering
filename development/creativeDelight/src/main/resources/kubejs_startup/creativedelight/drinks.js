@@ -76,7 +76,7 @@ StartupEvents.registry('fluid', e => {
 // drinks.csv audit). Milk drinks and hot chocolate fill 2 hunger and 0.8 saturation,
 // hot cocoa keeps its warm drink value, a honey preserve the honey bottle's; every other drink fills nothing
 // and can be drunk at any time. Effects stay. Alcohol: Creative Brewing's alcohol_drinks.js. Applied by food_value_copies.js
-// (rows written directly: this file loads before the applier defines absolute()).
+// (absolute() merges, so the effect rows of Fruits Delight's and Hostile Delight's scripts for the same drink stay).
 global.foodValueCopies = global.foodValueCopies || {}
 global.drinkValues = [
 	{ nutrition: 2, saturationMod: 0.2, drinks: [
@@ -101,6 +101,6 @@ global.drinkValues.forEach(row => {
 	row.drinks.forEach(key => {
 		var fields = { nutrition: row.nutrition, saturationMod: row.saturationMod }
 		if (row.alwaysEat) fields.alwaysEat = true
-		global.foodValueCopies[key] = { absolute: fields }
+		global.foodValueCopies.absolute(key, fields)
 	})
 })

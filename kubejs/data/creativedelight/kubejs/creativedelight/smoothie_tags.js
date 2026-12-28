@@ -23,10 +23,10 @@ ServerEvents.tags('item', e => {
 	t.add(e, i.t_berries_purple, [i.mulberry, i.bayberry])
 	t.add(e, i.t_berries_blue_or_purple, [i.t_berries_blue, i.t_berries_purple])
 
-	// Cold foods: the frozen food family (ice cream, popsicles, shaved ice; new frozen foods join with the family) and the
-	// cold milk drinks (drink/milk without the hot chocolates)
+	// Cold foods: the frozen food family (ice cream, popsicles, shaved ice; new frozen foods join with the family) without
+	// the Ice Sickle, and the cold milk drinks (drink/milk without the hot chocolates)
 	t.add(e, i.t_brain_freeze, [
-		i.t_smoothies, i.t_food_family_frozen,
+		i.t_smoothies, global.CD.familyFoods(['frozen']).filter(id => id !== i.ice_sickle),
 		i.vanilla_milkshake, i.chocolate_milkshake, i.strawberry_milkshake, i.banana_milkshake, i.mint_milkshake,
 		i.adzuki_milkshake, i.matcha_milkshake, i.salmonberry_milkshake, i.mango_milkshake, i.chocolate_milk_bottle,
 		i.berry_matcha_latte, i.ice_cubes,

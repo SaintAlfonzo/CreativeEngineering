@@ -135,22 +135,24 @@ FAMILY_KEY = {
 	'preserve/jam': ('fruit', 'jam'), 'preserve/spread': ('sauce', ''), 'preserve/pickle': ('veggie', ''),
 	'jello': ('dessert', ''), 'dessert/pudding': ('dessert', ''), 'dessert/other': ('dessert', ''), 'frozen/popsicle': ('dessert', ''), 'frozen/shaved_ice': ('dessert', ''),
 	'frozen/ice_cream': ('ice_cream', ''),
-	'pie/whole': ('pie', ''), 'pie/slice': ('pie', 'slice'), 'pie/small': ('pie', ''),
+	'pie/sweet/whole': ('pie', ''), 'pie/sweet/slice': ('pie', 'slice'), 'pie/sweet/small': ('pie', ''),
+	'pie/savory/whole': ('pie', ''), 'pie/savory/slice': ('pie', 'slice'), 'pie/savory/small': ('pie', ''),
 	'cake/whole': ('cake', ''), 'cake/slice': ('cake', 'slice'), 'cake/muffin': ('cake', ''), 'dessert/brownie': ('cake', ''),
 	'cookie': ('cookie', ''),
 	'dessert/waffle': ('pastry', ''), 'dessert/roll': ('pastry', ''), 'dessert/pastry': ('pastry', ''), 'dessert/pancake': ('pastry', ''),
 	'baked/misc': ('pastry', ''),
 	'candy/bar': ('candy', ''), 'candy/piece': ('candy', ''), 'candy/coated': ('candy', ''), 'candy/marshmallow': ('candy', ''),
 	'candy/gummy': ('candy', ''),
-	'sandwich/square': ('sandwich', 'square'), 'sandwich/roll': ('sandwich', 'roll'), 'sandwich/burger': ('sandwich', 'burger'),
-	'sandwich/wrap': ('sandwich', 'wrap'), 'sandwich/toast': ('sandwich', 'toast'),
+	'sandwich': ('sandwich', ''), 'sandwich/wrap': ('sandwich', 'wrap'),   # propose() reads burger and toast from the name
 	'skewer': ('dish', ''), 'roll': ('dish', ''), 'stuffed': ('dish', ''), 'pizza/whole': ('dish', ''),
 	'pizza/slice': ('dish', 'slice'), 'quiche/whole': ('dish', ''), 'quiche/slice': ('dish', 'slice'),
 	'lasagna/whole': ('dish', ''), 'lasagna/serving': ('dish', ''), 'snack': ('snack', ''), 'salad': ('salad', ''),
 	'soup/soup': ('soup', ''), 'soup/stew': ('soup', ''),
-	'meal/rice': ('dish', ''), 'meal/pasta': ('dish', ''), 'meal/fried': ('dish', ''), 'meal/plate': ('dish', ''),
+	'meal/meat': ('dish', ''), 'meal/fish': ('dish', ''), 'meal/veggie': ('dish', ''), 'meal/fruit': ('dish', ''),
+	'meal/other': ('dish', ''),
 	'feast/whole': ('feast', ''), 'feast/serving': ('feast', 'serving'),
 	'drink/juice': ('fruit', 'juice'), 'drink/tea': ('drink', ''), 'drink/coffee': ('drink', ''), 'drink/milk': ('drink', ''),
+	'drink/smoothie': ('drink', ''), 'drink/lemonade': ('drink', ''), 'drink/warm': ('drink', ''),
 	'drink/soda': ('drink', ''), 'drink/other': ('drink', ''),
 	'alcohol/wine': ('alcohol', ''), 'alcohol/brew': ('alcohol', ''), 'alcohol/spirit': ('alcohol', ''),
 	'alcohol/mixed': ('alcohol', ''),
@@ -280,6 +282,8 @@ def propose(r, fam):
 	cat, form = FAMILY_KEY.get(fam, ('dish', ''))
 	w = words_of(r['p'])
 	state = ''
+	if fam == 'sandwich':
+		form = next((x for x in ('burger', 'toast') if x in w), '')
 	if cat == 'veggie' and any(x in r['p'] for x in MUSHROOM_WORDS):
 		cat = 'mushroom'
 	if cat == 'fruit' and any(x in r['p'] for x in NUT_WORDS):

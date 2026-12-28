@@ -14,6 +14,6 @@ StartupEvents.registry('item', e => {
 	var $CreativeModeTab = Java.loadClass('net.minecraft.world.item.CreativeModeTab')
 	var $ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
 	var ID = new ResourceLocation(global.item.blueberry_pie)
-	if (!$ForgeRegistries.BLOCKS.containsKey(ID)) return
+	// No check here that the block exists: this event runs before blocks are registered, so it would always say no.
 	e.createCustom(global.item.blueberry_pie, () => new $BlockItem($ForgeRegistries.BLOCKS.getValue(ID), new $Properties().tab($CreativeModeTab.TAB_FOOD)))
 })

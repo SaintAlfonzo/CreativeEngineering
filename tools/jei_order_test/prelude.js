@@ -8,3 +8,6 @@ var console = { log: function () {}, info: function () {}, warn: function (s) { 
 global.has = function () { return true }
 global.has.mod = function () { return true }
 global.has.namespace = function (s) { return String(s).replace(/^[#@]/, '').split(':')[0] }
+// the generated files a script names in global.genJson('...'), put here by JeiOrderTest
+var genFiles = {}
+global.genJson = function (path) { return genFiles[path] || null }

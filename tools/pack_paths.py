@@ -5,6 +5,7 @@ loader and the vanilla / Forge jar locator. Standard library only, so importing 
     P.INSTANCE, P.MODS, P.ITEM_DICT, P.STARTUP_LIB   # STARTUP_LIB: the dicts' folder in Creative Common
     P.PACK_REMOVED                                # the pack's removed-item list, item merges and removed woods
     P.removed_item_keys()                         # dict keys in the pack's removed-item list
+    P.jar_removed_ids(key_val)                    # item ids the Delight and Brewing startup scripts hide
     src, key_val, by_id = P.parse_item_dict()     # key -> value (last wins), item id -> [keys] (no '#tag' values)
     P.item_dict_first_keys()                      # value -> first key that assigns it
     P.loads_lenient(raw)                          # json with // and /* */ comments and trailing commas
@@ -37,6 +38,32 @@ def removed_item_keys():
 	body = src.split('global.removedItems.push(', 1)[1].split('\n);', 1)[0]
 	body = re.sub(r'//[^\n]*', '', body)
 	return re.findall(r'\bi\.(\w+)', body)
+
+
+def jar_removed_ids(key_val):
+	"""Item ids that Creative Delight's and Creative Brewing's startup scripts push into global.removedItems (hidden, ids kept).
+	key_val: dict key -> id (parse_item_dict). Reads the three shapes in use: push(global.item.key, 'ns:id', ...), a key list
+	with .forEach(key => push(global.item[key])), and a named list with .forEach(id => push(id)). Any other shape stops the
+	tool, so no hidden item is missed silently."""
+	out = set()
+	for mod in ('creativeDelight', 'creativeBrewing'):
+		for f in sorted((INSTANCE / 'development' / mod / 'src/main/resources/kubejs_startup').rglob('*.js')):
+			src = re.sub(r'^\s*//[^\n]*', '', f.read_text(encoding='utf-8'), flags=re.M)
+			for m in re.finditer(r'removedItems\.push\(([^()]*)\)', src):
+				arg = m.group(1)
+				keys = re.findall(r'global\.item\.(\w+)', arg)
+				out |= set(re.findall(r"'([a-z0-9_.-]+:[a-z0-9_/.-]+)'", arg))
+				loop = re.search(r'([\w.]*|\])\s*\.forEach\(\w+ => global\.$', src[:m.start()])
+				if loop and loop.group(1) == ']':
+					keys = re.findall(r"'(\w+)'", src[src.rindex('[', 0, loop.start()):loop.start()])
+				elif loop:
+					named = re.search(re.escape(loop.group(1)) + r'\s*=\s*(\[.*?)\.map\(', src, re.S)
+					keys = re.findall(r"'(\w+)'", named.group(1)) if named else []
+				ids = {key_val[k] for k in keys if k in key_val}
+				if not ids and "':" not in arg and ":" not in arg:
+					raise SystemExit(f'{f.relative_to(INSTANCE)}: removedItems.push({arg}) not understood (tools/pack_paths.py)')
+				out |= ids
+	return out
 
 
 NESTED_CACHE = INSTANCE / 'tools/.nested_jars'

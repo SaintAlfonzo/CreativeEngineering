@@ -578,14 +578,14 @@ global.CD.recipes(() => {
 	// Goal
 	// (Golden Type x0.25) -> 10 Meals/can
 	// 2 golden -> canned golden
-	// Copy effect with shorter duration (.25x)
+	// Copy effect with shorter duration (0.333x)
 	// Required honey additive
 
 	// Food- Hunger Points, Saturation
 
 	// All
 
-	// Meal = the golden food x0.25 (1 hunger for a golden apple), effects at 0.25x duration, 10 meals per can.
+	// Meal = the golden food x0.25 (1 hunger for a golden apple), effects at 0.333x duration, 10 meals per can.
 	// 2 golden foods + a honey bottle (returns the bottle). New cans: Canned Goods' own golden apple / carrot / notch apple
 	// cans add code effects on top of their food, so they are not reused. Generated: can_types.json, section golden.
 	canSection('golden')
@@ -612,7 +612,7 @@ global.CD.recipes(() => {
 	// (Cheese Wedge x1.25) sized meals, 4 Meals/can, processed cheese
 	// 4 wedges in the Cooking Pot, the empty can in the container slot
 
-	// Flaxen Cheese Wedge, Scarlet Cheese Wedge
+	// Flaxen, Scarlet, Chalky and Cyan Cheese Wedge, Goat Cheese Slice
 	canSection('dairy')
 
 	// ============================================================

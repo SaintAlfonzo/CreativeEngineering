@@ -4,7 +4,7 @@
 // Art: kubejs/assets/creativeengineering/textures/item/cheese_toast.png (MIT, More Delight; notice beside it).
 
 // Fast eating (16 ticks, like dried kelp) for every toast, plain and topped. Family rule: feature_writeup/food_families.md
-// (bread/slice and sandwich/toast, values). A new toast item has to be added to this list.
+// (bread/slice and sandwich, values). A new toast item has to be added to this list.
 global.fastToasts = ['toast', 'toast_with_chocolate', 'toast_with_egg', 'toast_with_glow_berries', 'toast_with_honey',
 	'toast_with_sweet_berries', 'caviar_toast', 'cheese_toast']
 

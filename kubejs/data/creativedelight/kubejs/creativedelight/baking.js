@@ -211,7 +211,7 @@ ServerEvents.recipes(e => {
 
 		//######################### Hand pies (baking sheet) #########################
 		// One-serving pies with a savory or odd filling: crust + the mod's own filling, oven only (food_families.md
-		// `pie/small`). The mods' grid recipes are swept.
+		// `pie/savory/small`, `pie/sweet/small`). The mods' grid recipes are swept.
 		var HAND_PIES = [ // G5 begin (family calls only)
 			['rottenpie', [n(i.cookedrottenham, 2), i.eggs]],                 // Hostile Delight (was + wheat)
 			['greenpie', [i.moss, i.turtle_egg, i.rottenham]],                // Hostile Delight (was the same, no crust)

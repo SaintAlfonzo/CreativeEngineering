@@ -4,6 +4,7 @@ minecraft:trident,metal,R8: sink and fireproof
 minecraft:armor_stand,heavy_wood,R7: sinks and burns
 minecraft:sea_lantern,crystal,prismarine family (R6)
 minecraft:target,packed,hay bale with redstone (R13)
+creativedelight:red_mushroom_cheese_wedge,food,"cheese, as the other wedges (its name holds mushroom)"
 minecraft:end_crystal,lavaproof,R31: vanilla lavaproof list
 minecraft:ghast_tear,ethereal,"R41: ethereal, skims and survives lava (was lavaproof: R31: vanilla lavaproof list)"
 minecraft:magma_cream,lavaproof,R31: vanilla lavaproof list
@@ -393,8 +394,6 @@ etched:album_cover,fiber,"R40: owner family, long-tail review"
 etched:blank_music_disc,metal,"R40: owner family, long-tail review (music disc or player)"
 etched:boombox,machine,"R40: owner family, long-tail review (music disc or player)"
 everycomp:hc/architects_palette/twisted_board,wood,"R40: owner family, long-tail review (board)"
-everycomp:hc/create_dd/rubber_board,wood,"R40: owner family, long-tail review (board)"
-everycomp:hc/create_dd/spirit_board,wood,"R40: owner family, long-tail review (board)"
 everycomp:hc/quark/ancient_board,wood,"R40: owner family, long-tail review (board)"
 explorerscompass:explorerscompass,metal,"R40: owner family, long-tail review (compass (R31))"
 exposure:aged_photograph,fiber,"R40: owner family, long-tail review (paper, like films and slides (R36))"

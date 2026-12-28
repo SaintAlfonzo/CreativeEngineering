@@ -91,10 +91,11 @@ global.flavor = {
 	ghost_pepper: { id: 'creativedelight:ghost_pepper', name: 'Ghost Pepper', item: i.ghost_pepper_powder, saturation: 2,
 		combines: ['sugar'], needs: 'vintagedelight', families: sweetPairFamilies.concat(meats), add: popcorn.concat(skewers),
 		remove: sweetPairRemove },
-	// Ice (food/seasoning #3 leftovers; owner ruling R26): Neapolitan's ice cubes in a cold drink, juices and sodas
+	// Ice (food/seasoning #3 leftovers; owner ruling R26): Neapolitan's ice cubes in a cold drink: juices,
+	// smoothies, lemonades and sodas
 	// (warm drinks, teas, coffees and milk drinks stay out). No overlay icon yet (art list).
 	ice: { id: 'creativedelight:ice', name: 'Ice', item: i.t_ice_cubes, saturation: 2, needs: 'neapolitan',
-		families: ['drink/juice', 'drink/soda'], add: [] },
+		families: ['drink/juice', 'drink/smoothie', 'drink/lemonade', 'drink/soda'], add: [] },
 	// Ender's Delight's crushed void pepper
 	void_pepper: { id: 'creativedelight:void_pepper', name: 'Void Pepper', item: i.crushed_voidpepper, // G5 (needs: its tag and crafts are skipped while endersadditions is off)
 		saturation: 2, needs: 'endersadditions', families: [], add: popcorn },

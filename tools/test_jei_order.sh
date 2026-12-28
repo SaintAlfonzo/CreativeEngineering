@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Offline check of the pack's JEI ingredient order (feature_writeup/jei_ordering.md 14): the real definition
 # (kubejs/startup_scripts/jei/) in the pack's Rhino with the real dicts, then Creative Compat's placement and sort key
-# (compat/jei/PackOrderTree) over every id of kubejs/exported. "list" prints what each section holds, per mod.
+# (compat/jei/PackOrderTree) over every id of kubejs/exported. "list" prints what each section holds, per mod;
+# "order" prints every ingredient in order with its node (tab-separated, to compare two orders).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; L="$HOME/.local/share/atlauncher/libraries"; C="$HOME/.gradle/caches/modules-2/files-2.1"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT

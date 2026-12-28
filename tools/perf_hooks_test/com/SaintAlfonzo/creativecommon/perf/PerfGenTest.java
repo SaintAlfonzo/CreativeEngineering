@@ -62,12 +62,16 @@ public class PerfGenTest {
 		PerfGen.refresh();
 		check(!PerfGen.biomes && !PerfGen.light && !PerfGen.deepNoise, "no recording: every T3 flag off");
 		Object src = new Object();
-		long t0 = System.nanoTime();
-		for (int i = 0; i < 2_000_000; i++) {
-			PerfGen.biomeStart(src);
-			PerfGen.biomeEnd(src);
+		// the fastest of 20 short batches: other programs slow some of them, a slow hook slows all of them
+		double offNs = Double.MAX_VALUE;
+		for (int batch = 0; batch < 20; batch++) {
+			long t0 = System.nanoTime();
+			for (int i = 0; i < 100_000; i++) {
+				PerfGen.biomeStart(src);
+				PerfGen.biomeEnd(src);
+			}
+			offNs = Math.min(offNs, (System.nanoTime() - t0) / 100_000.0);
 		}
-		double offNs = (System.nanoTime() - t0) / 2_000_000.0;
 		System.out.println(String.format("info biome hook pair with recording off: %.1f ns", offNs));
 		check(offNs < 50, "recording off: a hook pair costs a flag read (under 50 ns)");
 

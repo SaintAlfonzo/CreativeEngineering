@@ -125,11 +125,11 @@ An ingredient that fits two sections takes the first rule that applies.
 |---|---|---|---|---|---|
 | 1. Sorter: shared tree, fluid and multiblock entries, mod home, player options | `jei-ordering #13`, `#14`, `#17` | agent | 2026-12-25 | off-game only | none |
 | 2. All 34 sections in order, empty except mod homes and the older equipment lists; first preview | `jei/jei-ordering #2` | agent, then owner | 2026-12-25 | off-game only | owner preview (JO-20 to JO-22) |
-| 3. Fill gear, wood, resources, metal, nether, end | `jei/jei-ordering #2`, `#6` | agent | no | not run | none: fill in the current order, [plan_1.4.0_build.md](plan_1.4.0_build.md) B69 |
-| 4. Fill engineering, farming, food, environment, vegetation | `jei/jei-ordering #2` | agent | no | not run | step 2 |
-| 5. Fill earth, building sets, decor, train decor, oxidized, cosmetics | `jei/jei-ordering #2`, `jei-ordering #9` | agent | no | not run | step 2 |
-| 6. Potion and book sort modes; fill magic, potions, effects, bubbles, technical | `jei-ordering #15`, `#11`, `jei/jei-ordering #3` | agent | no | not run | step 1 |
-| 7. In-game preview of the whole order; rulings on sections, metals and tie-breaks | all | owner | no | not run | steps 3 to 6 |
+| 3. Fill gear, wood, resources, metal, nether, end | `jei/jei-ordering #2`, `#6` | agent | 2026-12-28 | off-game only | none |
+| 4. Fill engineering, farming, food, environment, vegetation | `jei/jei-ordering #2` | agent | 2026-12-28 | off-game only | none |
+| 5. Fill earth, building sets, decor, train decor, oxidized, cosmetics | `jei/jei-ordering #2`, `jei-ordering #9` | agent | 2026-12-28 | off-game only | none |
+| 6. Potion and book sort modes; fill magic, potions, effects, bubbles, technical | `jei-ordering #15`, `#11`, `jei/jei-ordering #3` | agent | 2026-12-28 | off-game only | none |
+| 7. In-game preview of the whole order; rulings on sections, metals and tie-breaks | all | owner | no | not run | none |
 
 Each fill step is checked off-game against the item dumps (ids exist, no conflicts) and by
 `python3 tools/jei_order_report.py` after a world join.
@@ -166,9 +166,19 @@ building set sections, so tags and section membership do not change. A changed v
 | G7 | Hats with a use (conductor caps, Botania cosmetics, flower crown, durian helmet) in cosmetics with the witch hats; Wardrobe's armor-slot clothing still in gear | hats: section 27; clothing: older list |
 | G8 | Inside a mod's home block: items, multiblocks, then fluids. Buckets and fluids pair up only where a list names them | R6 is written in lists |
 | G9 | Wood type order: Storage Delight's (vanilla, crimson, warped, bamboo), then modded woods. Color order: white to black, brown, then red to pink | orders already used in the pack |
+| G10 | Botania, SecurityCraft, Lightman's Currency, AE2, Create Deco and similar mods stay whole in their home; mana metals go to metal, Botania's two creative items to technical | mostly one mod's look; the owner can split them later |
+| G11 | Raw crops with their seeds, wild plant and crate in farming; cut and cooked produce in food | crops are looked up beside their seeds |
+| G12 | Doors, bars, sheet metal and cast iron follow all the metals | keeps each metal's ore to block run short |
+| G13 | Alex's Mobs foods by animal; spoiled food in a hazards group | no position given |
+| G14 | Locometal, smokestacks and Dave's train blocks in train decor | section 2 names train decor |
+| G15 | Beds, banners, skulls and seats in decor, furnishing | no position given |
+| G16 | Immersive Weathering's rusted iron in oxidized | same idea as copper |
+| G17 | Order inside the effect lists: vanilla first, then by mod | `jei-ordering #2` |
+| G18 | Maps in gear, vanilla | beside compass and clock |
 
 ## Running changes
 
+- 2026-12-28: steps 3 to 6 built with rules instead of long lists: [step7_results.md](todo/build_1_4_0/step7_results.md); guesses G10 to G18.
 - 2026-12-25: steps 1 and 2, the visibility split and the player options built and checked off-game
   (`tools/test_jei_order.sh`: 21240 ingredients of the dumps, every one placed, no conflicts). 18 listed ids of removed mods
   (Physics Gun, Rick's Portal Gun, Witch Mobility) left the equipment lists; `rose_gold_knife` was in two groups.

@@ -29,13 +29,14 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
  * Runs the pack's JEI order definition in the pack's own Rhino, then places and sorts every id of the dumps
- * (kubejs/exported) with {@link PackOrderTree}, as the client does. Usage: JeiOrderTest <instance root> [list]; list
- * prints each section's members per mod.
+ * (kubejs/exported) with {@link PackOrderTree}, as the client does. Usage: JeiOrderTest <instance root> [list|order];
+ * list prints each section's members per mod, order every ingredient with its place, in JEI's order.
  */
 public final class JeiOrderTest {
 
@@ -46,8 +47,8 @@ public final class JeiOrderTest {
 			"development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering/func/copper_families.js",
 			"development/creativeCompat/src/main/resources/kubejs_startup/creativecompat/func/jei_order.js",
 			"kubejs/startup_scripts/jei/mod_homes.js", "kubejs/startup_scripts/jei/frames.js", "kubejs/startup_scripts/jei/order.js", "tools/jei_order_test/collect.js"};
-	/** plan_jei_order.md section 2. */
-	private static final List<String> SECTIONS = List.of("gear", "guns", "arrows", "wood", "resources", "metal", "nether_materials",
+	/** plan_jei_order.md section 2, guns after arrows (B31). */
+	private static final List<String> SECTIONS = List.of("gear", "arrows", "guns", "wood", "resources", "metal", "nether_materials",
 			"end_materials", "pets", "music_discs", "exposure", "spawn_eggs", "bubbles", "utility", "engineering", "farming", "food",
 			"environment", "vegetation", "earth", "nether_earth", "end_earth", "building_sets", "decor", "train_decor", "oxidized",
 			"cosmetics", "simple_magic", "magic_mods", "botania", "flesh", "potions", "effects", "technical");
@@ -55,12 +56,16 @@ public final class JeiOrderTest {
 	/** The block table of Creative Frames, in JEI order. */
 	private static final String FRAMES = "development/creativeFrames/src/main/resources/creativeframes/blocks.json";
 
+	private static final Pattern GEN_JSON = Pattern.compile("global\\.genJson\\('(kubejs/[^']+)'\\)");
+
 	private static int failed;
 
 	public static void main(String[] args) throws Exception {
 		Path root = Path.of(args[0]);
+		long start = System.nanoTime();
 		JsonObject ran = JsonParser.parseString(runScripts(root)).getAsJsonObject();
-		packDefinition(root, ran, args.length > 1 && args[1].equals("list"));
+		System.out.println("      scripts ran in " + (System.nanoTime() - start) / 1_000_000 + " ms");
+		packDefinition(root, ran, args.length > 1 ? args[1] : "");
 		groupings(ran);
 		rules();
 		variants(root);
@@ -81,20 +86,29 @@ public final class JeiOrderTest {
 		Context cx = Context.enter();
 		ScriptableObject scope = cx.initStandardObjects();
 		Object out = null;
-		for (String script : SCRIPTS) out = cx.evaluateString(scope, Files.readString(root.resolve(script)), script, 1, null);
+		for (String script : SCRIPTS) {
+			String text = Files.readString(root.resolve(script));
+			// global.genJson (Creative Common func/gen_data.js) reads files through Java: hand the script the ones it names
+			for (Matcher m = GEN_JSON.matcher(text); m.find(); ) {
+				cx.evaluateString(scope, "genFiles['" + m.group(1) + "'] = " + Files.readString(root.resolve(m.group(1))), m.group(1), 1, null);
+			}
+			out = cx.evaluateString(scope, text, script, 1, null);
+		}
 		return String.valueOf(out);
 	}
 
 	// ---- the pack's definition over the dumps ----
 
-	private static void packDefinition(Path root, JsonObject ran, boolean list) throws Exception {
+	private static void packDefinition(Path root, JsonObject ran, String print) throws Exception {
 		JsonArray warnings = ran.getAsJsonArray("warnings");
 		check(warnings.isEmpty(), "definition loads without warnings " + warnings);
 		Definition def = Definition.parse(ran.get("definition").toString());
 		same(new ArrayList<>(def.root("item").children.keySet()), SECTIONS, "the plan's sections, in order");
 
 		Map<String, Set<ResourceLocation>> ids = dumpIds(root, def);
+		long start = System.nanoTime();
 		Map<String, Map<ResourceLocation, Set<ResourceLocation>>> tags = resolveTags(ran.getAsJsonObject("tags"), ids);
+		System.out.println("      tag patterns resolved in " + (System.nanoTime() - start) / 1_000_000 + " ms, definition " + ran.get("definition").toString().length() / 1024 + " KB");
 		Placements placed = Placements.build(def, (type, action) -> tags.getOrDefault(type, Map.of()).forEach(action));
 		same(placed.conflicts.stream().map(Arrays::toString).toList(), List.of(), "no id on two branches");
 		same(List.copyOf(placed.undefinedPaths), List.of(), "every tag path and home is a node");
@@ -131,7 +145,11 @@ public final class JeiOrderTest {
 		same(List.copyOf(homeless), List.of(), "every ingredient has a place");
 		same(order, SECTIONS.stream().filter(order::contains).toList(), "sorted list runs through the sections once, in order");
 		System.out.println("      " + sorted.size() + " ingredients; empty sections: " + SECTIONS.stream().filter(s -> !order.contains(s)).toList());
-		if (list) members.forEach((path, mods) -> System.out.println("      " + path + ": " + mods));
+		if (print.equals("order")) sorted.forEach(e -> {
+			Placement p = placed.placeOf(new TypedId(e.type(), e.id()));
+			System.out.println("order\t" + (p == null ? "(none)" : p.pathString() + (p.isHome() ? " (home)" : "")) + "\t" + new TypedId(e.type(), e.id()) + (e.tag() == null ? "" : e.tag().toString()));
+		});
+		if (print.equals("list")) members.forEach((path, mods) -> System.out.println("      " + path + ": " + mods));
 
 		List<String> names = sorted.stream().map(e -> new TypedId(e.type(), e.id()) + (e.tag() == null ? "" : e.tag().toString())).toList();
 		int buckets = names.indexOf("minecraft:water_bucket");
@@ -224,7 +242,10 @@ public final class JeiOrderTest {
 				String entry = call.get(2).getAsString();
 				Collection<ResourceLocation> hit;
 				if (entry.startsWith("@")) hit = ids.get(type).stream().filter(id -> id.getNamespace().equals(entry.substring(1))).toList();
-				else if (entry.startsWith("/")) hit = ids.get(type).stream().filter(id -> Pattern.compile(entry.substring(1, entry.length() - 1)).matcher(id.toString()).find()).toList();
+				else if (entry.startsWith("/")) {
+					Pattern pattern = Pattern.compile(entry.substring(1, entry.length() - 1));
+					hit = ids.get(type).stream().filter(id -> pattern.matcher(id.toString()).find()).toList();
+				}
 				else hit = ids.get(type).contains(new ResourceLocation(entry)) ? List.of(new ResourceLocation(entry)) : List.of();
 				if (call.get(0).getAsString().equals("add")) members.addAll(hit);
 				else members.removeAll(hit);

@@ -18,8 +18,10 @@ Writes four tables into feature_writeup/food_families.md (between the FAMILIES m
   3.3 no family        foods no family rule covers, and the items skipped on purpose
   3.4 members          every member of every family, each checked row ok / no / -
 
-Edit FAMILIES (criteria), classify() (membership, first match wins), NO_FAMILY and RULES (the rows and their
-checks). Cannable compliance reads each member's Want cell in feature_writeup/can_parity.md and the food slots
+Edit FAMILIES (criteria), classify() (membership, first match wins), FAMILY_OVERRIDE and NO_FAMILY (single foods, the
+owner's food_family_review.csv) and RULES (the rows and their checks). Meals are sorted by the meal_type column of
+feature_writeup/todo/food_drafts/meals.csv; one that is not on it goes to meal/other and is printed. Items the pack or
+Creative Delight and Creative Brewing scripts hide, and merged ones, are skipped. Cannable compliance reads each member's Want cell in feature_writeup/can_parity.md and the food slots
 of kubejs/generation_scripts/food/can_types.json.
 
 Also writes kubejs/generation_scripts/food/food_families.json: each family's own members (edible items and whole food
@@ -29,13 +31,15 @@ Creative Delight's creativedelight/flavor_tags.js turns into #creativedelight:fo
 
 Source data: kubejs/exported/food/{catalog,foods,food_blocks,recipes,placeable}.json (/dumpfood,
 /dumpplaceable), kubejs/exported/tags/item_tags.json (/dumptags item), food_types.json, placeable.json,
-can_types.json, item_dict.js, can_parity.md, Supplementaries soft fluids (mods/ jars + kubejs/data).
+can_types.json, item_dict.js, can_parity.md, meals.csv, Supplementaries soft fluids (mods/ jars + kubejs/data).
 
     python3 tools/food_families.py            write the generated block
     python3 tools/food_families.py --print    print it instead
     python3 tools/food_families.py --check    change nothing; exit 1 if the block is out of date or a food is unsorted
 """
 import argparse
+import csv
+import functools
 import json
 import re
 import statistics
@@ -54,6 +58,7 @@ TAGS = INSTANCE / 'kubejs/exported/tags/item_tags.json'
 TYPES = INSTANCE / 'kubejs/generation_scripts/food/food_types.json'
 PLACEABLE = INSTANCE / 'kubejs/generation_scripts/food/placeable.json'
 CAN_TYPES = INSTANCE / 'kubejs/generation_scripts/food/can_types.json'
+MEALS_CSV = INSTANCE / 'feature_writeup/todo/food_drafts/meals.csv'
 OUT_MD = INSTANCE / 'feature_writeup/food_families.md'
 OUT_JSON = INSTANCE / 'kubejs/generation_scripts/food/food_families.json'
 FRUIT_MD = INSTANCE / 'feature_writeup/fruit.md'
@@ -102,16 +107,23 @@ FAMILIES = OrderedDict([
 	('ingredient', ('Kitchen ingredient', 'Edible but made to go into other food, not to be eaten as a dish.')),
 	('ingredient/dough', ('Dough and batter', 'Unbaked dough, batter and crust, edible or not.')),
 	('ingredient/sauce', ('Sauce and fat', 'Sauces, oils and fats.')),
-	('ingredient/other', ('Other ingredient', 'Leaves, beans, pods, mash, mince, raw pasta and noodles for other recipes.')),
+	('ingredient/other', ('Other ingredient', 'Leaves, beans, pods, mash, mince, cooked rice, ice cubes, raw pasta and noodles for other recipes.')),
 	('preserve', ('Preserve', 'Fruit or vegetables kept in sugar, salt or brine.')),
 	('preserve/jam', ('Jam', 'Fruit boiled with sugar, in a jar or bottle.')),
 	('preserve/spread', ('Spread', 'A non-fruit spread in a jar (nut butter).')),
 	('preserve/pickle', ('Pickle', 'Vegetables fermented or pickled (kimchi, pickles).')),
 	('jello', ('Jello', 'A set gelatin dessert of one fruit (Fruits Delight jellos and the like).')),
-	('pie', ('Pie', 'A crust filled and baked; whole pies are blocks cut into slices.')),
-	('pie/whole', ('Whole pie', 'The placed block, eaten or cut in slices.')),
-	('pie/slice', ('Pie slice', 'One slice of a whole pie.')),
-	('pie/small', ('Tart and hand pie', 'A one-serving pie or tart sold as an item.')),
+	('pie', ('Pie', 'A crust filled and baked; whole pies are blocks cut into slices. Sweet and savory pies are two groups '
+					'(owner, 2026-12-26).')),
+	('pie/sweet', ('Sweet pie', 'Fruit, chocolate, nut, pumpkin, sweet potato and cheesecake pies.')),
+	('pie/sweet/whole', ('Whole sweet pie', 'The placed block, eaten or cut in slices.')),
+	('pie/sweet/slice', ('Sweet pie slice', 'One slice of a whole sweet pie.')),
+	('pie/sweet/small', ('Sweet tart and hand pie', 'A one-serving sweet pie or tart sold as an item.')),
+	('pie/savory', ('Savory pie', 'A pie with a mushroom, flower or sponge filling. Quiches keep their own family, pot pies and '
+								  'shepherd\'s pie are feasts, rotten pies hazards.')),
+	('pie/savory/whole', ('Whole savory pie', 'The placed block, eaten or cut in slices.')),
+	('pie/savory/slice', ('Savory pie slice', 'One slice of a whole savory pie.')),
+	('pie/savory/small', ('Savory hand pie', 'A one-serving savory pie sold as an item.')),
 	('cake', ('Cake', 'Sweet sponge with frosting; whole cakes are blocks cut into slices.')),
 	('cake/whole', ('Whole cake', 'The placed block, eaten or cut in slices.')),
 	('cake/slice', ('Cake slice', 'One slice of a whole cake.')),
@@ -137,12 +149,9 @@ FAMILIES = OrderedDict([
 	('frozen/ice_cream', ('Ice cream', 'Churned ice cream in a bowl.')),
 	('frozen/popsicle', ('Popsicle', 'Frozen juice, fruit or flavor on a stick (every popsicle, melon and cantaloupe to corn and ender).')),
 	('frozen/shaved_ice', ('Shaved ice', 'Shaved ice with a fruit flavour.')),
-	('sandwich', ('Sandwich', 'Fillings held in bread or a wrap, eaten by hand.')),
-	('sandwich/square', ('Square sandwich', 'Square bread slices around a filling (the sprite shows slices).')),
-	('sandwich/roll', ('Long roll sandwich', 'A long roll (whole bread) around a filling.')),
-	('sandwich/burger', ('Burger', 'A bun around a patty.')),
-	('sandwich/wrap', ('Wrap', 'A tortilla or leaf rolled or folded around a filling (wraps, tacos).')),
-	('sandwich/toast', ('Open toast', 'One slice of bread or toast with a topping.')),
+	('sandwich', ('Sandwich', 'Fillings in or on bread, eaten by hand: square, long roll, burger and open toast are one type '
+							  '(owner, 2026-12-26).')),
+	('sandwich/wrap', ('Wrap', 'A tortilla rolled or folded around a filling (wraps, tacos); its own type.')),
 	('skewer', ('Skewer', 'Pieces on a stick, eaten by hand; the stick is kept.')),
 	('roll', ('Roll and dumpling', 'A filling rolled or folded in a wrapper: sushi rolls, cabbage rolls, dumplings.')),
 	('stuffed', ('Stuffed vegetable', 'A vegetable hollowed and filled (stuffed potato, peppers).')),
@@ -155,21 +164,25 @@ FAMILIES = OrderedDict([
 	('lasagna', ('Lasagna', 'Layered pasta, sauce and cheese baked in a pan.')),
 	('lasagna/whole', ('Lasagna pan', 'The placed pan, served in portions.')),
 	('lasagna/serving', ('Lasagna serving', 'One portion of lasagna, from the pan or made on its own.')),
-	('snack', ('Snack', 'Fried or popped finger food: fries, chips, popcorn, nachos, crab sticks.')),
+	('snack', ('Snack', 'Fried or popped finger food and small bites: fries, chips, popcorn, nachos, crab bars, fried squid, chicken and mushrooms.')),
 	('salad', ('Salad', 'Raw or cold parts mixed in a bowl.')),
 	('soup', ('Soup', 'Liquid food in a bowl.')),
 	('soup/soup', ('Soup', 'Thin or blended soups and broths.')),
 	('soup/stew', ('Stew', 'Chunky stews, chilis and braises.')),
-	('meal', ('Bowl meal', 'A cooked dish of several parts in a bowl or on a plate.')),
-	('meal/rice', ('Rice dish', 'Rice as the base.')),
-	('meal/pasta', ('Pasta and noodles', 'Pasta or noodles as the base.')),
-	('meal/fried', ('Fried dish', 'Battered or deep-fried main.')),
-	('meal/plate', ('Plated meal', 'A main with sides (steak and potatoes, roasted vegetables).')),
+	('meal', ('Meal', 'A cooked dish of several parts in a bowl or on a plate that fits no other family, sorted by what it '
+					  'contains: meat first, then fish, vegetables, fruit (owner, 2026-12-27).')),
+	('meal/meat', ('Meat meal', 'A meal with meat.')),
+	('meal/fish', ('Fish meal', 'A meal with fish or seafood and no meat.')),
+	('meal/veggie', ('Vegetable meal', 'A meal of vegetables or fungi, with no meat or fish.')),
+	('meal/fruit', ('Fruit meal', 'A meal of fruit, with none of the others.')),
+	('meal/other', ('Other meal', 'A meal that fits none of the four, or that has no recipe to sort it by.')),
 	('feast', ('Feast', 'A placed block that serves several portions.')),
 	('feast/whole', ('Feast block', 'The placed block.')),
 	('feast/serving', ('Feast serving', 'One portion taken from a feast block.')),
 	('drink', ('Drink', 'Non-alcoholic drinks.')),
-	('drink/juice', ('Juice', 'Pressed fruit or vegetable juice, smoothies, lemonade.')),
+	('drink/juice', ('Juice', 'Pressed fruit or vegetable juice.')),
+	('drink/smoothie', ('Smoothie', 'Blended fruit, drunk cold.')),
+	('drink/lemonade', ('Lemonade', 'Lemonade, plain or flavored (owner, 2026-12-27).')),
 	('drink/tea', ('Tea', 'Leaves or flowers steeped in hot water.')),
 	('drink/coffee', ('Coffee', 'Coffee drinks.')),
 	('drink/milk', ('Milk drink', 'Milkshakes and hot chocolate.')),
@@ -177,7 +190,7 @@ FAMILIES = OrderedDict([
 	('drink/warm', ('Warm drink', 'Drunk warm: hot cocoa, warm apple cider (food/drinks #14).')),
 	('drink/other', ('Other drink', 'Honey, water and drinks that fit no other group.')),
 	('alcohol', ('Alcohol', 'Drinks that make you tipsy.')),
-	('alcohol/wine', ('Wine', 'Vinery barrel drinks: grape and fruit wines, ciders.')),
+	('alcohol/wine', ('Wine', 'Fermentation Barrel drinks: grape and fruit wines, ciders.')),
 	('alcohol/brew', ('Brew', 'Keg-fermented beer, ale, stout, mead, cider, rice wine.')),
 	('alcohol/spirit', ('Spirit', 'Distilled liquor (vodka, rum).')),
 	('alcohol/mixed', ('Mixed drink', 'Cocktails and nogs made from other drinks.')),
@@ -187,30 +200,48 @@ FAMILIES = OrderedDict([
 	('hazard', ('Hazard', 'Edible but harmful: rotten, poisonous, inedible things.')),
 ])
 
-# Sandwich bread shape by sprite: briefs/baking_baked-goods.md (baked-goods #9) audit. Ham and cheese takes
-# slices or bread; the zucchini sandwich was not in the audit (default: square).
-SQUARE_SANDWICH = {
-	'farmersdelight:bacon_sandwich', 'moredelight:egg_with_bacon_sandwich', 'moredelight:tomato_sandwich',
-	'delightful:nut_butter_and_jelly_sandwich', 'alexsdelight:bunfungus_sandwich', 'brewinandchewin:ham_and_cheese_sandwich',
-	'veggiesdelight:zucchini_sandwich',
-}
 # Renamed foods whose dump name still says the old one (renames take effect at the next /dumpall)
-FAMILY_OVERRIDE = {'oceanic_delight:sponge_cake': 'pie/whole', 'oceanic_delight:sponge_cake_slice': 'pie/slice',
-				   # Large Meals (plan_meals_rolls_bbq.md A2, A5): the pot pie is a feast, not a pie; plate meals
+FAMILY_OVERRIDE = {'oceanic_delight:sponge_cake': 'pie/savory/whole', 'oceanic_delight:sponge_cake_slice': 'pie/savory/slice',
+				   # Large Meals (plan_meals_rolls_bbq.md A2, A5): the pot pie is a feast, not a pie
 				   'largemeals:mushroom_pot_pie_block': 'feast/whole', 'largemeals:mushroom_pot_pie': 'feast/serving',
-				   'largemeals:cod_deluxe': 'meal/plate', 'largemeals:hearty_lunch': 'meal/plate',
-				   # Hostile's brownies, renamed Magma Gummy and Slime Gummy (largecontent/mod-additions #46, R5)
 				   # Golden by family only: no golden effects or values
 				   'hostiledelight:blazingapple': 'golden', 'hostiledelight:glowapple': 'golden',
 				   'miners_delight:copper_carrot': 'golden',
+				   # Hostile's brownies, renamed Magma Gummy and Slime Gummy (largecontent/mod-additions #46, R5)
 				   'hostiledelight:magmabrownie': 'candy/gummy', 'hostiledelight:slimebrownie': 'candy/gummy',
 				   # Gingerbread is a bread baked from gingerdough (baking/baked-goods #39, R9)
-				   'create_confectionery:gingerbread': 'bread/loaf'}
+				   'create_confectionery:gingerbread': 'bread/loaf',
+				   # The owner's sheet, food_family_review.csv (food-tuning #79)
+				   'minecraft:chorus_fruit': 'fruit/whole', 'alexsmobs:cosmic_cod': 'fish/raw',
+				   'quarkdelight:crab_bars': 'snack', 'delightful:wrapped_cantaloupe': 'snack',
+				   'hostiledelight:endersubstance': 'ingredient/other', 'neapolitan:ice_cubes': 'ingredient/other',
+				   'immersive_weathering:icicle': 'ingredient/other', 'alexsmobs:fish_oil': 'ingredient/sauce',
+				   'immersive_weathering:ice_sickle': 'frozen/popsicle', 'nethersdelight:magma_gelatin': 'dessert/other',
+				   'botania:mana_bottle': 'drink/other', 'berry_good:sweet_berry_meatballs': 'meat/cooked',
+				   # Out of the meal families (meals #75, plan_food_farming.md 4.15 R27)
+				   'biomancy:nutrient_bar': 'snack', 'oceanic_delight:fried_shrimp': 'snack',
+				   'oceansdelight:squid_rings': 'snack', 'oceansdelight:honey_fried_kelp': 'snack',
+				   'rusticdelight:fried_calamari': 'snack', 'rusticdelight:fried_chicken': 'snack',
+				   'rusticdelight:fried_mushrooms': 'snack', 'delightful:chunk_nugget': 'snack',
+				   'hearthandharvest:street_corn': 'snack', 'hearthandharvest:hot_dog': 'sandwich',
+				   'farmersdelight:cooked_rice': 'ingredient/other',
+				   # portions of a placed dish whose food type is meal
+				   'brewinandchewin:fiery_fondue': 'feast/serving', 'endersdelight:stuffed_shulker_bowl': 'feast/serving',
+				   'ends_delight:dragon_leg_with_sauce': 'feast/serving', 'oceanic_delight:bowl_of_paella': 'feast/serving',
+				   'oceanic_delight:plate_of_stuffed_pufferfish': 'feast/serving'}
 # Sweet or baked one-offs that fit no other family: the dessert catchall, ahead of the special-type no-family rule
 # Warm drinks (food/drinks #14, plan_food_batch_1119.md R11): by id, as the names alone would put the cider in drink/soda
 # and the cocoa (not a food before the rule) nowhere.
 WARM_DRINKS = {'farmersdelight:hot_cocoa', 'farmersrespite:strong_hot_cocoa', 'farmersdelight:apple_cider'}
 DESSERT_OTHER = {'botania:mana_cookie'}
+# Pies with a savory filling, whole, slice or hand pie (cakes-and-pies #6); every other pie is sweet
+SAVORY_PIES = {
+	'create_central_kitchen:truffle_pie', 'create_central_kitchen:truffle_pie_slice',
+	'oceanic_delight:sponge_cake', 'oceanic_delight:sponge_cake_slice', 'ends_delight:chorus_flower_pie',
+}
+# Meals whose recipe changed after meals.csv was filled in: the Spiked Tartare takes guardian fillets
+MEAL_TYPE = {'hostiledelight:guardiantartar': 'fish'}
+MEAL_KINDS = ('meat', 'fish', 'veggie', 'fruit', 'other')
 # Misc baked (baking/baked-goods #39, plan_owner_rows_1120.md R8): by id, ahead of the name rules that put them in
 # bread, pastry, candy, waffle and the dessert catchall.
 MISC_BAKED = {
@@ -225,12 +256,14 @@ MISC_BAKED = {
 UNSORTED = 'unsorted'
 NOFAM = 'nofamily'   # foods that fit no family: listed on their own, no rules
 SKIP = None
-# One-off foods that fit no family (closest family in the comment). special-type foods are added by type.
+# Foods that keep no family, by the owner's sheet (food_family_review.csv): id -> the closest family, or None. Foods of the
+# food type special that are neither here nor in FAMILY_OVERRIDE have none either.
 NO_FAMILY = {
-	'endersdelight:twisted_cereal': 'meal/plate', 'endersdelight:twisted_cereal_wood': 'meal/plate',
-	'quarkdelight:crab_bars': 'snack', 'berry_good:sweet_berry_meatballs': 'skewer',
-	# Barbeque's Delight cooked skewers are in the skewer family (dishes/meals #46: handheld +
-	# "skewer" in the name); the burnt skewer is in hazard by its type
+	'endersdelight:twisted_cereal': 'meal/other', 'endersdelight:twisted_cereal_wood': 'meal/other',
+	'quark:ancient_fruit': None, 'immersive_weathering:azalea_flowers': None, 'farmersdelight:dog_food': None,
+	'vintagedelight:ghost_charcoal': None, 'immersive_weathering:moss_clump': None, 'nethersdelight:propelpearl': None,
+	'alexsmobs:rainbow_jelly': None, 'cold_sweat:soul_sprout': None,
+	# Barbeque's Delight cooked skewers are in the skewer family; the burnt skewer is in hazard by its type
 }
 
 # Recipe type -> station label. Types not listed are shown by their id.
@@ -290,6 +323,17 @@ def has(n, *words):
 	return any(w in n for w in words)
 
 
+@functools.lru_cache(maxsize=None)
+def meal_sheet():
+	"""{food id: meat / fish / veggie / fruit / other} from the owner's meals sheet; 'NOT SORTED' rows are left out."""
+	with open(MEALS_CSV, newline='', encoding='utf-8') as f:
+		return {r['id']: r['meal_type'] for r in csv.DictReader(f) if r['meal_type'] in MEAL_KINDS}
+
+
+def pie_family(r, form):
+	return f"pie/{'savory' if r['id'] in SAVORY_PIES else 'sweet'}/{form}"
+
+
 def classify(r):
 	"""r: dict with id, n (lowercase name), p (id path), t (food type or ''), mod, whole (block form)."""
 	n, p, t, mod = r['n'], r['p'], r['t'], r['mod']
@@ -316,7 +360,7 @@ def classify(r):
 		if has(n, 'cake') and not has(n, 'turnip'):
 			return 'cake/whole'
 		if has(n, 'pie') and not has(n, 'shepherd'):
-			return 'pie/whole'
+			return pie_family(r, 'whole')
 		return 'feast/whole'
 	if t == 'canned':
 		return 'can'
@@ -347,19 +391,23 @@ def classify(r):
 	if t == 'drink/alcohol':
 		if has(n, 'wodka', 'vodka', 'rum'):
 			return 'alcohol/spirit'
-		if has(n, 'bloody mary', 'grog', 'nog', 'grenadine', 'salty folly', 'withering dross', 'special mixture'):
+		if has(n, 'bloody mary', 'grog', 'nog', 'grenadine', 'salty folly', 'withering dross'):
 			return 'alcohol/mixed'
 		if mod == 'vinery' or (has(n, 'wine') and mod != 'brewinandchewin'):
 			return 'alcohol/wine'
 		return 'alcohol/brew'
 	if t == 'drink':
+		if has(n, 'smoothie'):
+			return 'drink/smoothie'
+		if has(n, 'lemonade'):
+			return 'drink/lemonade'
 		if has(n, 'milkshake', 'hot chocolate', 'chocolate milk'):
 			return 'drink/milk'
 		if has(n, 'coffee', 'cloud latte'):
 			return 'drink/coffee'
 		if has(n, 'tea', 'latte'):
 			return 'drink/tea'
-		if has(n, 'juice', 'smoothie', 'lemonade', 'nectar', 'bellini'):
+		if has(n, 'juice', 'nectar'):
 			return 'drink/juice'
 		if has(n, 'soda', 'cola', 'cider'):
 			return 'drink/soda'
@@ -393,9 +441,9 @@ def classify(r):
 	if has(n, 'lasagna'):
 		return 'lasagna/serving'
 	if re.search(r'\bpie\b', n):
-		return 'pie/slice' if has(n, 'slice') else 'pie/small'
+		return pie_family(r, 'slice' if has(n, 'slice') else 'small')
 	if has(n, 'tart') and not has(n, 'tartar'):   # Spiked Tartare is a fish dish
-		return 'pie/small'
+		return pie_family(r, 'small')
 	if has(n, 'brownie'):
 		return 'dessert/brownie'
 	if has(n, 'custard', 'pudding', 'glowgurt'):
@@ -422,7 +470,7 @@ def classify(r):
 		if has(n, 'eclair', 'beignet', 'scone'):
 			return 'dessert/pastry'
 		if has(n, 'toast with'):
-			return 'sandwich/toast'
+			return 'sandwich'
 		if has(n, 'bar of', 'chocolate bar', 'mint chocolate', 'chocolate fingers'):
 			return 'candy/bar'
 		if has(n, 'apple', 'berries', 'strawberries', 'walnut', 'pear with'):
@@ -430,12 +478,8 @@ def classify(r):
 		return 'candy/piece'
 	if has(n, 'scone', 'eclair', 'beignet', 'adzuki bun'):
 		return 'dessert/pastry'
-	if has(n, 'toast with', 'bruschetta', 'jelly bread', 'caviar toast'):
-		return 'sandwich/toast'
-	if has(n, 'burger'):
-		return 'sandwich/burger'
-	if has(n, 'sandwich'):
-		return 'sandwich/square' if r['id'] in SQUARE_SANDWICH else 'sandwich/roll'
+	if has(n, 'toast with', 'bruschetta', 'jelly bread', 'caviar toast', 'cheese toast', 'burger', 'sandwich'):
+		return 'sandwich'
 	if has(n, 'wrap', 'taco', 'fajita'):
 		return 'sandwich/wrap'
 	# 'barbecue stick': End's and Miner's sticks before their Skewer renames reach the dump (plan_meals_rolls_bbq.md C5)
@@ -457,13 +501,7 @@ def classify(r):
 			and not t.startswith(('raw/', 'cooked/'))):
 		return 'egg/dish'
 	if t in ('meal', 'handheld'):
-		if has(n, 'rice', 'paella'):
-			return 'meal/rice'
-		if has(n, 'pasta', 'noodle'):
-			return 'meal/pasta'
-		if has(n, 'fried', 'chips', 'tempura', 'nugget', 'squid rings'):
-			return 'meal/fried'
-		return 'meal/plate'
+		return 'meal/' + (MEAL_TYPE.get(r['id']) or meal_sheet().get(r['id']) or 'other')
 
 	# Base produce by food type.
 	if t == 'raw/fruit':
@@ -483,8 +521,6 @@ def classify(r):
 			return 'fruit/slice'
 		return 'veggie/raw_cut'
 	if t == 'cooked/veggie':
-		if has(n, 'cooked rice'):
-			return 'meal/rice'
 		return 'veggie/cooked'
 	if t == 'cooked/veggie/sliced':
 		return 'veggie/cooked_cut'
@@ -735,6 +771,11 @@ is_cake = lambda m: m.name_has('cake')
 trio = lambda m: all(m.at(s) for s in TRIO)
 board = lambda m: m.at('Cutting Board')
 gathered = lambda m: None
+LOAF, SLICE, TOAST = 'sandwich_loaf', 'moredelight:bread_slice', 'moredelight:toast'
+is_toast = lambda m: m.name_has('toast', 'bruschetta')   # the open toasts of the sandwich family
+# made in the grid from toast itself, not from a slot that a plain slice fits too
+from_toast = lambda m: any(r['st'] == 'Crafting' and TOAST in r['ins'] and SLICE not in r['ins'] for r in m.recs)
+assembled = lambda m: m.at('Sequenced assembly')   # the dump lists no inputs of an assembly
 CAN = 'can'          # can field marker: compliance comes from the can parity worksheet Want cell
 PLACE_ANY = {'block', 'sneak', 'placed', 'plate', 'small_plate', 'coaster', 'jar'}
 
@@ -760,6 +801,7 @@ OV = '[oven.md](oven.md) 2.6'
 RCK = '[recipes_cooking.md](recipes_cooking.md)'
 PF = '[placeable_food.md](placeable_food.md) 1'
 TD = '[TODO](todo/todo.csv)'
+FP = '[plan_food_farming.md](plan_food_farming.md)'
 PANCAKE_SRC = 'owner 2026-11-02 ([TODO](todo/todo.csv) merges/baking #2, dishes/meals #12; 4.7)'
 
 
@@ -768,11 +810,26 @@ def T(*rows):
 	return TD + ' ' + ', '.join(rows)
 
 
+def F15(*r):
+	"""Source cell for the family rulings of 2026-12-26, e.g. F15('R6', 'R7')."""
+	return FP + ' 4.15 ' + ', '.join(r)
+
+
 AL = '[alcohol.md](alcohol.md) 11'
 OWN = 'owner 2026-10-25 (4.2 D1)'
 PLACE_PRODUCE = 'Placeable: at least on a coaster (every raw or cooked produce food, egg and cheese is in the coaster tag; one without its own coaster model is drawn flat)'
+PLACE_ALL = P('Every food family is placeable; which placement each group gets is decided in the display delight plan',
+			  F15('R2', 'R18'), placed_any)
 MD = '[more_delight.md](more_delight.md) 2.3'
-BG9 = '[TODO](todo/todo.csv) baking/baked-goods #9, [brief](briefs/baking_baked-goods.md)'
+
+# rows of both pie groups (plan_food_farming.md 4.15 R27)
+PIE_WHOLE = [R('No other recipe (every other mod\'s pie recipe removed)', OV,
+			   lambda m: m.only('Oven', 'Crafting', 'Sequenced assembly')),
+			 P('Sequenced assembly for every pie', TD + ' baked-goods #4', assembled),
+			 P('No shapeless recipe turns a pie into a crust (none found 2026-10-24; check in JEI)',
+			   T('baking/baked-goods #24'))]
+SLICED = R('Cutting Board: the whole one -> slices; slices can also be taken from the placed block', F15('R15', 'R21'), board)
+PIE_SLICE = dict(recipe=[SLICED])
 
 RULES = {
 	# ---- produce and protein
@@ -802,7 +859,8 @@ RULES = {
 			   'bacon and exotic meats not canned)', CP, CAN)],
 		place=[R(PLACE_PRODUCE, OWN, placed_any)],
 		recipe=[R('none: dropped', OWN, gathered),
-				P('Patties become their own food type (recipes, which foods open)', T('dishes/meals #14')),
+				R('Every cooked patty, meat or vegetable, is in the tag `#creativedelight:patty`; burgers, the burrito and pasta '
+				  'with meatballs take any of them', FP + ' 4.16; ' + T('dishes/meals #14')),
 				R('Unused meats (venison, goat) are removed items; Abnormals Delight\'s duck line takes Untitled Duck Mod\'s '
 				  'raw duck', T('food/types-and-tuning #10'))]),
 	'meat/raw_cut': dict(recipe=[R('Cutting Board: raw cut -> pieces; a seasoned cut is crafted from its raw meat (mint '
@@ -839,8 +897,8 @@ RULES = {
 		recipe=[R('Pot meal rule: Cooking Pot, plus a heatless `_manual_only` shapeless craft from cooked forms '
 				  '(one more main ingredient)', RCK + ' heatless meal rule',
 				  lambda m: m.manual_craft() if m.at('Cooking Pot') else None),
-				P('Veggie omelette: the omelette ingredient swapped for tomato, beetroot, any bell pepper or ghost pepper '
-				  '(exact recipe open)', T('dishes/meals #24'))]),
+				R('Veggie omelette: the omelette with tomato, beetroot or any pepper as its vegetable', FP + ' 4.16; '
+				  + T('dishes/meals #24'))]),
 	'dairy': dict(
 		can=[R('Cheese wedges, 4 per can in the Cooking Pot, x1.25 x 4 servings (can parity 2.20)', CP, CAN)],
 		place=[R(PLACE_PRODUCE, OWN, placed_any)],
@@ -851,19 +909,27 @@ RULES = {
 	# ---- bread and kitchen
 	'bread': dict(
 		can=[R('x2 x 4 servings, 6 bread; slices, toast, tortilla and scones not canned (can parity 2.9)', CP, CAN)],
-		place=[D('none required')],
+		place=[PLACE_ALL],
 		recipe=[R('Bread only: dough block smoked into a bread block, sawed or knifed into 16 bread', RCK + ' 2.1',
 				  only_if(lambda m: m.id == 'minecraft:bread', lambda m: m.at(('Mechanical Saw', 'Cutting Board')))),
-				D('Smoker + Furnace + Campfire: the dough', only_if(lambda m: m.id != 'minecraft:bread', trio)),
+				R('Smoker + Furnace + Campfire: the dough', F15('R1'), only_if(lambda m: m.id != 'minecraft:bread', trio)),
+				R('Every dough block smokes into its bread block', F15('R3')),
+				P('A placed dough block turns to bread in front of a smoking fan and burns in front of a smelting fan', F15('R4')),
 				P('Bread block cut to a crustless bread block (standard slab recipe)', T('baking/baked-goods #10'))]),
-	'bread/slice': dict(recipe=[D('Cutting Board: the loaf -> slices; toast = slice in the trio',
-								  lambda m: m.at('Cutting Board') or trio(m)),
-								P('Honeycomb spreads on toast', T('dishes/ingredients #22'))],
+	'bread/loaf': dict(recipe=[
+		R('Smoker + Furnace + Campfire: the dough', F15('R1'), only_if(lambda m: m.id != 'minecraft:bread', trio)),
+		R('Every standard loaf (all but gingerbread) is cut into bread slices', F15('R5'), only_if(
+			lambda m: not m.name_has('gingerbread'),
+			lambda m: any(r['st'] == 'Cutting Board' and SLICE in r['outs'] for r in m.uses))),
+		P('A slice of its own per loaf, able to carry a flavor, all toasting to Toast', F15('R5'))]),
+	'bread/slice': dict(recipe=[R('Cutting Board: the loaf -> slices; toast is a slice cooked in the Smoker, Furnace or Campfire',
+								  F15('R5'), lambda m: m.at('Cutting Board') or trio(m)),
+								R('Honeycomb spreads on toast', T('dishes/ingredients #22'))],
 						values=[R('Every toast eats fast (16 ticks, like dried kelp); CD moredelight/toast.js', MD, only_if(lambda m: m.name_has('toast'), lambda m: bool(m.food) and bool(m.food.get('fast'))))]),
 	'ingredient': dict(
 		can=[R('Per item, can parity 2.26 (Canned Dough: 8 dough, not edible; tomato sauce in the preserve section)',
 			   CP, CAN)],
-		place=[D('none required')],
+		place=[PLACE_ALL],
 		recipe=[R('One flour and one dough (Create\'s) in every recipe that takes them', RCK + ' 2.1'),
 				R('Pie crust: 3 flour + egg + milk, or 3 dough + milk, manual craft -> 3', OV,
 				  only_if(lambda m: m.id == 'farmersdelight:pie_crust', lambda m: m.at('Crafting'))),
@@ -883,69 +949,67 @@ RULES = {
 	'preserve': dict(
 		can=[R('Jams and sauces not canned (precedent); preserve section x1 x 4 (tomato sauce); per item, can parity 2.21',
 			   CP, CAN)],
-		place=[D('none required')],
-		recipe=[D('Cooking Pot: fruit + sugar in a jar (Mixer mirrors it)', lambda m: m.at('Cooking Pot'))]),
+		place=[PLACE_ALL],
+		recipe=[D('see subfamilies')]),
 	'preserve/jam': dict(place=[R('Own block, while sneaking (Fruits Delight jams)', PF,
 								  only_if(lambda m: m.row['mod'] == 'fruitsdelight', placed_on('sneak')))],
-						 recipe=[D('Cooking Pot: fruit + sugar in a jar (Mixer mirrors it)', lambda m: m.at('Cooking Pot')),
+						 recipe=[R('Cooking Pot: fruit + sugar in a jar (Mixer mirrors it)', F15('R16'), lambda m: m.at('Cooking Pot')),
 								 R('Every jam cooks 400 ticks in the Cooking Pot (Fruits Delight 200 raised)', 'owner, 2026-11-04'),
 								 P('Pot recipe: 4 fruit + 1 sugar + 1 lemon slice -> 2 jam', T('dishes/jams #2')),
 								 P('One jam item (Fruits Delight) and one jam block (Vintage Delight), always a mason jar '
 								   'recoloured to the jam; recipes take jam, never bottled jam or jelly',
 								   T('dishes/jams #1', 'dishes/jams #3'))]),
-	'preserve/spread': dict(recipe=[D('Cooking Pot: fruit + sugar in a jar (Mixer mirrors it)', lambda m: m.at('Cooking Pot')),
+	'preserve/spread': dict(recipe=[R('Cooking Pot: the filling + sugar in a jar (Mixer mirrors it)', F15('R16'), lambda m: m.at('Cooking Pot')),
 									P('Nut butter and nut mash merge into one item', T('dishes/jams #5'))]),
 	'preserve/pickle': dict(recipe=[
-		D('Keg: vegetable + salt / brine', lambda m: m.at('Keg')),
+		R('Each pickle keeps its present recipe; the jar recipes are reviewed later', F15('R17')),
+		P('Keg: vegetable + salt or brine, beside the present recipe', F15('R17'), lambda m: m.at('Keg')),
 		P('Recipes take real pickles only (not Brewin\'s pickled pickles or raw sea pickles); a Pickled Sea Pickle without honey',
 		  T('dishes/pickles-and-ferments #1', 'dishes/pickles-and-ferments #2')),
-		P('Enzymes from crushed or milled mushrooms', T('dishes/pickles-and-ferments #5')),
+		R('Enzymes from any mushroom', FP + ' 4.16; ' + T('dishes/pickles-and-ferments #5')),
 		P('Kimchi: Vintage Delight\'s, any pickleable vegetable as the base', T('dishes/pickles-and-ferments #8')),
 		P('Century egg takes a pickled egg', T('dishes/pickles-and-ferments #9'))]),
 	# ---- sweets
 	'jello': dict(
 		can=[R('Desserts section x1.25 x 8, + sugar; per item, can parity 2.22', CP, CAN)],
-		place=[D('Display Delight placed', placed_on('placed'))],
-		recipe=[D('Crafting: jam + gelatin in a bowl (Spout mirrors it)', lambda m: m.at('Crafting'))],
+		place=[PLACE_ALL],
+		recipe=[R('Crafting: jam + gelatin in a bowl (Spout mirrors it)', F15('R16'), lambda m: m.at('Crafting'))],
 		values=[P('Stack: bowl foods including jello 32', T('food/stack-sizes #1'))]),
 	'pie': dict(
 		can=[R('4 slices -> 1 filling can (4 slice-sized servings); crust + full can -> the whole pie; tart cans are pie '
 			   'fillings (can parity 2.13)', CP, CAN)],
-		place=[D('none required')],
+		place=[PLACE_ALL],
 		recipe=[D('see subfamilies')]),
-	'pie/whole': dict(
+	'pie/sweet/whole': dict(
 		place=[R('Own block', PF, placed_on('block', 'sneak'))],
 		recipe=[R('Oven (pie tin): pie crust + 2 fruit + 2 sugar (honey allowed)', OV,
 				  lambda m: m.at('Oven', ['pie_crust'])),
-				R('Oven or Crafting: pie crust + a full can of its filling (all but durian, pineapple, sponge and End\'s chorus '
+				R('Oven or Crafting: pie crust + a full can of its filling (all but durian, pineapple and End\'s chorus '
 				  'fruit pie: Ender\'s chorus pie owns the chorus filling can)', OV,
-				  only_if(lambda m: m.id not in ('ends_delight:chorus_fruit_pie', 'oceanic_delight:sponge_cake'),
+				  only_if(lambda m: m.id != 'ends_delight:chorus_fruit_pie',
 						  lambda m: m.at(('Oven', 'Crafting'), ['pie_crust'], ['canned_']))),
-				R('No other recipe (every other mod\'s pie recipe removed)', OV,
-				  lambda m: m.only('Oven', 'Crafting', 'Sequenced assembly')),
-				P('Sequenced assembly for every pie', TD + ' baked-goods #4', lambda m: m.at('Sequenced assembly')),
-				P('No shapeless recipe turns a pie into a crust (none found 2026-10-24; check in JEI)',
-				  T('baking/baked-goods #24')),
+				*PIE_WHOLE,
 				P('Durian and pineapple pies: a 4-slice placed pie, or a non-pie item with its own name, recipe and can',
 				  T('baking/baked-goods #12')),
-				P('Cherry pie: an item placing `create_central_kitchen:cherry_pie`; crust + 2 cherries + 2 sugar, knife to 4 '
-				  'slices, a filling can', T('baking/baked-goods #13'))]),
-	'pie/slice': dict(
-		place=[D('Small Food Plate', placed_on('small_plate'))],
-		recipe=[D('Cutting Board: whole pie -> slices', board),
-				P('Slices whose whole pie is from a mod not in the pack: add the pie or hide the slice, per slice',
-				  T('baking/baked-goods #14'))]),
-	'pie/small': dict(
+				R('Whole Cherry and Blueberry Pies: 4 slices each', T('baking/baked-goods #13', 'baking/baked-goods #14'))]),
+	'pie/savory/whole': dict(
+		place=[R('Own block', PF, placed_on('block', 'sneak'))],
+		recipe=[R('Oven (pie tin): pie crust + its own filling; no filling can needed', OV,
+				  lambda m: m.at('Oven', ['pie_crust'])),
+				*PIE_WHOLE]),
+	'pie/sweet/slice': PIE_SLICE,
+	'pie/savory/slice': PIE_SLICE,
+	'pie/sweet/small': dict(
 		recipe=[R('Tarts: Oven (baking sheet): fruit + pie crust + egg + sugar + milk -> 2', OV,
 				  only_if(lambda m: m.name_has('tart'), lambda m: m.at('Oven', ['pie_crust']))),
-				R('Hand pies: Oven only (baking sheet): pie crust + the filling -> 1 (CD handPieBake)', OV,
-				  only_if(lambda m: not m.name_has('tart') and m.id not in ('fruitsdelight:durian_pie', 'fruitsdelight:pineapple_pie'),
-						  lambda m: m.at('Oven', ['pie_crust']) and m.only('Oven'))),
 				P('Every tart becomes a pie (renamed, retextured)', TD + ' baked-goods #6',
 				  only_if(lambda m: m.name_has('tart'), lambda m: False))]),
+	'pie/savory/small': dict(
+		recipe=[R('Hand pies: Oven only (baking sheet): pie crust + the filling -> 1 (CD handPieBake)', OV,
+				  lambda m: m.at('Oven', ['pie_crust']) and m.only('Oven'))]),
 	'cake': dict(
 		can=[R('1 cake, or 4 slices + sugar or honey -> 4 fast servings of 1.75 slices (can parity 2.23)', CP, CAN)],
-		place=[D('none required')],
+		place=[PLACE_ALL],
 		recipe=[D('see subfamilies')]),
 	'cake/whole': dict(
 		place=[R('Own block', PF, placed_on('block', 'sneak'))],
@@ -964,7 +1028,7 @@ RULES = {
 	'cake/slice': dict(
 		place=[P('All slices placeable (method not stated; proposal: Small Food Plate)', TD + ' baked-goods #5',
 				 placed_on('small_plate'))],
-		recipe=[D('Cutting Board: whole cake -> slices', board),
+		recipe=[SLICED,
 				P('Unobtainable slices (7 Central Kitchen, its pumpkin pie slice, 6 Delightful) audited and removed',
 				  T('baking/baked-goods #5'))]),
 	'cake/muffin': dict(
@@ -976,7 +1040,7 @@ RULES = {
 				  T('baking/baked-goods #2'))]),
 	'cookie': dict(
 		can=[R('x2 x 5 fast servings, 8 cookies or 6 + sugar (can parity 2.5)', CP, CAN)],
-		place=[D('Supplementaries jar (`#supplementaries:cookies`)', placed_on('jar'))],
+		place=[PLACE_ALL],
 		recipe=[R('Oven only (baking sheet): cookie dough + 2 flavor -> 12', OV,
 				  lambda m: m.at('Oven', ['cookie_dough'])),
 				R('No other recipe', OV, lambda m: m.only('Oven')),
@@ -986,25 +1050,26 @@ RULES = {
 				  T('baking/baked-goods #22', 'baking/baked-goods #15'))]),
 	'dessert': dict(
 		can=[R('Per item, can parity 2.24 (sweets)', CP, CAN)],
-		place=[D('Food Plate', placed_on('plate'))],
-		recipe=[D('Oven for the plain bake; toppings by Spout', lambda m: m.at('Spout') or m.at('Oven')),
+		place=[PLACE_ALL],
+		recipe=[R('Oven for the baked base (the untopped bake); toppings by Spout', F15('R28'), lambda m: m.at('Spout') or m.at('Oven')),
 				P('More waffle recipes and uses', T('baking/baked-goods #6')),
 				D('A dessert can get its own cookware or recipe treatment (a mold, a griddle, a press), not the cookie, cake or '
 				  'pie shape; Gingerbread is the first (Create Confectionery\'s gingerdough: furnace, smoker); the Gingerbread Man stays a cookie')]),
 	'candy': dict(
 		can=[R('Per item, can parity 2.24 (sweets)', CP, CAN)],
-		place=[D('Supplementaries jar', placed_on('jar'))],
-		recipe=[D('Spout: coating or filling (chocolate, caramel, honey) over the base', lambda m: m.at('Spout')),
+		place=[PLACE_ALL],
+		recipe=[R('Spout: coating or filling (chocolate, caramel, honey) over the base', F15('R26'), lambda m: m.at('Spout')),
+				R('Cooking Pot: a candy and its topping melted together top it too', F15('R26')),
 				P('Gummies for most fruits (slime balls and kelp allowed): a manual craft plus a more efficient pot / Create '
 				  'craft', T('baking/sweets #1')),
 				P('4 or 5 more rock candy variants from corundum; rose quartz kept', T('baking/sweets #2'))]),
 	'candy/gummy': dict(
-		recipe=[D('Today each gummy keeps its mod\'s recipe (food_families.md 4.8 lists the six patterns)'),
+		recipe=[R('Each gummy keeps its mod\'s recipe until they are unified (food_families.md 4.8 lists the six patterns)', F15('R26')),
 				P('One gummy recipe pattern for every gummy, applied later (owner, 2026-11-20)', T('baking/sweets #1'))]),
-	'candy/bar': dict(recipe=[D('Press + Basin: the fluid into a bar', lambda m: m.at('Press + Basin'))]),
+	'candy/bar': dict(recipe=[R('Press + Basin: the fluid into a bar', F15('R26'), lambda m: m.at('Press + Basin'))]),
 	'frozen': dict(
 		can=[R('Desserts section x1.25 x 8, + sugar; per item, can parity 2.22', CP, CAN)],
-		place=[D('Display Delight placed (ice cream), Food Plate (popsicles)', placed_on('placed', 'plate'))],
+		place=[PLACE_ALL],
 		recipe=[R('Every ice food takes `#forge:ice_cubes`', RCK + ' 2.1', lambda m: m.at({r['st'] for r in m.recs}, ['#forge:ice_cubes', 'ice_cubes'])),
 				P('Ice cream: unified recipes, a fluid per flavor with mixing recipes, bowl spouting, an ice cream block per '
 				  'flavor (BlockRunner: sticky, sinks in); Truffle Ice Cream joins as a flavor', T('baking/sweets #4')),
@@ -1020,125 +1085,112 @@ RULES = {
 				P('Cooking Pot for the Supplementaries Pancake (3 batter + 2 sugar + 1 egg -> 4)', T('merges/baking #1')),
 				P('Coverings recoloured to the jam color', T('dishes/meals #37'))]),
 	'dessert/brownie': dict(
-		place=[D('Tray: own block (cut into brownies)', only_if(lambda m: m.row['whole'], placed_on('block', 'sneak')))],
-		recipe=[D('Oven: the tray (cake pan); Cutting Board: tray -> brownies',
+		place=[PLACE_ALL],
+		recipe=[R('Oven: the tray (cake pan); Cutting Board: tray -> brownies', F15('R28'),
 				  lambda m: m.at('Cutting Board') if not m.row['whole'] else m.at('Oven'))]),
 	'dessert/pudding': dict(
 		can=[R('Desserts section x1.25 x 8, + sugar; per item, can parity 2.22', CP, CAN)],
-		place=[D('Display Delight placed', placed_on('placed'))],
-		recipe=[D('Bowl puddings: Cooking Pot (Mixer mirrors it); fig pudding: Oven, cut on the board',
+		place=[PLACE_ALL],
+		recipe=[R('Bowl puddings: Cooking Pot (Mixer mirrors it); fig pudding: Oven, cut on the board', F15('R28'),
 				  lambda m: m.at('Cooking Pot') if not m.name_has('fig') else (m.at('Cutting Board') or m.at('Oven')))]),
 	# ---- hand food
 	'sandwich': dict(
 		can=[R('Handhelds never canned (precedent); per item, can parity 2.25', CP, CAN)],
-		place=[D('Food Plate', placed_on('plate'))],
-		recipe=[D('Shaped crafting (no shapeless) + one sequenced assembly, as the burgers',
-				  lambda m: m.no_shapeless() and m.at('Sequenced assembly'))]),
-	'sandwich/burger': dict(
-		recipe=[R('Shaped only: toppings top, patty middle, bread bottom', RCK + ' 2.1', lambda m: m.no_shapeless()),
-				R('Takes any `#forge:bread`', RCK + ' 2.1', lambda m: m.at('Crafting', ['#forge:bread'])),
-				R('One sequenced assembly each', RCK + ' 2.1', lambda m: m.at('Sequenced assembly')),
-				P('A bun (new item `burger_bun`, oven / smoker / knife on bread) in place of bread; Kangaroo Burger '
-				  'shows a long roll and keeps bread', BG9,
-				  only_if(lambda m: not m.name_has('kangaroo'), lambda m: m.at(('Crafting', 'Sequenced assembly'),
-																			  ['burger_bun']))),
-				P('Fermented garlic and onion accepted in place of the raw ones in burgers', T('dishes/meals #29'))]),
-	'sandwich/square': dict(recipe=[
-		P('Nut butter sandwich: more jam options, square bread only', T('dishes/meals #31')),
-		P('2 bread slices (`#forge:bread_slices`, toast counts) in place of bread', BG9,
-		  lambda m: m.at(('Crafting', 'Sequenced assembly'), ['bread_slice'])),
-		D('Shaped crafting (no shapeless) + one sequenced assembly, as the burgers',
-		  lambda m: m.no_shapeless() and m.at('Sequenced assembly'))]),
-	'sandwich/roll': dict(recipe=[
-		P('Whole bread (`#forge:bread`), kept', BG9, lambda m: m.at(('Crafting', 'Sequenced assembly'), ['#forge:bread',
-																										 'minecraft:bread'])),
-		D('Shaped crafting (no shapeless) + one sequenced assembly, as the burgers',
-		  lambda m: m.no_shapeless() and m.at('Sequenced assembly'))]),
+		place=[PLACE_ALL],
+		recipe=[R('Shaped, any bread: a loaf in the bottom center, or slices or toast in the top and bottom center; the '
+				  'fillings take the middle row first, then the upper and lower slots', F15('R6'),
+				  only_if(lambda m: not is_toast(m), lambda m: m.no_shapeless() and m.at('Crafting', [LOAF, SLICE]))),
+				R('One sequenced assembly: starts with a loaf, or starts and ends with a slice', F15('R7'),
+				  only_if(lambda m: not is_toast(m), assembled)),
+				R('Burgers: the patty in the center, at most the patty + 6 more', F15('R8')),
+				R('Open toasts: toast + the topping, never a plain slice', F15('R9'), only_if(is_toast, from_toast)),
+				R('Pickled onion accepted in place of the raw one in burgers', T('dishes/meals #29')),
+				P('Sandwiches made with toast get a "toasted bun" flavor', F15('R11')),
+				P('Burger bun top and bottom, which may change the bread rule of burgers', F15('R12'))],
+		values=[R('Every toast eats fast (16 ticks, like dried kelp); CD moredelight/toast.js', MD, only_if(
+			lambda m: m.name_has('toast'), lambda m: bool(m.food) and bool(m.food.get('fast'))))]),
 	'sandwich/wrap': dict(recipe=[
-		P('A tortilla in place of bread (mutton wrap: TODO dishes/meals #2)', BG9, lambda m: m.at(
-			('Crafting', 'Sequenced assembly'), ['tortilla'])),
-		D('Shaped crafting (no shapeless) + one sequenced assembly, as the burgers',
-		  lambda m: m.no_shapeless() and m.at('Sequenced assembly'))]),
-	'sandwich/toast': dict(recipe=[
-		D('Crafting: bread slice or toast + topping', lambda m: m.at('Crafting')),
-		P('Bruschetta: 2 toast in place of bread', BG9,
-		  only_if(lambda m: m.name_has('bruschetta'), lambda m: m.at('Crafting', ['toast'])))],
-		values=[R('Every toast eats fast (16 ticks, like dried kelp); CD moredelight/toast.js', MD, only_if(lambda m: m.name_has('toast'), lambda m: bool(m.food) and bool(m.food.get('fast'))))]),
+		R('Shaped: only a tortilla, in the lower center slot', F15('R10'),
+		  lambda m: m.no_shapeless() and m.at('Crafting', ['tortilla'])),
+		R('One sequenced assembly on the tortilla', F15('R7', 'R10'), assembled)]),
 	'skewer': dict(
 		can=[R('Handhelds never canned (precedent); per item, can parity 2.25', CP, CAN)],
-		place=[D('Food Plate', placed_on('plate'))],
+		place=[PLACE_ALL],
 		recipe=[R('One line per skewer (CD F.skewer, plan_meals_rolls_bbq.md C2): a raw skewer (not a food; Barbeque\'s '
 				  'Delight basin, or by hand from raw ingredients) cooked on the Grill, furnace, smoker or campfire; a '
 				  'heatless craft from cooked ingredients where they have a cooked form; one sequenced assembly where '
 				  'one existed', 'barbequesdelight/skewers.js', lambda m: m.at(('Smoker', 'Campfire / Skillet'))),
 				D('Shaped only + one sequenced assembly (as Crispy Skewer, ' + RCK + ' 2.1); the End Skewer is shapeless '
 				  '(owner, 2026-11-04)', lambda m: m.no_shapeless() and m.at('Sequenced assembly')),
-				P('Skewers become their own food type (recipes, which foods open)', T('dishes/meals #13'))]),
+				R('Food type `handheld/skewer` for every cooked skewer; the corn dogs stay `handheld`', FP + ' 4.22; '
+				  + T('dishes/meals #13')),
+				P('Skewer recipe rules (food additions)', FP + ' 4.22')]),
 	'roll': dict(
 		can=[R('Handhelds never canned (precedent); per item, can parity 2.25', CP, CAN)],
-		place=[D('Food Plate (whole roll), Small Food Plate (slice)', placed_on('plate', 'small_plate'))],
-		recipe=[D('Crafting: wrapper + filling', lambda m: m.at('Crafting'))]),
+		place=[PLACE_ALL],
+		recipe=[R('Crafting: wrapper + filling', F15('R24'), lambda m: m.at('Crafting'))]),
 	'stuffed': dict(
 		can=[R('Handhelds never canned (precedent); per item, can parity 2.25', CP, CAN)],
-		place=[D('Food Plate', placed_on('plate'))],
-		recipe=[D('Crafting + one sequenced assembly on the vegetable (as Stuffed Potato)',
-				  lambda m: m.at('Crafting') and m.at('Sequenced assembly')),
+		place=[PLACE_ALL],
+		recipe=[P('No family rule until the stuffed vegetable recipes are reviewed, the Oven included', F15('R24', 'R25')),
 				P('Stuffed pepper plate: red, yellow and green peppers + rice, meat and onion; sequenced assembly on a bowl '
 				  'plus a less efficient manual craft (or drop the dish)', T('dishes/meals #16'))]),
 	'pizza': dict(
 		can=[R('Per item, can parity 2.25', CP, CAN)],
-		place=[D('see subfamilies')],
+		place=[PLACE_ALL],
 		recipe=[D('see subfamilies')]),
 	'pizza/whole': dict(
 		place=[R('Own block', PF, placed_on('block', 'sneak'))],
-		recipe=[D('One shaped recipe + one sequenced assembly (as Brewin\' pizza, ' + RCK + ' 2.1)',
+		recipe=[R('One shaped recipe + one sequenced assembly', F15('R24') + '; ' + RCK + ' 2.1',
 				  lambda m: m.at('Crafting') and m.at('Sequenced assembly')),
+				P('A raw pizza (crust and ingredients) for every pizza, baked in the Oven', F15('R23', 'R23a')),
 				P('8 slices per pizza (4 bites, each cut or bite gives 2 slices), 8 slices in a ring recraft one; a Tropical Pizza '
 				  '(pineapple, bacon); Brewin\' pizza named Supreme Pizza', T('dishes/meals #5', 'dishes/meals #26', 'dishes/meals #27', 'baking/baked-goods #20'))]),
 	'pizza/slice': dict(
-		place=[D('Small Food Plate', placed_on('small_plate'))],
-		recipe=[D('Cutting Board: whole pizza -> slices', board)]),
+		place=[PLACE_ALL],
+		recipe=[SLICED]),
 	'quiche': dict(
 		can=[R('Per item, can parity 2.25', CP, CAN)],
-		place=[D('see subfamilies')],
+		place=[PLACE_ALL],
 		recipe=[D('see subfamilies')]),
 	'quiche/whole': dict(
 		place=[R('Own block', PF, placed_on('block', 'sneak'))],
-		recipe=[D('Oven only, pie tin: pie crust + cheese + milk + egg + 2 filling (Brewin\' quiche: meat, fungus or greens); '
-				  'zucchini quiche: 2 cooked zucchini', lambda m: m.at('Oven', ['pie_crust'])),
+		recipe=[R('Oven only, pie tin: pie crust + cheese + milk + egg + 2 filling (Brewin\' quiche: meat, fungus or greens); '
+				  'zucchini quiche: 2 cooked zucchini', F15('R24'), lambda m: m.at('Oven', ['pie_crust'])),
 				P('Quiche: a pie variant for vegetables', T('baking/baked-goods #19'))]),
 	'quiche/slice': dict(
-		place=[D('Small Food Plate', placed_on('small_plate'))],
-		recipe=[D('Cutting Board: whole quiche -> slices', board)]),
+		place=[PLACE_ALL],
+		recipe=[SLICED]),
 	'lasagna': dict(
 		can=[R('Per item, can parity 2.25', CP, CAN)],
-		place=[D('see subfamilies')],
+		place=[PLACE_ALL],
 		recipe=[D('see subfamilies')]),
 	'lasagna/whole': dict(
 		place=[R('Own block', PF, placed_on('block', 'sneak'))],
-		recipe=[D('Cooking Pot (Mixer mirrors it)', lambda m: m.at('Cooking Pot')),
+		recipe=[R('Cooked in the Oven', F15('R22'), lambda m: m.at('Oven')),
 				P('Lasagna needs a baking dish item', T('baking/baked-goods #21'))]),
 	'lasagna/serving': dict(
-		recipe=[D('Taken from the pan, or Cooking Pot + heatless grid route', lambda m: m.at('Cooking Pot') or m.at('Crafting'))]),
+		recipe=[R('Taken from the placed pan; one made on its own (Crimson Lasagna) is baked in the Oven', F15('R15', 'R21', 'R22'))]),
 	'snack': dict(
 		can=[R('Per item, can parity 2.25', CP, CAN)],
-		place=[D('none required')],
+		place=[PLACE_ALL],
 		recipe=[D('none shared (fried, popped or boxed)'),
 				P('Nachos take cheese', T('dishes/meals #18'))]),
 	# ---- bowl and plate
 	'salad': dict(
 		can=[R('x1.25 x 8 fast servings, effects x0.75, 6 salads or 5 + vinegar; potato and maggot salads not '
 			   'canned (can parity 2.10)', CP, CAN)],
-		place=[D('Display Delight placed', placed_on('placed'))],
-		recipe=[D('Crafting: raw parts + bowl', lambda m: m.at('Crafting')),
-				P('Salad becomes its own food type; field salad accepts more ingredient options (no fermented vegetables); '
+		place=[PLACE_ALL],
+		recipe=[R('Crafting: raw parts + bowl', F15('R14'), lambda m: m.at('Crafting')),
+				R('Field Salad and Candied Salad take the pack\'s foraged, nut and greens tags', FP + ' 4.16'),
+				P('Salad becomes its own food type (no fermented vegetables); '
 				  'the cucumber salad takes pickled options', T('dishes/meals #15', 'dishes/meals #29',
 																'dishes/pickles-and-ferments #2'))]),
 	'soup': dict(
 		can=[R('x1.25 x 8 servings, effects x0.75, 6 soups or 3 + salt or broth; 4 skipped (can parity 2.11)', CP, CAN)],
 		place=[R('Supplementaries jar: every soup and stew is a jar fluid', TD + ' dishes/ingredients #13',
 				 placed_on('jar')),
-			   D('Display Delight placed', placed_on('placed'))],
+			   PLACE_ALL],
 		recipe=[R('Cooking Pot (Mixer mirrors it)', RCK + ' heatless meal rule', lambda m: m.at('Cooking Pot')),
 				R('Heatless: shapeless `_manual_only` craft with bone broth, one more main ingredient than the pot',
 				  RCK + ' heatless meal rule',
@@ -1146,12 +1198,13 @@ RULES = {
 		values=[P('Base values adjusted from the inputs; outliers marked first', T('food/types-and-tuning #8'))]),
 	'meal': dict(
 		can=[R('Pastas only: 2 -> 4 servings of 0.75 (placeholder); per item, can parity 2.12', CP, CAN)],
-		place=[D('Display Delight placed', placed_on('placed'))],
-		recipe=[D('Cooking Pot (Mixer mirrors it)', lambda m: m.at('Cooking Pot')),
+		place=[PLACE_ALL],
+		recipe=[R('Cooking Pot (Mixer mirrors it), plate meals included', F15('R13'), lambda m: m.at('Cooking Pot')),
 				R('Heatless: a pot meal is also a shapeless `_manual_only` craft from cooked forms (one more main)',
 				  RCK + ' heatless meal rule', lambda m: m.manual_craft() if m.at('Cooking Pot') else None),
-				P('Meals that take only vanilla or one specific meat, vegetable or fruit open up to any, unless the dish is '
+				R('Meals that take only vanilla or one specific meat, vegetable or fruit open up to any, unless the dish is '
 				  'that food (glazed salmon keeps cooked salmon)', T('dishes/meals #21')),
+				P('Reviewed later: which meals are plates, their methods, and the Oven for roasted and baked ones', F15('R13')),
 				P('Pot recipes that suit the oven gain or move to an Oven recipe (smoking in the oven open)',
 				  T('cooking/oven #7')),
 				P('Fries from any potato slice; potato recipes also take sweet potato and its cooked and sliced forms',
@@ -1164,7 +1217,7 @@ RULES = {
 	'feast': dict(
 		can=[R('1 placed feast block -> 6 servings (placeholder; can parity 2.14)', CP, CAN),
 			 P('Every feast cannable', T('cans/canning #17'))],
-		place=[D('see subfamilies')],
+		place=[PLACE_ALL],
 		recipe=[D('see subfamilies')]),
 	'feast/whole': dict(
 		place=[R('Own block', PF, placed_on('block', 'sneak'))],
@@ -1173,25 +1226,26 @@ RULES = {
 				P('Cooked in the Oven (hoglin feast first; all feasts in the pot and oven?)', TD + ' dishes/meals #20',
 				  lambda m: m.at('Oven'))]),
 	'feast/serving': dict(
-		place=[D('Display Delight placed', placed_on('placed'))],
-		recipe=[D('none: taken from the feast block with a bowl', gathered)]),
+		place=[PLACE_ALL],
+		recipe=[R('none: taken from the feast block with a bowl; JEI has a page for it', F15('R14'), gathered)]),
 	# ---- drinks
 	'drink': dict(
 		can=[R('4 drinks -> 4 servings (placeholder); per item, can parity 2.15', CP, CAN)],
-		place=[D('Display Delight placed', placed_on('placed'))],
-		recipe=[D('Crafting + Cooking Pot (Mixer mirrors it) + Spout from the fluid',
-				  lambda m: m.at('Crafting') and m.at('Spout')),
-				P('Kettle with 6 ingredient slots brews the pot drinks via `NCH.frBrewing` (5 Rustic Delight coffees, Apple '
-				  'Cider, Hot Cocoa, Creamy Corn Drink, Ender Nectar, Pickerelweed Juice, Cloud Latte, Mango Milkshake, '
-				  'teas, Chorus Juice); their pot recipes go, Bellini stays in the pot; grid crafts stay',
-				  T('food/drinks #7'))],
+		place=[PLACE_ALL],
+		recipe=[R('Kettle, 1 drink at a time at the best yield; the Cooking Pot, and so the Mixer, is for bulk: simpler and '
+				  'dearer', F15('R19') + '; ' + T('drinks #25'), lambda m: m.at('Kettle')),
+				D('Spout from the fluid', lambda m: m.at('Spout'))],
 		values=[P('Stack: drinks and bottles (tea, juice, custard, shaved ice) 32', T('food/stack-sizes #1'))]),
 	'drink/juice': dict(recipe=[P('Inputs per bottle by hand, Kettle, Create mixing and IE Mixer; machines cheaper than '
 								  'hand', TD + ' food/drinks #8',
 								  lambda m: m.at('Crafting') and m.at('Kettle') and m.at('Mixer')),
-								P('Every drinkable juice gets a Kettle recipe more efficient than its manual one (Hamimelon, '
-								  'Kiwi, Lemon, Orange, Pear, Prickly Pear, Chorus); "more efficient" read as output per input',
-								  T('food/drinks #7', 'food/drinks #8'))]),
+								R('Every juice has a Kettle recipe, dearer by hand', F15('R19') + '; ' + T('drinks #25'),
+								  lambda m: m.at('Kettle'))]),
+	'drink/smoothie': dict(recipe=[
+		R('Crafting: 3 fruit + a glass bottle; the Mixer makes the fluid from the same fruit, a Spout fills the bottle',
+		  '[smoothies.md](smoothies.md) 2', lambda m: m.at('Crafting')),
+		P('Kettle recipes wait for the food additions', F15('R19') + '; [plan_1.4.0_build.md](plan_1.4.0_build.md) B56',
+		  lambda m: m.at('Kettle'))]),
 	'drink/tea': dict(
 		place=[P('Placeable with Display Delight', TD + ' food/drinks #2, placeable #3', placed_on('placed'))],
 		recipe=[P('Inputs per bottle by hand, Kettle, Create mixing and IE Mixer; machines cheaper than hand',
@@ -1204,10 +1258,11 @@ RULES = {
 								 'own effects kept (CD startup creativedelight/drinks.js)', T('food/drinks #14'),
 								 lambda m: bool(m.food) and m.food['nutrition'] == 1)]),
 	'drink/soda': dict(recipe=[R('Ciders: a potion-like chain, base -> long (milk) -> strong (honey), each a fluid',
-								 '[item_merges.md](item_merges.md) 2.x')]),
+								 '[item_merges.md](item_merges.md) 2.x'),
+							   P('Kettle recipes for the sodas wait for the food additions', '[plan_1.4.0_build.md](plan_1.4.0_build.md) B56')]),
 	'alcohol': dict(
 		can=[R('Per item, can parity 2.16 (sheet only, no can section)', CP, CAN)],
-		place=[D('Coaster', placed_on('coaster'))],
+		place=[PLACE_ALL],
 		recipe=[D('see subfamilies')],
 		values=[R('Half a rotten shank (1 hunger), no saturation, always drinkable, Intoxication and Nausea', AL,
 				  lambda m: bool(m.food) and m.food['nutrition'] == 1 and m.food['saturation'] == 0
@@ -1215,15 +1270,15 @@ RULES = {
 	'alcohol/wine': dict(
 		place=[R('Own block, while sneaking (Vinery bottles)', PF,
 				 only_if(lambda m: m.row['mod'] == 'vinery', placed_on('sneak')))],
-		recipe=[D('Fermentation Barrel (grapes: 12 grapes, 4 stomps -> 4 bottles, decided in ' + TD + ' alcohol)',
+		recipe=[R('Fermentation Barrel (grapes: 12 grapes, 4 stomps -> 4 bottles)', F15('R20'),
 				  lambda m: m.at('Fermentation Barrel'))]),
-	'alcohol/brew': dict(recipe=[D('Keg, poured into a tankard (Spout mirrors the pour)', lambda m: m.at('Keg (pouring)'))]),
-	'alcohol/spirit': dict(recipe=[D('Keg', lambda m: m.at(('Keg', 'Keg (pouring)')))]),
-	'alcohol/mixed': dict(recipe=[D('Keg, from other drinks', lambda m: m.at(('Keg', 'Keg (pouring)')))]),
+	'alcohol/brew': dict(recipe=[R('Keg, poured into a tankard (Spout mirrors the pour)', F15('R20'), lambda m: m.at('Keg (pouring)'))]),
+	'alcohol/spirit': dict(recipe=[R('Keg', F15('R20'), lambda m: m.at(('Keg', 'Keg (pouring)')))]),
+	'alcohol/mixed': dict(recipe=[R('Keg, from other drinks', F15('R20'), lambda m: m.at(('Keg', 'Keg (pouring)')))]),
 	# ---- overlays
 	'golden': dict(
-		can=[R('2 golden + honey -> 10 servings at x0.25 (effects x0.333 decided, not built; can parity 2.17)', CP, CAN)],
-		place=[D('none required')],
+		can=[R('2 golden + honey -> 10 servings at x0.25 (effects x0.333; can parity 2.17)', CP, CAN)],
+		place=[PLACE_ALL],
 		recipe=[R('Crafting: the food in 8 gold (real gold only, rose gold counts); every golden food but the apple takes '
 				  '8 gold nuggets (owner, 2026-11-02, [food.md](food.md) 3.16; was 8 gold ingots)', RCK + ' 2.4',
 				  lambda m: m.at('Crafting', ['gold'])),
@@ -1242,7 +1297,8 @@ RULES = {
 					lambda m: m.id not in ('minecraft:enchanted_golden_apple', 'goldenfood:enchanted_golden_cake'),
 					lambda m: m.at('Sequenced assembly'))),
 				R('Enchanted golden cake: no recipe (upstream had none)', '[golden_food.md](golden_food.md) 3.4', only_if(
-					lambda m: m.id == 'goldenfood:enchanted_golden_cake', lambda m: True))]),
+					lambda m: m.id == 'goldenfood:enchanted_golden_cake', lambda m: True))],
+		values=[R('Gilded sweets and meals: Regeneration III 20 s, Speed III 60 s, Nourishment 60 s', F15('R30'))]),
 	'can': dict(
 		can=[R('n/a: these are the cans')],
 		place=[D('none required')],
@@ -1312,8 +1368,9 @@ def members_of(path, fam_of):
 	return [i for i, f in fam_of.items() if f == path or f.startswith(path + '/')]
 
 
-def leaf_label(path):
-	return path.rsplit('/', 1)[-1] if '/' in path else path
+def below(path, parent_path):
+	"""'whole' for pie/whole under pie, 'sweet/whole' for pie/sweet/whole under pie."""
+	return path[len(parent_path) + 1:]
 
 
 def md(s):
@@ -1373,7 +1430,7 @@ def stations_now(ms, fam_of, path):
 			by_st[st][fam_of[m.id]] += 1
 	parts = []
 	for st, c in sorted(by_st.items(), key=lambda kv: (-sum(kv[1].values()), kv[0])):
-		subs = [f'{v} {leaf_label(k)}' for k, v in sorted(c.items(), key=lambda kv: (-kv[1], kv[0])) if k != path]
+		subs = [f'{v} {below(k, path)}' for k, v in sorted(c.items(), key=lambda kv: (-kv[1], kv[0])) if k != path]
 		if subs and c[path]:
 			subs.append(f'{c[path]} direct')
 		parts.append(f'{st} {sum(c.values())}' + (f' ({", ".join(subs)})' if subs else ''))
@@ -1479,7 +1536,7 @@ def render(rows, fam_of, mem, used_in, skipped):
 	for i in sorted(nofam, key=lambda i: rows[i]['name']):
 		m = mem[i]
 		w = {True: 'yes', False: 'no', None: 'no row'}[m.can_want]
-		out.append(f'| {md(rows[i]["name"])} | `{i}` | {rows[i]["t"] or "-"} | {NO_FAMILY.get(i, "-")} | '
+		out.append(f'| {md(rows[i]["name"])} | `{i}` | {rows[i]["t"] or "-"} | {NO_FAMILY.get(i) or "-"} | '
 				   f'{md(", ".join(sorted(m.stations())) or "-")} | '
 				   f'{", ".join(l for c, l in PLACE_COLS if c in m.place) or "-"} | {w} / {"yes" if m.canned else "no"} |')
 	out += ['', 'Skipped on purpose (not food for these rules):', '',
@@ -1613,9 +1670,11 @@ def main():
 	for k in [*types['excluded'], *removed]:
 		if key_val.get(k) in rows:
 			rows[key_val[k]]['excluded'] = True
-	for i in merged_ids:
+	# items Creative Delight and Creative Brewing scripts hide (the pack's own list is in `removed`)
+	for i in merged_ids | PP.jar_removed_ids(key_val):
 		if i in rows:
 			rows[i]['excluded'] = True
+	unsheeted = [i for i, r in rows.items() if classify(r) == 'meal/other' and i not in meal_sheet()]
 	fam_of, skipped = OrderedDict(), []
 	for i, r in rows.items():
 		f = classify(r)
@@ -1666,6 +1725,8 @@ def main():
 	ftext = FRUIT_MD.read_text() if FRUIT_MD.exists() else ''
 	fnew = splice(ftext, FRUIT_BEGIN, FRUIT_END, fruit_block)
 	uns = sum(1 for f in fam_of.values() if f == UNSORTED)
+	if unsheeted:
+		print(f'{len(unsheeted)} meals with no meal_type in {MEALS_CSV.name}, put in meal/other: ' + ', '.join(sorted(unsheeted)))
 	json_stale = not OUT_JSON.exists() or OUT_JSON.read_text() != fam_json
 	if a.check:
 		print(f'{OUT_MD.name}: {"out of date" if new != text else "up to date"}, '
