@@ -39,6 +39,8 @@ public final class FramesSwitches {
 		put("FramedLeftClickToolsMixin", "Left click with the new tools: chest latch, water in plates, item frame background, see-through side.", "framedblocks");
 		put("FramedDeformToolsMixin", "Left click with the Engineer's Hammer: collapse a block, move a prism corner.", "framedblocks");
 		put("FramedSplitLineMixin", "The Engineer's Hammer collapses a collapsible block and does not turn its split line.", "framedblocks");
+		put("FramedCamoClickMixin", "A click with a copycat block on an empty framed block places it.", "framedblocks", "copycats", "create");
+		put("InnerPrismShapeMixin", "The box of the framed inner prism has its notch where the block shows it.", "framedblocks");
 		put("BlueprintCountMixin", "The Framed Blueprint takes the right number of inner blocks when two parts hold the same one.", "framedblocks");
 		put("CopycatGlowMixin", "Copycat blocks made to glow light up at once.", "copycats", "create");
 		put("OverlayToolsMixin", "Hints at the crosshair show for the new tools.", "framedblocks");

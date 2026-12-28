@@ -5,6 +5,7 @@ import com.SaintAlfonzo.creativecommon.swap.ItemMerges;
 import com.SaintAlfonzo.creativeframes.convert.Conversion;
 import com.SaintAlfonzo.creativeframes.convert.FrameStacks;
 import com.SaintAlfonzo.creativeframes.convert.GameEnv;
+import com.SaintAlfonzo.creativeframes.stack.Stacking;
 import com.SaintAlfonzo.creativeframes.table.FrameTable;
 import com.SaintAlfonzo.creativeframes.tools.ToolClicks;
 import com.mojang.logging.LogUtils;
@@ -37,7 +38,10 @@ public final class CreativeFrames {
 	}
 
 	private void commonSetup(FMLCommonSetupEvent event) {
-		event.enqueueWork(ToolClicks::register);
+		event.enqueueWork(() -> {
+			ToolClicks.register();
+			Stacking.register();
+		});
 		event.enqueueWork(() -> ItemMerges.addRules(FrameStacks.rules(FrameTable.get().converts(),
 				id -> ForgeRegistries.ITEMS.containsKey(new ResourceLocation(id)), GameEnv.INSTANCE,
 				() -> Conversion.READY && FramesConfig.CONVERT_STACKS.get()), Conversion.READY ? "frames1" : "frames0"));

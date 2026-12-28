@@ -117,6 +117,11 @@ The main ones were listed to the owner on 2026-12-28; the owner answered with th
 - 3c: the hammer leaves a fluid inside a framed block to the bucket. On a collapsible block it collapses; the split line is the wrench's.
 - 3c: glowstone dust makes copycat shapes glow, as it does framed ones. A reinforced copycat shape looks no different.
 - 3c: a Blueprint copy of a shape made of parts (slab, board, byte, half layers) keeps the exact place of its parts; other shapes turn as placed.
+- 3d: which double block results is decided by the clicked spot (the new piece has to fill it), then by the way the player stands. Only the
+  clicked block takes a second piece; sneaking places the new block next to it.
+- 3d: a second piece is refused with a message when the inner block of the placed one cannot move into a framed block without loss (it has
+  no own item, or framed blocks do not take it). A block in the other hand is not applied to the new piece.
+- 3d: FramedBlocks draws the notch of a sideways inner prism on one side and has it in the click box on the other; the box is corrected.
 
 ## Jar findings (step 2, 2026-12-27)
 
@@ -174,7 +179,7 @@ one before. They finish before steps 7 (JEI order), 9 (runs) and 10 (hand-over) 
 | 3a | Mod skeleton, block table, registry, switches | agent | done 2026-12-28 | not run | none |
 | 3b | Extra data on copycat blocks; conversion of placed blocks, stacks, contraptions, schematics | agent | done 2026-12-28, switched off until 3f (`Conversion.READY`) | headless only | none |
 | 3c | Tools: Create wrench, Engineer's Hammer, Engineer's Screwdriver, Key, Reinforcement, Blueprint | agent | done 2026-12-28 | headless only | 3b |
-| 3d | Stacking: 38 double blocks by placement | agent | no | not run | 3b |
+| 3d | Stacking: 38 double blocks by placement | agent | done 2026-12-28 | headless only | 3b |
 | 3e | New blocks: 24, the Horizontal Layer item, the tall door fixes | agent | no | not run | 3b |
 | 3f | Placement outline, Schematicannon, slope collision, rails on slopes | agent | no | not run | 3d, 3e |
 | 4a | Framing Saw change, recipes | agent | no | not run | 3e |

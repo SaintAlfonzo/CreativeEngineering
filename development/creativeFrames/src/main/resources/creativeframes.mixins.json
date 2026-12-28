@@ -12,10 +12,12 @@
 		"CreateCopycatRulesMixin",
 		"CreateWrenchClickMixin",
 		"FramedBlockToolsMixin",
+		"FramedCamoClickMixin",
 		"FramedDeformToolsMixin",
 		"FramedHarvestMixin",
 		"FramedLeftClickToolsMixin",
 		"FramedSplitLineMixin",
+		"InnerPrismShapeMixin",
 		"MultiCopycatRulesMixin",
 		"TemplateOldFramesMixin"
 	],
