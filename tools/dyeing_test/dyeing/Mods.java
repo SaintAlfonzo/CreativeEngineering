@@ -9,7 +9,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 final class Mods {
 
 	static final String[] ALL = {"minecraft", "moonlight", "supplementaries", "suppsquared", "create", "createdeco", "balm", "waystones",
-			"lightmanscurrency", "domesticationinnovation", "well", "twigs", "tintedcampfires", "bookshelf", "botanypots", "cookingforblockheads", "createframed", "glow_ink_plus",
+			"lightmanscurrency", "domesticationinnovation", "well", "twigs", "tintedcampfires", "unlitcampfire", "bookshelf", "botanypots", "cookingforblockheads", "createframed", "glow_ink_plus",
 			"creativecompat"};
 
 	private Mods() {}

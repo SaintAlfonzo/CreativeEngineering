@@ -346,6 +346,10 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 
 	/** Every listed mod must be loaded. */
 	private static final Map<String, List<String>> NEEDS_ALL = Map.ofEntries(
+			// the two mods' own dye clicks, off because dyeing.WorldDye does it through Supplementaries
+			Map.entry("CreateNoFreeDyeMixin", List.of("create", "supplementaries")),
+			Map.entry("CreateSailDyeMixin", List.of("create", "supplementaries")),
+			Map.entry("TintedCampfiresNoOwnDyeMixin", List.of("tintedcampfires", "supplementaries")),
 			// FTB Chunks' claims on Xaero's World Map (claims.FtbClaims, typed on all three)
 			Map.entry("FtbChunksClaimsMixin", CLAIMS_ON_XAERO),
 			Map.entry("XaeroHighlighterRegistryMixin", CLAIMS_ON_XAERO),

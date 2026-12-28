@@ -16,11 +16,9 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraftforge.fml.ModList;
 
 /**
  * Dye and soap on a placed block (feature_writeup/dyeing.md 3), in place of the two color changes Supplementaries makes
@@ -41,9 +39,9 @@ public final class WorldDye {
 		if (to != null && change(level, player, hand, stack, pos, state, to, SoundEvents.DYE_USE)) {
 			return InteractionResult.sidedSuccess(level.isClientSide);
 		}
-		// Tinted Campfires answers the same click after this one: it drops the food and takes a dye of the same color too
-		boolean fire = state.getBlock() instanceof CampfireBlock && ModList.get().isLoaded("tintedcampfires");
-		return fire ? InteractionResult.FAIL : InteractionResult.PASS;
+		// the block's own use comes next; those that would dye for themselves are stopped by mixins (CreateNoFreeDyeMixin, CreateSailDyeMixin,
+		// TintedCampfiresNoOwnDyeMixin), because a refused click may also end before it gets here
+		return InteractionResult.PASS;
 	}
 
 	/**

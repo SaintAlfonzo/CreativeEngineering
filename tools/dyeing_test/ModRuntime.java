@@ -110,7 +110,13 @@ public final class ModRuntime extends URLClassLoader {
 			if (into != null) {
 				ClassNode target = read(internal);
 				for (ClassNode mixin : into) weave(target, mixin);
-				ClassWriter out = new ClassWriter(ClassWriter.COMPUTE_MAXS);
+				// as Mixin does: the old frames may leave out what a method no longer needs at its end, a hook there needs it
+				ClassWriter out = new ClassWriter(ClassWriter.COMPUTE_FRAMES) {
+					@Override
+					protected String getCommonSuperClass(String a, String b) {
+						return common(a, b);
+					}
+				};
 				target.accept(out);
 				code = out.toByteArray();
 			} else {
@@ -123,6 +129,24 @@ public final class ModRuntime extends URLClassLoader {
 			return defineClass(name, code, 0, code.length);
 		} catch (IOException e) {
 			throw new ClassNotFoundException(name, e);
+		}
+	}
+
+	/** The nearest class both extend, read from the class files: loading them here would be too early. */
+	private String common(String a, String b) {
+		List<String> above = new ArrayList<>();
+		for (String c = a; c != null; c = parent(c)) above.add(c);
+		for (String c = b; c != null; c = parent(c)) if (above.contains(c)) return c;
+		return "java/lang/Object";
+	}
+
+	private String parent(String internal) {
+		try (InputStream in = getResourceAsStream(internal + ".class")) {
+			if (in == null) return null;
+			ClassReader r = new ClassReader(in);
+			return (r.getAccess() & Opcodes.ACC_INTERFACE) != 0 ? "java/lang/Object" : r.getSuperName();
+		} catch (IOException e) {
+			return null;
 		}
 	}
 
@@ -235,7 +259,7 @@ public final class ModRuntime extends URLClassLoader {
 			AnnotationNode by = inject != null ? inject : redirect;
 			int done = 0;
 			for (Object where : (List<?>) value(by, "method")) {
-				String wanted = where.toString();
+				String wanted = where.toString().replace("*", "");
 				String name = wanted.contains("(") ? wanted.substring(0, wanted.indexOf('(')) : wanted;
 				String desc = wanted.contains("(") ? wanted.substring(wanted.indexOf('(')) : null;
 				String mapped = names.getOrDefault(name, name);
@@ -400,8 +424,30 @@ public final class ModRuntime extends URLClassLoader {
 		int done = 0;
 		for (AbstractInsnNode i : t.instructions.toArray()) {
 			if (!(i instanceof MethodInsnNode call) || !call.owner.equals(owner) || !call.name.equals(name) || !call.desc.equals(desc)) continue;
-			if ((handler.access & Opcodes.ACC_STATIC) == 0) throw new IllegalStateException("not handled: redirect in an instance method");
-			t.instructions.set(call, new MethodInsnNode(Opcodes.INVOKESTATIC, target.name, handler.name, handler.desc, false));
+			if ((handler.access & Opcodes.ACC_STATIC) == 0) {
+				// "this" comes last on the stack, so a static bridge puts it first
+				Type[] args = Type.getArgumentTypes(handler.desc);
+				List<Type> takes = new ArrayList<>(List.of(args));
+				takes.add(Type.getObjectType(target.name));
+				Type back = Type.getReturnType(handler.desc);
+				MethodNode bridge = new MethodNode(Opcodes.ACC_STATIC | Opcodes.ACC_PRIVATE | Opcodes.ACC_SYNTHETIC, "hook$" + hooks++,
+						Type.getMethodDescriptor(back, takes.toArray(new Type[0])), null, null);
+				int slot = 0;
+				for (Type x : args) slot += x.getSize();
+				bridge.instructions.add(new VarInsnNode(Opcodes.ALOAD, slot));
+				slot = 0;
+				for (Type x : args) {
+					bridge.instructions.add(new VarInsnNode(x.getOpcode(Opcodes.ILOAD), slot));
+					slot += x.getSize();
+				}
+				bridge.instructions.add(new MethodInsnNode(Opcodes.INVOKESPECIAL, target.name, handler.name, handler.desc, false));
+				bridge.instructions.add(new InsnNode(back.getOpcode(Opcodes.IRETURN)));
+				target.methods.add(bridge);
+				t.instructions.insertBefore(call, new VarInsnNode(Opcodes.ALOAD, 0));
+				t.instructions.set(call, new MethodInsnNode(Opcodes.INVOKESTATIC, target.name, bridge.name, bridge.desc, false));
+			} else {
+				t.instructions.set(call, new MethodInsnNode(Opcodes.INVOKESTATIC, target.name, handler.name, handler.desc, false));
+			}
 			done++;
 		}
 		return done;

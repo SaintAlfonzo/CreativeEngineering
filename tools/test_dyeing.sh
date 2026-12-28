@@ -16,18 +16,18 @@ CP="$CP:$ROOT/development/creativeCompat/build/classes/java/main:$ROOT/developme
 CP="$CP:$ROOT/development/creativeEngineering/members/creativeoxidation/build/classes/java/main"
 CP="$CP:$ROOT/development/creativeAtmosphere/build/classes/java/main:$(find "$C/org.spongepowered/mixin/0.8.5" -name 'mixin-0.8.5.jar' | head -1)"
 CP="$CP:$(ls "$L"/net/minecraftforge/accesstransformers/8.0.4/*.jar | head -1)"
-MODS="$(ls mods/{moonlight,supplementaries,suppsquared,create-1,createdeco,createframed,"(Forge)GlowInkPlus",lightmanscurrency,waystones,balm,cookingforblockheads,domesticationinnovation,citadel,well-,twigs,"Tinted Campfires",BotanyPots,Bookshelf}*.jar | tr '\n' ':')"
+MODS="$(ls mods/{moonlight,supplementaries,suppsquared,create-1,createdeco,createframed,"(Forge)GlowInkPlus",lightmanscurrency,waystones,balm,cookingforblockheads,domesticationinnovation,citadel,well-,twigs,"Tinted Campfires",BotanyPots,Bookshelf,unlitcampfire}*.jar | tr '\n' ':')"
 TSRG="$(find "$HOME/.gradle/caches/forge_gradle" -name 'srg_to_official_1.19.2.tsrg' | head -1)"
 mkdir -p "$T/game/config" "$T/game/data" "$T/stub" "$T/loader" "$T/test" "$T/nested"
 for j in $(unzip -l mods/create-1*.jar | grep -oE 'META-INF/jarjar/[^ ]*jar'); do unzip -qoj mods/create-1*.jar "$j" -d "$T/nested"; done
 NESTED="$(ls "$T"/nested/*.jar | tr '\n' ':')"
-cp config/supplementaries-common.toml "$T/game/config/" # the pack's own values, read from a copy
+cp config/supplementaries-common.toml defaultconfigs/unlitcampfire-server.toml "$T/game/config/" # the pack's own values, read from a copy
 javac -proc:none -nowarn -cp "$CP:$NESTED$MODS" -d "$T/stub" tools/structure_groups_test/net/minecraftforge/fml/loading/FMLEnvironment.java tools/dyeing_test/stub/*.java 2>/dev/null
 javac -proc:none -nowarn -cp "$CP" -d "$T/loader" tools/dyeing_test/ModRuntime.java
 javac -proc:none -nowarn -cp "$T/stub:$CP:$NESTED$MODS" -d "$T/test" $(find tools/dyeing_test/dyeing -name '*.java') > "$T/javac.txt" 2>&1 \
 	|| { grep -A2 'error' "$T/javac.txt"; exit 1; }
 P=com.SaintAlfonzo.creativecompat.mixin
-MIXINS="$P.BlockStateSwapMixin,$P.SupplementariesSoapUndyedMixin,$P.SupplementariesSoapBehaviorMixin,$P.SupplementariesDyeBlocksMixin,$P.LcTraderItemAccessor,com.SaintAlfonzo.creativeoxidation.mixin.SoapWashableHelperMixin,com.SaintAlfonzo.creativeatmosphere.mixin.MeltingBlockStateMixin,com.SaintAlfonzo.creativeatmosphere.mixin.LevelChunkPassMixin"
+MIXINS="$P.BlockStateSwapMixin,$P.SupplementariesSoapUndyedMixin,$P.SupplementariesSoapBehaviorMixin,$P.SupplementariesDyeBlocksMixin,$P.LcTraderItemAccessor,$P.CreateNoFreeDyeMixin,$P.CreateSailDyeMixin,$P.TintedCampfiresNoOwnDyeMixin,cech12.unlitcampfire.mixin.CampfireBlockMixin,cech12.unlitcampfire.mixin.CampfireBlockEntityMixin,com.SaintAlfonzo.creativeoxidation.mixin.SoapWashableHelperMixin,com.SaintAlfonzo.creativeatmosphere.mixin.MeltingBlockStateMixin,com.SaintAlfonzo.creativeatmosphere.mixin.LevelChunkPassMixin"
 ASM="$(ls "$L"/org/ow2/asm/{asm,asm-tree,asm-commons}/9.3/*.jar | tr '\n' ':')"
 java -cp "$T/loader:$ASM" ModRuntime "$TSRG" "$T/stub:$T/test:$CP:$NESTED$MODS" "$MIXINS" dyeing.DyeingTest kubejs/data/creativecompat/kubejs/tags/blocktags.js "$T/game" > "$T/out.txt" 2>&1 || true
 grep -E '^(ok|FAIL|ALL|mixin|[0-9]+ FAILED)|Exception|Error|^	at ' "$T/out.txt" || true

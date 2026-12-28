@@ -243,7 +243,7 @@ The build picked these where no ruling did. Exact numbers are in the step result
 |---|---|
 | Goggles hide wire and kitchen station lines and energy, fluid and progress bars. Block heat, mob temperature, thermometer, pot slots and harvest line always show | see question 7 |
 | Vibrant Vaults, shipping containers, beds, bedrolls, hammocks, sleeping bags and skull candles cannot be dyed or washed in the world | none safe today: they spill or double items |
-| A toolbox or valve handle costs 1 dye; Botany Pots can be dyed; anyone may dye a Sharestone | free as before; owner only |
+| A toolbox, valve handle, seat or sail costs 1 dye (a sail still passes its own color on for free); Botany Pots can be dyed; anyone may dye a Sharestone | free as before; owner only |
 | Lunchbox "Next:" line replaces the "between X and Y" range for random order | show the range |
 | Frost Immunity also stops brain freeze | keep brain freeze |
 

@@ -63,7 +63,11 @@ final class Clicks {
 	}
 
 	static Player player(Game.World w, boolean creative, boolean mayBuild) {
-		Player p = w.isClientSide ? Game.bare(Own.class) : Game.bare(ServerPlayer.class);
+		return dress(w.isClientSide ? Game.bare(Own.class) : Game.bare(ServerPlayer.class), w, creative, mayBuild);
+	}
+
+	/** What a player made without a constructor needs. */
+	static Player dress(Player p, Game.World w, boolean creative, boolean mayBuild) {
 		Abilities can = new Abilities();
 		can.instabuild = creative;
 		can.mayBuild = mayBuild;
@@ -355,7 +359,9 @@ final class Clicks {
 				Block to = e.getValue();
 				check(to != b && !to.defaultBlockState().isAir(), id + " dyed is another block");
 				eq(to.defaultBlockState().hasBlockEntity(), b.defaultBlockState().hasBlockEntity(), id + " dyed " + e.getKey() + ": block entity");
-				eq(to.defaultBlockState().getProperties().size(), b.defaultBlockState().getProperties().size(), id + " dyed " + e.getKey() + ": properties");
+				// Unlit Campfire's "burns without end": a tinted campfire always does
+				int own = b.defaultBlockState().hasProperty(cech12.unlitcampfire.mixinaccess.ICampfireBlockMixin.INFINITE) ? 1 : 0;
+				eq(to.defaultBlockState().getProperties().size(), b.defaultBlockState().getProperties().size() - own, id + " dyed " + e.getKey() + ": properties");
 				check(ColorFamilies.dyed(to, e.getKey()) == null, id + " dyed " + e.getKey() + " again: nothing");
 			}
 			Block clean = ColorFamilies.washed(b);
@@ -371,7 +377,7 @@ final class Clicks {
 		check(dyed > 2000 && washed > 300, "the families are there");
 	}
 
-	private static PlayerInteractEvent.RightClickBlock event(Player player, InteractionHand hand, ItemStack stack) {
+	static PlayerInteractEvent.RightClickBlock event(Player player, InteractionHand hand, ItemStack stack) {
 		return new PlayerInteractEvent.RightClickBlock(player, hand, POS, new BlockHitResult(Vec3.atCenterOf(POS), Direction.UP, POS, false)) {
 			@Override
 			public ItemStack getItemStack() {

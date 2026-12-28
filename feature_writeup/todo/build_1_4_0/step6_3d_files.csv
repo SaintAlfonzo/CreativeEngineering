@@ -10,8 +10,11 @@ Dye and soap with contents,added,development/creativeCompat/src/main/java/com/Sa
 Dye and soap with contents,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/SwapExtras.java
 Dye and soap with contents,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/WorldDye.java
 Dye and soap with contents,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BlockStateSwapMixin.java
+Dye and soap with contents,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CreateNoFreeDyeMixin.java
+Dye and soap with contents,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CreateSailDyeMixin.java
 Dye and soap with contents,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LcTraderItemAccessor.java
 Dye and soap with contents,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesSoapBehaviorMixin.java
+Dye and soap with contents,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/TintedCampfiresNoOwnDyeMixin.java
 Dye and soap with contents,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java
 Dye and soap with contents,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java
 Dye and soap with contents,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SoapyAir.java
@@ -33,6 +36,7 @@ Tests,added,tools/dyeing_test/dyeing/Clicks.java
 Tests,added,tools/dyeing_test/dyeing/DyeingTest.java
 Tests,added,tools/dyeing_test/dyeing/Game.java
 Tests,added,tools/dyeing_test/dyeing/Mods.java
+Tests,added,tools/dyeing_test/dyeing/OwnDye.java
 Tests,added,tools/dyeing_test/stub/Bindings.java
 Tests,added,tools/dyeing_test/stub/NetworkHandler.java
 Tests,added,tools/test_dyeing.sh

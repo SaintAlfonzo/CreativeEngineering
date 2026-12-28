@@ -5,6 +5,7 @@ import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -12,6 +13,7 @@ import net.minecraft.world.level.block.AbstractBannerBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.slf4j.Logger;
@@ -81,7 +83,7 @@ public final class BlockSwap {
 				if (made == null) return null;
 				if (made.getType() != entity.getType() || !entity.getType().isValid(now) || ownColor(to)) {
 					data = entity.saveWithoutMetadata();
-					if (!level.isClientSide && !takes(level, made, data)) return null;
+					if (!level.isClientSide && !takes(level, entity, made, data)) return null;
 				}
 			}
 			parts.add(new Part(at, old, now, entity, data));
@@ -99,15 +101,26 @@ public final class BlockSwap {
 		return banner != null && !banner.saveWithoutMetadata().getList("Patterns", Tag.TAG_COMPOUND).isEmpty();
 	}
 
-	/** {@code made} holds everything in {@code data} after loading it. */
-	private static boolean takes(Level level, BlockEntity made, CompoundTag data) {
+	/**
+	 * The one tag a change may lose: how long a campfire has burned, which Unlit Campfire adds to the vanilla block entity
+	 * and Tinted Campfires' has no place for. A tinted campfire burns without end, and soap gives back a campfire with its
+	 * full burn time.
+	 */
+	private static boolean mayGo(BlockEntity old, BlockEntity made, String key) {
+		if (!key.equals("CampfireLitTime") || old.getType() != BlockEntityType.CAMPFIRE) return false;
+		ResourceLocation type = ForgeRegistries.BLOCK_ENTITY_TYPES.getKey(made.getType());
+		return type != null && type.getNamespace().equals("tintedcampfires");
+	}
+
+	/** {@code made} holds everything in {@code data} after loading it, but for {@link #mayGo}. */
+	private static boolean takes(Level level, BlockEntity old, BlockEntity made, CompoundTag data) {
 		try {
 			made.setLevel(level);
 			made.load(data.copy());
 			CompoundTag back = made.saveWithoutMetadata();
 			for (String key : data.getAllKeys()) {
 				Tag want = data.get(key);
-				if (want != null && !want.equals(back.get(key))) {
+				if (want != null && !want.equals(back.get(key)) && !mayGo(old, made, key)) {
 					LOGGER.warn("[creativecompat] {} does not keep {}, the block stays as it is", made.getType(), key);
 					return false;
 				}

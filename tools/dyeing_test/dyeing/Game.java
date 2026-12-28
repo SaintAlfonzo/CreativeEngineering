@@ -396,6 +396,9 @@ public final class Game {
 
 		boolean closed;
 
+		/** Null: no recipes. */
+		net.minecraft.world.item.crafting.RecipeManager recipes;
+
 		@Override
 		public ChunkAccess getChunk(int x, int z, ChunkStatus status, boolean load) {
 			return chunk;
@@ -534,7 +537,7 @@ public final class Game {
 
 		@Override
 		public net.minecraft.world.item.crafting.RecipeManager getRecipeManager() {
-			return new net.minecraft.world.item.crafting.RecipeManager(net.minecraftforge.common.crafting.conditions.ICondition.IContext.EMPTY);
+			return recipes != null ? recipes : new net.minecraft.world.item.crafting.RecipeManager(net.minecraftforge.common.crafting.conditions.ICondition.IContext.EMPTY);
 		}
 
 		@Override

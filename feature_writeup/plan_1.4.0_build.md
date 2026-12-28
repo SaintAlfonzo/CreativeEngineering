@@ -215,7 +215,7 @@ wins; audit defaults no ruling names stand as written there.
   Squid 0.75 of vanilla. Two hits per corpse stage. "Beside a jungle" is within 32 blocks. Goggles hide engineering lines and bars; block heat,
   mob temperature, thermometer, pot slots and the harvest line stay visible. `/cc` needs permission level 2.
 - A29 (step 6 part 3d): Vibrant Vaults and shipping containers cannot be dyed or soaped in the world, because they spill or double what they hold;
-  beds, bedrolls, hammocks, sleeping bags and skull candles are left out too. Dye also works on undyed blocks. A toolbox or valve handle costs 1 dye.
+  beds, bedrolls, hammocks, sleeping bags and skull candles are left out too. Dye also works on undyed blocks. A toolbox, valve handle, seat or sail costs 1 dye; a sail still passes its own color on for free.
   Lightman's machines need the trader's `editSettings` right; anyone may dye a sharestone, as anyone may rename one here. Botany pots can be dyed.
 - A7: stacks of the removed dragon egg shell knife swap to the netherite knife (the new smithing base).
 
@@ -372,6 +372,8 @@ installed, disk cleared, and whether a changelog bullet was added.
 - 2026-12-27: step 3c built: 469 wood ids cut, all become oak ([results](todo/build_1_4_0/step3c_results.md)). Do not open a world with
   smoked chests or drawers that matters before the before/after test has passed.
 - 2026-12-27: step 3d built: phantoms after 5 sleepless nights (B117), in place of the 2 hour limit.
+- 2026-12-28: fix to part 3d: campfires take dye, Tinted Campfires' own click listener is off (it wasted dye and spilled food), Create's free dye asks for
+  building rights. Next is step 6b; its session was not open at this point, so the go has not been sent.
 - 2026-12-28: step 6 part 3d built, step 6 complete: dye and soap keep what a block holds, new color families, soap on unclean blocks, glow ink on wool:
   [step6_3d_results.md](todo/build_1_4_0/step6_3d_results.md). Step 7 runs `/dumpworldjei`, then `tools/gen_jei_world.py`; not before.
 - 2026-12-28: step 6 part 3c built: JEI effect page, villager screen, Nether fog, feeder, names, fuel tooltip, squid, corpses, Wardrobe backpacks,

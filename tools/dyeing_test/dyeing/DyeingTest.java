@@ -61,6 +61,7 @@ public class DyeingTest {
 		traders();
 		refused();
 		Clicks.run();
+		OwnDye.run(Path.of(a[1]));
 		System.out.println(Game.fails == 0 ? "ALL " + Game.checks + " OK" : Game.fails + " FAILED of " + Game.checks);
 	}
 
@@ -152,13 +153,19 @@ public class DyeingTest {
 					CompoundTag kept = e.saveWithoutMetadata();
 					if (mode == Mode.SAME) eq(kept, data.get(p), step + " keeps the data");
 					// a new one may write an empty list the old one had not
-					else for (String key : data.get(p).getAllKeys()) eq(kept.get(key), data.get(p).get(key), step + " keeps " + key);
+					else for (String key : data.get(p).getAllKeys()) if (!burned(from, to, key)) eq(kept.get(key), data.get(p).get(key), step + " keeps " + key);
 					if (mode == Mode.SAME) check(e == before.get(p), step + ": it is the same block entity");
 				}
 				check(w.sent.containsAll(parts.keySet()), step + ": clients are told");
 			}
 			check(!BlockSwap.skips(w, clicked), at + ": other changes run their code again");
 		}
+	}
+
+	/** Unlit Campfire's burn time, which a tinted campfire has not: see OwnDye. */
+	private static boolean burned(Block from, Block to, String key) {
+		return key.equals("CampfireLitTime") && from instanceof net.minecraft.world.level.block.CampfireBlock
+				&& ForgeRegistries.BLOCKS.getKey(to).getNamespace().equals("tintedcampfires");
 	}
 
 	/** What the change did before, to show the level notices spilled items: a plain block change. */
