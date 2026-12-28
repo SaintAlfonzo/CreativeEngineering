@@ -1,10 +1,15 @@
 {
-  "description": "Thorn ticks from standing in or walking through something: cactus; sweetBerryBush, which also covers Immersive Weathering leaf piles and weeds and the Vinery taiga grape bush; Farmer's Respite wither roots; Neapolitan beanstalk thorns; Dustrial Decor barbed panes. Shields only attempt these on tiers with [shields.<tier>].blocksContactTicks = true (diamond and above by default), and then block them from any direction at the physical percentage.",
+  "description": "Thorn ticks from standing in or walking through something: cactus; sweetBerryBush, which also covers Immersive Weathering leaf piles and weeds and the Vinery taiga grape bush; Farmer's Respite wither roots; Neapolitan beanstalk thorns; Dustrial Decor barbed panes; Create Crafts & Additions barbed wire; Immersive Engineering razor wire; Supplementaries bamboo spikes; Upgrade Aquatic guardian spines. Shields only attempt these on tiers with [shields.<tier>].blocksContactTicks = true (diamond and above by default), and then block them from any direction at the physical percentage.",
   "values": [
     "cactus",
     "sweetBerryBush",
     "farmersrespite.witherRoots",
     "neapolitan.beanstalkThorns",
-    "barb"
+    "barb",
+    "barbed_wire",
+    "ieRazorWire",
+    "supplementaries.bamboo_spikes",
+    "upgrade_aquatic.guardianSpine",
+    "upgrade_aquatic.elderGuardianSpine"
   ]
 }

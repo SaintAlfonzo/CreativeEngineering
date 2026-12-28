@@ -22,16 +22,16 @@ import net.minecraft.world.item.Rarity;
  *
  * <p>Everything here is only a DEFAULT: durability, repair item, the physical / elemental / magic
  * reduction and durability cost, and the on-block effects are all live config
- * ({@code CEQConfig.Shields}, {@code [shields.<id>]} in creativeengineering-common.toml). A tier
+ * ({@code CEQConfig.Shields}, {@code [shields.<id>]} in creativeequipment-common.toml). A tier
  * can also default straight into the elemental fire/electric/cold/chemical breakdown instead of
  * the blanket elemental percentage by giving the "elem" constructor argument an {@code int[]}
- * instead of a plain {@code int} - see {@link #defaultElementalBreakdown} - which IRON does
- * (fire 25, the rest 0), as do COPPER, DIAMOND and NETHERITE; GOLD, ECHO, FELSIC and DRAGON default
- * to blanket mode (all four at -1). Either is only an initial value config can then override.
+ * instead of a plain {@code int} - see {@link #defaultElementalBreakdown} - which every tier
+ * but DRAGON does; DRAGON defaults to blanket mode (all four at -1). Either is only an initial value
+ * config can then override.
  *
- * <p>These defaults only fill a freshly generated toml. The pack ships its own tuned
- * {@code creativeengineering-common.toml}, which is what actually plays ({@code tools/shield_check.py}
- * prints both and where they differ).
+ * <p>These defaults only fill a freshly generated toml. The pack ships its own
+ * {@code creativeequipment-common.toml}, which is what actually plays; it holds the same percentages
+ * ({@code tools/shield_check.py} prints both and where they differ).
  *
  * <p>Default rationale (placeholders - tune in config):
  * <ul>
@@ -40,8 +40,7 @@ import net.minecraft.world.item.Rarity;
  *       scaled by the copper tool tier (180 vs iron's 250); gold is half of that scale because a
  *       tool-proportional ~43 would be unusable. IRON's own 336 is vanilla's real, unmodified
  *       shield durability, kept as the starting default now that it's actually enforced.</li>
- *   <li><b>Reduction</b>: physical scales up by tier (copper 40% -> felsic 95%; the shipped
- *       toml has 20% -> 80%); only DRAGON blocks physical hits at vanilla's full 100%. ELEMENTAL and MAGIC - which a plain vanilla
+ *   <li><b>Reduction</b>: physical scales up by tier (copper 40% -> felsic 95%); only DRAGON blocks physical hits at vanilla's full 100%. ELEMENTAL and MAGIC - which a plain vanilla
  *       shield could never block at all before this feature existed - are separate columns.</li>
  * </ul>
  */
@@ -53,13 +52,13 @@ public enum ShieldTier { //TODO: ajdust kbthreshold to be more reasonable, add v
 	//          id            durability  repair item                phys  elem                   magic fireproof     rarity      kbThreshold
 	//  Blocker effect                    Attacker effect
 	COPPER("copper",         242, "minecraft:copper_ingot",           40,  new int[]{0,50,0,0},    0, false, Rarity.COMMON, 1),
-	GOLD("gold",             168, "minecraft:gold_ingot",             50,  30,                    30, false, Rarity.COMMON, 2),
+	GOLD("gold",             168, "minecraft:gold_ingot",             50,  new int[]{50,30,0,30},  30, false, Rarity.COMMON, 2),
 	IRON("iron",             336, "minecraft:iron_ingot",             60,  new int[]{25,0,0,0},    0, false, Rarity.COMMON, 3),
-	DIAMOND("diamond",      1561, "minecraft:diamond",                70,  new int[]{50,0,0,0},   25, false, Rarity.RARE,   4),
+	DIAMOND("diamond",      1561, "minecraft:diamond",                70,  new int[]{65,0,0,0},   25, false, Rarity.RARE,   4),
 	NETHERITE("netherite",  2031, "minecraft:netherite_ingot",        80,  new int[]{100,0,0,0},  50, true,  Rarity.RARE,   5),
-	ECHO("echo",            2124, "create_deep_dark:echo_ingot",      90,  50,                    60, true,  Rarity.EPIC,   6,
+	ECHO("echo",            2124, "create_deep_dark:echo_ingot",      90,  new int[]{100,50,50,50}, 60, true,  Rarity.EPIC,   6,
 		"minecraft:resistance;40;0", ""),
-	FELSIC("felsic",        2501, "felsic_gear:felsic_ingot",         95,  75,                    75, true,  Rarity.EPIC,   7,
+	FELSIC("felsic",        2501, "felsic_gear:felsic_ingot",         95,  new int[]{100,75,75,75}, 75, true,  Rarity.EPIC,   7,
 		"minecraft:resistance;40;1", ""),
 	DRAGON("dragon",        3350, "dragonloot:dragon_scale",          100, 100,                  100, true,  Rarity.EPIC,   8,
 		"minecraft:regeneration;100;0, minecraft:resistance;40;1", "minecraft:poison;100;0");
@@ -88,11 +87,11 @@ public enum ShieldTier { //TODO: ajdust kbthreshold to be more reasonable, add v
 				fireproof, rarity, defaultKnockbackThreshold, "", "");
 	}
 
-	/** Blanket mode, with on-block effects ({@link #ECHO}, {@link #FELSIC}, {@link #DRAGON}). */
+	/** Blanket mode, with on-block effects ({@link #DRAGON}). */
 	ShieldTier(String id, int defaultDurability, String defaultRepairItem,
 			   int defaultPhysical, int defaultElemental, int defaultMagic, boolean fireproof, Rarity rarity,
 			   int defaultKnockbackThreshold, String defaultShielderEffects, String defaultAttackerEffects) {
-		// -1,-1,-1,-1: blanket mode - every tier using an int here (everyone except IRON) stays
+		// -1,-1,-1,-1: blanket mode - every tier using an int here (DRAGON) stays
 		// on the single defaultElemental percentage; see the int[]-taking overloads below and
 		// ShieldConfig#elementalOverrideRaw for the other half of this "-1 = unset" contract.
 		this.id = id;
@@ -115,7 +114,7 @@ public enum ShieldTier { //TODO: ajdust kbthreshold to be more reasonable, add v
 	/**
 	 * Breakdown mode, no on-block effects: the SAME "elem" slot instead takes a 4-element
 	 * {@code {fire, electric, cold, chemical}} array (that order - {@link ElementalKind}'s
-	 * declaration order) in place of one blanket number - what {@link #IRON} uses. A tier that
+	 * declaration order) in place of one blanket number - what every tier but {@link #DRAGON} uses. A tier that
 	 * wants breakdown defaults writes an {@code int[]} literal here instead of a plain {@code int};
 	 * nothing about the constructor call otherwise changes shape or grows a trailing tail of ints.
 	 */
@@ -126,7 +125,7 @@ public enum ShieldTier { //TODO: ajdust kbthreshold to be more reasonable, add v
 				fireproof, rarity, defaultKnockbackThreshold, "", "");
 	}
 
-	/** Breakdown mode, with on-block effects (no current tier needs both, but nothing stops one). */
+	/** Breakdown mode, with on-block effects ({@link #ECHO}, {@link #FELSIC}). */
 	ShieldTier(String id, int defaultDurability, String defaultRepairItem,
 			   int defaultPhysical, int[] defaultElementalBreakdown, int defaultMagic, boolean fireproof, Rarity rarity,
 			   int defaultKnockbackThreshold, String defaultShielderEffects, String defaultAttackerEffects) {
@@ -189,13 +188,14 @@ public enum ShieldTier { //TODO: ajdust kbthreshold to be more reasonable, add v
 	/**
 	 * Default for {@code [shields.<tier>].<gate key>}: whether this tier may block {@code gate}'s ticks at
 	 * all ({@link ShieldTickGate}). Ladder rules: burning and hot blocks from NETHERITE up, thorns and
-	 * barbed panes from DIAMOND up. Below that the shield doesn't even attempt the block - no shield
+	 * barbed panes from DIAMOND up, freezing from ECHO up. Below that the shield doesn't even attempt the block - no shield
 	 * sound, full damage - whatever its percentages say.
 	 */
 	public boolean defaultBlocksTicks(ShieldTickGate gate) {
 		return switch (gate) {
 			case BURN -> ordinal() >= NETHERITE.ordinal();
 			case CONTACT -> ordinal() >= DIAMOND.ordinal();
+			case FREEZE -> ordinal() >= ECHO.ordinal();
 		};
 	}
 
@@ -222,8 +222,7 @@ public enum ShieldTier { //TODO: ajdust kbthreshold to be more reasonable, add v
 
 	/**
 	 * Default per-element override for {@code kind} under {@link ShieldGroup#ELEMENTAL}; -1 means
-	 * "no default, stay in blanket mode" (true for every tier above right now - none has opted
-	 * in). This is what {@code CEQConfig} seeds each tier's {@code elemental_breakdown} toml
+	 * "no default, stay in blanket mode" (only {@link #DRAGON}). This is what {@code CEQConfig} seeds each tier's {@code elemental_breakdown} toml
 	 * entries with, and what {@code ShieldConfig} falls back to before the config file loads -
 	 * the same -1 sentinel and the same source of truth as {@link #defaultReduction}, not a
 	 * second, independently-hardcoded default living in the config layer.

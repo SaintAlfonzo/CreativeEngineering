@@ -23,10 +23,11 @@ import net.minecraft.world.damagesource.DamageSource;
  * - is a data edit to one of those files; no Java, no rebuild.
  *
  * <p><b>Declaration order is classification priority</b> - {@link #classify} returns the first
- * constant whose tag the hit carries, so specific categories sit above broad ones (a blaze
- * fireball is both projectile and fire; PROJECTILE is declared first, so it lands there and is
- * physical, not elemental; thorns is magic and also has a living direct entity, but MAGIC is
- * declared above MELEE so it lands there). {@link #OTHER} carries no tag, matches everything, and
+ * constant whose tag the hit carries, so specific categories sit above broad ones (thorns is magic
+ * and also has a living direct entity, but MAGIC is declared above MELEE so it lands there). Two
+ * rules come before the loop: fire carried by a projectile or a melee hit is {@link #FIRE_PHYSICAL}
+ * (fireballs, a foxhound's bite), and a chemical projectile is ELEMENTAL (the Biomancy acid shot).
+ * {@link #OTHER} carries no tag, matches everything, and
  * must stay last - PHYSICAL doesn't need its own tag check because it is that exhaustive default.
  *
  * <p><b>To add a category:</b> add one constant above {@link #OTHER} naming the tag it reads (any
@@ -35,6 +36,8 @@ import net.minecraft.world.damagesource.DamageSource;
  */
 public enum ShieldCategory {
 	EXPLOSION("explosion", ShieldGroup.PHYSICAL, DamageTags.id("explosion")),
+	/** Half fire, half physical: absorbed at the average of the two percentages ({@link ShieldConfig#reduction}). */
+	FIRE_PHYSICAL("fire_physical", ShieldGroup.PHYSICAL, DamageTags.id("fire_physical")),
 	PROJECTILE("projectile", ShieldGroup.PHYSICAL, DamageTags.id("projectile")),
 	MAGIC("magic", ShieldGroup.MAGIC, DamageTags.id("magic")),
 	ELEMENTAL("elemental", ShieldGroup.ELEMENTAL, DamageTags.id("elemental")),
@@ -65,7 +68,19 @@ public enum ShieldCategory {
 	}
 
 	public static ShieldCategory classify(DamageSource source) {
-		Set<ResourceLocation> tags = DamageTags.tagsOf(source);
+		return classify(DamageTags.tagsOf(source));
+	}
+
+	static ShieldCategory classify(Set<ResourceLocation> tags) {
+		if (!tags.contains(EXPLOSION.tag)) {
+			boolean shot = tags.contains(PROJECTILE.tag);
+			if (tags.contains(FIRE_PHYSICAL.tag) || tags.contains(ElementalKind.FIRE.tag()) && (shot || tags.contains(MELEE.tag))) {
+				return FIRE_PHYSICAL;
+			}
+			if (shot && tags.contains(ElementalKind.CHEMICAL.tag())) {
+				return ELEMENTAL;
+			}
+		}
 		for (ShieldCategory c : values()) {
 			if (c.tag == null || tags.contains(c.tag)) {
 				return c;

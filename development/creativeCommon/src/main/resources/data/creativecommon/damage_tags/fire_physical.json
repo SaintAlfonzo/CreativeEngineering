@@ -1,0 +1,7 @@
+{
+  "description": "Fire hits that shields count as half fire, half physical: the shield absorbs the average of its fire and physical percentages, facing the hit. Besides these ids, any hit that is both fire and a projectile or a melee hit counts by its live flags: dispenser fire charges, foxhound bites, incendiary minigun rounds.",
+  "values": [
+    "fireball",
+    "ieRevolver_dragonsbreath"
+  ]
+}

@@ -3,10 +3,14 @@ package com.SaintAlfonzo.creativeequipment.item;
 import com.SaintAlfonzo.creativeequipment.CEQConfig;
 import com.SaintAlfonzo.creativeequipment.CreativeEquipment;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -19,8 +23,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 /**
  * Bottled Air port. Right-clicking a glass bottle while in water refills {@code airPerBottle} air (150 of 300); vanilla
  * then fills the bottle with water as usual. With a fire source ({@code #creativeequipment:bottled_air/fire_sources}:
- * campfires, fire charge, lava bucket, magma block) in the other hand, one water bottle is taken back out of the
- * inventory and "evaporated": the glass bottle comes back unless it breaks ({@code bottleBreakChance}). Drinking a
+ * campfires, fire charge, lava bucket, magma block) in the other hand, the water just filled evaporates: the bottle stays
+ * a glass bottle, unless it breaks ({@code bottleBreakChance}). Water bottles in the inventory are not touched. Drinking a
  * water bottle while under water is blocked ({@code noDrinkingUnderwater}), so the bottle can't be an endless air
  * supply. Server and client both run the event; only the server changes anything.
  */
@@ -41,25 +45,25 @@ public final class BottledAir {
 			if (cfg.noDrinkingUnderwater.get() && player.isUnderWater()) event.setCanceled(true);
 			return;
 		}
-		if (!stack.is(Items.GLASS_BOTTLE) || player.level.isClientSide) return;
+		if (!stack.is(Items.GLASS_BOTTLE)) return;
 		int max = player.getMaxAirSupply();
 		int air = player.getAirSupply();
 		if (air >= max) return;
-		player.setAirSupply(Math.min(max, air + cfg.airPerBottle.get()));
 		InteractionHand other = event.getHand() == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
-		if (!cfg.fireEvaporates.get() || !player.getItemInHand(other).is(FIRE_SOURCES)) return;
-		Inventory inv = player.getInventory();
-		for (int slot = Inventory.INVENTORY_SIZE - 1; slot > 0; slot--) {
-			ItemStack held = inv.getItem(slot);
-			if (isWaterBottle(held)) {
-				held.shrink(1);
-				if (player.getRandom().nextDouble() > cfg.bottleBreakChance.get()) {
-					ItemStack bottle = new ItemStack(Items.GLASS_BOTTLE);
-					if (!inv.add(bottle)) player.drop(bottle, false);
-				}
-				break;
-			}
+		boolean evaporates = cfg.fireEvaporates.get() && player.getItemInHand(other).is(FIRE_SOURCES);
+		if (evaporates) {
+			// The water filled now is gone at once, so the glass bottle never turns into a water bottle.
+			event.setCanceled(true);
+			event.setCancellationResult(InteractionResult.SUCCESS);
 		}
+		if (!(player instanceof ServerPlayer server)) return;
+		player.setAirSupply(Math.min(max, air + cfg.airPerBottle.get()));
+		if (!evaporates) return;
+		player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
+		player.level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BOTTLE_FILL, SoundSource.NEUTRAL, 1.0F, 1.0F);
+		if (!player.getAbilities().instabuild && player.getRandom().nextDouble() <= cfg.bottleBreakChance.get()) stack.shrink(1);
+		// The client may have filled the bottle in advance (its air or config differs for a moment).
+		server.containerMenu.sendAllDataToRemote();
 	}
 
 	private static boolean isWaterBottle(ItemStack stack) {

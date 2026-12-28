@@ -38,9 +38,7 @@ StartupEvents.registry('item', event => {
 			.fireResistant()                              // echo gear survives fire (Item.Properties.fireResistant)
 			.group('tools')
 			.displayName(pretty)
-			// On-hit Weakness I + Darkness I (DF4, DF19) (tooltip + effect) registered via
-			// global.toolEffects.onHit() in CB startup creativeengineering/tool_effects.js — matches
-			// create_deep_dark:echo_sword's own tooltip/effect for consistency.
+			// On-hit effects and their tooltip: the echo row of gear_effects.js, shared with the echo sword.
 	})
 })
 

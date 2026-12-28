@@ -26,6 +26,15 @@ b.goose_nest = 'creativedelight:goose_nest';
 b.goose_egg_nest = 'creativedelight:goose_egg_nest';
 b.duck_egg_crate = 'creativedelight:duck_egg_crate';   // Creative Delight compat/incubation/crate/WaterfowlEggCrates.java
 b.goose_egg_crate = 'creativedelight:goose_egg_crate';
+// Shields: machine and spike blocks whose hits carry no position (creativeequipment tags/equipmenttags.js)
+b.t_shield_machines = '#creativeequipment:shield_machines';
+b.crushing_wheel_controller = 'create:crushing_wheel_controller'; // no item
+b.design_decor_crushing_wheel_controller = 'design_decor:crushing_wheel_controller'; // no item
+b.generator_induction_rotor = 'powergrid:generator_induction_rotor';
+b.generator_large_induction_rotor = 'powergrid:generator_large_induction_rotor';
+b.flesh_spike = 'biomancy:flesh_spike';
+b.fleshkin_chest = 'biomancy:fleshkin_chest';
+b.primordial_cradle = 'biomancy:primordial_cradle';
 b.oven = 'creativedelight:oven';                 // Creative Common oven/OvenBlock.java
 // Oven heat (feature_writeup/oven.md 2.4): non-stove sources below the oven
 b.magma_block = 'minecraft:magma_block';

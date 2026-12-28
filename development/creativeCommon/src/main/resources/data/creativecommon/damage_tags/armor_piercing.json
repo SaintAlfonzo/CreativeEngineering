@@ -1,8 +1,7 @@
 {
-  "description": "Every source with vanilla's bypassArmor flag - skips armor, toughness AND shield blocking. Deliberately excludes 'arrow' (only Nock Enough Arrows' reinforced variant sets this, vanilla arrows don't) for the same reason melee.json excludes 'mob'/'player' - rely on the live flag for ids that are reused both ways.",
+  "description": "Every source with vanilla's bypassArmor flag - skips armor, toughness AND shield blocking. Deliberately excludes 'arrow' (only Nock Enough Arrows' reinforced variant sets this, vanilla arrows don't) for the same reason melee.json excludes 'mob'/'player' - rely on the live flag for ids that are reused both ways. 'onFire' is left out too: burning sets the flag, a dispenser's fire charge has the same id without it.",
   "values": [
     "inFire",
-    "onFire",
     "inWall",
     "cramming",
     "drown",

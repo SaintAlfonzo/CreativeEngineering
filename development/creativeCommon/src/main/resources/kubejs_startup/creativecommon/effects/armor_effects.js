@@ -81,6 +81,7 @@ console.log('Armor Effects framework loading')
 	const $ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
 	const $ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
 	const $MobEffectCategory = Java.loadClass('net.minecraft.world.effect.MobEffectCategory')
+	const $EffectRules = Java.loadClass('com.SaintAlfonzo.creativecommon.effect.EffectRules')
 
 	const MAX_EFFECTS = 7
 	// index 0 = level I (amplifier 0 - never shown, vanilla convention), so ROMAN[amplifier]
@@ -117,6 +118,14 @@ console.log('Armor Effects framework loading')
 		return ' ' + (ROMAN[amp] || String(amp + 1))
 	}
 
+	// The level the effect list shows: the spec's, lowered to the effect's cap (CommonConfig [effects] levelCaps).
+	function cappedAmplifier(spec) {
+		var amp = spec.amplifier || 0
+		if (amp <= 0) return 0
+		var me = resolveEffect(spec.effect)
+		return me ? $EffectRules.capAmplifier(me, amp) : amp
+	}
+
 	// Resolves a spec's display name + color code, without requiring the caller to
 	// have specified either. Safe to call any time (lazy Java lookups only).
 	function describe(spec) {
@@ -129,7 +138,7 @@ console.log('Armor Effects framework loading')
 				try { color = (me.getCategory() === $MobEffectCategory.HARMFUL) ? 'c' : 'a' } catch (err) {}
 			}
 		}
-		return { name: name + amplifierSuffix(spec.amplifier), color: color }
+		return { name: name + amplifierSuffix(cappedAmplifier(spec)), color: color }
 	}
 
 	// Builds the full raw-string tooltip block for one header + its effects list,

@@ -16,7 +16,7 @@ const ctx = vm.createContext({
 	global: { effect: { resolve: effect } },
 	Java: { loadClass: name => name.endsWith('GearEffects')
 		? { keep: (p, me, dur, amp) => kept.push([me.id, dur, amp]), hitItem: () => '' }
-		: { mark() {}, HARMFUL: 'HARMFUL' } },
+		: { mark() {}, HARMFUL: 'HARMFUL', capAmplifier: (me, amp) => me.id === 'minecraft:darkness' ? 0 : amp } },
 	EntityEvents: { hurt() {} },
 	PlayerEvents: { tick: f => { ticks.held = f } },
 })
@@ -37,5 +37,7 @@ check('standing', run(false), [['minecraft:haste', 10, 1], ['minecraft:night_vis
 check('crouching', run(true), [['minecraft:night_vision', 40, 0]])
 const lines = G.armorEffects._buildTooltipLines('While held', G.toolEffects.HELD['t:pick'])
 check('tooltip', [lines.length, /Haste II .*\(infinite, not while crouching\)$/.test(lines[1]), /\(infinite\)$/.test(lines[2])], [3, true, true])
+const capped = G.armorEffects._buildTooltipLines('On hit', [{ effect: 'minecraft:darkness', amplifier: 1 }])
+check('tooltip shows the capped level', / II/.test(capped[1]), false)
 console.log(`held effects: ${ok} ok, ${bad} failed`)
 process.exit(bad ? 1 : 0)

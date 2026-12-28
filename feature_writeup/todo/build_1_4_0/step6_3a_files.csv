@@ -1,0 +1,73 @@
+feature,change,path
+B2 echo tools and sword,added,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/EchoSwordEffectProcedureMixin.java
+B2 echo tools and sword,added,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/EchoSwordTooltipMixin.java
+B2 echo tools and sword,changed,development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/items/echo_tools.js
+"B2 echo tools and sword, B4 Haste",changed,development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/gear_effects.js
+B2 effect level in tooltips,changed,development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/armor_effects.js
+B2 effect level in tooltips,changed,tools/effect_rules_test/held_effects_test.js
+"B3 dragon bow, crossbow, trident, horse armor",added,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/DragonSpecials.java
+"B3 dragon bow, crossbow, trident, horse armor",added,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/DragonBowMixin.java
+"B3 dragon bow, crossbow, trident, horse armor",added,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/DragonCrossbowMixin.java
+"B3 dragon bow, crossbow, trident, horse armor",added,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/DragonHorseArmorMixin.java
+"B3 dragon bow, crossbow, trident, horse armor",added,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/DragonSpecialsEnchantMixin.java
+"B3 dragon bow, crossbow, trident, horse armor",added,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/DragonTridentEntityMixin.java
+"B3 dragon bow, crossbow, trident, horse armor",added,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/DragonTridentItemMixin.java
+"B3 rarity, B70, B71 knives",changed,development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/func/tune_tools.js
+B71 dragon tooth knife,added,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/MagicWeapons.java
+"B71, grindstone tooltips",changed,kubejs/assets/creativeequipment/kubejs/tooltips.js
+"B74, B87 to B91, B106, B109, B115 shields",added,development/creativeCommon/src/main/resources/data/creativecommon/damage_tags/fire_physical.json
+"B74, B87 to B91, B106, B109, B115 shields",added,development/creativeCommon/src/main/resources/data/creativecommon/damage_tags/freeze_tick.json
+"B74, B87 to B91, B106, B109, B115 shields",added,development/creativeCommon/src/main/resources/data/creativecommon/damage_tags/from_above.json
+"B74, B87 to B91, B106, B109, B115 shields",added,development/creativeCommon/src/main/resources/data/creativecommon/damage_tags/from_below.json
+"B74, B87 to B91, B106, B109, B115 shields",added,development/creativeCommon/src/main/resources/data/creativecommon/damage_tags/machine_hit.json
+"B74, B87 to B91, B106, B109, B115 shields",added,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/LavaHurtMixin.java
+"B74, B87 to B91, B106, B109, B115 shields",added,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/ShotOriginMixin.java
+"B74, B87 to B91, B106, B109, B115 shields",added,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/shield/HitOrigin.java
+"B74, B87 to B91, B106, B109, B115 shields",added,tools/shield_test/com/SaintAlfonzo/creativecommon/damage/TestTags.java
+"B74, B87 to B91, B106, B109, B115 shields",changed,development/creativeCommon/src/main/resources/data/creativecommon/damage_tags/armor_piercing.json
+"B74, B87 to B91, B106, B109, B115 shields",changed,development/creativeCommon/src/main/resources/data/creativecommon/damage_tags/blunt.json
+"B74, B87 to B91, B106, B109, B115 shields",changed,development/creativeCommon/src/main/resources/data/creativecommon/damage_tags/chemical.json
+"B74, B87 to B91, B106, B109, B115 shields",changed,development/creativeCommon/src/main/resources/data/creativecommon/damage_tags/cold.json
+"B74, B87 to B91, B106, B109, B115 shields",changed,development/creativeCommon/src/main/resources/data/creativecommon/damage_tags/contact_tick.json
+"B74, B87 to B91, B106, B109, B115 shields",changed,development/creativeCommon/src/main/resources/data/creativecommon/damage_tags/environmental.json
+"B74, B87 to B91, B106, B109, B115 shields",changed,development/creativeCommon/src/main/resources/data/creativecommon/damage_tags/firearm.json
+"B74, B87 to B91, B106, B109, B115 shields",changed,development/creativeCommon/src/main/resources/data/creativecommon/damage_tags/magic.json
+"B74, B87 to B91, B106, B109, B115 shields",changed,development/creativeCommon/src/main/resources/data/creativecommon/damage_tags/melee.json
+"B74, B87 to B91, B106, B109, B115 shields",changed,development/creativeCommon/src/main/resources/data/creativecommon/damage_tags/misc.json
+"B74, B87 to B91, B106, B109, B115 shields",changed,development/creativeCommon/src/main/resources/data/creativecommon/damage_tags/piercing.json
+"B74, B87 to B91, B106, B109, B115 shields",changed,development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/block_dict.js
+"B74, B87 to B91, B106, B109, B115 shields",changed,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/shield/ElementalKind.java
+"B74, B87 to B91, B106, B109, B115 shields",changed,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/shield/ShieldBlockHandler.java
+"B74, B87 to B91, B106, B109, B115 shields",changed,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/shield/ShieldBlocking.java
+"B74, B87 to B91, B106, B109, B115 shields",changed,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/shield/ShieldCategory.java
+"B74, B87 to B91, B106, B109, B115 shields",changed,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/shield/ShieldConfig.java
+"B74, B87 to B91, B106, B109, B115 shields",changed,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/shield/ShieldTickGate.java
+"B74, B87 to B91, B106, B109, B115 shields",changed,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/shield/ShieldTier.java
+"B74, B87 to B91, B106, B109, B115 shields",changed,tools/shield_check.py
+"B74, B87 to B91, B106, B109, B115 shields",changed,tools/shield_test/com/SaintAlfonzo/creativeequipment/shield/ShieldConfigTest.java
+"B74, B87 to B91, B106, B109, B115 shields",changed,tools/test_shields.sh
+"B74, B87 to B91, B106, B109, B115 shields",generated,feature_writeup/investigations_1.4.0/shields_matrix.csv
+"gameplay/misc #9, gear-tuning #6 grindstone",added,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/GrindstoneRename.java
+"gameplay/misc #9, gear-tuning #6 grindstone",added,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/GrindstoneRepair.java
+"gameplay/misc #9, gear-tuning #6 grindstone",added,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/client/GrindstoneNameBox.java
+"gameplay/misc #9, gear-tuning #6 grindstone",added,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/GrindstoneMenuMixin.java
+"gameplay/misc #9, gear-tuning #6 grindstone",added,development/creativeEquipment/src/main/resources/data/creativeequipment/tags/items/grindstone_ignore.json
+"gameplay/misc #9, gear-tuning #6 grindstone",added,kubejs/assets/creativeequipment/kubejs/jei_grindstone.js
+"gameplay/misc #9, gear-tuning #6 grindstone",changed,development/creativeEquipment/src/main/resources/assets/creativeequipment/lang/en_us.json
+gear tests,changed,tools/check_all.py
+grindstone tips (tooltips #26),changed,kubejs/assets/creativetips/loading_tips/tips.json
+grindstone tips (tooltips #26),generated,feature_writeup/loading_tips_list.md
+"grindstone, B3, B71 tests",added,tools/gear_test/com/SaintAlfonzo/creativeequipment/gear/GearTest.java
+"grindstone, B3, B71 tests",added,tools/test_gear.sh
+interface #27 armor bar,added,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/ArmorBarRendererFirstRowMixin.java
+interface #27 armor bar,changed,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/compat/ArmorOverflowRenderer.java
+interface #27 armor bar,deleted,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/ArmorBarRendererOverflowTickMixin.java
+items/storage-and-item-loss #11 storage pot skin,changed,kubejs/data/creativeequipment/kubejs/other/backpack_skins.js
+ports/featureporting #3 Bottled Air,changed,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/item/BottledAir.java
+"shields, B2, B3, B71, grindstone, armor overflow",changed,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CEQConfig.java
+"shields, B2, B3, B71, grindstone, armor overflow",changed,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CreativeEquipment.java
+"shields, B2, B3, B71, grindstone, armor overflow",changed,development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/EquipmentMixinPlugin.java
+"shields, B2, B3, B71, grindstone, armor overflow",changed,development/creativeEquipment/src/main/resources/creativeequipment.mixins.json
+"shields, B3, Bottled Air settings",changed,config/creativeequipment-common.toml
+"shields, B3, Bottled Air settings",changed,configs_edited/root_config/creativeequipment-common.toml
+"shields, B71 tags",changed,kubejs/data/creativeequipment/kubejs/tags/equipmenttags.js

@@ -1,0 +1,6 @@
+{
+  "description": "Freezing ticks: powder snow, and the freezing fan and cold heat sink that share its id. Shields only attempt these on tiers with [shields.<tier>].blocksFreezeTicks = true (echo and above by default), and then block them from any direction at the cold percentage.",
+  "values": [
+    "freeze"
+  ]
+}

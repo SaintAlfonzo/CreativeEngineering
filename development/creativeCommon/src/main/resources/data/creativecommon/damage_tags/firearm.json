@@ -1,8 +1,11 @@
 {
-  "description": "Bullets and slugs: every IE revolver round, the railgun, Pneumatic armour-piercing minigun ammo.",
+  "description": "Bullets and slugs: every IE revolver round, the railgun, Pneumatic armour-piercing minigun ammo, the AE2 matter cannon, Old Guns bullets, cannon balls and rockets.",
   "values": [
     "ieRevolver_*",
     "ieRailgun",
-    "armor_piercing"
+    "armor_piercing",
+    "matter_cannon",
+    "oldguns.firearm",
+    "oldguns.artillery"
   ]
 }

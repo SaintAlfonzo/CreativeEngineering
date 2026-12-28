@@ -1,8 +1,11 @@
 {
-  "description": "The world itself: hunger, drying out, water against Ender creatures.",
+  "description": "The world itself: hunger, drying out, water against Ender creatures, body temperature and spicy food.",
   "values": [
     "starve",
     "dryout",
-    "wasWatered"
+    "wasWatered",
+    "creativeatmosphere.hypothermia",
+    "creativeatmosphere.heatstroke",
+    "creativeatmosphere.spicy_burn"
   ]
 }

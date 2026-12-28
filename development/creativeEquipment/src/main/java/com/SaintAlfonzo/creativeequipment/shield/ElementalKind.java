@@ -3,6 +3,7 @@ package com.SaintAlfonzo.creativeequipment.shield;
 import com.SaintAlfonzo.creativeequipment.CEQConfig;
 
 import java.util.Locale;
+import java.util.Set;
 
 import javax.annotation.Nullable;
 
@@ -43,6 +44,10 @@ public enum ElementalKind {
 		return key;
 	}
 
+	ResourceLocation tag() {
+		return tag;
+	}
+
 	public String label() {
 		return key.substring(0, 1).toUpperCase(Locale.ROOT) + key.substring(1);
 	}
@@ -50,7 +55,11 @@ public enum ElementalKind {
 	/** First (in declaration order) whose tag the hit carries; null if none of the four match. */
 	@Nullable
 	public static ElementalKind classify(DamageSource source) {
-		var tags = DamageTags.tagsOf(source);
+		return classify(DamageTags.tagsOf(source));
+	}
+
+	@Nullable
+	static ElementalKind classify(Set<ResourceLocation> tags) {
 		for (ElementalKind k : values()) {
 			if (tags.contains(k.tag)) {
 				return k;

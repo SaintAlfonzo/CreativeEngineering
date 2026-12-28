@@ -122,6 +122,7 @@ TEST_EST = {
 	'test_loot_piles': 1,
 	'test_sand_dunes': 1,
 	'test_sawdust_soak': 1,
+	'test_gear': 4,
 	'test_gear_nbt': 6,
 	'test_texturetools': 32,
 	'test_train_map': 6,

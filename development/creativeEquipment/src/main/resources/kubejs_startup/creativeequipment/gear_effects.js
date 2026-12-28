@@ -99,17 +99,18 @@
 
 	// ═══════════════════════════ tool bonuses ═══════════════════════════════════
 
-	// Echo tools (creativeequipment:echo_pickaxe/axe/shovel/hoe, see
-	// [[echo-tier-tools]]) mirror create_deep_dark:echo_sword's own on-hit Weakness II +
-	// Darkness (5 sec.), registered through the generic framework (see [[echo-armor-set-bonus]] for why echo ARMOR's set
-	// bonus, by contrast, stays a mixin - that constraint doesn't apply here since the
-	// on-hit tool effect was always our own KubeJS code, never CDD's).
+	// Echo tools and the echo sword share one row. Create: Deep Dark's own sword effects and tooltip lines are off
+	// (mixin/EchoSwordEffectProcedureMixin, EchoSwordTooltipMixin). Weakness, Darkness and Blindness hinder players;
+	// Slowness is there for mobs, which Darkness and Blindness do nothing to.
+	// Darkness is given at level II; its cap below shows and applies level I until that entry is taken out.
 	// Single-level effects (CommonConfig [effects] levelCaps =1: Darkness, Nausea, Trippy, Earthquake, Fear, Soul Cross,
 	// Slow Falling) are given at amplifier 0: the cap shows and applies level I anyway, and a 1 here only made the
 	// tooltip say II (ruling DF4, gear-tuning #3).
 	var echoHit = [
 		{ effect: ef.weakness, amplifier: 1, duration: 100 },
-		{ effect: ef.darkness, amplifier: 0, duration: 100 },
+		{ effect: ef.darkness, amplifier: 1, duration: 100 },
+		{ effect: ef.blindness, amplifier: 0, duration: 100 },
+		{ effect: ef.slowness, amplifier: 1, duration: 60 },
 	]
 	var discombobulate = [
 		{ effect: ef.nausea, amplifier: 0, duration: 100 },
@@ -126,10 +127,19 @@
 	global.toolEffects.onHit(i.echo_axe, echoHit)
 	global.toolEffects.onHit(i.echo_shovel, echoHit)
 	global.toolEffects.onHit(i.echo_hoe, echoHit)
+	if (global.has('create_deep_dark')) global.toolEffects.onHit(i.echo_sword, echoHit)
+
+	// Haste for the digging tools, below dragon for felsic; crouch to mine at normal speed.
+	if (global.has('felsic_gear')) {
+		;[i.felsic_pickaxe, i.felsic_axe, i.felsic_shovel].forEach(id =>
+			global.toolEffects.held(id, { effect: ef.haste, amplifier: 0, unlessCrouching: true }))
+	}
 
 	// ═══════════════════════════ dragon ═══════════════════════════════════
 	// Dragon Loot's tools; rows naming another optional mod's effect sit in its own guard.
 	if (global.has('dragonloot')) {
+		;[i.dragon_pickaxe, i.dragon_axe, i.dragon_shovel].forEach(id =>
+			global.toolEffects.held(id, { effect: ef.haste, amplifier: 1, unlessCrouching: true }))
 		global.toolEffects.onHit(i.dragon_sword, { effect: ef.weakness, amplifier: 2, duration: 200 })
 		if (global.has('alexsmobs')) global.toolEffects.onHit(i.dragon_sword, { effect: ef.exsanguination, amplifier: 1, duration: 150 })
 		if (global.has('botania')) global.toolEffects.held(i.dragon_sword, { effect: ef.soul_cross, amplifier: 0, duration: 50 })

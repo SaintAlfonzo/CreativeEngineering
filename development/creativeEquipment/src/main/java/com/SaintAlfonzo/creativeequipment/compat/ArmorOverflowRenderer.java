@@ -24,12 +24,10 @@ import net.minecraftforge.fml.common.Mod;
 import java.util.List;
 
 /**
- * No detailab-compatible "armor overflow" mod exists (checked) - detailab's own
- * {@code ArmorBarRenderer#render} only ever draws one row of 10 armor-point icons (2 points each)
- * and collapses anything past 20 points into tiny 3px tick marks to the left of the bar. This adds
- * real extra rows instead, using whatever textured/recolored icon each armor piece already has
- * registered (via {@link DetailArmorBarCompat} or detailab itself) - stacked above row 0, which is
- * left entirely to detailab.
+ * Armor points above 20, in rows over Detail Armor Bar's own row. detailab draws one row of 10 icons (2 points each);
+ * {@code mixin.ArmorBarRendererFirstRowMixin} makes that row the first 20 points. The points above 20 fill further rows
+ * from left to right, each icon as {@link DetailArmorBarCompat} or detailab registered it for the armor piece. The last
+ * row ends with its last point: no empty icons.
  *
  * <p>Hooks the exact same event detailab's own {@code PlayerEvents#onArmorRender} does -
  * {@code RenderGuiOverlayEvent.Pre} for {@code VanillaGuiOverlay.ARMOR_LEVEL} - at
@@ -40,8 +38,7 @@ import java.util.List;
  * <p>Row contents/order come from {@link ArmorBarRendererAccessor}, a Mixin invoker onto
  * detailab's own private {@code getArmorPoints(Player)} - the exact list its row-0 loop draws
  * from (attribute-modifier bonus points, slot order and all) - rather than re-deriving that
- * algorithm independently. Row 0 itself always shows the LAST (possibly partial) 20-point chunk;
- * this draws the earlier full 20-point chunks as rows above it, topmost row first so that in
+ * algorithm independently. The topmost row is drawn first, so that in
  * compact mode each lower row paints over the bottom of the row above it (the "tucked behind"
  * look) - see {@link com.SaintAlfonzo.creativeequipment.CEQConfig.ArmorOverflow#compact}.
  *
@@ -57,7 +54,7 @@ import java.util.List;
 @Mod.EventBusSubscriber(modid = com.SaintAlfonzo.creativeequipment.CreativeEquipment.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class ArmorOverflowRenderer {
 	private static final String MODID = "detailab";
-	private static final int ROW_SIZE = 20; // armor points per row (10 icons x 2 points)
+	public static final int ROW_SIZE = 20; // armor points per row (10 icons x 2 points)
 	private static final int FULL_ROW_SPACING = 9; // icon height, px
 
 	@SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
@@ -80,7 +77,6 @@ public class ArmorOverflowRenderer {
 		int screenWidth = mc.getWindow().getGuiScaledWidth() / 2 - 91;
 		int yPos = row0Y(mc, player);
 		int spacing = com.SaintAlfonzo.creativeequipment.CEQConfig.ARMOR_OVERFLOW.compact.get() ? com.SaintAlfonzo.creativeequipment.CEQConfig.ARMOR_OVERFLOW.compactRowSpacing.get() : FULL_ROW_SPACING;
-		int stackRow = stackCount * ROW_SIZE;
 		PoseStack matrices = event.getPoseStack();
 
 		RenderSystem.enableBlend();
@@ -88,19 +84,25 @@ public class ArmorOverflowRenderer {
 		// Topmost row first, so a lower (closer-to-hotbar) row's draw call - later in this loop -
 		// paints over the bottom sliver of the row above it when spacing is tucked tight.
 		for (int row = stackCount; row >= 1; row--) {
-			drawRow(matrices, armorPoints, stackRow - row * ROW_SIZE, screenWidth, yPos - row * spacing);
+			drawRow(matrices, armorPoints, row * ROW_SIZE, screenWidth, yPos - row * spacing);
 		}
 		RenderSystem.disableBlend();
 		RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
 		RenderSystem.setShaderTexture(0, GuiComponent.GUI_ICONS_LOCATION);
 	}
 
-	/** One full 20-point (10-icon) row, starting at armorPoints[offset] - mirrors ArmorBarRenderer#render's own row loop. */
+	/** One row of up to 20 points (10 icons), starting at armorPoints[offset] - mirrors ArmorBarRenderer#render's own row loop. */
 	private static void drawRow(PoseStack matrices, List<Pair<ItemStack, CustomArmorBar>> armorPoints, int offset, int xBase, int y) {
 		for (int count = 0; count < 10; count++) {
 			int xPos = xBase + count * 8;
-			Pair<ItemStack, CustomArmorBar> am1 = armorPoints.get(offset + count * 2);
-			Pair<ItemStack, CustomArmorBar> am2 = armorPoints.get(offset + count * 2 + 1);
+			int point = offset + count * 2;
+			if (point >= armorPoints.size()) return;
+			Pair<ItemStack, CustomArmorBar> am1 = armorPoints.get(point);
+			if (point + 1 == armorPoints.size()) { // odd number of points: half an icon
+				am1.getSecond().draw(am1.getFirst(), matrices, xPos, y, true, false);
+				return;
+			}
+			Pair<ItemStack, CustomArmorBar> am2 = armorPoints.get(point + 1);
 			if (am1.getSecond() == am2.getSecond()) {
 				am1.getSecond().draw(am1.getFirst(), matrices, xPos, y, false, false);
 			} else {

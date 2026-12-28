@@ -51,6 +51,9 @@ global.tags.add(e, 'creativeequipment:dragon_gear', [
 // CEQConfig.BonemealCharm (chance/damageChance/damagePerUse).
 global.tags.add(e, 'creativeequipment:bonemeal_charms', [i.dragon_hoe])
 
+// Weapons whose melee hits deal magic damage (gear/MagicWeapons.java).
+global.tags.add(e, 'creativeequipment:magic_weapons', [i.dragon_tooth_knife])
+
 // Hardened leather: Wardrobe's and Immersive Engineering's ersatz leather (backpack, saddle, leather horse armor:
 // equipment/leather.js, gear/tuning #8)
 t.add(e, i.t_leather_hardened, [i.hardened_leather, i.ersatz_leather])
@@ -100,4 +103,19 @@ ServerEvents.tags('item', e => {
 	global.tags.remove(e, i.t_camera_equipment, [
 		// e.g. i.camera_stand,
 	])
+})
+
+// Machines and Biomancy spikes, whose hits carry no position: a raised shield blocks them while its holder faces the
+// nearest one (shield/ShieldBlocking.java, damage tag creativecommon:machine_hit).
+ServerEvents.tags('block', e => {
+	const t = global.tags
+	const b = global.blocks
+	const i = global.item
+	t.add(e, b.t_shield_machines, [
+		i.mechanical_saw, i.mechanical_drill, i.mechanical_roller, i.crushing_wheel, b.crushing_wheel_controller,
+		i.crusher, i.sawmill,
+		b.generator_induction_rotor, b.generator_large_induction_rotor,
+		b.flesh_spike, b.fleshkin_chest, b.primordial_cradle
+	])
+	t.addMatching(e, b.t_shield_machines, ['design_decor:*_crushing_wheel', b.design_decor_crushing_wheel_controller])
 })

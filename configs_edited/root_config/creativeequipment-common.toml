@@ -16,6 +16,25 @@
 		#Range: > 0
 		amountPerInterval = 50
 
+	#Dragon bow, crossbow, trident and horse armor (gear.DragonSpecials), about twice the plain weapons.
+	[dragon_gear.specials]
+		#Arrow damage of the dragon bow and crossbow, as a multiple of the plain bow's and crossbow's.
+		#Range: 0.0 ~ 100.0
+		arrowDamage = 2.0
+		#Attack damage of the dragon trident as its tooltip shows it (trident: 9).
+		#Range: 1.0 ~ 1000.0
+		tridentMelee = 18.0
+		#Damage of a thrown dragon trident (trident: 8).
+		#Range: 0.0 ~ 1000.0
+		tridentThrown = 16.0
+		#Enchantability of the dragon bow, crossbow and trident; the other dragon gear has 25.
+		#Range: 1 ~ 100
+		enchantability = 25
+		#Armor points of the dragon horse armor (diamond: 11, netherite: 13). A horse wearing it gets a
+		#change when the armor is put on again or the horse is loaded.
+		#Range: 0 ~ 30
+		horseArmorProtection = 15
+
 #Held-item elytra air brake: right-click and hold the air brake item (like drawing
 #a bow) while gliding to bleed off speed. Horizontal and upward motion decelerate
 #at a steady rate; downward motion is only slowed slightly, so it brakes forward
@@ -662,13 +681,15 @@
 #A raised tier shield sorts each incoming hit into one of three kinds and looks that
 #kind up under its own tier, each tuned independently:
 #  physical   melee, blunt/cutting machinery, piercing, firearms, explosions,
-#             projectiles and anything unclassified. (A blaze fireball counts as a
-#             projectile, so physical, not elemental; thorns counts as magic.)
+#             projectiles and anything unclassified. (Thorns counts as magic.)
 #  elemental  fire, cold, electric and chemical (acid/poison) damage - none of which
 #             a vanilla shield can block at all.
 #  magic      vanilla magic (poison / instant damage, potions, evoker fangs, thorns,
 #             warden boom) plus the pack's own psychic and life-drain damage.
-#Every one of those is a damage tag under data/creativeengineering/damage_tags/, most
+#Fireballs, burning bites and burning rounds (the fire_physical tag, or any fire hit that
+#is a projectile or a melee hit) are half fire, half physical: the average of the two
+#percentages. Touching lava is never blocked.
+#Every one of those is a damage tag under data/creativecommon/damage_tags/, most
 #of them explicit lists of message ids (so 'I don't see a magic.json' is fixed - every
 #vanilla-flagged kind now has its own visible, editable file, not just a hidden flag
 #check), 'elemental' and 'magic' being pure meta tags that only #include finer ones.
@@ -706,7 +727,7 @@
 	#apart. The shield doesn't attempt the block (no shield sound, full damage). Instant
 	#Damage and other one-off magic hits are unaffected. The default is every effect in the
 	#pack that deals tick damage.
-	unblockableEffectTicks = "minecraft:poison, minecraft:wither, everythingcopper:copper_poisoning, alexsmobs:debilitating_sting, alexsmobs:exsanguination, alexsmobs:ender_flu, endersdelight:phasing"
+	unblockableEffectTicks = "minecraft:poison, minecraft:wither, everythingcopper:copper_poisoning, alexsmobs:debilitating_sting, alexsmobs:exsanguination, alexsmobs:ender_flu, endersdelight:phasing, creativecommon:toxin"
 
 	#Per damage kind (physical / elemental / magic): how the raised shield's direction is checked.
 	#  REQUIRED       vanilla: the source needs a position and must be in front of you.
@@ -720,6 +741,10 @@
 		physical = "REQUIRED"
 		#Allowed Values: REQUIRED, IF_POSITIONED, NONE
 		elemental = "IF_POSITIONED"
+		#Degrees you must look up to block falling blocks (anvils, dripstone, icicles), or down to
+		#block landing on dripstone, icicles and Biomancy flesh spikes. Both block as physical damage.
+		#Range: 0 ~ 90
+		lookAngle = 45
 
 	[shields.copper]
 		#Max durability. Live: changing it takes effect on existing shields immediately
@@ -732,7 +757,7 @@
 		#Comma-separated entries of  effectId;durationTicks[;amplifier[;categories]]
 		#  amplifier   0 = level I (default 0)
 		#  categories  optional, '|'-separated: physical|elemental|magic, or the finer
-		#              melee|explosion|projectile|other. The effect only fires for those
+		#              melee|explosion|projectile|fire_physical|other. The effect only fires for those
 		#              kinds of hit. Omit = every kind.
 		#Example: minecraft:resistance;100;0;physical, minecraft:fire_resistance;200
 		#Unknown effect ids are skipped with one warning in the log.
@@ -754,10 +779,16 @@
 		blocksBurnTicks = false
 		#Whether this tier may block thorn ticks at all: the creativecommon:contact_tick
 		#damage tag (cactus, berry bushes, leaf piles, weeds, wither roots, beanstalk thorns,
-		#barbed panes). Default: diamond and above.
+		#barbed panes and wire, razor wire, bamboo spikes, guardian spines). Default: diamond
+		#and above.
 		#false = the shield doesn't attempt the block (no shield sound, full damage). true = it
 		#blocks from any direction at the hit's normal percentage (a 1-damage tick is fully blocked).
 		blocksContactTicks = false
+		#Whether this tier may block freezing ticks at all: the creativecommon:freeze_tick
+		#damage tag (powder snow, freezing fans, cold heat sinks). Default: echo and above.
+		#false = the shield doesn't attempt the block (no shield sound, full damage). true = it
+		#blocks from any direction at the hit's normal percentage (a 1-damage tick is fully blocked).
+		blocksFreezeTicks = false
 
 		#Percent (0-100) of the hit absorbed, per damage kind. 0 = not blocked. See the [shields] header.
 		[shields.copper.reduction]
@@ -808,7 +839,7 @@
 		#Comma-separated entries of  effectId;durationTicks[;amplifier[;categories]]
 		#  amplifier   0 = level I (default 0)
 		#  categories  optional, '|'-separated: physical|elemental|magic, or the finer
-		#              melee|explosion|projectile|other. The effect only fires for those
+		#              melee|explosion|projectile|fire_physical|other. The effect only fires for those
 		#              kinds of hit. Omit = every kind.
 		#Example: minecraft:resistance;100;0;physical, minecraft:fire_resistance;200
 		#Unknown effect ids are skipped with one warning in the log.
@@ -830,10 +861,16 @@
 		blocksBurnTicks = false
 		#Whether this tier may block thorn ticks at all: the creativecommon:contact_tick
 		#damage tag (cactus, berry bushes, leaf piles, weeds, wither roots, beanstalk thorns,
-		#barbed panes). Default: diamond and above.
+		#barbed panes and wire, razor wire, bamboo spikes, guardian spines). Default: diamond
+		#and above.
 		#false = the shield doesn't attempt the block (no shield sound, full damage). true = it
 		#blocks from any direction at the hit's normal percentage (a 1-damage tick is fully blocked).
 		blocksContactTicks = false
+		#Whether this tier may block freezing ticks at all: the creativecommon:freeze_tick
+		#damage tag (powder snow, freezing fans, cold heat sinks). Default: echo and above.
+		#false = the shield doesn't attempt the block (no shield sound, full damage). true = it
+		#blocks from any direction at the hit's normal percentage (a 1-damage tick is fully blocked).
+		blocksFreezeTicks = false
 
 		#Percent (0-100) of the hit absorbed, per damage kind. 0 = not blocked. See the [shields] header.
 		[shields.gold.reduction]
@@ -865,13 +902,13 @@
 		#wear split.
 		[shields.gold.elemental_breakdown]
 			#Range: -1 ~ 100
-			fire = -1
+			fire = 50
 			#Range: -1 ~ 100
-			electric = -1
+			electric = 30
 			#Range: -1 ~ 100
-			cold = -1
+			cold = 0
 			#Range: -1 ~ 100
-			chemical = -1
+			chemical = 30
 
 	[shields.diamond]
 		#Max durability. Live: changing it takes effect on existing shields immediately
@@ -884,7 +921,7 @@
 		#Comma-separated entries of  effectId;durationTicks[;amplifier[;categories]]
 		#  amplifier   0 = level I (default 0)
 		#  categories  optional, '|'-separated: physical|elemental|magic, or the finer
-		#              melee|explosion|projectile|other. The effect only fires for those
+		#              melee|explosion|projectile|fire_physical|other. The effect only fires for those
 		#              kinds of hit. Omit = every kind.
 		#Example: minecraft:resistance;100;0;physical, minecraft:fire_resistance;200
 		#Unknown effect ids are skipped with one warning in the log.
@@ -906,10 +943,16 @@
 		blocksBurnTicks = false
 		#Whether this tier may block thorn ticks at all: the creativecommon:contact_tick
 		#damage tag (cactus, berry bushes, leaf piles, weeds, wither roots, beanstalk thorns,
-		#barbed panes). Default: diamond and above.
+		#barbed panes and wire, razor wire, bamboo spikes, guardian spines). Default: diamond
+		#and above.
 		#false = the shield doesn't attempt the block (no shield sound, full damage). true = it
 		#blocks from any direction at the hit's normal percentage (a 1-damage tick is fully blocked).
 		blocksContactTicks = true
+		#Whether this tier may block freezing ticks at all: the creativecommon:freeze_tick
+		#damage tag (powder snow, freezing fans, cold heat sinks). Default: echo and above.
+		#false = the shield doesn't attempt the block (no shield sound, full damage). true = it
+		#blocks from any direction at the hit's normal percentage (a 1-damage tick is fully blocked).
+		blocksFreezeTicks = false
 
 		#Percent (0-100) of the hit absorbed, per damage kind. 0 = not blocked. See the [shields] header.
 		[shields.diamond.reduction]
@@ -941,7 +984,7 @@
 		#wear split.
 		[shields.diamond.elemental_breakdown]
 			#Range: -1 ~ 100
-			fire = 50
+			fire = 65
 			#Range: -1 ~ 100
 			electric = 0
 			#Range: -1 ~ 100
@@ -960,7 +1003,7 @@
 		#Comma-separated entries of  effectId;durationTicks[;amplifier[;categories]]
 		#  amplifier   0 = level I (default 0)
 		#  categories  optional, '|'-separated: physical|elemental|magic, or the finer
-		#              melee|explosion|projectile|other. The effect only fires for those
+		#              melee|explosion|projectile|fire_physical|other. The effect only fires for those
 		#              kinds of hit. Omit = every kind.
 		#Example: minecraft:resistance;100;0;physical, minecraft:fire_resistance;200
 		#Unknown effect ids are skipped with one warning in the log.
@@ -982,10 +1025,16 @@
 		blocksBurnTicks = true
 		#Whether this tier may block thorn ticks at all: the creativecommon:contact_tick
 		#damage tag (cactus, berry bushes, leaf piles, weeds, wither roots, beanstalk thorns,
-		#barbed panes). Default: diamond and above.
+		#barbed panes and wire, razor wire, bamboo spikes, guardian spines). Default: diamond
+		#and above.
 		#false = the shield doesn't attempt the block (no shield sound, full damage). true = it
 		#blocks from any direction at the hit's normal percentage (a 1-damage tick is fully blocked).
 		blocksContactTicks = true
+		#Whether this tier may block freezing ticks at all: the creativecommon:freeze_tick
+		#damage tag (powder snow, freezing fans, cold heat sinks). Default: echo and above.
+		#false = the shield doesn't attempt the block (no shield sound, full damage). true = it
+		#blocks from any direction at the hit's normal percentage (a 1-damage tick is fully blocked).
+		blocksFreezeTicks = false
 
 		#Percent (0-100) of the hit absorbed, per damage kind. 0 = not blocked. See the [shields] header.
 		[shields.netherite.reduction]
@@ -1036,7 +1085,7 @@
 		#Comma-separated entries of  effectId;durationTicks[;amplifier[;categories]]
 		#  amplifier   0 = level I (default 0)
 		#  categories  optional, '|'-separated: physical|elemental|magic, or the finer
-		#              melee|explosion|projectile|other. The effect only fires for those
+		#              melee|explosion|projectile|fire_physical|other. The effect only fires for those
 		#              kinds of hit. Omit = every kind.
 		#Example: minecraft:resistance;100;0;physical, minecraft:fire_resistance;200
 		#Unknown effect ids are skipped with one warning in the log.
@@ -1058,10 +1107,16 @@
 		blocksBurnTicks = true
 		#Whether this tier may block thorn ticks at all: the creativecommon:contact_tick
 		#damage tag (cactus, berry bushes, leaf piles, weeds, wither roots, beanstalk thorns,
-		#barbed panes). Default: diamond and above.
+		#barbed panes and wire, razor wire, bamboo spikes, guardian spines). Default: diamond
+		#and above.
 		#false = the shield doesn't attempt the block (no shield sound, full damage). true = it
 		#blocks from any direction at the hit's normal percentage (a 1-damage tick is fully blocked).
 		blocksContactTicks = true
+		#Whether this tier may block freezing ticks at all: the creativecommon:freeze_tick
+		#damage tag (powder snow, freezing fans, cold heat sinks). Default: echo and above.
+		#false = the shield doesn't attempt the block (no shield sound, full damage). true = it
+		#blocks from any direction at the hit's normal percentage (a 1-damage tick is fully blocked).
+		blocksFreezeTicks = true
 
 		#Percent (0-100) of the hit absorbed, per damage kind. 0 = not blocked. See the [shields] header.
 		[shields.echo.reduction]
@@ -1093,13 +1148,13 @@
 		#wear split.
 		[shields.echo.elemental_breakdown]
 			#Range: -1 ~ 100
-			fire = -1
+			fire = 100
 			#Range: -1 ~ 100
-			electric = -1
+			electric = 50
 			#Range: -1 ~ 100
-			cold = -1
+			cold = 50
 			#Range: -1 ~ 100
-			chemical = -1
+			chemical = 50
 
 	[shields.felsic]
 		#Max durability. Live: changing it takes effect on existing shields immediately
@@ -1112,7 +1167,7 @@
 		#Comma-separated entries of  effectId;durationTicks[;amplifier[;categories]]
 		#  amplifier   0 = level I (default 0)
 		#  categories  optional, '|'-separated: physical|elemental|magic, or the finer
-		#              melee|explosion|projectile|other. The effect only fires for those
+		#              melee|explosion|projectile|fire_physical|other. The effect only fires for those
 		#              kinds of hit. Omit = every kind.
 		#Example: minecraft:resistance;100;0;physical, minecraft:fire_resistance;200
 		#Unknown effect ids are skipped with one warning in the log.
@@ -1134,10 +1189,16 @@
 		blocksBurnTicks = true
 		#Whether this tier may block thorn ticks at all: the creativecommon:contact_tick
 		#damage tag (cactus, berry bushes, leaf piles, weeds, wither roots, beanstalk thorns,
-		#barbed panes). Default: diamond and above.
+		#barbed panes and wire, razor wire, bamboo spikes, guardian spines). Default: diamond
+		#and above.
 		#false = the shield doesn't attempt the block (no shield sound, full damage). true = it
 		#blocks from any direction at the hit's normal percentage (a 1-damage tick is fully blocked).
 		blocksContactTicks = true
+		#Whether this tier may block freezing ticks at all: the creativecommon:freeze_tick
+		#damage tag (powder snow, freezing fans, cold heat sinks). Default: echo and above.
+		#false = the shield doesn't attempt the block (no shield sound, full damage). true = it
+		#blocks from any direction at the hit's normal percentage (a 1-damage tick is fully blocked).
+		blocksFreezeTicks = true
 
 		#Percent (0-100) of the hit absorbed, per damage kind. 0 = not blocked. See the [shields] header.
 		[shields.felsic.reduction]
@@ -1169,13 +1230,13 @@
 		#wear split.
 		[shields.felsic.elemental_breakdown]
 			#Range: -1 ~ 100
-			fire = -1
+			fire = 100
 			#Range: -1 ~ 100
-			electric = -1
+			electric = 75
 			#Range: -1 ~ 100
-			cold = -1
+			cold = 75
 			#Range: -1 ~ 100
-			chemical = -1
+			chemical = 75
 
 	[shields.dragon]
 		#Max durability. Live: changing it takes effect on existing shields immediately
@@ -1188,7 +1249,7 @@
 		#Comma-separated entries of  effectId;durationTicks[;amplifier[;categories]]
 		#  amplifier   0 = level I (default 0)
 		#  categories  optional, '|'-separated: physical|elemental|magic, or the finer
-		#              melee|explosion|projectile|other. The effect only fires for those
+		#              melee|explosion|projectile|fire_physical|other. The effect only fires for those
 		#              kinds of hit. Omit = every kind.
 		#Example: minecraft:resistance;100;0;physical, minecraft:fire_resistance;200
 		#Unknown effect ids are skipped with one warning in the log.
@@ -1210,10 +1271,16 @@
 		blocksBurnTicks = true
 		#Whether this tier may block thorn ticks at all: the creativecommon:contact_tick
 		#damage tag (cactus, berry bushes, leaf piles, weeds, wither roots, beanstalk thorns,
-		#barbed panes). Default: diamond and above.
+		#barbed panes and wire, razor wire, bamboo spikes, guardian spines). Default: diamond
+		#and above.
 		#false = the shield doesn't attempt the block (no shield sound, full damage). true = it
 		#blocks from any direction at the hit's normal percentage (a 1-damage tick is fully blocked).
 		blocksContactTicks = true
+		#Whether this tier may block freezing ticks at all: the creativecommon:freeze_tick
+		#damage tag (powder snow, freezing fans, cold heat sinks). Default: echo and above.
+		#false = the shield doesn't attempt the block (no shield sound, full damage). true = it
+		#blocks from any direction at the hit's normal percentage (a 1-damage tick is fully blocked).
+		blocksFreezeTicks = true
 
 		#Percent (0-100) of the hit absorbed, per damage kind. 0 = not blocked. See the [shields] header.
 		[shields.dragon.reduction]
@@ -1264,7 +1331,7 @@
 		#Comma-separated entries of  effectId;durationTicks[;amplifier[;categories]]
 		#  amplifier   0 = level I (default 0)
 		#  categories  optional, '|'-separated: physical|elemental|magic, or the finer
-		#              melee|explosion|projectile|other. The effect only fires for those
+		#              melee|explosion|projectile|fire_physical|other. The effect only fires for those
 		#              kinds of hit. Omit = every kind.
 		#Example: minecraft:resistance;100;0;physical, minecraft:fire_resistance;200
 		#Unknown effect ids are skipped with one warning in the log.
@@ -1286,10 +1353,16 @@
 		blocksBurnTicks = false
 		#Whether this tier may block thorn ticks at all: the creativecommon:contact_tick
 		#damage tag (cactus, berry bushes, leaf piles, weeds, wither roots, beanstalk thorns,
-		#barbed panes). Default: diamond and above.
+		#barbed panes and wire, razor wire, bamboo spikes, guardian spines). Default: diamond
+		#and above.
 		#false = the shield doesn't attempt the block (no shield sound, full damage). true = it
 		#blocks from any direction at the hit's normal percentage (a 1-damage tick is fully blocked).
 		blocksContactTicks = false
+		#Whether this tier may block freezing ticks at all: the creativecommon:freeze_tick
+		#damage tag (powder snow, freezing fans, cold heat sinks). Default: echo and above.
+		#false = the shield doesn't attempt the block (no shield sound, full damage). true = it
+		#blocks from any direction at the hit's normal percentage (a 1-damage tick is fully blocked).
+		blocksFreezeTicks = false
 
 		#Percent (0-100) of the hit absorbed, per damage kind. 0 = not blocked. See the [shields] header.
 		[shields.iron.reduction]
@@ -1345,8 +1418,8 @@
 	#Range: 0 ~ 100
 	damagePerUse = 1
 
-#Bottled Air port: right-click a glass bottle in water to breathe from it. The fire sources that
-#evaporate the filled bottle in the other hand are #creativeequipment:bottled_air/fire_sources.
+#Bottled Air port: right-click a glass bottle in water to breathe from it. In the other hand,
+##creativeequipment:bottled_air/fire_sources evaporate the water just filled.
 [bottled_air]
 	enabled = true
 	#Air a bottle gives (vanilla's full supply is 300).
@@ -1354,7 +1427,7 @@
 	airPerBottle = 150
 	#A water bottle can't be drunk while under water (else it is endless air).
 	noDrinkingUnderwater = true
-	#A fire source in the other hand evaporates the water bottle the fill made, giving the glass bottle back.
+	#A fire source in the other hand evaporates the water just filled, so the glass bottle stays empty.
 	fireEvaporates = true
 	#Chance the glass bottle breaks when the water is evaporated.
 	#Range: 0.0 ~ 1.0
@@ -1372,7 +1445,7 @@
 	#hides or replaces it. Off: only the lines Curios and the item's mod add.
 	curiosSlotLine = true
 
-#Fully oxidized Everything Copper gear (armor worn, or any piece in the hotbar or
+#Fully oxidized, unwaxed Everything Copper gear (armor worn, or any piece in the hotbar or
 #offhand) poisons its holder now and then, and the Copper Poisoning effect (copper
 #nuggets) gives Poison instead of dealing damage itself.
 [copper_poisoning]
@@ -1401,6 +1474,28 @@
 	#gives level II, so twice this).
 	#Range: 1 ~ 600
 	effectPoisonSeconds = 4
+	#Melee hits with exposed, weathered or oxidized copper tools can poison. Waxed and clean tools never do.
+	hits = true
+	#Chance per hit with a tool at this stage.
+	#Range: 0.0 ~ 1.0
+	exposedHitChance = 0.1
+	#Poison I seconds from that hit.
+	#Range: 1 ~ 600
+	exposedHitSeconds = 2
+	#Chance per hit with a tool at this stage.
+	#Range: 0.0 ~ 1.0
+	weatheredHitChance = 0.2
+	#Poison I seconds from that hit.
+	#Range: 1 ~ 600
+	weatheredHitSeconds = 3
+	#Chance per hit with a tool at this stage.
+	#Range: 0.0 ~ 1.0
+	oxidizedHitChance = 0.3
+	#Poison I seconds from that hit.
+	#Range: 1 ~ 600
+	oxidizedHitSeconds = 4
+	#Warning line on copper gear that can poison (client side).
+	tooltip = true
 
 #No detailab-compatible armor overflow mod exists, so this adds one: extra rows
 #of the same registered armor-bar icons/colors stacked above the normal 10-icon row,
@@ -1419,4 +1514,13 @@
 [faraday_glove]
 	#Client: the Faraday Gloves item texture, "original" or "feet".
 	itemTexture = "feet"
+
+#Curios slots. A change needs a restart.
+[curios]
+	#The compass slot, and the worn compass with its distance beside the hotbar. Off: neither; a
+	#worn compass goes back to the inventory.
+	compass = true
+	#Curios slot types removed for every player, by id ("feet", "bracelet", ...). Items worn in
+	#one go back to the inventory.
+	disabledSlots = []
 

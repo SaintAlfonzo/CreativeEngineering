@@ -7,7 +7,7 @@ Creative Equipment's ShieldTier.java and the damage tag files in Creative Common
   1. the effective ladder per tier (what the game uses right now, from the toml)
   2. where the toml differs from the ShieldTier.java defaults (a fresh toml would get the code values)
   3. problems: unknown repair items, bad effect entries, dangling #includes, tiers with no recipe
-  4. how every message id in the five category tags classifies (first match wins, same order as
+  4. how every message id in the category tags classifies (first match wins, same order as
      ShieldCategory), listing only ids that sit in more than one of them
   5. with --matrix FILE: what each tier blocks per damage source. FILE is a CSV whose first columns
      (MATRIX_INPUT) describe the sources; the rest is recomputed from the tags, the toml and the code
@@ -41,7 +41,7 @@ RECIPES = [INSTANCE / 'kubejs/data/creativeequipment/kubejs/equipment/shield.js'
 
 GROUPS = ('physical', 'elemental', 'magic')
 ELEMENTS = ('fire', 'electric', 'cold', 'chemical')            # ElementalKind declaration order
-CATEGORIES = ('explosion', 'projectile', 'magic', 'elemental', 'melee')  # ShieldCategory order, OTHER last
+CATEGORIES = ('explosion', 'fire_physical', 'projectile', 'magic', 'elemental', 'melee')  # ShieldCategory order, OTHER last
 ITEM_KEY = {'iron': 'shield'}                                  # item_dict key per tier, else ce_<tier>_shield
 
 problems = []
@@ -126,7 +126,9 @@ def members(tags, name, seen=None):
 MATRIX_INPUT = ('id', 'variant', 'from', 'flags', 'position', 'effect', 'hit', 'evidence')
 FLAG_TAGS = {'A': 'armor_piercing', 'Fi': 'fire', 'Mg': 'magic', 'Ex': 'explosion', 'Pr': 'projectile', 'Me': 'melee',
 			 'Iv': 'bypasses_invulnerability'}                 # live DamageSource flags that shields read
-GATES = {'burn_tick': 'blocksBurnTicks', 'contact_tick': 'blocksContactTicks'}
+GATES = {'burn_tick': 'blocksBurnTicks', 'contact_tick': 'blocksContactTicks', 'freeze_tick': 'blocksFreezeTicks'}
+GATE_FROM = {'burn_tick': 'netherite', 'contact_tick': 'diamond', 'freeze_tick': 'echo'}  # ShieldTier#defaultBlocksTicks
+NO_POSITION = ('from_above', 'from_below', 'machine_hit')      # blocked by looking up, down or at the machine
 CATEGORY_GROUP = {'magic': 'magic', 'elemental': 'elemental'}  # everything else is physical
 
 
@@ -149,9 +151,22 @@ def tags_of(mid, flags, resolved, raw):
 		out |= more
 
 
+def classify(tags):
+	"""ShieldCategory#classify."""
+	if 'explosion' not in tags:
+		if 'fire_physical' in tags or 'fire' in tags and tags & {'projectile', 'melee'}:
+			return 'fire_physical'
+		if 'projectile' in tags and 'chemical' in tags:
+			return 'elemental'
+	return next((c for c in CATEGORIES if c in tags), 'other')
+
+
 def percent(cfg, category, element):
 	group = CATEGORY_GROUP.get(category, 'physical')
 	bd = cfg['elemental_breakdown']
+	if category == 'fire_physical':
+		pct = (percent(cfg, 'elemental', 'fire') + cfg['reduction']['physical']) / 2
+		return int(pct) if pct == int(pct) else pct
 	if group == 'elemental' and any(v >= 0 for v in bd.values()):
 		return max(bd.get(element, 0), 0)
 	return cfg['reduction'][group]
@@ -163,6 +178,8 @@ def verdict(row, tags, category, element, gate, cfg, unblockable):
 		return 0, 'void'
 	if row['effect'] and row['effect'] in unblockable:
 		return 0, 'effect'
+	if row['id'] == 'lava' and not row['variant']:
+		return 0, 'lava'                                       # touching it; the fan and the Chemthrower are variants
 	if gate and not cfg['gates'][gate]:
 		return 0, 'gate'
 	pct = percent(cfg, category, element)
@@ -171,9 +188,12 @@ def verdict(row, tags, category, element, gate, cfg, unblockable):
 	if gate:
 		return pct, ''
 	if category not in CATEGORY_GROUP:
+		if tags & set(NO_POSITION):
+			return pct, ''
 		if 'armor_piercing' in tags:
 			return 0, 'armor'
-		if row['position'] != 'yes':
+		# HitOrigin gives explosions and Immersive Engineering bullets a position
+		if row['position'] != 'yes' and category != 'explosion' and not row['id'].startswith('ieRevolver_'):
 			return 0, 'no position'
 	return pct, ''
 
@@ -194,13 +214,12 @@ def matrix(path, write, live, defaults, tags, resolved):
 		for i, t in enumerate(tiers):
 			c = source[t]
 			sets[name, t] = {'reduction': c['reduction'], 'elemental_breakdown': c['elemental_breakdown'],
-							 'gates': {'burn_tick': live[t].get('blocksBurnTicks', i >= tiers.index('netherite')),
-									   'contact_tick': live[t].get('blocksContactTicks', i >= tiers.index('diamond'))}}
+							 'gates': {g: live[t].get(key, i >= tiers.index(GATE_FROM[g])) for g, key in GATES.items()}}
 	out = []
 	for row in rows:
 		new = {k: row[k] for k in MATRIX_INPUT}
 		got = tags_of(row['id'], row['flags'].split(), resolved, tags)
-		category = next((c for c in CATEGORIES if c in got), 'other')
+		category = classify(got)
 		element = next((k for k in ELEMENTS if k in got), '') if category == 'elemental' else ''
 		gate = '' if 'projectile' in got else next((g for g in GATES if g in got), '')
 		new.update(category=category, group=CATEGORY_GROUP.get(category, 'physical'), element=element, gate=gate,
@@ -246,8 +265,8 @@ def main():
 	print('== 1. Effective ladder (live toml)\n')
 	print(f"global: enabled={live.get('enabled')} wearThreshold={live.get('wearThreshold')} "
 		  f"disableCooldownTicks={live.get('disableCooldownTicks')} facing={live.get('facing')}")
-	print(f"unblockableEffectTicks={live.get('unblockableEffectTicks', '(not in toml yet: code default, 7 effects)')}\n")
-	print(f"{'tier':10} {'dur':>5} {'phys':>4}  {'elemental':32} {'magic':>5} {'kb':>3} {'burn':>4} {'thrn':>4}  repair / effects")
+	print(f"unblockableEffectTicks={live.get('unblockableEffectTicks', '(not in toml yet: code default)')}\n")
+	print(f"{'tier':10} {'dur':>5} {'phys':>4}  {'elemental':32} {'magic':>5} {'kb':>3} {'burn':>4} {'thrn':>4} {'cold':>4}  repair / effects")
 	for t in tiers:
 		c = live.get(t, {})
 		phys, elem, magic = effective_reductions(c)
@@ -255,8 +274,9 @@ def main():
 		extra = '' if all(wear.get(g, 100) == 100 for g in GROUPS) else f' wear={wear}'
 		eff = ' '.join(x for x in (c.get('shielderEffects'), c.get('attackerEffects') and '-> ' + c['attackerEffects']) if x)
 		burn = c.get('blocksBurnTicks', tiers.index(t) >= tiers.index('netherite'))  # code defaults when not in toml yet
+		cold = c.get('blocksFreezeTicks', tiers.index(t) >= tiers.index('echo'))
 		thorn = c.get('blocksContactTicks', tiers.index(t) >= tiers.index('diamond'))
-		print(f"{t:10} {c.get('durability', '?'):>5} {phys:>4}  {elem:32} {magic:>5} {c.get('knockbackThreshold', '?'):>3} {'yes' if burn else 'no':>4} {'yes' if thorn else 'no':>4}  "
+		print(f"{t:10} {c.get('durability', '?'):>5} {phys:>4}  {elem:32} {magic:>5} {c.get('knockbackThreshold', '?'):>3} {'yes' if burn else 'no':>4} {'yes' if thorn else 'no':>4} {'yes' if cold else 'no':>4}  "
 			  f"{c.get('repairItem', '')} {eff}{extra}")
 
 	print('\n== 2. Toml vs ShieldTier.java defaults\n')
@@ -303,7 +323,7 @@ def main():
 			kind = next((k for k in ELEMENTS if mid in resolved.get(k, ())), None)
 			note = f' ({kind})'
 		print(f'{mid:40} {" + ".join(cats):35} -> {win}{note}')
-	print(f'\n{len(by_id)} ids across the five category tags, {len(shared)} shared')
+	print(f'\n{len(by_id)} ids across the category tags, {len(shared)} shared')
 	if args.matrix:
 		matrix(args.matrix, args.write, live, defaults, tags, resolved)
 	return 1 if problems else 0

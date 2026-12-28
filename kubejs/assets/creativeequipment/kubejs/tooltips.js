@@ -1,5 +1,5 @@
 // requires: creativeequipment
-// Creative Equipment: gear tooltips (stepstools, felsic, elytra, air brake, dragon gear). The helpers and the color
+// Creative Equipment: gear tooltips (stepstools, grindstone, felsic, elytra, air brake, dragon gear). The helpers and the color
 // palette stay in the pack's tooltips.js and are read here through global.tooltips at event time (each script pack has
 // its own scope).
 ItemEvents.tooltip(e => {
@@ -14,6 +14,11 @@ ItemEvents.tooltip(e => {
 		'light_gray', 'cyan', 'purple', 'blue', 'brown', 'green', 'red', 'black'].forEach(c =>
 		addTooltips(e, [i[c + '_stepstool'],
 			['Stand still and hold Sprint + Jump to step up', col.norm], ['Move, crouch or jump to step off', col.norm]]))
+
+	// Grindstone (gear/GrindstoneRepair, gear/GrindstoneRename)
+	addTooltips(e, [i.grindstone,
+		['Sneak and right-click with a worn metal sword or axe to repair it up to 1/3', col.norm],
+		['With its ingot in the other hand: up to 2/3', col.norm]])
 
 // ############################## End Gear ##############################
 
@@ -38,6 +43,7 @@ ItemEvents.tooltip(e => {
 		[i.dragon_axe, ['Levitate and bleed your target', col.epic], ['Jump slightly higher while held', col.epic]],
 		[i.dragon_shovel, ['Discombobulate your opponent', col.epic], ['Reduces knockback when held', col.epic]],
 		[i.dragon_trident, ['Inflict mining fatigue on hit', col.epic], ['Fall slower when held', col.epic]],
+		[i.dragon_tooth_knife, ['Deals magic damage, which ignores armor', col.epic]],
 		[i.dragon_hoe, ['Chance to refund bone meal held in the other hand', col.epic]],
 	);
 })

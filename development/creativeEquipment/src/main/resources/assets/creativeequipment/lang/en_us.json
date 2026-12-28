@@ -42,5 +42,9 @@
   "curios.modifiers.compass": "When in compass slot:",
   "creativeequipment.tooltip.copper_poisoning.attack": "Attacks can inflict copper poisoning",
   "creativeequipment.tooltip.copper_poisoning.held": "Can inflict copper poisoning while held",
-  "creativeequipment.tooltip.copper_poisoning.worn": "Can inflict copper poisoning while worn"
+  "creativeequipment.tooltip.copper_poisoning.worn": "Can inflict copper poisoning while worn",
+  "creativeequipment.grindstone.name": "Item name",
+  "creativeequipment.message.grindstone_enchanted": "Grind off enchantments first",
+  "gamerule.grindstoneRepairsAll": "Grindstone clicks repair every item",
+  "gamerule.grindstoneRepairsAll.description": "Sneaking and right-clicking a grindstone repairs every item with durability. Off: only metal swords and axes."
 }

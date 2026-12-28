@@ -26,7 +26,9 @@ public enum ShieldTickGate {
 	/** On fire, in fire, campfires, braziers, magma, stoves. */
 	BURN("burn_tick", "blocksBurnTicks", "Blocks burning"),
 	/** Cactus, berry bushes and other thorny plants, barbed panes. */
-	CONTACT("contact_tick", "blocksContactTicks", "Blocks thorns");
+	CONTACT("contact_tick", "blocksContactTicks", "Blocks thorns"),
+	/** Powder snow, and the freezing fan and cold heat sink that share its id. */
+	FREEZE("freeze_tick", "blocksFreezeTicks", "Blocks freezing");
 
 	private final ResourceLocation tag;
 	private final String configKey;
@@ -55,7 +57,11 @@ public enum ShieldTickGate {
 	/** The gate this hit falls under, or null for an ordinary hit (and for every projectile). */
 	@Nullable
 	public static ShieldTickGate of(DamageSource source) {
-		Set<ResourceLocation> tags = DamageTags.tagsOf(source);
+		return of(DamageTags.tagsOf(source));
+	}
+
+	@Nullable
+	static ShieldTickGate of(Set<ResourceLocation> tags) {
 		if (tags.contains(DamageFlag.PROJECTILE.tag())) {
 			return null;
 		}

@@ -60,7 +60,7 @@ public final class ShieldBlockHandler {
 		DamageSource source = event.getDamageSource();
 		ShieldCategory category = ShieldCategory.classify(source);
 
-		int reductionPct = ShieldConfig.reduction(tier, category, source);
+		float reductionPct = ShieldConfig.reduction(tier, category, source);
 		if (reductionPct <= 0) {
 			// Config changed between the block check and now: treat as not blocked.
 			event.setCanceled(true);
@@ -68,15 +68,8 @@ public final class ShieldBlockHandler {
 		}
 
 		float incoming = event.getOriginalBlockedDamage();
-		float blocked = incoming * reductionPct / 100.0F;
-		float remaining = incoming - blocked;
-		if (remaining < 1.0F) {
-			// Too small to register as a hit at all once reduced - round down to a full block
-			// rather than letting a sliver of damage through.
-			blocked = incoming;
-			remaining = 0.0F;
-		}
-		event.setBlockedDamage(blocked);
+		float remaining = remaining(incoming, reductionPct);
+		event.setBlockedDamage(incoming - remaining);
 		if (remaining < ShieldConfig.knockbackThreshold(tier)) {
 			suppressKnockbackHolder = holder;
 		}
@@ -91,6 +84,15 @@ public final class ShieldBlockHandler {
 		if (attacker != null && attacker != holder) {
 			ShieldEffects.apply(attacker, ShieldConfig.attackerEffects(tier), category);
 		}
+	}
+
+	/**
+	 * What is left of a hit. Under 1 is too small to register as a hit at all: it rounds down to a full block
+	 * rather than letting a sliver of damage through.
+	 */
+	static float remaining(float incoming, float reductionPct) {
+		float left = incoming - incoming * reductionPct / 100.0F;
+		return left < 1.0F ? 0.0F : left;
 	}
 
 	/**

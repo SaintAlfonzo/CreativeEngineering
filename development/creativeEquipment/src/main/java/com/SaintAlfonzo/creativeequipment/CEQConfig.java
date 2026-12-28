@@ -138,6 +138,11 @@ public final class CEQConfig {
 		public final ForgeConfigSpec.IntValue autorepairIntervalTicks;
 		public final ForgeConfigSpec.IntValue autorepairAmountPerInterval;
 		public final ForgeConfigSpec.DoubleValue armorCap;
+		public final ForgeConfigSpec.DoubleValue arrowDamage;
+		public final ForgeConfigSpec.DoubleValue tridentMelee;
+		public final ForgeConfigSpec.DoubleValue tridentThrown;
+		public final ForgeConfigSpec.IntValue specialsEnchantability;
+		public final ForgeConfigSpec.IntValue horseArmorProtection;
 
 		private DragonGear(ForgeConfigSpec.Builder b) {
 			b.push("dragon_gear");
@@ -155,6 +160,22 @@ public final class CEQConfig {
 					.defineInRange("intervalTicks", 200, 1, Integer.MAX_VALUE);
 			autorepairAmountPerInterval = b.comment("Durability restored per pulse.")
 					.defineInRange("amountPerInterval", 50, 0, Integer.MAX_VALUE);
+
+			b.pop();
+
+			b.comment("Dragon bow, crossbow, trident and horse armor (gear.DragonSpecials), about twice the plain weapons.")
+					.push("specials");
+			arrowDamage = b.comment("Arrow damage of the dragon bow and crossbow, as a multiple of the plain bow's and crossbow's.")
+					.defineInRange("arrowDamage", 2.0, 0.0, 100.0);
+			tridentMelee = b.comment("Attack damage of the dragon trident as its tooltip shows it (trident: 9).")
+					.defineInRange("tridentMelee", 18.0, 1.0, 1000.0);
+			tridentThrown = b.comment("Damage of a thrown dragon trident (trident: 8).")
+					.defineInRange("tridentThrown", 16.0, 0.0, 1000.0);
+			specialsEnchantability = b.comment("Enchantability of the dragon bow, crossbow and trident; the other dragon gear has 25.")
+					.defineInRange("enchantability", 25, 1, 100);
+			horseArmorProtection = b.comment("Armor points of the dragon horse armor (diamond: 11, netherite: 13). A horse wearing it gets a",
+							"change when the armor is put on again or the horse is loaded.")
+					.defineInRange("horseArmorProtection", 15, 0, 30);
 
 			b.pop().pop();
 		}
@@ -549,15 +570,15 @@ public final class CEQConfig {
 
 		private BottledAir(ForgeConfigSpec.Builder b) {
 			b.comment(
-					"Bottled Air port: right-click a glass bottle in water to breathe from it. The fire sources that",
-					"evaporate the filled bottle in the other hand are #creativeequipment:bottled_air/fire_sources."
+					"Bottled Air port: right-click a glass bottle in water to breathe from it. In the other hand,",
+					"#creativeequipment:bottled_air/fire_sources evaporate the water just filled."
 			).push("bottled_air");
 
 			enabled = b.define("enabled", true);
 			airPerBottle = b.comment("Air a bottle gives (vanilla's full supply is 300).").defineInRange("airPerBottle", 150, 0, 1000);
 			noDrinkingUnderwater = b.comment("A water bottle can't be drunk while under water (else it is endless air).")
 					.define("noDrinkingUnderwater", true);
-			fireEvaporates = b.comment("A fire source in the other hand evaporates the water bottle the fill made, giving the glass bottle back.")
+			fireEvaporates = b.comment("A fire source in the other hand evaporates the water just filled, so the glass bottle stays empty.")
 					.define("fireEvaporates", true);
 			bottleBreakChance = b.comment("Chance the glass bottle breaks when the water is evaporated.")
 					.defineInRange("bottleBreakChance", 0.5, 0.0, 1.0);
@@ -580,6 +601,7 @@ public final class CEQConfig {
 		public final ForgeConfigSpec.ConfigValue<String> unblockableEffectTicks;
 		public final Map<ShieldGroup, ForgeConfigSpec.EnumValue<ShieldGroup.Facing>> facing =
 				new EnumMap<>(ShieldGroup.class);
+		public final ForgeConfigSpec.IntValue lookAngle;
 		public final Map<ShieldTier, TierCfg> tiers = new EnumMap<>(ShieldTier.class);
 
 		private Shields(ForgeConfigSpec.Builder b) {
@@ -592,13 +614,15 @@ public final class CEQConfig {
 					"A raised tier shield sorts each incoming hit into one of three kinds and looks that",
 					"kind up under its own tier, each tuned independently:",
 					"  physical   melee, blunt/cutting machinery, piercing, firearms, explosions,",
-					"             projectiles and anything unclassified. (A blaze fireball counts as a",
-					"             projectile, so physical, not elemental; thorns counts as magic.)",
+					"             projectiles and anything unclassified. (Thorns counts as magic.)",
 					"  elemental  fire, cold, electric and chemical (acid/poison) damage - none of which",
 					"             a vanilla shield can block at all.",
 					"  magic      vanilla magic (poison / instant damage, potions, evoker fangs, thorns,",
 					"             warden boom) plus the pack's own psychic and life-drain damage.",
-					"Every one of those is a damage tag under data/creativeengineering/damage_tags/, most",
+					"Fireballs, burning bites and burning rounds (the fire_physical tag, or any fire hit that",
+					"is a projectile or a melee hit) are half fire, half physical: the average of the two",
+					"percentages. Touching lava is never blocked.",
+					"Every one of those is a damage tag under data/creativecommon/damage_tags/, most",
 					"of them explicit lists of message ids (so 'I don't see a magic.json' is fixed - every",
 					"vanilla-flagged kind now has its own visible, editable file, not just a hidden flag",
 					"check), 'elemental' and 'magic' being pure meta tags that only #include finer ones.",
@@ -654,6 +678,10 @@ public final class CEQConfig {
 			for (ShieldGroup g : ShieldGroup.values()) {
 				facing.put(g, b.defineEnum(g.key(), g.defaultFacing()));
 			}
+			lookAngle = b.comment(
+					"Degrees you must look up to block falling blocks (anvils, dripstone, icicles), or down to",
+					"block landing on dripstone, icicles and Biomancy flesh spikes. Both block as physical damage."
+			).defineInRange("lookAngle", ShieldConfig.LOOK_ANGLE_DEFAULT, 0, 90);
 			b.pop(); // facing
 
 			for (ShieldTier t : ShieldTier.values()) {
@@ -701,7 +729,11 @@ public final class CEQConfig {
 						case CONTACT -> new String[] {
 								"Whether this tier may block thorn ticks at all: the creativecommon:contact_tick",
 								"damage tag (cactus, berry bushes, leaf piles, weeds, wither roots, beanstalk thorns,",
-								"barbed panes). Default: diamond and above."};
+								"barbed panes and wire, razor wire, bamboo spikes, guardian spines). Default: diamond",
+								"and above."};
+						case FREEZE -> new String[] {
+								"Whether this tier may block freezing ticks at all: the creativecommon:freeze_tick",
+								"damage tag (powder snow, freezing fans, cold heat sinks). Default: echo and above."};
 					};
 					String[] comment = java.util.Arrays.copyOf(what, what.length + 2);
 					comment[what.length] = "false = the shield doesn't attempt the block (no shield sound, full damage). true = it";
@@ -714,7 +746,7 @@ public final class CEQConfig {
 						"Comma-separated entries of  effectId;durationTicks[;amplifier[;categories]]",
 						"  amplifier   0 = level I (default 0)",
 						"  categories  optional, '|'-separated: physical|elemental|magic, or the finer",
-						"              melee|explosion|projectile|other. The effect only fires for those",
+						"              melee|explosion|projectile|fire_physical|other. The effect only fires for those",
 						"              kinds of hit. Omit = every kind.",
 						"Example: minecraft:resistance;100;0;physical, minecraft:fire_resistance;200",
 						"Unknown effect ids are skipped with one warning in the log."
@@ -823,12 +855,9 @@ public final class CEQConfig {
 	}
 
 	/**
-	 * Dials for {@code compat.ArmorOverflowRenderer} - Detail Armor Bar (detailab) only ever
-	 * draws one row of 10 armor-point icons; this instead draws full extra rows of the same
-	 * textured/recolored icons stacked above the first row. Detailab's own fallback for overflow
-	 * - tiny 3px tick marks to the left of the bar - is permanently suppressed by
-	 * {@code mixin.ArmorBarRendererOverflowTickMixin} regardless of this section's settings, since
-	 * it visually conflicts with real rows and has no purpose once this feature exists.
+	 * Dials for {@code compat.ArmorOverflowRenderer}: rows of armor icons over Detail Armor Bar's (detailab) own row for
+	 * the points above 20. {@code mixin.ArmorBarRendererFirstRowMixin} keeps detailab's row to the first 20 points and
+	 * drops its small tick marks, whatever these settings are.
 	 */
 	public static final class ArmorOverflow {
 		public final ForgeConfigSpec.BooleanValue enabled;

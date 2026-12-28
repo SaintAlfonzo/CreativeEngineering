@@ -135,13 +135,21 @@ var i = global.item;
 	tune(i.wooden_knife, { damage: 1.5, attackSpeed: 2.0, miningSpeed: 2, enchantability: 15, miningLevel: 0 })
 	tune(i.stone_knife,  { damage: 2.5, attackSpeed: 2.0, miningSpeed: 4, enchantability: 5,  miningLevel: 1 })
 
-	// Ranged/thrown dragon gear (dragon_bow / dragon_crossbow / dragon_trident) and
-	// dragon_horse_armor aren't in /dumpgear. Bows/crossbows aren't tiered items, so
-	// only durability / rarity / fireproof / stackSize apply there; the trident also
-	// takes damage / attackSpeed. Look the current numbers up in JEI and add e.g.:
-	//   tune(i.dragon_trident,  { damage: X, attackSpeed: Y, durability: Z, rarity: 'common', fireproof: true })
-	//   tune(i.dragon_bow,      { durability: Z, rarity: 'common', fireproof: true })
-	//   tune(i.dragon_crossbow, { durability: Z, rarity: 'common', fireproof: true })
+	// ─────────────────────────────── End's Delight knives ───────────────────────
+	// The end stone knife has the stone knife's values, the purpur knife the flint knife's (they differ only in uses). The
+	// dragon tooth knife is the best knife, a dragon tier above netherite (5.5, 2031 uses); its damage is magic
+	// (gear/MagicWeapons.java, item tag creativeequipment:magic_weapons).
+	if (global.has('ends_delight')) {
+		tune(i.end_stone_knife, { damage: 2.5, attackSpeed: 2.0, miningSpeed: 4, durability: 131, enchantability: 5, miningLevel: 1 })
+		tune(i.purpur_knife, { damage: 2.5, attackSpeed: 2.0, miningSpeed: 4, durability: 131, enchantability: 5, miningLevel: 1 })
+		tune(i.dragon_tooth_knife, { damage: 6.5, attackSpeed: 2.0, miningSpeed: 12, durability: 3350, enchantability: 25, miningLevel: 4, rarity: 'epic', fireproof: true })
+	}
+
+	// Dragon bow, crossbow, trident and horse armor: damage, enchantability and protection are in Creative Equipment's config
+	// [dragon_gear.specials] (gear/DragonSpecials.java), durability (3350) in Dragon Loot's; only the name color is set here.
+	if (global.has('dragonloot')) {
+		;[i.dragon_bow, i.dragon_crossbow, i.dragon_trident, i.dragon_horse_armor].forEach(id => tune(id, { rarity: 'epic' }))
+	}
 
 	global.tuneTools(toolSpecs)
 })()

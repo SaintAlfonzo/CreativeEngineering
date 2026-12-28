@@ -1,0 +1,15 @@
+{
+  "description": "Machines and Biomancy spikes, which hurt without a position. A raised shield blocks them as physical damage when its holder faces the nearest block of the block tag creativeequipment:shield_machines, although they pierce armor; with no such block near, from any side.",
+  "values": [
+    "create.mechanical_saw",
+    "create.mechanical_drill",
+    "create.mechanical_roller",
+    "create.crush",
+    "ieSawmill",
+    "ieCrushed",
+    "spinning_rotor",
+    "biomancy.primordial_spikes",
+    "biomancy.chest_bite",
+    "biomancy.spike_impale"
+  ]
+}

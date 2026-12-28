@@ -1,8 +1,6 @@
 {
-  "description": "Freezing: powder snow and icicles.",
+  "description": "Freezing: powder snow, the freezing fan. Icicles are not in it: they hit like dripstone (from_above, from_below).",
   "values": [
-    "freeze",
-    "icicle",
-    "fallingIcicle"
+    "freeze"
   ]
 }

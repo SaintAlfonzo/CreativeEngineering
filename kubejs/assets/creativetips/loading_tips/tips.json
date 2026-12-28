@@ -296,7 +296,7 @@
     },
     {
       "id": "loading_tips:grindstones_remove_enchantments",
-      "text": "Grindstones remove every enchantment except curses and give back some XP"
+      "text": "Grindstones remove enchantments and rune colors for some XP, keep curses and names, and can rename any item for free"
     },
     {
       "id": "loading_tips:lecterns_hold_books_for_reading",
@@ -1072,6 +1072,18 @@
       "id": "creativetips:jei_search_combined",
       "text": "Search words in JEI add up: @create ^red shows red Create items, and a minus leaves items out, as in ^red -@create",
       "weight": 3
+    },
+    {
+      "id": "creativetips:grindstone_repair",
+      "text": "Sneak and right-click a grindstone with a worn metal sword or axe to repair it for free, up to a third"
+    },
+    {
+      "id": "creativetips:grindstone_repair_material",
+      "text": "With its ingot in the other hand, a grindstone repairs a metal sword or axe up to two thirds; grind enchantments off first"
+    },
+    {
+      "id": "creativetips:grindstone_repair_deployer",
+      "text": "A deployer using a worn metal sword or axe on a grindstone repairs it for free, up to a third"
     }
   ]
 }

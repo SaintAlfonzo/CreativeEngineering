@@ -1,0 +1,9 @@
+{
+  "description": "Falling blocks. Nothing tells a shield where they come from, so a raised shield blocks them as physical damage while its holder looks up ([shields.facing].lookAngle or steeper).",
+  "values": [
+    "anvil",
+    "fallingBlock",
+    "fallingStalactite",
+    "fallingIcicle"
+  ]
+}

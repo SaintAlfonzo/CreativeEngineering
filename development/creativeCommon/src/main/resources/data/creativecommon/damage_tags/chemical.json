@@ -1,9 +1,10 @@
 {
-  "description": "Acids and toxins: IE acid, Pneumatic etching acid, copper poisoning (all stages), the Toxin effect.",
+  "description": "Acids and toxins: IE acid, Pneumatic etching acid, the Biomancy acid shot, copper poisoning (all stages), the Toxin effect. The lingering Biomancy Corrosive ticks are left out on purpose: no shield blocks them.",
   "values": [
     "ieAcid",
     "acid",
     "everythingcopper.copper_poisoning*",
-    "creativecommon.toxin"
+    "creativecommon.toxin",
+    "biomancy.corrosive_acid_projectile"
   ]
 }

@@ -103,11 +103,18 @@ public class CreativeEquipment {
 		// Elytra air brake velocity effect (the item itself is registered by this jar's startup script
 		// kubejs_startup/creativeequipment/items/air_brake.js) - see CEQConfig.AirBrake for the tuning knobs.
 		MinecraftForge.EVENT_BUS.register(AirBrakeHandler.class);
+		// Magic damage of the Dragon Tooth Knife.
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativeequipment.gear.MagicWeapons.class);
+		// Grindstone: repair by sneaking and right-clicking (gear/GrindstoneRepair, gamerule grindstoneRepairsAll) and the
+		// name box of its screen (gear/GrindstoneRename, mixin/GrindstoneMenuMixin; channel creativeequipment:grindstone).
+		com.SaintAlfonzo.creativeequipment.gear.GrindstoneRename.register();
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativeequipment.gear.GrindstoneRepair.class);
 		// Bottled Air port (item.BottledAir, [bottled_air]): glass bottle right-clicked in water refills air.
 		MinecraftForge.EVENT_BUS.register(BottledAir.class);
 		// Tier shields: per-category damage absorption, scaled wear and on-block potion effects
 		// (ShieldBlockEvent listener - see CEQConfig.Shields).
 		MinecraftForge.EVENT_BUS.register(ShieldBlockHandler.class);
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativeequipment.shield.HitOrigin.class);
 		// Iron tier: folds the player's real vanilla shield into the tier system (ShieldTier.IRON, no new item); this
 		// listener gives that item the tier tooltip lines.
 		MinecraftForge.EVENT_BUS.register(IronShieldTooltip.class);
@@ -118,6 +125,7 @@ public class CreativeEquipment {
 	private static void commonSetup(FMLCommonSetupEvent event) {
 		// Nock Enough Arrows' fletching RecipeBookType on a dedicated server (compat/NockRecipeBookSync).
 		event.enqueueWork(NockRecipeBookSync::register);
+		event.enqueueWork(com.SaintAlfonzo.creativeequipment.gear.GrindstoneRepair::registerRule);
 		// Immersive Armors robe and Divine set effects and cauldron washing (robes/; temperature #92, #100).
 		if (ModList.get().isLoaded("immersive_armors"))
 			event.enqueueWork(com.SaintAlfonzo.creativeequipment.robes.RobeArmors::setup);
@@ -129,6 +137,7 @@ public class CreativeEquipment {
 		public static void onClientSetup(FMLClientSetupEvent event) {
 			TierShieldClient.setup(event);
 			event.enqueueWork(FaradayGloveClient::itemTexture);
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativeequipment.gear.client.GrindstoneNameBox.class);
 			// Gate here, not only inside register(): the class's static fields build detailab TextureOffsets, so
 			// merely loading it without Detail Armor Bar throws NoClassDefFoundError.
 			if (ModList.get().isLoaded("detailab")) {

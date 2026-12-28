@@ -1,0 +1,8 @@
+{
+  "description": "Falling onto a spike: dripstone, icicles, Biomancy flesh spikes. A raised shield blocks them as physical damage while its holder looks down ([shields.facing].lookAngle or steeper), although they pierce armor. Ordinary falls are not in it.",
+  "values": [
+    "stalagmite",
+    "icicle",
+    "biomancy.spike_fall_on"
+  ]
+}

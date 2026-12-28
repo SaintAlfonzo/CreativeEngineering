@@ -3,6 +3,7 @@ package com.SaintAlfonzo.creativeequipment.shield;
 import java.util.HashSet;
 import java.util.Set;
 
+import com.SaintAlfonzo.creativecommon.damage.DamageTags;
 import com.SaintAlfonzo.creativeequipment.CEQConfig;
 
 import net.minecraft.resources.ResourceLocation;
@@ -45,10 +46,13 @@ public final class ShieldConfig {
 		}
 	}
 
+	/** Default for {@code [shields.facing].lookAngle}. */
+	public static final int LOOK_ANGLE_DEFAULT = 45;
+
 	/** Default for {@code [shields].unblockableEffectTicks}: every effect in the pack that deals tick damage. */
 	public static final String UNBLOCKABLE_EFFECT_TICKS_DEFAULT = "minecraft:poison, minecraft:wither, "
 			+ "everythingcopper:copper_poisoning, alexsmobs:debilitating_sting, alexsmobs:exsanguination, "
-			+ "alexsmobs:ender_flu, endersdelight:phasing";
+			+ "alexsmobs:ender_flu, endersdelight:phasing, creativecommon:toxin";
 
 	// Parsed effect-id set keyed by the raw config string, so a live edit just re-parses.
 	private static volatile String unblockableRaw;
@@ -88,6 +92,15 @@ public final class ShieldConfig {
 		}
 	}
 
+	/** Degrees the holder must look up (falling blocks) or down (landing on spikes) to block them. */
+	public static int lookAngle() {
+		try {
+			return CEQConfig.SHIELDS.lookAngle.get();
+		} catch (RuntimeException notLoaded) {
+			return LOOK_ANGLE_DEFAULT;
+		}
+	}
+
 	public static int durability(ShieldTier tier) {
 		try {
 			return CEQConfig.SHIELDS.tiers.get(tier).durability.get();
@@ -112,12 +125,22 @@ public final class ShieldConfig {
 	/**
 	 * Percent of a hit this tier absorbs, honoring the elemental fire/electric/cold/chemical
 	 * breakdown ({@link #elementalBreakdownActive}) when {@code category} is ELEMENTAL and this
-	 * tier has switched into it. Every other category ignores {@code source} and behaves exactly
-	 * like {@link #reduction(ShieldTier, ShieldCategory)}.
+	 * tier has switched into it. FIRE_PHYSICAL is the average of the tier's fire and physical
+	 * percentages. Every other category ignores {@code source} and behaves exactly like
+	 * {@link #reduction(ShieldTier, ShieldCategory)}.
 	 */
-	public static int reduction(ShieldTier tier, ShieldCategory category, DamageSource source) {
+	public static float reduction(ShieldTier tier, ShieldCategory category, DamageSource source) {
+		return reduction(tier, category, DamageTags.tagsOf(source));
+	}
+
+	static float reduction(ShieldTier tier, ShieldCategory category, Set<ResourceLocation> tags) {
+		if (category == ShieldCategory.FIRE_PHYSICAL) {
+			int fire = elementalBreakdownActive(tier) ? elementalReduction(tier, ElementalKind.FIRE)
+					: reduction(tier, ShieldGroup.ELEMENTAL);
+			return (fire + reduction(tier, ShieldGroup.PHYSICAL)) / 2.0F;
+		}
 		if (category == ShieldCategory.ELEMENTAL && elementalBreakdownActive(tier)) {
-			ElementalKind kind = ElementalKind.classify(source);
+			ElementalKind kind = ElementalKind.classify(tags);
 			return kind == null ? 0 : elementalReduction(tier, kind);
 		}
 		return reduction(tier, category);
