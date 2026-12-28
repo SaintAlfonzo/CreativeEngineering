@@ -19,8 +19,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Sugar cane also stands on gravel ({@code #creativedelight:wild_coastal_soil}) with water beside it, as on sand (owner,
- * 2026-12-27, farming/wild-crops #2). {@code canSurvive}, SRG {@code m_7898_}.
+ * Sugar cane also stands on gravel ({@code #creativedelight:wild_coastal_soil}) with water beside it, as on sand
+ * (farming/wild-crops #2). {@code canSurvive}, SRG {@code m_7898_}.
  */
 @Mixin(value = SugarCaneBlock.class, remap = false)
 public abstract class SugarCaneGravelMixin {

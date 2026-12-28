@@ -18,7 +18,7 @@ import net.minecraft.world.level.Level;
 
 /**
  * Right-click a placed mini cantaloupe, mini melon or mini pumpkin with a knife: it comes apart into its 4 slices at once,
- * as when broken with the knife (owner, 2026-12-26: no eaten levels). Upstream put down a sliced block of six bites,
+ * as when broken with the knife (no eaten levels). Upstream put down a sliced block of six bites,
  * which gave more than the 4 slices; those already placed still work.
  */
 public final class MiniFruitCutting {

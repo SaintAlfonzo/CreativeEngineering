@@ -17,7 +17,7 @@ import vectorwing.farmersdelight.common.block.WildCropBlock;
 
 /**
  * Wild cabbages and sea beets ({@code #creativedelight:wild_coastal_crops}) also stand on gravel
- * ({@code #creativedelight:wild_coastal_soil}; owner, 2026-12-27, farming/wild-crops #2). Farmer's Delight takes only the
+ * ({@code #creativedelight:wild_coastal_soil}; farming/wild-crops #2). Farmer's Delight takes only the
  * dirt and sand tags ({@code mayPlaceOn}, SRG {@code m_6266_}); both tags are filled by the pack's farmersdelight/tags.js.
  */
 @Mixin(value = WildCropBlock.class, remap = false)

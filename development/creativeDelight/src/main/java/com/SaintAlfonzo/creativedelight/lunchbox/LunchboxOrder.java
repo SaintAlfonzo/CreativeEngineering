@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 import java.util.Locale;
 
 /**
- * Which slot of a lunchbox is eaten next (kitchen #43, items/storage-and-item-loss #16; owner, 2026-12-27). By default the
+ * Which slot of a lunchbox is eaten next (kitchen #43, items/storage-and-item-loss #16). By default the
  * box goes slot by slot: it remembers the slot it fed from last ({@link #TAG_LAST}) and takes the next filled one, back
  * to the first after the last. A button on its screen sets a random slot, or the one that adds the most diversity (what
  * Spice of Life does itself). A box never eaten from or set back to the default has neither tag, so it compares as before.
