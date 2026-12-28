@@ -19,6 +19,10 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
 
 ## 1. What it holds
 
+- **Distant Horizons 3.4** (hooks for `[3.4.1,3.5)`, installed 2026-12-27, not seen in game; [perf.md](perf.md) 21.1, [fixes_compat.md](fixes_compat.md)
+  2.35): the Nether crash and portal hooks; no generation in the Nether and its 32-chunk radius (`compat/DhDimensions`); clouds at the vanilla
+  height (the mod adds 100 to the build height); `[distant_horizons] serverGeneration` (default true, the pack sets false) turns the mod's
+  generator off on a dedicated server, since 3.4 has one `generatorPlan` for singleplayer and servers (`compat/DhServerGeneration`).
 - **Java** (`com.SaintAlfonzo.creativecompat`, same subpackages as in Creative Common): `compat/` (banner pattern atlas,
   botanist pot, Polymorph in Sophisticated / vanilla crafting, Supplementaries jar mixing, jar fluid pipes (JarFluidPipes, 2026-11-02), Handcrafted nightstands,
   plant box models, Quark safe sort, sack bundle and scroll, spout gun farmland, Supplementaries flower box, TrashSlot),

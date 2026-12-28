@@ -127,5 +127,6 @@ Rounds 1 and 2 are run. Detail and numbers: [scratch_run_2026-12-06d.md](testing
 | 7 | Plan finish: writeups, test lists, one changelog bullet, rows `#30` to `#39` to Complete | agent | items 1 to 4 |
 | 8 | Pinned 2026-12-27, needs a scene or a jar first: TNT shrapnel (STRS-13, item 5), leaf growth gain (SQ-IWF-05), mob cap gain (SQ-MCL-06), armored mobs (`pack/server #34`). Distant Horizons 3.4.1 left this list 2026-12-27 (`performance-and-server #49`) | agent | setup |
 | 9 | Pinned 2026-12-27, no working scene yet: iron farm, Ore Excavation packets to a client, Minecraft Comes Alive's own buildings, fruit trees and vines | agent | scenes |
+| 10 | Pinned 2026-12-27, high priority for 1.4.0: Distant Horizons threads and generator plans, full pack, nine client runs of about 15 min ([plan_dh_threads.md](plan_dh_threads.md), `performance-and-server #65` to `#67`) | agent | the owner's go |
 
 Not in this plan: the round 1 third-party FAIL (step 1) is recorded in the run doc; the swap-scan stall is `performance-and-server #19`.

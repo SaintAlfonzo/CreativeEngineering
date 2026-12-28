@@ -321,9 +321,10 @@ new worst case. Rain sound is unchanged: Pretty Rain only plays it when the surf
 **Cloud height.** Rubidium Extra's `cloud_height` (192 -> 350) moves the vanilla cloud layer (`MixinDimensionEffectsOverworld`
 on `DimensionSpecialEffects.getCloudHeight`). But vanilla clouds are off (`options.txt` `renderClouds:"false"`, set by
 Distant Horizons' `overrideVanillaGraphicsSettings`). The clouds on screen are Distant Horizons' LOD clouds
-(`enableCloudRendering = true`), placed by `CloudRenderHandler` at the level's max height + 200 (y520 in the overworld)
+(`enableCloudRendering = true`), placed by `CloudRenderHandler` at the level's max height + 100 (y420 in the overworld; + 200 before Distant Horizons 3.4.1,
+which also draws two more layers 512 blocks apart, on in the pack)
 on every frame, ignoring the vanilla value. `DhCloudHeightMixin` (client, @Pseudo, require 1) redirects that
-`ILevelWrapper.getMaxHeight()` read in `CloudRenderHandler.preRender` to the vanilla cloud height - 200, so DH's clouds
+`ILevelWrapper.getMaxHeight()` read in `CloudRenderHandler.preRender` to the vanilla cloud height - 100 (- 200 before 3.4.1), so DH's clouds
 sit at the vanilla height (350, Rubidium Extra) and the one setting moves both layers. The same local drives DH's
 culling. Dimensions whose vanilla cloud height is NaN keep DH's own. DH's jar is in `creativeCommon/libs/` for compiling;
 a DH update that renames `preRender` will fail the mixin at startup (require 1), which is the signal to recheck.
@@ -601,7 +602,7 @@ Set the season with `/season set <SUB_SEASON>` (Serene Seasons takes the sub-sea
 - [ ] **WE-40 blizzard sky:** `/weather thunder`, plains in `MID_WINTER` -> snow particles with lightning, snow piles up past the natural height; a frozen biome (snowy plains) in `MID_SUMMER` and in `EARLY_SPRING` piles up the same; plains in `MID_SUMMER` (rain) -> no pile-up (CSW-241 checks the values; server rows SQ-ATM-65, SQ-ATM-66 PASS 2026-12-17, r1218a; the client look CQ-CSW-250 is still running)
 - [ ] **WE-41 rocky mountains (new world):** `terralith:rocky_mountains` in a new world (biome modifiers apply on world load), rain -> snow in every season and no rain drawn; `latest.log` has no error naming `creativeworldgen:precipitation` (CSW-242)
 - [ ] **WE-42 settings reach the client:** join a dedicated server whose `[temperature.precipitation] snowLineTemperate` differs from the client's file (e.g. 200) -> a flyer in plains `MID_SUMMER` sees snow from y200, not y320; after logout the client's own value applies
-- [ ] **WE-36 clouds:** overworld, look up from the ground and fly up: Distant Horizons' clouds at y350 (fly through them there; nothing at y520); rain particles reach the cloud layer. Turn vanilla clouds on (Video Settings) -> vanilla layer at the same height
+- [ ] **WE-36 clouds:** overworld, look up from the ground and fly up: Distant Horizons' lowest clouds at y350 (fly through them there; the other two layers 512 blocks apart); rain particles reach the cloud layer. Turn vanilla clouds on (Video Settings) -> vanilla layer at the same height
 - [ ] **WE-17 switch off:** `[seasons] enabled = false` in creativeatmosphere-common.toml, rejoin -> deserts rain again in Mid Wet (Serene Seasons alone)
 
 ## 9. History

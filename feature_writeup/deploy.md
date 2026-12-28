@@ -187,7 +187,7 @@ From 1.1.01 every payload carries the players' notes for its version ([changelog
 ### New world pregen
 
 When the final server world is created (not on updates): Chunky around spawn, then Distant Horizons `dh pregen`, with
-nobody online. Steps in `deploy/RUNBOOK.md` section 7 (shipped in every payload); background and decisions in
+nobody online. Set Creative Compat's `[distant_horizons] serverGeneration` to true for the pregen (the pack ships false). Steps in `deploy/RUNBOOK.md` section 7 (shipped in every payload); background and decisions in
 [briefs/worldgen_locate.md](briefs/worldgen_locate.md) `locate #3`. Test LO-21.
 
 ### Mod updates (version-pinned fixes)

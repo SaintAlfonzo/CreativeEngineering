@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Distant Horizons threads and generation: test plan (2026-12-27)
 
-**Type:** plan ([layout.md](todo/layout.md) type b). Queued, not run: it starts when the owner asks for the run.
+**Type:** plan ([layout.md](todo/layout.md) type b). Pinned, high priority, for 1.4.0 (owner, 2026-12-27): not run, it starts when the owner asks for the
+run. Listed in [plan_performance.md](plan_performance.md).
 Rows: `python3 tools/todo.py find --plan plan_dh_threads.md --open`. Earlier numbers: [perf.md](perf.md) 21.1 (run r1227dh, 3 threads).
 
 Questions: how many threads should the pack give Distant Horizons 3.4.1 (`numberOfThreads`), and which generator plan (`generatorPlan`)?
@@ -13,6 +14,7 @@ Questions: how many threads should the pack give Distant Horizons 3.4.1 (`number
 | DHR-1 | "queue a dh testing plan for 1/2/3 threads and generation using the full pack loaded" | This plan (`performance-and-server #65`) | 2026-12-27 | chat 2026-12-27 |
 | DHR-2 | "for now use 2 generator threads" | `numberOfThreads = 2` until the numbers are in (3 before) | 2026-12-27 | chat 2026-12-27 |
 | DHR-3 | "also add rows for the crashes" | `performance-and-server #66` (garbage collector), `#67` (SQLite) | 2026-12-27 | chat 2026-12-27 |
+| DHR-4 | "pin this plan as a high priority 1.4.0 perf item" | `#65` is Pinned until the owner asks for the run; `#65` to `#67` are high priority, version 1.4.0 | 2026-12-27 | chat 2026-12-27 |
 
 ## Setup, the same for every run
 
