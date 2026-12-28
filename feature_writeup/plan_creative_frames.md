@@ -5,7 +5,9 @@
 [copycat_framed_map.md](investigations_1.4.0/copycat_framed_map.md). Sheets:
 [overlap](renders/investigations_1.4.0/copycat_framed_iso_1_overlap.png),
 [framed slopes](renders/investigations_1.4.0/copycat_framed_iso_2_framed_slopes.png),
-[framed other](renders/investigations_1.4.0/copycat_framed_iso_3_framed_other.png).
+[framed other](renders/investigations_1.4.0/copycat_framed_iso_3_framed_other.png),
+[double blocks](renders/investigations_1.4.0/copycat_framed_iso_4_doubles.png). Conversion mechanics (mapping superseded):
+[step6b_design.md](todo/build_1_4_0/step6b_design.md).
 
 Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.md) (step 6b). Nothing is built.
 
@@ -29,12 +31,15 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 | CF14 | "jei ordering should order from least to most complex, and group similar blocks together, slopelayer-slopeslab-elevatedslopeslab are together for example" | As written | 2026-12-27 | chat |
 | CF15 | "half slope can be stacked to divided slope. slope slab and slope panel are distinct blocks. half stairs and vertical half stairs can be stacked to divided stairs and vertical divided stairs" | As written. The shapes allow it: the mod builds a divided slope from two half slopes and divided stairs from two half stairs | 2026-12-27 | chat |
 | CF16 | "the rest of the copycat and framed blocks are added as their own framed blocks" | Every other block of both mods gets a framed block of its own | 2026-12-27 | chat |
+| CF17 | "addon for both" (D1) | Creative Frames needs FramedBlocks and Copycats+ installed and copies neither | 2026-12-27 | AskUserQuestion |
+| CF18 | "use copycat with framed textures, copycat schematicannon compatability and 'visualization' prebuild outline are desired on all framed blocks so starting from a copycat block is probably easier, but the only textures using copycat shapes have already been noted" (D2) | Where both mods have a shape, the copycat block survives with framed textures. Every framed block gets Schematicannon support and the placement outline. Textures on copycat shapes only as CF9 lists | 2026-12-27 | AskUserQuestion |
+| CF19 | "Keep shape, rename" (D3) | The two thick Divided Panels become Divided Vertical Slab | 2026-12-27 | AskUserQuestion |
 
 ## Earlier rulings this replaces
 
 | Earlier | Replaced by |
 |---|---|
-| B110: copycat blocks stay, framed twins are dropped | CF9 prefers framed shapes; which block survives is D2 |
+| B110: copycat blocks stay, framed twins are dropped | Stands (CF18), inside the new mod |
 | Map section 8: elevated slope slab taken over by the copycat slope layer | CF13: both stay |
 | Map: divided slab and divided panels taken over by the three half layers | CF8: all stay |
 | B111: rotating stays on the Framed Wrench | CF4; D5 |
@@ -52,8 +57,8 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 
 | Step | Work | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1 | Previews for CF9: palette swaps outside the shipped assets, sheet for the listed shapes | agent | no | not run | D1 |
-| 2 | Block list: one line per final block (name, source shape, inputs, orientations, recipe, JEI place), with the CF3 list | agent / owner | no | not run | D1 to D4 |
+| 1 | Previews for CF9: palette swaps outside the shipped assets, sheet for the listed shapes | agent | no | not run | D8 |
+| 2 | Block list: one line per final block (name, source shape, inputs, orientations, recipe, JEI place), with the CF3 list | agent / owner | no | not run | D4 |
 | 3 | Mod: blocks, stacking, conversion of placed blocks and stacks, tools, placement preview, Schematicannon | agent | no | not run | step 2, D5 |
 | 4 | Textures, names, recipes, tooltips, JEI order | agent | no | not run | step 3, D6 |
 | 5 | Tests, writeup, changelog | agent | no | not run | step 4 |
