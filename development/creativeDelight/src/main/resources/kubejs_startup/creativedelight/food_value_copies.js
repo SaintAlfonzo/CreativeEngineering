@@ -34,16 +34,7 @@
 // Golden and gilded foods are set later, by goldenfood/golden_values.js.
 // The effect swaps and Farmer's Respite cake slice effects: Creative Brewing's kubejs_startup/creativeengineering/
 // effect_swaps.js (moved from the pack's cooking/food_values.js).
-global.foodValueCopies = global.foodValueCopies || {}
-Object.defineProperty(global.foodValueCopies, 'absolute', {
-	enumerable: false,
-	value: (key, fields) => {
-		var row = global.foodValueCopies[key]
-		if (!row || typeof row !== 'object' || !row.absolute) row = global.foodValueCopies[key] = { absolute: {} }
-		Object.keys(fields).forEach(f => { row.absolute[f] = fields[f] })
-		return row
-	},
-})
+global.foodValueCopies = global.foodValueCopies || {}   // absolute(key, fields): food_value_absolute.js, loaded before all users
 
 ItemEvents.modification(e => {
 	var i = global.item
