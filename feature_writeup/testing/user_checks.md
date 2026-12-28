@@ -74,6 +74,11 @@ Run doc: [scratch_run_2026-12-22.md](scratch_run_2026-12-22.md) section 8.
 
 - **CQ-CSIX-01** In a game, run a long train over a long route with the world map open -> the drawn train sits where the real one is, along its whole length | `mod-integration #218`
 
+## Capture walkthrough position (2026-12-28)
+
+Shots up to number 84 are judged; verdicts are on the TODO rows. The walkthrough goes oldest capture first and
+continues at the checks captured from 2026-12-18 20:40 on. About 115 tests in this file still have no verdict.
+
 ## Portal look of the r1225 run (owner, 2026-12-26)
 
 Run doc: [scratch_run_2026-12-24.md](scratch_run_2026-12-24.md) section 5.
