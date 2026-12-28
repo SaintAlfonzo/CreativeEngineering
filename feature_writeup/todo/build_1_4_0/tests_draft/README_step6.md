@@ -5,7 +5,7 @@ Before a run, `tools/jarstamp.py pending` must not list `creativeCommon`, `creat
 `creativeDevtools`; for part 2 also `creativeEngineering`, `creativeAtmosphere`, `creativeWorldgen`, `solRaspberryPie` and
 `creativeEquipment`; for part 3a
 `creativeEquipment` and `creativeCommon` together; for parts 3b and 3c `creativeCompat` and `creativeDelight` together (the 3b rows
-expect the fixes of 3c). `EF-62`, `ST-342` and `SQ-PTH-31` expect the fixes of part 3b (`creativeAtmosphere`, `creativeWorldgen`).
+expect the fixes of 3c); for part 3d the new `creativeCompat`, or the tags in `kubejs/data` promise what the jar does not do. `EF-62`, `ST-342` and `SQ-PTH-31` expect the fixes of part 3b (`creativeAtmosphere`, `creativeWorldgen`).
 
 ## Boots and order
 
@@ -27,6 +27,8 @@ expect the fixes of 3c). `EF-62`, `ST-342` and `SQ-PTH-31` expect the fixes of p
 | K2 | [k_client.qb](k_client.qb) section 2, 7 rows | the H2 launch, if that one is started with the probe (below) | 5 to 25 |
 | K3 | same file, section 1: `CQ-CMP-98` | its own launch **with Distant Horizons** | 4 to 8 |
 | K4 | same file, section 3: `CQ-CMP-106`, then `CQ-CMP-101` again | its own launch: slime names swapped, GUI scale 4 | 2 |
+| L1 | [l_dyeing_server.qb](l_dyeing_server.qb), 13 rows | world A, any server with that prep (it installs [dye_probe.js](dye_probe.js)) | 8 to 34 |
+| L2 | [l_client.qb](l_client.qb), 3 rows | the H2 launch, if that one is started with the dye probe (below) | 5 |
 | B1 | [b_world.qb](b_world.qb), sections 1 and 2, 9 rows | one new world on seed 8675309; run the prep of section 2 | about 45000 Chunky chunks, hours |
 | F2 | [f_world.qb](f_world.qb) sections 2 and 3, 2 rows | the F2 world: run the preps of both sections on the same OUT before its first boot, or a world of its own | Chunky runs of about 780 and twice 2300 chunks |
 
@@ -39,6 +41,8 @@ expect the fixes of 3c). `EF-62`, `ST-342` and `SQ-PTH-31` expect the fixes of p
   - K3: `run_captures.py serve --dh --xmx 6G --option renderDistance=8 $P`, `--rows CQ-CMP-98`.
   - K4: `run_captures.py serve --option guiScale=4 --config 'config/creativecompat-common.toml:names:slimes="SLIMES"' $P`,
     `--rows CQ-CMP-106,CQ-CMP-101`, with a result folder of its own.
+- L2 needs `--file $PWD/$T/dye_probe.js=kubejs/server_scripts/zz_dye_probe.js` on the launch; it goes beside the `$P` of K2 on the
+  same line, so one launch serves H2, H5, I2, J2, K2 and L2.
 - `run_captures.py serve` has no help option: `serve --help` starts a client.
 
 ## Part 1: kegs, Dragon Brew, potions, scripts, window icon
@@ -294,10 +298,63 @@ Written against commit 9b2b364b5. "Test" is the row of the table in [step6_3c_re
 - Fog with shaders; the Engineers GUI pack off for the villager screen; the electrified line of a powered wire; slime subtitles.
 - A different `squidScale` on server and client; a river that runs through a natural jungle.
 
+## Part 3d: dye and soap on placed blocks
+
+Written against commit 978468138. "Test" is the row of the table in [step6_3d_results.md](../step6_3d_results.md) section 6.
+
+| Test id | Test | What it proves | Boot | Judged by |
+|---|---|---|---|---|
+| DY-16 | DY-07 | 14 filled kinds: dye twice in two colors, area reloaded, soap twice, dye, break; items equal to an undyed twin | L1 | text |
+| DY-17 | DY-07, Trader | The four Lightman's machines with stock, money, trade and name, the same walk, all parts | L1 | text |
+| DY-18 | DY-07 | Campfire, soul campfire, tinted campfire with food. **Expected to fail**, see below | L1 | text |
+| DY-19 | Open screen | A second player dyes and soaps a sack, shulker box, toolbox, present, machine that somebody has open | L1 | text |
+| DY-20 | section 4 | Vault, shipping container, beds, skull candle unchanged; soapy air leaves owned blocks | L1 | text |
+| DY-21 | Claims, Trader | Closed claim, reinforced block, another's machine: nothing changed or used; the owner can | L1 | text |
+| DY-22 | Claims | A claim open for use but not for editing. **Expected to fail**, see below | L1 | text |
+| DY-23 | Look (text half) | Every block of the pack with a color family, dye and soap, against the color tables | L1 | text, sums LOOK |
+| DY-24 | Tools | All 295 unclean pairs but the waystone, shears, hoe, shovel; glow ink and glow wool | L1 | text |
+| DY-25 | Look (text half) | Banners and flags, plain and patterned | L1 | text |
+| DY-26 | Adapters | Families marked "read"; 12 blocks with a color of their own; water on a turtle | L1 | text |
+| DY-27 | Pets | Wolf, cat, shiba, own and foreign; sheep | L1 | text |
+| DY-28 | Sharestone | Link list per color, name, id, owner, reload; mossy waystone from either half | L1 | text |
+| CQ-DY-29 | Look | 14 blocks as placed, dyed, soaped; food, sword, goods, water, stone still drawn | L2 | LOOK, ids by text |
+| CQ-DY-30 | Look, Open screen | Clicks by hand: the client's own block and count | L2 | text |
+| CQ-DY-31 | Open screen | A real client with a sack, shulker box or toolbox open while the block is dyed | L2 | text, two LOOKs |
+
+### Questions and known states
+
+Found by reading, not by running. CP = `development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat`.
+
+- **Campfires take no dye in the pack** (`DY-18`): `CP/dyeing/BlockSwap.java`, `takes()`, wants every tag of the old block entity
+  back. Unlit Campfire adds `CampfireLitTime` to vanilla campfires, which the tinted ones do not write. `tools/test_dyeing.sh` does not
+  load Unlit Campfire. Soap on a tinted one works.
+- **The same dye again on a tinted campfire is used up** (`DY-18`), and where a player may not build the click recolors it and drops the food
+  (`DY-22`): `CP/dyeing/WorldDye.java` line 45 stops Tinted Campfires' own handler for `CampfireBlock` only, which tinted ones are not.
+- **Create's free dye in a claim that is open for use** (`DY-22`): `WorldDye.dye` answers PASS where the player may not edit, then a
+  toolbox or valve handle dyes itself. In a closed claim FTB Chunks stops the click first (`DY-21`).
+- `DY-24` counts 335 good clicks. The number follows `unclean_blocks.csv`.
+
+### Rigs that were never tried
+
+- `dye_probe.js` was only parsed with the pack's Rhino. The linter warns about `/zdy` until the probe moves to `tools/scratch_query/`.
+- The probe sets the FTB claim, the SecurityCraft owner, the shop's stock and the open claim through the mods' own classes.
+  A failed owner line in `DY-21` points to the probe first.
+- `DY-23` lays blocks without their other half and without support. A bad line of a door, lamp or wall block needs a look by hand first.
+- `DY-26`: buffers and headstocks are set, not placed, when the hand cannot place them without a track.
+- In `DY-19` the bots have menus but no screens; `CQ-DY-31` has a screen but only one real player.
+
+### Not covered, by hand
+
+- Flicker at the moment of the change, dye and soap sounds: not judged from shots.
+- Two real clients, one with the screen open, and the terminal icon of a dyed machine for another player.
+- A vault or shipping container of real size; hammocks and bedrolls; pets that stay linked to a dyed bed; using a dyed sharestone.
+- The JEI dyeing and soap tabs: after `/dumpworldjei` (step 7). WorldEdit's hook on the block change.
+- Chalk, crushed glow ink dye and the rest of DY-14: 1.4.1 or later.
+
 ## Older rows that are wrong now
 
-[rows_to_correct_step6.csv](rows_to_correct_step6.csv): 61 entries (18 of part 1, 16 of part 2, 9 of part 3a, 10 of
-part 3b, 8 of part 3c), found by searching, not by running.
+[rows_to_correct_step6.csv](rows_to_correct_step6.csv): 70 entries (18 of part 1, 16 of part 2, 9 of part 3a, 10 of
+part 3b, 8 of part 3c, 9 of part 3d), found by searching, not by running.
 Drafts `FO-83` and `KT-39` are corrected already.
 Those of part 1 are mostly keg rows that wait in game ticks or stop the day clock: a keg now needs `/time add`, and a keg set up
 with `FermentTime` needs `FermentTimeTotal` beside it.

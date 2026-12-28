@@ -1,0 +1,276 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-28): client rows of build step 6 part 3d (Creative Compat: dye and soap on placed blocks), full
+# pack, void capture world. The launch takes `--file $PWD/$T/dye_probe.js=kubejs/server_scripts/zz_dye_probe.js` (it adds /zdy; T =
+# this folder, from the repo root) and can be the shared one. Own platforms at y 119, x 101104 to 101215 in steps of 48, z 0 to 15.
+# The server half is l_dyeing_server.qb. No row has run.
+
+@@section 1
+@@title 1.4.0 step 6 part 3d: looks of dyed and soaped blocks with contents, clicks by hand, a block dyed while its screen is open
+@@family client/world/gameplay
+@@feature dyeing
+@@phase client
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativecompat creativecommon creativedevtools
+@@sources feature_writeup/dyeing.md feature_writeup/todo/build_1_4_0/step6_3d_results.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing
+
+## CQ-DY-29 | Dyed and soaped blocks as a client draws them: color on all parts, contents still shown
+@group client
+@client true
+@commands fourteen filled blocks in two rows, one shot as placed, one after lime dye, one after soap; a close shot of campfire, placard, banner and sharestone each time
+@pass every click ok=true. LOOK: in the dyed shots every block is lime on all its parts, in the soaped ones back to the plain look; beef on the fire, the sword on the placard, the goods in the machine and freezer windows, the water in the well and the stone above the sharestone are there in all of them
+@fails text ok but the old color or no contents in the picture: the client did not get the new block entity (BlockSwap.put, sendBlockUpdated) or keeps the old renderer data. Placed by the probe with the server hand, so a wrong facing is no FAIL
+@from step6_3d_results.md test Look
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/BlockSwap.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/WorldDye.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> weather clear
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 101104 0 101119 15
+do {"wait": 20}
+> fill 101104 119 0 101119 129 15 minecraft:air
+> fill 101104 119 0 101119 119 15 minecraft:smooth_stone
+> tp @s 101112.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+> zdy put vending * 101106 120 9
+> zdy put freezer * 101109 120 9
+> zdy put well * 101112 120 9
+> zdy put door * 101115 120 9
+> zdy put sack * 101108 120 6
+> zdy put shulker * 101110 120 6
+> zdy put present * 101112 120 6
+> zdy put toolbox * 101114 120 6
+> zdy put silt_pot * 101116 120 6
+> zdy place * waystones:sharestone 101118 120 9
+do [{"screen": "close"}, {"wait": 5}]
+> setblock 101106 120 6 tintedcampfires:red_campfire[lit=true]{CookingTotalTimes:[I;900000,900000,600,600],Items:[{Slot:0b,id:"minecraft:beef",Count:1b},{Slot:1b,id:"minecraft:potato",Count:1b}]}
+> setblock 101118 120 7 minecraft:smooth_stone
+> setblock 101118 120 6 create:placard[face=wall,facing=north]{Item:{id:"minecraft:diamond_sword",Count:1b}}
+> setblock 101117 120 4 minecraft:white_banner[rotation=8]
+> setblock 101107 120 4 domesticationinnovation:pet_bed_red
+> clear @s
+> gamemode spectator @s
+do [{"look": {"from": "101112.5 124.5 0.5", "at": "101112.5 120.5 7.0"}}, {"wait": 25}]
+shot placed_all hide=hud
+do [{"look": {"from": "101106.5 122.2 3.6", "at": "101106.5 120.3 6.5"}}, {"wait": 25}]
+shot placed_fire hide=hud
+do [{"look": {"from": "101118.5 121.6 3.2", "at": "101118.5 120.5 6.5"}}, {"wait": 25}]
+shot placed_placard hide=hud
+do [{"look": {"from": "101116.5 122.6 6.0", "at": "101118.5 121.2 9.5"}}, {"wait": 25}]
+shot placed_stone hide=hud
+> gamemode survival @s
+> zdy click * minecraft:lime_dye 101106 120 9 lightmanscurrency:vending_machine_lime vending_dye
+> zdy click * minecraft:lime_dye 101109 120 9 lightmanscurrency:freezer_lime freezer_dye
+> zdy click * minecraft:lime_dye 101112 120 9 well:lime_well well_dye
+> zdy click * minecraft:lime_dye 101115 120 9 createframed:lime_stained_framed_glass_door door_dye
+> zdy click * minecraft:lime_dye 101108 120 6 suppsquared:sack_lime sack_dye
+> zdy click * minecraft:lime_dye 101110 120 6 minecraft:lime_shulker_box shulker_dye
+> zdy click * minecraft:lime_dye 101112 120 6 supplementaries:present_lime present_dye
+> zdy click * minecraft:lime_dye 101114 120 6 create:lime_toolbox toolbox_dye
+> zdy click * minecraft:lime_dye 101116 120 6 twigs:lime_silt_pot silt_pot_dye
+> zdy click * minecraft:lime_dye 101118 120 9 waystones:lime_sharestone stone_dye
+> zdy click * minecraft:lime_dye 101106 120 6 tintedcampfires:lime_campfire fire_dye
+> zdy click * minecraft:lime_dye 101118 120 6 createdeco:lime_placard placard_dye
+> zdy click * minecraft:lime_dye 101117 120 4 minecraft:lime_banner banner_dye
+> zdy click * minecraft:lime_dye 101107 120 4 domesticationinnovation:pet_bed_lime bed_dye
+do [{"screen": "close"}, {"wait": 10}]
+> clear @s
+> gamemode spectator @s
+do [{"look": {"from": "101112.5 124.5 0.5", "at": "101112.5 120.5 7.0"}}, {"wait": 25}]
+shot dyed_all hide=hud
+do [{"look": {"from": "101106.5 122.2 3.6", "at": "101106.5 120.3 6.5"}}, {"wait": 25}]
+shot dyed_fire hide=hud
+do [{"look": {"from": "101118.5 121.6 3.2", "at": "101118.5 120.5 6.5"}}, {"wait": 25}]
+shot dyed_placard hide=hud
+do [{"look": {"from": "101116.5 122.6 6.0", "at": "101118.5 121.2 9.5"}}, {"wait": 25}]
+shot dyed_stone hide=hud
+> gamemode survival @s
+> zdy click * supplementaries:soap 101106 120 9 lightmanscurrency:vending_machine vending_soap
+> zdy click * supplementaries:soap 101109 120 9 lightmanscurrency:freezer freezer_soap
+> zdy click * supplementaries:soap 101112 120 9 well:well well_soap
+> zdy click * supplementaries:soap 101115 120 9 create:framed_glass_door door_soap
+> zdy click * supplementaries:soap 101108 120 6 supplementaries:sack sack_soap
+> zdy click * supplementaries:soap 101110 120 6 minecraft:shulker_box shulker_soap
+> zdy click * supplementaries:soap 101112 120 6 supplementaries:present present_soap
+> zdy click * supplementaries:soap 101114 120 6 create:brown_toolbox toolbox_soap
+> zdy click * supplementaries:soap 101116 120 6 twigs:silt_pot silt_pot_soap
+> zdy click * supplementaries:soap 101118 120 9 waystones:sharestone stone_soap
+> zdy click * supplementaries:soap 101106 120 6 minecraft:campfire fire_soap
+> zdy click * supplementaries:soap 101118 120 6 create:placard placard_soap
+> zdy click * supplementaries:soap 101117 120 4 minecraft:white_banner banner_soap
+> zdy click * supplementaries:soap 101107 120 4 domesticationinnovation:pet_bed_white bed_soap
+do [{"screen": "close"}, {"wait": 10}]
+> clear @s
+> gamemode spectator @s
+do [{"look": {"from": "101112.5 124.5 0.5", "at": "101112.5 120.5 7.0"}}, {"wait": 25}]
+shot soaped_all hide=hud
+do [{"look": {"from": "101106.5 122.2 3.6", "at": "101106.5 120.3 6.5"}}, {"wait": 25}]
+shot soaped_fire hide=hud
+do [{"look": {"from": "101118.5 121.6 3.2", "at": "101118.5 120.5 6.5"}}, {"wait": 25}]
+shot soaped_placard hide=hud
+do [{"look": {"from": "101116.5 122.6 6.0", "at": "101118.5 121.2 9.5"}}, {"wait": 25}]
+shot soaped_stone hide=hud
+> gamemode survival @s
+count \[zdy\] click [a-z_]+_dye ok=true .*ground=0 == 14
+count \[zdy\] click [a-z_]+_soap ok=true .*ground=0 == 14
+look dyed_all against placed_all: every block lime, both halves of machine, freezer, well, door and sharestone; nothing missing, nothing black and purple
+look soaped_all against placed_all: plain again; only the fire (red before, plain now) and the pet bed (red before, white now) differ
+look the _fire shots: beef and potato on the fire in all three; the _placard shots: the sword on it, the banner beside it lime, then white; the _stone shots: the floating stone above both halves
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 101104 119 0 101119 129 15 minecraft:air
+> kill @e[type=!player,x=101104,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 101104 0 101119 15
+do {"macro": "clean_shot_end"}
+reject (\[zdy\] (error|note no trader)|\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-DY-30 | Dye and soap with the hand: the client shows the new color, one item is gone, the same dye again and a block that takes none do nothing
+@group client
+@client true
+@commands lime dye, the same again (sneaking is not needed on wool), then soap on wool, a stocked sack and a toolbox; dye on a red vault and a vanilla bed is not used
+@pass after each click the block under the crosshair, as the client sees it, has the new id, and the hand holds one item less; no screen opens at a click that worked; the second click on lime wool leaves the count; vault and bed unchanged
+@fails block right but count wrong for a moment is no FAIL (read again after 1 s); a screen opening with the color change: the client answered PASS (WorldDye.dye, BlockSwap.fits) and sent a second action
+@from step6_3d_results.md tests Look and Open screen, section 7
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/WorldDye.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> weather clear
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 101152 0 101167 15
+do {"wait": 20}
+> fill 101152 119 0 101167 129 15 minecraft:air
+> fill 101152 119 0 101167 119 15 minecraft:smooth_stone
+> tp @s 101160.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+> setblock 101154 120 5 minecraft:red_wool
+> setblock 101157 120 5 suppsquared:sack_red{Items:[{Slot:0b,id:"minecraft:diamond",Count:23b}]}
+> setblock 101160 120 5 create:red_toolbox[facing=north]
+> setblock 101163 120 5 create_vibrant_vaults:red_item_vault
+> setblock 101166 120 6 minecraft:red_bed[facing=south,part=head]
+> setblock 101166 120 5 minecraft:red_bed[facing=south,part=foot]
+> item replace entity @s weapon.mainhand with minecraft:lime_dye 5
+do {"wait": 10}
+do [{"look": {"from": "101154.5 121.62 2.8", "at": "101154.5 120.3 5.5"}}, {"wait": 10}, {"use": true}, {"wait": 20}, {"assert_screen": "none"}, {"target": true, "expect": "block minecraft:lime_wool"}, {"held": true, "expect": "main minecraft:lime_dye x4\\b"}]
+do [{"use": true}, {"wait": 20}, {"assert_screen": "none"}, {"target": true, "expect": "block minecraft:lime_wool"}, {"held": true, "expect": "main minecraft:lime_dye x4\\b"}]
+> item replace entity @s weapon.mainhand with supplementaries:soap 5
+do {"wait": 10}
+do [{"use": true}, {"wait": 20}, {"assert_screen": "none"}, {"target": true, "expect": "block minecraft:white_wool"}, {"held": true, "expect": "main supplementaries:soap x4\\b"}]
+> item replace entity @s weapon.mainhand with minecraft:lime_dye 5
+do {"wait": 10}
+do [{"look": {"from": "101157.5 121.62 2.8", "at": "101157.5 120.3 5.5"}}, {"wait": 10}, {"use": true}, {"wait": 20}, {"assert_screen": "none"}, {"target": true, "expect": "block suppsquared:sack_lime"}, {"held": true, "expect": "main minecraft:lime_dye x4\\b"}]
+> item replace entity @s weapon.mainhand with supplementaries:soap 5
+do {"wait": 10}
+do [{"use": true}, {"wait": 20}, {"assert_screen": "none"}, {"target": true, "expect": "block supplementaries:sack"}, {"held": true, "expect": "main supplementaries:soap x4\\b"}]
+> item replace entity @s weapon.mainhand with minecraft:lime_dye 5
+do {"wait": 10}
+do [{"look": {"from": "101160.5 121.62 2.8", "at": "101160.5 120.3 5.5"}}, {"wait": 10}, {"use": true}, {"wait": 20}, {"assert_screen": "none"}, {"target": true, "expect": "block create:lime_toolbox"}, {"held": true, "expect": "main minecraft:lime_dye x4\\b"}]
+> item replace entity @s weapon.mainhand with supplementaries:soap 5
+do {"wait": 10}
+do [{"use": true}, {"wait": 20}, {"assert_screen": "none"}, {"target": true, "expect": "block create:brown_toolbox"}, {"held": true, "expect": "main supplementaries:soap x4\\b"}]
+> data get block 101157 120 5 Items
+expect has the following block data: .*23b
+> item replace entity @s weapon.mainhand with minecraft:lime_dye 5
+do {"wait": 10}
+do [{"look": {"from": "101163.5 121.62 2.8", "at": "101163.5 120.3 5.5"}}, {"wait": 10}, {"use": true}, {"wait": 20}, {"assert_screen": "none"}, {"target": true, "expect": "block create_vibrant_vaults:red_item_vault"}, {"held": true, "expect": "main minecraft:lime_dye x5\\b"}]
+do [{"look": {"from": "101166.5 121.62 2.8", "at": "101166.5 120.3 5.5"}}, {"wait": 10}, {"use": true}, {"wait": 20}, {"screen": "close"}, {"wait": 5}, {"target": true, "expect": "block minecraft:red_bed"}, {"held": true, "expect": "main minecraft:lime_dye x5\\b"}]
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 101152 119 0 101167 129 15 minecraft:air
+> kill @e[type=!player,x=101152,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 101152 0 101167 15
+do {"macro": "clean_shot_end"}
+reject (\[zdy\] (error|note no trader)|\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-DY-31 | The screen of a sack, shulker box and toolbox stays open and right while somebody else dyes and soaps the block
+@group client
+@client true
+@commands the client opens each block; a fake player dyes it blue, then soaps it; after each the first slot is read, then a stack is taken out with a shift-click
+@pass the same screen is still open, the slots show the same items; the taken stack is in the bag and not in the block after opening it again; the block behind the screen has its new color. LOOK: the sack and toolbox screens are drawn as before
+@fails screen none: the client replaced its block entity and closed it, or the server menu became invalid (DY-19 is the server half). Items back after opening again: the client and server disagree
+@from step6_3d_results.md test Open screen
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/BlockSwap.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BlockStateSwapMixin.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> weather clear
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 101200 0 101215 15
+do {"wait": 20}
+> fill 101200 119 0 101215 129 15 minecraft:air
+> fill 101200 119 0 101215 119 15 minecraft:smooth_stone
+> tp @s 101208.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+> setblock 101202 120 5 suppsquared:sack_red{Items:[{Slot:0b,id:"minecraft:diamond",Count:23b},{Slot:1b,id:"minecraft:cobblestone",Count:64b}]}
+> setblock 101206 120 5 minecraft:red_shulker_box{Items:[{Slot:0b,id:"minecraft:diamond",Count:23b},{Slot:1b,id:"minecraft:cobblestone",Count:64b}]}
+> zdy put toolbox * 101210 120 5
+> clear @s
+do [{"look": {"from": "101202.5 121.62 2.8", "at": "101202.5 120.3 5.5"}}, {"wait": 10}, {"use": true}, {"wait": "screen:SackScreen"}, {"wait": 10}, {"slot_item": 0, "expect": "minecraft:diamond x23"}]
+> cdevtest use 101202 120 5 face=up held=minecraft:blue_dye*3
+do [{"wait": 25}, {"assert_screen": "SackScreen"}, {"slot_item": 0, "expect": "minecraft:diamond x23"}]
+> execute if block 101202 120 5 suppsquared:sack_blue run say CQDY31 sack dyed
+expect \] CQDY31 sack dyed$
+shot sack_dyed
+> cdevtest use 101202 120 5 face=up held=supplementaries:soap*3
+do [{"wait": 25}, {"assert_screen": "SackScreen"}, {"slot_item": 0, "expect": "minecraft:diamond x23"}]
+> execute if block 101202 120 5 supplementaries:sack run say CQDY31 sack soaped
+expect \] CQDY31 sack soaped$
+do [{"click_slot": 0, "shift": true}, {"wait": 10}, {"slot_item": 0, "expect": "(^| )0 empty"}, {"screen": "close"}, {"wait": 10}]
+> data get entity @s Inventory
+do [{"wait": 5}, {"use": true}, {"wait": "screen:SackScreen"}, {"wait": 10}, {"slot_item": 0, "expect": "(^| )0 empty"}, {"screen": "close"}, {"wait": 5}]
+> clear @s
+do [{"look": {"from": "101206.5 121.62 2.8", "at": "101206.5 120.3 5.5"}}, {"wait": 10}, {"use": true}, {"wait": "screen:ShulkerBoxScreen"}, {"wait": 10}, {"slot_item": 0, "expect": "minecraft:diamond x23"}]
+> cdevtest use 101206 120 5 face=up held=minecraft:blue_dye*3
+do [{"wait": 25}, {"assert_screen": "ShulkerBoxScreen"}, {"slot_item": 0, "expect": "minecraft:diamond x23"}]
+> execute if block 101206 120 5 minecraft:blue_shulker_box run say CQDY31 shulker dyed
+expect \] CQDY31 shulker dyed$
+> cdevtest use 101206 120 5 face=up held=supplementaries:soap*3
+do [{"wait": 25}, {"assert_screen": "ShulkerBoxScreen"}, {"slot_item": 0, "expect": "minecraft:diamond x23"}]
+> execute if block 101206 120 5 minecraft:shulker_box run say CQDY31 shulker soaped
+expect \] CQDY31 shulker soaped$
+do [{"click_slot": 0, "shift": true}, {"wait": 10}, {"slot_item": 0, "expect": "(^| )0 empty"}, {"screen": "close"}, {"wait": 10}]
+> data get entity @s Inventory
+do [{"wait": 5}, {"use": true}, {"wait": "screen:ShulkerBoxScreen"}, {"wait": 10}, {"slot_item": 0, "expect": "(^| )0 empty"}, {"screen": "close"}, {"wait": 5}]
+> clear @s
+do [{"look": {"from": "101210.5 121.62 2.8", "at": "101210.5 120.3 5.5"}}, {"wait": 10}, {"use": true}, {"wait": "screen:ToolboxScreen"}, {"wait": 10}, {"slot_item": 0, "expect": "minecraft:cobblestone x64"}]
+> cdevtest use 101210 120 5 face=up held=minecraft:blue_dye*3
+do [{"wait": 25}, {"assert_screen": "ToolboxScreen"}, {"slot_item": 0, "expect": "minecraft:cobblestone x64"}]
+> execute if block 101210 120 5 create:blue_toolbox run say CQDY31 toolbox dyed
+expect \] CQDY31 toolbox dyed$
+shot toolbox_dyed
+> cdevtest use 101210 120 5 face=up held=supplementaries:soap*3
+do [{"wait": 25}, {"assert_screen": "ToolboxScreen"}, {"slot_item": 0, "expect": "minecraft:cobblestone x64"}]
+> execute if block 101210 120 5 create:brown_toolbox run say CQDY31 toolbox soaped
+expect \] CQDY31 toolbox soaped$
+do [{"click_slot": 0, "shift": true}, {"wait": 10}, {"slot_item": 0, "expect": "(^| )0 empty"}, {"screen": "close"}, {"wait": 10}]
+> data get entity @s Inventory
+do [{"wait": 5}, {"use": true}, {"wait": "screen:ToolboxScreen"}, {"wait": 10}, {"slot_item": 0, "expect": "(^| )0 empty"}, {"screen": "close"}, {"wait": 5}]
+count has the following entity data: .*(minecraft:diamond".*Count: 23b|Count: 23b.*minecraft:diamond"|minecraft:cobblestone".*Count: 64b|Count: 64b.*minecraft:cobblestone") == 3
+look sack_dyed, toolbox_dyed: the usual screen with its items, nothing overlapping or empty
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 101200 119 0 101215 129 15 minecraft:air
+> kill @e[type=!player,x=101200,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 101200 0 101215 15
+do {"macro": "clean_shot_end"}
+reject (\[zdy\] (error|note no trader)|\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
