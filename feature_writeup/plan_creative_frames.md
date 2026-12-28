@@ -72,6 +72,7 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 | CF50 | "use the framed short door instead of framed gates outside fence gates" | Framed Gate and Framed Iron Gate go; placed ones and items become the Short Framed Door and Short Framed Iron Door (same facing, hinge, open and powered values). Replaces the gates in CF34 and CF39; the fence gates stay | 2026-12-28 | chat |
 | CF51 | "forget the water feature" (D12) | No flowing water through partial blocks | 2026-12-28 | chat |
 | CF52 | "move tools and materials to the end. rest of order is approved" | Saw, Reinforcement, Key and Blueprint come after the doubles. The JEI order of CF46 is approved with that change ([grid](renders/creative_frames/jei_order.png)) | 2026-12-28 | chat |
+| CF53 | "move short doors before normal doors. the order is approved itherwise" | Short doors come after the trapdoors and before the normal doors; the order is final | 2026-12-28 | chat |
 
 ## Earlier rulings this replaces
 
@@ -93,10 +94,9 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 - Where two pieces can make more than one double block, the way the second piece is placed decides (half slope: onto the
   opposite half gives the Double Half Slope, onto the side half the Divided Slope).
 - Recipe method stays as B111 and B112 of the build plan (crafting patterns for standard shapes, the Framing Saw for all).
-- The Framed Hammer, Wrench and Screwdriver are dropped; the Framed Key and Blueprint are not part of the merge. Sneak and
+- The Framed Hammer, Wrench and Screwdriver are dropped. Sneak and
   right-click with the Create wrench still picks the block up. The Framed Wrench's
   left-click modes go to the Create wrench, the Framed Hammer's to the Engineer's Hammer.
-
 - CF47: the wooden, stone, light, heavy and obsidian plates already look like this today, so nothing is recolored there. The Stone Button and Large
   Stone Button follow the button rule too. Palettes: the trapdoor of each metal for its door and trapdoor (the doors have black hinges).
 - CF46: "horizontal, then vertical" puts Horizontal Pane before Pane and Horizontal Half Layer before Vertical Half Layer.
@@ -114,7 +114,8 @@ Read from the code of FramedBlocks 6.8.6, Copycats+ 2.2.2 and Create 0.5.1.i, th
 - **Wood on copycat shapes:** every empty copycat draws `create:block/copycat_base`; one model override to the framed block texture changes all, no
   art copied. Item icons: own models that take the copycat model as parent and replace its textures. The slope icons need another model.
 - **Resource pack "Copycat Framed Block"** must be off, else framed wood turns to zinc.
-- **Lost on conversion:** the alternate skin of the Framed Cube, and the locked shape (Framed Key) of fence, pane, stairs and wall.
+- **Lost on conversion:** the alternate skin of the Framed Cube. The locked shape of fence, pane, stairs and wall can be kept, since the Key will work
+  on the copycat blocks too (CF48).
 - **Rust stages (Immersive Weathering):** wax only stops rusting; no stage opens by hand. Waxed iron: as an iron door. Exposed and weathered: close 0.5
   and 1 second after the signal ends; a signal that returns before that can leave the door closed while powered. Rusted: each new signal flips it.
 - **Tall framed doors (Dramatic Doors 3.2.7):** hold a block in each of the 3 parts, open like the normal framed doors (wood by hand, iron by redstone
@@ -150,7 +151,7 @@ The three items that stay (read from the code):
 | Step | Work | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
 | 1 | Previews for CF9: palette swaps outside the shipped assets, sheet for the listed shapes | agent | wood preview 2026-12-27; recolor dropped (CF21) | not run | none |
-| 2 | Block list: one line per final block (name, source shape, inputs, orientations, recipe, JEI place), with the CF3 list | agent / owner | lists written 2026-12-27, changed 2026-12-28 | not run | JEI order approved 2026-12-28 (CF52); go for step 3 |
+| 2 | Block list: one line per final block (name, source shape, inputs, orientations, recipe, JEI place), with the CF3 list | agent / owner | lists written 2026-12-27, changed 2026-12-28 | not run | JEI order approved 2026-12-28 (CF53); owner go for step 3 |
 | 3 | Mod: blocks, stacking, conversion of placed blocks and stacks, tools, placement preview, Schematicannon | agent | no | not run | step 2 approval |
 | 4 | Textures, names, recipes, tooltips (tool guide, CF23), loading tip, JEI order | agent | no | not run | step 3 |
 | 5 | Tests, writeup, changelog | agent | no | not run | step 4 |
