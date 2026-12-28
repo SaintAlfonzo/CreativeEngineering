@@ -276,17 +276,22 @@ An agent that meets an open point takes the default, writes it under "Agent defa
 
 ## Execution prompt (steps 3 to 5)
 
-Paste into a new session, with the game closed and no other session building or testing. Pasting it also allows the server and client runs of step 5b.
+Paste into a new session at any time: it asks the 1.4.0 build session for the go-ahead and waits for it before building. Close the game before it builds. Pasting it also allows the server and client runs of step 5b.
 
 ```text
 Execute feature_writeup/plan_creative_frames.md, steps 3a to 5c: build the Creative Frames mod. High priority 1.4.0 work, row
 decor-and-framed-blocks #16.
 
 Start
-1. First check: row 6 of the Order table in feature_writeup/plan_1.4.0_build.md says done, committed and installed, and no other session is in
-   role impl. If not, tell me and stop: write no code, run no Gradle and no check_all. If yes: python3 tools/session_role.py impl, and tell
-   the session "*Plan 1.4.0 build" (ListAgents, SendMessage) that you start; it holds its steps 7 to 10 for you.
-2. Read CLAUDE.md, the whole plan (the rulings CF1 to CF53 win over B110 to B112 and over the older map), its decisions doc, both CSV lists,
+1. python3 tools/session_role.py plan. Then message the session "*Plan 1.4.0 build" (ListAgents for the name, SendMessage): say you are the agent
+   for this plan, ready to build, and ask it for the go-ahead as soon as the code slot is free (its step 6 done, committed and installed, no
+   other session in role impl). Ask for a short reply: go, or what is still running, and then a message when it is free. Until its go
+   arrives, do only steps 2 and 4, which read and ask; write no code, run no Gradle and no check_all. If you are done with those, tell me you are waiting
+   and end your turn: its message wakes you. Do not poll it.
+   On its go: check that row 6 of the Order table in feature_writeup/plan_1.4.0_build.md says done, run python3 tools/session_role.py impl, tell it
+   that you start (it holds its steps 7 to 10 for you), and begin. If that session is not listed, start only when row 6 says done and no
+   other session is in role impl; otherwise ask me.
+2. Read CLAUDE.md, the whole plan (the rulings CF1 to CF54 win over B110 to B112 and over the older map), its decisions doc, both CSV lists,
    todo/build_1_4_0/step6b_design.md, item_merges.md, texture_sources.md, jei_ordering.md, and the skills port, add-mod and scratch-test with
    its gotchas.
 3. No game JVM (redacted ps, CLAUDE.md) and testing/RUNNER.md idle before any Gradle run or boot.
