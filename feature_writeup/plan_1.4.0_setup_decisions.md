@@ -15,4 +15,5 @@ The planning questions are rulings S1 to S26 in the plan. The run adds its new q
 with 3 threads: 4.9 ms per tick (limit 5.5), server generation is off, so the value matters mostly for players' own machines: 3 builds the far
 view faster, 1 leaves more of the processor to the game. Default until answered: 3 stays, nothing changed.
 
-Answer: determine later, keep 3 for now (owner, 2026-12-26).
+Answer: determine later, keep 3 for now (owner, 2026-12-26). Now 2, until the comparison in [plan_dh_threads.md](plan_dh_threads.md) is run
+(owner, 2026-12-27).

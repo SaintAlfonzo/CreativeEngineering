@@ -2108,7 +2108,7 @@ frame limit off. A section is 64 x 64 blocks; the view holds 1600.
 - Nether trips: 3.4.1 still crashes without `DhBlitVertexStateMixin` (2 of 2 launches, trip 1); with it ten trips pass
   ([fixes_compat.md](fixes_compat.md) 2.35).
 - Unexplained: one run per version died in the Java garbage collector (`G1RebuildRemSetClosure`, `G1CMOopClosure`: a damaged heap), and one
-  3.0.2 run in the mod's SQLite library while the benchmark had the live database open. The benchmark reads a copy since.
+  3.0.2 run in the mod's SQLite library while the benchmark had the live database open. The benchmark reads a copy since. Rows `performance-and-server #66` and `#67`.
 
 **What the pack does with it**
 
@@ -2122,6 +2122,8 @@ frame limit off. A section is 64 x 64 blocks; the view holds 1600.
   ask for terrain either. Set it to true before `/dh pregen`.
 - Compat's Distant Horizons mixins are for `[3.4.1,3.5)`. Clouds: the mod adds 100 to the build height (was 200), so
   `DhCloudHeightMixin` subtracts 100.
+
+- `numberOfThreads` is 2 for now (3 before; owner, 2026-12-27) until the comparison in 21.3 is run.
 
 ### 21.2 Turbo (investigated 2026-12-16, nothing built)
 
@@ -2159,6 +2161,15 @@ Checked in 21.1: 3.3.3 resets the Distant Horizons config, so the pack's values 
 OpenGL 3.3 becomes the minimum (3.2.0); whether distant terrain already saved in a world carries over.
 Creative Compat's two mixins still find their targets in the 3.4.1 jar (`AbstractDhServerLevel.shouldDoWorldGen`, the height
 call in `CloudRenderHandler`); read from the classes only, not run. If distant terrain is still slow after that, Turbo can be ported onto 3.4.1.
+
+### 21.3 Threads and generator plans (`performance-and-server #65`, not run)
+
+Runs, settings and what decides: [plan_dh_threads.md](plan_dh_threads.md).
+
+- [ ] **CQ-DHT-01** 1, 2 and 3 threads, two runs each, full pack, unexplored land -> a table of full-detail sections after 8 min, frame rate
+  while filling and server tick time per count, and no client crash
+- [ ] **CQ-DHT-02** generator plans `DISABLED`, `SURFACE_ONLY` and `CHUNKS_ONLY` at 2 threads against `SURFACE_THEN_CHUNKS` -> the same table per
+  plan
 
 ## 22. Idle tick time and laptop reboots (measured 2026-12-25, `performance-and-server #5`)
 
