@@ -137,7 +137,7 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B113 | `cooking-recipes #2` | "split the assembly collisions by changing recipe order": no two assemblies share a start item and first step; only the order changes, not the ingredients. Step 2c |
 | B114 | cats, answers A17 | "cats only attack with the feather on a stick": a guarding cat marks and alerts, it does not attack by itself |
 | B115 | shields, replaces a part of A18 | "chemthrower lava and seething fan can be blocked by shields": only touching real lava is never blocked |
-| B116 | pets, replaces B107 | "any mob that cant attack still has a guard mode after resting, where they mark mobs and alert the owner. owners should be alerted by a hotbar message saying 'PETNAME has marked a hostile'" |
+| B116 | pets, replaces B107 | "any mob that cant attack still has a guard mode after resting, where they mark mobs and alert the owner. owners should be alerted by a hotbar message saying 'PETNAME has marked a hostile'". Same day: "pets that attack should also send the hotbar line. the other defaults are good" (confirms A16 to A18) |
 
 B100 to B112 (B107 to B112 in later rounds) were given in the investigation session on 2026-12-27 and relayed here.
 
@@ -172,8 +172,8 @@ wins; audit defaults no ruling names stand as written there.
   crafting pattern (B112); check first that the saw can make another mod's block.
 - A16 (step 6 design, [step6_design.md](todo/build_1_4_0/step6_design.md)): End death keeps XP and Curse of Vanishing items, and
   counts deaths by other players (`misc-gameplay #5`).
-- A17 (B100, B114, B116): axolotls and frogs guard by marking, because their own AI works against an attack goal. Pets that
-  attack while guarding send no hotbar line. Guard radius 10, chase limit 16, bed within 32 blocks; a mark glows for 3 s and the
+- A17 (B100, B114, B116): axolotls and frogs guard by marking, because their own AI works against an attack goal. A pet that
+  attacks while guarding also makes its target glow, so that the hotbar line is true. Guard radius 10, chase limit 16, bed within 32 blocks; a mark glows for 3 s and the
   line comes at most every 10 s, the times Cozy uses for cats.
 - A18 (B87 to B90, B109): looking up or down for a shield means 45 degrees or steeper. A machine hit with no machine block found
   nearby is blocked from any side. The Chemthrower's lava and the seething fan (B115) count as fire, like Create's lava fan.

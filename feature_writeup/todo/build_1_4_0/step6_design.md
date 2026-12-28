@@ -151,9 +151,11 @@ included. So the tag no longer decides who can guard, only how.
   post. Found, and no mark in the last 200 ticks: glow the monster for 60 ticks and send the line. Never set a target. For axolotl and frog
   do this from the server tick of the pet, not as a goal, and leave their movement alone (they stay free, near the post only by chance).
 - **Hotbar line:** `HotbarMessages.send` to the owner when online and in the same dimension. Lang `message.creativecompat.pet.marked`
-  "%s has marked a hostile" (pet name). Pets that attack send none (default).
+  "%s has marked a hostile" (pet name). Pets that attack send it too (owner,
+  2026-12-27): `PetGuardTargetGoal` glows its new target for 60 ticks and sends the line, with the same 200 tick limit per pet.
 - **Cats:** Cozy already glows the monster and warns (`CatHomeGoal.warn`, 200 tick cooldown, 60 tick glow). Only its text changes: set
   `home.cozys-improved-cats.guard_warning` to "%s has marked a hostile" (it passes the monster as a second argument, which may stay unused).
+  The text today is "%s spotted a nearby threat: %s."
   Check that `MessageUtil.send` with `true` means the hotbar.
 - **Cats attack** only through `FeatherAttackGoal` (B114): add no guard target goal to them.
 - **Tests:** in 2.4 the sugar glider is no longer refused: it marks a zombie, the owner gets one line, the zombie loses no health; a second line
