@@ -1,0 +1,165 @@
+framed_id,copycat_id,verdict,camo_slots,state_map,lost,schematicannon,create_wrench,extend_preview
+framedblocks:framed_activator_rail_slope,,framed stays,1,,,"works, by the code",add,none
+framedblocks:framed_bars,,framed stays,1,,,"works, by the code",add,add: line and up
+framedblocks:framed_bouncy_cube,,framed stays,1,,,"works, by the code",add,add: any side (full block)
+framedblocks:framed_button,copycats:copycat_wooden_button,copycat takes it over,1,1 to 1,,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_chest,,framed stays,1,,,"comes out empty, as other containers do",add,none
+framedblocks:framed_collapsible_block,,framed stays,1,,,"loses its bent shape (offsets, face)",add,add: any side (full block)
+framedblocks:framed_corner_pillar,copycats:copycat_vertical_step,copycat takes it over,1,facing,,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_corner_slope,,framed stays,1,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_cube,copycats:copycat_block,copycat takes it over,1,none,alternate frame skin,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_detector_rail_slope,,framed stays,1,,,"works, by the code",add,none
+framedblocks:framed_divided_panel_horizontal,copycats:copycat_stacked_half_layer,copycat takes it over,2,"facing; 4 negative and 4 positive layers, one camo each",,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_divided_panel_vertical,copycats:copycat_vertical_half_layer,copycat takes it over,2,"facing; 4 negative and 4 positive layers, one camo each",,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_divided_slab,copycats:copycat_half_layer,copycat takes it over,2,"facing -> axis; top -> half; 4 negative and 4 positive layers, one camo each",,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_divided_slope,,framed stays,2,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_divided_stairs,,framed stays (no single twin),2,"could be built from copycat_byte: 6 bytes, 3 per camo",,"works, by the code",add,add: row to both sides
+framedblocks:framed_door,copycats:copycat_door,copycat takes it over,1,"1 to 1, both halves",,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_double_corner,,framed stays,2,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_double_half_slope,,framed stays,2,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_double_panel,copycats:copycat_slab,copycat takes it over,2,"facing -> axis x or z, type=double; the two camos by side",,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_double_prism,,framed stays,2,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_double_prism_corner,,framed stays,2,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_double_slab,copycats:copycat_slab,copycat takes it over,2,"axis=y, type=double; camo -> bottom, camo_two -> top",,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_double_slope,,framed stays,2,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_double_slope_panel,,framed stays,2,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_double_slope_slab,,framed stays,2,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_double_sloped_prism,,framed stays,2,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_double_stairs,,framed stays (no single twin),2,"could be built from copycat_byte: 8 bytes, 6 + 2",,"works, by the code",add,add: row to both sides
+framedblocks:framed_double_threeway_corner,,framed stays,2,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_elevated_double_slope_slab,,framed stays,2,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_elevated_slope_slab,copycats:copycat_slope_layer,copycat takes it over,1,layers=6; top -> half; facing by shape,,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_extended_double_slope_panel,,framed stays,2,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_extended_slope_panel,,framed stays,1,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_fancy_activator_rail,,framed stays,1,,,"works, by the code",add,none
+framedblocks:framed_fancy_activator_rail_slope,,framed stays,2,,,"works, by the code",add,none
+framedblocks:framed_fancy_detector_rail,,framed stays,1,,,"works, by the code",add,none
+framedblocks:framed_fancy_detector_rail_slope,,framed stays,2,,,"works, by the code",add,none
+framedblocks:framed_fancy_powered_rail,,framed stays,1,,,"works, by the code",add,none
+framedblocks:framed_fancy_powered_rail_slope,,framed stays,2,,,"works, by the code",add,none
+framedblocks:framed_fancy_rail,,framed stays,1,,,"works, by the code",add,none
+framedblocks:framed_fancy_rail_slope,,framed stays,2,,,"works, by the code",add,none
+framedblocks:framed_fence,copycats:copycat_fence,copycat takes it over,1,sides 1 to 1,locked shape,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_flat_double_slope_panel_corner,,framed stays,2,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_flat_double_slope_slab_corner,,framed stays,2,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_flat_elev_double_slope_slab_corner,,framed stays,2,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_flat_elev_inner_double_slope_slab_corner,,framed stays,2,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_flat_elev_inner_slope_slab_corner,,framed stays,1,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_flat_elev_slope_slab_corner,,framed stays,1,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_flat_ext_double_slope_panel_corner,,framed stays,2,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_flat_ext_inner_double_slope_panel_corner,,framed stays,2,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_flat_ext_inner_slope_panel_corner,,framed stays,1,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_flat_ext_slope_panel_corner,,framed stays,1,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_flat_inner_slope_panel_corner,,framed stays,1,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_flat_inner_slope_slab_corner,,framed stays,1,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_flat_inv_double_slope_panel_corner,,framed stays,2,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_flat_inv_double_slope_slab_corner,,framed stays,2,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_flat_slope_panel_corner,,framed stays,1,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_flat_slope_slab_corner,,framed stays,1,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_flat_stacked_inner_slope_panel_corner,,framed stays,2,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_flat_stacked_inner_slope_slab_corner,,framed stays,2,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_flat_stacked_slope_panel_corner,,framed stays,2,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_flat_stacked_slope_slab_corner,,framed stays,2,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_floor_board,copycats:copycat_board,copycat takes it over,1,top -> up or down side set,,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_flower_pot,,framed stays,1,,,loses the plant (flower),add,none
+framedblocks:framed_gate,copycats:copycat_fence_gate,copycat takes it over,1,1 to 1,,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_gate_door,,framed stays,1,,,"works, by the code",add,none
+framedblocks:framed_glowing_cube,,framed stays,1,,,"works, by the code",add,add: any side (full block)
+framedblocks:framed_glowing_item_frame,,framed stays,1,,,"loses the item, asks for none",add,none
+framedblocks:framed_gold_pressure_plate,copycats:copycat_light_weighted_pressure_plate,copycat takes it over,1,power,,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_half_pillar,,framed stays,1,,,"works, by the code",add,add: line along its axis
+framedblocks:framed_half_slope,,framed stays,1,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_half_stairs,,framed stays (no single twin),1,"could be built from copycat_byte: 3 bytes, one camo copied to each",,"works, by the code",add,add: row to both sides
+framedblocks:framed_horizontal_pane,copycats:copycat_flat_pane,copycat takes it over,1,axis=y,,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_inner_corner_slope,,framed stays,1,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_inner_prism,,framed stays,1,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_inner_prism_corner,,framed stays,1,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_inner_sloped_prism,,framed stays,1,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_inner_threeway_corner,,framed stays,1,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_inv_double_slope_panel,,framed stays,2,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_inv_double_slope_slab,,framed stays,2,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_iron_door,copycats:copycat_iron_door,copycat takes it over,1,"1 to 1, both halves",,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_iron_gate_door,,framed stays,1,,,"works, by the code",add,none
+framedblocks:framed_iron_pressure_plate,copycats:copycat_heavy_weighted_pressure_plate,copycat takes it over,1,power,,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_iron_trapdoor,copycats:copycat_iron_trapdoor,copycat takes it over,1,1 to 1,,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_item_frame,,framed stays,1,,,"loses the item, asks for none",add,none
+framedblocks:framed_ladder,copycats:copycat_ladder,copycat takes it over,1,facing; rails and steps get the same camo,,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_large_button,,framed stays,1,,,"works, by the code",add,none
+framedblocks:framed_large_stone_button,,framed stays,1,,,"works, by the code",add,none
+framedblocks:framed_lattice_block,,framed stays,1,,,"works, by the code",add,add: line along its axis
+framedblocks:framed_lever,,framed stays,1,,,"works, by the code",add,none
+framedblocks:framed_mini_cube,,framed stays,1,,,"works, by the code",add,add: any side (full block)
+framedblocks:framed_obsidian_pressure_plate,,framed stays,1,,,"works, by the code",add,none
+framedblocks:framed_one_way_window,,framed stays,1,,,"works, by the code",add,add: any side (full block)
+framedblocks:framed_pane,copycats:copycat_pane,copycat takes it over,1,sides 1 to 1,locked shape,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_panel,copycats:copycat_slab,copycat takes it over,1,facing -> axis x or z and type top or bottom,,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_pillar,copycats:copycat_beam,copycat takes it over,1,axis,,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_post,,framed stays,1,,,"works, by the code",add,add: line along its axis
+framedblocks:framed_powered_rail_slope,,framed stays,1,,,"works, by the code",add,none
+framedblocks:framed_pressure_plate,copycats:copycat_wooden_pressure_plate,copycat takes it over,1,1 to 1,,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_prism,,framed stays,1,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_prism_corner,,framed stays,1,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_pyramid,,framed stays,1,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_pyramid_slab,,framed stays,1,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_rail_slope,,framed stays,1,,,"works, by the code",add,none
+framedblocks:framed_redstone_block,,framed stays,1,,,"works, by the code",add,add: any side (full block)
+framedblocks:framed_redstone_torch,,framed stays,1,,,"works, by the code",add,none
+framedblocks:framed_redstone_wall_torch,,framed stays,1,,,"works, by the code",add,none
+framedblocks:framed_secret_storage,,framed stays,1,,,"comes out empty, as other containers do",add,add: any side (full block)
+framedblocks:framed_sign,,framed stays,1,,,loses the text,add,none
+framedblocks:framed_slab,copycats:copycat_slab,copycat takes it over,1,axis=y; top -> type top or bottom,,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_slab_corner,copycats:copycat_byte,copycat takes it over,1,facing and top -> the one byte that is set,,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_slab_edge,create:copycat_step,copycat takes it over,1,facing; top -> half,,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_slope,copycats:copycat_slope + copycats:copycat_vertical_slope,copycat takes it over,1,"type top or bottom -> slope, half; type horizontal -> vertical slope; facing by shape",,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_slope_panel,,framed stays,1,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_slope_slab,,framed stays (half a twin),1,copycat_slope_layer layers=2 covers it only when top and top_half are equal,,"works, by the code",add,add: row to both sides
+framedblocks:framed_sloped_prism,,framed stays,1,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_sloped_stairs,,framed stays,1,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_soul_torch,,framed stays,1,,,"works, by the code",add,none
+framedblocks:framed_soul_wall_torch,,framed stays,1,,,"works, by the code",add,none
+framedblocks:framed_stacked_slope_panel,,framed stays,2,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_stacked_slope_slab,,framed stays,2,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_stairs,copycats:copycat_stairs,copycat takes it over,1,"facing, half, shape 1 to 1",locked shape,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_stone_button,copycats:copycat_stone_button,copycat takes it over,1,1 to 1,,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_stone_pressure_plate,copycats:copycat_stone_pressure_plate,copycat takes it over,1,1 to 1,,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_target,,framed stays,1,,,loses the hit marker color (overlay_color),add,add: any side (full block)
+framedblocks:framed_threeway_corner,,framed stays,1,,,"works, by the code",add,none (corner or tip piece)
+framedblocks:framed_torch,,framed stays,1,,,"works, by the code",add,none
+framedblocks:framed_trapdoor,copycats:copycat_trapdoor,copycat takes it over,1,1 to 1,,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_vertical_divided_stairs,,framed stays (no single twin),2,"could be built from copycat_byte: 6 bytes, 3 per camo",,"works, by the code",add,add: row to both sides
+framedblocks:framed_vertical_double_half_slope,,framed stays,2,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_vertical_double_stairs,,framed stays (no single twin),2,"could be built from copycat_byte: 8 bytes, 6 + 2",,"works, by the code",add,add: row to both sides
+framedblocks:framed_vertical_half_slope,,framed stays,1,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_vertical_half_stairs,,framed stays (no single twin),1,"could be built from copycat_byte: 3 bytes, one camo copied to each",,"works, by the code",add,add: row to both sides
+framedblocks:framed_vertical_sloped_stairs,,framed stays,1,,,"works, by the code",add,add: row to both sides
+framedblocks:framed_vertical_stairs,copycats:copycat_vertical_stairs,copycat takes it over,1,"facing and type -> facing, side, vertical_stair_shape; check the corner types by shape",locked shape,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_wall,copycats:copycat_wall,copycat takes it over,1,sides and up 1 to 1,locked shape,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_wall_board,copycats:copycat_board,copycat takes it over,1,facing -> that side set,,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_wall_sign,,framed stays,1,,,loses the text,add,none
+framedblocks:framed_wall_torch,,framed stays,1,,,"works, by the code",add,none
+framedblocks:framed_waterloggable_gold_pressure_plate,copycats:copycat_light_weighted_pressure_plate,copycat takes it over,1,power,waterlogging: the copycat plate cannot hold water,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_waterloggable_iron_pressure_plate,copycats:copycat_heavy_weighted_pressure_plate,copycat takes it over,1,power,waterlogging: the copycat plate cannot hold water,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_waterloggable_obsidian_pressure_plate,,framed stays,1,,,skipped: the block has no item,add,none
+framedblocks:framed_waterloggable_pressure_plate,copycats:copycat_wooden_pressure_plate,copycat takes it over,1,1 to 1,waterlogging: the copycat plate cannot hold water,works (copycat),copycat behavior,copycat behavior
+framedblocks:framed_waterloggable_stone_pressure_plate,copycats:copycat_stone_pressure_plate,copycat takes it over,1,1 to 1,waterlogging: the copycat plate cannot hold water,works (copycat),copycat behavior,copycat behavior
+,copycats:copycat_base,internal or ingredient,,,,works (copycat),copycat behavior,copycat behavior
+,copycats:copycat_byte_panel,copycat only,,,,works (copycat),copycat behavior,copycat behavior
+,copycats:copycat_cogwheel,copycat only,,,,works (copycat),copycat behavior,copycat behavior
+,copycats:copycat_corner_slice,copycat only,,,,works (copycat),copycat behavior,copycat behavior
+,copycats:copycat_fluid_pipe,copycat only,,,,works (copycat),copycat behavior,copycat behavior
+,copycats:copycat_folding_door,copycat only,,,,works (copycat),copycat behavior,copycat behavior
+,copycats:copycat_ghost_block,copycat only,,,,works (copycat),copycat behavior,copycat behavior
+,copycats:copycat_glass_fluid_pipe,copycat only,,,,works (copycat),copycat behavior,copycat behavior
+,copycats:copycat_half_panel,copycat only,,,,works (copycat),copycat behavior,copycat behavior
+,copycats:copycat_large_cogwheel,copycat only,,,,works (copycat),copycat behavior,copycat behavior
+,copycats:copycat_layer,copycat only,,,,works (copycat),copycat behavior,copycat behavior
+,copycats:copycat_shaft,copycat only,,,,works (copycat),copycat behavior,copycat behavior
+,copycats:copycat_slice,copycat only,,,,works (copycat),copycat behavior,copycat behavior
+,copycats:copycat_sliding_door,copycat only,,,,works (copycat),copycat behavior,copycat behavior
+,copycats:copycat_vertical_slice,copycat only,,,,works (copycat),copycat behavior,copycat behavior
+,copycats:wrapped_copycat,internal or ingredient,,,,works (copycat),copycat behavior,copycat behavior
+,create:copycat_bars,internal or ingredient,,,,works (copycat),copycat behavior,copycat behavior
+,create:copycat_base,internal or ingredient,,,,works (copycat),copycat behavior,copycat behavior
+,create:copycat_panel,copycat only,,,,works (copycat),copycat behavior,copycat behavior
+,railways:copycat_headstock,copycat only,,,,works (copycat),copycat behavior,copycat behavior
+,railways:copycat_headstock_bars,copycat only,,,,works (copycat),copycat behavior,copycat behavior

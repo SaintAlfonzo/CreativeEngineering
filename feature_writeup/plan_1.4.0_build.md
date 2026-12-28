@@ -156,7 +156,8 @@ wins; audit defaults no ruling names stand as written there.
   tag, and give fireballs and the acid shot their own check, since projectiles are tested first.
 - A14 (B110, reading): the copycat blocks stay as the working blocks and take the framed look, names and recipes. The shape list
   and the palette sources go to the owner first. A dropped framed block holds a camo block: placed ones need a conversion that
-  keeps it, never a plain id swap.
+  keeps it, never a plain id swap. Map and size of the work: [copycat_framed_map.md](investigations_1.4.0/copycat_framed_map.md);
+  not started before the owner answers its section 8.
 - A13 (`structures/contents #10`): waystones enter the diamond pickaxe tag only together with the Creative Compat code that
   stops a lesser tool from breaking them (step 6); the tag alone would destroy the block for nothing.
 - A7: stacks of the removed dragon egg shell knife swap to the netherite knife (the new smithing base).
@@ -223,7 +224,7 @@ ruled above join the step of the jar they touch.
 | 5 | Raspberry Pie (R4 wave 6), B30 | agent | no | not run | step 3 |
 | 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust), B59 to B62, B87 to B91 (Equipment, with B74), B97 (Compat tips), B98 to B101, B104 to B109, waystone tag with its code (A13) | agent | no | not run | step 3 |
 | 7 | Food families, one dump, can types (R4 wave 8, the two cans of B96); then JEI order fill, [plan_jei_order.md](plan_jei_order.md) steps 3 to 6 (B69) | agent | no | not run | steps 2, 4, 5 |
-| 8 | Copycat and framed merge: shape list and palette sources for the owner (B102, B110). Lists from the build for the owner: B13 leaf list, B24 changes, B38 keg table, B39 renames; audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
+| 8 | Copycat and framed merge (B102, B110), only once the owner has answered section 8 of the map. Lists from the build for the owner: B13 leaf list, B24 changes, B38 keg table, B39 renames; audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
 | 9 | Server runs, then client runs, fix and retest until none fails, the behavior of every accepted tip (B97) included; perf last and alone | agent | no | not run | steps 2 to 7 |
 | 10 | Final `/dumpall`, `check_all`, `check_all --docs`, writeups, test lists, user checks, changelog, hand-over | agent | no | not run | step 9 |
 
