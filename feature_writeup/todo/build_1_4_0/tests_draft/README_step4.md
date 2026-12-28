@@ -1,6 +1,6 @@
 # Draft test rows for 1.4.0 build step 4 (food)
 
-Written 2026-12-28: step 4a against commit 6e4816760, step 4b against fce985464 and 7f27633db, step 4c against 99143430d. Linted and dry-run only: no row has run. The rows of steps 1 to 3 are in
+Written 2026-12-28: step 4a against commit 6e4816760, step 4b against fce985464 and 7f27633db, step 4c against 99143430d, step 4d against ac8881e43 and rulings B119 and B121 as built in step 6 part 1. Linted and dry-run only: no row has run. The rows of steps 1 to 3 are in
 [README.md](README.md) and [README_step3.md](README_step3.md). The rows of later step 4 parts go into the same files, each part in
 its own `@@section` and in its own section below.
 
@@ -8,17 +8,17 @@ its own `@@section` and in its own section below.
 
 | Boot | File | World | Dry-run minutes, without boots |
 |---|---|---|---|
-| F1 | [f_food.qb](f_food.qb), 23 rows (9 + 10 + 4) | new superflat; restarts once, in the last row of section 2 | 12 to 73, plus the restart |
+| F1 | [f_food.qb](f_food.qb), 25 rows (9 + 10 + 4 + 2) | new superflat; restarts once, in the last row of section 2 | 12 to 75, plus the restart |
 | F2 | [f_world.qb](f_world.qb), 2 rows | new normal world, seed 8675309, not shared with `b_crops.qb` | five Chunky runs of up to 1700 chunks: plan an hour |
-| F3 | [f_client.qb](f_client.qb), 8 rows (5 + 3) | shared client launch, void capture world | 5 |
+| F3 | [f_client.qb](f_client.qb), 9 rows (5 + 3 + 1) | shared client launch, void capture world | 5 |
 | F4 | [f_pair.qb](f_pair.qb), 6 rows (1 + 5) | client joined to its own superflat server; section 2 first | 9 to 12 |
-| D1 | [f_old_before.qb](f_old_before.qb), 1 row | the before boot of the wood world, before `d_wood_before.qb` | 1 |
-| D2 | [f_old_after.qb](f_old_after.qb), 2 rows | the after boot of the wood world, after `d_wood_after.qb` | 1 |
+| D1 | [f_old_before.qb](f_old_before.qb), 2 rows | the before boot of the wood world, before `d_wood_before.qb` | 1 |
+| D2 | [f_old_after.qb](f_old_after.qb), 3 rows | the after boot of the wood world, after `d_wood_after.qb` | 1 |
 
 - One game at a time. F4 first (lunchbox on a dedicated server), then F1. In F1 `FO-84` stays the last row of section 2; D1 comes before D2; the
   other rows need no other row.
 - F1 and F2 need their `@@prep` lines: use `qrun.py prep FILE 1 --out OUT --level LEVEL`. F1 is prepared once for all sections: run
-  the prep of section 1, then those of sections 2 and 3 on the same OUT. Cows need `spawn-animals=true`, which all set. F1's writes eight test structures
+  the prep of section 1, then those of sections 2, 3 and 4 on the same OUT. Cows need `spawn-animals=true`, which all set. F1's writes eight test structures
   (`zztest:f1` to `f8`), F2's writes five test dimensions and replaces the 1x2 rooms of the mansion by its wheat room. Do not
   judge anything else in the F2 world.
 - F3 runs with `qrun.py client GAME f_client.qb RES`. `LB-19` runs a second time on a launch with the largest GUI scale the window
@@ -162,6 +162,29 @@ menu on, or put the box in a slot another way through that packet, can hit it.
 
 - JEI tooltips (line 6): `FO-86` reads the same effects; how the lines look is a user check.
 - Cans keep the old values until step 7. Rage Aura on the mango foods (audit D) is not built.
+
+## Step 4d
+
+"Line" is the line of the table in [step4d_results.md](../step4d_results.md) section 5. The rows are written for the final state of
+B119 (Cheese Mold and Cheese Curds hidden too) and B121 (names Chalky Cheese and Cyan Cheese, ids `red_mushroom_cheese` and
+`warped_cheese`; Cyan Cheese on sugar). They need a Creative Delight jar that holds step 6 part 1; on an older jar `RC-203` and
+`CQ-FO-86` fail. `FO-83` and `KT-39` carry the new names in their titles; their checks go by id.
+
+| Test id | Line | What it proves | Boot |
+|---|---|---|---|
+| RC-203 | 1, 4 to 6 | Hidden cheese has no recipe and no cheese tag; both cheeseburgers by grid; two burger assemblies; cans; Cyan Cheese on sugar | F1 |
+| FO-88 | 7, 8 | Mango foods and smoothies without Rage Aura; raw ghost pepper with 10 s | F1 |
+| CQ-FO-86 | 2 | JEI: hidden cheese gone, the new names, pages of the two burgers | F3 |
+| SWP-25 | 3 | Old world, before: a placed wheel and mold, a chest with all four items | D1 |
+| SWP-26 | 3 | Old world, after: all still there; slice eaten, wheel bitten, mold finished | D2, last |
+
+- The Chalky wedge is an input of Canned Cheese Slices until step 7 gives it its own can (B122); `RC-203` takes either.
+- `SWP-26` expects the wheel to drop its last two slices when broken: a wheel or a mold in an old world still gives hidden slices.
+
+### Not covered in step 4d
+
+- A live Deployer line for the two burgers: only the recipes are read. Canned Mango Salad (step 7). The Keg fluid colors and coaster
+  wedges of B122.
 
 ## Older rows that are wrong now
 

@@ -1,18 +1,18 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# 1.4.0 build, step 9 draft (2026-12-28): one row for boot D1, the before boot of the wood world. Run it on the running server
+# 1.4.0 build, step 9 draft (2026-12-28): two rows for boot D1, the before boot of the wood world. Run it on the running server
 # of d_wood_before.qb BEFORE that file's rows: its last row PF-128 copies the world. It has no prep of its own (README_step4.md,
 # "Old world"). Area x 291000 to 291031, z 30000 to 30031, which wood_world.py does not read.
 # No row has run.
 
 @@section 1
-@@title 1.4.0 step 4b, before boot: old foods, pots and jars added to the wood world
+@@title 1.4.0 steps 4b and 4d, before boot: old foods, pots, jars and Vintage cheese added to the wood world
 @@family server/jarsets/pack
 @@feature item_merges
 @@phase server
 @@date 2026-12-28
 @@reviewed 2026-12-28
 @@jars creativecommon creativedelight creativebrewing creativedevtools
-@@sources feature_writeup/todo/build_1_4_0/step4b_results.md feature_writeup/item_merges.md
+@@sources feature_writeup/todo/build_1_4_0/step4b_results.md feature_writeup/todo/build_1_4_0/step4d_results.md feature_writeup/item_merges.md
 @@code development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap
 
 ## SWP-22 | Food world, before: merged and removed foods in a chest, on the ground and on a bot, filled Grapevine Pots, a full Pickling Jar, placed jars
@@ -54,5 +54,27 @@ waitlog \[starter-kit\] .* kit given to foldbot 30
 > pbot inv foldbot get
 expect verb=pbot\.inv bot=foldbot slot=2 item=barbequesdelight:bibimbap\*5\b
 > pbot remove foldbot
+> forceload remove 291000 30000 291031 30031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SWP-25 | Food world, before: Vintage's cheese wheel placed and bitten, a Cheese Mold with three curds, a chest with wheel, slices, mold and curds
+@group A
+@commands two blocks and a chest placed on the before boot of the wood world, read once
+@pass fixture: the wheel at bites 1, the mold at level 3, 4 filled chest slots
+@fails an unknown item or block: wrong jars in srv/mods
+@from test line 3 of step4d_results.md; B119
+@code development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block
+pace 0.4
+> forceload add 291000 30000 291031 30031
+sleep 3
+> setblock 291024 -60 30004 vintagedelight:cheese_wheel[bites=1]
+> setblock 291028 -60 30004 vintagedelight:cheese_mold[level=3]
+> setblock 291016 -60 30004 minecraft:chest{Items:[{Slot:0b,id:"vintagedelight:cheese_slice",Count:5b},{Slot:1b,id:"vintagedelight:cheese_wheel",Count:2b},{Slot:2b,id:"vintagedelight:cheese_mold",Count:3b},{Slot:3b,id:"vintagedelight:cheese_curds",Count:4b}]}
+> cdevtest state 291024 -60 30004
+expect verb=state pos=291024,-60,30004 state="?vintagedelight:cheese_wheel\[[^\]]*bites.1\b
+> cdevtest state 291028 -60 30004
+expect verb=state pos=291028,-60,30004 state="?vintagedelight:cheese_mold\[[^\]]*level=3\b
+> cdevtest inv 291016 -60 30004
+expect verb=inv .*slots=27 filled=4\b
 > forceload remove 291000 30000 291031 30031
 reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

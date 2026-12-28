@@ -1,0 +1,106 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-28): standalone Raspberry Pie rows for build step 5 (Forge and the Raspberry Pie jar, which
+# nests Apple Pie and Carrot Edition). Section 1 is a server alone and restarts twice; section 2 is a server with a client joined
+# (qrun.py pair). How to build both: README_step5.md. Jar set: tools/scratch_query/modsets/rps.toml.
+# No row has run.
+
+@@section 1
+@@title 1.4.0 step 5: standalone ladder and an edited world ladder
+@@family server/worldgen/features
+@@feature raspberry_pie
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars solraspberrypie
+@@sources feature_writeup/todo/build_1_4_0/step5_results.md
+@@code development/solRaspberryPie/src/main
+@@modset rps only
+
+## SQ-RPS-17 | Standalone: first unlock at 1, no permanent buff before 8.8; an edited world ladder stays, an unedited old one is replaced
+@group B
+@commands new world: its `ladder.json` read; the file edited, restart, read; the edited file declared unedited (its hash written beside it), restart, read
+@pass 44 rungs without a warning; Jump Boost unlocks at 1, Luck 3.5, Night Vision and Water Breathing at 5, the first slot at 5, the first permanent buff at 8.8; the edited file is byte for byte the same after the restart and the log says "kept"; the last boot writes the new default and keeps a backup
+@fails default_ladder.json, LadderLoader.load
+@from step 5 test lines 3 and 4 (raspberry-pie-publish #41)
+@code development/solRaspberryPie/src/main/resources/solraspberrypie development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/ladder/LadderLoader.java
+bootexpect Diet ladder: 44 rungs, 4 slots, 8 pool effects
+bootreject Diet ladder \(
+bootreject APPLE PIE SETTINGS RASPBERRY PIE CANNOT WORK WITH|Missing or unsupported mandatory|InvalidInjectionException|Mixin apply.*solraspberrypie.*failed|MixinApplyError
+shell L=$(grep -m1 "^level-name=" server.properties | cut -d= -f2)/serverconfig/solraspberrypie; cp "$L/ladder.json" rps17_default.json; python3 -I -c 'import json, sys; r = json.load(open(sys.argv[1]))["rungs"]; u = {}; [u.setdefault(x["effect"], x["threshold"]) for x in r if x["type"] == "unlock"]; f = min(x["threshold"] for x in r if x["type"] == "flat"); s = min(x["threshold"] for x in r if x["type"] == "slot"); print("unlocks", u, "first flat", f, "first slot", s); m = "minecraft:"; sys.exit(not (min(u.values()) == u[m + "jump_boost"] == 1 and u[m + "luck"] == 3.5 and u[m + "night_vision"] == u[m + "water_breathing"] == 5 and u[m + "regeneration"] == 10 and f == 8.8 and s == 5))' "$L/ladder.json"
+shell L=$(grep -m1 "^level-name=" server.properties | cut -d= -f2)/serverconfig/solraspberrypie; test "$(sha1sum < "$L/ladder.json" | cut -c1-40)" = "$(tr -d '[:space:]' < "$L/ladder.json.seeded")"
+edit L=$(grep -m1 "^level-name=" server.properties | cut -d= -f2)/serverconfig/solraspberrypie; python3 -I -c 'import json, sys; p = sys.argv[1]; d = json.load(open(p)); [x.update(threshold=2) for x in d["rungs"] if x.get("effect") == "minecraft:jump_boost" and x["threshold"] == 1]; json.dump(d, open(p, "w"), indent=1)' "$L/ladder.json"; cp "$L/ladder.json" rps17_edited.json; ! cmp -s rps17_default.json rps17_edited.json
+restart 600
+sleep 3
+shell L=$(grep -m1 "^level-name=" server.properties | cut -d= -f2)/serverconfig/solraspberrypie; cmp "$L/ladder.json" rps17_edited.json
+count was edited or predates edit tracking; kept == 1
+edit L=$(grep -m1 "^level-name=" server.properties | cut -d= -f2)/serverconfig/solraspberrypie; sha1sum < "$L/ladder.json" | cut -c1-40 > "$L/ladder.json.seeded"
+restart 600
+sleep 3
+shell L=$(grep -m1 "^level-name=" server.properties | cut -d= -f2)/serverconfig/solraspberrypie; ls "$L"; cmp "$L/ladder.json" rps17_default.json; r=$?; ls "$L" | grep -q '\.bak' && exit $r
+count the copy was unedited; old copy saved as == 1
+reject DIET LADDER FILE IS BROKEN|Could not seed or update
+
+@@section 2
+@@title 1.4.0 step 5: standalone creative inventory and four rewards on one point
+@@family client/screens/food
+@@feature raspberry_pie
+@@phase client
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars solraspberrypie creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step5_results.md
+@@code development/solRaspberryPie/src/main
+@@modset rps only +"creativecommon-*" +"creativedevtools-*" +"kubejs-forge-*" +"rhino-forge-*" +"architectury-*"
+
+## CQ-RPS-17 | Standalone client: two by two icons at 5; creative inventory with the widget, other tabs with every effect
+@group pair
+@commands Diet Ladder page at diversity 4; then diversity 9 (permanent Speed) with Jump Boost in slot 1, creative mode, inventory tab and Combat tab
+@pass the click on the widget opens the Diet Bonuses screen on the inventory tab and does nothing on the Combat tab; LOOK: as the look line says
+@fails as CQ-RPI-129 and CQ-RPI-133; a mixin that needs a pack mod
+@from step 5 test lines 1, 10 and 11 (raspberry-pie-publish #40, #41, #51)
+@modset rps only +"creativecommon-*" +"creativedevtools-*" +"kubejs-forge-*" +"rhino-forge-*" +"architectury-*"
+@code development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/InventoryWidget.java development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/EffectFilter.java development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/LadderCells.java
+srv:bootexpect Diet ladder: 44 rungs, 4 slots, 8 pool effects
+srv> op @a
+srv> gamemode survival @a
+srv> difficulty easy
+srv> time set noon
+srv> weather clear
+srv> solrp reset @a
+srv> clear @a
+srv> effect clear @a
+sleep 2
+srv> solrp diversity set @a 4
+srv> item replace entity @a hotbar.0 with solapplepie:food_book
+sleep 2
+do [{"slot": 0}, {"use": "item"}, {"wait": "screen:FoodBookScreen"}, {"wait": 10}, {"scroll": -1}, {"wait": 10}]
+shot ladder_4
+do {"screen": "close"}
+srv> clear @a
+srv> solrp diversity set @a 9
+sleep 2
+do [{"press": "key.solraspberrypie.open"}, {"wait": "screen:EffectScreen"}, {"wait": 5}]
+do [{"click_widget": "Choose"}, {"wait": 5}, {"click_widget": {"class": "Button", "n": 0}}, {"wait": 15}]
+do {"screen": "close"}
+srv> gamemode creative @a
+sleep 2
+do {"effects": true, "expect": "minecraft:speed"}
+do {"effects": true, "expect": "minecraft:jump_boost"}
+do [{"screen": "inventory"}, {"wait": 20}, {"assert_screen": "CreativeModeInventoryScreen"}]
+do [{"hover": {"anchor": "gui", "x": -12, "y": -16}}, {"wait": 5}]
+shot sa_widget
+do [{"click": {"x": 130, "y": 51}}, {"wait": 5}, {"click": {"x": 210, "y": 96}}, {"wait": 5}, {"click": {"x": 370, "y": 186}}, {"wait": 5}]
+do {"assert_screen": "EffectScreen"}
+do [{"screen": "close"}, {"wait": 5}]
+do [{"screen": "creative:combat"}, {"wait": 20}, {"hover": "off"}]
+shot sa_combat_tab
+do [{"click": {"x": 130, "y": 51}}, {"wait": 5}, {"click": {"x": 210, "y": 96}}, {"wait": 5}, {"click": {"x": 370, "y": 186}}, {"wait": 5}]
+do {"assert_screen": "CreativeModeInventoryScreen"}
+do [{"screen": "close"}, {"wait": 5}]
+srv> clear @a
+srv> effect clear @a
+srv> solrp reset @a
+srv> gamemode survival @a
+look ladder_4: four icons two by two over the point 5 (heart, slot, Night Vision, Water Breathing); sa_widget: bar with Speed and Jump Boost beside the inventory tab; sa_combat_tab: no bar, both effects in the vanilla list
+srv:reject (?i)---- Minecraft Crash Report
+cli:reject (?i)---- Minecraft Crash Report|InvalidInjectionException|MixinApplyError

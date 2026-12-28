@@ -318,7 +318,7 @@ reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect a
 @@sources feature_writeup/todo/build_1_4_0/step4b_results.md
 @@code development/creativeDelight/src/main development/creativeDelight/members
 
-## KT-39 | Looks: cherry and blossom kitchen blocks, five new basins, red mushroom and warped cheese
+## KT-39 | Looks: cherry and blossom kitchen blocks, five new basins, Chalky and Cyan Cheese
 @group client
 @client true
 @commands all of them set in rows on one platform, three shots; the client log searched for missing models and textures
@@ -500,4 +500,46 @@ do {"tooltip_text": "creativedelight:canned_glistering_melon_slice", "expect": "
 do {"jei_search": ""}
 do [{"screen": "close"}, {"wait": 3}]
 look chopsticks: food, effect with old and new time, `Chopsticks in the main hand, food in the off hand` readable and inside the page; smoking_catalysts: the Oven stands beside the Smoker; chorus_pie: crust, chorus fruit, 250 mB chorus juice, and the page says 2 loops
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+@@section 3
+@@title 1.4.0 step 4d: JEI without Vintage Delight's cheese, the new cheese names
+@@family client/jei/food
+@@feature vintage_delight creative_delight
+@@phase client
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativedelight creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step4d_results.md
+@@code development/creativeDelight/src/main development/creativeDelight/members/vintage
+
+## CQ-FO-86 | JEI: Vintage's cheese wheel, slice, mold and curds are gone; the names Chalky and Cyan Cheese
+@group client
+@client true
+@commands JEI searches by name and by mod; tooltip names of the wheels and wedges; the two burgers' recipe pages
+@pass text only: no search finds a hidden item, every search finds the item that stays; the four names are new
+@fails vintage_items.js (global.removedItems), Creative Delight's en_us.json (B121). A red list with the first search right: the item list was still loading
+@from test line 2 of step4d_results.md; B119, B121
+@absent creativedelight:red_mushroom_cheese_wedge creativedelight:warped_cheese_wedge creativedelight:red_mushroom_cheese_wheel creativedelight:warped_cheese_wheel creativedelight:unripe_red_mushroom_cheese_wheel creativedelight:unripe_warped_cheese_wheel (new in step 4b, not in the registry dump yet)
+@code development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight development/creativeDelight/src/main/resources/assets/creativedelight/lang/en_us.json
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"jei_search": "@vintagedelight cheese", "expect": "vintagedelight:cheese_burger", "reject": "vintagedelight:cheese_(wheel|slice|mold|curds)\\b"}
+do {"jei_search": "@vintagedelight cheese wheel", "expect": " n 0 "}
+do {"jei_search": "@vintagedelight curds", "expect": " n 0 "}
+do {"jei_search": "@vintagedelight cheese mold", "expect": " n 0 "}
+do {"jei_search": "cheese slice", "expect": "hearthandharvest:goat_cheese_slice", "reject": "vintagedelight:cheese_slice"}
+do {"jei_search": "chalky cheese", "expect": "creativedelight:red_mushroom_cheese_wedge"}
+do {"jei_search": "cyan cheese", "expect": "creativedelight:warped_cheese_wedge"}
+do {"jei_search": "red mushroom cheese", "reject": "creativedelight:\\w*red_mushroom_cheese"}
+do {"jei_search": "warped cheese", "reject": "creativedelight:\\w*warped_cheese"}
+do {"tooltip_text": "creativedelight:unripe_red_mushroom_cheese_wheel", "expect": "Unripe Chalky Cheese Wheel"}
+do {"tooltip_text": "creativedelight:warped_cheese_wheel", "expect": "Cyan Cheese Wheel"}
+do [{"screen": "jei_recipes:vintagedelight:cheese_burger"}, {"wait": 10}]
+shot cheese_burger
+do [{"screen": "jei_recipes:miners_delight:vegan_hamburger"}, {"wait": 10}]
+shot vegan_hamburger
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+look cheese_burger, vegan_hamburger: crafting grids with the patty in the middle and bread or slices at the bottom; the cheese slot of the Cheese Burger shows Flaxen, Goat or Chalky cheese in turn, never a yellow Vintage slice
 reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)

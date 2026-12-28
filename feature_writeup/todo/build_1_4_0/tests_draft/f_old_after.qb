@@ -1,18 +1,18 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# 1.4.0 build, step 9 draft (2026-12-28): two rows for boot D2, the after boot of the wood world. Run them on the running server
+# 1.4.0 build, step 9 draft (2026-12-28): three rows for boot D2, the after boot of the wood world. Run them on the running server
 # of d_wood_after.qb AFTER that file's rows; needs f_old_before.qb run on boot D1. No prep of its own (README_step4.md, "Old
-# world"). Area x 291000 to 291031, z 30000 to 30031. SWP-23 first: SWP-24 breaks the blocks.
+# world"). Area x 291000 to 291031, z 30000 to 30031. SWP-23 first: SWP-24 and SWP-26 break the blocks.
 # No row has run.
 
 @@section 1
-@@title 1.4.0 step 4b, after boot: the old foods, pots and jars on the current jars
+@@title 1.4.0 steps 4b and 4d, after boot: the old foods, pots, jars and Vintage cheese on the current jars
 @@family server/jarsets/pack
 @@feature item_merges
 @@phase server
 @@date 2026-12-28
 @@reviewed 2026-12-28
 @@jars creativecommon creativedelight creativebrewing creativedevtools
-@@sources feature_writeup/todo/build_1_4_0/step4b_results.md feature_writeup/item_merges.md
+@@sources feature_writeup/todo/build_1_4_0/step4b_results.md feature_writeup/todo/build_1_4_0/step4d_results.md feature_writeup/item_merges.md
 @@code development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap
 
 ## SWP-23 | Food world, after: old foods became the kept ones without a command, the removed ones are gone, nothing else is
@@ -99,5 +99,52 @@ expect verb=break drops=(?=\S*strawberry_jam_jar:2\b)(?=\S*apple_sauce_jar:1\b)
 > cdevtest break 291024 -60 30016 as=foldb2
 expect verb=break drops=fruitsdelight:apple_jelly:3(\s|$)
 > pbot remove foldb2
+> forceload remove 291000 30000 291031 30031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SWP-26 | Food world, after: hidden Vintage cheese is still there; a slice is eaten, the wheel bitten, the mold finished
+@group A
+@commands the blocks and the chest of SWP-25 read; a bot eats a slice from the chest and bites the wheel; a fourth curd and the mold's tick; the wheel broken
+@pass all four stacks keep id and count; the slice gives 4 hunger; the wheel goes from bites 1 to 2 and drops its last 2 slices; the mold gives one wheel
+@fails global.removedItems or removed.json purging the ids (hidden only, B119); PieBlock, CheeseMoldBlock
+@from test line 3 of step4d_results.md; B119
+@code development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block
+pace 0.4
+> forceload add 291000 30000 291031 30031
+sleep 3
+> cdevtest state 291024 -60 30004
+expect verb=state pos=291024,-60,30004 state="?vintagedelight:cheese_wheel\[[^\]]*bites.1\b
+> cdevtest state 291028 -60 30004
+expect verb=state pos=291028,-60,30004 state="?vintagedelight:cheese_mold\[[^\]]*level=3\b
+> cdevtest inv 291016 -60 30004
+expect verb=inv slot=0 item=vintagedelight:cheese_slice\*5\b
+expect verb=inv slot=1 item=vintagedelight:cheese_wheel\*2\b
+expect verb=inv slot=2 item=vintagedelight:cheese_mold\*3\b
+expect verb=inv slot=3 item=vintagedelight:cheese_curds\*4\b
+> pbot spawn foldb3 291020.5 -60 30008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to foldb3 30
+> clear foldb3
+> effect clear foldb3
+> pbot pickup foldb3 off
+> pbot hunger foldb3 4 0
+> item replace entity foldb3 weapon.mainhand from block 291016 -60 30004 container.0
+> pbot eat foldb3 main
+waitlog verb=pbot\.useitem bot=foldb3 end=finish item=vintagedelight:cheese_slice 20
+> cdevtest player foldb3
+expect verb=player name=foldb3 .*food=8 .*main=vintagedelight:cheese_slice\*4\b
+> cdevtest use 291024 -60 30004 as=foldb3 face=up held=none hand=main
+expect verb=use .*state="?vintagedelight:cheese_wheel\[[^\]]*bites.2\b
+> cdevtest use 291028 -60 30004 as=foldb3 face=up held=vintagedelight:cheese_curds*1 hand=main
+expect verb=use .*state="?vintagedelight:cheese_mold\[[^\]]*level.4\b
+> cdevtest blocktick 291028 -60 30004
+> cdevtest state 291028 -60 30004
+expect verb=state pos=291028,-60,30004 state="?vintagedelight:cheese_mold\[[^\]]*level=5\b
+> cdevtest use 291028 -60 30004 as=foldb3 face=up held=none hand=main
+> cdevtest items 291028 -60 30004 3
+> pbot inv foldb3 get
+expect (verb=items items=|verb=pbot\.inv bot=foldb3 slot=\d+ item=)vintagedelight:cheese_wheel[:*]1\b
+> cdevtest break 291024 -60 30004 as=foldb3
+expect verb=break drops=vintagedelight:cheese_slice:2\b
+> pbot remove foldb3
 > forceload remove 291000 30000 291031 30031
 reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

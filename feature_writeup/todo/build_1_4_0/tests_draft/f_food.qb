@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # 1.4.0 build, step 9 draft (2026-12-28): live server rows for build step 4 (food). World group A (superflat, ground at y -61),
-# one boot, one restart in the last row of section 2. One section per step part: 4a, 4b, 4c.
+# one boot, one restart in the last row of section 2. One section per step part: 4a, 4b, 4c, 4d.
 # Section 1 uses x 286000 to 286255, z 31000 to 31031, one 32 x 32 area per row, and x 286400 to 286783, z 31000 to 31191 for
 # the farm templates. The zc3 and zp9 commands are tools/scratch_query/c3_probe.js and zp9_probe.js, which qrun copies in.
 # Section 2 (step 4b) uses x 287000 to 287319, z 31000 to 31031. Its cows need spawn-animals=true, so all
 # sections ask for that; its last row FO-84 restarts the server.
-# Section 3 (step 4c) uses x 287328 to 287423, z 31000 to 31031, before or after that restart.
+# Section 3 (step 4c) uses x 287328 to 287423, section 4 (step 4d) x 287424 to 287487, both z 31000 to 31031, before or after
+# that restart.
 # No row has run.
 
 @@section 1
@@ -1138,7 +1139,7 @@ expect verb=inv slot=6 item=creativedelight:baking_sheet\*1\b
 expect verb=inv slot=9 item=minecraft:baked_potato\*[1-3]\b
 reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
 
-## FO-83 | Red mushroom and warped cheese: fermented, ripened, cut into 4 wedges, 4 wedges make a wheel
+## FO-83 | Chalky and Cyan Cheese (ids red_mushroom_cheese, warped_cheese): fermented, ripened, cut into 4 wedges, 4 wedges make a wheel
 @group A
 @commands an unripe wheel of each given 300 random ticks, cut four times with a knife; unripe and whole wheels broken; the 2x2 craft; cutting, pouring and fermenting recipes; a Keg with milk, two red mushrooms and sugar beside a campfire
 @pass each ripens to a whole wheel, gives 4 wedges and is gone; broken wheels drop themselves; four wedges craft a wheel; the Keg ends with 1000 mB of red mushroom cheese
@@ -1656,4 +1657,137 @@ count verb=use main="?vintagedelight:cherry_jam_jar\*3\{Salted:1b\} == 2
 > cdevtest state 287420 -60 31024
 expect verb=state pos=287420,-60,31024 state="?vintagedelight:mixed_mason_jars\[[^\]]*jars.1\b
 > pbot remove mj28
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+@@section 4
+@@title 1.4.0 step 4d: Vintage Delight's cheese hidden, burgers on any cheese, no Rage Aura on mango foods
+@@family server/player/food
+@@feature vintage_delight creative_delight smoothies
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=false
+@@jars creativedelight creativecommon creativebrewing creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step4d_results.md
+@@code development/creativeDelight/src/main development/creativeDelight/members/vintage kubejs/data/creativedelight/kubejs
+
+## RC-203 | Vintage's cheese wheel, slice, mold and curds have no recipe or cheese tag; Cheese Burger takes any cheese; two burger assemblies; cans; Cyan Cheese on sugar
+@group A
+@commands `makes`, `tagsof` and `tag` of the hidden cheese; 8 burger grids; details of the two assemblies, the cans and the Keg recipes
+@pass none of the four is made by anything; Flaxen, Goat and Chalky cheese each give the Cheese Burger, on bread and on slices; Delightful's grid gives its Cheeseburger; Vintage's slice gives nothing; the Cheese Burger assembly starts with onion, the Vegan Hamburger's with its patty
+@fails vintagedelight/recipes.js and vintage_items.js (B119), sandwiches.js, can_types.js, brewinandchewin/cheeses.js (B121). A salting recipe of the slice is not a FAIL
+@from test lines 1 and 4 to 6 of step4d_results.md; B119, B121
+@absent creativedelight:red_mushroom_cheese_wedge (new in step 4b, not in the registry dump yet)
+@code kubejs/data/creativedelight/kubejs/vintagedelight kubejs/data/creativedelight/kubejs/creativedelight/sandwiches.js kubejs/data/creativedelight/kubejs/brewinandchewin development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight
+pace 0.4
+> gamerule doMobSpawning false
+> weather clear 1000000
+> forceload add 287424 31000 287455 31031
+sleep 3
+> pbot spawn rc203 287440.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to rc203 30
+> clear rc203
+> effect clear rc203
+> pbot pickup rc203 off
+pace 0.2
+> cdevtest makes vintagedelight:cheese_wheel
+> cdevtest makes vintagedelight:cheese_slice
+> cdevtest makes vintagedelight:cheese_mold
+> cdevtest makes vintagedelight:cheese_curds
+count verb=makes item=vintagedelight:cheese_(wheel|slice|mold|curds) n=\d+ == 4
+reject verb=makes id=(?!\S*salting/)\S+ result=vintagedelight:cheese_(wheel|slice|mold|curds)\b
+> cdevtest tagsof vintagedelight:cheese_slice
+> cdevtest tagsof vintagedelight:cheese_curds
+count verb=tagsof .*item_tags= == 2
+reject verb=tagsof .*item_tags=\S*(forge:cheese|canned_source|forge:nutrients)
+> cdevtest tag item forge:cheese
+expect verb=tag kind=item tag=#?forge:cheese n=\d+ ids=(?=\S*brewinandchewin:flaxen_cheese_wedge)(?=\S*hearthandharvest:goat_cheese_slice)(?=\S*creativedelight:red_mushroom_cheese_wedge)(?!\S*vintagedelight:cheese_)
+# Cheese Burger: tomato, greens / onion, patty, cheese / bread; then on two slices
+> zc3 craft rc203 farmersdelight:tomato|-|farmersdelight:cabbage_leaf|farmersdelight:onion|farmersdelight:beef_patty|brewinandchewin:flaxen_cheese_wedge|-|minecraft:bread|-
+> zc3 craft rc203 farmersdelight:tomato|-|farmersdelight:cabbage_leaf|farmersdelight:onion|farmersdelight:beef_patty|hearthandharvest:goat_cheese_slice|-|minecraft:bread|-
+> zc3 craft rc203 farmersdelight:tomato|-|farmersdelight:cabbage_leaf|farmersdelight:onion|farmersdelight:beef_patty|creativedelight:red_mushroom_cheese_wedge|-|minecraft:bread|-
+> zc3 craft rc203 farmersdelight:tomato|moredelight:bread_slice|farmersdelight:cabbage_leaf|farmersdelight:onion|farmersdelight:beef_patty|hearthandharvest:goat_cheese_slice|-|moredelight:bread_slice|-
+count \[c3\] craft: recipe \S+ -> 1 vintagedelight:cheese_burger\b == 4
+> zc3 craft rc203 farmersdelight:tomato|-|farmersdelight:cabbage_leaf|farmersdelight:onion|farmersdelight:beef_patty|vintagedelight:cheese_slice|-|minecraft:bread|-
+count \[c3\] craft: no recipe == 1
+# Delightful's: tomato, onion / wedge, patty, greens / bread; Vegan Hamburger on bread and on slices
+> zc3 craft rc203 farmersdelight:tomato|-|farmersdelight:onion|brewinandchewin:flaxen_cheese_wedge|farmersdelight:beef_patty|farmersdelight:cabbage_leaf|-|minecraft:bread|-
+expect \[c3\] craft: recipe \S+ -> 1 delightful:cheeseburger\b
+> zc3 craft rc203 farmersdelight:tomato|-|-|farmersdelight:cabbage_leaf|miners_delight:vegan_patty|farmersdelight:onion|-|minecraft:bread|-
+> zc3 craft rc203 farmersdelight:tomato|moredelight:bread_slice|-|farmersdelight:cabbage_leaf|miners_delight:vegan_patty|farmersdelight:onion|-|moredelight:bread_slice|-
+count \[c3\] craft: recipe \S+ -> 1 miners_delight:vegan_hamburger\b == 2
+> cdevtest rdetail creativedelight:createsequencedassembly/cheese_burger_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/cheese_burger_sequenced_assembly serializer=create:sequenced_assembly result=vintagedelight:cheese_burger\*1
+expect verb=rdetail id=creativedelight:createsequencedassembly/cheese_burger_sequenced_assembly part=step0 serializer=create:deploying value=\S*onion
+expect verb=rdetail id=creativedelight:createsequencedassembly/cheese_burger_sequenced_assembly part=step5 serializer=create:deploying value=\S*bread_slice
+> cdevtest rdetail creativedelight:createsequencedassembly/vegan_hamburger_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/vegan_hamburger_sequenced_assembly serializer=create:sequenced_assembly result=miners_delight:vegan_hamburger\*1
+expect verb=rdetail id=creativedelight:createsequencedassembly/vegan_hamburger_sequenced_assembly part=step0 serializer=create:deploying value=\S*miners_delight:vegan_patty
+# cans; the Chalky wedge is in Canned Cheese Slices until step 7 gives it a can of its own (B122), so any can will do
+> cdevtest rdetail canned_cheese_slice
+> cdevtest rdetail canned_flaxen_cheese
+expect verb=rdetail id=\S*/canned_cheese_slice serializer=farmersdelight:cooking result=creativedelight:canned_cheese_slice\*1 ingredients=\S*hearthandharvest:goat_cheese_slice
+expect verb=rdetail id=\S*/canned_flaxen_cheese serializer=farmersdelight:cooking result=creativedelight:canned_flaxen_cheese\*1 ingredients=\S*brewinandchewin:flaxen_cheese_wedge
+reject verb=rdetail id=\S*canned_\S+ .*ingredients=\S*vintagedelight:cheese_slice
+> cdevtest uses creativedelight:red_mushroom_cheese_wedge
+expect verb=uses id=\S*farmersdelightcooking/canned_\S*cheese
+> cdevtest food creativedelight:canned_cheese_slice
+expect verb=food item=creativedelight:canned_cheese_slice\*1 food=true nutrition=5 .*fast=false
+# Cyan Cheese ferments on sugar, as Scarlet; Chalky keeps any sweetener, as Flaxen
+> cdevtest rdetail warped_cheese_from_milk
+> cdevtest rdetail red_mushroom_cheese_from_milk
+expect verb=rdetail id=\S*warped_cheese_from_milk serializer=\S+ .*ingredients=\S*minecraft:sugar(?!\S*/\+)
+expect verb=rdetail id=\S*red_mushroom_cheese_from_milk serializer=\S+ .*ingredients=\S*[a-z_]+/[a-z_]+:[a-z_]
+> pbot remove rc203
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## FO-88 | Mango foods and smoothies: Strength III, no Rage Aura; a raw ghost pepper gives Rage Aura for 10 s
+@group A
+@commands `food` of five mango foods, three mango smoothies and the ghost pepper; a bot drinks a Mango Pineapple Smoothie and eats a pepper
+@pass Strength III for 20, 20, 10, 30 and 10 s, smoothies 10, 10 and 20 s, the other effects as before; only the pepper has Rage Aura, 200 ticks
+@fails fruitsdelight/fruits_foods.js, creativedelight/smoothies.js, vintagedelight/vintage_items.js. Canned Mango Salad keeps Rage Aura until step 7: not read here
+@from test lines 7 and 8 of step4d_results.md; fruit #5
+@code development/creativeDelight/src/main/resources/kubejs_startup
+pace 0.4
+> gamerule doMobSpawning false
+> weather clear 1000000
+> forceload add 287456 31000 287487 31031
+sleep 3
+> pbot spawn fo88 287472.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to fo88 30
+> clear fo88
+> effect clear fo88
+> pbot pickup fo88 off
+pace 0.2
+> cdevtest food fruitsdelight:mango_jello
+expect verb=food item=fruitsdelight:mango_jello\*1 food=true .*effects=(?=\S*minecraft:strength:2:400:1)(?=\S*farmersdelight:comfort:0:1200:1)(?!\S*rage_aura)
+> cdevtest food fruitsdelight:mango_jelly
+expect verb=food item=fruitsdelight:mango_jelly\*1 food=true .*effects=(?=\S*minecraft:strength:2:400:1)(?!\S*rage_aura)
+> cdevtest food fruitsdelight:mango_milkshake
+expect verb=food item=fruitsdelight:mango_milkshake\*1 food=true .*effects=(?=\S*minecraft:strength:2:200:1)(?!\S*rage_aura)
+> cdevtest food fruitsdelight:mango_salad
+expect verb=food item=fruitsdelight:mango_salad\*1 food=true .*effects=(?=\S*minecraft:strength:2:600:1)(?!\S*rage_aura)
+> cdevtest food fruitsdelight:mango_tea
+expect verb=food item=fruitsdelight:mango_tea\*1 food=true .*effects=(?=\S*minecraft:strength:2:200:1)(?!\S*rage_aura)
+> cdevtest food creativedelight:orange_mango_smoothie
+expect verb=food item=creativedelight:orange_mango_smoothie\*1 food=true .*effects=(?=\S*minecraft:strength:2:200:1)(?=\S*minecraft:regeneration:0:400:1)(?=\S*fruitsdelight:recovering:0:400:1)(?!\S*rage_aura)
+> cdevtest food creativedelight:peach_mango_smoothie
+expect verb=food item=creativedelight:peach_mango_smoothie\*1 food=true .*effects=(?=\S*minecraft:strength:2:200:1)(?=\S*fruitsdelight:heal_aura:0:200:1)(?!\S*rage_aura)
+> cdevtest food creativedelight:mango_pineapple_smoothie
+expect verb=food item=creativedelight:mango_pineapple_smoothie\*1 food=true .*effects=(?=\S*minecraft:strength:2:400:1)(?=\S*minecraft:speed:0:200:1)(?=\S*fruitsdelight:sweetening:0:200:1)(?!\S*rage_aura)
+> cdevtest food vintagedelight:ghost_pepper
+expect verb=food item=vintagedelight:ghost_pepper\*1 food=true nutrition=3 .*effects=\S*fruitsdelight:rage_aura:0:200:1
+> pbot hunger fo88 4 0
+> pbot hold fo88 creativedelight:mango_pineapple_smoothie 1
+> pbot eat fo88 main
+waitlog verb=pbot\.useitem bot=fo88 end=finish item=creativedelight:mango_pineapple_smoothie 20
+> cdevtest player fo88
+count verb=player name=fo88 effects=(?=\S*minecraft:strength:2:(3\d\d|400)\b)(?!\S*rage_aura) == 1
+> effect clear fo88
+> pbot hold fo88 vintagedelight:ghost_pepper 1
+> pbot eat fo88 main
+waitlog verb=pbot\.useitem bot=fo88 end=finish item=vintagedelight:ghost_pepper 20
+> cdevtest player fo88
+count verb=player name=fo88 effects=\S*fruitsdelight:rage_aura:0:(1\d\d|200)\b == 1
+> pbot remove fo88
 reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
