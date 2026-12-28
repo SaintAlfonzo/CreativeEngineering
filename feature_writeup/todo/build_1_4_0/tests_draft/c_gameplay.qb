@@ -1,0 +1,689 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-27): live server rows for build steps 3a, 3b and 3d. World group A (superflat, ground at
+# y -61), one boot, no restart. x 285000 to 285631, z 30000 to 30031, one 32 x 32 area per row. The phantom rows stand on
+# platforms at y 70 (the phantom spawner skips players below sea level) and use tools/scratch_query/cc_phantom_probe.js
+# (/zph N), which qrun copies in. The clock is moved by rows EF-53 to EF-55: keep the file order. No row has run.
+
+@@section 1
+@@title 1.4.0 steps 3a, 3b, 3d: worn effects, phantoms, Haste, dust jars, Steady, durian, recipes, tips in chat
+@@family server/player/gameplay
+@@feature armor_effects
+@@phase server
+@@date 2026-12-27
+@@reviewed 2026-12-27
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@jars creativecommon creativecompat creativedelight creativeequipment creativeengineering creativebrewing creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step3a_results.md feature_writeup/todo/build_1_4_0/step3b_results.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
+
+## AE-35 | Worn armor effects run 40 s, are renewed near 11 s left and outlast the armor
+@group A
+@commands a bot puts on full diamond armor; its Speed is read at 3 s, 15 s and every second from 24 to 36 s; the boots come off; read again 45 s later; gold armor the same way once
+@pass Speed I starts near 800 ticks, runs down (350 to 620 left at 15 s), never drops below 200 and is back above 600 after the renewal; without the boots it runs out by itself within 41 s; gold gives Luck
+@fails GearEffects.keepWorn / GearRules (Creative Common), kubejs/data/creativecommon/kubejs/effects/armor_effects.js; config [effects] armorEffectSeconds, armorEffectRenewSeconds
+@from effects #23
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/GearEffects.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/GearRules.java kubejs/data/creativecommon/kubejs/effects/armor_effects.js
+pace 0.4
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> forceload add 285000 30000 285031 30031
+sleep 3
+> pbot spawn ae35 285016.5 -60 30016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ae35 30
+> clear ae35
+> effect clear ae35
+> item replace entity ae35 armor.head with minecraft:diamond_helmet
+> item replace entity ae35 armor.chest with minecraft:diamond_chestplate
+> item replace entity ae35 armor.legs with minecraft:diamond_leggings
+> item replace entity ae35 armor.feet with minecraft:diamond_boots
+sleep 2
+> cdevtest player ae35
+expect verb=player name=ae35 effects=\S*minecraft:speed:0:(7[0-9]\d|800)\b
+sleep 12
+> cdevtest player ae35
+expect verb=player name=ae35 effects=\S*minecraft:speed:0:([45]\d\d|3[5-9]\d|6[01]\d)\b
+sleep 8
+repeat 12
+sleep 0.6
+> cdevtest player ae35
+end
+reject verb=player name=ae35 effects=\S*minecraft:speed:0:(1?\d\d?)\b
+count verb=player name=ae35 effects=\S*minecraft:speed:0:([67]\d\d|800)\b >= 3
+> item replace entity ae35 armor.feet with minecraft:air
+sleep 45
+> cdevtest player ae35
+> say AE35 end
+expect verb=player name=ae35 effects=(?!\S*minecraft:speed)
+> item replace entity ae35 armor.head with minecraft:golden_helmet
+> item replace entity ae35 armor.chest with minecraft:golden_chestplate
+> item replace entity ae35 armor.legs with minecraft:golden_leggings
+> item replace entity ae35 armor.feet with minecraft:golden_boots
+sleep 2
+> cdevtest player ae35
+expect verb=player name=ae35 effects=\S*minecraft:luck:0:(7[0-9]\d|800)\b
+> pbot remove ae35
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## AE-36 | Echo armor and dragon horse armor follow the same rule
+@group A
+@commands a bot in the four echo pieces; a horse summoned in dragon horse armor, its effects read after 8 s
+@pass the bot has Night Vision I and Phantom Bane I near 800 ticks and no Resistance or Strength; the horse has Regeneration II, Health Boost II and Resistance II between 700 and 900 ticks
+@fails EchoArmorEffectProcedureMixin (Creative Equipment); the horse pass of armor_effects.js ([perf] mountEffectIntervalTicks 100)
+@from effects #23
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/EchoArmorEffectProcedureMixin.java kubejs/data/creativecommon/kubejs/effects/armor_effects.js
+> forceload add 285040 30000 285071 30031
+sleep 3
+> pbot spawn ae36 285056.5 -60 30016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ae36 30
+> clear ae36
+> effect clear ae36
+> item replace entity ae36 armor.head with create_deep_dark:echo_armor_helmet
+> item replace entity ae36 armor.chest with create_deep_dark:echo_armor_chestplate
+> item replace entity ae36 armor.legs with create_deep_dark:echo_armor_leggings
+> item replace entity ae36 armor.feet with create_deep_dark:echo_armor_boots
+> summon minecraft:horse 285050.5 -60 30010.5 {Tags:["ae36h"],Tame:1b,PersistenceRequired:1b,ArmorItem:{id:"dragonloot:dragon_horse_armor",Count:1b}}
+sleep 8
+> cdevtest player ae36
+expect verb=player name=ae36 effects=\S*minecraft:night_vision:0:([67]\d\d|5[5-9]\d|800)\b
+expect verb=player name=ae36 effects=\S*better_beacons:phantom_bane:0:([67]\d\d|5[5-9]\d|800)\b
+reject verb=player name=ae36 effects=\S*minecraft:(resistance|strength):
+> data get entity @e[tag=ae36h,limit=1] ActiveEffects
+expect has the following entity data: .*Amplifier: 1b.*Duration: ([78]\d\d|900)\b
+count has the following entity data: .*Amplifier: 1b.*Amplifier: 1b.*Amplifier: 1b == 1
+> kill @e[tag=ae36h]
+> pbot remove ae36
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## EF-53 | Phantoms: none after 4 sleepless nights, some after 5, a slept night starts the count again (B117)
+@group A
+@commands a bot on a platform at y 70 at midnight; `time add 24000` with a pause, four times, `/zph 100`; a fifth time, `/zph 100`; a night in a bed; `/zph 100`
+@pass the count reads 4: 100 spawner passes make no phantom; 5: they make some; after the bed 0 and none again
+@fails PhantomFear / PhantomRules.Nights (count), PhantomSpawnerRestMixin (the spawner's time since rest); config [phantoms] sleeplessNights 5. The nights count per look (20 ticks), so a day skipped in one jump counts once
+@from mob-and-block-tweaks #14
+@family server/entities/mobs
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/PhantomFear.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/PhantomRules.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/PhantomSpawnerRestMixin.java
+@odds each pass at 5 nights spawns with 1/4, times the local difficulty roll (about 1/2 on normal): no phantom in 100 passes is under 1 in 100000
+pace 1
+> gamerule doInsomnia true
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle true
+> kill @e[type=minecraft:phantom]
+> forceload add 285080 30000 285111 30031
+sleep 3
+> fill 285092 69 30012 285100 69 30020 minecraft:stone
+> time set 18000
+> pbot spawn ef53 285096.5 70 30016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ef53 30
+> clear ef53
+> effect clear ef53
+> effect clear ef53
+sleep 3
+> data get entity ef53 ForgeData.PlayerPersisted.creativecommon_sleepless
+expect ef53 has the following entity data: \{.*nights: 0\b
+repeat 4
+> time add 24000
+sleep 3
+end
+> data get entity ef53 ForgeData.PlayerPersisted.creativecommon_sleepless
+expect ef53 has the following entity data: \{.*nights: 4\b
+> zph 100
+waitlog \[zph\] passes 100 phantoms spawned \d+ 60
+expect \[zph\] passes 100 phantoms spawned 0$
+> time add 24000
+sleep 3
+> data get entity ef53 ForgeData.PlayerPersisted.creativecommon_sleepless
+expect ef53 has the following entity data: \{.*nights: 5\b
+> zph 100
+sleep 3
+expect \[zph\] passes 100 phantoms spawned [1-9]\d*$
+> kill @e[type=minecraft:phantom]
+> setblock 285098 70 30018 minecraft:red_bed[part=foot,facing=south]
+> setblock 285098 70 30019 minecraft:red_bed[part=head,facing=south]
+> tp ef53 285097.5 70 30018.5
+> cdevtest sleep ef53 285098 70 30019
+expect verb=sleep .*sleeping=true refused=no
+sleep 9
+> data get entity ef53 ForgeData.PlayerPersisted.creativecommon_sleepless
+expect ef53 has the following entity data: \{.*nights: 0\b
+> time set 18000
+sleep 3
+> zph 100
+sleep 3
+count \[zph\] passes 100 phantoms spawned 0$ >= 2
+> kill @e[type=minecraft:phantom]
+> pbot remove ef53
+> fill 285092 70 30012 285100 71 30020 minecraft:air
+> fill 285092 69 30012 285100 69 30020 minecraft:air
+reject \[zph\] error
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## EF-54 | A phantom leaves a player with 4 sleepless nights alone and attacks one with 5
+@group A
+@commands a vulnerable bot at midnight with 4 nights; a phantom summoned 12 blocks above it, hits on the bot listed for 40 s; one more night, the same again
+@pass no hit at 4 nights; at least one phantom hit at 5
+@fails PhantomTargetSleeplessMixin (Creative Common); config [phantoms] onlySleepless. No hit in both halves: the bot is not a target (`pbot vulnerable`), a batch fault
+@from mob-and-block-tweaks #14
+@family server/entities/mobs
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/PhantomFear.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/PhantomTargetSleeplessMixin.java
+pace 1
+> forceload add 285120 30000 285151 30031
+sleep 3
+> fill 285132 69 30012 285140 69 30020 minecraft:stone
+> gamerule doDaylightCycle true
+> time set 18000
+> pbot spawn ef54 285136.5 70 30016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ef54 30
+> clear ef54
+> effect clear ef54
+> effect clear ef54
+> pbot vulnerable ef54 on
+sleep 2
+repeat 4
+> time add 24000
+sleep 3
+end
+> data get entity ef54 ForgeData.PlayerPersisted.creativecommon_sleepless
+expect ef54 has the following entity data: \{.*nights: 4\b
+> effect give ef54 minecraft:regeneration 100 4 true
+> summon minecraft:phantom 285136.5 82 30016.5 {Tags:["ef54p"],PersistenceRequired:1b,AX:285136,AY:82,AZ:30016}
+> cdevtest hurts ef54 800
+sleep 42
+> say EF54 half
+count verb=hurts who=ef54 t=\d+ source=mob == 0
+> time add 24000
+sleep 3
+> data get entity ef54 ForgeData.PlayerPersisted.creativecommon_sleepless
+expect ef54 has the following entity data: \{.*nights: 5\b
+> cdevtest hurts ef54 800
+sleep 42
+count verb=hurts who=ef54 t=\d+ source=mob >= 1
+> kill @e[tag=ef54p]
+> pbot remove ef54
+> fill 285132 69 30012 285140 69 30020 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## EF-55 | Phantom Bane: phantoms fly away and are gone after 10 s without drops; a named one stays
+@group A
+@commands a bot with Phantom Bane on a platform; one plain phantom and one named, 8 blocks away; distances after 6 s, count after 14 s; `/zph 50` with 5 nights
+@pass after 6 s neither is within 14 blocks; after 14 s the plain one is gone and no membrane lies there; the named one still exists; no phantom spawns for the bot
+@fails PhantomFear.FleeBaneGoal, PhantomMoveTargetMixin, PhantomSpawnerBaneSkipMixin; config [phantoms] baneFleeRange 16, baneDespawnSeconds 10
+@from mob-and-block-tweaks #14
+@family server/entities/mobs
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/PhantomFear.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/PhantomMoveTargetMixin.java
+pace 0.4
+> forceload add 285120 29952 285231 30063
+sleep 3
+> fill 285172 69 30012 285180 69 30020 minecraft:stone
+> time set 18000
+> pbot spawn ef55 285176.5 70 30016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ef55 30
+> clear ef55
+> effect clear ef55
+> effect clear ef55
+> effect give ef55 better_beacons:phantom_bane 120 0
+> summon minecraft:phantom 285184.5 74 30016.5 {Tags:["ef55a"],AX:285176,AY:74,AZ:30016}
+> summon minecraft:phantom 285168.5 74 30016.5 {Tags:["ef55b"],CustomName:'"Kept"',PersistenceRequired:1b,AX:285176,AY:74,AZ:30016}
+sleep 6
+> execute at ef55 if entity @e[type=minecraft:phantom,distance=..14] run say EF55 NEAR
+> execute if entity @e[tag=ef55a] run say EF55 PLAIN-THERE
+sleep 8
+> execute unless entity @e[tag=ef55a] run say EF55 PLAIN-GONE
+> execute if entity @e[tag=ef55b] run say EF55 NAMED-STAYS
+> execute if entity @e[type=minecraft:item,nbt={Item:{id:"minecraft:phantom_membrane"}}] run say EF55 DROP
+reject \] EF55 (NEAR|DROP)$
+expect \] EF55 PLAIN-THERE$
+expect \] EF55 PLAIN-GONE$
+expect \] EF55 NAMED-STAYS$
+> kill @e[tag=ef55b]
+repeat 5
+> time add 24000
+sleep 3
+end
+> zph 50
+waitlog \[zph\] passes 50 phantoms spawned 0$ 30
+expect \[zph\] player ef55 bane=true
+> pbot remove ef55
+> fill 285172 69 30012 285180 69 30020 minecraft:air
+> forceload remove 285120 29952 285231 30063
+> time set noon
+> gamerule doDaylightCycle false
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## PO-39 | One Haste potion: brewing in the stand
+@group A
+@commands `/cdevtest potion` for the brewing steps, also with a splash bottle; one brewing stand with golden coffee beans
+@pass Awkward + golden coffee beans = creativecommon:haste, redstone long, glowstone strong, fermented spider eye Miner's Delight Mining Fatigue; the splash bottle keeps its kind; Awkward + Copper Carrot = Night Vision; Awkward + prismarine crystals = Creative Common's Mining Fatigue; the stand makes it
+@fails CUSTOM_POTIONS and mixes in Creative Brewing's potions.js; MDPotions (Miner's Delight member)
+@from potions/effects #17, effects #25
+@family server/data/food
+@feature potions
+@code development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potions.js development/creativeDelight/members/miners/src/main/java/com/sammy/minersdelight/registry/MDPotions.java
+pace 0.4
+> forceload add 285240 30000 285271 30031
+sleep 3
+> cdevtest potion minecraft:awkward rusticdelight:golden_coffee_beans,miners_delight:copper_carrot,minecraft:prismarine_crystals
+expect verb=potion potion=minecraft:awkward ingredient=rusticdelight:golden_coffee_beans output="?minecraft:potion creativecommon:haste\b
+expect verb=potion potion=minecraft:awkward ingredient=miners_delight:copper_carrot output="?minecraft:potion minecraft:night_vision\b
+expect verb=potion potion=minecraft:awkward ingredient=minecraft:prismarine_crystals output="?minecraft:potion creativecommon:mining_fatigue\b
+> cdevtest potion creativecommon:haste minecraft:redstone,minecraft:glowstone_dust,minecraft:fermented_spider_eye
+expect verb=potion potion=creativecommon:haste ingredient=minecraft:redstone output="?minecraft:potion creativecommon:long_haste\b
+expect verb=potion potion=creativecommon:haste ingredient=minecraft:glowstone_dust output="?minecraft:potion creativecommon:strong_haste\b
+expect verb=potion potion=creativecommon:haste ingredient=minecraft:fermented_spider_eye output="?minecraft:potion miners_delight:mining_fatigue\b
+> cdevtest potion creativecommon:haste minecraft:redstone base=minecraft:splash_potion
+expect verb=potion potion=creativecommon:haste ingredient=minecraft:redstone output="?minecraft:splash_potion creativecommon:long_haste\b
+> setblock 285250 -60 30010 minecraft:brewing_stand{Fuel:20b,Items:[{Slot:0b,id:"minecraft:potion",Count:1b,tag:{Potion:"minecraft:awkward"}},{Slot:3b,id:"rusticdelight:golden_coffee_beans",Count:1b}]}
+sleep 23
+> data get block 285250 -60 30010 Items[0].tag.Potion
+expect 285250, -60, 30010 has the following block data: "creativecommon:haste"
+> setblock 285250 -60 30010 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## PO-40 | Old Haste bottles of Rustic Delight and Miner's Delight work as the new one
+@group A
+@commands a bot drinks a bottle of `rusticdelight:strong_haste`, then, cleared, one of `miners_delight:haste` and one of `miners_delight:long_haste`
+@pass Haste II for 90 s; Haste I for 3 min; Haste I for 8 min
+@fails swaps/effects_potions.json, PotionByNameRemapMixin (Creative Common): a bottle with an unknown potion gives nothing
+@from potions/effects #17
+@family server/player/food
+@feature potions
+@absent rusticdelight:strong_haste miners_delight:haste miners_delight:long_haste (old potion ids, written on purpose)
+@code development/creativeCommon/src/main/resources/data/creativecommon/swaps/effects_potions.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/PotionByNameRemapMixin.java
+pace 0.4
+> forceload add 285280 30000 285311 30031
+sleep 3
+> pbot spawn po40 285296.5 -60 30016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to po40 30
+> clear po40
+> effect clear po40
+> effect clear po40
+> item replace entity po40 hotbar.0 with minecraft:potion{Potion:"rusticdelight:strong_haste"}
+> pbot inv po40 select 0
+> pbot useitem po40 main
+sleep 4
+> cdevtest player po40
+expect verb=player name=po40 effects=\S*minecraft:haste:1:(17\d\d|1800)\b
+> effect clear po40
+> item replace entity po40 hotbar.0 with minecraft:potion{Potion:"miners_delight:haste"}
+> pbot inv po40 select 0
+> pbot useitem po40 main
+sleep 4
+> cdevtest player po40
+expect verb=player name=po40 effects=\S*minecraft:haste:0:(3[45]\d\d|3600)\b
+> effect clear po40
+> item replace entity po40 hotbar.0 with minecraft:potion{Potion:"miners_delight:long_haste"}
+> pbot inv po40 select 0
+> pbot useitem po40 main
+sleep 4
+> cdevtest player po40
+expect verb=player name=po40 effects=\S*minecraft:haste:0:(9[45]\d\d|9600)\b
+> pbot remove po40
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## MJ-22 | A jar takes 36 dusts, 3 to a layer, and nothing else with them
+@group A
+@commands 36 single redstone dusts clicked into a jar, a 37th, then glowstone dust and a cookie; an iron dust jar the same with 4; gunpowder into the redstone jar; the area unloaded and loaded
+@pass the jar holds 12 layers of 3; the 37th redstone, the glowstone, the gunpowder and the cookie stay in the hand; 4 iron dusts are layers of 3 and 1; the contents are the same after a reload
+@fails JarMixing / JarLayers / SupplementariesJarTileMixin (Creative Compat); `#creativecompat:jar_dusts` in misctags.js; config [jars] dustsPerLayer 3
+@from items/jars #2
+@family server/blocks/food
+@feature mixed_jars
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/JarMixing.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/JarLayers.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesJarTileMixin.java kubejs/data/creativecompat/kubejs/tags/misctags.js
+pace 0.2
+> forceload add 285320 30000 285351 30031
+sleep 3
+> setblock 285324 -60 30004 supplementaries:jar
+> setblock 285328 -60 30004 supplementaries:jar
+repeat 36
+> cdevtest use 285324 -60 30004 held=minecraft:redstone face=up
+end
+count verb=use main=empty off=empty state="?supplementaries:jar == 36
+> cdevtest inv 285324 -60 30004
+expect verb=inv slot=0 item=minecraft:redstone\*3\b
+expect verb=inv slot=11 item=minecraft:redstone\*3\b
+expect verb=inv via=\S+ slots=12 filled=12
+> cdevtest use 285324 -60 30004 held=minecraft:redstone face=up
+expect verb=use main=minecraft:redstone\*1 off=empty
+repeat 4
+> cdevtest use 285328 -60 30004 held=immersiveengineering:dust_iron face=up
+end
+> cdevtest use 285328 -60 30004 held=minecraft:glowstone_dust face=up
+expect verb=use main=minecraft:glowstone_dust\*1 off=empty
+> cdevtest use 285328 -60 30004 held=minecraft:gunpowder face=up
+expect verb=use main=minecraft:gunpowder\*1 off=empty
+> cdevtest use 285328 -60 30004 held=minecraft:cookie face=up
+expect verb=use main=minecraft:cookie\*1 off=empty
+> cdevtest inv 285328 -60 30004
+expect verb=inv slot=0 item=immersiveengineering:dust_iron\*3\b
+expect verb=inv slot=1 item=immersiveengineering:dust_iron\*1\b
+expect verb=inv via=\S+ slots=12 filled=2
+> save-all flush
+waitlog Saved the game 120
+> forceload remove 285320 30000 285351 30031
+sleep 10
+> forceload add 285320 30000 285351 30031
+sleep 3
+> cdevtest inv 285324 -60 30004
+> cdevtest inv 285328 -60 30004
+count verb=inv via=\S+ slots=12 filled=12 == 2
+count verb=inv via=\S+ slots=12 filled=2 == 2
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## MJ-23 | Dust jars: light 4 with redstone, glowstone or gunpowder; a comparator reads the fill
+@group A
+@commands one jar each of redstone, glowstone dust, gunpowder and iron dust; a comparator beside a jar with 1, 18 and 36 redstone
+@pass light 4, 4, 4 and 0; signal 1, 8 and 15
+@fails JarMixing.light, the light redirect and `getMaxStackSize` in SupplementariesJarTileMixin; config [jars] glow 4
+@from items/jars #2
+@family server/blocks/food
+@feature mixed_jars
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/JarMixing.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesJarTileMixin.java
+pace 0.2
+> forceload add 285360 30000 285391 30031
+sleep 3
+> setblock 285364 -60 30004 supplementaries:jar
+> cdevtest use 285364 -60 30004 held=minecraft:redstone face=up
+> cdevtest state 285364 -60 30004
+expect verb=state pos=285364,-60,30004 .*light_block=4\b
+> setblock 285372 -60 30004 supplementaries:jar
+> cdevtest use 285372 -60 30004 held=minecraft:glowstone_dust face=up
+> cdevtest state 285372 -60 30004
+expect verb=state pos=285372,-60,30004 .*light_block=4\b
+> setblock 285380 -60 30004 supplementaries:jar
+> cdevtest use 285380 -60 30004 held=minecraft:gunpowder face=up
+> cdevtest state 285380 -60 30004
+expect verb=state pos=285380,-60,30004 .*light_block=4\b
+> setblock 285388 -60 30004 supplementaries:jar
+> cdevtest use 285388 -60 30004 held=immersiveengineering:dust_iron face=up
+> cdevtest state 285388 -60 30004
+expect verb=state pos=285388,-60,30004 .*light_block=0\b
+> setblock 285370 -61 30015 minecraft:stone
+> setblock 285370 -60 30014 supplementaries:jar
+> setblock 285370 -60 30015 minecraft:comparator[facing=north]
+> cdevtest use 285370 -60 30014 held=minecraft:redstone face=up
+sleep 1
+> data get block 285370 -60 30015 OutputSignal
+expect 285370, -60, 30015 has the following block data: 1$
+repeat 17
+> cdevtest use 285370 -60 30014 held=minecraft:redstone face=up
+end
+sleep 1
+> data get block 285370 -60 30015 OutputSignal
+expect 285370, -60, 30015 has the following block data: 8$
+repeat 18
+> cdevtest use 285370 -60 30014 held=minecraft:redstone face=up
+end
+sleep 1
+> data get block 285370 -60 30015 OutputSignal
+expect 285370, -60, 30015 has the following block data: 15$
+> fill 285360 -60 30000 285391 -60 30031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## MJ-24 | Hoppers fill a dust jar to 36 and empty it again
+@group A
+@commands a hopper with 40 redstone over a jar; after 20 s the upper hopper goes and an empty hopper is set below the jar
+@pass 36 in the jar, 4 left above; later all 36 in the lower hopper; a glowstone hopper over a redstone jar moves nothing
+@fails `canPlaceItem` / `getMaxStackSize` in SupplementariesJarTileMixin (item handler path)
+@from items/jars #2
+@family server/blocks/food
+@feature mixed_jars
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesJarTileMixin.java
+pace 0.4
+> forceload add 285400 30000 285431 30031
+sleep 3
+> setblock 285404 -59 30004 minecraft:stone
+> setblock 285404 -58 30004 supplementaries:jar
+> setblock 285404 -57 30004 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:redstone",Count:40b}]}
+> setblock 285410 -59 30004 supplementaries:jar
+> cdevtest use 285410 -59 30004 held=minecraft:redstone face=up
+> setblock 285410 -58 30004 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:glowstone_dust",Count:5b}]}
+sleep 20
+> cdevtest inv 285404 -58 30004
+expect verb=inv slot=11 item=minecraft:redstone\*3\b
+expect verb=inv via=\S+ slots=12 filled=12
+> cdevtest inv 285404 -57 30004
+expect verb=inv slot=0 item=minecraft:redstone\*4\b
+> cdevtest inv 285410 -58 30004
+expect verb=inv slot=0 item=minecraft:glowstone_dust\*5\b
+> setblock 285404 -57 30004 minecraft:air
+> setblock 285404 -59 30004 minecraft:hopper[facing=down]
+sleep 20
+> cdevtest inv 285404 -59 30004
+expect verb=inv slot=0 item=minecraft:redstone\*36\b
+> cdevtest inv 285404 -58 30004
+expect verb=inv via=\S+ slots=12 filled=0
+> fill 285400 -60 30000 285431 -56 30031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## MJ-25 | New jar groups: all sweets together, diamonds with emeralds, coal with charcoal; 12 at most
+@group A
+@commands three jars; candy, marshmallow, chocolate bar and cotton candy in one; diamond and emerald in turn, 13 times; coal and charcoal, then a diamond
+@pass the four sweets share a jar; 12 gems go in and the 13th stays in the hand; the diamond stays out of the coal jar
+@fails `candy_mix`, `gems`, `fuels` in jar_tags.js; JarMixing.canMix
+@from items/jars #2
+@family server/blocks/food
+@feature mixed_jars
+@code kubejs/data/creativedelight/kubejs/creativedelight/jar_tags.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/JarMixing.java
+pace 0.2
+> forceload add 285440 30000 285471 30031
+sleep 3
+> setblock 285444 -60 30004 supplementaries:jar
+> cdevtest use 285444 -60 30004 held=supplementaries:candy face=up
+> cdevtest use 285444 -60 30004 held=create_confectionery:marshmallow face=up
+> cdevtest use 285444 -60 30004 held=create:bar_of_chocolate face=up
+> cdevtest use 285444 -60 30004 held=cloudstorage:cotton_candy face=up
+> cdevtest inv 285444 -60 30004
+expect verb=inv slot=3 item=cloudstorage:cotton_candy\*1\b
+> setblock 285448 -60 30004 supplementaries:jar
+repeat 6
+> cdevtest use 285448 -60 30004 held=minecraft:diamond face=up
+> cdevtest use 285448 -60 30004 held=minecraft:emerald face=up
+end
+> cdevtest inv 285448 -60 30004
+expect verb=inv slot=11 item=minecraft:emerald\*1\b
+> cdevtest use 285448 -60 30004 held=minecraft:diamond face=up
+> setblock 285452 -60 30004 supplementaries:jar
+> cdevtest use 285452 -60 30004 held=minecraft:coal face=up
+> cdevtest use 285452 -60 30004 held=minecraft:charcoal face=up
+> cdevtest use 285452 -60 30004 held=minecraft:diamond face=up
+count verb=use main=minecraft:diamond\*1 off=empty == 2
+> cdevtest inv 285452 -60 30004
+expect verb=inv via=\S+ slots=12 filled=2
+> fill 285440 -60 30000 285471 -60 30031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## EF-56 | Durian foods no longer give Suspicious Smell
+@group A
+@commands `/cdevtest food` on baked durian, durian pie, jello and jelly; a bot eats jelly bread with durian jelly; `effect give` of the effect
+@pass no food lists `fruitsdelight:suspicious_smell`; the bot does not get it from the bread nor from the command
+@fails effect_swaps.js (Creative Delight), FruitsDelightRemovedEffectsMixin, [effects] removed in creativecommon-common.toml
+@from effects #27
+@family server/player/food
+@feature effects
+@code development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/effect_swaps.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/fruitsdelight/FruitsDelightRemovedEffectsMixin.java
+pace 0.4
+> forceload add 285480 30000 285511 30031
+sleep 3
+> cdevtest food fruitsdelight:baked_durian
+> cdevtest food fruitsdelight:durian_pie
+> cdevtest food fruitsdelight:durian_jello
+> cdevtest food fruitsdelight:durian_jelly
+count verb=food item=fruitsdelight:(baked_durian|durian_pie|durian_jello|durian_jelly)\S* food=true == 4
+> pbot spawn ef56 285496.5 -60 30016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ef56 30
+> clear ef56
+> effect clear ef56
+> pbot hunger ef56 6
+> item replace entity ef56 hotbar.0 with fruitsdelight:jelly_bread{JellyEffectRoot:["DURIAN"]}
+> pbot inv ef56 select 0
+> pbot eat ef56 main
+waitlog verb=pbot\.\S+ bot=ef56 .*end=finish 30
+> cdevtest player ef56
+expect verb=player name=ef56 .*main=(?!fruitsdelight)
+> effect give ef56 fruitsdelight:suspicious_smell 60 0
+sleep 1
+> cdevtest player ef56
+> data get entity ef56 ActiveEffects
+reject effects=\S*fruitsdelight:suspicious_smell
+> pbot remove ef56
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## EF-57 | Steady: cobwebs, soul sand and honey do not slow its holder; without it they do
+@group A
+@commands two pigs fall through 14 layers of cobweb, one with Steady; two bots walk 14 blocks of soul sand, one with Steady
+@pass the Steady pig stands on the ground after 4 s with 10 health, the other still hangs in the webs; the Steady bot walks at normal speed (about 0.2 blocks a tick), the other clearly slower
+@fails SteadyMoveMixin (makeStuckInBlock), SteadyBlockSpeedMixin (speed factor). Webs and soul sand also pass through Creative Atmosphere (BlockRunner, pass-through tiers): its Steady part is build step 6, before that this row may fail there
+@from food-tuning #68
+@family server/entities/effects
+@feature effects
+@odds the walking half compares bot speeds and was never tried; judge the two `speed_bpt` values against each other
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/SteadyRules.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/SteadyMath.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SteadyMoveMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SteadyBlockSpeedMixin.java
+pace 0.3
+> forceload add 285520 30000 285551 30031
+sleep 3
+> fill 285524 -60 30004 285526 -47 30006 minecraft:cobweb
+> fill 285524 -45 30004 285526 -45 30006 minecraft:stone
+> summon minecraft:pig 285525.5 -44 30005.5 {Tags:["ef57a"],PersistenceRequired:1b}
+> fill 285532 -60 30004 285534 -47 30006 minecraft:cobweb
+> fill 285532 -45 30004 285534 -45 30006 minecraft:stone
+> summon minecraft:pig 285533.5 -44 30005.5 {Tags:["ef57b"],PersistenceRequired:1b}
+> effect give @e[tag=ef57a] fruitsdelight:astringent 120 0
+sleep 1
+> fill 285524 -45 30004 285526 -45 30006 minecraft:air
+> fill 285532 -45 30004 285534 -45 30006 minecraft:air
+sleep 4
+> execute if entity @e[tag=ef57a,x=285520,y=-61,z=30000,dx=12,dy=2,dz=12] run say EF57 STEADY-DOWN
+> execute if entity @e[tag=ef57b,x=285528,y=-57,z=30000,dx=12,dy=16,dz=12] run say EF57 PLAIN-HANGS
+> data get entity @e[tag=ef57a,limit=1] Health
+expect \] EF57 STEADY-DOWN$
+expect \] EF57 PLAIN-HANGS$
+expect has the following entity data: 10\.0f$
+> kill @e[tag=ef57a]
+> kill @e[tag=ef57b]
+> fill 285520 -60 30000 285551 -44 30031 minecraft:air
+> fill 285524 -61 30016 285544 -61 30022 minecraft:soul_sand
+> pbot spawn ef57s 285526.5 -60 30017.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ef57s 30
+> clear ef57s
+> effect clear ef57s
+> pbot spawn ef57p 285526.5 -60 30021.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ef57p 30
+> clear ef57p
+> effect clear ef57p
+> effect give ef57s fruitsdelight:astringent 120 0
+> pbot moveto ef57s 285541 30017 walk 400
+waitlog verb=pbot\.moveto bot=ef57s end=reached 30
+> pbot moveto ef57p 285541 30021 walk 400
+waitlog verb=pbot\.moveto bot=ef57p end=reached 30
+expect verb=pbot\.moveto bot=ef57s end=reached .*speed_bpt=0\.(1[7-9]|2)
+expect verb=pbot\.moveto bot=ef57p end=reached .*speed_bpt=0\.(0|1[0-5])
+look the two `speed_bpt` values: the Steady bot is about twice as fast on soul sand
+> pbot remove ef57s
+> pbot remove ef57p
+> fill 285520 -61 30000 285551 -61 30031 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## RC-201 | Recipes of step 3a: engines, cart wheel, plow, backpack, saddle, leather horse armor
+@group A
+@commands `/cdevtest rdetail` and `makes` on each; the hardened leather tag
+@pass steam locomotive and tug take the blackstone blast furnace; the wheel is 4 sticks and 4 iron plates (and an Engineer's Workbench blueprint makes 2), the plow has an iron plate; backpack, saddle and leather horse armor take hardened or ersatz leather, no plain leather
+@fails transport.js (Creative Engineering), leather.js and equipmenttags.js (Creative Equipment)
+@from recipes/engineering #1, recipes/engineering #4, gear/tuning #8
+@family server/data/gear
+@feature recipes_engineering
+@code kubejs/data/creativeengineering/kubejs/engineering/transport.js kubejs/data/creativeequipment/kubejs/equipment/leather.js kubejs/data/creativeequipment/kubejs/tags/equipmenttags.js
+pace 0.5
+> cdevtest rdetail littlelogistics:steam_locomotive
+> cdevtest rdetail littlelogistics:tug
+count verb=rdetail id=littlelogistics:(steam_locomotive|tug) serializer=\S+ result=\S+ ingredients=\S*nethersdelight:blackstone_blast_furnace == 2
+reject verb=rdetail id=littlelogistics:(steam_locomotive|tug) .*minecraft:(blast_)?furnace\b
+> cdevtest makes astikorcarts:wheel
+expect verb=makes id=\S+ result=astikorcarts:wheel\*1 serializer=\S*shaped
+expect verb=makes id=\S+ result=astikorcarts:wheel\*2 serializer=immersiveengineering:blueprint
+> cdevtest rdetail astikorcarts:plow
+expect verb=rdetail id=astikorcarts:plow serializer=\S+ result=astikorcarts:plow\*1 ingredients=\S*(iron_sheet|plate_iron)
+> cdevtest tag item forge:leather/hardened
+expect verb=tag kind=item tag=forge:leather/hardened n=2 ids=immersiveengineering:ersatz_leather,wardrobe:hardened_leather
+> cdevtest makes sophisticatedbackpacks:backpack
+expect verb=makes id=\S+ result="?sophisticatedbackpacks:backpack\*1.* serializer=sophisticatedbackpacks:basic_backpack
+reject verb=makes id=sophisticatedbackpacks:backpack result
+> cdevtest makes minecraft:saddle
+> cdevtest makes minecraft:leather_horse_armor
+reject verb=makes id=minecraft:leather_horse_armor
+> cdevtest rdetail creativeequipment:
+count verb=rdetail id=creativeequipment:\S+ serializer=\S+ result="?(sophisticatedbackpacks:backpack|minecraft:saddle|minecraft:leather_horse_armor)\*1.* ingredients=\S*hardened_leather == 3
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-19 | Tips in chat: one a minute of play when set so, none after `/playersettings tips off`
+@group A
+@commands [chat_tips] minutes set to 1 in the running server; a bot online for 75 s; the bot turns its tips off, 75 s more; replies of `/playersettings tips`; the tip lines read from debug.log
+@pass the boot log counts the pack's own tips; the bot gets a tip within 75 s, none after `off`; the replies name the minutes and the command to undo it
+@fails ChatTips (Creative Common); no line at all with an `on` reply: the debug log is off on this server (a batch fault), or the config edit was not picked up (`creativecommon-common.toml reloaded`)
+@from ui/loadingtips #2
+@family server/player/interface
+@feature loading_tips
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/loadingtips/ChatTips.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/loadingtips/TipFiles.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/playersettings/PlayerSettings.java
+pace 0.5
+bootexpect Chat tips: [1-9]\d* own tips of [1-9]\d* tips from \d+ files
+> forceload add 285560 30000 285591 30031
+sleep 3
+> pbot spawn ltp19 285576.5 -60 30016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ltp19 30
+> clear ltp19
+> effect clear ltp19
+> execute as ltp19 run playersettings tips
+expect You get a tip in chat every 20 minutes of play\. /playersettings tips off stops them\.
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-common.toml chat_tips minutes 1
+waitlog \[creativecommon\] creativecommon-common\.toml reloaded 20
+sleep 2
+> execute as ltp19 run playersettings tips on
+expect You get a tip in chat every 1 minutes of play\.
+sleep 75
+shell n=$(grep -c "Chat tips: .* to ltp19" logs/debug.log); echo "tips $n" | tee ltp19.txt; [ "$n" -ge 1 ]
+> execute as ltp19 run playersettings tips off
+expect You get no tips in chat\. /playersettings tips on brings them back\.
+sleep 75
+shell n=$(grep -c "Chat tips: .* to ltp19" logs/debug.log); echo "tips $n, before off: $(cat ltp19.txt)"; m=$(sed "s/tips //" ltp19.txt); [ "$n" -le $((m+1)) ]
+look the second count is the first one (one more only when a tip came between the count and `off`)
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-common.toml chat_tips minutes 20
+> pbot remove ltp19
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-20 | Tips in chat: the player's switch survives death and logout; the world switch wins
+@group A
+@commands a bot turns its tips off, dies, leaves and joins; then [chat_tips] enabled false, asked with tips on; config put back
+@pass still off after death and after rejoining; with the world switch off the reply says so even after `tips on`; on again when the switch is back
+@fails ChatTips.data (persisted player data); [chat_tips] enabled read once instead of live
+@from ui/loadingtips #2
+@family server/player/interface
+@feature loading_tips
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/loadingtips/ChatTips.java
+pace 0.5
+> forceload add 285600 30000 285631 30031
+sleep 3
+> pbot spawn ltp20 285616.5 -60 30016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ltp20 30
+> clear ltp20
+> effect clear ltp20
+> execute as ltp20 run playersettings tips off
+> kill ltp20
+sleep 4
+> execute as ltp20 run playersettings tips
+> pbot remove ltp20
+sleep 2
+> pbot spawn ltp20 285616.5 -60 30016.5 minecraft:overworld survival
+sleep 4
+> execute as ltp20 run playersettings tips
+count You get no tips in chat\. >= 3
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-common.toml chat_tips enabled false
+waitlog \[creativecommon\] creativecommon-common\.toml reloaded 20
+sleep 2
+> execute as ltp20 run playersettings tips on
+expect Tips in chat are turned off for this world\.
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-common.toml chat_tips enabled true
+waitlog \[creativecommon\] creativecommon-common\.toml reloaded 20
+sleep 2
+> execute as ltp20 run playersettings tips
+expect You get a tip in chat every 20 minutes of play\.
+> pbot remove ltp20
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
