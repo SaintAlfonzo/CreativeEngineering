@@ -51,7 +51,7 @@ ServerEvents.tags('item', e => {
 		i.chicken_salad, i.chicken_sandwich_with_egg_and_tomato, i.cooked_rice_with_beef, i.cooked_rice_with_chicken_cuts,
 		i.cooked_rice_with_porkchop, i.creamy_pasta_with_chicken_cuts, i.creamy_pasta_with_ham, i.diced_potatoes_with_beef,
 		i.diced_potatoes_with_chicken_cuts, i.diced_potatoes_with_porkchop, i.egg_with_bacon_sandwich,
-		i.hamburger_with_egg, i.loaded_hamburger, i.porkchop_sandwich, i.simple_hamburger, i.steak_sandwich,
+		i.hamburger_with_egg, i.porkchop_sandwich, i.simple_hamburger, i.steak_sandwich,
 		// oceanic_delight
 		i.caviar_toast, i.fish_egg_noodle_soup, i.fish_egg_roll, i.fish_egg_roll_slice, i.fried_shrimp, i.globular_rice,
 		i.pasta_with_eyeball, i.seafood_skewer, i.shrimp_chips, i.shrimp_rice, i.shrimp_roll, i.shrimp_stew,

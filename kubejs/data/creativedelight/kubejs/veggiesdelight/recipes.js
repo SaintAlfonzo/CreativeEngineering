@@ -113,15 +113,7 @@ ServerEvents.recipes(e => {
 			R.fdCutting(i.cave_carrot, i.any_knife, Item.of(fd.veggie_vegetarian_patty, 2), e, 'raw_veggie_patty_from_cave_carrot')
 			R.fdCutting(i.baked_cave_carrot, i.any_knife, Item.of(fd.veggie_cooked_vegetarian_patty, 2), e, 'cooked_veggie_patty_from_baked_cave_carrot')
 		}
-		// Burger rule (creativedelight/recipes.js): shaped, toppings on top, patty in the middle, bread at the bottom,
-		// plus one assembly. Started on the patty, as the egg burger: assemblies on bread need a first step of their own.
-		R.remove({ id: 'veggiesdelight:vegetarian_burger' }, e)
-		// The patty slot takes tofu too (#creativedelight:veggie_patty, TODO dishes/ingredients #17; creativedelight/patties.js)
-		F.burgerAssemble(['C T', ' P ', ' B '], { C: i.cabbage, T: i.tomato, P: i.t_veggie_patty, B: i.t_bread },
-			fd.sandwich_burger_vegetarian, [i.cabbage, i.tomato, i.t_bread], i.t_veggie_patty)
-		// VD's shapeless More Delight burgers on its patty go; the patty is in their shaped recipes and assemblies instead
-		;['simple_hamburger', 'hamburger_with_egg', 'loaded_hamburger'].forEach(b =>
-			R.remove({ id: 'veggiesdelight:compat/moredelight/' + b }, e))
+		// The Vegetarian Burger and the Zucchini Sandwich: creativedelight/sandwiches.js
 
 		//######################### Turnip mutton skewer #########################
 		// Raw skewer, cooking, heatless craft and assembly: barbequesdelight/skewers.js (F.skewer, plan_meals_rolls_bbq.md C4)
@@ -131,10 +123,12 @@ ServerEvents.recipes(e => {
 		R.remove({ output: fd.feast_stuffed_bellpeppers }, e)
 		R.remove({ output: i.stuffed_bellpepper }, e)
 
-		//######################### Sweet potato dough ######################### Dough-for-bread rule (owner, TODO
-		// baking/baked-goods #17, #31): like every plain dough it bakes into bread only in the oven on a baking sheet
-		// (#forge:dough, farmersdelight/recipes.js); VD's furnace, smoker and campfire bread go.
+		//######################### Sweet potato and potato dough ######################### Every dough cooks into its bread
+		// in the furnace, smoker and campfire (owner, breads-and-dough #3; overrules baking/baked-goods #31), and in the oven
+		// (#forge:dough, farmersdelight/recipes.js). VD's own three recipes give way to the family's.
 		;['smelting', 'smoking', 'campfire_cooking'].forEach(t => R.remove({ id: 'veggiesdelight:bread_from_' + t }, e))
+		F.breadCook(i.sweet_potato_dough, i.minecraft_bread)
+		F.breadCook(i.potato_dough, i.minecraft_bread)
 
 		//######################### Mashed Sweet Potatoes #########################
 		// Mashed family (TODO merges/dishes #2, M2): Veggies Delight's is Mashed Sweet Potatoes (client.js) and takes only

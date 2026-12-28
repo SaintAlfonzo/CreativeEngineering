@@ -57,7 +57,7 @@ INGREDIENTS = {
 	# dough and bases
 	'create:dough': 'dough_wheat', 'creativedelight:cookie_dough': 'dough_cookie',
 	'create_confectionery:gingerdough': 'dough_ginger', 'pneumaticcraft:sourdough': 'dough_sourdough',
-	'create_factory:uncooked_waffle': 'dough_waffle', 'create_factory:cake_paste': 'dough_cake_paste',
+	'create_factory:uncooked_waffle': 'dough_waffle',
 	'createaddition:cake_base': 'dough_cake_base', 'createaddition:cake_base_baked': 'cake_cooked_base',
 	# eggs
 	'minecraft:egg': 'egg_chicken', 'minecraft:turtle_egg': 'egg_turtle', 'untitledduckmod:duck_egg': 'egg_duck',

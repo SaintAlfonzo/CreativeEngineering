@@ -36,12 +36,15 @@ ServerEvents.recipes(e => {
 
 		//######################### Taco #########################
 		// One taco recipe (TODO dishes/meals #51): Corn Delight's took an onion, Veggies Delight's a roasted red, green or
-		// yellow bell pepper; the one recipe takes an onion or any roasted bell pepper (9 colors). No roasted onion
+		// yellow bell pepper; the one recipe takes an onion (or pickled onion) or any
+		// roasted bell pepper (9 colors). No roasted onion
 		// item exists in the pack.
 		R.remove({ id: 'corn_delight:taco' }, e)
 		R.remove({ id: 'veggiesdelight:compat/corndelight/taco' }, e)
-		R.shapeless(i.taco, [i.t_tortilla, i.salad_ingredients, [i.onion, i.t_roasted_bell_pepper],
-			[i.cooked_chicken, i.cooked_pork, i.cooked_beef, i.cooked_mutton]], e, 'taco')
+		// Salad in the middle (breads-and-dough #5): with the meat there the grid would be the Mutton Wrap's, mirrored.
+		// The assembly starts on the onion or pepper, no other wrap's first step.
+		global.CD.food(e).wrapAssemble([i.salad_ingredients, [i.cooked_chicken, i.cooked_pork, i.cooked_beef, i.cooked_mutton],
+			[i.t_onion_any, i.t_roasted_bell_pepper]], i.taco, { first: 2 })
 
 		//######################### Cornbread stuffing #########################
 		// One recipe (TODO merges/dishes #12): Corn Delight's took a baked potato, Veggies Delight's a baked sweet potato;

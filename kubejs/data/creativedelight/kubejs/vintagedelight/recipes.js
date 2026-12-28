@@ -121,10 +121,14 @@ ServerEvents.recipes(e => {
 		// Rows below: Creative Delight members #3.
 
 		//######################### Bread #########################
-		// Oat dough is a #forge:dough: no furnace, smoker or campfire bread (its 3 raw oats -> bread craft stays, as wheat). It bakes
-		// into bread in the oven like every dough (farmersdelight/recipes.js "Bread from dough").
+		// Oat Dough and Veggie Dough cook into plain bread in the furnace, smoker and campfire (breads-and-dough #3; the
+		// family's times replace the port's two recipes); oat dough also bakes in the oven like every #forge:dough
+		// (farmersdelight/recipes.js "Bread from dough"). Its 3 raw oats -> bread craft stays, as wheat.
+		var F = global.CD.food(e)
 		R.remove({ id: 'vintagedelight:bread_from_smelting' }, e)
 		R.remove({ id: 'vintagedelight:bread_from_smoking' }, e)
+		F.breadCook(i.oat_dough, i.minecraft_bread)
+		F.breadCook(i.cucumber_dough, i.minecraft_bread)
 
 		//######################### Veggie Noodles #########################
 		// The cucumber noodles are Veggie Noodles (client namechanges.js; TODO dishes/meals #43): the cucumber dough
@@ -136,29 +140,6 @@ ServerEvents.recipes(e => {
 		// A craft beside the Pickling Jar recipe (TODO dishes/meals #22): 3 raw oats, a fruit slice, a berry, milk, bowl
 		R.shapeless(i.overnight_oats, [i.raw_oats, i.raw_oats, i.raw_oats, i.t_fruit_salad_slice, i.t_berries, i.milk, i.bowl], e, 'overnight_oats')
 
-		//######################### Burgers #########################
-		// The pack's burger rule (creativedelight/recipes.js): shaped, any #forge:bread, cheese never milk; the assembly is the only
-		// automation. Pattern: toppings on top, patty in the middle, bread at the bottom.
-		;[
-			'vintagedelight:cheese_burger', 'vintagedelight:deluxe_burger',
-			'veggiesdelight:compat/vintagedelight/cheese_burger', 'veggiesdelight:compat/vintagedelight/deluxe_burger',
-		].forEach(id => R.remove({ id: id }, e))
-		// Vintage Delight's two burgers (vintage_delight.md 4 step 9): its cheese slice, so neither grid matches Delightful's
-		// cheeseburgers (wedges) while both lines ship; beef or Veggies Delight's veggie patty (Veggies' compat versions).
-		// The assemblies start on the slice; the deluxe one on the patty, like the egg burger
-		var vtdPatty = [i.beef_patty, i.cooked_vegetarian_patty]
-		;[
-			// [key, pattern, keys, assembly base, deploy steps in order]
-			['cheese_burger', ['STO', 'CP ', ' B '], { S: i.salad_ingredients, T: i.tomato, O: i.onion, C: i.cheese_slice, P: vtdPatty, B: i.t_bread },
-				i.t_bread, [i.cheese_slice, vtdPatty, i.salad_ingredients, i.tomato, i.onion]],
-			['deluxe_burger', ['STO', 'APE', 'CB '], { S: i.salad_ingredients, T: i.tomato, O: i.onion, A: i.cooked_bacon, P: vtdPatty, E: i.cooked_eggs, C: i.cheese_slice, B: i.t_bread },
-				i.beef_patty, [i.cheese_slice, i.cooked_eggs, i.cooked_bacon, i.salad_ingredients, i.tomato, i.onion, i.t_bread]],
-		].forEach(([key, pattern, keys, base, steps]) => {
-			R.shaped(i[key], pattern, keys, e, key + '_manual_only')
-			var inc = R.incomplete(key)
-			R.createSequencedAssembly(i[key], base,
-				steps.map(s => e.recipes.create.deploying(inc, [inc, Ingredient.of(s)])),
-				[key], e, key + '_sequenced_assembly', 1)
-		})
+		// Its two burgers and the Nut Mash and Jam Sandwich: creativedelight/sandwiches.js
 	})
 })

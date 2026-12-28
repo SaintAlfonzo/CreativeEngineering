@@ -12,10 +12,9 @@ ServerEvents.recipes(e => {
 	global.CD.recipes(() => {
 
 		//######################### Any egg #########################
-		// Create echo cake base and Create Factory cake paste took only the vanilla egg; any egg works (TODO
-		// food/types-and-tuning #6: #forge:eggs holds turtle and parrot eggs). Fried egg and dread nog keep theirs.
+		// Create echo cake base took only the vanilla egg; any egg works (TODO food/types-and-tuning #6: #forge:eggs holds
+		// turtle and parrot eggs). Fried egg and dread nog keep theirs.
 		if (global.has('create_deep_dark')) R.replaceInput({ id: 'create_deep_dark:compacting_echo_cake_base' }, i.minecraft_egg, i.eggs, e)
-		if (global.has('create_factory')) R.replaceInput({ id: 'create_factory:cake_paste' }, i.minecraft_egg, i.eggs, e)
 
 		//######################### Bread rolls ####################
 		// Sweet roll and the Create Factory rolls took only vanilla bread; any bread works (creativedelight/bread_tags.js)
@@ -78,8 +77,11 @@ ServerEvents.recipes(e => {
 
 		//######################### Waffles #########################
 		// Create Factory's Uncooked Waffle: any dough hammered (Engineer's Hammer on the cutting board, or in the grid),
-		// or pressed (baking/baked-goods #36). The cake paste press and the smoker bake stay.
+		// or pressed (baking/baked-goods #36). The smoker bake stays. Cake Paste is a removed item (breads-and-dough #1;
+		// CD startup create_factory/factory_items.js): its mixing and its press into the waffle go.
 		if (global.has('create_factory')) {
+			R.remove({ id: 'create_factory:cake_paste' }, e)
+			R.remove({ id: 'create_factory:uncooked_waffle' }, e)
 			R.hammering(i.uncooked_waffle, i.any_dough, e, 'uncooked_waffle')
 			R.createPressing(i.uncooked_waffle, i.any_dough, e, 'uncooked_waffle_from_dough')
 		}

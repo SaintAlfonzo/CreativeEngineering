@@ -20,6 +20,19 @@ ServerEvents.recipes(e => {
 		F.mealCraft([i.t_cooked_kangaroo, i.t_cooked_kangaroo, i.pasta, i.tomato_sauce], i.kangaroo_pasta)
 		F.mealCraft([i.lobster_tail_cooked, i.lobster_tail_cooked, i.pasta, i.tomato_sauce], i.lobster_pasta)
 
+		//######################### Bruschetta #########################
+		// An open toast takes toast, not any bread (breads-and-dough #4, R9). Removed and re-added, as the pack-wide any-bread
+		// swap (creativedelight/bread_recipes.js) would widen the mod's recipe.
+		if (global.has('moredelight')) {
+			R.remove({ id: 'alexsdelight:gongylidia_bruschetta' }, e)
+			R.shapeless(Item.of(i.gongylidia_bruschetta, 2), [i.toast, i.salad_ingredients, i.tomato, i.gongylidia, i.fish_oil], e,
+				'gongylidia_bruschetta')
+		}
+
+		//######################### Salad #########################
+		// Nothing is cooked, so a pickled onion does too (dishes/meals #29)
+		R.replaceInput({ id: 'alexsdelight:maggot_salad_recipe' }, i.onion, i.t_onion_any, e)
+
 		//######################### Protein #########################
 		//Fish
 		// Fish slice family (CD.FOOD: 6 slices and a bone meal; Alex's Delight: 2), replacing the mod's cut

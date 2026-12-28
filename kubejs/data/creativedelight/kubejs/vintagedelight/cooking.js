@@ -13,28 +13,19 @@ ServerEvents.recipes(e => {
 	global.CD.recipes(() => {
 
 		// Vintage Delight (feature_writeup/vintage_delight.md 4 step 9), by the pack's rules (farmersdelight/recipes.js "Meals"). Grid meals re-id'd manual only;
-		// the stuffed burrito is a wrap on a tortilla (its ghost pepper, or a roasted bell pepper as Veggies Delight's compat
-		// version), the assembly starting on the pepper. Heatless routes for its pot meals: cheese pasta, pad thai, pickle
+		// the stuffed burrito is a wrap on a tortilla (any patty; its ghost pepper, or a roasted bell pepper as Veggies
+		// Delight's compat version). Heatless routes for its pot meals: cheese pasta, pad thai, pickle
 		// soup. Not given one: oatmeal (oats have no cooked form), ghostly chili (Nether, as blazing chili), the jams, curds
-		// and nut milk (cooked preserves and a drink). Burgers are in "Burgers"; the oatmeal cookie bakes (baking.js).
-		;['vintagedelight:pb_j', 'vintagedelight:cucumber_salad', 'vintagedelight:stuffed_burrito',
+		// and nut milk (cooked preserves and a drink). Burgers and the pb_j are in creativedelight/sandwiches.js; the oatmeal cookie bakes (baking.js).
+		;['vintagedelight:cucumber_salad', 'vintagedelight:stuffed_burrito',
 			'veggiesdelight:compat/vintagedelight/stuffed_burrito'].forEach(id => R.remove({ id: id }, e))
-		// Nut Mash and Jam Sandwich (merges/dishes #7): any bread, any jam, a nut mash jar (the jars come back empty)
-		R.shapeless(i.pb_j, [i.t_bread, i.nut_mash_jar, i.t_forge_jams], e, 'pb_j_manual_only')   // any jam (dishes/jams #3)
 		// Cucumber salad: each pickled slot also takes a pickle (TODO dishes/meals #60); the raw cucumber stays
 		R.shapeless(i.cucumber_salad, [i.salad_ingredients, [i.pickled_beetroot, i.pickle], [i.pickled_onion, i.pickle], i.cucumber, i.bowl], e, 'cucumber_salad_manual_only')
 		if (R.tagFilled(i.t_tortilla)) {
 			var VTD_BURRITO_PEPPER = [i.ghost_pepper, i.t_roasted_bell_pepper]
-			R.shapeless(i.stuffed_burrito, [i.t_tortilla, i.beef_patty, i.salad_ingredients, i.tomato, i.any_cheese, VTD_BURRITO_PEPPER], e,
-				'stuffed_burrito_manual_only')
-			var incBurrito = R.incomplete('stuffed_burrito')
-			R.createSequencedAssembly(i.stuffed_burrito, i.t_tortilla, [
-				e.recipes.create.deploying(incBurrito, [incBurrito, VTD_BURRITO_PEPPER]),
-				e.recipes.create.deploying(incBurrito, [incBurrito, i.beef_patty]),
-				e.recipes.create.deploying(incBurrito, [incBurrito, i.any_cheese]),
-				e.recipes.create.deploying(incBurrito, [incBurrito, i.salad_ingredients]),
-				e.recipes.create.deploying(incBurrito, [incBurrito, i.tomato])
-			], ['stuffed_burrito'], e, 'stuffed_burrito_sequenced_assembly', 1)
+			// Cheese first in the assembly: the taco starts on its onion or roasted bell pepper
+			global.CD.food(e).wrapAssemble([i.t_patty, i.salad_ingredients, i.tomato, i.any_cheese, VTD_BURRITO_PEPPER],
+				i.stuffed_burrito, { first: 3 })
 		}
 		R.shapeless(i.cheese_pasta, [i.pasta, i.any_cheese, i.any_cheese, i.any_cheese, i.bowl], e, 'cheese_pasta_cooked_manual_only')
 		R.shapeless(i.pad_thai, [i.pasta, i.ghost_pepper, Item.of(i.chicken_cuts_cooked, 2), i.nut_mash_jar, i.roasted_peanut, i.bowl], e,

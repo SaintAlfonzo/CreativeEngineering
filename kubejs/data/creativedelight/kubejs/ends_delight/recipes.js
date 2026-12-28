@@ -27,6 +27,8 @@ ServerEvents.recipes(e => {
 		// Delight's inky cap, morel and truffle). Ender Noodle already takes either fungus or either mushroom: unchanged.
 		;['ends_delight:food/assorted_salad', 'ends_delight:food/roasted_dragon_steak', 'ends_delight:food/dragon_leg_with_sauce_block']
 			.forEach(id => R.replaceInput({ id: id }, i.crimson_fungus, i.t_cookable_fungi, e))
+		// Any onion, raw, cooked or sliced: all its other parts are cooked (dishes/meals #29)
+		R.replaceInput({ id: 'ends_delight:food/grilled_shulker_block' }, i.onion, i.t_onion_any, e)
 
 		// Chorus crate: one unpack route for both crates (#forge:storage_blocks/chorus_fruit, endersdelight/recipes.js)
 		R.remove({ id: 'ends_delight:chorus_fruit_crate_to_chorus_fruit' }, e)

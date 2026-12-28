@@ -23,4 +23,6 @@ ServerEvents.tags('item', e => {
 	// one garlic bread would come back as four.
 	t.add(e, i.t_sliceable_bread, [i.t_bread_loaf].concat([i.banana_bread, i.cantaloupe_bread, i.nether_wart_sourdough]
 		.filter(id => global.has(id))))
+	// The loaf side of the sandwich family (breads-and-dough #4, sandwiches.js): every sliceable loaf, and garlic bread
+	t.add(e, i.t_sandwich_loaf, [i.t_sliceable_bread].concat(global.has(i.garlic_bread) ? [i.garlic_bread] : []))
 })

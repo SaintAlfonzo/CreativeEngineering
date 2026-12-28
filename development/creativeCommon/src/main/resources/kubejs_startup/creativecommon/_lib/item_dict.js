@@ -2508,6 +2508,9 @@ i.potato = '#forge:crops/potato';
 i.beetroot = '#forge:crops/beetroot';
 i.onion = '#forge:crops/onion';
 i.t_crops_garlic = '#forge:crops/garlic';
+// raw or pickled, for crafts that cook nothing (dishes/meals #29; CD creativedelight/tags.js)
+i.t_onion_any = '#creativedelight:onion_any';
+i.t_garlic_any = '#creativedelight:garlic_any';
 i.tomato = '#forge:crops/tomato';
 i.rice = '#forge:crops/rice';
 i.mushrooms = '#forge:mushrooms';
@@ -2614,6 +2617,11 @@ i.cooked_salmon = '#forge:cooked_fishes/salmon';
 i.raw_fish = '#forge:raw_fishes';
 i.cooked_fish = '#forge:cooked_fishes';
 i.t_cooked_kangaroo = '#alexsdelight:cooked_kangaroo';
+i.t_cooked_bunfungus = '#alexsdelight:cooked_bunfungus';
+i.t_cooked_squid = '#forge:foods/cooked_squid';
+i.t_raw_insect_meat = '#miners_delight:raw_insect_meat';
+i.t_cooked_insect_meat = '#miners_delight:cooked_insect_meat';
+i.t_baked_cave_carrot = '#miners_delight:baked_cave_carrot';   // Baked Cave Carrot and Cave Carrot Patty
 i.t_cooked_duck = '#forge:cooked_duck';
 i.t_raw_duck = '#forge:raw_duck';
 // any bread: loaves, flavored breads, bread slices and plain toast (creativeengineering/bread_tags.js in Creative Delight).
@@ -2623,6 +2631,10 @@ i.t_bread = '#forge:bread';
 i.t_bread_loaf = '#creativedelight:bread_loaves';
 // every loaf the Cutting Board slices into bread slices (dish-merges #3)
 i.t_sliceable_bread = '#creativedelight:sliceable_bread';
+// sandwich family (breads-and-dough #4; CD F.sandwich): one loaf, or two slices or toast. Loaves: every sliceable one and
+// garlic bread; slices: Bread Slice and Toast
+i.t_sandwich_loaf = '#creativedelight:sandwich_loaf';
+i.t_bread_slices = '#forge:bread_slices';
 i.t_corncobs = '#creativedelight:corncobs';               // Corncob, and Corn Husk where Hearth and Harvest is in (merges/dishes #15)
 i.t_tortilla = '#forge:tortilla';
 i.t_can_be_salted = '#salt:can_be_salted';  // The Salt's Salting craft takes any food in it (food/seasoning #1)
@@ -2637,7 +2649,7 @@ i.t_sliced_potatoes = '#forge:sliced_potatoes';
 i.t_vegetables_sweet_potato = '#forge:vegetables/sweet_potato';  // Veggies Delight's; the sliced sweet potato joins it as Rustic's slices join #forge:vegetables/potato
 // pack tags for meals (cookingtags.js, TODO dishes/meals #1, #2)
 i.t_soup_veggie_cooked = '#creativedelight:soup_veggie_cooked';
-i.t_patty = '#creativedelight:patty';   // any cooked patty: Farmer's beef, Veggies' vegetarian, Miner's vegan (CD creativeengineering/patties.js)
+i.t_patty = '#creativedelight:patty';   // any cooked patty: beef, bison, Veggies' veggie, Miner's cave carrot (CD creativedelight/patties.js)
 i.t_roasted_bell_pepper = '#creativedelight:roasted_bell_pepper';   // Rustic's 9 colors with Creative Delight (3 before) (Veggies Delight's smoked pepper inputs)
 // Rustic Delight 1.7.0 ids (Creative Delight member, feature_writeup/rustic_delight.md 5): only registered once the
 // Creative Delight jar replaces the 1.3.0 jar, so only Creative Delight's scripts use them.

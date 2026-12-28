@@ -28,6 +28,9 @@ ServerEvents.recipes(e => {
 		// Served from a whole Cantaloupe (the pot's container slot), placed as a feast of 4
 		R.fdCooking([i.rice, i.cooked_mutton, i.onion, i.t_berries, i.t_edible_seeds], i.stuffed_cantaloupe_block, e, 'stuffed_cantaloupe', 0.35, 400, i.cantaloupe)
 
+		// Crab Rangoon took wheat dough only; any dough (breads-and-dough #2)
+		R.replaceInput({ id: 'delightful:food/crab_rangoon' }, i.dough, i.any_dough, e)
+
 		//######################### Field salad #########################
 		// (TODO dishes/meals #39) Upstream: 2 salad ingredients, cactus steak, carrot, salmonberries, acorn, bowl. Each
 		// slot takes a set (delightful/tags.js): any berry; carrot, onion, beetroot, corn or turnip; acorn or peanut;

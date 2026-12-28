@@ -40,11 +40,23 @@ ServerEvents.recipes(e => {
 			R.remove({ output: t }, e)
 			R.remove({ input: t }, e)
 		})
-		// Cave Hamburger (members #38): the removal above also took upstream's recipe. Same shape as upstream (bread,
-		// crunchy bar or vegan patty, smoked bat wing, two of baked tentacles or brown mushroom); calamari replaces the
-		// baked tentacles in both slots.
-		var caveFilling = global.CD.on('rusticdelight') ? Ingredient.of([i.calamari, i.brown_mushroom]) : i.brown_mushroom
-		R.shapeless(i.cave_hamburger, [i.t_bread, Ingredient.of([i.crunchy_bar, i.vegan_patty]), i.smoked_bat_wing,
-			caveFilling, caveFilling], e, 'cave_hamburger')
+		// Its burgers and sandwiches, the Cave Hamburger too (the removal above took upstream's recipe):
+		// creativedelight/sandwiches.js
+
+		//######################### Wraps #########################
+		// A tortilla, not bread (breads-and-dough #5). Insect Wrap: insect meat or an onion with 2 arthropods or silverfish
+		// eggs, or with a crunchy bar (by hand only, one assembly a wrap).
+		if (R.tagFilled(i.t_tortilla)) {
+			;['insect_wrap', 'alt_insect_wrap', 'vegan_wrap'].forEach(id => R.remove({ id: 'miners_delight:' + id }, e))
+			var INSECT_OR_ONION = [i.t_onion_any, i.t_raw_insect_meat, i.t_cooked_insect_meat]
+			var INSECT_EXTRA = [i.arthropod, i.silverfish_eggs]
+			F.wrapAssemble([INSECT_OR_ONION, INSECT_EXTRA, INSECT_EXTRA], i.insect_wrap, { first: 1 })
+			F.wrapAssemble([i.crunchy_bar, INSECT_OR_ONION], i.insect_wrap, { tail: '_crunchy_bar', assembly: false })
+			F.wrapAssemble([i.t_baked_cave_carrot, i.t_onion_any], i.vegan_wrap)
+		}
+
+		//######################### Pickled onion #########################
+		// Vegan Steak and Potatoes cooks nothing, so a pickled onion does too (dishes/meals #29)
+		R.replaceInput({ id: 'miners_delight:vegan_steak_and_potatoes' }, i.onion, i.t_onion_any, e)
 	})
 })

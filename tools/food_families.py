@@ -383,7 +383,7 @@ def classify(r):
 	if has(n, 'rice cake', 'takoyaki', 'cabbage wrapped'):
 		return 'roll'
 	# Oven bases: made to be baked into a cake or cookie, not eaten as one
-	if has(n, 'pie crust') or p in ('cake_base', 'cake_base_baked', 'cake_paste', 'cookie_dough'):
+	if has(n, 'pie crust') or p in ('cake_base', 'cake_base_baked', 'cookie_dough'):
 		return 'ingredient/dough'
 	if has(n, 'pizza'):
 		return 'pizza/slice'

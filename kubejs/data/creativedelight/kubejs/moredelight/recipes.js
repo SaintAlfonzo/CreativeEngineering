@@ -29,6 +29,10 @@ ServerEvents.recipes(e => {
 		var bakedMash = [i.baked_potato, i.baked_potato_slices]
 		R.shapeless(i.mashed_potatoes, [bakedMash, bakedMash, bakedMash, i.milk, i.bowl], e, 'mashed_potatoes_cooked_manual_only')
 
+		//######################### Salads #########################
+		// Any onion, raw, cooked or sliced (dishes/meals #29)
+		R.replaceInput({ id: 'moredelight:chicken_salad' }, i.onion, i.t_onion_any, e)
+
 		//######################### Heatless meals #########################
 		// Pot meal rule (recipes_cooking.md 2.3): the grid route from cooked forms, one more main ingredient than the
 		// pot (sliced potatoes -> 2 baked potatoes; the tomato sauce's bowl is the dish's).

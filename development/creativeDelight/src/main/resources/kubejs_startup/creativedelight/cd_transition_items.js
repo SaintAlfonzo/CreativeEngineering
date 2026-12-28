@@ -77,7 +77,7 @@ StartupEvents.registry('item', e => {
 		['deluxe_cheeseburger'],
 		['simple_hamburger'],
 		['hamburger_with_egg'],
-		['loaded_hamburger'],
+		['loaded_hamburger'],                                        // merged into the Loaded Burger, kept registered for saves
 		['bison_burger'],
 		['kangaroo_burger'],
 		['cheese_burger'],                                           // Vintage Delight (vintage_delight.md 4 step 9)
@@ -109,6 +109,16 @@ StartupEvents.registry('item', e => {
 		['kebab_wrap'],                                               // Barbeque's Delight combos, dropped (skewers #1):
 		['kebab_sandwich'],                                           // kept registered for saves, hidden (removed_items.js)
 		['crawling_sandwich'],
+		// Every other sandwich and wrap (F.sandwich, F.wrapAssemble; breads-and-dough #4, #5). Hostile Delight's sprites are
+		// in its items/ folder, so they are named.
+		['bacon_sandwich'], ['chicken_sandwich'], ['egg_sandwich'], ['egg_with_bacon_sandwich'], ['porkchop_sandwich'],
+		['steak_sandwich'], ['tomato_sandwich'], ['chicken_sandwich_with_egg_and_tomato'], ['syrup_sandwich'], ['pb_j'],
+		['bunfungus_sandwich'], ['zucchini_sandwich'], ['squid_sandwich'], ['insect_sandwich'], ['cave_hamburger'],
+		['vegan_hamburger'],
+		['guardianburger',           'hostiledelight:items/guardburger'],
+		['guardiansandwich',         'hostiledelight:items/guardian_sandwich'],
+		['turtleeggsandwich',        'hostiledelight:items/turtle_egg_sandwich'],
+		['taco'], ['insect_wrap'], ['vegan_wrap'],
 		['steak_and_potatoes'],
 		['suspiciousbaconandaggs',       'hostiledelight:items/gren_bacon_and_eggs'],   // Green Eggs and Ham, CD hostiledelight/recipes.js
 		// Muffins on paper (F.muffinBake, baking/baked-goods #2): the muffin's own sprite

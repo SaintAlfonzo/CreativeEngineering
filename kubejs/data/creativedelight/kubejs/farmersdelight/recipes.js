@@ -16,12 +16,14 @@ ServerEvents.recipes(e => {
 		//######################### Bread ####################
 		// The roast chicken stuffing took only vanilla bread; any bread works (creativedelight/bread_tags.js)
 		R.replaceInput({ id: 'farmersdelight:roast_chicken_block' }, i.minecraft_bread, i.t_bread, e)
+		R.replaceInput({ id: 'farmersdelight:roast_chicken_block' }, i.onion, i.t_onion_any, e)
 
 		//######################### Bread from dough #########################
 		// A dough bakes into plain bread on a baking sheet, 1 / 3 / 6 at a time (TODO baking/baked-goods #31), only when it has
 		// no bread of its own. #forge:dough holds exactly those (Create, sweet potato, oat; sourdough and cucumber dough are not
 		// in it): a dough with its own bread must stay out of that tag and bake into that bread instead (sourdough: pneumaticcraft/recipes.js).
-		// The 3 flour grid craft stays; no furnace, smoker or campfire route.
+		// The 3 flour grid craft stays. Furnace, smoker and campfire take every dough too (breads-and-dough #3): Create's own
+		// recipes for its dough, one F.breadCook per other dough in its mod's recipes.js.
 		var SHEET_BREAD = { exp: 0.1, time: 200, tool: i.t_bakeware_baking_sheet }
 		;[1, 3, 6].forEach(k => {
 			R.ceBaking([k > 1 ? { id: i.any_dough, count: k } : i.any_dough], Item.of(i.minecraft_bread, k), e, 'bread_from_dough_' + k, SHEET_BREAD)
@@ -186,7 +188,7 @@ ServerEvents.recipes(e => {
 		// More efficient press recipe for pasta
 		if (Platform.isLoaded('immersiveengineering')) {
 			R.remove({ id: 'tmted:metalpress/raw_pasta' }, e)
-			R.ieMetalPress(Item.of(i.pasta, 2), i.dough, i.mold_wire, e)
+			R.ieMetalPress(Item.of(i.pasta, 2), i.any_dough, i.mold_wire, e)   // any dough, as the board cut (breads-and-dough #2)
 		}
 
 		//######################### Prepared #########################
@@ -199,8 +201,9 @@ ServerEvents.recipes(e => {
 		R.shapeless(Item.of(i.cabbage_rolls, 1), [i.cabbage, i.cabbage, i.cabbage_roll_veg, i.cabbage_roll_veg], e, 'cabbage_rolls_manual_only')
 
 		// Sequenced assemblies (F.assemble skips them without Create)
-		// Grilled salmon: FD's shapeless kept; sequenced assembly added
-		F.assemble(i.bowl, [i.onion, i.cabbage, i.sweet_berries, i.cooked_salmon], i.grilled_salmon)
+		// Grilled salmon: FD's shapeless kept, with a pickled onion too (nothing is cooked, dishes/meals #29); assembly added
+		R.replaceInput({ id: 'farmersdelight:grilled_salmon' }, i.onion, i.t_onion_any, e)
+		F.assemble(i.bowl, [i.t_onion_any, i.cabbage, i.sweet_berries, i.cooked_salmon], i.grilled_salmon)
 		// (Frying with cooking oil: pneumaticcraft/recipes.js)
 
 		// Bacon and eggs: FD's shapeless kept; sequenced assembly added
@@ -243,7 +246,7 @@ ServerEvents.recipes(e => {
 		// Expensive grid routes for pot meals (TODO dishes/meals #4). Baked cod stew is in "Soups and bases".
 		// The grid dumplings make 1 (the pot makes 2).
 		F.soupCraft([i.pumpkin_slice, i.pumpkin_slice, i.salad_ingredients, i.cooked_pork, i.milk], i.pumpkin_soup)
-		F.mealCraft([i.beef_patty, i.beef_patty, i.pasta, i.tomato_sauce], i.pasta_with_meatballs)
+		F.mealCraft([i.t_patty, i.t_patty, i.pasta, i.tomato_sauce], i.pasta_with_meatballs)
 		F.mealCraft([i.any_dough, i.cabbage, i.onion, [i.cooked_meat, i.brown_mushroom]], i.dumplings)
 		// Squid ink pasta: the grid, or ink + tomato sauce in a heated basin (2 a batch)
 		F.mealCraft([i.cooked_fish, i.pasta, i.tomato_sauce, i.ink_sac, i.ink_sac], i.squid_ink_pasta)
@@ -266,7 +269,7 @@ ServerEvents.recipes(e => {
 		if (R.tagFilled(i.t_tortilla)) {
 			R.remove({ id: 'farmersdelight:mutton_wrap' }, e)
 			R.remove({ id: 'create_central_kitchen:sequenced_assembly/mutton_wrap' }, e)
-			F.wrapAssemble([i.cooked_mutton, i.salad_ingredients, i.onion], i.mutton_wrap)
+			F.wrapAssemble([i.cooked_mutton, i.salad_ingredients, i.t_onion_any], i.mutton_wrap)
 		}
 
 		// Fruit salad: any melon or fruit slice for the two melon slices (FD's and Delightful's recipes share the id)
@@ -275,18 +278,18 @@ ServerEvents.recipes(e => {
 		F.assemble(i.bowl, [i.apple, i.t_fruit_salad_slice, i.t_fruit_salad_slice, i.t_berries, i.t_berries, i.pumpkin_slice],
 			Item.of(i.fruit_salad, 2))
 
-		// Burgers: creativedelight/recipes.js (one table over several mods)
+		// Burgers and sandwiches: creativedelight/sandwiches.js (one table over several mods)
 
 		// Assembly meals (TODO dishes/meals #3)
 		// Shepherd's pie: a cheese wedge in place of milk
 		R.remove({ id: 'farmersdelight:shepherds_pie_block' }, e)
 		R.shapeless(i.shepherds_pie_block, [i.t_baked_potatoes, i.t_baked_potatoes, i.t_cheese_wedge, i.cooked_mutton, i.cooked_mutton,
-			i.cooked_mutton, i.onion, i.onion, i.bowl], e, 'shepherds_pie_manual_only')
-		F.assemble(i.bowl, [i.cooked_mutton, i.cooked_mutton, i.cooked_mutton, i.onion, i.onion, i.t_baked_potatoes, i.t_baked_potatoes,
+			i.cooked_mutton, i.t_onion_any, i.t_onion_any, i.bowl], e, 'shepherds_pie_manual_only')
+		F.assemble(i.bowl, [i.cooked_mutton, i.cooked_mutton, i.cooked_mutton, i.t_onion_any, i.t_onion_any, i.t_baked_potatoes, i.t_baked_potatoes,
 			i.t_cheese_wedge], i.shepherds_pie_block)
 		// Feast assemblies (dishes/meals #5; owner ruling R26): FD's shapeless crafts stay; one assembly each on a
 		// bowl with the craft's ingredients in order
-		F.assemble(i.bowl, [i.cooked_chicken, i.t_bread, i.eggs, i.onion, i.carrot, i.carrot, i.baked_potato, i.baked_potato],
+		F.assemble(i.bowl, [i.cooked_chicken, i.t_bread, i.eggs, i.t_onion_any, i.carrot, i.carrot, i.baked_potato, i.baked_potato],
 			i.roast_chicken_block)
 		F.assemble(i.bowl, [i.smoked_ham, i.cooked_rice, i.cooked_rice, i.sweet_berries, i.sweet_berries, i.sweet_berries,
 			i.sweet_berries, i.honey_bottle], i.honey_glazed_ham_block)
@@ -299,9 +302,10 @@ ServerEvents.recipes(e => {
 		F.assemble(i.baked_potato, [i.cooked_beef, i.any_cheese], i.stuffed_potato)
 		// Steak and potatoes: shaped
 		R.remove({ id: 'farmersdelight:steak_and_potatoes' }, e)
-		R.shaped(i.steak_and_potatoes, ['ROP', ' B ', ' W '], { R: i.cooked_rice, O: i.onion, P: i.t_baked_potatoes, B: i.cooked_beef, W: i.bowl },
+		R.shaped(i.steak_and_potatoes, ['ROP', ' B ', ' W '], { R: i.cooked_rice, O: i.t_onion_any, P: i.t_baked_potatoes, B: i.cooked_beef, W: i.bowl },
 			e, 'steak_and_potatoes_manual_only')
-		F.assemble(i.bowl, [i.cooked_rice, i.t_baked_potatoes, i.cooked_beef, i.onion], i.steak_and_potatoes)
+		// The potatoes go first: Omurice and the Roasted Mutton Rack start on a bowl with rice too
+		F.assemble(i.bowl, [i.t_baked_potatoes, i.cooked_rice, i.cooked_beef, i.t_onion_any], i.steak_and_potatoes)
 
 		//######################### Protein #########################
 		//Egg

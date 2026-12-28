@@ -35,23 +35,7 @@ ServerEvents.recipes(e => {
 		global.CD.food(e).assemble(i.any_dough, [i.tomato_sauce, i.any_dough, i.any_cheese, i.t_food_cooked_meat, i.t_food_cooked_fish,
 			i.mushrooms, PIZZA_PEPPER, i.onion], i.pizza)
 
-		// Ham and Cheese Sandwich: a side is any bread (#forge:bread, baking/baked-goods #28). Smoked ham cuts into two porkchops, so it gives double.
-		R.remove({ id: 'brewinandchewin:ham_and_cheese_sandwich' }, e)
-		var sandwichSide = i.t_bread
-		R.shapeless(Item.of(i.ham_and_cheese_sandwich, 1), [sandwichSide, i.cooked_pork, i.flaxen_cheese_wedge, sandwichSide], e, 'ham_and_cheese_sandwich')
-		R.shapeless(Item.of(i.ham_and_cheese_sandwich, 2), [sandwichSide, i.smoked_ham, i.flaxen_cheese_wedge, sandwichSide], e, 'ham_and_cheese_sandwich_smoked_ham')
-		var incSandwich = R.incomplete('ham_and_cheese_sandwich')
-		R.createSequencedAssembly(Item.of(i.ham_and_cheese_sandwich, 2), i.t_bread, [
-			e.recipes.create.deploying(incSandwich, [incSandwich, i.cooked_pork]),
-			e.recipes.create.deploying(incSandwich, [incSandwich, i.flaxen_cheese_wedge]),
-			e.recipes.create.deploying(incSandwich, [incSandwich, i.t_bread])
-		], ['ham_and_cheese_sandwich'], e, 'ham_and_cheese_sandwich_sequenced_assembly', 1)
-		R.createSequencedAssembly(Item.of(i.ham_and_cheese_sandwich, 4), i.t_bread, [
-			e.recipes.create.deploying(incSandwich, [incSandwich, i.smoked_ham]),
-			e.recipes.create.deploying(incSandwich, [incSandwich, i.flaxen_cheese_wedge]),
-			e.recipes.create.deploying(incSandwich, [incSandwich, i.flaxen_cheese_wedge]),
-			e.recipes.create.deploying(incSandwich, [incSandwich, i.t_bread])
-		], ['ham_and_cheese_sandwich'], e, 'ham_and_cheese_sandwich_smoked_ham_sequenced_assembly', 1)
+		// Ham and Cheese Sandwich: creativedelight/sandwiches.js
 
 		// Quiche (merges/dishes #8, owner): baking type, oven only with a pie tin, no plating (the grid recipe and both
 		// sequenced assemblies are gone). Pie crust + cheese wedge + milk + any egg + 2 filling (doubled, TODO baking/baked-goods

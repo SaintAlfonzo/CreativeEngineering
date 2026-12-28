@@ -28,14 +28,13 @@ ServerEvents.recipes(e => {
 			['garlic_baked_cod', 'veggiesdelight:garlic_baked_cod'],
 			['dandelion_and_eggs', 'veggiesdelight:dandelion_and_eggs'],
 			['stuffed_zucchini_boat', 'veggiesdelight:stuffed_zucchini_boat'],
-			['zucchini_sandwich', 'veggiesdelight:zucchini_sandwich'],
 			['coleslaw', 'veggiesdelight:coleslaw'],
 			['turnip_salad', 'veggiesdelight:turnip_salad'],
 			// its Vintage Delight compat versions (live with the Vintage port): the cheese goes in the recipes below
 			['cesar_salad', 'veggiesdelight:compat/vintagedelight/cesar_salad'],
 			['stuffed_zucchini_boat', 'veggiesdelight:compat/vintagedelight/stuffed_zucchini_boat'],
 		].forEach(m => R.remove({ id: m[1] }, e))
-		R.shapeless(fd.salad_broccoli, [fd.veggie_broccoli, i.tomato, i.onion, i.bowl], e, 'broccoli_salad_manual_only')
+		R.shapeless(fd.salad_broccoli, [fd.veggie_broccoli, i.tomato, i.t_onion_any, i.bowl], e, 'broccoli_salad_manual_only')
 		// The one Caesar Salad (TODO merges/dishes #6; Oceanic's merged into it): lettuce (cabbage), tomato, cheese, bread
 		R.shapeless(fd.salad_cesar, [i.cabbage, i.tomato, i.any_cheese, i.t_bread, i.bowl], e, 'cesar_salad_manual_only')
 		R.shapeless(fd.salad_coleslaw, [fd.veggie_zucchini, i.any_potato, i.carrot, i.cabbage, i.bowl], e, 'coleslaw_manual_only')
@@ -46,8 +45,8 @@ ServerEvents.recipes(e => {
 		R.shapeless(fd.dish_garlic_baked_cod, [i.cooked_cod, Item.of(fd.veggie_cooked_garlic_clove, 2), i.onion, i.bowl], e, 'garlic_baked_cod_cooked_manual_only')
 		R.shapeless(fd.egg_dandelion_and_eggs, [Item.of(fd.veggie_dandelion_leaf, 2), i.cooked_eggs, i.cooked_eggs, i.cooked_eggs, i.bowl], e, 'dandelion_and_eggs_cooked_manual_only')
 		R.shapeless(fd.dish_stuffed_zucchini_boat, [fd.veggie_cooked_zucchini, VD_COOKED_MEAT, [i.milk, i.any_cheese]], e, 'stuffed_zucchini_boat_cooked_manual_only')
-		R.shapeless(fd.sandwich_square_zucchini, [i.t_bread, fd.veggie_zucchini, i.salad_ingredients, i.tomato], e, 'zucchini_sandwich_cooked_manual_only')
-		// Turnip mutton skewer and vegetarian burger: skewer and burger family rules (recipes.js, creativedelight/members #30)
+		// Turnip mutton skewer and vegetarian burger: skewer and sandwich family rules (barbequesdelight/skewers.js,
+		// creativedelight/sandwiches.js), the zucchini sandwich too
 		// Heatless routes for its pot meals. Broccoli soup and pasta with broccoli take cheese, not milk (TODO dishes/meals #45,
 		// plan_food_batch_1119.md A1): their milk pot recipes go (creativedelight/cheese_for_milk.js), the mod's Vintage compat cheese ones stay.
 		R.shapeless(fd.soup_broccoli, [fd.soup_bone_broth, Item.of(fd.veggie_broccoli, 3), i.any_cheese], e, 'broccoli_soup_cooked_manual_only')
@@ -74,28 +73,16 @@ ServerEvents.recipes(e => {
 
 
 		// Veggies Delight wraps: a tortilla, as the mutton wrap (the port ships only its Corn Delight tortilla recipes; these
-		// replace them as manual-only grid recipes plus an assembly). feature_writeup/veggies_delight.md 4.7
+		// replace them by the wrap family's shaped recipe plus an assembly). feature_writeup/veggies_delight.md 4.7
 		R.remove({ id: 'veggiesdelight:compat/corndelight/chicken_fajitas_wrap' }, e)
 		R.remove({ id: 'veggiesdelight:compat/corndelight/vegetable_wrap' }, e)
 		R.remove({ id: 'veggiesdelight:compat/vintagedelight/chicken_fajitas_wrap' }, e)   // on dough
 		var VEG_WRAP_GREENS = [fd.veggie_broccoli, i.salad_ingredients]
 		var VEG_WRAP_FILLING = [i.t_roasted_bell_pepper, fd.veggie_cooked_zucchini, i.mushrooms]
 		if (R.tagFilled(i.t_tortilla)) {
-			R.shapeless(fd.sandwich_wrap_chicken_fajitas, [i.t_tortilla, i.onion, i.cooked_chicken, i.t_roasted_bell_pepper], e, 'chicken_fajitas_wrap_manual_only')
-			R.shapeless(fd.sandwich_wrap_vegetables, [i.t_tortilla, i.onion, VEG_WRAP_GREENS, VEG_WRAP_FILLING, fd.grain_cooked_rice], e, 'vegetables_wrap_manual_only')
-			var incFajitasWrap = R.incomplete('chicken_fajitas_wrap')
-			R.createSequencedAssembly(fd.sandwich_wrap_chicken_fajitas, i.t_tortilla, [
-				e.recipes.create.deploying(incFajitasWrap, [incFajitasWrap, i.cooked_chicken]),
-				e.recipes.create.deploying(incFajitasWrap, [incFajitasWrap, i.t_roasted_bell_pepper]),
-				e.recipes.create.deploying(incFajitasWrap, [incFajitasWrap, i.onion])
-			], ['chicken_fajitas_wrap'], e, 'chicken_fajitas_wrap_sequenced_assembly', 1)
-			var incVegWrap = R.incomplete('vegetables_wrap')
-			R.createSequencedAssembly(fd.sandwich_wrap_vegetables, i.t_tortilla, [
-				e.recipes.create.deploying(incVegWrap, [incVegWrap, VEG_WRAP_GREENS]),
-				e.recipes.create.deploying(incVegWrap, [incVegWrap, VEG_WRAP_FILLING]),
-				e.recipes.create.deploying(incVegWrap, [incVegWrap, i.onion]),
-				e.recipes.create.deploying(incVegWrap, [incVegWrap, fd.grain_cooked_rice])
-			], ['vegetables_wrap'], e, 'vegetables_wrap_sequenced_assembly', 1)
+			var F = global.CD.food(e)
+			F.wrapAssemble([i.cooked_chicken, i.t_roasted_bell_pepper, i.t_onion_any], fd.sandwich_wrap_chicken_fajitas)
+			F.wrapAssemble([VEG_WRAP_GREENS, VEG_WRAP_FILLING, i.t_onion_any, fd.grain_cooked_rice], fd.sandwich_wrap_vegetables)
 		}
 	})
 })

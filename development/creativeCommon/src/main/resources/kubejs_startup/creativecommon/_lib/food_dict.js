@@ -310,7 +310,6 @@ global.food = {}
 	// ---- dough
 	f.dough_batter                                 = i.batter;
 	f.dough_cake_base                              = i.cake_base;
-	f.dough_cake_paste                             = i.cake_paste;
 	f.dough_cookie                                 = i.cookie_dough;
 	f.dough_cornbread_batter                       = i.cornbread_batter;
 	f.dough_cucumber                               = i.cucumber_dough;

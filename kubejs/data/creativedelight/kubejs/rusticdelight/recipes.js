@@ -47,10 +47,11 @@ ServerEvents.recipes(e => {
 		// 1 egg, 1 milk, 1 onion or garlic, in a bowl; by hand the same plus 1 more potato.
 		var POTATO_ANY = [i.any_potato, i.t_vegetables_sweet_potato]
 		var ONION_OR_GARLIC = [i.onion, i.t_crops_garlic]
+		var ONION_OR_GARLIC_COLD = [i.t_onion_any, i.t_garlic_any]   // by hand and in the unheated mixer: raw or pickled (dishes/meals #29)
 		;['rusticdelight:potato_salad', 'moredelight:cooking/potato_salad', 'oceanic_delight:potato_salad'] // G5 (R.remove ids)
 			.forEach(id => R.remove({ id: id }, e))
 		R.fdCooking([POTATO_ANY, POTATO_ANY, i.eggs, i.milk, ONION_OR_GARLIC], i.potato_salad, e, 'potato_salad', 1.0, 200, i.bowl)
-		R.shapeless(i.potato_salad, [POTATO_ANY, POTATO_ANY, POTATO_ANY, i.eggs, i.milk, ONION_OR_GARLIC, i.bowl], e,
+		R.shapeless(i.potato_salad, [POTATO_ANY, POTATO_ANY, POTATO_ANY, i.eggs, i.milk, ONION_OR_GARLIC_COLD, i.bowl], e,
 			'potato_salad_manual_only')
 
 		//######################### Egg solution #########################
@@ -60,7 +61,7 @@ ServerEvents.recipes(e => {
 			R.createMixing(Item.of(i.batter, 2), [[i.t_flour_or_cornmeal, i.rice], [i.t_flour_or_cornmeal, i.rice], Item.of(i.bowl, 2),
 				Fluid.of(f.egg_solution, 250)], e, 'batter_egg_solution', 'heated')
 			// Potato Salad: the pot recipe's 2 potatoes of any kind and onion or garlic (merges/dishes #4; was 1 potato, onion)
-			R.createMixing(i.potato_salad, [POTATO_ANY, POTATO_ANY, ONION_OR_GARLIC, i.bowl, Fluid.of(f.egg_solution, 250)], e,
+			R.createMixing(i.potato_salad, [POTATO_ANY, POTATO_ANY, ONION_OR_GARLIC_COLD, i.bowl, Fluid.of(f.egg_solution, 250)], e,
 				'potato_salad_egg_solution', 'n/a')
 		}
 

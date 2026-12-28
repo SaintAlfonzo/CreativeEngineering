@@ -98,8 +98,10 @@ ServerEvents.recipes(e => {
 		//######################### Gingerbread #########################
 		// Gingerbread is a bread (baking/baked-goods #39, food_families.md): gingerdough bakes into it like a dough into
 		// bread (farmersdelight/recipes.js "Bread from dough"), 1 / 3 / 6 on a baking sheet. Gingerdough is not in
-		// #forge:dough, so it never bakes into plain bread. The upstream furnace and smoker recipes stay.
+		// #forge:dough, so it never bakes into plain bread. The upstream furnace and smoker recipes stay; the campfire is ours
+		// (breads-and-dough #3).
 		if (Platform.isLoaded('create_confectionery')) {
+			R.campfireCooking(i.gingerbread, i.gingerdough, e, 'gingerbread_from_campfire', 0.35, 600)
 			;[1, 3, 6].forEach(k => {
 				R.ceBaking([k > 1 ? n(i.gingerdough, k) : i.gingerdough], Item.of(i.gingerbread, k), e, 'gingerbread_' + k,
 					{ exp: 0.1, time: 200, tool: i.t_bakeware_baking_sheet })
@@ -126,6 +128,9 @@ ServerEvents.recipes(e => {
 		if (global.CD.on('rusticdelight')) {
 			R.shapeless(i.cake_base, [i.batter, i.batter, i.batter, i.any_sweetener, i.any_sweetener], e, 'cake_base_batter_manual_only')
 		}
+		// A plain dough block cuts into 3 raw bases (baking/baked-goods #1): 3 dough a base, with no egg or sugar
+		R.fdCutting([i.dough_block, i.sweet_potato_dough_block, i.oat_dough_block].filter(block => Item.exists(block)), i.any_knife,
+			Item.of(i.cake_base, 3), e, 'cake_base_from_dough_block')
 		if (global.has(i.cake_base_baked)) {
 			R.ceBaking([n(i.t_flour_or_cornmeal, 2), n(i.eggs, 2), n(i.any_sweetener, 2)], Item.of(i.cake_base_baked, 1), e,
 				'cake_base_baked_flour', CAKE)
@@ -138,6 +143,9 @@ ServerEvents.recipes(e => {
 		// Pie crust, 3 a craft.
 		R.shapeless(Item.of(i.pie_crust, 3), [i.t_flour_or_cornmeal, i.t_flour_or_cornmeal, i.t_flour_or_cornmeal, i.eggs, i.milk], e, 'pie_crust_flour_manual_only')
 		R.shapeless(Item.of(i.pie_crust, 3), [i.any_dough, i.any_dough, i.any_dough, i.milk], e, 'pie_crust_dough_manual_only')
+		// By machine (baking/baked-goods #1): the dough craft's rate in the Basin under a Press. Not a plain press of dough:
+		// that makes the uncooked waffle (create/recipes.js).
+		R.createCompacting(Item.of(i.pie_crust, 3), [i.any_dough, i.any_dough, i.any_dough, R.createFluidTag(global.fluid.t_milk, 250)], e, 'pie_crust_dough')
 
 		R.shapeless(Item.of(i.frosting, 2), [i.any_sweetener, i.milk, i.milk], e, 'frosting_manual_only')
 		// Frosting fluid (TODO dishes/ingredients #2): the Create route. Heated mixer sugar + 250 mB milk -> 500 mB, the

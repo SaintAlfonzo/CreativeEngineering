@@ -23,6 +23,11 @@ ServerEvents.recipes(e => {
 			R.fdCooking([i.sea_pickle_slices, i.sea_pickle_slices, i.brown_mushroom, i.brown_mushroom], i.braised_sea_pickle, e,
 				'braised_sea_pickle_from_slices', 0.35, 200, i.bowl)
 
+		//######################### Pickled onion #########################
+		// Nothing is cooked in these crafts, so a pickled onion does too (dishes/meals #29)
+		if (global.CD.on('oceanic_delight')) R.replaceInput({ id: 'oceanic_delight:squid_and_pickles' }, i.onion, i.t_onion_any, e)
+		R.replaceInput({ id: 'oceansdelight:cabbage_wrapped_elder_guardian' }, i.onion, i.t_onion_any, e)
+
 		//######################### Seagrass salad #########################
 		// 2 sea grass in place of 1 (creative_delight.md 34, creativedelight/members #24)
 		R.remove({ id: 'oceansdelight:seagrass_salad' }, e)

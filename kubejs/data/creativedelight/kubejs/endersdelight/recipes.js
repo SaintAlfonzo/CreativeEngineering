@@ -52,18 +52,7 @@ ServerEvents.recipes(e => {
 		// Assembly meals (TODO dishes/meals #3)
 		// Crispy skewer: raw skewer, cooking, heatless craft and assembly in barbequesdelight/skewers.js (F.skewer,
 		// plan_meals_rolls_bbq.md C4)
-		// Crawling sandwich: shaped
-		R.remove({ id: 'endersdelight:crawling_sandwich' }, e)
-		R.shaped(i.crawling_sandwich, ['SMC', ' B '], { S: i.shulker_loot, M: i.mite_crust, C: i.chorus_fruit, B: i.t_bread },
-			e, 'crawling_sandwich_manual_only')
-		if (Platform.isLoaded('create')) {
-			var incCrawlingSandwich = R.incomplete('crawling_sandwich')
-			R.createSequencedAssembly(i.crawling_sandwich, i.t_bread, [
-				e.recipes.create.deploying(incCrawlingSandwich, [incCrawlingSandwich, i.shulker_loot]),
-				e.recipes.create.deploying(incCrawlingSandwich, [incCrawlingSandwich, i.mite_crust]),
-				e.recipes.create.deploying(incCrawlingSandwich, [incCrawlingSandwich, i.chorus_fruit])
-			], ['crawling_sandwich'], e, 'crawling_sandwich_sequenced_assembly', 1)
-		}
+		// Crawling sandwich: creativedelight/sandwiches.js
 
 		//######################### Ender #########################
 		//Ender food changes

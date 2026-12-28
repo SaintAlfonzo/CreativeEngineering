@@ -11,10 +11,7 @@ ServerEvents.recipes(e => {
 	global.CD.recipes(() => {
 		var F = global.CD.food(e)
 
-		//######################### Bread ####################
-		// Their sandwiches and burger took only vanilla bread; any bread works (creativedelight/bread_tags.js)
-		R.replaceInput([{ id: 'hostiledelight:gburgerrecp' }, { id: 'hostiledelight:gsandrecp' }, { id: 'hostiledelight:teggsandrecp' }],
-			i.minecraft_bread, i.t_bread, e)
+		// Its burger and two sandwiches: creativedelight/sandwiches.js
 
 		//######################### Ice cubes ######################### (HTD-24) The ender and slime popsicles take ice
 		// or ice cubes, as every other ice food (neapolitan/recipes.js): #forge:ice_cubes holds both.

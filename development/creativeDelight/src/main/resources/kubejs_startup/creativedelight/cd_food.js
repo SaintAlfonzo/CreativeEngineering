@@ -15,7 +15,7 @@
 //   cutting board   fruitSlice, veggieSlice, meatCut, fishSlice (input, output, count): knife, FAMILY count unless given
 //                   pieSlice (whole, slice, count): board cut plus slices -> whole by hand (`<whole>_from_slices`)
 //                   cultureCut (culture, meat, count): a meat culture is its own family; raw meat or fish, no bone meal
-//   cooking trio    fruitCook, veggieCook, meatCook, fishCook, eggCook (input, output): furnace, smoker and campfire
+//   cooking trio    breadCook, fruitCook, veggieCook, meatCook, fishCook, eggCook (input, output): furnace, smoker and campfire
 //   oven            cakeBake (flavor, cake, second)  baked base + frosting + 2 flavor (or flavor + second) by hand; raw base in the oven
 //                   pieBake (flavor, pie, can)       crust + 3 flavor + 2 sweet; with a filling can key also the pot
 //                                                     filling and crust + full can
@@ -29,11 +29,14 @@
 //   heatless grid   mealCraft (inputs, meal)          a pot meal's grid route from cooked forms (`_cooked_manual_only`)
 //                   soupCraft (inputs, soup)          the same with the bone broth added (it brings the bowl)
 //                   saladCraft (inputs, salad)        raw parts with the bowl added (`_manual_only`)
-//   hand food       wrapAssemble (fillings, wrap)     tortilla + fillings by hand; assembly on a tortilla, fillings in order
-//                   burgerAssemble / skewerAssemble / sandwichAssemble (pattern, keys, food, steps, base): shaped by hand
-//                   (`_manual_only`) plus one assembly on base (bread, stick, bread unless given)
+//   hand food       sandwich (fillings, food, opts)   every sandwich and burger: two shaped crafts on one layout, a loaf in
+//                                                     the bottom center or a slice or toast in the top and bottom center,
+//                                                     plus one assembly (at the function)
+//                   wrapAssemble (fillings, wrap, opts) the same layout with a tortilla in the bottom center, plus one assembly
+//                   skewerAssemble (pattern, keys, food, steps, base): shaped by hand (`_manual_only`) plus one assembly
+//                   on base (the stick unless given)
 //                   skewer ({ raw, cooked, ... }): one whole skewer line, raw to cooked (below, at the function)
-//                   assemble (base, steps, food, loops): the sequenced assembly alone. A step is an ingredient
+//                   assemble (base, steps, food, loops, tail): the sequenced assembly alone. A step is an ingredient
 //                   or an array of choices (deploy), { fill: Fluid.of(...) or R.createFluidTag(...) } (spout) or { press: true } (press)
 //   golden          goldenGild (food, golden, gold)   food in a ring of 8 gold; heated mixer + 6; Arc Furnace + 5
 //                   goldenEnchant (golden, gilded) assembly: gold ingot, 125 mB liquid XP, press, 8 loops
@@ -46,6 +49,8 @@ global.CD.FOOD = {
 	fishBone: true,
 	// Cooking trio per family: xp, furnace / smoker / campfire ticks (vanilla's cooked food)
 	cook: {
+		// bread: every dough into its loaf (breads-and-dough #3), Create's own bread times
+		bread: { xp: 0.35, furnace: 200, smoker: 100, campfire: 600 },
 		fruit: { xp: 0.35, furnace: 200, smoker: 100, campfire: 600 },
 		veggie: { xp: 0.35, furnace: 200, smoker: 100, campfire: 600 },
 		meat: { xp: 0.35, furnace: 200, smoker: 100, campfire: 600 },
@@ -136,6 +141,7 @@ global.CD.food = function (e) {
 			R.smoking(output, input, e, s, c.xp, c.smoker)
 			R.campfireCooking(output, input, e, s, c.xp, c.campfire)
 		},
+		breadCook(input, output) { F._cook('bread', input, output) },
 		fruitCook(input, output) { F._cook('fruit', input, output) },
 		veggieCook(input, output) { F._cook('veggie', input, output) },
 		meatCook(input, output) { F._cook('meat', input, output) },
@@ -222,7 +228,8 @@ global.CD.food = function (e) {
 		saladCraft(inputs, output) { R.shapeless(output, inputs.concat([i.bowl]), e, suffix(output, '_manual_only')) },
 
 		//######################### Hand food #########################
-		assemble(base, steps, output, loops) {
+		// tail: goes in the id, for a food with a second assembly
+		assemble(base, steps, output, loops, tail) {
 			if (!Platform.isLoaded('create')) return
 			var key = incKey(output)
 			var inc = R.incomplete(key)
@@ -241,13 +248,12 @@ global.CD.food = function (e) {
 				if (s && s.fill) return e.recipes.create.filling(inc, [inc, s.fill])
 				return e.recipes.create.deploying(inc, [inc, Ingredient.of(s)])
 			})
-			R.createSequencedAssembly(output, base, seq, [key], e, suffix(output, '_sequenced_assembly'), loops || 1)
+			R.createSequencedAssembly(output, base, seq, [key], e, suffix(output, (tail || '') + '_sequenced_assembly'), loops || 1)
 		},
 		_shapedAssemble(pattern, keys, output, steps, base) {
 			R.shaped(output, pattern, keys, e, suffix(output, '_manual_only'))
 			F.assemble(base, steps, output)
 		},
-		burgerAssemble(pattern, keys, output, steps, base) { F._shapedAssemble(pattern, keys, output, steps, base || i.t_bread) },
 		skewerAssemble(pattern, keys, output, steps, base) { F._shapedAssemble(pattern, keys, output, steps, base || i.stick) },
 		// One skewer line (skewer family, food_families.md; plan_meals_rolls_bbq.md C2), the ten Barbeque's Delight lines and
 		// the eight pack skewers alike. o:
@@ -301,10 +307,59 @@ global.CD.food = function (e) {
 			// Incomplete item keyed by the raw skewer's id path (cd_transition_items.js)
 			if (rawSteps) F.assemble(stick, rawSteps, o.raw)
 		},
-		sandwichAssemble(pattern, keys, output, steps, base) { F._shapedAssemble(pattern, keys, output, steps, base || i.t_bread) },
-		wrapAssemble(fillings, output) {
-			R.shapeless(output, [i.t_tortilla].concat(fillings), e, suffix(output, '_manual_only'))
-			F.assemble(i.t_tortilla, fillings, output)
+		// The hand food layout (plan_food_farming.md 4.15 R6 to R10): the bread in the bottom center (and, with `top`, in the
+		// top center too), the main filling in the middle, the rest in the middle row first, then the upper and the lower
+		// corners. At most 7 fillings (a patty and 6). Empty outer rows and columns are left out.
+		_layered(fillings, bread, top) {
+			var at = [[1, 1], [1, 0], [1, 2], [0, 0], [0, 2], [2, 0], [2, 2]]
+			if (fillings.length > at.length) throw new Error('hand food layout: ' + fillings.length + ' fillings, at most ' + at.length)
+			var grid = [[' ', ' ', ' '], [' ', ' ', ' '], [' ', ' ', ' ']]
+			var keys = { X: bread }
+			grid[2][1] = 'X'
+			if (top) grid[0][1] = 'X'
+			fillings.forEach((filling, n) => {
+				var letter = 'ABCDEFG'.charAt(n)
+				keys[letter] = filling
+				grid[at[n][0]][at[n][1]] = letter
+			})
+			var cols = [0, 1, 2].filter(c => grid.some(row => row[c] !== ' '))
+			var pattern = grid.map(row => cols.map(c => row[c]).join('')).filter(line => line.trim() !== '')
+			return { pattern: pattern, keys: keys }
+		},
+		// The fillings with number `first` (0 = the main one) in front, the rest in order
+		_firstStep(fillings, first) {
+			var k = first || 0
+			return [fillings[k]].concat(fillings.filter((x, n) => n !== k))
+		},
+		// Sandwiches and burgers. fillings: the main one (patty, meat, egg) first, then the others in slot order. By hand
+		// (`_manual_only`, `_slices_manual_only`): one loaf, or two slices or toast, on the same layout. One assembly. o:
+		//   start   'loaf' (default) or 'slice': what the assembly starts on; from a slice it also ends on one
+		//   first   number of the filling the assembly deploys first (default the main one). Create runs the first assembly
+		//           whose base and first step match, so no two foods on the same start may share a first step
+		//   steps   the whole filling part of the assembly, when it differs from the fillings
+		//   made    the assembly's output, when it differs from the hand craft's
+		//   tail    goes in the ids, for a food's second recipe set
+		sandwich(fillings, output, o) {
+			o = o || {}
+			var tail = o.tail || ''
+			var loaf = F._layered(fillings, i.t_sandwich_loaf, false)
+			R.shaped(output, loaf.pattern, loaf.keys, e, suffix(output, tail + '_manual_only'))
+			var sliced = R.tagFilled(i.t_bread_slices)   // More Delight's slice and toast
+			if (sliced) {
+				var slices = F._layered(fillings, i.t_bread_slices, true)
+				R.shaped(output, slices.pattern, slices.keys, e, suffix(output, tail + '_slices_manual_only'))
+			}
+			var steps = o.steps || F._firstStep(fillings, o.first)
+			if (o.start === 'slice' && sliced) F.assemble(i.t_bread_slices, steps.concat([i.t_bread_slices]), o.made || output, 1, tail)
+			else F.assemble(i.t_sandwich_loaf, steps, o.made || output, 1, tail)
+		},
+		// Wraps: a tortilla only. o: first and tail as F.sandwich; assembly: false for a second hand recipe
+		wrapAssemble(fillings, output, o) {
+			o = o || {}
+			var tail = o.tail || ''
+			var wrap = F._layered(fillings, i.t_tortilla, false)
+			R.shaped(output, wrap.pattern, wrap.keys, e, suffix(output, tail + '_manual_only'))
+			if (o.assembly !== false) F.assemble(i.t_tortilla, F._firstStep(fillings, o.first), output, 1, tail)
 		},
 
 		//######################### Golden #########################
