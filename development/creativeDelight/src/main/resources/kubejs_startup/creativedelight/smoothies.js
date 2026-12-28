@@ -4,7 +4,7 @@
 // Smoothies (TODO sweets #8; feature_writeup/smoothies.md sections 1 and 2, rulings plan_smoothies.md section 1): 16
 // fruit smoothies, 2 x the first fruit + 1 x the second (or 3 x a one-fruit smoothie) + a glass bottle, shapeless.
 // Effects: the first fruit at its Fruits Delight base length (jam, jello), the second at half, amplifiers as Fruits
-// Delight has them. Every smoothie is always edible, drinks with the honey bottle sound
+// Delight has them. The mango gives no Rage Aura (fruitsdelight/fruits_foods.js). Every smoothie is always edible, drinks with the honey bottle sound
 // (#creativedelight:honey_drink_sound, mixin.minecraft.ItemStackHoneyDrinkMixin), hands the bottle back, stacks to 32
 // and counts as a cold food for brain freeze (#creativedelight:brain_freeze, food/BrainFreeze, sweets
 // #9). Hunger and saturation: the drink values (1, 0.2) until the food tuning pass sets the drink/juice family rule.
@@ -31,7 +31,7 @@ global.smoothies = (function () {
 			{ key: 'cran_apple_smoothie', name: 'Cran Apple Smoothie', a: i.t_fruits_cranberry, b: i.apple, mods: ['fruitsdelight'],
 				effects: [e(ef.shrinking, 80), e(ef.absorption, 10)], color: 0xC8434A },
 			{ key: 'orange_mango_smoothie', name: 'Orange Mango Smoothie', a: i.orange_slice, b: i.t_fruits_mango, mods: ['fruitsdelight'],
-				effects: [e(ef.regeneration, 20), e(ef.recovering, 20), e(ef.strength, 10, STR3), e(ef.rage_aura, 10)], color: 0xF5A53A },
+				effects: [e(ef.regeneration, 20), e(ef.recovering, 20), e(ef.strength, 10, STR3)], color: 0xF5A53A },
 			{ key: 'kiwi_strawberry_smoothie', name: 'Kiwi Strawberry Smoothie', a: i.t_fruits_kiwi, b: i.t_fruits_strawberry,
 				mods: ['fruitsdelight', 'neapolitan'], effects: [e(ef.cycling, 4)], color: 0xD9706A },
 			{ key: 'glowberry_smoothie', name: 'Glowberry Smoothie', a: i.glow_berries, b: null, mods: [],
@@ -39,9 +39,9 @@ global.smoothies = (function () {
 			{ key: 'chorus_smoothie', name: 'Chorus Smoothie', a: i.chorus_fruit, b: null, mods: [],
 				effects: [], special: 'teleport', color: 0x9F7FB5 },
 			{ key: 'peach_mango_smoothie', name: 'Peach Mango Smoothie', a: i.t_fruits_peach, b: i.t_fruits_mango, mods: ['fruitsdelight'],
-				effects: [e(ef.heal_aura, 10), e(ef.strength, 10, STR3), e(ef.rage_aura, 10)], color: 0xF7B060 },
+				effects: [e(ef.heal_aura, 10), e(ef.strength, 10, STR3)], color: 0xF7B060 },
 			{ key: 'mango_pineapple_smoothie', name: 'Mango Pineapple Smoothie', a: i.t_fruits_mango, b: i.pineapple_slice,
-				mods: ['fruitsdelight'], effects: [e(ef.strength, 20, STR3), e(ef.rage_aura, 20), e(ef.speed, 10), e(ef.sweetening, 10)],
+				mods: ['fruitsdelight'], effects: [e(ef.strength, 20, STR3), e(ef.speed, 10), e(ef.sweetening, 10)],
 				color: 0xF8C640 },
 			{ key: 'melon_smoothie', name: 'Melon Smoothie', a: i.melon, b: i.cantaloupe_slice, mods: ['delightful'],
 				effects: [e(ef.regeneration, 40), e(ef.health_boost, 10)], color: 0xF08A6A },

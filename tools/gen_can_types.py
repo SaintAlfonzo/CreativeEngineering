@@ -446,7 +446,9 @@ EXPLICIT = [
 	# cheese wedges: 4 in a Cooking Pot, the empty can in its container slot
 	('dairy', 'canned_flaxen_cheese', 'Canned Flaxen Cheese', ['flaxen_cheese_wedge'], False),
 	('dairy', 'canned_scarlet_cheese', 'Canned Scarlet Cheese', ['scarlet_cheese_wedge'], False),
-	('dairy', 'canned_cheese_slice', 'Canned Cheese Slices', ['cheese_slice'], False),   # Vintage Delight
+	# any cheese without a can of its own (#forge:cheese less the flaxen wedge); Vintage Delight's cheese slice is removed
+	('dairy', 'canned_cheese_slice', 'Canned Cheese Slices', ['goat_cheese_slice'], False,
+	 dict(input=['goat_cheese_slice', 'red_mushroom_cheese_wedge'])),
 	('preserve', 'canned_tomato_sauce', 'Canned Tomato Sauce', ['tomato_sauce'], False),
 	# Create's dough, 8 a can; not a food (like the dough): an ingredient can for crafts that take it a serving at a time
 	('preserve', 'canned_dough', 'Canned Dough', ['in_dough'], False, dict(food=False, n=8, servings=8)),

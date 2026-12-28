@@ -173,7 +173,7 @@ global.CD.food = function (e) {
 		},
 		// The flavor goes on first: it tells the pies on one crust apart (tools/assembly_clash.py)
 		pieAssemble(steps, output, loops) { F.assemble(i.pie_crust, steps, Item.of(output, 1), loops) },
-		// Cheesecakes (Rustic Delight's three; owner ruling F4): a pie with a cheese wedge or slice, a milk bottle or a
+		// Cheesecakes (Rustic Delight's three; owner ruling F4): a pie with any cheese, a milk bottle or a
 		// milk bucket in one slot; one sweet so it fits the oven's 6 slots (crust, 3 flavor, sweet, cheese or milk).
 		// Sweet Berry Cheesecake is the pack's Sweet Berry Pie and stays a plain pie.
 		cheesecakeBake(flavour, output) {

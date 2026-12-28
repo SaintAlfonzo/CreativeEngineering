@@ -21,7 +21,7 @@
 // global.foodValueCopies (created with `global.foodValueCopies = global.foodValueCopies || {}`):
 //   delightful/delightful_foods.js   cantaloupe_slice; absolute: the 3.8.1 hunger and saturation (delightfulFoodValues),
 //                                    blueberry_pie_slice
-//   fruitsdelight/fruits_foods.js    absolute: bellini_cocktail (dedupeEffects)
+//   fruitsdelight/fruits_foods.js    absolute: bellini_cocktail (dedupeEffects), the mango foods (dropEffects)
 //   vintagedelight/vintage_items.js  absolute: ghost_charcoal, ghost_pepper
 //   hostiledelight/hostile_items.js  absolute: the rotten foods and the foods with eaten effects
 //   Creative Brewing creativebrewing/alcohol_drinks.js  absolute: every alcoholic drink (global.alcohol)

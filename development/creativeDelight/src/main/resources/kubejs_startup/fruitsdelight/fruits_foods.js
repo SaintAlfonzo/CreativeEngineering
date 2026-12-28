@@ -11,3 +11,9 @@
 // longest entry per effect, in the original order.
 global.foodValueCopies = global.foodValueCopies || {}
 global.foodValueCopies.bellini_cocktail = { absolute: { dedupeEffects: true } }
+
+// Mango foods lose Rage Aura (fruit #5: a raw ghost pepper has it, vintagedelight/vintage_items.js); Strength III, the
+// other effects, hunger and saturation stay. The mango smoothies: creativedelight/smoothies.js.
+;['mango_jello', 'mango_jelly', 'mango_milkshake', 'mango_salad', 'mango_tea'].forEach(key => {
+	global.foodValueCopies[key] = { absolute: { dropEffects: ['rage_aura'] } }
+})

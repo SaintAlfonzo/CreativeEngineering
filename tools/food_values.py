@@ -146,6 +146,8 @@ def test(foods):
 	want('hostiledelight:guardiantartar', 5, 0.5, 'regeneration 5 s, water_breathing 30 s')
 	want('creativedelight:glowing_calamari_roll', 7, 0.6, 'glowing 30 s, water_breathing 15 s')
 	want('vintagedelight:ghost_pepper', 3, 0.2, 'rage_aura 10 s')
+	want('fruitsdelight:mango_jello', 1, 0.3, 'comfort 60 s, strength III 20 s')
+	want('fruitsdelight:mango_tea', 0, 0, 'strength III 10 s')
 
 	# the scripts on their own result: nothing moves
 	with tempfile.TemporaryDirectory() as tmp:

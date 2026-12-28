@@ -34,7 +34,6 @@ public class JEIVintagePlugin implements IModPlugin {
     public void registerRecipes(IRecipeRegistration registration) {
         registration.addIngredientInfo(new ItemStack(ModBlocks.SALT_BLOCK.get()), VanillaTypes.ITEM_STACK, Component.translatable("vintagedelight.jei.info.salt_block"));
         registration.addIngredientInfo(new ItemStack(ModBlocks.EVAPORATOR.get()), VanillaTypes.ITEM_STACK, Component.translatable("vintagedelight.jei.info.evaporator"));
-        registration.addIngredientInfo(new ItemStack(ModItems.CHEESE_WHEEL.get()), VanillaTypes.ITEM_STACK, Component.translatable("vintagedelight.jei.info.cheese_wheel"));
         registration.addIngredientInfo(new ItemStack(ModItems.ORGANIC_MASH.get()), VanillaTypes.ITEM_STACK, Component.translatable("vintagedelight.jei.info.organic_compost"));
         // Pack pages (jei/jei-coverage #15): salt layer growth, the Cheese Mold, jar stacking
         registration.addIngredientInfo(new ItemStack(ModBlocks.SALT_LAYER.get()), VanillaTypes.ITEM_STACK, Component.translatable("vintagedelight.jei.info.salt_layer"));

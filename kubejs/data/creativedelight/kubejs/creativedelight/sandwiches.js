@@ -33,10 +33,12 @@ ServerEvents.recipes(e => {
 				['farmersdelight:hamburger', 'create_central_kitchen:sequenced_assembly/hamburger']],
 			[i.hamburger_with_egg, [i.t_patty, i.cooked_eggs], { first: 1 },
 				['moredelight:hamburger_with_egg', 'veggiesdelight:compat/moredelight/hamburger_with_egg']],
-			// Delightful's cheeseburgers take a cheese wedge, never milk; Vintage Delight's its cheese slice, so the grids differ
+			// Delightful's cheeseburgers take a cheese wedge, never milk
 			[i.cheeseburger, [i.t_patty, i.t_cheese_wedge, GREENS, i.tomato, ONION], { first: 1 },
 				['delightful:food/cheeseburger', 'delightful:food/cheeseburger_from_milk', 'delightful:food/cheeseburger_from_bun']],
-			[i.cheese_burger, [i.t_patty, i.cheese_slice, GREENS, i.tomato, ONION], { first: 1 },
+			// Vintage Delight's takes any cheese. Its fillings are the Cheeseburger's in another order, so the grids differ; on a
+			// slice because each of them is the first step of a burger on the loaf
+			[i.cheese_burger, [i.t_patty, ONION, i.any_cheese, i.tomato, GREENS], { start: 'slice', first: 1 },
 				['vintagedelight:cheese_burger', 'veggiesdelight:compat/vintagedelight/cheese_burger']],
 			// Two patties and 5 more: one cheese wedge (was two, R8)
 			[i.deluxe_cheeseburger, [i.t_patty, i.t_patty, i.t_cheese_wedge, i.cooked_bacon, GREENS, i.tomato, ONION], { first: 3 },
@@ -82,8 +84,8 @@ ServerEvents.recipes(e => {
 				['alexsdelight:bunfungus_sandwich']],
 			[i.zucchini_sandwich, [i.zucchini, GREENS, i.tomato], { start: 'slice' }, ['veggiesdelight:zucchini_sandwich']],
 			// The Hamburger's fillings with the cave carrot patty alone, in another order so the grids differ; on a slice because
-			// each of its fillings is the first step of a burger on the loaf
-			[i.vegan_hamburger, [i.vegan_patty, i.cabbage, ONION, i.tomato], { start: 'slice', first: 2 },
+			// each of its fillings is the first step of a burger on the loaf. The patty first: the onion starts the Cheese Burger
+			[i.vegan_hamburger, [i.vegan_patty, i.cabbage, ONION, i.tomato], { start: 'slice' },
 				['miners_delight:vegan_hamburger']],
 			// Cheese first in the assembly: #forge:cooked_pork holds cooked bacon, the bacon and egg one's first step. A smoked
 			// ham cuts into two porkchops, so it gives double. The assemblies give 2 and 4.

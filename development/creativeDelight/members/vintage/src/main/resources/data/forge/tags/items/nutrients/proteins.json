@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "vintagedelight:cheese_slice",
+    "#forge:cheese",
     "vintagedelight:century_egg"
   ]
 }
