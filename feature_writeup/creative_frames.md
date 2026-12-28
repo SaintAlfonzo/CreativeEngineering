@@ -241,11 +241,16 @@ recipe takes zinc; everything comes from the Framed Block (4 planks and 4 sticks
 
 ## 13. Tests
 
-One id means one thing. FRM-01 to FRM-16 (server) and FRM-20 to FRM-25 (client) are the scratch rows of
+One id means one thing. FRM-01 to FRM-18 (server) and FRM-20 to FRM-25 (client) are the scratch rows of
 [frames_server.qb](../tools/scratch_query/batches/r1228/frames_server.qb) and
-[frames_client.qb](../tools/scratch_query/batches/r1228/frames_client.qb), FRM-17 the one in
-[frames_server2.qb](../tools/scratch_query/batches/r1228/frames_server2.qb); their pass conditions are there. FRM-31 on are
+[frames_client.qb](../tools/scratch_query/batches/r1228/frames_client.qb); their pass conditions are there. FRM-31 on are
 hand checks of what those rows do not cover.
+
+Results of 2026-12-28 (runs r1228f, r1228g, r1228h and the client on their worlds): all rows pass. 1062 old blocks with 945
+inner blocks converted, 0 lost, 90 stayed old by the rules of section 8, the same after one more restart; 176 blocks through
+place, fill, tools and break; 134 stacking cases; 82 ways of breaking a filled door; 33 Schematicannon cases. Two bugs were
+found and fixed: a tall framed door with a block in its lowest part was lost when broken (an error in Dramatic Doors), and
+waterlogged old iron doors came out dry.
 
 | Id | Scratch row covers |
 |---|---|
@@ -264,7 +269,8 @@ hand checks of what those rows do not cover.
 | FRM-14 | plant in an empty framed pot, walk speed of the inner block |
 | FRM-15 | the converted world after one more restart |
 | FRM-16 | the gallery the client rows look at |
-| FRM-17 | each trapdoor on a Framed Panel, floor and wall: accepted or refused, with the reason |
+| FRM-17 | each trapdoor on a Framed Panel, floor and wall: accepted or refused, with the reason: 125 fit, only the two copycat trapdoors do not |
+| FRM-18 | tall, short, metal and copycat doors with each part filled, broken by a player, TNT or a removed floor |
 | FRM-20, FRM-21 | look of every block, empty and filled |
 | FRM-22 | tall and short doors, metal doors, trapdoors and buttons from near |
 | FRM-23 | previews: row and second piece |

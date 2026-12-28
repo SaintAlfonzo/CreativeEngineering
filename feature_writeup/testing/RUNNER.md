@@ -1,12 +1,14 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-27 18:31
+Updated: 2026-12-28 13:53
 State: idle
 Runner: -
 ETA: -
 Phase: done
-Run: inv1227 finished 2026-12-27 18:31: inv1227: 11 owner shots (trims on the kept sets, apple blocks) plus 8 steel shots; plan_1.4.0_investigations.md step 3
+Run: r1228h finished 2026-12-28 13:47: 1/1 steps done; qrun.py drive status r1228h
+Previous: r1228g_client finished 2026-12-28 13:52: Creative Frames client rows FRM-20 to FRM-25, all looks fine; r1228h finished 2026-12-28 13:47: FRM-04, 17, 18; plan_creative_frames.md 5b
+Previous: smoke boots finished 2026-12-28 13:01: Creative Frames loads on a server, 14 old blocks converted with their inner block; plan_creative_frames.md 5b
 Previous: r1227dh finished 2026-12-27 18:17: Distant Horizons 3.4.1 against 3.0.2 (performance-and-server #49); testing ended by the owner, old3 cut off
 Previous: r1227lp2 finished 2026-12-27 15:13: 1/1 steps done; qrun.py drive status r1227lp2
 Previous: ip2 finished 2026-12-27 12:56: ip2 perf suite lootpiles: see plan_item_piles.md
