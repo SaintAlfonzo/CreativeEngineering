@@ -28,7 +28,7 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B2 | `gear/echo #1` | "use weakness, darkness, and blinding on all tool hit": the four echo tools and the echo sword. Weakness II, Darkness II, Blindness I for 5 s, plus Slowness II for 3 s so they act on mobs; no echo Haste |
 | B3 | `gear/tuning #5` | "horse armor should be the next step in the increases from leather to netherite horse armor. bow, crossbow, and trident should be roughly 2x better than their plain version, rounding down when needed, and values following the dragon family when possible" |
 | B4 | `potions/effects #6` | Haste while held and not crouching: I on the felsic pickaxe, axe and shovel, II on the dragon ones |
-| B5 | `gear/tuning #17`, `#22` | Moved to the [investigation plan](plan_1.4.0_investigations.md) |
+| B5 | `gear/tuning #17`, `#22` | Replaced by B70 and B71: ruled, built here |
 | B6 | `structures/rates #1` | Pillager structures keep 8 chunks from villages; siege metas and siege vehicles half as common; camps and towers unchanged |
 | B7 | `structures/rates-and-groups #2` | Both shipwrecks to 40 % of today's rate; jungle temples in their own group at about 1 per 45 chunks; fresh watchtower back to 1 per 67; sky village unchanged |
 | B8 | `structures/rates-and-groups #4` | Landmark tier at 97 (big villages 100, villages 95): the list in the [rate brief](briefs/structures_rates-and-groups.md) |
@@ -48,7 +48,7 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B22 | `merges/materials #4` | Moved to the [investigation plan](plan_1.4.0_investigations.md) |
 | B23 | `creative-delight-members #3`, `mobs/tweaks #13` | Rotten flesh pinned to the cave update; mob food overhaul is 1.4.1+ |
 | B24 | `textures/food #5` | Build [comfort_nourishment.md](comfort_nourishment.md) section 11 and list every change |
-| B25 | `gear/tuning #16` | Moved to the [investigation plan](plan_1.4.0_investigations.md) |
+| B25 | `gear/tuning #16` | Replaced by B72 and B73 |
 | B26 | art rows | No art or palette for this run; build the code parts that work without it |
 | B27 | `blocks/new #12` | "disable rare ice mod for now, loot-tables #5 handles its integration" |
 | B28 | `mob-and-block-tweaks #8` | "build it, only render the cross for a player when a player is in that leaf pile, show captures" |
@@ -88,11 +88,16 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B62 | `mobs/tweaks #20` | The hummingbird feeder also accepts honey |
 | B63 | `blocks/dyeing #1` | Build the dyeing plan (dyeing.md 3.8 steps 1 to 7). No chalk dyeing of wool or carpet ("disable chalk dyeing"; if a mod already does it, turn it off) |
 | B64 | `blocks/dyeing #4`, `dyeing #11` | Crushed glow ink dye is 1.4.1+. Glow chalk is 1.4.1+: light 7, marks only, "doesnt dye wool or other blocks", washes off fully with soap. Glow ink on wool and carpet stays 1 ink per block in this run |
-| B65 | `ui/loadingtips #3` | Moved to the [investigation plan](plan_1.4.0_investigations.md); no tip files are written in this run |
+| B65 | `ui/loadingtips #3` | The fact check and list are in the [investigation plan](plan_1.4.0_investigations.md); tips the owner approves there are written here. Recheck any approved tip about a behavior this run changes |
 | B66 | `ui/loadingtips #3` (R1) | Key placeholder if Loading Tips supports one. If not, use default keys and leave `interface #44` (current keybinds in tips) as 1.4.0 work in this run |
 | B67 | `ui/loadingtips #3` (R2, R4, R5, R6, R7) | R2: check which containers keep contents, tip matches them. R4: tips about a configurable behavior hide when the config is off. R5: make sticky notes keep their text when picked up, with tooltip line and tip. R6: build the admin flag, CT-096 ships to operators. R7: merge CT-097 into CT-046 and list area first in the hoe tooltip |
 | B68 | `misc-gameplay #19` | Campfire fuel: coal, charcoal and bale-like blocks keep the fire lit in rain and give tall signal smoke: coal block, both charcoal blocks, hay bale, straw bale (not rice or oat), all full thatch blocks, coal coke and petcoke blocks, biomass pellet block, dried kelp blocks (vanilla and Upgrade Aquatic). Not log piles. JEI page and tips match |
 | B69 | `jei/jei-ordering #2` | The run captures the JEI pages as links and fills all sections in the current order; the owner revises afterward |
+| B70 | `gear/tuning #17` | "keep endstone knife and make it copy stones values, purpur should copy flint's values, remove dragon egg shell knife". Stacks of the egg shell knife become the netherite knife (A7) |
+| B71 | `gear/tuning #22` | The dragon tooth knife is the best knife, above netherite: about 6.5 damage, other stats in line with dragon gear, magic damage, smithed from a netherite knife and a dragon tooth |
+| B72 | `gear/tuning #14`, `#16` | Trims on full standard armor only, no chainmail, leather, cloth or unique models. Keep iron, golden, diamond, netherite, copper, rose gold, echo, felsic, dragon and the turtle helmet; remove leather and chainmail. IE steel and PneumaticCraft compressed iron stay as today until the owner has seen their renders |
+| B73 | `gear/tuning #16` | "postpone run measure": no trim cost measurement in 1.4.0 runs |
+| B74 | `gear/shields #4` | "The code, 40 to 100": raise the shipped shield config (and `configs_edited`) to the code's physical values |
 
 Ruled earlier and part of this run: `alcohol/vineryport #29`, `gear/shields #3`, `gameplay/misc #9` (renaming goes in
 the grindstone, `gear-tuning #6`), `misc-gameplay #5` (End only), `potions/potions #7` (the two brews of food plan 4.20).
@@ -103,6 +108,12 @@ None open. A1 to A5 are rulings B45 to B49. Where an audit or the food plan diff
 wins; audit defaults no ruling names stand as written there.
 
 - A6: B50 "served raw" includes rolls with kelp or sea pickle; the run lists every food that gets or loses an effect.
+- A7: stacks of the removed dragon egg shell knife swap to the netherite knife (the new smithing base).
+
+## Investigation results
+
+Written here by the [investigation run](plan_1.4.0_investigations.md): one line per item with a link to its report, the
+owner's ruling, and the work it adds to the Order table. Empty until that run; if it has not run, build without it.
 
 ## Order
 
@@ -113,9 +124,9 @@ ruled above join the step of the jar they touch.
 |---|---|---|---|---|---|
 | 0 | Preflight, premise checks, the start round of questions | agent, owner | no | not run | none |
 | 1 | Wave 1 of the food plan (R3): review the uncommitted diff, finish, check, commit | agent | no | not run | none |
-| 2 | Food plan R4 wave 2 (scripts) and audit F BUILD 1; rulings that need no jar: B6 to B11 worldgen data, B13, B14 | agent | no | not run | step 1 |
+| 2 | Food plan R4 wave 2 (scripts) and audit F BUILD 1; rulings that need no jar: B6 to B11 worldgen data, B13, B14, B72, B74, approved tips (B65) | agent | no | not run | step 1 |
 | 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java), B63 dyeing, B66, B67 (tip code), B68 | agent | no | not run | step 1 |
-| 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38, B41, B44, B48, B50 to B57, B59, B62 | agent | no | not run | step 3 |
+| 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38, B41, B44, B48, B50 to B57, B59, B62, B70, B71 | agent | no | not run | step 3 |
 | 5 | Raspberry Pie (R4 wave 6), B30 | agent | no | not run | step 3 |
 | 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust), B59 to B62 | agent | no | not run | step 3 |
 | 7 | Food families, one dump, can types (R4 wave 8); then JEI order fill, [plan_jei_order.md](plan_jei_order.md) steps 3 to 6 (B69) | agent | no | not run | steps 2, 4, 5 |
@@ -152,7 +163,8 @@ Work steps 1 to 10 of the Order table. The owner rulings are settled; do not ask
 a time; other subagents where they help. Rules for build agents: food plan R6. Never draw, recolor or generate a
 texture without the source and palette I named. Never delete an item id without a swap entry (only exception:
 delightful:chunkwich, B33, and the kebab and bibimbap items, B54). Skip everything in
-plan_1.4.0_investigations.md, including gear/shields #4 in audit F.
+plan_1.4.0_investigations.md, including gear/shields #4 in audit F; do build what its results added
+to the plan under "Investigation results".
 
 Test: write rows for everything built (test prefixes from testing/test_prefix_index.md). Throwaway servers and clients
 are authorized, one game JVM at a time, Distant Horizons off unless the row needs it. Fix every FAIL or crash, rebuild,
@@ -178,3 +190,4 @@ installed, disk cleared, and whether a changelog bullet was added.
 - 2026-12-27: plan written in a planning session with the owner's rulings; nothing built.
 - 2026-12-27: B63 to B69 added (dyeing, loading tips, campfire fuel, JEI order); nothing built.
 - 2026-12-27: audits and investigations split into [plan_1.4.0_investigations.md](plan_1.4.0_investigations.md).
+- 2026-12-27: B70 to B74 (End knives, armor trims, shields) and the investigation results section added; nothing built.
