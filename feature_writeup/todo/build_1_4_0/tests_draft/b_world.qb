@@ -106,10 +106,9 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## ST-342 | Island structure at y 150 to 230, at least 16 above high ground
 @group B, fresh world with zztest dimensions
 @commands `/place structure creativeworldgen:sky_island` eight times in a flat world with ground at y 64 and four times in one with ground at y 200; the lowest block of each read from the saved chunks
-@pass low ground: every lowest block at y 149 to 230, not all alike; high ground: at y 214 to 230
-@fails SkyIslandStructure (height or gap); before: 135 to 165 above the ground, so 199 to 229 on the low ground and the build limit on the high one
+@pass low ground: every lowest block at y 150 to 230, not all alike; high ground: at y 216 to 230
+@fails SkyIslandStructure (height or gap); before: 135 to 165 above the ground, so 199 to 229 on the low ground and the build limit on the high one. One block too low (149 or 215): a jar older than step 6 part 3b (jigsaw pieces move by their ground level delta of 1)
 @from B9, step6_2_results.md test line Island structure
-@odds as built the lowest layer lies one below the drawn height (jigsaw pieces move by their ground level delta of 1), so 149 and 214 count as right here; the ruling says 150
 @code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/SkyIslandStructure.java
 > execute in zztest:low run forceload add 0 0 511 63
 > execute in zztest:high run forceload add 0 0 255 63
@@ -130,8 +129,8 @@ sleep 2
 count Generated structure "?creativeworldgen:sky_island == 12
 > save-all flush
 waitlog Saved the game 300
-shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/structure_check.py" highest low 64 149 230 8
-shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/structure_check.py" highest high 200 214 230 4
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/structure_check.py" highest low 64 150 230 8
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/structure_check.py" highest high 200 216 230 4
 > execute in zztest:low run forceload remove all
 > execute in zztest:high run forceload remove all
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)

@@ -577,11 +577,11 @@ expect \[zpth\] mod ef61pushp .* pos=29081(6\.9|7\.0)
 > fill 290800 -61 31216 290831 -61 31231 minecraft:grass_block
 reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
 
-## EF-62 | Steady in razor wire and in a 6 layer leaf pile (two suspected bugs)
+## EF-62 | Steady in razor wire and in a 6 layer leaf pile: neither slows nor pricks (fixed in step 6 part 3b)
 @group A
 @commands bots with and without Steady walk 14 blocks of razor wire; a vulnerable bot walks 10 times through 22 blocks of 6 layer oak leaves, without and then with Steady
 @pass in razor wire the Steady bot walks at 0.19 blocks a tick or more; a walker in 6 layers keeps full health with Steady as without it (only a sprinter is pricked there)
-@fails expected to fail as built: RazorWireBlockEntity.onEntityCollision of Immersive Engineering divides the motion by 5 itself, not through makeStuckInBlock, and SteadyMoveMixin hooks only stepOn and the stuck call (about 0.11); LeafThorns.onPlayerTick divides the speed by the pile's slowdown, which a Steady holder does not have, so a walk counts as a sprint
+@fails a jar older than step 6 part 3b. About 0.11 blocks a tick: RazorWireBlockEntity.onEntityCollision of Immersive Engineering still divides the motion by 5 (SteadyMoveMixin covers only stepOn and the stuck call); no STEADY-UNHURT line: LeafThorns.onPlayerTick still divides the speed by the pile's slowdown, which a Steady holder does not have, so a walk counts as a sprint
 @from step6_2_results.md section 2; SQ-PS15B-17 (r1203/w1_gameplay.qb)
 @family server/entities/effects
 @feature effects

@@ -1,0 +1,940 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-28): server rows of build step 6 part 3a: shields, gear stats, echo hits, Haste, grindstone,
+# Bottled Air. World group A (superflat, ground y -61), area x 290848 to 290943, z 31024 to 31167. equipment_probe.js adds /zeq,
+# equipment_check.py compares the numbers. GR-54 switches the gamerule grindstoneRepairsAll on for a moment. No row has run.
+
+@@section 1
+@@title 1.4.0 step 6 part 3a: shields, gear, grindstone, Bottled Air
+@@family server/player/gear
+@@feature shields
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@prep copy feature_writeup/todo/build_1_4_0/tests_draft/equipment_probe.js kubejs/server_scripts/zz_equipment_probe.js
+@@jars creativeequipment creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_3a_results.md feature_writeup/todo/build_1_4_0/step6_design.md
+@@code development/creativeEquipment/src/main development/creativeCommon/src/main/resources/data/creativecommon/damage_tags
+
+## SH-48 | Shields: physical, fire, half fire and small hits, eight tiers
+@group A
+@commands nine bots raise copper, gold, iron, diamond, netherite, echo, felsic, dragon and nothing; one hit of 40 per kind from an iron golem in front or without a place; then a zombie hit of 3
+@pass left of 40, copper to dragon. Physical: 24, 20, 16, 12, 8, 4, 2, 0. Fireball and burning bite: 32, 20, 23, 13, 4, 2, 1, 0. Fan lava, fan fire: 40, 20, 30, 14, 0, 0, 0, 0. Of 3: 1.8, 1.5, 1.2, then 0 (under 1 becomes 0)
+@fails ShieldConfig (toml of an older version still loaded: old percentages), ShieldCategory.classify, damage tags fire_physical and fire
+@from step6_3a_results.md section 2 rows Physical, Fire, Half fire; test 1
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/shield development/creativeCommon/src/main/resources/data/creativecommon/damage_tags
+pace 0.4
+> forceload add 290848 31024 290879 31095
+sleep 3
+> summon minecraft:iron_golem 290863.5 -60 31035.5 {NoAI:1b,PersistenceRequired:1b,Tags:["zeqf"]}
+> summon minecraft:iron_golem 290863.5 -60 31085.5 {NoAI:1b,PersistenceRequired:1b,Tags:["zeqb"]}
+> zeq spawn sh48x 290851.5 -60 31060.5 3 9
+waitlog \[starter-kit\] .* kit given to sh48x8 60
+sleep 5
+> zeq arm sh48x 180 0 1200 creativeequipment:copper_shield,creativeequipment:gold_shield,minecraft:shield,creativeequipment:diamond_shield,creativeequipment:netherite_shield,creativeequipment:echo_shield,creativeequipment:felsic_shield,creativeequipment:dragon_shield,none
+sleep 2
+> zeq table sh48x 9 sh48a 40 zeqf zeqb mob shot fireball firebite fanlava fanfire lava
+waitlog \[zeq\] table sh48a done 44
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/equipment_check.py" shields sh48x sh48a mob=physical shot=physical fireball=half firebite=half fanlava=fire fanfire=fire lava=fire
+> zeq table sh48x 9 sh48b 3 zeqf zeqb mob
+waitlog \[zeq\] table sh48b done 32
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/equipment_check.py" shields sh48x sh48b mob=physical
+> pbot remove sh48x0
+> pbot remove sh48x1
+> pbot remove sh48x2
+> pbot remove sh48x3
+> pbot remove sh48x4
+> pbot remove sh48x5
+> pbot remove sh48x6
+> pbot remove sh48x7
+> pbot remove sh48x8
+> kill @e[type=minecraft:iron_golem,x=290848,y=-62,z=31024,dx=32,dy=10,dz=72]
+reject (\[zeq\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SH-49 | Shields: magic, electric, cold, chemical, and the burning, thorn and freezing ticks
+@group A
+@commands the bots of SH-48; one hit of 40 per kind
+@pass left of 40, copper to dragon. Magic: 40, 28, 40, 30, 20, 16, 10, 0. Electric: 20, 28, 40, 40, 40, 20, 10, 0. Acid: 40, 28, 40, 40, 40, 20, 10, 0. Freezing: 40 up to netherite, then 20, 10, 0. Burning, fire, magma: 40 up to diamond, then 0. Cactus, berry bush: 40 up to iron, then 12, 8, 4, 2, 0
+@fails ShieldTickGate (which tiers try ticks), DamageTags; dragonBreath and acid are read by id
+@from step6_3a_results.md section 2; test 1
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/shield development/creativeCommon/src/main/resources/data/creativecommon/damage_tags
+pace 0.4
+> forceload add 290848 31024 290879 31095
+sleep 3
+> summon minecraft:iron_golem 290863.5 -60 31035.5 {NoAI:1b,PersistenceRequired:1b,Tags:["zeqf"]}
+> summon minecraft:iron_golem 290863.5 -60 31085.5 {NoAI:1b,PersistenceRequired:1b,Tags:["zeqb"]}
+> zeq spawn sh49x 290851.5 -60 31060.5 3 9
+waitlog \[starter-kit\] .* kit given to sh49x8 60
+sleep 5
+> zeq arm sh49x 180 0 1200 creativeequipment:copper_shield,creativeequipment:gold_shield,minecraft:shield,creativeequipment:diamond_shield,creativeequipment:netherite_shield,creativeequipment:echo_shield,creativeequipment:felsic_shield,creativeequipment:dragon_shield,none
+sleep 2
+> zeq table sh49x 9 sh49a 40 zeqf zeqb magic breath lightning wire acid ieacid freeze onfire infire hotfloor cactus berry
+waitlog \[zeq\] table sh49a done 54
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/equipment_check.py" shields sh49x sh49a magic=magic breath=magic lightning=electric wire=electric acid=chemical ieacid=chemical freeze=cold onfire=burning infire=burning hotfloor=burning cactus=contact berry=contact
+> pbot remove sh49x0
+> pbot remove sh49x1
+> pbot remove sh49x2
+> pbot remove sh49x3
+> pbot remove sh49x4
+> pbot remove sh49x5
+> pbot remove sh49x6
+> pbot remove sh49x7
+> pbot remove sh49x8
+> kill @e[type=minecraft:iron_golem,x=290848,y=-62,z=31024,dx=32,dy=10,dz=72]
+reject (\[zeq\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SH-50 | Shields: where a hit comes from: behind, above, below, a saw in front and behind
+@group A
+@commands the bots of SH-48 look ahead, 45, 44 and 90 degrees up and down; Mechanical Saws without power stand in front of them, then behind
+@pass nothing blocked from behind; anvil, falling block and stalactite blocked as physical only from 45 degrees up on; stalagmite only from 45 degrees down on; a fall never; the saw blocked as physical when no machine is near or it stands in front, not from behind
+@fails ShieldBlocking.blocks (from_above, from_below, machine_hit), nearestMachine; the block tag creativeequipment:shield_machines (empty: the saw behind is blocked)
+@from step6_3a_results.md test 2; step6_design.md 3.4
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/shield development/creativeCommon/src/main/resources/data/creativecommon/damage_tags kubejs/data/creativeequipment/kubejs/tags/equipmenttags.js
+pace 0.4
+> forceload add 290848 31024 290879 31095
+sleep 3
+> summon minecraft:iron_golem 290863.5 -60 31035.5 {NoAI:1b,PersistenceRequired:1b,Tags:["zeqf"]}
+> summon minecraft:iron_golem 290863.5 -60 31085.5 {NoAI:1b,PersistenceRequired:1b,Tags:["zeqb"]}
+> zeq spawn sh50x 290851.5 -60 31060.5 3 9
+waitlog \[starter-kit\] .* kit given to sh50x8 60
+sleep 5
+> zeq arm sh50x 180 0 2400 creativeequipment:copper_shield,creativeequipment:gold_shield,minecraft:shield,creativeequipment:diamond_shield,creativeequipment:netherite_shield,creativeequipment:echo_shield,creativeequipment:felsic_shield,creativeequipment:dragon_shield,none
+sleep 2
+> cdevtest tag block creativeequipment:shield_machines
+expect verb=tag .*create:mechanical_saw
+> zeq table sh50x 9 ahead 40 zeqf zeqb mobback shotback fireballback anvil block stalactite stalagmite fall saw
+waitlog \[zeq\] table ahead done 48
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/equipment_check.py" shields sh50x ahead mobback=none shotback=none fireballback=none anvil=none block=none stalactite=none stalagmite=none fall=none saw=physical
+> zeq turn sh50x 9 180 -45
+> zeq table sh50x 9 up45 40 zeqf zeqb anvil block stalactite stalagmite
+waitlog \[zeq\] table up45 done 38
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/equipment_check.py" shields sh50x up45 anvil=physical block=physical stalactite=physical stalagmite=none
+> zeq turn sh50x 9 180 -44
+> zeq table sh50x 9 up44 40 zeqf zeqb anvil
+waitlog \[zeq\] table up44 done 32
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/equipment_check.py" shields sh50x up44 anvil=none
+> zeq turn sh50x 9 180 -90
+> zeq table sh50x 9 up90 40 zeqf zeqb anvil
+waitlog \[zeq\] table up90 done 32
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/equipment_check.py" shields sh50x up90 anvil=physical
+> zeq turn sh50x 9 180 45
+> zeq table sh50x 9 down45 40 zeqf zeqb stalagmite anvil
+waitlog \[zeq\] table down45 done 34
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/equipment_check.py" shields sh50x down45 stalagmite=physical anvil=none
+> zeq turn sh50x 9 180 44
+> zeq table sh50x 9 down44 40 zeqf zeqb stalagmite
+waitlog \[zeq\] table down44 done 32
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/equipment_check.py" shields sh50x down44 stalagmite=none
+> zeq turn sh50x 9 180 0
+> fill 290850 -60 31059 290876 -60 31059 create:mechanical_saw[facing=up]
+sleep 1
+> zeq table sh50x 9 sawfront 40 zeqf zeqb saw mob
+waitlog \[zeq\] table sawfront done 34
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/equipment_check.py" shields sh50x sawfront saw=physical mob=physical
+> fill 290850 -60 31059 290876 -60 31059 minecraft:air
+> fill 290850 -60 31061 290876 -60 31061 create:mechanical_saw[facing=up]
+sleep 1
+> zeq table sh50x 9 sawback 40 zeqf zeqb saw
+waitlog \[zeq\] table sawback done 32
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/equipment_check.py" shields sh50x sawback saw=none
+> fill 290850 -60 31061 290876 -60 31061 minecraft:air
+> pbot remove sh50x0
+> pbot remove sh50x1
+> pbot remove sh50x2
+> pbot remove sh50x3
+> pbot remove sh50x4
+> pbot remove sh50x5
+> pbot remove sh50x6
+> pbot remove sh50x7
+> pbot remove sh50x8
+> kill @e[type=minecraft:iron_golem,x=290848,y=-62,z=31024,dx=32,dy=10,dz=72]
+reject (\[zeq\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SH-51 | Shields in the world: falling anvil, lava, burning, powder snow, poison, TNT
+@group A
+@commands eight bots with raised shields and three around a TNT; an anvil falls 10 blocks on two iron holders and a bare bot; one block of lava under netherite and iron, then gone; powder snow around netherite and echo; Poison and Instant Damage on netherite; TNT 4 blocks from a netherite holder facing it, one facing away, one bare
+@pass the anvil: full on the holder looking ahead, 0.4 on the one looking up; lava 4 a hit through both shields; burning afterwards 1 a hit on iron, none on netherite; freezing 1 on netherite, none on echo; Poison 1 a hit, Instant Damage 3 of 6; TNT: 0.2 from the front, full from behind
+@fails LavaHurtMixin / HitOrigin (lava or explosion center unknown), EffectTickContext (poison blocked), ShieldTickGate; no freeze line at all: the bot left the snow (setup)
+@from step6_3a_results.md tests 2, 3; step6_design.md 3.4
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/shield development/creativeCommon/src/main/resources/data/creativecommon/damage_tags
+pace 0.4
+> forceload add 290880 31024 290911 31071
+sleep 3
+> gamerule naturalRegeneration false
+> zeq spawn sh51x 290882.5 -60 31030.5 3 8
+> pbot spawn sh51x1 290885.5 -60 31030.5 minecraft:overworld survival
+> zeq spawn sh51t 290890.5 -60 31060.5 3 3
+waitlog \[starter-kit\] .* kit given to sh51t2 60
+sleep 5
+> zeq arm sh51x 180 0 2400 minecraft:shield,minecraft:shield,none,creativeequipment:netherite_shield,minecraft:shield,creativeequipment:netherite_shield,creativeequipment:echo_shield,creativeequipment:netherite_shield
+> zeq arm sh51t 180 0 2400 creativeequipment:netherite_shield,creativeequipment:netherite_shield,none
+> pbot look sh51x1 180 -90
+sleep 1
+> summon minecraft:falling_block 290882.5 -49 31030.5 {BlockState:{Name:"minecraft:anvil"},Time:1,HurtEntities:1b,FallHurtAmount:2.0f,FallHurtMax:40,DropItem:0b}
+> summon minecraft:falling_block 290885.5 -49 31030.5 {BlockState:{Name:"minecraft:anvil"},Time:1,HurtEntities:1b,FallHurtAmount:2.0f,FallHurtMax:40,DropItem:0b}
+> summon minecraft:falling_block 290888.5 -49 31030.5 {BlockState:{Name:"minecraft:anvil"},Time:1,HurtEntities:1b,FallHurtAmount:2.0f,FallHurtMax:40,DropItem:0b}
+sleep 3
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/equipment_check.py" ratio sh51x0 sh51x2 anvil 0.95 1.05
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/equipment_check.py" ratio sh51x1 sh51x2 anvil 0.37 0.43
+> fill 290882 -60 31030 290888 -60 31030 minecraft:air
+> setblock 290891 -61 31030 minecraft:lava
+> setblock 290894 -61 31030 minecraft:lava
+sleep 3
+> setblock 290891 -61 31030 minecraft:air
+> setblock 290894 -61 31030 minecraft:air
+sleep 4
+count verb=hurts who=sh51x3 t=\d+ source=lava amount=4(\.0)?\s >= 2
+count verb=hurts who=sh51x4 t=\d+ source=lava amount=4(\.0)?\s >= 2
+expect verb=hurts who=sh51x4 t=\d+ source=onFire amount=1(\.0)?\s
+reject verb=hurts who=sh51x3 t=\d+ source=(onFire|inFire) amount=(?!0(\.0)?\s)
+> fill 290897 -60 31030 290897 -59 31030 minecraft:powder_snow
+> fill 290900 -60 31030 290900 -59 31030 minecraft:powder_snow
+waitlog verb=hurts who=sh51x5 t=\d+ source=freeze amount=1(\.0)?\s 40
+sleep 3
+reject verb=hurts who=sh51x6 t=\d+ source=freeze amount=(?!0(\.0)?\s)
+> effect give sh51x7 minecraft:poison 6 0
+sleep 6
+> effect give sh51x7 minecraft:instant_damage 1 0
+sleep 1
+count verb=hurts who=sh51x7 t=\d+ source=magic amount=1(\.0)?\s >= 2
+expect verb=hurts who=sh51x7 t=\d+ source=magic amount=3(\.0)?\s
+> fill 290882 -61 31048 290898 -61 31064 minecraft:obsidian
+> tp sh51t0 290890.5 -60 31060.5 180 0
+> tp sh51t1 290894.5 -60 31056.5 -90 0
+> tp sh51t2 290886.5 -60 31056.5 90 0
+sleep 1
+> summon minecraft:tnt 290890.5 -60 31056.5 {Fuse:20}
+sleep 3
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/equipment_check.py" ratio sh51t0 sh51t2 "explosion\S*" 0.15 0.25
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/equipment_check.py" ratio sh51t1 sh51t2 "explosion\S*" 0.9 1.1
+> pbot remove sh51x0
+> pbot remove sh51x1
+> pbot remove sh51x2
+> pbot remove sh51x3
+> pbot remove sh51x4
+> pbot remove sh51x5
+> pbot remove sh51x6
+> pbot remove sh51x7
+> pbot remove sh51t0
+> pbot remove sh51t1
+> pbot remove sh51t2
+> fill 290880 -60 31024 290911 -56 31071 minecraft:air
+> fill 290880 -61 31024 290911 -61 31071 minecraft:grass_block
+> gamerule naturalRegeneration true
+reject (\[zeq\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## GT-313 | Echo sword, pickaxe, axe, shovel and hoe: four effects on hit, nothing else, for 5 and 3 s
+@group A
+@commands one bot hits five iron golems, each with another echo tool; the effects read at once, after 3.5 s and after 7 s
+@pass each golem: Weakness II, Darkness I and Blindness I for 5 s, Slowness II for 3 s, and no other effect; Slowness goes first, then all
+@fails gear_effects.js echoHit; EchoSwordEffectProcedureMixin (an extra effect on the sword); Darkness II: the level cap
+@from step6_3a_results.md test 4
+@feature armor_effects
+@code development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/gear_effects.js development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/EchoSwordEffectProcedureMixin.java
+pace 0.4
+> forceload add 290912 31024 290943 31071
+sleep 3
+> pbot spawn gt313 290914.5 -60 31030.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to gt313 30
+sleep 1
+> clear gt313
+> effect clear gt313
+> pbot pickup gt313 off
+> summon minecraft:iron_golem 290916.5 -60 31033.5 {NoAI:1b,PersistenceRequired:1b,Tags:["gt130"]}
+> pbot inv gt313 set 0 create_deep_dark:echo_sword 1
+> summon minecraft:iron_golem 290919.5 -60 31033.5 {NoAI:1b,PersistenceRequired:1b,Tags:["gt131"]}
+> pbot inv gt313 set 1 creativeequipment:echo_pickaxe 1
+> summon minecraft:iron_golem 290922.5 -60 31033.5 {NoAI:1b,PersistenceRequired:1b,Tags:["gt132"]}
+> pbot inv gt313 set 2 creativeequipment:echo_axe 1
+> summon minecraft:iron_golem 290925.5 -60 31033.5 {NoAI:1b,PersistenceRequired:1b,Tags:["gt133"]}
+> pbot inv gt313 set 3 creativeequipment:echo_shovel 1
+> summon minecraft:iron_golem 290928.5 -60 31033.5 {NoAI:1b,PersistenceRequired:1b,Tags:["gt134"]}
+> pbot inv gt313 set 4 creativeequipment:echo_hoe 1
+> pbot inv gt313 select 0
+sleep 1
+> pbot attack gt313 @e[tag=gt130,limit=1]
+> zeq fx gt130 hit0
+> pbot inv gt313 select 1
+sleep 1
+> pbot attack gt313 @e[tag=gt131,limit=1]
+> zeq fx gt131 hit1
+> pbot inv gt313 select 2
+sleep 1
+> pbot attack gt313 @e[tag=gt132,limit=1]
+> zeq fx gt132 hit2
+> pbot inv gt313 select 3
+sleep 1
+> pbot attack gt313 @e[tag=gt133,limit=1]
+> zeq fx gt133 hit3
+> pbot inv gt313 select 4
+sleep 1
+> pbot attack gt313 @e[tag=gt134,limit=1]
+> zeq fx gt134 hit4
+expect \[zeq\] fx hit0 minecraft:blindness:0:(8\d|9\d|100),minecraft:darkness:0:(8\d|9\d|100),minecraft:slowness:1:(4\d|5\d|60),minecraft:weakness:1:(8\d|9\d|100)$
+expect \[zeq\] fx hit1 minecraft:blindness:0:(8\d|9\d|100),minecraft:darkness:0:(8\d|9\d|100),minecraft:slowness:1:(4\d|5\d|60),minecraft:weakness:1:(8\d|9\d|100)$
+expect \[zeq\] fx hit2 minecraft:blindness:0:(8\d|9\d|100),minecraft:darkness:0:(8\d|9\d|100),minecraft:slowness:1:(4\d|5\d|60),minecraft:weakness:1:(8\d|9\d|100)$
+expect \[zeq\] fx hit3 minecraft:blindness:0:(8\d|9\d|100),minecraft:darkness:0:(8\d|9\d|100),minecraft:slowness:1:(4\d|5\d|60),minecraft:weakness:1:(8\d|9\d|100)$
+expect \[zeq\] fx hit4 minecraft:blindness:0:(8\d|9\d|100),minecraft:darkness:0:(8\d|9\d|100),minecraft:slowness:1:(4\d|5\d|60),minecraft:weakness:1:(8\d|9\d|100)$
+sleep 3.4
+> zeq fx gt134 later
+expect \[zeq\] fx later minecraft:blindness:0:\d+,minecraft:darkness:0:\d+,minecraft:weakness:1:\d+$
+sleep 3
+> zeq fx gt134 end
+expect \[zeq\] fx end -$
+> pbot remove gt313
+> kill @e[type=minecraft:iron_golem,x=290912,y=-62,z=31024,dx=32,dy=10,dz=48]
+reject (\[zeq\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## GT-314 | Haste I with felsic, II with dragon pickaxe, axe and shovel; gone while crouching and when put away; a potion of Haste stays
+@group A
+@commands a bot holds each tool: standing, crouching, then a stick; at the end Haste III from a potion while it crouches with the felsic pickaxe
+@pass Haste I or II while standing; none 1.2 s after crouching or switching; the potion's Haste III untouched
+@fails gear_effects.js held rows; tool_effects.js unlessCrouching (gives nothing: no Haste at all)
+@from step6_3a_results.md test 5; B4
+@feature armor_effects
+@code development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/gear_effects.js kubejs/data/creativecommon/kubejs/effects/tool_effects.js
+pace 0.4
+> forceload add 290912 31024 290943 31071
+sleep 3
+> pbot spawn gt314 290914.5 -60 31040.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to gt314 30
+sleep 1
+> clear gt314
+> effect clear gt314
+> pbot pickup gt314 off
+> pbot inv gt314 set 8 minecraft:stick 1
+> pbot inv gt314 set 0 felsic_gear:felsic_pickaxe 1
+> pbot inv gt314 set 1 felsic_gear:felsic_axe 1
+> pbot inv gt314 set 2 felsic_gear:felsic_shovel 1
+> pbot inv gt314 set 3 dragonloot:dragon_pickaxe 1
+> pbot inv gt314 set 4 dragonloot:dragon_axe 1
+> pbot inv gt314 set 5 dragonloot:dragon_shovel 1
+> pbot inv gt314 select 0
+sleep 1
+> zeq fx gt314 fpick
+> pbot sneak gt314 on
+sleep 1.2
+> zeq fx gt314 fpickcrouch
+> pbot sneak gt314 off
+> pbot inv gt314 select 8
+sleep 1.2
+> zeq fx gt314 fpickaway
+expect \[zeq\] fx fpick (\S*,)?minecraft:haste:0:
+expect \[zeq\] fx fpickcrouch (?!\S*haste)
+expect \[zeq\] fx fpickaway (?!\S*haste)
+> pbot inv gt314 select 1
+sleep 1
+> zeq fx gt314 faxe
+> pbot sneak gt314 on
+sleep 1.2
+> zeq fx gt314 faxecrouch
+> pbot sneak gt314 off
+> pbot inv gt314 select 8
+sleep 1.2
+> zeq fx gt314 faxeaway
+expect \[zeq\] fx faxe (\S*,)?minecraft:haste:0:
+expect \[zeq\] fx faxecrouch (?!\S*haste)
+expect \[zeq\] fx faxeaway (?!\S*haste)
+> pbot inv gt314 select 2
+sleep 1
+> zeq fx gt314 fshovel
+> pbot sneak gt314 on
+sleep 1.2
+> zeq fx gt314 fshovelcrouch
+> pbot sneak gt314 off
+> pbot inv gt314 select 8
+sleep 1.2
+> zeq fx gt314 fshovelaway
+expect \[zeq\] fx fshovel (\S*,)?minecraft:haste:0:
+expect \[zeq\] fx fshovelcrouch (?!\S*haste)
+expect \[zeq\] fx fshovelaway (?!\S*haste)
+> pbot inv gt314 select 3
+sleep 1
+> zeq fx gt314 dpick
+> pbot sneak gt314 on
+sleep 1.2
+> zeq fx gt314 dpickcrouch
+> pbot sneak gt314 off
+> pbot inv gt314 select 8
+sleep 1.2
+> zeq fx gt314 dpickaway
+expect \[zeq\] fx dpick (\S*,)?minecraft:haste:1:
+expect \[zeq\] fx dpickcrouch (?!\S*haste)
+expect \[zeq\] fx dpickaway (?!\S*haste)
+> pbot inv gt314 select 4
+sleep 1
+> zeq fx gt314 daxe
+> pbot sneak gt314 on
+sleep 1.2
+> zeq fx gt314 daxecrouch
+> pbot sneak gt314 off
+> pbot inv gt314 select 8
+sleep 1.2
+> zeq fx gt314 daxeaway
+expect \[zeq\] fx daxe (\S*,)?minecraft:haste:1:
+expect \[zeq\] fx daxecrouch (?!\S*haste)
+expect \[zeq\] fx daxeaway (?!\S*haste)
+> pbot inv gt314 select 5
+sleep 1
+> zeq fx gt314 dshovel
+> pbot sneak gt314 on
+sleep 1.2
+> zeq fx gt314 dshovelcrouch
+> pbot sneak gt314 off
+> pbot inv gt314 select 8
+sleep 1.2
+> zeq fx gt314 dshovelaway
+expect \[zeq\] fx dshovel (\S*,)?minecraft:haste:1:
+expect \[zeq\] fx dshovelcrouch (?!\S*haste)
+expect \[zeq\] fx dshovelaway (?!\S*haste)
+> effect give gt314 minecraft:haste 60 2
+> pbot inv gt314 select 0
+> pbot sneak gt314 on
+sleep 1.2
+> zeq fx gt314 potion
+expect \[zeq\] fx potion (\S*,)?minecraft:haste:2:1[01]\d\d(,|$)
+> pbot remove gt314
+reject (\[zeq\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## GT-315 | Dragon Tooth Knife: 6.5 magic damage, netherite armor takes nothing off, a netherite shield half
+@group A
+@commands a bot hits a bot in full netherite armor, a bare one, and one with a raised netherite shield that faces it; then the first two with a netherite knife as control
+@pass dragon tooth: 6.5 on both, 3.25 past the shield (magic 50 %, physical would be 1.3); netherite knife: 5.5 on the bare one, clearly less on the armored one
+@fails MagicWeapons.onAttack, the item tag creativeequipment:magic_weapons, tune_tools.js. All hits missing: pvp is off (setup)
+@from step6_3a_results.md test 6; B71
+@feature gear_tuning
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/MagicWeapons.java development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/func/tune_tools.js
+pace 0.4
+> forceload add 290912 31024 290943 31071
+sleep 3
+> zeq spawn gt315x 290916.5 -60 31050.5 3 3
+> pbot spawn gt315 290914.5 -60 31046.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to gt315 30
+sleep 1
+> clear gt315
+> effect clear gt315
+> pbot pickup gt315 off
+> pbot inv gt315 set 0 ends_delight:dragon_tooth_knife 1
+> pbot inv gt315 set 1 farmersdelight:netherite_knife 1
+sleep 3
+> zeq arm gt315x 135 0 1200 none,none,creativeequipment:netherite_shield
+> item replace entity gt315x0 armor.head with minecraft:netherite_helmet
+> item replace entity gt315x0 armor.chest with minecraft:netherite_chestplate
+> item replace entity gt315x0 armor.legs with minecraft:netherite_leggings
+> item replace entity gt315x0 armor.feet with minecraft:netherite_boots
+> pbot inv gt315 select 0
+sleep 2
+> pbot attack gt315 gt315x0
+> pbot attack gt315 gt315x1
+> pbot attack gt315 gt315x2
+sleep 1
+expect verb=hurts who=gt315x0 t=\d+ source=player amount=6\.5(\.0)? final=6\.5\s
+expect verb=hurts who=gt315x1 t=\d+ source=player amount=6\.5(\.0)? final=6\.5\s
+expect verb=hurts who=gt315x2 t=\d+ source=player amount=3\.25(\.0)? final=3\.25\s
+> pbot inv gt315 select 1
+sleep 1
+> pbot attack gt315 gt315x0
+> pbot attack gt315 gt315x1
+sleep 1
+expect verb=hurts who=gt315x1 t=\d+ source=player amount=5\.5 final=5\.5\s
+expect verb=hurts who=gt315x0 t=\d+ source=player amount=5\.5 final=[0-4](\.\d+)?\s
+> pbot remove gt315
+> pbot remove gt315x0
+> pbot remove gt315x1
+> pbot remove gt315x2
+reject (\[zeq\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## GT-316 | Dragon bow, crossbow and trident hit twice as hard as the plain ones
+@group A
+@commands a bot shoots one arrow of each bow and crossbow at a wall and the arrow is read; it hits an iron golem with each trident and throws it
+@pass arrow base damage 2 from the plain bow and crossbow, 4 from the dragon ones (before: 3.5); trident 9 and 18 in melee, 8 and 16 thrown
+@fails DragonSpecials, DragonBowMixin, DragonCrossbowMixin (Dragon Loot's own 1.25 x + 1 left in: 3.5 or 6), DragonTridentEntityMixin; no arrow: the use time of the weapon (setup)
+@from step6_3a_results.md section 3, test 7; B3
+@feature gear_tuning
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/DragonSpecials.java development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin
+pace 0.4
+> forceload add 290912 31024 290943 31071
+sleep 3
+> pbot spawn gt316 290930.5 -60 31046.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to gt316 30
+sleep 1
+> clear gt316
+> effect clear gt316
+> pbot pickup gt316 off
+> fill 290929 -60 31052 290941 -57 31052 minecraft:stone
+> tp gt316 290930.5 -60 31046.5 0 0
+> pbot inv gt316 set 0 minecraft:bow 1
+> pbot inv gt316 set 1 dragonloot:dragon_bow 1
+> pbot inv gt316 set 2 minecraft:crossbow 1
+> pbot inv gt316 set 3 dragonloot:dragon_crossbow 1
+> pbot inv gt316 set 9 minecraft:arrow 32
+> pbot inv gt316 select 0
+sleep 1
+> pbot useitem gt316 main 30
+sleep 2.5
+> say GT316 bow
+> data get entity @e[type=minecraft:arrow,x=290925,y=-62,z=31044,dx=16,dy=8,dz=12,limit=1] damage
+> kill @e[type=minecraft:arrow,x=290925,y=-62,z=31044,dx=16,dy=8,dz=12]
+shell sed -n "/GT316 bow\$/,\$p" logs/latest.log | grep -m1 "following entity data" | grep -E "data: 2\.0d"
+> pbot inv gt316 select 1
+sleep 1
+> pbot useitem gt316 main 30
+sleep 2.5
+> say GT316 dbow
+> data get entity @e[type=minecraft:arrow,x=290925,y=-62,z=31044,dx=16,dy=8,dz=12,limit=1] damage
+> kill @e[type=minecraft:arrow,x=290925,y=-62,z=31044,dx=16,dy=8,dz=12]
+shell sed -n "/GT316 dbow\$/,\$p" logs/latest.log | grep -m1 "following entity data" | grep -E "data: 4\.0d"
+> pbot inv gt316 select 2
+sleep 1
+> pbot useitem gt316 main 30
+sleep 2.5
+> pbot useitem gt316 main 1
+sleep 1.5
+> say GT316 xbow
+> data get entity @e[type=minecraft:arrow,x=290925,y=-62,z=31044,dx=16,dy=8,dz=12,limit=1] damage
+> kill @e[type=minecraft:arrow,x=290925,y=-62,z=31044,dx=16,dy=8,dz=12]
+shell sed -n "/GT316 xbow\$/,\$p" logs/latest.log | grep -m1 "following entity data" | grep -E "data: 2\.0d"
+> pbot inv gt316 select 3
+sleep 1
+> pbot useitem gt316 main 30
+sleep 2.5
+> pbot useitem gt316 main 1
+sleep 1.5
+> say GT316 dxbow
+> data get entity @e[type=minecraft:arrow,x=290925,y=-62,z=31044,dx=16,dy=8,dz=12,limit=1] damage
+> kill @e[type=minecraft:arrow,x=290925,y=-62,z=31044,dx=16,dy=8,dz=12]
+shell sed -n "/GT316 dxbow\$/,\$p" logs/latest.log | grep -m1 "following entity data" | grep -E "data: 4\.0d"
+> summon minecraft:iron_golem 290936.5 -60 31049.5 {NoAI:1b,PersistenceRequired:1b,Tags:["gt16"],Attributes:[{Name:"minecraft:generic.max_health",Base:200.0d}],Health:200.0f}
+> cdevtest hurts @e[tag=gt16,limit=1] 400
+> tp gt316 290936.5 -60 31046.5 0 0
+> pbot inv gt316 set 4 minecraft:trident 1
+> pbot inv gt316 set 5 dragonloot:dragon_trident 1
+> pbot inv gt316 select 4
+sleep 1
+> pbot attack gt316 @e[tag=gt16,limit=1]
+sleep 1.5
+> pbot useitem gt316 main 20
+sleep 2.5
+> pbot inv gt316 select 5
+sleep 1
+> pbot attack gt316 @e[tag=gt16,limit=1]
+sleep 1.5
+> pbot useitem gt316 main 20
+sleep 2.5
+expect verb=hurts who=\S+ t=\d+ source=player amount=9(\.0)?\s
+expect verb=hurts who=\S+ t=\d+ source=player amount=18(\.0)?\s
+expect verb=hurts who=\S+ t=\d+ source=trident amount=8(\.0)?\s
+expect verb=hurts who=\S+ t=\d+ source=trident amount=16(\.0)?\s
+> pbot remove gt316
+> kill @e[type=minecraft:iron_golem,x=290912,y=-62,z=31024,dx=32,dy=10,dz=48]
+> kill @e[type=dragonloot:dragon_trident]
+> kill @e[type=minecraft:trident,x=290912,y=-62,z=31024,dx=32,dy=10,dz=48]
+> fill 290929 -60 31052 290941 -57 31052 minecraft:air
+reject (\[zeq\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## GT-317 | Gear stats: dragon specials epic with enchantability 25, horse armor 15, End knives
+@group A
+@commands item stats read; three horses summoned in dragon, diamond and netherite horse armor
+@pass dragon bow, crossbow, trident: 3350 uses, enchantability 25, epic; horse armor epic, 15 armor on the horse (diamond 11, netherite 13); purpur and end stone knife 131 uses and the stone knife's damage; dragon tooth knife 3350, 25, epic
+@fails DragonSpecialsEnchantMixin, DragonHorseArmorMixin, tune_tools.js; 18 armor: the config still holds the old value
+@from step6_3a_results.md section 3, tests 8 and 9; B3, B70, B71
+@feature gear_tuning
+@family server/data/gear
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/DragonSpecials.java development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/func/tune_tools.js
+> zeq stat dragonloot:dragon_bow dragonloot:dragon_crossbow dragonloot:dragon_trident dragonloot:dragon_horse_armor minecraft:bow
+> zeq stat ends_delight:purpur_knife ends_delight:end_stone_knife moredelight:stone_knife farmersdelight:flint_knife ends_delight:dragon_tooth_knife
+count \[zeq\] stat dragonloot:dragon_(bow|crossbow|trident) uses=3350 ench=25 rarity=EPIC == 3
+expect \[zeq\] stat dragonloot:dragon_horse_armor \S+ \S+ rarity=EPIC horse=15$
+expect \[zeq\] stat minecraft:bow uses=384 ench=1 rarity=COMMON
+count \[zeq\] stat (ends_delight:(purpur|end_stone)_knife|moredelight:stone_knife|farmersdelight:flint_knife) uses=131 == 4
+expect \[zeq\] stat ends_delight:dragon_tooth_knife uses=3350 ench=25 rarity=EPIC
+> cdevtest attrs ends_delight:end_stone_knife
+> cdevtest attrs ends_delight:purpur_knife
+> cdevtest attrs moredelight:stone_knife
+count verb=attrs .*attribute=minecraft:generic.attack_damage op=ADDITION amount=1\.5 == 3
+> forceload add 290912 31024 290943 31071
+sleep 3
+> summon minecraft:horse 290914.5 -60 31060.5 {NoAI:1b,PersistenceRequired:1b,Tame:1b,Tags:["gt17dragon"],ArmorItem:{id:"dragonloot:dragon_horse_armor",Count:1b}}
+> summon minecraft:horse 290918.5 -60 31060.5 {NoAI:1b,PersistenceRequired:1b,Tame:1b,Tags:["gt17diamond"],ArmorItem:{id:"minecraft:diamond_horse_armor",Count:1b}}
+> summon minecraft:horse 290922.5 -60 31060.5 {NoAI:1b,PersistenceRequired:1b,Tame:1b,Tags:["gt17netherite"],ArmorItem:{id:"netherite_horse_armor:netherite_horse_armor",Count:1b}}
+sleep 2
+> attribute @e[tag=gt17dragon,limit=1] minecraft:generic.armor get
+> attribute @e[tag=gt17diamond,limit=1] minecraft:generic.armor get
+> attribute @e[tag=gt17netherite,limit=1] minecraft:generic.armor get
+expect attribute Armor for entity Horse is 15\.0
+expect attribute Armor for entity Horse is 11\.0
+expect attribute Armor for entity Horse is 13\.0
+> kill @e[type=minecraft:horse,x=290912,y=-62,z=31024,dx=32,dy=10,dz=48]
+reject (\[zeq\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## GR-54 | Grindstone click repair: 26, 51, 76, 83; with ingots 108, 133, 158, 166; enchanted refused; other items only by the gamerule
+@group A
+@commands a sneaking bot right-clicks a grindstone with worn items, with and without the material in the off hand, gamerule off and on; one click without sneaking
+@pass iron sword with 1 use left: 26, 51, 76, 83, 83 and no anvil cost; with ingots 108, 133, 158, 166, 166 for four ingots; Sharpness: nothing changes; a curse does not matter; iron pickaxe and wooden sword unchanged, with the gamerule on 26 and 24 (one plank used); without sneaking the screen opens and nothing is repaired
+@fails GrindstoneRepair.onRightClickBlock, repaired, allowed (METAL cache); the message and the block in the other hand are in CQ-GR-59
+@from step6_3a_results.md tests 10 to 13; briefs/gear_grindstone.md R1 to R13
+@feature gear_tuning
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/GrindstoneRepair.java
+pace 0.4
+> forceload add 290912 31072 290943 31103
+sleep 3
+> setblock 290920 -60 31090 minecraft:grindstone[face=floor]
+> pbot spawn gr54 290920.5 -60 31088.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to gr54 30
+sleep 1
+> clear gr54
+> effect clear gr54
+> pbot pickup gr54 off
+> gamerule grindstoneRepairsAll false
+> pbot sneak gr54 on
+> item replace entity gr54 weapon.mainhand with minecraft:iron_sword{Damage:249,RepairCost:7}
+> item replace entity gr54 weapon.offhand with minecraft:air
+> pbot use gr54 290920 -60 31090
+> zeq held gr54 free1
+> pbot use gr54 290920 -60 31090
+> zeq held gr54 free2
+> pbot use gr54 290920 -60 31090
+> zeq held gr54 free3
+> pbot use gr54 290920 -60 31090
+> zeq held gr54 free4
+> pbot use gr54 290920 -60 31090
+> zeq held gr54 free5
+expect \[zeq\] held free1 minecraft:iron_sword left=26 ench=false cost=0(\s|$)
+expect \[zeq\] held free2 minecraft:iron_sword left=51 ench=false cost=0(\s|$)
+expect \[zeq\] held free3 minecraft:iron_sword left=76 ench=false cost=0(\s|$)
+expect \[zeq\] held free4 minecraft:iron_sword left=83 ench=false cost=0(\s|$)
+expect \[zeq\] held free5 minecraft:iron_sword left=83 ench=false cost=0(\s|$)
+> item replace entity gr54 weapon.mainhand with minecraft:iron_sword{Damage:249}
+> item replace entity gr54 weapon.offhand with minecraft:iron_ingot 16
+> pbot use gr54 290920 -60 31090
+> zeq held gr54 ingot1
+> pbot use gr54 290920 -60 31090
+> zeq held gr54 ingot2
+> pbot use gr54 290920 -60 31090
+> zeq held gr54 ingot3
+> pbot use gr54 290920 -60 31090
+> zeq held gr54 ingot4
+> pbot use gr54 290920 -60 31090
+> zeq held gr54 ingot5
+expect \[zeq\] held ingot1 minecraft:iron_sword left=108 .*off=minecraft:iron_ingot\*15$
+expect \[zeq\] held ingot2 minecraft:iron_sword left=133 .*off=minecraft:iron_ingot\*14$
+expect \[zeq\] held ingot3 minecraft:iron_sword left=158 .*off=minecraft:iron_ingot\*13$
+expect \[zeq\] held ingot4 minecraft:iron_sword left=166 .*off=minecraft:iron_ingot\*12$
+expect \[zeq\] held ingot5 minecraft:iron_sword left=166 .*off=minecraft:iron_ingot\*12$
+> item replace entity gr54 weapon.mainhand with minecraft:netherite_axe{Damage:2030}
+> item replace entity gr54 weapon.offhand with minecraft:air
+> pbot use gr54 290920 -60 31090
+> zeq held gr54 naxe1
+expect \[zeq\] held naxe1 minecraft:netherite_axe left=204(\s|$)
+> item replace entity gr54 weapon.mainhand with minecraft:iron_sword{Damage:249,Enchantments:[{id:"minecraft:sharpness",lvl:3s}]}
+> item replace entity gr54 weapon.offhand with minecraft:iron_ingot 16
+> pbot use gr54 290920 -60 31090
+> zeq held gr54 sharp1
+expect \[zeq\] held sharp1 minecraft:iron_sword left=1 ench=true .*off=minecraft:iron_ingot\*16$
+> item replace entity gr54 weapon.mainhand with minecraft:iron_sword{Damage:249,Enchantments:[{id:"minecraft:vanishing_curse",lvl:1s}]}
+> item replace entity gr54 weapon.offhand with minecraft:air
+> pbot use gr54 290920 -60 31090
+> zeq held gr54 cursed1
+expect \[zeq\] held cursed1 minecraft:iron_sword left=26 ench=true
+> item replace entity gr54 weapon.mainhand with minecraft:iron_pickaxe{Damage:249}
+> item replace entity gr54 weapon.offhand with minecraft:air
+> pbot use gr54 290920 -60 31090
+> zeq held gr54 pick1
+expect \[zeq\] held pick1 minecraft:iron_pickaxe left=1(\s|$)
+> item replace entity gr54 weapon.mainhand with minecraft:wooden_sword{Damage:58}
+> item replace entity gr54 weapon.offhand with minecraft:oak_planks 16
+> pbot use gr54 290920 -60 31090
+> zeq held gr54 wood1
+expect \[zeq\] held wood1 minecraft:wooden_sword left=1 .*off=minecraft:oak_planks\*16$
+> gamerule grindstoneRepairsAll true
+> item replace entity gr54 weapon.mainhand with minecraft:iron_pickaxe{Damage:249}
+> item replace entity gr54 weapon.offhand with minecraft:air
+> pbot use gr54 290920 -60 31090
+> zeq held gr54 allpick1
+expect \[zeq\] held allpick1 minecraft:iron_pickaxe left=26(\s|$)
+> item replace entity gr54 weapon.mainhand with minecraft:wooden_sword{Damage:58}
+> item replace entity gr54 weapon.offhand with minecraft:oak_planks 16
+> pbot use gr54 290920 -60 31090
+> zeq held gr54 allwood1
+expect \[zeq\] held allwood1 minecraft:wooden_sword left=24 .*off=minecraft:oak_planks\*15$
+> gamerule grindstoneRepairsAll false
+> pbot sneak gr54 off
+> item replace entity gr54 weapon.mainhand with minecraft:iron_sword{Damage:249}
+> item replace entity gr54 weapon.offhand with minecraft:air
+> pbot use gr54 290920 -60 31090
+> zeq held gr54 stand1
+> zeq menu gr54
+expect \[zeq\] menu gr54 slots=39(\s|$)
+expect \[zeq\] held stand1 minecraft:iron_sword left=1(\s|$)
+> zeq close gr54
+> cdevtest state 290920 -60 31090
+expect verb=state .*minecraft:grindstone
+> pbot remove gr54
+reject (\[zeq\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## GR-55 | A deployer repairs a sword on a grindstone up to a third, and nothing else
+@group A
+@commands three Deployers in use mode at 64 rpm over grindstones: worn iron sword, iron pickaxe, Sharpness sword; 20 s
+@pass the sword stops at 83 uses left (Damage 167); pickaxe and enchanted sword unchanged
+@fails GrindstoneRepair (DEPLOYER class name of the installed Create); Damage between 249 and 167: too few turns, wait longer
+@from step6_3a_results.md test 14
+@feature gear_tuning
+@family server/blocks/gear
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/GrindstoneRepair.java
+pace 0.4
+> forceload add 290912 31072 290943 31103
+sleep 3
+> setblock 290916 -60 31098 minecraft:grindstone[face=floor]
+> setblock 290915 -58 31098 create:creative_motor[facing=east]{ScrollValue:64}
+> setblock 290916 -58 31098 create:deployer[facing=down,axis_along_first=true]{Mode:"USE",Inventory:[{Slot:0b,id:"minecraft:iron_sword",Count:1b,tag:{Damage:249}}]}
+> setblock 290921 -60 31098 minecraft:grindstone[face=floor]
+> setblock 290920 -58 31098 create:creative_motor[facing=east]{ScrollValue:64}
+> setblock 290921 -58 31098 create:deployer[facing=down,axis_along_first=true]{Mode:"USE",Inventory:[{Slot:0b,id:"minecraft:iron_pickaxe",Count:1b,tag:{Damage:249}}]}
+> setblock 290926 -60 31098 minecraft:grindstone[face=floor]
+> setblock 290925 -58 31098 create:creative_motor[facing=east]{ScrollValue:64}
+> setblock 290926 -58 31098 create:deployer[facing=down,axis_along_first=true]{Mode:"USE",Inventory:[{Slot:0b,id:"minecraft:iron_sword",Count:1b,tag:{Damage:249,Enchantments:[{id:"minecraft:sharpness",lvl:3s}]}}]}
+sleep 2
+> data get block 290916 -58 31098
+> data get block 290921 -58 31098
+> data get block 290926 -58 31098
+expect (?P<SETUP_turning>data: .*Speed: -?64\.0f)
+sleep 20
+> say GR55 END
+> data get block 290916 -58 31098
+> data get block 290921 -58 31098
+> data get block 290926 -58 31098
+shell sed -n "/GR55 END/,\$p" logs/latest.log | grep -E "290916, -58, 31098 has" | grep -E "iron_sword.*Damage: 167[,}]|Damage: 167[,}].*iron_sword"
+shell sed -n "/GR55 END/,\$p" logs/latest.log | grep -E "290921, -58, 31098 has" | grep -E "Damage: 249[,}]"
+shell sed -n "/GR55 END/,\$p" logs/latest.log | grep -E "290926, -58, 31098 has" | grep -E "Damage: 249[,}]"
+> fill 290912 -60 31098 290930 -58 31098 minecraft:air
+> kill @e[type=minecraft:item,x=290912,y=-62,z=31072,dx=32,dy=10,dz=32]
+reject (\[zeq\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## GR-56 | Renaming 64 stone in the grindstone: 64 stay 64, whatever way they are taken
+@group A
+@commands 64 stone in the grindstone with a typed name: right-click and click on the result, shift-click with room and with a full inventory, number key, drop key, close, break the block; a pair by shift-click; the stone in inventory, inputs, cursor and on the ground counted each time
+@pass every count is 64 (2 for the pair); a right-click takes all 64, and a click after it changes nothing; with a full inventory nothing moves and the stone drops on closing; no name, no result
+@fails a sum above 64: Forge's onGrindstoneTake no longer empties the inputs before Pollen's pollen_craft hook, or GrindstoneRename changed; below 64: GrindstoneMenuMixin.wholeResult
+@from step6_3a_results.md test 17; gameplay/misc #9
+@feature gear_tuning
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/GrindstoneRename.java development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/GrindstoneMenuMixin.java
+pace 0.4
+> forceload add 290912 31072 290943 31103
+sleep 3
+> setblock 290920 -60 31090 minecraft:grindstone[face=floor]
+> pbot spawn gr56 290920.5 -60 31088.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to gr56 30
+sleep 1
+> clear gr56
+> effect clear gr56
+> pbot pickup gr56 off
+> zeq grind gr56 290920 -60 31090 64 minecraft:stone none
+> zeq menu gr56
+> zeq total gr56 minecraft:stone 6 plain
+> zeq grind gr56 290920 -60 31090 64 minecraft:stone Edge Stone
+> zeq menu gr56
+> zeq click gr56 2 1 PICKUP
+> zeq click gr56 2 0 PICKUP
+> zeq total gr56 minecraft:stone 6 take
+> zeq click gr56 3 0 PICKUP
+> zeq close gr56
+> zeq total gr56 minecraft:stone 6 taken2
+> zeq grind gr56 290920 -60 31090 2 minecraft:stone Pair
+> zeq click gr56 2 0 QUICK_MOVE
+> zeq close gr56
+> zeq total gr56 minecraft:stone 6 two
+> zeq grind gr56 290920 -60 31090 64 minecraft:stone Shifted
+> zeq click gr56 2 0 QUICK_MOVE
+> zeq total gr56 minecraft:stone 6 shift
+> zeq grind gr56 290920 -60 31090 64 minecraft:stone Full
+> pbot inv gr56 set 0 minecraft:cobblestone 64
+> pbot inv gr56 set 1 minecraft:cobblestone 64
+> pbot inv gr56 set 2 minecraft:cobblestone 64
+> pbot inv gr56 set 3 minecraft:cobblestone 64
+> pbot inv gr56 set 4 minecraft:cobblestone 64
+> pbot inv gr56 set 5 minecraft:cobblestone 64
+> pbot inv gr56 set 6 minecraft:cobblestone 64
+> pbot inv gr56 set 7 minecraft:cobblestone 64
+> pbot inv gr56 set 8 minecraft:cobblestone 64
+> pbot inv gr56 set 9 minecraft:cobblestone 64
+> pbot inv gr56 set 10 minecraft:cobblestone 64
+> pbot inv gr56 set 11 minecraft:cobblestone 64
+> pbot inv gr56 set 12 minecraft:cobblestone 64
+> pbot inv gr56 set 13 minecraft:cobblestone 64
+> pbot inv gr56 set 14 minecraft:cobblestone 64
+> pbot inv gr56 set 15 minecraft:cobblestone 64
+> pbot inv gr56 set 16 minecraft:cobblestone 64
+> pbot inv gr56 set 17 minecraft:cobblestone 64
+> pbot inv gr56 set 18 minecraft:cobblestone 64
+> pbot inv gr56 set 19 minecraft:cobblestone 64
+> pbot inv gr56 set 20 minecraft:cobblestone 64
+> pbot inv gr56 set 21 minecraft:cobblestone 64
+> pbot inv gr56 set 22 minecraft:cobblestone 64
+> pbot inv gr56 set 23 minecraft:cobblestone 64
+> pbot inv gr56 set 24 minecraft:cobblestone 64
+> pbot inv gr56 set 25 minecraft:cobblestone 64
+> pbot inv gr56 set 26 minecraft:cobblestone 64
+> pbot inv gr56 set 27 minecraft:cobblestone 64
+> pbot inv gr56 set 28 minecraft:cobblestone 64
+> pbot inv gr56 set 29 minecraft:cobblestone 64
+> pbot inv gr56 set 30 minecraft:cobblestone 64
+> pbot inv gr56 set 31 minecraft:cobblestone 64
+> pbot inv gr56 set 32 minecraft:cobblestone 64
+> pbot inv gr56 set 33 minecraft:cobblestone 64
+> pbot inv gr56 set 34 minecraft:cobblestone 64
+> pbot inv gr56 set 35 minecraft:cobblestone 64
+> zeq click gr56 2 0 QUICK_MOVE
+> zeq total gr56 minecraft:stone 6 full
+> zeq close gr56
+sleep 0.5
+> zeq total gr56 minecraft:stone 6 fullclosed
+> zeq grind gr56 290920 -60 31090 64 minecraft:stone Key
+> zeq click gr56 2 4 SWAP
+> zeq total gr56 minecraft:stone 6 key
+> zeq grind gr56 290920 -60 31090 64 minecraft:stone Dropped
+> zeq click gr56 2 1 THROW
+sleep 0.5
+> zeq total gr56 minecraft:stone 6 drop
+> zeq grind gr56 290920 -60 31090 64 minecraft:stone Closed
+> zeq close gr56
+> zeq total gr56 minecraft:stone 6 closed
+> zeq grind gr56 290920 -60 31090 64 minecraft:stone Broken
+> setblock 290920 -60 31090 minecraft:air
+sleep 1
+> zeq menu gr56
+> zeq total gr56 minecraft:stone 6 broken
+expect \[zeq\] menu gr56 slots=39 in0=minecraft:stone\*64 in1=empty result=empty(\s|$)
+expect \[zeq\] total plain minecraft:stone sum=64(\s|$)
+expect \[zeq\] menu gr56 slots=39 in0=minecraft:stone\*64 in1=empty result=minecraft:stone\*64"Edge Stone"(\s|$)
+expect \[zeq\] click gr56 2 1 PICKUP cursor=minecraft:stone\*64"Edge Stone"
+expect \[zeq\] click gr56 2 0 PICKUP cursor=minecraft:stone\*64"Edge Stone"
+expect \[zeq\] total take minecraft:stone sum=64(\s|$)
+expect \[zeq\] total taken2 minecraft:stone sum=64(\s|$)
+expect \[zeq\] total two minecraft:stone sum=2(\s|$)
+expect \[zeq\] total shift minecraft:stone sum=64 inventory=64 inputs=0(\s|$)
+expect \[zeq\] total shift minecraft:stone sum=64(\s|$)
+expect \[zeq\] total full minecraft:stone sum=64 inventory=0 inputs=64(\s|$)
+expect \[zeq\] total full minecraft:stone sum=64(\s|$)
+expect \[zeq\] total fullclosed minecraft:stone sum=64 inventory=0 inputs=0 cursor=0 ground=64$
+expect \[zeq\] total fullclosed minecraft:stone sum=64(\s|$)
+expect \[zeq\] total key minecraft:stone sum=64 inventory=64(\s|$)
+expect \[zeq\] total key minecraft:stone sum=64(\s|$)
+expect \[zeq\] total drop minecraft:stone sum=64 .*ground=64$
+expect \[zeq\] total drop minecraft:stone sum=64(\s|$)
+expect \[zeq\] total closed minecraft:stone sum=64 inventory=64(\s|$)
+expect \[zeq\] total closed minecraft:stone sum=64(\s|$)
+expect \[zeq\] menu gr56 none
+expect \[zeq\] total broken minecraft:stone sum=64(\s|$)
+> pbot remove gr56
+> kill @e[type=minecraft:item,x=290912,y=-62,z=31072,dx=32,dy=10,dz=32]
+reject (\[zeq\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## GR-57 | Renaming keeps enchantments and contents and gives no experience; without a name the grindstone works as before
+@group A
+@commands a Sharpness sword with and without a typed name; a named sword with an empty name; two swords after a name was typed; a filled Shulker Box
+@pass named: Sharpness kept, 0 experience; without a name: Sharpness gone, experience given; empty name: the custom name goes; two items: plain repair, no name; the Shulker Box keeps its 7 diamonds
+@fails GrindstoneRename.result, GrindstoneMenuMixin (xp, name kept after the item changed)
+@from step6_3a_results.md tests 15, 16; section 4
+@feature gear_tuning
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/GrindstoneRename.java development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/GrindstoneMenuMixin.java
+pace 0.4
+> forceload add 290912 31072 290943 31103
+sleep 3
+> setblock 290920 -60 31090 minecraft:grindstone[face=floor]
+> pbot spawn gr57 290920.5 -60 31088.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to gr57 30
+sleep 1
+> clear gr57
+> effect clear gr57
+> pbot pickup gr57 off
+> kill @e[type=minecraft:experience_orb,x=290912,y=-62,z=31072,dx=32,dy=10,dz=32]
+> zeq grind gr57 290920 -60 31090 1 minecraft:iron_sword{Damage:200,Enchantments:[{id:"minecraft:sharpness",lvl:3s}]} Edge
+> say GR57 NAMED
+> zeq menu gr57
+> zeq click gr57 2 0 PICKUP
+> zeq xp 290920 -60 31090 6 named
+> zeq click gr57 3 0 PICKUP
+> zeq close gr57
+> data get entity gr57 Inventory
+shell sed -n "/GR57 NAMED\$/,\$p" logs/latest.log | grep -m1 "zeq. menu" | grep -E 'result=minecraft:iron_sword\*1"Edge"\+ench'
+expect \[zeq\] xp named sum=0$
+expect gr57 has the following entity data: .*sharpness.*Edge
+> zeq grind gr57 290920 -60 31090 1 minecraft:iron_sword{Damage:200,Enchantments:[{id:"minecraft:sharpness",lvl:3s}]} none
+> say GR57 UNNAMED
+> zeq menu gr57
+> zeq click gr57 2 0 PICKUP
+> zeq xp 290920 -60 31090 6 unnamed
+shell sed -n "/GR57 UNNAMED\$/,\$p" logs/latest.log | grep -m1 "zeq. menu" | grep -E 'result=minecraft:iron_sword\*1 '
+expect \[zeq\] xp unnamed sum=[1-9]
+> zeq grind gr57 290920 -60 31090 1 minecraft:iron_sword{display:{Name:'{"text":"Old"}'}} none
+> zeq name gr57 -
+> say GR57 BLANK
+> zeq menu gr57
+shell sed -n "/GR57 BLANK\$/,\$p" logs/latest.log | grep -m1 "zeq. menu" | grep -E 'in0=minecraft:iron_sword\*1"Old" in1=empty result=minecraft:iron_sword\*1 '
+> zeq grind gr57 290920 -60 31090 1 minecraft:iron_sword{Damage:200} Typed
+> zeq second gr57 minecraft:iron_sword{Damage:200}
+> say GR57 PAIR
+> zeq menu gr57
+shell sed -n "/GR57 PAIR\$/,\$p" logs/latest.log | grep -m1 "zeq. menu" | grep -E 'result=minecraft:iron_sword\*1 '
+> zeq grind gr57 290920 -60 31090 1 minecraft:shulker_box{BlockEntityTag:{Items:[{Slot:0b,id:"minecraft:diamond",Count:7b}]}} Gems
+> zeq click gr57 2 0 QUICK_MOVE
+> zeq close gr57
+> data get entity gr57 Inventory
+expect gr57 has the following entity data: .*Gems
+expect gr57 has the following entity data: .*Count: 7b
+> pbot remove gr57
+> setblock 290920 -60 31090 minecraft:air
+reject (\[zeq\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## CEQ-09 | Bottled Air: a glass bottle under water gives 150 air; beside a lava bucket it stays a glass bottle or breaks, and no water bottle is touched
+@group A
+@commands a bot under water for 9 s uses a glass bottle, then ten more with a lava bucket in the off hand; a water bottle waits in slot 9
+@pass air goes up by about 150; the first use adds a water bottle; the ten uses beside the lava bucket add none and leave the one in slot 9; 1 to 9 of 16 glass bottles break
+@fails BottledAir.onRightClickItem. An older jar takes the water bottle of slot 9. No break or ten: 0.2 % by chance
+@from step6_3a_results.md test 19; ports/featureporting #3
+@feature feature_porting
+@odds a break is 50 %: none or all of ten has a chance of 0.2 %
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/item/BottledAir.java
+pace 0.4
+> forceload add 290912 31104 290943 31135
+sleep 3
+> fill 290918 -61 31108 290924 -55 31114 minecraft:glass
+> fill 290919 -60 31109 290923 -56 31113 minecraft:water
+> pbot spawn ceq9 290921.5 -60 31118.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ceq9 30
+sleep 1
+> clear ceq9
+> effect clear ceq9
+> pbot pickup ceq9 off
+> pbot vulnerable ceq9 on
+> pbot inv ceq9 set 0 minecraft:glass_bottle 16
+> pbot inv ceq9 set 9 minecraft:potion{Potion:"minecraft:water"} 1
+> tp ceq9 290921.5 -60 31111.5
+sleep 9
+> say CEQ9 BEFORE
+> cdevtest player ceq9
+> pbot useitem ceq9 main
+> say CEQ9 AFTER
+> cdevtest player ceq9
+> zeq total ceq9 minecraft:potion 3 plain
+shell sed -n "/CEQ9 BEFORE/,\$p" logs/latest.log | grep -m1 " air=" | grep -E " air=(-?[0-9]|[1-9][0-9]|1[0-5][0-9]) "
+shell sed -n "/CEQ9 AFTER/,\$p" logs/latest.log | grep -m1 " air=" | grep -E " air=(1[5-9][0-9]|2[0-9][0-9]|300) "
+expect \[zeq\] total plain minecraft:potion sum=2(\s|$)
+> item replace entity ceq9 weapon.offhand with minecraft:lava_bucket
+> item replace entity ceq9 weapon.mainhand with minecraft:glass_bottle 16
+repeat 10
+> pbot useitem ceq9 main
+sleep 1
+end
+> zeq total ceq9 minecraft:potion 3 fire
+> zeq total ceq9 minecraft:glass_bottle 3 bottles
+> data get entity ceq9 Inventory[{Slot:9b}]
+> cdevtest player ceq9
+expect \[zeq\] total fire minecraft:potion sum=2(\s|$)
+expect \[zeq\] total bottles minecraft:glass_bottle sum=([7-9]|1[0-5])(\s|$)
+expect following entity data: \{.*Potion: "minecraft:water"
+expect name=ceq9 .*off=minecraft:lava_bucket
+> pbot remove ceq9
+> fill 290918 -61 31108 290924 -55 31114 minecraft:air
+> fill 290918 -61 31108 290924 -61 31114 minecraft:grass_block
+reject (\[zeq\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

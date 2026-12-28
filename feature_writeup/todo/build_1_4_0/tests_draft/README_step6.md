@@ -1,9 +1,10 @@
 # Draft test rows for 1.4.0 build step 6
 
-Written 2026-12-28. One section per step part; part 3 follows in the same files. Linted and dry-run only: no row has run.
+Written 2026-12-28. One section per step part; part 3b follows. Linted and dry-run only: no row has run.
 Before a run, `tools/jarstamp.py pending` must not list `creativeCommon`, `creativeBrewing`, `creativeDelight`, `creativeCompat`,
 `creativeDevtools`; for part 2 also `creativeEngineering`, `creativeAtmosphere`, `creativeWorldgen`, `solRaspberryPie` and
-`creativeEquipment` (its jar comes with step 6 part 3; without it only the rods of `GT-311` fail).
+`creativeEquipment`; for part 3a
+`creativeEquipment` and `creativeCommon` together. `EF-62` and `ST-342` expect the fixes of part 3b.
 
 ## Boots and order
 
@@ -17,6 +18,8 @@ Before a run, `tools/jarstamp.py pending` must not list `creativeCommon`, `creat
 | E1 | [e_steady_after_step6.qb](e_steady_after_step6.qb), 6 rows | world A (superflat), any server with that prep; after the `c_gameplay.qb` rows | 10 to 15 |
 | H4 | [h_engineering_server.qb](h_engineering_server.qb), 7 rows | world A, the same server as E1 or H1; `CR-126` last | 5 to 8 |
 | H5 | [h_client.qb](h_client.qb) section 2, 4 rows | the H2 launch | 3 |
+| I1 | [i_equipment_server.qb](i_equipment_server.qb), 14 rows | world A, any server with that prep (it installs [equipment_probe.js](equipment_probe.js)) | 8 to 23 |
+| I2 | [i_client.qb](i_client.qb), 5 rows | the H2 launch | 4 |
 | B1 | [b_world.qb](b_world.qb), sections 1 and 2, 9 rows | one new world on seed 8675309; run the prep of section 2 | about 45000 Chunky chunks, hours |
 | F2 | [f_world.qb](f_world.qb) section 2, 1 row | the F2 world: run the prep of section 2 on the same OUT, or a world of its own | one Chunky run of about 780 chunks |
 
@@ -89,7 +92,7 @@ Written against commit 93af0e299. "Test" is the row of the table in [step6_2_res
 | EF-59 | Steady start and end, Steady and Slowness | Speed attribute without moving; gains, holds and Slowness count; sprint while freezing | E1 | text |
 | EF-60 | Steady jumps | Honey, snow, powder snow, Sticky, freezing, thick web | E1 | text |
 | EF-61 | Steady fall | Same cushion as without, no lock in snow, Slow Falling kept | E1 | text |
-| EF-62 | - | Two suspected bugs: razor wire and leaf thorns under Steady | E1 | text, FAIL expected |
+| EF-62 | - | Razor wire and leaf thorns under Steady, as fixed in part 3b | E1 | text |
 | RC-204, RC-205 | Sawdust, partial, full output, hopper | Six ovens; totals through hoppers | H4 | text |
 | GT-311, GT-312 | Gear upgrade | Eight crafts and one assembly | H4 | text |
 | EF-63 | Tea pipe | Haste of about 20 s | H4 | text |
@@ -112,7 +115,7 @@ island and driftwood modes of the last were tried on made-up logs and an old wor
 | Row | Sample | Before | After | Bound and its error |
 |---|---|---|---|---|
 | WG-43 | 200 x 200 chunks | 17.7 islands | 3.9 | at most 9: wrong FAIL 0.7 %, missed 1.6 % |
-| ST-342 | 12 placements | 135 to 165 above ground | y 150 to 230 | y 149 counts as right (question below) |
+| ST-342 | 12 placements | 135 to 165 above ground | y 150 to 230, 216 up over high ground | every one checked; 149 or 215 means a jar without part 3b |
 | ST-343 | 30 placements | 30 iron piles | 28, 21 and 51 % by band | every pile checked; shares printed |
 | VH-38 | 7 x 7 chunks in each forest | 708 and 1803 flesh | 0 | none allowed |
 | WG-44 | 1024 chunks a biome | tries: 8, 64, 512, 1024 (ocean, beach, river, swamp) | 2, 32, 256, 512 | only "not more than the tries"; no old count exists |
@@ -120,12 +123,10 @@ island and driftwood modes of the last were tried on made-up logs and an old wor
 
 ### Questions and known states
 
-- **Steady and razor wire** (`EF-62`): Immersive Engineering divides the motion by 5 in `RazorWireBlockEntity.onEntityCollision`. No hook
-  covers that, so Steady and the spiders are slowed there. The results count razor wire as canceled.
-- **Steady and leaf thorns** (`EF-62`): `LeafThorns` lines 58 to 61 divide the speed by the pile's slowdown. A Steady walker in 6 or 7 layers
-  reads as a sprinter and is pricked.
+- **Found by reading, being fixed in part 3b; `EF-62` and `ST-342` expect the fixed state:** razor wire divides the motion itself
+  (`RazorWireBlockEntity.onEntityCollision`), leaf thorns took a Steady walker for a sprinter (`LeafThorns`), the island structure lay one
+  block too low. Whether the razor wire fix covers spiders too is not known, so `PTH-31` only prints those times.
 - **Hanging Cobweb is not in the pack:** `HeapAllowlist` drops it before it is registered. No row; the player-visible line is void.
-- **Island structure one lower:** its lowest layer lies at y 149 to 229, as jigsaw pieces move by their ground level delta of 1.
 - The results name a stone lane as control. Smooth stone has its own speed (1.05), so `EF-58` compares with grass.
 
 ### Rigs that were never tried
@@ -144,9 +145,56 @@ island and driftwood modes of the last were tried on made-up logs and an old wor
 - Natural driftwood in the ocean: a rate of its own needs about 50000 chunks. Effect of `waterReach` 1 on structures.
 - Islands over the peak biomes: `/place feature` skips that check, so only the natural ones of `WG-43` can show it.
 
+## Part 3a: shields, gear, grindstone, Bottled Air
+
+Written against commit d96b62213. "Test" is the row of the table in [step6_3a_results.md](../step6_3a_results.md) section 7.
+
+| Test id | Test | What it proves | Boot | Judged by |
+|---|---|---|---|---|
+| SH-48, SH-49 | 1 | The table of section 2: 19 kinds of hit on eight tiers; under 1 becomes 0 | I1 | text |
+| SH-50 | 2 | Behind, above, below, a fall, a saw in front and behind | I1 | text |
+| SH-51 | 2, 3 | Falling anvil, lava, burning, powder snow, poison, TNT as the game deals them | I1 | text |
+| GT-313, GT-314 | 4, 5 | Echo hits; Haste standing, crouching, switched, beside a potion | I1 | text |
+| GT-315, GT-316 | 6, 7 | Tooth knife against armor and a shield; bow, crossbow, trident against the plain ones | I1 | text |
+| GT-317 | 8, 9, section 3 | Uses, enchantability, rarity, horse armor, End knives | I1 | text |
+| GR-54, GR-55 | 10 to 14 | Click repair, material, refusals, gamerule, deployer | I1 | text |
+| GR-56 | 17 | 64 stone counted over ten ways to take or leave them | I1 | text, **FAIL expected** |
+| GR-57 | 15, 16 | Enchantment, contents, experience, empty name, two items | I1 | text |
+| CEQ-09 | 19 | Air, no water bottle touched, breaks | I1 | text |
+| CQ-GR-58 | 15, 16, 18 | Name box and the key E | I2 | text, box LOOK |
+| CQ-GR-59 | 11 to 13 | Refusal message, planks, JEI page | I2 | text, message and page LOOK |
+| CQ-GT-318 | 8 | JEI tooltips of seven items | I2 | text, colors LOOK |
+| CQ-GT-319 | 20 | 20, 25 and 41 armor points | I2 | LOOK |
+| CQ-BP-06 | 21 | Storage pot skin | I2 | LOOK |
+
+[equipment_check.py](equipment_check.py) was tried on made-up logs. The probe was only parsed, with the pack's Rhino; it moves to
+`tools/scratch_query/` with the rows (until then the linter does not know `/zeq`: 134 warnings).
+
+### Questions and known states
+
+- Renaming a stack (`GR-56`) looked like it would double it under Pollen's `GrindstoneMenuResultSlotMixin`; it does not. In the Forge class
+  `ForgeHooks.onGrindstoneTake` empties both inputs and `onTake` returns before Pollen's code. Clicked through outside the game with Pollen's
+  logic mixed in: 22 cases, nothing doubled. The row stays as the check in game.
+- Magic for the Dragon Tooth Knife means witches and Magic Resistance weaken it; no row.
+- Dragon horse armor: 15 is below the old 18; the owner's question on its recipe is in the results, section 9.
+
+### Rigs that were never tried
+
+- Hits by `/zeq table` are dealt through KubeJS `attack(source, amount)`; each table has a bot without a shield as control. `SH-51` repeats the
+  main ones with real sources.
+- The name goes in through the menu's `creativeequipment$setName`, not the packet; the packet is in `CQ-GR-58`.
+- Bots draw the crossbow in 30 ticks and stand in powder snow for up to 40 s (`GT-316`, `SH-51`).
+- Whether Detail Armor Bar draws points that no worn piece gives (`CQ-GT-319`).
+
+### Not covered
+
+- The grindstone screen without Engineers GUIs (needs a launch with another resource pack), runes of Quark on ground items.
+- Biomancy spikes, saw blades that run, seething and freezing fans as blocks; the tables use their damage ids.
+- Worn skins, and contents in the placed storage pot (known gap).
+
 ## Older rows that are wrong now
 
-[rows_to_correct_step6.csv](rows_to_correct_step6.csv): 34 entries (18 of part 1, 16 of part 2), found by searching, not by running.
+[rows_to_correct_step6.csv](rows_to_correct_step6.csv): 43 entries (18 of part 1, 16 of part 2, 9 of part 3a), found by searching, not by running.
 Drafts `FO-83` and `KT-39` are corrected already.
 Those of part 1 are mostly keg rows that wait in game ticks or stop the day clock: a keg now needs `/time add`, and a keg set up
 with `FermentTime` needs `FermentTimeTotal` beside it.
