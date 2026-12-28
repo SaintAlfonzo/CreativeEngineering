@@ -3,8 +3,8 @@
 Written 2026-12-28 against commit 369dd4560. Linted and dry-run only: no row has run. The rows of steps 1 and 2 are in
 [README.md](README.md). Later build steps can change expected values, most of all step 6.
 
-**Postponed (owner, 2026-12-28):** every Steady row waits until the rest of Steady is built in step 6. `EF-57` is in its own file,
-`e_steady_after_step6.qb`; the older Steady rows (`food-tuning #51`, `#68`, `#76`) wait with it.
+**Steady (owner, 2026-12-28):** its rows waited for step 6 part 2, which is built now: see [README_step6.md](README_step6.md), boot E1. `EF-57` is in its own file,
+`e_steady_after_step6.qb`; the older Steady rows (`food-tuning #51`, `#68`, `#76`) can run with it.
 
 ## Boots and order
 
@@ -56,8 +56,7 @@ Its `selftest` passes and catches 13 made-up kinds of loss.
 - The trader block with stock and money, the drawer picked up and placed again, and the Banker (summoned as a Minecraft Comes
   Alive villager). Lint does not know `/lcadmin` (`PF-131`).
 - Reading traders and train data from a saved world: tested on made-up data only.
-- `EF-57`: two bots' speeds on soul sand. Cobwebs and soul sand also pass through Creative Atmosphere, whose Steady part is
-  step 6; before that a FAIL there is no finding.
+- `EF-57`: two bots' speeds on soul sand. It needs the Creative Atmosphere jar of step 6 part 2.
 - `LTP-19` reads the sent tips from `logs/debug.log` of the throwaway server.
 
 ## Rows

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # 1.4.0 build, step 9 draft (2026-12-27): structure sets, spawn weights, structure census and cave carrots for build steps 1 to
-# 2c. World group B: a NEW normal world on seed 8675309 (the census is compared with run r1224w2 on that seed). ST-339 takes
+# 2c, and for step 6 part 2 (section 2, 2026-12-28). World group B: a NEW normal world on seed 8675309 (the census is compared with run r1224w2 on that seed). ST-339 takes
 # about 14 minutes and MND-61 pregenerates about 5000 chunks. Rows with an old id are corrected copies of that row.
 
 @@section 1
@@ -48,7 +48,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 ## MND-61 | Wild cave carrots: lush moss holds about as many per open floor as other caves
 @group B, fresh world
 @commands Chunky radius 400 around 1700 1500 and radius 250 around the nearest lush caves; `cave_floors.py carrots`, its two rates compared
-@pass carrots on lush moss and elsewhere; the lush rate is 0.4 to 3 times the other one (it was more than 4 times)
+@pass carrots on lush moss and elsewhere; the lush rate is 0.4 to 3 times the other one (it was more than 4 times); on lush moss at most 2.5 % (5.2 % before, about 1.1 % expected: 6 tries a chunk in place of 60)
 @fails kubejs/generation_scripts/worldgen/mushroom_spawns.json lush_cave_carrots; placed feature creativeworldgen:wild/cave_carrots/lush
 @from batches/r1217/run2_server.qb SQ-BS-41, largecontent/mod-additions #7
 @feature miners_delight
@@ -71,7 +71,7 @@ capture LC nearest minecraft:lush_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 shell for i in $(seq 1 360); do sed -n '/MND61 LUSH/,$p' logs/latest.log | grep -q 'Task finished for minecraft:overworld' && exit 0; sleep 5; done; exit 1
 > save-all flush
 waitlog Saved the game 300
-shell python3 "$INST/tools/scratch_query/batches/r1217/cave_floors.py" carrots --max-y 49 | python3 -I -c "import re,sys; t=sys.stdin.read(); print(t); a,b=map(float,re.search(r'lush moss ([0-9.]+), stone of other caves ([0-9.]+)',t).groups()); print('ratio',a/b if b else None); assert b>0 and 0.4<=a/b<=3"
+shell python3 "$INST/tools/scratch_query/batches/r1217/cave_floors.py" carrots --max-y 49 | python3 -I -c "import re,sys; t=sys.stdin.read(); print(t); a,b=map(float,re.search(r'lush moss ([0-9.]+), stone of other caves ([0-9.]+)',t).groups()); print('ratio',a/b if b else None); assert b>0 and 0.4<=a/b<=3 and 0.003<=a<=0.025"
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
 
 ## ST-339 | Structure census of 257 x 257 chunks: refineries, shipwrecks, temples, sieges and meteorites rarer, flotillas more common
@@ -85,4 +85,222 @@ shell rm -f kubejs/exported/worldgen/locate_census.json
 waitlog \[cwglocate\] census done 2400
 shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/census_check.py"
 look the refinery line: about 38 of 77 before; the other counts are small, a value one off its bound is no failure
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+# Section 2 runs in the same world as section 1: run the prep of section 2 (it adds six zztest dimensions; seed and gamerules are
+# the same), then all rows of the file in order. The island row generates about 40000 chunks.
+
+@@section 2
+@@title 1.4.0 step 6 part 2: sky islands, refinery ore, flesh outside the Heap, driftwood
+@@family server/worldgen/structures
+@@feature creative_worldgen structure_tuning
+@@phase worldgen
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=false level-seed=8675309
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in ocean beach river swamp; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"minecraft:%s"}}}' "$b" > "kubejs/data/zztest/dimension/dw_$b.json"; done && printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:flat","settings":{"biome":"minecraft:plains","lakes":false,"features":false,"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:stone","height":127}],"structure_overrides":[]}}}' > kubejs/data/zztest/dimension/low.json && printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:flat","settings":{"biome":"minecraft:plains","lakes":false,"features":false,"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:stone","height":263}],"structure_overrides":[]}}}' > kubejs/data/zztest/dimension/high.json
+@@jars creativeworldgen creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_2_results.md
+@@code development/creativeWorldgen/src/main
+
+## ST-342 | Island structure at y 150 to 230, at least 16 above high ground
+@group B, fresh world with zztest dimensions
+@commands `/place structure creativeworldgen:sky_island` eight times in a flat world with ground at y 64 and four times in one with ground at y 200; the lowest block of each read from the saved chunks
+@pass low ground: every lowest block at y 149 to 230, not all alike; high ground: at y 214 to 230
+@fails SkyIslandStructure (height or gap); before: 135 to 165 above the ground, so 199 to 229 on the low ground and the build limit on the high one
+@from B9, step6_2_results.md test line Island structure
+@odds as built the lowest layer lies one below the drawn height (jigsaw pieces move by their ground level delta of 1), so 149 and 214 count as right here; the ruling says 150
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/SkyIslandStructure.java
+> execute in zztest:low run forceload add 0 0 511 63
+> execute in zztest:high run forceload add 0 0 255 63
+sleep 25
+> execute in zztest:low run place structure creativeworldgen:sky_island 24 64 24
+> execute in zztest:low run place structure creativeworldgen:sky_island 88 64 24
+> execute in zztest:low run place structure creativeworldgen:sky_island 152 64 24
+> execute in zztest:low run place structure creativeworldgen:sky_island 216 64 24
+> execute in zztest:low run place structure creativeworldgen:sky_island 280 64 24
+> execute in zztest:low run place structure creativeworldgen:sky_island 344 64 24
+> execute in zztest:low run place structure creativeworldgen:sky_island 408 64 24
+> execute in zztest:low run place structure creativeworldgen:sky_island 472 64 24
+> execute in zztest:high run place structure creativeworldgen:sky_island 24 200 24
+> execute in zztest:high run place structure creativeworldgen:sky_island 88 200 24
+> execute in zztest:high run place structure creativeworldgen:sky_island 152 200 24
+> execute in zztest:high run place structure creativeworldgen:sky_island 216 200 24
+sleep 2
+count Generated structure "?creativeworldgen:sky_island == 12
+> save-all flush
+waitlog Saved the game 300
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/structure_check.py" highest low 64 149 230 8
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/structure_check.py" highest high 200 214 230 4
+> execute in zztest:low run forceload remove all
+> execute in zztest:high run forceload remove all
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## ST-343 | Old refinery: one ore a pile, by depth
+@group B, fresh world with zztest dimensions
+@commands `/place structure terralith:underground/old_refinery` 30 times in the flat stone world; `structure_check.py piles`
+@pass 30 piles of 9 blocks, each of one ore of its band: y 17 and up coal, copper or iron; 0 to 16 iron, gold or redstone; below 0 deepslate gold, redstone, lapis or diamond; at least four kinds in all (before: iron everywhere)
+@fails OreByDepthProcessor; the pool in kubejs/data/terralith not used (all iron). Fewer than 30 piles: a placement failed (rig)
+@from B11, structure-contents #1
+@odds expected shares 28 %, 21 % and 51 % of the 30 piles by band and 4, 4, 3, 1 of 12 below 0: about one diamond pile, none in 27 of 100 runs; the counts are printed, not judged
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/OreByDepthProcessor.java kubejs/data/terralith/worldgen/template_pool/underground/old_refinery.json
+pace 0.2
+> execute in zztest:low run forceload add 0 480 287 599
+> execute in zztest:low run forceload add 0 600 287 719
+sleep 30
+> execute in zztest:low run place structure terralith:underground/old_refinery 20 60 500
+> execute in zztest:low run place structure terralith:underground/old_refinery 68 60 500
+> execute in zztest:low run place structure terralith:underground/old_refinery 116 60 500
+> execute in zztest:low run place structure terralith:underground/old_refinery 164 60 500
+> execute in zztest:low run place structure terralith:underground/old_refinery 212 60 500
+> execute in zztest:low run place structure terralith:underground/old_refinery 260 60 500
+> execute in zztest:low run place structure terralith:underground/old_refinery 20 60 548
+> execute in zztest:low run place structure terralith:underground/old_refinery 68 60 548
+> execute in zztest:low run place structure terralith:underground/old_refinery 116 60 548
+> execute in zztest:low run place structure terralith:underground/old_refinery 164 60 548
+> execute in zztest:low run place structure terralith:underground/old_refinery 212 60 548
+> execute in zztest:low run place structure terralith:underground/old_refinery 260 60 548
+> execute in zztest:low run place structure terralith:underground/old_refinery 20 60 596
+> execute in zztest:low run place structure terralith:underground/old_refinery 68 60 596
+> execute in zztest:low run place structure terralith:underground/old_refinery 116 60 596
+> execute in zztest:low run place structure terralith:underground/old_refinery 164 60 596
+> execute in zztest:low run place structure terralith:underground/old_refinery 212 60 596
+> execute in zztest:low run place structure terralith:underground/old_refinery 260 60 596
+> execute in zztest:low run place structure terralith:underground/old_refinery 20 60 644
+> execute in zztest:low run place structure terralith:underground/old_refinery 68 60 644
+> execute in zztest:low run place structure terralith:underground/old_refinery 116 60 644
+> execute in zztest:low run place structure terralith:underground/old_refinery 164 60 644
+> execute in zztest:low run place structure terralith:underground/old_refinery 212 60 644
+> execute in zztest:low run place structure terralith:underground/old_refinery 260 60 644
+> execute in zztest:low run place structure terralith:underground/old_refinery 20 60 692
+> execute in zztest:low run place structure terralith:underground/old_refinery 68 60 692
+> execute in zztest:low run place structure terralith:underground/old_refinery 116 60 692
+> execute in zztest:low run place structure terralith:underground/old_refinery 164 60 692
+> execute in zztest:low run place structure terralith:underground/old_refinery 212 60 692
+> execute in zztest:low run place structure terralith:underground/old_refinery 260 60 692
+sleep 2
+count Generated structure "?terralith:underground/old_refinery == 30
+> save-all flush
+waitlog Saved the game 300
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/structure_check.py" piles low 30
+look the counts by band against the shares
+> execute in zztest:low run forceload remove all
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## WG-43 | Sky island features: about 4 on 40000 chunks, bottom at y 150 to 230
+@group B, fresh world, seed 8675309
+@commands Chunky radius 1600 around 1700 1500 (200 x 200 chunks); the `[sky-islands]` lines of logs/debug.log; then twelve `/place feature sky_structures:grass_island_oak`
+@pass at most 9 natural islands (3.9 expected, 17.7 before); every island at y 150 to 230, or 16 above the ground where that is higher; the twelve by hand spread over at least 20 blocks
+@fails SkyIslands.RARER or height; no islands by hand in debug.log: the DEBUG level is off (rig)
+@from B9, B77
+@family server/worldgen/features
+@odds sample 40000 chunks: 9 or fewer islands come up by chance in 1.6 of 100 runs at the old rate, 10 or more in 0.7 of 100 at the new one; 0 natural islands in 2 of 100
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/SkyIslands.java
+> chunky cancel
+> chunky world minecraft:overworld
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 1600
+> chunky start
+waitlog Task finished for minecraft:overworld 14400
+> save-all flush
+waitlog Saved the game 600
+> say WG43 BY HAND
+> forceload add 1504 1504 1759 1695
+sleep 15
+> place feature sky_structures:grass_island_oak 1512 100 1512
+> place feature sky_structures:grass_island_oak 1576 100 1512
+> place feature sky_structures:grass_island_oak 1640 100 1512
+> place feature sky_structures:grass_island_oak 1704 100 1512
+> place feature sky_structures:grass_island_oak 1512 100 1576
+> place feature sky_structures:grass_island_oak 1576 100 1576
+> place feature sky_structures:grass_island_oak 1640 100 1576
+> place feature sky_structures:grass_island_oak 1704 100 1576
+> place feature sky_structures:grass_island_oak 1512 100 1640
+> place feature sky_structures:grass_island_oak 1576 100 1640
+> place feature sky_structures:grass_island_oak 1640 100 1640
+> place feature sky_structures:grass_island_oak 1704 100 1640
+sleep 3
+count Placed "?sky_structures:grass_island_oak == 12
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/structure_check.py" islands
+look the biomes of the natural islands: `/locate biome` or a map; none stands over the peak biomes
+> forceload remove all
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VH-38 | No flesh outside the Heap in the crimson and warped forests beside it; rotten flesh blocks instead
+@group B, fresh world, seed 8675309
+@commands `locate biome` for the Heap, then for both forests from there; 7 x 7 chunks around each; `/zqh` counts
+@pass no flesh and no porous flesh in the interior of either forest (708 in the crimson and 1803 in the warped forest before, run r1216sr); rotten flesh blocks in at least one
+@fails HeapSpill, HeapSpillMixin (not applied: flesh as before). Zero rotten flesh in both: the areas do not touch the Heap; look for a nearer edge by hand
+@from biomes #22; SQ-VH-06c (r1201d/rows/VH.qb)
+@family server/worldgen/biomes
+@feature visceral_heap
+@odds the Heap must lie beside a forest on this seed; the interior line leaves out the blurred biome edge
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/visceralheap/HeapSpill.java
+> execute in minecraft:the_nether run locate biome biomesoplenty:visceral_heap
+waitlog (nearest biomesoplenty:visceral_heap is at|Could not find) 200
+capture VH biomesoplenty:visceral_heap is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether positioned {VH1} 64 {VH3} run locate biome minecraft:crimson_forest
+waitlog (nearest minecraft:crimson_forest is at|Could not find) 200
+capture CF minecraft:crimson_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run forceload add {CF1-48} {CF3-48} {CF1+48} {CF3+48}
+> execute in minecraft:the_nether positioned {VH1} 64 {VH3} run locate biome minecraft:warped_forest
+waitlog (nearest minecraft:warped_forest is at|Could not find) 200
+capture WF minecraft:warped_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run forceload add {WF1-48} {WF3-48} {WF1+48} {WF3+48}
+sleep 60
+> zqh minecraft:crimson_forest {CF1-48} {CF3-48} {CF1+48} {CF3+48} minecraft:the_nether 1 126 minecraft:netherrack architects_palette:rotten_flesh_block
+waitlog \[zqh\] done 300
+expect \[zqh\] interior \S*crimson_forest: [1-9]\d* non-air; .*\bflesh 0, porous_flesh 0;
+> zqh minecraft:warped_forest {WF1-48} {WF3-48} {WF1+48} {WF3+48} minecraft:the_nether 1 126 minecraft:netherrack architects_palette:rotten_flesh_block
+waitlog \[zqh\] done 300
+expect \[zqh\] interior \S*warped_forest: [1-9]\d* non-air; .*\bflesh 0, porous_flesh 0;
+expect \[zqh\] where architects_palette:rotten_flesh_block [1-9]\d* interior blocks
+> execute in minecraft:the_nether run forceload remove all
+reject \[zqh\] error
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## WG-44 | Driftwood: half the tries on beach, river and swamp, a quarter in the ocean
+@group B, fresh world with zztest dimensions
+@commands the rarity values in the installed Creative Worldgen jar and the enabled pack; 32 x 32 chunks of each of four one-biome dimensions; `structure_check.py driftwood`
+@pass rarity 512 ocean, 32 beach, 4 river, 2 swamp and rainforest basin (128, 16, 2, 1 and 0.8 before); in each dimension no more chunks with driftwood than these tries allow
+@fails packs/upgrade_aquatic in the jar not loaded: driftwood in more chunks than tries
+@from B10, step6_2_results.md test line Driftwood; SQ-ST-09
+@family server/worldgen/features
+@odds expected tries on 1024 chunks: ocean 2, beach 32, river 256, swamp 512, each then needs a bank or water, so far fewer logs stand; there is no old count to compare with, and ocean needs about 50000 chunks for a rate of its own
+@code development/creativeWorldgen/src/main/resources/packs/upgrade_aquatic/data/upgrade_aquatic/worldgen/placed_feature
+shell for p in ocean:512 beach:32 river:4 swamp:2 extra:2; do unzip -p "$(ls mods/creativeworldgen-*.jar | tail -1)" packs/upgrade_aquatic/data/upgrade_aquatic/worldgen/placed_feature/driftwood_${p%%:*}.json | python3 -I -c "import json,sys; c=[q['chance'] for q in json.load(sys.stdin)['placement'] if 'chance' in q]; print('${p%%:*}',c); assert c==[int('${p##*:}')]" || exit 1; done
+bootexpect mod data packs on: .*[ \[]upgrade_aquatic[,\]]
+> chunky cancel
+> chunky world zztest:dw_ocean
+> chunky shape square
+> chunky center 0 0
+> chunky radius 256
+> chunky start
+waitlog Task finished for zztest:dw_ocean 2400
+> chunky cancel
+> chunky world zztest:dw_beach
+> chunky shape square
+> chunky center 0 0
+> chunky radius 256
+> chunky start
+waitlog Task finished for zztest:dw_beach 2400
+> chunky cancel
+> chunky world zztest:dw_river
+> chunky shape square
+> chunky center 0 0
+> chunky radius 256
+> chunky start
+waitlog Task finished for zztest:dw_river 2400
+> chunky cancel
+> chunky world zztest:dw_swamp
+> chunky shape square
+> chunky center 0 0
+> chunky radius 256
+> chunky start
+waitlog Task finished for zztest:dw_swamp 2400
+> save-all flush
+waitlog Saved the game 300
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/structure_check.py" driftwood dw_ocean 2.0 7.8 dw_beach 31.3 62.5 dw_river 250 500 dw_swamp 500 1000
+look the four lines: chunks with driftwood per 1000 beside the tries now and before; keep them as the first numbers of this count
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)

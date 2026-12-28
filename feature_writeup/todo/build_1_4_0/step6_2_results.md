@@ -163,3 +163,10 @@ extended headless tests: `test_sawdust_soak.sh`, `test_gear_nbt.sh`, `test_effec
 | Close | `blockrunner #44` asks for the same cross as B28 |
 | Release | jars to install: creativecommon, creativeengineering, creativeatmosphere, creativeworldgen, solRaspberryPie; then creativeequipment |
 | Writeups | `effects.md` (Steady, two places) and `raspberry_pie.md` (ladder line): "No slipping, no slowdowns but Slowness; does not trigger plates, tripwires or dripleaf"; `structure_tuning.md` 3.12 and `creative_worldgen.md` still name the old driftwood rates and island heights |
+
+## 9. Found after the build, fixed in part 3b
+
+- Razor wire divides an entity's motion by 5 in its own collision code, which no hook covers: it still slows a Steady player, and spiders.
+- A Steady player walking in 6 or 7 leaf layers counts as sprinting (`LeafThorns`) and is pricked.
+- The sky island's lowest layer is one block low: y 149 to 229.
+- Hanging Cobweb is not registered in the pack (`HeapAllowlist`), so its change has no effect.

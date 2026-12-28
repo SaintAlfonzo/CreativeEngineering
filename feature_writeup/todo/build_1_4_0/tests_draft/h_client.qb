@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # 1.4.0 build, step 9 draft (2026-12-28): client rows for build step 6, shared launch (full pack, void capture world).
-# One section per step part. Own platforms at y 119, x 100048 to 100159 in steps of 48, z 0 to 15. CQ-UI-06 needs a launch of its
+# One section per step part. Own platforms at y 119, x 100048 to 100159 (part 1) and 100192 to 100351 (part 2) in steps of 48,
+# z 0 to 15. CQ-UI-06 needs a launch of its
 # own (README_step6.md). What WTHIT, JEI and the Keg screen draw cannot be read back, so those stay LOOK.
 # No row has run.
 
@@ -231,3 +232,291 @@ shell ! grep -F "Window icon not set" logs/latest.log
 @code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/WindowIcon.java
 shell grep -qE "^\s*icon = false" config/creativecommon-client.toml
 shell INST="$INST" python3 "$INST/feature_writeup/todo/build_1_4_0/tests_draft/icon_check.py" vanilla
+
+@@section 2
+@@title 1.4.0 step 6 part 2: leaf cross, fruit leaf piles, Steady texts and looks, coke oven sawdust
+@@family client/world/farming
+@@feature blockrunner effects creative_engineering
+@@phase client
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativeatmosphere creativecommon creativeengineering solRaspberryPie creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_2_results.md
+@@code development/creativeAtmosphere/src/main development/creativeEngineering/src/main
+
+## CQ-BR-111 | Leaf cross: leaves fill the pile the player stands in, in its own leaf and height, not the pile beside it; off switch
+@group client
+@client true
+@commands pairs of equal piles of Oak, Cherry and Azalea leaves at 2, 5 and 8 layers; the player stands in the left one of each, seen in first person looking down and in third person from behind; then `leafCross` off
+@pass LOOK: as the look lines say
+@fails LeafCross.java; leaves in both piles or in none; the switch is read every frame, so a cross after it means the config did not reload (rig)
+@from mob-and-block-tweaks #8 (B28); the owner asked for these captures
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/LeafCross.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> forceload add 100192 0 100207 15
+do {"wait": 20}
+> fill 100192 120 0 100207 127 15 minecraft:air
+> fill 100192 119 0 100207 119 15 minecraft:grass_block
+> tp @s 100200.5 120 1.5 0 0
+do {"wait": "chunks"}
+> fill 100194 120 4 100195 120 4 immersive_weathering:oak_leaf_pile[layers=2]
+> fill 100194 120 8 100195 120 8 immersive_weathering:oak_leaf_pile[layers=5]
+> fill 100194 120 12 100195 120 12 immersive_weathering:oak_leaf_pile[layers=8]
+> fill 100199 120 4 100200 120 4 immersive_weathering:vinery/cherry_leaf_pile[layers=2]
+> fill 100199 120 8 100200 120 8 immersive_weathering:vinery/cherry_leaf_pile[layers=5]
+> fill 100199 120 12 100200 120 12 immersive_weathering:vinery/cherry_leaf_pile[layers=8]
+> fill 100204 120 4 100205 120 4 immersive_weathering:azalea_leaf_pile[layers=2]
+> fill 100204 120 8 100205 120 8 immersive_weathering:azalea_leaf_pile[layers=5]
+> fill 100204 120 12 100205 120 12 immersive_weathering:azalea_leaf_pile[layers=8]
+do {"wait": 20}
+> tp @s 100194.5 120 4.5 0 55
+do [{"fly": false}, {"wait": 20}]
+shot oak_2_first hide=hand,crosshair
+> tp @s 100194.5 120 4.5 0 30
+do [{"press": "v", "shift": true}, {"wait": 10}]
+shot oak_2_third hide=hand,crosshair
+do [{"press": "v", "shift": true}, {"wait": 5}, {"press": "v", "shift": true}, {"wait": 5}]
+> tp @s 100194.5 120 8.5 0 55
+do [{"fly": false}, {"wait": 20}]
+shot oak_5_first hide=hand,crosshair
+> tp @s 100194.5 120 8.5 0 30
+do [{"press": "v", "shift": true}, {"wait": 10}]
+shot oak_5_third hide=hand,crosshair
+do [{"press": "v", "shift": true}, {"wait": 5}, {"press": "v", "shift": true}, {"wait": 5}]
+> tp @s 100194.5 120 12.5 0 55
+do [{"fly": false}, {"wait": 20}]
+shot oak_8_first hide=hand,crosshair
+> tp @s 100194.5 120 12.5 0 30
+do [{"press": "v", "shift": true}, {"wait": 10}]
+shot oak_8_third hide=hand,crosshair
+do [{"press": "v", "shift": true}, {"wait": 5}, {"press": "v", "shift": true}, {"wait": 5}]
+> tp @s 100199.5 120 4.5 0 55
+do [{"fly": false}, {"wait": 20}]
+shot cherry_2_first hide=hand,crosshair
+> tp @s 100199.5 120 4.5 0 30
+do [{"press": "v", "shift": true}, {"wait": 10}]
+shot cherry_2_third hide=hand,crosshair
+do [{"press": "v", "shift": true}, {"wait": 5}, {"press": "v", "shift": true}, {"wait": 5}]
+> tp @s 100199.5 120 8.5 0 55
+do [{"fly": false}, {"wait": 20}]
+shot cherry_5_first hide=hand,crosshair
+> tp @s 100199.5 120 8.5 0 30
+do [{"press": "v", "shift": true}, {"wait": 10}]
+shot cherry_5_third hide=hand,crosshair
+do [{"press": "v", "shift": true}, {"wait": 5}, {"press": "v", "shift": true}, {"wait": 5}]
+> tp @s 100199.5 120 12.5 0 55
+do [{"fly": false}, {"wait": 20}]
+shot cherry_8_first hide=hand,crosshair
+> tp @s 100199.5 120 12.5 0 30
+do [{"press": "v", "shift": true}, {"wait": 10}]
+shot cherry_8_third hide=hand,crosshair
+do [{"press": "v", "shift": true}, {"wait": 5}, {"press": "v", "shift": true}, {"wait": 5}]
+> tp @s 100204.5 120 4.5 0 55
+do [{"fly": false}, {"wait": 20}]
+shot azalea_2_first hide=hand,crosshair
+> tp @s 100204.5 120 4.5 0 30
+do [{"press": "v", "shift": true}, {"wait": 10}]
+shot azalea_2_third hide=hand,crosshair
+do [{"press": "v", "shift": true}, {"wait": 5}, {"press": "v", "shift": true}, {"wait": 5}]
+> tp @s 100204.5 120 8.5 0 55
+do [{"fly": false}, {"wait": 20}]
+shot azalea_5_first hide=hand,crosshair
+> tp @s 100204.5 120 8.5 0 30
+do [{"press": "v", "shift": true}, {"wait": 10}]
+shot azalea_5_third hide=hand,crosshair
+do [{"press": "v", "shift": true}, {"wait": 5}, {"press": "v", "shift": true}, {"wait": 5}]
+> tp @s 100204.5 120 12.5 0 55
+do [{"fly": false}, {"wait": 20}]
+shot azalea_8_first hide=hand,crosshair
+> tp @s 100204.5 120 12.5 0 30
+do [{"press": "v", "shift": true}, {"wait": 10}]
+shot azalea_8_third hide=hand,crosshair
+do [{"press": "v", "shift": true}, {"wait": 5}, {"press": "v", "shift": true}, {"wait": 5}]
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml surface.passthrough.layers leafCross false
+do {"wait": 80}
+> tp @s 100194.5 120 12.5 0 55
+do [{"fly": false}, {"wait": 20}]
+shot oak_8_off_first hide=hand,crosshair
+> tp @s 100194.5 120 12.5 0 30
+do [{"press": "v", "shift": true}, {"wait": 10}]
+shot oak_8_off_third hide=hand,crosshair
+do [{"press": "v", "shift": true}, {"wait": 5}, {"press": "v", "shift": true}, {"wait": 5}]
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml surface.passthrough.layers leafCross true
+do {"wait": 40}
+look the nine _third shots: crossed leaves only in the pile with the player, as tall as the pile, in its leaf (oak green, cherry pink, azalea) and tint; the pile beside it unchanged
+look the nine _first shots: leaves around the feet and legs; at 8 layers the view is not blocked beyond use (the owner judges how much)
+look oak_8_off_first, _third: no crossed leaves
+> gamemode creative @s
+> effect clear @s
+> fill 100192 119 0 100207 127 15 minecraft:air
+> forceload remove 100192 0 100207 15
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-BR-112 | Fruit tree leaf piles show plain leaves: no flowers, no fruit
+@group client
+@client true
+@commands the 13 Fruits Delight leaf piles in a row, 2 layers in front, 8 layers behind, in two halves
+@pass LOOK: every pile shows its plain leaf
+@fails IwLeafPileTextureMixin (not applied: the flowering texture on the piles that had it)
+@from trees #8
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/IwLeafPileTextureMixin.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> forceload add 100240 0 100255 15
+do {"wait": 20}
+> fill 100240 120 0 100255 127 15 minecraft:air
+> fill 100240 119 0 100255 119 15 minecraft:grass_block
+> tp @s 100248.5 120 1.5 0 0
+do {"wait": "chunks"}
+> setblock 100241 120 6 immersive_weathering:fruitsdelight/apple_leaf_pile[layers=2]
+> setblock 100241 120 8 immersive_weathering:fruitsdelight/apple_leaf_pile[layers=8]
+> setblock 100242 120 6 immersive_weathering:fruitsdelight/peach_leaf_pile[layers=2]
+> setblock 100242 120 8 immersive_weathering:fruitsdelight/peach_leaf_pile[layers=8]
+> setblock 100243 120 6 immersive_weathering:fruitsdelight/pear_leaf_pile[layers=2]
+> setblock 100243 120 8 immersive_weathering:fruitsdelight/pear_leaf_pile[layers=8]
+> setblock 100244 120 6 immersive_weathering:fruitsdelight/persimmon_leaf_pile[layers=2]
+> setblock 100244 120 8 immersive_weathering:fruitsdelight/persimmon_leaf_pile[layers=8]
+> setblock 100245 120 6 immersive_weathering:fruitsdelight/orange_leaf_pile[layers=2]
+> setblock 100245 120 8 immersive_weathering:fruitsdelight/orange_leaf_pile[layers=8]
+> setblock 100246 120 6 immersive_weathering:fruitsdelight/mango_leaf_pile[layers=2]
+> setblock 100246 120 8 immersive_weathering:fruitsdelight/mango_leaf_pile[layers=8]
+> setblock 100247 120 6 immersive_weathering:fruitsdelight/mangosteen_leaf_pile[layers=2]
+> setblock 100247 120 8 immersive_weathering:fruitsdelight/mangosteen_leaf_pile[layers=8]
+> setblock 100248 120 6 immersive_weathering:fruitsdelight/lychee_leaf_pile[layers=2]
+> setblock 100248 120 8 immersive_weathering:fruitsdelight/lychee_leaf_pile[layers=8]
+> setblock 100249 120 6 immersive_weathering:fruitsdelight/kiwi_leaf_pile[layers=2]
+> setblock 100249 120 8 immersive_weathering:fruitsdelight/kiwi_leaf_pile[layers=8]
+> setblock 100250 120 6 immersive_weathering:fruitsdelight/hawberry_leaf_pile[layers=2]
+> setblock 100250 120 8 immersive_weathering:fruitsdelight/hawberry_leaf_pile[layers=8]
+> setblock 100251 120 6 immersive_weathering:fruitsdelight/fig_leaf_pile[layers=2]
+> setblock 100251 120 8 immersive_weathering:fruitsdelight/fig_leaf_pile[layers=8]
+> setblock 100252 120 6 immersive_weathering:fruitsdelight/durian_leaf_pile[layers=2]
+> setblock 100252 120 8 immersive_weathering:fruitsdelight/durian_leaf_pile[layers=8]
+> setblock 100253 120 6 immersive_weathering:fruitsdelight/bayberry_leaf_pile[layers=2]
+> setblock 100253 120 8 immersive_weathering:fruitsdelight/bayberry_leaf_pile[layers=8]
+do {"wait": 20}
+do {"look": {"from": "100244.0 123.4 3.0", "at": "100244.0 120.4 7.3"}}
+do {"wait": 20}
+shot fruit_left hide=hand,crosshair
+do {"look": {"from": "100251.0 123.4 3.0", "at": "100251.0 120.4 7.3"}}
+do {"wait": 20}
+shot fruit_right hide=hand,crosshair
+look from the higher x to the lower (the camera looks south, so east is on the left): bayberry, durian, fig, hawberry, kiwi, lychee, mangosteen, mango, orange, persimmon, pear, peach, apple; no blossom or fruit on any pile, the same leaf at both heights
+> gamemode creative @s
+> effect clear @s
+> fill 100240 119 0 100255 127 15 minecraft:air
+> forceload remove 100240 0 100255 15
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-EF-64 | Steady: effect page, ladder line, WTHIT without a slowdown, not sunk into mud
+@group client
+@client true
+@family client/screens/effects
+@feature effects raspberry_pie wthit_lines
+@commands the JEED page of Steady; the ladder text in the language file; WTHIT on corn and a third person view on mud, each without and with Steady
+@pass text: the ladder line as built; LOOK: as the look lines say
+@fails effect_names.js (page); rp_ladder.csv (ladder); WthitRunSpeed; SinkingRender
+@from step6_2_results.md test line Steady texts
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/WthitRunSpeed.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SinkingRender.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> forceload add 100288 0 100303 15
+do {"wait": 20}
+> fill 100288 120 0 100303 127 15 minecraft:air
+> fill 100288 119 0 100303 119 15 minecraft:grass_block
+> tp @s 100296.5 120 1.5 0 0
+do {"wait": "chunks"}
+do {"wait": "jei"}
+do [{"screen": "jei_recipes:effect:fruitsdelight:astringent"}, {"wait": 10}]
+shot jeed_steady
+do {"screen": "close"}
+shell python3 -I -c "import json; t=json.load(open('$INST/kubejs/assets/solraspberrypie/lang/en_us.json',encoding='utf-8'))['solraspberrypie.tagline.fruitsdelight.astringent.1']; print(t); assert t=='No slipping, no slowdowns but Slowness; does not trigger plates, tripwires or dripleaf'"
+> fill 100291 119 5 100291 119 6 minecraft:farmland[moisture=7]
+> setblock 100291 120 5 corn_delight:corn_crop[age=7,upper=false]
+> setblock 100291 121 5 corn_delight:corn_crop[age=7,upper=true]
+> fill 100297 119 4 100301 119 10 minecraft:mud
+do {"look": {"from": "100291.5 121.6 2.5", "at": "100291.5 120.6 5.5"}}
+do {"wait": 20}
+do {"target": true, "expect": "block corn_delight:corn_crop"}
+shot corn_plain
+> tp @s 100299.5 120 7.5 0 20
+do [{"fly": false}, {"wait": 30}]
+do [{"press": "v", "shift": true}, {"wait": 10}]
+shot mud_plain hide=hand,crosshair
+do [{"press": "v", "shift": true}, {"wait": 5}, {"press": "v", "shift": true}, {"wait": 5}]
+> effect give @s fruitsdelight:astringent 600 0 true
+do {"look": {"from": "100291.5 121.6 2.5", "at": "100291.5 120.6 5.5"}}
+do {"wait": 20}
+do {"target": true, "expect": "block corn_delight:corn_crop"}
+shot corn_steady
+> tp @s 100299.5 120 7.5 0 20
+do [{"fly": false}, {"wait": 30}]
+do [{"press": "v", "shift": true}, {"wait": 10}]
+shot mud_steady hide=hand,crosshair
+do [{"press": "v", "shift": true}, {"wait": 5}, {"press": "v", "shift": true}, {"wait": 5}]
+look jeed_steady: "You do not slip", no ground, plant, web, snow, sticky fluid or cold slows, only Slowness does
+look corn_plain names a walk speed below 1.00x, corn_steady none below 1.00x
+look mud_plain: the feet sunk in the mud; mud_steady: standing on top
+> gamemode creative @s
+> effect clear @s
+> fill 100288 119 0 100303 127 15 minecraft:air
+> forceload remove 100288 0 100303 15
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-RC-206 | Half soaked Sawdust says how much it holds; the coke oven screen shows it in the container slot
+@group client
+@client true
+@family client/screens/tech
+@feature creative_engineering
+@commands the tooltip of Sawdust with 30 mB and of plain Sawdust; the screen of a coke oven with one half soaked Sawdust
+@pass text: "Creosote: 30 / 50 mB" on the first only; LOOK: the item in the container slot
+@fails SawdustSoak.onTooltip; CokeOvenMenuMixin (screen does not open or slot empty)
+@from sawmill-and-components #17, B104
+@code development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/coke
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> forceload add 100336 0 100351 15
+do {"wait": 20}
+> fill 100336 120 0 100351 127 15 minecraft:air
+> fill 100336 119 0 100351 119 15 minecraft:grass_block
+> tp @s 100344.5 120 1.5 0 0
+do {"wait": "chunks"}
+do {"tooltip_text": "immersiveengineering:dust_wood", "nbt": "{Fluid:{FluidName:\"immersiveengineering:creosote\",Amount:30}}", "expect": "Creosote: 30 / 50 mB"}
+do {"tooltip_text": "immersiveengineering:dust_wood", "reject": "Creosote:"}
+> cdevtest multiblock coke_oven 100342 120 6 slot2=immersiveengineering:dust_wood*1 tank0=immersiveengineering:creosote@30
+do {"wait": 40}
+> cdevtest mbfill 100343 121 7
+expect verb=mbfill .*items=2:immersiveengineering:dust_wood\*1\S*Amount:30\S* tanks=empty
+do {"look": {"from": "100343.5 121.6 3.5", "at": "100343.5 121.5 6.5"}}
+do {"wait": 20}
+do {"target": true, "expect": "block immersiveengineering:coke_oven"}
+do [{"use": "block"}, {"wait": 10}]
+shot coke_oven_screen
+do {"screen": "close"}
+look coke_oven_screen: one Sawdust in the upper container slot at the right, the tank empty
+> gamemode creative @s
+> effect clear @s
+> fill 100336 119 0 100351 127 15 minecraft:air
+> forceload remove 100336 0 100351 15
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)

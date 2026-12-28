@@ -1,8 +1,9 @@
 # Draft test rows for 1.4.0 build step 6
 
-Written 2026-12-28. One section per step part; parts 2 and 3 follow in the same files. Linted and dry-run only: no row has run.
-Before a run, `tools/jarstamp.py pending` must not list `creativeCommon`, `creativeBrewing`, `creativeDelight`, `creativeCompat` or
-`creativeDevtools`.
+Written 2026-12-28. One section per step part; part 3 follows in the same files. Linted and dry-run only: no row has run.
+Before a run, `tools/jarstamp.py pending` must not list `creativeCommon`, `creativeBrewing`, `creativeDelight`, `creativeCompat`,
+`creativeDevtools`; for part 2 also `creativeEngineering`, `creativeAtmosphere`, `creativeWorldgen`, `solRaspberryPie` and
+`creativeEquipment` (its jar comes with step 6 part 3; without it only the rods of `GT-311` fail).
 
 ## Boots and order
 
@@ -13,6 +14,10 @@ Before a run, `tools/jarstamp.py pending` must not list `creativeCommon`, `creat
 | H3 | same file: `CQ-UI-06` | a launch with the icon switched off | under 1 |
 | D1 | [f_old_before.qb](f_old_before.qb) section 2, 1 row | the before boot of the wood world, before `d_wood_before.qb` | under 1 |
 | D2 | [f_old_after.qb](f_old_after.qb) section 2, 1 row | the after boot of the wood world, last of all rows | 1 |
+| E1 | [e_steady_after_step6.qb](e_steady_after_step6.qb), 6 rows | world A (superflat), any server with that prep; after the `c_gameplay.qb` rows | 10 to 15 |
+| H4 | [h_engineering_server.qb](h_engineering_server.qb), 7 rows | world A, the same server as E1 or H1; `CR-126` last | 5 to 8 |
+| H5 | [h_client.qb](h_client.qb) section 2, 4 rows | the H2 launch | 3 |
+| B1 | [b_world.qb](b_world.qb), sections 1 and 2, 9 rows | one new world on seed 8675309; run the prep of section 2 | about 45000 Chunky chunks, hours |
 | F2 | [f_world.qb](f_world.qb) section 2, 1 row | the F2 world: run the prep of section 2 on the same OUT, or a world of its own | one Chunky run of about 780 chunks |
 
 `T=feature_writeup/todo/build_1_4_0/tests_draft`, from the repo root:
@@ -74,8 +79,74 @@ state; 21 (Liquid Diet Log) is not covered: `CQ-RPI-132` drinks no item that has
 - The clock modes other than the pack's (`WORLD_TIME`), kegs without Vinery, kegs in the Nether.
 - Food type, diet, physics and placeable lists of the Dragon Brew (step 7).
 
+## Part 2: Steady, coke oven, gear, leaf piles, spiders, world generation
+
+Written against commit 93af0e299. "Test" is the row of the table in [step6_2_results.md](../step6_2_results.md) section 6.
+
+| Test id | Test | What it proves | Boot | Judged by |
+|---|---|---|---|---|
+| EF-57, EF-58 | Steady walk | Webs, then 24 lanes with and without Steady | E1 | text; soap, spikes, basket LOOK |
+| EF-59 | Steady start and end, Steady and Slowness | Speed attribute without moving; gains, holds and Slowness count; sprint while freezing | E1 | text |
+| EF-60 | Steady jumps | Honey, snow, powder snow, Sticky, freezing, thick web | E1 | text |
+| EF-61 | Steady fall | Same cushion as without, no lock in snow, Slow Falling kept | E1 | text |
+| EF-62 | - | Two suspected bugs: razor wire and leaf thorns under Steady | E1 | text, FAIL expected |
+| RC-204, RC-205 | Sawdust, partial, full output, hopper | Six ovens; totals through hoppers | H4 | text |
+| GT-311, GT-312 | Gear upgrade | Eight crafts and one assembly | H4 | text |
+| EF-63 | Tea pipe | Haste of about 20 s | H4 | text |
+| PTH-31 | Spider paths | 11 corridors | H4 | text, razor wire times LOOK |
+| CR-126 | Deep crops, crop seasons off | Wheat and Nether Wart at Y 47 and 48 | H4 | text |
+| WG-43, ST-342 | Islands, island structure | Number and heights | B1 | text |
+| ST-343 | Refinery | One ore a pile, by depth | B1 | text, shares LOOK |
+| VH-38 | Flesh | None outside the Heap | B1 | text |
+| WG-44 | Driftwood | Rates in the jar, counts per biome | B1 | text, counts LOOK |
+| MND-61 (section 1) | - | Cave carrots, with the new numbers | B1 | text |
+| CQ-BR-111, -112 | Leaf cross, fruit leaves | The captures the owner asked for | H5 | LOOK |
+| CQ-EF-64 | Steady texts | Page, ladder, WTHIT, not sunk | H5 | LOOK |
+| CQ-RC-206 | - | Half soaked Sawdust, oven screen | H5 | text, screen LOOK |
+
+Scripts: [steady_check.py](steady_check.py), [gameplay_check.py](gameplay_check.py), [structure_check.py](structure_check.py). The first and the
+island and driftwood modes of the last were tried on made-up logs and an old world; the others never ran.
+
+### Samples and expected numbers
+
+| Row | Sample | Before | After | Bound and its error |
+|---|---|---|---|---|
+| WG-43 | 200 x 200 chunks | 17.7 islands | 3.9 | at most 9: wrong FAIL 0.7 %, missed 1.6 % |
+| ST-342 | 12 placements | 135 to 165 above ground | y 150 to 230 | y 149 counts as right (question below) |
+| ST-343 | 30 placements | 30 iron piles | 28, 21 and 51 % by band | every pile checked; shares printed |
+| VH-38 | 7 x 7 chunks in each forest | 708 and 1803 flesh | 0 | none allowed |
+| WG-44 | 1024 chunks a biome | tries: 8, 64, 512, 1024 (ocean, beach, river, swamp) | 2, 32, 256, 512 | only "not more than the tries"; no old count exists |
+| MND-61 | about 3500 chunks | 5.2 % of moss | about 1.1 % | 0.3 to 2.5 % |
+
+### Questions and known states
+
+- **Steady and razor wire** (`EF-62`): Immersive Engineering divides the motion by 5 in `RazorWireBlockEntity.onEntityCollision`. No hook
+  covers that, so Steady and the spiders are slowed there. The results count razor wire as canceled.
+- **Steady and leaf thorns** (`EF-62`): `LeafThorns` lines 58 to 61 divide the speed by the pile's slowdown. A Steady walker in 6 or 7 layers
+  reads as a sprinter and is pricked.
+- **Hanging Cobweb is not in the pack:** `HeapAllowlist` drops it before it is registered. No row; the player-visible line is void.
+- **Island structure one lower:** its lowest layer lies at y 149 to 229, as jigsaw pieces move by their ground level delta of 1.
+- The results name a stone lane as control. Smooth stone has its own speed (1.05), so `EF-58` compares with grass.
+
+### Rigs that were never tried
+
+- The pump and open pipe (`EF-63`), the Spout over a Depot (`GT-312`), the hopper pair (`RC-205`): a setup check or the tank tells a dead
+  rig from a wrong result.
+- Spiders in roofed corridors with an iron golem without AI as target (`PTH-31`); the open corridor is the control.
+- Bounds for the bot without Steady (`EF-58`, `EF-60`) are estimates; compare the pair.
+- The flat dimensions `zztest:low` and `zztest:high` (`ST-342`, `ST-343`), and DEBUG lines of the islands in `logs/debug.log`.
+- `CR-126` and `CQ-BR-111` edit a config while the game runs (lint warning `cfgedit`); both set it back.
+
+### Not covered
+
+- The leaf cross under shaders and for spectators; falling fruit leaves; Steady of another player seen by a client.
+- Shift-clicking Sawdust into the coke oven screen; trim on worn armor (players cannot trim leather).
+- Natural driftwood in the ocean: a rate of its own needs about 50000 chunks. Effect of `waterReach` 1 on structures.
+- Islands over the peak biomes: `/place feature` skips that check, so only the natural ones of `WG-43` can show it.
+
 ## Older rows that are wrong now
 
-[rows_to_correct_step6.csv](rows_to_correct_step6.csv): 18 entries, found by searching, not by running. Drafts `FO-83` and `KT-39` are corrected already.
-Most are keg rows that wait in game ticks or stop the day clock: a keg now needs `/time add`, and a keg set up with `FermentTime` needs
-`FermentTimeTotal` beside it.
+[rows_to_correct_step6.csv](rows_to_correct_step6.csv): 34 entries (18 of part 1, 16 of part 2), found by searching, not by running.
+Drafts `FO-83` and `KT-39` are corrected already.
+Those of part 1 are mostly keg rows that wait in game ticks or stop the day clock: a keg now needs `/time add`, and a keg set up
+with `FermentTime` needs `FermentTimeTotal` beside it.

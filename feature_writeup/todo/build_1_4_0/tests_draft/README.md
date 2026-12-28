@@ -4,7 +4,7 @@ Written 2026-12-27 against commit 5b2f839ac, linted and dry-run only: no row has
 expected values; the ones to recheck are the CSVs named below.
 
 - **Boots.** A1: `a_data.qb` and `a_live.qb`, one superflat world, no restart; it must be a new world (`SQ-FP-02`). B1:
-  `b_world.qb`, a fresh normal world on seed 8675309. B2: `b_crops.qb`, a fresh world whose prep line adds 15 fixed-biome
+  `b_world.qb`, a fresh normal world on seed 8675309 (with its section 2: README_step6.md, boot B1). B2: `b_crops.qb`, a fresh world whose prep line adds 15 fixed-biome
   dimensions. B1 and B2 stay apart because their preps differ.
 - **Long rows.** `ST-339` about 14 minutes; `MND-61` and every row of `b_crops.qb` pregenerate chunks (about 25000 in B2).
 - **To run.** Copy the four `.qb` files to `tools/scratch_query/batches/r<MMDD>/`. The helper scripts and CSVs stay here: the rows
