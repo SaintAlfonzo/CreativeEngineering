@@ -450,3 +450,4 @@ Mods are matched by **mod id**, so updating a mod to a new version needs no edit
 | both | Chest Bubbles Revived | `chestbubbles` | `chestbubblesrevived-forge-1.19.2-1.0.4.jar` | Bubbles when a chest opens underwater; mods.toml sides BOTH |
 | both | KleeSlabs | `kleeslabs` | `kleeslabs-forge-1.19.2-12.3.0.jar` | Breaks the looked-at half of a double slab; client sends the hit half |
 | both | Pretty Beaches | `prettybeaches` | `prettybeaches-forge-1.19-8.0.0.jar` | Water physics when digging sand next to water; mods.toml sides BOTH |
+| both | Creative Frames | `creativeframes` | `creativeFrames-0.1.0.jar` | The pack's own mod (development/creativeFrames, plan_creative_frames.md, decor-and-framed-blocks #16): merges FramedBlocks and Create copycats. Blocks, items and block entity data on both sides. Needs FramedBlocks, Copycats+ and Create. In `mods/` since 2026-12-28 |

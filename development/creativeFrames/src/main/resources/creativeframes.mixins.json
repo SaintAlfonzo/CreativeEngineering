@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.SaintAlfonzo.creativeframes.mixin",
+	"compatibilityLevel": "JAVA_17",
+	"plugin": "com.SaintAlfonzo.creativeframes.FramesMixinPlugin",
+	"mixins": [],
+	"client": [],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

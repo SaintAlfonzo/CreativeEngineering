@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// creativeFrames: Creative Frames (mod id creativeframes), the addon that merges FramedBlocks and Create copycats
+// (feature_writeup/plan_creative_frames.md, row decor-and-framed-blocks #16). Shared Forge setup comes from
+// build-logic/src/main/groovy/ce.forge-mod.gradle.
+//   - src/main/resources/creativeframes/blocks.json is generated from feature_writeup/creative_frames_blocks.csv by
+//     tools/gen_frame_table.py; code, JEI order and hiding read it, so ids are written once
+//   - the script trees, authored in the pack folder so /reload (server) and F3+T (client) pick them up without a rebuild,
+//     are copied into the jar at the same resource path
+// Build: ./gradlew :creativeFrames:build --offline   Install: ./gradlew :creativeFrames:installToMods
+plugins {
+	id 'ce.forge-mod'
+}
+
+dependencies {
+	compileOnly project(':creativeCommon')
+	// FramedBlocks (LGPL, may be extended), Copycats+ (all rights reserved: called or extended, never copied), Create,
+	// Dramatic Doors and the others: the pack's jars, shared with Creative Common (git-ignored libs/, SRG-named)
+	compileOnly fileTree(dir: rootProject.file('development/creativeCommon/libs'), include: '*.jar')
+}
+
+def scriptTrees = ['data/creativeframes/kubejs', 'assets/creativeframes/kubejs']
+
+tasks.named('processResources', ProcessResources).configure {
+	scriptTrees.each { tree ->
+		from(rootProject.file("kubejs/${tree}")) {
+			into tree
+			exclude '**/*.md'
+		}
+	}
+}

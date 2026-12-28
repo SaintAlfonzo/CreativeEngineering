@@ -45,10 +45,11 @@ JARS = {
 	'creativeatmosphere': ('creativeAtmosphere', ['kubejs/data/creativeatmosphere/kubejs', 'kubejs/assets/creativeatmosphere/kubejs']),
 	'creativedelight': ('creativeDelight', ['kubejs/data/creativedelight/kubejs', 'kubejs/assets/creativedelight/kubejs']),
 	'creativebrewing': ('creativeBrewing', ['kubejs/data/creativebrewing/kubejs', 'kubejs/assets/creativebrewing/kubejs']),
+	'creativeframes': ('creativeFrames', ['kubejs/data/creativeframes/kubejs', 'kubejs/assets/creativeframes/kubejs']),
 }
 OWN_NAMESPACES = {'minecraft', 'forge', 'c', 'kubejs', 'creativeengineering', 'creativecommon', 'creativecompat', 'creativeatmosphere',
 				  'creativeatmosphere', 'creativedelight', 'creativebrewing', 'creativeequipment', 'creativemagic',
-				  'creativeworldgen', 'creativeloot', 'creativedevtools', 'creativelabels', 'creativeflesh', 'frostbittenbackport'}
+				  'creativeworldgen', 'creativeloot', 'creativedevtools', 'creativelabels', 'creativeflesh', 'frostbittenbackport', 'creativeframes'}
 DICTS = {'item', 'fluid', 'blocks', 'effect', 'food', 'tool', 'misc'}
 HELPERS = {'NCH', 'tags', 'tooltips'}
 # `// G5` at the end of a row, or `// G5 begin` ... `// G5 end` around a table: the rows only ever reach the NCH, tags or

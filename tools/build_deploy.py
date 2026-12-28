@@ -172,6 +172,9 @@ IN_TREE_MODS = [
 	# Creative Paths (design_via_romana_addon.md, briefs/misc_2026-12-17.md section 13, mod-integration #212): the Via Romana
 	# 1.1.3 addon, mod id creativepaths; reads the Via Romana 2.2.3 donor from upstream/ (never staged: players fetch it).
 	('creativePaths', 'creativePaths', True),
+	# Creative Frames (plan_creative_frames.md, decor-and-framed-blocks #16): the merge of FramedBlocks and Create copycats,
+	# mod id creativeframes; old placed blocks convert to it, so a release needs its jar.
+	('creativeFrames', 'creativeFrames', True),
 	# Room For Two 0.2.0 fork (plan_performance.md, rows room-for-two-fork #1 to #5): replaces the third-party
 	# roomfortwo-forge jar (same mod id); the sleeping-villager hitbox without the every-entity hook.
 	('roomForTwo', 'roomForTwo', True),
@@ -205,6 +208,7 @@ IN_TREE_EXTRA_SRC = {
 	'creativeBrewing': ['development/creativeBrewing/members', 'kubejs/data/creativebrewing/kubejs',
 						'kubejs/assets/creativebrewing/kubejs'],
 	'creativeCompat': ['kubejs/data/creativecompat/kubejs', 'kubejs/assets/creativecompat/kubejs'],
+	'creativeFrames': ['kubejs/data/creativeframes/kubejs', 'kubejs/assets/creativeframes/kubejs', 'development/shared'],
 	'creativeAtmosphere': ['kubejs/data/creativeatmosphere/kubejs', 'kubejs/data/creativeatmosphere/tags/items/physics',
 						 'development/shared'],
 	'creativeLoot': ['kubejs/data/creativeloot/kubejs'],
