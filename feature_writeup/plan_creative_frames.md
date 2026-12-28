@@ -1,7 +1,7 @@
 # Creative Frames plan (2026-12-27)
 
 **Type:** plan ([layout.md](todo/layout.md) type b). The mod that merges FramedBlocks and Create copycats. Open decisions:
-[plan_creative_frames_decisions.md](plan_creative_frames_decisions.md) (D12 open). Block lists (step 2):
+[plan_creative_frames_decisions.md](plan_creative_frames_decisions.md) (none open). Block lists (step 2):
 [creative_frames_blocks.csv](creative_frames_blocks.csv) and
 [creative_frames_special_blocks.csv](creative_frames_special_blocks.csv). Older block map (jar facts only):
 [copycat_framed_map.md](investigations_1.4.0/copycat_framed_map.md). Sheets:
@@ -69,6 +69,9 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 | CF47 | "use the wood frame with the metal behind it recolored for the doors and trapdoors and pressure plates, use option b for the framed buttons" (D10) | Doors, trapdoors, plates: wood frame, recolored metal behind it. Buttons: the frame itself recolored. [Preview](renders/creative_frames/new_block_recolor.png) | 2026-12-28 | chat |
 | CF48 | "add tooltips for the framed blueprint, framed key, and framed reinforcement. these, like the new framed tools, should work on all framed blocks in creative frames" (D11) | As written; the copycat blocks need new code for all three | 2026-12-28 | chat |
 | CF49 | "add a framed iron fence gate" | Framed Fence Gate + an Iron Fence Gate (Gates or Metal Fences, both open by redstone only) -> Framed Iron Fence Gate, redstone only | 2026-12-28 | chat |
+| CF50 | "use the framed short door instead of framed gates outside fence gates" | Framed Gate and Framed Iron Gate go; placed ones and items become the Short Framed Door and Short Framed Iron Door (same facing, hinge, open and powered values). Replaces the gates in CF34 and CF39; the fence gates stay | 2026-12-28 | chat |
+| CF51 | "forget the water feature" (D12) | No flowing water through partial blocks | 2026-12-28 | chat |
+| CF52 | "move tools and materials to the end. rest of order is approved" | Saw, Reinforcement, Key and Blueprint come after the doubles. The JEI order of CF46 is approved with that change ([grid](renders/creative_frames/jei_order.png)) | 2026-12-28 | chat |
 
 ## Earlier rulings this replaces
 
@@ -117,22 +120,22 @@ Read from the code of FramedBlocks 6.8.6, Copycats+ 2.2.2 and Create 0.5.1.i, th
 - **Tall framed doors (Dramatic Doors 3.2.7):** hold a block in each of the 3 parts, open like the normal framed doors (wood by hand, iron by redstone
   only), and use the same model code. Two differences: placed with a block in the other hand, only the lower 2 parts are filled, and
   the FramedBlocks preview misses the top part. The mod ships names and icons for short framed doors but no such blocks.
-- **Framed Gate (not the fence gate):** a door one block high and 3 pixels thick at the edge of its block. It stands on the side nearest to you, turns
+- **Framed Gate (not the fence gate; dropped, CF50):** a door one block high and 3 pixels thick at the edge of its block. It stands on the side nearest to you, turns
   on a left or right hinge (by its neighbors, else by where you click) and swings by 90 degrees. The wooden one opens by hand or redstone, the iron
   one by redstone only. It needs no floor, opens alone, holds no water, and is broken by pistons. Villagers do not open it.
 - **Short door (Dramatic Doors):** same size and opening. It opens together with a matching door beside it, lies flat against a wall it is placed
   on, holds water, is opened by villagers (wood), and can be pushed by pistons, since its method against that does not take effect in the jar.
 - **Flowing water through partial blocks:** no mod in the pack does it. All 427 jars, nested ones included, were searched for code that changes how
   fluids flow; what exists covers water wheels, thin ice, worldgen, own fluids and similar. Vanilla rule: fences and slabs take a full
-  source, flowing water stops at them (D12).
+  source, flowing water stops at them (stays so, CF51).
 - **Outline:** Copycats+ has it on 9 blocks and Create on 2; the lists say where it must be added.
 
 ## JEI: what leaves, what stays
 
 [Grid of all items in order](renders/creative_frames/jei_order.png). FramedBlocks, Copycats+, Create's two copycats and the seven headstocks
-show 193 items today. 33 leave: 23 framed items whose shape the copycat block takes over, 7 copycat items whose framed version stays
+show 193 items today. 35 leave: 23 framed items whose shape the copycat block takes over, 2 gates (CF50), 7 copycat items whose framed version stays
 (CF27), 3 tools. 27 are new: 24 blocks, the Horizontal Layer item, and the two tall framed doors, counted here because they move over from
-Dramatic Doors. Result: 187 items in 181 list rows. Hidden items keep working until converted.
+Dramatic Doors. Result: 185 items in 179 list rows. Hidden items keep working until converted.
 
 The three items that stay (read from the code):
 
@@ -147,7 +150,7 @@ The three items that stay (read from the code):
 | Step | Work | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
 | 1 | Previews for CF9: palette swaps outside the shipped assets, sheet for the listed shapes | agent | wood preview 2026-12-27; recolor dropped (CF21) | not run | none |
-| 2 | Block list: one line per final block (name, source shape, inputs, orientations, recipe, JEI place), with the CF3 list | agent / owner | lists written 2026-12-27, changed 2026-12-28 | not run | owner approval of the lists |
+| 2 | Block list: one line per final block (name, source shape, inputs, orientations, recipe, JEI place), with the CF3 list | agent / owner | lists written 2026-12-27, changed 2026-12-28 | not run | JEI order approved 2026-12-28 (CF52); go for step 3 |
 | 3 | Mod: blocks, stacking, conversion of placed blocks and stacks, tools, placement preview, Schematicannon | agent | no | not run | step 2 approval |
 | 4 | Textures, names, recipes, tooltips (tool guide, CF23), loading tip, JEI order | agent | no | not run | step 3 |
 | 5 | Tests, writeup, changelog | agent | no | not run | step 4 |
