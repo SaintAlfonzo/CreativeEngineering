@@ -1,10 +1,10 @@
 {
-  "__comment": "Driftwood at 0.25x Upgrade Aquatic's rate: 2 per chunk -> 1 in 2 chunks. Only on a bank right next to water: the block under the spot is not water, and water is beside it or one block lower. Outside #is_ocean, Upgrade Aquatic's DriftwoodFeature only places on dirt (near water) or sand under its origin, so it can never float here; the old water-under filter never placed (feature_writeup/testing/structures/03_phase_3.md 4.2). Driftwood further inland comes from creativeengineering:driftwood_land/*, far rarer. Same feature and placement otherwise (UAFeatures$UAPlacedFeatures, registered in Java).",
+  "__comment": "Driftwood at 1/8 of Upgrade Aquatic's rate: 2 per chunk -> 1 in 4 chunks. Only on a bank right next to water: the block under the spot is not water, and water is beside it or one block lower. Outside #is_ocean, Upgrade Aquatic's DriftwoodFeature only places on dirt (near water) or sand under its origin, so it can never float here; the old water-under filter never placed (feature_writeup/testing/structures/03_phase_3.md 4.2). Driftwood further inland comes from creativeengineering:driftwood_land/*, far rarer. Same feature and placement otherwise (UAFeatures$UAPlacedFeatures, registered in Java).",
   "feature": "upgrade_aquatic:driftwood",
   "placement": [
     {
       "type": "minecraft:rarity_filter",
-      "chance": 2
+      "chance": 4
     },
     {
       "type": "minecraft:in_square"

@@ -130,6 +130,10 @@
 	#icon never blinks and Night Vision never flickers). Above armorEffectSeconds means every tick.
 	#Range: 0 ~ 600
 	armorEffectRenewSeconds = 10
+	#How long the Haste of Builder's Tea spilled from an open Create pipe lasts, in seconds (Create: 1).
+	#Read live.
+	#Range: 1 ~ 600
+	pipeTeaHasteSeconds = 20
 
 #Tuning for creativecommon:magic_resistance's damage reduction against
 #the creativecommon:magic damage tag (the same tag the shields' MAGIC column

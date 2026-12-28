@@ -45,12 +45,13 @@ import java.util.concurrent.atomic.LongAdder;
  *       or overlapping.</li>
  * </ul>
  * mixin/ConfiguredFeatureSkyIslandsMixin answers ConfiguredFeature#place for any feature registered under
- * {@code sky_structures} with {@link #place}: a third of the roll, the same dimension check (Overworld only), template, mirror,
- * rotation and processor as the mod, but one island per hit, and its height measured from the highest of the ground and
- * any water under its footprint (center and corners), never below sea level. The height band (16 + 0..63 above that)
- * is the mod's; TODO structures/sky #3 is where it changes.
+ * {@code sky_structures} with {@link #place}: a thirteenth of the roll, the same dimension check (Overworld only), template,
+ * mirror, rotation and processor as the mod, but one island per hit, none over the mountain peaks (biome tag
+ * {@code creativeworldgen:land/peaks}, biome_fits.json), and at y {@link #MIN_Y} to {@link #MAX_Y} ({@link #height};
+ * structures/sky #3 and #4). The ground and any water under its footprint (center and corners) only push it higher.
  *
- * BIOME AND RATE (sky-structures #1, plan_scratchpad_1214.md R31): every roll is a third of the mod's, and the island that
+ * BIOME AND RATE (sky-structures #1, plan_scratchpad_1214.md R31): the nine rolls together come to 98 in 1,000,000 chunks,
+ * about one island per 100 x 100 chunks (443, one per 47 x 47, at a third of the mod's rolls), and the island that
  * stands is the one of the biome below it ({@link #variant}): the tree of its tag {@code creativeworldgen:sky_island/<wood>}
  * (tools/gen_sky_island_biomes.py, table feature_writeup/sky_islands_by_biome.csv), the bees only over oaks, the plain grass
  * island over every biome without a tag. The blacksmith's stays what it is. The grouped structure does the same
@@ -65,12 +66,19 @@ public final class SkyIslands {
 	private static final Logger LOG = LogManager.getLogger("creativeworldgen/sky-islands");
 
 	public static final String NAMESPACE = "sky_structures";
-	/** The mod's band: 16 + nextInt(64) above the base. */
+	/** Where an island's lowest block goes. */
+	static final int MIN_Y = 150;
+	static final int MAX_Y = 230;
+	/** Free blocks kept between an island and the ground or water below it. */
 	static final int MIN_GAP = 16;
-	static final int GAP_SPREAD = 64;
+	/** {@link #height}: no room under the build limit. */
+	static final int NO_ROOM = Integer.MIN_VALUE;
 
 	/** Rolls per million the mod makes, divided by this. */
-	static final int RARER = 3;
+	static final int RARER = 13;
+
+	/** The mountain peak biomes: no floating structure there (the island structure's fit leaves them out too). */
+	private static final TagKey<Biome> PEAKS = TagKey.create(Registry.BIOME_REGISTRY, new ResourceLocation("creativeworldgen", "land/peaks"));
 
 	/** Wood -> its template; the biome tag has the wood's name. */
 	static final Map<String, String> WOODS = Map.of("oak", "grass_island_oak", "birch", "grass_island_birch", "spruce", "grass_island_spruce",
@@ -121,9 +129,13 @@ public final class SkyIslands {
 		if (level instanceof WorldGenRegion && random.nextInt(1_000_000) + 1 > island.chance()) return false;
 		int x = origin.getX() + random.nextInt(16);
 		int z = origin.getZ() + random.nextInt(16);
-		// /place feature keeps the island it names, so each can still be looked at
-		ResourceLocation id = !(level instanceof WorldGenRegion) ? island.template() : variant(island.template(),
-				level.getBiome(new BlockPos(x, level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z), z)));
+		// /place feature keeps the island it names and works anywhere, so each can still be looked at
+		ResourceLocation id = island.template();
+		if (level instanceof WorldGenRegion) {
+			Holder<Biome> below = level.getBiome(new BlockPos(x, level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z), z));
+			if (below.is(PEAKS)) return false;
+			id = variant(id, below);
+		}
 		StructureTemplate template = server.getStructureManager().getOrCreate(id);
 		StructurePlaceSettings settings = new StructurePlaceSettings()
 				.setMirror(Mirror.values()[random.nextInt(2)])
@@ -142,13 +154,22 @@ public final class SkyIslands {
 			if (surface > level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, p[0], p[1])) overWater = true;
 			base = Math.max(base, surface);
 		}
-		int y = base + MIN_GAP + random.nextInt(GAP_SPREAD);
-		if (y + box.getYSpan() >= level.getMaxBuildHeight()) return false;
+		int y = height(MIN_Y + random.nextInt(MAX_Y - MIN_Y + 1), base, box.getYSpan(), level.getMaxBuildHeight());
+		if (y == NO_ROOM) return false;
 		BlockPos pos = new BlockPos(x, y, z);
 		boolean placed = template.placeInWorld(level, pos, pos, settings, random, 2);
 		if (placed) PLACED.computeIfAbsent(id.getPath() + (overWater ? " over water" : " over land"), k -> new LongAdder()).increment();
 		if (placed) LOG.debug("[sky-islands] {} at {} {} {} (base y {})", id, x, y, z, base);
 		return placed;
+	}
+
+	/**
+	 * The height of an island's lowest block: {@code wanted}, or {@link #MIN_GAP} above {@code base} (the highest ground
+	 * or water below it) where that is higher; {@link #NO_ROOM} when it would reach the build limit there.
+	 */
+	static int height(int wanted, int base, int span, int buildLimit) {
+		int y = Math.max(wanted, base + MIN_GAP);
+		return y + span >= buildLimit ? NO_ROOM : y;
 	}
 
 	@SubscribeEvent

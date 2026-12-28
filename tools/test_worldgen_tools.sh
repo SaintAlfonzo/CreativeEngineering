@@ -11,6 +11,7 @@
 #   9. tools/check_worldgen_json.py: kubejs/data worldgen JSON has the keys 1.19.2's codecs require (ported 1.20 data)
 #  10. PoolTunerTest: canonical pool order, processor lists of pieces added in code rebound to the world's registry
 #  11. BiomeLayoutCacheTest: the biome tuner's disk cache (hit, wrong key, corrupt file, edited input)
+#  13. SkyAndOreTest: floating island heights, the old refinery's ore pile by depth (the shipped processor list)
 # Java parts run against development/creativeCommon/build/classes, and test 2 also development/creativeDevtools/build/classes
 # (run ./gradlew build first). No game needed.
 set -euo pipefail
@@ -69,4 +70,6 @@ cat "$T/step11.out"
 [ "$(cat "$T/step11.rc" 2>/dev/null)" = 0 ] || status=1
 echo "== 12. ocean geode floor patch"
 java -cp "$T/stub:$T/test:$CP" com.SaintAlfonzo.creativeworldgen.worldgen.OceanGeodesTest 2>&1 | grep -E '^(ok|FAIL|ALL|[0-9]+ FAILED)|Exception|Error' || status=1
+echo "== 13. sky island heights + ore pile by depth"
+java -cp "$T/stub:$T/test:$CP" com.SaintAlfonzo.creativeworldgen.worldgen.SkyAndOreTest "$ROOT" 2>&1 | grep -E '^(ok|FAIL|ALL|[0-9]+ FAILED)|Exception|Error' || status=1
 exit $status

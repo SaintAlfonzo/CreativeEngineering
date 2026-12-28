@@ -161,7 +161,8 @@
     "SeasonHudCurrentSeasonMixin",
     "PrettyRainSeasonMixin",
     "CoolRainSeasonMixin",
-    "FungalSkyColorMixin"
+    "FungalSkyColorMixin",
+    "IwLeafPileTextureMixin"
   ],
   "server": []
 }

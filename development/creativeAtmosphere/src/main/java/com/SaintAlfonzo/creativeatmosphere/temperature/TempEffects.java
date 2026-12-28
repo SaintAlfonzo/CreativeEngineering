@@ -9,6 +9,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import javax.annotation.Nullable;
 
+import com.SaintAlfonzo.creativecommon.effect.SteadyRules;
 import com.SaintAlfonzo.creativeatmosphere.CreativeAtmosphere;
 import com.SaintAlfonzo.creativeatmosphere.AtmosphereConfig;
 import com.SaintAlfonzo.creativeatmosphere.temperature.EffectRules.Feature;
@@ -127,10 +128,13 @@ public final class TempEffects {
 		return AtmosphereConfig.TEMPERATURE.effects.effects.get() && WorldTemperature.enabled();
 	}
 
-	/** No sprinting at freezing (burning may sprint, CS-217; mixin NoSprintMixin on LivingEntity.setSprinting, both sides). */
+	/**
+	 * No sprinting at freezing (burning may sprint, CS-217; mixin NoSprintMixin on LivingEntity.setSprinting, both sides).
+	 * Steady sprints: nothing but the Slowness effect slows it ({@link SteadyRules}).
+	 */
 	public static boolean noSprint(LivingEntity entity) {
 		Level level = activeLevel(entity);
-		return level != Level.COMFORTABLE && EffectRules.noSprint(level, FoodTemp.spicy(entity));
+		return level != Level.COMFORTABLE && EffectRules.noSprint(level, FoodTemp.spicy(entity)) && !SteadyRules.isSteady(entity);
 	}
 
 	/** The entity has this feature now: its level effect adds it and spicy food does not cancel it. */

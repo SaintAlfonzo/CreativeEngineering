@@ -18,6 +18,7 @@ public class EngineeringMixinPlugin extends GatedMixinPlugin {
 	private static final List<String> POSTS = List.of("immersiveposts");
 	private static final List<String> CREATE = List.of("create");
 	private static final List<String> DREAMS = List.of("create_dd");
+	private static final List<String> PNEUMATIC = List.of("pneumaticcraft");
 	private static final List<String> JEI = List.of("jei");
 
 	private static final Map<String, List<String>> NEEDS_MOD = Map.ofEntries(
@@ -45,7 +46,12 @@ public class EngineeringMixinPlugin extends GatedMixinPlugin {
 			// Haste icon, IE fluid inputs by id with subset NBT match, drink fluid effect lines in JEI
 			Map.entry("SequencedAssemblyRecipeMixin", CREATE),
 			Map.entry("CreateTeaPipeIconMixin", CREATE),
+			// Pneumatic armor keeps gear NBT
+			Map.entry("PressurizableArmorMixin", PNEUMATIC),
 			Map.entry("FluidTagInputMixin", IE),
+			// Sawdust in the coke oven's container slot
+			Map.entry("CokeOvenSawdustMixin", IE),
+			Map.entry("CokeOvenMenuMixin", IE),
 			Map.entry("JeiFluidHelperTooltipMixin", JEI),
 			// Dreams and Desires drill and saw
 			Map.entry("ExcavationDrillItemMixin", DREAMS),

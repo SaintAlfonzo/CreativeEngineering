@@ -373,6 +373,7 @@ public final class CommonConfig {
 		public final ForgeConfigSpec.ConfigValue<List<? extends String>> levelCaps;
 		public final ForgeConfigSpec.IntValue armorEffectSeconds;
 		public final ForgeConfigSpec.IntValue armorEffectRenewSeconds;
+		public final ForgeConfigSpec.IntValue pipeTeaHasteSeconds;
 
 		private Effects(ForgeConfigSpec.Builder b) {
 			b.comment("Mob effects (client and server).").push("effects");
@@ -517,6 +518,10 @@ public final class CommonConfig {
 					"The effects of worn armor are given again when this many seconds are left (one second earlier, so the",
 					"icon never blinks and Night Vision never flickers). Above armorEffectSeconds means every tick."
 			).defineInRange("armorEffectRenewSeconds", 10, 0, 600);
+			pipeTeaHasteSeconds = b.comment(
+					"How long the Haste of Builder's Tea spilled from an open Create pipe lasts, in seconds (Create: 1).",
+					"Read live."
+			).defineInRange("pipeTeaHasteSeconds", 20, 1, 600);
 			b.pop(); // effects
 		}
 	}

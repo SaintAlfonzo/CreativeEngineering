@@ -9,6 +9,7 @@
   "creativeengineering.jei.result_pool.whole_and_chance": "%s picks from this group, %s%% chance of 1 more",
   "item.creativeengineering.precision_sawblade": "Precision Sawblade",
   "item.creativeengineering.creosote_soaked_sawdust": "Creosote Soaked Sawdust",
+  "creativeengineering.sawdust.creosote": "Creosote: %1$s / %2$s mB",
   "block.creativeengineering.pylon_lv": "LV Pylon",
   "block.creativeengineering.pylon_mv": "MV Pylon",
   "block.creativeengineering.pylon_hv": "HV Pylon",

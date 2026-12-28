@@ -30,8 +30,9 @@ ServerEvents.tags('block', e => {
 	var tiered = () => tiers.map(tag => '#' + tag)
 
 	// Cobwebs and barbed wire, by id: none of the modded webs extends WebBlock (phase 0 brief 3)
-	t.add(e, PASS.cobweb, [i.cobweb, b.reinforced_cobweb, b.spider_web_small,
-		b.spider_web_wide, i.barbed_wire, i.razor_wire])  // razor wire: owner
+	t.addMatching(e, PASS.cobweb, [i.cobweb, b.reinforced_cobweb, b.spider_web_small,
+		b.spider_web_wide, i.barbed_wire, i.razor_wire,  // razor wire: owner
+		'/^biomesoplenty:hanging_cobweb(_strand)?$/'])
 
 	// Dense crops; tomatoes on ropes and sticks sit here, not in rope. Rice panicles count as rice's neighbours.
 	t.add(e, PASS.dense_crop, [b.corn_crop, b.hemp, i.farmersdelight_rice,
@@ -71,14 +72,14 @@ ServerEvents.tags('block', e => {
 	if (global.has('snowrealmagic')) t.add(e, 'creativeatmosphere:falling_layers', b.srm_snow)
 
 	// Vines: vanilla, Vinery jungle grape vines, Hearth hops, Floral Enchantment, Quark, Botania, Immersive Weathering
-	// ivy, Upgrade Aquatic mulberry, Neapolitan vanilla, Biomes O' Plenty strands (flesh tendons, and hanging cobweb,
-	// spanish moss and glowworm silk where Biomes O' Plenty registers them)
+	// ivy, Upgrade Aquatic mulberry, Neapolitan vanilla, Biomes O' Plenty strands (flesh tendons, spanish
+	// moss and glowworm silk where Biomes O' Plenty registers them; hanging cobweb is a web)
 	t.addMatching(e, PASS.vine, [i.vine, i.twisting_vines, b.twisting_vines_plant,
 		i.weeping_vines, b.weeping_vines_plant, b.cave_vines, b.cave_vines_plant,
 		b.jungle_grape_bush_red, b.jungle_grape_bush_white, b.hops_vine,
 		'floralench:*_vine', i.cut_vine, b.solid_vine, i.ivy,
 		b.mulberry_vine, b.vanilla_vine, b.vanilla_vine_plant,
-		'/^biomesoplenty:(flesh_tendons|hanging_cobweb|spanish_moss|glowworm_silk)(_strand|_plant)?$/'])
+		'/^biomesoplenty:(flesh_tendons|spanish_moss|glowworm_silk)(_strand|_plant)?$/'])
 
 	// Wild crops: Farmer's Delight's tag plus the wild plants it misses (Supplementaries wild flax stays out with flax),
 	// and the Floral Enchantment bushes (potions/enchanting #8: no slowdown of their own any more)
@@ -133,7 +134,8 @@ ServerEvents.tags('entity_type', e => {
 
 	// Mobs a tier never slows (vanilla and Immersive Weathering rules, kept tier-wide: spiders now pass reinforced and
 	// Fantasy Furniture webs and barbed wire too; barbed wire still hurts them)
-	t.add(e, 'creativeatmosphere:passthrough_exempt/cobweb', ['minecraft:spider', 'minecraft:cave_spider'])
+	t.add(e, 'creativeatmosphere:passthrough_exempt/cobweb', ['minecraft:spider', 'minecraft:cave_spider',
+		'neapolitan:plantain_spider'])
 	t.add(e, 'creativeatmosphere:passthrough_exempt/bush', [en.fox, 'minecraft:bee'])
 	// rabbits and cats: G7.14 (exempt from the slowdown and the thorns; the deep-pile path block still applies)
 	t.add(e, 'creativeatmosphere:passthrough_exempt/layers', [en.rabbit, en.cat, en.improved_cat])

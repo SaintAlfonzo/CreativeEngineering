@@ -55,6 +55,11 @@ public class CreativeEngineering {
 		// IE: arc recycling of springs, prefixToIngotMap override (onServerAboutToStart).
 		MinecraftForge.EVENT_BUS.register(IECompat.class);
 
+		// Sawdust in the coke oven (coke/, mixins CokeOvenSawdustMixin and CokeOvenMenuMixin): what a half full one holds
+		if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient() && ModList.get().isLoaded("immersiveengineering")) {
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeengineering.coke.SawdustSoak::onTooltip);
+		}
+
 		// Drink fluid effect lines in JEI fluid tooltips (compat/DrinkFluidEffects): client
 		// only, and only with Create, whose emptying recipes it reads.
 		if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient() && ModList.get().isLoaded("create")) {
@@ -79,6 +84,10 @@ public class CreativeEngineering {
 
 		event.enqueueWork(DragonBreathingFanProcessingType::register);
 		if (ModList.get().isLoaded("immersiveengineering")) {
+			// the coke oven mixins' helpers, for the same reason
+			forceLoad("com.SaintAlfonzo.creativeengineering.coke.SoakRules");
+			forceLoad("com.SaintAlfonzo.creativeengineering.coke.SawdustSoak");
+			forceLoad("com.SaintAlfonzo.creativeengineering.coke.CokeContainerSlot");
 			event.enqueueWork(IECompat::registerHammerNoRotate);
 		}
 	}
@@ -88,7 +97,7 @@ public class CreativeEngineering {
 		try {
 			Class.forName(className, true, CreativeEngineering.class.getClassLoader());
 		} catch (Throwable t) {
-			LOGGER.error("Failed to pre-load {} - sawmill blade routing may crash on use", className, t);
+			LOGGER.error("Failed to pre-load {} - the mixin that uses it may crash on use", className, t);
 		}
 	}
 }

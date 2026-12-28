@@ -29,6 +29,7 @@ final class PassFixesTest {
 		breakStall();
 		regionCounts();
 		countCache();
+		leafPileLooks();
 		leafExemptPathType();
 		arrowHangCell();
 		cartOncePerTick();
@@ -107,6 +108,26 @@ final class PassFixesTest {
 		PassThroughTest.check("leaf path: exempt type is not BLOCKED", exempt != net.minecraft.world.level.pathfinder.BlockPathTypes.BLOCKED);
 		PassThroughTest.check("leaf path: exempt type has malus -1", exempt.getMalus() < 0.0F);
 		PassThroughTest.check("leaf path: other mobs keep DAMAGE_OTHER", other == net.minecraft.world.level.pathfinder.BlockPathTypes.DAMAGE_OTHER);
+	}
+
+	/** trees #8: leaf piles of the fruit trees from the plain leaves; mob-and-block-tweaks #8: the crossed leaf planes. */
+	static void leafPileLooks() {
+		PassThroughTest.check("leaf pile texture: flowering look -> plain leaves", "block/apple_leaves".equals(LeafPileTexture.plainPath("block/apple_flowers")));
+		PassThroughTest.check("leaf pile texture: fruiting look -> plain leaves", "block/fig_leaves".equals(LeafPileTexture.plainPath("block/fig_fruits")));
+		PassThroughTest.check("leaf pile texture: other leaves unchanged", LeafPileTexture.plainPath("block/oak_leaves") == null);
+		boolean inside = true;
+		for (int layers = 1; layers <= 8; layers++) {
+			float h = layers / 8.0F;
+			for (boolean way : new boolean[]{true, false}) {
+				for (float y : new float[]{0.0F, h}) {
+					float at = LeafCross.plane(way, y, h);
+					inside &= at > 0.0F && at < 1.0F;
+				}
+			}
+		}
+		PassThroughTest.check("leaf cross: planes stay inside the block at every height", inside);
+		PassThroughTest.check("leaf cross: the two planes of a pair cross", LeafCross.plane(true, 0.0F, 1.0F) < LeafCross.plane(false, 0.0F, 1.0F)
+				&& LeafCross.plane(true, 1.0F, 1.0F) > LeafCross.plane(false, 1.0F, 1.0F));
 	}
 
 	static boolean resets(BlockState s) {

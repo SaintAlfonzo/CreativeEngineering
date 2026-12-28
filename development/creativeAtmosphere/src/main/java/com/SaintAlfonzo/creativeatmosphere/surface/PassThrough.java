@@ -12,6 +12,7 @@ import java.util.function.Predicate;
 import javax.annotation.Nullable;
 
 import com.SaintAlfonzo.creativeatmosphere.CreativeAtmosphere;
+import com.SaintAlfonzo.creativecommon.effect.SteadyRules;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -62,6 +63,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * ({@code mixin/InsideBlocksMixin}, after {@link WallSlide}); {@link #cancelsStuck} is the HEAD check of
  * {@code Entity#makeStuckInBlock} ({@code mixin/MakeStuckInBlockMixin}). For later phases: {@link #evaluate} (whole
  * entity), {@link #cellAt} (one block, no entity: WTHIT), {@link #tierOf}, {@link #neighbours}, {@link #state}.
+ *
+ * <p><b>Steady</b> ({@link SteadyRules}, {@code food-tuning #68}): a steady holder is not slowed: no wading or fall drag, no
+ * weaker jump, full climbing speed in webs, and it does not hang in them. The walk modifier stays on and does not count
+ * ({@link SteadyRules#runSpeed}). It is not exempt: the blocks still soften its fall.
  *
  * <p>Both sides run it: the local player moves itself on the client, mobs on the server, and the server replays the
  * player's moves. Values come from {@link PassValues#of(boolean)} (the server's on a connected client).
@@ -758,7 +763,7 @@ public final class PassThrough {
 		PassState st = state(e, false);
 		if (st == null || st.result.jump >= 1.0) return power;
 		PassValues values = PassValues.of(e.level.isClientSide);
-		if (!values.enabled || skipsEntity(e)) return power;
+		if (!values.enabled || skipsEntity(e) || SteadyRules.isSteady(e)) return power;
 		return (float) (power * st.result.jump);
 	}
 
@@ -771,7 +776,8 @@ public final class PassThrough {
 	 * RETURN of {@code LivingEntity#handleOnClimbable} ({@code mixin/LivingClimbMixin}), the motion the coming move
 	 * uses (plan 4.3): in a surrounded web jumping climbs at ladder speed x the dense walk value, sneaking descends at
 	 * ladder slide speed x the same, no input hangs; the fall distance stays 0. Null = leave the motion alone. Reads
-	 * last tick's result (the hook runs inside the move).
+	 * last tick's result (the hook runs inside the move). A steady holder climbs and slides at full ladder speed and falls
+	 * on without input.
 	 */
 	@Nullable
 	public static Vec3 surroundedMotion(LivingEntity e, Vec3 motion, boolean jumping) {
@@ -779,7 +785,9 @@ public final class PassThrough {
 		if (st == null || !st.result.surrounded || st.result.surroundedTier == null) return null;
 		PassValues values = PassValues.of(e.level.isClientSide);
 		if (!values.enabled || skipsEntity(e)) return null;
-		double dw = values.tier(st.result.surroundedTier).denseWalk();
+		boolean steady = SteadyRules.isSteady(e);
+		if (steady && !jumping && !e.isShiftKeyDown()) return null;
+		double dw = steady ? 1.0 : values.tier(st.result.surroundedTier).denseWalk();
 		e.resetFallDistance();
 		return new Vec3(motion.x, PassMath.surroundedVertical(jumping, e.isShiftKeyDown(), dw), motion.z);
 	}
@@ -795,17 +803,18 @@ public final class PassThrough {
 		PassState st = state(e, false);
 		if (st == null || !st.result.surrounded || st.result.surroundedTier == null) return speed;
 		PassValues values = PassValues.of(e.level.isClientSide);
-		if (!values.enabled || skipsEntity(e)) return speed;
+		if (!values.enabled || skipsEntity(e) || SteadyRules.isSteady(e)) return speed;
 		return (float) (speed * values.tier(st.result.surroundedTier).denseWalk());
 	}
 
 	private static void apply(LivingEntity e, PassState st, PassResult r) {
 		Vec3 v = e.getDeltaMovement();
 		double vx = v.x, vy = v.y, vz = v.z;
+		boolean steady = SteadyRules.isSteady(e);
 		if (e.isInWater()) {
 			// wading (eyes out, or skipsEntity would have caught it): the speed attribute does nothing in water
 			setModifier(e, 1.0);
-			if (r.walk < 1.0) {
+			if (r.walk < 1.0 && !steady) {
 				double m = PassMath.wadeFactor(r.walk, e.isSprinting() ? 0.9 : 0.8);
 				vx *= m;
 				vz *= m;
@@ -813,11 +822,13 @@ public final class PassThrough {
 		} else {
 			setModifier(e, r.walk);
 		}
-		if (vy < 0.0 && r.fall < 1.0) {
-			vy *= r.fall;
+		if (!steady) {
+			if (vy < 0.0 && r.fall < 1.0) {
+				vy *= r.fall;
+			}
+			// inside snow or leaf layers: falling is capped (plan_post_scratch_1115.md G7.13, LayerMotion)
+			vy = LayerMotion.capFall(vy, r.fallCap);
 		}
-		// inside snow or leaf layers: falling is capped (plan_post_scratch_1115.md G7.13, LayerMotion)
-		vy = LayerMotion.capFall(vy, r.fallCap);
 		if (vx != v.x || vy != v.y || vz != v.z) {
 			e.setDeltaMovement(vx, vy, vz);
 		}

@@ -75,6 +75,13 @@ public class EffectRulesTest {
 		check("slime slows", SteadyMath.slowed(0.2, 0.1, 0.1, 0.05));
 		check("push kept", !SteadyMath.slowed(0.1, 0, 0.3, 0) && !SteadyMath.slowed(0.1, 0, 0.1, 0));
 
+		check("speed gain counts", SteadyMath.counts(0.3, true, false) && SteadyMath.counts(0.02, false, false));
+		check("slowdown does not count", !SteadyMath.counts(-0.15, true, false) && !SteadyMath.counts(-0.03, false, false));
+		check("Slowness counts", SteadyMath.counts(-0.15, true, true));
+		check("held in place counts", SteadyMath.counts(-1.0, true, false) && !SteadyMath.counts(-1.0, false, false));
+		check("weak jump put back", SteadyMath.jump(0.42, 0.3) == 0.42);
+		check("strong jump and no jump kept", SteadyMath.jump(0.42, 0.5) == 0.5 && SteadyMath.jump(0.42, 0.0) == 0.0);
+
 		check("box around text", EffectColumnWidths.box(50) == 85);
 		check("box never wider than the texture", EffectColumnWidths.box(400) == 120);
 		check("room", EffectColumnWidths.fits(207, 85) && !EffectColumnWidths.fits(206, 85));

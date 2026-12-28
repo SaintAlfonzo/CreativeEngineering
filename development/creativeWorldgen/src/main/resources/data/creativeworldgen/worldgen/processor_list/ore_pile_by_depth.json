@@ -1,0 +1,65 @@
+{
+  "processors": [
+    {
+      "processor_type": "creativeworldgen:ore_by_depth",
+      "replace": "minecraft:iron_ore",
+      "bands": [
+        {
+          "min_y": 17,
+          "ores": [
+            {
+              "block": "minecraft:coal_ore",
+              "weight": 1
+            },
+            {
+              "block": "minecraft:copper_ore",
+              "weight": 1
+            },
+            {
+              "block": "minecraft:iron_ore",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "min_y": 0,
+          "ores": [
+            {
+              "block": "minecraft:iron_ore",
+              "weight": 1
+            },
+            {
+              "block": "minecraft:gold_ore",
+              "weight": 1
+            },
+            {
+              "block": "minecraft:redstone_ore",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "min_y": -64,
+          "ores": [
+            {
+              "block": "minecraft:deepslate_gold_ore",
+              "weight": 4
+            },
+            {
+              "block": "minecraft:deepslate_redstone_ore",
+              "weight": 4
+            },
+            {
+              "block": "minecraft:deepslate_lapis_ore",
+              "weight": 3
+            },
+            {
+              "block": "minecraft:deepslate_diamond_ore",
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

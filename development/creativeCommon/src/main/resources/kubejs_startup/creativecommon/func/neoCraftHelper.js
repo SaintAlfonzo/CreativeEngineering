@@ -1195,7 +1195,11 @@ global.NCH = {
 	// player's menu holds the grid (IE Assembler, AE2 and other auto-crafters craft on a menu without one).
 	// A slot holding a stack of full cans opens a new can per craft (the opened one goes to the
 	// inventory): vanilla's remainder rule. Put the opened can in the grid on its own to drain it.
-	shaped(output, pattern, keys, e, idOverride, damage, cans) {
+	//
+	// keepNbtFrom: an ingredient (id, '#tag' or a list) whose enchantments, name, trim, rune glint and banner go on to the
+	// result (Creative Common util/GearNbt; damage does not). For crafts that turn a piece of gear into a better one:
+	//   R.shaped(i.gold_fishing_rod, ['  G', ' G ', 'R  '], { G: i.ingot_gold, R: i.iron_fishing_rod }, e, null, null, null, i.iron_fishing_rod)
+	shaped(output, pattern, keys, e, idOverride, damage, cans, keepNbtFrom) {
 		if (!e) throw new Error('shaped called without event object!')
 		var idSuffix = global.NCH._canId(idOverride ?? global.NCH.toId(output, Object.values(keys)[0], "shaped"), cans)
 		var ctx = 'shaped ' + idSuffix
@@ -1215,7 +1219,7 @@ global.NCH = {
 						recipe.damageIngredient(pairs[d][0], pairs[d][1])
 				}
 		}
-		global.NCH._canServings(recipe, cans, ctx)
+		global.NCH._canServings(recipe, cans, ctx, keepNbtFrom)
 		return recipe
 	},
 
@@ -1305,12 +1309,25 @@ global.NCH = {
 		return false
 	},
 
+	// shaped()'s keepNbtFrom: the result with the gear tags of the first match in the grid.
+	_keepGearNbt(grid, result, keep) {
+		var from = grid.find(keep)
+		if (from == null || from.isEmpty()) return result
+		return Java.loadClass('com.SaintAlfonzo.creativecommon.util.GearNbt').keep(from, result)
+	},
+
 	// The can guard of shaped() / shapeless(): manual only, whole cans full only, then the
 	// creativedelight:can_serving ingredient action. KubeJS empties its custom-action map at the
 	// start of every server script load, so Common's IngredientActions puts every registered action
 	// back on each call; the can logic is registered by compat.KubeJSCanAction (CD-bound).
-	_canServings(recipe, cans, ctx) {
-		if (!cans) return
+	// keepNbtFrom (shaped() only) shares the one modifyResult: a second one on the same recipe replaces the first.
+	_canServings(recipe, cans, ctx, keepNbtFrom) {
+		var keep = keepNbtFrom ? Ingredient.of(keepNbtFrom) : null
+		if (keep) global.NCH._validateAny(keepNbtFrom, ctx + ' keepNbtFrom')
+		if (!cans) {
+			if (keep) recipe.modifyResult((grid, result) => global.NCH._keepGearNbt(grid, result, keep))
+			return
+		}
 		var opts = (cans === true || typeof cans === 'string' || typeof cans === 'number' || Array.isArray(cans))
 			? { servings: cans } : cans
 		var whole = opts.whole ? [].concat(opts.whole) : []
@@ -1322,14 +1339,14 @@ global.NCH = {
 		}
 		recipe.modifyResult((grid, result) => {
 			if (!global.NCH._playerGrid(grid)) return Item.empty
-			if (servings == null) return result
+			if (servings == null) return keep ? global.NCH._keepGearNbt(grid, result, keep) : result
 			for (var w = 0; w < whole.length; w++) {
 				var found = grid.findAll(Ingredient.of(whole[w]))
 				for (var s = 0; s < found.size(); s++) {
 					if (servings.isPartial(found.get(s))) return Item.empty   // opened: not full
 				}
 			}
-			return result
+			return keep ? global.NCH._keepGearNbt(grid, result, keep) : result
 		})
 		if (!opts.servings) return
 		cans = opts.servings

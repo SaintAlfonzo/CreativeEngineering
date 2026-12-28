@@ -95,6 +95,8 @@ public class CreativeWorldgen {
 		// Meta structures: the creativeworldgen:meta structure type and its piece types (worldgen/MetaStructure; the
 		// structures themselves are kubejs meta_structures.json).
 		MetaStructure.register(modEventBus);
+		// The creativeworldgen:ore_by_depth structure processor (the old refinery's ore pile).
+		com.SaintAlfonzo.creativeworldgen.worldgen.OreByDepthProcessor.register(modEventBus);
 		// Snow drifts: the creativeworldgen:snow_drift feature type (worldgen/drift, plan_cold_sweat.md 6.6); its placed
 		// feature and biome modifier are data.
 		com.SaintAlfonzo.creativeworldgen.worldgen.drift.SnowDrifts.register(modEventBus);

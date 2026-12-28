@@ -84,6 +84,7 @@
     "visceralheap.HeapModVanillaCompatMixin",
     "visceralheap.HeapFleshTendonFeatureMixin",
     "visceralheap.HeapBoneSpineFeatureMixin",
+    "visceralheap.HeapSpillMixin",
     "visceralheap.HeapItemsTabMixin"
   ],
   "client": [

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativeatmosphere.temperature;
 
+import com.SaintAlfonzo.creativecommon.effect.SteadyRules;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -845,11 +846,11 @@ public final class MobTemperature {
 
 	// ── mixin hooks ─────────────────────────────────────────────────────
 
-	/** Slime and magma cube jumps (SlimeJumpMixin, RETURN of jumpFromGround): the up speed times the level's multiplier. */
+	/** Slime and magma cube jumps (SlimeJumpMixin, RETURN of jumpFromGround): the up speed times the level's multiplier (Steady: never less). */
 	public static void jump(Mob mob) {
 		if (mob.level.isClientSide) return;
 		State s = STATES.get(mob);
-		if (s == null || s.jump == 1) return;
+		if (s == null || s.jump == 1 || s.jump > 0 && s.jump < 1 && SteadyRules.isSteady(mob)) return;
 		Vec3 v = mob.getDeltaMovement();
 		if (s.jump <= 0) mob.setDeltaMovement(0, Math.min(v.y, 0), 0);
 		else mob.setDeltaMovement(v.x, v.y * s.jump, v.z);

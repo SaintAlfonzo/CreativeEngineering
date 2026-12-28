@@ -702,8 +702,8 @@ public final class CWGConfig {
 					"Earth over water counts toward maxOverWater once the water under it is deeper than this (and than the",
 					"beard's reach, when that is shorter). The beard fills shallow water, but deep fill reads as a dam in",
 					"a lake or river. Air keeps beardReach / buryReach.",
-					"Tuned 2026-11-02 (user): 2 [the beard's reach, 6]."
-			).defineInRange("waterReach", 2, 0, 32);
+					"Was 2, and before that the beard's reach (6)."
+			).defineInRange("waterReach", 1, 0, 32);
 			maxMoundHeight = b.comment(
 					"A column whose ground lies more than this many blocks below a piece's bottom is a mound column:",
 					"the beard would build a tall pillar there, or can't reach the piece at all (an edge of a ravine, a",

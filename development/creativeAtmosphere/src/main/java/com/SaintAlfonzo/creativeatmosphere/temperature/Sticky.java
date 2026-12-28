@@ -9,6 +9,7 @@ import java.util.UUID;
 
 import javax.annotation.Nullable;
 
+import com.SaintAlfonzo.creativecommon.effect.SteadyRules;
 import com.SaintAlfonzo.creativeatmosphere.surface.RunSpeed;
 
 import net.minecraft.core.BlockPos;
@@ -42,7 +43,7 @@ import com.SaintAlfonzo.creativeatmosphere.AtmosphereConfig;
  * ({@code stickyBlocks}: honey, slime) half sticky, until water or rain touches them or {@code stickyTicks} pass. While
  * sticky and grounded outside the fluid: {@code stickySpeed} movement unless the block slows more, and lower jumps
  * ({@link Wetness#onJump}). In a sticky fluid every entity drags close to lava ({@code stickyFluidDrag}); Sugar Rush
- * moves as in water. The temperature side is {@link ClothingRules#stickyShare} (read in {@link Clothing#target}).
+ * moves as in water, Steady is not slowed at all ({@link SteadyRules}). The temperature side is {@link ClothingRules#stickyShare} (read in {@link Clothing#target}).
  */
 public final class Sticky {
 
@@ -188,7 +189,7 @@ public final class Sticky {
 		HeatParams h = BlockHeat.heat();
 		boolean inFluid = inFluid(e);
 		if (inFluid && !(e instanceof Player p && p.getAbilities().flying)) {
-			double keep = StickyRules.fluidKeep(sugarRush(e), h.stickyFluidDrag);
+			double keep = SteadyRules.isSteady(e) ? 1 : StickyRules.fluidKeep(sugarRush(e), h.stickyFluidDrag);
 			if (keep < 1) {
 				Vec3 v = e.getDeltaMovement();
 				e.setDeltaMovement(v.scale(keep));

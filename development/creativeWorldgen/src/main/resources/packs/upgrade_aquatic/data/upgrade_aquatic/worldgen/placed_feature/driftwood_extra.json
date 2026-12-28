@@ -1,22 +1,10 @@
 {
-  "__comment": "Driftwood at 0.25x Upgrade Aquatic's rate: 5 per chunk -> 1.25 (1 or 2, weighted 3:1); Atmospheric rainforest basins. Only on a bank right next to water: the block under the spot is not water, and water is beside it or one block lower. Outside #is_ocean, Upgrade Aquatic's DriftwoodFeature only places on dirt (near water) or sand under its origin, so it can never float here; the old water-under filter never placed (feature_writeup/testing/structures/03_phase_3.md 4.2). Driftwood further inland comes from creativeengineering:driftwood_land/*, far rarer. Same feature and placement otherwise (UAFeatures$UAPlacedFeatures, registered in Java).",
+  "__comment": "Driftwood at 1/10 of Upgrade Aquatic's rate: 5 per chunk -> 1 in 2 chunks; Atmospheric rainforest basins. Only on a bank right next to water: the block under the spot is not water, and water is beside it or one block lower. Outside #is_ocean, Upgrade Aquatic's DriftwoodFeature only places on dirt (near water) or sand under its origin, so it can never float here; the old water-under filter never placed (feature_writeup/testing/structures/03_phase_3.md 4.2). Driftwood further inland comes from creativeengineering:driftwood_land/*, far rarer. Same feature and placement otherwise (UAFeatures$UAPlacedFeatures, registered in Java).",
   "feature": "upgrade_aquatic:driftwood",
   "placement": [
     {
-      "type": "minecraft:count",
-      "count": {
-        "type": "minecraft:weighted_list",
-        "distribution": [
-          {
-            "data": 1,
-            "weight": 3
-          },
-          {
-            "data": 2,
-            "weight": 1
-          }
-        ]
-      }
+      "type": "minecraft:rarity_filter",
+      "chance": 2
     },
     {
       "type": "minecraft:in_square"

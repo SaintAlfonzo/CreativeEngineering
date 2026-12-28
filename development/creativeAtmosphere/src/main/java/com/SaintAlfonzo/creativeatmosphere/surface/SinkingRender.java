@@ -1,5 +1,6 @@
 package com.SaintAlfonzo.creativeatmosphere.surface;
 
+import com.SaintAlfonzo.creativecommon.effect.SteadyRules;
 import com.SaintAlfonzo.creativeatmosphere.AtmosphereConfig;
 import com.SaintAlfonzo.creativeatmosphere.CreativeAtmosphere;
 
@@ -38,7 +39,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * ({@link CamoSpeed#camo}), when AtmosphereConfig {@code [surface.sinking] copyCamo} is on.
  *
  * <p>Used by {@code mixin/CameraSinkMixin} and {@code mixin/EntitySinkRenderMixin}. Riders sink
- * with their mount.
+ * with their mount. A steady one ({@link SteadyRules}) does not sink; a client knows that only of its own player.
  */
 public final class SinkingRender {
 
@@ -70,6 +71,9 @@ public final class SinkingRender {
 		double full = pixels / 16.0;
 		boolean item = entity instanceof ItemEntity;
 		Entity ground = entity.getRootVehicle();
+		if (SteadyRules.isSteady(ground)) {
+			return 0;
+		}
 		double half = ground.getBbWidth() / 2.0;
 		double before = depthAt(ground.level, ground.xo, ground.yo, ground.zo, half, full, item);
 		double now = depthAt(ground.level, ground.getX(), ground.getY(), ground.getZ(), half, full, item);

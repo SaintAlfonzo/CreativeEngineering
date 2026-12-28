@@ -1,10 +1,10 @@
 {
-  "__comment": "Driftwood at 0.25x Upgrade Aquatic's rate: rarity 1/32 per chunk -> 1/128. Only where the block under the spot is water (driftwood on land comes from creativeengineering:driftwood_land/*, far rarer). Same feature and placement otherwise (UAFeatures$UAPlacedFeatures, registered in Java).",
+  "__comment": "Driftwood at 1/16 of Upgrade Aquatic's rate: rarity 1/32 per chunk -> 1/512. Only where the block under the spot is water (driftwood on land comes from creativeengineering:driftwood_land/*, far rarer). Same feature and placement otherwise (UAFeatures$UAPlacedFeatures, registered in Java).",
   "feature": "upgrade_aquatic:driftwood",
   "placement": [
     {
       "type": "minecraft:rarity_filter",
-      "chance": 128
+      "chance": 512
     },
     {
       "type": "minecraft:in_square"

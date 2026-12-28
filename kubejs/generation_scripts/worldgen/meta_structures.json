@@ -775,7 +775,7 @@
       ]
     },
     "creativeworldgen:meta/sky_village_islands": {
-      "note": "A sky village with 2 to 5 of Sky Structures' floating islands around it, at about the village's height (creativeworldgen:sky_island: one island template, 135 to 165 blocks above the ground).",
+      "note": "A sky village with 2 to 5 of Sky Structures' floating islands around it (creativeworldgen:sky_island: one island template, at y 150 to 230).",
       "type": "creativeworldgen:meta",
       "biomes": "#minecraft:is_overworld",
       "step": "surface_structures",

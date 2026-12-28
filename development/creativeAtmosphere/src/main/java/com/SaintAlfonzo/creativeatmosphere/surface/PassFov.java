@@ -1,5 +1,6 @@
 package com.SaintAlfonzo.creativeatmosphere.surface;
 
+import com.SaintAlfonzo.creativecommon.effect.SteadyRules;
 import java.util.UUID;
 
 import net.minecraft.client.Minecraft;
@@ -20,7 +21,8 @@ import net.minecraftforge.fml.ModList;
  * {@code mixin/BlockRunnerFovMixin} keeps BlockRunner's handler from overwriting it (its
  * {@code shouldRemoveBlockSpeedModifier} answers false unless asked from here), so the order the two handlers run in
  * does not matter. BlockRunner's UUID is skipped only when BlockRunner itself would skip it (its option on, not
- * scoping in first person); the pass-through one always (not scoping). Sprinting and potions still change the view.
+ * scoping in first person); the pass-through one always (not scoping). Sprinting and potions still change the view. For a
+ * steady holder the slowdowns that do not count ({@link SteadyRules}) are left out here too.
  */
 public final class PassFov {
 
@@ -52,23 +54,27 @@ public final class PassFov {
 		}
 		if (!own && !runner) return f;
 		double value = valueSkipping(speed, own ? PassThrough.MODIFIER_UUID : null,
-				runner ? BlockRunnerFov.uuid() : null);
+				runner ? BlockRunnerFov.uuid() : null, SteadyRules.isSteady(player));
 		float walking = player.getAbilities().getWalkingSpeed();
 		float out = PassMath.fovSpeedPart(player.getAbilities().flying, value, walking);
 		return walking == 0.0F || Float.isNaN(out) || Float.isInfinite(out) ? f : out;
 	}
 
-	/** The attribute's value without the modifiers with these UUIDs (null = none), clamped like the attribute. */
-	static double valueSkipping(AttributeInstance speed, UUID skipA, UUID skipB) {
-		double[] add = amounts(speed, AttributeModifier.Operation.ADDITION, skipA, skipB);
-		double[] base = amounts(speed, AttributeModifier.Operation.MULTIPLY_BASE, skipA, skipB);
-		double[] total = amounts(speed, AttributeModifier.Operation.MULTIPLY_TOTAL, skipA, skipB);
+	/**
+	 * The attribute's value without the modifiers with these UUIDs (null = none) and, for a {@code steady} holder, those that
+	 * do not count; clamped like the attribute.
+	 */
+	static double valueSkipping(AttributeInstance speed, UUID skipA, UUID skipB, boolean steady) {
+		double[] add = amounts(speed, AttributeModifier.Operation.ADDITION, skipA, skipB, steady);
+		double[] base = amounts(speed, AttributeModifier.Operation.MULTIPLY_BASE, skipA, skipB, steady);
+		double[] total = amounts(speed, AttributeModifier.Operation.MULTIPLY_TOTAL, skipA, skipB, steady);
 		return speed.getAttribute().sanitizeValue(PassMath.attributeValue(speed.getBaseValue(), add, base, total));
 	}
 
-	private static double[] amounts(AttributeInstance speed, AttributeModifier.Operation op, UUID skipA, UUID skipB) {
+	private static double[] amounts(AttributeInstance speed, AttributeModifier.Operation op, UUID skipA, UUID skipB,
+			boolean steady) {
 		return speed.getModifiers().stream().filter(m -> m.getOperation() == op)
-				.filter(m -> !m.getId().equals(skipA) && !m.getId().equals(skipB))
+				.filter(m -> !m.getId().equals(skipA) && !m.getId().equals(skipB) && (!steady || SteadyRules.counts(m)))
 				.mapToDouble(AttributeModifier::getAmount).toArray();
 	}
 }

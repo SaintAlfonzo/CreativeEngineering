@@ -25,6 +25,8 @@ import java.util.Optional;
  * A floating island whose template pool follows the biome on the ground below it (sky-structures #1,
  * plan_scratchpad_1214.md R31): the first of {@code pools} whose biomes hold it, else {@code start_pool}. One structure
  * id for all of them, so its group slot, meta structure and locate entry stay as they were. One piece, no jigsaws.
+ * {@code start_height} is the island's height in the world, not above the ground; high ground below pushes it up
+ * ({@link SkyIslands#height}).
  */
 public final class SkyIslandStructure extends Structure {
 
@@ -42,9 +44,13 @@ public final class SkyIslandStructure extends Structure {
 			HeightProvider.CODEC.fieldOf("start_height").forGetter(s -> s.startHeight)
 	).apply(i, SkyIslandStructure::new));
 
+	/** The largest template: 14 blocks wide, 19 tall. It turns around its corner, so it can reach either way. */
+	private static final int REACH = 14;
+	private static final int SPAN = 19;
+
 	private final Holder<StructureTemplatePool> startPool;
 	private final List<BiomePool> pools;
-	/** Blocks above the ground or the sea. */
+	/** World height of the island's lowest block. */
 	private final HeightProvider startHeight;
 
 	SkyIslandStructure(StructureSettings settings, Holder<StructureTemplatePool> startPool, List<BiomePool> pools, HeightProvider startHeight) {
@@ -58,7 +64,7 @@ public final class SkyIslandStructure extends Structure {
 	public Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
 		int x = context.chunkPos().getMinBlockX();
 		int z = context.chunkPos().getMinBlockZ();
-		int y = startHeight.sample(context.random(), new WorldGenerationContext(context.chunkGenerator(), context.heightAccessor()));
+		int wanted = startHeight.sample(context.random(), new WorldGenerationContext(context.chunkGenerator(), context.heightAccessor()));
 		int ground = context.chunkGenerator().getFirstFreeHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
 		Holder<Biome> below = context.biomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(ground), QuartPos.fromBlock(z),
 				context.randomState().sampler());
@@ -69,8 +75,17 @@ public final class SkyIslandStructure extends Structure {
 				break;
 			}
 		}
-		return JigsawPlacement.addPieces(context, pool, Optional.empty(), 1, new BlockPos(x, y, z), false,
-				Optional.of(Heightmap.Types.WORLD_SURFACE_WG), 80);
+		int highest = Math.max(ground, context.chunkGenerator().getSeaLevel());
+		for (int dx = -REACH; dx <= REACH; dx += REACH) {
+			for (int dz = -REACH; dz <= REACH; dz += REACH) {
+				if (dx == 0 && dz == 0) continue;
+				highest = Math.max(highest, context.chunkGenerator().getFirstFreeHeight(x + dx, z + dz, Heightmap.Types.WORLD_SURFACE_WG,
+						context.heightAccessor(), context.randomState()));
+			}
+		}
+		int y = SkyIslands.height(wanted, highest, SPAN, context.heightAccessor().getMaxBuildHeight());
+		if (y == SkyIslands.NO_ROOM) return Optional.empty();
+		return JigsawPlacement.addPieces(context, pool, Optional.empty(), 1, new BlockPos(x, y, z), false, Optional.empty(), 80);
 	}
 
 	@Override

@@ -1,5 +1,6 @@
 package com.SaintAlfonzo.creativeatmosphere.surface;
 
+import com.SaintAlfonzo.creativecommon.effect.SteadyRules;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -32,7 +33,7 @@ import net.minecraftforge.eventbus.api.EventPriority;
  * ({@link RunSpeed}), tuned by AtmosphereConfig {@code [surface.wthit]}. Pass-through blocks get Walk Through,
  * Fall Through and Neighbors lines instead ({@link PassThroughFormat}, switch {@code passThrough}). Client-only, declared in
  * {@code waila_plugins.json} (loaded only when BlockRunner is present). No server data: frames
- * sync their camo to clients already.
+ * sync their camo to clients already. A viewer with Steady ({@link SteadyRules}) sees no value below 1.00.
  */
 public final class WthitRunSpeed implements IWailaClientPlugin, IBlockComponentProvider {
 
@@ -62,13 +63,14 @@ public final class WthitRunSpeed implements IWailaClientPlugin, IBlockComponentP
 		}
 		RunSpeed.Info info = RunSpeed.at(accessor.getLevel(), accessor.getPosition(), accessor.getBlockState(),
 				accessor.getPlayer());
+		double factor = info == null ? 1.0 : forViewer(info.factor(), accessor.getPlayer());
 		if (info == null
 				|| cfg.hideUntyped.get() && !info.typed()
-				|| cfg.hideNormal.get() && RunSpeed.isNormal(info.factor())) {
+				|| cfg.hideNormal.get() && RunSpeed.isNormal(factor)) {
 			return;
 		}
 		MutableComponent line = Component.translatable("creativeengineering.wthit.run_speed",
-				RunSpeed.format(info.factor(), cfg.format.get()));
+				RunSpeed.format(factor, cfg.format.get()));
 		if (cfg.showTier.get()) {
 			List<Component> parts = new ArrayList<>();
 			if (info.tier() != null) {
@@ -94,6 +96,11 @@ public final class WthitRunSpeed implements IWailaClientPlugin, IBlockComponentP
 			}
 		}
 		tooltip.setLine(LINE, line);
+	}
+
+	/** What {@code factor} is for the viewer: Steady keeps speed gains only. */
+	private static double forViewer(double factor, Player viewer) {
+		return factor < 1.0 && viewer != null && SteadyRules.isSteady(viewer) ? 1.0 : factor;
 	}
 
 	private static final ResourceLocation WALK = new ResourceLocation(CreativeAtmosphere.MOD_ID, "pass_walk");
@@ -136,6 +143,8 @@ public final class WthitRunSpeed implements IWailaClientPlugin, IBlockComponentP
 		}
 		if (cell == null) return true;
 		int[] layers = tier.layered() ? PassThrough.layers(state) : new int[]{0, 0};
+		// nothing here slows a steady viewer: the soil alone
+		if (player != null && SteadyRules.isSteady(player)) return plainWalk(tooltip, accessor, cfg, v, layers[0], layers[1]);
 		if (PassThrough.snowPile(state)) {
 			// a snow pile: its whole layers (plan_cold_sweat.md 6.2 SN-H15)
 			SnowPiles.Pile pile = SnowPiles.at(level, pos);
@@ -170,7 +179,7 @@ public final class WthitRunSpeed implements IWailaClientPlugin, IBlockComponentP
 	private static boolean plainWalk(ITooltip tooltip, IBlockAccessor accessor, AtmosphereConfig.Surface.Wthit cfg,
 									 PassTier.Values v, int layers, int layersMax) {
 		RunSpeed.Soil soil = RunSpeed.soil(accessor.getLevel(), accessor.getPosition(), accessor.getPlayer());
-		double soilFactor = soil != null ? soil.info().factor() : 1.0;
+		double soilFactor = soil != null ? forViewer(soil.info().factor(), accessor.getPlayer()) : 1.0;
 		walkLine(tooltip, PassThroughFormat.plainWalk(v, soilFactor, layers, layersMax), soil, cfg);
 		return true;
 	}

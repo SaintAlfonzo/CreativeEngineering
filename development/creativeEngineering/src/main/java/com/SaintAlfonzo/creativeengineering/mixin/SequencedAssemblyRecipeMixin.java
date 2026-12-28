@@ -1,5 +1,6 @@
 package com.SaintAlfonzo.creativeengineering.mixin;
 
+import com.SaintAlfonzo.creativecommon.util.GearNbt;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
@@ -26,20 +27,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * item). So we can carry the original piece's identity NBT along for the ride: stash it in a
  * {@code CEStash} tag on every intermediate stack, then splice it onto the real final item.
  *
- * <p>Scoped by content, not recipe id: it only ever fires when the input actually carries one of
- * {@link #GEAR_NBT_KEYS}, which in this pack only enchanted/named tools and armor do. Every other
- * {@code createSequencedAssembly} recipe (ingots, redstone components, food, ...) is unaffected.
+ * <p>Scoped by content, not recipe id: it only fires when the input carries one of the tags of {@link GearNbt}, which in
+ * this pack only enchanted, named, trimmed or otherwise personal gear does. Every other {@code createSequencedAssembly}
+ * recipe (ingots, redstone components, food, ...) is unaffected.
  *
  * <p>{@code advance} is Create's own method (unobfuscated at runtime), hence {@code remap = false}
  * — see [[creative-common-coremod]].
  */
 @Mixin(value = SequencedAssemblyRecipe.class, remap = false)
 public class SequencedAssemblyRecipeMixin {
-
-	@Unique
-	private static final String[] GEAR_NBT_KEYS = {
-			"Enchantments", "StoredEnchantments", "display", "RepairCost", "Unbreakable", "AttributeModifiers"
-	};
 
 	@Inject(method = "advance", at = @At("RETURN"))
 	private void creativeengineering$preserveGearNbt(ItemStack input, CallbackInfoReturnable<ItemStack> cir) {
@@ -49,15 +45,12 @@ public class SequencedAssemblyRecipeMixin {
 		CompoundTag stash = creativeengineering$extractGearStash(input);
 		if (stash == null) return;
 
-		CompoundTag resultTag = result.getOrCreateTag();
-		if (resultTag.contains("SequencedAssembly")) {
+		if (result.hasTag() && result.getTag().contains("SequencedAssembly")) {
 			// Still mid-sequence: carry the stash forward on the incomplete item.
-			resultTag.put("CEStash", stash);
+			result.getTag().put("CEStash", stash);
 		} else {
 			// This is the real, finished item - splice the original piece's identity back on.
-			for (String key : stash.getAllKeys()) {
-				resultTag.put(key, stash.get(key).copy());
-			}
+			GearNbt.put(stash, result);
 		}
 	}
 
@@ -75,12 +68,6 @@ public class SequencedAssemblyRecipeMixin {
 		}
 
 		// Step 0: input is the real gear piece the player fed in - lift its identity NBT.
-		CompoundTag stash = new CompoundTag();
-		for (String key : GEAR_NBT_KEYS) {
-			if (tag.contains(key)) {
-				stash.put(key, tag.get(key).copy());
-			}
-		}
-		return stash.isEmpty() ? null : stash;
+		return GearNbt.take(input);
 	}
 }

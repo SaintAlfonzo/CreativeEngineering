@@ -387,6 +387,28 @@ public final class CropSeasons {
 
 	// ── growth ──────────────────────────────────────────────────────────
 
+	/**
+	 * Crops below {@code deepBelowY} in the Overworld grow slower ({@code deepPenalty}; farming/crops #44), whether crop
+	 * seasons are on or not. Before {@link #onCropGrow}, so a refused check earns no fertile bonus; the bonus's own
+	 * second check is not refused again.
+	 */
+	@SubscribeEvent
+	public static void onCropGrowDeep(BlockEvent.CropGrowEvent.Pre event) {
+		if (inExtraTick || !(event.getLevel() instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD) return;
+		if (event.getResult() == Event.Result.DENY || event.getPos().getY() >= CalendarConfig.CROP_SEASONS.deepBelowY.get()) return;
+		if (!growsSlowDeep(typeOf(event.getState()))) return;
+		if (level.random.nextDouble() < CalendarConfig.CROP_SEASONS.deepPenalty.get()) event.setResult(Event.Result.DENY);
+	}
+
+	/** Not the crops that belong underground or in another dimension, and none without a crop type. */
+	static boolean growsSlowDeep(@Nullable Type type) {
+		if (type == null) return false;
+		return switch (type) {
+			case NETHER, END, CAVE, MUSHROOM, NONE -> false;
+			default -> true;
+		};
+	}
+
 	@SubscribeEvent(priority = EventPriority.LOW)
 	public static void onCropGrow(BlockEvent.CropGrowEvent.Pre event) {
 		if (!enabled() || !(event.getLevel() instanceof ServerLevel level)) return;

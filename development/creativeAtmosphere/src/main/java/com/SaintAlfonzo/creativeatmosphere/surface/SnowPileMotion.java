@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativeatmosphere.surface;
 
+import com.SaintAlfonzo.creativecommon.effect.SteadyRules;
 import com.SaintAlfonzo.creativeatmosphere.AtmosphereConfig;
 import javax.annotation.Nullable;
 
@@ -185,8 +186,9 @@ public final class SnowPileMotion {
 		if (st != null && st.snowFell && (p == null ? e.isOnGround() : e.getY() >= p.stand() - SUNK_EPS)) st.snowFell = false;
 	}
 
-	/** Sunk by a fall (mobs always count): locked sideways. A player the pile grew around is not. */
+	/** Sunk by a fall (mobs always count): locked sideways. A player the pile grew around is not, nor a steady holder. */
 	private static boolean fellIn(LivingEntity e) {
+		if (SteadyRules.isSteady(e)) return false;
 		if (!(e instanceof Player)) return true;
 		PassState st = PassThrough.state(e, false);
 		return st != null && st.snowFell;
@@ -256,9 +258,10 @@ public final class SnowPileMotion {
 		return (float) (distance * SnowPileMath.fallFactor(p.top() - e.getY()));
 	}
 
-	/** Jumps out of powder snow without warm boots are half as high, as on honey (R13). */
+	/** Jumps out of powder snow without warm boots are half as high, as on honey (R13); a steady holder's are not. */
 	public static float powderJump(LivingEntity e, float power) {
-		return e.getFeetBlockState().is(Blocks.POWDER_SNOW) && !SnowLayers.standsOn(e) ? (float) (power * POWDER_JUMP) : power;
+		return e.getFeetBlockState().is(Blocks.POWDER_SNOW) && !SnowLayers.standsOn(e) && !SteadyRules.isSteady(e)
+				? (float) (power * POWDER_JUMP) : power;
 	}
 
 	/** Eyes inside a pile cell, under its snow (client camera; SN-H2). */

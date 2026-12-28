@@ -72,7 +72,7 @@ public final class AtmosphereConfig {
 			b.comment("Alex's Mobs Fleet-Footed effect (client side).").push("fleet_footed");
 			fov = b.comment("Share of the field-of-view widening that Fleet-Footed's speed bonus causes while it applies:",
 							"1.0 = unchanged, 0.0 = none. Other speed changes widen the view as usual.")
-					.defineInRange("fov", 0.25, 0.0, 1.0);
+					.defineInRange("fov", 0.125, 0.0, 1.0);
 			b.pop(); // fleet_footed
 		}
 	}
@@ -497,7 +497,7 @@ public final class AtmosphereConfig {
 			public ForgeConfigSpec.DoubleValue bambooLeafChance;
 			public ForgeConfigSpec.IntValue bambooLeafMaxLayers;
 			// [surface.passthrough.layers] client side: leaf pile models (surface.LeafPileModels, plan_owner_notes_1119.md)
-			public ForgeConfigSpec.BooleanValue leafInsideFaces;
+			public ForgeConfigSpec.BooleanValue leafInsideFaces, leafCross;
 			public ForgeConfigSpec.EnumValue<com.SaintAlfonzo.creativeatmosphere.surface.LeafPileModels.TallTexture> leafTallTexture;
 			// [surface.passthrough.layers] dust particles (surface.DustParticles, plan_owner_notes_1119.md)
 			public ForgeConfigSpec.BooleanValue dustParticles;
@@ -700,6 +700,10 @@ public final class AtmosphereConfig {
 								"Client: leaf piles (Immersive Weathering piles, Twigs and full bamboo leaves) also draw their",
 								"faces from the inside, so a head inside a pile sees its leaves. Applied at the next resource reload.")
 								.define("leafInsideFaces", true);
+						parent.leafCross = b.comment(
+								"Client: the leaf piles you are standing in are filled with crossed planes of their own leaves,",
+								"so they are hard to see through from inside.")
+								.define("leafCross", true);
 						parent.leafTallTexture = b.comment(
 								"Client: texture of the tall Immersive Weathering piles, whose own 'heavy' texture has no",
 								"see-through pixels. MEDIUM = the pile's own medium texture, TREE = the leaves block's texture,",

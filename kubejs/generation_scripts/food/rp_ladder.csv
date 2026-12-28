@@ -6,7 +6,7 @@ unlock,3,,Speed I,minecraft:speed,1,,Move faster,built,
 unlock,4,,Allure,botania:allure,1,,Faster fishing,built,
 unlock,5,Immunity,Refreshing,fruitsdelight:refreshing,1,,Slowness immunity,built,
 unlock,5,Immunity,Sweetening,fruitsdelight:sweetening,1,,Mining Fatigue immunity,built,
-unlock,6,,Steady,fruitsdelight:astringent,1,on,"No slipping; does not trigger plates, tripwires or dripleaf",built,"Astringent, display name Steady"
+unlock,6,,Steady,fruitsdelight:astringent,1,on,"No slipping, no slowdowns but Slowness; does not trigger plates, tripwires or dripleaf",built,"Astringent, display name Steady"
 unlock,7,Dig,Haste I,minecraft:haste,1,,Mine faster,built,
 unlock,7,Dig,Burrowing I,fungidelight:burrowing,1,,Mine very fast with shovel,built,
 unlock,8,Water,Water Breathing,minecraft:water_breathing,1,,Breathe underwater,built,
