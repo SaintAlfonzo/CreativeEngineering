@@ -1,0 +1,36 @@
+{
+ "woods": {
+  "oak": "DecompiledMods/minecraft/assets/minecraft/textures/block/oak_planks.png",
+  "spruce": "DecompiledMods/minecraft/assets/minecraft/textures/block/spruce_planks.png",
+  "birch": "DecompiledMods/minecraft/assets/minecraft/textures/block/birch_planks.png",
+  "jungle": "DecompiledMods/minecraft/assets/minecraft/textures/block/jungle_planks.png",
+  "acacia": "DecompiledMods/minecraft/assets/minecraft/textures/block/acacia_planks.png",
+  "dark_oak": "DecompiledMods/minecraft/assets/minecraft/textures/block/dark_oak_planks.png",
+  "mangrove": "DecompiledMods/minecraft/assets/minecraft/textures/block/mangrove_planks.png",
+  "crimson": "DecompiledMods/minecraft/assets/minecraft/textures/block/crimson_planks.png",
+  "warped": "DecompiledMods/minecraft/assets/minecraft/textures/block/warped_planks.png",
+  "ancient": "mods/Quark-3.4-418.jar!assets/quark/textures/block/ancient_planks.png",
+  "azalea": "mods/Quark-3.4-418.jar!assets/quark/textures/block/azalea_planks.png",
+  "blossom": "mods/Quark-3.4-418.jar!assets/quark/textures/block/blossom_planks.png",
+  "bamboo": "mods/Quark-3.4-418.jar!assets/quark/textures/block/bamboo_planks.png",
+  "twisted": "mods/Architects-Palette-1.19.2-1.3.5.jar!assets/architects_palette/textures/block/twisted_planks.png",
+  "cherry": "DecompiledMods/letsdo-vinery-fabric-1.5.5/assets/vinery/textures/block/dark_cherry_planks.png",
+  "driftwood": "mods/upgrade_aquatic-1.19.2-5.1.0.jar!assets/upgrade_aquatic/textures/block/driftwood_planks.png",
+  "dreamwood": "mods/Botania-1.19.2-440.2-FORGE.jar!assets/botania/textures/block/dreamwood_planks.png",
+  "treated_wood": "mods/ImmersiveEngineering-1.19.2-9.2.4-170.jar!assets/immersiveengineering/textures/block/wooden_decoration/treated_wood_horizontal.png"
+ },
+ "blocks": {
+  "cutting_board": {
+   "template": "DecompiledMods/FarmersDelight-1.19.2-1.2.4/assets/farmersdelight/textures/block/cutting_board.png",
+   "passes": [
+    {}
+   ]
+  },
+  "tray": {
+   "template": "DecompiledMods/FarmersDelight-1.19.2-1.2.4/assets/farmersdelight/textures/block/crate_bottom.png",
+   "passes": [
+    {}
+   ]
+  }
+ }
+}

@@ -27,3 +27,4 @@ Not set; the owner orders keyed updates later.
 ## Running changes
 
 - 2026-12-17: plan made; 1 row(s) moved in from the finish-off pin walk-through.
+- 2026-12-28: owner: Livingwood is to become a form of green plank (row `magic-recipes #1`); all wood integration for it is pinned until then.

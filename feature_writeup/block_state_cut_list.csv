@@ -899,10 +899,10 @@ everycomp:q/upgrade_aquatic/vertical_driftwood_planks,everycomp,1,"Every Compat 
 everycomp:q/upgrade_aquatic/vertical_river_planks,everycomp,1,"Every Compat quark module, upgrade_aquatic wood",every_compat,catalogs 2,cut,"cut (owner, 2026-12-09), built 2026-12-11",states: ref quark:vertical_oak_planks
 everycomp:q/vinery/apple_hedge,everycomp,32,"Every Compat quark module, vinery wood",every_compat,catalogs 2,cut,,states: ref quark:oak_hedge
 everycomp:q/vinery/apple_leaf_carpet,everycomp,1,"Every Compat quark module, vinery wood",every_compat,catalogs 2,cut,,states: ref quark:oak_leaf_carpet
-everycomp:q/vinery/cherry_bookshelf,everycomp,1,"Every Compat quark module, vinery wood",every_compat,catalogs 2,cut,,states: ref quark:spruce_bookshelf
+everycomp:q/vinery/cherry_bookshelf,everycomp,1,"Every Compat quark module, vinery wood",every_compat,catalogs 2,cut,cut,states: ref quark:spruce_bookshelf
 everycomp:q/vinery/cherry_chest,everycomp,1,"Every Compat quark module, vinery wood",every_compat,catalogs 2,cut,,states: ref quark:oak_chest
 everycomp:q/vinery/cherry_hedge,everycomp,32,"Every Compat quark module, vinery wood",every_compat,catalogs 2,cut,,states: ref quark:oak_hedge
-everycomp:q/vinery/cherry_ladder,everycomp,4,"Every Compat quark module, vinery wood",every_compat,catalogs 2,cut,,states: ref quark:spruce_ladder
+everycomp:q/vinery/cherry_ladder,everycomp,4,"Every Compat quark module, vinery wood",every_compat,catalogs 2,cut,cut,states: ref quark:spruce_ladder
 everycomp:q/vinery/cherry_leaf_carpet,everycomp,1,"Every Compat quark module, vinery wood",every_compat,catalogs 2,cut,,states: ref quark:oak_leaf_carpet
 everycomp:q/vinery/cherry_post,everycomp,192,"Every Compat quark module, vinery wood",every_compat,catalogs 2,cut,,states: ref quark:oak_post
 everycomp:q/vinery/cherry_trapped_chest,everycomp,1,"Every Compat quark module, vinery wood",every_compat,catalogs 2,cut,,states: ref quark:oak_chest
