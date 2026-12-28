@@ -106,8 +106,9 @@ feature_writeup/briefs/worldgen_locate.md "locate #3").
    chunky start
    ```
 
-3. After Chunky finishes, Distant Horizons LODs (op level 4; the console has it). Radius in chunks = the DH toml's
-   `lodChunkRenderDistanceRadius` (192), or 256 if the server's realtime radius is 256:
+3. After Chunky finishes, set `[distant_horizons] serverGeneration = true` in the server's `config/creativecompat-common.toml` and restart: the
+   pack ships it false, which turns Distant Horizons 3.4.1's generator off on a dedicated server. Then Distant Horizons LODs (op level 4; the
+   console has it). Radius in chunks: at least the DH toml's `lodChunkRenderDistanceRadius` (64 in the pack):
 
    ```
    dh pregen start minecraft:overworld <spawnX> <spawnZ> 192
@@ -115,5 +116,5 @@ feature_writeup/briefs/worldgen_locate.md "locate #3").
    ```
 
    Nether and End: only with a Creative Worldgen jar whose DH clip is limited to the Overworld (it is from 2026-11-02).
-4. Put `max-tick-time` back, set `continueOnRestart` back to false, restart, run the section 3 checks.
+4. Put `max-tick-time` back, set `continueOnRestart` and `serverGeneration` back to false, restart, run the section 3 checks.
 5. Record the DH pregen wall time and the size of the DH data folder in feature_writeup/locate.md 3.7.
