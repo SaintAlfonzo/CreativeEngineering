@@ -7,6 +7,7 @@
 [copycat_framed_map.md](investigations_1.4.0/copycat_framed_map.md). Sheets:
 [framed and copycat look](renders/creative_frames/framed_vs_copycat.png),
 [all 38 doubles with their pieces](renders/creative_frames/doubles_38.png),
+[tall and short doors](renders/creative_frames/tall_short_doors.png), [steel plate textures](renders/creative_frames/steel_plate_textures.png),
 [overlap](renders/investigations_1.4.0/copycat_framed_iso_1_overlap.png),
 [framed slopes](renders/investigations_1.4.0/copycat_framed_iso_2_framed_slopes.png),
 [framed other](renders/investigations_1.4.0/copycat_framed_iso_3_framed_other.png),
@@ -51,6 +52,11 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 | CF30 | "Layer is flat" | Layer goes on floor and ceiling, Horizontal Layer stands against walls. Both place the same block | 2026-12-27 | AskUserQuestion |
 | CF31 | "Full height" | Slope and Vertical Slope get collision as high as they are drawn; the copycat ones reach half | 2026-12-27 | AskUserQuestion |
 | CF32 | "Test, then tooltip only" (CF11) | Create's panel already takes vanilla-style trapdoors by its code. Row `decor-and-framed-blocks #17` becomes a live test over the pack's trapdoors, code only for refused ones | 2026-12-27 | AskUserQuestion |
+| CF33 | "all special blocks accepted should get a behavior description on the framed block and the block with the original behavior. stone, iron, gold, and all 4 copper stages should have framed versions [buttons]. iron, gold, silver, lead, tooth, netherite, (define waxed iron door behavior deeper), short, and tall doors ... stone, light, heavy, obsidian, copper (any stage, no weathered framed versions), and steel ... pressure plates ... iron, gold, silver, lead, tooth, (define wated iron),netherite trapdoors" | Widens CF28: also framed copper buttons (4 stages), one framed copper pressure plate made from any stage, netherite door and trapdoor. The behavior is described on the framed block and on the original. Steel: CF35, short and tall: CF34, waxed iron: CF37 | 2026-12-27 | chat |
+| CF34 | "framed gate and framed iron gate are gates. render dramatic doors tall framed doors and ensure they behave the same as expected. the dramatic doors short doors should have a framed version. dramatic doors should only have wood and iron framed versions" | The gates keep their names. The two tall framed doors of Dramatic Doors stay; Short Framed Door and Short Framed Iron Door are new. No short or tall version of the others. [Render](renders/creative_frames/tall_short_doors.png), check below | 2026-12-27 | AskUserQuestion |
+| CF35 | "use the immersive steel block texture and mirror the iron pressure plate recipe for the steel pressure plate recipe. dont add a framed steel pressure plate if it behaves the same as wood" | It does behave like wood, so no framed one. The normal steel plate: 2 pack steel ingots -> 1, Immersive steel block texture. Not part of this mod, own row | 2026-12-27 | AskUserQuestion |
+| CF36 | "None of these" | No framed large metal buttons, iron hatch or fleshkin plate | 2026-12-27 | AskUserQuestion |
+| CF37 | "All three stages" | Framed Exposed, Weathered and Rusted Iron Door and Trapdoor (6), made from the waxed or unwaxed one. Waxed Iron works like an iron door and can make the Framed Iron Door | 2026-12-27 | AskUserQuestion |
 
 ## Earlier rulings this replaces
 
@@ -89,6 +95,11 @@ Read from the code of FramedBlocks 6.8.6, Copycats+ 2.2.2 and Create 0.5.1.i, th
   art copied. Item icons: own models that take the copycat model as parent and replace its textures. The slope icons need another model.
 - **Resource pack "Copycat Framed Block"** must be off, else framed wood turns to zinc.
 - **Lost on conversion:** the alternate skin of the Framed Cube, and the locked shape (Framed Key) of fence, pane, stairs and wall.
+- **Rust stages (Immersive Weathering):** wax only stops rusting; no stage opens by hand. Waxed iron: as an iron door. Exposed and weathered: close 0.5
+  and 1 second after the signal ends; a signal that returns before that can leave the door closed while powered. Rusted: each new signal flips it.
+- **Tall framed doors (Dramatic Doors 3.2.7):** hold a block in each of the 3 parts, open like the normal framed doors (wood by hand, iron by redstone
+  only), and use the same model code. Two differences: placed with a block in the other hand, only the lower 2 parts are filled, and
+  the FramedBlocks preview misses the top part. The mod ships names and icons for short framed doors but no such blocks.
 - **Outline:** Copycats+ has it on 9 blocks and Create on 2; the lists say where it must be added.
 
 ## Order
