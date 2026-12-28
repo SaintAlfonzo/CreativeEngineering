@@ -1,7 +1,7 @@
 # Creative Frames plan (2026-12-27)
 
 **Type:** plan ([layout.md](todo/layout.md) type b). The mod that merges FramedBlocks and Create copycats. Open decisions:
-[plan_creative_frames_decisions.md](plan_creative_frames_decisions.md) (none open). Block lists (step 2):
+[plan_creative_frames_decisions.md](plan_creative_frames_decisions.md) (D13 to D27 open, for step 6). Block lists (step 2):
 [creative_frames_blocks.csv](creative_frames_blocks.csv) and
 [creative_frames_special_blocks.csv](creative_frames_special_blocks.csv). Older block map (jar facts only):
 [copycat_framed_map.md](investigations_1.4.0/copycat_framed_map.md). Sheets:
@@ -14,7 +14,7 @@
 [double blocks, superseded](renders/investigations_1.4.0/copycat_framed_iso_4_doubles.png) (4 missing, some corner pieces wrong). Conversion mechanics (mapping superseded):
 [step6b_design.md](todo/build_1_4_0/step6b_design.md).
 
-Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.md) (step 6b). Nothing is built. **High priority for 1.4.0.** To build it, use the [execution prompt](#execution-prompt-steps-3-to-5).
+Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.md) (step 6b). Steps 1 to 5 are built and tested; step 6 is [written down only](#next-steps-step-6).
 
 ## Owner rulings
 
@@ -77,6 +77,12 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 | CF55 | "Always drop both" | Every framed block, copycat shapes included, drops itself and its inner block whatever tool breaks it | 2026-12-28 | AskUserQuestion |
 | CF56 | "All burn like the inner block" | Copycat shapes burn like their inner block, as FramedBlocks blocks do today; Framed Reinforcement protects | 2026-12-28 | AskUserQuestion |
 | CF57 | "Remove the zip" | The resource pack "Copycat Framed Block" leaves the pack, so the next update removes it for every player; the backup in `configs_edited/resourcepacks` stays | 2026-12-28 | AskUserQuestion |
+| CF58 | "drop outline tints on special framed blocks, like sticky, target, pressure plates and doors" | Filled special blocks show only their inner block, no colored marks. Changes the button part of CF47 (metal corner posts on filled buttons). The empty look: D13 | 2026-12-28 | chat |
+| CF59 | "all framed blocks (meaning from framed and copycat mods) should accept fluids ... if they dont" | Every framed and copycat shape takes a fluid. What it costs: D14 | 2026-12-28 | chat |
+| CF60 | "... and transparent blocks if they dont" | Every framed and copycat shape takes see-through full blocks | 2026-12-28 | chat |
+| CF61 | "all the blocks should use Creative Frames as the display mod name" | All blocks of the set, also those with a Create, Dramatic Doors or Railways id | 2026-12-28 | chat |
+| CF62 | "define any other restrictions between the copycat and frames block types for me to address if they need to be expanded or accepted" | Listed as D15 to D27; only what the owner expands is built | 2026-12-28 | chat |
+| CF63 | "write these notes up for the next steps of the framed plan, not executed now" | Step 6 waits for the owner's go | 2026-12-28 | chat |
 
 ## Earlier rulings this replaces
 
@@ -226,6 +232,10 @@ one before. They finish before steps 7 (JEI order), 9 (runs) and 10 (hand-over) 
 | 5a | Headless checks complete, `check_all` | agent | done 2026-12-28 | headless | 4d |
 | 5b | Server run, then client run, fix and rerun | agent | done 2026-12-28 | FRM-01 to FRM-18, FRM-20 to FRM-25 pass | 5a, no other run |
 | 5c | Writeup, test list, user checks, changelog bullet, hand-over | agent | done 2026-12-28 | owner checks FRM-31 to FRM-40 open | 5b |
+| 6a | No marks on filled special blocks: `decor-and-framed-blocks #18` | agent | no | not run | owner's go; D13 for the empty look |
+| 6b | Fluids and see-through blocks: `decor-and-framed-blocks #19` | agent | no | not run | owner's go; D14, D15 |
+| 6c | Mod name: `decor-and-framed-blocks #20` | agent | no | not run | owner's go |
+| 6d | Shared rules: `decor-and-framed-blocks #21` | agent | no | not run | owner's go; D16 to D27 |
 
 Trapdoor in a panel (CF11, CF32): row `decor-and-framed-blocks #17`, tested in 5b; code only for trapdoors the panel refuses.
 
@@ -329,6 +339,72 @@ An agent that meets an open point takes the default, writes it under "Agent defa
 | A mixin target differs from this plan | switch off that one feature, log it, go on |
 | Contraption or schematic conversion proves unsafe | leave old blocks there; placed blocks and stacks still convert |
 | An optional mod is missing | its framed versions are not registered into JEI or recipes, ids stay |
+
+## Next steps (step 6)
+
+**Not started; waits for the owner's go (CF63).** Everything here was read from the code of FramedBlocks 6.8.6, Copycats+ 2.2.2, Create 0.5.1.i and
+the tooltip mods, and from the pictures of the client run. Nothing was tried in game. "Copycat shapes" are the surviving Copycats+, Create and
+Railways blocks, "framed shapes" the FramedBlocks ones and the new metal ones; the `shape` column of the block list says which is which.
+
+### 6a No marks on filled special blocks (CF58)
+
+Pictures: [filled](../test_captures/judgement/qrun_r1228_frames_client_res/FRM-21_filled_2b.png),
+[empty](../test_captures/judgement/qrun_r1228_frames_client_res/FRM-22_doors_empty.png).
+
+| Block | Mark when filled today | Drawn by |
+|---|---|---|
+| Bouncy Cube, Redstone Block | green or red corners | `FramedMarkedCubeModel` |
+| Target | rings over every face, in a color a dye can change | `FramedTargetModel` |
+| Stone, Light Weighted, Heavy Weighted, Obsidian Pressure Plate | corners in the material | `FramedMarkedPressurePlateModel` |
+| Stone Button, Large Stone Button | corners in stone | `FramedStoneButtonModel`, `FramedLargeStoneButtonModel` |
+| 5 metal buttons | corner posts in the metal | `FrameModels` (ours, step 4b) |
+| Metal doors and trapdoors | none: only the empty ones show metal | D13 |
+
+- Build: one client mixin with its own switch that skips the extra quads of the four FramedBlocks models once the block is filled, and the corner part left out in `FrameModels`. No texture changes.
+- Agent defaults, unconfirmed: the target's rings go too, since the owner names it; its dye color stays saved but a dye is no longer used up. The
+  Glowing Cube keeps drawing its inner block at full brightness, which is not a mark. Torch flames, rails, the lever base and the chest latch are parts of the block and stay.
+- Consequence: a filled special block looks like a plain one. The look-at tooltip still names it.
+- Test: FRM-21 and FRM-22 again; target hit and dye.
+
+### 6b Fluids and see-through blocks (CF59, CF60)
+
+| | Framed shapes today | Copycat shapes today |
+|---|---|---|
+| Fluid | yes, by bucket or any container with 1000 mB; an empty one takes it back | no |
+| See-through full block | only those in the tag `framedblocks:frameable` (169 blocks). Of 200 blocks tagged as glass, ice or leaves 33 are refused, without a message: 18 reinforced glasses, 9 windows, `botania:bifrost`, 5 Biomancy membranes. Crystal Clear's glass casings are refused too | yes, every full block |
+
+Counts are from the tag dump. The refused group overlaps with D17: SecurityCraft's glass saves its owner, so it stays refused unless D17 opens it.
+
+- **See-through:** framed shapes use the copycat rule: full shape and full collision, no look at solidity (`FramedBlockEntity.isValidBlock`).
+- **Fluid in copycat shapes:** stored as the fluid's block state plus a mark in the Forge data (as glow and lock are), without a consumed item.
+  FramedBlocks' `FluidModel` gives a full cube with the still texture, which the copycat models can cut like any other block; vanilla has no model for a fluid.
+  Shaft, cogwheels, sliding and folding door have renderers of their own and need a look each.
+- **Tools:** the hammer leaves a fluid to the bucket, as on framed shapes (3c). Stacking, conversion, the Schematicannon and Blueprint must carry the fluid (D15).
+- **Old blocks:** those that stayed old because they hold a fluid convert afterwards, so does an inner block refused only for being see-through.
+- **Loss risks:** FramedBlocks deletes an inner block its rule refuses when the chunk loads (`FramedBlockEntity.load`). Once the rule is wider, turning its switch
+  off would delete every glass casing placed since. The load check therefore stays wide even with the switch off.
+- **Check first:** a fluid without a block of its own (Create's teas and potions) may crash the framed code, which sets a level on that block. Both kinds must refuse it.
+- Test: each shape with water, lava, a modded fluid, glass, ice, leaves and a window; break, reload, stack, move on a contraption, print.
+
+### 6c Mod name (CF61)
+
+- Today the name follows the id: "Framed Blocks", "Create: Copycats+", "Create", "Dramatic Doors", "Railways" or "Creative Frames".
+- JEI, Mod Name Tooltip and WTHIT's item tooltips ask the item through Forge's `getCreatorModId`; one mixin that answers `creativeframes` for the items of the block table covers them all.
+  WTHIT's look-at tooltip reads the block id instead (`BlockProvider`) and needs a second one.
+- Not used: the pack's `[mod_names]` list. It renames whole mods, so it cannot reach the 11 blocks from Create, Dramatic Doors and Railways, and the Mods screen would show three mods called Creative Frames.
+- Agent defaults, unconfirmed: the Mods screen keeps the real names of FramedBlocks and Copycats+ and their authors. The Framing Saw, Reinforcement, Key and
+  Blueprint get the name too. Hidden old items keep theirs, so a block that stayed old can be told apart.
+- Check: JEI `@creative frames` finds all, and what `@framedblocks` and `@copycats` still find. Test: FRM-25 and a look-at row.
+
+### 6d Shared rules (CF62)
+
+Open as D16 to D27 in the [decisions doc](plan_creative_frames_decisions.md). Middle click is `decor-and-framed-blocks #5`, the map color `decor-and-framed-blocks #2`.
+
+The same on both kinds, so not asked: a framed or copycat block never goes into another; a block needs an item of its own; one fire rule,
+drops, tools, Key, Reinforcement and glow (steps 3b to 3f).
+
+Different by shape, not by kind, so not asked: the Key only on shapes that change with neighbors; the texture direction of sloped sides, collapsing, prism corners
+and the see-through side of the One-Way Window; the cogwheel's wooden rim.
 
 ## Execution prompt (steps 3 to 5)
 
