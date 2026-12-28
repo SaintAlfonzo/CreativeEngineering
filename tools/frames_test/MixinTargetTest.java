@@ -382,6 +382,11 @@ public class MixinTargetTest {
 				int hits = 0;
 				for (AbstractInsnNode i : t.instructions) if (i instanceof MethodInsnNode k && goal.equals("L" + k.owner + ";" + k.name + k.desc)) {
 					hits++;
+					if (kind.equals("ModifyArg")) {
+						Type[] given = Type.getArgumentTypes(k.desc);
+						int arg = value(inj, "index", -1);
+						check(what, arg >= 0 && arg < given.length && args.length == 1 && args[0].equals(given[arg]) && back.equals(given[arg]), "handler " + m.desc + " does not fit argument " + arg + " of " + goal);
+					}
 					if (!kind.equals("Redirect")) continue;
 					List<Type> want = new ArrayList<>();
 					if (k.getOpcode() != Opcodes.INVOKESTATIC) want.add(Type.getObjectType(k.owner));
@@ -416,7 +421,7 @@ public class MixinTargetTest {
 			long fit = Arrays.stream(of).filter(back::equals).count();
 			check(what, args.length > 0 && args[0].equals(back), "handler must take and give the same type");
 			check(what, !only || fit == 1 || value(inj, "ordinal", -1) >= 0 && fit > 0 || value(inj, "index", -1) >= 0, fit + " arguments of type " + back);
-		} else check(what, kind.equals("Redirect"), "injector " + kind + " is not known to this test");
+		} else check(what, kind.equals("Redirect") || kind.equals("ModifyArg"), "injector " + kind + " is not known to this test");
 		return points;
 	}
 }

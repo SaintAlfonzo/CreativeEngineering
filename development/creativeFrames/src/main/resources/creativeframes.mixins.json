@@ -29,6 +29,7 @@
 		"SawRecipeMixin",
 		"SlopeRowMixin",
 		"SlopeShapeMixin",
+		"TallDoorDropsMixin",
 		"TallDoorFillMixin",
 		"TemplateOldFramesMixin",
 		"VillagerDoorMixin"

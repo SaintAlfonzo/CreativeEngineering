@@ -4,6 +4,7 @@
 registered in a plain JVM (method of texturetools/core/framed_shapes.py). Needs the built mod jar. usage: framed_shapes_test.py [-v]"""
 import os
 import re
+import shutil
 import sys
 import tempfile
 import zipfile
@@ -34,7 +35,8 @@ def main():
 			nested = [n for n in mod.namelist() if n.startswith('META-INF/jarjar/caffeine')]
 			mod.extractall(work, nested)
 		mods = [p for g in ('create-1.19.2-*.jar', 'copycats-*.jar') for p in (ROOT / 'mods').glob(g)]
-		path = ':'.join(map(str, [game, *others, framed[-1], own[-1], *(work / n for n in nested), *mods]))
+		shutil.copy(own[-1], work / 'own.jar')   # a build beside this test replaces the jar
+		path = ':'.join(map(str, [game, *others, framed[-1], work / 'own.jar', *(work / n for n in nested), *mods]))
 		sources = [s for s in shapes.SOURCES.rglob('*.java') if s.name not in ('Pub.java', 'FramedDump.java')]
 		shapes._run(['javac', '-nowarn', '-proc:none', '-d', classes, '-cp', path, *sources, ROOT / 'tools/frames_test/framed/ShapeRulesTest.java'], work)
 		done = subprocess.run(['java', '-cp', f'{classes}:{path}', 'ShapeRulesTest', *sys.argv[1:]], cwd=work, capture_output=True, text=True, timeout=300)

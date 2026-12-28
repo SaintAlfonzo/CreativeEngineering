@@ -223,7 +223,7 @@ public final class FrameConverter {
 		}
 		switch (name) {
 			case "copycat_iron_trapdoor" -> state = same(old, "facing", "half", "open", "powered", "waterlogged");
-			case "copycat_iron_door" -> state = same(old, "facing", "half", "hinge", "open", "powered");
+			case "copycat_iron_door" -> state = same(old, "facing", "half", "hinge", "open", "powered", "waterlogged");
 			case "copycat_stone_button" -> state = same(old, "face", "facing");
 			default -> state = new TreeMap<>();
 		}

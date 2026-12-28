@@ -45,6 +45,7 @@ public final class FramesSwitches {
 		put("LayerPlacementMixin", "The Layer goes on floors and ceilings, the Horizontal Layer on walls.", "copycats", "create");
 		put("VillagerDoorMixin", "Villagers open and close the Short Framed Door.");
 		put("TallDoorFillMixin", "A block in the other hand fills all three parts of a tall framed door.", "framedblocks", "dramaticdoors");
+		put("TallDoorDropsMixin", "A tall framed door drops itself and the blocks inside when broken.", "framedblocks", "dramaticdoors");
 		put("TallDoorPreviewMixin", "The placement preview of a tall framed door shows its top part.", "framedblocks", "dramaticdoors");
 		put("SlopeShapeMixin", "Copycat slopes are solid as high as they are drawn.", "copycats", "create");
 		put("SlopeRowMixin", "A row of upside-down copycat slopes goes on upside down.", "copycats", "create");
