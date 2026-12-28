@@ -74,6 +74,9 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 | CF52 | "move tools and materials to the end. rest of order is approved" | Saw, Reinforcement, Key and Blueprint come after the doubles. The JEI order of CF46 is approved with that change ([grid](renders/creative_frames/jei_order.png)) | 2026-12-28 | chat |
 | CF53 | "move short doors before normal doors. the order is approved itherwise" | Short doors come after the trapdoors and before the normal doors; the order is final | 2026-12-28 | chat |
 | CF54 | "build a plan and prompt to execute the rest of the creative frames plan, put the prompt in the plan, and pin the plan as a high priority 1.4.0 item" | Steps 3 to 5 have a [build plan](#build-plan-steps-3-to-5) and a [prompt](#execution-prompt-steps-3-to-5); row `decor-and-framed-blocks #16` is high priority, version 1.4.0 | 2026-12-28 | chat |
+| CF55 | "Always drop both" | Every framed block, copycat shapes included, drops itself and its inner block whatever tool breaks it | 2026-12-28 | AskUserQuestion |
+| CF56 | "All burn like the inner block" | Copycat shapes burn like their inner block, as FramedBlocks blocks do today; Framed Reinforcement protects | 2026-12-28 | AskUserQuestion |
+| CF57 | "Remove the zip" | The resource pack "Copycat Framed Block" leaves the pack, so the next update removes it for every player; the backup in `configs_edited/resourcepacks` stays | 2026-12-28 | AskUserQuestion |
 
 ## Earlier rulings this replaces
 
@@ -177,7 +180,8 @@ Trapdoor in a panel (CF11, CF32): row `decor-and-framed-blocks #17`, tested in 5
 ## Build plan (steps 3 to 5)
 
 The CSV lists are the source from now on: the script that wrote them is gone, so change a row by hand and keep the pair column right. A
-column `new_code` names what each block needs. Everything below was read from code, not run; check a premise before building on it.
+column `new_code` names what each block needs. Everything below was read from code, not run. The premises were checked on 2026-12-28:
+[step6b_premises.md](todo/build_1_4_0/step6b_premises.md) holds the corrections, the conversion table, the hooks and the loss risks, and is right where it differs from this section.
 
 ### 3a Skeleton
 
@@ -246,7 +250,7 @@ column `new_code` names what each block needs. Everything below was read from co
   trapdoor palette too.
 - **Models:** `create:block/copycat_base` is overridden once to the framed block texture. The 11 "framed while empty" blocks draw the FramedBlocks
   model until filled. Forge serves only the first jar's copy of a shared asset: put the override where the pack wins. The resource pack
-  "Copycat Framed Block" goes off (`options.txt` and the shipped pack list).
+  "Copycat Framed Block" leaves the pack (CF57).
 - **Tooltips:** `tooltip` column on every block; behavior lines on the original blocks marked `yes` in the special list; tool guide on the Framed Block
   and on the three tools; tooltips for Blueprint, Key, Reinforcement; one loading tip; tip CT-154 rewritten.
 - **JEI:** the order of the CSV as a custom list in `building_sets`; hide the 35 old items; both double and single items as listed.
@@ -291,8 +295,8 @@ Start
    On its go: check that row 6 of the Order table in feature_writeup/plan_1.4.0_build.md says done, run python3 tools/session_role.py impl, tell it
    that you start (it holds its steps 7 to 10 for you), and begin. If that session is not listed, start only when row 6 says done and no
    other session is in role impl; otherwise ask me.
-2. Read CLAUDE.md, the whole plan (the rulings CF1 to CF54 win over B110 to B112 and over the older map), its decisions doc, both CSV lists,
-   todo/build_1_4_0/step6b_design.md, item_merges.md, texture_sources.md, jei_ordering.md, and the skills port, add-mod and scratch-test with
+2. Read CLAUDE.md, the whole plan (the rulings CF1 to CF57 win over B110 to B112 and over the older map), its decisions doc, both CSV lists,
+   todo/build_1_4_0/step6b_design.md and step6b_premises.md (premise check done 2026-12-28), item_merges.md, texture_sources.md, jei_ordering.md, and the skills port, add-mod and scratch-test with
    its gotchas.
 3. No game JVM (redacted ps, CLAUDE.md) and testing/RUNNER.md idle before any Gradle run or boot.
 4. Check the plan's premises against the jars and code, then ask me every question in one round. After that never prompt me again: use the
