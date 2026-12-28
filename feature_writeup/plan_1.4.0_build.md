@@ -120,6 +120,7 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B96 | `ocean-foods #5`, `canning #29` | Assemblies for the Shrimp, Egg, Caviar, Sea Pickle, Fugu and Elder Guardian Roll (the last two then give 2); Catfish and Flying Fish join the fish tags; heatless crafts for the 12 pot meals; cans for Caviar and Shrimp only; caviar in the Tobiko Roll and one slice of the Salmon Maki hand craft; no fish eggs in Fish and Chips and Cabbage Rolls |
 | B97 | `ui/loadingtips #3`, `interface #45` to `#47` | Tips of Creative Compat and Creative Delight are reviewed ([owner's words](investigations_1.4.0/loading_tips_review.md)); every other jar's tips wait for the owner. A scratch test verifies the behavior of every accepted tip. Nether and End tips show only after the player first enters that dimension. "update all tips to reflect current pack behavior" |
 | B98 | `interface #47` | The village pause after 5 lost Iron Golems stays 20 minutes; only the config comment is corrected |
+| B99 | `sawmill-and-components #17` | Sawdust soaks up creosote in the coke oven again: "the original filled up to 50 mb, restore it in this build with the same behavior". Creative Engineering, step 6: the oven's fluid slot fills sawdust, amounts add up in the item, and at 50 mB it becomes Creosote Soaked Sawdust. Spout and bottling machine recipes stay. The tooltip stays, so nothing in `interface #47` changes for sawdust. Source: class `SawdustFalseFluidHandler` of the July 2026 build (attached to `immersiveengineering:dust_wood`), removed before the first commit |
 
 Ruled earlier and part of this run: `alcohol/vineryport #29`, `gear/shields #3`, `gameplay/misc #9` (renaming goes in
 the grindstone, `gear-tuning #6`), `misc-gameplay #5` (End only), `potions/potions #7` (the two brews of food plan 4.20).
@@ -134,6 +135,9 @@ wins; audit defaults no ruling names stand as written there.
 - A9 (B83): the grapevine pot item swaps to the stomping basin and its recipe goes. The block stays registered so placed pots
   load; breaking one gives its contents back.
 - A10 (B78): washing is Create's fan washing, one recipe per item type of the driftwood set, from any other wood's form.
+- A11 (readings by the investigation session, not the owner's words): B84 no Liquid Diet Log and no first-join books; B88 the
+  half and half split, and lava does not wear the shield; B89 "looking down" as the test, and icicle landing leaves the cold
+  tag; B95 disabled means hidden without recipe, ids stay.
 - A7: stacks of the removed dragon egg shell knife swap to the netherite knife (the new smithing base).
 
 ## Investigation results
@@ -163,6 +167,11 @@ Notes for the build:
   own rule. Dripstone landing (`stalagmite`) and icicle landing leave the cold tag and count as physical.
 - B93 trays and cutting boards need the owner's pick of source and palette. Without it, build the blocks that need no new
   art and leave these two listed as open. The same goes for the two can labels of B96.
+- B97: tip texts for Creative Compat and Creative Delight are final (2026-12-27): the "Revised tips" table of
+  [loading_tips_review.md](investigations_1.4.0/loading_tips_review.md) first, then `final_text` in
+  [loading_tips.csv](investigations_1.4.0/loading_tips.csv). Hold CT-023, CT-208, CT-238 and CT-247 until their work is built;
+  write CT-233, CT-261 and CT-268 only once confirmed in game; never CT-028, CT-116, CT-200 or CT-062. The Oven texts wait
+  for the owner; the sawdust tooltip is right again after B99.
 - B95: disabled means hidden and without recipe, like other disabled items; ids stay, so nothing in a world is lost.
 
 Deferred:
@@ -191,7 +200,7 @@ ruled above join the step of the jar they touch.
 | 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java), B63 dyeing, B66, B67 (tip code), B68, B85 (trim drawing), B87 to B89 (damage tags), B92, dictionary keys of B93, B97 (dimension gate) | agent | no | not run | step 1 |
 | 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38, B41, B44, B48, B50 to B57, B59, B62, B70, B71, B93 (kitchen blocks), B97 (its tips) | agent | no | not run | step 3 |
 | 5 | Raspberry Pie (R4 wave 6), B30 | agent | no | not run | step 3 |
-| 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust), B59 to B62, B87 to B91 (Equipment, with B74), B97 (Compat tips), B98 | agent | no | not run | step 3 |
+| 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust), B59 to B62, B87 to B91 (Equipment, with B74), B97 (Compat tips), B98, B99 | agent | no | not run | step 3 |
 | 7 | Food families, one dump, can types (R4 wave 8, the two cans of B96); then JEI order fill, [plan_jei_order.md](plan_jei_order.md) steps 3 to 6 (B69) | agent | no | not run | steps 2, 4, 5 |
 | 8 | Lists from the build for the owner: B13 leaf list, B24 changes, B38 keg table, B39 renames; audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
 | 9 | Server runs, then client runs, fix and retest until none fails, the behavior of every accepted tip (B97) included; perf last and alone | agent | no | not run | steps 2 to 7 |
