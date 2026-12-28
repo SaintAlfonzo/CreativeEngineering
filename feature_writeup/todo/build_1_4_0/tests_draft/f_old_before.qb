@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-28): one row for boot D1, the before boot of the wood world. Run it on the running server
+# of d_wood_before.qb BEFORE that file's rows: its last row PF-128 copies the world. It has no prep of its own (README_step4.md,
+# "Old world"). Area x 291000 to 291031, z 30000 to 30031, which wood_world.py does not read.
+# No row has run.
+
+@@section 1
+@@title 1.4.0 step 4b, before boot: old foods, pots and jars added to the wood world
+@@family server/jarsets/pack
+@@feature item_merges
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativecommon creativedelight creativebrewing creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step4b_results.md feature_writeup/item_merges.md
+@@code development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap
+
+## SWP-22 | Food world, before: merged and removed foods in a chest, on the ground and on a bot, filled Grapevine Pots, a full Pickling Jar, placed jars
+@group A
+@commands the old ids placed on the before boot of the wood world, read once
+@pass fixture: 13 filled chest slots, the pots with 12 red grapes, the jar with 3 diamonds, the bot with its four stacks; every old id was accepted
+@fails an unknown item: the jars of pre_3c are not in srv/mods (wood_prep.sh before did not run)
+@from test lines 16, 22 and 26 of step4b_results.md
+@absent delightful:chunkwich barbequesdelight:kebab_wrap barbequesdelight:kebab_sandwich barbequesdelight:bibimbap kubejs:incomplete_kebab_wrap kubejs:incomplete_kebab_sandwich (old ids, written on purpose)
+@code development/creativeDelight/src/main/resources/data/creativedelight/swaps
+pace 0.4
+> gamerule doMobSpawning false
+> forceload add 291000 30000 291031 30031
+sleep 3
+> setblock 291004 -60 30004 minecraft:chest{Items:[{Slot:0b,id:"hostiledelight:guardianpatty",Count:3b},{Slot:1b,id:"hostiledelight:guardiansoup",Count:2b},{Slot:2b,id:"ends_delight:dragon_egg_shell_knife",Count:1b,tag:{Damage:40,Enchantments:[{id:"minecraft:sharpness",lvl:3s}],display:{Name:'{"text":"Shelly"}'}}},{Slot:3b,id:"goldenfood:golden_melon_slice",Count:5b},{Slot:4b,id:"creativedelight:canned_golden_melon_slice",Count:4b},{Slot:5b,id:"vinery:grapevine_pot",Count:6b},{Slot:9b,id:"delightful:chunkwich",Count:2b},{Slot:10b,id:"barbequesdelight:kebab_wrap",Count:3b},{Slot:11b,id:"barbequesdelight:kebab_sandwich",Count:4b},{Slot:12b,id:"barbequesdelight:bibimbap",Count:5b},{Slot:13b,id:"kubejs:incomplete_kebab_wrap",Count:1b},{Slot:14b,id:"kubejs:incomplete_kebab_sandwich",Count:1b},{Slot:20b,id:"minecraft:diamond",Count:7b}]}
+> cdevtest inv 291004 -60 30004
+expect verb=inv .*slots=27 filled=13\b
+> summon minecraft:item 291004.5 -60 30010.5 {Item:{id:"goldenfood:golden_melon_slice",Count:7b},PickupDelay:32767,Age:-32768}
+> summon minecraft:item 291008.5 -60 30010.5 {Item:{id:"barbequesdelight:kebab_wrap",Count:7b},PickupDelay:32767,Age:-32768}
+> setblock 291004 -60 30016 vinery:grapevine_pot[stage=3,storage=12,type=red]
+> setblock 291008 -60 30016 vinery:grapevine_pot[stage=6,storage=12,type=red]
+> setblock 291012 -60 30016 vinery:grapevine_pot
+> setblock 291016 -60 30016 vintagedelight:fermenting_jar{inventory:{Size:10,Items:[{Slot:0,id:"minecraft:diamond",Count:3b},{Slot:7,id:"minecraft:emerald",Count:2b}]}}
+> setblock 291020 -60 30016 vintagedelight:strawberry_jam_jar[jars=2]
+> setblock 291024 -60 30016 vintagedelight:fd_apple_jam_jar[jars=3]
+> cdevtest state 291004 -60 30016
+expect verb=state pos=291004,-60,30016 state="?vinery:grapevine_pot\[(?=[^\]]*storage.12\b)(?=[^\]]*type=red\b)
+> cdevtest inv 291016 -60 30016
+expect verb=inv slot=0 item=minecraft:diamond\*3\b
+> pbot spawn foldbot 291020.5 -60 30024.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to foldbot 30
+> clear foldbot
+> pbot pickup foldbot off
+> pbot inv foldbot set 0 vinery:grapevine_pot 2
+> pbot inv foldbot set 1 hostiledelight:guardianpatty 4
+> pbot inv foldbot set 2 barbequesdelight:bibimbap 5
+> pbot inv foldbot set 3 minecraft:diamond 6
+> item replace entity foldbot enderchest.0 with goldenfood:golden_melon_slice 9
+> pbot inv foldbot get
+expect verb=pbot\.inv bot=foldbot slot=2 item=barbequesdelight:bibimbap\*5\b
+> pbot remove foldbot
+> forceload remove 291000 30000 291031 30031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

@@ -1,8 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # 1.4.0 build, step 9 draft (2026-12-28): live server rows for build step 4 (food). World group A (superflat, ground at y -61),
-# one boot, no restart. One section per step part: section 1 is step 4a; the parts built later get their own sections below it.
+# one boot, one restart in the last row. One section per step part: section 1 is step 4a; the parts built later get their own sections below it.
 # Section 1 uses x 286000 to 286255, z 31000 to 31031, one 32 x 32 area per row, and x 286400 to 286783, z 31000 to 31191 for
 # the farm templates. The zc3 and zp9 commands are tools/scratch_query/c3_probe.js and zp9_probe.js, which qrun copies in.
+# Section 2 (step 4b) uses x 287000 to 287319, z 31000 to 31031. Its cows need spawn-animals=true, so both
+# sections ask for that; its last row FO-84 restarts the server.
 # No row has run.
 
 @@section 1
@@ -12,7 +14,7 @@
 @@phase server
 @@date 2026-12-28
 @@reviewed 2026-12-28
-@@prep difficulty=normal spawn-monsters=false spawn-animals=false spawn-npcs=false
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=false
 @@prep A: run mkdir -p kubejs/data/zztest/worldgen/template_pool kubejs/data/zztest/worldgen/structure && while read -r n t; do printf '{"name":"zztest:%s","fallback":"minecraft:empty","elements":[{"weight":1,"element":{"element_type":"minecraft:single_pool_element","location":"%s","projection":"rigid","processors":"minecraft:empty"}}]}' "$n" "$t" > "kubejs/data/zztest/worldgen/template_pool/$n.json"; printf '{"type":"minecraft:jigsaw","biomes":"#minecraft:is_overworld","step":"surface_structures","spawn_overrides":{},"start_pool":"zztest:%s","size":0,"start_height":{"absolute":0},"max_distance_from_center":80,"use_expansion_hack":false}' "$n" > "kubejs/data/zztest/worldgen/structure/$n.json"; done <<< $'f1 kaisyn:outpost/towers/sunflower_plains/base_plate\nf2 philipsruins:ancient_ruin11\nf3 philipsruins:level_two_ruins3\nf4 philipsruins:ruins_house_with_tree\nf5 takesapillage:bastille/corner/outside_corner_farm\nf6 takesapillage:pillager_camp/farmland\nf7 underground_bunkers:underground_bunker/underground_bunkers_room_3\nf8 underground_bunkers:underground_bunker/underground_bunkers_room_9'
 @@jars creativedelight creativecommon creativedevtools
 @@sources feature_writeup/todo/build_1_4_0/step4a_results.md
@@ -576,18 +578,19 @@ reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9)\] (error|no playe
 
 ## LB-18 | Lunchbox, random slot and best for diversity
 @group A
-@commands a box in random order with nine different foods, five meals; three apples eaten by hand, then one meal from a box in best order with apples in slot 1 and bread in slot 2
-@pass each random meal takes exactly one food and never writes CELunchboxLast; the five are not simply the first five slots (chance 1 in 126: rerun once); the best order takes the bread
-@fails LunchboxOrder.random, eatFrom; FoodContainerItem.getBestFoodSlot
-@from kitchen #43, items/storage-and-item-loss #16 (B16)
+@commands a box in random order, seed 7, with nine foods, five meals, the seed read before each; a random box with one food; three apples eaten by hand, then one meal from a box in best order with apples in slot 1 and bread in slot 2
+@pass seed 7 of nine foods eats slot 8 (cooked cod); every later meal eats the slot its seed names (lb_random.py: seed modulo the filled slots); each meal writes a new seed, never CELunchboxLast; the emptied random box keeps its order and has no seed; the best order takes the bread
+@fails LunchboxOrder.random, eatFrom, afterMeal (B118); FoodContainerItem.getBestFoodSlot
+@from kitchen #43, items/storage-and-item-loss #16 (B16), ruling B118
 @code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/solapplepie
 pace 0.4
 > gamerule doMobSpawning false
 > weather clear 1000000
 > forceload add 286192 31000 286223 31031
 sleep 3
-> setblock 286196 -60 31004 minecraft:chest{Items:[{Slot:0b,id:"solapplepie:lunchbox",Count:1b,tag:{CELunchboxOrder:"random"},ForgeCaps:{Parent:{Size:9,Items:[{Slot:0,id:"minecraft:apple",Count:1b},{Slot:1,id:"minecraft:bread",Count:1b},{Slot:2,id:"minecraft:cookie",Count:1b},{Slot:3,id:"minecraft:carrot",Count:1b},{Slot:4,id:"minecraft:baked_potato",Count:1b},{Slot:5,id:"minecraft:melon_slice",Count:1b},{Slot:6,id:"minecraft:sweet_berries",Count:1b},{Slot:7,id:"minecraft:cooked_cod",Count:1b},{Slot:8,id:"minecraft:cooked_chicken",Count:1b}]}}}]}
+> setblock 286196 -60 31004 minecraft:chest{Items:[{Slot:0b,id:"solapplepie:lunchbox",Count:1b,tag:{CELunchboxOrder:"random",CELunchboxSeed:7},ForgeCaps:{Parent:{Size:9,Items:[{Slot:0,id:"minecraft:apple",Count:1b},{Slot:1,id:"minecraft:bread",Count:1b},{Slot:2,id:"minecraft:cookie",Count:1b},{Slot:3,id:"minecraft:carrot",Count:1b},{Slot:4,id:"minecraft:baked_potato",Count:1b},{Slot:5,id:"minecraft:melon_slice",Count:1b},{Slot:6,id:"minecraft:sweet_berries",Count:1b},{Slot:7,id:"minecraft:cooked_cod",Count:1b},{Slot:8,id:"minecraft:cooked_chicken",Count:1b}]}}}]}
 > setblock 286200 -60 31004 minecraft:chest{Items:[{Slot:0b,id:"solapplepie:lunchbox",Count:1b,tag:{CELunchboxOrder:"best"},ForgeCaps:{Parent:{Size:9,Items:[{Slot:0,id:"minecraft:apple",Count:2b},{Slot:1,id:"minecraft:bread",Count:1b}]}}}]}
+> setblock 286204 -60 31004 minecraft:chest{Items:[{Slot:0b,id:"solapplepie:lunchbox",Count:1b,tag:{CELunchboxOrder:"random",CELunchboxSeed:7},ForgeCaps:{Parent:{Size:9,Items:[{Slot:4,id:"minecraft:bread",Count:1b}]}}}]}
 > pbot spawn lb18 286208.5 -60 31016.5 minecraft:overworld survival
 waitlog \[starter-kit\] .* kit given to lb18 30
 > clear lb18
@@ -595,32 +598,41 @@ waitlog \[starter-kit\] .* kit given to lb18 30
 > pbot pickup lb18 off
 > item replace entity lb18 weapon.mainhand from block 286196 -60 31004 container.0
 sleep 1
+> zp9 held lb18
 > pbot hunger lb18 4 0
 > pbot eat lb18 main
 sleep 3
 > zp9 held lb18
-expect \[zp9\] held lb18 solapplepie:lunchbox x1 nbt=\{CELunchboxOrder:"random"\} slots=9 \[(\d:\S+x1, ){7}\d:\S+x1\]
+expect \[zp9\] held lb18 solapplepie:lunchbox x1 nbt=\{(?=[^}]*CELunchboxOrder:"random")(?=[^}]*CELunchboxSeed:-?\d+)[^}]*\} slots=9 \[0:\S+x1, 1:\S+x1, 2:\S+x1, 3:\S+x1, 4:\S+x1, 5:\S+x1, 6:\S+x1, 8:\S+x1\]
 > pbot hunger lb18 4 0
 > pbot eat lb18 main
 sleep 3
 > zp9 held lb18
-expect \[zp9\] held lb18 solapplepie:lunchbox x1 nbt=\{CELunchboxOrder:"random"\} slots=9 \[(\d:\S+x1, ){6}\d:\S+x1\]
 > pbot hunger lb18 4 0
 > pbot eat lb18 main
 sleep 3
 > zp9 held lb18
-expect \[zp9\] held lb18 solapplepie:lunchbox x1 nbt=\{CELunchboxOrder:"random"\} slots=9 \[(\d:\S+x1, ){5}\d:\S+x1\]
 > pbot hunger lb18 4 0
 > pbot eat lb18 main
 sleep 3
 > zp9 held lb18
-expect \[zp9\] held lb18 solapplepie:lunchbox x1 nbt=\{CELunchboxOrder:"random"\} slots=9 \[(\d:\S+x1, ){4}\d:\S+x1\]
 > pbot hunger lb18 4 0
 > pbot eat lb18 main
 sleep 3
 > zp9 held lb18
-expect \[zp9\] held lb18 solapplepie:lunchbox x1 nbt=\{CELunchboxOrder:"random"\} slots=9 \[(\d:\S+x1, ){3}\d:\S+x1\]
-reject \[zp9\] held lb18 .*slots=9 \[5:\S+, 6:\S+, 7:\S+, 8:\S+\]
+count \[zp9\] held lb18 solapplepie:lunchbox x1 nbt=\{(?=[^}]*CELunchboxOrder:"random")(?=[^}]*CELunchboxSeed:-?\d+)[^}]*\} slots=9 \[(\d:\S+x1(, )?){8}\] == 1
+count \[zp9\] held lb18 solapplepie:lunchbox x1 nbt=\{(?=[^}]*CELunchboxOrder:"random")(?=[^}]*CELunchboxSeed:-?\d+)[^}]*\} slots=9 \[(\d:\S+x1(, )?){7}\] == 1
+count \[zp9\] held lb18 solapplepie:lunchbox x1 nbt=\{(?=[^}]*CELunchboxOrder:"random")(?=[^}]*CELunchboxSeed:-?\d+)[^}]*\} slots=9 \[(\d:\S+x1(, )?){6}\] == 1
+count \[zp9\] held lb18 solapplepie:lunchbox x1 nbt=\{(?=[^}]*CELunchboxOrder:"random")(?=[^}]*CELunchboxSeed:-?\d+)[^}]*\} slots=9 \[(\d:\S+x1(, )?){5}\] == 1
+count \[zp9\] held lb18 solapplepie:lunchbox x1 nbt=\{(?=[^}]*CELunchboxOrder:"random")(?=[^}]*CELunchboxSeed:-?\d+)[^}]*\} slots=9 \[(\d:\S+x1(, )?){4}\] == 1
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/lb_random.py" logs/latest.log lb18 5
+# one food left: after it no seed, the order stays
+> item replace entity lb18 weapon.mainhand from block 286204 -60 31004 container.0
+> pbot hunger lb18 4 0
+> pbot eat lb18 main
+sleep 3
+> zp9 held lb18
+expect \[zp9\] held lb18 solapplepie:lunchbox x1 nbt=\{CELunchboxOrder:"random"\} slots=9 \[\]
 # best for diversity: after three apples the bread is worth more than the box's first slot
 > item replace entity lb18 weapon.mainhand with minecraft:apple 3
 > pbot hunger lb18 4 0
@@ -641,3 +653,742 @@ sleep 3
 expect \[zp9\] held lb18 solapplepie:lunchbox x1 nbt=\{CELunchboxOrder:"best"\} slots=9 \[0:minecraft:applex2\]
 > pbot remove lb18
 reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+@@section 2
+@@title 1.4.0 step 4b: mixed jars, Pickling Jar, cow milk, Stomping Basin, kitchen blocks, Oven smoking, cheeses, merges, recipes
+@@family server/player/food
+@@feature vintage_delight hearth_and_harvest creative_delight barbeques_delight oven item_merges
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=false
+@@prep run cp "$INST/tools/scratch_query/pwg_p9c_probe.js" kubejs/server_scripts/zz_pwg_p9c_probe.js
+@@prep run cp "$INST/tools/scratch_query/hh_mw_probe.js" kubejs/server_scripts/zz_hh_mw_probe.js
+@@jars creativedelight creativebrewing creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step4b_results.md
+@@code development/creativeDelight/src/main development/creativeDelight/members kubejs/data/creativedelight
+
+## MJ-26 | Mixed jars: four kinds in one block, last in first out, one kind left is its own block again, nothing lost or doubled
+@group A
+@commands an apple sauce jar, a Fruits Delight jam and an empty jar clicked onto a strawberry jam jar; two fifth jars; the empty hand twice; the rest broken; the odd jar taken from two blocks of two kinds; a full mixed block blown up
+@pass each click uses one jar; the fifth jam stays in the hand, the fifth empty jar stands on top; the jars come out empty, apple jelly, then strawberry and apple sauce by breaking, one each; the odd one out leaves the plain block; TNT drops all four once
+@fails MixedMasonJarBlock (add, use, refresh, getDrops), MasonJarItem.useOn, FdJamJars.onUse. The fifth empty jar missing from both hand and block is a lost item
+@from test lines 11 to 14 of step4b_results.md
+@absent vintagedelight:mixed_mason_jars (new in step 4b, not in the registry dump yet)
+@code development/creativeDelight/members/vintage/src/main/java
+pace 0.4
+> gamerule doMobSpawning false
+> weather clear 1000000
+> forceload add 287000 31000 287031 31031
+sleep 3
+> pbot spawn mj26 287016.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to mj26 30
+> clear mj26
+> effect clear mj26
+> pbot pickup mj26 off
+> setblock 287004 -60 31004 vintagedelight:strawberry_jam_jar[jars=1]
+# three other kinds added with a plain click, one of two each time
+> cdevtest use 287004 -60 31004 as=mj26 face=up held=vintagedelight:apple_sauce_jar*2 hand=main
+expect verb=use main=vintagedelight:apple_sauce_jar\*1 off=empty state="?vintagedelight:mixed_mason_jars\[[^\]]*jars.2\b
+> cdevtest use 287004 -60 31004 as=mj26 face=up held=fruitsdelight:apple_jelly*2 hand=main
+expect verb=use main=fruitsdelight:apple_jelly\*1 off=empty state="?vintagedelight:mixed_mason_jars\[[^\]]*jars.3\b
+> cdevtest use 287004 -60 31004 as=mj26 face=up held=vintagedelight:empty_mason_jar*2 hand=main
+expect verb=use main=vintagedelight:empty_mason_jar\*1 off=empty state="?vintagedelight:mixed_mason_jars\[[^\]]*jars.4\b
+> cdevtest be 287004 -60 31004
+expect verb=be be=vintagedelight:\S+ nbt=(?=.*strawberry_jam_jar)(?=.*apple_sauce_jar)(?=.*fruitsdelight:apple_jelly)(?=.*empty_mason_jar)
+# a fifth: the edible one stays in the hand (the bot is full), the empty one goes on top as a block of its own
+> cdevtest use 287004 -60 31004 as=mj26 face=up held=vintagedelight:cherry_jam_jar*2 hand=main
+expect verb=use main=vintagedelight:cherry_jam_jar\*2 off=empty state="?vintagedelight:mixed_mason_jars\[[^\]]*jars.4\b
+> cdevtest use 287004 -60 31004 as=mj26 face=up held=vintagedelight:empty_mason_jar*2 hand=main
+expect verb=use main=vintagedelight:empty_mason_jar\*1 off=empty state="?vintagedelight:mixed_mason_jars\[[^\]]*jars.4\b
+> cdevtest state 287004 -59 31004
+expect verb=state pos=287004,-59,31004 state=\"?vintagedelight:empty_mason_jar\[[^\]]*jars.1\b
+> setblock 287004 -59 31004 minecraft:air
+# empty hand twice: last in, first out
+> say MJ26 take 1
+> cdevtest use 287004 -60 31004 as=mj26 face=up held=none hand=main
+sleep 1
+> cdevtest items 287004 -60 31004 3
+expect verb=items items=vintagedelight:empty_mason_jar:1(\s|$)
+> say MJ26 take 2
+> cdevtest use 287004 -60 31004 as=mj26 face=up held=none hand=main
+sleep 1
+> cdevtest items 287004 -60 31004 3
+expect verb=items items=fruitsdelight:apple_jelly:1(\s|$)
+> cdevtest break 287004 -60 31004 as=mj26
+expect verb=break drops=(?=\S*vintagedelight:strawberry_jam_jar:1\b)(?=\S*vintagedelight:apple_sauce_jar:1\b)\S+ stacks=2\b
+# two kinds, the odd one taken: the plain jar block again, for a Vintage and a Fruits Delight jam
+> setblock 287008 -60 31004 vintagedelight:strawberry_jam_jar[jars=2]
+> cdevtest use 287008 -60 31004 as=mj26 face=up held=vintagedelight:apple_sauce_jar*1 hand=main
+> cdevtest use 287008 -60 31004 as=mj26 face=up held=none hand=main
+expect verb=use main=empty off=empty state="?vintagedelight:strawberry_jam_jar\[[^\]]*jars.2\b
+> setblock 287012 -60 31004 vintagedelight:fd_apple_jam_jar[jars=1]
+> cdevtest use 287012 -60 31004 as=mj26 face=up held=vintagedelight:cherry_jam_jar*1 hand=main
+> cdevtest use 287012 -60 31004 as=mj26 face=up held=none hand=main
+expect verb=use main=empty off=empty state="?vintagedelight:fd_apple_jam_jar\[[^\]]*jars.1\b
+sleep 1
+> cdevtest items 287010 -60 31004 4
+expect verb=items items=(?=\S*vintagedelight:apple_sauce_jar:1\b)(?=\S*vintagedelight:cherry_jam_jar:1\b)
+> cdevtest break 287008 -60 31004 as=mj26
+expect verb=break drops=vintagedelight:strawberry_jam_jar:2(\s|$)
+> cdevtest break 287012 -60 31004 as=mj26
+expect verb=break drops=fruitsdelight:apple_jelly:1(\s|$)
+# TNT
+> setblock 287026 -60 31026 vintagedelight:mixed_mason_jars[jars=4]{Jars:[{id:"vintagedelight:strawberry_jam_jar",Count:1b},{id:"vintagedelight:apple_sauce_jar",Count:1b},{id:"fruitsdelight:apple_jelly",Count:1b},{id:"vintagedelight:empty_mason_jar",Count:1b}]}
+> summon minecraft:tnt 287027.5 -60 31026.5 {Fuse:5}
+sleep 3
+> cdevtest state 287026 -60 31026
+expect verb=state pos=287026,-60,31026 state="?minecraft:air
+> cdevtest items 287026 -61 31026 8
+expect verb=items items=(?=\S*vintagedelight:strawberry_jam_jar:1\b)(?=\S*vintagedelight:apple_sauce_jar:1\b)(?=\S*fruitsdelight:apple_jelly:1\b)(?=\S*vintagedelight:empty_mason_jar:1\b)
+> pbot remove mj26
+reject verb=(items|break) .*(jam_jar|apple_sauce_jar|apple_jelly|empty_mason_jar):[3-9]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VTD-91 | Pickling Jar keeps its contents: picked up, placed and broken in survival, picked up and broken in creative, blown up; never doubled
+@group A
+@commands a jar with 3 diamonds and 2 emeralds: sneak and empty hand, placed, broken; the same pick up and a break in creative; TNT
+@pass survival pick up and break give one jar holding all, nothing loose; placed it holds 3 and 2 again; creative pick up the same; creative break and TNT drop 3 and 2 loose, and no jar on the ground holds them too
+@fails FermentingJarBlock.getDrops and onRemove (keepingContents), CookwareHandling, CookwareContents.onBreak. Loose contents beside a full jar are doubled items
+@from test line 20 of step4b_results.md
+@code development/creativeDelight/members/vintage/src/main/java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight
+pace 0.4
+> gamerule doMobSpawning false
+> weather clear 1000000
+> forceload add 287032 31000 287063 31031
+sleep 3
+> pbot spawn vtd91 287048.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to vtd91 30
+> clear vtd91
+> effect clear vtd91
+> pbot pickup vtd91 off
+# diamonds and emeralds stand in for food: no recipe touches them
+> setblock 287036 -60 31004 vintagedelight:fermenting_jar{inventory:{Size:10,Items:[{Slot:0,id:"minecraft:diamond",Count:3b},{Slot:7,id:"minecraft:emerald",Count:2b}]}}
+> tp vtd91 287036.5 -60 31002.5
+> pbot inv vtd91 select 0
+> pbot sneak vtd91 on
+> say VTD91 survival pick up
+> cdevtest use 287036 -60 31004 as=vtd91 face=up held=none hand=main
+expect verb=use main=\"?vintagedelight:fermenting_jar\*1.*state=\"?minecraft:air
+> data get entity vtd91 SelectedItem
+expect vtd91 has the following entity data: (?=.*fermenting_jar)(?=.*minecraft:diamond)(?=.*minecraft:emerald)
+> cdevtest items 287036 -60 31004 4 keep
+> pbot sneak vtd91 off
+> say VTD91 place
+> pbot use vtd91 287036 -61 31004 up
+> cdevtest inv 287036 -60 31004
+expect verb=inv slot=0 item=minecraft:diamond\*3\b
+expect verb=inv slot=7 item=minecraft:emerald\*2\b
+> pbot inv vtd91 get
+> say VTD91 survival break
+> cdevtest break 287036 -60 31004 as=vtd91 keep
+expect verb=break drops=vintagedelight:fermenting_jar:1 stacks=1\b
+> cdevtest entities 287036 -60 31004 4 type=minecraft:item nbt
+expect verb=entities type=minecraft:item (?=.*fermenting_jar)(?=.*minecraft:diamond)(?=.*minecraft:emerald)
+> kill @e[type=minecraft:item,distance=0..,x=287032,y=-64,z=31000,dx=31,dy=20,dz=31]
+# creative: picked up whole; broken, the contents fall once and no jar
+> clear vtd91
+> gamemode creative vtd91
+> setblock 287040 -60 31004 vintagedelight:fermenting_jar{inventory:{Size:10,Items:[{Slot:0,id:"minecraft:diamond",Count:3b},{Slot:7,id:"minecraft:emerald",Count:2b}]}}
+> pbot sneak vtd91 on
+> say VTD91 creative pick up
+> cdevtest use 287040 -60 31004 as=vtd91 face=up held=none hand=main
+> data get entity vtd91 Inventory
+> cdevtest items 287040 -60 31004 4 keep
+> pbot sneak vtd91 off
+count vtd91 has the following entity data: (?=.*fermenting_jar)(?=.*minecraft:diamond)(?=.*minecraft:emerald) == 2
+> setblock 287044 -60 31004 vintagedelight:fermenting_jar{inventory:{Size:10,Items:[{Slot:0,id:"minecraft:diamond",Count:3b},{Slot:7,id:"minecraft:emerald",Count:2b}]}}
+> say VTD91 creative break
+> pbot break vtd91 287044 -60 31004
+sleep 1
+> cdevtest items 287044 -60 31004 4
+> setblock 287058 -60 31026 vintagedelight:fermenting_jar{inventory:{Size:10,Items:[{Slot:0,id:"minecraft:diamond",Count:3b},{Slot:7,id:"minecraft:emerald",Count:2b}]}}
+> say VTD91 TNT
+> summon minecraft:tnt 287059.5 -60 31026.5 {Fuse:5}
+sleep 3
+> cdevtest entities 287058 -61 31026 8 type=minecraft:item nbt
+> cdevtest items 287058 -61 31026 8
+# the contents lie loose exactly twice: creative break and TNT
+count verb=items .*minecraft:diamond:3\b == 2
+count verb=items .*minecraft:emerald:2\b == 2
+reject verb=items .*minecraft:(diamond:([12]|[4-9])|emerald:(1|[3-9]))\b
+count verb=entities type=minecraft:item (?=.*fermenting_jar)(?=.*minecraft:diamond)(?=.*minecraft:emerald) == 1
+> gamemode survival vtd91
+> pbot remove vtd91
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## FO-82 | Cow milk runs out: a bucket and two bottles, the third refused, a bucket again after 65 s; the same for a wooden bucket and a Deployer
+@group A
+@commands one cow milked by hand with a bucket, three bottles and a wooden bucket, then again after 1300 ticks; a mooshroom and a goat with two buckets each; two Deployers with 8 buckets over a cow for 500 ticks
+@pass bucket and two bottles fill, the third bottle and the wooden bucket are refused and stay empty in the hand; after the wait the wooden bucket fills; the mooshroom refuses its second bucket, the goat does not; each Deployer has filled one bucket and its cow holds 500 mB
+@fails CowMilk.onMilk, [cow_milk] in creativedelight-common.toml, hearthandharvest-common.toml bottleMilking. No milk bucket at all in a Deployer: the zpwg9c rig (cow two below the Deployer)
+@from test lines 18 and 19 of step4b_results.md
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm
+pace 0.3
+> gamerule doMobSpawning false
+> weather clear 1000000
+> forceload add 287064 31000 287095 31031
+sleep 3
+> pbot spawn fo82 287072.5 -60 31008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to fo82 30
+> clear fo82
+> effect clear fo82
+> pbot pickup fo82 off
+> summon minecraft:cow 287072.5 -60 31010.5 {NoAI:1b,Age:0,PersistenceRequired:1b,Tags:["fo82a"]}
+> summon minecraft:mooshroom 287076.5 -60 31010.5 {NoAI:1b,Age:0,PersistenceRequired:1b,Tags:["fo82m"]}
+> summon minecraft:goat 287080.5 -60 31010.5 {NoAI:1b,Age:0,PersistenceRequired:1b,Tags:["fo82g"]}
+sleep 1
+> say FO82 bucket, three bottles
+> pbot hold fo82 minecraft:bucket 1
+> pbot interact fo82 @e[tag=fo82a,limit=1]
+expect verb=pbot\.interact bot=fo82 .*held_after=minecraft:milk_bucket\*1
+> pbot hold fo82 minecraft:glass_bottle 3
+> pbot interact fo82 @e[tag=fo82a,limit=1]
+> pbot interact fo82 @e[tag=fo82a,limit=1]
+> pbot interact fo82 @e[tag=fo82a,limit=1]
+expect verb=pbot\.interact bot=fo82 .*held_after=minecraft:glass_bottle\*2
+count verb=pbot\.interact bot=fo82 .*held_after=minecraft:glass_bottle\*1 == 2
+expect verb=pbot\.interact bot=fo82 .*result=FAIL held_after=minecraft:glass_bottle\*1
+> clear fo82 farmersdelight:milk_bottle 0
+expect Found 2 matching items on player fo82
+> pbot hold fo82 creativedelight:wooden_bucket 1
+> pbot interact fo82 @e[tag=fo82a,limit=1]
+expect verb=pbot\.interact bot=fo82 .*result=FAIL held_after=creativedelight:wooden_bucket\*1
+> cdevtest tickwarp 1300
+waitlog verb=tickwarp .*end=done 120
+> pbot interact fo82 @e[tag=fo82a,limit=1]
+expect verb=pbot\.interact bot=fo82 .*held_after=creativedelight:wooden_milk_bucket\*1
+# a mooshroom has the same store, a goat none
+> pbot hold fo82 minecraft:bucket 1
+> pbot interact fo82 @e[tag=fo82m,limit=1]
+> pbot hold fo82 minecraft:bucket 1
+> pbot interact fo82 @e[tag=fo82m,limit=1]
+count verb=pbot\.interact bot=fo82 .*result=FAIL held_after=minecraft:bucket\*1 == 1
+> clear fo82
+> pbot hold fo82 minecraft:bucket 1
+> pbot interact fo82 @e[tag=fo82g,limit=1]
+> pbot hold fo82 minecraft:bucket 1
+> pbot interact fo82 @e[tag=fo82g,limit=1]
+# 1 cow, 1 mooshroom, 2 goat; a refused bucket would make it 3
+count verb=pbot\.interact bot=fo82 .*held_after=minecraft:milk_bucket\*1 == 4
+# two Deployers with 8 buckets each, run for 500 ticks: a second milking needs 625 more
+> summon minecraft:cow 287070.5 -60 31024.5 {NoAI:1b,Age:0,PersistenceRequired:1b,Tags:["fo82d1"]}
+> summon minecraft:cow 287084.5 -60 31024.5 {NoAI:1b,Age:0,PersistenceRequired:1b,Tags:["fo82d2"]}
+> zpwg9c deployer 287070 -58 31024 minecraft:bucket 8
+> zpwg9c deployer 287084 -58 31024 creativedelight:wooden_bucket 8
+sleep 3
+> cdevtest tickwarp 440
+waitlog verb=tickwarp .*end=done 120
+> cdevtest be 287070 -58 31024
+> cdevtest be 287084 -58 31024
+> data get entity @e[tag=fo82d1,limit=1] ForgeData
+> data get entity @e[tag=fo82d2,limit=1] ForgeData
+expect verb=be be=create:deployer .*minecraft:milk_bucket
+expect verb=be be=create:deployer .*creativedelight:wooden_milk_bucket
+reject verb=be be=create:deployer .*milk_bucket.*milk_bucket
+reject verb=be be=create:deployer .*Count:([2-9]|\d\d)b[^{}]*milk_bucket
+count has the following entity data: .*"creativedelight:milk".*mb: ?500\b == 2
+> fill 287068 -59 31020 287086 -56 31026 minecraft:air
+> kill @e[tag=fo82d1]
+> kill @e[tag=fo82d2]
+> kill @e[tag=fo82a]
+> kill @e[tag=fo82m]
+> kill @e[tag=fo82g]
+> pbot remove fo82
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## HNH-103 | Stomping Basin: three landings in iron press 4 recipes, without armor 3; a placed Grapevine Pot still works and gives its grapes back
+@group A
+@commands two basins with 20 sweet berries, three landings each by an armor stand in full iron and one without; a filled Grapevine Pot landed on five times, tapped once with a wine bottle and broken; a second broken unpressed
+@pass 2000 and 1500 mB of juice; the pot reaches stage 6, one bottle of juice leaves 9 grapes; broken they give 9 and 12 red grapes and one pot or basin item each; the pot has no recipe
+@fails StompForce, StompingBasinBlockEntity.tryProcess; GrapevinePotBlock.onRemove (Creative Brewing: needs the step 6 jar, else no grapes). The pot not at stage 6: the bot did not fall (rig)
+@from test lines 21 and 22 of step4b_results.md (B83)
+@code development/creativeDelight/members/hearth/src/main/java development/creativeBrewing/members/vinery
+pace 0.4
+> gamerule doMobSpawning false
+> weather clear 1000000
+> forceload add 287096 31000 287127 31031
+sleep 3
+shell grep -qE "^\s*stompingBasinHeavyArmor = 11\b" config/hearthandharvest-common.toml && grep -qE "^\s*stompingBasinHeavyBonus = 34\b" config/hearthandharvest-common.toml
+> setblock 287100 -60 31006 hearthandharvest:stomping_basin[facing=north]
+> setblock 287116 -60 31006 hearthandharvest:stomping_basin[facing=north]
+> zhh2 insert 287100 -60 31006 minecraft:sweet_berries 20 up
+> zhh2 insert 287116 -60 31006 minecraft:sweet_berries 20 up
+> summon minecraft:armor_stand 287100.5 -59.9 31006.5 {NoGravity:1b,Tags:["hnh103a"],ArmorItems:[{id:"minecraft:iron_boots",Count:1b},{id:"minecraft:iron_leggings",Count:1b},{id:"minecraft:iron_chestplate",Count:1b},{id:"minecraft:iron_helmet",Count:1b}]}
+> summon minecraft:armor_stand 287116.5 -59.9 31006.5 {NoGravity:1b,Tags:["hnh103b"]}
+sleep 1
+> attribute @e[tag=hnh103a,limit=1] minecraft:generic.armor get
+expect Value of attribute .* is 15\.0
+repeat 3
+> zhh2 stomp 287100 -60 31006
+> zhh2 stomp 287116 -60 31006
+sleep 1
+end
+> cdevtest tank 287100 -60 31006
+> cdevtest tank 287116 -60 31006
+count verb=tank tanks=1 fluids=0:hearthandharvest:sweet_berry_juice\*2000/8000\b == 1
+count verb=tank tanks=1 fluids=0:hearthandharvest:sweet_berry_juice\*1500/8000\b == 1
+> kill @e[tag=hnh103a]
+> kill @e[tag=hnh103b]
+# a PLACED pot stays a pot: four real landings press it, a wine bottle takes 3 grapes' juice, broken it gives the other 9 back
+> pbot spawn hnh103 287108.5 -60 31022.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to hnh103 30
+> clear hnh103
+> effect clear hnh103
+> pbot pickup hnh103 off
+> setblock 287100 -60 31020 vinery:grapevine_pot[stage=3,storage=12,type=red]
+> setblock 287104 -60 31020 vinery:grapevine_pot[stage=3,storage=12,type=red]
+sleep 1
+repeat 5
+> tp hnh103 287100.5 -58.4 31020.5
+sleep 2
+end
+> tp hnh103 287108.5 -60 31022.5
+> cdevtest state 287100 -60 31020
+expect verb=state pos=287100,-60,31020 state="?vinery:grapevine_pot\[(?=[^\]]*stage=6\b)(?=[^\]]*storage.12\b)
+> cdevtest use 287100 -60 31020 as=hnh103 face=up held=vinery:wine_bottle*1 hand=main
+expect verb=use main=vinery:red_grapejuice_wine_bottle\*1 .*storage.9\b
+> cdevtest break 287100 -60 31020 as=hnh103
+> cdevtest break 287104 -60 31020 as=hnh103
+count verb=break drops=\S*vinery:red_grape:9\b == 1
+count verb=break drops=\S*vinery:red_grape:12\b == 1
+count verb=break drops=\S*(vinery:grapevine_pot|hearthandharvest:stomping_basin):1\b == 2
+> cdevtest makes vinery:grapevine_pot
+expect verb=makes item=vinery:grapevine_pot n=0
+> pbot remove hnh103
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## KT-38 | Cherry and blossom racks and baskets, the cherry composter and five new basins: made, placed, dropped; the basins skewer beef
+@group A
+@commands seven crafts; the seven blocks placed by a bot and broken; the stonecutter recipes of five logs and oak; on each basin 2 beef, a stick with cabbage in the off hand, 2 cod, then broken
+@pass every craft gives its block, every block drops itself once; each log makes 2 of its own basin and the oak tray but no oak basin; each basin makes a raw beef skewer and drops itself with the cod
+@fails kitchen.js, composters.js, barbequesdelight/recipes.js, RackWoods, BBQBlocks. A log id unknown to `uses`: correct the id (batch fault)
+@from test lines 8 to 10 of step4b_results.md
+@absent creativedelight:blossom_spice_rack creativedelight:blossom_tool_rack creativedelight:blossom_fruit_basket creativedelight:cherry_spice_rack creativedelight:cherry_tool_rack creativedelight:cherry_fruit_basket creativedelight:cherry_composter barbequesdelight:ancient_basin barbequesdelight:azalea_basin barbequesdelight:blossom_basin barbequesdelight:twisted_basin barbequesdelight:cherry_basin (new in step 4b, not in the registry dump yet)
+@code development/creativeDelight/members/barbeques/src/main/java kubejs/data/creativedelight/kubejs/cookingforblockheads kubejs/data/creativedelight/kubejs/barbequesdelight
+pace 0.4
+> gamerule doMobSpawning false
+> weather clear 1000000
+> forceload add 287128 31000 287159 31031
+sleep 3
+> pbot spawn kt38 287144.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to kt38 30
+> clear kt38
+> effect clear kt38
+> pbot pickup kt38 off
+> zc3 craft kt38 quark:blossom_planks_slab|quark:blossom_planks_slab|-|-|-|-|-|-|-
+expect \[c3\] craft: recipe \S+ -> 1 creativedelight:blossom_spice_rack\b
+> zc3 craft kt38 quark:blossom_planks_slab|quark:blossom_planks_slab|quark:blossom_planks_slab|minecraft:iron_nugget|-|minecraft:iron_nugget|-|-|-
+expect \[c3\] craft: recipe \S+ -> 1 creativedelight:blossom_tool_rack\b
+> zc3 craft kt38 quark:blossom_planks_slab|minecraft:oak_pressure_plate|quark:blossom_planks_slab|-|-|-|-|-|-
+expect \[c3\] craft: recipe \S+ -> 1 creativedelight:blossom_fruit_basket\b
+> zc3 craft kt38 vinery:cherry_slab|vinery:cherry_slab|-|-|-|-|-|-|-
+expect \[c3\] craft: recipe \S+ -> 1 creativedelight:cherry_spice_rack\b
+> zc3 craft kt38 vinery:cherry_slab|vinery:cherry_slab|vinery:cherry_slab|minecraft:iron_nugget|-|minecraft:iron_nugget|-|-|-
+expect \[c3\] craft: recipe \S+ -> 1 creativedelight:cherry_tool_rack\b
+> zc3 craft kt38 vinery:cherry_slab|minecraft:oak_pressure_plate|vinery:cherry_slab|-|-|-|-|-|-
+expect \[c3\] craft: recipe \S+ -> 1 creativedelight:cherry_fruit_basket\b
+> zc3 craft kt38 vinery:cherry_slab|-|vinery:cherry_slab|vinery:cherry_slab|-|vinery:cherry_slab|vinery:cherry_slab|vinery:cherry_slab|vinery:cherry_slab
+expect \[c3\] craft: recipe \S+ -> 1 creativedelight:cherry_composter\b
+# placed by hand on a wall or the ground, then broken: the drop proves both
+> fill 287130 -60 31006 287152 -58 31006 minecraft:stone
+> cdevtest use 287131 -59 31006 as=kt38 face=north held=creativedelight:blossom_spice_rack*1 hand=main
+> cdevtest break 287131 -59 31005 as=kt38
+expect verb=break drops=creativedelight:blossom_spice_rack:1 stacks=1\b
+> cdevtest use 287134 -59 31006 as=kt38 face=north held=creativedelight:blossom_tool_rack*1 hand=main
+> cdevtest break 287134 -59 31005 as=kt38
+expect verb=break drops=creativedelight:blossom_tool_rack:1 stacks=1\b
+> cdevtest use 287137 -59 31006 as=kt38 face=north held=creativedelight:cherry_spice_rack*1 hand=main
+> cdevtest break 287137 -59 31005 as=kt38
+expect verb=break drops=creativedelight:cherry_spice_rack:1 stacks=1\b
+> cdevtest use 287140 -59 31006 as=kt38 face=north held=creativedelight:cherry_tool_rack*1 hand=main
+> cdevtest break 287140 -59 31005 as=kt38
+expect verb=break drops=creativedelight:cherry_tool_rack:1 stacks=1\b
+> cdevtest use 287143 -61 31003 as=kt38 face=up held=creativedelight:blossom_fruit_basket*1 hand=main
+> cdevtest break 287143 -60 31003 as=kt38
+expect verb=break drops=creativedelight:blossom_fruit_basket:1 stacks=1\b
+> cdevtest use 287146 -61 31003 as=kt38 face=up held=creativedelight:cherry_fruit_basket*1 hand=main
+> cdevtest break 287146 -60 31003 as=kt38
+expect verb=break drops=creativedelight:cherry_fruit_basket:1 stacks=1\b
+> cdevtest use 287149 -61 31003 as=kt38 face=up held=creativedelight:cherry_composter*1 hand=main
+> cdevtest break 287149 -60 31003 as=kt38
+expect verb=break drops=creativedelight:cherry_composter:1 stacks=1\b
+# stonecutter: own basin and the oak tray, no oak basin
+> cdevtest rdetail creativedelight:stonecutting/bbq_ancient_basin_from_logs
+expect verb=rdetail id=creativedelight:stonecutting/bbq_ancient_basin_from_logs serializer=minecraft:stonecutting result=barbequesdelight:ancient_basin\*2\b
+> cdevtest uses quark:ancient_log
+expect verb=uses id=creativedelight:stonecutting/bbq_ancient_basin_from_logs\b
+> cdevtest rdetail creativedelight:stonecutting/bbq_azalea_basin_from_logs
+expect verb=rdetail id=creativedelight:stonecutting/bbq_azalea_basin_from_logs serializer=minecraft:stonecutting result=barbequesdelight:azalea_basin\*2\b
+> cdevtest uses quark:azalea_log
+expect verb=uses id=creativedelight:stonecutting/bbq_azalea_basin_from_logs\b
+> cdevtest rdetail creativedelight:stonecutting/bbq_blossom_basin_from_logs
+expect verb=rdetail id=creativedelight:stonecutting/bbq_blossom_basin_from_logs serializer=minecraft:stonecutting result=barbequesdelight:blossom_basin\*2\b
+> cdevtest uses quark:blossom_log
+expect verb=uses id=creativedelight:stonecutting/bbq_blossom_basin_from_logs\b
+> cdevtest rdetail creativedelight:stonecutting/bbq_twisted_basin_from_logs
+expect verb=rdetail id=creativedelight:stonecutting/bbq_twisted_basin_from_logs serializer=minecraft:stonecutting result=barbequesdelight:twisted_basin\*2\b
+> cdevtest uses architects_palette:twisted_log
+expect verb=uses id=creativedelight:stonecutting/bbq_twisted_basin_from_logs\b
+> cdevtest rdetail creativedelight:stonecutting/bbq_cherry_basin_from_logs
+expect verb=rdetail id=creativedelight:stonecutting/bbq_cherry_basin_from_logs serializer=minecraft:stonecutting result=barbequesdelight:cherry_basin\*2\b
+> cdevtest uses vinery:cherry_log
+expect verb=uses id=creativedelight:stonecutting/bbq_cherry_basin_from_logs\b
+count verb=uses id=creativedelight:stonecutting/bbq_oak_tray_from_logs == 5
+reject verb=uses id=creativedelight:stonecutting/bbq_oak_basin_from_logs
+> cdevtest rdetail creativedelight:stonecutting/bbq_oak_basin_from_logs
+expect verb=rdetail id=creativedelight:stonecutting/bbq_oak_basin_from_logs serializer=minecraft:stonecutting result=barbequesdelight:basin\*2\b.*minecraft:oak_log
+# each basin: beef in, a skewer made, cod in, broken
+> setblock 287131 -60 31024 barbequesdelight:ancient_basin[facing=north]
+> clear kt38
+> cdevtest use 287131 -60 31024 as=kt38 hit=0.75,0.2,0.5 face=up held=minecraft:beef*2 hand=main
+> pbot hold kt38 minecraft:stick 1
+> item replace entity kt38 weapon.offhand with farmersdelight:cabbage 2
+> cdevtest use 287131 -60 31024 as=kt38 hit=0.75,0.2,0.5 face=up hand=both
+> pbot inv kt38 get
+> clear kt38
+> cdevtest use 287131 -60 31024 as=kt38 hit=0.75,0.2,0.5 face=up held=minecraft:cod*2 hand=main
+> cdevtest break 287131 -60 31024 as=kt38
+expect verb=break drops=(?=\S*barbequesdelight:ancient_basin:1\b)(?=\S*minecraft:cod:2\b)\S+ stacks=2\b
+> setblock 287135 -60 31024 barbequesdelight:azalea_basin[facing=north]
+> clear kt38
+> cdevtest use 287135 -60 31024 as=kt38 hit=0.75,0.2,0.5 face=up held=minecraft:beef*2 hand=main
+> pbot hold kt38 minecraft:stick 1
+> item replace entity kt38 weapon.offhand with farmersdelight:cabbage 2
+> cdevtest use 287135 -60 31024 as=kt38 hit=0.75,0.2,0.5 face=up hand=both
+> pbot inv kt38 get
+> clear kt38
+> cdevtest use 287135 -60 31024 as=kt38 hit=0.75,0.2,0.5 face=up held=minecraft:cod*2 hand=main
+> cdevtest break 287135 -60 31024 as=kt38
+expect verb=break drops=(?=\S*barbequesdelight:azalea_basin:1\b)(?=\S*minecraft:cod:2\b)\S+ stacks=2\b
+> setblock 287139 -60 31024 barbequesdelight:blossom_basin[facing=north]
+> clear kt38
+> cdevtest use 287139 -60 31024 as=kt38 hit=0.75,0.2,0.5 face=up held=minecraft:beef*2 hand=main
+> pbot hold kt38 minecraft:stick 1
+> item replace entity kt38 weapon.offhand with farmersdelight:cabbage 2
+> cdevtest use 287139 -60 31024 as=kt38 hit=0.75,0.2,0.5 face=up hand=both
+> pbot inv kt38 get
+> clear kt38
+> cdevtest use 287139 -60 31024 as=kt38 hit=0.75,0.2,0.5 face=up held=minecraft:cod*2 hand=main
+> cdevtest break 287139 -60 31024 as=kt38
+expect verb=break drops=(?=\S*barbequesdelight:blossom_basin:1\b)(?=\S*minecraft:cod:2\b)\S+ stacks=2\b
+> setblock 287143 -60 31024 barbequesdelight:twisted_basin[facing=north]
+> clear kt38
+> cdevtest use 287143 -60 31024 as=kt38 hit=0.75,0.2,0.5 face=up held=minecraft:beef*2 hand=main
+> pbot hold kt38 minecraft:stick 1
+> item replace entity kt38 weapon.offhand with farmersdelight:cabbage 2
+> cdevtest use 287143 -60 31024 as=kt38 hit=0.75,0.2,0.5 face=up hand=both
+> pbot inv kt38 get
+> clear kt38
+> cdevtest use 287143 -60 31024 as=kt38 hit=0.75,0.2,0.5 face=up held=minecraft:cod*2 hand=main
+> cdevtest break 287143 -60 31024 as=kt38
+expect verb=break drops=(?=\S*barbequesdelight:twisted_basin:1\b)(?=\S*minecraft:cod:2\b)\S+ stacks=2\b
+> setblock 287147 -60 31024 barbequesdelight:cherry_basin[facing=north]
+> clear kt38
+> cdevtest use 287147 -60 31024 as=kt38 hit=0.75,0.2,0.5 face=up held=minecraft:beef*2 hand=main
+> pbot hold kt38 minecraft:stick 1
+> item replace entity kt38 weapon.offhand with farmersdelight:cabbage 2
+> cdevtest use 287147 -60 31024 as=kt38 hit=0.75,0.2,0.5 face=up hand=both
+> pbot inv kt38 get
+> clear kt38
+> cdevtest use 287147 -60 31024 as=kt38 hit=0.75,0.2,0.5 face=up held=minecraft:cod*2 hand=main
+> cdevtest break 287147 -60 31024 as=kt38
+expect verb=break drops=(?=\S*barbequesdelight:cherry_basin:1\b)(?=\S*minecraft:cod:2\b)\S+ stacks=2\b
+count verb=pbot\.inv bot=kt38 slot=\d+ item=barbequesdelight:raw_beef_skewer == 5
+> pbot remove kt38
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## OV-44 | The Oven cooks a food on its own like a smoker; not with a second food, not on a baking sheet
+@group A
+@commands four ovens over lit campfires for 400 ticks: one raw beef; beef and cod; beef with a baking sheet; three potatoes
+@pass the lone beef is cooked and the potatoes bake one by one; the other two ovens still hold raw beef
+@fails OvenBlockEntity smoking recipe lookup, [cooking] ovenSmoking. Nothing cooked anywhere: no heat under the ovens (rig)
+@from test line 23 of step4b_results.md
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/oven
+pace 0.4
+> gamerule doMobSpawning false
+> weather clear 1000000
+> forceload add 287160 31000 287191 31031
+sleep 3
+shell grep -qE "^\s*ovenSmoking = true\b" config/creativedelight-common.toml
+> setblock 287164 -60 31008 minecraft:campfire[lit=true]
+> setblock 287164 -59 31008 creativedelight:oven[facing=north]{Inventory:{Items:[{Slot:0,id:"minecraft:beef",Count:1b}]}}
+> setblock 287168 -60 31008 minecraft:campfire[lit=true]
+> setblock 287168 -59 31008 creativedelight:oven[facing=north]{Inventory:{Items:[{Slot:0,id:"minecraft:beef",Count:1b},{Slot:1,id:"minecraft:cod",Count:1b}]}}
+> setblock 287172 -60 31008 minecraft:campfire[lit=true]
+> setblock 287172 -59 31008 creativedelight:oven[facing=north]{Inventory:{Items:[{Slot:0,id:"minecraft:beef",Count:1b},{Slot:6,id:"creativedelight:baking_sheet",Count:1b}]}}
+> setblock 287176 -60 31008 minecraft:campfire[lit=true]
+> setblock 287176 -59 31008 creativedelight:oven[facing=north]{Inventory:{Items:[{Slot:0,id:"minecraft:potato",Count:3b}]}}
+sleep 2
+> cdevtest tickwarp 400
+waitlog verb=tickwarp .*end=done 60
+> say OV44 beef alone
+> cdevtest inv 287164 -59 31008
+count verb=inv slot=9 item=minecraft:cooked_beef\*1\b == 1
+> say OV44 beef and cod
+> cdevtest inv 287168 -59 31008
+> say OV44 beef on a sheet
+> cdevtest inv 287172 -59 31008
+count verb=inv slot=0 item=minecraft:beef\*1\b == 2
+expect verb=inv slot=1 item=minecraft:cod\*1\b
+expect verb=inv slot=6 item=creativedelight:baking_sheet\*1\b
+> say OV44 three potatoes
+> cdevtest inv 287176 -59 31008
+expect verb=inv slot=9 item=minecraft:baked_potato\*[1-3]\b
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## FO-83 | Red mushroom and warped cheese: fermented, ripened, cut into 4 wedges, 4 wedges make a wheel
+@group A
+@commands an unripe wheel of each given 300 random ticks, cut four times with a knife; unripe and whole wheels broken; the 2x2 craft; cutting, pouring and fermenting recipes; a Keg with milk, two red mushrooms and sugar beside a campfire
+@pass each ripens to a whole wheel, gives 4 wedges and is gone; broken wheels drop themselves; four wedges craft a wheel; the Keg ends with 1000 mB of red mushroom cheese
+@fails UnripeCheeseWheelBlock, CheeseWheelBlock, brewinandchewin/cheeses.js. `recipe=none` in the Keg: its heat (a campfire must give step 4) or the slots (rig)
+@from test line 25 of step4b_results.md
+@absent creativedelight:red_mushroom_cheese_wheel creativedelight:red_mushroom_cheese_wedge creativedelight:unripe_red_mushroom_cheese_wheel creativedelight:warped_cheese_wheel creativedelight:warped_cheese_wedge creativedelight:unripe_warped_cheese_wheel creativedelight:red_mushroom_cheese (new in step 4b, not in the registry dump yet)
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/cheese kubejs/data/creativedelight/kubejs/brewinandchewin
+pace 0.4
+> gamerule doMobSpawning false
+> weather clear 1000000
+> forceload add 287192 31000 287223 31031
+sleep 3
+> pbot spawn fo83 287208.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to fo83 30
+> clear fo83
+> effect clear fo83
+> pbot pickup fo83 off
+> setblock 287196 -60 31006 creativedelight:unripe_red_mushroom_cheese_wheel[age=0]
+> cdevtest randomtick 287196 -60 31006 287196 -60 31006 300
+> cdevtest state 287196 -60 31006
+expect verb=state pos=287196,-60,31006 state="?creativedelight:red_mushroom_cheese_wheel\[servings=3\]
+repeat 4
+> cdevtest use 287196 -60 31006 as=fo83 face=up held=farmersdelight:flint_knife hand=main
+end
+sleep 1
+> cdevtest state 287196 -60 31006
+> cdevtest items 287196 -60 31006 3
+expect verb=items items=creativedelight:red_mushroom_cheese_wedge:4(\s|$)
+> setblock 287196 -60 31006 creativedelight:unripe_red_mushroom_cheese_wheel[age=1]
+> cdevtest break 287196 -60 31006 as=fo83
+expect verb=break drops=creativedelight:unripe_red_mushroom_cheese_wheel:1(\s|$)
+> setblock 287196 -60 31006 creativedelight:red_mushroom_cheese_wheel[servings=3]
+> cdevtest break 287196 -60 31006 as=fo83 held=minecraft:stick
+expect verb=break drops=creativedelight:red_mushroom_cheese_wheel:1(\s|$)
+> zc3 craft fo83 creativedelight:red_mushroom_cheese_wedge|creativedelight:red_mushroom_cheese_wedge|-|creativedelight:red_mushroom_cheese_wedge|creativedelight:red_mushroom_cheese_wedge|-|-|-|-
+expect \[c3\] craft: recipe \S+ -> 1 creativedelight:red_mushroom_cheese_wheel\b
+> cdevtest makes creativedelight:red_mushroom_cheese_wedge
+expect verb=makes id=\S+ result=creativedelight:red_mushroom_cheese_wedge\*4 serializer=farmersdelight:cutting
+> cdevtest makes creativedelight:unripe_red_mushroom_cheese_wheel
+expect verb=makes id=\S+ result=creativedelight:unripe_red_mushroom_cheese_wheel\*1 serializer=brewinandchewin:\S*pouring
+> cdevtest rdetail red_mushroom_cheese_from_milk
+expect verb=rdetail id=\S*red_mushroom_cheese_from_milk serializer=brewinandchewin:\S*ferment
+> setblock 287200 -60 31006 creativedelight:unripe_warped_cheese_wheel[age=0]
+> cdevtest randomtick 287200 -60 31006 287200 -60 31006 300
+> cdevtest state 287200 -60 31006
+expect verb=state pos=287200,-60,31006 state="?creativedelight:warped_cheese_wheel\[servings=3\]
+repeat 4
+> cdevtest use 287200 -60 31006 as=fo83 face=up held=farmersdelight:flint_knife hand=main
+end
+sleep 1
+> cdevtest state 287200 -60 31006
+> cdevtest items 287200 -60 31006 3
+expect verb=items items=creativedelight:warped_cheese_wedge:4(\s|$)
+> setblock 287200 -60 31006 creativedelight:unripe_warped_cheese_wheel[age=1]
+> cdevtest break 287200 -60 31006 as=fo83
+expect verb=break drops=creativedelight:unripe_warped_cheese_wheel:1(\s|$)
+> setblock 287200 -60 31006 creativedelight:warped_cheese_wheel[servings=3]
+> cdevtest break 287200 -60 31006 as=fo83 held=minecraft:stick
+expect verb=break drops=creativedelight:warped_cheese_wheel:1(\s|$)
+> zc3 craft fo83 creativedelight:warped_cheese_wedge|creativedelight:warped_cheese_wedge|-|creativedelight:warped_cheese_wedge|creativedelight:warped_cheese_wedge|-|-|-|-
+expect \[c3\] craft: recipe \S+ -> 1 creativedelight:warped_cheese_wheel\b
+> cdevtest makes creativedelight:warped_cheese_wedge
+expect verb=makes id=\S+ result=creativedelight:warped_cheese_wedge\*4 serializer=farmersdelight:cutting
+> cdevtest makes creativedelight:unripe_warped_cheese_wheel
+expect verb=makes id=\S+ result=creativedelight:unripe_warped_cheese_wheel\*1 serializer=brewinandchewin:\S*pouring
+> cdevtest rdetail warped_cheese_from_milk
+expect verb=rdetail id=\S*warped_cheese_from_milk serializer=brewinandchewin:\S*ferment
+count verb=state pos=\S+ state=\"?minecraft:air == 2
+# the Keg really ferments the red mushroom cheese, beside a lit campfire (step 4)
+> setblock 287212 -60 31006 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:milk",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:red_mushroom",Count:1b},{Slot:1,id:"minecraft:red_mushroom",Count:1b},{Slot:2,id:"minecraft:sugar",Count:1b}]}}
+> setblock 287213 -60 31006 minecraft:campfire[lit=true]
+sleep 6
+> cdevtest keg 287212 -60 31006
+expect verb=keg pos=\S+ .*recipe=\S*red_mushroom_cheese_from_milk
+> cdevtest tickwarp 26000
+waitlog verb=tickwarp .*end=done 900
+> cdevtest keg 287212 -60 31006
+> cdevtest tank 287212 -60 31006
+expect verb=tank .*creativedelight:red_mushroom_cheese\*1000\b
+> pbot remove fo83
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## MG-70 | Merged in step 4b: guardian patty and soup, Dragon Egg Shell Knife, Golden Melon Slice and its can, Grapevine Pot item
+@group A
+@commands a chest with the 6 old ids (the knife enchanted, named and worn), a bot with two of them and one in its ender chest, one dropped stack; `/ccswap items`; all read
+@pass guardian fillet, bowl of guardian soup, Netherite Knife with its enchantment, name and wear, glistering melon slice, its can and the Stomping Basin, each with the old count
+@fails merges_*.json under creativedelight/swaps, ItemMerges. The old world path without the command is SWP-23
+@from test lines 16 and 22 of step4b_results.md
+@code development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap/ItemMerges.java
+pace 0.4
+> gamerule doMobSpawning false
+> weather clear 1000000
+> forceload add 287224 31000 287255 31031
+sleep 3
+> pbot spawn mg70 287240.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to mg70 30
+> clear mg70
+> effect clear mg70
+> pbot pickup mg70 off
+> setblock 287228 -60 31004 minecraft:chest{Items:[{Slot:0b,id:"hostiledelight:guardianpatty",Count:3b},{Slot:1b,id:"hostiledelight:guardiansoup",Count:2b},{Slot:2b,id:"ends_delight:dragon_egg_shell_knife",Count:1b,tag:{Damage:40,Enchantments:[{id:"minecraft:sharpness",lvl:3s}],display:{Name:'{"text":"Shelly"}'}}},{Slot:3b,id:"goldenfood:golden_melon_slice",Count:5b},{Slot:4b,id:"creativedelight:canned_golden_melon_slice",Count:4b},{Slot:5b,id:"vinery:grapevine_pot",Count:6b}]}
+> summon minecraft:item 287234.5 -60 31010.5 {Item:{id:"goldenfood:golden_melon_slice",Count:7b},PickupDelay:32767,Age:-32768}
+> pbot inv mg70 set 0 vinery:grapevine_pot 2
+> pbot inv mg70 set 1 hostiledelight:guardianpatty 4
+> item replace entity mg70 enderchest.0 with goldenfood:golden_melon_slice 9
+> ccswap items
+sleep 3
+> cdevtest inv 287228 -60 31004
+expect verb=inv slot=0 item=hostiledelight:guardianfillet\*3\b
+expect verb=inv slot=1 item=oceansdelight:bowl_of_guardian_soup\*2\b
+expect verb=inv slot=2 item=farmersdelight:netherite_knife\*1\b
+expect verb=inv slot=3 item=minecraft:glistering_melon_slice\*5\b
+expect verb=inv slot=4 item=creativedelight:canned_glistering_melon_slice\*4\b
+expect verb=inv slot=5 item=hearthandharvest:stomping_basin\*6\b
+> data get block 287228 -60 31004 Items[2]
+expect has the following block data: (?=.*netherite_knife)(?=.*sharpness)(?=.*Shelly)(?=.*Damage: 40)
+> cdevtest items 287234 -60 31010 3 keep
+expect verb=items items=minecraft:glistering_melon_slice:7(\s|$)
+> pbot inv mg70 get
+expect verb=pbot\.inv bot=mg70 slot=0 item=hearthandharvest:stomping_basin\*2\b
+expect verb=pbot\.inv bot=mg70 slot=1 item=hostiledelight:guardianfillet\*4\b
+> data get entity mg70 EnderItems
+expect has the following entity data: (?=.*minecraft:glistering_melon_slice)(?=.*Count: 9b)
+> pbot remove mg70
+> kill @e[type=minecraft:item,x=287224,y=-64,z=31000,dx=31,dy=20,dz=31]
+> setblock 287228 -60 31004 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## RC-202 | Recipes of step 4b: removed ids, Hostile Delight, Golden Melon Slice, knife, breads from the Oven, pie assemblies
+@group A
+@commands registry search for the 6 removed ids; `makes` of 16 foods without a recipe; the nugget ring around a melon slice; recipe details
+@pass no removed id is registered; the 16 have no recipe; one Golden Melon Slice from the ring; every other recipe as named in the checks
+@fails hostiledelight/recipes.js, goldenfood/golden.js, ends_delight/recipes.js, creativedelight/baking.js, cd_food.js pieAssemble; ChunkwichRemovedMixin
+@from test lines 15, 17 and 24 of step4b_results.md
+@code kubejs/data/creativedelight/kubejs/hostiledelight kubejs/data/creativedelight/kubejs/goldenfood kubejs/data/creativedelight/kubejs/creativedelight
+pace 0.4
+> gamerule doMobSpawning false
+> weather clear 1000000
+> forceload add 287256 31000 287287 31031
+sleep 3
+> pbot spawn rc202 287272.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to rc202 30
+> clear rc202
+> effect clear rc202
+> pbot pickup rc202 off
+pace 0.2
+> cdevtest reg item ^(delightful:chunkwich|barbequesdelight:kebab_wrap|barbequesdelight:kebab_sandwich|barbequesdelight:bibimbap|kubejs:incomplete_kebab_wrap|kubejs:incomplete_kebab_sandwich)$
+expect verb=reg kind=item regex=\S+ n=0\b
+> cdevtest makes hostiledelight:guardianburger
+> cdevtest makes hostiledelight:guardiansandwich
+> cdevtest makes hostiledelight:guardiancookie
+> cdevtest makes hostiledelight:magmacookie
+> cdevtest makes hostiledelight:pearlcookie
+> cdevtest makes hostiledelight:magmajelly
+> cdevtest makes hostiledelight:soda
+> cdevtest makes hostiledelight:blazingale
+> cdevtest makes hostiledelight:marinecocktale
+> cdevtest makes hostiledelight:sunsetade
+> cdevtest makes hostiledelight:dragontonic
+> cdevtest makes hostiledelight:guardianpatty
+> cdevtest makes hostiledelight:guardiansoup
+> cdevtest makes ends_delight:dragon_egg_shell_knife
+> cdevtest makes goldenfood:golden_melon_slice
+> cdevtest makes creativedelight:canned_golden_melon_slice
+# 11 hidden Hostile Delight foods and 5 merged ids: 16 without a recipe
+count verb=makes item=\S+ n=0 == 16
+> zc3 craft rc202 minecraft:gold_nugget|minecraft:gold_nugget|minecraft:gold_nugget|minecraft:gold_nugget|minecraft:melon_slice|minecraft:gold_nugget|minecraft:gold_nugget|minecraft:gold_nugget|minecraft:gold_nugget
+expect \[c3\] craft: recipe \S+ -> 1 minecraft:glistering_melon_slice\b
+> cdevtest makes hostiledelight:ardentsauce
+expect verb=makes id=\S*blazing_sauce result=hostiledelight:ardentsauce\*1 serializer=farmersdelight:cooking
+> cdevtest makes hostiledelight:guardianroll
+count verb=makes id=\S+ result=hostiledelight:guardianroll\*2 == 2
+> cdevtest rdetail creativedelight:smithing/dragon_tooth_knife
+expect verb=rdetail id=creativedelight:smithing/dragon_tooth_knife .*farmersdelight:netherite_knife
+> cdevtest makes neapolitan:banana_bread
+expect verb=makes id=\S+ result=neapolitan:banana_bread\*1\S* serializer=creativedelight:baking
+reject verb=makes id=\S+ result=neapolitan:banana_bread\S* serializer=minecraft:crafting
+> cdevtest makes delightful:cantaloupe_bread
+> cdevtest makes farmersrespite:nether_wart_sourdough
+> cdevtest makes veggiesdelight:garlic_bread
+> cdevtest makes buzzier_bees:honey_bread
+> cdevtest makes hostiledelight:glowbread
+expect verb=makes id=\S+ result=delightful:cantaloupe_bread\*1\S* serializer=creativedelight:baking
+expect verb=makes id=\S+ result=farmersrespite:nether_wart_sourdough\*1\S* serializer=creativedelight:baking
+expect verb=makes id=\S+ result=veggiesdelight:garlic_bread\*4 serializer=creativedelight:baking
+expect verb=makes id=\S+ result=buzzier_bees:honey_bread\*\d serializer=creativedelight:baking
+expect verb=makes id=\S+ result=hostiledelight:glowbread\*\d serializer=creativedelight:baking
+# pie assemblies on the crust: output and first step; the chorus pie's second step is 250 mB, twice around
+> cdevtest rdetail creativedelight:createsequencedassembly/cherry_pie_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/cherry_pie_sequenced_assembly serializer=create:sequenced_assembly result=create_central_kitchen:cherry_pie\*1
+expect verb=rdetail id=creativedelight:createsequencedassembly/cherry_pie_sequenced_assembly part=step0 serializer=create:deploying value=\S*cherr
+> cdevtest rdetail creativedelight:createsequencedassembly/blueberry_pie_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/blueberry_pie_sequenced_assembly serializer=create:sequenced_assembly result=delightful:blueberry_pie\*1
+expect verb=rdetail id=creativedelight:createsequencedassembly/blueberry_pie_sequenced_assembly part=step0 serializer=create:deploying value=\S*blueberr
+> cdevtest rdetail creativedelight:createsequencedassembly/grape_pie_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/grape_pie_sequenced_assembly serializer=create:sequenced_assembly result=hearthandharvest:grape_pie\*1
+expect verb=rdetail id=creativedelight:createsequencedassembly/grape_pie_sequenced_assembly part=step0 serializer=create:deploying value=\S*grape
+> cdevtest rdetail creativedelight:createsequencedassembly/chorus_pie_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/chorus_pie_sequenced_assembly serializer=create:sequenced_assembly result=endersdelight:chorus_pie\*1
+expect verb=rdetail id=creativedelight:createsequencedassembly/chorus_pie_sequenced_assembly part=step0 serializer=create:deploying value=\S*minecraft:chorus_fruit
+expect verb=rdetail id=creativedelight:createsequencedassembly/chorus_pie_sequenced_assembly part=step1 serializer=create:filling .*fluids=in:\S*chorus_juice@250mB
+> cdevtest rdetail creativedelight:createsequencedassembly/enchanted_golden_melon_slice_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/enchanted_golden_melon_slice_sequenced_assembly part=fields value=ingredient:minecraft:glistering_melon_slice
+> pbot remove rc202
+look the `rdetail` lines of the chorus pie: two loops (500 mB in all). If no line names the loops, read them in JEI's Sequenced Assembly page of the pie in CQ-FO-85
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## FO-84 | After `/reload` and a server restart: mixed jars, Pickling Jar contents, a placed Grapevine Pot and a milked cow are as before
+@group A
+@commands the four set up, `/reload`, a restart, all read; the mixed jars then broken. Keep this row last: it is the only one that restarts
+@pass three jars with the salt on the apple sauce, 3 diamonds and 2 emeralds, 9 grapes, 500 mB of milk; the broken jars drop once each
+@fails MixedMasonJarBlockEntity load and save, CowMilk persistent data. The cow gone: spawn-animals is false in server.properties (batch fault)
+@from test line 14 of step4b_results.md
+@absent vintagedelight:mixed_mason_jars (new in step 4b, not in the registry dump yet)
+@code development/creativeDelight/members/vintage/src/main/java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm
+pace 0.4
+> gamerule doMobSpawning false
+> weather clear 1000000
+> forceload add 287288 31000 287319 31031
+sleep 3
+> pbot spawn fo84 287296.5 -60 31012.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to fo84 30
+> clear fo84
+> effect clear fo84
+> pbot pickup fo84 off
+> setblock 287292 -60 31004 vintagedelight:mixed_mason_jars[jars=3]{Jars:[{id:"vintagedelight:strawberry_jam_jar",Count:1b},{id:"fruitsdelight:apple_jelly",Count:1b},{id:"vintagedelight:apple_sauce_jar",Count:1b,tag:{Salted:1b}}]}
+> setblock 287296 -60 31004 vintagedelight:fermenting_jar{inventory:{Size:10,Items:[{Slot:0,id:"minecraft:diamond",Count:3b},{Slot:7,id:"minecraft:emerald",Count:2b}]}}
+> setblock 287300 -60 31004 vinery:grapevine_pot[stage=6,storage=9,type=red]
+> summon minecraft:cow 287296.5 -60 31014.5 {NoAI:1b,Age:0,PersistenceRequired:1b,Tags:["fo84"]}
+sleep 1
+> pbot hold fo84 minecraft:bucket 1
+> pbot interact fo84 @e[tag=fo84,limit=1]
+expect verb=pbot\.interact bot=fo84 .*held_after=minecraft:milk_bucket\*1
+> pbot remove fo84
+> reload
+waitlog Loaded \d+ pocket computer upgrades 300
+sleep 3
+> cdevtest be 287292 -60 31004
+restart 900
+sleep 10
+> cdevtest state 287292 -60 31004
+expect verb=state pos=287292,-60,31004 state="?vintagedelight:mixed_mason_jars\[[^\]]*jars.3\b
+> cdevtest be 287292 -60 31004
+count verb=be be=vintagedelight:\S+ nbt=(?=.*strawberry_jam_jar)(?=.*fruitsdelight:apple_jelly)(?=.*apple_sauce_jar)(?=.*Salted) == 2
+> cdevtest inv 287296 -60 31004
+expect verb=inv slot=0 item=minecraft:diamond\*3\b
+expect verb=inv slot=7 item=minecraft:emerald\*2\b
+> cdevtest state 287300 -60 31004
+expect verb=state pos=287300,-60,31004 state="?vinery:grapevine_pot\[(?=[^\]]*stage=6\b)(?=[^\]]*storage.9\b)
+> data get entity @e[tag=fo84,limit=1] ForgeData
+expect has the following entity data: .*"creativedelight:milk".*mb: ?500\b
+> kill @e[tag=fo84]
+> cdevtest break 287292 -60 31004
+expect verb=break drops=(?=\S*strawberry_jam_jar:1\b)(?=\S*apple_jelly:1\b)(?=\S*apple_sauce_jar:1\b)\S+ stacks=3\b
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

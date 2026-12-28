@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # 1.4.0 build, step 9 draft (2026-12-28): client rows for build step 4 (food), shared launch (full pack, void
-# capture world). One section per step part. Own platforms at y 119, x from 99600 in steps of 40, z 0 to 15.
+# capture world). One section per step part. Own platforms at y 119, x 99600 to 99815 in steps of 40 (99720 is f_pair.qb's), z 0 to 15.
 # No row has run.
 
 @@section 1
@@ -185,7 +185,7 @@ shot button_loop hide=hud
 do [{"click_widget": "Order: slot by slot"}, {"wait": 5}]
 do {"widgets": true, "expect": "Order: random slot"}
 do [{"screen": "close"}, {"wait": 3}]
-do [{"tooltip_text": "held", "expect": "Order: random slot"}, {"tooltip_text": "held", "expect": "Diversity: [+-]\\d+\\.\\d\\d to [+-]\\d+\\.\\d\\d"}]
+do [{"tooltip_text": "held", "expect": "Order: random slot"}, {"tooltip_text": "held", "expect": "Next: (Apple|Bread) \\(diversity [+-]\\d+\\.\\d\\d\\)"}]
 > execute if entity @s[nbt={SelectedItem:{tag:{CELunchboxOrder:"random"}}}] run say LB19 random saved
 do [{"walk": 8, "keys": "sneak use", "after": 4}, {"wait": 5}, {"screen_info": true, "expect": "FoodContainerScreen"}]
 do {"widgets": true, "expect": "Order: random slot"}
@@ -305,4 +305,199 @@ do {"tooltip_text": "fantasyfurniture:royal/oven", "expect": "Only smokes food, 
 do {"tooltip_text": "fantasyfurniture:bone/skeleton/oven", "expect": "Only smokes food, like a smoker: no smelting or baking recipes"}
 do {"tooltip_text": "fantasyfurniture:bone/wither/oven", "expect": "Only smokes food, like a smoker: no smelting or baking recipes"}
 look jei_oven: the hovered Oven has its two lines, each wrapped inside the screen
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+@@section 2
+@@title 1.4.0 step 4b: kitchen blocks, basins, cheeses, mixed jars, cow milk line, JEI pages and names
+@@family client/world/food
+@@feature creative_delight vintage_delight barbeques_delight
+@@phase client
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativedelight creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step4b_results.md
+@@code development/creativeDelight/src/main development/creativeDelight/members
+
+## KT-39 | Looks: cherry and blossom kitchen blocks, five new basins, red mushroom and warped cheese
+@group client
+@client true
+@commands all of them set in rows on one platform, three shots; the client log searched for missing models and textures
+@pass no missing model or texture for the new ids; LOOK: right wood on each, cheeses tell apart
+@fails the client-built cherry art (Vinery's planks), blockstates and models of the new blocks
+@from test lines 7, 9, 10 and 25 of step4b_results.md
+@feature creative_delight barbeques_delight
+@family client/world/food
+@absent creativedelight:blossom_spice_rack creativedelight:blossom_tool_rack creativedelight:blossom_fruit_basket creativedelight:cherry_spice_rack creativedelight:cherry_tool_rack creativedelight:cherry_fruit_basket creativedelight:cherry_composter barbequesdelight:ancient_basin barbequesdelight:azalea_basin barbequesdelight:blossom_basin barbequesdelight:twisted_basin barbequesdelight:cherry_basin creativedelight:red_mushroom_cheese_wheel creativedelight:unripe_red_mushroom_cheese_wheel creativedelight:warped_cheese_wheel creativedelight:unripe_warped_cheese_wheel (new in step 4b, not in the registry dump yet)
+@code development/creativeDelight/src/main/resources/assets development/creativeDelight/members/barbeques
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> forceload add 99760 0 99775 15
+do {"wait": 20}
+> fill 99760 120 0 99775 127 15 minecraft:air
+> fill 99760 119 0 99775 119 15 minecraft:grass_block
+> tp @s 99768.5 120 1.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+> fill 99761 120 7 99774 123 7 minecraft:smooth_stone
+> setblock 99762 122 6 creativedelight:blossom_spice_rack[facing=north]
+> setblock 99765 122 6 creativedelight:blossom_tool_rack[facing=north]
+> setblock 99768 122 6 creativedelight:cherry_spice_rack[facing=north]
+> setblock 99771 122 6 creativedelight:cherry_tool_rack[facing=north]
+> setblock 99762 120 5 creativedelight:blossom_fruit_basket
+> setblock 99764 120 5 creativedelight:cherry_fruit_basket
+> setblock 99766 120 5 creativedelight:cherry_composter[level=4]
+> setblock 99762 120 3 barbequesdelight:ancient_basin[facing=north]{Items:{Items:[{Slot:0,id:"minecraft:beef",Count:2b},{Slot:1,id:"farmersdelight:cabbage",Count:2b}]}}
+> setblock 99764 120 3 barbequesdelight:azalea_basin[facing=north]{Items:{Items:[{Slot:0,id:"minecraft:beef",Count:2b},{Slot:1,id:"farmersdelight:cabbage",Count:2b}]}}
+> setblock 99766 120 3 barbequesdelight:blossom_basin[facing=north]{Items:{Items:[{Slot:0,id:"minecraft:beef",Count:2b},{Slot:1,id:"farmersdelight:cabbage",Count:2b}]}}
+> setblock 99768 120 3 barbequesdelight:twisted_basin[facing=north]{Items:{Items:[{Slot:0,id:"minecraft:beef",Count:2b},{Slot:1,id:"farmersdelight:cabbage",Count:2b}]}}
+> setblock 99770 120 3 barbequesdelight:cherry_basin[facing=north]{Items:{Items:[{Slot:0,id:"minecraft:beef",Count:2b},{Slot:1,id:"farmersdelight:cabbage",Count:2b}]}}
+do {"look": {"from": "99767.5 123.6 -1.5", "at": "99767.5 120.8 6.0"}}
+do {"wait": 20}
+shot kitchen_all hide=hand,crosshair
+do {"look": {"from": "99766.5 122.0 0.5", "at": "99766.5 120.2 3.5"}}
+do {"wait": 20}
+shot basins hide=hand,crosshair
+# the oven smoking and cheeses share the platform
+> fill 99761 120 2 99774 123 7 minecraft:air
+> setblock 99764 120 4 creativedelight:unripe_red_mushroom_cheese_wheel[age=0]
+> setblock 99766 120 4 creativedelight:unripe_red_mushroom_cheese_wheel[age=1]
+> setblock 99768 120 4 creativedelight:red_mushroom_cheese_wheel[servings=3]
+> setblock 99770 120 4 creativedelight:red_mushroom_cheese_wheel[servings=1]
+> setblock 99764 120 6 creativedelight:unripe_warped_cheese_wheel[age=0]
+> setblock 99766 120 6 creativedelight:unripe_warped_cheese_wheel[age=1]
+> setblock 99768 120 6 creativedelight:warped_cheese_wheel[servings=3]
+> setblock 99770 120 6 creativedelight:warped_cheese_wheel[servings=1]
+do {"look": {"from": "99767.5 122.6 1.5", "at": "99767.5 120.2 5.0"}}
+do {"wait": 20}
+shot cheeses hide=hand,crosshair
+shell ! grep -E "(Unable to load model|Missing textures? in model|Failed to load texture|missing model for variant).*(creativedelight:\S*(cherry_|blossom_|cheese)|barbequesdelight:\S*_basin|vintagedelight:\S*mixed_mason_jars)" logs/latest.log
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> gamemode creative @s
+> gamerule randomTickSpeed 3
+> fill 99760 119 0 99775 127 15 minecraft:air
+> forceload remove 99760 0 99775 15
+do {"macro": "clean_shot_end"}
+look kitchen_all: blossom and cherry racks hang on the wall and look like their planks, the baskets and the cherry composter too, nothing black and pink; basins: five different woods, beef and cabbage lie in the two wells; cheeses: red mushroom and warped tell apart, unripe, half ripe, whole and half eaten are four looks each
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## MJ-27 | Looks: mixed jars and their WTHIT lines; the cow's milk line and its refusal
+@group client
+@client true
+@commands three mixed blocks beside a plain one; a jam clicked onto a jar; a cow milked twice with a bucket
+@pass the click makes a mixed block of 2; the second bucket stays empty; LOOK: every jar its own look, WTHIT lines, the message
+@fails MixedMasonJarBlockEntityRenderer, WthitMixedJars, CowMilk
+@from test lines 11 and 18 of step4b_results.md
+@feature vintage_delight creative_delight
+@family client/world/food
+@absent vintagedelight:mixed_mason_jars (new in step 4b, not in the registry dump yet)
+@code development/creativeDelight/members/vintage development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/wthit
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> forceload add 99800 0 99815 15
+do {"wait": 20}
+> fill 99800 120 0 99815 127 15 minecraft:air
+> fill 99800 119 0 99815 119 15 minecraft:grass_block
+> tp @s 99808.5 120 1.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+> setblock 99805 120 5 vintagedelight:mixed_mason_jars[jars=2]{Jars:[{id:"vintagedelight:strawberry_jam_jar",Count:1b},{id:"vintagedelight:apple_sauce_jar",Count:1b}]}
+> setblock 99807 120 5 vintagedelight:mixed_mason_jars[jars=3]{Jars:[{id:"vintagedelight:cherry_jam_jar",Count:1b},{id:"fruitsdelight:apple_jelly",Count:1b},{id:"vintagedelight:empty_mason_jar",Count:1b}]}
+> setblock 99809 120 5 vintagedelight:mixed_mason_jars[jars=4]{Jars:[{id:"vintagedelight:strawberry_jam_jar",Count:1b},{id:"vintagedelight:strawberry_jam_jar",Count:1b},{id:"fruitsdelight:apple_jelly",Count:1b},{id:"vintagedelight:empty_mason_jar",Count:1b}]}
+> setblock 99811 120 5 vintagedelight:strawberry_jam_jar[jars=4]
+do {"look": {"from": "99808.5 121.6 2.5", "at": "99808.5 120.3 5.5"}}
+do {"wait": 20}
+shot jars_row hide=hand,crosshair
+do {"look": {"from": "99809.5 121.4 3.6", "at": "99809.5 120.3 5.5"}}
+do {"wait": 20}
+do {"target": true, "expect": "block vintagedelight:mixed_mason_jars"}
+shot jars_wthit
+# a jam clicked onto jars is added, not eaten, and the client agrees at once
+> setblock 99805 120 3 vintagedelight:strawberry_jam_jar[jars=1]
+do {"look": {"from": "99805.5 121.0 1.5", "at": "99805.5 120.2 3.5"}}
+do {"wait": 20}
+> item replace entity @s weapon.mainhand with vintagedelight:cherry_jam_jar 2
+do {"slot": 0}
+do [{"use": true}, {"wait": 10}, {"held": true}]
+> execute if block 99805 120 3 vintagedelight:mixed_mason_jars[jars=2] run say MJ27 added
+expect MJ27 added
+# the milk line and the refusal of a cow that has given its milk
+> summon minecraft:cow 99808.5 120 8.5 {NoAI:1b,Age:0,PersistenceRequired:1b,Tags:["mj27"]}
+> clear @s
+> item replace entity @s weapon.mainhand with minecraft:bucket 1
+do {"look": {"from": "99808.5 120.5 6.2", "at": "99808.5 120.9 8.5"}}
+do {"wait": 20}
+shot cow_full
+do [{"use": true}, {"wait": 10}]
+> item replace entity @s weapon.mainhand with minecraft:bucket 1
+do [{"use": true}, {"wait": 5}]
+shot cow_refused
+do {"held": true}
+> execute if entity @s[nbt={SelectedItem:{id:"minecraft:bucket"}}] run say MJ27 refused
+expect MJ27 refused
+> kill @e[tag=mj27]
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> gamemode creative @s
+> gamerule randomTickSpeed 3
+> fill 99800 119 0 99815 127 15 minecraft:air
+> forceload remove 99800 0 99815 15
+do {"macro": "clean_shot_end"}
+look jars_row: each jar in a block has its own content and lid, the same jar as in the plain block at the right, none floating or sunk; jars_wthit: WTHIT lists `2 Strawberry Jam ...`, the apple jam and the empty jar, one line per kind; cow_full: WTHIT says Milk 1500 / 1500 mB; cow_refused: `This cow has 5xx mB of milk, 1000 mB needed` over the hotbar and WTHIT about 500
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-FO-85 | JEI: chopsticks page, the Oven beside the Smoker, the chorus pie's two loops, one Golden Melon Slice, removed foods gone
+@group client
+@client true
+@commands the three pages; searches for new, merged and removed names
+@pass the pages exist; the searches find the kept item and none of the merged, hidden or removed ones; LOOK: the pages read well
+@fails ChopsticksCategory, the smoking catalyst of the Oven, names.js of the kubejs client scripts, removed_items.js
+@from test lines 15, 23 and 24 of step4b_results.md; kitchen #42
+@feature creative_delight golden_food
+@family client/jei/food
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/jei
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"screen": "jei_category:creativedelight:chopsticks"}
+do {"wait": 10}
+do {"jei_tab": true, "expect": "creativedelight:chopsticks page 1/"}
+shot chopsticks
+do {"screen": "jei_uses:roll_delight:chopsticks"}
+do {"wait": 10}
+do {"jei_tab": "creativedelight:chopsticks", "expect": "creativedelight:chopsticks"}
+do {"screen": "jei_uses:minecraft:beef"}
+do {"wait": 10}
+do {"jei_tab": "minecraft:smoking", "expect": "minecraft:smoking"}
+shot smoking_catalysts
+do {"screen": "jei_recipes:endersdelight:chorus_pie"}
+do {"wait": 10}
+do {"jei_tab": "create:sequenced_assembly", "expect": "create:sequenced_assembly"}
+shot chorus_pie
+do {"screen": "close"}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "golden melon slice", "expect": "minecraft:glistering_melon_slice", "reject": "goldenfood:golden_melon_slice"}
+do {"jei_search": "glistering", "reject": "glistering_melon_slice"}
+do {"jei_search": "blazing sauce", "expect": "hostiledelight:ardentsauce"}
+do {"jei_search": "mangosteen platter", "expect": "fruitsdelight:mangosteen_cake"}
+do {"jei_search": "kebab", "reject": "barbequesdelight:kebab_"}
+do {"jei_search": "chunkwich", "reject": "delightful:chunkwich"}
+do {"jei_search": "grapevine pot", "reject": "vinery:grapevine_pot"}
+do {"jei_search": "egg shell knife", "reject": "dragon_egg_shell_knife"}
+do {"jei_search": "dragon tonic", "reject": "hostiledelight:dragontonic"}
+do {"tooltip_text": "minecraft:glistering_melon_slice", "expect": "Golden Melon Slice"}
+do {"tooltip_text": "creativedelight:canned_glistering_melon_slice", "expect": "Canned Golden Melon Slice"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+look chopsticks: food, effect with old and new time, `Chopsticks in the main hand, food in the off hand` readable and inside the page; smoking_catalysts: the Oven stands beside the Smoker; chorus_pie: crust, chorus fruit, 250 mB chorus juice, and the page says 2 loops
 reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
