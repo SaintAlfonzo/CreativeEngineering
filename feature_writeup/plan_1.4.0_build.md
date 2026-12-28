@@ -134,6 +134,7 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B110 | extends B102 | "all copy cat blocks will become framed blocks (palette swap and recipe swap), framed blocks that exist as copycat blocks are dropped, all framed blocks should function in the schematicannon, create wrench and preview/extend behavior on copycat blocks should be applied to all framed blocks that remain" |
 | B111 | extends B110, answers of the [map](investigations_1.4.0/copycat_framed_map.md) section 8 | Look: "Dark wood": the copycat textures of the map's section 6 with palette `framedblocks:textures/block/framed_block.png`, `palette_swap.py`; resource pack "Copycat Framed Block" off. Wrench: "Same as copycats". Half twins: "Keep all seven" (38 blocks dropped, 105 stay). Recipes: "all copycat/framed blocks are made from crafting a framed block (simplest plank and stick recipe) and stonecutting or using those blocks in crafting patterns. use crafting patterns for the standard block shapes, stonecutting for the rest" |
 | B112 | replaces B111's stonecutting | "swap stonecutting for framed saw usage. all framed blocks are in the framed saw, more efficient than the shaped crafting recipes with framed blocks (similar to stonecutter)" |
+| B113 | `cooking-recipes #2` | "split the assembly collisions by changing recipe order": no two assemblies share a start item and first step; only the order changes, not the ingredients. Step 2c |
 
 B100 to B112 (B107 to B112 in later rounds) were given in the investigation session on 2026-12-27 and relayed here.
 
@@ -224,7 +225,7 @@ ruled above join the step of the jar they touch.
 |---|---|---|---|---|---|
 | 0 | Preflight, premise checks, the start round of questions | agent, owner | no | done 2026-12-27 | none |
 | 1 | Wave 1 of the food plan (R3): review the uncommitted diff, finish, check, commit | agent | 2026-12-27, installed | not run | none |
-| 2 | Food plan R4 wave 2 (scripts) and audit F BUILD 1; rulings that need no jar: B6 to B11 worldgen data, B13, B14, B72, B74, B84, B85 (tag), the recipe and tag work of B93 to B96 | agent | 2a done and installed 2026-12-27; 2b (food recipes) running, 2c (wild crops, skewers, enzymes, woods, kit) next | not run | step 1 |
+| 2 | Food plan R4 wave 2 (scripts) and audit F BUILD 1; rulings that need no jar: B6 to B11 worldgen data, B13, B14, B72, B74, B84, B85 (tag), the recipe and tag work of B93 to B96 | agent | 2a done and installed 2026-12-27; 2b (food recipes) done 2026-12-27; 2c (assembly order, wild crops, skewers, enzymes, woods, kit) running | not run | step 1 |
 | 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java), B63 dyeing, B66, B67 (tip code), B68, B85 (trim drawing), B87 to B89 (damage tags), B92, dictionary keys of B93, B97 (dimension gate) | agent | no | not run | step 1 |
 | 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38, B41, B44, B48, B50 to B57, B59, B62, B70, B71, B93 (kitchen blocks), B97 (its tips), B103, B105 (oven names and tooltips) | agent | no | not run | step 3 |
 | 5 | Raspberry Pie (R4 wave 6), B30 | agent | no | not run | step 3 |
@@ -308,3 +309,4 @@ installed, disk cleared, and whether a changelog bullet was added.
   added to the prompt. Nothing built by it.
 - 2026-12-27: step 2a built: dictionary keys, B6 to B11 rates, B13, B14, B68, B72 with B85, B74, B78, B80, audit F BUILD 1. Before and
   after rates: [step2a_results.md](todo/build_1_4_0/step2a_results.md). The waystone tag is held back (A13).
+- 2026-12-27: step 2b built: food recipes, B39, B48, B94 to B96 ([table](todo/build_1_4_0/step2b_results.md)).
