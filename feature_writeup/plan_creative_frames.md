@@ -72,3 +72,33 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 | 5 | Tests, writeup, changelog | agent | no | not run | step 4 |
 
 Trapdoor in a panel (CF11): its own row, built after step 3.
+
+## Execution prompt (step 2)
+
+```text
+Start the Creative Frames work in this repo: step 2 of feature_writeup/plan_creative_frames.md, the block list. Do not build
+the mod yet.
+
+Read first: CLAUDE.md; the plan (rulings CF1 to CF25 win over B110 to B112 of plan_1.4.0_build.md and over the older block
+map); feature_writeup/todo/build_1_4_0/step6b_design.md (conversion mechanics; its block mapping is superseded);
+feature_writeup/investigations_1.4.0/copycat_framed_map.md and .csv (jar facts; verdicts superseded); the sheets the plan
+links.
+
+Deliver feature_writeup/creative_frames_blocks.csv, one row per final block: name (CF7 words), survivor id, ids it replaces,
+shape and texture source, orientations, inputs (materials held; byte noted), how a double is stacked (both pieces), recipe
+(crafting pattern or Framing Saw, ingredients, output count), JEI position (CF14: simple to complex, families together),
+new code needed (Schematicannon, outline, stacking, tools), tooltip facts (CF10), open question. Plus a second list: modded
+pressure plates, buttons, doors and trapdoors with their own behavior (CF2, CF3), read from kubejs/exported/.
+
+Check against the jars instead of assuming: that each double in CF20 can be made by placement; where CF9 (framed shapes when
+possible) and CF18 (copycat block survives) would look different in game; how framed textures can be put on copycat models
+without copying Copycats+ art (CF17, CF21); whether the Framing Saw can output another mod's block (not verified).
+
+Rules: FramedBlocks is LGPL v3; Copycats+ is all rights reserved, so copy none of its code or art. Textures follow the
+CLAUDE.md texture rule. Offline renders use texturetools/core/iso.py, which is uncommitted and belongs to the owner's tool
+work: do not commit it. Declare session_role plan. Another session ("*Plan 1.4.0 build") edits plan_1.4.0_build.md and
+todo.csv: ask it before writing either, and before declaring impl later.
+
+Finish by linking the two lists in a reply, asking the owner the open questions (skill intake), recording the answers in the
+plan, and committing your own files by path (push to agent_staging). Stop there for approval of the list before step 3.
+```
