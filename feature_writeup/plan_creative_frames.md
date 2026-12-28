@@ -1,7 +1,7 @@
 # Creative Frames plan (2026-12-27)
 
 **Type:** plan ([layout.md](todo/layout.md) type b). The mod that merges FramedBlocks and Create copycats. Open decisions:
-[plan_creative_frames_decisions.md](plan_creative_frames_decisions.md) (D13 to D27 open, for step 6). Block lists (step 2):
+[plan_creative_frames_decisions.md](plan_creative_frames_decisions.md) (none open; D13 to D27 are CF64 to CF78). Block lists (step 2):
 [creative_frames_blocks.csv](creative_frames_blocks.csv) and
 [creative_frames_special_blocks.csv](creative_frames_special_blocks.csv). Older block map (jar facts only):
 [copycat_framed_map.md](investigations_1.4.0/copycat_framed_map.md). Sheets:
@@ -83,6 +83,21 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 | CF61 | "all the blocks should use Creative Frames as the display mod name" | All blocks of the set, also those with a Create, Dramatic Doors or Railways id | 2026-12-28 | chat |
 | CF62 | "define any other restrictions between the copycat and frames block types for me to address if they need to be expanded or accepted" | Listed as D15 to D27; only what the owner expands is built | 2026-12-28 | chat |
 | CF63 | "write these notes up for the next steps of the framed plan, not executed now" | Step 6 waits for the owner's go | 2026-12-28 | chat |
+| CF64 | "Only filled ones" (D13) | Filled blocks lose their marks; the empty look of CF47 stays | 2026-12-28 | AskUserQuestion |
+| CF65 | "costs a bucket, disable collision on framed blocks or block sections filled with water (and disable any interactions, like pressure plates, button, bouncy and redtsone blocks)"; "only water and lava for now, it acts" (D14) | Filling empties the bucket, an empty bucket takes the fluid back, breaking loses it. Water or lava inside: that block or part is walk-through, its function is off, and the fluid acts on whoever is in it. Other fluids are a look only: solid, function on | 2026-12-28 | AskUserQuestion |
+| CF66 | "expand, blueprint and schematicannon consume fluid in buckets and return empty buckets for fluids in frames" (D15) | As written | 2026-12-28 | AskUserQuestion |
+| CF67 | "Expand" (D16) | Metal doors, trapdoors and buttons, all plates and the bars take the real block of their type and look like it | 2026-12-28 | AskUserQuestion |
+| CF68 | "One shared list" (D17) | Barrels, pistons and full climbable blocks go into every shape; other blocks that store data stay out | 2026-12-28 | AskUserQuestion |
+| CF69 | "Accept" (D18) | Blocks that are not full stay out, apart from CF67 | 2026-12-28 | AskUserQuestion |
+| CF70 | "Expand" (D19) | A solid block inside a full copycat shape stops light | 2026-12-28 | AskUserQuestion |
+| CF71 | "As normal blocks" (D20) | Mobs spawn on copycat shapes as on framed ones and normal blocks | 2026-12-28 | AskUserQuestion |
+| CF72 | "As the inner block" (D21) | Every shape is mined as fast as the block inside it. Drops stay as in CF55 | 2026-12-28 | AskUserQuestion |
+| CF73 | "enchanting power is roughly tied to the overall block size (wthit needs an enchantment power tooltip), so slabs are half and steps are 1/4, etc, tiny blocks dont give any epower. soft landing only applies on the top face. map color shows the top/majority/oldest inserted block in that order. only beacon beams passing through an entire face of the same color glass vertically or horizontally tints or colors it, passing through partial faces does nothing" (D22) | All four effects on both kinds, with these rules | 2026-12-28 | AskUserQuestion |
+| CF74 | "All as wood" (D23) | Every dropped framed or copycat item floats and burns | 2026-12-28 | AskUserQuestion |
+| CF75 | "Expand" (D24) | Slope Layer is solid as high as it is drawn (replaces the 3f default) | 2026-12-28 | AskUserQuestion |
+| CF76 | "2nd block of the same kind is always free for framed and copycat, including bytes. breaking drops 1 of each input block type, which sould be everything input" (D25) | One of each kind of inner block pays for all parts of a block; breaking gives one of each kind back | 2026-12-28 | AskUserQuestion |
+| CF77 | "Expand" (D26) | Doors, buttons and fence gates can be waterlogged | 2026-12-28 | AskUserQuestion |
+| CF78 | "Refusal message, Click again to turn, Joined texture switch, Reinforcement look, add loading tips and tooltips for all of these features" (D27) | All four on both kinds; tooltips and loading tips for all of step 6 | 2026-12-28 | AskUserQuestion |
 
 ## Earlier rulings this replaces
 
@@ -232,10 +247,14 @@ one before. They finish before steps 7 (JEI order), 9 (runs) and 10 (hand-over) 
 | 5a | Headless checks complete, `check_all` | agent | done 2026-12-28 | headless | 4d |
 | 5b | Server run, then client run, fix and rerun | agent | done 2026-12-28 | FRM-01 to FRM-18, FRM-20 to FRM-25 pass | 5a, no other run |
 | 5c | Writeup, test list, user checks, changelog bullet, hand-over | agent | done 2026-12-28 | owner checks FRM-31 to FRM-40 open | 5b |
-| 6a | No marks on filled special blocks: `decor-and-framed-blocks #18` | agent | no | not run | owner's go; D13 for the empty look |
-| 6b | Fluids and see-through blocks: `decor-and-framed-blocks #19` | agent | no | not run | owner's go; D14, D15 |
+| 6a | No marks on filled special blocks: `decor-and-framed-blocks #18` | agent | no | not run | owner's go |
+| 6b | Fluids and see-through blocks, one list of allowed blocks: `decor-and-framed-blocks #19` | agent | no | not run | owner's go |
 | 6c | Mod name: `decor-and-framed-blocks #20` | agent | no | not run | owner's go |
-| 6d | Shared rules: `decor-and-framed-blocks #21` | agent | no | not run | owner's go; D16 to D27 |
+| 6d | Water and lava inside act: `decor-and-framed-blocks #22` | agent | no | not run | owner's go; 6b |
+| 6e | Matching real blocks inside: `decor-and-framed-blocks #23` | agent | no | not run | owner's go; 6b |
+| 6f | Shared rules: `decor-and-framed-blocks #21` | agent | no | not run | owner's go; 6b |
+| 6g | Waterlogged doors, buttons, gates: `decor-and-framed-blocks #24` | agent | no | not run | owner's go |
+| 6h | Tooltips, loading tips, enchanting power line: `decor-and-framed-blocks #25` | agent | no | not run | owner's go; 6a to 6g |
 
 Trapdoor in a panel (CF11, CF32): row `decor-and-framed-blocks #17`, tested in 5b; code only for trapdoors the panel refuses.
 
@@ -358,7 +377,7 @@ Pictures: [filled](../test_captures/judgement/qrun_r1228_frames_client_res/FRM-2
 | Stone, Light Weighted, Heavy Weighted, Obsidian Pressure Plate | corners in the material | `FramedMarkedPressurePlateModel` |
 | Stone Button, Large Stone Button | corners in stone | `FramedStoneButtonModel`, `FramedLargeStoneButtonModel` |
 | 5 metal buttons | corner posts in the metal | `FrameModels` (ours, step 4b) |
-| Metal doors and trapdoors | none: only the empty ones show metal | D13 |
+| Metal doors and trapdoors | none: only the empty ones show metal, which stays (CF64) | |
 
 - Build: one client mixin with its own switch that skips the extra quads of the four FramedBlocks models once the block is filled, and the corner part left out in `FrameModels`. No texture changes.
 - Agent defaults, unconfirmed: the target's rings go too, since the owner names it; its dye color stays saved but a dye is no longer used up. The
@@ -366,20 +385,20 @@ Pictures: [filled](../test_captures/judgement/qrun_r1228_frames_client_res/FRM-2
 - Consequence: a filled special block looks like a plain one. The look-at tooltip still names it.
 - Test: FRM-21 and FRM-22 again; target hit and dye.
 
-### 6b Fluids and see-through blocks (CF59, CF60)
+### 6b Fluids and see-through blocks (CF59, CF60, CF65, CF66, CF68, CF69)
 
 | | Framed shapes today | Copycat shapes today |
 |---|---|---|
 | Fluid | yes, by bucket or any container with 1000 mB; an empty one takes it back | no |
 | See-through full block | only those in the tag `framedblocks:frameable` (169 blocks). Of 200 blocks tagged as glass, ice or leaves 33 are refused, without a message: 18 reinforced glasses, 9 windows, `botania:bifrost`, 5 Biomancy membranes. Crystal Clear's glass casings are refused too | yes, every full block |
 
-Counts are from the tag dump. The refused group overlaps with D17: SecurityCraft's glass saves its owner, so it stays refused unless D17 opens it.
+Counts are from the tag dump. SecurityCraft's glass saves its owner, so it stays refused (CF68).
 
 - **See-through:** framed shapes use the copycat rule: full shape and full collision, no look at solidity (`FramedBlockEntity.isValidBlock`).
 - **Fluid in copycat shapes:** stored as the fluid's block state plus a mark in the Forge data (as glow and lock are), without a consumed item.
   FramedBlocks' `FluidModel` gives a full cube with the still texture, which the copycat models can cut like any other block; vanilla has no model for a fluid.
   Shaft, cogwheels, sliding and folding door have renderers of their own and need a look each.
-- **Tools:** the hammer leaves a fluid to the bucket, as on framed shapes (3c). Stacking, conversion, the Schematicannon and Blueprint must carry the fluid (D15).
+- **Tools:** the hammer leaves a fluid to the bucket, as on framed shapes (3c). Stacking, conversion, the Schematicannon and Blueprint must carry the fluid. The Blueprint takes a filled bucket from the inventory and the Schematicannon from its chests; both give the empty one back (CF66).
 - **Old blocks:** those that stayed old because they hold a fluid convert afterwards, so does an inner block refused only for being see-through.
 - **Loss risks:** FramedBlocks deletes an inner block its rule refuses when the chunk loads (`FramedBlockEntity.load`). Once the rule is wider, turning its switch
   off would delete every glass casing placed since. The load check therefore stays wide even with the switch off.
@@ -396,15 +415,64 @@ Counts are from the tag dump. The refused group overlaps with D17: SecurityCraft
   Blueprint get the name too. Hidden old items keep theirs, so a block that stayed old can be told apart.
 - Check: JEI `@creative frames` finds all, and what `@framedblocks` and `@copycats` still find. Test: FRM-25 and a look-at row.
 
-### 6d Shared rules (CF62)
+### 6d Water and lava inside act (CF65)
 
-Open as D16 to D27 in the [decisions doc](plan_creative_frames_decisions.md). Middle click is `decor-and-framed-blocks #5`, the map color `decor-and-framed-blocks #2`.
+- Water or lava inside makes the block, or only that part of a block with parts, walk-through. Its outline stays, so a bucket still takes the fluid out and the block can be broken.
+- Whoever is inside swims, stops burning and drowns as in water, or burns as in lava. This needs the entity's fluid check to see the drawn shape of the part; the block must not
+  report a real fluid to the world, else it flows out to its neighbors.
+- Off while filled: plates, buttons, lever, bouncy cube, redstone block, target, doors, trapdoors and gates by hand or signal. A pressed or powered block is released first.
+- Agent defaults, unconfirmed: a framed chest, storage or item frame still opens, so nothing is locked in; rails keep working; the fluid never spreads, sets nothing around it on
+  fire and cannot be pumped; a block with one part of water keeps its other parts solid; plants, torches and rails on a filled block fall off as from any block without a full side.
+- Loss risk: a torch or rail on the block drops as an item, never vanishes.
+- Test: each shape with parts, half water and half stone; a player, a mob, an item and a boat in water and in lava; a door filled while open; a plate filled while pressed.
+
+### 6e Matching real blocks inside (CF67)
+
+- The copycat shapes already do this with a type check per block (`isAcceptedRegardless`). The FramedBlocks models cut full cubes and cannot show a door, so a filled metal door,
+  trapdoor, button, plate or bars needs a second model that draws the inner block in the state (facing, hinge, open, pressed) of the outer one.
+- `TallDoorModel` in `creativeFrames` already switches between two models that way. FramedBlocks' check on load has to accept these blocks too (see loss risks in 6b).
+- The behavior stays that of the framed block: a gold door with an oak door inside opens like a gold door.
+
+### 6f Shared rules
+
+| Rule | What to build | Agent default, unconfirmed |
+|---|---|---|
+| Allowed blocks (CF68, CF69) | one check for both kinds, with barrels, pistons and full climbable blocks | cauldrons, saplings and the composter stay out: not full |
+| Light (CF70) | full copycat shapes stop light while a solid block is inside; relight on filling and emptying, and once for blocks already placed | a glowing one lets light through, as framed ones do |
+| Spawning (CF71) | the copycat shapes' fixed "never" goes | an empty block counts as wood; safe copycat floors now need light, so this gets a changelog line |
+| Mining (CF72) | framed shapes take the inner block's speed | several inner blocks: the slowest counts; empty: as wood |
+| Enchanting power (CF73) | inner block's power times the share of the block the part fills: full 1, slab 1/2, step 1/4 | below 1/4 nothing. Filled copycat panels and slabs give full power today and lose it |
+| Soft landing (CF73) | from the inner block at the top face where the entity lands | |
+| Map color (CF73) | the block on top, else the one that fills most, else the one put in first | "put in first" is the order of the parts, as no time is saved. Xaero's maps are `decor-and-framed-blocks #2` |
+| Beacon (CF73) | tint only when the side the beam enters is a full face of glass of one color; else no effect | sideways beams are Quark's beacon redirection, which is on |
+| Dropped items (CF74) | the copycat items join the wood group of item physics | |
+| Slope Layer (CF75) | collision as drawn | |
+| One pays for all (CF76) | framed double blocks take a second part of the same block for free, as copycat ones do | see below |
+| Handling (CF78) | refusal message with a reason, click again to turn, joined texture switch by sneaking with an empty hand, reinforcement shown on empty copycat shapes | the switch on framed shapes is saved per block |
+
+CF76, loss and copy risks: a framed double block placed before this paid for both parts, so it must still give two back; what was paid is saved per part, as Copycats+ does.
+The hammer gives a block back only when the last part with that kind is emptied, else take out, fill again and break would copy it.
+
+Middle click is `decor-and-framed-blocks #5`.
 
 The same on both kinds, so not asked: a framed or copycat block never goes into another; a block needs an item of its own; one fire rule,
 drops, tools, Key, Reinforcement and glow (steps 3b to 3f).
 
 Different by shape, not by kind, so not asked: the Key only on shapes that change with neighbors; the texture direction of sloped sides, collapsing, prism corners
 and the see-through side of the One-Way Window; the cogwheel's wooden rim.
+
+### 6g Waterlogged doors, buttons and gates (CF77)
+
+- The blocks get a `waterlogged` value through a mixin on their state list; blocks saved without it load as dry. Turning the switch off later only dries them.
+- Each half of a door holds water on its own. An underwater door no longer keeps an air pocket in its own block; the changelog says so.
+- Agent default, unconfirmed: includes the metal, tall, sliding and folding doors and the large buttons. Plates keep the hammer's left click.
+
+### 6h Tooltips and loading tips (CF78)
+
+- Lines go into the `tooltip` column of the block list and through `tools/gen_frame_text.py`; loading tips beside the three of step 4c. Topics: fluids by bucket, water and lava act, matching
+  blocks inside, one block pays for all parts, click again to turn, joined texture switch, enchanting power by size, waterlogging.
+- The look-at tooltip shows the enchanting power of a block that has any. No mod in the pack does this today; which blocks give power is audited in [enchant_power.md](enchant_power.md).
+  Agent default, unconfirmed: it shows on every such block, bookshelves included, not only on framed ones.
 
 ## Execution prompt (steps 3 to 5)
 
