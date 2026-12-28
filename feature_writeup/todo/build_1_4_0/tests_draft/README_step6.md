@@ -1,10 +1,11 @@
 # Draft test rows for 1.4.0 build step 6
 
-Written 2026-12-28. One section per step part; part 3b follows. Linted and dry-run only: no row has run.
+Written 2026-12-28. One section per step part. Linted and dry-run only: no row has run.
 Before a run, `tools/jarstamp.py pending` must not list `creativeCommon`, `creativeBrewing`, `creativeDelight`, `creativeCompat`,
 `creativeDevtools`; for part 2 also `creativeEngineering`, `creativeAtmosphere`, `creativeWorldgen`, `solRaspberryPie` and
 `creativeEquipment`; for part 3a
-`creativeEquipment` and `creativeCommon` together. `EF-62` and `ST-342` expect the fixes of part 3b.
+`creativeEquipment` and `creativeCommon` together; for part 3b `creativeCompat`. `EF-62`, `ST-342` and `SQ-PTH-31` expect the fixes of
+part 3b (`creativeAtmosphere`, `creativeWorldgen`).
 
 ## Boots and order
 
@@ -13,13 +14,15 @@ Before a run, `tools/jarstamp.py pending` must not list `creativeCommon`, `creat
 | H1 | [h_brewing_server.qb](h_brewing_server.qb), 7 rows | new superflat, or F1's server after all of `f_food.qb` (same prep, other area) | 5 to 8 |
 | H2 | [h_client.qb](h_client.qb), 5 rows: all but `CQ-UI-06` | shared client launch, void capture world | 2 |
 | H3 | same file: `CQ-UI-06` | a launch with the icon switched off | under 1 |
-| D1 | [f_old_before.qb](f_old_before.qb) section 2, 1 row | the before boot of the wood world, before `d_wood_before.qb` | under 1 |
-| D2 | [f_old_after.qb](f_old_after.qb) section 2, 1 row | the after boot of the wood world, last of all rows | 1 |
+| D1 | [f_old_before.qb](f_old_before.qb) sections 2 and 3, 2 rows | the before boot of the wood world, before `d_wood_before.qb`; its prep copies the Rare Ice jar from `disabledmods/` | 1 |
+| D2 | [f_old_after.qb](f_old_after.qb) sections 2 and 3, 2 rows | the after boot of the wood world, last of all rows | 1 |
 | E1 | [e_steady_after_step6.qb](e_steady_after_step6.qb), 6 rows | world A (superflat), any server with that prep; after the `c_gameplay.qb` rows | 10 to 15 |
 | H4 | [h_engineering_server.qb](h_engineering_server.qb), 7 rows | world A, the same server as E1 or H1; `CR-126` last | 5 to 8 |
 | H5 | [h_client.qb](h_client.qb) section 2, 4 rows | the H2 launch | 3 |
 | I1 | [i_equipment_server.qb](i_equipment_server.qb), 14 rows | world A, any server with that prep (it installs [equipment_probe.js](equipment_probe.js)) | 8 to 23 |
 | I2 | [i_client.qb](i_client.qb), 5 rows | the H2 launch | 4 |
+| J1 | [j_compat_server.qb](j_compat_server.qb), 13 rows | a **new** superflat world where no dragon was killed; `SQ-CMP-81` to `-85` first and in order | 11 to 25 |
+| J2 | [j_client.qb](j_client.qb), 5 rows | the H2 launch, as long as no other row killed the dragon there | 5 |
 | B1 | [b_world.qb](b_world.qb), sections 1 and 2, 9 rows | one new world on seed 8675309; run the prep of section 2 | about 45000 Chunky chunks, hours |
 | F2 | [f_world.qb](f_world.qb) section 2, 1 row | the F2 world: run the prep of section 2 on the same OUT, or a world of its own | one Chunky run of about 780 chunks |
 
@@ -96,7 +99,7 @@ Written against commit 93af0e299. "Test" is the row of the table in [step6_2_res
 | RC-204, RC-205 | Sawdust, partial, full output, hopper | Six ovens; totals through hoppers | H4 | text |
 | GT-311, GT-312 | Gear upgrade | Eight crafts and one assembly | H4 | text |
 | EF-63 | Tea pipe | Haste of about 20 s | H4 | text |
-| SQ-PTH-31 | Spider paths | 11 corridors | H4 | text, razor wire times LOOK |
+| SQ-PTH-31 | Spider paths | 11 corridors, razor wire judged like webs | H4 | text |
 | CR-126 | Deep crops, crop seasons off | Wheat and Nether Wart at Y 47 and 48 | H4 | text |
 | WG-43, ST-342 | Islands, island structure | Number and heights | B1 | text |
 | ST-343 | Refinery | One ore a pile, by depth | B1 | text, shares LOOK |
@@ -123,9 +126,8 @@ island and driftwood modes of the last were tried on made-up logs and an old wor
 
 ### Questions and known states
 
-- **Found by reading, being fixed in part 3b; `EF-62` and `ST-342` expect the fixed state:** razor wire divides the motion itself
-  (`RazorWireBlockEntity.onEntityCollision`), leaf thorns took a Steady walker for a sprinter (`LeafThorns`), the island structure lay one
-  block too low. Whether the razor wire fix covers spiders too is not known, so `SQ-PTH-31` only prints those times.
+- **Found by reading, fixed in part 3b:** razor wire slowed Steady players and spiders, leaf thorns took a Steady walker for a sprinter,
+  the island structure lay one block too low. `EF-62`, `SQ-PTH-31` and `ST-342` expect the fixed state.
 - **Hanging Cobweb is not in the pack:** `HeapAllowlist` drops it before it is registered. No row; the player-visible line is void.
 - The results name a stone lane as control. Smooth stone has its own speed (1.05), so `EF-58` compares with grass.
 
@@ -192,9 +194,63 @@ Written against commit d96b62213. "Test" is the row of the table in [step6_3a_re
 - Biomancy spikes, saw blades that run, seething and freezing fans as blocks; the tables use their damage ids.
 - Worn skins, and contents in the placed storage pot (known gap).
 
+## Part 3b: End death, pets, waystones, Rare Ice, FTB, fixes
+
+Written against commit 992cc467e. "Test" is the row of the table in [step6_3b_results.md](../step6_3b_results.md) section 5.
+
+| Test id | Test | What it proves | Boot | Judged by |
+|---|---|---|---|---|
+| SQ-CMP-81 | End death keeps, vanishing | 23 stacks (armor, offhand, Curios, cosmetic armor, wallet, filled backpack) and 30 levels, two deaths, a relog | J1 | text |
+| SQ-CMP-82 | End death, held stack | Cursor and crafting grid, also with a full inventory: each once | J1 | text |
+| SQ-CMP-83 | Death elsewhere, End death off | Overworld, Nether, two deaths in one tick, Overworld after the End, switch off: corpse | J1 | text |
+| SQ-CMP-84 | - | Logged out while dead; dragon killed between death and respawn | J1 | text |
+| SQ-CMP-85 | End death after the kill | A corpse with everything | J1 | text |
+| PETS-19, PETS-20 | Pet without a bed, feeding, new pet, drum | Never wanders without a bed | J1 | text |
+| PETS-21, PETS-22 | Wolf on guard, marking, neutral mobs, guard is saved | Distances, one mark in 10 s, chunk unload | J1 | text |
+| PETS-23, PETS-24 | Guard ends, goose and gorilla, Cozy cat, cat on guard | Click, potato, own sitting; follow and mark | J1 | text, cat's glow LOOK |
+| SQ-CMP-86 | Waystone, wrong and right tool | Hand to netherite, survival and creative | J1 | text |
+| SQ-CMP-87 | FTB commands, force loading | Six work, eight are gone, no force loading | J1 | text |
+| SWP-29, SWP-30 | Rare Ice gone | Four blocks, a chest and a bot, before and after | D1, D2 | text |
+| CQ-CMP-88 | End death, held stack, line once | The same on a real client | J2 | text, line LOOK |
+| CQ-PETS-25 | Mounts | Click mounts, sneak and click guards; the lines | J2 | text, lines LOOK |
+| CQ-CMP-89 | Waystone list | 14 of 15 on the first page | J2 | LOOK |
+| CQ-CMP-90 | Vines | Color of the grass | J2 | LOOK |
+| CQ-CMP-91 | Claims on the map | Color, edge, tooltip, change at once | J2 | LOOK |
+
+Razor wire and thorns are `EF-62` and `SQ-PTH-31` (part 2), the sky island is `ST-342`. The probe [compat_probe.js](compat_probe.js) was only
+parsed, with the pack's Rhino; it moves to `tools/scratch_query/` with the rows (until then the linter does not know `/zcp`).
+
+### Questions and known states
+
+Found by reading, not by running. The first three rows should FAIL (`CQ-CMP-88` in its LOOK) until the code changes:
+
+- **`CQ-CMP-88`, the End death line:** `EndDeath` remembers the new player in a hash set (`TO_TELL`). `PlayerList.respawn` gives that player
+  its old entity id afterwards, and the id is its hash, so the entry is not found again. The items are kept. Bots respawn another way and
+  do get the line, so J1 cannot show this.
+- **`SQ-CMP-86`, bare hand and wrong pickaxe:** `WaystoneBreaking` asks `Player.hasCorrectToolForDrops`, which is true for every tool
+  when the block does not require one, and Waystones 11.4.2 does not set that.
+- **`SQ-CMP-87`, `/leaderboard`:** FTB Essentials registers it without asking its config.
+- **`PETS-20`, the goose's guard (a LOOK):** `DiDrumCommandMixin` covers pets with Domestication Innovation's own command only.
+
+### Rigs that were never tried
+
+- Bots die by `/kill` and respawn by a new login. `/pbot remove` in the tick of the death stands in for a logout on the death screen.
+- The first dragon comes when a player is near 0, 0; `SQ-CMP-84` waits for it. `SQ-CMP-85` ends with `/end_island reset`.
+- The probe fills backpack, Curios, cosmetic slots and wallet through their capabilities. A slot it cannot fill is a setup fault.
+- A pet "that slept" gets its bed by data, not by a night. Sixteen waystones come from `setblock`.
+
+### Not covered, by hand
+
+- The real Respawn button after logging back in on the death screen.
+- Claiming and unclaiming by the map's menu and by dragging, and the refusal for another dimension.
+- A cat attacking a mob hooked with the feather; guard over a full server restart; guards that fly or swim; the gingerbread man.
+- Vines in a swamp and a jungle: the capture world has one biome.
+- Hotbar lines for bots: they have no screen.
+
 ## Older rows that are wrong now
 
-[rows_to_correct_step6.csv](rows_to_correct_step6.csv): 43 entries (18 of part 1, 16 of part 2, 9 of part 3a), found by searching, not by running.
+[rows_to_correct_step6.csv](rows_to_correct_step6.csv): 53 entries (18 of part 1, 16 of part 2, 9 of part 3a, 10 of
+part 3b), found by searching, not by running.
 Drafts `FO-83` and `KT-39` are corrected already.
 Those of part 1 are mostly keg rows that wait in game ticks or stop the day clock: a keg now needs `/time add`, and a keg set up
 with `FermentTime` needs `FermentTimeTotal` beside it.

@@ -4,6 +4,7 @@
 # wood_prep.sh; the live tree is only read. Table at x 290000 z 30002 to 30038, every cut block at z 30100 to 30112, every
 # cut item in chests at z 30122, six train lanes at x 290200 to 290486. The rows build on each other: run all, in order, in
 # a new world. Everything placed is written down in wood_world.py. Result: perf/runs/wood140/ (before_world, before.json).
+# SWP-29 of f_old_before.qb needs Rare Ice, which left the pack: the copy line puts its jar beside the old ones.
 # No row has run; the curves, the wide and narrow trains and the trader fixture are untried rigs.
 
 @@section 1
@@ -16,6 +17,7 @@
 @@prep NOSWAP=1
 @@prep difficulty=normal spawn-monsters=false spawn-animals=false spawn-npcs=true
 @@prep run bash "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_prep.sh" before
+@@prep copy disabledmods/rare-ice-0.5.1.jar mods/
 @@jars creativecommon creativedelight creativeengineering creativedevtools
 @@sources feature_writeup/todo/build_1_4_0/step3c_results.md feature_writeup/todo/build_1_4_0/step3c_cuts.csv
 @@code development/creativeCommon/src/main/resources/creativecommon development/creativeCommon/src/main/resources/data/creativecommon/swaps development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat/BlockCuts.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/TrackMaterialCutMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BlockEntityRetypeMixin.java

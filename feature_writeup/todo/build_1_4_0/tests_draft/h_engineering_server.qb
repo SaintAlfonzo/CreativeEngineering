@@ -200,10 +200,10 @@ reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block ty
 @family server/entities/mobs
 @feature blockrunner
 @commands 11 dark stone corridors, each closed by 4 blocks of one web or wire or open, an iron golem as target behind it; 12 s; `gameplay_check.py spiders`
-@pass all nine spiders get through; through webs and barbed wire in at most 1.5 times the open corridor plus 10 ticks; the zombie passes the open corridor, not the razor wire
-@fails WebPaths, SnowPathMixin; the tag passthrough_exempt/cobweb (Plantain Spider). Nobody passes the open corridor: no target (rig). Razor wire slow but passed: Immersive Engineering's own brake, see EF-62
+@pass all nine spiders get through; through webs, barbed and razor wire in at most 1.5 times the open corridor plus 10 ticks; the zombie passes the open corridor, not the razor wire
+@fails WebPaths, SnowPathMixin; the tag passthrough_exempt/cobweb (Plantain Spider). Nobody passes the open corridor: no target (rig). Only razor wire slow: IeRazorWireMixin (a jar older than step 6 part 3b), see EF-62
 @from mobs/tweaks #26, B19
-@odds leaps make single times noisy: a time just over the bound is a rerun; razor wire times are printed only. Hanging Cobweb is not in the pack (HeapAllowlist), so it has no corridor
+@odds leaps make single times noisy: a time just over the bound is a rerun; Hanging Cobweb is not in the pack (HeapAllowlist), so it has no corridor
 @code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/WebPaths.java kubejs/data/creativeatmosphere/kubejs/tags/passthrough_tags.js
 pace 0.2
 > gamerule doMobSpawning false
@@ -283,7 +283,6 @@ sleep 1
 > execute as @e[tag=pt31m] run data merge entity @s {NoAI:0b}
 waitlog \[zpth\] watch done pt31zrazor 40
 shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/gameplay_check.py" spiders 290514
-look the razor wire times against the open corridor (EF-62)
 > kill @e[tag=pt31m]
 > kill @e[tag=pt31t]
 > pbot remove pt31

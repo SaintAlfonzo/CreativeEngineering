@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# 1.4.0 build, step 9 draft (2026-12-28): three rows for boot D1, the before boot of the wood world. Run it on the running server
+# 1.4.0 build, step 9 draft (2026-12-28): four rows for boot D1, the before boot of the wood world. Run it on the running server
 # of d_wood_before.qb BEFORE that file's rows: its last row PF-128 copies the world. It has no prep of its own (README_step4.md,
 # "Old world"). Area x 291000 to 291031, z 30000 to 30031, which wood_world.py does not read.
 # No row has run.
@@ -110,3 +110,49 @@ expect verb=keg pos=291008,-60,30022 .*time=(4[89]\d\d|5[0-4]\d\d) total=9600 re
 expect verb=inv .*slots=27 filled=2\b
 > forceload remove 291000 30000 291031 30031
 reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+@@section 3
+@@title 1.4.0 step 6 part 3b, before boot: placed Rare Ice, one block with items inside, and stacks added to the wood world
+@@family server/jarsets/pack
+@@feature item_merges
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativecompat creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_3b_results.md
+@@code development/creativeCompat/src/main/resources/data/creativecompat/swaps/rare_ice.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap
+
+## SWP-29 | Rare Ice world, before: four placed blocks, one with 3 diamonds and a sword frozen in, a chest and a bot with stacks
+@group A
+@commands Rare Ice 0.5.1 in the throwaway server (prep line of d_wood_before.qb), the blocks and stacks placed and read once
+@pass fixture: four rare-ice:rare_ice blocks, the frozen items in the block's data, 7 in the chest, 5 on the bot
+@fails Unknown block rare-ice:rare_ice: the jar was not copied into srv/mods (`disabledmods/rare-ice-0.5.1.jar` is not in git)
+@from step6_3b_results.md section 3 and test Rare Ice gone; B27, B45, B81
+@absent rare-ice:rare_ice (old id, written on purpose)
+pace 0.4
+> forceload add 291000 30000 291031 30031
+sleep 3
+> setblock 291004 -60 30028 rare-ice:rare_ice{RevertDelay:0,Items:[{id:"minecraft:diamond",Count:3b},{id:"minecraft:iron_sword",Count:1b}],ItemLocations:[{x:0.5d,y:0.5d,z:0.5d,yaw:0d,pitch:0d},{x:0.5d,y:0.5d,z:0.5d,yaw:0d,pitch:0d}]}
+> setblock 291006 -60 30028 rare-ice:rare_ice
+> setblock 291006 -59 30028 rare-ice:rare_ice
+> setblock 291008 -60 30028 rare-ice:rare_ice
+> setblock 291010 -60 30028 minecraft:chest{Items:[{Slot:0b,id:"rare-ice:rare_ice",Count:7b},{Slot:1b,id:"minecraft:ice",Count:2b}]}
+> data get block 291004 -60 30028 Items
+expect has the following block data: \[.*minecraft:diamond.*minecraft:iron_sword
+> cdevtest state 291004 -60 30028
+> cdevtest state 291006 -60 30028
+> cdevtest state 291006 -59 30028
+> cdevtest state 291008 -60 30028
+count verb=state pos=29100[468],-(60|59),30028 state="?rare-ice:rare_ice == 4
+> cdevtest inv 291010 -60 30028
+expect verb=inv slot=0 item=rare-ice:rare_ice\*7\b
+> pbot spawn ricebot 291014.5 -60 30028.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ricebot 30
+> clear ricebot
+> pbot pickup ricebot off
+> pbot inv ricebot set 0 rare-ice:rare_ice 5
+> pbot inv ricebot get
+expect verb=pbot\.inv bot=ricebot slot=0 item=rare-ice:rare_ice\*5\b
+> pbot remove ricebot
+> forceload remove 291000 30000 291031 30031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

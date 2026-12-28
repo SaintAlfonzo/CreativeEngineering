@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# 1.4.0 build, step 9 draft (2026-12-28): four rows for boot D2, the after boot of the wood world. Run them on the running server
+# 1.4.0 build, step 9 draft (2026-12-28): five rows for boot D2, the after boot of the wood world. Run them on the running server
 # of d_wood_after.qb AFTER that file's rows; needs f_old_before.qb run on boot D1. No prep of its own (README_step4.md, "Old
 # world"). Area x 291000 to 291031, z 30000 to 30031. SWP-23 first: SWP-24 and SWP-26 break the blocks.
 # No row has run.
@@ -190,3 +190,52 @@ expect verb=tank .*brewinandchewin:beer\*1000\b
 expect 291008, -60, 30022 has the following block data: (?=(.*Count: 1b){4})(?!.*Count: 2b)
 > forceload remove 291000 30000 291031 30031
 reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+@@section 3
+@@title 1.4.0 step 6 part 3b, after boot: Rare Ice is gone, its blocks and stacks are plain ice
+@@family server/jarsets/pack
+@@feature item_merges
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativecompat creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_3b_results.md
+@@code development/creativeCompat/src/main/resources/data/creativecompat/swaps/rare_ice.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap
+
+## SWP-30 | Rare Ice world, after: every placed block and stack is ice, no missing-block line, the blocks melt and break as ice
+@group A
+@commands the boot log and the four blocks, the chest and the bot of SWP-29 read on the current jars, where Rare Ice is not installed; the new id asked for by its old name; one block broken by a bot without Silk Touch
+@pass four minecraft:ice blocks without block data, 7 ice in the chest beside the 2, 5 ice on the bot; no line that names rare-ice as missing; the frozen items are gone, as ruled
+@fails air in place of ice: swaps/rare_ice.json not in the Creative Compat jar, or the jar older than step 6 part 3b. Unknown item not answered: Rare Ice is still in srv/mods
+@from step6_3b_results.md section 3 and test Rare Ice gone; B27, B45, B81
+@absent rare-ice:rare_ice (gone, asked for on purpose)
+pace 0.4
+bootexpect \[swaps\] \d+ dummied id\(s\) in the save handed back to the swap lists
+bootreject (?i)(missing|unidentified|unknown).{0,60}rare-ice:rare_ice
+> gamerule doDaylightCycle false
+> forceload add 291000 30000 291031 30031
+sleep 6
+> cdevtest state 291004 -60 30028
+> cdevtest state 291006 -60 30028
+> cdevtest state 291006 -59 30028
+> cdevtest state 291008 -60 30028
+count verb=state pos=29100[468],-(60|59),30028 state="?minecraft:ice\b == 4
+> data get block 291004 -60 30028
+expect The target block is not a block entity
+> cdevtest inv 291010 -60 30028
+expect verb=inv slot=0 item=minecraft:ice\*7\b
+expect verb=inv slot=1 item=minecraft:ice\*2\b
+> pbot spawn ricebot 291014.5 -60 30028.5 minecraft:overworld survival
+sleep 2
+> pbot inv ricebot get
+expect verb=pbot\.inv bot=ricebot slot=0 item=minecraft:ice\*5\b
+> give ricebot rare-ice:rare_ice
+waitlog Unknown item 'rare-ice:rare_ice' 20
+> pbot break ricebot 291008 -60 30028
+expect verb=pbot\.break bot=ricebot broken=true before="?(Block\{)?minecraft:ice.* after="?(Block\{)?minecraft:(water|air)
+shell grep -c "Skipping BlockEntity with id rare-ice" logs/latest.log || true
+look the number above: 0 or 1 line for the one block with items in it; more than that would spam a real save
+> fill 291004 -60 30028 291010 -59 30028 minecraft:air
+> pbot remove ricebot
+> forceload remove 291000 30000 291031 30031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

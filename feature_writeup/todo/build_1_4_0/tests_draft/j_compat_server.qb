@@ -1,0 +1,953 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-28): server rows of build step 6 part 3b: End death, pets, waystones, FTB defaults. World group
+# A (superflat, ground y -61), a NEW world: the first section needs an End where no dragon was killed, and its rows run in
+# their order (SQ-CMP-84 kills the dragon, SQ-CMP-85 resets the fight). Overworld x 292000 to 292255, z 31008 to 31071;
+# End and Nether x and z 400 to 431. compat_probe.js adds /zcp. No row has run.
+
+@@section 1
+@@title 1.4.0 step 6 part 3b: a death in the End before the first dragon kill keeps everything
+@@family server/player/gameplay
+@@feature creative_compat
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@prep copy defaultconfigs defaultconfigs
+@@prep copy feature_writeup/todo/build_1_4_0/tests_draft/compat_probe.js kubejs/server_scripts/zz_compat_probe.js
+@@jars creativecompat creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_3b_results.md feature_writeup/todo/build_1_4_0/step6_design.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/death development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LivingEntityEndDeathMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/ServerPlayerEndDeathMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/GameRulesKeepScopeMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseEndDeathMixin.java
+
+## SQ-CMP-81 | End death: 23 stacks in every kind of place, a filled backpack, Curse of Vanishing and 30 levels stay, twice in a row and over a relog
+@group A
+@commands a bot in the End with armor, offhand, 9 inventory stacks (one a filled backpack, one a filled shulker box), 5 curios with a wallet of coins and 4 cosmetic pieces, two of the stacks with Curse of Vanishing; `/kill` twice, all it has compared before and after with `/zcp same`; then logged out and in
+@pass `places=0 total=0 pack=true xp=true` after both deaths and the relog: each stack with its NBT in its place, no more and no fewer; no item on the ground, no corpse, no mark left
+@fails a missing stack: the diff lines name the place; curio_ or cosmetic: that mod asked the gamerule outside of KeepScope; everything gone: LivingEntityEndDeathMixin; kept but doubled: a mod copies by itself. Rig line short: an item id. killed=true: not a new world, run `/end_island reset`
+@from step6_3b_results.md tests End death keeps, End death vanishing; A16
+pace 0.4
+> gamerule doMobSpawning false
+> gamerule keepInventory false
+> execute in minecraft:the_end run forceload add 400 400 431 431
+sleep 6
+> execute in minecraft:the_end run fill 400 70 400 431 70 431 minecraft:end_stone
+> kill @e[type=corpse:corpse]
+> kill @e[type=minecraft:item]
+> zcp world
+expect \[zcp\] world fight=true killed=false .*switch=true gamerule=false
+> pbot spawn kpa 408.5 71 408.5 minecraft:the_end survival
+waitlog \[starter-kit\] .* kit given to kpa 30
+sleep 1
+> clear kpa
+> effect clear kpa
+> pbot pickup kpa off
+> zcp rig kpa
+sleep 3
+expect \[zcp\] rig kpa (?=.*armor=4\b)(?=.*cosmetic=4\b)(?=.*curio_belt=1\b)(?=.*curio_head=1\b)(?=.*curio_ring=2\b)(?=.*curio_wallet=1\b)(?=.*inv=9\b)(?=.*offhand=1\b)(?=.*pack=\[minecraft:diamond\*23,minecraft:iron_ingot\*64\]).*level=30\b
+> zcp snap kpa a
+> zcp die kpa
+sleep 3
+> zcp same kpa a
+> zcp count kpa one
+> zcp die kpa
+sleep 3
+> zcp same kpa a
+> zcp count kpa two
+> pbot remove kpa
+sleep 2
+> pbot spawn kpa 408.5 71 408.5 minecraft:the_end survival
+sleep 3
+> zcp same kpa a
+> zcp count kpa relog
+count \[zcp\] same kpa a places=0 total=0 pack=true xp=true == 3
+count \[zcp\] count kpa (one|two|relog) stacks=23 ground=0 corpses=0 in_corpses=0 xp=30 mark=false == 3
+> clear kpa
+> curios clear kpa
+> pbot remove kpa
+reject (\[zcp\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|No entity was found|no such bot|no such item)
+
+## SQ-CMP-82 | End death: stacks on the cursor and in a crafting grid go back into the inventory, or once to the ground when it is full
+@group A
+@commands a bot dies with 7 diamonds on the cursor and logs and sticks in the grid: in its own inventory, at a crafting table, and with all 36 slots full
+@pass `total=0` each time: nothing lost, nothing doubled. The first two leave nothing on the ground; with a full inventory the three stacks lie there and 36 stay
+@fails EndDeath.takeBack (doCloseContainer, inventoryMenu.removed); twice the stacks: the game threw them as well. The client half with a real screen is CQ-CMP-88
+@from step6_3b_results.md test End death, held stack
+pace 0.4
+> gamerule doMobSpawning false
+> gamerule keepInventory false
+> execute in minecraft:the_end run forceload add 400 400 431 431
+sleep 6
+> execute in minecraft:the_end run fill 400 70 400 431 70 431 minecraft:end_stone
+> kill @e[type=corpse:corpse]
+> kill @e[type=minecraft:item]
+> pbot spawn kpb 416.5 71 408.5 minecraft:the_end survival
+waitlog \[starter-kit\] .* kit given to kpb 30
+sleep 1
+> clear kpb
+> effect clear kpb
+> pbot pickup kpb off
+> pbot inv kpb set 0 minecraft:cobblestone 5
+> zcp hold kpb minecraft:diamond*7 minecraft:oak_log*3,minecraft:stick*2
+expect \[zcp\] hold kpb menu=InventoryMenu cursor:minecraft:diamond\*7 grid:minecraft:oak_log\*3 grid:minecraft:stick\*2(\s|$)
+> zcp snap kpb own
+> zcp die kpb
+sleep 3
+> zcp same kpb own
+> zcp count kpb own
+expect \[zcp\] same kpb own places=\d+ total=0\b
+expect \[zcp\] count kpb own stacks=4 ground=0 corpses=0\b
+> clear kpb
+> execute in minecraft:the_end run setblock 418 71 410 minecraft:crafting_table
+> pbot use kpb 418 71 410
+sleep 1
+> zcp hold kpb minecraft:diamond*7 minecraft:oak_log*3,minecraft:stick*2
+expect \[zcp\] hold kpb menu=(?!InventoryMenu)\S+ cursor:minecraft:diamond\*7 grid:minecraft:oak_log\*3 grid:minecraft:stick\*2(\s|$)
+> zcp snap kpb table
+> zcp die kpb
+sleep 3
+> zcp same kpb table
+> zcp count kpb table
+expect \[zcp\] same kpb table places=\d+ total=0\b
+expect \[zcp\] count kpb table stacks=3 ground=0 corpses=0\b
+> clear kpb
+> zcp full kpb minecraft:dirt
+> zcp hold kpb minecraft:diamond*7 minecraft:oak_log*3,minecraft:stick*2
+> zcp snap kpb full
+> zcp die kpb
+sleep 3
+> zcp same kpb full
+> zcp count kpb full
+expect \[zcp\] full kpb filled=36\b
+expect \[zcp\] same kpb full places=\d+ total=0\b
+expect \[zcp\] count kpb full stacks=36 ground=3 corpses=0\b
+> clear kpb
+> execute in minecraft:the_end run setblock 418 71 410 minecraft:air
+> pbot remove kpb
+> kill @e[type=minecraft:item]
+reject (\[zcp\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|No entity was found|no such bot|no such item)
+
+## SQ-CMP-83 | Controls: Overworld, Nether, a death elsewhere in the same tick, the Overworld after the End, and the switch off leave a corpse as before
+@group A
+@commands the 23 stacks of SQ-CMP-81 on four bots: a death in the Overworld, one in the Nether; one End and one Overworld death in the same tick in both orders; the End bot then dies in the Overworld; an End death with `[end_death] keepInventory` off in memory
+@pass each control: nothing kept, one corpse with 21 stacks (the two with Curse of Vanishing are gone), no levels; the End bot keeps all both times although another player drops in the same tick
+@fails an Overworld bot that keeps things: KeepScope is not closed after the End death (pop) or the mark stayed; the End bot with a corpse: the scope of the other player was read. Not 21 but all controls alike: a mod's slot drops elsewhere; look at the diff lines, then correct the number
+@from step6_3b_results.md tests Death elsewhere, End death off
+pace 0.4
+> gamerule doMobSpawning false
+> gamerule keepInventory false
+> execute in minecraft:the_end run forceload add 400 400 431 431
+sleep 6
+> execute in minecraft:the_end run fill 400 70 400 431 70 431 minecraft:end_stone
+> kill @e[type=corpse:corpse]
+> kill @e[type=minecraft:item]
+> forceload add 292000 31008 292031 31039
+> execute in minecraft:the_nether run forceload add 400 400 415 415
+sleep 8
+> execute in minecraft:the_nether run fill 400 70 400 415 70 415 minecraft:netherrack
+> execute in minecraft:the_nether run fill 400 71 400 415 76 415 minecraft:air
+> pbot spawn kpc 292008.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to kpc 30
+sleep 1
+> clear kpc
+> effect clear kpc
+> pbot pickup kpc off
+> pbot spawn kpn 408.5 71 408.5 minecraft:the_nether survival
+waitlog \[starter-kit\] .* kit given to kpn 30
+sleep 1
+> clear kpn
+> effect clear kpn
+> pbot pickup kpn off
+> pbot spawn kpd 424.5 71 408.5 minecraft:the_end survival
+waitlog \[starter-kit\] .* kit given to kpd 30
+sleep 1
+> clear kpd
+> effect clear kpd
+> pbot pickup kpd off
+> zcp rig kpc
+> zcp rig kpn
+> zcp rig kpd
+sleep 3
+count \[zcp\] rig kp[cnd] (?=.*armor=4\b)(?=.*cosmetic=4\b)(?=.*curio_wallet=1\b)(?=.*inv=9\b).*level=30\b == 3
+> zcp snap kpc c
+> zcp snap kpn n
+> zcp die kpc
+> zcp die kpn
+sleep 3
+> zcp count kpc over
+> zcp count kpn nether
+expect \[zcp\] count kpc over stacks=0 ground=0 corpses=1 in_corpses=21 xp=0 mark=false
+expect \[zcp\] count kpn nether stacks=0 ground=0 corpses=1 in_corpses=21 xp=0 mark=false
+> kill @e[type=corpse:corpse]
+> zcp rig kpc
+sleep 2
+> zcp snap kpd d
+> zcp die kpd kpc
+sleep 3
+> zcp same kpd d
+> zcp count kpc first
+> kill @e[type=corpse:corpse]
+> zcp rig kpc
+sleep 2
+> zcp die kpc kpd
+sleep 3
+> zcp same kpd d
+> zcp count kpc second
+count \[zcp\] same kpd d places=0 total=0 pack=true xp=true == 2
+count \[zcp\] count kpc (first|second) stacks=0 ground=0 corpses=1 in_corpses=21 xp=0 mark=false == 2
+> kill @e[type=corpse:corpse]
+> pbot remove kpc
+> pbot spawn kpd 292016.5 -60 31016.5 minecraft:overworld survival
+sleep 2
+> zcp die kpd
+sleep 3
+> zcp count kpd later
+expect \[zcp\] count kpd later stacks=0 ground=0 corpses=1 in_corpses=21 xp=0 mark=false
+> kill @e[type=corpse:corpse]
+> pbot spawn kpd 424.5 71 408.5 minecraft:the_end survival
+sleep 2
+> zcp rig kpd
+sleep 2
+> zcp enddeath off
+> zcp die kpd
+sleep 3
+> zcp count kpd off
+> zcp enddeath on
+> zcp world
+expect \[zcp\] count kpd off stacks=0 ground=0 corpses=1 in_corpses=21 xp=0 mark=false
+expect \[zcp\] world fight=true killed=false .*switch=true
+> kill @e[type=corpse:corpse]
+> pbot remove kpd
+> pbot remove kpn
+> execute in minecraft:the_nether run forceload remove 400 400 415 415
+> forceload remove 292000 31008 292031 31039
+reject (\[zcp\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|No entity was found|no such bot|no such item)
+
+## SQ-CMP-84 | End death: logged out while dead, and the dragon killed between death and respawn: both still keep everything
+@group A
+@commands a bot dies in the End and is logged out in the same tick, its saved player read at the next login, then a normal relog; another bot goes near the exit portal until the first dragon is there; the first bot and the dragon are killed in one tick, before the respawn
+@pass the saved dead player has all 23 stacks, 30 levels and the mark; the mark is gone after a login alive. With the dragon killed in between (`killed=true`) `places=0 total=0`, no corpse
+@fails mark=false after `quit`: the decision is not saved, a respawn after a login on the death screen would lose everything; a corpse after `diedragon`: the respawn asked the fight again. `dragon late`: rig (YUNG's End island starts the fight when a player is within 25 blocks of 0, 0)
+@odds the real respawn button after a login on the death screen cannot be pressed by a bot: see README_step6.md, by hand
+@from the runner's list (logging out on the death screen, the dragon between death and respawn); EndDeath.java class comment
+pace 0.4
+> gamerule doMobSpawning false
+> gamerule keepInventory false
+> execute in minecraft:the_end run forceload add 400 400 431 431
+sleep 6
+> execute in minecraft:the_end run fill 400 70 400 431 70 431 minecraft:end_stone
+> kill @e[type=corpse:corpse]
+> kill @e[type=minecraft:item]
+> pbot spawn kpe 408.5 71 424.5 minecraft:the_end survival
+waitlog \[starter-kit\] .* kit given to kpe 30
+sleep 1
+> clear kpe
+> effect clear kpe
+> pbot pickup kpe off
+> zcp rig kpe
+sleep 3
+expect \[zcp\] rig kpe (?=.*armor=4\b)(?=.*cosmetic=4\b)(?=.*curio_belt=1\b)(?=.*curio_head=1\b)(?=.*curio_ring=2\b)(?=.*curio_wallet=1\b)(?=.*inv=9\b)(?=.*offhand=1\b)(?=.*pack=\[minecraft:diamond\*23,minecraft:iron_ingot\*64\]).*level=30\b
+> zcp snap kpe e
+> zcp quit kpe
+expect \[zcp\] quit kpe online=false
+sleep 2
+> pbot spawn kpe 408.5 71 424.5 minecraft:the_end survival
+sleep 3
+> zcp same kpe e
+> zcp count kpe dead
+expect \[zcp\] count kpe dead stacks=23 ground=0 corpses=0 in_corpses=0 xp=30 mark=true
+> pbot remove kpe
+sleep 2
+> pbot spawn kpe 408.5 71 424.5 minecraft:the_end survival
+sleep 3
+> zcp count kpe alive
+expect \[zcp\] count kpe alive stacks=23 ground=0 corpses=0 in_corpses=0 xp=30 mark=false
+> execute in minecraft:the_end run forceload add 0 0 31 15
+sleep 5
+> execute in minecraft:the_end run setblock 12 139 4 minecraft:glass
+> pbot spawn kpw 12.5 140 4.5 minecraft:the_end creative
+waitlog \[starter-kit\] .* kit given to kpw 30
+sleep 1
+> clear kpw
+> effect clear kpw
+> pbot pickup kpw off
+> zcp await 300
+waitlog \[zcp\] dragon (alive|late) 320
+expect \[zcp\] dragon alive
+> zcp diedragon kpe
+sleep 3
+> zcp world
+> zcp same kpe e
+> zcp count kpe between
+expect \[zcp\] diedragon kpe killed=true
+expect \[zcp\] world fight=true killed=true
+count \[zcp\] same kpe e places=0 total=0 pack=true xp=true == 2
+expect \[zcp\] count kpe between stacks=23 ground=0 corpses=0 in_corpses=0 xp=30 mark=false
+> clear kpe
+> curios clear kpe
+> pbot remove kpe
+> pbot remove kpw
+reject (\[zcp\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|No entity was found|no such bot|no such item)
+
+## SQ-CMP-85 | End death after the first dragon kill: a corpse with everything, as before
+@group A
+@commands the same 23 stacks after SQ-CMP-84 killed the dragon; at the end `/end_island reset`, so the section can run again
+@pass `killed=true`; nothing kept, one corpse with 21 stacks, no levels; after the reset `killed=false`
+@fails stacks kept: EndDeath.keeps reads another flag than hasPreviouslyKilledDragon. killed=false at the start: SQ-CMP-84 did not run before it
+@needs SQ-CMP-84
+@from step6_3b_results.md test End death after the kill
+pace 0.4
+> gamerule doMobSpawning false
+> gamerule keepInventory false
+> execute in minecraft:the_end run forceload add 400 400 431 431
+sleep 6
+> execute in minecraft:the_end run fill 400 70 400 431 70 431 minecraft:end_stone
+> kill @e[type=corpse:corpse]
+> kill @e[type=minecraft:item]
+> zcp world
+expect \[zcp\] world fight=true killed=true
+> pbot spawn kpf 424.5 71 424.5 minecraft:the_end survival
+waitlog \[starter-kit\] .* kit given to kpf 30
+sleep 1
+> clear kpf
+> effect clear kpf
+> pbot pickup kpf off
+> zcp rig kpf
+sleep 3
+expect \[zcp\] rig kpf (?=.*armor=4\b)(?=.*cosmetic=4\b)(?=.*curio_belt=1\b)(?=.*curio_head=1\b)(?=.*curio_ring=2\b)(?=.*curio_wallet=1\b)(?=.*inv=9\b)(?=.*offhand=1\b)(?=.*pack=\[minecraft:diamond\*23,minecraft:iron_ingot\*64\]).*level=30\b
+> zcp die kpf
+sleep 3
+> zcp count kpf after
+expect \[zcp\] count kpf after stacks=0 ground=0 corpses=1 in_corpses=21 xp=0 mark=false
+> kill @e[type=corpse:corpse]
+> pbot remove kpf
+> execute in minecraft:the_end run forceload add 0 0 31 15
+sleep 3
+> end_island reset
+sleep 5
+> zcp world
+expect \[zcp\] world fight=true killed=false
+> execute in minecraft:the_end run forceload remove 0 0 31 15
+> execute in minecraft:the_end run forceload remove 400 400 431 431
+reject (\[zcp\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|No entity was found|no such bot|no such item)
+
+@@section 2
+@@title 1.4.0 step 6 part 3b: pet modes: no wandering without a bed, guard and marking
+@@family server/entities/mobs
+@@feature pets
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@prep copy feature_writeup/todo/build_1_4_0/tests_draft/compat_probe.js kubejs/server_scripts/zz_compat_probe.js
+@@jars creativecompat creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_3b_results.md feature_writeup/todo/build_1_4_0/step6_design.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/pets development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/TamableTameMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/DiDrumCommandMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/FollowOwnerGuardMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CozyCatDiCommandMixin.java development/creativeCompat/src/main/resources/data/creativecompat/tags/entity_types/guard_pets.json
+
+## PETS-19 | A pet that never slept in a pet bed: wolf, grizzly bear and crow only stay and follow; feeding keeps follow; a new pet does not wander
+@group A
+@commands own wolf, crow and (sneaking) grizzly bear clicked six times with an empty hand; the wolf in follow and hurt fed cooked beef; a wolf and a crow tamed through the game's own call
+@pass commands 1 and 2 (crow 1 to 3) come up, 0 never; the fed wolf still has command 2, more health and the bot one beef less; the new wolf has 1 and sits, the new crow 2
+@fails 0 seen: PetGuard.onClick SKIP_WANDER; the fed wolf changes: the giving back in onServerTick; the new pets have 0: TamableTameMixin, PetGuard.settle
+@from step6_3b_results.md tests Pet without a bed, Feeding while following, New pet; B118
+pace 0.4
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set midnight
+> weather clear 1000000
+> forceload add 292064 31008 292159 31071
+sleep 3
+> kill @e[type=!player,x=292064,y=-64,z=31008,dx=96,dy=40,dz=64]
+> pbot spawn pta 292072.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to pta 30
+sleep 1
+> clear pta
+> effect clear pta
+> pbot pickup pta off
+> data get entity pta UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> summon minecraft:wolf 292074.5 -60 31016.5 {Tags:["p19w"],Owner:[I;{U1},{U2},{U3},{U4}],PersistenceRequired:1b}
+> summon alexsmobs:crow 292072.5 -60 31018.5 {Tags:["p19c"],Owner:[I;{U1},{U2},{U3},{U4}],PersistenceRequired:1b}
+> summon alexsmobs:grizzly_bear 292070.5 -60 31014.5 {Tags:["p19g"],Owner:[I;{U1},{U2},{U3},{U4}],PersistenceRequired:1b}
+sleep 2
+> pbot interact pta @e[tag=p19w,limit=1]
+sleep 0.6
+> zcp pet p19w wolf1
+> pbot interact pta @e[tag=p19w,limit=1]
+sleep 0.6
+> zcp pet p19w wolf2
+> pbot interact pta @e[tag=p19w,limit=1]
+sleep 0.6
+> zcp pet p19w wolf3
+> pbot interact pta @e[tag=p19w,limit=1]
+sleep 0.6
+> zcp pet p19w wolf4
+> pbot interact pta @e[tag=p19w,limit=1]
+sleep 0.6
+> zcp pet p19w wolf5
+> pbot interact pta @e[tag=p19w,limit=1]
+sleep 0.6
+> zcp pet p19w wolf6
+> pbot interact pta @e[tag=p19c,limit=1]
+sleep 0.6
+> zcp pet p19c crow1
+> pbot interact pta @e[tag=p19c,limit=1]
+sleep 0.6
+> zcp pet p19c crow2
+> pbot interact pta @e[tag=p19c,limit=1]
+sleep 0.6
+> zcp pet p19c crow3
+> pbot interact pta @e[tag=p19c,limit=1]
+sleep 0.6
+> zcp pet p19c crow4
+> pbot interact pta @e[tag=p19c,limit=1]
+sleep 0.6
+> zcp pet p19c crow5
+> pbot interact pta @e[tag=p19c,limit=1]
+sleep 0.6
+> zcp pet p19c crow6
+> pbot sneak pta on
+> pbot interact pta @e[tag=p19g,limit=1]
+sleep 0.6
+> zcp pet p19g bear1
+> pbot interact pta @e[tag=p19g,limit=1]
+sleep 0.6
+> zcp pet p19g bear2
+> pbot interact pta @e[tag=p19g,limit=1]
+sleep 0.6
+> zcp pet p19g bear3
+> pbot interact pta @e[tag=p19g,limit=1]
+sleep 0.6
+> zcp pet p19g bear4
+> pbot interact pta @e[tag=p19g,limit=1]
+sleep 0.6
+> zcp pet p19g bear5
+> pbot interact pta @e[tag=p19g,limit=1]
+sleep 0.6
+> zcp pet p19g bear6
+> pbot sneak pta off
+expect \[zcp\] pet wolf\d minecraft:wolf command=1 sits=1 guard=false slept=false
+expect \[zcp\] pet wolf\d minecraft:wolf command=2 sits=0 guard=false
+expect \[zcp\] pet crow\d alexsmobs:crow command=1\b
+expect \[zcp\] pet crow\d alexsmobs:crow command=2\b
+expect \[zcp\] pet bear\d alexsmobs:grizzly_bear command=1\b
+expect \[zcp\] pet bear\d alexsmobs:grizzly_bear command=2\b
+reject \[zcp\] pet (wolf|crow|bear)\d \S+ command=(0|-1)\b
+> data merge entity @e[tag=p19w,limit=1] {DICommand:2,Sitting:0b,Health:6f}
+> pbot inv pta set 0 minecraft:cooked_beef 4
+> pbot inv pta select 0
+sleep 1
+> zcp pet p19w hungry
+> pbot interact pta @e[tag=p19w,limit=1]
+sleep 1
+> zcp pet p19w fed
+> pbot inv pta get
+expect \[zcp\] pet hungry minecraft:wolf command=2 .*health=6\.0
+expect \[zcp\] pet fed minecraft:wolf command=2 (?!.*health=6\.0)
+expect verb=pbot\.inv bot=pta slot=0 item=minecraft:cooked_beef\*3\b
+> summon minecraft:wolf 292076.5 -60 31020.5 {Tags:["p19n"],PersistenceRequired:1b}
+> summon alexsmobs:crow 292078.5 -60 31020.5 {Tags:["p19m"],PersistenceRequired:1b}
+sleep 1
+> zcp tame pta p19n sit
+> zcp tame pta p19m stand
+sleep 1
+> zcp pet p19n newwolf
+> zcp pet p19m newcrow
+expect \[zcp\] pet newwolf minecraft:wolf command=1 sits=1
+expect \[zcp\] pet newcrow alexsmobs:crow command=2\b
+> kill @e[type=!player,x=292064,y=-64,z=31008,dx=96,dy=40,dz=64]
+> pbot remove pta
+reject (\[zcp\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|No entity was found|no such bot|no such item)
+
+## PETS-20 | Command Drum: wander only for the pet that slept, stay and follow for both; it ends a wolf's guard, a goose's too
+@group A
+@commands two wolves in follow, one that slept in a bed, a third on guard, and a goose on guard; the drum struck three times (wander, stay, follow)
+@pass after wander: slept 0, the other still 2, the guard over; after stay 1 and 1; after follow 2 and 2. LOOK: the goose line after follow
+@fails DiDrumCommandMixin, GuardRules.drum. The goose is expected to FAIL to follow as built (read, not run): DI gives commands only to IComandableMob, so PetGuard.drum never sees a goose and its guard goes on; tell the runner, the design says any drum command ends a guard
+@from step6_3b_results.md test Drum; B118
+pace 0.4
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set midnight
+> weather clear 1000000
+> forceload add 292064 31008 292159 31071
+sleep 3
+> kill @e[type=!player,x=292064,y=-64,z=31008,dx=96,dy=40,dz=64]
+> pbot spawn ptb 292072.5 -60 31032.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ptb 30
+sleep 1
+> clear ptb
+> effect clear ptb
+> pbot pickup ptb off
+> data get entity ptb UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> setblock 292076 -60 31036 domesticationinnovation:pet_bed_red
+> summon minecraft:wolf 292074.5 -60 31032.5 {Tags:["p20s"],Owner:[I;{U1},{U2},{U3},{U4}],DICommand:2,PersistenceRequired:1b,CitadelData:{HasPetBed:1b,PetBedX:292076,PetBedY:-60,PetBedZ:31036,PetBedDimension:"minecraft:overworld"}}
+> summon minecraft:wolf 292074.5 -60 31030.5 {Tags:["p20n"],Owner:[I;{U1},{U2},{U3},{U4}],DICommand:2,PersistenceRequired:1b}
+> summon minecraft:wolf 292070.5 -60 31034.5 {Tags:["p20g"],Owner:[I;{U1},{U2},{U3},{U4}],DICommand:0,PersistenceRequired:1b,CitadelData:{HasPetBed:1b,PetBedX:292076,PetBedY:-60,PetBedZ:31036,PetBedDimension:"minecraft:overworld"}}
+> summon untitledduckmod:goose 292070.5 -60 31030.5 {Tags:["p20d"],Owner:[I;{U1},{U2},{U3},{U4}],PersistenceRequired:1b,CitadelData:{HasPetBed:1b,PetBedX:292076,PetBedY:-60,PetBedZ:31036,PetBedDimension:"minecraft:overworld"}}
+sleep 2
+> pbot interact ptb @e[tag=p20g,limit=1]
+> pbot interact ptb @e[tag=p20d,limit=1]
+sleep 1
+> zcp pet p20g before
+> zcp pet p20d goose0
+expect \[zcp\] pet before minecraft:wolf command=0 sits=0 guard=true slept=true post=292076,-60,31036
+> setblock 292072 -60 31034 domesticationinnovation:drum[command=0]
+> pbot use ptb 292072 -60 31034
+sleep 1
+> zcp pet p20s slept0
+> zcp pet p20n never0
+> zcp pet p20g guard0
+expect \[zcp\] pet slept0 minecraft:wolf command=0 sits=0 guard=false
+expect \[zcp\] pet never0 minecraft:wolf command=2\b
+expect \[zcp\] pet guard0 minecraft:wolf command=0 sits=0 guard=false
+> pbot use ptb 292072 -60 31034
+sleep 1
+> zcp pet p20s slept1
+> zcp pet p20n never1
+expect \[zcp\] pet slept1 minecraft:wolf command=1 sits=1
+expect \[zcp\] pet never1 minecraft:wolf command=1 sits=1
+> pbot interact ptb @e[tag=p20d,limit=1]
+sleep 1
+> zcp pet p20d goose1
+> pbot use ptb 292072 -60 31034
+sleep 1
+> zcp pet p20s slept2
+> zcp pet p20n never2
+> zcp pet p20d goose2
+expect \[zcp\] pet slept2 minecraft:wolf command=2 sits=0
+expect \[zcp\] pet never2 minecraft:wolf command=2 sits=0
+look goose2 says guard=false (the drum ends every guard); guard=true is the gap named above
+> kill @e[type=!player,x=292064,y=-64,z=31008,dx=96,dy=40,dz=64]
+> pbot remove ptb
+reject (\[zcp\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|No entity was found|no such bot|no such item)
+
+## PETS-21 | Wolf on guard: kills a zombie 8 blocks from the bed, leaves one at 20, a calm Enderman and an iron golem, gives up beyond 16, stays when the owner goes, still guards after its chunk was unloaded
+@group A
+@commands a wolf that slept, 4 blocks from its bed, clicked in wander; a zombie at 8; then a zombie at 20, an Enderman and an iron golem within 8; a zombie with 1000 health moved from 6 to 19 while the wolf bites; the owner 60 blocks off; the chunk unloaded and loaded
+@pass guard with the bed as post; the first zombie dead within 40 s after the 3 s glow; the other three untouched after 12 s; the far zombie no longer the target and the wolf back within 12 blocks; guard and post unchanged at the end
+@fails PetGuard.start (post), nearest and hostile, PetGuardTargetGoal (leash), PetGuardGoal (way back), FollowOwnerGuardMixin (walks to the owner); lost after the unload: the mark is not in the saved Citadel data
+@from step6_3b_results.md tests Wolf on guard, Neutral mobs, Guard is saved; B100, B114
+pace 0.4
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set midnight
+> weather clear 1000000
+> forceload add 292064 31008 292159 31071
+sleep 3
+> kill @e[type=!player,x=292064,y=-64,z=31008,dx=96,dy=40,dz=64]
+> pbot spawn ptc 292100.5 -60 31040.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ptc 30
+sleep 1
+> clear ptc
+> effect clear ptc
+> pbot pickup ptc off
+> data get entity ptc UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> setblock 292104 -60 31040 domesticationinnovation:pet_bed_red
+> summon minecraft:wolf 292101.5 -60 31042.5 {Tags:["p21w"],Owner:[I;{U1},{U2},{U3},{U4}],DICommand:0,PersistenceRequired:1b,Invulnerable:1b,CitadelData:{HasPetBed:1b,PetBedX:292104,PetBedY:-60,PetBedZ:31040,PetBedDimension:"minecraft:overworld"}}
+sleep 2
+> pbot interact ptc @e[tag=p21w,limit=1]
+sleep 1
+> zcp pet p21w start
+expect \[zcp\] pet start minecraft:wolf command=0 sits=0 guard=true slept=true post=292104,-60,31040
+> summon minecraft:zombie 292112.5 -60 31040.5 {Tags:["p21a"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+repeat 6
+sleep 0.5
+> zcp mob p21a near
+end
+expect \[zcp\] mob near minecraft:zombie .*glow=true
+sleep 35
+> zcp mob p21a near2
+expect \[zcp\] mob near2 gone
+> summon minecraft:zombie 292124.5 -60 31040.5 {Tags:["p21b"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+> summon minecraft:enderman 292108.5 -60 31044.5 {Tags:["p21e"],NoAI:1b,PersistenceRequired:1b}
+> summon minecraft:iron_golem 292104.5 -60 31046.5 {Tags:["p21i"],NoAI:1b}
+sleep 12
+> zcp mob p21b far
+> zcp mob p21e ender
+> zcp mob p21i golem
+> zcp pet p21w calm
+expect \[zcp\] mob far minecraft:zombie health=20\.0 glow=false
+expect \[zcp\] mob ender minecraft:enderman health=40\.0 glow=false
+expect \[zcp\] mob golem minecraft:iron_golem health=100\.0 glow=false
+expect \[zcp\] pet calm .*target=none
+> kill @e[tag=p21b]
+> kill @e[tag=p21e]
+> kill @e[tag=p21i]
+> summon minecraft:zombie 292110.5 -60 31040.5 {Tags:["p21l"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:1000f,Attributes:[{Name:"minecraft:generic.max_health",Base:1000d}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+sleep 6
+> zcp pet p21w bites
+expect \[zcp\] pet bites .*target=minecraft:zombie
+> tp @e[tag=p21l,limit=1] 292123.5 -60 31040.5
+sleep 3
+> zcp pet p21w letgo
+expect \[zcp\] pet letgo .*target=none
+> kill @e[tag=p21l]
+> tp ptc 292160.5 -60 31040.5
+sleep 20
+> zcp pet p21w alone
+expect \[zcp\] pet alone minecraft:wolf command=0 sits=0 guard=true .*post=292104,-60,31040 away=(\d|1[0-2])\.\d
+> forceload remove 292064 31008 292159 31071
+> pbot remove ptc
+sleep 25
+> execute if entity @e[tag=p21w] run say PETS21 STILL-LOADED
+reject \] PETS21 STILL-LOADED
+> forceload add 292064 31008 292159 31071
+sleep 6
+> zcp pet p21w loaded
+expect \[zcp\] pet loaded minecraft:wolf command=0 sits=0 guard=true .*post=292104,-60,31040 away=(\d|1[0-2])\.\d
+> kill @e[type=!player,x=292064,y=-64,z=31008,dx=96,dy=40,dz=64]
+reject (\[zcp\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|No entity was found|no such bot|no such item)
+
+## PETS-22 | Marking: sugar glider, axolotl and frog on guard make a zombie glow and do not fight it; at most one mark in 10 s
+@group A
+@commands the three pets that slept, each alone in a glass pen 40 blocks from the next, clicked in wander; a zombie at 6 blocks; the ticks until its next line read about 4, 8 and 14 s after the zombie came
+@pass guard=true for all three; each zombie glows once, keeps 20 health and is no target; the wait runs down from 4 to 8 s and is long again at 14 s: one mark in 10 s
+@fails guard=false for one: Domestication Innovation's own NBT keys (Tamed, DICommand) or PetGuard.scheme; no glow: line of sight, PetGuard.onLivingTick; damage: PetGuard.attacks (the tag guard_pets, brain mobs)
+@from step6_3b_results.md test Marking; B116
+pace 0.4
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set midnight
+> weather clear 1000000
+> forceload add 292064 31008 292159 31071
+sleep 3
+> kill @e[type=!player,x=292064,y=-64,z=31008,dx=96,dy=40,dz=64]
+> pbot spawn ptd 292072.5 -60 31060.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ptd 30
+sleep 1
+> clear ptd
+> effect clear ptd
+> pbot pickup ptd off
+> data get entity ptd UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> summon alexsmobs:sugar_glider 292074.5 -60 31060.5 {Tags:["p22s"],Owner:[I;{U1},{U2},{U3},{U4}],SugarGliderCommand:0,PersistenceRequired:1b,CitadelData:{HasPetBed:1b,PetBedX:292076,PetBedY:-60,PetBedZ:31060,PetBedDimension:"minecraft:overworld"}}
+> summon minecraft:axolotl 292108.5 -60 31060.5 {Tags:["p22a"],Owner:[I;{U1},{U2},{U3},{U4}],Tamed:1b,DICommand:0,PersistenceRequired:1b,CitadelData:{HasPetBed:1b,PetBedX:292110,PetBedY:-60,PetBedZ:31060,PetBedDimension:"minecraft:overworld"}}
+> summon minecraft:frog 292144.5 -60 31060.5 {Tags:["p22f"],Owner:[I;{U1},{U2},{U3},{U4}],Tamed:1b,DICommand:0,PersistenceRequired:1b,CitadelData:{HasPetBed:1b,PetBedX:292146,PetBedY:-60,PetBedZ:31060,PetBedDimension:"minecraft:overworld"}}
+sleep 1
+> pbot interact ptd @e[tag=p22s,limit=1]
+> tp ptd 292106.5 -60 31060.5
+sleep 1
+> pbot interact ptd @e[tag=p22a,limit=1]
+> tp ptd 292142.5 -60 31060.5
+sleep 1
+> pbot interact ptd @e[tag=p22f,limit=1]
+sleep 1
+> zcp pet p22s glider
+> zcp pet p22a axolotl
+> zcp pet p22f frog
+expect \[zcp\] pet glider alexsmobs:sugar_glider command=0 .*guard=true
+expect \[zcp\] pet axolotl minecraft:axolotl command=0 .*guard=true
+expect \[zcp\] pet frog minecraft:frog command=0 .*guard=true
+> summon minecraft:zombie 292080.5 -60 31060.5 {Tags:["p22zs"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+> summon minecraft:zombie 292114.5 -60 31060.5 {Tags:["p22za"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+> summon minecraft:zombie 292150.5 -60 31060.5 {Tags:["p22zf"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+sleep 1.2
+> zcp mob p22zs zglider
+> zcp mob p22za zaxolotl
+> zcp mob p22zf zfrog
+count \[zcp\] mob z(glider|axolotl|frog) minecraft:zombie health=20\.0 glow=true == 3
+> zcp pet p22s t4
+sleep 3
+> zcp pet p22s t8
+sleep 6
+> zcp pet p22s t14
+expect \[zcp\] pet t4 .*target=none .*due=([89]\d|1\d\d)\b
+expect \[zcp\] pet t8 .*target=none .*due=([5-9]|[1-7]\d)\b
+expect \[zcp\] pet t14 .*target=none .*due=([89]\d|1\d\d)\b
+> zcp mob p22zs end
+> zcp mob p22za end
+> zcp mob p22zf end
+count \[zcp\] mob end minecraft:zombie health=20\.0 == 3
+> kill @e[type=!player,x=292064,y=-64,z=31008,dx=96,dy=40,dz=64]
+> pbot remove ptd
+reject (\[zcp\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|No entity was found|no such bot|no such item)
+
+## PETS-23 | A guard ends: the next click, a Poisonous Potato; goose and gorilla go stand, guard, sit; the gorilla's own sitting ends nothing
+@group A
+@commands a wolf that slept clicked four times, guarding again after two more, then fed a Poisonous Potato; a goose and a gorilla that slept clicked three times; the gorilla left on guard for 60 s
+@pass wolf: guard, stay (guard over), follow, wander, guard; the potato: guard=false slept=false. Goose and gorilla: guard, then sitting without guard, then standing; the gorilla's guard is still on after 60 s
+@fails RELEASE in PetGuard.onClick; the potato: PetBonds.onFeed or GuardRules.ends (up to 1 s later); the gorilla: PetGuard.toldToSit reads the pose, not forcedSit
+@from step6_3b_results.md tests Guard ends, Goose and gorilla
+pace 0.4
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set midnight
+> weather clear 1000000
+> forceload add 292064 31008 292159 31071
+sleep 3
+> kill @e[type=!player,x=292064,y=-64,z=31008,dx=96,dy=40,dz=64]
+> pbot spawn pte 292136.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to pte 30
+sleep 1
+> clear pte
+> effect clear pte
+> pbot pickup pte off
+> data get entity pte UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> setblock 292140 -60 31020 domesticationinnovation:pet_bed_red
+> summon minecraft:wolf 292138.5 -60 31016.5 {Tags:["p23w"],Owner:[I;{U1},{U2},{U3},{U4}],DICommand:0,PersistenceRequired:1b,CitadelData:{HasPetBed:1b,PetBedX:292140,PetBedY:-60,PetBedZ:31020,PetBedDimension:"minecraft:overworld"}}
+> summon untitledduckmod:goose 292136.5 -60 31018.5 {Tags:["p23d"],Owner:[I;{U1},{U2},{U3},{U4}],PersistenceRequired:1b,CitadelData:{HasPetBed:1b,PetBedX:292140,PetBedY:-60,PetBedZ:31020,PetBedDimension:"minecraft:overworld"}}
+> summon alexsmobs:gorilla 292134.5 -60 31014.5 {Tags:["p23g"],Owner:[I;{U1},{U2},{U3},{U4}],PersistenceRequired:1b,CitadelData:{HasPetBed:1b,PetBedX:292140,PetBedY:-60,PetBedZ:31020,PetBedDimension:"minecraft:overworld"}}
+sleep 1
+> pbot interact pte @e[tag=p23w,limit=1]
+sleep 0.6
+> zcp pet p23w w1
+> pbot interact pte @e[tag=p23w,limit=1]
+sleep 0.6
+> zcp pet p23w w2
+> pbot interact pte @e[tag=p23w,limit=1]
+sleep 0.6
+> zcp pet p23w w3
+> pbot interact pte @e[tag=p23w,limit=1]
+sleep 0.6
+> zcp pet p23w w4
+> pbot interact pte @e[tag=p23w,limit=1]
+sleep 0.6
+> zcp pet p23w w5
+expect \[zcp\] pet w1 minecraft:wolf command=0 sits=0 guard=true
+expect \[zcp\] pet w2 minecraft:wolf command=1 sits=1 guard=false
+expect \[zcp\] pet w3 minecraft:wolf command=2 sits=0 guard=false
+expect \[zcp\] pet w4 minecraft:wolf command=0 sits=0 guard=false
+expect \[zcp\] pet w5 minecraft:wolf command=0 sits=0 guard=true
+> pbot inv pte set 0 minecraft:poisonous_potato 1
+> pbot inv pte select 0
+> pbot interact pte @e[tag=p23w,limit=1]
+sleep 2
+> zcp pet p23w potato
+expect \[zcp\] pet potato minecraft:wolf .*guard=false slept=false
+> clear pte
+> pbot interact pte @e[tag=p23d,limit=1]
+sleep 0.6
+> zcp pet p23d d1
+> pbot interact pte @e[tag=p23d,limit=1]
+sleep 0.6
+> zcp pet p23d d2
+> pbot interact pte @e[tag=p23d,limit=1]
+sleep 0.6
+> zcp pet p23d d3
+expect \[zcp\] pet d1 untitledduckmod:goose .*sits=0 guard=true
+expect \[zcp\] pet d2 untitledduckmod:goose .*sits=1 guard=false
+expect \[zcp\] pet d3 untitledduckmod:goose .*sits=0 guard=false
+> pbot interact pte @e[tag=p23g,limit=1]
+sleep 0.6
+> zcp pet p23g g1
+> pbot interact pte @e[tag=p23g,limit=1]
+sleep 0.6
+> zcp pet p23g g2
+> pbot interact pte @e[tag=p23g,limit=1]
+sleep 0.6
+> zcp pet p23g g3
+> pbot interact pte @e[tag=p23g,limit=1]
+sleep 0.6
+> zcp pet p23g g4
+expect \[zcp\] pet g1 alexsmobs:gorilla .*guard=true
+expect \[zcp\] pet g2 alexsmobs:gorilla .*guard=false
+expect \[zcp\] pet g3 alexsmobs:gorilla .*guard=false
+expect \[zcp\] pet g4 alexsmobs:gorilla .*guard=true
+repeat 4
+sleep 15
+> zcp pet p23g rests
+end
+count \[zcp\] pet rests alexsmobs:gorilla .*guard=true == 4
+> kill @e[type=!player,x=292064,y=-64,z=31008,dx=96,dy=40,dz=64]
+> pbot remove pte
+reject (\[zcp\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|No entity was found|no such bot|no such item)
+
+## PETS-24 | Cozy cat: follows its owner without a bed, by foot and by teleport; on guard it marks a zombie and does not attack it
+@group A
+@commands an own cat without a bed, clicked from sitting to follow, the bot walks 14 blocks, then is moved 40; a second cat with a linked bed in Guard, a zombie at 5 blocks
+@pass the first cat within 6 blocks both times; the zombie keeps 20 health for 12 s; LOOK: glow=true in one of the six lines (whether Cozy itself makes it glow was not found in the code)
+@fails the cat stays: CozyCatDiCommandMixin (Domestication Innovation holds the follow goal). No mark: the cat has no usable home (rig, compare SQ-PET-71). The attack on a mob hooked with the feather needs a client: README_step6.md
+@from step6_3b_results.md tests Cozy cat, Cat on guard; SQ-PET-71, SQ-PET-72
+pace 0.4
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set midnight
+> weather clear 1000000
+> forceload add 292064 31008 292159 31071
+sleep 3
+> kill @e[type=!player,x=292064,y=-64,z=31008,dx=96,dy=40,dz=64]
+> pbot spawn ptf 292072.5 -60 31048.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ptf 30
+sleep 1
+> clear ptf
+> effect clear ptf
+> pbot pickup ptf off
+> data get entity ptf UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> summon minecraft:cat 292073.5 -60 31049.5 {Tags:["p24a"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"p24a"}',PersistenceRequired:1b,Sitting:1b}
+sleep 4
+> pbot interact ptf @e[name=p24a,limit=1]
+sleep 1
+> data get entity @e[name=p24a,limit=1] Sitting
+expect p24a has the following entity data: 0b
+> pbot moveto ptf 292086.5 31048.5 walk 300
+waitlog verb=pbot\.moveto bot=ptf end=\S+ .* x=29208 30
+sleep 6
+> execute at ptf if entity @e[name=p24a,distance=..6] run say PETS24 WALKED
+> tp ptf 292126.5 -60 31048.5
+sleep 8
+> execute at ptf if entity @e[name=p24a,distance=..8] run say PETS24 TELEPORTED
+expect \] PETS24 WALKED
+expect \] PETS24 TELEPORTED
+> kill @e[name=p24a]
+> summon minecraft:cat 292127.5 -60 31049.5 {Tags:["p24b"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"p24b"}',PersistenceRequired:1b}
+sleep 5
+> setblock 292129 -60 31051 domesticationinnovation:pet_bed_red
+> cdevtest use 292129 -60 31051 as=ptf held=cozys-improved-cats:training_string face=up
+sleep 2
+> pbot hold ptf cozys-improved-cats:training_string
+> pbot interact ptf @e[name=p24b,limit=1]
+sleep 2
+> data get entity @e[name=p24b,limit=1] CozyCatsFeatures
+waitlog home_id 10
+> data merge entity @e[name=p24b,limit=1] {Sitting:0b,CozyCatsFeatures:{mode:"GUARD"}}
+> summon minecraft:zombie 292134.5 -60 31051.5 {Tags:["p24z"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+repeat 6
+sleep 2
+> zcp mob p24z cat
+end
+expect \[zcp\] mob cat minecraft:zombie health=20\.0
+look glow=true in one of the six `mob cat` lines: the cat marked it
+reject \[zcp\] mob cat (gone|minecraft:zombie health=1?\d\.\d)
+> kill @e[type=!player,x=292064,y=-64,z=31008,dx=96,dy=40,dz=64]
+> pbot remove ptf
+> forceload remove 292064 31008 292159 31071
+reject (\[zcp\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|No entity was found|no such bot|no such item)
+
+@@section 3
+@@title 1.4.0 step 6 part 3b: waystones and the right pickaxe, FTB Essentials commands, no force loading
+@@family server/blocks/gameplay
+@@feature creative_compat
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@prep copy defaultconfigs defaultconfigs
+@@prep copy feature_writeup/todo/build_1_4_0/tests_draft/compat_probe.js kubejs/server_scripts/zz_compat_probe.js
+@@jars creativecompat creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_3b_results.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WaystoneBreaking.java kubejs/data/creativecompat/kubejs/tags/blocktags.js defaultconfigs/ftbessentials-server.snbt defaultconfigs/ftbchunks/ftbchunks-world.snbt
+
+## SQ-CMP-86 | Waystones and sharestones break only under a diamond or netherite pickaxe; portstones and warp plates keep their tool
+@group A
+@commands two waystones, two sharestones, a portstone and a warp plate placed by a bot; the share of each block broken per tick with a bare hand, an iron, a diamond and a netherite pickaxe; the waystone and a sharestone then mined with diamond
+@pass hand and iron: 0 or less for the four waystones and sharestones, above 0 for the other two; diamond and netherite: above 0 for all; the mined ones are gone and lie on the ground as items
+@fails `block_wants_tool=false`: expected as built (read, not run). Waystones 11.4.2 sets no tool requirement on its blocks (ModBlocks.defaultProperties), so Player.hasCorrectToolForDrops is true for a bare hand and WaystoneBreaking.onBreakSpeed never cancels; the tag alone does nothing. The block needs setRequiresTool(true) or the check the tag itself (ItemStack.isCorrectToolForDrops)
+@from step6_3b_results.md tests Waystone, wrong tool and right tool; A13
+pace 0.3
+> forceload add 292192 31008 292239 31039
+sleep 3
+> pbot spawn wsa 292208.5 -60 31017.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to wsa 30
+sleep 1
+> clear wsa
+> effect clear wsa
+> pbot pickup wsa off
+> tp wsa 292208.5 -60 31017.5
+> pbot inv wsa set 0 waystones:waystone 1
+> pbot use wsa 292208 -61 31020 up
+> cdevtest state 292208 -60 31020
+> tp wsa 292212.5 -60 31017.5
+> pbot inv wsa set 0 waystones:mossy_waystone 1
+> pbot use wsa 292212 -61 31020 up
+> cdevtest state 292212 -60 31020
+> tp wsa 292216.5 -60 31017.5
+> pbot inv wsa set 0 waystones:sharestone 1
+> pbot use wsa 292216 -61 31020 up
+> cdevtest state 292216 -60 31020
+> tp wsa 292220.5 -60 31017.5
+> pbot inv wsa set 0 waystones:white_sharestone 1
+> pbot use wsa 292220 -61 31020 up
+> cdevtest state 292220 -60 31020
+> tp wsa 292224.5 -60 31017.5
+> pbot inv wsa set 0 waystones:portstone 1
+> pbot use wsa 292224 -61 31020 up
+> cdevtest state 292224 -60 31020
+> tp wsa 292228.5 -60 31017.5
+> pbot inv wsa set 0 waystones:warp_plate 1
+> pbot use wsa 292228 -61 31020 up
+> cdevtest state 292228 -60 31020
+count verb=state pos=2922\d\d,-60,31020 state="?waystones: == 6
+> pbot inv wsa clear
+> zcp dig wsa 292208 -60 31020 hand_waystone
+> zcp dig wsa 292212 -60 31020 hand_mossy_waystone
+> zcp dig wsa 292216 -60 31020 hand_sharestone
+> zcp dig wsa 292220 -60 31020 hand_white_sharestone
+> zcp dig wsa 292224 -60 31020 hand_portstone
+> zcp dig wsa 292228 -60 31020 hand_warp_plate
+> pbot inv wsa set 0 minecraft:iron_pickaxe 1
+> zcp dig wsa 292208 -60 31020 iron_waystone
+> zcp dig wsa 292212 -60 31020 iron_mossy_waystone
+> zcp dig wsa 292216 -60 31020 iron_sharestone
+> zcp dig wsa 292220 -60 31020 iron_white_sharestone
+> zcp dig wsa 292224 -60 31020 iron_portstone
+> zcp dig wsa 292228 -60 31020 iron_warp_plate
+> pbot inv wsa set 0 minecraft:diamond_pickaxe 1
+> zcp dig wsa 292208 -60 31020 diamond_waystone
+> zcp dig wsa 292212 -60 31020 diamond_mossy_waystone
+> zcp dig wsa 292216 -60 31020 diamond_sharestone
+> zcp dig wsa 292220 -60 31020 diamond_white_sharestone
+> zcp dig wsa 292224 -60 31020 diamond_portstone
+> zcp dig wsa 292228 -60 31020 diamond_warp_plate
+> pbot inv wsa set 0 minecraft:netherite_pickaxe 1
+> zcp dig wsa 292208 -60 31020 netherite_waystone
+> zcp dig wsa 292212 -60 31020 netherite_mossy_waystone
+> zcp dig wsa 292216 -60 31020 netherite_sharestone
+> zcp dig wsa 292220 -60 31020 netherite_white_sharestone
+> zcp dig wsa 292224 -60 31020 netherite_portstone
+> zcp dig wsa 292228 -60 31020 netherite_warp_plate
+count \[zcp\] dig (hand|iron)_\S*(waystone|sharestone) \S+ per_tick=(-\S+|0\.00000) == 8
+count \[zcp\] dig (hand|iron)_(portstone|warp_plate) \S+ per_tick=(?!0\.00000)\d == 4
+count \[zcp\] dig (diamond|netherite)_\S+ \S+ per_tick=(?!0\.00000)\d == 12
+> pbot inv wsa set 0 minecraft:diamond_pickaxe 1
+> pbot break wsa 292208 -60 31020
+> pbot break wsa 292216 -60 31020
+sleep 1
+> cdevtest items 292212 -60 31020 8
+expect verb=items items=\S*waystones:waystone:1\b
+expect verb=items items=\S*waystones:sharestone:1\b
+> fill 292200 -60 31018 292232 -58 31022 minecraft:air
+> kill @e[type=minecraft:item,x=292212,y=-60,z=31020,distance=..24]
+> pbot remove wsa
+> forceload remove 292192 31008 292239 31039
+reject (\[zcp\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|No entity was found|no such bot|no such item)
+
+## SQ-CMP-87 | FTB defaults in a new world: home, back, spawn and tpa work, warp, rtp, kickme, trashcan, enderchest, leaderboard, recording and nickname are gone, for operators too; no chunk can be force loaded
+@group A
+@family server/load/gameplay
+@commands the world's two FTB files; which commands a player and an operator may use; sethome, home; a claim and a force load through FTB Chunks' own calls
+@pass both files hold the pack's values; the first seven commands yes, the others no at both levels; home brings the bot back; claim=true load=false limit=0 claims=500
+@fails values missing: `defaultconfigs/` was not copied (rig) or an old world. `leaderboard=yes` alone: expected as built (read, not run). FTB Essentials 1902.3.5 registers /leaderboard without asking its setting (MiscCommands.register), so the default file cannot switch it off
+@odds the command names of rec and nick are recording, streaming and nickname
+@from step6_3b_results.md tests FTB commands, Force loading; B32
+pace 0.4
+> forceload add 292192 31040 292239 31071
+sleep 3
+shell W=$(sed -n 's/^level-name=//p' server.properties); cat "$W/serverconfig/ftbchunks-world.snbt" | grep -E "max_claimed_chunks|max_force_loaded_chunks|force_disable_minimap"; grep -q "max_force_loaded_chunks: 0" "$W/serverconfig/ftbchunks-world.snbt" && grep -q "force_disable_minimap: true" "$W/serverconfig/ftbchunks-world.snbt" && test "$(grep -c "enabled: false" "$W/serverconfig/ftbessentials.snbt")" -ge 8
+> pbot spawn fta 292200.5 -60 31048.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to fta 30
+sleep 1
+> clear fta
+> effect clear fta
+> pbot pickup fta off
+> zcp cmds fta home sethome delhome listhomes back spawn tpa warp listwarps rtp kickme trashcan enderchest leaderboard recording streaming nickname
+> op @a[name=fta]
+> zcp cmds fta home sethome delhome listhomes back spawn tpa warp setwarp rtp kickme trashcan enderchest leaderboard recording streaming nicknamefor
+> deop @a[name=fta]
+count \[zcp\] cmds fta level2=(true|false) home=yes sethome=yes delhome=yes listhomes=yes back=yes spawn=yes tpa=yes warp=no == 2
+expect \[zcp\] cmds fta level2=false .* warp=no listwarps=no rtp=no kickme=no trashcan=no enderchest=no leaderboard=no recording=no streaming=no nickname=no
+expect \[zcp\] cmds fta level2=true .* warp=no setwarp=no rtp=no kickme=no trashcan=no enderchest=no leaderboard=no recording=no streaming=no nicknamefor=no
+> execute as fta at fta run sethome zq
+> tp fta 292230.5 -60 31060.5
+sleep 1
+> execute as fta at fta run home zq
+sleep 6
+> execute if entity @a[name=fta,x=292200.5,y=-60,z=31048.5,distance=..3] run say CMP87 HOME
+expect \] CMP87 HOME
+> zcp force fta 292200 31048
+expect \[zcp\] force fta claim=true load=false limit=0 claims=500
+> pbot remove fta
+> forceload remove 292192 31040 292239 31071
+reject (\[zcp\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|No entity was found|no such bot|no such item)

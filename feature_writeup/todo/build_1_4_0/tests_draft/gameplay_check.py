@@ -38,11 +38,7 @@ def spiders(x0):
 	for tag in ('pt31sweb', 'pt31srein', 'pt31sbarb', 'pt31srazor', 'pt31cweb', 'pt31crazor', 'pt31pweb', 'pt31prazor'):
 		check(tag in took, f'{tag} gets through')
 		if tag in took and open_ is not None:
-			line = f'{tag}: {took[tag]} ticks, open corridor {open_}'
-			if 'razor' in tag:
-				print('look ' + line)
-			else:
-				check(took[tag] <= 1.5 * open_ + 10, line)
+			check(took[tag] <= 1.5 * open_ + 10, f'{tag}: {took[tag]} ticks, open corridor {open_}')
 	check('pt31zopen' in took, 'the zombie in the open corridor gets through')
 	check('pt31zrazor' not in took, 'the zombie at the razor wire does not')
 
