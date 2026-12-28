@@ -34,8 +34,14 @@ Lint codes (E = the row will fail or mislead, W = risk; exit 1 when any E):
                client, draft and superseded rows are skipped)
   E modset     @modset names no manifest, variant or group (tools/scratch_query/modsets/, qmodset.py); the section's
                @@modset and `@@prep boot=N: modset` lines are checked when the rows file loads (qrows.py)
+  E dead-id    an id the dumps do not have, in a block, item, entity, effect or tag position (W elsewhere); W stale: a
+               source of the row changed after @reviewed (qrowlint.py, any file with an @@section)
+  more codes   verb, box, reply, bot, self, odds, toml ... : qprecheck.py (`qrun.py lint` and qprescreen.py only)
   E restart    restart with an argument that is not seconds, restart in a client batch, or an edit line with no
                restart after it in the same row (qrun runs edit lines only at a restart)
+  E pair       srv> / cli> / srv:expect lines in a client lint (W in a server lint): only qrun.py pair runs them; a
+               pair batch (file name with "pair") or a row whose @group says pair is fine
+  E look       a `do` look step the capture driver refuses: from / at not "x y z" or [x, y, z], at without from
 """
 import json
 import os
@@ -86,6 +92,11 @@ def _strip_nbt(c):
 
 def _dim(cmd):
 	m = re.search(r"\bexecute\b.*?\bin ([a-z0-9_.-]+:[a-z0-9_/.-]+)", cmd)
+	if m:
+		return m.group(1)
+	# cdevtest verbs take dim=, `pbot spawn NAME X Y Z DIM` a trailing dimension
+	m = re.search(r"\bdim=([a-z0-9_.-]+:[a-z0-9_/.-]+)", cmd) or \
+		re.match(r"pbot\s+spawn\s+\S+\s+\S+\s+\S+\s+\S+\s+([a-z0-9_.-]+:[a-z0-9_/.-]+)\s*$", _run_part(cmd))
 	return m.group(1) if m else "minecraft:overworld"
 
 
@@ -142,11 +153,73 @@ def _shell_grepc(cmd):
 	return bool(re.search(r"\bgrep\b.*\s-[A-Za-z]*c|\bgrep\b.*--count", segs[-1]))
 
 
-def lint_rows(rows, all_rows, client=False, vars0=None, logs=None, perrors=()):
+def _pair_findings(r, client, pair=False):
+	"""srv> / cli> / srv:expect lines outside a pair run: only `qrun.py pair` has two sides, a client or server run
+    refuses the row (generators-and-tests #62). E in a client lint (--client), W otherwise; none for a pair batch
+    (file name with "pair") or a row whose @group says pair."""
+	sided = [ln for (w, _, _), ln in zip(r["steps"], r["lines"]) if ":" in w]
+	if not sided or pair or "pair" in r.get("meta", {}).get("group", "").lower():
+		return []
+	return [("E" if client else "W", "pair", r["id"], sided[0],
+			 "srv>/cli> lines need qrun.py pair (a client or server run refuses the row); say (pair) in its @group")]
+
+
+LOOK_TOKEN = re.compile(r"-?\d+(?:\.\d+)?|\{[A-Za-z_][A-Za-z_0-9]*(?:[+-]\d+)?\}")
+
+
+def _look_pos_err(v):
+	"""None when v is a capture-driver position: an "x y z" string or a JSON array of 3 numbers (generators-and-tests
+    #61); else the reason."""
+	if isinstance(v, list):
+		toks = v
+		if len(toks) != 3 or not all(isinstance(t, (int, float)) and not isinstance(t, bool) for t in toks):
+			return f"{json.dumps(v)} is not 3 numbers"
+		return None
+	if not isinstance(v, str):
+		return f"{json.dumps(v)} is neither \"x y z\" nor [x, y, z]"
+	toks = v.split()
+	if len(toks) != 3 or not all(LOOK_TOKEN.fullmatch(t) for t in toks):
+		return f"{v!r} is not 3 numbers"
+	return None
+
+
+def _look_findings(r):
+	"""E look: a `do` look step the capture driver refuses (bad from / at, at without from, no aim)."""
+	F = []
+	for (w, a, _), ln in zip(r["steps"], r["lines"]):
+		if w.rpartition(":")[2] != "do":
+			continue
+		try:
+			steps = json.loads(VAR_RX.sub("0", a))
+		except ValueError:
+			continue    # a do line qrun's own json check reports at run time
+		for s in steps if isinstance(steps, list) else [steps]:
+			if not isinstance(s, dict) or "look" not in s:
+				continue
+			lk = s["look"]
+			if not isinstance(lk, dict):
+				F.append(("E", "look", r["id"], ln, "look wants an object {from, at} or {yaw, pitch}"))
+				continue
+			for k in ("from", "at"):
+				if k in lk:
+					err = _look_pos_err(lk[k])
+					if err:
+						F.append(("E", "look", r["id"], ln, f"look {k}: {err}"))
+			if "at" in lk and "from" not in lk:
+				F.append(("E", "look", r["id"], ln, "look at needs a from (the eye position)"))
+			if "at" not in lk and not ("yaw" in lk and "pitch" in lk):
+				F.append(("E", "look", r["id"], ln, "look needs at, or yaw and pitch"))
+	return F
+
+
+def lint_rows(rows, all_rows, client=False, vars0=None, logs=None, perrors=(), pair=False):
 	"""Findings [(sev, code, row id or '', line, msg)]. rows: the selected rows in order; all_rows: every row
     of the batch (for messages about skipped rows). logs: {row id: [lines]} from an earlier run."""
 	F = []
 	vars0 = set(vars0 or ())
+	for r in rows:
+		F += _pair_findings(r, client, pair)
+		F += _look_findings(r)
 	# pair batches (TX-30): 'srv:expect', 'cli:cmd' ... are linted as the plain directive
 	rows = [dict(r, steps=[(w.rpartition(":")[2], a, p) for w, a, p in r["steps"]]) for r in rows]
 	all_rows = [dict(r, steps=[(w.rpartition(":")[2], a, p) for w, a, p in r["steps"]]) for r in all_rows]
@@ -159,7 +232,7 @@ def lint_rows(rows, all_rows, client=False, vars0=None, logs=None, perrors=()):
 			if w == "capture":
 				cap_where.setdefault(a.partition(" ")[0], []).append((r["id"], ln))
 	captured = set()
-	tags = set()
+	tags, templated = set(), set()
 	boxes = {}  # dim -> [(cx1, cz1, cx2, cz2)] in chunks
 	reloaded = False
 	warned_vars = set()
@@ -224,7 +297,7 @@ def lint_rows(rows, all_rows, client=False, vars0=None, logs=None, perrors=()):
 				for m in VAR_RX.finditer(a):
 					v = m.group(1)
 					base = re.sub(r"\d+$", "", v)
-					if v in captured or v in vars0 or base in captured:
+					if v in captured or v in vars0 or base in captured or (v in ("TX", "TZ", "TDIM") and "target" in meta):
 						continue
 					where = cap_where.get(v) or cap_where.get(base)
 					if where is None:
@@ -344,9 +417,12 @@ def lint_rows(rows, all_rows, client=False, vars0=None, logs=None, perrors=()):
 			m = re.match(r"pbot\s+spawn\s+(\S+)", rc)
 			if m:
 				tags.add(m.group(1))
-			if not re.match(r"(kill|tag\s+\S+\s+remove)\b", rc) and not re.search(r"\b(if|unless) entity\b", c):
+			if re.search(r"\bplace template\b", c):
+				templated.add(rid)   # its mobs carry the template's own tags
+			if not re.match(r"(kill|tag\s+\S+\s+remove)\b", rc) and rid not in templated and not re.search(r"\b(if|unless) entity\b", c):
 				for m in re.finditer(r"tag=(?!!)([A-Za-z0-9_.+-]+)", c):
-					if m.group(1) not in tags and "{" not in m.group(1):
+					if m.group(1) not in tags and "{" not in m.group(1) and not any(
+							re.search(r"\b%s\b" % re.escape(m.group(1)), x) and "tag=" + m.group(1) not in x for w2, x, _ in r["steps"] if w2 == "cmd"):
 						f("W", "marker", f"tag={m.group(1)} selected, but no earlier selected row summons or tags it "
 										 f"(marker from another boot or a skipped row?)")
 						tags.add(m.group(1))
@@ -373,6 +449,8 @@ def lint_rows(rows, all_rows, client=False, vars0=None, logs=None, perrors=()):
 				continue
 			if None in boxes.get(dim, []) or row_unloaded:
 				continue
+			if re.match(r"(locate|cwglocate)\b", rc):
+				continue  # a locate origin reads the biome source or structure starts, no loaded chunk needed
 			flat = _strip_nbt(c)
 			for m in re.finditer(rf"(?<![\w~^.-])({NUM})\s+({NUM}|~)\s+({NUM})(?![\w.])", flat):
 				x, z = float(m.group(1)), float(m.group(3))
@@ -393,9 +471,6 @@ def lint_rows(rows, all_rows, client=False, vars0=None, logs=None, perrors=()):
 		if logs and rid in logs:
 			seen_logs.append((rid, logs[rid]))
 	return F
-
-
-INST_ROWS = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../feature_writeup/testing/rows"))
 
 
 def load(batch, opts):
@@ -419,15 +494,28 @@ def load(batch, opts):
 
 def lint(batch, opts):
 	rows, sel, vars0, logs, perr = load(batch, opts)
-	out = lint_rows(sel, rows, opts.get("client"), vars0, logs, perr)
-	if os.path.abspath(batch).startswith(os.path.join(INST_ROWS, "")):
-		# queue row file: stale rows and dead ids (qrowlint.py); baseline dead ids stay warnings
+	out = lint_rows(sel, rows, opts.get("client"), vars0, logs, perr, pair="pair" in os.path.basename(batch).lower())
+	import qfamily
+	out += qfamily.lint_rows(sel)
+	import qprecheck
+	out += qprecheck.lint(sel, rows, batch, opts.get("client"), out)
+	with open(batch, errors="replace") as fh:
+		sections = any(l.startswith("@@section") for l in fh)
+	if sections:
+		# rows file, wherever it lives: stale rows and dead ids (qrowlint.py); baseline dead ids stay warnings
 		import qrowlint
 		base = qrowlint.baseline()
 		ids = {r["id"] for r in sel}
-		for sev, ln, rid, msg in qrowlint.lint_file(batch):
-			if rid not in ids:
+		stale = set()
+		try:
+			found = qrowlint.lint_file(batch)
+		except SystemExit as e:     # a format error qrows refuses
+			return out + [("E", "parse", "", 0, str(e))]
+		for sev, ln, rid, msg in found:
+			if rid not in ids or (msg.startswith("stale") and rid in stale):
 				continue
+			if msg.startswith("stale"):
+				stale.add(rid)      # one line per row, not one per changed source
 			if sev == "E" and qrowlint._key(batch, rid, msg) in base:
 				sev, msg = "W", msg + " (baseline)"
 			code = "stale" if msg.startswith("stale") else "trail-space" if "ends in a space" in msg else "dead-id"

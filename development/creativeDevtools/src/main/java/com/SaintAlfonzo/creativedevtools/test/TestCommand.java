@@ -44,6 +44,21 @@ public final class TestCommand {
 		TestLayers.register();
 		TestJudges.register();
 		TestSpawns.register();
+		TestSpots.register();
+		TestMobs.register();
+		TestCave.register();
+		TestBrew.register();
+		TestHits.register();
+		TestFishing.Verbs.register();
+		TestIe.Verbs.register();
+		TestSchematic.Verbs.register();
+		TestReloadRace.Verbs.register();
+		TestTickets.Verbs.register();
+		// effect adds done and saved by worn and held gear since the last call (armor_effects.md F8)
+		add("gearfx", c -> {
+			c.args.end();
+			c.emit(c.line().kv("stats", com.SaintAlfonzo.creativecommon.effect.GearEffects.takeStats()));
+		});
 		add("help", c -> {
 			c.args.end();
 			c.emit(c.line().kv("verbs", String.join(",", VERBS.keySet())));

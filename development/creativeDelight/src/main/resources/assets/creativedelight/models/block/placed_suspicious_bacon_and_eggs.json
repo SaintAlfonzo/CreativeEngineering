@@ -3,8 +3,8 @@
   "render_type": "cutout",
   "textures": {
     "particle": "hostiledelight:items/gren_bacon_and_eggs",
-    "tray_top": "farmers3d/tray_top",
-    "tray_bottom": "farmers3d/tray_bottom",
+    "tray_top": "displaydelight:block/tray_top",
+    "tray_bottom": "displaydelight:block/tray_bottom",
     "food": "hostiledelight:items/gren_bacon_and_eggs"
   },
   "elements": [

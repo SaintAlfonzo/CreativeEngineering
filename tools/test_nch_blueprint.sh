@@ -18,6 +18,12 @@ $(java -cp "$T:$RHINO:$GSON" NchRun "$ROOT" tools/nch_test/prelude.js "$C/func/h
 # Creative Oxidation P7: the real aging script (kubejs/data/creativeengineering/kubejs/creativeoxidation/aging.js): counts
 # and the staged JSON route of createFilling / createSplashing (extra stubs in tools/nch_test/oxidation_prelude.js)
 OUT="$OUT
-$(java -cp "$T:$RHINO:$GSON" NchRun "$ROOT" tools/nch_test/prelude.js tools/nch_test/oxidation_prelude.js "$C/func/has.js" "$C/_lib/item_dict.js" "$C/_lib/fluid_dict.js" "$C/func/neoCraftHelper.js" kubejs/data/creativeengineering/kubejs/creativeoxidation/aging.js tools/nch_test/oxidation_aging_test.js)"
+$(java -cp "$T:$RHINO:$GSON" NchRun "$ROOT" tools/nch_test/prelude.js tools/nch_test/oxidation_prelude.js "$C/func/has.js" "$C/_lib/item_dict.js" "$C/_lib/fluid_dict.js" "$C/func/neoCraftHelper.js" development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering/func/copper_families.js kubejs/data/creativeengineering/kubejs/creativeoxidation/aging.js tools/nch_test/oxidation_aging_test.js)"
+# tooling/conventions #4: the sequenced assembly steps and the incomplete item dictionary keys
+OUT="$OUT
+$(java -cp "$T:$RHINO:$GSON" NchRun "$ROOT" tools/nch_test/prelude.js "$C/func/has.js" "$C/_lib/item_dict.js" "$C/_lib/fluid_dict.js" "$C/func/neoCraftHelper.js" tools/nch_test/steps_test.js)"
+# gear/tuning #8: shaped crafts of another mod's own type
+OUT="$OUT
+$(java -cp "$T:$RHINO:$GSON" NchRun "$ROOT" tools/nch_test/prelude.js "$C/func/has.js" "$C/_lib/item_dict.js" "$C/_lib/fluid_dict.js" "$C/func/neoCraftHelper.js" tools/nch_test/shaped_custom_test.js)"
 echo "$OUT"
 case "$OUT" in *FAIL*) exit 1;; esac

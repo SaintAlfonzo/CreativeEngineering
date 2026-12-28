@@ -8,14 +8,6 @@ real ones so that random ticks, mob spawning and player-gated code run as they d
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=efce71893c3c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Planned 1), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `pack/server #35` | Planned | S | Perf suite cooking (C-) and world interaction (W-) scenarios |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | `perfBot` dev mod (`cdevperfbot` 0.1.0): bot players, tick log, `/pbot` | BUILT 2026-10-28; chunk-tracking bug fixed 02:24; scratch server PASSED 2026-10-28 (SQ-PFS-01 to -04, [testing/scratch_run_2026-10-28.md](testing/scratch_run_2026-10-28.md)) |
@@ -56,6 +48,24 @@ about 25 min, group N about 1 h 50 min (pregen about 15 min, soak 45 min).
 The one-game-JVM rule holds: before every boot the runner waits (up to 60 min) while any other game JVM is up
 (`tools/scratch_query/game_jvms.sh`), then aborts resumably. Scratch tests still need the owner's go-ahead (memory
 `scratch-test-now-or-batch`).
+
+### 2.1 Soak: unattended rounds (2026-12-16, `performance-and-server #46`)
+
+```
+python3 tools/perf/suite/perf_suite.py features general               # what there is to choose
+setsid nohup python3 tools/perf/suite/perf_suite.py soak general night1 --feature hopper,mobs --hours 8 > /dev/null 2>&1 &
+```
+
+`soak` runs the chosen scenarios round after round, each round on a fresh server, until `--hours` or `--rounds` is over
+(no new round starts after that; the one under way finishes). `--feature` takes words and picks every scenario that has one
+of them in its id, title or `features=[...]` list; it works for `run` too. A server that dies is triaged, restarted and the
+scenario retried as in `run`; three rounds in a row without one good scenario end the soak. Started again with the same
+name, it goes on where it stopped.
+
+Output in `perf/suite/<run>/`: `r01`, `r02` ... (ordinary runs; `resume night1/r03` works), `soak.md` (each scenario first
+round against last, the worst values, every server that ended unasked) and `perf/suite/<run>.zip` with all reports, results
+and logs; `bundle RUN [--jfr]` makes the zip again, with the recordings. The zip never holds the server folder or the RCON
+password, and the home folder's path is written as `~`. Selftest: `selftest/soak_selftest.py`.
 
 ## 3. Design
 
@@ -125,6 +135,9 @@ that hangs after "All dimensions are saved" (Async Locator threads).
 `pbot remove-all` -> `setup` commands -> settle (`settle` s) -> marker `start:ID#attempt` -> `start` commands ->
 window (`measure` s; `kind` save / reload / restart time their action instead) -> marker `end:` -> window stats from
 the tick log -> JFR dump of the window (`jcmd JFR.dump maxage=`) -> `pbot census ID` -> `teardown`.
+Optional fields (2026-12-07, plan_performance round 2): `keep_bots` skips the opening `pbot remove-all` (soak
+windows that carry moving bots over), `live_heap` reads live heap after a forced GC at the window's start and end
+(ramp steps always do), `probe` commands run after the window with each reply kept in the row (scene checks).
 
 Result row: tick count, real TPS, MSPT mean / p50 / p95 / p99 / max, ticks over 50 ms, entities (mean, max), loaded
 chunks, heap floor and peak (the floor is the lowest heap-in-use reading, a stand-in for live heap after GC; JFR has
@@ -183,17 +196,40 @@ setup. View distance 10, simulation distance 8, `-Xmx6G`, JFR on, as shipped.
 | G12 | N | Soak: two bots for 45 min; 5-minute slices show MSPT drift and the heap floor trend (leaks, the G1Full spiral of perf.md 7) | 60 / 2700 s |
 | G01b | N | Restart of the same world, twice | |
 
-### 5.1 Pass-through blocks (PT-, built 2026-11-15, not run)
+### 5.1 Pass-through blocks (PT-, run 2026-12-27: pt3 and pt4, within budget)
 
 Plan `tools/perf/suite/plans/passthrough.py`, group P (flat lab, `enable-command-block`, `randomTickSpeed 0`), for
-[plan_passthrough.md](plan_passthrough.md) 7.2 and [blockrunner.md](blockrunner.md) 3.10. Every scene runs twice on
-twin sites: `a` with `[surface.passthrough] enabled = true`, `b` with false, switched over RCON by
-`cdevbench passthrough enabled <bool>` (Creative Devtools, so Devtools and the Compat jar with the pass-through tags
-must be in the scratch server's mods). PT00 baseline; PT01 200 cows in a 32x32 corn field; PT02 50 farmer villagers in
-a wheat field with composters; PT03 100 zombies in a roofed 9x9x5 web block; PT04 500 items thrown into a web slab;
-PT05 100 arrows a second (five repeating command blocks) into a 9x9x9 web block; PT06 a bot walking a 16x96 corn strip
-(one `pbot path` target, so a line, not circles); PT99 switches the system back on. Budget: each `a` minus its `b`
-under 0.5 ms mean tick time. Run: `perf_suite.py run passthrough pt1` (about 40 min), queue row SQ-PTH-28.
+[plan_passthrough.md](plans_archive/plan_passthrough.md) 7.2 and [blockrunner.md](blockrunner.md) 3.10. Every scene is measured
+with `[surface.passthrough] enabled` on and off (`cdevbench passthrough enabled <bool>`, Creative Devtools). PT01 to PT03 keep
+one herd and switch in place, on, off, on, off; the others use a fresh site per window. Each row's probe repeats the
+switch, four block corners and the mob or item count. Budget: under 0.5 ms added mean tick time.
+
+| Scene | On | Off | Added ms | Run |
+|---|---|---|---|---|
+| PT01 200 cows in a 32x32 corn field | 18.07, 17.89 | 17.96, 17.91 | 0.0 | pt4 |
+| PT02 50 farmer villagers in a wheat field | 13.86, 13.66 | 13.59, 13.58 | +0.2 | pt4 |
+| PT03 100 zombies in a roofed 9x9x5 web block | 14.06, 13.60 | 13.66, 13.99 | 0.0 | pt3 |
+| PT04 500 items thrown into webs | 12.39, 12.08 | 13.13, 13.47 | -1.1 | pt3 |
+| PT05 100 arrows a second into a 9x9x9 web block | 40.38 | 44.06 | -3.7 (one window each) | pt3 |
+| PT06 a bot walking a 16x96 corn strip | 9.92 | 9.89 | 0.0 (one window each) | pt3 |
+
+- The empty scene takes 10.3 ms. No failure; every block, count and switch check passed.
+- Cows: the pass-through code itself takes about 1.7 ms (0.6 of it the outline test, `PassThrough#touchesOutline`), and the
+  slowed cows' movement takes 1.3 ms less, so the net is about zero.
+- pt3's own PT01 and PT02 windows are not used: the herd was still settling, and other work on the machine took the load to 13.
+- pt2 (2026-11-15: cows +0.57, items +3.17) is void: it built before its chunks were loaded, had no scene checks, and its
+  empty scene read 2.5 ms against 10.3 in every other run.
+
+Run: `perf_suite.py run passthrough NAME` (about 45 min).
+
+### 5.2 Loot piles (IP, built and run 2026-12-27: ip1 and ip2, results in [plan_item_piles.md](plan_item_piles.md))
+
+Plan `tools/perf/suite/plans/lootpiles.py` for [plan_item_piles.md](plan_item_piles.md): before and after on one jar, the
+`[perf.loot_piles]` switches set by `/cdevbench lootpiles`. IP00 baseline; IP01 2,048 resting stacks (six states, off
+again last); IP02 1,024 stacks in 8 x 4 blocks; IP03 512 stacks in water; IP04 the IP01 pile among 48 boats and
+16 shulkers; IP05 the hoe harvest (C12); IP06 the tree felling (W18-tree), IP02 to IP06 off, without `restingFluids`, and
+with the defaults. Run it (none queued):
+`setsid nohup python3 tools/perf/suite/perf_suite.py run lootpiles NAME > /dev/null 2>&1 &` (about 40 min).
 
 ## 6. Offline checks
 
@@ -233,7 +269,11 @@ the night-mob half is G03b). PFS-05 is the g1 run.
 - [x] **PFS-05 general run:** *(PASSED 2026-10-28, run g1: every row ok, G02 5.55 ms; G09 rerun in g1s after the group S fix)* `perf_suite.py run general g1` end to end -> every G row `ok` or a triaged ending;
   `report g1` writes `summary.md`; the G02 idle reading matches perf.md 12.1 (about 5-6 ms on a fresh world).
 
-## 8. Proposed: cooking and farming scenarios (C-), owner veto pending
+## 8. Cooking and farming scenarios (C-)
+
+The owner picked C02, C04, C12, C14, C17, C23 and C26 (2026-12-26); they are in `plans/followup.py`, run fu1 of 2026-12-27, results in
+[perf_followup_results.csv](audits/2026-12-24/perf_followup_results.csv), read in [scratch_run_2026-12-26.md](testing/scratch_run_2026-12-26.md) 3f.
+The rest of this list is not built.
 
 Vetoed 2026-10-28 (ids not reused): C15, C16 (Create / AE2 engineering).
 
@@ -270,7 +310,9 @@ probes) does the setup that commands can't.
 | C27 | Storage Delight and repacked storage: 100 cabinets full of food, hoppers pulling | Container block entities |
 | C28 | Moobloom and mooshroom herds: 100 mooblooms placing flowers | Moobloom flower placement |
 
-## 9. Proposed: world interaction scenarios (W-), owner veto pending
+## 9. World interaction scenarios (W-)
+
+Built and run with section 8: W04, W11 to W14, W18, W19 and W20. The rest of this list is not built.
 
 Vetoed 2026-10-28 (ids not reused): W05 to W07 (Create, AE2, IE), W08 (pipes and barges), W22 (CC computers), W23 (Pneumaticcraft drones), W24 (Botania). No engineering-mod scenarios.
 
@@ -300,7 +342,7 @@ Vetoed 2026-10-28 (ids not reused): W05 to W07 (Create, AE2, IE), W08 (pipes and
 
 ## 10. Queue review: what the bulk queue run changes for the suite
 
-The queue in [testing/scratch_queue.md](testing/scratch_queue.md) runs first. Read 2026-10-28:
+The queue in `scratch_queue.md` (removed 2026-12-01) runs first. Read 2026-10-28:
 
 1. **Baseline timing.** The queue run installs and tests the open builds (Creative Common 1.1.03 with the GFB / HRU /
    season cache mixins, Creative Delight, the Vintage and Veggies ports, ModernFix). Take the first suite run (g1)
@@ -338,11 +380,15 @@ The queue in [testing/scratch_queue.md](testing/scratch_queue.md) runs first. Re
 | `tools/perf/suite/rcon.py`, `ticklog.py`, `builders.py` | RCON client, tick log reader and window stats, command builders |
 | `tools/perf/suite/plans/general.py` | the G- scenarios |
 | `tools/perf/suite/plans/passthrough.py` | the PT- scenarios (5.1) |
+| `tools/perf/suite/plans/lootpiles.py` | loot piles with the `[perf.loot_piles]` switches off and on (5.2) |
+| `tools/perf/suite/plans/followup.py` | the C- and W- scenarios picked 2026-12-26, Alex's Mobs one by one, and an old against new jar set (`PERF_JARS`) |
+| `tools/perf/suite/probes/fu_probe.js` | player actions inside the server tick (`/fu job`, `/fu stat`); the suite logs `PROBE WARNING` when one did not run |
 | `tools/perf/suite/selftest/` | offline self-test and the fake server |
 | `perf/suite/<run>/` (untracked) | state, results, runner log, tick logs, JFR windows, census, endings |
 
 ## 12. History
 
+- 2026-12-27: plan `followup` run (fu1, fu1old, fu1new): 53 scenarios, no failure; loot piles and the cooking table are the two costs found.
 - 2026-10-28 night: run g1 (baseline): G02 5.55, G03a 18.5, G04 50.1 ms (four spread bots reach the budget), G12
   no drift but heap floor 5.4-5.8 GB of 6 GB with 1.7 s GC-pause ticks; group S animal fix, G09 rerun g1s 16.2 ms.
 - 2026-10-28 night: live tests PFS-01 to -04 PASS; bots now move their chunk tickets from the server tick (bug: a bot

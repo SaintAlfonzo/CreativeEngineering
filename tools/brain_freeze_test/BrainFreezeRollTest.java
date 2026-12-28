@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Headless check of Creative Common's BrainFreezeRoll (TODO sweets #9, feature_writeup/smoothies.md 3 and 6):
+// Headless check of Creative Delight's BrainFreezeRoll (TODO sweets #9, feature_writeup/smoothies.md 3 and 6):
 // the roll window, the chance ladder, the length table and the reset on a hit. Run by tools/test_brain_freeze.sh.
-import com.SaintAlfonzo.creativecommon.effect.BrainFreezeRoll;
+import com.SaintAlfonzo.creativedelight.food.BrainFreezeRoll;
 
 import java.util.ArrayDeque;
 import java.util.Deque;

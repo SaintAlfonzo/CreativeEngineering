@@ -13,14 +13,17 @@
 // Kit = the mod's two active kits (config/starterkit/kits/Default.txt, Engineer.txt), slots as the mod stored them:
 // the inventory is emptied, kit slots set, then whatever the player held is given back (addExistingItemsAfterKitSet).
 // Not ported: the kit-choice GUI (randomizeMultipleKitsToggle was on, so it never showed), effects (both kits had
-// none), the "select hotbar slot 1" packet, /sk commands. Contents changes are TODO items/starter-kit #1.
+// none), the "select hotbar slot 1" packet, /sk commands.
+// Both kits also hold the two books every player gets, the Animal Dictionary and the Diet Log (items/starter-kit #1). The
+// mods' own first-join books are off so nobody gets two: giveBookOnStartup (config/alexsmobs.toml), giveBooksOnFirstJoin
+// (defaultconfigs/solraspberrypie-server.toml, and by hand in an existing world's serverconfig).
 
 var STARTER_KITS = {
 	marker: 'collective.firstJoin.starterkit',
 	delayTicks: 10,
 	kits: [
-		{ name: 'Default', feet: ['leather_boots'], offhand: ['shield'], slots: { 0: ['wooden_sword'], 1: ['minecraft_bread', 9] } },
-		{ name: 'Engineer', feet: ['leather_boots'], offhand: ['ce_copper_shield'], slots: { 0: ['copper_pickaxe'], 1: ['copper_axe'], 2: ['minecraft_bread', 8] } },
+		{ name: 'Default', feet: ['leather_boots'], offhand: ['shield'], slots: { 0: ['wooden_sword'], 1: ['minecraft_bread', 9], 2: ['animal_dictionary'], 3: ['diet_log'] } },
+		{ name: 'Engineer', feet: ['leather_boots'], offhand: ['ce_copper_shield'], slots: { 0: ['copper_pickaxe'], 1: ['copper_axe'], 2: ['minecraft_bread', 8], 3: ['animal_dictionary'], 4: ['diet_log'] } },
 	],
 }
 

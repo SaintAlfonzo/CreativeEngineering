@@ -1,0 +1,497 @@
+@@section 1
+@@title bundle A2 (run batch, not queue rows): p2_blocks.qb
+@@date 2026-12-24
+@@phase server
+@@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@table
+
+## SQ-DY-04 | Dye on a written canvas sign colors the text: standing and wall, the sign and the words stay; glow ink works
+@group A
+@commands a bot uses red dye, then a glow ink sac, on a written standing canvas sign and on a written red canvas wall sign
+@pass Color red and GlowingText 1b on both, Text1 unchanged, the blocks still `farmersdelight:canvas_sign` and `farmersdelight:red_canvas_wall_sign` (dyeing.md D4, TODO blocks/framed-and-decor #4)
+@fails SupplementariesDyeBlocksMixin (blocks with a block entity must be skipped). Client twin CQ-DY-15
+@jars creativeengineering creativeatmosphere creativecompat creativedelight creativedevtools
+@sources feature_writeup/dyeing.md feature_writeup/kitchen.md feature_writeup/blockrunner.md feature_writeup/creative_oxidation.md feature_writeup/engineering.md feature_writeup/cold_sweat.md
+@tier T2
+@from blocks/framed-and-decor #4
+@family server/player/gameplay
+@feature dyeing
+pace 0.5
+> forceload add 240192 36000 240223 36031
+sleep 2
+> setblock 240196 -60 36008 farmersdelight:canvas_sign[rotation=0]{Text1:'{"text":"P2 standing"}'}
+> setblock 240202 -60 36007 minecraft:stone
+> setblock 240202 -60 36008 farmersdelight:red_canvas_wall_sign[facing=south]{Text1:'{"text":"P2 wall"}'}
+> pbot spawn dy04 240199.5 -60 36010.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to dy04 30
+sleep 2
+> clear dy04
+> pbot inv dy04 select 0
+> item replace entity dy04 hotbar.0 with minecraft:lime_dye 2
+> pbot use dy04 240196 -60 36008 up
+> pbot use dy04 240202 -60 36008 south
+> data get block 240196 -60 36008
+> data get block 240202 -60 36008
+expect 240196, -60, 36008 has the following block data: .*Color: "lime"
+expect 240202, -60, 36008 has the following block data: .*Color: "lime"
+> item replace entity dy04 hotbar.0 with minecraft:glow_ink_sac 2
+> pbot use dy04 240196 -60 36008 up
+> pbot use dy04 240202 -60 36008 south
+> data get block 240196 -60 36008
+> data get block 240202 -60 36008
+count (240196|240202), -60, 36008 has the following block data: .*GlowingText: 1b == 2
+count (240196|240202), -60, 36008 has the following block data: .*P2 (standing|wall) == 4
+> cdevtest state 240196 -60 36008
+> cdevtest state 240202 -60 36008
+expect verb=state pos=240196,-60,36008 state="?farmersdelight:canvas_sign\b
+expect verb=state pos=240202,-60,36008 state="?farmersdelight:red_canvas_wall_sign\b
+> pbot remove dy04
+> fill 240196 -60 36007 240202 -60 36008 minecraft:air
+> forceload remove 240192 36000 240223 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## KT-18 | Slime block in the mixer: a dough block and green dye in a heated basin
+@family server/blocks/tech
+@group A
+@commands a blaze burner fed a coal block under a basin, a mechanical mixer above it on a cogwheel and a creative motor; a dough block and a green dye dropped in
+@pass one `minecraft:slime_block` in the basin, dough block and dye gone; the recipe is `heated` (kitchen.md KT-18; recipe data PASS as SQ-KT-31)
+@fails create/slime.js; a cold basin: the burner line does not say kindled (setup)
+@jars creativeengineering creativeatmosphere creativecompat creativedelight creativedevtools
+@sources feature_writeup/dyeing.md feature_writeup/kitchen.md feature_writeup/blockrunner.md feature_writeup/creative_oxidation.md feature_writeup/engineering.md feature_writeup/cold_sweat.md
+@tier T2
+@feature kitchen
+pace 0.5
+> forceload add 240224 36000 240255 36031
+sleep 2
+> setblock 240232 -60 36008 create:blaze_burner[blaze=smouldering]
+> cdevtest use 240232 -60 36008 held=minecraft:coal_block face=up hand=main stand=240232,-60,36010
+sleep 1
+> cdevtest state 240232 -60 36008
+expect verb=state pos=240232,-60,36008 state="?create:blaze_burner\[[^\]]*blaze=kindled\b
+> setblock 240232 -59 36008 create:basin
+> setblock 240232 -57 36008 create:mechanical_mixer
+> setblock 240233 -57 36008 create:cogwheel[axis=y]
+> setblock 240233 -56 36008 create:creative_motor[facing=down]{ScrollValue:128}
+sleep 2
+> summon minecraft:item 240232.5 -58.3 36008.5 {Item:{id:"create_compressed:dough_block",Count:1b},PickupDelay:32767}
+> summon minecraft:item 240232.5 -58.3 36008.5 {Item:{id:"minecraft:green_dye",Count:1b},PickupDelay:32767}
+sleep 1
+> cdevtest inv 240232 -59 36008
+sleep 15
+> cdevtest inv 240232 -59 36008
+> cdevtest items 240232 -59 36008 4 keep
+expect (verb=inv slot=\d+ item=minecraft:slime_block\*1\b|verb=items items=\S*minecraft:slime_block:1\b)
+look the first `inv` holds the dough block and the green dye, the second only the slime block
+> fill 240232 -60 36008 240233 -56 36008 minecraft:air
+> kill @e[type=minecraft:item,x=240232,y=-60,z=36008,distance=..8]
+> forceload remove 240224 36000 240255 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## BR-28 | Painted (D&D) asphalt is as fast as Immersive Petroleum asphalt: +0.05 on both, the same pace
+@group A
+@commands a bot walks and sprints 12 blocks of stone, Immersive Petroleum asphalt, black and yellow painted asphalt and an alternating strip; the speed modifier read on each asphalt
+@pass modifier 0.05 on both; the walk speeds on the two asphalts and the alternating strip within 5 % of each other, all faster than stone; the same for sprinting (blockrunner.md BR-28)
+@fails block_properties.js friction reset (the painted strip much faster), the asphalt tier
+@jars creativeengineering creativeatmosphere creativecompat creativedelight creativedevtools
+@sources feature_writeup/dyeing.md feature_writeup/kitchen.md feature_writeup/blockrunner.md feature_writeup/creative_oxidation.md feature_writeup/engineering.md feature_writeup/cold_sweat.md
+@tier T2
+@family server/player/gameplay
+@feature blockrunner
+pace 0.5
+> forceload add 240256 36000 240287 36031
+sleep 2
+> fill 240256 -60 36000 240287 -56 36031 minecraft:air
+> fill 240258 -61 36004 240274 -61 36004 minecraft:stone
+> fill 240258 -61 36008 240274 -61 36008 immersivepetroleum:asphalt
+> fill 240258 -61 36012 240274 -61 36012 create_dd:black_asphalt_block
+> fill 240258 -61 36016 240274 -61 36016 create_dd:yellow_asphalt_block
+> fill 240258 -61 36020 240274 -61 36020 immersivepetroleum:asphalt
+> setblock 240259 -61 36020 create_dd:black_asphalt_block
+> setblock 240261 -61 36020 create_dd:black_asphalt_block
+> setblock 240263 -61 36020 create_dd:black_asphalt_block
+> setblock 240265 -61 36020 create_dd:black_asphalt_block
+> setblock 240267 -61 36020 create_dd:black_asphalt_block
+> setblock 240269 -61 36020 create_dd:black_asphalt_block
+> setblock 240271 -61 36020 create_dd:black_asphalt_block
+> setblock 240273 -61 36020 create_dd:black_asphalt_block
+> pbot spawn br28 240259.5 -60 36008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to br28 30
+sleep 2
+> clear br28
+> effect clear br28
+sleep 2
+> attribute br28 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+> tp br28 240259.5 -60 36012.5
+sleep 2
+> attribute br28 minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+look the two modifier replies are both 0.05
+> tp br28 240259.5 -60 36004.5 -90 0
+sleep 2
+> say BR28 walk stone
+> pbot moveto br28 240272 36004 walk 200
+waitlog verb=pbot.moveto bot=br28 end=reached 20
+> tp br28 240259.5 -60 36008.5 -90 0
+sleep 2
+> say BR28 walk ip
+> pbot moveto br28 240272 36008 walk 200
+waitlog verb=pbot.moveto bot=br28 end=reached 20
+> tp br28 240259.5 -60 36012.5 -90 0
+sleep 2
+> say BR28 walk black
+> pbot moveto br28 240272 36012 walk 200
+waitlog verb=pbot.moveto bot=br28 end=reached 20
+> tp br28 240259.5 -60 36016.5 -90 0
+sleep 2
+> say BR28 walk yellow
+> pbot moveto br28 240272 36016 walk 200
+waitlog verb=pbot.moveto bot=br28 end=reached 20
+> tp br28 240259.5 -60 36020.5 -90 0
+sleep 2
+> say BR28 walk mixed
+> pbot moveto br28 240272 36020 walk 200
+waitlog verb=pbot.moveto bot=br28 end=reached 20
+> tp br28 240259.5 -60 36008.5 -90 0
+sleep 2
+> say BR28 sprint ip
+> pbot moveto br28 240272 36008 sprint 200
+waitlog verb=pbot.moveto bot=br28 end=reached 20
+> tp br28 240259.5 -60 36012.5 -90 0
+sleep 2
+> say BR28 sprint black
+> pbot moveto br28 240272 36012 sprint 200
+waitlog verb=pbot.moveto bot=br28 end=reached 20
+shell python3 -I -c "import re; T=open('logs/latest.log',errors='replace').read(); V={k:float(v) for k,v in re.findall(r'BR28 (\w+ \w+)\n(?:.*\n)*?.*verb=pbot\.moveto bot=br28 end=reached .*?speed_bpt=([\d.]+)',T)}; print(V); a=[V['walk ip'],V['walk black'],V['walk yellow'],V['walk mixed']]; s=[V['sprint ip'],V['sprint black']]; raise SystemExit(0 if max(a)<1.05*min(a) and max(s)<1.05*min(s) and min(a)>V['walk stone'] else 1)"
+> pbot remove br28
+> fill 240256 -61 36000 240287 -61 36031 minecraft:grass_block
+> forceload remove 240256 36000 240287 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-FCK-26 | Ripe corn and Industrial Hemp slow a walker to 0.50 inside a dense field, 0.75 in a lone plant
+@group A
+@commands zombies stand in the middle of a 3x3 ripe two-tall corn field and hemp field and in a lone plant of each; `/zpth mod` reads the speed modifier
+@pass -0.500 in both fields (3 or more of the 4 side neighbors are the tier), -0.250 in both lone plants (dense_crop: walk 0.75, denseWalk 0.50; farming/crops #49). Wheat: SQ-PS15B-06, -07
+@fails passthrough_tags.js dense_crop list; the tall half rule of the tier
+@jars creativeengineering creativeatmosphere creativecompat creativedelight creativedevtools
+@sources feature_writeup/dyeing.md feature_writeup/kitchen.md feature_writeup/blockrunner.md feature_writeup/creative_oxidation.md feature_writeup/engineering.md feature_writeup/cold_sweat.md
+@tier T2
+@from farming/crops #49
+@family server/blocks/farming
+@feature crops blockrunner
+# zombie, difficulty and night as SQ-PS15B-06 (peaceful discards them, day burns them)
+pace 0.5
+> difficulty normal
+> time set night
+> gamerule doDaylightCycle false
+> forceload add 240288 36000 240319 36031
+sleep 2
+> fill 240288 -61 36000 240319 -61 36031 minecraft:farmland[moisture=7]
+> fill 240291 -60 36007 240293 -60 36009 corn_delight:corn_crop[age=7,upper=false]
+> fill 240291 -59 36007 240293 -59 36009 corn_delight:corn_crop[age=7,upper=true]
+> fill 240299 -60 36007 240301 -60 36009 immersiveengineering:hemp[growth=bottom4]
+> fill 240299 -59 36007 240301 -59 36009 immersiveengineering:hemp[growth=top0]
+> setblock 240307 -60 36008 corn_delight:corn_crop[age=7,upper=false]
+> setblock 240307 -59 36008 corn_delight:corn_crop[age=7,upper=true]
+> setblock 240313 -60 36008 immersiveengineering:hemp[growth=bottom4]
+> setblock 240313 -59 36008 immersiveengineering:hemp[growth=top0]
+> cdevtest count 240288 -60 36000 240319 -59 36031 corn_delight:corn_crop
+> cdevtest count 240288 -60 36000 240319 -59 36031 immersiveengineering:hemp
+count verb=count block=(corn_delight:corn_crop|immersiveengineering:hemp) n=20\b == 2
+> summon minecraft:zombie 240292.5 -60 36008.5 {Tags:["cdf","p2c"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:zombie 240300.5 -60 36008.5 {Tags:["hdf","p2c"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:zombie 240307.5 -60 36008.5 {Tags:["cln","p2c"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:zombie 240313.5 -60 36008.5 {Tags:["hln","p2c"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+sleep 3
+> say FCK26 corn field
+> zpth mod cdf
+> say FCK26 hemp field
+> zpth mod hdf
+> say FCK26 corn lone
+> zpth mod cln
+> say FCK26 hemp lone
+> zpth mod hln
+look -0.500 after `corn field` and `hemp field`, -0.250 after `corn lone` and `hemp lone`
+> kill @e[tag=p2c]
+> fill 240288 -60 36000 240319 -58 36031 minecraft:air
+> fill 240288 -61 36000 240319 -61 36031 minecraft:grass_block
+> gamerule doDaylightCycle true
+> time set noon
+> forceload remove 240288 36000 240319 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-OXD-32 | Aged lamp light: the 4 Create Deco cage lamps and the Design n' Decor copper light give clean light x 15, 12, 8, 4 over 15; waxed keeps its stage's level
+@family server/blocks/tech
+@group A
+@commands each lit lamp set at one spot clean, exposed, weathered, oxidized, then waxed weathered; block light read there
+@pass for every lamp: exposed = round(clean x 12/15), weathered = round(clean x 8/15), oxidized = round(clean x 4/15), waxed weathered = weathered (creative_oxidation.md 2, OXD-18)
+@fails BlockStateBaseMixin agedLight; clean 0: the lamp was not lit (setup)
+@jars creativeengineering creativeatmosphere creativecompat creativedelight creativedevtools
+@sources feature_writeup/dyeing.md feature_writeup/kitchen.md feature_writeup/blockrunner.md feature_writeup/creative_oxidation.md feature_writeup/engineering.md feature_writeup/cold_sweat.md
+@tier T2
+@from OXD-18 mod-integration #153
+@feature creative_oxidation
+pace 0.3
+> time set midnight
+> gamerule doDaylightCycle false
+> forceload add 240320 36000 240351 36031
+sleep 2
+> cdevtest place 240336 -58 36016 createdeco:blue_copper_lamp[facing=up,inverted=true,lit=true,creativeoxidation_stage=unaffected] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+> cdevtest place 240336 -58 36016 createdeco:blue_copper_lamp[facing=up,inverted=true,lit=true,creativeoxidation_stage=exposed] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+> cdevtest place 240336 -58 36016 createdeco:blue_copper_lamp[facing=up,inverted=true,lit=true,creativeoxidation_stage=weathered] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+> cdevtest place 240336 -58 36016 createdeco:blue_copper_lamp[facing=up,inverted=true,lit=true,creativeoxidation_stage=oxidized] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+> cdevtest place 240336 -58 36016 createdeco:blue_copper_lamp[facing=up,inverted=true,lit=true,creativeoxidation_stage=weathered,creativeoxidation_waxed=true] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+> cdevtest place 240336 -58 36016 createdeco:green_copper_lamp[facing=up,inverted=true,lit=true,creativeoxidation_stage=unaffected] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+> cdevtest place 240336 -58 36016 createdeco:green_copper_lamp[facing=up,inverted=true,lit=true,creativeoxidation_stage=exposed] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+> cdevtest place 240336 -58 36016 createdeco:green_copper_lamp[facing=up,inverted=true,lit=true,creativeoxidation_stage=weathered] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+> cdevtest place 240336 -58 36016 createdeco:green_copper_lamp[facing=up,inverted=true,lit=true,creativeoxidation_stage=oxidized] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+> cdevtest place 240336 -58 36016 createdeco:red_copper_lamp[facing=up,inverted=true,lit=true,creativeoxidation_stage=unaffected] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+> cdevtest place 240336 -58 36016 createdeco:red_copper_lamp[facing=up,inverted=true,lit=true,creativeoxidation_stage=exposed] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+> cdevtest place 240336 -58 36016 createdeco:red_copper_lamp[facing=up,inverted=true,lit=true,creativeoxidation_stage=weathered] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+> cdevtest place 240336 -58 36016 createdeco:red_copper_lamp[facing=up,inverted=true,lit=true,creativeoxidation_stage=oxidized] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+> cdevtest place 240336 -58 36016 createdeco:yellow_copper_lamp[facing=up,inverted=true,lit=true,creativeoxidation_stage=unaffected] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+> cdevtest place 240336 -58 36016 createdeco:yellow_copper_lamp[facing=up,inverted=true,lit=true,creativeoxidation_stage=exposed] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+> cdevtest place 240336 -58 36016 createdeco:yellow_copper_lamp[facing=up,inverted=true,lit=true,creativeoxidation_stage=weathered] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+> cdevtest place 240336 -58 36016 createdeco:yellow_copper_lamp[facing=up,inverted=true,lit=true,creativeoxidation_stage=oxidized] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+> cdevtest place 240336 -58 36016 design_decor:copper_light[creativeoxidation_stage=unaffected] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+> cdevtest place 240336 -58 36016 design_decor:copper_light[creativeoxidation_stage=exposed] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+> cdevtest place 240336 -58 36016 design_decor:copper_light[creativeoxidation_stage=weathered] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+> cdevtest place 240336 -58 36016 design_decor:copper_light[creativeoxidation_stage=oxidized] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+> cdevtest place 240336 -58 36016 design_decor:copper_light[creativeoxidation_stage=weathered,creativeoxidation_waxed=true] flags=18
+sleep 1
+> cdevtest state 240336 -58 36016
+shell python3 -I -c "import re; L=re.findall(r'verb=state pos=240336,-58,36016 state=.?((?:createdeco|design_decor):\w+)\[([^\]]*)\].*?light_block=(\d+)',open('logs/latest.log',errors='replace').read()); D={}; [D.setdefault(b,{}).__setitem__((re.search(r'stage=(\w+)',p)[1],'waxed=true' in p),int(n)) for b,p,n in L]; print(D); bad=[]; F={'exposed':12,'weathered':8,'oxidized':4}; [bad.append((b,k,v)) for b,m in D.items() for k,v in m.items() if (k[0]!='unaffected' and v!=int(m[('unaffected',False)]*F[k[0]]/15+0.5)) or m[('unaffected',False)]==0]; print('bad',bad); raise SystemExit(1 if bad or len(D)!=5 else 0)"
+> setblock 240336 -58 36016 minecraft:air
+> gamerule doDaylightCycle true
+> time set noon
+> forceload remove 240320 36000 240351 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## EN-19 | Rose quartz sand blasting, one pass on a depot: 64 in, exactly 64 out, about 51 rough and 13 polished; left in the stream until none is rough: 64 polished (EN-20)
+@family server/blocks/tech
+@feature engineering
+@group A
+@commands creative motor, encased fan, sand, a depot under the stream with 64 rose quartz, read after one pass (650 ticks); 64 more as loose items in a second stream, warped until all is polished
+@pass EN-19: depot total 64, 40 to 62 rough and 2 to 24 polished; EN-20: the loose items end at exactly 64 polished, 0 rough, never more or less than 64 on the way (engineering.md EN-19, EN-20)
+@fails the exclusive result roll (`exclusive_results`), redstone.js ddSanding; nothing changes: the fan does not turn or sand is no sanding catalyst (setup)
+@jars creativeengineering creativeatmosphere creativecompat creativedelight creativedevtools
+@sources feature_writeup/dyeing.md feature_writeup/kitchen.md feature_writeup/blockrunner.md feature_writeup/creative_oxidation.md feature_writeup/engineering.md feature_writeup/cold_sweat.md
+@tier T2
+@from EN-19 EN-20 engineering/dreams-and-desires #3
+pace 0.5
+> gamerule doMobSpawning false
+> forceload add 240352 36000 240383 36031
+> fill 240352 -60 36000 240383 -56 36031 minecraft:air
+# lane A z 36006: the depot sits one below the stream, so the sand and the depot both lie in it
+> setblock 240356 -60 36006 create:creative_motor[facing=east]{ScrollValue:128}
+> setblock 240357 -60 36006 create:encased_fan[facing=east]
+> setblock 240358 -60 36006 minecraft:sand
+> setblock 240360 -61 36006 create:depot
+# lane B z 36016: glass walls keep the loose items in the stream, a glass end stops them
+> setblock 240356 -60 36016 create:creative_motor[facing=east]{ScrollValue:128}
+> setblock 240357 -60 36016 create:encased_fan[facing=east]
+> setblock 240358 -60 36016 minecraft:sand
+> fill 240359 -60 36015 240362 -58 36015 minecraft:glass
+> fill 240359 -60 36017 240362 -58 36017 minecraft:glass
+> fill 240362 -60 36016 240362 -58 36016 minecraft:glass
+> pbot spawn en19 240370 -60 36026 minecraft:overworld creative
+sleep 3
+> cdevtest use 240360 -61 36006 held=create:rose_quartz*64 face=up hand=main stand=240360,-60,36008
+> cdevtest inv 240360 -61 36006
+expect verb=inv slot=\d+ item=create:rose_quartz\*64\b
+> summon minecraft:item 240360.5 -60 36016.5 {Item:{id:"create:rose_quartz",Count:64b},PickupDelay:32767,Age:-32768}
+> cdevtest tickwarp 650
+waitlog verb=tickwarp end=done 120
+> say EN19 one pass
+> cdevtest inv 240360 -61 36006
+> cdevtest items 240360 -60 36016 5 keep
+shell python3 -I -c "import re; T=open('logs/latest.log',errors='replace').read().rsplit('EN19 one pass',1)[1]; I=re.findall(r'verb=inv slot=\d+ item=create:(polished_)?rose_quartz\*(\d+)',T); p=sum(int(n) for a,n in I if a); r=sum(int(n) for a,n in I if not a); print('rough',r,'polished',p); raise SystemExit(0 if r+p==64 and 40<=r<=62 else 1)"
+repeat 20
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 120
+> cdevtest items 240360 -60 36016 5 keep
+end
+expect verb=items items=create:polished_rose_quartz:64\b
+shell python3 -I -c "import re; T=open('logs/latest.log',errors='replace').read(); L=[sum(int(n) for n in re.findall(r'create:(?:polished_)?rose_quartz:(\d+)',x)) for x in re.findall(r'verb=items items=(\S*rose_quartz\S*)',T)]; print(L); raise SystemExit(0 if L and set(L)=={64} else 1)"
+> kill @e[type=minecraft:item,x=240360,y=-60,z=36016,distance=..12]
+> pbot remove en19
+> fill 240352 -60 36000 240383 -56 36031 minecraft:air
+> setblock 240360 -61 36006 minecraft:grass_block
+> forceload remove 240352 36000 240383 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-CSW-248 | Machine heat: a running IE coke oven (75) and blast furnace (82.5) and lit cooking blocks (75) warm the air beside them; idle and unformed ones do not
+@group A
+@commands IE's own coke oven and blast furnace templates placed, read unformed, formed with the hammer, read idle, fed through the block entity, read running; a Creative Delight oven and Quark deepslate furnace read unlit and lit
+@pass `/elementstemp` one block off each: unformed = idle = the open air; running higher, the blast furnace above the coke oven; lit oven and furnace higher than unlit (temperature #91, values in `[temperature.sources]`)
+@fails HeatConfig.defaultBlocks, BlockHeat.running (`active` / `lit`); not running: the feed failed (the `active=` state line, setup). Replaces the coke oven, blast furnace and cooking block parts of the CSW-84 draft; the arc furnace and the vortex tube stay draft there
+@jars creativeengineering creativeatmosphere creativecompat creativedelight creativedevtools
+@sources feature_writeup/dyeing.md feature_writeup/kitchen.md feature_writeup/blockrunner.md feature_writeup/creative_oxidation.md feature_writeup/engineering.md feature_writeup/cold_sweat.md
+@tier T2
+@from CSW-84 temperature #91
+@family server/blocks/tech
+@feature cold_sweat
+pace 0.5
+> season set MID_WINTER
+> time set midnight
+> weather clear 1000000
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> forceload add 240384 36000 240479 36031
+sleep 3
+> place template immersiveengineering:multiblocks/coke_oven 240392 -60 36008
+> place template immersiveengineering:multiblocks/blast_furnace 240424 -60 36008
+> setblock 240448 -60 36009 creativedelight:oven
+> setblock 240472 -60 36009 quark:deepslate_furnace
+sleep 1
+> say CSW248 open air
+> elementstemp 240408 -59 36028
+> say CSW248 unformed coke, blast
+> elementstemp 240393 -59 36012
+> elementstemp 240425 -59 36012
+> cdevtest use 240393 -59 36010 held=immersiveengineering:hammer face=south hand=main stand=240393,-60,36012
+> cdevtest use 240425 -59 36010 held=immersiveengineering:hammer face=south hand=main stand=240425,-60,36012
+> cdevtest state 240393 -59 36009
+> cdevtest state 240425 -59 36009
+expect verb=state pos=240393,-59,36009 state="?immersiveengineering:coke_oven\[
+expect verb=state pos=240425,-59,36009 state="?immersiveengineering:blast_furnace\[
+sleep 2
+> say CSW248 idle coke, blast, oven, furnace
+> elementstemp 240393 -59 36012
+> elementstemp 240425 -59 36012
+> elementstemp 240448 -60 36011
+> elementstemp 240472 -60 36011
+> data merge block 240393 -59 36009 {Items:[{Slot:0b,id:"minecraft:coal",Count:64b}]}
+> data merge block 240425 -59 36009 {Items:[{Slot:0b,id:"minecraft:iron_ingot",Count:64b},{Slot:1b,id:"immersiveengineering:coal_coke",Count:64b}]}
+> setblock 240448 -60 36009 creativedelight:oven[lit=true]
+> setblock 240472 -60 36009 quark:deepslate_furnace[lit=true]
+sleep 6
+> cdevtest state 240393 -59 36009
+> cdevtest state 240425 -59 36009
+count verb=state pos=(240393|240425),-59,36009 state="?immersiveengineering:\w+\[[^\]]*active=true == 2
+> say CSW248 running coke, blast, oven, furnace
+> elementstemp 240393 -59 36012
+> elementstemp 240425 -59 36012
+> elementstemp 240448 -60 36011
+> elementstemp 240472 -60 36011
+count World .* at 240\d+ -\d+ 360\d+: >= 11
+look the `World` values in the order of the say lines: open air = unformed = idle; running coke oven, oven and furnace higher and alike, the blast furnace highest
+> fill 240384 -60 36000 240440 -56 36031 minecraft:air
+> setblock 240448 -60 36009 minecraft:air
+> setblock 240472 -60 36009 minecraft:air
+> kill @e[type=minecraft:item,x=240424,y=-60,z=36010,distance=..60]
+> season set MID_SPRING
+> gamerule doDaylightCycle true
+> gamerule doWeatherCycle true
+> forceload remove 240384 36000 240479 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|Could not find template)
+
+## SQ-EN-32 | A powered IE sawmill follows its blade: plain -> slabs, stairs blade -> stairs, sign blade on a log -> the default planks, and a reload keeps the profile
+@group A
+@commands four IE sawmills from IE's own template, formed with the hammer, each with a blade; two items dropped on each input belt; saws A to C on a creative energy block at once, saw D only after a `/reload`
+@pass EN-01: A gives oak slabs; EN-02: B gives oak stairs; EN-03: C, whose blade has no recipe for a log, gives the default 6 planks each; EN-06: D's planks, taken in before the reload, still come out as stairs (engineering.md 2.1, 7)
+@fails SawbladeRouting.route, SawmillProcessMixin (saved profile and recipe id). A state line without the sawmill is the setup (hammer spot); no output anywhere is the power feed (setup)
+@jars creativeengineering creativecommon
+@sources feature_writeup/engineering.md
+@tier T2
+@from EN-01 EN-02 EN-03 EN-06 engineering/sawmill-and-components #1
+@code development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/sawmill/SawbladeRouting.java development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/mixin/SawmillProcessMixin.java
+@family server/blocks/tech
+@feature engineering
+pace 0.5
+> forceload add 240752 36000 240815 36015
+sleep 3
+> place template immersiveengineering:multiblocks/sawmill 240756 -60 36004
+> cdevtest use 240758 -60 36006 held=immersiveengineering:hammer face=south hand=main stand=240758,-60,36008
+> cdevtest state 240758 -59 36005
+expect verb=state pos=240758,-59,36005 state="?immersiveengineering:sawmill
+> cdevtest use 240758 -59 36005 held=immersiveengineering:sawblade face=up hand=main stand=240758,-60,36008
+> place template immersiveengineering:multiblocks/sawmill 240772 -60 36004
+> cdevtest use 240774 -60 36006 held=immersiveengineering:hammer face=south hand=main stand=240774,-60,36008
+> cdevtest state 240774 -59 36005
+expect verb=state pos=240774,-59,36005 state="?immersiveengineering:sawmill
+> cdevtest use 240774 -59 36005 held=creativeengineering:precision_sawblade{Profile:'stairs'} face=up hand=main stand=240774,-60,36008
+> place template immersiveengineering:multiblocks/sawmill 240788 -60 36004
+> cdevtest use 240790 -60 36006 held=immersiveengineering:hammer face=south hand=main stand=240790,-60,36008
+> cdevtest state 240790 -59 36005
+expect verb=state pos=240790,-59,36005 state="?immersiveengineering:sawmill
+> cdevtest use 240790 -59 36005 held=creativeengineering:precision_sawblade{Profile:'sign'} face=up hand=main stand=240790,-60,36008
+> place template immersiveengineering:multiblocks/sawmill 240804 -60 36004
+> cdevtest use 240806 -60 36006 held=immersiveengineering:hammer face=south hand=main stand=240806,-60,36008
+> cdevtest state 240806 -59 36005
+expect verb=state pos=240806,-59,36005 state="?immersiveengineering:sawmill
+> cdevtest use 240806 -59 36005 held=creativeengineering:precision_sawblade{Profile:'stairs'} face=up hand=main stand=240806,-60,36008
+> cdevtest be 240774 -59 36005
+expect verb=be be=immersiveengineering:sawmill\S* .*precision_sawblade
+> setblock 240758 -58 36004 createaddition:creative_energy
+> setblock 240774 -58 36004 createaddition:creative_energy
+> setblock 240790 -58 36004 createaddition:creative_energy
+> summon item 240756.5 -58.7 36005.5 {Item:{id:"minecraft:oak_planks",Count:2b},PickupDelay:32767s}
+> summon item 240772.5 -58.7 36005.5 {Item:{id:"minecraft:oak_planks",Count:2b},PickupDelay:32767s}
+> summon item 240788.5 -58.7 36005.5 {Item:{id:"minecraft:oak_log",Count:2b},PickupDelay:32767s}
+> summon item 240804.5 -58.7 36005.5 {Item:{id:"minecraft:oak_planks",Count:2b},PickupDelay:32767s}
+sleep 5
+> say SQ-EN-32 D before the reload
+> cdevtest be 240806 -59 36005
+sleep 20
+> say SQ-EN-32 A plain blade, oak planks
+> cdevtest items 240762 -59 36005 4 keep
+> say SQ-EN-32 B stairs blade, oak planks
+> cdevtest items 240778 -59 36005 4 keep
+> say SQ-EN-32 C sign blade, oak log
+> cdevtest items 240794 -59 36005 4 keep
+expect verb=items items=\S*minecraft:oak_slab
+expect verb=items items=\S*minecraft:oak_planks
+> reload
+waitlog Loaded \d+ pocket computer upgrades 300
+sleep 5
+> setblock 240806 -58 36004 createaddition:creative_energy
+sleep 20
+> say SQ-EN-32 D after the reload
+> cdevtest items 240810 -59 36005 4 keep
+count verb=items items=\S*minecraft:oak_stairs == 2
+look per say line: A oak slabs (no stairs), B oak stairs (no slab), C oak planks, D oak stairs; the `be` line of D before the reload holds the planks in its queue (else D proves nothing); sawdust beside an output is right
+> fill 240752 -60 36000 240815 -56 36015 minecraft:air
+> kill @e[type=minecraft:item,x=240752,y=-60,z=36000,dx=64,dy=8,dz=16]
+> forceload remove 240752 36000 240815 36015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|Could not find template)

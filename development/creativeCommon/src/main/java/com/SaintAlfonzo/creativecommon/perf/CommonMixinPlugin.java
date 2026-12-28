@@ -56,6 +56,8 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 			Map.entry("IwBlockGrowthHolderMixin", List.of("immersive_weathering")),
 			Map.entry("KubeJSAllItemTooltipsMixin", List.of("kubejs")),
 			Map.entry("KubeJSClientResourceScriptsMixin", List.of("kubejs")),
+			Map.entry("KubeJSConsoleSourceLineMixin", List.of("kubejs")),
+			Map.entry("KubeJSCurrentContextAccessor", List.of("kubejs")),
 			Map.entry("KubeJSEventHandlerContainerMixin", List.of("kubejs")),
 			Map.entry("KubeJSEventHandlerListenMixin", List.of("kubejs")),
 			Map.entry("KubeJSScriptManagerInvoker", List.of("kubejs")),
@@ -72,12 +74,26 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 			// T4 client frame hooks (perf.md 3.11): chunk builds on Rubidium's builder threads
 			Map.entry("RubidiumChunkBuildPerfMixin", List.of("rubidium")),
 			Map.entry("ArmorTrimsLargeItemListsMixin", List.of("armor_trims")),
+			Map.entry("ArmorTrimTextureMixin", List.of("armor_trims")),
 			Map.entry("WorldEditSkipStateIdInitMixin", List.of("worldedit")),
 			Map.entry("WorldEditBlockStateIdAccessMixin", List.of("worldedit")),
 			Map.entry("QuarkSpiralSpiresTeleportMixin", List.of("quark")),
+			// block state cut (perf.md 11.4): Every Compat blocks of the owner-marked woods never register
+			Map.entry("EveryCompatCutMixin", List.of("everycomp")),
+			// and Create: Dreams & Desires' own rose wood with the Steam 'n' Rails tracks built on it (performance-and-server #44)
+			Map.entry("DesiresWoodCutMixin", List.of("create_dd")),
+			Map.entry("DesiresWoodTypeCutMixin", List.of("create_dd")),
+			Map.entry("RailwaysDesiresTrackCutMixin", List.of("railways")),
+			// the Biomes O' Plenty woods of three mods, and the curves of cut tracks (performance-and-server #53)
+			Map.entry("RailwaysBopTrackCutMixin", List.of("railways")),
+			Map.entry("LightmansBopCutMixin", List.of("lightmanscurrency")),
+			Map.entry("DramaticDoorsBopCutMixin", List.of("dramaticdoors")),
+			Map.entry("TrackMaterialCutMixin", List.of("create")),
 			// [perf] dimension limit (W2-4); low gravity and the server start fix are Creative Compat's
 			Map.entry("CreateGravityDimensionMixin", List.of("create_gravity")),
 			Map.entry("NeaWhistleGoalSkipMixin", List.of("nock_enough_arrows")),
+			// trader elephant check skipped during generation (server-stability #2)
+			Map.entry("AmElephantTraderGenMixin", List.of("alexsmobs")),
 			// effect mixin (plan_cb_polish.md 2); the Create tea pipe icon is Engineering's and the Fruits Delight
 			// remap is Delight's (creative_engineering.md 7.1)
 			Map.entry("PhantomSpawnerBaneSkipMixin", List.of("better_beacons")));
@@ -97,8 +113,15 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 			Map.entry("armor_trims", "[1.3.3,1.4)"),
 			Map.entry("worldedit", "[7.2.12,7.3)"),
 			Map.entry("quark", "[3.4-418,3.5)"),
+			Map.entry("everycomp", "[1.19.2-2.5.36,1.19.2-2.6)"),
+			Map.entry("create_dd", "[1.2c.Beta Mid-Dev,1.3)"),
+			Map.entry("railways", "[1.6.6+forge-mc1.19.2,1.7)"),
+			Map.entry("create", "[0.5.1.i,0.5.2)"),
+			Map.entry("lightmanscurrency", "[1.19.2-2.2.1.3g,1.19.2-2.3)"),
+			Map.entry("dramaticdoors", "[1.19.2-3.2.7,1.19.2-3.3)"),
 			Map.entry("create_gravity", "[1.2.0,1.3)"),
 			Map.entry("nock_enough_arrows", "[1.2.0,1.3)"),
+			Map.entry("alexsmobs", "[1.21.1,1.22)"),
 			Map.entry("better_beacons", "[1.0.2,1.1)"),
 			Map.entry("immersive_portals", "[2.3.7,2.4)"),
 			Map.entry("blueprint", "[6.2.0,6.3)"),
@@ -107,6 +130,13 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 
 	public CommonMixinPlugin() {
 		super("[creativecommon]", NEEDS_MOD, MOD_RANGE);
+		// the pack's config rule: Mixin creates this plugin before any mod is constructed and before Forge reads client
+		// and common configs (config/PackConfigApply; plan_update_pipeline.md R4)
+		com.SaintAlfonzo.creativecommon.config.PackConfigApply.applyOnce();
+		// update checks and other lookups mods make by themselves (privacy.md 4.2); some run in a constructor
+		com.SaintAlfonzo.creativecommon.privacy.ModContacts.install();
+		// before the first resource load, so its known warnings are routed too
+		com.SaintAlfonzo.creativecommon.logack.LogAcknowledger.install();
 	}
 
 	/** Immersive Portals' mixin config; its MixinChunkMap_C overwrites ChunkMap.playerLoadedChunk (m_183760_) as private. */

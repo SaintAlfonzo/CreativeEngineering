@@ -27,9 +27,12 @@ final class TiedBiomes {
 	/** Some biome a lookup at this quart could return passes {@code test}. The full list is only walked on a fail. */
 	static boolean any(BiomeSource source, Climate.Sampler sampler, int qx, int qy, int qz, Predicate<Holder<Biome>> test) {
 		if (test.test(source.getNoiseBiome(qx, qy, qz, sampler))) return true;
-		if (!(source instanceof MultiNoiseBiomeSource multi)) return false;
+		// Blueprint wraps the pack's overworld source: unwrap it, or the tie check never runs (r1213b1 SQ-WGE-04b: 11
+		// underground Terralith starts predicted "no" in mantle_caves, built in deep_caves)
+		MultiNoiseBiomeSource multi = LocateReflect.multiNoise(source);
+		if (multi == null) return false;
 		Climate.TargetPoint t = sampler.sample(qx, qy, qz);
-		List<Pair<Climate.ParameterPoint, Holder<Biome>>> entries = LocateReflect.parameters(multi).values();
+		List<Pair<Climate.ParameterPoint, Holder<Biome>>> entries = LocateReflect.lookupParameters(multi).values();
 		long best = Long.MAX_VALUE;
 		for (Pair<Climate.ParameterPoint, Holder<Biome>> e : entries) best = Math.min(best, fitness(e.getFirst(), t));
 		for (Pair<Climate.ParameterPoint, Holder<Biome>> e : entries) {

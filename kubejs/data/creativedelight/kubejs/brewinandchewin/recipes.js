@@ -12,15 +12,22 @@ ServerEvents.recipes(e => {
 	var R = global.NCH.forPack('creativedelight')
 
 	global.CD.recipes(() => {
+		// The omelet's vegetable: carrot, or tomato, beetroot, bell pepper or chili (dishes/meals #24)
+		var OMELET_VEG = [i.carrot, i.tomato, i.beetroot, i.t_vegetables_bell_pepper, i.t_chilipepper]
+
 		//######################### Egg solution #########################
 		// The pack's egg solution fluid (create/recipes.js in Creative Delight): 250 mB stands in for one egg and its milk.
-		R.createMixing(i.vegetable_omelet, [i.t_cheese_wedge, i.onion, i.carrot, i.bowl, Fluid.of(f.egg_solution, 500)], e,
+		R.createMixing(i.vegetable_omelet, [i.t_cheese_wedge, i.onion, OMELET_VEG, i.bowl, Fluid.of(f.egg_solution, 500)], e,
 			'vegetable_omelet_egg_solution', 'heated')
 		// (quiche: oven only since merges/dishes #8, no egg solution assembly; see Quiche below)
 
 		//######################### Prepared #########################
 		// Scarlet Pierogi: beetroot in place of nether wart
 		R.replaceInput({ id: 'brewinandchewin:cooking/scarlet_pierogi' }, i.nether_wart, i.beetroot, e)
+
+		// By hand from cooked parts (food family rule R24, heatless meal rule): one baked potato more than the pot
+		R.shapeless(i.scarlet_pierogi, [i.scarlet_cheese_wedge, i.t_baked_potatoes, i.t_baked_potatoes, i.any_dough, i.beetroot, i.cabbage,
+			i.bowl], e, 'scarlet_pierogi_cooked_manual_only')
 
 		// Supreme Pizza (owner, rustic_delight.md 5.5; slots owner, creativedelight/members #20, merges/dishes #8). Pizza
 		// family rule (food_families.md `pizza/whole`): bottom row any dough, tomato sauce, any dough; one topping slot each
@@ -32,26 +39,10 @@ ServerEvents.recipes(e => {
 		R.remove({ id: 'brewinandchewin:pizza' }, e)
 		R.shaped(i.pizza, ['cmf', 'upo', 'xtx'], { c: i.any_cheese, m: i.t_food_cooked_meat, f: i.t_food_cooked_fish, u: i.mushrooms,
 			p: PIZZA_PEPPER, o: i.onion, x: i.any_dough, t: i.tomato_sauce }, e, 'pizza_manual_only')
-		global.CD.food(e).assemble(i.any_dough, [i.tomato_sauce, i.any_dough, i.any_cheese, i.t_food_cooked_meat, i.t_food_cooked_fish,
-			i.mushrooms, PIZZA_PEPPER, i.onion], i.pizza)
+		global.CD.food(e).assemble(i.any_dough, [i.mushrooms, i.tomato_sauce, i.any_dough, i.any_cheese, i.t_food_cooked_meat,
+			i.t_food_cooked_fish, PIZZA_PEPPER, i.onion], i.pizza)   // mushroom first: creativedelight/pizza.js
 
-		// Ham and Cheese Sandwich: a side is any bread (#forge:bread, baking/baked-goods #28). Smoked ham cuts into two porkchops, so it gives double.
-		R.remove({ id: 'brewinandchewin:ham_and_cheese_sandwich' }, e)
-		var sandwichSide = i.t_bread
-		R.shapeless(Item.of(i.ham_and_cheese_sandwich, 1), [sandwichSide, i.cooked_pork, i.flaxen_cheese_wedge, sandwichSide], e, 'ham_and_cheese_sandwich')
-		R.shapeless(Item.of(i.ham_and_cheese_sandwich, 2), [sandwichSide, i.smoked_ham, i.flaxen_cheese_wedge, sandwichSide], e, 'ham_and_cheese_sandwich_smoked_ham')
-		var incSandwich = R.incomplete('ham_and_cheese_sandwich')
-		R.createSequencedAssembly(Item.of(i.ham_and_cheese_sandwich, 2), i.t_bread, [
-			e.recipes.create.deploying(incSandwich, [incSandwich, i.cooked_pork]),
-			e.recipes.create.deploying(incSandwich, [incSandwich, i.flaxen_cheese_wedge]),
-			e.recipes.create.deploying(incSandwich, [incSandwich, i.t_bread])
-		], ['ham_and_cheese_sandwich'], e, 'ham_and_cheese_sandwich_sequenced_assembly', 1)
-		R.createSequencedAssembly(Item.of(i.ham_and_cheese_sandwich, 4), i.t_bread, [
-			e.recipes.create.deploying(incSandwich, [incSandwich, i.smoked_ham]),
-			e.recipes.create.deploying(incSandwich, [incSandwich, i.flaxen_cheese_wedge]),
-			e.recipes.create.deploying(incSandwich, [incSandwich, i.flaxen_cheese_wedge]),
-			e.recipes.create.deploying(incSandwich, [incSandwich, i.t_bread])
-		], ['ham_and_cheese_sandwich'], e, 'ham_and_cheese_sandwich_smoked_ham_sequenced_assembly', 1)
+		// Ham and Cheese Sandwich: creativedelight/sandwiches.js
 
 		// Quiche (merges/dishes #8, owner): baking type, oven only with a pie tin, no plating (the grid recipe and both
 		// sequenced assemblies are gone). Pie crust + cheese wedge + milk + any egg + 2 filling (doubled, TODO baking/baked-goods
@@ -65,21 +56,24 @@ ServerEvents.recipes(e => {
 			R.ceBaking([i.pie_crust, i.t_cheese_wedge, i.milk, i.eggs, q[1], q[1]], i.quiche, e, 'quiche_' + q[0], QUICHE)
 		})
 
-		// Crimson Lasagna (the Horror Lasagna, renamed; TODO baking/baked-goods #21): Scarlet cheese only. The pot's generic
-		// cheese wedge slot takes Scarlet; the grid and the assembly already do.
-		R.replaceInput({ id: 'brewinandchewin:cooking/horror_lasagna' }, i.t_cheese_wedge, i.scarlet_cheese_wedge, e)
+		// Crimson Lasagna (the Horror Lasagna, renamed; TODO baking/baked-goods #21): Scarlet cheese only. Oven with a baking
+		// dish, not the pot (food family rule R22, pizza-pasta-and-pancakes #2), with the pot's five slots.
+		R.remove({ id: 'brewinandchewin:cooking/horror_lasagna' }, e)
+		R.ceBaking([i.scarlet_cheese_wedge, i.beetroot, i.tomato_sauce, i.pasta, i.scarlet_cheese_wedge], i.horror_lasagna, e, 'horror_lasagna',
+			Object.assign({}, global.CD.food(e).ware.dish, { container: i.bowl }))
 		//Make cooked shapeless
 		R.shapeless(Item.of(i.horror_lasagna, 1), [i.scarlet_cheese_wedge, i.scarlet_cheese_wedge, i.beetroot_soup, i.tomato_sauce, i.tomato_sauce, i.pasta, i.cooked_horror_lasagna_meat, i.cooked_horror_lasagna_meat, i.bowl], e, 'horror_lasagna_cooked_manual_only')
 
 		//######################### Meals #########################
 		// Heatless meal rule: Creative Delight farmersdelight/recipes.js "Meals". Bone broth routes (TODO dishes/ingredients #4).
 		R.shapeless(i.creamy_onion_soup, [i.bone_broth, i.t_cheese_wedge, i.onion, i.onion, i.t_soup_veggie_cooked, i.t_bread], e, 'creamy_onion_soup_cooked_manual_only')
-		// Pastas take no broth: the pot's bowl (tomato sauce brings its own)
-		R.shapeless(i.cheesy_pasta, [i.flaxen_cheese_wedge, i.pasta, i.tomato_sauce, i.cooked_fish, i.cooked_fish], e, 'cheesy_pasta_cooked_manual_only')
+		// Cheesy Fish Pasta: bone broth (merges/dishes #5), the one pasta with it
+		R.shapeless(i.cheesy_pasta, [i.bone_broth, i.flaxen_cheese_wedge, i.pasta, i.tomato_sauce, i.cooked_fish, i.cooked_fish], e, 'cheesy_pasta_cooked_manual_only')
 
 		// Vegetable omelet: the pot takes fried eggs; or fold two omelettes (each one cooked fried egg) with the veggies
 		R.replaceInput({ id: 'brewinandchewin:cooking/vegetable_omelet' }, i.eggs, i.cooked_eggs, e)
-		R.shapeless(i.vegetable_omelet, [i.omelette, i.omelette, i.t_cheese_wedge, i.onion, i.carrot, i.bowl], e, 'vegetable_omelet_from_omelette_manual_only')
+		R.replaceInput({ id: 'brewinandchewin:cooking/vegetable_omelet' }, i.carrot, OMELET_VEG, e)
+		R.shapeless(i.vegetable_omelet, [i.omelette, i.omelette, i.t_cheese_wedge, i.onion, OMELET_VEG, i.bowl], e, 'vegetable_omelet_from_omelette_manual_only')
 
 		// Assembly meals (TODO dishes/meals #3)
 		// Horror lasagna: the efficient route, 2 a run. Pasta goes in first: a sequenced assembly's first step wins over a

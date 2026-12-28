@@ -80,12 +80,17 @@ public class RpStandaloneTest {
 			if (r.kind == Rung.Kind.HEALTH) health.add(r.threshold);
 			if (r.kind == Rung.Kind.FLAT) flats.add(r.threshold);
 		}
-		check(unlocks.equals(List.of(5.0, 8.8, 12.8, 17.1, 21.5, 26.3, 31.4, 36.9, 43.0, 50.0)),
-				"10 unlocks, falling density 2.0 over 5 to 50 " + unlocks);
+		check(unlocks.equals(List.of(1.0, 3.5, 5.0, 5.0, 10.0, 26.3, 31.4, 36.9, 43.0, 50.0)), "10 unlocks, five of them by 10 " + unlocks);
 		check(slots.equals(List.of(5.0, 15.0, 27.5, 40.0)), "slots at 5, 15, 27.5, 40 " + slots);
 		check(health.equals(List.of(2.5, 3.5, 5.0, 7.5, 10.0, 12.5, 15.0, 17.5, 20.0, 22.5, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0)),
 				"health at Apple Pie's thresholds halved " + health);
-		check(flats.equals(List.of(1.0, 3.5, 5.0, 10.0, 12.5, 17.5, 30.0, 35.0, 45.0, 50.0)), "Apple Pie's flat effects halved " + flats);
+		check(flats.equals(List.of(8.8, 12.5, 12.8, 17.1, 17.5, 21.5, 30.0, 35.0, 45.0, 50.0)), "flat effects, none before the first slot " + flats);
+		boolean sorted = true;
+		var rungsJson = json.getAsJsonArray("rungs");
+		for (int i = 1; i < rungsJson.size(); i++) {
+			sorted &= rungsJson.get(i).getAsJsonObject().get("threshold").getAsDouble() >= rungsJson.get(i - 1).getAsJsonObject().get("threshold").getAsDouble();
+		}
+		check(sorted, "the default ladder file is in threshold order");
 		check(ladder.rungs.size() == 44 && ladder.slotCount() == 4 && ladder.pool.size() == 8,
 				"Diet ladder: 44 rungs, 4 slots, 8 pool effects (" + ladder.rungs.size() + ", " + ladder.slotCount() + ", " + ladder.pool.size() + ")");
 		check(ladder.pool.keySet().stream().allMatch(id -> id.getNamespace().equals(ResourceLocation.DEFAULT_NAMESPACE)), "pool is vanilla only");
@@ -306,6 +311,89 @@ public class RpStandaloneTest {
 				"the edible ingredient takes apple and rotten flesh, not a book or nothing");
 		check(edible.getItems().length > 30, "the edible ingredient lists every vanilla food (" + edible.getItems().length + ")");
 
+		losses();
+		screens();
+
 		System.out.println(fail == 0 ? "ALL " + ok + " OK" : fail + " FAILED");
+	}
+
+	/** "key(arg, arg)" of a translatable line, without a language file. */
+	private static String flat(Object o) {
+		if (!(o instanceof net.minecraft.network.chat.Component c)) return String.valueOf(o);
+		String own = "";
+		if (c.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t) {
+			own = t.getKey() + (t.getArgs().length == 0 ? "" : java.util.Arrays.stream(t.getArgs()).map(RpStandaloneTest::flat).toList());
+		} else if (c.getContents() instanceof net.minecraft.network.chat.contents.LiteralContents t) {
+			own = t.text();
+		}
+		return own + String.join("", c.getSiblings().stream().map(RpStandaloneTest::flat).toList());
+	}
+
+	/** The confirm panel's loss list: hearts and stats summed, every effect with its source. */
+	private static void losses() {
+		Ladder l = LadderLoader.parse(JsonParser.parseString("{\"pool\":[{\"effect\":\"minecraft:jump_boost\"},{\"effect\":\"minecraft:speed\"},"
+				+ "{\"effect\":\"minecraft:night_vision\"},{\"effect\":\"minecraft:haste\"}],\"rungs\":["
+				+ "{\"threshold\":1,\"type\":\"slot\"},{\"threshold\":2,\"type\":\"slot\"},{\"threshold\":3,\"type\":\"slot\"},"
+				+ "{\"threshold\":3,\"type\":\"health\",\"amount\":1},{\"threshold\":4,\"type\":\"health\",\"amount\":2},"
+				+ "{\"threshold\":4,\"type\":\"attribute\",\"attribute\":\"minecraft:generic.armor_toughness\",\"amount\":2},"
+				+ "{\"threshold\":5,\"type\":\"attribute\",\"attribute\":\"minecraft:generic.armor_toughness\",\"amount\":1},"
+				+ "{\"threshold\":5,\"type\":\"flat\",\"effect\":\"minecraft:luck\"}]}").getAsJsonObject(), "loss test", new ArrayList<>());
+		var jump = new com.SaintAlfonzo.solraspberrypie.data.SlotChoice(new ResourceLocation("minecraft:jump_boost"), 1);
+		var speed = new com.SaintAlfonzo.solraspberrypie.data.SlotChoice(new ResourceLocation("minecraft:speed"), 1);
+		var night = new com.SaintAlfonzo.solraspberrypie.data.SlotChoice(new ResourceLocation("minecraft:night_vision"), 1);
+		var haste = new com.SaintAlfonzo.solraspberrypie.data.SlotChoice(new ResourceLocation("minecraft:haste"), 1);
+		List<com.SaintAlfonzo.solraspberrypie.data.SlotChoice> was = List.of(jump, speed, night);
+		DietEngine.State before = DietEngine.compute(l, 5, 99, was);
+
+		// drop slot 1: the choices above shift down, the third slot is lost
+		var drop = com.SaintAlfonzo.solraspberrypie.logic.SlotActions.losses(l, before,
+				DietEngine.compute(l, 2.5, 99, java.util.Arrays.asList(speed, night, null)), was, 0);
+		List<String> text = drop.stream().map(x -> flat(x.text())).toList();
+		check(text.size() == 5 && text.get(0).equals("solraspberrypie.hearts[1.5]"), "drop: 1 and 2 health points are one line of 1.5 hearts " + text);
+		check(text.get(1).endsWith(" +3"), "drop: toughness 2 and 1 are one line of +3");
+		check(text.get(2).equals("solraspberrypie.slot[3]") && text.get(3).startsWith("solraspberrypie.preview.flat["), "drop: the lost slot and the permanent buff, in threshold order");
+		check(text.get(4).startsWith("solraspberrypie.preview.this_slot["), "drop: the dropped effect is 'this slot'");
+
+		// change slot 1 at a cost of two slots
+		var change = com.SaintAlfonzo.solraspberrypie.logic.SlotActions.losses(l, before, DietEngine.compute(l, 1.5, 99, List.of(haste, speed, night)), was, 0);
+		List<String> from = change.stream().map(x -> flat(x.text())).filter(x -> x.contains("_slot[")).toList();
+		check(from.size() == 3 && from.get(0).startsWith("solraspberrypie.preview.this_slot[") && from.get(1).startsWith("solraspberrypie.preview.from_slot[")
+				&& from.get(1).endsWith(", 2]") && from.get(2).endsWith(", 3]"), "change: this slot, slot 2, slot 3 " + from);
+	}
+
+	private static String cells(int n, int x) {
+		return com.SaintAlfonzo.solraspberrypie.client.LadderCells.place(n, x, 0, 160, 72).stream().map(java.util.Arrays::toString).toList().toString();
+	}
+
+	/** Screen logic without a screen: ladder cells, drink pages, sort cycle, widget position. */
+	private static void screens() {
+		check(cells(3, 80).equals("[[76, 60], [76, 49], [76, 38]]"), "ladder: 3 icons stay one column " + cells(3, 80));
+		check(cells(4, 80).equals("[[70, 60], [81, 60], [70, 49], [81, 49]]"), "ladder: 4 icons are 2 by 2 " + cells(4, 80));
+		check(cells(5, 80).equals("[[70, 60], [81, 60], [70, 49], [81, 49], [70, 38]]"), "ladder: 5 icons fill 2 by 3 from the bottom");
+		check(cells(9, 80).equals(cells(6, 80)) && com.SaintAlfonzo.solraspberrypie.client.LadderCells.own(9) == 5
+				&& com.SaintAlfonzo.solraspberrypie.client.LadderCells.own(6) == 6, "ladder: 7 or more keep 6 cells, the last one for the rest");
+		check(cells(4, 0).startsWith("[[0, 60], [11,") && cells(4, 160).startsWith("[[140, 60], [151,"), "ladder: a block stays between the bar's ends");
+
+		List<Integer> all = List.of(1, 2, 3, 4, 5, 6, 7), had = List.of(9, 6, 2);
+		List<Integer> missing = com.SaintAlfonzo.solraspberrypie.client.DrinkPages.missing(all, had);
+		var pages = com.SaintAlfonzo.solraspberrypie.client.DrinkPages.grids(had, missing, 2);
+		check(missing.equals(List.of(1, 3, 4, 5, 7)) && pages.size() == 5 && pages.get(0).tasted() && pages.get(1).items().equals(List.of(2))
+				&& !pages.get(2).tasted() && pages.get(4).items().equals(List.of(7)), "drinks: tasted pages, then the ones not tasted");
+		check(com.SaintAlfonzo.solraspberrypie.client.DrinkPages.grids(List.of(), List.of(), 2).isEmpty(), "drinks: no page for empty lists");
+		check("tea".equals(com.SaintAlfonzo.solraspberrypie.client.DrinkPages.type("food_family/drink/tea"))
+				&& "wine".equals(com.SaintAlfonzo.solraspberrypie.client.DrinkPages.type("food_family/alcohol/wine"))
+				&& com.SaintAlfonzo.solraspberrypie.client.DrinkPages.type("food_family/drink") == null
+				&& com.SaintAlfonzo.solraspberrypie.client.DrinkPages.type("food_family/drink/milk/shake") == null
+				&& com.SaintAlfonzo.solraspberrypie.client.DrinkPages.type("drinks") == null, "drinks: a type tag is a direct child of drink or alcohol");
+		check("Iced tea".equals(com.SaintAlfonzo.solraspberrypie.client.DrinkPages.plainName("iced_tea")), "drinks: an unknown type gets a plain name");
+
+		var sort = com.SaintAlfonzo.solraspberrypie.RpConfig.UneatenSort.MOD_NAME;
+		int steps = 0;
+		do {
+			sort = sort.next(false);
+			steps++;
+		} while (sort != com.SaintAlfonzo.solraspberrypie.RpConfig.UneatenSort.MOD_NAME && steps < 20);
+		check(steps == 7 && com.SaintAlfonzo.solraspberrypie.RpConfig.UneatenSort.HIGHEST_DIVERSITY.next(true)
+				== com.SaintAlfonzo.solraspberrypie.RpConfig.UneatenSort.CUSTOM, "uneaten sort: 7 modes, the custom one only when configured");
 	}
 }

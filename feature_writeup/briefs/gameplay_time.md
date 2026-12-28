@@ -1,6 +1,6 @@
 # gameplay / time: implementation brief
 
-Written 2026-10-21 from [TODO](../todo/TODO.md) `# gameplay`, Sub `time`. Feature writeup: [time.md](../time.md)
+Written 2026-10-21 from [TODO](../todo/todo.csv) `# gameplay`, Sub `time`. Feature writeup: [time.md](../time.md)
 (test prefix `TI-`, used up to TI-37 on 2026-10-31; new tests here are placeholders `TI-newN`, numbered when queued).
 Related: [weather.md](../weather.md) (SeasonHUD mixins), [alcohol_part_b.md](../alcohol_part_b.md) 7 (the wine side of the master).
 

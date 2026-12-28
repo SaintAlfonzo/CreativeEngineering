@@ -16,7 +16,6 @@ if (global.CD) global.CD.genPut('can_servings', 'vintagedelight', {
   "canned_surstromming": 3,
   "canned_cheese_pasta": 4,
   "canned_pad_thai": 4,
-  "canned_cheese_slice": 4,
   "canned_cucumber_salad": 8,
   "canned_ghostly_chili": 8,
   "canned_oatmeal": 8,

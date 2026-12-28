@@ -1,0 +1,907 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1217 (2026-12-17): run 2 of feature_writeup/plan_bug_session_1216.md, the server rows of step 5 (ruled
+# changes R14 to R17 and R20 of plan_scratch_fixes_1213.md, CA-31). Needs the step 5 jars (creativeworldgen,
+# creativedelight, creativeatmosphere) and the step 5 kubejs edits. Section 1 needs a NEW world (new worldgen).
+
+@@section 1
+@@title Fresh normal world: sugar cane, cave mushrooms, lush cave carrots, waystone spacing (step 5), plan_bug_session_1216.md
+@@family server/worldgen/features
+@@feature creative_worldgen
+@@phase worldgen
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativeworldgen creativedelight creativecommon creativedevtools
+@@sources feature_writeup/plan_bug_session_1216.md feature_writeup/plan_scratch_fixes_1213.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/WaystoneSpacing.java development/creativeWorldgen/src/main/resources/packs/farmersdelight development/creativeWorldgen/src/main/resources/packs/fungidelight development/creativeWorldgen/src/main/resources/packs/miners_delight kubejs/data/creativeworldgen/kubejs/worldgen kubejs/generation_scripts/worldgen/mushroom_spawns.json
+@@prep difficulty=normal spawn-animals=false spawn-npcs=false spawn-monsters=false
+
+## CR-119 | wild sugar cane: common along rivers, beaches, swamps and jungle water; none along a frozen river or a snowy beach
+@group B, fresh world
+@commands `cdevtest tag biome` the sugar cane rule tag (captured); locate frozen_river, snowy_beach, river, beach, swamp, jungle; forceload 128 x 128 around each; `cdevtest count` minecraft:sugar_cane in four 64 x 64 x 22 boxes; `save-all flush`; `shell` region_blocks.py reads the biome cell of every sugar cane block in the world's region files
+@pass the tag holds river, beach, swamp and jungle, not frozen_river or snowy_beach; every sugar cane block stands in a biome cell of the tag or within 7 blocks (same y) of one, the patch spread; there is cane in the sample (at least 5 blocks); the per-box counts are information only (a square can hold none, crops.md CR-119)
+@fails wild_crops.json sugar cane `where` (`river !cold`, `beach !cold`, `swamp !cold`, `warm wet`); placed feature creativedelight:wild/sugar_cane still has its 1 in 6 roll, or the configured feature creativedelight:wild/sugar_cane is missing (load error in the log): wild-crops #19, ruling R14
+@feature crops
+@from batches/r1211/crops.qb
+# 2026-12-17: R14 makes cane certain on rivers and beaches, so D3 (0 cane passes) no longer holds
+@reviewed 2026-12-17
+pace 0.5
+reject \[cdevtest\] .*done=0
+reject Enum constant must be one of
+> cdevtest tag biome creativedelight:wild_crops/sugar_cane
+waitlog verb=tag kind=biome tag=creativedelight:wild_crops/sugar_cane 30
+capture ST tag=creativedelight:wild_crops/sugar_cane n=\d+ ids=(\S+)
+shell python3 -I -c "import sys; t=set(sys.argv[1].split(',')); y={'minecraft:river','minecraft:beach','minecraft:swamp','minecraft:jungle'}; n={'minecraft:frozen_river','minecraft:snowy_beach'}; print(len(t),'biomes; missing',y-t,'wrong',n&t); sys.exit(1 if (y-t) or (n&t) else 0)" "{ST}"
+> locate biome minecraft:frozen_river
+waitlog (?i)(nearest minecraft:frozen_river is at|could not find minecraft:frozen_river) 400
+capture FR nearest minecraft:frozen_river is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {FR1-64} {FR3-64} {FR1+63} {FR3+63}
+sleep 40
+> say CR119 BEGIN frozen_river
+> cdevtest count {FR1-64} 58 {FR3-64} {FR1-1} 79 {FR3-1} minecraft:sugar_cane
+> cdevtest count {FR1+0} 58 {FR3-64} {FR1+63} 79 {FR3-1} minecraft:sugar_cane
+> cdevtest count {FR1-64} 58 {FR3+0} {FR1-1} 79 {FR3+63} minecraft:sugar_cane
+> cdevtest count {FR1+0} 58 {FR3+0} {FR1+63} 79 {FR3+63} minecraft:sugar_cane
+> say CR119 END frozen_river
+> forceload remove {FR1-64} {FR3-64} {FR1+63} {FR3+63}
+> locate biome minecraft:snowy_beach
+waitlog (?i)(nearest minecraft:snowy_beach is at|could not find minecraft:snowy_beach) 400
+capture SB nearest minecraft:snowy_beach is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SB1-64} {SB3-64} {SB1+63} {SB3+63}
+sleep 40
+> say CR119 BEGIN snowy_beach
+> cdevtest count {SB1-64} 58 {SB3-64} {SB1-1} 79 {SB3-1} minecraft:sugar_cane
+> cdevtest count {SB1+0} 58 {SB3-64} {SB1+63} 79 {SB3-1} minecraft:sugar_cane
+> cdevtest count {SB1-64} 58 {SB3+0} {SB1-1} 79 {SB3+63} minecraft:sugar_cane
+> cdevtest count {SB1+0} 58 {SB3+0} {SB1+63} 79 {SB3+63} minecraft:sugar_cane
+> say CR119 END snowy_beach
+> forceload remove {SB1-64} {SB3-64} {SB1+63} {SB3+63}
+> locate biome minecraft:river
+waitlog (?i)(nearest minecraft:river is at|could not find minecraft:river) 400
+capture RV nearest minecraft:river is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {RV1-64} {RV3-64} {RV1+63} {RV3+63}
+sleep 40
+> say CR119 BEGIN river
+> cdevtest count {RV1-64} 58 {RV3-64} {RV1-1} 79 {RV3-1} minecraft:sugar_cane
+> cdevtest count {RV1+0} 58 {RV3-64} {RV1+63} 79 {RV3-1} minecraft:sugar_cane
+> cdevtest count {RV1-64} 58 {RV3+0} {RV1-1} 79 {RV3+63} minecraft:sugar_cane
+> cdevtest count {RV1+0} 58 {RV3+0} {RV1+63} 79 {RV3+63} minecraft:sugar_cane
+> say CR119 END river
+> forceload remove {RV1-64} {RV3-64} {RV1+63} {RV3+63}
+> locate biome minecraft:beach
+waitlog (?i)(nearest minecraft:beach is at|could not find minecraft:beach) 400
+capture BE nearest minecraft:beach is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {BE1-64} {BE3-64} {BE1+63} {BE3+63}
+sleep 40
+> say CR119 BEGIN beach
+> cdevtest count {BE1-64} 58 {BE3-64} {BE1-1} 79 {BE3-1} minecraft:sugar_cane
+> cdevtest count {BE1+0} 58 {BE3-64} {BE1+63} 79 {BE3-1} minecraft:sugar_cane
+> cdevtest count {BE1-64} 58 {BE3+0} {BE1-1} 79 {BE3+63} minecraft:sugar_cane
+> cdevtest count {BE1+0} 58 {BE3+0} {BE1+63} 79 {BE3+63} minecraft:sugar_cane
+> say CR119 END beach
+> forceload remove {BE1-64} {BE3-64} {BE1+63} {BE3+63}
+> locate biome minecraft:swamp
+waitlog (?i)(nearest minecraft:swamp is at|could not find minecraft:swamp) 400
+capture SW nearest minecraft:swamp is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SW1-64} {SW3-64} {SW1+63} {SW3+63}
+sleep 40
+> say CR119 BEGIN swamp
+> cdevtest count {SW1-64} 58 {SW3-64} {SW1-1} 79 {SW3-1} minecraft:sugar_cane
+> cdevtest count {SW1+0} 58 {SW3-64} {SW1+63} 79 {SW3-1} minecraft:sugar_cane
+> cdevtest count {SW1-64} 58 {SW3+0} {SW1-1} 79 {SW3+63} minecraft:sugar_cane
+> cdevtest count {SW1+0} 58 {SW3+0} {SW1+63} 79 {SW3+63} minecraft:sugar_cane
+> say CR119 END swamp
+> forceload remove {SW1-64} {SW3-64} {SW1+63} {SW3+63}
+> locate biome minecraft:jungle
+waitlog (?i)(nearest minecraft:jungle is at|could not find minecraft:jungle) 400
+capture JU nearest minecraft:jungle is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {JU1-64} {JU3-64} {JU1+63} {JU3+63}
+sleep 40
+> say CR119 BEGIN jungle
+> cdevtest count {JU1-64} 58 {JU3-64} {JU1-1} 79 {JU3-1} minecraft:sugar_cane
+> cdevtest count {JU1+0} 58 {JU3-64} {JU1+63} 79 {JU3-1} minecraft:sugar_cane
+> cdevtest count {JU1-64} 58 {JU3+0} {JU1-1} 79 {JU3+63} minecraft:sugar_cane
+> cdevtest count {JU1+0} 58 {JU3+0} {JU1+63} 79 {JU3+63} minecraft:sugar_cane
+> say CR119 END jungle
+> forceload remove {JU1-64} {JU3-64} {JU1+63} {JU3+63}
+count verb=count block=minecraft:sugar_cane n=\d+ == 24
+shell python3 -I -c "import re; t=open('logs/latest.log',errors='replace').read(); n={b: [int(v) for v in re.findall(r'verb=count block=minecraft:sugar_cane n=(\d+)', t[t.rindex('CR119 BEGIN '+b):t.rindex('CR119 END '+b)])] for b in ('frozen_river','snowy_beach','river','beach','swamp','jungle')}; print('CR-119 boxes', n); ok=sum(sum(v) for v in n.values())>=5; print('CR-119 boxes are information only (crops.md CR-119: biome under each cane, not a count per square); cane in the sample:', 'ok' if ok else 'BAD'); raise SystemExit(0 if ok else 1)"
+> save-all flush
+waitlog Saved the game 120
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ "minecraft:sugar_cane$" --json cr119_cane.json
+# a cane patch spreads up to 7 blocks from its origin, so cane within 7 blocks of a rule-tag cell counts
+shell python3 -I -c "exec('import os,sys,glob\nsys.path.insert(0,os.environ[\"INST\"]+\"/tools/scratch_query\")\nimport region_blocks as R\nlv=[l.split(\"=\",1)[1].strip() for l in open(\"server.properties\") if l.startswith(\"level-name=\")][0]\nok=set(\"{ST}\".split(\",\"))\nB=dict(); C=[]\nfor f in glob.glob(lv+\"/region/*.mca\"):\n for d in R.chunks(f):\n  if not R.full(d): continue\n  cx=d.get(\"xPos\",0); cz=d.get(\"zPos\",0)\n  for s in d.get(\"sections\") or []:\n   sy=s.get(\"Y\"); B[(cx,cz,sy)]=R.section_biomes(s)\n   if \"minecraft:sugar_cane\" not in [e.get(\"Name\") for e in (s.get(\"block_states\") or dict()).get(\"palette\") or []]: continue\n   pal,idx=R.section_blocks(s)\n   C+=[(cx*16+(k&15),sy*16+(k>>8),cz*16+((k>>4)&15)) for k,v in enumerate(idx) if pal[v]==\"minecraft:sugar_cane\"]\ndef bio(x,y,z):\n t=B.get((x>>4,z>>4,y>>4))\n if t is None: return \"?\"\n return t[0][t[1][(((y&15)>>2)*4+((z&15)>>2))*4+((x&15)>>2)]]\nown=[c for c in C if bio(*c) in ok]\nnear=[c for c in C if bio(*c) not in ok and any(bio(c[0]+a,c[1],c[2]+b) in ok for a in range(-7,8) for b in range(-7,8))]\nbad=[(c,bio(*c)) for c in C if c not in own and c not in near]\nr=not bad\nprint(\"CR-119 sugar cane\",len(C),\"in a rule-tag cell\",len(own),\"within 7 blocks of one\",len(near),[(c,bio(*c)) for c in near][:10],\"farther\",bad[:10],\"ok\" if r else \"BAD\")\nif not C: print(\"CR-119 information: no cane in the sample\")\nsys.exit(0 if r else 1)')"
+
+## SQ-FGD-13 | cave mushroom colonies: on stone floors, on rooted dirt patches, more on lush cave moss, none on clay
+@feature fungi_delight
+@group B, fresh world
+@commands Chunky radius 500 around 1700 1500 and radius 250 around the nearest lush caves; `save-all flush`; `cave_floors.py fungi` reads every chunk of the world at y 49 and lower: what each mushroom and colony stands on, in lush caves and elsewhere; region_blocks.py reads the depth of every colony there
+@pass colonies on stone or deepslate floors outside lush caves; mushrooms or colonies on rooted dirt patches outside lush caves; colonies on the moss of lush caves; all four kinds; no colony on clay; none less than 13 blocks under the surface
+@fails 0 on moss: the lush rules lost their `step` (vegetal_decoration, after the moss) in mushroom_spawns.json or mushroom_spawns.js; 0 on stone or rooted dirt: the creativeworldgen jar is older than 2026-12-17; a load error naming `environment_scan` or `vegetation_patch`
+@from batches/r1201d/rows/RD.qb
+@reviewed 2026-12-17
+# fungi-delight-port #3, rulings R15 and R16 (2026-12-14). The r1214a row judged dirt-like floors only, before stone floors
+> chunky cancel
+> chunky world minecraft:overworld
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 500
+> chunky start
+waitlog Task finished for minecraft:overworld 7200
+> execute in minecraft:overworld positioned 1700 -20 1500 run locate biome minecraft:lush_caves
+waitlog (?i)(nearest minecraft:lush_caves is at|could not find minecraft:lush_caves) 400
+capture LC nearest minecraft:lush_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> say FGD13 LUSH
+> chunky center {LC1} {LC3}
+> chunky radius 250
+> chunky start
+shell for i in $(seq 1 360); do sed -n '/FGD13 LUSH/,$p' logs/latest.log | grep -q 'Task finished for minecraft:overworld' && exit 0; sleep 5; done; exit 1
+> save-all flush
+waitlog Saved the game 300
+shell python3 $INST/tools/scratch_query/batches/r1217/cave_floors.py fungi --max-y 49
+shell python3 -I -c "exec('import os,sys,glob\nsys.path.insert(0,os.environ[\"INST\"]+\"/tools/scratch_query\")\nimport region_blocks as R\nlv=[l.split(\"=\",1)[1].strip() for l in open(\"server.properties\") if l.startswith(\"level-name=\")][0]\nn=0; bad=[]\nfor f in glob.glob(lv+\"/region/*.mca\"):\n for d in R.chunks(f):\n  if not R.full(d): continue\n  top=R.surface(d)\n  for s in d.get(\"sections\") or []:\n   if s.get(\"Y\",9)>2 or not any(str(e.get(\"Name\")).endswith(\"_mushroom_colony\") for e in (s.get(\"block_states\") or dict()).get(\"palette\") or []): continue\n   pal,idx=R.section_blocks(s)\n   for k,v in enumerate(idx):\n    if not pal[v].endswith(\"_mushroom_colony\"): continue\n    n+=1; dep=(top[k&255]-65)-(s[\"Y\"]*16+(k>>8)) if top else 99\n    if dep<13: bad.append((d[\"xPos\"]*16+(k&15),s[\"Y\"]*16+(k>>8),d[\"zPos\"]*16+((k>>4)&15),dep))\nprint(\"FGD-13 cave colonies\",n,\"under 13 blocks deep\",len(bad),bad[:8])\nsys.exit(1 if bad else 0)')"
+reject (Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-BS-41 | wild cave carrots on the moss of lush caves, far more per chunk than in other caves
+@feature miners_delight
+@group B, same world as SQ-FGD-13 (reads the chunks that row made)
+@commands `cave_floors.py carrots` over every chunk of the world at y 49 and lower
+@pass wild cave carrots stand on moss in lush caves, on at least 4 times as large a share of the open floor as in the other caves (every chunk tries 60 floor spots)
+@fails 0 on moss: the rule `lush_cave_carrots` or its `step` missing in mushroom_spawns.json; placed feature creativeworldgen:wild/cave_carrots/lush not in the creativeworldgen jar (older than 2026-12-17)
+@code development/creativeWorldgen/src/main/resources/packs/miners_delight kubejs/generation_scripts/worldgen/mushroom_spawns.json
+@reviewed 2026-12-17
+# wild-crops #22, ruling R17 (2026-12-14)
+shell python3 $INST/tools/scratch_query/batches/r1217/cave_floors.py carrots --max-y 49
+
+## SQ-WGE-05a | waystone toml 60 and forceSpawnInVillages; the boot line of the 250-block spacing; lone waystone rate
+@group B, fresh world
+@commands `grep -n 'frequency\|forceSpawnInVillages' OUT/srv/config/waystones-common.toml`; `/locate structure` has no waystone entry, so use `/cwglocate census 128 0 0` or a block probe over 40,000 chunks counting `waystones:*waystone*` blocks outside villages (`zq_probe.js`)
+@pass the boot line `[creativeworldgen] structure waystones keep [worldgen] waystoneDistance` is there and `waystoneDistance = 250` in creativeworldgen-common.toml (R20); toml frequency 60 and forceSpawnInVillages true; lone waystones about 1 per 60 chunks of free land (was 25: about 5.8 times fewer in count), deserts no longer the densest area
+@fails `waystones-common.toml` not in the scratch `config/`; a world made before the change: use a new level-name
+@feature structure_tuning
+@from batches/r1201d/rows/WGE.qb
+@reviewed 2026-12-17
+shell grep -n 'waystoneDistance' config/creativeworldgen-common.toml | grep 250 && zcat -f logs/latest.log logs/debug.log 2>/dev/null | grep -m1 'structure waystones keep'
+shell grep -nE 'frequency|forceSpawnInVillages' config/waystones-common.toml | grep -v '#'
+> forceload add -128 -128 127 127
+sleep 60
+# a count box is at most 262144 blocks (64x64x64): the 256-block square runs as slices from y 30 (no land waystone lower); the shell sums them
+> say WGE05A begin
+> cdevtest count -128 30 -128 127 33 127 #waystones:waystones
+> cdevtest count -128 34 -128 127 37 127 #waystones:waystones
+> cdevtest count -128 38 -128 127 41 127 #waystones:waystones
+> cdevtest count -128 42 -128 127 45 127 #waystones:waystones
+> cdevtest count -128 46 -128 127 49 127 #waystones:waystones
+> cdevtest count -128 50 -128 127 53 127 #waystones:waystones
+> cdevtest count -128 54 -128 127 57 127 #waystones:waystones
+> cdevtest count -128 58 -128 127 61 127 #waystones:waystones
+> cdevtest count -128 62 -128 127 65 127 #waystones:waystones
+> cdevtest count -128 66 -128 127 69 127 #waystones:waystones
+> cdevtest count -128 70 -128 127 73 127 #waystones:waystones
+> cdevtest count -128 74 -128 127 77 127 #waystones:waystones
+> cdevtest count -128 78 -128 127 81 127 #waystones:waystones
+> cdevtest count -128 82 -128 127 85 127 #waystones:waystones
+> cdevtest count -128 86 -128 127 89 127 #waystones:waystones
+> cdevtest count -128 90 -128 127 93 127 #waystones:waystones
+> cdevtest count -128 94 -128 127 97 127 #waystones:waystones
+> cdevtest count -128 98 -128 127 101 127 #waystones:waystones
+> cdevtest count -128 102 -128 127 105 127 #waystones:waystones
+> cdevtest count -128 106 -128 127 109 127 #waystones:waystones
+> cdevtest count -128 110 -128 127 113 127 #waystones:waystones
+> cdevtest count -128 114 -128 127 117 127 #waystones:waystones
+> cdevtest count -128 118 -128 127 121 127 #waystones:waystones
+> cdevtest count -128 122 -128 127 125 127 #waystones:waystones
+> cdevtest count -128 126 -128 127 129 127 #waystones:waystones
+> cdevtest count -128 130 -128 127 133 127 #waystones:waystones
+> cdevtest count -128 134 -128 127 137 127 #waystones:waystones
+> cdevtest count -128 138 -128 127 141 127 #waystones:waystones
+> cdevtest count -128 142 -128 127 145 127 #waystones:waystones
+> cdevtest count -128 146 -128 127 149 127 #waystones:waystones
+> cdevtest count -128 150 -128 127 153 127 #waystones:waystones
+> cdevtest count -128 154 -128 127 157 127 #waystones:waystones
+> cdevtest count -128 158 -128 127 161 127 #waystones:waystones
+> cdevtest count -128 162 -128 127 165 127 #waystones:waystones
+> cdevtest count -128 166 -128 127 169 127 #waystones:waystones
+> cdevtest count -128 170 -128 127 173 127 #waystones:waystones
+> cdevtest count -128 174 -128 127 177 127 #waystones:waystones
+> cdevtest count -128 178 -128 127 181 127 #waystones:waystones
+> cdevtest count -128 182 -128 127 185 127 #waystones:waystones
+> cdevtest count -128 186 -128 127 189 127 #waystones:waystones
+> cdevtest count -128 190 -128 127 193 127 #waystones:waystones
+> cdevtest count -128 194 -128 127 197 127 #waystones:waystones
+> cdevtest count -128 198 -128 127 201 127 #waystones:waystones
+> cdevtest count -128 202 -128 127 205 127 #waystones:waystones
+> cdevtest count -128 206 -128 127 209 127 #waystones:waystones
+> cdevtest count -128 210 -128 127 213 127 #waystones:waystones
+> cdevtest count -128 214 -128 127 217 127 #waystones:waystones
+> cdevtest count -128 218 -128 127 221 127 #waystones:waystones
+> cdevtest count -128 222 -128 127 225 127 #waystones:waystones
+> cdevtest count -128 226 -128 127 229 127 #waystones:waystones
+> cdevtest count -128 230 -128 127 233 127 #waystones:waystones
+> cdevtest count -128 234 -128 127 237 127 #waystones:waystones
+> cdevtest count -128 238 -128 127 241 127 #waystones:waystones
+> cdevtest count -128 242 -128 127 245 127 #waystones:waystones
+> cdevtest count -128 246 -128 127 249 127 #waystones:waystones
+> cdevtest count -128 250 -128 127 253 127 #waystones:waystones
+> cdevtest count -128 254 -128 127 257 127 #waystones:waystones
+> cdevtest count -128 258 -128 127 261 127 #waystones:waystones
+> cdevtest count -128 262 -128 127 265 127 #waystones:waystones
+> cdevtest count -128 266 -128 127 269 127 #waystones:waystones
+> cdevtest count -128 270 -128 127 273 127 #waystones:waystones
+> cdevtest count -128 274 -128 127 277 127 #waystones:waystones
+> cdevtest count -128 278 -128 127 281 127 #waystones:waystones
+> cdevtest count -128 282 -128 127 285 127 #waystones:waystones
+> cdevtest count -128 286 -128 127 289 127 #waystones:waystones
+> cdevtest count -128 290 -128 127 293 127 #waystones:waystones
+> cdevtest count -128 294 -128 127 297 127 #waystones:waystones
+> cdevtest count -128 298 -128 127 301 127 #waystones:waystones
+> cdevtest count -128 302 -128 127 305 127 #waystones:waystones
+> cdevtest count -128 306 -128 127 309 127 #waystones:waystones
+> cdevtest count -128 310 -128 127 313 127 #waystones:waystones
+> cdevtest count -128 314 -128 127 317 127 #waystones:waystones
+> cdevtest count -128 318 -128 127 320 127 #waystones:waystones
+> say WGE05A end
+waitlog WGE05A end 900
+shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a+' begin' in l]+[0]);t={};[t.__setitem__(m[1],t.get(m[1],0)+int(m[2])) for l in L[i:] for m in [re.search(r'verb=count block=(\S+) n=(\d+)',l)] if m];s=sum(int(m[1]) for l in L[i:] for m in [re.search(r'verb=count .*skipped_columns=(\d+)',l)] if m);print(a,'totals',t,'skipped_columns',s);z=[b for b in sys.argv[2:] if not t.get(b)];print('zero:',z);sys.exit(1 if z else 0)" WGE05A
+> forceload remove -128 -128 127 127
+reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
+look toml frequency 60 and forceSpawnInVillages true; the shell's summed count over 256 chunks (village ones included: the `on` list shows what each stands on) is about 4 or fewer lone waystones (1 per 60 chunks; was 1 per 25); deserts no longer densest
+
+## SQ-WGE-05b | 7 of 10 villages have a waystone near their center, with the 250-block spacing
+@phase long
+@group B
+@commands find 10 villages (`/locate structure minecraft:village_plains` and the other four kinds), `tp` to each, look for a waystone within 20 blocks of the village centre (probe: nearest `waystones:` block entity)
+@pass at least 7 of 10 villages have one, near the center (owner ruling 2026-12-12: threshold lowered from 8; r1103w found 8, r1212 found 7); each waystone is registered (right-click shows a name)
+@fails fewer than 7: `waystoneDistance` 250 may drop the waystone of a village close to another one, check the distance of each village without one first (list the villages without one): `forceSpawnInVillages` not read, or a village mod (Towns and Towers, Villages and Pillages) without the waystone piece, list which
+@feature structure_tuning
+@from batches/r1201d/rows/WGE.qb
+@reviewed 2026-12-17
+@absent minecraft:village_plains minecraft:village_desert minecraft:village_savanna minecraft:village_snowy minecraft:village_taiga (structure ids: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
+> execute in minecraft:overworld positioned 0 70 0 run locate structure minecraft:village_plains
+waitlog (The nearest minecraft:village_plains is at|Could not find|timed out after) 600
+capture VA The nearest minecraft:village_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VA1-24} {VA3-24} {VA1+24} {VA3+24}
+sleep 10
+# a count box is at most 262144 blocks: 41 x 155 x 41 (y 6 to 160, below any village surface)
+> cdevtest count {VA1-20} 6 {VA3-20} {VA1+20} 160 {VA3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VA1-24} {VA3-24} {VA1+24} {VA3+24}
+> execute in minecraft:overworld positioned 0 70 0 run locate structure minecraft:village_desert
+waitlog (The nearest minecraft:village_desert is at|Could not find|timed out after) 600
+capture VB The nearest minecraft:village_desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VB1-24} {VB3-24} {VB1+24} {VB3+24}
+sleep 10
+> cdevtest count {VB1-20} 6 {VB3-20} {VB1+20} 160 {VB3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VB1-24} {VB3-24} {VB1+24} {VB3+24}
+> execute in minecraft:overworld positioned 0 70 0 run locate structure minecraft:village_savanna
+waitlog (The nearest minecraft:village_savanna is at|Could not find|timed out after) 600
+capture VC The nearest minecraft:village_savanna is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VC1-24} {VC3-24} {VC1+24} {VC3+24}
+sleep 10
+> cdevtest count {VC1-20} 6 {VC3-20} {VC1+20} 160 {VC3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VC1-24} {VC3-24} {VC1+24} {VC3+24}
+> execute in minecraft:overworld positioned 0 70 0 run locate structure minecraft:village_snowy
+waitlog (The nearest minecraft:village_snowy is at|Could not find|timed out after) 600
+capture VD The nearest minecraft:village_snowy is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VD1-24} {VD3-24} {VD1+24} {VD3+24}
+sleep 10
+> cdevtest count {VD1-20} 6 {VD3-20} {VD1+20} 160 {VD3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VD1-24} {VD3-24} {VD1+24} {VD3+24}
+> execute in minecraft:overworld positioned 0 70 0 run locate structure minecraft:village_taiga
+waitlog (The nearest minecraft:village_taiga is at|Could not find|timed out after) 600
+capture VE The nearest minecraft:village_taiga is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VE1-24} {VE3-24} {VE1+24} {VE3+24}
+sleep 10
+> cdevtest count {VE1-20} 6 {VE3-20} {VE1+20} 160 {VE3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VE1-24} {VE3-24} {VE1+24} {VE3+24}
+# the second village of a kind: the waitlog skips the first one's reply line (same pattern), else the capture can read the old village
+> execute in minecraft:overworld positioned 4000 70 4000 run locate structure minecraft:village_plains
+waitlog (The nearest minecraft:village_plains is at \[(?!{VA1}, )|Could not find|timed out after) 600
+capture VF The nearest minecraft:village_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VF1-24} {VF3-24} {VF1+24} {VF3+24}
+sleep 10
+> cdevtest count {VF1-20} 6 {VF3-20} {VF1+20} 160 {VF3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VF1-24} {VF3-24} {VF1+24} {VF3+24}
+> execute in minecraft:overworld positioned 4000 70 4000 run locate structure minecraft:village_desert
+waitlog (The nearest minecraft:village_desert is at \[(?!{VB1}, )|Could not find|timed out after) 600
+capture VG The nearest minecraft:village_desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VG1-24} {VG3-24} {VG1+24} {VG3+24}
+sleep 10
+> cdevtest count {VG1-20} 6 {VG3-20} {VG1+20} 160 {VG3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VG1-24} {VG3-24} {VG1+24} {VG3+24}
+> execute in minecraft:overworld positioned 4000 70 4000 run locate structure minecraft:village_savanna
+waitlog (The nearest minecraft:village_savanna is at \[(?!{VC1}, )|Could not find|timed out after) 600
+capture VH The nearest minecraft:village_savanna is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VH1-24} {VH3-24} {VH1+24} {VH3+24}
+sleep 10
+> cdevtest count {VH1-20} 6 {VH3-20} {VH1+20} 160 {VH3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VH1-24} {VH3-24} {VH1+24} {VH3+24}
+> execute in minecraft:overworld positioned 4000 70 4000 run locate structure minecraft:village_snowy
+waitlog (The nearest minecraft:village_snowy is at \[(?!{VD1}, )|Could not find|timed out after) 600
+capture VI The nearest minecraft:village_snowy is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VI1-24} {VI3-24} {VI1+24} {VI3+24}
+sleep 10
+> cdevtest count {VI1-20} 6 {VI3-20} {VI1+20} 160 {VI3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VI1-24} {VI3-24} {VI1+24} {VI3+24}
+> execute in minecraft:overworld positioned 4000 70 4000 run locate structure minecraft:village_taiga
+waitlog (The nearest minecraft:village_taiga is at \[(?!{VE1}, )|Could not find|timed out after) 600
+capture VJ The nearest minecraft:village_taiga is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VJ1-24} {VJ3-24} {VJ1+24} {VJ3+24}
+sleep 10
+> cdevtest count {VJ1-20} 6 {VJ3-20} {VJ1+20} 160 {VJ3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VJ1-24} {VJ3-24} {VJ1+24} {VJ3+24}
+count \[cdevtest\] verb=count block=#waystones:waystones n=[1-9] >= 7
+reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
+look the villages with n=0 (ruling 2026-12-12: 7 of 10 pass); right-click one waystone in a client session for the name screen (registered)
+
+## SQ-WGE-14 | waystone ruins: own waystone, or none when another structure waystone stands within 250 blocks
+@phase long
+@group B
+@commands `/locate structure creativeworldgen:meta/waystone_ruins` 4 times (log on); tp to each; right-click the waystone
+@pass a small ruin with one waystone 4 to 12 blocks from its center, standing on the ground, not inside a wall, at 2 or more of the 4 ruins; a ruin without one is near (250 blocks, R20) another structure waystone, which may lie outside the chunks this row makes; ruin_scatter still found; plain stone waystone in every biome (Waystones' BIOME style only covers its lone waystones)
+@fails `no satellite fitted` for most: margin 1 too tight, raise distance; waystone not registered: template block entity, compare with a village waystone
+@feature structure_tuning
+@from batches/r1201d/rows/WGE.qb
+@reviewed 2026-12-17
+# r1204e3 BF-FIX: the waystone piece sits 16 to 21 blocks from the locate point (piece boxes in the saved world: -466 -210, 2557 -512, -237 3166, -3234 -3232), so the 16 block box found none; box now 32 blocks around the point, in slices of 61 layers (a count box is at most 262144 blocks)
+# r1213b: a waystone fell outside the 32-block box (r1212L count B 0); box widened to 48 around the point, slices of 27 layers (97 x 97 x 27 = 254043 blocks)
+> execute in minecraft:overworld positioned 0 70 0 run locate structure creativeworldgen:meta/waystone_ruins
+waitlog (The nearest creativeworldgen:meta/waystone_ruins is at|Could not find|timed out after) 900
+capture WRA The nearest creativeworldgen:meta/waystone_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {WRA1-112} {WRA3-112} {WRA1+112} {WRA3+112}
+sleep 45
+> cdevtest count {WRA1-48} -20 {WRA3-48} {WRA1+48} 6 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 7 {WRA3-48} {WRA1+48} 33 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 34 {WRA3-48} {WRA1+48} 60 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 61 {WRA3-48} {WRA1+48} 87 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 88 {WRA3-48} {WRA1+48} 114 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 115 {WRA3-48} {WRA1+48} 141 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 142 {WRA3-48} {WRA1+48} 168 {WRA3+48} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {WRA1-112} {WRA3-112} {WRA1+112} {WRA3+112}
+> execute in minecraft:overworld positioned 3000 70 0 run locate structure creativeworldgen:meta/waystone_ruins
+waitlog (The nearest creativeworldgen:meta/waystone_ruins is at|Could not find|timed out after) 900
+capture WRB The nearest creativeworldgen:meta/waystone_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {WRB1-112} {WRB3-112} {WRB1+112} {WRB3+112}
+sleep 45
+> cdevtest count {WRB1-48} -20 {WRB3-48} {WRB1+48} 6 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 7 {WRB3-48} {WRB1+48} 33 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 34 {WRB3-48} {WRB1+48} 60 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 61 {WRB3-48} {WRB1+48} 87 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 88 {WRB3-48} {WRB1+48} 114 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 115 {WRB3-48} {WRB1+48} 141 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 142 {WRB3-48} {WRB1+48} 168 {WRB3+48} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {WRB1-112} {WRB3-112} {WRB1+112} {WRB3+112}
+> execute in minecraft:overworld positioned 0 70 3000 run locate structure creativeworldgen:meta/waystone_ruins
+waitlog (The nearest creativeworldgen:meta/waystone_ruins is at|Could not find|timed out after) 900
+capture WRC The nearest creativeworldgen:meta/waystone_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {WRC1-112} {WRC3-112} {WRC1+112} {WRC3+112}
+sleep 45
+> cdevtest count {WRC1-48} -20 {WRC3-48} {WRC1+48} 6 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 7 {WRC3-48} {WRC1+48} 33 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 34 {WRC3-48} {WRC1+48} 60 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 61 {WRC3-48} {WRC1+48} 87 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 88 {WRC3-48} {WRC1+48} 114 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 115 {WRC3-48} {WRC1+48} 141 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 142 {WRC3-48} {WRC1+48} 168 {WRC3+48} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {WRC1-112} {WRC3-112} {WRC1+112} {WRC3+112}
+> execute in minecraft:overworld positioned -3000 70 -3000 run locate structure creativeworldgen:meta/waystone_ruins
+waitlog (The nearest creativeworldgen:meta/waystone_ruins is at|Could not find|timed out after) 900
+capture WRD The nearest creativeworldgen:meta/waystone_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {WRD1-112} {WRD3-112} {WRD1+112} {WRD3+112}
+sleep 45
+> cdevtest count {WRD1-48} -20 {WRD3-48} {WRD1+48} 6 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 7 {WRD3-48} {WRD1+48} 33 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 34 {WRD3-48} {WRD1+48} 60 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 61 {WRD3-48} {WRD1+48} 87 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 88 {WRD3-48} {WRD1+48} 114 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 115 {WRD3-48} {WRD1+48} 141 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 142 {WRD3-48} {WRD1+48} 168 {WRD3+48} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {WRD1-112} {WRD3-112} {WRD1+112} {WRD3+112}
+# D8 and R20: the spacing between structure waystones is 250 blocks (100 before), so a ruin may stand without one. Each ruin is
+# forceloaded 112 around the locate point; after a save the region files give every waystone block there
+> save-all flush
+waitlog Saved the game 300
+shell python3 -I -c "exec('import os,sys,glob,re\nsys.path.insert(0,os.environ[\"INST\"]+\"/tools/scratch_query\")\nimport region_blocks as R\nlv=[l.split(\"=\",1)[1].strip() for l in open(\"server.properties\") if l.startswith(\"level-name=\")][0]\nP=[(\"A\",\"{WRA1}\",\"{WRA3}\"),(\"B\",\"{WRB1}\",\"{WRB3}\"),(\"C\",\"{WRC1}\",\"{WRC3}\"),(\"D\",\"{WRD1}\",\"{WRD3}\")]\nP=[(n,int(x),int(z)) for n,x,z in P if re.fullmatch(\"-?[0-9]+\",x) and re.fullmatch(\"-?[0-9]+\",z)]\nrx=re.compile(\"waystones:([a-z_]+_)?waystone\")\nW=[]\nfor f in glob.glob(lv+\"/region/*.mca\"):\n for d in R.chunks(f,(min(p[1] for p in P)-130,min(p[2] for p in P)-130,max(p[1] for p in P)+130,max(p[2] for p in P)+130) if P else None):\n  if not R.full(d): continue\n  cx=d.get(\"xPos\",0); cz=d.get(\"zPos\",0)\n  for s in d.get(\"sections\") or []:\n   if not any(rx.fullmatch(str(e.get(\"Name\"))) for e in (s.get(\"block_states\") or dict()).get(\"palette\") or []): continue\n   pal,idx=R.section_blocks(s)\n   W+=[(cx*16+(k&15),s.get(\"Y\")*16+(k>>8),cz*16+((k>>4)&15)) for k,v in enumerate(idx) if rx.fullmatch(pal[v])]\nok=len(P)==4\nhave=0\nfor n,x,z in P:\n own=[w for w in W if abs(w[0]-x)<=48 and abs(w[2]-z)<=48]\n dist=sorted((round(((w[0]-x)**2+(w[2]-z)**2)**0.5),w) for w in W)\n near=[t for t in dist if t[0]<=271]\n r=\"own waystone\" if own else (\"spaced out by the waystone %d blocks away at %s (D8)\" % near[0] if near else \"no waystone in the chunks made\")\n have+=bool(own)\n print(\"SQ-WGE-14 ruin\",n,x,z,r,\"own\",own[:2],\"nearest\",dist[:2])\nok=ok and have>=2\nprint(\"SQ-WGE-14 ruins located\",len(P),\"of 4, with an own waystone\",have,\"ok\" if ok else \"BAD\")\nsys.exit(0 if ok else 1)')"
+> execute in minecraft:overworld positioned 0 70 0 run locate structure creativeworldgen:meta/ruin_scatter
+waitlog (The nearest creativeworldgen:meta/ruin_scatter is at|Could not find|timed out after) 900
+expect The nearest creativeworldgen:meta/ruin_scatter is at
+reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
+look the `on` value of each count line (the waystone stands on ground blocks, not in a wall); 4 to 12 blocks from the ruin centre and the name screen need a client look
+
+@@section 2
+@@title The End: one gravity value of 50% (CA-31), plan_bug_session_1216.md
+@@family server/entities/gameplay
+@@feature creative_atmosphere
+@@phase server
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativeatmosphere creativedevtools
+@@sources feature_writeup/plan_bug_session_1216.md
+@@prep difficulty=normal spawn-animals=true spawn-npcs=false spawn-monsters=false
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/gravity development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/EndFallMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/CreateGravityFallMixin.java
+
+## SQ-ATM-28 | The End at half gravity: falls count half for husks and a horse, diving boots keep Overworld falls (CA-31)
+@group A
+@commands gravity attribute of a husk and a horse in the End; husks fall 5.5, 7.5 and 13.5 blocks onto end stone, a horse 13.5, a husk in Create's copper diving boots 7.5
+@pass attribute 0.04 on husk and horse, 0.08 with the boots; damage: husks 0, 1 and 4 (half the height counts: ceil(distance / 2 - 3)), the horse 1 (its own rule, ceil(6.75 / 2 - 3)), the husk with boots 4 (an Overworld fall: vanilla leaves out the landing tick, so 6.57 of the 7.5 blocks count); no mixin error naming EndFallMixin or CreateGravityFallMixin (CA-35, 2026-12-18: Create: Gravity's own End cut is off, so only the 50% rule counts)
+@fails EndGravity (attribute, boots tag `create_gravity:anti_low_gravity_boots`), EndFallMixin (fall distance, 0.02 would be Create: Gravity's value: CreateGravityFallMixin, misc-gameplay #18), `[gravity] end` in creativeatmosphere-common.toml
+@from batches/r1216g/atm_a.qb
+@absent forge:entity_gravity (Forge attribute; the registry dump lists no attributes of Forge)
+@reviewed 2026-12-17
+pace 0.5
+> difficulty normal
+> season set MID_SPRING
+> time set noon
+> weather clear
+shell grep -nA 12 '^\[gravity\]' config/creativeatmosphere-common.toml | grep 'end = 0.5'
+> execute in minecraft:the_end run forceload add 4000 4000 4015 4015
+sleep 8
+> execute in minecraft:the_end run fill 4000 99 4000 4015 100 4015 minecraft:end_stone
+> execute in minecraft:the_end run fill 4000 101 4000 4015 122 4015 minecraft:air
+> execute in minecraft:the_end run summon minecraft:husk 4002.5 106.5 4004.5 {Tags:["ea"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> execute in minecraft:the_end run summon minecraft:husk 4005.5 108.5 4004.5 {Tags:["eb"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> execute in minecraft:the_end run summon minecraft:husk 4008.5 114.5 4004.5 {Tags:["ec"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> execute in minecraft:the_end run summon minecraft:horse 4005.5 114.5 4010.5 {Tags:["eh"],PersistenceRequired:1b,Health:30f,Attributes:[{Name:"generic.max_health",Base:30.0d},{Name:"generic.movement_speed",Base:0.0d}]}
+> execute in minecraft:the_end run summon minecraft:husk 4012.5 108.5 4004.5 {Tags:["ed"],PersistenceRequired:1b,Health:20f,IsBaby:0b,ArmorItems:[{id:"create:copper_diving_boots",Count:1b},{},{},{}],Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+sleep 3
+> say ENDFALL health
+> data get entity @e[tag=ea,limit=1] Health
+> data get entity @e[tag=eb,limit=1] Health
+> data get entity @e[tag=ec,limit=1] Health
+> data get entity @e[tag=eh,limit=1] Health
+> data get entity @e[tag=ed,limit=1] Health
+> say ENDFALL ground
+> data get entity @e[tag=ec,limit=1] OnGround
+> data get entity @e[tag=eh,limit=1] OnGround
+> attribute @e[tag=ea,limit=1] forge:entity_gravity get
+> attribute @e[tag=eh,limit=1] forge:entity_gravity get
+> attribute @e[tag=ed,limit=1] forge:entity_gravity get
+sleep 1
+shell python3 -I -c "import re,sys; t=open('logs/latest.log',errors='replace').read().rsplit('ENDFALL health',1)[-1]; h=[float(v) for v in re.findall(r'has the following entity data: (-?[0-9.]+)f',t)][:5]; g=[round(float(v),4) for v in re.findall(r'(?i)value of attribute .* is (-?[0-9.]+)',t)][:3]; w=[20.0,19.0,16.0,29.0,16.0]; print('SQ-ATM-28 health',h,'want',w,'gravity',g,'want',[0.04,0.04,0.08]); sys.exit(0 if h==w and g==[0.04,0.04,0.08] else 1)"
+count has the following entity data: 1b >= 2
+reject (Mixin apply.*(EndFallMixin|CreateGravityFallMixin)|Unknown or incomplete command)
+> kill @e[tag=ea]
+> kill @e[tag=eb]
+> kill @e[tag=ec]
+> kill @e[tag=ed]
+> kill @e[tag=eh]
+> execute in minecraft:the_end run forceload remove all
+
+@@section 3
+@@title Flat world: fixes of step 4 and of the product failures of run 1, plan_bug_session_1216.md
+@@family server/blocks/gameplay
+@@feature fixes_compat
+@@phase server
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativecompat creativeatmosphere creativedelight creativedevtools
+@@sources feature_writeup/plan_bug_session_1216.md
+@@code development/creativeCompat/src/main development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/shrapnel development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface kubejs/data/creativedelight/kubejs/salt
+@@prep difficulty=normal spawn-animals=true spawn-npcs=true spawn-monsters=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+@@prep toml creativeatmosphere-common.toml shrapnel speed 0.2
+
+## SQ-BS-50 | Dramatic Doors: no failed recipe of an absent door; the short blossom door is cut from Quark's blossom door
+@group A
+@commands the boot log; `cdevtest rdetail` of the short blossom door, `cdevtest recipes` of the Dramatic Doors recipes
+@pass the line `[creativecompat/doors]` names dropped recipes and repaired short_quark_blossom_door; no failed or erroneous `dramaticdoors:` recipe in the boot log; the short blossom door recipe takes quark:blossom_door
+@fails compat/DoorRecipes.java: the recipe lists were not cleaned before the first data load, or the mod's field names differ (a warning line)
+bootexpect \[creativecompat/doors\] Dramatic Doors: [1-9]\d* recipe\(s\) of absent doors dropped, repaired: \[.*short_quark_blossom_door
+bootreject (Failed to parse|Error parsing) recipe .*dramaticdoors:
+bootreject \[creativecompat/doors\] .*not as expected
+> cdevtest rdetail short_quark_blossom_door
+expect verb=rdetail .*short_quark_blossom_door.*quark:blossom_door
+> cdevtest recipes dramaticdoors: max=1
+expect verb=recipes text=dramaticdoors: n=[1-9]\d+
+
+## SQ-BS-02 | Immersive Weathering growths without `sky_access`: no boot line; fire on grass leaves dirt
+@family server/blocks/gameplay
+@feature jei_world_tabs
+@jars creativedevtools
+@code kubejs/data/immersive_weathering/block_growths
+@from batches/r1217/server_a.qb
+@group A
+@commands the boot log; a creative bot beside a 16 x 16 grass floor with fire on it, random tick speed 200 for 48 s; dirt counted
+@pass no `sky_access` line in the boot log; dirt blocks appear under the fire (growth `fire_burns_grass_block`, 5 % a block tick)
+@fails a boot line: the override in `kubejs/data/immersive_weathering/block_growths/`; no dirt: the growth does not run on `block_tick` for fire
+# 2026-12-17: run 1 was a batch fault. The growth runs in the random ticks of ServerLevel.tickChunk, which a force-loaded
+# chunk gets only with a player near it (ServerChunkCache: anyPlayerCloseEnoughForSpawning); `cdevtest randomtick` skips it
+bootreject sky_access
+> forceload add 40000 40000 40031 40015
+sleep 2
+> fill 40000 -61 40000 40015 -61 40015 minecraft:grass_block
+> fill 40000 -62 40000 40015 -62 40015 minecraft:stone
+> pbot spawn bs02 40020 -60 40008 minecraft:overworld creative
+sleep 3
+> gamerule randomTickSpeed 200
+repeat 6
+> fill 40000 -60 40000 40015 -60 40015 minecraft:fire
+sleep 8
+end
+> gamerule randomTickSpeed 3
+> fill 40000 -60 40000 40015 -60 40015 minecraft:air
+> cdevtest count 40000 -61 40000 40015 -61 40015 minecraft:dirt
+expect verb=count block=minecraft:dirt n=[1-9]
+> pbot remove bs02
+> forceload remove 40000 40000 40031 40015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## BR-107 | Long falls into deep snow: 10 blocks into 8 blocks stops 3 under the top, 70 blocks stops 4 under, a 2-block pile stops 1 above its base; no fall damage; no sideways move while held
+@family server/player/gameplay
+@feature blockrunner
+@jars creativeatmosphere creativecompat creativedevtools
+@from batches/r1217/server_a.qb
+@group A
+@commands two 8-block piles (64 layers, top y -52) and a 2-block pile (top y -58); cows without walking speed summoned 10 blocks (column a), 70 blocks (column b) above the 8-block piles and 10 blocks above the 2-block pile (column c); position and health every tick for 120 ticks; the lowest y of each, its health at that tick, and the sideways move up to it
+@pass lowest y: a -55.0, b -56.0 (one more block for the full 64 blocks of drop), c -59.0 (1 above the base); each cow at full health when it stops; under 0.1 blocks sideways from the summon to the lowest point
+@fails a and b both at -55.0: the drop term of SnowPileMath.floorLayers(pile, drop) not applied; c at -61 or on top: the base clamp; health a whole heart below max at the stop: SnowFallDamageMixin depth scaling; no tick lines: the watch tag
+# 2026-12-17 (run 1, batch faults): read 9 s after the summon the cows had reached their floor and climbed back (b at
+# -55.0004 = -56 + 17 climb steps), and had freeze damage. The first stop is the ruled value, so every tick is read. The bot
+# was teleported in, not fallen in, so it moves by design (temperature #157); the sideways check moved to the cows. Two
+# fills instead of one over the 32768 block limit
+pace 0.5
+> forceload add 17000 15000 17047 15031
+sleep 2
+> season set MID_WINTER
+> weather clear 1000000
+> gamerule doMobSpawning false
+> fill 17000 -60 15000 17031 -30 15031 minecraft:air
+> fill 17000 -61 15000 17047 -61 15031 minecraft:stone
+> fill 17002 -60 15004 17006 -53 15008 minecraft:snow[layers=8]
+> fill 17012 -60 15004 17016 -53 15008 minecraft:snow[layers=8]
+> fill 17022 -60 15004 17026 -59 15008 minecraft:snow[layers=8]
+pace 0
+> summon minecraft:cow 17004.5 -42 15006.5 {Tags:["b107"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> summon minecraft:cow 17014.5 18 15006.5 {Tags:["b107"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> summon minecraft:cow 17024.5 -48 15006.5 {Tags:["b107"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> zpth watch b107 120 1
+pace 1
+waitlog watch done b107 30
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); R=re.findall(r'w b107 t=(\d+) minecraft:cow .*?hp=([0-9.]+) .*?pos=([0-9.]+) (-?[0-9.]+) ([0-9.]+)',L); G={}; [G.setdefault('a' if float(x)<17010 else 'b' if float(x)<17020 else 'c',[]).append((float(y),int(t),float(h),float(x)%10-4.5,float(z)-15006.5)) for t,h,x,y,z in R]; w={'a':-55.0,'b':-56.0,'c':-59.0}; m={k:min(v) for k,v in G.items()}; print('BR-107 lowest (y, tick, hp, dx, dz)',m); sys.exit(0 if len(m)==3 and all(abs(m[k][0]-w[k])<0.07 and m[k][2]>=9.0 and abs(m[k][3])<0.1 and abs(m[k][4])<0.1 for k in w) else 1)"
+> kill @e[tag=b107]
+> fill 17000 -61 15000 17031 -50 15031 minecraft:air
+> fill 17000 -61 15000 17047 -61 15031 minecraft:grass_block
+> season set MID_SPRING
+> gamerule doMobSpawning true
+> forceload remove 17000 15000 17047 15031
+
+## SQ-BS-51 | Fall damage on snow (C3): 1, 4 and 8 layers hurt like stone, a pile over a block deep hurts less, 4 blocks not at all
+@family server/entities/gameplay
+@feature blockrunner snow_real_magic
+@jars creativeatmosphere creativedevtools
+@group A
+@commands pigs with 40 health falling 10 blocks onto stone and onto piles of 4, 8, 16 and 32 layers; health every tick for 3 s
+@pass stone, 4 and 8 layers leave the same health (a pile of at most one block stops a fall on its top, SRM-08, CS-109); 16 and 32 layers leave 40 (a block sunk absorbs the whole fall, SN-H4)
+@fails more health on 4 or 8 layers: SnowPileMath.floorLayers no longer stops on top; less than 40 on 16 or 32: SnowFallDamageMixin
+# 2026-12-17: BR-100 of batches/r1206cs/snow.qb asks for half damage on 4 layers; that text means a 4-block pile
+> forceload add 40500 40500 40563 40531
+sleep 2
+> season set MID_WINTER
+> weather clear 1000000
+> gamerule doMobSpawning false
+> fill 40500 -61 40500 40563 -61 40531 minecraft:stone
+> fill 40500 -60 40500 40531 -46 40531 minecraft:air
+> fill 40532 -60 40500 40563 -46 40531 minecraft:air
+> fill 40514 -60 40504 40516 -60 40506 minecraft:snow[layers=4]
+> fill 40524 -60 40504 40526 -60 40506 minecraft:snow[layers=8]
+> fill 40534 -60 40504 40536 -59 40506 minecraft:snow[layers=8]
+> fill 40544 -60 40504 40546 -57 40506 minecraft:snow[layers=8]
+pace 0
+> summon minecraft:pig 40505.5 -50 40505.5 {Tags:["bs51"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:pig 40515.5 -49.5 40505.5 {Tags:["bs51"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:pig 40525.5 -49 40505.5 {Tags:["bs51"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:pig 40535.5 -48 40505.5 {Tags:["bs51"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:pig 40545.5 -46 40505.5 {Tags:["bs51"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> zpth watch bs51 60 1
+pace 1
+waitlog watch done bs51 20
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); R=re.findall(r'w bs51 t=(\d+) minecraft:pig .*?hp=([0-9.]+) .*?pos=([0-9.]+) ',L); G={}; [G.__setitem__(int(float(x)-40505)//10*10,float(h)) for t,h,x in R]; print('BS-51 health stone, 4, 8, 16, 32 layers',[G.get(k) for k in (0,10,20,30,40)]); sys.exit(0 if len(G)==5 and G[0]<36 and G[10]==G[0]==G[20] and G[30]>=39 and G[40]>=39 else 1)"
+> kill @e[tag=bs51]
+> fill 40500 -60 40500 40563 -50 40531 minecraft:air
+> season set MID_SPRING
+> gamerule doMobSpawning true
+> forceload remove 40500 40500 40563 40531
+
+## SQ-BS-52 | A heavy mob sunk in 5 snow layers stays down while it wants to move (C4); a calf stands on top
+@family server/entities/gameplay
+@feature blockrunner snow_real_magic
+@jars creativeatmosphere creativedevtools
+@group A
+@commands SQ-BS-24's cells without Jump Boost: an adult cow on a column border, one in the middle of a block, one in open snow, and a calf; every tick for 15 s
+@pass from tick 40 on the three cows keep y -59.75 and the calf -59.375, with no jump; a cow in open snow may walk with speed 0 only, so it stays too
+@fails a cow that bobs: MobLayerHopMixin (MoveControl reads the layer height without the mob) or SnowLayers.hopShape
+# 2026-12-17: the old rows gave the cows Jump Boost with amplifier -10, read back as a boost: jumps of 0.52 instead of 0.42
+> forceload add 40600 40600 40647 40631
+sleep 2
+> season set MID_WINTER
+> gamerule doMobSpawning false
+> fill 40600 -61 40600 40647 -61 40631 minecraft:stone
+> fill 40600 -60 40600 40647 -50 40631 minecraft:air
+> fill 40603 -60 40603 40606 -55 40607 minecraft:stone
+> fill 40604 -60 40604 40605 -55 40606 minecraft:air
+> fill 40611 -60 40603 40615 -55 40607 minecraft:stone
+> fill 40612 -60 40604 40614 -55 40606 minecraft:air
+> fill 40620 -60 40620 40630 -60 40630 minecraft:snow[layers=5]
+> fill 40635 -60 40620 40645 -60 40630 minecraft:snow[layers=5]
+> fill 40604 -60 40604 40605 -60 40606 minecraft:snow[layers=5]
+> fill 40612 -60 40604 40614 -60 40606 minecraft:snow[layers=5]
+pace 0
+> summon minecraft:cow 40605.0 -58 40605.5 {Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}],PersistenceRequired:1b,Tags:["bs52"]}
+> summon minecraft:cow 40613.5 -58 40605.5 {Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}],PersistenceRequired:1b,Tags:["bs52"]}
+> summon minecraft:cow 40625.5 -58 40625.5 {Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}],PersistenceRequired:1b,Tags:["bs52"]}
+> summon minecraft:cow 40640.5 -58 40625.5 {Age:-24000,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}],PersistenceRequired:1b,Tags:["bs52"]}
+> zpth watch bs52 300 1
+pace 2
+waitlog watch done bs52 40
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); R=re.findall(r'w bs52 t=(\d+) minecraft:cow .*?pos=([0-9.]+) (-?[0-9.]+) ',L); N={'40604':'border','40605':'border','40613':'centered','40625':'open','40640':'calf'}; G={}; [G.setdefault(N.get(x.split('.')[0],x),[]).append(float(y)) for t,x,y in R if int(t)>=40]; r={k:(min(v),max(v)) for k,v in G.items()}; print('BS-52 y range from tick 40',r); sys.exit(0 if len(r)==4 and all(abs(a+(59.375 if k=='calf' else 59.75))<0.02 and b-a<0.05 for k,(a,b) in r.items()) else 1)"
+> kill @e[tag=bs52]
+> fill 40600 -60 40600 40647 -50 40631 minecraft:air
+> season set MID_SPRING
+> gamerule doMobSpawning true
+> forceload remove 40600 40600 40647 40631
+
+## SQ-BS-53 | TNT shrapnel on the ground: all 24 pieces fly (C6)
+@family server/blocks/tech
+@feature tnt_shrapnel
+@jars creativeatmosphere creativedevtools
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/shrapnel
+@group A
+@commands SQ-BS-26's burst twice: TNT on a 16 x 16 obsidian floor, then TNT in the air on one obsidian block; each piece's removal with its distance from the TNT
+@pass 24 `new` lines a burst; no piece goes before 11 blocks (run 1 SQ-BS-26 read stops from 11.4 to 12.3; a few pieces outlive the watch window)
+@fails pieces gone within a block at t 123 or 124: ShrapnelSpawner.onGround; gone further out in one direction: something stands there
+> forceload add 53000 53000 53031 53031
+sleep 2
+> gamerule doMobSpawning false
+> fill 53000 -42 53000 53031 -36 53031 minecraft:air
+> fill 53000 -41 53000 53031 -41 53031 minecraft:obsidian
+> setblock 53016 -40 53016 minecraft:tnt
+> zpth watchnew creativeatmosphere:shrapnel bs53a 260 1000 53016 -40 53016 24
+> cdevtest use 53016 -40 53016 held=minecraft:flint_and_steel face=up
+waitlog watch done bs53a 40
+> fill 53000 -41 53000 53031 -41 53031 minecraft:air
+> setblock 53016 -41 53016 minecraft:obsidian
+> setblock 53016 -40 53016 minecraft:tnt
+> zpth watchnew creativeatmosphere:shrapnel bs53b 260 1000 53016 -40 53016 24
+> cdevtest use 53016 -40 53016 held=minecraft:flint_and_steel face=up
+waitlog watch done bs53b 40
+shell python3 -I -c "import re,sys,math; L=open('logs/latest.log',errors='replace').read(); bad=0; exec('for w in (\"bs53a\",\"bs53b\"):\n n=len(re.findall(r\"w \"+w+r\" t=\d+ new \",L)); d=sorted(round(math.hypot(float(x)-53016.5,float(z)-53016.5),2) for x,z in re.findall(r\"w \"+w+r\" t=\d+ gone \S+ at (\S+) \S+ (\S+) \",L)); print(w,\"new\",n,\"gone at\",d); bad+=n!=24 or not d or d[0]<11.0'); sys.exit(1 if bad else 0)"
+> kill @e[type=creativeatmosphere:shrapnel]
+> setblock 53016 -41 53016 minecraft:air
+> gamerule doMobSpawning true
+> forceload remove 53000 53000 53031 53031
+
+## SQ-FTH-33 | flesh mob melee death message after the bleed-out, with Second Chance in play
+@family server/player/mobs
+@feature creative_flesh flesh_that_hates fixes_compat
+@jars creativecompat creativeflesh creativedevtools
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/revive
+@from batches/r1217/server_a.qb
+@group A
+@commands a survival bot beside a Herpad (`flesh_that_hates:scp_6108`); it is downed for 30 s and bleeds out; the mob is removed and the log read for 45 s more (the bot that logs in again still bleeds)
+@pass the death line reads "fth33 was torn apart by a ..." (or the raw key `death.attack.creativeflesh.flesh_mob`); no "didn't want to live", no "was slain by" without a name
+@fails BleedOut.finish (Second Chance left the player alive, then the plain kill spoke); "was slain by " and nothing after it: NumaReviveBleedOutMixin's second redirect; no attack: the bot was no target
+@absent flesh_that_hates:scp_6108 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+> forceload add 5220 5220
+> pbot spawn fth33 5220 -60 5220 minecraft:overworld survival
+sleep 3
+> pbot vulnerable fth33 on
+> summon flesh_that_hates:scp_6108 5221 -60 5220
+waitlog (fth33 was torn apart by|death\.attack\.creativeflesh\.flesh_mob) 120
+> kill @e[type=flesh_that_hates:scp_6108]
+sleep 45
+> pbot remove fth33
+> forceload remove 5220 5220
+reject (death\.attack\.mob\.player|fth33 was slain by|fth33 didn't want to live|fth33 died because)
+
+## SQ-BS-22 | Popcorn takes salt from the crafting table (C2)
+@family server/data/food
+@feature food
+@jars creativedelight creativedevtools
+@code kubejs/data/creativedelight/kubejs/salt
+@from batches/r1217/server_a.qb
+@group A
+@commands `/zc3 craft` popcorn + salt dust in both orders, bread + salt dust as the control; the tags of popcorn
+@pass the popcorn grids and the bread grid return the food with the salted mark; popcorn's tags hold salt:can_be_salted
+@fails `no recipe` for popcorn only: the tag line in kubejs/data/creativedelight/kubejs/salt/tags.js; for bread too: the salting recipe or forge:salts
+# 2026-12-17: run 1 used salt:salt, which no longer is in forge:salts (only vintagedelight:salt_dust since the salt merge)
+> forceload add 40400 40400 40415 40415
+sleep 2
+> pbot spawn bs22 40400.5 -60 40400.5 minecraft:overworld survival
+sleep 4
+> zc3 craft bs22 corn_delight:popcorn|vintagedelight:salt_dust|-|-|-|-|-|-|-
+> zc3 craft bs22 vintagedelight:salt_dust|corn_delight:popcorn|-|-|-|-|-|-|-
+> zc3 craft bs22 minecraft:bread|vintagedelight:salt_dust|-|-|-|-|-|-|-
+> cdevtest tagsof corn_delight:popcorn
+count \[c3\] craft: == 3
+reject \[c3\] craft: .*no recipe
+expect verb=tagsof .*salt:can_be_salted
+look C2: the result NBT of the three grids carries the salted mark
+> pbot remove bs22
+> forceload remove 40400 40400 40415 40415
+
+@@section 4
+@@title Fresh normal world: fixes of step 4 that need worldgen, plan_bug_session_1216.md
+@@family server/worldgen/weather
+@@feature creative_worldgen
+@@phase worldgen
+@@date 2026-12-17
+@@reviewed 2026-12-17
+@@jars creativecompat creativeworldgen creativeflesh creativedevtools
+@@sources feature_writeup/plan_bug_session_1216.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/drift development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeFlesh/src/main
+@@prep difficulty=normal spawn-animals=true spawn-npcs=true spawn-monsters=true
+@@prep toml creativeworldgen-common.toml worldgen.snow_drifts debugGlass false
+@@prep toml pdgamerules-common.toml 'rules."minecraft:the_nether"' doMobLoot "true"
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"minecraft:snowy_plains"}}}' > kubejs/data/zztest/dimension/snowy_plains.json
+
+## SQ-BS-54 | Snow drift on a lake shore: the block beside open water is not dug (C9, CWG-13)
+@group B
+@commands randomTickSpeed 0, first load of the chunks around 1706 62 1448 in `zztest:snowy_plains`; the cell, the water cell north of it and the blocks above and below
+@pass 1706 62 1447 is water and 1706 62 1448 is neither water nor snow (the shore block stayed); snow may lie on it. CWG-13 (batches/r1213b) over the whole area: 0 wet columns
+@fails water at 1706 62 1448: SnowDriftFeature.fluidBeside; no water at 1706 62 1447: another seed or terrain, then only CWG-13 counts
+> gamerule randomTickSpeed 0
+> execute in zztest:snowy_plains run forceload add 1680 1424 1727 1471
+waitlog Marked .*chunk 120
+sleep 3
+> cdevtest state 1706 62 1447 dim=zztest:snowy_plains
+> cdevtest state 1706 61 1448 dim=zztest:snowy_plains
+> cdevtest state 1706 62 1448 dim=zztest:snowy_plains
+> cdevtest state 1706 63 1448 dim=zztest:snowy_plains
+expect verb=state pos=1706,62,1447 state="?minecraft:water
+reject verb=state pos=1706,62,1448 state="?minecraft:(water|snow|air)
+> gamerule randomTickSpeed 3
+> execute in zztest:snowy_plains run forceload remove 1680 1424 1727 1471
+
+## SQ-BS-55 | A cannon generated with a pillager ship fires when lit by hand (C1)
+@family server/blocks/gameplay
+@feature fixes_compat
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SiegeFuse.java
+@from batches/r1217/server_b.qb
+@absent blocky_siege:pillager_ship (a structure)
+@group B
+@commands SQ-BS-21b without its hand-run tick: the last cannon listed of a pillager ship is loaded and lit; its fuse and the scheduled tick once a second for 8 s; then its slots
+@pass after the light `tick=true` or a fuse that counts up, then `firing=false` again: it fired; the cannon ball is gone from slot 0
+@fails `firing=true fuse=0.000 tick=false` throughout: SiegeFuse.lit did not schedule the tick (SiegeUseFuseMixin)
+> locate structure blocky_siege:pillager_ship
+waitlog (nearest blocky_siege:pillager_ship is at \[|Could not find .*pillager_ship) 180
+capture S nearest blocky_siege:pillager_ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {S1-48} {S3-48} {S1+48} {S3+48}
+sleep 45
+> zpth siege {S1} {S3} 3
+waitlog \[zpth\] siege total= 60
+capture C siege blocky_siege:cannon at (-?\d+) (-?\d+) (-?\d+)
+> item replace block {C1} {C2} {C3} container.0 with blocky_siege:cannon_ball_0 1
+> item replace block {C1} {C2} {C3} container.1 with minecraft:gunpowder 4
+pace 0.2
+> say bs55 lit
+> cdevtest use {C1} {C2} {C3} held=minecraft:flint_and_steel face=up
+repeat 8
+> zpth siege {C1} {C3} 0
+sleep 0.8
+end
+pace 2
+> say bs55 after
+> zpth siege {C1} {C3} 0
+> cdevtest be {C1} {C2} {C3}
+shell python3 -I -c "import re,sys; t=open('logs/latest.log',errors='replace').read().rsplit('bs55 lit',1)[-1]; a,b=t.split('bs55 after',1); p='{C1} {C2} {C3}'; f=lambda s:re.findall(r'siege blocky_siege:cannon at '+re.escape(p)+r' firing=(\w+) fuse=([0-9.]+) tick=(\w+)',s); x,y=f(a),f(b); print('BS-55',x,'then',y); sys.exit(0 if y and y[-1][0]=='false' and any(i[0]=='true' for i in x) else 1)"
+look C1: the states in the shell line and the slots after the shot
+> forceload remove {S1-48} {S3-48} {S1+48} {S3+48}
+
+## SQ-FTH-42 | Incubator spawning: mobs under the cap, each debits its cost; a despawn refunds
+@family server/entities/mobs
+@feature creative_flesh flesh_that_hates
+@code development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/incubator
+@from batches/r1217/server_b.qb
+@group B
+@commands the incubator cell of SQ-BS-27 in a 10 x 10 chunk force-loaded area, so that no mob wanders into a chunk that unloads; LF 200; a creative bot 12 blocks away for 90 s, then 300 blocks away; list before and after
+@pass after 90 s `spawned=` 1 to 4 and `lf` below 200; after the bot left `spawned=0`, `lf` back at 200 (capacity)
+@fails a mob kept in `spawned=` with its chunk still loaded: IncubatorEvents.onLeave (DISCARDED refund), or a mob that lost the despawn (persistent)
+# 2026-12-17 (SQ-BS-27): all four records were refunded. In r1203 one stayed: a mob that had walked out of the force-loaded
+# or flown out of the 10 x 10 (scp_6107, cost 15, flies: r1217b), so the cell is a closed flesh room in a glass shell; a mob
+# that left the 2 x 2 chunks unloads alive when the bot leaves; its record is kept on purpose until it despawns
+> forceload add 1992 2292 2008 2308
+sleep 2
+> forceload add 1920 1920 2079 2079
+sleep 25
+> cdevtest state 2000 201 2000
+> fill 1985 194 1985 2015 213 2017 minecraft:glass
+> fill 1987 196 1987 2013 211 2015 biomesoplenty:flesh
+> fill 1990 200 1990 2010 208 2012 minecraft:air
+> summon flesh_that_hates:small_scp_6106 2000 200 2000 {CustomName:'"f42i"'}
+sleep 1
+> execute positioned 2000 200 2000 run cflesh incubator lf 200
+> pbot spawn f42 2000 200 2012 minecraft:overworld creative
+sleep 90
+> say f42 near
+> cflesh incubators
+> tp f42 2000 200 2300
+sleep 10
+> say f42 left
+> cflesh incubators
+sleep 1
+shell python3 -I -c "import re,sys; t=open('logs/latest.log',errors='replace').read().rsplit('f42 near',1)[-1]; a,b=t.split('f42 left',1); f=lambda s:re.findall(r'cflesh incubator id=\S+ size=small role=main lf=([0-9.]+) capacity=200 spent=(\d+) .*?spawned=(\d+) .*?pos=2000,200,2000',s)[-1]; x,y=f(a),f(b); print('FTH-42 near',x,'left',y); sys.exit(0 if 1<=int(x[2])<=4 and float(x[0])<200 and int(y[2])==0 and float(y[0])>=199 else 1)"
+> kill @e[type=flesh_that_hates:small_scp_6106]
+> pbot remove f42
+> forceload remove 1920 1920 2079 2079
+> forceload remove 1992 2292 2008 2308
+
+## SQ-FTH-36 | death conversion: Pincher kills in the Heap; outside the Heap and player kills do not convert
+@family server/entities/mobs
+@feature creative_flesh flesh_that_hates
+@jars creativeflesh
+@from batches/r1217/server_b.qb
+@reviewed 2026-12-16
+@group B
+@commands Locate the Heap; 5 barrier cells on netherrack (no standing conversion), each with a Pincher and a 1-health victim: villager, zombified piglin, husk, cow, chicken; one more villager killed by a player (`cdevtest kill`); in the Overworld at y 200 a Pincher and a 1-health villager on glass (outside the Heap); `cdevtest entities` per cell after 30 s
+@pass In the Heap the villager, zombified piglin and husk come back as Flesh Humanoids, the cow as a Flesh Animal, the chicken as a Pincher, each with the victim's custom name (a Minecraft Comes Alive villager has none, so its Humanoid is judged by cell), the victim's body gone and its normal drops on the ground (the cow's leather or beef); the player-killed villager leaves no flesh mob; the Overworld villager dies without a conversion
+@fails "F36 cow placed" or "chicken placed" missing: the animal left the world before any Pincher came (r1201d: both gone, no death line); find what removes it first. `conversion/DeathConversion.java` (killer `FleshMobs.isFlesh(source.getEntity())`, Heap, not burning, the end-of-tick spawn); `FleshConversions.targetOf` (R9 tag `flesh_converts/humanoid`, R3 `largeAnimalWidth` 0.9, override tags `/large`, `/small`)
+@absent flesh_that_hates:scp_6101 flesh_that_hates:scp_6102 flesh_that_hates:scp_6103 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+# 2026-12-17 (run 1): the drops were missing because config/pdgamerules-common.toml turns doMobLoot off in the Nether (the
+# example default of Per-Dimension Game Rules); the section's prep turns it on here
+# 2026-12-04 (generators-and-tests #53): tests Minecraft Comes Alive villagers (they stay on in every test, ruling ST-1)
+> execute in minecraft:the_nether positioned 0 64 0 run locate biome biomesoplenty:visceral_heap
+waitlog (nearest biomesoplenty:visceral_heap is at \[|Could not find .*visceral_heap) 120
+capture H nearest biomesoplenty:visceral_heap is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run forceload add {H1-16} {H3-8} {H1+16} {H3+8}
+> forceload add -8 -8 8 8
+sleep 10
+> execute in minecraft:the_nether positioned {H1} 64 {H3} run kill @e[type=!minecraft:player,distance=..24]
+sleep 2
+> execute in minecraft:the_nether positioned {H1} 64 {H3} run kill @e[type=!minecraft:player,distance=..24]
+> cdevtest state {H1} 64 {H3} dim=minecraft:the_nether
+> execute in minecraft:the_nether run fill {H1-12} 63 {H3-6} {H1+12} 63 {H3+6} minecraft:netherrack
+> execute in minecraft:the_nether run fill {H1-12} 64 {H3-6} {H1+12} 67 {H3+6} minecraft:barrier
+> execute in minecraft:the_nether run fill {H1-9} 64 {H3-1} {H1-9} 65 {H3+1} minecraft:air
+> execute in minecraft:the_nether run fill {H1-6} 64 {H3-1} {H1-6} 65 {H3+1} minecraft:air
+> execute in minecraft:the_nether run fill {H1-3} 64 {H3-1} {H1-3} 65 {H3+1} minecraft:air
+> execute in minecraft:the_nether run fill {H1} 64 {H3-1} {H1} 65 {H3+1} minecraft:air
+> execute in minecraft:the_nether run fill {H1+3} 64 {H3-1} {H1+3} 65 {H3+1} minecraft:air
+> fill -2 199 -2 2 199 2 minecraft:glass
+> fill -2 200 -2 2 202 2 minecraft:barrier
+> fill 0 200 -1 0 201 1 minecraft:air
+> execute in minecraft:the_nether run summon mca:male_villager {H1-9} 64 {H3+1} {CustomName:'"f36v"',Health:1f,PersistenceRequired:1b}
+> execute in minecraft:the_nether run summon minecraft:zombified_piglin {H1-6} 64 {H3+1} {CustomName:'"f36z"',Health:1f,PersistenceRequired:1b}
+> execute in minecraft:the_nether run summon minecraft:husk {H1-3} 64 {H3+1} {CustomName:'"f36h"',Health:1f,PersistenceRequired:1b}
+> execute in minecraft:the_nether run summon minecraft:cow {H1} 64 {H3+1} {CustomName:'"f36c"',Health:1f,PersistenceRequired:1b}
+> execute in minecraft:the_nether run summon minecraft:chicken {H1+3} 64 {H3+1} {CustomName:'"f36k"',Health:1f,PersistenceRequired:1b}
+> execute in minecraft:the_nether positioned {H1} 64 {H3} if entity @e[type=minecraft:cow,distance=..2] run say F36 cow placed
+> execute in minecraft:the_nether positioned {H1+3} 64 {H3} if entity @e[type=minecraft:chicken,distance=..2] run say F36 chicken placed
+> summon mca:male_villager 0 200 1 {CustomName:'"f36o"',Health:1f,PersistenceRequired:1b}
+> execute in minecraft:the_nether run summon flesh_that_hates:scp_6103 {H1-9} 64 {H3-1} {PersistenceRequired:1b}
+> execute in minecraft:the_nether run summon flesh_that_hates:scp_6103 {H1-6} 64 {H3-1} {PersistenceRequired:1b}
+> execute in minecraft:the_nether run summon flesh_that_hates:scp_6103 {H1-3} 64 {H3-1} {PersistenceRequired:1b}
+> execute in minecraft:the_nether run summon flesh_that_hates:scp_6103 {H1} 64 {H3-1} {PersistenceRequired:1b}
+> execute in minecraft:the_nether run summon flesh_that_hates:scp_6103 {H1+3} 64 {H3-1} {PersistenceRequired:1b}
+> summon flesh_that_hates:scp_6103 0 200 -1 {PersistenceRequired:1b}
+> cdevtest kill {H1+9} 64 {H3} mca:male_villager dim=minecraft:the_nether keep
+sleep 30
+> execute in minecraft:the_nether positioned {H1-9} 64 {H3} if entity @e[type=flesh_that_hates:scp_6101,distance=..2] run say F36 v humanoid
+> cdevtest entities {H1} 64 {H3} 14 dim=minecraft:the_nether
+> cdevtest entities 0 200 0 4
+> cdevtest items {H1} 64 {H3} 3 dim=minecraft:the_nether keep
+sleep 2
+expect verb=state .*biome=biomesoplenty:visceral_heap
+expect F36 cow placed
+expect F36 chicken placed
+expect F36 v humanoid
+expect verb=entities type=flesh_that_hates:scp_6101 .*name=f36z
+expect verb=entities type=flesh_that_hates:scp_6101 .*name=f36h
+expect verb=entities type=flesh_that_hates:scp_6102 .*name=f36c
+expect verb=entities type=flesh_that_hates:scp_6103 .*name=f36k
+reject verb=entities type=minecraft:(zombified_piglin|husk|cow|chicken) .*name=f36[zhck]
+reject verb=entities type=mca:
+reject verb=entities type=flesh_that_hates:\S+ .*name=f36o
+expect verb=items items=\S*minecraft:(beef|leather|chicken|feather)
+look the cow cell's drops (leather or beef) in the items line; the player-killed villager at {H1+9} left no Flesh Humanoid (5 Pinchers plus the 5 named conversions in the Heap count); if a Pincher never reached its victim in 30 s, note it (the cells are 3 long)

@@ -18,8 +18,12 @@
 #   - DROPJARS="glob ...": remove matching jars from srv/mods before the pin (unlisted jars another session added)
 #   - OVERRIDEJARS="path ...": copy each jar into srv/mods over the jar of the same file name (after the swaps), e.g. the
 #     last good build of a non-target own jar whose installed build breaks the boot (r1125pub: Creative Delight)
-#   - PGJAR=<path>: also copy that Power Grid jar (never in mods/; the orchestrator names it in jar_archive/pwg_gate/);
-#     PGJAR=1 takes the newest development/backportedPowerGrid build jar instead
+#   - DH=1: keep Distant Horizons. Off by default (plan_1.4.0_setup.md S18): its server-side LOD
+#     building fills the heap, and only rows about it need the jar (`@@prep DH=1` on the section)
+#   - Power Grid: the installed mods/ jar is kept (a 'both' mod_sides.md row; a pair client has it, and a
+#     server without it crashes the join with 'Registry entry not present: powergrid:thermometer', r1210pb3).
+#     PGJAR=<path>: that Power Grid jar replaces it (e.g. one in jar_archive/pwg_gate/); PGJAR=1: the newest
+#     development/backportedPowerGrid build jar; PGJAR=0: no Power Grid on the server
 # Refuses while any game JVM is up (one game JVM at a time).
 set -euo pipefail
 INST="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -48,13 +52,13 @@ SWAPS=(
   # Veggies, Vintage, Fungi, Miner's and Display are nested in the CD jar (plan_creative_delight.md H): no standalone
   # swap rows for them (a rebuilt member reaches the scratch server through a rebuilt CD jar)
   "creativebrewing-*.jar|$INST/development/creativeBrewing/build/libs/creativebrewing-1.0.0.jar"
-  "creativecompat-*.jar|$INST/development/creativeCompat/build/libs/creativecompat-1.0.0.jar"
-  "creativecalendar-*.jar|$INST/development/creativeCalendar/build/libs/creativecalendar-1.0.0.jar"
+  "creativecompat-*.jar|$(newest creativeCompat creativecompat)"
+  "creativeatmosphere-*.jar|$(newest creativeAtmosphere creativeatmosphere)"
   "creativedevtools-*.jar|$INST/development/creativeDevtools/build/libs/creativedevtools-1.0.0.jar"
   "repackedStorage-*.jar|$INST/development/repackedStorage/build/libs/repackedStorage-25.12.09-1.19-forge-ce-19.2-01.jar"
   "creativeloot-*.jar|$(newest creativeLoot creativeloot)"
   "creativeworldgen-*.jar|$INST/development/creativeWorldgen/build/libs/creativeworldgen-1.0.0.jar"
-  "creativeLabels-*.jar|$(ls -t "$INST"/development/creativeLabels/build/libs/creativeLabels-*.jar | grep -v -- -sources | head -1)"
+  "creativeLabels-*.jar|$(ls -t "$INST"/development/creativeLabels/build/libs/creativeLabels-*.jar 2>/dev/null | grep -v -- -sources | head -1 || echo "$INST/development/creativeLabels/build/libs/none")"
 )
 rm -f mods/creative_delight-*.jar mods/creative_brewing-*.jar
 [ "${NOSWAP:-0}" = 1 ] && { SWAPS=(); echo "swap: off (NOSWAP=1)"; }
@@ -85,9 +89,11 @@ for cd in mods/creativedelight-*.jar; do
     if unzip -l "$cd" | grep -q "META-INF/jarjar/$m-"; then rm -f mods/$m-*.jar; echo "nested in CD: dropped standalone $m"; fi
   done
 done
-# Power Grid: only by PGJAR. A copy in the instance mods/ has no mod_sides.md row (r1113 section 11):
-# drop any copy prep linked in, so queue servers never carry an unlisted port jar.
-rm -f mods/backportedPowerGrid-*.jar
+# Power Grid: the installed copy stays (it has a 'both' mod_sides.md row now; the r1113 rule that dropped
+# it predates that, and a pair client that has it cannot join a server without it, r1210pb3). PGJAR replaces or drops it.
+if [ -n "${PGJAR:-}" ]; then rm -f mods/backportedPowerGrid-*.jar; fi
+[ "${PGJAR:-}" = 0 ] && { echo "power grid: off (PGJAR=0)"; PGJAR=; }
+[ -z "${PGJAR:-}" ] && { pgk=$(ls mods/backportedPowerGrid-*.jar 2>/dev/null | head -1 || true); echo "power grid: ${pgk:+kept $(basename "$pgk")}${pgk:-none installed}"; }
 # PGJAR is resolved against the instance root (the script runs in OUT/srv by now; r1115 a relative path was skipped silently)
 case "${PGJAR:-}" in ""|1|/*) ;; *) PGJAR="$INST/$PGJAR" ;; esac
 if [ -n "${PGJAR:-}" ] && [ "$PGJAR" != 1 ] && [ ! -f "$PGJAR" ]; then echo "power grid: PGJAR NOT FOUND: $PGJAR"; fi
@@ -107,11 +113,15 @@ rm -rf kubejs/data/creativedelight/worldgen
 # Scratch-only data (zq namespace): entity tag #zq:villagers (vanilla + MCA) for
 # selectors
 mkdir -p kubejs/data && cp -r "$INST/tools/scratch_query/datapack/zq" kubejs/data/
+# Scratch-only server scripts (workarounds for pack bugs that hang a run; each names its finding). Without Alex's Mobs the
+# trader script would throw, so it is only copied when the jar is there
+if ls mods/ 2>/dev/null | grep -qi '^alexsmobs'; then cp "$INST"/tools/scratch_query/srv_scripts/zz_am_trader_deadlock.js kubejs/server_scripts/; fi
 setprop() { local k=$1 v=$2; if grep -q "^$k=" server.properties; then sed -i "s|^$k=.*|$k=$v|" server.properties; else echo "$k=$v" >> server.properties; fi; }
 if [ "$GROUP" = B ]; then
   setprop level-type 'minecraft\:normal'; setprop generate-structures true; setprop level-seed 8675309
 fi
 for kv in "$@"; do setprop "${kv%%=*}" "${kv#*=}"; done
+if [ "${DH:-0}" = 1 ]; then echo "distant horizons: kept (DH=1)"; else rm -f mods/DistantHorizons-*.jar; echo "distant horizons: off (DH=1 keeps it)"; fi
 # DROPJARS="glob ...": drop these jars from srv/mods (r1123cc: jars the owner put in mods/ that night, no mod_sides.md
 # row yet, kept the publish run on the known pack instead of adding rows from a runner)
 for g in ${DROPJARS:-}; do for j in mods/$g; do [ -e "$j" ] && { rm -f "$j"; echo "dropjars: removed ${j#mods/}"; }; done; done

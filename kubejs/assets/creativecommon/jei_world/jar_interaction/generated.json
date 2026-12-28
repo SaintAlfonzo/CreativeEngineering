@@ -4,12 +4,12 @@
   {
    "requires": [
     "alexsdelight",
-    "creativeengineering"
+    "creativedelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:acacia_blossom_soup\",Count:12,CachedColor:-2700384}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:acacia_blossom_soup\",Count:12,CachedColor:-2700384}}}",
      "label": "Holding 12"
     },
     {
@@ -22,18 +22,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "neapolitan"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:adzuki_stew\",Count:12,CachedColor:-7983825}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:adzuki_stew\",Count:12,CachedColor:-7983825}}}",
      "label": "Holding 12"
     },
     {
@@ -46,18 +46,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "endersdelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:amberveil_stew\",Count:12,CachedColor:-14728140}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:amberveil_stew\",Count:12,CachedColor:-14728140}}}",
      "label": "Holding 12"
     },
     {
@@ -70,18 +70,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "hostiledelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:aurorasoup\",Count:12,CachedColor:-4091649}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:aurorasoup\",Count:12,CachedColor:-4091649}}}",
      "label": "Holding 12"
     },
     {
@@ -94,18 +94,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "miners_delight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:bat_soup\",Count:12,CachedColor:-12504785}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:bat_soup\",Count:12,CachedColor:-12504785}}}",
      "label": "Holding 12"
     },
     {
@@ -118,18 +118,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "fruitsdelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:bayberry_soup\",Count:12,CachedColor:-8185793}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:bayberry_soup\",Count:12,CachedColor:-8185793}}}",
      "label": "Holding 12"
     },
     {
@@ -147,13 +147,13 @@
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "rusticdelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:bell_pepper_soup\",Count:12,CachedColor:-8577010}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:bell_pepper_soup\",Count:12,CachedColor:-8577010}}}",
      "label": "Holding 12"
     },
     {
@@ -166,18 +166,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "farmersrespite"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:blazing_chili\",Count:12,CachedColor:-6673390}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:blazing_chili\",Count:12,CachedColor:-6673390}}}",
      "label": "Holding 12"
     },
     {
@@ -190,18 +190,41 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:blueberry_lemon_smoothie\",Count:12,CachedColor:-8753216}}}",
+     "label": "Holding 12"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "creativedelight:blueberry_lemon_smoothie"
+    }
+   ],
+   "notes": [
+    "Takes 1 of 12."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight",
     "farmersdelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:bone_broth\",Count:12,CachedColor:-3623798}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:bone_broth\",Count:12,CachedColor:-3623798}}}",
      "label": "Holding 12"
     },
     {
@@ -214,18 +237,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "veggiesdelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:broccoli_soup\",Count:12,CachedColor:-5389691}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:broccoli_soup\",Count:12,CachedColor:-5389691}}}",
      "label": "Holding 12"
     },
     {
@@ -238,18 +261,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "veggiesdelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:cacciatore\",Count:12,CachedColor:-4571904}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cacciatore\",Count:12,CachedColor:-4571904}}}",
      "label": "Holding 12"
     },
     {
@@ -262,18 +285,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "delightful"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:cactus_chili\",Count:12,CachedColor:-7007208}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cactus_chili\",Count:12,CachedColor:-7007208}}}",
      "label": "Holding 12"
     },
     {
@@ -286,18 +309,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "delightful"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:cactus_soup\",Count:12,CachedColor:-10791401}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cactus_soup\",Count:12,CachedColor:-10791401}}}",
      "label": "Holding 12"
     },
     {
@@ -310,18 +333,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "rusticdelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:calamari_soup\",Count:12,CachedColor:-14726294}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:calamari_soup\",Count:12,CachedColor:-14726294}}}",
      "label": "Holding 12"
     },
     {
@@ -334,18 +357,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "veggiesdelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:carrot_juice\",Count:12,CachedColor:-1013212}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:carrot_juice\",Count:12,CachedColor:-1013212}}}",
      "label": "Holding 12"
     },
     {
@@ -363,13 +386,13 @@
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "moredelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:carrot_soup\",Count:12,CachedColor:-1735679}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:carrot_soup\",Count:12,CachedColor:-1735679}}}",
      "label": "Holding 12"
     },
     {
@@ -382,18 +405,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "veggiesdelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:cauliflower_soup\",Count:12,CachedColor:-2507624}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cauliflower_soup\",Count:12,CachedColor:-2507624}}}",
      "label": "Holding 12"
     },
     {
@@ -406,18 +429,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "miners_delight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:cave_soup\",Count:12,CachedColor:-11781334}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cave_soup\",Count:12,CachedColor:-11781334}}}",
      "label": "Holding 12"
     },
     {
@@ -430,18 +453,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "quarkdelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:cavern_explorer_stew\",Count:12,CachedColor:-13865884}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cavern_explorer_stew\",Count:12,CachedColor:-13865884}}}",
      "label": "Holding 12"
     },
     {
@@ -454,18 +477,87 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cherry_lemon_smoothie\",Count:12,CachedColor:-2072464}}}",
+     "label": "Holding 12"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "creativedelight:cherry_lemon_smoothie"
+    }
+   ],
+   "notes": [
+    "Takes 1 of 12."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cherry_smoothie\",Count:12,CachedColor:-4708292}}}",
+     "label": "Holding 12"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "creativedelight:cherry_smoothie"
+    }
+   ],
+   "notes": [
+    "Takes 1 of 12."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:chorus_smoothie\",Count:12,CachedColor:-6324299}}}",
+     "label": "Holding 12"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "creativedelight:chorus_smoothie"
+    }
+   ],
+   "notes": [
+    "Takes 1 of 12."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight",
     "endersdelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:chorus_stew\",Count:12,CachedColor:-6657376}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:chorus_stew\",Count:12,CachedColor:-6657376}}}",
      "label": "Holding 12"
     },
     {
@@ -478,18 +570,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
     "corn_delight",
-    "creativeengineering"
+    "creativedelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:corn_soup\",Count:12,CachedColor:-932019}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:corn_soup\",Count:12,CachedColor:-932019}}}",
      "label": "Holding 12"
     },
     {
@@ -502,18 +594,41 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cran_apple_smoothie\",Count:12,CachedColor:-3652790}}}",
+     "label": "Holding 12"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "creativedelight:cran_apple_smoothie"
+    }
+   ],
+   "notes": [
+    "Takes 1 of 12."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight",
     "fungidelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:creamy_morel_soup\",Count:12,CachedColor:-11517912}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:creamy_morel_soup\",Count:12,CachedColor:-11517912}}}",
      "label": "Holding 12"
     },
     {
@@ -526,18 +641,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
     "brewinandchewin",
-    "creativeengineering"
+    "creativedelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:creamy_onion_soup\",Count:12,CachedColor:-3437020}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:creamy_onion_soup\",Count:12,CachedColor:-3437020}}}",
      "label": "Holding 12"
     },
     {
@@ -550,18 +665,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "veggiesdelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:dandelion_juice\",Count:12,CachedColor:-1061062}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:dandelion_juice\",Count:12,CachedColor:-1061062}}}",
      "label": "Holding 12"
     },
     {
@@ -579,13 +694,13 @@
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "ends_delight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:dragon_breath_and_chorus_soup\",Count:12,CachedColor:-10668708}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:dragon_breath_and_chorus_soup\",Count:12,CachedColor:-10668708}}}",
      "label": "Holding 12"
     },
     {
@@ -598,18 +713,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "ends_delight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:enderman_gristle_stew\",Count:12,CachedColor:-12306820}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:enderman_gristle_stew\",Count:12,CachedColor:-12306820}}}",
      "label": "Holding 12"
     },
     {
@@ -622,18 +737,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "endersdelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:endermite_stew\",Count:12,CachedColor:-11912612}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:endermite_stew\",Count:12,CachedColor:-11912612}}}",
      "label": "Holding 12"
     },
     {
@@ -646,18 +761,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "veggiesdelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:fermented_garlic_honey\",Count:12,CachedColor:-1858756}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:fermented_garlic_honey\",Count:12,CachedColor:-1858756}}}",
      "label": "Holding 12"
     },
     {
@@ -675,13 +790,13 @@
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "fruitsdelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:fig_chicken_stew\",Count:12,CachedColor:-6920366}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:fig_chicken_stew\",Count:12,CachedColor:-6920366}}}",
      "label": "Holding 12"
     },
     {
@@ -694,18 +809,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "oceanic_delight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:fish_egg_noodle_soup\",Count:12,CachedColor:-11041506}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:fish_egg_noodle_soup\",Count:12,CachedColor:-11041506}}}",
      "label": "Holding 12"
     },
     {
@@ -718,18 +833,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "veggiesdelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:garlic_chicken_stew\",Count:12,CachedColor:-4620471}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:garlic_chicken_stew\",Count:12,CachedColor:-4620471}}}",
      "label": "Holding 12"
     },
     {
@@ -742,18 +857,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "vintagedelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:ghostly_chili\",Count:12,CachedColor:-11659764}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:ghostly_chili\",Count:12,CachedColor:-11659764}}}",
      "label": "Holding 12"
     },
     {
@@ -766,18 +881,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "hostiledelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:glimmeringchowder\",Count:12,CachedColor:-10013600}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:glimmeringchowder\",Count:12,CachedColor:-10013600}}}",
      "label": "Holding 12"
     },
     {
@@ -790,18 +905,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "oceanic_delight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:glow_squid_stew\",Count:12,CachedColor:-14849980}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:glow_squid_stew\",Count:12,CachedColor:-14849980}}}",
      "label": "Holding 12"
     },
     {
@@ -814,18 +929,41 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:glowberry_smoothie\",Count:12,CachedColor:-874181}}}",
+     "label": "Holding 12"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "creativedelight:glowberry_smoothie"
+    }
+   ],
+   "notes": [
+    "Takes 1 of 12."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight",
     "hostiledelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:guardiansoup\",Count:12,CachedColor:-11706279}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:guardiansoup\",Count:12,CachedColor:-11706279}}}",
      "label": "Holding 12"
     },
     {
@@ -838,18 +976,41 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:hawberry_smoothie\",Count:12,CachedColor:-3126699}}}",
+     "label": "Holding 12"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "creativedelight:hawberry_smoothie"
+    }
+   ],
+   "notes": [
+    "Takes 1 of 12."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight",
     "miners_delight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:insect_stew\",Count:12,CachedColor:-12631748}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:insect_stew\",Count:12,CachedColor:-12631748}}}",
      "label": "Holding 12"
     },
     {
@@ -862,18 +1023,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
     "alexsdelight",
-    "creativeengineering"
+    "creativedelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:kangaroo_stew\",Count:12,CachedColor:-8895183}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:kangaroo_stew\",Count:12,CachedColor:-8895183}}}",
      "label": "Holding 12"
     },
     {
@@ -886,18 +1047,87 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:kiwi_strawberry_smoothie\",Count:12,CachedColor:-2527126}}}",
+     "label": "Holding 12"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "creativedelight:kiwi_strawberry_smoothie"
+    }
+   ],
+   "notes": [
+    "Takes 1 of 12."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:mango_pineapple_smoothie\",Count:12,CachedColor:-473536}}}",
+     "label": "Holding 12"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "creativedelight:mango_pineapple_smoothie"
+    }
+   ],
+   "notes": [
+    "Takes 1 of 12."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:melon_smoothie\",Count:12,CachedColor:-1013142}}}",
+     "label": "Holding 12"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "creativedelight:melon_smoothie"
+    }
+   ],
+   "notes": [
+    "Takes 1 of 12."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight",
     "quarkdelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:miso_with_bamboo_sprouts\",Count:12,CachedColor:-10189511}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:miso_with_bamboo_sprouts\",Count:12,CachedColor:-10189511}}}",
      "label": "Holding 12"
     },
     {
@@ -910,18 +1140,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "farmersdelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:noodle_soup\",Count:12,CachedColor:-3828941}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:noodle_soup\",Count:12,CachedColor:-3828941}}}",
      "label": "Holding 12"
     },
     {
@@ -934,18 +1164,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "vintagedelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:nut_milk\",Count:12,CachedColor:-661566}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:nut_milk\",Count:12,CachedColor:-661566}}}",
      "label": "Holding 12"
     },
     {
@@ -963,13 +1193,13 @@
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "vintagedelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:nut_milk\",Count:12,CachedColor:-661566}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:nut_milk\",Count:12,CachedColor:-661566}}}",
      "label": "Holding 12"
     },
     {
@@ -987,13 +1217,13 @@
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "vintagedelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:oatmeal\",Count:12,CachedColor:-5072260}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:oatmeal\",Count:12,CachedColor:-5072260}}}",
      "label": "Holding 12"
     },
     {
@@ -1006,18 +1236,110 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:orange_mango_smoothie\",Count:12,CachedColor:-678598}}}",
+     "label": "Holding 12"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "creativedelight:orange_mango_smoothie"
+    }
+   ],
+   "notes": [
+    "Takes 1 of 12."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:orange_peach_smoothie\",Count:12,CachedColor:-812454}}}",
+     "label": "Holding 12"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "creativedelight:orange_peach_smoothie"
+    }
+   ],
+   "notes": [
+    "Takes 1 of 12."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:peach_mango_smoothie\",Count:12,CachedColor:-544672}}}",
+     "label": "Holding 12"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "creativedelight:peach_mango_smoothie"
+    }
+   ],
+   "notes": [
+    "Takes 1 of 12."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:pear_smoothie\",Count:12,CachedColor:-2699382}}}",
+     "label": "Holding 12"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "creativedelight:pear_smoothie"
+    }
+   ],
+   "notes": [
+    "Takes 1 of 12."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight",
     "vintagedelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:pickle_soup\",Count:12,CachedColor:-1851532}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:pickle_soup\",Count:12,CachedColor:-1851532}}}",
      "label": "Holding 12"
     },
     {
@@ -1030,18 +1352,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "largemeals"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:potato_soup\",Count:12,CachedColor:-2258944}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:potato_soup\",Count:12,CachedColor:-2258944}}}",
      "label": "Holding 12"
     },
     {
@@ -1054,18 +1376,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "largemeals"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:pufferfish_broth\",Count:12,CachedColor:-4226529}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:pufferfish_broth\",Count:12,CachedColor:-4226529}}}",
      "label": "Holding 12"
     },
     {
@@ -1078,18 +1400,41 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:raspberry_peach_smoothie\",Count:12,CachedColor:-1544326}}}",
+     "label": "Holding 12"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "creativedelight:raspberry_peach_smoothie"
+    }
+   ],
+   "notes": [
+    "Takes 1 of 12."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight",
     "largemeals"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:red_soup\",Count:12,CachedColor:-6086383}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:red_soup\",Count:12,CachedColor:-6086383}}}",
      "label": "Holding 12"
     },
     {
@@ -1102,18 +1447,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "oceanic_delight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:shrimp_stew\",Count:12,CachedColor:-5149377}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:shrimp_stew\",Count:12,CachedColor:-5149377}}}",
      "label": "Holding 12"
     },
     {
@@ -1126,18 +1471,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "ends_delight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:shulker_soup\",Count:12,CachedColor:-6205952}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:shulker_soup\",Count:12,CachedColor:-6205952}}}",
      "label": "Holding 12"
     },
     {
@@ -1150,18 +1495,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "delightful"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:sinigang\",Count:12,CachedColor:-5736898}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:sinigang\",Count:12,CachedColor:-5736898}}}",
      "label": "Holding 12"
     },
     {
@@ -1174,18 +1519,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "hostiledelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:slimestew\",Count:12,CachedColor:-10913977}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:slimestew\",Count:12,CachedColor:-10913977}}}",
      "label": "Holding 12"
     },
     {
@@ -1198,18 +1543,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "nethersdelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:strider_moss_stew\",Count:12,CachedColor:-10081230}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:strider_moss_stew\",Count:12,CachedColor:-10081230}}}",
      "label": "Holding 12"
     },
     {
@@ -1222,18 +1567,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "largemeals"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:tomato_egg_soup\",Count:12,CachedColor:-2258927}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:tomato_egg_soup\",Count:12,CachedColor:-2258927}}}",
      "label": "Holding 12"
     },
     {
@@ -1246,18 +1591,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "veggiesdelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:turnip_beef_stew\",Count:12,CachedColor:-11655399}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:turnip_beef_stew\",Count:12,CachedColor:-11655399}}}",
      "label": "Holding 12"
     },
     {
@@ -1270,18 +1615,18 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
    "requires": [
-    "creativeengineering",
+    "creativedelight",
     "veggiesdelight"
    ],
    "inputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativeengineering:turnip_water\",Count:12,CachedColor:-1845786}}}",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:turnip_water\",Count:12,CachedColor:-1845786}}}",
      "label": "Holding 12"
     },
     {
@@ -1314,7 +1659,7 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
@@ -1481,7 +1826,7 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
@@ -1542,7 +1887,7 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
@@ -1562,7 +1907,7 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
@@ -1649,7 +1994,7 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
@@ -1695,7 +2040,7 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
@@ -1764,7 +2109,7 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
@@ -1856,7 +2201,7 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
@@ -1994,7 +2339,7 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
@@ -2063,7 +2408,7 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {
@@ -2155,7 +2500,7 @@
     }
    ],
    "notes": [
-    "Takes 2 of 12."
+    "Takes 1 of 12."
    ]
   },
   {

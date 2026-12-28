@@ -1,0 +1,14 @@
+tools/scratch_query/batches/r1217/run2_client.qb CQ-FX-03,CQ-BS-41,CQ-BS-42,CQ-BS-43
+tools/scratch_query/batches/r1217/client.qb CQ-BS-25,TI-31
+tools/scratch_query/batches/r1205/C2_mob_tweaks.qb CQ-MT-03
+tools/scratch_query/batches/r1205/C1_gear.qb CQ-LB-02
+tools/scratch_query/batches/r1205/C3_jei.qb CQ-JC-08,CQ-JO-04
+tools/scratch_query/batches/r1205/C2_jei.qb CQ-JC-04
+tools/scratch_query/batches/r1205/C2_shields.qb CQ-SH-03
+tools/scratch_query/batches/r1205/C3_movement.qb CQ-GR-50
+tools/scratch_query/batches/r1212L/seasonings.qb CQ-FO-76
+tools/scratch_query/batches/r1205/C1_world.qb CQ-EF-01
+tools/scratch_query/batches/r1205/C2_mooblooms.qb CQ-MB-10
+tools/scratch_query/batches/r1206cs/csw_client.qb CSW-05
+tools/scratch_query/batches/r1205/C2_changelog.qb CQ-CL-15
+tools/scratch_query/batches/r1205/C3_wthit.qb CQ-WL-14

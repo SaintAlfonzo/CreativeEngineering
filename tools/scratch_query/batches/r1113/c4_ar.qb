@@ -27,6 +27,8 @@
 pace 2
 
 ## SQ-GAP-04 | rose gold: golden apple, gold ingot, gold block and more golden gear recipes (supplement to c4_a)
+@family server/blocks/food
+@feature creative_common
 > zq makes minecraft:golden_apple
 > zq rdetail golden_apple_gilding
 > zq rdetail golden_apple_arc_gilding
@@ -40,6 +42,8 @@ reject \[zq\] minecraft:(gold_ingot_from_nuggets|gold_block) \{.*rose_gold
 look golden apple recipes (gilding, arc gilding, any crafting) list only minecraft:gold_ingot / gold_block / gold_nugget for the gold input; golden helmet, sword, shovel: c4_a found golden pickaxe and chestplate taking mca:rose_gold_ingot (FAIL), record whether the rest of the golden gear does too
 
 ## SQ-BREED-03 | breeding foods; a bee pollinates a wild carrot
+@family server/entities/mobs
+@feature breeding_audit
 > zc4 isfood minecraft:pig minecraft:carrot
 > zc4 isfood minecraft:cat minecraft:cod
 > zc4 isfood minecraft:ocelot minecraft:cod
@@ -75,6 +79,8 @@ count \[zc4\] bee .* flower=40706,-60,40000 >= 1
 look pig, cat, ocelot accept their food; the bee refuses the wild carrot item and takes the poppy; a bee recorded the wild carrot block as its flower (either reading, or a FlowerPos 40706 -60 40000 in the hive's Bees list); wild rice is not a flower block (SQ-BREED-02 block tag, c4_a PASS)
 
 ## SQ-HCS-07 | nest loot: rolled on first touch, once; breaking drops the rolled items; roof table items
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 39990 39990 40040 40020
 sleep 3
 # the feature nest placed in c4_a (40005 -55 40005, generated=true) is still there: is it on leaves?
@@ -135,6 +141,8 @@ expect HCS7 feature nest present
 look the first sneak-use moved the 40020 roll to n8 (inv line: seeds, bread, book, lead, nuggets or shiny items; c4_a showed iron ingot + constantan nugget for seed 11) and its Inventory is empty after; LootTable gone after the first touch; the reopen added nothing (second inv empty); 40022 / 40024 gave their rolls (or nothing); the broken village nest dropped its rolled items plus the nest, the tree-table nest at 40030 its roll or only the nest; "feature nest on leaves" or "under leaves" says where the oak feature put it
 
 ## SQ-HCS-12 | tame crow on the shoulder hops off to fetch a dropped and a thrown item, then perches again
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 40087 39987 40113 40013
 sleep 3
 > kill @e[type=!player,x=40087,y=-62,z=39987,dx=26,dy=17,dz=26]
@@ -170,6 +178,8 @@ reject (?i)NoSuchMethod|m_36362_|m_36364_
 look the second tally shows shoulder=1 again (perched back after the first fetch)
 
 ## SQ-FLR-03 | Millstone: 20 flesh give exactly 20 meat items
+@family server/blocks/mobs
+@feature visceral_heap
 > forceload add 40190 39990 40270 40010
 sleep 3
 > fill 40195 -60 39995 40265 -50 40005 minecraft:air
@@ -188,6 +198,8 @@ reject \[zc4\] inv 40200 -59 40000 total=\d+ .*biomesoplenty:flesh x
 look the last pools line: meat=20 exactly, flesh used up; bone near 15, eye near 5, misc near 5
 
 ## SQ-FLR-02b | crushing wheel rig: controller forms (setup for SQ-FLR-04; the 200-flesh counts are SQ-FLR-02, not in this chunk)
+@family server/blocks/mobs
+@feature visceral_heap
 > setblock 40220 -58 40000 create:crushing_wheel[axis=z]
 > setblock 40222 -58 40000 create:crushing_wheel[axis=z]
 > setblock 40220 -58 39999 create:creative_motor[facing=south]{ScrollValue:128}
@@ -205,6 +217,8 @@ expect FLR crusher controller ok
 > data get block 40222 -58 40000 Speed
 
 ## SQ-FLR-04 | Crushing wheels: 100 pus bubbles about 25 slimeballs, 100 hair about 50 string, nothing else
+@family server/entities/mobs
+@feature visceral_heap
 > kill @e[type=minecraft:item,x=40215,y=-64,z=39995,dx=12,dy=12,dz=10]
 > summon minecraft:item 40221.5 -56.5 40000.5 {Item:{id:"biomesoplenty:pus_bubble",Count:64b}}
 sleep 25
@@ -224,6 +238,8 @@ reject \[zc4\] pools .*other=[1-9].*(pus_bubble|hair) x
 look first pools line ~25 slime only, second ~50 string only; any pus_bubble / hair left in "others" means the wheels did not take the stack (rerun with longer sleeps)
 
 ## SQ-FLR-05 | Mixer and basin: blood renders (heated), flesh cultivation with each plant oil, porous cultivation
+@family server/blocks/mobs
+@feature visceral_heap
 # heated rig: burner 40240 -60, basin -59, mixer -57; unheated rig at x 40250 one lower. The mixer takes no shaft
 # (Create 0.5.1 MechanicalMixerBlock.hasShaftTowards is false; a motor facing down left it at speed 0 in pwg12/pwg17),
 # so each mixer is driven as a cog: a cogwheel (axis y) beside it, on a creative motor facing up
@@ -301,6 +317,8 @@ reject \[zc4\] (fill|put) .* (filled|inserted)=0$
 look heated: flesh 250 mB blood (+ a bone 1 in 4), porous 500 mB, tendons 250 mB; each oil leaves 2 porous + 3 flesh and an empty tank; a fill line with filled=0 means that oil is not in #forge:plantoil (the row's failure note)
 
 ## SQ-RD-11 | farmer and fisherman novice trades
+@family server/blocks/food
+@feature rustic_delight
 > ztrades farmer 1 60
 > ztrades fisherman 1 20
 expect \[ztrades\] farmer L1 .*rusticdelight:cotton_boll
@@ -309,6 +327,8 @@ expect \[ztrades\] farmer L1 .*rusticdelight:coffee_beans
 expect \[ztrades\] fisherman L1 .*rusticdelight:calamari
 
 ## SQ-FDI-02 | 20 different foods: no Carrot hearts (max health stays 20)
+@family server/blocks/food
+@feature food_dictionary
 > pbot spawn fdj 40600.5 -60 40010.5 minecraft:overworld survival
 sleep 2
 > clear fdj
@@ -344,6 +364,8 @@ expect Value of attribute .* is 20\.0
 look the first sol line shows carrot=0; the Diet Tracker side (applepie=) counted the 20 foods too
 
 ## SQ-FDI-03 | placed pie and cake bites unlock their slice in both books; the knife cut unlocks nothing
+@family server/player/food
+@feature food_dictionary
 > forceload add 40590 39990 40620 40020
 sleep 3
 > fill 40595 -60 39995 40615 -55 40015 minecraft:air

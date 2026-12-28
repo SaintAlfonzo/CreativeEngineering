@@ -14,8 +14,8 @@ ServerEvents.recipes(e => {
 	global.CD.recipes(() => {
 
 		//######################### Breads, buns, scones, eclair #########################
-		var BREADS = ['minecraft:bread', 'quark:tweaks/crafting/utility/bent/bread', 'hostiledelight:gbread', // G5 begin (recipe ids, a filter for R.replaceInput)
-			'neapolitan:banana/banana_bread']   // adzuki bun, strawberry scones, strange eclair: oven (neapolitan, endersdelight recipes.js)
+		var BREADS = ['minecraft:bread', 'quark:tweaks/crafting/utility/bent/bread', 'hostiledelight:gbread'] // G5 begin (recipe ids, a filter for R.replaceInput)
+		// adzuki bun, strawberry scones, strange eclair: oven (neapolitan, endersdelight recipes.js); banana bread: oven (baking.js)
 		// G5 end
 		R.replaceInput(BREADS.map(id => ({ id: id })), i.wheat, i.flour, e)
 

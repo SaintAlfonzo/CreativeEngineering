@@ -9,7 +9,7 @@ ItemEvents.tooltip(e => {
 	var i = global.item
 	e.add(i.sugar_cube, tipLine('Feed to your horse, dissolves on contact w/ water', 'hint'))
 	e.add(i.candy, tipLine('Don\'t eat too many, they\'ll rot your teeth!', 'hint'))
-	e.add(i.pancakes, tipLine('Can be covered in honey or chocolate', 'hint'))
+	e.add(i.pancakes, tipLine('Can be covered in honey, syrup, chocolate or sweet berries', 'hint'))
 	// The pack's one plain pancake (Rustic Delight's single is removed, creativedelight/members #15); its name is plain "Pancake"
 	e.add(i.pancakes, tipLine('Stackable: place up to 8 on top of each other', 'text'))
 })

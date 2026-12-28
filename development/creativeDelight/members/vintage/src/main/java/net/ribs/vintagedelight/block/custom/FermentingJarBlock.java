@@ -5,6 +5,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -23,6 +24,8 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -30,6 +33,8 @@ import net.minecraftforge.network.NetworkHooks;
 import net.ribs.vintagedelight.block.entity.FermentingJarBlockEntity;
 import net.ribs.vintagedelight.block.entity.ModBlockEntities;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 public class FermentingJarBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
@@ -51,12 +56,28 @@ public class FermentingJarBlock extends BaseEntityBlock implements SimpleWaterlo
    public void onRemove(BlockState pState, Level pLevel, BlockPos pPos, BlockState pNewState, boolean pIsMoving) {
       if (pState.getBlock() != pNewState.getBlock()) {
          BlockEntity blockEntity = pLevel.getBlockEntity(pPos);
-         if (blockEntity instanceof FermentingJarBlockEntity) {
-            ((FermentingJarBlockEntity)blockEntity).drops();
+         if (blockEntity instanceof FermentingJarBlockEntity jar && !jar.keepingContents()) {
+            jar.drops();
          }
       }
 
       super.onRemove(pState, pLevel, pPos, pNewState, pIsMoving);
+   }
+
+   // Pack: a jar broken by a player or picked up keeps its contents in the item, as the pots do. Both this and onRemove ask
+   // the same mark, so the contents are either in the item or on the ground, never both
+   @Override
+   public List<ItemStack> getDrops(BlockState state, LootContext.Builder builder) {
+      List<ItemStack> drops = super.getDrops(state, builder);
+      if (builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof FermentingJarBlockEntity jar
+            && jar.keepingContents() && jar.holdsAnything()) {
+         for (ItemStack drop : drops) {
+            if (!drop.is(this.asItem())) continue;
+            jar.saveToItem(drop);
+            break;
+         }
+      }
+      return drops;
    }
 
    public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {

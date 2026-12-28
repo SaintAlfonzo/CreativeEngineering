@@ -1,6 +1,7 @@
 package com.SaintAlfonzo.creativebrewing;
 
 import com.SaintAlfonzo.creativebrewing.fluidbrewing.DragonBreathBrewing;
+import com.SaintAlfonzo.creativebrewing.potion.FortuneHorseshoeBrewing;
 import com.SaintAlfonzo.creativebrewing.fluidbrewing.Lingerification;
 import com.SaintAlfonzo.creativebrewing.potion.PotionBucketDispenser;
 import com.SaintAlfonzo.creativecommon.CommonConfig;
@@ -70,6 +71,9 @@ public class CreativeBrewing {
 
 		IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 		modEventBus.addListener(CreativeBrewing::commonSetup);
+		// Network serializer of the Fortune horseshoe brewing ingredients: IE copies every Forge BrewingRecipe into a synced
+		// Mixer recipe, so a dedicated server writes them to each joining client (creative-brewing #4).
+		modEventBus.addListener(FortuneHorseshoeBrewing::onRegister);
 		// Wine effects in Creative Compat's compound effect tooltip lines (client only)
 		if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {
 			com.SaintAlfonzo.creativecompat.compat.CompoundEffectTooltip.addEffectSource(
@@ -95,6 +99,7 @@ public class CreativeBrewing {
 		if (mods.isLoaded("create")) event.enqueueWork(DragonBreathBrewing::build);
 		if (mods.isLoaded("create") && mods.isLoaded("immersiveengineering")) event.enqueueWork(Lingerification::registerListGenerator);
 		event.enqueueWork(PotionBucketDispenser::register);
+		event.enqueueWork(FortuneHorseshoeBrewing::register);
 	}
 
 	/** Lines of creativeengineering-common.toml that held the sections CB now owns. */

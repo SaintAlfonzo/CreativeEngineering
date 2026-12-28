@@ -32,6 +32,9 @@ f.milk = 'minecraft:milk';
 // Any milk: cow, goat and nut milk (plan_wood_bucket_batch_1121.md R11; tag contents: Creative Delight
 // creativedelight/milk.js). Milk fluid inputs take this tag, never f.milk alone.
 f.t_milk = '#forge:milk';
+// chocolate, honey and milk: warm, and leave the player sticky instead of wet (Creative Atmosphere temperature/Wetness;
+// plan_cold_sweat.md 2.10, row blockrunner #32)
+f.t_sticky = '#creativeatmosphere:sticky';
 
 //Create
 f.chocolate = 'create:chocolate';
@@ -50,6 +53,7 @@ f.mead = 'brewinandchewin:mead';
 f.egg_grog = 'brewinandchewin:egg_grog';
 f.strongroot_ale = 'brewinandchewin:strongroot_ale';
 f.rice_wine = 'brewinandchewin:rice_wine';
+f.bellini_cocktail = 'fruitsdelight:bellini_cocktail';
 f.glittering_grenadine = 'brewinandchewin:glittering_grenadine';
 f.steel_toe_stout = 'brewinandchewin:steel_toe_stout';
 f.pale_jane = 'brewinandchewin:pale_jane';
@@ -60,8 +64,11 @@ f.red_rum = 'brewinandchewin:red_rum';
 f.withering_dross = 'brewinandchewin:withering_dross';
 f.kombucha = 'brewinandchewin:kombucha';
 f.dread_nog = 'brewinandchewin:dread_nog';
+f.dragon_brew = 'brewinandchewin:dragon_brew'; // registered by the 1.4.0 build
 f.flaxen_cheese = 'brewinandchewin:flaxen_cheese';
 f.scarlet_cheese = 'brewinandchewin:scarlet_cheese';
+f.red_mushroom_cheese = 'creativedelight:red_mushroom_cheese';
+f.warped_cheese = 'creativedelight:warped_cheese';
 
 //Create: Central Kitchen
 f.apple_cider = 'create_central_kitchen:apple_cider';
@@ -312,6 +319,10 @@ f.sulfur_dioxide = 'vintageimprovements:sulfur_dioxide';
 f.sulfur_trioxide = 'vintageimprovements:sulfur_trioxide';
 f.sulfuric_acid = 'vintageimprovements:sulfuric_acid';
 f.acid = 'powergrid:acid';                              // Power Grid port (development/backportedPowerGrid); read by server_scripts/other/power_grid.js
+
+// Creative Oxidation's spray mixtures (mod-integration #226): no bucket, no block
+f.copper_coating_mixture = 'creativeoxidation:copper_coating_mixture';
+f.oxidizer_mixture = 'creativeoxidation:oxidizer_mixture';
 
 // ############################## Validation ##############################
 

@@ -1,6 +1,6 @@
 # Brief: baking / sweets
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# baking`, Sub `sweets` (rows 1 to 6); checked again 2026-10-31
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# baking`, Sub `sweets` (rows 1 to 6); checked again 2026-10-31
 (rows 1 to 4 In Progress, 5 and 6 Testing). Writeups:
 [food_families.md](../food_families.md) 3.1 (family rules: `candy/piece`, `frozen/ice_cream`, `frozen/popsicle`,
 `dessert/pudding`), [food.md](../food.md) (types, 4.5 plans), [food_catalog.md](../food_catalog.md) (current values,

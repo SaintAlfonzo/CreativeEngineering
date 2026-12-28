@@ -1,6 +1,6 @@
 # Brief: dishes / ingredients
 
-Written 2026-10-21 from [todo/TODO.md](../todo/TODO.md) `# dishes`, Sub `ingredients`; checked and updated 2026-10-31 (open
+Written 2026-10-21 from [todo/TODO.md](../todo/todo.csv) `# dishes`, Sub `ingredients`; checked and updated 2026-10-31 (open
 rows 7 to 10, 15, 17, 18, 20 to 22, 25, 26). Layout per [README.md](README.md). Feature writeups:
 [recipes_cooking.md](../recipes_cooking.md) (test prefix `RC-`; 2.1 flour, dough, cornmeal; 2.2 fluids and sugar; 2.3
 prepared food), [food.md](../food.md) (`FO-`; 3.13 powdered sugar, 3.14 sweeteners, 3.15 batter grains),

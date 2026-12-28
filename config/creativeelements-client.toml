@@ -1,0 +1,34 @@
+
+#Temperature display (plan_cold_sweat.md 2.1).
+[temperature]
+	#The gauge's unit: CELSIUS, FAHRENHEIT, KELVIN, or PACK (the 0 to 100 scale, 50 = comfortable).
+	#Allowed Values: CELSIUS, FAHRENHEIT, KELVIN, PACK
+	gaugeUnit = "FAHRENHEIT"
+	#How temperatures are shown: PLUS_MINUS (-50 to +50, 0 = the middle of comfortable), CELSIUS,
+	#FAHRENHEIT, KELVIN, or RAW (the 0 to 100 scale itself). Only the display changes.
+	#Allowed Values: PLUS_MINUS, CELSIUS, FAHRENHEIT, KELVIN, RAW
+	unit = "PLUS_MINUS"
+	#Show the temperature icons between the hearts and the food bar (2.6, 11.1; hidden while body and
+	#surroundings are comfortable).
+	hud = true
+	#Move the icons right (negative: left), in GUI pixels.
+	#Range: -2000 ~ 2000
+	hudOffsetX = 0
+	#Move the icons down (negative: up), in GUI pixels.
+	#Range: -2000 ~ 2000
+	hudOffsetY = 0
+	#Show Cold Sweat's surroundings gauge beside the hotbar while a Thermometer is in a Curios slot, the hotbar
+	#or the offhand (11.1).
+	thermometerGauge = true
+	#The gauge's number: ACTUAL (the temperature) or DISTANCE (+/- from the middle of comfortable, 20 C).
+	#Allowed Values: ACTUAL, DISTANCE
+	gaugeMode = "ACTUAL"
+	#Show temperature signs on players and mobs around you: water drops while wet, white sweat droplets
+	#at warm and hotter, breath puffs at chilly and colder (row temperature #96). Also follows the Particles video setting.
+	bodyCues = true
+	#How far away, in blocks, those signs show.
+	#Range: 4 ~ 64
+	bodyCueRange = 24
+	#Show the freezing and burning heart badge on effect icons (JEI effect pages).
+	effectIconBadges = true
+

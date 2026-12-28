@@ -31,22 +31,5 @@ if (global.CD) global.CD.genPut('placeable', 'abnormals_delight', {
   "mint_cake_slice",
   "strawberry_cake_slice",
   "vanilla_cake_slice"
- ],
- "placeable_on_coaster": [
-  "abnormals_delight_chocolate_cake_slice",
-  "adzuki_cake_slice",
-  "banana_cake_slice",
-  "cherry_cookie",
-  "duck_noodles",
-  "escargot",
-  "maple_cookie",
-  "mint_cake_slice",
-  "mulberry_cookie",
-  "perch_with_mushrooms",
-  "pickerelweed_juice",
-  "pike_with_beetroot",
-  "slabdish",
-  "strawberry_cake_slice",
-  "vanilla_cake_slice"
  ]
 })

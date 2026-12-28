@@ -1,0 +1,73 @@
+# r1218 owner ids: @owner rows, and writeup tests with no batch row that need the owner's eyes, a real player or a JEI / tooltip look
+CQ-CMP-14  # @owner row; temperature #112, temperature #96
+CQ-CMP-15  # @owner row; creative-compat-publish #36
+CQ-CMP-62  # @owner row; creative-compat-publish #47
+CQ-POT-04  # @owner row; blocks/flower-pots #1
+CSW-34  # @owner row; temperature #33
+AFK-06  # no batch row, look (feature_writeup/creative_compat.md:349); misc-gameplay #11
+AR-18  # no batch row, look (feature_writeup/archery.md:246); tooling/conventions #7
+BR-48  # no batch row, look (feature_writeup/blockrunner.md:919); ui/wthit #14
+BR-87  # no batch row, look (feature_writeup/blockrunner.md:972); ui/wthit #14
+CIC-26  # no batch row, look (feature_writeup/cozy_cats.md:395); mod-integration #242
+CIC-36  # no batch row, look (feature_writeup/cozy_cats.md:405); mod-integration #242
+CMP-74  # no batch row, look (feature_writeup/creative_compat.md:354); mob-and-block-tweaks #11, mob-and-block-tweaks #20
+CMP-75  # no batch row, look (feature_writeup/creative_compat.md:355); mob-and-block-tweaks #20
+CPT-06  # no batch row, look (feature_writeup/creative_paths.md:95); mod-integration #212
+CQ-CMP-71  # client id named by the row, no batch row (look); mob-and-block-tweaks #20
+CQ-PET-17  # client id named by the row, no batch row (look); mod-integration #242
+CR-89  # no batch row, look (feature_writeup/crops.md:1812); crops #66
+CR-94  # no batch row, look (feature_writeup/crops.md:1838); crops #66
+CR-95  # no batch row, look (feature_writeup/crops.md:1860); crops #66
+CR-96  # no batch row, look (feature_writeup/crops.md:1862); crops #66
+CR-98  # no batch row, look (feature_writeup/crops.md:1832); crops #66
+CS-11  # no batch row, look (feature_writeup/curios_slots.md:118); creative-compat-publish #58
+CS-12  # no batch row, look (feature_writeup/curios_slots.md:119); creative-compat-publish #58
+CS-13  # no batch row, look (feature_writeup/curios_slots.md:120); creative-compat-publish #52
+CS-14  # no batch row, look (feature_writeup/curios_slots.md:121); creative-compat-publish #52
+CSW-213  # no batch row, look (feature_writeup/cold_sweat.md:477); temperature #26, temperature #7
+CSW-215  # no batch row, look (feature_writeup/cold_sweat.md:485); temperature #112
+CSW-223  # no batch row, look (feature_writeup/cold_sweat.md:505); temperature #53
+CSW-232  # no batch row, look (feature_writeup/cold_sweat.md:544); temperature #73
+CSW-233  # no batch row, look (feature_writeup/cold_sweat.md:767); temperature #74
+CSW-236  # no batch row, look (feature_writeup/cold_sweat.md:846); temperature #79, temperature #80
+CSW-239  # no batch row, look (feature_writeup/cold_sweat.md:890); temperature #117
+CSW-243  # no batch row, look (feature_writeup/cold_sweat.md:883); temperature #26
+CSW-244  # no batch row, look (feature_writeup/cold_sweat.md:887); temperature #103, temperature #6
+EN-04  # no batch row, look (feature_writeup/engineering.md:297); engineering/sawmill-and-components #3
+FX-51  # no batch row, look (feature_writeup/fixes_compat.md:495); storage-and-item-loss #20
+JC-30  # no batch row, look (feature_writeup/briefs/jei_jei-coverage.md:406); jei/jei-coverage #8
+JC-31  # no batch row, look (feature_writeup/jei_coverage.md:619); jei/jei-coverage #8
+JC-33  # no batch row, look (feature_writeup/jei_coverage.md:627); jei/jei-coverage #29
+JC-35  # no batch row, look (feature_writeup/jei_coverage.md:632); jei-coverage #46, jei/jei-coverage #8
+JW-19  # no batch row, look (feature_writeup/briefs/jei_jei-coverage.md:175); jei/jei-coverage #8
+JW-20  # no batch row, look (feature_writeup/briefs/jei_jei-coverage.md:206); jei/jei-coverage #8
+JW-21  # no batch row, look (feature_writeup/briefs/jei_jei-coverage.md:238); jei/jei-coverage #8
+JW-22  # no batch row, look (feature_writeup/briefs/jei_jei-coverage.md:273); jei/jei-coverage #8
+JW-23  # no batch row, look (feature_writeup/briefs/jei_jei-coverage.md:356); jei/jei-coverage #8
+JW-26  # no batch row, look (feature_writeup/jei_world_tabs.md:192); jei/jei-coverage #8
+MB-53  # no batch row, look (feature_writeup/mooblooms.md:1123); seasoning #31
+MJ-19  # no batch row, look (feature_writeup/mixed_jars.md:260); items/jars #6
+MJ-20  # no batch row, look (feature_writeup/mixed_jars.md:262); items/jars #4
+NM-14  # no batch row, look (feature_writeup/briefs/ui_names.md:57); ui/misc #7
+NP-15  # no batch row, look (feature_writeup/nether_portal.md:197); tnt-and-portal #44
+OV-11  # no batch row, look (feature_writeup/oven.md:527); oven #10
+OV-16  # no batch row, look (feature_writeup/oven.md:534); oven #10
+PETS-02  # no batch row, look (feature_writeup/pets.md:127); mod-integration #134
+PETS-03  # no batch row, look (feature_writeup/pets.md:128); mod-integration #131
+PETS-04  # no batch row, look (feature_writeup/pets.md:129); mod-integration #132
+PETS-08  # no batch row, look (feature_writeup/pets.md:133); mob-and-block-tweaks #7
+PETS-11  # no batch row, look (feature_writeup/pets.md:136); mobs/tweaks #16
+PETS-14  # no batch row, look (feature_writeup/pets.md:139); mod-integration #242
+PETS-16  # no batch row, look (feature_writeup/pets.md:141); mod-integration #242
+PETS-17  # no batch row, look (feature_writeup/pets.md:142); mod-integration #242
+PETS-18  # no batch row, look (feature_writeup/pets.md:143); mob-and-block-tweaks #17
+POT-20  # no batch row, look (feature_writeup/flower_pots.md:302); blocks/flower-pots #1
+RCL-03  # no batch row, look (feature_writeup/texture_sources.md:201); metal-and-materials #4
+SHB-19  # no batch row, look (feature_writeup/farming_for_blockheads.md:527); mod-integration #7
+SN-11  # no batch row, look (feature_writeup/sticky_notes.md:704); tooling/scratch-1115-follow-ups #23
+SRM-44  # no batch row, look (feature_writeup/snow_real_magic.md:565); mod-integration #163
+ST-300  # no batch row, look (feature_writeup/structure_tuning.md:2017); structures/terrain #1
+ST-328  # no batch row, look (feature_writeup/structure_tuning.md:1954); structures/earthfill #18
+TN-03  # no batch row, look (feature_writeup/tnt_shrapnel.md:111); tnt-and-portal #41
+TT-41  # no batch row, look (feature_writeup/tooltips.md:356); ui/tooltips #9
+VTD-25  # no batch row, look (feature_writeup/vintage_delight.md:769); tooltips #24

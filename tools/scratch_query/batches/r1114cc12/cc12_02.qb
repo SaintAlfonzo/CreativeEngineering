@@ -4,6 +4,8 @@
 pace 2
 
 ## SQ-CC12-02 | Common + Compat + Calendar: boots, reloads, tag scripts skip absent mods
+@family server/jarsets/tech
+@feature creative_engineering
 bootexpect Done \(
 bootreject NoClassDefFoundError|ClassNotFoundException|Mixin apply failed|InvalidMixinException
 > reload

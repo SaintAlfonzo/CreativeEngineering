@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Runs a scratch-queue batch file against a scratch server or a throwaway client and records a result per row.
 
-    qrun.py run OUT BATCH RES [--rows ID,ID,...] [--from ID] [--section K,..] [--tier T1,..] [watch options]
+    qrun.py run OUT BATCH RES [--rows ID,ID,...] [--from ID] [--section K,..] [--tier T1,..] [--family PATH]
+                              [--feature NAME] [watch options]           --family: a test family path or glob
+                                                                (qfamily.py; server/player matches server/player/food),
+                                                                --feature: rows carrying that feature tag
                                                                 server: OUT = scratch_server.sh dir; BATCH may be a
                                                                 queue row file (feature_writeup/testing/rows/*.qb,
                                                                 qrows.py): --section / --tier select from it, rows
                                                                 without steps (@draft) are listed and not run
-    qrun.py client GAME BATCH RES [--rows ...] [--from ID] [watch options] [--xdotool]   client: GAME = eval_client.py
+    qrun.py client GAME BATCH RES [--rows ...] [--from ID] [--family PATH] [--feature NAME] [watch options] [--xdotool]
+                                                                client: GAME = eval_client.py
                                                                 or run_captures.py serve game dir
     qrun.py list BATCH                                          row ids, titles and kinds
     qrun.py lint BATCH [BATCH ...] [--rows|--from|--vars F|--res RES|--client|--quiet]   offline batch checks (qlint.py)
@@ -36,6 +40,8 @@ sends "stop" ends the batch without a CRASH; a row that needs the server back us
 run (server): forceloads are released (qforceload.py): each `forceload add` box after the last selected row whose
 coordinates fall inside it, every forceloaded dimension cleared with `forceload remove all` at the batch end, so a world
 reused across boots does not keep earlier rows' chunks ticking; --keep-forceloads turns this off.
+run (server): --setup ID,ID names rows run only because another row needs them (the drive passes it, qneeds.py): no verdict
+file is written for them.
 run (server): before the first row, the scratch KubeJS probes (tools/**/*_probe.js and any other tools/**/*.js that
 registers a server command, qrun.probe_files) whose commands the selected rows use
 are copied into srv/kubejs/server_scripts as zz_<file> and the server is /reloaded once (--no-probes skips it).
@@ -45,7 +51,9 @@ Batch format (one directive per line, '#' comments, blank lines ignored):
     > command                     console command (server) or chat command typed into the window (client)
     sleep N                       wait N seconds
     waitlog REGEX [SECS]          wait until the row's log segment matches (default 120 s); FAIL on timeout. A repeat
-                                  of an earlier waitlog pattern in the same row waits for a new matching line
+                                  of an earlier waitlog pattern in the same row waits for a new matching line;
+                                  Forge's boot-time `EventSubclassTransformer ... Could not find parent` lines never
+                                  match (WAITLOG_NOISE), so `(is at|Could not find)` waits for the command's reply
     expect REGEX                  the row's log segment must match
     reject REGEX                  the row's log segment must not match
     count REGEX OP N              lines of the segment matching REGEX, OP one of == >= <= > <
@@ -54,12 +62,20 @@ Batch format (one directive per line, '#' comments, blank lines ignored):
     kjsexpect REGEX / kjsreject REGEX   same against the KubeJS log (logs/kubejs/server.log or client.log); /reload
                                   truncates that file, so put these rows before any /reload
     look TEXT                     a human or agent judges this; the row ends LOOK unless a check FAILed
-    shot NAME                     client: window screenshot RES/shots/ID_NAME.png (server: ignored)
+    shot NAME [hide=hud,...] [hover=x,y|jei:ID|effect:N]   client: window screenshot RES/shots/ID_NAME.png (server: ignored); driver only:
+                                  hide = capture hide list; hover = the mouse at that GUI position for 2 s before and
+                                  during the shot (a hover in an earlier `do` is let go when that `do` ends)
     key KEYS                      client: xdotool key KEYS (e.g. "e", "Escape", "F3+t")
     click X Y                     client: click at window coordinates
     do JSON                       client on the capture driver only: one driver step object or a list of them
                                   (feature_writeup/client_capture.md 2.2: readback, walk, click_widget, type_into ...);
                                   a failed step (its expect / reject included) FAILs the row; READ lines land in latest.log
+                                  Client commands (RegisterClientCommandsEvent, e.g. /cdevdumpicons, /cdevdumpnames): '>'
+                                  on the capture driver runs on the integrated server, which does not know them; type
+                                  them in chat as a player does (Forge runs them from LocalPlayer.commandSigned):
+                                  do [{"press": "key.chat"}, {"wait": "screen:ChatScreen"},
+                                      {"type_into": {"class": "EditBox", "n": 0}, "text": "/CMD", "enter": true}]
+                                  and waitlog the command's [CHAT] reply (r1212 CQ-IDS-06)
 
 Client transport: when GAME/cdev_channel/state.json is a fresh SERVE heartbeat (client started by
 tools/client_capture/run_captures.py serve), client mode drives the in-process capture driver over that file channel
@@ -79,7 +95,8 @@ row ends LOOK). --xdotool forces the old window transport.
     restart [SECS]                server: a deliberate stop (not a crash), wait for the JVM to exit, the queued edit
                                   lines, boot, wait up to SECS (default 600) for "Done (", then the row and the batch go
                                   on on the new boot. The row's log segment keeps its lines from before the restart;
-                                  waitlog / capture after it read the new boot's log; bootexpect reads the new boot.
+                                  waitlog / capture after it read the new boot's log; bootexpect / bootreject read the
+                                  boot they stand in (before the restart line: the old boot's log).
                                   The old log is kept as srv/logs/qrun_bootN.log. Probes copied in stay (they load at
                                   boot). No restart within SECS: the row FAILs and the batch ends (ABORT)
 
@@ -89,12 +106,18 @@ client) can be cut to a row later. Results: RES/results.json (merged across runs
 (the row's log segment), RES/rows/ID.shell.txt (shell step output), RES/verdicts/ID.json (every check with its
 outcome, the LOOKs to judge, shots, crash; see qverdict.py). Regexes are Python, matched per line.
 """
+import csv
+import gzip
+import hashlib
 import json
 import os
 import re
 import subprocess
 import sys
 import time
+import zlib
+
+from qheading import split_heading
 
 
 def picked(rid, only):
@@ -105,7 +128,10 @@ def picked(rid, only):
 
 def fsid(rid):
 	"""A row id as a file name (qverdict.fsid): '/' in an id becomes '_' (r1120nv step 23)."""
-	return rid.replace("/", "_")
+	name = rid.replace("/", "_")
+	if len(name.encode()) > 230:  # over the 255 byte limit with a suffix (r1203d step 18): keep the start, add a hash
+		name = name.encode()[:200].decode(errors="ignore") + "~" + hashlib.sha1(rid.encode()).hexdigest()[:8]
+	return name
 
 INST = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 SCRATCH = os.environ.get("QRUN_SCRATCH", os.path.join(INST, "tools/creative_labels_test/scratch_server.sh"))
@@ -117,7 +143,8 @@ def parse(path, errors=None):
 	"""Rows of the batch. Each row: id, title, line (of its ## header), steps [(word, arg, pace)] and lines (the
     batch line of each step, parallel to steps; repeat copies keep the line of their source). errors: a list to
     collect format errors into instead of exiting (lint and dry)."""
-	rows, pace, cur, rep, section, sec_modset = [], 2.0, None, None, None, ""
+	rows, pace, cur, rep, section, sec_modset, sec_prep = [], 2.0, None, None, None, "", False
+	sec_tags = {}   # @@family / @@feature: defaults for the rows after them (a file without sections: the whole file)
 
 	def bad(n, msg):
 		if errors is None:
@@ -134,7 +161,11 @@ def parse(path, errors=None):
 				# queue row file (feature_writeup/testing/rows/*.qb, qrows.py): section start and section text
 				word, _, rest = s[2:].partition(" ")
 				if word == "section":
-					section, cur, sec_modset = rest.strip(), None, ""
+					section, cur, sec_modset, sec_prep, sec_tags = rest.strip(), None, "", False, {}
+				elif word in ("family", "feature"):
+					sec_tags[word] = rest.strip()
+				elif word == "prep":
+					sec_prep = True
 				elif word == "modset":
 					sec_modset = rest.strip()   # the section's jar set (qlint W boot keys on the effective set)
 				continue
@@ -144,9 +175,9 @@ def parse(path, errors=None):
 					cur["meta"][word] = rest.strip()
 				continue
 			if s.startswith("## "):
-				rid, _, title = s[3:].partition("|")
-				cur = {"id": rid.strip(), "title": title.strip(), "line": n, "steps": [], "lines": [], "meta": {},
-					   "section": section, "section_modset": sec_modset}
+				rid, title = split_heading(s[3:])
+				cur = {"id": rid.strip(), "title": title.strip(), "line": n, "steps": [], "lines": [], "meta": dict(sec_tags),
+					   "section": section, "section_modset": sec_modset, "section_prep": sec_prep}
 				rows.append(cur)
 				continue
 			if s.startswith("pace "):
@@ -187,20 +218,67 @@ def parse(path, errors=None):
 
 
 class Log:
+	"""A game log read by offset. Log4j moves latest.log to a dated archive at midnight (generators-and-tests #37): the
+	archived part stays in front, so offsets taken before the rotation keep their place and since() spans both files. A
+	file that is replaced or truncated with no new archive is a new boot and starts at 0."""
+	ARCHIVE = re.compile(r"\d{4}-\d\d-\d\d-\d+\.log(\.gz)?$")
+
 	def __init__(self, path):
 		self.path = path
+		self.reset()
+
+	def reset(self):
+		"""Forget the earlier boot's log (a deliberate restart)."""
+		self.ino, self.head, self.last, self.rolled = None, b"", 0, b""
+		self.known = self._archives()
+
+	def _archives(self):
+		try:
+			return {re.sub(r"\.gz$", "", n) for n in os.listdir(os.path.dirname(self.path) or ".") if self.ARCHIVE.match(n)}
+		except OSError:
+			return set()
+
+	def _archived(self, stem):
+		"""Content of a new archive; the gzip is written in the background, so wait for it to be whole."""
+		p, end = os.path.join(os.path.dirname(self.path) or ".", stem), time.time() + 20
+		while True:
+			try:
+				with gzip.open(p + ".gz") as f:
+					return f.read()
+			except (OSError, EOFError, zlib.error):
+				if time.time() > end:
+					try:
+						with open(p, "rb") as f:
+							return f.read()
+					except OSError:
+						return b""
+				time.sleep(0.5)
+
+	def _sync(self):
+		try:
+			st = os.stat(self.path)
+			with open(self.path, "rb") as f:
+				head = f.read(200)
+		except OSError:
+			return False
+		# the first bytes too: a deleted file's inode number is reused at once
+		if self.ino is not None and (st.st_ino != self.ino or st.st_size < self.last or not head.startswith(self.head)):
+			new = self._archives() - self.known
+			self.rolled = self.rolled + b"".join(self._archived(n) for n in sorted(new)) if new else b""
+			self.known |= new
+		self.ino, self.head, self.last = st.st_ino, head, st.st_size
+		return True
 
 	def size(self):
-		try:
-			return os.path.getsize(self.path)
-		except OSError:
-			return 0
+		return len(self.rolled) + self.last if self._sync() else 0
 
 	def since(self, off):
+		if not self._sync():
+			return []
 		try:
 			with open(self.path, "rb") as f:
-				f.seek(off)
-				return f.read().decode("utf-8", "replace").splitlines()
+				f.seek(max(0, off - len(self.rolled)))
+				return (self.rolled[off:] + f.read()).decode("utf-8", "replace").splitlines()
 		except OSError:
 			return []
 
@@ -244,8 +322,8 @@ class Server:
 		self.boots = getattr(self, "boots", 1)
 		logs = os.path.join(self.dir, "logs")
 		if os.path.exists(self.log.path):
-			import shutil
-			shutil.copy2(self.log.path, os.path.join(logs, f"qrun_boot{self.boots}.log"))
+			with open(os.path.join(logs, f"qrun_boot{self.boots}.log"), "w") as f:   # since(): a midnight rotation's part too
+				f.write("\n".join(self.log.since(0)) + "\n")
 		ran = []
 		for c in edits:
 			r = subprocess.run(["bash", "-c", c], cwd=self.dir, capture_output=True, text=True,
@@ -255,6 +333,7 @@ class Server:
 				so.write(f"$ (edit, server down) {c}\n{r.stdout}{r.stderr}\n")
 		# output to a file, never a pipe: the server's fifo feeder inherits the fds and holds a pipe open (r1118)
 		os.makedirs(logs, exist_ok=True)
+		self.log.reset()
 		with open(os.path.join(logs, "qrun_restart.out"), "a") as bf:
 			subprocess.run(["bash", SCRATCH, "boot", self.out], stdout=bf, stderr=subprocess.STDOUT,
 						   stdin=subprocess.DEVNULL)
@@ -371,17 +450,36 @@ class DriverClient:
 	def cmd(self, c):
 		self.run([{"cmd": c, "allow_fail": True}])
 
+	def begin_row(self):
+		"""Row start: respawn a dead player and zero its fall distance (a survival row's death or fall must not cascade
+        into the next row, generators-and-tests #58). Returns '' or why the player could not be brought back."""
+		r = self.run([{"respawn": True}], timeout=300.0)
+		err = r.get("error", "") if r.get("status") != "ok" else ""
+		return "" if "unknown step" in err else err   # a driver jar older than the respawn step
+
 	def do(self, arg):
 		steps = json.loads(arg)
 		steps = expand_do_macros(steps if isinstance(steps, list) else [steps])
 		walk = sum(int(s.get("walk", 0)) + int(s.get("after", 0)) for s in steps if isinstance(s, dict))
-		r = self.run(steps, timeout=300.0 + walk / 20.0)
+		reloads = sum(1 for s in steps if isinstance(s, dict) and "reload" in s)   # up to 4800 ticks each (Steps.Reload)
+		r = self.run(steps, timeout=300.0 + walk / 20.0 + 240.0 * reloads)
 		return r.get("error", "") if r.get("status") != "ok" else ""
 
 	def shot(self, path):
 		"""Pixels go only to the judgement folder (plan scratch_testing_expansion 0); returns the copied file."""
 		name = os.path.basename(path)[:-4]
-		r = self.run([{"capture": {"name": ""}}])
+		cap = {"name": ""}
+		if getattr(self, "shot_hide", None):
+			cap["hide"] = list(self.shot_hide)
+		steps = [{"capture": cap}]
+		if getattr(self, "shot_hover", None):
+			if isinstance(self.shot_hover, str):   # jei:<id>, an entry of JEI's ingredient list; effect:<n>, an effect icon
+				k, _, v = self.shot_hover.partition(":")
+				hover = {"jei": v} if k == "jei" else {"effect": int(v)}
+			else:
+				hover = {"anchor": "screen", "x": self.shot_hover[0], "y": self.shot_hover[1]}
+			steps = [{"hover": hover}, {"wait": 40}] + steps
+		r = self.run(steps)
 		raw = [f for f in r.get("files", []) if not f.endswith("__failed.png")]
 		if not raw or not self.judge:
 			return False
@@ -407,8 +505,13 @@ class DriverClient:
 				steps.append({"reload": True})
 				continue
 			shift = any(p.lower() == "shift" for p in parts[:-1])
-			steps.append({"press": self.XKEYS.get(parts[-1], parts[-1].lower()), "shift": shift})
-		self.run(steps)
+			steps.append({"press": self.key_name(parts[-1]), "shift": shift})
+		self.run(steps, timeout=300.0 + 240.0 * sum(1 for s in steps if "reload" in s))
+
+	@classmethod
+	def key_name(cls, k):
+		"""Driver name of an xdotool key; a key mapping's name (key.togglePerspective) keeps its case (#78)."""
+		return cls.XKEYS.get(k) or (k if "." in k else k.lower())
 
 	def click(self, x, y):
 		self.run([{"click": {"px": float(x), "py": float(y)}}])
@@ -447,6 +550,7 @@ def compare(n, op, m):
 #     (BENIGN_RECIPES): absent merequester / amfd, missing create_confectionery walls and design_decor aluminum boiler.
 #  3. ServerAdvancementManager `Parsing error loading custom advancement <ns>:recipes/...: Unknown item id` for the
 #     dramaticdoors and fulleng recipe advancements; the pack leaves every advancement out anyway.
+#  4. The trace of Quark's contributor-list download, refused offline (QUARK_OFFLINE), started by the first player join.
 # Our own namespaces are never matched, and any other unknown id keeps a line visible. Shell steps that grep a log
 # themselves are not covered: exclude the line in the row (rows files: `^(?!.*Error parsing recipe )`).
 BENIGN_RECIPES = {
@@ -471,9 +575,21 @@ BENIGN_BOOT = [
 ]
 
 
+# Lines a waitlog never matches (SQ-WGE-12): Forge's EventSubclassTransformer logs `Could not find
+# parent net/minecraft/client/...` ERRORs on every dedicated-server boot (GeckoLib and other client classes), so the
+# 340 waitlogs written `(... is at|Could not find) SECS` ended at once when their segment held a restart boot, and the
+# capture after them ran before the locate answered. A waitlog wants a command reply, never this transformer line.
+WAITLOG_NOISE = re.compile(r"EventSubclassTransformer/EVENTBUS\]: Could not find parent ")
+
+# Whole lines only: the exception line and frames of the network classes and Quark's own loader. An exception of another
+# kind, or with a message, stays visible.
+QUARK_OFFLINE = re.compile(r"(?:java\.net\.ConnectException: Connection refused|\s+at (?:java\.net|sun\.nio\.ch|sun\.net|"
+						   r"sun\.security\.ssl|vazkii\.quark\.base\.handler\.ContributorRewardHandler)[.$].*|\s+at java\.security\.AccessController\.doPrivileged\(.*)\s*$")
+
 def benign(line):
 	"""True for a known benign boot line (BENIGN_BOOT); reject-type checks skip it."""
-	return ("Error parsing recipe " in line or "custom advancement " in line) and any(r.search(line) for r in BENIGN_BOOT)
+	return (("Error parsing recipe " in line or "custom advancement " in line) and any(r.search(line) for r in BENIGN_BOOT)) \
+		or bool(QUARK_OFFLINE.match(line))
 
 
 VARS = {}
@@ -499,6 +615,7 @@ def watch_check(t):
 def run_row(t, row, res, checks=None):
 	"""Runs one row. checks: a list that gets one {step, arg, ok, detail} per check (the verdict file, TX-45); on a
     crash (qwatch.Crashed) the caller still has the checks made so far."""
+	boot0 = getattr(t, "boots", 1)
 	off = t.log.size()
 	fails, looks, shots = [], [], []
 	checks = [] if checks is None else checks
@@ -539,10 +656,36 @@ def run_row(t, row, res, checks=None):
 	if isinstance(drv, DriverClient):
 		drv.row = row["id"]
 		drv.judge = os.path.join(INST, "test_captures/judgement", "qrun_" + os.path.basename(os.path.normpath(res)))
+		why = drv.begin_row()
+		if why:
+			# a player the driver cannot respawn would fail every later row: stop the batch here
+			t.broken = "player dead: " + why
+			chk("respawn", "", False, t.broken, harness=True)
+			return {"result": "INCONCLUSIVE", "fails": fails, "looks": [], "shots": [], "title": row["title"],
+					"lines": 0, "at": time.strftime("%Y-%m-%d %H:%M:%S"), "started": t0, "ended": time.time()}
 	perf_mark(row["id"])
 	# a waitlog whose pattern an earlier waitlog of this row already matched waits for one more matching line, not the
 	# old one (judge-14, r1118 SQ-EF-01: the second "waitlog Task finished" hit the first Chunky task's line at once)
 	wl_seen = {}
+	if row.get("meta", {}).get("target"):
+		import qtarget
+		tid = row["meta"]["target"].split()[0]
+		at = qtarget.find(qtarget.seed_of(getattr(t, "out", "")), tid) if getattr(t, "out", "") else None
+		if at is None:
+			why = f"no stored place for {tid} in this seed (qtarget.py census)"
+			checks.append({"step": "target", "arg": tid, "ok": False, "detail": why})
+			return {"result": "INCONCLUSIVE", "fails": [why], "looks": [], "shots": [], "title": row["title"], "lines": 0,
+					"at": time.strftime("%Y-%m-%d %H:%M:%S"), "started": t0, "ended": time.time()}
+		VARS.update(TX=str(at[0]), TZ=str(at[1]), TDIM=at[2])
+		t.cmd(f"execute in {at[2]} run forceload add {at[0]} {at[1]}")
+	sided = sorted({w.partition(":")[0] for w, _, _ in row["steps"] if ":" in w})
+	if sided and not hasattr(t, "cli"):
+		# srv> / cli> and srv:expect lines name a side, and only a pair target has two (qrun.py pair, TX-30); a plain
+		# client or server run used to type them into the one game or crash on cmd(arg, side) (generators-and-tests #62)
+		why = f"HARNESS: {'/'.join(s + '>' for s in sided)} lines need a pair run (qrun.py pair OUT GAME BATCH RES)"
+		checks.append({"step": "pair", "arg": ",".join(sided), "ok": False, "detail": why, "harness": True})
+		return {"result": "INCONCLUSIVE", "fails": [why], "looks": [], "shots": [], "title": row["title"], "lines": 0,
+				"at": time.strftime("%Y-%m-%d %H:%M:%S"), "started": t0, "ended": time.time()}
 	pre, edits = [], []   # restart (A2): the segment before each restart; edit lines queued for the next restart
 	for word, arg, pace in row["steps"]:
 		watch_check(t)
@@ -617,7 +760,7 @@ def run_row(t, row, res, checks=None):
 			pat, secs = (parts[0], float(parts[1])) if len(parts) == 2 and parts[1].isdigit() else (arg, 120.0)
 			rx, end, ok = re.compile(pat), time.time() + secs, True
 			need = wl_seen.get((side, pat), 0)
-			while (got := sum(1 for l in since(off, side) if rx.search(l))) <= need:
+			while (got := sum(1 for l in since(off, side) if rx.search(l) and not WAITLOG_NOISE.search(l))) <= need:
 				if time.time() > end:
 					ok = False
 					break
@@ -630,6 +773,12 @@ def run_row(t, row, res, checks=None):
 		elif word == "look":
 			looks.append(arg)
 		elif word == "shot":
+			# `shot NAME [hide=hud,hand,crosshair] [hover=x,y|jei:ID|effect:N]`: hide goes to the driver's capture step (client_capture.md 2.3)
+			arg, _, opt = arg.partition(" ")
+			opts = dict(o.split("=", 1) for o in opt.split() if "=" in o)
+			t.shot_hide = [h for h in opts.get("hide", "").split(",") if h]
+			hv = opts.get("hover")
+			t.shot_hover = None if not hv else hv if hv.startswith(("jei:", "effect:")) else [float(v) for v in hv.split(",")]
 			p = os.path.join(res, "shots", f"{row['id']}_{arg}.png")
 			os.makedirs(os.path.dirname(p), exist_ok=True)
 			got = t.shot(p)
@@ -655,8 +804,11 @@ def run_row(t, row, res, checks=None):
 	time.sleep(float(os.environ.get("QRUN_SETTLE", "2")))   # log flush before the checks; the offline tests use less
 	watch_check(t)
 	segs, wholes = {"": pre + t.log.since(off)}, {}
+	boot, last_boot = boot0, getattr(t, "boots", 1)
 	for word, arg, _ in row["steps"]:
 		side, _, word = word.rpartition(":")
+		if word == "restart":
+			boot += 1
 		if side not in segs:
 			segs[side] = since(off, side)
 		seg = segs[side]
@@ -684,9 +836,11 @@ def run_row(t, row, res, checks=None):
 			if kjs:
 				src = t.kjs.since(0, side) if side else t.kjs.since(0)
 			else:
-				if side not in wholes:
-					wholes[side] = since(0, side)
-				src = wholes[side]
+				key = (side, min(boot, last_boot))
+				if key not in wholes:   # a check written before a restart reads the boot it was written for
+					old = os.path.join(t.dir, "logs", f"qrun_boot{boot}.log") if boot < last_boot else ""
+					wholes[key] = Log(old).since(0) if old else since(0, side)
+				src = wholes[key]
 			name = "KubeJS log" if kjs else "boot log"
 			hit = [l for l in src if re.search(arg, l) and (word.endswith("expect") or not benign(l))]
 			if word.endswith("expect"):
@@ -713,6 +867,16 @@ def run_row(t, row, res, checks=None):
 		result = "FAIL" if fails else ("LOOK" if looks or shots else "PASS")
 	return {"result": result, "fails": fails, "looks": looks, "shots": shots, "title": row["title"],
 			"at": time.strftime("%Y-%m-%d %H:%M:%S"), "lines": len(segs[""]), "started": t0, "ended": time.time()}
+
+
+def record_edit(path, section, key, value):
+	"""A config edit inside a scratch OUT/srv is listed in OUT/config_edits.csv, so a mod-set switch keeps it (qmodset.py)."""
+	ab = os.path.abspath(path)
+	m = re.match(r"(.*)/srv/((?:config|defaultconfigs)/.+)$", ab)
+	if not m or not os.path.exists(os.path.join(m.group(1), "srv")):
+		return
+	with open(os.path.join(m.group(1), "config_edits.csv"), "a", newline="") as f:
+		csv.writer(f, lineterminator="\n").writerow([m.group(2), section, key, value])
 
 
 def load_vars(res):
@@ -755,6 +919,7 @@ def main():
 		sys.exit((qverdict.main_judge if a[0] == "judge" else qverdict.main_table)(a[1:]))
 	if a[0] == "toml":
 		path, section, key, value = a[1:5]
+		record_edit(path, section, key, value)
 		lines = open(path).read().splitlines()
 		if section in ("", "-"):
 			# a top-level key (before the first [section]; r1118 follow-up, generators-and-tests #25)
@@ -986,7 +1151,15 @@ def run_batch(a, mode, t=None):
 	target, batch, res = a[1], a[2], a[3]
 	opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d  # noqa: E731
 	only = set(opt("--rows").split(",")) if "--rows" in a else None
+	if "--family" in a or "--feature" in a:
+		# test families (qfamily.py): the rows whose @family matches the path or glob and that carry the feature
+		import qfamily
+		hit = {r["id"] for r in parse(batch, errors=[]) if qfamily.row_matches(r["meta"], opt("--family"), opt("--feature"))}
+		only = hit if only is None else only & hit
+	if "--rows" in a and not any(picked(r["id"], only) for r in parse(batch, errors=[])):
+		sys.exit(f"qrun: no row of {batch} matches --rows {opt('--rows')}; nothing run")
 	start = opt("--from")
+	setup_only = set(opt("--setup", "").split(",")) - {""}
 	sections = set(opt("--section").split(",")) if "--section" in a else None
 	tiers = set(opt("--tier").split(",")) if "--tier" in a else None
 	tier_of = {}
@@ -1098,14 +1271,18 @@ def run_batch(a, mode, t=None):
 		results[row["id"]] = r
 		write_results(res, results)
 		import qverdict
-		qverdict.write(res, row, r, checks, batch, mode, crash, stamps)
+		if row["id"] in setup_only:
+			r["setup"] = True   # run only for another row's sake: no verdict of its own
+			write_results(res, results)
+		else:
+			qverdict.write(res, row, r, checks, batch, mode, crash, stamps)
 		with open(vp, "w") as f:
 			json.dump(VARS, f, indent=1)
 		print(r["result"], "; ".join(r["fails"])[:200])
 		if row["id"] in fl_release and not crash:
 			fl_sent += qforceload.send(t, fl_release[row["id"]], sub)
 		if getattr(t, "broken", None):
-			print(f"ABORT: restart failed ({t.broken})")
+			print(f"ABORT: {t.broken if t.broken.startswith('player dead') else f'restart failed ({t.broken})'}")
 			break
 		if crash:
 			print(f"  evidence: {os.path.join(res, crash['evidence_dir'])}")

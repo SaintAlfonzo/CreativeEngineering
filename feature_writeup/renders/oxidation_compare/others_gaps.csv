@@ -1,0 +1,11 @@
+block,view,aged,textures,no upstream aged sprite (new model)
+create:copper_backtank,item,0,1,create:block/copper_backtank
+create:copper_shingles,item,0,2,create:block/copper/copper_roof_top create:block/copper/copper_shingles
+create:copper_tiles,item,0,2,create:block/copper/copper_roof_top create:block/copper/copper_tiles
+create:exposed_copper_shingles,item,0,2,create:block/copper/exposed_copper_roof_top create:block/copper/exposed_copper_shingles
+create:exposed_copper_tiles,item,0,2,create:block/copper/exposed_copper_roof_top create:block/copper/exposed_copper_tiles
+create:oxidized_copper_shingles,item,0,2,create:block/copper/oxidized_copper_roof_top create:block/copper/oxidized_copper_shingles
+create:oxidized_copper_tiles,item,0,2,create:block/copper/oxidized_copper_roof_top create:block/copper/oxidized_copper_tiles
+create:steam_whistle,item,2,3,create:block/whistle
+create:weathered_copper_shingles,item,0,2,create:block/copper/weathered_copper_roof_top create:block/copper/weathered_copper_shingles
+create:weathered_copper_tiles,item,0,2,create:block/copper/weathered_copper_roof_top create:block/copper/weathered_copper_tiles

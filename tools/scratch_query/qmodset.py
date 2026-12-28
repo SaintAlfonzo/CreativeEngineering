@@ -29,7 +29,9 @@ Manifest fields (TOML; every field optional):
     config         pack (default) | source | empty (config/ and defaultconfigs/ empty: every jar writes its defaults) |
                    release (git archive of release_commit)
     release_commit the commit kubejs / config = release read (default 40ed32be, the 1.2.02 release)
-    upstream       pack (default: the pack's *_upstream donor folders) | source | none;  noupstream = ["name", ...]
+    upstream       pack (default: the pack's *_upstream donor folders) | source | none | legacy (the merged upstream/ plus
+                   the per-mod NAME_upstream folders release jars before the merge read, LEGACY_UPSTREAM);
+                   noupstream = ["name", ...]
     copy           [["repo path", "srv path"], ...] copied in after the build
     forbid         ["regex", ...]: a jar name in srv/mods matching one fails the build
     require        ["glob" or "@group", ...]: each must match a jar after the pick, else the build fails (a chain jar
@@ -73,11 +75,20 @@ PREP = Path(os.environ.get('QDRIVE_PREP', HERE / 'prep_srv.sh'))
 SETUP = Path(os.environ.get('QMODSET_SETUP', INST / 'tools/creative_labels_test/scratch_server.sh'))
 PORT = Path(os.environ.get('QMODSET_PORT', INST.parent / 'CEPortTesting'))
 DEPLOY = Path(os.environ.get('QMODSET_DEPLOY', INST / 'deploy/latest'))
+# Per-mod donor folders the jars before the merged upstream/ (releases #5) read, named in their load errors (r1222s2
+# PF-43, deployed 1.3.0): folder -> jar name prefixes in the instance's upstream/.
+LEGACY_UPSTREAM = {
+	'blockheads_upstream': ('farmingforblockheads',), 'enders_upstream': ('endersdelight',),
+	'goldenfood_upstream': ('goldenfood',), 'largemeals_upstream': ('largemeals',), 'miners_upstream': ('miners_delight',),
+	'oceanic_upstream': ('oceanic_delight',), 'roll_upstream': ('roll_delight',), 'tempad_upstream': ('tempad',),
+	'vinery_upstream': ('letsdo-vinery',), 'rustic_upstream': ('rusticdelight',), 'viaromana_upstream': ('via_romana',),
+}
+
 FIELDS = ('description', 'extends', 'source', 'swap', 'group', 'kubejs', 'config', 'release_commit', 'upstream',
 		  'noupstream', 'copy', 'forbid', 'require', 'unlisted_ok', 'dev_keep', 'default', 'groups', 'variants')
 OPTIONS = ('kubejs', 'config', 'upstream', 'noupstream')
 POLICY = {'source': ('pack', 'ceporttesting', 'deploy'), 'kubejs': ('pack', 'source', 'probes', 'release'),
-		  'config': ('pack', 'source', 'empty', 'release'), 'upstream': ('pack', 'source', 'none')}
+		  'config': ('pack', 'source', 'empty', 'release'), 'upstream': ('pack', 'source', 'none', 'legacy')}
 
 
 def manifests():
@@ -354,7 +365,7 @@ def pick(out, m, r, src, text=''):
 			if fnmatch.fnmatchcase(j.name, gl):
 				j.unlink()
 				log.append('dropped: %s' % j.name)
-	# a require glob the spec drops on purpose (-GLOB) is not missing (r1120nv: port_chain chain -creativecalendar-*.jar)
+	# a require glob the spec drops on purpose (-GLOB) is not missing (r1120nv: port_chain chain -creativeatmosphere-*.jar)
 	missing = [gl for gl in r.get('require', []) if gl not in r['drop']
 		and not any(fnmatch.fnmatchcase(j.name, gl) for j in mods.glob('*.jar'))]
 	if missing:
@@ -431,6 +442,33 @@ def trees(out, m):
 					log.append('donor folder left out: %s' % u.name)
 					continue
 				(srv / u.name).symlink_to(u)
+		# One merged upstream/ folder (releases #5), hard-linked by scratch_server.sh setup: take the jars
+		# out there ("goldenfood_upstream" or "goldenfood": every jar with goldenfood in its name) and stop the game from
+		# downloading them again (DonorJars nofetch), else a "donor missing" row boots.
+		gone = [j for j in sorted((srv / 'upstream').glob('*.jar')) if up == 'none' or any(
+			n == 'upstream' or n.removesuffix('_upstream') in j.name for n in m.get('noupstream', []))]
+		for j in gone:
+			j.unlink()
+		if gone:
+			log.append('donor jars left out: %s' % ', '.join(j.name for j in gone))
+			if m.get('noupstream'):
+				with open(srv / 'user_jvm_args.txt', 'a') as f:
+					f.write('-Dcreativeengineering.donorjars.nofetch=true\n')
+		if up == 'legacy':
+			made = []
+			for name, prefixes in LEGACY_UPSTREAM.items():
+				jars = [j for j in sorted((INST / 'upstream').glob('*.jar')) if j.name.startswith(prefixes)]
+				if not jars:
+					continue
+				d = srv / name
+				if d.is_symlink():
+					d.unlink()
+				d.mkdir(exist_ok=True)
+				for j in jars:
+					if not (d / j.name).exists():
+						(d / j.name).symlink_to(j)
+				made.append(name)
+			log.append('legacy donor folders: %s' % ', '.join(made))
 		log.append('donor folders: %s' % up)
 	for a, b in m.get('copy', []):
 		s, d = INST / a, srv / b
@@ -460,10 +498,17 @@ def switch(out, spec_text, env=None):
 		moved.append('kubejs')
 	if spec['name'] == 'pack' or m.get('config', 'pack') != 'pack':
 		moved += ['config', 'defaultconfigs']
+	old_cfg = tmp / 'old'
+	if 'config' in moved:
+		old_cfg.mkdir()
+		for d in ('config', 'defaultconfigs'):
+			if (srv / d).exists():
+				shutil.copytree(srv / d, old_cfg / d, symlinks=True)
 	for d in moved:
 		shutil.rmtree(srv / d, ignore_errors=True)
 		if (new / d).exists():
 			shutil.move(str(new / d), str(srv / d))
+	kept = keep_edits(out, srv, old_cfg) if 'config' in moved else []
 	for l in srv.glob('*_upstream'):
 		if l.is_symlink():
 			l.unlink()
@@ -476,7 +521,31 @@ def switch(out, spec_text, env=None):
 			shutil.move(str(tmp / f), str(out / f))
 	shutil.rmtree(tmp, ignore_errors=True)
 	return ['modset switch %s: %s replaced (%d jars), world kept' % (spec_text, ', '.join(moved),
-																	   len(list((srv / 'mods').glob('*.jar'))))]
+																	   len(list((srv / 'mods').glob('*.jar'))))] + kept
+
+
+def keep_edits(out, srv, old):
+	"""A mod-set switch that replaces the config folders keeps the test's own edits (OUT/config_edits.csv, written by
+	`qrun.py toml`; generators-and-tests #52): a file the new set has too gets the edit again, a file only the old set has
+	is copied over, and the edited value is the last one written."""
+	import csv
+	path = Path(out) / 'config_edits.csv'
+	if not path.exists():
+		return []
+	log, last, whole = [], {}, set()
+	for f, section, key, value in csv.reader(path.open()):
+		last[f, section, key] = value
+	for (f, section, key), value in last.items():
+		if (srv / f).exists() and f not in whole:
+			subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'qrun.py'), 'toml', str(srv / f), section, key,
+							value], capture_output=True)
+			log.append('config edit kept: %s [%s] %s = %s' % (f, section, key, value))
+		elif f not in whole and (old / f).exists():
+			whole.add(f)
+			(srv / f).parent.mkdir(parents=True, exist_ok=True)
+			shutil.copy2(old / f, srv / f)
+			log.append('edited config kept: %s' % f)
+	return log
 
 
 def main(argv):

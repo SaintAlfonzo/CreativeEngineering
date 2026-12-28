@@ -1,0 +1,114 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224: client row that needs a normal world and so its own launch.
+
+@@section 1
+@@title r1224 client own launch: river and beach season tint (TODO `seasons #3`)
+@@family client/world/worldgen
+@@feature weather
+@@jars creativeatmosphere
+@@phase client
+@@date 2026-12-23
+@@reviewed 2026-12-23
+
+## CQ-WE-39 | River and beach grass takes the season tint of the land beside it (seasons #3)
+@family client/world/worldgen
+@group client own launch (`--world-src` a seed 8675309 normal world, like r1218 client_end.sh `dh` but with `--drop "DistantHorizons*"`)
+@client true
+@commands a normal world (seed 8675309); the river nearest to a plains and the one nearest to a desert, from above, in MID_SUMMER and MID_AUTUMN
+@pass LOOK seasons #3: beside plains the river bank grass has the same tint as the plains grass in both seasons, no line at the biome border; beside a desert the river bank does not change between the two seasons
+@fails SeasonTint.wrap, mixin/SeasonTintMixin (a `SeasonTint` HookFaults line in the log); Serene Seasons itself: plains tint must change between the seasons
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamemode spectator @s
+> time set noon
+> weather clear
+> locate biome minecraft:plains
+waitlog nearest minecraft:plains is at 300
+capture PL is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {PL1} 63 {PL3} run locate biome minecraft:river
+waitlog nearest minecraft:river is at 300
+capture PLR nearest minecraft:river is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> tp @s {PLR1} 130 {PLR3} 0 70
+do {"wait": "chunks"}
+> season set MID_SUMMER
+do {"wait": 40}
+do {"wait": "chunks"}
+do {"wait": 60}
+shot plains_mid_summer hide=hud,hand,crosshair
+> season set MID_AUTUMN
+do {"wait": 40}
+do {"wait": 60}
+shot plains_mid_autumn hide=hud,hand,crosshair
+> locate biome minecraft:desert
+waitlog nearest minecraft:desert is at 300
+capture DS is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {DS1} 63 {DS3} run locate biome minecraft:river
+waitlog nearest minecraft:river is at 300
+capture DSR nearest minecraft:river is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> tp @s {DSR1} 130 {DSR3} 0 70
+do {"wait": "chunks"}
+> season set MID_SUMMER
+do {"wait": 40}
+do {"wait": "chunks"}
+do {"wait": 60}
+shot desert_mid_summer hide=hud,hand,crosshair
+> season set MID_AUTUMN
+do {"wait": 40}
+do {"wait": 60}
+shot desert_mid_autumn hide=hud,hand,crosshair
+> execute positioned 3000 63 0 run locate biome minecraft:desert
+waitlog nearest minecraft:desert is at 300
+capture DS2 is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {DS21} 63 {DS23} run locate biome minecraft:river
+waitlog nearest minecraft:river is at 300
+capture DSR2 nearest minecraft:river is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> tp @s {DSR21} 130 {DSR23} 0 70
+do {"wait": "chunks"}
+> season set MID_SUMMER
+do {"wait": 40}
+do {"wait": "chunks"}
+do {"wait": 60}
+shot desert2_mid_summer hide=hud,hand,crosshair
+> season set MID_AUTUMN
+do {"wait": 40}
+do {"wait": 60}
+shot desert2_mid_autumn hide=hud,hand,crosshair
+> execute positioned -4000 63 3000 run locate biome minecraft:desert
+waitlog nearest minecraft:desert is at 300
+capture DS3 is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {DS31} 63 {DS33} run locate biome minecraft:river
+waitlog nearest minecraft:river is at 300
+capture DSR3 nearest minecraft:river is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> tp @s {DSR31} 130 {DSR33} 0 70
+do {"wait": "chunks"}
+> season set MID_SUMMER
+do {"wait": 40}
+do {"wait": "chunks"}
+do {"wait": 60}
+shot desert3_mid_summer hide=hud,hand,crosshair
+> season set MID_AUTUMN
+do {"wait": 40}
+do {"wait": 60}
+shot desert3_mid_autumn hide=hud,hand,crosshair
+> execute positioned 0 63 -5000 run locate biome minecraft:desert
+waitlog nearest minecraft:desert is at 300
+capture DS4 is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {DS41} 63 {DS43} run locate biome minecraft:river
+waitlog nearest minecraft:river is at 300
+capture DSR4 nearest minecraft:river is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> tp @s {DSR41} 130 {DSR43} 0 70
+do {"wait": "chunks"}
+> season set MID_SUMMER
+do {"wait": 40}
+do {"wait": "chunks"}
+do {"wait": 60}
+shot desert4_mid_summer hide=hud,hand,crosshair
+> season set MID_AUTUMN
+do {"wait": 40}
+do {"wait": 60}
+shot desert4_mid_autumn hide=hud,hand,crosshair
+bootreject SeasonTint.*(disabled|failed|Exception)
+> season set MID_SUMMER
+> gamemode creative @s
+do {"macro": "clean_shot_end"}
+look plains_mid_summer and plains_mid_autumn: river bank grass the same tint as the plains beside it, both changed with the season; desert*_ (four candidate deserts, each with its nearest river): in the pairs whose river bank borders desert, the bank the same in both shots; pairs without such a border do not count; say which pair was judged, or that none shows the border

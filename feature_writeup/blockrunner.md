@@ -2,21 +2,13 @@
 
 Test prefix **BR-** · Last updated **2026-11-15** · Overall status **DEPLOYED (2026-09-27 16:45; live in every pack release since, 1.0.9 on 2026-10-19), in-game tests pending**
 
+> **Code moved (2026-12-06, row `creative-split #1`):** the surface, pass-through, sinking and layer code described below is
+> in Creative Atmosphere (`development/creativeAtmosphere/.../creativeatmosphere/surface/`, config
+> `creativeatmosphere-common.toml` `[surface]`, scripts `kubejs/data/creativeatmosphere/kubejs/tags/`), not Creative Compat; see
+> [creative_elements.md](creative_elements.md) and [agent_notes/creative-elements-split.md](agent_notes/creative-elements-split.md). Older
+> mentions of Creative Compat paths below are history. Deep snow (BR-97 to BR-108) is plan_cold_sweat.md section 6.
+
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=e2c392cfa234 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 1, In Progress 1, Testing 5), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `gameplay/blockrunner #14` | Planned |  | Ash: investigate past ash changes and burning; one ash family with a 9-ash Ash Block |
-| `gameplay/blockrunner #5` | In Progress | S C P T | Speed blocks on BlockRunner tiers |
-| `gameplay/blockrunner #7` | Testing | C P | Sinking: no bump between sunken blocks, items on top |
-| `gameplay/blockrunner #8` | Testing | C P | Visceral Heap flesh walk speeds |
-| `gameplay/blockrunner #9` | Testing | C P | Jello blocks behave like honey (jump factor, not bounce) |
-| `gameplay/blockrunner #10` | Testing | S+ C P T | Pass-through blocks: walk-through and fall-through speed |
-| `gameplay/blockrunner #13` | Testing | C | Layer blocks: dust and fodder layers stand, sink and slow the same at every layer count; layer audit |
-<!-- generated:status_index end open_work -->
 
 Every block you walk on belongs to at most one speed tier (asphalt 1.50 down to very sticky 0.45).
 BlockRunner applies the speed and KubeJS fills the tiers. Creative Common adds what a block tag can't express:
@@ -32,7 +24,7 @@ the block you're looking at.
 | Sticky tier checks facing | Creative Common mixin | Mixin applies (log 2026-09-26); behavior untested |
 | Visual sinking (camera + models) | Creative Common mixins | Both mixins apply (log 2026-09-26); behavior untested |
 | Framed / copycat blocks sink like their newest camo | Creative Common (`SinkingRender`) | In game since the 14:49 restart (13:12 jar); untested |
-| Sinking follows the block holding the feet (no pop between sunken blocks), even depth on honey/mud, items lie on top | Creative Compat (`SinkingRender`), tag `#creativecompat:sinking_hides_items` | Built 2026-11-10, not installed (game open); BR-53..56 |
+| Sinking follows the block holding the feet (no pop between sunken blocks), even depth on honey/mud, items lie on top | Creative Compat (`SinkingRender`), tag `#creativeatmosphere:sinking_hides_items` | Built 2026-11-10, not installed (game open); BR-53..56 |
 | Visceral Heap flesh: flesh spongy, porous flesh very sticky with honey's jump | KubeJS tags + `block_properties.js` | Built 2026-11-10 (Common rebuilt for the `porous_flesh` dict key); BR-57 |
 | Every surface setting in one `[surface]` config section: per-tier speeds, sticky, camouflage, sinking, wthit | Creative Common (`SurfaceTier`, `SurfaceSpeeds`, `BlockRunnerSpeedConfigMixin`) | Working in game: the mixin applies and the log has `[surface] 26 tier speeds applied` (15:21). The old `[block_sinking]`/`[camouflage_speed]` sections were dropped on first load; they held the defaults, so nothing was lost. The trimmed `blockrunner.json` was put in place at 16:45, so it needs a restart |
 | WTHIT "Run Speed" line on the looked-at block | Creative Common WTHIT plugin (`WthitRunSpeed`, `RunSpeed`, `StuckInBlock`), `[surface.wthit]` | First version loaded in game (plugin initialized 14:50, no errors). The second version (hideUntyped, passable blocks, thin layers, inside slowdowns, own speed) is headless-tested 31/31 and was deployed at 16:45, so it needs a restart |
@@ -116,13 +108,13 @@ blocks that carry no tags (see 6). Tiers are listed fastest first; `[surface.spe
 | `natural_path` | 1.15 | 135 | Trodden ground | dirt path, coarse dirt, gravel, IE slag gravel, raked gravel, every cobblestone family incl. Botania metamorphic cobble, ballast, rocky dirt, dense grit |
 | `wood` | 1.10 | 863 | Wood | planks, logs, stripped wood, wooden slabs/stairs, wooden fences, fence gates and trapdoors, vanilla scaffolding, IE treated wood, Quark vertical planks/hollow logs/crates, bamboo, Architect's Palette boards, Decorative Blocks beams and palisades, drawer trims, food crates, log piles, timber frames |
 | `natural_smooth` | 1.05 | 657 | Raw rock | stone, deepslate, tuff, calcite, terracotta, every ore (`#forge:ores`), obsidian, amethyst and budding amethyst, bone blocks, bedrock, Quark jasper/limestone/corundum, Create asurine, D&D gabbro, Botania livingrock, AE2 sky stone, Twigs schist/rhyolite/bloodstone, geode crystal blocks |
-| `machinery` | 1.00 | 1178 | Machines, logic and electronics | Create, D&D, Create addons, IE, IP, PneumaticCraft, AE2, ComputerCraft and peripherals, pipes, belts, casings, tanks, gates, SecurityCraft devices, pistons, hoppers, observers, redstone lamp, Quark magnets and pipes, the rest of Power Grid, Biomancy's machines |
+| `machinery` | 1.00 | 1178 | Machines, logic and electronics | Create, D&D, Create addons, IE, IP, PneumaticCraft, AE2, ComputerCraft and peripherals, pipes, belts, casings, tanks, gates, SecurityCraft devices, pistons, hoppers, observers, redstone lamp, Quark magnets and pipes, the rest of Power Grid, Biomancy's machines, the item hatch, Vibrant Vaults' item vaults and shipping containers (like Create's vault) |
 | `functional` | 1.00 | 1473 | Workstations and magic or utility blocks | crafting tables, furnaces, smokers, anvils, cauldrons, stoves, ovens, cooking pots, kegs, Botania apothecaries, pools and spreaders, waystones, Botany Pots, Lightman's Currency traders, Supplementaries, Blocky Siege weapons, beacon, spawner, TNT, campfires, every door not in camouflage or another 1.00 tier (Dramatic Doors, vanilla, Everything is Copper, Biomancy) |
 | `decorative` | 1.00 | 1498 | Decor with no walk material of its own | trim, girders, supports, vents, lamps, statues, headstones, coin piles, Architect's Palette nubs and lamps, davebuildingmod signs and vanta/ultra blocks, bars, chains, ladders, lanterns, candles, glass panes, lightning rod, Everything is Copper buttons, Biomancy's flesh blocks and membranes (no flesh ruling yet), what is left of the decor and food mods |
 | `furniture` | 1.00 | 1980 | Furniture and storage | Handcrafted, Fantasy Furniture, redeco, Another Furniture, Storage Delight, Storage Drawers, cabinets, chests, barrels, shulker boxes, bookshelves, Every Compat furniture, backpacks |
 | `flora` | 1.00 | 92 | Plants you can stand on | cactus, chorus plant, big dripleaf, cocoa, Botania floating flowers, mushroom colonies, Neapolitan fronds and beanstalks, sea pickles |
 | `camouflage` | 1.00* | 169 | Blocks that copy another block's look | all FramedBlocks (minus the framing saw and item frames), all Copycats+, Create copycat panel/step. *Uses the camo's speed instead, see 3.3 |
-| `glass` | 1.00 | 222 | Glass | `#forge:glass`, tinted glass, Quark/Create:Framed framed glass, AE2 quartz glass, IE insulating/slag glass, Crystal Clear glass casings, panzerglass, Create windows, glass trapdoors, sea lantern, crystallized honey, all of Create: Framed (glass doors and panes too) |
+| `glass` | 1.00 | 222 | Glass | `#forge:glass`, tinted glass, Quark/Create:Framed framed glass, AE2 quartz glass, IE insulating/slag glass, Crystal Clear glass casings, panzerglass, Create windows, the industrial iron window and pane, glass trapdoors, sea lantern, crystallized honey, all of Create: Framed (glass doors and panes too) |
 | `dirt` | 1.00 | 26 | Leftover `#minecraft:dirt` (added last) | grass block, dirt, rooted dirt, Botania grasses and enchanted soil, FD rich soil, dirt/grass/loam slabs |
 | `natural_rough` | 0.92 | 98 | Rough, crumbly ground | podzol, mycelium, nylium, netherrack, basalt, coral blocks, raw ore blocks, ancient debris, coal/charcoal/coke blocks, glowstone, mangrove roots, IW and Twigs silt, compost, magma block, soul soil |
 | `soft` | 0.88 | 506 | Soft and fibrous | wool, sponge, hay, target, moss, mushroom blocks, sculk (not vein), every bed, pet beds, froglights, petal blocks, D&D velvet and padded rubber, padded and cardboard blocks, sacks/bags/bales, honeycomb and paraffin wax blocks, thatch |
@@ -155,9 +147,9 @@ tier first, or add a `"namespace:block": 1.2` key to the json (block-id keys alw
   their camo unless `[surface.camouflage] copyCamo = false` (then the flat 1.00 camouflage tier).
 
 **Helper tags** (pack-owned, read by Creative Common):
-- `#creativecompat:sinking` = soft + dust + spongy + very_sticky
-- `#creativecompat:blockrunner_face_up` = sticky
-- `#creativecompat:camo_speed` = camouflage
+- `#creativeatmosphere:sinking` = soft + dust + spongy + very_sticky
+- `#creativeatmosphere:blockrunner_face_up` = sticky
+- `#creativeatmosphere:camo_speed` = camouflage
 
 ## 3. What the pack changes
 
@@ -214,7 +206,7 @@ would slow you too.
   another mixin's method from a higher priority) and `require = 0`: if a BlockRunner update renames
   the method, this silently stops instead of crashing the game.
 - **Rule:** [StickyFacing](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/surface/StickyFacing.java)
-  applies to blocks in `#creativecompat:blockrunner_face_up`. If the block has a `facing`
+  applies to blocks in `#creativeatmosphere:blockrunner_face_up`. If the block has a `facing`
   property it must be `up`. If it has a piston `type` property it must be `sticky`, since vanilla and
   Create piston heads are shared by plain and sticky pistons. Otherwise BlockRunner's modifier is removed.
 - **Result:** a sticky piston facing up slows you (0.65); sideways or down it doesn't. An extended
@@ -227,10 +219,12 @@ would slow you too.
 ### 3.3 Camouflage walks like its camo (Creative Common)
 
 With `[surface.camouflage] copyCamo = true`, a framed or copycat block walks like the block it's
-disguised as: framed concrete runs like concrete, framed honey drags like honey.
+disguised as: framed concrete runs like concrete, framed clay drags like clay. FramedBlocks takes only
+solid-render blocks or `#framedblocks:frameable` (glass, ice, leaves) as camo, so honey and slime never go in a frame
+(`blockrunner #37`).
 
 - **Speed:** [CamoSpeed](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/surface/CamoSpeed.java)
-  runs from the same hook as 3.2. On a `#creativecompat:camo_speed` block it reads the camo and
+  runs from the same hook as 3.2. On a `#creativeatmosphere:camo_speed` block it reads the camo and
   swaps BlockRunner's modifier for the one the camo block's own tier gives (same UUID, same formula).
   It keeps the flat tier for an empty frame, a frame disguised as another frame, or while flying.
 - **Reading the camo:** FramedBlocks via `FramedBlockEntity#getCamo()` (double blocks: `getCamo()` /
@@ -270,7 +264,7 @@ disguised as: framed concrete runs like concrete, framed honey drags like honey.
 Soul sand's real sink is a lower collision box. That was rejected here (see 4), so the sink is visual
 only: collision, hitboxes, movement, mob AI and spawning are untouched.
 
-- **Where:** entities standing on the top face of a *full* block in `#creativecompat:sinking`
+- **Where:** entities standing on the top face of a *full* block in `#creativeatmosphere:sinking`
   (soft, dust, spongy, very_sticky). Slabs, sensors and carpets on top don't sink. Surface layers (3.11; sand, ash,
   salt, sawdust, fodder) sink the same depth at every layer count, measured from the layer's top (since 2026-11-18;
   before, only an 8-layer sand pile sank). Leaf piles, bamboo leaves and snow layers don't.
@@ -285,7 +279,7 @@ only: collision, hitboxes, movement, mob AI and spawning are untouched.
   was never changed; stepping up onto a block from a real-sink block (honey, mud, soul sand) is vanilla step-up and
   stays, but the camera no longer moves for it.
 - **Dropped items (2026-11-10):** by default an item lies on top of a sinking block at its real height, so
-  ItemPhysic's flat items stay visible on the texture. Blocks in `#creativecompat:sinking_hides_items` (set in
+  ItemPhysic's flat items stay visible on the texture. Blocks in `#creativeatmosphere:sinking_hides_items` (set in
   `blocktags.js`, empty for now) swallow items: the item sinks like any other entity. For a framed block the
   frame or its camo can be in the tag.
 - **Blending:** [SinkingRender](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/surface/SinkingRender.java)
@@ -437,7 +431,7 @@ counts as being inside it. A full block never does that, so
 runs from `InsideBlocksMixin` (was `WallSlideMixin`) at the end of `Entity#checkInsideBlocks`, the same point honey's slide runs, and checks
 the blocks touching the entity's sides.
 
-- **Blocks:** `#creativecompat:wall_slide` in `blocktags.js` (reloadable). Now: porous flesh, Alex's Mobs Banana Slug Slime
+- **Blocks:** `#creativeatmosphere:wall_slide` in `blocktags.js` (reloadable). Now: porous flesh, Alex's Mobs Banana Slug Slime
   Block (added 2026-11-10 from the survey; the slide replaces its own x0.8 drag while you touch its side). Honey and Fruits Delight
   jelly blocks (they extend HoneyBlock) already slide and are skipped.
 - **Numbers are honey's:** falling faster than 0.08 b/tick, off the ground, feet below the block's top -> throttled to
@@ -467,22 +461,26 @@ the blocks touching the entity's sides.
 ### 3.10 Pass-through blocks: walking and falling through plants and webs (Creative Compat, 2026-11-15)
 
 Status: **built, untested** (Creative Compat and Creative Devtools 1.0.0, build/libs 2026-11-15 00:40, not
-installed; the rework of [plan_post_scratch_1115b.md](plan_post_scratch_1115b.md) (4 / 6 neighbors, baked counts,
+installed; the rework of [plan_post_scratch_1115b.md](old_plans_need_execute/plan_post_scratch_1115b.md) (4 / 6 neighbors, baked counts,
 layer tier, stall break) built 15:42, not installed). Plan, rulings and per-phase deviations:
-[plan_passthrough.md](plan_passthrough.md) ("Execution status").
+[plan_passthrough.md](plans_archive/plan_passthrough.md) ("Execution status").
 TODO `gameplay/blockrunner #10`. Tests BR-67 to BR-88; scratch rows SQ-PTH-01 to -28, CQ-PTH-01 to -05.
 
 BlockRunner (3.1 to 3.8) only reads the block **under** your feet, so a block with no collision (crops, grass, ropes,
 webs, leaf piles) never had a speed. This system covers every block you stand **in**: how fast you walk through it
 (horizontal) and fall through it (vertical).
 
-**Model.** A tier is a block tag `creativecompat:passthrough/<tier>` (filled in Compat's
+**Model.** A tier is a block tag `creativeatmosphere:passthrough/<tier>` (filled in Compat's
 `kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js`, one tier per block, `t.overlaps` checked) plus a config
 table `[surface.passthrough.<tier>]` (15 keys: walk, fall, growth, neighbors, denseFrom, denseWalk, denseFall,
 denseResetsFall, surrounded, minLayers, walkOnlyMoving, items, itemStickChance, projectiles, depthStriderPasses).
 Each tick, at the end of `Entity#checkInsideBlocks` (`InsideBlocksMixin`, after the wall slide of 3.9),
 `PassThrough` takes every tier block whose cell the entity's box overlaps and whose outline it touches, that passes
 its growth rule and `minLayers`, for an entity not exempt. Several at once: the lowest walk and the lowest fall win.
+- **Young crops (2026-12-24, `blockrunner #23`):** a crop below its growth rule slows by its own stage only: the tier's
+  slowdown times how much of the block it fills by eye (outline height, or its share of the stages when lower), read
+  once per block state. Wheat goes from 0.97x at stage 0 up to the tier's value at half grown. No neighbor is read, falling is
+  normal, WTHIT shows the line without Neighbors. `/cdevbench passthrough` measures it (`tick_young_on` / `_off`).
 - **Walk on land:** a transient `MULTIPLY_TOTAL` speed modifier (`walk - 1`, UUID
   `a1386f64-4583-4798-9b29-f040c59b8574`, "Pass-through block speed"); it multiplies with BlockRunner's surface tier.
   Momentum is kept, so 0.75 really is 0.75x.
@@ -502,14 +500,14 @@ its growth rule and `minLayers`, for an entity not exempt. Several at once: the 
   their other effects (berry, thorn and wire damage) stay. Untiered blocks (powder snow, bamboo spikes, Floral
   Enchantment bushes, wither roots, beanstalk thorns, pickerelweed) keep their own slowdown.
 - **Growth:** `any`; `half` (own `age`, or hemp's growth enum, at least half); `tall_half` (a tall crop's lower block
-  decides for both; the upper block looks down). `#creativecompat:passthrough_growth_any` makes a block in a growth
+  decides for both; the upper block looks down). `#creativeatmosphere:passthrough_growth_any` makes a block in a growth
   tier always count (tomato segments, coffee).
 - **Neighbors** (since 2026-11-15): same-tier blocks on the 4 sides, same layer (`SIDES`: a field's inside 4, edge
   3, corner 2) or the 6 faces (`FACES`). Counted by tag only (no growth test: a young crop adds density to a grown one
   but is not slowed itself). Counts are baked into the chunk (`PassCounts`, a chunk capability saved on the server),
   dropped only when a block of another tier replaces one in or next to the cell; harvest and replant keep them.
 - **Who is skipped:** spectators, flying players (creative or not), elytra gliding, swimming (eyes in a fluid or the
-  swimming pose), no-physics entities. Exempt entity tags `creativecompat:passthrough_exempt/<tier>` (cobweb: spiders,
+  swimming pose), no-physics entities. Exempt entity tags `creativeatmosphere:passthrough_exempt/<tier>` (cobweb: spiders,
   cave spiders; bush and layers: foxes, bees) and `.../all` (modded bullets). The owner of a SecurityCraft
   reinforced cobweb walks through his own web unslowed. Creative walking players are slowed.
 - **Sync:** the server sends its values on login and on every config save (channel `creativecompat:surface`), the
@@ -528,7 +526,7 @@ its growth rule and `minLayers`, for an entity not exempt. Several at once: the 
 | `rope` (3) | Farmer's Delight, Supplementaries and Quark rope | 0.75 | 1.00 | `any` | none | not while climbing (on the rope and moving up or down, sneaking, or off the ground); ladder rules unchanged |
 | `cobweb` (5) | cobweb, SecurityCraft reinforced cobweb, Fantasy Furniture webs (2), Create Crafts & Additions barbed wire | 0.50 | 0.85 | `any` | faces, 3+ of 6: walk 0.35, fall 0.20, fall damage reset | `surrounded = web` at 6 of 6, `items = stick` (0.35 per tick), `projectiles`; spiders exempt |
 | `bush` (8) | sweet berry bush, Hearth and Harvest raspberry bush, every Vinery grape bush | 0.36 | 1.00 | `any` | none | today's real berry bush speed; foxes and bees exempt |
-| `layers` (tag `creativecompat:passthrough_layers`; was `leaf_pile`; since 2026-11-17 G7.4) | snow layers, every IW leaf pile (azalea flower pile included), Twigs bamboo leaves; dust layers and fodder are out (not walk-through, their surface tier only) | by height: 1 layer 1.0, then equal steps to `snowMaxSlow` 0.4 at 7 of 8 (snow; 8 layers stay a layer you stand on, `snowFullBecomesBlock = false` since 2026-11-25, snow_real_magic.md R5) or `leafMaxSlow` 0.6 at full height (leaf layers, never solid) | 1.00 | `any` | none | `minLayers = 2`, `depthStriderPasses`; snow layers have no collision (`snowWalkThrough`), leather boots and light mobs stand on top (hitbox up to `snowLightVolume` 0.3 cubic blocks or tag `creativecompat:snow_layer_light`; since 2026-11-17 G11), sneak to sink; heavier mobs sink, climb out on walking into a block (`snowMobClimb`) and path over the top unless already sunk (`snowSunkPathing`); leaf thorns need walking speed in a full pile, sprinting speed in a pile of 6 or 7 (`thornMinSpeed` 1.0, `thornPartialMinSpeed` 1.3); foxes and bees exempt |
+| `layers` (tag `creativeatmosphere:passthrough_layers`; was `leaf_pile`; since 2026-11-17 G7.4) | snow layers, every IW leaf pile (azalea flower pile included), Twigs bamboo leaves; dust layers and fodder are out (not walk-through, their surface tier only) | by height: 1 layer 1.0, then equal steps to `snowMaxSlow` 0.4 at 7 of 8 (snow; 8 layers stay a layer you stand on, `snowFullBecomesBlock = false` since 2026-11-25, snow_real_magic.md R5) or `leafMaxSlow` 0.6 at full height (leaf layers, never solid) | 1.00 | `any` | none | `minLayers = 2`, `depthStriderPasses`; snow layers have no collision (`snowWalkThrough`), leather boots and light mobs stand on top (hitbox up to `snowLightVolume` 0.3 cubic blocks or tag `creativeatmosphere:snow_layer_light`; since 2026-11-17 G11), sneak to sink; heavier mobs sink, climb out on walking into a block (`snowMobClimb`) and path over the top unless already sunk (`snowSunkPathing`); leaf thorns need walking speed in a full pile, sprinting speed in a pile of 6 or 7 (`thornMinSpeed` 1.0, `thornPartialMinSpeed` 1.3); foxes and bees exempt |
 | `grass` (119) | short grass, fern, dead bush, roots, small flowers, saplings, flower patches | 1.00 | 1.00 | `any` | none | inert (skipped) until tuned |
 
 Out of the system: Biomes O' Plenty barley, cattail, reed (not registered here); Supplementaries flax and wild flax;
@@ -552,7 +550,7 @@ web is broken. Saved with the entity (NBT `CreativeCompatPass`), so stuck items 
 reads the same NoGravity. A stuck item or orb skips its own move (HEAD of `Entity#move`): per tick it only rereads its
 cell's block state (scratch fix 2026-11-15, SQ-PTH-28 PT04).
 
-**Projectiles** (`PassProjectiles`, groups by entity tag `creativecompat:passthrough/projectile/<group>`, else a
+**Projectiles** (`PassProjectiles`, groups by entity tag `creativeatmosphere:passthrough/projectile/<group>`, else a
 default by base class): every group but `exempt` is slowed in every web (whole velocity x walk, downward x fall,
 dense values when dense). A `break` projectile stopped in **any** web (under 0.05 b/t for `breakStallTicks` ticks in
 a row, default 3, 0 = off) runs its impact where it stopped (SQ-PTH-11, plan_post_scratch_1115b.md B; the pearl
@@ -582,13 +580,14 @@ onto asphalt never changes the field of view; sprinting and potions still do.
 neighbors) on Farmland (Tilled)` (block walk x the soil's speed; the soil named only when its speed is not 1.00),
 `Fall Through: 0.20x` or `Fall Through: stopped` (surrounded web), `Neighbors: 3 of 4` (or `of 6`) for counting
 tiers, "while moving through" on vines, "3 of 8 layers" on layered blocks (a pile high enough to act whole gets the
-Run Speed line instead). No line below the growth rule or when the viewer is exempt. Untiered inside-slowdowns keep the
+Run Speed line instead). No line below the growth rule (except on a young crop, above) or when the viewer is exempt. Untiered inside-slowdowns keep the
 `StuckInBlock` line (3.8).
 
 **Performance** (plan 7). Budget accepted for now: under 1 microsecond per entity-tick in the dense field and the web
 cube; under 0.5 ms added mean tick time at 500 affected entities. Since 2026-11-15 (plan_post_scratch_1115b.md C)
-counts are 4 or 6 cells and baked into the chunk, so after the first entity a counted cell is a map lookup; new
-numbers pending (SQ-PTH-25c, SQ-PTH-28c). Tools:
+counts are 4 or 6 cells and baked into the chunk, so after the first entity a counted cell is a map lookup. Both budgets
+met: 391 ns field and 381 ns web cube (SQ-PTH-25, 2026-12-12), at most 0.2 ms added in any scene (perf runs pt3 and pt4,
+2026-12-27, [perf_suite.md](perf_suite.md) 5.1). Tools:
 - `/cdevbench passthrough [calls]` (Creative Devtools, dev-only, op 3): fixtures near the build limit above the
   caller (16x16 ripe wheat field, a sparse field, a 5x5x5 web cube, a lone carrot, air), 12 cases (ring and cube
   counts, entity ticks in air, lone crop, field middle, sparse field, web cube middle, a horse over 2x2 field cells,
@@ -596,8 +595,8 @@ numbers pending (SQ-PTH-25c, SQ-PTH-28c). Tools:
   path clip; the field, web cube and horse cases empty the per-tick count cache before each call), median and p99 of 20 batches, to chat and
   `kubejs/exported/perf/passthrough_bench.json`; blocks restored after. `/cdevbench passthrough enabled <bool>` sets
   the master switch, saves and re-sends it (used by the suite).
-- Perf suite plan `tools/perf/suite/plans/passthrough.py` (group P, PT00 to PT06, each scene `a` on and `b` off on
-  twin sites): 200 cows in a 32x32 corn field, 50 farmer villagers in a wheat field, 100 zombies in a 9x9x5 web block,
+- Perf suite plan `tools/perf/suite/plans/passthrough.py` (group P, PT00 to PT06, each scene
+  on and off): 200 cows in a 32x32 corn field, 50 farmer villagers in a wheat field, 100 zombies in a 9x9x5 web block,
   500 items thrown into webs, 100 arrows a second into a 9x9x9 web block, a bot walking a corn strip.
 - `[debug.passthrough] timing` (Compat, off): every 200 ticks one `[passthrough-timing]` line per side (server and
   client separately): hook calls, total and longest time, entity-ticks inside a tier block and the peak per tick,
@@ -651,7 +650,7 @@ and powdered sugar got `StuckInBlock` lines.
 Owner notes 2026-11-18 ("layers"): every dust layer gets the dust slowdown and the sink equally at every layer count;
 no layer but leaves is exempt at one layer. Two kinds of layer block, each with one rule:
 
-- **Surface layers** (tag `creativecompat:surface_layers`, class `SurfaceLayers`): Immersive Weathering sand, red
+- **Surface layers** (tag `creativeatmosphere:surface_layers`, class `SurfaceLayers`): Immersive Weathering sand, red
   sand and ash layers, Supplementaries ash, Vintage Delight salt (dust) and IE sawdust (dust), Supplementaries fodder
   (soft). You stand on them.
   - **Height:** collision = the visible layer (2 px per layer; sawdust its own 9 steps), for every entity. Full height
@@ -664,7 +663,7 @@ no layer but leaves is exempt at one layer. Two kinds of layer block, each with 
   - **Speed:** the layer's own tier (dust 0.85, fodder soft 0.88) at every layer count. BlockRunner reads 0.2 below
     the feet, which missed 1-layer piles (1-2 for sawdust) and read the block beneath; `SurfaceLayers.afterBlockRunner`
     puts the layer back. WTHIT follows (3.8). Salt had no tier at all; it is dust now.
-- **Walk-through layers** (tag `creativecompat:passthrough_layers`, 3.10): snow layers, leaf piles, Twigs bamboo
+- **Walk-through layers** (tag `creativeatmosphere:passthrough_layers`, 3.10): snow layers, leaf piles, Twigs bamboo
   leaves. You wade through them; the slowdown grows with height (1 layer 1.0). Their on-top tier (snow, leaves) only
   applies when standing on them (leather boots, light mobs on snow). Unchanged.
 
@@ -673,7 +672,8 @@ Rulings 2026-11-19 (owner, on the audit below; TODO `gameplay/blockrunner #13`):
 - **Fall damage:** no surface layer cushions a fall, unless its full block does and that block lies under the layer
   or the pile is over half height (5+ of 8); then the full block's own fall rule applies
   (`SurfaceLayers.fallDamage`). None of the full blocks (sand, red sand, Salt Block) cushions, so every layer takes
-  full damage. Before: IW sand, red sand and ash and Supplementaries ash took 0.3x above 2 layers.
+  full damage. Before: IW sand, red sand and ash and Supplementaries ash took 0.3x above 2 layers. **Since `gameplay/blockrunner #21`** the
+  tier under the feet lowers a fall on top of this (`SoftLanding`): dust 65 %, so sand, ash and salt layers take 65 %.
 - **Full block:** sand, red sand and salt hold 8 layers; a 9th turns a full pile into the block, by hand (sand or red
   sand layer item, salt dust), by dispenser (salt) or by a falling layer landing on it (`SurfaceLayers.settle`;
   Vintage Delight `SaltLayerBlock.settle`, `SaltDustItem`; Salt member `Melting.placeSaltLayer`). 9 layers = 1 block:
@@ -707,6 +707,35 @@ counts as open ground for path planning, and mobs walk across it (under their 9.
 it counts as blocked: mobs treat it like a low solid block, jumping onto it or going around it, and won't plan a path
 into it. At full height it is a full block. The 2026-11-18 audit wrongly listed this as different per mod.
 
+### 3.12 Electrified blocks, pylons and the cold blocks (Creative Atmosphere, 2026-12-14)
+
+Owner ruling R5 ([plan_scratch_fixes_1213.md](plan_scratch_fixes_1213.md), `blockrunner #39`), tiers in
+`kubejs/data/creativeatmosphere/kubejs/tags/surface_tags.js`:
+
+- **Insulated blocks** (block, bars, door, trapdoor, fence, fence gate) walk like rubber: `soft`, 0.88x.
+- **Pylons** are `metal` (1.25x). An LV or MV pylon walks `soft` instead while the face on top carries rubber:
+  `surface/RubberTop` reads the pylon's `axis` and `insulated_<side>` state (an upright pylon's top is an axis end and
+  never has rubber; sideways, the east face on top along X, the north face along Z), so the client predicts the same
+  speed. HV pylons take no rubber and stay metal. WTHIT shows the same tier (`RunSpeed`).
+- **Power Grid LV button:** `decorative`, 1.00x, like the other small blocks.
+- **Frostbitten Backport and Cold Sweat blocks** (`SQ-BRA-03`): packed ice brick shapes walk like packed ice bricks,
+  snow bricks like Immersive Weathering's, and the Cold Sweat machines (hearth, boiler, icebox, sewing table,
+  smokestack, thermolith, minecart insulation) are `machinery`. Plant-like blocks without collision need no tier here.
+  Rerun `SQ-BRA-03` PASS 2026-12-14 (0 walkable blocks without a tier); BR-109 PASS.
+
+### 3.13 Traps when changing tiers
+
+- A KubeJS tag filter by id skips unregistered ids silently (it only throws with `strictTags`, off here).
+- Don't strip `_door` from every tier: framed and copycat doors are in the camouflage tier on purpose. Exclude doors in
+  the specific pattern.
+- `tag_helper.js` and `item_dict.js` are startup scripts: a tier edit that uses a new helper or key needs a restart,
+  not `/reload`.
+- In the `BlockBehaviour` properties, `m_60911_` is friction, `m_60956_` speed factor, `m_60967_` jump factor (javap a
+  mod's registration to check them).
+- Headless config tests: Forge's `ConfigValue` caches `get()`, so call `spec.afterReload()` after `cfg.set`; an
+  out-of-range value clamps to the bound, not the default.
+- `config/blockrunner.json` is read leniently (`//` comments work, trailing commas don't).
+
 ## 4. Limits and decisions
 
 **Limits**
@@ -736,9 +765,10 @@ into it. At full height it is a full block. The 2026-11-18 audit wrongly listed 
     open, 5 to 7 a step up); once sunk in, its path search sees walk-through snow as air and a path still stepping up
     onto snow is recomputed (at most once a second, vanilla's throttle). A sunk mob that walks into a block climbs at
     ladder speed (0.2 blocks per tick) until its feet leave the snow. Players do not climb (they keep the weak jump).
+    A hovering mob (bee, parrot in flight) is not lifted or held: it flies through the pile, slowed by the depth.
     `snowLightVolume` is read from each side's own toml, not synced (the client only moves the player, never light).
   - Layers: jump and fall caps, leaf thorns, leaf pile inside faces, dust particles, falling and stacking layers and the full bamboo leaves:
-    [plan_passthrough.md](plan_passthrough.md) 2.1.
+    [plan_passthrough.md](plans_archive/plan_passthrough.md) 2.1.
   - Fast arrows can cross a single web in one tick and skip it (accepted). Items cannot: their path is clipped.
   - Cost scales with the cells an entity overlaps (a horse covers 2x2) and with neighbor counts; measured by
     `/cdevbench passthrough` and the perf suite plan, not yet run.
@@ -786,7 +816,7 @@ into it. At full height it is a full block. The 2026-11-18 audit wrongly listed 
 - Audit dump: `/dumpsurface` (in `/dumpall`), [SurfaceAudit.java](../development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump/SurfaceAudit.java)
   in Creative Devtools, writes `kubejs/exported/surface_audit.json`; reads `RunSpeed.REGISTER_HEIGHT` and `RunSpeed.runnerFactor`
   from Creative Compat (install both jars together). Generator entry `blockrunner_audit` in [tools/generators.json](../tools/generators.json)
-- Pass-through (3.10), all in [Creative Compat surface/](../development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/):
+- Pass-through (3.10), all in [Creative Atmosphere surface/](../development/creativeElements/src/main/java/com/SaintAlfonzo/creativeelements/surface/):
   `PassTier` (tiers, defaults), `PassThrough` (block -> tier cache, rule per entity, movement), `PassRule`,
   `PassResult`, `PassMath`, `PassGrowth`, `PassState` / `PassHolder`, `PassOwner`, `PassValues` / `PassSync` /
   `PassSyncClient`, `PassFov` / `BlockRunnerFov`, `PassItems`, `PassProjectiles`, `PassGroup`, `PassArrows`,
@@ -866,7 +896,7 @@ into it. At full height it is a full block. The 2026-11-18 audit wrongly listed 
 
 **Camouflage speed (3.3)**
 - [x] **BR-14 Empty frame:** `M` on an empty framed cube -> "no modifier".
-- [x] **BR-15 Copies camo:** right-click the frame with concrete -> step off/on -> **+0.04**. Re-camo with honey -> **−0.055**, with wool -> **−0.012**.
+- [ ] **BR-15 Copies camo:** right-click the frame with concrete -> step off/on -> **+0.04**. Re-camo with honey -> **−0.055**, with clay -> **−0.04**, with wool -> **−0.012**. (Honey and slime are in `#framedblocks:frameable` since 2026-12-13, `blockrunner #37`, DF50.)
 - [x] **BR-16 Create copycat:** a copycat step with concrete as its material -> **+0.04**.
 - [x] **BR-17 Newest wins (FramedBlocks):** PASSED 2026-09-27.
   - Place a framed slab on a framed slab (makes a framed double slab).
@@ -886,7 +916,7 @@ into it. At full height it is a full block. The 2026-11-18 audit wrongly listed 
 - [ ] **BR-53 No bump between sunken blocks (2026-11-10):** default `depthPixels = 2`, first person. Walk slowly across slime -> honey -> slime, wool -> mud -> wool, and wool -> dirt path. -> The view never pops up at the seam; it only moves once you are on the next block (none at all slime/honey and wool/mud, a 1 px drop onto the path). Queue: CQ-SINK-01.
 - [ ] **BR-54 Even depth:** F5 beside a pig on wool and one on a honey block. -> Both sit equally deep (honey 1 px real + 1 px drawn). Queue: CQ-SINK-02.
 - [ ] **BR-55 Edge stays sunk:** on wool, walk toward an edge over a 1-block drop until the hitbox is half over air. -> Still sunk; it rises only as you fall. Queue: CQ-SINK-01.
-- [ ] **BR-56 Items lie on top:** drop items on wool, sand and a slime block. -> Each lies on the texture at its real height (not hidden 2 px inside). Then add `t.add(e, 'creativecompat:sinking_hides_items', ['minecraft:sand'])` in `blocktags.js`, `/reload` -> the item on sand sinks in; wool unchanged. Remove the line afterwards. Queue: CQ-SINK-03.
+- [ ] **BR-56 Items lie on top:** drop items on wool, sand and a slime block. -> Each lies on the texture at its real height (not hidden 2 px inside). Then add `t.add(e, 'creativeatmosphere:sinking_hides_items', ['minecraft:sand'])` in `blocktags.js`, `/reload` -> the item on sand sinks in; wool unchanged. Remove the line afterwards. Queue: CQ-SINK-03.
 
 **Camo sinking (3.4, needs the rebuilt Creative Common jar)** (`[surface.sinking] depthPixels = 8` makes these easy to see)
 - [ ] **BR-30 Frames sink like their camo:** a framed cube camo'd with wool -> you sink on it (camera and model). Re-camo with stone -> no sink. An empty frame -> no sink.
@@ -922,7 +952,7 @@ into it. At full height it is a full block. The 2026-11-18 audit wrongly listed 
 - [ ] **BR-37 Blocks with no tags:** a froglight -> **−0.012**; D&D padded rubber -> **−0.012**; tilled end stone -> **−0.02**. These only work because the scan found them.
 - [ ] **BR-38 SecurityCraft copies:** reinforced stone and a stone mine -> **+0.005** (same as stone); reinforced concrete -> **+0.04**; a reinforced sticky piston facing up -> **−0.035**, sideways -> "no modifier".
 
-- [ ] **BR-52 1.0.4 mod blocks:** after a restart, a Fruits Delight crate -> wood tier; a Farmer's Respite tea leaves sack and a Corn Kernel Bag -> soft; a placed Hamimelon and a Coffee Cake -> confectionery; an apple jelly block and an apple jello block -> very sticky (same as honey / slime). The tier overlap log line still says 0 overlaps.
+- [ ] **BR-52 1.0.4 mod blocks:** after a restart, a Fruits Delight crate -> wood tier; a Farmer's Respite tea leaves sack and a Corn Kernel Bag -> soft; a placed Hamimelon and a Coffee Cake -> confectionery; an apple jelly block and an apple jello block -> very sticky (same as honey / slime). The tier overlap log line still says 0 overlaps. *2026-12-04 scratch server (r1204, SQ-W4D-05): the recipe, tag, data or server half only passed; the rest needs the game.*
 
 - [ ] **BR-57 Visceral Heap flesh (2026-11-10):** after a restart, in the Heap (or placed): `M` on flesh -> **−0.04** (spongy); on porous flesh -> **−0.055** (very sticky). Jump on porous flesh -> about half a normal jump, no bounce when landing from a height. Both sink 2 px. Queue: CQ-VH-04.
 - [ ] **BR-58 Wall slide (3.9):** survival, build a 10-high porous flesh pillar beside a honey pillar. Jump off the top pressed against each side. -> Both slide down at the same slow speed with the slide sound and particles (flesh-colored on flesh), no fall damage at the bottom. Standing on top, or jumping next to it without touching -> no slide. A pig pushed off beside it slides too. Plain flesh -> no slide. A Banana Slug Slime Block pillar slides the same way, with yellow particles, no fall damage. Queue: CQ-VH-05.
@@ -939,7 +969,7 @@ into it. At full height it is a full block. The 2026-11-18 audit wrongly listed 
 the tags) and a restart. `P` = `/attribute @s minecraft:generic.movement_speed modifier value get
 a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 reads -0.25, 0.50 reads -0.5; on a mob use
 `@e[type=...,limit=1,sort=nearest]`).
-- [ ] **BR-67 Wheat field:** plant a 9x9 wheat field on farmland. Freshly planted: no `P`. Bone-meal to half grown: on the edge row `P` -0.25, two rows in -0.5; WTHIT `Neighbors: 5` on the edge, `Neighbors: 8` and `(Dense neighbors)` inside; the walk line reads `Walk Through: 0.50x (Dense neighbors) on Farmland (Tilled)`. Queue: CQ-PTH-01, CQ-PTH-04.
+- [ ] **BR-67 Wheat field:** plant a 9x9 wheat field on farmland. Freshly planted: `P` about -0.03. Bone-meal to half grown: on a corner `P` -0.25, along the edge and inside -0.5 (3 or more of 4 neighbors is dense); WTHIT `Neighbors: 2 of 4` on a corner, `3 of 4` on the edge, `4 of 4` inside; inside, the walk line reads `Walk Through: 0.40x (Dense neighbors) on Farmland (Tilled)` (0.50 x the soil's 0.80). Queue: CQ-PTH-01, CQ-PTH-04.
 - [ ] **BR-68 Corn:** corn with the lower block at age 3: no slowdown; at age 4 (the top appears): both blocks slow, the top block's WTHIT names the farmland. Queue: CQ-PTH-01.
 - [ ] **BR-69 Single-tier plants:** half-grown carrots, wild rice, tall grass, a rose bush -> -0.25 each; sugar cane and a propelplant cane -> -0.5. WTHIT shows no Neighbors line on them. Queue: SQ-PTH-20.
 - [ ] **BR-70 Tomatoes and coffee:** a 3x3 block of tomatoes on ropes at age 0 -> center -0.5 (dense, age ignored); budding tomatoes age 1 none, age 2 -0.25; a coffee stem at age 0 -0.25, no Neighbors line. Queue: SQ-PTH-22.
@@ -959,21 +989,45 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
 - [ ] **BR-84 Bushes:** a sweet berry bush feels as before (0.36x) and still hurts; a Vinery taiga grape bush now slows the same. Queue: SQ-PTH-22.
 - [ ] **BR-85 Field of view:** with BlockRunner's `disable_field_of_view_changes` on, walk onto asphalt, onto honey, into a wheat field and into a web -> the field of view does not change; sprinting still widens it. Queue: CQ-PTH-01.
 - [ ] **BR-86 Server values:** two players on the dedicated server in a wheat field; change `[surface.passthrough.dense_crop] denseWalk` to 0.2 on the server and save -> both walk at the new speed with no rubber-banding. Queue: CQ-PTH-02.
-- [ ] **BR-87 WTHIT lines:** look at ripe wheat inside a field (walk, Neighbors), wheat at age 2 (no line), a lone web (`Walk Through: 0.50x`, `Fall Through: 0.85x`, `Neighbors: 0`), the center of a web cube (`Fall Through: stopped`), a vine ("while moving through"), a 3- and a 4-layer leaf pile (line only on the 4-layer one), powder snow (the old walking-through Run Speed line). Queue: CQ-PTH-04.
+- [ ] **BR-87 WTHIT lines:** look at ripe wheat inside a field (walk, Neighbors), wheat at age 2 (`Walk Through` near 0.9x, no Neighbors line; since 2026-12-24), a lone web (`Walk Through: 0.50x`, `Fall Through: 0.85x`, `Neighbors: 0`), the center of a web cube (`Fall Through: stopped`), a vine ("while moving through"), a 3- and a 4-layer leaf pile (line only on the 4-layer one), powder snow (the old walking-through Run Speed line). Queue: CQ-PTH-04.
 - [ ] **BR-88 Performance:** `/cdevbench passthrough` -> the field and web-cube entity ticks under 1000 ns; then play a normal session (farm, village, a web build) with `[debug.passthrough] timing = true` and a JFR recording; `python3 tools/perf/passthrough_timing.py logs/latest.log` -> record the share of tick time in 3.10 Performance (decides whether the per-tick count cache is built). Queue: SQ-PTH-25 to -28, CQ-PTH-05.
 
 - [ ] **BR-89 Surface layer height:** on stone, place 1, 2, 4 and 7 layers each of IW sand, IW ash, Supplementaries ash, salt, sawdust and fodder side by side; `/data get entity @s Pos` standing on each -> the feet are 2 px per layer above the stone for every block at the same count (sawdust 2n-1 px); IW ash on ash holds you. Queue: CQ-SINK-04.
 - [ ] **BR-90 Surface layer sink:** first person, walk across the rows of BR-89 at each count and onto a sand block -> the view sinks the same at every block and count; no pop stepping from a layer onto sand. A dropped item lies on top of each. Queue: CQ-SINK-05.
 - [ ] **BR-91 Surface layer speed:** one layer of salt, sand, ash and sawdust on stone, WTHIT -> "0.85× (Dust)"; one fodder layer -> "0.88× (Soft)"; F3 speed or a timed 20-block walk on a 1-layer sand strip matches a sand block, not the stone. A 1-layer leaf pile and 1 snow layer stay unchanged (no line, walk-through). Queue: CQ-SINK-06.
-- [ ] **BR-92 Layer fall damage:** fall 10 blocks onto 4 and 8 layers each of sand, IW ash, Supplementaries ash and salt, and onto stone -> the same damage every time (no 0.3x). Queue: CQ-SINK-07.
+- [ ] **BR-92 Layer fall damage:** fall 10 blocks onto 4 and 8 layers each of sand, IW ash, Supplementaries ash and salt, and onto stone -> every layer takes the same, 65 % of stone (dust tier, `gameplay/blockrunner #21`; no 0.3x). Queue: CQ-SINK-07.
 - [ ] **BR-93 Ninth layer:** a sand layer item on an 8-layer sand pile -> a sand block, nothing on top; red sand the same; salt dust on 8 salt layers -> a Salt Block; a dispenser with salt facing an 8-layer salt pile -> a Salt Block; a 3-layer sand pile falling onto 8 sand layers -> sand plus 2 layers on top; a 3-layer salt pile falling onto 8 salt -> Salt Block plus 2. Crafting: 1 sand -> 9 sand layers, 9 layers -> 1 sand (red sand too). Queue: CQ-SINK-08.
 - [ ] **BR-94 Replacing layers:** place cobblestone against 1 layer of sand, IW ash, Supplementaries ash, salt, sawdust and fodder -> it goes on top, the layer stays; against 1 and 3 layers of snow, a leaf pile and bamboo leaves -> it replaces them; 4 layers -> on top. `replaceMaxLayers = 0` -> nothing is replaced. More of a layer's own item still adds layers. Queue: CQ-SINK-09.
+
+**Deep snow and snow rules (2026-12-06, plan_cold_sweat.md section 6, rulings SN-*; the code is in Creative Atmosphere)**
+- [ ] **BR-97 WTHIT one snow layer (SN-3):** look at 1 snow layer on grass -> `Walk Through: 1.00x (1 layers)`; walking on it is as fast as grass. (`blockrunner #24`)
+- [x] **BR-98 Surrounded by cobwebs (E35):** walk 10 blocks through a cobweb lane on the floor, hanging inside a plus-shaped web tube, and in the middle of a web block 7 wide and 6 high -> the same speed in all three, about a third of open ground. (`blockrunner #25`) *2026-12-17 scratch server PASSED (r1217, BR-98: 0.076 to 0.079 a tick in all three, open ground 0.227).*
+- [ ] **BR-99 WTHIT deep snow (SN-H15):** look at piles of 2, 8 and 16 layers -> `Walk Through: 0.95x (2 layers)`, `0.81x (8 layers)`, `0.63x (16 layers)`; any cell of a pile shows the whole pile. (`blockrunner #26`)
+- [ ] **BR-100 Falling in, bare feet:** drop a pig from 10 blocks onto 1, 4 and 8 snow layers (a pile of at most one block) -> it stops on top and takes the full damage of a stone landing, like SRM-08 and CS-109 (agent default, 2026-12-17: only the old test asked for less; SQ-BS-23 read 7 health lost on all four, `blockrunner #26`); drop into a 4-block pile from 10 blocks -> fall damage shrinks with the distance sunk and is gone from 1 block of sink; the fall slows and stops at most 3 blocks under the surface; under stand height no sideways movement until climbing (slowly, half the rate of warm boots) or digging out. (`blockrunner #26`; `blockrunner #29` adds the climb rules)
+- [ ] **BR-101 Spawning:** a pile over 8 layers deep -> only cold-adapted mobs spawn, on the surface, nothing inside it; up to 8 layers the old rule stands. (`blockrunner #26`)
+- [ ] **BR-102 Head covered (SN-H2):** stand in a 4-block pile without warm boots, look around -> the powder snow view (white fog) while the eyes are under the snow, no suffocation damage. (`blockrunner #26`)
+- [ ] **BR-103 Powder snow walk (SN-6):** timed walk across 10 blocks of powder snow at the bottom -> about 4 times a grass walk; fall speed unchanged; WTHIT reads 0.25x. (`blockrunner #27`)
+- [ ] **BR-104 Warm boots and crouching (SN-12, SN-13):** in a pile with warm boots, crouch -> down to the stand height of a bare player; slowdown and frost follow the current depth; releasing crouch catches at the next half-block step down. (`blockrunner #28`)
+- [ ] **BR-105 Snow block sink (SN-14):** first person, walk from grass onto snow blocks -> the view and feet sink 2 px (like wool), the block stays solid, an item dropped on it lies on top. (`blockrunner #31`)
+- [ ] **BR-106 Warm clothing (SN-H16):** hover leather boots, a Wardrobe fox hat and an Immersive Armors robe -> a gold `Warm clothing` line; an iron helmet and a straw hat -> none. JEI (U on the leather boots) -> a Warm clothing information page listing the tagged items. (`blockrunner #30`)
+- [x] **BR-107 Long falls into deep snow (CS-109):** no warm boots, drop into an 8-block pile from 10 blocks -> no fall
+  damage, stops 3 blocks under the top; from 70 blocks -> stops 4 blocks under the top; into a 2-block pile from 10
+  blocks -> stops 1 block above the bottom snow block; under the stand height no sideways movement. (`blockrunner #35`) *PASS 2026-12-17 (r1217b, BR-107 after the row rewrite).*
+- [ ] **BR-108 Powder snow climb (CS-40):** bare feet and a zombie in a 3-deep powder snow hole -> jumping or walking into
+  the side climbs up quickly (leather boot rate); a stray and warm boots stand on top. A zombie with no path to a
+  target never walks into the side (vanilla path malus), so the zombie half takes a 1-deep step; powder snow traps
+  keep working (plan decision D2). PASS in r1213b1 (2026-12-14). (`blockrunner #36`)
+- [ ] **BR-109 Insulated and pylon speeds (R5, 2026-12-13):** stand on an insulated block and an insulated fence ->
+  soft (0.88x, WTHIT `Soft`); an upright LV pylon and any HV pylon -> metal (1.25x); a sideways LV or MV pylon with
+  rubber on its top face -> soft, with rubber only on a side face -> metal; the Power Grid LV button -> 1.00x.
+  Queue: r1212L/BR_speed.qb. PASS in r1213b1 (2026-12-14). (`blockrunner #39`)
 
 **Server side (only when the dedicated server is back)**
 - [ ] **BR-27 Server parity:** with the new Creative Common jar on the server, repeat BR-11, BR-15 and BR-17 while connected. -> Same values, and no rubber-banding when walking across camo'd frames.
 
 ## 8. History
 
+- **2026-12-17:** a mob sunk in a pile no longer hops on the spot (`MobLayerHopMixin`, `LivingClimbMixin`); it still climbs out when it walks into the side of a pile; calves and the open-field adult read in SQ-BS-24 (`tooling/scratch-1115-follow-ups #23`, agent default). Falls onto up to one block of snow keep full damage (BR-100). Cobwebs: one speed in a fully surrounding web (`blockrunner #25`, BR-98).
 - **2026-09-25:** HappyTrails added alongside BlockRunner.
 - **2026-09-26:**
   - HappyTrails uninstalled (duplicate feature, FOV warp).
@@ -1037,11 +1091,11 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
 - 2026-11-10: sinking reworked in Creative Compat `SinkingRender` (3.4): the block holding the feet decides (hitbox
   corners when the center is past an edge), so crossing between sunken blocks no longer pops the camera; sinking blocks
   with a real sink of their own (honey, mud) add only the rest of the depth; dropped items lie on top unless the block is
-  in the new `#creativecompat:sinking_hides_items` (empty). Visceral Heap flesh tiered: flesh spongy, porous flesh very
+  in the new `#creativeatmosphere:sinking_hides_items` (empty). Visceral Heap flesh tiered: flesh spongy, porous flesh very
   sticky with honey's jump factor (3.5). BR-25 edited, BR-53..57 added. Built, not installed (game open).
 - 2026-11-10: wall slide for non-honey blocks (3.9, `WallSlide` + `WallSlideMixin`, tag `#creativecompat:wall_slide`),
   porous flesh in it; sticky-block survey with proposals in 3.9. BR-58 added. Built, not installed.
-- 2026-11-10: **audit** ([plan_blockrunner_audit.md](plan_blockrunner_audit.md), `gameplay/blockrunner #2`). Found first:
+- 2026-11-10: **audit** ([plan_blockrunner_audit.md](old_plans_need_execute/plan_blockrunner_audit.md), `gameplay/blockrunner #2`). Found first:
   `has.namespace('@mod')` returned `@mod`, so the tag helper's absent-mod filter (since the 2026-11-06 split) dropped
   every `@mod` entry: camouflage held 2 blocks instead of 169 (Framed Blocks and Copycats+ walked untyped), and Create
   Confectionery, Metal Fences and Mosaic Masonry lost their tiers. Fixed in Creative Common `has.js`. The Creative
@@ -1057,7 +1111,7 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
   collision, fluids, thin blocks and `auditSkip`. Watcher tooling: `/dumpsurface`, `blockrunner_scan.py --audit`
   (6). The friction/jump outlier pass (`#5`) waits for the first dump. BR-59..64 added. Jars built, not installed
   (game open): Common, Compat, Devtools.
-- **2026-11-14 to 2026-11-15** Pass-through blocks (3.10, [plan_passthrough.md](plan_passthrough.md), TODO
+- **2026-11-14 to 2026-11-15** Pass-through blocks (3.10, [plan_passthrough.md](plans_archive/plan_passthrough.md), TODO
   `gameplay/blockrunner #10`): phases 0 to 7 built in Creative Compat (core, cobwebs, items, projectiles, arrow
   despawn, leaf piles and ropes, tags and tools, WTHIT lines, timing log) and Creative Devtools (`/cdevbench
   passthrough`); perf suite plan `passthrough.py`; `LeafPileSlowMixin` and `[leaf_piles]` replaced by the `leaf_pile`
@@ -1065,6 +1119,10 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
 
 - **2026-11-19:** layer rulings (3.11): full fall damage on every surface layer, 9th layer -> sand, red sand, Salt Block (1 sand <-> 9 layers), only snow, leaf piles and bamboo leaves replaceable (up to `replaceMaxLayers` 3); audit corrected (Supplementaries ash cushioned too; mob pathing is the same for all). BR-92..94, CQ-SINK-07..09; ash queued as `gameplay/blockrunner #14`.
 - **2026-11-18:** layer blocks (3.11): surface layers (sand, ash, salt, sawdust, fodder) stand on their visible top, sink visually and walk at their tier at every layer count; salt joins dust; audit table. BR-89..91, CQ-SINK-04..06.
+
+- **2026-12-23:** the 104 walkable blocks SQ-BRA-03 found (r1219qr) get tiers, all 1.00 like their nearest relatives:
+  the 101 Vibrant Vaults blocks and the item hatch `machinery` (Create's own item vault and funnels are there), the
+  industrial iron window and pane `glass` (as Create's windows). Speeds do not change, WTHIT and the audit do.
 
 - **2026-11-30:** last untiered walkable blocks tiered from the owner's ruling (TODO blockrunner #20, owner,
   2026-11-29 and 2026-11-30): doors (Dramatic Doors, vanilla, Everything is Copper, Biomancy) `functional`; Create:
@@ -1076,7 +1134,7 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
   open for the owner). Sim against the r1130pub dump: 479 ids added, none moved, 0 overlaps, `--audit` exit 0.
   `blockrunner_tag_sim.js` reads the Compat copy of `blocktags.js` again and takes `BR_TAGS_DIR` / `BR_AUDIT`.
 
-Scratchpad 2026-11-13: jello blocks are in the very sticky tier; they still bounce (SlimeBlock). Honey's jump factor for them is TODO `gameplay/blockrunner #9`.
+Scratchpad 2026-11-13: jello blocks are in the very sticky tier; they still bounce (SlimeBlock) and keep their jump factor (owner, 2026-11-29; TODO `gameplay/blockrunner #9`).
 
 Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-BRA-02 PASS (asphalt tier 1.5, soul_sand speedFactor 0.4, carpet collisionTop 0.0625, errors 0); SQ-BRA-03 FAIL, known (346 walkable blocks untiered in 11 mods; TODO blockrunner #20); SQ-BRA-07 FAIL, known (common and English bond "has no modifier"; TODO blockrunner #19).
 

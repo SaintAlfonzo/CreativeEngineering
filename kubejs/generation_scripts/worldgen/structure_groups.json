@@ -210,14 +210,14 @@
       }
     },
     "pillager_settlements": {
-      "note": "Pillager outposts: vanilla, and every Towns & Towers tower, fort and camp outpost except the ship (boats).",
+      "note": "Pillager outposts: vanilla, and every Towns & Towers tower, fort and camp outpost except the ship (boats). Kept 8 chunks off settlement grid slots (4 before; structures/rates #1, owner, 2026-12-27).",
       "placement": {
         "spacing": 32,
         "separation": 8,
         "salt": 1867953461,
         "exclusion_zone": {
           "other_set": "creativeworldgen:group/settlements",
-          "chunk_count": 4
+          "chunk_count": 8
         }
       },
       "structures": {
@@ -669,18 +669,13 @@
       }
     },
     "surface_dungeons": {
-      "note": "Surface dungeons: YUNG's desert and jungle temples, the vanilla desert pyramid and jungle temple (each in 10% of its YUNG's version's slots, \"replaces\" in structure_groups.json), the woodland mansion, Terralith's spire, the T&T desert mimic, Philip's badlands dungeon. The witch huts have their own group (group/witch_huts).",
+      "note": "Surface dungeons: the woodland mansion, Terralith's spire, the T&T desert mimic, Philip's badlands dungeon, the undead castle. The witch huts, desert temples and jungle temples have their own groups.",
       "placement": {
         "spacing": 16,
         "separation": 10,
         "salt": 1261620025
       },
       "structures": {
-        "betterjungletemples:jungle_temple": {
-          "weight": 100,
-          "frequency": 0.7481,
-          "fit_keep": false
-        },
         "minecraft:mansion": {
           "weight": 100,
           "frequency": 0.1191,
@@ -701,22 +696,10 @@
           "frequency": 0.521,
           "fit_keep": false
         },
-        "minecraft:jungle_pyramid": {
-          "weight": 1,
-          "frequency": 1.0,
-          "replaces": "betterjungletemples:jungle_temple",
-          "share": 0.1,
-          "note": "Replacement: never picked by this weight; takes 10% of the slots YUNG's jungle temple wins and keeps (where both can stand), so temples stay as common as before and 1 in 10 is vanilla. Keep the weight at 1."
-        },
         "eugene:undead_castle": {
           "weight": 100,
           "frequency": 0.026314,
           "fit_keep": false
-        },
-        "creativeworldgen:meta/jungle_temple_ruins": {
-          "weight": 1,
-          "frequency": 1.0,
-          "note": "Meta structure with an anchor: never picked by this weight; it takes \"share\" (meta_structures.json) of the slots its anchors win here, so no member's rate changes. Keep the weight at 1."
         }
       }
     },
@@ -827,13 +810,15 @@
         },
         "revamped_shipwrecks:shipwreck": {
           "weight": 100,
-          "frequency": 1.0,
-          "fit_keep": false
+          "frequency": 0.4,
+          "fit_keep": false,
+          "note": "40 % of the rate before (frequency 1.0; structures/rates-and-groups #2, owner, 2026-12-27)."
         },
         "revamped_shipwrecks:shipwreck_beached": {
           "weight": 100,
-          "frequency": 0.4444,
-          "fit_keep": false
+          "frequency": 0.1778,
+          "fit_keep": false,
+          "note": "40 % of the rate before (frequency 0.4444; structures/rates-and-groups #2, owner, 2026-12-27)."
         },
         "creativeworldgen:meta/shipwreck_debris": {
           "weight": 1,
@@ -954,9 +939,9 @@
       }
     },
     "flotsam": {
-      "note": "Floating debris at sea: the driftwood flotilla (meta structure). Its own grid, so it takes no slots from ruins or ships.",
+      "note": "Floating debris at sea: the driftwood flotilla (meta structure). Its own grid, so it takes no slots from ruins or ships. Spacing 32 -> 24, about 1 per 24 x 24 chunks of sea (structures/metas #3, owner, 2026-12-27).",
       "placement": {
-        "spacing": 32,
+        "spacing": 24,
         "separation": 8,
         "salt": 1805269162
       },
@@ -1312,10 +1297,10 @@
           "fit_keep": false
         },
         "watchtower_building:fresh_watchtower": {
-          "weight": 160,
+          "weight": 245,
           "frequency": 1.0,
           "fit_keep": true,
-          "tuned": "fit_keep tower: --fit-rates keeps its density on its own biome list (biome fits, 2026-10-12); kept by the weight strip (user, 2026-10-30)"
+          "tuned": "Weight 160 -> 245, back to about 1 per 67 (structures/rates-and-groups #2, owner, 2026-12-27); fit_keep tower: --fit-rates keeps its density on its own biome list (biome fits, 2026-10-12); kept by the weight strip (user, 2026-10-30)"
         },
         "creativeworldgen:meta/farmers_camp": {
           "weight": 1,
@@ -1445,17 +1430,18 @@
       }
     },
     "sky": {
-      "note": "Sky structures: Cloud Storage's hot air balloons and sky temples, AE2 meteorites (same rate as the clouds). Meta structures join later; floating islands (creativeworldgen:sky_island) since 2026-11-06.",
+      "note": "Sky structures: Cloud Storage's hot air balloons and sky temples, AE2 meteorites (far rarer than the clouds since 2026-12-27). Meta structures join later; floating islands (creativeworldgen:sky_island) since 2026-11-06.",
       "placement": {
         "spacing": 64,
-        "separation": 16,
+        "separation": 12,
         "salt": 444386725
       },
       "structures": {
         "ae2:meteorite": {
           "weight": 100,
-          "frequency": 0.985,
-          "fit_keep": false
+          "frequency": 0.04,
+          "fit_keep": false,
+          "note": "About 1 per 600 x 600 chunks (1 per 125 before; structures/sky #1, owner, 2026-12-27)."
         },
         "cloudstorage:big_balloon": {
           "weight": 100,
@@ -1498,10 +1484,10 @@
           "note": "Meta structure with an anchor: never picked by this weight; it takes \"share\" (meta_structures.json) of the slots its anchors win here, so no member's rate changes. Keep the weight at 1."
         },
         "creativeworldgen:sky_island": {
-          "weight": 100,
-          "frequency": 0.985,
+          "weight": 33,
+          "frequency": 0.293,
           "fit_keep": false,
-          "note": "Sky Structures' floating island (one template, 135 to 165 blocks up), standalone since 2026-11-06; also a part of meta/sky_village_islands."
+          "note": "Sky Structures' floating island (one template by the biome below, 135 to 165 blocks up), a third as often since 2026-12-16 (weight 100 -> 33, sky-structures #1), standalone since 2026-11-06; also a part of meta/sky_village_islands. Frequency 0.985 -> 0.293: about 1 per 400 x 400 chunks (1 per 218 before; structures/sky #4, owner, 2026-12-27)."
         }
       }
     },
@@ -1574,7 +1560,7 @@
         "salt": 1361593970,
         "exclusion_zone": {
           "other_set": "creativeworldgen:group/settlements",
-          "chunk_count": 4
+          "chunk_count": 8
         }
       },
       "biome_frequency": {
@@ -1603,57 +1589,57 @@
         },
         "illager_siege_weapons:ballista": {
           "weight": 100,
-          "frequency": 1.0,
+          "frequency": 0.5,
           "fit_base": {
             "weight": 100,
-            "frequency": 1.0
+            "frequency": 0.5
           },
-          "tuned": "Vehicles group rates hand-set, equal weights (plan 7.4.5, 2026-10-14); kept by the weight strip (user, 2026-10-30)"
+          "tuned": "Vehicles group rates hand-set, equal weights (plan 7.4.5, 2026-10-14); kept by the weight strip (user, 2026-10-30); frequency 1.0 -> 0.5, half as common (structures/rates #1, owner, 2026-12-27)"
         },
         "illager_siege_weapons:battering_ram": {
           "weight": 100,
-          "frequency": 1.0,
+          "frequency": 0.5,
           "fit_base": {
             "weight": 100,
-            "frequency": 1.0
+            "frequency": 0.5
           },
-          "tuned": "Vehicles group rates hand-set, equal weights (plan 7.4.5, 2026-10-14); kept by the weight strip (user, 2026-10-30)"
+          "tuned": "Vehicles group rates hand-set, equal weights (plan 7.4.5, 2026-10-14); kept by the weight strip (user, 2026-10-30); frequency 1.0 -> 0.5, half as common (structures/rates #1, owner, 2026-12-27)"
         },
         "illager_siege_weapons:catapult": {
           "weight": 100,
-          "frequency": 1.0,
+          "frequency": 0.5,
           "fit_base": {
             "weight": 100,
-            "frequency": 1.0
+            "frequency": 0.5
           },
-          "tuned": "Vehicles group rates hand-set, equal weights (plan 7.4.5, 2026-10-14); kept by the weight strip (user, 2026-10-30)"
+          "tuned": "Vehicles group rates hand-set, equal weights (plan 7.4.5, 2026-10-14); kept by the weight strip (user, 2026-10-30); frequency 1.0 -> 0.5, half as common (structures/rates #1, owner, 2026-12-27)"
         },
         "illager_siege_weapons:reinforced_battering_ram": {
           "weight": 100,
-          "frequency": 1.0,
+          "frequency": 0.5,
           "fit_base": {
             "weight": 100,
-            "frequency": 1.0
+            "frequency": 0.5
           },
-          "tuned": "Vehicles group rates hand-set, equal weights (plan 7.4.5, 2026-10-14); kept by the weight strip (user, 2026-10-30)"
+          "tuned": "Vehicles group rates hand-set, equal weights (plan 7.4.5, 2026-10-14); kept by the weight strip (user, 2026-10-30); frequency 1.0 -> 0.5, half as common (structures/rates #1, owner, 2026-12-27)"
         },
         "illager_siege_weapons:siege_tower": {
           "weight": 100,
-          "frequency": 1.0,
+          "frequency": 0.5,
           "fit_base": {
             "weight": 100,
-            "frequency": 1.0
+            "frequency": 0.5
           },
-          "tuned": "Vehicles group rates hand-set, equal weights (plan 7.4.5, 2026-10-14); kept by the weight strip (user, 2026-10-30)"
+          "tuned": "Vehicles group rates hand-set, equal weights (plan 7.4.5, 2026-10-14); kept by the weight strip (user, 2026-10-30); frequency 1.0 -> 0.5, half as common (structures/rates #1, owner, 2026-12-27)"
         },
         "illager_siege_weapons:trebuchet": {
           "weight": 100,
-          "frequency": 1.0,
+          "frequency": 0.5,
           "fit_base": {
             "weight": 100,
-            "frequency": 1.0
+            "frequency": 0.5
           },
-          "tuned": "Vehicles group rates hand-set, equal weights (plan 7.4.5, 2026-10-14); kept by the weight strip (user, 2026-10-30)"
+          "tuned": "Vehicles group rates hand-set, equal weights (plan 7.4.5, 2026-10-14); kept by the weight strip (user, 2026-10-30); frequency 1.0 -> 0.5, half as common (structures/rates #1, owner, 2026-12-27)"
         },
         "creativeworldgen:meta/pillager_caravan": {
           "weight": 1,
@@ -1695,6 +1681,33 @@
           "note": "Replacement (a meta structure without an anchor): never picked by this weight; takes 8% of the slots YUNG's desert temple wins and keeps, and builds a vanilla desert pyramid struck by an AE2 meteorite there (user, 2026-10-30: more common than the plain vanilla pyramid, which went from 10% to 5%). Keep the weight at 1."
         },
         "creativeworldgen:meta/desert_temple_ruins": {
+          "weight": 1,
+          "frequency": 1.0,
+          "note": "Meta structure with an anchor: never picked by this weight; it takes \"share\" (meta_structures.json) of the slots its anchors win here, so no member's rate changes. Keep the weight at 1."
+        }
+      }
+    },
+    "jungle_temples": {
+      "note": "Jungle temples: YUNG's jungle temple and the vanilla jungle temple, which takes a share of YUNG's temple slots (\"replaces\" in structure_groups.json); the temple with ruins (meta/jungle_temple_ruins) takes its slots from YUNG's temple as its anchor. Own grid, about 1 temple per 45 x 45 chunks of jungle (1 per 19.5 in the surface dungeons; structures/rates-and-groups #2, owner, 2026-12-27).",
+      "placement": {
+        "spacing": 32,
+        "separation": 20,
+        "salt": 1118855535
+      },
+      "structures": {
+        "betterjungletemples:jungle_temple": {
+          "weight": 100,
+          "frequency": 0.561,
+          "fit_keep": false
+        },
+        "minecraft:jungle_pyramid": {
+          "weight": 1,
+          "frequency": 1.0,
+          "replaces": "betterjungletemples:jungle_temple",
+          "share": 0.1,
+          "note": "Replacement: never picked by this weight; takes 10% of the slots YUNG's jungle temple wins and keeps (where both can stand), so temples stay as common as before and 1 in 10 is vanilla. Keep the weight at 1."
+        },
+        "creativeworldgen:meta/jungle_temple_ruins": {
           "weight": 1,
           "frequency": 1.0,
           "note": "Meta structure with an anchor: never picked by this weight; it takes \"share\" (meta_structures.json) of the slots its anchors win here, so no member's rate changes. Keep the weight at 1."
@@ -2197,8 +2210,9 @@
           "fit_keep": false
         },
         "terralith:underground/old_refinery": {
-          "frequency": 0.1166,
-          "fit_keep": false
+          "frequency": 0.0583,
+          "fit_keep": false,
+          "note": "The mining dredge with the iron ore pile: half as common (frequency 0.1166 before; structure-contents #1, owner, 2026-12-22)."
         },
         "terralith:underground/sunken_tower": {
           "frequency": 0.4277,
@@ -2336,6 +2350,7 @@
       "pillager_settlements": 90,
       "surface_dungeons": 80,
       "desert_temples": 82,
+      "jungle_temples": 81,
       "witch_huts": 79,
       "entrance_dungeons": 78,
       "vehicles": 76,
@@ -2350,7 +2365,8 @@
       "flotsam": 25
     },
     "structures": {
-      "#priority/big_settlements": 100
+      "#priority/big_settlements": 100,
+      "#priority/landmarks": 97
     },
     "shape": [
       "settlements"
@@ -2358,7 +2374,7 @@
     "peaceful": {
       "_readme": "Peaceful radius (2026-10-12): no hostile structure starts with a piece within this many chunks (square, in XZ, measured from the peaceful structure's piece boxes, not its start chunk) of a peaceful one, whatever the ranks; the hostile start is dropped like a wrong biome. Peaceful structures ignore hostile ones in their own rank check and shaping. groups: radius per group (every member); structures: per \"#tag\" or id, over its group's. hostile: group names, \"#tag\"s or ids. 1 to 16 chunks. A structure both peaceful and hostile stays peaceful.",
       "groups": {
-        "settlements": 5,
+        "settlements": 8,
         "remote": 3
       },
       "structures": {
@@ -2368,6 +2384,7 @@
         "pillager_settlements",
         "surface_dungeons",
         "desert_temples",
+        "jungle_temples",
         "witch_huts",
         "entrance_dungeons",
         "vehicles"

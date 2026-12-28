@@ -6,6 +6,7 @@
 pace 1
 
 ## SQ-R11-BOOT | boot clean of CE / CD / CB mixin and registry errors
+@family server/setup
 bootexpect Done \(
 bootreject (Mixin apply failed|InvalidInjectionException|Critical injection failure).*(creativeengineering|creativedelight|creativedelight|creativebrewing|blockheads_additions)
 bootreject Registry Object not present
@@ -13,6 +14,7 @@ bootreject \[NCH\].*(does not exist or is empty|error|Error)
 look latest.log NCH / KubeJS lines listed by the following rows
 
 ## SQ-R11-BOT | fake player joins
+@family server/player/pack
 > gamerule sendCommandFeedback true
 > time set noon
 > pbot spawn qa 0 -60 0
@@ -20,6 +22,8 @@ look latest.log NCH / KubeJS lines listed by the following rows
 expect ceperfbot ok
 
 ## SQ-CBJ-01 | Creative Brewing nests both ports
+@family server/load/farming
+@feature creative_brewing
 bootexpect \[creativebrewing\] members: \[vinery, brewinandchewin\]
 bootreject \[creativebrewing\].*NOT loaded
 bootreject member .* is loaded from
@@ -27,12 +31,16 @@ shell grep -qE "JarInJarDependencyLocator.*backportedVinery|backportedVinery.*(J
 shell grep -qE "JarInJarDependencyLocator.*backportedBrewin|backportedBrewin.*(JarInJar|jij)" logs/debug.log
 
 ## SQ-CBJ-02 | startup script order and server scripts ready
+@family server/load/food
+@feature creative_brewing
 shell grep -n "startup script packs in order" logs/kubejs/startup.log | grep -q "creativedelight.*creativebrewing"
 shell grep -q "\[creativebrewing\] core finished, members: vinery, brewinandchewin" logs/kubejs/startup.log logs/latest.log
 shell ! grep -q "global.CD missing" logs/kubejs/startup.log logs/latest.log
 shell grep -q "\[creativebrewing\] server scripts ready, members on: vinery, brewinandchewin" logs/kubejs/server.log logs/latest.log
 
 ## SQ-CBJ-03 | members config and the three namespaces
+@family server/blocks/pack
+@feature creative_brewing
 shell grep -qE "^\s*vinery\s*=\s*true" config/creativebrewing-common.toml
 shell grep -qE "^\s*brewinandchewin\s*=\s*true" config/creativebrewing-common.toml
 shell test "$(grep -c '^\s*\[' config/creativebrewing-common.toml)" = 1
@@ -43,6 +51,8 @@ reject Unknown item
 look the three items resolve; foundation recipes list is non-empty (any foundation id)
 
 ## SQ-KT-22 | Cooking for Blockheads member boots
+@family server/load/food
+@feature kitchen
 bootexpect blockheads_additions
 bootreject (Mixin apply failed|InvalidInjectionException).*(BlockStateCounterTopperMixin|CfbOven|CfbCorner)
 bootreject Duplicate capability key
@@ -51,6 +61,8 @@ bootreject \[blockheads_additions\] could not add the wood racks
 shell grep -q "^\s*\[kitchen\]" config/blockheads_additions-common.toml
 
 ## SQ-KT-23 | 40 wood racks: recipes, slab tag, mineable
+@family server/blocks/food
+@feature kitchen
 > zq recipes _spice_rack
 > zq recipes _tool_rack
 > zq itemtag creativedelight:rack_slabs/other
@@ -63,6 +75,8 @@ reject itemtag creativedelight:rack_slabs/other .*minecraft:oak_slab
 look 40 rack recipes (20 + 20); cookingforblockheads:spice_rack and tool_rack take #creativedelight:rack_slabs/other; mineable/axe lists the racks (blocktag line is long; grep spice_rack)
 
 ## SQ-KT-24 | oak spice rack block entity keeps and drops items
+@family server/blocks/food
+@feature kitchen
 > setblock 40 -60 1 minecraft:oak_planks
 > setblock 40 -60 0 cookingforblockheads:oak_spice_rack[facing=north]
 > data get block 40 -60 0
@@ -77,6 +91,8 @@ expect "minecraft:sugar"
 > kill @e[type=item]
 
 ## SQ-KT-25 | /kttest and /kctest against the moved code
+@family server/load/food
+@feature kitchen
 > kttest
 sleep 20
 > kctest
@@ -86,6 +102,8 @@ count \[kctest\] PASS >= 9
 look kt 30 of 34 expected with the known KT-15d / KT-17 expectation fails; kc 9 of 9; any class-not-found = member jar not nested
 
 ## SQ-CDF-07 | Brewin' dishes in Creative Delight (boot with Brewin')
+@family server/blocks/food
+@feature creative_delight
 > zq rdetail quiche
 > zq rdetail horror_lasagna
 > zq itemtag brewinandchewin:cooked_horror_lasagna_meats
@@ -93,6 +111,8 @@ expect creativedelight:createsequencedassembly/quiche_egg_solution_sequenced_ass
 look horror lasagna recipe present; the without-Brewin' half runs on boot 1b (p1b_nocb.qb)
 
 ## SQ-PRI-01 | Brewin' tags moved to CD; emptied pack scripts silent
+@family server/blocks/food
+@feature creative_common
 > zq itemtag brewinandchewin:cooked_horror_lasagna_meats
 > zq tagsof farmersdelight:beef_patty
 > zq tagsof brewinandchewin:kimchi
@@ -108,6 +128,8 @@ expect itemtag brewinandchewin:cooked_horror_lasagna_meats .*minecraft:mutton
 look lasagna meats = beef, mutton, beef patty, cooked mutton chops; kimchi in the cooked soup-veggie tag; bell peppers in the pizza topping tag; the three dishes have recipes
 
 ## SQ-WCT-01 | six watering can ids, recipes
+@family server/blocks/farming
+@feature hearth_and_harvest
 bootreject (?i)duplicate.*watering_can
 > zq item hearthandharvest:watering_can
 > zq item hearthandharvest:iron_watering_can
@@ -122,6 +144,8 @@ count smithing/[a-z_]*watering_can >= 5
 look six ids resolve once; base can recipe under creativedelight; five smithing recipes
 
 ## SQ-WCT-02 | cauldron fills by tier
+@family server/player/farming
+@feature hearth_and_harvest
 > setblock -30 -60 -15 minecraft:water_cauldron[level=3]
 > tp qa -30 -60 -13
 > item replace entity qa weapon.mainhand with hearthandharvest:watering_can
@@ -154,6 +178,8 @@ expect WaterLevel: 21
 count Test passed >= 3
 
 ## SQ-WCT-03 | Just a Well fills an iron can (lower and roof half)
+@family server/player/food
+@feature hearth_and_harvest
 > setblock -36 -60 -15 well:well
 > data get block -36 -60 -15
 > data get block -36 -59 -15
@@ -171,6 +197,8 @@ sleep 20
 look WaterLevel 12 after each use; well tank down 1000 mB per fill; an empty well (no rain / no water below) = setup, not the can: record the tank NBT
 
 ## SQ-WCT-04 | dragon can soaks 7x7, copper can the centre only
+@family server/player/food
+@feature hearth_and_harvest
 > gamerule randomTickSpeed 0
 > fill -43 -61 -33 -37 -61 -27 minecraft:farmland[moisture=0]
 > fill -43 -60 -33 -37 -60 -27 minecraft:wheat[age=0]
@@ -192,6 +220,8 @@ count Test passed >= 4
 > gamerule randomTickSpeed 3
 
 ## SQ-WCT-05 | diamond can smithing recipe; over-full can clamps
+@family server/player/food
+@feature hearth_and_harvest
 > zq rdetail smithing/diamond_watering_can
 expect golden_watering_can
 > gamerule randomTickSpeed 0
@@ -205,6 +235,8 @@ expect golden_watering_can
 look smithing base golden can, addition diamond; old can reads 8 and drops to 7 after the use (WaterLevel 7 in the NBT, or 15 if the clamp is on read only: record)
 
 ## SQ-WC-03 | (rerun on the moved can) bone meal loads from the off hand
+@family server/blocks/farming
+@feature hearth_and_harvest
 > setblock -20 -61 -20 minecraft:farmland
 > setblock -20 -60 -20 minecraft:wheat[age=0]
 > tp qa -20 -60 -22
@@ -221,6 +253,8 @@ expect entity data: 61b
 > item replace entity qa weapon.offhand with minecraft:air
 
 ## SQ-WC-05 | (rerun on the moved can) golden can soaks 3x3 farmland and mulch
+@family server/player/farming
+@feature hearth_and_harvest
 > gamerule randomTickSpeed 0
 > fill -26 -61 -21 -24 -61 -19 minecraft:farmland[moisture=0]
 > fill -26 -60 -21 -24 -60 -19 minecraft:wheat[age=0]
@@ -241,6 +275,8 @@ expect Successfully filled 9 block
 look second "filled 9" = mulch soaked (moisture=1); if 0, the mulch property value differs: record the mulch state
 
 ## SQ-HR-01 | raspberry member loads
+@family server/blocks/farming
+@feature hearth_and_harvest
 bootreject (?i)(missing|unknown).*(raspberry)
 bootreject hearthandharvest/.*\.js.*(Error|error)
 > zq item hearthandharvest:raspberry_pips
@@ -250,6 +286,8 @@ reject Unknown item
 expect raspberry_pips_from_raspberry
 
 ## SQ-HR-02 | pips plant on dirt, not sand; grow to age 3
+@family server/player/farming
+@feature hearth_and_harvest
 > setblock 20 -61 -10 minecraft:dirt
 > setblock 22 -61 -10 minecraft:sand
 > tp qa 21 -60 -12
@@ -267,6 +305,8 @@ sleep 45
 count Test passed >= 3
 
 ## SQ-HR-03 | harvest: age 2 nothing, age 3 drops 2-3, bush to age 1
+@family server/player/farming
+@feature hearth_and_harvest
 > kill @e[type=item]
 > clear qa
 > setblock 24 -61 -10 minecraft:grass_block
@@ -284,6 +324,8 @@ sleep 2
 look age 2: the first `if entity` fails (no drop); age 3: 2-3 raspberries on the ground or in qa's inventory; bush age 1 Test passed
 
 ## SQ-HR-04 | tags; fox eats from the bush
+@family server/entities/farming
+@feature hearth_and_harvest
 > zq tagsof hearthandharvest:raspberries
 > zq tagsof hearthandharvest:raspberry_pips
 expect forge:fruits/raspberries
@@ -301,12 +343,15 @@ sleep 60
 look fox emptied the bush (age 1 Test passed) and holds a raspberry; a fox asleep at noon does not forage (vanilla): rerun at night if it fails
 
 ## SQ-SB31-01 | small changes batch mixins load; treated stick places
+@family server/blocks/pack
 bootreject (Mixin apply failed|InvalidInjectionException).*(SpoutGunFarmland|HandcraftedNightstand|HandcraftedItemHoldingSaveMixin|TreatedStickPlaceMixin|TomatoClimbTreatedStickMixin|SuppTomatoClimbTreatedStickMixin|BlockItemOwnStackFillMixin)
 > setblock -5 -60 30 creativedelight:treated_stick
 > execute if block -5 -60 30 creativedelight:treated_stick
 expect Test passed
 
 ## SQ-NS-01 | nightstand storage (first half; restart half in p1b)
+@family server/blocks/gameplay
+@feature furniture_storage
 > setblock 40 -60 10 handcrafted:oak_nightstand
 > setblock 42 -60 10 everycomp:hc/architects_palette/twisted_nightstand
 > item replace block 40 -60 10 container.0 with minecraft:sugar
@@ -323,6 +368,8 @@ expect minecraft:sugar
 look the hopper below pulled the sugar; restart and break halves in p1b
 
 ## SQ-SVA-05 | brewery sky houses carry hanging herbs
+@family server/blocks/worldgen
+@feature sky_village_addons
 > forceload add 96 96 160 160
 > place template skyvillages:letsdo_brewery/sky_village_letsdo_brewery_0 100 -40 100
 > place template skyvillages:letsdo_brewery/sky_village_letsdo_brewery_1 130 -40 100
@@ -333,6 +380,8 @@ sleep 3
 look counts 4 (template 0) and 2 (template 1); no brewery:dried_* left; `count` prints the total per box
 
 ## SQ-TSK-02 | tomato vines climb treated sticks
+@family server/blocks/farming
+@feature treated_sticks
 > gamerule randomTickSpeed 0
 > setblock -10 -61 30 minecraft:farmland[moisture=7]
 > setblock -10 -60 30 farmersdelight:tomatoes[age=3]
@@ -351,6 +400,8 @@ count Test passed >= 2
 look FD vine climbed into treated_stick_tomatoes, at most three high; Supplementaries stick tomatoes likewise (third Test passed)
 
 ## SQ-TSK-03 | broken soil reverts vines; treated stick loot
+@family server/blocks/farming
+@feature treated_sticks
 > kill @e[type=item]
 > setblock -10 -61 30 minecraft:air destroy
 sleep 2
@@ -363,6 +414,8 @@ sleep 2
 look vine reverted to treated_stick and dropped FD tomato loot; each axe loot = 1 treated stick (3 total)
 
 ## SQ-DM-03 | dandelion maturing: fertile soil about twice as fast as rich soil
+@family server/blocks/food
+@feature veggies_delight
 > gamerule randomTickSpeed 0
 > fill 20 -61 30 29 -61 30 farmersdelight:rich_soil
 > fill 20 -61 32 29 -61 32 creativedelight:fertile_soil
@@ -379,6 +432,8 @@ sleep 30
 look fertile row (z 32) matures about twice as fast as rich row (z 30); fertile soil id may differ (record the fill error if any)
 
 ## SQ-POT-08 | flower pot rules: mixins, tags, recipe
+@family server/blocks/farming
+@feature flower_pots
 bootreject (Mixin apply failed|InvalidInjectionException).*(FramedFlowerPotUnframedMixin|SuppFlowerBoxPlantsMixin|SiltPotSoilMixin)
 bootreject Failed to load model.*(creativeengineering:block/flower_box|vinery:block/flower_box_centered)
 bootreject (?i)blockstate.*vinery:flower_box
@@ -390,6 +445,8 @@ expect farmersdelight:rich_soil
 look flower_box_plants has cactus, glow_berries, poppy and not azalea; planter_box_banned has azalea; one hanging_pot recipe with rich soil. Fake-player click half: `/flowerworld` table on boot 2 (SQ-POT-07)
 
 ## SQ-PRI-02 | Floral Enchantment large pots: recipe gone, block kept
+@family server/blocks/food
+@feature creative_common
 > zq recipes floral_large
 > zq makes floralench:
 > setblock 60 -60 30 floralench:floral_large_pot_poppy
@@ -397,6 +454,8 @@ look flower_box_plants has cactus, glow_berries, poppy and not azalea; planter_b
 look no floral large pot recipe; the setblock works or names the real id (31 ids, prefix floral_large_); JEI / creative tabs hiding is CQ-PRI-02 side
 
 ## SQ-PRI-03 | JRFTL gone
+@family server/blocks/pack
+@feature creative_common
 shell ! ls mods config | grep -qi jrftl
 bootreject (?i)jrftl
 > zq item jrftl:prepared_flesh
@@ -404,12 +463,16 @@ bootreject (?i)jrftl
 look prepared_flesh: a CE or KubeJS replacement item resolves, or the route lists the pack's own prepared flesh; rotten flesh still in the Create / IE recipes
 
 ## SQ-JRFTL-01 | prepared flesh recipes
+@family server/blocks/mobs
+@feature creative_flesh
 > zq makes prepared_flesh
 > zq uses prepared_flesh
 > zq makes minecraft:leather
 look creosote filling and IE bottling on rotten flesh make prepared flesh; smoking prepared flesh gives leather
 
 ## SQ-NCH-01 | NCH numeric defaults: no empty-stack error, sawdust smelts in 10 s
+@family server/blocks/pack
+@feature pack_tooling
 bootreject Can't modify the empty stack
 kjsreject Can't modify the empty stack
 > zq rdetail sawdust
@@ -419,6 +482,8 @@ sleep 12
 look sawdust smelting recipe cookingtime 200; the furnace output slot (Slot 2b) holds ash after 12 s
 
 ## SQ-GT-31 | felsic helmet reach potion mB from config
+@family server/blocks/gear
+@feature gear_tuning
 bootreject \[NCH.cfg\] no CEConfig.CRAFTING.FELSIC_
 shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeengineering-common.toml crafting.felsic_helmet reachPotionMb 100
 > reload
@@ -430,10 +495,14 @@ shell sed -i '/reachPotionMb = 100/d' config/creativeengineering-common.toml
 look recipe shows a 100 mB Long Reach fill and a 500 mB Magic Resistance fill; if the override line is missing, the toml change is not re-read on /reload (record, check on the p1b restart)
 
 ## SQ-RE-16 | amethyst shard crushing
+@family server/blocks/tech
+@feature recipes_engineering
 > zq uses minecraft:amethyst_shard
 look millstone and crushing wheels: one recipe each, 75 % amethyst dust; IE crusher: dust + 25 % dust; no glowstone output from shards
 
 ## SQ-RW-23c | smokable shape tags hold only overworld woods (bug batch SQ-RW-23b)
+@family server/blocks/tech
+@feature recipes_wood
 > zq rdetail smoking/
 > zq itemtag creativeengineering:smokable/planks
 > zq itemtag creativeengineering:smokable/logs
@@ -441,11 +510,15 @@ reject itemtag creativeengineering:smokable/.*(botania:|driftwood|quark:|crimson
 look 13 smoking recipes (cookingtime 200); each smokable/* tag = the 7 minecraft overworld woods incl. mangrove
 
 ## SQ-TER-01b | ancient crypt sunk without warning
+@family server/jarsets/worldgen
+@feature creative_worldgen
 bootexpect \[terrain-adaptation\] world load
 bootreject ancient_crypt.*ignored
 look the load line counts 7 sunk starts; placement half on the worldgen boot
 
 ## SQ-CM-35 | calamari tags and dishes (with SQ-CM-32)
+@family server/blocks/farming
+@feature composting
 > zq itemtag forge:squid_tentacles
 > zq itemtag forge:foods/tentacles
 > zq rdetail takoyaki
@@ -464,12 +537,16 @@ expect squid_and_pickles
 look both tags hold raw calamari; takoyaki (miners_delight) takes calamari in both slots; no empty slots
 
 ## SQ-FFH-03 | zucchini quiche sequenced assembly parses
+@family server/blocks/food
+@feature food_families
 kjsreject Error parsing recipe creativedelight:createsequencedassembly/zucchini_quiche
 > zq rdetail zucchini_quiche
 expect zucchini_quiche_sequenced_assembly
 look pie crust base, 3 roasted zucchini deploys, cooked meat deploy, 250 mB milk fill
 
 ## SQ-RSP-09 | drink filling and draining recipes
+@family server/blocks/food
+@feature farmers_respite
 kjsreject Error parsing recipe creativedelight:createfilling/
 > zq rdetail createfilling/
 > zq rdetail createemptying/
@@ -477,6 +554,8 @@ kjsreject Error parsing recipe creativedelight:createfilling/
 look Milk Coffee, Lavender Tea, Matcha Latte, Coffee filling + emptying at 250 mB; copper cup <-> water; machine run is a client hand check
 
 ## SQ-AC-02 | dragon set 36 armor, 18 toughness
+@family server/data/gear
+@feature gear_tuning
 > item replace entity qa armor.head with dragonloot:dragon_helmet
 > item replace entity qa armor.chest with dragonloot:dragon_chestplate
 > item replace entity qa armor.legs with dragonloot:dragon_leggings
@@ -489,12 +568,16 @@ expect armor_toughness for entity qa is 18
 > clear qa
 
 ## SQ-TL-09 | /cegen lists the generators
+@family server/load/pack
+@feature pack_tooling
 > cegen
 sleep 3
 reject \[cegen\].*(Error|error|failed)
 look lists the generators from tools/generators.json with groups (stacks among them)
 
 ## SQ-CBJ-05 | Brewin' member switch read on /reload (last: changes the config)
+@family server/load/food
+@feature creative_brewing
 shell sed -i -E 's/^(\s*brewinandchewin\s*=\s*)true/\1false/' config/creativebrewing-common.toml
 > reload
 sleep 15

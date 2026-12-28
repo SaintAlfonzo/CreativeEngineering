@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1216e: the old save of the Creative Atmosphere merge (plan_creative_atmosphere.md 14, creative_atmosphere.md 2).
+# Boot 1 runs the installed jars from before the merge (NOSWAP=1); then oldsave_swap.sh; boot 2 runs atm_new.qb. Superflat.
+
+@@section 1
+@@title r1216e a world saved with Creative Calendar and Creative Elements (creative-split #20)
+@@family server/load/gameplay
+@@feature creative_atmosphere
+@@date 2026-12-16
+@@jars creativecompat
+@@sources feature_writeup/creative_atmosphere.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/OldKeys.java
+@@table
+
+## SQ-ATM-01A | old jars: season, effects, entity data, items, a block, a falling layer and the config files saved
+@group A
+@commands season Mid Autumn, day 40; a villager with acclimation data, the same villager with the Cold effect, a chest with a witch hat and a waterskin, full bamboo leaves and heat treated glass, a falling layer that cannot fall, a cold bot; save; then villagerAcclimation 43.0 written into the old creativeelements-common.toml
+@reviewed 2026-12-23
+@pass everything is there before the save; both old config files exist
+@fails the pre-merge jars (no finding for the merge)
+@absent creativeelements:water creativeelements:acclimation creativeelements:gold_witch_hat creativeelements:heat_treated_glass creativeelements:cold creativeelements:freezing creativecompat:bamboo_leaves_full creativecompat:falling_layer (ids of the jars before the merge)
+pace 1
+> forceload add 15984 15984 16031 16031
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+# BF-FIX r1216e 2026-12-16: the season follows the clock, so the time comes first; the leaves have layers, not persistent;
+# the cow lost its tag at once, so the villager carries the effect
+# r1224: the two apart, on a server that caught up; in one lagging tick the season went back to the clock's
+sleep 15
+> time set 960000
+sleep 5
+> season set MID_AUTUMN
+sleep 5
+> pbot spawn osb 16010.5 -60 16010.5 minecraft:overworld survival
+> fill 16000 -60 16000 16004 -60 16000 minecraft:air
+> setblock 16000 -60 16000 minecraft:chest{Items:[{Slot:0b,id:"creativeelements:gold_witch_hat",Count:1b},{Slot:1b,id:"cold_sweat:filled_waterskin",Count:1b,tag:{Temperature:-20.0d,"creativeelements:water":1b}}]}
+> setblock 16002 -60 16000 creativecompat:bamboo_leaves_full[layers=6]
+> setblock 16004 -60 16000 creativeelements:heat_treated_glass
+> kill @e[tag=osv]
+> summon mca:male_villager 16006.5 -60 16000.5 {Tags:["osv"],NoAI:1b,PersistenceRequired:1b,ForgeData:{"creativeelements:mob_temp_init":1b,"creativeelements:acclimation_max":40.0d,"creativeelements:acclimation":-31.5d}}
+> effect give @e[tag=osv] creativeelements:cold 1000000
+> effect give osb creativeelements:cold 1000000
+sleep 5
+> season get
+expect (?i)mid.?autumn
+> data get block 16000 -60 16000
+expect creativeelements:gold_witch_hat
+expect creativeelements:water
+> cdevtest state 16002 -60 16000
+expect state="?creativecompat:bamboo_leaves_full
+> cdevtest state 16004 -60 16000
+expect state="?creativeelements:heat_treated_glass
+> data get entity @e[tag=osv,limit=1] ForgeData
+expect creativeelements:acclimation
+> data get entity @e[tag=osv,limit=1] ActiveEffects
+# the mod keeps its own Hot or Cold on a villager by its reading
+expect creativeelements:(hot|cold)
+> data get entity osb ForgeData
+> pbot remove osb
+sleep 2
+> save-all flush
+waitlog Saved the game 300
+shell ls config | grep -c -E "^creative(calendar|elements)-common.toml$" | grep -x 2
+# r1224 (2026-12-23): the step r1216e2 left out. A value of its own in the old file, for SQ-ATM-01 to find in the merged one
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeelements-common.toml temperature.mobs villagerAcclimation 43.0
+shell grep -n "villagerAcclimation = 43" config/creativeelements-common.toml

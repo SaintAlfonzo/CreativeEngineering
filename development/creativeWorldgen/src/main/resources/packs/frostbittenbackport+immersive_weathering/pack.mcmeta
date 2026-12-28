@@ -1,0 +1,8 @@
+{
+  "pack": {
+    "description": "Creative Worldgen: Minecraft 26.4 (thin) icicles beside Immersive Weathering's (thick) ones in icy biomes, half each (FB-5, temperature #31)",
+    "pack_format": 10,
+    "forge:resource_pack_format": 9,
+    "forge:data_pack_format": 10
+  }
+}

@@ -36,6 +36,8 @@
 pace 1
 
 ## SQ-PWG-72 | -14 loads (phase 9.2): version, registries (menus 7), packets, 94 recipes, zpwg9 check, zpwg9b check, ponder datapack, reload
+@family server/blocks/tech
+@feature power_grid
 bootexpect Power grid starting, prepare to be electrocuted \(1\.19\.2 port, phase 9\.2\)
 bootexpect Done \(
 bootexpect Loaded 28 component items
@@ -125,6 +127,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look ns entity_type as on -12 (record); both packets lines: ordinals consecutive (CHANGE_SCREEN = COMPONENT_ITEMS + 1, SAVE_SCHEMATIC + 2); shell 1: one `Loaded 28 component items` at boot, no mixin error, circuit_design lines are no errors; shell 2: a second `Loaded 28` after the reload; zpwg9b check identical after the reload
 
 ## SQ-PWG-SETUP14A | P9b area (forceloaded in SQ-PWG-72): clear its generated animals; no mob spawning, no fire spread (not a row)
+@family server/load/tech
+@feature power_grid
 > gamerule doMobSpawning false
 > gamerule doFireTick false
 > weather clear
@@ -132,12 +136,16 @@ look ns entity_type as on -12 (record); both packets lines: ordinals consecutive
 sleep 2
 
 ## SQ-PWG-SETUP14P7 | forceload the P7 spot X 1095 to 1115, Z 1535 to 1545 for SQ-PWG-57's fake player (not a row)
+@family server/load/tech
+@feature power_grid
 > forceload add 1095 1535 1115 1545
 sleep 5
 > kill @e[type=!minecraft:player,x=1095,y=-64,z=1535,dx=20,dy=40,dz=10]
 sleep 2
 
 ## SQ-PWG-57 | PWG-34 worn battery: output fraction (0.25 floor, 0 below one use), Capacity max, worn tick moves FE to the held item
+@family server/blocks/tech
+@feature power_grid
 > zpwg7 fp 1100 -60 1540
 > zpwg7 wear 20000
 > zpwg7 bat
@@ -175,6 +183,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look B20 rerun (-10 failed: held=ae2:wireless_terminal fe 0/3200000 -> 0/3200000 charge 20000/20000 -> 0/20000): FE gained must equal charge lost on the x1 line (all 20000 in one tick is a pass for a big buffer); record the feitems list and the chosen {FE}; record FE gained and charge lost per tick (row: equal; one tick moves at most what the item accepts); capture FAIL = no empty FE item in the pack: then the worn tick is CQ-PWG-18 only
 
 ## SQ-PWG-73 | PWG-41 (P9b part): design table power by cord (100 / 130 V), menus, editor packets (fromboard, screen), B21 reach, item NBT round trip, write (B23) and load
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -60 1810 powergrid:circuit_design_table facing=north
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1100 -60 1813 powergrid:socket facing=down
@@ -238,6 +248,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look cord socket line result=true/true (or a cord-next message; record); 100 V power about 20.8, 130 V about 35.2 (480 ohm); first write: slot 1 empty, slot 2 the schematic, table name=null components=0; second write (B23): slot 1 keeps the blank, slot 2 unchanged; load: slot 0 the schematic, slot 1 the blank, table "Test Resistor" components=3; packet sizes a few hundred bytes
 
 ## SQ-PWG-74 | PWG-41: a design written on the table becomes a board (creative sneak-use, place) that solves like the source board
+@family server/blocks/tech
+@feature power_grid
 > zpwg9b write 1100 -60 1810
 waitlog \[zpwg9b\] done 20
 > zpwg9b toboard 1100 -60 1810 1106 -60 1820
@@ -268,6 +280,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look gauge about 0.1 A (10 V / 100 ohm, 2 %; be line); toboard use item has no name (upstream resets it); record the placed board's facing / rotation; both bmaps list the same two bundles (if the gauge reads 0, rewire by bmap and record)
 
 ## SQ-PWG-75 | board edit menu (creative only) and board editor save: B22 name kept, survival refused, B21 reach
+@family server/blocks/tech
+@feature power_grid
 > zpwg9b fp 1106 -60 1822
 waitlog \[zpwg9b\] done 20
 > zpwg9b buse 1106 -60 1820

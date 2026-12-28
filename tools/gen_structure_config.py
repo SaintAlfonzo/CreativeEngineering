@@ -317,10 +317,10 @@ def scan_mod_jars():
 					structure_biomes[sid] = data.get('biomes')
 				except (json.JSONDecodeError, UnicodeDecodeError):
 					pass
-	# Donor jars (farmers_upstream/, Creative Common worldgen/donor): data the game serves in memory above the installed
+	# Donor jars (upstream/, Creative Common worldgen/donor): data the game serves in memory above the installed
 	# mod's own. Their sets and structures replace the installed jar's, except the foreign-dimension ones the
 	# translator leaves out; sets the donor empties are dropped (the carp pond is gone from 1.0.6).
-	for jar in sorted((MODS_DIR.parent / 'farmers_upstream').glob('*.jar')):
+	for jar in sorted((MODS_DIR.parent / 'upstream').glob('*.jar')):
 		z = zipfile.ZipFile(jar)
 		for name in z.namelist():
 			m = re.match(r'^data/farmers_structures/worldgen/(structure_set|structure)/(.+)\.json$', name)
@@ -337,9 +337,9 @@ def scan_mod_jars():
 		for sid in DONOR_EMPTIED_SETS:
 			structure_sets.pop(sid, None)
 	# Ender's additions (End's Delight member, ends_delight.md 5.9): the End House set and structure come from the
-	# 1.1.4 donor in enders_upstream/, served in memory by EndersTranslator, which gives biome ids their minecraft:
+	# 1.1.4 donor in upstream/, served in memory by EndersTranslator, which gives biome ids their minecraft:
 	# namespace (the structure type change does not matter here).
-	for jar in sorted((MODS_DIR.parent / 'enders_upstream').glob('*.jar')):
+	for jar in sorted((MODS_DIR.parent / 'upstream').glob('*.jar')):
 		z = zipfile.ZipFile(jar)
 		for kind in ('structure_set', 'structure'):
 			name = f'data/endersdelight/worldgen/{kind}/end_house.json'

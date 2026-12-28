@@ -1,0 +1,103 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-28): two rows for boot D2, the after boot of the wood world. Run them on the running server
+# of d_wood_after.qb AFTER that file's rows; needs f_old_before.qb run on boot D1. No prep of its own (README_step4.md, "Old
+# world"). Area x 291000 to 291031, z 30000 to 30031. SWP-23 first: SWP-24 breaks the blocks.
+# No row has run.
+
+@@section 1
+@@title 1.4.0 step 4b, after boot: the old foods, pots and jars on the current jars
+@@family server/jarsets/pack
+@@feature item_merges
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativecommon creativedelight creativebrewing creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step4b_results.md feature_writeup/item_merges.md
+@@code development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap
+
+## SWP-23 | Food world, after: old foods became the kept ones without a command, the removed ones are gone, nothing else is
+@group A
+@commands the chest, the dropped stacks and the bot of SWP-22 read on the current jars, `/ccswap` not used
+@pass six merged stacks with their old counts, the knife with enchantment, name and wear; the 6 removed foods are empty slots; the diamonds are all there; no error names an old id in the boot log
+@fails merges_*.json, removed.json, ItemMerges (its stamp on chunks and players, SwapConfig switches). Still the old ids: run `/ccswap items`; if that converts them the automatic path is off, still a FAIL
+@from test lines 16, 22 and 26 of step4b_results.md
+@code development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap/ItemMerges.java
+pace 0.4
+> forceload add 291000 30000 291031 30031
+sleep 8
+# no /ccswap here: the world must change by itself on load
+> cdevtest inv 291004 -60 30004
+expect verb=inv slot=0 item=hostiledelight:guardianfillet\*3\b
+expect verb=inv slot=1 item=oceansdelight:bowl_of_guardian_soup\*2\b
+expect verb=inv slot=2 item=farmersdelight:netherite_knife\*1\b
+expect verb=inv slot=3 item=minecraft:glistering_melon_slice\*5\b
+expect verb=inv slot=4 item=creativedelight:canned_glistering_melon_slice\*4\b
+expect verb=inv slot=5 item=hearthandharvest:stomping_basin\*6\b
+expect verb=inv slot=20 item=minecraft:diamond\*7\b
+expect verb=inv .*slots=27 filled=7\b
+> data get block 291004 -60 30004 Items[2]
+expect has the following block data: (?=.*netherite_knife)(?=.*sharpness)(?=.*Shelly)(?=.*Damage: 40)
+> cdevtest items 291006 -60 30010 4 keep
+expect verb=items items=minecraft:glistering_melon_slice:7(\s|$)
+> pbot spawn foldbot 291020.5 -60 30024.5 minecraft:overworld survival
+sleep 5
+> pbot inv foldbot get
+expect verb=pbot\.inv bot=foldbot slot=0 item=hearthandharvest:stomping_basin\*2\b
+expect verb=pbot\.inv bot=foldbot slot=1 item=hostiledelight:guardianfillet\*4\b
+expect verb=pbot\.inv bot=foldbot slot=3 item=minecraft:diamond\*6\b
+reject verb=pbot\.inv bot=foldbot slot=2 item=(?!empty|none|minecraft:air)\S
+> data get entity foldbot EnderItems
+expect has the following entity data: (?=.*minecraft:glistering_melon_slice)(?=.*Count: 9b)
+bootreject (?i)(exception|error).*(kebab|bibimbap|chunkwich|grapevine_pot|golden_melon_slice|guardian(patty|soup)|egg_shell_knife)
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SWP-24 | Food world, after: old Grapevine Pots stay, work and give their grapes back; old Pickling Jar and jam jars keep what they held
+@group A
+@commands the unpressed pot landed on and tapped, a grape added to the empty one, all three broken; the Pickling Jar read and broken; an apple sauce jar added to two old strawberry jars
+@pass the placed pots are still pots with 12 grapes; 9, 12 and 1 grapes come back, once, with one pot or basin item each; the jar held 3 and 2; two strawberry jars and the apple sauce come out
+@fails GrapevinePotBlock.onRemove, FermentingJarBlock, MixedMasonJarBlock.add
+@from test line 22 of step4b_results.md, corrected: only the ITEM becomes a Stomping Basin
+@code development/creativeBrewing/members/vinery development/creativeDelight/members/vintage
+pace 0.4
+> forceload add 291000 30000 291031 30031
+sleep 3
+> pbot spawn foldb2 291016.5 -60 30026.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to foldb2 30
+> clear foldb2
+> effect clear foldb2
+> pbot pickup foldb2 off
+> cdevtest state 291004 -60 30016
+expect verb=state pos=291004,-60,30016 state="?vinery:grapevine_pot\[(?=[^\]]*stage=3\b)(?=[^\]]*storage.12\b)(?=[^\]]*type=red\b)
+> cdevtest state 291008 -60 30016
+expect verb=state pos=291008,-60,30016 state="?vinery:grapevine_pot\[(?=[^\]]*stage=6\b)(?=[^\]]*storage.12\b)(?=[^\]]*type=red\b)
+repeat 5
+> tp foldb2 291004.5 -58.4 30016.5
+sleep 2
+end
+> tp foldb2 291016.5 -60 30026.5
+> cdevtest use 291004 -60 30016 as=foldb2 face=up held=vinery:wine_bottle*1 hand=main
+expect verb=use main=vinery:red_grapejuice_wine_bottle\*1 .*storage.9\b
+> cdevtest use 291012 -60 30016 as=foldb2 face=up held=vinery:red_grape*2 hand=main
+expect verb=use main=vinery:red_grape\*1 .*storage.1\b
+> cdevtest break 291004 -60 30016 as=foldb2
+> cdevtest break 291008 -60 30016 as=foldb2
+> cdevtest break 291012 -60 30016 as=foldb2
+count verb=break drops=\S*vinery:red_grape:9\b == 1
+count verb=break drops=\S*vinery:red_grape:12\b == 1
+count verb=break drops=\S*vinery:red_grape:1\b == 1
+count verb=break drops=\S*(vinery:grapevine_pot|hearthandharvest:stomping_basin):1\b == 3
+> cdevtest inv 291016 -60 30016
+expect verb=inv slot=0 item=minecraft:diamond\*3\b
+expect verb=inv slot=7 item=minecraft:emerald\*2\b
+> cdevtest break 291016 -60 30016 as=foldb2
+expect verb=break drops=vintagedelight:fermenting_jar:1 stacks=1\b
+# old jar blocks take a jar of another kind
+> cdevtest use 291020 -60 30016 as=foldb2 face=up held=vintagedelight:apple_sauce_jar*1 hand=main
+expect verb=use main=empty off=empty state="?vintagedelight:mixed_mason_jars\[[^\]]*jars.3\b
+> cdevtest break 291020 -60 30016 as=foldb2
+expect verb=break drops=(?=\S*strawberry_jam_jar:2\b)(?=\S*apple_sauce_jar:1\b)
+> cdevtest break 291024 -60 30016 as=foldb2
+expect verb=break drops=fruitsdelight:apple_jelly:3(\s|$)
+> pbot remove foldb2
+> forceload remove 291000 30000 291031 30031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

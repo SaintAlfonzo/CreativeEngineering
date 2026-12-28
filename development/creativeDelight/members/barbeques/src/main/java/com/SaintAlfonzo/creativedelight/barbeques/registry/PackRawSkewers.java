@@ -15,8 +15,8 @@ import java.util.function.Supplier;
 
 /**
  * Raw versions of the eight pack skewers (plan_meals_rolls_bbq.md C3, barbeques_delight.md 4.3 #2): one raw item per
- * cooked skewer, under the cooked skewer's own namespace, registered only while that mod is loaded. Not edible, stack 64,
- * the stick (blaze rod for the Nether Skewer) as craft remainder, a {@link BBQSkewerItem} so powders season them and
+ * cooked skewer, under the cooked skewer's own namespace, registered only while that mod is loaded. Its food
+ * values are set by Creative Delight's creativedelight/dish_values.js (half of the cooked skewer). Stack 64, the stick (blaze rod for the Nether Skewer) as craft remainder, a {@link BBQSkewerItem} so powders season them and
  * the Grill carries the seasoning onto the cooked skewer as for the ten Barbeque's Delight lines. Recipes: CD
  * barbequesdelight/skewers.js (F.skewer). Models reuse the raw cod skewer texture until recolors (food/placeable #5).
  */

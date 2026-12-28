@@ -1,6 +1,6 @@
 # recipes / magic: implementation brief
 
-Written 2026-10-21 from [TODO](../todo/TODO.md) `# recipes`, Sub `magic`. Feature writeup:
+Written 2026-10-21 from [TODO](../todo/todo.csv) `# recipes`, Sub `magic`. Feature writeup:
 [recipes_magic.md](../recipes_magic.md) (test prefix `RA-`, last id RA-08). The trinket case (#3) is a compat fix and
 belongs in [fixes_compat.md](../fixes_compat.md) (prefix `FX-`, last id FX-20). Related writeups:
 [potions.md](../potions.md) (the Geode+ shard potions), [engineering.md](../engineering.md) 2.3 (the metal components

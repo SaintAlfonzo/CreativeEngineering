@@ -1,0 +1,176 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1226 (2026-12-26, plan_1.4.0_setup.md follow-up): whale oil cauldron, sap cauldron, bread slices, kettle on two juices.
+
+@@section 1
+@@title r1226 server: whale oil, bread slices, kettle
+@@family server/blocks/food
+@@date 2026-12-26
+@@reviewed 2026-12-26
+@@jars creativedelight creativecommon creativedevtools
+@@prep difficulty=normal spawn-monsters=false spawn-animals=false
+
+## SQ-FO-27 | Whale oil: 3 Blubber boil in a heated cauldron to 1 Whale Oil, one level per 480 ticks, a bottle takes it
+@absent hearthandharvest:whale_oil_cauldron
+@group A
+@feature food
+@commands a bot puts 4 Blubber on a cauldron over a lit campfire, one by one; ticks; a glass bottle on oil 2 and on oil 1
+@pass blubber levels 1, 2, 3; the fourth is refused; oil 2 after 480 ticks, oil 1 after 960, still oil 1 later; the bottle takes nothing at oil 2, one Whale Oil at oil 1 and leaves an empty cauldron
+@fails WhaleOilCauldronBlock (hearth member), fats.js cauldronBoiling
+@from dairy-fats-and-batter #4 S29 S47
+pace 0.3
+> forceload add 21000 21000 21031 21015
+sleep 3
+> fill 21000 -61 21000 21031 -61 21015 minecraft:stone
+> setblock 21004 -60 21004 minecraft:campfire[lit=true]
+> setblock 21004 -59 21004 minecraft:cauldron
+> pbot spawn wob 21004.5 -60 21001.5 minecraft:overworld survival
+sleep 3
+> clear wob
+> pbot pickup wob off
+> pbot inv wob set 0 creativedelight:blubber 4
+> pbot inv wob select 0
+> pbot use wob 21004 -59 21004 north
+> cdevtest state 21004 -59 21004
+expect state="hearthandharvest:whale_oil_cauldron\[level=1,oil=false\]"
+> pbot use wob 21004 -59 21004 north
+> cdevtest state 21004 -59 21004
+expect state="hearthandharvest:whale_oil_cauldron\[level=2,oil=false\]"
+> cdevtest tickwarp 1200
+waitlog end=done 60
+> cdevtest state 21004 -59 21004
+count state="hearthandharvest:whale_oil_cauldron\[level=2,oil=false\]" == 2
+> pbot use wob 21004 -59 21004 north
+> cdevtest state 21004 -59 21004
+expect state="hearthandharvest:whale_oil_cauldron\[level=3,oil=false\]"
+> pbot use wob 21004 -59 21004 north
+> pbot inv wob get
+capture LEFT creativedelight:blubber\D*(\d+)
+look exactly 1 Blubber is left in the bot's hand
+> cdevtest waituntil 21004 -59 21004 hearthandharvest:whale_oil_cauldron[level=2,oil=true] 700
+> cdevtest tickwarp 500
+waitlog verb=waituntil .*end=ok t=(3[5-9]\d|4[0-8]\d)\b 60
+> pbot inv wob set 1 minecraft:glass_bottle 2
+> pbot inv wob select 1
+> pbot use wob 21004 -59 21004 north
+> cdevtest state 21004 -59 21004
+> cdevtest tickwarp 1500
+waitlog verb=tickwarp end=done ticks=1500 200
+> cdevtest state 21004 -59 21004
+expect state="hearthandharvest:whale_oil_cauldron\[level=1,oil=true\]"
+> pbot use wob 21004 -59 21004 north
+> cdevtest state 21004 -59 21004
+expect state="?minecraft:cauldron"?
+> pbot inv wob get
+expect creativedelight:whale_oil
+look one Whale Oil and one glass bottle
+> pbot remove wob
+
+## SQ-FO-28 | Whale oil cauldron: no heat, no boiling; breaking it gives cauldron and Blubber; both filled cauldrons need a pickaxe and drop
+@absent hearthandharvest:whale_oil_cauldron
+@group A
+@feature food
+@commands a full blubber cauldron on stone for 3000 ticks; loot of every state; a pickaxe on a sap cauldron
+@pass still blubber 3; loot: cauldron plus 1, 2, 3 Blubber, cauldron alone with oil; the sap cauldron drops a cauldron
+@fails the loot table, the mineable tag in fats.js, SapCauldronBlock.heated
+@from dairy-fats-and-batter #4
+pace 0.3
+> forceload add 21032 21000 21047 21015
+sleep 2
+> fill 21032 -61 21000 21047 -61 21015 minecraft:stone
+> setblock 21036 -60 21004 hearthandharvest:whale_oil_cauldron[level=3,oil=false]
+> cdevtest tickwarp 3000
+waitlog end=done 90
+> cdevtest state 21036 -60 21004
+expect state="hearthandharvest:whale_oil_cauldron\[level=3,oil=false\]"
+> cdevtest loot 21036 -60 21004 tool=minecraft:iron_pickaxe
+expect drops=(creativedelight:blubber:3,minecraft:cauldron:1|minecraft:cauldron:1,creativedelight:blubber:3)
+> setblock 21036 -60 21004 hearthandharvest:whale_oil_cauldron[level=1,oil=false]
+> cdevtest loot 21036 -60 21004 tool=minecraft:iron_pickaxe
+expect drops=(creativedelight:blubber:1,minecraft:cauldron:1|minecraft:cauldron:1,creativedelight:blubber:1)
+> setblock 21036 -60 21004 hearthandharvest:whale_oil_cauldron[level=2,oil=true]
+> cdevtest loot 21036 -60 21004 tool=minecraft:iron_pickaxe
+expect drops=minecraft:cauldron:1$
+> cdevtest break 21036 -60 21004 held=minecraft:iron_pickaxe
+expect verb=break .*minecraft:cauldron
+> setblock 21040 -60 21004 hearthandharvest:sap_cauldron
+> cdevtest break 21040 -60 21004 held=minecraft:iron_pickaxe
+count verb=break .*minecraft:cauldron >= 2
+
+## SQ-FO-29 | Whale oil has one route: the cauldron; the bottle and fluid convert both ways
+@absent hearthandharvest:whale_oil_cauldron
+@group A
+@feature food
+@commands every recipe that makes Whale Oil or uses Blubber
+@pass one boiling recipe and the Spout filling; Blubber: the Knife cut and soap only; no Cooking Pot, no mixer
+@fails fats.js, neoCraftHelper cauldronBoiling
+@from S47
+pace 0.3
+> cdevtest makes creativedelight:whale_oil
+expect serializer=hearthandharvest:cauldron_boiling
+reject verb=makes id=\S+ result=creativedelight:whale_oil\S* serializer=(farmersdelight:cooking|create:mixing)
+> cdevtest uses creativedelight:blubber
+look the recipes that use Blubber: cutting into animal fat, the boiling, soap or tallow through #forge:animal_fat
+
+## SQ-RC-20 | Bread slices: any standard loaf cuts into 4 Bread Slices; gingerbread and garlic bread do not
+@group A
+@feature item_merges
+@commands the slicing recipe's ingredients and the tag
+@pass one cutting recipe for bread slices from #creativedelight:sliceable_bread, 4 a cut; bread, cornbread and the sourdough loaves in the tag; gingerbread, garlic bread and hardtack not
+@fails bread_recipes.js bread_slice, bread_tags.js
+@from dish-merges #3 S49
+pace 0.3
+> cdevtest makes moredelight:bread_slice
+expect verb=makes id=\S+ result=moredelight:bread_slice\*4 serializer=farmersdelight:cutting
+look one cutting recipe `bread_slice` gives 4 slices
+> cdevtest tag item creativedelight:sliceable_bread
+expect tag=creativedelight:sliceable_bread n=[5-9]
+expect tag=creativedelight:sliceable_bread .*minecraft:bread
+reject tag=creativedelight:sliceable_bread .*(ginger|garlic|hardtack|slice)
+
+## SQ-RSP-23 | Kettle: Sea Pickle Tea is one recipe that brews on either of its two juices
+@group A
+@feature farmers_respite
+@commands two heated kettles, one filled with each juice of the recipe, the same leaves and bottle
+@pass both brew Sea Pickle Tea and lose one level; on plain water nothing brews
+@fails KettleBases.matches (list of fluids), frBrewing base list
+@from dish-merges #2
+pace 0.4
+> forceload add 21064 21000 21095 21015
+sleep 2
+> fill 21064 -61 21000 21095 -61 21015 minecraft:stone
+> cdevtest makes hostiledelight:seacucumbertea
+> cdevtest recipes sea_pickle_tea
+look exactly one farmersrespite:brewing recipe, with both juices
+> pbot spawn spt 21066.5 -60 21001.5 minecraft:overworld survival
+sleep 3
+> clear spt
+> pbot pickup spt off
+> setblock 21068 -60 21004 minecraft:campfire[lit=true]
+> setblock 21068 -59 21004 farmersrespite:kettle
+> setblock 21074 -60 21004 minecraft:campfire[lit=true]
+> setblock 21074 -59 21004 farmersrespite:kettle
+> setblock 21080 -60 21004 minecraft:campfire[lit=true]
+> setblock 21080 -59 21004 farmersrespite:kettle[water_level=2]
+> tp spt 21068.5 -60 21001.5
+> item replace entity spt weapon.mainhand with oceanic_delight:sea_grape_juice 2
+> pbot use spt 21068 -59 21004 north
+> pbot use spt 21068 -59 21004 north
+> tp spt 21074.5 -60 21001.5
+> item replace entity spt weapon.mainhand with abnormals_delight:pickerelweed_juice 2
+> pbot use spt 21074 -59 21004 north
+> pbot use spt 21074 -59 21004 north
+> data merge block 21068 -59 21004 {Inventory:{Size:5,Items:[{Slot:0,id:"minecraft:sea_pickle",Count:1b},{Slot:1,id:"minecraft:sea_pickle",Count:1b},{Slot:3,id:"minecraft:glass_bottle",Count:1b}]}}
+> data merge block 21074 -59 21004 {Inventory:{Size:5,Items:[{Slot:0,id:"minecraft:sea_pickle",Count:1b},{Slot:1,id:"minecraft:sea_pickle",Count:1b},{Slot:3,id:"minecraft:glass_bottle",Count:1b}]}}
+> data merge block 21080 -59 21004 {Inventory:{Size:5,Items:[{Slot:0,id:"minecraft:sea_pickle",Count:1b},{Slot:1,id:"minecraft:sea_pickle",Count:1b},{Slot:3,id:"minecraft:glass_bottle",Count:1b}]}}
+> cdevtest tickwarp 3000
+waitlog end=done 90
+> data get block 21068 -59 21004
+expect 21068, -59, 21004 has the following block data: .*hostiledelight:seacucumbertea
+> data get block 21074 -59 21004
+expect 21074, -59, 21004 has the following block data: .*hostiledelight:seacucumbertea
+> data get block 21080 -59 21004
+reject 21080, -59, 21004 has the following block data: .*hostiledelight:seacucumbertea
+> cdevtest state 21068 -59 21004
+> cdevtest state 21074 -59 21004
+count state="farmersrespite:kettle\[.*water_level=1 == 2
+> pbot remove spt

@@ -1,0 +1,28 @@
+{
+  "__comment": "Rare ice in the pack's ice caves (CS-159, mod-integration #162): Rare Ice's own vein (rare-ice:rare_ice, replaces ice, packed ice, blue ice) with its own placement (count = rare-ice.properties probabilityOfRareIce, 3; above_bottom 32 to below_top 32), run again after the ice cave lining and the crevasses so their ice is reached at the same chance.",
+  "feature": "rare-ice:rare_ice",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 3
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "min_inclusive": {
+          "above_bottom": 32
+        },
+        "max_inclusive": {
+          "below_top": 32
+        }
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

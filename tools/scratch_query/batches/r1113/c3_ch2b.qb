@@ -3,6 +3,8 @@
 pace 1
 
 ## SQ-CDFO-03b | CfB installed, [compartments] cookingforblockheads = false: no racks, no oven mixins, no rack merges
+@family server/blocks/food
+@feature creative_brewing
 bootexpect Done \(
 shell grep -A6 "^\[compartments\]" config/creativedelight-common.toml | grep -E "cookingforblockheads"
 > zq item creativedelight:oak_spice_rack

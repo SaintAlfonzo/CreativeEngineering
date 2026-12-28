@@ -2,349 +2,216 @@
 
 ## Open plans, dont touch
 
+- next steps on 1.4.0: continue update tagging on features, complete 1.4.0 fold in
 
-feature_writeup/plan_load_tick_perf.md
+### 1.4.0
 
-feature_writeup/plan_scratch_fixes_r1126q.md
-feature_writeup/plan_wave1_publish.md
+- main
+    - feature_writeup/plan_finish_off.md
+    - feature_writeup/plan_finish_off_decisions.md
 
-feature_writeup/plan_wave1_rebuild.md
+### Building
+
+- *curios inv- gameplay checks
+    - feature_writeup/plan_curios_inventory.md
+    - feature_writeup/plan_curios_inventory_decisions.md
+
+- *Atmosphere- building
+    - feature_writeup/plan_creative_atmosphere.md
+    - feature_writeup/plan_creative_atmosphere_decisions.md
+
+- *Oxidation- building
+    - feature_writeup/old_plans_need_execute/plan_creative_oxidation.md
+    - feature_writeup/old_plans_need_execute/plan_creative_oxidation_decisions.md
+
+- *Pet- building
+    - feature_writeup/plan_pet_overhaul.md
+    - feature_writeup/plan_pet_overhaul_decisions.md
+
+- *Misc- building
+    - feature_writeup/plan_scratchpad_1214.md
+    - feature_writeup/plan_scratchpad_1214_decisions.md
+    - feature_writeup/plan_bug_session_1216.md
+    - feature_writeup/plan_bug_session_1216_decisions.md
+    - feature_writeup/plan_dated_fixes.md
+    - feature_writeup/plan_dated_fixes_decisions.md
+    - feature_writeup/testing/scratch_run_2026-12-17b.md
+    - feature_writeup/testing/scratch_run_2026-12-18.md
+
+### To do
+
+- 1.3.1
+    - feature_writeup/plan_1.3.1.md
+    - feature_writeup/plan_1.3.1_decisions.md
+
+- flesh 
+    - feature_writeup/plan_flesh_2.md
+    - feature_writeup/plan_flesh_2_decisions.md
+
+- food/farming 
+    - feature_writeup/plan_food_farming.md
+    - feature_writeup/plan_food_farming_decisions.md
+
+- raspberry pie 
+    - feature_writeup/plan_raspberry_pie.md
+    - feature_writeup/plan_raspberry_pie_decisions.md
+
+- performance 
+    - feature_writeup/plan_performance.md
+    - feature_writeup/plan_performance_decisions.md
+
+- golden buffs 
+    - feature_writeup/plan_golden_buffs.md
+    - feature_writeup/plan_golden_buffs_decisions.md
+
+- caves and chasms
+    - plan_caves_and_chasms.md
+    - plan_caves_and_chasms_decisions.md
+
+- feature_writeup/testing/orchestration_2026-12-11.md
+- feature_writeup/plan_scratch_fixes_1210_decisions.md
 
 
+### In progress
 
-feature_writeup/project_pages/page_audit_2026-11-26.md
+- 26.4 backport publish, Standalone Gradle build
+    - feature_writeup/plan_frostbitten_standalone.md
+    - feature_writeup/design_standalone_gradle.md
 
+- fixes
+    - feature_writeup/plan_scratch_fixes_1213.md
+    - feature_writeup/testing/orchestration_2026-12-13b.md
 
+- publishing
+    - feature_writeup/publish_readiness.md
 
+- updating
+    - feature_writeup/plan_update_pipeline.md
 
+- playtesting
+    - feature_writeup/testing/user_checks.md
 
+- *electrified- build started
+    - feature_writeup/old_plans_need_execute/plan_shocked_electrified.md
+    - feature_writeup/plan_shocked_electrified_decisions.md
 
+- *item physics 3:
+    - feature_writeup/plan_item_physics_3.md
+    - feature_writeup/plan_item_physics_3_decisions.md
 
-feature_writeup/plan_flesh_that_hates.md
-feature_writeup/plan_creative_flesh.md
+- *yuushya: build started
+    - feature_writeup/old_plans_need_execute/plan_yuushya_backport.md
+    - feature_writeup/old_plans_need_execute/plan_yuushya_backport_decisions.md
 
-feature_writeup/plan_yuushya_backport.md
-feature_writeup/plan_rp_2_0.md
+### Testing
 
-feature_writeup/item_physics.md
+### Scratch testing
 
-feature_writeup/plan_shocked_electrified.md
+- feature_writeup/testing/orchestration_2026-12-13b.md
+- feature_writeup/plan_scratch_fixes_1213.md
+- feature_writeup/plan_scratch_fixes_1213_decisions.md
+- feature_writeup/testing/scratch_run_2026-12-13.md
+- feature_writeup/testing/scratch_run_2026-12-14.md
 
+### Single
 
-
-- feature_writeup/farming_for_blockheads.md
-    - Courier Spawn Point texture and recipe are still temporary. The wider rabbit trap mob list is pinned
-- feature_writeup/plan_creative_oxidation.md
-    - P5 (render cache limit, keeping the stage across Create block swaps). It waits on tests SQ-OXD-09 and -10.
-- feature_writeup/snow_real_magic.md
-    - the snowed grass pad bug (mod-integration #37). The umbrella row #13 is still Planned although its fold-in rows are in Testing 
+93 unsourced textures
+feature_writeup/texture_sources/source_unknown.csv
 
 ## Prompt scratchpad, dont touch
 
-id like you to use subagents to execute "feature_writeup/plan_load_tick_perf.md
+## Idea, Notes, Changes (Human scratchpad, don't write up or add to plans unless directed) 
 
-feature_writeup/plan_scratch_fixes_r1126q.md
-feature_writeup/plan_wave1_publish.md
+- pack rename
+    - delightful engineering
 
-feature_writeup/plan_wave1_rebuild.md". prioritize building over running the tests. run performance captures, shallow and deep for testing and some eval. leave testing for the end, and then test both client and server. 
+- server 'mailbox' for players that can deliver announcements, game updates, gifts/rewards, player communication, guide books on updates
+    - could be a chat line tool '/mail', less cool but easier
+    - through wares system?
 
-## Idea, Notes, Changes (Human scratchpad, don't write up or add to plans unless directed)
+- slime jar/bucket
+    - serve same purpose, can transfer a slime between a bucket and jar
+    - slime jar can fit in curios info slot that renders compass on the hotbar, bucket cant. add altimeter and clock in slot too, investigate other informational items that could fit, idealy if they change sprite
 
+- slime enemies apply sticky of slime/magma cream with sticky color
+- need a magma cream block, try honey and slime block recolors with different versions of the magma cream sprite as source palette
 
+- animals that die with poision or wither drop an equal amount of rotten flesh instead of their meat
 
-- PUBLISH ERRORS FOUND
-    - found before publish, will be fixed after publish
-        - 8 snow layers turn to snow block
-        - snow overlay is applied on snow blocks, disable
-        - snow layers wont place on ice or packed ice
-        - fleet footed fov needs to be halved
-        - bunch 4+ unlocks on raspberry pie ladder view into 2x2 on unlock point, then up to 2x3 (3 high)
-        - vanilla diet ladder has speed/strength/haste/regen unlock too early, jump boost/nightvision/luck/water_breathing not unlocked realy enough
-        - when dropping will drop an effect, note 'permanant', 'slot' or 'this slot' for where the effect is is dropping from
-        - rp effect window auto aligns on left of inventory, disables movable when the inventory is closed in the shortcut was used
-        - sum lost hearts and stats on drops
-        - wrap lost effects when they reach the bottom of widget, add 2nd and 3rd column to the right of the first effect loss column if needed
-        - curios face/honds not rendered in curios slots or named correctly on face items
-        - some rings missing curios ring slots (mca, compat handles curios integration, schedule an audit)
-        - head curios slot (not cosmetic slot) stayed on player after death
-        - expand curios slots horizontally to extra columns when scroll bar is present, expand leftward so right column is always fullest 
-        - only 1 ring lands in curios slot on corpse 
-            - need to match players curios setup exactly, dont dump back into inventory
-            - rings sometimes duplicate?
-        - elytra on curios back slot not hidden by visibility button
-        - auto fill armor to cosmetic armor when its window is open
-        - add engineers gui to curios, cosmetic armor, attributes tab screens
-        - remove team manager and open notifications from main inventory screen
-        - keep cosmetic armor and curios button present when the other is open, pressing it toggles between the 2 screens
-        - attribute screen says 'shift to show details' and expands to nothing (tip just hides), attirbutes already in detail mode and need to be collapsed by default
-            - add a brief description of what each stat is, shift to expand shows all the current stats
-        - double row of permanant vs temp effects on hud work, id like the same in the main inventory and effect icons closer together
-        - elytra pops off back curios slot on reload
-        - empty corpses should be attackable to degrade to skeleton and then destroy 
-        - show diet effects in inventory in creative
-        - no nether fog is visible w/o portals, nether fog should
-            - be biome color dependant (biome player is in), put colors on immersive portals too
-                - dark red for wastes
-                - black for basalt
-                - lighter red/orange for crimson
-                - dark cyan-ish for warped
-                - brown for soul sand
-            - configurable, but hard limit at 12 chunks with soft exponenntial starting at 6 chunks
-        - lip between soft and sticky blockrunner blocks of the same sink depth (honey and wool), remove lip for different block types with the same sink amount
-        - unripe wheat crops, other crops dont show walk through speed  
-        - 1st layer of snow doesnt show walk speed wthit or slow down
-        - cobwebs fully surrounded horizontal web speed isnt working, acts faster than 5/6 neighbor webs of the same horizontal speed 
-        - no raspberry pie effect hover tips show within the diet bonus selection screens
-        - swap rp adjustment paper texture for bread
-        - add carrot eaten filters to not eaten tab yet as well, excluding unlocked/eaten order sorts
-        - test carrot history clear
-        - fluid log overview page like food dict, change inside texture
-        - build client capture pipeline for mod preview screenshots
-            - eat certain foods, clear inventory, open to page on diet log, {move cursor to correct position, capture, move to next screen}
-            - open diet buffs, follow {mouse cursor position-> capture-> next action} loop until complete
-            - open carrot food dict, follow {mouse cursor position-> capture-> next action} loop until complete
-            - clear rp diet and carrot diet, reset player position and camera angle, clear inventory
-            - follow this loop for every set of foods and instructions that come with it
-        - new rp page shots
-            - ladder and diet bonuses after diversity goes up then down
-            - Missing shots:
-                - the inventory diet bar
-                - full diet (use vanilla)
-                - carrot dict hover over eaten/uneaten
-                - a grayed slot that kept its choice
-                - a readable action bar message (the ones in the Jump Boost shots are faded)
-                - the Drop confirm panel
-                - a slot covered by a permanent buff
-                - the gate line plus a drink's tooltip
-                - the Diet Log and Liquid Diet Log recipes in Just Enough Items
-                - the Liquid Diet Log open
-                - Could use more: the Overview gate line, and the Food Dictionary's uneaten page and custom order.
+- wear wooden, iron buckets on head
+    - give defense, set bonuses (only show set bonus tooltip when equipped)
+
+- use iso renders for game icons, button art, previews, pack showcases
+
+- animals killed by other animals for food drop less meat and bones in place of those that dont drop
+
+- steel cauldron holds more
+
+- water flows through partial blocks like fence and gates, similar to original update aquatic waterlogging snapshot behavior
+
+- soaping (through wet sponge next to soap) is a create fan recipe
+- bellows as simplified slower create fan, can soap items and blocks in front of it, smokes/washs/soaps/freezes but doesnt smelt/blast/superheat, processes 1 item at a time
+    - jei page parity, ponder scene
+
+- washing and dyeing containers/storage blocks item retention audits
+
+- rename flint and steel to fire striker, keep flint and steel and jei lookup key
+- cook any soup or stew in a cauldron
+- stem tooltips while wearing goggles
+    - existing, physical properties of materials and stem jokes
+    - vacuum tube, ic functionality and history
+    - electron tube: a primative charge cell that functions similar to a vacuum tube. rename to redstone tube?
+
+- industrial heat sources
+    - should heat rooms
+    - allows boosting heat up to hot or burning, depending on room size and machine type and count
 
 
-- PUBLISH GOOD
-    - vanilla rp milestone icon switching 
-    - effect unlocking works and looks good
-    - diet effects snapping and look
-    - adjustment works
-    - food dictionary sort works and remembers
-    - curios/elytra/cos armor on corpse renders correctly
-    - skeleton curios/elytra/cosmetic/hands worked perfect
-    - dense wheat slowdown works
-    - pigs on wool and honey are the same height
-    - dropped items on wool, sand, and slime lie on top of the block
-    - 6 and 7 layers of snow prevent jumping up a block
-    - cobwebs work almost entirely (horizontal speed in fully surrounded blocks)
+- day linked mechanics, 'stardew' progression
+    - add interactable widget screen for calendar item
+        - render 28 days
+        - allow players to set repeating reminders, on days of the week or number of days
+        - event reminders on serrver
+    - potential features tied to days passing
+        - single growth step at dawn
+            - cheese production and aging
+            - brewing and alcohol aging
+            - fruit tree growth
+            - crop growth
+                - growth % value is stored with crop and stage reflects to update it after certain milestones
+                - this allows more granular growth behavior
+            - animal breeding cooldowns
+        - variety per day
+            - trades changing, server events/sales cycling
+            - weather (rain/thunder/clear all day)
+            - daily luck variation
+        - new restrictions and features
+            - bonemeal a crop once per day to give it a growth boost that night, emits particles when bonemealed and shows in wthit, never instanly grows crops. applies to all fertilizers, some are better than others
+            - watering can gives watered state to crops each day
+                - boosts growth in temperate and cold
+                - provides a very small boost in warm wet biomes
+                - avoids a small growth penalty in warm dry
+                - avoids a large penalty in arid
+                - provides a large penalty in frozen or winter 
+                - fertilizing watering can waters and fertilizes crops at the same time
+            - shorten days down again to compensate, still longer than vanilla
+            - weather totems
+    - other notes
+        - magic bonemeal, behaves as vanilla bonemeal without limits
 
-- pack needs to be able to ship default keybinds
-- log warning/error piping
-    - known.log file for known trivial log noise, hidden from latest.log
-    - error.log, file for known breaking/adressable bugs, copied from logs for known failure patterns w/ previous log lines
-
-- blockrunner fall reduction
-    - passthrough layers by height
-        - not snow/sand
-    - soft, dust, spongy, other material types
-
-- 'And finally, a wafer-thin mint' tooltip/jei joke language on satiated
-- cat morning gift audit
-- automatic panorama advancement each game start
-    - each mod can add its own panoramas to the folder to cycle through, pack adds its own too
-
-- texture tool gui
-    - generate log of all user actions on given file when saved, use to build texture source docs
-    - generate cmd tools that can take a list of texture tool steps and execute them to achieve existing textures, minus hand tweaked
-
-- grappling hooks
-- identify what can be moved from common to compat
-- rotate double flower pot based on direction looking while placing
-
-- fallout
-    - chems
-        - prewar only
-        - create/immersive_engineering-like textures
-        - expensive late game crafts
-        - types
-            - mentats- long significant xp boost
-            - buffout- strength
-            - day dripper- luck, trade prices
-            - jet- speed, jump boost
-                - time slow in single player? check other mods time slow
-            - stimpack- instant health, health boost, strong short regen
-            - medx- resistance
-            - radiation
-                - investigate mods w/ radiation sources, add meds if present
-                - radx, rad-away            
-    - nuka cola
-        - bottles
-            - expensive bottle craft
-            - 'Proprietary intellectual property of Nuka-Cola Corporation.\n Not designed for unauthorized reuse.'
-        - cola
-            - bottled
-            - fluid
-            - variants
-            - sugar rush, caffinated, other effects from cola and varients
-        - complex mid game crafts
-    - tech?
-
-- ponder expansion
-    - check other ponder mods
-    - audit current ponders
-        - textures loading
-        - accurate/up to date info
-        - scene or text changes
-    - new ponders
-        - quark
-        - supps
-        - immersive weathering
-        - melting, freezing, temperature mechanics
-        - salt mechanics
-        - immersive engineering/petrol
-        - pneumaticcraft
-        - beacon, conduit, wither summoning, dragon respawning, other vanilla mechanics
-        - enchanting
-            - enchanting layout
-            - enchanting power
-            - other magic behavior
-
-- camo
-    - middle click creative
-        - first click picks camo, middle click w/ camo block in hand picks framed/copycat block
-    - framed blocks have 'cheap but don't work in the schematicanon' tooltip, drop copycat on framed blocks resource pack
-        - allow placing filled frames into schematics?
-            - if so, merge into copycat blocks, copycat palette on kept framed blocks
-
-- rare ice
-    - configurable frequency dials affects how often rare ice appears, below dials affect loot table chosen only
-    - 2 types
-        - world gen: only spawned when chunks generate, larger more valuable loot table
-        - regen: can spawn when ice is formed in a biome under the right conditions, smaller loot table
-    - fish
-        - most common
-        - follow the biome of ice spawn
-        - low chance for spawn when ice generates in world, makes up vast majority of regen table
-    - lily pads
-        - lily pads and other plants on top of water have high chance of moving into rare ice when water underneith freezes, doesnt drop item in world
-    - tools
-        - sword,pick,axe,shovel,hoe,knife
-        - semi common 
-        - never full durability (below 75%, configurable)
-        - rare enchantment chance, more common on better materials (material rolled first)
-        - wood, copper, stone are common, iron and gold are rarer
-    - nuggents
-        - semi common
-        - copper, iron, gold, zinc
-
-
-- 
-
-- inside leaf layers
-    - render leaf texture cross (like fire orientation) with normal transparancy to prevent seeing through easily
-
-- lily pad 'seed' planted underwater that spawns lily pads above it?
-
-- flesh 2.0
-    - entrails as passable block?
-        - very slow honey-like speed
-        - render inside entrails texture on faces and cross like fire/leaf layers
-        - scrolling entrail low tranparancy overlay
-            - forward and backward scrolls up and down
-                - falling scrolls up, raising scrolls down
-            - left and right scrolls left and right
-        - crouch to slowly sink, hold space to slowly rise while fully in entrails, gravity unaffected otherwise
-        - mobs wont path through
-        - falling through slows player and reduces fall damage by speed
-            - all configurable values
-            - single entrails block 
-                - stops fall damage without bouncing player up to a height/entrance_speed
-                - slows player down and stops momentum when when player's bottom half is fully in entrails, 'standing' on block below entrails, no fall damage up to certain height/entrance_speed
-                - slows player fall speed by certain amount and passes player to next block past last height/entrance_speed limit
-                    - another entrails block will continue this calculation with new player height/entrance_speed
-                    - a solid block will cause fall damage at height/entrance_speed
-            - works for vertical or horizontal (elytra) momentum
-    - bile  
-        - bile fluid, spawns as block in flesh heap, acid damage
-        - some fth mobs spit bile
-    - crimson mosquitos in flesh heap
-    - huge bone pillars, more bone features
-
-
-
-- loading tip
-    - ensure tooltips can be weighed
-    - jei search shortcuts, high weight
-        - ^ for color
-        - \# for mod
-        - $ for tag?
-
-## Golden Buffs, WIP Dont move
-
-- golden food buffs
-    - all effects and saturation/hunger are identical within family
-    - fruit
-        - golden: regen 2 5s,  speed 2 30s, nourishment 1 30s
-        - gilded: regen 3 20s, speed 3 60s, nourishment 1 60s
-    - veggie
-        - golden: regen 2 5s,  jump boost 2 30s, nourishment 1 30s
-        - gilded: regen 3 20s, jump boost 3 60s, nourishment 1 60s
-    - meat/fish
-        - golden: absorption 2 60s,  resistance 2 15s, nourishment 1 60s
-        - gilded: absorption 4 120s, resistance 4 60s, nourishment 1 120s
-    - sweets
-        - golden: regen 2 5s,  speed 2 15s, nourishment 1 30s
-        - gilded: 
-    - meals
-        - golden: regen 2 5s,  speed 2 15s, nourishment 1 30s
-        - gilded: 
-
-    - exceptions
-        - golden carrot: jump boost to night vision (60/120s)
-
-- current gold food buffs
-
-    - Current effects (from kubejs/exported/food/foods.json dump, 2026-11-07). Hunger shown as golden / gilded.
-
-    - Standard golden effects: 
-            Regeneration II 5s, Absorption I 120s, Nourishment I 120s
-
-    - Standard gilded (enchanted) effects: 
-            Regeneration II 20s, Resistance I 300s, Fire Resistance I 300s, Absorption IV 120s, Nourishment I 240s
-
-    - Every item below has the standard effects unless a note says otherwise.
-
-    - fruit
-        - Golden / Gilded Apple (8 / 16)
-        - Golden / Gilded Melon Slice (4 / 8)
-        - Glistering Melon Slice (4): Nourishment I 120s only (pack item, no gilded form)
-        - Golden / Gilded Sweet Berries (4 / 8)
-        - Golden / Gilded Glow Berries (4 / 8)
-        - Golden / Gilded Chorus Fruit (8 / 16)
-    - veggie
-        - Golden / Gilded Carrot (6 / 12)
-        - Golden / Gilded Beetroot (2 / 4)
-        - Golden / Gilded Baked Potato (10 / 20)
-        - Golden / Gilded Dried Kelp (2 / 4)
-        - Golden Moss Clump (4): Regeneration II 10s, Nourishment I 120s (no absorption)
-        - Gilded Moss Clump (6): Absorption III 80s, Regeneration II 15s, Water Breathing III 80s, Nourishment I 240s (not the standard gilded set)
-    - meat/fish
-        - Golden / Gilded Cooked Beef (16 / 20)
-        - Golden / Gilded Cooked Porkchop (16 / 20)
-        - Golden / Gilded Cooked Mutton (12 / 20)
-        - Golden / Gilded Cooked Salmon (12 / 20)
-        - Golden / Gilded Cooked Chicken (12 / 20)
-        - Golden / Gilded Cooked Rabbit (10 / 20)
-        - Golden / Gilded Cooked Cod (10 / 20)
-    - sweets
-        - Golden / Gilded Cookie (4 / 8)
-        - Golden / Gilded Honey Bottle (12 / 20)
-        - Golden / Gilded Pumpkin Pie (4 / 8 in the dump; golden_food.md 3.6 expects 16 / 20 from the pie's input, check whether the dump is stale)
-        - Golden Cake slice (Java, GoldenCakeBlock): 4 hunger, Regeneration II 5s, Absorption II 120s
-        - Enchanted Golden Cake slice: 8 hunger, Regeneration II 20s, Resistance I 300s, Fire Resistance I 300s, Absorption IV 120s
-        - Golden Roll / Golden Roll Slice (Roll Delight): no effects
-    - meals/prepared
-        - Golden / Gilded Bread (10 / 20)
-        - Golden Nutritional Bar (10): Nourishment I 120s only (Miner's Delight, no gilded form)
-    - not sorted into a family
-        - Golden Coffee Beans (Rustic Delight): no effects
-        - Golden / Gilded Milk Bucket: listed with the standard effects but they never apply (milk clears effects, never "eats")
-    - NO SOUPS OR STEWS, these are removed. Still present in the dump with the standard effects: Golden / Gilded Beetroot Soup (12 / 20), Mushroom Stew (12 / 20), Rabbit Stew (20 / 20)
-    - Canned versions (CE canned goods) carry scaled-down effects: Regeneration II 1.25s, Absorption I 30s, Nourishment I 30s (moss can: Regeneration II 2.5s, Nourishment I 30s; nutritional bar can: Nourishment I 30s). Canned Golden Apples (canned_goods) has no effects in the dump.
+- shit
+    - monkeys and gorillas throw manure brick
+    - horses drop manure slowly, more rapidly when being ridden
+    - large animals drop manure
+    - mooshrooms poop mushrooms and mushroom colonies (planted), turn grasses to podzol and podzol to mycelium
+    - mooblooms poop their flowers on the ground (planted)
+    - animals drop manure layers when they are cramped, manure layers have low chance to poision 1 for 15 seconds when walking through, increasing as layers increase
+- horses can kick the player if they walk behind an untamed horse, unique death message
+- mud fluid
+    - slow moving like lava
+    - half hitbox, so 1 mud fluid block can only be submerged to knees 1/2 a block
+- other stardew mechanics
+    - bundles as quests, wares delivery bundle mechanic
+    - moss growing on trees
+        - can be tied to daily growth
+    - mushroooms, mushroom colonies, and moss growing on stumps on grass near other mushrooms/moss/greenery

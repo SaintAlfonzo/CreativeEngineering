@@ -226,7 +226,7 @@ Creative Worldgen, Creative Devtools and OR1120.qb, FCK.qb and the loot / mob tw
 
 State: drive r1120nv stopped and resumable at step 147 row 4 (`qrun.py drive resume r1120nv`, steps 147 to 182: worldgen
 then long); RUNNER.md idle; perf session r1121nv closed, report not run (`perf_session.sh report r1121nv`, no `--prune`).
-Product findings -> [plan_scratch_findings_1121.md](../plan_scratch_findings_1121.md) with owner rulings 2026-11-21.
+Product findings -> [plan_scratch_findings_1121.md](../old_plans_need_execute/plan_scratch_findings_1121.md) with owner rulings 2026-11-21.
 Next scratch session, in order:
 1. Resume r1120nv (36 steps left), judge as steps land.
 2. Rerun drive: `python3 tools/scratch_query/qrerun.py perf/runs/r1120nv/rerun.txt`, then

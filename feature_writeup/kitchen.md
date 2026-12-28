@@ -3,28 +3,12 @@
 The kitchen blocks and hand tools around cooking: Cooking for Blockheads' (CfB 13.3.4) oven, sink, counter, corner
 and fridge made to work and fit in this pack, Farmer's Delight's cutting board on a counter, a bamboo bowl, and the
 pack's own mortar and pestle as a hand grinder for food. Test prefix `KT-`. TODO family `food`, sub `kitchen`
-([TODO.md](todo/TODO.md)); the plan for each row is in [briefs/cooking_kitchen.md](briefs/cooking_kitchen.md).
+([TODO.md](todo/todo.csv)); the plan for each row is in [briefs/cooking_kitchen.md](briefs/cooking_kitchen.md).
 
 The FD-style stations' leftover slots (pot, kettle, oven; rows #1, #3, #4, #13, #14) have their own writeup:
 [remainder_buffer.md](remainder_buffer.md). The baking oven is [oven.md](oven.md).
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=3ce92e571203 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 9 open TODO rows (Testing 9), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `cooking/kitchen #5` | Testing | C P | Returned serve items don't stack |
-| `cooking/kitchen #6` | Testing | C P | Fridge |
-| `cooking/kitchen #8` | Testing | S+ C P | Counters, stove, sink |
-| `cooking/kitchen #10` | Testing | S+ P | Bamboo bowl, mortar and pestle grinding |
-| `cooking/kitchen #15` | Testing | S+ C P | Corner cabinet storage |
-| `cooking/kitchen #20` | Testing | S+ C P | Plates and coasters on the Blockhead counter |
-| `cooking/kitchen #22` | Testing | S+ C P | Cooking for Blockheads in Creative Delight; wood spice and tool racks |
-| `cooking/kitchen #36` | Testing | C P | Cooking for Blockheads double fridges connect visually |
-| `textures/art #1` | Testing | C P | Fridge texture |
-<!-- generated:status_index end open_work -->
 
 | Part | Status | TODO |
 |---|---|---|
@@ -40,7 +24,7 @@ The FD-style stations' leftover slots (pot, kettle, oven; rows #1, #3, #4, #13, 
 | Bamboo bowl | BUILT 2026-10-21 (KubeJS), scratch server PASSED | `#10` |
 | Mortar and pestle food grinding (own recipes through `foodGrinding`, other mods' through a catalog) | BUILT 2026-10-21 (KubeJS + generator), scratch server PASSED | `#10` |
 | Returned bowls that wouldn't stack | cause found elsewhere: Sticky It!'s tooltip handler, fixed by Creative Labels ([sticky_notes.md](sticky_notes.md) 3.13, SN-48) | `#5` |
-| Coaster contents: only items with a coaster model (tag 304, 208 pack models from `gen_coaster_models.py`), 2.3 | BUILT 2026-10-29 (KubeJS assets + tag), scratch server PASSED r1031 (2026-10-31, SQ-KT-21: tag count logged, coaster accepts and refuses as listed); KT-19, KT-20 in game pending | `#21` |
+| Coaster contents: only items with a coaster model (tag 167, 71 pack models from `gen_coaster_models.py`; Display Delight foods and mixing off since 2026-12-24, [alcohol.md](alcohol.md) 12), 2.3 | BUILT 2026-10-29 (KubeJS assets + tag), scratch server PASSED r1031 (2026-10-31, SQ-KT-21: tag count logged, coaster accepts and refuses as listed); KT-19, KT-20 in game pending | `#21` |
 | Stepstool | BUILT 2026-10-29 as a worn stool that lifts the player one block ([stepstool.md](stepstool.md)); scratch server PASSED r1031 (SQ-STL-01, -02); client and play open | `#17` |
 | CfB oven as a stove: Farmer's Delight heat source while it burns fuel; cook surface raised to the block top (2.10) | BUILT 2026-11-03 (blockheadsAdditions; Creative Delight jar built and installed 2026-11-04 with the wood cutting boards); scratch SQ-CFS queued, CQ-CFS-01 in game | `#28` |
 | Wood cutting boards: oak, birch, jungle, acacia, dark oak, mangrove, crimson, warped; FD's board is the spruce one (2.11) | BUILT 2026-11-04 (repackedFarmers, KubeJS; Creative Delight jar installed); scratch SQ-CBW-01 to -03 queued, CQ-CBW-01 in game | `#38` |
@@ -97,6 +81,9 @@ water".
 
 ### 2.3 Cutting board, plates and coasters on a counter
 
+- Creative mode: a knife taken off a board always comes back, also when the hotbar still holds the same one
+  (`kitchen #44`); any other item goes in the inventory unless the same stack is there (`cooking/kitchen #35`);
+  `mixin/farmersdelight/CuttingBoardCreativePickupMixin`. Farmer's Delight discarded it.
 - CfB's `CounterBlock.use` returns FAIL for any block item on its top face (and for CfB's cutting board item), which
   lets the item place itself; CfB means boards to sit there. The placed block's `canSurvive` then refused: FD 1.2.4's
   cutting board wants a rigid or center support face below, Display Delight 1.2.0's plates and plated foods
@@ -147,6 +134,7 @@ water".
   model so they would show white; needs a tint modifier in the port) and the color-shifted look-alikes in
   [coaster_model_candidates.md](coaster_model_candidates.md) (a borrowed model would show the wrong color). Foods
   the dumps have not seen (Creative Delight's newer foods) join after `/dumpall`, then the two generators.
+  Since 2026-12-24 the Display Delight source is off (`DISPLAY_DELIGHT`, owner): 71 files, tag 167 ([alcohol.md](alcohol.md) 12).
 
 ### 2.4 Fridge
 
@@ -412,7 +400,7 @@ Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_
 
 Brief: [briefs/cooking_kitchen.md](briefs/cooking_kitchen.md). Nothing here is built.
 
-- [TODO](todo/TODO.md) `cooking/kitchen #18` (lava bottles in jars) is folded into `items/jars #3`; probable cause: Moonlight's lava soft fluid has an
+- [TODO](todo/todo.csv) `cooking/kitchen #18` (lava bottles in jars) is folded into `items/jars #3`; probable cause: Moonlight's lava soft fluid has an
   invalid empty container (see [mixed_jars.md](mixed_jars.md) planned block).
 
 ## 5. File map
@@ -504,9 +492,8 @@ Not covered offline: anything drawn (board offset, fridge), the corner's GUI on 
   coaster breaks and drops its drinks; nothing floats without a leg.
 - [ ] **KT-18 Slime block in the mixer:** a dough block + green dye in a heated basin -> slime block; JEI lists it under
   Mixing (needs the Creative Delight jar).
-- [ ] **KT-19 Block-modeled foods on a coaster:** on a Coaster put a Display Delight food (Apple Cider, Hamburger, a
-  Farmer's Respite tea), a Vinery wine (Red Wine, Stal Wine), a Vintage Delight jar (Honey Jar) and an Enchanted
-  Golden Carrot -> each shows its small 3D model (wine as a bottle, jar as a jar, carrot with glint), none lies flat as
+- [ ] **KT-19 Block-modeled foods on a coaster:** on four Coasters put a Vinery wine (Red Wine, Stal Wine), a Vintage Delight jar (Honey Jar) and an Enchanted
+  Golden Carrot (one kind per coaster since 2026-12-24) -> each shows its small 3D model (wine as a bottle, jar as a jar, carrot with glint), none lies flat as
   a sprite or is invisible, four fit without overlapping much; the tooltip says "Placeable on a coaster"; no
   `Failed to get model` in `latest.log`.
 - [ ] **KT-22 Wood racks:** JEI lists 20 spice racks and 20 tool racks in CfB's tab; 2 oak slabs in a row craft an
@@ -543,6 +530,12 @@ Not covered offline: anything drawn (board offset, fridge), the corner's GUI on 
   open each door -> each has its own inventory, and the joined edge swings with its door. Stack both to 2-tall -> still
   joined, the top boxes meet. A fridge beside a 2-tall fridge, or two whose handles point away from each other, stay
   apart. Repeat facing another way and with a dyed pair (the joint takes the dye).
+- [ ] **KT-36 Fronts face the player (`kitchen #46`):** place a Cooking for Blockheads counter, cabinet, oven and sink and
+  the Creative Delight oven from all four sides -> doors, handles and oven windows face you, the backsplash is at the
+  far side (SQ-KT-36; CQ-CFS-01 shows a hand-placed oven and counter).
+- [ ] **KT-37 Creative board pickup (`kitchen #44`):** in creative put a knife on a cutting board and take it off with an
+  empty hand -> one more knife in the inventory, with its damage, name and enchantments, whether or not the hotbar still
+  holds the first; on the plain, wood and stone boards. An apple with the same apple in the hotbar is not added (SQ-KT-37).
 
 ## 8. History
 
@@ -577,6 +570,9 @@ Not covered offline: anything drawn (board offset, fridge), the corner's GUI on 
   `compartments.json`), config moved to `[cookingforblockheads]`. CD 1.1.0 built, not installed. SQ-CDFO-01 to -03, CQ-CDFO-01.
 - 2026-11-16: double fridges built (2.15, `cooking/kitchen #36`): pairing, mirrored placement, joint pieces; Creative
   Delight built and installed. KT-29, SQ-KT-29, CQ-KT-29.
+- 2026-12-23: counters and ovens looked back to front in the r1222 shots (owner, `kitchen #46`): only the test rows
+  (blocks set facing south, camera on the north side). Placement gives the front to the player in Cooking for
+  Blockheads' code (`BlockKitchen`, facing = opposite of the look) and in Creative Delight's oven. Rows fixed; KT-36.
 
 ## 9. Creative Delight's Cooking for Blockheads compartment (was the blockheadsAdditions member)
 

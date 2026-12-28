@@ -5,6 +5,8 @@
 pace 1
 
 ## SQ-CMV-02 | Common alone boots, reloads clean; no class or mixin error; no script error
+@family server/load/tech
+@feature creative_engineering
 bootexpect Done \(
 bootreject NoClassDefFoundError|ClassNotFoundException|Mixin apply failed|InvalidMixinException
 > reload

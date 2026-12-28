@@ -1,6 +1,7 @@
 package com.SaintAlfonzo.creativecompat.mixin;
 
 import com.SaintAlfonzo.creativecompat.compat.JarMixing;
+import net.mehvahdjukaar.moonlight.api.fluids.SoftFluid;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.JarBlockTile;
 import net.mehvahdjukaar.supplementaries.configs.CommonConfigs.Functional;
 import net.mehvahdjukaar.supplementaries.reg.ModTags;
@@ -16,21 +17,23 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Mixed Supplementaries jars (rules in {@link JarMixing}). The jar gets one slot per capacity point instead of one
- * slot holding a stack, each slot holds one item, filled bottom to top:
+ * slot holding a stack, each slot holds one item (dusts: three, {@link JarMixing#perLayer}), filled bottom to top:
  * <ul>
  *   <li>{@code canPlaceItem} / {@code canPlaceItemThroughFace}: any {@code #supplementaries:cookies} item that
  *       {@link JarMixing#canMix} allows, while the jar has room and no fluid or mob (the old test wanted the same
  *       item). An empty slot other than the lowest one refuses, so item handlers (hoppers, funnels: Forge's unsided
  *       {@code InvWrapper}, which only asks {@code canPlaceItem}) fill in order. An occupied slot answers yes for the
  *       player path, which always asks slot 0; inserting into a full one-item slot is a no-op anyway.</li>
- *   <li>{@code addItem} fills the lowest empty slot; {@code extractItem} takes the top layer.</li>
- *   <li>{@code getMaxStackSize} is 1 (per slot), so the comparator reads total / capacity; {@code isFull} counts
- *       every slot.</li>
+ *   <li>{@code addItem} fills the lowest slot with room; {@code extractItem} takes from the top layer.</li>
+ *   <li>{@code getMaxStackSize} is the per-slot count of what is inside, so the comparator reads total / capacity;
+ *       {@code isFull} counts every slot.</li>
+ *   <li>The light {@code updateTileOnInventoryChanged} sets is the fluid's or that of a glowing item.</li>
  *   <li>Load and save put the contents back in order ({@link JarMixing#normalize}): old one-stack jars split into
  *       layers, and a gap left by an extraction from the middle closes.</li>
  * </ul>
@@ -64,11 +67,11 @@ public abstract class SupplementariesJarTileMixin {
 	@Inject(method = "addItem", at = @At("HEAD"), cancellable = true, remap = false)
 	private void creativeengineering$addLayer(ItemStack stack, CallbackInfo ci) {
 		Container jar = (Container) this;
-		int slot = JarMixing.firstEmpty(jar);
+		int slot = JarMixing.roomSlot(jar, stack);
 		if (slot >= 0 && !stack.isEmpty()) {
-			ItemStack one = stack.copy();
-			one.setCount(1);
-			jar.setItem(slot, one);
+			ItemStack layer = stack.copy();
+			layer.setCount(jar.getItem(slot).getCount() + 1);
+			jar.setItem(slot, layer);
 		}
 		ci.cancel();
 	}
@@ -82,12 +85,18 @@ public abstract class SupplementariesJarTileMixin {
 
 	@Inject(method = "isFull", at = @At("HEAD"), cancellable = true, remap = false)
 	private void creativeengineering$isFull(CallbackInfoReturnable<Boolean> cir) {
-		cir.setReturnValue(JarMixing.total((Container) this) >= capacity);
+		cir.setReturnValue(JarMixing.total((Container) this) >= JarMixing.capacity((Container) this));
 	}
 
 	@Inject(method = "m_6893_", at = @At("HEAD"), cancellable = true, remap = false)
-	private void creativeengineering$oneItemPerSlot(CallbackInfoReturnable<Integer> cir) {
-		cir.setReturnValue(1);
+	private void creativeengineering$itemsPerSlot(CallbackInfoReturnable<Integer> cir) {
+		cir.setReturnValue(JarMixing.perSlot((Container) this));
+	}
+
+	@Redirect(method = "updateTileOnInventoryChanged", remap = false, at = @At(value = "INVOKE", remap = false,
+			target = "Lnet/mehvahdjukaar/moonlight/api/fluids/SoftFluid;getLuminosity()I"))
+	private int creativecompat$glowingContents(SoftFluid fluid) {
+		return Math.max(fluid.getLuminosity(), JarMixing.light((Container) this));
 	}
 
 	@Inject(method = "resetHolders", at = @At("RETURN"), remap = false)
@@ -129,7 +138,7 @@ public abstract class SupplementariesJarTileMixin {
 				|| !tile.mobContainer.isEmpty() || !stack.is(ModTags.COOKIES)) {
 			return false;
 		}
-		if (JarMixing.total(jar) >= capacity || !JarMixing.canMix(jar, stack)) {
+		if (!JarMixing.hasRoom(jar, stack) || !JarMixing.canMix(jar, stack)) {
 			return false;
 		}
 		return index < 0 || index >= jar.getContainerSize() || !jar.getItem(index).isEmpty()

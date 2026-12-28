@@ -1,0 +1,40 @@
+# r1217bf scope 2026-12-17: bf_rewrite, bf_rerun, never (qtriage); CQ-* ids left out per the prompt
+# bf_rewrite
+SQ-ROLL-11  # bf_rewrite
+SQ-MDP-17  # bf_rewrite
+# SQ-EF-08  # bf_rewrite -- left out: not simple (run doc section 4)
+SQ-EFB-14  # bf_rewrite
+SQ-FCK-15  # bf_rewrite
+SQ-VNG-01  # bf_rewrite
+SQ-FSD-05  # bf_rewrite
+SQ-FSD-02  # bf_rewrite
+SQ-HT-03  # bf_rewrite
+# SQ-PS15B-11  # bf_rewrite -- left out: not simple (run doc section 4)
+SQ-PSM-04  # bf_rewrite
+SQ-FGD-14  # bf_rewrite
+SQ-TD-04  # bf_rewrite
+SQ-TER-06  # bf_rewrite
+SQ-WG30-C01  # bf_rewrite
+SQ-WG30-E03  # bf_rewrite
+# bf_rerun
+SQ-EFB-16  # bf_rerun
+SQ-IMS-03  # bf_rerun
+SQ-SHB-06  # bf_rerun
+# never
+SQ-MELT-P2  # never
+SQ-PS15-16c  # never
+SQ-PS15B-14  # never
+SQ-PS15B-16  # never
+SQ-PS15B-18  # never
+SQ-PS15B-19  # never
+SQ-CAT-07  # never
+SQ-SCAT-06b  # never
+SQ-SHB-11  # never
+SQ-WG30-B02  # never
+SQ-WG30-B03  # never
+SQ-WG30-B04  # never
+SQ-WG30-C02  # never
+SQ-WG30-C04  # never
+SQ-WG30-E01  # never
+SQ-WG30-E02  # never
+SQ-WG30-D02  # never

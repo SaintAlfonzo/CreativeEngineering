@@ -8,7 +8,6 @@ ClientEvents.lang('en_us', e => {
 	e.renameItem(global.item.caviar, 'Caviar')
 	e.renameItem(global.item.fish_egg_roll, 'Caviar Roll')
 	e.renameItem(global.item.fish_egg_roll_slice, 'Caviar Roll Slice')
-	e.renameItem(global.item.fish_egg_noodle_soup, 'Caviar Noodle Soup')
 	e.add('jei.oceanic_delight.salmon_eggs_information',
 		'Salmon roe.\n\nDrops from Salmon killed with a Knife, and from a Fishing Net used on kelp or seagrass in rivers.')
 	e.add('jei.oceanic_delight.shrimp_information',
@@ -20,7 +19,7 @@ ClientEvents.lang('en_us', e => {
 	e.renameItem(global.item.improvised_barbecue_stick, 'Improvised Skewer')
 	// Fruits Delight's bayberry soup is a drink (food/drinks #9): item, its Forge fluid and the can. Ids unchanged.
 	if (global.has('fruitsdelight')) e.renameItem(global.item.bayberry_soup, 'Bayberry Juice')
-	e.add('fluid.fruitsdelight.bayberry_soup', 'Bayberry Juice')
+	e.add('fruitsdelight', 'fluid.fruitsdelight.bayberry_soup', 'Bayberry Juice')
 	e.renameItem(global.item.canned_bayberry_soup, 'Canned Bayberry Juice')
 	// Drink rules (creative_delight_drinks.md 6, food/drinks #15): renames only, ids unchanged. The pack fluids of
 	// Turnip Juice and Ice Berry Matcha are named in CD startup fluids.js; Central Kitchen already names the bubble tea fluid.
@@ -55,7 +54,7 @@ ClientEvents.lang('en_us', e => {
 		'block.endersdelight.chorus_flame_block': 'Chorusflame',
 		'block.endersdelight.voidpepper_block': 'Void Pepper Sprout',
 		'item.endersdelight.crushed_voidpepper': 'Crushed Void Pepper',
-		'item.endersdelight.amberveil_stew': 'Amberveil Stew',
+		'item.endersdelight.amberveil_stew': 'Amberveil Soup',
 		'item.endersdelight.amberveiled_curry': 'Amberveiled Curry',
 		'item.endersdelight.chicken_curry': 'End Chicken Curry',
 		'item.endersdelight.steak_fries': 'Steak with French Fries',
@@ -68,15 +67,46 @@ ClientEvents.lang('en_us', e => {
 		e.add('veggiesdelight', 'block.veggiesdelight.' + c + '_crop',
 			c.split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') + ' Plant'))
 
+	// Stew has meat (fish counts), soup does not (dishes/meals #66). Endermite dishes are soups. Ids unchanged.
+	var soups = {
+		chicken_soup: 'Chicken Stew', canned_chicken_soup: 'Canned Chicken Stew',
+		pumpkin_soup: 'Pumpkin Stew', canned_pumpkin_soup: 'Canned Pumpkin Stew',
+		corn_soup: 'Corn Stew', canned_corn_soup: 'Canned Corn Stew',
+		bat_soup: 'Bat Stew', canned_bat_soup: 'Canned Bat Stew',
+		shulker_soup: 'Shulker Stew',
+		pufferfish_broth: 'Pufferfish Stew', canned_pufferfish_broth: 'Canned Pufferfish Stew',
+		noodle_soup: 'Pork Stew', canned_noodle_soup: 'Canned Pork Stew',
+		guardiansoup: 'Guardian Stew', guardian_soup: 'Guardian Stew',
+		bowl_of_guardian_soup: 'Bowl of Guardian Stew', canned_guardian_soup: 'Canned Guardian Stew',
+		calamari_soup: 'Calamari Stew', canned_calamari_soup: 'Canned Calamari Stew',
+		fish_egg_noodle_soup: 'Caviar Noodle Stew',
+		mushroom_stew: 'Mushroom Soup', canned_mushrooms: 'Canned Mushroom Soup',
+		decorations_bowl_mushroom_stew: 'Mushroom Soup Bowl',
+		suspicious_stew: 'Suspicious Soup', canned_suspicious_stew: 'Canned Suspicious Soup',
+		adzuki_stew: 'Adzuki Soup', canned_adzuki_stew: 'Canned Adzuki Soup',
+		cavern_explorer_stew: 'Cavern Explorer Soup',
+		chorus_stew: 'Chorus Soup', chorus_stew_wood: 'Chorus Soup', canned_chorus_stew: 'Canned Chorus Soup',
+		amberveil_stew: 'Amberveil Soup', canned_amberveil_stew: 'Canned Amberveil Soup',
+		slimestew: 'Slime Soup',
+		endermite_stew: 'Endermite Soup', endermite_stew_wood: 'Endermite Soup', canned_endermite_stew: 'Canned Endermite Soup'
+	}
+	Object.keys(soups).forEach(k => {
+		if (global.has(global.item[k])) e.renameItem(global.item[k], soups[k])
+	})
+	e.add('create_central_kitchen', 'fluid.create_central_kitchen.corn_soup', 'Corn Stew')
 	// Dish renames (scratchpad). Ids unchanged.
 	if (global.has('brewinandchewin')) e.renameItem(global.item.cheesy_pasta, 'Cheesy Fish Pasta')  // Brewin's; merges/dishes #5
 	e.renameItem(global.item.canned_cheesy_pasta, 'Canned Cheesy Fish Pasta')
-	e.add('block.displaydelight.bnc_cheesy_pasta', 'Placed Cheesy Fish Pasta')
+	e.add('displaydelight', 'block.displaydelight.bnc_cheesy_pasta', 'Placed Cheesy Fish Pasta')
 	e.renameItem(global.item.deluxe_burger, 'Loaded Burger')  // Vintage's "The Burger"; merges/dishes #10
 	e.add('block.supplementaries.pancake', 'Pancake')  // owner (creativedelight/members #15): "Pancake", the tooltip says stackable (supplementaries/client.js)
 	if (global.has('fruitsdelight')) e.renameItem(global.item.jelly_bread, 'Bread with Jam')  // dishes/jams #3
+	if (global.has('fruitsdelight')) {   // pie family names (baking/baked-goods #6)
+		e.renameItem(global.item.lemon_tart, 'Lemon Pie')
+		e.renameItem(global.item.fig_tart, 'Fig Pie')
+	}
 	e.renameItem(global.item.coffee_cheesecake, 'Coffee Pie')  // creativedelight/members #25
-	e.add('item.rusticdelight.coffee_cheesecake_slice', 'Slice of Coffee Pie')
+	e.add('rusticdelight', 'item.rusticdelight.coffee_cheesecake_slice', 'Slice of Coffee Pie')
 	// The Dirty Stuff: the leaf package and the tobacco package both read "Tobacco Package" (food/drugs #2).
 	// renameItem, not e.add(key, value): the 2-arg add writes the key into the minecraft namespace's lang file, and the
 	// client merges lang files namespace by namespace in hash order, so the_dirty_stuff's own file could load later and
@@ -88,7 +118,7 @@ ClientEvents.lang('en_us', e => {
 		e.renameItem(global.item.tobacco_package, 'Tobacco Bundle')
 	}
 	// Cantaloupe merge (item_merges.md 2.10): Fruits Delight's hamimelon line is the Cantaloupe, Delightful's cantaloupe
-	// (sand crop) the Mini Cantaloupe. Ids unchanged.
+	// the Mini Cantaloupe. Ids unchanged.
 	if (global.has('fruitsdelight')) {
 		e.renameItem(global.item.hamimelon, 'Cantaloupe')
 		e.renameItem(global.item.hamimelon_seeds, 'Cantaloupe Seeds')
@@ -114,13 +144,14 @@ ClientEvents.lang('en_us', e => {
 	e.add('delightful', 'block.delightful.sliced_cantaloupe', 'Sliced Mini Cantaloupe')
 	e.add('delightful', 'block.delightful.cantaloupe_plant', 'Mini Cantaloupe Plant')
 	e.add('delightful', 'delightful.cantaloupe.desc', 'Found in deserts and badlands.')
-	e.add('delightful', 'jei.delightful.info.cantaloupe_seeds', 'Mini Cantaloupe Seeds will sprout when planted in sand next to water.')
+	e.add('delightful', 'jei.delightful.info.cantaloupe_seeds', 'Planted on farmland. Craft Cantaloupe Seeds into them.')
+	e.add('delightful', 'delightful.mini_melon.desc', 'Found in warm, wet biomes. Can grow into a big Melon or be sliced with a Knife.')
 
 	// Lunchbox tiers follow their textures (feature_writeup/lunchboxes.md). The container.* keys are the screen titles.
 	if (global.has('solapplepie')) e.renameItem(global.item.copper_lunchbox, 'Copper Lunchbox')
-	e.add('item.solapplepie.container.lunchbox', 'Copper Lunchbox')
+	e.add('solapplepie', 'item.solapplepie.container.lunchbox', 'Copper Lunchbox')
 	if (global.has('solapplepie')) e.renameItem(global.item.iron_lunchbox, 'Iron Lunchbox')
-	e.add('item.solapplepie.container.golden_lunchbox', 'Iron Lunchbox')
+	e.add('solapplepie', 'item.solapplepie.container.golden_lunchbox', 'Iron Lunchbox')
 	e.add('item.creativedelight.netherite_lunchbox', 'Netherite Lunchbox')
 	e.add('item.solapplepie.container.netherite_lunchbox', 'Netherite Lunchbox')
 	// The two food books (Diet Log, Food Dictionary) and the open-book key are named by Raspberry Pie's jar

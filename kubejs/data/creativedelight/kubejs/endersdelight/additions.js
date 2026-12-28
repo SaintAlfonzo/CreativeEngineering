@@ -61,7 +61,8 @@ ServerEvents.tags('block', e => {
 	var t = global.tags
 	var b = global.blocks
 
-	// Soils of the End plants: survive on both, grow slowly on end stone, faster when tilled.
+	// Soils of the End plants: they stand on both (the wild ones on end stone), but are planted and grow only on the tilled
+	// one (farming/crops #45); without Ender Crop end stone takes its place, at the slow rate.
 	// Rates: config/endersadditions-common.toml [growth].
 	t.add(e, b.t_end_plant_soil_slow, b.end_stone)
 	if (Platform.isLoaded('endercrop')) t.add(e, b.t_end_plant_soil_fast, b.tilled_end_stone)

@@ -1,0 +1,116 @@
+# Scratch queue rows VN (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/VN.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title SQ-VN jungle grape lattice bone meal, 2026-11-16 ([plan_small_fixes_1116.md](../plan_small_fixes_1116.md) P3 R6; [vinery.md](../vinery.md) 2.5, VN-13, VN-21; TODO `farming/crops #52`)
+@@family server/player/food
+@@feature vinery
+@@date 2026-11-16
+@@jars creativebrewing
+@@sources feature_writeup/vinery.md development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/legacy/block/LegacyLatticeStemBlock.java
+@@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/legacy
+@@text
+@@text Targets the Creative Brewing jar installed 2026-11-16. Group A superflat; lattices on the south face of a stone column, nothing below them.
+@@text
+@@table
+## SQ-VN-01 | a single planted lattice takes bone meal at stages 1 and 2; an empty lattice takes none; stage 3 click harvests
+@group A
+@commands stone at 640 -60 520 and 641 -60 520, 642 -60 520; place `vinery:grapevine_lattice` on their south faces (y -59, glass under nothing: the lattice at y -59 has air below); plant jungle white seeds in the first two; `/cdevtest use` with `minecraft:bone_meal*4` on the stage 1 lattice, the empty one, and a stage 3 one
+@pass planted stage 1: bone meal used and the lattice at stage 2 or more; empty lattice: bone meal kept (`main=minecraft:bone_meal*4`); stage 3: the click harvests (2 jungle grapes on the ground, back to stage 1, bone meal kept)
+@fails `LegacyLatticeStemBlock.isValidBonemealTarget` (age > 0 and not mature, no lattice-below check); the grapevine stem's own trunk rule is separate (2.4)
+@reviewed 2026-11-26
+> forceload add 636 516 648 524
+> time set noon
+> fill 640 -60 520 642 -59 520 minecraft:stone
+> cdevtest place 640 -59 521 vinery:grapevine_lattice[facing=south] flags=18
+> cdevtest place 641 -59 521 vinery:grapevine_lattice[facing=south] flags=18
+> cdevtest place 642 -59 521 vinery:grapevine_lattice[facing=south] flags=18
+> cdevtest use 640 -59 521 held=vinery:jungle_grape_seeds_white hand=main
+# judge-8 2026-11-21: bone meal adds a random 2-5 stages (StemBlock.performBonemeal), so two single uses can grow and then
+# harvest; the stage-3 lattice is placed directly
+> cdevtest place 642 -59 521 vinery:grapevine_lattice[facing=south,age=3,grape=jungle_white] flags=18
+> cdevtest state 640 -59 521
+> cdevtest state 642 -59 521
+expect verb=state pos=640,-59,521 state="vinery:grapevine_lattice\[age=1,
+expect verb=state pos=642,-59,521 state="vinery:grapevine_lattice\[age=3,
+> cdevtest items 642 -59 521 3
+> cdevtest use 640 -59 521 held=minecraft:bone_meal*4 hand=main
+> cdevtest use 641 -59 521 held=minecraft:bone_meal*4 hand=main
+> cdevtest use 642 -59 521 held=minecraft:bone_meal*4 hand=main
+> cdevtest items 642 -59 521 3
+expect verb=use main=minecraft:bone_meal\*3 off=\S+ state="vinery:grapevine_lattice\[age=[2-4],
+expect verb=use main=minecraft:bone_meal\*4 off=\S+ state="vinery:grapevine_lattice\[age=0,
+expect verb=use main=minecraft:bone_meal\*4 off=\S+ state="vinery:grapevine_lattice\[age=1,
+expect verb=items items=\S*vinery:jungle_grapes_white:2\b
+reject \[cdevtest\] .*done=0
+look if the 642 lattice is not at age 3 after the two single bone meals (growth per use differs), the harvest lines do not apply: rerun with a third single bone meal; the state lines give the grape property name for later rows
+
+## SQ-VN-02 | shearing a ripe grapevine stem drops grapes and seeds once and empties it
+@group A
+@commands a ripe red grapevine stem (age 4) on grass; shear it standing off the block; read its state and the items around it; shear it again
+@pass first shear: red grapes and 1 red grape seeds drop, the stem is age 0; second shear: no new drop (an age 0 stem ignores shears), still age 0
+@fails `PaleStemBlock.useItemOn` shear branch (D3: `withAge(state, 0, ...)`, TODO `alcohol/vineryport #24`)
+@reviewed 2026-11-22
+> forceload add 652 516 664 524
+> setblock 656 -61 520 minecraft:grass_block
+> cdevtest place 656 -60 520 vinery:grapevine_stem[age=4,grape=red] flags=18
+> cdevtest use 656 -60 520 held=minecraft:shears face=north hand=main stand=656,-60,518
+> cdevtest state 656 -60 520
+> cdevtest items 656 -60 520 3
+> cdevtest use 656 -60 520 held=minecraft:shears face=north hand=main stand=656,-60,518
+> cdevtest state 656 -60 520
+> cdevtest items 656 -60 520 3
+expect verb=state pos=656,-60,520 state="vinery:grapevine_stem\[age=0,
+reject verb=state pos=656,-60,520 state="vinery:grapevine_stem\[age=[1-4],
+reject \[cdevtest\] .*done=0
+look the two items lines: red grapes (2 to 5) and 1 red grape seeds after the first shear; the second line the same counts (nothing new)
+
+## SQ-VN-10 | the wild grape bush features load from the Brewing jar and place on grass, not on stone
+@group A
+@commands 6 configured features `vinery:*_grape_bush` placed on two 16 x 16 pads of grass (red, white and savanna; taiga) and the red one over stone
+@pass every feature places its own bush on its soil; none stands on the stone pad
+@fails the six files in `development/creativeBrewing/src/main/resources/data/vinery/worldgen/configured_feature` are missing or lose to the port's
+@reviewed 2026-12-24
+> forceload add 700 516 780 536
+sleep 2
+> fill 700 -61 516 715 -61 531 minecraft:grass_block
+> fill 720 -61 516 735 -61 531 minecraft:grass_block
+> fill 740 -61 516 755 -61 531 minecraft:stone
+repeat 6
+> place feature vinery:red_grape_bush 708 -60 524
+> place feature vinery:white_grape_bush 708 -60 524
+> place feature vinery:savanna_red_grape_bush 708 -60 524
+> place feature vinery:savanna_white_grape_bush 708 -60 524
+> place feature vinery:taiga_red_grape_bush 728 -60 524
+> place feature vinery:taiga_white_grape_bush 728 -60 524
+end
+> place feature vinery:red_grape_bush 748 -60 524
+> cdevtest count 700 -61 516 715 -58 531 vinery:red_grape_bush
+expect verb=count .*vinery:red_grape_bush.* n=[1-9]
+> cdevtest count 700 -61 516 715 -58 531 vinery:white_grape_bush
+expect verb=count .*vinery:white_grape_bush.* n=[1-9]
+> cdevtest count 700 -61 516 715 -58 531 vinery:savanna_grape_bush_red
+expect verb=count .*vinery:savanna_grape_bush_red.* n=[1-9]
+> cdevtest count 720 -61 516 735 -58 531 vinery:taiga_grape_bush_red
+expect verb=count .*vinery:taiga_grape_bush_red.* n=[1-9]
+> cdevtest count 740 -61 516 755 -58 531 vinery:red_grape_bush
+expect verb=count .*vinery:red_grape_bush.* n=0\b
+
+## SQ-VN-11 | the wild grape bushes use our soil list, not the port's upstream copy
+@group A
+@commands `vinery:red_grape_bush` and `vinery:savanna_white_grape_bush` placed on a 16 x 16 pad of fluvisol, a soil only our files accept
+@pass both bushes stand on the pad (upstream's own features take grass blocks only)
+@fails `vinery_upstream_data` still serves the six features (`UpstreamTranslator.PACK_OWNED`): that pack loads above the Creative Brewing jar's own data
+@reviewed 2026-12-24
+> forceload add 780 516 800 536
+sleep 2
+> fill 780 -61 516 795 -61 531 immersive_weathering:fluvisol
+repeat 6
+> place feature vinery:red_grape_bush 788 -60 524
+> place feature vinery:savanna_white_grape_bush 788 -60 524
+end
+> cdevtest count 780 -61 516 795 -58 531 vinery:red_grape_bush
+expect verb=count .*vinery:red_grape_bush.* n=[1-9]
+> cdevtest count 780 -61 516 795 -58 531 vinery:savanna_grape_bush_white
+expect verb=count .*vinery:savanna_grape_bush_white.* n=[1-9]

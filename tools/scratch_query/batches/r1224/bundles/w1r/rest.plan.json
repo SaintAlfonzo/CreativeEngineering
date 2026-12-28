@@ -1,0 +1,42 @@
+[
+ {
+  "id": "CSW-85",
+  "file": "tools/scratch_query/batches/r1211/csw_new.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-RSP-21",
+  "file": "tools/scratch_query/batches/r1205/S1_respite.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-SB-09",
+  "file": "tools/scratch_query/batches/r1224/compat_pillagers.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-STRS-01L",
+  "file": "tools/scratch_query/batches/r1224/strs_leak.qb",
+  "section": 1,
+  "phase": "long",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ }
+]

@@ -21,7 +21,7 @@ ItemEvents.tooltip(e => {
 
 	//Compass
 	addTooltips(e,
-		[i.explorers_compass, ['Points to any structure!', col.leg], ['Not craftable', col.warn]],
+		[i.explorers_compass, ['Points to any structure!', col.leg], ['Creative only', col.warn]],
 		[i.natures_compass, ['Points to any biome!', col.epic]]
 	);
 
@@ -34,6 +34,14 @@ ItemEvents.tooltip(e => {
 		[i.collar_tag, ['Usable as a nametag, can be enchanted', col.uncm]]
 	);
 	addTooltipPattern(e, 'domesticationinnovation:pet_bed*', ['Allows pets to respawn if killed', col.good]);
+
+	//Cozy's Improved Cats
+	addTooltips(e,
+		[i.cat_treat, ['Give one each to two healthy cats to breed them', col.norm]],
+		[i.yarn_ball, ['Throw it and your cat brings it back', col.norm]],
+		[i.cat_guidebook, ['Taming, homes, food and classes of cats', col.norm]],
+		[i.cat_food_bowl, ['Fill it with raw food for your hungry cats', col.norm]]
+	);
 
 	//Everything copper
 	addTooltips(e,
@@ -147,7 +155,7 @@ ItemEvents.tooltip(e => {
 
 	addTooltipPattern(e, 'supplementaries:present*', ['Pack items for player w/ message, only recipient can open', col.norm]);
 	addTooltipPattern(e, 'supplementaries:trapped_present*', ['Pack items for player w/ message, only recipient can open', col.norm]);
-	addTooltipPattern(e, 'supplementaries:sack*', ['Retains 9-slot inventory when picked up, 3+ sacks will overencumber the player, can be dyed', col.norm]);
+	addTooltipPattern(e, 'supplementaries:sack*', ['Retains 16-slot inventory when picked up, more than 3 filled sacks will overencumber the player, can be dyed', col.norm]);
 
 	addTooltips(e,
 		[i.faucet, ['Drains blocks containing fluid into inventory below, waterlogged blocks act as infinite source', col.uncm]],
@@ -188,15 +196,15 @@ ItemEvents.tooltip(e => {
 		[i.statue, ['Holds items, waves when powered', col.norm]],
 		[i.goblet, ['Holds most fluids, right-click to drink', col.norm]],
 		[i.quiver,
-			['Swap between up to 7 different arrows!', col.uncm],
+			['Swap between up to 9 different arrows!', col.uncm],
 			['Hold [R] and scroll to swap', col.norm]],
 		[i.slice_map, ['Map of a specific altitude', col.norm]],
-		[i.bomb, ['Throwable explosive, doesn\'t damage blocks', col.uncm]],
+		[i.bomb, ['Throwable explosive, breaks only fragile blocks', col.uncm]],
 		[i.blue_bomb,
-			['Powerful throwable explosive, doesn\'t damage blocks', col.rare],
+			['Powerful throwable explosive, breaks only fragile blocks', col.rare],
 			['Detonates nearby creepers', col.norm]],
 		[i.spiky_bomb,
-			['Powerful throwable explosive, doesn\'t damage blocks', col.rare],
+			['Powerful throwable explosive, breaks only fragile blocks', col.rare],
 			['Shoots shrapnel projectiles', col.norm]],
 		[i.rope_arrow, ['Deploys a rope coil where it lands', col.uncm]],
 		[i.antique_ink, ['Age your signs, maps, globes, and written books', col.rare]],
@@ -230,6 +238,13 @@ ItemEvents.tooltip(e => {
 		[i.framed_panel, ['Place a second one in the same space to make a hybrid block, one camo per half', col.norm]]
 	);
 	addTooltipPattern(e, 'framedblocks:*double*', ['Hybrid block: each part holds its own camo', col.norm]);
+
+// ############################## Soapy Air ##############################
+
+	// compat/SoapyAir.java (dyeing.md)
+	addTooltips(e,
+		[[i.soap_block, i.wet_sponge], ['A fan or bellows blowing through a wet sponge beside a soap block cleans dirty glass and washes out dye', col.norm]]
+	);
 
 // ############################## Flower Pots ##############################
 

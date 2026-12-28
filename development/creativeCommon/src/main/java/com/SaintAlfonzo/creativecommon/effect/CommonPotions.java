@@ -36,6 +36,8 @@ import java.util.List;
  * (CB_POTION_MIXES), the same way it does for Alex's Mobs' own potions (AM_POTION_MIXES).
  *
  * Each effect gets the base / long / strong trio (a levelless one only base / long); a row with a {@code needsMod} is skipped when that mod is absent.
+ * Toxin and the Antidote ({@link Toxin}, ruling DF23 in plan_dated_fixes.md 4.21) are one potion each, with no long or
+ * strong form: creativecommon:toxin and creativecommon:antidote.
  */
 public final class CommonPotions {
 
@@ -66,6 +68,9 @@ public final class CommonPotions {
 	private static final DeferredRegister<Potion> POTIONS =
 			DeferredRegister.create(ForgeRegistries.POTIONS, CreativeCommon.MODID);
 
+	/** Potion of Toxin: Toxin I for as long as a raw poisonous fish gives it. */
+	private static final int TOXIN_DURATION = Toxin.FOOD_TICKS;
+
 	private CommonPotions() {}
 
 	public static void register(IEventBus modEventBus) {
@@ -78,8 +83,17 @@ public final class CommonPotions {
 			add(row, "long_" + row.name(), LONG_DURATION, 0);
 			if (row.levels()) add(row, "strong_" + row.name(), STRONG_DURATION, STRONG_AMPLIFIER);
 		}
+		POTIONS.register("toxin", () -> new Potion(new MobEffectInstance(Toxin.EFFECT.get(), TOXIN_DURATION, 0)));
+		POTIONS.register("antidote", () -> new Potion(new MobEffectInstance(Toxin.ANTIDOTE.get(), 1, 0)));
+		POTIONS.register("cats_grace", () -> new Potion(new MobEffectInstance(CatsGrace.EFFECT.get(), CATS_GRACE_DURATION, 0)));
+		POTIONS.register("long_cats_grace",
+				() -> new Potion(new MobEffectInstance(CatsGrace.EFFECT.get(), LONG_CATS_GRACE_DURATION, 0)));
 		POTIONS.register(modEventBus);
 	}
+
+	/** Cat's Grace (PET-41): 90 s, 4 min extended, one level. */
+	private static final int CATS_GRACE_DURATION = 90 * S;
+	private static final int LONG_CATS_GRACE_DURATION = 240 * S;
 
 	private static void add(Row row, String name, int duration, int amplifier) {
 		POTIONS.register(name, () -> {

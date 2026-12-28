@@ -3,6 +3,8 @@
 pace 2
 
 ## SQ-PWG-09 | Power Grid phase 1 jar loads, registers nothing, no command
+@family server/data/tech
+@feature power_grid
 bootexpect Power grid starting, prepare to be electrocuted \(1\.19\.2 port, phase 1\)
 bootreject (WARN|ERROR).*(Mixin apply failed|mixin.*powergrid|powergrid\.mixins\.json)
 bootreject ^(?!.*MinecraftServer/\]: Unknown item 'powergrid:wire').*(Couldn't load tag|Failed to load|Unknown item|Unknown tag|Error loading registry data).*powergrid
@@ -20,10 +22,14 @@ expect Unknown item 'powergrid:wire'
 expect Unknown or incomplete command
 
 ## SQ-PWG-10 | Power Grid config files and keys
+@family server/load/tech
+@feature power_grid
 shell f=config/powergrid-common.toml; s=$(ls */serverconfig/powergrid-server.toml | head -1); echo "FILES $f $s"; grep -n -B3 -A2 -E 'clientMirror' $f; grep -n -B3 -A2 -E 'solverBackend|splittingsTransformers|generatorCommutatorInertia' $s; echo "TFMG $(grep -ci tfmg $f $s | paste -sd,)"; echo "COLDSWEAT $(grep -ci -E 'cold ?sweat' $f $s | paste -sd,)"; ls config/powergrid-client.toml 2>&1; true
 look shell output: clientMirror = true with a comment above; solverBackend = "JAVA"; splittingsTransformers key; comment above generatorCommutatorInertia; TFMG counts 0; Cold Sweat counts 0; powergrid-client.toml absent
 
 ## SQ-PWG-11 | Power Grid solver runs in game (EJML from jar-in-jar)
+@family server/load/tech
+@feature power_grid
 > pgsolve
 waitlog \[pgsolve\] done 60
 expect \[pgsolve\] divider V=(5\.0|4\.99999)\S* I=(5\.0|4\.99999)\S* converged=true

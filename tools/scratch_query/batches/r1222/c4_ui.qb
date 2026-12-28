@@ -1,0 +1,238 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1222 (2026-12-22), split c4_ui (perf/runs/r1222/assign_c4_ui.txt): server rows for open writeup tests of
+# the UI, JEI, gear, pets, mob tweaks and merges writeups that had no row under their own id. Only the tests with a server
+# half no other row checks get a row here; the rest of that list is covered by rows under other ids, client only, owner
+# looks or stale (the split's report says which). Group A superflat (floor top y -61), own area x 224000 to 224095,
+# z 44000 to 44031, each row in its own 16 or 32 block box. No row needs a restart.
+
+@@section 1
+@@title r1222 data: Old Guns mechanisms and repair parts stay out of the JEI guns group (JO-16)
+@@family server/data/interface
+@@feature jei_ordering
+@@phase server
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativecompat creativedevtools
+@@sources feature_writeup/jei_ordering.md
+@@code kubejs/startup_scripts/jei/order.js kubejs/data/creativecompat/kubejs/tags/jei_order_tags.js development/creativeCompat/src/main/resources/kubejs_startup/creativecompat/func/jei_order.js
+
+## JO-16 | None of the Old Guns mechanisms or repair parts sit under equipment/misc/guns (the node's except list)
+@group A
+@commands `/cdevtest tag item creativecompat:jei/equipment/misc/guns` (the node's tag, made by jei_order_tags.js from order.js); `/cdevtest reg item` of the eight mechanisms and repair parts as the control that they exist
+@pass the guns tag has members, a flintlock musket among them; no `oldguns:*_mechanism` or `oldguns:*_repair_parts` id in it; the registry has 8 such items (so the absence is the except list, not missing items)
+@fails order.js guns node (`except: ['oldguns:*_mechanism', 'oldguns:*_repair_parts']`; `oldguns:flintlock_*` and the other lock patterns match the mechanisms too); `global.jeiOrder.tag` passing `except` to `global.tags.addMatching` (jei_order.js); tag absent: Creative Compat's script pack not loaded
+pace 0.5
+> cdevtest tag item creativecompat:jei/equipment/misc/guns
+> cdevtest reg item oldguns:.*_(mechanism|repair_parts)
+expect verb=tag kind=item tag=creativecompat:jei/equipment/misc/guns n=[1-9]\d* ids=\S*oldguns:flintlock_musket\b
+reject verb=tag kind=item tag=creativecompat:jei/equipment/misc/guns .*oldguns:\w*_(mechanism|repair_parts)\b
+expect verb=reg kind=item regex=\S+ n=8\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+@@section 2
+@@title r1222 data: crop season types behind the WTHIT Seasons line (WL-39 server half)
+@@family server/data/farming
+@@feature wthit_lines crops
+@@phase server
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativeatmosphere creativedevtools
+@@sources feature_writeup/wthit_lines.md feature_writeup/crops.md kubejs/generation_scripts/worldgen/crop_seasons.json
+@@code kubejs/generation_scripts/worldgen/crop_seasons.json kubejs/data/creativeatmosphere/kubejs/sereneseasons/cropseasontags.js development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons
+
+## WL-39 | Seasons line data: wheat temperate, tobacco warm dry, an oak sapling untyped, kelp untyped or none
+@group A
+@commands `/cdevtest tagsof` on `minecraft:wheat`, `the_dirty_stuff:tobacco_seeds`, `minecraft:oak_sapling`, `minecraft:kelp`
+@pass wheat's block tags hold `creativeatmosphere:crop_seasons/temperate`, tobacco's `crop_seasons/warm_dry`; the oak sapling has no `crop_seasons/` tag; kelp none but `crop_seasons/none` (wthit_lines.md 2.12: untyped plants and type none get no line); LOOK (client): the line texts themselves (CQ-WT-02 moved to user_checks.md)
+@fails crop_seasons.json `blocks` lists (temperate, warm_dry, none), cropseasontags.js filling `creativeatmosphere:crop_seasons/<type>`; a sapling typed: a tag entry or regex in a type list catching saplings
+pace 0.5
+> cdevtest tagsof minecraft:wheat
+> cdevtest tagsof the_dirty_stuff:tobacco_seeds
+> cdevtest tagsof minecraft:oak_sapling
+> cdevtest tagsof minecraft:kelp
+expect verb=tagsof id=minecraft:wheat block_tags=\S*creativeatmosphere:crop_seasons/temperate\b
+expect verb=tagsof id=the_dirty_stuff:tobacco_seeds block_tags=\S*creativeatmosphere:crop_seasons/warm_dry\b
+expect verb=tagsof id=minecraft:oak_sapling block_tags=
+reject verb=tagsof id=minecraft:oak_sapling .*crop_seasons/
+expect verb=tagsof id=minecraft:kelp block_tags=
+reject verb=tagsof id=minecraft:kelp .*crop_seasons/(?!none\b)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+@@section 3
+@@title r1222 superflat: IE liquid concrete sets after 30 s (JW-27 server half)
+@@family server/blocks/tech
+@@feature jei_world_tabs engineering
+@@phase server
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativeengineering creativedevtools
+@@sources feature_writeup/jei_world_tabs.md
+@@code development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/mixin/IEConcreteSetTimeMixin.java
+@@prep difficulty=easy spawn-animals=false spawn-monsters=false
+
+## JW-27 | IE liquid concrete sets after about 30 s (600 ticks), not 32 s (640)
+@group A
+@commands a liquid concrete source placed in a one-block pit walled with stone (no spreading, so one timer), watched every 10 ticks for 800 ticks from just before the placement
+@pass the block is liquid concrete in 58 to 62 of the 10-tick samples (about 600 ticks; 32 s would be 63 or 64) and solid IE concrete at the end; LOOK (client): the Concrete Hardening tab says 30 s (CQ-JT-07 moved to user_checks.md)
+@fails IEConcreteSetTimeMixin (the first constant 31 in `ConcreteFluid.m_6292_` lowered to 29; `require = 0` hides a missed target, so 64 samples means the mixin did not apply: grep the boot log for it); never solid: the fluid tick was not scheduled (place flags) or the chunk is not ticking
+pace 0.5
+> forceload add 224000 44000 224015 44015
+sleep 2
+> fill 224000 -60 44000 224015 -55 44015 minecraft:air
+> fill 224003 -60 44003 224005 -60 44005 minecraft:stone
+> setblock 224004 -60 44004 minecraft:air
+> cdevtest state 224004 -61 44004
+> cdevtest watch 224004 -60 44004 800 10 what=state
+> cdevtest place 224004 -60 44004 immersiveengineering:concrete_fluid_block
+waitlog verb=watch end=done 90
+> cdevtest state 224004 -60 44004
+count verb=watch t=\d+ state="?immersiveengineering:concrete_fluid_block >= 58
+count verb=watch t=\d+ state="?immersiveengineering:concrete_fluid_block <= 62
+expect verb=watch t=800 state="?immersiveengineering:(concrete|slab_concrete|concrete_sheet|concrete_quarter|concrete_three_quarter)\b
+expect verb=state pos=224004,-60,44004 state="?immersiveengineering:(concrete|slab_concrete|concrete_sheet|concrete_quarter|concrete_three_quarter)\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+@@section 4
+@@title r1222 superflat: shears on Vintage Delight's lush grass block and Vinery's grass slab; hoe and shovel after (WL-36 server half)
+@@family server/blocks/farming
+@@feature wthit_lines
+@@phase server
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativedelight creativebrewing creativedevtools
+@@sources feature_writeup/wthit_lines.md
+@@code development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block/custom/LushGrassBlock.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/SpreadableGrassSlabBlock.java
+@@prep difficulty=easy spawn-animals=false spawn-monsters=false
+
+## WL-36 | Shears clear `fertile` on lush grass and the grass slab (1 durability); a hoe still tills sheared lush grass, a shovel still paths a sheared grass slab
+@group A
+@commands a lush grass block and a bottom grass slab set into the floor; `/cdevtest use` with shears on each, then an iron hoe on the lush grass and an iron shovel on the slab (fake player, block above air)
+@pass both start `fertile=true`; after the shears both read `fertile=false` and the shears carry `Damage:1`; the hoe turns the sheared lush grass into `farmersdelight:rich_soil_farmland`; the shovel turns the sheared slab into a bottom `vinery:dirt_path_slab`; LOOK (client): grass particles and the Sheared line (WL-34 wording); the no-spread half is SQ-SG-03 (PASSED r1031)
+@fails LushGrassBlock.use (ShearsItem branch: FERTILE false, hurtAndBreak 1; HoeItem branch: rich soil farmland), SpreadableGrassSlabBlock.useItemOn (ShearsItem branch, PortUtil.isShovel branch to DIRT_PATH_SLAB); `fertile` missing from the state: the port jar predates the pack addition
+pace 0.5
+> forceload add 224032 44000 224047 44015
+sleep 2
+> fill 224032 -60 44000 224047 -55 44015 minecraft:air
+> setblock 224034 -61 44004 vintagedelight:lush_grass_block
+> setblock 224038 -61 44004 vinery:grass_slab[type=bottom]
+> cdevtest state 224034 -61 44004
+> cdevtest state 224038 -61 44004
+expect verb=state pos=224034,-61,44004 state="vintagedelight:lush_grass_block\[[^"]*fertile=true
+expect verb=state pos=224038,-61,44004 state="vinery:grass_slab\[[^"]*fertile=true
+> cdevtest use 224034 -61 44004 held=minecraft:shears face=up
+expect verb=use main=minecraft:shears\*1\{Damage:1\} off=\S+ state="vintagedelight:lush_grass_block\[[^"]*fertile=false
+> cdevtest use 224038 -61 44004 held=minecraft:shears face=up
+expect verb=use main=minecraft:shears\*1\{Damage:1\} off=\S+ state="vinery:grass_slab\[[^"]*fertile=false
+> cdevtest use 224034 -61 44004 held=minecraft:iron_hoe face=up
+expect verb=use main=minecraft:iron_hoe\S* off=\S+ state="?farmersdelight:rich_soil_farmland\b
+> cdevtest use 224038 -61 44004 held=minecraft:iron_shovel face=up
+expect verb=use main=minecraft:iron_shovel\S* off=\S+ state="vinery:dirt_path_slab\[[^"]*type=bottom
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+@@section 5
+@@title r1222 superflat: on-block effects of the echo, felsic and dragon shields; netherite gives none (SH-44 server half)
+@@family server/player/gear
+@@feature shields
+@@phase server
+@@date 2026-12-22
+@@reviewed 2026-12-22
+@@jars creativeequipment creativedevtools
+@@sources feature_writeup/shields.md config/creativeequipment-common.toml
+@@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/shield config/creativeequipment-common.toml
+@@prep difficulty=easy spawn-animals=false spawn-monsters=false
+
+## SH-44 | A blocked melee hit: echo gives Resistance I, felsic Resistance II, dragon Regeneration I and Resistance II and poisons the attacker; netherite nothing
+@group A
+@commands four bots raise a netherite, echo, felsic and dragon shield (off hand, facing south); a second bot two blocks south of each hits it once with an empty hand (a living melee attacker takes the zombie's path through ShieldBlockEvent, without mob AI timing); both bots' effects read right after the hit
+@pass `[shields.<tier>] shielderEffects` / `attackerEffects` (shields.md SH-44, ShieldTier defaults, pack toml): echo `minecraft:resistance` amplifier 0; felsic resistance amplifier 1; dragon `minecraft:regeneration` 0 and resistance 1, its attacker `minecraft:poison` 0; the dragon block takes the whole hit (health 20 before and after); netherite holder and the other three attackers get no resistance, regeneration or poison; LOOK (client): the "On block, you gain:" tooltip lists the same
+@fails ShieldBlockHandler.onShieldBlock (ShieldTier.of the used item, ShieldEffects.apply on holder and attacker), ShieldConfig shielderEffects / attackerEffects parsing (`id;ticks;amplifier`), `[shields.facing] physical = REQUIRED` with the holder not facing the attacker (no block at all: health drops on the dragon bot too); no effect on any bot: the shield was not raised 5 ticks before the hit
+pace 0.3
+> gamerule naturalRegeneration false
+> gamerule doMobSpawning false
+> forceload add 224064 44000 224095 44031
+sleep 2
+> fill 224064 -60 44000 224095 -55 44031 minecraft:air
+> pbot spawn shn 224066.5 -60 44004.5 minecraft:overworld survival
+> pbot spawn she 224072.5 -60 44004.5 minecraft:overworld survival
+> pbot spawn shf 224078.5 -60 44004.5 minecraft:overworld survival
+> pbot spawn shx 224084.5 -60 44004.5 minecraft:overworld survival
+> pbot spawn ain 224066.5 -60 44006.5 minecraft:overworld survival
+> pbot spawn aie 224072.5 -60 44006.5 minecraft:overworld survival
+> pbot spawn aif 224078.5 -60 44006.5 minecraft:overworld survival
+> pbot spawn aix 224084.5 -60 44006.5 minecraft:overworld survival
+sleep 6
+> clear shn
+> clear she
+> clear shf
+> clear shx
+> clear ain
+> clear aie
+> clear aif
+> clear aix
+> effect clear shn
+> effect clear she
+> effect clear shf
+> effect clear shx
+> effect clear ain
+> effect clear aie
+> effect clear aif
+> effect clear aix
+> pbot vulnerable shn on
+> pbot vulnerable she on
+> pbot vulnerable shf on
+> pbot vulnerable shx on
+> pbot vulnerable ain on
+> pbot vulnerable aie on
+> pbot vulnerable aif on
+> pbot vulnerable aix on
+> tp shn 224066.5 -60 44004.5 0 0
+> tp she 224072.5 -60 44004.5 0 0
+> tp shf 224078.5 -60 44004.5 0 0
+> tp shx 224084.5 -60 44004.5 0 0
+> tp ain 224066.5 -60 44006.5 180 0
+> tp aie 224072.5 -60 44006.5 180 0
+> tp aif 224078.5 -60 44006.5 180 0
+> tp aix 224084.5 -60 44006.5 180 0
+> pbot look shn 0 0
+> pbot look she 0 0
+> pbot look shf 0 0
+> pbot look shx 0 0
+> pbot inv shn set 40 creativeequipment:netherite_shield 1
+> pbot inv she set 40 creativeequipment:echo_shield 1
+> pbot inv shf set 40 creativeequipment:felsic_shield 1
+> pbot inv shx set 40 creativeequipment:dragon_shield 1
+> pbot useitem shn off 400
+> pbot useitem she off 400
+> pbot useitem shf off 400
+> pbot useitem shx off 400
+sleep 2
+> pbot attack ain shn
+> cdevtest player shn
+> cdevtest player ain
+> pbot attack aie she
+> cdevtest player she
+> cdevtest player aie
+> pbot attack aif shf
+> cdevtest player shf
+> cdevtest player aif
+> pbot attack aix shx
+> cdevtest player shx
+> cdevtest player aix
+expect verb=player name=she effects=\S*minecraft:resistance:0:
+expect verb=player name=shf effects=\S*minecraft:resistance:1:
+expect verb=player name=shx effects=\S*minecraft:regeneration:0:
+expect verb=player name=shx effects=\S*minecraft:resistance:1:
+expect verb=player name=aix effects=\S*minecraft:poison:0:
+expect verb=pbot.attack bot=aix target=minecraft:player .*health_before=20(\.0+)? health_after=20(\.0+)?\s
+reject verb=player name=shn effects=\S*minecraft:(resistance|regeneration)
+reject verb=player name=ai[nef] effects=\S*minecraft:(poison|resistance|regeneration)
+> pbot remove shn
+> pbot remove she
+> pbot remove shf
+> pbot remove shx
+> pbot remove ain
+> pbot remove aie
+> pbot remove aif
+> pbot remove aix
+> forceload remove 224064 44000 224095 44031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

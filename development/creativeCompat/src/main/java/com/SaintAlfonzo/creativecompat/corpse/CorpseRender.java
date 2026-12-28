@@ -34,6 +34,7 @@ import java.util.WeakHashMap;
  * texture at normal skeleton size (ruling 20), read from its vanilla path, so resource packs apply.</li>
  * <li>While the dummy player is drawn, {@link #renderingFor} names its corpse, so {@link CorpseSectionsClient} can
  * dress it in the corpse's own cosmetic armor (plan_corpses.md 3.6 item 6) and fill its curios (round 2).</li>
+ * <li>A frozen corpse (snow drifts) is drawn by {@link FrozenCorpseRender}: a disrobed stray or a Frostbitten.</li>
  * <li>The skeleton wears the corpse's cosmetic armor over its real armor, and {@link CorpseSkeletonLayer} draws its
  * curios and an elytra from a curio slot (plan_corpses.md 3.6 round 2).</li>
  * </ul>
@@ -58,6 +59,7 @@ public final class CorpseRender {
 			}
 		};
 		witherLook.addLayer(new CorpseSkeletonLayer<>(witherLook, context.getModelSet()));
+		FrozenCorpseRender.init(context);
 	}
 
 	public static void render(CorpseEntity corpse, float entityYaw, PoseStack pose, MultiBufferSource buffer, int light) {
@@ -72,6 +74,20 @@ public final class CorpseRender {
 			pose.translate(0.0, -1.0, 0.125625);
 		}
 		NonNullList<ItemStack> equipment = corpse.getEquipment();
+		if (corpse instanceof CorpseState frozen && frozen.creativecompat$frozen()) {
+			// frozen corpses (snow drifts): a disrobed stray or a Frostbitten on the dummy skeleton
+			DummySkeleton skeleton = SKELETONS.computeIfAbsent(corpse, c -> new DummySkeleton(c.level, c.getEquipment()));
+			dress(skeleton, CorpseSectionsClient.withCosmetics(corpse, equipment));
+			rendering = corpse;
+			try {
+				if (FrozenCorpseRender.render(skeleton, frozen.creativecompat$corpseFlags(), entityYaw, pose, buffer, light)) {
+					pose.popPose();
+					return;
+				}
+			} finally {
+				rendering = null;
+			}
+		}
 		if (corpse.isSkeleton()) {
 			DummySkeleton skeleton = SKELETONS.computeIfAbsent(corpse, c -> new DummySkeleton(c.level, c.getEquipment()));
 			dress(skeleton, CorpseSectionsClient.withCosmetics(corpse, equipment));

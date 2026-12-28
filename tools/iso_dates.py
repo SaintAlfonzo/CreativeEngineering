@@ -36,8 +36,8 @@ ROOT = Path(__file__).resolve().parent.parent
 MEMORY = Path.home() / '.claude/projects' / re.sub(r'[^A-Za-z0-9]', '-', str(ROOT)) / 'memory'
 YEAR = 2026
 SKIP = re.compile(r'(^|/)(exported|logs|jar_archive|build|deploy|loot_catalog|moved_code_backup)/|_upstream/|kubejs/assets/creativecommon/changelog/(?!unreleased\.md)')
-# Generated from other files (rows, .qb): converting the source is enough.
-GENERATED = {'feature_writeup/todo/TODO.md', 'feature_writeup/testing/scratch_queue.md'}
+# Generated from other files: converting the source is enough (scratch_queue.md went with the queue, 2026-12-01).
+GENERATED = set()
 MONTHS = {m: i for i, m in enumerate(['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'], 1)}
 MON = r'(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)'
 
@@ -70,7 +70,7 @@ def git(*a):
 
 def doc_scope():
 	files = git('ls-files', 'feature_writeup/*.md', '.claude/*.md', 'CLAUDE.md', 'mod_sides.md', 'README.md',
-				'feature_writeup/todo/rows/*.csv', 'feature_writeup/status/features.csv', 'feature_writeup/testing/rows/*.qb',
+				'feature_writeup/todo/todo.csv',
 				'kubejs/assets/creativecommon/changelog/unreleased.md').split('\n')
 	out = [ROOT / f for f in files if f and not SKIP.search(f) and f not in GENERATED]
 	if MEMORY.is_dir():
@@ -149,7 +149,8 @@ def convert_line(line, limit, lint=False):
 			ambiguous.append((m.group(0), before[-30:].lstrip() + '[' + m.group(0) + ']' + after[:20]))
 			continue
 		# a range such as "10-20 blocks" or "3-12" with a unit after it is not a date
-		if re.match(r'^\s*(blocks?|ticks?|seconds?|minutes?|items?|levels?|%|x\b|times|->|,\s*\d+-\d+)', after) or re.search(r'\b(lines?|lvl|rolls|in|v|u|x)\s*$', before):
+		if re.match(r'^\s*(blocks?|ticks?|seconds?|minutes?|items?|levels?|%|x\b|times|->|,\s*\d+-\d+)', after) or re.search(r'\b(lines?|lvl|rolls|in|v|u|x)\s*$', before) \
+				or re.search(r'\b\d{1,2}-\d{1,2},[^.;]{0,70}$', before):  # a list of ranges ("6-10, ... 12-18")
 			ambiguous.append((m.group(0), 'number range'))
 			continue
 		iso, why = check(month, day, limit)

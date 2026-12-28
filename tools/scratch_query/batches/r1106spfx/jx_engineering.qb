@@ -1,6 +1,8 @@
 # r1106spfx SQ-SPFX-05: Creative jar set engineering removed (jx_run.sh writes jx_engineering.qb from this), same save.
 pace 1
 ## SQ-SPFX-05-engineering | boots without engineering
+@family server/jarsets/gear
+@feature creative_split
 bootexpect Done \(
 bootreject (NoClassDefFoundError|ClassNotFoundException).*(com\.SaintAlfonzo|ce\.shared)
 bootreject (Mixin apply failed|InvalidInjectionException).*com\.SaintAlfonzo

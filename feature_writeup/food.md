@@ -10,37 +10,6 @@ wrong today and how tuning will work.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=2781cbe31033 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 24 open TODO rows (Planned 2, In Progress 3, Testing 19), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `cans/canning #20` | Planned | S P T | Canned effects follow the input food |
-| `food/types-and-tuning #1` | Planned | S P T | Food tuning system (values per type, canned parity) |
-| `dishes/ingredients #22` | In Progress | S C P | Honeycomb as sugar, honey and spread |
-| `food/seasoning #3` | In Progress | S C P | New seasonings |
-| `food/types-and-tuning #3` | In Progress | S P T | Golden food changes vanilla values |
-| `dairy-fats-and-batter #1` | Testing | SQ-FO-17 CQ-FO-63 | Whale oil lamp |
-| `dairy-fats-and-batter #3` | Testing | SQ-FO-18 CQ-FO-64 | Whale oil lamp fuel: oil tank, burn rate, refill, config |
-| `dishes/ingredients #23` | Testing | S~ C P T | Powdered sugar recipe rebalance |
-| `dishes/jams #1` | Testing | S~ C P | Merge all jams into one jam jar |
-| `food/seasoning #2` | Testing | C P | Seasoning crafts in their own JEI category |
-| `food/seasoning #6` | Testing | S~ C P | Merge salts; all salt is Vintage pink |
-| `food/seasoning #7` | Testing | S C P | Salt layers: place from inside, retexture |
-| `food/seasoning #8` | Testing | C P | Show seasoning on AppleSkin |
-| `food/seasoning #9` | Testing | C P | Seasoned icon for every new seasoning |
-| `food/types-and-tuning #2` | Testing | S+ C P | Canned Goods data broken |
-| `food/types-and-tuning #4` | Testing | S~ P T | Spice of Life config |
-| `food/types-and-tuning #5` | Testing | S+ P | Placed pies and non-vanilla cakes don't count for SoL |
-| `food/types-and-tuning #6` | Testing | S+ P | Vanilla egg -> `#forge:eggs` in recipes |
-| `food/types-and-tuning #11` | Testing | S C P | Food tests FO-02 to FO-28 |
-| `food/types-and-tuning #16` | Testing | S+ C P | Food Dictionary keeps its book and carrot recipe |
-| `food/types-and-tuning #22` | Testing | S+ C P | Golden food and gilded food recipes |
-| `food/types-and-tuning #23` | Testing | C P | Call enchanted golden food gilded in language |
-| `merges/dishes #7` | Testing | S+ C P | Merge nut butter and nut mash |
-| `rice-egg-and-sushi #1` | Testing | S+ P | Bird eggs fry into the fried egg; parrot, turtle and reptile eggs do not |
-<!-- generated:status_index end open_work -->
-
 The pack has **1030 edible items** from 40 mods (plus 139 food blocks: placed cakes, pies, feasts and jelly bottles, and 33
 drinks with no food value). Every one of them is sorted into **one of 31 types** (raw vegetable, cooked meat, soup, prepared meal, drink,
 golden food and so on), and each type is an item tag, so recipes can target "every cooked fish" or "every raw food"
@@ -63,7 +32,7 @@ per type, with per-item exceptions, and gives every can the value of what went i
 | Vanilla egg -> `#forge:eggs` migration | list in 3.8 | TODO, not built |
 | Every raw egg stacks to 64 | now a rule of the stack size policy ([stack_sizes.js](../kubejs/startup_scripts/changes/stack_sizes.js), `tools/gen_stack_sizes.py`); `item_properties.js` is removed in 1.0.5 | DEPLOYED with 1.0.6; single player 2026-10-11 logged `[stack_sizes] set 1052 stack sizes`. FO-28 |
 | Glistering Melon Slice edible (Golden Melon Slice values, no effects) | [food_values.js](../kubejs/startup_scripts/cooking/food_values.js), `golden` type in food_types.json | built, scratch server PASSED 2026-10-22 (SQ-OF-12), not run in game (3.10). FO-29 |
-| Seasoning JEI page (salting off the Crafting and Mixing pages) | Creative Common `compat/jei/SeasoningJEI` + `SeasoningCategory`, CEConfig `[jei] seasoningCategory` | BUILT 2026-10-21, deployed with 1.1.01 (3.11). FO-30, FO-31 |
+| Flavor JEI page, was Seasoning (salting off the Crafting and Mixing pages) | Creative Delight `compat/jei/FlavorJEI` + `FlavorCategory`, Creative Compat `[jei] pagesOff` id `seasoning` | BUILT 2026-10-21, deployed with 1.1.01 (3.11). FO-30, FO-31 |
 | Pack seasonings framework (NBT seasonings, combine rules, bonus on eating; test set cheese / onion / garlic on popcorn) | Creative Common `food/Seasonings`, `SeasoningRecipe`, `SeasoningTooltip`; [seasonings.js](../development/creativeDelight/src/main/resources/kubejs_startup/creativeengineering/seasonings.js), [seasoning.js](../kubejs/data/creativedelight/kubejs/creativedelight/seasoning.js), NCH `season` | BUILT 2026-10-23, deployed with 1.1.03 (2026-10-26); logic harness 11/11; scratch server PASSED 2026-10-25 (SQ-SN-00, -01) and 2026-10-26 (SQ-SNF-01 to -03, by food family) (3.12). FO-45 to FO-48, FO-56 |
 | Spice of Life pack config (10 foods to activate, reset on death, queue 256; tier bonuses still WIP) | `defaultconfigs/solapplepie-server.toml` = `configs_edited/server_config/solapplepie-server.toml` | Shipped with 1.1.01 through the deploy's `defaultconfigs`; the instance copy added 2026-10-22. New-world values: scratch server PASSED 2026-10-22 (SQ-CF-01). Last milestone `generic.movement_speed` fix shipped with 1.1.05, not run (SQ-CF-02). FO-32 |
 | Bites from placed pies and cakes count for Spice of Life | Creative Common `food/PlacedFoodSol` + `mixin/ServerPlayerGameModePlacedFoodMixin`, [placed_food_slices.json](../kubejs/generation_scripts/food/placed_food_slices.json) | BUILT 2026-10-22, deployed with 1.1.01 (4.2 finding 5); scratch server PASSED 2026-10-22 (SQ-SOL-01: load, 14 map entries, mixin); the bite: FO-43 in game |
@@ -437,7 +406,9 @@ can that code hands back is discarded. Then one serving is taken:
 Creative mode takes nothing. Spice of Life counts each serving as eating that can.
 
 **Return roll.** On the last serving, CEConfig `[canning]`: `emptyCanChance` 0.7 empty can,
-`crushedCanChance` 0.25 crushed can, the rest nothing. If the two add up past 1, the crushed chance is cut to
+`crushedCanChance` 0.25 crushed can, the rest nothing. Wanted result (owner,
+2026-12-27): 25% crushed, about 10% nothing, the rest the whole empty can. 200 eaten cans gave 65.5 / 24 / 10.5% with these
+settings (`canning #28`), so they stay; lowering `emptyCanChance` could make more cans vanish. If the two add up past 1, the crushed chance is cut to
 fit. `emptyCanItem` and `crushedCanItem` name the items. `enabled = false` turns everything off. Crushed cans
 now have a source again, so canned dirt and the canned golem can be made again, and crushed can -> iron nugget
 recycles them.
@@ -493,7 +464,7 @@ Slice & Dice builds its mixing copies at the end of KubeJS's recipe event (a mix
 so the pot recipe is removed and re-added under that suffix, and the mixer recipe is written by hand. The other
 oil recipes keep their Slice & Dice copies.
 
-**2026-11-16 (`dishes/meals #23`, R13, [plan_small_fixes_1116.md](plan_small_fixes_1116.md) P2).** Rustic Delight's
+**2026-11-16 (`dishes/meals #23`, R13, [plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md) P2).** Rustic Delight's
 `rusticdelight:fried_egg_from_cooking_oil` is removed (its Slice & Dice mixer copy goes with it). New Cooking Pot recipes
 (Creative Delight, through `R.fdCooking`, 0.35 xp, 200 ticks): `creativedelight:farmersdelightcooking/fried_eggs_from_cooking_oil`
 (cooking oil + 3 eggs -> 3 fried eggs; `rusticdelight/recipes.js`) and
@@ -503,7 +474,7 @@ oil recipes keep their Slice & Dice copies.
 `moredelight:omelette_smelting`, `ends_delight:food_smelting/fried_dragon_egg`, `ends_delight:food_smelting/shulker_omelette`
 and Alex's Mobs' `alexsmobs:boiled_emu_egg` are removed. Smoker and campfire forms stay. FO-62 (FO-23 rewritten).
 
-**2026-11-20 (`rice-egg-and-sushi #1`, [plan_owner_rows_1120.md](plan_owner_rows_1120.md) R4, D19; built, not run).** Every
+**2026-11-20 (`rice-egg-and-sushi #1`, [plan_owner_rows_1120.md](old_plans_need_execute/plan_owner_rows_1120.md) R4, D19; built, not run).** Every
 bird egg fries into the Farmer's Delight fried egg: new tag `#creativedelight:eggs/fryable` (`i.t_eggs_fryable`; chicken,
 duck and goose eggs; CD `farmersdelight/tags.js`). The egg cook family (smoker and campfire, `farmersdelight/recipes.js`,
 ids `creativedelight:smoking|campfirecooking/fried_egg_from_eggs/fryable`) and the oil batch (cooking oil + 3 eggs) take the
@@ -562,23 +533,23 @@ Brewing is unchanged. Note: in this pack `minecraft:golden_carrot` is not effect
 4 / 1.2 with Regeneration II 5 s and Absorption 2 min, the same as the golden apple. Until the next `/dumpfood`,
 `food_catalog.py --check` reports the slice as "no longer edible" (the export predates the change). FO-29.
 
-### 3.11 Seasoning JEI page (BUILT 2026-10-21)
+### 3.11 Flavor JEI page (BUILT 2026-10-21 as Seasoning)
 
 Salt shows its one `salt:salting` special craft as a Crafting-page extension, and Create: The Salt adds 65
-`create:mixing` recipes (food + `#forge:salts` -> the same food with `{Salted:1b}`), one Mixing page each. Creative Common's
-`SeasoningJEI` (a `@JeiPlugin`, client only) moves them onto one **Seasoning** page (`creativedelight:seasoning`,
+`create:mixing` recipes (food + `#forge:salts` -> the same food with `{Salted:1b}`), one Mixing page each. Creative Delight's
+`FlavorJEI` (a `@JeiPlugin`, client only) moves them onto one **Flavor** page (`creativedelight:flavor`,
 icon: salt; catalysts: crafting table, mechanical mixer):
 - the salting craft: one page, machine slot = crafting table, every `#salt:can_be_salted` food + salt -> the salted
   food. Food and output cycle together (a JEI focus link), so "uses of" / "recipes for" a food shows that food only;
 - Create: The Salt's mixes: one page, machine slot = mechanical mixer, the foods those mixes cover. A mix is folded in
   only if its result carries `Salted`, it has exactly two ingredients and one of them matches the result's item;
-- any crafting recipe whose id starts `creativeengineering:shapeless/season/` with 2 or 3 ingredients (the hook for
-  `food/seasoning #3`: name pack seasoning crafts `R.shapeless(..., 'season/<name>')`), a page each.
+- the pack's flavor crafts (`FlavorRecipe`) and crafting recipes whose id starts `creativedelight:shapeless/flavor/`,
+  a page each.
 
 `onRuntimeAvailable` hides exactly the recipes it re-showed (by recipe id) from the Crafting and Mixing pages; if
 building the page throws, nothing is hidden. The crafts themselves are unchanged (the grid and basin still do them).
-Salted items keep Salt's own "Salted: +N nutrition" tooltip, so the page adds none. Off switch: CEConfig
-`[jei] seasoningCategory = false` (next JEI start). Compiles against `development/creativeCommon/libs/salt-1.19.2-1.2.4.1.jar`
+Salted items keep Salt's own "Salted: +N nutrition" tooltip, so the page adds none. Off switch: add `seasoning` to
+`[jei] pagesOff` in `creativecompat-common.toml`. Compiles against `development/creativeCommon/libs/salt-1.19.2-1.2.4.1.jar`
 (git-ignored, copied from `mods/`). FO-30, FO-31.
 
 ### 3.12 Pack seasonings framework (BUILT 2026-10-23)
@@ -614,8 +585,12 @@ Salted items keep Salt's own "Salted: +N nutrition" tooltip, so the page adds no
   `assets/`). From the 2026-10-27 move until 2026-10-31 that script did not load at game start (KubeJS loads resource client
   scripts only on F3+T), so the line showed the raw key; Creative Common `KubeJSClientResourceScriptsMixin` loads them at
   start (creative_delight.md 10.2). FO-59.
-- **JEI:** each seasoning recipe is a page on the Seasoning tab (3.11): food | seasoning item(s) -> seasoned food,
+- **JEI:** each seasoning recipe is a page on the Flavor tab (3.11): food | seasoning item(s) -> seasoned food,
   food and result cycling together.
+
+**Current values (placeholder, owner 2026-12-10, `food-tuning #74`):** every flavor gives +2 saturation points and no
+nutrition or healing (flavors.js, owner R3, R20); effects (garlic Speed) and kinds stay. The +2 stands in for most
+flavors until the full flavor integration sets their real bonuses. The first test set below is history.
 
 Test set on popcorn only (2026-10-26: no family yet, popcorn by `add`; first values, not tuned): Cheese (any cheese
 wedge) +2 saturation; Onion (any onion) +2 nutrition; Garlic Speed I 10 s; Void Pepper (Ender's Delight's Crushed Void
@@ -662,6 +637,9 @@ others. FO-55. **Top right (2026-11-02, TODO `food/seasoning #15`):** every over
 (pack copy `kubejs/assets/salt/textures/item/salted_overlay.png`, source `textureswapper/seasoning/src/salt_overlay.png`),
 moved from the top-left to the top-right corner of the item (x 10 to 14, `SHIFT_X = 9` in make_seasoning.py); only the
 textures changed, the models and the code are the same. FO-60.
+**Flavors without art (2026-12-10, `food/seasoning #9`):** ardent sauce, chorus sauce, ghost pepper, glowing sauce,
+ice and relish have overlay models `creativedelight:item/seasoned/<id>` on Salt's `salt:item/salted_overlay` texture
+(no new texture), like the Barbeque's Delight flavors, until they get their own art (owner, 2026-12-10). FO-55.
 
 **Powdered sugar block in WTHIT (2026-11-02, TODO `food/seasoning #14`):** WTHIT's vanilla plugin shows every
 `PowderSnowBlock` as a snow block (its `override_powder_snow` option), so the powdered sugar block read "Snow Block" /
@@ -858,14 +836,45 @@ Owner R12, R19, R22 (plan_food_batch_1119.md wave D). Each part has a `[fats]` s
 
 | Part (switch) | What |
 |---|---|
-| Blubber (`blubber`) | `creativedelight:blubber` (Delightful's animal fat sprite read in place). The Alex's Mobs cachalot whale drops 3-6 (Creative Loot drop rule; its own table is empty). A Knife cuts one into 2 animal fat. In `#forge:animal_fat`; soap fat (Compat `other/misc_mods.js`) |
-| Whale oil (`whaleOil`) | `creativedelight:whale_oil` bottle (Rustic's cooking oil sprite, container glass bottle) and fluid (Crafts & Additions' seed oil textures, untinted). Heated mixer 1 blubber -> 250 mB; Cooking Pot 2 blubber + bottle -> 1 (`_manual_only`); Spout / Item Drain 250 mB. Fluid in `#forge:lubricant`; soap fat |
+| Blubber (`blubber`) | `creativedelight:blubber` (own recolored texture, 3.22.1). The Alex's Mobs cachalot whale drops 3-6 (Creative Loot drop rule; its own table is empty). A Knife cuts one into 2 animal fat. In `#forge:animal_fat`; soap fat (Compat `other/misc_mods.js`) |
+| Whale oil (`whaleOil`) | `creativedelight:whale_oil` bottle (container glass bottle) and fluid (own recolored textures, 3.22.1). Made only in the whale oil cauldron (3.22.1); Spout / Item Drain move 250 mB between bottle and fluid. Fluid in `#forge:lubricant`; soap fat |
 | Animal fat oil (`animalFatOil`) | 2 animal fat + bottle -> 1 Cooking Oil in the pot; Delightful's animal oil bottle recipe removed and the item merged into Cooking Oil (swaps `merges_delightful_oil.json`) |
 | Seed oil (`seedOil`) | `#forge:seeds` joins `#rusticdelight:cooking_oil_ingredients` (Rustic's pot and mixer cooking oil recipes); Spout: bottle + 250 mB Crafts & Additions seed oil -> Cooking Oil |
 | Fish oil (`fishOil`) | `alexsmobs:fish_oil` joins `#rusticdelight:cooking_oil`; 2 raw fish (`#forge:raw_fishes`) + bottle -> 1 fish oil in the pot (its 4-blobfish craft stays). Recipes that took the Cooking Oil item take the tag (fried eggs, cultured meats, cider donut, hops salad) |
 
-The plan's cauldron route for whale oil is the Cooking Pot recipe for now (a cauldron mechanic needs its own block and
-art; `dairy-fats-and-batter #2`). Tests SQ-FO-08 to SQ-FO-11.
+#### 3.22.1 Whale oil cauldron (`dairy-fats-and-batter #4`, owner 2026-12-26)
+
+Built 2026-12-26: block `creativedelight:whale_oil_cauldron` (CD `fats/WhaleOilCauldronBlock`; recipe type `creativedelight:cauldron_boiling`, shared with the sap cauldron), recipe
+`R.cauldronBoiling(whale_oil, glass_bottle, whale_oil_cauldron, 480)` in CD `fats.js` behind `whaleOil`. This is the only
+route (owner, 2026-12-26): no Cooking Pot and no mixer recipe.
+
+- A Blubber used on an empty cauldron starts level 1; 3 Blubber fill it. Fewer than 3 do not boil.
+- Over heat (the sap cauldron's sources) a full cauldron loses one level every 480 ticks, showing oil from the first
+  step, down to level 1; a Glass Bottle then takes one Whale Oil and leaves an empty cauldron.
+- Broken with Blubber in it, it drops the cauldron and the Blubber; with oil, the cauldron alone. It and the sap cauldron
+  are mined with a pickaxe.
+- JEI information page on Whale Oil and Blubber (`hearthandharvest/jei_info.js`).
+
+Ruled:
+- Template: Hearth & Harvest's sap boiling (`SapCauldronBlock`, `R.cauldronBoiling`), same times and rates; the vanilla
+  iron cauldron.
+- Blubber goes in, one level per blubber, 3 levels. One glass bottle takes one level of whale oil.
+- Blubber in the cauldron is the blubber slime block shrunk to 12 px (3/4), inside the walls (x, z 2 to 14), its top at
+  the vanilla fill heights y 9, 12 and 15 (levels 1 to 3), cut off below the cauldron floor. It is translucent, with the
+  Banana Slug Slime Block's inner bubbles.
+- Whale oil uses the still fluid texture at the same heights.
+
+Textures (sources in [sources.csv](texture_sources/sources.csv), authors in the jar's NOTICE):
+
+| Use | Texture |
+|---|---|
+| Blubber item | [item/blubber.png](../development/creativeDelight/src/main/resources/assets/creativedelight/textures/item/blubber.png) |
+| Blubber block side | [block/blubber_slime.png](../development/creativeDelight/src/main/resources/assets/creativedelight/textures/block/blubber_slime.png) |
+| Blubber block top and bottom | [block/blubber_slime_top.png](../development/creativeDelight/src/main/resources/assets/creativedelight/textures/block/blubber_slime_top.png) |
+| Blubber bubbles | [block/blubber_slime_bubble.png](../development/creativeDelight/src/main/resources/assets/creativedelight/textures/block/blubber_slime_bubble.png) |
+| Whale Oil item | [item/whale_oil.png](../development/creativeDelight/src/main/resources/assets/creativedelight/textures/item/whale_oil.png) |
+| Whale oil fluid, still | [fluid/whale_oil_still.png](../development/creativeDelight/src/main/resources/assets/creativedelight/textures/fluid/whale_oil_still.png) |
+| Whale oil fluid, flowing | [fluid/whale_oil_flow.png](../development/creativeDelight/src/main/resources/assets/creativedelight/textures/fluid/whale_oil_flow.png) |
 
 **Whale Oil Lamp** (`dairy-fats-and-batter #1`, 2026-11-22, plan_unblocked_batch_1121.md R13). `creativedelight:whale_oil_lamp`
 (CD `fats/WhaleOilLamp`, `WhaleOilLampBlock`, a `LanternBlock` with `lit`): stands or hangs and waterlogs like a lantern,
@@ -883,6 +892,27 @@ any fluid container item holding the whale oil fluid gives up to `bucketMb` 1000
 the fluid is `noBucket`). Broken, it keeps its oil (`copy_nbt` Oil -> `BlockEntityTag.Oil` in the loot table); the
 item tooltip reads "Oil: N / 1000 mB". Light is not configurable (block light is fixed per state at registration).
 Tests SQ-FO-17, SQ-FO-18, CQ-FO-63.
+
+### 3.23 Cauldron recipe helpers (`dairy-fats-and-batter #4`, 2026-12-24)
+
+Owner T-OJ2. Two helpers in `neoCraftHelper.js`, one per mechanic; the numbers live in the scripts, not in Java or JSON.
+
+| Helper | What it writes | Used by |
+|---|---|---|
+| `R.cauldronBoiling(output, container, cauldron, stepTicks, e, id)` | A `hearthandharvest:cauldron_boiling` recipe (hearth member `machine/CauldronBoilingRecipe`, synced to clients): over heat the block loses a level per `stepTicks`, at the last level the container item takes the output | Sap: `sap_cauldron`, 480 ticks a level, glass bottle -> 1 syrup (CD `hearthandharvest/recipes.js`; same numbers as before) |
+| `R.cauldronEvaporation(output, [1 level, 2 levels, full], e)` | The Salt's three `cauldron_evaporation` loot tables, in `ServerEvents.highPriorityData` | Salt 3, 5, 8 (CD `creativedelight/salt.js`) |
+
+The whale oil cauldron (3.22.1) is the helper's second user. A new boiling cauldron also needs its block: fill, levels and art are Java (`SapCauldronBlock`). Without a recipe a filled
+cauldron stays as it is. The sap recipe does not depend on the `[recipes]` switch. Tests: SQ-SALT2-02, HNH-69 and its SQ-HH rows.
+
+### 3.24 Bread slicing (`dish-merges #3`, 2026-12-26)
+
+One cutting recipe (CD `creativedelight/bread_recipes.js` `bread_slice`, knife, with More Delight loaded): any loaf in
+`#creativedelight:sliceable_bread` -> 4 Bread Slice. It replaces More Delight's and Veggies Delight's slicing recipes. The
+tag (`bread_tags.js`): `#creativedelight:bread_loaf` (bread, cornbread, cauliflower bread, sourdough) plus banana,
+cantaloupe and nether wart sourdough bread. Not gingerbread (owner), and not garlic bread (a slice toasts and toast makes
+garlic bread, which would copy items). Sandwiches taking slices waits for
+[plan_food_farming.md](plan_food_farming.md) 4.15. Test SQ-RC-20 ([recipes_cooking.md](recipes_cooking.md) 7).
 
 ## 4. Limits and decisions
 
@@ -934,7 +964,7 @@ Tests SQ-FO-17, SQ-FO-18, CQ-FO-63.
    cakes have none and count as `farmersdelight:cake_slice` like the vanilla cake; mangosteen cake counts as its
    own edible item). Candle cakes count as the cake they turn into (vanilla's included: SoL skips those). The map
    must name food items (SoL drops non-food entries on load). Read at server start. FO-43.
-6. **item_dict** (FIXED 2026-10-19, [plan_1.0.9.md](plan_1.0.9.md)): `i.catfish_slice` points at `alexsmobs:raw_catfish_slice`, which
+6. **item_dict** (FIXED 2026-10-19, [plan_1.0.9.md](plans_archive/plan_1.0.9.md)): `i.catfish_slice` points at `alexsmobs:raw_catfish_slice`, which
    doesn't exist (it's `alexsdelight:`; `cooking.js` overrides it at runtime); `i.bacon` is
    `farmersdelight:cooked_bacon` (the raw bacon's key is another).
 
@@ -962,7 +992,7 @@ Answered by the owner 2026-11-02 except D3 (pinned) and D4 (open).
 - **Scratch dedicated server for the dump:** the client was using 10 of 14 GB, so the dump ran in your world instead.
 
 ### 4.5 Planned (scratchpad 2026-10-21)
-- **Fats and oils** ([TODO](todo/TODO.md) `dishes/ingredients #10`): animal fat drops only from cows, pigs and nether
+- **Fats and oils** ([TODO](todo/todo.csv) `dishes/ingredients #10`): animal fat drops only from cows, pigs and nether
   cows (knives give more meat and fat); whales drop blubber, made into whale oil that works the same; tallow crafted
   from animal fat (no tallow drops); animal oil removed, animal fat cooks into cooking oil, which takes animal oil's
   crafts; more seeds into cooking oil, bottled seed oil; fish oil counts as cooking oil, more fish into fish oil.
@@ -970,7 +1000,7 @@ Answered by the owner 2026-11-02 except D3 (pinned) and D4 (open).
   creams made not gross, ice cream parity (`baking/sweets #4`); every ice food takes ice or ice blocks (`dishes/ingredients #5`).
 
 ### 4.6 Planned from the scratchpad (2026-10-24)
-- **Merge salts, pink salt** ([TODO](todo/TODO.md) `food/seasoning #6`): the salt items of The Salt and Vintage Delight
+- **Merge salts, pink salt** ([TODO](todo/todo.csv) `food/seasoning #6`): the salt items of The Salt and Vintage Delight
   become one, Vintage's pink salt dust (textures, recipes, tags). Open: which salt wins (recommend Vintage's `salt_dust`).
 - **Salt layers** (`food/seasoning #7`): place a layer while standing in it without being pushed up, and retexture the
   layer as a palette swap of another layer block. Port change (`SaltLayerBlock`, a snow layer). No open decision beyond
@@ -1022,6 +1052,15 @@ Answered by the owner 2026-11-02 except D3 (pinned) and D4 (open).
 
 ## 7. In-game test suite
 
+- [ ] **SQ-FO-27 Whale oil cauldron boils:** 4 Blubber on a cauldron over a lit campfire, one by one -> levels 1, 2, 3, the
+  fourth refused; oil at level 2 after 480 ticks, level 1 after 960, still 1 later; a Glass Bottle takes nothing at level
+  2, one Whale Oil at level 1, leaving an empty cauldron.
+- [ ] **SQ-FO-28 Whale oil cauldron, no heat and drops:** a full Blubber cauldron on stone for 3000 ticks does not boil;
+  broken it drops the cauldron and 1, 2, 3 Blubber, with oil the cauldron alone; both filled cauldrons need a pickaxe.
+- [ ] **SQ-FO-29 One route:** one boiling recipe and the Spout filling make Whale Oil; Blubber is used only by the Knife
+  cut and soap; no Cooking Pot, no mixer.
+- [ ] **CQ-FO-80 Whale oil looks:** seven cauldrons on campfires (3 Blubber heights, 3 oil heights) each with its model;
+  the JEI pages of Whale Oil and Blubber show the cauldron route only.
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): PASS SQ-PS-03, -04.
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-CF-02, SQ-FO-01, -05, -02, -03, -04, SQ-PS-06.
 
@@ -1041,8 +1080,8 @@ FO-14 to FO-22 cans ran as SQ-OF-00 to -03 (PASS 2026-10-22); FO-23 to FO-27 fri
 - [ ] **FO-04 canned source:** hold a Cooked Porkchop, `/kubejs hand` -> `creativedelight:food_type/cooked/meat` and
   `creativedelight:canned_source`. A Carrot also has `canned_source` (its generated raw veggie can, accepted 2026-11-03).
 - [ ] **FO-05 new keys:** hold Neapolitan Strawberries (a food whose key is new) -> `creativedelight:food_type/raw/fruit`.
-- [ ] **FO-06 JEI:** search `$creativedelight:food_type/meal/feast` -> the 10 feast servings;
-  `$creativedelight:food_type/meal` -> 75 items.
+- [ ] **FO-06 JEI:** search `$food_type/meal/feast` -> the 10 feast servings;
+  `$food_type/meal` -> 75 items (JEI's tag search matches the tag path, not `creativedelight:`).
 - [ ] **FO-07 startup validation:** `logs/kubejs/startup.log` has no new `[item_dict] Missing/invalid` lines for the
   food block (the pre-existing `catfish_slice`, `jei_bucket_*`, `tmted_*`, `rs_*` lines are old).
 - [ ] **FO-08 round trip:** `/dumpfood`, then `python3 tools/food_catalog.py --check` exits 0 and
@@ -1057,26 +1096,25 @@ FO-14 to FO-22 cans ran as SQ-OF-00 to -03 (PASS 2026-10-22); FO-23 to FO-27 fri
   from 4 IE iron plates; an Empty Can in a furnace or blast furnace no longer smelts to an iron ingot.
 
 - [ ] **FO-14 restart and tags:** after deploying the jar and restarting, `logs/kubejs/server.log` has
-  `[can servings] 247 cans: 3 x 1, 25 x 2, 46 x 3, 67 x 4, 12 x 5, 9 x 6, 35 x 8, 50 x 10` (was `39 cans: 3 x 1,
-  36 x 2` before the generated cans) and no `[can servings]` warning. `/kubejs hand` on a Canned Beef lists
+  `[can servings] 336 cans: 3 x 1, 20 x 2, 52 x 3, 105 x 4, 13 x 5, 29 x 6, 68 x 8, 46 x 10` (scratch server log
+  2026-12-16 18:28; was `247 cans` earlier and `39 cans: 3 x 1, 36 x 2` before the generated cans) and no `[can servings]` warning. `/kubejs hand` on a Canned Beef lists
   `creativedelight:cans/servings/3`, `creativedelight:cans/servings` and `creativedelight:cans`.
-  Canned Beef holds 3 servings since 1.0.6 (a cooked meat can): read FO-15 to FO-22's `2 / 2` and `1 / 2` as 3 / 3
-  and 2 / 3, or run them with Canned Carrot (`creativeengineering:canned_carrot`, 2 servings).
-- [ ] **FO-15 tooltip:** a Canned Beef shows `Servings: 2 / 2` under its name; a Soda shows no servings line.
+  Canned Beef holds 3 servings (since 1.0.6, a cooked meat can; `can_servings.json`).
+- [ ] **FO-15 tooltip:** a Canned Beef shows `Servings: 3 / 3` under its name; a Soda shows no servings line.
 - [ ] **FO-16 first serving:** hold one Canned Beef (survival), eat it. You get the food, the can stays in hand
-  with a bar at half width (yellow) and `Servings: 1 / 2`; no empty can appears.
-- [ ] **FO-17 last serving:** eat it again. The can is replaced by an empty can, a crushed can or nothing.
+  with a bar at two thirds width and `Servings: 2 / 3`; no empty can appears.
+- [ ] **FO-17 last serving:** eat it twice more. The can is replaced by an empty can, a crushed can or nothing.
   Repeat with 20 or so cans (`/give @s canned_goods:canned_beef 20`): roughly 14 empty, 5 crushed, 1 nothing.
 - [ ] **FO-18 stack and open cans first:** hold 5 full Canned Beef and eat once: 4 stay in hand, an opened can
-  (1 / 2) goes to the inventory. Eat again from the stack: the opened can empties (roll) and the hand still has 4.
-- [ ] **FO-19 stacking:** full cans stack with new full cans; two opened cans at 1 / 2 stack together; an opened
+  (2 / 3) goes to the inventory. Eat again from the stack: the opened can drops to 1 / 3 and the hand still has 4.
+- [ ] **FO-19 stacking:** full cans stack with new full cans; two opened cans at 2 / 3 stack together; an opened
   can doesn't stack with a full one.
 - [ ] **FO-20 effects per serving:** eat a Canned Golden Apples twice: its effects apply both times.
 - [ ] **FO-21 config:** set `[canning] emptyCanChance = 0`, `crushedCanChance = 1` in the Configs screen, empty a
   can: always a crushed can. `enabled = false`: no tooltip line, no bar, eating gives an empty can every time
   (Canned Goods behavior). Put both back.
 - [ ] **FO-22 crafting:** add the `uncan_beef` example from canning.js's header comment as a real line (or any recipe with `cans`),
-  `/reload`. One full Canned Beef in the grid -> cooked beef, and the grid keeps the can at 1 / 2; craft again ->
+  `/reload`. One full Canned Beef in the grid -> cooked beef, and the grid keeps the can at 2 / 3; craft again ->
   cooked beef and the rolled return in the grid. No `[NCH] ... KubeJSCanAction not available` warning in the log.
 
 Cooking oil and fried eggs (3.7), after a restart:
@@ -1095,14 +1133,14 @@ Cooking oil and fried eggs (3.7), after a restart:
 - [ ] **FO-29 glistering melon:** (values, no effects, golden type: scratch server PASSED 2026-10-22, SQ-OF-12; eating and brewing: in game) after a restart, hold a Glistering Melon Slice in survival with a full hunger bar and
   eat it: AppleSkin shows 4 hunger / 4.8 saturation (same as a Golden Melon Slice), no effect is applied. It still
   brews Healing in a brewing stand. `logs/kubejs/startup.log` has `[food values] 2 foods copied` and no warning.
-- [ ] **FO-30 Seasoning page:** after installing the Creative Common jar and restarting, `logs/latest.log` has
-  `[jei] Seasoning page: 2 page(s), moved 1 crafting and 65 mixing recipe(s)` and `[jei] hid 66 seasoning recipe(s)`
-  (counts may differ if Create: The Salt recipes are removed). Press U on Salt: a Seasoning tab with two pages
-  (crafting table, mechanical mixer); the Crafting tab no longer shows the "food + salt" page. R on Cooked Beef: the
-  Mixing tab has no cooked beef + salt mix; the Seasoning pages show only cooked beef -> salted cooked beef.
+- [ ] **FO-30 Flavor page:** after installing the Creative Delight jar and restarting, `logs/latest.log` has
+  `[jei] Flavor page: 21 page(s), moved 20 crafting and 284 mixing recipe(s)` and `[jei] hid 285 flavor recipe(s)`
+  (counts may differ if Create: The Salt recipes are removed). Press U on Salt: a Flavor tab, with two salt pages
+  (crafting table, mechanical mixer) among the flavor pages; the Crafting tab no longer shows the "food + salt" page. R on Cooked Beef: the
+  Mixing tab has no cooked beef + salt mix; the Flavor pages show cooked beef -> salted cooked beef.
 - [ ] **FO-31 still crafts, off switch:** cooked beef + salt in the grid still gives salted cooked beef, and a basin
-  under a mixer still salts it. Set `[jei] seasoningCategory = false` in `config/creativeengineering-common.toml`,
-  rejoin: no Seasoning tab, salting back on the Crafting and Mixing tabs.
+  under a mixer still salts it. Add `seasoning` to `[jei] pagesOff` in `config/creativecompat-common.toml`,
+  rejoin: no Flavor tab, salting back on the Crafting and Mixing tabs.
 - [ ] **FO-32 Spice of Life defaults in a new world** (scratch server PASSED 2026-10-22, SQ-CF-01, with the same
   file through the deploy's `defaultconfigs`; the 2026-10-27 movement speed milestone fix (1.1.05) is SQ-CF-02, not run; left: one single-player world, client): create a new world: its
   `serverconfig/solapplepie-server.toml` has `minFoodsToActivate = 10`, `resetOnDeath = true`, `queueSize = 256`
@@ -1120,17 +1158,19 @@ Cooking oil and fried eggs (3.7), after a restart:
   (`/fdtest sol`).
 - [ ] **FO-45 Seasoning crafts:** (load and recipe ids: scratch SQ-SN-00, 01) Popcorn + any Cheese Wedge, Popcorn +
   Onion, Popcorn + Garlic, Popcorn + Garlic + Onion each craft one seasoned popcorn. The tooltip under the name reads
-  "Cheese: +2 saturation", "Onion: +2 nutrition", "Garlic: Speed (0:10)" (both onion and garlic lines on the last).
+  "Cheese: +2 saturation", "Onion: +2 saturation", "Garlic: +2 saturation" and "Speed (0:10)" (both onion and garlic
+  lines on the last; +2 saturation is the placeholder bonus of every flavor, `food-tuning #74`).
   Popcorn + Salt still salts it. JEI: U on Garlic shows two Seasoning pages (garlic, garlic + onion).
 - [ ] **FO-46 Combine rules:** Garlic Popcorn + Onion and Onion Popcorn + Garlic both give popcorn that stacks with the
   Garlic + Onion craft's. Garlic Popcorn + Garlic, Cheese Popcorn + Onion, Cheese Popcorn + Garlic and Onion Popcorn +
   Cheese give no result.
 - [ ] **FO-47 Bonus on eating** (survival, `/effect clear`, hunger at about 10: `/effect give @s hunger 30 100`, then
-  clear): AppleSkin's numbers before and after eating each: onion popcorn gives 2 more hunger than plain popcorn, cheese
-  popcorn 2 more saturation (never above the hunger bar), garlic popcorn gives Speed I for 10 s, garlic + onion popcorn
+  clear): AppleSkin's numbers before and after eating each: onion and cheese popcorn each give 2 more saturation than plain
+  popcorn (never above the hunger bar; the placeholder +2, no extra hunger), garlic popcorn gives Speed I for 10 s, garlic + onion popcorn
   both. Plain popcorn gives none of these.
-- [ ] **FO-49 AppleSkin:** hover plain popcorn, then onion popcorn: the onion one's hunger bar is 2 drumsticks longer; cheese
-  popcorn's saturation icon is 2 points longer; hold onion popcorn: HUD overlay previews the extra hunger. Eating it
+- [ ] **FO-49 AppleSkin:** hover plain popcorn, then onion popcorn: the same hunger bar, saturation 2 points longer (the
+  placeholder +2, `food-tuning #74`); cheese popcorn's saturation icon is 2 points longer; hold onion popcorn: HUD overlay
+  previews the extra saturation. Eating it
   fills by the amount shown. Plain popcorn unchanged.
 - [ ] **FO-48 Stacking:** 2 Garlic + Onion popcorns made in different orders stack in one slot; seasoned and plain
   popcorn don't. `logs/latest.log` has no `Seasonings` error.
@@ -1150,17 +1190,18 @@ Cooking oil and fried eggs (3.7), after a restart:
 - [ ] **FO-58 Batter grains:** (restart; Creative Delight jar in `mods/`) JEI recipes for Batter: Cooking Pot (milk,
   egg, 2 grain) and both heated mixer recipes (Slice & Dice's pot copy, and egg solution + 2 grain + 2 bowls) cycle Wheat
   Flour, Cornmeal and Rice in each grain slot, no Wheat. Cook one with Rice and one with Cornmeal in the pot: 2 Batter
-  each.
+  each. *2026-12-04 scratch server (r1204, SQ-W3D-04): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **FO-53 Sugar seasoning (no foods since 2026-10-26):** Waffle + Sugar gives nothing; the Seasoning JEI tab has no
   Sugar page. Popcorn + Sugar still gives Caramel Popcorn.
 - [ ] **FO-54 AppleSkin with salt:** (restart, Creative Common with this change) hover plain popcorn, salted popcorn, onion
   popcorn and salted onion popcorn. Salted shows Salt's extra hunger and saturation; salted onion shows that plus 2
-  hunger, and its saturation is salted popcorn's plus nothing (onion adds hunger only); salted cheese popcorn shows
+  saturation (the placeholder +2); salted cheese popcorn shows
   salted popcorn's saturation plus 2. Eat each at about 10 hunger: the bars fill by what was shown.
 - [ ] **FO-55 Seasoned icons:** (restart; `salt-client.toml` overlay off) popcorn with Cheese, Onion, Garlic each shows
   the salt-shaped sparkle in yellow, tan, pale pink; salted popcorn shows Salt's white one as before; in the hotbar,
   held in hand, dropped on the ground and on the JEI Seasoning page. Plain popcorn has none. Salted cooked beef still
-  shows the salt overlay. F3+T: still shown, no missing-texture squares.
+  shows the salt overlay. A food with Ghost Pepper, Ice, Relish, Chorus, Glowing or Ardent Sauce shows Salt's white
+  sparkle. F3+T: still shown, no missing-texture squares.
 - [ ] **FO-57 Void pepper:** Popcorn + Crushed Void Pepper gives popcorn with the line "Void Pepper: +2 nutrition, +0.4
   saturation" and a dark purple sparkle; eating it at about 10 hunger gives 2 more hunger and 0.4 more saturation than
   plain popcorn, same as salted popcorn. Void pepper popcorn + Onion, + Cheese, + Garlic give nothing. Salted void pepper
@@ -1190,6 +1231,7 @@ Cooking oil and fried eggs (3.7), after a restart:
 
 ## 8. History
 
+- 2026-12-17: popcorn takes salt (`seasoning #38`): the popcorn item is in the saltable tag, so popcorn + salt gives salted popcorn with the salted flavor note, as garlic does (run 1 reading SQ-BS-22: no recipe in either order). Tests SQ-BS-22 (crafting table; PASS 2026-12-17, r1217b: salt dust gives `Salted:1b` in both orders) and CQ-FO-76 (rerun pending) (the can and the note on the stack; its look half is an owner check).
 - 2026-11-17: absolute rows gained `dropEffects`, `unlessHas`, `visible`, `requireEffects` and the merging `global.foodValueCopies.absolute`; Creative Brewing's alcoholic drinks became rows (plan_rules_fixes.md V-36, P3c; SQ-RFX-19).
 - **2026-11-17** Absolute rows in the food value applier (3.19, plan_rules_fixes.md section 12, V-36); no rows use them yet.
 
@@ -1231,8 +1273,8 @@ Cooking oil and fried eggs (3.7), after a restart:
   removed), White Strawberries got `canned_white_strawberry`, `canned_cactus` -> `canned_cactus_flesh` and the item
   Cactus Chunk renamed Cactus Flesh. Per-food can coverage now lives in [can_parity.md](can_parity.md) (`CP-`).
 - 2026-10-14: the generated per-type cans and stack sizes (staged for 1.0.5, never deployed) and the 2026-10-13 can
-  parity changes ship in pack **1.0.6** (STAGED 2026-10-14, [plan_1.0.6.md](plan_1.0.6.md)).
-- 2026-10-19: 4.2 finding 6 fixed: `i.catfish_slice` is the Alex's Delight id, `i.bacon` is raw bacon ([plan_1.0.9.md](plan_1.0.9.md)).
+  parity changes ship in pack **1.0.6** (STAGED 2026-10-14, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)).
+- 2026-10-19: 4.2 finding 6 fixed: `i.catfish_slice` is the Alex's Delight id, `i.bacon` is raw bacon ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)).
 - 2026-10-19: 3.6 numbers updated (247 cans, 1 to 10 servings; canning recipes exist), [cans.md](cans.md) F1.
 - 2026-10-20: food audit. Fresh `/dumpfood` (scratch server, every jar in mods/ incl. Brewin -03, Vinery -04): 1030 foods,
   none new to the pack, 5 gone (Brewin's apple jelly, glow berry marmalade and sweet berry jam are no longer food;

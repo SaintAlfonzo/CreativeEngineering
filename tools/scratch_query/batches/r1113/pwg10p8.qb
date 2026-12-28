@@ -17,6 +17,8 @@
 pace 1
 
 ## SQ-PWG-62 | -10 loads (phase 8): registries, 66 recipes, P8 blocks, items, block entities, menu, CRT encasing, CC bridge, module keys, ponder structures 55 + 5
+@family server/blocks/tech
+@feature power_grid
 bootexpect Power grid starting, prepare to be electrocuted \(1\.19\.2 port, phase 8\)
 bootexpect Done \(
 bootreject InvalidInjectionException|InjectionError|Critical injection failure|Mixin apply failed
@@ -85,6 +87,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look shell output 1: mixin lines name no failure; shell output 2: no CC error or exception line (a CCBridge / provider registration line is fine); zpwg5 summary: the same clean/quirk split as SQ-PWG-47 on -08 (record)
 
 ## SQ-PWG-SETUP10P8 | unload the ponder area; clear the animals generated in the new P8 chunks (not a row)
+@family server/load/tech
+@feature power_grid
 > forceload remove 1290 1290 1970 1320
 > gamerule doMobSpawning false
 > gamerule doFireTick false
@@ -93,6 +97,8 @@ look shell output 1: mixin lines name no failure; shell output 2: no CC error or
 sleep 2
 
 ## SQ-PWG-63 | PWG-38 modular display: insert, flip coils, module type, dye and wrench on the slot centre, value box, removal, burnout, drops
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -60 1600 powergrid:modular_display facing=north
 > zpwg8 fp 1100 -60 1598
 > zpwg8 hold powergrid:display_module 4
@@ -169,6 +175,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look value box use (empty hand, not sneaking, slot centre): nothing in the md lines after it changes (record its result=); burnout: the 1606 md reads after about 2 and 10 ticks show temp rising past 125, then slot 0 empty and temp=22; insert / pulse: 20 V over the 25 ohm coil = 0.8 A, 16 W; md option= and lastHitSlot after mdtype (record)
 
 ## SQ-PWG-65 | PWG-39 plotter (buffer by RPM, samples, 16 RPM floor, dye), punch card reader (angle, bits, comparator, side insert, hopper), alarm bell, B15 card dropped
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1098 -60 1630 create:creative_motor facing=east
 > zpwg3 place 1099 -60 1630 create:shaft axis=x
 > zpwg3 place 1100 -60 1630 powergrid:plotter facing=north
@@ -259,6 +267,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look plotter: head moves between the 64 RPM calls, samples about 0.5 at +10 V, about -0.5 at -10 V, 1 at 30 V; at 8 RPM head unchanged between the two calls; reader polls: angle rising about 1 per 16 ticks (stays 0: motor sign wrong for this facing, record), comparator and redstone = floor(angle), reader terminals T1 near T0 on even columns only, bell volume 1 on even columns and 0 on odd; side insert: angle 16 at once and falling; hopper: the last reader read before B15 shows card=powergrid:punch_card with angle near 0 (the read after the extract shows card=none)
 
 ## SQ-PWG-64 | PWG-38 CRT electron gun (anode current by grid and heater), encasing with andesite and brass, dye, sneak-wrench back
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -60 1615 powergrid:crt facing=north
 > zpwg3 src 1103 -60 1615 12
 > zpwg3 w 1103 -60 1615 0 1100 -60 1615 1
@@ -321,6 +331,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look the five [zpwg3] gauge values in order (anode current): about 0.1 (grid 0, heater 12 V), about 0.05 (grid -5), about 0 (grid -10), about 0 (grid 0, heater 8 V), about 0.117 (heater 13 V); crt terminals T1 - T0 = the heater voltage, T3 - T0 about 1000 minus the gauge drop; sneak wrench: does the casing come back (drops line or the fake player's hand; upstream sets the block only: record)
 
 ## SQ-PWG-66 | PWG-40 CC: Tweaked peripherals (probe side and a real computer, B17 main-thread setValue), display link to a display board
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -60 1660 powergrid:voltage_gauge facing=north
 > zpwg3 src 1100 -60 1657 12
 > zpwg3 w 1100 -60 1657 0 1100 -60 1660 0

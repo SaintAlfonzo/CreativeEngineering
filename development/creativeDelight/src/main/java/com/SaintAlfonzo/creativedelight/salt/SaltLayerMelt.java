@@ -1,6 +1,6 @@
 package com.SaintAlfonzo.creativedelight.salt;
 
-import com.SaintAlfonzo.creativecompat.melting.Melting;
+import com.SaintAlfonzo.creativeatmosphere.melting.Melting;
 import io.github.mortuusars.salt.configuration.Configuration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

@@ -1,6 +1,6 @@
 # merges / baking: implementation brief
 
-Written 2026-10-27 from [TODO](../todo/TODO.md) `# merges`, Sub `baking` (Stackable pancakes (row 1)). The plan text (survivors, recipes, names, textures)
+Written 2026-10-27 from [TODO](../todo/todo.csv) `# merges`, Sub `baking` (Stackable pancakes (row 1)). The plan text (survivors, recipes, names, textures)
 is [item_merges.md](../item_merges.md) section 5; rows moved here from other families carry `(was old-id)` in Details and
 their former brief section (e.g. `dishes_meals.md`, `recipes_materials.md`, `mobs_tweaks.md`) still holds the code facts.
 
@@ -12,7 +12,7 @@ their former brief section (e.g. `dishes_meals.md`, `recipes_materials.md`, `mob
 2. New names and tooltips go in `client_scripts/namechanges.js` and the lang overrides; recoloured textures come from
    `textureswapper/` (copy the originals first).
 3. Add an item_merges.md section 2.x with the built details, queue the live checks in
-   [scratch_queue.md](../testing/scratch_queue.md) (`SQ-MG-` ids, next free number), and add a changelog bullet.
+   `scratch_queue.md` (removed 2026-12-01) (`SQ-MG-` ids, next free number), and add a changelog bullet.
 4. Merges that touch Creative Delight members (Rustic, Veggies, Vintage, More Delight) belong in the CD trees by mod
    (`creative-delight-routing`), not in the pack folders.
 

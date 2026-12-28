@@ -1,7 +1,7 @@
 # Scratch queue entries run on 2026-10-22 (second bulk run)
 
 Verbatim copy of the queue as it stood before the run (commands, pass criteria, failure notes). Results: the
-"2026-10-22 second bulk run" section of [scratch_queue.md](scratch_queue.md). Probe paths below are still valid; the
+"2026-10-22 second bulk run" section of `scratch_queue.md` (removed 2026-12-01). Probe paths below are still valid; the
 probes were fixed during the run.
 
 Refilled 2026-10-22 (doc sweep): everything built after or outside the 2026-10-22 bulk run (57 checks: SQ-DR to SQ-GE),

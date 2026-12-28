@@ -1,0 +1,554 @@
+@@section 1
+@@title bundle A2 (run batch, not queue rows): atmosphere.qb verbs_shock.qb
+@@date 2026-12-24
+@@phase server
+@@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@prep difficulty=normal spawn-animals=true spawn-monsters=false
+@@table
+
+## SQ-ELB-39 | Line damage scales with the source: LV zap, MV and HV shock with full and with tenth-full sources; a slight shock is Shocked I for 1 s without damage
+@family server/player/effects
+@feature electrified_blocks
+@group A
+@commands LV, MV and HV 5-copper rows as in SQ-ELB-31 and -32 (r1210/elb_lines.qb), both ends wired to a creative energy source; three bots cast a fishing rod across them, `/cdevtest hurts` lists each hit; a fourth bot's lead burns out on the LV row; then the creative blocks go, `/cdevtest setenergy` leaves a tenth in each source connector (LV 26 of 256, MV 102 of 1024, HV 410 of 4096) and three new bots cast again
+@pass ELB-39, by R114's formula (source damage LV 16, MV 40, HV 120, times energy delivered over the wire's rate 2048, 8192, 32768; two sources): full LV zaps 4 each (at least 3 of them), MV 10, HV 30 (SQ-ELB-32 read 29.9); a tenth full LV 0.4 (one zap, it empties the source), MV 1, HV 3. The lead holder: Shocked I with at most 20 ticks left, no hit. SETUP and AIM checks as in SQ-ELB-32. LOOK: R125 (owner, 2026-12-14) caps a line across live HV at MV's full damage (40); two sources stay under it, so this row does not show the cap
+@fails LineRules.damage, LineShocks.breakLine, Rows.lineDischarge / WirePower.delivered (the same amount at both fills: the energy is not read; 16, 40 or 120: not scaled); `before=` other than the value set 1 s earlier: the connector's energy flowed off, read the amounts against `before`
+@jars creativecommon creativeengineering creativedevtools
+@sources feature_writeup/electrified_blocks.md
+@tier T2
+@from ELB-39
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/electrified
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule naturalRegeneration false
+> time set midnight
+> forceload add 232320 36032 232343 36119
+sleep 2
+> kill @e[type=!minecraft:player,x=232320,y=-64,z=36032,dx=23,dy=80,dz=87]
+> fill 232320 -61 36032 232343 -61 36119 minecraft:stone
+> fill 232320 -60 36032 232343 -50 36119 minecraft:air
+> setblock 232327 -59 36102 immersiveengineering:connector_lv[facing=east]
+> fill 232328 -59 36102 232332 -59 36102 minecraft:waxed_copper_block
+> setblock 232333 -59 36102 immersiveengineering:connector_lv[facing=west]
+> setblock 232324 -60 36102 createaddition:creative_energy
+> setblock 232324 -59 36102 immersiveengineering:connector_lv[facing=down]
+> cdevtest use 232327 -59 36102 held=immersiveengineering:wirecoil_copper{linkingPos:{X:232324,Y:-59,Z:36102,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=west
+> setblock 232336 -60 36102 createaddition:creative_energy
+> setblock 232336 -59 36102 immersiveengineering:connector_lv[facing=down]
+> cdevtest use 232333 -59 36102 held=immersiveengineering:wirecoil_copper{linkingPos:{X:232336,Y:-59,Z:36102,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=east
+> cdevtest use 232327 -59 36102 held=immersiveengineering:hammer face=west
+> setblock 232327 -59 36038 immersiveengineering:connector_mv[facing=east]
+> fill 232328 -59 36038 232332 -59 36038 minecraft:waxed_copper_block
+> setblock 232333 -59 36038 immersiveengineering:connector_mv[facing=west]
+> setblock 232324 -60 36038 createaddition:creative_energy
+> setblock 232324 -59 36038 immersiveengineering:connector_mv[facing=down]
+> cdevtest use 232327 -59 36038 held=immersiveengineering:wirecoil_electrum{linkingPos:{X:232324,Y:-59,Z:36038,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=west
+> setblock 232336 -60 36038 createaddition:creative_energy
+> setblock 232336 -59 36038 immersiveengineering:connector_mv[facing=down]
+> cdevtest use 232333 -59 36038 held=immersiveengineering:wirecoil_electrum{linkingPos:{X:232336,Y:-59,Z:36038,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=east
+> cdevtest use 232327 -59 36038 held=immersiveengineering:hammer face=west
+> setblock 232327 -59 36070 immersiveengineering:connector_hv[facing=east]
+> fill 232328 -59 36070 232332 -59 36070 minecraft:waxed_copper_block
+> setblock 232333 -59 36070 immersiveengineering:connector_hv[facing=west]
+> setblock 232324 -60 36070 createaddition:creative_energy
+> setblock 232324 -59 36070 immersiveengineering:connector_hv[facing=down]
+> cdevtest use 232327 -59 36070 held=immersiveengineering:wirecoil_steel{linkingPos:{X:232324,Y:-59,Z:36070,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=west
+> setblock 232336 -60 36070 createaddition:creative_energy
+> setblock 232336 -59 36070 immersiveengineering:connector_hv[facing=down]
+> cdevtest use 232333 -59 36070 held=immersiveengineering:wirecoil_steel{linkingPos:{X:232336,Y:-59,Z:36070,index:0},linkingDim:'minecraft:overworld',linkingOffset:{X:0,Y:0,Z:0},linkingTarget:{side:1,hitX:0.5f,hitY:0.5f,hitZ:0.5f}} face=east
+> cdevtest use 232327 -59 36070 held=immersiveengineering:hammer face=west
+# landing shelves after the hammers, 1 block gap behind each row (casts land about 9.2 blocks out)
+> fill 232328 -60 36104 232332 -60 36110 minecraft:stone
+> fill 232328 -60 36040 232332 -60 36046 minecraft:stone
+> fill 232328 -60 36072 232332 -60 36078 minecraft:stone
+count verb=use main=empty off=empty state="immersiveengineering:connector_(lv|mv|hv)\[ >= 6
+# full sources
+> pbot spawn b39la 232330.5 -60 36098.5 minecraft:overworld survival
+> pbot spawn b39ma 232330.5 -60 36034.5 minecraft:overworld survival
+> pbot spawn b39ha 232330.5 -60 36066.5 minecraft:overworld survival
+sleep 5
+> clear b39la
+> effect clear b39la
+> pbot vulnerable b39la on
+> pbot pickup b39la off
+> pbot inv b39la set 0 minecraft:fishing_rod 1
+> pbot inv b39la select 0
+> pbot look b39la 0 -15
+> clear b39ma
+> effect clear b39ma
+> pbot vulnerable b39ma on
+> pbot pickup b39ma off
+> pbot inv b39ma set 0 minecraft:fishing_rod 1
+> pbot inv b39ma select 0
+> pbot look b39ma 0 -15
+> clear b39ha
+> effect clear b39ha
+> pbot vulnerable b39ha on
+> pbot pickup b39ha off
+> pbot inv b39ha set 0 minecraft:fishing_rod 1
+> pbot inv b39ha select 0
+> pbot look b39ha 0 -15
+# 60 health: 30 damage would kill a 20-health bot
+> attribute b39ha minecraft:generic.max_health base set 60
+> effect give b39ha minecraft:instant_health 1 4 true
+sleep 1
+pace 0
+> cdevtest hurts b39la 120
+> cdevtest hurts b39ma 120
+> cdevtest hurts b39ha 120
+> pbot useitem b39la main
+> elbq line b39la
+> pbot useitem b39ma main
+> elbq line b39ma
+> pbot useitem b39ha main
+> elbq line b39ha
+sleep 1
+> elbq b39la
+> elbq line b39la
+> elbq b39ma
+> elbq line b39ma
+> elbq b39ha
+> elbq line b39ha
+pace 0.3
+sleep 7
+expect (?P<SETUP_cast_lv_a>\[elbq\] line who=b39la kind=rod end=hook )
+count (?P<AIM_hook_line_misses_lv_row_a>\[elbq\] line who=b39la kind=rod (?=.*ground=true)(?!.*cross=\S*(?:23232[89]|23233[012]),-59,36102=)) == 0
+count verb=hurts who=b39la t=\d+ source=\S+ amount=(?:3\.[89]\d*|4(?:\.0\d*)?)\s >= 3
+reject verb=hurts who=b39la t=\d+ source=\S+ amount=(?!(?:3\.[89]\d*|4(?:\.0\d*)?)\s)
+expect (?P<SETUP_cast_mv_a>\[elbq\] line who=b39ma kind=rod end=hook )
+count (?P<AIM_hook_line_misses_mv_row_a>\[elbq\] line who=b39ma kind=rod (?=.*ground=true)(?!.*cross=\S*(?:23232[89]|23233[012]),-59,36038=)) == 0
+count verb=hurts who=b39ma t=\d+ source=\S+ amount=(?:9\.[7-9]\d*|10(?:\.0\d*)?)\s == 1
+reject verb=hurts who=b39ma t=\d+ source=\S+ amount=(?!(?:9\.[7-9]\d*|10(?:\.0\d*)?)\s)
+expect (?P<SETUP_cast_hv_a>\[elbq\] line who=b39ha kind=rod end=hook )
+count (?P<AIM_hook_line_misses_hv_row_a>\[elbq\] line who=b39ha kind=rod (?=.*ground=true)(?!.*cross=\S*(?:23232[89]|23233[012]),-59,36070=)) == 0
+count verb=hurts who=b39ha t=\d+ source=\S+ amount=(?:29\.[5-9]\d*|30(?:\.0\d*)?)\s == 1
+reject verb=hurts who=b39ha t=\d+ source=\S+ amount=(?!(?:29\.[5-9]\d*|30(?:\.0\d*)?)\s)
+> pbot remove b39la
+> pbot remove b39ma
+> pbot remove b39ha
+sleep 2
+# the slight shock: a lead burns out on the live LV row (SQ-ELB-33), holder b39s, cow on the shelf behind the row
+> pbot spawn b39s 232330.5 -60 36099.5 minecraft:overworld survival
+> summon minecraft:cow 232330.5 -60 36101.0 {PersistenceRequired:1b,Silent:1b,CustomName:'"c39"',Tags:["c39"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+sleep 5
+> clear b39s
+> effect clear b39s
+> pbot vulnerable b39s on
+> pbot pickup b39s off
+> pbot hold b39s minecraft:lead
+> pbot interact b39s @e[tag=c39,limit=1] main
+> elbq line b39s
+expect (?P<SETUP_lead_tied>\[elbq\] line who=b39s kind=lead end=c39 )
+pace 0
+> cdevtest hurts b39s 60
+> tp @e[tag=c39,limit=1] 232330.5 -59 36104.5
+> elbq line b39s
+repeat 6
+> elbq b39s
+> data get entity b39s ActiveEffects
+sleep 0.2
+end
+pace 0.3
+sleep 3
+> elbq b39s
+> elbq line b39s
+expect \[elbq\] who=b39s held=false immune=false shocked=1
+reject \[elbq\] who=b39s .*shocked=[23]
+expect b39s has the following entity data: (?=.*creativecommon:shocked)(?=.*Amplifier: ?0b)(?=.*Duration: ?(?:1?\d|20)\b)
+expect \[elbq\] who=b39s held=false immune=false shocked=0
+count \[elbq\] line who=b39s lines=0$ >= 1
+reject verb=hurts who=b39s t=\d+
+> pbot remove b39s
+> kill @e[tag=c39]
+> kill @e[type=minecraft:item,x=232320,y=-64,z=36032,dx=23,dy=80,dz=87]
+> setblock 232324 -60 36102 minecraft:stone
+> setblock 232336 -60 36102 minecraft:stone
+> setblock 232324 -60 36038 minecraft:stone
+> setblock 232336 -60 36038 minecraft:stone
+> setblock 232324 -60 36070 minecraft:stone
+> setblock 232336 -60 36070 minecraft:stone
+# a tenth in each source: the creative blocks are gone, the connectors hold what setenergy leaves
+> pbot spawn b39lb 232330.5 -60 36098.5 minecraft:overworld survival
+> pbot spawn b39mb 232330.5 -60 36034.5 minecraft:overworld survival
+> pbot spawn b39hb 232330.5 -60 36066.5 minecraft:overworld survival
+sleep 5
+> clear b39lb
+> effect clear b39lb
+> pbot vulnerable b39lb on
+> pbot pickup b39lb off
+> pbot inv b39lb set 0 minecraft:fishing_rod 1
+> pbot inv b39lb select 0
+> pbot look b39lb 0 -15
+> clear b39mb
+> effect clear b39mb
+> pbot vulnerable b39mb on
+> pbot pickup b39mb off
+> pbot inv b39mb set 0 minecraft:fishing_rod 1
+> pbot inv b39mb select 0
+> pbot look b39mb 0 -15
+> clear b39hb
+> effect clear b39hb
+> pbot vulnerable b39hb on
+> pbot pickup b39hb off
+> pbot inv b39hb set 0 minecraft:fishing_rod 1
+> pbot inv b39hb select 0
+> pbot look b39hb 0 -15
+# 60 health: 30 damage would kill a 20-health bot
+> attribute b39hb minecraft:generic.max_health base set 60
+> effect give b39hb minecraft:instant_health 1 4 true
+sleep 1
+> cdevtest setenergy 232324 -59 36102 26 store=storageToNet
+> cdevtest setenergy 232336 -59 36102 26 store=storageToNet
+> cdevtest setenergy 232324 -59 36038 102 store=storageToNet
+> cdevtest setenergy 232336 -59 36038 102 store=storageToNet
+> cdevtest setenergy 232324 -59 36070 410 store=storageToNet
+> cdevtest setenergy 232336 -59 36070 410 store=storageToNet
+sleep 1
+> cdevtest setenergy 232324 -59 36102 26 store=storageToNet
+> cdevtest setenergy 232336 -59 36102 26 store=storageToNet
+> cdevtest setenergy 232324 -59 36038 102 store=storageToNet
+> cdevtest setenergy 232336 -59 36038 102 store=storageToNet
+> cdevtest setenergy 232324 -59 36070 410 store=storageToNet
+> cdevtest setenergy 232336 -59 36070 410 store=storageToNet
+count (?P<SETUP_lv_sources_keep_the_energy_set>verb=setenergy pos=\S+,36102 before=26 energy=26 ) >= 2
+count (?P<SETUP_mv_sources_keep_the_energy_set>verb=setenergy pos=\S+,36038 before=102 energy=102 ) >= 2
+count (?P<SETUP_hv_sources_keep_the_energy_set>verb=setenergy pos=\S+,36070 before=410 energy=410 ) >= 2
+pace 0
+> cdevtest hurts b39lb 120
+> cdevtest hurts b39mb 120
+> cdevtest hurts b39hb 120
+> pbot useitem b39lb main
+> elbq line b39lb
+> pbot useitem b39mb main
+> elbq line b39mb
+> pbot useitem b39hb main
+> elbq line b39hb
+sleep 1
+> elbq b39lb
+> elbq line b39lb
+> elbq b39mb
+> elbq line b39mb
+> elbq b39hb
+> elbq line b39hb
+pace 0.3
+sleep 7
+expect (?P<SETUP_cast_lv_b>\[elbq\] line who=b39lb kind=rod end=hook )
+count (?P<AIM_hook_line_misses_lv_row_b>\[elbq\] line who=b39lb kind=rod (?=.*ground=true)(?!.*cross=\S*(?:23232[89]|23233[012]),-59,36102=)) == 0
+count verb=hurts who=b39lb t=\d+ source=\S+ amount=(?:0\.3[7-9]\d*|0\.4[0-2]?\d*)\s == 1
+reject verb=hurts who=b39lb t=\d+ source=\S+ amount=(?!(?:0\.3[7-9]\d*|0\.4[0-2]?\d*)\s)
+expect (?P<SETUP_cast_mv_b>\[elbq\] line who=b39mb kind=rod end=hook )
+count (?P<AIM_hook_line_misses_mv_row_b>\[elbq\] line who=b39mb kind=rod (?=.*ground=true)(?!.*cross=\S*(?:23232[89]|23233[012]),-59,36038=)) == 0
+count verb=hurts who=b39mb t=\d+ source=\S+ amount=(?:0\.9[5-9]\d*|1(?:\.0\d*)?)\s == 1
+reject verb=hurts who=b39mb t=\d+ source=\S+ amount=(?!(?:0\.9[5-9]\d*|1(?:\.0\d*)?)\s)
+expect (?P<SETUP_cast_hv_b>\[elbq\] line who=b39hb kind=rod end=hook )
+count (?P<AIM_hook_line_misses_hv_row_b>\[elbq\] line who=b39hb kind=rod (?=.*ground=true)(?!.*cross=\S*(?:23232[89]|23233[012]),-59,36070=)) == 0
+count verb=hurts who=b39hb t=\d+ source=\S+ amount=(?:2\.9\d*|3(?:\.0\d*)?)\s == 1
+reject verb=hurts who=b39hb t=\d+ source=\S+ amount=(?!(?:2\.9\d*|3(?:\.0\d*)?)\s)
+> pbot remove b39lb
+> pbot remove b39mb
+> pbot remove b39hb
+sleep 2
+> kill @e[type=!minecraft:player,x=232320,y=-64,z=36032,dx=23,dy=80,dz=87]
+> fill 232320 -60 36032 232343 -50 36119 minecraft:air
+> gamerule naturalRegeneration true
+> forceload remove 232320 36032 232343 36119
+reject (\[cdevtest\] .*(done=0|error=)|\[elbq\] .*error|Unknown (item|block|block type|entity|effect)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## CSW-231 | Projectiles move the body: snowball 3, ice ball and ice shard 6, a stray's arrow and icicle 6 toward 17.5, a Parched's arrow 6 toward 67.5; a shield block stops it
+@family server/player/gameplay
+@feature cold_sweat
+@group A
+@commands temperate list set per stage (snowRegion and dayFluctuation off), bots `pbot vulnerable on`; each bot settled at its start value, then `[temperature.body] perSecond 0` so only the hit moves the body (reset to 1 at the end): body 5 + snowball; body 20 + an arrow owned by a NoAI stray (UUID-linked); body 40 + an arrow owned by a NoAI Parched; body 50: snowball, `frostbittenbackport:ice_ball`, `alexsmobs:ice_shard` (each summoned 3 above the head, falling; the shard with a NoAI froststalker 10 blocks off as its owner, without one it hurts nothing), an Immersive Weathering icicle dropped on the head (support block removed), a stray holding an icicle in melee, the same stray kind against a bot raising a shield (`pbot useitem off`)
+@pass snowball 50 -> 47.0; ice ball 50 -> 44.0; ice shard 50 -> 44.0; stray arrow 20 -> 17.5; snowball at 5 stays 5.0; Parched arrow 40 -> 46.0; falling icicle 50 -> 44.0; stray icicle melee 50 -> 44.0 at least once; the shield bot reads 50.0 every time. Not driven: throw cooldowns of 5 and 10 ticks (the hotbar sweep is a client look)
+@fails HeatConfig projectiles list (projectile id=target,points; shooter id>target; mob@held=target), the projectile hit handler (hurt or impact event, shield check CS-209); an icicle that leaves 50 = ProjectileTemp.onHurt skips the falling icicle (its damage names no entity, only `fallingIcicle`); no change = the hit was cancelled (bot invulnerable, Loading Protection) or the shooter not resolved from Owner
+@jars creativeatmosphere creativedevtools
+@sources feature_writeup/cold_sweat.md
+@tier T2
+@reviewed 2026-12-23
+@absent frostbittenbackport:ice_ball alexsmobs:ice_shard frostbittenbackport:parched immersive_weathering:icicle
+# 2026-12-18 note: [temperature.body] perSecond 0 holds the body between the hit and the read (drift every 3 s would
+# pull it back); the stand-in for 'body at X' is the temperate list value X and a settled bot.
+# r1224 (2026-12-23): alexsmobs EntityIceShard hits only for a living Owner other than the one hit, so the bare summon of
+# r1218 to r1223 could not touch p231c; it now belongs to a froststalker, as in the game
+pace 0.5
+> forceload add 68448 34000 68479 34031
+> fill 68448 62 34000 68479 62 34031 minecraft:stone
+> fill 68448 63 34000 68479 72 34031 minecraft:air
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+> difficulty normal
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> pbot spawn p231f 68450.5 63 34002.5 minecraft:overworld survival
+> tag p231f add ce_temp_on
+waitlog \[starter-kit\] .* kit given to p231f 30
+sleep 1
+> clear p231f
+> effect clear p231f
+> pbot vulnerable p231f on
+> effect give p231f minecraft:regeneration 600 3
+> cdevtest tickwarp 900
+waitlog verb=tickwarp end=done ticks=900 300
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 0.0
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> data get entity p231f ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture F0 p231f has the following entity data: (\S+)
+> say CSW231 F0 p231f {F0}
+> summon minecraft:snowball 68450.5 67 34002.5 {Motion:[0.0,-1.0,0.0]}
+sleep 2
+> data get entity p231f ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture F1 p231f has the following entity data: (\S+)
+> say CSW231 F1 p231f {F1}
+> pbot remove p231f
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 1.0
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> pbot spawn p231r 68454.5 63 34002.5 minecraft:overworld survival
+> tag p231r add ce_temp_on
+waitlog \[starter-kit\] .* kit given to p231r 30
+sleep 1
+> clear p231r
+> effect clear p231r
+> pbot vulnerable p231r on
+> effect give p231r minecraft:regeneration 600 3
+> cdevtest tickwarp 900
+waitlog verb=tickwarp end=done ticks=900 300
+> summon minecraft:stray 68454.5 63 34012.5 {UUID:[I;231,1,231,1],NoAI:1b,PersistenceRequired:1b,CustomName:'"s231r"'}
+> effect give @e[type=minecraft:stray,name=s231r] minecraft:fire_resistance 600 0
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 0.0
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> data get entity p231r ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture R0 p231r has the following entity data: (\S+)
+> say CSW231 R0 p231r {R0}
+> summon minecraft:arrow 68454.5 67 34002.5 {Owner:[I;231,1,231,1],Motion:[0.0,-1.5,0.0],damage:0.5d}
+sleep 2
+> data get entity p231r ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture R1 p231r has the following entity data: (\S+)
+> say CSW231 R1 p231r {R1}
+> kill @e[type=minecraft:stray,name=s231r]
+> pbot remove p231r
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 1.0
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> pbot spawn p231o 68458.5 63 34002.5 minecraft:overworld survival
+> tag p231o add ce_temp_on
+waitlog \[starter-kit\] .* kit given to p231o 30
+sleep 1
+> clear p231o
+> effect clear p231o
+> pbot vulnerable p231o on
+> effect give p231o minecraft:regeneration 600 3
+> cdevtest tickwarp 900
+waitlog verb=tickwarp end=done ticks=900 300
+> summon frostbittenbackport:parched 68458.5 63 34012.5 {UUID:[I;231,2,231,2],NoAI:1b,PersistenceRequired:1b,CustomName:'"s231o"'}
+> effect give @e[type=frostbittenbackport:parched,name=s231o] minecraft:fire_resistance 600 0
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 0.0
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> data get entity p231o ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture O0 p231o has the following entity data: (\S+)
+> say CSW231 O0 p231o {O0}
+> summon minecraft:arrow 68458.5 67 34002.5 {Owner:[I;231,2,231,2],Motion:[0.0,-1.5,0.0],damage:0.5d}
+sleep 2
+> data get entity p231o ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture O1 p231o has the following entity data: (\S+)
+> say CSW231 O1 p231o {O1}
+> kill @e[type=frostbittenbackport:parched,name=s231o]
+> pbot remove p231o
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 1.0
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+# r1219 rewrite (2026-12-18): r1218r2 cycle 2: this stage set `time set midnight`, which adds the night term, so the six bots
+# settled at 35, not 50 (the snowball 35 -> 32 and ice ball -> 29 steps were right); the stage stays at noon like the others
+# (the strays have Fire Resistance). The icicle is placed with its hanging state (a bare setblock reads air at once).
+> pbot spawn p231a 68450.5 63 34020.5 minecraft:overworld survival
+> tag p231a add ce_temp_on
+waitlog \[starter-kit\] .* kit given to p231a 30
+> pbot spawn p231b 68454.5 63 34020.5 minecraft:overworld survival
+> tag p231b add ce_temp_on
+waitlog \[starter-kit\] .* kit given to p231b 30
+> pbot spawn p231c 68458.5 63 34020.5 minecraft:overworld survival
+> tag p231c add ce_temp_on
+waitlog \[starter-kit\] .* kit given to p231c 30
+> pbot spawn p231i 68462.5 63 34020.5 minecraft:overworld survival
+> tag p231i add ce_temp_on
+waitlog \[starter-kit\] .* kit given to p231i 30
+> pbot spawn p231m 68464.5 63 34004.5 minecraft:overworld survival
+> tag p231m add ce_temp_on
+waitlog \[starter-kit\] .* kit given to p231m 30
+> pbot spawn p231s 68476.5 63 34028.5 minecraft:overworld survival
+> tag p231s add ce_temp_on
+waitlog \[starter-kit\] .* kit given to p231s 30
+sleep 1
+> clear p231a
+> clear p231b
+> clear p231c
+> clear p231i
+> clear p231m
+> clear p231s
+> effect clear p231a
+> effect clear p231b
+> effect clear p231c
+> effect clear p231i
+> effect clear p231m
+> effect clear p231s
+> pbot vulnerable p231a on
+> pbot vulnerable p231b on
+> pbot vulnerable p231c on
+> pbot vulnerable p231i on
+> pbot vulnerable p231m on
+> pbot vulnerable p231s on
+> effect give p231a minecraft:regeneration 600 3
+> effect give p231b minecraft:regeneration 600 3
+> effect give p231c minecraft:regeneration 600 3
+> effect give p231i minecraft:regeneration 600 3
+> effect give p231m minecraft:regeneration 600 3
+> effect give p231s minecraft:regeneration 600 3
+> cdevtest tickwarp 900
+waitlog verb=tickwarp end=done ticks=900 300
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 0.0
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> data get entity p231a ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture PA0 p231a has the following entity data: (\S+)
+> say CSW231 PA0 p231a {PA0}
+> data get entity p231b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture PB0 p231b has the following entity data: (\S+)
+> say CSW231 PB0 p231b {PB0}
+> data get entity p231c ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture PC0 p231c has the following entity data: (\S+)
+> say CSW231 PC0 p231c {PC0}
+> data get entity p231i ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture PI0 p231i has the following entity data: (\S+)
+> say CSW231 PI0 p231i {PI0}
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture PM0 p231m has the following entity data: (\S+)
+> say CSW231 PM0 p231m {PM0}
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture PS0 p231s has the following entity data: (\S+)
+> say CSW231 PS0 p231s {PS0}
+> summon minecraft:snowball 68450.5 67 34020.5 {Motion:[0.0,-1.0,0.0]}
+> summon frostbittenbackport:ice_ball 68454.5 67 34020.5 {Motion:[0.0,-1.0,0.0]}
+> summon alexsmobs:froststalker 68458.5 63 34030.5 {UUID:[I;231,3,231,3],NoAI:1b,PersistenceRequired:1b,CustomName:'"s231c"'}
+sleep 1
+> summon alexsmobs:ice_shard 68458.5 67 34020.5 {Owner:[I;231,3,231,3],Motion:[0.0,-1.0,0.0]}
+> setblock 68462 67 34020 minecraft:stone
+> setblock 68462 66 34020 immersive_weathering:icicle[vertical_direction=down,thickness=tip]
+> cdevtest state 68462 66 34020
+> setblock 68462 67 34020 minecraft:air
+sleep 4
+> data get entity p231a ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture PA1 p231a has the following entity data: (\S+)
+> say CSW231 PA1 p231a {PA1}
+> data get entity p231b ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture PB1 p231b has the following entity data: (\S+)
+> say CSW231 PB1 p231b {PB1}
+> data get entity p231c ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture PC1 p231c has the following entity data: (\S+)
+> say CSW231 PC1 p231c {PC1}
+> data get entity p231i ForgeData."creativeatmosphere:body_temperature"
+sleep 0.3
+capture PI1 p231i has the following entity data: (\S+)
+> say CSW231 PI1 p231i {PI1}
+> summon minecraft:stray 68464.5 63 34006.5 {HandItems:[{id:"immersive_weathering:icicle",Count:1b},{}],PersistenceRequired:1b,CustomName:'"s231m"'}
+> effect give @e[type=minecraft:stray,name=s231m] minecraft:fire_resistance 600 0
+> item replace entity p231s weapon.offhand with minecraft:shield
+> tp p231s 68476.5 63 34028.5 0 0
+> summon minecraft:stray 68476.5 63 34030.5 {HandItems:[{id:"immersive_weathering:icicle",Count:1b},{}],PersistenceRequired:1b,CustomName:'"s231s"'}
+> effect give @e[type=minecraft:stray,name=s231s] minecraft:fire_resistance 600 0
+> pbot useitem p231s off 400
+pace 0
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+sleep 1
+> data get entity p231m ForgeData."creativeatmosphere:body_temperature"
+> data get entity p231s ForgeData."creativeatmosphere:body_temperature"
+pace 0.5
+> cdevtest player p231s
+> kill @e[name=s231c]
+> kill @e[type=minecraft:stray,name=s231m]
+> kill @e[type=minecraft:stray,name=s231s]
+expect \] CSW231 F1 p231f (4\.[5-9]|5\.[0-5])\d*d$
+expect \] CSW231 R1 p231r 17\.5d$
+expect \] CSW231 O1 p231o (45\.[5-9]|46\.[0-5])\d*d$
+expect \] CSW231 PA1 p231a (46\.[5-9]|47\.[0-5])\d*d$
+expect \] CSW231 PB1 p231b (43\.[5-9]|44\.[0-5])\d*d$
+expect \] CSW231 PC1 p231c (43\.[5-9]|44\.[0-5])\d*d$
+expect \] CSW231 PI1 p231i (43\.[5-9]|44\.[0-5])\d*d$
+# r1219q1 (2026-12-19): the stray hit p231m three times before the first read (50 -> 32.0, 6 a hit); any 6-step value below 50 shows the hits
+count p231m has the following entity data: (44|38|32|26|20)\.0\d*d >= 1
+reject p231s has the following entity data: (?!(49\.[5-9]|50\.[0-5])\d*d)
+look CSW-231: the stray s231s attacked p231s at least once with the shield up (p231s health or the stray's swing); the icicle `cdevtest state` line shows an icicle that hangs (it fell when the stone went)
+> pbot remove p231a
+> pbot remove p231b
+> pbot remove p231c
+> pbot remove p231i
+> pbot remove p231m
+> pbot remove p231s
+> fill 68448 62 34000 68479 72 34031 minecraft:air
+> forceload remove 68448 34000 68479 34031
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]" && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season dayFluctuation true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.body perSecond 1.0 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.dimension nether 82.5
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+reject Unknown or incomplete command|Incorrect argument for command|Unknown block|Unknown item|That position is not loaded

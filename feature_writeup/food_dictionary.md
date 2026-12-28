@@ -28,7 +28,7 @@ rename the two books.
 
 ## Sorting (Raspberry Pie, built 2026-11-19)
 
-Plan: [plan_diet_books.md](plan_diet_books.md) phase 2 (TODO `food-tuning #12` to `#15`). Code in Raspberry Pie
+Plan: [plan_diet_books.md](old_plans_need_execute/plan_diet_books.md) phase 2 (TODO `food-tuning #12` to `#15`). Code in Raspberry Pie
 (`development/solRaspberryPie`), mixins gated on `solcarrot` 1.19.2-1.14.0. Carrot itself sorts both lists by one
 fixed key (its own name lookup) and stores eaten foods without order.
 
@@ -59,7 +59,7 @@ Scratch run r1114 (2026-11-14, [scratch_run_2026-11-14.md](testing/scratch_run_2
 
 - [ ] **FDI-01:** Boot with the jar; `grep -n "solcarrot|Failed to parse" logs/latest.log` -> mod listed, no errors
 - [ ] **FDI-02:** Craft book + potato and book + carrot -> Diet Tracker and Food Dictionary; names right in JEI, tooltip and the keybind screen ("Open Diet Tracker")
-- [ ] **FDI-03:** Open the Food Dictionary, eat a new food -> it moves to Already Tasted; no chat message, particles, sound or tooltip line; max health stays 10 hearts after 20 foods
+- [ ] **FDI-03:** Open the Food Dictionary, eat a new food -> it moves to Already Tasted; no chat message, particles, sound or tooltip line; the Food Dictionary adds no hearts (no Carrot hearts); max health only rises by the Raspberry Pie ladder rungs, which are intended (owner, 2026-12-13)
 - [ ] **FDI-04:** Food Dictionary lists modded foods (Creative Delight, Rustic Delight) and not lunchboxes or cans' containers -> listed as expected; note foods that should not be there
 - [ ] **FDI-05:** Diet Tracker still works and its benefits are unchanged -> as before
 

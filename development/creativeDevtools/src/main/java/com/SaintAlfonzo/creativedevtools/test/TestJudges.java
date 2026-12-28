@@ -30,14 +30,14 @@ import java.util.Set;
 import java.util.TreeMap;
 
 /**
- * Judge verbs of {@code /cdevtest}: season (Creative Calendar's cached season type, read reflectively so Devtools
+ * Judge verbs of {@code /cdevtest}: season (Creative Atmosphere's cached season type, read reflectively so Devtools
  * loads without Calendar), floating (sand and gravel over air), under (structure starts judged on their placed blocks,
  * the SQ-EFB judge) and nbt (an item stack's NBT as the game holds it). Output in the
  * {@code [cdevtest] verb=... key=value} form.
  */
 final class TestJudges {
 
-	private static final String SEASON_TYPES = "com.SaintAlfonzo.creativecalendar.seasons.SeasonTypes";
+	private static final String SEASON_TYPES = "com.SaintAlfonzo.creativeatmosphere.seasons.SeasonTypes";
 	/** Default earth tag of the under verb. */
 	static final String EARTH_TAG = "creativeworldgen:earth_fill/earth";
 	static final int MAX_STARTS = 30;
@@ -74,7 +74,7 @@ final class TestJudges {
 		try {
 			types = Class.forName(SEASON_TYPES, true, TestJudges.class.getClassLoader());
 		} catch (ClassNotFoundException | LinkageError e) {
-			throw new TestArgs.Bad("Creative Calendar not loaded");
+			throw new TestArgs.Bad("Creative Atmosphere not loaded");
 		}
 		Method tagged = types.getMethod("tagged", Holder.class);
 		Object enabled = types.getMethod("enabled").invoke(null);
@@ -140,7 +140,8 @@ final class TestJudges {
 	 * lowest box minY to the highest maxY): air_below / air_max / over6 (columns whose first block under the built
 	 * bottom is air, the deepest gap, gaps over 6), water_below / water_max, base_water (water in the bottom 3 layers),
 	 * base_earth (earth tag ids in the bottom 3 layers, top 6), ring (top blocks on a ring 3 out from the box, top 6),
-	 * foreign (base earth ids the ring never shows). Ends with {@code starts=} and {@code skipped_chunks=}.
+	 * foreign (base earth ids the ring never shows), parts (a meta structure's own structures, "-" for any other start:
+	 * /locate answers a structure inside a meta by its own id). Ends with {@code starts=} and {@code skipped_chunks=}.
 	 */
 	@SuppressWarnings("deprecation")
 	private static void under(TestCtx c) {
@@ -236,7 +237,8 @@ final class TestJudges {
 				.kv("air_below", airB).kv("air_max", gapMax).kv("over6", deep)
 				.kv("water_below", watB).kv("water_max", watMax).kv("base_water", baseWat)
 				.map("base_earth", GroundJudge.top(baseEarth, 6)).map("ring", GroundJudge.top(ring, 6))
-				.kv("foreign", GroundJudge.foreign(baseEarth, ring.keySet()));
+				.kv("foreign", GroundJudge.foreign(baseEarth, ring.keySet()))
+				.kv("parts", TestSpots.partIds(level, st));
 	}
 
 	// ---- nbt

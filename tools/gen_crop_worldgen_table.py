@@ -202,7 +202,7 @@ JAVA_PLACED = {
 for _name, _n in FRUIT_TREES:
 	JAVA_PLACED[f'fruitsdelight:tree/{_name}_tree'] = dict(
 		crop=_name.capitalize() + ' (tree)', mods=[count_extra(0, 1 / _n, 1), HM_FLOOR],
-		ground='sapling soil, no water above', notes=f'1 tree per {_n} chunks; natural leaves flower and fruit')
+		ground='sapling soil, no water above', notes='natural leaves flower and fruit')
 
 # Biomes a mod injects into a dimension after the biome source is built, so /dumpbiomes lists no dimension.
 RUNTIME_BIOMES = {'quark:glimmering_weald': 'minecraft:overworld'}   # Quark UndergroundBiomeHandler
@@ -249,7 +249,8 @@ CROP_BLOCKS = {
 	# the pack's own json versions of Java features (creativeworldgen:wild/*, Creative Worldgen packs/<modid>/)
 	'farmersdelight:wild_cabbages': 'Cabbage', 'farmersdelight:wild_beetroots': 'Beetroot (Sea Beet)',
 	'farmersdelight:brown_mushroom_colony': 'Brown Mushroom Colony', 'farmersdelight:red_mushroom_colony': 'Red Mushroom Colony',
-	'fruitsdelight:hamimelon': 'Cantaloupe', 'delightful:cantaloupe': 'Mini Cantaloupe',  # item_merges.md 2.10
+	'fruitsdelight:hamimelon': 'Cantaloupe', 'delightful:cantaloupe': 'Mini Cantaloupe', 'delightful:mini_pumpkin': 'Mini Pumpkin',
+	'fruitsdelight:wild_pineapple': 'Pineapple',  # item_merges.md 2.10
 	# Veggies Delight backport (development/creativeDelight/members/veggies)
 	'veggiesdelight:wild_broccoli': 'Broccoli', 'veggiesdelight:wild_cauliflowers': 'Cauliflower',
 	'veggiesdelight:wild_garlic': 'Garlic', 'veggiesdelight:wild_sweet_potatoes': 'Sweet Potato',
@@ -275,9 +276,9 @@ COCOA = 'Cocoa'
 def iter_sources():
 	"""(label, {path: bytes-reader}) in load order: vanilla, forge, mods, kubejs/data."""
 	# the Vinery port ships code only and reads its data from the upstream jars at runtime (1.5.5 wins over 1.3.10)
-	upstream = [INSTANCE / 'vinery_upstream' / n for n in ('letsdo-vinery-forge-1.3.10.jar', 'letsdo-vinery-fabric-1.5.5.jar')]
+	upstream = [INSTANCE / 'upstream' / n for n in ('letsdo-vinery-forge-1.3.10.jar', 'letsdo-vinery-fabric-1.5.5.jar')]
 	# so does the Oceanic Delight rebuild (Creative Delight member, ocean_delight.md 5.6): its worldgen data and modifier
-	upstream.append(INSTANCE / 'oceanic_upstream' / 'oceanic_delight-1.0.1-forge-1.19.2.jar')
+	upstream.append(INSTANCE / 'upstream' / 'oceanic_delight-1.0.1-forge-1.19.2.jar')
 	fungi = False
 	for jar in BASE_JARS + sorted(MODS.glob('*.jar')) + upstream:
 		try:
@@ -371,6 +372,12 @@ def holder_set(spec, tags, cache, all_biomes):
 
 # ── feature walking ──────────────────────────────────────────────────────────
 
+def java_feature(cid):
+	"""JAVA_PLACED entry of the mod feature a configured feature id belongs to, or None. The mods name both alike; Fruits
+	Delight's natural trees add _wild, Neapolitan has one banana plant for its three rates."""
+	return JAVA_PLACED.get({'neapolitan:banana_plant': 'neapolitan:banana_plant_common'}.get(cid, cid.removesuffix('_wild')))
+
+
 def crops_in(fid, placed, configured, kind, seen):
 	"""Crop labels reachable from a placed ('p') or configured ('c') feature id."""
 	key = (kind, fid)
@@ -385,6 +392,8 @@ def crops_in(fid, placed, configured, kind, seen):
 			return {JAVA_PLACED[fid]['crop']}
 		return set()
 	out = {COCOA if c == 'cocoa' else c for c in JAVA_CONFIGURED.get(fid, [])}
+	if fid not in configured and java_feature(fid):   # a pack placed copy (creativedelight:wild/*) of a Java feature
+		out.add(java_feature(fid)['crop'])
 	if fid in configured:
 		out |= crops_in_value(configured[fid][1], placed, configured, seen)
 	return out
@@ -514,6 +523,8 @@ def load_wild_crops():
     its crops also carry mushroom_spawns.json's rules, keys prefixed 'mushroom_spawns:' and marked '_mushroom': both
     systems share the biome table and the clause rules."""
 	cfg = loads_lenient(WILD_CROPS.read_text())
+	for rule in cfg['crops'].values():
+		rule['_wild'] = True      # rule_never: only wild crop rules skip the season Skylands
 	cfg['biomes'] = loads_lenient(BIOME_TRAITS.read_text())['biomes']
 	if MUSHROOM_SPAWNS.exists():
 		for key, rule in loads_lenient(MUSHROOM_SPAWNS.read_text()).get('rules', {}).items():
@@ -522,8 +533,12 @@ def load_wild_crops():
 
 
 def rule_never(crop):
-	"""Traits that keep a biome out of a rule: none for a mushroom rule in cave mode."""
-	return set() if crop.get('mode') == 'cave' else NEVER
+	"""Traits that keep a biome out of a rule: none for a mushroom rule in cave mode. Wild crop rules (_wild, set by
+	load_wild_crops) also skip the season Skylands (sky_season, DF20): their crops come only from add lists, as in
+	wild_crops.js never()."""
+	if crop.get('mode') == 'cave':
+		return set()
+	return NEVER | {'sky_season'} if crop.get('_wild') else NEVER
 
 
 def clause_matches(traits, clause):
@@ -602,7 +617,9 @@ def build_rows(fb, world, crop_set, area, oceans, dim_of, notes_by_feature):
 		if fid in placed:
 			src = placed[fid][0]
 			rate, where, notes = placement_info(placed[fid][1].get('placement', []))
-			ground, extra = '', ''
+			target = placed[fid][1].get('feature')
+			j = java_feature(target) if isinstance(target, str) and target not in world[3] else None
+			ground, extra = (j['ground'], j['notes']) if j else ('', '')
 		elif fid in JAVA_PLACED:
 			j = JAVA_PLACED[fid]
 			src = 'Java'
@@ -728,7 +745,9 @@ def coverage_checks(world, wild, crop_set, area, oceans, rows):
 				problems.append(f'{key}: disable_modifiers names {m}, which no jar ships')
 		if crop.get('features') and not resolve_crop(traits, crop):
 			problems.append(f'{key}: the rule matches no biome')
+	# a biome in no dimension's biome source (terralith:skylands) never generates, so it can't be bare
 	land = [b for b in sorted(traits) if not traits[b] & NEVER and b in bdata
+			and (bdata[b].get('dimensions') or b in area)
 			and area.get(b, ('', 'surface', 0))[1] == 'surface' and b not in oceans]
 	covered = {b for r in rows for b in r['biomes']}
 	return dict(problems=problems, bare=[b for b in land if b not in covered], land=land)

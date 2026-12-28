@@ -1,0 +1,20 @@
+{
+  "__comment": "Extreme ice biomes that grow ice crystals on their surface (CS-172, CS-191): frozen peaks and mountains, jagged peaks, snowy slopes, icebergs, ice spikes, glaciers.",
+  "replace": false,
+  "values": [
+    "minecraft:frozen_peaks",
+    "minecraft:jagged_peaks",
+    "minecraft:snowy_slopes",
+    "minecraft:ice_spikes",
+    "minecraft:frozen_ocean",
+    "minecraft:deep_frozen_ocean",
+    {
+      "id": "terralith:frozen_cliffs",
+      "required": false
+    },
+    {
+      "id": "terralith:glacial_chasm",
+      "required": false
+    }
+  ]
+}

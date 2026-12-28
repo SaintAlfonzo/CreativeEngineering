@@ -1,0 +1,237 @@
+@@section 1
+@@title bundle A4 (run batch, not queue rows): RD.qb
+@@date 2026-12-26
+@@phase server
+@@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@prep spawn-animals=true
+@@table
+
+## SQ-RSP-02 | Kettle recipes: 95 farmersrespite:brewing, CD ids, no needwater
+@group A
+@commands `/kubejs dump_recipes` or grep the recipe dump for type `farmersrespite:brewing`; count, and grep the JSON for `needwater`
+@pass 95 recipes (the 84 of the 2026-11-19 dump plus 11 from 2026-11-21: goat and nut milk copies of hot cocoa, builders tea from leaves, matcha latte and chorus fruit milk tea, and lemonade, blue and pink lemonade), all `creativedelight:farmersrespitebrewing/` ids, no `needwater` key, no `farmersrespite:brewing/` id left
+@fails a mod id still listed: its recipe id changed, fix the `kettle()` row
+@jars creativecommon creativedelight
+@tier T2
+@reviewed 2026-11-29
+@from batches/r1102b/s2_A.qb
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/campfire development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersrespite development/creativeDelight/src/main/resources/kubejs_startup/farmersrespite kubejs/data/creativedelight/kubejs/farmersrespite kubejs/startup_scripts/removed
+@family server/data/food
+@feature farmers_respite
+> cdevtest rdetail farmersrespitebrewing/
+> cdevtest rdetail farmersrespite:brewing/
+> cdevtest rdetail gamblers_tea
+expect verb=rdetail text=farmersrespitebrewing/ n=95\b
+expect verb=rdetail text=farmersrespite:brewing/ n=0\b
+look the count is 95 (84 in kubejs/exported/recipes/recipe_types.json, 2026-11-19, plus the 8 milk copies and 3 lemonades of farmersrespite/kettle.js, 2026-11-21; n= on the end line counts every match, shown= is capped); all creativedelight:farmersrespitebrewing/, gambler's tea included (ids follow the owning mod); needwater is checked by the brews working in SQ-RSP-05/06/15
+> cdevtest recipes farmersrespitebrewing/
+expect verb=recipes text=farmersrespitebrewing/ n=95\b
+
+## SQ-CORN-02 | corn recipes and the 0.1 corncob byproducts
+@group A
+@commands recipe dump grep `creativedelight:`
+@pass `cutting/corncob_kernels` (2 kernels), `createcrushing`/`createmilling`/IE crusher `corncob_kernels` (4 kernels + 0.5 cornmeal), `mortar/corncob_kernels` (3 kernels), `crafting_shaped/corn_popsicle` (ice cubes tag), `crafting_shapeless/cob_pipe`, `crafting_shapeless/classic_corn_dog_from_corn_dog`; `createcrushing` and `createmilling` `corn_cornmeal` / `wild_corn_cornmeal` list a 0.1 corncob; IE crusher `corn_cornmeal` lists a 0.1 corncob; mortar `corn_cornmeal` gives 3 cornmeal only
+@fails `corn_delight/recipes.js`, `creativedelight/recipes.js`, `immersiveengineering/recipes.js`
+@jars creativebrewing creativeatmosphere creativecommon creativecompat creativedelight creativedevtools creativeengineering creativemagic creativeworldgen
+@tier T2
+@reviewed 2026-11-16
+@from batches/r1102b/s2_A.qb
+@code development/creativeDelight/src/main/resources/kubejs_startup/corn_delight development/creativeDelight/src/main/resources/kubejs_startup/create development/creativeDelight/src/main/resources/kubejs_startup/immersiveengineering kubejs/data/creativedelight/kubejs/corn_delight kubejs/data/creativedelight/kubejs/create kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/immersiveengineering kubejs/generation_scripts/stacks
+@family server/data/food
+@feature corn_delight
+> cdevtest rdetail corncob
+> cdevtest rdetail corn_popsicle
+> cdevtest rdetail cob_pipe
+> cdevtest rdetail classic_corn_dog_from_corn_dog
+> cdevtest rdetail corn_cornmeal
+expect verb=rdetail id=creativedelight:farmersdelightcutting/corncob_kernels
+expect verb=rdetail id=creativedelight:shaped/corn_popsicle
+expect verb=rdetail id=creativedelight:shapeless/cob_pipe
+expect verb=rdetail id=creativedelight:shapeless/classic_corn_dog_from_corn_dog
+expect verb=rdetail id=\S*createcrushing/(wild_)?corn_cornmeal
+expect verb=rdetail id=\S*createmilling/(wild_)?corn_cornmeal
+expect verb=rdetail id=\S*create(crushing|milling)/(wild_)?corn_cornmeal part=results value=\S*corncob\*1@0\.1
+look cutting gives 6 kernels; popsicle uses the ice cubes tag; the Create crushing / milling part=results lines carry the 0.1 corncob (checked above); the IE crusher's second output is not a rolled result rdetail reads (JEI or the recipe JSON); the mortar corn_cornmeal gives 3 cornmeal only
+
+## SQ-CORN-04 | knife on mature corn: about 10 cobs in 40; hand and age 3 none (loot run as a bot: LootJS matchMainHand)
+@group A
+@commands `/loot spawn ~ ~ ~ mine <pos of age 7 corn_crop> <knife>` x40, then with an empty hand x20, then on age 3 x20
+@pass knife: about 10 cobs in 40; hand and age 3: none
+@fails `corn_delight/loot.js` (`CD/corn_knife_corncob`)
+@jars creativebrewing creativeatmosphere creativecommon creativecompat creativedelight creativedevtools creativeengineering creativemagic creativeworldgen
+@tier T2
+@from batches/r1103/p2_R.qb
+@code development/creativeDelight/src/main/resources/kubejs_startup/corn_delight development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeWorldgen/src/main/resources/packs/farmersdelight kubejs/data/creativedelight/kubejs/corn_delight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/generation_scripts/stacks
+@family server/entities/food
+@feature corn_delight
+# setup copied from the section setup row (SQ-VP-04) so this row runs alone (r1208fr prescreen, 2026-12-08)
+> forceload add 1000 1000
+sleep 3
+> execute unless entity @e[type=minecraft:marker,tag=rhome] run summon minecraft:marker 1000 -60 1000 {Tags:["rhome"]}
+sleep 2
+> data get entity @e[type=minecraft:marker,tag=rhome,limit=1] Pos
+capture R entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
+> forceload add {R1-16} {R3-16} {R1+80} {R3+150}
+> setblock {R1+2} {R2-1} {R3+134} minecraft:farmland[moisture=7]
+> setblock {R1+2} {R2} {R3+134} corn_delight:corn_crop[age=7,upper=false]
+> setblock {R1+2} {R2+1} {R3+134} corn_delight:corn_crop[age=7,upper=true]
+> setblock {R1+4} {R2-1} {R3+134} minecraft:farmland[moisture=7]
+> setblock {R1+4} {R2} {R3+134} corn_delight:corn_crop[age=3,upper=false]
+> pbot spawn cn4 {R1+8} {R2} {R3+130} minecraft:overworld survival
+sleep 2
+> clear cn4
+> item replace entity cn4 weapon.mainhand with farmersdelight:iron_knife
+> kill @e[type=minecraft:item]
+repeat 40
+> execute as cn4 run loot spawn {R1+60} {R2} {R3} mine {R1+2} {R2} {R3+134} mainhand
+end
+> zcount {R1+59} {R2-1} {R3-1} {R1+61} {R2+2} {R3+1}
+waitlog \[zcount\] entities 30
+expect \[zcount\] entities .*item:creativedelight:corncob
+> kill @e[type=minecraft:item]
+> item replace entity cn4 weapon.mainhand with minecraft:air
+repeat 20
+> execute as cn4 run loot spawn {R1+60} {R2} {R3} mine {R1+2} {R2} {R3+134} mainhand
+end
+> item replace entity cn4 weapon.mainhand with farmersdelight:iron_knife
+repeat 20
+> execute as cn4 run loot spawn {R1+60} {R2} {R3} mine {R1+4} {R2} {R3+134} mainhand
+end
+> zcount {R1+59} {R2-1} {R3-1} {R1+61} {R2+2} {R3+1}
+waitlog \[zcount\] entities 30
+> execute unless entity @e[type=minecraft:item,nbt={Item:{id:"creativedelight:corncob"}}] run say CN04 no cob by hand or on age 3
+expect CN04 no cob by hand or on age 3
+> pbot remove cn4
+look first zcount: about 10 corncobs from the 40 knife rolls (merged stacks: add the counts); second zcount (hand on age 7, knife on age 3) has corn / seeds only
+
+## SQ-FR-02 | Mangosteen Cake bite: Comfort ~400 and Sliding ~800 ticks
+@group A
+@commands `/setblock ~1 ~ ~ fruitsdelight:mangosteen_cake`; fake player at full hunger eats one bite (or player with `/effect clear` and hunger 10); `/data get entity @p ActiveEffects`
+@pass `farmersdelight:comfort` ~400 ticks and `fruitsdelight:sliding` ~800 ticks, amplifier 0
+@fails Effects at 0 ticks: the redirect did not apply (grep `MangosteenCakeEffectMixin` in debug.log)
+@jars creativebrewing creativeatmosphere creativecommon creativecompat creativedelight creativedevtools creativeengineering creativemagic creativeworldgen
+@tier T2
+@reviewed 2026-11-16
+@from batches/r1102b/s2_A.qb
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeWorldgen/src/main/resources/packs/farmersdelight kubejs/data/creativecommon/kubejs/effects kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight
+@family server/player/food
+@feature fruits_delight
+# own spot (was another row's capture), so the row runs alone
+> forceload add 3000 3000 3015 3015
+sleep 3
+> setblock 3002 -60 3010 fruitsdelight:mangosteen_cake
+> pbot spawn fr2 3002 -60 3008 minecraft:overworld survival
+sleep 2
+> item replace entity fr2 weapon.mainhand with minecraft:air
+> effect clear fr2
+# 2026-12-02: peaceful refills the bot to 20 before the bite
+> difficulty easy
+> pbot hunger fr2 10
+> pbot use fr2 3002 -60 3010 up
+> cdevtest player fr2
+> difficulty peaceful
+> forceload remove 3000 3000 3015 3015
+expect verb=player name=fr2 effects=\S*farmersdelight:comfort:0:(7[4-9]\d|80\d)\b
+expect verb=player name=fr2 effects=\S*fruitsdelight:sliding:0:(7[4-9]\d|80\d)\b
+expect verb=player name=fr2 .*food=1[1-9]\b
+reject verb=player name=fr2 effects=\S*:\d+:0(,|$)
+
+## SQ-FR-04 | Fig Pudding eggs tag; jams and crate storage tags
+@group A
+@commands Recipe dump: `fruitsdelight:fig_pudding` inputs; tag dump: `forge:jams`, `forge:storage_blocks`, `forge:storage_blocks/peach` (item and block)
+@pass Fig Pudding `E` = `#forge:eggs`; `forge:jams` has the 22 Fruits Delight jams beside Delightful's two; the 16 crates in `forge:storage_blocks` with their `/<fruit>` tags, both registries
+@fails Unchanged recipe: the `replaceInput` id; empty tags: `global.item.t_forge_jams` key missing (item_dict not reloaded)
+@jars creativebrewing creativeatmosphere creativecommon creativecompat creativedelight creativedevtools creativeengineering creativemagic creativeworldgen
+@tier T2
+@reviewed 2026-11-16
+@from batches/r1102b/s2_A.qb
+@code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeWorldgen/src/main/resources/packs/farmersdelight kubejs/data/creativecommon/kubejs/effects kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight
+@family server/data/food
+@feature fruits_delight
+# r1130w2 judge r2-4a (2026-12-01): Fig Pudding is one oven recipe since 1.1.3 (fruitsdelight/recipes.js ceBaking, id creativedelight:baking/fig_pudding, i.eggs); the shaped fruitsdelight:fig_pudding no longer exists
+> cdevtest rdetail baking/fig_pudding
+> cdevtest tag item forge:jams
+> cdevtest tag item forge:storage_blocks
+> cdevtest tag item forge:storage_blocks/peach
+> cdevtest tag block forge:storage_blocks/peach
+> cdevtest tag block forge:storage_blocks
+expect verb=rdetail id=creativedelight:baking/fig_pudding .*ingredients=\S*egg[a-z_:]*/[a-z_:]+
+count verb=tag kind=item tag=forge:jams n=(2[4-9]|[3-9]\d)\b >= 1
+expect verb=tag kind=item tag=forge:storage_blocks/peach n=\d+ ids=\S*fruitsdelight:peach_crate
+expect verb=tag kind=block tag=forge:storage_blocks/peach n=\d+ ids=\S*fruitsdelight:peach_crate
+look fig_pudding egg ingredient lists several eggs (the #forge:eggs tag, not minecraft:egg alone); forge:jams holds the 22 Fruits Delight jams plus Delightful's two; forge:storage_blocks (items and blocks) hold the 16 fruitsdelight crates
+
+## SQ-FR-06 | Fruits Delight jellies cook 400 ticks in the Cooking Pot (setCookTime reaches the loaded recipe)
+@group A
+@commands `/cdevtest rdetail farmersdelight:cooking/bayberry_jelly` and `durian_jelly`
+@pass `getCookTime=400` on both (food family rule preserve/jam; Fruits Delight ships 200)
+@fails 200: NCH `setCookTime` without `r.changed = true` (r1118 B3), or the id regex in `fruitsdelight/recipes.js`
+@jars creativecommon creativedelight creativedevtools
+@tier T2
+@from plan_bugfix_r1118.md B3
+@code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeWorldgen/src/main/resources/packs/farmersdelight kubejs/data/creativecommon/kubejs/effects kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/server_scripts/cooking
+@family server/data/food
+@feature fruits_delight
+> cdevtest rdetail farmersdelight:cooking/bayberry_jelly
+expect id=farmersdelight:cooking/bayberry_jelly part=numbers value=\S*getCookTime=400\b
+> cdevtest rdetail farmersdelight:cooking/durian_jelly
+expect id=farmersdelight:cooking/durian_jelly part=numbers value=\S*getCookTime=400\b
+reject \[cdevtest\] .*done=0
+
+## SQ-DB-02 | dough block tags
+@group A
+@commands tag dump
+@pass Each block in `minecraft:mineable/shovel`, `forge:storage_blocks/<dough>`, `blockrunner:surface/spongy`
+@fails `storageblocktags.js`, `blocktags.js`
+@jars creativecommon
+@tier T2
+@reviewed 2026-11-16
+@from batches/r1102b/s1_A.qb passed
+@code kubejs/data/creativedelight/kubejs/creativedelight/kitchen_tags.js#dough kubejs/data/creativecompat/kubejs/tags/blocktags.js#dough_block
+@family server/load/food
+@feature food
+# id fix: creativeengineering: -> creativedelight: (ids follow the owning jar since 2026-11-09)
+> cdevtest tagsof creativedelight:gingerdough_block
+> cdevtest tagsof creativedelight:cookie_dough_block
+> cdevtest tagsof creativedelight:sweet_potato_dough_block
+> cdevtest tagsof creativedelight:oat_dough_block
+> cdevtest tagsof creativedelight:cucumber_dough_block
+> cdevtest tagsof creativedelight:sourdough_block
+count verb=tagsof id=creativedelight:[a-z_]+dough_block block_tags=\S*minecraft:mineable/shovel == 6
+count verb=tagsof id=creativedelight:[a-z_]+dough_block block_tags=\S*blockrunner:surface/spongy == 6
+count verb=tagsof id=creativedelight:[a-z_]+dough_block block_tags=\S*forge:storage_blocks/[a-z_]*dough == 6
+count verb=tagsof id=creativedelight:[a-z_]+dough_block .*item_tags=\S*forge:storage_blocks/[a-z_]*dough == 6
+
+## SQ-CDF-01 | moved startup items exist with their old ids
+@group A
+@commands `/dumpitems` (or JEI): bakeware, frosting, cookie dough, powdered sugar, 6 dough blocks, cornmeal, the 16 pack fluids, the generated cans
+@pass all present with their old ids; an old world keeps them in inventories and chests
+@fails a startup file did not load from the jar (`JarStartupScripts`)
+@jars creativecommon creativedelight
+@tier T2
+@reviewed 2026-11-16
+@from batches/r1102b/s2_A.qb
+@absent creativedelight:carrot_juice_bucket (guessed bucket id; the row only looks at it)
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat/kubejs kubejs/data/creativedelight/kubejs/_core
+@family server/data/food
+@feature creative_delight
+# id fix: creativeengineering: -> creativedelight: (ids follow the owning jar since 2026-11-09; carrot_juice_bucket is not in the items dump under either namespace)
+> cdevtest item creativedelight:baking_sheet
+> cdevtest item creativedelight:cake_pan
+> cdevtest item creativedelight:pie_tin
+> cdevtest item creativedelight:muffin_tin
+> cdevtest item creativedelight:frosting
+> cdevtest item creativedelight:cookie_dough
+> cdevtest item creativedelight:powdered_sugar
+> cdevtest item creativedelight:cornmeal
+> cdevtest item creativedelight:cookie_dough_block
+> cdevtest item creativedelight:cucumber_dough_block
+> cdevtest item creativedelight:gingerdough_block
+> cdevtest item creativedelight:oat_dough_block
+> cdevtest item creativedelight:sourdough_block
+> cdevtest item creativedelight:sweet_potato_dough_block
+> cdevtest item creativedelight:carrot_juice_bucket
+> cdevtest item creativedelight:canned_corn
+count verb=item item=creativedelight:[a-z_]+ class= >= 15
+bootexpect \[cans\] registered \d+ generated cans
+look carrot_juice_bucket is the guessed id of one of the 16 pack fluids' buckets: its "no such item" error line only fails if the fluid list (/dumpfluids in SQ-INV-17b) has a carrot juice fluid

@@ -1,6 +1,8 @@
 # r1115 phase 9, boot A1c: SQ-WO-33 (r1109wo b5_empty.qb row 33; srv toml: all four gift lists [], chancePercent 100, trustThreshold 0)
 pace 1
 ## SQ-WO-33 | all lists empty: nothing, no exception
+@family server/player/mobs
+@feature wise_oak
 > forceload add 270 290 900 320
 sleep 8
 > pbot spawn G 280 -60 280 minecraft:overworld survival

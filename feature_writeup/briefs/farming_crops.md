@@ -1,6 +1,6 @@
 # Brief: farming / crops
 
-Written 2026-10-21 for the open `farming/crops` rows of [TODO.md](../todo/TODO.md); swept 2026-10-31 (every open row
+Written 2026-10-21 for the open `farming/crops` rows of [TODO.md](../todo/todo.csv); swept 2026-10-31 (every open row
 has a section, Testing rows are listed under "Built, needs play"). Reference writeup: [crops.md](../crops.md) (test
 prefix **CR-**, last used CR-99). Proposed tests are placeholders `CR-new1`, `CR-new2` per section, numbered when
 queued; ids that already exist are kept. Layout: [README.md](README.md).
@@ -275,7 +275,7 @@ replant, hoe area replant, hoe area break. Follow the §2.6 checklist (crops.md 
   Creative Common jar, never while the game runs.
 
 ### Tests
-- **CR-new1 Hemp right-click** (proposed, numbered when queued; was "CR-70", taken by bell peppers): right-click a grown hemp top -> fibre + seeds drop, the bottom stays at full growth and
+- **CR-new1 Hemp right-click** (proposed, numbered when queued; was "CR-70", taken by bell peppers): right-click a grown hemp top -> fiber + seeds drop, the bottom stays at full growth and
   grows a new top. Iron hoe right-click on a row -> every top in the 3x3 harvested.
 - **CR-new2 Grapes on farmland:** red grape seeds on Rich Farmland and Fertile Soil plant and grow; on plain dirt still
   plant (full block); taiga seeds still need podzol / coarse dirt / grass within 4 to grow.

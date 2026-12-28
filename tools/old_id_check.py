@@ -21,7 +21,8 @@ Conditional ids (owner ruling 2026-11-18): Display Delight dishes whose id prefi
 have are not ported (development/creativeDelight/members/display/tools/port_resources.py EXCLUDED_PREFIXES; upstream
 registers them only while that mod is loaded): an old id with such a prefix passes as conditional while its source mod
 has no ids now.
-Also checked: every `replaces` target exists now (a swap naming a missing target, R3 SQ-CDNS-06); `merges` files whose
+Also checked: every `replaces` target exists now (a swap naming a missing target, R3 SQ-CDNS-06), in a dump or, for kinds
+no dump lists (recipe serializers, features, biome modifiers), as a registered name in our Java sources; `merges` files whose
 `requires` mod has no ids now are skipped.
 
     python3 tools/old_id_check.py              check; exit 1 on a failure (check_all.py: old_id_check)
@@ -112,6 +113,38 @@ def now_sets():
 	return out
 
 
+_LITERALS = None
+
+
+def in_source(new):
+	"""True when the target's path is a string literal in our Java sources (a registered name)."""
+	global _LITERALS
+	if _LITERALS is None:
+		_LITERALS = set()
+		for pat in ("development/*/src/main/java/**/*.java", "development/*/members/*/src/main/java/**/*.java"):
+			for f in glob.glob(os.path.join(ROOT, pat), recursive=True):
+				_LITERALS.update(re.findall(r'"([a-z0-9_/.:-]+)"', open(f, encoding="utf-8", errors="replace").read()))
+	return new in _LITERALS or new.split(":", 1)[-1] in _LITERALS
+
+
+def script_potion(new):
+	"""True when the target is a potion of global.creativePotions (Creative Common effects/potions.js), newer than the dump."""
+	path = os.path.join(ROOT, "development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/potions.js")
+	m = re.fullmatch(r"creativecommon:(?:(long|strong)_)?(\w+)", new)
+	if not m or not os.path.isfile(path):
+		return False
+	with open(path, encoding="utf-8") as f:
+		row = re.search(r"^\t" + m.group(2) + r":\s+\{ effect: .*$", f.read(), re.M)
+	return bool(row) and (not m.group(1) or m.group(1) + ":" in row.group(0))
+
+
+def soft_fluid(new):
+	"""True when the target is a Moonlight soft fluid of our jars: a data file, in no registry dump."""
+	ns, path = new.split(":", 1)
+	return any(glob.glob(os.path.join(ROOT, pat, "src/main/resources/data", ns, "moonlight/soft_fluids", path + ".json"))
+			   for pat in ("development/*", "development/*/members/*"))
+
+
 def swaps(now):
 	"""(covered old ids, {old ns: new ns}, problems, unverified targets)."""
 	covered, nsmap, probs, unv = set(), {}, [], []
@@ -126,10 +159,12 @@ def swaps(now):
 		for key in ("replaces", "merges"):
 			for new, olds in j.get(key, {}).items():
 				covered.update(olds)
-				if not every or new in every or (key == "merges" and not active):
+				if not every or new in every or (key == "merges" and not active) or soft_fluid(new) or script_potion(new):
 					continue
 				if "block" in now:
-					probs.append(f"{rel}: {key} target {new} does not exist now")
+					# recipe serializers, features, biome modifiers and the like are in no dump: registered in our Java
+					if not in_source(new):
+						probs.append(f"{rel}: {key} target {new} does not exist now")
 				else:
 					# no block / entity registry dump after the move: a target that is no item, fluid, effect or
 					# potion may be a block-only id

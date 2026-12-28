@@ -1,6 +1,6 @@
 # gear / shields: implementation brief
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# gear`, Sub `shields` (rows 2 to 4 open, row 5 Testing, row 1
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# gear`, Sub `shields` (rows 2 to 4 open, row 5 Testing, row 1
 Complete); line refs re-checked 2026-10-31 (brief sweep). Feature writeup: [shields.md](../shields.md) (test prefix
 `SH-`, last id SH-44). New test ids below are placeholders (`SH-newN`), numbered when queued.
 

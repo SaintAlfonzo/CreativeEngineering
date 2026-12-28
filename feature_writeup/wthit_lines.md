@@ -6,30 +6,6 @@ campfire, sheetmetal tank, kitchen station and keg lines, and the coverage audit
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=7b68b235ea2d -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 17 open TODO rows (Testing 17), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `baking/baked-goods #11` | Testing | S+ C P | Mixed cookie jars |
-| `cooking/kitchen #3` | Testing | S+ C P | Remainder buffer WTHIT line "Holding: ..." |
-| `dishes/ingredients #13` | Testing | S+ C P | Every soup and stew as a jar fluid |
-| `gameplay/misc #6` | Testing | S+ C P | Grass shearing and spreading |
-| `ui/names #2` | Testing | C P | Raw lang keys in game |
-| `ui/wthit #1` | Testing | C P | WTHIT lines |
-| `ui/wthit #2` | Testing | C P | Icon fix for every mod |
-| `ui/wthit #3` | Testing | C P | Jar contents line |
-| `ui/wthit #4` | Testing | C P | Bees and honey line on hives |
-| `ui/wthit #5` | Testing | C~ P | State lines: servings, slices, eggs, cauldron levels |
-| `ui/wthit #6` | Testing | C~ P | Jade-only integrations |
-| `ui/wthit #7` | Testing | C P | Brewin' keg fermentation progress |
-| `ui/wthit #8` | Testing | C P | Blank icons left |
-| `ui/wthit #9` | Testing | C P | Barrier block visibility by permission |
-| `ui/wthit #10` | Testing | C P | Crop growing season on WTHIT |
-| `ui/wthit #11` | Testing | S+ C P | Silk Touch required icon |
-| `ui/wthit #12` | Testing | C | Silk Touch line rework |
-<!-- generated:status_index end open_work -->
-
 | Part | Status | Full detail |
 |---|---|---|
 | Plugin wiring: eleven Creative Common plugins in `waila_plugins.json` (six client-only, five with a server half; the eleventh, `remainder_buffer`, added 2026-10-21) + one in the Brewin' port | BUILT 2026-10-20 (Creative Common 1.1.01 and Brewin' `-03` in `mods/` and `server_mods/`); every plugin initializes on a dedicated scratch server and a scratch client | here, 3 |
@@ -43,7 +19,7 @@ campfire, sheetmetal tank, kitchen station and keg lines, and the coverage audit
 | Campfire: "Burns forever", "Rain: Puts it out / Going out in 6s / Safe (fuel block below)" | BUILT 2026-10-20; burn, douses and safe lines seen in a world | here, 2.6 |
 | Pot, kettle, oven leftover slots: "Holding: 3 Glass Bottle, 1 Bucket", red "Waiting: leftover slots full" | BUILT 2026-10-21 (Creative Common 1.1.01, not deployed); not seen in game | here, 2.9 |
 | Jade-only ports: IE sheetmetal tank contents on every part, Applied Cooking kitchen station | BUILT 2026-10-20 | here, 2.7 |
-| Silk Touch book + "Needs Silk Touch" on the 707 blocks that only drop themselves with it | BUILT 2026-10-28, shipped in 1.1.04 (client 2026-10-29) | here, 2.11 |
+| "Silk Touch Required: True / Drops Differently" on the 703 blocks whose drop depends on Silk Touch | BUILT 2026-10-28, shipped in 1.1.04 (client 2026-10-29) | here, 2.11 |
 | "Fertile Seasons: Spring, Summer" and red "Out of season here" on Serene Seasons crops | BUILT 2026-10-28, shipped in 1.1.04 (client 2026-10-29) | here, 2.12 |
 | Barriers, structure voids, light blocks shown to operators only | BUILT 2026-10-28, shipped in 1.1.04 (client 2026-10-29) | here, 2.13 |
 | Brewin' keg: temperature, "Fermenting: Beer 45%", "Must Be Cold" (in the Brewin' port) | BUILT 2026-10-20 | here, 2.8 |
@@ -88,8 +64,8 @@ nothing under WTHIT; 2.6 to 2.8 port the ones that matter.
 | `creativecompat:kitchen_station` | `compat/WthitKitchenStation` | both | `appliedcooking`, `ae2` | online / offline, 2.7 |
 | `creativecompat:remainder_buffer` | `compat/WthitRemainderBuffer` | both | nothing (pot / kettle parts only with `farmersdelight` / `farmersrespite`) | leftover slots, 2.9 |
 | `creativecompat:sheared` | `compat/WthitSheared` | client | nothing | "Sheared, prevents spreading and converting to dirt", 2.10 |
-| `creativecompat:silk_touch` | `compat/WthitSilkTouch` | client | nothing (the generated block tag) | Silk Touch book + "Needs Silk Touch", 2.11 |
-| `creativecalendar:crop_seasons` | `compat/WthitCropSeasons` | client | `sereneseasons` | "Fertile: ...", "Offseason: ...", "Fertile here" / "Offseason here", 2.12 |
+| `creativecompat:silk_touch` | `compat/WthitSilkTouch` | client | nothing (the generated block tag) | "Silk Touch Required" line, 2.11 |
+| `creativeatmosphere:crop_seasons` | `compat/WthitCropSeasons` | client | `sereneseasons` | "Fertile: ...", "Offseason: ...", "Fertile here" / "Offseason here", 2.12 |
 | `creativecompat:operator_blocks` | `compat/WthitOperatorBlocks` | client | nothing | barriers for operators (a redirect, no line), 2.13 |
 | `brewinandchewin:keg` (Brewin' port) | `integration/wthit/KegWthit` | both | nothing | keg lines, 2.8 |
 
@@ -163,7 +139,7 @@ Rules apply in order; a later rule whose label or property the block already sho
 | Line | Blocks (2026-10-20 dry run) | Mode |
 |---|---|---|
 | "Servings: 3 / 4" | 10 feasts: FD (roast chicken, ham, shepherd's pie, rice roll, stuffed pumpkin), Corn Delight, Fruits Delight, Nether's and End's Delight stuffed blocks | count (servings left) |
-| "Servings: 4 / 6" | Rustic Delight's 3 pancake stacks | taken (servings eaten) |
+| "Servings: 4 / 6" | Rustic Delight's pancake plates with 1 to 6 on them; a higher stack shows "8 / 12" | taken_then_added (`placed` 6) |
 | "Slices: 2 / 4" | Brewin' cheese wheels and pizza | plus_one (a last slice at 0) |
 | "Slices: 5 / 7" | 38 cakes and pies (`bites`): vanilla cake, FD, Delightful, Central Kitchen, Neapolitan, Create Additions, Farmer's Respite, Supplementaries, Golden Food | taken |
 | "Eggs: 3 / 6" | 12: Incubation and Incubation Additions egg nests, turtle egg, Alex's Mobs crocodile and terrapin eggs | count |
@@ -205,7 +181,7 @@ Vinery port's plugin); `KegBlockEntity#getFermentTime()` added for it. The keg o
 inventory changes, so the server sends: temperature, and for a matching recipe its result, wanted temperature,
 progress.
 
-- "Temperature: Warm" (the keg GUI's names: Cold, Chilly, Normal, Warm, Hot), always.
+- "Temperature: Warm" (the keg GUI's names: Cold, Chilly, Normal, Warm, Hot), always. Since 2026-12-06 (`temperature #15`, plan_cold_sweat.md phase 5) the keg reads the pack's 0 to 100 scale and the line is "Temperature: Comfortable (50)" with the level name, followed by "Keg speed: 110%" (75% to 125%); the five steps for recipes are unchanged.
 - "Fermenting: Beer 45%" while a recipe matches at the right temperature.
 - "Beer: Must Be Cold" in red when the temperature is wrong (the recipe book's words).
 
@@ -213,7 +189,7 @@ The keg's items and tank already show through WTHIT's Forge lines. Off with `wth
 
 ### 2.9 Pot, kettle and oven leftover slots
 
-`compat/WthitRemainderBuffer` (built 2026-10-21, F9, [TODO](todo/TODO.md) `cooking/kitchen #3`). The FD cooking pot,
+`compat/WthitRemainderBuffer` (built 2026-10-21, F9, [TODO](todo/todo.csv) `cooking/kitchen #3`). The FD cooking pot,
 the Farmer's Respite kettle and the oven keep ingredient leftovers in two slots ([remainder_buffer.md](remainder_buffer.md)).
 The server sends what they hold, so the line doesn't depend on the client's copy:
 
@@ -226,7 +202,7 @@ face); unchecked in game. `[wthit] remainderBuffer`.
 
 ### 2.10 Sheared grass
 
-`compat/WthitSheared` (built 2026-10-28, [TODO](todo/TODO.md) `misc #6`). Shears on a grass-like block clear its
+`compat/WthitSheared` (built 2026-10-28, [TODO](todo/todo.csv) `misc #6`). Shears on a grass-like block clear its
 `fertile` state; the line "Sheared, prevents spreading and converting to dirt" shows on any block whose state has `fertile=false`.
 
 - **Immersive Weathering** (its own feature, `soil_shearing`): grass block, mycelium, podzol, rooted grass. Its
@@ -246,9 +222,11 @@ face); unchecked in game. `[wthit] remainderBuffer`.
 
 ### 2.11 Silk Touch needed
 
-`compat/WthitSilkTouch` (built 2026-10-28, [TODO](todo/TODO.md) `ui/wthit #11`). A line with a Silk Touch book icon
-and "Needs Silk Touch" on every block that only drops itself with Silk Touch. Hidden while the main-hand tool has
-Silk Touch.
+`compat/WthitSilkTouch` (built 2026-10-28, reworked 2026-10-31; [TODO](todo/todo.csv) `ui/wthit #11`, `ui/wthit #12`).
+One text line, no icon, in three states: "Silk Touch Required: True" (green, tag `wthit/needs_silk_touch`, nothing drops
+without Silk Touch), "Silk Touch Required: Drops Differently" (yellow, tag `wthit/silk_touch_differs`, something else
+drops and Silk Touch gives the block) and "Silk Touch Required: False" (red, every other block, only with
+`[wthit] silkTouchShowFalse`, default off). Hidden while the main-hand tool has Silk Touch.
 
 - **Source:** loot tables are server data and never reach the client, so the list is a block tag,
   `creativecommon:wthit/needs_silk_touch`, synced like every tag. `tools/gen_silk_touch_blocks.py` (`/cdevgen run
@@ -259,18 +237,11 @@ Silk Touch.
   condition naming Silk Touch on the pool, the entry or a parent entry (an `alternative` counts only when all its
   terms are Silk Touch). Leaves with a shears OR Silk Touch path, blocks that never drop themselves (budding
   amethyst, spawners) and blocks that always drop themselves are left out.
-- **Count (dump of 2026-10-26):** 707 blocks: Upgrade Aquatic 157, Create Framed 131, vanilla 111 (glass, panes,
-  ice, grass block, mycelium, stone, deepslate, every ore, bookshelf), Geode 77, Immersive Weathering 45, Create 30,
-  Lightman's coin blocks and piles 24, Fruits Delight's fruit leaves 17 (no shears path).
+- **Count:** 341 blocks in `required`, 362 in `differs` (the lists in `silk_touch_blocks.json`).
 - **Not seen:** global loot modifiers and drops made in code. A mod update needs the generator rerun.
 - `[wthit] silkTouch`.
 
-Reworked 2026-10-31 (TODO `ui/wthit #12`, built, not yet in game): no book icon; one line "Silk Touch Required: ..." in
-three states. True (green) = tag `wthit/needs_silk_touch`, nothing drops without Silk Touch (341 blocks); Drops
-Differently (yellow) = tag `wthit/silk_touch_differs`, something else drops, Silk Touch gives the block (362); False
-(red) = every other block, only with `[wthit] silkTouchShowFalse` (default off). The generator splits the two lists
-(`required` / `differs` in the JSON). Still hidden while the main hand has Silk Touch. Not done: the line sits at
-default body priority, not yet ordered between harvest level and run speed.
+The line sits at default body priority, not ordered between harvest level and run speed.
 - No list file (a Creative Common-only jar set): the script logs `[wthit-silk-touch] no list at ...` and adds no tags
   (`JsonIO.readString` gives null for a missing file; it threw a TypeError at boot and on /reload until 2026-11-20,
   r1120nv SQ-CCO-12a to -12f, TODO `wthit #17`).
@@ -278,7 +249,7 @@ default body priority, not yet ordered between harvest level and run speed.
 
 ### 2.12 Crop seasons
 
-`compat/WthitCropSeasons` (built 2026-10-28, [TODO](todo/TODO.md) `ui/wthit #10`; rewritten 2026-10-30 for the crop
+`compat/WthitCropSeasons` (built 2026-10-28, [TODO](todo/todo.csv) `ui/wthit #10`; rewritten 2026-10-30 for the crop
 season types, `farming/crops #5`, [crops.md](crops.md) §2.12.1), after the Growth line.
 
 - The crop's type lines, the same as its planting item's tooltip (`seasons/CropSeasonTooltip`): "Fertile: Spring" and
@@ -290,13 +261,13 @@ season types, `farming/crops #5`, [crops.md](crops.md) §2.12.1), after the Grow
   biomes; neutral below y 32 with no sky and outside the overworld; greenhouse glass within 16 blocks above turns off
   into neutral). Nothing when neutral. Under greenhouse glass (every season neutral, crops.md §2.12.1): green
   "Greenhouse: preventing offseason debuff" or red "Greenhouse: preventing fertile season buff".
-- Nothing shows when `[crop_seasons] enabled` (creativecalendar-common.toml) is off. Client side only: the tags, the season and the configs
+- Nothing shows when `[crop_seasons] enabled` (creativeatmosphere-common.toml) is off. Client side only: the tags, the season and the configs
   are all there. Serene Seasons' own "Fertile Seasons" words are no longer used (its crop rule is off).
 - `[wthit] cropSeasons`, `[wthit] cropOutOfSeason`.
 
 ### 2.13 Barriers for operators
 
-`compat/WthitOperatorBlocks` (built 2026-10-28, [TODO](todo/TODO.md) `ui/wthit #9`). WTHIT's own blacklist
+`compat/WthitOperatorBlocks` (built 2026-10-28, [TODO](todo/todo.csv) `ui/wthit #9`). WTHIT's own blacklist
 (`config/waila/blacklist.json5`: barrier, structure void, light) hides these from everyone: its core plugin
 redirects the look-at to the block behind (a redirect at priority 500). The pack's redirect runs first (400) and
 keeps the target for a player whose permission level is at least `[wthit] operatorBlockLevel` (default 2: ops,
@@ -343,7 +314,7 @@ and single player with cheats on); everyone else falls through to the blacklist 
 
   WTHIT's own plugin toggles (`config/waila/plugin_toggle.json5`) turn a whole plugin off as well.
   `[debug.wthit] dumpIconsAtTitle` runs the icon dump at the title screen.
-- **Text:** `creativeengineering.wthit.*` and `config.waila.plugin_creativecompat.*` in Creative Compat's lang (`plugin_creativecalendar.*` in Calendar's);
+- **Text:** `creativeengineering.wthit.*` and `config.waila.plugin_creativecompat.*` in Creative Compat's lang (`plugin_creativeatmosphere.*` in Calendar's);
   `brewinandchewin.wthit.keg.*` and `config.waila.plugin_brewinandchewin*` in the port's. Unlit Campfire, Applied
   Cooking, the keg GUI and WTHIT's own keys are reused where they exist.
 - **Compile-only jars:** `development/creativeCommon/libs/` gained Moonlight, Unlit Campfire and Applied Cooking (WTHIT,
@@ -404,8 +375,8 @@ TreeChop ship WTHIT plugins.
   `WthitRemainderBuffer`, `WthitSheared`, `WthitSilkTouch`, `WthitCropSeasons`, `WthitOperatorBlocks`.
 - Silk Touch list: [tools/gen_silk_touch_blocks.py](../tools/gen_silk_touch_blocks.py) ->
   `kubejs/generation_scripts/wthit/silk_touch_blocks.json` -> [wthittags.js](../kubejs/data/creativecommon/kubejs/tags/wthittags.js).
-- Sheared grass blocks in the ports: [LushGrassBlock.java](../development/backportedVintage/src/main/java/net/ribs/vintagedelight/block/custom/LushGrassBlock.java),
-  [SpreadableGrassSlabBlock.java](../development/backportedVinery/src/main/java/net/satisfy/vinery/core/block/SpreadableGrassSlabBlock.java).
+- Sheared grass blocks in the ports: [LushGrassBlock.java](../development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block/custom/LushGrassBlock.java),
+  [SpreadableGrassSlabBlock.java](../development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/SpreadableGrassSlabBlock.java).
 - [state_lines.json](../development/creativeCompat/src/main/resources/assets/creativecompat/state_lines.json).
 - [KegWthit.java](../development/backportedBrewin/src/main/java/umpaz/brewinandchewin/integration/wthit/KegWthit.java).
 - [devtools/WthitIconDump.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/devtools/WthitIconDump.java) -> `kubejs/exported/wthit_icons.json` -> [tools/wthit_icon_audit.py](../tools/wthit_icon_audit.py).
@@ -429,7 +400,7 @@ TreeChop ship WTHIT plugins.
 ## 7. In-game test suite
 
 Line-specific tests elsewhere: BR-44 to BR-47 ([blockrunner.md](blockrunner.md)), CR-59 to CR-66
-([crops.md](crops.md)), R4-08 to R4-10 ([plan_1.0.4.md](plan_1.0.4.md)), AL-91 to AL-96 (coaster,
+([crops.md](crops.md)), R4-08 to R4-10 ([plan_1.0.4.md](plans_archive/plan_1.0.4.md)), AL-91 to AL-96 (coaster,
 [alcohol.md](alcohol.md)). Commands below assume creative and a cheat-enabled world (or a server console).
 
 **Wiring**
@@ -479,7 +450,7 @@ Line-specific tests elsewhere: BR-44 to BR-47 ([blockrunner.md](blockrunner.md))
 **State lines**
 
 - [ ] **WL-20 Feast:** a Roast Chicken block, take one serving -> "Servings: 3 / 4"; Rustic Delight honey pancakes, eat
-  two -> "Servings: 4 / 6".
+  two -> "Servings: 4 / 6"; put back until it holds 8 -> "Servings: 8 / 12".
 - [ ] **WL-21 Cakes and cheese:** a cake with two slices eaten -> "Slices: 5 / 7"; an FD apple pie, one slice -> "Slices:
   3 / 4"; a Brewin' flaxen cheese wheel, cut twice -> "Slices: 2 / 4" and no "Servings" line.
 - [ ] **WL-22 Eggs:** an Incubation hay nest with 3 eggs -> "Eggs: 3 / 6"; a turtle egg cluster -> "Eggs" and "Hatching".
@@ -502,7 +473,7 @@ Line-specific tests elsewhere: BR-44 to BR-47 ([blockrunner.md](blockrunner.md))
   two ports (once each).
 - [ ] **WL-28 Kitchen station:** an ME Kitchen Station on its own -> red "Device Offline"; tied to an ME Security
   Terminal on a grid -> green "Device Online" and "Connected to ME Security Terminal at x, y, z".
-- [ ] **WL-29 Keg:** an empty keg -> "Temperature: Normal" (near a heat source "Warm"/"Hot"). Load a beer recipe at a
+- [ ] **WL-29 Keg:** an empty keg -> "Temperature: Comfortable (50)" and "Keg speed" (near a heat source Warm or Hot, in snow Cold; see CSW-53). Load a beer recipe at a
   valid temperature -> "Fermenting: Beer n%" rising; move it somewhere the recipe can't run (wrong temperature) -> red
   "Beer: Must Be ..." (the requirement the recipe book shows).
 - [ ] **WL-30 Keg on the server:** WL-29 on the dedicated server.
@@ -529,11 +500,11 @@ Line-specific tests elsewhere: BR-44 to BR-47 ([blockrunner.md](blockrunner.md))
 
 **Silk Touch, crop seasons, operator blocks** (Creative Common 1.1.03 of 2026-10-28)
 
-- [ ] **WL-37 Silk Touch tag:** *Tag half: scratch server PASSED r1031 (2026-10-31, SQ-WT-01).* after `/reload`, no `[wthit-silk-touch]` error in `logs/latest.log`. Look at glass, ice, a grass block, iron ore and stone -> a Silk Touch book and
-  "Needs Silk Touch"; dirt, oak log, oak leaves and an iron block -> no line.
+- [ ] **WL-37 Silk Touch tag:** *Tag half: scratch server PASSED r1031 (2026-10-31, SQ-WT-01).* after `/reload`, no `[wthit-silk-touch]` error in `logs/latest.log`. Look at glass, ice, a grass block, iron ore and stone -> "Silk Touch Required:
+  Drops Differently" (yellow); dirt, oak log, oak leaves and an iron block -> no line.
 - [ ] **WL-38 Silk Touch held:** hold a Silk Touch pickaxe -> the line goes on all five; a plain pickaxe -> it is back.
-- [ ] **WL-39 Seasons line:** wheat -> "Fertile: Spring" and "Offseason: Winter, Dry" under Growth; tobacco -> "Fertile:
-  Summer, Dry" and "Offseason: Winter"; an oak sapling and kelp -> no line.
+- [ ] **WL-39 Seasons line:** wheat -> "Fertile: Spring" and "Offseason: Winter, Frozen, Arid" under Growth; tobacco ->
+  "Fertile: Summer, Dry" and "Offseason: Winter, Frozen" (Frozen and Arid on both lines, DF40); an oak sapling and kelp -> no line.
 - [ ] **WL-40 Here line:** in a temperate plains biome, `/season set early_spring`; the wheat -> green "Fertile here: grows
   faster". `/season set mid_winter` -> red "Offseason here: grows slower"; glass (any `sereneseasons:greenhouse_glass`
   block) a few blocks above -> green "Greenhouse: preventing offseason debuff". `/season set mid_summer` -> no here line. Wheat in a jungle in

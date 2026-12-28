@@ -2,7 +2,8 @@
 // Creative Engineering.
 // The species table drives both the recipe event (Create saw rows, IE / Quark Engineering removals) and the IE
 // sawmill JSONs written in ServerEvents.highPriorityData below. Logs, wood, stripped forms and bark come from the
-// dict keys log_<name>, wood_<name>, log_<name>_stripped, wood_<name>_stripped, bark_<name>.
+// dict keys log_<name>, wood_<name>, log_<name>_stripped, wood_<name>_stripped, bark_<name>, or from the row's own
+// log, wood, strippedLog, strippedWood and bark (cherry).
 // Wrapped in a function: the pack's scripts share one scope, so no top-level names.
 ;(function () {
 var i = global.item
@@ -23,6 +24,9 @@ var species = [
 	{ name: 'blossom', planks: i.planks_blossom, slab: i.slab_blossom, vslab: i.vslab_blossom, vplanks: i.vplanks_blossom, stairs: i.stairs_blossom, fence: i.fence_blossom, fencegate: i.fencegate_blossom, door: i.door_blossom, trapdoor: i.trapdoor_blossom, ladder: i.ladder_blossom, button: i.button_blossom, pressureplate: i.pressureplate_blossom, sign: i.sign_blossom, railing: i.railing_blossom, quarkSawmill: true },
 	{ name: 'azalea', planks: i.planks_azalea, slab: i.slab_azalea, vslab: i.vslab_azalea, vplanks: i.vplanks_azalea, stairs: i.stairs_azalea, fence: i.fence_azalea, fencegate: i.fencegate_azalea, door: i.door_azalea, trapdoor: i.trapdoor_azalea, ladder: i.ladder_azalea, button: i.button_azalea, pressureplate: i.pressureplate_azalea, sign: i.sign_azalea, railing: i.railing_azalea, quarkSawmill: true },
 ]
+// Vinery's cherry (wood-recipes #3, B93); no vertical slab exists. Create cuts the stripped forms of every wood above
+// itself, not of this one: stripsToPlanks adds those two.
+if (global.has(i.cherry_planks)) species.push({ name: 'cherry', log: i.cherry_log, wood: i.cherry_wood, strippedLog: i.stripped_cherry_log, strippedWood: i.stripped_cherry_wood, bark: i.cherry_bark, planks: i.cherry_planks, slab: i.cherry_slab, vslab: i.na, vplanks: i.vertical_cherry_planks, stairs: i.cherry_stairs, fence: i.cherry_fence, fencegate: i.cherry_fence_gate, door: i.cherry_door, trapdoor: i.cherry_trapdoor, ladder: i.cherry_ladder, button: i.cherry_button, pressureplate: i.cherry_pressure_plate, sign: i.cherry_sign, railing: i.cherry_railing, stripsToPlanks: true })
 
 ServerEvents.recipes(e => {
 
@@ -42,6 +46,11 @@ doubleForms.forEach(form => {
 	R.bulk('createSaw', species
 		.filter(s => s[form] !== i.na)
 		.map(s => [Item.of(s[form], 2), s.planks, e]))
+})
+
+species.filter(s => s.stripsToPlanks).forEach(s => {
+	R.createSaw(Item.of(s.planks, 6), s.strippedLog, e)
+	R.createSaw(Item.of(s.planks, 6), s.strippedWood, e)
 })
 
 // ── Remove IE sawmill door/stairs recipes for the vanilla-shaped species ──
@@ -79,9 +88,10 @@ ServerEvents.highPriorityData(e => {
 	species.forEach(s => {
 		var dust = s.sawSecondary || i.sawdust
 		;['log', 'wood'].forEach(kind => {
-			var raw = i[kind + '_' + s.name], stripped = i[kind + '_' + s.name + '_stripped']
+			var raw = s[kind] || i[kind + '_' + s.name]
+			var stripped = s[kind === 'log' ? 'strippedLog' : 'strippedWood'] || i[kind + '_' + s.name + '_stripped']
 			R.sawmillRaw(s.planks, raw, e, { count: 6, energy: 1600,
-				secondaries: [[i['bark_' + s.name], true], [dust, false]], stripped: stripped })
+				secondaries: [[s.bark || i['bark_' + s.name], true], [dust, false]], stripped: stripped })
 			R.sawmillRaw(s.planks, stripped, e, { count: 6, secondaries: [[dust, false]] })
 			n += 2
 		})

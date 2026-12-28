@@ -1,6 +1,6 @@
 # creativebrewing / move: implementation brief
 
-Written 2026-10-31 from [TODO](../todo/TODO.md) `# Creative Brewing`, Sub `move` (row 1 open). Feature writeup:
+Written 2026-10-31 from [TODO](../todo/todo.csv) `# Creative Brewing`, Sub `move` (row 1 open). Feature writeup:
 [creative_brewing.md](../creative_brewing.md) 4 (move plan) and 7 (inventory with line numbers), test prefix `CBR-`
 (last CBR-05), scratch `SQ-CB`. The moved features keep their own suites: [potions.md](../potions.md),
 [potion_buckets.md](../potion_buckets.md), [effects.md](../effects.md), [alcohol.md](../alcohol.md) (`AL-`, `VB-`).

@@ -1,6 +1,6 @@
 # Brief: potions / enchanting
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# potions`, Sub `enchanting`. All four rows come from the
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# potions`, Sub `enchanting`. All four rows come from the
 2026-10-19 scratchpad and have **no feature writeup yet**; the closest are [recipes_magic.md](../recipes_magic.md)
 (CEI machines, `xp.js`), [archery.md](../archery.md) (the NEA enchantments kept off tables and trades,
 `enchants.js`), [fixes_compat.md](../fixes_compat.md) (the liquid-XP merge onto CEI's fluid) and

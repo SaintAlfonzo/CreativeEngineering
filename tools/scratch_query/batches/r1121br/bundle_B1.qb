@@ -1,5 +1,7 @@
 @@section 1
 @@title bundle B1 (run batch, not queue rows): ABD.qb BBQF.qb
+@@family server/worldgen/features
+@@feature abnormals_delight
 @@date 2026-11-21
 @@phase server
 @@text Run-only copy of plan rows that share one group B boot (qbundle.py); the queue rows stay in rows/*.qb.
@@ -46,6 +48,7 @@ look 1.0 xp and 200 ticks: a part=fields line shows them only if the recipe clas
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-VTDA-10 | wild ghost peppers: only the crimson nylium one survives a neighbor update
+@feature vintage_delight
 @group B
 @commands Terralith world: `/setblock` wild ghost peppers on grass, moss, mycelium, crimson nylium; update a neighbour
 @pass Only the nylium one survives

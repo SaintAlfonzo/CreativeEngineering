@@ -14,11 +14,15 @@
 pace 1
 
 ## SQ-PA-04 | [paintings] enabled = false: no built line, boots clean
+@family server/load/gameplay
+@feature immersive_paintings
 bootreject \[paintings\] .*modded painting variants built
 bootexpect Done \(
 shell grep -n -A3 "^\[paintings\]" config/creativecompat-common.toml | head -4
 
 ## SQ-CIF-01 | old configs carried: Compat has [jei] [gui_title] [toasts] [tooltips] [coaster] [wthit] with the old values, Equipment has [armor_overflow]; no moved-class errors
+@family server/load/gear
+@feature creative_split
 bootreject Mixin apply failed|InvalidMixinException
 bootreject ClassNotFoundException.*creativecommon\.(compat|mixin)
 shell for s in jei gui_title toasts tooltips coaster wthit shrapnel surface vein_undo; do printf "%s compat=%s old=%s\n" $s "$(grep -c "^\[$s\]" config/creativecompat-common.toml)" "$(grep -c "^\[$s\]" cif_old_common.toml cif_old_eng.toml | awk -F: '{n+=$2} END {print n}')"; done

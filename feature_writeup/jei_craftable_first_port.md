@@ -6,14 +6,6 @@ Target: JEI 1.19.2-forge-11.8.1.1034 (Creative Common client mixin).
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=a922ddd59cfe -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `jei/jei-ordering #4` | Testing | C~ P | JEI craftable-first backport |
-<!-- generated:status_index end open_work -->
-
 ## Verdict
 
 The feature is present in 19.39.0.371. It is not in 11.8.1.1034, where `IRecipeLayoutList.create(menu, player, list)`
@@ -101,4 +93,4 @@ every Mojang/NeoForge name differs from the 1.19.2 mappings the mixin will use.
   `CraftableFirstRecipeLayoutList`, `[jei] craftableFirst`).
 - 2026-10-11: ships in pack 1.0.5 (staged, not deployed). The shipped config has `craftableFirst = true`.
 - 2026-10-14: pack 1.0.5 was never deployed; everything above that was staged for it ships in pack **1.0.6** (STAGED
-  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plan_1.0.6.md)), unchanged.
+  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)), unchanged.

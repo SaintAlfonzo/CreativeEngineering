@@ -75,12 +75,23 @@ public class JugBlockItem extends BlockItem {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        InteractionResultHolder<ItemStack> fill = fillFromSource(level, player, hand);
+        return fill != null ? fill : super.use(level, player, hand);
+    }
+
+    /**
+     * Fills the jug from the fluid source block the player looks at (the first source or block on the view ray), or
+     * {@code null} when the ray reaches no fluid source. Shared by {@link #use} and {@link #useOn}: the crosshair ray
+     * ignores fluids, so a click on water with ground under it arrives as a use on the ground block (CQ-HH-204).
+     */
+    @Nullable
+    private InteractionResultHolder<ItemStack> fillFromSource(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
-        if (hit.getType() != HitResult.Type.BLOCK) return super.use(level, player, hand);
+        if (hit.getType() != HitResult.Type.BLOCK) return null;
         BlockPos pos = hit.getBlockPos();
         FluidState fluidState = level.getFluidState(pos);
-        if (!fluidState.isSource()) return super.use(level, player, hand);
+        if (!fluidState.isSource()) return null;
         if (!player.mayUseItemAt(pos, hit.getDirection(), stack)) return InteractionResultHolder.fail(stack);
         ItemStack single = ItemHandlerHelper.copyStackWithSize(stack, 1);
         FluidTank tank = readTank(single);
@@ -111,7 +122,18 @@ public class JugBlockItem extends BlockItem {
         ItemStack stack = context.getItemInHand();
         if (player == null) return InteractionResult.PASS;
         IFluidHandler handler = FluidUtil.getFluidHandler(level, pos, context.getClickedFace()).orElse(null);
-        if (handler == null) return super.useOn(context);
+        if (handler == null) {
+            // A click on water lands on the block under it (the crosshair ray skips fluids): fill instead of placing
+            // the jug into the water. Sneak places it (CQ-HH-204).
+            if (!player.isSecondaryUseActive()) {
+                InteractionResultHolder<ItemStack> fill = fillFromSource(level, player, context.getHand());
+                if (fill != null) {
+                    if (fill.getObject() != stack) player.setItemInHand(context.getHand(), fill.getObject());
+                    return fill.getResult();
+                }
+            }
+            return super.useOn(context);
+        }
         if (!player.mayUseItemAt(pos, context.getClickedFace(), stack)) return InteractionResult.FAIL;
         ItemStack single = ItemHandlerHelper.copyStackWithSize(stack, 1);
         FluidTank jug = readTank(single);

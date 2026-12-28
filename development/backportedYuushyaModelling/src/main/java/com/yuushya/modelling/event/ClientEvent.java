@@ -5,6 +5,7 @@ package com.yuushya.modelling.event;
 
 import com.yuushya.modelling.blockentity.itemblock.ItemBlockEntityRender;
 import com.yuushya.modelling.blockentity.showblock.ShowBlockEntityRender;
+import com.yuushya.modelling.blockentity.textblock.TextBlockEntityRender;
 import com.yuushya.modelling.gui.engrave.EngraveBlockResultLoader;
 import com.yuushya.modelling.gui.engrave.EngraveScreen;
 import com.yuushya.modelling.gui.history.HistoryScreen;
@@ -12,6 +13,7 @@ import com.yuushya.modelling.registries.MenuRegistry;
 import net.minecraft.client.gui.screens.MenuScreens;
 import com.yuushya.modelling.registries.BlockEntityRegistry;
 import com.yuushya.modelling.gui.engrave.EngraveItemResultLoader;
+import com.yuushya.modelling.gui.engrave.EngraveTextResultLoader;
 import com.yuushya.modelling.registries.ItemRegistry;
 import com.yuushya.modelling.utils.YuushyaDataTags;
 import java.util.List;
@@ -42,7 +44,7 @@ public class ClientEvent {
    public static void registerRenderers(RegisterRenderers event) {
       event.registerBlockEntityRenderer(BlockEntityRegistry.SHOW_BLOCK_ENTITY.get(), ShowBlockEntityRender::new);
       event.registerBlockEntityRenderer(BlockEntityRegistry.ITEM_BLOCK_ENTITY.get(), ItemBlockEntityRender::new);
-      // PHASE-B: event.registerBlockEntityRenderer(BlockEntityRegistry.TEXT_BLOCK_ENTITY.get(), TextBlockEntityRender::new);
+      event.registerBlockEntityRenderer(BlockEntityRegistry.TEXT_BLOCK_ENTITY.get(), TextBlockEntityRender::new);
    }
 
    @SubscribeEvent
@@ -72,9 +74,9 @@ public class ClientEvent {
    public static void load() {
       EngraveBlockResultLoader.SHOWBLOCK_ITEM_MAP.clear();
       EngraveItemResultLoader.ITEMBLOCK_ITEM_MAP.clear();
-      // PHASE-B: EngraveTextResultLoader.TEXTBLOCK_ITEM_MAP.clear();
+      EngraveTextResultLoader.TEXTBLOCK_ITEM_MAP.clear();
       EngraveBlockResultLoader.load();
       EngraveItemResultLoader.load();
-      // PHASE-B: EngraveTextResultLoader.load();
+      EngraveTextResultLoader.load();
    }
 }

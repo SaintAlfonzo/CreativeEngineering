@@ -30,7 +30,9 @@ public final class DevtoolsConfig {
 			new String[]{"flowerWorld", "The Flower Test world builder (flowerworld/flower_world.js): builds the table on the first start",
 					"of a Flower Test world, and /flowerworld."},
 			new String[]{"structureCatalogue", "The Structure Catalogue world type (cdevplace/StructureCatalogue): lays out every structure on the",
-					"first start of such a world, and /cdevplace catalogue build."}
+					"first start of such a world, and /cdevplace catalogue build."},
+			new String[]{"oxidizedTest", "The Oxidized Test world type (oxidizedtest/OxidizedTestWorld): lays out every Creative Oxidation",
+					"target block in every stage and state on the first start of such a world."}
 	);
 
 	public static final ForgeConfigSpec SPEC;

@@ -1,0 +1,143 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1216m: floating islands by biome (sky-structures #1). Group B, normal world.
+
+@@section 1
+@@title r1216m floating islands follow the biome (plan_scratchpad_1214.md R31)
+@@family server/worldgen/structures
+@@feature sky-structures
+@@date 2026-12-16
+@@jars creativeworldgen
+@@sources feature_writeup/plan_scratchpad_1214.md feature_writeup/sky_islands_by_biome.csv
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/SkyIslandStructure.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/SkyIslands.java
+@@table
+
+## SQ-SKY-20 | the floating island structure has the tree of the biome below it, plain grass over a desert
+@group B
+@commands locate six biomes; place the island structure there; count the logs of every wood 135 to 230 blocks above the ground
+@pass birch, spruce, dark oak, acacia and jungle logs over their own biome and no other wood; no log over the desert (a blacksmith island, 1 in 15, is the exception)
+@fails worldgen/SkyIslandStructure, tags/worldgen/biome/sky_island
+pace 1
+> pbot spawn sky 0 200 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate biome minecraft:birch_forest
+waitlog nearest minecraft:birch_forest is at 300
+capture BI nearest minecraft:birch_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> tp sky {BI1} 250 {BI3}
+sleep 15
+> execute positioned {BI1} 100 {BI3} run place structure creativeworldgen:sky_island ~ ~ ~
+waitlog (Generated structure|Failed to place) 60
+sleep 2
+> cdevtest count {BI1-20} 190 {BI3-20} {BI1+20} 253 {BI3+20} minecraft:birch_log
+> cdevtest count {BI1-20} 254 {BI3-20} {BI1+20} 318 {BI3+20} minecraft:birch_log
+> cdevtest count {BI1-20} 190 {BI3-20} {BI1+20} 253 {BI3+20} minecraft:spruce_log
+> cdevtest count {BI1-20} 254 {BI3-20} {BI1+20} 318 {BI3+20} minecraft:spruce_log
+> cdevtest count {BI1-20} 190 {BI3-20} {BI1+20} 253 {BI3+20} minecraft:dark_oak_log
+> cdevtest count {BI1-20} 254 {BI3-20} {BI1+20} 318 {BI3+20} minecraft:dark_oak_log
+> cdevtest count {BI1-20} 190 {BI3-20} {BI1+20} 253 {BI3+20} minecraft:acacia_log
+> cdevtest count {BI1-20} 254 {BI3-20} {BI1+20} 318 {BI3+20} minecraft:acacia_log
+> cdevtest count {BI1-20} 190 {BI3-20} {BI1+20} 253 {BI3+20} minecraft:jungle_log
+> cdevtest count {BI1-20} 254 {BI3-20} {BI1+20} 318 {BI3+20} minecraft:jungle_log
+> cdevtest count {BI1-20} 190 {BI3-20} {BI1+20} 253 {BI3+20} minecraft:oak_log
+> cdevtest count {BI1-20} 254 {BI3-20} {BI1+20} 318 {BI3+20} minecraft:oak_log
+> execute positioned 0 70 0 run locate biome minecraft:taiga
+waitlog nearest minecraft:taiga is at 300
+capture TA nearest minecraft:taiga is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> tp sky {TA1} 250 {TA3}
+sleep 15
+> execute positioned {TA1} 100 {TA3} run place structure creativeworldgen:sky_island ~ ~ ~
+waitlog (Generated structure|Failed to place) 60
+sleep 2
+> cdevtest count {TA1-20} 190 {TA3-20} {TA1+20} 253 {TA3+20} minecraft:birch_log
+> cdevtest count {TA1-20} 254 {TA3-20} {TA1+20} 318 {TA3+20} minecraft:birch_log
+> cdevtest count {TA1-20} 190 {TA3-20} {TA1+20} 253 {TA3+20} minecraft:spruce_log
+> cdevtest count {TA1-20} 254 {TA3-20} {TA1+20} 318 {TA3+20} minecraft:spruce_log
+> cdevtest count {TA1-20} 190 {TA3-20} {TA1+20} 253 {TA3+20} minecraft:dark_oak_log
+> cdevtest count {TA1-20} 254 {TA3-20} {TA1+20} 318 {TA3+20} minecraft:dark_oak_log
+> cdevtest count {TA1-20} 190 {TA3-20} {TA1+20} 253 {TA3+20} minecraft:acacia_log
+> cdevtest count {TA1-20} 254 {TA3-20} {TA1+20} 318 {TA3+20} minecraft:acacia_log
+> cdevtest count {TA1-20} 190 {TA3-20} {TA1+20} 253 {TA3+20} minecraft:jungle_log
+> cdevtest count {TA1-20} 254 {TA3-20} {TA1+20} 318 {TA3+20} minecraft:jungle_log
+> cdevtest count {TA1-20} 190 {TA3-20} {TA1+20} 253 {TA3+20} minecraft:oak_log
+> cdevtest count {TA1-20} 254 {TA3-20} {TA1+20} 318 {TA3+20} minecraft:oak_log
+> execute positioned 0 70 0 run locate biome minecraft:dark_forest
+waitlog nearest minecraft:dark_forest is at 300
+capture DA nearest minecraft:dark_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> tp sky {DA1} 250 {DA3}
+sleep 15
+> execute positioned {DA1} 100 {DA3} run place structure creativeworldgen:sky_island ~ ~ ~
+waitlog (Generated structure|Failed to place) 60
+sleep 2
+> cdevtest count {DA1-20} 190 {DA3-20} {DA1+20} 253 {DA3+20} minecraft:birch_log
+> cdevtest count {DA1-20} 254 {DA3-20} {DA1+20} 318 {DA3+20} minecraft:birch_log
+> cdevtest count {DA1-20} 190 {DA3-20} {DA1+20} 253 {DA3+20} minecraft:spruce_log
+> cdevtest count {DA1-20} 254 {DA3-20} {DA1+20} 318 {DA3+20} minecraft:spruce_log
+> cdevtest count {DA1-20} 190 {DA3-20} {DA1+20} 253 {DA3+20} minecraft:dark_oak_log
+> cdevtest count {DA1-20} 254 {DA3-20} {DA1+20} 318 {DA3+20} minecraft:dark_oak_log
+> cdevtest count {DA1-20} 190 {DA3-20} {DA1+20} 253 {DA3+20} minecraft:acacia_log
+> cdevtest count {DA1-20} 254 {DA3-20} {DA1+20} 318 {DA3+20} minecraft:acacia_log
+> cdevtest count {DA1-20} 190 {DA3-20} {DA1+20} 253 {DA3+20} minecraft:jungle_log
+> cdevtest count {DA1-20} 254 {DA3-20} {DA1+20} 318 {DA3+20} minecraft:jungle_log
+> cdevtest count {DA1-20} 190 {DA3-20} {DA1+20} 253 {DA3+20} minecraft:oak_log
+> cdevtest count {DA1-20} 254 {DA3-20} {DA1+20} 318 {DA3+20} minecraft:oak_log
+> execute positioned 0 70 0 run locate biome minecraft:savanna
+waitlog nearest minecraft:savanna is at 300
+capture SA nearest minecraft:savanna is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> tp sky {SA1} 250 {SA3}
+sleep 15
+> execute positioned {SA1} 100 {SA3} run place structure creativeworldgen:sky_island ~ ~ ~
+waitlog (Generated structure|Failed to place) 60
+sleep 2
+> cdevtest count {SA1-20} 190 {SA3-20} {SA1+20} 253 {SA3+20} minecraft:birch_log
+> cdevtest count {SA1-20} 254 {SA3-20} {SA1+20} 318 {SA3+20} minecraft:birch_log
+> cdevtest count {SA1-20} 190 {SA3-20} {SA1+20} 253 {SA3+20} minecraft:spruce_log
+> cdevtest count {SA1-20} 254 {SA3-20} {SA1+20} 318 {SA3+20} minecraft:spruce_log
+> cdevtest count {SA1-20} 190 {SA3-20} {SA1+20} 253 {SA3+20} minecraft:dark_oak_log
+> cdevtest count {SA1-20} 254 {SA3-20} {SA1+20} 318 {SA3+20} minecraft:dark_oak_log
+> cdevtest count {SA1-20} 190 {SA3-20} {SA1+20} 253 {SA3+20} minecraft:acacia_log
+> cdevtest count {SA1-20} 254 {SA3-20} {SA1+20} 318 {SA3+20} minecraft:acacia_log
+> cdevtest count {SA1-20} 190 {SA3-20} {SA1+20} 253 {SA3+20} minecraft:jungle_log
+> cdevtest count {SA1-20} 254 {SA3-20} {SA1+20} 318 {SA3+20} minecraft:jungle_log
+> cdevtest count {SA1-20} 190 {SA3-20} {SA1+20} 253 {SA3+20} minecraft:oak_log
+> cdevtest count {SA1-20} 254 {SA3-20} {SA1+20} 318 {SA3+20} minecraft:oak_log
+> execute positioned 0 70 0 run locate biome minecraft:jungle
+waitlog nearest minecraft:jungle is at 300
+capture JU nearest minecraft:jungle is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> tp sky {JU1} 250 {JU3}
+sleep 15
+> execute positioned {JU1} 100 {JU3} run place structure creativeworldgen:sky_island ~ ~ ~
+waitlog (Generated structure|Failed to place) 60
+sleep 2
+> cdevtest count {JU1-20} 190 {JU3-20} {JU1+20} 253 {JU3+20} minecraft:birch_log
+> cdevtest count {JU1-20} 254 {JU3-20} {JU1+20} 318 {JU3+20} minecraft:birch_log
+> cdevtest count {JU1-20} 190 {JU3-20} {JU1+20} 253 {JU3+20} minecraft:spruce_log
+> cdevtest count {JU1-20} 254 {JU3-20} {JU1+20} 318 {JU3+20} minecraft:spruce_log
+> cdevtest count {JU1-20} 190 {JU3-20} {JU1+20} 253 {JU3+20} minecraft:dark_oak_log
+> cdevtest count {JU1-20} 254 {JU3-20} {JU1+20} 318 {JU3+20} minecraft:dark_oak_log
+> cdevtest count {JU1-20} 190 {JU3-20} {JU1+20} 253 {JU3+20} minecraft:acacia_log
+> cdevtest count {JU1-20} 254 {JU3-20} {JU1+20} 318 {JU3+20} minecraft:acacia_log
+> cdevtest count {JU1-20} 190 {JU3-20} {JU1+20} 253 {JU3+20} minecraft:jungle_log
+> cdevtest count {JU1-20} 254 {JU3-20} {JU1+20} 318 {JU3+20} minecraft:jungle_log
+> cdevtest count {JU1-20} 190 {JU3-20} {JU1+20} 253 {JU3+20} minecraft:oak_log
+> cdevtest count {JU1-20} 254 {JU3-20} {JU1+20} 318 {JU3+20} minecraft:oak_log
+> execute positioned 0 70 0 run locate biome minecraft:desert
+waitlog nearest minecraft:desert is at 300
+capture DE nearest minecraft:desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> tp sky {DE1} 250 {DE3}
+sleep 15
+> execute positioned {DE1} 100 {DE3} run place structure creativeworldgen:sky_island ~ ~ ~
+waitlog (Generated structure|Failed to place) 60
+sleep 2
+> cdevtest count {DE1-20} 190 {DE3-20} {DE1+20} 253 {DE3+20} minecraft:birch_log
+> cdevtest count {DE1-20} 254 {DE3-20} {DE1+20} 318 {DE3+20} minecraft:birch_log
+> cdevtest count {DE1-20} 190 {DE3-20} {DE1+20} 253 {DE3+20} minecraft:spruce_log
+> cdevtest count {DE1-20} 254 {DE3-20} {DE1+20} 318 {DE3+20} minecraft:spruce_log
+> cdevtest count {DE1-20} 190 {DE3-20} {DE1+20} 253 {DE3+20} minecraft:dark_oak_log
+> cdevtest count {DE1-20} 254 {DE3-20} {DE1+20} 318 {DE3+20} minecraft:dark_oak_log
+> cdevtest count {DE1-20} 190 {DE3-20} {DE1+20} 253 {DE3+20} minecraft:acacia_log
+> cdevtest count {DE1-20} 254 {DE3-20} {DE1+20} 318 {DE3+20} minecraft:acacia_log
+> cdevtest count {DE1-20} 190 {DE3-20} {DE1+20} 253 {DE3+20} minecraft:jungle_log
+> cdevtest count {DE1-20} 254 {DE3-20} {DE1+20} 318 {DE3+20} minecraft:jungle_log
+> cdevtest count {DE1-20} 190 {DE3-20} {DE1+20} 253 {DE3+20} minecraft:oak_log
+> cdevtest count {DE1-20} 254 {DE3-20} {DE1+20} 318 {DE3+20} minecraft:oak_log
+> pbot remove sky
+look per biome: only its own wood counted; the desert none

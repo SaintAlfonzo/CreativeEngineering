@@ -1,0 +1,563 @@
+dimension,biome,crop,block,kind,per_1000_chunks
+forest,minecraft:forest,Apple (Vinery tree),vinery:apple_leaves,tree,100
+forest,minecraft:forest,Banana,neapolitan:banana_stalk,tree,0
+forest,minecraft:forest,Bayberry (tree),fruitsdelight:bayberry_leaves,tree,0
+forest,minecraft:forest,Beetroot (Sea Beet),farmersdelight:wild_beetroots,patch,0
+forest,minecraft:forest,Broccoli,veggiesdelight:wild_broccoli,patch,20
+forest,minecraft:forest,Cabbage,farmersdelight:wild_cabbages,patch,8
+forest,minecraft:forest,Cantaloupe,fruitsdelight:hamimelon,patch,0
+forest,minecraft:forest,Cauliflower,veggiesdelight:wild_cauliflowers,patch,20
+forest,minecraft:forest,Cherry (Vinery tree),vinery:cherry_leaves,tree,0
+forest,minecraft:forest,Corn,corn_delight:wild_corn,patch,0
+forest,minecraft:forest,Cucumbers,vintagedelight:wild_cucumbers,patch,13.33
+forest,minecraft:forest,Durian (tree),fruitsdelight:durian_leaves,tree,0
+forest,minecraft:forest,Fig (tree),fruitsdelight:fig_leaves,tree,0
+forest,minecraft:forest,Garlic,veggiesdelight:wild_garlic,patch,10
+forest,minecraft:forest,Grapes: taiga red,vinery:taiga_grape_bush_red,patch,0
+forest,minecraft:forest,Grapes: taiga white,vinery:taiga_grape_bush_white,patch,0
+forest,minecraft:forest,Hawberry (tree),fruitsdelight:hawberry_leaves,tree,0
+forest,minecraft:forest,Kiwi (tree),fruitsdelight:kiwi_leaves,tree,0
+forest,minecraft:forest,Lemon,fruitsdelight:lemon_tree,patch,0
+forest,minecraft:forest,Lychee (tree),fruitsdelight:lychee_leaves,tree,0
+forest,minecraft:forest,Mango (tree),fruitsdelight:mango_leaves,tree,0
+forest,minecraft:forest,Mangosteen (tree),fruitsdelight:mangosteen_leaves,tree,0
+forest,minecraft:forest,Mini Cantaloupe,delightful:cantaloupe,patch,0
+forest,minecraft:forest,Mini Melon,delightful:mini_melon,patch,0
+forest,minecraft:forest,Mint,neapolitan:mint,patch,0
+forest,minecraft:forest,Oats,vintagedelight:wild_oats,patch,62.5
+forest,minecraft:forest,Onion,farmersdelight:wild_onions,patch,10
+forest,minecraft:forest,Orange (tree),fruitsdelight:orange_leaves,tree,0
+forest,minecraft:forest,Peach (tree),fruitsdelight:peach_leaves,tree,0
+forest,minecraft:forest,Pear (tree),fruitsdelight:pear_leaves,tree,0
+forest,minecraft:forest,Persimmon (tree),fruitsdelight:persimmon_leaves,tree,0
+forest,minecraft:forest,Rice,farmersdelight:wild_rice,wet,0
+forest,minecraft:forest,Rubber tree,myrtrees:rubberwood_leaves,tree,0
+forest,minecraft:forest,Tea,farmersrespite:wild_tea_bush,patch,0
+forest,minecraft:forest,Turnip,veggiesdelight:wild_turnips,patch,0
+forest,minecraft:forest,Huge Morel,fungidelight:morel_mushroom_block,tree,0
+forest,minecraft:forest,Huge Inky Cap,fungidelight:inky_cap_mushroom_block,tree,0
+birch_forest,minecraft:birch_forest,Apple (Vinery tree),vinery:apple_leaves,tree,0
+birch_forest,minecraft:birch_forest,Banana,neapolitan:banana_stalk,tree,0
+birch_forest,minecraft:birch_forest,Bayberry (tree),fruitsdelight:bayberry_leaves,tree,0
+birch_forest,minecraft:birch_forest,Beetroot (Sea Beet),farmersdelight:wild_beetroots,patch,0
+birch_forest,minecraft:birch_forest,Broccoli,veggiesdelight:wild_broccoli,patch,20
+birch_forest,minecraft:birch_forest,Cabbage,farmersdelight:wild_cabbages,patch,8
+birch_forest,minecraft:birch_forest,Cantaloupe,fruitsdelight:hamimelon,patch,0
+birch_forest,minecraft:birch_forest,Cauliflower,veggiesdelight:wild_cauliflowers,patch,20
+birch_forest,minecraft:birch_forest,Cherry (Vinery tree),vinery:cherry_leaves,tree,0
+birch_forest,minecraft:birch_forest,Corn,corn_delight:wild_corn,patch,0
+birch_forest,minecraft:birch_forest,Cucumbers,vintagedelight:wild_cucumbers,patch,13.33
+birch_forest,minecraft:birch_forest,Durian (tree),fruitsdelight:durian_leaves,tree,0
+birch_forest,minecraft:birch_forest,Fig (tree),fruitsdelight:fig_leaves,tree,0
+birch_forest,minecraft:birch_forest,Garlic,veggiesdelight:wild_garlic,patch,10
+birch_forest,minecraft:birch_forest,Grapes: taiga red,vinery:taiga_grape_bush_red,patch,0
+birch_forest,minecraft:birch_forest,Grapes: taiga white,vinery:taiga_grape_bush_white,patch,0
+birch_forest,minecraft:birch_forest,Hawberry (tree),fruitsdelight:hawberry_leaves,tree,0
+birch_forest,minecraft:birch_forest,Kiwi (tree),fruitsdelight:kiwi_leaves,tree,0
+birch_forest,minecraft:birch_forest,Lemon,fruitsdelight:lemon_tree,patch,0
+birch_forest,minecraft:birch_forest,Lychee (tree),fruitsdelight:lychee_leaves,tree,0
+birch_forest,minecraft:birch_forest,Mango (tree),fruitsdelight:mango_leaves,tree,0
+birch_forest,minecraft:birch_forest,Mangosteen (tree),fruitsdelight:mangosteen_leaves,tree,0
+birch_forest,minecraft:birch_forest,Mini Cantaloupe,delightful:cantaloupe,patch,0
+birch_forest,minecraft:birch_forest,Mini Melon,delightful:mini_melon,patch,0
+birch_forest,minecraft:birch_forest,Mint,neapolitan:mint,patch,0
+birch_forest,minecraft:birch_forest,Oats,vintagedelight:wild_oats,patch,62.5
+birch_forest,minecraft:birch_forest,Onion,farmersdelight:wild_onions,patch,10
+birch_forest,minecraft:birch_forest,Orange (tree),fruitsdelight:orange_leaves,tree,0
+birch_forest,minecraft:birch_forest,Peach (tree),fruitsdelight:peach_leaves,tree,0
+birch_forest,minecraft:birch_forest,Pear (tree),fruitsdelight:pear_leaves,tree,125
+birch_forest,minecraft:birch_forest,Persimmon (tree),fruitsdelight:persimmon_leaves,tree,0
+birch_forest,minecraft:birch_forest,Rice,farmersdelight:wild_rice,wet,0
+birch_forest,minecraft:birch_forest,Rubber tree,myrtrees:rubberwood_leaves,tree,0
+birch_forest,minecraft:birch_forest,Tea,farmersrespite:wild_tea_bush,patch,0
+birch_forest,minecraft:birch_forest,Turnip,veggiesdelight:wild_turnips,patch,0
+birch_forest,minecraft:birch_forest,Huge Morel,fungidelight:morel_mushroom_block,tree,0
+birch_forest,minecraft:birch_forest,Huge Inky Cap,fungidelight:inky_cap_mushroom_block,tree,0
+taiga,minecraft:taiga,Apple (Vinery tree),vinery:apple_leaves,tree,0
+taiga,minecraft:taiga,Banana,neapolitan:banana_stalk,tree,0
+taiga,minecraft:taiga,Bayberry (tree),fruitsdelight:bayberry_leaves,tree,0
+taiga,minecraft:taiga,Beetroot (Sea Beet),farmersdelight:wild_beetroots,patch,0
+taiga,minecraft:taiga,Broccoli,veggiesdelight:wild_broccoli,patch,0
+taiga,minecraft:taiga,Cabbage,farmersdelight:wild_cabbages,patch,0
+taiga,minecraft:taiga,Cantaloupe,fruitsdelight:hamimelon,patch,0
+taiga,minecraft:taiga,Cauliflower,veggiesdelight:wild_cauliflowers,patch,0
+taiga,minecraft:taiga,Cherry (Vinery tree),vinery:cherry_leaves,tree,0
+taiga,minecraft:taiga,Corn,corn_delight:wild_corn,patch,0
+taiga,minecraft:taiga,Cucumbers,vintagedelight:wild_cucumbers,patch,13.33
+taiga,minecraft:taiga,Durian (tree),fruitsdelight:durian_leaves,tree,0
+taiga,minecraft:taiga,Fig (tree),fruitsdelight:fig_leaves,tree,45.45
+taiga,minecraft:taiga,Garlic,veggiesdelight:wild_garlic,patch,0
+taiga,minecraft:taiga,Grapes: taiga red,vinery:taiga_grape_bush_red,patch,45.45
+taiga,minecraft:taiga,Grapes: taiga white,vinery:taiga_grape_bush_white,patch,45.45
+taiga,minecraft:taiga,Hawberry (tree),fruitsdelight:hawberry_leaves,tree,4
+taiga,minecraft:taiga,Kiwi (tree),fruitsdelight:kiwi_leaves,tree,0
+taiga,minecraft:taiga,Lemon,fruitsdelight:lemon_tree,patch,0
+taiga,minecraft:taiga,Lychee (tree),fruitsdelight:lychee_leaves,tree,0
+taiga,minecraft:taiga,Mango (tree),fruitsdelight:mango_leaves,tree,0
+taiga,minecraft:taiga,Mangosteen (tree),fruitsdelight:mangosteen_leaves,tree,0
+taiga,minecraft:taiga,Mini Cantaloupe,delightful:cantaloupe,patch,0
+taiga,minecraft:taiga,Mini Melon,delightful:mini_melon,patch,0
+taiga,minecraft:taiga,Mint,neapolitan:mint,patch,0
+taiga,minecraft:taiga,Oats,vintagedelight:wild_oats,patch,62.5
+taiga,minecraft:taiga,Onion,farmersdelight:wild_onions,patch,0
+taiga,minecraft:taiga,Orange (tree),fruitsdelight:orange_leaves,tree,0
+taiga,minecraft:taiga,Peach (tree),fruitsdelight:peach_leaves,tree,0
+taiga,minecraft:taiga,Pear (tree),fruitsdelight:pear_leaves,tree,0
+taiga,minecraft:taiga,Persimmon (tree),fruitsdelight:persimmon_leaves,tree,0
+taiga,minecraft:taiga,Pumpkin,minecraft:pumpkin,patch,32.26
+taiga,minecraft:taiga,Rice,farmersdelight:wild_rice,wet,0
+taiga,minecraft:taiga,Rubber tree,myrtrees:rubberwood_leaves,tree,0
+taiga,minecraft:taiga,Tea,farmersrespite:wild_tea_bush,patch,0
+taiga,minecraft:taiga,Turnip,veggiesdelight:wild_turnips,patch,0
+taiga,minecraft:taiga,Huge Morel,fungidelight:morel_mushroom_block,tree,0
+taiga,minecraft:taiga,Huge Inky Cap,fungidelight:inky_cap_mushroom_block,tree,0
+jungle,minecraft:jungle,Apple (Vinery tree),vinery:apple_leaves,tree,0
+jungle,minecraft:jungle,Banana,neapolitan:banana_stalk,tree,45.45
+jungle,minecraft:jungle,Bayberry (tree),fruitsdelight:bayberry_leaves,tree,0
+jungle,minecraft:jungle,Beetroot (Sea Beet),farmersdelight:wild_beetroots,patch,0
+jungle,minecraft:jungle,Broccoli,veggiesdelight:wild_broccoli,patch,0
+jungle,minecraft:jungle,Cabbage,farmersdelight:wild_cabbages,patch,0
+jungle,minecraft:jungle,Cantaloupe,fruitsdelight:hamimelon,patch,0
+jungle,minecraft:jungle,Cauliflower,veggiesdelight:wild_cauliflowers,patch,0
+jungle,minecraft:jungle,Cherry (Vinery tree),vinery:cherry_leaves,tree,0
+jungle,minecraft:jungle,Corn,corn_delight:wild_corn,patch,0
+jungle,minecraft:jungle,Cucumbers,vintagedelight:wild_cucumbers,patch,13.33
+jungle,minecraft:jungle,Durian (tree),fruitsdelight:durian_leaves,tree,0
+jungle,minecraft:jungle,Fig (tree),fruitsdelight:fig_leaves,tree,0
+jungle,minecraft:jungle,Garlic,veggiesdelight:wild_garlic,patch,0
+jungle,minecraft:jungle,Grapes: taiga red,vinery:taiga_grape_bush_red,patch,0
+jungle,minecraft:jungle,Grapes: taiga white,vinery:taiga_grape_bush_white,patch,0
+jungle,minecraft:jungle,Hawberry (tree),fruitsdelight:hawberry_leaves,tree,0
+jungle,minecraft:jungle,Kiwi (tree),fruitsdelight:kiwi_leaves,tree,45.45
+jungle,minecraft:jungle,Lemon,fruitsdelight:lemon_tree,patch,100
+jungle,minecraft:jungle,Lychee (tree),fruitsdelight:lychee_leaves,tree,12.99
+jungle,minecraft:jungle,Mango (tree),fruitsdelight:mango_leaves,tree,100
+jungle,minecraft:jungle,Mangosteen (tree),fruitsdelight:mangosteen_leaves,tree,0
+jungle,minecraft:jungle,Melon,minecraft:melon,patch,62.5
+jungle,minecraft:jungle,Mini Cantaloupe,delightful:cantaloupe,patch,0
+jungle,minecraft:jungle,Mini Melon,delightful:mini_melon,patch,20.83
+jungle,minecraft:jungle,Mint,neapolitan:mint,patch,0
+jungle,minecraft:jungle,Oats,vintagedelight:wild_oats,patch,0
+jungle,minecraft:jungle,Onion,farmersdelight:wild_onions,patch,0
+jungle,minecraft:jungle,Orange (tree),fruitsdelight:orange_leaves,tree,45.45
+jungle,minecraft:jungle,Peach (tree),fruitsdelight:peach_leaves,tree,100
+jungle,minecraft:jungle,Pear (tree),fruitsdelight:pear_leaves,tree,0
+jungle,minecraft:jungle,Persimmon (tree),fruitsdelight:persimmon_leaves,tree,0
+jungle,minecraft:jungle,Rice,farmersdelight:wild_rice,wet,83.33
+jungle,minecraft:jungle,Rubber tree,myrtrees:rubberwood_leaves,tree,45.45
+jungle,minecraft:jungle,Sugar Cane,minecraft:sugar_cane,wet,1000
+jungle,minecraft:jungle,Tea,farmersrespite:wild_tea_bush,patch,66.67
+jungle,minecraft:jungle,Turnip,veggiesdelight:wild_turnips,patch,0
+jungle,minecraft:jungle,Huge Morel,fungidelight:morel_mushroom_block,tree,0
+jungle,minecraft:jungle,Huge Inky Cap,fungidelight:inky_cap_mushroom_block,tree,0
+swamp,minecraft:swamp,Apple (Vinery tree),vinery:apple_leaves,tree,0
+swamp,minecraft:swamp,Banana,neapolitan:banana_stalk,tree,0
+swamp,minecraft:swamp,Bayberry (tree),fruitsdelight:bayberry_leaves,tree,12.99
+swamp,minecraft:swamp,Beetroot (Sea Beet),farmersdelight:wild_beetroots,patch,0
+swamp,minecraft:swamp,Broccoli,veggiesdelight:wild_broccoli,patch,0
+swamp,minecraft:swamp,Cabbage,farmersdelight:wild_cabbages,patch,0
+swamp,minecraft:swamp,Cantaloupe,fruitsdelight:hamimelon,patch,0
+swamp,minecraft:swamp,Cauliflower,veggiesdelight:wild_cauliflowers,patch,0
+swamp,minecraft:swamp,Cherry (Vinery tree),vinery:cherry_leaves,tree,0
+swamp,minecraft:swamp,Corn,corn_delight:wild_corn,patch,0
+swamp,minecraft:swamp,Cucumbers,vintagedelight:wild_cucumbers,patch,13.33
+swamp,minecraft:swamp,Durian (tree),fruitsdelight:durian_leaves,tree,12.99
+swamp,minecraft:swamp,Fig (tree),fruitsdelight:fig_leaves,tree,0
+swamp,minecraft:swamp,Garlic,veggiesdelight:wild_garlic,patch,0
+swamp,minecraft:swamp,Grapes: taiga red,vinery:taiga_grape_bush_red,patch,0
+swamp,minecraft:swamp,Grapes: taiga white,vinery:taiga_grape_bush_white,patch,0
+swamp,minecraft:swamp,Hawberry (tree),fruitsdelight:hawberry_leaves,tree,0
+swamp,minecraft:swamp,Kiwi (tree),fruitsdelight:kiwi_leaves,tree,0
+swamp,minecraft:swamp,Lemon,fruitsdelight:lemon_tree,patch,0
+swamp,minecraft:swamp,Lychee (tree),fruitsdelight:lychee_leaves,tree,0
+swamp,minecraft:swamp,Mango (tree),fruitsdelight:mango_leaves,tree,0
+swamp,minecraft:swamp,Mangosteen (tree),fruitsdelight:mangosteen_leaves,tree,12.99
+swamp,minecraft:swamp,Mini Cantaloupe,delightful:cantaloupe,patch,0
+swamp,minecraft:swamp,Mini Melon,delightful:mini_melon,patch,0
+swamp,minecraft:swamp,Mint,neapolitan:mint,patch,0
+swamp,minecraft:swamp,Oats,vintagedelight:wild_oats,patch,62.5
+swamp,minecraft:swamp,Onion,farmersdelight:wild_onions,patch,0
+swamp,minecraft:swamp,Orange (tree),fruitsdelight:orange_leaves,tree,0
+swamp,minecraft:swamp,Peach (tree),fruitsdelight:peach_leaves,tree,0
+swamp,minecraft:swamp,Pear (tree),fruitsdelight:pear_leaves,tree,0
+swamp,minecraft:swamp,Persimmon (tree),fruitsdelight:persimmon_leaves,tree,0
+swamp,minecraft:swamp,Rice,farmersdelight:wild_rice,wet,0
+swamp,minecraft:swamp,Rubber tree,myrtrees:rubberwood_leaves,tree,0
+swamp,minecraft:swamp,Sugar Cane,minecraft:sugar_cane,wet,1000
+swamp,minecraft:swamp,Tea,farmersrespite:wild_tea_bush,patch,66.67
+swamp,minecraft:swamp,Turnip,veggiesdelight:wild_turnips,patch,0
+swamp,minecraft:swamp,Huge Morel,fungidelight:morel_mushroom_block,tree,25
+swamp,minecraft:swamp,Huge Inky Cap,fungidelight:inky_cap_mushroom_block,tree,0
+beach,minecraft:beach,Apple (Vinery tree),vinery:apple_leaves,tree,0
+beach,minecraft:beach,Banana,neapolitan:banana_stalk,tree,0
+beach,minecraft:beach,Bayberry (tree),fruitsdelight:bayberry_leaves,tree,0
+beach,minecraft:beach,Beetroot (Sea Beet),farmersdelight:wild_beetroots,patch,33.33
+beach,minecraft:beach,Broccoli,veggiesdelight:wild_broccoli,patch,0
+beach,minecraft:beach,Cabbage,farmersdelight:wild_cabbages,patch,66.67
+beach,minecraft:beach,Cantaloupe,fruitsdelight:hamimelon,patch,0
+beach,minecraft:beach,Cauliflower,veggiesdelight:wild_cauliflowers,patch,0
+beach,minecraft:beach,Cherry (Vinery tree),vinery:cherry_leaves,tree,0
+beach,minecraft:beach,Corn,corn_delight:wild_corn,patch,0
+beach,minecraft:beach,Cucumbers,vintagedelight:wild_cucumbers,patch,0
+beach,minecraft:beach,Durian (tree),fruitsdelight:durian_leaves,tree,0
+beach,minecraft:beach,Fig (tree),fruitsdelight:fig_leaves,tree,0
+beach,minecraft:beach,Garlic,veggiesdelight:wild_garlic,patch,0
+beach,minecraft:beach,Grapes: taiga red,vinery:taiga_grape_bush_red,patch,0
+beach,minecraft:beach,Grapes: taiga white,vinery:taiga_grape_bush_white,patch,0
+beach,minecraft:beach,Hawberry (tree),fruitsdelight:hawberry_leaves,tree,0
+beach,minecraft:beach,Kiwi (tree),fruitsdelight:kiwi_leaves,tree,0
+beach,minecraft:beach,Lemon,fruitsdelight:lemon_tree,patch,0
+beach,minecraft:beach,Lychee (tree),fruitsdelight:lychee_leaves,tree,0
+beach,minecraft:beach,Mango (tree),fruitsdelight:mango_leaves,tree,0
+beach,minecraft:beach,Mangosteen (tree),fruitsdelight:mangosteen_leaves,tree,0
+beach,minecraft:beach,Mini Cantaloupe,delightful:cantaloupe,patch,0
+beach,minecraft:beach,Mini Melon,delightful:mini_melon,patch,0
+beach,minecraft:beach,Mint,neapolitan:mint,patch,0
+beach,minecraft:beach,Oats,vintagedelight:wild_oats,patch,0
+beach,minecraft:beach,Onion,farmersdelight:wild_onions,patch,0
+beach,minecraft:beach,Orange (tree),fruitsdelight:orange_leaves,tree,0
+beach,minecraft:beach,Peach (tree),fruitsdelight:peach_leaves,tree,0
+beach,minecraft:beach,Pear (tree),fruitsdelight:pear_leaves,tree,0
+beach,minecraft:beach,Persimmon (tree),fruitsdelight:persimmon_leaves,tree,0
+beach,minecraft:beach,Rice,farmersdelight:wild_rice,wet,83.33
+beach,minecraft:beach,Rubber tree,myrtrees:rubberwood_leaves,tree,0
+beach,minecraft:beach,Sugar Cane,minecraft:sugar_cane,wet,1000
+beach,minecraft:beach,Tea,farmersrespite:wild_tea_bush,patch,0
+beach,minecraft:beach,Turnip,veggiesdelight:wild_turnips,patch,33.33
+beach,minecraft:beach,Huge Morel,fungidelight:morel_mushroom_block,tree,0
+beach,minecraft:beach,Huge Inky Cap,fungidelight:inky_cap_mushroom_block,tree,0
+savanna,minecraft:savanna,Apple (Vinery tree),vinery:apple_leaves,tree,0
+savanna,minecraft:savanna,Banana,neapolitan:banana_stalk,tree,0
+savanna,minecraft:savanna,Bayberry (tree),fruitsdelight:bayberry_leaves,tree,0
+savanna,minecraft:savanna,Beetroot (Sea Beet),farmersdelight:wild_beetroots,patch,0
+savanna,minecraft:savanna,Broccoli,veggiesdelight:wild_broccoli,patch,0
+savanna,minecraft:savanna,Cabbage,farmersdelight:wild_cabbages,patch,0
+savanna,minecraft:savanna,Cantaloupe,fruitsdelight:hamimelon,patch,0
+savanna,minecraft:savanna,Cauliflower,veggiesdelight:wild_cauliflowers,patch,0
+savanna,minecraft:savanna,Cherry (Vinery tree),vinery:cherry_leaves,tree,0
+savanna,minecraft:savanna,Corn,corn_delight:wild_corn,patch,125
+savanna,minecraft:savanna,Cucumbers,vintagedelight:wild_cucumbers,patch,0
+savanna,minecraft:savanna,Durian (tree),fruitsdelight:durian_leaves,tree,0
+savanna,minecraft:savanna,Fig (tree),fruitsdelight:fig_leaves,tree,0
+savanna,minecraft:savanna,Garlic,veggiesdelight:wild_garlic,patch,0
+savanna,minecraft:savanna,Grapes: taiga red,vinery:taiga_grape_bush_red,patch,0
+savanna,minecraft:savanna,Grapes: taiga white,vinery:taiga_grape_bush_white,patch,0
+savanna,minecraft:savanna,Hawberry (tree),fruitsdelight:hawberry_leaves,tree,0
+savanna,minecraft:savanna,Kiwi (tree),fruitsdelight:kiwi_leaves,tree,0
+savanna,minecraft:savanna,Lemon,fruitsdelight:lemon_tree,patch,0
+savanna,minecraft:savanna,Lychee (tree),fruitsdelight:lychee_leaves,tree,0
+savanna,minecraft:savanna,Mango (tree),fruitsdelight:mango_leaves,tree,0
+savanna,minecraft:savanna,Mangosteen (tree),fruitsdelight:mangosteen_leaves,tree,0
+savanna,minecraft:savanna,Mini Cantaloupe,delightful:cantaloupe,patch,0
+savanna,minecraft:savanna,Mini Melon,delightful:mini_melon,patch,0
+savanna,minecraft:savanna,Mint,neapolitan:mint,patch,0
+savanna,minecraft:savanna,Oats,vintagedelight:wild_oats,patch,0
+savanna,minecraft:savanna,Onion,farmersdelight:wild_onions,patch,0
+savanna,minecraft:savanna,Orange (tree),fruitsdelight:orange_leaves,tree,0
+savanna,minecraft:savanna,Peach (tree),fruitsdelight:peach_leaves,tree,0
+savanna,minecraft:savanna,Pear (tree),fruitsdelight:pear_leaves,tree,0
+savanna,minecraft:savanna,Persimmon (tree),fruitsdelight:persimmon_leaves,tree,0
+savanna,minecraft:savanna,Rice,farmersdelight:wild_rice,wet,0
+savanna,minecraft:savanna,Rubber tree,myrtrees:rubberwood_leaves,tree,0
+savanna,minecraft:savanna,Tea,farmersrespite:wild_tea_bush,patch,0
+savanna,minecraft:savanna,Turnip,veggiesdelight:wild_turnips,patch,0
+savanna,minecraft:savanna,Huge Morel,fungidelight:morel_mushroom_block,tree,0
+savanna,minecraft:savanna,Huge Inky Cap,fungidelight:inky_cap_mushroom_block,tree,0
+desert,minecraft:desert,Apple (Vinery tree),vinery:apple_leaves,tree,0
+desert,minecraft:desert,Banana,neapolitan:banana_stalk,tree,0
+desert,minecraft:desert,Bayberry (tree),fruitsdelight:bayberry_leaves,tree,0
+desert,minecraft:desert,Beetroot (Sea Beet),farmersdelight:wild_beetroots,patch,0
+desert,minecraft:desert,Broccoli,veggiesdelight:wild_broccoli,patch,0
+desert,minecraft:desert,Cabbage,farmersdelight:wild_cabbages,patch,0
+desert,minecraft:desert,Cantaloupe,fruitsdelight:hamimelon,patch,43.48
+desert,minecraft:desert,Cauliflower,veggiesdelight:wild_cauliflowers,patch,0
+desert,minecraft:desert,Cherry (Vinery tree),vinery:cherry_leaves,tree,0
+desert,minecraft:desert,Corn,corn_delight:wild_corn,patch,0
+desert,minecraft:desert,Cucumbers,vintagedelight:wild_cucumbers,patch,0
+desert,minecraft:desert,Durian (tree),fruitsdelight:durian_leaves,tree,0
+desert,minecraft:desert,Fig (tree),fruitsdelight:fig_leaves,tree,0
+desert,minecraft:desert,Garlic,veggiesdelight:wild_garlic,patch,0
+desert,minecraft:desert,Grapes: taiga red,vinery:taiga_grape_bush_red,patch,0
+desert,minecraft:desert,Grapes: taiga white,vinery:taiga_grape_bush_white,patch,0
+desert,minecraft:desert,Hawberry (tree),fruitsdelight:hawberry_leaves,tree,0
+desert,minecraft:desert,Kiwi (tree),fruitsdelight:kiwi_leaves,tree,0
+desert,minecraft:desert,Lemon,fruitsdelight:lemon_tree,patch,0
+desert,minecraft:desert,Lychee (tree),fruitsdelight:lychee_leaves,tree,0
+desert,minecraft:desert,Mango (tree),fruitsdelight:mango_leaves,tree,0
+desert,minecraft:desert,Mangosteen (tree),fruitsdelight:mangosteen_leaves,tree,0
+desert,minecraft:desert,Mini Cantaloupe,delightful:cantaloupe,patch,14.08
+desert,minecraft:desert,Mini Melon,delightful:mini_melon,patch,0
+desert,minecraft:desert,Mint,neapolitan:mint,patch,0
+desert,minecraft:desert,Oats,vintagedelight:wild_oats,patch,0
+desert,minecraft:desert,Onion,farmersdelight:wild_onions,patch,0
+desert,minecraft:desert,Orange (tree),fruitsdelight:orange_leaves,tree,0
+desert,minecraft:desert,Peach (tree),fruitsdelight:peach_leaves,tree,0
+desert,minecraft:desert,Pear (tree),fruitsdelight:pear_leaves,tree,0
+desert,minecraft:desert,Persimmon (tree),fruitsdelight:persimmon_leaves,tree,0
+desert,minecraft:desert,Rice,farmersdelight:wild_rice,wet,0
+desert,minecraft:desert,Rubber tree,myrtrees:rubberwood_leaves,tree,0
+desert,minecraft:desert,Tea,farmersrespite:wild_tea_bush,patch,0
+desert,minecraft:desert,Turnip,veggiesdelight:wild_turnips,patch,0
+desert,minecraft:desert,Cactus,minecraft:cactus,patch,166.7
+desert,minecraft:desert,Huge Morel,fungidelight:morel_mushroom_block,tree,0
+desert,minecraft:desert,Huge Inky Cap,fungidelight:inky_cap_mushroom_block,tree,0
+grove,minecraft:grove,Apple (Vinery tree),vinery:apple_leaves,tree,0
+grove,minecraft:grove,Banana,neapolitan:banana_stalk,tree,0
+grove,minecraft:grove,Bayberry (tree),fruitsdelight:bayberry_leaves,tree,0
+grove,minecraft:grove,Beetroot (Sea Beet),farmersdelight:wild_beetroots,patch,0
+grove,minecraft:grove,Broccoli,veggiesdelight:wild_broccoli,patch,0
+grove,minecraft:grove,Cabbage,farmersdelight:wild_cabbages,patch,0
+grove,minecraft:grove,Cantaloupe,fruitsdelight:hamimelon,patch,0
+grove,minecraft:grove,Cauliflower,veggiesdelight:wild_cauliflowers,patch,0
+grove,minecraft:grove,Cherry (Vinery tree),vinery:cherry_leaves,tree,100
+grove,minecraft:grove,Corn,corn_delight:wild_corn,patch,0
+grove,minecraft:grove,Cucumbers,vintagedelight:wild_cucumbers,patch,0
+grove,minecraft:grove,Durian (tree),fruitsdelight:durian_leaves,tree,0
+grove,minecraft:grove,Fig (tree),fruitsdelight:fig_leaves,tree,0
+grove,minecraft:grove,Garlic,veggiesdelight:wild_garlic,patch,0
+grove,minecraft:grove,Grapes: taiga red,vinery:taiga_grape_bush_red,patch,0
+grove,minecraft:grove,Grapes: taiga white,vinery:taiga_grape_bush_white,patch,0
+grove,minecraft:grove,Hawberry (tree),fruitsdelight:hawberry_leaves,tree,0
+grove,minecraft:grove,Kiwi (tree),fruitsdelight:kiwi_leaves,tree,0
+grove,minecraft:grove,Lemon,fruitsdelight:lemon_tree,patch,0
+grove,minecraft:grove,Lychee (tree),fruitsdelight:lychee_leaves,tree,0
+grove,minecraft:grove,Mango (tree),fruitsdelight:mango_leaves,tree,0
+grove,minecraft:grove,Mangosteen (tree),fruitsdelight:mangosteen_leaves,tree,0
+grove,minecraft:grove,Mini Cantaloupe,delightful:cantaloupe,patch,0
+grove,minecraft:grove,Mini Melon,delightful:mini_melon,patch,0
+grove,minecraft:grove,Mint,neapolitan:mint,patch,16.13
+grove,minecraft:grove,Oats,vintagedelight:wild_oats,patch,0
+grove,minecraft:grove,Onion,farmersdelight:wild_onions,patch,0
+grove,minecraft:grove,Orange (tree),fruitsdelight:orange_leaves,tree,0
+grove,minecraft:grove,Peach (tree),fruitsdelight:peach_leaves,tree,0
+grove,minecraft:grove,Pear (tree),fruitsdelight:pear_leaves,tree,0
+grove,minecraft:grove,Persimmon (tree),fruitsdelight:persimmon_leaves,tree,12.99
+grove,minecraft:grove,Rice,farmersdelight:wild_rice,wet,0
+grove,minecraft:grove,Rubber tree,myrtrees:rubberwood_leaves,tree,0
+grove,minecraft:grove,Tea,farmersrespite:wild_tea_bush,patch,0
+grove,minecraft:grove,Turnip,veggiesdelight:wild_turnips,patch,0
+grove,minecraft:grove,Huge Morel,fungidelight:morel_mushroom_block,tree,0
+grove,minecraft:grove,Huge Inky Cap,fungidelight:inky_cap_mushroom_block,tree,0
+dark_forest,minecraft:dark_forest,Apple (Vinery tree),vinery:apple_leaves,tree,0
+dark_forest,minecraft:dark_forest,Banana,neapolitan:banana_stalk,tree,0
+dark_forest,minecraft:dark_forest,Bayberry (tree),fruitsdelight:bayberry_leaves,tree,0
+dark_forest,minecraft:dark_forest,Beetroot (Sea Beet),farmersdelight:wild_beetroots,patch,0
+dark_forest,minecraft:dark_forest,Broccoli,veggiesdelight:wild_broccoli,patch,20
+dark_forest,minecraft:dark_forest,Cabbage,farmersdelight:wild_cabbages,patch,8
+dark_forest,minecraft:dark_forest,Cantaloupe,fruitsdelight:hamimelon,patch,0
+dark_forest,minecraft:dark_forest,Cauliflower,veggiesdelight:wild_cauliflowers,patch,20
+dark_forest,minecraft:dark_forest,Cherry (Vinery tree),vinery:cherry_leaves,tree,0
+dark_forest,minecraft:dark_forest,Corn,corn_delight:wild_corn,patch,0
+dark_forest,minecraft:dark_forest,Cucumbers,vintagedelight:wild_cucumbers,patch,13.33
+dark_forest,minecraft:dark_forest,Durian (tree),fruitsdelight:durian_leaves,tree,0
+dark_forest,minecraft:dark_forest,Fig (tree),fruitsdelight:fig_leaves,tree,0
+dark_forest,minecraft:dark_forest,Garlic,veggiesdelight:wild_garlic,patch,10
+dark_forest,minecraft:dark_forest,Grapes: taiga red,vinery:taiga_grape_bush_red,patch,0
+dark_forest,minecraft:dark_forest,Grapes: taiga white,vinery:taiga_grape_bush_white,patch,0
+dark_forest,minecraft:dark_forest,Hawberry (tree),fruitsdelight:hawberry_leaves,tree,0
+dark_forest,minecraft:dark_forest,Kiwi (tree),fruitsdelight:kiwi_leaves,tree,0
+dark_forest,minecraft:dark_forest,Lemon,fruitsdelight:lemon_tree,patch,0
+dark_forest,minecraft:dark_forest,Lychee (tree),fruitsdelight:lychee_leaves,tree,0
+dark_forest,minecraft:dark_forest,Mango (tree),fruitsdelight:mango_leaves,tree,0
+dark_forest,minecraft:dark_forest,Mangosteen (tree),fruitsdelight:mangosteen_leaves,tree,0
+dark_forest,minecraft:dark_forest,Mini Cantaloupe,delightful:cantaloupe,patch,0
+dark_forest,minecraft:dark_forest,Mini Melon,delightful:mini_melon,patch,0
+dark_forest,minecraft:dark_forest,Mint,neapolitan:mint,patch,0
+dark_forest,minecraft:dark_forest,Oats,vintagedelight:wild_oats,patch,62.5
+dark_forest,minecraft:dark_forest,Onion,farmersdelight:wild_onions,patch,10
+dark_forest,minecraft:dark_forest,Orange (tree),fruitsdelight:orange_leaves,tree,0
+dark_forest,minecraft:dark_forest,Peach (tree),fruitsdelight:peach_leaves,tree,0
+dark_forest,minecraft:dark_forest,Pear (tree),fruitsdelight:pear_leaves,tree,0
+dark_forest,minecraft:dark_forest,Persimmon (tree),fruitsdelight:persimmon_leaves,tree,0
+dark_forest,minecraft:dark_forest,Rice,farmersdelight:wild_rice,wet,0
+dark_forest,minecraft:dark_forest,Rubber tree,myrtrees:rubberwood_leaves,tree,0
+dark_forest,minecraft:dark_forest,Tea,farmersrespite:wild_tea_bush,patch,66.67
+dark_forest,minecraft:dark_forest,Turnip,veggiesdelight:wild_turnips,patch,0
+dark_forest,minecraft:dark_forest,Huge Morel,fungidelight:morel_mushroom_block,tree,25
+dark_forest,minecraft:dark_forest,Huge Inky Cap,fungidelight:inky_cap_mushroom_block,tree,25
+mushroom_fields,minecraft:mushroom_fields,Apple (Vinery tree),vinery:apple_leaves,tree,0
+mushroom_fields,minecraft:mushroom_fields,Banana,neapolitan:banana_stalk,tree,0
+mushroom_fields,minecraft:mushroom_fields,Bayberry (tree),fruitsdelight:bayberry_leaves,tree,0
+mushroom_fields,minecraft:mushroom_fields,Beetroot (Sea Beet),farmersdelight:wild_beetroots,patch,0
+mushroom_fields,minecraft:mushroom_fields,Broccoli,veggiesdelight:wild_broccoli,patch,0
+mushroom_fields,minecraft:mushroom_fields,Cabbage,farmersdelight:wild_cabbages,patch,0
+mushroom_fields,minecraft:mushroom_fields,Cantaloupe,fruitsdelight:hamimelon,patch,0
+mushroom_fields,minecraft:mushroom_fields,Cauliflower,veggiesdelight:wild_cauliflowers,patch,0
+mushroom_fields,minecraft:mushroom_fields,Cherry (Vinery tree),vinery:cherry_leaves,tree,0
+mushroom_fields,minecraft:mushroom_fields,Corn,corn_delight:wild_corn,patch,0
+mushroom_fields,minecraft:mushroom_fields,Cucumbers,vintagedelight:wild_cucumbers,patch,0
+mushroom_fields,minecraft:mushroom_fields,Durian (tree),fruitsdelight:durian_leaves,tree,0
+mushroom_fields,minecraft:mushroom_fields,Fig (tree),fruitsdelight:fig_leaves,tree,0
+mushroom_fields,minecraft:mushroom_fields,Garlic,veggiesdelight:wild_garlic,patch,0
+mushroom_fields,minecraft:mushroom_fields,Grapes: taiga red,vinery:taiga_grape_bush_red,patch,0
+mushroom_fields,minecraft:mushroom_fields,Grapes: taiga white,vinery:taiga_grape_bush_white,patch,0
+mushroom_fields,minecraft:mushroom_fields,Hawberry (tree),fruitsdelight:hawberry_leaves,tree,0
+mushroom_fields,minecraft:mushroom_fields,Kiwi (tree),fruitsdelight:kiwi_leaves,tree,0
+mushroom_fields,minecraft:mushroom_fields,Lemon,fruitsdelight:lemon_tree,patch,0
+mushroom_fields,minecraft:mushroom_fields,Lychee (tree),fruitsdelight:lychee_leaves,tree,0
+mushroom_fields,minecraft:mushroom_fields,Mango (tree),fruitsdelight:mango_leaves,tree,0
+mushroom_fields,minecraft:mushroom_fields,Mangosteen (tree),fruitsdelight:mangosteen_leaves,tree,0
+mushroom_fields,minecraft:mushroom_fields,Mini Cantaloupe,delightful:cantaloupe,patch,0
+mushroom_fields,minecraft:mushroom_fields,Mini Melon,delightful:mini_melon,patch,0
+mushroom_fields,minecraft:mushroom_fields,Mint,neapolitan:mint,patch,0
+mushroom_fields,minecraft:mushroom_fields,Oats,vintagedelight:wild_oats,patch,0
+mushroom_fields,minecraft:mushroom_fields,Onion,farmersdelight:wild_onions,patch,0
+mushroom_fields,minecraft:mushroom_fields,Orange (tree),fruitsdelight:orange_leaves,tree,0
+mushroom_fields,minecraft:mushroom_fields,Peach (tree),fruitsdelight:peach_leaves,tree,0
+mushroom_fields,minecraft:mushroom_fields,Pear (tree),fruitsdelight:pear_leaves,tree,0
+mushroom_fields,minecraft:mushroom_fields,Persimmon (tree),fruitsdelight:persimmon_leaves,tree,0
+mushroom_fields,minecraft:mushroom_fields,Rice,farmersdelight:wild_rice,wet,0
+mushroom_fields,minecraft:mushroom_fields,Rubber tree,myrtrees:rubberwood_leaves,tree,0
+mushroom_fields,minecraft:mushroom_fields,Tea,farmersrespite:wild_tea_bush,patch,0
+mushroom_fields,minecraft:mushroom_fields,Turnip,veggiesdelight:wild_turnips,patch,0
+mushroom_fields,minecraft:mushroom_fields,Huge Morel,fungidelight:morel_mushroom_block,tree,25
+mushroom_fields,minecraft:mushroom_fields,Huge Inky Cap,fungidelight:inky_cap_mushroom_block,tree,25
+snowy_plains,minecraft:snowy_plains,Apple (Vinery tree),vinery:apple_leaves,tree,0
+snowy_plains,minecraft:snowy_plains,Banana,neapolitan:banana_stalk,tree,0
+snowy_plains,minecraft:snowy_plains,Bayberry (tree),fruitsdelight:bayberry_leaves,tree,0
+snowy_plains,minecraft:snowy_plains,Beetroot (Sea Beet),farmersdelight:wild_beetroots,patch,0
+snowy_plains,minecraft:snowy_plains,Broccoli,veggiesdelight:wild_broccoli,patch,0
+snowy_plains,minecraft:snowy_plains,Cabbage,farmersdelight:wild_cabbages,patch,0
+snowy_plains,minecraft:snowy_plains,Cantaloupe,fruitsdelight:hamimelon,patch,0
+snowy_plains,minecraft:snowy_plains,Cauliflower,veggiesdelight:wild_cauliflowers,patch,0
+snowy_plains,minecraft:snowy_plains,Cherry (Vinery tree),vinery:cherry_leaves,tree,0
+snowy_plains,minecraft:snowy_plains,Corn,corn_delight:wild_corn,patch,0
+snowy_plains,minecraft:snowy_plains,Cucumbers,vintagedelight:wild_cucumbers,patch,0
+snowy_plains,minecraft:snowy_plains,Durian (tree),fruitsdelight:durian_leaves,tree,0
+snowy_plains,minecraft:snowy_plains,Fig (tree),fruitsdelight:fig_leaves,tree,0
+snowy_plains,minecraft:snowy_plains,Garlic,veggiesdelight:wild_garlic,patch,0
+snowy_plains,minecraft:snowy_plains,Grapes: taiga red,vinery:taiga_grape_bush_red,patch,0
+snowy_plains,minecraft:snowy_plains,Grapes: taiga white,vinery:taiga_grape_bush_white,patch,0
+snowy_plains,minecraft:snowy_plains,Hawberry (tree),fruitsdelight:hawberry_leaves,tree,0
+snowy_plains,minecraft:snowy_plains,Kiwi (tree),fruitsdelight:kiwi_leaves,tree,0
+snowy_plains,minecraft:snowy_plains,Lemon,fruitsdelight:lemon_tree,patch,0
+snowy_plains,minecraft:snowy_plains,Lychee (tree),fruitsdelight:lychee_leaves,tree,0
+snowy_plains,minecraft:snowy_plains,Mango (tree),fruitsdelight:mango_leaves,tree,0
+snowy_plains,minecraft:snowy_plains,Mangosteen (tree),fruitsdelight:mangosteen_leaves,tree,0
+snowy_plains,minecraft:snowy_plains,Mini Cantaloupe,delightful:cantaloupe,patch,0
+snowy_plains,minecraft:snowy_plains,Mini Melon,delightful:mini_melon,patch,0
+snowy_plains,minecraft:snowy_plains,Mint,neapolitan:mint,patch,0
+snowy_plains,minecraft:snowy_plains,Oats,vintagedelight:wild_oats,patch,0
+snowy_plains,minecraft:snowy_plains,Onion,farmersdelight:wild_onions,patch,0
+snowy_plains,minecraft:snowy_plains,Orange (tree),fruitsdelight:orange_leaves,tree,0
+snowy_plains,minecraft:snowy_plains,Peach (tree),fruitsdelight:peach_leaves,tree,0
+snowy_plains,minecraft:snowy_plains,Pear (tree),fruitsdelight:pear_leaves,tree,0
+snowy_plains,minecraft:snowy_plains,Persimmon (tree),fruitsdelight:persimmon_leaves,tree,0
+snowy_plains,minecraft:snowy_plains,Rice,farmersdelight:wild_rice,wet,0
+snowy_plains,minecraft:snowy_plains,Rubber tree,myrtrees:rubberwood_leaves,tree,0
+snowy_plains,minecraft:snowy_plains,Tea,farmersrespite:wild_tea_bush,patch,0
+snowy_plains,minecraft:snowy_plains,Turnip,veggiesdelight:wild_turnips,patch,0
+snowy_plains,minecraft:snowy_plains,Huge Morel,fungidelight:morel_mushroom_block,tree,0
+snowy_plains,minecraft:snowy_plains,Huge Inky Cap,fungidelight:inky_cap_mushroom_block,tree,0
+snowy_taiga,minecraft:snowy_taiga,Apple (Vinery tree),vinery:apple_leaves,tree,0
+snowy_taiga,minecraft:snowy_taiga,Banana,neapolitan:banana_stalk,tree,0
+snowy_taiga,minecraft:snowy_taiga,Bayberry (tree),fruitsdelight:bayberry_leaves,tree,0
+snowy_taiga,minecraft:snowy_taiga,Beetroot (Sea Beet),farmersdelight:wild_beetroots,patch,0
+snowy_taiga,minecraft:snowy_taiga,Broccoli,veggiesdelight:wild_broccoli,patch,0
+snowy_taiga,minecraft:snowy_taiga,Cabbage,farmersdelight:wild_cabbages,patch,0
+snowy_taiga,minecraft:snowy_taiga,Cantaloupe,fruitsdelight:hamimelon,patch,0
+snowy_taiga,minecraft:snowy_taiga,Cauliflower,veggiesdelight:wild_cauliflowers,patch,0
+snowy_taiga,minecraft:snowy_taiga,Cherry (Vinery tree),vinery:cherry_leaves,tree,0
+snowy_taiga,minecraft:snowy_taiga,Corn,corn_delight:wild_corn,patch,0
+snowy_taiga,minecraft:snowy_taiga,Cucumbers,vintagedelight:wild_cucumbers,patch,0
+snowy_taiga,minecraft:snowy_taiga,Durian (tree),fruitsdelight:durian_leaves,tree,0
+snowy_taiga,minecraft:snowy_taiga,Fig (tree),fruitsdelight:fig_leaves,tree,0
+snowy_taiga,minecraft:snowy_taiga,Garlic,veggiesdelight:wild_garlic,patch,0
+snowy_taiga,minecraft:snowy_taiga,Grapes: taiga red,vinery:taiga_grape_bush_red,patch,0
+snowy_taiga,minecraft:snowy_taiga,Grapes: taiga white,vinery:taiga_grape_bush_white,patch,0
+snowy_taiga,minecraft:snowy_taiga,Hawberry (tree),fruitsdelight:hawberry_leaves,tree,0
+snowy_taiga,minecraft:snowy_taiga,Kiwi (tree),fruitsdelight:kiwi_leaves,tree,0
+snowy_taiga,minecraft:snowy_taiga,Lemon,fruitsdelight:lemon_tree,patch,0
+snowy_taiga,minecraft:snowy_taiga,Lychee (tree),fruitsdelight:lychee_leaves,tree,0
+snowy_taiga,minecraft:snowy_taiga,Mango (tree),fruitsdelight:mango_leaves,tree,0
+snowy_taiga,minecraft:snowy_taiga,Mangosteen (tree),fruitsdelight:mangosteen_leaves,tree,0
+snowy_taiga,minecraft:snowy_taiga,Mini Cantaloupe,delightful:cantaloupe,patch,0
+snowy_taiga,minecraft:snowy_taiga,Mini Melon,delightful:mini_melon,patch,0
+snowy_taiga,minecraft:snowy_taiga,Mint,neapolitan:mint,patch,0
+snowy_taiga,minecraft:snowy_taiga,Oats,vintagedelight:wild_oats,patch,0
+snowy_taiga,minecraft:snowy_taiga,Onion,farmersdelight:wild_onions,patch,0
+snowy_taiga,minecraft:snowy_taiga,Orange (tree),fruitsdelight:orange_leaves,tree,0
+snowy_taiga,minecraft:snowy_taiga,Peach (tree),fruitsdelight:peach_leaves,tree,0
+snowy_taiga,minecraft:snowy_taiga,Pear (tree),fruitsdelight:pear_leaves,tree,0
+snowy_taiga,minecraft:snowy_taiga,Persimmon (tree),fruitsdelight:persimmon_leaves,tree,12.99
+snowy_taiga,minecraft:snowy_taiga,Rice,farmersdelight:wild_rice,wet,0
+snowy_taiga,minecraft:snowy_taiga,Rubber tree,myrtrees:rubberwood_leaves,tree,0
+snowy_taiga,minecraft:snowy_taiga,Tea,farmersrespite:wild_tea_bush,patch,0
+snowy_taiga,minecraft:snowy_taiga,Turnip,veggiesdelight:wild_turnips,patch,0
+snowy_taiga,minecraft:snowy_taiga,Huge Morel,fungidelight:morel_mushroom_block,tree,0
+snowy_taiga,minecraft:snowy_taiga,Huge Inky Cap,fungidelight:inky_cap_mushroom_block,tree,0
+frozen_river,minecraft:frozen_river,Apple (Vinery tree),vinery:apple_leaves,tree,0
+frozen_river,minecraft:frozen_river,Banana,neapolitan:banana_stalk,tree,0
+frozen_river,minecraft:frozen_river,Bayberry (tree),fruitsdelight:bayberry_leaves,tree,0
+frozen_river,minecraft:frozen_river,Beetroot (Sea Beet),farmersdelight:wild_beetroots,patch,0
+frozen_river,minecraft:frozen_river,Broccoli,veggiesdelight:wild_broccoli,patch,0
+frozen_river,minecraft:frozen_river,Cabbage,farmersdelight:wild_cabbages,patch,0
+frozen_river,minecraft:frozen_river,Cantaloupe,fruitsdelight:hamimelon,patch,0
+frozen_river,minecraft:frozen_river,Cauliflower,veggiesdelight:wild_cauliflowers,patch,0
+frozen_river,minecraft:frozen_river,Cherry (Vinery tree),vinery:cherry_leaves,tree,0
+frozen_river,minecraft:frozen_river,Corn,corn_delight:wild_corn,patch,0
+frozen_river,minecraft:frozen_river,Cucumbers,vintagedelight:wild_cucumbers,patch,0
+frozen_river,minecraft:frozen_river,Durian (tree),fruitsdelight:durian_leaves,tree,0
+frozen_river,minecraft:frozen_river,Fig (tree),fruitsdelight:fig_leaves,tree,0
+frozen_river,minecraft:frozen_river,Garlic,veggiesdelight:wild_garlic,patch,0
+frozen_river,minecraft:frozen_river,Grapes: taiga red,vinery:taiga_grape_bush_red,patch,0
+frozen_river,minecraft:frozen_river,Grapes: taiga white,vinery:taiga_grape_bush_white,patch,0
+frozen_river,minecraft:frozen_river,Hawberry (tree),fruitsdelight:hawberry_leaves,tree,0
+frozen_river,minecraft:frozen_river,Kiwi (tree),fruitsdelight:kiwi_leaves,tree,0
+frozen_river,minecraft:frozen_river,Lemon,fruitsdelight:lemon_tree,patch,0
+frozen_river,minecraft:frozen_river,Lychee (tree),fruitsdelight:lychee_leaves,tree,0
+frozen_river,minecraft:frozen_river,Mango (tree),fruitsdelight:mango_leaves,tree,0
+frozen_river,minecraft:frozen_river,Mangosteen (tree),fruitsdelight:mangosteen_leaves,tree,0
+frozen_river,minecraft:frozen_river,Mini Cantaloupe,delightful:cantaloupe,patch,0
+frozen_river,minecraft:frozen_river,Mini Melon,delightful:mini_melon,patch,0
+frozen_river,minecraft:frozen_river,Mint,neapolitan:mint,patch,0
+frozen_river,minecraft:frozen_river,Oats,vintagedelight:wild_oats,patch,0
+frozen_river,minecraft:frozen_river,Onion,farmersdelight:wild_onions,patch,0
+frozen_river,minecraft:frozen_river,Orange (tree),fruitsdelight:orange_leaves,tree,0
+frozen_river,minecraft:frozen_river,Peach (tree),fruitsdelight:peach_leaves,tree,0
+frozen_river,minecraft:frozen_river,Pear (tree),fruitsdelight:pear_leaves,tree,0
+frozen_river,minecraft:frozen_river,Persimmon (tree),fruitsdelight:persimmon_leaves,tree,0
+frozen_river,minecraft:frozen_river,Rice,farmersdelight:wild_rice,wet,0
+frozen_river,minecraft:frozen_river,Rubber tree,myrtrees:rubberwood_leaves,tree,0
+frozen_river,minecraft:frozen_river,Tea,farmersrespite:wild_tea_bush,patch,0
+frozen_river,minecraft:frozen_river,Turnip,veggiesdelight:wild_turnips,patch,0
+frozen_river,minecraft:frozen_river,Huge Morel,fungidelight:morel_mushroom_block,tree,0
+frozen_river,minecraft:frozen_river,Huge Inky Cap,fungidelight:inky_cap_mushroom_block,tree,0
+snowy_badlands,terralith:snowy_badlands,Apple (Vinery tree),vinery:apple_leaves,tree,0
+snowy_badlands,terralith:snowy_badlands,Banana,neapolitan:banana_stalk,tree,0
+snowy_badlands,terralith:snowy_badlands,Bayberry (tree),fruitsdelight:bayberry_leaves,tree,0
+snowy_badlands,terralith:snowy_badlands,Beetroot (Sea Beet),farmersdelight:wild_beetroots,patch,0
+snowy_badlands,terralith:snowy_badlands,Broccoli,veggiesdelight:wild_broccoli,patch,0
+snowy_badlands,terralith:snowy_badlands,Cabbage,farmersdelight:wild_cabbages,patch,0
+snowy_badlands,terralith:snowy_badlands,Cantaloupe,fruitsdelight:hamimelon,patch,0
+snowy_badlands,terralith:snowy_badlands,Cauliflower,veggiesdelight:wild_cauliflowers,patch,0
+snowy_badlands,terralith:snowy_badlands,Cherry (Vinery tree),vinery:cherry_leaves,tree,0
+snowy_badlands,terralith:snowy_badlands,Corn,corn_delight:wild_corn,patch,0
+snowy_badlands,terralith:snowy_badlands,Cucumbers,vintagedelight:wild_cucumbers,patch,0
+snowy_badlands,terralith:snowy_badlands,Durian (tree),fruitsdelight:durian_leaves,tree,0
+snowy_badlands,terralith:snowy_badlands,Fig (tree),fruitsdelight:fig_leaves,tree,0
+snowy_badlands,terralith:snowy_badlands,Garlic,veggiesdelight:wild_garlic,patch,0
+snowy_badlands,terralith:snowy_badlands,Grapes: taiga red,vinery:taiga_grape_bush_red,patch,0
+snowy_badlands,terralith:snowy_badlands,Grapes: taiga white,vinery:taiga_grape_bush_white,patch,0
+snowy_badlands,terralith:snowy_badlands,Hawberry (tree),fruitsdelight:hawberry_leaves,tree,0
+snowy_badlands,terralith:snowy_badlands,Kiwi (tree),fruitsdelight:kiwi_leaves,tree,0
+snowy_badlands,terralith:snowy_badlands,Lemon,fruitsdelight:lemon_tree,patch,0
+snowy_badlands,terralith:snowy_badlands,Lychee (tree),fruitsdelight:lychee_leaves,tree,0
+snowy_badlands,terralith:snowy_badlands,Mango (tree),fruitsdelight:mango_leaves,tree,0
+snowy_badlands,terralith:snowy_badlands,Mangosteen (tree),fruitsdelight:mangosteen_leaves,tree,0
+snowy_badlands,terralith:snowy_badlands,Mini Cantaloupe,delightful:cantaloupe,patch,0
+snowy_badlands,terralith:snowy_badlands,Mini Melon,delightful:mini_melon,patch,0
+snowy_badlands,terralith:snowy_badlands,Mint,neapolitan:mint,patch,0
+snowy_badlands,terralith:snowy_badlands,Oats,vintagedelight:wild_oats,patch,0
+snowy_badlands,terralith:snowy_badlands,Onion,farmersdelight:wild_onions,patch,0
+snowy_badlands,terralith:snowy_badlands,Orange (tree),fruitsdelight:orange_leaves,tree,0
+snowy_badlands,terralith:snowy_badlands,Peach (tree),fruitsdelight:peach_leaves,tree,0
+snowy_badlands,terralith:snowy_badlands,Pear (tree),fruitsdelight:pear_leaves,tree,0
+snowy_badlands,terralith:snowy_badlands,Persimmon (tree),fruitsdelight:persimmon_leaves,tree,0
+snowy_badlands,terralith:snowy_badlands,Rice,farmersdelight:wild_rice,wet,0
+snowy_badlands,terralith:snowy_badlands,Rubber tree,myrtrees:rubberwood_leaves,tree,0
+snowy_badlands,terralith:snowy_badlands,Tea,farmersrespite:wild_tea_bush,patch,0
+snowy_badlands,terralith:snowy_badlands,Turnip,veggiesdelight:wild_turnips,patch,0
+snowy_badlands,terralith:snowy_badlands,Cactus,minecraft:cactus,patch,0
+snowy_badlands,terralith:snowy_badlands,Huge Morel,fungidelight:morel_mushroom_block,tree,0
+snowy_badlands,terralith:snowy_badlands,Huge Inky Cap,fungidelight:inky_cap_mushroom_block,tree,0

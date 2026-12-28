@@ -15,6 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.vehicle.ContainerEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -70,6 +71,8 @@ public final class ItemMerges {
 	/** Chunk NBT and player persistent data key: the fingerprint of the merge list the chunk or player was last rewritten with. */
 	static final String STAMP = "creativecommon:swap_merges";
 	private static final int CHUNKS_PER_TICK = 32;
+	/** Time cap per server tick; the rest of the queue waits for the next tick. */
+	private static final long TICK_BUDGET_NANOS = 2_000_000L;
 
 	private static volatile Map<Item, Item> pairs;
 	private static volatile Map<String, String> idPairs = Map.of();
@@ -259,6 +262,9 @@ public final class ItemMerges {
 		Level level = be.getLevel();
 		if (level == null || be.isRemoved()) return 0;
 		Predicate<ItemStack> sink = toGround(level, be.getBlockPos());
+		// Loot not rolled yet: getItem would roll it with no opener (and explorer maps search for a structure on the
+		// server thread). It is checked when opened (onContainerOpen) or on a later load (performance-and-server #19)
+		if (be instanceof LootTableHolder r && r.creativecommon$lootTable() != null) return 0;
 		int n = 0;
 		try {
 			if (be instanceof Container c) {
@@ -288,6 +294,7 @@ public final class ItemMerges {
 			item.setItem(out);   // an over-sized dropped stack is fine: pickup splits it
 			return 1;
 		}
+		if (e instanceof ContainerEntity ce && ce.getLootTable() != null) return 0;   // loot not rolled yet, as above
 		if (e instanceof Container c && !(e instanceof Player)) {
 			try {
 				return rewrite(of(c), null);
@@ -385,8 +392,9 @@ public final class ItemMerges {
 		}
 		int done = 0;
 		int rewritten = 0;
+		long deadline = System.nanoTime() + TICK_BUDGET_NANOS;
 		Pending p;
-		while (done < CHUNKS_PER_TICK && (p = QUEUE.poll()) != null) {
+		while (done < CHUNKS_PER_TICK && System.nanoTime() < deadline && (p = QUEUE.poll()) != null) {
 			ServerLevel level = server.getLevel(p.level());
 			if (level == null) continue;
 			ChunkPos cp = new ChunkPos(p.pos());

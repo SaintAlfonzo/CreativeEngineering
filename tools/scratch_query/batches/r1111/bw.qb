@@ -5,27 +5,37 @@
 pace 1
 
 ## SQ-VH-01 | Done, no Visceral Heap mixin or BOP load error
+@family server/load/mobs
+@feature visceral_heap
 bootexpect Done \(
 bootreject Mixin apply.*failed|Couldn't load tag.*biomesoplenty|Failed to load.*biomesoplenty|InvalidMixin|Critical injection failure
 > say vh01
 
 ## SQ-VH-02 | Visceral Heap kept counts; BOP blocks in the registry
+@family server/blocks/mobs
+@feature visceral_heap
 shell grep "Visceral Heap: kept" logs/latest.log | cut -c1-400
 > zq blocktag minecraft:mineable/hoe
 shell grep -c "biomesoplenty" logs/latest.log
 look kept counts biome 1, block 8, item 9, fluid 2, fluid_type 1, feature 3, configured_feature 9, placed_feature 9, particle_type 4, sound_event 1; block_entity_type, entity_type, carver, painting_variant 0
 
 ## SQ-VH-03 | TerraBlender stub listed, no BOP region class
+@family server/load/mobs
+@feature visceral_heap
 shell grep -iE "terrablender" logs/latest.log | head -5 | cut -c1-300
 shell grep -cE "BOPNetherRegion|BOPOverworldRegion" logs/latest.log; true
 look stub terrablender 2.0.1.128 in the mod list; region count 0
 
 ## SQ-VH-04 | Heap located in the Nether
+@family server/nether/worldgen
+@feature visceral_heap
 > execute in minecraft:the_nether run locate biome biomesoplenty:visceral_heap
 waitlog (is at \[|Could not find) 120
 capture H is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 
 ## SQ-VH-06 | Heap floor and ceiling flesh, bedrock at 0 and 127
+@family server/blocks/mobs
+@feature visceral_heap
 > execute in minecraft:the_nether run forceload add {H1-16} {H3-16} {H1+16} {H3+16}
 sleep 30
 > execute in minecraft:the_nether if block {H1} 0 {H3} minecraft:bedrock
@@ -36,6 +46,8 @@ sleep 30
 look two Test passed (bedrock); flesh counts in both bands well above netherrack
 
 ## SQ-VH-07 | 16 x 16 chunks of Heap generate without a feature error; flesh features present
+@family server/jarsets/mobs
+@feature visceral_heap
 > execute in minecraft:the_nether run forceload add {H1-128} {H3-128} {H1+127} {H3+127}
 sleep 90
 shell grep -E "Feature placement|FleshTendon|Exception" logs/latest.log | grep -iE "bio|flesh" | head -5 | cut -c1-300; true
@@ -48,6 +60,8 @@ shell grep -E "Feature placement|FleshTendon|Exception" logs/latest.log | grep -
 look grep empty; all five counts above 0
 
 ## SQ-VH-08 | is_nether tag, flesh drops flesh
+@family server/blocks/mobs
+@feature visceral_heap
 > zq biometag minecraft:is_nether
 > forceload add 0 0 15 15
 > setblock 3 200 3 biomesoplenty:flesh
@@ -59,6 +73,8 @@ look grep empty; all five counts above 0
 look tag holds 5 vanilla Nether biomes and the Heap; both loot lines drop flesh; flesh in a mineable tag that makes the axe faster than the hand (destroy speed itself: client)
 
 ## SQ-VH-09 | fortress and bastion locate, no Blueprint error
+@family server/worldgen/structures
+@feature visceral_heap
 > execute in minecraft:the_nether run locate structure minecraft:fortress
 waitlog (is at \[|Could not find) 180
 > execute in minecraft:the_nether run locate structure minecraft:bastion_remnant
@@ -67,37 +83,53 @@ shell grep -ciE "ModdedBiomeSource|blueprint.*error" logs/latest.log; true
 look both locate; grep 0
 
 ## SQ-OB-01 | no script error on the batch's food items
+@family server/load/food
+@feature raspberry_pie
 shell grep -E "Error occurred while handling event|Exception" logs/kubejs/*.log logs/latest.log | grep -iE "corn|pie|patty|biscuit|glazed|salt|summerhat|farmers_hats" | head -5 | cut -c1-300; true
 look nothing printed
 
 ## SQ-OB-03 | farmers hats tag
+@family server/blocks/food
+@feature raspberry_pie
 > zq itemtag creativedelight:farmers_hats
 look H&H hat, Wardrobe hat, Vinery straw hat, Simple Hats farmerbrim; no simplehats:summerhat
 
 ## SQ-OB-04 | fruit pies take 3 fruit
+@family server/blocks/food
+@feature raspberry_pie
 > zq rdetail pie
 look apple, pumpkin, sweet berry, grape pie and a Rustic cheesecake each take 3 fruit; filling cans unchanged
 
 ## SQ-OB-05 | cave carrot patties
+@family server/blocks/food
+@feature raspberry_pie
 > zq rdetail patty
 look cutting and baked cutting of cave carrot: 2 raw / 2 cooked veggie patties
 
 ## SQ-OB-06 | corn processing
+@family server/blocks/food
+@feature raspberry_pie
 > zq uses corn_delight:corn
 > zq uses corn_delight:corn_cob
 > zq uses corn_delight:wild_corn
 look cut corn and wild corn 6 kernels, 75% cob, 75% husk; cob milling and crusher 3 kernels; wild corn crusher 2 cornmeal, 50% kernel, 10% cob
 
 ## SQ-OB-07 | biscuits and gravy, glazed carrots
+@family server/blocks/food
+@feature raspberry_pie
 > zq rdetail biscuits
 > zq rdetail glazed_carrot
 look no shapeless biscuits recipe; pot recipe takes any dough, raw sausage, salt, milk; glazed carrots take cave carrot
 
 ## SQ-OB-08 | Street Corn effects
+@family server/blocks/food
+@feature raspberry_pie
 > zq food hearthandharvest:street_corn
 look Fire Resistance 30 s plus Nourishment and Haste
 
 ## SQ-OB-09 | no killer rabbit babies
+@family server/entities/food
+@feature raspberry_pie
 shell grep chanceBabyRabbitIsKiller config/breedablekillerrabbit.json5
 > forceload add 32 32 47 47
 > fill 31 120 31 48 120 48 minecraft:glass
@@ -111,6 +143,8 @@ sleep 12
 look config 0.0; RabbitType 99 Test failed; total above 50 (babies were born)
 
 ## SQ-OB-10 | wooden buckets and tapper recipes
+@family server/blocks/food
+@feature raspberry_pie
 > zq item creativedelight:wooden_bucket
 > zq item creativedelight:wooden_water_bucket
 > zq item creativedelight:wooden_sap_bucket
@@ -122,16 +156,22 @@ shell grep -ciE "creativedelight.*(error|exception)" logs/latest.log; true
 look all five items exist; one tapper recipe accepts either bucket; wooden bucket from planks; 0 errors
 
 ## SQ-OB-12 | corn cutting
+@family server/blocks/food
+@feature raspberry_pie
 > zq rdetail cutting/corn
 look 6 kernels, cob 75%, husk 33%
 
 ## SQ-OB-02 | display names after /dumpall
+@family server/data/food
+@feature raspberry_pie
 > dumpall
 waitlog \[dumpall\].*(ok|done) 900
 shell python3 -c 'import json;d=json.load(open("kubejs/exported/display_names.json"));d=d.get("items",d) if isinstance(d,dict) else d;ids=["vintagedelight:salt_dust","corn_delight:corn"];print({k:(d.get(k) if isinstance(d,dict) else None) for k in ids});print([(k,v) for k,v in (d.items() if isinstance(d,dict) else []) if "spool" in k or "patty" in k][:10])'
 look salt dust Salt; corn Corn; spool Spool of String; veggie patties Veggie Patty
 
 ## SQ-VH-05 | climate dump: Heap share
+@family server/load/mobs
+@feature visceral_heap
 > dumpclimate
 waitlog (climate|dumpclimate).*(done|wrote|written|ms|s\)) 600
 > reload

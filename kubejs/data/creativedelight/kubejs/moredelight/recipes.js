@@ -17,6 +17,8 @@ ServerEvents.recipes(e => {
 
 		//######################### Toast #########################
 		// Cheese Toast (more_delight.md 2.5): toast + a Flaxen Cheese Wedge, as the other toppings.
+		// Honey toast: a honeycomb spreads as the honey bottle does (dishes/ingredients #22)
+		R.replaceInput({ id: 'moredelight:toast_with_honey' }, i.honey_bottle, [i.honey_bottle, i.honeycomb], e)
 		R.shapeless(i.cheese_toast, [i.toast, i.flaxen_cheese_wedge], e, 'cheese_toast')
 
 		//######################### Mashed Potatoes #########################
@@ -28,6 +30,10 @@ ServerEvents.recipes(e => {
 		R.fdCooking([potatoMash, potatoMash, i.milk], i.mashed_potatoes, e, 'mashed_potatoes', 1.0, 200, i.bowl)
 		var bakedMash = [i.baked_potato, i.baked_potato_slices]
 		R.shapeless(i.mashed_potatoes, [bakedMash, bakedMash, bakedMash, i.milk, i.bowl], e, 'mashed_potatoes_cooked_manual_only')
+
+		//######################### Salads #########################
+		// Any onion, raw, cooked or sliced (dishes/meals #29)
+		R.replaceInput({ id: 'moredelight:chicken_salad' }, i.onion, i.t_onion_any, e)
 
 		//######################### Heatless meals #########################
 		// Pot meal rule (recipes_cooking.md 2.3): the grid route from cooked forms, one more main ingredient than the

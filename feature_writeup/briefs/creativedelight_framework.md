@@ -1,7 +1,7 @@
 # creativedelight / framework: implementation brief
 
 Written 2026-10-25 from [creative_delight.md](../creative_delight.md); swept 2026-10-31 against
-[TODO](../todo/TODO.md) `# Creative Delight`, Sub `framework`. Test prefixes: `CDT-` (creative_delight.md 19.2, last
+[TODO](../todo/todo.csv) `# Creative Delight`, Sub `framework`. Test prefixes: `CDT-` (creative_delight.md 19.2, last
 CDT-13), `FFH-` / `FF-` ([food_families.md](../food_families.md), last FFH-03, FF-14).
 
 ## Scope and order

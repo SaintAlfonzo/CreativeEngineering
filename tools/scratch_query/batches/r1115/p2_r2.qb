@@ -3,6 +3,8 @@
 pace 1
 
 ## SQ-PWG-54r | solar contraption after a restart: re-attaches on its first tick in a forceloaded chunk
+@family server/blocks/tech
+@feature power_grid
 bootexpect Done \(
 > forceload add 1380 1500 1395 1515
 > time set 6000

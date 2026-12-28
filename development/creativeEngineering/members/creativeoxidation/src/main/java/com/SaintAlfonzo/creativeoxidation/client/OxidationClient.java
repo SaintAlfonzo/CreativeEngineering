@@ -3,8 +3,11 @@
 package com.SaintAlfonzo.creativeoxidation.client;
 
 import com.SaintAlfonzo.creativeoxidation.OxidationItemData;
+import com.SaintAlfonzo.creativeoxidation.OxidationRegistry;
 import com.SaintAlfonzo.creativeoxidation.OxidationStage;
 import com.SaintAlfonzo.creativeoxidation.OxidationTargets;
+import com.SaintAlfonzo.creativeoxidation.cauldron.CopperCauldronBlock;
+import com.SaintAlfonzo.creativeoxidation.cauldron.CopperCauldronBlock.Content;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -12,8 +15,11 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
@@ -25,6 +31,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.client.model.BakedModelWrapper;
 import net.minecraftforge.client.model.data.ModelData;
@@ -44,6 +51,9 @@ public final class OxidationClient {
 		OxidizedPartialModels.init();
 		modBus.addListener(EventPriority.LOWEST, OxidationClient::onBakingCompleted);
 		modBus.addListener(OxidationClient::onTextureStitch);
+		modBus.addListener(OxidationClient::onBlockColors);
+		modBus.addListener(WaxIcon::register);
+		net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(OxidationTooltip::onTooltip);
 	}
 
 	/** The staged copies are named by no model, so they are added to the block atlas here (1.19.2 has no atlas sources). */
@@ -52,10 +62,16 @@ public final class OxidationClient {
 		for (ResourceLocation sprite : QuadRemapper.stagedSprites()) event.addSprite(sprite);
 	}
 
+	/** The copper cauldron's water, as vanilla's water cauldron. */
+	private static void onBlockColors(RegisterColorHandlersEvent.Block event) {
+		event.register((state, level, pos, tint) -> level != null && pos != null && CopperCauldronBlock.holds(state, Content.WATER)
+				? BiomeColors.getAverageWaterColor(level, pos) : -1, OxidationRegistry.COPPER_CAULDRON.get());
+	}
+
 	private static void onBakingCompleted(ModelEvent.BakingCompleted event) {
 		QuadRemapper.clearCaches();
 		OxidizedModel.STAGE_MODELS.clear();
-		// block ids plus the item ids of their items (createdeco:copper_coinstack_block drops createdeco:copper_coinstack)
+		// block ids plus the item ids of their items
 		Set<String> ids = new HashSet<>(OxidationTargets.BLOCK_IDS);
 		for (String blockId : OxidationTargets.BLOCK_IDS) {
 			ResourceLocation id = ResourceLocation.tryParse(blockId);
@@ -101,6 +117,17 @@ public final class OxidationClient {
 		@Override
 		public ItemOverrides getOverrides() {
 			return overrides;
+		}
+
+		/**
+		 * The item renderer swaps the model for applyTransform's result before it draws, and BakedModelWrapper hands back the
+		 * original there: keep the wrapper (or wrap a different model the delegate returns) so item quads stay staged in
+		 * every display context (GUI, hand, item frame).
+		 */
+		@Override
+		public BakedModel applyTransform(ItemTransforms.TransformType type, PoseStack poseStack, boolean applyLeftHandTransform) {
+			BakedModel out = originalModel.applyTransform(type, poseStack, applyLeftHandTransform);
+			return out == originalModel ? this : new OxidizedModel(out, forcedStage);
 		}
 
 		/** The wrapper itself is the pass, so item quads come through remap (BakedModelWrapper would hand back the original). */

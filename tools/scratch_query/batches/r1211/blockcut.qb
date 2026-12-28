@@ -1,0 +1,267 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1211w2 (2026-12-11): block state cut, perf.md 11.4 PF-42 to PF-44 and PF-121 to PF-124 (server halves).
+# TODO performance-and-server #42, #44. World: a pruned COPY of saves/Workspace (level.dat, data without the Distant
+# Horizons database, overworld region/entities/poi r.0.0 and r.0.-1 only), level name `ws`, never the original.
+# Boot 1 = the deployed 1.3.0 set (`@@modset release_130`, Creative Common without the cut; r1222 prep 2026-12-22, was
+# the installed mods/ jars, which have the cut since 2026-12-11); PF-43 fills the test chests and reads the old state
+# ranges, then switches the folder to the current pack (`qmodset.py switch OUT pack`, world kept) and restarts. Every
+# later row reads boot 2. The Workspace containers below are history: the save holds the swapped blocks since its
+# 2026-12-11 22:59 load with the cut Common, and the drive builds group ws as a superflat (PF-44 needs a rewrite).
+# Containers found by `tools/block_census.py saves/Workspace ... --all-status --pos` (2026-12-11):
+# (the copy already held 8 everycomp:q/vinery/cherry_ladder in chunk 4 7, no other survivor: after the swap 74 ladders.)
+# The cactus chest at 54 0 -24 has no block entity in the source save (r1211w2 boot 1): only its state is read.
+# Shell readers send their lines to the console as `say [qshell] ...` through srv/in.fifo (appending to latest.log is
+# overwritten by log4j's random-access appender, r1211w2).
+# rose chest 232 0 90, rose drawer 233 0 90, dreamwood cabinet 235 0 90, cactus chest 54 0 -24, bamboo drawer 215 67 33.
+@@section 1
+@@title PF block state cut on a Workspace copy, 2026-12-11 ([perf.md](../../../../feature_writeup/perf.md) 11.4 PF-42 to PF-44, PF-121 to PF-124; TODO `performance-and-server #42`, `#44`)
+@@family server/load/pack
+@@feature perf
+@@phase server
+@@date 2026-12-11
+@@modset release_130 +creativedevtools-*.jar
+@@prep toml creativedevtools-common.toml debug.block_state_sync enabled true
+@@jars creativecommon creativedevtools
+@@sources feature_writeup/perf.md
+@@code development/creativeCommon/src/main/resources/creativecommon/block_cuts.csv development/creativeCommon/src/main/resources/creativecommon/mod_block_cuts.csv development/creativeCommon/src/main/resources/data/creativecommon/swaps
+@@table
+## PF-43 | state count old vs new Creative Common; fills the swap fixtures and switches to the new jars
+@group A (superflat; boot 1 on the deployed 1.3.0 set, the row switches the folder to the current pack)
+@commands boot 1 (deployed 1.3.0 jars, Creative Common without the cut, Creative Devtools added): check no `[block cuts]` line, fill two vanilla chests with cut items, count the states, copy the state ranges file; edit: `qmodset.py switch "$OUT" pack` (the whole current pack, world kept), block_state_sync on again; restart; copy the new ranges file and sum both
+@pass boot 1 has no `[block cuts]` line and the cut items exist; the new file holds no block of the cut woods (`cut_woods_left=0`) and the old one does; record the states the cut removes
+@fails boot 1 crash: the 1.3.0 set (`modsets/release_130.toml`, kubejs and config of 8ce5436ac) with the current Creative Devtools; ranges file: Creative Devtools [debug.block_state_sync]; cut list creativecommon/block_cuts.csv; mixin EveryCompatCutMixin
+@reviewed 2026-12-22
+pace 1
+reject \[cdevtest\] .*done=0
+# r1222 prep (2026-12-22): rewritten after r1218s2 (BATCH-FAULT): the old `edit` copied the stale r1211w2 snapshot
+# (creativecalendar-1.0.0, refused by Creative Atmosphere's mods.toml) over mods/, and boot 1 ran the installed Common,
+# which has had the cut since 2026-12-11. Boot 1 is now the deployed 1.3.0 set (pre cut), boot 2 the current pack by a
+# whole-folder modset switch. The Workspace containers are no longer read: `saves/Workspace` was opened with the cut
+# Common on 2026-12-11 22:59, so its rose chest and drawers are swapped already (block_census 2026-12-22: 0 rose_chest,
+# 2 cherry_chest), and the drive builds group ws as a superflat anyway. Counts: the two boots differ in more than
+# Common (2026-12-01 pack vs now), so the total and the Every Compat drop are records, not gates; the gate is the cut
+# woods' rows (state_ranges_sum.py `cut_woods_*`). 613 ids are listed, 116 of them (Domum Ornamentum cactus) are not
+# registered by the pack at all (perf.md 11.4), so the old file holds about 497.
+shell ! grep -q "\[block cuts\]" logs/latest.log
+> forceload add 224 80 239 95
+sleep 5
+> fill 225 199 81 232 199 88 minecraft:stone
+> fill 225 200 81 232 203 88 minecraft:air
+> setblock 226 200 82 minecraft:chest
+> setblock 228 200 82 minecraft:chest
+> item replace block 226 200 82 container.0 with everycomp:hc/botania/dreamwood_counter
+> item replace block 226 200 82 container.1 with everycomp:hc/upgrade_aquatic/river_shelf
+> item replace block 226 200 82 container.2 with everycomp:hc/quark/bamboo_drawer
+> item replace block 226 200 82 container.3 with everycomp:hc/create_dd/rose_counter
+> item replace block 226 200 82 container.4 with everycomp:hc/create_dd/spirit_shelf
+> item replace block 228 200 82 container.0 with create_dd:rose_planks
+> item replace block 228 200 82 container.1 with create_dd:rose_door
+> item replace block 228 200 82 container.2 with railways:track_create_dd_rose
+> item replace block 228 200 82 container.3 with supplementaries:create_dd/hanging_sign_rose
+reject Unknown item '(everycomp|create_dd|railways|supplementaries):
+> cdevtest inv 226 200 82
+expect verb=inv slot=0 item=everycomp:hc/botania/dreamwood_counter
+expect verb=inv slot=4 item=everycomp:hc/create_dd/spirit_shelf
+> cdevtest inv 228 200 82
+expect verb=inv slot=0 item=create_dd:rose_planks
+expect verb=inv slot=3 item=supplementaries:create_dd/hanging_sign_rose
+> cdevtest states
+capture OLDSTATES verb=states states=(\d+)
+> save-all flush
+sleep 10
+shell cp logs/cdev_block_state_ranges_server.txt "../states_old.txt"
+edit python3 "$INST/tools/scratch_query/qmodset.py" switch "$OUT" pack && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedevtools-common.toml debug.block_state_sync enabled true && ls mods | grep -E "^creative(common|atmosphere|devtools)-" && ! ls mods | grep -qE "^creative(calendar|elements)-"
+restart 900
+> forceload add 224 80 239 95
+sleep 5
+> cdevtest states
+capture NEWSTATES verb=states states=(\d+)
+shell cp logs/cdev_block_state_ranges_server.txt "../states_new.txt"; python3 "$INST/tools/scratch_query/state_ranges_sum.py" "../states_old.txt" "../states_new.txt" | while IFS= read -r l; do echo "say [qshell] $l" > in.fifo; sleep 0.3; done
+sleep 2
+expect \[qshell\] .*cut_woods_old=[1-9]
+expect \[qshell\] .*cut_woods_left=0\b
+look the [qshell] lines: cut_woods_states_old is the states the Every Compat cut removes (2026-12-11 fresh pair: 27,487 Every Compat states, 769 rose), everycomp_blocks_removed about 497 less any Every Compat blocks of mods added since 2026-12-01; states_removed and only_new also count every other change since the 1.3.0 set; record the cut's numbers in perf.md 11.4
+
+## PF-42 | boot clean with the new Creative Common (Every Compat cut)
+@group ws
+@needs PF-43
+@commands boot log reads; `give @p` of a cut and two kept Every Compat ids (no player: a known id answers "No player was found", a cut id "Unknown item"); `cdevtest reg block` for every everycomp id of the cut woods
+@pass `[block cuts] 613 Every Compat blocks listed as cut`; no mixin error for EveryCompatCutMixin, no skip warning for everycomp, no tag or recipe error naming an everycomp id; rose_chest unknown, cherry chest and counter known; no everycomp block of the cut woods registered
+@fails EveryCompatCutMixin, CommonMixinPlugin range for everycomp, compat/BlockCuts
+pace 1
+bootexpect \[block cuts\] 613 Every Compat blocks listed as cut
+bootreject (?i)mixin.*EveryCompatCutMixin.*(error|fail)
+bootreject \[creativecommon\].*(skip|not applied).*everycomp
+bootreject (?i)(couldn't load tag|failed to load|error parsing|parsing error).*everycomp:
+> give @p everycomp:q/create_dd/rose_chest
+waitlog Unknown item 'everycomp:q/create_dd/rose_chest' 20
+> give @p everycomp:q/vinery/cherry_chest
+waitlog No player was found 20
+> give @p everycomp:hc/vinery/cherry_counter
+sleep 2
+count No player was found >= 2
+> cdevtest reg block .*everycomp:.*(upgrade_aquatic/river|domum_ornamentum/cactus|quark/bamboo|create_dd/rose|create_dd/rubber|create_dd/spirit|myrtrees/rubberwood|botania/dreamwood|botania/livingwood)_.*
+expect verb=reg done=1
+reject verb=reg kind=block id=\S+ class=(?!net\.minecraftforge\.registries\.GameData\$BlockCallbacks\$BlockDummyAir)
+> cdevtest reg item .*everycomp:hc/.*_board.*
+expect verb=reg kind=item id=everycomp:hc/botania/dreamwood_board
+
+## PF-44 | Every Compat save swap on the Workspace copy
+@group ws
+@needs PF-43
+@commands after PF-43's restart: read the five swapped containers and the Handcrafted chest; save; block_census on the copy for the 9 cut ids and the survivors
+@pass rose and cactus chest -> everycomp:q/vinery/cherry_chest, bamboo drawer -> everycomp:sd/quark/azalea_full_drawers_1, rose drawer -> everycomp:af/quark/azalea_drawer (performance-and-server #45), dreamwood cabinet -> everycomp:fd/quark/ancient_cabinet, each with the same filled slot count as before; [swaps] lines and no `survivor is not registered`; the chest holds ancient_counter, driftwood_shelf, azalea_drawer; census 0 of the 9 cut ids
+@fails data/creativecommon/swaps/block_cuts.json, the swaps loader in Creative Common
+pace 1
+reject \[cdevtest\] .*done=0
+bootexpect \[swaps\]
+bootexpect \[swaps\] \d+ dummied id\(s\) in the save handed back to the swap lists
+bootreject survivor is not registered
+> forceload add 224 80 239 95
+> forceload add 64 112 79 127
+> forceload add 48 -32 63 -17
+> forceload add 208 32 223 47
+sleep 5
+> cdevtest state 232 0 90
+expect verb=state .*state="?everycomp:q/vinery/cherry_chest
+> cdevtest state 233 0 90
+expect verb=state .*state="?everycomp:af/quark/azalea_drawer
+> cdevtest state 235 0 90
+expect verb=state .*state="?everycomp:fd/quark/ancient_cabinet
+> cdevtest state 54 0 -24
+expect verb=state .*state="?everycomp:q/vinery/cherry_chest
+> cdevtest state 215 67 33
+expect verb=state .*state="?everycomp:sd/quark/azalea_full_drawers_1
+> cdevtest inv 232 0 90
+capture RCF2 verb=inv via=\S+ slots=\d+ filled=(\d+)
+> cdevtest inv 233 0 90
+capture RDF2 verb=inv via=\S+ slots=\d+ filled=(\d+)
+> cdevtest inv 235 0 90
+capture DCF2 verb=inv via=\S+ slots=\d+ filled=(\d+)
+> cdevtest inv 215 67 33
+capture BDF2 verb=inv via=\S+ slots=\d+ filled=(\d+)
+shell printf 'RCF %s\nRDF %s\nDCF %s\nBDF %s\n' {RCF2} {RDF2} {DCF2} {BDF2} > "../after_filled.txt"; paste -d" " "../before_filled.txt" "../after_filled.txt" | awk '{print ($2==$4 ? "same_filled " : "DIFF_filled ") $0}' | while IFS= read -r l; do echo "say [qshell] $l" > in.fifo; sleep 0.3; done
+sleep 2
+count \[qshell\] same_filled == 4
+> data get block 232 0 90
+> data get block 54 0 -24
+> data get block 215 67 33
+> cdevtest inv 226 200 82
+expect verb=inv slot=0 item=everycomp:hc/quark/ancient_counter
+expect verb=inv slot=1 item=everycomp:hc/upgrade_aquatic/driftwood_shelf
+expect verb=inv slot=2 item=everycomp:hc/quark/azalea_drawer
+> save-all flush
+sleep 10
+shell python3 "$INST/tools/block_census.py" ws everycomp:af/create_dd/rose_drawer everycomp:fd/botania/dreamwood_cabinet everycomp:q/create_dd/rose_chest everycomp:q/botania/dreamwood_ladder everycomp:q/botania/livingwood_ladder everycomp:q/domum_ornamentum/cactus_extra_ladder everycomp:q/domum_ornamentum/cactus_ladder everycomp:q/domum_ornamentum/cactus_chest everycomp:sd/quark/bamboo_full_drawers_1 everycomp:q/vinery/cherry_ladder everycomp:q/vinery/cherry_chest everycomp:af/quark/azalea_drawer everycomp:fd/quark/ancient_cabinet everycomp:sd/quark/azalea_full_drawers_1 --all-status | while IFS= read -r l; do echo "say [qshell] $l" > in.fifo; sleep 0.3; done
+sleep 2
+reject \[qshell\]   everycomp:(af/create_dd|fd/botania|q/create_dd|q/botania|q/domum_ornamentum|sd/quark/bamboo)\S*: [1-9]
+expect \[qshell\]   everycomp:q/vinery/cherry_ladder: 74( |$)
+expect \[qshell\]   everycomp:q/vinery/cherry_chest: 2( |$)
+expect \[qshell\]   everycomp:af/quark/azalea_drawer: 1( |$)
+expect \[qshell\]   everycomp:fd/quark/ancient_cabinet: 1( |$)
+expect \[qshell\]   everycomp:sd/quark/azalea_full_drawers_1: 1( |$)
+look the before (PF-43 segment) and after `data get block` Items lists of the rose chest, cactus chest and bamboo drawer: same items and counts
+
+## PF-121 | rose wood boot clean (D&D, Railways)
+@group ws
+@needs PF-43
+@commands boot log reads; startup KubeJS log via [qshell]; `/reload` repeats the two "left out" lines
+@pass the four `[block cuts]` lines; no mixin error for the D&D and Railways mixins, no skip warning, no `Couldn't load tag`, no recipe or loot parse error naming create_dd: or railways:; Railways `Registering tracks for Dreams and Desires` once; `[removedWoods] 3 woods merged into oak`, no `[itemMerges] ... already merged`, no `remove refused`
+@fails DesiresWoodCutMixin, DesiresWoodTypeCutMixin, RailwaysDesiresTrackCutMixin, TagLoaderBlockCutsMixin, JsonReloadBlockCutsMixin; kubejs/startup_scripts/removed/removed_woods.js
+pace 1
+bootexpect \[block cuts\] 28 block and item ids of cut woods of other mods listed
+bootexpect \[block cuts\] Create: Dreams & Desires Rose wood left out
+bootexpect \[block cuts\] 18 recipes of cut woods left out
+bootexpect \[block cuts\] 16 block loot tables of cut woods left out
+bootexpect Registering tracks for Dreams and Desires
+bootreject (?i)mixin.*(DesiresWoodCutMixin|DesiresWoodTypeCutMixin|RailwaysDesiresTrackCutMixin|TagLoaderBlockCutsMixin|JsonReloadBlockCutsMixin).*(error|fail)
+bootreject \[creativecommon\].*(skip|not applied).*(create_dd|railways)
+bootreject Couldn't load tag.*(create_dd|railways):\S*rose
+bootreject (?i)(parsing error|error parsing|couldn't parse|failed to parse).*(create_dd|railways):\S*rose
+bootreject remove refused
+shell { echo "tracks_lines=$(grep -c 'Registering tracks for Dreams and Desires' logs/latest.log)"; grep -h 'removedWoods\|itemMerges\|remove refused' logs/kubejs/startup.log logs/kubejs/server.log 2>/dev/null | cut -c1-200; } | while IFS= read -r l; do echo "say [qshell] $l" > in.fifo; sleep 0.3; done
+sleep 2
+expect \[qshell\] tracks_lines=1$
+expect \[qshell\] .*\[removedWoods\] 3 woods merged into oak
+reject \[qshell\] .*already merged
+reject \[qshell\] .*remove refused
+> reload
+waitlog \[block cuts\] 18 recipes of cut woods left out 120
+waitlog \[block cuts\] 16 block loot tables of cut woods left out 60
+sleep 5
+reject Couldn't load tag.*(create_dd|railways):\S*rose
+reject (?i)(parsing error|error parsing|failed to parse).*(create_dd|railways):\S*rose
+
+## PF-122 | rose ids gone, smoked wood kept (server half; the JEI search is PF-45's client)
+@group ws
+@needs PF-43
+@commands `give @p` of four rose ids and two smoked ids (no player: known = "No player was found", cut = "Unknown item"); a smoked sliding door placed and opened by a fake player; a smoked log axed; the mineable/axe tag read
+@pass the four rose ids unknown; smoked door and track known; the door's state goes open=true and it has a block entity; the axed log becomes create_dd:stripped_smoked_log; minecraft:mineable/axe has oak and smoked planks
+@fails DesiresWoodTypeCutMixin (sliding door valid blocks), TagLoaderBlockCutsMixin (a dropped tag)
+pace 1
+reject \[cdevtest\] .*done=0
+> give @p create_dd:rose_planks
+waitlog Unknown item 'create_dd:rose_planks' 20
+> give @p create_dd:rose_door
+waitlog Unknown item 'create_dd:rose_door' 20
+> give @p railways:track_create_dd_rose
+waitlog Unknown item 'railways:track_create_dd_rose' 20
+> give @p supplementaries:create_dd/hanging_sign_rose
+waitlog Unknown item 'supplementaries:create_dd/hanging_sign_rose' 20
+> give @p create_dd:smoked_door
+> give @p railways:track_create_dd_smoked
+sleep 2
+count No player was found >= 2
+> forceload add 224 80 239 95
+sleep 3
+> fill 225 199 90 232 199 94 minecraft:stone
+> fill 225 200 90 232 203 94 minecraft:air
+> cdevtest use 230 199 92 held=create_dd:smoked_door face=up
+> cdevtest state 230 200 92
+expect verb=state .*state="?create_dd:smoked_door
+> cdevtest use 230 200 92
+> cdevtest state 230 200 92
+expect verb=state .*state="?create_dd:smoked_door\[[^\]]*open=true
+> cdevtest be 230 200 92
+reject verb=be error=
+> cdevtest place 226 200 92 create_dd:smoked_log
+> cdevtest use 226 200 92 held=minecraft:iron_axe
+> cdevtest state 226 200 92
+expect verb=state .*state="?create_dd:stripped_smoked_log
+> cdevtest tag block minecraft:mineable/axe
+expect verb=tag kind=block tag=minecraft:mineable/axe n=\d+ ids=.*minecraft:oak_planks
+expect verb=tag kind=block tag=minecraft:mineable/axe n=\d+ ids=.*create_dd:smoked_planks
+reject verb=tag kind=block tag=minecraft:mineable/axe .*create_dd:rose_
+
+## PF-123 | rose items in a chest swap to their oak twins
+@group ws
+@needs PF-43
+@commands the chest PF-43 filled at 228 200 82 on the old jar (rose planks, door, track, hanging sign) and the Handcrafted chest at 226 200 82 (rose counter, spirit shelf), read on the new jar
+@pass oak planks, oak door, railways:track_oak, supplementaries:hanging_sign_oak; everycomp:hc/vinery/cherry_counter and everycomp:hc/architects_palette/twisted_shelf; no `survivor is not registered`
+@fails data/creativecommon/swaps/mod_block_cuts.json and block_cuts.json (Handcrafted item swaps, DF47)
+pace 1
+reject \[cdevtest\] .*done=0
+bootreject survivor is not registered
+> forceload add 224 80 239 95
+sleep 3
+> cdevtest inv 228 200 82
+expect verb=inv slot=0 item=minecraft:oak_planks
+expect verb=inv slot=1 item=minecraft:oak_door
+expect verb=inv slot=2 item=railways:track_oak\*
+expect verb=inv slot=3 item=supplementaries:hanging_sign_oak
+> cdevtest inv 226 200 82
+expect verb=inv slot=3 item=everycomp:hc/vinery/cherry_counter
+expect verb=inv slot=4 item=everycomp:hc/architects_palette/twisted_shelf
+
+## PF-124 | rose state count
+@group ws
+@needs PF-43
+@commands the two ranges files PF-43 saved, summed by state_ranges_sum.py
+@pass no create_dd:*rose* or railways:track_create_dd_rose* row in the new file; record the drop (about 770 states beyond the Every Compat cut)
+@fails DesiresWoodCutMixin, RailwaysDesiresTrackCutMixin
+pace 1
+shell python3 "$INST/tools/scratch_query/state_ranges_sum.py" "../states_old.txt" "../states_new.txt" | while IFS= read -r l; do echo "say [qshell124] $l" > in.fifo; sleep 0.3; done
+sleep 2
+expect \[qshell124\] .*rose_rows_new=0\b
+expect \[qshell124\] rose_rows_old=[1-9]
+look the [qshell124] rose_states_removed value: record it in perf.md 11.4

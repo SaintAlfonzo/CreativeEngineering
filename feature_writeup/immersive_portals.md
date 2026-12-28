@@ -4,25 +4,6 @@ Owner notes of 2026-11-06, written down as the plan. Nothing is built or install
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=d7bca987fff4 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 12 open TODO rows (Planned 8, Testing 4), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `gameplay/tnt-and-portal #27` | Planned | C | Tempad: rename chronons to chronitons |
-| `gameplay/tnt-and-portal #28` | Planned | C P | Tempad: knowledge projector changes |
-| `gameplay/tnt-and-portal #32` | Planned | S C P | Tempad: timesteel becomes temporal steel, far more complex recipes |
-| `gameplay/tnt-and-portal #33` | Planned | S P | Tempad: knowledge categories basic vs advanced |
-| `gameplay/tnt-and-portal #34` | Planned | S C P | Tempad: suspected issues to verify |
-| `gameplay/tnt-and-portal #35` | Planned | C | Tempad: timedoor projector door angle 180 degrees |
-| `gameplay/tnt-and-portal #36` | Planned | S P | Tempad on a server: chronomarker navigation of mining and resource dimensions |
-| `gameplay/tnt-and-portal #39` | Planned | S C P | Portal placement not restricted by the moved portal color |
-| `gameplay/tnt-and-portal #8` | Testing | S~ C P | Tempad, Immersive Portal Gun and limited Immersive Portals |
-| `gameplay/tnt-and-portal #29` | Testing | S+ P | Tempad: time shown in game time; chronometers cancel chronitons charging |
-| `gameplay/tnt-and-portal #30` | Testing | C | Tempad: bracelet Curios slot |
-| `gameplay/tnt-and-portal #31` | Testing | C | Tempad: timedoor marker screen bugs |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Tempad 1.4.5 loaded cleanly (2026-11-06 session); jar now in `disabledmods/` | superseded by the port |
@@ -128,10 +109,10 @@ out whether they are stable and how they perform. Everything else Immersive Port
 ### 2.2 Immersive Portal Gun
 
 - Add the mod. It needs Immersive Portals, so that comes in with it.
-- Fixes and portal color dyeing (2026-11-07 owner notes: names, hotbar desaturation, exit lift, dyeing): [plan_portal_gun.md](plan_portal_gun.md),
+- Fixes and portal color dyeing (2026-11-07 owner notes: names, hotbar desaturation, exit lift, dyeing): [plan_portal_gun.md](old_plans_need_execute/plan_portal_gun.md),
   TODO `gameplay/tnt-and-portal #13..#16`. All four built in Creative Compat 2026-11-07 (plan section 7); tests
   SQ-PG-01, -02, CQ-PG-01..05.
-- Opaque gun portal option: [plan_portal_changes.md](plan_portal_changes.md) G5, TODO #20.
+- Opaque gun portal option: [plan_portal_changes.md](old_plans_need_execute/plan_portal_changes.md) G5, TODO #20.
 
 ### 2.3 Immersive Portals, limited
 
@@ -150,14 +131,14 @@ out whether they are stable and how they perform. Everything else Immersive Port
 ### 2.4 The Nether trial
 
 Plan of 2026-11-07 for the failure mechanic with IP (found broken: IP's fire hook skipped `PortalSpawnEvent`), view
-distance, tint, fog, and the mirror changes: [plan_portal_changes.md](plan_portal_changes.md), TODO #17..#24.
+distance, tint, fog, and the mirror changes: [plan_portal_changes.md](old_plans_need_execute/plan_portal_changes.md), TODO #17..#24.
 BUILT and installed 2026-11-07 16:44 (Magic, Compat, Common), scratch rows SQ-PRT-01..05, CQ-PRT-01..04 queued:
 
 - Nether portal: `indirectLoadingRadiusCap` 2 (was 8; 4 until 17:18), view cut `netherViewDistance` 32, `netherPortalOverlay` on (portals made before keep no tint).
 - Fog through a portal per type, Creative Compat `[immersive_portals.fog]` (`portals/PortalFog`, client mixin on
   `FogRenderer.setupFog`): Nether on, 8 to 32 blocks past the portal plane (was 4 to 64 until 17:18); gun portals and mirrors on, 16 to 32 (owner, 17:10). View cut: 32 blocks
   inside mirrors (`mirrorViewDistance`) and through gun portals (`portalGunViewDistance`).
-- Portal Gun ([plan_portal_gun.md](plan_portal_gun.md) for the earlier fixes): `[portalgun] opaquePortals` (off) skips
+- Portal Gun ([plan_portal_gun.md](old_plans_need_execute/plan_portal_gun.md) for the earlier fixes): `[portalgun] opaquePortals` (off) skips
   rendering through gun portals and draws the gun's own filled disc; portals dissolve on the owner's logout or
   dimension change, and on a heartbeat (`heartbeatSeconds` 10) when the owner is offline, elsewhere, or past
   `despawnDistance` (128) (`portalgun/PortalGunDissolve`).
@@ -169,6 +150,72 @@ BUILT and installed 2026-11-07 16:44 (Magic, Compat, Common), scratch rows SQ-PR
 - The trial must check that the failure mechanic still applies (ordinary fire fails, Dark Fire lights), because
   Immersive Portals replaces how Nether portals are created and linked.
 
+### 2.5 Nether portals without the view, for low-end machines (investigated 2026-12-16, built 2026-12-17)
+
+**Built (2026-12-17, `tnt-and-portal #42`, R91, D96, D108, D139; Creative Compat `portals/NetherPortalView`, `PortalLimits`):** the option
+`netherPortalView` in `config/creativecompat-common.toml`, section `[immersive_portals]`, default `true` (today's look); each player sets it in
+the file of their own game. `false`: `PortalLimits.skip` answers true for Nether portals, so the far side is not drawn; the End portal's
+stars (vanilla `RenderType.endPortal`) are drawn behind the purple sheet over the same shape, also where shader packs hide the sheet;
+clicks do not reach through (`updatePointedBlock`); the client reports the lowest performance level, so the server loads less of the far
+side for this player (never zero, or crossing would get a loading screen). Walking through, sounds and the limits for other portals stay;
+mirrors and Portal Gun portals are not affected. Tests: PRT-10 below. The investigation follows, unchanged.
+
+
+Row `tnt-and-portal #42` (R37); question D96 in [plan_scratchpad_1214_decisions.md](plan_scratchpad_1214_decisions.md). Read
+from Immersive Portals 2.3.7 and Creative Compat's code; nothing was run.
+
+**Answer:** a client can stop drawing the far side and still walk through without a loading screen. Immersive Portals has no
+switch for Nether portals alone, but Creative Compat already filters portals by type (`portals/PortalLimits`), so it
+takes one new client option. Vanilla portals for the whole server are also possible, with the loading screen back.
+
+What the cost is: in the 2026-11-07 singleplayer recording, 29 % of the render thread was spent drawing through portals
+(mirrors and gun portals included), and Immersive Portals took 13 % of the server thread
+([perf.md](perf.md) 19).
+
+**What its settings can do** (`config/immersive_portals_forge.json`; one file, read by client and server separately):
+
+| Setting | Side | Effect | Limit |
+|---|---|---|---|
+| `portalRenderLimit` 0 | client | no portal is drawn through | also turns off mirrors and gun portals |
+| `maxPortalLayer` 1 | client | no portals inside portals | 0 is not usable: it still clears the portal area |
+| `reducedPortalRendering` | client | portals drawn only within 16 blocks, with a third of the view distance | still draws the far side when near |
+| `enableClientPerformanceAdjustment` (on) | client | a client under 30 FPS or 300 MB free memory reports itself as slow; the server then loads portals only within 1 chunk of that player instead of 8 | automatic, no way to choose it |
+| `enableCrossPortalView` off | client | no view through the portal from the third-person camera | |
+| `netherPortalOverlay` (on) | client | purple sheet over the portal | half transparent, not drawn with shaders |
+| `indirectLoadingRadiusCap` 2 | server | far side loaded 2 chunks around (25 chunks for each portal) | 1 gives 9 chunks |
+| `netherPortalMode` `vanilla` | server | Dark Fire makes vanilla portals (our code already falls back) | only new portals; old ones stay as they are until broken |
+
+Its mod API (`PortalAPI`) only creates portals, loads chunks and teleports. It has nothing for drawing.
+
+**Low-end preset (client):**
+
+1. New Creative Compat option, for example `netherPortalView = false`: `PortalLimits.skip` also skips Nether portals.
+   Mirrors and gun portals keep their own options (`mirrorRenderDistance`, `opaquePortals`).
+2. The purple sheet drawn fully closed in that mode. Without this the player sees the blocks behind the frame through it.
+3. `enableCrossPortalView` off, `maxPortalLayer` 1.
+4. The client reports itself as slow, so the server sends less of the far side (a small mixin on the performance level).
+5. Clicks through the closed sheet blocked; otherwise a player hits blocks they cannot see.
+
+**What changes or breaks:**
+
+- Crossing stays seamless, but the far side was not drawn before, so it may appear in pieces for a moment. Not measured.
+- Mobs and items still come through; they appear out of the sheet.
+- The far side is still sent and ticked near the portal. The preset saves mostly drawing time, less memory.
+- With a shader mod the sheet is not drawn at all, and the portal would look empty. The pack ships none.
+- Server in vanilla mode: the loading screen is back, the frame on the other side follows vanilla rules again, and old
+  portals stay as they are. It does not help with mirrors or gun portals.
+- Removing Immersive Portals is no option: the Portal Gun, mirrors and Tempad need it.
+
+Whether the preset also avoids the AMD driver crash (`tooling/scratch-1115-follow-ups #2`) is unknown. That crash
+happens while drawing a portal's area, which the preset skips for Nether portals, so it is worth one test.
+
+Tests to add when built: the frame looks closed from both sides; walking, riding and throwing items through; mirrors and
+gun portals unchanged; FPS next to an open portal with the option on and off; one client with it and one without on a server.
+
+**Nether portal view option (2026-12-17):**
+
+- [ ] **PRT-10 Closed view:** light a Nether portal; look at it from 6 blocks and from the side with `netherPortalView` on and off, then walk through with it off -> on: the Nether is seen through it; off: purple over the End portal's stars, nothing of the Nether, no clicks through; the walk ends in the Nether (position and `minecraft:the_nether` in the log) without a loading screen. Owner look CQ-PRT-10 ([user_checks.md](testing/user_checks.md)); the walk part passed in r1221fc, the pictures are the owner's (agent's reading: off shows purple over the stars, on shows the plain swirl). Also: FPS next to an open portal with the option on and off, a client with it off and one with it on on the same server.
+
 ## 3. Work
 
 1. Tempad backport (section 2.1): feature gap list, license route, then the port. The 1.4.5 jar stays in `mods/`
@@ -178,7 +225,7 @@ BUILT and installed 2026-11-07 16:44 (Magic, Compat, Common), scratch rows SQ-PR
    NetherPortalFix and End Portal).
 3. Write the Immersive Portals config for the table in 2.3 and copy it to `configs_edited/root_config/`.
 4. Check that `PortalFailureHandler` still fires with Immersive Portals' Nether portal; adapt it if not.
-5. Queue the live checks in [scratch_queue.md](testing/scratch_queue.md) (prefix `IP-`): Tempad loads; Portal Gun
+5. Queue the live checks in `scratch_queue.md` (removed 2026-12-01) (prefix `IP-`): Tempad loads; Portal Gun
    places portals; mirrors work; no new shapes; global portals absent; no vertical stacking; Nether portals link only
    to the same shape and orientation; ordinary ignition fails and Dark Fire lights; End portal is vanilla; Nether
    travel without a load screen; tick time and FPS with Nether portals open.
@@ -221,5 +268,8 @@ TODO `gameplay/tnt-and-portal #27` to `#37`.
 
 ## 6. History
 
+- 2026-12-17: Tempad's texts say chronitons everywhere (cell, battery, generator, the knowledge projector lines; `gameplay/tnt-and-portal #27`, build `-02`). Test CQ-BS-11: 22 lang keys read Chroniton(s) in chat, tooltips Chroniton Cell and Battery; run 1 PASS.
 - 2026-11-17: Owner notes renumbered 5 (was 6; plan_rules_fixes.md V-53).
 - 2026-11-18: Tempad fixes (plan_bugfix_1117 A4 to A6, TODO `gameplay/tnt-and-portal #29`, `#31`): two chronometers no longer stop each other (the first charges, extras are ignored); the Timeline app shows the in-world day and clock; the Timedoor Marker screen shows its name and color without a click and its color box follows the picker. Details: `development/backportedTempad/PORT_NOTES.md` 11; SQ-TP-42, CQ-TP-17, CQ-TP-18.
+- 2026-12-16: 2.5 written: closing the view through Nether portals for low-end machines (investigation, `tnt-and-portal #42`, D96).
+- 2026-12-17: 2.5 built: the `netherPortalView` option (`tnt-and-portal #42`, D96, R91). CQ-PRT-10 walk passed, looks are the owner's.

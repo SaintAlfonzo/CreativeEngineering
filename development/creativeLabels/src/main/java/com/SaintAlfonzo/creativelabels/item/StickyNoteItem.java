@@ -45,7 +45,7 @@ import java.util.List;
  */
 public class StickyNoteItem extends Item implements DyeableLeatherItem {
 
-	public static final int TOOLTIP_LINES = 4;
+	public static final int TOOLTIP_LINES = 5;
 
 	public StickyNoteItem(Properties properties) {
 		super(properties.stacksTo(64));

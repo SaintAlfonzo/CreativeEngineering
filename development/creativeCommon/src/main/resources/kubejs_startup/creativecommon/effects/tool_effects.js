@@ -31,7 +31,11 @@
 //    "§7While held:"
 //
 //  effects (held): array of up to 16 { effect, amplifier?, name?, color? } — identical
-//  shape and defaults to armor_effects.js's piece()/set(), see there for field docs.
+//  shape and defaults to armor_effects.js's piece()/set(), see there for field docs. Two more fields:
+//    - duration:        ticks the effect stays after the item leaves the hand (default 40).
+//    - unlessCrouching: true = not given while the wielder crouches, to mine at normal speed (B4). It then runs
+//                       out by itself (default duration 10 ticks); it is never removed, so the same effect from a
+//                       beacon or a potion stays. The tooltip says so.
 //
 //  effects (onHit): array of up to 16 { effect, duration, amplifier?, name?, color? } —
 //  same fields plus the required `duration` above. A spec missing it is dropped with a

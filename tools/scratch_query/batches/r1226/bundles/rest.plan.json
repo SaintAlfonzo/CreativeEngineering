@@ -1,0 +1,62 @@
+[
+ {
+  "id": "SQ-FO-22",
+  "file": "tools/scratch_query/batches/r1205/S3_b_play.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-FO-23",
+  "file": "tools/scratch_query/batches/r1205/S3_b_play.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-FO-24",
+  "file": "tools/scratch_query/batches/r1205/S3_b_play.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-FO-25",
+  "file": "tools/scratch_query/batches/r1205/S3_b_play.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-FO-26",
+  "file": "tools/scratch_query/batches/r1205/S3_b_play.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-BS-22",
+  "file": "tools/scratch_query/batches/r1217/server_a.qb",
+  "section": 3,
+  "phase": "server",
+  "state": "failed",
+  "why": "rerun after fix",
+  "tier": "T2",
+  "client": false
+ }
+]

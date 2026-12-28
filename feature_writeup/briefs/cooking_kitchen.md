@@ -1,6 +1,6 @@
 # Brief: cooking / kitchen
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# cooking`, Sub `kitchen`; swept 2026-10-31 (open rows re-checked,
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# cooking`, Sub `kitchen`; swept 2026-10-31 (open rows re-checked,
 built rows cut down to the table at the end). What got built is written up in [kitchen.md](../kitchen.md) (KT-, last
 KT-24), [remainder_buffer.md](../remainder_buffer.md) (RB-), [stepstool.md](../stepstool.md) (STL-) and
 [crops.md](../crops.md) 2.3 (hoe area, CR-, last CR-99).

@@ -49,7 +49,6 @@ WOODS = {
 	'twisted': ('Twisted', 'architects_palette__twisted_planks'),
 	'dreamwood': ('Dreamwood', 'botania__dreamwood_planks'),
 	'livingwood': ('Livingwood', 'botania__livingwood_planks'),
-	'smoked': ('Smoked', 'create_dd__smoked_planks'),
 	'treated_wood': ('Treated Wood', 'immersiveengineering__treated_wood_horizontal'),
 	'vertical_treated_wood': ('Vertical Treated Wood', 'immersiveengineering__treated_wood_vertical'),
 	'rubberwood': ('Rubberwood', 'myrtrees__rubberwood_planks'),
@@ -57,6 +56,8 @@ WOODS = {
 	'azalea': ('Azalea', 'quark__azalea_planks'),
 	'bamboo': ('Bamboo', 'quark__bamboo_planks'),
 	'driftwood': ('Driftwood', 'upgrade_aquatic__driftwood_planks'),
+	'blossom': ('Blossom', None),  # no reference art: built on the client only (ArtRecipes.PLANKS)
+	'cherry': ('Cherry', None),
 }
 
 RACKS = {

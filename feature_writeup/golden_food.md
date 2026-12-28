@@ -1,6 +1,6 @@
 # Golden Food: donor-jar rebuild (Creative Delight member `portedGolden`)
 
-Plan step J4 of [plan_creative_delight.md](plan_creative_delight.md), TODO row `creativedelight/members #50`. Written and
+Plan step J4 of [plan_creative_delight.md](old_plans_need_execute/plan_creative_delight.md), TODO row `creativedelight/members #50`. Written and
 built 2026-11-02. **Status: BUILT, installed, not booted.** `development/creativeDelight/members/golden`, jar
 `portedGolden-2.0.0-ce-19.2-01.jar`, nested in the Creative Delight jar (`bundle_members`; first CD install 2026-11-02
 23:16 by the plan-K session, `goldenfood-1.19.2-2.0.0.jar` displaced to `jar_archive/displaced/`). Second pass the same
@@ -18,15 +18,6 @@ its textures, models, lang, recipes and loot tables from it at load time; everyt
 code written from the mod's behaviour. Nothing of the upstream jar ships (`checkNoUpstreamResources`, `check_donor.py`).
 
 ## 0. Stews removed (2026-11-10, owner)
-
-<!-- generated:status_index begin open_work sha1=d4627a8c2736 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `baking/baked-goods #38` | Planned | S C P | Full candle integration with every cake |
-| `food/types-and-tuning #24` | Planned | S P | Golden food buffs by food family |
-<!-- generated:status_index end open_work -->
 
 The 6 golden and gilded stews (mushroom stew, beetroot soup, rabbit stew) are no longer registered, with their 6 cans and 6
 jar soft fluids. Gone from: `GoldenItems` (and `ShinyItems.Bowl`), Common's `item_dict.js` / `food_dict.js`, the `goldenfood`
@@ -252,15 +243,15 @@ Scratch queue 2026-11-16: SQ-RC-01 ([recipes_cooking.md](recipes_cooking.md) RC-
 ## 9. Buff family plan (owner draft, scratchpad 2026-11-13, NOT built)
 
 TODO `food/types-and-tuning #24`. Today's effects stay until the owner settles this table. Rule: all effects and
-hunger/saturation are identical inside a family. Sweets and meals gilded rows are still empty (owner has not filled them).
+hunger/saturation are identical inside a family. Sweets and meals gilded rows: owner, 2026-12-26.
 
 | Family | Golden | Gilded |
 |---|---|---|
 | Fruit | Regeneration II 5 s, Speed II 30 s, Nourishment I 30 s | Regeneration III 20 s, Speed III 60 s, Nourishment I 60 s |
 | Veggie | Regeneration II 5 s, Jump Boost II 30 s, Nourishment I 30 s | Regeneration III 20 s, Jump Boost III 60 s, Nourishment I 60 s |
 | Meat and fish | Absorption II 60 s, Resistance II 15 s, Nourishment I 60 s | Absorption IV 120 s, Resistance IV 60 s, Nourishment I 120 s |
-| Sweets | Regeneration II 5 s, Speed II 15 s, Nourishment I 30 s | open |
-| Meals | Regeneration II 5 s, Speed II 15 s, Nourishment I 30 s | open |
+| Sweets | Regeneration II 5 s, Speed II 15 s, Nourishment I 30 s | Regeneration III 20 s, Speed III 60 s, Nourishment I 60 s |
+| Meals | Regeneration II 5 s, Speed II 15 s, Nourishment I 30 s | Regeneration III 20 s, Speed III 60 s, Nourishment I 60 s |
 
 Exception: the golden carrot gives Night Vision instead of Jump Boost (60 s golden, 120 s gilded).
 

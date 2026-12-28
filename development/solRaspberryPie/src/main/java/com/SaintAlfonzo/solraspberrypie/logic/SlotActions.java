@@ -21,6 +21,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -127,6 +128,8 @@ public final class SlotActions {
 		/** A drop's Adjustment entry with its lowered value (it stays in the window), or null. */
 		FoodInstance lowered;
 		List<SlotChoice> slots;
+		/** The slot list before the action; {@link #slots} is already changed or shifted. */
+		List<SlotChoice> original;
 		double before;
 		double after;
 		DietEngine.State sBefore;
@@ -151,38 +154,67 @@ public final class SlotActions {
 			}
 			// A drop's lowered Adjustment entry is counted and shown with the aged foods, marked as lowered (#37)
 			if (lowered != null) p.lowered = ForgeRegistries.ITEMS.getKey(lowered.getItem());
-			lostLines(p);
+			for (Loss l : losses(Ladder.current, sBefore, sAfter, original, slot)) {
+				p.lines.add(l.text());
+				p.yellow.add(l.yellow());
+			}
 			return p;
 		}
+	}
 
-		private void lostLines(S2CPreview p) {
-			Ladder ladder = Ladder.current;
-			for (Rung r : ladder.rungs) {
-				if (!sBefore.active.containsKey(r.key()) || sAfter.active.containsKey(r.key())) continue;
-				Component line = switch (r.kind) {
-					case HEALTH -> hearts(r.amount);
-					case ATTRIBUTE -> attribute(r.id, r.amount);
-					case FLAT -> Component.translatable("solraspberrypie.preview.flat", DietEngine.effectName(r.id, r.level));
-					case SLOT -> Component.translatable("solraspberrypie.slot", r.slotIndex + 1);
-					default -> null;
-				};
-				if (line != null) add(p, line, false);
+	/** One line of the confirm panel's loss list; yellow = kept another way. */
+	public record Loss(Component text, boolean yellow) {}
+
+	/**
+	 * What the player loses between two states: lost hearts in one line, lost stats in one line each, then permanent
+	 * buffs and slots in threshold order, then slot effects. Every effect names where it comes from: a permanent buff, its slot, or the slot
+	 * the panel is about ({@code slot}). {@code slots} is the slot list before the action. Public for the headless test.
+	 */
+	public static List<Loss> losses(Ladder ladder, DietEngine.State before, DietEngine.State after, List<SlotChoice> slots, int slot) {
+		double health = 0;
+		Map<ResourceLocation, Double> attributes = new LinkedHashMap<>();
+		List<Loss> rest = new ArrayList<>();
+		for (Rung r : ladder.rungs) {
+			if (!before.active.containsKey(r.key()) || after.active.containsKey(r.key())) continue;
+			switch (r.kind) {
+				case HEALTH -> health += r.amount;
+				case ATTRIBUTE -> attributes.merge(r.id, r.amount, Double::sum);
+				case FLAT -> rest.add(new Loss(Component.translatable("solraspberrypie.preview.flat", DietEngine.effectName(r.id, r.level)), false));
+				case SLOT -> rest.add(new Loss(Component.translatable("solraspberrypie.slot", r.slotIndex + 1), false));
+				default -> {}
 			}
-			sBefore.slotEffects.forEach((id, lvl) -> {
-				Integer now = sAfter.slotEffects.get(id);
-				if (now != null && now >= lvl) return;
-				if (sAfter.flat.containsKey(id)) {
-					add(p, Component.translatable("solraspberrypie.msg.sustained", DietEngine.effectName(id, 0)), true);
-				} else if (!sAfter.effects.containsKey(id) || sAfter.effects.get(id) < lvl) {
-					add(p, DietEngine.effectName(id, lvl), false);
-				}
-			});
 		}
+		List<Loss> out = new ArrayList<>();
+		if (health != 0) out.add(new Loss(hearts(health), false));
+		attributes.forEach((id, amount) -> {
+			if (amount != 0) out.add(new Loss(attribute(id, amount), false));
+		});
+		out.addAll(rest);
+		before.slotEffects.forEach((id, lvl) -> {
+			Integer now = after.slotEffects.get(id);
+			if (now != null && now >= lvl) return;
+			if (after.flat.containsKey(id)) {
+				out.add(new Loss(Component.translatable("solraspberrypie.msg.sustained", DietEngine.effectName(id, 0)), true));
+			} else if (!after.effects.containsKey(id) || after.effects.get(id) < lvl) {
+				out.add(new Loss(fromSlot(DietEngine.effectName(id, lvl), slotOf(slots, id, before.activeSlots), slot), false));
+			}
+		});
+		return out;
+	}
 
-		private static void add(S2CPreview p, Component line, boolean yellow) {
-			p.lines.add(line);
-			p.yellow.add(yellow);
+	/** The active slot holding the effect, or -1. */
+	private static int slotOf(List<SlotChoice> slots, ResourceLocation effect, int active) {
+		for (int i = 0; i < Math.min(active, slots.size()); i++) {
+			SlotChoice c = slots.get(i);
+			if (c != null && c.effect().equals(effect)) return i;
 		}
+		return -1;
+	}
+
+	private static Component fromSlot(Component name, int from, int slot) {
+		if (from < 0) return name;
+		return from == slot ? Component.translatable("solraspberrypie.preview.this_slot", name)
+				: Component.translatable("solraspberrypie.preview.from_slot", name, from + 1);
 	}
 
 	public static Component hearts(double healthPoints) {
@@ -213,6 +245,7 @@ public final class SlotActions {
 		sim.before = FoodWindow.diversity(original);
 		sim.sBefore = DietEngine.compute(ladder, sim.before, eaten, d.slots, DietEngine.switchedOn(ladder, d), d.maxDiversity);
 		sim.slots = new ArrayList<>(d.slots);
+		sim.original = new ArrayList<>(d.slots);
 
 		if (change) {
 			// food-tuning #50: changing a covered slot (a permanent buff or an unlocked replacement holds its effect) is free.

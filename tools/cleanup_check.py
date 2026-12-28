@@ -10,7 +10,6 @@ Usage: python3 tools/cleanup_check.py [--report FILE] [--quiet]
 import datetime as dt
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 
@@ -20,7 +19,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import table_io  # noqa: E402
 
 TODAY = dt.date.today()
-STATUS_WORDS = re.compile(r'not installed|\binstalled\b|\*\*BUILT|\bBUILT \d{4}|\bDEPLOYED\b|\bVERIFIED\b|^Status:', re.M)
+STATUS_WORDS = re.compile(r'not installed|\binstalled\b|\*\*BUILT|\bBUILT \d{4}|\bDEPLOYED\b(?!\.json)|\bVERIFIED\b|^Status:', re.M)
 DETAIL_WORDS = re.compile(r'not installed|\binstalled\b|\*\*BUILT|\*\*Built|Status was', re.I)
 
 
@@ -29,11 +28,6 @@ def days_since(day):
 		return (TODAY - dt.date.fromisoformat(day[:10])).days
 	except ValueError:
 		return None
-
-
-def run(cmd):
-	r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=300)
-	return r.stdout
 
 
 def checks():
@@ -51,22 +45,6 @@ def checks():
 	out['todo_details_status_words'] = (len(dw), [r['id'] for r in dw])
 	un = [r for r in rows if not r.get('family') and r['status'] != 'Complete']
 	out['todo_unfiled_rows'] = (len(un), ['%s (%s)' % (r['id'], r['status']) for r in un])
-
-	lint = run([sys.executable, 'tools/scratch_query/qrowlint.py', '--quiet'])
-	m = re.search(r'(\d+) error\(s\), (\d+) warning\(s\)', lint)
-	out['queue_dead_ids_errors'] = (int(m.group(1)) if m else 0, [])
-	out['queue_stale_rows'] = (int(m.group(2)) if m else 0, [])
-	arch = run([sys.executable, 'tools/scratch_query/qrun.py', 'archive'])
-	m = re.search(r'archive: (\d+) section', arch)
-	out['queue_archive_eligible'] = (int(m.group(1)) if m else 0,
-									 [l.strip() for l in arch.splitlines() if 'rows current' in l])
-	st = run([sys.executable, 'tools/scratch_query/qrun.py', 'states'])
-	lines = st.splitlines()
-	if len(lines) >= 2 and lines[-1].startswith('total'):
-		cols, tot = lines[0].split()[1:], [int(x) for x in lines[-1].split()[1:]]
-		d = dict(zip(cols, tot))
-		share = d.get('never', 0) / max(1, sum(tot))
-		out['queue_never_share'] = (round(share, 2), ['%d of %d rows never run' % (d.get('never', 0), sum(tot))])
 
 	g = ROOT / '.claude' / 'skills' / 'scratch-test' / 'gotchas.md'
 	found = re.findall(r'^#+ .*Found in r\d+.*$', g.read_text(), re.M) if g.exists() else []
@@ -113,15 +91,15 @@ def checks():
 	done = []
 	for p, sts in sorted(plans.items()):
 		f = FW / p
-		if f.exists() and all(s == 'Complete' for s in sts):
+		# plans_archive/ and old_plans_need_execute/ were placed by the slim-down rule (todo/slimdown_plans.csv)
+		if '/' in p or not f.exists():
+			continue
+		if all(s == 'Complete' for s in sts):
 			head = '\n'.join(f.read_text(errors='replace').split('\n')[:20])
 			if not re.search(r'\b(Closed|CLOSED|Done|DONE|Complete|COMPLETE)\b', head):
 				done.append(p)
 	out['plans_all_complete_open'] = (len(done), done)
 
-	ov = [f['key'] for f in table_io.read_dicts(FW / 'status' / 'features.csv')
-		  if f.get('override') and (days_since(f.get('override_date', '')) or 0) > LIMITS.get('feature_override_days', 30)]
-	out['feature_override_days'] = (len(ov), ov)
 	return out
 
 

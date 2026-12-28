@@ -20,6 +20,7 @@ no type yet get the automatic rules below (and are printed so you can move them)
 item_dict key gets one in the generated "Food mods" block of item_dict.js.
 """
 import argparse
+import functools
 import json
 import re
 import sys
@@ -29,6 +30,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pack_paths  # noqa: E402
 import gen_out  # noqa: E402
+import table_io  # noqa: E402
 
 INSTANCE = Path(__file__).resolve().parent.parent
 EXPORT = INSTANCE / 'kubejs/exported/food'
@@ -59,7 +61,8 @@ TYPES = OrderedDict([
 	('dairy', 'Cheese'),
 	('sweet', 'Desserts and confectionery: cake/pie slices, cookies, candy, chocolate, ice cream'),
 	('sweet/pancake', 'Pancakes eaten as items: single pancakes and pancake dishes (food_families.md dessert/pancake)'),
-	('handheld', 'Sandwiches, burgers, wraps, rolls, skewers, stuffed vegetables, pizza/quiche slices'),
+	('handheld', 'Sandwiches, burgers, wraps, rolls, stuffed vegetables, pizza/quiche slices'),
+	('handheld/skewer', 'Cooked skewers and barbecue sticks (corn dogs stay in handheld)'),
 	('salad', 'Salads'),
 	('soup', 'Soups, stews and broths'),
 	('meal', 'Plated meal (bowl or plate)'),
@@ -80,6 +83,7 @@ EXCLUDE_PREFIX = {
 }
 EXCLUDE = {
 	'solapplepie:lunchbox': 'food container', 'solapplepie:lunchbag': 'food container',
+	'creativedelight:netherite_lunchbox': 'food container',
 	'solapplepie:golden_lunchbox': 'food container',
 	'brewinandchewin:kippers': 'removed (creative-brewing #1)',
 }
@@ -180,8 +184,9 @@ R_DRINK = re.compile(r'((^|_)(juice|tea|latte|coffee|milkshake|smoothie|cider|le
 R_SWEET = re.compile(r'(cake_slice|gateau_slice|pie_slice|cheesecake|cookie|cookies|candy|candies|chocolate|fudge|marshmallow|'
 					 r'marshmellow|ice_cream|popsicle|gummy|custard|pudding|gelatine|bonbon|eclair|glazed_berries|caramel|'
 					 r'(caramel|chocolate|honey|sweet)_roll$|waffle|beignet|gingerbread|smore|honeyed_apple|candy_cane|glazed_walnut|glowgurt)')
-R_HANDHELD = re.compile(r'(sandwich|burger|wrap$|_roll$|_rolls$|skewer|barbecue_stick|kebab|dumplings|stuffed_potato|'
-						r'stuffed_bell_pepper|pizza_slice|quiche_slice|bruschetta|chunkwich|rangoon|meatballs|tempura|'
+R_SKEWER = re.compile(r'(skewer|barbecue_stick)')
+R_HANDHELD = re.compile(r'(sandwich|burger|wrap$|_roll$|_rolls$|skewer|barbecue_stick|dumplings|stuffed_potato|'
+						r'stuffed_bell_pepper|pizza_slice|quiche_slice|bruschetta|rangoon|meatballs|tempura|'
 						r'chunk_nugget)')
 R_MEAL = re.compile(r'(pasta|noodles|lasagna|paella|curry|fried_rice|mushroom_rice|ratatouille|platter|fondue|pierogies|'
 					r'omelet|steak_and_potatoes|shepherds_pie|stuffed_pumpkin|roast_chicken|honey_glazed_ham|roasted_mutton|'
@@ -319,7 +324,15 @@ def excluded_reason(fid):
 	for p, why in EXCLUDE_PREFIX.items():
 		if fid.startswith(p):
 			return why
-	return None
+	return dish_parts().get(fid)
+
+
+@functools.lru_cache(maxsize=None)
+def dish_parts():
+	"""Raw skewers and meat cultures: edible (tools/gen_dish_values.py), but no raw meat that a recipe or a can may take."""
+	table = INSTANCE / 'kubejs/generation_scripts/food/dish_values.csv'
+	why = {'raw skewer': 'raw skewer, only grilled', 'culture': 'meat culture, only grown and cut'}
+	return {r['item']: why[r['kind']] for r in table_io.read_dicts(table) if r['kind'] in why}
 
 
 def classify(f, cooked_from, cut_from, feast_servings):
@@ -355,6 +368,8 @@ def classify(f, cooked_from, cut_from, feast_servings):
 		return 'sweet/pancake'
 	if R_SWEET.search(p):
 		return 'sweet'
+	if R_SKEWER.search(p):
+		return 'handheld/skewer'
 	if R_HANDHELD.search(p) and f.get('remainder') not in BOWLS:
 		return 'handheld'
 	if R_EGG.search(p) and 'and_egg' not in p:

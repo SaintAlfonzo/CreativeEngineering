@@ -1,10 +1,10 @@
 package com.SaintAlfonzo.creativedelight.hearth.block;
 
 import com.SaintAlfonzo.creativedelight.hearth.item.HHItems;
+import com.SaintAlfonzo.creativedelight.cooking.CauldronBoilingRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -12,7 +12,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
@@ -26,13 +25,15 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.registries.ForgeRegistries;
 
-/** A bucket of sap boiled over fire: two steps of 24 s, then a glass bottle takes one Rustic Delight syrup (D4). */
+/**
+ * A bucket of sap boiled over fire, one level per step; at the last level a container item takes the result (D4). Step
+ * time, container and result are the block's {@link CauldronBoilingRecipe} (CD hearthandharvest/recipes.js).
+ */
 public class SapCauldronBlock extends AbstractCauldronBlock {
     public static final IntegerProperty SAP_LEVEL = IntegerProperty.create("sap_level", 0, 3);
-    private static final int STEP = 480;
-    private static final ResourceLocation SYRUP = new ResourceLocation("rusticdelight", "syrup");
+    /** Ticks until the next look when there is no recipe (a reload may bring one). */
+    private static final int NO_RECIPE_WAIT = 480;
 
     public SapCauldronBlock(Properties properties) {
         super(properties, CauldronInteraction.EMPTY);
@@ -57,15 +58,14 @@ public class SapCauldronBlock extends AbstractCauldronBlock {
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         ItemStack held = player.getItemInHand(hand);
-        if (!held.is(Items.GLASS_BOTTLE) || state.getValue(SAP_LEVEL) != 1) return InteractionResult.PASS;
+        if (state.getValue(SAP_LEVEL) != 1) return InteractionResult.PASS;
+        CauldronBoilingRecipe recipe = CauldronBoilingRecipe.of(level, this);
+        if (recipe == null || !recipe.container().test(held)) return InteractionResult.PASS;
         if (!level.isClientSide) {
-            Item syrup = ForgeRegistries.ITEMS.getValue(SYRUP);
+            ItemStack result = recipe.result().copy();
             level.setBlock(pos, Blocks.CAULDRON.defaultBlockState(), 3);
             if (!player.getAbilities().instabuild) held.shrink(1);
-            if (syrup != null) {
-                ItemStack bottle = new ItemStack(syrup);
-                if (!player.getInventory().add(bottle)) player.drop(bottle, false);
-            }
+            if (!player.getInventory().add(result)) player.drop(result, false);
             level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
@@ -74,12 +74,12 @@ public class SapCauldronBlock extends AbstractCauldronBlock {
     @Override
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
         super.onPlace(state, level, pos, oldState, isMoving);
-        if (!level.isClientSide) level.scheduleTick(pos, this, STEP);
+        if (!level.isClientSide) level.scheduleTick(pos, this, stepTicks(level));
     }
 
-    private static boolean heated(Level level, BlockPos pos) {
-        BlockState below = level.getBlockState(pos.below());
-        return below.is(Blocks.FIRE) || (below.hasProperty(BlockStateProperties.LIT) && below.getValue(BlockStateProperties.LIT));
+    private int stepTicks(Level level) {
+        CauldronBoilingRecipe recipe = CauldronBoilingRecipe.of(level, this);
+        return recipe == null ? NO_RECIPE_WAIT : recipe.stepTicks();
     }
 
     /** Fix B6: upstream stops for good if the first tick finds no fire; this keeps checking while there is sap to boil. */
@@ -87,8 +87,8 @@ public class SapCauldronBlock extends AbstractCauldronBlock {
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         int sap = state.getValue(SAP_LEVEL);
         if (sap <= 1) return;
-        if (!heated(level, pos)) {
-            level.scheduleTick(pos, this, STEP);
+        if (!CauldronBoilingRecipe.heated(level, pos) || CauldronBoilingRecipe.of(level, this) == null) {
+            level.scheduleTick(pos, this, stepTicks(level));
             return;
         }
         level.setBlock(pos, state.setValue(SAP_LEVEL, sap - 1), 3);
@@ -97,7 +97,7 @@ public class SapCauldronBlock extends AbstractCauldronBlock {
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (state.getValue(SAP_LEVEL) > 0 && heated(level, pos) && random.nextFloat() < 0.2F) {
+        if (state.getValue(SAP_LEVEL) > 0 && CauldronBoilingRecipe.heated(level, pos) && random.nextFloat() < 0.2F) {
             level.addParticle(ParticleTypes.BUBBLE_POP, pos.getX() + 0.5D + (random.nextDouble() * 0.6D - 0.3D), pos.getY() + 1.0D, pos.getZ() + 0.5D + (random.nextDouble() * 0.6D - 0.3D), 0.0D, 0.1D, 0.0D);
         }
     }

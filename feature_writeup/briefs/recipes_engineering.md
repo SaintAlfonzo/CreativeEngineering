@@ -1,6 +1,6 @@
 # Brief: recipes / engineering
 
-Written 2026-10-21 for the open `recipes/engineering` rows of [TODO.md](../todo/TODO.md). Reference writeup:
+Written 2026-10-21 for the open `recipes/engineering` rows of [TODO.md](../todo/todo.csv). Reference writeup:
 [recipes_engineering.md](../recipes_engineering.md) (test prefix **RE-**, last used RE-20; new tests below start at
 RE-21, take the next free number when you add them). Components and the sawmill are in
 [engineering.md](../engineering.md) (`EN-`). Layout: [README.md](README.md).
@@ -216,7 +216,7 @@ Fix four small inconsistencies in one pass.
   the same problem; keep inputs value-consistent.
 
 ### Tests
-Built 2026-11-16 ([plan_small_fixes_1116.md](../plan_small_fixes_1116.md) P7): numbered RE-31, RE-32, RE-33 in
+Built 2026-11-16 ([plan_small_fixes_1116.md](../old_plans_need_execute/plan_small_fixes_1116.md) P7): numbered RE-31, RE-32, RE-33 in
 [recipes_engineering.md](../recipes_engineering.md) (RE-24 to RE-30 were taken); queue SQ-RE-31 to -33.
 - [ ] **RE-24 Coal:** 9 coal blocks in a pressure chamber at 8 bar -> a diamond (1 block left) or 2 shards (1 left); either
   is one diamond's worth.

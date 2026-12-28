@@ -59,15 +59,15 @@ x = 1000
 for name, blk, exp in samples:
 	w(f"> setblock {x} -60 1050 {blk}")
 	for t in TIERS:
-		w(f"> execute if block {x} -60 1050 #creativecompat:passthrough/{t} run say PTH20-{name}-IN-{t}")
+		w(f"> execute if block {x} -60 1050 #creativeatmosphere:passthrough/{t} run say PTH20-{name}-IN-{t}")
 	x += 2
 w("> setblock 1060 -61 1050 minecraft:farmland")
 w("> setblock 1060 -60 1050 farmersdelight:tomatoes")
-w("> execute if block 1060 -60 1050 #creativecompat:passthrough_growth_any run say PTH20-tomatoes-IN-growth_any")
+w("> execute if block 1060 -60 1050 #creativeatmosphere:passthrough_growth_any run say PTH20-tomatoes-IN-growth_any")
 w("> setblock 1062 -61 1050 minecraft:farmland")
 w("> setblock 1062 -60 1050 farmersdelight:budding_tomatoes")
-w("> execute if block 1062 -60 1050 #creativecompat:passthrough_growth_any run say PTH20-budding-IN-growth_any")
-w("> execute if block 1014 -60 1050 #creativecompat:passthrough/rope run say PTH20-rope_tomatoes-ROPE")
+w("> execute if block 1062 -60 1050 #creativeatmosphere:passthrough_growth_any run say PTH20-budding-IN-growth_any")
+w("> execute if block 1014 -60 1050 #creativeatmosphere:passthrough/rope run say PTH20-rope_tomatoes-ROPE")
 w("pace 1")
 for name, blk, exp in samples:
 	for t in exp:
@@ -105,7 +105,7 @@ for name, eid, g in ents:
 w("sleep 1")
 for name, eid, g in ents:
 	for gg in groups:
-		w(f"> execute as @e[tag=e21_{name},limit=1] if entity @s[type=#creativecompat:passthrough/{gg}] run say PTH21-{name}-IN-{gg}")
+		w(f"> execute as @e[tag=e21_{name},limit=1] if entity @s[type=#creativeatmosphere:passthrough/{gg}] run say PTH21-{name}-IN-{gg}")
 	for o in other:
 		w(f"> execute as @e[tag=e21_{name},limit=1] if entity @s[type=#creativecompat:{o}] run say PTH21-{name}-IN-{o}")
 	w(f"> execute unless entity @e[tag=e21_{name}] run say PTH21-{name}-MISSING")

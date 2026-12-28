@@ -29,9 +29,11 @@ ServerEvents.recipes(e => {
 			'display:{Name:\'{"text":"Berserker\\\'s Brew","italic":false}\'}}'),
 			[i.blaze_powder, i.salt, i.crimson_fungus, i.fermented_spider_eye, i.ghast_tear], e, 'berserks_brew',
 			{ time: 400, container: i.glass_bottle })
-		R.remove({ id: 'vintagedelight:fermenting/leather_from_fermenting' }, e)
-		R.vdPickling(Item.of(i.leather, 2), [Item.of(i.rotten_flesh, 2), Item.of(i.any_bark, 2), i.salt, i.vinegar_jar], e,
-			'leather_from_fermenting', { time: 4800 }) // the jar's leftover (empty mason jar) comes back through the leftover slots
+		if (R.tagFilled(i.any_bark)) {
+			R.remove({ id: 'vintagedelight:fermenting/leather_from_fermenting' }, e)
+			R.vdPickling(Item.of(i.leather, 2), [Item.of(i.rotten_flesh, 2), Item.of(i.any_bark, 2), i.salt, i.vinegar_jar], e,
+				'leather_from_fermenting', { time: 4800 }) // the jar's leftover (empty mason jar) comes back through the leftover slots
+		}
 		// Fermented spider eye: the sugar slot takes the plain sweetener tag like the crafting recipe (minecraft/recipes.js;
 		// replaceInput does not reach this recipe type). Rest as upstream.
 		R.remove({ id: 'vintagedelight:fermenting/fermented_spider_eye_from_fermenting' }, e)
@@ -49,20 +51,13 @@ ServerEvents.recipes(e => {
 			'pickle_from_fermenting', { time: 2400 })
 
 		//######################### Kimchi ######################### One kimchi (merges/dishes #9, owner): Vintage's kimchi
-		// wins, Brewin's is removed (vintage_items.js). Beside upstream's ghost pepper recipe (kept), one recipe per
-		// pickleable in the pepper's slot: 4 cabbage leaves + salt + it -> 4 kimchi, upstream's time; no pickled pepper on
-		// the side (no pepper goes in).
-		var kimchiBases = [
-			['cucumber', global.CD.on('veggiesdelight') ? [i.cucumber, i.zucchini] : i.cucumber],
-			['onion', i.onion],
-			['egg', i.eggs],
-			['sea_pickle', i.sea_pickle],
-			['beetroot', i.beetroot],
-			['fish', i.t_whole_raw_fish]
-		]
-		kimchiBases.forEach(b => {
-			R.vdPickling(Item.of(i.vintagedelight_kimchi, 4), [Item.of(i.cabbage_leaf, 4), i.salt, b[1]], e, 'kimchi_from_' + b[0])
-		})
+		// wins, Brewin's is removed (vintage_items.js). One recipe (merges/dishes #15, S38): 4 cabbage leaves + salt + any one
+		// pickleable -> 4 kimchi, upstream's time. Upstream's ghost pepper recipe goes into it, so no pickled pepper comes on
+		// the side any more.
+		R.remove({ id: 'vintagedelight:fermenting/kimchi_from_fermenting' }, e)
+		R.vdPickling(Item.of(i.vintagedelight_kimchi, 4), [Item.of(i.cabbage_leaf, 4), i.salt,
+			[i.t_chilipepper, i.cucumber, i.onion, i.eggs, i.sea_pickle, i.beetroot, i.t_whole_raw_fish]
+				.concat(global.CD.on('veggiesdelight') ? [i.zucchini] : [])], e, 'kimchi')
 
 		//######################### Nut mash ######################### One nut butter (merges/dishes #7, owner): Vintage's nut
 		// mash, mason jar only. The bottle and Delightful's nut butter merge into the jar (swaps); the bottle <-> jar crafts
@@ -75,10 +70,11 @@ ServerEvents.recipes(e => {
 
 		//######################### Pickle soup #########################
 		// Pickle soup (dishes/pickles-and-ferments #3): the pickle slot takes any pickled veggie (#creativedelight:pickled_veg,
-		// tags.js), and the carrot and potato slots any vegetable (the veggie variant). Beetroot, salad ingredient, time and
-		// xp as upstream.
+		// tags.js), the carrot and potato slots any vegetable (the veggie variant), the beetroot any root (dishes/meals #21).
+		// Salad ingredient, time and xp as upstream. Veggies Delight's compat version is the same dish and goes.
 		R.remove({ id: 'vintagedelight:cooking/pickle_soup' }, e)
-		R.fdCooking([i.t_pickled_veg, i.vegetables, i.vegetables, i.beetroot, i.salad_ingredients], i.pickle_soup, e,
+		R.remove({ id: 'veggiesdelight:compat/vintagedelight/cooking/pickle_soup' }, e)
+		R.fdCooking([i.t_pickled_veg, i.vegetables, i.vegetables, i.t_root_vegetables, i.salad_ingredients], i.pickle_soup, e,
 			'pickle_soup', 1.0, 200)
 
 		//######################### One salt #########################
@@ -103,16 +99,30 @@ ServerEvents.recipes(e => {
 				{ time: 2400 }) // vinegar jar: its empty mason jar returns as the leftover
 		})
 
+		// Century Egg: from a pickled egg and coal, same three hours (dishes/pickles-and-ferments #9; was an egg, coal and salt)
+		R.remove({ id: 'vintagedelight:fermenting/century_egg_from_fermenting' }, e)
+		R.vdPickling(i.century_egg, [i.pickled_egg, i.coal], e, 'century_egg_from_fermenting', { time: 216000 })
+
 		// Tactical Fishing writes a catch recipe for every bucket item. No salt bucket (removed) and no powdered sugar
 		// bucket catch.
 		R.remove({ id: 'tactical_fishing:fishing_vintagedelight_salt_bucket' }, e)
-		R.remove({ id: 'tactical_fishing:fishing_creativeengineering_powdered_sugar_bucket' }, e)
+		// The catch id follows the bucket's id (its namespace moved to creativedelight; sweeteners-and-syrups #1)
+		R.remove({ id: 'tactical_fishing:fishing_' + String(i.powdered_sugar_bucket).replace(':', '_') }, e)
 
 		//######################### Salted fish #########################
 		// Salted cod and salmon are out (vintageport #11, removed_items.js); Surstromming stays. The Salt's Salted
 		// cooked fish is a different thing and stays.
 		R.remove({ id: 'vintagedelight:salted_cod' }, e)
 		R.remove({ id: 'vintagedelight:salted_salmon' }, e)
+
+		//######################### Cheese #########################
+		// Cheese Wheel, Cheese Slice, Cheese Mold and Cheese Curds: hidden and without a recipe, ids kept
+		// (dairy-fats-and-batter #13; CD startup vintagedelight/vintage_items.js). Slice & Dice copies the cut and the pot
+		// recipe only while they are there. A placed mold still works with curds a player has.
+		R.remove({ id: 'vintagedelight:cheese_wheel_from_slices' }, e)
+		R.remove({ id: 'vintagedelight:cutting/cheese_wheel_from_cutting' }, e)
+		R.remove({ id: 'vintagedelight:cheese_mold' }, e)
+		R.remove({ id: 'vintagedelight:cooking/cheese_curds' }, e)
 
 		//######################### Wild ghost pepper seeds #########################
 		// 2 seeds from the millstone and crushing wheels, 3 from the IE Crusher (were 1 each; vintageport #12).
@@ -125,10 +135,14 @@ ServerEvents.recipes(e => {
 		// Rows below: Creative Delight members #3.
 
 		//######################### Bread #########################
-		// Oat dough is a #forge:dough: no furnace, smoker or campfire bread (its 3 raw oats -> bread craft stays, as wheat). It bakes
-		// into bread in the oven like every dough (farmersdelight/recipes.js "Bread from dough").
+		// Oat Dough and Veggie Dough cook into plain bread in the furnace, smoker and campfire (breads-and-dough #3; the
+		// family's times replace the port's two recipes); oat dough also bakes in the oven like every #forge:dough
+		// (farmersdelight/recipes.js "Bread from dough"). Its 3 raw oats -> bread craft stays, as wheat.
+		var F = global.CD.food(e)
 		R.remove({ id: 'vintagedelight:bread_from_smelting' }, e)
 		R.remove({ id: 'vintagedelight:bread_from_smoking' }, e)
+		F.breadCook(i.oat_dough, i.minecraft_bread)
+		F.breadCook(i.cucumber_dough, i.minecraft_bread)
 
 		//######################### Veggie Noodles #########################
 		// The cucumber noodles are Veggie Noodles (client namechanges.js; TODO dishes/meals #43): the cucumber dough
@@ -140,29 +154,11 @@ ServerEvents.recipes(e => {
 		// A craft beside the Pickling Jar recipe (TODO dishes/meals #22): 3 raw oats, a fruit slice, a berry, milk, bowl
 		R.shapeless(i.overnight_oats, [i.raw_oats, i.raw_oats, i.raw_oats, i.t_fruit_salad_slice, i.t_berries, i.milk, i.bowl], e, 'overnight_oats')
 
-		//######################### Burgers #########################
-		// The pack's burger rule (creativedelight/recipes.js): shaped, any #forge:bread, cheese never milk; the assembly is the only
-		// automation. Pattern: toppings on top, patty in the middle, bread at the bottom.
-		;[
-			'vintagedelight:cheese_burger', 'vintagedelight:deluxe_burger',
-			'veggiesdelight:compat/vintagedelight/cheese_burger', 'veggiesdelight:compat/vintagedelight/deluxe_burger',
-		].forEach(id => R.remove({ id: id }, e))
-		// Vintage Delight's two burgers (vintage_delight.md 4 step 9): its cheese slice, so neither grid matches Delightful's
-		// cheeseburgers (wedges) while both lines ship; beef or Veggies Delight's veggie patty (Veggies' compat versions).
-		// The assemblies start on the slice; the deluxe one on the patty, like the egg burger
-		var vtdPatty = [i.beef_patty, i.cooked_vegetarian_patty]
-		;[
-			// [key, pattern, keys, assembly base, deploy steps in order]
-			['cheese_burger', ['STO', 'CP ', ' B '], { S: i.salad_ingredients, T: i.tomato, O: i.onion, C: i.cheese_slice, P: vtdPatty, B: i.t_bread },
-				i.t_bread, [i.cheese_slice, vtdPatty, i.salad_ingredients, i.tomato, i.onion]],
-			['deluxe_burger', ['STO', 'APE', 'CB '], { S: i.salad_ingredients, T: i.tomato, O: i.onion, A: i.cooked_bacon, P: vtdPatty, E: i.cooked_eggs, C: i.cheese_slice, B: i.t_bread },
-				i.beef_patty, [i.cheese_slice, i.cooked_eggs, i.cooked_bacon, i.salad_ingredients, i.tomato, i.onion, i.t_bread]],
-		].forEach(([key, pattern, keys, base, steps]) => {
-			R.shaped(i[key], pattern, keys, e, key + '_manual_only')
-			var inc = R.incomplete(key)
-			R.createSequencedAssembly(i[key], base,
-				steps.map(s => e.recipes.create.deploying(inc, [inc, Ingredient.of(s)])),
-				[key], e, key + '_sequenced_assembly', 1)
-		})
+		//######################### Honey #########################
+		// The dry sweets take a honeycomb for the honey bottle (food-tuning #80)
+		;['chocolate_granola_bar', 'deluxe_granola_bar', 'fruity_granola_bar', 'honey_roasted_peanut'].forEach(n =>
+			R.replaceInput({ id: 'vintagedelight:' + n }, i.honey_bottle, [i.honey_bottle, i.honeycomb], e))
+
+		// Its two burgers and the Nut Mash and Jam Sandwich: creativedelight/sandwiches.js
 	})
 })

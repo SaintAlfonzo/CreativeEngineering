@@ -94,8 +94,7 @@ public final class KettleDrinks {
 		Set<Fluid> holds = new HashSet<>();
 		for (Recipe<?> r : rm.getAllRecipesFor(FRRecipeTypes.BREWING.get())) {
 			if (r instanceof KettleRecipe kr) {
-				FluidStack base = KettleBases.get(kr);
-				if (!base.isEmpty()) holds.add(base.getFluid());
+				KettleBases.get(kr).forEach(base -> holds.add(base.getFluid()));
 			}
 		}
 		fluidOfBottle = byBottle;

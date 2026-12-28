@@ -33,7 +33,7 @@ import net.minecraftforge.registries.RegistryObject;
  * The Shipping Bin port (feature_writeup/farming_for_blockheads.md, TODO mod-integration #7): our own code written from
  * the behavior of Farming for Blockheads 26.3.0.2 (All Rights Reserved), registered under the upstream namespace
  * {@code farmingforblockheads} so the donor jar's art (blockstates, models, textures, read at runtime from
- * {@code blockheads_upstream/}, {@link UpstreamJars}) matches by id. Farming for Blockheads itself is not installed.
+ * {@code upstream/}, {@link UpstreamJars}) matches by id. Farming for Blockheads itself is not installed.
  * Registers the bin (block, item, block entity, menu), the {@code farmingforblockheads:shipping_bin} recipe type, the
  * payout loot number provider and conditions ({@link ShipmentLoot}), the carriers (balloon, crate, falling crate,
  * courier) and the Courier Spawn Point (ruling D5b; its id is ours).

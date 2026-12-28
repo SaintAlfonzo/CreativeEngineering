@@ -8,7 +8,7 @@ donor-jar backport, folded into Creative Delight as member `backportedRustic` (s
 with the Creative Delight jar. Before that, installed: `rusticdelight-forge-1.19.2-1.3.0.jar` (`mods/`, `server_mods/`), the last 1.19.2 build
 (2024-11-15). Evaluated 2026-10-25 against `devmods/checkNewerVersionForContent/rusticdelight-forge-1.20.1-1.7.0.jar`
 (1.20.1 / Forge), method in [devmods_evaluation.md](devmods_evaluation.md) section 1. Both jars unpacked in
-`DecompiledMods/`. Plan row: `largecontent/mod-additions #19` in [todo/TODO.md](todo/TODO.md).
+`DecompiledMods/`. Plan row: `largecontent/mod-additions #19` in [todo/TODO.md](todo/todo.csv).
 
 **Licence: MIT on Forge, CONFIRMED by the author 2026-11-10** (PhantomWing, Discord; screenshot `communications/RusticDelight-PhantomWing.png`; porting and inclusion welcome; the old 1.19.2 build is outdated and gets no content backports). Both jars' `mods.toml` still say All Rights Reserved, which the author's answer overrides. See 5.13.
 Data facts (a recipe's inputs, a food value) can be rewritten in our own scripts. Getting the new items means either
@@ -21,31 +21,6 @@ coffees give Caffeinated through `food_values.js`), the bell pepper survivor ove
 `farming/crops #9`). Comfort stays on soups (FD decision, [farmers_delight.md](farmers_delight.md) 2.5).
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=2199680fa41c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 18 open TODO rows (Planned 2, In Progress 1, Testing 15), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `farming/wild-crops #10` | Planned | S | Move wild bell peppers from jungles (warm wet) to the warm dry grassy biomes |
-| `potions/effects #17` | Planned | S P T | One pack Haste potion line, replacing the Rustic and Miner's lines |
-| `farming/crops #16` | In Progress | S P T | Village farm crops audit |
-| `creativedelight/members #11` | Testing | S+ C P T | Coffee unification in Creative Delight |
-| `creativedelight/members #14` | Testing | S~ C P T | Rustic: peppers, medleys and stuffed peppers |
-| `creativedelight/members #15` | Testing | S~ C P | Rustic: pancake rework |
-| `creativedelight/members #16` | Testing | S+ C P | Rustic: syrup changes and maple foods |
-| `creativedelight/members #17` | Testing | S~ C P | Rustic: coffee foods and brown dye |
-| `creativedelight/members #18` | Testing | S+ C P | Rustic: fried foods and calamari |
-| `creativedelight/members #19` | Testing | S~ C P | Rustic: cherry blossom foods |
-| `creativedelight/members #20` | Testing | S+ C P | Rustic: bell pepper dishes and pizza supreme |
-| `creativedelight/members #21` | Testing | S+ P T | Rustic: food effects pass |
-| `creativedelight/members #43` | Testing | S+ P | Rustic foods lose Nourishment: comfort/nourishment json has no Rustic entries |
-| `dishes/meals #41` | Testing | S+ C P | Second stuffed pepper recipe |
-| `largecontent/mod-additions #19` | Testing | S~ C P T | Rustic Delight 1.7.0 backport in Creative Delight |
-| `loot/tables #13` | Testing | S+ P T | Rustic Pale and Dark seeds in the loot overhaul |
-| `loot/trader #4` | Testing | S P T | Rustic pepper seeds from the wandering trader (rare) |
-| `ui/tooltips #10` | Testing | C P | Broken tooltips: Rustic syrup, pumpkin, cherry blossom tea |
-<!-- generated:status_index end open_work -->
 
 ## 1. How it was read
 
@@ -202,7 +177,7 @@ saturation [0.8], Chocolate and Vegetable pancake servings 4 / 0.6 [3 / 0.6], ho
 
 ### 5.4 Loot, worldgen, villages, trades, names
 
-- Dark seeds: `minecraft:chests/ancient_city` and `ancient_city_ice_box`, share 0.04, 1-3. Pale seeds: the 11
+- Dark seeds: `minecraft:chests/ancient_city` and `ancient_city_ice_box`, share 0.03, one seed. Pale seeds: the 11
   `skyvillages:chests/sky_village_*` tables and `cloudstorage:chests/loot_balloon`, same share (`rusticdelight/loot.js`;
   marked for the loot overhaul, TODO). Crates and bags of the new colors unpack like the base ones.
 - Rare Wandering Trader offer: Pale or Dark seeds, 1 seed for 48 emeralds (5 until 2026-11-02, 5.11), 3 uses (`rusticdelight/trades.js`). The port keeps
@@ -238,7 +213,7 @@ Offline 2026-10-25: `:backportedRustic:build`; `tools/check_donor.py` 0 problems
 reference resolves, no 1.20-only loot type left, no recipe item missing from the last `/dumpall`); `gen_crop_worldgen_table.py`
 resolves the new row; `build_deploy.py` reads the donor pin. 2026-10-26: all 30 donor models naming `template_crop_cross`
 match the translator's rename; `platter.png` is in the built repackedFarmers. Live: SQ-RD-01 to SQ-RD-32 in
-[testing/scratch_queue.md](testing/scratch_queue.md) (RD-n = SQ-RD-n), queued. RD-01 to RD-12 cover the boot, old
+`scratch_queue.md` (removed 2026-12-01) (RD-n = SQ-RD-n), queued. RD-01 to RD-12 cover the boot, old
 worlds and the pack rows; RD-13 to RD-31 (added 2026-10-25, owner: every scratch test the port needs) cover each new
 content group, the worldgen and village rows, the client side and the cutover. RD-32 (2026-10-26): crop and medley textures. RD-33 (2026-10-28): the roasted-pepper stuffed pepper recipes. RD-34 (2026-11-01): potato -> 3 slices on the board and the slicer.
 
@@ -271,9 +246,9 @@ oil). Tests: RD-13, RD-24.
 
 **Village farms: audit done, built 2026-10-25 (crops.md 2.11).** Was: only savanna farms changed (5.4). Owner: every village farm type should grow more
 crop options, and the wild-crop biome rules may be loosened for some crops when they choose village farms. Row
-[TODO](todo/TODO.md) `farming/crops #16`.
+[TODO](todo/todo.csv) `farming/crops #16`.
 
-**Coffee: unification marked as Creative Delight work, Rustic's coffee recipes kept.** Row [TODO](todo/TODO.md)
+**Coffee: unification marked as Creative Delight work, Rustic's coffee recipes kept.** Row [TODO](todo/todo.csv)
 `creativedelight/members #11`. Found while checking: Syrup, Pumpkin and Cherry Blossom Coffee (new in 1.7.0) are not in the
 `food_values.js` Caffeinated swap, so they still give upstream's Speed and Haste (RD-20 records it). Fixed 2026-11-01 (5.10).
 
@@ -300,7 +275,7 @@ trader (`loot/trader #4`).
 ### 5.10 Owner decisions built, 2026-11-01 (creative_delight.md 33, 33.1)
 
 Built offline (CD jar and Creative Brewing jar built 2026-11-01 20:30, not installed, not run). Live checks: SQ-RDX-01 to
-SQ-RDX-14 in [testing/scratch_queue.md](testing/scratch_queue.md) (RD-35 to RD-48 = SQ-RDX-01 to -14).
+SQ-RDX-14 in `scratch_queue.md` (removed 2026-12-01) (RD-35 to RD-48 = SQ-RDX-01 to -14).
 
 | Row | Built | Where |
 |---|---|---|
@@ -361,7 +336,7 @@ PhantomWing confirmed MIT for the Forge builds and welcomed the port. Effects:
 - **Donor route is now optional.** MIT allows copying the textures, models, lang and data into `members/rustic` and shipping them, so `rustic_upstream/` would no longer be needed on clients and servers (no `DonorJars` / `RusticTranslator` runtime read for these files). Cost: the translator's 1.20 to 1.19.2 fixes would have to be applied once at build time and the result committed. Not started; owner decides (open question below).
 - **Required either way:** keep the MIT license text and PhantomWing's copyright notice in the jar and in the notices page for any copied file. Our own code stays GPLv3. Check the CD notices file lists Rustic as MIT with the author's name.
 - **Cleanup that is now allowed:** drop the "treat as All Rights Reserved" caution; the Rustic cutover note (5.7) still needs `rustic_upstream/` copied only while the donor route stays.
-- **Answered 2026-11-10: bake in** ([plan_rustic_fold_in.md](plan_rustic_fold_in.md), built: 5.14). Was: keep the donor route (no work, jar read at runtime) or bake the files in (removes the extra folder and the upstream-jar dependency, one build-tool task)? Recommendation: bake in only if you want to drop `rustic_upstream/`; otherwise leave as is.
+- **Answered 2026-11-10: bake in** ([plan_rustic_fold_in.md](old_plans_need_execute/plan_rustic_fold_in.md), built: 5.14). Was: keep the donor route (no work, jar read at runtime) or bake the files in (removes the extra folder and the upstream-jar dependency, one build-tool task)? Recommendation: bake in only if you want to drop `rustic_upstream/`; otherwise leave as is.
 
 ### 5.14 Built 2026-11-10: art and data baked into the member (plan_rustic_fold_in.md)
 

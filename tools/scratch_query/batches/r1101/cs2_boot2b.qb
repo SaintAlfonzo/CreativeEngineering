@@ -2,6 +2,8 @@
 pace 2
 
 ## SQ-CMP-02b | second boot: no moved-sections WARN, CE file stays without the six
+@family server/jarsets/pack
+@feature creative_compat
 bootexpect \[creativecompat\] loaded \(config/
 bootreject still has sections that moved to config/creativecompat-common.toml
 bootreject \[swaps\] config sections .* carried over

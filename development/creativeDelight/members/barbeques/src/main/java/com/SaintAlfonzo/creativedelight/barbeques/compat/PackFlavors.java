@@ -9,7 +9,6 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nullable;
@@ -47,16 +46,7 @@ public final class PackFlavors {
         return out;
     }
 
-    /** The food with its seasonings' fast, always-edible and effect-transform kinds. */
-    @Nullable
-    public static FoodProperties foodProperties(ItemStack stack, @Nullable FoodProperties base) {
-        if (base == null || of(stack).isEmpty()) {
-            return base;
-        }
-        return Flavors.foodProperties(stack, base);
-    }
-
-    /** The Grill puts {@code grilled} on a skewer it finished (within the cap rules). */
+    /** The Grill puts {@code grilled} on a food it finished (within the cap rules). */
     public static void addGrilled(ItemStack stack) {
         Flavors.addFromStation(stack, GRILLED);
     }

@@ -22,14 +22,5 @@ if (global.CD) global.CD.genPut('placeable', 'nethersdelight', {
  ],
  "placeable_on_plate": [
   "nether_skewer"
- ],
- "placeable_on_coaster": [
-  "grilled_strider",
-  "nether_skewer",
-  "plate_of_stuffed_hoglin_ham",
-  "plate_of_stuffed_hoglin_roast",
-  "plate_of_stuffed_hoglin_snout",
-  "strider_moss_stew",
-  "warped_moldy_meat"
  ]
 })

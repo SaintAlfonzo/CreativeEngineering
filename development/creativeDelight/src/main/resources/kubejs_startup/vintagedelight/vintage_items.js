@@ -6,6 +6,11 @@
 // data/creativedelight/kubejs/vintagedelight/recipes.js. Surstromming stays.
 global.removedItems.push(global.item.salted_cod, global.item.salted_salmon)
 
+// Vintage's cheese is out (dairy-fats-and-batter #13): wheel, slice, mold and curds are hidden in JEI, tags stripped, ids
+// kept; their recipes are removed in data/creativedelight/kubejs/vintagedelight/recipes.js. Dishes take any cheese
+// (#forge:cheese).
+global.removedItems.push(global.item.cheese_wheel, global.item.cheese_slice, global.item.cheese_mold, global.item.cheese_curds)
+
 // One kimchi (merges/dishes #9, owner): Vintage's kimchi wins. Brewin's kimchi is removed, not merged: hidden in JEI,
 // tags stripped, its recipes not carried over (Creative Brewing's alcohol.js drops the pack's jar recipe). The new
 // kimchi recipes are in data/creativedelight/kubejs/vintagedelight/recipes.js; the id is in Creative Brewing's
@@ -24,6 +29,10 @@ global.foodValueCopies = global.foodValueCopies || {}
 global.foodValueCopies.ghost_charcoal = { absolute: { nutrition: 0, saturationMod: 0, alwaysEat: true,
 	effects: [{ effect: 'wither', ticks: 100 }, { effect: 'fire_resistance', ticks: 3600 }] } }
 
+// A raw ghost pepper gives Rage Aura I for 10 s; hunger and saturation stay
+global.foodValueCopies.ghost_pepper = { absolute: { keepEffects: true, dropEffects: ['rage_aura'],
+	effects: [{ effect: 'rage_aura', ticks: 200 }] } }
+
 // Pickled Sea Pickle (TODO dishes/pickles-and-ferments #1): sea pickles from the Pickling Jar, no honey (recipe in
 // data/creativedelight/kubejs/vintagedelight/recipes.js). It replaces Brewin' and Chewin's Pickled Pickles, which merge
 // into it (the pair is in item_merges.js here; recipes, loot and inventories swap). Values: the Pickled
@@ -34,6 +43,9 @@ StartupEvents.registry('item', e => {
 	reg.item(e, global.item.pickled_sea_pickle).displayName('Pickled Sea Pickle').food(f => {
 		f.hunger(4).saturation(0.3).fastToEat(true)
 	})
+	// Enzymes (dishes/pickles-and-ferments #5): ground mushrooms, the better starter for vinegar (recipes: enzymes.js and
+	// jams.js in data/creativedelight/kubejs/vintagedelight/). Not food.
+	reg.item(e, global.item.enzymes).displayName('Enzymes').texture('creativedelight:item/enzymes')
 })
 
 // One salt (TODO food/seasoning #6): Vintage's pink salt dust is the pack's salt, so The Salt's salt merges into it;

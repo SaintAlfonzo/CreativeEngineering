@@ -35,7 +35,7 @@ ServerEvents.tags('item', e => {
 
 	if (global.has('vinery')) t.addTag(e, i.t_crops_hops, i.hops)   // hops only with Vinery (plan_bugfix_1114 3.1)
 	// Crow feather: arrows, brush and book and quill come through the tag (crow plan C8).
-	t.add(e, '#forge:feathers', i.crow_feather)
+	t.add(e, i.any_feather, i.crow_feather)
 	t.add(e, i.t_flowers, HH_MUMS.map(c => i[c + '_mum']))
 	// Mums go where other small flowers go: pots, planter boxes, flower boxes (plan_bugfix_1114 3.3, TODO #71).
 	var mums = HH_MUMS.map(c => i[c + '_mum'])
@@ -44,7 +44,8 @@ ServerEvents.tags('item', e => {
 	if (has.mod('vinery')) t.add(e, '#vinery:small_flower', mums)
 	if (has.mod('another_furniture')) t.add(e, i.t_planter_box_placeables, mums)
 	if (has.mod('creativecompat')) t.add(e, '#creativecompat:flower_box_plants', mums)
-	// Farmer's Hat XP and the scarecrow's hat slot (N21, N23-18): the four pack hats and H&H's.
+	// Farmer's Hat XP and the scarecrow's hat slot (N21, N23-18): three pack hats and H&H's. The summer hat stays out
+	// (mod-additions #54; hearth_and_harvest.md Farmer's Hat row).
 	t.add(e, i.t_farmers_hats, [i.farmers_hat, i.farmers_hat_helmet, i.straw_hat, i.farmerbrim])
 	t.addTag(e, i.t_seeds_blueberry, i.blueberry_pips)
 })
@@ -86,9 +87,10 @@ ServerEvents.tags('block', e => {
 ServerEvents.tags('entity_type', e => {
 	if (!global.CD || !global.CD.on('hearthandharvest')) return
 	var t = global.tags
+	var en = global.entity
 	// Cleaver butchering (1.4.1's list); manure not from chickens or crows; Pinned exemptions the class checks miss (N25).
-	t.add(e, 'hearthandharvest:can_be_butchered', ['minecraft:chicken', 'minecraft:cow', 'minecraft:pig', 'minecraft:sheep', 'minecraft:rabbit'])
-	t.add(e, 'hearthandharvest:does_not_poop', ['minecraft:chicken', 'hearthandharvest:crow'])
+	t.add(e, 'hearthandharvest:can_be_butchered', [en.chicken, en.cow, en.pig, en.sheep, en.rabbit])
+	t.add(e, 'hearthandharvest:does_not_poop', [en.chicken, 'hearthandharvest:crow'])
 	t.add(e, 'hearthandharvest:pinned_immune', ['minecraft:bat', 'minecraft:vex', 'minecraft:blaze', 'minecraft:allay'])
 })
 

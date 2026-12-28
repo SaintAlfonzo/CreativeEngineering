@@ -15,17 +15,9 @@ import vectorwing.farmersdelight.client.renderer.CanvasSignRenderer;
 /**
  * Port: 1.19.2 signs cache their split lines (SignBlockEntity#getRenderMessages). While the viewer is Tipsy enough the
  * lines are built fresh each frame from scrambled text and the cache is left alone, so signs read normally again once
- * the effect drops.
+ * the effect drops. The helper lives in BnCClientTextUtils: a mixin package may only hold mixin classes.
  */
 public class TipsySignRendererMixin {
-   static FormattedCharSequence[] brewinandchewin$scrambled(SignBlockEntity sign, boolean filtered, Function<Component, FormattedCharSequence> splitter) {
-      FormattedCharSequence[] lines = new FormattedCharSequence[4];
-      for (int i = 0; i < 4; i++) {
-         lines[i] = splitter.apply(BnCClientTextUtils.signLine(sign.getMessage(i, filtered)));
-      }
-      return lines;
-   }
-
    @Mixin(SignRenderer.class)
    public static class TipsySignRenderMixin {
       @WrapOperation(
@@ -35,7 +27,7 @@ public class TipsySignRendererMixin {
       private FormattedCharSequence[] brewinandchewin$renderSignText(
          SignBlockEntity sign, boolean filtered, Function<Component, FormattedCharSequence> splitter, Operation<FormattedCharSequence[]> original
       ) {
-         return BnCClientTextUtils.shouldScrambleSigns() ? brewinandchewin$scrambled(sign, filtered, splitter) : original.call(sign, filtered, splitter);
+         return BnCClientTextUtils.shouldScrambleSigns() ? BnCClientTextUtils.scrambledSignLines(sign, filtered, splitter) : original.call(sign, filtered, splitter);
       }
    }
 
@@ -48,7 +40,7 @@ public class TipsySignRendererMixin {
       private FormattedCharSequence[] brewinandchewin$renderSignText(
          SignBlockEntity sign, boolean filtered, Function<Component, FormattedCharSequence> splitter, Operation<FormattedCharSequence[]> original
       ) {
-         return BnCClientTextUtils.shouldScrambleSigns() ? brewinandchewin$scrambled(sign, filtered, splitter) : original.call(sign, filtered, splitter);
+         return BnCClientTextUtils.shouldScrambleSigns() ? BnCClientTextUtils.scrambledSignLines(sign, filtered, splitter) : original.call(sign, filtered, splitter);
       }
    }
 }

@@ -81,11 +81,19 @@ def canonical_json(text):
 	except ValueError:
 		return False
 	body = text.rstrip('\n')
-	for indent in (1, 2, 3, 4, '\t'):
-		for ascii_ in (True, False):
-			for sort in (False, True):
-				if json.dumps(obj, indent=indent, ensure_ascii=ascii_, sort_keys=sort) == body:
-					return True
+	# Only the variants that could match are encoded (process #18; indent= uses the slow pure-Python encoder):
+	# - a multi-line dump's second line starts with exactly the indent string; a one-line body tries every indent;
+	# - ensure_ascii=True writes only ASCII and False writes non-ASCII raw, so the body's own text picks one of them
+	#   (an object with no non-ASCII text dumps the same either way);
+	# - sort_keys=True matching means the body's keys are already sorted, so the unsorted dump is the same text.
+	indents = (1, 2, 3, 4, '\t')
+	if '\n' in body:
+		line2 = body.split('\n', 2)[1]
+		ws = line2[:len(line2) - len(line2.lstrip(' \t'))]
+		indents = [i for i in indents if (i if isinstance(i, str) else ' ' * i) == ws]
+	for indent in indents:
+		if json.dumps(obj, indent=indent, ensure_ascii=body.isascii()) == body:
+			return True
 	return False
 
 

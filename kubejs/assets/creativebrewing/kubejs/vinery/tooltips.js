@@ -14,12 +14,11 @@ ItemEvents.tooltip(e => {
 	// itself (DrinkBlockItem.BottleSize), since the sizes live in its code; these are the lines it doesn't write.
 	addTooltips(e,
 		// Processing
-		[i.grapevine_pot, ['Fill with grapes of one type, then jump on it to press juice (counts in JEI)', col.norm]],
 		[i.wine_press, ['Mashes apples, then turns the mash and a wine bottle into apple juice', col.norm]],
 		[i.fermentation_barrel, ['Pour in juice (one type at a time) and add the ingredients and a wine bottle', col.norm],
 			['Sneak right-click with an empty hand to pour the juice out', col.norm]],
 		// Growing
-		[i.grapevine_stem, ['Place two high and plant grape seeds on the top one; jungle grapes need a lattice', col.norm],
+		[i.grapevine_stem, ['Plant grape seeds on it, one stem or two high; jungle grapes need a lattice', col.norm],
 			['Shears give the seed back; breaking a planted stem loses it', col.norm]],
 		// Hops plant on it too (plan_bugfix_1114 3.1; the hops grape type in the port)
 		[i.grapevine_lattice, [global.has.mod('hearthandharvest') ? 'Plant jungle grape seeds or hops on it' : 'Plant jungle grape seeds on it', col.norm],
@@ -35,7 +34,8 @@ ItemEvents.tooltip(e => {
 		// Utility
 		[i.stackable_log, ['A campfire: cooks up to 4 foods and burns 10 minutes; rain can put it out', col.norm],
 			['Add logs to refuel; a shovel or a water bottle puts it out', col.norm]],
-		// Wines
+		// Wines. The apple juice line was Vinery's own until the port, which has no juice lines (item_merges.md 2.5)
+		[i.apple_juice, ['Used to craft Apple Wine and Hard Cider', col.norm]],
 		[i.chorus_wine, ['Makes you wake up in strange places', col.strange]]
 	);
 

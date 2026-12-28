@@ -1,6 +1,6 @@
 # Brief: food / drinks
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# food`, Sub `drinks` (rows 1 to 6, then 7 to 12); verified and
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# food`, Sub `drinks` (rows 1 to 6, then 7 to 12); verified and
 updated 2026-10-31. Writeups:
 [food_catalog.md](../food_catalog.md) (`drink` table), [remainder_buffer.md](../remainder_buffer.md) (kettle leftovers,
 RB-03), [crops.md](../crops.md) V5 / V18 (coffee), [placeable_food.md](../placeable_food.md) and the

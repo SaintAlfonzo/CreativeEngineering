@@ -176,7 +176,7 @@ public class FermentingRecipeCategory implements IRecipeCategory<KegFermentingPo
                .setFluidRenderer(capacity, false, 26, 30)
                .setOverlay(this.kegOverlay, 0, 0)
                // Port (alcohol.md 8.2): the drink's effect lines on the result tank, as on the poured tankard below it.
-               .addTooltipCallback((view, tooltip) -> BoozeItem.addFluidEffectLines(result.fluid(), tooltip));
+               .addTooltipCallback((view, tooltip) -> BoozeItem.mergeFluidEffectLines(result.fluid(), tooltip));
             this.addFluids(resultSlot, this.fluidHelper, List.of(result), resultAmount);
          } else {
             this.addInvisibleFluids(builder, RecipeIngredientRole.OUTPUT, this.fluidHelper, List.of(result), resultAmount);

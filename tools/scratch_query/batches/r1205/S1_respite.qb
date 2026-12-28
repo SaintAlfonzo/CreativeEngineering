@@ -1,0 +1,343 @@
+# Scratch run r1205, row writer S1 (2026-12-04): Farmer's Respite kettle tests without rows (farmers_respite.md).
+# Group A superflat; steps follow the r1103 p2_R.qb kettle rows (PASS there for the bottle and pot rows), rewritten
+# with own forceloads and /cdevtest verbs. perf/runs/r1205w/S1_map.csv maps tests.
+
+@@section 1
+@@title S1 Farmer's Respite kettle (r1205)
+@@family server/player/food
+@@feature farmers_respite
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativedelight creativedevtools
+@@sources feature_writeup/farmers_respite.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersrespite kubejs/data/creativedelight/kubejs/farmersrespite/kettle.js
+@@prep difficulty=normal spawn-monsters=true
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+@@prep toml numarevive-common.toml advanced death_time 1
+
+## SQ-RSP-16 | Kettle: a water bucket fills it to 4, a tea is refused on water, 4 glass bottles take 4 water bottles
+@group A
+@commands a bot right-clicks a kettle with a water bucket, then a Black Tea, then 4 glass bottles
+@pass RSP-01: `water_level=4` and an empty bucket back; after the tea the kettle is still 4 and the tea still held; 4 `minecraft:potion` water bottles and `water_level=0`
+@fails KettleTankMixin (right-click fill and take, fluid kind check)
+@reviewed 2026-12-04
+@from RSP-01
+pace 0.5
+> forceload add 11160 11000 11191 11031
+sleep 1
+> fill 11160 -61 11000 11191 -61 11031 minecraft:stone
+> setblock 11166 -60 11006 minecraft:campfire[lit=true]
+> setblock 11166 -59 11006 farmersrespite:kettle
+> pbot spawn rs1 11166.5 -60 11003.5 minecraft:overworld survival
+sleep 5
+> clear rs1
+> effect clear rs1
+> pbot pickup rs1 off
+> item replace entity rs1 weapon.mainhand with minecraft:water_bucket
+> pbot use rs1 11166 -59 11006 north
+> execute if block 11166 -59 11006 farmersrespite:kettle[water_level=4] run say S1RSP RSP01L41
+expect \] S1RSP RSP01L41$
+> clear rs1 minecraft:bucket 0
+expect Found 1 matching items? on player rs1
+> clear rs1
+> item replace entity rs1 weapon.mainhand with farmersrespite:black_tea
+> pbot use rs1 11166 -59 11006 north
+> execute if block 11166 -59 11006 farmersrespite:kettle[water_level=4] run say S1RSP RSP01L42
+expect \] S1RSP RSP01L42$
+> clear rs1 farmersrespite:black_tea 0
+expect Found 1 matching items? on player rs1
+> clear rs1
+> item replace entity rs1 weapon.mainhand with minecraft:glass_bottle 4
+repeat 4
+> pbot use rs1 11166 -59 11006 north
+end
+> clear rs1 minecraft:potion 0
+expect Found 4 matching items? on player rs1
+> execute if block 11166 -59 11006 farmersrespite:kettle[water_level=0] run say S1RSP RSP01L03
+expect \] S1RSP RSP01L03$
+> pbot remove rs1
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-RSP-17 | Kettle: 2 Black Tea + honey + bottle brews Strong Black Tea to level 1; milk on black tea brews Long Black Tea
+@group A
+@commands a bot pours 2 Black Tea into a heated kettle; honey bottle and a plating bottle written into the inventory; a second kettle with 1 tea, a milk bottle and a bottle
+@pass RSP-02: Strong Black Tea in the output, `water_level=1`, the honey's glass bottle in a leftover slot (LOOK at the block data); RSP-03: Long Black Tea in the second kettle's output
+@fails no brew in all three kettle rows since r1209ff (suspected product, generators-and-tests #64): heat from the campfire (`cdevtest state` line) or the recipe match (whole NBT); kettle.js tier recipes (honey bottle for strong, #forge:milk for long) or KettleTankMixin
+@reviewed 2026-12-11
+@from RSP-02 RSP-03
+pace 0.5
+> forceload add 11160 11032 11191 11063
+sleep 1
+> fill 11160 -61 11032 11191 -61 11063 minecraft:stone
+> setblock 11166 -60 11040 minecraft:campfire[lit=true]
+> setblock 11166 -59 11040 farmersrespite:kettle
+> setblock 11172 -60 11040 minecraft:campfire[lit=true]
+> setblock 11172 -59 11040 farmersrespite:kettle
+> pbot spawn rs2 11166.5 -60 11037.5 minecraft:overworld survival
+sleep 5
+> clear rs2
+> effect clear rs2
+> pbot pickup rs2 off
+> item replace entity rs2 weapon.mainhand with farmersrespite:black_tea 2
+repeat 2
+> pbot use rs2 11166 -59 11040 north
+end
+> execute if block 11166 -59 11040 farmersrespite:kettle[water_level=2] run say S1RSP RSP02POURED
+expect \] S1RSP RSP02POURED$
+> data merge block 11166 -59 11040 {Inventory:{Size:5,Items:[{Slot:0,id:"minecraft:honey_bottle",Count:1b},{Slot:3,id:"minecraft:glass_bottle",Count:1b}]}}
+> tp rs2 11172.5 -60 11037.5
+> item replace entity rs2 weapon.mainhand with farmersrespite:black_tea 1
+> pbot use rs2 11172 -59 11040 north
+> data merge block 11172 -59 11040 {Inventory:{Size:5,Items:[{Slot:0,id:"farmersdelight:milk_bottle",Count:1b},{Slot:3,id:"minecraft:glass_bottle",Count:1b}]}}
+# r1209ffr: no kettle brewed in SQ-RSP-17, -18, -22 (same NBT fill passed SQ-RSP-05 in r1121b): read heat and the whole
+# kettle NBT (brew time, tank) so the judge can tell no heat from no recipe match
+sleep 32
+> cdevtest state 11166 -60 11040
+> data get block 11166 -59 11040
+> data get block 11166 -59 11040 Inventory
+expect farmersrespite:strong_black_tea
+> execute if block 11166 -59 11040 farmersrespite:kettle[water_level=1] run say S1RSP RSP02LEVEL1
+expect \] S1RSP RSP02LEVEL1$
+look RSP-02: the honey's glass bottle sits in a leftover slot (Inventory slot 4 or the buffer), not thrown out
+> data get block 11172 -59 11040 Inventory
+expect farmersrespite:long_black_tea
+> pbot remove rs2
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-RSP-18 | Kettle: a glass bottle in an ingredient slot moves to a leftover slot and the brew still plates; 2 leaves take 30 s for one Black Tea
+@family server/blocks/food
+@group A
+@commands water kettles written with bottles in slot 0, and with 2 black tea leaves + a plating bottle; reads at about 27 s and 35 s of game time (kettleBrewTicks 600)
+@pass RSP-05: no glass bottle left in slot 0, the tea plates from slot 3; RSP-17: `BrewTimeTotal` 600 (`creativedelight-common.toml` kettleBrewTicks), no tea after about 540 ticks, one Black Tea by about 700 ticks, `water_level=3`
+@fails no brew in all three kettle rows since r1209ff (suspected product, generators-and-tests #64): heat from the campfire (`cdevtest state` line) or the recipe match (whole NBT); KettleTankMixin (ingredient slot filter, brew time) or kettle.js plain tea on water
+@reviewed 2026-12-11
+@from RSP-05 RSP-17
+pace 0.3
+> forceload add 11160 11064 11191 11095
+sleep 1
+> fill 11160 -61 11064 11191 -61 11095 minecraft:stone
+> setblock 11166 -60 11070 minecraft:campfire[lit=true]
+> setblock 11166 -59 11070 farmersrespite:kettle[water_level=4]
+> setblock 11172 -60 11070 minecraft:campfire[lit=true]
+> setblock 11172 -59 11070 farmersrespite:kettle[water_level=4]
+# RSP-05 bottles in slot 0 next to a brew
+> data merge block 11166 -59 11070 {Inventory:{Size:5,Items:[{Slot:0,id:"minecraft:glass_bottle",Count:3b},{Slot:1,id:"farmersrespite:black_tea_leaves",Count:2b},{Slot:3,id:"minecraft:glass_bottle",Count:1b}]}}
+# RSP-17 timing
+> data merge block 11172 -59 11070 {Inventory:{Size:5,Items:[{Slot:0,id:"farmersrespite:black_tea_leaves",Count:2b},{Slot:3,id:"minecraft:glass_bottle",Count:1b}]}}
+# r1209ffr: no kettle brewed in SQ-RSP-17, -18, -22 (same NBT fill passed SQ-RSP-05 in r1121b): read heat and the whole
+# kettle NBT (brew time, tank) so the judge can tell no heat from no recipe match
+sleep 1
+> cdevtest state 11172 -60 11070
+> data get block 11172 -59 11070
+> data get block 11172 -59 11070 BrewTimeTotal
+expect has the following block data: 600$
+sleep 25
+> execute if block 11172 -59 11070 farmersrespite:kettle[water_level=4] run say S1RSP RSP17NOTYET
+expect \] S1RSP RSP17NOTYET$
+sleep 8
+> data get block 11172 -59 11070 Inventory
+expect 11172, -59, 11070 has the following block data: .*farmersrespite:black_tea"
+> execute if block 11172 -59 11070 farmersrespite:kettle[water_level=3] run say S1RSP RSP17LEVEL3
+expect \] S1RSP RSP17LEVEL3$
+> data get block 11166 -59 11070 Inventory
+expect 11166, -59, 11070 has the following block data: .*farmersrespite:black_tea"
+reject 11166, -59, 11070 has the following block data: .*\{Slot: 0b?, id: "minecraft:glass_bottle"
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-RSP-19 | Wild Tea Bush: into a flower pot and back out
+@group A
+@commands a bot right-clicks an empty flower pot with a Wild Tea Bush, then with an empty hand
+@pass RSP-13: the pot becomes a potted tea bush and the bush leaves the hand; the empty-hand click gives the bush back and the pot is empty
+@fails the Respite potted tea bush registration (flower pot content map)
+@reviewed 2026-12-04
+@from RSP-13
+pace 0.5
+> forceload add 11160 11096 11191 11127
+sleep 1
+> fill 11160 -61 11096 11191 -61 11127 minecraft:stone
+> setblock 11166 -60 11102 minecraft:flower_pot
+> pbot spawn rs4 11166.5 -60 11099.5 minecraft:overworld survival
+sleep 5
+> clear rs4
+> effect clear rs4
+> pbot pickup rs4 off
+> item replace entity rs4 weapon.mainhand with farmersrespite:wild_tea_bush
+> pbot use rs4 11166 -60 11102 up
+> cdevtest state 11166 -60 11102
+expect verb=state .*state="?[a-z_]+:potted_[a-z_]*tea[a-z_]*
+> clear rs4 farmersrespite:wild_tea_bush 0
+expect No items were found on player rs4|Found 0 matching items? on player rs4
+> pbot use rs4 11166 -60 11102 up
+> cdevtest state 11166 -60 11102
+expect verb=state .*state="?minecraft:flower_pot\b
+> clear rs4 farmersrespite:wild_tea_bush 0
+expect Found 1 matching items? on player rs4
+> pbot remove rs4
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-RSP-20 | Coffee Cake slice: Caffeinated 30 s and no Speed; Rose Hip Pie slice: Regeneration only
+@family server/data/food
+@group A
+@commands `/cdevtest food` on both slices
+@pass RSP-14: coffee cake slice effects are one caffeinated effect of 600 ticks and no speed; rose hip pie slice effects are regeneration only
+@fails the pack's food effect overrides for Respite slices (food_values / Caffeinated rules in Creative Delight)
+@code kubejs/data/creativedelight/kubejs/farmersrespite development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food
+@reviewed 2026-12-04
+@from RSP-14
+> cdevtest food farmersrespite:coffee_cake_slice
+expect verb=food item=farmersrespite:coffee_cake_slice\S* .*effects=[a-z_]+:caffeinated:0:600:[0-9.]+$
+> cdevtest food farmersrespite:rose_hip_pie_slice
+expect verb=food item=farmersrespite:rose_hip_pie_slice\S* .*effects=minecraft:regeneration:\d+:\d+:[0-9.]+$
+reject verb=food item=farmersrespite:coffee_cake_slice\S* .*minecraft:speed
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-RSP-21 | Wither Roots death: the plain message key, and the player-attacker key after a mob hit
+@group A
+@commands a vulnerable bot at 8 health with Wither Immunity walks back and forth along a row of Wither Roots on dirt (the roots hurt only a moving entity, and need dirt below) until the roots kill it; a second bot is first hit by evoker fangs owned by a NoAI evoker, then dies the same way
+@pass RSP-15 server half: the first death prints the witherRoots message ("wasn't careful whi(l)e gardening": the dedicated server reads the jar's lang, the pack's "while" fix is a client resource); the second prints the `.player` variant (raw key `death.attack.farmersrespite.witherRoots.player` or "whilst fighting"); LOOK on a client for the wording
+@fails the Respite wither roots damage source (kill credit) or the `death.attack.farmersrespite.witherRoots.player` lang entry in kubejs/assets/farmersrespite/lang/en_us.json; "withered away" = Wither Immunity did not hold, the effect's own tick was the last hit
+@code kubejs/assets/farmersrespite/lang/en_us.json
+@reviewed 2026-12-23
+@from RSP-15
+# 2026-12-23: the roots deal their own 1 damage (WitherRootsBlock.WITHER_ROOTS) and give the Wither effect; either can
+# be the last hit. In r1218s2 rs7's last hit was the effect's tick, and NCS Revive's bleed-out repeats the last hit's type
+# with 20 damage: "withered away". Wither Immunity leaves the roots' own damage, hunger 10 stops the healing, and a
+# 1 s bleed-out keeps the fight with the evoker open (section prep, numarevive death_time)
+pace 0.5
+> gamerule showDeathMessages true
+> forceload add 11160 11128 11191 11159
+sleep 1
+# 2026-12-18 (r1218reh FAIL, batch fault): at night a skeleton, zombie and creeper killed the 8-health bot before the roots did
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> kill @e[type=!minecraft:player,x=11176,y=-64,z=11144,distance=..90]
+> fill 11160 -61 11128 11191 -61 11159 minecraft:stone
+> fill 11163 -61 11134 11179 -61 11134 minecraft:dirt
+> fill 11165 -60 11134 11167 -60 11134 farmersrespite:wither_roots
+> fill 11175 -60 11134 11177 -60 11134 farmersrespite:wither_roots
+> pbot spawn rs6 11166.5 -60 11134.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to rs6 30
+> clear rs6
+> effect clear rs6
+> effect give rs6 creativecommon:wither_immunity 600 0 true
+> pbot hunger rs6 10
+> pbot vulnerable rs6 on
+> effect give rs6 minecraft:instant_damage 1 1
+> pbot moveto rs6 11165 11134
+sleep 2
+> pbot moveto rs6 11167 11134
+sleep 2
+> pbot moveto rs6 11165 11134
+sleep 2
+> pbot moveto rs6 11167 11134
+sleep 2
+> pbot moveto rs6 11165 11134
+sleep 2
+> pbot moveto rs6 11167 11134
+sleep 2
+> pbot moveto rs6 11165 11134
+sleep 2
+> pbot moveto rs6 11167 11134
+sleep 2
+> pbot moveto rs6 11165 11134
+sleep 2
+> pbot moveto rs6 11167 11134
+sleep 2
+> pbot moveto rs6 11165 11134
+sleep 2
+> pbot moveto rs6 11167 11134
+sleep 2
+waitlog \brs6 wasn't careful whi(l)?e gardening 40
+> pbot remove rs6
+> summon minecraft:evoker 11182.5 -60 11140.5 {NoAI:1b,PersistenceRequired:1b,UUID:[I;5,1205,1,16]}
+> pbot spawn rs7 11176.5 -60 11134.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to rs7 30
+> clear rs7
+> effect clear rs7
+> effect give rs7 creativecommon:wither_immunity 600 0 true
+> pbot hunger rs7 10
+> pbot vulnerable rs7 on
+> effect give rs7 minecraft:instant_damage 1 0
+> summon minecraft:evoker_fangs 11176.5 -60 11134.5 {Owner:[I;5,1205,1,16]}
+sleep 1
+> pbot moveto rs7 11175 11134
+sleep 2
+> pbot moveto rs7 11177 11134
+sleep 2
+> pbot moveto rs7 11175 11134
+sleep 2
+> pbot moveto rs7 11177 11134
+sleep 2
+> pbot moveto rs7 11175 11134
+sleep 2
+> pbot moveto rs7 11177 11134
+sleep 2
+> pbot moveto rs7 11175 11134
+sleep 2
+> pbot moveto rs7 11177 11134
+sleep 2
+> pbot moveto rs7 11175 11134
+sleep 2
+> pbot moveto rs7 11177 11134
+sleep 2
+> pbot moveto rs7 11175 11134
+sleep 2
+> pbot moveto rs7 11177 11134
+sleep 2
+# 2026-12-23 (r1224w1): a dedicated server has no text for the .player key and prints the bare key, without the name
+waitlog (\brs7 wasn't careful .*whilst fighting|death\.attack\.farmersrespite\.witherRoots\.player) 120
+look RSP-15 wording ("wasn't careful while gardening", "... whilst fighting Evoker") on a client: the dedicated server prints the jar's text
+> pbot remove rs7
+> kill @e[type=minecraft:evoker,x=11182.5,y=-60,z=11140.5,distance=..3]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-RSP-22 | Kettle saved at water level 3 with no tank data loads unchanged and brews
+@family server/jarsets/food
+@group A
+@commands a kettle placed as `water_level=3` with no tank NBT (as a 2.0 world saved it) on a campfire, restart, then 2 black tea leaves and a bottle
+@pass RSP-16: after the restart `water_level=3`; a Black Tea plates within 640 ticks (30 s brew) and the level drops to 2
+@fails no brew in all three kettle rows since r1209ff (suspected product, generators-and-tests #64): heat from the campfire (`cdevtest state` line) or the recipe match (whole NBT); KettleTankMixin reading an old kettle with no tank NBT
+@reviewed 2026-12-11
+@from RSP-16
+pace 0.5
+> forceload add 11160 11160 11191 11191
+sleep 1
+> fill 11160 -61 11160 11191 -61 11191 minecraft:stone
+> setblock 11166 -60 11166 minecraft:campfire[lit=true]
+> setblock 11166 -59 11166 farmersrespite:kettle[water_level=3]
+> save-all flush
+waitlog Saved the game 120
+restart 600
+> forceload add 11160 11160 11191 11191
+sleep 10
+> execute if block 11166 -59 11166 farmersrespite:kettle[water_level=3] run say S1RSP RSP16KEPT
+waitlog \] S1RSP RSP16KEPT$ 20
+> data merge block 11166 -59 11166 {Inventory:{Size:5,Items:[{Slot:0,id:"farmersrespite:black_tea_leaves",Count:2b},{Slot:3,id:"minecraft:glass_bottle",Count:1b}]}}
+# r1209ffr: no kettle brewed in SQ-RSP-17, -18, -22 (same NBT fill passed SQ-RSP-05 in r1121b): read heat and the whole
+# kettle NBT (brew time, tank) so the judge can tell no heat from no recipe match
+sleep 32
+> cdevtest state 11166 -60 11166
+> data get block 11166 -59 11166
+> data get block 11166 -59 11166 Inventory
+waitlog 11166, -59, 11166 has the following block data: .*farmersrespite:black_tea" 20
+> execute if block 11166 -59 11166 farmersrespite:kettle[water_level=2] run say S1RSP RSP16BREWED
+waitlog \] S1RSP RSP16BREWED$ 20
+reject Unknown or incomplete command|Incorrect argument for command
+
+## SQ-RSP-23 | Spout and Item Drain: every new drink fluid fills and drains; no cup recipe (Miner's Delight cups are not ported)
+@family server/data/food
+@group A
+@commands `/cdevtest recipes createfilling` and `createemptying` (ids and results)
+@pass RSP-07: no `Error parsing recipe creativedelight:createfilling/` or `createemptying/` in the KubeJS log; no recipe names a water cup or a copper cup (every Miner's Delight cup is out, TODO dishes/meals #53; drinks #24); LOOK every new drink fluid of farmers_respite.md K9 has a filling and an emptying line
+@fails NCH `createBottle` (filling + emptying) called in kettle.js and miners_delight/recipes.js
+@code kubejs/data/creativedelight/kubejs/farmersrespite/kettle.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
+@reviewed 2026-12-04
+@from RSP-07
+kjsreject Error parsing recipe creativedelight:create(filling|emptying)/
+> cdevtest recipes creativedelight:createfilling max=500
+> cdevtest recipes creativedelight:createemptying max=500
+reject verb=recipes id=\S* result=[a-z_]+:(water|copper)_cup\*
+look RSP-07: each drink fluid of farmers_respite.md K9 (fluids.js) shows one createfilling and one createemptying line
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

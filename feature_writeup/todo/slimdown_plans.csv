@@ -1,0 +1,86 @@
+plan,placement,rule,borderline,rows,open,closed,last_log,sha1
+plan_1.0.3.md,plans_archive,R2: release deployed; no linked rows,,0,0,0,,3c28cf6ef50e41f1e1c0c46d46a1b510521ad7f9
+plan_1.0.4.md,plans_archive,R2: release deployed; no linked rows,,0,0,0,,a924a6b922de4a2537989c078957694f942ce19a
+plan_1.0.5.md,plans_archive,R2: release deployed (folded whole into the deployed 1.0.6); no linked rows,,0,0,0,2026-11-28,d40614baabf5be9bdb0b23d357b06f168fb81e72
+plan_1.0.6.md,plans_archive,R2: release deployed; no linked rows,,0,0,0,,2a146cf15478708bcbd045f2e18a35baf67a6a65
+plan_1.0.7.md,plans_archive,R2: release deployed; no linked rows,,0,0,0,,cfab1a8a9cf5039c1075dc54197f2693926a4f37
+plan_1.0.8.md,plans_archive,R2: release deployed; no linked rows,,0,0,0,,6b88ff6580704cd3c5f5bdff5b1d1dee8c37acda
+plan_1.0.9.md,plans_archive,R2: release deployed; no linked rows,,0,0,0,,695bf177b1c5b27cd06d80c5e94afd5f45461d47
+plan_1.3.0.md,kept,"live release plan (pack 1.3.0 blockers), edited by a concurrent session on 2026-12-01; not moved",,1,1,0,,d09d8b2786d5e091004d94dbd676078604bac8d0
+plan_1.3.1.md,kept,live release plan (pack 1.3.1) holding 218 open rows merged on 2026-12-01; not moved,,218,218,0,2026-12-01,73b5d9776e6aac95dc863a9c0745d48d905bd71e
+plan_batch_faults_perf_1129.md,old_plans_need_execute,R3: 2 of 23 rows closed; consolidation header says closed,,23,21,2,2026-12-01,4008f16c21ecca6c862b2d100d448f6e65c8574c
+plan_blockrunner_audit.md,old_plans_need_execute,R3: no linked rows,"no linked rows; header: Status: Built, waiting for the game (2026-11-10). Closes TODO `gameplay/blockrunner #2` an",0,0,0,2026-11-28,bac3cddfba5f099859f9b49b407aa1c2ab443729
+plan_breeding_audit.md,old_plans_need_execute,R3: no linked rows,no linked rows; header: Status: EXECUTED 2026-11-10 (static pass; report [breeding_audit.md](breeding_audit.md); l,0,0,0,2026-11-28,fcfbceb8f7720f0e1397c4029707c0c8d5f47b0b
+plan_bugfix_1114.md,old_plans_need_execute,R3: 2 of 6 rows closed,,6,4,2,2026-12-01,7998ab0ec2b69650179bb4a955b5bf320ddb96f9
+plan_bugfix_1117.md,old_plans_need_execute,R3: 2 of 9 rows closed,,9,7,2,2026-12-01,af468369c2427a49a4ce7a2d2db386fed8479b27
+plan_bugfix_r1118.md,old_plans_need_execute,R3: 0 of 7 rows closed; consolidation header says closed,,7,7,0,2026-11-28,eb7150486604396a0938b31e942def2e84914650
+plan_cb_polish.md,plans_archive,"R1: 6 of 8 rows closed, tested, retest found; 2 outlier rows stay open",,8,2,6,2026-11-28,2ace56a4499e009c1973df5c5985c39e97adc891
+plan_cb_publish.md,old_plans_need_execute,R3: 1 of 5 rows closed; consolidation header says closed,,5,4,1,2026-11-28,b01b4f5d6510ab6843c91cd00ba024b4c187f478
+plan_cc_publish_1_3.md,plans_archive,"R1: 8 of 8 rows closed, tested, retest found",,8,0,8,2026-12-01,5fd3081137e5517b1eca411060c3991c100d8650
+plan_cd_namespace.md,old_plans_need_execute,R3: 0 of 8 rows closed; consolidation header says closed,,8,8,0,2026-11-28,867215a86168f5fff8721157169c730f39bc1785
+plan_combined_bugfixes.md,old_plans_need_execute,R3: no linked rows; consolidation header says closed,"no linked rows; header: Status 2026-12-01: closed, merged into [plan_1.3.1.md](plan_1.3.1.md). Content and open ro",0,0,0,,1149a9bb7043dc2fbebcbe4a103f3963d95f9365
+plan_combined_common.md,old_plans_need_execute,R3: no linked rows; consolidation header says closed,"no linked rows; header: Status 2026-12-01: closed, merged into [plan_1.3.1.md](plan_1.3.1.md). Content and open ro",0,0,0,,e712eac0359a672b3b05da125f76ff7301917cf2
+plan_combined_compat.md,old_plans_need_execute,R3: no linked rows; consolidation header says closed,"no linked rows; header: Status 2026-12-01: closed, merged into [plan_1.3.1.md](plan_1.3.1.md). Content and open ro",0,0,0,,9df8e09abd615604731b2bb4c13889ea394ff9fe
+plan_combined_other_jars.md,old_plans_need_execute,R3: 0 of 145 rows closed,,145,145,0,2026-12-01,58e1d68065f9ce567a95e7469cea73777b00e446
+plan_combined_rp.md,old_plans_need_execute,R3: no linked rows; consolidation header says closed,"no linked rows; header: Status 2026-12-01: closed, merged into [plan_1.3.1.md](plan_1.3.1.md). Content and open ro",0,0,0,,fdc8d21df31481de32477639954f203881e5a467
+plan_corpses.md,old_plans_need_execute,R3: 1 of 9 rows closed; consolidation header says closed,,9,8,1,2026-11-30,6867d8106bc69951cafc31c5bc1976a1ff3bfbcb
+plan_creative_delight.md,old_plans_need_execute,R3: 0 of 7 rows closed,,7,7,0,2026-11-28,09a576f7b88a0c9bb4ebbe32869215235443138d
+plan_creative_flesh.md,old_plans_need_execute,R3: 0 of 25 rows closed,,25,25,0,2026-12-01,3a5843ae9cdb38831ebc9785169c0a98e9bead23
+plan_creative_oxidation.md,old_plans_need_execute,R3: 0 of 7 rows closed,,7,7,0,2026-12-01,cea619a6975973928b342e0812bc060bbefde106
+plan_creative_tips.md,old_plans_need_execute,R3: 0 of 5 rows closed; consolidation header says closed,,5,5,0,2026-11-28,ff709252151986521c666a7b62af40b3f7dc080e
+plan_crop_yields_wave2.md,old_plans_need_execute,R3: 0 of 8 rows closed; consolidation header says closed,,8,8,0,2026-11-28,6c30a47edc959caf5bb91c40572a187e21b7a7be
+plan_diet_books.md,old_plans_need_execute,R3: 1 of 14 rows closed; consolidation header says closed,,14,13,1,2026-11-28,35142e527befa35adfbd8b5573fedf0b0ef5e891
+plan_diet_books_r2.md,old_plans_need_execute,R3: 1 of 13 rows closed,,13,12,1,2026-11-20,d262d7aa28bcdb5ea72d26bd0560d5b8853b226c
+plan_easy_fixes_1122.md,old_plans_need_execute,R3: 0 of 11 rows closed,,11,11,0,2026-11-28,dc8565a272fadb76ddff2d770bb842a33652bba6
+plan_exec_1117.md,old_plans_need_execute,R3: no linked rows,"no linked rows; header: Design and rulings stay in those plans; this file holds only lanes, order and file ownersh",0,0,0,2026-11-24,0584476435080a95b011b53ca7703b07b02b1bdd
+plan_farming_cooking_batch.md,old_plans_need_execute,R3: 0 of 1 rows closed; consolidation header says closed,,1,1,0,2026-11-28,653b4ea27b453e7bb0624bf6b52719f7bc50ae37
+plan_flesh_recipes.md,old_plans_need_execute,R3: no linked rows,"no linked rows; header: Status: BUILT 2026-11-10, jars NOT installed (game open); tests SQ-FLR-01 to -06, CQ-FLR-0",0,0,0,2026-11-28,4336854b7890f39a23015da273050b83d93a791e
+plan_flesh_that_hates.md,old_plans_need_execute,R3: 1 of 8 rows closed; consolidation header says closed,,8,7,1,2026-12-01,ccc2676df7766df3f2fd8e941d5889885a50218c
+plan_food_batch_1119.md,old_plans_need_execute,R3: 1 of 23 rows closed; consolidation header says closed,,23,22,1,2026-11-29,173b5f9090d8b95358a970a9767f2dfe523a2429
+plan_food_cooking_batch.md,old_plans_need_execute,R3: 0 of 1 rows closed; consolidation header says closed,,1,1,0,2026-11-28,2897f50790e6dd5e676a670bee37e39b427faf2f
+plan_food_diversity_1121.md,old_plans_need_execute,R3: 1 of 5 rows closed,,5,4,1,2026-11-28,40e455eb7555a4356d317525bfd1aec4d1fd0cb1
+plan_hearth_crow_salt.md,old_plans_need_execute,R3: no linked rows,no linked rows; header: Status: crow part SUPERSEDED 2026-11-10 by [plan_hearth_crow_swap.md](plan_hearth_crow_swa,0,0,0,2026-11-28,17827b48ce44c807a1169745a7fe745fd8fba2ff
+plan_hearth_crow_swap.md,old_plans_need_execute,R3: 0 of 10 rows closed; consolidation header says closed,,10,10,0,2026-11-28,6c327d78a3d2c47581080845ae2c2dd6aa6780c6
+plan_jei_tab_tweaks.md,old_plans_need_execute,R3: no linked rows,"no linked rows; header: Status: BUILT 2026-10-26 (owner confirmed ""execute all""), not seen in game. Creative Commo",0,0,0,,f7b8cc1b7e45a484b1f2893849b79dbb77546008
+plan_load_tick_perf.md,old_plans_need_execute,R3: 0 of 10 rows closed; consolidation header says closed,,10,10,0,2026-11-29,54bc9f8565c4b12df11123a109fe0c532f0a7fc4
+plan_loading_tips_screens.md,old_plans_need_execute,R3: 0 of 5 rows closed; consolidation header says closed,,5,5,0,2026-11-28,70a97d514b4af8ace240b04248f8c8030d04cbb2
+plan_meals_rolls_bbq.md,old_plans_need_execute,R3: 0 of 8 rows closed,,8,8,0,2026-11-29,4c24ee89b99e55de2b6da1e35a3424df928b90e5
+plan_misc_1117.md,old_plans_need_execute,R3: 1 of 2 rows closed; consolidation header says closed,half or near half closed (1 of 2),2,1,1,2026-11-28,389d55278d89e9f0ab32a1b8a6487c10479ddd69
+plan_owner_ids.md,old_plans_need_execute,R3: 0 of 8 rows closed; consolidation header says closed,,8,8,0,2026-11-28,d884276d89fe40a4b15809a4619c36ad5fc518a1
+plan_owner_notes_1119.md,old_plans_need_execute,R3: 0 of 6 rows closed,,6,6,0,2026-11-20,1690ec09908f3f1d0de4e0d4275621868f6283ec
+plan_owner_rows_1120.md,old_plans_need_execute,R3: 6 of 30 rows closed; consolidation header says closed,,30,24,6,2026-11-29,e0bb88af5ecbedcb58bd54a6924c06ecf606f248
+plan_passthrough.md,plans_archive,"R1: 1 of 1 rows closed, tested, retest found",,1,0,1,2026-11-30,e6e13c8997b56f6290dd6220486b760ec97339c8
+plan_portal_changes.md,old_plans_need_execute,R3: no linked rows,"no linked rows; header: Status: BUILT and installed 2026-11-07 16:44 (Creative Magic, Creative Compat, Creative Co",0,0,0,2026-11-16,f9fcec8bde9bacaaadc5e89413489190202e8628
+plan_portal_gun.md,old_plans_need_execute,R3: no linked rows,no linked rows; header: | # | Change | Cause found | Fix | Home | Status |,0,0,0,2026-11-28,d9bcd714dedfc73934caa3e4d570997c194d93af
+plan_post_scratch_1115.md,old_plans_need_execute,R3: 9 of 25 rows closed; consolidation header says closed,,25,16,9,2026-12-01,7452834da57056909dbefcac8bd8a74257aecbce
+plan_post_scratch_1115b.md,old_plans_need_execute,R3: 3 of 16 rows closed,,16,13,3,2026-11-30,83845155284fbbf11af806fbdcc3f48c816d01fe
+plan_power_grid.md,old_plans_need_execute,R3: no linked rows,no linked rows; header: none,0,0,0,2026-11-28,01be6db500b83f7312efe83a7d1894f442aec92e
+plan_prescratch_fixes.md,old_plans_need_execute,R3: no linked rows,"no linked rows; header: Status 2026-11-02 evening: executed. Every row is fixed, built, or investigated with a pro",0,0,0,,67144d2237160b13ba5a5a75d36a845517d20b79
+plan_process_overhaul.md,old_plans_need_execute,R3: 0 of 5 rows closed; consolidation header says closed,,5,5,0,2026-11-28,df4f83933507e01d08a034ac4291eda10735994a
+plan_ready_now_1123.md,old_plans_need_execute,R3: 0 of 4 rows closed,,4,4,0,2026-11-25,1927dc45c4fe5f525db03b761b74b60de3a43d12
+plan_remainder_buffer_old.md,old_plans_need_execute,R3: 0 of 7 rows closed; consolidation header says closed,,7,7,0,2026-11-28,de2a0acd09a258811920d824aaae84d1f9a5a90a
+plan_rowfix_r1118.md,plans_archive,"R1: 4 of 7 rows closed, tested, retest found; 3 outlier rows stay open",,7,3,4,2026-11-19,7db3ddbc34b9fccbe4c7c55f35b579196ac25e06
+plan_rp_2_0.md,old_plans_need_execute,R3: 0 of 3 rows closed; consolidation header says closed,,3,3,0,,e4c579934f74ad2032fccbb643bac31035e652c7
+plan_rp_standalone.md,old_plans_need_execute,R3: 7 of 25 rows closed; consolidation header says closed,,25,18,7,2026-11-28,a32256f907c095300c539b70e8ab02cdc68d14bf
+plan_rules_fixes.md,old_plans_need_execute,R3: 12 of 30 rows closed; consolidation header says closed,half or near half closed (12 of 30),30,18,12,2026-11-24,f62eca155159584107a7f9ff78b5f8a604429d48
+plan_rules_fixes_followup.md,old_plans_need_execute,R3: no linked rows,"no linked rows; header: Status: PLANNED 2026-11-17, executing the same day. Rounds off [plan_rules_fixes.md](plan_",0,0,0,2026-11-17,f9028fef8039819ef963e3ceb95d2082f4ad04a9
+plan_rustic_fold_in.md,old_plans_need_execute,R3: no linked rows,"no linked rows; header: Status: BUILT 2026-11-10, offline checks pass, live rows SQ-RDB / CQ-RDB queued, CD jar bu",0,0,0,2026-11-28,2ca1083fe7a9ea7e194d1b7e52764223bf9efbfc
+plan_scratch_bugfix_1103.md,old_plans_need_execute,R3: no linked rows,no linked rows; header: Status: BUILT and INSTALLED 2026-11-03 19:45-19:52 (every item marked below); nothing has ,0,0,0,2026-12-01,162b3b0c9c1196f5f7afdd8aa5b8515a498f05b6
+plan_scratch_findings_1121.md,old_plans_need_execute,R3: 0 of 9 rows closed,,9,9,0,2026-11-28,ab5ab6aa51e40e3fa510fd818eed76b34cf17eb1
+plan_scratch_fixes_1123.md,old_plans_need_execute,R3: 2 of 12 rows closed,,12,10,2,2026-11-28,792cc7b10140af2ab4ba0b93e2256c657b380659
+plan_scratch_fixes_r1126q.md,old_plans_need_execute,R3: 1 of 27 rows closed; consolidation header says closed,,27,26,1,2026-12-01,f4f73cef9405f2a7792b71e9d35f0db541c85ab1
+plan_scratch_testing_expansion.md,old_plans_need_execute,R3: no linked rows,no linked rows; header: ## 0. Status,0,0,0,2026-11-28,fb0fc66b61a69a4650abec0252bbc161de22b2dc
+plan_shocked_electrified.md,old_plans_need_execute,R3: 0 of 10 rows closed,,10,10,0,,dd333e6a05c5251fd7f56691d832c646620dde99
+plan_small_fixes_1116.md,old_plans_need_execute,R3: 4 of 24 rows closed; consolidation header says closed,,24,20,4,2026-11-28,52e019dc800df13651b76ec9fe39108496a0beab
+plan_smoothies.md,old_plans_need_execute,R3: 0 of 3 rows closed; consolidation header says closed,,3,3,0,2026-11-23,5605755815a182bc0e8adb8cefed0fc6e66f55c1
+plan_structure_catalogue.md,old_plans_need_execute,R3: 0 of 1 rows closed; consolidation header says closed,,1,1,0,2026-11-28,fcddf098a5278329c06f66c23c24a9e0e38b7566
+plan_texture_tools_gui.md,old_plans_need_execute,R3: 0 of 1 rows closed; consolidation header says closed,,1,1,0,2026-11-22,25afe9a2a0a8181247a1644b97a5713172e19404
+plan_unblocked_batch_1121.md,old_plans_need_execute,R3: 0 of 21 rows closed; consolidation header says closed,,21,21,0,2026-12-01,14a0e1c3e67767ef868c75a653a5e3eb81f4df78
+plan_visceral_heap.md,old_plans_need_execute,R3: no linked rows,"no linked rows; header: Status: BUILT 2026-11-09, never booted; see [visceral_heap.md](visceral_heap.md), whose se",0,0,0,,6ca88a75e23c95af1f25a93b4e9af712a525767e
+plan_wave1_publish.md,plans_archive,"R1: 15 of 22 rows closed, tested, retest found; 7 outlier rows stay open",,22,7,15,2027-01-01,e2b85f0cb2b1668162d59c61919c3ccc1417bcc5
+plan_wave1_rebuild.md,old_plans_need_execute,R3: 7 of 14 rows closed; consolidation header says closed,half or near half closed (7 of 14),14,7,7,2026-12-01,6929bb409f14e5bae71c369088784990c24e2858
+plan_wave1_update.md,old_plans_need_execute,R3: 0 of 38 rows closed; consolidation header says closed,,38,38,0,2026-12-01,2c281697953c73538ad4b69d0fd9ece3428db2ce
+plan_wave2_publish.md,old_plans_need_execute,R3: 7 of 10 rows closed,most rows closed (7 of 10) but no retest found,10,3,7,2026-11-29,4963bd1c63e41e3bedd842b4773c4da9bb25fa34
+plan_wood_bucket_batch_1121.md,old_plans_need_execute,R3: 0 of 13 rows closed,,13,13,0,2026-12-01,57909ed2559b177921547c46d1ec0e1a1303b422
+plan_worldgen_edit.md,old_plans_need_execute,R3: no linked rows,"no linked rows; header: Status: BUILT, awaiting scratch tests (2026-11-02 late). Steps 1 to 5 done except the owne",0,0,0,2026-11-28,cfe3812f3f4c05e2a5bf6939d22ffe392cb15711
+plan_yuushya_backport.md,old_plans_need_execute,R3: 0 of 2 rows closed,,2,2,0,2026-11-28,4f1e80922f5e8a674650e11db700c90b92b6171e

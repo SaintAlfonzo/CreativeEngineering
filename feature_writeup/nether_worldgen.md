@@ -6,19 +6,6 @@ per thing that can be changed, with a **Decision** column (blank = still open).
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=e949221b37c0 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Planned 1, Testing 5), 2 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `biomes/netherblocks #2` | Planned | S P | Frostfire caves (B12) |
-| `biomes/netherblocks #1` | Testing | S~ P | Biome rounds 1 and 2 |
-| `biomes/netherblocks #4` | Testing | S P | No glowstone in the Overworld |
-| `structures/netherblockswap #1` | Testing | S+ P | Swaps rounds 1 and 2 |
-| `structures/netherblockswap #3` | Testing | S+ P | Soul lanterns and soul wall torches (K25, K32) |
-| `structures/netherblockswap #4` | Testing | S+ P | Crimson and warped wood pieces (K28 to K31, K33, K35, K36) |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Scan (surface rules, features, code-added layers and carvers, structures after swaps) | BUILT 2026-10-19: `tools/nether_worldgen_scan.py` -> [nether_worldgen_scan.md](nether_worldgen_scan.md) |
@@ -410,7 +397,10 @@ All in a world created after these changes (new chunks only).
 - [ ] **NW-05 Large biomes:** a world of type Large Biomes -> NW-01 holds there too (the `large_biomes` copy).
 - [ ] **NW-06 Bunker:** find an underground bunker (`/locate structure underground_bunkers:underground_bunker`) -> the
   basalt farm room has no nether wart.
-- [ ] **NW-07 Red roof castle:** `/locate structure eugene:red_roof_castle` -> magma where the netherrack was.
+- [ ] **NW-07 Red roof castle:** `/locate structure eugene:red_roof_castle` -> magma where the netherrack was. The castle
+  can stand inside a meta structure (`creativeworldgen:meta/town_villages`, `fortified_ruins`, `fortified_camps`): locate names the castle, the
+  chunk stores the meta. *2026-12-23: r1222fx world at -442 507 read offline: castle there, 3 magma blocks, no
+  netherrack; the row had missed the meta.*
 - [ ] **NW-08 Moonlight flowers:** NW-03's grove -> patches of cornflowers and blue orchids (with ferns and grass);
   no nether sprouts.
 - [ ] **NW-09 Deep layer:** mine around Y -40 for a while (or spectator through caves) -> granite blobs, no breccia
@@ -432,7 +422,7 @@ All in a world created after these changes (new chunks only).
   server, `python3 tools/block_census.py <save> minecraft:glowstone minecraft:soul_fire minecraft:soul_lantern` ->
   0 glowstone in the Overworld (any hit: read its chunk and y, then find the source; player-placed blocks excluded);
   a gothic church found in that area (NW-11) shows yellow corundum.
-- Scratch 2026-10-30 (SQ-WG30-B01, B02 PASSED): load line `1412 block swap(s) in 105 template(s)`; `/place template`
+- Scratch 2026-10-30 (SQ-WG30-B01, B02 PASSED): load line `1412 block swap(s) in 105 template(s)` (outdated: SQ-WG30-B01 passed again 2026-12-04, r1204, with `1521 block swap(s) in 123 template(s)`, the count since r1202); `/place template`
   of the spire layer1 / base_l, the water parkour room and the snowy depot house gave 0 soul blocks, lantern `hanging`
   and wall torch `facing` counts equal to the template's soul ones (4 standing spire lanterns on the template's bottom
   layer dropped only because it was placed in mid-air). NW-13, NW-14, NW-17 still want an in-game look at real starts.

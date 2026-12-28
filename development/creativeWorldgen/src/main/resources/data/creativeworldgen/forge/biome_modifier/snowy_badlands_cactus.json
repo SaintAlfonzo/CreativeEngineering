@@ -1,0 +1,12 @@
+{
+  "type": "forge:remove_features",
+  "biomes": [
+    "terralith:snowy_badlands"
+  ],
+  "features": [
+    "minecraft:patch_cactus_decorated"
+  ],
+  "steps": [
+    "vegetal_decoration"
+  ]
+}

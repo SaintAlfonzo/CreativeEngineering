@@ -1,5 +1,6 @@
 package com.SaintAlfonzo.creativecompat.mixin;
 
+import com.SaintAlfonzo.creativecompat.client.JarDustRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Vector3f;
 import java.util.ArrayList;
@@ -27,7 +28,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * Mixed jars ({@code SupplementariesJarTileMixin}) as an item: draws every stored item as a layer. Supplementaries
  * reads only {@code Items[0]} and draws it once per count; its read returns an empty tag here (count 0, nothing
  * drawn) and the TAIL inject draws all of {@code Items} in slot order, one layer per item counted, so a jar picked
- * up before mixing (one stack of 5) still shows 5.
+ * up before mixing (one stack of 5) still shows 5. Dusts are drawn as a level instead ({@code JarDustRenderer}).
  */
 @Mixin(value = JarItemRenderer.class, remap = false)
 public abstract class SupplementariesJarItemRendererMixin {
@@ -49,6 +50,10 @@ public abstract class SupplementariesJarItemRendererMixin {
 		if (items.isEmpty()) {
 			return;
 		}
+		List<ItemStack> layers = creativeengineering$bySlot(items);
+		if (JarDustRenderer.draw(layers, pose, buffer, light, false)) {
+			return;
+		}
 		Random rand = new Random(420L);
 		ItemRenderer itemRenderer = Minecraft.getInstance().getItemRenderer();
 		pose.pushPose();
@@ -57,7 +62,7 @@ public abstract class SupplementariesJarItemRendererMixin {
 		pose.translate(0.0, 0.0, -0.5);
 		float scale = 0.5714286F;
 		pose.scale(scale, scale, scale);
-		for (ItemStack stack : creativeengineering$bySlot(items)) {
+		for (ItemStack stack : layers) {
 			for (int n = 0; n < stack.getCount(); n++) {
 				pose.mulPose(Vector3f.ZP.rotationDegrees(rand.nextInt(360)));
 				pose.translate(0.0, 0.0, 1.0F / (16.0F * scale));

@@ -213,6 +213,8 @@ def test_report_t2(tmp):
 	with open(args.md_out, 'w') as fh:
 		fh.write(md)
 	rt = md.split('## Random ticks and weather')[1].split('\n## ')[0]
+	check('hook cost | 0.05 ms per tick' in md, 'cost of the timed calls: 8200 clock read pairs of 2.4 us over 400 ticks')
+	check("of the hook's own clock reads" in md, 'entity times without the hook')
 	check('Normal level:' in rt and '| minecraft:overworld | block | modx:fast_crop |' in rt and 'self ms/tick' in rt
 		  and rt.index('modx:fast_crop') < rt.index('minecraft:grass_block'),
 		  'random ticks: per-id table at the normal level')

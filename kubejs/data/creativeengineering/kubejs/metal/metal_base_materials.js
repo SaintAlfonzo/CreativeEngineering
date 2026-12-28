@@ -35,6 +35,48 @@ console.log('Hello! The metal base event has started!')
 const R = global.NCH.forPack('creativeengineering')
 var i = global.item;
 
+// ---------- Remove recipes whose output is a removed item (/recipescan output refs, SQ-FCB-01) ----------
+R.bulk('remove', [
+	[{ id: 'createaddition:crafting/electrum_ingot' }, e],
+	[{ id: 'createaddition:crafting/electrum_nugget' }, e],
+	[{ id: 'createaddition:rolling/electrum_ingot' }, e],
+	[{ id: 'createaddition:rolling/electrum_plate' }, e],
+	[{ id: 'createdeco:netherite_nugget_from_netherite_ingot' }, e],
+	[{ id: 'vintageimprovements:rolling/aluminum_ingot' }, e],
+	[{ id: 'vintageimprovements:rolling/andesite_alloy' }, e],
+	[{ id: 'vintageimprovements:pressing/andesite_alloy' }, e],
+	[{ id: 'vintageimprovements:rolling/andesite_plate' }, e],
+	[{ id: 'vintageimprovements:coiling/blaze_rod' }, e],
+	[{ id: 'vintageimprovements:rolling/brass_plate' }, e],
+	[{ id: 'vintageimprovements:rolling/cast_iron_plate' }, e],
+	[{ id: 'vintageimprovements:rolling/constantan_ingot' }, e],
+	[{ id: 'vintageimprovements:rolling/lead_ingot' }, e],
+	[{ id: 'vintageimprovements:rolling/netherite_plate' }, e],
+	[{ id: 'vintageimprovements:rolling/netherite_rod' }, e],
+	[{ id: 'vintageimprovements:rolling/nickel_ingot' }, e],
+	[{ id: 'vintageimprovements:rolling/refined_radiance' }, e],
+	[{ id: 'vintageimprovements:pressing/refined_radiance' }, e],
+	[{ id: 'vintageimprovements:rolling/refined_radiance_plate' }, e],
+	[{ id: 'vintageimprovements:rolling/shadow_steel' }, e],
+	[{ id: 'vintageimprovements:pressing/shadow_steel' }, e],
+	[{ id: 'vintageimprovements:rolling/shadow_steel_plate' }, e],
+	[{ id: 'vintageimprovements:rolling/silver_ingot' }, e],
+	[{ id: 'vintageimprovements:rolling/steel_ingot' }, e],
+	[{ id: 'vintageimprovements:rolling/steel_plate' }, e],
+	[{ id: 'vintageimprovements:rolling/uranium_ingot' }, e],
+	[{ id: 'createaddition:pressing/electrum_ingot' }, e],
+	[{ id: 'vintageimprovements:pressing/aluminum_ingot' }, e],
+	[{ id: 'vintageimprovements:pressing/cast_iron_ingot' }, e],
+	[{ id: 'vintageimprovements:pressing/constantan_ingot' }, e],
+	[{ id: 'vintageimprovements:pressing/lead_ingot' }, e],
+	[{ id: 'vintageimprovements:pressing/nickel_ingot' }, e],
+	[{ id: 'vintageimprovements:pressing/silver_ingot' }, e],
+	[{ id: 'vintageimprovements:pressing/uranium_ingot' }, e],
+]);
+
+// Create's electrum mix gives Immersive Engineering's ingot, the one every other recipe uses
+R.replaceOutput({ id: 'createaddition:mixing/electrum' }, i.electrum_ingot, i.ingot_electrum, e);
+
 // ############################## Copper ##############################
 
 // ---------- Remove duplicate/unfinished recipes ----------
@@ -42,8 +84,9 @@ R.bulk('remove', [
 	[{ id: 'everythingcopper:copper_nugget' }, e],
 	[{ id: 'everythingcopper:copper_ingot_from_nugget' }, e],
 	[{ id: 'everythingcopper:copper_shield' }, e],
-	[{ id: 'create:crafting/materials/copper_nugget' }, e],
-	[{ id: 'create:crafting/materials/copper_ingot' }, e],
+	// metal-and-materials #2: Create's nugget is the only copper nugget, so its nugget <-> ingot recipes stay and IE's go
+	[{ id: 'immersiveengineering:crafting/copper_ingot_to_nugget_copper' }, e],
+	[{ id: 'immersiveengineering:crafting/nugget_copper_to_copper_ingot' }, e],
 	[{ id: 'create:pressing/copper_ingot' }, e],
 	[{ id: 'create_compressed:copper_sheet' }, e],
 	[{ id: 'createaddition:rolling/copper_ingot' }, e],
@@ -67,9 +110,7 @@ R.bulk('remove', [
 
 R.bulk('replaceInput', [
 	[{ mod: 'everythingcopper' }, i.nugget_copper_ec, i.nugget_copper, e],
-	[{ mod: 'create' }, i.nugget_copper_create, i.nugget_copper, e],
-	[{ mod: 'bellsandwhistles' }, i.nugget_copper_create, i.nugget_copper, e],
-	[{ mod: 'create_ultimate_factory' }, i.nugget_copper_create, i.nugget_copper, e],
+	[{ input: i.nugget_copper_ie }, i.nugget_copper_ie, i.nugget_copper, e],
 	[{ input: i.sheet_copper_create }, i.sheet_copper_create, i.plate_copper, e],
 	[{ mod: 'createaddition' }, i.spool_copper_createaddition, i.wire_coil_copper, e],
 	[{ id: 'immersiveengineering:crafting/coil_lv' }, i.ingot_iron, i.rod_iron, e],
@@ -78,9 +119,7 @@ R.bulk('replaceInput', [
 
 R.bulk('replaceOutput', [
 	[{ mod: 'everythingcopper' }, i.nugget_copper_ec, i.nugget_copper, e],
-	[{ mod: 'create' }, i.nugget_copper_create, i.nugget_copper, e],
-	[{ mod: 'create_compressed' }, i.nugget_copper_create, i.nugget_copper, e],
-	[{ mod: 'createsifter' }, i.nugget_copper_create, i.nugget_copper, e],
+	[{ output: i.nugget_copper_ie }, i.nugget_copper_ie, i.nugget_copper, e],
 	[{ input: i.sheet_copper_create }, i.sheet_copper_create, i.plate_copper, e],
 ]);
 
@@ -606,6 +645,21 @@ R.bulk('shapeless', [
 
 	[Item.of(i.plate_uranium, 9), i.plate_block_uranium, e],
 	[i.plate_block_uranium, Item.of(i.plate_uranium, 9), e],
+
+	[Item.of(i.plate_steel, 9), i.plate_block_steel, e],
+	[i.plate_block_steel, Item.of(i.plate_steel, 9), e],
+
+	[Item.of(i.plate_cast_iron, 9), i.plate_block_cast_iron, e],
+	[i.plate_block_cast_iron, Item.of(i.plate_cast_iron, 9), e],
+
+	[Item.of(i.plate_constantan, 9), i.plate_block_constantan, e],
+	[i.plate_block_constantan, Item.of(i.plate_constantan, 9), e],
+
+	[Item.of(i.plate_electrum, 9), i.plate_block_electrum, e],
+	[i.plate_block_electrum, Item.of(i.plate_electrum, 9), e],
+
+	[Item.of(i.plate_netherite, 9), i.plate_block_netherite, e],
+	[i.plate_block_netherite, Item.of(i.plate_netherite, 9), e],
 ]);
 
 // ---------- Create Plate pressing ----------

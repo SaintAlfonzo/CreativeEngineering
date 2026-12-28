@@ -8,11 +8,11 @@
 //
 // Per crop key in the config: biome tag creativedelight:wild_crops/<key>, one forge:add_features modifier
 // creativedelight:wild_crops/<key> at the crop's step ("step", default vegetal_decoration; the truffle ground
-// rules use underground_ores), the mods' own modifiers in disable_modifiers replaced by forge:none, and
+// rules use underground_ores), the mods' own modifiers in disable_modifiers replaced by creativeworldgen:off, and
 // remove_features in one forge:remove_features modifier. The CD features it adds (creativedelight:wild/*) are in
 // kubejs/data/creativedelight/worldgen/. The machinery is Creative Worldgen's _biome_rules.js (global.biomeRules, shared
 // with mushroom_spawns.js); the biome traits are the pack's biome_traits.json. Biomes marked ocean or cave never
-// match a wild crop rule. ServerEvents.loaded compares the live tags with the rules and lists overworld biomes the
+// match a wild crop rule; nor do the season Skylands (sky_season), which get only the crops whose add lists name them. ServerEvents.loaded compares the live tags with the rules and lists overworld biomes the
 // trait table doesn't classify.
 //
 // The rules are read from the pack folder copy while it exists (dev), else from the jar copy (CDResources): KubeJS's
@@ -49,7 +49,8 @@
 			modifierPrefix: 'creativedelight:forge/biome_modifier/wild_crops/',
 			offMessage: 'off in creativedelight-common.toml [worldgen] wildCrops: every crop spawns where its mod puts it',
 			enabled: function () { return global.CD.worldgen('wildCrops') },
-			never: function () { return { ocean: true, cave: true } },
+			// sky_season: the season Skylands take only the crops whose rules name them in add (DF20)
+			never: function () { return { ocean: true, cave: true, sky_season: true } },
 			step: function (crop) { return crop.step || 'vegetal_decoration' },
 			reportUnclassified: true,
 		}))

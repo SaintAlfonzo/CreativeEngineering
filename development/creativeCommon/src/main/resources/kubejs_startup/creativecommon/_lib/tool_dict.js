@@ -30,7 +30,6 @@ global.tool = {}
 	t.knife_deorum                      = i.deorum_knife;
 	t.knife_diamond                     = i.diamond_knife;
 	t.knife_draco_arcanus               = i.draco_arcanus_knife;
-	t.knife_dragon_egg_shell            = i.dragon_egg_shell_knife;
 	t.knife_dragon_tooth                = i.dragon_tooth_knife;
 	t.knife_electrum                    = i.electrum_knife;
 	t.knife_elementium                  = i.elementium_knife;
@@ -96,8 +95,6 @@ global.tool = {}
 	// ---- pot
 	t.pot_cooking                       = i.cooking_pot;
 	t.pot_copper                        = i.copper_pot;
-	t.pot_mushroom_pie                  = i.mushroom_pot_pie;
-	t.pot_mushroom_pie_block            = i.mushroom_pot_pie_block;
 
 	// ---- stove
 	t.stove_end                         = i.end_stove;

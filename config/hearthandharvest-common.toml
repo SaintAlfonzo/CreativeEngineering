@@ -37,6 +37,12 @@
 	#Items that fit in one Stomping Basin slot (one slot alone, four in a 2x2 group).
 	#Range: 1 ~ 512
 	stompingBasinSlotLimit = 64
+	#Armor points from which a landing in a Stomping Basin counts as heavy (iron is 15, full armor 20).
+	#Range: 0 ~ 30
+	stompingBasinHeavyArmor = 11
+	#Extra pressing of a heavy landing in percent. At 34 three heavy landings press four recipes.
+	#Range: 0 ~ 1000
+	stompingBasinHeavyBonus = 34
 
 [worldgen]
 	#Generate salt caves.

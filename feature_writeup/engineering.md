@@ -2,26 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=fdbdf3dffaa4 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 13 open TODO rows (Planned 8, Testing 5), 3 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `engineering/dreams-and-desires #7` | Planned | S P T | Tune milkshake lava generation |
-| `engineering/dreams-and-desires #8` | Planned | S P T | Tune sulfuric acid lava generation |
-| `engineering/sawmill-and-components #4` | Planned | S P | One center per component |
-| `engineering/sawmill-and-components #8` | Planned | S P | Metal component chains generated |
-| `engineering/sawmill-and-components #9` | Planned | S P | Wire alternatives by conductivity |
-| `engineering/sawmill-and-components #11` | Planned | S P | Electron and vacuum tube tag |
-| `engineering/sawmill-and-components #12` | Planned | S P T | Redstone mechanism |
-| `engineering/sawmill-and-components #13` | Planned | S P T | Gates and Project Red |
-| `engineering/dreams-and-desires #3` | Testing | S C P T | Rose quartz sand blasting |
-| `engineering/sawmill-and-components #1` | Testing | S C P | Engineering features |
-| `engineering/sawmill-and-components #2` | Testing | S | Sawmill recipes off the manual pipeline |
-| `engineering/sawmill-and-components #3` | Testing | CQ-EN-26 | JEI doesn't show the sawmill blade |
-| `tooling/conventions #1` | Testing | S | Raw `e.custom` and `e.add` against the helper rule |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | IE Sawmill picks its recipe by the installed blade: `creativeengineering:precision_sawblade` with a `{Profile}` (stairs, door, fence, ...) | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3); the crash fix (late class load) never explicitly checked in game |
@@ -194,7 +174,7 @@ Coil blocks are KubeJS blocks ([coil_blocks.js](../development/creativeEngineeri
   `fan/ExclusiveResults.roll`. Works for every Create processing type that rolls through `rollResults` (fans, D&D
   sanding, millstone, crushing, basin); sequenced assembly's forced result keeps Create's path. KubeJS: pass
   `{ exclusive: true }` to a helper that supports it (so far `NCH.ddSanding`).
-- **Result pools** (2026-11-10, [plan_flesh_recipes.md](plan_flesh_recipes.md) 5.3, first user the Visceral Heap flesh
+- **Result pools** (2026-11-10, [plan_flesh_recipes.md](old_plans_need_execute/plan_flesh_recipes.md) 5.3, first user the Visceral Heap flesh
   crushes): `"result_pools": [[0, 1, 2], [3, 4]]` groups a recipe's results by index. Per processed item each pool gives
   `floor(sum of its chances)` picks plus one more at the fractional chance, and each pick is one of its outputs, weighted
   by chance; a result's chance is therefore its overall chance per item. Results in no pool keep Create's independent
@@ -222,7 +202,7 @@ Coil blocks are KubeJS blocks ([coil_blocks.js](../development/creativeEngineeri
 
 - **F1. The sawmill recipes were on a manual pipeline.** `node sawmill.js` -> hand copy -> jar rebuild, 211 copies. Moved
   2026-11-21 to NCH `sawmillRaw` in `ServerEvents.highPriorityData` (section 3); in-game check pending (blade and secondaries).
-  In [TODO](todo/TODO.md) `engineering/sawmill-and-components #2`.
+  In [TODO](todo/todo.csv) `engineering/sawmill-and-components #2`.
 - **F2. JEI probably can't tell which blade a sawmill recipe needs. Your call.** The `"blade"` field is the pack's; IE's
   JEI page shows input and output only, so oak planks shows a dozen outputs with no hint which blade makes which.
   Check in game (EN-04); a tooltip line or a JEI info page would fix it.
@@ -242,7 +222,7 @@ Coil blocks are KubeJS blocks ([coil_blocks.js](../development/creativeEngineeri
 - **F5.** FIXED 2026-11-21 (TODO `engineering/sawmill-and-components #6`, plan_owner_rows_1120.md D2): the comments in
   `kubejs/data/creativeengineering/kubejs/engineering/components.js` read `--- Light ---` / `--- Heavy ---`. Was: **Component tier names are decided in the item names but not in the code comments.** `components.js` lines 18 and
   22 still say `--- Light? ---` / `--- Dense? ---`; the items are already "Aluminum Light Component" and "Uranium Heavy
-  Component". [TODO](todo/TODO.md) `engineering/sawmill-and-components #6` lists this as undecided; it can be closed by deleting the comments, or the
+  Component". [TODO](todo/todo.csv) `engineering/sawmill-and-components #6` lists this as undecided; it can be closed by deleting the comments, or the
   names changed. DECIDED 2026-10-29: rename to Light / Heavy when usage becomes clear, keeping the adjective order
   correct (or a tooltip joking about the grammar).
 - **F6. Disassembly comments promise a tool the recipes don't take.** The component, wire-coil and coil-block
@@ -253,7 +233,7 @@ Coil blocks are KubeJS blocks ([coil_blocks.js](../development/creativeEngineeri
   a 75% output. DECIDED 2026-10-29: keep (3 in 4 eaten); nothing to build.
 - **F8. `cultivated_meat.js` redefines `i.culture_base`** (line 18) although `item_dict.js` already has it. Harmless
   (same value), against the define-once rule. Belongs to backlog row 20.
-- **F9. Component plans (scratchpad 2026-10-21).** In [TODO](todo/TODO.md) `engineering/sawmill-and-components`:
+- **F9. Component plans (scratchpad 2026-10-21).** In [TODO](todo/todo.csv) `engineering/sawmill-and-components`:
   - `#8` Remove every existing metal chain recipe and generate them all in KubeJS (an NCH helper) from a 2-D table of
     material x component type (exists or not); hand-tweaked chains are flagged and built separately.
   - `#9` Wire / wire coil / coil block alternative recipes by conductivity. Owner asked for more info 2026-10-30.
@@ -287,11 +267,11 @@ Coil blocks are KubeJS blocks ([coil_blocks.js](../development/creativeEngineeri
 
 Brief: [briefs/engineering_dreams-and-desires.md](briefs/engineering_dreams-and-desires.md). Nothing here is built.
 
-- [TODO](todo/TODO.md) `engineering/dreams-and-desires #7`: tune the milkshake lava generation and fold it into mixing / extruding. The world interaction is
+- [TODO](todo/todo.csv) `engineering/dreams-and-desires #7`: tune the milkshake lava generation and fold it into mixing / extruding. The world interaction is
   D&D code; its only knobs are `chanceForOreStone` (25) and `chanceForArtificialOreStone` (5) in the per-world
   `serverconfig/create_dd-server.toml`. The machine route (`resource_blocks.js` extruding with lava and water) exists for the ore stones.
   Open: the values.
-- [TODO](todo/TODO.md) `engineering/dreams-and-desires #8`: tune the sulfuric acid lava generation (Vintage Improvements; hardcoded, no config found), most
+- [TODO](todo/todo.csv) `engineering/dreams-and-desires #8`: tune the sulfuric acid lava generation (Vintage Improvements; hardcoded, no config found), most
   likely as a recipe route. Open: the values.
 
 ## 5. File map
@@ -319,31 +299,32 @@ None scripted. The sawmill recipes are written at load (no generated files to di
   door path's, and the output is a door.
 - [ ] **EN-06 Reload mid-cut:** `/reload` (or leave and rejoin) while planks are in a profiled sawmill -> they finish as
   the profiled output; no crash.
-- [ ] **EN-07 Dragon Breathing:** encased fan blowing into the back of a dragon head, drop cobblestone in the stream ->
-  end stone; purple particles.
+- [x] **EN-07 Dragon Breathing:** encased fan blowing into the back of a dragon head, drop cobblestone in the stream ->
+  end stone; purple particles. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-10).*
 - [ ] **EN-08 Thick potion -> dragon's breath:** throw a thick potion into the stream -> dragon's breath bottle.
 - [ ] **EN-09 Orientation:** rotate the head so it faces sideways to the fan -> no processing.
-- [ ] **EN-10 Over water:** dragon head in a water source in the stream -> still Dragon Breathing, not washing.
+- [ ] ~~**EN-10 Over water:**~~ retired 2026-12-24: a 1.19.2 head holds no water, and Create lets the last catalyst of a stream win, so water
+  behind the head washes (scratch r1224w2r).
 - [ ] **EN-11 Stream damage:** stand in the stream -> about 4 damage at a time, armor doesn't reduce it.
 - [ ] **EN-12 JEI page:** JEI shows "Dragon Breathing" with the fan and dragon head as catalysts, bucket -> shulker shell
   at 25%.
 - [ ] **EN-13 Component routes:** JEI on the gold component -> crafting (4 gold plates + copper wire), sequenced assembly
-  (3 loops), blueprint (2 plates + copper wire), disassembly (2 plates).
-- [ ] **EN-14 IE components replaced:** JEI on the iron mechanical component -> only the pack's recipes, not IE's.
-- [ ] **EN-15 Coils:** 4 aluminum wire + spool -> 4 aluminum wire coils; 8 around an iron rod -> an aluminum coil block;
-  the workbench disassembly gives 4 coils back.
-- [ ] **EN-16 HV coil:** 2 steel + 2 aluminum wire + spool -> 4 HV wire coils.
-- [ ] **EN-17 Syringe:** right-click a cow with an empty syringe -> glinting Sample Syringe (Cow), "Sampled Cow."; a
+  (3 loops), blueprint (2 plates + copper wire), disassembly (2 plates). *2026-12-04 scratch server (r1204, SQ-W3D-03): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [x] **EN-14 IE components replaced:** JEI on the iron mechanical component -> only the pack's recipes, not IE's. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-03).*
+- [x] **EN-15 Coils:** 4 aluminum wire + spool -> 4 aluminum wire coils; 8 around an iron rod -> an aluminum coil block;
+  the workbench disassembly gives 4 coils back. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-10).*
+- [x] **EN-16 HV coil:** 2 steel + 2 aluminum wire + spool -> 4 HV wire coils. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-10).*
+- [x] **EN-17 Syringe:** right-click a cow with an empty syringe -> glinting Sample Syringe (Cow), "Sampled Cow."; a
   moobloom gives the cow one too; right-click a zombie -> nothing. Hitting a cow with the empty syringe samples it too
-  (F10, fixed 2026-10-22).
-- [ ] **EN-18 Syringe used up:** cow syringe + culture base + slimeball -> culture beef, empty syringe left in the grid.
+  (F10, fixed 2026-10-22). *2026-12-04 scratch server PASSED (r1204, SQ-W3G-04).*
+- [ ] **EN-18 Syringe used up:** cow syringe + culture base + slimeball -> culture beef, empty syringe left in the grid. *2026-12-04 scratch server (r1204, SQ-W4D-04): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **EN-19 Sanding split:** encased fan through sand onto a belt, 64 rose quartz through it -> exactly 64 items out,
   about 51 rose quartz and 13 polished; no stack ever grows or loses items.
 - [ ] **EN-20 Loop:** feed the rough output back through the fan (funnel loop) until none is left -> 64 polished.
 - [ ] **EN-21 JEI and log:** *Recipe and log half: scratch server PASSED r1031 (2026-10-31, SQ-EN-21, -21b).* JEI on rose quartz (U) -> the D&D sanding page shows only the pack recipe (80 % / 20 %), not
   D&D's 100 % one; `latest.log` has no `[exclusive-results]` warning.
 - [ ] **EN-22 Pools roll:** crushing wheels, 200 flesh in stacks of 64 -> every crush gives exactly 1 meat-pool item, the
-  totals match [plan_flesh_recipes.md](plan_flesh_recipes.md) section 3 within sampling error, nothing is lost (count the
+  totals match [plan_flesh_recipes.md](old_plans_need_execute/plan_flesh_recipes.md) section 3 within sampling error, nothing is lost (count the
   output); repeat on a millstone with a few flesh. Run as VH-17.
 - [ ] **EN-23 Pools JEI:** JEI on flesh (R) -> crushing page with 4 output slots (meat, bone, eye, misc) cycling their items,
   the shown item's tooltip has its chance and the pool line ("1 pick from this group", "75% chance of 1 pick from this

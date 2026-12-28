@@ -39,6 +39,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * Stomping Basin, a manual juicer (D12, pending the eval): landing in it after a fall of at least 0.3 blocks runs one
  * recipe. Four in a square form a 2x2 multiblock. No block entity ticking; everything happens on the landing.
+ * The whole fall counts: the landing event carries the fall distance from its peak, wherever that was, so a fast fall
+ * that spends no airborne tick inside the basin still stomps. entityInside samples falls the event misses (players
+ * who may fly take no fall event).
  */
 public class StompingBasinBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -105,6 +108,18 @@ public class StompingBasinBlock extends BaseEntityBlock {
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return state.getValue(PART) == MultiblockPart.NONE ? RenderShape.MODEL : RenderShape.ENTITYBLOCK_ANIMATED;
+    }
+
+    /** LivingFallEvent hook: a landing in the basin's interior after a fall of at least MIN_FALL runs one recipe. */
+    public static void onLanding(LivingEntity living, float distance) {
+        Level level = living.level;
+        if (level.isClientSide) return;
+        BlockPos pos = living.blockPosition();
+        if (!(level.getBlockState(pos).getBlock() instanceof StompingBasinBlock) || living.getY() - pos.getY() >= RIM_Y) return;
+        UUID id = living.getUUID();
+        AIRBORNE.remove(id);
+        PEAK.remove(id);
+        if (distance >= MIN_FALL && level.getBlockEntity(pos) instanceof StompingBasinBlockEntity basin) basin.tryProcess(living);
     }
 
     @Override

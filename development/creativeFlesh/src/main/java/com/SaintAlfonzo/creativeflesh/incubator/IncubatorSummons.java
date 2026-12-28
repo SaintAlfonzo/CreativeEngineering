@@ -32,11 +32,17 @@ public final class IncubatorSummons {
 	 * weighted pick from the pool (Big Incubators for big mains only, no incubator once the main has
 	 * {@code subLimit} subs), the main's LF at least the cost, then a flesh face, else vanilla placement. A spawned
 	 * incubator registers as a sub itself (its chunk is claimed) and is not counted in the cap.
+	 *
+	 * <p>While the main remembers a spot ({@link Awareness}), the flesh face nearest to it is taken. {@code extra}: the second
+	 * try per interval, made only then and only from the upper {@code extraSpawnShare} of the tank (D81).
 	 */
-	static void trySpawn(ServerLevel level, IncubatorData data, IncubatorData.Incubator inc, Mob self) {
+	static void trySpawn(ServerLevel level, IncubatorData data, IncubatorData.Incubator inc, Mob self, boolean extra) {
 		CFConfig.Incubators cfg = CFConfig.INCUBATORS;
 		IncubatorData.Incubator main = data.mainOf(inc);
 		if (main == null) return;
+		BlockPos noticed = Awareness.spot(level, main);
+		if (extra && noticed == null) return;
+		double keep = extra ? AwarenessRules.keep(data.capacity(main), CFConfig.AWARENESS.extraSpawnShare.get()) : 0;
 		if (!level.hasNearbyAlivePlayer(self.getX(), self.getY(), self.getZ(), cfg.playerRange.get())) return;
 		if (data.aliveSpawned(main) >= data.spawnCap(main)) return;
 		Set<net.minecraft.resources.ResourceLocation> bigOnly = IncubatorPool.ids(cfg.bigMainOnly.get());
@@ -44,14 +50,14 @@ public final class IncubatorSummons {
 		IncubatorPool.Entry pick = IncubatorPool.pick(level.getRandom(), e ->
 				(main.big || !bigOnly.contains(e.id()))
 						&& (!IncubatorPool.isIncubator(e.type()) || main.subs.size() < subLimit));
-		if (pick == null || main.lf < pick.cost()) return;
+		if (pick == null || main.lf - pick.cost() < keep) return;
 		BlockPos origin = self.blockPosition();
 		IncubatorSpawning.Spot spot;
 		if (IncubatorPool.BIG_INCUBATOR.equals(pick.id())) {
 			Vec3 at = IncubatorSpawning.findFloating(level, data, main, origin, pick.type(), cfg.spawnRadius.get());
 			spot = at == null ? null : new IncubatorSpawning.Spot(at, at, null);
 		} else {
-			spot = IncubatorSpawning.findFace(level, data, main, origin, pick.type(), IncubatorSpawning.isCeilingMob(pick.id()));
+			spot = IncubatorSpawning.findFace(level, data, main, origin, pick.type(), IncubatorSpawning.isCeilingMob(pick.id()), noticed);
 			if (spot == null) spot = IncubatorSpawning.findFallback(level, data, main, origin, pick.type());
 		}
 		if (spot == null) return;

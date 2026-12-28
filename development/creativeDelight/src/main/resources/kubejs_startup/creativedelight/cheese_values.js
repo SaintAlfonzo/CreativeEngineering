@@ -5,11 +5,10 @@
 // feast (one cheese spread over its servings). The saturation modifier stays. Values from the
 // food dump; applied by food_value_copies.js (restart to apply; rows written directly, as this file loads before the
 // applier defines absolute()). One file for the whole change, so a later
-// retune of the rule finds every row here.
+// retune of the rule finds every row here. Broccoli Soup is a soup: its hunger comes from tools/gen_dish_values.py.
 global.foodValueCopies = global.foodValueCopies || {}
 ;[
 	// key (item_dict), nutrition, saturation modifier          was
-	['broccoli_soup', 13, 0.7],                                 // 10
 	['pasta_with_broccoli', 15, 0.8],                           // 12
 	['stuffed_potato', 13, 0.7],                                // 10
 	['truffle_pasta', 15, 0.8],                                 // 12

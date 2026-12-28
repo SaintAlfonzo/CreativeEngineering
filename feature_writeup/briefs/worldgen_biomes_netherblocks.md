@@ -1,6 +1,6 @@
 # Brief: worldgen / biomes/netherblocks
 
-Written 2026-10-21 from [todo/TODO.md](../todo/TODO.md) `# worldgen`, Sub `biomes/netherblocks`. Feature writeup:
+Written 2026-10-21 from [todo/TODO.md](../todo/todo.csv) `# worldgen`, Sub `biomes/netherblocks`. Feature writeup:
 [nether_worldgen.md](../nether_worldgen.md) (decision sheet, prefix `NW-`), raw scan
 [nether_worldgen_scan.md](../nether_worldgen_scan.md). Tools: `tools/gen_nether_worldgen.py`,
 `tools/nether_worldgen_scan.py`, `tools/gen_wild_flowers.py`; rules

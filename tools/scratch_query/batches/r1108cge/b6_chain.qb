@@ -3,6 +3,8 @@
 pace 2
 
 ## SQ-CPP-04 | Brewing's IE potion recipes load and work without Engineering
+@family server/jarsets/tech
+@feature creative_engineering
 bootreject Mixin apply failed|InvalidMixinException
 bootreject Expected cookingtime
 bootexpect Done \(

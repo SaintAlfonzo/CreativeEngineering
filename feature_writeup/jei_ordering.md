@@ -7,20 +7,9 @@ investigation found in JEI 11.8.1.1034 / KubeJS 1902.6.2 / JEED 2.1.4 / JEI Mult
 
 ## 0. Status
 
-<!-- generated:status_index begin open_work sha1=f0ce295fea48 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (In Progress 2, Testing 3), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `jei/jei-ordering #2` | In Progress | C | Fill the tree |
-| `jei/jei-ordering #6` | In Progress | C | Equipment family: sort order and unlisted equipment |
-| `jei-ordering #9` | Testing | C | Oxidized copper family: plain Create copper items stay in place, every oxidized or waxed state in its own family (NBT-aware tree entry) |
-| `jei/jei-ordering #1` | Testing | C P | Pack ingredient order steps 1 to 3 |
-| `jei/jei-ordering #5` | Testing | C~ P | Pack JEI order never reaches Creative Common |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
+| 1.4.0 order (14) | one shared tree, 34 sections, mod homes, player options: BUILT 2026-12-25, checked off-game only; JO-20 to JO-24 and IP-64 pending. Plan: [plan_jei_order.md](plan_jei_order.md). Sections 2, 4.1, 5 and 10 to 12 describe the order before it |
 | Goals (this file) | written 2026-10-18 |
 | Implementation investigation | done 2026-10-18 (9), design and build plan proposed (10, 11) |
 | Build | steps 1-3 BUILT 2026-10-18 and DEPLOYED with 1.0.7 (Creative Common 1.0.7, KubeJS, first small tree, report tool; 12); not run in game, JO-01 to JO-12 pending; step 4 (fill the tree) not started |
@@ -149,12 +138,11 @@ Pack hides stay in one place (`global.removedItems` and the like) so the report 
 
 ## 8. Tests (drafted, `JO-`)
 
-- [ ] **JO-01:** With the ordering on, the first JEI page starts with Equipment > Tools in the defined
-  tier order.
+- [ ] ~~**JO-01:**~~ replaced by JO-20 (2026-12-25).
 - [ ] **JO-02:** Copper tools appear together in the custom-list order, whichever mod adds each.
 - [ ] **JO-03:** A leaf on mod order shows vanilla, then Create, then IE entries.
 - [ ] **JO-04:** An untagged item shows after every category.
-- [ ] **JO-05:** Item types come before multiblocks, then fluids, then effects.
+- [ ] ~~**JO-05:**~~ replaced by JO-21 (2026-12-25): the types share one tree.
 - [ ] **JO-06:** Fluids and effects follow their own category order.
 - [ ] **JO-07:** The report lists every ingredient in one visibility class, and `global.removedItems`
   entries show as hidden by the pack.
@@ -391,24 +379,21 @@ Additional test from the investigation:
 
 Equipment family (12.5):
 
-- [ ] **JO-13:** The item list opens with Equipment: wood, leather, stone, copper, ... in the 12.5 family order; inside a
-  family the tools come first (sword, pickaxe, axe, shovel, hoe, knife, machete), then armor (helmet to boots, then
-  goggle helmet, diving helmet, backtank, diving boots), then the family's shield, shears and horse armor (fishing
-  rods and backpacks moved to their own groups 2026-11-16, JO-17).
-- [ ] **JO-14:** After the families: misc vanilla (bow, crossbow, trident, ...), misc modded, knives (the leftover
-  Delightful knives by name, none of the six placed in a family), arrows (Nock Enough Arrows included), guns (Old
-  Guns first, then IE, then PneumaticCraft), then tech, magic and hats last (Simple Hats items unsorted since
-  2026-11-16, JO-17).
-- [ ] **JO-15:** `jei_order_catalog.md` section 2 lists no conflicts and no unknown list ids for `equipment/...`.
-- [ ] **JO-16:** None of the mechanisms or repair parts of Old Guns sit under `equipment/misc/guns` (`except`).
-- [ ] **JO-17:** (12.5a, CQ-JO-02) After the material families: Fishing Rods (vanilla, iron, gold, diamond, netherite rod,
-  then the three rod upgrades), then Backpacks (Quark's, Sophisticated Backpacks' basic, copper, iron, gold, diamond,
-  netherite), then misc; no rod, rod upgrade or backpack inside a material family or misc. Wardrobe's backpack, large
-  and travel backpacks and the Simple Hats items sit after every category (unsorted); `jei_order_catalog.md` reports
-  no conflict and no unknown id.
+- [ ] ~~**JO-13:**~~ replaced by JO-20 (2026-12-25); the order inside a material set is unchanged (sword, pickaxe, axe, shovel,
+  hoe, knife, machete, then armor, then the set's shield, shears and horse armor).
+- [ ] ~~**JO-14:**~~ replaced by JO-20 (2026-12-25).
+- [ ] **JO-15:** `jei_order_catalog.md` section 2 lists no conflicts and no unknown list ids.
+- [ ] **JO-16:** None of the mechanisms or repair parts of Old Guns are placed by the `guns` node (`except`); they follow it
+  through the mod home of Old Guns.
+- [ ] ~~**JO-17:**~~ replaced by JO-20 (2026-12-25): fishing rods, then backpacks, stand with the one-off equipment before the
+  material sets; Simple Hats and Wardrobe's leftovers are in cosmetics.
 
 Open points for the build:
 
+- [ ] ~~**JO-18:**~~ replaced by JO-22 (2026-12-25, R12 of plan_jei_order.md). SQ-OXD-28 (fan washing, 23 families) PASS 2026-12-17.
+- [ ] **JO-19:** (jei/jei-ordering #8, SQ-JO-01) The knives node runs by dimension: overworld knives (flint, Abnormals
+  Delight silver, then the leftover Delightful knives), then nether (necromium, netherite opal), then End's Delight's
+  end stone, purpur, dragon egg shell and dragon tooth knives last.
 - Whether the definition should also accept item ids with NBT (one enchanted book level placed
   separately). Not needed for the goals; NBT variants follow their item.
 - Reload: a tag change applies on `/reload` (JEI restarts). A definition change needs the startup
@@ -495,7 +480,7 @@ From the 2026-10-26 scratchpad layout. KubeJS only (no Creative Common change): 
   upgrades, PneumaticCraft, AE2, Construction Wands, physics gun, portal guns), `magic` (Botania wands, bows, rods,
   cloaks and charms, MCA staff, Witch Mobility hats, suit and brooms), `hats` (cosmetic heads, conductor caps,
   Botania cosmetics, all of Simple Hats via `@simplehats`).
-- Pattern members: `knives` takes `delightful:*_knife` except the six placed in a family; `arrows` takes
+- Pattern members: `knives/overworld` takes `delightful:*_knife` except the six placed in a family and the nether and end ones (`knives/nether`, `knives/end` are lists); `arrows` takes
   `@nock_enough_arrows`; `guns` takes Old Guns guns, shot, cartridges, cannonballs, shells, rockets and cannon barrels
   by wildcard, except `*_mechanism` / `*_repair_parts`, sorted `mod, name` with node `modOrder` Old Guns, IE,
   PneumaticCraft. `hats` takes `@simplehats`.
@@ -511,7 +496,7 @@ From the 2026-10-26 scratchpad layout. KubeJS only (no Creative Common change): 
 
 ### 12.5a Fishing rods and backpacks (2026-11-16)
 
-`jei/jei-ordering #7`, R10, [plan_small_fixes_1116.md](plan_small_fixes_1116.md) P7; `kubejs/startup_scripts/jei/order.js`
+`jei/jei-ordering #7`, R10, [plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md) P7; `kubejs/startup_scripts/jei/order.js`
 (startup script: restart). Two new `equipment` groups after the material families and before `misc`:
 `fishing_rods` (vanilla rod, the iron, gold, diamond and netherite rods, the three rod upgrades) and `backpacks`
 (Quark backpack, Sophisticated Backpacks' backpack and its copper, iron, gold, diamond, netherite tiers). The rods, rod
@@ -522,7 +507,7 @@ family exists. JO-17.
 ## 13. History
 
 - 2026-10-18: goals, investigation, design, build plan; steps 1 to 3 built (12).
-- 2026-10-19: steps 1 to 3 went out in pack 1.0.7 (DEPLOYED 2026-10-18 19:43, [plan_1.0.7.md](plan_1.0.7.md) JO). No
+- 2026-10-19: steps 1 to 3 went out in pack 1.0.7 (DEPLOYED 2026-10-18 19:43, [plan_1.0.7.md](plans_archive/plan_1.0.7.md) JO). No
   change in 1.0.8. JO-01 to JO-12 pending.
 - 2026-10-20: found that the client script never handed the definition over (Rhino "redeclaration of var" on a
   top-level `const` in `try`, in the user's client.log since 1.0.7), so nothing in this file had ever applied in game.
@@ -586,7 +571,9 @@ then IE), and everything listed below.
 
 ### 12.7 Oxidized copper family (2026-11-25)
 
-Owner note 2026-11-25 ([plan_creative_oxidation.md](plan_creative_oxidation.md) R17, P8b): Creative Oxidation's
+Superseded 2026-12-17 by 12.8: aged stages now sit beside the clean item, not in a family at the end.
+
+Owner note 2026-11-25 ([plan_creative_oxidation.md](old_plans_need_execute/plan_creative_oxidation.md) R17, P8b): Creative Oxidation's
 staged Create copper blocks (exposed, weathered, oxidized, and waxed of each) are NBT variants of the plain items. The
 plain, unwaxed item stays where the block logically sits in the tree; every oxidized or waxed state goes to a
 separate family (name "Oxidized Copper", by block, then stage, then waxed). The tree placed by item
@@ -600,7 +587,9 @@ Built 2026-11-25 (`jei-ordering #9`; Creative Compat `PackIngredientOrder`, `fun
   keys lands there. Inside the node: by the plain (NBT-less) element of the same item's own sort key (its place in
   the tree, or JEI's order when it is unplaced), then the entry's position. Stacks with NBT no entry matches follow
   their item as before. Entries make no tag; the report still lists ids only (variants under their item's path).
-- `item` tree: `oxidized_copper` after `storage_delight`, entries `CreativeOxidationStage` + `CreativeOxidationWaxed`
+- `item` tree: `oxidized_copper` after `storage_delight`, with `atEnd: true` (`jei-ordering #9`, which took in `#10`):
+  a node option that sorts the node and its children after every unplaced ingredient of the type, so the family is the
+  end of the item list (placed sorted before unplaced, so it sat near the top, where the owner did not find it); entries `CreativeOxidationStage` + `CreativeOxidationWaxed`
   in the order exposed, weathered, oxidized, waxed unaffected, waxed exposed, waxed weathered, waxed oxidized. The
   plain Create copper items are unplaced, so they keep JEI's own order and the family follows it block by block.
 - Every variant is listed because Creative Oxidation registers a JEI subtype interpreter on its target items
@@ -608,3 +597,75 @@ Built 2026-11-25 (`jei-ordering #9`; Creative Compat `PackIngredientOrder`, `fun
 - Checked off-game: the definition through Node with the helper (no warnings, the 7 entries); the Java rule match on
   the parsed JSON (each of the 7 states picks its own entry, a waxed state never the unwaxed one, other NBT none).
   In game: CQ-OXD-04.
+
+### 12.8 Copper stages beside their parent (2026-12-17, `jei-ordering #12`, R78, R84)
+
+Replaces the end-of-list family of 12.7. Built from [oxidation_2026-12-17.md](briefs/oxidation_2026-12-17.md) 3:
+
+- Each aged stage of a staged copper item (the NBT variants) and each stage of the 23 copper families with separate ids (Everything Copper
+  17, Metal Fences 2, Twigs 1, Architect's Palette 1, Dramatic Doors 2) follows its clean item (`variant` 1 to 3 after the parent's key), also where the
+  parent is unplaced. The `oxidized_copper` node at the end of the item tree is gone.
+- Waxed copper is hidden in JEI (`[items] jei` UNWAXED); waxed iron stays listed (D27).
+- The 23 families got fan washing, one stage per wash (69 recipes, ids `creativeoxidation:createsplashing/<namespace>/<clean path>_<stage>`).
+- Tests: JO-18.
+
+## 14. The 1.4.0 order (2026-12-25, `jei-ordering #13`, `#14`, `#16`, `#17`)
+
+Rulings (R1 to R21), section order and open placement guesses: [plan_jei_order.md](plan_jei_order.md).
+
+### 14.1 Files
+
+| File | What |
+|---|---|
+| [PackOrderTree.java](../development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/PackOrderTree.java) | definition, placement rules and sort key, without JEI types, so it runs in the off-game test |
+| [PackIngredientOrder.java](../development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/PackIngredientOrder.java) | feeds it JEI's elements, the client's tags and the player options; writes the positions back |
+| [CompatClientConfig.java](../development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatClientConfig.java) | `creativecompat-client.toml` `[jei]`: `woodGrouping`, `colorGrouping` |
+| [jei/order.js](../kubejs/startup_scripts/jei/order.js) | the definition |
+| [jei_order_mod_homes.csv](jei_order_mod_homes.csv) -> [jei/mod_homes.js](../kubejs/startup_scripts/jei/mod_homes.js) | mod order and home section per mod; edit the CSV, then run `python3 tools/gen_jei_mod_homes.py` |
+| [tools/test_jei_order.sh](../tools/test_jei_order.sh) | off-game check, part of check_all; `list` prints what each section holds, per mod |
+
+### 14.2 How an ingredient gets its place
+
+`types: [['item', 'multiblock', 'fluid', 'effect']]`: the four types share the tree `main` and sort together. List entries
+take a type prefix (`fluid:minecraft:water`, `effect:minecraft:speed`, `multiblock:<id>`); without one they are items.
+The helper sends each entry to its own registry's `creativecompat:jei/<path>` tag. First match wins:
+
+1. `follow` of a node (`{ parent: [ids] }`): the ids sit at the node, by the parent's own place, then in list order.
+2. `nbt` of a node, for items and fluids. `$id: 'fluid:create:potion'` limits an entry to one id.
+3. The deepest `creativecompat:jei/...` tag, then a node's `list`.
+4. The home: `typeHome` (all effects), else `modHome` of the id's namespace. Home members come after everything the
+   section places itself, by mod order, inside a mod items, multiblocks, fluids, then JEI's own order. A home is never
+   a conflict.
+
+`besideParent` puts `follow` and `nbt` members beside their parent instead (not used since R12). An ingredient whose mod
+has no home comes after all sections except `technical` (`atEnd`), and the report lists it as having no place.
+
+### 14.3 Player options
+
+`facets` read a property off an id's path (wood type, form, color, material, shape); the longest match wins, so `dark_oak`
+is not `oak`. A node sorts by one (`facet:color`) or by a player option (`group:wood`, `group:color`), which picks the
+facet order: wood by form (default) or wood type, colored sets by color (default) or material. Membership and tags do not
+change, and saving the config file sorts a running JEI again. Used by the `wood` and `building_sets` sections, which hold
+no members of their own until steps 3 and 5 of the plan, so the options change nothing visible before that.
+
+### 14.4 Technical and creative items
+
+Creative Atmosphere's `OperatorOnlyJEI` reads two generated tags (`tools/item_physics_audit.py`): `physics/jei_operator_only`
+(28 technical, admin and debug items; permission level 2 or more) and `physics/jei_creative_only` (22 creative versions of
+real items; also creative mode). Test IP-64.
+
+### 14.5 Tests
+
+- [ ] **JO-20:** JEI with an empty search runs through the sections in the order of plan_jei_order.md section 2: one-off
+  equipment, material sets, guns, arrows, resources, ... effects. Empty until the fill steps: wood, end materials, spawn
+  eggs, the three earth sections. Vanilla items that no list names are all in utility.
+- [ ] **JO-21:** Resources start with the water and lava buckets, then the water and lava fluids; food starts with the milk
+  bucket and milk; the Immersive Engineering multiblocks stand between Immersive Engineering's and PneumaticCraft's items; no
+  block of fluids at the end of the list.
+- [ ] **JO-22:** The oxidized section (after train decor) holds the exposed, weathered and oxidized stages, by clean item and
+  then stage; Copper Casing, Cut Copper and the Copper Grate themselves are not in it; no waxed copper is listed.
+- [ ] **JO-23:** `config/creativecompat-client.toml` exists with `woodGrouping = "FORM"` and `colorGrouping = "COLOR"`; saving a
+  changed value while in a world logs a new `[jei order] sorted` line within a few seconds. The visible regrouping is checked
+  after plan steps 3 and 5.
+- [ ] **JO-24:** With `orderReport = true`, `python3 tools/jei_order_report.py` lists no conflicts, no undefined paths and no
+  ingredient without a place.

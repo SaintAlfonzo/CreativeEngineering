@@ -7,6 +7,10 @@ after the owner rules on section 2.
 
 ## 0. At a glance
 
+Creative Common 1.3.0, Creative Compat 1.0.0 and Raspberry Pie 1.0.0 were published on 2026-12-01
+([release_ledger.csv](release_ledger.csv)). The table below is the 2026-11-22 audit as written; Creative Delight is
+still deferred (`publish-readiness #7`).
+
 | Mod | Version | Verdict | Blockers | High | What decides it |
 |---|---|---|---|---|---|
 | Creative Common | 1.3.0 | Not ready | 1 | 5 | Pack lists and pack defaults ship in the library; the project page understates what the jar does by default |
@@ -44,7 +48,7 @@ These shape the fix list; the agent default is given where one is obvious.
 |---|---|---|---|
 | D1 | Is Creative Compat published as "the pack's tweaks" (keep the content, fix the description, add switches) or as compatibility fixes only (pack tuning and the starter kit move out)? | PR-CP-01 to -04 are fixed in opposite ways under the two answers | Compatibility fixes only; pack tuning moves to the pack folder |
 | D2 | Does Creative Common keep pack defaults (honeycomb x2, three effect swaps, six category overrides, recipe unlocks off) or ship vanilla defaults with the pack's values in the pack config? | PR-CC-02, -04, -05, -06 | Vanilla defaults; the page already promises them |
-| D3 | Creative Delight's minimum set: do Creative Calendar and Creative Loot join the publish wave, or do they become optional? Does `kubejs_create` (and so Create) stay mandatory? | "On its own" is not possible today (PR-CD-05) | Calendar and Loot join the wave; `kubejs_create` optional |
+| D3 | Creative Delight's minimum set: do Creative Atmosphere and Creative Loot join the publish wave, or do they become optional? Does `kubejs_create` (and so Create) stay mandatory? | "On its own" is not possible today (PR-CD-05) | Calendar and Loot join the wave; `kubejs_create` optional |
 | D4 | Fruits Delight derived art (174 Vintage textures and the core lemonade textures): rederive from an LGPL build, build at run time on the client, ask the author, or accept? | The only license finding that could block Delight (PR-CM-01) | Ask the author; hold Delight until answered |
 | D5 | Donor jars: must a missing donor stop the game, or disable that member with a warning? | Six members throw at load without seven pinned jars (PR-CM-04) | Disable the member with one warning |
 | D6 | A loose original (Farmer's Delight and others) beside the bundle: fail with a message, or keep the single log line? | Overlays go missing silently (PR-CM-03) | Fail with a message naming the jar |
@@ -224,7 +228,7 @@ tracked or in the bundle.
 
 Paths: `RP/` = `development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/`.
 
-Phase state against [plan_rp_standalone.md](plan_rp_standalone.md):
+Phase state against [plan_rp_standalone.md](old_plans_need_execute/plan_rp_standalone.md):
 
 | Phase | TODO row, status word | Real state |
 |---|---|---|
@@ -360,8 +364,8 @@ packages reached only through a loaded check) would have caught all three.
 - 2026-11-22: owner rulings D1 to D10 recorded in section 2a; TODO rows created.
 - 2026-11-22: analysis written (owner request). Six parallel read-only reviews plus the tooling baseline; blocker and
   high findings marked C were re-read in the code afterwards.
-- 2026-11-23: wave 1 execution plan and rulings W1 to W12 (composter palettes, cardboard box, tips, clean-clone build, Raspberry Pie rows): [plan_wave1_publish.md](plan_wave1_publish.md).
-- 2026-11-23: wave 2 plan: gameplay moves out of Common to Compat, Delight and Loot, per-feature page layout, Raspberry Pie fixes (rulings W2-1 to W2-9): [plan_wave2_publish.md](plan_wave2_publish.md).
+- 2026-11-23: wave 1 execution plan and rulings W1 to W12 (composter palettes, cardboard box, tips, clean-clone build, Raspberry Pie rows): [plan_wave1_publish.md](plans_archive/plan_wave1_publish.md).
+- 2026-11-23: wave 2 plan: gameplay moves out of Common to Compat, Delight and Loot, per-feature page layout, Raspberry Pie fixes (rulings W2-1 to W2-9): [plan_wave2_publish.md](old_plans_need_execute/plan_wave2_publish.md).
 - 2026-11-24: clean-clone build (PR-RE-06, PR-CM-05, `publish-readiness #3`): `development/build_jars.csv` lists all 169
   git-ignored build-time jars (105 distinct; every `libs/`, Delight's `upstream/`, Tempad's `mods/` globs, the port
   tools' donors) with version, sha1, official download url, page and the projects that need them; `tools/build_jars.py
@@ -369,3 +373,18 @@ packages reached only through a loaded check) would have caught all three.
   the 97 jars of Common, Compat and Raspberry Pie all came from the official urls and the three built offline (content
   equal to the main tree's builds apart from the build stamp); with the rest copied in, `./gradlew build --offline`
   built every in-tree mod.
+
+## 13. Recheck of records and docs (2026-12-13, `publish-readiness #5`)
+
+Read-only check of the findings the row covers. Nothing but this section was changed.
+
+| Finding | Now | Left to do |
+|---|---|---|
+| PR-RE-10 upload records | Closed: [release_ledger.csv](release_ledger.csv) | Whether Common 1.1.0 was uploaded is still recorded as unknown |
+| PR-RE-11 mod metadata | All 50 `mods.toml` files have `displayURL` and `issueTrackerURL`; Compat's "every other Creative mod requires it" is gone. Common, Compat, Delight, Brewing, Exposure Backport and Raspberry Pie set `logoFile` with credits in the jar ([pack_art.md](project_pages/pack_art.md) 1.2). All six are installed | The full MIT text added to Common's notice file reaches its jar at the next Common build |
+| PR-RE-12 pages and READMEs | [Project pages](project_pages/) exist for Common, Compat and Raspberry Pie, each with a first changelog. The five mod folders have a README | Delight and Brewing have no project page |
+| PR-RE-13 stale rows | `creativecommon/publish #1` and `#4` are Complete; `licence/compat #1` to `#3` and `creativecompat/publish #1` carry a 2026-12-13 log entry saying the jars are installed | Those rows stay in Testing until their tests run. Delight has no publish family; `publish-readiness #7` (pinned) holds its wave |
+| PR-RE-14 uploaded jar identity | Closed: the three staged wave 1 jars and the archived Common 1.2.0 match the ledger sha1 | none |
+| PR-RE-15 `creativeCommon/working/` | Closed: the 3 files and the folder are removed (recoverable from history) | none |
+| PR-RE-16 generated lists | `pack/MODLIST.md` names Common 1.3.0; no tracked `features.csv` remains | none |
+

@@ -1,6 +1,6 @@
 # structures / testing: implementation brief
 
-Written 2026-10-21 from [todo/TODO.md](../todo/TODO.md) `# structures`, rows `structures/testing` #1 and #3 (Planned)
+Written 2026-10-21 from [todo/TODO.md](../todo/todo.csv) `# structures`, rows `structures/testing` #1 and #3 (Planned)
 and #2 (Testing). Both open rows are play sessions in a client, not builds: this brief turns them into a run sheet
 so one sitting covers them. Reference: [structure_tuning.md](../structure_tuning.md) 8.0 (run order) and 8.0.11 (the
 client list), the test texts in section 8, [locate.md](../locate.md) 7 (LO- tests),

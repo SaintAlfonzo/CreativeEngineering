@@ -14,7 +14,7 @@ ItemEvents.tooltip(e => {
 		return Math.floor(s / 60) + ':' + (sec < 10 ? '0' : '') + sec
 	}
 	e.addAdvanced(global.item.mixed_berry_smoothie, (item, advanced, text) => {
-		var tag = item.getTag()
+		var tag = item.nbt
 		if (!tag || !tag.contains(KEY)) return
 		var raw = String(tag.getString(KEY))
 		var lines = []

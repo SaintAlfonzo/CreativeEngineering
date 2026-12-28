@@ -1,6 +1,8 @@
 # r1106spf boot 1c: same save, CD toml [campfire] rainDouses = false, useComfort = false (set before the boot).
 pace 1
 ## SQ-CFR-06 | rainDouses = false: open-sky campfire stays lit
+@family server/blocks/pack
+@feature creative_split
 > setblock 90 -60 -44 minecraft:campfire[lit=true]
 > weather rain
 sleep 20
@@ -9,6 +11,8 @@ expect Test passed
 > weather clear
 
 ## SQ-CFR-07b | useComfort = false: regeneration near a campfire
+@family server/blocks/pack
+@feature creative_split
 > pbot spawn qa 92 -60 -20 minecraft:overworld survival
 > setblock 90 -60 -20 minecraft:campfire[lit=true]
 > effect clear qa

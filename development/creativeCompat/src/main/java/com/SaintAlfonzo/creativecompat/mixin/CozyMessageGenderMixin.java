@@ -9,14 +9,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Cats have no gender ({@link CozyCats}): the cat stats chat skips its "Gender: Unknown" line. */
+/** With the gender system off ({@link CozyCats#hidesGender}) the cat stats chat skips its "Gender: Unknown" line. */
 @Mixin(value = MessageUtil.class, remap = false)
 public abstract class CozyMessageGenderMixin {
 
 	@Inject(method = "send(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/network/chat/Component;Z)V",
 			at = @At("HEAD"), cancellable = true, remap = false)
 	private static void creativecompat$noGenderLine(Player player, Component message, boolean overlay, CallbackInfo ci) {
-		if (CozyCats.isGenderLine(message)) {
+		if (CozyCats.hidesGender(message)) {
 			ci.cancel();
 		}
 	}

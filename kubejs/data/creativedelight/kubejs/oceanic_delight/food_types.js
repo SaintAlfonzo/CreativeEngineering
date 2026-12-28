@@ -36,9 +36,11 @@ if (global.CD) global.CD.genPut('food_types', 'oceanic_delight', {
    "oceanic_takoyaki",
    "sea_pickle_roll",
    "sea_pickle_roll_slice",
-   "seafood_skewer",
    "shrimp_chips",
    "shrimp_roll"
+  ],
+  "handheld/skewer": [
+   "seafood_skewer"
   ],
   "salad": [
    "caesar_salad",

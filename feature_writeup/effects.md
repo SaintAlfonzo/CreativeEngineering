@@ -4,39 +4,6 @@ The level caps (section 3) ship in Creative Common 1.3.0 ([creative_engineering.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=fa545949de4c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 26 open TODO rows (Planned 4, In Progress 3, Testing 19), 2 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `potions/effects #15` | Planned | S P | Pipe Builder's Tea: Haste lasts 20 seconds |
-| `potions/effects #16` | Planned | S P | Open-ended pipe drinking for more fluids |
-| `potions/potions #7` | Planned | S P | Potions for unbrewable effects |
-| `ui/effects #10` | Planned | C | Hostile Mobs effect provider |
-| `pack/release #5` | In Progress | S | `/dumpall` refresh with the ports |
-| `potions/potions #8` | In Progress | S P | Total-overlap effect groups |
-| `ui/effects #1` | In Progress | C | JEED descriptions for 11 effects |
-| `alcohol/vineryport #27` | Testing | S+ C P | Jellie Wine: the enchanted golden apple set |
-| `effect-text #2` | Testing | C | Dolphin's Grace, Shocked and Horse Boost descriptions; Power Outage description removed |
-| `interface #24` | Testing | C | Inventory effect list: permanent effects (armor, charm, beacon, diet) in a second column right of the timed ones |
-| `potions/effects #8` | Testing | C | Intoxicated visible in game; audit auto-hidden effects |
-| `potions/effects #9` | Testing | S+ C P | Effect swaps and removals |
-| `potions/effects #10` | Testing | S+ C P | Compound effects |
-| `potions/effects #11` | Testing | S+ P T | Copper poisoning |
-| `potions/effects #13` | Testing | S+ P | Phantom Bane skips phantoms for every player |
-| `potions/effects #14` | Testing | S+ P | Double Jump overrides Jump Boost |
-| `potions/potions #5` | Testing | S+ P | Luck brewed twice |
-| `ui/effects #2` | Testing | C P | Wrong or partial JEED descriptions |
-| `ui/effects #3` | Testing | C P | Merge backported effect descriptions with JEED |
-| `ui/effects #4` | Testing | S+ C P | Effect providers in JEI |
-| `ui/effects #5` | Testing | C | Sunny hidden from JEI |
-| `ui/effects #6` | Testing | S C P | Remove Passion Aloe Nectar |
-| `ui/effects #7` | Testing | C P | Effect color audit (harmful / helpful) |
-| `ui/effects #8` | Testing | S~ C P | Effects reference tests |
-| `ui/effects #9` | Testing | C P | Potion bundles do not render in the effect provider |
-| `ui/names #2` | Testing | C P | Raw lang keys in game |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Effect table (2.1): 151 effects from vanilla and 29 mods, with brewing, tipped arrow, JEI potion fluid, JEI description, fruit or crop, level scaling and max level, superset, subset effects, overlaps, brief and detailed descriptions | reference, written 2026-10-19 from code (decompiled jars and the two ports), the `/dumppotions` and `/dumpfood` exports, and every lang table the client loads |
@@ -50,8 +17,7 @@ The level caps (section 3) ship in Creative Common 1.3.0 ([creative_engineering.
 | Level caps (3, 2.1 Max lv): the 87 effects that do the same at every level held at level I from every source, tooltips included (`[effects] levelCaps`) | BUILT 2026-11-19, not seen in game (EF-33, SQ-EFX-15 to -17) |
 
 - **Pending:** EF-01 to EF-20 have never been run. The 2026-10-20 work (providers, description fixes, category
-  overrides) is built but not seen in game. The exports were refreshed by the client `/dumpall` of 2026-10-30 00:40 (with the ports); left from F10:
-  empty `EFFECT_OVERRIDES` in `effect_audit.py` and rerun it.
+  overrides) is built but not seen in game. The exports were refreshed by the client `/dumpall` of 2026-10-30 00:40 (with the ports).
 - **Files to open:** the table below; [potions.md](potions.md) for how potions are brewed on every machine;
   [armor_effects.md](armor_effects.md) for effects given by gear; [alcohol.md](alcohol.md) for the Brewin and Vinery
   drinks.
@@ -121,7 +87,7 @@ Mods are in alphabetical order after vanilla. Numbers are per level unless state
 | Nausea `minecraft:nausea` | Minecraft | Y (pack) | Y | Y | Y |  | N | I (capped) |  | N |  | Tipsy, Trippy, Earthquake: slight | Screen wobble. | Wobbles and warps the screen. |
 | Regeneration `minecraft:regeneration` | Minecraft | Y | Y | Y | Y | Melon; Orange | Y | VI (aged wine) | 1 HP every 2.5 s at I; interval halves per level (1.25 s at II; 0.6 s at III); every tick from VII | N |  | Jellie: total; Comfort, Sweet Heart: slight | 1 HP every 2.5 s (halved per level). | Regenerates health over time; higher levels make health regenerate quicker. |
 | Resistance `minecraft:resistance` | Minecraft | Y (pack) | Y | Y | Y | Cantaloupe (Delightful) | Y | VI (aged wine) | -20% damage taken per level; immune at V | N |  | Magic Resistance, Armor (Vinery), Berserking: slight | -20% damage taken. | Provides 20% damage reduction per level. |
-| Fire Immunity (was Fire Resistance) `minecraft:fire_resistance` | Minecraft | Y | Y | Y | Y |  | N | I (capped) |  | N |  | Anti-Fire (IP): slight | Immune to fire and lava damage. | Grants immunity to fire damage as well as damage from lava. |
+| Fire Immunity (was Fire Resistance) `minecraft:fire_resistance` | Minecraft | Y | Y | Y | Y |  | N | I (capped) |  | N |  | Anti-Fire (IP): slight | Immune to fire and lava damage; with Creative Atmosphere the body stays at mid warm or cooler (2026-12-17, `temperature #130`). | Grants immunity to fire damage as well as damage from lava. |
 | Water Breathing `minecraft:water_breathing` | Minecraft | Y | Y | Y | Y | Salmonberries; Sea Grapes (juice) | N | I (capped) |  | N |  | Conduit Power: total | No drowning. | Prevents drowning and allows to breathe underwater. |
 | Invisibility `minecraft:invisibility` | Minecraft | Y | Y | Y | Y |  | N | I (capped) |  (the 0.07 detection multiplier ignores level) | N |  |  | Invisible; mobs see you from closer. | Grants invisibility, making the user invisible and reducing its detection range. Held or worn items will still be visible. Higher levels further decrease the detection range |
 | Blindness `minecraft:blindness` | Minecraft | Y (pack) | Y | Y | Y |  | N | I (capped) |  | N |  | Darkness, Flashed: slight | Short view, no sprint or crits. | Impairs vision and disables the ability to sprint and critical hit. |
@@ -177,7 +143,7 @@ Mods are in alphabetical order after vanilla. Numbers are per level unless state
 | Sunny `buzzier_bees:sunny` | Buzzier Bees | N | - | N | Y (hidden in JEI) |  | N | I (capped) |  | N |  | Phantom Bane: slight | Acts as sunlight: undead burn, bees stay awake, phantoms leave you alone. Buttercup stew (12 s), mooblooms: both gone in this pack, and More Mooblooms denies the effect (F7). | Simulates sunlight. Phantoms won't attack mobs that have the effect, bees won't sleep if they have the effect, undead that have the effect will burn |
 | Rest `create_confectionery:rest` | Create Confectionery | N | - | N | Y |  | N | I (capped) |  | N |  | Phantom Bane: slight | Removes phantoms within 4 blocks every tick. Listed as harmful. | Makes phantoms disappear. |
 | Stimulation `create_confectionery:stimulation` | Create Confectionery | N | - | N | Y |  | N | I (capped) |  | Y | Refreshing, Sweetening (Fruits Delight) | Refreshing: total; Sweetening: total | Clears Slowness and Mining Fatigue every tick. | Removes mining fatigue and slowness |
-| Shocked `createaddition:shocking` | Create Crafts & Additions | N | - | N | Y (pack) |  | N | I (capped) |  (no walking at I; jumping still works) | N |  | Scared Still: total | No walking (jumping still works); from a Tesla coil. | Stops you walking while it lasts; you can still jump. Applied after taking electric damage from a Tesla coil. |
+| Shocked `creativecommon:shocked` | Creative Common | N | - | N | Y (pack) |  | N | III |  (I no walking, II no looking or item switching, III no item use) | N |  | Scared Still: total | Blocks more actions per level; [electrified_blocks.md](electrified_blocks.md). | The pack's text (Creative Common lang). |
 | Magic Resistance `creativecommon:magic_resistance` | Creative Common | Y (pack) | Y | Y | N |  | Y | II (potion) | -20% magic damage per level; immune at V; cancels Poison and Wither ticks at or below its own level | N |  | Resistance: slight | -20% magic damage, immune at level V. Also felsic and dragon armor. | PROPOSED: Cuts damage from magic (Poison, Harming, evoker fangs, guardian beams, dragon's breath) by 20% per level; level V and above blocks it. |
 | Wither Immunity `creativecommon:wither_immunity` | Creative Common | N | - | N | Y |  | N | I | Wither not applicable while active; an existing Wither deals no damage (2026-11-22, TODO `food-tuning #47`, ruling P7) | N |  | Magic Resistance (Wither ticks): partial | Wither cannot be applied, and a Wither already present deals no damage. | Wither cannot be applied, and a Wither already present deals no damage. |
 | Ender Phasing `endersdelight:phasing` | Ender's Delight | N | - | N | Y |  | N | I (capped) |  | N |  | Chorus, Teleport (Vinery): slight | Rain and water hurt you; you teleport away when hit. | Imitates Endermen. (Water deals damage and teleports the user to a nearby location after taking damage) |
@@ -204,7 +170,7 @@ Mods are in alphabetical order after vanilla. Numbers are per level unless state
 | Suspicious Smell `fruitsdelight:suspicious_smell` | Fruits Delight | N | - | N | Y | Durian | N | I (capped) |  | N |  |  | See suspicious stew effects; spot suspicious sand. | You can see effects in suspicious stew and find suspicious sand easily |
 | Sweetening `fruitsdelight:sweetening` | Fruits Delight | N | - | N | Y | Pineapple | N | I (capped) |  | N |  | Stimulation: total | Immune to Slowness. | Make player immune to slowness |
 | Burrowing `fungidelight:burrowing` | Fungi's Delight | Y | Y | Y | Y |  | Y | II (potion) | +50% mining speed per level on shovel blocks | N |  | Haste: slight | +50% mining speed on shovel blocks. | +50% Mining Speed on soil (level I), +100% (level II): blocks a shovel mines. |
-| Weak Stomach `fungidelight:weak_stomach` | Fungi's Delight | N | - | N | Y |  | N | I (capped) |  | N |  | Intoxication: slight | Drinking alcohol or a potion gives Nausea II, Poison II and Weakness II for 10 s. | Drinking alcohol or any potion other than water while it lasts gives Nausea II, Poison II and Weakness II for 10 seconds. |
+| Weak Stomach `fungidelight:weak_stomach` | Fungi's Delight | N | - | N | Y |  | N | I (capped) |  | N |  | Intoxication: slight | Drinking alcohol or a potion gives Nausea I, Poison II and Weakness II for 10 s. | Drinking alcohol or any potion other than water while it lasts gives Nausea I, Poison II and Weakness II for 10 seconds. |
 | Clarity `hearthandharvest:clarity` | Hearth & Harvest | N | - | N | Y | Glow Berries (wine) | N | I (capped) |  | N |  |  | Removes and blocks Blindness and Darkness. | Removes Blindness and Darkness and stops them from being applied. |
 | Horse Boost `hearthandharvest:horse_boost` | Hearth & Harvest | N | - | N | Y |  | Y | I | +25% speed and +25% jump strength per level | N |  | Speed, Jump Boost: slight | +25% speed and jump (horses). | Hidden horse effect: +25% speed and jump. |
 | Pinned `hearthandharvest:pinned` | Hearth & Harvest | N | - | N | Y |  | N | I (capped) |  (no walking or jumping at I) | N |  | Sticky: slight; Slowness: slight | No walking or jumping. | Movement and jumping are stopped. |
@@ -262,6 +228,13 @@ Mods are in alphabetical order after vanilla. Numbers are per level unless state
 | No WM Cave Maps `xaeroworldmap:no_cave_maps_harmful` | Xaero's World Map | N | - | N | N |  | N | I (capped) |  | N |  | No WM Cave Maps: total | Same, harmful category. | PROPOSED: Disables and hides cave maps on Xaero's World Map. |
 | No World Map `xaeroworldmap:no_world_map` | Xaero's World Map | N | - | N | N |  | N | I (capped) |  | N |  | No World Map (harmful): total | Server switch: world map off. | PROPOSED: Disables and hides Xaero's World Map. |
 | No World Map `xaeroworldmap:no_world_map_harmful` | Xaero's World Map | N | - | N | N |  | N | I (capped) |  | N |  | No World Map: total | Same, harmful category. | PROPOSED: Disables and hides Xaero's World Map. |
+
+Creative Atmosphere's effects (`creativeatmosphere:*`: Warmed, Chilled, the level effects, Spicy, Frost Immunity) are not in
+the table; they are described in [cold_sweat.md](cold_sweat.md) and [creative_atmosphere.md](creative_atmosphere.md) 3.2.
+2026-12-17 (`temperature #130`): **Frost Immunity** (beneficial, Cold Sweat's Ice Resistance icon) replaces Cold Sweat's Ice
+Resistance (effect and both potions are no longer registered): no freezing or frost damage, body held at mid chilly or
+warmer, rising 1 level per 2 s. **Heat Immunity** is removed; running ones become Fire Resistance (shown as Fire Immunity),
+which now also holds the body at mid warm or cooler. **Spicy** burns half a heart per 3 s for 30 s and stops fire and heat damage meanwhile.
 
 Not in the table: `vinery:health_effect`, `vinery:luck_effect` and `vinery:resistance_effect`. The Vinery port
 dropped them (alcohol_part_b.md 7.3); its wines give vanilla Health Boost, Luck and Resistance instead. Botania's brews also
@@ -405,7 +378,7 @@ it?
 | Sunny `buzzier_bees:sunny` | Buzzier Bees | BENEFICIAL | blue | | Hidden in JEI |
 | Rest `create_confectionery:rest` | Create Confectionery | HARMFUL | red | **BENEFICIAL** (blue) | Only clears phantoms near you; nothing bad about it |
 | Stimulation `create_confectionery:stimulation` | Create Confectionery | BENEFICIAL | blue | |  |
-| Shocked `createaddition:shocking` | Create Crafts & Additions | HARMFUL | red | |  |
+| Shocked `creativecommon:shocked` | Creative Common | HARMFUL | red | |  |
 | Magic Resistance `creativeengineering:magic_resistance` | Creative Engineering (pack) | BENEFICIAL | blue | |  |
 | Ender Phasing `endersdelight:phasing` | Ender's Delight | BENEFICIAL | blue | | Mixed: water hurts you, you dodge hits by teleporting. Kept blue |
 | Copper Poisoning `everythingcopper:copper_poisoning` (no name) | Everything Copper | HARMFUL | red | |  |
@@ -509,6 +482,12 @@ from any source; CEConfig `[effects] forceHudIconItems` (server; `mixin/LivingEn
 `LivingEntity#completeUsingItem`) turns the icon on for every effect added while one of the listed items is finished, so
 the same effect from armor stays hidden; pack-owned foods use the six-argument constructor (no particles, icon on).
 
+Compound parts (`mob-and-block-tweaks #13`, 2026-12-16): the hidden parts a compound really applies (Caffeinated's Phantom
+Bane, the `HeldEffectParts` ones) show nowhere but in the compound's own text. `HeldEffectParts.addPart` switches the item
+rule above off (the `farmersrespite` entry had turned Phantom Bane's HUD icon on for every coffee), and
+`mixin/InventoryHiddenPartsMixin` leaves them out of the inventory list while the compound is active
+(`CompoundEffects.isHiddenPart`). A visible Phantom Bane (potion, beacon) still shows.
+
 | Effect | Source | Hidden how | Decision |
 |---|---|---|---|
 | Intoxication | every alcoholic drink (backportedBrewin `BnCFoods`, `alcohol_drinks.js`) | 5-arg, visible false | **shown** (`forceHudIcon`) |
@@ -548,17 +527,19 @@ code names them).
 ### 2.7 Compound effects (TODO `potions/effects #10`, built 2026-10-31)
 
 `potion/CompoundEffects` holds the part list; the parts are listed under "When Applied:" in item tooltips
-(`potion/CompoundEffectTooltip`: potions, foods, Vinery wines), the JEED hover (`mixin/JeedEffectRendererMixin`) and the
+(Creative Compat `compat/CompoundEffectTooltip`: potions, foods, Vinery wines, Botania brews through
+`BotaniaBrewEffects`), the JEED hover (`mixin/JeedEffectRendererMixin`) and the
 JEED page text ("Compound of: ...", `mixin/JeedEffectInfoMixin`). Text only, except Caffeinated's Phantom Bane.
 
 | Compound | Parts | Notes |
 |---|---|---|
-| Caffeinated (Farmer's Respite) | Phantom Bane | Its +10% speed and +20% attack speed show as its own modifiers. Phantom Bane is really applied, hidden, same time (`PhantomBaneRules`); Caffeinated's own tick (Time Since Rest set to -24000 every tick, phantoms gone for days after) is canceled (`CaffeinatedEffectMixin`). Decided 2026-10-31 |
+| Caffeinated (Farmer's Respite) | Phantom Bane | Its +10% speed and +20% attack speed show as its own modifiers. Phantom Bane is really applied, hidden, same time (Creative Delight `CaffeinatedPhantomBane`); Caffeinated's own tick (Time Since Rest set to -24000 every tick, phantoms gone for days after) is canceled (`CaffeinatedEffectMixin`). Decided 2026-10-31 |
 | Stimulation (Create Confectionery) | Refreshing, Sweetening | Same result: clears Slowness and Mining Fatigue each tick (the parts refuse them) |
 | Recovering (Fruits Delight) | Poison Resistance, Wither Immunity (text) | |
 | Double Jump (Vinery) | Jump Boost (same level), One Mid-Air Jump (text) | With Jump Boost on too, the higher jump power counts (fixed 2026-10-31, backportedVinery -06; upstream replaced Jump Boost's) |
 | Flashed (Immersive Engineering) | Slowness, Screen Flash (text) | -15% speed is exactly Slowness I |
 | Sunbird's Blessing (Alex's Mobs) | Slow Falling, Elytra Lift (text) | |
+| Cat's Grace (`creativecommon:cats_grace`) | Speed II, Jump Boost II, Fleet-Footed, Feather Feet, Invisibility while Still (text) | Brewed from Swiftness II + Cat Whisker (90 s, 4 min). `HeldEffectParts` applies the four, hidden. `effect/CatsGrace`: after 3 s without moving a hidden Invisibility is added; movement, an attack, an item or block use or an opened container removes it, looking around does not. An Invisibility from a potion or beacon is visible in the HUD and left alone (PET-41, PET-55, PET-57) |
 
 Not compounds: Sugar Rush (Speed then Slowness, in sequence), the auras (Heal Aura, Alienating, Vibing, Repellence give
 effects to others), Frosty Armor, Armor, Berserking, Brightening (no existing parts).
@@ -585,6 +566,54 @@ Copper items whose `state` NBT is `oxidized` (waxed or not). Each piece poisons 
 give 1 - 0.85^n (4 pieces: 48%). A hit: Poison I for `baseSeconds` (4) + `secondsPerExtraPiece` (2) per piece after the
 first, capped at `maxSeconds` (20). Creative and spectator players are skipped. All CEConfig `[copper_poisoning]`.
 Cost: one game-time compare per player per second; the 14-stack scan only at a roll. Chance numbers are first guesses.
+
+### 2.9 Toxin (TODO `ocean-foods #1`, `#2`, built 2026-12-09)
+
+`creativecommon:toxin` (Creative Common, Java `effect/Toxin`): Wither's damage (1 every `40 >> amplifier` ticks, through
+armor, can kill) under its own damage source `creativecommon.toxin` (death messages "succumbed to toxin"; damage tag
+`creativecommon:chemical`), with Slowness II, Weakness II and Nausea as hidden held parts (`HeldEffectParts`, listed as
+compound parts in tooltips and JEED; ruling DF22). Hearts draw as vanilla's poisoned hearts (`ToxinHeartsMixin`). Undead
+are immune. Milk does not cure it: Toxin has no curative items, and its hidden parts take the holder's (none), so milk
+leaves the slowness, weakness and warp on too; the description says so. Magic Resistance stops its damage ticks the way
+it stops Poison's (a tick deals nothing while Toxin's level is at most Magic Resistance's, above it the per-level cut):
+`MagicResistanceEffect` counts Toxin as listed in `[magic_resistance].negatedEffectTicks` whatever the config says.
+Icon: a palette swap of vanilla Poison's, palette E (owner, 2026-12-09; DF22).
+
+Hidden parts leave at the end of the tick in which their holder was removed (`HeldEffectParts.dropLater`), never inside the
+removal event: milk and `/effect clear` post it while they walk the effect map, and a second removal there stops the server
+(`effects #33`).
+
+Food (rulings OC1, DF22): eating an item in `#creativecommon:toxin/raw` gives Toxin I for 30 s at 25%, one in
+`#creativecommon:toxin/cooked` at 0.5%; the food's own effects stay. Creative Delight fills the tags
+(`creativedelight/toxin_tags.js`): raw Pufferfish, Fugu Slice, Lionfish, Blobfish and their raw cans; Cooked Lionfish and
+its can, Fugu Roll, Pufferfish Broth and its can, Plate of Stuffed Pufferfish. Foods that take a generic fish tag are not
+covered.
+
+Mobs (rulings DF26, DF27; audit `toxin_mob_audit.csv`): Toxin is always level I. Poison from a mob in
+`#creativecommon:toxin/strong` (Alex's Mobs komodo dragon, centipede head, mimic octopus; Upgrade Aquatic box jellyfish)
+becomes Toxin I for 30 s, from one in `#creativecommon:toxin/weak` (pufferfish; Upgrade Aquatic lionfish; Alex's Mobs
+rattlesnake) Toxin I for 15 s, whatever level, length or difficulty the mob used. The Poison is replaced, not added to
+(agent reading of "apply Toxin": the owner picked these mobs as Toxin sources). The mimic octopus only poisons while it
+mimics a pufferfish, so only that attack gives Toxin. Tag entries are optional (a removed mod drops out); other
+poisoners (cave spider, bee, witch, platypus) keep Poison. Targets immune to Poison stay immune to this Toxin: undead, the
+mobs that refuse Poison themselves (komodo dragon, rattlesnake), and spiders and cave spiders (they ask the event, so the
+handler skips them). How (`Toxin.onMobPoison`, low priority on
+`MobEffectEvent.Applicable`, so a Poison another handler refused stays refused): the mods call `addEffect` with no source
+entity, so the poisoner is the target's last attacker (`getLastHurtByMob`) when that hit was at most 10 ticks ago. Each
+of these mobs hurts the target just before poisoning it; 10 ticks also covers a bite the target's hurt cooldown swallowed
+(the rattlesnake and mimic octopus poison even then), as the earlier hit's attacker stays recorded. Limit: Poison from
+another source (a witch's splash, a tipped arrow) within 10 ticks of such a mob's hit also becomes Toxin; and a bite
+swallowed by the cooldown of another attacker's hit keeps the mob's Poison.
+
+Potions (ruling DF23; Creative Common `effect/CommonPotions`, mixes in Creative Brewing's `potions.js`
+`TOXIN_POTION_MIXES`): Potion of Toxin (`creativecommon:toxin`, Toxin I for 30 s) = Potion of Poison II + Fugu Slice
+(with Ocean's Delight). Antidote (`creativecommon:antidote`) = Potion of Toxin + Fermented Spider Eye (with Ocean's
+Delight), or Awkward Potion + raw Lionfish (with Upgrade Aquatic). No long or strong forms. The Antidote holds the
+instant effect `creativecommon:antidote` (`effect/AntidoteEffect`, pale green `#C8E6B4`), which removes Toxin (and its
+parts) and Poison; splash, lingering and tipped-arrow forms come from the vanilla container mixes like every potion, and
+the mixes are item-agnostic, so Create's Automatic Brewing, the Mechanical Mixer and the IE Mixer brew them too. The
+Antidote effect has no icon texture yet (an instant effect never shows in the HUD; JEED's page shows a missing sprite).
+Tests EF-35 to EF-43.
 
 ## 3. What the pack changes
 
@@ -642,6 +671,19 @@ Cost: one game-time compare per player per second; the 14-stack scan only at a r
   duration. Client and server, read live.
 - **Category overrides** (2.4): CEConfig `[effects] categoryOverrides`, Creative Common `potion/EffectCategories` +
   `mixin/MobEffectCategoryMixin` (`getCategory()` and `isBeneficial()`). It is a common config, read live.
+- **Shocked** (built 2026-12-09 and 2026-12-10, rulings in [plan_shocked_electrified.md](old_plans_need_execute/plan_shocked_electrified.md); full
+  description in [electrified_blocks.md](electrified_blocks.md)): `[shocked]` in `creativecommon-common.toml` has
+  `immunitySeconds` 3 (R85: only a live hold that reaches its maximum throw, after `wireHoldMaxSeconds` 4, throws at the
+  maximum and gives 3 s of immunity to electricity, and Shocked ends; no immunity from long Shocked),
+  `wireHoldChance` 0.1, 0.25, 0.5 with `wireHoldThrowBase` 0.4 and `wireHoldThrowMax` 2.0 (R70, R83, R87 to R96: wires,
+  and items swung at live rows and pylons, hold mobs and players in the air too; jump or crouch breaks a hold except at
+  HV; switching items breaks it below Shocked II; the throw lifts by tier; Faraday boots stop it at LV, boots and
+  leggings up to MV, the full set at HV; `WireHold`), line holds and breaks for rods, leads, bolts, grapples and lassos
+  (R98 to R105, R114 to R117; `LineShocks`, `LineRules`), IE-matched push (damage / 10, up to 12) and drain (R88, R95,
+  R106: no burn-out unless the source is drained to 0), Dragon Loot armor as Faraday armor (R110), and death messages
+  ("was electrocuted", shock-blamed deaths, "discovered the dangers of electricity" for lines; R107, R108, R112,
+  `ShockDeaths`). The push of a wire or row follows the change of position, not the look direction (R75). Shock damage
+  defaults 16, 40, 120 at full power; the energy per shock setting is gone. Tests ELB-19 to ELB-44, EF-43.
 - **Effects on gear:** [armor_effects.md](armor_effects.md) (set bonuses, Night Vision + Phantom Bane on echo armor,
   dragon gear).
 
@@ -681,7 +723,7 @@ Cost: one game-time compare per player per second; the 14-stack scan only at a r
   (`mob_effects.json`), so the 7 stale ones are gone. **Placeholder bookkeeping is stale.** The overlay has 17 `TODO` rows: 10 for live effects (F2) and 7 for effects
   that don't exist (`essence:wet`, `warbrode:wet`, four `xaerominimap:*_beneficial`,
   `xaeroworldmap:no_world_map_beneficial`). The generator keeps those because some jar still names them. The old TODO.md said
-  47 left, todo.txt about 70; [TODO](todo/TODO.md) `ui/effects #1` now carries the 17.
+  47 left, todo.txt about 70; [TODO](todo/todo.csv) `ui/effects #1` now carries the 17.
 - **F5. 12 total-overlap groups (2.3). Your call** which to keep. The two that cost something: Resilience and Knockback
   Resistance are two brewable potion lines for one stat (drop Quark's crab brew or AM's bear-fur brew), and Caffeinated
   gives the whole of Phantom Bane for free from tea and coffee, which undercuts the Phantom Bane potion and the echo
@@ -716,8 +758,8 @@ Cost: one game-time compare per player per second; the 14-stack scan only at a r
 - **F10. Exports predate the ports.** `mob_effects.json`, `potions.json` and `foods.json` were from 2026-10-18 18:30; the
   Vinery and Brewin ports went into `mods/` at 2026-10-19 00:50. The table uses the port sources for those two mods
   and `effect_audit.py` drops the three removed Vinery effects (`EFFECT_OVERRIDES`). Dumps refreshed 2026-10-30 00:40
-  (client `/dumpall`): the three effects are absent there, so the dump now agrees. Left: empty `EFFECT_OVERRIDES` and
-  rerun `effect_audit.py` (TODO `pack/release #5`).
+  (client `/dumpall`): the three effects are absent there. FIXED 2026-12-25: the overrides are gone and
+  `effect_audit.py` takes a name it cannot find in a lang file from the dump.
 - **F11.** FIXED 2026-10-20, and the finding was partly wrong. JEED does list every `FoodProperties` food by itself
   (`EffectInfo.buildStaticCache`). What it missed were code-applied foods, mobs, blocks, gear and brews; section 3
   adds them all. **Food sources are partial in JEI.** JEED lists items that give an effect only for vanilla effects (its own 20
@@ -759,16 +801,16 @@ Cost: one game-time compare per player per second; the 14-stack scan only at a r
 
 Brief: [briefs/ui_effects.md](briefs/ui_effects.md). Nothing here is built.
 
-- [TODO](todo/TODO.md) `ui/effects #9` (bug): the three Potion Bundles items do not render on the JEI effect provider pages although they are in
+- [TODO](todo/todo.csv) `ui/effects #9` (bug): the three Potion Bundles items do not render on the JEI effect provider pages although they are in
   the `potion_carriers` provider list ([jeed_providers.js](../kubejs/server_scripts/other/jeed_providers.js)). FIXED 2026-10-26
   (server script, `/reload`): Potion Bundles 1.6's base item model has no texture and draws only through its `uses`
   1 to 3 overrides (`PotionBundleUtils` `Uses` key); JEED copies each provider stack and adds only `Potion`, so the
   stacks had no `Uses` and drew nothing. The three bundles are now given as `{Uses:3}` stacks (a `forge:partial_nbt`
   provider; JEED keeps the NBT, `EffectInfo` copies and calls `PotionUtils.setPotion`). EF-21.
-- [TODO](todo/TODO.md) `ui/effects #10`: the "Hostile Mobs" effect's provider page collapses to one grouped entry and gets descriptions. Open: which
+- [TODO](todo/todo.csv) `ui/effects #10`: the "Hostile Mobs" effect's provider page collapses to one grouped entry and gets descriptions. Open: which
   effect this is (no effect of that name in the dump or the Hostile Delight lang), and whether JEED's provider recipe accepts a
   tag as one entry (else a stand-in item).
-- [TODO](todo/TODO.md) `ui/effects #11`: Weak Stomach (`fungidelight:weak_stomach`) gets a provider listing the cap foods; the cause (foods in
+- [TODO](todo/todo.csv) `ui/effects #11`: Weak Stomach (`fungidelight:weak_stomach`) gets a provider listing the cap foods; the cause (foods in
   `fungidelight:alcohol_reaction`) and the trigger (alcohol or any non-water potion) are worded separately.
 
 ### One Haste effect (2026-11-01, `potions/effects #17`): finding, nothing built
@@ -821,7 +863,7 @@ pack-owned Haste potion line would be CB's, not Creative Common's. Owner choice 
     `jei_sources`, `hidden_in_jei`.
 - `python3 tools/gen_effect_descriptions.py --sources`: what the other effect-description mods say about each effect
   still on a placeholder. Writes nothing.
-- After a boot: `/dumppotions` then the audit; the effect count should be 140 with `EFFECT_OVERRIDES` emptied.
+- After a boot: `/dumppotions` then the audit.
 
 ## 7. Changes
 
@@ -843,17 +885,18 @@ ingredient type.
 - [ ] **EF-01 Raw names (F1):** `/effect give @s vinery:trippy` and `everythingcopper:copper_poisoning` -> the HUD shows
   the raw `effect.*` key. Search JEI for "Arrow of" -> the Intimidation arrows show a raw key. All three show a name
   once F1 is fixed.
-- [ ] **EF-02 JEED placeholders (F2):** JEI -> Long Reach -> the page reads "TODO: write a description for Long Reach."
+- [ ] **EF-02 JEED placeholders (F2):** JEI -> Long Reach -> the page shows Long Reach's written description, no "TODO: write a description" text (superseded by EF-47, [brief](briefs/ui_effects.md)).
 - [ ] **EF-03 Comfort (F3):** survival, saturation empty (AppleSkin), hurt, no Regeneration, eat Beef Stew -> half a
   heart every 4 s; no Slowness/Hunger/Weakness removal (`/effect give @s slowness` first, it stays).
 - [ ] **EF-04 Soul Cross (F3):** with Soul Cross, kill a cow (10 HP) -> heal 0.5 HP; kill an iron golem (100 HP) -> heal 5.
 - [ ] **EF-05 Luck once (F6, after the 2026-10-23 fix):** JEI -> Potion of Luck -> R: one awkward + four-leaf clover
-  recipe on the brewing page and one per bottle type on Automatic Brewing; no strong luck recipe; Luck + fermented
-  spider eye gives nothing. Awkward + silverfish bottle -> Bad Luck, + redstone -> long Bad Luck.
+  recipe on the brewing page and one per bottle type on Automatic Brewing; strong Luck only from Luck + a Hearth and
+  Harvest horseshoe enchanted with Fortune (any level; DF7 in plan_serious_fixes.md), glowstone on Luck gives nothing;
+  Luck + fermented spider eye gives nothing. Awkward + silverfish bottle -> Bad Luck, + redstone -> long Bad Luck.
 - [ ] **EF-06 Resilience = Knockback Resistance (F5):** drink Potion of Stability, get hit by a zombie -> half knockback;
   add Knockback Resistance (AM) -> none. Strong Stability alone -> none.
 - [ ] **EF-07 Caffeinated vs phantoms (F5):** stay awake 3+ nights drinking Black Tea before each night -> no phantoms.
-- [ ] **EF-08 Shocked:** stand next to an active Tesla coil -> you can't walk while Shocked.
+- [ ] **EF-08 Shocked:** stand next to an active Tesla coil -> you can't walk while Shocked. Levels and other sources: ELB-01 to ELB-06.
 - [ ] **EF-09 Teleport direction (F3):** drink Chorus Wine five times on a flat field -> you land in random directions,
   within 8 blocks.
 - [ ] **EF-10 Double Jump:** drink Clark Wine -> jump height as with Jump Boost I; press jump in mid-air -> second jump.
@@ -867,8 +910,8 @@ ingredient type.
 - [ ] **EF-20 Slow Falling sources:** JEI -> Slow Falling effect page -> Red Wine and the potions, no Cherry Cream Soda.
 - [ ] **EF-13 Pack effect potions as fluid:** JEI fluid list -> "Potion of Long Reach", "Potion of Magic Resistance" and
   "Potion of Intimidation" `create:potion` stacks exist.
-- [ ] **EF-14 Heal Aura hits undead:** eat Peach Jam near a zombie -> the zombie takes damage every 3 s.
-- [ ] **EF-15 JEI item lists:** *Server half: scratch server PASSED 2026-10-22 (SQ-OM-00 the 83 line, no warning after the Xaero skip; SQ-OM-16 no empty ingredient, Health Boost lists the Vinery standard, Solaris and Stal Wine, Sunny none; Cherry Cream Soda still has no recipe, its bug stays open).* check `logs/latest.log` for `jeed_providers.js: 83 effect provider recipes` and no
+- [ ] **EF-14 Heal Aura hits undead:** eat Peach Jam near a zombie -> the zombie takes damage every 3 s. *2026-12-04 scratch server (r1204, SQ-W3G-06): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [ ] **EF-15 JEI item lists:** *Server half: scratch server PASSED 2026-10-22 (SQ-OM-00 the 83 line, no warning after the Xaero skip; SQ-OM-16 no empty ingredient, Health Boost lists the Vinery standard, Solaris and Stal Wine, Sunny none; Cherry Cream Soda still has no recipe, its bug stays open).* check `logs/latest.log` for `jeed_providers.js: 88 effect provider recipes` (singleplayer; a dedicated server logs 76, the client-only map switches absent) and no
   `jeedProvider` warnings. Then open these pages in JEI:
   - Rest: four Create Confectionery chocolates.
   - Allure: a brew vial, flask, incense stick and blood pendant, all of Allure.
@@ -915,9 +958,54 @@ ingredient type.
 - [ ] **EF-34 Description edits (2026-11-29):** after a restart, the JEI effect pages read: Dolphin's Grace names sprint
   swimming near a dolphin; Shocked says it is applied after Tesla coil electric damage; Horse Boost names no item;
   Power Outage has no page.
+- [ ] **EF-35 Toxin effect (`ocean-foods #1`, `#2`):** survival, full armor, `/effect give @s creativecommon:toxin 20 0`
+  -> hearts turn poison green, 1 damage every 2 s through the armor, no Slowness, Weakness or Nausea icon but walking is
+  slower (Slowness II), a punch does less damage (Weakness II) and the screen warps; at 1 HP it keeps hurting and kills,
+  the death message reads "<name> succumbed to toxin". A zombie given Toxin keeps no effect.
+- [ ] **EF-36 Toxin JEI page and tooltip:** JEI -> Toxin effect page -> the description says milk does not cure it and an
+  Antidote does, then "Damage over Time, like Wither", Slowness II, Weakness II and Nausea as its parts; the icon is
+  vanilla Poison's. The Antidote effect page reads "Instantly cures Toxin and Poison."
+- [ ] **EF-37 Toxin from raw fish (`ocean-foods #2`):** eat 20 raw Pufferfish (or Lionfish, Fugu Slice, Blobfish) with
+  `/effect clear @s` between -> about 5 give Toxin (30 s) besides the fish's own effects. Eat 20 Cooked Lionfish or Fugu
+  Rolls -> no Toxin (0.5% each). `/kubejs hand` holding a Pufferfish lists `#creativecommon:toxin/raw`; holding a
+  Fugu Roll, `#creativecommon:toxin/cooked`.
+- [ ] **EF-38 Milk and Magic Resistance against Toxin (DF22):** `/effect give @s creativecommon:toxin 30 0`, drink milk
+  -> Toxin, the slowness and the warp stay. `/effect give @s creativecommon:magic_resistance 60 0`, then Toxin I again ->
+  no damage ticks (no hurt flash) while both last; Toxin II (`... toxin 30 1`) under Magic Resistance I -> ticks hurt
+  for less (20% cut).
+- [ ] **EF-39 Toxin and Antidote brewing (DF23):** brewing stand: Potion of Poison II + Fugu Slice -> Potion of Toxin;
+  Potion of Toxin + Fermented Spider Eye -> Antidote (pale green); Awkward Potion + raw Lionfish -> Antidote. Gunpowder
+  and Dragon's Breath give Splash and Lingering forms of both. JEI lists the same brews in Create's Automatic Brewing.
+  Drink a Potion of Toxin -> Toxin I for 30 s.
+- [ ] **EF-40 Antidote cures (DF23):** with Toxin (`/effect give @s creativecommon:toxin 30 0`) and Poison
+  (`/effect give @s minecraft:poison 30 0`), drink an Antidote -> both gone, and the slowness, weakness and warp with them.
+  Throw a Splash Antidote at a poisoned villager -> its Poison is gone. A Lingering Antidote cloud cures a player who
+  walks in.
+- [ ] **EF-41 Toxin from strong mobs (DF26, DF27):** survival, Normal difficulty, no armor. Let a komodo dragon, a
+  centipede (Alex's Mobs, in caves), a box jellyfish and a mimic octopus mimicking a pufferfish (scare it with a fish-eater
+  nearby, or wait for it to puff) each hit you, with `/effect clear @s` between -> each gives Toxin I for 30 s (inventory
+  shows "Toxin" with no level number, 0:30) and no Poison. On Hard the length stays 30 s.
+- [ ] **EF-42 Toxin from weak mobs and the rest (DF26, DF27):** touch a puffed pufferfish, get stung by a lionfish (in
+  water) and bitten by a rattlesnake, `/effect clear @s` between -> each gives Toxin I for 15 s and no Poison (the
+  rattlesnake's Poison III is gone). A cave spider and a bee still give vanilla Poison. A zombie in water next to a
+  pufferfish (puffed) gets neither. A villager next to a puffed pufferfish gets Toxin, not Poison
+  (`/data get entity @e[type=villager,limit=1,sort=nearest] ActiveEffects` lists `creativecommon:toxin`, 300 ticks).
+- [ ] **EF-43 Shocked immunity, holds and lines (R75, R85 to R117):** hold a live LV wire for 4 s (chance 1.0) -> thrown at the maximum, Shocked ends, 3 s of immunity; jump out of a hold early -> a smaller throw, no immunity; lightning and a Tesla coil never start immunity. Walk into a live side face backward -> pushed back along the approach, not the look direction. A fishing line across a live LV wire holds and zaps, breaks after 4 s. Full list: ELB-19 to ELB-44.
+- [ ] **EF-44 Brightening and the Saturation brew gone (potions/potions #8):** `/effect give @s fruitsdelight:brightening`
+  -> no effect (`[effects] removed`); eat a blueberry food -> no Brightening; JEI and JEED list no Brightening; JEI has no
+  brewing recipe thick potion + golden carrot -> Potion of Saturation (SQ-EFX-19).
+- [ ] **EF-45 Oiled and Clinging hold their parts (potions/potions #8):** `/effect give @s alexsmobs:oiled 30` -> Water
+  Walker comes with it, hidden, for the same time, and goes when Oiled is milked off; `/effect give @s
+  alexsmobs:clinging 30` -> Climbing the same; both show the part under "When Applied:" on the potion or food tooltip and
+  in the JEED page (SQ-EFX-20).
+- [ ] **EF-46 JEED descriptions for the 11 placeholders (ui/effects #1):** the JEED pages of Long Reach, Patrol
+  Nullifier, Phantom Bane, Copper Poisoning, Collapsing, Dioxide, Anti-Fire and the four Xaero switches show the 2.1
+  texts (no "TODO", no "From ..." sentence); Copper Poisoning says Poison I for 4 seconds per level (SQ-EFX-21 for the
+  lang file; the page look is a hand check in user_checks.md).
 
 ## 9. History
 
+- 2026-12-18 (run r1219): Brightening removed (`[effects] removed`, JEED hidden), Saturation brew dropped, Oiled holds Water Walker and Clinging holds Climbing (CompoundEffects, HeldEffectParts; `potions/potions #8`); the 11 placeholder JEED descriptions written from 2.1 (`ui/effects #1`). Tests EF-44 to EF-46.
 - 2026-11-23: Magic Resistance JEED provider from the armor effect rows, listing the Felsic and Dragon armor (`effect-text #1`; Equipment `jeed_gear_effects.js`).
 - 2026-11-19: 2.1 reworked: Food column dropped; Fruit, Leveled, Max lv and Level desc added (scaling read from
   the code); Super moved next to Subset; 11 missing effects added (Fungi's Delight, Hearth & Harvest, Hostile

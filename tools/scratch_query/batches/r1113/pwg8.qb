@@ -22,6 +22,8 @@
 pace 1
 
 ## SQ-PWG-46 | -08 loads (phase 6): registries, 56 recipes, fan types, solar contraption type, 0 overrides, config, six mixin targets
+@family server/blocks/tech
+@feature power_grid
 bootexpect Power grid starting, prepare to be electrocuted \(1\.19\.2 port, phase 6\)
 bootexpect Loaded 0 solar biome overrides
 bootreject InvalidInjectionException|InjectionError|Critical injection failure
@@ -73,6 +75,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look fan types line lists Create's own types too; shell output: mixin lines name no failure; the solar override log line says 0
 
 ## SQ-PWG-47 | 55 ponder structures load on 1.19.2: summary clean=40 quirk=15 (or 39/16), bad=0, error=0
+@family server/blocks/tech
+@feature power_grid
 > forceload add 1290 1290 1970 1320
 sleep 12
 > datapack list enabled
@@ -107,6 +111,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look entities= for electric_fan (4 in the file), factory_light/factory_light (2), factory_light/factory_light_tall (2), solar_panel/solar_panel_power_creation (4); generator/generator_3 clean or quirk (record); no Error / Exception line of any mod between nbtall and its done
 
 ## SQ-PWG-SETUP8 | unload the ponder area; forceload the P6 area X 1090 to 1120, Z 1395 to 1520 (27 chunks); no fire spread (not a row)
+@family server/load/tech
+@feature power_grid
 > forceload remove 1290 1290 1970 1320
 > forceload add 1090 1395 1120 1520
 > gamerule doFireTick false
@@ -114,6 +120,8 @@ look entities= for electric_fan (4 in the file), factory_light/factory_light (2)
 sleep 6
 
 ## SQ-PWG-48 | PWG-20 heater fan processing (blasting, smoking, cold), Dragon Breathing kept, Create fan through a coil, electric fan + dragon head
+@family server/blocks/tech
+@feature power_grid
 shell grep -n -E 'fanProcessingTime|fanPushDistance' pwg8/serverconfig/create-server.toml | head
 > zpwg3 place 1100 -60 1400 powergrid:electric_fan facing=east
 waitlog \[zpwg3\] done 20
@@ -208,6 +216,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look coil thermal T about 470 to 500 at 34 V, about 270 at 25 V; heater-line flow=east (if west: rerun with -40 V); first processing time read at most 113; cold: stream none after the coil; Create fan through the coil (Z 1410): stream powergrid:heater_blasting after the coil; electric fan with a dragon head (Z 1414): record the stream (none expected); shell: fanProcessingTime (default 150)
 
 ## SQ-PWG-49 | PWG-21 basin heater: FD cooking pot heat levels, skillet cooks, basin heated mixing and its 0 V control
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -60 1420 powergrid:basin_heater
 waitlog \[zpwg3\] done 20
 > zpwg3 src 1100 -60 1423 0
@@ -288,6 +298,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look pot thermal T about 450 / 900 / 1400 at 140 / 200 / 250 V, light 12 at kindled and 15 at seething; basin at 0 V: no second brass (inv stays at the first brass count plus raw copper and zinc)
 
 ## SQ-PWG-50 | PWG-33 electric fan speed by voltage, pushes an item; chute push and pull (ChuteBlockEntityMixin)
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -60 1440 powergrid:electric_fan facing=east
 waitlog \[zpwg3\] done 20
 > zpwg3 src 1100 -60 1442 20
@@ -332,6 +344,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look flow=east (west: reversed polarity, record), reach grows with speed; the cobblestone x moves east between the two items reads; chute motion order: push powered non-zero up, push unpowered 0, pull non-zero
 
 ## SQ-PWG-51 | PWG-33 electric pump: tank to tank, the pipe placed after the pump starts is picked up (FluidPropagatorMixin)
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -60 1450 create:fluid_tank
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1104 -60 1450 create:fluid_tank
@@ -372,6 +386,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look pump speed at 120 V vs 240 V (record both); the 1104 tank fills after the last pipe, faster at 240 V, flat at 0 V; no flow at all: pump facing or pipe connections (row's fallbacks, not run here)
 
 ## SQ-PWG-52 | PWG-33 lights: fixture power and light by voltage, LV bulb burns out at 120 V, factory light 17 up lights 16 down
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -60 1460 powergrid:light_fixture
 waitlog \[zpwg3\] done 20
 > zpwg6 bulb 1100 -60 1460 powergrid:light_bulb
@@ -423,6 +439,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look fixture T about 1450 at 120 V; 60 V: power and blockLight lower (record); LV bulb power=2 at 12 V, burned within 60 ticks at 120 V; factory light: blocks below up to 16, deepest 16, blockLight16 above 0 (record fewer); the 17-block wire is made by the probe (no item length limit)
 
 ## SQ-PWG-53 | PWG-22 growth lamp: lamp patch ripens before the open patch in summer and in winter (no season gate upstream)
+@family server/blocks/tech
+@feature power_grid
 > fill 1098 -61 1478 1102 -61 1482 minecraft:farmland[moisture=7]
 > setblock 1100 -61 1480 minecraft:water
 > fill 1098 -60 1478 1102 -60 1482 minecraft:wheat
@@ -467,6 +485,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look reads alternate lamp (Z 1480) / open (Z 1490); summer: lamp mean near 7 well before open; winter: lamp still ripens (record rate vs summer), open slower than summer; PWG-22 "no growth out of season" not met (upstream has no gate); season command output accepted
 
 ## SQ-PWG-54 | PWG-23 solar panel at noon, 4-panel multiblock, biome overrides (fix B10), night, solar panel bearing
+@family server/blocks/tech
+@feature power_grid
 > time set 6000
 > weather clear
 > zpwg3 place 1100 -60 1500 powergrid:solar_panel facing=down
@@ -539,10 +559,14 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look panel A noon terminals about 18 to 21 V across 7 ohm (P = V^2 / 7, rated about 64 W), sky 15; multiblock about 4 x (record); panel B lower power than A's first reads (record both), panel A still override=none after reload (upstream-same); night: B terminals 0; bearing output non-zero at noon, second read after it turns (record)
 
 ## SQ-PWG-SETUP8b | forceload the P3 and P4 rerun area X 1090 to 1120, Z 1030 to 1260 (45 chunks) (not a row)
+@family server/setup
+@feature power_grid
 > forceload add 1090 1030 1120 1260
 sleep 6
 
 ## SQ-PWG-32 | device connector on top of the IE LV capacitor (its UP input side): stays placed, FE rises
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1106 -60 1090 immersiveengineering:capacitor_lv
 waitlog \[zpwg3\] done 20
 > zpwg3 be 1106 -60 1090
@@ -562,6 +586,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look the second fe stored above the first; record FE per tick (difference / 100) and the connector's current from the be lines
 
 ## SQ-PWG-37 | PWG-06 AC part only: electric motor on 258 V AC (period 40 ticks), read every 5 ticks; press and shaft stay
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 src 1100 -60 1150 258
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1103 -60 1150 powergrid:current_gauge
@@ -599,6 +625,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look the 16 fast reads follow the AC wave (speed changes sign within one 40-tick period); press and shaft still placed
 
 ## SQ-PWG-43 | servo part only at 40 V: 0.5 V step moves about 4 RPM then idle current 0.63 A; fix B9
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1103 -60 1250 powergrid:servo facing=east
 waitlog \[zpwg3\] done 20
 > zpwg3 src 1100 -60 1250 40
@@ -641,6 +669,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look 0.5 V step: generated about +-4 within 10 ticks, 0 after about 35 ticks, then gauge about 0.63 A (idle coil); servo thermal not overheated; B9: unpowered read generated=0, powered again moves within 10 ticks for about 65 ticks, then idle current
 
 ## SQ-PWG-28 | power resistor 1 ohm at 40 V (1.6 kW vs 1 kW) overheats into an Overheated Component; loop open after
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 src 1100 -60 1040 40
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1104 -60 1040 powergrid:power_resistor facing=down
@@ -664,6 +694,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look thermal T rises over the 20 reads; last be: source T0 = 40 V, T1 = 0 V (wires to the component carry no current)
 
 ## SQ-PWG-30 | fuse holder: 5 A blows at about 12 A; 20 A with reset passes about 9.47 A
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1103 -60 1070 powergrid:fuse_holder facing=down
 waitlog \[zpwg3\] done 20
 > zpwg3 fuse 1103 -60 1070 5
@@ -689,6 +721,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look first: fuse state blown (rating 5), gauge 0 (abs below 1e-6); after 20 A + reset: closed, gauge within 5 % of 12 / (1 + 0.2 + 0.05 + Rwires), about 9.47 A
 
 ## SQ-PWG-31 | battery into 1 ohm through an energy meter with T2 (voltage sense) wired to battery T1; then charge at 14 V
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1103 -60 1080 powergrid:battery
 waitlog \[zpwg3\] done 20
 > zpwg3 be 1103 -60 1080
@@ -728,6 +762,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look battery starts energy 388800 J, percent 90, OCV near 12.58 V; meter reads non-zero voltage and its energy rises by about the battery's loss (I x V x 20 s, 10 %; record the unit); charge at 14 V raises the battery energy
 
 ## SQ-PWG-36 | recipes (56 on -08: the 47 of P4 plus the 9 of P6) and P4 config keys (generator, motor, stress values)
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 recipes powergrid
 waitlog \[zpwg3\] recipes \d+ 30
 sleep 1

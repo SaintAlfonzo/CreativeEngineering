@@ -6,14 +6,6 @@ Survey for TODO `largecontent/mod-additions #8`. Written 2026-10-30 from `devmod
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=8ada6a91dc99 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `largecontent/mod-additions #8` | Testing | none | Investigate Unusual Delight |
-<!-- generated:status_index end open_work -->
-
 | Bucket | Items | Section |
 |---|---|---|
 | Blocked: needs Ice and Fire (not in the pack) | 35 | 2.1 |

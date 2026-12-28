@@ -4,64 +4,12 @@ Test prefix **ST-** · Last updated **2026-10-22** · Overall status **DEPLOYED,
 plan 7.4 went out INCOMPLETE with pack 1.0.6 (2026-10-14); fixes from the 8.0 scratch run with 1.0.7 (2026-10-18) and 1.0.8
 (2026-10-19); earth fill on water, camp plinths and metas off coasts (7.5) with 1.0.9 (2026-10-19). The scratch run
 8.0.1 to 8.0.10 finished 2026-10-19 ([testing/structures/00_plan.md](testing/structures/00_plan.md)); the client list
-(8.0.11) is still to run. The 1.0.6 open bugs and switches are in [plan_1.0.6.md](plan_1.0.6.md) 2.1 and 2.2. Older parts: DEPLOYED, in-game test pending (structure groups
+(8.0.11) is still to run. The 1.0.6 open bugs and switches are in [plan_1.0.6.md](plans_archive/plan_1.0.6.md) 2.1 and 2.2. Older parts: DEPLOYED, in-game test pending (structure groups
 replaced the per-set + multiplier model on 2026-09-27 evening; jar in `mods/`, needs a rejoin: ST-17 onward). Ground
 matching (3.8), the CEConfig `[worldgen]` section with its debug density (3.9) and `/cdevplace` (3.10) are DEPLOYED
 2026-09-27 (jar md5 729953e6); the structure lines, live-set check and `/cdevplace` ran on a scratch dedicated server, your client not yet: ST-27 to ST-42
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=b1b842fc3757 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 45 open TODO rows (Planned 5, In Progress 4, Testing 36), 4 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `structures/metas #2` | Planned | S C P | More raft and wreckage variants |
-| `structures/rates-and-groups #1` | Planned | S P T | Nether, End and underground grouping pass |
-| `structures/rates-and-groups #2` | Planned | S P T | Tuning pass after the scratch run |
-| `structures/rates-and-groups #8` | Planned | S | Advanced Peripherals structures |
-| `structures/testing #1` | Planned | C | Client test list 8.0.11 |
-| `blocks/new #12` | In Progress | S P T | Rare ice: hide it, make it configurable |
-| `structures/contents #2` | In Progress | S P | River tree and driftwood cleanup |
-| `structures/earthfill #18` | In Progress | S | Earth fill checked on the placed blocks |
-| `structures/rates-and-groups #13` | In Progress | S P | Underground starts counted as missing in the census |
-| `farming/trees #2` | Testing | S+ P T | Acacia stumps and fallen logs |
-| `pack/server #3` | Testing | S~ P | End teleports into unexplored terrain still stall |
-| `structures/contents #1` | Testing | S P | Move soul dungeons to the Nether |
-| `structures/contents #3` | Testing | S P T | Pillager spawners in structures |
-| `structures/contents #6` | Testing | S+ P | No illagers at a lone birch tower |
-| `structures/earthfill #3` | Testing | S P | Sunk-start candidates not tagged |
-| `structures/earthfill #4` | Testing | S P | Undead castle canceled by earth fill |
-| `structures/earthfill #5` | Testing | S P | Stone bases are opt-in |
-| `structures/earthfill #8` | Testing | S+ P | Water fill |
-| `structures/earthfill #10` | Testing | S~ | Sunk starts over-estimate the beard fill |
-| `structures/earthfill #11` | Testing | S P | Desert structures spawn in water |
-| `structures/earthfill #12` | Testing | S+ P | More water-replace checks for lakes |
-| `structures/earthfill #13` | Testing | S+ P | Override and log-level fixes the 2026-10-30 build missed |
-| `structures/earthfill #14` | Testing | S+ P T | Starts with no earth are never judged |
-| `structures/earthfill #15` | Testing | S+ P | Pruning and footprint robustness |
-| `structures/earthfill #16` | Testing | S P | Prune offending parts instead of canceling |
-| `structures/earthfill #17` | Testing | S P | Ancient crypt sunk start refused |
-| `structures/earthfill #19` | Testing | S P T | Water depth for cancels 2; desert bases counted |
-| `structures/metas #1` | Testing | S C P | Vehicle metas (caravans) |
-| `structures/metas #8` | Testing | S C P | Meta batch: sky, meteorites, temples |
-| `structures/metas #10` | Testing | S P | Part spawns inside metas |
-| `structures/metas #11` | Testing | S P | Struck desert pyramid placed without its pyramid |
-| `structures/rates-and-groups #3` | Testing | S~ P T | Strip unexplained structure weights |
-| `structures/rates-and-groups #6` | Testing | S+ P T | Fortified metas vs the locate timeout |
-| `structures/rates-and-groups #7` | Testing | S+ C P | Ocean geodes under the deepest floor |
-| `structures/rates-and-groups #9` | Testing | S P | Pool tuning switches |
-| `structures/rates-and-groups #10` | Testing | S~ P | Pyramid separation |
-| `structures/rates-and-groups #11` | Testing | S P T | Lone waystones |
-| `structures/rates-and-groups #12` | Testing | S P T | Boost Mysticrift towers 3x |
-| `structures/sky #2` | Testing | S C P | More sky metas |
-| `structures/terrain #1` | Testing | S C P | Terrain adaptation batch 4 |
-| `structures/terrain #2` | Testing | S+ P | Beardifier fill estimate |
-| `structures/terrain #5` | Testing | S+ P | Beehive structure spawns underwater in oceans, stacked twice |
-| `structures/terrain #6` | Testing | S+ C P | Ocean geodes peeking out: patch the ocean floor block type |
-| `structures/terrain #7` | Testing | S~ P | Underground jungle house spawns under oceans and floods |
-| `structures/testing #2` | Testing | S~ C P | Open ST- tests |
-<!-- generated:status_index end open_work -->
 
 Two systems cover every structure in the pack. **Structure groups** decide how often each whole structure
 (village, temple, house mod, meteorite) spawns and how far apart structures of one kind keep: every structure of a
@@ -691,7 +639,7 @@ the ground column by column, so they never hang.
 | `small` | under 150 | 24 | 8 |
 | `medium` | 150 to 599 | 64 | 24 |
 | `large` | 600 to 1999 | 160 | 64 |
-| `huge` | 2000 and more | 320 | 128 |
+| `huge` | 2000 and more | 240 (320 until 2026-11-29) | 128 |
 
 The old single `maxOverAir` (128 in the 1.0.6 jar default, 256 in 1.0.4 and the instance toml) is gone; Forge drops
 it from the toml on the next start.
@@ -1649,7 +1597,7 @@ town); the offline estimates leave companions out and don't count drops.
 
 ### 3.23 Fixes from the scratch run (2026-10-18, DEPLOYED with 1.0.7)
 
-Six of the open bugs from the 8.0 scratch run ([plan_1.0.6.md](plan_1.0.6.md) 2.1, [testing/structures/](testing/structures/00_plan.md)),
+Six of the open bugs from the 8.0 scratch run ([plan_1.0.6.md](plans_archive/plan_1.0.6.md) 2.1, [testing/structures/](testing/structures/00_plan.md)),
 fixed in Creative Common 1.0.7 and the worldgen data, DEPLOYED with pack 1.0.7 (2026-10-18). All
 of them act on new chunks only.
 
@@ -1771,6 +1719,14 @@ footprint, never below sea level. The band above it (16 + 0..63) is still the mo
 there (`MIN_GAP`, `GAP_SPREAD`), not in structure data. `/place feature sky_structures:<island>` skips the roll.
 Server stop logs `[sky-islands] placed N: {<template> over water|land=n}`.
 
+**Island by biome, a third as often (`sky-structures #1`, plan_scratchpad_1214 R31, 2026-12-16).** The island takes the tree
+of the biome on the ground below it: biome tags `creativeworldgen:sky_island/<wood>`, written by
+`tools/gen_sky_island_biomes.py` from each biome's own tree features (its most common tree, with its own leaves). Every
+other biome gets the plain grass island; [the table](sky_islands_by_biome.csv) names each with the reason and the island
+that comes closest. Bees only over oaks; the blacksmith's island anywhere. The mod's features do this in `SkyIslands`
+(rolls divided by `RARER` = 3), the grouped structure in `SkyIslandStructure` (type `creativeworldgen:sky_island`, one
+template pool per wood; weight in group `sky` 100 -> 33). `/place feature` still places the island it names.
+
 **Underground structures opening the seabed (`structures/terrain #7`).** Terralith's cave structures pick an absolute
 start height y -40..40, Subterrestrial's land cabins y 6..48 (jungle cabin 6..44, base / top / bottom pieces 5 high).
 `water_ok` lets everything underground start under water biomes on the assumption that it is under the seabed, but
@@ -1792,7 +1748,7 @@ cached box after earth fill has read it; not built.
 - [x] **ST-233 Islands [scratch]:** SQ-WG30-D02 PASSED 2026-10-30: 13 `/place feature` islands (7 over deep ocean,
   6 on land), one island each, all 16+ above sea and ground; the `over water` count label also fires on land when a
   sample point has grass or flowers (`WORLD_SURFACE_WG` vs `OCEAN_FLOOR_WG`).
-- [ ] **ST-234 Seabed [scratch]:** SQ-WG30-D03 FAILED 2026-10-30: 145 / 148 starts dropped per world, no seabed hole over
+- [ ] **ST-234 Seabed [scratch]:** SQ-WG30-D03 (retired 2026-12-05: flooded cabins under oceans are accepted, only a seabed hole is a defect; `structures/terrain #7`) FAILED 2026-10-30: 145 / 148 starts dropped per world, no seabed hole over
   any of 9 finds, but kept starts under the ocean still flood from cave or aquifer water below an intact seabed (jungle
   cabin [104, 84] on seed 8675309: box top 28, seabed 51, water around its floor; witch huts [-92, 0], [94, 93]).
 
@@ -1942,8 +1898,9 @@ its fits waits for the per-fit measurement (ST-240).
   SQ-EF-06.
 - [ ] **ST-241 Meta parts dropped, not the meta [scratch]:** *PASS r1031 (2026-10-31, SQ-EF-08, after a rerun on a coast).* `avoidCoasts` on, `/place structure
   creativeengineering:meta/farmers_camp` (and `house_camp`, `ruin_scatter`) 40 blocks from a beach: the meta builds with
-  fewer satellites (meta log `short:`) instead of `not placed`; at the spawn beach itself (anchor on the coast) still
-  `no anchor fits`. Earth-fill `dropped K of N parts` lines carry the satellite ids; a saved meta reloads (rejoin, no
+  fewer satellites (meta log `short:`) instead of `not placed`. Since 2026-12-02 `/place structure` skips the coast rule
+  (`PlaceCommandMetaMixin`), so a `/place` on the beach builds too: the coast half is read on natural starts
+  (`/cdevtest metaparts`: no part of a meta outside `meta/coast_ok` in `coast_river`). Earth-fill `dropped K of N parts` lines carry the satellite ids; a saved meta reloads (rejoin, no
   error). SQ-EF-08.
 - [ ] **ST-242 Override fixes [scratch]:** *PASS r1031 (2026-10-31, SQ-EF-01).* overrides `["minecraft:village_plains=-1,-1", "village_savanna=-1,-1,-1"]`,
   `log = "ALL"`: plains villages log the size's mound limit (not -1) and can cancel; savanna villages log limit -1, are
@@ -2050,12 +2007,15 @@ each column in its box before it places (`OceanGeodes#beforePlace`, same HEAD ho
 - `SWAP`: the geode keeps its shape; its outer and middle layer blocks from the old floor up become the column's old
   floor block, so it reads as a mound of sea floor; it stops at the inner layer (the opening into the crystals). A sand
   or gravel mound over the cavity holds like any generated sand (GeneratedFallingBlocks) and falls when a player
-  disturbs it, as vanilla sand over a cave does.
+  disturbs it, as vanilla sand over a cave does. Where the shell hangs over open water its lowest block is stone (deepslate
+  under y 0), so the mound stays up.
 - `CUT`: its blocks above the old floor become water (air over the sea level), and at or under the old floor the first
   outer or middle layer block becomes the floor block.
 - Both: air under water becomes water (an opened cavity); an unusable noted floor block (such as an earlier geode's
-  basalt) takes the box's most common floor, else gravel.
-Headless: `OceanGeodesTest` (13 checks, both modes).
+  basalt) takes the box's most common floor, else gravel. A column whose old floor lies below the box (a geode in an
+  undersea cliff) is patched as well (2026-12-23; until then its basalt and calcite showed, r1223s SQ-TER-06); a column
+  whose floor is above the box is buried and left alone.
+Headless: `OceanGeodesTest` (17 checks, both modes).
 
 Tests:
 - [ ] **ST-300 Ponds on a slope [scratch]:** `/place structure` the common and carp ponds and the fisherman house on a
@@ -2068,7 +2028,8 @@ Tests:
   `under built floors`; cancels per family against the sim table above.
 - [ ] **ST-305 Geode floor [scratch]:** `SWAP` (default): ocean geodes that reach the floor are mounds of the floor's
   own block with the crystals showing only in the opening; `CUT`: flush with the floor, rim in the floor's block;
-  prismarine geodes untouched in both.
+  prismarine geodes untouched in both. A geode only places when its points (4 to 6 blocks above its origin) stand in
+  rock (vanilla `GeodeFeature`), so one placed by hand needs its origin 7 or more under the floor (2026-12-23, SQ-TER-06).
 
 ### 3.33 Earth fill: water depth 2, sandstone and terracotta bases (added 2026-11-02, TODO `structures/earthfill #19`)
 
@@ -2128,6 +2089,11 @@ not replace, and no meta may be replaced). The user asked for it more common tha
 lower vanilla rate: plain pyramid 10% -> 5% of YUNG's temple slots, struck pyramid 8%, so YUNG's own temples go from 90% to
 87% of their slots (the only anchor whose rate changes in this batch; the 35% `desert_temple_ruins` share is of the
 slots YUNG's temple keeps).
+
+**Struck pyramids no longer lose AE2's coin flip (`meta-structures #2`, 2026-12-09).** AE2's meteorite structure skips half
+of its placements with a 50% coin flip, so a struck pyramid's meteorite part often failed and, with the meteorite as the
+meta's core, so did the meta. `AeMeteoriteHeightMixin` redirects that flip to true only while a meta builds the part
+(`MeteoriteHeights.inMeta()`); free meteorites keep AE2's 50% skip. Struck pyramids therefore appear at their full 8% share.
 
 **Floating islands (`creativeengineering:sky_island`).** Sky Structures' islands are features (3.26), which a meta can't
 place at a chosen spot (the feature rolls 150 in a million and picks its own spot in the chunk). So
@@ -2244,23 +2210,42 @@ structure wins (a second one logs a warning). `requires_piece` boxes a start onl
 listed template. Old chunks get boxes at once. Metas: see 3.31 "Spawn overrides inside a meta"; a meta's box gives its
 pool to the parts that have a box of their own, each on its own pieces.
 
-All pools use group size 1-1, so the weights are the per-mob shares:
+**Philip's Ruins (`structure-contents #4`, plan_scratchpad_1214 R30, 2026-12-16).** Its 99 spawners (48 templates) are
+removed by `removeSpawnersIn` (a list of mods whose templates lose every spawner; default `["philipsruins"]`). In their
+place, a mix by ruin class; the first mob of each (in the end fortress the endermite) comes in groups of 1 to 2, every
+other mob alone. The boxes replace the mod's own spawn lists too, which had groups of up to 20.
+
+| Box | Structures (`philipsruins:`) | Mix |
+|---|---|---|
+| `ruins_surface` | ancient ruins and towers, field stone, level one to three, rare ruin, pumpkin ruins | zombie 6, skeleton 5, spider 2, creeper 1 |
+| `ruins_desert` | desert and badlands structures, badlands dungeon | husk 6, skeleton 3, spider 2 |
+| `ruins_crypts` | ancient crypt, antiquus crypta, ancient dungeon, underground structures | skeleton 5, zombie 5, cave spider 2, witch 1 |
+| `ruins_bones` | bone dungeon | skeleton 5, stray 3, cave spider 2 |
+| `ruins_ocean` | ocean ruins, ocean fortress | drowned 5, guardian 2 |
+| `ruins_nether` | Nether dungeon and ruin, lava ruins, sealed ghast statue, lost soul city and dungeon | wither skeleton 5, magma cube 3, blaze 2 |
+| `ruins_end` | End gate fortress | enderman 3, endermite 2 |
+
+No wither skeletons outside the Nether (a few spawners had them in Overworld ruins). The sculk dungeon and the End ruins had no
+spawners and have no box.
+
+The pillager and witch pools use group size 1-1, so the weights are the per-mob shares. TaP = each of Takes a Pillage's
+archer, skirmisher and legioner, in every pillager pool since 2026-12-23 (owner, 2026-12-23; TODO `pillagers #11`):
 
 | Box | Structures | Pool | Type |
 |---|---|---|---|
-| `meta_large` | metas `pillager_great_tower_siege`, `pillager_stronghold_siege` | large: pillager 35, ravager 5, vindicator / evoker / illusioner / witch 15 each | parts' own |
-| `meta_tower_siege` | meta `pillager_tower_siege` | large_tower: large without ravagers (pillager 36.8, others 15.8) | parts' own |
-| `meta_camps` | metas `pillager_camp_siege`, `_camp_ruin`, `_camp_ruins`, `_camp_meteorite` | camp_meta: pillager 60, vindicator / witch / evoker 13.3 each | parts' own |
+| `meta_large` | metas `pillager_great_tower_siege`, `pillager_stronghold_siege` | large: pillager 20, TaP 5 each, ravager 5, vindicator / evoker / illusioner / witch 15 each | parts' own |
+| `meta_tower_siege` | meta `pillager_tower_siege` | large_tower: large without ravagers (pillager 21.1, TaP 5.3 each, others 15.8) | parts' own |
+| `meta_camps` | metas `pillager_camp_siege`, `_camp_ruin`, `_camp_ruins`, `_camp_meteorite` | camp_meta: pillager 40, TaP 6.7 each, vindicator / witch / evoker 13.3 each | parts' own |
 | `meta_fleet` | meta `pillager_fleet` | boat | parts' own |
-| `meta_caravan` | meta `pillager_caravan` | caravan: pillager / illusioner / vindicator 33.3 each | parts' own |
+| `meta_caravan` | meta `pillager_caravan` | caravan: pillager / archer / illusioner / vindicator 25 each | parts' own |
 | `strongholds` | `#meta/pillager_strongholds` (T&T forts, Bastille) minus the T&T mushroom fields outpost (no box: no mobs spawn in mushroom fields, owner 2026-10-30) | large | full |
 | `mansion` | `minecraft:mansion` | large | piece |
 | `large_towers` | `#meta/pillager_large_towers` minus the End tower (7 Mysticrift towers) | large_tower | full |
-| `towers` | `#meta/pillager_towers` (vanilla outpost + 14 T&T towers) | lone_camp: pillager 75, vindicator 20, witch 5 | full |
+| `towers` | `#meta/pillager_towers` (vanilla outpost + 14 T&T towers) | lone_camp: pillager 45, TaP 10 each, vindicator 20, witch 5 | full |
 | `camps` | `#meta/pillager_camps` (4 T&T camps, Takes a Pillage camp, C.C.C. camp) | lone_camp | full |
-| `boats` | `#meta/pillager_boats` (T&T ocean outpost, Blocky Siege ship, longship, warship) | boat: pillager 50, vindicator / evoker / witch 16.7 each | piece |
+| `boats` | `#meta/pillager_boats` (T&T ocean outpost, Blocky Siege ship, longship, warship) | boat: pillager 28.6, archer / skirmisher / vindicator / evoker / witch 14.3 each | piece |
 | `unwrecked_pillager_ships` | `unwrecked_ships:ship`, `nether_ship`, only with the pillager layout or pillager sailors | boat | piece |
-| `vehicles` | `#meta/siege_weapons`, `#meta/caravan_carriages` | vehicle: pillager 50, vindicator 50 | full |
+| `vehicles` | `#meta/siege_weapons`, `#meta/caravan_carriages` | vehicle: pillager / skirmisher / vindicator 33.3 each | full |
 | `witch_huts_full` | `minecraft:swamp_hut`, `eugene:witch_wagon` | witch | full |
 | `witch_huts` | YUNG witch hut and circle, Villages & Pillages witch, Terralith underground witch hut | witch | piece |
 
@@ -2274,8 +2259,13 @@ removed on death (`LivingDropsEvent`). Mansion evokers placed at generation and 
 **Limits.** Only pillagers spawn by day (their spawn rule ignores sky light); vindicators, evokers, illusioners,
 ravagers and witches need darkness, so a mixed box makes fewer mobs by day (a pick that fails the light check is a lost
 attempt). Box mobs count toward the monster cap and despawn like any monster. 6% of box pillagers are captains (Bad
-Omen). Takes a Pillage's own illagers (archer, legioner, skirmisher) are not in any pool. Structures already generated
-keep their spawners.
+Omen). Structures already generated keep their spawners.
+
+**Takes a Pillage illagers.** The mod registers no spawn rule for them, so they could spawn in the air and beside torches:
+`TakesAPillagePlacements` (Creative Worldgen, only with the mod) gives them the pillager's (on the ground, block light 8
+or less). Unlike pillagers they still refuse open daylight (the game's own check for a bright spot), so by day they
+spawn only under a roof. A pool entry of a mod that is not installed is left out without a warning; an unknown type of an
+installed mod warns once.
 
 **Box spawn height** (added 2026-11-02, TODO `structures/contents #6`; Creative Common `StructureSpawnBoxes.boxHeight`,
 `NaturalSpawnerBoxHeightMixin` at the return of `NaturalSpawner#getRandomPosWithin`). Vanilla starts each spawn attempt
@@ -2338,6 +2328,8 @@ pillagers (8 in the NBT) despawn at random beyond 32 blocks (qa stood 31-45 off)
 - [ ] **ST-326 Unwrecked crew:** an Unwrecked ship with the pillager layout spawns the boat mix on deck; a villager-crew
   ship spawns biome mobs.
 - [ ] **ST-327 Witch boxes:** a witch wagon and a Terralith underground witch hut at night -> witches only.
+- [ ] **ST-337 Takes a Pillage illagers [scratch]:** a pillager outpost and a `meta/pillager_tower_siege` at night ->
+  archers, skirmishers and legioners spawn, each about 2 to 9 pillagers at the outpost and 1 to 4 at the siege (SQ-SB-09).
 
 ### 3.34 Quark spiral spires: no base over the void (added 2026-11-02, TODO `structures/contents #5`)
 
@@ -2358,7 +2350,7 @@ ground remain. No toggle. Test: ST-335.
   stone all round, none hangs over the void; spikes still generate inland (a cluster has several).
 
 **Waystone glowstone swapped (2026-11-16; Creative Worldgen, built and installed, not run; `structures/contents #9`,
-R16, [plan_small_fixes_1116.md](plan_small_fixes_1116.md) P5; ST-336):** a third swap file,
+R16, [plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md) P5; ST-336):** a third swap file,
 `kubejs/generation_scripts/worldgen/misc_block_swaps.json`, hand-written in the `TemplateBlockSwaps` format (template,
 position, from, to) for one-off swaps that no scan produces; `TemplateBlockSwaps.CONFIGS` (Creative Worldgen) reads it
 after `meat_block_swaps.json` and `nether_block_swaps.json`. Its two entries turn the glowstone at [2, 0, 3] under the
@@ -2910,7 +2902,7 @@ a size family from its built footprint (the earth base block count the template 
 | `small` | under 150 | 24 | 8 |
 | `medium` | 150 to 600 | 64 | 24 |
 | `large` | 600 to 2000 | 160 | 64 |
-| `huge` | over 2000 | 320 | 128 |
+| `huge` | over 2000 | 240 (320 until 2026-11-29) | 128 |
 
 The numbers are first guesses for the calibration run (ST-52, `log = ALL`, Phase 7). The families are tags
 `earth_fill/size/<family>`, generated by a tool from the scan (`tools/gen_earth_fill_sizes.py`, in `/cdevgen`), so a
@@ -3313,11 +3305,11 @@ Offline: `test_worldgen_tools.sh` all 10 sections pass (earth fill 64 checks, 9 
 
 Briefs: [briefs/structures_earthfill.md](briefs/structures_earthfill.md), [briefs/blocks_new.md](briefs/blocks_new.md). Nothing here is built.
 
-- [TODO](todo/TODO.md) `structures/earthfill #11`: desert structures (pyramids) spawn in water. The row's `maxWaterSurplus` cancels a start when water
+- [TODO](todo/todo.csv) `structures/earthfill #11`: desert structures (pyramids) spawn in water. The row's `maxWaterSurplus` cancels a start when water
   outnumbers ground, so raising it keeps more flooded starts; the knob that fills water is `maxOverWater` (24), which already has
   per-structure and per-tag overrides (`<id or #tag>=water,air,mound`). Plan: one override on `group/desert_temples` and the other desert
   groups; extend the override with a surplus value only if the share is what cancels. Open: the value and the scope.
-- [TODO](todo/TODO.md) `blocks/new #12`: rare ice hidden and configurable. The Rare Ice mod's block has no item, sits in `#minecraft:ice`, and
+- [TODO](todo/todo.csv) `blocks/new #12`: rare ice hidden and configurable. The Rare Ice mod's block has no item, sits in `#minecraft:ice`, and
   already has `probabilityOfRareIce` in `config/rare-ice.properties`; its biome modifier can be overridden by a datapack. Open: what
   "hidden" means (recommended: rarer and cold biomes only, out of the JEI world tabs; keep it in the ice tag).
 
@@ -3837,8 +3829,8 @@ estimates, the harsh/ordinary ratio in ST-185 skipped). Every correctness part s
   `test_worldgen_tools.sh`: fit count 190 (the corn maze), a ModList stub for the biome tuner cache test, and the
   catalog snapshot reads a pre-11-10 dump's `creativeengineering` structures as `creativeworldgen`.
 
-- **2026-11-02 late: worldgen edit plan steps 3 to 5 ([plan_worldgen_edit.md](plan_worldgen_edit.md)).** Meta part flag `punch` (3.16): an AE2 meteorite part gets crater type NONE plus a `MetaPunchPiece` shaft up through the pieces placed before; the struck desert pyramid uses it at distance [0, 4] (`metas #12`). Free-standing `ae2:meteorite` starts: 40 % surface, 30 % underground, 30 % 16 to 96 blocks up, moved ones without a crater (`AeMeteoriteHeightMixin`, `MeteoriteHeights`; metas keep the surface). Meta `meta/waystone_ruins` (share 0.2 on small ruins) with part `creativeengineering:waystone_ruin_part` (no structure set). Shares: camp ruin metas 0.25 [0.15], great tower siege 0.30 [0.50], meteor shower 0.33 [0.50]. Spawn box `end_tower`; probes: the lone birch tower and every siege part already resolve to the right box (`contents #6`, `pillagers #6`). This code moved to Creative Worldgen in the wave 5 carve the same evening. Tests SQ-WGE-09 to -15.
-- **2026-10-19:** the 3.23 fixes went out in pack 1.0.7 (DEPLOYED 2026-10-18 19:43; [plan_1.0.7.md](plan_1.0.7.md) SF):
+- **2026-11-02 late: worldgen edit plan steps 3 to 5 ([plan_worldgen_edit.md](old_plans_need_execute/plan_worldgen_edit.md)).** Meta part flag `punch` (3.16): an AE2 meteorite part gets crater type NONE plus a `MetaPunchPiece` shaft up through the pieces placed before; the struck desert pyramid uses it at distance [0, 4] (`metas #12`). Free-standing `ae2:meteorite` starts: 40 % surface, 30 % underground, 30 % 16 to 96 blocks up, moved ones without a crater (`AeMeteoriteHeightMixin`, `MeteoriteHeights`; metas keep the surface). Meta `meta/waystone_ruins` (share 0.2 on small ruins) with part `creativeengineering:waystone_ruin_part` (no structure set). Shares: camp ruin metas 0.25 [0.15], great tower siege 0.30 [0.50], meteor shower 0.33 [0.50]. Spawn box `end_tower`; probes: the lone birch tower and every siege part already resolve to the right box (`contents #6`, `pillagers #6`). This code moved to Creative Worldgen in the wave 5 carve the same evening. Tests SQ-WGE-09 to -15.
+- **2026-10-19:** the 3.23 fixes went out in pack 1.0.7 (DEPLOYED 2026-10-18 19:43; [plan_1.0.7.md](plans_archive/plan_1.0.7.md) SF):
   status lines updated. Nothing in this area changed for 1.0.8. ST-191 to ST-198 still pending.
 - **2026-10-18: six bugs from the scratch run fixed in source (3.23), for Creative Common 1.0.7, not built.** User: "tackle
   the structure and locate bugs in section 3" (TODO.md 3). Found the cause of the per-restart village layouts (pool
@@ -3851,7 +3843,7 @@ estimates, the harsh/ordinary ratio in ST-185 skipped). Every correctness part s
   tuning as incomplete in this release". The 1.0.6 payload (update from 1.0.4) carries Creative Common 1.0.6 (12:44 rebuild of the
   01:28 source the Phase 3/4 scratch runs used) and all worldgen data through 7.4. Open bugs at staging: ground match over
   deep structures, beach/river/swamp driftwood, cave biomes missing from `land/any`, earth fill blind to stone bases,
-  undead castle cancels, census all "known", ST-135; Phases 5 to 10 not run. See [plan_1.0.6.md](plan_1.0.6.md) 2.1.
+  undead castle cancels, census all "known", ST-135; Phases 5 to 10 not run. See [plan_1.0.6.md](plans_archive/plan_1.0.6.md) 2.1.
 - **2026-10-14: plan 7.4 built** (milestone M1 of the structure testing run, feature_writeup/testing/structures/).
   Campsite Structures' 6 features -> real `remote` structures (passive); Camps. Castles. Carriages. 2.3.4 ported to
   `kubejs/data/eugene` (porter: single quotes, unpacked dirs, 1.20 block remaps, absent-mod entities stripped,

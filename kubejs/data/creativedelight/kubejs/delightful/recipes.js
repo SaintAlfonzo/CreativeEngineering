@@ -22,21 +22,29 @@ ServerEvents.recipes(e => {
 		// Seeds; the slice gives Fruits Delight's seeds. This popsicle is the one popsicle (fruitsdelight/item_merges.js)
 		// whole from 4 slices and the knife cut: creativedelight/fruit_cuts.js (TODO fruit #3)
 		R.shapeless(i.cantaloupe_bread, [i.any_dough, i.t_fruits_cantaloupe, i.any_sweetener], e, 'cantaloupe_bread')
+		// one melon or pumpkin seed turns into the mini fruit's and back, like the cantaloupe's (fruitsdelight/item_merges.js)
+		R.shapeless(i.mini_melon_seeds, [i.melon_seeds], e, 'mini_melon_seeds')
+		R.shapeless(i.melon_seeds, [i.mini_melon_seeds], e, 'melon_seeds_from_mini')
+		R.shapeless(i.mini_pumpkin_seeds, [i.pumpkin_seeds], e, 'mini_pumpkin_seeds')
+		R.shapeless(i.pumpkin_seeds, [i.mini_pumpkin_seeds], e, 'pumpkin_seeds_from_mini')
 		R.shapeless(i.wrapped_cantaloupe, [i.t_fruits_cantaloupe, i.cooked_bacon], e, 'wrapped_cantaloupe')
 		R.shaped(i.cantaloupe_popsicle, [' cc', 'icc', 'si '], { c: i.t_fruits_cantaloupe, i: i.t_ice_cubes, s: i.any_stick }, e, 'cantaloupe_popsicle')
 		R.shaped(i.cantaloupe_popsicle, ['im', 'si'], { m: i.cantaloupe, i: i.t_ice_cubes, s: i.any_stick }, e, 'cantaloupe_popsicle_from_cantaloupe')
 		// Served from a whole Cantaloupe (the pot's container slot), placed as a feast of 4
 		R.fdCooking([i.rice, i.cooked_mutton, i.onion, i.t_berries, i.t_edible_seeds], i.stuffed_cantaloupe_block, e, 'stuffed_cantaloupe', 0.35, 400, i.cantaloupe)
 
+		// Crab Rangoon took wheat dough only; any dough (breads-and-dough #2)
+		R.replaceInput({ id: 'delightful:food/crab_rangoon' }, i.dough, i.any_dough, e)
+
 		//######################### Field salad #########################
-		// (TODO dishes/meals #39) Upstream: 2 salad ingredients, cactus steak, carrot, salmonberries, acorn, bowl. Each
-		// slot takes a set (delightful/tags.js): any berry; carrot, onion, beetroot, corn or turnip; acorn or peanut;
-		// cactus steak, broccoli, cauliflower, zucchini, cucumber or green bell pepper. A second recipe takes 2 flowers
-		// in place of the 2 salad ingredients (cabbage, lettuce, dandelion leaves).
+		// (TODO dishes/meals #39, food-tuning #82) Upstream: 2 salad ingredients, cactus steak, carrot, salmonberries, acorn,
+		// bowl. Each slot takes a set (creativedelight/meal_tags.js): a green; something foraged (hanging roots, mushrooms,
+		// vines, glow lichen, edible seeds; was a root vegetable, onion or corn); any berry; any nut. Each of the 2 salad
+		// ingredient slots (cabbage, lettuce, dandelion leaves) also takes a flower (one recipe, merges/dishes #15).
 		R.remove({ id: 'delightful:food/field_salad' }, e)
-		var FIELD_SALAD = [i.t_field_salad_green, i.t_field_salad_root, i.t_berries, i.t_field_salad_nut, i.bowl]
-		R.shapeless(i.field_salad, [i.salad_ingredients, i.salad_ingredients].concat(FIELD_SALAD), e, 'field_salad_manual_only')
-		R.shapeless(i.field_salad, [i.t_flowers, i.t_flowers].concat(FIELD_SALAD), e, 'field_salad_flowers_manual_only')
+		var FIELD_SALAD = [i.t_greens, i.t_foraged, i.t_berries, i.t_field_salad_nut, i.bowl]
+		var LEAF = [i.salad_ingredients, i.t_flowers]
+		R.shapeless(i.field_salad, [LEAF, LEAF].concat(FIELD_SALAD), e, 'field_salad_manual_only')
 
 		//######################### Gummies #########################
 		// Pot: 1 each; heated mixer with a honey block: 9
@@ -48,8 +56,8 @@ ServerEvents.recipes(e => {
 		})
 
 		//######################### Cactus #########################
-		// corn comes from Corn Delight (#forge:crops/corn); without it the recipe would name a tag that does not exist
-		if (global.has('corn_delight')) R.fdCooking([i.raw_pork, i.t_crops_cactus, i.tomato_sauce, i.t_hot_spices, i.t_crops_corn], i.cactus_chili, e, 'cactus_chili', 1.0, 200, i.bowl)
+		// Any raw meat (dishes/meals #21; was pork). Corn comes from Corn Delight (#forge:crops/corn); without it the recipe would name a tag that does not exist
+		if (global.has('corn_delight')) R.fdCooking([i.t_food_raw_meat, i.t_crops_cactus, i.tomato_sauce, i.t_hot_spices, i.t_crops_corn], i.cactus_chili, e, 'cactus_chili', 1.0, 200, i.bowl)
 		// The Cactus Soup Cup is the Copper Pot's serving (cup_conversion in the repack)
 		R.fdCooking([i.t_crops_cactus, i.rice, i.tomato, i.onion], i.cactus_soup, e, 'cactus_soup', 1.0, 200, i.bowl)
 
@@ -87,7 +95,7 @@ ServerEvents.recipes(e => {
 
 		//######################### Cooked rice #########################
 		// Shapeless craft rice dishes w/ cooked_rice (heatless meal rule, farmersdelight/recipes.js "Meals")
-		F.mealCraft([i.cooked_rice, i.cooked_fish, i.cooked_fish, i.cooked_pork, i.tomato_sauce, i.onion, i.fruit], i.sinigang)
+		F.mealCraft([i.cooked_rice, i.cooked_fish, i.cooked_fish, i.t_food_cooked_meat, i.tomato_sauce, i.onion, i.fruit], i.sinigang)
 
 		//######################### Berry matcha latte #########################
 		// With Farmer's Respite loaded Delightful drops its grid lattes, so the berry latte had only a grid recipe that ate

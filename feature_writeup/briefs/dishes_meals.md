@@ -1,6 +1,6 @@
 # Brief: dishes / meals
 
-Written 2026-10-21 from [todo/TODO.md](../todo/TODO.md) `# dishes`, Sub `meals`; re-checked against the pack 2026-10-31
+Written 2026-10-21 from [todo/TODO.md](../todo/todo.csv) `# dishes`, Sub `meals`; re-checked against the pack 2026-10-31
 (brief sweep), which also brought in the rows moved to other families whose plan lives here (`merges/dishes #5`, #6, #8,
 #10, `textures/food #2`) and the Barbeque's Delight rows (#46 to #50). Layout per [README.md](README.md). Feature writeups:
 [recipes_cooking.md](../recipes_cooking.md) (2.3 Prepared food, 2.4 Golden food), [food.md](../food.md) (2.1 food types),

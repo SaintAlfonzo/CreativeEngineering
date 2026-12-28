@@ -1,0 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Frostbitten Backport (mod id frostbittenbackport): Minecraft 26.4 content on Forge 1.19.2.
+// Build: ./gradlew :frostbittenBackport:build --offline   Install: ./gradlew :frostbittenBackport:installToMods
+plugins {
+	id 'ce.forge-mod-refmap'
+}

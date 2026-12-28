@@ -3,6 +3,7 @@
 //   #supplementaries:cookies                    a jar takes the item at all (the mods only tag their own few)
 //   #creativedelight:jar_family/<name>      items that may be mixed in one jar (Creative Common compat/JarMixing.java:
 //                                               an item joins a jar when one family holds it and everything inside)
+// Dusts (3 per layer, one kind per jar) are Creative Compat's: kubejs/data/creativecompat/kubejs/tags/misctags.js.
 // Every family is nested into #supplementaries:cookies, so putting an item in a family is enough. An item that is
 // jarable but in no family (moredelight:toast, the Hyperexperience bottle) still fills a jar, on its own.
 // Removed items (honey apple, chocolate coins) are left out; see the writeup for what was considered and skipped.
@@ -19,8 +20,7 @@ ServerEvents.tags('item', e => {
 			i.maple_cookie, i.bayberry_cookie, i.cranberry_cookie, i.lemon_cookie, i.persimmon_cookie, i.golden_cookie,
 			i.enchanted_golden_cookie, i.uncanny_cookies, i.mana_cookie, i.gingerbread_man,
 			// the rest of the cookie family (food_families.md `cookie`, baking audit)
-			i.oatmeal_cookie, i.bat_cookie, i.chorus_cookie, i.blazecookie, i.ghastcookie, i.guardiancookie,
-			i.magicbuttercookie, i.magmacookie, i.mitecookie, i.pearlcookie,
+			i.oatmeal_cookie, i.bat_cookie, i.chorus_cookie, i.blazecookie, i.magicbuttercookie,
 		],
 		// honeyed, caramel and chocolate apples
 		candied_apples: [
@@ -66,6 +66,16 @@ ServerEvents.tags('item', e => {
 		],
 		dried_fruit: [
 			i.dried_persimmon, i.dried_banana,
+		],
+		// one group for all sweets (items/jars #2): the three above still hold for older rows
+		candy_mix: [
+			i.t_jar_family_candies, i.t_jar_family_marshmallows, i.t_jar_family_chocolate_bars, i.cotton_candy,
+		],
+		gems: [
+			i.diamond, i.emerald,
+		],
+		fuels: [
+			i.coal, i.charcoal,
 		],
 	} // G5 end
 	Object.keys(families).forEach(name => {

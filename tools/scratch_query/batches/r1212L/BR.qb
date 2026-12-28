@@ -1,0 +1,122 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1212L (2026-12-12), group C writer: BR-107 and BR-108 (blockrunner.md deep snow, plan_cold_sweat.md
+# section 6; TODO blockrunner #35, #36). Group A superflat (ground y -61), own area x 17000-17047, z 15000-15031 (clear of
+# r1206cs/snow.qb's 15448-16100). Readers as r1206cs/snow.qb BR-100 and BR-103: `cdevtest player` y and health,
+# `pbot moveto` end lines, `data get entity` for mobs. Known: a bot may read the stand height instead of the sunk y
+# (blockrunner #33, r1212w6 BR-100 HARNESS); a y FAIL at exactly the stand height is that, not this row's product.
+
+@@section 1
+@@title BR deep snow falls and powder snow climb (r1212L, 2026-12-12; [blockrunner.md](../../../../feature_writeup/blockrunner.md) BR-107, BR-108)
+@@family server/player/gameplay
+@@feature blockrunner
+@@phase server
+@@date 2026-12-12
+@@reviewed 2026-12-12
+@@jars creativeatmosphere creativecompat creativeatmosphere creativedevtools
+@@sources feature_writeup/blockrunner.md feature_writeup/plan_cold_sweat.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMath.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMotion.java
+# r1213b2: summoned cows went missing with spawn-animals off; BR-108 summons tagged mobs only, so it fits
+@@prep spawn-animals=true spawn-npcs=true
+
+## BR-107 | Long falls into deep snow: 10 blocks into 8 blocks stops 3 under the top, 70 blocks stops 4 under, a 2-block pile stops 1 above its base; no damage; no sideways move under the walk layer
+@reviewed 2026-12-14
+@group A
+@commands two 8-block piles (64 layers, top y -52) and a 2-block pile (top y -58); cows (LivingEntity, server-side fall physics) summoned 10 blocks (column a), 70 blocks (column b) above the 8-block piles and 10 blocks above the 2-block pile (column c); y and health 4 s after landing; then a bot placed at column b's floor walks sideways for 8 ticks
+@pass cow a y -55.0 and health within 0.5 of max; cow b y -56.0 (one more block for the full 64 blocks of drop) and health within 0.5 of max; cow c y -59.0 (1 above the base, not 3 under its top) and health within 0.5 of max; the bot's 8-tick moveto under the walk layer moves under 0.1 blocks sideways
+@fails a and b both at -55.0: the drop term of SnowPileMath.floorLayers(pile, drop) / Pile.floor(drop) not applied; c at -61 or on top: the base clamp; health a whole heart or more below max: SnowFallDamageMixin depth scaling (winter freeze ticks cost under 0.1 in 4 s, hence the 0.5 margin); sideways move: SnowPileMotion lock under the 3-block walk layer; no cow found: it walked out of its 5x5 column (widen the read radius)
+# 2026-12-13 rewrite (r1212Lreh judge): a perfBot sends no move packets, so a player's fallDistance never builds
+# from a tp drop (b107b stopped at -55, not -56), and health==20 tripped on winter freeze damage (19.93). The fall
+# code is LivingEntity's (SnowFallDamageMixin targets LivingEntity, SnowPileMotion reads e.fallDistance), so cows
+# fall under server physics instead; the health check allows the freeze ticks.
+pace 0.5
+> forceload add 17000 15000 17047 15031
+sleep 2
+> season set MID_WINTER
+> weather clear 1000000
+> gamerule doMobSpawning false
+> fill 17000 -60 15000 17047 25 15031 minecraft:air
+> fill 17000 -61 15000 17047 -61 15031 minecraft:stone
+> fill 17002 -60 15004 17006 -53 15008 minecraft:snow[layers=8]
+> fill 17012 -60 15004 17016 -53 15008 minecraft:snow[layers=8]
+> fill 17022 -60 15004 17026 -59 15008 minecraft:snow[layers=8]
+> kill @e[type=minecraft:cow,x=17000,y=-61,z=15000,dx=47,dy=90,dz=31]
+> summon minecraft:cow 17004.5 -42 15006.5
+> summon minecraft:cow 17014.5 18 15006.5
+> summon minecraft:cow 17024.5 -48 15006.5
+sleep 9
+> cdevtest entities 17004 -55 15006 3 type=minecraft:cow
+> cdevtest entities 17014 -56 15006 3 type=minecraft:cow
+> cdevtest entities 17024 -59 15006 3 type=minecraft:cow
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); R=re.findall(r'verb=entities type=minecraft:cow uuid=\\S+ x=(17[0-9.]+) y=(-?[0-9.]+) z=\\S+ health=([0-9.]+) max=([0-9.]+)', L)[-3:]; c={('a' if float(x)<17010 else 'b' if float(x)<17020 else 'c'): (float(y), float(h), float(m)) for x,y,h,m in R}; print('BR-107 cows', c); want={'a': -55.0, 'b': -56.0, 'c': -59.0}; ok=len(c)==3 and all(abs(c[k][0]-want[k])<0.06 and c[k][1]>=c[k][2]-0.5 for k in want); sys.exit(0 if ok else 1)"
+> pbot spawn b107b 17014.5 -51 15010.5 minecraft:overworld survival
+sleep 5
+> clear b107b
+> effect clear b107b
+> tp b107b 17014.5 -56 15006.5
+sleep 2
+> pbot moveto b107b 17018.5 15006.5 walk 8
+waitlog verb=pbot\.moveto bot=b107b end=\w+ 10
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); d=float(re.findall(r'verb=pbot\.moveto bot=b107b end=\w+ .*?dist=([0-9.]+)', L)[-1]); print('BR-107 sideways distance in 8 ticks under the walk layer', d); sys.exit(0 if d < 0.1 else 1)"
+> pbot remove b107b
+> kill @e[type=minecraft:cow,x=17000,y=-61,z=15000,dx=47,dy=90,dz=31]
+> fill 17000 -61 15000 17047 25 15031 minecraft:air
+> fill 17000 -61 15000 17047 -61 15031 minecraft:grass_block
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## BR-108 | Powder snow climb: a bare bot climbs out of a 3-deep hole; a zombie with no path stays trapped; a stray and a bot in leather boots stand on top
+@group A
+@commands stone up to y -58 (top -57) with 3x3 holes of powder snow 3 deep (y -60 to -58); bare bot b108a at the bottom walks out east (`pbot moveto`, 200 ticks); a zombie (follow range 32) at the bottom of a second hole with target bot b108t on the rim; a stray and bot b108w (leather boots) on top of a third hole
+@pass b108a reaches the target (end=reached) within 400 ticks and stands at y -57 or above (bound 400 ticks, owner 2026-12-13 O4: the walk is slowed in powder snow, blockrunner #27); the zombie stays at the bottom (y below -59) after about 20 s: powder snow has pathfinding malus -1, so a mob with no path never walks into the side and stays in (decision D2 2026-12-14, safe default no change: powder snow traps keep working); the stray and b108w at y -57.05 or above after 3 s (on top, not sunk)
+@fails b108a end=stuck or timeout: SnowPileMotion.motion climb (0.2 per tick when jumping or walking into a side, no warm boots) not applied to players; zombie out of the hole: mobs now path through powder snow or climb without walking into a side (D2 changed?); stray sunk: the cold-adapted tag (SnowLayers.warmFeet / cold-adapted mobs)
+@reviewed 2026-12-14
+pace 0.5
+> forceload add 17000 15000 17047 15031
+sleep 2
+> season set MID_WINTER
+> weather clear 1000000
+> gamerule doMobSpawning false
+> difficulty easy
+> time set midnight
+> fill 17000 -60 15000 17047 -50 15031 minecraft:air
+> fill 17000 -61 15000 17047 -58 15031 minecraft:stone
+> fill 17032 -60 15004 17034 -58 15006 minecraft:powder_snow
+> fill 17038 -60 15004 17040 -58 15006 minecraft:powder_snow
+> fill 17032 -60 15012 17034 -58 15014 minecraft:powder_snow
+> pbot spawn b108a 17033.5 -56 15005.5 minecraft:overworld survival
+> pbot spawn b108t 17045.5 -57 15005.5 minecraft:overworld survival
+> pbot spawn b108w 17033.5 -56 15013.5 minecraft:overworld survival
+sleep 5
+> clear b108a
+> clear b108t
+> clear b108w
+> effect clear b108a
+> effect clear b108t
+> effect clear b108w
+> pbot inv b108w set 36 minecraft:leather_boots
+> pbot vulnerable b108t on
+> tp b108a 17033.5 -60 15005.5
+> tp b108w 17033.5 -57 15013.5
+> summon minecraft:stray 17032.5 -57 15012.5 {PersistenceRequired:1b,Silent:1b,Tags:["s108"],HandItems:[{},{}],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+sleep 3
+> cdevtest player b108a
+expect verb=player name=b108a .* y=-60(\.0+)?
+> summon minecraft:zombie 17039.5 -60 15005.5 {PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Silent:1b,Tags:["z108"],ArmorItems:[{},{},{},{id:"minecraft:leather_helmet",Count:1b}],Attributes:[{Name:"minecraft:generic.follow_range",Base:32.0d}]}
+> pbot moveto b108a 17038.5 15009.5 walk 450
+waitlog verb=pbot\.moveto bot=b108a end=\w+ 30
+sleep 20
+> data get entity @e[tag=z108,limit=1] Pos[1]
+> data get entity @e[tag=s108,limit=1] Pos[1]
+> cdevtest player b108a
+> cdevtest player b108w
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); m=re.findall(r'verb=pbot\.moveto bot=b108a end=(\w+) ticks=(\d+)', L)[-1]; p=[float(x) for x in re.findall(r'has the following entity data: (-?[0-9.]+)d', L)[-2:]]; g=lambda b: float(re.findall(r'verb=player name='+b+r' .*? y=(-?[0-9.]+)', L)[-1]); print('BR-108 moveto', m, 'zombie y (stays under -59, D2), stray y', p, 'b108a y', g('b108a'), 'b108w y', g('b108w')); ok=m[0]=='reached' and int(m[1])<=400 and g('b108a')>=-57.06 and p[0]<-59 and p[1]>=-57.05 and g('b108w')>=-57.05; sys.exit(0 if ok else 1)"
+> pbot remove b108a
+> pbot remove b108t
+> pbot remove b108w
+> kill @e[tag=z108]
+> kill @e[tag=s108]
+> difficulty peaceful
+> fill 17000 -61 15000 17047 -50 15031 minecraft:air
+> fill 17000 -61 15000 17047 -61 15031 minecraft:grass_block
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

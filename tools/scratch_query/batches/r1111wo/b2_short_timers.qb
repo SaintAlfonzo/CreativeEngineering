@@ -8,6 +8,7 @@
 pace 1
 
 ## SETUP-A2 | forceload, bots
+@family server/setup
 > forceload add 270 290 900 320
 sleep 8
 > pbot spawn G 280 -60 280 minecraft:overworld survival
@@ -19,6 +20,8 @@ sleep 3
 
 pace 0.5
 ## SQ-WO-27 | forty rolls: one id per drop, all four lists, right counts
+@family server/player/mobs
+@feature wise_oak
 # the tree sleeps after 2 gifts (r1110): a fresh tree every 2 rolls, 20 trees = 40 rolls
 > setblock 570 -60 300 minecraft:air
 > setblock 570 -60 300 mysticaloaktree:wise_oak

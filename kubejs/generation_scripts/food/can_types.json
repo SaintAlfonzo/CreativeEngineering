@@ -5593,12 +5593,6 @@
      "ticks": 200,
      "amp": 0,
      "chance": 1
-    },
-    {
-     "effect": "fruitsdelight:suspicious_smell",
-     "ticks": 400,
-     "amp": 0,
-     "chance": 1
     }
    ],
    "sources": [
@@ -9018,12 +9012,6 @@
      "ticks": 800,
      "amp": 0,
      "chance": 1
-    },
-    {
-     "effect": "fruitsdelight:suspicious_smell",
-     "ticks": 1600,
-     "amp": 0,
-     "chance": 1
     }
    ],
    "sources": [
@@ -9664,8 +9652,8 @@
    "existing": false,
    "name": "Canned Pizza",
    "servings": 6,
-   "hunger": 5,
-   "modifier": 1.0,
+   "hunger": 4,
+   "modifier": 0.94,
    "meat": false,
    "fast": false,
    "always": false,
@@ -9694,7 +9682,7 @@
    "existing": false,
    "name": "Canned Cheese Pizza",
    "servings": 6,
-   "hunger": 4,
+   "hunger": 3,
    "modifier": 0.75,
    "meat": false,
    "fast": true,
@@ -9724,8 +9712,8 @@
    "existing": false,
    "name": "Canned Meat Pizza",
    "servings": 6,
-   "hunger": 5,
-   "modifier": 0.75,
+   "hunger": 4,
+   "modifier": 0.7,
    "meat": false,
    "fast": true,
    "always": false,
@@ -9754,8 +9742,8 @@
    "existing": false,
    "name": "Canned Vegan Pizza",
    "servings": 6,
-   "hunger": 5,
-   "modifier": 0.5,
+   "hunger": 4,
+   "modifier": 0.47,
    "meat": false,
    "fast": false,
    "always": false,
@@ -9979,38 +9967,6 @@
       {
        "any": [
         "steamed_dragon_egg_block"
-       ],
-       "n": 1
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_food"
-  },
-  "canned_rice_roll_medley": {
-   "section": "feast",
-   "existing": false,
-   "name": "Canned Rice Roll Medley",
-   "servings": 6,
-   "hunger": 6,
-   "modifier": 0.5,
-   "meat": false,
-   "fast": true,
-   "always": false,
-   "glow": false,
-   "effects": [],
-   "sources": [
-    "kelp_roll_slice",
-    "cod_roll",
-    "salmon_roll"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "rice_medley"
        ],
        "n": 1
       }
@@ -10263,39 +10219,6 @@
    ],
    "texture": "canned_goods:items/canned_food"
   },
-  "canned_rice_roll_royale": {
-   "section": "feast",
-   "existing": false,
-   "name": "Canned Rice Roll Royale",
-   "servings": 6,
-   "hunger": 7,
-   "modifier": 0.6,
-   "meat": false,
-   "fast": false,
-   "always": false,
-   "glow": false,
-   "effects": [],
-   "sources": [
-    "calamari_roll",
-    "cherry_blossom_roll",
-    "bell_pepper_roll_red",
-    "kelp_roll_slice"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "rice_roll_royale"
-       ],
-       "n": 1
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_food"
-  },
   "canned_lasagna": {
    "section": "feast",
    "existing": false,
@@ -10493,12 +10416,12 @@
    "hunger": 5,
    "modifier": 0.8,
    "meat": false,
-   "fast": true,
+   "fast": false,
    "always": false,
    "glow": false,
    "effects": [],
    "sources": [
-    "cheese_slice"
+    "goat_cheese_slice"
    ],
    "recipes": [
     {
@@ -10506,7 +10429,8 @@
      "inputs": [
       {
        "any": [
-        "cheese_slice"
+        "goat_cheese_slice",
+        "red_mushroom_cheese_wedge"
        ],
        "n": 4
       }
@@ -11398,7 +11322,7 @@
   "canned_cesar_salad": {
    "section": "salad",
    "existing": false,
-   "name": "Canned Cesar Salad",
+   "name": "Canned Caesar Salad",
    "servings": 8,
    "hunger": 13,
    "modifier": 0.673,
@@ -15390,25 +15314,7 @@
    "sources": [
     "golden_melon_slice"
    ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "golden_melon_slice"
-       ],
-       "n": 2
-      },
-      {
-       "any": [
-        "honey_bottle"
-       ],
-       "n": 1
-      }
-     ]
-    }
-   ],
+   "recipes": [],
    "texture": "canned_goods:items/canned_golden_apples"
   },
   "canned_golden_moss_clump": {

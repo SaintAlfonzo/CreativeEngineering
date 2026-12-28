@@ -1,0 +1,5 @@
+{
+  "__comment": "Once per chunk; the feature picks its biome group, shape, rate and spot itself (SnowDriftFeature).",
+  "feature": "creativeworldgen:snow_drift",
+  "placement": []
+}

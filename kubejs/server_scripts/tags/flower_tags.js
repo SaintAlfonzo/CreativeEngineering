@@ -20,7 +20,7 @@ ServerEvents.tags('item', e => {
 	var small = t._tagMembers(e, 'minecraft:small_flowers')
 	var smallOut = wild.filter(function (id) { return small.indexOf(id) >= 0 })
 
-	t.add(e, 'creativecompat:physics/floats', wild.concat(notBees))
+	t.add(e, 'creativeatmosphere:physics/floats', wild.concat(notBees))
 	if (global.has('another_furniture') && smallOut.length) t.add(e, 'another_furniture:planter_box_placeables', smallOut)
 	if (smallOut.length) t.add(e, 'creativecompat:flower_box_plants', smallOut)
 

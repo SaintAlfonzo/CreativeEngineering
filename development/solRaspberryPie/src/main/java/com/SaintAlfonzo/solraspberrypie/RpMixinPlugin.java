@@ -19,6 +19,7 @@ public class RpMixinPlugin extends GatedMixinPlugin {
 				"CarrotFoodListMixin", List.of("solcarrot"),
 				"CarrotFoodDataMixin", List.of("solcarrot"),
 				"CarrotBookScreenMixin", List.of("solcarrot"),
+				"AppleSkinTooltipMixin", List.of("appleskin"),
 				"AppleSkinTooltipRendererMixin", List.of("appleskin")),
 				Map.of("solcarrot", "[1.19.2-1.14.0]", "appleskin", "[2.4.2+mc1.19]"));
 	}

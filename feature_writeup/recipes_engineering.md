@@ -7,20 +7,6 @@ except the parts that already have a writeup: components, coils and the sample s
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=1a0558dde193 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 2, In Progress 1, Testing 4), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `engineering/dreams-and-desires #9` | Planned | S C P | Bark cleanup for removed woods |
-| `recipes/engineering #6` | Planned | S P T | Create add-on machine recipes on components |
-| `recipes/engineering #1` | In Progress | S P | Blast furnace recipe and Little Logistics |
-| `recipes/engineering #2` | Testing | S P | Amethyst crushing clash |
-| `recipes/engineering #3` | Testing | S P | Smaller findings |
-| `recipes/engineering #5` | Testing | S C P | Bucket recipes |
-| `recipes/engineering #7` | Testing | S+ P | IE filling for treated planks |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Machine gating: deployer on gold, press / saw / drill on IE parts, alloy kiln nether-locked, IE blast furnace on cast iron, Engineer's Workbench on steel | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3); vanilla blast furnace recipe removed, Quark's deepslate / blackstone furnace recipes still make it (F1) |
@@ -173,7 +159,7 @@ tuff. Stone recipes in Gates, Create Things and Misc, stonecutter, repeater and 
 ### 2.8 Wooden buckets and the wooden cauldron (Creative Delight `farm/bucket/`)
 
 Java in Creative Delight since 2026-11-09 (`WoodenBuckets`, `WoodenBucketItem`, `WoodenBucketMilking`); cauldron,
-vanilla cauldron and dispenser hooks added 2026-11-21 ([plan_wood_bucket_batch_1121.md](plan_wood_bucket_batch_1121.md)
+vanilla cauldron and dispenser hooks added 2026-11-21 ([plan_wood_bucket_batch_1121.md](old_plans_need_execute/plan_wood_bucket_batch_1121.md)
 R1, R10, R11, D2 to D4, D9). Recipes in CD `kubejs/data/creativedelight/kubejs/creativedelight/recipes.js`.
 
 - **Buckets.** `creativedelight:wooden_bucket` (3 planks, stacks to 16) and one filled bucket per fluid:
@@ -213,7 +199,7 @@ R1, R10, R11, D2 to D4, D9). Recipes in CD `kubejs/data/creativedelight/kubejs/c
   output, input and process (`creativeengineering:createcrushing/...` and so on) unless an id is given.
 - Blueprint items (`blueprints.js`): each category from a Create empty schematic, most also from paper + dye (the
   original IE shape); any blueprint + an empty schematic -> 2 copies. IE's molds blueprint recipe is replaced.
-- The old commented-out `global.CE` version of `resource_blocks.js` (from line 257) was deleted 2026-10-22 ([TODO](todo/TODO.md) `tooling/conventions #3`).
+- The old commented-out `global.CE` version of `resource_blocks.js` (from line 257) was deleted 2026-10-22 ([TODO](todo/todo.csv) `tooling/conventions #3`).
 
 ## 4. Limits and decisions
 
@@ -257,7 +243,7 @@ R1, R10, R11, D2 to D4, D9). Recipes in CD `kubejs/data/creativedelight/kubejs/c
   mechanism, diamond and brass components, with a new laser assembly (sequenced assembly / blueprint); rotation speed
   controller on brass components (double output for the brass craft, plus an expensive brassless recipe with complex
   components); sequenced gearshift on zinc and brass components, double output. Check the vibration table recipe. Laser
-  cutting metal blocks into plates (owner, 2026-10-21). In [TODO](todo/TODO.md) `recipes/engineering #6`.
+  cutting metal blocks into plates (owner, 2026-10-21). In [TODO](todo/todo.csv) `recipes/engineering #6`.
 
 ### Known limits
 
@@ -288,26 +274,26 @@ None. KubeJS logs a validation error for any helper call naming an item that doe
 
 Use JEI (recipe and usage views) and a creative test world with Create, IE and PNC machines.
 
-- [ ] **RE-01 Log:** `/reload` -> no `_validateAny` errors from engineering scripts in `server.log`.
-- [ ] **RE-02 Deployer early:** JEI brass hand -> gold plates; no brass needed.
-- [ ] **RE-03 Blast furnace (F1):** JEI `minecraft:blast_furnace` -> note whether any recipe exists; JEI locomotive -> needs
-  one.
-- [ ] **RE-04 Press, saw, drill:** JEI each -> the recipes in 2.1, including deploying the sawblade and drillhead.
-- [ ] **RE-05 Nether lock:** JEI alloy brick -> only blackstone + nether brick routes; blast brick -> cast iron + molten
-  nether bricks.
-- [ ] **RE-06 Workbench:** JEI Engineer's Workbench -> steel.
-- [ ] **RE-07 Steel:** pressure chamber at 6 bar with an iron ingot -> IE steel; 9 steel -> the steel block; a PNC recipe
-  that asks for compressed iron accepts steel.
+- [x] **RE-01 Log:** `/reload` -> no `_validateAny` errors from engineering scripts in `server.log`. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-01).*
+- [x] **RE-02 Deployer early:** JEI brass hand -> gold plates; no brass needed. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-03).*
+- [x] **RE-03 Blast furnace (F1):** JEI `minecraft:blast_furnace` -> note whether any recipe exists; JEI locomotive -> needs
+  one. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-02).*
+- [x] **RE-04 Press, saw, drill:** JEI each -> the recipes in 2.1, including deploying the sawblade and drillhead. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-02).*
+- [x] **RE-05 Nether lock:** JEI alloy brick -> only blackstone + nether brick routes; blast brick -> cast iron + molten
+  nether bricks. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-02).*
+- [x] **RE-06 Workbench:** JEI Engineer's Workbench -> steel. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-02).*
+- [x] **RE-07 Steel:** pressure chamber at 6 bar with an iron ingot -> IE steel; 9 steel -> the steel block; a PNC recipe
+  that asks for compressed iron accepts steel. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-06).*
 - [ ] **RE-08 Dispenser (F2):** JEI dispenser -> note any recipe.
-- [ ] **RE-09 Mechanisms:** sequenced assembly of a vibration mechanism from an echo shard runs 3 loops; redstone
-  mechanism with a vibrating step completes on a vibrating table.
-- [ ] **RE-10 Transmitter and links:** craft a transmitter, then 2 redstone links; Etched radio and display link use it.
-- [ ] **RE-11 Rails:** 6 iron rods + stick -> 12 rails; workbench `railtransport` blueprint -> 12.
+- [x] **RE-09 Mechanisms:** sequenced assembly of a vibration mechanism from an echo shard runs 3 loops; redstone
+  mechanism with a vibrating step completes on a vibrating table. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-06).*
+- [x] **RE-10 Transmitter and links:** craft a transmitter, then 2 redstone links; Etched radio and display link use it. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-06).*
+- [x] **RE-11 Rails:** 6 iron rods + stick -> 12 rails; workbench `railtransport` blueprint -> 12. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-06).*
 - [ ] **RE-12 Coal (F4):** 9 coal blocks in a pressure chamber at 8 bar -> note diamond or shard. Since 2026-11-16 see RE-31.
-- [ ] **RE-13 Stone generator:** mixer with water + lava, unheated / heated / superheated -> 1 / 5 / 10 cobblestone per
-  batch.
+- [x] **RE-13 Stone generator:** mixer with water + lava, unheated / heated / superheated -> 1 / 5 / 10 cobblestone per
+  batch. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-06).*
 - [ ] **RE-21 Obsidian generator:** heated mixer with 250 mB water + 250 mB lava -> 1 obsidian, both fluids used up;
-  unheated -> nothing.
+  unheated -> nothing. *2026-12-04 scratch server (r1204, SQ-W3D-02): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **RE-28 Iron bucket [scratch]:** *PASS r1031 (2026-10-31, SQ-RE-28; JEI look in game).* JEI `minecraft:bucket` -> only `shaped/bucket_from_plates` (3 iron plates, V shape).
 - [ ] **RE-29 Wooden bucket [scratch]:** craft from 3 planks; scoops and places water only (lava does nothing); on an adult
   cow or mooshroom it fills with milk (wooden milk bucket, since 2026-11-09; goats in RE-44); placing returns the wooden
@@ -336,16 +322,20 @@ Use JEI (recipe and usage views) and a creative test world with Create, IE and P
 - [ ] **RE-44 Goat and nut milk buckets [scratch]:** empty wooden bucket on an adult goat -> wooden goat milk bucket;
   drinking a wooden goat milk or nut milk bucket clears effects and returns the empty wooden bucket; their textures
   show (not the water bucket). Queue SQ-RE-44, look CQ-RE-01.
-- [ ] **RE-14 Ore stone:** compact 6 iron nuggets + 2 gravel + 250 mB lava -> crimsite; IE crush -> 5 iron nuggets.
-- [ ] **RE-15 Cinder flour:** 8 cinder flour + a strength potion -> 8 redstone and a glass bottle; a pile in the Bottler
-  with 180 mB strength -> 9 redstone.
+- [x] **RE-14 Ore stone:** compact 6 iron nuggets + 2 gravel + 250 mB lava -> crimsite; IE crush -> 5 iron nuggets. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-07).*
+- [x] **RE-15 Cinder flour:** 8 cinder flour + a strength potion -> 8 redstone and a glass bottle; a pile in the Bottler
+  with 180 mB strength -> 9 redstone. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-07).*
 - [ ] **RE-16 Amethyst crushing (F3):** JEI uses of an amethyst shard: millstone and crushing wheels each show one
   recipe (75 % amethyst dust), IE crusher one (amethyst dust + 25 % amethyst dust); no glowstone recipe from shards.
-- [ ] **RE-17 TNT:** JEI TNT -> only gunpowder + sulfur, ×4.
-- [ ] **RE-18 Layered obsidian:** superheated mixer, powdered obsidian block + 2000 mB lava -> layered obsidian; saw -> 12
-  sturdy plates.
-- [ ] **RE-19 Leather from flesh:** spout 250 mB creosote on rotten flesh -> prepared flesh; smoker -> leather.
-- [ ] **RE-20 Seashells:** sand on a vibrating table -> seashells, sometimes a nautilus shell.
+- [x] **RE-17 TNT:** JEI TNT -> only gunpowder + sulfur, ×4. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-02).*
+- [x] **RE-18 Layered obsidian:** superheated mixer, powdered obsidian block + 2000 mB lava -> layered obsidian; saw -> 12
+  sturdy plates. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-07).*
+- [x] **RE-19 Leather from flesh:** spout 250 mB creosote on rotten flesh -> prepared flesh; smoker -> leather. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-07).*
+- [x] **RE-20 Seashells:** sand on a vibrating table -> seashells, sometimes a nautilus shell. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-07).*
+
+### Owner looks on client captures (2026-12-28)
+
+- CQ-RE-01 (wooden cauldrons with each fluid, wooden bucket icons) passed.
 
 ## 8. History
 

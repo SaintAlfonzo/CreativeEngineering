@@ -22,6 +22,10 @@ ServerEvents.recipes(e => {
 		// recipe is rewritten on the cake that stays.
 		R.remove({ id: 'abnormals_delight:neapolitan/cutting/chocolate_cake' }, e)
 		R.fdCutting(i.chocolate_cake, i.any_knife, Item.of(i.abnormals_delight_chocolate_cake_slice, 7), e, 'chocolate_cake')
+		// Create Central Kitchen's own slice goes into Abnormals Delight's (dish-merges #4, swaps/merges_create_central_kitchen
+		// .json), and with it its copies of the two recipes above
+		R.remove({ id: 'create_central_kitchen:cutting/chocolate_cake_slice' }, e)
+		R.remove({ id: 'create_central_kitchen:crafting/chocolate_cake_from_slices' }, e)
 	})
 })
 

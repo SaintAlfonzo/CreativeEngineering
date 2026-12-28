@@ -2,7 +2,6 @@ package com.SaintAlfonzo.creativedelight.barbeques.registry;
 
 import com.SaintAlfonzo.creativedelight.barbeques.BarbequesDelight;
 import com.SaintAlfonzo.creativedelight.barbeques.block.GrillBlockItem;
-import com.SaintAlfonzo.creativedelight.barbeques.item.BBQSandwichItem;
 import com.SaintAlfonzo.creativedelight.barbeques.item.BBQSeasoning;
 import com.SaintAlfonzo.creativedelight.barbeques.item.BBQSkewerItem;
 import com.SaintAlfonzo.creativedelight.barbeques.item.FoodItem;
@@ -46,6 +45,10 @@ public final class BBQItems {
     public static final RegistryObject<Item> BASIN = BASINS.get(BBQBlocks.Wood.OAK);
     public static final RegistryObject<Item> TRAY = TRAYS.get(BBQBlocks.Wood.OAK);
 
+    static {
+        BBQBlocks.MODDED_BASINS.forEach((id, block) -> ITEMS.register(id, () -> new BlockItem(block.get(), ModItems.basicItem())));
+    }
+
     private static Map<BBQBlocks.Wood, RegistryObject<Item>> blockItems(Map<BBQBlocks.Wood, ? extends RegistryObject<? extends Block>> blocks) {
         Map<BBQBlocks.Wood, RegistryObject<Item>> map = new EnumMap<>(BBQBlocks.Wood.class);
         blocks.forEach((wood, block) -> map.put(wood, ITEMS.register(block.getId().getPath(),
@@ -53,7 +56,8 @@ public final class BBQItems {
         return Collections.unmodifiableMap(map);
     }
 
-    /** 10 raw (not edible) and 10 cooked skewers; both return the stick when crafted with or eaten. */
+    /** 10 raw skewers (food values: Creative Delight's creativedelight/dish_values.js) and 10 cooked ones; both return the
+     * stick when crafted with or eaten. */
     public enum Skewer {
         COD(7, 1.0F),
         SALMON(7, 1.0F),
@@ -92,27 +96,13 @@ public final class BBQItems {
         Skewer.values();
     }
 
+    /** Burnt Food: what the Grill makes of a skewer or a meat left on too long. No stick back, since meat had none. */
     public static final RegistryObject<Item> BURNT_SKEWER = ITEMS.register("burnt_skewer",
-            () -> new FoodItem(ModItems.basicItem().craftRemainder(Items.STICK).food(new FoodProperties.Builder()
+            () -> new FoodItem(ModItems.basicItem().food(new FoodProperties.Builder()
                     .alwaysEat().nutrition(4).saturationMod(0.2F)
                     .effect(() -> new MobEffectInstance(MobEffects.POISON, 200, 1), 1.0F)
                     .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 200, 1), 1.0F)
                     .build())));
-    /*
-     * Combos (plan_meals_rolls_bbq.md C8): ordinary shaped / meal recipes from cooked skewers, no stored skewers and
-     * no carried skewer effects; static values, 0.8 x the inputs (average cooked skewer 7.6 / 11.2 points) capped at
-     * 16 hunger. Upstream: wrap 8 / 0.7, sandwich 14 / 0.7, bibimbap 16 / 0.7.
-     */
-    public static final RegistryObject<Item> KEBAB_WRAP = ITEMS.register("kebab_wrap",
-            () -> new BBQSandwichItem(ModItems.basicItem().food(new FoodProperties.Builder().nutrition(10).saturationMod(0.6F)
-                    .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT.get(), 1200, 0), 0.5F).build())));
-    public static final RegistryObject<Item> KEBAB_SANDWICH = ITEMS.register("kebab_sandwich",
-            () -> new BBQSandwichItem(ModItems.basicItem().food(new FoodProperties.Builder().nutrition(16).saturationMod(0.6F)
-                    .build())));
-    public static final RegistryObject<Item> BIBIMBAP = ITEMS.register("bibimbap",
-            () -> new BBQSandwichItem(ModItems.basicItem().food(new FoodProperties.Builder().nutrition(16).saturationMod(0.8F)
-                    .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT.get(), 2400, 0), 1.0F).build())));
-
     /**
      * The six seasonings: single-use pack seasonings since the fold (food/seasoning #11), stack 64. 1.3.0 gave them
      * durability (64 uses for a powder, 16 for a sauce); trades now give that many items (O31).

@@ -47,6 +47,8 @@ def skip_reason(row):
 		return 'two-block shape state (top / joined), not a growth stage'
 	if props & {'sand_age', 'weathering', 'mossing', 'sandiness'}:
 		return 'weathering state'
+	if 'creativeoxidation_stage' in props:
+		return 'weathering state (Creative Oxidation)'
 	if props & {'fill_stage', 'storage'} or row['id'] in ('vinery:basket',):
 		return 'container fill level'
 	if 'GrowingPlantBlock' in classes or classes & {'CactusBlock', 'SugarCaneBlock', 'BambooBlock', 'ChorusFlowerBlock'}:
@@ -61,6 +63,10 @@ def skip_reason(row):
 		return 'maturing cheese, not a plant'
 	if classes & {'MossyBlock', 'MossySlabBlock', 'MossyStairsBlock', 'MossyWallBlock', 'VerticalSlabBlock'}:
 		return 'weathering state'
+	if classes & {'BloomBlock', 'OrificeBlock'}:
+		return 'Biomancy flesh growth'
+	if 'SoulStalkBlock' in classes:
+		return 'column plant / vine (age is a growth counter, nothing to harvest by stage)'
 	if 'BigDripleafBlock' in classes:
 		return 'tilt state'
 	if 'StoneLanternBlock' in classes:

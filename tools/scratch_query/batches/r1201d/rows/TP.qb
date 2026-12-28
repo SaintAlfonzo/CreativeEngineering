@@ -1,0 +1,1705 @@
+# Scratch queue rows TP (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/TP.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title SQ-TP Tempad port phase 1: core Tempad, chronons, timedoors, three apps, 2026-11-07 ([immersive_portals.md](../immersive_portals.md) 2.1.1, member notes `development/creativeCompat/members/tempad/PORT_NOTES.md` 9)
+@@family server/player/gameplay
+@@feature immersive_portals
+@@date 2026-11-07
+@@jars creativecompat tempad
+@@sources feature_writeup/immersive_portals.md
+@@code development/backportedTempad
+@@text
+@@text Server rows run 2026-11-07 (r1107tp, Run log); without a client they are driven by perfBot bots and `/ztp`
+@@text (tools/scratch_query/ztp_probe.js, copy into srv/kubejs/server_scripts). Targets `creativecompat-1.0.0.jar` built 2026-11-07 with `backportedTempad-3.0.4-ce-19.2-01.jar` nested; not in
+@@text `mods/` yet. The srv needs `tempad_upstream/tempad-1.21.1-3.0.4-all.jar` (sha1 `7a4d6837...`) next to `mods/`, and no
+@@text `tempad-forge-*.jar` in `mods/`. Phase 2-4 work lands later from another session; rerun SQ-TP-01 after each phase.
+@@text
+@@table
+## SQ-TP-01
+@family server/load/gameplay
+@group A
+@commands boot with the donor present; second boot with `tempad_upstream/` renamed away
+@pass first boot reaches `Done (`, no `tempad` errors in latest.log, `/datapack list` shows `tempad_upstream_data`; second boot stops with a message naming `tempad_upstream/` and the jar
+@fails translator or pack registration (`forge/UpstreamTranslator`, `BuiltInPacks.addUpstream`); donor sha1 mismatch
+@reviewed 2026-11-16
+bootexpect Done \(
+shell grep -hiE "tempad" logs/latest.log | grep -iE "error|exception|fail" | head -20; echo "errlines=$(grep -hiE 'tempad' logs/latest.log | grep -ciE 'error|exception|fail')"
+> datapack list
+sleep 2
+expect tempad_upstream
+look shell output errlines=0 (no tempad error lines); the second boot (tempad_upstream/ renamed away) is its own boot: its latest.log must stop with a message naming tempad_upstream/ and the jar
+## SQ-TP-02 | phase 1 recipes, forge tags, new-location upgrade absent
+@family server/jarsets/gameplay
+@group A
+@commands `/cdevtest rdetail tempad:tempad`, the same for `chronon_cell`, `chronon_battery`, `chronon_generator`, `chronometer`, `time_steel_shaped`; `/cdevtest rdetail tempad:upgrades/new_location`
+@pass each recipe loads with `forge:` tags (ender pearls, quartz, tinted glass); the new-location upgrade recipe is absent while `require_location_upgrade=false`
+@fails c: -> forge: tag map in the translator; condition `tempad:required_location_upgrade`
+@from batches/r1107tp/a1.qb
+@reviewed 2026-11-16
+> cdevtest rdetail tempad:
+waitlog verb=rdetail done=1 60
+expect tempad:tempad
+expect tempad:chronon_cell
+expect tempad:chronon_battery
+expect tempad:chronon_generator
+expect tempad:chronometer
+expect tempad:time_steel_shaped
+reject upgrades/new_location
+shell grep -hE "verb=rdetail id=tempad:(tempad|chronon_cell|chronon_battery|chronon_generator|chronometer|time_steel_shaped) " logs/latest.log | head -60
+look inputs use forge: tags (ender pearls, quartz, tinted glass) or items; no c: tags
+reject verb=\S+ .*done=0
+
+## SQ-TP-04
+@group A
+@commands Teleport to the saved location in the same dimension and in the Nether; check chronons before and after; use again at once
+@pass a timedoor opens, costs 1000 chronons, carries the player; the door closes after 200 ticks (an API open starts the 40-tick Tempad cooldown, owner ruling 2026-11-18, reversing ruling 6; `[ztp] cd true` right after the open)
+@fails `TimedoorEntity`, `forge/Teleports`
+@reviewed 2026-11-18
+@absent tempad:default (Tempad app / macro / location-provider ids, not registry entries)
+# makes the three locations later TP rows use (Home One, Far East, Hell Spot); bot qa holds the Tempad in slot 0
+> forceload add -16 -16 48 16
+> execute in minecraft:the_nether run forceload add -16 -16 16 16
+> execute in minecraft:the_nether run fill -3 119 -3 3 119 3 minecraft:obsidian
+> execute in minecraft:the_nether run fill -3 120 -3 3 123 3 minecraft:air
+> pbot spawn qa 0.5 -60 0.5 minecraft:overworld survival
+sleep 3
+> clear qa
+> item replace entity qa hotbar.0 with tempad:tempad
+> ztp setchr qa 0 6000
+> ztp save qa Home One
+> tp qa 30.5 -60 0.5 0 0
+> ztp save qa Far East
+> execute in minecraft:the_nether run tp qa 0.5 120 0.5 0 0
+sleep 2
+> ztp save qa Hell Spot
+> execute in minecraft:overworld run tp qa 0.5 -60 0.5 0 0
+sleep 2
+> ztp locs qa
+waitlog \[ztp\] locs total 20
+expect \[ztp\] loc tempad:default .* "Home One" minecraft:overworld 0\.50 -60\.00 0\.50
+expect \[ztp\] loc tempad:default .* "Far East" minecraft:overworld 30\.50
+expect \[ztp\] loc tempad:default .* "Hell Spot" minecraft:the_nether 0\.50 120\.00
+> kill @e[type=tempad:timedoor]
+# owner ruling 6 reversed (2026-11-18): an API open sets the cooldown (TimedoorEntity.openTimedoor adds 40 ticks for non-creative players); SQ-TP-41 checks the macro path
+# 2026-12-01 (judge r2-13, r1130w2 s110): at pace 2 the cd reply came 2.04 s (41 ticks) after the open, so the 40-tick cooldown had run out (cd false percent 0): open, cd and doors in one tick as SQ-TP-41 does
+pace 0
+> ztp open qa tempad:default Far East
+> ztp cd qa
+> ztp doors
+pace 2
+waitlog \[ztp\] open .*Far 20
+expect \[ztp\] open .*"Far East".* -> message none chronons 6000 -> 5000
+waitlog \[ztp\] cd 20
+expect \[ztp\] cd true percent [1-9]
+waitlog \[ztp\] doors total 20
+expect \[ztp\] door minecraft:overworld .* target minecraft:overworld \(30\.5, -60\.0, 0\.5\)
+> pbot look qa 0 0
+# judge-12, 2026-11-18: a 100-tick walk carried the bot through the door and 12 blocks back west (x 17.7); 20 ticks ends just past the exit
+> pbot moveto qa 0.5 6 walk 20
+waitlog verb=pbot\.moveto bot=qa end= 20
+> cdevtest player qa
+expect verb=player name=qa dim=minecraft:overworld x=(2\d|3\d)(\.\d+)?\b
+> cdevtest tickwarp 220
+waitlog verb=tickwarp end=done 30
+> ztp doors
+waitlog \[ztp\] doors total 20
+expect \[ztp\] doors total 0
+> ztp setchr qa 0 6000
+> ztp open qa tempad:default Hell Spot
+waitlog \[ztp\] open .*Hell 20
+expect \[ztp\] open .*"Hell Spot".* -> message none chronons 6000 -> 5000
+> ztp doors
+waitlog \[ztp\] doors total 20
+expect \[ztp\] door minecraft:overworld .* target minecraft:the_nether
+> kill @e[type=tempad:timedoor]
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+look the bot walked through the Far East door (player x near 30.5)
+
+## SQ-TP-03 | locations and Teleport app after a restart
+@family server/jarsets/gameplay
+@group A
+@commands `/give` a Tempad and a Creative Chronometer; use the Tempad; save a location with the New Location app; restart; open Teleport
+@pass the Teleport app opens; the location is listed after the restart
+@fails player capability save / clone (`TempadPlayerData`)
+@from batches/r1107tp/a2.qb passed
+@reviewed 2026-11-18
+# r1118 R4 A2 (2026-11-18): moved after SQ-TP-04 (whose saves it reads) and restarts in the row
+> save-all flush
+sleep 5
+restart
+bootexpect Done \(
+> pbot spawn qa 0.5 -60 0.5 minecraft:overworld survival
+sleep 3
+> ztp locs qa
+waitlog \[ztp\] done 20
+expect \[ztp\] loc tempad:default .* "Home One" minecraft:overworld 0\.50 -60\.00 0\.50
+expect \[ztp\] loc tempad:default .* "Far East" minecraft:overworld 30\.50
+expect \[ztp\] loc tempad:default .* "Hell Spot" minecraft:the_nether 0\.50 120\.00
+> pbot hold qa tempad:tempad
+> cdevtest useair as=qa hand=both
+> ztp menu qa
+waitlog \[ztp\] menu 20
+expect \[ztp\] menu tempad:teleport
+reject verb=\S+ .*done=0
+## SQ-TP-05 | pinned location + default macro, after restart and after a death
+@family server/jarsets/gameplay
+@group A
+@commands pin a location, set it as default macro in Settings, shift-use the Tempad; die and respawn, shift-use again
+@pass the macro opens a door to the pinned location both times
+@fails favorites capability not cloned on respawn
+@from batches/r1107tp/a2.qb
+@absent tempad:default tempad:teleport (Tempad app / macro / location-provider ids, not registry entries)
+# r1118 R4 A2 (2026-11-18): the restart in the row (was prose)
+# 2026-12-01 (judge r2-13, r1130w2 s110): no row pinned a location for qa and the expected locationId was a UUID of an older run (pdata had no pinned_location): pin Far East before the restart, match any locationId
+> pbot spawn qa 0.5 -60 0.5 minecraft:overworld survival
+sleep 3
+> ztp pin qa tempad:default Far East
+sleep 2
+> pbot remove qa
+sleep 2
+> save-all flush
+sleep 5
+restart
+> pbot spawn qa 0.5 -60 0.5 minecraft:overworld survival
+sleep 3
+> ztp pdata qa
+waitlog \[ztp\] pdata 20
+expect pinned_location:\{locationId:\[I;-?\d+,-?\d+,-?\d+,-?\d+\],providerId:"tempad:default"\}
+> ztp settings qa tempad:teleport tempad:default
+> ztp setchr qa 0 6000
+> kill @e[type=tempad:timedoor]
+sleep 3
+> ztp macro qa
+> ztp doors
+waitlog \[ztp\] doors total 20
+expect \[ztp\] door minecraft:overworld .* target minecraft:overworld \(30\.5, -60\.0, 0\.5\)
+> kill @e[type=tempad:timedoor]
+> gamerule keepInventory true
+> kill qa
+sleep 3
+> pbot spawn qa 0.5 -60 0.5 minecraft:overworld survival
+sleep 2
+> ztp pdata qa
+waitlog \[ztp\] pdata 20
+count pinned_location:\{locationId:\[I;-?\d+ >= 2
+> ztp macro qa
+> ztp doors
+waitlog \[ztp\] doors total 20
+count \[ztp\] door minecraft:overworld .* target minecraft:overworld \(30\.5, -60\.0, 0\.5\) >= 2
+look perfBot relogs a dead bot (no PlayerEvent.Clone): the death half covers save/load only; Clone (copyFrom) needs a client death (CQ note)
+
+## SQ-TP-06 | require_location_upgrade = true
+@family server/jarsets/gameplay
+@group A
+@commands set `require_location_upgrade = true` in `tempad-common.toml`, restart; open the Tempad without and with the upgrade (craft it into the Tempad)
+@pass New Location is missing without the upgrade, present with it; the upgrade item is in the creative tab and has its recipe
+@fails ConfigSyncPacket, `ModApps` new-location gate
+@from batches/r1107tp/a3.qb
+@reviewed 2026-11-18
+# r1118 R4 A2 (2026-11-18): the toml edit and the restart in the row; the key is top-level (no [section]): qrun.py toml
+# section `-` (r1118 follow-up 2026-11-19, generators-and-tests #25)
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/tempad-common.toml - require_location_upgrade true
+restart
+bootexpect Done \(
+shell grep -E "require_location_upgrade|cost_per_door|time_in_world" config/tempad-common.toml; grep -A2 "^\[tempad\]" config/tempad-common.toml
+> pbot spawn qa 0.5 -60 0.5 minecraft:overworld survival
+sleep 3
+> clear qa
+> item replace entity qa hotbar.0 with tempad:tempad
+> ztp apps qa
+waitlog \[ztp\] apps 20
+expect \[ztp\] apps tempad:settings tempad:teleport$
+> item replace entity qa hotbar.0 with tempad:tempad{installed_upgrades:{upgrades:["tempad:new_location"]}}
+> ztp apps qa
+waitlog \[ztp\] apps tempad:new 20
+expect \[ztp\] apps tempad:new_location tempad:settings tempad:teleport
+> cdevtest rdetail tempad:upgrades/new_location
+waitlog verb=rdetail done=1 30
+expect tempad:upgrades/new_location
+> cdevtest makes tempad:new_location_upgrade
+waitlog verb=makes done=1 30
+expect .*new_location_upgrade
+look upgrade installed by NBT (the crafting of the upgrade into the Tempad is the tempad:upgrade recipe listed here); creative tab is a client check
+reject verb=\S+ .*done=0
+# back to the default for the later rows
+edit sed -i -E 's/^(require_location_upgrade[[:space:]]*=[[:space:]]*).*/\1false/' config/tempad-common.toml
+restart
+
+## SQ-TP-07 | chronon generator charges a carried Tempad
+@family server/blocks/gameplay
+@group A
+@commands put a Chronon Generator and a Tempad in the inventory, wait 2 minutes
+@pass the Tempad's chronon count rises
+@fails chronon capability / generator tick
+@from batches/r1107tp/a2.qb
+@reviewed 2026-11-16
+> kill @e[type=tempad:timedoor]
+# 2026-12-01 (judge r2-13, r1130w2 s110): the boot after SQ-TP-06 had no bot (`ztp chr` getInventory of null): spawn it
+> pbot spawn qa 0.5 -60 0.5 minecraft:overworld survival
+sleep 3
+> clear qa
+> give qa tempad:tempad
+> give qa tempad:chronon_generator
+sleep 1
+> ztp chr qa
+waitlog \[ztp\] chr end 20
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done 120
+> ztp chr qa
+waitlog \[ztp\] chr end 20
+shell grep -hE "\[ztp\] chr slot" logs/latest.log | tail -6
+reject verb=tickwarp .*done=0
+look tempad chronons rose between the two chr reads (generator 1 per 48 ticks: about 50 in 2 min)
+
+## CQ-TP-01
+@group client
+@commands on SQ-TP-03's save: open the Tempad; switch Teleport / New Location / Settings
+@pass LOOK: upstream frame, app bar icons with hover titles, clock, chronon bar and its tooltip, close button
+@fails sprite paths or .mcmeta scaling (`client/ui/Sprites`)
+@superseded hand check in feature_writeup/testing/user_checks.md
+## CQ-TP-02
+@group client
+@commands New Location: map, colour picker (square, hue bar, eyedropper, presets, hex), name, Done
+@pass LOOK: map of the current chunk with the player arrow, dimension and X/Y/Z; Done gray until a name is typed (max 32); the saved location shows in its color
+@fails `MapWidget`, `ColorPicker`
+@superseded hand check in feature_writeup/testing/user_checks.md
+
+## CQ-TP-03
+@group client
+@commands Teleport: search, sort dropdown, collapse headers, scroll, select, pin, delete, Teleport; restart the client and check the sort
+@pass sort is still set after the restart; delete asks first; Teleport opens a timedoor
+@fails `TeleportScreen`, `ClientConfig.setSortingMode`
+@superseded hand check in feature_writeup/testing/user_checks.md
+
+## CQ-TP-04
+@group client
+@commands look at an open timedoor in Fast and in Fancy graphics
+@pass LOOK: colored box, white light running along the outline, animated open and close; no `rendertype_timedoor` errors in latest.log
+@fails `TimedoorRenderer`, shader registration
+@superseded hand check in feature_writeup/testing/user_checks.md
+
+## CQ-TP-05
+@group client
+@commands tooltips of the Tempad, cell, battery, chronometer and generator (with and without shift); an upgraded Tempad; bind and use the three Tempad keys; GUI scale 1 to 4 and a window resize
+@pass chronon bar (exact count with shift); upgrades list with icons; keys open the Tempad, run the macro, open New Location; layout holds
+@fails `ChrononTooltip`, `ModKeybinds`
+@superseded hand check in feature_writeup/testing/user_checks.md
+## SQ-TP-08
+@group A
+@commands a bot places a Workstation with a block on its left (refused), then with room; docks a Tempad; breaks the pad, then the terminal half, in survival and in creative
+@pass refused without room; the terminal half stands beside the pad; either half removes both; survival drops one workstation and the Tempad, creative nothing
+@fails `WorkstationBlock` / `WorkstationChildBlock` placement and loot
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 68 48 92
+> fill -4 -60 74 44 -55 88 minecraft:air
+> pbot spawn t08a 4.5 -60 77.5 minecraft:overworld survival
+sleep 3
+> clear t08a
+> pbot pickup t08a off
+> pbot look t08a 0 0
+> kill @e[type=item,x=4,y=-60,z=80,distance=..30]
+> setblock 5 -60 80 minecraft:stone
+> item replace entity t08a hotbar.0 with tempad:workstation
+> pbot inv t08a select 0
+> pbot use t08a 4 -61 80 up
+> cdevtest state 4 -60 80
+waitlog verb=state pos=4,-60,80 state=minecraft:air 10
+> setblock 5 -60 80 minecraft:air
+> item replace entity t08a hotbar.0 with tempad:workstation
+> pbot inv t08a select 0
+> pbot use t08a 4 -61 80 up
+> cdevtest state 5 -60 80
+waitlog verb=state pos=5,-60,80 state="?tempad:workstation_child 10
+> gamemode survival t08a
+> item replace entity t08a hotbar.0 with tempad:tempad
+> pbot inv t08a select 0
+> pbot use t08a 4 -60 80 up
+> kill @e[type=item,x=4,y=-60,z=80,distance=..30]
+> ztp break t08a 4 -60 80
+sleep 1
+> say TP08 survival 4
+> cdevtest items 4 -60 80 24
+> cdevtest count 3 -61 79 6 -59 81 tempad:workstation
+> cdevtest count 3 -61 79 6 -59 81 tempad:workstation_child
+> item replace entity t08a hotbar.0 with tempad:workstation
+> pbot inv t08a select 0
+> pbot use t08a 4 -61 80 up
+> item replace entity t08a hotbar.0 with tempad:tempad
+> pbot inv t08a select 0
+> pbot use t08a 4 -60 80 up
+> kill @e[type=item,x=4,y=-60,z=80,distance=..30]
+> ztp break t08a 5 -60 80
+sleep 1
+> say TP08 survival 5
+> cdevtest items 4 -60 80 24
+> cdevtest count 3 -61 79 6 -59 81 tempad:workstation
+> cdevtest count 3 -61 79 6 -59 81 tempad:workstation_child
+> gamemode creative t08a
+> item replace entity t08a hotbar.0 with tempad:workstation
+> pbot inv t08a select 0
+> pbot use t08a 4 -61 80 up
+> item replace entity t08a hotbar.0 with tempad:tempad
+> pbot inv t08a select 0
+> pbot use t08a 4 -60 80 up
+> kill @e[type=item,x=4,y=-60,z=80,distance=..30]
+> ztp break t08a 4 -60 80
+sleep 1
+> say TP08 creative 4
+> cdevtest items 4 -60 80 24
+> cdevtest count 3 -61 79 6 -59 81 tempad:workstation
+> cdevtest count 3 -61 79 6 -59 81 tempad:workstation_child
+> item replace entity t08a hotbar.0 with tempad:workstation
+> pbot inv t08a select 0
+> pbot use t08a 4 -61 80 up
+> item replace entity t08a hotbar.0 with tempad:tempad
+> pbot inv t08a select 0
+> pbot use t08a 4 -60 80 up
+> kill @e[type=item,x=4,y=-60,z=80,distance=..30]
+> ztp break t08a 5 -60 80
+sleep 1
+> say TP08 creative 5
+> cdevtest items 4 -60 80 24
+> cdevtest count 3 -61 79 6 -59 81 tempad:workstation
+> cdevtest count 3 -61 79 6 -59 81 tempad:workstation_child
+sleep 1
+count verb=items items=tempad:tempad:1,tempad:workstation:1 stacks=2 == 2
+count verb=items items=- stacks=0 == 2
+count verb=count block=tempad:workstation(_child)? n=0 == 8
+> kill @e[type=tempad:timedoor]
+> pbot remove t08a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
+## SQ-TP-09
+@group A
+@commands a docked Tempad gets the Player Teleport upgrade on the pad; the same upgrade again (power and doors: SQ-TP-21)
+@pass the upgrade installs in 80 ticks and is listed on the docked Tempad; the second one is refused (item kept)
+@fails `WorkstationBE`, `WorkstationChrononHandler`, packet 13
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 98 48 122
+> fill -4 -60 104 44 -55 118 minecraft:air
+> pbot spawn t09a 4.5 -60 107.5 minecraft:overworld survival
+sleep 3
+> clear t09a
+> pbot pickup t09a off
+> pbot look t09a 0 0
+> kill @e[type=item,x=4,y=-60,z=110,distance=..30]
+> item replace entity t09a hotbar.0 with tempad:workstation
+> pbot inv t09a select 0
+> pbot use t09a 4 -61 110 up
+> item replace entity t09a hotbar.0 with tempad:tempad
+> pbot inv t09a select 0
+> pbot use t09a 4 -60 110 up
+> item replace entity t09a hotbar.0 with tempad:player_teleport_upgrade 2
+> pbot inv t09a select 0
+> pbot use t09a 4 -60 110 up
+> cdevtest be 4 -60 110
+sleep 5
+> say TP09 installed
+> cdevtest be 4 -60 110
+> pbot use t09a 4 -60 110 up
+> pbot inv t09a get
+sleep 1
+expect verb=be .*Recipe:.{0,3}tempad:player_teleport
+expect verb=be .*installed_upgrades:.*tempad:player_teleport
+expect verb=pbot\.inv bot=\S+ slot=0 item=tempad:player_teleport_upgrade\*1
+> kill @e[type=tempad:timedoor]
+> pbot remove t09a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
+## SQ-TP-10 | phase 2 recipes and items
+@family server/data/gameplay
+@group A
+@commands phase 2: `/cdevtest rdetail` card_cheap, card_expensive, location_card_clean, card_wallet, location_broadcaster, screening_device, player_teleport_upgrade; `/give` each of the four items; check creative tab order
+@pass every recipe loads (card wallet with `forge:leather`); no `tempad` recipe or tag errors in latest.log; tab: card and wallet first, broadcaster after chronon generator, screening device before creative chronometer
+@fails translator tag maps (`c:leathers`, `c:dyes`, `c:gems/emerald`)
+@from batches/r1107tp/a1.qb
+@reviewed 2026-11-16
+> cdevtest rdetail tempad:
+waitlog verb=rdetail (done=1|error=) 60
+reject verb=rdetail .*done=0
+expect tempad:card_cheap
+expect tempad:card_expensive
+expect tempad:location_card_clean
+expect tempad:card_wallet
+expect tempad:location_broadcaster
+expect tempad:screening_device
+expect tempad:player_teleport_upgrade
+shell grep -hE "Error|Couldn't|Unknown|Parsing error" logs/latest.log | grep -iE "tempad" | head -10; grep -hE "verb=rdetail id=tempad:card_wallet " logs/latest.log | head -8
+look card wallet with forge:leather; no tempad recipe/tag errors
+
+## SQ-TP-11
+@group A
+@commands bot A carries a Location Broadcaster (on, then off), then a Screening Device used three times; bot B with the Player Teleport upgrade lists its locations each time
+@pass B lists A twice: with the broadcaster on and with the device on public
+@fails `PlayerAccess` capability on the two items
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 158 48 182
+> fill -4 -60 164 44 -55 178 minecraft:air
+> pbot spawn t11a 4.5 -60 167.5 minecraft:overworld survival
+> pbot spawn t11b 7.5 -60 167.5 minecraft:overworld survival
+sleep 3
+> clear t11a
+> clear t11b
+> pbot pickup t11a off
+> pbot look t11a 0 0
+> kill @e[type=item,x=4,y=-60,z=170,distance=..30]
+> item replace entity t11b hotbar.0 with tempad:tempad{installed_upgrades:{upgrades:["tempad:player_teleport"]}}
+> item replace entity t11a hotbar.0 with tempad:location_broadcaster
+> pbot inv t11a select 0
+> ztp locs t11b
+waitlog \[ztp\] locs total 20
+> pbot useitem t11a main
+sleep 1
+> ztp locs t11b
+waitlog \[ztp\] locs total 20
+> item replace entity t11a hotbar.0 with tempad:screening_device
+> pbot useitem t11a main
+sleep 1
+> ztp locs t11b
+waitlog \[ztp\] locs total 20
+> pbot useitem t11a main
+sleep 1
+> ztp locs t11b
+waitlog \[ztp\] locs total 20
+> pbot useitem t11a main
+sleep 1
+> ztp locs t11b
+waitlog \[ztp\] locs total 20
+count \[ztp\] loc tempad:player \S+ "t11a" == 2
+> kill @e[type=tempad:timedoor]
+> pbot remove t11a
+> pbot remove t11b
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
+## SQ-TP-12
+@group A
+@commands a bot writes a card in the Teleport menu from a stack of 2 blank cards, uses it with a wallet carried, lists its locations, opens a door to it
+@pass one written card, one blank left; the card goes into the wallet, shows in the wallet section and opens a timedoor
+@fails packet 12 `WriteToCardPacket`, `WalletLocationHandler`, `WalletMenu`
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 218 48 242
+> fill -4 -60 224 44 -55 238 minecraft:air
+> pbot spawn t12a 4.5 -60 227.5 minecraft:overworld survival
+sleep 3
+> clear t12a
+> pbot pickup t12a off
+> pbot look t12a 0 0
+> kill @e[type=item,x=4,y=-60,z=230,distance=..30]
+> item replace entity t12a hotbar.0 with tempad:tempad
+> pbot inv t12a select 0
+> ztp setchr t12a 0 6000
+> ztp save t12a TPcard
+> item replace entity t12a hotbar.1 with tempad:location_card 2
+> pbot useitem t12a main
+> ztp menu t12a
+waitlog \[ztp\] menu tempad:teleport 20
+> ztp carry t12a 1
+> ztp card t12a tempad:default TPcard
+waitlog \[ztp\] card sent 20
+> ztp uncarry t12a
+> pbot inv t12a get
+sleep 1
+capture TPSLOT verb=pbot\.inv bot=\S+ slot=(\d+) item="?tempad:location_card\*1\{.*portal_target
+> item replace entity t12a hotbar.5 with tempad:card_wallet
+> pbot inv t12a select {TPSLOT}
+> pbot useitem t12a main
+sleep 1
+> say TP12 stored
+> ztp locs t12a
+waitlog \[ztp\] locs total 20
+expect \[ztp\] loc tempad:wallet \S+ "TPcard"
+expect verb=pbot\.inv bot=\S+ slot=\d+ item=tempad:location_card\*1\b
+> ztp open t12a tempad:wallet TPcard
+waitlog \[ztp\] open tempad:wallet .* -> message none 20
+> kill @e[type=tempad:timedoor]
+> pbot remove t12a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
+## CQ-TP-06
+@group client
+@commands phase 2: open Portal Setup from the workstation terminal; type offsets (decimals, "-"), angle, upright toggle; search and select a location; close and reopen
+@pass LOOK: upstream layout; offsets clamped to +-5; settings and selection kept on reopen; docked Tempad drawn flat on the pad (Fast and Fancy)
+@fails `PortalSetupScreen`, `WorkstationRenderer`
+@superseded hand check in feature_writeup/testing/user_checks.md
+
+## CQ-TP-07
+@group client
+@commands phase 2: Wallet screen; written-card / full-wallet / enabled-broadcaster / screening-device item models; wallet tooltip; Teleport orange outline with a blank card, and none while the sort dropdown or delete modal is open
+@pass LOOK: wallet art and close button; models switch; tooltip lists card names or "empty"; outline only with no popup
+@fails `WalletScreen`, item properties in `TempadClient`, `AbstractTempadScreen.popups()`
+@superseded hand check in feature_writeup/testing/user_checks.md
+## SQ-TP-13
+@group A
+@commands a bot places a Timedoor Projector (shift-use), puts a written card in, 2500 chronons, two redstone pulses, breaks it in survival
+@pass the first pulse opens a glitching door for 1000 chronons, the second costs nothing while it is open; one projector drops
+@fails `RudimentaryTempadBE` / `Block` / `Item`
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 248 48 272
+> fill -4 -60 254 44 -55 268 minecraft:air
+> pbot spawn t13a 4.5 -60 257.5 minecraft:overworld survival
+sleep 3
+> clear t13a
+> pbot pickup t13a off
+> pbot look t13a 0 0
+> kill @e[type=item,x=4,y=-60,z=260,distance=..30]
+> item replace entity t13a hotbar.0 with tempad:tempad
+> pbot inv t13a select 0
+> ztp setchr t13a 0 6000
+> ztp save t13a TPcard
+> item replace entity t13a hotbar.1 with tempad:location_card 2
+> pbot useitem t13a main
+> ztp menu t13a
+waitlog \[ztp\] menu tempad:teleport 20
+> ztp carry t13a 1
+> ztp card t13a tempad:default TPcard
+waitlog \[ztp\] card sent 20
+> ztp uncarry t13a
+> pbot inv t13a get
+sleep 1
+capture TPSLOT verb=pbot\.inv bot=\S+ slot=(\d+) item="?tempad:location_card\*1\{.*portal_target
+> pbot sneak t13a on
+> item replace entity t13a hotbar.6 with tempad:timedoor_projector
+> pbot inv t13a select 6
+> pbot use t13a 4 -61 260 up
+> pbot sneak t13a off
+> ztp bchr 4 -60 260 2500
+> pbot inv t13a select {TPSLOT}
+> pbot use t13a 4 -60 260 up
+> cdevtest state 4 -60 260
+> setblock 4 -60 261 minecraft:redstone_block
+sleep 1
+> ztp doors
+> ztp bchr 4 -60 260
+> setblock 4 -60 261 minecraft:air
+sleep 1
+> setblock 4 -60 261 minecraft:redstone_block
+sleep 1
+> ztp bchr 4 -60 260
+> kill @e[type=item,x=4,y=-60,z=260,distance=..30]
+> ztp break t13a 4 -60 260
+sleep 1
+> cdevtest items 4 -60 260 24
+sleep 1
+expect verb=state pos=4,-60,260 state="tempad:timedoor_projector\[.*has_card.true
+expect \[ztp\] door minecraft:overworld .* glitch true
+count \[ztp\] bchr 4 -60 260 1500/ == 2
+expect verb=items items=tempad:timedoor_projector:1 stacks=1
+> kill @e[type=tempad:timedoor]
+> pbot remove t13a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
+## SQ-TP-14
+@group A
+@commands bot A places a Timedoor Marker and a Chronomark, public, y offset 9; bot B lists its locations; both made private and locked; B lists again and tries to rename the marker
+@pass y offset clamped to 5; B lists both while public, none while private; B cannot rename the locked marker
+@fails `AbstractMarkerBe`, `AnchorPointsHandler`, packets 15-16
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 278 48 302
+> fill -4 -60 284 44 -55 298 minecraft:air
+> pbot spawn t14a 4.5 -60 287.5 minecraft:overworld survival
+> pbot spawn t14b 7.5 -60 287.5 minecraft:overworld survival
+sleep 3
+> clear t14a
+> clear t14b
+> pbot pickup t14a off
+> pbot look t14a 0 0
+> kill @e[type=item,x=4,y=-60,z=290,distance=..30]
+> item replace entity t14b hotbar.0 with tempad:tempad
+> item replace entity t14a hotbar.0 with tempad:timedoor_marker
+> pbot inv t14a select 0
+> pbot sneak t14a on
+> pbot use t14a 4 -61 290 up
+> item replace entity t14a hotbar.0 with tempad:chronomark
+> pbot inv t14a select 0
+> pbot use t14a 6 -61 290 up
+> pbot sneak t14a off
+> ztp markerui t14a 4 -60 290 true false T14M
+> ztp chronoui t14a 6 -60 290 tempad:public false 9 45 T14C
+> cdevtest be 6 -60 290
+> ztp locs t14b
+waitlog \[ztp\] locs total 20
+> ztp markerui t14a 4 -60 290 false true T14M
+> ztp chronoui t14a 6 -60 290 tempad:private true 9 45 T14C
+> say TP14 locked
+> ztp locs t14b
+waitlog \[ztp\] locs total 20
+> ztp markerui t14b 4 -60 290 true false T14X
+> cdevtest be 4 -60 290
+sleep 1
+expect verb=be .*yoffset:5\.0f
+count \[ztp\] loc \S+ \S+ "T14M" == 1
+count \[ztp\] loc \S+ \S+ "T14C" == 1
+expect verb=be .*T14M
+reject verb=be .*T14X
+> kill @e[type=tempad:timedoor]
+> pbot remove t14a
+> pbot remove t14b
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
+## SQ-TP-15
+@group A
+@commands a bot places a Metronome, 2000 chronons are pushed in, after 7 s a cell with 1000 goes into slot 1, then it is broken
+@pass it boots, the owner's pool is registered, the cell drains into it, one metronome drops
+@fails `MetronomeBe`, `MetronomeData` tick, packet 17
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 308 48 332
+> fill -4 -60 314 44 -55 328 minecraft:air
+> pbot spawn t15a 4.5 -60 317.5 minecraft:overworld survival
+sleep 3
+> clear t15a
+> pbot pickup t15a off
+> pbot look t15a 0 0
+> kill @e[type=item,x=4,y=-60,z=320,distance=..30]
+> item replace entity t15a hotbar.0 with tempad:metronome
+> pbot inv t15a select 0
+> pbot use t15a 4 -61 320 up
+> ztp bchr 4 -60 320 2000
+sleep 7
+> ztp mput 4 -60 320 0 1000
+> ztp metro 4 -60 320
+sleep 5
+> say TP15 later
+> ztp metro 4 -60 320
+waitlog \[ztp\] metro 20
+> ztp break t15a 4 -60 320
+sleep 1
+> cdevtest items 4 -60 320 24
+expect \[ztp\] metro boot 0 .* pool [1-9]\d*/\d+ count 1
+expect \[ztp\] metro boot 0 slots 0,
+expect verb=items items=tempad:metronome:1 stacks=1
+reject \[ztp\] metro .* no owner
+> kill @e[type=tempad:timedoor]
+> pbot remove t15a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
+## SQ-TP-16
+@group A
+@commands a bot travels to the Nether and back; `ztp history`; backtrack to entry 1 with a Time Twister at 3000 chronons
+@pass history newest first; the backtrack costs 500 and moves the bot across dimensions after 40 ticks; later entries are dropped
+@fails `TimeTwisterItem`, `TempadItem` stacking, packet 14
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 338 48 362
+> fill -4 -60 344 44 -55 358 minecraft:air
+> pbot spawn t16a 4.5 -60 347.5 minecraft:overworld survival
+sleep 3
+> clear t16a
+> pbot pickup t16a off
+> pbot look t16a 0 0
+> kill @e[type=item,x=4,y=-60,z=350,distance=..30]
+> execute in minecraft:the_nether run forceload add -16 -16 16 16
+> execute in minecraft:the_nether run fill -3 119 -3 3 119 3 minecraft:obsidian
+> execute in minecraft:the_nether run fill -3 120 -3 3 123 3 minecraft:air
+> item replace entity t16a hotbar.1 with tempad:tempad
+> pbot inv t16a select 1
+> ztp setchr t16a 1 6000
+> ztp save t16a T16 home
+> execute in minecraft:the_nether run tp t16a 0.5 120 0.5
+sleep 2
+> execute in minecraft:overworld run tp t16a 30.5 -60 350.5
+sleep 2
+> item replace entity t16a hotbar.0 with tempad:time_twister
+> ztp setchr t16a 0 3000
+> ztp history t16a
+waitlog \[ztp\] history total [2-9] 20
+> ztp backtrack t16a 1
+waitlog \[ztp\] backtrack 1 with tempad:time_twister chronons 3000 -> 2500 20
+sleep 4
+> cdevtest player t16a
+> ztp history t16a
+sleep 1
+look the bot moved to history entry 1 (dimension and place), and the entries newer than it are gone
+> kill @e[type=tempad:timedoor]
+> pbot remove t16a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
+## SQ-TP-17
+@family client/world/gameplay
+@group client + server (pair)
+@commands dedicated server with a joined client (`qrun.py pair`): the five Tempad blocks in view, a workstation placed and the twister used by the client
+@pass server reaches `Done (` with no client-class errors (projector arm pose, marker tooltip, s2c packets 18-20)
+@fails client-only class loaded on the server
+@client true
+@phase client
+@reviewed 2026-12-04
+# pair run (qrun.py pair): the client has joined this dedicated server
+srv> forceload add -16 372 48 396
+srv> execute at @a[limit=1] run tp @a 4 -60 376 0 20
+srv> setblock 2 -60 380 tempad:timedoor_projector
+srv> setblock 4 -60 380 tempad:timedoor_marker
+srv> setblock 6 -60 380 tempad:chronomark
+srv> setblock 8 -60 380 tempad:metronome
+srv> item replace entity @a hotbar.0 with tempad:workstation
+srv> item replace entity @a hotbar.1 with tempad:time_twister
+do [{"slot": 0}, {"look": {"from": "0 -60 378", "at": "0 -61 381"}}, {"use": "block"}]
+do [{"slot": 1}, {"use": "item"}, {"wait": 40}]
+do {"screen": "close"}
+do {"look": {"from": "5 -58 374", "at": "5 -60 380"}}
+shot blocks
+srv:bootreject (NoClassDefFoundError|ClassNotFoundException|invalid dist).*tempad
+srv:reject (?i)exception.*tempad
+cli:reject (?i)exception.*tempad|Network Protocol Error
+look the five blocks are drawn
+
+## CQ-TP-08
+@group client
+@commands phase 3: hold the projector (first and third person, both hands); Marker and Chronomark screens (colour picker, hex, public switch, access dropdown opening upward, y offset and angle); placed markers in their colour
+@pass LOOK: both arms raised; Olympus-sized layout; marker colors on block and item
+@fails `RudimentaryTempadClient`, `TimedoorMarkerScreen`, `ChronomarkScreen`, `SpatialAnchorRenderer`
+@superseded hand check in feature_writeup/testing/user_checks.md
+## CQ-TP-09
+@group client
+@commands phase 3: Metronome screen (pool bar, tooltip, lock toggle); Time Twister radial screen (keys 1-8, click, hover, red empty slots); Timeline app with the twister attached (wheel scroll, player model follows the mouse, Teleport); bind travel_timeline and press it
+@pass LOOK: upstream art; Timeline only in the app bar with the twister attached; key opens Timeline
+@fails `MetronomeScreen`, `TimeTwisterScreen`, `TimelineScreen` / `TimelineWidget`, `ModKeybinds`
+@superseded hand check in feature_writeup/testing/user_checks.md
+## SQ-TP-18
+@family server/data/gameplay
+@group A
+@commands phase 4: boot with Curios, FTB Teams and WTHIT; second boot with the three jars moved out; `/cdevtest rdetail` knowledge_projector, knowledge_repository_upgrade, upgrades/knowledge_repository
+@pass both boots reach `Done (` with no tempad compat errors or ClassNotFound; recipes load; debug log drops `data/tempad/curios/` but keeps `data/curios/tags`
+@fails ModList guards in `Tempad` / `ModContext` / `ModLocations`; translator
+@reviewed 2026-11-16
+bootexpect Done \(
+bootreject (ClassNotFound|NoClassDefFound).*tempad
+> cdevtest rdetail tempad:
+waitlog verb=rdetail (done=1|error=) 60
+expect verb=rdetail id=tempad:knowledge_projector
+expect verb=rdetail id=tempad:knowledge_repository_upgrade
+expect verb=rdetail id=tempad:upgrades/knowledge_repository
+reject verb=rdetail .*done=0
+shell grep -hE "tempad" logs/debug.log | grep -iE "curios" | head -10
+look debug log drops data/tempad/curios but keeps data/curios/tags; the second boot (Curios, FTB Teams, WTHIT moved out) is its own boot: Done ( and no tempad ClassNotFound there
+## SQ-TP-19
+@group A
+@commands a bot puts a Tempad in the Curios belt slot and a chronon cell in a charm slot; `ztp ctx` (keys and worn look: CQ rows)
+@pass bracelet, belt and at least 3 charm slots; the belt Tempad is the one the keys use
+@fails `CuriosCompat` IMC slots and locator
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 398 48 422
+> fill -4 -60 404 44 -55 418 minecraft:air
+> pbot spawn t19a 4.5 -60 407.5 minecraft:overworld survival
+sleep 3
+> clear t19a
+> pbot pickup t19a off
+> pbot look t19a 0 0
+> kill @e[type=item,x=4,y=-60,z=410,distance=..30]
+> item replace entity t19a hotbar.0 with tempad:tempad
+> pbot inv t19a select 0
+> ztp setchr t19a 0 6000
+> item replace entity t19a hotbar.1 with tempad:chronon_cell
+> ztp curios t19a
+> ztp curio t19a belt 0 0
+> ztp ctx t19a
+> ztp curio t19a charm 0 1
+> ztp curios t19a
+waitlog \[ztp\] curios 20
+sleep 1
+expect \[ztp\] curios bracelet size [1-9]
+expect \[ztp\] curios belt size [1-9]\d* \[tempad:tempad
+expect \[ztp\] curios charm size ([3-9]|\d\d) \[tempad:chronon_cell
+expect \[ztp\] ctx tempad:curios\b
+> kill @e[type=tempad:timedoor]
+> pbot remove t19a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
+## SQ-TP-20
+@group A
+@commands bots A and B in one FTB Teams party, C outside; A's Screening Device used three times (public, FTB Teams, off); B and C list their locations each time
+@pass A is listed three times: to B and C on public, only to B on FTB Teams
+@fails `FTBTeamsCompat`
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 188 48 212
+> fill -4 -60 194 44 -55 208 minecraft:air
+> pbot spawn t20a 4.5 -60 197.5 minecraft:overworld survival
+> pbot spawn t20b 7.5 -60 197.5 minecraft:overworld survival
+> pbot spawn t20c 7.5 -60 197.5 minecraft:overworld survival
+sleep 3
+> clear t20a
+> clear t20b
+> clear t20c
+> pbot pickup t20a off
+> pbot look t20a 0 0
+> kill @e[type=item,x=4,y=-60,z=200,distance=..30]
+> item replace entity t20b hotbar.0 with tempad:tempad{installed_upgrades:{upgrades:["tempad:player_teleport"]}}
+> item replace entity t20c hotbar.0 with tempad:tempad{installed_upgrades:{upgrades:["tempad:player_teleport"]}}
+> ztp ftbparty t20a t20b
+waitlog \[ztp\] ftbparty 20
+> item replace entity t20a hotbar.0 with tempad:screening_device
+> pbot inv t20a select 0
+> pbot useitem t20a main
+sleep 1
+> ztp locs t20b
+waitlog \[ztp\] locs total 20
+> ztp locs t20c
+waitlog \[ztp\] locs total 20
+> pbot useitem t20a main
+sleep 1
+> ztp locs t20b
+waitlog \[ztp\] locs total 20
+> ztp locs t20c
+waitlog \[ztp\] locs total 20
+> pbot useitem t20a main
+sleep 1
+> ztp locs t20b
+waitlog \[ztp\] locs total 20
+> ztp locs t20c
+waitlog \[ztp\] locs total 20
+count \[ztp\] loc tempad:player \S+ "t20a" == 3
+> kill @e[type=tempad:timedoor]
+> pbot remove t20a
+> pbot remove t20b
+> pbot remove t20c
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
+## CQ-TP-10
+@group client
+@commands phase 4: use the Knowledge Projector: chapters, item pages, crafting grids, item links, scroll; GUI scale 1-4; install the Knowledge Repository upgrade and open its app; third person with Curios-worn Tempad, wallet, charms, bracelet (slim and wide skin)
+@pass LOOK: orange guide frame and pages as upstream (Location Card page has no grid: upstream bug); app opens the guide in the Tempad frame; worn items drawn at hip, chest and arm
+@fails `KnowledgeScreen`, `CuriosRenderer`
+@superseded hand check in feature_writeup/testing/user_checks.md
+## CQ-TP-11
+@group client
+@commands phase 4: look at a timedoor, marker, chronomark, projector with a card, booting metronome, workstation installing an upgrade, a chronon block; open WTHIT plugin config
+@pass WTHIT lines and bars as upstream Jade (closing time, target, owner, booting / installing %, chronon bar); six readable Tempad toggles
+@fails `WthitPlugin` / `WthitClientPlugin`, lang alias `config.waila.plugin_tempad.*`
+@superseded hand check in feature_writeup/testing/user_checks.md
+
+@@section 2
+@@title SQ-TP Tempad port: upstream bug fixes and whole-mod checks, 2026-11-07 ([immersive_portals.md](../immersive_portals.md) 2.1.1, TODO `gameplay/tnt-and-portal #9`, member notes `development/creativeCompat/members/tempad/PORT_NOTES.md` 6.12, 6.16.15)
+@@family server/jarsets/gameplay
+@@feature immersive_portals
+@@date 2026-11-07
+@@jars creativecompat tempad
+@@sources feature_writeup/immersive_portals.md
+@@code development/backportedTempad
+@@text
+@@text From 2026-11-07 23:01 Tempad is its own jar (`backportedTempad-3.0.4-ce-19.2-01.jar` in `mods/`, no longer nested in `creativecompat-1.0.0.jar`); rows not yet run target that jar. SQ-TP-40 (not run): full pack boots with both jars, `tempad` and `creativecompat` both listed, no duplicate-mod error; Common + Compat alone (no Tempad jar, no `tempad_upstream/`) boots clean (with CQ-CCB-03).
+@@text
+@@text Not run. Targets `creativecompat-1.0.0.jar` built 2026-11-07 10:31 (`backportedTempad-3.0.4-ce-19.2-01.jar` nested), which
+@@text holds the five fixes of TODO #9 plus two found while fixing them (the missing `intradimensional_all` key; array lang
+@@text lines that stopped 1.19.2 loading the rest of `tempad_static` lang). Same setup as SQ-TP-01 (donor jar in
+@@text `tempad_upstream/`, no `tempad-forge-*.jar`). Rows 21 to 25 / CQ-TP-12 to -14 check the fixes; 26 to 30 / CQ-TP-15 fill the
+@@text gaps left by the phase rows above, so SQ-TP-01..30 plus CQ-TP-01..15 cover the whole mod. A FAIL in rows 1 to 20 that
+@@text rows 21 to 25 also touch: check it against the fix first (door offsets, messages, momentum, markers, number boxes).
+@@text
+@@table
+## SQ-TP-21
+@group A
+@commands a docked Tempad on a south-facing pad, Portal Setup offsets 2 / 1 / -3, powered; restart with the power on; power off
+@pass the door stands at the turned offsets (x -2, y 1, z -3 saved), the Tempad pays for it, the same door is there after the restart and closes without power
+@fails `FloorPlacementSettings` / `VerticalPlacementSettings` TYPE writer; `WorkstationBE` offset read
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 128 48 152
+> fill -4 -60 134 44 -55 148 minecraft:air
+> pbot spawn t21a 4.5 -60 137.5 minecraft:overworld survival
+sleep 3
+> clear t21a
+> pbot pickup t21a off
+> pbot look t21a 0 0
+> kill @e[type=item,x=4,y=-60,z=140,distance=..30]
+> item replace entity t21a hotbar.0 with tempad:tempad
+> pbot inv t21a select 0
+> ztp setchr t21a 0 6000
+> ztp save t21a T21 far
+> tp t21a 4.5 -60 137.5 0 0
+> item replace entity t21a hotbar.0 with tempad:workstation
+> pbot inv t21a select 0
+> pbot use t21a 4 -61 140 up
+> item replace entity t21a hotbar.1 with tempad:tempad
+> pbot inv t21a select 1
+> ztp setchr t21a 1 6000
+> pbot use t21a 4 -60 140 up
+> pbot inv t21a select 3
+> pbot use t21a 5 -60 140 up
+> ztp portal t21a 2 1 -3 0 true tempad:default T21 far
+waitlog \[ztp\] portal sent 2 1 -3 0 true target [0-9a-f-]{30,} 20
+> ztp bchr 4 -60 140
+> setblock 4 -60 141 minecraft:redstone_block
+sleep 5
+> ztp doors
+> ztp bchr 4 -60 140
+> save-all flush
+sleep 3
+restart
+> say TP21 restarted
+> pbot spawn t21a 4.5 -60 137.5 minecraft:overworld survival
+sleep 5
+> ztp doors
+waitlog \[ztp\] doors total 20
+count \[ztp\] door minecraft:overworld .* place \{.*x:-2(\.0)?[df]?,y:1(\.0)?[df]?,z:-3(\.0)?[df]?\} == 2
+expect \[ztp\] bchr 4 -60 140 6000/
+expect \[ztp\] bchr 4 -60 140 [1-5]\d{3}/
+> setblock 4 -60 141 minecraft:air
+> cdevtest tickwarp 260
+waitlog verb=tickwarp end=done 30
+> ztp doors
+waitlog \[ztp\] doors total 0 20
+> kill @e[type=tempad:timedoor]
+> pbot remove t21a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
+## SQ-TP-22
+@family server/blocks/gameplay
+@group A
+@commands fixes 2 and 2b: `qrun.py toml` `tempad-common.toml` `allow_intradimensional_travel=false`, restart, Teleport to a same-dimension location; set it back, add a scratch datapack tag `data/tempad/tags/dimension_type/intradimensional_travel_not_supported.json` with `minecraft:overworld`, `/reload`, try again; set `allow_interdimensional_travel=false`, try a Nether location; give the scratch tag file to `leaving_not_supported` and then `entering_not_supported` and try the Nether location each time
+@pass no door opens in any of the five cases, chronons unchanged; latest.log has no exception; the message text is checked in CQ-TP-12
+@fails `TimedoorEntity.getTimedoor` gates; dimension-type tag folder name on 1.19.2
+@reviewed 2026-11-16
+@absent tempad:default (Tempad app / macro / location-provider ids, not registry entries)
+# needs the SQ-TP-04 locations and bot qa; toml edits are written in place (cat >), which Forge's config watcher sees (a sed -i rename it misses)
+> pbot spawn qa 0.5 -60 0.5 minecraft:overworld survival
+sleep 3
+> clear qa
+# judge-12, 2026-11-18: own location setup (the SQ-TP-04 saves live in another step's world)
+> forceload add -16 -16 48 16
+> execute in minecraft:the_nether run forceload add -16 -16 16 16
+> execute in minecraft:the_nether run fill -3 119 -3 3 119 3 minecraft:obsidian
+> execute in minecraft:the_nether run fill -3 120 -3 3 123 3 minecraft:air
+> item replace entity qa hotbar.0 with tempad:tempad
+> ztp setchr qa 0 6000
+> tp qa 30.5 -60 0.5 0 0
+> ztp save qa Far East
+> execute in minecraft:the_nether run tp qa 0.5 120 0.5 0 0
+sleep 2
+> ztp save qa Hell Spot
+> execute in minecraft:overworld run tp qa 0.5 -60 0.5 0 0
+sleep 2
+> kill @e[type=tempad:timedoor]
+shell f=config/tempad-common.toml; sed 's/^allow_intradimensional_travel = true/allow_intradimensional_travel = false/' $f > $f.new && cat $f.new > $f && rm $f.new; grep -E "^allow_" $f
+sleep 6
+> ztp setchr qa 0 6000
+> ztp open qa tempad:default Far East
+waitlog \[ztp\] open .*Far 20
+expect \[ztp\] open .*"Far East".* -> message ".*" key entity\.tempad\.timedoor\.fail\.intradimensional_all chronons 6000 -> 6000
+shell f=config/tempad-common.toml; sed 's/^allow_intradimensional_travel = false/allow_intradimensional_travel = true/; s/^allow_interdimensional_travel = true/allow_interdimensional_travel = false/' $f > $f.new && cat $f.new > $f && rm $f.new; grep -E "^allow_" $f
+sleep 6
+> ztp open qa tempad:default Hell Spot
+waitlog \[ztp\] open .*Hell 20
+expect \[ztp\] open .*"Hell Spot".* -> message ".*" key entity\.tempad\.timedoor\.fail\.interdimensional chronons 6000 -> 6000
+shell f=config/tempad-common.toml; sed 's/^allow_interdimensional_travel = false/allow_interdimensional_travel = true/' $f > $f.new && cat $f.new > $f && rm $f.new; grep -E "^allow_" $f; mkdir -p kubejs/data/tempad/tags/dimension_type; echo '{"replace":false,"values":["minecraft:overworld"]}' > kubejs/data/tempad/tags/dimension_type/intradimensional_travel_not_supported.json
+sleep 6
+> reload
+waitlog Added [0-9]+ recipes 60
+sleep 3
+> ztp open qa tempad:default Far East
+waitlog \[ztp\] open .*Far 20
+expect \[ztp\] open .*"Far East".* -> message ".*" key entity\.tempad\.timedoor\.fail\.intradimensional chronons 6000 -> 6000
+shell rm kubejs/data/tempad/tags/dimension_type/intradimensional_travel_not_supported.json; echo '{"replace":false,"values":["minecraft:overworld"]}' > kubejs/data/tempad/tags/dimension_type/leaving_not_supported.json
+> reload
+sleep 10
+> ztp open qa tempad:default Hell Spot
+waitlog \[ztp\] open .*Hell 20
+expect \[ztp\] open .*"Hell Spot".* -> message ".*" key entity\.tempad\.timedoor\.fail\.leaving chronons 6000 -> 6000
+shell rm kubejs/data/tempad/tags/dimension_type/leaving_not_supported.json; echo '{"replace":false,"values":["minecraft:the_nether"]}' > kubejs/data/tempad/tags/dimension_type/entering_not_supported.json
+> reload
+sleep 10
+> ztp open qa tempad:default Hell Spot
+waitlog \[ztp\] open .*Hell 20
+expect \[ztp\] open .*"Hell Spot".* -> message ".*" key entity\.tempad\.timedoor\.fail\.entering chronons 6000 -> 6000
+> ztp doors
+waitlog \[ztp\] doors total 20
+expect \[ztp\] doors total 0
+shell rm -rf kubejs/data/tempad; grep -hiE "exception" logs/latest.log | grep -ciE "tempad"; true
+> reload
+reject \[ztp\] (error|unknown subcommand)
+reject (?i)exception.*tempad
+look if the first two cases open a door (message none), the config watcher missed the in-place write: rerun them with the toml set before a boot (r1107tp a4 / a5)
+## SQ-TP-23
+@family server/player/gameplay
+@group A
+@commands an east-facing door to a location saved facing north; an item flies into it
+@pass the item leaves the exit door moving north
+@fails `TimedoorEntity.momentumRotation` sign or units; `forge/Teleports.teleportSameLevel`
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 428 48 452
+> fill -4 -60 434 44 -55 448 minecraft:air
+> pbot spawn t23a 4.5 -60 437.5 minecraft:overworld survival
+sleep 3
+> clear t23a
+> pbot pickup t23a off
+> pbot look t23a 0 0
+> kill @e[type=item,x=4,y=-60,z=440,distance=..30]
+> item replace entity t23a hotbar.0 with tempad:tempad
+> pbot inv t23a select 0
+> ztp setchr t23a 0 6000
+> tp t23a 30.5 -60 440.5 180 0
+> ztp save t23a T23 north
+> tp t23a 4.5 -60 440.5 -90 0
+sleep 1
+> pbot look t23a -90 0
+> ztp open t23a tempad:default T23 north
+waitlog \[ztp\] open .* -> message none 20
+sleep 1
+> ztp doors
+> summon minecraft:item 5.9 -59.5 440.5 {Item:{id:"minecraft:diamond",Count:1b},PickupDelay:32767,NoGravity:1b,Motion:[0.4d,0.0d,0.0d],Tags:["tp23"]}
+sleep 2
+> data get entity @e[tag=tp23,limit=1] Pos
+sleep 1
+expect has the following entity data: \[(2[5-9]|3[0-6])\.\d+d, -\d+\.\d+d, 4[234]\d\.\d+d\]
+look the item came out beside x 30 and went on north (z below the exit door's z in the second `door` line), not south or east
+> kill @e[type=tempad:timedoor]
+> pbot remove t23a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
+## SQ-TP-24
+@group A
+@commands fix 4: place a Timedoor Marker, name it, write a card from it; break it in survival and re-place the dropped item 20 blocks away; use the card; `/save-all`, read `world/data/tempad_anchor_points.dat` (python `nbtlib`, or `/zq` if a reader exists); do the same with a Chronomark; then middle-click copy a standing marker in creative and place the copy
+@pass card opens a door to the new place; the anchor file holds one entry per standing marker, under the id the card holds, and no entry for the old place; the copied marker gets its own id and the first card still points at the original
+@fails `SpatialAnchorItem.adoptStoredId`; Forge's snapshot capture defers `onPlace` until after `updateCustomBlockEntityTag`, both orders must end with the stored id
+@superseded checked in SQ-TP-37
+
+## SQ-TP-25
+@group A
+@commands fix 4 restart check: after SQ-TP-24, restart; open Teleport (markers section) and use the card again; break the re-placed marker and `/save-all`
+@pass marker listed once under its name; card works after the restart; after breaking, the anchor file has no entry for it
+@fails `AbstractMarkerBlock.onRemove`, `AnchorPointsData` save / load
+@superseded checked in SQ-TP-37
+
+## SQ-TP-26
+@family server/player/gameplay
+@group A
+@commands a stack of 64 items and a minecart go through one same-dimension door
+@pass both arrive whole, none is doubled
+@fails linked portal (`tryInitReceivingPortal`, `LinkedPortalId`), `canTeleport`, cross-level entity copy
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 458 48 482
+> fill -4 -60 464 44 -55 478 minecraft:air
+> pbot spawn t26a 4.5 -60 467.5 minecraft:overworld survival
+sleep 3
+> clear t26a
+> pbot pickup t26a off
+> pbot look t26a 0 0
+> kill @e[type=item,x=4,y=-60,z=470,distance=..30]
+> item replace entity t26a hotbar.0 with tempad:tempad
+> pbot inv t26a select 0
+> ztp setchr t26a 0 6000
+> tp t26a 30.5 -60 470.5 180 0
+> ztp save t26a T26 far
+> tp t26a 4.5 -60 470.5 -90 0
+sleep 1
+> pbot look t26a -90 0
+> ztp open t26a tempad:default T26 far
+waitlog \[ztp\] open .* -> message none 20
+sleep 1
+> summon minecraft:item 5.9 -59.5 470.5 {Item:{id:"minecraft:cobblestone",Count:64b},PickupDelay:32767,NoGravity:1b,Motion:[0.4d,0.0d,0.0d],Tags:["tp26"]}
+> summon minecraft:minecart 5.9 -59.5 470.5 {NoGravity:1b,Motion:[0.6d,0.0d,0.0d],Tags:["tp26"]}
+sleep 3
+> cdevtest entities 30 -60 470 12 type=minecraft:item nbt
+> execute if entity @e[tag=tp26,type=minecraft:item,x=30,y=-60,z=470,distance=..14] run say TP26 item there
+> execute if entity @e[tag=tp26,type=minecraft:minecart,x=30,y=-60,z=470,distance=..14] run say TP26 cart there
+> execute as @e[tag=tp26] run say TP26 one
+sleep 1
+expect TP26 item there
+expect TP26 cart there
+count TP26 one == 2
+expect verb=entities .*Count:64b
+> kill @e[tag=tp26]
+> kill @e[type=tempad:timedoor]
+> pbot remove t26a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
+## SQ-TP-27
+@family server/data/gameplay
+@group A
+@commands whole mod: `/cdevtest rdetail tempad:` (every `tempad:` recipe); `/give` every `tempad:` item; check the creative tab; `allow_location_saving=false`, restart, open New Location
+@pass every recipe loads, none with a missing tag; every item has a name (no `item.tempad.` key in a hover on the client, CQ-TP-15); with saving off the New Location app is gone from the app bar (and its hotkey opens nothing)
+@fails translator tag maps; `CommonConfig.allowLocationSaving` gate in `ModApps` / `NewLocationApp`
+@reviewed 2026-11-16
+@absent tempad:new_location (Tempad app / macro / location-provider ids, not registry entries)
+> pbot spawn qa 0 -60 0 minecraft:overworld creative
+sleep 3
+> cdevtest rdetail tempad: max=500
+waitlog verb=rdetail (done=1|error=) 60
+reject verb=rdetail .*done=0
+# judge-12, 2026-11-18: blank cells of a shaped recipe print 'empty' (timedoor_projector, chronon_generator); parse errors are the shell count
+> give qa tempad:location_card
+> give qa tempad:card_wallet
+> give qa tempad:time_steel
+> give qa tempad:knowledge_projector
+> give qa tempad:new_location_upgrade
+> give qa tempad:player_teleport_upgrade
+> give qa tempad:knowledge_repository_upgrade
+> give qa tempad:timedoor_projector
+> give qa tempad:timedoor_marker
+> give qa tempad:chronon_cell
+> give qa tempad:chronon_generator
+> give qa tempad:location_broadcaster
+> give qa tempad:tempad
+> give qa tempad:chronomark
+> give qa tempad:chronon_battery
+> give qa tempad:chronometer
+> give qa tempad:time_twister
+> give qa tempad:workstation
+> give qa tempad:metronome
+> give qa tempad:screening_device
+> give qa tempad:creative_chronometer
+count Gave 1 +\[ >= 21
+reject Unknown item 'tempad:
+> cdevtest reg item ^tempad:
+waitlog verb=reg kind=item regex=\S+ n= 20
+shell grep -hcE "Error parsing recipe.*tempad|Couldn't load .*tempad" logs/latest.log; grep -hE "verb=reg kind=item regex=\S+ n=" logs/latest.log | tail -1
+> pbot remove qa
+> pbot spawn qa 0.5 -60 0.5 minecraft:overworld survival
+sleep 3
+> clear qa
+> item replace entity qa hotbar.0 with tempad:tempad
+shell f=config/tempad-common.toml; sed 's/^allow_location_saving = true/allow_location_saving = false/' $f > $f.new && cat $f.new > $f && rm $f.new; grep -E "^allow_location_saving" $f
+sleep 6
+> ztp apps qa
+waitlog \[ztp\] apps 20
+expect \[ztp\] apps tempad:settings tempad:teleport$
+> ztp openapp qa tempad:new_location
+> ztp menu qa
+waitlog \[ztp\] menu 20
+expect \[ztp\] menu none\(inventory\)
+shell f=config/tempad-common.toml; sed 's/^allow_location_saving = false/allow_location_saving = true/' $f > $f.new && cat $f.new > $f && rm $f.new
+reject \[ztp\] (error|unknown subcommand)
+look shell: 0 recipe parse errors; reg n= equals the 21 given items plus any block-only ids; a give count under 21 names a missing item; if apps still lists tempad:new_location the watcher missed the write: set allow_location_saving = false before a boot (r1107tp a4)
+## SQ-TP-28
+@family server/blocks/gameplay
+@group A
+@commands whole mod: Chronon Cell, Battery and Creative Chronometer: carry a generator with an empty cell, then the charged cell (and a battery) with an empty Tempad; carry the Creative Chronometer and open 5 doors; add `tempad:tempad` to a scratch `tempad:auto_charge_blacklist` tag, `/reload`, carry it with a charged cell
+@pass the cell fills from the generator, then the Tempad fills from the cell / battery (cell drains); Creative Chronometer doors cost nothing and the bar shows infinite; the blacklisted Tempad stays empty
+@fails `ChrononItem.isChargable` / `ChrononHandler.move` inventory tick
+@reviewed 2026-11-16
+@absent tempad:default (Tempad app / macro / location-provider ids, not registry entries)
+# needs the SQ-TP-04 locations; bot qa
+> pbot spawn qa 0.5 -60 0.5 minecraft:overworld survival
+sleep 3
+# judge-12, 2026-11-18: own location setup (the SQ-TP-04 saves live in another step's world)
+> forceload add -16 -16 48 16
+> item replace entity qa hotbar.0 with tempad:tempad
+> ztp setchr qa 0 6000
+> tp qa 30.5 -60 0.5 0 0
+> ztp save qa Far East
+> tp qa 0.5 -60 0.5 0 0
+> kill @e[type=tempad:timedoor]
+> clear qa
+> item replace entity qa hotbar.1 with tempad:chronon_generator
+> item replace entity qa hotbar.2 with tempad:chronon_cell
+> ztp setchr qa 2 0
+> ztp chr qa
+waitlog \[ztp\] chr end 20
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done ticks=2400 120
+> ztp chr qa
+waitlog \[ztp\] chr end 20
+expect \[ztp\] chr slot 2 tempad:chronon_cell 0/
+expect \[ztp\] chr slot 2 tempad:chronon_cell [1-9]\d*/
+> clear qa
+> item replace entity qa hotbar.0 with tempad:tempad
+> item replace entity qa hotbar.2 with tempad:chronon_cell
+> item replace entity qa hotbar.3 with tempad:chronon_battery
+> ztp setchr qa 0 0
+> ztp setchr qa 2 2000
+> ztp setchr qa 3 2000
+> ztp chr qa
+waitlog \[ztp\] chr end 20
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done ticks=200 30
+> ztp chr qa
+waitlog \[ztp\] chr end 20
+expect \[ztp\] chr slot 0 tempad:tempad [1-9]\d*/
+> clear qa
+> item replace entity qa hotbar.0 with tempad:tempad
+> item replace entity qa hotbar.1 with tempad:creative_chronometer
+> ztp setchr qa 0 0
+repeat 5
+> kill @e[type=tempad:timedoor]
+> ztp open qa tempad:default Far East
+end
+sleep 1
+count \[ztp\] open .*"Far East".* -> message none >= 5
+> kill @e[type=tempad:timedoor]
+shell mkdir -p kubejs/data/tempad/tags/items; echo '{"replace":false,"values":["tempad:tempad"]}' > kubejs/data/tempad/tags/items/auto_charge_blacklist.json
+> reload
+waitlog Added [0-9]+ recipes 60
+> clear qa
+> item replace entity qa hotbar.0 with tempad:tempad
+> item replace entity qa hotbar.2 with tempad:chronon_cell
+> ztp setchr qa 0 0
+> ztp setchr qa 2 2000
+> cdevtest tickwarp 220
+waitlog verb=tickwarp end=done ticks=220 30
+> ztp chr qa
+waitlog \[ztp\] chr end 20
+shell rm -rf kubejs/data/tempad/tags/items
+> reload
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+look chr reads in order: cell 0 then rising with the generator; Tempad rose from the cell and battery (cell and battery drained); the 5 creative-chronometer doors opened with chronons 0 -> 0 (no cost); last read: blacklisted Tempad stays 0 while the cell keeps 2000
+## SQ-TP-29
+@group dedicated
+@commands whole mod, all four phases on a dedicated server with Curios, FTB Teams and WTHIT: join with a client; run SQ-TP-04, -09, -13, -16, -19 once each from the client; a second client joins and sees the doors
+@pass server reaches `Done (`, no client-class or `NoClassDefFoundError` in the server log; both clients see doors, markers, WTHIT lines; no disconnects on any tempad packet
+@fails client-only class reached from common code; packet ids (registration order in `ModNetworking`)
+@superseded the joined-client check is SQ-TP-17; the flows it repeats have their own rows
+
+## SQ-TP-30 | changed config numbers (server half; ConfigSyncPacket to a client is CQ)
+@group A
+@commands whole mod: run the phase rows that use `tempad-common.toml` numbers with changed values (`qrun.py toml` in `tempad-common.toml`: `[timedoor] cost_per_door=10`, `[timedoor] time_in_world=100`, `[tempad] capacity=2000`); restart
+@pass door cost, door life (5 s) and Tempad capacity follow the toml; the client shows the same values (ConfigSyncPacket)
+@fails `CommonConfig` key names against upstream's; sync packet
+@from batches/r1107tp/a3.qb
+@reviewed 2026-11-16
+@absent tempad:default (Tempad app / macro / location-provider ids, not registry entries)
+# r1201d s05 judge (BF-FIX): the row had no setup (no toml edit, restart, bot qa, Tempad or saved location): every ztp call hit a null player. Setup as SQ-TP-04 / SQ-TP-06; defaults restored at the end for the rows after it
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/tempad-common.toml timedoor cost_per_door 10
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/tempad-common.toml timedoor time_in_world 100
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/tempad-common.toml tempad capacity 2000
+restart
+bootexpect Done \(
+> forceload add -16 -16 48 16
+> pbot spawn qa 0.5 -60 0.5 minecraft:overworld survival
+sleep 3
+> clear qa
+> item replace entity qa hotbar.0 with tempad:tempad
+> tp qa 30.5 -60 0.5 0 0
+sleep 2
+> ztp save qa Far East
+> tp qa 0.5 -60 0.5 0 0
+sleep 2
+> ztp setchr qa 0 6000
+waitlog \[ztp\] setchr 20
+expect \[ztp\] setchr slot 0 tempad:tempad inserted 2000 now 2000
+> ztp locs qa
+> kill @e[type=tempad:timedoor]
+> ztp open qa tempad:default Far East
+waitlog \[ztp\] open 20
+expect chronons 2000 -> 1990
+> ztp doors
+waitlog \[ztp\] doors total 20
+expect \[ztp\] door minecraft:overworld 0\.50 -60\.00 3\.50 .* age \d+ closing \d+ .*original true
+> cdevtest tickwarp 120
+waitlog verb=tickwarp end=done 30
+> ztp doors
+waitlog \[ztp\] doors total 20
+expect \[ztp\] doors total 0
+reject \[ztp\] error
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/tempad-common.toml timedoor cost_per_door 1000
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/tempad-common.toml timedoor time_in_world 200
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/tempad-common.toml tempad capacity 6000
+restart
+
+## CQ-TP-12
+@group client
+@commands fixes 2 and 2b: repeat SQ-TP-22's five cases from a client; also save a location (New Location, Done) and open Teleport to a player you cannot see
+@pass the action bar shows "Error: Traveling within this dimension is not allowed" (tag case), "Error: Traveling within dimensions is not allowed" (config case), and the interdimensional, leaving and entering texts; "location saved" text shows; no line shows a raw `entity.tempad.` or `location.tempad.` key; client latest.log has no `Skipped language file` for `tempad`
+@fails `UpstreamTranslator.flattenRichLang`; `TimedoorEntity` key constants
+@superseded hand check in feature_writeup/testing/user_checks.md
+
+## CQ-TP-13
+@group client
+@commands fix 3: sprint-jump into a same-dimension door whose target was saved facing a different way (90 and 180 degrees off); walk in slowly; fly in (creative)
+@pass you come out moving along the exit facing at about the speed you went in; never stopped dead, never thrown backwards; walking in slowly is smooth
+@fails `ClientPacketHandler.rotatePlayerMomentum`; packet arriving before the position packet
+@superseded hand check in feature_writeup/testing/user_checks.md
+
+## CQ-TP-14
+@group client
+@commands fix 5: launch the client with `-Duser.language=de -Duser.country=DE` (comma decimal); open Portal Setup with offsets -2.5 / 0.25 / 1; edit each box (delete a digit, type "-", type "1.5"); close and reopen; then launch with the normal locale and check the same
+@pass boxes show `-2.5`, `0.25`, `1` (dot, no grouping) and accept edits; values kept on reopen; same under both locales
+@fails `TempadUI.formatNumber` / `numberInput` filter
+@superseded hand check in feature_writeup/testing/user_checks.md
+
+## CQ-TP-15
+@group client
+@commands whole mod lang sweep: hover every `tempad:` item in JEI, open each app and screen, look at each block with WTHIT, trigger each message in SQ-TP-04, -12, -13, -16; change the language to Czech, then Turkish, and repeat a few
+@pass no raw `tempad.` / `tempad_static.` keys anywhere in English; Czech and Turkish lines show where upstream has them
+@fails lang files skipped (client log `Skipped language file`), `flattenRichLang`, the WTHIT alias
+@superseded hand check in feature_writeup/testing/user_checks.md
+
+@@section 3
+@@title SQ-TP Tempad port: loot tables, marker anchor id, creative workstation break, 2026-11-07 ([immersive_portals.md](../immersive_portals.md) 2.1.1, TODO `gameplay/tnt-and-portal #10`, `#11`, `#12`, findings in [scratch_run_2026-11-07.md](scratch_run_2026-11-07.md) 1)
+@@family server/player/gameplay
+@@feature immersive_portals
+@@date 2026-11-07
+@@jars creativecompat tempad
+@@sources feature_writeup/immersive_portals.md feature_writeup/testing/scratch_run_2026-11-07.md
+@@code development/backportedTempad
+@@text
+@@text Not run. Targets `creativecompat-1.0.0.jar` built 2026-11-07 12:01 (build/libs, not in `mods/`; prep_srv.sh swaps it in).
+@@text Same setup as SQ-TP-01 (donor in `tempad_upstream/`, Immersive Portals / Portal Gun / Portal Gels / loadingscreentips
+@@text left out). Copy `tools/scratch_query/ztp_probe.js` into `srv/kubejs/server_scripts/zz_ztp_probe.js`; one bot `qa`
+@@text (perfBot, survival unless a row says otherwise). **No scratch loot tables in `srv/kubejs/data/tempad/`** (r1107tp's
+@@text workaround): the rows check the jar's own tables. Drops scatter: `/ztp pickup qa 24`, `kill @e[type=item]` before each
+@@text break. Then rerun the break steps of SQ-TP-08, -13, -14, -15 and all of SQ-TP-24, -25 on this jar.
+@@text
+@@table
+## SQ-TP-31
+@family server/data/gameplay
+@group A
+@commands #10 loot tables load: boot; `grep "Tempad upstream data dropped" logs/debug.log`; `/loot spawn 0 -59 10 loot tempad:blocks/<x>` for workstation, timedoor_marker, chronomark, metronome, timedoor_projector; `kill @e[type=item]`
+@pass debug.log names no `loot_table` file (only the NeoForge loot modifier list, the two curios files, advancements); each `/loot spawn` "Dropped 1" of that block; no `Couldn't parse loot table tempad` in latest.log
+@fails `UpstreamTranslator.NON_REGISTRY_KEYS` (`random_sequence`); the loot_table -> loot_tables path rename
+@reviewed 2026-11-16
+bootexpect Done \(
+shell grep -h "Tempad upstream data dropped" logs/debug.log | head -5; grep -h "Tempad upstream data dropped" logs/debug.log | grep -c "loot_table"; true
+> forceload add -16 -16 16 16
+> kill @e[type=minecraft:item]
+> loot spawn 0 -59 10 loot tempad:blocks/workstation
+> loot spawn 0 -59 10 loot tempad:blocks/timedoor_marker
+> loot spawn 0 -59 10 loot tempad:blocks/chronomark
+> loot spawn 0 -59 10 loot tempad:blocks/metronome
+> loot spawn 0 -59 10 loot tempad:blocks/timedoor_projector
+sleep 1
+> cdevtest items 0 -59 10 3
+count Dropped 1\b == 5
+expect verb=items items=\S*tempad:workstation:1\b
+expect verb=items items=\S*tempad:timedoor_marker:1\b
+expect verb=items items=\S*tempad:chronomark:1\b
+expect verb=items items=\S*tempad:metronome:1\b
+expect verb=items items=\S*tempad:timedoor_projector:1\b
+bootreject Couldn't parse loot table tempad
+reject verb=\S+ .*done=0
+look shell: the dropped-data line names no loot_table file (second number 0)
+## SQ-TP-32
+@group A
+@commands a bot places a marker, a chronomark, a metronome and a projector (named, 1500 chronons), breaks each in survival; then TNT beside a marker (workstation: SQ-TP-08)
+@pass exactly one item per block; marker and chronomark keep name and anchor id, the projector its chronons
+@fails `getDrops` overrides adding to the now-loaded table (`WorkstationBlock`, `AbstractMarkerBlock`, `MetronomeBlock`, `RudimentaryTempadBlock`); a tool requirement (`needs_iron_tool` tag) if bare hand drops nothing
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 488 48 512
+> fill -4 -60 494 44 -55 508 minecraft:air
+> pbot spawn t32a 4.5 -60 497.5 minecraft:overworld survival
+sleep 3
+> clear t32a
+> pbot pickup t32a off
+> pbot look t32a 0 0
+> kill @e[type=item,x=4,y=-60,z=500,distance=..30]
+> pbot sneak t32a on
+> item replace entity t32a hotbar.0 with tempad:timedoor_marker
+> pbot inv t32a select 0
+> pbot use t32a 3 -61 500 up
+> item replace entity t32a hotbar.0 with tempad:chronomark
+> pbot inv t32a select 0
+> pbot use t32a 4 -61 500 up
+> item replace entity t32a hotbar.0 with tempad:metronome
+> pbot inv t32a select 0
+> pbot use t32a 5 -61 500 up
+> item replace entity t32a hotbar.0 with tempad:timedoor_projector
+> pbot inv t32a select 0
+> pbot use t32a 6 -61 500 up
+> pbot sneak t32a off
+> ztp markerui t32a 3 -60 500 true false T32M
+> ztp chronoui t32a 4 -60 500 tempad:public false 1 45 T32C
+> ztp bchr 6 -60 500 1500
+> kill @e[type=item,x=4,y=-60,z=500,distance=..30]
+> ztp break t32a 3 -60 500
+> ztp break t32a 4 -60 500
+> ztp break t32a 5 -60 500
+> ztp break t32a 6 -60 500
+sleep 1
+> cdevtest entities 4 -60 500 24 type=minecraft:item nbt
+> cdevtest items 4 -60 500 24
+expect verb=items items=tempad:chronomark:1,tempad:metronome:1,tempad:timedoor_marker:1,tempad:timedoor_projector:1 stacks=4
+count verb=entities .*anchor_id == 2
+expect verb=entities .*T32M
+expect verb=entities .*1500
+> item replace entity t32a hotbar.0 with tempad:timedoor_marker
+> pbot inv t32a select 0
+> pbot sneak t32a on
+> pbot use t32a 4 -61 500 up
+> pbot sneak t32a off
+> summon minecraft:tnt 5 -60 500 {Fuse:1}
+sleep 2
+> say TP32 tnt
+> cdevtest items 4 -60 500 24
+look after `TP32 tnt` at most one marker item (an explosion may destroy it)
+> kill @e[type=tempad:timedoor]
+> pbot remove t32a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
+## SQ-TP-33
+@group A
+@commands #10 terminal half and explosions: place a workstation with a docked Tempad, break the terminal half in survival; place a marker (also a chronomark or projector), `summon tnt` beside it with `Fuse:1` (workstation and metronome resist 1200: TNT cannot break them, as upstream)
+@pass terminal break: pad and terminal gone, one workstation and the Tempad dropped; TNT: the blocks drop their item (`survives_explosion` condition rolls), no duplicate workstation from the terminal
+@fails `WorkstationChildBlock.playerWillDestroy` (destroyBlock on the pad); explosion path calls getDrops of both halves
+@superseded the terminal break is checked in SQ-TP-08, the TNT drop in SQ-TP-32
+
+## SQ-TP-34
+@group A
+@commands #12 creative breaks: `gamemode creative qa`; place a workstation, dock a Tempad, `/ztp break qa` the pad; repeat breaking the terminal; repeat with the workstation powered (door open)
+@pass both halves gone, **no item entities** (`execute if entity @e[type=item,distance=..30]` count 0), no ghost terminal (`/ztp blocks`); powered case: the door closes; latest.log has no exception
+@fails `WorkstationBlock.playerWillDestroy` flags (UPDATE_KNOWN_SHAPE); a terminal left standing = the shape update was needed to clear something else
+@superseded checked in SQ-TP-08 (creative breaks)
+
+## SQ-TP-35
+@group A
+@commands #12 survival unchanged: survival break of the pad and of the terminal, each with a docked Tempad and the workstation powered; then place a block in the terminal's spot and check placement still refused
+@pass one workstation + the Tempad each time; open door closes; placement rule unchanged
+@fails the flag change must only touch the creative branch
+@superseded checked in SQ-TP-08 (survival breaks, refused placement)
+
+## SQ-TP-36
+@group A
+@commands #11 anchor id across a restart: place a Timedoor Marker and a Chronomark, name them, write a card from each (blank card use on the block); `/data get block` both; `/save-all`, restart; `/data get block` again, `/ztp anchors`, `/ztp locs qa`
+@pass before and after: `anchor_id` holds the UUID the card's `portal_target.id` holds, `id` is the type id; anchors file one entry per marker; both listed under markers
+@fails `AbstractMarkerBe` ID = `anchor_id`, `parseUuid` on load
+@superseded checked in SQ-TP-37
+
+## SQ-TP-37
+@family server/jarsets/gameplay
+@group A
+@commands a named Timedoor Marker; restart; a bot breaks it, picks it up and places it 16 blocks away; `ztp anchors` after each step
+@pass the anchor id survives the restart, its entry goes with the break and comes back at the new place
+@fails `AbstractMarkerBlock.onRemove` (needs `marker.id`); `getDrops` `setAnchorId`; `SpatialAnchorItem.adoptStoredId`
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 518 48 542
+> fill -4 -60 524 44 -55 538 minecraft:air
+> pbot spawn t37a 4.5 -60 527.5 minecraft:overworld survival
+sleep 3
+> clear t37a
+> pbot pickup t37a off
+> pbot look t37a 0 0
+> kill @e[type=item,x=4,y=-60,z=530,distance=..30]
+> pbot sneak t37a on
+> item replace entity t37a hotbar.0 with tempad:timedoor_marker
+> pbot inv t37a select 0
+> pbot use t37a 4 -61 530 up
+> pbot sneak t37a off
+> ztp markerui t37a 4 -60 530 true false T37M
+> cdevtest be 4 -60 530
+sleep 1
+capture T37ID verb=be .*anchor_id:\W*([0-9a-f]{8}-[0-9a-f-]{27})
+> save-all flush
+sleep 3
+restart
+> pbot spawn t37a 4.5 -60 527.5 minecraft:overworld survival
+sleep 3
+> ztp anchors
+waitlog \[ztp\] anchor {T37ID} 20
+> kill @e[type=item,x=4,y=-60,z=530,distance=..30]
+> clear t37a
+> ztp break t37a 4 -60 530
+sleep 1
+> say TP37 broken
+> ztp anchors
+waitlog \[ztp\] anchors total 20
+> ztp pickup t37a 24
+> pbot inv t37a get
+sleep 1
+capture T37S verb=pbot\.inv bot=t37a slot=(\d+) item="?tempad:timedoor_marker\*1\{.*anchor_id
+> tp t37a 20.5 -60 527.5 0 0
+> pbot inv t37a select {T37S}
+> pbot sneak t37a on
+> pbot use t37a 20 -61 530 up
+> pbot sneak t37a off
+> ztp anchors
+waitlog \[ztp\] anchor {T37ID} .*x=20 20
+look between `TP37 broken` and the re-place no anchor line holds the marker's id
+> kill @e[type=tempad:timedoor]
+> pbot remove t37a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
+## SQ-TP-38
+@group A
+@commands #11 chunk reload without a restart: marker at 300 0 300 (forceload, place, name, card); `forceload remove`, move every player 500 blocks away for 30 s, come back; break it
+@pass as SQ-TP-37: entry removed, drop keeps `anchor_id`
+@fails same as SQ-TP-37 (load runs on every chunk load)
+@superseded the same load path as the restart in SQ-TP-37
+
+## SQ-TP-39
+@group A
+@commands a standing marker; an op bot places a marker item that carries its `anchor_id` in BlockEntityTag
+@pass the copy gets its own id, the standing marker keeps its own; `ztp anchors` lists both
+@fails `SpatialAnchorItem.updateCustomBlockEntityTag` keeps the id chosen before the vanilla BlockEntityTag load
+@client false
+@phase server
+@absent tempad:default (Tempad location-provider id, not a registry entry)
+@reviewed 2026-12-04
+> forceload add -16 548 48 572
+> fill -4 -60 554 44 -55 568 minecraft:air
+> pbot spawn t39a 4.5 -60 557.5 minecraft:overworld survival
+sleep 3
+> clear t39a
+> pbot pickup t39a off
+> pbot look t39a 0 0
+> kill @e[type=item,x=4,y=-60,z=560,distance=..30]
+> pbot sneak t39a on
+> item replace entity t39a hotbar.0 with tempad:timedoor_marker
+> pbot inv t39a select 0
+> pbot use t39a 4 -61 560 up
+> cdevtest be 4 -60 560
+sleep 1
+capture T39ID verb=be .*anchor_id:\W*([0-9a-f]{8}-[0-9a-f-]{27})
+> op t39a
+> item replace entity t39a hotbar.0 with tempad:timedoor_marker{BlockEntityTag:{anchor_id:"{T39ID}"}}
+> pbot use t39a 6 -61 560 up
+> cdevtest be 6 -60 560
+sleep 1
+capture T39B verb=be .*anchor_id:\W*([0-9a-f]{8}-[0-9a-f-]{27})
+> deop t39a
+> pbot sneak t39a off
+> ztp anchors
+waitlog \[ztp\] anchors total 20
+shell [ "{T39ID}" != "{T39B}" ]
+waitlog \[ztp\] anchor {T39ID} .*x=4 5
+waitlog \[ztp\] anchor {T39B} .*x=6 5
+> kill @e[type=tempad:timedoor]
+> pbot remove t39a
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+
+## SQ-TP-41 | the Tempad macro (item use path) opens a door and starts the 40-tick cooldown; a second use during it opens nothing
+@family server/blocks/gameplay
+@group A
+@commands Bot with a Tempad and 6000 chronons saves a location, pins it, sets the pinned-location macro; `/ztp macro` twice at once, then again after 45 ticks
+@pass first macro: a door to the pinned location (a linked pair of timedoor entities, one with original true and one with false: `doors total 2`), `[ztp] cd true`; second macro at once: still `doors total 2`; after the cooldown: a second door (API opens through `/ztp open` also start the cooldown, owner ruling 2026-11-18, SQ-TP-04)
+@fails no cooldown: the macro path does not call the item cooldown (`UseMacroPacket` handler); a second door at once: the cooldown is not checked
+@reviewed 2026-11-22
+@absent tempad:default tempad:teleport tempad:pinned_location (Tempad app and macro ids, not registry entries: ModApps / macro ids)
+# owner ruling 6 reversed (2026-11-18): both paths start the cooldown; this row checks the macro path (the item-use path a player's shift-use takes)
+> forceload add -16 -16 48 16
+> pbot spawn t40 0.5 -60 4.5 minecraft:overworld survival
+sleep 3
+> clear t40
+> item replace entity t40 hotbar.0 with tempad:tempad
+> ztp setchr t40 0 6000
+> tp t40 30.5 -60 4.5 0 0
+> ztp save t40 Cool Spot
+> tp t40 0.5 -60 4.5 0 0
+sleep 2
+> ztp pin t40 tempad:default Cool Spot
+# judge-8 2026-11-21: the pinned-location macro id is tempad:default (ModMacros.TELEPORT_TO_PINNED)
+> ztp settings t40 tempad:teleport tempad:default
+> kill @e[type=tempad:timedoor]
+sleep 2
+# r1121b batch fault (judge-4): at pace 2 each reply came 2 s (40 ticks) after the macro, so the cooldown had run out; send macro, cd, macro, doors in one tick. One macro opens a linked pair (original true and false), so one use = doors total 2
+pace 0
+> ztp macro t40
+> ztp cd t40
+> ztp macro t40
+> ztp doors
+pace 2
+waitlog \[ztp\] doors total 20
+expect \[ztp\] cd true
+expect \[ztp\] doors total 2\b
+> cdevtest tickwarp 45
+waitlog verb=tickwarp end=done 30
+> kill @e[type=tempad:timedoor]
+> ztp macro t40
+> ztp doors
+count \[ztp\] door minecraft:overworld .* target minecraft:overworld \(30\.5, -60\.0, 4\.5\) >= 2
+> kill @e[type=tempad:timedoor]
+> pbot remove t40
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+look the macro reply lines; the pinned id in the settings reply
+## CQ-TP-16
+@group client
+@commands #11 / #12 from a client: creative ctrl + middle-click a named marker and place the copy; break a docked workstation pad in creative; WTHIT on a marker after a relog (shift for id)
+@pass copy gets its own id (WTHIT shift line differs from the original's); no drops from the creative break; WTHIT shows the id, not blank, after the relog
+@fails `WthitPlugin` reading `marker.id`; client-side `adoptStoredId` branch
+@superseded hand check in feature_writeup/testing/user_checks.md
+
+@@section 4
+@@title SQ-TP Tempad fixes: chronometers, timeline time, marker screen, 2026-11-18 ([plan_bugfix_1117.md](../plan_bugfix_1117.md) A4 to A6, TODO `gameplay/tnt-and-portal #29`, `#31`)
+@@family server/blocks/gameplay
+@@feature immersive_portals
+@@date 2026-11-18
+@@jars tempad
+@@sources development/backportedTempad/PORT_NOTES.md
+@@code development/backportedTempad/src/main/java/earth/terrarium/tempad/common/items development/backportedTempad/src/main/java/earth/terrarium/tempad/common/data development/backportedTempad/src/main/java/earth/terrarium/tempad/common/registries development/backportedTempad/src/main/java/earth/terrarium/tempad/common/config development/backportedTempad/src/main/java/earth/terrarium/tempad/common/utils
+@@text
+@@text Same setup as section 3 (donor in `tempad_upstream/`, `ztp_probe.js` copied in, bot `qa`).
+@@text
+@@table
+## SQ-TP-42 | two chronometers charge the Tempad: the first one found charges, the second is ignored (A4)
+@reviewed 2026-11-26
+@group A
+@commands Bot `t42` with a Tempad at 0 chronons in hotbar 0 and two chronometers at 0 in hotbar 1 and 2; `cdevtest tickwarp 2400`; `/ztp chr t42`
+@pass the Tempad has chronons after the warp (it was 0 with two chronometers before the fix); the hotbar 2 chronometer still holds 0 (ignored, and `auto_charge_blacklist` keeps it from being charged)
+@fails Tempad still 0: `ChronometerItem.isClashing` still stops both (each sees the other in `tempad:chronon_generators`); hotbar 2 above 0: the second chronometer charges itself (first-found check wrong) or is charged by the first (tag missing from the donor)
+> pbot spawn t42 0.5 -60 0.5 minecraft:overworld survival
+sleep 3
+> clear t42
+> item replace entity t42 hotbar.0 with tempad:tempad
+> item replace entity t42 hotbar.1 with tempad:chronometer
+> item replace entity t42 hotbar.2 with tempad:chronometer
+> ztp setchr t42 0 0
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done ticks=2400 120
+> ztp chr t42
+waitlog \[ztp\] chr end 20
+expect \[ztp\] chr slot 0 tempad:tempad [1-9]\d*/
+# judge-8 2026-11-21: chronometer capacity 0 (no chronon store, nothing to read); one generator at generation_rate 36 gives about 67 in 2400 ticks, two about 133
+expect \[ztp\] chr slot 0 tempad:tempad [1-9]\d?/
+> pbot remove t42
+
+## CQ-TP-17 | Timeline app shows the in-world day and clock (A5)
+@group client
+@commands Survival client: hold a Tempad, walk more than 8 blocks twice (logs two wandering entries), sleep through a night, walk again; open the Timeline app; compare with the clock in the Tempad's title bar; relog and open it again
+@pass each new entry's last line reads `Day N, HH:MM` (day 1 = the first day; the hours match the title bar clock at the time it was logged; the entry after sleeping has a higher day); no real-world date on new entries; entries survive a relog; entries from a save before the fix still show their real-world date
+@fails a real date on a new entry: `HistoricalLocation.dayTime` not recorded (`TravelHistoryAttachment.logLocation`) or not sent (`write` / `read` must both carry the long); a disconnect opening the app: the packet order of `HistoricalLocation.write` and `read` differs
+@superseded hand check in feature_writeup/testing/user_checks.md
+
+## CQ-TP-18 | Timedoor Marker screen: name and color show at once; the color box follows the picker (A6)
+@group client
+@commands Place a Timedoor Marker, name it `Home` and pick a color, close; reopen the screen and look before clicking anything; click the color square, pick another color, close the picker
+@pass on reopen the name box shows `Home` and the color box the saved `#RRGGBB` without a click; after the picker closes the color box shows the new color's hex, and closing the screen saves that color (reopen to check)
+@fails empty boxes until clicked: `TextBox.withSize` scroll reset missing; old hex after the picker: `ColorPicker.input` refresh missing
+@superseded hand check in feature_writeup/testing/user_checks.md

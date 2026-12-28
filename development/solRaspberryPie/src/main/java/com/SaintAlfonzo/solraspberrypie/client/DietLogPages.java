@@ -24,7 +24,9 @@ import com.SaintAlfonzo.solraspberrypie.logic.FoodWindow;
 import net.minecraftforge.fml.ModList;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiComponent;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -41,6 +43,7 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.TreeSet;
 
 /**
@@ -59,7 +62,7 @@ public final class DietLogPages {
 	 */
 	static final int ARROW_PAST = 0x777777, ARROW_FUTURE = 0x7A3FA3;
 	private static final int ROWS_PER_PAGE = 11;
-	private static final int ICON = 9;
+	private static final int ICON = LadderCells.ICON;
 	/** Bar window: the last milestone reached and the next four, or the first five (plan_diet_books.md 1.7). */
 	private static final int WINDOW = 5;
 	private static final int MEAL_COLS = 8;
@@ -317,15 +320,23 @@ public final class DietLogPages {
 			new Rung(Rung.Kind.UNLOCK, 0, new ResourceLocation("minecraft", "haste"), 0, 1)};
 	private static final String[] LEGEND_NAMES = {"health", "toughness", "knockback", "slot", "flat", "unlock"};
 
-	/** A hover target over an icon: Apple Pie's UIElement shows its tooltip string. Draws nothing itself. */
+	/** A hover target over an icon: Apple Pie's UIElement shows its tooltip string, here one line per entry. Draws nothing itself. */
 	private static final class Hover extends UIElement {
-		Hover(Rectangle frame, String tooltip) {
+		private final List<Component> lines = new ArrayList<>();
+
+		Hover(Rectangle frame, String... lines) {
 			super(frame);
-			this.tooltip = tooltip;
+			this.tooltip = lines[0];
+			for (String line : lines) this.lines.add(Component.literal(line));
 		}
 
 		@Override
 		protected void render(PoseStack pose) {}
+
+		@Override
+		protected void renderTooltip(PoseStack pose, int mouseX, int mouseY) {
+			renderTooltip(pose, ItemStack.EMPTY, lines, mouseX, mouseY);
+		}
 	}
 
 	/**
@@ -396,6 +407,8 @@ public final class DietLogPages {
 		private final Window window;
 		private final List<Rung> shown = new ArrayList<>();
 		private final List<int[]> spots = new ArrayList<>();
+		/** Cells that stand for several milestones: x, y and how many. */
+		private final List<int[]> more = new ArrayList<>();
 
 		ProgressPage(Rectangle frame, Layout layout) {
 			super(frame);
@@ -406,22 +419,34 @@ public final class DietLogPages {
 			window = Window.of(bar, s.diversity);
 			int x0 = left(frame) + 4, x1 = right(frame) - 10;
 			int barY = frame.y + BAR_DY;
-			Map<Integer, Integer> stack = new HashMap<>();
+			Map<Integer, List<Rung>> points = new TreeMap<>();
 			for (Rung r : bar) {
 				int idx = window.indexOf(r.threshold);
-				if (idx < 0) continue;
-				int x = window.pointX(idx, x0, x1);
-				int n = stack.merge(x, 1, Integer::sum) - 1;
-				int ix = x - ICON / 2, iy = barY - 3 - ICON - n * (ICON + 2);
-				shown.add(r);
-				spots.add(new int[]{ix, iy});
-				children.add(new Hover(layout.mapped(frame, ix, iy, ICON, ICON), Icons.num(r.threshold) + ": " + describe(r).getString()));
+				if (idx >= 0) points.computeIfAbsent(idx, k -> new ArrayList<>()).add(r);
 			}
+			points.forEach((idx, rungs) -> {
+				List<int[]> cells = LadderCells.place(rungs.size(), window.pointX(idx, x0, x1), x0, x1, barY);
+				int own = LadderCells.own(rungs.size());
+				for (int i = 0; i < own; i++) {
+					shown.add(rungs.get(i));
+					spots.add(cells.get(i));
+					children.add(new Hover(layout.mapped(frame, cells.get(i)[0], cells.get(i)[1], ICON, ICON), hoverText(rungs.get(i))));
+				}
+				if (own == rungs.size()) return;
+				int[] cell = cells.get(own);
+				more.add(new int[]{cell[0], cell[1], rungs.size() - own});
+				children.add(new Hover(layout.mapped(frame, cell[0], cell[1], ICON, ICON),
+						rungs.subList(own, rungs.size()).stream().map(ProgressPage::hoverText).toArray(String[]::new)));
+			});
 			int ly = frame.y + LEGEND_DY;
 			for (int i = 0; i < LEGEND_NAMES.length; i++) {
 				children.add(new Hover(layout.mapped(frame, left(frame) + 2, ly + i * 11, ICON, ICON),
 						Component.translatable("solraspberrypie.dietlog.legend." + LEGEND_NAMES[i]).getString()));
 			}
+		}
+
+		private static String hoverText(Rung r) {
+			return Icons.num(r.threshold) + ": " + describe(r).getString();
 		}
 
 		@Override
@@ -466,6 +491,10 @@ public final class DietLogPages {
 				Rung r = shown.get(i);
 				drawIcon(pose, r, spots.get(i)[0], spots.get(i)[1], reached(r));
 			}
+			for (int[] m : more) {
+				Icons.frame(pose, m[0], m[1], ICON, GREY);
+				drawFitted(pose, fontRenderer, Component.literal("+" + m[2]), m[0], m[1] + 1, ICON, 0x333333);
+			}
 
 			int ly = frame.y + LEGEND_DY;
 			for (int i = 0; i < LEGEND_NAMES.length; i++) {
@@ -479,6 +508,30 @@ public final class DietLogPages {
 			Layout.end();
 			super.render(pose);
 		}
+	}
+
+	/** A text wider than {@code width} is drawn smaller, never cut. */
+	static void drawFitted(PoseStack pose, Font font, Component text, int x, int y, int width, int color) {
+		float fit = Math.min(1f, width / (float) Math.max(1, font.width(text)));
+		pose.pushPose();
+		pose.translate(x, y + (1f - fit) * 4f, 0);
+		pose.scale(fit, fit, 1f);
+		font.draw(pose, text, 0, 0, color);
+		pose.popPose();
+	}
+
+	/**
+	 * A book background ({@code part} of a 256 x 256 texture), stretched by repeating its center column {@code extra}
+	 * times. Used for the Diet Log and the Liquid Diet Log.
+	 */
+	public static void drawBook(PoseStack pose, ResourceLocation texture, int x, int y, Rectangle part, int extra) {
+		int half = part.width / 2;
+		RenderSystem.setShader(GameRenderer::getPositionTexShader);
+		RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
+		RenderSystem.setShaderTexture(0, texture);
+		GuiComponent.blit(pose, x, y, 0, part.x, part.y, half, part.height, 256, 256);
+		if (extra > 0) GuiComponent.blit(pose, x + half, y, extra, part.height, part.x + half, part.y, 1, part.height, 256, 256);
+		GuiComponent.blit(pose, x + half + extra, y, 0, part.x + half, part.y, part.width - half, part.height, 256, 256);
 	}
 
 	private static Component styled(String text, boolean struck) {
@@ -519,11 +572,11 @@ public final class DietLogPages {
 				// (plan_owner_notes_1119.md ruling 6). Every other row: black reached, gray not.
 				boolean struck = r.kind == Rung.Kind.UNLOCK && got;
 				boolean dark = struck ? r.threshold <= ClientState.state.diversity : got;
-				String text = fontRenderer.plainSubstrByWidth(describe(r).getString(), right(frame) - textX);
+				String text = describe(r).getString();
 				fontRenderer.draw(pose, Icons.num(r.threshold), numX, y + 1, dark ? 0x1E6B2A : 0x777777);
 				// Active buffs (reached rungs other than one-time unlocks) in green (owner notes, round 3).
 				int textColor = !dark ? 0x777777 : r.kind != Rung.Kind.UNLOCK ? 0x1E6B2A : 0x000000;
-				fontRenderer.draw(pose, styled(text, struck), textX, y + 1, textColor);
+				drawFitted(pose, fontRenderer, styled(text, struck), textX, y + 1, right(frame) - textX, textColor);
 				y += 12;
 			}
 			Layout.end();

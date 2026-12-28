@@ -1,11 +1,12 @@
 {
-  "creativecompat:run_speed": {
+  "creativecompat:crow": {
     "entrypoints": {
-      "client": "com.SaintAlfonzo.creativecompat.surface.WthitRunSpeed"
+      "common": "com.SaintAlfonzo.creativecompat.compat.WthitCrow"
     },
-    "side": "client",
+    "side": "*",
     "required": [
-      "blockrunner"
+      "alexsmobs",
+      "immersiveengineering"
     ]
   },
   "creativecompat:block_model_icon": {
@@ -107,13 +108,14 @@
       "supplementaries"
     ]
   },
-  "creativecompat:snowy_name": {
+  "creativecompat:icicles": {
     "entrypoints": {
-      "client": "com.SaintAlfonzo.creativecompat.compat.WthitSnowy"
+      "client": "com.SaintAlfonzo.creativecompat.compat.WthitIcicles"
     },
     "side": "client",
     "required": [
-      "snowrealmagic"
+      "immersive_weathering",
+      "frostbittenbackport"
     ]
   }
 }

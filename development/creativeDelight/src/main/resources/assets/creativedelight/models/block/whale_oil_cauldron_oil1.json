@@ -1,0 +1,32 @@
+{
+  "render_type": "minecraft:solid",
+  "textures": {
+    "particle": "creativedelight:fluid/whale_oil_still",
+    "content": "creativedelight:fluid/whale_oil_still"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        9,
+        2
+      ],
+      "to": [
+        14,
+        9,
+        14
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#content"
+        }
+      }
+    }
+  ]
+}

@@ -9,9 +9,13 @@ import com.yuushya.modelling.utils.ShareUtils.ShareBlockInformation.ShareData.Sh
 import com.yuushya.modelling.utils.ShareUtils.ShareItemInformation;
 import com.yuushya.modelling.utils.ShareUtils.ShareItemInformation.ItemShareData;
 import com.yuushya.modelling.utils.ShareUtils.ShareItemInformation.ItemShareData.ShareItemStack;
+import com.yuushya.modelling.utils.ShareUtils.SharedTextInformation;
+import com.yuushya.modelling.utils.ShareUtils.SharedTextInformation.TextShareData;
+import com.yuushya.modelling.blockentity.transformData.TransformTextData;
 import com.google.gson.JsonPrimitive;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -23,7 +27,7 @@ import java.util.Objects;
  * ShareUtils' share types round-trip under Gson 2.8.9 (Minecraft 1.19.2's Gson, first on the classpath), read the
  * upstream 2.4.1 format (written by UpstreamShareFormat under Gson 2.10.1) and write it back byte-identical. Upstream's
  * types were records, which Gson 2.8.9 cannot fill (AssertionError on every Entity Block or Item Block removal).
- * Args: the directory holding upstream_block.json and upstream_item.json.
+ * Args: the directory holding upstream_block.json, upstream_item.json and upstream_text.json.
  */
 public final class ShareUtilsTest {
 	// The upstream format pinned as text, so a change to the mirror records in UpstreamShareFormat shows up here too.
@@ -34,6 +38,9 @@ public final class ShareUtilsTest {
 	static final String ITEM_LITERAL = "{\"Mods\":[],\"Items\":[{\"Pos\":[0.0,0.125,0.0],\"Rot\":[45.0,0.0,0.0],\"Scales\":[1.0,1.0,1.0],"
 			+ "\"ItemStack\":{\"Name\":\"minecraft:grass_block\",\"JsonElement\":\"{Count:1b,id:\\\"minecraft:grass_block\\\"}\"},"
 			+ "\"Color\":-16711936,\"IsShown\":true,\"EnableBlock\":false}]}";
+
+	static final String TEXT_LITERAL = "{\"Mods\":[],\"Texts\":[{\"Pos\":[0.0,-16.0,0.0],\"Rot\":[0.0,45.0,0.0],\"Scales\":[0.5,0.5,0.5],"
+			+ "\"TextLines\":[\"{\\\"font\\\":\\\"minecraft:uniform\\\",\\\"text\\\":\\\"Hi\\\"}\"],\"IsCulled\":false,\"IsMirror\":true,\"IsShown\":true}]}";
 
 	static int failures = 0;
 
@@ -117,6 +124,21 @@ public final class ShareUtilsTest {
 		// Round trip of what setRemoved does (transfer then from) and of a written then read-back object.
 		check("block round trip", Objects.equals(ShareUtils.GSON.toJson(ShareUtils.from(builtJson), ShareBlockInformation.class), builtJson));
 		check("item round trip", Objects.equals(ShareUtils.GSON.toJson(ShareUtils.fromItems(builtItemJson), ShareItemInformation.class), builtItemJson));
+
+		// Text Block: read, write back, and the way through TransformTextData that setRemoved takes.
+		String upText = Files.readString(dir.resolve("upstream_text.json"));
+		check("upstream text sample matches the pinned literal", upText.equals(TEXT_LITERAL), upText);
+		try {
+			SharedTextInformation tx = ShareUtils.fromText(upText);
+			TextShareData t0 = tx.texts().get(0);
+			check("text fields", t0.pos().equals(List.of(0.0, -16.0, 0.0)) && t0.textLines().size() == 1 && !t0.isCulled() && t0.isMirror() && t0.isShown());
+			List<TransformTextData> layers = new ArrayList<>();
+			tx.transferTexts(layers);
+			String back = ShareUtils.transferText(layers);
+			check("text round trip byte-identical", back.equals(upText), back);
+		} catch (Throwable t) {
+			check("fromText(upstream text) does not throw", false, t.toString());
+		}
 
 		// Missing keys read as upstream's Gson read them: null objects, 0 / false primitives.
 		ShareBlockInformation empty = ShareUtils.from("{}");

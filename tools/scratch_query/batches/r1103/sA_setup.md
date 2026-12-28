@@ -37,7 +37,7 @@ all files: captures `SAH` / `SBH` carry from boot to boot through RES/vars.json)
 
 `sA_probe.js` is new and has not run. If a `[sa] error:` line shows, the rows using it (SQ-GLD-02 canuse, -06 anvil and
 enchreg, -07 cd, -08 enchreg, -14 enchtable) FAIL on the probe: fix it in tools/, rerun with `--rows`. Boot 1 gets
-no probe (the current /zq loads Creative Calendar classes, absent in 1.1.06).
+no probe (the current /zq loads Creative Atmosphere classes, absent in 1.1.06).
 
 Jars: a parallel session rebuilt CD at 00:48. Copy the srv jars (no hard links) for every boot, as drive_s5r.sh's
 `decouple`: `for j in $OUT/srv/mods/*.jar; do [ "$(stat -c %h "$j")" -gt 1 ] && cp "$j" "$j.tmp" && mv -f "$j.tmp" "$j"; done`

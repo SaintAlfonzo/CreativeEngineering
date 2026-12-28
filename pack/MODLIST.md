@@ -7,7 +7,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 - Java 17
 - JVM args: `-XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:G1NewSizePercent=5 -XX:G1ReservePercent=10 -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=32M`
 
-## Mods (422: 375 both, 43 client, 4 unclassified)
+## Mods (424: 381 both, 43 client)
 
 | Side | Mod | Mod id | Version | File | Source |
 |---|---|---|---|---|---|
@@ -29,8 +29,9 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | Async Locator | `asynclocator` | 1.19.2-1.3.0 | `async-locator-forge-1.19.2-1.3.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/async-locator/files/4593926) [MR](https://modrinth.com/mod/async-locator/version/8vNUDsod) |
 | both | Atmospheric Paintings Pack for FORGE and FABRIC | `paintings_pack1` | 1.19.2 | `FORGE_PaintingPack_1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/jess-painting-pack/files/4257294) [MR](https://modrinth.com/mod/atmospheric-paintings/version/WoUSyaxE) |
 | both | AutoRegLib | `autoreglib` | 1.8.2-55 | `AutoRegLib-1.8.2-55.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/autoreglib/files/4100299) [MR](https://modrinth.com/mod/autoreglib/version/pwEa2yJ2) |
-| both | backportedPowerGrid-0.6.2-ce-19.2-20 | `powergrid` |  | `backportedPowerGrid-0.6.2-ce-19.2-20.jar` | local |
-| both | backportedTempad-3.0.4-ce-19.2-01.jar | `tempad` | Unknown | `backportedTempad-3.0.4-ce-19.2-01.jar` | local |
+| both | backportedTempad-3.0.4-ce-19.2-02 | `tempad` |  | `backportedTempad-3.0.4-ce-19.2-02.jar` | local |
+| both | backportedVibrantVaults-0.2.0-ce-19.2-02 | `create_vibrant_vaults` |  | `backportedVibrantVaults-0.2.0-ce-19.2-02.jar` | local |
+| both | backportedYuushyaModelling-2.4.1-ce-19.2-07 | `yuushya_modelling` |  | `backportedYuushyaModelling-2.4.1-ce-19.2-07.jar` | local |
 | both | bad packets | `badpackets` | forge-0.2.3 | `badpackets-forge-0.2.3.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/badpackets/files/4784364) [MR](https://modrinth.com/mod/badpackets/version/VTOW8XR6) |
 | both | Balm | `balm` | balm-forge-1.19.2-4.6.0.jar | `balm-forge-1.19.2-4.6.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/balm/files/4751735) |
 | both | Beautify! | `beautify` | 1.4.3 | `beautify-1.4.3.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/beautify-decorate/files/4036351) [MR](https://modrinth.com/mod/beautify/version/xr9tFqJo) |
@@ -39,6 +40,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | Better Days | `betterdays` | 1.19.2-3.3.4.3-FORGE | `betterdays-1.19.2-3.3.4.3-FORGE.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/betterdays/files/7013555) [MR](https://modrinth.com/mod/betterdays/version/MdGdgayz) |
 | client | Better Third Person | `betterthirdperson` | BetterThirdPerson - Forge - 1.19 - 1.9.0 | `BetterThirdPerson-Forge-1.19-1.9.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/better-third-person/files/4177088) |
 | client | BetterF3 | `betterf3` | 4.0.1 | `BetterF3-4.0.1-Forge-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/betterf3/files/4863555) [MR](https://modrinth.com/mod/betterf3/version/mMlLANpz) |
+| both | Biomancy | `biomancy` | 2.3.2.0 | `biomancy-forge-1.19.2-2.3.2.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/biomancy/files/5102762) [MR](https://modrinth.com/mod/biomancy/version/fAYXgFCf) |
 | both | Biomes O' Plenty | `biomesoplenty` | Biomes O' Plenty 1.19.2-17.1.2.544 | `BiomesOPlenty-1.19.2-17.1.2.544.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/biomes-o-plenty/files/4473556) |
 | both | Block Runner | `blockrunner` | v4.2.2-1.19.2-Forge | `BlockRunner-v4.2.2-1.19.2-Forge.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/block-runner/files/4531217) [MR](https://modrinth.com/mod/block-runner/version/MxlSUiGV) |
 | both | Blocky Siege | `blocky_siege` | Blocky_siege-6.1.91-1.19.2.jar | `blocky_siege-6.1.91-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/luckys-blocky-siege/files/5144430) |
@@ -69,7 +71,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | Chef's Delight [Forge] - Farmer's Delight Villagers | `chefsdelight` | 1.0.3-forge-1.19.2 | `chefsdelight-1.0.3-forge-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/chefs-delight-forge/files/7314818) [MR](https://modrinth.com/mod/chefs-delight/version/fDgIzV8G) |
 | both | Cherished Items | `cherisheditems` | CherishedItems-Forge-1.19.2-1.0.2.jar | `CherishedItems-Forge-1.19.2-1.0.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/cherished-items/files/4927598) |
 | client | Cherished Worlds | `cherishedworlds` | cherishedworlds-forge-6.0.5+1.19.4.jar | `cherishedworlds-forge-6.0.5+1.19.4.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/cherished-worlds/files/4500351) |
-| ? | Chest Bubbles Revived | `chestbubbles` | chestbubblesrevived-forge-1.19.2-1.0.4 | `chestbubblesrevived-forge-1.19.2-1.0.4.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/chest-bubbles-revived/files/4521726) |
+| both | Chest Bubbles Revived | `chestbubbles` | chestbubblesrevived-forge-1.19.2-1.0.4 | `chestbubblesrevived-forge-1.19.2-1.0.4.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/chest-bubbles-revived/files/4521726) |
 | both | Chimes | `chimes` | Chimes-v2.0.1-1.19.2-Forge | `Chimes-v2.0.1-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/chimes/files/4671793) |
 | both | Chunky (Forge/NeoForge) | `chunky` | 1.3.38 | `Chunky-1.3.38.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/chunky-pregenerator-forge/files/3970964) [MR](https://modrinth.com/mod/chunky/version/WNen5Iom) |
 | both | Citadel | `citadel` | citadel-2.1.4-1.19 | `citadel-2.1.4-1.19.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/citadel/files/4556677) |
@@ -79,6 +81,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | Cloud  Storage | `cloudstorage` | 1.3.4 | `cloudstorage-1.3.4-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/alexs-cloud-storage/files/4061829) [MR](https://modrinth.com/mod/alexs-cloud-storage/version/oBl3wMLG) |
 | both | Clumps | `clumps` | 9.0.0+14 | `Clumps-forge-1.19.2-9.0.0+14.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/clumps/files/4153347) [MR](https://modrinth.com/mod/clumps/version/3GURrv52) |
 | both | CodeChicken Lib 1.8.+ | `codechickenlib` | 4.3.2.490 | `CodeChickenLib-1.19.2-4.3.2.490-universal.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/codechicken-lib-1-8/files/4965330) [MR](https://modrinth.com/mod/codechicken-lib/version/MoblXfOv) |
+| both | Cold Sweat | `cold_sweat` | 2.4.5 | `ColdSweat-2.4.5.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/cold-sweat/files/9391561) [MR](https://modrinth.com/mod/cold-sweat/version/5easv7vz) |
 | both | Collective | `collective` | 1.19.2-7.64-fabric+forge | `collective-1.19.2-7.64.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/collective/files/5460518) [MR](https://modrinth.com/mod/collective/version/RKCtWE4y) |
 | both | ColoredWater | `colored_water` | 1.19.2-1.3.7 | `Colored Water-1.19.2-1.3.7.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/coloredwater/files/4585462) [MR](https://modrinth.com/mod/coloredwater/version/X8V4kWng) |
 | both | Comforts | `comforts` | 6.0.7+1.19.2 | `comforts-forge-6.0.7+1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/comforts/files/4977779) [MR](https://modrinth.com/mod/comforts/version/4xI610Ck) |
@@ -133,17 +136,19 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | Create: Tweaked Controllers | `create_tweaked_controllers` | 1.19.2-1.2.4 | `create_tweaked_controllers-1.19.2-1.2.4.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/create-tweaked-controllers/files/5206541) [MR](https://modrinth.com/mod/create-tweaked-controllers/version/f6pj28vt) |
 | both | Create: Ultimate Factory | `create_ultimate_factory` | 1.9.0 | `create_ultimate_factory-1.9.0-forge-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/create-ultimate-factory/files/6077105) [MR](https://modrinth.com/mod/create-ultimate-factory/version/DgbBwr4p) |
 | both | Create: Vintage Improvements | `vintageimprovements` | 1.19.2-0.2.0.3 | `vintageimprovements-1.19.2-0.2.0.3.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/create-vintage-improvements/files/5661435) [MR](https://modrinth.com/mod/create-vintage-improvements/version/nXivVakq) |
+| both | creativeatmosphere-1.0.0 | `creativeatmosphere` |  | `creativeatmosphere-1.0.0.jar` | local |
 | both | creativebrewing-1.0.0.jar | `creativebrewing` | Unknown | `creativebrewing-1.0.0.jar` | local |
-| both | creativecalendar-1.0.0.jar | `creativecalendar` | Unknown | `creativecalendar-1.0.0.jar` | local |
 | both | creativecommon-1.3.0 | `creativecommon` |  | `creativecommon-1.3.0.jar` | local |
-| both | creativecompat-1.0.0.jar | `creativecompat` | Unknown | `creativecompat-1.0.0.jar` | local |
+| both | creativecompat-1.1.0 | `creativecompat` |  | `creativecompat-1.1.0.jar` | local |
 | both | CreativeCore | `creativecore` | 2.11.28 | `CreativeCore_FORGE_v2.11.28_mc1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/creativecore/files/5491926) [MR](https://modrinth.com/mod/creativecore/version/FHuLs5LQ) |
 | both | creativedelight-1.1.0.jar | `creativedelight` | Unknown | `creativedelight-1.1.0.jar` | local |
 | both | creativeengineering-2.0.0.jar | `creativeengineering` | Unknown | `creativeengineering-2.0.0.jar` | local |
 | both | creativeequipment-1.0.0.jar | `creativeequipment` | Unknown | `creativeequipment-1.0.0.jar` | local |
+| both | creativeflesh-1.0.0 | `creativeflesh` |  | `creativeflesh-1.0.0.jar` | local |
 | both | creativeLabels-1.0.1.jar | `creativelabels` | Unknown | `creativeLabels-1.0.1.jar` | local |
 | both | creativeloot-1.0.0 | `creativeloot` |  | `creativeloot-1.0.0.jar` | local |
 | both | creativemagic-1.0.0.jar | `creativemagic` | Unknown | `creativemagic-1.0.0.jar` | local |
+| both | creativePaths-0.1.0 | `creativepaths` |  | `creativePaths-0.1.0.jar` | local |
 | both | creativeworldgen-1.0.0.jar | `creativeworldgen` | Unknown | `creativeworldgen-1.0.0.jar` | local |
 | both | Curios API (Forge/NeoForge) | `curios` | curios-forge-1.19.2-5.1.6.4.jar | `curios-forge-1.19.2-5.1.6.4.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/curios/files/5843737) |
 | both | Customizable Elytra | `customizableelytra` | forge-1.7.4-1.19.0 | `customizableelytra-1.19.0-1.7.4.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/customizable-elytra/files/4101953) [MR](https://modrinth.com/mod/customizable-elytra/version/gsnrKi46) |
@@ -154,8 +159,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | Debugify Reforged | `debugify` | [Forge 1.19.2] 1.1.0 | `debugify-1.1.0-forge-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/debugify-reforged/files/4705473) |
 | both | Decorative Blocks | `decorative_blocks` | Decorative Blocks-forge-1.19.2-3.0.0.jar | `Decorative Blocks-forge-1.19.2-3.0.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/decorative-blocks/files/3941638) |
 | client | Detail Armor Bar [Forge] | `detailab` | 2.6.4+1.19.2-forge | `DetailArmorBar-2.6.4+1.19.2-forge.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/detail-armor-bar-forge/files/3920487) [MR](https://modrinth.com/mod/detail-armor-bar/version/kKIctwmh) |
-| both | Dimensional Paintings | `dimpaintings` | 1.4.1 | `Dimensional-Paintings-1.19.2-1.4.1.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/dimensional-paintings/files/4363227) [MR](https://modrinth.com/mod/dimensional-paintings/version/tc7irVxA) |
-| both | Distant Horizons: A Level of Detail mod | `distanthorizons` | 3.0.2-b-1.19.2 | `DistantHorizons-3.0.2-b-1.19.2-fabric-forge.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/distant-horizons/files/7977102) [MR](https://modrinth.com/mod/distanthorizons/version/LMv5jaNg) |
+| both | Distant Horizons: A Level of Detail mod | `distanthorizons` | 3.4.1-1.19.2 | `DistantHorizons-3.4.1-1.19.2-fabric-forge.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/distant-horizons/files/10154145) [MR](https://modrinth.com/mod/distanthorizons/version/lDaJWQlI) |
 | both | Do a Barrel Roll | `do_a_barrel_roll` | 2.6.2+1.19-forge | `do-a-barrel-roll-2.6.2+1.19.2-forge.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/do-a-barrel-roll/files/4385174) [MR](https://modrinth.com/mod/do-a-barrel-roll/version/nybnGUJv) |
 | both | Domestication Innovation | `domesticationinnovation` | 1.6.1 | `domesticationinnovation-1.6.1-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/domestication-innovation/files/4154024) [MR](https://modrinth.com/mod/domestication-innovation/version/FQhDA1rS) |
 | both | Don't void Arrows | `dont_void_arrows` | 1.1.0 | `don't void arrows V.1.1-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/dont-void-arrows/files/4826449) [MR](https://modrinth.com/mod/dont-void-arrows/version/P45Hguef) |
@@ -182,7 +186,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | Every Compat (Wood Good) | `everycomp` | 1.19.2-2.5.36 | `everycomp-1.19.2-2.5.36.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/every-compat/files/7142836) [MR](https://modrinth.com/mod/every-compat/version/xUCsILcc) |
 | both | Everything is Copper | `everythingcopper` | everythingcopper-1.19.2-2.3.4.jar | `everythingcopper-1.19.2-2.3.4.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/everythingcopper/files/5030661) |
 | both | Explorer's Compass | `explorerscompass` | 1.19.2-1.3.0-forge | `ExplorersCompass-1.19.2-1.3.0-forge.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/explorers-compass/files/4016467) [MR](https://modrinth.com/mod/explorers-compass/version/YkK8Bd84) |
-| both | exposureBackport-1.9.19-ce-19.2-04.jar | `exposure` | Unknown | `exposureBackport-1.9.19-ce-19.2-04.jar` | local |
+| both | exposureBackport-1.9.19-ce-19.2-05 | `exposure` |  | `exposureBackport-1.9.19-ce-19.2-05.jar` | local |
 | both | Fairy Lights | `fairylights` | fairylights-6.0.1-1.19.2 | `fairylights-6.0.1-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/fairy-lights/files/4961791) |
 | both | Fantasy's Furniture | `fantasyfurniture` | 6.7.0 | `fantasyfurniture-1.19.2-6.7.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/fantasys-furniture/files/4183177) [MR](https://modrinth.com/mod/fantasy-furniture/version/QewqRA2e) |
 | both | Farmer's Respite | `farmersrespite` | 1.19-2.0 | `FarmersRespite-1.19-2.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/farmers-respite/files/4081312) [MR](https://modrinth.com/mod/farmers-respite/version/4eMRgi1r) |
@@ -199,6 +203,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | Fortune on Netherite | `fortuneonneterite_i_ig_z` | Fortune on Netherite 1.1.0 (Forge 1.19.2).jar | `fortune_on_netherite_1.1.0_forge_1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/fortune-on-netherite/files/5312984) |
 | both | FramedBlocks | `framedblocks` | 6.8.6 | `FramedBlocks-6.8.6.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/framedblocks/files/4762544) [MR](https://modrinth.com/mod/framedblocks/version/6MJCf25K) |
 | both | Friendly Griefing | `friendlygriefing` | 1.19-1.0.2 | `FriendlyGriefing-1.19-1.0.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/friendly-griefing/files/3879591) [MR](https://modrinth.com/mod/friendly-griefing/version/IGiXIeDH) |
+| both | frostbittenbackport-1.0.0 | `frostbittenbackport` |  | `frostbittenbackport-1.0.0.jar` | local |
 | both | Fruits Delight | `fruitsdelight` | fruitsdelight-0.5.11.jar | `fruitsdelight-0.5.11.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/fruits-delight/files/6242386) |
 | both | FTB Chunks (NeoForge) | `ftbchunks` | ftb-chunks-forge-1902.4.7-build.420.jar | `ftb-chunks-forge-1902.4.7-build.420.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/ftb-chunks-forge/files/5710631) |
 | both | FTB Essentials (Forge & Fabric) | `ftbessentials` | ftb-essentials-forge-1902.3.5-build.120.jar | `ftb-essentials-forge-1902.3.5-build.120.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/ftb-essentials/files/5120109) |
@@ -220,7 +225,6 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | Hobbit House | `hobbit_house_` | hobbit_house_-1.0.1-forge-1.19.2.jar | `hobbit_house_-1.0.1-forge-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/hobbit-house/files/6497257) |
 | both | Hopo Better Underwater Ruins | `hopour` | 1.1.1 | `HopoBetterUnderwaterRuins-[1.19-1.19.3]-1.1.1.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/hopo-better-underwater-ruins/files/4474030) [MR](https://modrinth.com/mod/hopo-better-underwater-ruins/version/vFLT6v90) |
 | both | HT's TreeChop | `treechop` | 0.19.1 | `TreeChop-1.19.2-forge-0.19.1.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/treechop/files/5570188) [MR](https://modrinth.com/mod/treechop/version/aOob2rJV) |
-| both | Ice Boat Nerf - Reforged | `iceboatnerf` |  [Forge 1.17 - 1.20.5] Ice Boat Nerf | `iceboatnerf-1.1.1.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/ice-boat-nerf-reforged/files/5097023) |
 | both | Ice Prevents Crop Growth | `icepreventscropgrowth` | 1.19.2-3.2-fabric+forge+neo | `icepreventscropgrowth-1.19.2-3.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/ice-prevents-crop-growth/files/4964680) [MR](https://modrinth.com/mod/ice-prevents-crop-growth/version/4DjoH1Kn) |
 | client | Iceberg [Neo/Forge] | `iceberg` | 1.1.4 | `Iceberg-1.19.2-forge-1.1.4.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/iceberg/files/4300529) [MR](https://modrinth.com/mod/iceberg/version/wog3r1ZM) |
 | client | ImmediatelyFast | `immediatelyfast` | 1.4.0+1.19.2-forge | `ImmediatelyFast-Forge-1.4.0+1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/immediatelyfast/files/6312263) [MR](https://modrinth.com/mod/immediatelyfast/version/OWO57F2j) |
@@ -251,7 +255,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | client | Just Enough Resources (JER) | `jeresources` | 1.2.3.243 | `JustEnoughResources-1.19.2-1.2.3.243.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/just-enough-resources-jer/files/4862430) [MR](https://modrinth.com/mod/just-enough-resources-jer/version/gYpN3Xsx) |
 | client | Just Enough Sculk Sensor | `justenoughsculksensor` | jess-1.19.2-forge-1.0.0.jar | `jess-1.19.2-forge-1.0.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/just-enough-sculk-sensor/files/4482981) |
 | both | Kiwi 🥝 (Neo/Forge) | `kiwi` | 8.3.6 | `Kiwi-1.19.2-forge-8.3.6.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/kiwi/files/5063293) [MR](https://modrinth.com/mod/kiwi/version/yQbhR062) |
-| ? | KleeSlabs | `kleeslabs` | kleeslabs-forge-1.19.2-12.3.0.jar | `kleeslabs-forge-1.19.2-12.3.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/kleeslabs/files/4510538) |
+| both | KleeSlabs | `kleeslabs` | kleeslabs-forge-1.19.2-12.3.0.jar | `kleeslabs-forge-1.19.2-12.3.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/kleeslabs/files/4510538) |
 | client | Konkrete | `konkrete` | 1.8.0-1.19-1.19.2-forge | `konkrete_forge_1.8.0_MC_1.19-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/konkrete/files/5028409) [MR](https://modrinth.com/mod/konkrete/version/QMv1le10) |
 | both | Kotlin for Forge | `-` | 3.12.0 | `kotlinforforge-3.12.0-all.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/kotlin-for-forge/files/4513187) [MR](https://modrinth.com/mod/kotlin-for-forge/version/NBn3sEQk) |
 | both | KubeJS | `kubejs` | 1902.6.2-build.73+forge | `kubejs-forge-1902.6.2-build.73.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/kubejs/files/5408722) [MR](https://modrinth.com/mod/kubejs/version/ByN6240z) |
@@ -295,7 +299,6 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | Mysterious Mountain Lib | `mysterious_mountain_lib` | 1.2.3-1.19.2 | `mysterious_mountain_lib-1.2.3-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/mysterious-mountain-lib/files/4547401) [MR](https://modrinth.com/mod/mmlib/version/Oe3zPknB) |
 | both | Mystical Oak Tree | `mysticaloaktree` | mysticaloaktree-1.19.2-1.10.jar | `mysticaloaktree-1.19.2-1.10.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/mystical-oak-tree/files/4654181) |
 | both | Nature's Compass | `naturescompass` | 1.19.2-1.10.0-forge | `NaturesCompass-1.19.2-1.10.0-forge.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/natures-compass/files/4118390) [MR](https://modrinth.com/mod/natures-compass/version/N4ONofeB) |
-| ? | NC's Revive | `numarevive` | 1.19-1.2-RELEASE | `numarevive-1.19-1.2-RELEASE.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/numacrystals-revive/files/7019195) [MR](https://modrinth.com/mod/numarevive/version/dF1MxlGS) |
 | both | Neapolitan | `neapolitan` | 4.1.0 | `neapolitan-1.19.2-4.1.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/neapolitan/files/4783978) [MR](https://modrinth.com/mod/neapolitan/version/8qmVV9M7) |
 | client | Neko's Enchanted Books | `nebs` | 1.19-2.0.3 | `NekosEnchantedBooks-1.19-2.0.3.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/nekos-enchanted-books/files/6180640) [MR](https://modrinth.com/mod/nekos-enchanted-books/version/G0oQtyG8) |
 | both | Nethered End Portal | `endportal` | End Portal 1.19.2 ver1.2 | `endportal-1.19.2-ver1.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/nethered-end-portal/files/4770255) |
@@ -323,7 +326,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | Portable Wardrobes (Easy Armor Swap) | `portablewardrobe` | portablewardrobearmorswap-1.0.2-forge-1.19.2.jar | `portablewardrobearmorswap-1.0.2-forge-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/portable-wardrobes-easy-armor-swap/files/5732520) |
 | both | Potion Bundles | `potionbundles` | 1.6 | `potionbundles-1.19.1-1.6.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/potion-bundles/files/3971081) [MR](https://modrinth.com/mod/potion-bundles/version/CJ0dObLc) |
 | client | Presence Footsteps (Forge) | `presencefootsteps` | 1.19.2-1.6.4.1 | `PresenceFootsteps-1.19.2-1.6.4.1-forge.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/presence-footsteps-forge/files/4291556) |
-| ? | Pretty Beaches | `prettybeaches` | prettybeaches-forge-1.19-8.0.0.jar | `prettybeaches-forge-1.19-8.0.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/pretty-beaches/files/3833445) |
+| both | Pretty Beaches | `prettybeaches` | prettybeaches-forge-1.19-8.0.0.jar | `prettybeaches-forge-1.19-8.0.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/pretty-beaches/files/3833445) |
 | both | Pretty Pipes | `prettypipes` | 1.13.6 | `PrettyPipes-1.13.6.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/pretty-pipes/files/4049655) [MR](https://modrinth.com/mod/pretty-pipes/version/fWrVbGRN) |
 | both | Pretty Pipes: Fluids | `ppfluids` | ppfluids-1.19.2-2.0.1.jar | `ppfluids-1.19.2-2.0.1.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/pretty-pipes-fluids/files/4729228) |
 | both | Pretty Rain | `particlerain` | 1.19.2 | `Pretty Rain-1.19.2-Forge-1.1.1.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/pretty-rain/files/6412002) [MR](https://modrinth.com/mod/pretty-rain/version/jivIT0rc) |
@@ -350,10 +353,11 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | RestApi | `restapi` | 0.7-1.19.2-forge | `restApi - 0.7 - 1.19.2 - Forge.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/restapi/files/4802808) [MR](https://modrinth.com/mod/rest-api/version/4KZWSucy) |
 | both | Revamped Shipwrecks (Mod) | `revamped_shipwrecks` | 1.1.0 | `Revamped Shipwrecks 1.1.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/revamped-shipwrecks-mod/files/6025489) [MR](https://modrinth.com/mod/revamped-shipwrecks/version/olo0Q6nb) |
 | both | Rhino | `rhino` | 1902.2.3-build.284+forge | `rhino-forge-1902.2.3-build.284.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/rhino/files/4953345) [MR](https://modrinth.com/mod/rhino/version/6m33q64a) |
-| both | Room For Two | `roomfortwo` | 0.2.0 | `roomfortwo-forge-1.19.2-0.2.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/room-for-two/files/8645068) [MR](https://modrinth.com/mod/room-for-two/version/pizN6IUM) |
+| both | roomForTwo-0.2.0-ce-19.2-01 | `roomfortwo` |  | `roomForTwo-0.2.0-ce-19.2-01.jar` | local |
 | client | Rubidium | `rubidium` | 0.6.2c | `rubidium-mc1.19.2-0.6.2c.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/rubidium/files/4763255) [MR](https://modrinth.com/mod/rubidium/version/bmmEZ4mh) |
 | both | Sawmill House | `sawmillhouse` | 1.3.0 | `sawmillhouse-1.3.0-forge-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/sawmill-house/files/5625984) [MR](https://modrinth.com/mod/sawmill-house/version/wC4ooHhy) |
 | both | Scholar Unofficial Backport | `scholar` | scholar-1.19.2-1.0.0-forge.jar | `scholar-1.19.2-1.0.0-forge.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/scholar-backport/files/7349109) |
+| both | SCP-610, Flesh that Hates | `flesh_that_hates` | 1.0.0 | `FleshThatHates-forge-1.19.2-1.0.1.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/scp-610-flesh-that-hates/files/7464182) [MR](https://modrinth.com/mod/scp-610-flesh-that-hates/version/Oi58VlxL) |
 | both | Sculk Transporting | `sculktransporting` | v1.1 | `sculktransporting-1.19.2-1.1.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/sculk-transporting/files/4361105) [MR](https://modrinth.com/mod/sculk-transporting/version/2ZKsxf4P) |
 | both | SeasonHud | `seasonhud` | 1.19.2-2.0.4 | `seasonhud-forge-1.19.2-2.0.4.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/seasonhud/files/7887071) [MR](https://modrinth.com/mod/seasonhud/version/6myegVXP) |
 | both | SebastrnLib | `sebastrnlib` | 2.0.2 | `sebastrnlib-2.0.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/sebastrnlib/files/4431427) [MR](https://modrinth.com/mod/sebastrnlib/version/JgVTxInD) |
@@ -414,7 +418,6 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | Wares | `wares` | 1.2.9 | `wares-1.19.2-1.2.9.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/wares/files/5726447) [MR](https://modrinth.com/mod/wares/version/lRAIOtDK) |
 | both | Waystones | `waystones` | waystones-forge-1.19.2-11.4.2.jar | `waystones-forge-1.19.2-11.4.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/waystones/files/4943265) |
 | both | Waystones Teleport Pets | `w2pets` | 1.2 | `WaystonesTeleportPets-1.19.2-1.19.4--1.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/waystones-teleport-pets/files/4956996) [MR](https://modrinth.com/mod/waystones-teleport-pets/version/gWgisyIP) |
-| both | Witch Mobility [Forge & Fabric] | `witchmobility` | witchmobility-1.3.2-1.19.2-FORGE | `witchmobility-1.3.2-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/witch-mobility/files/4565083) |
 | both | WorldEdit | `worldedit` | WorldEdit 7.2.12 (Forge/Fabric for MC 1.19.2) | `worldedit-mod-7.2.12.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/worldedit/files/3922622) |
 | both | WTHIT Forge Edition | `wthit` | forge-5.36.1 | `wthit-1.19.2-forge-5.36.1.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/wthit-forge/files/7803615) [MR](https://modrinth.com/mod/wthit/version/npP4TGVm) |
 | client | WTHIT Harvestability | `wthitharvestability` | 2.1.0 | `wthitharvestability-mc1.19.2-2.1.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/wthit-harvestability/files/3960349) [MR](https://modrinth.com/mod/wthit-harvestability/version/pUIgrM30) |
@@ -432,7 +435,6 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | YUNG's Better Strongholds (Forge/NeoForge) | `betterstrongholds` | 1.19.2-Forge-3.2.0 | `YungsBetterStrongholds-1.19.2-Forge-3.2.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/yungs-better-strongholds/files/4031213) [MR](https://modrinth.com/mod/yungs-better-strongholds/version/aW1VWzje) |
 | both | YUNG's Better Witch Huts (Forge/NeoForge) | `betterwitchhuts` | 1.19.2-Forge-2.1.0 | `YungsBetterWitchHuts-1.19.2-Forge-2.1.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/yungs-better-witch-huts/files/4031226) [MR](https://modrinth.com/mod/yungs-better-witch-huts/version/rAwSL8Wn) |
 | both | YUNG's Extras (Forge/NeoForge) | `yungsextras` | 1.19.2-Forge-3.1.0 | `YungsExtras-1.19.2-Forge-3.1.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/yungs-extras/files/4031230) [MR](https://modrinth.com/mod/yungs-extras/version/Ltax470w) |
-| both | Yuushya Modelling | `yuushya_modelling` | 2.2.0 | `yuushya-modelling-1.19.2-forge-2.2.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/yuushya-modelling/files/5739072) [MR](https://modrinth.com/mod/yuushya-modelling/version/6PlAnTuC) |
 
 ## Nested in own jars (Jar-in-Jar, ship inside the bundle, not downloaded separately)
 
@@ -449,7 +451,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | `creativedelight-1.1.0.jar` | `delightful` | 3.4.1-ce-19.2-01 | `repackedDelightful-3.4.1-ce-19.2-01.jar` |
 | `creativedelight-1.1.0.jar` | `hearthandharvest` | 1.4.1-ce-19.2-04 | `backportedHearth-1.4.1-ce-19.2-04.jar` |
 | `creativedelight-1.1.0.jar` | `roll_delight` | 1.3.1-ce-19.2-01 | `backportedRoll-1.3.1-ce-19.2-01.jar` |
-| `creativedelight-1.1.0.jar` | `largemeals` | 1.3.0-ce-19.2-01 | `backportedLargeMeals-1.3.0-ce-19.2-01.jar` |
+| `creativedelight-1.1.0.jar` | `largemeals` | 1.3.0-ce-19.2-02 | `backportedLargeMeals-1.3.0-ce-19.2-02.jar` |
 | `creativedelight-1.1.0.jar` | `barbequesdelight` | 1.3.0-ce-19.2-01 | `backportedBarbeques-1.3.0-ce-19.2-01.jar` |
 | `creativedelight-1.1.0.jar` | `veggiesdelight` | 1.9.2-ce-19.2-05 | `backportedVeggies-1.9.2-ce-19.2-05.jar` |
 | `creativedelight-1.1.0.jar` | `vintagedelight` | 0.1.6-ce-19.2-18 | `backportedVintage-0.1.6-ce-19.2-18.jar` |
@@ -460,7 +462,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | `creativedelight-1.1.0.jar` | `create__the_salt` | 1.19.2-1.1.0-ce-19.2-01 | `repackedCreateSalt-1.19.2-1.1.0-ce-19.2-01.jar` |
 | `creativedelight-1.1.0.jar` | `canned_goods` | 1.19.2-3-ce-19.2-01 | `repackedCannedGoods-1.19.2-3-ce-19.2-01.jar` |
 | `creativedelight-1.1.0.jar` | `goldenfood` | 2.0.0-ce-19.2-02 | `portedGolden-2.0.0-ce-19.2-02.jar` |
-| `creativeengineering-2.0.0.jar` | `creativeoxidation` | 1.0.0-ce-19.2-02 | `creativeoxidation-1.0.0-ce-19.2-02.jar` |
+| `creativeengineering-2.0.0.jar` | `creativeoxidation` | 1.0.0-ce-19.2-15 | `creativeoxidation-1.0.0-ce-19.2-15.jar` |
 | `creativeworldgen-1.0.0.jar` | `moremooblooms` | 1.1.0 | `moreMooblooms-1.1.0.jar` |
 | `creativeworldgen-1.0.0.jar` | `babymobs` | 1.1.0 | `babyMobs-1.1.0.jar` |
 | `creativeworldgen-1.0.0.jar` | `terrablender` | 2.0.1.128 | `terrablenderStub-2.0.1.128.jar` |
@@ -473,24 +475,24 @@ Load order is bottom-to-top as in the in-game menu (higher number = higher prior
 
 | Order | Pack | File | Source |
 |---|---|---|---|
-| 23 | CE2 Iron Armor Fix.zip | `CE2 Iron Armor Fix.zip` | local |
-| 24 | Copycat Framed Blocks | `Copycat Framed Block.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/copycat-framed-blocks/files/4809411) |
-| 25 | Create: ComputerCraft (CC: Tweaked) | `Create Computers 1.2.1 - 1.19.2.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/create-computercraft/files/5230447) [MR](https://modrinth.com/resourcepack/create-computercraft/version/auMwAVs0) |
-| 26 | Create Tweaks & Compats | `Create Tweaks Compats.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/create-style-modded-compats/files/5837384) |
-| 27 | Create Energistics | `Create-Energistics-1.1.2-mc1.18.x.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/create-energistics/files/6688465) [MR](https://modrinth.com/resourcepack/create-energistics/version/vKflaS1Y) |
-| 28 | Created Pretty Pipes | `Created Pretty Pipes1.0 FIXED.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/created-pretty-pipes/files/4356655) [MR](https://modrinth.com/resourcepack/created-pretty-pipes/version/O0rnFr9u) |
-| 29 | Eclectic Trove (Legendary Tooltips) | `EclecticTrove-1.19.2-1.3.0.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/eclectic-trove-legendary-tooltips/files/4934033) [MR](https://modrinth.com/resourcepack/eclectic-trove-legendary-tooltips/version/u6cSdlyB) |
-| 30 | Engineers GUIs | `Engineers_GUIs_1.18.2_v.01.0.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/engineers-guis/files/4126222) |
-| 31 | Golden crit - Sr_Paulo | `Golden crit.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/golden-crit-sr-paulo/files/4346655) |
-| 32 | LootrChestRetexture for Create! | `LootrChestRetexture_v1.1_1.19.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/lootrchestretexture-for-create/files/3943489) |
-| 33 | Low On Fire | `LowOnFire v26.1§8.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/low-on-fire/files/7825035) [MR](https://modrinth.com/resourcepack/low-on-fire/version/yQdcUfnr) |
-| 34 | Lower Shield - Enhanced Combat Visibility | `Lower Shield.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/lower-shield/files/6089826) |
-| 40 | Create-Style Pretty Fluid Pipes | `create_style_pretty_fluid_pipes.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/create-style-pretty-fluid-pipes/files/6563691) |
-| 41 | Updated Engineering | `Updated_Engineering_v1.7.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/updated-engineering/files/4613047) |
-| 42 | SHC Enhanced Fire | `SHC Enhanced Fire.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/shc-enhanced-fire/files/4618420) [MR](https://modrinth.com/resourcepack/shc-enhanced-fire/version/e2PWHfW5) |
-| 43 | Immersive Engineering Break Switch Sound Replacement | `IE Breaker Switch Sound.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/immersive-engineering-break-switch-sound/files/2909191) |
-| 44 | Squirming Silverfish (+ LITE version)  | `SquirmingSilverfish [1.13 - 26.3]   (v2).zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/squirming-silverfish/files/9013579) |
-| 45 | (Bee's) Fancy Crops | `Fancy Crops v1.2.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/fancy-crops/files/6779837) [MR](https://modrinth.com/resourcepack/fancy-crops/version/TQMLlyko) |
+| 22 | CE2 Iron Armor Fix.zip | `CE2 Iron Armor Fix.zip` | local |
+| 23 | Copycat Framed Blocks | `Copycat Framed Block.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/copycat-framed-blocks/files/4809411) |
+| 24 | Create: ComputerCraft (CC: Tweaked) | `Create Computers 1.2.1 - 1.19.2.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/create-computercraft/files/5230447) [MR](https://modrinth.com/resourcepack/create-computercraft/version/auMwAVs0) |
+| 25 | Create Tweaks & Compats | `Create Tweaks Compats.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/create-style-modded-compats/files/5837384) |
+| 26 | Create Energistics | `Create-Energistics-1.1.2-mc1.18.x.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/create-energistics/files/6688465) [MR](https://modrinth.com/resourcepack/create-energistics/version/vKflaS1Y) |
+| 27 | Created Pretty Pipes | `Created Pretty Pipes1.0 FIXED.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/created-pretty-pipes/files/4356655) [MR](https://modrinth.com/resourcepack/created-pretty-pipes/version/O0rnFr9u) |
+| 28 | Eclectic Trove (Legendary Tooltips) | `EclecticTrove-1.19.2-1.3.0.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/eclectic-trove-legendary-tooltips/files/4934033) [MR](https://modrinth.com/resourcepack/eclectic-trove-legendary-tooltips/version/u6cSdlyB) |
+| 29 | Engineers GUIs | `Engineers_GUIs_1.18.2_v.01.0.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/engineers-guis/files/4126222) |
+| 30 | Golden crit - Sr_Paulo | `Golden crit.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/golden-crit-sr-paulo/files/4346655) |
+| 31 | LootrChestRetexture for Create! | `LootrChestRetexture_v1.1_1.19.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/lootrchestretexture-for-create/files/3943489) |
+| 32 | Low On Fire | `LowOnFire v26.1§8.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/low-on-fire/files/7825035) [MR](https://modrinth.com/resourcepack/low-on-fire/version/yQdcUfnr) |
+| 33 | Lower Shield - Enhanced Combat Visibility | `Lower Shield.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/lower-shield/files/6089826) |
+| 39 | Create-Style Pretty Fluid Pipes | `create_style_pretty_fluid_pipes.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/create-style-pretty-fluid-pipes/files/6563691) |
+| 40 | Updated Engineering | `Updated_Engineering_v1.7.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/updated-engineering/files/4613047) |
+| 41 | SHC Enhanced Fire | `SHC Enhanced Fire.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/shc-enhanced-fire/files/4618420) [MR](https://modrinth.com/resourcepack/shc-enhanced-fire/version/e2PWHfW5) |
+| 42 | Immersive Engineering Break Switch Sound Replacement | `IE Breaker Switch Sound.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/immersive-engineering-break-switch-sound/files/2909191) |
+| 43 | Squirming Silverfish (+ LITE version)  | `SquirmingSilverfish [1.13 - 26.3]   (v2).zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/squirming-silverfish/files/9013579) |
+| 44 | (Bee's) Fancy Crops | `Fancy Crops v1.2.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/fancy-crops/files/6779837) [MR](https://modrinth.com/resourcepack/fancy-crops/version/TQMLlyko) |
 | off | Clear Glass with Connected Textures! [16x] | `Clear Glass Pack 1.21.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/clear-glass-pack/files/5431060) |
 | off | Create Style Sophisticated Backpacks | `CreateSophBackpacks.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/create-sophisticated-backpacks/files/7707479) [MR](https://modrinth.com/resourcepack/create-sophisticated-backpacks/version/3WMwR0Mh) |
 | off | Fancy Beds | `Fancy_Beds-v4.2.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/fancy-beds/files/8672129) [MR](https://modrinth.com/resourcepack/fancy-beds/version/Zdz7XQhL) |
@@ -510,7 +512,6 @@ tempad_upstream_assets
 roll_upstream_assets
 oceanic_upstream_assets
 miners_upstream_assets
-largemeals_upstream_assets
 goldenfood_upstream_assets
 enders_upstream_assets
 creativedelight_compartment_art
@@ -575,7 +576,6 @@ creativecommon:loading_tips
 | Mod | File | Source |
 |---|---|---|
 | ConnectedTexturesMod | `CTM-1.19.2-1.1.6+8.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/ctm/files/4393695) |
-| Cold Sweat | `ColdSweat-2.4.5.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/cold-sweat/files/9391561) [MR](https://modrinth.com/mod/cold-sweat/version/5easv7vz) |
 | Copper Drops | `CopperDrops-1.1.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/copper-drops/files/4889063) |
 | Create: Copper Splashing | `Create_Copper_Splashing_v2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/create-copper-splashing/files/6536354) |
 | Create Waystone Recipes | `Create_Waystone_Recipes_1.19_v2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/create-waystone-recipes/files/6536359) |

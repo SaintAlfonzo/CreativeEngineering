@@ -1,0 +1,1002 @@
+# Scratch queue rows WGE (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/WGE.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title SQ-WGE Worldgen edit plan, built part, 2026-11-02 ([plan_worldgen_edit.md](../plan_worldgen_edit.md) A1 to A5, B1, B5; TODO `worldgen/biomes #9`, `locate #5`, `earthfill #4`, `rates-and-groups #6 #9 #11 #12`, `seasons #2`)
+@@family server/worldgen/structures
+@@feature creative_worldgen
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen development/creativeWorldgen/src/main/resources kubejs/data/creativeworldgen/kubejs development/creativeWorldgen/members/mooblooms/src kubejs/generation_scripts/worldgen config/waystones-common.toml tools/gen_structure_groups.py tools/check_moobloom_data.py tools/changelog_lint.py kubejs/data/philipsruins tools/gen_nether_swaps.py tools/check_worldgen_json.py tools/test_pool_merge
+@@owns development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java
+@@phase worldgen
+@@date 2026-11-02
+@@jars creativeworldgen
+@@sources feature_writeup/old_plans_need_execute/plan_worldgen_edit.md
+@@text
+@@text Rewritten in depth 2026-11-02 (one row per changed value, each with a before/after number to compare). Targets: Creative Common
+@@text 1.1.07 and Creative Atmosphere 1.0.0 installed in `mods/` 2026-11-02 00:18 or later, plus the same-day data / config edits
+@@text (`pool_config.json`, `structure_groups.json`, `structure_tags.json`, `biome_config.json`, `waystones-common.toml`,
+@@text `creativeengineering-common.toml`; the scratch server needs `waystones-common.toml` copied from `config/`, `prep_srv.sh`
+@@text does not carry it). Fresh normal world (group B) for every worldgen row; seed 8675309 so numbers compare with SQ-WG30.
+@@text Rows 00b to 18 (added 2026-11-02 late) cover steps 3 to 5: A6, A7, B2 to B4, C3 to C6, N1 to N11; they need the Creative Worldgen jar from the wave 5 carve (B2 punch, C6 meteorite heights; Creative Common no longer holds worldgen) and `end_divers.js`. Not queued: B6 (no rule built, owner call), C1 (runs inside the scratch session as SQ-TER-05), N2 and N3 (already in SQ-PSW).
+@@text Order: 00 (offline, no boot), then one group B boot for 01 to 05 and 08, one group A boot for 06, one client session for 07.
+@@text
+@@table
+## SQ-WGE-00 | (all)
+@group none, offline
+@commands `bash tools/test_pool_merge/run.sh`; `python3 tools/gen_structure_groups.py --check`; `python3 tools/changelog_lint.py`; `python3 -c "import json;[json.load(open(f)) for f in ('kubejs/generation_scripts/worldgen/pool_config.json','kubejs/generation_scripts/worldgen/structure_groups.json','kubejs/generation_scripts/worldgen/structure_tags.json','kubejs/generation_scripts/worldgen/biome_config.json')]"`; `diff config/waystones-common.toml configs_edited/root_config/waystones-common.toml`; same diff for `creativeengineering-common.toml`
+@pass merge harness prints `ALL PASS` (6 ok lines); groups check passes and lists no new warning; lint 0 errors and no `unreleased.md` warning; JSON loads; both diffs empty
+@fails harness: `PoolTuner.mergeCurrent`; diff: re-copy the config to `configs_edited/`
+@reviewed 2026-11-16
+shell cd $INST && bash tools/test_pool_merge/run.sh > /tmp/wge00_merge.txt 2>&1; tail -8 /tmp/wge00_merge.txt; grep -q "ALL PASS" /tmp/wge00_merge.txt
+shell cd $INST && python3 tools/gen_structure_groups.py --check 2>&1 | tail -12
+shell cd $INST && python3 tools/changelog_lint.py 2>&1 | tail -6
+shell cd $INST && python3 -c "import json;[json.load(open(f)) for f in ('kubejs/generation_scripts/worldgen/pool_config.json','kubejs/generation_scripts/worldgen/structure_groups.json','kubejs/generation_scripts/worldgen/structure_tags.json','kubejs/generation_scripts/worldgen/biome_config.json')]" && echo JSON_OK
+shell cd $INST && diff config/waystones-common.toml configs_edited/root_config/waystones-common.toml && diff config/creativeworldgen-common.toml configs_edited/root_config/creativeworldgen-common.toml && echo DIFFS_EMPTY
+look rows/<ID>.shell.txt: merge harness ALL PASS (6 ok lines); groups check lists no new warning; changelog lint 0 errors and no unreleased.md warning; JSON_OK; DIFFS_EMPTY (the worldgen keys moved to creativeworldgen-common.toml with the wave 5 carve)
+## SQ-WGE-01a | (A1)
+@group B, fresh world
+@commands before boot: `grep -n -A2 'nullscape:shadowlands' kubejs/generation_scripts/worldgen/biome_config.json` (multiplier 0.75); boot; `grep -i 'BiomeLayoutTuner\|biome solver' OUT/srv/logs/latest.log`
+@pass the solver summary names `nullscape:shadowlands` with a modeled End share near 14 % (aim about 16 % of the surface); no solver note for it, `crystal_peaks` still 3 and `void_barrens` 2 (3.95 % / 5.41 % in the old samples); no ERROR from the tuner
+@fails cached layout used: delete `biome_layout_cache.json.gz` in the scratch `OUT/srv` and reboot; multiplier not 0.75
+@reviewed 2026-11-16
+shell grep -n -A2 'nullscape:shadowlands' $INST/kubejs/generation_scripts/worldgen/biome_config.json | head -4
+shell cd $INST && python3 -c "import json,re; s=open('kubejs/generation_scripts/worldgen/biome_config.json').read(); [print(b, re.search(r'\"'+b+r'\": \{[^}]*\}', s).group(0).replace(chr(10), ' ')) for b in ('nullscape:shadowlands', 'nullscape:crystal_peaks', 'nullscape:void_barrens')]"
+shell grep -aiE 'BiomeLayoutTuner' logs/latest.log | cut -c1-300 | head -5; true
+bootreject (?i)(BiomeLayoutTuner|biome solver).*ERROR
+look rows/<ID>.shell.txt: the stats the tuner wrote back to biome_config.json: nullscape:shadowlands multiplier 0.75 and result_pct near 14 (aim about 16 % of the surface), crystal_peaks multiplier 3 and void_barrens 2 (the tuner logs nothing)
+## SQ-WGE-01b | (A1)
+@phase long
+@group B
+@commands `execute in minecraft:the_end run locate biome nullscape:shadowlands` from 0 0 and after `tp` to 3000 0, 0 3000 and -3000 -3000 (outer islands start near 1000); then the 20,000-point End sample used in SQ-WG30-E03 (`tools/scratch_query/zq_probe.js` End climate dump)
+@pass shadowlands found from all four spots, nearest find under 3000 blocks from each (owner, 2026-12-16: the clusters are accepted); sample share of shadowlands between 12 and 20 % (old 10.7 %); crystal peaks and void barrens still found (SQ-WG30-E03 numbers within a factor of 1.3)
+@fails share still near 10 %: the multiplier is applied before another donor re-solve, read the solver line; `end_highlands` taking its place: biome_tuning.md F4
+@reviewed 2026-12-16
+> execute in minecraft:the_end run forceload add -3008 -3008 -2992 -2992
+sleep 2
+> execute in minecraft:the_end run forceload add -8 2992 8 3008
+sleep 2
+> execute in minecraft:the_end run forceload add 2992 -8 3008 8
+sleep 2
+> execute in minecraft:the_end run forceload add -8 -8 8 8
+sleep 2
+> execute in minecraft:the_end positioned 0 70 0 run locate biome nullscape:shadowlands
+waitlog (The nearest nullscape:shadowlands is at|Could not find|timed out after) 600
+capture SHA The nearest nullscape:shadowlands is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_end positioned 3000 70 0 run locate biome nullscape:shadowlands
+waitlog (The nearest nullscape:shadowlands is at|Could not find|timed out after) 600
+capture SHB The nearest nullscape:shadowlands is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_end positioned 0 70 3000 run locate biome nullscape:shadowlands
+waitlog (The nearest nullscape:shadowlands is at|Could not find|timed out after) 600
+capture SHC The nearest nullscape:shadowlands is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_end positioned -3000 70 -3000 run locate biome nullscape:shadowlands
+waitlog (The nearest nullscape:shadowlands is at|Could not find|timed out after) 600
+capture SHD The nearest nullscape:shadowlands is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_end positioned 3000 70 0 run locate biome nullscape:crystal_peaks
+waitlog (The nearest nullscape:crystal_peaks is at|Could not find|timed out after) 600
+> execute in minecraft:the_end positioned 3000 70 0 run locate biome nullscape:void_barrens
+waitlog (The nearest nullscape:void_barrens is at|Could not find|timed out after) 600
+count The nearest nullscape:shadowlands is at .*\((\d{1,3}|[12]\d\d\d) blocks away\) == 4
+count The nearest nullscape:(crystal_peaks|void_barrens) is at == 2
+reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
+look the 20,000-point End share sample (shadowlands 12 to 20 %, old 10.7 %) has no /cdevtest verb (zq_probe.js End climate dump retired): judge it from SQ-WG30-E03's sampler when that row runs, or leave it to the owner
+## SQ-WGE-02a | (A2)
+@group B
+@commands `qrun.py toml` read of `[worldgen.locate] searchTimeoutSeconds`; delete that toml line and reboot once (or read the spec default via `/zcfg`)
+@pass toml shows 120; with the line removed Forge writes 120 back (CEConfig default)
+@fails CEConfig default not rebuilt: check the jar in `mods/` is the 00:18 build
+@reviewed 2026-11-16
+shell grep -nE '^\s*searchTimeoutSeconds' config/creativeworldgen-common.toml; grep -qE '^\s*searchTimeoutSeconds = 120' config/creativeworldgen-common.toml
+shell grep -n 'searchTimeoutSeconds' $INST/development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/*Config*.java $INST/development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/*/*Config*.java 2>/dev/null | head -4; true
+look the spec default in the source line is 120 (the delete-and-reboot half needs its own boot: optional)
+## SQ-WGE-02b | (A2)
+@group B
+@commands SQ-WG30-C05 at 120: `/locate structure creativeworldgen:meta/fortified_camps` from 0 0 and from 2448 -624, `meta/fortified_ruins` from 0 0
+@pass each answers, or ends with exactly one `[locate] ... timed out after 120 s` line; previous answers were 1 to 5 s (1823 / 3019 / 2608 blocks), so none should time out; server keeps ticking
+@fails a timeout where C05 passed at 300 s: the earlier answers were slow only on a cold world, rerun; message says 300: toml not updated
+@reviewed 2026-11-16
+> forceload add 2440 -632 2456 -616
+sleep 2
+> execute in minecraft:overworld positioned 0 70 0 run locate structure creativeworldgen:meta/fortified_camps
+waitlog (The nearest creativeworldgen:meta/fortified_camps is at|Could not find|timed out after) 400
+> execute in minecraft:overworld positioned 2448 70 -624 run locate structure creativeworldgen:meta/fortified_camps
+waitlog (The nearest creativeworldgen:meta/fortified_camps is at|Could not find|timed out after) 400
+> execute in minecraft:overworld positioned 0 70 0 run locate structure creativeworldgen:meta/fortified_ruins
+waitlog (The nearest creativeworldgen:meta/fortified_ruins is at|Could not find|timed out after) 400
+count The nearest creativeworldgen:meta/fortified_(camps|ruins) is at == 3
+reject timed out after 300 s
+count \[locate\].*timed out after 120 s <= 1
+reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
+look any timeout line names 120 s (300 = toml not updated); previous answers were 1 to 5 s
+## SQ-WGE-02c | (A2)
+@group B
+@commands set `searchTimeoutSeconds = 5` in the scratch toml, reboot, `/locate structure minecraft:mansion` from 0 0 (rare, long), then `/locate structure creativeworldgen:meta/fortified_ruins`; restore 120
+@pass the mansion search ends as not found with a `[locate] ... timed out after 5 s` line and its counters; the tick time stays under 100 ms during it; fortified ruins either answers or times out the same way; thread free for the next search
+@fails no timeout line: `LocateStats.expired` path or the value is not read per search
+@reviewed 2026-11-26
+@absent minecraft:mansion (structure id: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
+# 2026-11-26 (writer-3): the value is "applies to new searches immediately" (CWGConfig), the boot makes the edit certain; restored at the end
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.locate searchTimeoutSeconds 5
+restart
+> locate structure minecraft:mansion
+waitlog (The nearest minecraft:mansion|Could not find a structure of type "minecraft:mansion") 120
+expect \[locate\] .*timed out after 5 s
+> locate structure creativeworldgen:meta/fortified_ruins
+waitlog (The nearest creativeworldgen:meta/fortified_ruins|Could not find a structure of type "creativeworldgen:meta/fortified_ruins") 120
+reject Can't keep up|ticks behind
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.locate searchTimeoutSeconds 120
+restart
+look the mansion search ended as not found with the [locate] timed out after 5 s line and its counters; fortified ruins either answered or timed out the same way (a timeout line again is fine); no lag line during the search
+
+## SQ-WGE-03a | (A3)
+@group B
+@commands `python3 -c` over `structure_tags.json`: `eugene:undead_castle` in `land/plains` and `land/taiga`, not in `land/highlands`; boot; `grep -i 'earth.fill.*override\|undead_castle' OUT/srv/logs/latest.log`
+@pass tag lists as stated; the override line reads `eugene:undead_castle` water 24, air 800, mound 400
+@fails toml copy differs (`diff` in 00); override string malformed: `EarthFillConfig` parse log
+@reviewed 2026-11-16
+shell cd $INST && python3 -c "import json; t=json.load(open('kubejs/generation_scripts/worldgen/structure_tags.json')); s=json.dumps(t); import re; [print(k, 'eugene:undead_castle' in json.dumps(v)) for k,v in t['tags'].items() if re.search(r'land/(plains|taiga|highlands)', k)]"
+shell grep -n 'undead_castle' config/creativeworldgen-common.toml
+look rows/<ID>.shell.txt: undead_castle True for land/plains and land/taiga, False for land/highlands; the toml overrides line reads eugene:undead_castle=24,800,400 (water 24, air 800, mound 400; the mod logs no override line at boot)
+## SQ-WGE-03b | (A3)
+@group B
+@commands SQ-EF-06 again, two r 400 squares (plains/taiga and highlands, `/locate biome terralith:alpine_highlands`); `/cwglocate census 96 <x> <z>` for `eugene:undead_castle` over 4 centres; `grep 'eugene:undead_castle'` earth-fill log lines (`log = ALL`)
+@pass no castle starts in a highlands biome (`getNoiseBiome` probe per start); every plains/taiga castle that the old limit canceled with 562 to 708 over air is now kept (log shows kept, air value, limit 800); castle count in the census about the same as before per area (fits no longer include highlands, so a drop in highland-adjacent area is expected, not a fail); `tp` to one kept castle on a slope: no earth over more than 6 blocks of air (ST-240)
+@fails cancels still logged with air over 800: the beard sees terrain far below, raise the limit and note the measured value; castles in highlands: groups not regenerated, `structure_group_estimates.md` castle row should read spacing 100
+@superseded covered by SQ-EFB-14 (castle biome, air gaps) and SQ-EF-06 (slopes)
+
+## SQ-WGE-04a | (A4)
+@group B
+@commands `python3 tools/gen_structure_groups.py --check`; in `structure_groups.json` the 8 weights are acacia 30, birch 24, cherry 51, desert 3, end 3, jungle 30, mangrove 15, oak 15 and `frequency` unchanged
+@pass all 8 `tuned` strings end `weight x3 by hand (user, 2026-11-01)`; no value reverted; the estimates table lists acacia 115, birch 169, cherry 137, desert 355, jungle 91, mangrove 765, oak 190, end 232 chunks per start
+@fails a `--fit-rates` or `--refit` rerun overwrote the weights
+@reviewed 2026-11-16
+shell cd $INST && python3 tools/gen_structure_groups.py --check 2>&1 | tail -8
+shell cd $INST && python3 -c "import json; g=json.dumps(json.load(open('kubejs/generation_scripts/worldgen/structure_groups.json'))); print(g.count('weight x3 by hand (user, 2026-11-01)'))"
+shell cd $INST && grep -nE '(acacia|birch|cherry|desert|end|jungle|mangrove|oak_wood)_pillager_tower' kubejs/generation_scripts/worldgen/structure_group_estimates.md | head -10
+look rows/<ID>.shell.txt: 8 `weight x3 by hand` strings; weights acacia 30, birch 24, cherry 51, desert 3, end 3, jungle 30, mangrove 15, oak 15; estimates acacia 115, birch 169, cherry 137, desert 355, jungle 91, mangrove 765, oak 190, end 232 chunks per start
+## SQ-WGE-04b | (A4)
+@phase long
+@group B, seed 8675309
+@commands `/cwglocate census 128 0 0` and `... 4000 4000`; a shell pools the 8 `mysticrift_pillagers_towers_aris:*_pillager_tower` rows of both files (slots, predictedMaybe, built, misses by reason, takenBy)
+@pass both census files finished (cancelled false) with 0 false negatives; all 8 tower types listed in both (they stay members of the pillager_settlements grid); the shell exits 0. The pooled table (eligible slots, built, misses by reason, which members took the slots) is information for the owner: the weight change itself (x3, 1 per N estimates) is SQ-WGE-04a's offline check, and a census on the fixed test seed gives the same tower numbers every run (r1203d to r1213b4: 128 slots, 38 eligible, 1 built), so it holds no rate to compare with the old estimates
+@fails camps / statues fell: the group's other members lost slots, give the shortfall in the TODO row
+@reviewed 2026-12-14
+# 2026-12-14 (r1213b4 INCONCLUSIVE, row fault): the census JSON holds per-slot predictions, built and known starts and miss
+# reasons, not a start rate, and on seed 8675309 it is the same every run, so the 1.3 to 2.2 times look against the old
+# estimates could never be read. The row now checks what the census holds (finished, no false negatives, every tower
+# still in the grid) and prints the pooled tower table; the rate claim stays with SQ-WGE-04a (weights and estimates).
+> cwglocate census 128 0 0
+waitlog \[cwglocate\] census done 1800
+shell cp $INST/kubejs/exported/worldgen/locate_census.json ../wge04b_census_0_0.json 2>/dev/null || cp kubejs/exported/worldgen/locate_census.json ../wge04b_census_0_0.json; grep -o '"[a-z_]*:[a-z_]*_pillager_tower"[^}]*' ../wge04b_census_0_0.json | head -10
+> cwglocate census 128 4000 4000
+waitlog \[cwglocate\] census done 1800
+shell cp kubejs/exported/worldgen/locate_census.json ../wge04b_census_4000.json; grep -o '"[a-z_]*:[a-z_]*_pillager_tower"[^}]*' ../wge04b_census_4000.json | head -10
+reject census done \(stopped\)
+reject \d+ false negatives \(prediction bug
+shell python3 -I -c "exec('import json,sys\nT=[\"acacia\",\"birch\",\"cherry\",\"desert\",\"end\",\"jungle\",\"mangrove\",\"oak_wood\"]\nok=True; P=dict()\nfor f in (\"../wge04b_census_0_0.json\",\"../wge04b_census_4000.json\"):\n d=json.load(open(f)); S=dict((s[\"structure\"],s) for s in d[\"structures\"])\n print(\"SQ-WGE-04b\",f,\"slotChunks\",d[\"slotChunks\"],\"cancelled\",d[\"cancelled\"],\"falseNegatives\",d[\"falseNegatives\"])\n ok=ok and not d[\"cancelled\"] and d[\"falseNegatives\"]==0\n for t in T:\n  s=S.get(\"mysticrift_pillagers_towers_aris:\"+t+\"_pillager_tower\")\n  if s is None: print(\"SQ-WGE-04b missing tower\",t,\"in\",f); ok=False; continue\n  q=P.setdefault(t,dict(slots=0,maybe=0,built=0,misses=0,why=dict(),taken=dict()))\n  q[\"slots\"]+=s[\"slots\"]; q[\"maybe\"]+=s[\"predictedMaybe\"]; q[\"built\"]+=s.get(\"built\",0); q[\"misses\"]+=s.get(\"misses\",0)\n  [q[\"why\"].__setitem__(k,q[\"why\"].get(k,0)+v) for k,v in s.get(\"missReasons\",dict()).items()]\n  [q[\"taken\"].__setitem__(k,q[\"taken\"].get(k,0)+v) for k,v in s.get(\"takenBy\",dict()).items()]\nfor t,q in P.items(): print(\"SQ-WGE-04b tower\",t,\"slots\",q[\"slots\"],\"eligible\",q[\"maybe\"],\"built\",q[\"built\"],\"misses\",q[\"misses\"],q[\"why\"],\"takenBy\",q[\"taken\"])\nprint(\"SQ-WGE-04b towers built\",sum(q[\"built\"] for q in P.values()),\"of\",sum(q[\"maybe\"] for q in P.values()),\"eligible slots (information)\")\nprint(\"SQ-WGE-04b census ok\" if ok else \"SQ-WGE-04b census BAD\")\nsys.exit(0 if ok else 1)')"
+
+## SQ-WGE-05a | (A5)
+@group B, fresh world
+@commands `grep -n 'frequency\|forceSpawnInVillages' OUT/srv/config/waystones-common.toml`; `/locate structure` has no waystone entry, so use `/cwglocate census 128 0 0` or a block probe over 40,000 chunks counting `waystones:*waystone*` blocks outside villages (`zq_probe.js`)
+@pass toml frequency 60 and forceSpawnInVillages true; lone waystones about 1 per 60 chunks of free land (was 25: about 5.8 times fewer in count), deserts no longer the densest area
+@fails `waystones-common.toml` not in the scratch `config/`; a world made before the change: use a new level-name
+@reviewed 2026-11-16
+shell grep -nE 'frequency|forceSpawnInVillages' config/waystones-common.toml | grep -v '#'
+> forceload add -128 -128 127 127
+sleep 60
+# a count box is at most 262144 blocks (64x64x64): the 256-block square runs as slices from y 30 (no land waystone lower); the shell sums them
+> say WGE05A begin
+> cdevtest count -128 30 -128 127 33 127 #waystones:waystones
+> cdevtest count -128 34 -128 127 37 127 #waystones:waystones
+> cdevtest count -128 38 -128 127 41 127 #waystones:waystones
+> cdevtest count -128 42 -128 127 45 127 #waystones:waystones
+> cdevtest count -128 46 -128 127 49 127 #waystones:waystones
+> cdevtest count -128 50 -128 127 53 127 #waystones:waystones
+> cdevtest count -128 54 -128 127 57 127 #waystones:waystones
+> cdevtest count -128 58 -128 127 61 127 #waystones:waystones
+> cdevtest count -128 62 -128 127 65 127 #waystones:waystones
+> cdevtest count -128 66 -128 127 69 127 #waystones:waystones
+> cdevtest count -128 70 -128 127 73 127 #waystones:waystones
+> cdevtest count -128 74 -128 127 77 127 #waystones:waystones
+> cdevtest count -128 78 -128 127 81 127 #waystones:waystones
+> cdevtest count -128 82 -128 127 85 127 #waystones:waystones
+> cdevtest count -128 86 -128 127 89 127 #waystones:waystones
+> cdevtest count -128 90 -128 127 93 127 #waystones:waystones
+> cdevtest count -128 94 -128 127 97 127 #waystones:waystones
+> cdevtest count -128 98 -128 127 101 127 #waystones:waystones
+> cdevtest count -128 102 -128 127 105 127 #waystones:waystones
+> cdevtest count -128 106 -128 127 109 127 #waystones:waystones
+> cdevtest count -128 110 -128 127 113 127 #waystones:waystones
+> cdevtest count -128 114 -128 127 117 127 #waystones:waystones
+> cdevtest count -128 118 -128 127 121 127 #waystones:waystones
+> cdevtest count -128 122 -128 127 125 127 #waystones:waystones
+> cdevtest count -128 126 -128 127 129 127 #waystones:waystones
+> cdevtest count -128 130 -128 127 133 127 #waystones:waystones
+> cdevtest count -128 134 -128 127 137 127 #waystones:waystones
+> cdevtest count -128 138 -128 127 141 127 #waystones:waystones
+> cdevtest count -128 142 -128 127 145 127 #waystones:waystones
+> cdevtest count -128 146 -128 127 149 127 #waystones:waystones
+> cdevtest count -128 150 -128 127 153 127 #waystones:waystones
+> cdevtest count -128 154 -128 127 157 127 #waystones:waystones
+> cdevtest count -128 158 -128 127 161 127 #waystones:waystones
+> cdevtest count -128 162 -128 127 165 127 #waystones:waystones
+> cdevtest count -128 166 -128 127 169 127 #waystones:waystones
+> cdevtest count -128 170 -128 127 173 127 #waystones:waystones
+> cdevtest count -128 174 -128 127 177 127 #waystones:waystones
+> cdevtest count -128 178 -128 127 181 127 #waystones:waystones
+> cdevtest count -128 182 -128 127 185 127 #waystones:waystones
+> cdevtest count -128 186 -128 127 189 127 #waystones:waystones
+> cdevtest count -128 190 -128 127 193 127 #waystones:waystones
+> cdevtest count -128 194 -128 127 197 127 #waystones:waystones
+> cdevtest count -128 198 -128 127 201 127 #waystones:waystones
+> cdevtest count -128 202 -128 127 205 127 #waystones:waystones
+> cdevtest count -128 206 -128 127 209 127 #waystones:waystones
+> cdevtest count -128 210 -128 127 213 127 #waystones:waystones
+> cdevtest count -128 214 -128 127 217 127 #waystones:waystones
+> cdevtest count -128 218 -128 127 221 127 #waystones:waystones
+> cdevtest count -128 222 -128 127 225 127 #waystones:waystones
+> cdevtest count -128 226 -128 127 229 127 #waystones:waystones
+> cdevtest count -128 230 -128 127 233 127 #waystones:waystones
+> cdevtest count -128 234 -128 127 237 127 #waystones:waystones
+> cdevtest count -128 238 -128 127 241 127 #waystones:waystones
+> cdevtest count -128 242 -128 127 245 127 #waystones:waystones
+> cdevtest count -128 246 -128 127 249 127 #waystones:waystones
+> cdevtest count -128 250 -128 127 253 127 #waystones:waystones
+> cdevtest count -128 254 -128 127 257 127 #waystones:waystones
+> cdevtest count -128 258 -128 127 261 127 #waystones:waystones
+> cdevtest count -128 262 -128 127 265 127 #waystones:waystones
+> cdevtest count -128 266 -128 127 269 127 #waystones:waystones
+> cdevtest count -128 270 -128 127 273 127 #waystones:waystones
+> cdevtest count -128 274 -128 127 277 127 #waystones:waystones
+> cdevtest count -128 278 -128 127 281 127 #waystones:waystones
+> cdevtest count -128 282 -128 127 285 127 #waystones:waystones
+> cdevtest count -128 286 -128 127 289 127 #waystones:waystones
+> cdevtest count -128 290 -128 127 293 127 #waystones:waystones
+> cdevtest count -128 294 -128 127 297 127 #waystones:waystones
+> cdevtest count -128 298 -128 127 301 127 #waystones:waystones
+> cdevtest count -128 302 -128 127 305 127 #waystones:waystones
+> cdevtest count -128 306 -128 127 309 127 #waystones:waystones
+> cdevtest count -128 310 -128 127 313 127 #waystones:waystones
+> cdevtest count -128 314 -128 127 317 127 #waystones:waystones
+> cdevtest count -128 318 -128 127 320 127 #waystones:waystones
+> say WGE05A end
+waitlog WGE05A end 900
+shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a+' begin' in l]+[0]);t={};[t.__setitem__(m[1],t.get(m[1],0)+int(m[2])) for l in L[i:] for m in [re.search(r'verb=count block=(\S+) n=(\d+)',l)] if m];s=sum(int(m[1]) for l in L[i:] for m in [re.search(r'verb=count .*skipped_columns=(\d+)',l)] if m);print(a,'totals',t,'skipped_columns',s);z=[b for b in sys.argv[2:] if not t.get(b)];print('zero:',z);sys.exit(1 if z else 0)" WGE05A
+> forceload remove -128 -128 127 127
+reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
+look toml frequency 60 and forceSpawnInVillages true; the shell's summed count over 256 chunks (village ones included: the `on` list shows what each stands on) is about 4 or fewer lone waystones (1 per 60 chunks; was 1 per 25); deserts no longer densest
+## SQ-WGE-05b | (A5)
+@phase long
+@group B
+@commands find 10 villages (`/locate structure minecraft:village_plains` and the other four kinds), `tp` to each, look for a waystone within 20 blocks of the village centre (probe: nearest `waystones:` block entity)
+@pass at least 7 of 10 villages have one, near the center (owner ruling 2026-12-12: threshold lowered from 8; r1103w found 8, r1212 found 7); each waystone is registered (right-click shows a name)
+@fails fewer than 7 (list the villages without one): `forceSpawnInVillages` not read, or a village mod (Towns and Towers, Villages and Pillages) without the waystone piece, list which
+@reviewed 2026-12-12
+@absent minecraft:village_plains minecraft:village_desert minecraft:village_savanna minecraft:village_snowy minecraft:village_taiga (structure ids: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
+> execute in minecraft:overworld positioned 0 70 0 run locate structure minecraft:village_plains
+waitlog (The nearest minecraft:village_plains is at|Could not find|timed out after) 600
+capture VA The nearest minecraft:village_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VA1-24} {VA3-24} {VA1+24} {VA3+24}
+sleep 10
+# a count box is at most 262144 blocks: 41 x 155 x 41 (y 6 to 160, below any village surface)
+> cdevtest count {VA1-20} 6 {VA3-20} {VA1+20} 160 {VA3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VA1-24} {VA3-24} {VA1+24} {VA3+24}
+> execute in minecraft:overworld positioned 0 70 0 run locate structure minecraft:village_desert
+waitlog (The nearest minecraft:village_desert is at|Could not find|timed out after) 600
+capture VB The nearest minecraft:village_desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VB1-24} {VB3-24} {VB1+24} {VB3+24}
+sleep 10
+> cdevtest count {VB1-20} 6 {VB3-20} {VB1+20} 160 {VB3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VB1-24} {VB3-24} {VB1+24} {VB3+24}
+> execute in minecraft:overworld positioned 0 70 0 run locate structure minecraft:village_savanna
+waitlog (The nearest minecraft:village_savanna is at|Could not find|timed out after) 600
+capture VC The nearest minecraft:village_savanna is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VC1-24} {VC3-24} {VC1+24} {VC3+24}
+sleep 10
+> cdevtest count {VC1-20} 6 {VC3-20} {VC1+20} 160 {VC3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VC1-24} {VC3-24} {VC1+24} {VC3+24}
+> execute in minecraft:overworld positioned 0 70 0 run locate structure minecraft:village_snowy
+waitlog (The nearest minecraft:village_snowy is at|Could not find|timed out after) 600
+capture VD The nearest minecraft:village_snowy is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VD1-24} {VD3-24} {VD1+24} {VD3+24}
+sleep 10
+> cdevtest count {VD1-20} 6 {VD3-20} {VD1+20} 160 {VD3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VD1-24} {VD3-24} {VD1+24} {VD3+24}
+> execute in minecraft:overworld positioned 0 70 0 run locate structure minecraft:village_taiga
+waitlog (The nearest minecraft:village_taiga is at|Could not find|timed out after) 600
+capture VE The nearest minecraft:village_taiga is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VE1-24} {VE3-24} {VE1+24} {VE3+24}
+sleep 10
+> cdevtest count {VE1-20} 6 {VE3-20} {VE1+20} 160 {VE3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VE1-24} {VE3-24} {VE1+24} {VE3+24}
+# the second village of a kind: the waitlog skips the first one's reply line (same pattern), else the capture can read the old village
+> execute in minecraft:overworld positioned 4000 70 4000 run locate structure minecraft:village_plains
+waitlog (The nearest minecraft:village_plains is at \[(?!{VA1}, )|Could not find|timed out after) 600
+capture VF The nearest minecraft:village_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VF1-24} {VF3-24} {VF1+24} {VF3+24}
+sleep 10
+> cdevtest count {VF1-20} 6 {VF3-20} {VF1+20} 160 {VF3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VF1-24} {VF3-24} {VF1+24} {VF3+24}
+> execute in minecraft:overworld positioned 4000 70 4000 run locate structure minecraft:village_desert
+waitlog (The nearest minecraft:village_desert is at \[(?!{VB1}, )|Could not find|timed out after) 600
+capture VG The nearest minecraft:village_desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VG1-24} {VG3-24} {VG1+24} {VG3+24}
+sleep 10
+> cdevtest count {VG1-20} 6 {VG3-20} {VG1+20} 160 {VG3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VG1-24} {VG3-24} {VG1+24} {VG3+24}
+> execute in minecraft:overworld positioned 4000 70 4000 run locate structure minecraft:village_savanna
+waitlog (The nearest minecraft:village_savanna is at \[(?!{VC1}, )|Could not find|timed out after) 600
+capture VH The nearest minecraft:village_savanna is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VH1-24} {VH3-24} {VH1+24} {VH3+24}
+sleep 10
+> cdevtest count {VH1-20} 6 {VH3-20} {VH1+20} 160 {VH3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VH1-24} {VH3-24} {VH1+24} {VH3+24}
+> execute in minecraft:overworld positioned 4000 70 4000 run locate structure minecraft:village_snowy
+waitlog (The nearest minecraft:village_snowy is at \[(?!{VD1}, )|Could not find|timed out after) 600
+capture VI The nearest minecraft:village_snowy is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VI1-24} {VI3-24} {VI1+24} {VI3+24}
+sleep 10
+> cdevtest count {VI1-20} 6 {VI3-20} {VI1+20} 160 {VI3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VI1-24} {VI3-24} {VI1+24} {VI3+24}
+> execute in minecraft:overworld positioned 4000 70 4000 run locate structure minecraft:village_taiga
+waitlog (The nearest minecraft:village_taiga is at \[(?!{VE1}, )|Could not find|timed out after) 600
+capture VJ The nearest minecraft:village_taiga is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {VJ1-24} {VJ3-24} {VJ1+24} {VJ3+24}
+sleep 10
+> cdevtest count {VJ1-20} 6 {VJ3-20} {VJ1+20} 160 {VJ3+20} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {VJ1-24} {VJ3-24} {VJ1+24} {VJ3+24}
+count \[cdevtest\] verb=count block=#waystones:waystones n=[1-9] >= 7
+reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
+look the villages with n=0 (ruling 2026-12-12: 7 of 10 pass); right-click one waystone in a client session for the name screen (registered)
+## SQ-WGE-05c | Waystones generate in the Nether at the 60-chunk spacing
+@family server/nether/worldgen
+@group B-nether
+@commands 2000 x 2000 blocks of Nether generated, waystone blocks counted offline
+@pass 2 to 40 waystone blocks (about 4 waystones of 1 to 2 blocks), not in lava
+@fails none: `dimensionAllowList` or `frequency`. The End is not covered
+@client false
+@reviewed 2026-12-04
+> chunky cancel
+> chunky world minecraft:the_nether
+> chunky shape square
+> chunky center 0 0
+> chunky radius 1000
+> chunky start
+waitlog Task finished for minecraft:the_nether 3600
+> save-all flush
+waitlog Saved the game 300
+shell L="$(sed -n 's/^level-name=//p' server.properties)/DIM-1"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$L" '^waystones:([a-z_]+_)?waystone$' --near '^minecraft:lava$' --json wge05c.json | head -20
+shell python3 -I -c "import json,sys; d=json.load(open('wge05c.json')); print('waystone blocks', d['total'], 'in', d['chunks_read'], 'chunks'); sys.exit(0 if 2 <= d['total'] <= 40 else 1)"
+look few or no waystone blocks have lava beside them
+reject waystones.*(Exception|error)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-WGE-06a | (B1)
+@group A
+@commands boot with the new `pool_config.json`; `grep -i 'piece order changed\|changed this edited piece\|PoolTuner' OUT/srv/logs/latest.log`; read `pool_tag_report.md` "Retuned pools"
+@pass no `piece order changed` warning in the report (no duplicate is edited); the retuned pools equal the instance report's (13 on 2026-12-02: the pillager outpost features, the village houses and streets, two PneumaticCraft pools)
+@fails warnings for unedited duplicates: `mergeCurrent` not in the jar; extra retuned pools: reset list incomplete
+@reviewed 2026-11-20
+# 2026-12-02: PoolTuner logs only a count; the warning text is in pool_tag_report.md
+shell grep -aiE 'piece order changed|changed this edited piece|PoolTuner' logs/latest.log | cut -c1-300 | head -20
+# r1120fix (2026-11-20): PoolTuner writes the report into the server copy's kubejs/generation_scripts/worldgen/ at boot
+# (feature_writeup/pool_tag_report.md does not exist, so the shell printed nothing)
+shell awk '/Retuned pools/,0' kubejs/generation_scripts/worldgen/pool_tag_report.md | head -30; test -s kubejs/generation_scripts/worldgen/pool_tag_report.md
+shell if grep -i "piece order changed" kubejs/generation_scripts/worldgen/pool_tag_report.md; then exit 1; fi; echo "no order warning"
+shell f=kubejs/generation_scripts/worldgen/pool_tag_report.md; r() { awk '/^## /{p=0} /^## Retuned/{p=1} p&&/^### /' "$1" | sort; }; diff <(r "$f") <(r "$INST/$f") && test "$(r "$f" | wc -l)" -gt 0 && echo "retuned pools: $(r "$f" | wc -l), same as the instance"
+## SQ-WGE-06b | (B1)
+@group A
+@commands compare effective weights in `pool_tag_report.md` / `pool_config.json` for `subterrestrial:cabin/deepslate/base`, `betterfortresses:bridge` (pillars 10 / 15 / 20 in that order), `nullscape:dragon_skeleton`, `unwrecked_ships:ship/sails`, `villagesandpillages:village_witch/road_and_house` against `original`
+@pass every `#2` / `#3` duplicate has `current == original` and plays that weight; sample 300 generations of the bridge pool with a probe: proportions match 10 : 15 : 20 within sampling error
+@fails pieces still permuted: pool_config.json not reset, or `canonicalOrder` reordered after the merge
+@superseded the stored weights are checked by SQ-WGE-06a and -06c; picking by weight is vanilla
+
+## SQ-WGE-06c | (B1)
+@group A
+@commands edit one duplicate by hand (`current` of a `#2` piece, say 7), reboot; then change nothing and reboot again
+@pass first reboot keeps 7 with no warning (original unchanged); to force reorder, set its stored `original` to a different number and reboot: a `piece order changed under an edited duplicate` warning appears in `pool_tag_report.md` (the log has only a count), value kept at 7
+@fails warning missing: `mergeCurrent` branch for edited entries
+@reviewed 2026-11-26
+# 2026-11-26 (writer-3): three boots; the edited duplicate is the second "empty" piece of the bastion small treasure extension pool (original 1);
+# the config is copied from the instance first so the edit has a file
+edit mkdir -p kubejs/generation_scripts/worldgen && cp -f "$INST/kubejs/generation_scripts/worldgen/pool_config.json" kubejs/generation_scripts/worldgen/pool_config.json && python3 -c 'import json; p="kubejs/generation_scripts/worldgen/pool_config.json"; d=json.load(open(p)); e=d["pools"]["minecraft:bastion/treasure/extensions/small_pool"]["elements"]["minecraft:bastion/treasure/extensions/empty #2"]; e["current"]=7; json.dump(d,open(p,"w"),indent=2)'
+restart
+shell if grep "piece order changed under an edited duplicate" kubejs/generation_scripts/worldgen/pool_tag_report.md; then exit 1; fi; echo "no order warning"
+shell python3 -c 'import json; d=json.load(open("kubejs/generation_scripts/worldgen/pool_config.json")); e=d["pools"]["minecraft:bastion/treasure/extensions/small_pool"]["elements"]["minecraft:bastion/treasure/extensions/empty #2"]; print(e)' | tee .wge06c_a && grep -q "'current': 7" .wge06c_a
+edit python3 -c 'import json; p="kubejs/generation_scripts/worldgen/pool_config.json"; d=json.load(open(p)); e=d["pools"]["minecraft:bastion/treasure/extensions/small_pool"]["elements"]["minecraft:bastion/treasure/extensions/empty #2"]; e["original"]=3; json.dump(d,open(p,"w"),indent=2)'
+restart
+shell grep "piece order changed under an edited duplicate" kubejs/generation_scripts/worldgen/pool_tag_report.md
+shell python3 -c 'import json; d=json.load(open("kubejs/generation_scripts/worldgen/pool_config.json")); e=d["pools"]["minecraft:bastion/treasure/extensions/small_pool"]["elements"]["minecraft:bastion/treasure/extensions/empty #2"]; print(e)' | tee .wge06c_b && grep -q "'current': 7" .wge06c_b
+edit cp -f "$INST/kubejs/generation_scripts/worldgen/pool_config.json" kubejs/generation_scripts/worldgen/pool_config.json
+restart
+shell if grep "piece order changed under an edited duplicate" kubejs/generation_scripts/worldgen/pool_tag_report.md; then exit 1; fi; echo "no order warning"
+
+## SQ-WGE-06d | (B1)
+@group B
+@commands ST-191: boot a normal world, `/locate structure minecraft:village_plains` and note 3 village coordinates plus a pillager outpost; stop, boot again with the same world and seed, repeat; then generate a fresh area (`/cdevplace` or `forceload`) and compare the first 5 village layouts (piece list) across two restarts
+@pass same coordinates and same layouts across restarts (canonical order is on); no `Element ... is not valid` errors on save
+@fails layouts differ per start: `canonicalOrder` off in the toml, or the sort tie-break
+@reviewed 2026-11-26
+@absent minecraft:village_plains minecraft:pillager_outpost (structure ids: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
+# 2026-11-26 (writer-3): the two locate passes run in one row with a restart between them on the same world and seed; the piece-list compare
+# of fresh layouts is a look, the coordinates are compared by shell
+> locate structure minecraft:village_plains
+waitlog The nearest minecraft:village_plains 600
+capture VA The nearest minecraft:village_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> locate structure minecraft:pillager_outpost
+waitlog The nearest minecraft:pillager_outpost 600
+capture OA The nearest minecraft:pillager_outpost is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+restart
+> locate structure minecraft:village_plains
+waitlog The nearest minecraft:village_plains 600
+capture VB The nearest minecraft:village_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> locate structure minecraft:pillager_outpost
+waitlog The nearest minecraft:pillager_outpost 600
+capture OB The nearest minecraft:pillager_outpost is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+shell test "{VA1} {VA3}" = "{VB1} {VB3}" && test "{OA1} {OA3}" = "{OB1} {OB3}" && echo "same village and outpost coordinates after the restart"
+reject Element .* is not valid
+look the first five village layouts (piece lists) of a fresh area match across two restarts of the same seed (canonicalOrder on); not automated
+
+## CQ-WGE-07a | (B5)
+@group client
+@commands WE-25: Cool Rain 1.0.2 and Serene Seasons loaded; `grep -i 'CoolRainSeasonMixin\|coolrain' logs/latest.log` after the title screen
+@pass no mixin error or `InvalidInjectionException`; the INFO line `[creativeatmosphere] Cool Rain's rain sounds follow the season (handler$...$tickRain)`, no `[creativeatmosphere]` Cool Rain WARN
+@fails WARN "handler not found": handler name format or priority 1500 (postApply ran before Cool Rain merged); WARN "changed": Cool Rain's calls differ, `javap` its `RainMixin`
+@superseded hand check in feature_writeup/testing/user_checks.md
+## CQ-WGE-07b | (B5)
+@group client
+@commands `/weather rain`; stand in a desert for 60 s, in a plains biome in winter (`/time` forward to Winter Day 1 with the Calendar commands), in a plains biome in spring, and in a warm river in a desert
+@pass no rain splash sounds in the desert or in winter snow (snow is quiet), splash sounds in spring plains; the warm river in a desert is dry (arid rule); each result agrees with the Season HUD word
+@fails sounds in the desert: redirect did not apply (`require = 1` should have failed boot); sounds in snow: `precipitationAt` for that biome, check the seasonal rule
+@superseded hand check in feature_writeup/testing/user_checks.md
+## CQ-WGE-07c | Client without Cool Rain: the game starts and a new world opens
+@family client/world/food
+@group client
+@commands Client started with `run_captures.py serve --drop "coolrain-*.jar"`
+@pass the world opens, no mixin error
+@fails `CalendarMixinPlugin` does not gate the Cool Rain mixin
+@client true
+@reviewed 2026-12-04
+# started with: run_captures.py serve --drop "coolrain-*.jar" (single player, fresh world)
+bootreject Mixin apply failed|CoolRain.*(Error|Exception)
+do {"assert_screen": "none"}
+do {"player_pos": true, "expect": "dim minecraft:overworld"}
+
+## SQ-WGE-08 | (all)
+@group B
+@commands full-boot regression: `grep -c 'ERROR' latest.log`, `grep -i 'mixin\|Exception' latest.log | head`, tick time of the first 5 min with the perf session
+@pass no new ERROR lines against the last clean boot; boot time within 10 % of SQ-WG30; the changelog World Generation bullets (9) each match a row above
+@fails an unrelated error: check `git stash` against the last clean jars before blaming this plan
+@superseded run-level comparison with the last clean boot, not a row
+
+## SQ-WGE-00b | (step 3 to 5, all)
+@group none, offline
+@commands `python3 tools/gen_nether_swaps.py`; `python3 tools/check_worldgen_json.py`; `python3 tools/gen_structure_groups.py --check`; `python3 tools/check_moobloom_data.py`; `node --check` on `end_divers.js`
+@pass 1514 swaps in 117 templates (1407 before C3); 0 worldgen problems; groups check lists `creativeworldgen:meta/waystone_ruins` in `ruins` at weight 1 and no new warning; moobloom check OK with 38 spawn rules; script parses
+@fails swap count off by the 7 rule rows: a rule's `to` id or a KEEP property
+@reviewed 2026-11-16
+shell cd $INST && python3 tools/gen_nether_swaps.py 2>&1 | tail -6
+shell cd $INST && python3 tools/check_worldgen_json.py 2>&1 | tail -6
+# r1212w4 bf: --check no longer prints the group members, only warnings; the ruins entry is read from structure_groups.json
+shell cd $INST && python3 tools/gen_structure_groups.py --check 2>&1 | grep -nE "WARN|warn" | head -12; true
+shell cd $INST && python3 -I -c "import json;e=json.load(open('kubejs/generation_scripts/worldgen/structure_groups.json'))['groups']['ruins']['structures']['creativeworldgen:meta/waystone_ruins'];print('waystone_ruins in ruins weight',e['weight'])"
+shell cd $INST && python3 tools/check_moobloom_data.py 2>&1 | tail -6
+shell cd $INST && node --check kubejs/data/creativeworldgen/kubejs/mobs/end_divers.js && echo END_DIVERS_PARSES
+look rows/<ID>.shell.txt: 1514 swaps in 117 templates (more is fine when later rules were added; fewer = a rule's `to` id or KEEP property); 0 worldgen problems; `creativeworldgen:meta/waystone_ruins` in `ruins` at weight 1, no new warning; moobloom check OK with 38 spawn rules; END_DIVERS_PARSES
+## SQ-WGE-09 | (A7)
+@family server/nether/worldgen
+@phase long
+@group B, plus the Nether
+@commands ST-294 and ST-295 (already queued with the pre-scratch pass): in the Overworld `/locate structure philipsruins:lost_soul_city`, `lost_soul_dungeon`, `rare_ruin`, `start_nether_ruin`; in the Nether the same four; `/locate structure creativeworldgen:meta/ruin_cluster` in the Overworld
+@pass none found in the Overworld; each found in the Nether in its biomes (soul sand valley; crimson / warped forest; wastes / deltas) at y 33 (ruins), 12 (dungeon), 5 (city); soul fire inside them kept (no swap: the generator skips Nether-owned templates); ruin cluster still found
+@fails found in the Overworld: the jar json override in `kubejs/data/philipsruins/` not loaded; soul fire swapped: template also owned by an Overworld structure
+@reviewed 2026-11-16
+@absent philipsruins:lost_soul_city philipsruins:lost_soul_dungeon philipsruins:rare_ruin philipsruins:start_nether_ruin (structure ids: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
+> execute in minecraft:the_nether run forceload add -8 -8 8 8
+sleep 2
+> execute in minecraft:overworld positioned 0 70 0 run locate structure philipsruins:lost_soul_city
+waitlog (The nearest philipsruins:lost_soul_city is at|Could not find|timed out after) 600
+> execute in minecraft:overworld positioned 0 70 0 run locate structure philipsruins:lost_soul_dungeon
+waitlog (The nearest philipsruins:lost_soul_dungeon is at|Could not find|timed out after) 600
+> execute in minecraft:overworld positioned 0 70 0 run locate structure philipsruins:rare_ruin
+waitlog (The nearest philipsruins:rare_ruin is at|Could not find|timed out after) 600
+> execute in minecraft:overworld positioned 0 70 0 run locate structure philipsruins:start_nether_ruin
+waitlog (The nearest philipsruins:start_nether_ruin is at|Could not find|timed out after) 600
+> execute in minecraft:the_nether positioned 0 70 0 run locate structure philipsruins:lost_soul_city
+waitlog (The nearest philipsruins:lost_soul_city is at|Could not find|timed out after) 600
+> execute in minecraft:the_nether positioned 0 70 0 run locate structure philipsruins:lost_soul_dungeon
+waitlog (The nearest philipsruins:lost_soul_dungeon is at|Could not find|timed out after) 600
+> execute in minecraft:the_nether positioned 0 70 0 run locate structure philipsruins:rare_ruin
+waitlog (The nearest philipsruins:rare_ruin is at|Could not find|timed out after) 600
+> execute in minecraft:the_nether positioned 0 70 0 run locate structure philipsruins:start_nether_ruin
+waitlog (The nearest philipsruins:start_nether_ruin is at|Could not find|timed out after) 600
+> execute in minecraft:overworld positioned 0 70 0 run locate structure creativeworldgen:meta/ruin_cluster
+waitlog (The nearest creativeworldgen:meta/ruin_cluster is at|Could not find|timed out after) 900
+count The nearest philipsruins:(lost_soul_city|lost_soul_dungeon|rare_ruin|start_nether_ruin) is at == 4
+count Could not find a structure of type "?philipsruins: >= 4
+expect The nearest creativeworldgen:meta/ruin_cluster is at
+reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
+look the Overworld locates come first: their 4 lines must be the not-found ones (order in rows/<ID>.log); Nether biomes and y and the soul fire inside are SQ-PSW-02's checks (same steps there with biome readback)
+## SQ-WGE-10 | (C3)
+@group A
+@commands The 7 templates of nether_swaps.md rules 26 to 32 placed in the air, their wood parts counted offline
+@pass no crimson or warped part; mangrove trapdoors, buttons and slabs and dark oak plates, trapdoors, stairs and stripped wood in their place
+@fails old block still there: template id renamed (rerun the generator). Block states and the temple puzzle are not covered
+@client false
+@reviewed 2026-12-04
+> forceload add 3000 3500 3447 3563
+sleep 5
+> place template terralith:village/desert/houses/cartographer2 3000 0 3500
+> place template betterstrongholds:starts/junction_lg 3064 0 3500
+> place template betterdeserttemples:main_entrance_doorway/main_entrance_doorway_0 3128 0 3500
+> place template betterdeserttemples:puzzle_big/puzzle_big_4_0 3192 0 3500
+> place template terralith:spire/base_l 3256 0 3500
+> place template betterdungeons:zombie_dungeon/zombie_start 3320 0 3500
+> place template philipsruins:ocean_ruin6 3384 0 3500
+sleep 2
+> save-all flush
+waitlog Saved the game 300
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '^minecraft:((crimson|warped)_(trapdoor|button|slab|pressure_plate|stairs)|stripped_warped_hyphae|mangrove_(trapdoor|button|slab)|dark_oak_(pressure_plate|trapdoor|stairs)|stripped_dark_oak_wood)$' --box 3000 3500 3447 3563 --json wge10.json | sed -n 1,12p
+shell python3 -I -c "import json,sys; c=json.load(open('wge10.json'))['by_id']; print('WGE-10', c); sys.exit(0 if not any('crimson' in k or 'warped' in k for k in c) and all(c.get('minecraft:'+k,0)>0 for k in 'mangrove_trapdoor mangrove_button mangrove_slab dark_oak_pressure_plate dark_oak_trapdoor dark_oak_stairs stripped_dark_oak_wood'.split()) else 1)"
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-WGE-11 | (C4, C5)
+@phase long
+@group B, seed 8675309
+@commands `[worldgen.meta_structures] log = true`; `/cwglocate census 128 0 0` and `... 4000 4000` counting `meta/pillager_camp_ruin`, `pillager_camp_ruins`, `pillager_great_tower_siege`, `meteor_shower`; compare with the SQ-META31 census
+@pass camp ruin metas about 1.7 times as common as before (share 0.25 [0.15]); great tower siege about 0.6 times (0.30 [0.50]); meteor shower about 0.66 times (0.33 [0.50]); plain camp, great tower and meteorite counts unchanged within 15 % (shares never change an anchor's slots)
+@fails anchors fell: MetaSlots counts a meta as its anchor's slot
+@reviewed 2026-11-16
+> cwglocate census 128 0 0
+waitlog \[cwglocate\] census done 1800
+shell cp kubejs/exported/worldgen/locate_census.json ../wge11_census_0_0.json; grep -oE '"[a-z_]+:(meta/)?(pillager_camp_ruins?|pillager_great_tower_siege|meteor_shower|pillager_camp|great_tower|meteorite)[a-z_]*"[^}]*' ../wge11_census_0_0.json | cut -c1-260 | head -12
+> cwglocate census 128 4000 4000
+waitlog \[cwglocate\] census done 1800
+shell cp kubejs/exported/worldgen/locate_census.json ../wge11_census_4000.json; grep -oE '"[a-z_]+:(meta/)?(pillager_camp_ruins?|pillager_great_tower_siege|meteor_shower|pillager_camp|great_tower|meteorite)[a-z_]*"[^}]*' ../wge11_census_4000.json | cut -c1-260 | head -12
+reject census done \(stopped\)
+# r1204 fix (2026-12-04): about 5 camps per census are too few to compare counts; the share roll is a hash of seed, chunk and anchor, so
+# every saved start is checked exactly against the shares above (meta_shares.py)
+> save-all flush
+waitlog Saved the game 300
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/meta_shares.py "$L" --id 'pillager_camp_ruin|great_tower|meteor_shower' --share pillager_camp_ruin=0.25 --share pillager_camp_ruins=0.25 --share pillager_great_tower_siege=0.3 --share meteor_shower=0.33 --was pillager_camp_ruin=0.15 --was pillager_camp_ruins=0.15 --was pillager_great_tower_siege=0.5 --was meteor_shower=0.5
+look the "decides" lines (row shell output): which of the three shares the sample proves; a share with no such line is proven by the table value and the 0 wrong starts only. Plain camp, great tower and meteorite counts within 15 % of the SQ-META31 census (needs a census from before the share change)
+## SQ-WGE-12 | (B2)
+@group B
+@commands Meta log on; a meteorite desert pyramid placed on dry desert by the YUNG desert temple nearest -864 -1376 (three spots)
+@pass the log line has `punch r ... column ...`; no rebuild error. The look is in user_checks.md
+@fails crater still there: crater type not rewritten (AE2 tag keys changed: read `MeteoriteStructurePiece` save keys); no shaft: `topOver` found no box (meteorite missed the pyramid)
+@client false
+@reviewed 2026-12-14
+@absent betterdeserttemples:desert_temple (a structure id the registry dump does not list; r1213b6 located it at -3536 -448)
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true
+restart 900
+# r1210u/r1210ur: the desert at -864 -1376 is a lake (ocean floor 51 under sea level 63), and the desert pyramid's own
+# rule (lowest corner over sea level) refuses it, as a plain /place minecraft:desert_pyramid would; so place on dry desert
+# next to a YUNG desert temple, trying three spots (a spot over water fails alone, the expect needs one placed)
+> execute positioned -864 70 -1376 run locate structure betterdeserttemples:desert_temple
+# BF-FIX 2026-12-14 (r1213b6 HARNESS): after the restart the segment holds the new boot's log, and its EVENTBUS
+# "Could not find parent ..." errors ended the old waitlog at once, so the capture ran 11 s before the locate answered;
+# the failure branch is now the vanilla "Could not find a structure" reply only
+waitlog (The nearest betterdeserttemples:desert_temple is at|Could not find a structure) 900
+capture D The nearest betterdeserttemples:desert_temple is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {D1-128} {D3-128} {D1-1} {D3+128}
+> forceload add {D1} {D3-128} {D1+128} {D3+128}
+sleep 30
+> place structure creativeworldgen:meta/meteorite_desert_pyramid {D1} 70 {D3}
+sleep 10
+> place structure creativeworldgen:meta/meteorite_desert_pyramid {D1+32} 70 {D3}
+sleep 10
+> place structure creativeworldgen:meta/meteorite_desert_pyramid {D1-32} 70 {D3+32}
+sleep 10
+expect \[meta-structures\] creativeworldgen:meta/meteorite_desert_pyramid .*punch r \d+ column
+reject could not rebuild an AE2 meteorite piece
+> forceload remove {D1-128} {D3-128} {D1-1} {D3+128}
+> forceload remove {D1} {D3-128} {D1+128} {D3+128}
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log false
+restart 900
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-WGE-13 | Meteorites: some on the surface, some underground, some in the air
+@group B
+@commands 25 free-standing AE2 meteorites tried with /place on a 5 x 5 grid 160 blocks apart around 6000 6000 (AE2 keeps about half); every sky stone sphere measured against the ground offline
+@pass 6 or more meteorites, each of the three kinds present; split within 20 points of the measured 20/53/27 (surface 1 to 40 %, underground 33 to 73 %, air 7 to 47 %; owner 2026-12-13 O6 accepted the r1212Lr split, no worldgen change)
+@fails all at the surface: mixin not applied (`AeMeteoriteHeightMixin` in the Creative Worldgen mixin config); fewer than 6: AE2 coin flip no longer half (count the `Failed to place structure` lines)
+@client false
+@reviewed 2026-12-13
+@absent ae2:meteorite (structure id: not in the registry dump)
+# r1210u: a 2000 x 2000 chunky square held 2 meteorites. That is the pack rate, not a fault: ae2:meteorite is one of the sky
+# group (spacing 64 chunks, weight 100 of about 505) and AE2 keeps half its starts, so about 0.4 free-standing ones per
+# 2000 x 2000 (the 2 found were surface, likely meta meteorites). /place runs the same AE2 start and height move.
+> forceload add 5584 5584 5776 5776
+sleep 10
+> place structure ae2:meteorite 5680 70 5680
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5584 5584 5776 5776
+> forceload add 5584 5744 5776 5936
+sleep 10
+> place structure ae2:meteorite 5680 70 5840
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5584 5744 5776 5936
+> forceload add 5584 5904 5776 6096
+sleep 10
+> place structure ae2:meteorite 5680 70 6000
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5584 5904 5776 6096
+> forceload add 5584 6064 5776 6256
+sleep 10
+> place structure ae2:meteorite 5680 70 6160
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5584 6064 5776 6256
+> forceload add 5584 6224 5776 6416
+sleep 10
+> place structure ae2:meteorite 5680 70 6320
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5584 6224 5776 6416
+> forceload add 5744 5584 5936 5776
+sleep 10
+> place structure ae2:meteorite 5840 70 5680
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5744 5584 5936 5776
+> forceload add 5744 5744 5936 5936
+sleep 10
+> place structure ae2:meteorite 5840 70 5840
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5744 5744 5936 5936
+> forceload add 5744 5904 5936 6096
+sleep 10
+> place structure ae2:meteorite 5840 70 6000
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5744 5904 5936 6096
+> forceload add 5744 6064 5936 6256
+sleep 10
+> place structure ae2:meteorite 5840 70 6160
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5744 6064 5936 6256
+> forceload add 5744 6224 5936 6416
+sleep 10
+> place structure ae2:meteorite 5840 70 6320
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5744 6224 5936 6416
+> forceload add 5904 5584 6096 5776
+sleep 10
+> place structure ae2:meteorite 6000 70 5680
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5904 5584 6096 5776
+> forceload add 5904 5744 6096 5936
+sleep 10
+> place structure ae2:meteorite 6000 70 5840
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5904 5744 6096 5936
+> forceload add 5904 5904 6096 6096
+sleep 10
+> place structure ae2:meteorite 6000 70 6000
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5904 5904 6096 6096
+> forceload add 5904 6064 6096 6256
+sleep 10
+> place structure ae2:meteorite 6000 70 6160
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5904 6064 6096 6256
+> forceload add 5904 6224 6096 6416
+sleep 10
+> place structure ae2:meteorite 6000 70 6320
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 5904 6224 6096 6416
+> forceload add 6064 5584 6256 5776
+sleep 10
+> place structure ae2:meteorite 6160 70 5680
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 6064 5584 6256 5776
+> forceload add 6064 5744 6256 5936
+sleep 10
+> place structure ae2:meteorite 6160 70 5840
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 6064 5744 6256 5936
+> forceload add 6064 5904 6256 6096
+sleep 10
+> place structure ae2:meteorite 6160 70 6000
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 6064 5904 6256 6096
+> forceload add 6064 6064 6256 6256
+sleep 10
+> place structure ae2:meteorite 6160 70 6160
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 6064 6064 6256 6256
+> forceload add 6064 6224 6256 6416
+sleep 10
+> place structure ae2:meteorite 6160 70 6320
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 6064 6224 6256 6416
+> forceload add 6224 5584 6416 5776
+sleep 10
+> place structure ae2:meteorite 6320 70 5680
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 6224 5584 6416 5776
+> forceload add 6224 5744 6416 5936
+sleep 10
+> place structure ae2:meteorite 6320 70 5840
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 6224 5744 6416 5936
+> forceload add 6224 5904 6416 6096
+sleep 10
+> place structure ae2:meteorite 6320 70 6000
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 6224 5904 6416 6096
+> forceload add 6224 6064 6416 6256
+sleep 10
+> place structure ae2:meteorite 6320 70 6160
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 6224 6064 6416 6256
+> forceload add 6224 6224 6416 6416
+sleep 10
+> place structure ae2:meteorite 6320 70 6320
+waitlog (Generated structure|Failed to place|not loaded|[Ii]nvalid|Unknown|Incorrect) 120
+> forceload remove 6224 6224 6416 6416
+> save-all flush
+waitlog Saved the game 300
+shell python3 -I $INST/tools/scratch_query/meteor_heights.py "$(sed -n 's/^level-name=//p' server.properties)" --box 5500 5500 6500 6500 | tee wge13.txt | tail -30; awk '/^meteorite /{n++; k[$(NF-2)]++} END{exit !(n>=6&&k["surface"]&&k["underground"]&&k["air"])}' wge13.txt
+expect Generated structure
+reject \[meteorites\] could not move
+shell python3 -I -c "import re,sys; m=re.search(r'meteorites (\d+): surface (\d+) \((\d+) %\), underground (\d+) \((\d+) %\), air (\d+) \((\d+) %\)', open('wge13.txt').read()); s,u,a=int(m[3]),int(m[5]),int(m[7]); ok=1<=s<=40 and 33<=u<=73 and 7<=a<=47; print('SQ-WGE-13 split surface/underground/air', s, u, a, 'in band' if ok else 'OUT of band (20/53/27 +-20)'); sys.exit(0 if ok else 1)"
+look air bottoms 16 to 96 blocks over the ground (the `air bottoms over ground` line)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-WGE-14 | (A6)
+@phase long
+@group B
+@commands `/locate structure creativeworldgen:meta/waystone_ruins` 4 times (log on); tp to each; right-click the waystone
+@pass a small ruin with one waystone 4 to 12 blocks from its center (or, per D8 of plan_scratch_fixes_1213_decisions.md, no waystone when another waystone, a village's, stands under 100 blocks from the ruin's waystone piece: Waystones drops a `/waystone` pool element within 100 blocks of one it placed; the row accepts a waystone within 121 blocks of the locate point, the piece sitting up to 21 from it), standing on the ground (beard), not inside a wall; the waystone is registered (name screen); `/locate structure creativeworldgen:waystone_ruin_part` alone finds only the ones inside metas (no structure set); ruin_scatter still found; plain stone waystone in every biome (Waystones' BIOME style only covers its lone waystones)
+@fails `no satellite fitted` for most: margin 1 too tight, raise distance; waystone not registered: template block entity, compare with a village waystone
+@reviewed 2026-12-14
+# r1204e3 BF-FIX: the waystone piece sits 16 to 21 blocks from the locate point (piece boxes in the saved world: -466 -210, 2557 -512, -237 3166, -3234 -3232), so the 16 block box found none; box now 32 blocks around the point, in slices of 61 layers (a count box is at most 262144 blocks)
+# r1213b: a waystone fell outside the 32-block box (r1212L count B 0); box widened to 48 around the point, slices of 27 layers (97 x 97 x 27 = 254043 blocks)
+> execute in minecraft:overworld positioned 0 70 0 run locate structure creativeworldgen:meta/waystone_ruins
+waitlog (The nearest creativeworldgen:meta/waystone_ruins is at|Could not find|timed out after) 900
+capture WRA The nearest creativeworldgen:meta/waystone_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {WRA1-112} {WRA3-112} {WRA1+112} {WRA3+112}
+sleep 45
+> cdevtest count {WRA1-48} -20 {WRA3-48} {WRA1+48} 6 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 7 {WRA3-48} {WRA1+48} 33 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 34 {WRA3-48} {WRA1+48} 60 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 61 {WRA3-48} {WRA1+48} 87 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 88 {WRA3-48} {WRA1+48} 114 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 115 {WRA3-48} {WRA1+48} 141 {WRA3+48} #waystones:waystones
+> cdevtest count {WRA1-48} 142 {WRA3-48} {WRA1+48} 168 {WRA3+48} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {WRA1-112} {WRA3-112} {WRA1+112} {WRA3+112}
+> execute in minecraft:overworld positioned 3000 70 0 run locate structure creativeworldgen:meta/waystone_ruins
+waitlog (The nearest creativeworldgen:meta/waystone_ruins is at|Could not find|timed out after) 900
+capture WRB The nearest creativeworldgen:meta/waystone_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {WRB1-112} {WRB3-112} {WRB1+112} {WRB3+112}
+sleep 45
+> cdevtest count {WRB1-48} -20 {WRB3-48} {WRB1+48} 6 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 7 {WRB3-48} {WRB1+48} 33 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 34 {WRB3-48} {WRB1+48} 60 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 61 {WRB3-48} {WRB1+48} 87 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 88 {WRB3-48} {WRB1+48} 114 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 115 {WRB3-48} {WRB1+48} 141 {WRB3+48} #waystones:waystones
+> cdevtest count {WRB1-48} 142 {WRB3-48} {WRB1+48} 168 {WRB3+48} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {WRB1-112} {WRB3-112} {WRB1+112} {WRB3+112}
+> execute in minecraft:overworld positioned 0 70 3000 run locate structure creativeworldgen:meta/waystone_ruins
+waitlog (The nearest creativeworldgen:meta/waystone_ruins is at|Could not find|timed out after) 900
+capture WRC The nearest creativeworldgen:meta/waystone_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {WRC1-112} {WRC3-112} {WRC1+112} {WRC3+112}
+sleep 45
+> cdevtest count {WRC1-48} -20 {WRC3-48} {WRC1+48} 6 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 7 {WRC3-48} {WRC1+48} 33 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 34 {WRC3-48} {WRC1+48} 60 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 61 {WRC3-48} {WRC1+48} 87 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 88 {WRC3-48} {WRC1+48} 114 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 115 {WRC3-48} {WRC1+48} 141 {WRC3+48} #waystones:waystones
+> cdevtest count {WRC1-48} 142 {WRC3-48} {WRC1+48} 168 {WRC3+48} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {WRC1-112} {WRC3-112} {WRC1+112} {WRC3+112}
+> execute in minecraft:overworld positioned -3000 70 -3000 run locate structure creativeworldgen:meta/waystone_ruins
+waitlog (The nearest creativeworldgen:meta/waystone_ruins is at|Could not find|timed out after) 900
+capture WRD The nearest creativeworldgen:meta/waystone_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {WRD1-112} {WRD3-112} {WRD1+112} {WRD3+112}
+sleep 45
+> cdevtest count {WRD1-48} -20 {WRD3-48} {WRD1+48} 6 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 7 {WRD3-48} {WRD1+48} 33 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 34 {WRD3-48} {WRD1+48} 60 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 61 {WRD3-48} {WRD1+48} 87 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 88 {WRD3-48} {WRD1+48} 114 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 115 {WRD3-48} {WRD1+48} 141 {WRD3+48} #waystones:waystones
+> cdevtest count {WRD1-48} 142 {WRD3-48} {WRD1+48} 168 {WRD3+48} #waystones:waystones
+waitlog \[cdevtest\] verb=count done= 120
+> forceload remove {WRD1-112} {WRD3-112} {WRD1+112} {WRD3+112}
+# 2026-12-14 (r1213b1 FAIL, D8): the ruin at 2576 -512 had no waystone piece, a snowy village's waystone stood about 94 blocks from it.
+# Each ruin is forceloaded 112 around the locate point; the slice counts above are information; after a save the region files give every
+# waystone block: a ruin passes with a waystone within 48 of its point (own) or any waystone within 121 (village spacing, D8)
+> save-all flush
+waitlog Saved the game 300
+shell python3 -I -c "exec('import os,sys,glob,re\nsys.path.insert(0,os.environ[\"INST\"]+\"/tools/scratch_query\")\nimport region_blocks as R\nlv=[l.split(\"=\",1)[1].strip() for l in open(\"server.properties\") if l.startswith(\"level-name=\")][0]\nP=[(\"A\",\"{WRA1}\",\"{WRA3}\"),(\"B\",\"{WRB1}\",\"{WRB3}\"),(\"C\",\"{WRC1}\",\"{WRC3}\"),(\"D\",\"{WRD1}\",\"{WRD3}\")]\nP=[(n,int(x),int(z)) for n,x,z in P if re.fullmatch(\"-?[0-9]+\",x) and re.fullmatch(\"-?[0-9]+\",z)]\nrx=re.compile(\"waystones:([a-z_]+_)?waystone\")\nW=[]\nfor f in glob.glob(lv+\"/region/*.mca\"):\n for d in R.chunks(f,(min(p[1] for p in P)-130,min(p[2] for p in P)-130,max(p[1] for p in P)+130,max(p[2] for p in P)+130) if P else None):\n  if not R.full(d): continue\n  cx=d.get(\"xPos\",0); cz=d.get(\"zPos\",0)\n  for s in d.get(\"sections\") or []:\n   if not any(rx.fullmatch(str(e.get(\"Name\"))) for e in (s.get(\"block_states\") or dict()).get(\"palette\") or []): continue\n   pal,idx=R.section_blocks(s)\n   W+=[(cx*16+(k&15),s.get(\"Y\")*16+(k>>8),cz*16+((k>>4)&15)) for k,v in enumerate(idx) if rx.fullmatch(pal[v])]\nok=len(P)==4\nfor n,x,z in P:\n own=[w for w in W if abs(w[0]-x)<=48 and abs(w[2]-z)<=48]\n dist=sorted((round(((w[0]-x)**2+(w[2]-z)**2)**0.5),w) for w in W)\n near=[t for t in dist if t[0]<=121]\n r=\"own waystone\" if own else (\"spaced out by the waystone %d blocks away at %s (D8)\" % near[0] if near else \"NO waystone within 121 blocks\")\n ok=ok and bool(own or near)\n print(\"SQ-WGE-14 ruin\",n,x,z,r,\"own\",own[:2],\"nearest\",dist[:2])\nprint(\"SQ-WGE-14 ruins located\",len(P),\"of 4\",\"ok\" if ok else \"BAD\")\nsys.exit(0 if ok else 1)')"
+> execute in minecraft:overworld positioned 0 70 0 run locate structure creativeworldgen:meta/ruin_scatter
+waitlog (The nearest creativeworldgen:meta/ruin_scatter is at|Could not find|timed out after) 900
+expect The nearest creativeworldgen:meta/ruin_scatter is at
+reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
+look the `on` value of each count line (the waystone stands on ground blocks, not in a wall); 4 to 12 blocks from the ruin centre and the name screen need a client look
+## SQ-WGE-15 | (B3, B4)
+@group B
+@commands run SQ-PSM-02 and SQ-PSM-03 as written; for the tower siege also `kill @e[type=!player,distance=..128]` at the anchor first (the T&T tower places about 11 grunt pillagers and vindicators when it generates)
+@pass as in those rows: the lone birch tower resolves to box `large_towers`; each siege part prints the meta's box; evokers, illusioners or witches only on floors with block light 0
+@fails as in those rows
+@superseded runs SQ-PSM-02 and SQ-PSM-03, which stand alone
+
+## SQ-MOB-N5 | lone villagers: plains creature list has minecraft:villager 1 (1-1); villagers in the plains square
+@feature mob_spawns
+@group B
+@reviewed 2026-11-28
+@commands `/dumpspawns`; explore new plains and meadow chunks by day
+@pass plains `creature` list has `minecraft:villager` 1 (1-1); `lone_villagers` matched 7; now and then a lone villager in open plains or meadow, never in a cave; it becomes an MCA villager (MS-27, MS-28)
+@fails category not creature; MCA not converting natural spawns (record what spawns)
+@from batches/r1103w/w_12_B.qb
+> dumpspawns
+sleep 10
+shell python3 -c "import json; d=json.load(open('kubejs/exported/spawns.json')); b=d['biomes']; [print(k, [s for s in b[k]['spawners'].get('creature', []) if 'villager' in s['type']]) for k in ('minecraft:plains', 'minecraft:meadow')]; t=json.dumps(d.get('tuning', {})); print('lone_villagers' in t, t[t.find('lone_villagers'):t.find('lone_villagers')+160])"
+# r1126q I3, R1 (plan_scratch_fixes_r1126q.md, HARNESS read): `plains villager 1: False` is the product fault, not a harness fault: vanilla SpawnerData turns the MISC-category villager into a pig (plains and meadow list `minecraft:pig` w1 1-1); owner ruling 2026-11-28: a Creative Worldgen mixin skips the swap for whitelisted types (villager); the row stays as written and passes after `mob-spawns #1`
+shell python3 -c "import json,sys; d=json.load(open('kubejs/exported/spawns.json'))['biomes']; ok=any(s['type']=='minecraft:villager' and s['weight']==1 for s in d['minecraft:plains']['spawners'].get('creature', [])); print('plains villager 1:', ok); sys.exit(0 if ok else 1)"
+> execute positioned 0 70 0 run locate biome minecraft:plains
+waitlog (nearest minecraft:plains is at|Could not find|There is no) 300
+capture PL nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+# 2026-12-02: the square was never generated; about 0.002 villager groups per new chunk, so 2601 chunks give about 5
+> chunky cancel
+> chunky world minecraft:overworld
+> chunky shape square
+> chunky center {PL1} {PL3}
+> chunky radius 400
+> chunky start
+waitlog Task finished 5400
+> save-all flush
+waitlog Saved the game 300
+shell python3 -I $INST/tools/scratch_query/region_blocks.py entities @ 'villager' --box {PL1-400} {PL3-400} {PL1+400} {PL3+400} | head -12
+look villagers in the plains square outside villages (by_biome lines), none in caves; MCA conversion (MS-27, MS-28)
+
+## SQ-MOB-N6 | allays: moonlight grove creature list, allays in the grove, outposts with a cage, temple box
+@feature mob_spawns
+@group B
+@commands `/locate biome terralith:moonlight_grove`, explore by day; 3 pillager outposts in new chunks; `/locate structure ancient_enchantment_temple:temple`, inside `/cwgspawnbox ~ ~ ~ creature`, wait 5 min
+@pass grove `creature` list has `minecraft:allay` 3 (1-2), allays seen (MS-29, MS-30); an allay cage in at least one of 3 outposts, pool report shows weight 3 (MS-31); probe answers `allay_temples`, allays appear in the temple; no `first wins` warning
+@fails `category` not read (box treated as monster); pool key renamed
+@from batches/r1103w/w_12_B.qb
+shell python3 -c "import json; b=json.load(open('kubejs/exported/spawns.json'))['biomes']; print([s for s in b.get('terralith:moonlight_grove', {}).get('spawners', {}).get('creature', []) if 'allay' in s['type']])"
+> locate biome terralith:moonlight_grove
+waitlog (nearest terralith:moonlight_grove.* is at|type "?terralith:moonlight_grove|terralith:moonlight_grove.*timed out|Could not find|There is no) 300
+capture GROVE nearest terralith:moonlight_grove.* is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {GROVE1-120} {GROVE3-120} {GROVE1+119} {GROVE3+119}
+sleep 60
+> execute positioned 0 70 0 run locate structure minecraft:pillager_outpost
+waitlog (nearest minecraft:pillager_outpost.* is at|type "?minecraft:pillager_outpost|minecraft:pillager_outpost.*timed out|Could not find|There is no) 300
+capture POA nearest minecraft:pillager_outpost.* is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {POA1-48} {POA3-48} {POA1+48} {POA3+48}
+sleep 20
+> execute positioned 0 70 -3000 run locate structure minecraft:pillager_outpost
+waitlog (nearest minecraft:pillager_outpost.* is at|type "?minecraft:pillager_outpost|minecraft:pillager_outpost.*timed out|Could not find|There is no) 300
+capture POC nearest minecraft:pillager_outpost.* is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {POC1-48} {POC3-48} {POC1+48} {POC3+48}
+sleep 20
+# r1204 row repair (2026-12-04): outposts lie thousands of blocks apart, so five locates found only two, with 5 cages
+# (structure starts: feature_cage1 x4, feature_cage2 x1), none of them an allay cage. The two natural outposts stay; 8
+# more are placed in new chunks (/place rolls the same pools, seeded by chunk), read one by one
+> forceload add {POA1+176} {POA3-128} {POA1+415} {POA3+111}
+sleep 90
+> place structure minecraft:pillager_outpost {POA1+240} 70 {POA3-64}
+sleep 3
+> place structure minecraft:pillager_outpost {POA1+240} 70 {POA3+48}
+sleep 3
+> place structure minecraft:pillager_outpost {POA1+352} 70 {POA3-64}
+sleep 3
+> place structure minecraft:pillager_outpost {POA1+352} 70 {POA3+48}
+sleep 3
+> forceload add {POA1-416} {POA3-128} {POA1-177} {POA3+111}
+sleep 90
+> place structure minecraft:pillager_outpost {POA1-352} 70 {POA3-64}
+sleep 3
+> place structure minecraft:pillager_outpost {POA1-352} 70 {POA3+48}
+sleep 3
+> place structure minecraft:pillager_outpost {POA1-240} 70 {POA3-64}
+sleep 3
+> place structure minecraft:pillager_outpost {POA1-240} 70 {POA3+48}
+sleep 3
+waitlog Generated structure "?minecraft:pillager_outpost"? at 60
+count Generated structure "?minecraft:pillager_outpost"? at == 8
+> locate structure ancient_enchantment_temple:temple
+waitlog (nearest ancient_enchantment_temple:temple.* is at|type "?ancient_enchantment_temple:temple|ancient_enchantment_temple:temple.*timed out|Could not find|There is no) 600
+capture AT nearest ancient_enchantment_temple:temple.* is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {AT1-32} {AT3-32} {AT1+32} {AT3+32}
+sleep 20
+# 2026-12-03 r1203b: the probe stood at the surface (y 91, spreadplayers): the temple is referenced there but allay_temples has no bounding_box (default piece), so only a position inside a temple piece answers. A sweep of 512 markers (y 10 to 134 step 4, x and z -8 to 16 step 8) reads every layer; any hit is enough
+> kill @e[type=minecraft:marker,tag=w12m]
+> summon minecraft:marker {AT1-8} 10 {AT3-8} {Tags:["w12m"]}
+> execute at @e[type=minecraft:marker,tag=w12m] run summon minecraft:marker ~ ~4 ~ {Tags:["w12m"]}
+> execute at @e[type=minecraft:marker,tag=w12m] run summon minecraft:marker ~ ~8 ~ {Tags:["w12m"]}
+> execute at @e[type=minecraft:marker,tag=w12m] run summon minecraft:marker ~ ~16 ~ {Tags:["w12m"]}
+> execute at @e[type=minecraft:marker,tag=w12m] run summon minecraft:marker ~ ~32 ~ {Tags:["w12m"]}
+> execute at @e[type=minecraft:marker,tag=w12m] run summon minecraft:marker ~ ~64 ~ {Tags:["w12m"]}
+> execute at @e[type=minecraft:marker,tag=w12m] run summon minecraft:marker ~8 ~ ~ {Tags:["w12m"]}
+> execute at @e[type=minecraft:marker,tag=w12m] run summon minecraft:marker ~16 ~ ~ {Tags:["w12m"]}
+> execute at @e[type=minecraft:marker,tag=w12m] run summon minecraft:marker ~ ~ ~8 {Tags:["w12m"]}
+> execute at @e[type=minecraft:marker,tag=w12m] run summon minecraft:marker ~ ~ ~16 {Tags:["w12m"]}
+> execute at @e[type=minecraft:marker,tag=w12m] run cwgspawnbox ~ ~ ~ creature
+sleep 3
+> kill @e[type=minecraft:marker,tag=w12m]
+expect allay_temples
+> save-all flush
+waitlog Saved the game 300
+shell python3 -I $INST/tools/scratch_query/region_blocks.py entities @ 'allay' --box {GROVE1-120} {GROVE3-120} {GROVE1+119} {GROVE3+119} | head -4
+shell for v in "{POA1} {POA3}" "{POC1} {POC3}" "{POA1+240} {POA3-64}" "{POA1+240} {POA3+48}" "{POA1+352} {POA3-64}" "{POA1+352} {POA3+48}" "{POA1-352} {POA3-64}" "{POA1-352} {POA3+48}" "{POA1-240} {POA3-64}" "{POA1-240} {POA3+48}"; do set -- $v; echo "outpost $1 $2"; python3 -I $INST/tools/scratch_query/region_blocks.py entities @ 'allay' --box $(($1-48)) $(($2-48)) $(($1+48)) $(($2+48)) | head -2; done
+shell grep 'feature_cage_with_allays' kubejs/generation_scripts/worldgen/pool_tag_report.md
+reject first wins
+look grove creature list has minecraft:allay 3 (1-2); allays counted in the grove; pool report weight 1 -> 3; allays at the 10 outposts (2 natural, 8 placed): MS-31 promises a cage in at least 1 of 3, so 3 or more of 10 pass, 0 is a FAIL, 1 or 2 is under the promised rate: report it; allays appear in the temple (5 min wait needs a player: client)
+> forceload remove {GROVE1-120} {GROVE3-120} {GROVE1+119} {GROVE3+119}
+> forceload remove {POA1-48} {POA3-48} {POA1+48} {POA3+48}
+> forceload remove {POA1+176} {POA3-128} {POA1+415} {POA3+111}
+> forceload remove {POA1-416} {POA3-128} {POA1-177} {POA3+111}
+> forceload remove {POC1-48} {POC3-48} {POC1+48} {POC3+48}
+> forceload remove {AT1-32} {AT3-32} {AT1+32} {AT3+32}
+
+## SQ-MOB-N8 | End pillagers wear the copper diving gear, Overworld ones do not
+@family server/end/worldgen
+@feature mob_spawns
+@group B, End
+@commands `/execute in minecraft:the_end run summon minecraft:pillager ~ ~ ~`; `/data get entity @e[type=pillager,limit=1,sort=nearest] ArmorItems`; kill it; same in the Overworld; End tower: `/cwgspawnbox` inside, wait
+@pass End pillager has the copper diving helmet, backtank and boots and drops none; Overworld pillager has none; probe answers `end_tower` and box mobs all wear the gear; the gear is not drawn on the model (known, no armor layer on illagers) (MS-34, MS-35)
+@fails `getDimension` string differs; Rhino overload error from `end_divers.js` in latest.log
+@from batches/r1103w/w_12_B.qb
+> execute in minecraft:the_end run forceload add 1488 -16 1519 15
+sleep 10
+# 2026-11-28 (judge-2a7, r1126q2a): the scratch server is peaceful, which removes a summoned pillager at once ("No entity was found"; gotchas.md Peaceful): normal for the row, peaceful again at the end
+> difficulty normal
+> execute in minecraft:the_end run summon minecraft:pillager 1500 90 0 {NoAI:1b,PersistenceRequired:1b,Tags:["w12end"]}
+sleep 2
+> execute in minecraft:the_end run data get entity @e[tag=w12end,limit=1] ArmorItems
+expect has the following entity data: \[.*copper_diving_boots.*copper_diving_helmet
+> execute in minecraft:the_end run data get entity @e[tag=w12end,limit=1] ArmorDropChances
+> forceload add -8 -8 8 8
+> summon minecraft:pillager 0 120 0 {NoAI:1b,PersistenceRequired:1b,Tags:["w12ow"]}
+sleep 2
+> data get entity @e[tag=w12ow,limit=1] ArmorItems
+reject w12ow.*copper_diving
+> kill @e[tag=w12ow]
+> execute in minecraft:the_end run kill @e[tag=w12end]
+shell grep -aiE 'end_divers|getDimension' logs/latest.log | grep -iE 'error|overload' | head -3; ! grep -aiE 'end_divers' logs/latest.log | grep -qiE 'error'
+look End drop chances 0 for the three pieces; Overworld pillager ArmorItems all empty; End tower box (MS-34, MS-35) needs a player wait: client
+> difficulty peaceful
+> execute in minecraft:the_end run forceload remove 1488 -16 1519 15
+> forceload remove -8 -8 8 8
+
+## SQ-WGE-16 | (N9)
+@group B
+@commands MB-97 and MB-99: `/locate biome terralith:skylands_spring`, `_summer`, `_autumn`, `_winter`; `/dumpspawns`, read each biome's cow entry and its moobloom rule
+@pass spring: no plain cows, the 7 spring variants in roughly equal numbers; summer: sunbloom / moobloom / oxeyebloom about even; autumn: moobloom / sunbloom / rosebloom about even; winter: plain cows (new) with goats and sheep
+@fails plain cows in spring to autumn: rule order (exact biome rules win over tag rules); no winter cows: biome modifier not loaded
+@reviewed 2026-11-16
+# 2026-12-02: the four sampled boxes could not hold a cow (spawn-animals=false); the cow lists come from /dumpspawns and the swap shares from the loaded rule file
+> dumpspawns
+sleep 15
+shell python3 -I "$INST/tools/scratch_query/skylands_spawns.py" kubejs/exported/spawns.json kubejs/data/moremooblooms/moobloom_spawns/creativeengineering.json
+## CQ-WGE-17 | (N11)
+@group client
+@commands `structures/testing #1`: in the owner's client world, the structure_tuning.md 8.0.11 items ST-27, ST-29, ST-43, ST-45, ST-62, ST-63, ST-64, ST-66, ST-68, ST-68 b, ST-70, ST-71, ST-73, ST-88, ST-89, ST-90, ST-10, ST-110, ST-111, ST-116, ST-122, ST-123, ST-126, ST-137, ST-138, ST-139, ST-146, ST-147, ST-151, ST-152, ST-155, ST-156, LO-09, LO-11 (each item's steps are in that writeup); `structures/testing #3`: create a Superflat world in single player (cheats on), fly 2 min, then hold Serene Seasons' season clock and SeasonHUD in view: `/time add 6000` four times, then `/ccaltime date set 1 early_summer 1 6:00 pm` (a sub-season change) and wait 1 min
+@pass each listed ST / LO item passes as written there; the Superflat world loads, generates and plays without errors in latest.log; the clock and SeasonHUD day move once per step and never run ahead then snap back; at the sub-season change the world re-tints once; no `SereneSeasonsClientClockMixin` apply error in latest.log
+@fails Superflat crash: worldgen classes reading the overworld noise settings; clock wrong: mixin target moved
+@superseded rerun list; each ST and LO item keeps its own step in structure_tuning.md section 8 and locate.md
+
+## CQ-WGE-18 | (N7)
+@group client
+@commands `mobs/spawns #6`: swamp at night with Firefly Bush blocks nearby, F3 tick time and `/cdevperf` for 2 min; catch fireflies with a jar; leave a jar near a bush through a night
+@pass fireflies show around bushes at night; tick time not more than 1 ms above a swamp without bushes; a jar catches them; the jar near a bush fills at night
+@fails cost over 1 ms: the per-tick block reschedule, give the numbers
+@superseded hand check in feature_writeup/testing/user_checks.md
+

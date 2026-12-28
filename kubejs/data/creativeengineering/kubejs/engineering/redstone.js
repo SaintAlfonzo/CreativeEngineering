@@ -151,11 +151,12 @@ R.remove({id: 'gates:xor_gate'}, e)
 R.remove({id: 'gates:xnor_gate'}, e)
 
 //Repeater
-// seq assemble, workbench recipes
+// seq assemble, workbench recipes. Repeater, comparator and randomizer deploy the part that differs before the two torches:
+// Create picks the assembly on a slab by its first step alone (cooking-recipes #2, tools/assembly_clash.py)
 const incRepeater = R.incomplete('repeater')
 R.createSequencedAssembly(Item.of(i.repeater, 1), i.smooth_stone_slab, [
-	e.recipes.create.deploying(incRepeater, [incRepeater, i.redstone_torch]),
 	e.recipes.create.deploying(incRepeater, [incRepeater, i.redstone]),
+	e.recipes.create.deploying(incRepeater, [incRepeater, i.redstone_torch]),
 	e.recipes.create.deploying(incRepeater, [incRepeater, i.redstone_torch])
 ], ['repeater'], e, 'repeater_sequenced_assembly', 1)
 R.ieBlueprint(Item.of(i.repeater, 1), [Item.of(i.smooth_stone_slab, 1), Item.of(i.redstone, 2), Item.of(i.stick, 1)], 'redstonecomponents', e)
@@ -184,8 +185,8 @@ R.ieBlueprint(Item.of(i.slow_repeater, 1), [Item.of(i.repeater, 1), Item.of(i.nu
 // seq assemble, workbench recipes
 const incComparator = R.incomplete('comparator')
 R.createSequencedAssembly(Item.of(i.comparator, 1), i.smooth_stone_slab, [
-	e.recipes.create.deploying(incComparator, [incComparator, i.redstone_torch]),
 	e.recipes.create.deploying(incComparator, [incComparator, i.quartz]),
+	e.recipes.create.deploying(incComparator, [incComparator, i.redstone_torch]),
 	e.recipes.create.deploying(incComparator, [incComparator, i.redstone_torch])
 ], ['comparator'], e, 'comparator_sequenced_assembly', 1)
 R.ieBlueprint(Item.of(i.comparator, 1), [Item.of(i.smooth_stone_slab, 1), Item.of(i.redstone, 1), Item.of(i.stick, 1), Item.of(i.quartz, 1)], 'redstonecomponents', e)
@@ -194,8 +195,8 @@ R.ieBlueprint(Item.of(i.comparator, 1), [Item.of(i.smooth_stone_slab, 1), Item.o
 // seq assemble, workbench recipes
 const incRedstoneRandomizer = R.incomplete('redstone_randomizer')
 R.createSequencedAssembly(Item.of(i.redstone_randomizer, 1), i.smooth_stone_slab, [
-	e.recipes.create.deploying(incRedstoneRandomizer, [incRedstoneRandomizer, i.redstone_torch]),
 	e.recipes.create.deploying(incRedstoneRandomizer, [incRedstoneRandomizer, i.prismarine_crystals]),
+	e.recipes.create.deploying(incRedstoneRandomizer, [incRedstoneRandomizer, i.redstone_torch]),
 	e.recipes.create.deploying(incRedstoneRandomizer, [incRedstoneRandomizer, i.redstone_torch])
 ], ['redstone_randomizer'], e, 'randomizer_sequenced_assembly', 1)
 R.ieBlueprint(Item.of(i.redstone_randomizer, 1), [Item.of(i.smooth_stone_slab, 1), Item.of(i.redstone, 1), Item.of(i.stick, 1), Item.of(i.prismarine_crystals, 1)], 'redstonecomponents', e)

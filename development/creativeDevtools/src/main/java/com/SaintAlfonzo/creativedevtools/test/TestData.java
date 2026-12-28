@@ -2,7 +2,10 @@ package com.SaintAlfonzo.creativedevtools.test;
 
 import com.google.common.collect.Multimap;
 import com.mojang.datafixers.util.Pair;
+import net.minecraft.commands.CommandSource;
 import net.minecraft.core.Registry;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -29,15 +32,18 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
+import java.util.function.Supplier;
 
 /**
  * Data verbs of {@code /cdevtest} (owner decision D4):
- * recipes, rdetail, bytype, uses, makes, food, item, attrs, reg, potion, tag, tagsof, states. Recipe reads go through
+ * recipes, rdetail, bytype, uses, makes, food, item, attrs, reg, potion, tag, tagsof, states, cmd. Recipe reads go through
  * the serializer's registry id, never {@code Recipe.getType()} (Mechanical Extruder throws AbstractMethodError, r1113),
  * and each recipe is read inside its own catch.
  */
@@ -60,6 +66,69 @@ final class TestData {
 		TestCommand.add("tag", TestData::tag);
 		TestCommand.add("tagsof", TestData::tagsof);
 		TestCommand.add("states", TestData::states);
+		TestCommand.add("cmd", TestData::cmd);
+	}
+
+	/** cmd COMMAND...: runs the command as the caller and prints each message it sends as a translation key plus its
+	 * arguments. A dedicated server has no mod lang files, so its log shows a mod's translatable reply as the bare key
+	 * with the values lost (SQ-RFX-24, /wine time); this keeps them. One line per message:
+	 * {@code n=<i> key=<key or -> args=<a|b|...> text=<the message with nested keys as key(args)>}, then
+	 * {@code result=<command return value> messages=<count>}. */
+	private static void cmd(TestCtx c) {
+		String line = c.args.rest();
+		if (line.isEmpty()) throw new TestArgs.Bad("missing command");
+		List<String[]> got = new ArrayList<>();
+		CommandSource capture = new CommandSource() {
+			@Override
+			public void sendSystemMessage(Component message) {
+				got.add(new String[]{key(message), argsOf(message), flat(message)});
+			}
+
+			@Override
+			public boolean acceptsSuccess() {
+				return true;
+			}
+
+			@Override
+			public boolean acceptsFailure() {
+				return true;
+			}
+
+			@Override
+			public boolean shouldInformAdmins() {
+				return false;
+			}
+		};
+		int result = c.server.getCommands().performPrefixedCommand(c.source.withSource(capture), line);
+		int i = 0;
+		for (String[] m : got) {
+			c.emit(c.line().kv("n", i++).kv("key", m[0]).kv("args", m[1]).kv("text", m[2]));
+		}
+		c.emit(c.line().kv("result", result).kv("messages", got.size()));
+	}
+
+	private static String key(Component m) {
+		return m.getContents() instanceof TranslatableContents t ? t.getKey() : "-";
+	}
+
+	private static String argsOf(Component m) {
+		if (!(m.getContents() instanceof TranslatableContents t)) return "-";
+		List<String> out = new ArrayList<>();
+		for (Object a : t.getArgs()) out.add(a instanceof Component ac ? flat(ac) : String.valueOf(a));
+		return out.isEmpty() ? "-" : String.join("|", out);
+	}
+
+	/** The message text with every translatable part written as key(arg|arg), literal parts as they are. */
+	private static String flat(Component m) {
+		StringBuilder sb = new StringBuilder();
+		if (m.getContents() instanceof TranslatableContents t) {
+			sb.append(t.getKey());
+			if (t.getArgs().length > 0) sb.append('(').append(argsOf(m)).append(')');
+		} else {
+			sb.append(m.plainCopy().getString());
+		}
+		for (Component sib : m.getSiblings()) sb.append(flat(sib));
+		return sb.toString();
 	}
 
 	private static Collection<Recipe<?>> recipeList(TestCtx c) {
@@ -110,8 +179,8 @@ final class TestData {
 		c.emit(c.line().kv("text", text).kv("n", n).kv("shown", Math.min(n, max)));
 	}
 
-	/** rdetail TEXT [max=40]: serializer, result, ingredients (smithing base / addition and an IE sawmill input when
-	 * getIngredients is empty); extra "part=" lines for rolled results, fluids with amounts, number getters, a
+	/** rdetail TEXT [max=40]: serializer, result, ingredients (smithing base / addition, an IE sawmill or arc furnace input
+	 * when getIngredients is empty); extra "part=" lines for an arc furnace's additives (every accepted item), rolled results, fluids with amounts, number getters, a
 	 * sequenced assembly's start and steps, and public tool / ingredient / side fields (CD skewering). */
 	private static void rdetail(TestCtx c) {
 		String text = text(c);
@@ -129,6 +198,8 @@ final class TestData {
 			if (ins.isEmpty()) ins.addAll(hiddenIngredients(r));
 			c.emit(c.line().kv("id", id).kv("serializer", serializer(r)).kv("result", result(r))
 					.kv("ingredients", ins.isEmpty() ? "-" : String.join(",", ins)));
+			String additives = additives(r);
+			if (additives != null) c.emit(c.line().kv("id", id).kv("part", "additives").kv("value", additives));
 			String fluids = fluids(r);
 			if (fluids != null) c.emit(c.line().kv("id", id).kv("part", "fluids").kv("value", fluids));
 			List<String> nums = new ArrayList<>();
@@ -136,6 +207,13 @@ final class TestData {
 				if (call(r, g) instanceof Number v) nums.add(g + "=" + v);
 			}
 			if (!nums.isEmpty()) c.emit(c.line().kv("id", id).kv("part", "numbers").kv("value", String.join(",", nums)));
+			// Farmer's Delight cooking pot, Vintage Delight fermenting: the item the meal is served in
+			for (String g : CONTAINER_GETTERS) {
+				if (call(r, g) instanceof ItemStack box && !box.isEmpty()) {
+					c.emit(c.line().kv("id", id).kv("part", "container").kv("value", TestCtx.describe(box)));
+					break;
+				}
+			}
 			String rolls = rolls(r);
 			if (rolls != null) c.emit(c.line().kv("id", id).kv("part", "results").kv("value", rolls));
 			Object start = call(r, "getIngredient");
@@ -171,13 +249,37 @@ final class TestData {
 	}
 
 	/** Zero-argument number getters rdetail prints when a recipe has them (Botany Pots crop and soil, Farmer's Delight
-	 * cooking pot, Create processing). */
+	 * cooking pot, Create processing, Vintage Delight fermenting and other getProcessingTime recipes, VTD-10). */
 	private static final String[] NUMBER_GETTERS = {"getGrowthTicks", "getGrowthModifier", "getCookTime", "getCookingTime",
-			"getProcessingDuration"};
+			"getProcessingDuration", "getProcessingTime"};
+	private static final String[] CONTAINER_GETTERS = {"getOutputContainer", "getContainerItemStack"};
+
+	/** getIngredients() plus what {@link #hiddenIngredients} reads: Immersive Engineering machine recipes and smithing
+	 * list nothing there. */
+	private static List<Ingredient> everyIngredient(Recipe<?> r) {
+		List<Ingredient> out = new ArrayList<>(r.getIngredients());
+		if (!out.isEmpty()) return out;
+		if (r instanceof UpgradeRecipe up) {
+			for (String f : new String[]{"f_44518_", "f_44519_"}) {
+				if (ObfuscationReflectionHelper.getPrivateValue(UpgradeRecipe.class, up, f) instanceof Ingredient g) out.add(g);
+			}
+			return out;
+		}
+		for (String f : new String[]{"input", "inputs", "additives"}) {
+			Object v = field(r, f);
+			for (Object g : v instanceof Object[] many ? many : new Object[]{v}) {
+				if (g instanceof Ingredient ing) out.add(ing);
+				else if (g != null && call(g, "getBaseIngredient") instanceof Ingredient base) out.add(base);
+			}
+		}
+		return out;
+	}
 
 	/**
 	 * Inputs of recipes whose getIngredients() is empty: vanilla smithing ({@code UpgradeRecipe} base and addition,
-	 * private fields read by SRG name) and recipes with a public {@code input} Ingredient field (IE sawmill).
+	 * private fields read by SRG name), recipes with an {@code input} Ingredient field (IE sawmill; IE arc furnace, whose
+	 * IngredientWithSize prints as "input:NxINGREDIENT") and recipes with an
+	 * {@code inputs} array of counted ingredients (IE blueprint, printed "NxINGREDIENT").
 	 */
 	private static List<String> hiddenIngredients(Recipe<?> r) {
 		List<String> out = new ArrayList<>();
@@ -194,7 +296,31 @@ final class TestData {
 		}
 		Object g = field(r, "input");
 		if (g instanceof Ingredient ing) out.add("input:" + ingredient(ing));
+		else if (g != null && call(g, "getBaseIngredient") instanceof Ingredient base) out.add("input:" + call(g, "getCount") + "x" + ingredient(base));
+		if (field(r, "inputs") instanceof Object[] counted) {
+			for (Object in : counted) {
+				if (call(in, "getBaseIngredient") instanceof Ingredient base) out.add(call(in, "getCount") + "x" + ingredient(base));
+			}
+		}
 		return out;
+	}
+
+	/**
+	 * An IE arc furnace's {@code additives} (IngredientWithSize[]), or null: equal ones summed, "N*COUNTxA/B/C" with every
+	 * accepted item id sorted (RC-70: a tag's modded members have to show, so no "/+N").
+	 */
+	private static String additives(Recipe<?> r) {
+		if (!(field(r, "additives") instanceof Object[] adds) || adds.length == 0) return null;
+		Map<String, Integer> by = new LinkedHashMap<>();
+		for (Object a : adds) {
+			if (!(call(a, "getBaseIngredient") instanceof Ingredient base)) continue;
+			TreeSet<String> ids = new TreeSet<>();
+			for (ItemStack st : base.getItems()) ids.add(TestCtx.key(st.getItem()));
+			by.merge(call(a, "getCount") + "x" + (ids.isEmpty() ? "empty" : String.join("/", ids)), 1, Integer::sum);
+		}
+		List<String> out = new ArrayList<>();
+		by.forEach((k, n) -> out.add(n + "*" + k));
+		return out.isEmpty() ? null : String.join(",", out);
 	}
 
 	/**
@@ -225,17 +351,37 @@ final class TestData {
 		return parts.isEmpty() ? null : String.join(",", parts);
 	}
 
-	/** "N id @chance" of each rolled result (Create ProcessingOutput, Farmer's Delight ChanceResult), or null. */
+	/** "N id @chance" of each rolled result (Create ProcessingOutput, Farmer's Delight ChanceResult; an IE crusher's
+	 * {@code secondaryOutputs} StackWithChance, SQ-RE-16; an IE sawmill's {@code secondaryOutputs} and, prefixed "strip:",
+	 * {@code secondaryStripping}, both lists of Lazy stacks printed "@1", RP-06), or null. */
 	private static String rolls(Recipe<?> r) {
 		Object list = call(r, "getRollableResults");
+		boolean ie = false;
+		if (!(list instanceof Collection<?>)) {
+			list = field(r, "secondaryOutputs");
+			ie = true;
+		}
 		if (!(list instanceof Collection<?> outs)) return null;
 		List<String> o = new ArrayList<>();
+		rollsInto(o, outs, ie, "");
+		if (ie && field(r, "secondaryStripping") instanceof Collection<?> strip) rollsInto(o, strip, true, "strip:");
+		return o.isEmpty() && ie ? null : String.join(",", o);
+	}
+
+	private static void rollsInto(List<String> o, Collection<?> outs, boolean ie, String prefix) {
 		for (Object out : outs) {
-			Object st = call(out, "getStack");
-			Object ch = call(out, "getChance");
-			if (st instanceof ItemStack s) o.add(TestCtx.describe(s) + "@" + (ch == null ? 1 : ch));
+			Object st;
+			Object ch;
+			if (ie && out instanceof Supplier<?> lazy) { // IE sawmill: a Lazy<ItemStack>, always given
+				st = lazy.get();
+				ch = null;
+			} else {
+				st = call(out, ie ? "stack" : "getStack");
+				if (st instanceof Supplier<?> lazy) st = lazy.get();
+				ch = call(out, ie ? "chance" : "getChance");
+			}
+			if (st instanceof ItemStack s) o.add(prefix + TestCtx.describe(s) + "@" + (ch == null ? 1 : ch));
 		}
-		return String.join(",", o);
 	}
 
 	private static Object call(Object o, String name) {
@@ -247,13 +393,20 @@ final class TestData {
 		}
 	}
 
+	/** The named field's value, private and inherited ones included (Creative Delight's baking {@code tool}), or null. */
 	private static Object field(Object o, String name) {
-		try {
-			Field f = o.getClass().getField(name);
-			return f.get(o);
-		} catch (Throwable t) {
-			return null;
+		for (Class<?> k = o.getClass(); k != null && k != Object.class; k = k.getSuperclass()) {
+			try {
+				Field f = k.getDeclaredField(name);
+				f.setAccessible(true);
+				return f.get(o);
+			} catch (NoSuchFieldException e) {
+				// next superclass
+			} catch (Throwable t) {
+				return null;
+			}
 		}
+		return null;
 	}
 
 	/** bytype SERIALIZER: every recipe of that serializer id, then the count. */
@@ -278,7 +431,7 @@ final class TestData {
 		for (Recipe<?> r : recipeList(c)) {
 			boolean a = false, s = false;
 			try {
-				for (Ingredient g : r.getIngredients()) {
+				for (Ingredient g : everyIngredient(r)) {
 					ItemStack[] st = g.getItems();
 					boolean hit = false;
 					for (ItemStack x : st) if (x.is(item)) hit = true;

@@ -1,0 +1,61 @@
+{
+  "__comment": "The peg a hung skillet's handle hangs on, in the tool rack's peg colors (Cooking for Blockheads' own texture, not copied)",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "cookingforblockheads:block/tool_rack",
+    "peg": "cookingforblockheads:block/tool_rack"
+  },
+  "elements": [
+    {
+      "name": "peg",
+      "from": [
+        7.5,
+        24,
+        0
+      ],
+      "to": [
+        8.5,
+        25,
+        2
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            1,
+            4,
+            2,
+            5
+          ],
+          "texture": "#peg"
+        },
+        "up": {
+          "uv": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "texture": "#peg"
+        },
+        "west": {
+          "uv": [
+            2,
+            4,
+            3,
+            5
+          ],
+          "texture": "#peg"
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            3,
+            4
+          ],
+          "texture": "#peg"
+        }
+      }
+    }
+  ]
+}

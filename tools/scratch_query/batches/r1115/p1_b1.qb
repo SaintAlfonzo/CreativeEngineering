@@ -5,6 +5,7 @@
 pace 1
 
 ## SQ-P1B-setup | gamerules, spawn platform, bot (not a test row)
+@family server/setup
 > gamerule doDaylightCycle false
 > gamerule doMobSpawning false
 > time set noon
@@ -16,6 +17,8 @@ pace 1
 sleep 3
 
 ## SQ-CBP-11 | transitions in Equipment (37); felsic_gear pack on; no incomplete or duplicate error; felsic ore in End highlands; block drops 1-2 scrap
+@family server/end/worldgen
+@feature creative_brewing
 shell grep -hE "transition items|end gear transition|mod data packs" logs/kubejs/startup.log logs/latest.log | cut -c1-220
 shell grep -qE "\[creativeequipment\] end gear transition items \(37\)" logs/kubejs/startup.log
 bootreject incomplete\('[^']*'\) not registered
@@ -46,6 +49,8 @@ expect \[c3\] loot .*creativeequipment:felsic_scrap x(5\d|6\d|7\d|8\d|9\d|100)\b
 look Equipment 37 transitions, Engineering count lower; felsic_gear pack enabled; ore in End highlands; one break 1-2 scrap; 50 rolls between 50 and 100 (uniform 1-2 = about 75)
 
 ## SQ-OB-05 | cave carrot cutting and baked cutting, and their Slice & Dice copies: 2 raw / 2 cooked veggie patties
+@family server/data/food
+@feature raspberry_pie
 > give cb miners_delight:cave_carrot 4
 > zq rdetail veggie_patty_from
 waitlog \[zq\] rdetail matching veggie_patty_from: \d+ 30
@@ -55,6 +60,8 @@ reject veggie_patty_from.*(minecraft:air|-> 0 )
 look 4 recipes (2 cutting, 2 S&D copies): results 2 raw / 2 cooked veggie patties, inputs cave carrot / baked cave carrot, never air
 
 ## SQ-VH-06 | Heap: every non-air block in a 3x3 chunk area flesh or structure, 0 netherrack; floors/ceilings flesh 95 %; bedrock at 0 and 127
+@family server/worldgen/structures
+@feature visceral_heap
 > execute in minecraft:the_nether run locate biome biomesoplenty:visceral_heap
 waitlog (is at \[|Could not find) 120
 capture H is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -70,6 +77,8 @@ reject \[zqh\] error
 look bedrock counts 2304 each (48 x 48); blocks line netherrack 0; floor and ceiling flesh + porous_flesh >= 95 % of surfaces, the rest structure blocks
 
 ## SQ-VH-06b | caves inside the Heap (cave air, flesh walls); carver tag lists flesh and porous_flesh
+@family server/blocks/mobs
+@feature visceral_heap
 > kubejs list_tag minecraft:block minecraft:nether_carver_replaceables
 > zq blocktag minecraft:nether_carver_replaceables
 waitlog \[zq\] blocktag minecraft:nether_carver_replaceables 30
@@ -79,6 +88,8 @@ expect blocktag minecraft:nether_carver_replaceables \(\d+\): .*biomesoplenty:po
 look the SQ-VH-06 "[zqh] air" line shows minecraft:cave_air inside the Heap (carved caves); tag holds both flesh blocks
 
 ## SQ-VH-06c | vanilla Nether biomes keep their blocks; no flesh outside the Heap; quartz and gold ore in nether wastes
+@family server/nether/worldgen
+@feature visceral_heap
 > execute in minecraft:the_nether run locate biome minecraft:nether_wastes
 waitlog nearest minecraft:nether_wastes is at|Could not find 120
 capture NW minecraft:nether_wastes is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -117,6 +128,8 @@ reject \[zqh\] blocks minecraft:\S+ netherrack \d+, flesh \d+, porous_flesh [1-9
 look each biome's blocks line keeps its vanilla blocks (netherrack / nylium / soul sand and soil / basalt and blackstone); flesh 0 outside the Heap; nether_wastes quartz_ore and gold_ore above 0
 
 ## SQ-HH-328 | corn maze locate from spawn within the shipped 120 s deadline (seed 8675309), then the maze census
+@family server/worldgen/structures
+@feature hearth_and_harvest
 > locate structure hearthandharvest:corn_maze
 waitlog (?:The nearest hearthandharvest:corn_maze is at|Could not find) 200
 shell grep -E "\[locate\].*corn_maze" logs/latest.log | tail -2 | cut -c1-260

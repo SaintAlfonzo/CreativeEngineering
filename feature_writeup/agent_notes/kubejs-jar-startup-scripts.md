@@ -17,3 +17,5 @@ pack for uses of its top-level names. Code that runs before the dicts must read 
 
 **How to apply:** an edit to a moved helper needs a Creative Common rebuild and restart. Offline checks: compile with
 the Rhino fork (memory `kubejs-headless-rhino-harness`). Live checks: queue SQ-CDT (memory `scratch-test-now-or-batch`).
+
+**Header lines and hyphens:** KubeJS drops the `// priority:` and `// requires:` lines of a script whose folder name has a hyphen (r1220a), so the script loads in plain path order. Name member folders after the mod id, not the item namespace: `cozys_improved_cats/` for `cozys-improved-cats:` items. The generators do (`gen_out.write_member_scripts`). Check the order in `logs/kubejs/server.log` ("Loaded script").

@@ -13,6 +13,8 @@
 pace 1
 
 ## SQ-PWG-P11B | boot check on -18 (not a row): version, recipes, probe checks, mixins
+@family server/blocks/tech
+@feature power_grid
 bootexpect Done \(
 bootexpect Power grid starting, prepare to be electrocuted
 bootreject InvalidInjectionException|InjectionError|Critical injection failure|Mixin apply failed
@@ -41,10 +43,14 @@ reject \[zpwg\w*\] (error|config error|\S+ error)
 look recipe count vs 116 on -17 (acid replaced by the pack script); zpwg9c recipes line mixing/acid= (pack script removes it)
 
 ## SQ-PWG-SETUP9 | clear the animals generated in the forceloaded chunks (not a row)
+@family server/load/tech
+@feature power_grid
 > kill @e[type=!minecraft:player]
 sleep 2
 
 ## SQ-PWG-91 | 11-14 row: attachments, helper, drops (B36: tile and attachment every break), wrench, reattach junction and solar, drops again
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -58 2010 powergrid:ceiling_tile
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1102 -58 2010 powergrid:ceiling_tile
@@ -97,6 +103,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look helper neighbours; lamp state after the bulb; every drops line lists tile and attachment (B36)
 
 ## SQ-PWG-97 | B37 wire connector support: light connector on a block side (control, break, drops, gauge), heavy connector on top
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -60 2100 minecraft:stone
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1101 -60 2100 powergrid:wire_connector facing=west
@@ -141,6 +149,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look gauge about 12 V before the break, about 0 V after; connector still there after the control stone (be line 2), air after the support goes (be line 3); heavy: wire_connector state before, air after; record wire item counts
 
 ## SQ-PWG-43 | 11-14 row, servo part only at 40 V: 0.5 V step about 4 RPM, idle 0.63 A; B9 unpowered no move; B38 powered again moves at the same speed
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1103 -60 1250 powergrid:servo facing=east
 waitlog \[zpwg3\] done 20
 > zpwg3 src 1100 -60 1250 40
@@ -185,6 +195,8 @@ expect \[zpwg4\] .*generated=0 overstressed
 look 0.5 V step: generated about +-4 within 10 ticks (2 reads), 0 after about 35 ticks, then gauge about 0.63 A; B9: unpowered read generated=0; B38: powered again generated non-zero within 15 ticks (3 reads), about 4 (within 20 %) for about 35 ticks, then idle; generated=1 or 2 = B38 missing
 
 ## SQ-PWG-06 | 11-14 row: board convergence (diode to regulator unchanged), thyratron rewritten: grid -30 before heater and anode; fire at 0, latch at -30, anode break resets
+@family server/blocks/tech
+@feature power_grid
 # diode, Z 1710
 > zpwg9 board 1100 -60 1710 diode
 waitlog \[zpwg9\] done 20
@@ -361,6 +373,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look watch ends in order: diode fwd, rev, NPN 100 k, 5 k, PNP 100 k, 5 k, triode warm, -4, heater off, pentode warm, -4, regulator 150, 200, thyratron heater warm, anode up at -30, grid 0, grid -30, anode 0 (40), anode 200 again; values as the row; thyratron: anode up at -30 no conduction (T4 - T1 near 200, resistor current near 0); grid 0 fires (T4 - T1 near 12); back to -30 still conducting (latched); after the anode break and restore at -30 no conduction
 
 ## SQ-PWG-76 | (added r1114 phase 5: the chain source board for -78 to -82; missing in the first pwgr1 run) setup again (passed in pwg17): P9c forceload, zpwg9c check, chain source board for SQ-PWG-78 to -82
+@family server/jarsets/tech
+@feature power_grid
 > forceload add 1135 1855 1200 1915
 sleep 8
 > zpwg9c check
@@ -391,11 +405,15 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look the "recipes P9d (absent)" label is P9c's, all three =true since -16; shell: no mixin error line
 
 ## SQ-PWG-SETUP15 | P9c area (forceloaded in SQ-PWG-76): clear its generated animals (not a row)
+@family server/load/tech
+@feature power_grid
 > kill @e[type=!minecraft:player,x=1135,y=-64,z=1855,dx=65,dy=40,dz=60]
 sleep 2
 
 # from r1113/pwg16.qb
 ## SQ-PWG-78 | survival chain 1 (passed in pwg16 and pwg17; run again: the chain below takes its schematic): deployer copies the held design onto a blank on a depot
+@family server/jarsets/tech
+@feature power_grid
 # from r1113/pwg17r2.qb (P11 phase 5: latest passing version)
 > zpwg9c depot 1142 -60 1866 create:empty_schematic 1
 waitlog \[zpwg9c\] done 20
@@ -417,6 +435,8 @@ reject \[zpwg\w*\] (error|unknown subcommand)
 reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 
 ## SQ-PWG-79 | again (passed in pwg17; makes the unetched circuit SQ-PWG-80 etches): survival chain 2, unetched circuit sequenced assembly (deployers with the IE copper plate, press; RecipeApplierMixin keeps the design)
+@family server/jarsets/tech
+@feature power_grid
 # from r1113/pwg17r2.qb (P11 phase 5: latest passing version)
 > zpwg9c line 1142 -60 1874 unetched
 waitlog \[zpwg9c\] done 20
@@ -455,6 +475,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look loop 1 progress about 0.5; stuck at one step: the deployer at that step kept its stack (show); a different item on the end depot: a pack recipe clash on create:dough (record)
 
 ## SQ-PWG-80 | 11-14 row: acid by the pack's heated mixing (redstone, blaze powder, rotten flesh, then water), no powergrid:mixing/acid; etch
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 recipes powergrid
 waitlog \[zpwg3\] recipes \d+ 30
 > zpwg9c basin 1142 -60 1890
@@ -494,6 +516,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look acid basin: no items left (all three consumed), water 750 + acid 250, no salt; speeds of mixer / cog / motor non-zero
 
 ## SQ-PWG-80b | RECORD: water first, then redstone, blaze powder, rotten flesh at Z 1894 (which recipe runs)
+@family server/blocks/tech
+@feature power_grid
 > zpwg9c basin 1142 -60 1894
 waitlog \[zpwg9c\] done 20
 > zpwg9c bfill 1142 -60 1894 minecraft:water 1000
@@ -511,6 +535,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look RECORD which recipe ran: salt (water_salt) with the three items left, or acid 250 / water 750; basin settled; mixer speed
 
 ## SQ-PWG-82 | 11-14 row: arm on a belt, depots filled first (B25 depot output first, lock), circuit finishes on the belt; loose parts PASS-as-upstream
+@family server/blocks/tech
+@feature power_grid
 > zpwg9c line 1142 -60 1906 plain
 waitlog \[zpwg9c\] done 20
 sleep 0.5
@@ -551,6 +577,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look first belt show: circuit about @4.5 lockedExternally, Assembly inserted 1 to 3; loose part stacks on the belt recorded (upstream); end depot circuit_board, design same; stone depot x64
 
 ## SQ-PWG-54 | rerun at X 1340 (pwgr1: p6 entityLine getUUID not found, fixed): rerun at X 1300 (pwg12 built it at X 1100): PWG-23 solar panel at noon, 4-panel series multiblock at 30 ohm, biome overrides (fix B10), night, solar panel bearing (lastException, contraptions all after assemble and 100 ticks later)
+@family server/blocks/tech
+@feature power_grid
 > forceload add 1330 1490 1365 1525
 sleep 4
 > time set 6000

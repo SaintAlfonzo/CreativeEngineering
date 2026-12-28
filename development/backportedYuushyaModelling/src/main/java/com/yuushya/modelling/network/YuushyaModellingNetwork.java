@@ -30,9 +30,16 @@ public class YuushyaModellingNetwork {
          .decoder(ItemTransformDataOncePacket::new)
          .consumerMainThread(ItemTransformDataOncePacket::handle)
          .add();
-      // PHASE-B: TextTransformDataOncePacket and TextLinesPacket take ids 2 and 3 here (upstream order); until then the
-      // ids are skipped so the other packets keep their upstream ids.
-      id += 2;
+      INSTANCE.messageBuilder(TextTransformDataOncePacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+         .encoder(TextTransformDataOncePacket::encode)
+         .decoder(TextTransformDataOncePacket::new)
+         .consumerMainThread(TextTransformDataOncePacket::handle)
+         .add();
+      INSTANCE.messageBuilder(TextLinesPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+         .encoder(TextLinesPacket::encode)
+         .decoder(TextLinesPacket::new)
+         .consumerMainThread(TextLinesPacket::handle)
+         .add();
       INSTANCE.messageBuilder(TransformDataListPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
          .encoder(TransformDataListPacket::encode)
          .decoder(TransformDataListPacket::new)

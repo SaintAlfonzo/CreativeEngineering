@@ -1,24 +1,11 @@
 # Locate: cheaper structure searches, miss logging, batch and census commands, deferred deep terrain
 
 Test prefix **LO-** · Last updated **2026-10-19** · Overall status **DEPLOYED, in-game test pending** (went out INCOMPLETE with
-pack 1.0.6 on 2026-10-14 as part of the structure tuning, see [plan_1.0.6.md](plan_1.0.6.md); fixes with 1.0.7; offline checks
+pack 1.0.6 on 2026-10-14 as part of the structure tuning, see [plan_1.0.6.md](plans_archive/plan_1.0.6.md); fixes with 1.0.7; offline checks
 pass; LO- tests ran in the structure_tuning 8.0 scratch run, finished 2026-10-19; findings come from the decompiled 1.19.2
 classes and Async Locator 1.3.0; decisions in 4)
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=067e6936171c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Pinned 1, Testing 5), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `locate #2` | Pinned | S P | Fold stages C to E |
-| `locate #1` | Testing | S~ C P | Locate folding, non-blocking loads, census, DH clip |
-| `locate #3` | Testing | none | Distant Horizons pregen on the final server world |
-| `locate #4` | Testing | S+ C | DH clip runs in the Nether and End |
-| `locate #5` | Testing | S | Locate timeout back to 120 s |
-| `structures/terrain #3` | Testing | S+ C P | Skip the bottom 64-96 blocks |
-<!-- generated:status_index end open_work -->
 
 | Part | Status | Where it lives |
 |---|---|---|
@@ -28,7 +15,7 @@ classes and Async Locator 1.3.0; decisions in 4)
 | 3.4 Miss logging (misses before a hit, per search and per structure) | BUILT 2026-10-12 | `worldgen/LocateStats` + `mixin/ChunkGeneratorMetaLocateMixin` |
 | 3.5 `/cwglocate batch` | BUILT 2026-10-12; `stop` label fixed in 1.0.7 (DEPLOYED 2026-10-18) | `worldgen/LocateCommand`, `compat/AsyncLocatorBridge` |
 | 3.6 `/cwglocate census` (with generation-time miss reasons) | BUILT 2026-10-12; "known" bug (LO-03, LO-14) FIXED in 1.0.7 (DEPLOYED 2026-10-18); biome-tie false negatives FIXED 2026-10-27 (DEPLOYED to the client with 1.1.04 2026-10-29, server on 1.1.03; SQ-TIE-01 not run). SQ-WG30-C02 (2026-10-30, 1.1.04 jar) still logged 5 biome false negatives (old refinery x4, a mineshaft): the fix does not cover them, TODO `structures/testing #4`, `structures/rates-and-groups #13`; 2026-11-01: cause not found from the code (structure_tuning.md ST-218), each biome false negative now carries a diagnosis in `falseNegativeAt` (point again, its biome and nearest entries, the built start piece) | `worldgen/LocateCensus`; reasons from the earth fill, biome rules, priority and frequency mixins |
-| 3.7 Distant Horizons generation clipped below y 48 with a fake seabed (deep oceans around y 8, other oceans just under 48); pregen on the final server world | BUILT 2026-10-12 (option A), DEPLOYED with 1.0.6 (2026-10-14; LO-12 passed on that jar); LO-11 [game] open; pregen is a deploy step | `worldgen/DistantClip`, `mixin/NoiseBasedChunkGeneratorDistantClipMixin`, `NoiseChunkDistantClipMixin`, `ConfiguredFeatureDistantClipMixin` |
+| 3.7 Distant Horizons generation clipped below y 48 with a fake seabed (deep oceans around y 8, other oceans just under 48); pregen on the final server world | BUILT 2026-10-12 (option A), DEPLOYED with 1.0.6 (2026-10-14; LO-12 passed on that jar); LO-11 [game] open; pregen is a deploy step. Distant Horizons 3.4.1 (2026-12-27) renamed the generator settings and added a rough surface pass that fills the view first; whether the clip and its sea fill reach that pass is not checked | `worldgen/DistantClip`, `mixin/NoiseBasedChunkGeneratorDistantClipMixin`, `NoiseChunkDistantClipMixin`, `ConfiguredFeatureDistantClipMixin` |
 
 **Main findings:**
 1. **A locate miss** happens when the cheap check says a structure could start in a slot, and the chunk is then
@@ -347,6 +334,12 @@ the current Tectonic setup, Workspace the largest save; coastal chunks add some 
 So deep-ocean seabeds lie around y 0 to 12 (down to -25), 40 to 60 blocks under a y 48 clip, and about half of
 the shallow-ocean floor is below 48 too. Sea level is 63.
 
+**Empty oceans (`locate #8`, 2026-12-16):** where the ground lies below the clip, vanilla's preliminary surface search
+finds nothing in the clipped range and answers the largest integer; the aquifer adds 8 to it, the sum turns negative,
+and the sea of that column and its neighbors came out as air. `DistantClip` now gives DH's chunks a sampler that answers
+the clip height there (`ClippedSampler`, `mixin/NoiseChunkDistantSurfaceMixin`). Chunks players use never come through it.
+LODs saved before the fix stay empty until DH builds them again.
+
 **Does it show?** The pack's DH config has `transparency = "DISABLED"`: water LODs are opaque and the seabed is
 never drawn, so a flat floor at 48 is invisible. But the DH toml is a player config: a player who picks `FAKE`
 (opaque, shaded by what is underneath) sees shallower-shaded deep oceans; `COMPLETE` (transparent) shows the floor itself.
@@ -457,7 +450,8 @@ fresh level-name.
 - [x] **LO-10 deep-terrain measurement [scratch]:** JFR recording of a Chunky pregen (radius 64) -> per-status
   chunk generation times written into 3.7. *2026-10-19 scratch phase 10 (Creative Common 1.0.7 jar = 1.0.8 worldgen, instance toml, Chunky r 64 chunks at 2144 -2592, 16,641 chunks in 24.5 min; log testing/structures/10_phase_10.md): PASSED: per-status times written into 3.7 (noise 38.8%, features 24.4%, light 18.8%, structure starts 6.4%).*
 - [ ] **LO-11 DH clip [game]:** fly over a fresh area with DH generating -> distant land looks unchanged from
-  above (no holes, no walls at cave openings above y 48); with DH `transparency = "COMPLETE"` (test only), deep
+  above (no holes, no walls at cave openings above y 48) and distant oceans are full of water, not empty
+  (`locate #8`, fixed 2026-12-16); with DH `transparency = "COMPLETE"` (test only), deep
   oceans show a rolling floor around y 8 (4 to 12) and other oceans one just under 48 (44 to 47), or their real
   floor where it is higher; a DH pregen JFR recording shows lower DH worldgen CPU
   than before the clip.
@@ -513,7 +507,7 @@ fresh level-name.
   `/cwglocate stop` row still queued said `error: ...CancellationException` instead of `stopped` (LO-17 added).
   Offline: the worldgen package compiles against the mapped 1.19.2 Forge jar, LocateTest 28/28; the loads and the
   census only run in game, so LO-03, LO-05, LO-14, LO-17 are the checks.
-- 2026-10-19: the three fixes above went out in pack 1.0.7 (DEPLOYED 2026-10-18 19:43, [plan_1.0.7.md](plan_1.0.7.md) SF).
+- 2026-10-19: the three fixes above went out in pack 1.0.7 (DEPLOYED 2026-10-18 19:43, [plan_1.0.7.md](plans_archive/plan_1.0.7.md) SF).
   Rerun LO-03, LO-05, LO-14 and LO-17 on 1.0.7 or later.
 - 2026-10-30: DH clip gated to the Overworld (`DistantClip.clipsDimension`, used by `mark` and `skipFeature`; TODO
   `locate #4`, found in [briefs/worldgen_locate.md](briefs/worldgen_locate.md)). A dimension check, not the brief's

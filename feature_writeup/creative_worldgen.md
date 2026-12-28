@@ -9,15 +9,6 @@ own Java plus two nested members. Same behavior as before the carve; every regis
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=67f614f8ae9e -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creativebrewing/publish #6` | Testing | S | Creative Worldgen breaks world creation without Terralith |
-| `creativesplit/worldgen #8` | Testing | S~ C | Carve Creative Worldgen with fauna |
-<!-- generated:status_index end open_work -->
-
 ## 1. What it holds
 
 - **Java** (`com.SaintAlfonzo.creativeworldgen`, same subpackages as in Creative Common; 59 classes plus 4 new):
@@ -90,18 +81,139 @@ own Java plus two nested members. Same behavior as before the carve; every regis
 - `compat/ModDataPacks`: a `packs/<modA>+<modB>/` folder is added only while every listed mod is loaded (same change in
   Equipment).
 - `creativeengineering:sky_island` has a structure set (`structure_set/sky_island.json`, baseline 64 / 16) and is a member
-  of group `sky` (weight 100, frequency 0.985; structure_tuning.md "Floating islands"), so lone islands generate as well as
+  of group `sky` (weight 100, since 2026-12-16 33, frequency 0.985; structure_tuning.md "Floating islands"), so lone islands generate as well as
   the sky village's. `structure_config.json` regenerated with the new jar (only that set added).
 - Every Worldgen script already had `// requires: creativeworldgen`; Devtools' `dump_bee_nests.js` and
   `dump_structuregen.js` now also require Worldgen.
 - Tests SQ-SPFX-04, -05, -07: PASS r1106spfx (sky_island 1120 blocks out, floating; scratch_run_2026-11-06.md 7).
 
+## 4c. Snow drifts (2026-12-06)
+
+Deep snow layer patches in snowy biomes (rules: [plan_cold_sweat.md](plan_cold_sweat.md) 6.6; rows `biomes #18` to
+`#21`; open questions CS-96 to CS-103 in [plan_cold_sweat_decisions.md](plan_cold_sweat_decisions.md)).
+
+- **Java** `worldgen/drift/`: `SnowDrifts` (the feature type `creativeworldgen:snow_drift`, tags, config),
+  `SnowDriftFeature` (spot, shape, cells), `DriftMath` (column rules, no Minecraft classes), `SrmCells` (Snow! Real
+  Magic snowy plants), `FrozenCorpse` (the corpse NBT). **Data**: `configured_feature` and `placed_feature/snow_drift.json`,
+  `forge/biome_modifier/snow_drifts.json` (step top_layer_modification) on `#creativeworldgen:snow_drifts/any`; biome
+  tags `snow_drifts/open`, `forest`, `mountain`, `marsh` (6.6.1, Terralith entries optional). Block tags
+  `creativeworldgen:snow_drift/ground` (may turn into snow: dirts, snow block, powder snow, cryosol, permafrost) and
+  `snow_drift/soil` (becomes cryosol or permafrost) in `kubejs/data/creativeworldgen/kubejs/tags/blocktags.js`.
+- **Per chunk** of a drift biome (its surface biome at the chunk center): open snow rolls a snowfield (1 in 8);
+  forests a small patch (1 in 12), else a shallow buried ball (1 in 20); mountains a buried ball (1 in 8), else a mound
+  with a pocket (1 in 20); the ice marsh a buried ball (1 in 8). Sizes as 6.6.2. Rates in `[worldgen.snow_drifts]`.
+- **Spot**: 6 centers in the middle of the chunk, scored by the share of columns at a usable height (traps: mixed with
+  how much of the ring outside the rim stands as high as the center); best over `minFit` 0.6 wins. Skipped when a piece
+  of any structure but a ruin (`#creativeworldgen:type/ruin`) is within 2 blocks; balls and mounds never within 128
+  blocks of the world spawn.
+- **Columns**: snowfields and patches rise at most 1 block and replace whole ground blocks below for the rest (6.6.3);
+  balls stay level with the spot (a hollow is filled up to 1 block, a mound raised 1 or 2 blocks) and dig their depth
+  out, a remainder under a block on top. Ground turns into snow only in the ground tag, only under columns that see the
+  sky, never beside an opening or a fluid. No snow wall is taller than a block. The block under each column becomes
+  cryosol (up to 16 layers) or permafrost (more), where it is soil. Logs, leaves and solid blocks stop a column; a small
+  plant on a column's own ground becomes a Snow! Real Magic snowy plant, in a dug column it is snowed over. Full cells
+  are `minecraft:snow[layers=8]`; `debugGlass` makes them glass.
+- **Frozen corpse** (`biomes #21`): one in 10 balls and mounds with at least 16 layers in the middle gets a Corpse mod
+  corpse at the bottom of its deepest middle column (`FrozenCorpse`): a disrobed stray (boots and a chestplate at 50%
+  each, leather or 1 in 4 iron, worn) or a Frostbitten with or without its frost layer, a third each. Look, name, rising
+  and the bare stray are Creative Compat's (`corpse/FrozenCorpses`, [creative_compat.md](creative_compat.md)); the loot
+  (`creativeloot:corpse/frozen`, the cold equipment table) is rolled by Creative Loot on first open.
+- **Snowfield depth** (CS-128, `biomes #23`): a snowfield's middle is 8 to 16 layers deep (1 to 2 blocks), the rim 1 or 2.
+- **Kit** (CS-101, CS-158, CS-192, `corpses #13`): every frozen corpse carries 1 to 3 poor food, torches, worn wood,
+  stone or copper tools, logs and saplings of its biome, one supercooled waterskin; the offhand holds a copper shield
+  (20% of corpses; iron about 1 in 7 of those), else torches or food. The loot rolled on first open is Creative Loot's:
+  the cold equipment table (a warm piece from the curated tag `#creativeloot:loot/cold_warm_wear`, CS-124) and, at 65%,
+  2 to 8 items copied from the igloo chest's main pool with vanilla's weights, no golden apple
+  ([creative_loot.md](creative_loot.md) 2c).
+- **With Creative Atmosphere**: drift snow is worldgen snow, so the storm melt never takes it back and ordinary snowfall
+  adds nothing above a biome's natural height; heat and light melting apply as to any snow. Mobs: deep piles spawn only
+  cold-adapted mobs, on the surface (`SnowPileSpawns`, chunk generation included), so no passive mob starts inside a
+  trap. Immersive Weathering's cryosol and permafrost keep their own rules (to check in game).
+- **Cost**: one biome lookup per chunk of a drift biome. A rolled drift (at most 1 in 8 chunks there) scores up to 6
+  spots on every second column (at most 6 x 441 short column reads for the largest snowfield, about 6 x 50 for a
+  ball), reads the structure references of the chunks under it, then reads the chosen area once (at most 41 x 41
+  columns) and writes the shape's columns (a snowfield up to about 800, a ball up to about 80). No work outside the
+  drift biomes.
+
+Tests (live, `tests` tier S C P; headless `tools/test_snow_drifts.sh` checks DriftMath):
+
+- [ ] **CWG-H01 Ice cave layout rules (headless):** `bash tools/test_ice_cave_lining.sh` -> IceCaveMathTest all OK
+  (packed ice 1 to 3 or 4 blocks from the air, permafrost out to 5 or 6 (CS-190), cover 1 to 3, cryosol on raised floors, distance
+  transform; CS-172, `temperature #105`; in game FBB-39).
+
+- [ ] **CWG-12 Drift shapes:** with `debugGlass` on, fly over snowy plains, a snowy taiga or grove, snowy slopes or
+  jagged peaks and the ice marsh -> glass shapes as 6.6.1 (wide fields; small patches and buried balls; balls and
+  mounds), none inside a village or other non-ruin structure, no ball or mound within 128 blocks of spawn. Read the
+  rate from shapes that hold glass (`drift_judge.py --glass`): about 1 in 8 chunks in open snow and for mountain
+  balls; 3 to 7 layer piles without glass are mostly accumulated natural snow. Two drifts may merge (CS-156).
+- [ ] **CWG-13 Snowfield:** without debug, walk across one -> the rim is 1 or 2 layers, the field inside 8 to 16 layers
+  deep (1 to 2 blocks; CS-128), deeper parts sink (depth table 6.1), no snow wall taller than a block, no snow surface more than a block over its own ground (CS-112), tops
+  uneven by a layer or two (CS-98), cryosol under shallow and permafrost under deep columns (F3 look).
+- [ ] **CWG-14 Buried ball:** dig a cross-section -> flush with the ground, the depth dug out of dirt, a 1 to 2 layer
+  rim, no snow beside water or a cave opening; on ice ground the ice is dug out too, never over water (CS-97).
+- [ ] **CWG-15 Plants and trees:** a snowy taiga patch -> logs and leaves untouched, grass and flowers on undug columns
+  held in snow (Snow! Real Magic) of at most 3 layers with nothing above (CS-99).
+- [ ] **CWG-16 Frozen corpse:** with `corpseOneIn = 1` find a ball -> a "Frozen Corpse" at its bottom; opening it rolls
+  cold equipment (LOOT-14); its look and rising are CMP-53 and CMP-54. Over several corpses, a stray's boots and
+  chestplate are iron, leather, chain, copper, wood or a warming clothing piece (fox hat family, goat fur, snowy),
+  each in its own slot (CS-100, `corpses #12`).
+- [ ] **CWG-17 Frozen corpse kit:** over several corpses (`corpseOneIn = 1`), before opening -> each holds 1 to 3
+  poor food (mostly bread), 2 to 6 torches, 1 to 5 worn wood, stone or copper tools (mostly 1), logs and saplings of its
+  biome (spruce in snowy plains and taiga; birch in a birch-named biome), one supercooled waterskin (its tooltip says
+  Supercooled), and in the offhand a worn copper shield (about 1 in 5 corpses; an iron shield about 1 in 7 of those)
+  or else the torches or food; about half hold a tool in the main hand, shown in the hand. Opening one rolls the cold
+  equipment and, in about 2 of 3 corpses, 2 to 8 igloo chest items (apples, coal, gold nuggets, wheat, rotten flesh,
+  a stone axe, rarely an emerald; never a golden apple, CS-192). Taking only some items -> it does not rise; emptying it (both rolls too) -> it rises after the wait
+  (CS-101, CS-158, `corpses #13`).
+
+## 4d. Ice caves, rare ice and frozen snowfall (2026-12-13)
+
+Rows `temperature #105`, `#43`, `mod-integration #162`, `temperature #117`; rulings CS-172, CS-190, CS-191, CS-216 in
+[plan_cold_sweat.md](plan_cold_sweat.md) 11.13, 11.19. The content of Frostbitten Backport's ice caves, crystals and
+crevasses is in [frostbitten_backport.md](frostbitten_backport.md); this jar holds the layout and the data packs.
+
+- **Ice cave lining** (`worldgen/icecave/IceCaveLiningFeature`, `IceCaveMath`; feature `creativeworldgen:ice_cave_lining`,
+  once per chunk, first in underground_decoration, pack `frostbittenbackport+immersive_weathering+terralith`): in the
+  biomes of `#creativeworldgen:ice_cave/lined` (Terralith's ice caves, whose rock is bare stone) the rock around the cave
+  air (blocks of `#creativeworldgen:ice_cave/liner`, never ores) becomes packed ice 3 to 4 blocks deep, a permafrost
+  shell out to 5 or 6 blocks (about one wall in five shows it), floors of ice or snow block 1 to 3 blocks deep and
+  cryosol on raised permafrost floors. Without Immersive Weathering the permafrost and cryosol are packed ice.
+- **Ice crystals on the surface** (placed feature `ice_crystals/surface`, biome tag `#creativeworldgen:ice_crystal/extreme`):
+  frozen peaks, jagged peaks and snowy slopes (CS-191), ice spikes, frozen oceans, Terralith's frozen cliffs and glacial
+  chasm; 2 to 4 groups a chunk.
+- **Rare ice in the ice caves** (pack `frostbittenbackport+immersive_weathering+rare_ice+terralith`, loaded only with Rare
+  Ice): Rare Ice's own vein runs again after the lining and crevasses so their ice is reached at Rare Ice's density.
+  Rare ice is worldgen only; water the pack freezes becomes plain ice.
+- **Frozen snowfall** (`worldgen/PrecipitationModifier`, biome modifier type `creativeworldgen:precipitation`,
+  `forge/biome_modifier/frozen_snowfall.json` on the biome tag `#creativeworldgen:frozen_snowfall`): frozen-typed
+  biomes that declare no precipitation declare snow in their biome data, so storms draw snow and layers settle
+  (`terralith:rocky_mountains`, optional). Why: [weather.md](weather.md) 3.4.
+
+Tests: CWG-H01 (headless), the frozen_snowfall check is CSW-242 in [cold_sweat.md](cold_sweat.md), the rest FBB-39 and
+the ice cave tests in [frostbitten_backport.md](frostbitten_backport.md).
+
 ## 5. Tests
 
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-CWG-01, -02, -02b, -03, -04, -05, -09, -10, -08b, -07; FAIL SQ-CWG-06: the punch meta `meteorite_desert_pyramid` is dropped: `META_PART_KEYS` lacks `punch` (`structure_overrides.js` line 110); SQ-CWG-08o BATCH-FAULT: the forceload does not cover a plains village; rerun sA_R.qb part 2 (old 1.1.06 world); SQ-CWG-08 OPEN: mobs, breeding, leaf decay, mobcap, dumpspawns pass; the village read-back waits for SQ-CWG-08o.
+- **Waystone ruins (2026-12-14, `structures/rates-and-groups #11`, plan_scratch_fixes_1213_decisions.md D8):** the ruin's
+  part pool (`waystone_ruin_part`) uses Waystones' village template, so Waystones' own 100-block spacing (its
+  `SinglePoolElementMixin` cancels a `/waystone` piece within 100 blocks of one it placed) also applies: a ruin within
+  100 blocks of a village waystone keeps its ruin piece but gets no waystone. No change (safe default); `SQ-WGE-14` counts
+  such a ruin as passing and PASSed in r1213b4 (4 of 4 own waystones).
+- **Waystone distance 250 (built 2026-12-17, R20 of plan_scratch_fixes_1213.md, `structures/rates-and-groups #11`):** the 100-block
+  spacing is fixed in Waystones' own code, so `WaystoneSpacingMixin` and `worldgen/WaystoneSpacing` change it to
+  `[worldgen] waystoneDistance` (default 250 blocks; the change in the ruin paragraph above is the old 100). Waystones' list of
+  placed waystones is cleared when a world closes, so one world no longer thins out the waystones of the next. Tests SQ-WGE-14,
+  SQ-WGE-05a and -05b PASS in run 2 (r1217b, 2026-12-17); the name screens and the distance from a ruin's centre need a client look.
+- **Drift shores (built 2026-12-17, `biomes #23`, agent default):** a snow drift no longer digs the shore block beside open
+  water; snow may lie on top of it unless water stands beside that layer too. Run 1 placed the water by the drift, not melted
+  after it (SQ-BS-29). CWG-13 and SQ-BS-54 (a lake shore) PASS in run 2 (r1217b, 2026-12-17); the depth is the owner's CWG-12 walk.
+- **Pack folder `frostbittenbackport+immersive_weathering+rare_ice+terralith` (2026-12-14, `mod-integration #194`):** it
+  had no `pack.mcmeta`, so every full-pack server stopped at datapack load; added, boots verified in r1213b0.
+- SQ-CWG-06 FAIL 2026-12-01 (r1130w2): `/place structure creativeworldgen:meta/meteorite_desert_pyramid` on located desert answered 'Failed to place structure', cause unproven (meta log off) (TODO `structures/metas #12`)
 - r1103 boot fix (runner, 2026-11-03): `kubejs/data/creativeworldgen/kubejs/loot/README.md` renamed `readme.md`; KubeJS refused the upper-case file name and stopped startup. Also found: the jar ships older `loot_config.json` / `loot_index.json` than `kubejs/data`, so rebuild creativeworldgen before a release.
 
-Scratch SQ-CWG-01 to -10 ([scratch_queue.md](testing/scratch_queue.md)). In game (client rows pinned until wave 8+,
+Scratch SQ-CWG-01 to -10 (`scratch_queue.md` (removed 2026-12-01)). In game (client rows pinned until wave 8+,
 7.8): CWG-01 More Mooblooms and baby squid render with models; CWG-02 `/cwglocate` and a map trade from a cartographer.
 
 ## 5a. Namespace move (2026-11-10, BUILT, not installed)
@@ -135,7 +247,7 @@ config defaults. How old worlds carry over:
 
 - 2026-11-02: carved (wave 5). Creative Common 1.1.08 loses the classes, 60 mixins, 6 sections and the resources; More
   Mooblooms and Baby Mobs nested; Devtools gains the optional dependency. Edits that the worldgen edit pass
-  ([plan_worldgen_edit.md](plan_worldgen_edit.md), same day) made to `MetaStructure` and its new classes moved with it.
+  ([plan_worldgen_edit.md](old_plans_need_execute/plan_worldgen_edit.md), same day) made to `MetaStructure` and its new classes moved with it.
 - 2026-11-03 (plan_scratch_bugfix_1103 4.1, 4.5, 7.3): `structure_overrides.js` accepts and checks the meta part key
   `punch` (boolean, structure parts with `overlap` only, as `MetaStructure.Part`), so `meta/meteorite_desert_pyramid`
   loads (SQ-CWG-06, SQ-WGE-12). `FirstTickWater`: the settling flag is cleared every level tick and checked per thread

@@ -1,0 +1,1646 @@
+# Scratch run r1206cs (2026-12-06): snow tests of plan_cold_sweat.md S1 to S4 (TODO mod-integration #15, #16, #19,
+# #21 to #24, #59 to #61, #63, #64; blockrunner #24, #26 to #28, #30, #31). Tests: snow_real_magic.md section 8
+# (SRM-NN), blockrunner.md section 7 (BR-97 to BR-106). Server rows only; the client halves are in snow_client.qb.
+# Section 1: group A superflat (grass at y -61), each row in its own 48 x 32 area at x 15000 + 64 k, z 15000.
+# Section 2: group B normal world, rows build a 25 x 25 platform at y 140 by the nearest snowy plains (SQ-SRM-20 model,
+# r1205/S1_snow.qb) with Snow! Real Magic's weatherTickSlowness 1 (16 times the snowfall rolls, test speed only).
+# Section 3 (2026-12-14): BR-100 alone, group A superflat like section 1 but spawn-animals=true for its pigs.
+# Speeds: perfBot `moveto` speed_bps ratios against a stone or grass lane walked at the same time. Fall damage is read
+# on pigs: perfBot bots are invulnerable. Since the Creative Devtools BotPlayer of 2026-12-14 a bot builds fall distance
+# like a client (gotchas.md "Bots and fake players"), so a dropped bot follows the snow fall-in rule (BR-100: sinks to -59).
+# Snow on the superflat: MID_WINTER while a row runs (Serene Seasons melts open-sky snow outside winter).
+
+@@section 1
+@@title r1206cs snow server rows, superflat (S1 to S4 of plan_cold_sweat.md)
+@@family server/player/gameplay
+@@feature blockrunner snow_real_magic
+@@phase server
+@@date 2026-12-06
+@@reviewed 2026-12-06
+@@jars creativeatmosphere creativecompat creativeatmosphere creativedelight creativeloot creativedevtools
+@@sources feature_writeup/snow_real_magic.md feature_writeup/blockrunner.md feature_writeup/plan_cold_sweat.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/AtmosphereConfig.java kubejs/data/creativeatmosphere/kubejs
+@@table world
+
+## SRM-01 | Boot with Snow! Real Magic: the mixins apply, Serene Seasons keeps its melt
+@family server/load/gameplay
+@group A
+@commands boot 1; grep the boot log
+@pass `SereneSeasons detected. Overriding melting behavior.`; the Calendar `Snow! Real Magic loaded: Serene Seasons still melts snow and ice` line; the Elements (or Compat) `Snow! Real Magic loaded: snow layers melt by its rules` line; no injection failure
+@fails the Calendar line missing: CalendarMixinPlugin.dropSrmMeltCancel did not find Snow! Real Magic's callback; an injection failure: a changed Snow! Real Magic target (SrmWorldTickMixin, SrmHooksMixin in Creative Atmosphere)
+@reviewed 2026-12-06
+@from SQ-SRM-01 (r1201d/rows/SRM.qb)
+bootexpect SereneSeasons detected\. Overriding melting behavior\.
+bootexpect \[creativeatmosphere\] Snow! Real Magic loaded: Serene Seasons still melts snow and ice
+bootexpect \[creative(elements|compat)\] Snow! Real Magic loaded: snow layers melt by its rules
+bootreject Critical injection failure|InvalidInjectionException
+bootreject (?i)mixin.*creativeatmosphere.*(fail|error)
+bootreject Snow! Real Magic's Serene Seasons callback not found
+> cdevtest season minecraft:snowy_plains,minecraft:plains
+expect verb=season biome=minecraft:snowy_plains type=\S+
+
+## SRM-12 | Spring: Serene Seasons melts ice and a snowy poppy; a sea lantern does not melt snow in winter
+@family server/blocks/gameplay
+@group A
+@commands Calendar MID_SPRING, a chunk of open ice and a chunk of snowy poppies (256 columns each), 60 s; MID_WINTER, a snowy poppy beside a sea lantern 30 s at 300
+@pass spring: 10 or more water and 10 or more poppies of 256 (Serene Seasons tests one random column per chunk, 1 in 12 a tick in mid spring: about 100 expected; one column alone melts in 60 s only about a third of the time, the SRM-12 fails of r1206cs2 and r1206cs4); winter: the snowy poppy stays snow
+@fails the Calendar postApply (SRM-01's line), or Snow! Real Magic's HEAD cancel still on
+@reviewed 2026-12-06
+@from SQ-SRM-06 (r1203/w1_gameplay.qb) passed
+> forceload add 15064 15000 15111 15031
+sleep 2
+> gamerule doDaylightCycle false
+> time set 6000
+> weather clear 1000000
+> fill 15064 -60 15000 15111 -55 15031 minecraft:air
+> pbot spawn s12 15066.5 -60 15002.5 minecraft:overworld survival
+> season set MID_SPRING
+sleep 3
+> fill 15088 -61 15008 15103 -61 15023 minecraft:ice
+> fill 15072 -60 15008 15087 -60 15023 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+sleep 60
+> zcount 15072 -61 15008 15103 -60 15023
+waitlog \[zcount\] entities 30
+> season set MID_WINTER
+sleep 2
+> setblock 15080 -60 15004 snowrealmagic:snow[layers=3]{Block:"minecraft:poppy"}
+> setblock 15081 -60 15004 minecraft:sea_lantern
+> gamerule randomTickSpeed 300
+sleep 30
+> gamerule randomTickSpeed 3
+> execute if block 15080 -60 15004 snowrealmagic:snow run say SRM12 winter_snow
+expect \[zcount\] blocks .*minecraft:water=([1-9]\d|[12]\d\d)\b
+expect \[zcount\] blocks .*minecraft:poppy=([1-9]\d|[12]\d\d)\b
+expect \] SRM12 winter_snow\s*$
+> pbot remove s12
+> fill 15064 -61 15000 15111 -61 15031 minecraft:grass_block
+> fill 15064 -60 15000 15111 -55 15031 minecraft:air
+> season set MID_SPRING
+> gamerule doDaylightCycle true
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SRM-07 | Wading a snowy plant and a snowy berry bush: like snow, the bush's 0.36 where lower, no Snow! Real Magic 0.8 stuck
+@group A
+@commands four 30-block lanes walked at once by bots: stone, 3 snow layers, 3 layers on grass (`snowrealmagic:snow{Block:"minecraft:grass"}`), 3 layers on a sweet berry bush
+@pass snowy-grass ratio within 0.06 of the plain 3-layer ratio; snowy-bush ratio (to stone) 0.30 to 0.42 (the bush tier 0.36; Snow! Real Magic's extra 0.8 stuck would put it near 0.29 or lower)
+@fails snowy grass slower than snow: `snowrealmagic:snow` not in the passthrough layers tag or the collision hook; bush too slow: the 0.8 stuck still runs (PassThrough held plant tier, mod-integration #16)
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SnowRealMagic.java
+@reviewed 2026-12-06
+@from SRM-07 (CQ-SRM-01 superseded hand check)
+pace 0.5
+> forceload add 15128 15000 15175 15031
+sleep 2
+> season set MID_WINTER
+> weather clear 1000000
+> fill 15128 -60 15000 15175 -55 15031 minecraft:air
+> fill 15128 -61 15004 15165 -61 15004 minecraft:stone
+> fill 15129 -60 15008 15162 -60 15008 minecraft:snow[layers=3]
+> fill 15129 -60 15012 15162 -60 15012 snowrealmagic:snow[layers=3]{Block:"minecraft:grass"}
+> fill 15129 -60 15016 15162 -60 15016 snowrealmagic:snow[layers=3]{Block:"minecraft:sweet_berry_bush"}
+> cdevtest state 15140 -60 15012
+> cdevtest state 15140 -60 15016
+expect verb=state pos=15140,-60,15012 state="?snowrealmagic:snow
+expect verb=state pos=15140,-60,15016 state="?snowrealmagic:snow
+> pbot spawn s07a 15129.5 -60 15004.5 minecraft:overworld survival
+> pbot spawn s07b 15129.5 -59.6 15008.5 minecraft:overworld survival
+> pbot spawn s07c 15129.5 -59.6 15012.5 minecraft:overworld survival
+> pbot spawn s07d 15129.5 -59.6 15016.5 minecraft:overworld survival
+sleep 5
+> clear s07a
+> clear s07b
+> clear s07c
+> clear s07d
+> effect clear s07a
+> effect clear s07b
+> effect clear s07c
+> effect clear s07d
+> pbot moveto s07a 15160.5 15004.5 walk 1200
+> pbot moveto s07b 15160.5 15008.5 walk 1200
+> pbot moveto s07c 15160.5 15012.5 walk 1200
+> pbot moveto s07d 15160.5 15016.5 walk 1200
+waitlog verb=pbot\.moveto bot=s07a end=\w+ 90
+waitlog verb=pbot\.moveto bot=s07b end=\w+ 90
+waitlog verb=pbot\.moveto bot=s07c end=\w+ 90
+waitlog verb=pbot\.moveto bot=s07d end=\w+ 120
+count verb=pbot\.moveto bot=s07[abcd] end=reached == 4
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); s=lambda b: float(re.findall(r'verb=pbot\.moveto bot='+b+r' end=reached .*?speed_bps=([0-9.]+)', L)[-1]); a=s('s07a'); r=[s(b)/a for b in ('s07b','s07c','s07d')]; print('SRM-07 ratios snow3 %.3f snowy grass %.3f snowy bush %.3f' % tuple(r)); sys.exit(0 if abs(r[1]-r[0]) <= 0.06 and 0.30 <= r[2] <= 0.42 else 1)"
+look SRM-07: the snowy-bush lane: no stop-and-go in the moveto ticks (the old 0.8 stuck shows as a lower steady speed)
+> pbot remove s07a
+> pbot remove s07b
+> pbot remove s07c
+> pbot remove s07d
+> fill 15128 -60 15000 15175 -55 15031 minecraft:air
+> fill 15128 -61 15000 15175 -61 15031 minecraft:grass_block
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SRM-17 | A snow-topped oak stair walks like wood: the BlockRunner modifier equals a plain oak stair's
+@family server/blocks/gameplay
+@group A
+@commands a plain oak stair and a snow-topped one (`snowrealmagic:stairs{Block:"minecraft:oak_stairs"}`), a bot spawned on each, BlockRunner modifier read
+@pass both bots read the same nonzero BlockRunner modifier (Wood 1.10x); WTHIT "Wood 1.10x" is the client half (snow_client.qb SRM-30)
+@fails the snowy stair "has no modifier" or a different value: CamoSpeed not reading Snow! Real Magic's held block (mod-integration #16)
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SnowRealMagic.java
+@reviewed 2026-12-06
+@from SRM-17; SQ-BR-02 (r1205/S4_blockrunner.qb) for the modifier read
+> forceload add 15192 15000 15239 15031
+sleep 2
+> season set MID_WINTER
+> fill 15192 -60 15000 15239 -55 15031 minecraft:air
+> setblock 15196 -60 15006 minecraft:oak_stairs[facing=north]
+> setblock 15204 -60 15006 snowrealmagic:stairs[facing=north]{Block:"minecraft:oak_stairs"}
+> cdevtest state 15204 -60 15006
+expect verb=state pos=15204,-60,15006 state="?snowrealmagic:stairs
+> pbot spawn s17a 15196.5 -59 15006.3 minecraft:overworld survival
+> pbot spawn s17b 15204.5 -59 15006.3 minecraft:overworld survival
+sleep 4
+> attribute s17a minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+> attribute s17b minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+expect on attribute Speed for entity s17a is -?0\.\d*[1-9]
+expect on attribute Speed for entity s17b is -?0\.\d*[1-9]
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); v=lambda n: float(re.findall(r'on attribute Speed for entity '+n+r' is (-?[0-9.eE-]+)', L)[-1]); a,b=v('s17a'),v('s17b'); print('SRM-17 oak stair %s snowy oak stair %s' % (a,b)); sys.exit(0 if abs(a-b) < 1e-6 else 1)"
+> pbot remove s17a
+> pbot remove s17b
+> fill 15192 -60 15000 15239 -55 15031 minecraft:air
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SRM-05 | Wading barefoot: walk and sprint through 2, 5 and 7 layers at the BR-99 table speeds
+@group A
+@commands four lanes walked at once by bare bots (glass reference at 1.00, 2, 5, 7 layers on stone), then the same sprinting
+@pass walk and sprint ratios to the glass lane (BlockRunner 1.00 tier): 2 layers 0.95, 5 layers 0.91, 7 layers 0.86 (1 - 0.75 x depth / 16, depth = half the pile), each within 0.06
+@fails all near 1.0: SnowPiles / SnowPileMotion walk value not applied; lower: BlockRunner's Snow tier or Snow! Real Magic drag stacked on the depth value (blockrunner #26)
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMath.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMotion.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPiles.java
+@reviewed 2026-12-14
+@from SRM-05 (rewritten 2026-12-06 for blockrunner #26)
+pace 0.5
+> forceload add 15256 15000 15303 15031
+sleep 2
+> season set MID_WINTER
+> weather clear 1000000
+> fill 15256 -60 15000 15303 -55 15031 minecraft:air
+> fill 15256 -61 15000 15303 -61 15031 minecraft:stone
+# 2026-12-14 r1213b2: stone is BlockRunner natural_smooth (1.05), so the ratios came out 0.953/1.05; the reference lane walks on glass (1.00 tier)
+> fill 15256 -61 15003 15303 -61 15005 minecraft:glass
+> fill 15257 -60 15008 15290 -60 15008 minecraft:snow[layers=2]
+> fill 15257 -60 15012 15290 -60 15012 minecraft:snow[layers=5]
+> fill 15257 -60 15016 15290 -60 15016 minecraft:snow[layers=7]
+> pbot spawn s05a 15257.5 -60 15004.5 minecraft:overworld survival
+> pbot spawn s05b 15257.5 -59.7 15008.5 minecraft:overworld survival
+> pbot spawn s05e 15257.5 -59.3 15012.5 minecraft:overworld survival
+> pbot spawn s05h 15257.5 -59.1 15016.5 minecraft:overworld survival
+sleep 5
+> clear s05a
+> clear s05b
+> clear s05e
+> clear s05h
+> effect clear s05a
+> effect clear s05b
+> effect clear s05e
+> effect clear s05h
+> pbot moveto s05a 15288.5 15004.5 walk 1200
+> pbot moveto s05b 15288.5 15008.5 walk 1200
+> pbot moveto s05e 15288.5 15012.5 walk 1200
+> pbot moveto s05h 15288.5 15016.5 walk 1200
+waitlog verb=pbot\.moveto bot=s05a end=\w+ 90
+waitlog verb=pbot\.moveto bot=s05b end=\w+ 90
+waitlog verb=pbot\.moveto bot=s05e end=\w+ 90
+waitlog verb=pbot\.moveto bot=s05h end=\w+ 90
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); s=lambda b: float(re.findall(r'verb=pbot\.moveto bot='+b+r' end=reached .*?speed_bps=([0-9.]+)', L)[-1]); a=s('s05a'); r=[s(b)/a for b in ('s05b','s05e','s05h')]; e=[0.953,0.906,0.859]; print('SRM-05 walk ratios', ['%.3f' % x for x in r], 'want', e); sys.exit(0 if all(abs(x-y) <= 0.06 for x,y in zip(r,e)) else 1)"
+> tp s05a 15257.5 -60 15004.5
+> tp s05b 15257.5 -59.7 15008.5
+> tp s05e 15257.5 -59.3 15012.5
+> tp s05h 15257.5 -59.1 15016.5
+sleep 3
+> pbot moveto s05a 15288.5 15004.5 sprint 1200
+> pbot moveto s05b 15288.5 15008.5 sprint 1200
+> pbot moveto s05e 15288.5 15012.5 sprint 1200
+> pbot moveto s05h 15288.5 15016.5 sprint 1200
+waitlog verb=pbot\.moveto bot=s05a end=\w+ 90
+waitlog verb=pbot\.moveto bot=s05b end=\w+ 90
+waitlog verb=pbot\.moveto bot=s05e end=\w+ 90
+waitlog verb=pbot\.moveto bot=s05h end=\w+ 90
+count verb=pbot\.moveto bot=s05[abeh] end=reached == 8
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); s=lambda b: float(re.findall(r'verb=pbot\.moveto bot='+b+r' end=reached .*?speed_bps=([0-9.]+)', L)[-1]); a=s('s05a'); r=[s(b)/a for b in ('s05b','s05e','s05h')]; e=[0.953,0.906,0.859]; print('SRM-05 sprint ratios', ['%.3f' % x for x in r], 'stone bps %.2f' % a, 'want', e); sys.exit(0 if all(abs(x-y) <= 0.06 for x,y in zip(r,e)) and a > 5.0 else 1)"
+> pbot remove s05a
+> pbot remove s05b
+> pbot remove s05e
+> pbot remove s05h
+> fill 15256 -60 15000 15303 -55 15031 minecraft:air
+> fill 15256 -61 15000 15303 -61 15031 minecraft:grass_block
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## BR-97 | One snow layer walks like the grass under it (1.00x)
+@group A
+@commands a grass lane and a lane of 1 snow layer on grass, walked at once by bare bots
+@pass snow / grass ratio 0.95 to 1.05; the WTHIT line `Walk Through: 1.00x (1 layers)` is the client half (snow_client.qb BR-97c)
+@fails ratio near 0.75: BlockRunner's Snow tier applied to one layer; lower: minLayers still 2 for snow (SN-3, blockrunner #24)
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface
+@reviewed 2026-12-06
+@from BR-97
+pace 0.5
+> forceload add 15320 15000 15367 15031
+sleep 2
+> season set MID_WINTER
+> weather clear 1000000
+> fill 15320 -60 15000 15367 -55 15031 minecraft:air
+> fill 15321 -60 15008 15354 -60 15008 minecraft:snow[layers=1]
+> pbot spawn b97a 15321.5 -60 15004.5 minecraft:overworld survival
+> pbot spawn b97b 15321.5 -59.8 15008.5 minecraft:overworld survival
+sleep 5
+> clear b97a
+> clear b97b
+> effect clear b97a
+> effect clear b97b
+> pbot moveto b97a 15352.5 15004.5 walk 1200
+> pbot moveto b97b 15352.5 15008.5 walk 1200
+waitlog verb=pbot\.moveto bot=b97a end=\w+ 90
+waitlog verb=pbot\.moveto bot=b97b end=\w+ 90
+count verb=pbot\.moveto bot=b97[ab] end=reached == 2
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); s=lambda b: float(re.findall(r'verb=pbot\.moveto bot='+b+r' end=reached .*?speed_bps=([0-9.]+)', L)[-1]); r=s('b97b')/s('b97a'); print('BR-97 one layer / grass %.3f' % r); sys.exit(0 if 0.95 <= r <= 1.05 else 1)"
+> pbot remove b97a
+> pbot remove b97b
+> fill 15320 -60 15000 15367 -55 15031 minecraft:air
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## BR-99 | Deep snow walk table and stand height: 2, 8 and 16 layers
+@group A
+@commands lanes of 2, 8 and 16 layers (two cells of 8) beside a stone lane; bare bots spawned on each pile's top, stand height read; all four walk at once
+@pass stand y: 2 layers -59.875, 8 layers -59.5, 16 layers -59.0 (half the pile); walk ratios to stone 0.95, 0.41, 0.31 each within 0.06 (8 and 16 layers: the pile's 0.81 and 0.63 times vanilla's full frozen slowdown 0.5, which SN-7 stacks on it; blockrunner #33); WTHIT `Walk Through: 0.95x (2 layers)` etc. is the client half (snow_client.qb BR-99c)
+@fails stand on top: the pile collision (SnowPileMotion.collision) not used for players; 16 layers about 0.15: BlockRunner's Snow tier of the lower pile cell stacked (SurfaceLayers.sunkInSnow); ratios: SnowPileMath.walk / depth, or the pile not read across cells (SnowPiles.at)
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMath.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMotion.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPiles.java
+@reviewed 2026-12-14
+@from BR-99
+pace 0.5
+> forceload add 15384 15000 15431 15031
+sleep 2
+> season set MID_WINTER
+> weather clear 1000000
+> fill 15384 -60 15000 15431 -55 15031 minecraft:air
+> fill 15384 -61 15000 15431 -61 15031 minecraft:stone
+> fill 15385 -60 15008 15418 -60 15008 minecraft:snow[layers=2]
+> fill 15385 -60 15012 15418 -60 15012 minecraft:snow[layers=8]
+> fill 15385 -60 15016 15418 -59 15016 minecraft:snow[layers=8]
+> pbot spawn b99a 15385.5 -60 15004.5 minecraft:overworld survival
+> pbot spawn b99b 15385.5 -59.75 15008.5 minecraft:overworld survival
+> pbot spawn b99h 15385.5 -59 15012.5 minecraft:overworld survival
+> pbot spawn b99p 15385.5 -58 15016.5 minecraft:overworld survival
+sleep 5
+> clear b99a
+> clear b99b
+> clear b99h
+> clear b99p
+> effect clear b99a
+> effect clear b99b
+> effect clear b99h
+> effect clear b99p
+sleep 2
+> cdevtest player b99b
+> cdevtest player b99h
+> cdevtest player b99p
+# r1213b diagnostic (blockrunner #33: 2-layer ratio 0.817 against 0.953): movement-speed modifiers standing in the 2-layer pile and on stone
+> data get entity b99b Attributes[{Name:"minecraft:generic.movement_speed"}]
+> attribute b99b minecraft:generic.movement_speed get
+> data get entity b99a Attributes[{Name:"minecraft:generic.movement_speed"}]
+> attribute b99a minecraft:generic.movement_speed get
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); y=lambda n: float(re.findall(r'verb=player name='+n+r' .*? y=(-?[0-9.]+) ', L)[-1]); v=[y('b99b'),y('b99h'),y('b99p')]; e=[-59.875,-59.5,-59.0]; print('BR-99 stand y', v, 'want', e); sys.exit(0 if all(abs(a-b) < 0.03 for a,b in zip(v,e)) else 1)"
+> pbot moveto b99a 15416.5 15004.5 walk 1200
+> pbot moveto b99b 15416.5 15008.5 walk 1200
+> pbot moveto b99h 15416.5 15012.5 walk 1200
+> pbot moveto b99p 15416.5 15016.5 walk 1200
+sleep 3
+# same read mid-walk (modifiers that only apply while moving)
+> data get entity b99b Attributes[{Name:"minecraft:generic.movement_speed"}]
+> attribute b99b minecraft:generic.movement_speed get
+> data get entity b99a Attributes[{Name:"minecraft:generic.movement_speed"}]
+> attribute b99a minecraft:generic.movement_speed get
+waitlog verb=pbot\.moveto bot=b99a end=\w+ 90
+waitlog verb=pbot\.moveto bot=b99b end=\w+ 90
+waitlog verb=pbot\.moveto bot=b99h end=\w+ 90
+waitlog verb=pbot\.moveto bot=b99p end=\w+ 120
+count verb=pbot\.moveto bot=b99[abhp] end=reached == 4
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); s=lambda b: float(re.findall(r'verb=pbot\.moveto bot='+b+r' end=reached .*?speed_bps=([0-9.]+)', L)[-1]); a=s('b99a'); r=[s(b)/a for b in ('b99b','b99h','b99p')]; e=[0.953,0.406,0.3125]; print('BR-99 walk ratios', ['%.3f' % x for x in r], 'want', e); sys.exit(0 if all(abs(x-y) <= 0.06 for x,y in zip(r,e)) else 1)"
+> pbot remove b99a
+> pbot remove b99b
+> pbot remove b99h
+> pbot remove b99p
+> fill 15384 -60 15000 15431 -55 15031 minecraft:air
+> fill 15384 -61 15000 15431 -61 15031 minecraft:grass_block
+> season set MID_SPRING
+look BR-99 diagnostic: the four movement_speed reads (standing and mid-walk, b99b in 2 layers against b99a on stone) list every modifier (UUID, name, amount, operation); a modifier only on b99b explains the 2-layer ratio
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## BR-102 | Head under the snow in a 4-block pile: no suffocation damage
+@group A
+@commands deep snow frost off (`[snow] deepSnowFrost false`, `/cdevreload elements`) so only suffocation could hurt; a vulnerable bare bot at the stand height of a 32-layer pile (eyes about 0.4 under the top), natural regeneration off, 10 s; frost back on
+@pass the bot stands at -58.0, health 20 and air 300 after 10 s; the white powder snow view is the client half (snow_client.qb BR-102c)
+@fails health lost: a full snow cell counts as suffocating at the eyes (vanilla snow layers 8 isSuffocating), the pile rules miss it
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/CameraSnowFogMixin.java
+@reviewed 2026-12-06
+@from BR-102
+pace 0.5
+> forceload add 15512 15000 15559 15031
+sleep 2
+> season set MID_WINTER
+> weather clear 1000000
+> difficulty normal
+> gamerule naturalRegeneration false
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml snow deepSnowFrost false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 15512 -60 15000 15559 -55 15031 minecraft:air
+> fill 15514 -60 15004 15520 -57 15010 minecraft:snow[layers=8]
+> pbot spawn b102 15530.5 -60 15007.5 minecraft:overworld survival
+sleep 5
+> clear b102
+> effect clear b102
+> pbot vulnerable b102 on
+> tp b102 15517.5 -57 15007.5
+sleep 10
+> cdevtest player b102
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); m=re.findall(r'verb=player name=b102 .*? y=(-?[0-9.]+) .*? health=([0-9.]+) .*? air=(-?\d+)', L)[-1]; y,h,a=float(m[0]),float(m[1]),int(m[2]); print('BR-102 y %s health %s air %s' % (y,h,a)); sys.exit(0 if abs(y+58.0) < 0.06 and h == 20 and a == 300 else 1)"
+> pbot remove b102
+> gamerule naturalRegeneration true
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml snow deepSnowFrost true
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 15512 -60 15000 15559 -55 15031 minecraft:air
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## BR-103 | Powder snow: walking at the bottom is about 0.25x of a stone walk
+@group A
+@commands a 2-high powder snow lane (12 long, 3 wide) on stone and a stone lane; bots in a leather helmet (no boots: they sink) with deep snow frost off so vanilla's freeze slowdown stays out; both walk 10 blocks at once
+@pass powder / stone ratio 0.19 to 0.31 (stuck multiplier 0.55 sideways, SN-6); fall speed and the WTHIT 0.25x are LOOK / client (snow_client.qb BR-103c)
+@fails about 0.41: vanilla's 0.9 sideways stuck (MakeStuckInBlockMixin not applied); the bot stands on top: the helmet counted as warm boots (SnowLayers.warmFeet)
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/MakeStuckInBlockMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMath.java
+@reviewed 2026-12-06
+@from BR-103
+pace 0.5
+> forceload add 15576 15000 15623 15031
+sleep 2
+> season set MID_WINTER
+> weather clear 1000000
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml snow deepSnowFrost false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 15576 -60 15000 15623 -55 15031 minecraft:air
+> fill 15576 -61 15000 15623 -61 15031 minecraft:stone
+> fill 15578 -60 15007 15591 -59 15009 minecraft:powder_snow
+> pbot spawn b103a 15578.5 -60 15004.5 minecraft:overworld survival
+> pbot spawn b103b 15578.5 -59 15008.5 minecraft:overworld survival
+sleep 5
+> clear b103a
+> clear b103b
+> effect clear b103a
+> effect clear b103b
+> pbot inv b103a set 39 minecraft:leather_helmet
+> pbot inv b103b set 39 minecraft:leather_helmet
+> tp b103b 15579.5 -60 15008.5
+sleep 3
+> cdevtest player b103b
+expect verb=player name=b103b .* y=-60(\.0+)?
+> pbot moveto b103a 15589.5 15004.5 walk 600
+> pbot moveto b103b 15589.5 15008.5 walk 1200
+waitlog verb=pbot\.moveto bot=b103a end=\w+ 60
+waitlog verb=pbot\.moveto bot=b103b end=\w+ 90
+count verb=pbot\.moveto bot=b103[ab] end=reached == 2
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); s=lambda b: float(re.findall(r'verb=pbot\.moveto bot='+b+r' end=reached .*?speed_bps=([0-9.]+)', L)[-1]); r=s('b103b')/s('b103a'); print('BR-103 powder / stone %.3f (stone 10 blocks vs powder snow 9 blocks)' % r); sys.exit(0 if 0.19 <= r <= 0.31 else 1)"
+look BR-103 fall speed unchanged (vertical 1.5 kept) is not timed here: owner or client check
+> pbot remove b103a
+> pbot remove b103b
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml snow deepSnowFrost true
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 15576 -60 15000 15623 -55 15031 minecraft:air
+> fill 15576 -61 15000 15623 -61 15031 minecraft:grass_block
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## BR-104 | Warm boots in a pile: stand on top, crouch down to the bare stand height, catch at a half block on release
+@group A
+@commands a bot in leather boots on a 32-layer pile (3 x 14): y read on top; walk 8 blocks; crouch 3 s, y read; back on top, crouch about 0.4 s and release, y read; walk 8 blocks at the caught depth
+@pass on top y -56.0; after the long crouch y -58.0 (bare stand height); after the short crouch a half block (y x 2 a whole number) between -58.0 and -56.5; the walk at the caught depth slower than on top
+@fails stays on top while crouching: PowderSnowWalkMixin / SnowPileMotion.target descending branch; y not a half block: the catch (halfStepBelow); same speed: the warm boot depth (depthUnder) not used for the walk
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMotion.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/PowderSnowWalkMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowLayers.java
+@reviewed 2026-12-06
+@from BR-104
+pace 0.5
+> forceload add 15640 15000 15687 15031
+sleep 2
+> season set MID_WINTER
+> weather clear 1000000
+> fill 15640 -60 15000 15687 -50 15031 minecraft:air
+> fill 15641 -60 15005 15656 -57 15007 minecraft:snow[layers=8]
+> pbot spawn b104 15641.5 -55 15006.5 minecraft:overworld survival
+sleep 5
+> clear b104
+> effect clear b104
+> pbot inv b104 set 36 minecraft:leather_boots
+> tp b104 15642.5 -55.5 15006.5
+sleep 3
+> cdevtest player b104
+expect verb=player name=b104 .* y=-56(\.0+)?
+> pbot moveto b104 15650.5 15006.5 walk 600
+waitlog verb=pbot\.moveto bot=b104 end=\w+ 60
+> pbot sneak b104 on
+sleep 3
+> cdevtest player b104
+> pbot sneak b104 off
+sleep 2
+> cdevtest player b104
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); v=[float(x) for x in re.findall(r'verb=player name=b104 .*? y=(-?[0-9.]+) ', L)[-2:]]; print('BR-104 crouched 3 s, released', v); sys.exit(0 if all(abs(x+58.0) < 0.06 for x in v) else 1)"
+> tp b104 15642.5 -55.5 15006.5
+sleep 3
+pace 0
+> pbot sneak b104 on
+sleep 0.4
+> pbot sneak b104 off
+sleep 2
+pace 0.5
+> cdevtest player b104
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); y=float(re.findall(r'verb=player name=b104 .*? y=(-?[0-9.]+) ', L)[-1]); h=abs(y*2-round(y*2)) < 0.01; print('BR-104 caught at', y, 'half block', h); sys.exit(0 if h and -58.06 <= y <= -56.44 else 1)"
+> pbot moveto b104 15650.5 15006.5 walk 900
+waitlog verb=pbot\.moveto bot=b104 end=\w+ 60
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); v=[float(x) for x in re.findall(r'verb=pbot\.moveto bot=b104 end=reached .*?speed_bps=([0-9.]+)', L)[-2:]]; print('BR-104 bps on top, at the caught depth', v); sys.exit(0 if len(v) == 2 and v[1] < v[0] * 0.95 else 1)"
+look BR-104: jump climbs back at 0.1176 a tick (no bot jump verb; owner or client check); frost by depth follows the caught level
+> pbot remove b104
+> fill 15640 -60 15000 15687 -50 15031 minecraft:air
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## BR-105 | A snow block stays solid: a bot stands on it at its top, an item rests on top; it is in the sinking tag
+@family server/entities/gameplay
+@group A
+@commands a snow block floor; a bot spawned on it, y read; an item dropped on it, y read; `cdevtest tagsof minecraft:snow_block`
+@pass bot y -60 and item y -60.0 (full collision); block tags hold `creativeatmosphere:sinking`; the 2 px view sink is the client half (snow_client.qb BR-105c)
+@fails bot lower: the sinking tag changed the collision; tag missing: snow_tags.js not loaded (Creative Atmosphere scripts)
+@code kubejs/data/creativeatmosphere/kubejs/tags/snow_tags.js
+@reviewed 2026-12-06
+@from BR-105
+> forceload add 15704 15000 15751 15031
+sleep 2
+> season set MID_WINTER
+> fill 15704 -60 15000 15751 -55 15031 minecraft:air
+> fill 15706 -61 15004 15712 -61 15008 minecraft:snow_block
+> cdevtest tagsof minecraft:snow_block
+expect verb=tagsof id=minecraft:snow_block block_tags=\S*creativeatmosphere:sinking
+> pbot spawn b105 15707.5 -60 15005.5 minecraft:overworld survival
+sleep 4
+> cdevtest player b105
+expect verb=player name=b105 .* y=-60(\.0+)?
+> summon minecraft:item 15710.5 -59 15007.5 {Tags:["b105i"],Item:{id:"minecraft:apple",Count:1b},PickupDelay:32767s}
+sleep 3
+> data get entity @e[tag=b105i,limit=1] Pos[1]
+expect has the following entity data: -60\.0d
+> kill @e[tag=b105i]
+> pbot remove b105
+> fill 15704 -61 15000 15751 -61 15031 minecraft:grass_block
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Found no elements matching)
+
+## BR-106 | Warm clothing tags: the audited items and mobs are freeze immune, sun hats and metal are not
+@family server/data/gameplay
+@group A
+@commands `cdevtest tag item minecraft:freeze_immune_wearables`, `cdevtest tag entity minecraft:freeze_immune_entity_types`
+@pass items hold leather boots, wardrobe:fox_hat_helmet, immersive_armors:robe_chestplate and robe_boots; not minecraft:iron_helmet, vinery:straw_hat, minecraft:leather; mobs hold goat, sheep, fox, llama; the tooltip and JEI page are the client half (snow_client.qb BR-106c)
+@fails snow_tags.js item or entity_type block not loaded, or an id in item_dict.js wrong (KubeJS server log names it)
+@code kubejs/data/creativeatmosphere/kubejs/tags/snow_tags.js
+@reviewed 2026-12-06
+@from BR-106
+> cdevtest tag item minecraft:freeze_immune_wearables
+expect verb=tag kind=item tag=minecraft:freeze_immune_wearables .*ids=\S*minecraft:leather_boots
+expect verb=tag kind=item tag=minecraft:freeze_immune_wearables .*ids=\S*wardrobe:fox_hat_helmet
+expect verb=tag kind=item tag=minecraft:freeze_immune_wearables .*ids=\S*immersive_armors:robe_chestplate
+expect verb=tag kind=item tag=minecraft:freeze_immune_wearables .*ids=\S*immersive_armors:robe_boots
+reject verb=tag kind=item tag=minecraft:freeze_immune_wearables .*ids=\S*(minecraft:iron_helmet|vinery:straw_hat|minecraft:leather)(,|\s|$)
+> cdevtest tag entity minecraft:freeze_immune_entity_types
+expect verb=tag kind=entity\S* tag=minecraft:freeze_immune_entity_types .*ids=\S*minecraft:goat
+expect verb=tag kind=entity\S* tag=minecraft:freeze_immune_entity_types .*ids=\S*minecraft:sheep
+expect verb=tag kind=entity\S* tag=minecraft:freeze_immune_entity_types .*ids=\S*minecraft:fox
+expect verb=tag kind=entity\S* tag=minecraft:freeze_immune_entity_types .*ids=\S*minecraft:llama
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SRM-33 | 8 layers stay minecraft:snow[layers=8]; they drop 8 snowballs, or 8 layers with Silk Touch
+@group A
+@commands a bot holding snow layers clicks the top of 7 layers (makes 8), then once more; state read; the 8-layer cell broken with an iron shovel; a second 8-layer cell rolled with a Silk Touch shovel
+@pass after the click `minecraft:snow[layers=8]` (no snow block, no snowrealmagic block); the shovel break drops `minecraft:snowball:8`; the Silk Touch roll drops `minecraft:snow:8`; WTHIT "Snow Block" and the look are the client half (snow_client.qb SRM-33c)
+@fails `minecraft:snow_block`: snowFullBecomesBlock true (Compat or Elements default, SN-1); Silk Touch gives a snow block: snow_loot.js rewrite skipped (Creative Loot log `[skip] snow layer silk touch`)
+@code kubejs/data/creativeatmosphere/kubejs/snow_loot.js development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/AtmosphereConfig.java
+@reviewed 2026-12-06
+@from SRM-33
+pace 0.5
+> forceload add 15832 15000 15879 15031
+sleep 2
+> season set MID_WINTER
+> weather clear 1000000
+> fill 15832 -60 15000 15879 -55 15031 minecraft:air
+> setblock 15836 -60 15006 minecraft:snow[layers=7]
+> setblock 15844 -60 15006 minecraft:snow[layers=8]
+> pbot spawn s33 15836.5 -60 15009.5 minecraft:overworld survival
+sleep 4
+> clear s33
+> pbot pickup s33 off
+> pbot hold s33 minecraft:snow 4
+> pbot use s33 15836 -60 15006 up
+sleep 2
+> cdevtest state 15836 -60 15006
+expect verb=state pos=15836,-60,15006 state="?minecraft:snow\[layers=8\]
+> pbot use s33 15836 -60 15006 up
+sleep 2
+> cdevtest state 15836 -60 15006
+count verb=state pos=15836,-60,15006 state="?minecraft:snow\[layers=8\] == 2
+> cdevtest state 15836 -59 15006
+look SRM-33: the ninth click: the cell at y -60 still `minecraft:snow[layers=8]`; what y -59 holds (a new layer or nothing) is recorded
+> kill @e[type=minecraft:item,x=15832,y=-62,z=15000,dx=47,dy=8,dz=31]
+> cdevtest break 15844 -60 15006 held=minecraft:iron_shovel
+expect verb=break drops=\S*minecraft:snowball:8\b
+> setblock 15848 -60 15006 minecraft:snow[layers=8]
+> cdevtest loot 15848 -60 15006 tool=minecraft:iron_shovel{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]} rolls=10
+expect verb=loot state="?minecraft:snow\[layers=8\].* drops=minecraft:snow:80\b
+reject verb=loot .*drops=\S*minecraft:snow_block
+> pbot remove s33
+> kill @e[type=minecraft:item,x=15832,y=-62,z=15000,dx=47,dy=8,dz=31]
+> fill 15832 -60 15000 15879 -55 15031 minecraft:air
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SRM-35 | Snow layers place on ice, packed ice and the reinforced copies; a melted ice block takes its layer with it
+@group A
+@commands ice, packed ice, securitycraft reinforced ice and reinforced packed ice in the floor; a bot holding snow clicks the top of each; then layers on an ice and a packed ice block on stone, each ice replaced by water as a melt does (`cdevtest place ... flags=3`)
+@pass a `minecraft:snow[layers=1]` above each of the four; after the water replaces the ice the layer above is gone (no floating snow); snowfall settling on an ice patch is SRM-35b (section 2)
+@fails no layer: `#minecraft:snow_layer_cannot_survive_on` still holds the block (snow_tags.js, mod-integration #61); floating snow: canSurvive not rechecked on the neighbor update
+@code kubejs/data/creativeatmosphere/kubejs/tags/snow_tags.js
+@reviewed 2026-12-06
+@from SRM-35
+pace 0.5
+> forceload add 15896 15000 15943 15031
+sleep 2
+> season set MID_WINTER
+> weather clear 1000000
+> fill 15896 -60 15000 15943 -55 15031 minecraft:air
+> fill 15896 -61 15000 15943 -61 15031 minecraft:stone
+> setblock 15900 -61 15006 minecraft:ice
+> setblock 15902 -61 15006 minecraft:packed_ice
+> setblock 15904 -61 15006 securitycraft:reinforced_ice
+> setblock 15906 -61 15006 securitycraft:reinforced_packed_ice
+> pbot spawn s35 15903.5 -60 15009.5 minecraft:overworld survival
+sleep 4
+> clear s35
+> pbot hold s35 minecraft:snow 8
+> pbot use s35 15900 -61 15006 up
+> pbot use s35 15902 -61 15006 up
+> pbot use s35 15904 -61 15006 up
+> pbot use s35 15906 -61 15006 up
+sleep 2
+> cdevtest state 15900 -60 15006
+> cdevtest state 15902 -60 15006
+> cdevtest state 15904 -60 15006
+> cdevtest state 15906 -60 15006
+expect verb=state pos=15900,-60,15006 state="?minecraft:snow\[layers=1\]
+expect verb=state pos=15902,-60,15006 state="?minecraft:snow\[layers=1\]
+expect verb=state pos=15904,-60,15006 state="?minecraft:snow\[layers=1\]
+expect verb=state pos=15906,-60,15006 state="?minecraft:snow\[layers=1\]
+> setblock 15910 -60 15006 minecraft:ice
+> setblock 15910 -59 15006 minecraft:snow[layers=2]
+> setblock 15914 -60 15006 minecraft:packed_ice
+> setblock 15914 -59 15006 minecraft:snow[layers=2]
+sleep 1
+> cdevtest place 15910 -60 15006 minecraft:water flags=3
+> cdevtest place 15914 -60 15006 minecraft:water flags=3
+sleep 2
+> cdevtest state 15910 -59 15006
+> cdevtest state 15914 -59 15006
+reject verb=state pos=159(10|14),-59,15006 state="?minecraft:snow
+> pbot remove s35
+> kill @e[type=minecraft:item,x=15896,y=-62,z=15000,dx=47,dy=8,dz=31]
+> fill 15896 -61 15000 15943 -55 15031 minecraft:air
+> fill 15896 -61 15000 15943 -61 15031 minecraft:grass_block
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SRM-37 | Snow recipes: 9 snowballs make a snow block, 3 snow blocks 24 layers, a layer and a snowball craft into each other
+@family server/data/gameplay
+@group A
+@commands `cdevtest makes` for snow block, snow layer and snowball; `cdevtest rdetail` on the pack's snow block recipe
+@pass a creativeatmosphere shaped recipe makes `minecraft:snow_block*1` from 9 snowballs; a creativeatmosphere shaped recipe makes `minecraft:snow*24`; shapeless snowball -> layer and layer -> snowball (each *1); the vanilla `minecraft:snow_block` and `minecraft:snow` recipes are gone; Vintage Improvements' vibrating table makes 1 snowball from a layer
+@fails vanilla ids still listed: snow_recipes.js not loaded (KubeJS server log); 9 snowballs missing: the NCH shaped pattern
+@code kubejs/data/creativeatmosphere/kubejs/snow_recipes.js
+@reviewed 2026-12-06
+@from SRM-37
+> cdevtest makes minecraft:snow_block
+capture SB verb=makes id=(creativeatmosphere:\S+) result=minecraft:snow_block\*1 serializer=minecraft:crafting_shaped
+reject verb=makes id=minecraft:snow_block result=
+> cdevtest rdetail {SB}
+expect verb=rdetail id=creativeatmosphere:\S+ .*ingredients=(minecraft:snowball,){8}minecraft:snowball\s*$
+> cdevtest makes minecraft:snow
+expect verb=makes id=creativeatmosphere:\S+ result=minecraft:snow\*24 serializer=minecraft:crafting_shaped
+expect verb=makes id=creativeatmosphere:\S+ result=minecraft:snow\*1 serializer=minecraft:crafting_shapeless
+reject verb=makes id=minecraft:snow result=
+> cdevtest makes minecraft:snowball
+expect verb=makes id=creativeatmosphere:\S+ result=minecraft:snowball\*1 serializer=minecraft:crafting_shapeless
+expect verb=makes id=creativeatmosphere:\S+ result=minecraft:snowball\*1 serializer=vintageimprovements:\S+
+reject verb=makes id=vintageimprovements:vibrating/snow result=
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SRM-38 | Snow drops: Silk Touch on 8 layers gives 8 layers, a layer with a shovel 1 snowball, a snow block 4 to 8 snowballs; D&D's layer-freezing recipe is gone
+@group A
+@commands `cdevtest loot` with a Silk Touch shovel on 8 layers; `cdevtest break` of 1 layer with an iron shovel; `cdevtest loot` of a snow block with an iron shovel, 200 rolls; `cdevtest makes minecraft:snow_block`
+@pass Silk Touch `minecraft:snow:8` a roll; the shovel break drops `minecraft:snowball:1`; the snow block 200 rolls between 800 and 1600 snowballs (mean 6); no `create_dd:freezing/snow` recipe
+@fails the shovel break drops nothing (vanilla loot table changed); snow block 4 a roll: snow_loot.js rewrite skipped (`[skip] snow block snowballs`)
+@code kubejs/data/creativeatmosphere/kubejs/snow_loot.js kubejs/data/creativeatmosphere/kubejs/snow_recipes.js
+@reviewed 2026-12-06
+@from SRM-38
+> forceload add 16024 15000 16071 15031
+sleep 2
+> season set MID_WINTER
+> fill 16024 -60 15000 16071 -55 15031 minecraft:air
+> kill @e[type=minecraft:item,x=16024,y=-62,z=15000,dx=47,dy=8,dz=31]
+> setblock 16028 -60 15006 minecraft:snow[layers=8]
+> cdevtest loot 16028 -60 15006 tool=minecraft:iron_shovel{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]} rolls=1
+expect verb=loot state="?minecraft:snow\[layers=8\].* drops=minecraft:snow:8\b
+> setblock 16032 -60 15006 minecraft:snow[layers=1]
+> cdevtest break 16032 -60 15006 held=minecraft:iron_shovel
+expect verb=break drops=minecraft:snowball:1\b
+> setblock 16036 -60 15006 minecraft:snow_block
+> cdevtest loot 16036 -60 15006 tool=minecraft:iron_shovel rolls=200
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); n=int(re.findall(r'verb=loot state=\"?minecraft:snow_block\"? .*?drops=\S*minecraft:snowball:(\d+)', L)[-1]); print('SRM-38 snow block 200 rolls: %d snowballs, mean %.2f' % (n, n/200.0)); sys.exit(0 if 800 <= n <= 1600 and 5.4 <= n/200.0 <= 6.6 else 1)"
+> cdevtest makes minecraft:snow_block
+reject verb=makes id=create_dd:freezing/snow result=
+> kill @e[type=minecraft:item,x=16024,y=-62,z=15000,dx=47,dy=8,dz=31]
+> fill 16024 -60 15000 16071 -55 15031 minecraft:air
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SRM-27 | Falling snow into water turns it to ice about 1 time in 5
+@family server/entities/gameplay
+@group A
+@commands a 10 x 5 still-water pool 4 deep in glass; 50 `snowrealmagic:snow` falling snow entities summoned 20 blocks above, one per column; 10 s; ice in the pool counted (replaced by glass)
+@pass 3 to 20 of the 50 columns turned to ice (20% roll: 10)
+@fails 50 or close: the 20% roll not applied (SrmFallingSnowMixin); 0: `snowMakingIce` false in the Snow! Real Magic toml, or the falling snow stopped above water
+@absent snowrealmagic:snow (Snow! Real Magic entity id, not in the item and block dumps)
+@reviewed 2026-12-06
+@from SQ-SRM-12 (r1201d/rows/SRM.qb)
+> forceload add 16088 15000 16135 15031
+sleep 2
+> season set MID_WINTER
+> fill 16090 -64 15010 16101 -60 15016 minecraft:glass
+> fill 16091 -63 15011 16100 -60 15015 minecraft:water
+pace 0.1
+> summon snowrealmagic:snow 16091.5 -40 15011.5
+> summon snowrealmagic:snow 16091.5 -40 15012.5
+> summon snowrealmagic:snow 16091.5 -40 15013.5
+> summon snowrealmagic:snow 16091.5 -40 15014.5
+> summon snowrealmagic:snow 16091.5 -40 15015.5
+> summon snowrealmagic:snow 16092.5 -40 15011.5
+> summon snowrealmagic:snow 16092.5 -40 15012.5
+> summon snowrealmagic:snow 16092.5 -40 15013.5
+> summon snowrealmagic:snow 16092.5 -40 15014.5
+> summon snowrealmagic:snow 16092.5 -40 15015.5
+> summon snowrealmagic:snow 16093.5 -40 15011.5
+> summon snowrealmagic:snow 16093.5 -40 15012.5
+> summon snowrealmagic:snow 16093.5 -40 15013.5
+> summon snowrealmagic:snow 16093.5 -40 15014.5
+> summon snowrealmagic:snow 16093.5 -40 15015.5
+> summon snowrealmagic:snow 16094.5 -40 15011.5
+> summon snowrealmagic:snow 16094.5 -40 15012.5
+> summon snowrealmagic:snow 16094.5 -40 15013.5
+> summon snowrealmagic:snow 16094.5 -40 15014.5
+> summon snowrealmagic:snow 16094.5 -40 15015.5
+> summon snowrealmagic:snow 16095.5 -40 15011.5
+> summon snowrealmagic:snow 16095.5 -40 15012.5
+> summon snowrealmagic:snow 16095.5 -40 15013.5
+> summon snowrealmagic:snow 16095.5 -40 15014.5
+> summon snowrealmagic:snow 16095.5 -40 15015.5
+> summon snowrealmagic:snow 16096.5 -40 15011.5
+> summon snowrealmagic:snow 16096.5 -40 15012.5
+> summon snowrealmagic:snow 16096.5 -40 15013.5
+> summon snowrealmagic:snow 16096.5 -40 15014.5
+> summon snowrealmagic:snow 16096.5 -40 15015.5
+> summon snowrealmagic:snow 16097.5 -40 15011.5
+> summon snowrealmagic:snow 16097.5 -40 15012.5
+> summon snowrealmagic:snow 16097.5 -40 15013.5
+> summon snowrealmagic:snow 16097.5 -40 15014.5
+> summon snowrealmagic:snow 16097.5 -40 15015.5
+> summon snowrealmagic:snow 16098.5 -40 15011.5
+> summon snowrealmagic:snow 16098.5 -40 15012.5
+> summon snowrealmagic:snow 16098.5 -40 15013.5
+> summon snowrealmagic:snow 16098.5 -40 15014.5
+> summon snowrealmagic:snow 16098.5 -40 15015.5
+> summon snowrealmagic:snow 16099.5 -40 15011.5
+> summon snowrealmagic:snow 16099.5 -40 15012.5
+> summon snowrealmagic:snow 16099.5 -40 15013.5
+> summon snowrealmagic:snow 16099.5 -40 15014.5
+> summon snowrealmagic:snow 16099.5 -40 15015.5
+> summon snowrealmagic:snow 16100.5 -40 15011.5
+> summon snowrealmagic:snow 16100.5 -40 15012.5
+> summon snowrealmagic:snow 16100.5 -40 15013.5
+> summon snowrealmagic:snow 16100.5 -40 15014.5
+> summon snowrealmagic:snow 16100.5 -40 15015.5
+pace 2
+sleep 10
+> fill 16091 -63 15011 16100 -60 15015 minecraft:glass replace minecraft:ice
+expect Successfully filled ([3-9]|1\d|20) block
+> fill 16090 -64 15010 16101 -40 15016 minecraft:air
+> fill 16090 -64 15010 16101 -62 15016 minecraft:dirt
+> fill 16090 -61 15010 16101 -61 15016 minecraft:grass_block
+> season set MID_SPRING
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SRM-15 | Salt layers: no scoop, no snow added, they fall as salt, and a fall onto 6 of them is full damage
+@group A
+@commands 3 salt layers on stone: a bot clicks with an iron shovel, then sneaks and clicks with an empty hand, then clicks holding snow; a 3-salt-layer on a stone pillar whose pillar is removed; pigs (40 health, movement 0) dropped 10 blocks onto 6 salt layers and onto stone
+@pass the salt stays `vintagedelight:salt[layers=3]` through the three clicks and no snowball is dropped; the pillar salt lands as `vintagedelight:salt` (no `snowrealmagic:snow` entity seen); the two pigs have the same health, below 40
+@fails a layer lost or a snowball: the salt guard in SnowRealMagic.onUse (notSnowLayer) or SaltLayerBlock.use; snow on the salt: SaltLayerBlock placement override; less damage on salt: the layer fall rule (BR-92)
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SnowRealMagic.java development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block/custom/SaltLayerBlock.java
+@reviewed 2026-12-06
+@from SQ-SRM-10 (r1201d/rows/SRM.qb) passed
+pace 0.5
+> forceload add 16152 15000 16199 15031
+sleep 2
+> season set MID_WINTER
+> fill 16152 -60 15000 16199 -40 15031 minecraft:air
+> fill 16152 -61 15000 16199 -61 15031 minecraft:stone
+> setblock 16156 -60 15006 vintagedelight:salt[layers=3]
+> kill @e[type=minecraft:item,x=16152,y=-62,z=15000,dx=47,dy=24,dz=31]
+> pbot spawn s15 16156.5 -60 15009.5 minecraft:overworld survival
+sleep 4
+> clear s15
+> pbot pickup s15 off
+> pbot hold s15 minecraft:iron_shovel 1
+> pbot use s15 16156 -60 15006 up
+> clear s15
+> pbot sneak s15 on
+> pbot use s15 16156 -60 15006 up
+> pbot sneak s15 off
+> pbot hold s15 minecraft:snow 4
+> pbot use s15 16156 -60 15006 up
+sleep 2
+> cdevtest state 16156 -60 15006
+expect verb=state pos=16156,-60,15006 state="?vintagedelight:salt\[layers=3\]
+> cdevtest items 16156 -60 15006 4 keep
+reject verb=items items=\S*minecraft:snowball
+> setblock 16164 -60 15006 minecraft:stone
+> setblock 16164 -59 15006 vintagedelight:salt[layers=3]
+sleep 1
+> setblock 16164 -60 15006 minecraft:air
+> cdevtest waitcount @e[type=snowrealmagic:snow] 1 1000 60
+waitlog verb=waitcount end=\w+ 20
+expect verb=waitcount end=timeout
+sleep 2
+> cdevtest state 16164 -60 15006
+expect verb=state pos=16164,-60,15006 state="?vintagedelight:salt
+> fill 16172 -60 15004 16174 -60 15006 vintagedelight:salt[layers=6]
+> summon minecraft:iron_golem 16173.5 -49.25 15005.5 {Tags:["s15a"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:iron_golem 16180.5 -50 15005.5 {Tags:["s15b"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+sleep 8
+> data get entity @e[tag=s15a,limit=1] Health
+> data get entity @e[tag=s15b,limit=1] Health
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); h=[float(x) for x in re.findall(r'has the following entity data: (-?[0-9.]+)f', L)[-2:]]; print('SRM-15 pig health on 6 salt layers, on stone', h); sys.exit(0 if h[0] == h[1] and h[0] < 40 else 1)"
+> kill @e[tag=s15a]
+> kill @e[tag=s15b]
+> pbot remove s15
+> kill @e[type=minecraft:item,x=16152,y=-62,z=15000,dx=47,dy=24,dz=31]
+> fill 16152 -61 15000 16199 -40 15031 minecraft:air
+> fill 16152 -61 15000 16199 -61 15031 minecraft:grass_block
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Found no elements matching)
+
+## SRM-16 | Scoops: a shovel takes 2 layers (2 snowballs), 1 layer goes with 1; a sneak hand click takes 1; a plain hand click takes none
+@group A
+@commands a bot with an iron shovel clicks 5 layers and 1 layer; with an empty hand sneak-clicks 3 layers; with an empty hand plain-clicks another 3 layers
+@pass 5 -> 3 layers and a drop of 2 snowballs; 1 -> air and 1 snowball; sneak -> 2 layers and 1 snowball in the bot's inventory; plain click -> still 3 layers (it may turn into `snowrealmagic:snow[layers=3]` with its look off, SRM-31)
+@fails 4 layers: the 2-layer shovel scoop (SrmUseMixin) not applied; no snowball: drop skipped; plain click took a layer: sneakSnowball path runs without sneaking
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SnowRealMagic.java
+@reviewed 2026-12-06
+@from SQ-SRM-09, SQ-SRM-10 (r1201d/rows/SRM.qb) passed
+pace 0.5
+> forceload add 16216 15000 16263 15031
+sleep 2
+> season set MID_WINTER
+> fill 16216 -60 15000 16263 -55 15031 minecraft:air
+> pbot spawn s16 16226.5 -60 15009.5 minecraft:overworld survival
+sleep 4
+> clear s16
+> pbot pickup s16 off
+> setblock 16222 -60 15006 minecraft:snow[layers=5]
+> setblock 16226 -60 15006 minecraft:snow[layers=1]
+> setblock 16230 -60 15006 minecraft:snow[layers=3]
+> setblock 16234 -60 15006 minecraft:snow[layers=3]
+> kill @e[type=minecraft:item,x=16216,y=-62,z=15000,dx=47,dy=10,dz=31]
+> pbot hold s16 minecraft:iron_shovel 1
+> pbot use s16 16222 -60 15006 up
+sleep 1
+> cdevtest state 16222 -60 15006
+expect verb=state pos=16222,-60,15006 state="?minecraft:snow\[layers=3\]
+> cdevtest items 16222 -60 15006 2
+expect verb=items items=minecraft:snowball:2\b
+> pbot use s16 16226 -60 15006 up
+sleep 1
+> cdevtest state 16226 -60 15006
+expect verb=state pos=16226,-60,15006 state="?minecraft:air
+> cdevtest items 16226 -60 15006 2
+expect verb=items items=minecraft:snowball:1\b
+> clear s16
+> pbot pickup s16 on
+> tp s16 16230.5 -60 15009.5
+sleep 2
+> pbot sneak s16 on
+> pbot use s16 16230 -60 15006 up
+> pbot sneak s16 off
+sleep 2
+> cdevtest state 16230 -60 15006
+expect verb=state pos=16230,-60,15006 state="?minecraft:snow\[layers=2\]
+> execute if entity @a[name=s16,nbt={Inventory:[{id:"minecraft:snowball"}]}] run say SRM16_IN_HAND
+expect \] SRM16_IN_HAND\s*$
+> clear s16
+> tp s16 16234.5 -60 15009.5
+sleep 2
+> pbot use s16 16234 -60 15006 up
+sleep 1
+> cdevtest state 16234 -60 15006
+expect verb=state pos=16234,-60,15006 state="?(minecraft|snowrealmagic):snow\[layers=3\]
+> pbot remove s16
+> kill @e[type=minecraft:item,x=16216,y=-62,z=15000,dx=47,dy=10,dz=31]
+> fill 16216 -60 15000 16263 -55 15031 minecraft:air
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SRM-29 | Salt odds: a salt block melts 1, 2 or 3 layers (55 / 35 / 10); Salt Melt takes 4 of 8
+@group A
+@commands 256 piles of 8 snow layers each touching a salt block, random ticks off, one melt tick read; then Salt Melt used on a fresh 8-layer pile
+@pass among the melted piles about 55% at 7, 35% at 6, 10% at 5, none lower; the Salt Melt pile at 4 layers
+@fails all at 7: `saltSourceSnowLayerOdds` not read (Melting.rollLayers); Salt Melt pile at 5: `saltMeltSnowLayers` still 3
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/melting
+@reviewed 2026-12-06
+@from SQ-SRM-14 (r1203/w1_gameplay.qb) passed
+> forceload add 16280 15000 16327 15047
+sleep 2
+> season set MID_WINTER
+> gamerule randomTickSpeed 0
+> weather clear 1000000
+> fill 16280 -60 15000 16327 -55 15047 minecraft:air
+> fill 16284 -61 15004 16315 -61 15004 salt:salt_block
+> fill 16284 -61 15008 16315 -61 15008 salt:salt_block
+> fill 16284 -61 15012 16315 -61 15012 salt:salt_block
+> fill 16284 -61 15016 16315 -61 15016 salt:salt_block
+> fill 16284 -61 15020 16315 -61 15020 salt:salt_block
+> fill 16284 -61 15024 16315 -61 15024 salt:salt_block
+> fill 16284 -61 15028 16315 -61 15028 salt:salt_block
+> fill 16284 -61 15032 16315 -61 15032 salt:salt_block
+pace 0.1
+> fill 16284 -60 15004 16315 -60 15004 minecraft:snow[layers=8]
+> fill 16284 -60 15008 16315 -60 15008 minecraft:snow[layers=8]
+> fill 16284 -60 15012 16315 -60 15012 minecraft:snow[layers=8]
+> fill 16284 -60 15016 16315 -60 15016 minecraft:snow[layers=8]
+> fill 16284 -60 15020 16315 -60 15020 minecraft:snow[layers=8]
+> fill 16284 -60 15024 16315 -60 15024 minecraft:snow[layers=8]
+> fill 16284 -60 15028 16315 -60 15028 minecraft:snow[layers=8]
+> fill 16284 -60 15032 16315 -60 15032 minecraft:snow[layers=8]
+sleep 6
+> cdevtest ages 16284 -60 15004 16315 -60 15032 minecraft:snow prop=layers
+pace 2
+expect verb=ages .*hist=\S*7:
+expect verb=ages .*hist=\S*5:
+reject verb=ages .*hist=(\S*,)?[1-4]:
+look SRM-29: the histogram without the 8 column: 7 about 55%, 6 about 35%, 5 about 10% (n about 200)
+> setblock 16320 -61 15040 minecraft:stone
+> setblock 16320 -60 15040 minecraft:snow[layers=8]
+> cdevtest use 16320 -60 15040 held=salt:salt_melt face=up
+sleep 1
+> cdevtest state 16320 -60 15040
+expect verb=state pos=16320,-60,15040 state="?minecraft:snow\[layers=4\]
+> fill 16280 -60 15000 16327 -55 15047 minecraft:air
+> fill 16280 -61 15000 16327 -61 15047 minecraft:grass_block
+> gamerule randomTickSpeed 3
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SRM-42 | Breaking snowlogged fences: an axe at 3 layers breaks the fence and leaves the snow, at 6 it mines the snow; a shovel mines the snow; creative the same without drops
+@group A
+@commands Snow! Real Magic fences set holding 3, 6 and 3 layers (`snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:N}`, the saved form); survival breaks (`/cdevtest break`) with an iron axe on 3 and 6, an iron shovel on 3; a plain 3-layer snow layer's shovel loot as the reference; the same three by a creative bot
+@pass survival: axe on 3 -> a 3-layer snow layer stays, drops 1 oak fence; axe on 6 -> bare minecraft:oak_fence stays, no drops (the axe is not a snow tool); shovel on 3 -> bare oak fence stays, drops the snowballs a plain 3-layer snow layer drops to the shovel (captured reference); creative: the same three end states, every drop list `-`. Not covered: the break particles and sounds (client)
+@fails snow mined at 3 by the axe, or the fence gone at 6: SrmHeldSnow.onBreak (BURIED 5, hasCorrectToolForDrops on snow); no snowballs from the shovel: dropAndWear; creative drops: the isCreative return in dropAndWear; count not 3 or 6 after setblock: SrmLookSaveMixin load (CreativeElementsLayers not read)
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SrmHeldSnow.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmLookSaveMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmLookOptionsMixin.java
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): snow_real_magic.md since 2026-12-14: Calendar and Elements renamed Creative Atmosphere (melting tag namespace, config path), SRM-26 blizzard note; the held-snow rules and the saved key CreativeElementsLayers (SrmHeldSnow.KEY) are unchanged
+pace 0.5
+> forceload add 16344 15000 16391 15031
+sleep 2
+> season set MID_WINTER
+> gamerule randomTickSpeed 0
+> weather clear 1000000
+> fill 16344 -60 15000 16391 -55 15031 minecraft:air
+> fill 16344 -61 15000 16391 -61 15031 minecraft:grass_block
+> pbot spawn c42 16350.5 -60 15024.5 minecraft:overworld creative
+sleep 4
+> clear c42
+> setblock 16348 -60 15004 snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:3}
+> setblock 16354 -60 15004 snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:6}
+> setblock 16360 -60 15004 snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:3}
+> setblock 16366 -60 15004 minecraft:snow[layers=3]
+> cdevtest be 16348 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt=.*CreativeElementsLayers:3\b.*x:16348,y:-60,z:15004
+> cdevtest be 16354 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt=.*CreativeElementsLayers:6\b.*x:16354,y:-60,z:15004
+> cdevtest loot 16366 -60 15004 tool=minecraft:iron_shovel
+capture N42 verb=loot state="?minecraft:snow\[layers=3\]"?.* drops=minecraft:snowball:(\d+)
+> say SRM42 survival
+> cdevtest break 16348 -60 15004 held=minecraft:iron_axe
+expect verb=break who=fake .*before="?snowrealmagic:fence.* after="?(minecraft|snowrealmagic):snow\[layers=3\]
+expect verb=break drops=minecraft:oak_fence:1 stacks
+> cdevtest break 16354 -60 15004 held=minecraft:iron_axe
+expect verb=break who=fake .*before="?snowrealmagic:fence.* after="?minecraft:oak_fence
+expect verb=break drops=- stacks=0
+> cdevtest break 16360 -60 15004 held=minecraft:iron_shovel
+waitlog verb=break drops=minecraft:snowball:{N42} stacks 10
+> cdevtest state 16360 -60 15004
+expect verb=state pos=16360,-60,15004 state="?minecraft:oak_fence
+> say SRM42 creative
+> setblock 16348 -60 15016 snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:3}
+> setblock 16354 -60 15016 snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:6}
+> setblock 16360 -60 15016 snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:3}
+> tp c42 16354.5 -60 15020.5
+sleep 2
+> cdevtest break 16348 -60 15016 as=c42 held=minecraft:iron_axe
+> cdevtest state 16348 -60 15016
+expect verb=state pos=16348,-60,15016 state="?(minecraft|snowrealmagic):snow\[layers=3\]
+> cdevtest break 16354 -60 15016 as=c42 held=minecraft:iron_axe
+> cdevtest state 16354 -60 15016
+expect verb=state pos=16354,-60,15016 state="?minecraft:oak_fence
+> cdevtest break 16360 -60 15016 as=c42 held=minecraft:iron_shovel
+> cdevtest state 16360 -60 15016
+expect verb=state pos=16360,-60,15016 state="?minecraft:oak_fence
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); L=L[L.rfind('SRM42 creative'):]; D=re.findall(r'verb=break drops=(\S+) stacks', L); print('SRM-42 creative drops', D); sys.exit(0 if len(D) == 3 and all(d == '-' for d in D) else 1)"
+> pbot remove c42
+> kill @e[type=minecraft:item,x=16344,y=-62,z=15000,dx=47,dy=10,dz=31]
+> fill 16344 -60 15000 16391 -55 15031 minecraft:air
+> gamerule randomTickSpeed 3
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SRM-43 | Scoops and melts on snowlogged blocks: shovel 2 layers, sneak hand 1, salt 2 a melt, a torch 1 at a time (fences, stairs, top slab)
+@group A
+@commands Snow! Real Magic holders set from their saved form: fence 5 layers (shovel, then sneak-hand clicks until bare), fence 5 (Salt Melt x3), oak stairs 4 (shovel; a second one Salt Melt x2), top oak slab with 3 under it (shovel; a second one Salt Melt x2); a bottom slab holding 4 beside a torch and a control slab holding 4 without one, randomTickSpeed 100, 6000 ticks warped with a watch on the torch slab's block entity
+@pass fence: shovel 5 -> 3 and 2 snowballs dropped; sneak hand 3 -> 2 with a snowball in the bot's inventory, then 1 (still a holder, no CreativeElementsLayers), then bare minecraft:oak_fence; Salt Melt fence 5 -> 3 -> 1 -> bare; stairs: shovel 4 -> 2 and 2 snowballs, Salt Melt 4 -> 2 -> bare minecraft:oak_stairs; top slab: shovel 3 -> 1 and 2 snowballs, Salt Melt 3 -> 1 -> bare minecraft:oak_slab[type=top]; torch slab: the watch shows 3 and 2 on the way down, then bare minecraft:oak_slab[type=bottom]; control slab still 4. Not covered: a salt block within range (the spec's alternative, a random roll), the scoop sounds (client)
+@fails 4 left after the shovel: the 2-layer scoop (SrmUseMixin) not reaching SrmHeldLayersMixin.onShovel; all snow gone at once: SrmHeldSnow.shovel / takeOne; salt took 1 or all: Melting.heldMelt (SALT_LAYERS 2); torch melted all at once or nothing: Melting heat path heldMelt(1) or the holder not a melt target (MeltTags); control melted: winter season not set (Serene Seasons melt) or SrmHeldSnow.meltTick
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SrmHeldSnow.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SnowRealMagic.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmHeldLayersMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmStairsMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/melting/Melting.java
+@reviewed 2026-12-18
+# r1219 stale review (2026-12-18): snow_real_magic.md since 2026-12-14: Calendar and Elements renamed Creative Atmosphere (melting tag namespace, config path), SRM-26 blizzard note; the held-snow rules and the saved key CreativeElementsLayers (SrmHeldSnow.KEY) are unchanged
+pace 0.5
+> forceload add 16408 15000 16455 15031
+sleep 2
+> season set MID_WINTER
+> gamerule randomTickSpeed 0
+> weather clear 1000000
+> fill 16408 -60 15000 16455 -55 15031 minecraft:air
+> fill 16408 -61 15000 16455 -61 15031 minecraft:grass_block
+> pbot spawn s43 16412.5 -60 15008.5 minecraft:overworld survival
+sleep 4
+> clear s43
+> pbot pickup s43 off
+> setblock 16412 -60 15004 snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:5}
+> setblock 16418 -60 15004 snowrealmagic:fence{Block:"minecraft:oak_fence",CreativeElementsLayers:5}
+> setblock 16424 -60 15004 snowrealmagic:stairs[facing=north,half=bottom,shape=straight]{Block:"minecraft:oak_stairs",CreativeElementsLayers:4}
+> setblock 16430 -60 15004 snowrealmagic:stairs[facing=north,half=bottom,shape=straight]{Block:"minecraft:oak_stairs",CreativeElementsLayers:4}
+> setblock 16436 -60 15004 snowrealmagic:slab{State:{Name:"minecraft:oak_slab",Properties:{type:"top",waterlogged:"false"}},CreativeElementsLayers:3}
+> setblock 16442 -60 15004 snowrealmagic:slab{State:{Name:"minecraft:oak_slab",Properties:{type:"top",waterlogged:"false"}},CreativeElementsLayers:3}
+> kill @e[type=minecraft:item,x=16408,y=-62,z=15000,dx=47,dy=10,dz=31]
+> say SRM43 fence shovel
+> pbot hold s43 minecraft:iron_shovel 1
+> pbot use s43 16412 -60 15004 up
+sleep 1
+> cdevtest be 16412 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt=.*CreativeElementsLayers:3\b.*x:16412,y:-60,z:15004
+> cdevtest items 16412 -60 15004 2
+expect verb=items items=minecraft:snowball:2\b
+> say SRM43 fence sneak
+> clear s43
+> pbot pickup s43 on
+> pbot sneak s43 on
+> pbot use s43 16412 -60 15004 up
+sleep 2
+> cdevtest be 16412 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt=.*CreativeElementsLayers:2\b.*x:16412,y:-60,z:15004
+> execute if entity @a[name=s43,nbt={Inventory:[{id:"minecraft:snowball"}]}] run say SRM43_IN_HAND
+expect \] SRM43_IN_HAND\s*$
+> pbot use s43 16412 -60 15004 up
+sleep 2
+> cdevtest be 16412 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt="(?!.*CreativeElementsLayers).*x:16412,y:-60,z:15004
+> pbot use s43 16412 -60 15004 up
+sleep 2
+> pbot sneak s43 off
+> cdevtest state 16412 -60 15004
+expect verb=state pos=16412,-60,15004 state="?minecraft:oak_fence
+> say SRM43 fence salt
+> cdevtest use 16418 -60 15004 held=salt:salt_melt face=up
+sleep 1
+> cdevtest be 16418 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt=.*CreativeElementsLayers:3\b.*x:16418,y:-60,z:15004
+> cdevtest use 16418 -60 15004 held=salt:salt_melt face=up
+sleep 1
+> cdevtest be 16418 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt="(?!.*CreativeElementsLayers).*x:16418,y:-60,z:15004
+> cdevtest use 16418 -60 15004 held=salt:salt_melt face=up
+sleep 1
+> cdevtest state 16418 -60 15004
+expect verb=state pos=16418,-60,15004 state="?minecraft:oak_fence
+> say SRM43 stairs
+> clear s43
+> pbot pickup s43 off
+> tp s43 16424.5 -60 15008.5
+sleep 2
+> kill @e[type=minecraft:item,x=16408,y=-62,z=15000,dx=47,dy=10,dz=31]
+> pbot hold s43 minecraft:iron_shovel 1
+> pbot use s43 16424 -60 15004 up
+sleep 1
+> cdevtest be 16424 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt=.*CreativeElementsLayers:2\b.*x:16424,y:-60,z:15004
+> cdevtest items 16424 -60 15004 2
+expect verb=items items=minecraft:snowball:2\b
+> cdevtest use 16430 -60 15004 held=salt:salt_melt face=up
+sleep 1
+> cdevtest be 16430 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt=.*CreativeElementsLayers:2\b.*x:16430,y:-60,z:15004
+> cdevtest use 16430 -60 15004 held=salt:salt_melt face=up
+sleep 1
+> cdevtest state 16430 -60 15004
+expect verb=state pos=16430,-60,15004 state="?minecraft:oak_stairs\[facing=north,half=bottom
+> say SRM43 top slab
+> tp s43 16436.5 -60 15008.5
+sleep 2
+> kill @e[type=minecraft:item,x=16408,y=-62,z=15000,dx=47,dy=10,dz=31]
+> pbot hold s43 minecraft:iron_shovel 1
+> pbot use s43 16436 -60 15004 down
+sleep 1
+> cdevtest be 16436 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt="(?!.*CreativeElementsLayers).*x:16436,y:-60,z:15004
+> cdevtest state 16436 -60 15004
+expect verb=state pos=16436,-60,15004 state="?snowrealmagic:slab
+> cdevtest items 16436 -60 15004 2
+expect verb=items items=minecraft:snowball:2\b
+> cdevtest use 16442 -60 15004 held=salt:salt_melt face=up
+sleep 1
+> cdevtest be 16442 -60 15004
+expect verb=be be=snowrealmagic:\S+ nbt="(?!.*CreativeElementsLayers).*x:16442,y:-60,z:15004
+> cdevtest state 16442 -60 15004
+expect verb=state pos=16442,-60,15004 state="?snowrealmagic:slab
+> cdevtest use 16442 -60 15004 held=salt:salt_melt face=up
+sleep 1
+> cdevtest state 16442 -60 15004
+expect verb=state pos=16442,-60,15004 state="?minecraft:oak_slab\[type=top
+> say SRM43 torch
+> setblock 16412 -60 15020 snowrealmagic:slab{Block:"minecraft:oak_slab",CreativeElementsLayers:4}
+> setblock 16413 -60 15020 minecraft:torch
+> setblock 16424 -60 15020 snowrealmagic:slab{Block:"minecraft:oak_slab",CreativeElementsLayers:4}
+> tp s43 16418.5 -60 15024.5
+sleep 2
+> cdevtest be 16412 -60 15020
+expect verb=be be=snowrealmagic:\S+ nbt=.*CreativeElementsLayers:4\b.*x:16412,y:-60,z:15020
+> gamerule randomTickSpeed 100
+> cdevtest watch 16412 -60 15020 6000 20 what=be
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done ticks=\d+ asked=6000 900
+waitlog verb=watch end=done 120
+> gamerule randomTickSpeed 0
+expect verb=watch t=\d+ nbt=.*CreativeElementsLayers:3\b.*x:16412,y:-60,z:15020
+expect verb=watch t=\d+ nbt=.*CreativeElementsLayers:2\b.*x:16412,y:-60,z:15020
+> cdevtest state 16412 -60 15020
+expect verb=state pos=16412,-60,15020 state="?minecraft:oak_slab\[type=bottom
+> cdevtest be 16424 -60 15020
+expect verb=be be=snowrealmagic:\S+ nbt=.*CreativeElementsLayers:4\b.*x:16424,y:-60,z:15020
+> pbot remove s43
+> kill @e[type=minecraft:item,x=16408,y=-62,z=15000,dx=47,dy=10,dz=31]
+> fill 16408 -60 15000 16455 -55 15031 minecraft:air
+> gamerule randomTickSpeed 3
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+@@section 2
+@@title r1206cs snow server rows, snowy plains in a normal world (storms, rain, magma, ice, spawning)
+@@family server/worldgen/weather
+@@feature blockrunner snow_real_magic
+@@phase worldgen
+@@date 2026-12-06
+@@reviewed 2026-12-06
+@@jars creativeatmosphere creativecompat creativeatmosphere creativedevtools
+@@sources feature_writeup/snow_real_magic.md feature_writeup/blockrunner.md feature_writeup/plan_cold_sweat.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/melting development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/AtmosphereConfig.java kubejs/data/creativeatmosphere/kubejs
+@@prep B: toml snowrealmagic-common.toml debug weatherTickSlowness 1
+@@text Every row locates the nearest snowy plains and builds at its own offset from it (SRM-04 0 0, SRM-26 +30 0,
+@@text SRM-35b 0 +30, SRM-36 +30 +30, BR-101 +30 +30, after SRM-36 clears it; the -50 0 spot is terralith:shield). weatherTickSlowness 1 makes each chunk roll snowfall every tick
+@@text (the pack's 16 = one tick in 16): about 1 roll per column every 256 ticks. Rates only; caps are the pack's.
+@@table world
+
+## SRM-04 | Magma stops snowfall within fireRange 3 (by distance, not a 7 x 7 square)
+@group B
+@commands a 25 x 25 grass platform at y 140 by the snowy plains with one magma block in its middle; MID_WINTER, `/weather thunder`, 6000 ticks warped; snow counted in the 5 x 5 around the magma (every cell there within 3 of it: dx^2 + dz^2 + 1 <= 9) and on the whole platform
+@pass no snow (layers or snowy plants) in the 5 x 5 from y 141 to 145; snow elsewhere on the platform
+@fails snow inside: falling snow (blizzards) landing near magma (SrmHooksMixin placeLayersOn magma check) or SrmSnowfall's magmaBlocksFreezing; r1204 SQ-SRM-07 counted a 7 x 7, whose corners are 3.2 to 4.4 away and may hold snow
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SrmSnowfall.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmHooksMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/melting/Melting.java
+@reviewed 2026-12-06
+@from SQ-SRM-07 (r1203/w1_world.qb), rewritten to count by distance
+pace 0.5
+> gamerule doMobSpawning false
+> execute unless entity s04 run pbot spawn s04 0 150 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate biome minecraft:snowy_plains
+waitlog nearest minecraft:snowy_plains is at 300
+capture SP is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {SP1} 70 {SP3} run forceload add ~-16 ~-16 ~16 ~16
+sleep 10
+> season set MID_WINTER
+> fill {SP1-12} 140 {SP3-12} {SP1+12} 140 {SP3+12} minecraft:grass_block
+> fill {SP1-12} 141 {SP3-12} {SP1+12} 150 {SP3+12} minecraft:air
+> setblock {SP1} 140 {SP3} minecraft:magma_block
+> setblock {SP1+15} 140 {SP3} minecraft:stone
+> tp s04 {SP1+15} 141 {SP3}
+> cdevtest state {SP1} 141 {SP3}
+expect verb=state .*biome=minecraft:snowy_plains
+> weather thunder 100000
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done ticks=\d+ asked=6000 1200
+> weather clear
+> cdevtest count {SP1-2} 141 {SP3-2} {SP1+2} 145 {SP3+2} #minecraft:snow
+> cdevtest count {SP1-2} 141 {SP3-2} {SP1+2} 145 {SP3+2} snowrealmagic:snow
+> cdevtest count {SP1-12} 141 {SP3-12} {SP1+12} 141 {SP3+12} #minecraft:snow
+count verb=count block=(#minecraft:snow|snowrealmagic:snow) n=0\b == 2
+expect verb=count block=#minecraft:snow n=([1-9]\d\d)\b
+> fill {SP1-12} 140 {SP3-12} {SP1+15} 150 {SP3+12} minecraft:air
+> pbot remove s04
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SRM-26 | Rain piles snow to the natural height with no falling snow; thunder brings falling snow; blizzard gamerules 2 and 3500
+@group B
+@commands blizzard gamerules read; a 25 x 25 platform by the snowy plains, MID_WINTER; `/weather rain` 6100 ticks warped while `waitcount` watches for `snowrealmagic:snow` entities; layers read; `/weather thunder` 2000 ticks with the same watch, then 15 reads of the falling-snow entities' NBT (`Layers`) 2 s apart
+@pass gamerules 2 and 3500; rain: waitcount ends `timeout` (no falling snow) and the mean pile is inside the biome's natural range for its Calendar season type (FROZEN or WINTER 6 to 10, COLD 3 to 6, else 1 to 3); thunder: waitcount ends `ok` (falling snow) and every falling-snow entity read in thunder carries Layers 1 or 2 (writeup SRM-26: chunks of 1 to 2 layers; FallingSnowEntity NBT `Layers`)
+@fails rain makes no snow (r1204 SQ-SRM-13): SrmSnowfall not called (SrmWorldTickMixin, `[snow] ownSnowfall`) or ModUtil.coldEnoughToSnow false (plan_cold_sweat_decisions.md CS-38); falling snow in rain: the storm branch; no falling snow in thunder: blizzard() skipped (snowGravity, gamerules)
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SrmSnowfall.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SnowHeights.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmWorldTickMixin.java
+@absent snowrealmagic:blizzardStrength snowrealmagic:snow (Snow! Real Magic gamerule and entity ids)
+@reviewed 2026-12-14
+@from SQ-SRM-13 (r1203/w1_world.qb), SQ-SRM-08 (r1201d/rows/SRM.qb)
+pace 0.5
+> gamerule snowrealmagic:blizzardStrength
+expect snowrealmagic:blizzardStrength is currently set to: 2
+> gamerule snowrealmagic:blizzardFrequency
+expect snowrealmagic:blizzardFrequency is currently set to: 3500
+> gamerule doMobSpawning false
+> execute unless entity s26 run pbot spawn s26 0 150 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate biome minecraft:snowy_plains
+waitlog nearest minecraft:snowy_plains is at 300
+capture SP is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {SP1+30} 70 {SP3} run forceload add ~-16 ~-16 ~16 ~16
+sleep 10
+> season set MID_WINTER
+> weather clear
+> fill {SP1+18} 140 {SP3-12} {SP1+42} 140 {SP3+12} minecraft:grass_block
+> fill {SP1+18} 141 {SP3-12} {SP1+42} 150 {SP3+12} minecraft:air
+> setblock {SP1+45} 140 {SP3} minecraft:stone
+> tp s26 {SP1+45} 141 {SP3}
+> cdevtest state {SP1+30} 141 {SP3}
+expect verb=state .*biome=minecraft:snowy_plains
+> cdevtest season minecraft:snowy_plains
+> kill @e[type=snowrealmagic:snow]
+> weather rain 100000
+> cdevtest waitcount @e[type=snowrealmagic:snow] 1 100000 6100
+> cdevtest tickwarp 6100
+waitlog verb=tickwarp end=done ticks=\d+ asked=6100 1200
+waitlog verb=waitcount end=\w+ 60
+expect verb=waitcount end=timeout
+> cdevtest ages {SP1+18} 141 {SP3-12} {SP1+42} 143 {SP3+12} minecraft:snow prop=layers
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); t=re.findall(r'verb=season biome=minecraft:snowy_plains type=(\S+)', L)[-1].upper(); h=re.findall(r'verb=ages block=minecraft:snow prop=layers n=\d+ mean=\S+ hist=(\S+)', L)[-1]; tot=sum(int(k)*int(v) for k,v in (p.split(':') for p in h.split(',') if ':' in p)); m=tot/625.0; lo,hi=(6,10) if t in ('FROZEN','WINTER') else (3,6) if t == 'COLD' else (1,3); print('SRM-26 season type', t, 'natural', lo, hi, 'mean pile %.2f' % m, 'hist', h); sys.exit(0 if lo - 0.5 <= m <= hi + 0.5 else 1)"
+> weather thunder 100000
+> cdevtest waitcount @e[type=snowrealmagic:snow] 1 100000 2000
+> cdevtest tickwarp 2000
+waitlog verb=tickwarp end=done ticks=\d+ asked=2000 600
+waitlog verb=waitcount end=\w+ 60
+expect verb=waitcount end=ok
+> say SRM26 chunks
+repeat 15
+> cdevtest entities {SP1+30} 150 {SP3} 64 type=snowrealmagic:snow nbt
+sleep 2
+end
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); L=L[L.rindex('SRM26 chunks'):]; v=[int(x) for x in re.findall(r'verb=entities type=snowrealmagic:snow .*?Layers:(\d+)', L)]; print('SRM-26 falling snow chunks read', len(v), 'Layers', sorted(set(v))); sys.exit(0 if v and all(1 <= x <= 2 for x in v) else 1)"
+> weather clear
+> fill {SP1+18} 140 {SP3-12} {SP1+45} 150 {SP3+12} minecraft:air
+> pbot remove s26
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SRM-35b | Snowfall settles on an ice patch
+@group B
+@commands a 25 x 25 grass platform by the snowy plains with a 5 x 5 ice patch in its middle; MID_WINTER, `/weather rain` 3000 ticks warped; snow counted on the ice
+@pass at least 20 of the 25 ice cells carry snow at y 141
+@fails none: `#minecraft:snow_layer_cannot_survive_on` still holds ice for Snow! Real Magic's placeLayersOn (snow_tags.js, mod-integration #61)
+@code kubejs/data/creativeatmosphere/kubejs/tags/snow_tags.js development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SrmSnowfall.java
+@reviewed 2026-12-06
+@from SRM-35
+pace 0.5
+> gamerule doMobSpawning false
+> execute unless entity s35b run pbot spawn s35b 0 150 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate biome minecraft:snowy_plains
+waitlog nearest minecraft:snowy_plains is at 300
+capture SP is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {SP1} 70 {SP3+30} run forceload add ~-16 ~-16 ~16 ~16
+sleep 10
+> season set MID_WINTER
+> fill {SP1-12} 140 {SP3+18} {SP1+12} 140 {SP3+42} minecraft:grass_block
+> fill {SP1-12} 141 {SP3+18} {SP1+12} 150 {SP3+42} minecraft:air
+> fill {SP1-2} 140 {SP3+28} {SP1+2} 140 {SP3+32} minecraft:ice
+> setblock {SP1+15} 140 {SP3+30} minecraft:stone
+> tp s35b {SP1+15} 141 {SP3+30}
+> cdevtest state {SP1} 141 {SP3+30}
+expect verb=state .*biome=minecraft:snowy_plains
+> weather rain 100000
+> cdevtest tickwarp 3000
+waitlog verb=tickwarp end=done ticks=\d+ asked=3000 900
+> weather clear
+> cdevtest count {SP1-2} 141 {SP3+28} {SP1+2} 141 {SP3+32} #minecraft:snow
+expect verb=count block=#minecraft:snow n=(2\d)\b
+> cdevtest count {SP1-2} 140 {SP3+28} {SP1+2} 140 {SP3+32} minecraft:ice
+look SRM-35b: the ice count (25 unless the patch froze or melted); snow on ice cells only counted at y 141
+> fill {SP1-12} 140 {SP3+18} {SP1+15} 150 {SP3+42} minecraft:air
+> pbot remove s35b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SRM-36 | Storm piling: thunder piles snow to about 32 layers (paths and farmland too), none becomes a snow block; after the storm it melts back to the natural height
+@group B
+@commands a 25 x 25 grass platform by the snowy plains with a 3 x 3 dirt path and a 3 x 3 farmland; MID_WINTER, `/weather thunder` 12000 ticks warped; layers read (y 141 to 146); `/weather clear`, 5000 ticks (inside the 300 s delay), layers read; 21000 more ticks, layers read
+@pass storm: mean pile 28 to 36 layers, nothing at y 146, no `minecraft:snow_block`, the path and farmland piles 24 or more; 5000 ticks after: mean within 2 of the storm mean (not melting yet); 26000 after: mean at or under the natural top (10 for FROZEN or WINTER, 6 COLD, 3 else) plus 1
+@fails capped at 8: SRM's accumulation cap still in force (stormPeak not read); a snow block: snowFullBecomesBlock true (SN-1, SRM-11); no melt: StormSnow not recording (SrmHooksMixin beforePlace / afterPlace) or the delay counted in real time
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/StormSnow.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SrmSnowfall.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SnowHeights.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmHooksMixin.java
+@reviewed 2026-12-06
+@from SRM-36 SRM-11; SQ-SRM-20 (r1205/S1_snow.qb) for the platform
+pace 0.5
+> gamerule doMobSpawning false
+> execute unless entity s36 run pbot spawn s36 0 150 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate biome minecraft:snowy_plains
+waitlog nearest minecraft:snowy_plains is at 300
+capture SP is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {SP1+30} 70 {SP3+30} run forceload add ~-16 ~-16 ~16 ~16
+sleep 10
+> season set MID_WINTER
+> weather clear
+> fill {SP1+18} 140 {SP3+18} {SP1+42} 140 {SP3+42} minecraft:grass_block
+> fill {SP1+18} 141 {SP3+18} {SP1+42} 150 {SP3+42} minecraft:air
+> fill {SP1+20} 140 {SP3+20} {SP1+22} 140 {SP3+22} minecraft:dirt_path
+> fill {SP1+38} 140 {SP3+38} {SP1+40} 140 {SP3+40} minecraft:farmland
+> setblock {SP1+45} 140 {SP3+30} minecraft:stone
+> tp s36 {SP1+45} 141 {SP3+30}
+> cdevtest state {SP1+30} 141 {SP3+30}
+expect verb=state .*biome=minecraft:snowy_plains
+> cdevtest season minecraft:snowy_plains
+> weather thunder 100000
+> cdevtest tickwarp 12000
+waitlog verb=tickwarp end=done ticks=\d+ asked=12000 2400
+> weather clear
+> say SRM36 storm
+> cdevtest ages {SP1+18} 141 {SP3+18} {SP1+42} 146 {SP3+42} minecraft:snow prop=layers
+> cdevtest count {SP1+18} 146 {SP3+18} {SP1+42} 146 {SP3+42} minecraft:snow
+expect verb=count block=minecraft:snow n=0\b
+> cdevtest count {SP1+18} 140 {SP3+18} {SP1+42} 150 {SP3+42} minecraft:snow_block
+expect verb=count block=minecraft:snow_block n=0\b
+> cdevtest ages {SP1+20} 141 {SP3+20} {SP1+22} 146 {SP3+22} minecraft:snow prop=layers
+> cdevtest ages {SP1+38} 141 {SP3+38} {SP1+40} 146 {SP3+40} minecraft:snow prop=layers
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace'); L=L.read(); L=L[L.rfind('SRM36 storm'):]; H=re.findall(r'verb=ages block=minecraft:snow prop=layers n=\d+ mean=\S+ hist=(\S+)', L); tot=lambda h: sum(int(k)*int(v) for k,v in (p.split(':') for p in h.split(',') if ':' in p)); m,p,f=tot(H[0])/625.0,tot(H[1])/9.0,tot(H[2])/9.0; print('SRM-36 storm mean pile %.2f path %.2f farmland %.2f' % (m,p,f)); sys.exit(0 if 28 <= m <= 36 and p >= 24 and f >= 24 else 1)"
+> cdevtest tickwarp 5000
+waitlog verb=tickwarp end=done ticks=\d+ asked=5000 900
+> say SRM36 delay
+> cdevtest ages {SP1+18} 141 {SP3+18} {SP1+42} 146 {SP3+42} minecraft:snow prop=layers
+# r1211w2bs: the melt delay is 5 REAL minutes after the storm (08:54:56 storm end, melted read 08:59:05 = inside it): wait real time, then a full in-game day
+sleep 240
+> cdevtest tickwarp 24000
+waitlog verb=tickwarp end=done ticks=\d+ asked=24000 2400
+> say SRM36 melted
+> cdevtest ages {SP1+18} 141 {SP3+18} {SP1+42} 146 {SP3+42} minecraft:snow prop=layers
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); t=re.findall(r'verb=season biome=minecraft:snowy_plains type=(\S+)', L)[-1].upper(); tot=lambda h: sum(int(k)*int(v) for k,v in (p.split(':') for p in h.split(',') if ':' in p)); g=lambda mark: tot(re.findall(r'verb=ages block=minecraft:snow prop=layers n=\d+ mean=\S+ hist=(\S+)', L[L.rfind(mark):])[0])/625.0; a,b,c=g('SRM36 storm'),g('SRM36 delay'),g('SRM36 melted'); hi=10 if t in ('FROZEN','WINTER') else 6 if t == 'COLD' else 3; print('SRM-36 type', t, 'mean storm %.2f after 5000 %.2f after 26000 %.2f natural top %d' % (a,b,c,hi)); sys.exit(0 if abs(a-b) <= 2 and c <= hi + 1 else 1)"
+> fill {SP1+18} 140 {SP3+18} {SP1+45} 150 {SP3+42} minecraft:air
+> pbot remove s36
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## BR-101 | Spawning on deep snow: over 8 layers only cold-adapted mobs, on the surface; up to 8 layers the old rule
+@group B
+@commands a 48 x 48 grass platform by the snowy plains under 16 layers, midnight, difficulty normal; `cdevtest natspawn` monster 3000 calls (keep) on its center chunk; mobs on the platform listed; then the top cell removed (8 layers), mobs killed, natspawn again
+@pass deep: every mob on the platform is in `#minecraft:freeze_immune_entity_types` (strays, polar bears ...) and stands at the pile top (y 143.0) or above; 8 layers: at least one other mob (zombie, creeper, spider ...)
+@fails a zombie on the deep pile: SnowPileSpawns.onCheckSpawn not run for natural spawns; a stray inside the pile: the lift to p.top(); no mob at all in either pass: spawn conditions (light, difficulty), rerun with more calls
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileSpawns.java kubejs/data/creativeatmosphere/kubejs/tags/snow_tags.js
+@reviewed 2026-12-06
+@from BR-101
+pace 0.5
+> gamerule doMobSpawning false
+> difficulty normal
+> gamerule doDaylightCycle false
+> time set 18000
+> execute unless entity s101 run pbot spawn s101 0 150 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate biome minecraft:snowy_plains
+waitlog nearest minecraft:snowy_plains is at 300
+capture SP is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {SP1+30} 70 {SP3+30} run forceload add ~-24 ~-24 ~24 ~24
+sleep 10
+> season set MID_WINTER
+> weather clear
+> fill {SP1+6} 140 {SP3+6} {SP1+54} 140 {SP3+54} minecraft:grass_block
+> fill {SP1+6} 141 {SP3+6} {SP1+54} 150 {SP3+54} minecraft:air
+> fill {SP1+6} 141 {SP3+6} {SP1+54} 142 {SP3+54} minecraft:snow[layers=8]
+> tp s101 {SP1+30} 120 {SP3-10}
+sleep 5
+> cdevtest state {SP1+30} 142 {SP3+30}
+expect verb=state .*biome=minecraft:snowy_plains
+> cdevtest tag entity minecraft:freeze_immune_entity_types
+> kill @e[type=!minecraft:player,x={SP1+6},y=139,z={SP3+6},dx=48,dy=12,dz=48]
+> cdevtest natspawn {SP1+30} {SP3+30} monster calls=3000 keep
+waitlog verb=natspawn calls=\d+ mobs= 300
+> say BR101 deep
+> cdevtest entities {SP1+30} 143 {SP3+30} 34
+waitlog verb=entities n= 30
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); cold=set(re.findall(r'verb=tag kind=entity\S* tag=minecraft:freeze_immune_entity_types n=\d+ ids=(\S+)', L)[-1].split(',')); S=L[L.rfind('BR101 deep'):]; E=[(t,float(y)) for t,y in re.findall(r'verb=entities type=(\S+) uuid=\S+ x=\S+ y=(-?[0-9.]+)', S) if t != 'minecraft:player']; bad=[e for e in E if e[0] not in cold or e[1] < 142.99]; print('BR-101 deep pile mobs', E, 'bad', bad); sys.exit(0 if not bad else 1)"
+> kill @e[type=!minecraft:player,x={SP1+6},y=139,z={SP3+6},dx=48,dy=12,dz=48]
+> fill {SP1+6} 142 {SP3+6} {SP1+54} 142 {SP3+54} minecraft:air
+> cdevtest natspawn {SP1+30} {SP3+30} monster calls=3000 keep
+waitlog verb=natspawn calls=\d+ mobs= 300
+> say BR101 shallow
+> cdevtest entities {SP1+30} 142 {SP3+30} 34
+waitlog verb=entities n= 30
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); cold=set(re.findall(r'verb=tag kind=entity\S* tag=minecraft:freeze_immune_entity_types n=\d+ ids=(\S+)', L)[-1].split(',')); S=L[L.rfind('BR101 shallow'):]; E=[t for t in re.findall(r'verb=entities type=(\S+) uuid=', S) if t != 'minecraft:player']; other=[t for t in E if t not in cold]; print('BR-101 8-layer mobs', E, 'not cold', len(other)); sys.exit(0 if other else 1)"
+look BR-101: the deep pass listed at least one mob (else the pass is empty, not a proof): strays are the usual cold-adapted monster here
+> kill @e[type=!minecraft:player,x={SP1+6},y=139,z={SP3+6},dx=48,dy=12,dz=48]
+> fill {SP1+6} 140 {SP3+6} {SP1+54} 150 {SP3+54} minecraft:air
+> pbot remove s101
+> time set 6000
+> gamerule doDaylightCycle true
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SRM-40 | Layers in fences: a storm fills an oak fence line, a brick wall and an oak fence gate to 8 layers one at a time, then snow lies on top; the counts survive a restart; after the storm the column melts back to the natural height
+@group B
+@commands nearest taiga (its snow is seasonal, so winter thunder is a blizzard), a 13 x 13 grass platform at y 140 (on the located point itself), 3 oak fences in a line, a brick wall, an oak fence gate; MID_WINTER, `/weather thunder`, 40000 ticks warped with a 40-tick watch on the middle fence's block entity; block entities and the snow above each post read; save, `restart`, block entities read again; `/weather clear`, 240 s real, 24000 ticks warped with a watch, read again
+@pass storm: all 5 posts are snowrealmagic:fence / fence2 / wall / fence_gate holding CreativeElementsLayers:8 with snow layers above each (snow piles on the buried post); the watch count never falls during the storm, reaches 8 and passes at least 3 values below 8 (layer by layer); after the restart the 5 counts are unchanged; after the melt each column (held count + layers above) is at or under the natural top (10 FROZEN or WINTER, 6 COLD, 3 else; season type read at the platform's own biome) plus 1, and no watch step drops more than 2 layers at once (never all at once). Not covered: F3 and the snow pile count on the column (no verb; client), walking height on the buried post (client or owner), the look (SRM-44)
+@fails a post stays at 1: SrmHeldSnow.place not reached from SrmHooksMixin (placeLayersOn HEAD) or the convert branch; 8 but nothing above: the spill to the cell above, or Hooks.canSnowSurvive / SrmHeldSnow.fullBelow; counts lost on restart: SrmLookSaveMixin save/load (CreativeElementsLayers); melts all at once: SrmHeldSnow.meltTick not cancelling SRM's random tick (SrmHeldLayersMixin)
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SrmHeldSnow.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/StormSnow.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmHooksMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmHeldLayersMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmLookSaveMixin.java
+@reviewed 2026-12-16
+@from SRM-36 (storm, melt delay and natural top)
+# BF-FIX r1216b 2026-12-16: snowy plains are FROZEN, where thunder snows as plain snowfall since rule 11.19 (no blizzard):
+# the posts stopped at that column's natural height, 7. Taiga is COLD and gets the storm peak in winter.
+# BF-FIX r1216m2 2026-12-16: 12000 storm ticks gave 3 to 7 layers (about one per 2700 ticks); 40000 fill every post.
+# BF-FIX r1216m 2026-12-16: the platform 30 blocks off lay in a beach; it now sits on the located point, searched at the
+# platform height, and the row stops when that cell is not taiga.
+# BF-FIX r1216g 2026-12-16: a natural thunderstorm came up during the melt (stormEnd in the saved storm data): no weather
+# cycle. The delay counts game ticks: 6000 + 24000 and some to spare are warped, no real wait.
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doWeatherCycle false
+> execute unless entity s40 run pbot spawn s40 0 150 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 141 0 run locate biome minecraft:taiga
+waitlog nearest minecraft:taiga is at 300
+capture SP is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {SP1} 70 {SP3} run forceload add ~-16 ~-16 ~16 ~16
+sleep 10
+> season set MID_WINTER
+> weather clear
+> fill {SP1-6} 140 {SP3-6} {SP1+6} 140 {SP3+6} minecraft:grass_block
+> fill {SP1-6} 141 {SP3-6} {SP1+6} 150 {SP3+6} minecraft:air
+> setblock {SP1+9} 140 {SP3} minecraft:stone
+> tp s40 {SP1+9} 141 {SP3}
+> setblock {SP1-4} 141 {SP3} minecraft:oak_fence
+> setblock {SP1-3} 141 {SP3} minecraft:oak_fence
+> setblock {SP1-2} 141 {SP3} minecraft:oak_fence
+# BF-FIX r1213b5 2026-12-14: Immersive Weathering's snowy_stones growth (block_snowcover, chance 0.5) turned the cobblestone
+# wall into immersive_weathering:snowy_cobblestone_wall during the storm, which SRM never wraps (snow_real_magic.md D9, R8):
+# the wall post uses a brick wall (no IW snowy form). The cobblestone case is plan_scratch_fixes_1213_decisions.md D9
+> setblock {SP1+1} 141 {SP3} minecraft:brick_wall
+> setblock {SP1+4} 141 {SP3} minecraft:oak_fence_gate
+# 2026-12-14: the platform 30 blocks off the located point may lie in a neighbour biome (r1213b2: terralith:cold_shrubland); the season type is read at the platform's own biome
+> cdevtest state {SP1} 141 {SP3}
+waitlog verb=state pos=\S+ .*biome="?minecraft:taiga 20
+capture PB verb=state pos=\S+ .*biome=(\S+)
+> cdevtest season {PB}
+> say SRM40 stormwatch
+> cdevtest watch {SP1-3} 141 {SP3} 40000 40 what=be
+> weather thunder 100000
+> cdevtest tickwarp 40000
+waitlog verb=tickwarp end=done ticks=\d+ asked=40000 3600
+waitlog verb=watch end=done 300
+> weather clear
+> say SRM40 storm
+> cdevtest state {SP1-4} 141 {SP3}
+expect verb=state pos=\S+ state="?snowrealmagic:fence2?\[
+> cdevtest state {SP1+1} 141 {SP3}
+expect verb=state pos=\S+ state="?snowrealmagic:wall\b
+> cdevtest state {SP1+4} 141 {SP3}
+expect verb=state pos=\S+ state="?snowrealmagic:fence_gate\b
+> cdevtest be {SP1-4} 141 {SP3}
+> cdevtest be {SP1-3} 141 {SP3}
+> cdevtest be {SP1-2} 141 {SP3}
+> cdevtest be {SP1+1} 141 {SP3}
+> cdevtest be {SP1+4} 141 {SP3}
+> cdevtest ages {SP1-4} 142 {SP3} {SP1-4} 146 {SP3} minecraft:snow prop=layers
+> cdevtest ages {SP1-3} 142 {SP3} {SP1-3} 146 {SP3} minecraft:snow prop=layers
+> cdevtest ages {SP1-2} 142 {SP3} {SP1-2} 146 {SP3} minecraft:snow prop=layers
+> cdevtest ages {SP1+1} 142 {SP3} {SP1+1} 146 {SP3} minecraft:snow prop=layers
+> cdevtest ages {SP1+4} 142 {SP3} {SP1+4} 146 {SP3} minecraft:snow prop=layers
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); W=L[L.rfind('SRM40 stormwatch'):L.rfind('SRM40 storm\n') if L.rfind('SRM40 storm\n') > 0 else None]; S=L[L.rfind('SRM40 storm'):]; n=lambda l: int(re.findall(r'CreativeElementsLayers:(\d+)', l)[0]) if 'CreativeElementsLayers' in l else (0 if 'nbt=none' in l or 'be=none' in l else 1); w=[n(l) for l in W.splitlines() if 'verb=watch t=' in l]; be=[n(l) for l in S.splitlines() if 'verb=be be=' in l][:5]; tot=lambda h: sum(int(k)*int(v) for k,v in (p.split(':') for p in h.split(',') if ':' in p)); up=[tot(h) for h in re.findall(r'verb=ages block=minecraft:snow prop=layers n=\d+ mean=\S+ hist=(\S+)', S)[:5]]; mono=all(b >= a for a,b in zip(w, w[1:])); vals=sorted(set(v for v in w if 0 < v < 8)); print('SRM-40 storm counts', be, 'layers above', up, 'watch values', vals, 'monotone', mono, 'last', w[-1:] ); sys.exit(0 if be == [8]*5 and len(up) == 5 and all(u > 0 for u in up) and mono and w and w[-1] == 8 and len(vals) >= 3 else 1)"
+> save-all flush
+waitlog Saved the game 300
+restart
+> execute unless entity s40 run pbot spawn s40 {SP1+9} 141 {SP3} minecraft:overworld creative
+sleep 5
+> say SRM40 reloaded
+> cdevtest be {SP1-4} 141 {SP3}
+> cdevtest be {SP1-3} 141 {SP3}
+> cdevtest be {SP1-2} 141 {SP3}
+> cdevtest be {SP1+1} 141 {SP3}
+> cdevtest be {SP1+4} 141 {SP3}
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); S=L[L.rfind('SRM40 reloaded'):]; n=lambda l: int(re.findall(r'CreativeElementsLayers:(\d+)', l)[0]) if 'CreativeElementsLayers' in l else (0 if 'be=none' in l else 1); be=[n(l) for l in S.splitlines() if 'verb=be be=' in l][:5]; print('SRM-40 counts after restart', be); sys.exit(0 if be == [8]*5 else 1)"
+> season set MID_WINTER
+> weather clear
+> say SRM40 meltwatch
+> cdevtest watch {SP1-3} 141 {SP3} 31500 20 what=be
+> cdevtest tickwarp 31500
+waitlog verb=tickwarp end=done ticks=\d+ asked=31500 2400
+waitlog verb=watch end=done 300
+> cdevtest season {PB}
+> say SRM40 melted
+> cdevtest be {SP1-4} 141 {SP3}
+> cdevtest be {SP1-3} 141 {SP3}
+> cdevtest be {SP1-2} 141 {SP3}
+> cdevtest be {SP1+1} 141 {SP3}
+> cdevtest be {SP1+4} 141 {SP3}
+> cdevtest ages {SP1-4} 142 {SP3} {SP1-4} 146 {SP3} minecraft:snow prop=layers
+> cdevtest ages {SP1-3} 142 {SP3} {SP1-3} 146 {SP3} minecraft:snow prop=layers
+> cdevtest ages {SP1-2} 142 {SP3} {SP1-2} 146 {SP3} minecraft:snow prop=layers
+> cdevtest ages {SP1+1} 142 {SP3} {SP1+1} 146 {SP3} minecraft:snow prop=layers
+> cdevtest ages {SP1+4} 142 {SP3} {SP1+4} 146 {SP3} minecraft:snow prop=layers
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); t=re.findall(r'verb=season biome=\S+ type=(\S+)', L)[-1].upper(); hi=10 if t in ('FROZEN','WINTER') else 6 if t == 'COLD' else 3; W=L[L.rfind('SRM40 meltwatch'):L.rfind('SRM40 melted')]; S=L[L.rfind('SRM40 melted'):]; n=lambda l: int(re.findall(r'CreativeElementsLayers:(\d+)', l)[0]) if 'CreativeElementsLayers' in l else (0 if 'nbt=none' in l or 'be=none' in l else 1); w=[n(l) for l in W.splitlines() if 'verb=watch t=' in l]; be=[n(l) for l in S.splitlines() if 'verb=be be=' in l][:5]; tot=lambda h: sum(int(k)*int(v) for k,v in (p.split(':') for p in h.split(',') if ':' in p)); up=[tot(h) for h in re.findall(r'verb=ages block=minecraft:snow prop=layers n=\d+ mean=\S+ hist=(\S+)', S)[:5]]; col=[a+b for a,b in zip(be, up)]; big=max([a-b for a,b in zip(w, w[1:])] or [0]); print('SRM-40 type', t, 'natural top', hi, 'held', be, 'above', up, 'columns', col, 'largest watch drop', big, 'watch first/last', w[:1], w[-1:]); sys.exit(0 if len(col) == 5 and all(c <= hi + 1 for c in col) and big <= 2 else 1)"
+> fill {SP1-6} 140 {SP3-6} {SP1+9} 150 {SP3+6} minecraft:air
+> pbot remove s40
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SRM-41 | Slab and stairs: storm snow rises to 4 on a bottom slab's top half and a stair's lower step, then lies on them; walk-through at 1 to 3, stand on the snow at 4; a top slab takes 1 to 4 layers under it by hand
+@group B
+@commands nearest snowy plains, a 13 x 13 grass platform at y 140 (offset +30 -30). Clear weather first: holders set from their saved form (bottom slab 2 and 4, oak stairs 2 and 4) with a survival bot dropped on each (stand y read); a top oak slab on the grass clicked 5 times with a snow layer on its underside (`/cdevtest use held=minecraft:snow face=down`). Then those cleared, a bottom oak slab and oak stairs on the grass, MID_WINTER, `/weather thunder` 11000 ticks warped with a watch on the slab; counts and the cell above read
+@pass stand y over the grass at y 140: slab 2 -> 141.5 (on the wood), slab 4 -> 141.875 (on the snow, 14 px), stairs lower step 2 -> 141.5, stairs 4 -> 141.875 (each within 0.03); top slab: after clicks 1 to 4 the count is 1, 2, 3, 4 (CreativeElementsLayers from 2), the cell above stays air, the fifth click leaves 4 and nothing above; storm: the slab and stairs hold CreativeElementsLayers:4 with snow above each; the slab's watch never falls and passes 2 or 3 on the way. Not covered: "the space under the top slab is solid at 4" (collision of a cell no bot can enter; client or owner), the clipped stairs look (SRM-44)
+@fails stand on the snow below 4: SrmHeldSnow.slabCollision / stairsCollision (walk-through until SLAB_MAX); 4 by hand on the top slab not reached or a fifth taken: SrmHeldSnow.handPlace / convertTopSlab (SnowRealMagic.onUse hook); storm slab stuck at 1: SrmHeldSnow.place (slab and stairs max 4) or the spill above (fullBelow)
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SrmHeldSnow.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/SnowRealMagic.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmSlabShapeMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmStairsMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SrmHooksMixin.java
+@reviewed 2026-12-14
+@from SRM-36 (storm), BR-99 (stand y)
+pace 0.5
+> gamerule doMobSpawning false
+> execute unless entity s41 run pbot spawn s41 0 150 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate biome minecraft:snowy_plains
+waitlog nearest minecraft:snowy_plains is at 300
+capture SP is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {SP1+30} 70 {SP3-30} run forceload add ~-16 ~-16 ~16 ~16
+sleep 10
+> season set MID_WINTER
+> weather clear
+> fill {SP1+24} 140 {SP3-36} {SP1+36} 140 {SP3-24} minecraft:grass_block
+> fill {SP1+24} 141 {SP3-36} {SP1+36} 150 {SP3-24} minecraft:air
+> setblock {SP1+39} 140 {SP3-30} minecraft:stone
+> tp s41 {SP1+39} 141 {SP3-30}
+> cdevtest state {SP1+30} 141 {SP3-30}
+expect verb=state .*biome=minecraft:snowy_plains
+> setblock {SP1+25} 141 {SP3-35} snowrealmagic:slab{Block:"minecraft:oak_slab",CreativeElementsLayers:2}
+> setblock {SP1+28} 141 {SP3-35} snowrealmagic:slab{Block:"minecraft:oak_slab",CreativeElementsLayers:4}
+> setblock {SP1+31} 141 {SP3-35} snowrealmagic:stairs[facing=north,half=bottom,shape=straight]{Block:"minecraft:oak_stairs",CreativeElementsLayers:2}
+> setblock {SP1+34} 141 {SP3-35} snowrealmagic:stairs[facing=north,half=bottom,shape=straight]{Block:"minecraft:oak_stairs",CreativeElementsLayers:4}
+> pbot spawn b41a {SP1+25}.5 142.2 {SP3-35}.5 minecraft:overworld survival
+> pbot spawn b41b {SP1+28}.5 142.2 {SP3-35}.5 minecraft:overworld survival
+> pbot spawn b41c {SP1+31}.5 142.2 {SP3-35}.82 minecraft:overworld survival
+> pbot spawn b41d {SP1+34}.5 142.2 {SP3-35}.82 minecraft:overworld survival
+sleep 5
+> effect clear b41a
+> effect clear b41b
+> effect clear b41c
+> effect clear b41d
+sleep 2
+> cdevtest player b41a
+> cdevtest player b41b
+> cdevtest player b41c
+> cdevtest player b41d
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); y=lambda n: float(re.findall(r'verb=player name='+n+r' .*? y=(-?[0-9.]+) ', L)[-1]); v=[y('b41a'),y('b41b'),y('b41c'),y('b41d')]; e=[141.5,141.875,141.5,141.875]; print('SRM-41 stand y slab 2, slab 4, stairs 2, stairs 4', v, 'want', e); sys.exit(0 if all(abs(a-b) < 0.03 for a,b in zip(v,e)) else 1)"
+> pbot remove b41a
+> pbot remove b41b
+> pbot remove b41c
+> pbot remove b41d
+> say SRM41 top slab
+> setblock {SP1+30} 141 {SP3-27} minecraft:oak_slab[type=top]
+> cdevtest use {SP1+30} 141 {SP3-27} held=minecraft:snow face=down
+> cdevtest state {SP1+30} 141 {SP3-27}
+expect verb=state pos=\S+ state="?snowrealmagic:slab\b
+> cdevtest be {SP1+30} 141 {SP3-27}
+> cdevtest use {SP1+30} 141 {SP3-27} held=minecraft:snow face=down
+> cdevtest be {SP1+30} 141 {SP3-27}
+> cdevtest use {SP1+30} 141 {SP3-27} held=minecraft:snow face=down
+> cdevtest be {SP1+30} 141 {SP3-27}
+> cdevtest use {SP1+30} 141 {SP3-27} held=minecraft:snow face=down
+> cdevtest be {SP1+30} 141 {SP3-27}
+> cdevtest use {SP1+30} 141 {SP3-27} held=minecraft:snow face=down
+> cdevtest be {SP1+30} 141 {SP3-27}
+> cdevtest state {SP1+30} 142 {SP3-27}
+expect verb=state pos=\S+ state="?minecraft:air
+> cdevtest state {SP1+30} 140 {SP3-27}
+expect verb=state pos=\S+ state="?minecraft:grass_block
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); S=L[L.rfind('SRM41 top slab'):]; n=lambda l: int(re.findall(r'CreativeElementsLayers:(\d+)', l)[0]) if 'CreativeElementsLayers' in l else (0 if 'be=none' in l else 1); be=[n(l) for l in S.splitlines() if 'verb=be be=' in l][:5]; print('SRM-41 top slab counts after clicks 1 to 5', be); sys.exit(0 if be == [1,2,3,4,4] else 1)"
+> fill {SP1+24} 141 {SP3-36} {SP1+36} 150 {SP3-24} minecraft:air
+> setblock {SP1+28} 141 {SP3-30} minecraft:oak_slab[type=bottom]
+> setblock {SP1+32} 141 {SP3-30} minecraft:oak_stairs[facing=north,half=bottom]
+> say SRM41 stormwatch
+> cdevtest watch {SP1+28} 141 {SP3-30} 11000 20 what=be
+> weather thunder 100000
+> cdevtest tickwarp 11000
+waitlog verb=tickwarp end=done ticks=\d+ asked=11000 2400
+waitlog verb=watch end=done t=11000 300
+> weather clear
+> say SRM41 storm
+> cdevtest state {SP1+28} 141 {SP3-30}
+expect verb=state pos=\S+ state="?snowrealmagic:slab\b
+> cdevtest state {SP1+32} 141 {SP3-30}
+expect verb=state pos=\S+ state="?snowrealmagic:stairs\b
+> cdevtest be {SP1+28} 141 {SP3-30}
+> cdevtest be {SP1+32} 141 {SP3-30}
+> cdevtest state {SP1+28} 142 {SP3-30}
+> cdevtest state {SP1+32} 142 {SP3-30}
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); W=L[L.rfind('SRM41 stormwatch'):L.rfind('SRM41 storm\n') if L.rfind('SRM41 storm\n') > 0 else None]; S=L[L.rfind('SRM41 storm'):]; n=lambda l: int(re.findall(r'CreativeElementsLayers:(\d+)', l)[0]) if 'CreativeElementsLayers' in l else (0 if 'nbt=none' in l or 'be=none' in l else 1); w=[n(l) for l in W.splitlines() if 'verb=watch t=' in l]; be=[n(l) for l in S.splitlines() if 'verb=be be=' in l][:2]; above=re.findall(r'verb=state pos=\S+,142,\S+ state=\"?(\S+?)\"? ', S)[:2]; mono=all(b >= a for a,b in zip(w, w[1:])); vals=sorted(set(v for v in w if 1 < v < 4)); print('SRM-41 storm slab, stairs', be, 'above', above, 'slab watch values', vals, 'monotone', mono); sys.exit(0 if be == [4,4] and len(above) == 2 and all('snow' in a for a in above) and mono and vals else 1)"
+> fill {SP1+24} 140 {SP3-36} {SP1+39} 150 {SP3-24} minecraft:air
+> pbot remove s41
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+@@section 3
+@@title r1206cs snow server rows with animals, superflat (BR-100 pigs; split from section 1 on 2026-12-14)
+@@family server/player/gameplay
+@@feature blockrunner snow_real_magic
+@@phase server
+@@date 2026-12-06
+@@reviewed 2026-12-14
+@@jars creativeatmosphere creativecompat creativeatmosphere creativedelight creativeloot creativedevtools
+@@sources feature_writeup/snow_real_magic.md feature_writeup/blockrunner.md feature_writeup/plan_cold_sweat.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/AtmosphereConfig.java kubejs/data/creativeatmosphere/kubejs
+# r1213b4: BR-100's pigs vanished with spawn-animals off; gamerule doMobSpawning false (set by the row) still stops natural spawns
+@@prep spawn-animals=true spawn-npcs=true
+@@table world
+
+## BR-100 | Falling into a 4-block pile: sinks to 3 blocks under the top, no damage from 1 block sunk, climbs out slowly
+@group A
+@commands a bare bot dropped 10 blocks into a 32-layer pile, y read; then it walks (into the side, climbs); pigs (40 health, movement 0, with AI since NoAI mobs do not fall; iron golems take no fall damage) dropped 10 blocks into a 32-layer pile, onto stone, and into a 4-layer pile; health read 4 s after the summons, before the pile's freeze damage starts (140 ticks), the 32-layer pig's y 3 s later
+@pass bot: lands at y -59.0 (3 blocks under the top -56.0) and stays there without input; after the walk it is at the stand height -58.0 or above; pigs: 32-layer pig 40 health (no damage, it climbed to about -58.0), stone pig hurt (about 33), 4-layer pig the same as the stone pig (a pile of at most one block stops a fall on its top, SRM-08, CS-109)
+@fails bot on top or at -58.0 at once: the fall-in rule (SnowPileMotion.fallingIn), or a Creative Devtools jar older than the 2026-12-14 BotPlayer (bots built no fall distance, so fallingIn never saw a fall); damage on the 32-layer pig: SnowFallDamageMixin; less damage on the 4-layer pig: SnowPileMath.floorLayers no longer stops on top
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMotion.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMath.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/SnowFallDamageMixin.java
+@reviewed 2026-12-14
+@from BR-100
+# 2026-12-17 (SQ-BS-23): the 4-layer pig was expected at half damage against SRM-08, CS-109 and SnowPileTest; a batch fault
+# 2026-12-14 (r1213b4 FAIL, half row fault): the three pigs were gone at once ("No entity was found"): prep_srv runs
+# spawn-animals=false, which discards every Animal on its next tick (gotchas: Difficulty, spawning and mobs). The row
+# moved to section 3, whose @@prep sets spawn-animals=true spawn-npcs=true (section 1 rows keep their prep). The walk
+# half (the bot ends at -59.0, dist 0) is a product finding (blockrunner #33), not changed here.
+pace 0.5
+> forceload add 15448 15000 15495 15031
+sleep 2
+> season set MID_WINTER
+> weather clear 1000000
+> gamerule doMobSpawning false
+> fill 15448 -60 15000 15495 -40 15031 minecraft:air
+> fill 15448 -61 15000 15495 -61 15031 minecraft:stone
+> fill 15450 -60 15004 15462 -57 15008 minecraft:snow[layers=8]
+> fill 15468 -60 15004 15470 -57 15006 minecraft:snow[layers=8]
+> fill 15480 -60 15004 15482 -60 15006 minecraft:snow[layers=4]
+> pbot spawn b100 15451.5 -56 15006.5 minecraft:overworld survival
+sleep 5
+> clear b100
+> effect clear b100
+# 2026-12-14: the bot builds fall distance like a client (BotPlayer.checkFallDamage -> doCheckFallDamage); it stays invulnerable, so only the y is read
+> tp b100 15451.5 -46 15006.5
+sleep 5
+> cdevtest player b100
+sleep 3
+> cdevtest player b100
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); v=[float(x) for x in re.findall(r'verb=player name=b100 .*? y=(-?[0-9.]+) ', L)[-2:]]; print('BR-100 bot y after the fall, 3 s later', v); sys.exit(0 if all(abs(x+59.0) < 0.06 for x in v) else 1)"
+> pbot moveto b100 15460.5 15006.5 walk 600
+waitlog verb=pbot\.moveto bot=b100 end=\w+ 60
+> cdevtest player b100
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); y=float(re.findall(r'verb=player name=b100 .*? y=(-?[0-9.]+) ', L)[-1]); print('BR-100 bot y after walking into the side', y); sys.exit(0 if y >= -58.06 else 1)"
+look BR-100: the moveto line (ticks, distance): the bot first climbed (about 17 ticks at 0.059 a tick) before it moved sideways
+> summon minecraft:pig 15469.5 -46 15005.5 {Tags:["b100a"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:pig 15475.5 -50 15005.5 {Tags:["b100b"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:pig 15481.5 -49.5 15005.5 {Tags:["b100c"],Health:40f,Attributes:[{Name:"minecraft:generic.max_health",Base:40d},{Name:"minecraft:generic.movement_speed",Base:0d}]}
+sleep 4
+> data get entity @e[tag=b100a,limit=1] Health
+> data get entity @e[tag=b100b,limit=1] Health
+> data get entity @e[tag=b100c,limit=1] Health
+sleep 3
+> data get entity @e[tag=b100a,limit=1] Pos[1]
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); h=[float(x) for x in re.findall(r'has the following entity data: (-?[0-9.]+)f', L)[-3:]]; p=float(re.findall(r'has the following entity data: (-?[0-9.]+)d', L)[-1]); print('BR-100 pig health 32 layers, stone, 4 layers', h, 'pig y in the pile', p); sys.exit(0 if h[0] == 40 and h[1] < 40 and h[2] == h[1] and p >= -58.1 else 1)"
+> kill @e[tag=b100a]
+> kill @e[tag=b100b]
+> kill @e[tag=b100c]
+> pbot remove b100
+> fill 15448 -61 15000 15495 -41 15031 minecraft:air
+> fill 15448 -61 15000 15495 -61 15031 minecraft:grass_block
+> season set MID_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|Found no elements matching)

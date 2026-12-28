@@ -1,0 +1,426 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "ae2:spatial_storage",
+   "required": false
+  },
+  {
+   "id": "biomesoplenty:visceral_heap",
+   "required": false
+  },
+  {
+   "id": "blueprint:original_source_marker",
+   "required": false
+  },
+  "minecraft:badlands",
+  "minecraft:bamboo_jungle",
+  "minecraft:basalt_deltas",
+  "minecraft:birch_forest",
+  "minecraft:crimson_forest",
+  "minecraft:dark_forest",
+  "minecraft:desert",
+  "minecraft:end_barrens",
+  "minecraft:end_highlands",
+  "minecraft:end_midlands",
+  "minecraft:eroded_badlands",
+  "minecraft:flower_forest",
+  "minecraft:forest",
+  "minecraft:frozen_peaks",
+  "minecraft:grove",
+  "minecraft:ice_spikes",
+  "minecraft:jagged_peaks",
+  "minecraft:jungle",
+  "minecraft:meadow",
+  "minecraft:mushroom_fields",
+  "minecraft:nether_wastes",
+  "minecraft:old_growth_birch_forest",
+  "minecraft:old_growth_pine_taiga",
+  "minecraft:old_growth_spruce_taiga",
+  "minecraft:plains",
+  "minecraft:savanna",
+  "minecraft:savanna_plateau",
+  "minecraft:small_end_islands",
+  "minecraft:snowy_plains",
+  "minecraft:snowy_slopes",
+  "minecraft:snowy_taiga",
+  "minecraft:soul_sand_valley",
+  "minecraft:sparse_jungle",
+  "minecraft:stony_peaks",
+  "minecraft:sunflower_plains",
+  "minecraft:swamp",
+  "minecraft:taiga",
+  "minecraft:the_end",
+  "minecraft:the_void",
+  "minecraft:warped_forest",
+  "minecraft:windswept_forest",
+  "minecraft:windswept_gravelly_hills",
+  "minecraft:windswept_hills",
+  "minecraft:windswept_savanna",
+  "minecraft:wooded_badlands",
+  {
+   "id": "nullscape:crystal_peaks",
+   "required": false
+  },
+  {
+   "id": "nullscape:shadowlands",
+   "required": false
+  },
+  {
+   "id": "nullscape:void_barrens",
+   "required": false
+  },
+  {
+   "id": "quark:glimmering_weald",
+   "required": false
+  },
+  {
+   "id": "terralith:alpha_islands",
+   "required": false
+  },
+  {
+   "id": "terralith:alpha_islands_winter",
+   "required": false
+  },
+  {
+   "id": "terralith:alpine_grove",
+   "required": false
+  },
+  {
+   "id": "terralith:alpine_highlands",
+   "required": false
+  },
+  {
+   "id": "terralith:amethyst_canyon",
+   "required": false
+  },
+  {
+   "id": "terralith:amethyst_rainforest",
+   "required": false
+  },
+  {
+   "id": "terralith:ancient_sands",
+   "required": false
+  },
+  {
+   "id": "terralith:arid_highlands",
+   "required": false
+  },
+  {
+   "id": "terralith:ashen_savanna",
+   "required": false
+  },
+  {
+   "id": "terralith:basalt_cliffs",
+   "required": false
+  },
+  {
+   "id": "terralith:birch_taiga",
+   "required": false
+  },
+  {
+   "id": "terralith:blooming_plateau",
+   "required": false
+  },
+  {
+   "id": "terralith:blooming_valley",
+   "required": false
+  },
+  {
+   "id": "terralith:brushland",
+   "required": false
+  },
+  {
+   "id": "terralith:bryce_canyon",
+   "required": false
+  },
+  {
+   "id": "terralith:caldera",
+   "required": false
+  },
+  {
+   "id": "terralith:cave/andesite_caves",
+   "required": false
+  },
+  {
+   "id": "terralith:cave/crystal_caves",
+   "required": false
+  },
+  {
+   "id": "terralith:cave/desert_caves",
+   "required": false
+  },
+  {
+   "id": "terralith:cave/diorite_caves",
+   "required": false
+  },
+  {
+   "id": "terralith:cave/frostfire_caves",
+   "required": false
+  },
+  {
+   "id": "terralith:cave/fungal_caves",
+   "required": false
+  },
+  {
+   "id": "terralith:cave/granite_caves",
+   "required": false
+  },
+  {
+   "id": "terralith:cave/ice_caves",
+   "required": false
+  },
+  {
+   "id": "terralith:cave/infested_caves",
+   "required": false
+  },
+  {
+   "id": "terralith:cave/mantle_caves",
+   "required": false
+  },
+  {
+   "id": "terralith:cave/thermal_caves",
+   "required": false
+  },
+  {
+   "id": "terralith:cave/tuff_caves",
+   "required": false
+  },
+  {
+   "id": "terralith:cloud_forest",
+   "required": false
+  },
+  {
+   "id": "terralith:cold_shrubland",
+   "required": false
+  },
+  {
+   "id": "terralith:desert_canyon",
+   "required": false
+  },
+  {
+   "id": "terralith:desert_oasis",
+   "required": false
+  },
+  {
+   "id": "terralith:desert_spires",
+   "required": false
+  },
+  {
+   "id": "terralith:emerald_peaks",
+   "required": false
+  },
+  {
+   "id": "terralith:forested_highlands",
+   "required": false
+  },
+  {
+   "id": "terralith:fractured_savanna",
+   "required": false
+  },
+  {
+   "id": "terralith:frozen_cliffs",
+   "required": false
+  },
+  {
+   "id": "terralith:glacial_chasm",
+   "required": false
+  },
+  {
+   "id": "terralith:granite_cliffs",
+   "required": false
+  },
+  {
+   "id": "terralith:gravel_desert",
+   "required": false
+  },
+  {
+   "id": "terralith:haze_mountain",
+   "required": false
+  },
+  {
+   "id": "terralith:highlands",
+   "required": false
+  },
+  {
+   "id": "terralith:hot_shrubland",
+   "required": false
+  },
+  {
+   "id": "terralith:jungle_mountains",
+   "required": false
+  },
+  {
+   "id": "terralith:lavender_forest",
+   "required": false
+  },
+  {
+   "id": "terralith:lavender_valley",
+   "required": false
+  },
+  {
+   "id": "terralith:lush_desert",
+   "required": false
+  },
+  {
+   "id": "terralith:lush_valley",
+   "required": false
+  },
+  {
+   "id": "terralith:mirage_isles",
+   "required": false
+  },
+  {
+   "id": "terralith:moonlight_grove",
+   "required": false
+  },
+  {
+   "id": "terralith:moonlight_valley",
+   "required": false
+  },
+  {
+   "id": "terralith:mountain_steppe",
+   "required": false
+  },
+  {
+   "id": "terralith:painted_mountains",
+   "required": false
+  },
+  {
+   "id": "terralith:red_oasis",
+   "required": false
+  },
+  {
+   "id": "terralith:rocky_jungle",
+   "required": false
+  },
+  {
+   "id": "terralith:rocky_mountains",
+   "required": false
+  },
+  {
+   "id": "terralith:rocky_shrubland",
+   "required": false
+  },
+  {
+   "id": "terralith:sakura_grove",
+   "required": false
+  },
+  {
+   "id": "terralith:sakura_valley",
+   "required": false
+  },
+  {
+   "id": "terralith:sandstone_valley",
+   "required": false
+  },
+  {
+   "id": "terralith:savanna_badlands",
+   "required": false
+  },
+  {
+   "id": "terralith:savanna_slopes",
+   "required": false
+  },
+  {
+   "id": "terralith:scarlet_mountains",
+   "required": false
+  },
+  {
+   "id": "terralith:shield",
+   "required": false
+  },
+  {
+   "id": "terralith:shield_clearing",
+   "required": false
+  },
+  {
+   "id": "terralith:shrubland",
+   "required": false
+  },
+  {
+   "id": "terralith:siberian_grove",
+   "required": false
+  },
+  {
+   "id": "terralith:siberian_taiga",
+   "required": false
+  },
+  {
+   "id": "terralith:snowy_badlands",
+   "required": false
+  },
+  {
+   "id": "terralith:snowy_maple_forest",
+   "required": false
+  },
+  {
+   "id": "terralith:snowy_shield",
+   "required": false
+  },
+  {
+   "id": "terralith:steppe",
+   "required": false
+  },
+  {
+   "id": "terralith:stony_spires",
+   "required": false
+  },
+  {
+   "id": "terralith:temperate_highlands",
+   "required": false
+  },
+  {
+   "id": "terralith:tropical_jungle",
+   "required": false
+  },
+  {
+   "id": "terralith:valley_clearing",
+   "required": false
+  },
+  {
+   "id": "terralith:volcanic_crater",
+   "required": false
+  },
+  {
+   "id": "terralith:volcanic_peaks",
+   "required": false
+  },
+  {
+   "id": "terralith:warped_mesa",
+   "required": false
+  },
+  {
+   "id": "terralith:white_cliffs",
+   "required": false
+  },
+  {
+   "id": "terralith:white_mesa",
+   "required": false
+  },
+  {
+   "id": "terralith:windswept_spires",
+   "required": false
+  },
+  {
+   "id": "terralith:wintry_forest",
+   "required": false
+  },
+  {
+   "id": "terralith:wintry_lowlands",
+   "required": false
+  },
+  {
+   "id": "terralith:yellowstone",
+   "required": false
+  },
+  {
+   "id": "terralith:yosemite_cliffs",
+   "required": false
+  },
+  {
+   "id": "terralith:yosemite_lowlands",
+   "required": false
+  }
+ ]
+}

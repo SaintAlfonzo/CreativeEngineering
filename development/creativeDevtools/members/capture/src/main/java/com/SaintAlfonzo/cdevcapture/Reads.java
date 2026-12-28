@@ -31,13 +31,17 @@ import java.util.regex.Pattern;
  * {"screen_info": true}                                READ screen_info &lt;class&gt; title "&lt;title&gt;"
  * {"slot_item": N}                                     READ slot_item N &lt;id&gt; x&lt;count&gt; [nbt &lt;snbt&gt;] | empty
  *                                                      (slot of the open container, else player inventory index)
- * {"tooltip_text": "&lt;id&gt;" | {"slot": N} | "held",     READ tooltip_text &lt;id&gt; &lt;i&gt;: &lt;line&gt;   one per line
- *  "shift", "ctrl", "alt", "advanced", "nbt", "count"}
+ * {"tooltip_text": "&lt;id&gt;" | {"slot": N} | "held" | "jei",  READ tooltip_text &lt;id&gt; &lt;i&gt;: &lt;line&gt;   one per line
+ *  "shift", "ctrl", "alt", "advanced", "nbt", "count",   (the final lines: after GatherComponents, so Quark's
+ *  "gather": false reads the ItemTooltipEvent lines only)  saturation word and render-time edits are in)
  * {"player_pos": true}                                 READ player_pos x y z yaw pitch ground dim
  * {"player_motion": true}                              READ player_motion v dx dy dz moved dx dy dz hspeed h bps b
  * {"held": true}                                       READ held main &lt;id&gt; x&lt;n&gt; off &lt;id&gt; x&lt;n&gt;
  * {"effects": true}                                    READ effects &lt;id&gt; amp a dur d | none
  * {"target": true}                                     READ target block &lt;id&gt; at x y z | entity &lt;type&gt; | miss
+ * {"jei_search": "&lt;text&gt;"}                           READ jei_search "&lt;text&gt;" n &lt;count&gt; first &lt;id&gt;,... (text stays set)
+ * {"jei_tab": "&lt;category uid&gt;" | true, "page": N}      READ jei_tab &lt;uid&gt; page &lt;n/m&gt; tabs &lt;uid&gt;,... (the open recipe screen's tabs;
+ *                                                      a uid selects that tab, fails when it is not there; page from 1)
  * {"widgets": true}                                    READ widgets &lt;i&gt; &lt;class&gt; "&lt;message&gt;" x y w h [value "..."]
  * </pre>
  */
@@ -47,7 +51,7 @@ final class Reads {
 
 	static Steps.Step parse(JsonObject o) {
 		for (String k : new String[]{"assert_screen", "screen_info", "slot_item", "tooltip_text", "player_pos",
-				"player_motion", "held", "effects", "target", "widgets"}) {
+				"player_motion", "held", "effects", "target", "widgets", "jei_search", "jei_tab"}) {
 			if (o.has(k)) return new Read(k, o);
 		}
 		return null;
@@ -115,7 +119,9 @@ final class Reads {
 					try {
 						TooltipFlag flag = Steps.bool(o, "advanced") ? TooltipFlag.Default.ADVANCED : TooltipFlag.Default.NORMAL;
 						List<Component> tip = st.getTooltipLines(p, flag);
-						for (int i = 0; i < tip.size(); i++) lines.add(id(st) + " " + i + ": " + tip.get(i).getString());
+						for (String line : gathered(mc, st, tip, !o.has("gather") || o.get("gather").getAsBoolean())) {
+							lines.add(id(st) + " " + line);
+						}
 					} finally {
 						VirtualInput.shift = s0;
 						VirtualInput.ctrl = c0;
@@ -144,6 +150,25 @@ final class Reads {
 					} else {
 						lines.add("miss");
 					}
+				}
+				case "jei_search" -> {
+					if (!net.minecraftforge.fml.ModList.get().isLoaded("jei")) throw new Steps.StepFailed("JEI not loaded");
+					String text = o.get("jei_search").getAsString();
+					if (o.has("fluids") && o.get("fluids").getAsBoolean()) {
+						List<String> fluids = com.SaintAlfonzo.cdevcapture.compat.CaptureJeiPlugin.searchFluids(text);
+						lines.add(quote(text) + " fluids n " + fluids.size() + " first " + String.join(",", fluids.subList(0, Math.min(10, fluids.size()))));
+						break;
+					}
+					List<ItemStack> found = com.SaintAlfonzo.cdevcapture.compat.CaptureJeiPlugin.search(text);
+					List<String> ids = new ArrayList<>();
+					for (ItemStack st : found.subList(0, Math.min(10, found.size()))) ids.add(id(st));
+					lines.add(quote(text) + " n " + found.size() + " first " + String.join(",", ids));
+				}
+				case "jei_tab" -> {
+					if (!Steps.screenIs(mc.screen, "mezz.jei.gui.recipes.RecipesGui")) throw new Steps.StepFailed("jei_tab: no JEI recipe screen open");
+					var ref = o.get("jei_tab").getAsJsonPrimitive();
+					lines.add(com.SaintAlfonzo.cdevcapture.compat.CaptureJeiPlugin.tab(mc.screen, ref.isString() ? ref.getAsString() : null,
+							o.has("page") ? o.get("page").getAsInt() : 1));
 				}
 				case "widgets" -> {
 					List<Widgets.Entry> ws = Widgets.list(mc.screen);
@@ -188,10 +213,44 @@ final class Reads {
 		return mc.player.getInventory().getItem(n);
 	}
 
+	/**
+	 * The tooltip as the screen draws it: the ItemTooltipEvent lines plus the item's tooltip image, then Forge's
+	 * {@code RenderTooltipEvent.GatherComponents} (where Quark's saturation words and the pack's diversity line are
+	 * added or edited), as {@code ForgeHooksClient.gatherTooltipComponents} does before a render. Lines are
+	 * {@code "<i>: <text>"}; a non-text component reads {@code "<i>: [<class>]"}; a canceled tooltip reads
+	 * {@code "canceled"}. {@code gather} false reads the ItemTooltipEvent lines only.
+	 */
+	static List<String> gathered(Minecraft mc, ItemStack st, List<Component> tip, boolean gather) {
+		List<String> out = new java.util.ArrayList<>();
+		List<com.mojang.datafixers.util.Either<net.minecraft.network.chat.FormattedText, net.minecraft.world.inventory.tooltip.TooltipComponent>> el = new java.util.ArrayList<>();
+		for (Component c : tip) el.add(com.mojang.datafixers.util.Either.left(c));
+		if (gather) {
+			st.getTooltipImage().ifPresent(c -> el.add(Math.min(1, el.size()), com.mojang.datafixers.util.Either.right(c)));
+			var w = mc.getWindow();
+			var ev = new net.minecraftforge.client.event.RenderTooltipEvent.GatherComponents(st, w.getGuiScaledWidth(),
+					w.getGuiScaledHeight(), el, -1);
+			if (net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(ev)) {
+				out.add("canceled");
+				return out;
+			}
+		}
+		for (int i = 0; i < el.size(); i++) {
+			out.add(i + ": " + el.get(i).map(net.minecraft.network.chat.FormattedText::getString,
+					c -> "[" + c.getClass().getSimpleName() + "]"));
+		}
+		return out;
+	}
+
 	private static ItemStack tooltipStack(Minecraft mc, JsonElement arg, int count) throws Exception {
 		if (arg.isJsonObject()) return slotStack(mc, arg.getAsJsonObject().get("slot").getAsInt()).copy();
 		String s = arg.getAsString();
 		if (s.equals("held")) return mc.player.getMainHandItem().copy();
+		if (s.equals("jei")) {
+			if (!net.minecraftforge.fml.ModList.get().isLoaded("jei")) throw new Steps.StepFailed("JEI not loaded");
+			ItemStack st = com.SaintAlfonzo.cdevcapture.compat.CaptureJeiPlugin.underMouse();
+			if (st.isEmpty()) throw new Steps.StepFailed("tooltip_text jei: no JEI list entry under the mouse (hover {\"jei\": id} in the same request)");
+			return st.copy();
+		}
 		return Steps.stack(s, count, null);
 	}
 }

@@ -74,7 +74,7 @@ public final class RpCommands {
 	}
 
 	private static int setPaused(CommandContext<CommandSourceStack> c, boolean pause) throws CommandSyntaxException {
-		Collection<ServerPlayer> players = EntityArgument.getPlayers(c, "players");
+		Collection<ServerPlayer> players = living(c, EntityArgument.getPlayers(c, "players"));
 		int n = 0;
 		for (ServerPlayer p : players) {
 			RpData data = RpData.get(p);
@@ -105,6 +105,7 @@ public final class RpCommands {
 			c.getSource().sendFailure(Component.translatable("solraspberrypie.cmd.reset_no_carrot"));
 			return 0;
 		}
+		players = living(c, players);
 		for (ServerPlayer p : players) {
 			FoodList fl = FoodList.get(p);
 			fl.clearFood();
@@ -130,6 +131,7 @@ public final class RpCommands {
 	/** {@code /solrp diversity set}: the window holds only the Adjustment entry, worth {@code value} now. */
 	private static int setDiversity(CommandContext<CommandSourceStack> c, Collection<ServerPlayer> players, double value) {
 		Ladder ladder = Ladder.current;
+		players = living(c, players);
 		for (ServerPlayer p : players) {
 			FoodList fl = FoodList.get(p);
 			fl.clearFood();
@@ -168,9 +170,24 @@ public final class RpCommands {
 
 	private static int getDiversity(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
 		ServerPlayer p = EntityArgument.getPlayer(c, "player");
+		if (living(c, java.util.List.of(p)).isEmpty()) return 0;
 		double now = FoodList.get(p).foodDiversity();
 		c.getSource().sendSuccess(Component.translatable("solraspberrypie.cmd.diversity_get", p.getDisplayName(), fmt(now), fmt(RpData.get(p).maxDiversity)), false);
 		return (int) Math.floor(now);
+	}
+
+	/**
+	 * The players whose diet data can be read now (raspberry-pie-publish #57). A player who died and has not respawned
+	 * is removed from the level 20 ticks after death, and Forge then invalidates its capabilities: Apple Pie's FoodList
+	 * lookup throws, which Brigadier reports as "An unexpected error occurred". Such a player is skipped with a message.
+	 */
+	private static java.util.List<ServerPlayer> living(CommandContext<CommandSourceStack> c, Collection<ServerPlayer> players) {
+		java.util.List<ServerPlayer> out = new java.util.ArrayList<>(players.size());
+		for (ServerPlayer p : players) {
+			if (p.isRemoved() || !p.isAlive()) c.getSource().sendFailure(Component.translatable("solraspberrypie.cmd.player_dead", p.getDisplayName()));
+			else out.add(p);
+		}
+		return out;
 	}
 
 	/** Two decimals, rounded down, as the Diet Log prints diversity (food-tuning #28). */

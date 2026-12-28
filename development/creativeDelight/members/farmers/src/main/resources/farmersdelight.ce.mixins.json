@@ -8,7 +8,8 @@
     "RopeFenceConnectionMixin",
     "SkilletUnderwaterMixin",
     "SkilletHangMixin",
-    "VillagersTargetFarmlandMixin"
+    "VillagersTargetFarmlandMixin",
+    "WildCropCoastalSoilMixin"
   ],
   "client": [],
   "server": [],

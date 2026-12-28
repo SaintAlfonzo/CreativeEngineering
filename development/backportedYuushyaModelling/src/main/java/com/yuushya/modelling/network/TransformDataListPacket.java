@@ -102,7 +102,12 @@ public class TransformDataListPacket {
                      BlockItem.setBlockEntityData(itemStack, BlockEntityRegistry.SHOW_BLOCK_ENTITY.get(), blockEntityTag);
                      break;
                   case TEXT:
-                     // PHASE-B: Text Block result (TEXT_BLOCK_ENTITY tag, as the two cases above).
+                     blockEntityTag.putString("id", BlockEntityRegistry.TEXT_BLOCK_ENTITY.get().toString());
+                     if (packet.tag.contains("ControlSlot")) {
+                        blockEntityTag.putByte("ControlSlot", packet.tag.getByte("ControlSlot"));
+                     }
+
+                     BlockItem.setBlockEntityData(itemStack, BlockEntityRegistry.TEXT_BLOCK_ENTITY.get(), blockEntityTag);
                      break;
                }
 

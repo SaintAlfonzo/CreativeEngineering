@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "creativeengineering:block/dust_pile/uranium_dust_pile"
+  }
+}

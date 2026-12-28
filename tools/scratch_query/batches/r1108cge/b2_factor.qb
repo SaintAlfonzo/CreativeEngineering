@@ -4,6 +4,8 @@
 pace 2
 
 ## SQ-CGE-02e | fresh boot, no /reload yet: Create Gravity lookup and drops in the End
+@family server/end/entities
+@feature creative_engineering
 > execute in minecraft:the_end run forceload add 0 0
 > zgv cfg the_end 0 70 0
 waitlog \[zgv\] cfg dim=minecraft:the_end 10
@@ -16,6 +18,8 @@ sleep 6
 look before any reload: cfg config=null and End drop = overworld drop (about 24.6 at t=40), villager 0.08 = Create Gravity inert on a dedicated server until /reload
 
 ## SQ-CGE-05 | factor -1 in the End, plains listed with the default factor, desert unlisted
+@family server/end/blocks
+@feature creative_engineering
 > reload
 sleep 10
 > zgv cfg the_end 0 70 0

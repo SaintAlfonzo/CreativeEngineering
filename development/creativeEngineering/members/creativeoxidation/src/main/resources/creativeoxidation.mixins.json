@@ -9,6 +9,7 @@
     "BlockItemMixin",
     "BlockMixin",
     "BlockStateBaseMixin",
+    "FluidTransportBehaviourMixin",
     "ItemStackMixin",
     "LightningBoltMixin",
     "RegistrateBlockBuilderMixin",
@@ -19,7 +20,9 @@
     "client.FluidTankRendererMixin",
     "client.FluidValveInstanceMixin",
     "client.FluidValveRendererMixin",
-    "client.PortableStorageInterfaceRendererMixin"
+    "client.PickBlockMixin",
+    "client.PortableStorageInterfaceRendererMixin",
+    "client.SlidingDoorRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

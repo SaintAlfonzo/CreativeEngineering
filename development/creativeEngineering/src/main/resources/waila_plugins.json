@@ -1,0 +1,11 @@
+{
+  "creativeengineering:electrified": {
+    "entrypoints": {
+      "client": "com.SaintAlfonzo.creativeengineering.electrified.WthitRows"
+    },
+    "side": "client",
+    "required": [
+      "immersiveengineering"
+    ]
+  }
+}

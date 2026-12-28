@@ -69,7 +69,7 @@ adds = nones = removes = 0
 for (ns, path), d in files.items():
     if path.startswith('forge/biome_modifier/'):
         t = d['type']
-        if t == 'forge:none':
+        if t == 'creativeworldgen:off':
             nones += 1
         elif t == 'forge:add_features':
             adds += 1
@@ -142,12 +142,12 @@ want_nones = set((cfg.get('botania') or {}).get('disable_modifiers', []))
 for e in cfg['flowers'].values():
     want_nones |= set(e.get('disable_modifiers', []))
 if nones != len(want_nones):
-    bad.append(f'{nones} forge:none files, expected {len(want_nones)}')
+    bad.append(f'{nones} creativeworldgen:off files, expected {len(want_nones)}')
 if adds != len([t for t in want if '/remove/' not in t]):
     bad.append(f'{adds} add modifiers for {len(want)} tags')
 for b in bad:
     print('MISMATCH ' + b)
-print(f'{len(want)} tags match the generator; {adds} add, {nones} forge:none, {removes} remove modifiers; '
+print(f'{len(want)} tags match the generator; {adds} add, {nones} creativeworldgen:off, {removes} remove modifiers; '
       f'{patched} configured features with Flower Patch blocks match' if not bad else f'{len(bad)} problems')
 sys.exit(1 if bad else 0)
 PY

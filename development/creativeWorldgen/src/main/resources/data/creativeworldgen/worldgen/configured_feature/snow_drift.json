@@ -1,0 +1,5 @@
+{
+  "__comment": "Snow drifts (plan_cold_sweat.md 6.6, rows biomes #18 to #21): Java feature worldgen/drift/SnowDriftFeature; shapes, rates and the debug glass are [worldgen.snow_drifts] in creativeworldgen-common.toml.",
+  "type": "creativeworldgen:snow_drift",
+  "config": {}
+}

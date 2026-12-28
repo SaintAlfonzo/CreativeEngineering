@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Creative Brewing chain on its own, from the CEPortTesting instance (scratch_queue.md "SQ-CBA"; was port_chain.sh's
 # CHAIN / COOKING / OPTIONAL lists, moved here 2026-11-18, plan_rowfix_r1118.md R4 B1). Row specs:
-#   port_chain chain | cooking | optional | instance  [+GLOB ...] [-GLOB ...] [noupstream=vinery_upstream] [config=source]
+#   port_chain chain | cooking | optional | instance  [+GLOB ...] [-GLOB ...] [noupstream=upstream] [config=source]
 # (port_chain.sh's ADD= / DROP= / NOUPSTREAM= / KEEPCFG=1). port_chain.sh bare / restore / check read the same lists.
 description = "Creative Brewing chain from CEPortTesting (chain, cooking, optional, instance)"
 # Jars from the pack since 2026-11-20 (r1120nv, owner): CEPortTesting's chain jars sit in its disabledmods/ since
@@ -17,13 +17,15 @@ copy = [["tools/scratch_query/zq_probe.js", "kubejs/server_scripts/zz_zq_probe.j
 
 [groups]
 # Hard dependencies of Creative Brewing, all the way down (plan_cb_publish.md 1.2 and 14; nested members' mods.toml
-# checked: Vinery needs creativecalendar + foundation, Brewin' farmersdelight, both nested; MoreJS required by
+# checked: Vinery needs creativeatmosphere + foundation, Brewin' farmersdelight, both nested; MoreJS required by
 # Creative Brewing).
 chain = ["rhino-forge-*.jar", "architectury-*-forge.jar", "kubejs-forge-*.jar",
          "create-1.19.2-*.jar", "kubejs-create-forge-*.jar", "kubejsdelight-*.jar", "lootjs-forge-*.jar",
          "morejs-forge-*.jar", "SereneSeasons-*.jar",
-         "creativecommon-*.jar", "creativecompat-*.jar", "creativecalendar-*.jar", "creativedelight-*.jar",
-         "creativebrewing-*.jar", "creativeloot-*.jar"]
+         "creativecommon-*.jar", "creativecompat-*.jar", "creativeatmosphere-*.jar", "creativedelight-*.jar",
+         "creativebrewing-*.jar", "creativeloot-*.jar", "geckolib-forge-*.jar", "ColdSweat-*.jar"]
+# geckolib and ColdSweat added 2026-12-12 (r1212w2 CBA boot failed): Creative Atmosphere declares geckolib3 and cold_sweat mandatory.
+# creativeatmosphere added 2026-12-10 (r1210s1 SQ-MDP-17): Creative Delight requires it since the 2026-12-06 split.
 # creativeloot added 2026-11-20 (r1120nv): Creative Delight and Creative Brewing declare it mandatory since the Loot carve.
 # Cooking mods CD / CB integrate with but do not nest or repack (optional dependencies in creativedelight's
 # mods.toml), then their own required mods. Applied Cooking (AE2) is left out: no CD/CB rows use it.

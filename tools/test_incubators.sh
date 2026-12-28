@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Offline checks for Creative Flesh incubators (feature_writeup/creative_flesh.md section 12): IncubatorDataTest builds the
 # [incubators] spec (current defaults) and checks claims, subs, counted subs, tank cap, spending, spawn records,
-# promotion, a main's death and save/load. Runs against development/creativeFlesh build/classes (./gradlew
+# promotion, a main's death, save/load and the awareness rules. Runs against development/creativeFlesh build/classes (./gradlew
 # :creativeFlesh:compileJava --offline first). No game needed.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

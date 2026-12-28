@@ -2,6 +2,7 @@ package com.SaintAlfonzo.creativemagic;
 
 import com.SaintAlfonzo.creativecommon.swap.ConfigRename;
 import com.SaintAlfonzo.creativemagic.block.DarkFireBlock;
+import com.SaintAlfonzo.creativemagic.dimension.EnchantingAptitude;
 import com.SaintAlfonzo.creativemagic.fluid.FluidBridge;
 import com.SaintAlfonzo.creativemagic.item.FlintAndTerraSteelItem;
 import com.mojang.logging.LogUtils;
@@ -69,6 +70,7 @@ public class CreativeMagic {
 		// Same order as Creative Common's constructor had them: items, then blocks.
 		ITEMS.register(modEventBus);
 		BLOCKS.register(modEventBus);
+		EnchantingAptitude.register(modEventBus);
 		modEventBus.addListener(CreativeMagic::commonSetup);
 
 		LOGGER.info("[creativemagic] loaded (config/{})", FILE);

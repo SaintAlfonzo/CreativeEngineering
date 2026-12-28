@@ -101,7 +101,7 @@ public final class WthitHolderContents implements IWailaClientPlugin, IBlockComp
 			}
 		}
 		if (be instanceof JarBlockTile jar) {
-			// Mixed jars (Creative Compat JarMixing, through JarContents): one item per slot, slot count = capacity. Via Container so reobf maps the calls.
+			// Mixed jars (Creative Compat JarMixing, through JarContents): one item per slot (dusts more). Via Container so reobf maps the calls.
 			Container items = (Container) jar;
 			List<ItemStack> kinds = new ArrayList<>();
 			for (int i = 0; i < items.getContainerSize(); i++) {
@@ -109,7 +109,7 @@ public final class WthitHolderContents implements IWailaClientPlugin, IBlockComp
 			}
 			kinds = JarContents.kinds(kinds);
 			if (kinds.size() == 1) {
-				return amount(kinds.get(0).getHoverName(), kinds.get(0).getCount(), items.getContainerSize());
+				return amount(kinds.get(0).getHoverName(), kinds.get(0).getCount(), JarContents.capacity(items));
 			}
 			if (!kinds.isEmpty()) {
 				MutableComponent list = Component.empty();
@@ -120,7 +120,7 @@ public final class WthitHolderContents implements IWailaClientPlugin, IBlockComp
 					list.append(Component.translatable("creativecommon.wthit.contents.kind",
 							kinds.get(i).getCount(), kinds.get(i).getHoverName()));
 				}
-				return amount(list, JarContents.total(items), items.getContainerSize());
+				return amount(list, JarContents.total(items), JarContents.capacity(items));
 			}
 		}
 		if (be instanceof IMobContainerProvider p) {

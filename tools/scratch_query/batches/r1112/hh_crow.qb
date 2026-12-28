@@ -15,6 +15,8 @@
 pace 1
 
 ## SQ-HH-418 | r1112: wild crow flees a survival player (crow frozen until the watch runs)
+@family server/entities/mobs
+@feature hearth_and_harvest
 > forceload add 19987 3987 20013 4013
 sleep 3
 > kill @e[type=!player,x=19987,y=-62,z=3987,dx=26,dy=17,dz=26]
@@ -35,6 +37,8 @@ expect \[zhh3\] seen a CrowFleeGoal yes
 expect \[zhh3\] assert a maxD=.* >= 8\.?0* PASS
 
 ## SQ-HH-420 | r1112: wild crow flees a villager (crow frozen until the watch runs)
+@family server/entities/mobs
+@feature hearth_and_harvest
 > forceload add 20047 3987 20073 4013
 sleep 3
 > kill @e[type=!player,x=20047,y=-62,z=3987,dx=26,dy=17,dz=26]
@@ -56,6 +60,8 @@ expect \[zhh3\] seen a CrowFleeGoal yes
 expect \[zhh3\] assert a maxD=.* >= 8\.?0* PASS
 
 ## SQ-HH-424 | r1112: a hit sets alarm, alarm runs out (needs protectionDuration 1)
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 20107 3987 20133 4013
 sleep 3
 > kill @e[type=!player,x=20107,y=-62,z=3987,dx=26,dy=17,dz=26]
@@ -77,6 +83,8 @@ count alarm=([4-9]\d|1[01]\d|120) >= 1
 count alarm=0\b >= 1
 
 ## SQ-HH-425 | r1112: a hit crow flees far (needs protectionDuration 1; crow frozen until the watch runs)
+@family server/entities/mobs
+@feature hearth_and_harvest
 > forceload add 20155 3975 20205 4025
 sleep 3
 > kill @e[type=!player,x=20155,y=-62,z=3975,dx=50,dy=14,dz=50]
@@ -100,6 +108,8 @@ expect \[zhh3\] assert a maxD=.* >= 14\.?0* PASS
 count target=set <= 1
 
 ## SQ-HH-436 | r1112: 40 crows, 60 thrown corn, some tame (tally now counts shoulder crows)
+@family server/blocks/mobs
+@feature hearth_and_harvest
 > forceload add 20227 3987 20253 4013
 sleep 3
 > kill @e[type=!player,x=20227,y=-62,z=3987,dx=26,dy=17,dz=26]
@@ -118,6 +128,8 @@ sleep 90
 expect \[zhh3\] tally crows=40 tamed=(?:[1-9]|1[0-4])\b
 
 ## SQ-HH-437 | r1112: eatDroppedFood off, a hurt crow leaves dropped corn (clean area)
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 20287 3987 20313 4013
 sleep 3
 > kill @e[type=!player,x=20287,y=-62,z=3987,dx=26,dy=17,dz=26]
@@ -142,6 +154,8 @@ expect \[zhh3\] seen a CrowEatDroppedFoodGoal no
 expect \[zhh3\] items total=1 corn_delight:corn x1
 
 ## SQ-HH-441 | r1112: crow avoids hearthandharvest:scarecrow (crow frozen until the watch runs, starts 4 out)
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 20347 3987 20373 4013
 sleep 3
 > kill @e[type=!player,x=20347,y=-62,z=3987,dx=26,dy=17,dz=26]
@@ -164,6 +178,8 @@ expect \[zhh3\] assert a minD=.* >= 3\.?0* PASS
 expect \[zhh3\] assert a maxD=.* >= 8\.?0* PASS
 
 ## SQ-HH-442 | r1112: crow avoids minecraft:jack_o_lantern (crow frozen until the watch runs, starts 4 out)
+@family server/entities/mobs
+@feature hearth_and_harvest
 > forceload add 20407 3987 20433 4013
 sleep 3
 > kill @e[type=!player,x=20407,y=-62,z=3987,dx=26,dy=17,dz=26]
@@ -186,6 +202,8 @@ expect \[zhh3\] assert a minD=.* >= 3\.?0* PASS
 expect \[zhh3\] assert a maxD=.* >= 8\.?0* PASS
 
 ## SQ-HH-443 | r1112: crow avoids minecraft:carved_pumpkin (crow frozen until the watch runs, starts 4 out)
+@family server/entities/mobs
+@feature hearth_and_harvest
 > forceload add 20467 3987 20493 4013
 sleep 3
 > kill @e[type=!player,x=20467,y=-62,z=3987,dx=26,dy=17,dz=26]
@@ -208,6 +226,8 @@ expect \[zhh3\] assert a minD=.* >= 3\.?0* PASS
 expect \[zhh3\] assert a maxD=.* >= 8\.?0* PASS
 
 ## SQ-HH-449 | r1112: crows peck berry bush, FD cabbage and pumpkin stem (one plot and one crow per crop type)
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 20534 3994 20606 4006
 sleep 3
 > kill @e[type=!player,x=20533,y=-62,z=3993,dx=74,dy=16,dz=14]
@@ -239,6 +259,8 @@ expect \[zq\] ages farmersdelight:cabbages: .*"0":[1-9]
 expect \[zq\] ages minecraft:pumpkin_stem: .*"0":[1-9]
 
 ## SQ-HH-451 | r1112: loot sets carry state and hand item (carry timer 1200 passed, Boot F toml is 200)
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 20647 3987 20673 4013
 sleep 3
 > kill @e[type=!player,x=20647,y=-62,z=3987,dx=26,dy=17,dz=26]
@@ -262,6 +284,8 @@ expect has the following entity data: \{.*Carrying: 1b
 expect CarryTicks: 1[01]\d\d
 
 ## SQ-HH-452 | r1112: a killed carrying crow drops its loot protected (feathers allowed in the count)
+@family server/blocks/mobs
+@feature hearth_and_harvest
 > forceload add 20707 3987 20733 4013
 sleep 3
 > kill @e[type=!player,x=20707,y=-62,z=3987,dx=26,dy=17,dz=26]
@@ -282,6 +306,8 @@ expect \[zhh3\] item minecraft:diamond x1 Age=-32768 Invulnerable=true
 expect \[zhh3\] items total=\d+ (?:.*, )?minecraft:diamond x1\b
 
 ## SQ-HH-453 | r1112: a hit carrying crow drops its loot protected (needs protectionDuration 1)
+@family server/blocks/mobs
+@feature hearth_and_harvest
 > forceload add 20767 3987 20793 4013
 sleep 3
 > kill @e[type=!player,x=20767,y=-62,z=3987,dx=26,dy=17,dz=26]
@@ -305,6 +331,8 @@ expect \[zhh3\] item minecraft:diamond x1 Age=-32768 Invulnerable=true
 expect \[zhh3\] log hearthandharvest:crow .*carry=false/0 .*main=empty
 
 ## SQ-HH-459 | r1112: a carrying crow does not despawn with the only player 700 blocks off (glass box, loot before the AI runs)
+@family server/entities/mobs
+@feature hearth_and_harvest
 > forceload add 20827 3987 20853 4013
 sleep 3
 > kill @e[type=!player,x=20827,y=-62,z=3987,dx=26,dy=17,dz=26]
@@ -324,6 +352,8 @@ expect \[zhh3\] loot on 1 crows
 expect \[zhh3\] tally crows=[12] tamed=0 carrying=1
 
 ## SQ-HH-460 | r1112: hand insert fills 4 slots, empty hand takes one back, break spills (clean area, Slot is an int)
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 20887 3987 20913 4013
 sleep 3
 > kill @e[type=!player,x=20887,y=-62,z=3987,dx=26,dy=17,dz=26]
@@ -352,6 +382,8 @@ count invcount c460 minecraft:diamond 1 >= 2
 expect \[zhh3\] items total=[34] hearthandharvest:nest x1, minecraft:diamond x[23]
 
 ## SQ-HH-461 | r1112: thrown diamonds fill 4 nest slots, the 5th stays on the ground (Slot is an int)
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 20947 3987 20973 4013
 sleep 3
 > kill @e[type=!player,x=20947,y=-62,z=3987,dx=26,dy=17,dz=26]
@@ -371,6 +403,8 @@ reject Slot: [4-9],
 expect \[zhh3\] items total=1
 
 ## SQ-HH-462 | r1112: a hopper under a nest pulls nothing (clean area)
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 21007 3987 21033 4013
 sleep 3
 > kill @e[type=!player,x=21007,y=-62,z=3987,dx=26,dy=17,dz=26]
@@ -389,6 +423,8 @@ expect has the following block data: \[\]
 expect 21020, -60, 4000 has the following block data: \{.*Items: \[\{Slot: 0, id: "minecraft:emerald", Count: 1b\}\]
 
 ## SQ-HH-463 | r1112: sneak-use empties the nest into the hotbar; a CrowStash nest drops its loot (air between the setblocks)
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 21067 3987 21093 4013
 sleep 3
 > kill @e[type=!player,x=21067,y=-62,z=3987,dx=26,dy=17,dz=26]
@@ -418,6 +454,8 @@ expect has the following block data: 1b
 expect \[zact\] break .*minecraft:emerald x1
 
 ## SQ-HH-465 | r1112: HNH-67 part 1: crow with saved trust, alarm and loot state; chunk released so it unloads to disk
+@family server/entities/mobs
+@feature hearth_and_harvest
 > forceload add 21132 3992 21148 4008
 sleep 3
 > kill @e[type=!player,x=21132,y=-62,z=3992,dx=16,dy=16,dz=16]
@@ -432,6 +470,8 @@ expect CarryTicks: [5-7]\d\d
 expect AlarmSource: \[I; ?1, 2, 3, 4\]
 
 ## SQ-HH-466 | r1112: HNH-67 part 2: the crow is gone while its chunk is unloaded, then reloads with its state; Boot F numbers read
+@family server/data/mobs
+@feature hearth_and_harvest
 sleep 10
 > data get entity @e[tag=r465,limit=1] Wariness
 > forceload add 21132 3992 21148 4008
@@ -450,6 +490,8 @@ expect \[zhh3\] cfg stealChance = 1(?:\.0)?\b
 expect \[zhh3\] cfg saltLickInterval = 200\b
 
 ## SQ-HH-474 | r1112: salt dust restores one stage per use; stage-0 use read on its own; waxed restore with a fresh dust
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 21192 3992 21208 4008
 sleep 3
 > kill @e[type=!player,x=21192,y=-62,z=3992,dx=16,dy=16,dz=16]
@@ -483,6 +525,8 @@ expect \[zhh3\] block 21203 -60 4000 hearthandharvest:waxed_lightly_licked_salt_
 expect \[zhh3\] invcount c474 vintagedelight:salt_dust 0
 
 ## SQ-HH-479 | r1112: one cow licks a salt block away (watch 75 s, then 20 s more before the block read)
+@family server/entities/mobs
+@feature hearth_and_harvest
 > forceload add 21254 3994 21266 4006
 sleep 3
 > kill @e[type=!player,x=21254,y=-62,z=3994,dx=12,dy=8,dz=12]
@@ -508,6 +552,8 @@ expect \[zhh3\] block 21260 -60 4000 minecraft:air
 expect \[zhh3\] items total=1
 
 ## SQ-HH-482 | r1112: cow at 21 is pulled back, cow at 24 is not (cows frozen until both watches run)
+@family server/entities/mobs
+@feature hearth_and_harvest
 > forceload add 21290 3994 21350 4006
 sleep 3
 > kill @e[type=!player,x=21290,y=-62,z=3994,dx=60,dy=8,dz=12]
@@ -532,6 +578,8 @@ expect \[zhh3\] seen b StayNearSaltGoal no
 expect \[zhh3\] assert a lastD=.* <= 20.5\.?0* PASS
 
 ## SQ-HH-485 | r1112: animal licks ignore mobGriefing (3 cows, 60 s)
+@family server/entities/mobs
+@feature hearth_and_harvest
 > forceload add 21373 3993 21387 4007
 sleep 3
 > kill @e[type=!player,x=21373,y=-62,z=3993,dx=14,dy=8,dz=14]
@@ -552,6 +600,8 @@ sleep 60
 reject \[zhh3\] block 21380 -60 4000 salt:salt_block
 
 ## SQ-HH-496 | r1112: a tame crow never steals from its owner (tally counts a crow on the owner's shoulder)
+@family server/entities/mobs
+@feature hearth_and_harvest
 > forceload add 21427 3987 21453 4013
 sleep 3
 > kill @e[type=!player,x=21427,y=-62,z=3987,dx=26,dy=17,dz=26]
@@ -579,6 +629,8 @@ expect \[zhh3\] invcount c496 minecraft:iron_nugget 8
 expect \[zhh3\] tally crows=1 tamed=1 carrying=0
 
 ## SQ-HH-499 | r1112: no nest: the crow flies off with the loot and drops it protected at the carry time (loot before the AI runs)
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 21475 3975 21525 4025
 sleep 3
 > kill @e[type=!player,x=21475,y=-62,z=3975,dx=50,dy=14,dz=50]
@@ -606,6 +658,8 @@ expect \[zhh3\] item minecraft:diamond x1 Age=-32768 Invulnerable=true
 expect \[zhh3\] log hearthandharvest:crow .*carry=false/0 .*main=empty
 
 ## SQ-HH-502 | r1112: stashInNests off, a carrying crow ignores the nest (loot before the AI runs, carry 1200 so it holds all 15 s)
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 21547 3987 21573 4013
 sleep 3
 > kill @e[type=!player,x=21547,y=-62,z=3987,dx=26,dy=17,dz=26]

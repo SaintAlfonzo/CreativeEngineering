@@ -1,7 +1,6 @@
 package com.SaintAlfonzo.creativedelight.barbeques.registry;
 
 import com.SaintAlfonzo.creativedelight.barbeques.BarbequesDelight;
-import com.SaintAlfonzo.creativedelight.barbeques.recipe.CombineItemRecipe;
 import com.SaintAlfonzo.creativedelight.barbeques.recipe.GrillingRecipe;
 import com.SaintAlfonzo.creativedelight.barbeques.recipe.SkeweringRecipe;
 import net.minecraft.core.Registry;
@@ -26,8 +25,6 @@ public final class BBQRecipes {
             SERIALIZERS.register("grilling", GrillingRecipe.Serializer::new);
     public static final RegistryObject<RecipeSerializer<SkeweringRecipe>> SKEWERING_SERIALIZER =
             SERIALIZERS.register("skewering", SkeweringRecipe.Serializer::new);
-    public static final RegistryObject<RecipeSerializer<CombineItemRecipe>> COMBINE_SERIALIZER =
-            SERIALIZERS.register("combine", CombineItemRecipe.Serializer::new);
 
     private BBQRecipes() {
     }

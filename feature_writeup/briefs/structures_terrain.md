@@ -1,6 +1,6 @@
 # structures / terrain: implementation brief
 
-Written 2026-10-21 from [todo/TODO.md](../todo/TODO.md) `# structures`, rows `structures/terrain` #1, #2, #3 (all
+Written 2026-10-21 from [todo/TODO.md](../todo/todo.csv) `# structures`, rows `structures/terrain` #1, #2, #3 (all
 Planned). Reference: [structure_tuning.md](../structure_tuning.md) 3.13 (earth fill), 3.15 (terrain adaptation by tag,
 soft beard, template trim, sunk starts), [terrain_adaptation_scan.md](../terrain_adaptation_scan.md) (the scan),
 [locate.md](../locate.md) 3.7 (the bottom band). Code: Creative Common

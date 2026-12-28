@@ -3,6 +3,8 @@
 pace 2
 
 ## SQ-CPP-05 | the physics tags load without Create Recycle; no error naming create:scrap_*
+@family server/jarsets/tech
+@feature creative_engineering
 bootreject Mixin apply failed|InvalidMixinException
 bootreject ^(?!.*Error loading class).*(ClassNotFoundException|NoClassDefFoundError)
 bootexpect Done \(

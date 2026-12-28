@@ -1,0 +1,88 @@
+crop,dimension,world_per_1000_chunks,spawn_biomes_per_1000_chunks,mod_default_world_per_1000,biomes
+Durian (tree),overworld,0.1,5,0.2,3
+Apple (Vinery tree),overworld,0.3,10,0.7,7
+Pumpkin,overworld,0.3,4,1.8,11
+Cherry (Vinery tree),overworld,0.4,10,0.7,16
+Broccoli,overworld,0.5,4,0.0,23
+Cauliflower,overworld,0.5,4,0.0,23
+Garlic,overworld,0.5,4,0.0,23
+Mangosteen (tree),overworld,0.5,25,0.8,3
+Persimmon (tree),overworld,0.5,20,1.3,12
+Vanilla,overworld,0.5,16,0.4,10
+Pear (tree),overworld,0.6,67,1.5,3
+Pineapple,overworld,0.6,31,0.4,4
+Strawberries,overworld,0.6,16,0.3,7
+Cotton,overworld,0.7,10,0.0,12
+Lemon,overworld,0.7,31,1.4,8
+Peanuts,overworld,0.7,10,0.0,12
+Sweet Potato,overworld,0.7,10,0.0,12
+Tomato,overworld,0.7,10,1.3,12
+Zucchini,overworld,0.7,10,0.0,12
+Wild Hops,overworld,0.8,10,0.0,17
+Mini Melon,overworld,0.9,29,1.8,11
+Beetroot (Sea Beet),overworld,1.0,33,0.4,7
+Cabbage,overworld,1.0,33,0.4,8
+Giant Bell Peppers,overworld,1.0,16,0.0,12
+Onion,overworld,1.0,8,2.0,24
+Turnip,overworld,1.0,33,0.0,7
+Kiwi (tree),overworld,1.1,50,2.0,8
+Orange (tree),overworld,1.1,50,2.0,8
+Adzuki Beans,overworld,1.2,16,0.7,17
+Potato,overworld,1.2,10,1.2,16
+Bayberry (tree),overworld,1.3,67,1.6,3
+Rice,overworld,1.6,50,6.8,11
+Blueberry,overworld,1.9,31,3.3,18
+Carrot,overworld,1.9,17,3.9,23
+Cranberry,overworld,1.9,31,1.4,5
+Corn,overworld,2.2,33,7.8,12
+Peach (tree),overworld,2.7,125,2.3,9
+Grapes: savanna red,overworld,3.0,45,1.2,12
+Grapes: savanna white,overworld,3.0,45,1.2,12
+Oats,overworld,3.0,10,0.0,57
+Raspberry,overworld,3.0,16,0.0,41
+Grapes: jungle red,overworld,3.2,100,1.5,10
+Grapes: jungle white,overworld,3.2,100,1.5,10
+Bamboo,overworld,3.4,154,3.4,9
+Salmonberries,overworld,3.4,29,1.5,15
+Cantaloupe,overworld,3.7,57,0.4,15
+Mini Cantaloupe,overworld,3.7,57,0.0,15
+Cucumbers,overworld,3.8,13,0.0,51
+Grapes: taiga red,overworld,4.1,45,1.4,11
+Grapes: taiga white,overworld,4.1,45,1.4,11
+Sea Grape,overworld,4.2,33,0.0,3
+Grapes: red,overworld,4.3,45,3.7,22
+Grapes: white,overworld,4.3,45,3.7,22
+Bell Pepper,overworld,4.5,67,0.0,13
+Coffee (Rustic Delight),overworld,4.5,67,0.0,12
+Fig (tree),overworld,4.5,50,2.0,11
+Hawberry (tree),overworld,4.5,50,3.6,10
+Huge Inky Cap,overworld,4.9,211,0.0,2
+Lychee (tree),overworld,5.4,250,4.7,8
+Mango (tree),overworld,5.4,250,4.7,9
+Melon,overworld,5.4,167,2.7,11
+Rubber tree,overworld,5.4,250,0.0,8
+Sweet Berries,overworld,5.6,31,3.6,33
+Huge Morel,overworld,7.7,161,0.0,6
+Banana,overworld,9.7,447,6.3,9
+Mint,overworld,13.1,250,4.1,11
+Rooted Dirt (truffle ground),overworld,47.5,333,0.0,27
+Tea,overworld,75.6,1000,8.4,19
+Sugar Cane,overworld,93.5,1000,132.2,16
+Inky Cap Colony,overworld,239.1,401,0.0,146
+Morel Colony,overworld,239.5,402,0.0,146
+Brown Mushroom Colony,overworld,239.8,403,0.6,146
+Red Mushroom Colony,overworld,239.8,403,0.6,146
+Inky Cap,overworld,244.3,410,0.0,146
+Morel,overworld,244.9,411,0.0,146
+Cocoa,overworld,536.5,16584,532.3,11
+Cactus,overworld,575.6,9374,575.6,14
+Truffle Dirt,overworld,712.2,5000,0.0,27
+Cave Carrot,overworld,3931.9,6600,0.0,146
+Ethereal Saffron,end,36.0,40,,5
+Chorusflame,end,60.1,67,,5
+Void Pepper,end,60.1,67,,5
+Chorus Succulent,end,76.3,125,,1
+Amberveils,end,90.1,100,,5
+Propelplant,nether,1200.0,8000,,1
+Chorus Fruit,no area data,,?,,1
+Glow Berries,no area data,,313000,,2

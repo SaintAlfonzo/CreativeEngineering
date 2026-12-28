@@ -4,12 +4,14 @@ import com.SaintAlfonzo.creativemagic.CreativeMagic;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.NetherPortalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.level.BlockEvent.PortalSpawnEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -29,8 +31,9 @@ import java.util.Set;
  * This is the single authoritative place portal blocks actually get created
  * from - neither DarkFireBlock nor anything else calls createPortalBlocks()
  * directly. Normal lighting fails outright: the portal never forms, the fire
- * that was placed inside the frame is snuffed out, and the surrounding
- * obsidian frame is converted to crying obsidian so it can't just be re-lit.
+ * that was placed inside the frame becomes soul fire, and half a second later
+ * the surrounding obsidian frame is converted to crying obsidian with a burst
+ * ({@link PortalFailureEffects}) so it can't just be re-lit.
  */
 @Mod.EventBusSubscriber(modid = CreativeMagic.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class PortalFailureHandler {
@@ -82,11 +85,10 @@ public class PortalFailureHandler {
 		// so we replace it ourselves below.
 		BlockPos firePos = event.getPos();
 
-		// Find and convert the obsidian frame around the ignition point.
-		// The flood fill only uses firePos as a seed - it doesn't care what
-		// block is actually there, so this can safely run before we touch
-		// the fire itself.
-		convertFailedFrame(level, firePos);
+		ServerLevel server = (ServerLevel) level;
+		if (!PortalFailureEffects.pending(server, firePos)) {
+			failFrame(server, firePos);
+		}
 
 		// Swap regular fire for soul fire rather than putting it out. Soul
 		// fire is the same flame crying obsidian produces when lit, so this
@@ -100,43 +102,87 @@ public class PortalFailureHandler {
 	}
 
 	/**
-	 * Locates the obsidian frame around a failed ignition point and turns it
-	 * into crying obsidian. Tries both horizontal axes since we have no
-	 * reliable way to know up front which way the frame is oriented.
+	 * Locates the obsidian frame around a failed ignition point and starts its
+	 * failure ({@link PortalFailureEffects}). Tries both horizontal axes since
+	 * we have no reliable way to know up front which way the frame is
+	 * oriented. A frame that closes on neither axis is left alone.
 	 */
-	private static void convertFailedFrame(Level level, BlockPos ignitionPos) {
-		Set<BlockPos> frame = tryFrame(level, ignitionPos, Direction.Axis.X);
-		if (frame == null) {
-			frame = tryFrame(level, ignitionPos, Direction.Axis.Z);
-		}
-
-		if (frame == null) {
-			// Couldn't resolve a fully-enclosed frame on either axis - leave
-			// the obsidian alone. The portal has already failed to form
-			// regardless, so this is a safe (if less satisfying) fallback.
+	private static void failFrame(ServerLevel level, BlockPos ignitionPos) {
+		for (Direction.Axis axis : new Direction.Axis[] { Direction.Axis.X, Direction.Axis.Z }) {
+			Set<BlockPos> interior = new HashSet<>();
+			Set<BlockPos> frame = new HashSet<>();
+			if (!fill(level, ignitionPos, axis, interior, frame)) {
+				continue;
+			}
+			// Smaller Nether Portals has already filled the frame (see isInterior): nobody may step through a portal
+			// that has failed while the frame still stands
+			for (BlockPos p : interior) {
+				if (level.getBlockState(p).is(Blocks.NETHER_PORTAL)) {
+					level.setBlock(p, Blocks.AIR.defaultBlockState(), 18);
+				}
+			}
+			PortalFailureEffects.start(level, ignitionPos, interior, frame);
 			return;
-		}
-
-		for (BlockPos framePos : frame) {
-			level.setBlock(framePos, Blocks.CRYING_OBSIDIAN.defaultBlockState(), 3);
 		}
 	}
 
 	/**
-	 * Flood-fills through the interior (air/fire) cells connected to
-	 * ignitionPos, assuming the portal's width runs along the given axis.
-	 * Returns the set of obsidian frame blocks bordering that interior if
-	 * the region is fully enclosed, or null if this axis doesn't produce a
-	 * valid, bounded enclosure - meaning either the axis guess is wrong, or
-	 * this genuinely isn't a legal portal frame.
+	 * The interior (air, fire and portal cells) of the obsidian frame closed around {@code pos}, X axis first, then Z;
+	 * null when neither axis closes. Dark Fire uses it for frames smaller than vanilla's 2 x 3 (NP-06).
 	 */
 	@Nullable
-	private static Set<BlockPos> tryFrame(Level level, BlockPos ignitionPos, Direction.Axis axis) {
+	public static Set<BlockPos> enclosedInterior(Level level, BlockPos pos) {
+		for (Direction.Axis axis : new Direction.Axis[] { Direction.Axis.X, Direction.Axis.Z }) {
+			Set<BlockPos> interior = new HashSet<>();
+			if (fill(level, pos, axis, interior, new HashSet<>())) {
+				return interior;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * DF49 (owner ruling, generators-and-tests #54): a Dark Fire frame smaller than vanilla's 2 x 3 that Immersive
+	 * Portals declined (or IP is not loaded) is filled with vanilla portal blocks, when its interior is closed and at
+	 * least 2 tall (a 1 x 2 lights, a 1 x 1 does not, NP-06). Placed with flags 18 like PortalShape.createPortalBlocks,
+	 * so the blocks do not run the vanilla shape check on each other; touching the frame breaks them as usual.
+	 * Returns false (nothing placed) when no axis closes or the interior is 1 tall.
+	 */
+	public static boolean lightSmallFrame(Level level, BlockPos pos) {
+		for (Direction.Axis axis : new Direction.Axis[] { Direction.Axis.X, Direction.Axis.Z }) {
+			Set<BlockPos> interior = new HashSet<>();
+			if (!fill(level, pos, axis, interior, new HashSet<>())) {
+				continue;
+			}
+			int minY = Integer.MAX_VALUE;
+			int maxY = Integer.MIN_VALUE;
+			for (BlockPos p : interior) {
+				minY = Math.min(minY, p.getY());
+				maxY = Math.max(maxY, p.getY());
+			}
+			if (maxY - minY < 1) {
+				return false;
+			}
+			BlockState portal = Blocks.NETHER_PORTAL.defaultBlockState().setValue(NetherPortalBlock.AXIS, axis);
+			for (BlockPos p : interior) {
+				level.setBlock(p, portal, 18);
+			}
+			LOGGER.info("[PortalFailureHandler] small frame lit with {} vanilla portal blocks at {} (DF49)", interior.size(), pos);
+			return true;
+		}
+		return false;
+	}
+
+	/**
+	 * Flood-fills through the interior (air, fire and portal cells) connected to {@code ignitionPos}, assuming the
+	 * portal's width runs along the given axis. True when the region is fully enclosed by obsidian: {@code interior} and
+	 * {@code frame} then hold it. False: the axis guess is wrong, or this is no legal portal frame.
+	 */
+	private static boolean fill(Level level, BlockPos ignitionPos, Direction.Axis axis, Set<BlockPos> interior,
+			Set<BlockPos> frame) {
 		Direction along = axis == Direction.Axis.X ? Direction.EAST : Direction.NORTH;
 		Direction[] planeDirections = { along, along.getOpposite(), Direction.UP, Direction.DOWN };
 
-		Set<BlockPos> interior = new HashSet<>();
-		Set<BlockPos> frame = new HashSet<>();
 		Deque<BlockPos> queue = new ArrayDeque<>();
 
 		interior.add(ignitionPos);
@@ -158,15 +204,15 @@ public class PortalFailureHandler {
 					interior.add(neighbor);
 					queue.add(neighbor);
 					if (interior.size() > MAX_INTERIOR_BLOCKS) {
-						return null; // leaked into open space - wrong axis, or not enclosed
+						return false; // leaked into open space - wrong axis, or not enclosed
 					}
 				} else {
-					return null; // hit something that's neither frame nor interior
+					return false; // hit something that's neither frame nor interior
 				}
 			}
 		}
 
-		return frame;
+		return true;
 	}
 
 	private static boolean isInterior(BlockState state) {

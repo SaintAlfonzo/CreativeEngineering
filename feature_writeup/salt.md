@@ -8,15 +8,11 @@ are nested in `mods/creativedelight-1.0.0.jar` (installed 2026-11-02 23:16; the 
 2026-11-03 00:08). `salt-1.19.2-1.2.4.1.jar` and `create_salt 1.19.2-1.1.0.jar` displaced to `jar_archive/displaced/`.
 Last game boot 2026-10-31. Scratch test queued: SQ-CDJ6 (section 4), SQ-CDJ7 (SQ-SALT2-01 to -07). Salt `-03` (Melting S8, config move S10, section 6)
 built 2026-11-03 in the CD jar, not installed. Open salt work and its plan: section 6.
-Plan: [plan_creative_delight.md](plan_creative_delight.md) J2; TODO `creativedelight/members #47`, `#48`.
+Plan: [plan_creative_delight.md](old_plans_need_execute/plan_creative_delight.md) J2; TODO `creativedelight/members #47`, `#48`.
 Salt behavior in the pack (one salt, melting, dissolving): [item_merges.md](item_merges.md) 2.9;
 seasonings: [seasonings.md](seasonings.md).
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=82c9ec667fb6 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 1 Complete.
-<!-- generated:status_index end open_work -->
 
 ## 1. What was built
 
@@ -139,7 +135,7 @@ on crushing wheels and the millstone (S6). A Salt Block unpacks to 9.
 
 | Step | Change | Where | Status | Decision |
 |---|---|---|---|---|
-| S1 | Cauldron boiled dry gives 8 salt (full), 5 (two thirds), 3 (one third) [1 + 50 %, 90 %, 75 %] | `kubejs/data/salt/loot_tables/cauldron_evaporation/` (3 tables, `set_count`) | BUILT 2026-11-03, `/reload`; SQ-SALT2-02 | partial levels scaled 8 x 1/3 and 2/3 (owner gave the 8) |
+| S1 | Cauldron boiled dry gives 8 salt (full), 5 (two thirds), 3 (one third) [1 + 50 %, 90 %, 75 %] | `R.cauldronEvaporation` in CD `creativedelight/salt.js` writes The Salt's three tables ([food.md](food.md) 3.23) | BUILT 2026-11-03; SQ-SALT2-02 | partial levels scaled 8 x 1/3 and 2/3 (owner gave the 8) |
 | S2 | Heated basin 1000 mB water -> 2 salt [200 mB -> 60 %] | CD `creativedelight/salt.js` `water_salt` | BUILT 2026-11-03, `/reload`; SQ-SALT2-03 | owner 2026-11-03: 2 per bucket |
 | S3 | Raw Rock Salt Block surface `natural_rough` 0.92x [soft 0.88x]; The Salt's Salt Block stays soft | `kubejs/server_scripts/tags/blocktags.js` | BUILT 2026-11-03, `/reload`; SQ-SALT2-04 | none |
 | S4 | Dict key `i.t_salts = '#forge:salts'` | `kubejs/startup_scripts/_lib/item_dict.js` | BUILT 2026-11-03, restart | none |
@@ -229,6 +225,12 @@ beach patches, structures generated with their chunk) are never lick targets and
 | Lick chain | Stage 0 of the chain (wax, unwax, refill back to full) is the placed twin; The Salt's block is out of the chain and out of the `salt_lick` POI type, so animals never look for it and player licks, honeycomb and Rock Salt do nothing on it | hearth `SaltLick` (plain[0]), `HHSaltRegistry.createPoi` |
 | Tooltip | The Rock Salt Block item keeps the "Animals lick this" line (placing it makes a lick); the JEI lick page names the placements | `SaltEvents.onTooltip`, hearth lang |
 | Tags | Pickaxe tag and salt melting source (`#creativecommon:melting/salt`, as the Rock Salt Block) through `crow_salt_tags.js`, inert until Creative Common's block dict has `b.placed_rock_salt_block`; until then it breaks by hand at the same hardness and does not melt ice. Blockrunner surface tags of the Rock Salt Block are not copied | CD `hearthandharvest/crow_salt_tags.js` |
+
+Features (`seasoning #31`): a Rock Salt Block that a feature sets (beach patches and cave deposits, also `/place feature`)
+stays The Salt's block and is not a lick. `FeaturePlaceMixin` counts a depth on `Feature.place` (nested features
+included) and `SaltEvents.afterPlace` skips the swap while the depth is above 0. Placement by a player, a Deployer, a
+dispenser or a command still makes a lick. SQ-SALT2-10 checks the player (bot) placement, SQ-SALT2-19 the generated
+blocks and `/setblock`, `/fill`.
 
 Assumed (G11 build, 2026-11-17): `/setblock`, `/fill` and structures placed later (`/place`, structure blocks) count
 as placements; a structure that a mod writes into an already loaded chunk turns its Rock Salt Blocks into licks too.

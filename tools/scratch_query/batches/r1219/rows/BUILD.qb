@@ -1,0 +1,219 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1219 (2026-12-18, feature_writeup/testing/scratch_run_2026-12-18.md section 10.1): rows of the seven
+# 1.4.0 build rows of that pass (perf/runs/r1219/build_rows.csv): Vinery Grape Planting page sized from its text
+# (alcohol/vineryport #26), signal smoke over rain-proof fuel and the fuel block tooltip (gameplay/misc #2), the ruled
+# overlap groups (potions/potions #8), knives in JEI by dimension (jei/jei-ordering #8), 11 JEED descriptions
+# (ui/effects #1), rope names, tooltips and the Rope Netting recipe (merges/materials #2), the cardboard sheet merged
+# into the cardboard (merges/materials #1). Group A superflat (floor top y -61), own area x 172000 to 172100, z 42000.
+# Hand checks of the same rows: feature_writeup/testing/user_checks.md (JW-28, FX-53, EF-46, JO-19, MG-52).
+
+@@section 1
+@@title r1219 build: signal smoke over coal and charcoal blocks (gameplay/misc #2, FX-52)
+@@family server/blocks/gameplay
+@@feature fixes_compat
+@@date 2026-12-18
+@@reviewed 2026-12-18
+@@jars creativecommon creativedelight creativedevtools
+@@sources feature_writeup/fixes_compat.md feature_writeup/briefs/gameplay_misc.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/CampfireSignalFuelMixin.java development/creativeCommon/src/main/resources/creativecommon.mixins.json kubejs/data/creativecompat/kubejs/tags/blocktags.js
+
+## SQ-CFR-09 | A campfire over a coal block, a charcoal block or a hay bale is a signal fire; over stone it is not
+@group A
+@commands four lit campfires on stone, then the block under three of them set to a coal block, a Quark charcoal block and a hay bale (the neighbor update sets signal_fire)
+@pass the three over fuel and hay have signal_fire=true, the one over stone signal_fire=false
+@fails mixin/CampfireSignalFuelMixin not applied (latest.log mixin errors, SRG m_51323_), tag #creativecommon:campfire/rain_proof_fuel empty (blocktags.js)
+> forceload add 172000 42000 172015 42015
+sleep 3
+> fill 172000 -61 42000 172010 -61 42002 minecraft:stone
+> setblock 172001 -60 42001 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 172003 -60 42001 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 172005 -60 42001 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 172007 -60 42001 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 172001 -61 42001 minecraft:coal_block
+> setblock 172003 -61 42001 quark:charcoal_block
+> setblock 172005 -61 42001 minecraft:hay_block
+> setblock 172007 -61 42001 minecraft:cobblestone
+sleep 1
+> execute if block 172001 -60 42001 minecraft:campfire[signal_fire=true]
+> execute if block 172003 -60 42001 minecraft:campfire[signal_fire=true]
+> execute if block 172005 -60 42001 minecraft:campfire[signal_fire=true]
+> execute if block 172007 -60 42001 minecraft:campfire[signal_fire=false]
+count Test passed == 4
+
+@@section 2
+@@title r1219 build: overlap groups and effect descriptions (potions/potions #8, ui/effects #1; EF-44 to EF-46)
+@@family server/player/effects
+@@feature effects
+@@date 2026-12-18
+@@reviewed 2026-12-18
+@@jars creativecommon creativebrewing creativedevtools
+@@sources feature_writeup/effects.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/CompoundEffects.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/HeldEffectParts.java development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potions.js config/creativecommon-common.toml kubejs/assets/creativeengineering/lang/en_us.json
+
+## SQ-EFX-19 | Brightening is refused; thick potion + golden carrot brews nothing
+@group A
+@commands a bot given Brightening and Speed; the brewing outputs of thick + golden carrot and of awkward + golden carrot
+@pass the bot has Speed and no Brightening; thick + golden carrot outputs nothing; awkward + golden carrot still gives Night Vision
+@fails config/creativecommon-common.toml [effects] removed (and configs_edited copy), creativebrewing potions.js CUSTOM_POTIONS
+> forceload add 172020 42000 172035 42015
+sleep 3
+> pbot spawn efx19 172024 -60 42004 minecraft:overworld survival
+sleep 3
+> effect give efx19 fruitsdelight:brightening 60 0
+> effect give efx19 minecraft:speed 60 0
+sleep 1
+> cdevtest player efx19
+waitlog verb=player name=efx19 20
+expect verb=player name=efx19 effects=\S*minecraft:speed
+reject verb=player name=efx19 effects=\S*fruitsdelight:brightening
+> cdevtest potion minecraft:thick minecraft:golden_carrot
+waitlog verb=potion potion=minecraft:thick ingredient=minecraft:golden_carrot 20
+expect verb=potion potion=minecraft:thick ingredient=minecraft:golden_carrot .*output=nothing
+> cdevtest potion minecraft:awkward minecraft:golden_carrot
+expect verb=potion potion=minecraft:awkward ingredient=minecraft:golden_carrot .*output="?minecraft:potion minecraft:night_vision
+> pbot remove efx19
+
+## SQ-EFX-20 | Oiled holds Water Walker, Clinging holds Climbing, and the parts go with their holder
+@group A
+@commands a bot given Oiled and Clinging, then Oiled cleared
+@pass with both: Water Walker and Climbing on the bot too; after Oiled is cleared: Water Walker gone, Climbing still on
+@fails effect/HeldEffectParts PART_IDS (alexsmobs:oiled, alexsmobs:clinging), Vinery effect ids vinery:water_walker, vinery:climbing_effect
+> forceload add 172040 42000 172055 42015
+sleep 3
+> pbot spawn efx20 172044 -60 42004 minecraft:overworld survival
+sleep 3
+> effect give efx20 alexsmobs:oiled 60 0
+> effect give efx20 alexsmobs:clinging 60 0
+sleep 1
+> cdevtest player efx20
+waitlog verb=player name=efx20 20
+expect verb=player name=efx20 effects=(?=\S*alexsmobs:oiled)(?=\S*vinery:water_walker)(?=\S*alexsmobs:clinging)(?=\S*vinery:climbing_effect)
+> effect clear efx20 alexsmobs:oiled
+sleep 1
+> cdevtest player efx20
+expect verb=player name=efx20 effects=(?!\S*vinery:water_walker)(?=\S*vinery:climbing_effect)
+> pbot remove efx20
+
+## SQ-EFX-21 | No JEED description placeholder is left in the pack lang
+@group A
+@commands the pack lang file read by shell
+@pass no "TODO: write a description" line; Copper Poisoning's line names Poison I
+@fails kubejs/assets/creativeengineering/lang/en_us.json (gen_effect_descriptions.py keeps hand text)
+shell n=$(grep -c "TODO: write a description" $INST/kubejs/assets/creativeengineering/lang/en_us.json); echo "placeholders: $n"; test "$n" = 0
+shell n=$(grep -c '"effect.everythingcopper.copper_poisoning.description": "Poisons you (Poison I)' $INST/kubejs/assets/creativeengineering/lang/en_us.json; true); echo "copper lines: $n"; test "$n" -ge 1
+
+@@section 3
+@@title r1219 build: knives in JEI by dimension (jei/jei-ordering #8, JO-19)
+@@family server/data/interface
+@@feature jei_ordering
+@@date 2026-12-18
+@@reviewed 2026-12-18
+@@jars creativecompat creativedevtools
+@@sources feature_writeup/jei_ordering.md
+@@code kubejs/startup_scripts/jei/order.js
+
+## SQ-JO-01 | The knives node is split into overworld, nether and end tags with the right knives
+@group A
+@commands the three jei tags of the knives node
+@pass overworld holds the flint knife and Delightful knives but no End's Delight knife; nether holds the netherite opal knife; end holds the four End's Delight knives
+@fails order.js knives children (ids, except list), item_dict keys
+> cdevtest tag item creativecompat:jei/equipment/misc/knives/overworld
+> cdevtest tag item creativecompat:jei/equipment/misc/knives/nether
+> cdevtest tag item creativecompat:jei/equipment/misc/knives/end
+waitlog verb=tag kind=item tag=#?creativecompat:jei/equipment/misc/knives/end n= 30
+expect verb=tag kind=item tag=#?creativecompat:jei/equipment/misc/knives/overworld n=[1-9]\d* .*farmersdelight:flint_knife
+reject verb=tag kind=item tag=#?creativecompat:jei/equipment/misc/knives/overworld .*ends_delight:
+expect verb=tag kind=item tag=#?creativecompat:jei/equipment/misc/knives/nether n=[1-9]\d* .*delightful:netherite_opal_knife
+expect verb=tag kind=item tag=#?creativecompat:jei/equipment/misc/knives/end n=[4-9] (?=.*ends_delight:end_stone_knife)(?=.*ends_delight:purpur_knife)(?=.*ends_delight:dragon_egg_shell_knife)(?=.*ends_delight:dragon_tooth_knife)
+
+@@section 4
+@@title r1219 build: Rope Netting recipe, cardboard sheet merged (merges/materials #2 and #1; MG-52, MG-53)
+@@family server/data/tech
+@@feature item_merges
+@@date 2026-12-18
+@@reviewed 2026-12-18
+@@jars creativecommon creativecompat creativedevtools
+@@sources feature_writeup/item_merges.md
+@@code kubejs/server_scripts/other/misc_mods.js kubejs/startup_scripts/removed/item_merges.js
+
+## SQ-MG-66 | Rope Netting (Supplementaries' rope) is made from 3 Farmer's Delight ropes, not from string
+@group A
+@commands recipes that make supplementaries:rope
+@pass one shaped recipe, 3 Farmer's Delight ropes -> 3; no supplementaries:rope_2 (3 string)
+@fails misc_mods.js rope lines (R.remove rope_2, R.shaped rope_netting_from_rope)
+> cdevtest makes supplementaries:rope
+> cdevtest rdetail rope_netting_from_rope
+waitlog verb=rdetail 30
+expect verb=makes item=supplementaries:rope n=[1-9]
+expect verb=rdetail id=\S*rope_netting_from_rope serializer=minecraft:crafting_shaped result=supplementaries:rope\*3 ingredients=\S*farmersdelight:rope
+reject id=supplementaries:rope_2\b
+
+## SQ-MG-67 | The Design n' Decor cardboard sheet has no recipe and is a removed item
+@group A
+@commands recipes that make or use design_decor:cardboard_sheet; the old sheet recipe id
+@pass nothing makes the sheet, nothing uses it, design_decor:crafting/cardboard_sheet is gone
+@fails startup_scripts/removed/item_merges.js pair, misc_mods.js R.remove of the sheet craft
+@absent design_decor:cardboard_sheet (merged into dustrial_decor:cardboard)
+> cdevtest makes design_decor:cardboard_sheet
+> cdevtest uses design_decor:cardboard_sheet
+> cdevtest recipes cardboard_sheet
+waitlog verb=recipes text=cardboard_sheet 30
+expect verb=makes item=design_decor:cardboard_sheet n=0\b
+expect verb=uses item=design_decor:cardboard_sheet alone=0 shared=0
+reject id=design_decor:crafting/cardboard_sheet\b
+
+@@section 5
+@@title r1219 build: client looks (JW-28, FX-53, MG-52)
+@@family client/tooltips/interface
+@@feature jei_world_tabs fixes_compat item_merges
+@@phase client
+@@date 2026-12-18
+@@reviewed 2026-12-18
+@@jars creativecommon creativebrewing creativedevtools
+@@sources feature_writeup/jei_world_tabs.md feature_writeup/fixes_compat.md feature_writeup/item_merges.md
+@@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/compat/jei/port/GrapePlantingCategory.java kubejs/client_scripts/tooltips.js kubejs/client_scripts/namechanges.js
+
+## CQ-CFR-02 | Fuel block tooltips and the campfire elytra lines
+@group client
+@client true
+@commands hover a Block of Coal, a Quark Block of Charcoal, an Architect's Palette Charcoal Block, a Campfire and stone
+@pass the three fuel blocks say a campfire on top stays lit in rain and sends signal smoke; the Campfire line names hay bale or a coal or charcoal block; stone has no fuel line
+@fails client_scripts/tooltips.js Blocks and Decor blocks, item_dict keys coal_block, charcoal_block, architects_palette_charcoal_block
+do [{"screen": "close"}, {"wait": 3}]
+do {"tooltip_text": "minecraft:coal_block", "expect": "(?i)stays lit in rain and sends signal smoke"}
+do {"tooltip_text": "quark:charcoal_block", "expect": "(?i)stays lit in rain and sends signal smoke"}
+do {"tooltip_text": "architects_palette:charcoal_block", "expect": "(?i)stays lit in rain and sends signal smoke"}
+do {"tooltip_text": "minecraft:campfire", "expect": "(?i)hay bale or a coal or charcoal block"}
+do {"tooltip_text": "minecraft:stone", "expect": "0: Stone", "reject": "(?i)stays lit in rain"}
+
+## CQ-MG-52 | Rope names and tooltips: Rope, Rope Netting, Twine
+@group client
+@client true
+@commands hover Farmer's Delight's rope, Supplementaries' rope and Beautify's rope
+@pass names Rope, Rope Netting and Twine; tooltips: tomato vines (Rope), nets and tightwires plus support (Rope Netting), acts like chain (Twine)
+@fails client_scripts/namechanges.js renames, tooltips.js Decor block
+do [{"screen": "close"}, {"wait": 3}]
+do {"tooltip_text": "farmersdelight:rope", "expect": "(?i)supports the growth of tomato vines"}
+do {"tooltip_text": "supplementaries:rope", "expect": "Rope Netting"}
+do {"tooltip_text": "supplementaries:rope", "expect": "(?i)nets and tightwires can be walked across"}
+do {"tooltip_text": "beautify:rope", "expect": "Twine"}
+do {"tooltip_text": "beautify:rope", "expect": "(?i)acts like chain"}
+
+## CQ-JW-03 | Vinery Grape Planting pages show all their text
+@group client
+@client true
+@commands JEI Grape Planting pages of a red, a taiga and a jungle grape seed
+@pass every line of each page shows inside the page, none cut off; the page is as tall as the longest page's text
+@fails GrapePlantingCategory maxLines() and draw(), lang jei.vinerybackport.grape_planting.*
+do [{"screen": "close"}, {"wait": 3}]
+do {"screen": "jei_recipes:vinery:red_grape_seeds"}
+do [{"wait": 20}]
+shot jei_planting_red hide=hand,crosshair
+do {"screen": "jei_recipes:vinery:taiga_grape_seeds_red"}
+do [{"wait": 20}]
+shot jei_planting_taiga hide=hand,crosshair
+do {"screen": "jei_recipes:vinery:jungle_grape_seeds_red"}
+do [{"wait": 20}]
+shot jei_planting_jungle hide=hand,crosshair
+do {"screen": "close"}
+look each Grape Planting page: all lines inside the page box, none cut off, no overlap with the slots

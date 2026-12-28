@@ -6,6 +6,8 @@
 pace 2
 
 ## SQ-CS2-01r | old-id save: placed sticks and a village start
+@family server/entities/worldgen
+@feature creative_split
 bootexpect Done \(
 > execute unless entity @e[type=minecraft:marker,tag=cshome] run summon minecraft:marker ~ ~ ~ {Tags:["cshome"]}
 sleep 2

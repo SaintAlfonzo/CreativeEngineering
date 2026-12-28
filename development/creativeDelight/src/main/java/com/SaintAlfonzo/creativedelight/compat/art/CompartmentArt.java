@@ -31,19 +31,20 @@ public final class CompartmentArt {
 
 	private CompartmentArt() {}
 
-	/** @param cfb Cooking for Blockheads compartment on; @param incubation Incubation compartment on */
-	public static Map<String, byte[]> files(boolean cfb, boolean incubation) {
+	/** @param cfb Cooking for Blockheads compartment on; @param incubation Incubation compartment on; @param cherry Vinery loaded */
+	public static Map<String, byte[]> files(boolean cfb, boolean incubation, boolean cherry) {
 		synchronized (CompartmentArt.class) {
-			if (files == null) files = build(cfb, incubation);
+			if (files == null) files = build(cfb, incubation, cherry);
 			return files;
 		}
 	}
 
-	private static Map<String, byte[]> build(boolean cfb, boolean incubation) {
+	private static Map<String, byte[]> build(boolean cfb, boolean incubation, boolean cherry) {
 		Map<String, byte[]> out = new HashMap<>();
 		List<String> missing = new ArrayList<>();
 		if (cfb) racks(out, missing);
 		if (incubation) incubation(out, missing);
+		if (cherry) cherryComposter(out, missing);
 		CreativeDelight.LOGGER.info("[compartment art] {} textures built from installed mods{}", out.size(),
 				missing.isEmpty() ? "" : "; sources not found (fallback or left out): " + missing);
 		return out;
@@ -79,6 +80,23 @@ public final class CompartmentArt {
 		}
 	}
 
+	/** The other wood composters' textures ship in the jar; Vinery's art may not, so this one is made here the same way. */
+	private static void cherryComposter(Map<String, byte[]> out, List<String> missing) {
+		BufferedImage planks = image(ArtRecipes.CHERRY_PLANKS, missing);
+		if (planks == null) planks = image(ArtRecipes.FALLBACK_PLANKS, missing);
+		if (planks == null) return;
+		List<Integer> palette = Recolour.palette(planks);
+		for (String face : ArtRecipes.COMPOSTER_FACES) {
+			BufferedImage shape = image("minecraft:block/composter_" + face, missing);
+			if (shape == null) continue;
+			try {
+				out.put(ArtRecipes.file("creativedelight:block/cherry_composter_" + face), Recolour.png(Recolour.paletteSwap(shape, palette, null)));
+			} catch (Exception ex) {
+				CreativeDelight.LOGGER.warn("[compartment art] cherry composter {}: {}", face, ex.toString());
+			}
+		}
+	}
+
 	private static void incubation(Map<String, byte[]> out, List<String> missing) {
 		for (ArtRecipes.Derived d : ArtRecipes.INCUBATION) {
 			if (!ModList.get().isLoaded(d.mod())) continue;
@@ -109,6 +127,13 @@ public final class CompartmentArt {
 		}
 	}
 
+	/** Vinery's art as Creative Brewing's port serves it (by name: this jar does not build against the port), or null. */
+	private static byte[] vineryArt(String file) throws ReflectiveOperationException {
+		if (!ModList.get().isLoaded("vinery")) return null;
+		Object assets = Class.forName("net.satisfy.vinery.forge.upstream.UpstreamTranslator").getMethod("assets").invoke(null);
+		return (byte[]) ((Map<?, ?>) assets).get(file);
+	}
+
 	/** The texture's bytes from its own mod's jar (vanilla: the vanilla pack), or null. */
 	static byte[] bytes(String id) {
 		String file = ArtRecipes.file(id);
@@ -120,6 +145,7 @@ public final class CompartmentArt {
 					return in.readAllBytes();
 				}
 			}
+			if (ns.equals("vinery")) return vineryArt(file);
 			IModFileInfo mod = ModList.get().getModFileById(ns);
 			if (mod == null) return null;
 			Path p = mod.getFile().findResource(file.split("/"));

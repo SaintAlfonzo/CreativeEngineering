@@ -1,0 +1,404 @@
+# Scratch queue rows META31 (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/META31.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title SQ-META31 meta batch: sky, caravans, meteorite strikes, temples with ruins, 2026-10-30
+@@family server/worldgen/structures
+@@feature structure_tuning
+@@phase worldgen
+@@date 2026-10-30
+@@jars creativeworldgen
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat development/creativeWorldgen/src/main/resources/data/creativeworldgen development/creativeWorldgen/src/main/resources/packs development/creativeWorldgen/src/main/resources/kubejs_startup/creativeworldgen kubejs/data/creativeworldgen kubejs/generation_scripts/worldgen
+@@text
+@@text Creative Common 1.1.04 (new part field `overlap`) installed in `mods/` 2026-10-30 17:06; data in `meta_structures.json`,
+@@text `structure_tags.json`, `structure_groups.json`, `kubejs/data/creativeengineering/worldgen/{structure,template_pool}/sky_island.json`.
+@@text Full restart, new chunks only. Writeup [structure_tuning.md](../structure_tuning.md) 3.31 (ST-306 to ST-315). All in group B
+@@text (fresh normal world, toml `[worldgen.meta_structures] log = true`); one world for all rows.
+@@text
+@@table
+## SQ-META31-01 | metas take slots, replacements, no part errors
+@group B
+@commands boot; `grep 'meta structure(s) take slots\|replacement(s)\|failed to generate as a part' logs/latest.log`
+@pass 40 metas take slots (r1118; 34 on 2026-10-30 plus later additions), `4 replacement(s)` in the JS structure-tuning line (the Java meta-structures line says 3: MetaSlots counts a replacement whose target is a meta as a meta), no share-above-100% warning, no part error (ST-306)
+@fails count short: a meta not in its group tag (structure_overrides report); part error for `ae2:meteorite`: AE2 jar changed
+@from batches/r1031/w2_metas_spawns.qb
+bootexpect meta structure\(s\) take slots
+bootexpect 4 replacement\(s\)
+bootreject (?i)share above 100
+bootreject failed to generate as a part
+look meta count 40 or more (`meta structure(s) take slots` line); Java line `3 replacement(s)`
+
+## SQ-META31-02 | sky metas: clouds, balloons, sky village islands
+@group B
+@commands `/locate structure creativeworldgen:meta/cloud_cluster`, `balloon_fleet`, `cloud_balloons`, `sky_village_islands`; tp to each (spectator)
+@pass 2-4 clouds; 2-6 balloons; 1-2 of each; 2-5 islands near the sky village's height, none inside it (ST-307, ST-308)
+@fails islands at the wrong height: `sky_island.json` start height; none placed: `/place structure creativeworldgen:sky_island` alone, check the pool's template ids
+@from batches/r1031/w2_metas_spawns.qb
+# 2026-12-02 r1203 bf2: sky_village_islands is too rare for a 300 s locate: a new world with the soft test override share 1 on its anchor (structure_tuning.md 7.4.8), switched back at the end
+edit cp -f server.properties bf2_sp.bak && cp -f kubejs/generation_scripts/worldgen/structure_test_overrides.json bf2_ov.bak && printf '%s' '{"creativeworldgen:meta/sky_village_islands":{"share":1.0}}' > bf2_ov.new && mv -f bf2_ov.new kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true && sed -i 's/^level-name=.*/level-name=bf2m02/' server.properties
+restart
+expect TEST OVERRIDES ACTIVE
+reject TEST OVERRIDES REFUSED
+> locate structure creativeworldgen:meta/cloud_cluster
+waitlog nearest creativeworldgen:meta/cloud_cluster is at|type "?creativeworldgen:meta/cloud_cluster|creativeworldgen:meta/cloud_cluster.*timed out 330
+capture MAA nearest creativeworldgen:meta/cloud_cluster is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MAA1-80} {MAA3-80} {MAA1+80} {MAA3+80}
+sleep 90
+> locate structure creativeworldgen:meta/balloon_fleet
+waitlog nearest creativeworldgen:meta/balloon_fleet is at|type "?creativeworldgen:meta/balloon_fleet|creativeworldgen:meta/balloon_fleet.*timed out 330
+capture MAB nearest creativeworldgen:meta/balloon_fleet is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MAB1-80} {MAB3-80} {MAB1+80} {MAB3+80}
+sleep 90
+> locate structure creativeworldgen:meta/cloud_balloons
+waitlog nearest creativeworldgen:meta/cloud_balloons is at|type "?creativeworldgen:meta/cloud_balloons|creativeworldgen:meta/cloud_balloons.*timed out 330
+capture MAC nearest creativeworldgen:meta/cloud_balloons is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MAC1-80} {MAC3-80} {MAC1+80} {MAC3+80}
+sleep 90
+> locate structure creativeworldgen:meta/sky_village_islands
+waitlog nearest creativeworldgen:meta/sky_village_islands is at|type "?creativeworldgen:meta/sky_village_islands|creativeworldgen:meta/sky_village_islands.*timed out 330
+capture MAD nearest creativeworldgen:meta/sky_village_islands is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MAD1-80} {MAD3-80} {MAD1+80} {MAD3+80}
+sleep 90
+expect \[meta-structures\] creativeworldgen:meta/
+count nearest creativeworldgen:meta/(cloud_cluster|balloon_fleet|cloud_balloons|sky_village_islands) is at == 4
+look meta log lines: 2-4 clouds, 2-6 balloons, 1-2 of each, 2-5 islands near the sky village height and none inside it (ST-307, ST-308); visual check in the client block at the logged positions
+edit mv -f bf2_ov.bak kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides false && mv -f bf2_sp.bak server.properties
+restart
+
+## SQ-META31-03 | caravans
+@group B
+@commands `/locate` `pillager_caravan`, `trader_caravan` and one overworld `witch_cart_caravan`; then 12 witch cart caravans in a scratch all-swamp dimension and 4 in an all-dark-forest one (locate from points 2000 blocks apart, force-load each start chunk); the hut part read from the `[meta-structures]` lines
+@pass wagons/carriages/camps together; trader caravan has a way sign; of 12 distinct swamp witch caravans at least one logs `1/1 [#creativeworldgen:meta/caravan_witch_huts]`, no dark-forest caravan has a hut (ST-309)
+@fails none found in 300 s: rates are 1 per 152/273/193 chunks, widen with test overrides (share 1); fewer than 12 distinct swamp caravans: a locate failed (HARNESS, not the hut rule); swamp huts rolled but never placed: the hut tag members' biome fits or the water rule (structure_tuning.md 3.31)
+@from batches/r1031/w2_metas_spawns.qb
+@odds 0.35 12
+# 2026-12-02 r1203 bf2: the two caravans are too rare for a 300 s locate: a new world with the soft test override share 1 on its anchor (structure_tuning.md 7.4.8), switched back at the end
+# 2026-12-12 (r1212 BATCH-FAULT): "a swamp witch caravan has a hut" was judged from the one overworld caravan a locate found ([-19, 217]: hut 0/1,
+# its anchor not in a swamp). meta_structures.json: the hut part has count [0, 1] (MetaStructure Range.pick: uniform, so rolled 1 half the time) and
+# places only where a member of #creativeworldgen:meta/caravan_witch_huts (swamps only, structure_tags.json) fits, so a caravan outside a swamp never
+# has one and one sample shows nothing. Sample instead: scratch dimensions zztest:m31_swamp and zztest:m31_dark_forest (overworld terrain, one biome
+# everywhere) on the fresh world. Per swamp caravan P(hut) = 0.5 x fit; with fit 0.7 or more, P >= 0.35 and 12 caravans all without a hut
+# = 0.65^12 = 0.6 % (0.5^12 = 0.02 % at fit 1). The dark forest caravans are the control: a hut there breaks the swamps-only rule
+edit cp -f server.properties bf2_sp.bak && cp -f kubejs/generation_scripts/worldgen/structure_test_overrides.json bf2_ov.bak && printf '%s' '{"creativeworldgen:meta/witch_cart_caravan":{"share":1.0},"creativeworldgen:meta/pillager_caravan":{"share":1.0}}' > bf2_ov.new && mv -f bf2_ov.new kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true && mkdir -p kubejs/data/zztest/dimension && for b in swamp dark_forest; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"minecraft:%s"}}}' "$b" > "kubejs/data/zztest/dimension/m31_$b.json"; done && rm -rf bf2m03b && sed -i 's/^level-name=.*/level-name=bf2m03b/' server.properties
+restart
+expect TEST OVERRIDES ACTIVE
+reject TEST OVERRIDES REFUSED
+> locate structure creativeworldgen:meta/witch_cart_caravan
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture MBA nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MBA1-80} {MBA3-80} {MBA1+80} {MBA3+80}
+sleep 90
+> locate structure creativeworldgen:meta/pillager_caravan
+waitlog nearest creativeworldgen:meta/pillager_caravan is at|type "?creativeworldgen:meta/pillager_caravan|creativeworldgen:meta/pillager_caravan.*timed out 330
+capture MBB nearest creativeworldgen:meta/pillager_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MBB1-80} {MBB3-80} {MBB1+80} {MBB3+80}
+sleep 90
+> locate structure creativeworldgen:meta/trader_caravan
+waitlog nearest creativeworldgen:meta/trader_caravan is at|type "?creativeworldgen:meta/trader_caravan|creativeworldgen:meta/trader_caravan.*timed out 330
+capture MBC nearest creativeworldgen:meta/trader_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MBC1-80} {MBC3-80} {MBC1+80} {MBC3+80}
+sleep 90
+# the hut sample: swamp caravans from z -20000 (start chunk z -1350 to -1150), dark forest ones from z 20000 (chunk z 1150 to 1350), so the
+# shell below tells them from each other and from the overworld ones by chunk z; the origin chunk is force-loaded only while the locate is sent
+# (qlint unloaded), the start chunk until the start is built and logged
+> execute in zztest:m31_swamp run forceload add -11000 -20000
+> execute in zztest:m31_swamp positioned -11000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove -11000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWA nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWA1} {SWA3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWA1} {SWA3}
+> execute in zztest:m31_swamp run forceload add -9000 -20000
+> execute in zztest:m31_swamp positioned -9000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove -9000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWB nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWB1} {SWB3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWB1} {SWB3}
+> execute in zztest:m31_swamp run forceload add -7000 -20000
+> execute in zztest:m31_swamp positioned -7000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove -7000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWC nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWC1} {SWC3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWC1} {SWC3}
+> execute in zztest:m31_swamp run forceload add -5000 -20000
+> execute in zztest:m31_swamp positioned -5000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove -5000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWD nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWD1} {SWD3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWD1} {SWD3}
+> execute in zztest:m31_swamp run forceload add -3000 -20000
+> execute in zztest:m31_swamp positioned -3000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove -3000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWE nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWE1} {SWE3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWE1} {SWE3}
+> execute in zztest:m31_swamp run forceload add -1000 -20000
+> execute in zztest:m31_swamp positioned -1000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove -1000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWF nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWF1} {SWF3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWF1} {SWF3}
+> execute in zztest:m31_swamp run forceload add 1000 -20000
+> execute in zztest:m31_swamp positioned 1000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove 1000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWG nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWG1} {SWG3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWG1} {SWG3}
+> execute in zztest:m31_swamp run forceload add 3000 -20000
+> execute in zztest:m31_swamp positioned 3000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove 3000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWH nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWH1} {SWH3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWH1} {SWH3}
+> execute in zztest:m31_swamp run forceload add 5000 -20000
+> execute in zztest:m31_swamp positioned 5000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove 5000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWI nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWI1} {SWI3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWI1} {SWI3}
+> execute in zztest:m31_swamp run forceload add 7000 -20000
+> execute in zztest:m31_swamp positioned 7000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove 7000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWJ nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWJ1} {SWJ3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWJ1} {SWJ3}
+> execute in zztest:m31_swamp run forceload add 9000 -20000
+> execute in zztest:m31_swamp positioned 9000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove 9000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWK nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWK1} {SWK3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWK1} {SWK3}
+> execute in zztest:m31_swamp run forceload add 11000 -20000
+> execute in zztest:m31_swamp positioned 11000 80 -20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_swamp run forceload remove 11000 -20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture SWL nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_swamp run forceload add {SWL1} {SWL3}
+sleep 15
+> execute in zztest:m31_swamp run forceload remove {SWL1} {SWL3}
+> execute in zztest:m31_dark_forest run forceload add -3000 20000
+> execute in zztest:m31_dark_forest positioned -3000 80 20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_dark_forest run forceload remove -3000 20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture DFA nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_dark_forest run forceload add {DFA1} {DFA3}
+sleep 15
+> execute in zztest:m31_dark_forest run forceload remove {DFA1} {DFA3}
+> execute in zztest:m31_dark_forest run forceload add -1000 20000
+> execute in zztest:m31_dark_forest positioned -1000 80 20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_dark_forest run forceload remove -1000 20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture DFB nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_dark_forest run forceload add {DFB1} {DFB3}
+sleep 15
+> execute in zztest:m31_dark_forest run forceload remove {DFB1} {DFB3}
+> execute in zztest:m31_dark_forest run forceload add 1000 20000
+> execute in zztest:m31_dark_forest positioned 1000 80 20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_dark_forest run forceload remove 1000 20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture DFC nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_dark_forest run forceload add {DFC1} {DFC3}
+sleep 15
+> execute in zztest:m31_dark_forest run forceload remove {DFC1} {DFC3}
+> execute in zztest:m31_dark_forest run forceload add 3000 20000
+> execute in zztest:m31_dark_forest positioned 3000 80 20000 run locate structure creativeworldgen:meta/witch_cart_caravan
+> execute in zztest:m31_dark_forest run forceload remove 3000 20000
+waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
+capture DFD nearest creativeworldgen:meta/witch_cart_caravan is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in zztest:m31_dark_forest run forceload add {DFD1} {DFD3}
+sleep 15
+> execute in zztest:m31_dark_forest run forceload remove {DFD1} {DFD3}
+expect \[meta-structures\] creativeworldgen:meta/
+count nearest creativeworldgen:meta/(witch_cart_caravan|pillager_caravan|trader_caravan) is at == 19
+shell python3 -I -c "import re,sys; t=open('logs/latest.log',errors='replace').read(); s=dict(((int(a),int(b)),(int(p),int(w))) for a,b,p,w in re.findall(r'witch_cart_caravan at chunk \[(-?\d+), (-?\d+)\]: .* (\d+)/(\d+) \[#creativeworldgen:meta/caravan_witch_huts\]',t)); sw=[v for k,v in s.items() if k[1]<-1000]; df=[v for k,v in s.items() if k[1]>1000]; f=lambda g: '%d distinct caravans, hut rolled in %d, hut placed in %d' % (len(g),sum(w for p,w in g),sum(p for p,w in g)); print('M31-03 swamp:',f(sw)); print('M31-03 dark forest:',f(df)); ok=len(sw)>=12 and sum(p for p,w in sw)>=1 and len(df)>=1 and sum(p for p,w in df)==0; print('M31-03 hut rule:',ok); sys.exit(0 if ok else 1)"
+look meta lines: wagons / carriages / camps together; trader caravan has a way sign (ST-309); rows/SQ-META31-03.shell.txt: 12 or more distinct swamp caravans, at least one hut placed, hut placed / hut rolled near 1 (lower = huts often do not fit in swamps: note it), no hut in the dark forest
+edit mv -f bf2_ov.bak kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides false && rm -f kubejs/data/zztest/dimension/m31_swamp.json kubejs/data/zztest/dimension/m31_dark_forest.json && mv -f bf2_sp.bak server.properties
+restart
+
+## SQ-META31-04 | meteorite strikes
+@group B
+@commands `/locate` `meteorite_village` (twice, two village types), `meteorite_desert_pyramid`, `minecraft:desert_pyramid`, `underwater_meteorite`, `pillager_camp_meteorite` (two)
+@pass crater through the village middle, no floating house; struck pyramid has a crater and the plain one still exists; sky stone sphere in a sunken ruin; camp strikes on and beside camps (ST-310, ST-311, ST-313, ST-314)
+@fails meteorite missing: log `0/1 #creativeworldgen:meta/meteorites` (reach: the meteorite chunk must be within 3 chunks of the start); no crater cut: piece order (anchor first) changed
+@from batches/r1031/w2_metas_spawns.qb
+> locate structure creativeworldgen:meta/meteorite_village
+waitlog nearest creativeworldgen:meta/meteorite_village is at|type "?creativeworldgen:meta/meteorite_village|creativeworldgen:meta/meteorite_village.*timed out 330
+> locate structure creativeworldgen:meta/meteorite_desert_pyramid
+waitlog nearest creativeworldgen:meta/meteorite_desert_pyramid is at|type "?creativeworldgen:meta/meteorite_desert_pyramid|creativeworldgen:meta/meteorite_desert_pyramid.*timed out 330
+> locate structure minecraft:desert_pyramid
+waitlog nearest minecraft:desert_pyramid is at|type "?minecraft:desert_pyramid|minecraft:desert_pyramid.*timed out 330
+> locate structure creativeworldgen:meta/underwater_meteorite
+waitlog nearest creativeworldgen:meta/underwater_meteorite is at|type "?creativeworldgen:meta/underwater_meteorite|creativeworldgen:meta/underwater_meteorite.*timed out 330
+> locate structure creativeworldgen:meta/pillager_camp_meteorite
+waitlog nearest creativeworldgen:meta/pillager_camp_meteorite is at|type "?creativeworldgen:meta/pillager_camp_meteorite|creativeworldgen:meta/pillager_camp_meteorite.*timed out 330
+count nearest .* is at >= 5
+reject 0/1 #creativeworldgen:meta/meteorites
+look crater through the village middle, no floating house; struck pyramid has a crater and a plain pyramid still exists; sky stone sphere in a sunken ruin; camp strikes on and beside camps (ST-310, ST-311, ST-313, ST-314): client block at the logged positions
+
+## SQ-META31-05 | temples with ruins
+@group B
+@reviewed 2026-11-28
+@commands `/locate` `desert_temple_ruins`, `jungle_temple_ruins`
+@pass 2-4 small ruins of the right biome around each temple, none touching it (ST-312)
+@fails ruins of a wrong biome: a small ruin without a biome fit
+@from batches/r1031/w2_metas_spawns.qb
+# 2026-12-02 r1203 bf2: commit 12a5cf2eb had overwritten the end of this row with SQ-META31-07 steps: restored
+# BF-FIX r1128q judge: [worldgen.meta_structures] log was false (no "[meta-structures] ... anchor ..., satellites n/m" line, the only list of the temple's ruins; `cdevtest under` counts the whole start's pieces, 491, and names no ruins): the row turns the log on and restarts first
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true
+restart
+sleep 30
+> locate structure creativeworldgen:meta/desert_temple_ruins
+waitlog nearest creativeworldgen:meta/desert_temple_ruins is at|type "?creativeworldgen:meta/desert_temple_ruins|creativeworldgen:meta/desert_temple_ruins.*timed out 330
+> locate structure creativeworldgen:meta/jungle_temple_ruins
+waitlog nearest creativeworldgen:meta/jungle_temple_ruins is at|type "?creativeworldgen:meta/jungle_temple_ruins|creativeworldgen:meta/jungle_temple_ruins.*timed out 330
+capture DTR nearest creativeworldgen:meta/desert_temple_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): the 2026-11-26 row only located the two metas and counted no ruins; the pieces of each start are read with cdevtest under
+> forceload add {DTR1-96} {DTR3-96} {DTR1+96} {DTR3+96}
+sleep 20
+> cdevtest under {DTR1} {DTR3} 8 meta/desert_temple_ruins
+# the row log was cut before the under reply (it lands about 15 s after the command): wait for it
+waitlog verb=under done=1 120
+count nearest .* is at == 2
+look the `[meta-structures]` line for creativeworldgen:meta/desert_temple_ruins at chunk DTR: the temple anchor plus 2 to 4 satellite ruins fitted (n/m), none touching it (ST-312; the `cdevtest under` line is a base/earth read of the whole start, its pieces count names no ruins); the jungle temple meta is judged by its locate only here (a second under read needs its own capture)
+
+## SQ-META31-06 | meteor shower, struck monument
+@group B
+@commands (patcherMod jar of 17:44, adds `cluster`) `/locate` `meta/meteor_shower`, `meta/struck_monument`
+@pass 2-4 craters in a sand desert; a sky stone sphere in or by a monument, guardians respawn there (ST-316, ST-319)
+@fails shower not found in 300 s: about 1 per 240 chunks of desert, use a test override (share 1)
+@from batches/r1031/w2_metas_spawns.qb
+# 2026-12-02 r1203 bf2: the meteor shower is too rare for a 300 s locate: a new world with the soft test override share 1 on its anchor (structure_tuning.md 7.4.8), switched back at the end
+edit cp -f server.properties bf2_sp.bak && cp -f kubejs/generation_scripts/worldgen/structure_test_overrides.json bf2_ov.bak && printf '%s' '{"creativeworldgen:meta/meteor_shower":{"share":1.0}}' > bf2_ov.new && mv -f bf2_ov.new kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true && sed -i 's/^level-name=.*/level-name=bf2m06/' server.properties
+restart
+# 2026-12-03 r1203b: bootexpect/bootreject read only the LAST boot (the revert restart at the row end), so the override line of the test boot was never seen; expect/reject read the whole row log
+expect TEST OVERRIDES ACTIVE
+reject TEST OVERRIDES REFUSED
+> execute positioned -4496 70 -1424 run locate structure creativeworldgen:meta/meteor_shower
+waitlog nearest creativeworldgen:meta/meteor_shower is at|type "?creativeworldgen:meta/meteor_shower|creativeworldgen:meta/meteor_shower.*timed out 330
+capture MCA nearest creativeworldgen:meta/meteor_shower is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MCA1-80} {MCA3-80} {MCA1+80} {MCA3+80}
+sleep 90
+> locate structure creativeworldgen:meta/struck_monument
+waitlog nearest creativeworldgen:meta/struck_monument is at|type "?creativeworldgen:meta/struck_monument|creativeworldgen:meta/struck_monument.*timed out 330
+capture MCB nearest creativeworldgen:meta/struck_monument is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {MCB1-80} {MCB3-80} {MCB1+80} {MCB3+80}
+sleep 90
+capture SM is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+expect \[meta-structures\] creativeworldgen:meta/
+count nearest .* is at == 2
+look 2-4 craters in a sand desert; a sky stone sphere in or by the monument (ST-316)
+edit mv -f bf2_ov.bak kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides false && mv -f bf2_sp.bak server.properties
+restart
+
+## SQ-META31-07 | witch coven: witch respawns in the hut, not on the wagons
+@group B
+@reviewed 2026-11-28
+@absent eugene:witch_wagon minecraft:swamp_hut (structure ids from spawn_boxes.json witch_huts_full; the structure dumps do not list them)
+@commands `/locate` `meta/witch_coven`; the nearest swamp hut and witch wagon from it; `difficulty normal`, night; `/cwgspawnbox` at the hut and the wagon, `/cdevtest natspawn` on the hut's chunk
+@pass circle + hut + 1-2 wagons; the hut answers with box `witch_huts_full` and the natural spawner makes witches in its chunk; the wagon's box is recorded (ST-317)
+@fails no respawn: Creative Common older than 2026-10-30 17:55 (per-part lookup); a witch at the wagon: `spawn_boxes.json` boxes `eugene:witch_wagon` in `witch_huts_full` and parts in a meta keep their box (structure_tuning.md ST-317 spec conflict)
+@from batches/r1031/w2_metas_spawns.qb
+# r1126q (2026-11-26): r1031 judged the check wrong (the look read every witch's Pos, no bot existed, peaceful servers remove witches); self-contained: own bot, difficulty normal, night, and the hut and wagon found by locate so the two counts are read where the pass names them
+> execute unless entity qa run pbot spawn qa 0 120 0 minecraft:overworld creative
+sleep 3
+> locate structure creativeworldgen:meta/witch_coven
+waitlog nearest creativeworldgen:meta/witch_coven is at|type "?creativeworldgen:meta/witch_coven|creativeworldgen:meta/witch_coven.*timed out 330
+capture WC is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {WC1-48} {WC3-48} {WC1+48} {WC3+48}
+> tp qa {WC1} 90 {WC3}
+> difficulty normal
+> gamerule doDaylightCycle false
+> time set night
+sleep 20
+> execute at qa run locate structure minecraft:swamp_hut
+waitlog nearest minecraft:swamp_hut is at|minecraft:swamp_hut.*timed out 120
+capture HUT minecraft:swamp_hut is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute at qa run locate structure eugene:witch_wagon
+waitlog nearest eugene:witch_wagon is at|eugene:witch_wagon.*timed out 120
+capture WAG eugene:witch_wagon is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {WC1} 70 {WC3} run kill @e[type=minecraft:witch,distance=..96]
+# 2026-12-02: the servers run spawn-monsters=false, so no witch could spawn in any read; /cwgspawnbox reads the box and /cdevtest natspawn runs the real spawner on the hut's chunk (no mob cap, no server switch)
+shell python3 -I -c "import math; print('hut from coven', round(math.hypot({HUT1}-{WC1},{HUT3}-{WC3})), 'wagon from coven', round(math.hypot({WAG1}-{WC1},{WAG3}-{WC3})))"
+> time set midnight
+> tp qa {HUT1+50} 90 {HUT3}
+sleep 15
+> cwgspawnbox {HUT1} 66 {HUT3}
+> cwgspawnbox {HUT1} 72 {HUT3}
+> cwgspawnbox {HUT1} 78 {HUT3}
+> cwgspawnbox {HUT1} 84 {HUT3}
+> cdevtest natspawn {HUT1} {HUT3} monster calls=20000
+waitlog \[cdevtest\] verb=natspawn done= 600
+> cwgspawnbox {WAG1} 72 {WAG3}
+> cwgspawnbox {WAG1} 78 {WAG3}
+> forceload remove {WC1-48} {WC3-48} {WC1+48} {WC3+48}
+> difficulty peaceful
+> gamerule doDaylightCycle true
+expect box witch_huts_full of \S+, part minecraft:swamp_hut|box witch_huts_full of minecraft:swamp_hut
+expect \[cdevtest\] verb=natspawn type=minecraft:witch n=[1-9]
+look RECORD the wagon's box line (spawn_boxes.json boxes the witch wagon too; ST-317 wants none there: spec conflict, owner question, not a fail of this row)
+
+## SQ-META31-09 | struck monument: guardians in the monument only
+@group B
+@commands `/locate` `meta/struck_monument`; night, peaceful off, wait
+@pass guardians respawn in the monument but not out over the meteorite's water (ST-319)
+@fails guardians across the meteorite area: the meta's `spawn_overrides` not empty (staged json)
+@from batches/r1031/w2_metas_spawns.qb
+# self-contained since r1118 (judge-3, 2026-11-18): bot spawn from r1031 b1_gameplay / w2_metas_spawns bot row
+# r1118 judge-15 (2026-11-18): own locate and capture SM (was set only by SQ-META31-06)
+> execute unless entity qa run pbot spawn qa 0 120 0 minecraft:overworld creative
+sleep 3
+> locate structure creativeworldgen:meta/struck_monument
+waitlog nearest creativeworldgen:meta/struck_monument is at|type "?creativeworldgen:meta/struck_monument|creativeworldgen:meta/struck_monument.*timed out 330
+capture SM is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SM1-32} {SM3-32} {SM1+32} {SM3+32}
+> tp qa {SM1} 70 {SM3}
+> difficulty normal
+sleep 240
+> execute positioned {SM1} 50 {SM3} if entity @e[type=minecraft:guardian,distance=..30]
+> execute positioned {SM1} 50 {SM3} as @e[type=minecraft:guardian,distance=..96] run data get entity @s Pos
+> forceload remove {SM1-32} {SM3-32} {SM1+32} {SM3+32}
+look guardians respawn inside the monument (first check passes) and none out over the meteorite's water (Pos list all within the monument box, ST-319)
+
+## SQ-META31-08 | village sieges: ring and one-side camp
+@group B
+@commands `[worldgen.meta_structures] log = true`, new level; `/locate` `meta/village_siege_ring`, `meta/village_siege_camp`; the part positions of their `[meta-structures]` lines
+@pass ring: 2-6 weapons around, none in the village; camp: grouped on one side (ST-318)
+@fails camp spread all round: `cluster` not in the jar (old Creative Common)
+@from batches/r1031/w2_metas_spawns.qb
+@reviewed 2026-12-24
+# r1224 2026-12-24: the parts are read from the meta log, which is off in the test server: switched on for a new level, back at the end.
+# Limits from meta_structures.json (ring 48 to 104 out; camp: the rest within 40 of the first), 24 blocks of slack: a part starts on a chunk corner
+edit cp -f server.properties m3108_sp.bak && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true && sed -i 's/^level-name=.*/level-name=m3108/' server.properties && rm -rf m3108
+restart
+> locate structure creativeworldgen:meta/village_siege_ring
+waitlog nearest creativeworldgen:meta/village_siege_ring is at|type "?creativeworldgen:meta/village_siege_ring|creativeworldgen:meta/village_siege_ring.*timed out 330
+> locate structure creativeworldgen:meta/village_siege_camp
+waitlog nearest creativeworldgen:meta/village_siege_camp is at|type "?creativeworldgen:meta/village_siege_camp|creativeworldgen:meta/village_siege_camp.*timed out 330
+count nearest .* is at == 2
+shell python3 -I -c "import re,math,sys; ok={}; [(lambda k,P: (lambda A,W: (print(k,'anchor',A[0],'weapons',len(W),'from the village',[round(math.dist(A[1:],w[1:])) for w in W],'from the first',[round(math.dist(W[0][1:],w[1:])) for w in W[1:]]), ok.setdefault(k,[]).append(2<=len(W)<=6 and all(math.dist(A[1:],w[1:])>=24 for w in W) and (k!='camp' or all(math.dist(W[0][1:],w[1:])<=64 for w in W[1:])))))(P[0],P[1:]))(m[1],[(a,int(x),int(z)) for a,x,z in re.findall(r'([a-z0-9_]+:\S+) at (-?\d+) -?\d+ (-?\d+)',m[2])]) for m in re.finditer(r'\[meta-structures\] creativeworldgen:meta/village_siege_(ring|camp) at chunk \[[^\]]*\]: (?!not placed)(.*)',open('logs/latest.log',errors='replace').read())]; print(ok); sys.exit(0 if set(ok)=={'ring','camp'} and all(all(v) for v in ok.values()) else 1)"
+look shell lines: ring weapons spread round the village (2 to 6, none in it), camp weapons grouped on one side of it (ST-318)
+edit mv -f m3108_sp.bak server.properties && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log false; rm -rf m3108
+restart
+

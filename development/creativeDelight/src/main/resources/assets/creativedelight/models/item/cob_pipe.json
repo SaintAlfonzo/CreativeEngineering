@@ -1,5 +1,6 @@
 {
   "loader": "forge:separate_transforms",
+  "gui_light": "front",
   "base": {
     "parent": "creativedelight:item/cob_pipe_3d"
   },

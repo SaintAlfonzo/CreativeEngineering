@@ -41,6 +41,8 @@ ServerEvents.recipes(e => {
 			var fruits = s.b ? [s.a, s.a, s.b] : [s.a, s.a, s.a]
 			var recipe = R.shapeless(i[s.key], fruits.concat([i.glass_bottle]), e, 'smoothie/' + id)
 			if (s.special === 'berries') {
+				// skipped (undefined) when no berry mod fills one of the tags
+				if (!recipe) return
 				recipe.modifyResult((grid, result) => {
 					var berries = list(grid.findAll(Ingredient.of(i.t_berries_red)))
 						.concat(list(grid.findAll(Ingredient.of(i.t_berries_blue_or_purple))))

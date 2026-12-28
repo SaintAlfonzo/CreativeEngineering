@@ -16,7 +16,7 @@ var R = global.NCH.forPack('creativedelight')
 // after this one, so the rules run when the engine of the current reload exists. Creative Delight requires Creative Loot.
 //
 // Miner's Delight drops (creativedelight members #51, miners_delight.md D8): the donor's loot modifiers are not served
-// (MinersTranslator); these rules give the same drops at the same rates, as loot pools in the vanilla tables
+// (MinersTranslator); these rules give the same drops at the same rates (minus the knifeless bat wing), as loot pools in the vanilla tables
 // (L.drop / L.dropShare, loot/09_drops.js), so a rate is one number here and /reload applies it. A mob that dies on
 // fire (Fire Aspect, lava, sun) drops the cooked item instead of the raw one. "Knife" is #forge:tools/knives in the
 // killer's main hand. Squid and glow squid kills are the squid chain's (L.onlyDrop above); only fishing is here.
@@ -33,8 +33,8 @@ global.LOOT.rules(function (L) {
 	L.pack(i.cave_carrot_crate, i.cave_carrot)
 
 	// The squid chain (top of this file): one squid item per kill, nothing else
-	L.onlyDrop('minecraft:squid', i.squid, { logName: R.logName('squid_chain/squid') })
-	L.onlyDrop('minecraft:glow_squid', i.glow_squid, { logName: R.logName('squid_chain/glow_squid') })
+	L.onlyDrop(global.entity.squid, i.squid, { logName: R.logName('squid_chain/squid') })
+	L.onlyDrop(global.entity.glow_squid, i.glow_squid, { logName: R.logName('squid_chain/glow_squid') })
 
 	// Abandoned mineshaft chests also roll Miner's own table (cave carrots, copper carrots, ...)
 	L.addPool('minecraft:chests/abandoned_mineshaft',
@@ -48,9 +48,8 @@ global.LOOT.rules(function (L) {
 		return
 	}
 
-	// Bats: 2 wings with a knife, else 50% of 1
+	// Bats: 2 wings with a knife, nothing without one
 	L.drop(BAT, i.bat_wing, { knife: true, count: 2, cooked: i.smoked_bat_wing })
-	L.drop(BAT, i.bat_wing, { knife: false, chance: 0.5, cooked: i.smoked_bat_wing })
 
 	// Spiders and cave spiders, knife: 1-3 arthropods; 20% cobweb (not burning)
 	L.drop([SPIDER, CAVE_SPIDER], i.arthropod, { knife: true, count: [1, 3], cooked: i.cooked_arthropod })

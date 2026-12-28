@@ -1,6 +1,6 @@
 # baking / baked-goods: implementation brief
 
-Written 2026-10-21 from [TODO](../todo/TODO.md) `# baking`, Sub `baked-goods` (rows 1 to 11); rows 12 to 37 added and every
+Written 2026-10-21 from [TODO](../todo/todo.csv) `# baking`, Sub `baked-goods` (rows 1 to 11); rows 12 to 37 added and every
 section re-checked against the pack 2026-10-31. Feature writeups: [oven.md](../oven.md) (test prefix `OV-`, last OV-37:
 the oven, bakeware and the baking overhaul, 2.6), [food_families.md](../food_families.md) (`FF-`, last FF-14: family rules,
 4.6 baked families), [recipes_cooking.md](../recipes_cooking.md) (`RC-`, last RC-175: flour, dough, bread, sourdough),

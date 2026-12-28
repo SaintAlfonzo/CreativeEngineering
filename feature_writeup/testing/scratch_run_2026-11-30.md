@@ -629,6 +629,6 @@ superseded and draft rows left out; cheapest first. Runs until the owner stops i
   -09, -14, -15 (Raspberry Pie, reviewed by the owner earlier). CQ-CMP-15's text-evidence PASS was withdrawn.
 - Later the same day (owner, AskUserQuestion), replacing the earlier verdicts: CQ-RPI-94, CQ-RPS-12 and CQ-CMP-41 are
   owner in-game checks (verdict OWNER); CQ-CMP-41 needs no rerun. These and the hand checks above gate the wave 1 upload
-  ([plan_wave1_rebuild.md](../plan_wave1_rebuild.md) section 8).
+  ([plan_wave1_rebuild.md](../old_plans_need_execute/plan_wave1_rebuild.md) section 8).
 - Standing rule (owner): client rows that do not test effects, time or weather, or inventory start with clear-effects,
   fixed day and clear weather, and an empty inventory (gotchas.md, memory `client-rows-clean-environment`).

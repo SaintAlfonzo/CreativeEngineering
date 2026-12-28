@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1209ff (2026-12-09): capture-world setup before client batches. Every client launch of the run ended
+# with a survival row's fall death and a player that never respawned (no batch has a respawn step); later rows then
+# ran on a removed player. doImmediateRespawn keeps the player alive across such a death (persists in the world save).
+
+@@section 1
+@@title r1209ff capture world setup
+@@family client/load/pack
+@@phase client
+@@date 2026-12-09
+@@reviewed 2026-12-09
+@@feature client_capture
+
+## CQ-SETUP-R1209 | immediate respawn on in the capture world (setup, not a test row)
+@family client/load/pack
+@group client
+> gamerule doImmediateRespawn true
+> gamemode creative

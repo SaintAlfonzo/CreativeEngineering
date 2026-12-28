@@ -26,7 +26,7 @@ import org.slf4j.LoggerFactory;
 /**
  * Miner's Delight 1.4.5 and 1.1.2 merged and ported to Forge 1.19.2 (feature_writeup/miners_delight.md). All code here
  * is our own, written from the mod's behaviour; art and data come from the unmodified upstream jar in
- * {@code miners_upstream/} at runtime.
+ * {@code upstream/} at runtime.
  */
 @Mod(MinersDelightMod.MODID)
 public class MinersDelightMod {

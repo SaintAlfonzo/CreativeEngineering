@@ -235,7 +235,7 @@
 			"groups": ["reports", "worldgen"],
 			"dumps": ["dumpbiomes"],
 			"outputs": ["feature_writeup/weather_by_biome.md"],
-			"apply": "nothing to apply: it is a report (precipitation per biome per Serene Seasons sub-season)"
+			"apply": "nothing to apply: it is a report (precipitation per biome per Serene Seasons sub-season; rain or snow from Creative Atmosphere's TempCurves through tools/temperature_test PrecipTable, needs :creativeAtmosphere:compileJava)"
 		},
 		{
 			"id": "structure_live_check",
@@ -299,6 +299,14 @@
 			"dumps": ["dumploot"],
 			"outputs": ["kubejs/generation_scripts/wthit/silk_touch_blocks.json"],
 			"apply": "/reload (block tag for the WTHIT Silk Touch icon)"
+		},
+		{
+			"id": "insulated_scan",
+			"script": "tools/gen_insulated_scan.py",
+			"groups": ["tags"],
+			"dumps": ["dumptags"],
+			"outputs": ["kubejs/generation_scripts/electrified/insulated_scan.csv"],
+			"apply": "/reload (item tag creativeengineering:insulated); rebuild Creative Engineering before a release"
 		},
 		{
 			"id": "loot_breakdown",
@@ -507,6 +515,15 @@
 			"apply": "/reload (Immersive Paintings re-reads its datapack paintings)"
 		},
 		{
+			"id": "dish_values",
+			"script": "tools/gen_dish_values.py",
+			"groups": ["food"],
+			"dumps": ["dumpfood", "dumptags item"],
+			"outputs": ["kubejs/generation_scripts/food/food_tuning.json", "kubejs/generation_scripts/food/dish_values.csv"],
+			"apply": "run comfort_nourishment next (its lengths follow the new hunger), then restart the game (FoodProperties are startup data)",
+			"highlight": ["note: "]
+		},
+		{
 			"id": "comfort_nourishment",
 			"script": "tools/gen_comfort_nourishment.py",
 			"groups": ["food"],
@@ -584,19 +601,26 @@
 			"apply": "F3+T, then rejoin the world (JEI reads the tabs when it starts)"
 		},
 		{
+			"id": "jei_mod_homes",
+			"script": "tools/gen_jei_mod_homes.py",
+			"groups": ["jei"],
+			"outputs": ["kubejs/startup_scripts/jei/mod_homes.js"],
+			"apply": "restart (startup script)"
+		},
+		{
 			"id": "jei_order_report",
 			"script": "tools/jei_order_report.py",
 			"groups": ["reports", "jei"],
 			"outputs": ["feature_writeup/jei_order_catalog.md"],
 			"warnExit": [2],
-			"apply": "report only (reads kubejs/exported/jei_order.json, written at JEI start with creativecommon-common.toml [jei] orderReport = true; exit 2 = skipped, no report yet)"
+			"apply": "report only (reads kubejs/exported/jei_order.json, written at JEI start with creativecompat-common.toml [jei] orderReport = true; exit 2 = skipped, no report yet)"
 		},
 		{
 			"id": "item_physics_audit",
 			"script": "tools/item_physics_audit.py",
 			"groups": ["reports", "physics"],
 			"dumps": ["dumpitemsbymod", "dumptags", "dumpgear", "dumpphysics"],
-			"outputs": ["kubejs/data/creativecompat/tags/items/physics/family/", "kubejs/data/creativecompat/tags/items/physics/lava_sinks.json", "feature_writeup/item_physics_leftovers.csv", "feature_writeup/item_physics_audit.md", "kubejs/generation_scripts/physics/item_physics_families.json"],
+			"outputs": ["kubejs/data/creativeatmosphere/tags/items/physics/family/", "kubejs/data/creativeatmosphere/tags/items/physics/lava_sinks.json", "feature_writeup/item_physics_leftovers.csv", "feature_writeup/item_physics_audit.md", "kubejs/generation_scripts/physics/item_physics_families.json"],
 			"apply": "/reload (the family tags are in the pack folder); :creativeCompat: rebuild and install for the jar copy (item_physics.md 9.5, 9.7)"
 		},
 		{
@@ -653,6 +677,12 @@
 			"groups": ["food"],
 			"outputs": ["development/creativeFlesh/src/main/resources/cfoverlay/flesh_that_hates/data/flesh_that_hates/loot_tables/entities"],
 			"apply": "a Creative Flesh rebuild, install and restart (Flesh That Hates mob loot from feature_writeup/flesh_that_hates/flesh_loot.csv, creative_flesh.md 9)"
+		}, {
+			"id": "cat_gifts",
+			"script": "tools/gen_cat_gifts.py",
+			"groups": ["loot"],
+			"outputs": ["kubejs/data/minecraft/loot_tables/gameplay/cat_morning_gift.json", "kubejs/data/creativecompat/loot_tables/gameplay", "kubejs/data/creativecompat/tags/worldgen/biome/cat_gift"],
+			"apply": "/reload (cat morning gifts by biome, cat_gifts/audit.md)"
 		}
 	]
 }

@@ -32,6 +32,19 @@ R.bulk('remove', [
 	[{ id: 'vintageimprovements:coiling/cast_iron_wire' }, e],
 	[{ id: 'vintageimprovements:coiling/cast_iron_rod' }, e],
 	[{ id: 'vintageimprovements:pressurizing/sulfur_trioxide' }, e],
+	// Create: Dreams & Desires' visor helmet is a removed item (CS-131, mod-integration #168)
+	[{ id: 'create_dd:crafting/equipment/visor_helmet' }, e],
+	// output is a removed item (/recipescan, SQ-FCB-01)
+	[{ id: 'create_compressed:crushed_raw_osmium_pile' }, e],
+	[{ id: 'create_compressed:crushed_raw_platinum_pile' }, e],
+	[{ id: 'create_compressed:crushed_raw_quicksilver_pile' }, e],
+	[{ id: 'create_compressed:crushed_raw_tin_pile' }, e],
+	[{ id: 'create_things_and_misc:brass_knife_craft' }, e],
+	[{ id: 'davebuildingmod:rec_steel_block' }, e],
+	[{ id: 'davebuildingmod:rec_steel_ingot' }, e],
+	[{ id: 'cb_microblock:microblock' }, e],
+	// netherite sheets come only from Vintage Improvements' hammering (three blows)
+	[{ id: 'minecraft:pressing/netherite_sheet' }, e],
 ]);
 
 console.log('dead recipe removal finished')

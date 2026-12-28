@@ -4,6 +4,8 @@
 pace 1
 
 ## SQ-PWG-43 | rerun at X 1340 Z 1700, B9 read for 60 x 5 ticks (pwgr1: generated=1 for all 20 reads): servo part only at 40 V: 0.5 V step moves about 4 RPM then idle current 0.63 A; fix B9
+@family server/blocks/tech
+@feature power_grid
 > forceload add 1330 1690 1355 1710
 sleep 4
 > zpwg3 place 1343 -60 1700 powergrid:servo facing=east

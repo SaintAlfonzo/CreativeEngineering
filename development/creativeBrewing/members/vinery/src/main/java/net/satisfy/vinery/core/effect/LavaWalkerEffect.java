@@ -30,7 +30,9 @@ public class LavaWalkerEffect extends MobEffect {
             Vec3 movement = pLivingEntity.getDeltaMovement();
             Vec3 futurePos = pos.add(movement);
             BlockPos onPos = pLivingEntity.getOnPos();
-            BlockPos futureBlockPos = new BlockPos((int) futurePos.x, (int) futurePos.y, (int) futurePos.z);
+            // Pack fix (food-tuning #75, SQ-RPI-110): floor, not an int cast. The cast rounds toward zero, so below y 0 (and
+            // at negative x or z) it looked one block too high and a walker falling onto lava was never slowed there.
+            BlockPos futureBlockPos = new BlockPos(futurePos);
             if (pLivingEntity.isInLava()) {
                 pLivingEntity.setDeltaMovement(movement.add(0, 0.1, 0));
             } else if (pLivingEntity.level.getFluidState(onPos).is(FluidTags.LAVA)) {

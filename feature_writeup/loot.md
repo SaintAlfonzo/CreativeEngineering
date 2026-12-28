@@ -6,28 +6,6 @@ offline sim but are untested in game)
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=6924b0e3ff8a -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 15 open TODO rows (Planned 10, In Progress 2, Testing 3), 2 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `loot/lootr #1` | Planned | S P | Missed Lootr chests and fixed-loot chests |
-| `loot/tables #1` | Planned | S P T | Comprehensive loot table system |
-| `loot/tables #3` | Planned | S P T | Chalk frequency |
-| `loot/tables #4` | Planned | S P T | Crates and sacks |
-| `loot/tables #5` | Planned | S P T | Cans in loot |
-| `loot/tables #6` | Planned | S P | MCA items in village houses |
-| `loot/tables #11` | Planned | S P | Enchanted book tiers in loot |
-| `loot/tables #14` | Planned | S P | Seed, crate and raw food loot by biome |
-| `loot/tables #17` | Planned | S P | Remove Exposure filters from chest loot except specific places |
-| `loot/tables #19` | Planned | S P | Gun loot: lower the note rate, full guns, more ammo |
-| `loot/lootjs-layer #1` | In Progress | S P | LootJS-only scripts |
-| `loot/lootjs-layer #2` | In Progress | none | Legacy loot dump |
-| `loot-tables #3` | Testing | SQ-CBA-03 SQ-CBO-32 | Creative Loot ban warns on every boot when the banned mod is absent (PneumaticCraft, Lightman's) |
-| `loot/tables #7` | Testing | S P | Coins and PneumaticCraft loot |
-| `loot/tables #18` | Testing | S+ P | Remove Lexica Botania from loot |
-<!-- generated:status_index end open_work -->
-
 The pack has about 12,400 loot tables, but only 384 matter for chest loot. The rest are block drops (11,682)
 and mob drops (242), which nothing here touches. Chest loot is edited by one framework with two stages, both
 rebuilt by `/reload`:
@@ -548,6 +526,16 @@ by more than 2% (or loose + crates don't add up to the old loose share in pools 
 table still has goldenfood's book, a restored pool or alias is missing, or a tag rule has no members. It reads the
 two mod configs from disk, so a switched-on config shows up as an alarm there too.
 
+### 3.9 Traps when changing the scripts or tools
+
+- `global.LOOT` and `global.lootTuning` live in server scripts: `global` is shared with startup scripts, but `/reload`
+  doesn't re-run those.
+- A `/dumploot` export holds tables as loaded (datapacks and code pools), not what global loot modifiers add.
+- The catalog walk (`loot_breakdown.py`) limits jigsaw expansion to the structure's `size` (otherwise a house with a
+  street jigsaw reaches the whole village), hardcodes vanilla start pools and reads Philip's Ruins' JSON leniently
+  (it has `//` comments). Its template scan is cached in `tools/.cache/template_scan.json`.
+- The generator reads Armor Trims' modifier `chance` as an integer percent.
+
 ## 4. Limits and decisions
 
 ### 4.1 Decisions
@@ -713,8 +701,8 @@ Revert every temporary edit and `/reload` afterwards.
 - [x] **LT-01 Pre-roll runs:** launch or `/reload` -> `logs/kubejs/server.log` has
   `[loot-tuning] 3 rules -> rewrote 7 tables (36 entries removed, 7 pools reweighted, 0 via conditions)`.
   PASSED 2026-09-27 (12:00:42 log).
-- [ ] **LT-02 Status command:** `/loottuning` -> "active, slack=redistribute, 4 rules (2 bans)", a pre-roll line
-  with 204 tables rewritten and 58 boosted, "packed: 16 pairs, rate 0.1, 1 boosts -> 99 loose entries split into 146
+- [ ] **LT-02 Status command:** `/loottuning` -> "active, slack=redistribute, 6 rules", a pre-roll line
+  with 202 tables rewritten and 68 boosted, "packed: 16 pairs, rate 0.1, 1 boosts -> 99 loose entries split into 146
   crate entries, 6 skipped", "added: 0 companions, 0 items, 0 pools, 8 restored injections, 16 tables reverted to
   vanilla, 12 aliases", a post-roll line ending "0 tuned items are post-roll only", a bans line, the two tag rules
   (chalk 17, golden food 25), and no ALARM lines.
@@ -730,7 +718,7 @@ Revert every temporary edit and `/reload` afterwards.
   70 -> 175 with chalk weights kept (33% -> 17%), `dungeon_chalk_loot` chalk weights halved with empty 60 -> 75,
   `desert_pyramid_chalk_loot` empty 70 -> 181; the 4 PNC tables are a single `minecraft:empty` entry. The only
   untuned entry in these pools is their own `empty`, so `redistribute` fed it.
-- [ ] **LT-07 Item remove:** add `"remove": true` to `minecraft:bread`, `/reload` -> log shows 5 rules and more
+- [ ] **LT-07 Item remove:** add `"remove": true` to `minecraft:bread`, `/reload` -> log shows 6 rules and more
   tables; `/loot give @s loot minecraft:chests/village/village_plains_house` 20x -> never bread, chests not emptier.
 - [ ] **LT-08 Pattern with except on injected items:** add `"@quark": {"remove": true, "except": ["quark:ancient_tome"]}`,
   `/reload` -> 30 rolls of `minecraft:chests/simple_dungeon` show ancient tomes but never blank runes.
@@ -751,12 +739,12 @@ Revert every temporary edit and `/reload` afterwards.
   `/dumploot` shows no coal coke entry in that table (it's in scope since finding 2's fix).
 
 - [ ] **LT-14 Framework loads:** launch or `/reload` -> `logs/kubejs/server.log` has
-  `[loot-tuning] 4 rules -> rewrote 204 tables (36 entries removed, 59 pools reweighted, 0 via conditions, 58 boosted
-  entries; packed 99 loose entries into 146 crate entries; 0 companions, 0 items + 0 pools added, 8 injections
-  restored, 16 reverted to vanilla, 11 aliases)` (2026-10-03 sim: 128 tables, 94 entries into 137 crate entries; what `node tools/loot_tuning_sim.js` prints), no `!!!` banner, no
+  `[loot-tuning] 6 rules -> rewrote 202 tables (42 entries removed, 111 pools reweighted, 0 via conditions, 68 boosted
+  entries; packed 358 loose entries into 410 crate entries; 0 companions, 54 items + 38 pools added, 0 injections
+  restored, 0 reverted to vanilla, 11 aliases)` (2026-12-09 scratch server; 187 tables on 2026-12-02 to 2026-12-04; the table count follows the installed mods) (2026-10-03 sim: 128 tables, 94 entries into 137 crate entries; what `node tools/loot_tuning_sim.js` prints), no `!!!` banner, no
   "tag rules resolved from the registry" warning, and `kubejs/exported/loot_runtime_additions.json` is fresh.
 - [ ] **LT-15 Chalk tag:** `/kubejs hand` on a chalk box and on red chalk -> both list `creativeloot:loot/chalk`.
-  `/dumploot`, then `chalk.json` -> `village_chalk_loot` etc. show the halved chalk weights, same as LT-06.
+  `/dumploot`, then `chalk.json` -> `village_chalk_loot` etc. show the halved chalk weights, same as LT-06. *2026-12-04 scratch server (r1204, SQ-W3G-10): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **LT-16 Packed food split, in the export:** `/dumploot`, then in `minecraft.json` ->
   `chests/village/village_plains_house` has potato 353, potato crate 101, potato crate x2 51, apple 353, apple crate
   152 (crates are 30% of each loose item's old share; bread, emerald and the rest keep their odds);
@@ -773,7 +761,7 @@ Revert every temporary edit and `/reload` afterwards.
   `[loot] BANNED item lightmanscurrency:coin_copper rolled in chest loot lightmanscurrency:loot_addons/chest/tier1`
   (that table is the coin source, so here the alarm is expected; it proves the post-roll path).
 - [ ] **LT-20 Tuning a packed item:** add `"farmersdelight:potato_crate": {"remove": true}` to `loot_config.json`
-  items, `/reload` -> LT-14's line shows 5 rules; `/dumploot` -> no potato crates anywhere, and the village plains
+  items, `/reload` -> LT-14's line shows 6 rules; `/dumploot` -> no potato crates anywhere, and the village plains
   house potato entry is back to its full weight (a removed packed item switches its split off). Revert.
 - [ ] **LT-21 goldenfood reverted, injections back:** `/dumploot`, then in `minecraft.json` -> none of the 16
   `chests/village/*` tables has goldenfood's `{Enchantments:[{id:"goldenfood:gf_enchantment"...` book (no `gf_enchantment` anywhere);
@@ -785,10 +773,10 @@ Revert every temporary edit and `/reload` afterwards.
   The igloo still gives exactly one golden apple.
 - [ ] **LT-23 Golden Food book gone:** `/dumploot` -> `grep gf_enchantment kubejs/exported/loot_tables/*.json` finds
   nothing; 20 rolls of `minecraft:chests/simple_dungeon` and a few village tables never give the book.
-  `node tools/loot_tuning_sim.js` prints "the Golden Food book is in 0 tables".
+  `node tools/loot_tuning_sim.js` prints "the Golden Food book is in 0 tables". *2026-12-04 scratch server (r1204, SQ-W3G-10): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **LT-25 Aliases fill empty containers:** `/loot give @s loot terralith:village/desert/fisherman` -> fisher loot;
   `/loot give @s loot terralith:underground/giant_bee_hive` -> honeycomb / honey. In a fresh Terralith desert village,
-  the fisherman house chest isn't empty.
+  the fisherman house chest isn't empty. *2026-12-04 scratch server (r1204, SQ-W3G-10): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **LT-26 Table-scoped boost:** in `07_rules.js` add `L.frequency(i.emerald, 3, { tables: /village/ })`,
   `/reload`, `/dumploot` -> emerald's share triples in village tables and is unchanged in non-village tables that
   have it (e.g. `chests/jungle_temple`). Revert.

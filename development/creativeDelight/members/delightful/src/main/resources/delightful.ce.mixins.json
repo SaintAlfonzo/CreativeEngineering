@@ -4,7 +4,9 @@
   "package": "com.SaintAlfonzo.creativedelight.delightful.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-    "DelightfulInitMixin"
+    "ChunkwichRemovedMixin",
+    "DelightfulInitMixin",
+    "MiniFruitUseMixin"
   ],
   "client": [],
   "server": [],

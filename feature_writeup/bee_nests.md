@@ -5,15 +5,6 @@ Where wild bee nests generate, how often, and a tuning file that gives nests to 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=7d9c6acb5ce7 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `mobs/bees #3` | Testing | S+ P T | Honeycomb shearing yield |
-| `worldgen/bee-nests #1` | Testing | S+ P T | Bee nest tuning with starter rules |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Investigation: every nest source per biome (section 2, [bee_nests_by_biome.md](bee_nests_by_biome.md)) | DONE 2026-10-10 |
@@ -197,8 +188,8 @@ Brief: [briefs/mobs_bees.md](briefs/mobs_bees.md). Built so far: honeycomb shear
 
 Install the jar first (section 0). Use a new world or unexplored terrain.
 
-- [ ] **BN-01 load:** rejoin -> log has `[bee-nests] N chance/scale rules ..., M bee-tree features` and, at world
-  load, `[bee-nests] P rule/biome pairs checked; R rules, B biomes tuned` with no `problems`.
+- [x] **BN-01 load:** rejoin -> log has `[bee-nests] N chance/scale rules ..., M bee-tree features` and, at world
+  load, `[bee-nests] P rule/biome pairs checked; R rules, B biomes tuned` with no `problems`. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-13).*
 - [ ] **BN-02 counters:** `/dumpbeenests reset`, fly through new terrain for a minute, `/dumpbeenests` -> chat line
   with non-zero chunks/trees; `kubejs/exported/bee_nests.json` lists the biomes you flew over.
 - [ ] **BN-03 missing biome gets nests:** in a tuned biome that had none (Birch Forest, Dark Forest, Taiga) ->
@@ -232,7 +223,7 @@ Install the jar first (section 0). Use a new world or unexplored terrain.
   `bee_nests.js`; `bee_nests_baseline.json` stays home (dev-only in `KUBEJS_CLASSES`). Single player with the staged
   files: `6 rules, 44 biomes tuned`, 2 bee-tree features, no errors. Only new chunks change. BN-01 to BN-10 pending.
 - 2026-10-14: pack 1.0.5 was never deployed; everything above that was staged for it ships in pack **1.0.6** (STAGED
-  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plan_1.0.6.md)), unchanged.
+  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)), unchanged.
 - 2026-10-24: planned from the scratchpad: honeycomb shearing yield (`mobs/bees #3`). No code changed.
 
 ## 9. Starter rules

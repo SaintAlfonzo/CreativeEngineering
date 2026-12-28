@@ -34,7 +34,8 @@
                       0
                     ],
                     "blocks": [
-                      "minecraft:grass_block"
+                      "minecraft:grass_block",
+                      "minecraft:mud"
                     ],
                     "type": "minecraft:matching_blocks"
                   },

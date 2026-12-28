@@ -1,6 +1,8 @@
 pace 1
 
 ## SQ-HH-1500 | `[zhh5] hand id=minecraft:air` and `[zhh5] done`; `[zq]` command regis
+@family server/blocks/farming
+@feature hearth_and_harvest
 > forceload add 470 470 620 620
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
@@ -11,11 +13,15 @@ look UNPARSED CMD: tools/scratch_query/zq_probe.js ;; hh_gear_probe.js ;; srv/ku
 look `[zhh5] hand id=minecraft:air` and `[zhh5] done`; `[zq]` command registered; no script error for either probe
 
 ## SQ-HH-1501 | one shaped recipe, count 2, `minecraft:iron_nugget`; max stack 16, max
+@family server/blocks/food
+@feature hearth_and_harvest
 > zq makes hearthandharvest:horseshoe
 > zq item hearthandharvest:horseshoe
 look one shaped recipe, count 2, `minecraft:iron_nugget`; max stack 16, max damage 0
 
 ## SQ-HH-1502 | `shod=true`; `speed` = `speedBase` x 1.25 (+/- 0.0001); mods holds `Ho
+@family server/player/farming
+@feature hearth_and_harvest
 > summon minecraft:horse 480 -60 480 {Tame:1b,NoAI:1b,Tags:["zh1"]}
 > pbot hold G hearthandharvest:horseshoe 1
 > zhh5 interact G zh1
@@ -24,6 +30,8 @@ look one shaped recipe, count 2, `minecraft:iron_nugget`; max stack 16, max dama
 look `shod=true`; `speed` = `speedBase` x 1.25 (+/- 0.0001); mods holds `Horseshoe=0.25`; `effects` holds `effect.minecraft.fire_resistance`; hand empty (HNH-20)
 
 ## SQ-HH-1503 | `shod=false`; hand count 1 (untamed refuses)
+@family server/player/farming
+@feature hearth_and_harvest
 > summon minecraft:horse 484 -60 480 {NoAI:1b,Tags:["zh2"]}
 > pbot hold G hearthandharvest:horseshoe 1
 > zhh5 interact G zh2
@@ -32,18 +40,24 @@ look `shod=true`; `speed` = `speedBase` x 1.25 (+/- 0.0001); mods holds `Horsesh
 look `shod=false`; hand count 1 (untamed refuses)
 
 ## SQ-HH-1504 | `effects` holds fire resistance both times with duration near 40 (re-a
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zhh5 horse zh1
 sleep 5
 > zhh5 horse zh1
 look `effects` holds fire resistance both times with duration near 40 (re-applied, not running out)
 
 ## SQ-HH-1505 | zh1 `accepted=false`, health unchanged both times; zh2 `accepted=true`
+@family server/blocks/farming
+@feature hearth_and_harvest
 > zhh5 hurt zh1 cactus
 > zhh5 hurt zh1 berry
 > zhh5 hurt zh2 cactus
 look zh1 `accepted=false`, health unchanged both times; zh2 `accepted=true`, health down 1
 
 ## SQ-HH-1506 | on soul sand mods holds `Horseshoe grip`, value about 1.5 (1 / 0.4 - 1
+@family server/blocks/mobs
+@feature hearth_and_harvest
 > setblock 480 -61 480 minecraft:soul_sand
 sleep 2
 > zhh5 horse zh1
@@ -53,6 +67,8 @@ sleep 2
 look on soul sand mods holds `Horseshoe grip`, value about 1.5 (1 / 0.4 - 1); on grass it is gone, `Horseshoe=0.25` stays
 
 ## SQ-HH-1507 | `shod=false`; mods empty; `speed` = `speedBase`; offer = 2 before re-s
+@family server/player/farming
+@feature hearth_and_harvest
 > pbot hold G hearthandharvest:horseshoe 1
 > zhh5 sneak G on
 > zhh5 interact G zh1

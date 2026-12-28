@@ -2,18 +2,9 @@
 
 The pop-ups in the top-right corner. Tutorial and advancement toasts are dropped for every player by one client
 mixin, driven by two CEConfig switches. Every other toast is left alone. Test prefix `TO-`. Tracked in
-[TODO](todo/TODO.md) `ui/toasts #1` and `#2`.
+[TODO](todo/todo.csv) `ui/toasts #1` and `#2`.
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=41bc67ae68ff -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `ui/toasts #1` | Testing | C P | Disable tutorial toasts |
-| `ui/toasts #2` | Testing | C P | Advancement toasts |
-<!-- generated:status_index end open_work -->
 
 | Part | Status |
 |---|---|

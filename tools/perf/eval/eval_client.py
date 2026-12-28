@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Throwaway client for the pack performance evaluation (feature_writeup/perf.md section 10).
 
-    python3 eval_client.py setup GAME_DIR [WORLD_DIR]   mods hard-linked, kubejs/config/resourcepacks copied, the user's
+    python3 eval_client.py setup GAME_DIR [WORLD_DIR]   mods hard-linked (own jars copied), kubejs/config/resourcepacks copied, the user's
                                                          options.txt windowed / uncapped / no pause on lost focus,
                                                          the two scratch scripts, WORLD_DIR copied to saves/PerfEval
     python3 eval_client.py launch GAME_DIR [nodebuglog] [server=HOST:PORT] [ownsrv=PID]
@@ -21,7 +21,9 @@ import sys
 
 INST = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 sys.path.insert(0, os.path.join(INST, "tools/item_repro"))
+sys.path.insert(0, os.path.join(INST, "tools/scratch_query"))
 import launch_client  # noqa: E402
+import qpin  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -33,19 +35,23 @@ def setup(game, world=None):
 	os.makedirs(mods)
 	for j in os.listdir(os.path.join(INST, "mods")):
 		if j.endswith(".jar"):
-			os.link(os.path.join(INST, "mods", j), os.path.join(mods, j))
+			src = os.path.join(INST, "mods", j)
+			# own jars are real copies: a build installed meanwhile must not change the jars under a running client
+			(shutil.copy2 if qpin.own_info(src) else os.link)(src, os.path.join(mods, j))
 	for d in ("kubejs", "config", "defaultconfigs", "resourcepacks"):
 		shutil.rmtree(os.path.join(game, d), ignore_errors=True)
 		shutil.copytree(os.path.join(INST, d), os.path.join(game, d), symlinks=True)
 	for d in os.listdir(INST):
-		if d.endswith("_upstream"):
+		if d.endswith("_upstream") or d == "upstream":
 			dst = os.path.join(game, d)
 			if not os.path.exists(dst):
 				os.symlink(os.path.join(INST, d), dst)
 	opts = []
 	for line in open(os.path.join(INST, "options.txt")):
 		k = line.split(":", 1)[0]
-		line = {"fullscreen": "fullscreen:false\n", "maxFps": "maxFps:260\n",
+		# fullscreen so the mouse is captured (owner ruling O1); CE_CLIENT_FULLSCREEN=0 for a window
+		fs = "false" if os.environ.get("CE_CLIENT_FULLSCREEN", "1") == "0" else "true"
+		line = {"fullscreen": "fullscreen:%s\n" % fs, "maxFps": "maxFps:260\n",
 				"pauseOnLostFocus": "pauseOnLostFocus:false\n"}.get(k, line)
 		opts.append(line)
 	open(os.path.join(game, "options.txt"), "w").writelines(opts)
@@ -79,7 +85,7 @@ def start_xvfb(game):
 	return x, ":" + num.decode()
 
 
-def launch(game, nodebuglog=False, maxage="60m", maxsize="1g", server=None, ownsrv=None, display="real"):
+def launch(game, nodebuglog=False, maxage="60m", maxsize="1g", server=None, ownsrv=None, display="real", xmx=None):
 	live = subprocess.run(["bash", os.path.join(INST, "tools/scratch_query/game_jvms.sh")],
 						  capture_output=True, text=True).stdout.strip()
 	# ownsrv=PID: the caller's own scratch server for a row that needs a server and a client (server first)
@@ -95,8 +101,10 @@ def launch(game, nodebuglog=False, maxage="60m", maxsize="1g", server=None, owns
 		host, _, port = server.rpartition(":")
 		extra = ["--server", host, "--port", port]
 	args = launch_client.build_args(game, extra=extra, jvm_extra=jvm, username="PerfEval")
-	args = [a if not a.startswith("-Xmx") else next(x for x in launch_client.logged_args() if x.startswith("-Xmx"))
-			for a in args]
+	# xmx (or env CE_CLIENT_XMX, e.g. 4G): a heap for this launch; default the owner's last logged one, so perf evals compare
+	xmx = xmx or os.environ.get("CE_CLIENT_XMX")
+	heap = "-Xmx" + xmx if xmx else next(x for x in launch_client.logged_args() if x.startswith("-Xmx"))
+	args = [heap if a.startswith("-Xmx") else a for a in args]
 	if nodebuglog:
 		args = [a for a in args if not (a.startswith("-Dlog4j.configurationFile=") and a.endswith("-debug.xml"))]
 	env = dict(os.environ, DISPLAY=os.environ.get("DISPLAY", ":1"))

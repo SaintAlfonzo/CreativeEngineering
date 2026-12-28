@@ -1,9 +1,10 @@
 # Create: Power Grid: overlap, port and integration report
 
-Investigation written 2026-11-12. **Nothing built**, and adding the mod at all is speculative (owner, 2026-11-12). The jar is
+Investigation written 2026-11-12. **Ported since** as `development/backportedPowerGrid`; the jar is in `mods/` for
+development testing. Whether the pack ships it is still speculative (owner, 2026-11-12). The upstream jar is
 `powergrid-mc1.20.1-0.6.2.jar` (Create: Power Grid 0.6.2, mod id `powergrid`, by patryk3211, Da-Negy, rvndm and casvara),
 unpacked to `DecompiledMods/powergrid-mc1.20.1-0.6.2/` (data and classes; the jar itself was deleted after unpacking).
-It is built for **MC 1.20.1, Forge 47, Create 6.0.7 and Architectury 9**, so a **port to 1.19.2 / Create 0.5.1.i is required**.
+It is built for **MC 1.20.1, Forge 47, Create 6.0.7 and Architectury 9**, so a **port to 1.19.2 / Create 0.5.1.i was required**.
 License **Apache-2.0** (mods.toml; the jar has no LICENSE or NOTICE file, but the GitHub repo has one). Apache-2.0
 code can go into a GPLv3 project, so a **fork is allowed**. The source is public at
 github.com/patryk3211/PowerGrid; branches exist for 1.20.1 and 1.21.1 only, with no 1.19.2 or Create 0.5 line, so a port
@@ -20,18 +21,6 @@ asks for it by name. Upstream bugs are fixed.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=bfd870a076bf -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Planned 4, Testing 1), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `hearth-and-harvest #4` | Planned | C | Power Grid: measure and answer decision D14 |
-| `hearth-and-harvest #5` | Planned | S C | Power Grid: replace the removed Create copper nugget in the circuit component tag |
-| `hearth-and-harvest #6` | Planned | C P | Power Grid: owner hand tests (P11 list) |
-| `largecontent/mod-additions #77` | Planned | none | Cold Sweat: add or integrate? |
-| `largecontent/mod-additions #78` | Testing | S+ P | Power Grid: wire block does not drop when the block under it breaks, and cannot be broken by hand |
-<!-- generated:status_index end open_work -->
-
 | Part | Where | Status |
 |---|---|---|
 | Inventory: 77 blocks, 57 items (incl. 8 `incomplete_*`), 1 fluid (Blazing Acid), 5 entities (4 wire kinds + zap projectile), 6 damage types, 116 recipe files (3 own types), 74 block loot tables, 28 tag files, 96 advancements, 2 datapack registries (`wire_types`, `component_items`), solar biome overrides, 20 mixins | 1, 3 | reference, from the decompile |
@@ -40,15 +29,15 @@ asks for it by name. Upstream bugs are fixed.
 | Port 1.20.1 / Create 6 to 1.19.2 / Create 0.5.1.i | 3.6 | change list; the solver core ports almost as-is, the device and client layers are the bulk |
 | Overlap | 2 | 45 rows; wires, motors, capacitor, multimeter, integrated circuit, CRT, zinc sheet are direct clashes |
 | Upstream issues | 3.5 | 4 noted (no log evidence: never loaded in this pack) |
-| Fold-in | 4 | 22 steps |
+| Port and fold-in | 4 | ported; progress in the execution plan and section 9, open work in `hearth-and-harvest #4` to `#6` |
 | Decisions | 5 | D1 to D14 answered 2026-11-12 except D14 (measure); 15 holes H1 to H15 |
 | Tests | 8 | PWG-01 to PWG-44 drafted |
-| Execution plan | [plan_power_grid.md](plan_power_grid.md) | phases P0 to P11, 2026-11-13 |
+| Execution plan | [plan_power_grid.md](old_plans_need_execute/plan_power_grid.md) | phases P0 to P11, 2026-11-13 |
 
 - **Dependencies:** Create 6.0.7 (pack: 0.5.1.i), Architectury 9.2.14+ (pack: 6.6.92), jar-in-jar EJML 0.44 (dense,
   sparse, core, simple) and MixinExtras 0.3.5. Optional compat: CC: Tweaked (installed), Cold Sweat, TFMG (not installed),
   JEI (installed), REI, Farmer's Delight (installed: Cooking Pot and Skillet mixins let PG heaters heat them).
-- **Pack references:** none. No script, doc or tool mentions `powergrid`; no in-tree mod registers FE storage.
+- **Pack references (at report time):** none. No script, doc or tool mentions `powergrid`; no in-tree mod registers FE storage.
 - **Native solver:** `NativeMNA` loads `powergridNative7` (`.so`/`.dll`) into `.pg-native/` in the game folder.
   This jar **ships no binary**; the source has a `native/` C++ project. Without the binary PG falls back to the Java
   solver. A port should drop the native path (D4).
@@ -529,7 +518,7 @@ other mods starts**. A config switch then picks the electricity mode:
 | File | Role |
 |---|---|
 | `development/backportedPowerGrid/` | the fork (mod id `powergrid`), Apache-2.0 upstream files with `NOTICE-upstream-Apache.txt` (the port notice, then the Apache 2.0 text; was `NOTICE` and `LICENSE` until 2026-11-17), our changes GPL-3.0-only (`LICENSE.txt`) |
-| [plan_power_grid.md](plan_power_grid.md) | execution plan per port phase, P0 to P11 (written 2026-11-13) |
+| [plan_power_grid.md](old_plans_need_execute/plan_power_grid.md) | execution plan per port phase, P0 to P11 (written 2026-11-13) |
 | `kubejs/server_scripts/` Engineering tree, `power_grid.js` | recipe swaps and removals through `global.NCH` |
 | Creative Common `_lib/item_dict.js`, `removed_items.js` | PG ids, removed PG duplicates |
 | `configs_edited/server_config/powergrid-server.toml` | balanced FE rates, thermal options |
@@ -591,13 +580,14 @@ other mods starts**. A config switch then picks the electricity mode:
 - [ ] **PWG-42:** Etch and fill a board (Blazing Acid, sequenced assembly, Mechanical Arm) -> the board's circuit behaves as designed in the solver
 - [ ] **PWG-43:** Boost a Portable Drill with an Integrated Circuit -> faster, double power draw, uses count down
 - [ ] **PWG-44:** Ceiling tiles (lamp, solar, wire, junction), string lights with dye pattern, Copper Plating -> place, connect and light as upstream
+- [ ] **PWG-45:** Join a server without Power Grid from a client that has it, and the other way round -> the join is refused with Forge's mod list screen; no crash (CQ-PWG-70, `testing/matrix_specs/pwg_presence.json`; PORT_NOTES.md 27)
 
 ### 8.1 Owner hand list (P11, written 2026-11-13)
 
 Everything below is what the scratch runs cannot do: hand steps, a real player, or a dedicated server and a client
 at the same time. The automatable parts of these rows (client boots, models, renderers, ponder scenes, JEI tabs) are
 run by the scratch runner (scratch_run_2026-11-13.md section 9, boot C1); their results are in that run log.
-Full row text: [scratch_queue.md](testing/scratch_queue.md), section "SQ-PWG Power Grid port".
+Full row text: `scratch_queue.md` (removed 2026-12-01), section "SQ-PWG Power Grid port".
 
 **Setup (one session covers all):** dedicated scratch server and the owner's client, both with
 `backportedPowerGrid-0.6.2-ce-19.2-17.jar` (or the fix build the run log names) **in the scratch copies only, never in
@@ -632,6 +622,9 @@ the scratch queue row by row (the owner's run notes) and the keep / drop / merge
 
 ## 9. History
 
+- 2026-12-26: status lines at the top corrected: the port exists and is installed for development testing.
+- 2026-12-25: a client with Power Grid on a server without it crashed in Create's placement helper (CQ-PWG-69); the channel `powergrid:presence` now makes Forge refuse such a join (PWG-45).
+- 2026-12-02: Cold Sweat integration report written ([cold_sweat.md](cold_sweat.md), D14 covers restoring this port's Cold Sweat compat).
 - 2026-11-14: P11 fixes (plan_bugfix_1114.md 8, PORT_NOTES.md 25), gate jar `-18` (sha1 e2163c7f573f, `jar_archive/pwg_gate/` only): B36 ceiling tile drops both, B37 connector support (was B35), B38 servo full window (extends B9). Compared with the upstream 0.6.2 source: arm loose parts (#83), thyratron latch (#84) and solar re-attach (#87) match upstream, display board speed (#86) is Create; rows rewritten. Acid with rotten flesh (#82) is a pack script (`kubejs/server_scripts/other/power_grid.js`). Rows: SQ-PWG-06, -43, -80, -80b, -82, -91, -97, -54r, CQ-PWG-66.
 - 2026-11-13: P11 preparation: owner hand list (section 8.1, 17 items over 25 CQ-PWG rows); regression plan in [scratch_run_2026-11-13.md](testing/scratch_run_2026-11-13.md) section 9 (batches `tools/scratch_query/batches/r1113pwg/`); keep / drop / merge scaffolding, H7 method and D14 inputs in [energy_advanced.md](energy_advanced.md) section 8. SQ-PWG-63 (module in slot 3) is not a port fault: Create 0.5.1's value box handler replays every fake-player click as a block-center hit; probe changed, the slot check is owner item 12.
 - 2026-11-13: port phase P10 (decor) done; **the port is complete** (plan_power_grid.md P10, PORT_NOTES.md 24): copper plating with its slab and stairs (connected textures; no oxidation upstream), the ceiling tile and its four attachments (lamp, connector, junction, solar; placement helper, wrench removal), the string light cord (item, entity, light blocks, the dye pattern recipe `crafting_special_string_light_cord`), the ponder scenes `ceiling_tile` and `wire/string_lights` and the Ceiling Tile Attachments tag (81 scenes, 5 tags). Every upstream id and recipe is in (78 blocks, 119 items, 116 recipes); all 32 recipe overrides are met (the circuit design table and solar panel bearing are craftable); `upstream/java` keeps only code that never ports (datagen, Flywheel 1.0 visuals, REI, TFMG, the 1.20 tab generator). Upstream bugs B30 to B34 fixed. Jar 0.6.2-ce-19.2-17 (`port_phase=10`), gate copy `jar_archive/pwg_gate/` (sha1 cbc2ddee), not in `mods/`; gate rows SQ-PWG-90 to -96, CQ-PWG-28, -29 (PWG-44; probe `tools/scratch_query/pwg_p10_probe.js`). SQ-PWG-67 answered: the circuit component tag loads 27 of 28 in the pack because the pack removes `create:copper_nugget` (fold-in point, section 4 item 8). Next: P11 (evaluation).
@@ -648,7 +641,7 @@ the scratch queue row by row (the owner's run notes) and the keep / drop / merge
 - 2026-11-13: port phase P2 (grid base) done (plan_power_grid.md): wires, connectors, cord, socket, creative sources and resistor, gauges, energy meter, thermometer, multimeter, wire cutters, debug item, `/powergrid`, world networks and client sync ported; jar 0.6.2-ce-19.2-03 (`port_phase=2`) registers 13 blocks, 21 items, 3 entities, 11 block entities, 2 menus, 11 recipes, 5 wire types, 11 mixins. D4: new **Overheated Component** block (every overheat turns the device into it: original state and data kept, crack overlay, goggles, drop chance `overheatedDropChance` 0.25, no item); H4: burnt wires vanish with no drop (upstream already did); H5: `clientMirror` off stops the per-tick state stream so clients see only the 100-tick full sync; `wire_types` is a reload listener plus a sync packet; damage sources are 1.19.2 `DamageSource`s with upstream message ids; H9 chunk handling recorded (PORT_NOTES.md section 12). Manifest: `custom_display` menu moved to P2 (gauges use it). No new upstream bug. Build clean, solver harness still passes. Scratch rows SQ-PWG-12 to -23, CQ-PWG-05 to -09 queued; perf rows SQ-PWG-01 to -05, -08, CQ-PWG-01 to -04 refreshed (probe `tools/scratch_query/pwg_grid_probe.js`).
 - 2026-11-13: port phase P1 (solver core) done (plan_power_grid.md): `electricity/sim` ported (63 files; Catnip `Pair` to Create's; `TransmissionLine` behind a new `ITransmissionLine` interface and the debug command behind a hook, so the core has no game types; `CSolver.SolverBackend.create` back); `circuits/thermal` and six game-side `sim` classes moved to P2. Upstream bug **B5** found and fixed (wires to ground ignored after the first solve). Offline harness `tools/test_power_grid_solver.sh`: plan's five circuits pass on the plain and the game network type, upstream's solver tests 75 pass, 6 known test-side failures listed; 1000-node ladder 0.1 ms per changed solve, 9 ms first solve; 32 x 32 mesh 3 ms (PORT_NOTES.md section 10). Jar 0.6.2-ce-19.2-02 (`port_phase=1`), still registers nothing; scratch row SQ-PWG-11 (solver inside the game class loader) queued.
 - 2026-11-13: port phase P0 done (plan_power_grid.md): fork at tag v0.6.2 (commit d681ac98, resources identical to the decompile) in `development/backportedPowerGrid`, common and forge trees merged with `@ExpectPlatform` inlined (D2), LICENSE / LICENSE.txt / NOTICE (B1, H12), configs ported (B3 commented, B4 comments added, new `clientMirror` switch for H5), phase manifest `phases.json` with the `PortPhase` constant and `tools/pg_phase_check.py` resource filter and recipe gate, native solver / REI / Cold Sweat / TFMG / advancements / damage-type data deleted. Build clean; the jar registers nothing. Scratch row SQ-PWG-09. Notes: `development/backportedPowerGrid/PORT_NOTES.md`.
-- 2026-11-13: execution plan written: [plan_power_grid.md](plan_power_grid.md), phases P0 to P11 covering the whole mod for evaluation (only the native solver, advancements, REI / Cold Sweat / TFMG compat, Flywheel 1.0 visuals, damage-type data and explosions left out); tests PWG-31 to -44 drafted for the content that had none.
+- 2026-11-13: execution plan written: [plan_power_grid.md](old_plans_need_execute/plan_power_grid.md), phases P0 to P11 covering the whole mod for evaluation (only the native solver, advancements, REI / Cold Sweat / TFMG compat, Flywheel 1.0 visuals, damage-type data and explosions left out); tests PWG-31 to -44 drafted for the content that had none.
 - 2026-11-13: owner answers to N1 to N8 recorded (5.5): FE-per-watt 0.1 for now, LV/MV/HV mapped from a bare PG port, internal FE buffers allowed through the converter, Dustrial Decor cardboard, basic-mode list dumped.
 - 2026-11-12: owner answers to H1 to H7 and H11 recorded (5.4), open points N1 to N8 (5.5); [energy_basic.md](energy_basic.md) and [energy_advanced.md](energy_advanced.md) created; scratch rows SQ-PWG / CQ-PWG added (held).
 - 2026-11-12: owner decisions D1 to D13 recorded (section 5.1), D14 deferred to measurement, 15 holes listed (5.3).

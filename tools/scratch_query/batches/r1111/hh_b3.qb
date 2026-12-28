@@ -1,6 +1,8 @@
 pace 1
 
 ## SQ-HH-320 | `Failed to place feature`; `Failed to place structure` or the command'
+@family server/blocks/worldgen
+@feature hearth_and_harvest
 # setup/shell: qrun.py toml OUT/srv/config/hearthandharvest-common.toml worldgen saltCaves false
 # setup/shell: qrun.py toml OUT/srv/config/hearthandharvest-common.toml worldgen cornMaze false
 > place feature hearthandharvest:salt_cave 4608 0 96

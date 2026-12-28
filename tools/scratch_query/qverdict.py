@@ -29,6 +29,7 @@ File: {"id", "title", "batch", "mode", "result" (qrun's), "verdict", "started", 
 "crash": null | {"reason", "evidence_dir", "files"}, "previous": [{"result", "verdict", "at", "batch"}]}.
 """
 import csv
+import hashlib
 import json
 import os
 import sys
@@ -89,7 +90,10 @@ def write(res, row, r, checks, batch, mode, crash=None, stamps=None):
 
 def fsid(rid):
 	"""A row id as a file name: ids such as 'SQ-CDJ-05 / SQ-DDP-01 rerun (I1)' hold a slash (r1120nv step 23)."""
-	return rid.replace("/", "_")
+	name = rid.replace("/", "_")
+	if len(name.encode()) > 230:  # over the 255 byte limit with a suffix (r1203d step 18): keep the start, add a hash
+		name = name.encode()[:200].decode(errors="ignore") + "~" + hashlib.sha1(rid.encode()).hexdigest()[:8]
+	return name
 
 
 def load_all(res):

@@ -51,6 +51,8 @@
 pace 1
 
 ## SQ-PWG-72 | P9b part on -15: menus, packets, P1 to P8 recipes listed, zpwg9 check, zpwg9b check, ponder datapack, reload (version, phase, counts: SQ-PWG-76)
+@family server/blocks/tech
+@feature power_grid
 bootexpect Done \(
 bootexpect Loaded 28 component items
 bootreject InvalidInjectionException|InjectionError|Critical injection failure|Mixin apply failed
@@ -126,6 +128,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look both packets lines: ordinals consecutive (CHANGE_SCREEN = COMPONENT_ITEMS + 1, SAVE_SCHEMATIC + 2); shell 1: one `Loaded 28 component items` at boot, no mixin error, circuit_design lines are no errors; shell 2: a second `Loaded 28` after the reload; zpwg9b check identical after the reload
 
 ## SQ-PWG-SETUP14A | P9b area (forceloaded in SQ-PWG-72): clear its generated animals; no mob spawning, no fire spread (not a row)
+@family server/load/tech
+@feature power_grid
 > gamerule doMobSpawning false
 > gamerule doFireTick false
 > weather clear
@@ -133,12 +137,16 @@ look both packets lines: ordinals consecutive (CHANGE_SCREEN = COMPONENT_ITEMS +
 sleep 2
 
 ## SQ-PWG-SETUP14P7 | forceload the P7 spot X 1095 to 1115, Z 1535 to 1545 for SQ-PWG-57's fake player (not a row)
+@family server/load/tech
+@feature power_grid
 > forceload add 1095 1535 1115 1545
 sleep 5
 > kill @e[type=!minecraft:player,x=1095,y=-64,z=1535,dx=20,dy=40,dz=10]
 sleep 2
 
 ## SQ-PWG-57 | PWG-34 worn battery: output fraction (0.25 floor, 0 below one use), Capacity max, worn tick moves FE to the held item
+@family server/blocks/tech
+@feature power_grid
 > zpwg7 fp 1100 -60 1540
 > zpwg7 wear 20000
 > zpwg7 bat
@@ -176,6 +184,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look B20 rerun (-10 failed: held=ae2:wireless_terminal fe 0/3200000 -> 0/3200000 charge 20000/20000 -> 0/20000): FE gained must equal charge lost on the x1 line (all 20000 in one tick is a pass for a big buffer); record the feitems list and the chosen {FE}; record FE gained and charge lost per tick (row: equal; one tick moves at most what the item accepts); capture FAIL = no empty FE item in the pack: then the worn tick is CQ-PWG-18 only
 
 ## SQ-PWG-73 | PWG-41 (P9b part): design table power by cord (100 / 130 V), menus, editor packets (fromboard, screen), B21 reach, item NBT round trip, write (B23) and load
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -60 1810 powergrid:circuit_design_table facing=north
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1100 -60 1813 powergrid:socket facing=down
@@ -239,6 +249,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look cord socket line result=true/true (or a cord-next message; record); 100 V power about 20.8, 130 V about 35.2 (480 ohm); first write: slot 1 empty, slot 2 the schematic, table name=null components=0; second write (B23): slot 1 keeps the blank, slot 2 unchanged; load: slot 0 the schematic, slot 1 the blank, table "Test Resistor" components=3; packet sizes a few hundred bytes
 
 ## SQ-PWG-74 | PWG-41: a design written on the table becomes a board (creative sneak-use, place) that solves like the source board
+@family server/blocks/tech
+@feature power_grid
 > zpwg9b write 1100 -60 1810
 waitlog \[zpwg9b\] done 20
 > zpwg9b toboard 1100 -60 1810 1106 -60 1820
@@ -269,6 +281,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look gauge about 0.1 A (10 V / 100 ohm, 2 %; be line); toboard use item has no name (upstream resets it); record the placed board's facing / rotation; both bmaps list the same two bundles (if the gauge reads 0, rewire by bmap and record)
 
 ## SQ-PWG-75 | board edit menu (creative only) and board editor save: B22 name kept, survival refused, B21 reach
+@family server/blocks/tech
+@feature power_grid
 > zpwg9b fp 1106 -60 1822
 waitlog \[zpwg9b\] done 20
 > zpwg9b buse 1106 -60 1820
@@ -302,6 +316,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look gauge about 0.01 A after the creative edit (be line); survival bedit left the board unchanged; far bedit (15 blocks) left "Edited Board" / 1000
 
 ## SQ-PWG-76 | -15 loads (phase 9.3): version, registries (+acid, fluids 2), 100 recipes, zpwg9b / zpwg9c check, P9c mixins, chain source board
+@family server/jarsets/tech
+@feature power_grid
 bootexpect Power grid starting, prepare to be electrocuted \(1\.19\.2 port, phase 9\.3\)
 bootreject InvalidInjectionException|InjectionError|Critical injection failure|Mixin apply failed
 > forceload add 1135 1855 1200 1915
@@ -364,10 +380,14 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look ns entity_type and recipe_serializer (record; -14 had recipe_serializer 1); shell: no mixin error lines for BeltDeployer / RecipeApplier / ArmInteractionPoint / ArmBlockEntity; zpwg9b check otherwise as SQ-PWG-72
 
 ## SQ-PWG-SETUP15 | P9c area (forceloaded in SQ-PWG-76): clear its generated animals (not a row)
+@family server/load/tech
+@feature power_grid
 > kill @e[type=!minecraft:player,x=1135,y=-64,z=1855,dx=65,dy=40,dz=60]
 sleep 2
 
 ## SQ-PWG-77 | PWG-42 fluid part: acid flow, bucket pick and pour, acid damage in a pen
+@family server/blocks/tech
+@feature power_grid
 > zpwg9c acid 1190 -60 1866
 waitlog \[zpwg9c\] done 20
 sleep 4
@@ -395,6 +415,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look count line: flowing about 112 farthest=7 (record both); hurt lines: entity type (minecraft:villager or MCA's), health falling by 2, ticks between real hits (t= values; the event also fires inside the hurt cooldown); death message line 'death.attack.acid' (key, server lang) in shell 2; no hurt at all: the villager's position (data get entity) and whether MCA moved it out of the pen
 
 ## SQ-PWG-78 | survival chain 1: deployer copies the held schematic's design onto a blank on a depot (BeltDeployerMixin, deploying/schematic_copy)
+@family server/jarsets/tech
+@feature power_grid
 > zpwg9c depot 1142 -60 1866 create:empty_schematic 1
 waitlog \[zpwg9c\] done 20
 > zpwg9c deployer 1142 -58 1866 none
@@ -424,6 +446,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look depot keeps create:empty_schematic: deployer speed (show of 1142 -58 1866) or recipe (SQ-PWG-76 check); negative depot holds a circuit_schematic without Schematic
 
 ## SQ-PWG-79 | survival chain 2: unetched circuit sequenced assembly (deployers, press; RecipeApplierMixin keeps the design)
+@family server/jarsets/tech
+@feature power_grid
 > zpwg9c line 1142 -60 1874 unetched
 waitlog \[zpwg9c\] done 20
 sleep 1
@@ -460,6 +484,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look take refused: feed a fresh copy (zpwg9c feed 1142 -60 1874 schem 1140 -60 1858) and rerun; loop 1 progress about 0.5; a different item on the end depot: a pack recipe clash on create:dough (record); stuck: show each station
 
 ## SQ-PWG-80 | survival chain 3: acid by mixing (water, redstone, blaze powder) and etching in a heated basin (unetched -> incomplete circuit)
+@family server/jarsets/tech
+@feature power_grid
 > zpwg9c basin 1142 -60 1890
 waitlog \[zpwg9c\] done 20
 > zpwg9c bfill 1142 -60 1890 minecraft:water 1000
@@ -488,6 +514,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look acid basin: no items left after mixing (first show); no acid: record the output (another mixing recipe took the inputs) or the burner state; incomplete circuit without Schematic: BasinRecipeMixin / RecipeNbtTransfer; mixer speed in the last show
 
 ## SQ-PWG-81 | survival chain 4 (PWG-42 survival part): the arm inserts parts into the incomplete circuit on a depot (ArmInteractionPointMixin)
+@family server/jarsets/tech
+@feature power_grid
 > zpwg9c depot 1146 -60 1898
 waitlog \[zpwg9c\] done 20
 > zpwg9c take 1146 -60 1890 1146 -60 1898
@@ -522,6 +550,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look still incomplete: the Assembly inserted=k/3 and missing= of the last depot show; the arm show holds nothing (no items line or items none)
 
 ## SQ-PWG-82 | arm on a belt: B25 (a depot output first, then the belt) and the ArmBlockEntityMixin lock; the circuit finishes on the belt
+@family server/blocks/tech
+@feature power_grid
 > zpwg9c line 1142 -60 1906 plain
 waitlog \[zpwg9c\] done 20
 sleep 1
@@ -556,6 +586,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look belt show: position about @4.5 and Assembly inserted 1 to 3 (record); rides past the arm: B25 (ArmBlockEntityMixin stopped at the depot) or the lock window (slower belt motor, rerun); loose parts on the belt: powerGrid$handleBelt not reached
 
 ## SQ-PWG-83 | battery sequenced assembly with acid (spout step), the P3 recipe that waited for acid
+@family server/blocks/tech
+@feature power_grid
 > zpwg9c line 1142 -60 1882 battery
 waitlog \[zpwg9c\] done 20
 sleep 1

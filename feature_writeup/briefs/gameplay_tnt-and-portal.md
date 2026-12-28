@@ -1,6 +1,6 @@
 # gameplay / tnt-and-portal: implementation brief
 
-Written 2026-10-31 from [TODO](../todo/TODO.md) `# gameplay`, Sub `tnt-and-portal` (rows 2, 3, 5, 6 open; 1 and 4 Testing;
+Written 2026-10-31 from [TODO](../todo/todo.csv) `# gameplay`, Sub `tnt-and-portal` (rows 2, 3, 5, 6 open; 1 and 4 Testing;
 7 Complete). Layout per [README.md](README.md). Feature writeups: [tnt_shrapnel.md](../tnt_shrapnel.md) (test prefix
 `TN-`, TN-01 to TN-10, none run) and [nether_portal.md](../nether_portal.md) (test prefix `NP-`, NP-01 to NP-12, none
 run). New test ids are placeholders (`TN-newN`, `NP-newN`), numbered when queued. Source lines: scratchpad 2026-10-19

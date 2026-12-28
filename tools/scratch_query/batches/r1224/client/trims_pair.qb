@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224, pair row (qrun.py pair): the JEI trim pages of a client on a dedicated server.
+
+@@section 1
+@@title r1224 pair: Armor Trims JEI pages on a server (gear/tuning #18, shields.md SH-43)
+@@family client/jei/pack
+@@feature gear_tuning
+@@phase client
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativecompat creativedevtools
+@@sources feature_writeup/shields.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei defaultconfigs/armor_trims.toml
+
+## CQ-ATC-05 | A client on a dedicated server sees the netherite upgrades with their template
+@family client/jei/pack
+@feature gear_tuning
+@group pair
+@client true
+@commands pair run, full pack on both sides, fresh server world; read the client's `[jei] Armor Trims pages` line after joining
+@pass shields.md F8: the Item Upgrading page is filled (1 or more template upgrade recipes); before the fix a server gave 0
+@fails defaultconfigs/armor_trims.toml not in the world, or SmithingTemplateJEI
+do {"wait": "chunks"}
+sleep 20
+cli:shell grep -E 'Armor Trims pages: [0-9]+ trim' logs/latest.log | tail -1 | grep -qE ' [1-9][0-9]* template upgrade'

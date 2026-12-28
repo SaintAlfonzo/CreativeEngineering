@@ -7,20 +7,20 @@
     10
   ],
   "textures": {
-    "0": "delightful:block/cantaloupe_plant",
+    "0": "delightful:block/mini_cantaloupe_plant",
     "1": "delightful:block/cantaloupe_medium",
-    "particle": "delightful:block/cantaloupe_plant"
+    "particle": "delightful:block/mini_cantaloupe_plant"
   },
   "elements": [
     {
       "from": [
         10,
-        -4,
+        -5,
         3
       ],
       "to": [
         19,
-        -4,
+        -5,
         13
       ],
       "rotation": {
@@ -28,7 +28,7 @@
         "axis": "z",
         "origin": [
           0,
-          -1,
+          -2,
           0
         ]
       },
@@ -99,12 +99,12 @@
     {
       "from": [
         5,
-        0,
+        -1,
         5
       ],
       "to": [
         11,
-        6,
+        5,
         11
       ],
       "shade": false,
@@ -169,12 +169,12 @@
     {
       "from": [
         -4,
-        2,
+        1,
         3
       ],
       "to": [
         5,
-        2,
+        1,
         12
       ],
       "rotation": {
@@ -182,7 +182,7 @@
         "axis": "z",
         "origin": [
           0,
-          -1,
+          -2,
           0
         ]
       },
@@ -253,12 +253,12 @@
     {
       "from": [
         3,
-        2,
+        1,
         -4
       ],
       "to": [
         13,
-        2,
+        1,
         5
       ],
       "rotation": {
@@ -266,7 +266,7 @@
         "axis": "x",
         "origin": [
           0,
-          -1,
+          -2,
           0
         ]
       },
@@ -336,12 +336,12 @@
     {
       "from": [
         3,
-        -4,
+        -5,
         10
       ],
       "to": [
         13,
-        -4,
+        -5,
         19
       ],
       "rotation": {
@@ -349,7 +349,7 @@
         "axis": "x",
         "origin": [
           0,
-          -1,
+          -2,
           0
         ]
       },

@@ -84,7 +84,8 @@ public class HearthAndHarvestMod {
         MinecraftForge.EVENT_BUS.addListener(ManureDrops::onServerTick);
         MinecraftForge.EVENT_BUS.addListener(ManureDrops::onServerStopped);
         MinecraftForge.EVENT_BUS.addListener(CleaverEvents::onDeath);
-        MinecraftForge.EVENT_BUS.addListener(CleaverEvents::onDrops);
+        // last: other mods add drops too (Creative Compat's chicken feathers at LOW), and a cleaver leaves only meat
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, CleaverEvents::onDrops);
         MinecraftForge.EVENT_BUS.addListener(SapCauldronBlock::onRightClickBlock);
         MinecraftForge.EVENT_BUS.addListener(HorseshoeEvents::onLivingTick);
         MinecraftForge.EVENT_BUS.addListener(HorseshoeEvents::onEntityInteract);

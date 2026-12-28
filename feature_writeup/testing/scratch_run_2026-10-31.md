@@ -20,7 +20,7 @@ queue sections newer than SQ-EFX.
 - At the end: `perf_session.sh stop`, then `perf_session.sh report r1031` **without `--prune`**: the raw recordings
   are the debugging material. `/` is nearly full: check `perf_session.sh status` and `df -h /` between blocks; if
   space runs short, delete the raw recordings of boots whose rows all PASSED first, never those with a FAIL.
-- Add the session name and `perf/sessions/r1031/summary.md` to the Run log line in [scratch_queue.md](scratch_queue.md).
+- Add the session name and `perf/sessions/r1031/summary.md` to the Run log line in `scratch_queue.md` (removed 2026-12-01).
 
 ## 1. Scope
 
@@ -454,7 +454,7 @@ All scratch servers stopped; scratch worlds stay in the session scratchpad until
 
 ## Queue banner lines
 
-Moved from the top of [scratch_queue.md](scratch_queue.md) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
+Moved from the top of `scratch_queue.md` (removed 2026-12-01) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
 
 - the 2026-10-31 bulk run r1031 ([scratch_run_2026-10-31.md](scratch_run_2026-10-31.md) sections 7-8; client block, L1-L4, W2 rest and W3 deferred)
 - Gap-fill rows (seed pouch, smoked wood) added 2026-10-30 at the bottom. Refreshed 2026-10-27 against the unreleased changelog: new section "Texture fixes, 2026-10-27" at the bottom (crop, platter and fridge missing textures), moreMooblooms 1.1.0 rebuilt 2026-10-27 00:14 (needed for CQ-JT-09). Earlier refresh 2026-10-25: new entries SQ-MDP-05 to -13, SQ-RM, SQ-SK, CQ-NEW-04 to -06; SQ-FN and the Round 0 / jar-state notes corrected. Every change a player can notice in `unreleased.md` now has a row.

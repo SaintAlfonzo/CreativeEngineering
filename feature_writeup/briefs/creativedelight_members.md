@@ -1,6 +1,6 @@
 # creativedelight / members: implementation brief
 
-Written 2026-10-25; swept 2026-10-31 from [TODO](../todo/TODO.md) `# creativedelight`, Sub `members` (open: #1, #6, #8 to #11,
+Written 2026-10-25; swept 2026-10-31 from [TODO](../todo/todo.csv) `# creativedelight`, Sub `members` (open: #1, #6, #8 to #11,
 #14 to #21, #25 to #27, #29; the rest Testing).
 Feature writeups: [creative_delight.md](../creative_delight.md) (proposed `CDM-` ids, highest used CDM-11),
 [rustic_delight.md](../rustic_delight.md) (`RD-` = SQ-RD-, last RD-33), [ocean_delight.md](../ocean_delight.md) (`DA-`, last DA-15).
@@ -45,7 +45,7 @@ Status Bug (TODO) / KubeJS / `creativedelight/members #29`. **Fixed 2026-10-31; 
 ### Build
 Nothing. Rerun the tests.
 ### Tests
-SQ-CM-32 and SQ-CM-35 ([scratch_queue.md](../testing/scratch_queue.md) lines 2168, 2171).
+SQ-CM-32 and SQ-CM-35 (`scratch_queue.md` (removed 2026-12-01) lines 2168, 2171).
 
 ## members #27: Rustic: pepper blocks do not connect; bell pepper medley plate missing texture
 Status Bug / new jar / resource pack / `creativedelight/members #27`

@@ -18,6 +18,7 @@ the dumps).
     qrowlint.py [FILE.qb ...] [--changed PATH ...] [--quiet] [--gate] [--write-baseline]
         no files: every rows file. --changed: the session's changed files; a stale row whose source is among them and
         whose .qb is not is an error (the rewrite was forgotten); other stale rows are warnings.
+Header notes: `## SQ-X-01 (note)` is an error; the id ends at the `|`, so the note belongs after it.
 Library: lint_file(path, changed=None) -> [(severity, line, row id, message)].
 """
 import csv
@@ -43,6 +44,7 @@ POS = [  # (regex on the command, registry) the first id after the match is chec
 	(re.compile(r'^summon +'), 'entity'),
 	(re.compile(r'^effect give +\S+ +'), 'effect'),
 ]
+NOTE_ID = re.compile(r'^\S+ +\(')   # ## SQ-X-01 (note) without the | (generators-and-tests #71)
 SKIP_NS = {'http', 'https', 'file', 'jar'}
 
 
@@ -229,7 +231,7 @@ def git_times():
 	return times
 
 
-GEN_BLOCK_RE = re.compile(r'<!-- generated:status_index begin.*?<!-- generated:status_index end[^>]*-->', re.S)
+GEN_BLOCK_RE = re.compile(r'<!-- generated:(\w+) begin.*?<!-- generated:\1 end[^>]*-->', re.S)
 SECTION0_RE = re.compile(r'^\*\*README index entry, moved here[^\n]*(?:\n(?!\s*\n)[^\n]*)*', re.M)
 
 
@@ -285,6 +287,16 @@ def _under_tracked(src):
 
 
 @lru_cache(maxsize=None)
+def moved_at(p):
+	"""Time of the commit that put a plan doc into an archive folder: the move is no change of its text (#41)."""
+	if not re.match(r'feature_writeup/(plans_archive|old_plans_need_execute)/', p):
+		return None
+	r = subprocess.run(['git', '-C', str(ROOT), 'log', '-1', '--diff-filter=A', '--format=%ct', '--', p],
+					   capture_output=True, text=True).stdout.strip()
+	return int(r) if r else None
+
+
+@lru_cache(maxsize=None)
 def newest_change(src):
 	"""(time, path) of the newest change to src (file or directory), or None. A markdown file counts only changes
     outside its generated blocks and section 0 status paragraphs, so a status-only edit does not stale a row."""
@@ -296,7 +308,7 @@ def newest_change(src):
 		if best is None or t > best[0]:
 			if p.endswith('.md') and p == src:
 				t = content_change(p)
-				if t is None:
+				if t is None or t == moved_at(p):
 					continue
 			best = (t, p)
 	return best
@@ -330,6 +342,9 @@ def lint_file(path, changed=None):
 				continue
 			m = qrows.effective(sec, r)
 			day = reviewed(sec, r)
+			if NOTE_ID.match(r['id']):
+				out.append(('E', r['line'], r['id'], 'the note is part of the id, so --rows and the planner match nothing: '
+							'write ## ID | (note)'))
 			for src in (m.get('sources') or '').split():
 				hit = changed_after(src, day) if day else None
 				if hit:

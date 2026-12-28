@@ -1,6 +1,6 @@
 # Brief: loot / lootr
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# loot`, Sub `lootr`. Reference writeups:
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# loot`, Sub `lootr`. Reference writeups:
 [loot.md](../loot.md) 3.6 and 7, [loot_catalog/handplaced.md](../loot_catalog/handplaced.md) (parts A and C),
 [loot_catalog/by_structure.md](../loot_catalog/by_structure.md), [structure_tuning.md](../structure_tuning.md) 3.6
 (container swaps). Code / data: [config/lootr-common.toml](../../config/lootr-common.toml),

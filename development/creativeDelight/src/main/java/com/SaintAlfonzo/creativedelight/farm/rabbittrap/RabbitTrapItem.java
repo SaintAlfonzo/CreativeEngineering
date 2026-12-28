@@ -5,7 +5,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -74,8 +73,9 @@ public class RabbitTrapItem extends BlockItem {
 		tooltip.add(Component.translatable("tooltip.farmingforblockheads.rabbit_trap.list").withStyle(ChatFormatting.GRAY));
 		var tag = ForgeRegistries.ENTITY_TYPES.tags();
 		if (tag == null) return;
-		tag.getTag(RabbitTrap.CAPTURABLE).stream().map(EntityType::getDescription)
-				.sorted((a, b) -> a.getString().compareToIgnoreCase(b.getString()))
-				.forEach(name -> tooltip.add(Component.literal("  ").append(name).withStyle(ChatFormatting.DARK_GRAY)));
+		// by name: two mods' types may share one (vanilla's cat and Cozy's Improved Cats')
+		tag.getTag(RabbitTrap.CAPTURABLE).stream().map(type -> type.getDescription().getString()).distinct()
+				.sorted(String::compareToIgnoreCase)
+				.forEach(name -> tooltip.add(Component.literal("  " + name).withStyle(ChatFormatting.DARK_GRAY)));
 	}
 }

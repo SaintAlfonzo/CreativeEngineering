@@ -7,14 +7,6 @@ blocks the pack has, with no new structure, structure set or biome change.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=2fbdbf5701c6 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `skyvillages #1` | Testing | S~ C P | Sky Villages addon support (Brewin, Vinery, Farmer's Delight) |
-<!-- generated:status_index end open_work -->
-
 ## 1. What is there (read 2026-10-30)
 
 - Sky Villages is a datapack in `kubejs/data/skyvillages/` (ported 2026-09-27 from
@@ -207,7 +199,7 @@ The block has no survival rule, so nothing breaks.
 
 SVA-01 PASSED offline 2026-10-30 (3.1). Scratch server r1031 (2026-10-31): SQ-SVA-01 (SVA-02) and SQ-SVA-02 (all 17
 templates place, block entities present) PASSED; SQ-SVA-03 (SVA-06) and SQ-SVA-04 (SVA-07) not run (deferred). r1101 (2026-11-01, deep scan 2026-11-02): SQ-SVA-05 (SVA-08) PASS; SQ-SVA-03 ran to LOOK (the first village counted no addon blocks; the night fly-through could not make the houses out), SQ-SVA-04 and CQ-SVA were batch faults (the client fell and faced away): all three open, rerun by daylight at the r1101 positions (scratch_run_2026-11-01.md 3); the client half is queue row CQ-SVA-01 (deep scan 2026-11-02; was a batch block only). Queue:
-[scratch_queue.md](testing/scratch_queue.md); the looks need the user in game.
+`scratch_queue.md` (removed 2026-12-01); the looks need the user in game.
 
 | ID | Check |
 | --- | --- |
@@ -219,6 +211,7 @@ templates place, block entities present) PASSED; SQ-SVA-03 (SVA-06) and SQ-SVA-0
 | SVA-06 | `/locate structure skyvillages:skyvillage` over several villages: addon houses appear (about 1 in 5 houses), bridges and villagers attach |
 | SVA-07 | Chests in the new houses roll the existing sky village tables (Lootr where the pack uses it) |
 | SVA-08 | `/place template skyvillages:letsdo_brewery/sky_village_letsdo_brewery_0` and `_1`: Fantasy Furniture hanging herbs at the 6 old dried barley / corn spots (4 + 2), each rack against its wall where there is one (facing away from it), none missing |
+| SVA-09 | Sky villages never start in a mountain biome (owner, 2026-12-04): `creativeworldgen:land/sky` lists no biome whose `biome_traits.json` shape is mountain or peak, nor `terralith:mountain_steppe`; on seed 8675309 the stony peaks village at -2496 2752 is gone and five located villages stand outside those biomes |
 
 ## 5. Changelog
 

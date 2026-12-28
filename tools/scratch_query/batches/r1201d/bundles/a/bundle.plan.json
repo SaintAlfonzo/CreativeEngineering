@@ -1,0 +1,492 @@
+[
+ {
+  "id": "PRB-DUMP-01",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "never",
+  "why": "first-boot /dumpall (run default 5)",
+  "tier": "",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-24",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeDevtools/members/capture/src/main/java/com/SaintAlfonzo/cdevcapture/HoverMath.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-25",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeDevtools/members/capture/src/main/java/com/SaintAlfonzo/cdevcapture/HoverMath.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-26",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeDevtools/members/capture/src/main/java/com/SaintAlfonzo/cdevcapture/HoverMath.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-27",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeDevtools/members/capture/src/main/java/com/SaintAlfonzo/cdevcapture/HoverMath.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-28",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeDevtools/members/capture/src/main/java/com/SaintAlfonzo/cdevcapture/HoverMath.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-05",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeEngineering/src/main/resources/assets/creativeengineering/textures/block/pylon/pylon_hv_side.png",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-06",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeEngineering/src/main/resources/assets/creativeengineering/textures/block/pylon/pylon_hv_side.png",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-07",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeEngineering/src/main/resources/assets/creativeengineering/textures/block/pylon/pylon_hv_side.png",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-08",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeEngineering/src/main/resources/assets/creativeengineering/textures/block/pylon/pylon_hv_side.png",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-37",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-38",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-39",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-40",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-33",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/delightful/PieTooltipPlaceableMixin.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-34",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/delightful/PieTooltipPlaceableMixin.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-35",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/delightful/PieTooltipPlaceableMixin.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-36",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/delightful/PieTooltipPlaceableMixin.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-21",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-22",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-23",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-54",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/command/RpCommands.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-55",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/command/RpCommands.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-56",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/command/RpCommands.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-09",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeEquipment/src/main/resources/assets/creativeequipment/textures/item/faraday_glove.png",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-10",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeEquipment/src/main/resources/assets/creativeequipment/textures/item/faraday_glove.png",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-11",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeEquipment/src/main/resources/assets/creativeequipment/textures/item/faraday_glove.png",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-18",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/MeltTicks.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-19",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/MeltTicks.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-20",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/MeltTicks.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-48",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-49",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-50",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-41",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-42",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-43",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-12",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-13",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-14",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A1.qb",
+  "section": 1,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-15",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A2.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeLabels/src/main/java/com/SaintAlfonzo/creativelabels/CreativeLabels.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-16",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A2.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeLabels/src/main/java/com/SaintAlfonzo/creativelabels/CreativeLabels.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-17",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A2.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeLabels/src/main/java/com/SaintAlfonzo/creativelabels/CreativeLabels.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-51",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A2.qb",
+  "section": 1,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-52",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A2.qb",
+  "section": 1,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-53",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A2.qb",
+  "section": 1,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-01",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A2.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-02",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A2.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-03",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A2.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-04",
+  "file": "tools/scratch_query/batches/r1201d/bundles/a/bundle_A2.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ }
+]

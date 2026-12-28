@@ -18,6 +18,7 @@ import com.yuushya.modelling.blockentity.itemblock.ItemBlockEntity;
 import com.yuushya.modelling.blockentity.transformData.TransformItemData;
 import com.yuushya.modelling.client.NeoItemBlockModel;
 import com.yuushya.modelling.utils.YuushyaDataTags;
+import com.yuushya.modelling.registries.ItemRegistry;
 import com.yuushya.modelling.utils.YuushyaUtils;
 import it.unimi.dsi.fastutil.objects.Reference2IntMap;
 import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
@@ -330,8 +331,7 @@ public class CachedRegion {
                for (TransformItemData transformData : transformDatas) {
                   if (transformData.isShown) {
                      ItemStack itemStack = transformData.itemStack;
-                     // PHASE-B: upstream also skips the Text Block item here (`!itemStack.is(ItemRegistry.TEXT_BLOCK.get())`).
-                     if (!itemStack.isEmpty()) {
+                     if (!itemStack.isEmpty() && !itemStack.is(ItemRegistry.TEXT_BLOCK.get())) {
                         BlockState blockState = YuushyaDataTags.getBlockState(itemStack);
                         if (transformData.enableBlock && blockState != null) {
                            BakedModel blockModel = blockRenderer.getBlockModel(blockState);

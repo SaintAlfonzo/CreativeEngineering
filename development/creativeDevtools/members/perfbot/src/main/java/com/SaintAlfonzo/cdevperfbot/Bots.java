@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
@@ -43,6 +44,7 @@ final class Bots {
 	private final Map<String, Integer> releaseAt = new HashMap<>();
 	private final Set<String> vulnerable = new HashSet<>();
 	private final Set<String> noPickup = new HashSet<>();
+	private final Set<String> noAck = new HashSet<>();
 	/** Where the bot being logged in will be teleported (read by {@link #onLogin}). */
 	private Vec3 pendingSpawn;
 	private TickLog log;
@@ -86,6 +88,10 @@ final class Bots {
 		GameType mode = dead.gameMode.getGameModeForPlayer();
 		remove(name);
 		BotPlayer bot = spawn(server, name, level, x, Math.max(y, level.getMinBuildHeight() + 2), z, mode);
+		// a real death makes a new player that takes over the old one's data: PlayerEvent.Clone (mods copy their
+		// capabilities there) and PlayerRespawnEvent, which a plain login never fires
+		bot.restoreFrom(dead, false);
+		ForgeEventFactory.firePlayerRespawnEvent(bot, false);
 		bot.setHealth(bot.getMaxHealth());
 		if (log != null) log.mark("bot_respawned:" + name);
 	}
@@ -143,6 +149,13 @@ final class Bots {
 		String name = bot.getGameProfile().getName();
 		if (on) noPickup.remove(name);
 		else noPickup.add(name);
+	}
+
+	/** Off: teleports stay unanswered, as from a client that hangs (rows that test the wait). */
+	void setAck(BotPlayer bot, boolean on) {
+		String name = bot.getGameProfile().getName();
+		if (on) noAck.remove(name);
+		else noAck.add(name);
 	}
 
 	boolean pickup(String name) {
@@ -302,7 +315,10 @@ final class Bots {
 		stepPaths();
 		// the chunk tracker a client's movement packets would drive (BotPlayer explains why not from its tick)
 		for (BotPlayer bot : bots.values()) {
-			if (!bot.isRemoved()) bot.getLevel().getChunkSource().move(bot);
+			if (bot.isRemoved()) continue;
+			bot.getLevel().getChunkSource().move(bot);
+			if (bot.connection != null && bot.connection.connection instanceof BotConnection bc
+					&& !noAck.contains(bot.getGameProfile().getName())) bc.ackTeleport(bot.connection);
 		}
 	}
 

@@ -97,6 +97,21 @@ public class OceanGeodesTest {
 		OceanGeodes.patch(MAP, new OceanGeodes.Floor(0, 0, 1, 1, 30, 46, new int[]{39}, new BlockState[]{s}, shell, inner, true), SEA);
 		check(at(0, 41) == sand && at(0, 40) == amethyst, "swap: stops at the inner layer above the floor (crystals left showing)");
 
+		// over a cliff: the column's old floor (y 12) lies below the box (30 to 46), the shell hangs in the water
+		WORLD.clear();
+		for (int y = 36; y <= 39; y++) WORLD.put(key(0, y, 0), (y == 36 || y == 39 ? basalt : calcite).defaultBlockState());
+		OceanGeodes.patch(MAP, new OceanGeodes.Floor(0, 0, 1, 1, 30, 46, new int[]{12}, new BlockState[]{s}, shell, inner, true), SEA);
+		check(at(0, 39) == sand && at(0, 37) == sand, "swap over a drop: the hanging shell becomes the floor block");
+		check(at(0, 36) == Blocks.STONE && at(0, 35) == Blocks.WATER, "swap over a drop: its lowest block is stone, so the sand stays up");
+		WORLD.clear();
+		for (int y = 36; y <= 39; y++) WORLD.put(key(0, y, 0), basalt.defaultBlockState());
+		OceanGeodes.patch(MAP, new OceanGeodes.Floor(0, 0, 1, 1, 30, 46, new int[]{12}, new BlockState[]{Blocks.CLAY.defaultBlockState()}, shell, inner, true), SEA);
+		check(at(0, 36) == Blocks.CLAY, "swap over a drop: clay needs no stone");
+		WORLD.clear();
+		for (int y = 36; y <= 39; y++) WORLD.put(key(0, y, 0), basalt.defaultBlockState());
+		OceanGeodes.patch(MAP, new OceanGeodes.Floor(0, 0, 1, 1, 30, 46, new int[]{12}, new BlockState[]{s}, shell, inner, false), SEA);
+		check(at(0, 39) == Blocks.WATER && at(0, 36) == Blocks.WATER, "cut over a drop: the hanging shell becomes water");
+
 		System.out.println(fails == 0 ? "ALL " + checks + " PASSED" : fails + " FAILED of " + checks);
 		System.exit(fails == 0 ? 0 : 1);
 	}

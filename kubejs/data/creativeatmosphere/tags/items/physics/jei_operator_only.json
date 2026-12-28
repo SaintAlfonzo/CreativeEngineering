@@ -1,0 +1,33 @@
+{
+ "replace": false,
+ "values": [
+  {"id": "ae2:debug_card", "required": false},
+  {"id": "ae2:debug_chunk_loader", "required": false},
+  {"id": "ae2:debug_cube_gen", "required": false},
+  {"id": "ae2:debug_energy_gen", "required": false},
+  {"id": "ae2:debug_eraser", "required": false},
+  {"id": "ae2:debug_item_gen", "required": false},
+  {"id": "ae2:debug_meteorite_placer", "required": false},
+  {"id": "ae2:debug_phantom_node", "required": false},
+  {"id": "ae2:debug_replicator_card", "required": false},
+  {"id": "citadel:debug", "required": false},
+  {"id": "decorative_blocks:blockstate_copy_item", "required": false},
+  {"id": "ftbquests:barrier", "required": false},
+  {"id": "ftbquests:stage_barrier", "required": false},
+  {"id": "ftbquests:task_screen_configurator", "required": false},
+  {"id": "immersive_portals:command_stick", "required": false},
+  {"id": "immersivepetroleum:debug", "required": false},
+  {"id": "minecraft:barrier", "required": false},
+  {"id": "minecraft:chain_command_block", "required": false},
+  {"id": "minecraft:command_block", "required": false},
+  {"id": "minecraft:command_block_minecart", "required": false},
+  {"id": "minecraft:debug_stick", "required": false},
+  {"id": "minecraft:jigsaw", "required": false},
+  {"id": "minecraft:light", "required": false},
+  {"id": "minecraft:repeating_command_block", "required": false},
+  {"id": "minecraft:structure_block", "required": false},
+  {"id": "minecraft:structure_void", "required": false},
+  {"id": "powergrid:debug", "required": false},
+  {"id": "yuushya:debug_stick_item", "required": false}
+ ]
+}

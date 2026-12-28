@@ -21,6 +21,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SmokingRecipe;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.crafting.CraftingHelper;
 import net.minecraftforge.common.util.RecipeMatcher;
@@ -73,6 +74,20 @@ public class BakingRecipe implements Recipe<RecipeWrapper> {
 		}
 		this.experience = experience;
 		this.cookTime = cookTime;
+	}
+
+	/**
+	 * The recipe as the oven runs it: itself, or a food's smoker recipe with its own time and experience (cooking/oven #7).
+	 * Null for any other recipe, and for a smoked food that is served in a container, which a smoker needs none for.
+	 */
+	@Nullable
+	public static BakingRecipe of(@Nullable Recipe<?> recipe) {
+		if (recipe instanceof BakingRecipe baking) return baking;
+		if (!(recipe instanceof SmokingRecipe smoking) || !CDConfig.COOKING.ovenSmoking.get()) return null;
+		ItemStack result = smoking.getResultItem();
+		if (!result.isEdible() || result.hasCraftingRemainingItem() || smoking.getIngredients().size() != 1) return null;
+		return new BakingRecipe(smoking.getId(), smoking.getGroup(), smoking.getIngredients(), new int[] {1}, null, result, ItemStack.EMPTY,
+				smoking.getExperience(), smoking.getCookingTime());
 	}
 
 	@Override

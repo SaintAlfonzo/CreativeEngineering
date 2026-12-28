@@ -21,11 +21,12 @@ R.ieBlueprint(Item.of(i.precision_mechanism, 1), [Item.of(i.cog, 5), Item.of(i.l
 //Replace w/ Echo shard recipe
 R.remove({id:'create_things_and_misc:vibration_mecanism_craft'}, e)
 // Sequenced assembly
+const vib = R.steps(e, i.i_vibration_mechanism)
 R.createSequencedAssembly(Item.of(i.vibration_mechanism, 1), i.echo_shard, [
-	e.recipes.create.deploying(i.incomplete, [i.incomplete, i.rose_quartz_plate]),
-	e.recipes.create.deploying(i.incomplete, [i.incomplete, i.amethyst_shard]),
-	e.recipes.create.deploying(i.incomplete, [i.incomplete, i.cog]),
-	e.recipes.create.deploying(i.incomplete, [i.incomplete, i.redstone])
+	vib.deploying(i.rose_quartz_plate),
+	vib.deploying(i.amethyst_shard),
+	vib.deploying(i.cog),
+	vib.deploying(i.redstone)
 	], i.i_vibration_mechanism, e, 'vibration_mechanism_sequenced_assembly', 3)
 //Blueprint recipe
 R.ieBlueprint(Item.of(i.vibration_mechanism, 1), [Item.of(i.rose_quartz_plate, 2), Item.of(i.amethyst_shard, 2), Item.of(i.cog, 2), Item.of(i.redstone, 2), i.echo_shard], 'redstonecomponents', e)
@@ -35,14 +36,15 @@ R.ieBlueprint(Item.of(i.vibration_mechanism, 1), [Item.of(i.rose_quartz_plate, 2
 //Replace w/ component recipe
 R.remove({id:'vintageimprovements:sequenced_assembly/redstone_module'}, e)
 // Sequenced assembly
+const red = R.steps(e, i.i_redstone_mechanism)
 R.createSequencedAssembly(Item.of(i.redstone_mechanism, 1), i.any_plate_gold, [
-	e.recipes.create.deploying(i.incomplete, [i.incomplete, i.rod_copper]),
-	e.recipes.create.deploying(i.incomplete, [i.incomplete, i.electron_tube]),
-	e.recipes.create.deploying(i.incomplete, [i.incomplete, i.redstone]),
-	e.custom({type: 'vintageimprovements:vibrating', ingredients: [{ item: i.incomplete }], results: [{ item: i.incomplete }]}),
-	e.recipes.create.deploying(i.incomplete, [i.incomplete, i.redstone_randomizer]),
-	e.recipes.create.deploying(i.incomplete, [i.incomplete, i.rose_quartz_plate])
-	], i.i_redstone_mechanism, e, 'redstone_mechanism_sequenced_assembly', 2)
+	red.deploying(i.rod_copper),
+	red.deploying(i.electron_tube),
+	red.deploying(i.redstone),
+	red.vibrating(),
+	red.deploying(i.redstone_randomizer),
+	red.deploying(i.rose_quartz_plate)
+	].filter(step => step), i.i_redstone_mechanism, e, 'redstone_mechanism_sequenced_assembly', 2)
 //Blueprint recipe
 R.ieBlueprint(Item.of(i.redstone_mechanism, 1), [Item.of(i.rod_copper, 2), Item.of(i.electron_tube, 1), Item.of(i.redstone, 2), Item.of(i.redstone_randomizer, 1), Item.of(i.rose_quartz_plate, 2), i.any_plate_gold], 'redstonecomponents', e)
 

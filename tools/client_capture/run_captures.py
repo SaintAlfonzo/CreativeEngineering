@@ -10,8 +10,9 @@ running the cdevcapture driver -> crop.py -> test_captures/judgement/<run>/ for 
     run_captures.py --resume RUN                          continue a run after the runner itself stopped
     run_captures.py --recrop RUN                          refresh run.json from the specs and re-crop raw/ (no game)
     run_captures.py serve [--game DIR] [--join HOST:PORT] [--ownsrv PID] [--jar PATH]... [--world NAME]
-                          [--drop GLOB]... [--config FILE:SECTION:KEY=VALUE]... [--display real|xvfb] [--bare]
+                          [--drop GLOB]... [--config FILE:SECTION:KEY=VALUE]... [--display real|xvfb] [--bare] [--dh]
                           [--world-src DIR] [--option KEY=VALUE]... [--file SRC=RELPATH]...
+                          [--keep RELPATH]...
                                                            --drop: unlink matching jars from GAME/mods; --config: set
                                                            a toml key in GAME (VALUE is raw toml); both per launch;
                                                            --world-src: copy DIR to GAME/saves/NAME once and keep
@@ -20,8 +21,13 @@ running the cdevcapture driver -> crop.py -> test_captures/judgement/<run>/ for 
                                                            capture defaults (renderDistance=32 for perf captures);
                                                            --file: copy SRC over GAME/RELPATH after setup (an older
                                                            pack script for an A/B pass)
+                                                           --keep: GAME/RELPATH survives the setup, which else
+                                                           wipes config/ (a feature that hands files to the next
+                                                           start)
                                                            --bare: no pack kubejs/, config/, defaultconfigs/ or
                                                            resourcepacks/ (reduced-set rows, with --drop)
+                                                           --dh: keep Distant Horizons (off by default), for
+                                                           rows that depend on it
                                                            start a client whose driver serves the file channel
                                                            GAME/cdev_channel (qrun.py client drives it), then return
     run_captures.py stop [--game DIR]                     ask the serving driver to quit the client
@@ -30,6 +36,8 @@ Specs: feature_writeup/testing/capture_specs/<GROUP>.json (+ _macros.json). Outp
 git-ignored and wiped after the owner has judged it; no tool or agent gives a visual verdict there (plan
 scratch_testing_expansion 0). Game dir default ~/.cache/ce_capture/game (eval_client.py setup, then the driver jar
 from development/creativeDevtools/build/libs swapped in, the perf-eval scripts removed, options.txt for captures).
+
+--xmx SIZE (any launch): client heap, default 4G (machine has 14 GB; generators-and-tests #45).
 
 --display xvfb is EXPERIMENTAL (TX-07, owner D3): an own Xvfb per launch, stopped with the client. Only for tests
 that cannot run otherwise (unattended blocks); the real window stays the default and is required for color rows.
@@ -49,12 +57,12 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 INST = os.path.abspath(os.path.join(HERE, "../.."))
 SPECS = os.path.join(INST, "feature_writeup/testing/capture_specs")
-QUEUE = os.path.join(INST, "feature_writeup/testing/scratch_queue.md")
 OUT = os.environ.get("CE_CAPTURE_OUT") or os.path.join(INST, "test_captures/judgement")  # env: offline tests
 GAME = os.path.expanduser("~/.cache/ce_capture/game")
 DRIVER_JAR = os.path.join(INST, "development/creativeDevtools/build/libs/creativedevtools-1.0.0.jar")
@@ -66,17 +74,19 @@ PLOT_STEP = 48
 ORIGIN_Y = -60  # standing height on the default superflat
 BOOT_TIMEOUT_S = 900
 STEP_KEYS = {
-	"cmd", "look", "wait", "slot", "use", "attack", "screen", "tooltip", "hover", "key", "reload", "macro",
+	"cmd", "look", "wait", "slot", "use", "eat", "attack", "screen", "tooltip", "hover", "key", "reload", "macro",
 	# TX-03 readback
 	"assert_screen", "screen_info", "slot_item", "tooltip_text", "player_pos", "player_motion", "held", "effects",
-	"target", "widgets",
+	"target", "widgets", "jei_search", "jei_tab",
 	# TX-04 movement
 	"walk", "sneak", "jump", "fly",
 	# TX-05 widgets
 	"click_slot", "click_widget", "type_into", "scroll", "click", "press",
 }
+# Clients run fullscreen so the mouse is captured (owner ruling O1); CE_CLIENT_FULLSCREEN=0 for a window.
+FULLSCREEN = "false" if os.environ.get("CE_CLIENT_FULLSCREEN", "1") == "0" else "true"
 OPTIONS = {"guiScale": "2", "renderDistance": "6", "simulationDistance": "6", "pauseOnLostFocus": "false",
-		   "fullscreen": "false", "narrator": "0", "tutorialStep": "none", "joinedFirstServer": "true",
+		   "fullscreen": FULLSCREEN, "narrator": "0", "tutorialStep": "none", "joinedFirstServer": "true",
 		   "skipMultiplayerWarnings": "true", "soundCategory_master": "0.0", "gamma": "0.5", "fov": "0.0",
 		   "overrideWidth": "1280", "overrideHeight": "720", "lang": "en_us", "entityShadows": "true",
 		   "maxFps": "120"}
@@ -200,12 +210,7 @@ def resolve_each(groups):
 
 def check(groups):
 	tests, errors = resolve_each(groups)
-	queue = open(QUEUE).read()
 	warn = []
-	for t in tests:
-		for c in t["covers"]:
-			if f"| {c} |" not in queue:
-				errors.append(f"{t['id']}: covers {c}, which is not a queue row")
 	for t in tests:
 		hit = subprocess.run(["grep", "-rqw", "--include=*.md", t["id"], os.path.join(INST, "feature_writeup")])
 		if hit.returncode:
@@ -279,11 +284,22 @@ def toml_value(v):
 	return json.dumps(v)
 
 
-def prepare_game(game, jars=(), fresh_config=False, client_config=None, world=None, world_src=None, options=None):
+def prepare_game(game, jars=(), fresh_config=False, client_config=None, world=None, world_src=None, options=None, keep=()):
 	"""eval_client setup + capture specifics. Returns {jar name: md5} of our jars in GAME/mods."""
 	import eval_client
+	held = tempfile.mkdtemp(prefix="ce_keep_")
+	kept = [r for r in keep if os.path.exists(os.path.join(game, r))]
+	for i, r in enumerate(kept):
+		shutil.move(os.path.join(game, r), os.path.join(held, str(i)))
 	with contextlib.redirect_stdout(io.StringIO()):
 		eval_client.setup(game)
+	for i, r in enumerate(kept):
+		dst = os.path.join(game, r)
+		os.makedirs(os.path.dirname(dst), exist_ok=True)
+		if os.path.isdir(dst):
+			shutil.rmtree(dst)
+		shutil.move(os.path.join(held, str(i)), dst)
+	os.rmdir(held)
 	for s in ("kubejs/client_scripts/zz_perfeval_fps.js", "kubejs/server_scripts/zz_perfeval_drive.js"):
 		p = os.path.join(game, s)
 		if os.path.exists(p):
@@ -324,6 +340,7 @@ def prepare_game(game, jars=(), fresh_config=False, client_config=None, world=No
 
 
 DISPLAY_MODE = "real"  # --display
+XMX = "4G"  # --xmx; the perf evals keep the owner's own heap
 
 
 def launch(game, plan_path, server=None, ownsrv=None):
@@ -334,7 +351,7 @@ def launch(game, plan_path, server=None, ownsrv=None):
 	buf = io.StringIO()
 	try:
 		with contextlib.redirect_stdout(buf):
-			eval_client.launch(game, server=server, ownsrv=ownsrv, display=DISPLAY_MODE)
+			eval_client.launch(game, server=server, ownsrv=ownsrv, display=DISPLAY_MODE, xmx=XMX)
 	except SystemExit as e:
 		sys.exit(f"launch refused: {e}")
 	finally:
@@ -539,7 +556,8 @@ def flag(a, name):
 
 def serve(a):
 	bare = "--bare" in a
-	a = [x for x in a if x != "--bare"]
+	keep_dh = "--dh" in a
+	a = [x for x in a if x not in ("--bare", "--dh")]
 	game = os.path.abspath(opt(a, "--game", GAME))
 	join, ownsrv, world = opt(a, "--join"), opt(a, "--ownsrv"), opt(a, "--world", "flat_creative")
 	jars = opts(a, "--jar")
@@ -553,10 +571,14 @@ def serve(a):
 	chan_dir = os.path.join(game, "cdev_channel")
 	shutil.rmtree(chan_dir, ignore_errors=True)
 	prepare_game(game, jars, world=None if join else world, fresh_config=bare, world_src=opt(a, "--world-src"),
-				 options=opts(a, "--option"))
+				 options=opts(a, "--option"), keep=opts(a, "--keep"))
 	if bare:
 		make_bare(game)
 	apply_client_changes(game, drops, configs)
+	if not keep_dh:
+		for f in glob.glob(os.path.join(game, "mods", "DistantHorizons-*.jar")):
+			os.unlink(f)
+			print("dropped", os.path.basename(f), "(default; --dh keeps it)")
 	for spec in opts(a, "--file"):
 		src, _, rel = spec.partition("=")
 		os.makedirs(os.path.dirname(os.path.join(game, rel)) or game, exist_ok=True)
@@ -628,9 +650,11 @@ def apply_client_changes(game, drops=(), configs=()):
 
 
 def main():
+	global XMX
 	a = sys.argv[1:]
 	if not a:
 		sys.exit(__doc__)
+	XMX = opt(a, "--xmx") or XMX
 	if a[0] == "serve":
 		return serve(a[1:])
 	if a[0] == "stop":

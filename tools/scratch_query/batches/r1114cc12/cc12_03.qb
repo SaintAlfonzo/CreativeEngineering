@@ -4,6 +4,8 @@
 pace 2
 
 ## SQ-CC12-03 | full pack on Common 1.2.0: no mixin or class error, startup files loaded, swap aliases installed
+@family server/load/tech
+@feature creative_engineering
 bootexpect Done \(
 bootreject Mixin apply failed|InvalidMixinException
 bootexpect \[swaps\] \d+ permanent alias

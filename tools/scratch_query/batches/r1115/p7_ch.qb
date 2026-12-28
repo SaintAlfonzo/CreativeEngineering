@@ -7,6 +7,8 @@
 pace 1
 
 ## SQ-MIN-03 | reduced set: no Constructor for / errored recipe / incomplete failed / ReferenceError / Couldn't parse loot table; no ERR hit
+@family server/load/food
+@feature creative_delight
 bootexpect Done \(
 bootreject Missing or unsupported mandatory
 shell grep -nE "Constructor for|errored recipe|incomplete failed|ReferenceError|Couldn't parse loot table" logs/latest.log logs/kubejs/*.log | cut -c1-300 | head -10

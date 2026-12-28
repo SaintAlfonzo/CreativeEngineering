@@ -1,0 +1,30 @@
+{
+  "__comment": "26.4 icicle_cluster numbers (height 3 to 5, density 0.3 to 0.7, rim 0.1, edge 3) at Immersive Weathering's cluster radius (2 to 8) and ceiling search (12).",
+  "type": "frostbittenbackport:icicle_cluster",
+  "config": {
+    "radius": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 2,
+        "max_inclusive": 8
+      }
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 3,
+        "max_inclusive": 5
+      }
+    },
+    "density": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 0.3,
+        "max_exclusive": 0.7
+      }
+    },
+    "chance_of_speleothem_at_max_distance_from_center": 0.1,
+    "max_distance_from_edge_affecting_chance_of_speleothem": 3,
+    "floor_to_ceiling_search_range": 12
+  }
+}

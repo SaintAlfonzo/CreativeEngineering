@@ -3,10 +3,12 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
+issueTrackerURL="https://github.com/SaintAlfonzo/CreativeEngineering/issues"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
+displayURL="https://github.com/SaintAlfonzo/CreativeEngineering"
 displayName="${mod_name}"
 authors="${mod_authors}"
 itemIcon="creativelabels:sticky_note"

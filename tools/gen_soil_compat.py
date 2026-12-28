@@ -93,11 +93,11 @@ JAVA_BASES = {
 		state('fruitsdelight:lemon_tree', {'age': '4'}), [GRASS]),
 }
 
-# Data the Backported Vinery port serves at runtime from its donor jars (vinery_upstream/, never in mods/; the port
+# Data the Backported Vinery port serves at runtime from its donor jars (upstream/, never in mods/; the port
 # translates 1.5.5 data to 1.19.2 in memory, alcohol.md B4.8). Only the grape bush patches are read: they pass through
 # the translation unchanged, while other 1.5.5 worldgen (trees) is rewritten by the port and must not be copied raw.
 DONOR_JARS = {
-	'vinery_upstream/letsdo-vinery-fabric-1.5.5.jar': re.compile(r'^vinery:(taiga_|savanna_)?(red|white)_grape_bush$'),
+	'upstream/letsdo-vinery-fabric-1.5.5.jar': re.compile(r'^vinery:(taiga_|savanna_)?(red|white)_grape_bush$'),
 }
 
 # Java-only features that test grass_block inside the feature code; no JSON override can reach them.

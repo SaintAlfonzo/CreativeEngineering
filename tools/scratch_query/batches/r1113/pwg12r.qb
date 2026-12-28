@@ -16,6 +16,8 @@
 pace 1
 
 ## SQ-PWG-SETUP12R | copy the current P6/P7/P8 probes, reload; forceload X 1290-1320 Z 1495-1680, clear its animals (not a row)
+@family server/blocks/tech
+@feature power_grid
 shell for p in pwg_p6_probe pwg_p7_probe pwg_p8_probe; do cp $INST/tools/scratch_query/$p.js kubejs/server_scripts/zz_$p.js; done; ls -la kubejs/server_scripts/ | grep -E 'zz_pwg_p[678]'
 > reload
 sleep 40
@@ -33,6 +35,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 expect \[zpwg8\] done
 
 ## SQ-PWG-54 | rerun at X 1300 (pwg12 built it at X 1100): PWG-23 solar panel at noon, 4-panel series multiblock at 30 ohm, biome overrides (fix B10), night, solar panel bearing (lastException, contraptions all after assemble and 100 ticks later)
+@family server/blocks/tech
+@feature power_grid
 > time set 6000
 > weather clear
 > zpwg3 place 1300 -60 1500 powergrid:solar_panel facing=down
@@ -116,6 +120,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look panel A noon terminals about 18 to 21 V across 7 ohm (pwg10 60 W), sky 15; 4-panel series string at 30 ohm: P = V^2 / 30 about 3.5 to 4 x panel A (current near one panel's 3.5 A, V about 4 x; record); panel B lower power than A, panel A already reads the pwgsolar override here (datapack loaded since pwg12's SQ-PWG-54, so A and B match; the override=none part is pwg12's); night: B terminals 0; bearing: the two `contraptions all` reads (right after assemble, 100 ticks later): controlled count, the entity's removed / alive / controller, the bearing's movedContraption (null, set to a listed entity, or set to an entity not in the level) and how it was read (field or isAttachedTo); output non-zero at noon; record the box types line
 
 ## SQ-PWG-63 | PWG-38 modular display: insert, flip coils, module type, dye and wrench on the slot centre, value box, removal, burnout, drops
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1300 -60 1600 powergrid:modular_display facing=north
 > zpwg8 fp 1300 -60 1598
 > zpwg8 hold powergrid:display_module 4
@@ -192,6 +198,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look value box use (empty hand, not sneaking, slot centre): nothing in the md lines after it changes (record its result=); burnout: the 1606 md reads after about 2 and 10 ticks show temp rising past 125, then slot 0 empty and temp=22; insert / pulse: 20 V over the 25 ohm coil = 0.8 A, 16 W; md option= and lastHitSlot after mdtype (record)
 
 ## SQ-PWG-60 | PWG-36 Electro-Zapper: projectile, 8 damage, chain share above 0.6 power, 0.6 and empty (0.5 floor, wear)
+@family server/jarsets/tech
+@feature power_grid
 > summon minecraft:villager 1300 -60 1575 {NoAI:1b}
 > zpwg7 fp 1300 -60 1568
 > zpwg7 hold powergrid:electrozapper
@@ -234,6 +242,8 @@ reject \[zpwg7\] (error|unknown subcommand)
 look health as deltas (MCA villagers regenerate about 1 per 190 ticks): chain, each of the three about -2.667 from 20 (the read 1 s after); low power, the target about -1.6 from the hp read just before that zap (also its zap target health=), the two neighbours unchanged from that read; empty, the single villager 20 -> 16 (only one villager in the box after the kill); motion length about 4 on each projectile line; each hp right after a zap: projectile gone (not a Living, check none listed); villager max health 20 (MCA villagers may differ: record); an error line after "projectiles ... -> 1" is the fake player's missing connection: record it, not a port fail; no damage at all: Loading Protection (protectionDuration 1 set?)
 
 ## SQ-PWG-64 | PWG-38 CRT electron gun (anode current by grid and heater), encasing with andesite and brass, dye, sneak-wrench back
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1300 -60 1615 powergrid:crt facing=north
 > zpwg3 src 1303 -60 1615 12
 > zpwg3 w 1303 -60 1615 0 1300 -60 1615 1
@@ -296,6 +306,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look the five [zpwg3] gauge values in order (anode current): about 0.1 (grid 0, heater 12 V), about 0.05 (grid -5), about 0 (grid -10), about 0 (grid 0, heater 8 V), about 0.117 (heater 13 V); crt terminals T1 - T0 = the heater voltage, T3 - T0 about 1000 minus the gauge drop; sneak wrench: does the casing come back (drops line or the fake player's hand; upstream sets the block only: record); the colour resets to red (14) on every case change: the block entity is replaced, upstream-same
 
 ## SQ-PWG-65 | PWG-39 plotter (buffer by RPM, samples, 16 RPM floor, dye), punch card reader (angle, bits, comparator, side insert, hopper), alarm bell, B15 card dropped
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1298 -60 1630 create:creative_motor facing=east
 > zpwg3 place 1299 -60 1630 create:shaft axis=x
 > zpwg3 place 1300 -60 1630 powergrid:plotter facing=north
@@ -386,6 +398,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look plotter: head moves between the 64 RPM calls, samples about 0.5 at +10 V, about -0.5 at -10 V, 1 at 30 V; at 8 RPM head unchanged between the two calls; reader polls: angle rising about 1 per 16 ticks (stays 0: motor sign wrong for this facing, record), comparator and redstone = floor(angle), reader terminals T1 near T0 on even columns only, bell volume about 0.95 on even columns (the reader's closed switch drops about 0.48 V: 0.476 A x 2) and 0 on odd; side insert: angle 16 at once and falling; hopper: the last reader read before B15 shows card=powergrid:punch_card with angle near 0 (the read after the extract shows card=none)
 
 ## SQ-PWG-66 | PWG-40 CC: Tweaked peripherals (probe side and a real computer, B17 main-thread setValue), display link to a display board
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1300 -60 1660 powergrid:voltage_gauge facing=north
 > zpwg3 src 1300 -60 1657 12
 > zpwg3 w 1300 -60 1657 0 1300 -60 1660 0

@@ -1,6 +1,6 @@
 # Brief: food / stack-sizes
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# food`, Sub `stack-sizes`; checked 2026-10-31 (brief sweep:
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# food`, Sub `stack-sizes`; checked 2026-10-31 (brief sweep:
 line numbers, the 2026-10-30 `/dumpstacks`, the Brewin' port path). Reference writeup:
 [stack_sizes.md](../stack_sizes.md) (generated, no test prefix). The policy lives in
 [tools/gen_stack_sizes.py](../../tools/gen_stack_sizes.py). Its output,

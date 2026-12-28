@@ -1,6 +1,6 @@
 # Features table audit, 2026-11-16
 
-Plan: [plan_process_overhaul.md](../plan_process_overhaul.md) P3.3 item 2. Source: `features.tsv` at commit afea3f23 (183 rows),
+Plan: [plan_process_overhaul.md](../old_plans_need_execute/plan_process_overhaul.md) P3.3 item 2. Source: `features.tsv` at commit afea3f23 (183 rows),
 now `features.csv`. Row numbers below are file lines (header = 1). Proposed values for every row (jars, queue codes,
 reference, override) are in the agent's `features_proposed.csv`; the migration applies them. Evidence: class and script
 locations in `development/*/src` and `kubejs/data/<ns>/kubejs` today (not the writeups' pre-carve paths), queue sections

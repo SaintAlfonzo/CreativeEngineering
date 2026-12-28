@@ -305,6 +305,13 @@ var i = global.item;
 
 // ############################## Blocks ##############################
 
+	// Rain-proof fuel (#creativecommon:campfire/rain_proof_fuel, creativecompat blocktags.js: the same list; signal smoke
+	// via Creative Common CampfireSignalFuelMixin; gameplay/misc #2, 1.4.0 ruling B68)
+	[i.coal_block, i.charcoal_block, i.architects_palette_charcoal_block, i.hay_bale, i.straw_bale, i.thatch, i.bamboo_thatch,
+		i.frond_thatch, i.beachgrass_thatch, i.coke, i.petcoke_block, i.biomass_pellet_block, i.dried_kelp_block, i.kelp_block,
+		i.ochre_kelp_block, i.polar_kelp_block, i.thorny_kelp_block, i.tongue_kelp_block
+	].forEach(fuel => addTooltips(e, [fuel, ['A campfire on top stays lit in rain and sends signal smoke', col.norm]]));
+
 	addTooltips(e,
 		[i.hay_bale, ['Reduces fall damage', col.good]],
 		[i.crying_obsidian, ['Ignite to light permanent soul fire', col.rare]],
@@ -324,9 +331,13 @@ var i = global.item;
 	addTooltipPattern(e, 'minecraft:*_banner', ['Placeable underneath blocks and rope', col.norm]);
 	addTooltips(e,
 		[i.vine, ['Can be trimmed w/ shears to prevent growth', col.norm]],
-		[i.campfire, ['Boosts elytra users upward when placed on hay bale', col.norm]],
-		[i.soul_campfire, ['Pulls elytra users downward when placed on hay bale', col.norm]],
-		[i.sponge, ['Can be placed on top of water', col.norm]]
+		[i.campfire, ['Boosts elytra users upward when placed on a hay bale, thatch, coal, charcoal, coke or dried kelp block', col.norm]],
+		[i.soul_campfire, ['Pulls elytra users downward when placed on a hay bale, thatch, coal, charcoal, coke or dried kelp block', col.norm]],
+		[i.sponge, ['Can be placed on top of water', col.norm]],
+		// Ropes keep distinct jobs (merges/materials #2, item_merges.md 5.5); names in namechanges.js
+		[i.fd_rope, ['Climbable, supports the growth of tomato vines. Use again to extend rope lower', col.norm]],
+		[i.supplementaries_rope, ['Climbable, nets and tightwires can be walked across. Use again to extend rope lower. Requires support like scaffolding', col.norm]],
+		[i.beautify_rope, ['Climbable, acts like chain', col.norm]]
 	);
 
 // ############################## Immersive Engineering ##############################
@@ -355,8 +366,6 @@ var i = global.item;
 		[i.cr_filter, ['Craftable with tough fabric', col.eng]],
 		[i.cr_attribute_filter, ['Craftable with tough fabric', col.eng]],
 		[i.cr_nozzle, ['Craftable with tough fabric', col.eng]],
-		[i.cr_pulley, ['Craftable with tough fabric', col.eng]],
-		[i.cr_sail, ['Craftable with tough fabric', col.eng]],
 		[i.speaker, ['Make announcements in chat, display message on screen, or speak through narrator', col.rare]],
 		[i.woven_mesh, ['Craftable with tough fabric', col.eng]],
 		[i.mechanical_crafter, ['Crafted with gold', col.eng]],
@@ -384,7 +393,7 @@ var i = global.item;
 	// kubejs/assets/creativedelight/kubejs/<mod>/client.js
 
 	// Fantasy Furniture's seven ovens run smoking recipes with normal fuel (their OvenBlockEntity); expect 7 matches.
-	addTooltipPattern(e, 'fantasyfurniture:*/oven', ['Works like a smoker', col.norm]);
+	addTooltipPattern(e, 'fantasyfurniture:*/oven', ['Only smokes food, like a smoker: no smelting or baking recipes', col.norm]);
 
 	// Brewin' and Chewin' keg temperature blocks: Creative Brewing (assets/creativebrewing/kubejs/brewinandchewin/tooltips.js).
 

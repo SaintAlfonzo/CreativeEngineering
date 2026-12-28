@@ -2,14 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=216d1fc867d5 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `potions/enchanting #5` | Testing | S+ C P | Floral enchantment: shearing vines |
-<!-- generated:status_index end open_work -->
-
 | Part | Status | Files | Knobs |
 |---|---|---|---|
 | Shears stop modded vines (Floral Enchantment, Botania solid vine, any later `VineBlock`) | BUILT 2026-10-31, Creative Common 1.1.04 installed 2026-10-31 00:44; scratch server PASSED r1031 (2026-10-31, SQ-VS-01 to -08) | `block/VineShearing`, `mixin/VineBlockShearMixin` | `[vine_shearing] enabled`, `cutBelow` |
@@ -36,7 +28,7 @@ subclasses) or `MultifaceBlock`. `client_mods/` is empty.
 | Vanilla vine | `VineBlock` | random tick spread | Quark: shears -> `quark:cut_vine` (never grows), same vine below removed | unchanged (Quark) |
 | Floral Enchantment flower vines (16 `*_vine` + wither rose vine) | `VineBaseBlock`, `WitherVineBaseBlock` extends `VineBlock` | vanilla vine spread (no override) | nothing | shears -> `fertile=false` |
 | Botania solid vine | `SolidVineBlock` extends `VineBlock` | vanilla vine spread (Botania empties `tick`, not `randomTick`) | nothing | shears -> `fertile=false` |
-| Quark cut vine | `CutVineBlock` extends `QuarkVineBlock` | never (its `randomTick` calls the empty `tick`) | - | unchanged |
+| Quark cut vine | `CutVineBlock` extends `QuarkVineBlock` | never (its `randomTick` calls the empty `tick`) | - | a side face also holds on a wall vanilla's vine accepts (Quark only asked the vine above, so a lone cut vine turned to air), Creative Compat `QuarkCutVineSupportMixin` (2026-12-10, misc-gameplay #6) |
 | Vinery jungle grape vines | `GrapeVineBlock` extends `VineBlock` | ripening + vanilla spread | shears toggle `sterilized` (no random ticks) | unchanged; WTHIT line added |
 | Weeping, twisting, cave vines, kelp, Upgrade Aquatic kelps | `GrowingPlantHeadBlock` (tip) | tip age < 25 random-ticks | nothing (1.20 added shears) | shears on the tip -> age 25 |
 | IW ivy | `IvyBlock` extends `MultifaceBlock` | age < 10 random-ticks | shears -> age 10 (IW) | unchanged; WTHIT line added |
@@ -124,7 +116,7 @@ config label is now "Sheared Grass and Vines".
 
 ## 7. In-game tests
 
-Scratch-server checks: [scratch_queue.md](testing/scratch_queue.md) "Vine shearing" (SQ-VS-01 to 04), plus the
+Scratch-server checks: `scratch_queue.md` (removed 2026-12-01) "Vine shearing" (SQ-VS-01 to 04), plus the
 fake-player shears rows SQ-VS-05 to -08 (server halves of VS-01, VS-03, VS-05 to VS-07): all PASSED r1031 (2026-10-31).
 The looks, WTHIT lines and VS-09 to VS-11 are still in game only.
 

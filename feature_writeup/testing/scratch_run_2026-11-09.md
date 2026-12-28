@@ -65,7 +65,7 @@ PASS 9 (counting -10r with -10), FAIL 5, LOOK 0 open. Not run: SQ-WO-14 to -37, 
 
 ## Queue banner lines
 
-Moved from the top of [scratch_queue.md](scratch_queue.md) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
+Moved from the top of `scratch_queue.md` (removed 2026-12-01) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
 
 - the partial run r1109wo (SQ-WO Wise Oak, [scratch_run_2026-11-09.md](scratch_run_2026-11-09.md) 1)
 - the partial run r1108hh (SQ-HH full suite, 2026-11-09)

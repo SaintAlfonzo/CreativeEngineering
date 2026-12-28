@@ -181,6 +181,6 @@ Not run: every client row (CQ-); SQ-VH-11, SQ-OB-11 (no suitable old save); SQ-F
 
 ## Queue banner lines
 
-Moved from the top of [scratch_queue.md](scratch_queue.md) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
+Moved from the top of `scratch_queue.md` (removed 2026-12-01) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
 
 - r1111 (steps 1 to 5 done, step 5 = SQ-HH rest, SQ-VH, SQ-OB, SQ-SCAT; [scratch_run_2026-11-11.md](scratch_run_2026-11-11.md))

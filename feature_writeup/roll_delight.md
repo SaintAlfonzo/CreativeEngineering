@@ -52,17 +52,6 @@ asks for it by name. Upstream bugs are fixed (3.5).
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=cc64da09d4ed -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (Planned 1, Testing 3), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `food/types-and-tuning #20` | Planned | S P | Short effects for seafood |
-| `largecontent/mod-additions #12` | Testing | none | Overlap analysis of five small farming mods, then per-mod ports |
-| `largecontent/mod-additions #39` | Testing | S~ C P T | Roll Delight 1.3.1 port |
-| `tooltips #20` | Testing | C | Chopsticks tooltip: double mod name label |
-<!-- generated:status_index end open_work -->
-
 | Part | Where | Status |
 |---|---|---|
 | Inventory: 14 items + 3 blocks (17 registry ids), no effects, no potions, 17 recipes, 3 block loot tables, 1 tag, no worldgen, no advancements | 1, 3 | read from jar and code |
@@ -113,7 +102,7 @@ that hand out rolls, a pot-cooked nether wart, and chopsticks that eat the off-h
 | Mushroom Roll / Slice | none (first vegetarian maki) | cabbage + brown mushroom colony in a roll | **added** (owner) |
 | Tobiko Roll | *overlaps w/ Oceanic Delight Fish Egg Roll / Slice* and Miner's Weird Caviar (fish roe) | Same idea (roe roll); Tobiko uses frog spawn, Oceanic uses fish eggs | **added** (owner); frogspawn source in 2.4 |
 | Golden Roll / Slice | *overlaps w/ Golden Food* (golden carrot, golden cooked cod / mutton) | Made from 2 iron + 3 gold ingots + golden carrot; a gold food outside the pack's golden-food rules | **added, folded into the golden food system** (2.3) |
-| Ancient Roll / Slice | none (pitcher plant, torchflower upstream) | Both upstream ingredients are 1.20-only (B2) | **added** (owner): Ancient Fruit + Chorus Flower (3.1) |
+| Ancient Roll / Slice | none (pitcher plant, torchflower upstream) | Both upstream ingredients are 1.20-only (B2) | **added** (owner): Ancient Fruit + Chorus Flower (3.1); kept, texture and recipe get rendered and reviewed (owner, 2026-12-05; `texture-tooling #3`, `#4`) |
 | Nether Roll | none (raw porkchop + cooked nether wart upstream) | | **added** (owner): raw pork, raw bacon or Prepared Flesh (3.1) |
 | Cooked Nether Wart | Farmer's Respite Nether Wart Sourdough uses wart, no cooked form exists | bowl food | **added** (owner); family and stack in 4.1 |
 | Legendary / Mythical Roll Medley | *overlaps w/ FD Rice Roll Medley* (`RiceRollMedleyBlock`, a `FeastBlock`, 8 servings, taken with an empty hand) | The FD medley already hands out rolls with no bowl, so the upstream behavior is the FD behavior | **added** (owner), built as the FD medley (3.2); D8 settled |
@@ -150,8 +139,9 @@ so on), not as a special recipe. The upstream recipe (2 iron + 3 gold ingots + g
   tier in [food.md](food.md), not the upstream 12 / 1.2. Same plating, never-canned and stack rules as the other golden foods.
 - **Values (2026-11-04, plan_meals_rolls_bbq.md B3):** the golden rule of [food.md](food.md) 3.16 on the Rice Roll (14 / 0.6):
   x2 hunger capped at 20, modifier kept, so **20 / 0.6**, applied by the `PAIRS` map of CD `goldenfood/golden_values.js`
-  (the member registers the same numbers). Slice static **10 / 0.5** (half the roll, the Rice Roll's own ratio). No effects,
-  not always edible, stack 64 on both. The Golden Dried Kelp value and effect copy (`roll_delight/food_values.js`) is gone.
+  (the member registers the same numbers). Slice static **10 / 0.5** (half the roll, the Rice Roll's own ratio). Always
+  edible, as all golden food (plan_1.3.1.md R4-2, owner, 2026-12-05); Nourishment from the golden comfort rule (ROLL-25);
+  stack 16 on both (owner, 2026-12-23). The Golden Dried Kelp value and effect copy (`roll_delight/food_values.js`) is gone.
 - **Slice not gildable:** made only by cutting the Golden Roll; no `goldenGild` / `goldenEnchant` names it (checked 2026-11-04).
 - **No enchanted tier** unless the Golden Food rules create one for every golden food (`goldenEnchant`); nothing added for the roll.
 - Chopsticks row (Night Vision) keeps the slice.
@@ -210,7 +200,7 @@ craft of already-cooked food, output total = input total (ratio 1.0), not the 1.
 | Salmon Maki Roll (4 salmon slice 4 + 2 rice 12 + 3 kelp 3) | 19 | 15 / 0.6, slices 9 | **13 / 0.6**, slices **6 / 0.5** |
 | Mushroom Roll (cabbage 2 + 2 rice 12 + colony 0 + 3 kelp 3) | 17 | 14 / 0.6, slices 8 | **11 / 0.6**, slices **6 / 0.5** |
 | Ancient Roll (ancient fruit 4 + 2 rice 12 + chorus flower 0 + 3 kelp 3) | 19 | 16 / 0.6, slices 10 | **13 / 0.6**, slices **6 / 0.5** |
-| Golden Roll | golden tier ([food.md](food.md)), base Rice Roll | 12 / 1.2, slices 6 | golden rule on the Rice Roll (2.3, 2026-11-04): **20 / 0.6**, no effects, stack 64; slice **10 / 0.5**, no effects, stack 64 (was the Golden Dried Kelp copy: 4 / 1.2, always edible, Regeneration II, Absorption I, Nourishment, stack 16; slice 2 / 1.2) |
+| Golden Roll | golden tier ([food.md](food.md)), base Rice Roll | 12 / 1.2, slices 6 | golden rule on the Rice Roll (2.3, 2026-11-04): **20 / 0.6**, no effects, stack 16; slice **10 / 0.5**, no effects, stack 16 (owner, 2026-12-23) (was the Golden Dried Kelp copy: 4 / 1.2, always edible, Regeneration II, Absorption I, Nourishment, stack 16; slice 2 / 1.2) |
 | Tobiko Roll (3 Rice Roll Slice 21 + frogspawn 0 -> 3) | 21 | 7 / 0.6 | **7 / 0.6** (ratio 1.0: unchanged) |
 | Nether Roll (2 porkchop 6 + cooked nether wart 6 -> 2) | 12 | 7 / 0.7 | **6 / 0.7** (bacon or Prepared Flesh inputs give less raw hunger; the roll stays 6) |
 | Cooked Nether Wart | wart 0 + bowl | 6 / 0.3 | 6 / 0.3 (as Cooked Rice 6 / 0.4; saturation kept) |
@@ -537,30 +527,30 @@ SQ-ROLL-03 and -04 (ROLL-07, 08, 09) OPEN: `zq useitem` tries the main hand only
 so nothing was eaten; rerun after the off-hand fallback in the probe.
 
 - [ ] **ROLL-01:** Boot with the CD jar -> no `Failed to parse` naming `roll_delight` in `latest.log`
-- [ ] **ROLL-02:** JEI search "roll" -> every kept Roll item has a recipe; Rice Roll present (D3), no Ancient Roll (D2), Salmon Maki Roll present (D12)
+- [ ] **ROLL-02:** JEI search "roll" -> every kept Roll item has a recipe; Rice Roll present (D3), Ancient Roll present (D2, kept; review: SF-D6), Salmon Maki Roll present (D12)
 - [ ] **ROLL-03:** Cut a Rice Roll and a Mushroom Roll on the board plus Salmon Maki Roll -> 3 slices each, values per 3.1.1
 - [ ] **ROLL-04:** Craft Tobiko from frogspawn + 3 Rice Roll Slices -> 3 Tobiko Rolls
 - [ ] **ROLL-05:** Break frogspawn with shears, then with a hand -> shears drop frogspawn; hand drops nothing
-- [ ] **ROLL-06:** Cook nether wart in the Cooking Pot with a bowl -> Cooked Nether Wart; no bowl, no output
+- [ ] **ROLL-06:** Cook nether wart in the Cooking Pot with a bowl -> Cooked Nether Wart; no bowl, no output *2026-12-04 scratch server (r1204, SQ-W4D-04): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **ROLL-07:** Chopsticks main hand, Mushroom Roll Slice in off-hand, hunger 19 -> slice eaten by the normal animation, hunger 20 (not 27), saturation <= 20, the food's effects last longer (D11), chopsticks lose 1 durability
 - [ ] **ROLL-08:** Chopsticks with a dirt block, a non-listed food, or a listed food at full hunger in off-hand -> no durability lost (B5), nothing eaten extra
 - [ ] **ROLL-09:** Chopsticks eat 10 slices in a row from hunger 10 -> saturation never exceeds hunger; Spice of Life counts the food
 - [ ] **ROLL-10:** Place a Legendary Medley, take all servings -> 3 + 3 + 2 items, then the bowl; block gone
 - [ ] **ROLL-11:** Break a half-eaten medley -> remaining items + bowl drop
 - [ ] **ROLL-12:** Wrapped Chopsticks: add 3, take 4 -> stacks to 4 visually; 4 chopsticks back, block gone
-- [ ] **ROLL-13:** Golden Roll recipe in JEI and its food tags -> `goldenGild` on Rice Roll (nugget ring, mixer, Arc Furnace), `golden` type and tag, no iron
+- [x] **ROLL-13:** Golden Roll recipe in JEI and its food tags -> `goldenGild` on Rice Roll (nugget ring, mixer, Arc Furnace), `golden` type and tag, no iron *2026-12-04 scratch server PASSED (r1204, SQ-W3D-07).*
 - [ ] **ROLL-14:** Chopsticks on an FD Rice Roll Medley and on a Roll medley -> one serving eaten in place through the normal path, same caps as ROLL-07, 1 durability
-- [ ] **ROLL-15:** Nether Roll with raw porkchop, with raw bacon, with Prepared Flesh, and mixed -> 2 Nether Rolls each time; JEI shows all three
+- [x] **ROLL-15:** Nether Roll with raw porkchop, with raw bacon, with Prepared Flesh, and mixed -> 2 Nether Rolls each time; JEI shows all three *2026-12-04 scratch server PASSED (r1204, SQ-W3D-07).*
 - [ ] **ROLL-16:** Anvil and enchanting table with chopsticks -> Unbreaking and Mending offered and applied; a Mending orb repairs them; durability 64
 - [ ] **ROLL-17:** Chopsticks tooltip; empty off-hand right-click -> two lines as in 3.3; `latest.log` gets no empty INFO line (B7)
 - [ ] **ROLL-18:** Medley with an empty hand, then with a held block and a held non-block -> empty hand takes servings in order; the held block places against the medley (B9); no other held item takes one
 - [ ] **ROLL-19:** Eat 5 different chopstick foods with chopsticks, then Spice of Life screen -> each counts as eaten, as if by hand (diversity, AppleSkin preview, no extra hunger)
-- [ ] **ROLL-20:** Ancient Roll in JEI and craft; Cooked Nether Wart can -> recipe shows Ancient Fruit and Chorus Flower; the cooked wart can exists and opens to 4 servings
+- [x] **ROLL-20:** Ancient Roll in JEI and craft; Cooked Nether Wart can -> recipe shows Ancient Fruit and Chorus Flower; the cooked wart can exists and opens to 4 servings *2026-12-04 scratch server PASSED (r1204, SQ-W3D-07).*
 - [ ] **ROLL-21:** Hover a chopstick food without effects (Salmon Slice), one with effects (Glowing Calamari Roll, Cooked Rice), and a non-listed food -> first: `Can be eaten in the offhand w/ chopsticks`; the effect foods: `..., lengthens effect length`; non-listed: no line
 - [ ] **ROLL-22:** Anvil repair of damaged chopsticks with oak, spruce and a modded plank -> each repairs
 - [ ] **ROLL-23:** JEI uses of Cooked Nether Wart; `/dumptags` item `creativedelight:food_type/cooked/veggie` -> Nether Roll only (and its can); not in the cooked-vegetable tag; the can still crafts
 - [ ] **ROLL-24:** Hover the Salmon Maki slice -> "Salmon Maki Roll Slice"
-- [ ] **ROLL-25:** Eat a Golden Roll and a Golden Roll Slice (AppleSkin) -> 20 / 0.6 and 10 / 0.5, the Nourishment 2:00 effect is expected (the `comfort_nourishment` golden rule), not eaten at full hunger, stack 64
+- [ ] **ROLL-25:** Eat a Golden Roll and a Golden Roll Slice (AppleSkin) -> 20 / 0.6 and 10 / 0.5, the Nourishment 2:00 effect is expected (the `comfort_nourishment` golden rule), eaten at full hunger too (all golden food: plan_1.3.1.md R4-2), stack 16
 - [ ] **ROLL-26:** JEI uses of the Golden Roll Slice -> cutting result only; no gilding recipe with the slice as base or result
 - [ ] **ROLL-27:** JEI search "canned" for any roll, slice or medley -> none
 

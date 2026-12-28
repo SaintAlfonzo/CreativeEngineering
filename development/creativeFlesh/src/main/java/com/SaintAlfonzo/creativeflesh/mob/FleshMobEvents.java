@@ -3,7 +3,9 @@ package com.SaintAlfonzo.creativeflesh.mob;
 
 import com.SaintAlfonzo.creativeflesh.CFConfig;
 import com.SaintAlfonzo.creativeflesh.CreativeFlesh;
+import com.SaintAlfonzo.creativeflesh.incubator.IncubatorPool;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -18,7 +20,7 @@ import net.minecraftforge.fml.common.Mod;
  *   <li>fire damage ({@code DamageSource.isFire()}: in fire, on fire, lava, hot floor, fireballs) to a flesh mob x
  *   {@code fireMultiplier} (upstream's own extra burn damage is canceled, {@code FthNoExtraFireMixin});</li>
  *   <li>on joining a level: path malus for fire and lava and the {@link AvoidHazardGoal} at priority 0, the Drifter
- *   included.</li>
+ *   included; and the {@link InvestigateGoal} at priority 1 (it runs only without a target), not for incubators.</li>
  * </ul>
  */
 @Mod.EventBusSubscriber(modid = CreativeFlesh.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
@@ -40,8 +42,13 @@ public final class FleshMobEvents {
 		mob.setPathfindingMalus(BlockPathTypes.DAMAGE_FIRE, cfg.malusDamageFire.get().floatValue());
 		mob.setPathfindingMalus(BlockPathTypes.DANGER_FIRE, cfg.malusDangerFire.get().floatValue());
 		mob.setPathfindingMalus(BlockPathTypes.LAVA, cfg.malusLava.get().floatValue());
-		if (!cfg.hazardAvoidance.get()) return;
-		boolean present = mob.goalSelector.getAvailableGoals().stream().anyMatch(w -> w.getGoal() instanceof AvoidHazardGoal);
-		if (!present) mob.goalSelector.addGoal(0, new AvoidHazardGoal(mob));
+		if (cfg.hazardAvoidance.get() && !has(mob, AvoidHazardGoal.class)) mob.goalSelector.addGoal(0, new AvoidHazardGoal(mob));
+		if (!IncubatorPool.isIncubator(mob.getType()) && !has(mob, InvestigateGoal.class)) {
+			mob.goalSelector.addGoal(1, new InvestigateGoal(mob));
+		}
+	}
+
+	private static boolean has(PathfinderMob mob, Class<? extends Goal> goal) {
+		return mob.goalSelector.getAvailableGoals().stream().anyMatch(w -> goal.isInstance(w.getGoal()));
 	}
 }

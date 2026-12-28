@@ -32,19 +32,5 @@ if (global.CD) global.CD.genPut('placeable', 'miners_delight', {
   "squid_sandwich",
   "vegan_hamburger",
   "vegan_wrap"
- ],
- "placeable_on_coaster": [
-  "bowl_of_stuffed_squid",
-  "cave_hamburger",
-  "cave_soup",
-  "glow_ink_pasta",
-  "pasta_with_veggieballs",
-  "plate_of_fake_meatloaf",
-  "plate_of_glazed_arachnid_limbs",
-  "squid_sandwich",
-  "takoyaki",
-  "vegan_hamburger",
-  "vegan_steak_and_potatoes",
-  "vegan_wrap"
  ]
 })

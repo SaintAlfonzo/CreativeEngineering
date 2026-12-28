@@ -14,10 +14,10 @@
 //   cookie dough dough + 2 sugar (manual craft)
 //   cake         baked base + frosting + 2 flavor (manual craft), or raw base + frosting + 2 flavor (oven).
 //                Plain cake: 3 frosting, or 2 frosting + a red berry.
-//   pie          oven: crust + 3 fruit + 2 sugar (honey bottles count as sugar), or crust + a full can of that
+//   pie          oven, or one by one on the crust (assembly): crust + 3 fruit + 2 sugar (honey bottles count as sugar), or crust + a full can of that
 //                pie's filling. Filling: 3 fruit + 2 sugar in the cooking pot, an empty can in the container slot.
 //                Filling + crust also crafts by hand (creativedelight/canning.js, from the can json's "pie" field).
-//   cookie       oven only: cookie dough + 2 flavor -> 12
+//   cookie       oven only: cookie dough + 2 flavor -> 12 (honey: a bottle or a honeycomb, food-tuning #80)
 //   hand pie     oven only: pie crust + the mod's filling -> 1 (baking sheet)
 // "Manual craft" = an NCH id ending in _manual_only, which Create's mixer and mechanical crafter skip. The bases have
 // no Create or IE machine recipe (every other mod's is removed below), except frosting through its fluid.
@@ -46,7 +46,8 @@ ServerEvents.recipes(e => {
 
 		var CAKE = { exp: 0.1, time: 200, tool: i.t_bakeware_cake_pan }
 
-		// [result key, flavor (2 per cake / pie / batch of cookies), pie filling can key (null: none) or a second cake / cookie flavor]
+		// [result key, flavor (2 per cake / pie / batch of cookies), pie filling can key (null: none) or a second cake / cookie flavor,
+		//  a pie's own assembly steps and loops]
 		// G5 begin: CAKES, PIES and COOKIES only reach the global.CD.food family calls below, which skip absent mods' ids
 		var CAKES = [
 			['adzuki_cake', i.roasted_adzuki_beans], ['banana_cake', i.t_fruits_banana],
@@ -60,7 +61,8 @@ ServerEvents.recipes(e => {
 		var PIES = [
 			['apple_pie', i.apple, 'canned_apple_pie_filling'],
 			['chocolate_pie', i.t_bars_chocolate, 'canned_chocolate_pie_filling'],
-			['chorus_pie', i.chorus_fruit, 'canned_chorus_pie_filling'],
+			// its assembly takes the fruit and 250 mB of chorus juice, twice around (baking/baked-goods #4)
+			['chorus_pie', i.chorus_fruit, 'canned_chorus_pie_filling', [i.chorus_fruit, { fill: Fluid.of(global.fluid.chorus_juice, 250) }], 2],
 			['mulberry_pie', i.mulberry, 'canned_mulberry_pie_filling'],
 			['pumpkin_pie', i.pumpkin_slice, 'canned_pumpkin_pie_filling'],
 			['rose_hip_pie', i.rose_hips, 'canned_rose_hip_pie_filling'],
@@ -71,18 +73,19 @@ ServerEvents.recipes(e => {
 			['sweet_potato_pie', i.baked_sweet_potato, 'canned_sweet_potato_pie_filling'],   // Veggies Delight's
 			['truffle_pie', i.truffle, null],                // CCK's (dead: gated on Environmental), from Fungi Delight's truffle (fungi_delight.md 5.1.6)
 			['chorus_fruit_pie', i.chorus_fruit_grain, null], // End's Delight's; no can: Ender's chorus pie owns the chorus filling
+			['cherry_pie', i.t_fruits_cherry, null],          // Create Central Kitchen's block, its item is the pack's (cherry_pie_item.js)
+			['blueberry_pie', i.t_fruits_blueberry, null],    // Delightful's block, its item is the pack's (delightful/pie_items.js)
 		]
+		var HONEY = [i.honey_bottle, i.honeycomb]   // each slot takes either
 		var COOKIES = [
-			['cookie', i.cocoa_beans], ['honey_cookie', i.honey_bottle], ['sweet_berry_cookie', i.sweet_berries],
+			['cookie', i.cocoa_beans], ['honey_cookie', HONEY, HONEY], ['sweet_berry_cookie', i.sweet_berries],
 			['green_tea_cookie', i.green_tea_leaves], ['bayberry_cookie', i.t_fruits_bayberry],
 			['cranberry_cookie', i.t_fruits_cranberry], ['persimmon_cookie', i.dried_persimmon],
 			['lemon_cookie', i.t_fruits_lemon], ['mulberry_cookie', i.mulberry], ['uncanny_cookies', i.mite_crust],
 			['cherry_cookie', i.cherry],                     // abnormals_delight, Vinery's cherry
 			['bat_cookie', i.smoked_bat_wing],               // Miner's Delight
 			// Maple Cookie (Abnormals Delight's): rusticdelight/recipes.js, syrup + honey (creativedelight/members #16)
-			['blazecookie', i.blaze_rod], ['ghastcookie', i.ghasttentacle], ['guardiancookie', i.guardianfillet],
-			['magicbuttercookie', i.magicalbutter], ['magmacookie', i.magma_cream], ['mitecookie', i.rawendermite],
-			['pearlcookie', i.ender_pearl],                  // Hostile Delight's seven
+			['blazecookie', i.blaze_powder], ['magicbuttercookie', i.magicalbutter],   // Hostile Delight's others are out (hostiledelight/recipes.js)
 			// Create Confectionery's Gingerbread Man (was pressed from gingerdough); Gingerbread itself is a bread (below)
 			['gingerbread_man', i.gingerdough, i.any_sweetener],
 
@@ -98,8 +101,10 @@ ServerEvents.recipes(e => {
 		//######################### Gingerbread #########################
 		// Gingerbread is a bread (baking/baked-goods #39, food_families.md): gingerdough bakes into it like a dough into
 		// bread (farmersdelight/recipes.js "Bread from dough"), 1 / 3 / 6 on a baking sheet. Gingerdough is not in
-		// #forge:dough, so it never bakes into plain bread. The upstream furnace and smoker recipes stay.
+		// #forge:dough, so it never bakes into plain bread. The upstream furnace and smoker recipes stay; the campfire is ours
+		// (breads-and-dough #3).
 		if (Platform.isLoaded('create_confectionery')) {
+			R.campfireCooking(i.gingerbread, i.gingerdough, e, 'gingerbread_from_campfire', 0.35, 600)
 			;[1, 3, 6].forEach(k => {
 				R.ceBaking([k > 1 ? n(i.gingerdough, k) : i.gingerdough], Item.of(i.gingerbread, k), e, 'gingerbread_' + k,
 					{ exp: 0.1, time: 200, tool: i.t_bakeware_baking_sheet })
@@ -126,40 +131,51 @@ ServerEvents.recipes(e => {
 		if (global.CD.on('rusticdelight')) {
 			R.shapeless(i.cake_base, [i.batter, i.batter, i.batter, i.any_sweetener, i.any_sweetener], e, 'cake_base_batter_manual_only')
 		}
-		R.ceBaking([n(i.t_flour_or_cornmeal, 2), n(i.eggs, 2), n(i.any_sweetener, 2)], Item.of(i.cake_base_baked, 1), e,
-			'cake_base_baked_flour', CAKE)
-		R.ceBaking([n(i.any_dough, 2), i.eggs, n(i.any_sweetener, 2)], Item.of(i.cake_base_baked, 1), e,
-			'cake_base_baked_dough', CAKE)
-		R.ceBaking([i.cake_base], Item.of(i.cake_base_baked, 1), e, 'cake_base_baked',
-			{ exp: 0, time: 100, tool: i.t_bakeware_cake_pan })
+		// A plain dough block cuts into 3 raw bases (baking/baked-goods #1): 3 dough a base, with no egg or sugar
+		R.fdCutting([i.dough_block, i.sweet_potato_dough_block, i.oat_dough_block].filter(block => Item.exists(block)), i.any_knife,
+			Item.of(i.cake_base, 3), e, 'cake_base_from_dough_block')
+		if (global.has(i.cake_base_baked)) {
+			R.ceBaking([n(i.t_flour_or_cornmeal, 2), n(i.eggs, 2), n(i.any_sweetener, 2)], Item.of(i.cake_base_baked, 1), e,
+				'cake_base_baked_flour', CAKE)
+			R.ceBaking([n(i.any_dough, 2), i.eggs, n(i.any_sweetener, 2)], Item.of(i.cake_base_baked, 1), e,
+				'cake_base_baked_dough', CAKE)
+			R.ceBaking([i.cake_base], Item.of(i.cake_base_baked, 1), e, 'cake_base_baked',
+				{ exp: 0, time: 100, tool: i.t_bakeware_cake_pan })
+		}
 
 		// Pie crust, 3 a craft.
 		R.shapeless(Item.of(i.pie_crust, 3), [i.t_flour_or_cornmeal, i.t_flour_or_cornmeal, i.t_flour_or_cornmeal, i.eggs, i.milk], e, 'pie_crust_flour_manual_only')
 		R.shapeless(Item.of(i.pie_crust, 3), [i.any_dough, i.any_dough, i.any_dough, i.milk], e, 'pie_crust_dough_manual_only')
+		// By machine (baking/baked-goods #1): the dough craft's rate in the Basin under a Press. Not a plain press of dough:
+		// that makes the uncooked waffle (create/recipes.js).
+		R.createCompacting(Item.of(i.pie_crust, 3), [i.any_dough, i.any_dough, i.any_dough, R.createFluidTag(global.fluid.t_milk, 250)], e, 'pie_crust_dough')
 
 		R.shapeless(Item.of(i.frosting, 2), [i.any_sweetener, i.milk, i.milk], e, 'frosting_manual_only')
 		// Frosting fluid (TODO dishes/ingredients #2): the Create route. Heated mixer sugar + 250 mB milk -> 500 mB, the
-		// grid's 2 frosting; the compactor presses 250 mB into 1 frosting; a spout tops a baked base with 750 mB (below).
+		// grid's 2 frosting; the compactor presses 250 mB into 1 frosting; a mixer tops a baked base with 500 mB and a berry (below).
 		R.createMixing(Fluid.of(global.fluid.frosting, 500), [i.any_sweetener, R.createFluidTag(global.fluid.t_milk, 250)], e, 'frosting', 'heated')
 		R.createCompacting(i.frosting, [Fluid.of(global.fluid.frosting, 250)], e, 'frosting')
 		R.shapeless(i.cookie_dough, [i.any_dough, i.any_sweetener, i.any_sweetener], e, 'cookie_dough_manual_only')
 
 		//######################### Cakes (cake pan) #########################
-		// Plain cake: 3 frosting, or 2 frosting and a red berry on top (the vanilla look).
+		// Plain cake: 2 frosting and a red berry on top (the vanilla look); no all-frosting recipe (merges/dishes #15, S38).
 		var RED_BERRY = [i.sweet_berries, i.t_fruits_cranberry].concat(global.has(i.cherry) ? [i.cherry] : [])
-		R.shapeless(i.cake, [i.cake_base_baked, Item.of(i.frosting, 3)], e, 'cake_manual_only')
-		R.shapeless(i.cake, [i.cake_base_baked, Item.of(i.frosting, 2), RED_BERRY], e, 'cake_berry_manual_only')
-		R.ceBaking([i.cake_base, n(i.frosting, 3)], Item.of(i.cake, 1), e, 'cake', CAKE)
-		R.ceBaking([i.cake_base, n(i.frosting, 2), RED_BERRY], Item.of(i.cake, 1), e, 'cake_berry', CAKE)
+		R.shapeless(i.cake, [i.cake_base_baked, Item.of(i.frosting, 2), RED_BERRY], e, 'cake_manual_only')
+		R.ceBaking([i.cake_base, n(i.frosting, 2), RED_BERRY], Item.of(i.cake, 1), e, 'cake', CAKE)
 		CAKES.forEach(c => F.cakeBake(c[1], i[c[0]], c[2]))
 		// Chocolate cake also spouts: baked base + 500 mB chocolate (Crafts & Additions' recipe, swept by the removals).
 		R.createFilling(i.chocolate_cake, [Fluid.of(global.fluid.chocolate, 500), i.cake_base_baked], e, 'chocolate_cake_spout')
-		// Plain cake spouts too: baked base + 750 mB frosting fluid (3 frosting).
-		R.createFilling(i.cake, [Fluid.of(global.fluid.frosting, 750), i.cake_base_baked], e, 'cake_frosting_spout')
+		// Plain cake by machine: the grid's parts with the frosting as fluid (2 frosting = 500 mB). A mixer, because a Spout
+		// takes no berry (S38).
+		R.createMixing(i.cake, [Fluid.of(global.fluid.frosting, 500), i.cake_base_baked, RED_BERRY], e, 'cake_frosting')
 
 		//######################### Pies (pie tin) #########################
 		// The oven refuses an opened can (BakingRecipe skips partial CanServings), so only a full filling bakes a pie.
-		PIES.forEach(p => F.pieBake(p[1], i[p[0]], p[2]))
+		PIES.forEach(p => F.pieBake(p[1], i[p[0]], p[2], p[3], p[4]))
+		// The Truffle Pie's slice had no recipe (food family rule R15): its cutting recipe is gated on Environmental too
+		F.pieSlice(i.truffle_pie, i.truffle_pie_slice)   // G5
+		F.pieSlice(i.cherry_pie, i.cherry_pie_slice) // G5
+		F.pieSlice(i.blueberry_pie, i.blueberry_pie_slice)
 
 		//######################### Cookies (baking sheet) #########################
 		COOKIES.forEach(c => F.cookieBake(c[1], i[c[0]], c[2]))
@@ -205,6 +221,18 @@ ServerEvents.recipes(e => {
 
 		//######################### Breads (baking sheet) #########################
 		// Veggies Delight's cauliflower bread: Creative Delight members #2 (kubejs/data/creativedelight/kubejs/veggiesdelight/recipes.js)
+
+		// Flavored breads (cooking/oven #6): a dough or a loaf with the bread's own flavor. Banana bread is baked only: its grid
+		// craft goes. Waffles: create/recipes.js; Create's sweet rolls are bread, topped by a Spout.
+		F._sweep(i.banana_bread) // G5
+		;[
+			['banana_bread', i.banana_bread, [i.any_dough, i.t_fruits_banana, F.SWEET]], // G5
+			['cantaloupe_bread', i.cantaloupe_bread, [i.any_dough, i.t_fruits_cantaloupe, F.SWEET]],
+			['nether_wart_sourdough', i.nether_wart_sourdough, [n(i.nether_wart, 2), i.red_mushroom, i.brown_mushroom]], // G5
+			['garlic_bread', Item.of(i.garlic_bread, 4), [i.t_bread_loaf, n(i.roasted_garlic_clove, 4)]],
+			['honey_bread', i.honey_bread, [i.t_bread_loaf, [i.honey_bottle, i.honeycomb]]], // G5
+			['glowbread', i.glowbread, [i.glowingsauce, n(i.any_dough, 3)]], // G5
+		].forEach(b => R.ceBaking(b[2], b[1], e, b[0], F.ware.sheet)) // G5
 
 		//######################### Oven and bakeware #########################
 		// Oven: an iron-plate top over a hollow brick box.

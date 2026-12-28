@@ -40,10 +40,12 @@ import net.minecraftforge.registries.ForgeRegistries;
  * <p><b>Why this exists.</b> Armor Trims 1.3.3's own JEI plugin registers its two categories under
  * {@code RecipeType(uid, ArmortrimsRecipe.class)} but adds recipes under {@code RecipeType(uid,
  * IArmortrimsRecipe.class)}. JEI 11.8 matches on both, throws "no recipe category registered" on the first
- * {@code addRecipes}, and both pages stay empty (seen in logs/latest.log). This adds the recipes
+ * {@code addRecipes}, and both pages stay empty (seen in logs/latest.log). JEI also drops a plugin that threw for the rest
+ * of the session, categories included, so {@code mixin/ArmorTrimsJeiMixin} skips that call. This adds the recipes
  * under the type the categories actually use:
  * <ul>
- *   <li>trimming: Armor Trims' own maker, unchanged (bounded lists, ran in under a second);</li>
+ *   <li>trimming: Armor Trims' own maker (bounded lists, ran in under a second) for templates and materials, with
+ *       the armor its smithing table accepts as the base ({@link #trimmableArmor});</li>
  *   <li>upgrading: built here from the real smithing recipes that need a template, one entry per base item.
  *       Armor Trims' own upgrade maker is NOT used: it tries every JEI item x every template x every
  *       registered item, millions of recipe lookups.</li>
@@ -75,17 +77,36 @@ final class ArmorTrimsSmithing {
 		return Config.enableNewSmithingGUI() && Config.enableJei();
 	}
 
-	/** Armor Trims' trim recipes, under the type its trimming category was registered with. */
+	/**
+	 * Armor Trims' trim recipes, under the type its trimming category was registered with. The category fills the
+	 * result slot from {@code TrimmableItem.applyTrim}, which gives an empty stack for armor outside the trimmable
+	 * list, and the maker's armor comes from the config key "Hardcoded JEI List (Armor)", which knows nothing of
+	 * that list (diving gear, faraday, cardboard: empty results; rose gold missing). So the base armor is replaced.
+	 */
 	static int registerTrims(IRecipeRegistration registration) {
+		List<ItemStack> armor = trimmableArmor();
+		if (armor.isEmpty()) {
+			return 0;
+		}
 		List<ArmortrimsRecipe> trims = new ArrayList<>();
 		for (IArmortrimsRecipe r : ArmortrimRecipeMaker.getTrimmingRecipes(
 				new ArmortrimRecipeMaker.ArmortrimsRecipeFactory(), registration.getIngredientManager())) {
 			if (r instanceof ArmortrimsRecipe recipe) {
-				trims.add(recipe);
+				trims.add(new ArmortrimsRecipe(armor, recipe.getAdditionalInput(), recipe.getMaterialInput()));
 			}
 		}
 		registration.addRecipes(TRIMMING, trims);
+		LOGGER.info("[jei] Armor Trimming page: {} armor piece(s)", armor.size());
 		return trims.size();
+	}
+
+	/** The armor Armor Trims' smithing table trims: its trimmable list, less the config's "Untrimmable Items". */
+	private static List<ItemStack> trimmableArmor() {
+		List<Item> blocked = Config.jeiTrimBlacklist();
+		return LargeItemLists.getAllTrimmable().stream().distinct()
+				.filter(item -> !blocked.contains(item))
+				.map(Item::getDefaultInstance)
+				.toList();
 	}
 
 	/**

@@ -63,7 +63,6 @@
 			rubberwood = true
 
 		[types.wood_type.create_dd]
-			rose = false
 			smoked = true
 			rubber = false
 			spirit = false

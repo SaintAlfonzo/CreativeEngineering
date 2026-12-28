@@ -1,0 +1,15 @@
+# Dated-fixes rows reused for r1210pb (ipdf writer, 2026-12-10): file:section:id; `qrun.py lint FILE --rows ID` 0 E each,
+# steps checked against today's code, none rewritten. Needs per row:
+# SQ-W4G-07: group A, section prep difficulty normal + spawns, loadingprotection 1, moremooblooms feedChance 1; area x 9000-9031 z 9384-9415; retests mob-and-block-tweaks #6 (flowers.js blacklist, /reload-level script); W feature only.
+# SQ-HH-227, SQ-HH-1292: group A, HH.qb section 2 boot 1 (prep spawn-animals, difficulty normal, loadingprotection 1; the boot=2 toml lines are not needed); bot hb1 / bot1 spawned in-row; repaired 2026-12-09/10 (weather, pen; 1 s Prickly read); W stale (writeup edit) only.
+# SQ-EFB-01, -08, -21: group B fresh world seed 8675309, EFB.qb section 1 boot 1 (prep B: creativeworldgen-common.toml worldgen.earth_fill log "ALL"); -08 and -21 are @phase long (locate + Chunky r 300 per square, about 30-60 min each); W stale only.
+# SQ-CORN-09: group A, S1_food.qb section 1 (prep difficulty normal + spawns, loadingprotection 1); MCA villagers, 73200-tick tickwarp (waitlog 1800 s); SF-D10 confirm, owner rules after.
+# CQ-YMB-09: client, C2_vintage_client.qb section 2; Yuushya -07 jar in mods/ (installed); W stale (vinery.md) only.
+tools/scratch_query/batches/r1204/w4_play.qb:1:SQ-W4G-07
+tools/scratch_query/batches/r1201d/rows/HH.qb:2:SQ-HH-227
+tools/scratch_query/batches/r1201d/rows/HH.qb:2:SQ-HH-1292
+tools/scratch_query/batches/r1201d/rows/EFB.qb:1:SQ-EFB-01
+tools/scratch_query/batches/r1201d/rows/EFB.qb:1:SQ-EFB-08 (earth, desert)
+tools/scratch_query/batches/r1201d/rows/EFB.qb:1:SQ-EFB-21 (sand base, counted)
+tools/scratch_query/batches/r1205/S1_food.qb:1:SQ-CORN-09
+tools/scratch_query/batches/r1205/C2_vintage_client.qb:2:CQ-YMB-09

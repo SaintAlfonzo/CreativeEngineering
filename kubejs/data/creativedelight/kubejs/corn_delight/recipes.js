@@ -36,20 +36,23 @@ ServerEvents.recipes(e => {
 
 		//######################### Taco #########################
 		// One taco recipe (TODO dishes/meals #51): Corn Delight's took an onion, Veggies Delight's a roasted red, green or
-		// yellow bell pepper; the one recipe takes an onion or any roasted bell pepper (9 colors). No roasted onion
+		// yellow bell pepper; the one recipe takes an onion (or pickled onion) or any
+		// roasted bell pepper (9 colors). No roasted onion
 		// item exists in the pack.
 		R.remove({ id: 'corn_delight:taco' }, e)
 		R.remove({ id: 'veggiesdelight:compat/corndelight/taco' }, e)
-		R.shapeless(i.taco, [i.t_tortilla, i.salad_ingredients, [i.onion, i.t_roasted_bell_pepper],
-			[i.cooked_chicken, i.cooked_pork, i.cooked_beef, i.cooked_mutton]], e, 'taco')
+		// Salad in the middle (breads-and-dough #5): with the meat there the grid would be the Mutton Wrap's, mirrored.
+		// The assembly starts on the onion or pepper, no other wrap's first step.
+		global.CD.food(e).wrapAssemble([i.salad_ingredients, [i.cooked_chicken, i.cooked_pork, i.cooked_beef, i.cooked_mutton],
+			[i.t_onion_any, i.t_roasted_bell_pepper]], i.taco, { first: 2 })
 
 		//######################### Cornbread stuffing #########################
 		// One recipe (TODO merges/dishes #12): Corn Delight's took a baked potato, Veggies Delight's a baked sweet potato;
-		// the one recipe takes either. Time and xp as upstream.
+		// the one recipe takes either, and any berry (dishes/meals #21; was sweet berries). Time and xp as upstream.
 		R.remove({ id: 'corn_delight:cooking/cornbread_stuffing' }, e)
 		R.remove({ id: 'veggiesdelight:compat/corndelight/cooking/cornbread_stuffing' }, e)
 		var bakedPotato = global.CD.on('veggiesdelight') ? [i.baked_potato, i.baked_sweet_potato] : i.baked_potato
-		R.fdCooking([i.cornbread, i.vegetables, bakedPotato, i.sweet_berries], i.cornbread_stuffing, e, 'cornbread_stuffing', 0.5, 200)
+		R.fdCooking([i.cornbread, i.vegetables, bakedPotato, i.t_berries], i.cornbread_stuffing, e, 'cornbread_stuffing', 0.5, 200)
 
 		//######################### Egg solution #########################
 		// The pack's egg solution fluid: 250 mB stands in for one egg and its milk (create/recipes.js)
@@ -74,7 +77,7 @@ ServerEvents.recipes(e => {
 		// in place of Corn Delight's washed corn (dishes/ingredients #14).
 		R.remove({ id: 'corn_delight:tortilla_raw' }, e)
 		R.remove({ id: 'corn_delight:integration/create/splashing/tortilla_raw' }, e)
-		R.shaped(Item.of(i.tortilla_raw, 3), ['CCC', ' W '], { C: i.cornmeal, W: [i.water_bucket, i.water_bottle] }, e, 'tortilla_raw')
+		R.shaped(Item.of(i.tortilla_raw, 3), ['CCC', ' W '], { C: i.cornmeal, W: [i.t_buckets_water, i.water_bottle] }, e, 'tortilla_raw')
 		if (Platform.isLoaded('create')) {
 			R.createSplashing(i.tortilla_raw, i.cornmeal, e, 'cornmeal_tortilla_raw')
 		}
@@ -102,7 +105,8 @@ ServerEvents.recipes(e => {
 		// corn milling and crushing: creativedelight/recipes.js, immersiveengineering/recipes.js.
 		// Cob on the cutting board: 2 kernels; the mortar and the machines give 3 (+0.5 cornmeal on the machines): creativeengineering/
 		// recipes.js (Create, mortar), immersiveengineering/recipes.js (crusher). corn_delight.md 2.1
-		R.fdCutting(i.corncob, i.any_knife, Item.of(i.corn_seeds, 2), e, 'corncob_kernels')
+		// A Corn Husk is processed as a cob everywhere (merges/dishes #15, S48)
+		R.fdCutting(i.t_corncobs, i.any_knife, Item.of(i.corn_seeds, 2), e, 'corncob_kernels')
 		// Corn Popsicle: upstream's shape, the family's ice cubes (frozen/popsicle, food_families.md)
 		R.shaped(i.corn_popsicle, ['  m', 'im ', 'si '], { m: i.t_crops_corn, i: i.t_ice_cubes, s: i.any_stick }, e, 'corn_popsicle')
 		R.shapeless(i.cob_pipe, [i.any_stick, i.corncob], e, 'cob_pipe')

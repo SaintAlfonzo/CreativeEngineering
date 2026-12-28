@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.solraspberrypie.mixin.client;
 
-import com.SaintAlfonzo.solraspberrypie.RpConfig;
 import com.SaintAlfonzo.solraspberrypie.client.FoodDictionarySort;
 import com.SaintAlfonzo.solraspberrypie.client.Icons;
 import com.cazsius.solcarrot.client.gui.FoodBookScreen;
@@ -27,9 +26,9 @@ import java.util.List;
 
 /**
  * The Food Dictionary (Spice of Life: Carrot Edition's food book, plan_diet_books.md 2.3, 2.1): a sort button on the
- * eaten-food pages, after Sophisticated Backpacks' sort-type button (one small button, an icon per state, a click
+ * eaten-food and the uneaten-food pages, after Sophisticated Backpacks' sort-type button (one small button, an icon per state, a click
  * steps to the next state, the tooltip names the state), own code. The state is the client config
- * {@code [foodDictionary] eatenSort}; a click re-sorts the book in place. The mouse wheel flips pages (as 1.6).
+ * {@code [foodDictionary] eatenSort} or {@code uneatenSort}, by the open page; a click re-sorts the book in place. The mouse wheel flips pages (as 1.6).
  * Gated on solcarrot (RpMixinPlugin).
  */
 @Mixin(value = FoodBookScreen.class, remap = false)
@@ -45,6 +44,10 @@ public abstract class CarrotBookScreenMixin extends Screen {
 	@Unique
 	private int solrp$eatenFrom = -1, solrp$eatenTo = -1;
 
+	/** The uneaten pages; -1 when Carrot's config leaves them out. */
+	@Unique
+	private int solrp$uneatenFrom = -1, solrp$uneatenTo = -1;
+
 	@Unique
 	private Button solrp$sortButton;
 
@@ -54,12 +57,16 @@ public abstract class CarrotBookScreenMixin extends Screen {
 
 	@Inject(method = "addPages", at = @At("HEAD"))
 	private void solrp$eatenStart(String header, List<?> items, CallbackInfo ci) {
-		if ("eaten_foods".equals(header)) solrp$eatenFrom = pages.size();
+		if ("eaten_foods".equals(header)) {
+			solrp$eatenFrom = pages.size();
+			solrp$uneatenFrom = solrp$uneatenTo = -1;
+		} else if ("uneaten_foods".equals(header)) solrp$uneatenFrom = pages.size();
 	}
 
 	@Inject(method = "addPages", at = @At("RETURN"))
 	private void solrp$eatenEnd(String header, List<?> items, CallbackInfo ci) {
 		if ("eaten_foods".equals(header)) solrp$eatenTo = pages.size();
+		else if ("uneaten_foods".equals(header)) solrp$uneatenTo = pages.size();
 	}
 
 	@Inject(method = "m_7856_", at = @At("TAIL"))
@@ -67,7 +74,8 @@ public abstract class CarrotBookScreenMixin extends Screen {
 		int size = 18;
 		int x = background.frame.x + background.frame.width - size - 14, y = background.frame.y + 10;
 		solrp$sortButton = this.addRenderableWidget(new Button(x, y, size, size, Component.empty(), b -> {
-			FoodDictionarySort.cycleEaten();
+			if (solrp$onUneaten()) FoodDictionarySort.cycleUneaten();
+			else FoodDictionarySort.cycleEaten();
 			FoodBookScreen self = (FoodBookScreen) (Object) this;
 			int page = self.getCurrentPageNumber();
 			this.init(this.minecraft, this.width, this.height);
@@ -80,18 +88,29 @@ public abstract class CarrotBookScreenMixin extends Screen {
 	private void solrp$updateSortButton() {
 		if (solrp$sortButton == null) return;
 		int page = ((FoodBookScreen) (Object) this).getCurrentPageNumber();
-		solrp$sortButton.visible = page >= solrp$eatenFrom && page < solrp$eatenTo;
+		solrp$sortButton.visible = page >= solrp$eatenFrom && page < solrp$eatenTo || solrp$onUneaten();
 	}
 
 	@Unique
-	private static ItemStack solrp$icon(RpConfig.EatenSort mode) {
-		return new ItemStack(switch (mode) {
-			case NEWEST_UNLOCK -> Items.GOLDEN_CARROT;
-			case LATEST_EATEN -> Items.CLOCK;
-			case HIGHEST_FOOD -> Items.COOKED_BEEF;
-			case HIGHEST_SATURATION -> Items.RABBIT_STEW;
-			case HIGHEST_DIVERSITY -> Items.SUSPICIOUS_STEW;
-			case CUSTOM -> Items.WRITABLE_BOOK;
+	private boolean solrp$onUneaten() {
+		int page = ((FoodBookScreen) (Object) this).getCurrentPageNumber();
+		return page >= solrp$uneatenFrom && page < solrp$uneatenTo;
+	}
+
+	/** The icon of a sort mode; both lists share the icons of the orders they have in common. */
+	@Unique
+	private static ItemStack solrp$icon(Enum<?> mode) {
+		return new ItemStack(switch (mode.name()) {
+			case "NEWEST_UNLOCK" -> Items.GOLDEN_CARROT;
+			case "LATEST_EATEN" -> Items.CLOCK;
+			case "MOD_NAME" -> Items.BOOKSHELF;
+			case "NAME" -> Items.NAME_TAG;
+			case "EASIEST" -> Items.BREAD;
+			case "HARDEST" -> Items.ENCHANTED_GOLDEN_APPLE;
+			case "HIGHEST_FOOD" -> Items.COOKED_BEEF;
+			case "HIGHEST_SATURATION" -> Items.RABBIT_STEW;
+			case "HIGHEST_DIVERSITY" -> Items.SUSPICIOUS_STEW;
+			default -> Items.WRITABLE_BOOK;
 		});
 	}
 
@@ -99,7 +118,7 @@ public abstract class CarrotBookScreenMixin extends Screen {
 	private void solrp$drawSortButton(PoseStack pose, int mouseX, int mouseY, float partial, CallbackInfo ci) {
 		solrp$updateSortButton();
 		if (solrp$sortButton == null || !solrp$sortButton.visible) return;
-		RpConfig.EatenSort mode = FoodDictionarySort.eatenMode();
+		Enum<?> mode = solrp$onUneaten() ? FoodDictionarySort.uneatenMode() : FoodDictionarySort.eatenMode();
 		Icons.item(solrp$icon(mode), solrp$sortButton.x + 1, solrp$sortButton.y + 1, 16);
 		if (solrp$sortButton.isMouseOver(mouseX, mouseY)) {
 			this.renderComponentTooltip(pose, List.of(

@@ -1,6 +1,6 @@
 # Scratch run 2026-11-29: r1129pf, perf plan verification
 
-Targeted run (skill `scratch-test` B2): [plan_load_tick_perf.md](../plan_load_tick_perf.md) section 4, rows SQ-PF-07 to
+Targeted run (skill `scratch-test` B2): [plan_load_tick_perf.md](../old_plans_need_execute/plan_load_tick_perf.md) section 4, rows SQ-PF-07 to
 SQ-PF-21 and CQ-PF-01 to CQ-PF-07 ([rows/PF.qb](rows/PF.qb)), client and server captures, evaluation against the
 2026-11-28 baseline (plan section 1). Runner: subagent of the end-of-session test pass (owner away, unattended).
 

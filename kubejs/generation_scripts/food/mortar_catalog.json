@@ -1022,10 +1022,6 @@
       "reason": "main output minecraft:white_dye is not a food ingredient"
     },
     {
-      "source": "create:milling/compat/supplementaries/flax",
-      "reason": "main output minecraft:string is not a food ingredient"
-    },
-    {
       "source": "create:milling/compat/upgrade_aquatic/flowering_rush",
       "reason": "main output minecraft:pink_dye is not a food ingredient"
     },
@@ -1272,6 +1268,54 @@
     {
       "source": "creategoggles:crushing/turtle_helmet",
       "reason": "main output minecraft:turtle_helmet is not a food ingredient"
+    },
+    {
+      "source": "creativeworldgen:createcrushing/bones/bone_chunk",
+      "reason": "main output minecraft:bone_meal is not a food ingredient"
+    },
+    {
+      "source": "creativeworldgen:createcrushing/bones/broken_bone",
+      "reason": "main output minecraft:bone_meal is not a food ingredient"
+    },
+    {
+      "source": "creativeworldgen:createcrushing/visceral_heap/flesh",
+      "reason": "main output minecraft:rotten_flesh is not a food ingredient"
+    },
+    {
+      "source": "creativeworldgen:createcrushing/visceral_heap/hair",
+      "reason": "main output minecraft:string is not a food ingredient"
+    },
+    {
+      "source": "creativeworldgen:createcrushing/visceral_heap/porous_flesh",
+      "reason": "main output minecraft:rotten_flesh is not a food ingredient"
+    },
+    {
+      "source": "creativeworldgen:createcrushing/visceral_heap/pus_bubble",
+      "reason": "main output minecraft:slime_ball is not a food ingredient"
+    },
+    {
+      "source": "creativeworldgen:createmilling/bones/bone_chunk",
+      "reason": "main output minecraft:bone_meal is not a food ingredient"
+    },
+    {
+      "source": "creativeworldgen:createmilling/bones/broken_bone",
+      "reason": "main output minecraft:bone_meal is not a food ingredient"
+    },
+    {
+      "source": "creativeworldgen:createmilling/visceral_heap/flesh",
+      "reason": "main output minecraft:rotten_flesh is not a food ingredient"
+    },
+    {
+      "source": "creativeworldgen:createmilling/visceral_heap/hair",
+      "reason": "main output minecraft:string is not a food ingredient"
+    },
+    {
+      "source": "creativeworldgen:createmilling/visceral_heap/porous_flesh",
+      "reason": "main output minecraft:rotten_flesh is not a food ingredient"
+    },
+    {
+      "source": "creativeworldgen:createmilling/visceral_heap/pus_bubble",
+      "reason": "main output minecraft:slime_ball is not a food ingredient"
     },
     {
       "source": "farmersdelight:integration/create/milling/wild_beetroots",

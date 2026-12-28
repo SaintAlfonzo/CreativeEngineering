@@ -12,6 +12,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.commands.arguments.DimensionArgument;
 import net.minecraft.commands.arguments.ResourceLocationArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
@@ -56,7 +57,8 @@ import java.util.TreeMap;
  *   path NAME TOX Y TOZ SPEED     straight line at height Y, SPEED blocks per tick; marks path_done:NAME
  *   path-stop NAME
  *   hold NAME ITEM [COUNT]        main hand
- *   use NAME POS [FACE]           right-click a block with the main hand item (as a client would)
+ *   use NAME POS [FACE]           right-click a block with the main hand item; when the block passes, the item is used
+ *                                 in the air, aimed at that block (as a client does)
  *   mark LABEL...                 marker line in the tick log
  * Test verbs (plan_scratch_testing_expansion.md TX-22), output "[cdevtest] verb=pbot.VERB key=value ..." lines:
  *   attack NAME TARGET [weak]     the bot's left click on an entity (Player.attack: crits, sweep, enchantments);
@@ -77,6 +79,7 @@ import java.util.TreeMap;
  *   inv NAME get | set SLOT ITEM [COUNT] | clear | select SLOT   inventory slots (0-8 hotbar, 9-35 main,
  *                                 36-39 armor feet to head, 40 off hand)
  *   vulnerable NAME on|off        takes damage (default off: invulnerable); kept across a respawn
+ *   ack NAME on|off              answers server teleports as a client does (default on)
  *   pickup NAME on|off            picks up items and XP orbs (default on); kept across a respawn
  * Every bot is exempt from Loading Protection one tick after it spawns (Bots.onLogin).
  *   census TAG                    &lt;out&gt;/census-TAG.json: entities by type per dimension, block entities by
@@ -214,6 +217,11 @@ final class BotCommands {
 		if (dir == null) dir = Direction.UP;
 		BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos).relative(dir, 0.5), dir, pos, false);
 		InteractionResult r = bot.gameMode.useItemOn(bot, bot.getLevel(), bot.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
+		// a client goes on to the item's own use when the block took no action (buckets, boats, spawn eggs on water)
+		if (r == InteractionResult.PASS && !bot.getMainHandItem().isEmpty()) {
+			bot.lookAt(EntityAnchorArgument.Anchor.EYES, hit.getLocation());
+			return reply(c, "use " + bot.gameMode.useItem(bot, bot.getLevel(), bot.getMainHandItem(), InteractionHand.MAIN_HAND) + " item");
+		}
 		return reply(c, "use " + r);
 	}
 

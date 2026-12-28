@@ -7,17 +7,6 @@ metal half of [tags/metaltags.js](../kubejs/data/creativeengineering/kubejs/tags
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=c1d4783dd096 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (Planned 3, Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `recipes/metal #1` | Planned | S P | Plates made three ways |
-| `recipes/metal #2` | Planned | S P | Hand-crafted rods |
-| `recipes/metal #4` | Planned | S P | Metal standardization gaps |
-| `recipes/metal #3` | Testing | S+ P | Rose gold in gold tags |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Unification: IE's nuggets, plates, rods and wires are the pack's parts; Create / Everything Copper / Create Compressed / Create Crafts & Additions duplicates swapped out of recipes | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3) |
@@ -111,7 +100,9 @@ removed.
 TODO `recipes/materials #5`. Every Create Deco item in the item dump (`kubejs/exported/items_by_mod/createdeco.json`, 615
 items) checked against the recipe output dump (`kubejs/exported/food/recipes.json`, all recipe types, plus the crafting
 results in `recipes/crafting_audit.json`; dumps of 2026-11-19): 614 have at least one recipe making them, and none of
-those recipes needs a Create Deco item that nothing makes. The one without a recipe, Zinc Sheet (`createdeco:zinc_sheet`),
+those recipes needs a Create Deco item that nothing makes. The second item without a recipe today, Netherite Nugget
+(`createdeco:netherite_nugget`), is a removed item (`removed_items.js`; the netherite nugget used is Create Crush
+Everything's shard). The one the audit found, Zinc Sheet (`createdeco:zinc_sheet`),
 stays uncraftable on purpose: it is unified into Creative Engineering's zinc plate (`removed_items.js`), and Create Deco's
 own recipes take `#forge:plates/zinc`. Pearl bricks need nothing: Create Deco's own recipes (8 bricks around light gray
 dye, 2x2 pearl brick) are live (owner, 2026-11-21, R4 of plan_wood_bucket_batch_1121.md). No recipes added. Rerun after a
@@ -135,9 +126,9 @@ input (the Create sheets and nuggets are swapped out of every recipe that uses t
   items ([brief](briefs/recipes_metal.md)). IE press: gold by the pack, the other 8 by IE's own recipes.
   Hammer: gold and zinc by the pack, 7 by IE's own. The header audit in the file asks the same question: keep the IE
   press for the 8 and add Create pressing for the missing 5, or move every metal onto the pack's recipes.
-- **F2.** FIXED 2026-10-19 ([plan_1.0.9.md](plan_1.0.9.md)). **Copper plate block is one-way:** block -> 9 plates exists, 9 plates -> block doesn't (Create Compressed's recipe
+- **F2.** FIXED 2026-10-19 ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)). **Copper plate block is one-way:** block -> 9 plates exists, 9 plates -> block doesn't (Create Compressed's recipe
   covers it today).
-- **F3.** FIXED 2026-10-19 ([plan_1.0.9.md](plan_1.0.9.md)). **Zinc can still be hammer-crushed:** IE's `hammercrushing_zinc` and `raw_hammercrushing_zinc` aren't removed
+- **F3.** FIXED 2026-10-19 ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)). **Zinc can still be hammer-crushed:** IE's `hammercrushing_zinc` and `raw_hammercrushing_zinc` aren't removed
   (every other metal's are).
 - **F4. Rods by hand only for zinc, iron and aluminium. Your call.** Zinc 2 ingots -> 4 by the pack; iron and aluminium by
   IE's own (2 ingots -> 4 rods, IE 9.2.4 jar; the header audit's "2 ingot -> 1 rod" is wrong); copper, gold, lead, silver, nickel, uranium have no crafting-table rod. Rolling
@@ -161,7 +152,7 @@ input (the Create sheets and nuggets are swapped out of every recipe that uses t
   upgrade, Sophisticated stack upgrade tier 2. The full audit is in the plan's phase notes.
 - **F6. Dust -> ingot recycling is the pack's for zinc only;** the other 8 use IE's own arc and smelting recipes. Works,
   but uneven.
-- **F7.** PARTLY FIXED 2026-10-19: the two `EVENT:` lines are gone; the rest stays ([plan_1.0.9.md](plan_1.0.9.md)). **Leftovers:** `console.log('EVENT:', e)` in both base files (prints the event object every reload);
+- **F7.** PARTLY FIXED 2026-10-19: the two `EVENT:` lines are gone; the rest stays ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)). **Leftovers:** `console.log('EVENT:', e)` in both base files (prints the event object every reload);
   `misc_metal_crafts.js` logs "The metal base event has started!"; the header audit is written as a chat reply ("Want
   me to fill these in?"); the tall rusty iron door washing row says "Broken? Item still craftable".
 
@@ -188,24 +179,24 @@ None.
 
 ## 7. In-game test suite
 
-- [ ] **RM-01 Log:** `/reload` -> no validation errors from the metal scripts.
-- [ ] **RM-02 Copper unified:** JEI copper nugget -> one item (IE's); a Create recipe that used Create's copper sheet shows
-  the IE copper plate.
-- [ ] **RM-03 Crushing wheels:** 10 iron ore -> about 15 crushed iron, about 7 XP nuggets; 10 deepslate iron ore -> about
-  22.
+- [x] **RM-01 Log:** `/reload` -> no validation errors from the metal scripts. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-06).*
+- [x] **RM-02 Copper unified:** JEI copper nugget -> one item (IE's); a Create recipe that used Create's copper sheet shows
+  the IE copper plate. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-03).*
+- [x] **RM-03 Crushing wheels:** 10 iron ore -> about 15 crushed iron, about 7 XP nuggets; 10 deepslate iron ore -> about
+  22. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-03).*
 - [ ] **RM-04 IE ore chain:** IE crusher on raw iron -> about 1.33 crushed; on crushed iron -> about 1.33 dust; arc
-  furnace on crushed iron -> about 1.5 ingots.
-- [ ] **RM-05 Crushed block:** crushed iron block in the arc furnace -> 13 ingots (+50 % one more).
-- [ ] **RM-06 Dust blocks:** 9 copper dust ↔ dust block; smelt the dust block -> copper block.
-- [ ] **RM-07 Plates (F1):** JEI aluminium plate -> note which machines make it (expect IE press and hammer, no Create
-  press).
-- [ ] **RM-08 Copper plate block (F2):** 9 copper plates in the grid -> note result.
-- [ ] **RM-09 Rods:** rolling mill with a lead ingot -> 4 lead rods; IE press with the rod mold -> 4.
-- [ ] **RM-10 Wires:** wire cutter + copper plate -> 2 copper wire, cutter damaged not used up.
-- [ ] **RM-11 Rose gold (F5):** powered rail with rose gold rods -> note whether it crafts.
-- [ ] **RM-12 Bars:** laser cut an iron block -> 64 iron bars; 6 iron rods -> 9.
-- [ ] **RM-13 Rust:** wash an iron block with a fan through water -> rusty iron block.
-- [ ] **RM-14 Red electrum:** heated mixer, electrum + 4 redstone -> red electrum ingot.
+  furnace on crushed iron -> about 1.5 ingots. *2026-12-04 scratch server (r1204, SQ-W4D-03): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [x] **RM-05 Crushed block:** crushed iron block in the arc furnace -> 13 ingots (+50 % one more). *2026-12-04 scratch server PASSED (r1204, SQ-W2D-08).*
+- [x] **RM-06 Dust blocks:** 9 copper dust ↔ dust block; smelt the dust block -> copper block. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-08).*
+- [x] **RM-07 Plates (F1):** JEI aluminium plate -> note which machines make it (expect IE press and hammer, no Create
+  press). *2026-12-04 scratch server PASSED (r1204, SQ-W3D-03).*
+- [x] **RM-08 Copper plate block (F2):** 9 copper plates in the grid -> note result. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-08).*
+- [x] **RM-09 Rods:** rolling mill with a lead ingot -> 4 lead rods; IE press with the rod mold -> 4. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-08).*
+- [x] **RM-10 Wires:** wire cutter + copper plate -> 2 copper wire, cutter damaged not used up. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-08).*
+- [x] **RM-11 Rose gold (F5):** powered rail with rose gold rods -> note whether it crafts. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-03).*
+- [x] **RM-12 Bars:** laser cut an iron block -> 64 iron bars; 6 iron rods -> 9. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-08).*
+- [x] **RM-13 Rust:** wash an iron block with a fan through water -> rusty iron block. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-08).*
+- [x] **RM-14 Red electrum:** heated mixer, electrum + 4 redstone -> red electrum ingot. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-08).*
 - [ ] **RM-15 Polished iron bars:** sandpaper polishing iron bars (held sandpaper or a deployer) -> polished iron bars; no stonecutter recipe for them; an iron catwalk crafts (SQ-RM-15).
 
 ## 8. History
@@ -213,6 +204,6 @@ None.
 - By 2026-09-27 (initial git commit): unification, ore tables, parts, coils, bars and misc crafts; shipped with 1.0.3.
   The folder hasn't changed in git since.
 - 2026-10-18: this writeup; findings F1 to F7; tests RM-01 to RM-14. No code changed.
-- 2026-10-19: F2 (9 copper plates -> plate block), F3 (IE zinc hammer-crushing removed) and the `EVENT:` log lines of F7 fixed ([plan_1.0.9.md](plan_1.0.9.md)). Header audit items 4 and 5 marked done.
+- 2026-10-19: F2 (9 copper plates -> plate block), F3 (IE zinc hammer-crushing removed) and the `EVENT:` log lines of F7 fixed ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)). Header audit items 4 and 5 marked done.
 - 2026-11-21: polished iron bars made by Create sandpaper polishing of iron bars (`metal_building.js`, NCH `createSandpaperPolishing`; TODO `recipes/metal #5`, plan_owner_rows_1120.md G3); Create Deco's stonecutting recipe stays removed. RM-15.
 - 2026-11-21: Create Deco craftability audit (section 2.6): 614 of 615 items craftable, Zinc Sheet removed on purpose; nothing added. Check: for each id in `items_by_mod/createdeco.json`, look for it in the `out` ids of `food/recipes.json` and the `result` of `recipes/crafting_audit.json`.

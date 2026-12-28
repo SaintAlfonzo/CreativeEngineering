@@ -5,25 +5,6 @@ feature are documented with that feature and only pointed to here.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=98c1ae15209d -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 12 open TODO rows (Planned 2, In Progress 1, Testing 9), 4 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `tooling/patchermod-cleanup #2` | Planned | none | Banner compat needs a jar rebuild per pattern mod |
-| `ui/misc #5` | Planned | C | Symbols on Xaero's maps |
-| `pack/server #8` | In Progress | S | Off-thread `Level.random` caller never identified |
-| `gameplay/misc #8` | Testing | S+ C | Every chalk symbol unlocked |
-| `gameplay/misc #11` | Testing | C T | Hot air balloon wind particle frequency |
-| `gameplay/misc #12` | Testing | S+ P | Undo vein mine command |
-| `gameplay/misc #13` | Testing | C P T | Biome-tinted moss |
-| `gameplay/misc #15` | Testing | S~ P | Immersive Weathering on Upgrade Aquatic coral |
-| `pack/server #6` | Testing | C P | Ghost-block fix ceiling |
-| `recipes/magic #3` | Testing | S+ C P | Botania trinket case takes any item, plus Quark sort/search |
-| `ui/misc #3` | Testing | C P | Disable wide JEI search |
-| `ui/tooltips #4` | Testing | C~ P | AppleSkin bars in more screens |
-<!-- generated:status_index end open_work -->
-
 | # | Fix | Where | Status |
 |---|---|---|---|
 | 2.1 | Forgiving Void: each void fall lands you closer to (or farther from) an anchor | `ForgivingVoidMixin`, `[forgiving_void]` | DEPLOYED (since 1.0.3) |
@@ -52,12 +33,18 @@ feature are documented with that feature and only pointed to here.
 | 2.24 | AppleSkin bars missing in cooking/meal slots, keg tank, recipe books, TrashSlot, Pretty Pipes, FTB Quests, Wares, Patchouli, AE2 | `MealSlotTooltip`, `FtbTooltipStacks`, `AeTooltipStacks` + client mixins; Brewin' and Vinery ports | BUILT 2026-10-20, not tested, see [tooltips.md](tooltips.md) (TT-19 to TT-30) |
 | 2.25 | Botania Trinket Case holds any item; Quark sort, transfer and search in its screen | `TrinketCaseRules`, 3 `TrinketCase*Mixin`s, `ItemBackedInventoryAccessor`, `[botania]`, Quark `Allowed Screens` | built, scratch server PASSED 2026-10-22 (rules, slots, shift-click, sort, config off); FX-21 to FX-23 client halves in game |
 | 2.26 | Ore Excavation undo: cooldown, denied blocks, drops into the inventory, XP taken once | `excavation/VeinUndo`, 5 `OreExcavation*Mixin`s, `#creativecompat:vein_undo_denied`, `[vein_undo]`, OE `Auto Pickup = true` | built 2026-10-22, Creative Common 1.1.01 in `mods/`, built, scratch server PASSED 2026-10-22 for the refusal rules, cooldown, Auto Pickup, the offline guard and both config keys (SQ-GM-08, SQ-GM-05); FX-29 to FX-33 in game |
-| 2.27 | Config-only (2026-10-22): JEI tooltip search behind `$`, Breezy wind particles x3, every Chalk symbol unlocked; Cosmetic Armor keep-on-death checked, unchanged | `jei-client.ini`, `breezy-client.toml`, `chalk-common.toml` (all in `configs_edited/root_config/`) | done, not deployed, untested: FX-25, FX-26 client only; FX-27 server half scratch server PASSED 2026-10-22 (SQ-GM-06); FX-28 in game |
+| 2.27 | Config-only (2026-10-22): JEI tooltip search behind `#`, Breezy wind particles x3, every Chalk symbol unlocked; Cosmetic Armor keep-on-death checked, unchanged | `jei-client.ini`, `breezy-client.toml`, `chalk-common.toml` (all in `configs_edited/root_config/`) | done, not deployed, untested: FX-25, FX-26 client only; FX-27 server half scratch server PASSED 2026-10-22 (SQ-GM-06); FX-28 in game |
 | 2.28 | Polymorph recipe choice in the Sophisticated Backpacks crafting upgrade | `compat/SophisticatedPolymorphCompat`, `compat/SophisticatedPolymorphClient`, `SophisticatedCraftingPolymorphMixin`, `SophisticatedUpgradeOpenMixin`, `PolymorphRecipeSelectionPacketMixin` | built 2026-10-22, jar not yet in `mods/`, untested: FX-35 to FX-38 in game |
 | 2.29 | Polymorph recipe choice in the IE Engineer's Crafting Table and the Pretty Pipes Crafting Terminal | `compat/CraftingMenuPolymorphCompat`, `compat/CraftingMenuPolymorphClient`, `IECraftingTablePolymorphMixin`, `PrettyPipesCraftingTerminalPolymorphMixin` | built 2026-10-22, jar not yet in `mods/`, untested: FX-39 to FX-42 in game |
 | 2.31 | Upgrade Aquatic coral grows like vanilla coral (Immersive Weathering growths) | [tools/gen_ua_coral_growths.py](../tools/gen_ua_coral_growths.py), Creative Worldgen `packs/immersive_weathering+upgrade_aquatic/` (was `kubejs/data/immersive_weathering/block_growths/ua_*` until 2026-11-17) | BUILT 2026-10-28; scratch r1031 (2026-10-31): growth files parse (SQ-UC-01), prismarine grows in a cold ocean (SQ-UC-03, weak PASS); acan growth unproven, the setup grew no vanilla coral either (SQ-UC-02 client check pending); FX-48 |
 | 2.32 | Falling blocks (anvil, sand, gravel) splash on entering water via Effective | `mixin/FallingBlockWaterSplashMixin` | BUILT 2026-10-28, untested (FX-49) |
 | 2.33 | Opening chat with / (or T) sometimes typed the key into the box ("//"), MC-122477 | `ChatOpenArmMixin`, `ChatOpenCharDropMixin`, `util.ChatOpenKeyGuard` | BUILT 2026-11-12, in `mods/`; FX-50 PASS (owner observed 2026-11-13) |
+| 2.34 | Campfires: a coal or charcoal block under a campfire gives signal smoke as a hay bale does (`#creativecommon:campfire/rain_proof_fuel`, the same tag that keeps it lit in rain); the fuel blocks' tooltip says so (`gameplay/misc #2`) | Creative Common `mixin/CampfireSignalFuelMixin` (`CampfireBlock#isSmokeSource`, `m_51323_`), `client_scripts/tooltips.js` | BUILT 2026-12-18 (run r1219), not seen in game (FX-52, FX-53; SQ-CFR-09) |
+| 2.35 | Client crash on a trip into the Nether with Distant Horizons (3.0.2 and 3.4.1) | `DhBlitVertexStateMixin` (Creative Compat, client) | BUILT 2026-12-24, FX-54 |
+| 2.36 | Server start now and then stopped at "Failed to load datapacks" (KubeJS tag events on several threads) | `KubeJSConsoleSourceLineMixin` (Creative Common) | PASS 2026-12-25 (42 clean starts), FX-55 |
+| 2.37 | JEI had no Immersive Engineering and Petroleum multiblock pages on a client that joined a server | `IeClientTemplateMixin`, `client/LocalMultiblockTemplates` (Creative Compat, client) | BUILT 2026-12-25, FX-56 |
+| 2.38 | JEI dropped the trade pages of two villager professions without a job site block | `JerVillagerNoPoiMixin` (Creative Compat, client) | BUILT 2026-12-25, FX-57 |
+| 2.39 | The Altimeter icon turned black or showed part of another item after a resource reload | `AltimeterReload`, `AltimeterModelCacheAccessor` (Creative Compat, client) | BUILT 2026-12-25, FX-58 |
 
 - **Pending:** nothing built and unshipped (2.22 went out with 1.0.8, 2026-10-19). FX-01 to FX-20 are new (the entries pointing elsewhere keep their tests
   there). Findings F1 to F6 (section 4); none needs a decision.
@@ -93,6 +80,15 @@ a long javadoc with the investigation; this file summarises.
   hidden client resource pack (Compat `banners/BannerPatternPack`, [creative_compat.md](creative_compat.md) 6.3).
   `BannerPatternAtlasCompat` stitches them into the block atlas; the two mixins use the mod's own texture when it
   exists and the generated one otherwise.
+- **How the two mods look patterns up** (read before touching the mixins):
+  - Bedspreads builds `bedspreads:entity/<pattern namespace>/<path>`; its bundled art is a plain relocation of the
+    banner sprite. Customizable Elytra builds `customizableelytra:entity/elytra_banner(_low)/<path>`, dropping the
+    pattern's namespace (two mods' patterns with one path collide); its 128x64 art is reshaped for the wings, so the
+    mixin substitutes only when the mod's own texture is missing.
+  - Both draw from the block atlas, not `Sheets.BANNER_SHEET`, so a fallback texture resolves only if
+    `BannerPatternAtlasCompat` stitched it.
+  - The build turns the mixin target validator off: a wrong selector or a `static` mismatch on a handler fails only at
+    launch.
 
 ### 2.3 Create: Dreams & Desires drill and saw crash
 
@@ -186,12 +182,12 @@ Lightman's Currency's cashier maps and Cloud Storage's balloon salesman maps sea
 thread when the offer was made: a 60 s freeze until the watchdog killed the server on a scratch run. `AsyncMapTrades`
 (with `LCItemsForMapTradeMixin`, `CSSellingMapMixin`) does what Async Locator does for vanilla maps: hand out a
 "Working..." map at once, search on Async Locator's thread, then fill the map in (and apply each mod's lock or
-color). See [locate.md](locate.md) and [plan_1.0.3.md](plan_1.0.3.md) AM.
+color). See [locate.md](locate.md) and [plan_1.0.3.md](plans_archive/plan_1.0.3.md) AM.
 
 ### 2.14 to 2.17
 
 - **2.14 Exposure:** login kick ("input is null") and a missing Polaroid refmap; fixed in the exposureBackport `-02` jar
-  ([exposure.md](exposure.md), [plan_1.0.4.md](plan_1.0.4.md) XK, RF).
+  ([exposure.md](exposure.md), [plan_1.0.4.md](plans_archive/plan_1.0.4.md) XK, RF).
 - **2.15 Lightman's Currency tooltips:** LC passes tooltips around as plain text lines, so AppleSkin (which needs the
   item) drew nothing. `LightmansTooltipStacks` tags each line with its stack and hands it back when LC draws it
   ([tooltips.md](tooltips.md)).
@@ -216,7 +212,7 @@ vanilla's label drawing are touched. `[gui_title] stretchPlaque`, `logOverflow` 
 | `CreativeMenuDisableMixin` | creative players get the survival inventory: the creative tab screen builds a cache of every item on first open (a multi-second freeze in this pack); JEI's cheat mode covers giving items |
 | XP fluid merge: `XpHelperMixin`, `XpPumpUpgradeWrapperMixin`, `XPFluidManagerMixin`, `MemoryStickItemMixin`, `PneumaticCraftUtilsMixin` | every liquid XP is Create: Enchantment Industry's experience (Sophisticated Backpacks' ratio 20 -> 1 mB per point, its XP pump fills the CEI fluid, PneumaticCraft's memory stick and orb absorber use it without dividing by zero) |
 | `IETagUtilsMixin` | IE's recycling picked a material from an item's tags in hash order, so `forge:rods/all_metal` could win over `forge:rods/iron` and recycle to air; now the first candidate with a real ingot tag wins |
-| `CopperPickaxeItemMixin` | Everything Copper's copper pickaxe gets the pack's copper tier instead of stone (`CEQTiers.COPPER`) |
+| `CopperToolTierMixin` | Everything Copper's five tools get the pack's copper tier (`CEQTiers.COPPER`, [gear_tuning.md](gear_tuning.md) 2.11) |
 
 ### 2.20 to 2.23
 
@@ -255,6 +251,10 @@ Each is documented where it belongs; one line each here.
   and Botania takes every curio. `vazkii.botania.client.gui.box.BaubleBoxGui` is
   added to Quark's `Allowed Screens` (`quark-common.toml`, backed up in `configs_edited/`). Sorting runs through the
   pack's safe sort (2.20); the case item in the hotbar is a locked slot and Quark's player sort skips the hotbar.
+- **Key on both sides (built 2026-12-17, run 2 CQ-FX-03):** the client's menu holds the 24 slots in a plain container that knows no
+  case stack, so `isOpenCase` said no there and the hotbar key over a case slot moved the case out of the hand and closed the
+  screen. `TrinketCaseMenuMixin` now overrides `clicked` on both sides: the case's own hotbar (or off hand) key does nothing
+  over any slot, not only over the case's slots (agent default, 2026-12-17). Other number keys still swap.
 - **Limits:** only real trinkets equip from the case (Botania's quick-swap). The `$1` class names are compiler output;
   a Botania update can move them and the mixins then fail at launch.
 
@@ -289,7 +289,7 @@ Each is documented where it belongs; one line each here.
 ### 2.27 Config-only changes (2026-10-22)
 
 - **JEI tooltip search** (`ui/misc #3`): `jei-client.ini` `TooltipSearchMode = REQUIRE_PREFIX` (was `ENABLED`): a plain
-  search matches names only, tooltip text needs `$`. Every other JEI search mode was already prefix-only. Client.
+  search matches names only, tooltip text needs `#`. Every other JEI search mode was already prefix-only. Client.
 - **Breezy wind particles** (`gameplay/misc #11`): `breezy-client.toml` `low / medium / high_wind_frequency` 0.015 /
   0.03 / 0.045 (was 0.005 / 0.01 / 0.015). Client.
 - **Chalk symbols** (`gameplay/misc #8`): `chalk-common.toml` `Skull / Heart / Pickaxe / House UnlockAdvancement = ""`
@@ -412,11 +412,72 @@ and drops the first character (`charTyped`, `m_90889_`) only if: chat is open, u
 key is still held, and the character is the one that key produces (`glfwGetKeyName`, so any layout and any rebind
 works). Every other character types normally; holding `/` still repeats as in vanilla. Client only, no config.
 
+### 2.35 Distant Horizons Nether crash (`performance-and-server #8`)
+
+- **Before:** `/execute in minecraft:the_nether run tp @s 0 70 0` (any change of dimension can do it) killed the client natively: SIGSEGV
+  under `nglDrawElements`, from the blit of the entity outline target. The crash dumps show a 12-byte copy from address 0: the six
+  indices of one quad, with no index buffer bound. Minecraft remembers the vertex array and index buffer it bound last; Distant
+  Horizons binds its own with plain GL calls while it swaps its render state, so the remembered ones are not the bound ones.
+- **Not the cause:** ImmediatelyFast's `fast_buffer_upload`. The client crashes with it on and off (r1224c `dhA`, `dhB`), so it stays on.
+- **Fix:** before each blit the quad's own vertex array is bound with the shared quad index buffer, and the remembered vertex array is dropped.
+  Two GL binds per blit, no measurable frame cost expected. Only loaded with Distant Horizons.
+- **3.4.1:** still needed. Without the mixin 2 of 2 launches died on trip 1, with it ten trips passed (r1227dh, 2026-12-27).
+- **Portals, the same fault (`gameplay/tnt-and-portal #38`):** lighting a Flint and Terrasteel Nether portal killed the client under the
+  same call, from Immersive Portals' `ViewAreaRenderer.buildPortalViewAreaTrianglesBuffer` (r1225i, CQ-BUG-07, fault address 0x2). The
+  portal's area and its screen triangle are now drawn with their own vertex array and the shared triangle index buffer bound first
+  (`DhPortalAreaVertexStateMixin`, `DhPortalScreenVertexStateMixin`, `client/PortalVertexState`). Only loaded with both mods.
+- **Far terrain around a portal's frame:** Distant Horizons draws into its own frame buffer and copies the result to the screen without
+  the stencil mask Immersive Portals uses, so the Nether's distant terrain covered the sky around the frame (r1225i; clean without
+  Distant Horizons, r1225j). `DhPortalPassMixin` skips its four draw calls while a portal's far side is drawn. Cost: distant terrain is not
+  visible through a portal, only loaded chunks are.
+
+### 2.36 Server start stopped by a KubeJS log line (`performance-and-server #54`)
+
+- **Before:** about one server start in many ended with "Failed to load datapacks, can't proceed with server load"; the next start worked. KubeJS
+  runs the tag events on several threads that share one script context, and asks that context for the script line of each log message
+  (`ConsoleJS.string` -> Rhino `Interpreter.getSourcePositionFromStack`). When the other thread's script had just ended, the lookup threw
+  (`"frame" is null`, or an array index) and took the whole datapack load down (r1115, r1121, r1225w step 10).
+- **Fix:** the lookup's two exceptions are caught; that message has no script line.
+
+### 2.37 Multiblock pages on a client of a server (`performance-and-server #55`)
+
+- **Before:** all 27 pages of `jeimultiblocks` (21 Immersive Engineering, 6 Immersive Petroleum) were missing in JEI for every player on a
+  server, none in single player ("Found a broken recipe" in every logged join, r1224 and r1225). Immersive Engineering sends its layouts at
+  login (`StaticTemplateManager.onLogin`), JEI builds its pages before that, and `loadStaticTemplate` throws for a layout it does not have yet.
+- **Fix:** without a synced copy the client reads its own file, the pack's `kubejs/data` first and then the mod's jar, the order the server
+  uses. The sync at login still replaces it (`TemplateMultiblock.reset`), so a server with other layouts shows its own when a page is opened.
+
+### 2.38 Villager trade pages without a job site (`performance-and-server #55`)
+
+- **Before:** Just Enough Resources asks for the first job site block of each profession and throws when a profession has none; JEI dropped the
+  page (two professions in the pack, every launch).
+- **Fix:** no match gives an empty set; the page is drawn without a job site block.
+
+### 2.39 Altimeter icon after a resource reload (`performance-and-server #56`)
+
+- **Before:** Supplementaries builds the Altimeter's models from the item atlas once and keeps them (`AltimeterItemRenderer.MODEL_CACHE`). F3+T,
+  another resource pack or another language makes a new atlas; the old positions then show black or a part of another item.
+- **Fix:** a reload listener empties the cache, the mod fills it again at the next draw.
+
 ## 3. What the pack changes
 
 Every entry above is a Creative Common mixin or class except 2.6 (KubeJS tag script), 2.14 (exposureBackport) and 2.27 (config only). Mixins on
 mod classes use `remap = false` with the mod's own names; mixins on vanilla classes use SRG names (the pack runs
 reobfuscated with no refmap).
+- **Adding or changing armor icons** (`DetailArmorBarCompat.register()`, one line per set):
+  - The color is a plain RGBA tint; alpha is divided by 100, so values above 100 are opaque.
+  - Sheet `armor_bar.png` full-icon x: netherite 9, diamond 27, turtle 45, iron / default 63, chainmail 81, gold 99,
+    leather 117 (dyed); half icons sit 9 px to the left. `recolor()` tints the iron icon.
+  - A custom sheet needs a blank 9x9 tile for the outline offsets: the outline is drawn every frame from the same sheet,
+    so pointing it at a glyph ghosts it. The bespoke sheets are 27x9 with the blank tile at (18, 0), in the jar's
+    `textures/gui/`.
+  - Dyeable sets (Immersive Armors divine and robe, leather goggle helmet) use the dyed path, not a flat color.
+    Everything Copper has no "waxed" armor items despite the lang keys. Create's goggles are not armor.
+  - Mods whose armor uses a real vanilla `ArmorMaterials` value were all covered by a scan of every jar (Create Goggles
+    was the only extra); repeat it only for added or updated mods.
+  - `ArmorOverflowRenderer` listens to the same overlay event as Detail Armor Bar at `LOWEST` with
+    `receiveCanceled = true`, reads its private `getArmorPoints` through an invoker, draws the topmost row first, and
+    duplicates its row 0 Y position (an update can shift it a few pixels, not crash).
 
 ## 4. Limits and decisions
 
@@ -429,14 +490,14 @@ reobfuscated with no refmap).
   FIXED 2026-10-26: the server now shifts in long (2.10), so the count no longer matters with the pack's server.
   Only the client-side guard against an unpatched server keeps the 2^20 limit. FX-47.
 - **F3.** FIXED 2026-10-26 (checklist in [deploy.md](deploy.md) "Mod updates", plus a preflight warning when a pinned
-  jar in `mods/` changes; [TODO](todo/TODO.md) `pack/server #7`). **Version-pinned fixes.** The D&D fixes (1.2c Beta Mid-Dev), the Breezy compat
+  jar in `mods/` changes; [TODO](todo/todo.csv) `pack/server #7`). **Version-pinned fixes.** The D&D fixes (1.2c Beta Mid-Dev), the Breezy compat
   (Supplementaries 2.4.20 + Breezy 1.0.8), the config text field (Create 0.5.1.i lambda name) and the Easy Elytra
   Takeoff slot ([gear_tuning.md](gear_tuning.md) F11) each target one mod version. Most fail loudly at launch on an
   update (`require`); a checklist in [deploy.md](deploy.md) for mod updates would catch the rest.
 - **F4. Thread-safe random hides the culprit.** The off-thread code using `Level.random` was never identified; the fix
   makes it safe, but the same code may misbehave elsewhere. Hunt tool added 2026-10-26: config
   `debug.level_random.probe` (default off) swaps in `LevelRandomProbe`, which logs `[LevelRandomProbe]` stack traces of
-  off-thread callers (max 20 distinct). Test SQ-LR-01 in [scratch_queue.md](testing/scratch_queue.md). Close F4 once a
+  off-thread callers (max 20 distinct). Test SQ-LR-01 in `scratch_queue.md` (removed 2026-12-01). Close F4 once a
   caller is named and fixed, or a long probe session logs none.
 - **F5. Banner compat textures need a jar rebuild** for a new pattern mod: both generators write Creative Common resources,
   so they're deliberately not in `/cdevgen` (`generators.json` `_readme`).
@@ -480,7 +541,7 @@ All in Creative Common `src/main/java/com/SaintAlfonzo/creativeengineering/` unl
 - [ ] **FX-03 Bed patterns:** a bed decorated with a Botania and an IE banner pattern -> the patterns show on the bed; a
   vanilla creeper pattern still looks right.
 - [ ] **FX-04 Elytra patterns:** a Customizable Elytra with a Buzzier Bees banner -> the pattern shows on the wings.
-- [ ] **FX-05 D&D drill on the server:** on the dedicated server, break any block, then mine with the excavation drill
+- [x] **FX-05 (retired 2026-12-05, owner: the excavation drill is removed) D&D drill on the server:** on the dedicated server, break any block, then mine with the excavation drill
   -> no crash; the drill vein-mines unless sneaking.
 - [ ] **FX-06 D&D saw on the server:** fell a tree with the deforester saw on the dedicated server -> whole tree, no crash.
 - [ ] **FX-07 Client exits:** quit the game (NVIDIA, Distant Horizons on) -> the Java process ends and ATLauncher comes back.
@@ -507,6 +568,13 @@ All in Creative Common `src/main/java/com/SaintAlfonzo/creativeengineering/` unl
   box and a second Trinket Case too. With the case open, hover an empty case slot and press the hotbar key of the
   case itself -> nothing moves. Close and reopen -> contents kept. (Scratch server 2026-10-22: canPlaceItem, slot
   mayPlace and shift-click PASS for every item, the open case refused; the clicks themselves need a client.)
+- [ ] **FX-51 Trinket case key over any slot (2026-12-17):** open the case from the hotbar, hover an inventory slot, a case slot and an empty slot, press the case's own number key each time -> nothing moves, the screen stays, the case stays in the hand; another number key still swaps (CQ-FX-03; run 2 not judged yet).
+- [ ] **FX-52 Signal smoke over fuel blocks:** campfires on a Block of Coal, a Quark Block of Charcoal and a hay bale
+  send up tall signal smoke; one on stone sends short smoke. Quark's elytra boost now also lifts over the coal and
+  charcoal ones (it keys on signal smoke) (SQ-CFR-09).
+- [ ] **FX-53 Fuel block tooltip:** hover a Block of Coal, a Quark Block of Charcoal and an Architect's Palette
+  Charcoal Block -> "A campfire on top stays lit in rain and sends signal smoke"; stone has no such line; the Campfire
+  and Soul Campfire elytra lines name hay bale or a coal or charcoal block (CQ-CFR-02).
 - [ ] **FX-22 Trinket case sort and search:** open the case with mixed items -> Quark's sort button and search bar
   show; sort -> items grouped, none lost; the sort keybind works; search dims non-matching slots; the deposit /
   restock buttons move items in and out. (Scratch server: menu is `IQuarkButtonAllowed`, Quark's transfer handler
@@ -514,7 +582,7 @@ All in Creative Common `src/main/java/com/SaintAlfonzo/creativeengineering/` unl
 - [ ] **FX-23 Trinket case equip:** a trinket in the case still quick-equips from its screen; cobblestone doesn't.
 - [x] **FX-24 Config off:** `trinketCaseAnyItem = false`, restart -> only trinkets, rods, mana items and curios
   (shulker boxes, through Shulker Box Slot) fit; the open case still refused. Scratch server PASS 2026-10-22.
-- [ ] **FX-25 JEI tooltip search needs `$`:** (client only) in JEI type `edible`: no items match by tooltip text alone; `$edible`
+- [ ] **FX-25 JEI tooltip search needs `#`:** (client only) in JEI type `edible`: no items match by tooltip text alone; `#edible`
   matches. Name search still works without a prefix. `jei-client.ini TooltipSearchMode = REQUIRE_PREFIX`
   (2026-10-22).
 - [ ] **FX-26 Breezy wind particles:** (client only) above y 83 in the open (sea level + 20), wind particles show about 3 times as
@@ -585,6 +653,14 @@ All in Creative Common `src/main/java/com/SaintAlfonzo/creativeengineering/` unl
   and fast tapping. Chat always opens with a single `/`. Same with T: always empty. Type `/` again in an open chat:
   a second `/` appears. Hold `/` in an open chat: it repeats. Rebind Command to `.` in Controls: `.` opens chat with
   `/` and no `.`. No error naming `ChatOpen` in `logs/latest.log`.
+- [ ] **FX-54 Nether trips with Distant Horizons:** ten trips into the Nether and back with `/execute in ... run tp` on the full client -> no
+  crash (CQ-BUG-04).
+- [x] **FX-55 Server starts:** every scratch server start of a drive reaches `Done (` with no "Failed to load datapacks" and no `rhino_flake` log
+  (one start in many failed before; a clean count of 30 starts is the pass).
+- [ ] **FX-56 Multiblock pages on a server:** join a dedicated server, open JEI for the Crusher and the Pumpjack -> both multiblock pages open;
+  no "Found a broken recipe" line in the client log
+- [ ] **FX-57 Villager pages:** open JEI's villager trades -> professions without a job site have a page; no "broken recipe ... VillagerWrapper" line
+- [ ] **FX-58 Altimeter after a reload:** Altimeter in the hotbar and in the JEI list, press F3+T twice -> the icon stays the same each time (CQ-BUG-08)
 
 ## 8. History
 
@@ -641,20 +717,20 @@ client, `/reload` is not enough. `[-]` and `[/]` are the owner's partial marks, 
 
 - [-] **N-01 Egg Fried Rice name:** Farmer's Delight's Fried Rice reads "Egg Fried Rice" in the inventory, JEI and WTHIT; the
   Display Delight placed copy reads "Placed Egg Fried Rice".
-- [-] **N-02 Glycerol tooltip:** hover Glycerol with no Shift: the aqua line "Tastes sweet!" shows and the "Hold Shift" hint is gone.
+- [-] **N-02 Glycerol tooltip:** hover Glycerol with no Shift: PNC's own description in gray, no "Tastes sweet!" line (override dropped, owner, 2026-12-10), and the "Hold Shift" hint is gone.
   Other PneumaticCraft items still show "Hold Shift"; the Liquid Experience Bucket tooltip still reads "Experience in liquid form."
 - [-] **N-03 Bedrolls gone:** search JEI and every creative tab for "bedroll": nothing. No Leatherworker offers one (check a few).
 - [-] **N-04 Abnormals Delight leftovers gone:** JEI and creative: no Passion Aloe Nectar, Cherry Cream Soda, Dune Platter,
   Yucca Gateau Slice, Fruit Beignet; no Fruit Beignet recipe page.
 - [ ] **N-05 Luck brewing in JEI:** Potion of Luck and Potion of Bad Luck (and their long forms) each list one pack route
-  (clover or silverfish bottle on awkward, redstone to lengthen); no Buzzier Bees duplicate, no strong or corruption route
-  (compare EF-05 in [effects.md](../effects.md)).
+  (clover or silverfish bottle on awkward, redstone to lengthen); no Buzzier Bees duplicate, no corruption route; strong
+  Luck only from Luck + a Fortune-enchanted horseshoe, not glowstone (DF7, 2026-12-05) (compare EF-05 in [effects.md](../effects.md)). *2026-12-04 scratch server FAILED (r1204, SQ-W3D-08): `potion minecraft:luck + glowstone_dust` gives `buzzier_bees:strong_luck`; `potions.js` does it on purpose and `effects.md` F6 says strong luck exists, this text and `effects.md` EF-05 say no; docs and code disagree (owner question 13).*
 - [ ] **N-06 No-effect potions:** JEI shows no bucket or tipped-arrow recipe for awkward, thick, mundane or water; bottling
   recipes for awkward, thick and mundane remain. Right-click an awkward potion bucket on the ground: nothing spawns and the bucket is kept.
-  An effect bucket (e.g. Speed) still spawns rings, becomes an empty bucket and goes on a 1 second cooldown.
-- [ ] **N-07 Driftwood bark:** JEI: driftwood log and wood stripping on the cutting board give Immersive Weathering's driftwood bark
-  (not Abnormals Delight's); Create cutting and the pack sawmill still list their driftwood recipes.
-- [ ] **N-08 Quark Engineering stairs:** the sawmill recipes for the quark trio (blossom, ancient, azalea) stairs in JEI are the
-  pack's only ones; the bookshelf recipes remain.
+  An effect bucket (e.g. Speed) still spawns rings, becomes an empty bucket and goes on a 1 second cooldown. *2026-12-04 scratch server (r1204, SQ-W3D-08): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [x] **N-07 Driftwood bark:** JEI: driftwood log and wood stripping on the cutting board give Immersive Weathering's driftwood bark
+  (not Abnormals Delight's); Create cutting and the pack sawmill still list their driftwood recipes. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-03).*
+- [x] **N-08 Quark Engineering stairs:** the sawmill recipes for the quark trio (blossom, ancient, azalea) stairs in JEI are the
+  pack's only ones; the bookshelf recipes remain. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-03).*
 - [ ] **N-09 Food types:** Cheese Pasta and the sweet entries changed in `food_types.json`: hover them, the type line and AppleSkin
   values match their neighbors (spot check three).

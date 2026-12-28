@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Resources for Creative Delight's Display Delight dishes (moved from Creative Common 2026-11-01) (compat/DisplayDelightDishes) from their list.
 
-The list is development/creativeDelight/src/main/resources/creativeengineering/displaydelight_dishes.json. For each entry
+The list is development/creativeDelight/src/main/resources/creativedelight/displaydelight_dishes.json. For each entry
 this writes, into Creative Delight's resources:
-  assets/creativeengineering/blockstates/<block>.json     four facings, like Display Delight's own food blocks
-  assets/creativeengineering/models/block/<block>.json    bowl: Display Delight's bowl (displaydelight:block/bowl)
+  assets/creativedelight/blockstates/<block>.json     four facings, like Display Delight's own food blocks
+  assets/creativedelight/models/block/<block>.json    bowl: Display Delight's bowl (displaydelight:block/bowl)
                                                           with a food surface cut from the item sprite (crop);
                                                           plate: Display Delight's food plate with the whole sprite
                                                           laid flat on it (cutout)
-  data/creativeengineering/loot_tables/blocks/<block>.json  drops the food (survives explosion), as Display Delight's
+  data/creativedelight/loot_tables/blocks/<block>.json  drops the food (survives explosion), as Display Delight's; an
+                                                          entry with "requires" has it in packs/mods/<mod>/ (only
+                                                          loaded with that mod)
   data/displaydelight/tags/items/displayable.json         every dish food (optional entries), so Display Delight
                                                           lets it be put down
   assets/creativedelight/lang/en_us.json                   "Placed <food name>" per block (other keys kept)
@@ -34,7 +36,7 @@ import display_delight_jar as ddj  # noqa: E402  (the Display Delight jar in mod
 
 INSTANCE = Path(__file__).resolve().parent.parent
 RES = INSTANCE / 'development/creativeDelight/src/main/resources'
-LIST = RES / 'creativeengineering/displaydelight_dishes.json'
+LIST = RES / 'creativedelight/displaydelight_dishes.json'
 LANG = RES / 'assets/creativedelight/lang/en_us.json'  # own namespace: Forge serves one jar's copy of a shared path
 TAG = RES / 'data/displaydelight/tags/items/displayable.json'
 FOODS = INSTANCE / 'kubejs/exported/food/foods.json'
@@ -108,7 +110,7 @@ def plate_model(sprite):
 
 
 def blockstate(block):
-	model = f'creativeengineering:block/{block}'
+	model = f'creativedelight:block/{block}'
 	return {'variants': OrderedDict([('facing=north', {'model': model}), ('facing=south', {'model': model, 'y': 180}),
 									 ('facing=west', {'model': model, 'y': 270}), ('facing=east', {'model': model, 'y': 90})])}
 
@@ -134,13 +136,14 @@ def main():
 		block, item = d['block'], d['item']
 		sprite = item_sprite(item)
 		model = bowl_model(sprite, d.get('crop', [4, 5, 12, 10])) if d['dish'] == 'bowl' else plate_model(sprite)
-		out[RES / f'assets/creativeengineering/blockstates/{block}.json'] = dump(blockstate(block))
-		out[RES / f'assets/creativeengineering/models/block/{block}.json'] = dump(model)
-		out[RES / f'data/creativeengineering/loot_tables/blocks/{block}.json'] = dump(loot(item))
+		out[RES / f'assets/creativedelight/blockstates/{block}.json'] = dump(blockstate(block))
+		out[RES / f'assets/creativedelight/models/block/{block}.json'] = dump(model)
+		data = f"packs/mods/{d['requires']}/data" if 'requires' in d else 'data'
+		out[RES / f'{data}/creativedelight/loot_tables/blocks/{block}.json'] = dump(loot(item))
 	out[TAG] = dump({'replace': False, 'values': [{'id': d['item'], 'required': False} for d in dishes]})
 	lang = json.loads(LANG.read_text(), object_pairs_hook=OrderedDict)
 	for d in dishes:
-		lang[f"block.creativeengineering.{d['block']}"] = 'Placed ' + names.get(d['item'], d.get('name', d['item']))
+		lang[f"block.creativedelight.{d['block']}"] = 'Placed ' + names.get(d['item'], d.get('name', d['item']))
 	out[LANG] = json.dumps(lang, indent=2, ensure_ascii=False) + '\n'
 
 	stale = [p for p, text in out.items() if not p.exists() or p.read_text() != text]

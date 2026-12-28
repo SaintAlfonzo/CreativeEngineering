@@ -1,0 +1,37 @@
+# Create: Vibrant Vaults 0.2.0 ported to Forge 1.19.2 and Create 0.5.1.i (feature_writeup/briefs/misc_2026-12-17.md
+# section 12). Keeps the upstream mod id. Upstream: https://modrinth.com/mod/create-vibrant-vaults (MIT).
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/SaintAlfonzo/CreativeEngineering/issues"
+
+[[mods]]
+modId="create_vibrant_vaults"
+version="${mod_version}"
+displayURL="https://modrinth.com/mod/create-vibrant-vaults"
+displayName="${mod_name}"
+authors="${mod_authors}"
+description='''${mod_description}'''
+logoFile="assets/create_vibrant_vaults/icon.png"
+
+[[dependencies.create_vibrant_vaults]]
+modId="forge"
+mandatory=true
+versionRange="${forge_version_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.create_vibrant_vaults]]
+modId="minecraft"
+mandatory=true
+versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="BOTH"
+
+# Create 0.5.1 (the pack has 0.5.1.i).
+[[dependencies.create_vibrant_vaults]]
+modId="create"
+mandatory=true
+versionRange="[0.5.1.f,0.5.2)"
+ordering="AFTER"
+side="BOTH"

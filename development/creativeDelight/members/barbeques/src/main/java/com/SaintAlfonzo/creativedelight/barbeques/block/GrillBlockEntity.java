@@ -2,10 +2,10 @@ package com.SaintAlfonzo.creativedelight.barbeques.block;
 
 import com.SaintAlfonzo.creativedelight.barbeques.BBQLang;
 import com.SaintAlfonzo.creativedelight.barbeques.compat.PackFlavors;
+import com.SaintAlfonzo.creativedelight.barbeques.recipe.GrillMeats;
 import com.SaintAlfonzo.creativedelight.barbeques.recipe.GrillingRecipe;
 import com.SaintAlfonzo.creativedelight.barbeques.registry.BBQBlocks;
 import com.SaintAlfonzo.creativedelight.barbeques.registry.BBQItems;
-import com.SaintAlfonzo.creativedelight.barbeques.registry.BBQRecipes;
 import com.SaintAlfonzo.creativecommon.campfire.CampfireRainInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,8 +36,8 @@ import javax.annotation.Nullable;
 
 /**
  * The Grill's two slots (1.3.0 GrillBlockEntity). Per slot, progress counts up while heated and down by 2 per tick while
- * cold (B5, kept). Flip from half time; a flipped skewer turns into its grilled form at full time, keeping its NBT (so
- * its seasonings carry over) and gaining the pack seasoning {@code grilled} (food/seasoning #13); at twice the time it becomes a Burnt Skewer (seasoning lost, B5). Unflipped skewers only burn.
+ * cold (B5, kept). Takes skewers and any raw meat or fish a smoker or furnace cooks ({@link GrillMeats}). Flip from half time; a flipped food turns into its grilled form at full time, keeping its NBT (so
+ * its seasonings carry over) and gaining the pack seasoning {@code grilled} (food/seasoning #13); at twice the time it becomes Burnt Food (item burnt_skewer; seasoning lost, B5). Unflipped food only burns.
  * Heat: a Farmer's Delight heat source below, or the grill's own lit campfire.
  *
  * Port changes: B1 (a burnt entry no longer re-syncs every tick); the campfire goes out in rain by the pack rule
@@ -250,12 +250,7 @@ public class GrillBlockEntity extends BlockEntity implements HeatableBlockEntity
 
         @Nullable
         static GrillingRecipe find(Level level, ItemStack stack) {
-            for (GrillingRecipe r : level.getRecipeManager().getAllRecipesFor(BBQRecipes.GRILLING.get())) {
-                if (r.matches(stack)) {
-                    return r;
-                }
-            }
-            return null;
+            return GrillMeats.find(level.getRecipeManager(), stack);
         }
 
         public boolean canFlip() {

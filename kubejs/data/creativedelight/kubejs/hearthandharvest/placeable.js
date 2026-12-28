@@ -5,6 +5,7 @@
 // Placeable food tags, hearthandharvest part. Readers merge every part with global.CD.genMerge('placeable') (creative_delight.md 28.2).
 if (global.CD) global.CD.genPut('placeable', 'hearthandharvest', {
  "placeable": [
+  "goat_cheese_wheel",
   "grape_pie",
   "hh_waffle",
   "peanut_butter_pie",

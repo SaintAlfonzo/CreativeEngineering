@@ -22,20 +22,6 @@ load time (sha1-pinned), and everything the port ships is our own GPLv3 code. Se
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=a6d2283d10b9 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 2, In Progress 1, Testing 4), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `effects #25` | Planned | S P | Copper Carrot brews Night Vision like the golden carrot |
-| `potions/effects #17` | Planned | S P T | One pack Haste potion line, replacing the Rustic and Miner's lines |
-| `largecontent/mod-additions #7` | In Progress | S~ C P T | Miner's Delight: merged backport (1.1.2 + 1.4.5 in one 1.19.2 jar, Vinery donor-jar method) |
-| `creativedelight/members #31` | Testing | C P | Miner's Delight: newer art for four textures |
-| `creativedelight/members #51` | Testing | S | Miner's loot rebuilt on the pack loot system |
-| `dishes/meals #53` | Testing | S+ C P | Remove the copper cup and every cup food |
-| `licence/cd #4` | Testing | S | Rewrite the Miner's Delight potted gossypium loot table |
-<!-- generated:status_index end open_work -->
-
 | Part | Where | Status |
 |---|---|---|
 | Source builds and why the base is the Forge 1.20.1 build | §0.1 | reference, checked 2026-10-24 |
@@ -43,7 +29,7 @@ load time (sha1-pinned), and everything the port ships is our own GPLv3 code. Se
 | Merged inventory: 69 items, 10 blocks, 4 potions | §2 | reference |
 | Overlap list | §3 | analysis; every overlap ships, review after play |
 | Port work, pack integration, cave carrot worldgen | §4 | port BUILT 2026-10-24, shipped in 1.1.03; port `-02` BUILT 2026-11-01 (Copper Pot leftover slot I8, four textures in the 1.1.2 look §5, split confirmed by the owner, verify in game), installed 2026-11-01 16:38; I2, I4, I5, I7, I9 done; I3 partly (cans built 2026-11-01; names audit waits for a client dump); I1, I6 open; cave carrot worldgen BUILT 2026-10-24 (§4.3). **Deep scan 2026-11-02:** port `-05` is a nested Creative Delight member (`members/miners`), in the installed `mods/creativedelight-1.0.0.jar` (2026-11-02 14:01); the 21:10 build (copper cup family removed) reuses the `-05` name and is not installed; `server_mods/` still `-01` |
-| Tests | §8 | MND-01 to MND-41 drafted, none ticked; queued in scratch_queue.md. Deep scan 2026-11-02: r1102 (nested `-02` / `-03`) SQ-MDP-01, -03, -04a/b, -05, -08a/b/d to h, -09, -11, -12, -15, -17 PASS, SQ-MD-01 PASS (4412 wild cave carrots, max Y 45: MND-32 server half), FAIL SQ-MDP-08c, -13, -14, -16 (fixed 2026-11-02, TODO `creativedelight/members #38` to `#41`; reruns queued in "SQ-CDJ5 fix rerun", not in the r1102b scope), r1102b SQ-MDP-18 PASS; CQ-MND client rows open |
+| Tests | §8 | MND-01 to MND-42 drafted, none ticked; queued in scratch_queue.md. Deep scan 2026-11-02: r1102 (nested `-02` / `-03`) SQ-MDP-01, -03, -04a/b, -05, -08a/b/d to h, -09, -11, -12, -15, -17 PASS, SQ-MD-01 PASS (4412 wild cave carrots, max Y 45: MND-32 server half), FAIL SQ-MDP-08c, -13, -14, -16 (fixed 2026-11-02, TODO `creativedelight/members #38` to `#41`; reruns queued in "SQ-CDJ5 fix rerun", not in the r1102b scope), r1102b SQ-MDP-18 PASS; CQ-MND client rows open |
 
 ### 0.1 The four builds on disk
 
@@ -80,7 +66,7 @@ against the 1.21.1 jar. Because of the license (D2) neither is a code or asset s
 
 | # | Proposal | Why |
 |---|---|---|
-| D1 | **Mod id `miners_delight`**, Java package `com.sammy.minersdelight` kept, class names `CopperPotBlockEntity` and `StickyBasketBlockEntity` kept | Create Central Kitchen 1.3.11.c has three mixins into it: `CopperPotBlockEntityMixin` (inject at the `setRecipeUsed(Recipe)` call inside `processCooking`), `StickyBasketBlockEntityMixin` (HEAD of `setTransferCooldown`) and an invoker for `isOnTransferCooldown`. Same trap as the Brewin' keg: keep those methods' shape. The 1.1.2 id also keeps any item already in a test world |
+| D1 | **Mod id `miners_delight`**, Java package `com.sammy.minersdelight` kept, class names `CopperPotBlockEntity` and `StickyBasketBlockEntity` kept | Create Central Kitchen 1.3.11.c has three mixins into it: `CopperPotBlockEntityMixin` (inject at the `setRecipeUsed(Recipe)` call inside `processCooking`), `StickyBasketBlockEntityMixin` (HEAD of `setTransferCooldown`) and an invoker for `isOnTransferCooldown`. Same trap as the Brewin' keg: keep those methods' shape. Central Kitchen's own JEI part also names `com.sammy.minersdelight.jei.CopperPotCookingRecipeCategory`, `logic.CupConversionReloadListener` and the `MDBlocks` entries as `BlockEntry`; since 2026-12-17 the port has those class names (a stand-in `repack.registrate.util.entry.BlockEntry`), so Central Kitchen's plugin no longer throws `NoClassDefFoundError` at JEI start, its pages and ponder scenes return and the Miner's Cooking Guide stops crashing (`jei-coverage #43`; run 2 not judged yet) The 1.1.2 id also keeps any item already in a test world |
 | D2 | **Licence: all rights reserved (owner, SETTLED).** Vinery method: the port's jar holds only our own GPLv3 code and no upstream asset or data file; the upstream jar is a donor read at load time (D12). Hot cocoa cup falls out of this (D3) |
 | D3 | **Union of ids, minus the hot cocoa cup (owner, SETTLED):** the 69 1.4.5 items, 10 blocks, 4 potions. Same id in both versions: 1.4.5 wins. `hot_cocoa_cup` (1.1.2 only) is **dropped**: it is not in 1.4.5, so the donor has no art for it. Stacks already in a world vanish when the registry entry goes (a Forge missing-entry warning, no conversion: the pack has no cross-id conversions) |
 | D4 | **Nothing is dropped before play.** Every overlap ships marked (§3); drops are decided in `MND-40` and done as a separate change | Owner: "some things will be dropped, but they need to be tested in game first" |
@@ -256,6 +242,10 @@ rule (`forge:none`); it is skipped without the mod.
   `tools/test_mushroom_spawns.sh` fails if any carrot band's height range tops 44.
 - The rates are a first guess from the owner's words (very common near 0, less common but not rare near 32 to 48
   and -64), compared with the mod's own 1 in 3 chunks over Y -54 to 48. `MND-32` tunes them.
+- **Lush caves (built 2026-12-17, R17 of plan_scratch_fixes_1213.md, `wild-crops #22`):** a second placed feature tries 60
+  spots for wild cave carrots on the moss of lush caves in every chunk, Y 44 at most. Its rate is an agent default. With 20
+  spots 3.0 percent of the open moss floor carried a carrot against 1.1 percent of the stone floors of other caves (r1217b),
+  too little for "much higher"; with 60 spots it is 5.2 against 1.1 percent (r1217br, `MND-32`).
 - The wild carrots are still the mod's own block: with the 1.1.2 jar the rule works now, and keeps working after the
   port (same block id `miners_delight:wild_cave_carrots`).
 
@@ -275,7 +265,7 @@ rule (`forge:none`); it is skipped without the mod.
 | `development/creativeDelight/members/miners/.../upstream/` | Donor view: sha1 pin (`UpstreamJars`), translator (nothing upstream in the jar); the jar reading and the in-memory packs are the shared `DonorJars` / `BuiltInPacks` / `MemoryPackResources` ([pack_tooling.md](pack_tooling.md) 2.8), registered in `MinersDelightMod` |
 | `miners_upstream/` | The donor jar (server and client), like `vinery_upstream/` |
 | CD `kubejs/data/creativedelight/kubejs/miners_delight/loot.js`, Creative Worldgen `loot/09_drops.js` | Miner's drops as pack loot rules (D8, §8.1) |
-| `kubejs/data/miners_delight/loot_tables/blocks/potted_gossypium.json` | Pack-written (GPL-3.0-only) potted gossypium drops: one pool, one `minecraft:group` entry (flower pot + gossypium), survives explosions. Rewritten 2026-11-20 (`licence/cd #4`) because the old file was about 62% the upstream ARR file; the only Miner's loot table in `kubejs/data` (SQ-MND-18) |
+| `development/creativeDelight/src/main/resources/packs/mods/miners_delight/data/miners_delight/loot_tables/blocks/potted_gossypium.json` | Pack-written (GPL-3.0-only) potted gossypium drops: one pool, one `minecraft:group` entry (flower pot + gossypium), survives explosions. Rewritten 2026-11-20 (`licence/cd #4`) because the old file was about 62% the upstream ARR file; in `kubejs/data` until 2026-12-24; `MinersTranslator` leaves the upstream copy (drops air) out (SQ-MND-18) |
 | `settings.gradle` | Include |
 | `kubejs/startup_scripts/_lib/item_dict.js` | Keys |
 | `kubejs/server_scripts/` (via `global.NCH`, `global.tags`) | Recipes and tags the integration needs |
@@ -328,7 +318,7 @@ Copper pot and cups
 
 - [ ] **MND-13 The onion soup cup:** a bowl of Brewin' Creamy Onion Soup in the copper pot serves an onion soup cup (D9, P9); the cup drinks and returns the copper cup. No `farmersdelight:onion_soup` row is read.
 - [ ] **MND-14:** Sticky basket collects items; with CCK, its transfer cooldown behaves as before.
-- [ ] **MND-15 On the dedicated server:** the copper pot's recipe book ghost and JEI show cup results (e.g. 2 cave soup
+- [ ] **MND-15 On the dedicated server:** (obsolete 2026-11-02: cups removed) the copper pot's recipe book ghost and JEI show cup results (e.g. 2 cave soup
   cups) and a Copper Cup as container, so the cup table reached the client.
 - [ ] **MND-16 Empty copper cup:** right-click water source = water cup, a cow or goat = milk cup, a fish or axolotl does
   nothing (the fish stays, the cup stays); water cup pours a source; powder snow cup places powder snow.
@@ -336,10 +326,9 @@ Copper pot and cups
   (any FD pot recipe of up to four ingredients) in the Copper Pot: the empty bucket or bottle lands in the slot right of
   the output, not on the floor; it cannot take items by hand; shift-click and a hopper under the pot take it out; with
   the slot full of another item the pot does not start the meal; breaking the pot drops it. A pot placed with `-01` and
-  holding items keeps them after the swap. With `remainderBuffer = false` leftovers fly out as before. Single player:
-  R on a soup cup in JEI opens the Copper Pot recipe that serves it.
-- [ ] **MND-19:** (I7) The Copper Pot cooks on the pack's heat sources the FD pot uses (campfire, lit oven below), and not
-  on an unlit oven.
+  holding items keeps them after the swap. With `remainderBuffer = false` leftovers fly out as before.
+- [x] **MND-19:** (I7) The Copper Pot cooks on the pack's heat sources the FD pot uses (campfire, lit oven below), and not
+  on an unlit oven. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-08).*
 - [ ] **MND-17:** Cups stack to 64 (empty, water, milk, powder snow; soup cups 32 by the pack's stack policy [upstream 16]). With a stack of 5 powder snow cups: place one, the other 4 stay and an empty cup lands in the inventory. A stack of water cups emptied on the ground and filled at a cauldron keeps the rest of the stack. A stack of milk cups drinks one at a time and returns empty cups. The craft: 3 copper ingots (`X X` over ` X `) makes a Copper Cup.
 
 Food and feasts
@@ -354,8 +343,8 @@ Drops and worldgen
 
 - [ ] **MND-30:** (D8 rebuilt, §8.1) With a knife: bat (2 bat wings), spider and cave spider (1-3 arthropods, sometimes a
   cobweb; spiders also spider legs), silverfish (1 arthropod, eggs half the time); kills with Fire Aspect give Smoked
-  Bat Wing, Cooked Arthropod and Baked Spider Leg instead of the raw ones and no cobweb; without a knife a bat gives a
-  wing half the time and a silverfish rarely an egg, nothing else. Squid and glow squid: one squid item each (squid
+  Bat Wing, Cooked Arthropod and Baked Spider Leg instead of the raw ones and no cobweb; without a knife a bat gives
+  nothing (owner, 2026-12-23) and a silverfish rarely an egg, nothing else. Squid and glow squid: one squid item each (squid
   chain, not D8). Infested blocks broken with a pickaxe drop 1-3 silverfish eggs most of the time.
 - [ ] **MND-31:** Fishing can catch a squid (about 1 in 20) and a glow squid (about 1 in 200) item.
 - [ ] **MND-32:** Wild cave carrots (cave rule, §4.3; runs with the 1.1.2 jar now): in new chunks only, carrots appear in caves
@@ -364,10 +353,11 @@ Drops and worldgen
   Y histogram of `wild_cave_carrots` in a loaded area). None on the surface. The mod's own spawn (1 in 3, Y -54 to 48)
   is off: `latest.log` has no error for `miners_delight:cave_carrots`. Cave carrots plant and grow; WTHIT shows growth.
 - [ ] **MND-33:** Abandoned mineshaft chests can hold Miner's loot (now a pool the loot engine adds, `L.addPool`).
-- [ ] **MND-42:** (members #51) `latest.log` / `logs/kubejs/server.log` after a `/reload`: `[loot-drops] 17 drop pools and 2
-  shared entries in 11 tables`, no `[loot-drops]` warning, no `miners_delight` loot modifier error; `/loot spawn ~ ~ ~
+- [ ] **MND-42:** (members #51) `latest.log` / `logs/kubejs/server.log` after a `/reload`: `[loot-drops] 28 drop pools and 2
+  shared entries in N tables` (16 Miner's pools, 9 Creative Delight pools moved into the engine, the cachalot blubber rule,
+  Creative Atmosphere's goat fur and hoglin hide pools), no `[loot-drops]` warning, no `miners_delight` loot modifier error; `/loot spawn ~ ~ ~
   loot minecraft:entities/bat` and `.../entities/spider` give nothing Miner's (no killer, no knife), and
-  `/loot spawn ~ ~ ~ kill @e[type=spider,limit=1]` while holding a knife gives arthropods.
+  `/loot spawn ~ ~ ~ kill @e[type=spider,limit=1]` while holding a knife gives arthropods. *2026-12-04 scratch server (r1204, SQ-W3D-13): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **MND-34:** (I5) `/loottuning` (or the log) lists the cave carrot crate pack; `/loot spawn` on a table with cave carrots (Miner's `chests/md_abandoned_mineshaft`) sometimes gives Cave Carrot Crates instead.
 
 Review (decides the drops)
@@ -376,6 +366,7 @@ Review (decides the drops)
   D7 (haste potions), D9 (onion soup cup) and the 13 redrawn textures.
 - [ ] **MND-41 After the drops are built:** the dropped ids are gone from JEI, loot and worldgen; nothing in `latest.log`
   names them.
+- [ ] **MND-42 Central Kitchen JEI part (2026-12-17):** start the game with Create Central Kitchen and Miner's Delight -> no `NoClassDefFoundError` for `CopperPotCookingRecipeCategory` in `latest.log`; the Miner's Cooking Guide opens without a crash (`jei-coverage #43`).
 
 ### 8.1 Loot rules that replace the loot modifiers (D8, `creativedelight/members #51`, 2026-11-02)
 
@@ -394,8 +385,8 @@ pack's `#forge:tools/knives` (FD's knives are in both).
 | Donor modifier | Upstream | Rule now |
 |---|---|---|
 | `scavenging_bat_wing` | bat, knife: 2 bat wings | same; on fire 2 Smoked Bat Wings |
-| `scavenging_bat_wing_knifeless` | bat, no knife: 50% 1 bat wing (Fortune bonus, never applies to a kill) | 50% 1; on fire Smoked Bat Wing |
-| `scavenging_cooked_bat_wing` (no file) | nothing | the on-fire half of the two rows above |
+| `scavenging_bat_wing_knifeless` | bat, no knife: 50% 1 bat wing (Fortune bonus, never applies to a kill) | none (owner, 2026-12-23): a bat drops wings only to a knife |
+| `scavenging_cooked_bat_wing` (no file) | nothing | the on-fire half of the knife row |
 | `scavenging_spider` | spider, knife: 1-3 arthropod (not on fire since I7) | same, on fire 1-3 Cooked Arthropod |
 | `scavenging_cave_spider` | cave spider, knife: 1-3 arthropod, **also when burning** | 1-3, not burning; on fire 1-3 Cooked Arthropod (the I7 fix carried over) |
 | `scavenging_cooked_spider` | spider or cave spider on fire, knife: 1-3 cooked arthropod | the on-fire half of the two rows above |
@@ -413,7 +404,7 @@ pack's `#forge:tools/knives` (FD's knives are in both).
 | `add_loot_abandoned_mineshaft` | rolls `miners_delight:chests/md_abandoned_mineshaft` into every abandoned mineshaft chest | `L.addPool` of that table (one roll), same |
 
 Player-visible: Fire Aspect (or any burning death) now gives cooked bat wings and cooked arthropods, and cave spiders on
-fire no longer give raw arthropods too. Everything else drops as before. `tools/gen_loot_config.py` no longer reads the
+fire no longer give raw arthropods too. Everything else drops as before, minus the knifeless bat wing (owner, 2026-12-23). `tools/gen_loot_config.py` no longer reads the
 donor's modifiers (the index lost the mineshaft GLM edge; at runtime the `addPool` links it), and
 `members/miners/tools/check_donor.py` mirrors the translator. Needs: Creative Worldgen built with `09_drops.js` and the
 Creative Delight jar with this Miner's member together (`loot.js` logs an error and skips the drops on an older
@@ -447,6 +438,7 @@ Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
 - 2026-11-02: Upstream ids the port does not register: the hot cocoa cup (D3) and, since TODO dishes/meals #53 (2026-11-02), the Copper Cup and every cup (water, milk, powder snow, the 15 soup and stew cups) (development/creativeDelight/members/miners/src/main/java/com/sammy/minersdelight/upstream/MinersTranslator.java)
 - 2026-11-02: The items of Miner's Delight 1.4.5, in its creative tab order, without the Copper Cup and every cup (TODO dishes/meals #53, 2026-11-02; 1.1.2's hot cocoa cup was never ported, D3) (development/creativeDelight/members/miners/src/main/java/com/sammy/minersdelight/registry/MDItems.java)
 - 2026-11-17: V-14 (package `com.sammy.minersdelight` kept) closed as not applicable by the owner: the member is an upstream-license (ARR, donor-jar) member like golden, roll, largemeals and oceanic, with no NOTICE file and the same lint scope; Create Central Kitchen targets its class names (D1) (plan_rules_fixes_followup.md F1).
+- 2026-12-17: Central Kitchen class names added to the port (`jei-coverage #43`, commit 9232f2325); see D1.
 
 
 ## 10. Original survey (2026-10-23, before the port plan)
@@ -527,6 +519,10 @@ Haste: one Creative Engineering effect shared by all sources (`potions/effects #
   the drops are pack loot rules (§8.1) through the new `L.drop` / `L.dropShare` helper (Creative Worldgen
   `loot/09_drops.js`), rates as upstream, cooked drops for every burning death. New test MND-42; MND-30, -31, -33
   rewritten. Queue: SQ-MDL-01 to -05. Haste potions (D7, `potions/effects #17`) not part of it.
+
+- **2026-12-23 (loot, `creativedelight/members #51`):** the knifeless bat wing pool is gone (owner). The two pools over the
+  documented 27 were Creative Atmosphere's goat fur and hoglin hide (`coldsweat_loot.js`, CS-47, 2026-12-11): intended, the
+  doc number was old. The engine now logs 28. MND-30 and MND-42 rewritten.
 
 ## Copper cup family removed (2026-11-02, TODO `dishes/meals #53`; SQ-CUP-01 to -05, CQ-CUP-01)
 

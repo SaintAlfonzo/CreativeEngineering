@@ -5,6 +5,7 @@
 pace 1
 
 ## P4B-setup | gamerules (not a test row)
+@family server/setup
 bootexpect Done \(
 > gamerule doDaylightCycle false
 > gamerule doMobSpawning false
@@ -12,6 +13,8 @@ bootexpect Done \(
 > weather clear
 
 ## SQ-CDW-02 | all mods present: wild crop packs line off none, no skip line; rubber trees near a jungle
+@family server/worldgen/features
+@feature creative_delight
 bootexpect \[creativedelight\] wild crop worldgen packs on: \[.*\]; off \(mod not loaded\): none
 kjsreject \[wild-crops\].*mod not loaded, skipped
 shell grep -h "wild crop worldgen packs" logs/latest.log | cut -c1-300

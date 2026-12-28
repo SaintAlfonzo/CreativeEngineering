@@ -1,6 +1,6 @@
 # Brief: food / placeable
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# food`, Sub `placeable`; verified 2026-10-31 (Display Delight is
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# food`, Sub `placeable`; verified 2026-10-31 (Display Delight is
 now the pack's 1.7.0 port, [display_delight.md](../display_delight.md); rows #4, #5 added). Feature writeup:
 [placeable_food.md](../placeable_food.md) (test prefix `PL-`), generated catalog [placeable_catalog.md](../placeable_catalog.md).
 

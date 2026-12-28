@@ -1,6 +1,6 @@
 # Yuushya Modelling 2.4.1: jar upgrade and backport report
 
-Written 2026-11-25 as an investigation; phase A of the backport is built since then ([plan_yuushya_backport.md](plan_yuushya_backport.md),
+Written 2026-11-25 as an investigation; phases A and B of the backport are built since then ([plan_yuushya_backport.md](old_plans_need_execute/plan_yuushya_backport.md),
 status in `mod-integration #29`; the fork replaces the 2.2.0 jar). Before it: `yuushya-modelling-1.19.2-forge-2.2.0.jar` (mod id
 `yuushya_modelling`, item namespace `yuushya`, in `mods/` and `server_mods/`). Newer jar:
 `DecompiledMods/yuushya_modelling-1.20.1-2.4.1.jar` (Forge 47, 1.20.1, built 2026-04-23); a NeoForge 1.21.1 build of
@@ -14,15 +14,6 @@ Scope rule: the backport carries what 2.4 has, adds no recipe or mechanic that i
 rule unless the owner asks by name, and fixes upstream bugs.
 
 ## 0. How it was read
-
-<!-- generated:status_index begin open_work sha1=a3ac5bc9e2cd -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `mod-integration #36` | Planned | S C P | Yuushya Modelling 2.4.1 backport phase B: Text Block (font path rewrite for 1.19.2) |
-| `mod-integration #29` | Testing | S C P | Yuushya Modelling 2.4.1 backport phase A: Entity Block options, Item Block, primitives, Color Picker, History List, bugs B1 to B4 |
-<!-- generated:status_index end open_work -->
 
 - `python3 tools/jar_diff.py mods/yuushya-modelling-1.19.2-forge-2.2.0.jar DecompiledMods/yuushya_modelling-1.20.1-2.4.1.jar`:
   253 -> 438 files; 247 added, 62 removed, 61 changed; lang en_us +97 keys, 3 changed.
@@ -64,7 +55,7 @@ startup-time note, not a blocker.
 | Id | Name | What it is |
 |---|---|---|
 | `yuushya:itemblock` | Item Block | Like the Entity Block but its layers are item models: per-layer position, rotation, scale, color (RGB picker), brightness, AO and full-block AO, mirror; Incremental, Fine Tune, Input, Color and Custom Size modes; "pre-apply" to all layers. Recipe: quartz + wheat + kelp -> 8. Drops itself. |
-| `yuushya:textblock` | Text Block | Renders text lines in the world: font list (every loaded font), color, mirror, cull face, block/item backdrop, per-line transform. Own text shader and glyph render types (mixin on `GlyphRenderTypes`). |
+| `yuushya:textblock` | Text Block | Renders text lines in the world: font list (every loaded font), color, mirror, cull face, block/item backdrop, per-line transform. Own text shader and glyph render types (mixin on `GlyphRenderTypes`). **Built in phase B (2026-12-04):** no mixin on 1.19.2, `client/TextShader` builds the culling-off render type from each glyph's own one; the screen has a font list (sorted), the style buttons B I U S O, a color widget with 9 presets, share-code copy and paste, and Enter makes a new row (two-line text; the block and item break text at newlines); a filled item shows its text in the slot, both hands and item frames (item transforms fixed in `models/item/textblock.json`). Recipe (`mod-integration #111`): shapeless paper + ink sac + kelp -> 8 Text Blocks; it drops itself when broken, not when exploded (the loot table has the explosion-survives condition). Screen fixes of 2026-12-09 (`#112` to `#116`): hidden layers are hidden on the block and the item (upstream ignored `isShown`); new layers start shown; an old block whose first layer was saved hidden loses its text until the layer is toggled shown; a hex field sits under the color picker (`#113`); picking a color with nothing selected styles the text typed next (`#114`); Item Block REMOVE is sent after the pending edits (`#115`); the collision button widens to fit its label on all three screens (`#116`). Details and deviations: `development/backportedYuushyaModelling/PORT_NOTES.md` sections 3 to 5. |
 
 Both keep the Entity Block's tools (Shifter, Rotator, Sizer, Layer-Switcher, GUI Terminal, Destroy item,
 Modelling Chisel templates).
@@ -75,7 +66,7 @@ Modelling Chisel templates).
 |---|---|---|
 | `yuushya:color_picker_item` | Color Picker | Right click a block: color to clipboard and stored; left click: stored color to clipboard. Recipe: The Encyclopedia + cauldron. |
 | `yuushya:history_item` | History List | Opens a list of model blocks the player broke recently (menu `yuushya:history`); off hand picks Entity or Item Block list. |
-| 32 primitives | `cube_0` to `cube_11`, `cylinder_0/1`, `circle_0/1`, `circle_hollow_0/1`, `triangle_0/1`, `chibi_0` to `chibi_6`, `chibi_0_alt`, `anatomy_0` to `anatomy_2`, `anatomy_0_alt` | Model shapes for Item Block layers (cubes, prisms, slab, pillar, cylinders, circles, triangles, chibi figure parts). Stack 16, rare. New creative tab "Yuushya - Modeling Primitive". `cube_0` has a recipe; 31 stonecutting recipes cut the rest from `cube_0`. |
+| 32 primitives | `cube_0` to `cube_11`, `cylinder_0/1`, `circle_0/1`, `circle_hollow_0/1`, `triangle_0/1`, `chibi_0` to `chibi_6`, `chibi_0_alt`, `anatomy_0` to `anatomy_2`, `anatomy_0_alt` | Model shapes for Item Block layers (cubes, prisms, slab, pillar, cylinders, circles, triangles, chibi figure parts). Stack 16, rare. New creative tab "Yuushya - Modeling Primitive". `cube_0` has a crafting recipe; in the stonecutter any primitive cuts into any of the other 31 (32 stonecutting recipes, each taking the other 31 as input; DF31, `decor-and-framed-blocks #7`). |
 
 Lang has `item.yuushya.cube_12` (Small Pillar) with no item registered; harmless (B4).
 
@@ -95,9 +86,11 @@ Lang has `item.yuushya.cube_12` (Small Pillar) with no item registered; harmless
 - **Removed**: Architectury dependency (2.4 is Forge-only; Architectury stays in the pack for its other users, see
   [mod_sides.md](../mod_sides.md)), the Patchouli guide book and its join advancement (the pack drops advancements
   anyway), the optional `yuushya` content mod dependency.
-- **Recipes**: 17 -> 52 (6 shaped, 15 shapeless, 31 stonecutting); the 17 old ids keep their names.
-- **Loot**: `blocks/showblock` (was in 2.2) and new `blocks/itemblock` (self drop, survives explosion). No Text Block
-  table (it drops via its item code).
+- **Recipes**: 17 -> 52 (6 shaped, 15 shapeless, 31 stonecutting); the 17 old ids keep their names. Since build `-07` (2026-12-10, DF31): 54 recipes, the Text Block (`#111`) and `cube_0_stonecutting` added, and every primitive cut takes any other primitive.
+- **Loot**: `blocks/showblock` (was in 2.2) and new `blocks/itemblock` (self drop, survives explosion). `blocks/textblock` (self drop, survives
+  explosion; built 2026-12-09, `mod-integration #111`). The owner ruled 2026-12-05 to add a recipe and a loot table, fix `isShown`
+  (an upstream bug), show the hex color field and fix color and font pick with nothing selected (`#111` to `#114`); Item Block
+  REMOVE queueing and the collision label: `#115`, `#116`; all built 2026-12-09.
 
 ### 1.5 Upstream bugs
 
@@ -204,48 +197,51 @@ updated), 7 (changelog family; queue rows after the look-check A11).
 | D7 | History List keeps a per-player list of broken model blocks with their data. | Keep; check it is not written to disk unbounded during the build. | Keep. |
 | D8 | The 1.21.1 build adds one more item (`shape_item`). | Skip; it is not in the 1.20.1 code. | Skip. |
 
-Rulings 2026-11-25 (owner and agent defaults): [plan_yuushya_backport.md](plan_yuushya_backport.md) section 1, R1 to R11.
+Rulings 2026-11-25 (owner and agent defaults): [plan_yuushya_backport.md](old_plans_need_execute/plan_yuushya_backport.md) section 1, R1 to R11.
 
 ## 3. Tests
 
 Drafted for the build; queue rows (`SQ-YMB-`, `CQ-YMB-`) are written when it is built.
 
-- [ ] **YMB-01 Old builds load:** a world with 2.2 Entity Blocks (several layers, rotated, scaled, lit) -> with the
+- [x] **YMB-01 Old builds load:** a world with 2.2 Entity Blocks (several layers, rotated, scaled, lit) -> with the
   fork every block shows the same layers, has no collision, AO off; no missing-state or NBT errors in the log.
-- [ ] **YMB-02 Collision shapes:** cycle each of the 5 shapes on one Entity Block, walk into and onto it -> No
+- [x] **YMB-02 Collision shapes:** cycle each of the 5 shapes on one Entity Block, walk into and onto it -> No
   Collision passes through, Fence blocks at 1.5 high, Bottom/Top Half and Block collide as named; persists after relog.
-- [ ] **YMB-03 Fine Tune mode:** set rotation 90.5 and offset 2.05 in Fine Tune -> values render and survive relog on
+- [x] **YMB-03 Fine Tune mode:** set rotation 90.5 and offset 2.05 in Fine Tune -> values render and survive relog on
   a dedicated server.
-- [ ] **YMB-04 Input mode and copy:** type values, apply, reset; copy a layer's block and state -> applied values
+- [x] **YMB-04 Input mode and copy:** type values, apply, reset; copy a layer's block and state -> applied values
   match, copy places the same state.
-- [ ] **YMB-05 Face count:** press the face count button on a 3-layer block -> a count shows, no lag spike.
-- [ ] **YMB-06 Item rendering:** pick up a configured Entity Block (Destroy item) -> hand and inventory show its
+- [x] **YMB-05 Face count:** press the face count button on a 3-layer block -> a count shows, no lag spike.
+- [x] **YMB-06 Item rendering:** pick up a configured Entity Block (Destroy item) -> hand and inventory show its
   layers; a plain Entity Block item shows the normal icon.
-- [ ] **YMB-07 Item model cache (B2):** a hotbar of 9 configured Entity and Item Block items, open and close the
+- [x] **YMB-07 Item model cache (B2):** a hotbar of 9 configured Entity and Item Block items, open and close the
   inventory and JEI for 5 minutes -> client heap after GC does not keep growing (JFR or F3 memory).
-- [ ] **YMB-08 Item Block:** place, add 3 item layers, set position, rotation, scale, color, brightness, AO, full-block
+- [x] **YMB-08 Item Block:** place, add 3 item layers, set position, rotation, scale, color, brightness, AO, full-block
   AO, mirror; relog; break with the Destroy item -> everything kept; with full-block AO on, standing inside does
   suffocate on a dedicated server the same as in single player (B3).
-- [ ] **YMB-09 Primitives:** stonecutter on `cube_0` -> 31 options; primitives place into an Item Block and render;
+- [ ] **YMB-09 Primitives:** stonecutter on `cube_0` (or any other primitive) -> 31 options, never the held one (DF31); primitives place into an Item Block and render;
   JEI lists the 32 items and the Modeling Primitive tab.
-- [ ] **YMB-10 Recipes and loot (B1):** JEI shows all 52 Yuushya recipes; mining an Entity Block and an Item Block by
-  hand drops the block.
-- [ ] **YMB-11 Color Picker and History List:** right click a block with the Color Picker, left click -> clipboard
+- [x] **YMB-10 Recipes and loot (B1):** JEI shows all 52 Yuushya recipes; mining an Entity Block and an Item Block by
+  hand drops the block. *2026-12-04 scratch server PASSED (r1204, SQ-RFX-17).*
+- [x] **YMB-11 Color Picker and History List:** right click a block with the Color Picker, left click -> clipboard
   gets the color; break 2 Entity Blocks, open the History List -> both listed and restorable.
-- [ ] **YMB-12 Reload command:** `/yuushya_reload_model reload all` -> success message, blocks still render.
+- [x] **YMB-12 Reload command:** `/yuushya_reload_model reload all` -> success message, blocks still render.
 - [ ] **YMB-13 Dedicated server:** start a dedicated server with the fork -> no client class loads; a client with the
   fork joins and edits a block that a second client sees updated.
 - [ ] **YMB-14 Text Block (phase B):** place, enter two lines, change font, color, mirror, cull -> renders the same
-  for a second client; text survives relog.
+  for a second client; text survives relog. *Single client PASS 2026-12-04 r1204y; second client and relog open.*
+- [ ] **YMB-15 to YMB-20 Text Block recipe and screens (2026-12-09, `mod-integration #111` to `#116`):** recipe and self-drop, layer shown toggle on block and item, hex field under the picker, color pick with no selection, Item Block remove after edits, collision button labels on all three screens. Text in [user_checks.md](testing/user_checks.md).
 
 ## 4. History
 
 - 2026-11-25: investigation written, nothing built. 2.4.1 is 1.20.1/1.21.1 only and its source is not public; MIT,
   backport from the decompiled jar.
 - 2026-11-25: owner asked for a plan for phases A and B, mod id kept, unused parts dropped, all bugs fixed:
-  [plan_yuushya_backport.md](plan_yuushya_backport.md). D4 corrected (the render cache is the Item Block renderer).
+  [plan_yuushya_backport.md](old_plans_need_execute/plan_yuushya_backport.md). D4 corrected (the render cache is the Item Block renderer).
 - 2026-11-25: phase A resources, data and install (plan A8 to A10): 2.4.1 assets without the three R4 textures and the
   Text Block and guidebook assets, data converted to 1.19.2 (B1), bugs B5 and B6 added, `tools/yuushya_data_check.py`
   (run by `tools/test_yuushya_data.sh` in `check_all.py`). The primitive count is 32, not 34.
 - 2026-11-25: A11 look-check: port faults P1 to P3 fixed in build 02 (section 1.5b), upstream bug B7 and three
   upstream behaviors recorded (section 1.5).
+- 2026-12-04: phase B built (plan B0 to B6): Text Block with its screen, two-line text, fonts and item transforms, builds `2.4.1-ce-19.2-03` to `-05`, 05 installed; run r1204y in [scratch_run_2026-12-03b.md](testing/scratch_run_2026-12-03b.md) section 7 (YMB-02 and YMB-14 single client PASS; YMB-09 and the font shots left to the owner). Rows `mod-integration #29` and `#36`.
+- 2026-12-10: build `2.4.1-ce-19.2-07` installed: DF31, any of the 32 primitives cuts into any other in the stonecutter (`decor-and-framed-blocks #7`); `tools/yuushya_data_check.py` checks the 32 x 31 inputs; CQ-YMB-09 counts a second input.

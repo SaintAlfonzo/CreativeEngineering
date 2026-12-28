@@ -1,0 +1,16 @@
+diff --git a/config/pdgamerules-common.toml b/config/pdgamerules-common.toml
+index 3eb978bc2..d7e7fff84 100644
+--- a/config/pdgamerules-common.toml
++++ b/config/pdgamerules-common.toml
+@@ -1,2 +1,2 @@
+ [rules."minecraft:the_nether"]
+-doMobLoot = "false"
++doMobLoot = "true"
+diff --git a/configs_edited/root_config/pdgamerules-common.toml b/configs_edited/root_config/pdgamerules-common.toml
+new file mode 100644
+index 000000000..d7e7fff84
+--- /dev/null
++++ b/configs_edited/root_config/pdgamerules-common.toml
+@@ -0,0 +1,2 @@
++[rules."minecraft:the_nether"]
++doMobLoot = "true"

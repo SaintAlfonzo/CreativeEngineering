@@ -1,0 +1,155 @@
+{
+  "_comment": "Supplementaries / Moonlight soft fluids of Creative Delight, creativeengineering: until 2026-11-10 (creative_delight.md 3.1, creativedelight/members #2). Moonlight saves the id as a string in jars and goblets and Forge has no hook for its datapack registry, so Creative Compat's SoftFluidRenameMixin reads this list. carrot_juice, dandelion_juice and turnip_water share the entries of food_fluids.json. Never prune.",
+  "replaces": {
+    "creativedelight:acacia_blossom_soup": [
+      "creativeengineering:acacia_blossom_soup"
+    ],
+    "creativedelight:adzuki_stew": [
+      "creativeengineering:adzuki_stew"
+    ],
+    "creativedelight:amberveil_stew": [
+      "creativeengineering:amberveil_stew"
+    ],
+    "creativedelight:aurorasoup": [
+      "creativeengineering:aurorasoup"
+    ],
+    "creativedelight:bat_soup": [
+      "creativeengineering:bat_soup"
+    ],
+    "creativedelight:bayberry_soup": [
+      "creativeengineering:bayberry_soup"
+    ],
+    "creativedelight:bell_pepper_soup": [
+      "creativeengineering:bell_pepper_soup"
+    ],
+    "creativedelight:blazing_chili": [
+      "creativeengineering:blazing_chili"
+    ],
+    "creativedelight:bone_broth": [
+      "creativeengineering:bone_broth"
+    ],
+    "creativedelight:broccoli_soup": [
+      "creativeengineering:broccoli_soup"
+    ],
+    "creativedelight:cacciatore": [
+      "creativeengineering:cacciatore"
+    ],
+    "creativedelight:cactus_chili": [
+      "creativeengineering:cactus_chili"
+    ],
+    "creativedelight:cactus_soup": [
+      "creativeengineering:cactus_soup"
+    ],
+    "creativedelight:calamari_soup": [
+      "creativeengineering:calamari_soup"
+    ],
+    "creativedelight:carrot_soup": [
+      "creativeengineering:carrot_soup"
+    ],
+    "creativedelight:cauliflower_soup": [
+      "creativeengineering:cauliflower_soup"
+    ],
+    "creativedelight:cave_soup": [
+      "creativeengineering:cave_soup"
+    ],
+    "creativedelight:cavern_explorer_stew": [
+      "creativeengineering:cavern_explorer_stew"
+    ],
+    "creativedelight:chorus_stew": [
+      "creativeengineering:chorus_stew"
+    ],
+    "creativedelight:corn_soup": [
+      "creativeengineering:corn_soup"
+    ],
+    "creativedelight:creamy_morel_soup": [
+      "creativeengineering:creamy_morel_soup"
+    ],
+    "creativedelight:creamy_onion_soup": [
+      "creativeengineering:creamy_onion_soup"
+    ],
+    "creativedelight:dragon_breath_and_chorus_soup": [
+      "creativeengineering:dragon_breath_and_chorus_soup"
+    ],
+    "creativedelight:enderman_gristle_stew": [
+      "creativeengineering:enderman_gristle_stew"
+    ],
+    "creativedelight:endermite_stew": [
+      "creativeengineering:endermite_stew"
+    ],
+    "creativedelight:fermented_garlic_honey": [
+      "creativeengineering:fermented_garlic_honey"
+    ],
+    "creativedelight:fig_chicken_stew": [
+      "creativeengineering:fig_chicken_stew"
+    ],
+    "creativedelight:fish_egg_noodle_soup": [
+      "creativeengineering:fish_egg_noodle_soup"
+    ],
+    "creativedelight:garlic_chicken_stew": [
+      "creativeengineering:garlic_chicken_stew"
+    ],
+    "creativedelight:ghostly_chili": [
+      "creativeengineering:ghostly_chili"
+    ],
+    "creativedelight:glimmeringchowder": [
+      "creativeengineering:glimmeringchowder"
+    ],
+    "creativedelight:glow_squid_stew": [
+      "creativeengineering:glow_squid_stew"
+    ],
+    "creativedelight:guardiansoup": [
+      "creativeengineering:guardiansoup"
+    ],
+    "creativedelight:insect_stew": [
+      "creativeengineering:insect_stew"
+    ],
+    "creativedelight:kangaroo_stew": [
+      "creativeengineering:kangaroo_stew"
+    ],
+    "creativedelight:miso_with_bamboo_sprouts": [
+      "creativeengineering:miso_with_bamboo_sprouts"
+    ],
+    "creativedelight:noodle_soup": [
+      "creativeengineering:noodle_soup"
+    ],
+    "creativedelight:nut_milk": [
+      "creativeengineering:nut_milk"
+    ],
+    "creativedelight:oatmeal": [
+      "creativeengineering:oatmeal"
+    ],
+    "creativedelight:pickle_soup": [
+      "creativeengineering:pickle_soup"
+    ],
+    "creativedelight:potato_soup": [
+      "creativeengineering:potato_soup"
+    ],
+    "creativedelight:pufferfish_broth": [
+      "creativeengineering:pufferfish_broth"
+    ],
+    "creativedelight:red_soup": [
+      "creativeengineering:red_soup"
+    ],
+    "creativedelight:shrimp_stew": [
+      "creativeengineering:shrimp_stew"
+    ],
+    "creativedelight:shulker_soup": [
+      "creativeengineering:shulker_soup"
+    ],
+    "creativedelight:sinigang": [
+      "creativeengineering:sinigang"
+    ],
+    "creativedelight:slimestew": [
+      "creativeengineering:slimestew"
+    ],
+    "creativedelight:strider_moss_stew": [
+      "creativeengineering:strider_moss_stew"
+    ],
+    "creativedelight:tomato_egg_soup": [
+      "creativeengineering:tomato_egg_soup"
+    ],
+    "creativedelight:turnip_beef_stew": [
+      "creativeengineering:turnip_beef_stew"
+    ]
+  }
+}

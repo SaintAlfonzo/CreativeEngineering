@@ -14,7 +14,8 @@ import org.slf4j.Logger;
  * data/creativeloot/kubejs/ (loot tuning, drops, the LootJS layer). The Java side is {@link GlmMerge} (one merged
  * global loot modifier list, hooked into Forge's LootModifierManager by mixin/LootModifierManagerMixin) and
  * {@link CLResources} (the jar copy of the tuning tables). Registers the ancient corpse feature and its biome modifier
- * serializer ({@code corpse/}, plan_corpses.md 3.2; active only with the Corpse mod). Also the Wandering Trader spawn
+ * serializer ({@code corpse/}, plan_corpses.md 3.2; active only with the Corpse mod) and the loot condition
+ * {@link DifficultyChanceCondition} (clothing loot scaled by world difficulty, CS-160). Also the Wandering Trader spawn
  * wait and offer counts ({@code trader/}, two mixins, {@link LootConfig} {@code [wandering_trader]}), moved here from
  * Creative Common in the wave 2 carve (plan_wave2_publish.md W2-2). Requires Creative Common and Creative Compat;
  * Creative Worldgen, Creative Delight and Creative Brewing require this jar.
@@ -32,6 +33,7 @@ public class CreativeLoot {
 			com.SaintAlfonzo.creativecommon.swap.ConfigRename.mergeSections(LootConfig.COMMON_FILE, LootConfig.FILE, LootConfig.COMMON_SECTIONS);
 		ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, LootConfig.SPEC, LootConfig.FILE);
 		AncientCorpseModifier.register(FMLJavaModLoadingContext.get().getModEventBus());
+		DifficultyChanceCondition.register(FMLJavaModLoadingContext.get().getModEventBus());
 		LOGGER.info("[creativeloot] loaded");
 	}
 }

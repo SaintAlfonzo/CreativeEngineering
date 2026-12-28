@@ -1,6 +1,6 @@
 # ui / tooltips: implementation brief
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# ui`, Sub `tooltips` (rows 2, 3 and 5 open; 1 Complete, 4 Testing).
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# ui`, Sub `tooltips` (rows 2, 3 and 5 open; 1 Complete, 4 Testing).
 Feature writeup: [tooltips.md](../tooltips.md) (test prefix `TT-`, last id TT-30). Hand-written lines live in
 [tooltips.js](../../kubejs/client_scripts/tooltips.js) (helpers L1-86, color legend `col.*` L95-125, sections from L153).
 

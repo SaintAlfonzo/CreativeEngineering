@@ -3,7 +3,8 @@
 #arid, frozen, tropical and adaptive (kubejs/generation_scripts/worldgen/season_types.json).
 #Arid: no rain all year. Frozen: snow all year. Tropical: wet and dry seasons, savannas included.
 #Adaptive (rivers, beaches): each column behaves like the nearest land biome. SeasonHUD shows
-#'Arid' / 'Frozen' with the day of the year. Read live on both sides.
+#'Arid' / 'Frozen' with the day of the year. Read live on both sides. Rain or snow (the snow line,
+#height) is Creative Elements' [temperature.precipitation] (CS-197).
 [seasons]
 	#false: Serene Seasons' own rules everywhere, the tags are ignored.
 	enabled = true
@@ -12,13 +13,14 @@
 	#Nothing found: the river or beach keeps its own biome.
 	#Range: 8 ~ 256
 	adaptiveRadius = 64
-	#The snow line (default 320, the overworld build height). Below it height alone never turns rain
-	#into snow (vanilla cools 0.05 per 40 blocks above y80): a column snows only if its biome snows at
-	#y80 in the current sub-season. At and above it temperate and cold biomes always snow, so falling
-	#snow tells a flyer they are above build height. Frozen and permanent-season biomes keep their own
-	#rules. Also the ceiling for the snow_seasons lists in season_types.json.
-	#Range: -64 ~ 4096
-	snowLineY = 320
+	#Fungal season (tag creativecalendar:seasons/fungal, mushroom biomes): the color the sky is tinted
+	#toward, as 0xRRGGBB (default 0x6F6265, the average of vanilla's mycelium top texture). Client only.
+	#Range: 0 ~ 16777215
+	fungalSkyColor = 7299685
+	#How far the fungal sky moves from the biome's own sky color toward fungalSkyColor (0 = no tint,
+	#1 = fungalSkyColor itself).
+	#Range: 0.0 ~ 1.0
+	fungalSkyTint = 0.5
 
 #Every crop has a type (block tags creativecalendar:crop_seasons/<type>, filled from
 #kubejs/generation_scripts/worldgen/crop_seasons.json). Each season is fertile (grows faster),
@@ -45,9 +47,9 @@
 	#Cave crops (cave carrots, glow berries) are fertile below this height.
 	#Range: -64 ~ 320
 	caveFertileBelowY = 0
-	#Cave crops are off above this height; neutral in between.
+	#Cave crops are off above this height; neutral in between (64 since crops #66, was 128).
 	#Range: -64 ~ 320
-	caveOffAboveY = 128
+	caveOffAboveY = 64
 
 #Day length, seasons and wine aging in one place (feature_writeup/time.md). While enabled, the
 #time values in betterdays-common.toml, the world's sereneseasons-server.toml and seasonhud-server.toml

@@ -1,6 +1,6 @@
 # Brief: largecontent / mod-additions
 
-Written 2026-10-24 from [todo/TODO.md](../todo/TODO.md) `# largecontent`, Sub `mod-additions`. Only the rows that
+Written 2026-10-24 from [todo/TODO.md](../todo/todo.csv) `# largecontent`, Sub `mod-additions`. Only the rows that
 gained scratchpad 2026-10-24 scope are covered here (rows 4, 5, 6, 7 folded; rows 13, 14, 15 new); the other rows have
 no brief yet. Layout per [README.md](README.md). Feature writeup:
 [ends_delight.md](../ends_delight.md), [ocean_delight.md](../ocean_delight.md), [miners_delight.md](../miners_delight.md), [hostile_delight.md](../hostile_delight.md) (survey of the five 2026-10-23 jars) and

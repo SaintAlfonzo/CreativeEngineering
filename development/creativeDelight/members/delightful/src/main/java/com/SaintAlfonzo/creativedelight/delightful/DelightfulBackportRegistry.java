@@ -1,12 +1,14 @@
 package com.SaintAlfonzo.creativedelight.delightful;
 
 import com.SaintAlfonzo.creativedelight.delightful.block.BaklavaBlock;
-import com.SaintAlfonzo.creativedelight.delightful.block.CantaloupePlantBlock;
 import com.SaintAlfonzo.creativedelight.delightful.block.MilkshakeCauldronBlock;
+import com.SaintAlfonzo.creativedelight.delightful.block.MiniFruitPlantBlock;
+import com.SaintAlfonzo.creativedelight.delightful.block.MiniPumpkinBlock;
 import com.SaintAlfonzo.creativedelight.delightful.item.FluixKnifeItem;
 import com.SaintAlfonzo.creativedelight.delightful.item.GummyItem;
 import com.SaintAlfonzo.creativedelight.delightful.item.ShakeItem;
 import net.minecraft.core.cauldron.CauldronInteraction;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -28,6 +30,8 @@ import vectorwing.farmersdelight.common.item.ConsumableItem;
 import vectorwing.farmersdelight.common.item.KnifeItem;
 import vectorwing.farmersdelight.common.registry.ModItems;
 
+import java.util.function.Supplier;
+
 /**
  * The backported blocks and items, in Delightful's namespace ({@code delightful:<id>}). Ids, block properties, food
  * values and stack sizes are 3.8.1's, rebuilt with 1.19.2 calls (Material for MapColor; Blocks.CAKE's properties for
@@ -43,8 +47,14 @@ public final class DelightfulBackportRegistry {
 
 	// Blocks
 	public static final RegistryObject<Block> CANTALOUPE_PLANT = BLOCKS.register("cantaloupe_plant",
-			() -> new CantaloupePlantBlock(BlockBehaviour.Properties.of(Material.PLANT, MaterialColor.PLANT).noCollission()
-					.randomTicks().instabreak().sound(SoundType.CROP)));
+			() -> miniPlant("cantaloupe", DelightfulBackportRegistry.CANTALOUPE_SEEDS, true));
+	// The pack's own mini melon plant and mini pumpkin (farming/crops #25, melons-and-stems #4); the mini melon is 3.4.1's
+	public static final RegistryObject<Block> MINI_MELON_PLANT = BLOCKS.register("mini_melon_plant",
+			() -> miniPlant("mini_melon", DelightfulBackportRegistry.MINI_MELON_SEEDS, false));
+	public static final RegistryObject<Block> MINI_PUMPKIN_PLANT = BLOCKS.register("mini_pumpkin_plant",
+			() -> miniPlant("mini_pumpkin", DelightfulBackportRegistry.MINI_PUMPKIN_SEEDS, false));
+	public static final RegistryObject<Block> MINI_PUMPKIN = BLOCKS.register("mini_pumpkin",
+			() -> new MiniPumpkinBlock(BlockBehaviour.Properties.copy(Blocks.PUMPKIN).noOcclusion()));
 	public static final RegistryObject<Block> STUFFED_CANTALOUPE_BLOCK = BLOCKS.register("stuffed_cantaloupe_block",
 			() -> new FeastBlock(BlockBehaviour.Properties.copy(Blocks.MELON).noOcclusion(), DelightfulBackportRegistry.STUFFED_CANTALOUPE, false));
 	public static final RegistryObject<Block> BAKLAVA = BLOCKS.register("baklava",
@@ -57,6 +67,12 @@ public final class DelightfulBackportRegistry {
 	// Cantaloupe
 	public static final RegistryObject<Item> CANTALOUPE_SEEDS = ITEMS.register("cantaloupe_seeds",
 			() -> new ItemNameBlockItem(CANTALOUPE_PLANT.get(), ModItems.basicItem()));
+	public static final RegistryObject<Item> MINI_MELON_SEEDS = ITEMS.register("mini_melon_seeds",
+			() -> new ItemNameBlockItem(MINI_MELON_PLANT.get(), ModItems.basicItem()));
+	public static final RegistryObject<Item> MINI_PUMPKIN_SEEDS = ITEMS.register("mini_pumpkin_seeds",
+			() -> new ItemNameBlockItem(MINI_PUMPKIN_PLANT.get(), ModItems.basicItem()));
+	public static final RegistryObject<Item> MINI_PUMPKIN_ITEM = ITEMS.register("mini_pumpkin",
+			() -> new BlockItem(MINI_PUMPKIN.get(), ModItems.basicItem()));
 	public static final RegistryObject<Item> CANTALOUPE_BREAD = food("cantaloupe_bread", DelightfulBackportFoods.CANTALOUPE_BREAD);
 	public static final RegistryObject<Item> WRAPPED_CANTALOUPE = food("wrapped_cantaloupe", DelightfulBackportFoods.WRAPPED_CANTALOUPE);
 	public static final RegistryObject<Item> CANTALOUPE_POPSICLE = ITEMS.register("cantaloupe_popsicle",
@@ -102,6 +118,11 @@ public final class DelightfulBackportRegistry {
 			() -> new FluixKnifeItem(ModItems.basicItem()));
 
 	private DelightfulBackportRegistry() {}
+
+	private static Block miniPlant(String fruit, Supplier<? extends Item> seeds, boolean onSand) {
+		return new MiniFruitPlantBlock(BlockBehaviour.Properties.of(Material.PLANT, MaterialColor.PLANT).noCollission()
+				.randomTicks().instabreak().sound(SoundType.CROP), new ResourceLocation(NS, fruit), seeds, onSand);
+	}
 
 	/** A food with its effects in the tooltip. */
 	private static RegistryObject<Item> food(String name, FoodProperties food) {

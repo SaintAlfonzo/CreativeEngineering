@@ -4,6 +4,7 @@
 package com.yuushya.modelling.registries;
 
 import com.yuushya.modelling.item.AbstractYuushyaItem;
+import com.yuushya.modelling.item.TextBlockItem;
 import com.yuushya.modelling.item.YuushyaDebugStickItem;
 import com.yuushya.modelling.item.showblocktool.ColorPickerItem;
 import com.yuushya.modelling.item.showblocktool.DestroyItem;
@@ -178,7 +179,7 @@ public class ItemRegistry {
    public static final RegistryObject<Item> ITEM_BLOCK = ITEMS.register(
       "itemblock", () -> new BlockItem((Block)BlockRegistry.ITEM_BLOCK.get(), new Properties().tab(GroupRegistry.YUUSHYA_MODELLING))
    );
-   // PHASE-B: TEXT_BLOCK ("textblock", TextBlockItem::new) is registered with the Text Block (plan section 4, B0).
+   public static final RegistryObject<Item> TEXT_BLOCK = ITEMS.register("textblock", TextBlockItem::new);
 
    public static void register(IEventBus bus) {
       ITEMS.register(bus);

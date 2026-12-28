@@ -20,7 +20,9 @@ if (global.CD) global.CD.genPut('food_types', 'endersdelight', {
    "uncanny_cookies"
   ],
   "handheld": [
-   "crawling_sandwich",
+   "crawling_sandwich"
+  ],
+  "handheld/skewer": [
    "crispy_skewer"
   ],
   "soup": [

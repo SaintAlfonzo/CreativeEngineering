@@ -30,7 +30,7 @@ ServerEvents.tags('item', e => {
 		// endersdelight
 		i.crawling_sandwich, i.crispy_skewer, i.ender_paella, i.endermite_stew, i.steak_fries,
 		// ends_delight
-		i.dried_endermite_meat, i.end_barbecue_stick, i.ender_bamboo_rice, i.ender_congee, i.ender_noodle, i.ender_sausage,
+		i.end_barbecue_stick, i.ender_bamboo_rice, i.ender_congee, i.ender_noodle, i.ender_sausage,
 		i.enderman_gristle_stew, i.roasted_dragon_meat, i.roasted_dragon_meat_cuts, i.roasted_dragon_steak,
 		i.roasted_shulker_meat, i.roasted_shulker_meat_slice, i.shulker_soup, i.smoked_dragon_leg,
 		i.stir_fried_shulker_meat,
@@ -41,9 +41,8 @@ ServerEvents.tags('item', e => {
 		i.stuffed_morels,
 		// hostiledelight
 		// (Rotten Pie, Green Pie and Green Eggs and Ham are not saltable: largecontent/mod-additions #48)
-		i.aurorasoup, i.carrotmite, i.cookedguardianfillet, i.cookedrottenham, i.cookendermite, i.glimmeringchowder,
-		i.glowpasta, i.grilledghast, i.guardianburger, i.guardianross, i.guardiansandwich, i.guardiansashimi,
-		i.guardiansoup, i.guardiantartar, i.miteymeal,
+		i.aurorasoup, i.carrotmite, i.cookedguardianfillet, i.cookedrottenham, i.glimmeringchowder,
+		i.glowpasta, i.guardianross, i.guardiansashimi, i.guardiantartar, i.miteymeal,
 		// miners_delight
 		i.baked_spider_leg, i.bat_rolls, i.bat_soup, i.cave_hamburger, i.cooked_arthropod, i.glow_ink_pasta,
 		i.insect_sandwich, i.insect_stew, i.insect_wrap, i.seasoned_arthropods, i.squid_sandwich,
@@ -51,7 +50,7 @@ ServerEvents.tags('item', e => {
 		i.chicken_salad, i.chicken_sandwich_with_egg_and_tomato, i.cooked_rice_with_beef, i.cooked_rice_with_chicken_cuts,
 		i.cooked_rice_with_porkchop, i.creamy_pasta_with_chicken_cuts, i.creamy_pasta_with_ham, i.diced_potatoes_with_beef,
 		i.diced_potatoes_with_chicken_cuts, i.diced_potatoes_with_porkchop, i.egg_with_bacon_sandwich,
-		i.hamburger_with_egg, i.loaded_hamburger, i.porkchop_sandwich, i.simple_hamburger, i.steak_sandwich,
+		i.hamburger_with_egg, i.porkchop_sandwich, i.simple_hamburger, i.steak_sandwich,
 		// oceanic_delight
 		i.caviar_toast, i.fish_egg_noodle_soup, i.fish_egg_roll, i.fish_egg_roll_slice, i.fried_shrimp, i.globular_rice,
 		i.pasta_with_eyeball, i.seafood_skewer, i.shrimp_chips, i.shrimp_rice, i.shrimp_roll, i.shrimp_stew,
@@ -73,5 +72,20 @@ ServerEvents.tags('item', e => {
 	] // G5 end
 	var add = MEAT_DISHES.filter(id => typeof id === 'string' && Platform.isLoaded(id.split(':')[0]))
 	t.add(e, i.t_can_be_salted, add)
+	if (Platform.isLoaded('corn_delight')) t.add(e, i.t_can_be_salted, i.popcorn) // seasoning #38
+
+	// Every savory dish, by food family (food/seasoning #1): vegetable dishes, soups, stews, pasta, plates, rolls, salads.
+	// Whole pizzas, quiches and lasagnas are out, since a placed block loses its salt; their slices take it. The list holds
+	// the sweet ones, the bars, and the three intermediates removed below.
+	var SAVORY = ['meat/cooked', 'meat/cooked_cut', 'fish/cooked', 'fish/cooked_cut', 'veggie/cooked', 'veggie/cooked_cut', 'egg', 'pizza/slice',
+		'quiche/slice', 'lasagna/serving', 'sandwich', 'skewer', 'roll', 'stuffed', 'snack', 'salad', 'soup', 'meal', 'feast/serving']
+	var NOT_SALTED = [ // G5 begin: only compared with ids
+		i.bone_broth, i.cooked_rice, i.tomato_sauce,
+		i.caramel_popcorn, i.nachos_block, i.crunchy_bar, i.nutritional_bar, i.nutrient_bar,
+		i.syrup_sandwich, i.pb_j, i.toast_with_chocolate, i.toast_with_glow_berries, i.toast_with_honey, i.toast_with_sweet_berries,
+		i.cherry_blossom_roll, i.fruit_salad, i.gleaming_salad, i.mango_salad, i.candiedsalad, i.bowl_of_exotic_fruits, i.sweet_salad,
+		i.oatmeal, i.overnight_oats, i.stuffed_cantaloupe, i.stuffed_cod, i.cooked_flesh_slice
+	] // G5 end
+	t.add(e, i.t_can_be_salted, global.CD.familyFoods(SAVORY).filter(id => NOT_SALTED.indexOf(id) < 0))
 	t.remove(e, i.t_can_be_salted, [i.bone_broth, i.cooked_rice, i.tomato_sauce])
 })

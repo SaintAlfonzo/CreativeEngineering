@@ -4,9 +4,9 @@
 // Smoothies (TODO sweets #8; feature_writeup/smoothies.md sections 1 and 2, rulings plan_smoothies.md section 1): 16
 // fruit smoothies, 2 x the first fruit + 1 x the second (or 3 x a one-fruit smoothie) + a glass bottle, shapeless.
 // Effects: the first fruit at its Fruits Delight base length (jam, jello), the second at half, amplifiers as Fruits
-// Delight has them. Every smoothie is always edible, drinks with the honey bottle sound
+// Delight has them. The mango gives no Rage Aura (fruitsdelight/fruits_foods.js). Every smoothie is always edible, drinks with the honey bottle sound
 // (#creativedelight:honey_drink_sound, mixin.minecraft.ItemStackHoneyDrinkMixin), hands the bottle back, stacks to 32
-// and counts as a cold food for brain freeze (#creativecommon:brain_freeze, Creative Common effect/BrainFreeze, sweets
+// and counts as a cold food for brain freeze (#creativedelight:brain_freeze, food/BrainFreeze, sweets
 // #9). Hunger and saturation: the drink values (1, 0.2) until the food tuning pass sets the drink/juice family rule.
 // Mixed Berry: 2 red berries + 1 blue or purple berry; the craft stores the berries' effects on the item (NBT
 // SmoothieEffects, written by the recipe in data creativedelight/kubejs/creativedelight/smoothies.js), the tooltip
@@ -31,7 +31,7 @@ global.smoothies = (function () {
 			{ key: 'cran_apple_smoothie', name: 'Cran Apple Smoothie', a: i.t_fruits_cranberry, b: i.apple, mods: ['fruitsdelight'],
 				effects: [e(ef.shrinking, 80), e(ef.absorption, 10)], color: 0xC8434A },
 			{ key: 'orange_mango_smoothie', name: 'Orange Mango Smoothie', a: i.orange_slice, b: i.t_fruits_mango, mods: ['fruitsdelight'],
-				effects: [e(ef.regeneration, 20), e(ef.recovering, 20), e(ef.strength, 10, STR3), e(ef.rage_aura, 10)], color: 0xF5A53A },
+				effects: [e(ef.regeneration, 20), e(ef.recovering, 20), e(ef.strength, 10, STR3)], color: 0xF5A53A },
 			{ key: 'kiwi_strawberry_smoothie', name: 'Kiwi Strawberry Smoothie', a: i.t_fruits_kiwi, b: i.t_fruits_strawberry,
 				mods: ['fruitsdelight', 'neapolitan'], effects: [e(ef.cycling, 4)], color: 0xD9706A },
 			{ key: 'glowberry_smoothie', name: 'Glowberry Smoothie', a: i.glow_berries, b: null, mods: [],
@@ -39,16 +39,16 @@ global.smoothies = (function () {
 			{ key: 'chorus_smoothie', name: 'Chorus Smoothie', a: i.chorus_fruit, b: null, mods: [],
 				effects: [], special: 'teleport', color: 0x9F7FB5 },
 			{ key: 'peach_mango_smoothie', name: 'Peach Mango Smoothie', a: i.t_fruits_peach, b: i.t_fruits_mango, mods: ['fruitsdelight'],
-				effects: [e(ef.heal_aura, 10), e(ef.strength, 10, STR3), e(ef.rage_aura, 10)], color: 0xF7B060 },
+				effects: [e(ef.heal_aura, 10), e(ef.strength, 10, STR3)], color: 0xF7B060 },
 			{ key: 'mango_pineapple_smoothie', name: 'Mango Pineapple Smoothie', a: i.t_fruits_mango, b: i.pineapple_slice,
-				mods: ['fruitsdelight'], effects: [e(ef.strength, 20, STR3), e(ef.rage_aura, 20), e(ef.speed, 10), e(ef.sweetening, 10)],
+				mods: ['fruitsdelight'], effects: [e(ef.strength, 20, STR3), e(ef.speed, 10), e(ef.sweetening, 10)],
 				color: 0xF8C640 },
 			{ key: 'melon_smoothie', name: 'Melon Smoothie', a: i.melon, b: i.cantaloupe_slice, mods: ['delightful'],
 				effects: [e(ef.regeneration, 40), e(ef.health_boost, 10)], color: 0xF08A6A },
 			{ key: 'cherry_lemon_smoothie', name: 'Cherry Lemon Smoothie', a: i.t_fruits_cherry, b: i.lemon_slice,
 				mods: ['vinery', 'fruitsdelight'], effects: [e(ef.haste, 10), e(ef.refreshing, 10)], color: 0xE06070 },
 			{ key: 'blueberry_lemon_smoothie', name: 'Blueberry Lemon Smoothie', a: i.t_fruits_blueberry, b: i.lemon_slice,
-				mods: ['fruitsdelight'], effects: [e(ef.night_vision, 20), e(ef.brightening, 20), e(ef.haste, 10), e(ef.refreshing, 10)],
+				mods: ['fruitsdelight'], effects: [e(ef.night_vision, 20), e(ef.haste, 10), e(ef.refreshing, 10)],
 				color: 0x7A6FC0 },
 			// Pear (owner): the "eat at any hunger" drink
 			{ key: 'pear_smoothie', name: 'Pear Smoothie', a: i.t_fruits_pear, b: i.t_fruits_hawberry, mods: ['fruitsdelight'],
@@ -70,7 +70,7 @@ global.smoothies = (function () {
 			// G5 begin: a lookup by the crafted berry (an absent mod's berry is never in a recipe); effects pass effectOn
 			m[i.cranberry] = [e(ef.shrinking, 40)]
 			m[i.hawberry] = [e(ef.appetizing, 10)]
-			m[i.blueberry] = [e(ef.night_vision, 10), e(ef.brightening, 10)]
+			m[i.blueberry] = [e(ef.night_vision, 10)]
 			m[i.bayberry] = [e(ef.leaf_piercing, 10)]
 			// G5 end
 			return m
@@ -92,7 +92,7 @@ global.smoothies = (function () {
 
 	// Mixed Berry: the effects the craft stored on the drunk stack
 	var storedEffects = (p, stack) => {
-		var tag = stack.getTag()
+		var tag = stack.nbt
 		if (!tag || !tag.contains(S.nbtKey)) return
 		String(tag.getString(S.nbtKey)).split(';').forEach(part => {
 			var v = part.split('|')

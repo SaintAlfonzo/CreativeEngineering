@@ -5,8 +5,15 @@ function hideRemovedItems(e) {
 	global.removedItems.forEach(id => e.hide(id));
 }
 
+// Waxed copper (jei-ordering #12): the clean and aged ones stand for it, and waxing has its own JEI page. Waxed iron
+// stays listed. Creative Oxidation hides its own waxed blocks ([items] jei).
+function hideWaxedCopper(e) {
+	(global.copperFamilies || []).forEach(c => c.waxed.forEach(id => e.hide(id)));
+}
+
 JEIEvents.hideItems(e => {
 	hideRemovedItems(e);
+	hideWaxedCopper(e);
 });
 
 // ============================================================

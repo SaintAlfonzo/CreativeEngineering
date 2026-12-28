@@ -13,7 +13,6 @@ Source data:
                                                     jars, *_upstream/*.jar (the ports read their lang there),
                                                     mods/*.jar with their jar-in-jar members, kubejs/assets, client
                                                     script renames, then enabled resource-pack zips on top
-  feature_writeup/effects.md                        for EFFECT_OVERRIDES below: effects the ports add or drop
   kubejs/exported/food/foods.json                   /dumpfood: FoodProperties effects, which JEED lists by itself
   mods/jeed-*.jar data/jeed/recipes                 JEED's own effect_provider recipes
   kubejs/data/creativebrewing/kubejs/creativebrewing/jeed_providers.js   the provider recipes (CB; effect ids as
@@ -39,13 +38,6 @@ INSTANCE = lang_index.INSTANCE
 EXPORTED = INSTANCE / 'kubejs/exported'
 PLACEHOLDER = 'TODO: write a description'
 
-# Effects the /dumppotions dump misses: the Vinery port's three (alcohol.md
-# B7.3). Remove an entry once a fresh dump agrees.
-EFFECT_OVERRIDES = {
-	'vinery:health_effect': None,
-	'vinery:luck_effect': None,
-	'vinery:resistance_effect': None,
-}
 # Pack-original effects named in code rather than by a lang key (same list as gen_effect_descriptions.py).
 CODE_NAMES = {'creativebrewing:magic_resistance': 'Magic Resistance'}
 POTION_KINDS = ('potion', 'splash_potion', 'lingering_potion', 'tipped_arrow')
@@ -109,11 +101,6 @@ def main():
 	effects = {}
 	for ns in json.loads((EXPORTED / 'mob_effects.json').read_text()).values():
 		effects.update(ns)
-	for eid, row in EFFECT_OVERRIDES.items():
-		if row is None:
-			effects.pop(eid, None)
-		else:
-			effects[eid] = row
 	potions = {}
 	for ns in json.loads((EXPORTED / 'potions.json').read_text()).values():
 		potions.update(ns)
@@ -124,8 +111,10 @@ def main():
 		key = f'effect.{mod}.{path}'
 		# Alex's Mobs overrides getDescriptionId to "alexsmobs.potion.<path>"; vanilla names are in the client jar
 		name = (lang.get(key) or lang.get(f'{mod}.potion.{path}') or (CODE_NAMES.get(eid), None))[0]
-		if mod == 'minecraft':
-			name = name or effects[eid]['name']
+		# The dump holds the name the game showed; it is the raw key when the effect has none
+		dumped = effects[eid].get('name')
+		if not name and dumped and dumped != key:
+			name = dumped
 		desc, src = lang.get(key + '.description', (None, None))
 		table[eid] = {'name': name, 'category': effects[eid].get('category'), 'description': desc,
 					  'description_source': src, 'potions': {}, 'jei_sources': []}

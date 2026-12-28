@@ -798,6 +798,236 @@
    "inputs": [
     {
      "blocks": [
+      "botanypots:white_terracotta_botany_pot",
+      "botanypots:orange_terracotta_botany_pot",
+      "botanypots:magenta_terracotta_botany_pot",
+      "botanypots:light_blue_terracotta_botany_pot",
+      "botanypots:yellow_terracotta_botany_pot",
+      "botanypots:lime_terracotta_botany_pot",
+      "botanypots:pink_terracotta_botany_pot",
+      "botanypots:gray_terracotta_botany_pot",
+      "botanypots:light_gray_terracotta_botany_pot",
+      "botanypots:cyan_terracotta_botany_pot",
+      "botanypots:purple_terracotta_botany_pot",
+      "botanypots:blue_terracotta_botany_pot",
+      "botanypots:brown_terracotta_botany_pot",
+      "botanypots:green_terracotta_botany_pot",
+      "botanypots:red_terracotta_botany_pot",
+      "botanypots:black_terracotta_botany_pot"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "botanypots:terracotta_botany_pot"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "botanypots:white_terracotta_hopper_botany_pot",
+      "botanypots:orange_terracotta_hopper_botany_pot",
+      "botanypots:magenta_terracotta_hopper_botany_pot",
+      "botanypots:light_blue_terracotta_hopper_botany_pot",
+      "botanypots:yellow_terracotta_hopper_botany_pot",
+      "botanypots:lime_terracotta_hopper_botany_pot",
+      "botanypots:pink_terracotta_hopper_botany_pot",
+      "botanypots:gray_terracotta_hopper_botany_pot",
+      "botanypots:light_gray_terracotta_hopper_botany_pot",
+      "botanypots:cyan_terracotta_hopper_botany_pot",
+      "botanypots:purple_terracotta_hopper_botany_pot",
+      "botanypots:blue_terracotta_hopper_botany_pot",
+      "botanypots:brown_terracotta_hopper_botany_pot",
+      "botanypots:green_terracotta_hopper_botany_pot",
+      "botanypots:red_terracotta_hopper_botany_pot",
+      "botanypots:black_terracotta_hopper_botany_pot"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "botanypots:terracotta_hopper_botany_pot"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "botanypots:orange_concrete_botany_pot",
+      "botanypots:magenta_concrete_botany_pot",
+      "botanypots:light_blue_concrete_botany_pot",
+      "botanypots:yellow_concrete_botany_pot",
+      "botanypots:lime_concrete_botany_pot",
+      "botanypots:pink_concrete_botany_pot",
+      "botanypots:gray_concrete_botany_pot",
+      "botanypots:light_gray_concrete_botany_pot",
+      "botanypots:cyan_concrete_botany_pot",
+      "botanypots:purple_concrete_botany_pot",
+      "botanypots:blue_concrete_botany_pot",
+      "botanypots:brown_concrete_botany_pot",
+      "botanypots:green_concrete_botany_pot",
+      "botanypots:red_concrete_botany_pot",
+      "botanypots:black_concrete_botany_pot"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "botanypots:white_concrete_botany_pot"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "botanypots:orange_concrete_hopper_botany_pot",
+      "botanypots:magenta_concrete_hopper_botany_pot",
+      "botanypots:light_blue_concrete_hopper_botany_pot",
+      "botanypots:yellow_concrete_hopper_botany_pot",
+      "botanypots:lime_concrete_hopper_botany_pot",
+      "botanypots:pink_concrete_hopper_botany_pot",
+      "botanypots:gray_concrete_hopper_botany_pot",
+      "botanypots:light_gray_concrete_hopper_botany_pot",
+      "botanypots:cyan_concrete_hopper_botany_pot",
+      "botanypots:purple_concrete_hopper_botany_pot",
+      "botanypots:blue_concrete_hopper_botany_pot",
+      "botanypots:brown_concrete_hopper_botany_pot",
+      "botanypots:green_concrete_hopper_botany_pot",
+      "botanypots:red_concrete_hopper_botany_pot",
+      "botanypots:black_concrete_hopper_botany_pot"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "botanypots:white_concrete_hopper_botany_pot"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "botanypots:orange_glazed_terracotta_botany_pot",
+      "botanypots:magenta_glazed_terracotta_botany_pot",
+      "botanypots:light_blue_glazed_terracotta_botany_pot",
+      "botanypots:yellow_glazed_terracotta_botany_pot",
+      "botanypots:lime_glazed_terracotta_botany_pot",
+      "botanypots:pink_glazed_terracotta_botany_pot",
+      "botanypots:gray_glazed_terracotta_botany_pot",
+      "botanypots:light_gray_glazed_terracotta_botany_pot",
+      "botanypots:cyan_glazed_terracotta_botany_pot",
+      "botanypots:purple_glazed_terracotta_botany_pot",
+      "botanypots:blue_glazed_terracotta_botany_pot",
+      "botanypots:brown_glazed_terracotta_botany_pot",
+      "botanypots:green_glazed_terracotta_botany_pot",
+      "botanypots:red_glazed_terracotta_botany_pot",
+      "botanypots:black_glazed_terracotta_botany_pot"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "botanypots:white_glazed_terracotta_botany_pot"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "botanypots:orange_glazed_terracotta_hopper_botany_pot",
+      "botanypots:magenta_glazed_terracotta_hopper_botany_pot",
+      "botanypots:light_blue_glazed_terracotta_hopper_botany_pot",
+      "botanypots:yellow_glazed_terracotta_hopper_botany_pot",
+      "botanypots:lime_glazed_terracotta_hopper_botany_pot",
+      "botanypots:pink_glazed_terracotta_hopper_botany_pot",
+      "botanypots:gray_glazed_terracotta_hopper_botany_pot",
+      "botanypots:light_gray_glazed_terracotta_hopper_botany_pot",
+      "botanypots:cyan_glazed_terracotta_hopper_botany_pot",
+      "botanypots:purple_glazed_terracotta_hopper_botany_pot",
+      "botanypots:blue_glazed_terracotta_hopper_botany_pot",
+      "botanypots:brown_glazed_terracotta_hopper_botany_pot",
+      "botanypots:green_glazed_terracotta_hopper_botany_pot",
+      "botanypots:red_glazed_terracotta_hopper_botany_pot",
+      "botanypots:black_glazed_terracotta_hopper_botany_pot"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "botanypots:white_glazed_terracotta_hopper_botany_pot"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
       "design_decor:wallpaper_arrow_black",
       "design_decor:wallpaper_arrow_blue",
       "design_decor:wallpaper_arrow_light_blue",
@@ -1224,6 +1454,618 @@
    "inputs": [
     {
      "blocks": [
+      "farmersrespite:white_candle_coffee_cake",
+      "farmersrespite:orange_candle_coffee_cake",
+      "farmersrespite:magenta_candle_coffee_cake",
+      "farmersrespite:light_blue_candle_coffee_cake",
+      "farmersrespite:yellow_candle_coffee_cake",
+      "farmersrespite:lime_candle_coffee_cake",
+      "farmersrespite:pink_candle_coffee_cake",
+      "farmersrespite:gray_candle_coffee_cake",
+      "farmersrespite:light_gray_candle_coffee_cake",
+      "farmersrespite:cyan_candle_coffee_cake",
+      "farmersrespite:purple_candle_coffee_cake",
+      "farmersrespite:blue_candle_coffee_cake",
+      "farmersrespite:brown_candle_coffee_cake",
+      "farmersrespite:green_candle_coffee_cake",
+      "farmersrespite:red_candle_coffee_cake",
+      "farmersrespite:black_candle_coffee_cake"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "farmersrespite:candle_coffee_cake"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "well:white_well",
+      "well:orange_well",
+      "well:magenta_well",
+      "well:light_blue_well",
+      "well:yellow_well",
+      "well:lime_well",
+      "well:pink_well",
+      "well:gray_well",
+      "well:light_gray_well",
+      "well:cyan_well",
+      "well:purple_well",
+      "well:blue_well",
+      "well:brown_well",
+      "well:green_well",
+      "well:red_well",
+      "well:black_well"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "well:well"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "beautify:lamp_candleabra_light_blue",
+      "beautify:lamp_candleabra_light_gray",
+      "beautify:lamp_candleabra_black",
+      "beautify:lamp_candleabra_blue",
+      "beautify:lamp_candleabra_brown",
+      "beautify:lamp_candleabra_cyan",
+      "beautify:lamp_candleabra_gray",
+      "beautify:lamp_candleabra_green",
+      "beautify:lamp_candleabra_lime",
+      "beautify:lamp_candleabra_magenta",
+      "beautify:lamp_candleabra_orange",
+      "beautify:lamp_candleabra_pink",
+      "beautify:lamp_candleabra_purple",
+      "beautify:lamp_candleabra_red",
+      "beautify:lamp_candleabra_white",
+      "beautify:lamp_candleabra_yellow"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "beautify:lamp_candleabra"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "redeco:orange_lamp",
+      "redeco:magenta_lamp",
+      "redeco:light_blue_lamp",
+      "redeco:yellow_lamp",
+      "redeco:lime_lamp",
+      "redeco:pink_lamp",
+      "redeco:gray_lamp",
+      "redeco:light_gray_lamp",
+      "redeco:cyan_lamp",
+      "redeco:purple_lamp",
+      "redeco:blue_lamp",
+      "redeco:brown_lamp",
+      "redeco:green_lamp",
+      "redeco:red_lamp",
+      "redeco:black_lamp"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "redeco:white_lamp"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "redeco:orange_paper_lantern",
+      "redeco:magenta_paper_lantern",
+      "redeco:light_blue_paper_lantern",
+      "redeco:yellow_paper_lantern",
+      "redeco:lime_paper_lantern",
+      "redeco:pink_paper_lantern",
+      "redeco:gray_paper_lantern",
+      "redeco:light_gray_paper_lantern",
+      "redeco:cyan_paper_lantern",
+      "redeco:purple_paper_lantern",
+      "redeco:blue_paper_lantern",
+      "redeco:brown_paper_lantern",
+      "redeco:green_paper_lantern",
+      "redeco:red_paper_lantern",
+      "redeco:black_paper_lantern"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "redeco:white_paper_lantern"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "redeco:orange_sofa",
+      "redeco:magenta_sofa",
+      "redeco:light_blue_sofa",
+      "redeco:yellow_sofa",
+      "redeco:lime_sofa",
+      "redeco:pink_sofa",
+      "redeco:gray_sofa",
+      "redeco:light_gray_sofa",
+      "redeco:cyan_sofa",
+      "redeco:purple_sofa",
+      "redeco:blue_sofa",
+      "redeco:brown_sofa",
+      "redeco:green_sofa",
+      "redeco:red_sofa",
+      "redeco:black_sofa"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "redeco:white_sofa"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "redeco:orange_ottoman",
+      "redeco:magenta_ottoman",
+      "redeco:light_blue_ottoman",
+      "redeco:yellow_ottoman",
+      "redeco:lime_ottoman",
+      "redeco:pink_ottoman",
+      "redeco:gray_ottoman",
+      "redeco:light_gray_ottoman",
+      "redeco:cyan_ottoman",
+      "redeco:purple_ottoman",
+      "redeco:blue_ottoman",
+      "redeco:brown_ottoman",
+      "redeco:green_ottoman",
+      "redeco:red_ottoman",
+      "redeco:black_ottoman"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "redeco:white_ottoman"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "redeco:orange_pet_bed",
+      "redeco:magenta_pet_bed",
+      "redeco:light_blue_pet_bed",
+      "redeco:yellow_pet_bed",
+      "redeco:lime_pet_bed",
+      "redeco:pink_pet_bed",
+      "redeco:gray_pet_bed",
+      "redeco:light_gray_pet_bed",
+      "redeco:cyan_pet_bed",
+      "redeco:purple_pet_bed",
+      "redeco:blue_pet_bed",
+      "redeco:brown_pet_bed",
+      "redeco:green_pet_bed",
+      "redeco:red_pet_bed",
+      "redeco:black_pet_bed"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "redeco:white_pet_bed"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "redeco:orange_fluffy_carpet",
+      "redeco:magenta_fluffy_carpet",
+      "redeco:light_blue_fluffy_carpet",
+      "redeco:yellow_fluffy_carpet",
+      "redeco:lime_fluffy_carpet",
+      "redeco:pink_fluffy_carpet",
+      "redeco:gray_fluffy_carpet",
+      "redeco:light_gray_fluffy_carpet",
+      "redeco:cyan_fluffy_carpet",
+      "redeco:purple_fluffy_carpet",
+      "redeco:blue_fluffy_carpet",
+      "redeco:brown_fluffy_carpet",
+      "redeco:green_fluffy_carpet",
+      "redeco:red_fluffy_carpet",
+      "redeco:black_fluffy_carpet"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "redeco:white_fluffy_carpet"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "colored_water:magenta_water_cauldron",
+      "colored_water:purple_water_cauldron",
+      "colored_water:green_water_cauldron",
+      "colored_water:yellow_water_cauldron",
+      "colored_water:lime_water_cauldron",
+      "colored_water:pink_water_cauldron",
+      "colored_water:red_water_cauldron",
+      "colored_water:black_water_cauldron",
+      "colored_water:brown_water_cauldron",
+      "colored_water:blue_water_cauldron",
+      "colored_water:cyan_water_cauldron",
+      "colored_water:light_gray_water_cauldron",
+      "colored_water:gray_water_cauldron",
+      "colored_water:light_blue_water_cauldron",
+      "colored_water:orange_water_cauldron",
+      "colored_water:white_water_cauldron"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:water_cauldron"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "colored_water:magenta_fluid_block",
+      "colored_water:purple_fluid_block",
+      "colored_water:green_fluid_block",
+      "colored_water:yellow_fluid_block",
+      "colored_water:lime_fluid_block",
+      "colored_water:pink_fluid_block",
+      "colored_water:red_fluid_block",
+      "colored_water:black_fluid_block",
+      "colored_water:brown_fluid_block",
+      "colored_water:blue_fluid_block",
+      "colored_water:cyan_fluid_block",
+      "colored_water:light_gray_fluid_block",
+      "colored_water:gray_fluid_block",
+      "colored_water:light_blue_fluid_block",
+      "colored_water:orange_fluid_block"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "colored_water:white_fluid_block"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "another_furniture:orange_stool",
+      "another_furniture:magenta_stool",
+      "another_furniture:light_blue_stool",
+      "another_furniture:yellow_stool",
+      "another_furniture:lime_stool",
+      "another_furniture:pink_stool",
+      "another_furniture:gray_stool",
+      "another_furniture:light_gray_stool",
+      "another_furniture:cyan_stool",
+      "another_furniture:purple_stool",
+      "another_furniture:blue_stool",
+      "another_furniture:brown_stool",
+      "another_furniture:green_stool",
+      "another_furniture:red_stool",
+      "another_furniture:black_stool"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "another_furniture:white_stool"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "another_furniture:orange_curtain",
+      "another_furniture:magenta_curtain",
+      "another_furniture:light_blue_curtain",
+      "another_furniture:yellow_curtain",
+      "another_furniture:lime_curtain",
+      "another_furniture:pink_curtain",
+      "another_furniture:gray_curtain",
+      "another_furniture:light_gray_curtain",
+      "another_furniture:cyan_curtain",
+      "another_furniture:purple_curtain",
+      "another_furniture:blue_curtain",
+      "another_furniture:brown_curtain",
+      "another_furniture:green_curtain",
+      "another_furniture:red_curtain",
+      "another_furniture:black_curtain"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "another_furniture:white_curtain"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "another_furniture:orange_lamp",
+      "another_furniture:magenta_lamp",
+      "another_furniture:light_blue_lamp",
+      "another_furniture:yellow_lamp",
+      "another_furniture:lime_lamp",
+      "another_furniture:pink_lamp",
+      "another_furniture:gray_lamp",
+      "another_furniture:light_gray_lamp",
+      "another_furniture:cyan_lamp",
+      "another_furniture:purple_lamp",
+      "another_furniture:blue_lamp",
+      "another_furniture:brown_lamp",
+      "another_furniture:green_lamp",
+      "another_furniture:red_lamp",
+      "another_furniture:black_lamp"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "another_furniture:white_lamp"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "another_furniture:orange_sofa",
+      "another_furniture:magenta_sofa",
+      "another_furniture:light_blue_sofa",
+      "another_furniture:yellow_sofa",
+      "another_furniture:lime_sofa",
+      "another_furniture:pink_sofa",
+      "another_furniture:gray_sofa",
+      "another_furniture:light_gray_sofa",
+      "another_furniture:cyan_sofa",
+      "another_furniture:purple_sofa",
+      "another_furniture:blue_sofa",
+      "another_furniture:brown_sofa",
+      "another_furniture:green_sofa",
+      "another_furniture:red_sofa",
+      "another_furniture:black_sofa"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "another_furniture:white_sofa"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "another_furniture:orange_tall_stool",
+      "another_furniture:magenta_tall_stool",
+      "another_furniture:light_blue_tall_stool",
+      "another_furniture:yellow_tall_stool",
+      "another_furniture:lime_tall_stool",
+      "another_furniture:pink_tall_stool",
+      "another_furniture:gray_tall_stool",
+      "another_furniture:light_gray_tall_stool",
+      "another_furniture:cyan_tall_stool",
+      "another_furniture:purple_tall_stool",
+      "another_furniture:blue_tall_stool",
+      "another_furniture:brown_tall_stool",
+      "another_furniture:green_tall_stool",
+      "another_furniture:red_tall_stool",
+      "another_furniture:black_tall_stool"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "another_furniture:white_tall_stool"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
       "pneumaticcraft:plastic_brick_orange",
       "pneumaticcraft:plastic_brick_magenta",
       "pneumaticcraft:plastic_brick_light_blue",
@@ -1376,44 +2218,6 @@
    "inputs": [
     {
      "blocks": [
-      "chalk:orange_chalk_mark",
-      "chalk:magenta_chalk_mark",
-      "chalk:light_blue_chalk_mark",
-      "chalk:yellow_chalk_mark",
-      "chalk:lime_chalk_mark",
-      "chalk:pink_chalk_mark",
-      "chalk:gray_chalk_mark",
-      "chalk:light_gray_chalk_mark",
-      "chalk:cyan_chalk_mark",
-      "chalk:purple_chalk_mark",
-      "chalk:blue_chalk_mark",
-      "chalk:brown_chalk_mark",
-      "chalk:green_chalk_mark",
-      "chalk:red_chalk_mark",
-      "chalk:black_chalk_mark"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "chalk:white_chalk_mark"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
       "compressedcreativity:orange_plastic_bracket",
       "compressedcreativity:magenta_plastic_bracket",
       "compressedcreativity:light_blue_plastic_bracket",
@@ -1452,22 +2256,21 @@
    "inputs": [
     {
      "blocks": [
-      "beautify:lamp_candleabra_light_blue",
-      "beautify:lamp_candleabra_light_gray",
-      "beautify:lamp_candleabra_black",
-      "beautify:lamp_candleabra_blue",
-      "beautify:lamp_candleabra_brown",
-      "beautify:lamp_candleabra_cyan",
-      "beautify:lamp_candleabra_gray",
-      "beautify:lamp_candleabra_green",
-      "beautify:lamp_candleabra_lime",
-      "beautify:lamp_candleabra_magenta",
-      "beautify:lamp_candleabra_orange",
-      "beautify:lamp_candleabra_pink",
-      "beautify:lamp_candleabra_purple",
-      "beautify:lamp_candleabra_red",
-      "beautify:lamp_candleabra_white",
-      "beautify:lamp_candleabra_yellow"
+      "chalk:orange_chalk_mark",
+      "chalk:magenta_chalk_mark",
+      "chalk:light_blue_chalk_mark",
+      "chalk:yellow_chalk_mark",
+      "chalk:lime_chalk_mark",
+      "chalk:pink_chalk_mark",
+      "chalk:gray_chalk_mark",
+      "chalk:light_gray_chalk_mark",
+      "chalk:cyan_chalk_mark",
+      "chalk:purple_chalk_mark",
+      "chalk:blue_chalk_mark",
+      "chalk:brown_chalk_mark",
+      "chalk:green_chalk_mark",
+      "chalk:red_chalk_mark",
+      "chalk:black_chalk_mark"
      ]
     }
    ],
@@ -1476,7 +2279,7 @@
    },
    "outputs": [
     {
-     "block": "beautify:lamp_candleabra"
+     "block": "chalk:white_chalk_mark"
     }
    ],
    "notes": [
@@ -2387,6 +3190,44 @@
    "inputs": [
     {
      "blocks": [
+      "vintagedelight:salt_lamp_black",
+      "vintagedelight:salt_lamp_blue",
+      "vintagedelight:salt_lamp_brown",
+      "vintagedelight:salt_lamp_cyan",
+      "vintagedelight:salt_lamp_gray",
+      "vintagedelight:salt_lamp_green",
+      "vintagedelight:salt_lamp_light_blue",
+      "vintagedelight:salt_lamp_light_gray",
+      "vintagedelight:salt_lamp_lime",
+      "vintagedelight:salt_lamp_magenta",
+      "vintagedelight:salt_lamp_orange",
+      "vintagedelight:salt_lamp_pink",
+      "vintagedelight:salt_lamp_purple",
+      "vintagedelight:salt_lamp_red",
+      "vintagedelight:salt_lamp_yellow"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "vintagedelight:salt_lamp_white"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
       "createframed:red_stained_framed_glass",
       "createframed:orange_stained_framed_glass",
       "createframed:yellow_stained_framed_glass",
@@ -2601,6 +3442,45 @@
    "outputs": [
     {
      "block": "createframed:white_stained_tiled_glass_pane"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "tintedcampfires:black_campfire",
+      "tintedcampfires:blue_campfire",
+      "tintedcampfires:brown_campfire",
+      "tintedcampfires:green_campfire",
+      "tintedcampfires:red_campfire",
+      "tintedcampfires:white_campfire",
+      "tintedcampfires:yellow_campfire",
+      "tintedcampfires:light_blue_campfire",
+      "tintedcampfires:light_gray_campfire",
+      "tintedcampfires:lime_campfire",
+      "tintedcampfires:magenta_campfire",
+      "tintedcampfires:orange_campfire",
+      "tintedcampfires:pink_campfire",
+      "tintedcampfires:cyan_campfire",
+      "tintedcampfires:gray_campfire",
+      "tintedcampfires:purple_campfire"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:campfire"
     }
    ],
    "notes": [
@@ -2843,21 +3723,21 @@
    "inputs": [
     {
      "blocks": [
-      "createdeco:orange_decal",
-      "createdeco:magenta_decal",
-      "createdeco:light_blue_decal",
-      "createdeco:yellow_decal",
-      "createdeco:lime_decal",
-      "createdeco:pink_decal",
-      "createdeco:gray_decal",
-      "createdeco:light_gray_decal",
-      "createdeco:cyan_decal",
-      "createdeco:purple_decal",
-      "createdeco:blue_decal",
-      "createdeco:brown_decal",
-      "createdeco:green_decal",
-      "createdeco:red_decal",
-      "createdeco:black_decal"
+      "create_dd:black_velvet_block",
+      "create_dd:blue_velvet_block",
+      "create_dd:light_blue_velvet_block",
+      "create_dd:red_velvet_block",
+      "create_dd:green_velvet_block",
+      "create_dd:lime_velvet_block",
+      "create_dd:pink_velvet_block",
+      "create_dd:magenta_velvet_block",
+      "create_dd:yellow_velvet_block",
+      "create_dd:gray_velvet_block",
+      "create_dd:light_gray_velvet_block",
+      "create_dd:brown_velvet_block",
+      "create_dd:cyan_velvet_block",
+      "create_dd:purple_velvet_block",
+      "create_dd:orange_velvet_block"
      ]
     }
    ],
@@ -2866,7 +3746,240 @@
    },
    "outputs": [
     {
-     "block": "createdeco:white_decal"
+     "block": "create_dd:white_velvet_block"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "create_dd:black_padded_tiled_rubber",
+      "create_dd:white_padded_tiled_rubber",
+      "create_dd:blue_padded_tiled_rubber",
+      "create_dd:light_blue_padded_tiled_rubber",
+      "create_dd:red_padded_tiled_rubber",
+      "create_dd:green_padded_tiled_rubber",
+      "create_dd:lime_padded_tiled_rubber",
+      "create_dd:pink_padded_tiled_rubber",
+      "create_dd:magenta_padded_tiled_rubber",
+      "create_dd:yellow_padded_tiled_rubber",
+      "create_dd:gray_padded_tiled_rubber",
+      "create_dd:light_gray_padded_tiled_rubber",
+      "create_dd:brown_padded_tiled_rubber",
+      "create_dd:cyan_padded_tiled_rubber",
+      "create_dd:purple_padded_tiled_rubber",
+      "create_dd:orange_padded_tiled_rubber"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "create_dd:padded_tiled_rubber"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "create_dd:black_padded_rubber",
+      "create_dd:white_padded_rubber",
+      "create_dd:blue_padded_rubber",
+      "create_dd:light_blue_padded_rubber",
+      "create_dd:red_padded_rubber",
+      "create_dd:green_padded_rubber",
+      "create_dd:lime_padded_rubber",
+      "create_dd:pink_padded_rubber",
+      "create_dd:magenta_padded_rubber",
+      "create_dd:yellow_padded_rubber",
+      "create_dd:gray_padded_rubber",
+      "create_dd:light_gray_padded_rubber",
+      "create_dd:brown_padded_rubber",
+      "create_dd:cyan_padded_rubber",
+      "create_dd:purple_padded_rubber",
+      "create_dd:orange_padded_rubber"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "create_dd:padded_rubber"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "create_dd:black_padded_rubber_stairs",
+      "create_dd:white_padded_rubber_stairs",
+      "create_dd:blue_padded_rubber_stairs",
+      "create_dd:light_blue_padded_rubber_stairs",
+      "create_dd:red_padded_rubber_stairs",
+      "create_dd:green_padded_rubber_stairs",
+      "create_dd:lime_padded_rubber_stairs",
+      "create_dd:pink_padded_rubber_stairs",
+      "create_dd:magenta_padded_rubber_stairs",
+      "create_dd:yellow_padded_rubber_stairs",
+      "create_dd:gray_padded_rubber_stairs",
+      "create_dd:light_gray_padded_rubber_stairs",
+      "create_dd:brown_padded_rubber_stairs",
+      "create_dd:cyan_padded_rubber_stairs",
+      "create_dd:purple_padded_rubber_stairs",
+      "create_dd:orange_padded_rubber_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "create_dd:padded_rubber_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "create_dd:black_padded_rubber_slab",
+      "create_dd:white_padded_rubber_slab",
+      "create_dd:blue_padded_rubber_slab",
+      "create_dd:light_blue_padded_rubber_slab",
+      "create_dd:red_padded_rubber_slab",
+      "create_dd:green_padded_rubber_slab",
+      "create_dd:lime_padded_rubber_slab",
+      "create_dd:pink_padded_rubber_slab",
+      "create_dd:magenta_padded_rubber_slab",
+      "create_dd:yellow_padded_rubber_slab",
+      "create_dd:gray_padded_rubber_slab",
+      "create_dd:light_gray_padded_rubber_slab",
+      "create_dd:brown_padded_rubber_slab",
+      "create_dd:cyan_padded_rubber_slab",
+      "create_dd:purple_padded_rubber_slab",
+      "create_dd:orange_padded_rubber_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "create_dd:padded_rubber_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "create_dd:black_padded_mosaic_rubber",
+      "create_dd:white_padded_mosaic_rubber",
+      "create_dd:blue_padded_mosaic_rubber",
+      "create_dd:light_blue_padded_mosaic_rubber",
+      "create_dd:red_padded_mosaic_rubber",
+      "create_dd:green_padded_mosaic_rubber",
+      "create_dd:lime_padded_mosaic_rubber",
+      "create_dd:pink_padded_mosaic_rubber",
+      "create_dd:magenta_padded_mosaic_rubber",
+      "create_dd:yellow_padded_mosaic_rubber",
+      "create_dd:gray_padded_mosaic_rubber",
+      "create_dd:light_gray_padded_mosaic_rubber",
+      "create_dd:brown_padded_mosaic_rubber",
+      "create_dd:cyan_padded_mosaic_rubber",
+      "create_dd:purple_padded_mosaic_rubber",
+      "create_dd:orange_padded_mosaic_rubber"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "create_dd:padded_mosaic_rubber"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "create_dd:black_asphalt_block",
+      "create_dd:blue_asphalt_block",
+      "create_dd:light_blue_asphalt_block",
+      "create_dd:red_asphalt_block",
+      "create_dd:green_asphalt_block",
+      "create_dd:lime_asphalt_block",
+      "create_dd:pink_asphalt_block",
+      "create_dd:magenta_asphalt_block",
+      "create_dd:yellow_asphalt_block",
+      "create_dd:gray_asphalt_block",
+      "create_dd:light_gray_asphalt_block",
+      "create_dd:brown_asphalt_block",
+      "create_dd:cyan_asphalt_block",
+      "create_dd:purple_asphalt_block",
+      "create_dd:orange_asphalt_block"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "create_dd:white_asphalt_block"
     }
    ],
    "notes": [
@@ -2943,6 +4056,44 @@
    "outputs": [
     {
      "block": "interiors:white_chair"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:orange_decal",
+      "createdeco:magenta_decal",
+      "createdeco:light_blue_decal",
+      "createdeco:yellow_decal",
+      "createdeco:lime_decal",
+      "createdeco:pink_decal",
+      "createdeco:gray_decal",
+      "createdeco:light_gray_decal",
+      "createdeco:cyan_decal",
+      "createdeco:purple_decal",
+      "createdeco:blue_decal",
+      "createdeco:brown_decal",
+      "createdeco:green_decal",
+      "createdeco:red_decal",
+      "createdeco:black_decal"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:white_decal"
     }
    ],
    "notes": [
@@ -4200,6 +5351,240 @@
    "inputs": [
     {
      "blocks": [
+      "neapolitan:white_vanilla_candle_cake",
+      "neapolitan:orange_vanilla_candle_cake",
+      "neapolitan:magenta_vanilla_candle_cake",
+      "neapolitan:light_blue_vanilla_candle_cake",
+      "neapolitan:yellow_vanilla_candle_cake",
+      "neapolitan:lime_vanilla_candle_cake",
+      "neapolitan:pink_vanilla_candle_cake",
+      "neapolitan:gray_vanilla_candle_cake",
+      "neapolitan:light_gray_vanilla_candle_cake",
+      "neapolitan:cyan_vanilla_candle_cake",
+      "neapolitan:purple_vanilla_candle_cake",
+      "neapolitan:blue_vanilla_candle_cake",
+      "neapolitan:brown_vanilla_candle_cake",
+      "neapolitan:green_vanilla_candle_cake",
+      "neapolitan:red_vanilla_candle_cake",
+      "neapolitan:black_vanilla_candle_cake"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "neapolitan:vanilla_candle_cake"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "neapolitan:white_chocolate_candle_cake",
+      "neapolitan:orange_chocolate_candle_cake",
+      "neapolitan:magenta_chocolate_candle_cake",
+      "neapolitan:light_blue_chocolate_candle_cake",
+      "neapolitan:yellow_chocolate_candle_cake",
+      "neapolitan:lime_chocolate_candle_cake",
+      "neapolitan:pink_chocolate_candle_cake",
+      "neapolitan:gray_chocolate_candle_cake",
+      "neapolitan:light_gray_chocolate_candle_cake",
+      "neapolitan:cyan_chocolate_candle_cake",
+      "neapolitan:purple_chocolate_candle_cake",
+      "neapolitan:blue_chocolate_candle_cake",
+      "neapolitan:brown_chocolate_candle_cake",
+      "neapolitan:green_chocolate_candle_cake",
+      "neapolitan:red_chocolate_candle_cake",
+      "neapolitan:black_chocolate_candle_cake"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "neapolitan:chocolate_candle_cake"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "neapolitan:white_strawberry_candle_cake",
+      "neapolitan:orange_strawberry_candle_cake",
+      "neapolitan:magenta_strawberry_candle_cake",
+      "neapolitan:light_blue_strawberry_candle_cake",
+      "neapolitan:yellow_strawberry_candle_cake",
+      "neapolitan:lime_strawberry_candle_cake",
+      "neapolitan:pink_strawberry_candle_cake",
+      "neapolitan:gray_strawberry_candle_cake",
+      "neapolitan:light_gray_strawberry_candle_cake",
+      "neapolitan:cyan_strawberry_candle_cake",
+      "neapolitan:purple_strawberry_candle_cake",
+      "neapolitan:blue_strawberry_candle_cake",
+      "neapolitan:brown_strawberry_candle_cake",
+      "neapolitan:green_strawberry_candle_cake",
+      "neapolitan:red_strawberry_candle_cake",
+      "neapolitan:black_strawberry_candle_cake"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "neapolitan:strawberry_candle_cake"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "neapolitan:white_banana_candle_cake",
+      "neapolitan:orange_banana_candle_cake",
+      "neapolitan:magenta_banana_candle_cake",
+      "neapolitan:light_blue_banana_candle_cake",
+      "neapolitan:yellow_banana_candle_cake",
+      "neapolitan:lime_banana_candle_cake",
+      "neapolitan:pink_banana_candle_cake",
+      "neapolitan:gray_banana_candle_cake",
+      "neapolitan:light_gray_banana_candle_cake",
+      "neapolitan:cyan_banana_candle_cake",
+      "neapolitan:purple_banana_candle_cake",
+      "neapolitan:blue_banana_candle_cake",
+      "neapolitan:brown_banana_candle_cake",
+      "neapolitan:green_banana_candle_cake",
+      "neapolitan:red_banana_candle_cake",
+      "neapolitan:black_banana_candle_cake"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "neapolitan:banana_candle_cake"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "neapolitan:white_mint_candle_cake",
+      "neapolitan:orange_mint_candle_cake",
+      "neapolitan:magenta_mint_candle_cake",
+      "neapolitan:light_blue_mint_candle_cake",
+      "neapolitan:yellow_mint_candle_cake",
+      "neapolitan:lime_mint_candle_cake",
+      "neapolitan:pink_mint_candle_cake",
+      "neapolitan:gray_mint_candle_cake",
+      "neapolitan:light_gray_mint_candle_cake",
+      "neapolitan:cyan_mint_candle_cake",
+      "neapolitan:purple_mint_candle_cake",
+      "neapolitan:blue_mint_candle_cake",
+      "neapolitan:brown_mint_candle_cake",
+      "neapolitan:green_mint_candle_cake",
+      "neapolitan:red_mint_candle_cake",
+      "neapolitan:black_mint_candle_cake"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "neapolitan:mint_candle_cake"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "neapolitan:white_adzuki_candle_cake",
+      "neapolitan:orange_adzuki_candle_cake",
+      "neapolitan:magenta_adzuki_candle_cake",
+      "neapolitan:light_blue_adzuki_candle_cake",
+      "neapolitan:yellow_adzuki_candle_cake",
+      "neapolitan:lime_adzuki_candle_cake",
+      "neapolitan:pink_adzuki_candle_cake",
+      "neapolitan:gray_adzuki_candle_cake",
+      "neapolitan:light_gray_adzuki_candle_cake",
+      "neapolitan:cyan_adzuki_candle_cake",
+      "neapolitan:purple_adzuki_candle_cake",
+      "neapolitan:blue_adzuki_candle_cake",
+      "neapolitan:brown_adzuki_candle_cake",
+      "neapolitan:green_adzuki_candle_cake",
+      "neapolitan:red_adzuki_candle_cake",
+      "neapolitan:black_adzuki_candle_cake"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "neapolitan:adzuki_candle_cake"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the dye out.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
       "immersiveengineering:sheetmetal_colored_orange",
       "immersiveengineering:sheetmetal_colored_magenta",
       "immersiveengineering:sheetmetal_colored_light_blue",
@@ -4300,196 +5685,6 @@
    "outputs": [
     {
      "block": "cookingforblockheads:white_kitchen_floor"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "another_furniture:orange_stool",
-      "another_furniture:magenta_stool",
-      "another_furniture:light_blue_stool",
-      "another_furniture:yellow_stool",
-      "another_furniture:lime_stool",
-      "another_furniture:pink_stool",
-      "another_furniture:gray_stool",
-      "another_furniture:light_gray_stool",
-      "another_furniture:cyan_stool",
-      "another_furniture:purple_stool",
-      "another_furniture:blue_stool",
-      "another_furniture:brown_stool",
-      "another_furniture:green_stool",
-      "another_furniture:red_stool",
-      "another_furniture:black_stool"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "another_furniture:white_stool"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "another_furniture:orange_curtain",
-      "another_furniture:magenta_curtain",
-      "another_furniture:light_blue_curtain",
-      "another_furniture:yellow_curtain",
-      "another_furniture:lime_curtain",
-      "another_furniture:pink_curtain",
-      "another_furniture:gray_curtain",
-      "another_furniture:light_gray_curtain",
-      "another_furniture:cyan_curtain",
-      "another_furniture:purple_curtain",
-      "another_furniture:blue_curtain",
-      "another_furniture:brown_curtain",
-      "another_furniture:green_curtain",
-      "another_furniture:red_curtain",
-      "another_furniture:black_curtain"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "another_furniture:white_curtain"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "another_furniture:orange_lamp",
-      "another_furniture:magenta_lamp",
-      "another_furniture:light_blue_lamp",
-      "another_furniture:yellow_lamp",
-      "another_furniture:lime_lamp",
-      "another_furniture:pink_lamp",
-      "another_furniture:gray_lamp",
-      "another_furniture:light_gray_lamp",
-      "another_furniture:cyan_lamp",
-      "another_furniture:purple_lamp",
-      "another_furniture:blue_lamp",
-      "another_furniture:brown_lamp",
-      "another_furniture:green_lamp",
-      "another_furniture:red_lamp",
-      "another_furniture:black_lamp"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "another_furniture:white_lamp"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "another_furniture:orange_sofa",
-      "another_furniture:magenta_sofa",
-      "another_furniture:light_blue_sofa",
-      "another_furniture:yellow_sofa",
-      "another_furniture:lime_sofa",
-      "another_furniture:pink_sofa",
-      "another_furniture:gray_sofa",
-      "another_furniture:light_gray_sofa",
-      "another_furniture:cyan_sofa",
-      "another_furniture:purple_sofa",
-      "another_furniture:blue_sofa",
-      "another_furniture:brown_sofa",
-      "another_furniture:green_sofa",
-      "another_furniture:red_sofa",
-      "another_furniture:black_sofa"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "another_furniture:white_sofa"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "another_furniture:orange_tall_stool",
-      "another_furniture:magenta_tall_stool",
-      "another_furniture:light_blue_tall_stool",
-      "another_furniture:yellow_tall_stool",
-      "another_furniture:lime_tall_stool",
-      "another_furniture:pink_tall_stool",
-      "another_furniture:gray_tall_stool",
-      "another_furniture:light_gray_tall_stool",
-      "another_furniture:cyan_tall_stool",
-      "another_furniture:purple_tall_stool",
-      "another_furniture:blue_tall_stool",
-      "another_furniture:brown_tall_stool",
-      "another_furniture:green_tall_stool",
-      "another_furniture:red_tall_stool",
-      "another_furniture:black_tall_stool"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "another_furniture:white_tall_stool"
     }
    ],
    "notes": [
@@ -5033,1201 +6228,6 @@
    "outputs": [
     {
      "block": "suppsquared:gold_candle_holder"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "create_dd:black_velvet_block",
-      "create_dd:blue_velvet_block",
-      "create_dd:light_blue_velvet_block",
-      "create_dd:red_velvet_block",
-      "create_dd:green_velvet_block",
-      "create_dd:lime_velvet_block",
-      "create_dd:pink_velvet_block",
-      "create_dd:magenta_velvet_block",
-      "create_dd:yellow_velvet_block",
-      "create_dd:gray_velvet_block",
-      "create_dd:light_gray_velvet_block",
-      "create_dd:brown_velvet_block",
-      "create_dd:cyan_velvet_block",
-      "create_dd:purple_velvet_block",
-      "create_dd:orange_velvet_block"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "create_dd:white_velvet_block"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "create_dd:black_padded_tiled_rubber",
-      "create_dd:white_padded_tiled_rubber",
-      "create_dd:blue_padded_tiled_rubber",
-      "create_dd:light_blue_padded_tiled_rubber",
-      "create_dd:red_padded_tiled_rubber",
-      "create_dd:green_padded_tiled_rubber",
-      "create_dd:lime_padded_tiled_rubber",
-      "create_dd:pink_padded_tiled_rubber",
-      "create_dd:magenta_padded_tiled_rubber",
-      "create_dd:yellow_padded_tiled_rubber",
-      "create_dd:gray_padded_tiled_rubber",
-      "create_dd:light_gray_padded_tiled_rubber",
-      "create_dd:brown_padded_tiled_rubber",
-      "create_dd:cyan_padded_tiled_rubber",
-      "create_dd:purple_padded_tiled_rubber",
-      "create_dd:orange_padded_tiled_rubber"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "create_dd:padded_tiled_rubber"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "create_dd:black_padded_rubber",
-      "create_dd:white_padded_rubber",
-      "create_dd:blue_padded_rubber",
-      "create_dd:light_blue_padded_rubber",
-      "create_dd:red_padded_rubber",
-      "create_dd:green_padded_rubber",
-      "create_dd:lime_padded_rubber",
-      "create_dd:pink_padded_rubber",
-      "create_dd:magenta_padded_rubber",
-      "create_dd:yellow_padded_rubber",
-      "create_dd:gray_padded_rubber",
-      "create_dd:light_gray_padded_rubber",
-      "create_dd:brown_padded_rubber",
-      "create_dd:cyan_padded_rubber",
-      "create_dd:purple_padded_rubber",
-      "create_dd:orange_padded_rubber"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "create_dd:padded_rubber"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "create_dd:black_padded_rubber_stairs",
-      "create_dd:white_padded_rubber_stairs",
-      "create_dd:blue_padded_rubber_stairs",
-      "create_dd:light_blue_padded_rubber_stairs",
-      "create_dd:red_padded_rubber_stairs",
-      "create_dd:green_padded_rubber_stairs",
-      "create_dd:lime_padded_rubber_stairs",
-      "create_dd:pink_padded_rubber_stairs",
-      "create_dd:magenta_padded_rubber_stairs",
-      "create_dd:yellow_padded_rubber_stairs",
-      "create_dd:gray_padded_rubber_stairs",
-      "create_dd:light_gray_padded_rubber_stairs",
-      "create_dd:brown_padded_rubber_stairs",
-      "create_dd:cyan_padded_rubber_stairs",
-      "create_dd:purple_padded_rubber_stairs",
-      "create_dd:orange_padded_rubber_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "create_dd:padded_rubber_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "create_dd:black_padded_rubber_slab",
-      "create_dd:white_padded_rubber_slab",
-      "create_dd:blue_padded_rubber_slab",
-      "create_dd:light_blue_padded_rubber_slab",
-      "create_dd:red_padded_rubber_slab",
-      "create_dd:green_padded_rubber_slab",
-      "create_dd:lime_padded_rubber_slab",
-      "create_dd:pink_padded_rubber_slab",
-      "create_dd:magenta_padded_rubber_slab",
-      "create_dd:yellow_padded_rubber_slab",
-      "create_dd:gray_padded_rubber_slab",
-      "create_dd:light_gray_padded_rubber_slab",
-      "create_dd:brown_padded_rubber_slab",
-      "create_dd:cyan_padded_rubber_slab",
-      "create_dd:purple_padded_rubber_slab",
-      "create_dd:orange_padded_rubber_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "create_dd:padded_rubber_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "create_dd:black_padded_mosaic_rubber",
-      "create_dd:white_padded_mosaic_rubber",
-      "create_dd:blue_padded_mosaic_rubber",
-      "create_dd:light_blue_padded_mosaic_rubber",
-      "create_dd:red_padded_mosaic_rubber",
-      "create_dd:green_padded_mosaic_rubber",
-      "create_dd:lime_padded_mosaic_rubber",
-      "create_dd:pink_padded_mosaic_rubber",
-      "create_dd:magenta_padded_mosaic_rubber",
-      "create_dd:yellow_padded_mosaic_rubber",
-      "create_dd:gray_padded_mosaic_rubber",
-      "create_dd:light_gray_padded_mosaic_rubber",
-      "create_dd:brown_padded_mosaic_rubber",
-      "create_dd:cyan_padded_mosaic_rubber",
-      "create_dd:purple_padded_mosaic_rubber",
-      "create_dd:orange_padded_mosaic_rubber"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "create_dd:padded_mosaic_rubber"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "create_dd:black_asphalt_block",
-      "create_dd:blue_asphalt_block",
-      "create_dd:light_blue_asphalt_block",
-      "create_dd:red_asphalt_block",
-      "create_dd:green_asphalt_block",
-      "create_dd:lime_asphalt_block",
-      "create_dd:pink_asphalt_block",
-      "create_dd:magenta_asphalt_block",
-      "create_dd:yellow_asphalt_block",
-      "create_dd:gray_asphalt_block",
-      "create_dd:light_gray_asphalt_block",
-      "create_dd:brown_asphalt_block",
-      "create_dd:cyan_asphalt_block",
-      "create_dd:purple_asphalt_block",
-      "create_dd:orange_asphalt_block"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "create_dd:white_asphalt_block"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "colored_water:magenta_water_cauldron",
-      "colored_water:purple_water_cauldron",
-      "colored_water:green_water_cauldron",
-      "colored_water:yellow_water_cauldron",
-      "colored_water:lime_water_cauldron",
-      "colored_water:pink_water_cauldron",
-      "colored_water:red_water_cauldron",
-      "colored_water:black_water_cauldron",
-      "colored_water:brown_water_cauldron",
-      "colored_water:blue_water_cauldron",
-      "colored_water:cyan_water_cauldron",
-      "colored_water:light_gray_water_cauldron",
-      "colored_water:gray_water_cauldron",
-      "colored_water:light_blue_water_cauldron",
-      "colored_water:orange_water_cauldron",
-      "colored_water:white_water_cauldron"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:water_cauldron"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "colored_water:magenta_fluid_block",
-      "colored_water:purple_fluid_block",
-      "colored_water:green_fluid_block",
-      "colored_water:yellow_fluid_block",
-      "colored_water:lime_fluid_block",
-      "colored_water:pink_fluid_block",
-      "colored_water:red_fluid_block",
-      "colored_water:black_fluid_block",
-      "colored_water:brown_fluid_block",
-      "colored_water:blue_fluid_block",
-      "colored_water:cyan_fluid_block",
-      "colored_water:light_gray_fluid_block",
-      "colored_water:gray_fluid_block",
-      "colored_water:light_blue_fluid_block",
-      "colored_water:orange_fluid_block"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "colored_water:white_fluid_block"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "tintedcampfires:black_campfire",
-      "tintedcampfires:blue_campfire",
-      "tintedcampfires:brown_campfire",
-      "tintedcampfires:green_campfire",
-      "tintedcampfires:red_campfire",
-      "tintedcampfires:white_campfire",
-      "tintedcampfires:yellow_campfire",
-      "tintedcampfires:light_blue_campfire",
-      "tintedcampfires:light_gray_campfire",
-      "tintedcampfires:lime_campfire",
-      "tintedcampfires:magenta_campfire",
-      "tintedcampfires:orange_campfire",
-      "tintedcampfires:pink_campfire",
-      "tintedcampfires:cyan_campfire",
-      "tintedcampfires:gray_campfire",
-      "tintedcampfires:purple_campfire"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:campfire"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "redeco:orange_lamp",
-      "redeco:magenta_lamp",
-      "redeco:light_blue_lamp",
-      "redeco:yellow_lamp",
-      "redeco:lime_lamp",
-      "redeco:pink_lamp",
-      "redeco:gray_lamp",
-      "redeco:light_gray_lamp",
-      "redeco:cyan_lamp",
-      "redeco:purple_lamp",
-      "redeco:blue_lamp",
-      "redeco:brown_lamp",
-      "redeco:green_lamp",
-      "redeco:red_lamp",
-      "redeco:black_lamp"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "redeco:white_lamp"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "redeco:orange_paper_lantern",
-      "redeco:magenta_paper_lantern",
-      "redeco:light_blue_paper_lantern",
-      "redeco:yellow_paper_lantern",
-      "redeco:lime_paper_lantern",
-      "redeco:pink_paper_lantern",
-      "redeco:gray_paper_lantern",
-      "redeco:light_gray_paper_lantern",
-      "redeco:cyan_paper_lantern",
-      "redeco:purple_paper_lantern",
-      "redeco:blue_paper_lantern",
-      "redeco:brown_paper_lantern",
-      "redeco:green_paper_lantern",
-      "redeco:red_paper_lantern",
-      "redeco:black_paper_lantern"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "redeco:white_paper_lantern"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "redeco:orange_sofa",
-      "redeco:magenta_sofa",
-      "redeco:light_blue_sofa",
-      "redeco:yellow_sofa",
-      "redeco:lime_sofa",
-      "redeco:pink_sofa",
-      "redeco:gray_sofa",
-      "redeco:light_gray_sofa",
-      "redeco:cyan_sofa",
-      "redeco:purple_sofa",
-      "redeco:blue_sofa",
-      "redeco:brown_sofa",
-      "redeco:green_sofa",
-      "redeco:red_sofa",
-      "redeco:black_sofa"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "redeco:white_sofa"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "redeco:orange_ottoman",
-      "redeco:magenta_ottoman",
-      "redeco:light_blue_ottoman",
-      "redeco:yellow_ottoman",
-      "redeco:lime_ottoman",
-      "redeco:pink_ottoman",
-      "redeco:gray_ottoman",
-      "redeco:light_gray_ottoman",
-      "redeco:cyan_ottoman",
-      "redeco:purple_ottoman",
-      "redeco:blue_ottoman",
-      "redeco:brown_ottoman",
-      "redeco:green_ottoman",
-      "redeco:red_ottoman",
-      "redeco:black_ottoman"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "redeco:white_ottoman"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "redeco:orange_pet_bed",
-      "redeco:magenta_pet_bed",
-      "redeco:light_blue_pet_bed",
-      "redeco:yellow_pet_bed",
-      "redeco:lime_pet_bed",
-      "redeco:pink_pet_bed",
-      "redeco:gray_pet_bed",
-      "redeco:light_gray_pet_bed",
-      "redeco:cyan_pet_bed",
-      "redeco:purple_pet_bed",
-      "redeco:blue_pet_bed",
-      "redeco:brown_pet_bed",
-      "redeco:green_pet_bed",
-      "redeco:red_pet_bed",
-      "redeco:black_pet_bed"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "redeco:white_pet_bed"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "redeco:orange_fluffy_carpet",
-      "redeco:magenta_fluffy_carpet",
-      "redeco:light_blue_fluffy_carpet",
-      "redeco:yellow_fluffy_carpet",
-      "redeco:lime_fluffy_carpet",
-      "redeco:pink_fluffy_carpet",
-      "redeco:gray_fluffy_carpet",
-      "redeco:light_gray_fluffy_carpet",
-      "redeco:cyan_fluffy_carpet",
-      "redeco:purple_fluffy_carpet",
-      "redeco:blue_fluffy_carpet",
-      "redeco:brown_fluffy_carpet",
-      "redeco:green_fluffy_carpet",
-      "redeco:red_fluffy_carpet",
-      "redeco:black_fluffy_carpet"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "redeco:white_fluffy_carpet"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "neapolitan:white_vanilla_candle_cake",
-      "neapolitan:orange_vanilla_candle_cake",
-      "neapolitan:magenta_vanilla_candle_cake",
-      "neapolitan:light_blue_vanilla_candle_cake",
-      "neapolitan:yellow_vanilla_candle_cake",
-      "neapolitan:lime_vanilla_candle_cake",
-      "neapolitan:pink_vanilla_candle_cake",
-      "neapolitan:gray_vanilla_candle_cake",
-      "neapolitan:light_gray_vanilla_candle_cake",
-      "neapolitan:cyan_vanilla_candle_cake",
-      "neapolitan:purple_vanilla_candle_cake",
-      "neapolitan:blue_vanilla_candle_cake",
-      "neapolitan:brown_vanilla_candle_cake",
-      "neapolitan:green_vanilla_candle_cake",
-      "neapolitan:red_vanilla_candle_cake",
-      "neapolitan:black_vanilla_candle_cake"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "neapolitan:vanilla_candle_cake"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "neapolitan:white_chocolate_candle_cake",
-      "neapolitan:orange_chocolate_candle_cake",
-      "neapolitan:magenta_chocolate_candle_cake",
-      "neapolitan:light_blue_chocolate_candle_cake",
-      "neapolitan:yellow_chocolate_candle_cake",
-      "neapolitan:lime_chocolate_candle_cake",
-      "neapolitan:pink_chocolate_candle_cake",
-      "neapolitan:gray_chocolate_candle_cake",
-      "neapolitan:light_gray_chocolate_candle_cake",
-      "neapolitan:cyan_chocolate_candle_cake",
-      "neapolitan:purple_chocolate_candle_cake",
-      "neapolitan:blue_chocolate_candle_cake",
-      "neapolitan:brown_chocolate_candle_cake",
-      "neapolitan:green_chocolate_candle_cake",
-      "neapolitan:red_chocolate_candle_cake",
-      "neapolitan:black_chocolate_candle_cake"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "neapolitan:chocolate_candle_cake"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "neapolitan:white_strawberry_candle_cake",
-      "neapolitan:orange_strawberry_candle_cake",
-      "neapolitan:magenta_strawberry_candle_cake",
-      "neapolitan:light_blue_strawberry_candle_cake",
-      "neapolitan:yellow_strawberry_candle_cake",
-      "neapolitan:lime_strawberry_candle_cake",
-      "neapolitan:pink_strawberry_candle_cake",
-      "neapolitan:gray_strawberry_candle_cake",
-      "neapolitan:light_gray_strawberry_candle_cake",
-      "neapolitan:cyan_strawberry_candle_cake",
-      "neapolitan:purple_strawberry_candle_cake",
-      "neapolitan:blue_strawberry_candle_cake",
-      "neapolitan:brown_strawberry_candle_cake",
-      "neapolitan:green_strawberry_candle_cake",
-      "neapolitan:red_strawberry_candle_cake",
-      "neapolitan:black_strawberry_candle_cake"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "neapolitan:strawberry_candle_cake"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "neapolitan:white_banana_candle_cake",
-      "neapolitan:orange_banana_candle_cake",
-      "neapolitan:magenta_banana_candle_cake",
-      "neapolitan:light_blue_banana_candle_cake",
-      "neapolitan:yellow_banana_candle_cake",
-      "neapolitan:lime_banana_candle_cake",
-      "neapolitan:pink_banana_candle_cake",
-      "neapolitan:gray_banana_candle_cake",
-      "neapolitan:light_gray_banana_candle_cake",
-      "neapolitan:cyan_banana_candle_cake",
-      "neapolitan:purple_banana_candle_cake",
-      "neapolitan:blue_banana_candle_cake",
-      "neapolitan:brown_banana_candle_cake",
-      "neapolitan:green_banana_candle_cake",
-      "neapolitan:red_banana_candle_cake",
-      "neapolitan:black_banana_candle_cake"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "neapolitan:banana_candle_cake"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "neapolitan:white_mint_candle_cake",
-      "neapolitan:orange_mint_candle_cake",
-      "neapolitan:magenta_mint_candle_cake",
-      "neapolitan:light_blue_mint_candle_cake",
-      "neapolitan:yellow_mint_candle_cake",
-      "neapolitan:lime_mint_candle_cake",
-      "neapolitan:pink_mint_candle_cake",
-      "neapolitan:gray_mint_candle_cake",
-      "neapolitan:light_gray_mint_candle_cake",
-      "neapolitan:cyan_mint_candle_cake",
-      "neapolitan:purple_mint_candle_cake",
-      "neapolitan:blue_mint_candle_cake",
-      "neapolitan:brown_mint_candle_cake",
-      "neapolitan:green_mint_candle_cake",
-      "neapolitan:red_mint_candle_cake",
-      "neapolitan:black_mint_candle_cake"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "neapolitan:mint_candle_cake"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "neapolitan:white_adzuki_candle_cake",
-      "neapolitan:orange_adzuki_candle_cake",
-      "neapolitan:magenta_adzuki_candle_cake",
-      "neapolitan:light_blue_adzuki_candle_cake",
-      "neapolitan:yellow_adzuki_candle_cake",
-      "neapolitan:lime_adzuki_candle_cake",
-      "neapolitan:pink_adzuki_candle_cake",
-      "neapolitan:gray_adzuki_candle_cake",
-      "neapolitan:light_gray_adzuki_candle_cake",
-      "neapolitan:cyan_adzuki_candle_cake",
-      "neapolitan:purple_adzuki_candle_cake",
-      "neapolitan:blue_adzuki_candle_cake",
-      "neapolitan:brown_adzuki_candle_cake",
-      "neapolitan:green_adzuki_candle_cake",
-      "neapolitan:red_adzuki_candle_cake",
-      "neapolitan:black_adzuki_candle_cake"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "neapolitan:adzuki_candle_cake"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "farmersrespite:white_candle_coffee_cake",
-      "farmersrespite:orange_candle_coffee_cake",
-      "farmersrespite:magenta_candle_coffee_cake",
-      "farmersrespite:light_blue_candle_coffee_cake",
-      "farmersrespite:yellow_candle_coffee_cake",
-      "farmersrespite:lime_candle_coffee_cake",
-      "farmersrespite:pink_candle_coffee_cake",
-      "farmersrespite:gray_candle_coffee_cake",
-      "farmersrespite:light_gray_candle_coffee_cake",
-      "farmersrespite:cyan_candle_coffee_cake",
-      "farmersrespite:purple_candle_coffee_cake",
-      "farmersrespite:blue_candle_coffee_cake",
-      "farmersrespite:brown_candle_coffee_cake",
-      "farmersrespite:green_candle_coffee_cake",
-      "farmersrespite:red_candle_coffee_cake",
-      "farmersrespite:black_candle_coffee_cake"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "farmersrespite:candle_coffee_cake"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "well:white_well",
-      "well:orange_well",
-      "well:magenta_well",
-      "well:light_blue_well",
-      "well:yellow_well",
-      "well:lime_well",
-      "well:pink_well",
-      "well:gray_well",
-      "well:light_gray_well",
-      "well:cyan_well",
-      "well:purple_well",
-      "well:blue_well",
-      "well:brown_well",
-      "well:green_well",
-      "well:red_well",
-      "well:black_well"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "well:well"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "vintagedelight:salt_lamp_black",
-      "vintagedelight:salt_lamp_blue",
-      "vintagedelight:salt_lamp_brown",
-      "vintagedelight:salt_lamp_cyan",
-      "vintagedelight:salt_lamp_gray",
-      "vintagedelight:salt_lamp_green",
-      "vintagedelight:salt_lamp_light_blue",
-      "vintagedelight:salt_lamp_light_gray",
-      "vintagedelight:salt_lamp_lime",
-      "vintagedelight:salt_lamp_magenta",
-      "vintagedelight:salt_lamp_orange",
-      "vintagedelight:salt_lamp_pink",
-      "vintagedelight:salt_lamp_purple",
-      "vintagedelight:salt_lamp_red",
-      "vintagedelight:salt_lamp_yellow"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "vintagedelight:salt_lamp_white"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "botanypots:white_terracotta_botany_pot",
-      "botanypots:orange_terracotta_botany_pot",
-      "botanypots:magenta_terracotta_botany_pot",
-      "botanypots:light_blue_terracotta_botany_pot",
-      "botanypots:yellow_terracotta_botany_pot",
-      "botanypots:lime_terracotta_botany_pot",
-      "botanypots:pink_terracotta_botany_pot",
-      "botanypots:gray_terracotta_botany_pot",
-      "botanypots:light_gray_terracotta_botany_pot",
-      "botanypots:cyan_terracotta_botany_pot",
-      "botanypots:purple_terracotta_botany_pot",
-      "botanypots:blue_terracotta_botany_pot",
-      "botanypots:brown_terracotta_botany_pot",
-      "botanypots:green_terracotta_botany_pot",
-      "botanypots:red_terracotta_botany_pot",
-      "botanypots:black_terracotta_botany_pot"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "botanypots:terracotta_botany_pot"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "botanypots:white_terracotta_hopper_botany_pot",
-      "botanypots:orange_terracotta_hopper_botany_pot",
-      "botanypots:magenta_terracotta_hopper_botany_pot",
-      "botanypots:light_blue_terracotta_hopper_botany_pot",
-      "botanypots:yellow_terracotta_hopper_botany_pot",
-      "botanypots:lime_terracotta_hopper_botany_pot",
-      "botanypots:pink_terracotta_hopper_botany_pot",
-      "botanypots:gray_terracotta_hopper_botany_pot",
-      "botanypots:light_gray_terracotta_hopper_botany_pot",
-      "botanypots:cyan_terracotta_hopper_botany_pot",
-      "botanypots:purple_terracotta_hopper_botany_pot",
-      "botanypots:blue_terracotta_hopper_botany_pot",
-      "botanypots:brown_terracotta_hopper_botany_pot",
-      "botanypots:green_terracotta_hopper_botany_pot",
-      "botanypots:red_terracotta_hopper_botany_pot",
-      "botanypots:black_terracotta_hopper_botany_pot"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "botanypots:terracotta_hopper_botany_pot"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "botanypots:orange_concrete_botany_pot",
-      "botanypots:magenta_concrete_botany_pot",
-      "botanypots:light_blue_concrete_botany_pot",
-      "botanypots:yellow_concrete_botany_pot",
-      "botanypots:lime_concrete_botany_pot",
-      "botanypots:pink_concrete_botany_pot",
-      "botanypots:gray_concrete_botany_pot",
-      "botanypots:light_gray_concrete_botany_pot",
-      "botanypots:cyan_concrete_botany_pot",
-      "botanypots:purple_concrete_botany_pot",
-      "botanypots:blue_concrete_botany_pot",
-      "botanypots:brown_concrete_botany_pot",
-      "botanypots:green_concrete_botany_pot",
-      "botanypots:red_concrete_botany_pot",
-      "botanypots:black_concrete_botany_pot"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "botanypots:white_concrete_botany_pot"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "botanypots:orange_concrete_hopper_botany_pot",
-      "botanypots:magenta_concrete_hopper_botany_pot",
-      "botanypots:light_blue_concrete_hopper_botany_pot",
-      "botanypots:yellow_concrete_hopper_botany_pot",
-      "botanypots:lime_concrete_hopper_botany_pot",
-      "botanypots:pink_concrete_hopper_botany_pot",
-      "botanypots:gray_concrete_hopper_botany_pot",
-      "botanypots:light_gray_concrete_hopper_botany_pot",
-      "botanypots:cyan_concrete_hopper_botany_pot",
-      "botanypots:purple_concrete_hopper_botany_pot",
-      "botanypots:blue_concrete_hopper_botany_pot",
-      "botanypots:brown_concrete_hopper_botany_pot",
-      "botanypots:green_concrete_hopper_botany_pot",
-      "botanypots:red_concrete_hopper_botany_pot",
-      "botanypots:black_concrete_hopper_botany_pot"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "botanypots:white_concrete_hopper_botany_pot"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "botanypots:orange_glazed_terracotta_botany_pot",
-      "botanypots:magenta_glazed_terracotta_botany_pot",
-      "botanypots:light_blue_glazed_terracotta_botany_pot",
-      "botanypots:yellow_glazed_terracotta_botany_pot",
-      "botanypots:lime_glazed_terracotta_botany_pot",
-      "botanypots:pink_glazed_terracotta_botany_pot",
-      "botanypots:gray_glazed_terracotta_botany_pot",
-      "botanypots:light_gray_glazed_terracotta_botany_pot",
-      "botanypots:cyan_glazed_terracotta_botany_pot",
-      "botanypots:purple_glazed_terracotta_botany_pot",
-      "botanypots:blue_glazed_terracotta_botany_pot",
-      "botanypots:brown_glazed_terracotta_botany_pot",
-      "botanypots:green_glazed_terracotta_botany_pot",
-      "botanypots:red_glazed_terracotta_botany_pot",
-      "botanypots:black_glazed_terracotta_botany_pot"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "botanypots:white_glazed_terracotta_botany_pot"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the dye out.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "botanypots:orange_glazed_terracotta_hopper_botany_pot",
-      "botanypots:magenta_glazed_terracotta_hopper_botany_pot",
-      "botanypots:light_blue_glazed_terracotta_hopper_botany_pot",
-      "botanypots:yellow_glazed_terracotta_hopper_botany_pot",
-      "botanypots:lime_glazed_terracotta_hopper_botany_pot",
-      "botanypots:pink_glazed_terracotta_hopper_botany_pot",
-      "botanypots:gray_glazed_terracotta_hopper_botany_pot",
-      "botanypots:light_gray_glazed_terracotta_hopper_botany_pot",
-      "botanypots:cyan_glazed_terracotta_hopper_botany_pot",
-      "botanypots:purple_glazed_terracotta_hopper_botany_pot",
-      "botanypots:blue_glazed_terracotta_hopper_botany_pot",
-      "botanypots:brown_glazed_terracotta_hopper_botany_pot",
-      "botanypots:green_glazed_terracotta_hopper_botany_pot",
-      "botanypots:red_glazed_terracotta_hopper_botany_pot",
-      "botanypots:black_glazed_terracotta_hopper_botany_pot"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "botanypots:white_glazed_terracotta_hopper_botany_pot"
     }
    ],
    "notes": [
@@ -7588,6 +7588,383 @@
    ],
    "notes": [
     "Right-click: takes off wax and all oxidation.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:exposed_cut_iron",
+      "immersive_weathering:weathered_cut_iron"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:cut_iron"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:exposed_cut_iron_stairs",
+      "immersive_weathering:weathered_cut_iron_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:cut_iron_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:exposed_cut_iron_slab",
+      "immersive_weathering:weathered_cut_iron_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:cut_iron_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:exposed_plate_iron",
+      "immersive_weathering:weathered_plate_iron"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:plate_iron"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:exposed_plate_iron_stairs",
+      "immersive_weathering:weathered_plate_iron_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:plate_iron_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:exposed_plate_iron_slab",
+      "immersive_weathering:weathered_plate_iron_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:plate_iron_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:exposed_iron_door",
+      "immersive_weathering:weathered_iron_door"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:iron_door"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:exposed_iron_trapdoor",
+      "immersive_weathering:weathered_iron_trapdoor"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:iron_trapdoor"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:exposed_iron_bars",
+      "immersive_weathering:weathered_iron_bars"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:iron_bars"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:exposed_cut_iron_vertical_slab",
+      "immersive_weathering:weathered_cut_iron_vertical_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:cut_iron_vertical_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:exposed_plate_iron_vertical_slab",
+      "immersive_weathering:weathered_plate_iron_vertical_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:plate_iron_vertical_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "gates:waxed_redstone_wire"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:redstone_wire"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "securitycraft:reinforced_exposed_cut_copper",
+      "securitycraft:reinforced_weathered_cut_copper",
+      "securitycraft:reinforced_oxidized_cut_copper"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "securitycraft:reinforced_cut_copper"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "securitycraft:reinforced_exposed_cut_copper_stairs",
+      "securitycraft:reinforced_weathered_cut_copper_stairs",
+      "securitycraft:reinforced_oxidized_cut_copper_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "securitycraft:reinforced_cut_copper_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "securitycraft:reinforced_exposed_cut_copper_slab",
+      "securitycraft:reinforced_weathered_cut_copper_slab",
+      "securitycraft:reinforced_oxidized_cut_copper_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "securitycraft:reinforced_cut_copper_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
     "Uses one soap."
    ]
   },
@@ -9479,581 +9856,6 @@
    "inputs": [
     {
      "blocks": [
-      "immersive_weathering:exposed_cut_iron",
-      "immersive_weathering:weathered_cut_iron"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:cut_iron"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:exposed_cut_iron_stairs",
-      "immersive_weathering:weathered_cut_iron_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:cut_iron_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:exposed_cut_iron_slab",
-      "immersive_weathering:weathered_cut_iron_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:cut_iron_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:exposed_plate_iron",
-      "immersive_weathering:weathered_plate_iron"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:plate_iron"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:exposed_plate_iron_stairs",
-      "immersive_weathering:weathered_plate_iron_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:plate_iron_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:exposed_plate_iron_slab",
-      "immersive_weathering:weathered_plate_iron_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:plate_iron_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:exposed_iron_door",
-      "immersive_weathering:weathered_iron_door"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:iron_door"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:exposed_iron_trapdoor",
-      "immersive_weathering:weathered_iron_trapdoor"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:iron_trapdoor"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:exposed_iron_bars",
-      "immersive_weathering:weathered_iron_bars"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:iron_bars"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:exposed_cut_iron_vertical_slab",
-      "immersive_weathering:weathered_cut_iron_vertical_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:cut_iron_vertical_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:exposed_plate_iron_vertical_slab",
-      "immersive_weathering:weathered_plate_iron_vertical_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:plate_iron_vertical_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "gates:waxed_redstone_wire"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:redstone_wire"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "securitycraft:reinforced_exposed_cut_copper",
-      "securitycraft:reinforced_weathered_cut_copper",
-      "securitycraft:reinforced_oxidized_cut_copper"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "securitycraft:reinforced_cut_copper"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "securitycraft:reinforced_exposed_cut_copper_stairs",
-      "securitycraft:reinforced_weathered_cut_copper_stairs",
-      "securitycraft:reinforced_oxidized_cut_copper_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "securitycraft:reinforced_cut_copper_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "securitycraft:reinforced_exposed_cut_copper_slab",
-      "securitycraft:reinforced_weathered_cut_copper_slab",
-      "securitycraft:reinforced_oxidized_cut_copper_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "securitycraft:reinforced_cut_copper_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "architects_palette:waxed_copper_nub",
-      "architects_palette:exposed_copper_nub",
-      "architects_palette:weathered_copper_nub",
-      "architects_palette:oxidized_copper_nub"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "architects_palette:copper_nub"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "architects_palette:waxed_exposed_copper_nub"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "architects_palette:exposed_copper_nub"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "architects_palette:waxed_weathered_copper_nub"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "architects_palette:weathered_copper_nub"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "architects_palette:waxed_oxidized_copper_nub"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "architects_palette:oxidized_copper_nub"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "twigs:exposed_copper_pillar",
-      "twigs:weathered_copper_pillar",
-      "twigs:oxidized_copper_pillar",
-      "twigs:waxed_copper_pillar"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "twigs:copper_pillar"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "twigs:waxed_exposed_copper_pillar"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "twigs:exposed_copper_pillar"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "twigs:waxed_weathered_copper_pillar"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "twigs:weathered_copper_pillar"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "twigs:waxed_oxidized_copper_pillar"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "twigs:oxidized_copper_pillar"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
       "dramaticdoors:short_ec_exposed_copper_door",
       "dramaticdoors:short_ec_weathered_copper_door",
       "dramaticdoors:short_ec_oxidized_copper_door",
@@ -10448,6 +10250,276 @@
    "inputs": [
     {
      "blocks": [
+      "architects_palette:waxed_copper_nub",
+      "architects_palette:exposed_copper_nub",
+      "architects_palette:weathered_copper_nub",
+      "architects_palette:oxidized_copper_nub"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "architects_palette:copper_nub"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "architects_palette:waxed_exposed_copper_nub"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "architects_palette:exposed_copper_nub"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "architects_palette:waxed_weathered_copper_nub"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "architects_palette:weathered_copper_nub"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "architects_palette:waxed_oxidized_copper_nub"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "architects_palette:oxidized_copper_nub"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "twigs:exposed_copper_pillar",
+      "twigs:weathered_copper_pillar",
+      "twigs:oxidized_copper_pillar",
+      "twigs:waxed_copper_pillar"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "twigs:copper_pillar"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "twigs:waxed_exposed_copper_pillar"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "twigs:exposed_copper_pillar"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "twigs:waxed_weathered_copper_pillar"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "twigs:weathered_copper_pillar"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "twigs:waxed_oxidized_copper_pillar"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "twigs:oxidized_copper_pillar"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "hearthandharvest:waxed_lightly_licked_salt_block"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "hearthandharvest:lightly_licked_salt_block"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "hearthandharvest:waxed_well_licked_salt_block"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "hearthandharvest:well_licked_salt_block"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "hearthandharvest:waxed_heavily_licked_salt_block"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "hearthandharvest:heavily_licked_salt_block"
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all weathering.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
       "quark:waxed_red_corundum"
      ]
     }
@@ -10755,6 +10827,1707 @@
     "Right-click: takes off wax and all weathering.",
     "Uses one soap."
    ]
+  },
+  {
+   "requires": [
+    "creativeoxidation",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing"
+      },
+      {
+       "item": "create:fluid_pipe"
+      },
+      {
+       "item": "create:mechanical_pump"
+      },
+      {
+       "item": "create:smart_fluid_pipe"
+      },
+      {
+       "item": "create:fluid_valve"
+      },
+      {
+       "item": "create:copper_valve_handle"
+      },
+      {
+       "item": "create:fluid_tank"
+      },
+      {
+       "item": "create:hose_pulley"
+      },
+      {
+       "item": "create:item_drain"
+      },
+      {
+       "item": "create:spout"
+      },
+      {
+       "item": "create:portable_fluid_interface"
+      },
+      {
+       "item": "create:steam_engine"
+      },
+      {
+       "item": "create:copper_ladder"
+      },
+      {
+       "item": "create:copper_bars"
+      },
+      {
+       "item": "create:copper_scaffolding"
+      },
+      {
+       "item": "create:copper_door"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp"
+      },
+      {
+       "item": "createdeco:copper_bars"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay"
+      },
+      {
+       "item": "createdeco:copper_catwalk"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs"
+      },
+      {
+       "item": "createdeco:copper_hull"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal"
+      },
+      {
+       "item": "createdeco:copper_support"
+      },
+      {
+       "item": "createdeco:green_copper_lamp"
+      },
+      {
+       "item": "createdeco:locked_copper_door"
+      },
+      {
+       "item": "createdeco:red_copper_lamp"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp"
+      },
+      {
+       "item": "design_decor:copper_large_chain"
+      },
+      {
+       "item": "design_decor:copper_light"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all oxidation.",
+    "Uses one soap."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing"
+      },
+      {
+       "item": "create:fluid_pipe"
+      },
+      {
+       "item": "create:mechanical_pump"
+      },
+      {
+       "item": "create:smart_fluid_pipe"
+      },
+      {
+       "item": "create:fluid_valve"
+      },
+      {
+       "item": "create:copper_valve_handle"
+      },
+      {
+       "item": "create:fluid_tank"
+      },
+      {
+       "item": "create:hose_pulley"
+      },
+      {
+       "item": "create:item_drain"
+      },
+      {
+       "item": "create:spout"
+      },
+      {
+       "item": "create:portable_fluid_interface"
+      },
+      {
+       "item": "create:steam_engine"
+      },
+      {
+       "item": "create:copper_ladder"
+      },
+      {
+       "item": "create:copper_bars"
+      },
+      {
+       "item": "create:copper_scaffolding"
+      },
+      {
+       "item": "create:copper_door"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp"
+      },
+      {
+       "item": "createdeco:copper_bars"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay"
+      },
+      {
+       "item": "createdeco:copper_catwalk"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs"
+      },
+      {
+       "item": "createdeco:copper_hull"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal"
+      },
+      {
+       "item": "createdeco:copper_support"
+      },
+      {
+       "item": "createdeco:green_copper_lamp"
+      },
+      {
+       "item": "createdeco:locked_copper_door"
+      },
+      {
+       "item": "createdeco:red_copper_lamp"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp"
+      },
+      {
+       "item": "design_decor:copper_large_chain"
+      },
+      {
+       "item": "design_decor:copper_light"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all oxidation.",
+    "Uses one soap."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing"
+      },
+      {
+       "item": "create:fluid_pipe"
+      },
+      {
+       "item": "create:mechanical_pump"
+      },
+      {
+       "item": "create:smart_fluid_pipe"
+      },
+      {
+       "item": "create:fluid_valve"
+      },
+      {
+       "item": "create:copper_valve_handle"
+      },
+      {
+       "item": "create:fluid_tank"
+      },
+      {
+       "item": "create:hose_pulley"
+      },
+      {
+       "item": "create:item_drain"
+      },
+      {
+       "item": "create:spout"
+      },
+      {
+       "item": "create:portable_fluid_interface"
+      },
+      {
+       "item": "create:steam_engine"
+      },
+      {
+       "item": "create:copper_ladder"
+      },
+      {
+       "item": "create:copper_bars"
+      },
+      {
+       "item": "create:copper_scaffolding"
+      },
+      {
+       "item": "create:copper_door"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp"
+      },
+      {
+       "item": "createdeco:copper_bars"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay"
+      },
+      {
+       "item": "createdeco:copper_catwalk"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs"
+      },
+      {
+       "item": "createdeco:copper_hull"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal"
+      },
+      {
+       "item": "createdeco:copper_support"
+      },
+      {
+       "item": "createdeco:green_copper_lamp"
+      },
+      {
+       "item": "createdeco:locked_copper_door"
+      },
+      {
+       "item": "createdeco:red_copper_lamp"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp"
+      },
+      {
+       "item": "design_decor:copper_large_chain"
+      },
+      {
+       "item": "design_decor:copper_light"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all oxidation.",
+    "Uses one soap."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing"
+      },
+      {
+       "item": "create:fluid_pipe"
+      },
+      {
+       "item": "create:mechanical_pump"
+      },
+      {
+       "item": "create:smart_fluid_pipe"
+      },
+      {
+       "item": "create:fluid_valve"
+      },
+      {
+       "item": "create:copper_valve_handle"
+      },
+      {
+       "item": "create:fluid_tank"
+      },
+      {
+       "item": "create:hose_pulley"
+      },
+      {
+       "item": "create:item_drain"
+      },
+      {
+       "item": "create:spout"
+      },
+      {
+       "item": "create:portable_fluid_interface"
+      },
+      {
+       "item": "create:steam_engine"
+      },
+      {
+       "item": "create:copper_ladder"
+      },
+      {
+       "item": "create:copper_bars"
+      },
+      {
+       "item": "create:copper_scaffolding"
+      },
+      {
+       "item": "create:copper_door"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp"
+      },
+      {
+       "item": "createdeco:copper_bars"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay"
+      },
+      {
+       "item": "createdeco:copper_catwalk"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs"
+      },
+      {
+       "item": "createdeco:copper_hull"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal"
+      },
+      {
+       "item": "createdeco:copper_support"
+      },
+      {
+       "item": "createdeco:green_copper_lamp"
+      },
+      {
+       "item": "createdeco:locked_copper_door"
+      },
+      {
+       "item": "createdeco:red_copper_lamp"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp"
+      },
+      {
+       "item": "design_decor:copper_large_chain"
+      },
+      {
+       "item": "design_decor:copper_light"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all oxidation.",
+    "Uses one soap."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing"
+      },
+      {
+       "item": "create:fluid_pipe"
+      },
+      {
+       "item": "create:mechanical_pump"
+      },
+      {
+       "item": "create:smart_fluid_pipe"
+      },
+      {
+       "item": "create:fluid_valve"
+      },
+      {
+       "item": "create:copper_valve_handle"
+      },
+      {
+       "item": "create:fluid_tank"
+      },
+      {
+       "item": "create:hose_pulley"
+      },
+      {
+       "item": "create:item_drain"
+      },
+      {
+       "item": "create:spout"
+      },
+      {
+       "item": "create:portable_fluid_interface"
+      },
+      {
+       "item": "create:steam_engine"
+      },
+      {
+       "item": "create:copper_ladder"
+      },
+      {
+       "item": "create:copper_bars"
+      },
+      {
+       "item": "create:copper_scaffolding"
+      },
+      {
+       "item": "create:copper_door"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp"
+      },
+      {
+       "item": "createdeco:copper_bars"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay"
+      },
+      {
+       "item": "createdeco:copper_catwalk"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs"
+      },
+      {
+       "item": "createdeco:copper_hull"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal"
+      },
+      {
+       "item": "createdeco:copper_support"
+      },
+      {
+       "item": "createdeco:green_copper_lamp"
+      },
+      {
+       "item": "createdeco:locked_copper_door"
+      },
+      {
+       "item": "createdeco:red_copper_lamp"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp"
+      },
+      {
+       "item": "design_decor:copper_large_chain"
+      },
+      {
+       "item": "design_decor:copper_light"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all oxidation.",
+    "Uses one soap."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing"
+      },
+      {
+       "item": "create:fluid_pipe"
+      },
+      {
+       "item": "create:mechanical_pump"
+      },
+      {
+       "item": "create:smart_fluid_pipe"
+      },
+      {
+       "item": "create:fluid_valve"
+      },
+      {
+       "item": "create:copper_valve_handle"
+      },
+      {
+       "item": "create:fluid_tank"
+      },
+      {
+       "item": "create:hose_pulley"
+      },
+      {
+       "item": "create:item_drain"
+      },
+      {
+       "item": "create:spout"
+      },
+      {
+       "item": "create:portable_fluid_interface"
+      },
+      {
+       "item": "create:steam_engine"
+      },
+      {
+       "item": "create:copper_ladder"
+      },
+      {
+       "item": "create:copper_bars"
+      },
+      {
+       "item": "create:copper_scaffolding"
+      },
+      {
+       "item": "create:copper_door"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp"
+      },
+      {
+       "item": "createdeco:copper_bars"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay"
+      },
+      {
+       "item": "createdeco:copper_catwalk"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs"
+      },
+      {
+       "item": "createdeco:copper_hull"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal"
+      },
+      {
+       "item": "createdeco:copper_support"
+      },
+      {
+       "item": "createdeco:green_copper_lamp"
+      },
+      {
+       "item": "createdeco:locked_copper_door"
+      },
+      {
+       "item": "createdeco:red_copper_lamp"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp"
+      },
+      {
+       "item": "design_decor:copper_large_chain"
+      },
+      {
+       "item": "design_decor:copper_light"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all oxidation.",
+    "Uses one soap."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing"
+      },
+      {
+       "item": "create:fluid_pipe"
+      },
+      {
+       "item": "create:mechanical_pump"
+      },
+      {
+       "item": "create:smart_fluid_pipe"
+      },
+      {
+       "item": "create:fluid_valve"
+      },
+      {
+       "item": "create:copper_valve_handle"
+      },
+      {
+       "item": "create:fluid_tank"
+      },
+      {
+       "item": "create:hose_pulley"
+      },
+      {
+       "item": "create:item_drain"
+      },
+      {
+       "item": "create:spout"
+      },
+      {
+       "item": "create:portable_fluid_interface"
+      },
+      {
+       "item": "create:steam_engine"
+      },
+      {
+       "item": "create:copper_ladder"
+      },
+      {
+       "item": "create:copper_bars"
+      },
+      {
+       "item": "create:copper_scaffolding"
+      },
+      {
+       "item": "create:copper_door"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp"
+      },
+      {
+       "item": "createdeco:copper_bars"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay"
+      },
+      {
+       "item": "createdeco:copper_catwalk"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs"
+      },
+      {
+       "item": "createdeco:copper_hull"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal"
+      },
+      {
+       "item": "createdeco:copper_support"
+      },
+      {
+       "item": "createdeco:green_copper_lamp"
+      },
+      {
+       "item": "createdeco:locked_copper_door"
+      },
+      {
+       "item": "createdeco:red_copper_lamp"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp"
+      },
+      {
+       "item": "design_decor:copper_large_chain"
+      },
+      {
+       "item": "design_decor:copper_light"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click: takes off wax and all oxidation.",
+    "Uses one soap."
+   ],
+   "linked": true
   }
  ]
 }

@@ -1,0 +1,157 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1216p: cat whiskers and Cat's Grace (mobs/tweaks #16, PET-40, PET-41, PET-55, PET-57). Group A superflat.
+
+@@section 1
+@@title r1216p cat whiskers and Cat's Grace (plan_pet_overhaul.md step 8)
+@@family server/entities/mobs
+@@feature pets
+@@date 2026-12-16
+@@jars creativecompat creativecommon creativebrewing
+@@sources feature_writeup/plan_pet_overhaul.md feature_writeup/pets.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats/CatWhiskers.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats/CatFeather.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/CatsGrace.java
+@@prep spawn-animals=true
+@@table
+
+## SQ-PET-50 | a wandering cat drops one whisker and then none for a day; sitting, following and wild cats drop none
+@group A
+@commands whiskerWanderDays 1.0 (the whole wait is the cooldown, so every check drops); four cats in glass pens, one per mode
+@pass exactly one whisker at the wandering cat in two rounds, next_whisker stored; none at the other three
+@fails cats/CatWhiskers (onTick, wandering, coolingDown)
+pace 1
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats whiskerWanderDays 1.0
+> cdevreload compat
+waitlog \[cdevreload\] compat 15
+> forceload add 43980 27980 44120 28020
+sleep 5
+> pbot spawn whh 44000 -60 28006 minecraft:overworld survival
+> data get entity whh UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> fill 43998 -60 27998 44002 -57 28002 minecraft:glass hollow
+> fill 44028 -60 27998 44032 -57 28002 minecraft:glass hollow
+> fill 44058 -60 27998 44062 -57 28002 minecraft:glass hollow
+> fill 44088 -60 27998 44092 -57 28002 minecraft:glass hollow
+> summon minecraft:cat 44000.5 -59 28000.5 {Tags:["wka"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"wka"}',PersistenceRequired:1b}
+> summon minecraft:cat 44030.5 -59 28000.5 {Tags:["wkb"],Sitting:1b,Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"wkb"}',PersistenceRequired:1b}
+> summon minecraft:cat 44060.5 -59 28000.5 {Tags:["wkc"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"wkc"}',PersistenceRequired:1b}
+> summon minecraft:cat 44090.5 -59 28000.5 {Tags:["wkd"],CustomName:'{"text":"wkd"}',PersistenceRequired:1b}
+sleep 5
+# Cozy's swap makes a summoned owned cat sit, and Wander needs a home
+> data merge entity @e[name=wka,limit=1] {Sitting:0b}
+> data merge entity @e[name=wkc,limit=1] {Sitting:0b}
+> setblock 44001 -59 28001 domesticationinnovation:pet_bed_red
+> cdevtest use 44001 -59 28001 as=whh held=cozys-improved-cats:training_string face=up
+sleep 2
+> pbot hold whh cozys-improved-cats:training_string
+> pbot interact whh @e[name=wka,limit=1]
+sleep 2
+> data get entity @e[name=wka,limit=1] CozyCatsFeatures
+waitlog home_id 10
+> data merge entity @e[name=wka,limit=1] {CozyCatsFeatures:{mode:"WANDER"}}
+> data get entity @e[name=wka,limit=1] CozyCatsFeatures
+waitlog mode: "WANDER" 10
+sleep 15
+> data get entity @e[name=wka,limit=1] ForgeData."creativecompat:next_whisker"
+waitlog wka has the following entity data: \d+L 10
+sleep 15
+> cdevtest items 44000 -59 28000 4
+waitlog verb=items items=creativecompat:cat_whisker:1 10
+> cdevtest items 44030 -59 28000 4
+> cdevtest items 44060 -59 28000 4
+> cdevtest items 44090 -59 28000 4
+sleep 2
+count items=creativecompat:cat_whisker == 1
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats whiskerWanderDays 3.0
+> cdevreload compat
+
+## SQ-PET-51 | a cat that reaches its owner's feather drops a whisker at the play chance, once per cast
+@group A
+@commands whiskerFeatherChance 1.0; a bot casts the Feather on a Stick on flat ground beside its cat
+@pass one whisker, next_whisker stored
+@fails cats/CatFeather (tick), cats/CatWhiskers.played
+pace 1
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats whiskerFeatherChance 1.0
+> cdevreload compat
+waitlog \[cdevreload\] compat 15
+> forceload add 42380 27980 42420 28020
+sleep 5
+> pbot spawn whb 42400 -60 28000 minecraft:overworld survival
+> pbot pickup whb off
+> data get entity whb UUID
+capture V \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> summon minecraft:cat 42402.5 -60 28002.5 {Tags:["we"],Owner:[I;{V1},{V2},{V3},{V4}],CustomName:'{"text":"we"}',PersistenceRequired:1b}
+sleep 3
+> data merge entity @e[name=we,limit=1] {Sitting:0b}
+> pbot look whb 0 35
+> pbot hold whb domesticationinnovation:feather_on_a_stick
+> pbot useitem whb main
+sleep 12
+> data get entity @e[name=we,limit=1] ForgeData."creativecompat:next_whisker"
+waitlog we has the following entity data: \d+L 10
+> cdevtest items 42400 -60 28003 12 keep
+waitlog verb=items .*creativecompat:cat_whisker 10
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml cats whiskerFeatherChance 0.2
+> cdevreload compat
+
+## SQ-PET-52 | Cat's Grace: its four parts, Invisibility after 3 s still, gone on movement, use and milk
+@group A
+@family server/player/effects
+@commands effect on a standing bot; look around; walk; stand; use an item; stand; milk
+@absent creativecommon:cats_grace (new in this build)
+@pass parts and levels as ruled; invisibility only while still, kept when looking around; milk leaves nothing
+@fails effect/CatsGrace, effect/HeldEffectParts
+pace 1
+> forceload add 42780 27980 42820 28020
+sleep 4
+> pbot spawn whc 42800 -60 28000 minecraft:overworld survival
+sleep 4
+> effect give whc creativecommon:cats_grace 600 0
+sleep 1
+> cdevtest player whc
+waitlog verb=player name=whc effects=\S 10
+expect creativecommon:cats_grace
+expect minecraft:speed\S*1
+expect minecraft:jump_boost\S*1
+expect alexsmobs:fleet_footed
+expect botania:feather_feet
+sleep 5
+> execute if data entity whc ActiveEffects[{Id:14}] run say whc hidden one
+waitlog whc hidden one 10
+> pbot look whc 90 10
+sleep 1
+> execute if data entity whc ActiveEffects[{Id:14}] run say whc hidden while looking
+waitlog whc hidden while looking 10
+> pbot moveto whc 42806 28000
+sleep 1
+> execute unless data entity whc ActiveEffects[{Id:14}] run say whc seen walking
+waitlog whc seen walking 10
+sleep 9
+> execute if data entity whc ActiveEffects[{Id:14}] run say whc hidden two
+waitlog whc hidden two 10
+> pbot hold whc minecraft:bow
+> pbot useitem whc main
+> execute unless data entity whc ActiveEffects[{Id:14}] run say whc seen using
+waitlog whc seen using 10
+sleep 8
+> pbot inv whc set 0 minecraft:milk_bucket 1
+> pbot inv whc select 0
+> pbot eat whc main
+sleep 4
+> execute unless data entity whc ActiveEffects[0] run say whc no effects left
+waitlog whc no effects left 10
+
+## SQ-PET-53 | Cat's Grace brews from Speed II and a whisker, redstone extends it, no strong form
+@group A
+@family server/data/effects
+@commands /cdevtest potion reads and a brewing check
+@absent creativecommon:cats_grace creativecommon:long_cats_grace creativecompat:cat_whisker (new in this build)
+@pass strong swiftness + whisker = cats_grace; + redstone = long_cats_grace; glowstone gives nothing new
+@fails Creative Brewing potions.js CB_POTION_MIXES, Creative Common effect/CommonPotions
+pace 1
+> cdevtest potion minecraft:strong_swiftness creativecompat:cat_whisker
+waitlog cat_whisker.*creativecommon:cats_grace 10
+> cdevtest potion creativecommon:cats_grace minecraft:redstone
+waitlog redstone.*creativecommon:long_cats_grace 10
+> cdevtest potion minecraft:swiftness creativecompat:cat_whisker
+sleep 1
+count creativecommon:cats_grace.*registered=true >= 1
+look the swiftness line with the whisker gives no cats_grace

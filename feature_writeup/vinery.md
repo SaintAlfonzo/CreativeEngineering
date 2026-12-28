@@ -4,15 +4,6 @@ Test prefix **VN-** · Last updated **2026-10-01** · Overall status **reference
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=fe91c750d1a0 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, Testing 1), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `alcohol/vineryport #28` | Planned | S P | Vinery trees grow upward on themselves (config) |
-| `alcohol/vineryport #7` | Testing | S+ C P | Hopper jams |
-<!-- generated:status_index end open_work -->
-
 | Part | Where | Status |
 |---|---|---|
 | Block behavior reference (pot, press, barrel, stems, lattice, bushes, vines, leaves, sink, log, storage) | §2, read from the decompiled `letsdo-vinery-forge-1.3.10.jar` | reference; VN-01 to VN-20 check the surprising parts |
@@ -158,7 +149,9 @@ Vinery's per-variant flavor lines on grapes and seeds are removed by the pack (�
 
 - **Which leaves fruit:** only the "variant" leaves (`can_have_apples` / `can_have_cherries` = true) ever fruit.
   - Saplings pick the variant tree 50% of the time. Worldgen trees come from the same feature files.
-  - **Leaves you place never fruit in survival.** The variant is only set when a creative player places them while sneaking.
+  - **Leaves you place never fruit.** Bone meal only works on variant leaves, so it can't turn placed leaves into fruiting ones.
+  - Silk Touch or shears on a variant leaf drop plain leaves, which never fruit when placed: only leaves grown naturally
+    on a tree fruit (owner ruling DF29, 2026-12-09).
 - **Growth:** a variant leaf without fruit has a 40% chance per random tick to grow fruit (about 2.8 min on average).
 - **Picking:** right-click gives 1-3 fruit half the time and exactly 1 otherwise, popped from the clicked face.
   - Cherry leaves have a 1-in-8 chance that the whole drop is rotten cherries instead.
@@ -268,7 +261,7 @@ Wild jungle vines spawn at a random stage from 0 to 2.
   (1 damage, invulnerability frames) unless the walker has Fire Resistance (Fire Immunity) or is fire immune; falling
   into lava burns as usual. Crouching drops the walker into the lava (2026-11-23, `food-tuning #54`, raspberry_pie.md
   12.13): no lift, no solid surface while crouched. `LavaWalkerEffect.applyEffectTick`. Tests CQ-RPI-27, CQ-RPI-80.
-- **Hops on the lattice** (port, 2026-11-14, [plan_bugfix_1114.md](plan_bugfix_1114.md) 3.1; [hearth_and_harvest.md](hearth_and_harvest.md) 4.8):
+- **Hops on the lattice** (port, 2026-11-14, [plan_bugfix_1114.md](old_plans_need_execute/plan_bugfix_1114.md) 3.1; [hearth_and_harvest.md](hearth_and_harvest.md) 4.8):
   `GrapeTypeRegistry.HOPS` (`hops`, lattice, white), registered statically so the `grape` state property holds it; fruit
   and seeds are `hearthandharvest:hops` looked up by id (air without Hearth and Harvest: inert), no juice
   (`hasJuice` false). `LegacyLatticeStemBlock.use` plants any lattice seed through `GrapeTypeRegistry.forSeed` (the
@@ -285,6 +278,26 @@ Wild jungle vines spawn at a random stage from 0 to 2.
 - **Stomping Basin mirror** (2026-11-14, plan_bugfix_1114 3.10): Hearth and Harvest's basin presses every pot juice (3 grapes and
   a wine bottle; 2x2 basin), `kubejs/data/creativedelight/kubejs/hearthandharvest/vinery_stomping.js`. SQ-HH-266b.
 - **Textures:** `vinery:item/mash` is the generic fallback texture for incomplete sequenced-assembly items ([transition_items.js](../development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering/changes/transition_items.js)).
+
+### 3.1 Fruit trees keep growing (`alcohol/vineryport #28`, owner 2026-12-26)
+
+Standing fruit trees, wild and planted alike, grow one branch of 2 or 3 logs with leaves from the end of a log every
+`daysPerBranch` game days (7), while their chunk ticks; a long absence gives one branch, not several. Trees: Vinery's apple
+and cherry and Fruits Delight's bayberry, durian, fig, hawberry, kiwi, lychee, mango, mangosteen, orange, peach, pear and
+persimmon (14). Fruits Delight's own apple tree (merged away) is not covered.
+
+- Config `config/creativedelight-common.toml` `[fruit_tree_growth]`: `daysPerBranch` 7, `largestSize` 0 (logs; 0 = no
+  limit), `saplingDropFactor` 0.25, and one switch per tree under `trees` (on in the pack's file, off in the jar's
+  default). The switches are read at server start.
+- A tree's first branch comes 1 to 7 days after it is first seen. A tree whose lowest log floats does not grow. One search
+  reads at most 4096 logs.
+- A branch takes only air, replaceable plants, snow layers and the tree's own natural leaves, keeps away from other logs
+  and never closes on a living thing. New leaves carry no fruit; new peach leaves are fertile.
+- Sapling drops from the leaves of a switched-on tree are cut to 25 % (global loot modifier `fruit_tree_saplings`).
+- Code: [trees/](../development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/trees/) (`FruitTrees`,
+  `FruitTreeGrowth`, `FruitTreeDays`, `FruitTreeSaplingsModifier`), driven by the leaves' random ticks
+  (`mixin/fruitsdelight/FruitsDelightLeafGrowthMixin`, `mixin/vinery/VineryLeafGrowthMixin`). Last-grown days are saved per
+  level in `data/creativedelight_fruit_trees.dat`.
 
 ## 4. Limits and decisions
 
@@ -323,6 +336,18 @@ Wild jungle vines spawn at a random stage from 0 to 2.
 
 ## 7. In-game test suite
 
+Fruit tree growth (3.1):
+
+- [ ] **SQ-VN-27:** one tree of each of the 14 kinds: no log on the first day; 2 or 3 more after 7 days; none again the same
+  day; at most 3 more after 100 days.
+- [ ] **SQ-VN-28:** pear, peach and apple with room, 40 weeks of random ticks -> 40 to 125 more logs and more leaves, no
+  leaf left at distance 7.
+- [ ] **SQ-VN-29:** pear and orange with all air around them filled with stone, 30 weeks -> the stone count is unchanged.
+- [ ] **SQ-VN-30:** 8,000 loot rolls per fruit leaf -> 55 to 150 saplings; oak 320 to 480, as before.
+- [ ] **SQ-VN-31:** `pear = false`, `largestSize = 8`, restart -> the pear keeps its logs and usual sapling rate, the orange
+  stops at 8 logs, a persimmon already over 8 gains none.
+- [ ] **CQ-VN-04:** an apple tree after 8 weeks of growth beside a new one (look).
+
 Tooltip tests are TT-14 and TT-15 in [tooltips.md](tooltips.md). JEI tests are VJ- in [vinery_jei.md](vinery_jei.md).
 
 Retired 2026-11-28 (owner): the tests here that describe Vinery 1.3.10 and were not rewritten for the backport are not run
@@ -339,16 +364,16 @@ any more (TODO `alcohol/vineryport #8`).
 - [ ] ~~**VN-08 Barrel hopper:**~~ retired 2026-10-20: 1.3.10 behavior; the port refuses junk, see VB-94.
 
 **Growing**
-- [ ] **VN-09 Stem pair:** place a stem with 2+ in hand on grass -> 2-high stem, 2 used. Red seeds on the lower stem are refused; on the upper stem they plant.
+- [x] **VN-09 Stem pair:** place a stem with 2+ in hand on grass -> 2-high stem, 2 used. Red seeds on the lower stem are refused; on the upper stem they plant. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-13).*
 - [ ] **VN-10 Stem harvest:** grow to stage 4 -> right-click drops 3-4 grapes and the stem shows the stage-2 model. Shears on a planted stem drop the seed back and keep full durability.
 - [ ] **VN-11 Stem seed loss:** break a planted stem by hand -> no seed drops.
 - [ ] **VN-12 Taiga seed on stem:** taiga seeds on an upper stem with no podzol, coarse dirt or grass nearby -> plants and grows.
-- [ ] **VN-13 Lattice bone meal:** (rewritten 2026-11-16) jungle seeds on a single lattice -> bone meal grows it (stage 1 -> 2 -> 3); a stacked lattice the same; an empty lattice takes none. Bone meal on an upper stem with no stem below still does nothing.
-- [ ] **VN-14 Taiga bush grass:** taiga seeds on dirt with only grass blocks nearby (no podzol or coarse dirt) -> it can be planted.
+- [x] **VN-13 Lattice bone meal:** (rewritten 2026-11-16) jungle seeds on a single lattice -> bone meal grows it (stage 1 -> 2 -> 3); a stacked lattice the same; an empty lattice takes none. Bone meal on an upper stem with no stem below still does nothing. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-13).*
+- [x] **VN-14 Taiga bush grass:** taiga seeds on dirt with only grass blocks nearby (no podzol or coarse dirt) -> it can be planted. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-13).*
 - [ ] **VN-15 Savanna light:** savanna seeds under a 1-block roof at night with no torches -> can't be planted.
-- [ ] **VN-16 Bush seed drop:** break a stage-1 bush -> nothing. Break a stage-3 bush -> 1 seed.
+- [ ] **VN-16 Bush seed drop:** break a stage-1 bush -> nothing. Break a stage-3 bush -> 2 or 3 seeds (upstream loot, kept: owner, 2026-12-10).
 - [ ] **VN-17 Sterilized vine:** shear a jungle grape vine -> it stops ripening and spreading (watch several minutes). Shear again -> it resumes.
-- [ ] **VN-18 Placed leaves:** place apple leaves in survival and wait -> no apples ever. Fruiting leaves on a sapling-grown variant tree regrow apples after picking.
+- [ ] **VN-18 Placed leaves:** place apple leaves (survival or creative) and wait -> no apples ever; bone meal does nothing on them. Silk-touch a fruiting leaf and place it -> plain leaves, no fruit. Fruiting leaves on a sapling-grown variant tree regrow apples after picking.
 
 **Aging and utility**
 - [ ] **VN-19 Aging:** take a fresh wine and note its potency, then `/time add 1536000` (64 days) -> its tooltip potency is one level higher.

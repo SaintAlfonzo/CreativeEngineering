@@ -2,7 +2,7 @@
 # cleaned dependencies (creative_delight.md 0.3, 14.1.6). Expanded by ce.forge-mod's processResources.
 modLoader="javafml"
 loaderVersion="[43,)"
-issueTrackerURL="https://github.com/Umpaz/NethersDelight/issues"
+issueTrackerURL="https://github.com/SaintAlfonzo/CreativeEngineering/issues"
 license="${mod_license}"
 [[mods]]
 modId="${mod_id}"

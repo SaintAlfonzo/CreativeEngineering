@@ -30,47 +30,13 @@ says otherwise. This part holds the gap analysis (sections 2.1 to 2.6), the port
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=9135235bb96e -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 27 open TODO rows (Planned 5, In Progress 2, Testing 20), 6 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `alcohol/pack #3` | Planned | S C P T | Vintage brews |
-| `alcohol/vineryport #3` | Planned | S C P T | Wine effect reshuffle (7.4) |
-| `alcohol/vineryport #4` | Planned | none | Upstream jars on publish |
-| `alcohol/vineryport #5` | Planned | C | I25 tool reruns and `#missing` models |
-| `licence/cb #3` | Planned | S | Rewrite the grape bush worldgen features |
-| `merges/materials #4` | In Progress | S P | Crate and bag merge |
-| `pack/release #5` | In Progress | S | `/dumpall` refresh with the ports |
-| `alcohol/brewinport #1` | Testing | S+ C~ P | Brewin' & Chewin' 4.5.0 port |
-| `alcohol/brewinport #2` | Testing | S C~ P | Heat / cold tag audit |
-| `alcohol/brewinport #4` | Testing | S~ P | Pack-side leftovers |
-| `alcohol/brewinport #5` | Testing | C P | Black and purple texture ("plating") |
-| `alcohol/brewinport #6` | Testing | S~ C P | Remainder buffer on the keg |
-| `alcohol/brewinport #7` | Testing | S+ C P | Brewin' slots and side input |
-| `alcohol/brewinport #8` | Testing | S+ C P | Coasters |
-| `alcohol/pack #1` | Testing | S+ C P T | Rotten-food hunger type for alcohol |
-| `alcohol/pack #2` | Testing | S+ P T | Wine boosts beyond the cellar (T5) |
-| `alcohol/vineryport #1` | Testing | S~ C~ P | Vinery 1.5.5 port |
-| `alcohol/vineryport #2` | Testing | S~ C~ P | Decisions built with the recommendation |
-| `alcohol/vineryport #6` | Testing | C P | Grass slab biome tint |
-| `alcohol/vineryport #7` | Testing | S+ C P | Hopper jams |
-| `alcohol/vineryport #9` | Testing | S C P T | Grape stomping: 12 grapes, 4 stomps, 4 bottles |
-| `alcohol/vineryport #13` | Testing | S C P | Duplicate blocks removed, "Cherry" names |
-| `alcohol/vineryport #14` | Testing | S+ C P | Vinery village houses |
-| `alcohol/vineryport #16` | Testing | C~ P | Vinery tooltips |
-| `dishes/meals #3` | Testing | S+ C P | Sequenced assembly meals |
-| `gameplay/blockrunner #2` | Testing | S~ C P T | Finish the BlockRunner audit |
-| `textures/tools #1` | Testing | C | Wine texture dump |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Gap analysis 2.0 -> 4.5.0 | written 2026-10-14 from decompiles of both jars |
 | Base fluid choice: honey / milk (4.1) | DECIDED 2026-10-14: the pack's `create:honey` and `minecraft:milk` |
 | Kombucha base (4.5) | DECIDED 2026-10-14: `create_central_kitchen:green_tea` |
 | Heat / cold block audit (2.7) | written 2026-10-14; applied 2026-10-19 with your list (10.13: furnaces, bonfires, braziers, running machines, fueled burners; snow, powder snow, IW thin ice / permafrost / cryosol) |
-| Port (`development/backportedBrewin`) | `-01` shipped in pack 1.0.7. `backportedBrewin-4.5.0-ce-19.2-02.jar` BUILT 2026-10-18 with the section 8 port changes; offline data check passes (6). In `mods/` since 2026-10-18 evening and DEPLOYED with pack 1.0.8 (2026-10-19 10:20), where it replaces both `-01` and the 2.0 jar (1.0.7 shipped the two together; FML loaded `-01` on the server, [plan_1.0.7.md](plan_1.0.7.md) 2.2). Loaded in single player 2026-10-19, no errors. Still the live jar in 1.0.9. `-03` BUILT 2026-10-19 with 10.13 (keg heat / cold); rebuilt with 10.16, 12 and the 10.18 climate line and installed in the local `mods/` 2026-10-20, so Vinery's cold / warm storage is on locally. `-04` (HUD effect icons, `potions/effects #8`) installed 2026-10-31 00:30, not yet booted. Gaps and port decisions: 3.5 |
+| Port (`development/backportedBrewin`) | `-01` shipped in pack 1.0.7. `backportedBrewin-4.5.0-ce-19.2-02.jar` BUILT 2026-10-18 with the section 8 port changes; offline data check passes (6). In `mods/` since 2026-10-18 evening and DEPLOYED with pack 1.0.8 (2026-10-19 10:20), where it replaces both `-01` and the 2.0 jar (1.0.7 shipped the two together; FML loaded `-01` on the server, [plan_1.0.7.md](plans_archive/plan_1.0.7.md) 2.2). Loaded in single player 2026-10-19, no errors. Still the live jar in 1.0.9. `-03` BUILT 2026-10-19 with 10.13 (keg heat / cold); rebuilt with 10.16, 12 and the 10.18 climate line and installed in the local `mods/` 2026-10-20, so Vinery's cold / warm storage is on locally. `-04` (HUD effect icons, `potions/effects #8`) installed 2026-10-31 00:30, not yet booted. Gaps and port decisions: 3.5 |
 | Pack-side changes (3.4) | DONE 2026-10-18 except the rows marked open in 3.4. Compost and BlockRunner DONE 2026-10-19 (10.16); food types / stack sizes and the Kimchi can still wait on `/dumpall` in a game with the port |
 | Changes to make (8) | DONE 2026-10-18 (port + pack), not tested in game. Q1 to Q5 built with my defaults (8.9) |
 | Third list (10) | Brewin' side: 10.3, 10.4 BUILT 2026-10-18 (in `-02`, live); 10.13 and 10.16 BUILT 2026-10-19 (in `-03`, shipped in 1.1.01). Not tested in game |
@@ -346,7 +312,8 @@ bricks and so on).
   thresholds, two snow layers within 2 blocks would make a keg Cold, and every keg in a snowy biome would start Cold before
   the -1 biome bonus is even counted.
 - **Port:** follow 4.5.0 (no snow). The pack can add back `snow_block` and `powder_snow` (full blocks someone placed on
-  purpose) and still leave out snow layers.
+  purpose) and still leave out snow layers. **Overruled:** snow layers are in the cold tag since 2026-10-19 (10.13) and
+  count as cold (owner, 2026-12-23).
 
 **Missing heat sources** (hot blocks in the pack that aren't tagged):
 
@@ -377,7 +344,7 @@ bricks and so on).
 | no | `create_dd:freezing_sail` | Create D&D's freezing catalyst |
 | maybe | `cookingforblockheads:fridge` | a fridge is cold by design; makes kitchen kegs Chilly |
 | maybe | `minecraft:snow_block`, `powder_snow` | see the note above; full blocks only |
-| no | snow layers, `architects_palette:coarse_snow`, `quark:permafrost`, `immersive_weathering:permafrost` / `cryosol` / `frosty_grass` / `frosty_fern` / `snowy_stone`, frozen prismarine | world ground; cold biomes already give -1 |
+| no (snow layers: yes, owner 2026-12-23) | snow layers, `architects_palette:coarse_snow`, `quark:permafrost`, `immersive_weathering:permafrost` / `cryosol` / `frosty_grass` / `frosty_fern` / `snowy_stone`, frozen prismarine | world ground; cold biomes already give -1 |
 | no | `lightmanscurrency:freezer*` (16) | vending machines named "freezer" |
 | no | `securitycraft:reinforced_*` ice and snow | protection blocks; tag them only if the plain ones count |
 
@@ -673,57 +640,57 @@ temperature 3, 9600 ticks. The recipe is only active when Farmer's Respite is lo
 
 ## 7. In-game test suite (drafted, run once built)
 
-- [ ] **AL-01 Keg ferment to tank:** 3 wheat, wheat seeds, brown mushroom + 1000 mB water at Normal -> after 9600 ticks the gauge shows 1000 mB beer, ingredients down by 1 each
+- [ ] **AL-01 Keg ferment to tank:** 3 wheat, wheat seeds, brown mushroom + 1000 mB water at Normal -> after 9600 ticks the gauge shows 1000 mB beer, ingredients down by 1 each *2026-12-04 scratch server (r1204, SQ-W3G-05): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **AL-02 Pour in GUI:** tankards in the container slot -> 4 beers in the output, tank empty
-- [ ] **AL-03 Pour in world:** right-click the keg with a tankard -> 1 beer, 250 mB less in the tank
-- [ ] **AL-04 Pour back:** right-click with a beer -> tankard back, +250 mB
+- [x] **AL-03 Pour in world:** right-click the keg with a tankard -> 1 beer, 250 mB less in the tank *2026-12-04 scratch server PASSED (r1204, SQ-W3G-05).*
+- [x] **AL-04 Pour back:** right-click with a beer -> tankard back, +250 mB *2026-12-04 scratch server PASSED (r1204, SQ-W3G-05).*
 - [ ] **AL-05 Create pipe in/out:** pipe water from a Create tank into the keg, drain beer into a Create tank
 - [ ] **AL-06 Honey from Create:** pipe `create:honey` into the keg -> mead ferments; pour a honey bottle out (option A)
-- [ ] **AL-07 Milk:** milk bucket into the keg, egg grog ferments; milk bottle pours out
-- [ ] **AL-08 Exact multiple rule:** 750 mB milk + cocoa fudge inputs (500 mB) -> doesn't run; 1000 mB -> runs twice
-- [ ] **AL-09 Temperature: ice block:** one ice block within 2 blocks -> Chilly; glittering grenadine runs, beer still runs (3 covers Chilly)
-- [ ] **AL-10 Temperature: Hot:** two lit campfires -> Hot; red rum runs, beer doesn't
+- [ ] **AL-07 Milk:** milk bucket into the keg, egg grog ferments; milk bottle pours out *2026-12-04 scratch server (r1204, SQ-W3G-05): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [x] **AL-08 Exact multiple rule:** 750 mB milk + cocoa fudge inputs (500 mB) -> doesn't run; 1000 mB -> runs twice *2026-12-04 scratch server PASSED (r1204, SQ-W3G-05).*
+- [x] **AL-09 Temperature: ice block:** one ice block within 2 blocks -> Chilly; glittering grenadine runs, beer still runs (3 covers Chilly) *2026-12-04 scratch server PASSED (r1204, SQ-W3G-05).*
+- [x] **AL-10 Temperature: Hot:** two lit campfires -> Hot; red rum runs, beer doesn't *2026-12-04 scratch server PASSED (r1204, SQ-W3G-05).*
 - [ ] **AL-11 Heating Cask / Ice Crate:** each counts as a source; water bucket on the cask vents steam and empties the bucket
-- [ ] **AL-12 Blaze Burner rule:** an empty Blaze Burner next to the keg adds no heat; a fed one does
+- [x] **AL-12 Blaze Burner rule:** an empty Blaze Burner next to the keg adds no heat; a fed one does *2026-12-04 scratch server PASSED (r1204, SQ-W2G-06).*
 - [ ] **AL-13 Keg item keeps tank:** break a keg with 500 mB beer -> item tooltip shows it; place -> still there
-- [ ] **AL-14 Progress decay:** remove an ingredient mid-ferment -> progress falls 20 per tick
+- [x] **AL-14 Progress decay:** remove an ingredient mid-ferment -> progress falls 20 per tick *2026-12-04 scratch server PASSED (r1204, SQ-W3G-05).*
 - [ ] **AL-15 Cheese pour:** 1000 mB flaxen cheese + honeycomb -> unripe wheel; can't pour it back; ripens over time
 - [ ] **AL-16 Dread Nog:** poison potion (any of 3) + spider eye + turtle egg + egg grog at Cold -> dread nog; glass bottle comes back
-- [ ] **AL-17 Kombucha:** green tea fluid via Create emptying -> kombucha ferments
-- [ ] **AL-18 Tipsy stacking:** beer twice -> Tipsy II, durations added
+- [x] **AL-17 Kombucha:** green tea fluid via Create emptying -> kombucha ferments *2026-12-04 scratch server PASSED (r1204, SQ-W3G-05).*
+- [x] **AL-18 Tipsy stacking:** beer twice -> Tipsy II, durations added *2026-12-04 scratch server PASSED (r1204, SQ-W2G-07).*
 - [ ] **AL-67 JEI fill (10.3):** empty keg at the right temperature, the ingredients and enough filled containers (e.g. water bottles or a water bucket) in the inventory, click [+] -> ingredients in the grid, the tank holds exactly one set, the empty containers are back in the inventory
 - [ ] **AL-68 JEI shift (10.3):** shift-click [+] -> as many sets as the items and fluid allow, the tank a whole multiple of the recipe's amount
 - [ ] **AL-69 JEI empty (10.3):** keg holding beer, a recipe on milk, empty tankards in the inventory -> the beer goes into tankards, then the milk goes in; without enough tankards the button says "Can't Empty Keg" and nothing moves
 - [ ] **AL-70 JEI errors (10.3):** wrong temperature -> "Incorrect Temperature"; no fluid containers -> the fluid slot shows red; a full inventory -> "inventory full"
 - [ ] **AL-71 Intoxicated wobble (10.4):** with AppleSkin, Intoxicated and holding food -> the saturation / food preview icons wobble; `intoxicationFoodOverlay = false` -> they don't
 - [ ] **AL-72 Tipsy drift (10.4):** Tipsy V or higher, stand still -> the view slides slightly as it spins; Distortion Effects 0 -> no spin and no drift
-- [ ] **AL-73 Lit only (10.13):** keg next to an unlit furnace -> normal; light it -> warm; same with a Decorative Blocks brazier and a bonfire on firewood
+- [x] **AL-73 Lit only (10.13):** keg next to an unlit furnace -> normal; light it -> warm; same with a Decorative Blocks brazier and a bonfire on firewood *2026-12-04 scratch server PASSED (r1204, SQ-W2G-06).*
 - [ ] **AL-74 Machines running (10.13):** keg within 2 blocks of an IE coke oven's center block -> normal while idle, warm while it cooks; IE furnace heater only while powered and heating; PneumaticCraft air compressor only while burning fuel
 - [ ] **AL-75 Fueled blaze (10.13):** keg beside a blaze burner with no fuel -> normal; feed it -> warm; liquid blaze burner the same; blaze enchanter warm only with experience in its tank
 - [ ] **AL-76 Cold blocks (10.13):** a temperate-biome keg ringed by snow blocks, thin ice, powder snow, permafrost or cryosol -> chilly/cold; a lit furnace beside them cancels one
 - [ ] **AL-77 Tooltips (10.13, split 10.18):** furnace, brazier, blaze burner, campfire -> "Heats the surrounding environment" with "Useful for keg brewing and wine casking" on the next line; snow block, ice, permafrost -> "Cools the surrounding environment" and the same second line; keg -> "Sensitive to hot and cold blocks in the environment"; an FD cooking pot on a lit furnace still doesn't cook
 - [ ] **AL-78 Tankard slot icon (10.16):** open an empty keg -> the container slot shows the gray tankard outline, not black and purple
-- [ ] **AL-79 Leftover slot (10.16):** ferment a recipe with a honey bottle ingredient -> the glass bottle lands in the new slot right of the output, nothing pops out; it can't be placed into; shift-click moves it to the inventory
+- [x] **AL-79 Leftover slot (10.16):** ferment a recipe with a honey bottle ingredient -> the glass bottle lands in the new slot right of the output, nothing pops out; it can't be placed into; shift-click moves it to the inventory *2026-12-04 scratch server PASSED (r1204, SQ-OM-01).*
 - [ ] **AL-80 Leftovers overflow and stall (10.16):** with the leftover slot full of glass bottles (64) -> the next bottle goes to the empty-container slot under the fluid slot; with that slot holding buckets instead (empty milk buckets through the fluid slot first) the next honey-bottle batch waits at 0 progress and resumes once the bottles are taken out; `stallWhenFull = false` -> it ferments and throws the bottle
 - [ ] **AL-81 Old keg loads (10.16):** *Logic: scratch server PASSED 2026-10-22 (SQ-OM-01).* a keg placed with `-02` holding ingredients, a tankard and a drink keeps all of them after the `-03` install
 - [ ] **AL-82 Slot rules (10.16):** *Logic: scratch server PASSED 2026-10-22 (SQ-OM-01).* dirt won't go in the ingredient grid or the container slot by hand or shift-click; a tankard goes in the container slot; a honey bottle goes in the fluid slot by shift-click
 - [ ] **AL-83 Input from every face (10.16):** *Logic: scratch server PASSED 2026-10-22 (SQ-OM-01).* hoppers into the side and the bottom feed wheat to the grid, tankards to the container slot and honey bottles to the fluid slot; a hopper on top still feeds the grid
 - [ ] **AL-84 Leftovers by hopper (10.16):** *Logic: scratch server PASSED 2026-10-22 (SQ-OM-01).* a hopper under the keg pulls finished items, empty bottles from the fluid slot and the leftover slot
-- [ ] **AL-85 Drink food values (11):** *Logic: scratch server PASSED 2026-10-22 (SQ-OM-04).* hover Beer, Red Wine, the Bellini and Bottle of Wodka -> AppleSkin shows half a rotten (green) shank and no saturation; drink one at full hunger -> it can be drunk, hunger goes up by half a shank, saturation doesn't
+- [ ] **AL-85 Drink food values (11):** *Rewritten 2026-12-26.* hover Beer, Red Wine, the Bellini and Bottle of Wodka -> no food icons; hover Egg Grog and Dread Nog -> 2 plain shanks, no saturation; drink a beer at full hunger -> it can be drunk, hunger and saturation do not change
 - [ ] **AL-86 Intoxication everywhere (11):** *Server half: scratch server PASSED 2026-10-22 (SQ-OM-04).* drink Red Wine, the Bellini and Bottle of Wodka (one at a time, after milk) -> the hunger bar turns Intoxicated for 1:30, no Intoxication icon or particles; eat bread -> hunger fills, saturation doesn't
 - [ ] **AL-87 Nausea (11):** *Server half: scratch server PASSED 2026-10-22 (SQ-OM-04).* Red Wine -> Nausea 0:05; Jellie Wine and Mojang Noir -> 0:10; the Bellini -> one Nausea 0:05 (not two); Beer -> no Nausea; Bottle of Wodka -> its own Nausea 1:00 only
 - [ ] **AL-88 Tooltip name (11):** Beer, Vodka, the Bellini, Bottle of Wodka and a wine show Quark's gray saturation word as "Intoxicating Drink" (not "Disgusting Snack"); rotten flesh still says "Disgusting Snack"; the effect lines read "Intoxication (m:ss)"; a wine lists its own effect, then Intoxication and Nausea; `[alcohol] quarkLine = false` brings "Disgusting Snack" back
 - [ ] **AL-89 Wine still a wine (11):** drink a wine in survival -> its own effect (aged level and duration), the empty wine bottle back; in creative the bottle stays; sneak-place still works; Apple Cider from Farmer's Delight unchanged (no rotten shank)
 - [ ] **AL-90 Log (11):** *Server half: scratch server PASSED 2026-10-22 (SQ-OM-00, 44 of 44 drinks).* after the restart `logs/latest.log` has `[alcohol] food values set on 44 of 44 drinks` and no `[alcohol]` warnings
-- [ ] **AL-91 Coaster takes modeled items only (12):** *Logic: scratch server PASSED 2026-10-22 (SQ-OM-02).* right-click an empty coaster with a Vinery wine, a Farmer's Respite tea and a stone block -> none goes on; with a beer, an apple and FD hot cocoa -> each goes on with its own model; `[coaster] taggedItemsOnly = false` in `brewinandchewin-common.toml` -> the wine goes on again, drawn flat
+- [ ] **AL-91 Coaster takes modeled items only (12):** *Logic: scratch server PASSED 2026-10-22 (SQ-OM-02).* right-click an empty coaster with a Vinery wine (all 26 wines and ciders are in `#brewinandchewin:placeable_on_coaster`), a beer, an apple, FD hot cocoa and a Farmer's Respite tea (owner, 2026-12-16) -> each goes on with its own bottle or item model; with a stone block and a stick -> neither goes on; `[coaster] taggedItemsOnly = false` in `brewinandchewin-common.toml` -> the stick goes on too, drawn flat
 - [ ] **AL-92 Display Delight foods on a coaster (12):** put a Hamburger, Bacon and Eggs, a Cake Slice and a Corn Delight Taco on one coaster (plain right-click) -> each drawn with its Display Delight model, about bowl size, none of them a flat item, none sticking far past the tray
-- [ ] **AL-93 Tooltip follows the tag (12):** "Placeable on a coaster" on the Hamburger and on a beer, not on a Vinery wine or a Farmer's Respite tea
-- [ ] **AL-94 WTHIT on a coaster (12):** look at a coaster with beer, beer, apple -> body "Coaster: 3 / 4", "2x Beer", "Apple"; sneak-right-click with an empty hand (coaster put away) -> "Coaster: 3 / 4 (put away)"; an empty coaster -> "Coaster: 0 / 4"; `[coaster] wthit = false` in `creativeengineering-common.toml` -> no lines
-- [ ] **AL-95 Old coaster contents (12):** a coaster that already held a Vinery wine before the change keeps it, draws it flat, and gives it back on a right-click
-- [ ] **AL-96 Coaster log (12):** after the restart no "Failed to get model" or "coaster model JSON" errors from Brewin' in `logs/latest.log`
+- [ ] **AL-93 Tooltip follows the tag (12):** "Placeable on a coaster" on a beer, a Vinery wine (owner, 2026-12-05) and Hot Cocoa; not on a stone block, nor on foods with only a Display Delight model such as the Hamburger and the Farmer's Respite teas (owner, 2026-12-24, brewin-port #9; replaces the 2026-12-16 ruling for teas)
+- [ ] **AL-94 WTHIT on a coaster (12):** look at a coaster with beer, beer, apple -> body "Coaster: 3 / 4", "2x Beer", "Apple"; a coaster put away before 2026-12-11 (`/setblock ... coaster[invisible=true]`; a sneak-click takes every item now, PL-17) -> "Coaster: 3 / 4 (put away)"; an empty coaster -> "Coaster: 0 / 4"; `[coaster] wthit = false` in `creativeengineering-common.toml` -> no lines
+- [ ] **AL-95 Old coaster contents (12):** a coaster that already held a Vinery wine before the change keeps it, draws it with its bottle model (AL-91; corrected 2026-12-24, was "draws it flat"), and gives it back on a right-click
+- [ ] **AL-96 Coaster log (12):** after the restart no "Failed to get model" or "coaster model JSON" errors from Brewin' in `logs/latest.log` *2026-12-04 scratch server (r1204, SQ-W4D-06): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **VB-64 Banner recipe (10.5):** any banner over a nether star, ringed by Jellie, Mojang Noir, Aegis, Apple, Cristel, Lilitu and Chenet wine (any age) -> one Vinery banner; JEI shows the recipe
 - [ ] **VB-65 Stem WTHIT (10.6):** look at a planted grapevine stem -> "Growing: <grape>" plus the growth line; when ripe "Ripe: ready to pick"; a fresh red/white stem shows "Grapevine leaves still to grow" until its leaves appear; an empty lattice -> "Nothing planted"
-- [ ] **AL-19 No nausea / poison:** Tipsy X -> no nausea, no poison, no drift, natural regen works
+- [x] **AL-19 No nausea / poison:** Tipsy X -> no nausea, no poison, no drift, natural regen works *2026-12-04 scratch server PASSED (r1204, SQ-W2G-07).*
 - [ ] **AL-20 Numbed hearts:** take damage while Tipsy -> hearts shown numbed, damage lands later as cardiac arrest (ignores armor)
 - [ ] **AL-21 Camera spin and mouse sway:** visible from Tipsy I, stronger at higher levels
 - [ ] **AL-22 Chat scramble, on:** player A Tipsy IV chats -> player B (scrambleChat on) sees scrambled text; server log shows the original
@@ -732,21 +699,21 @@ temperature 3, 9600 ticks. The recipe is only active when Farmer's Respite is lo
 - [ ] **AL-25 /msg scramble:** same as AL-22 through `/msg`
 - [ ] **AL-26 Sign and name-tag scramble:** at Tipsy IV, nearby signs and name tags scramble for the tipsy player only
 - [ ] **AL-27 Milk bottle priority:** Tipsy + Speed, drink an FD milk bottle -> Speed goes first
-- [ ] **AL-28 Intoxication:** drink, then eat bread -> hunger fills, saturation doesn't; AppleSkin overlay shows it
-- [ ] **AL-29 Undead immune:** splash or give a zombie Intoxication -> doesn't apply
+- [x] **AL-28 Intoxication:** drink, then eat bread -> hunger fills, saturation doesn't; AppleSkin overlay shows it *2026-12-04 scratch server PASSED (r1204, SQ-W3G-06).*
+- [x] **AL-29 Undead immune:** splash or give a zombie Intoxication -> doesn't apply *2026-12-04 scratch server PASSED (r1204, SQ-W2G-07).*
 - [ ] **AL-30 Raging stacks:** Bloody Mary, hit a mob at full charge 4 times -> attack speed up, stage particles change, stacks fall off over time
-- [ ] **AL-31 Sweet Heart:** with saturation and missing health -> heals 1 HP per second, saturation goes down
+- [x] **AL-31 Sweet Heart:** with saturation and missing health -> heals 1 HP per second, saturation goes down *2026-12-04 scratch server PASSED (r1204, SQ-W3G-06).*
 - [ ] **AL-32 Jams:** craft each in the cooking pot, eat -> bottle back, honey sound
 - [ ] **AL-33 Coaster:** place up to 4 tankards on one coaster, rotate, take back
 - [ ] **AL-34 Knife slicing:** break a pizza with a knife -> slices
 - [ ] ~~**AL-35 Old world: coaster and pierogi:**~~ retired 2026-10-27 (old-world conversion removed, pack_hygiene.md finding 9). a 2.0 world with an item coaster and scarlet pierogies -> coaster block holds its item, pierogi item present
 - [ ] ~~**AL-36 Old world: keg:**~~ retired 2026-10-27 (old-world conversion removed, pack_hygiene.md finding 9). a 2.0 keg holding 3 beers -> 750 mB beer in the tank
-- [ ] **AL-37 CCK mixin:** boot log shows only the CCK warning, no crash
+- [ ] **AL-37 CCK mixin:** boot log shows only the CCK warning, no crash *2026-12-04 scratch server (r1204, SQ-W3D-13): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **AL-38 JEI:** Fermenting page shows ferment + pour; Cheese aging page; transfer button fills the keg
 - [ ] ~~**AL-39 Satisfaction remap:**~~ retired 2026-10-27 (old-world conversion removed, pack_hygiene.md finding 9). a 2.0 save with Satisfaction running -> loads with Nourishment, no error
 - [ ] **AL-40 Dedicated server:** boots with the port, client joins, no RecipeBookType or registry desync kick
-- [ ] **AL-41 Heat / cold tags:** after the 2.7 additions, `/dumptags` lists them; a lit furnace or bonfire next to a keg reads Warm, an unlit furnace doesn't count, a polished packed ice block reads Chilly, a snow layer doesn't count
-- [ ] **AL-42 Boot log:** client and server boot with the port; no mixin apply errors (including CCK's keg mixin), no recipe parse errors for `brewinandchewin:`
+- [ ] **AL-41 Heat / cold tags:** after the 2.7 additions, `/dumptags` lists them; a lit furnace or bonfire next to a keg in a comfortable place (e.g. temperate spring) reads Warm, an unlit furnace doesn't count, a polished packed ice block or a snow layer reads Chilly (snow layers are in the cold tag since 2026-10-19, 10.13; owner, 2026-12-23)
+- [ ] **AL-42 Boot log:** client and server boot with the port; no mixin apply errors (including CCK's keg mixin), no recipe parse errors for `brewinandchewin:` *2026-12-04 scratch server (r1204, SQ-W3D-13): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **AL-43 Recipe book:** in the keg, clicking a beer recipe places wheat, seeds and mushroom; the ghost shows the water gauge and the Normal bar
 - [ ] **AL-44 JEI transfer:** the `+` button on a Fermenting page moves the items into the keg's four slots; the fluid slot doesn't block it
 - [ ] **AL-45 Numbed hearts HUD:** at Tipsy III, take 6 damage -> 3 hearts show the numbed sprite, flicker in the last 4 s, then cardiac arrest lands; same with absorption hearts
@@ -760,14 +727,14 @@ temperature 3, 9600 ticks. The recipe is only active when Farmer's Respite is lo
 - [ ] **AL-53 Keg fluid slot (8.4):** water bucket in the fluid slot -> tank +1000 mB, empty bucket in the slot below, output slot untouched; 4 milk bottles -> 1000 mB and 4 bottles below
 - [ ] **AL-54 Keg hoppers (8.4):** side hopper with water buckets and tankards -> buckets to the fluid slot, tankards to the container slot; a hopper below takes the drinks and the empty buckets
 - [ ] **AL-55 No missing texture (8.4):** with only the port in `mods/`, open the keg GUI, its recipe book and the JEI Fermenting page -> no black and purple anywhere
-- [ ] **AL-56 Jams gone (8.5):** JEI search "jam", "marmalade", "jelly" -> only Fruits Delight's; `chef_of_the_ages` can still be earned
-- [ ] **AL-57 Fermenting changes (8.6):** JEI shows the new inputs for flaxen cheese, pale jane (any bark), beer, mead, bloody mary, rice wine and steel toe stout (any metal dust), and not the 4.5.0 ones; one batch of each ferments
-- [ ] **AL-58 Steel Toe Stout (8.6):** drink one -> Resistance II for 90 s
-- [ ] **AL-59 Pierogi (8.6):** JEI lists one scarlet pierogi recipe (cooking pot, beetroot) and no `creativeengineering:` pierogi recipes
+- [ ] **AL-56 Jams gone (8.5):** JEI search "jam", "marmalade", "jelly" -> only Fruits Delight's; `chef_of_the_ages` can still be earned *2026-12-04 scratch server (r1204, SQ-W3D-09): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [ ] **AL-57 Fermenting changes (8.6):** JEI shows the new inputs for flaxen cheese, pale jane (any bark), beer, mead, bloody mary, rice wine and steel toe stout (any metal dust), and not the 4.5.0 ones; one batch of each ferments *2026-12-04 scratch server (r1204, SQ-W3D-09): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [x] **AL-58 Steel Toe Stout (8.6):** drink one -> Resistance II for 90 s *2026-12-04 scratch server PASSED (r1204, SQ-W2G-07).*
+- [x] **AL-59 Pierogi (8.6):** JEI lists one scarlet pierogi recipe (cooking pot, beetroot) and no `creativeengineering:` pierogi recipes *2026-12-04 scratch server PASSED (r1204, SQ-W3D-09).*
 - [ ] **AL-60 Pizza (8.6):** crafts with 1 dough on the bottom row; the 3-wheat shape is gone
-- [ ] **AL-61 Ham and cheese (8.6):** each of the four variants in the 8.6 table crafts with the listed count; bread slices work where listed
+- [x] **AL-61 Ham and cheese (8.6):** each of the four variants in the 8.6 table crafts with the listed count; bread slices work where listed *2026-12-04 scratch server PASSED (r1204, SQ-W3D-09).*
 - [ ] **AL-62 Quiche (8.6):** mushroom quiche crafts with a whole cabbage; both sequenced assemblies run on a Create line
-- [ ] **AL-63 Spout and drain (8.7):** spout 250 mB of beer into a tankard -> beer; drain a beer -> tankard + 250 mB; no spout or drain recipe for the cheese fluids
+- [ ] **AL-63 Spout and drain (8.7):** spout 250 mB of beer into a tankard -> beer; drain a beer -> tankard + 250 mB; no spout or drain recipe for the cheese fluids *2026-12-04 scratch server (r1204, SQ-W3D-09): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **AL-64 Keg pipe rule (8.7):** a pump on a fermenting keg takes nothing; after the drink is done it pumps the drink out; piping lava in is refused; the keg tooltip shows the idle-only line; with `pipeDrainOnlyWhenIdle = false` the pump drains mid-ferment and the line is gone
 - [ ] ~~**AL-65 Mead merge:**~~ retired 2026-10-18 (no conversions); Vinery mead removal is VB-54
 
@@ -812,6 +779,9 @@ rebuild, then the pack changes (8.3, 8.6, 8.7) in one KubeJS pass.
   - Use the same callback for the keg screen's tank tooltip (`KegScreen` / `KegTooltip`) and the keg item's tooltip,
     so all three places agree.
   - Cheese fluids get no effect lines.
+- **One list (2026-12-24, CQ-AL-02):** Creative Engineering later put a drink fluid's effects under its name in every JEI fluid
+  hover, so the result tank showed them twice. `BoozeItem.mergeFluidEffectLines` now colors a line that is there and adds only a
+  missing one.
 - **Test:** AL-49.
 - **Outcome:** `BoozeItem.addFluidEffectLines(fluid, tooltip)` finds the drink by its fluid (every `BoozeItem` knows
   its fluid) and adds the same lines as the tankard. Used by the JEI result tank (visible-tank mode only; with
@@ -833,7 +803,9 @@ Lines go in [../kubejs/client_scripts/tooltips.js](../kubejs/client_scripts/tool
   - About 110 items have their own coaster model in the port's `assets/brewinandchewin/brewinandchewin/coaster/`.
     These are vanilla foods, Farmer's Delight meals and drinks, and every Brewin drink. Anything else is drawn as a
     plain item.
-  - So it works with other mods' items (Vinery wines, Farmer's Respite teas), but only the modeled ones look placed.
+  - Superseded by 12 (`brewin-port #1`): the coaster takes only items in `#brewinandchewin:placeable_on_coaster`, which has
+    all 26 Vinery wines and ciders (drawn with their bottle model) and the modeled foods; Farmer's Respite teas and
+    stone are refused.
 - **Display Delight overlap.** A plain right-click on a coaster always goes to the coaster: the block's own use runs
   before the held item's. A **sneak** right-click with something in hand skips the block, so a Display Delight food
   (which places on sneak) would try to put a plate on top of the coaster. Vinery bottles place on a plain click
@@ -900,7 +872,7 @@ Lines go in [../kubejs/client_scripts/tooltips.js](../kubejs/client_scripts/tool
   - Worlds opened with today's test jar get the missing-registry prompt once. That's fine for test worlds.
   - **Alternative:** keep them registered, then hide them and remove their recipes in KubeJS. Only worth it if a
     world you care about already has them.
-- **Pickled pickles:** no change, as you said. Revisit with the veggie / vintage delight ports (cooking.md (the cooking plans, folded into [todo/TODO.md](todo/TODO.md) and removed 2026-10-19)).
+- **Pickled pickles:** no change, as you said. Revisit with the veggie / vintage delight ports (cooking.md (the cooking plans, folded into [todo/TODO.md](todo/todo.csv) and removed 2026-10-19)).
 - **Test:** AL-56.
 - **Outcome:** done as planned (items, foods, `JamJarItem`, files, lang keys and the advancement criteria). Worlds
   opened with the `-01` jar show the missing-registry prompt once.
@@ -927,7 +899,7 @@ Lines go in [../kubejs/client_scripts/tooltips.js](../kubejs/client_scripts/tool
 | Rice Wine (`fermenting/rice_wine_from_water`) | rice, brown mushroom | rice x2, brown mushroom |
 | Steel Toe Stout (`fermenting/steel_toe_stout_from_strongroot_ale`) | iron ingot, crimson fungus, nether wart, wheat | iron ingot -> any metal dust, wheat -> blaze powder. New tag `creativeengineering:metal_dusts` through `global.tags`: the IE dusts plus the pack's grits (the `i.dust_<metal>` keys), as `i.metal_dust`. `forge:dusts` is too wide: it holds redstone, glowstone and salt |
 | Steel Toe Stout effect (port, `BnCFoods.STEEL_TOE_STOUT`) | Resistance I, 60 s | Resistance II, 90 s (Q5). It's code, not data, so it goes in the port and in 3.2's list of deviations |
-| Pizza (`pizza`) | pattern `f / ptp / www` | `f / ptp / " d "`: 3 wheat -> 1 `i.dough`. cooking.md (the cooking plans, folded into [todo/TODO.md](todo/TODO.md) and removed 2026-10-19) plans more dough and 8 slices later |
+| Pizza (`pizza`) | pattern `f / ptp / www` | `f / ptp / " d "`: 3 wheat -> 1 `i.dough`. cooking.md (the cooking plans, folded into [todo/TODO.md](todo/todo.csv) and removed 2026-10-19) plans more dough and 8 slices later |
 | Ham and Cheese Sandwich (`ham_and_cheese_sandwich`) | 2 bread, smoked ham, flaxen wedge -> 2 | See below |
 | Quiche (`quiche_from_bacon`, `quiche_from_mushroom`) | shaped, mushroom one uses `cabbage_leaf` | Mushroom quiche takes `cabbage_leaf` or `i.cabbage` (whole). Add sequenced assembly, below |
 
@@ -955,7 +927,7 @@ The quiche steps:
 - Deploy 2 eggs, a cheese wedge, cabbage or a cabbage leaf, then bacon or mushrooms.
 - Result: 1 quiche.
 
-This also ticks the "quiche: sequenced assembly" item in cooking.md (the cooking plans, folded into [todo/TODO.md](todo/TODO.md) and removed 2026-10-19).
+This also ticks the "quiche: sequenced assembly" item in cooking.md (the cooking plans, folded into [todo/TODO.md](todo/todo.csv) and removed 2026-10-19).
 
 - **Tests:** AL-57 to AL-62.
 - **Outcome:**
@@ -1011,7 +983,7 @@ This also ticks the "quiche: sequenced assembly" item in cooking.md (the cooking
 | Q1 | The black and purple texture: which screen is "plating"? The keg GUI, the JEI Fermenting page (the pouring row), or the recipe book? | ANSWERED 2026-10-19: the keg GUI's tankard slot icon; fixed in `-03` (10.16) |
 | Q2 | Keg fluid slot: two slots (in / empty out, 2.0 style) or one slot where the empty container stays put? | BUILT with the default: two slots |
 | Q3 | "Placeable on a coaster": items with a coaster model plus wines and juices, or every item? | BUILT with the default: modeled items plus Vinery and Farmer's Respite drinks |
-| Q4 | Pierogi: drop both pack recipes, including the heatless shapeless one? cooking.md (the cooking plans, folded into [todo/TODO.md](todo/TODO.md) and removed 2026-10-19) likes heatless shapeless meals | BUILT with the default: both dropped |
+| Q4 | Pierogi: drop both pack recipes, including the heatless shapeless one? cooking.md (the cooking plans, folded into [todo/TODO.md](todo/todo.csv) and removed 2026-10-19) likes heatless shapeless meals | BUILT with the default: both dropped |
 | Q5 | Steel Toe Stout boost size | BUILT with the default: Resistance II, 90 s |
 | Q6 | Ham and cheese | DECIDED 2026-10-18: as in the 8.6 table |
 | Q7 | Keg pipe rule | DECIDED 2026-10-18: drain only while idle, as a setting (on by default), with a tooltip line (8.7) |
@@ -1050,7 +1022,7 @@ This also ticks the "quiche: sequenced assembly" item in cooking.md (the cooking
   the tank (`KegTransfer`), Intoxicated AppleSkin wobble and Tipsy camera drift, D3 decided. AL-67 to AL-72 added.
 - 2026-10-18 evening: `-02` installed in `mods/` (replacing `-01`) and `server_mods/` regenerated. `item_dict.js` checked
   against the registered items: every port item is mapped, the jams were already gone.
-- 2026-10-19: `-02` STAGED in pack 1.0.8 ([plan_1.0.8.md](plan_1.0.8.md) AL); its removals delete both `-01` and
+- 2026-10-19: `-02` STAGED in pack 1.0.8 ([plan_1.0.8.md](plans_archive/plan_1.0.8.md) AL); its removals delete both `-01` and
   `BrewinAndChewin-1.19-2.0.jar`. Found from the server's 1.0.7 debug log: FML had picked `-01` over the 2.0 jar
   ("selecting most recent based on version data"), so the live world has run the port since 1.0.7 and had the jams;
   1.0.8 removes them there. Next build bumped to `-03`.
@@ -1069,7 +1041,7 @@ This also ticks the "quiche: sequenced assembly" item in cooking.md (the cooking
   `jar_archive/`, not installed (the game was running). AL-85 to AL-90 added.
 - 2026-10-20: 12 built (`alcohol/brewinport #8`): coasters take only items with a coaster model, Display Delight foods
   get one, WTHIT lines. Brewin' `-03` and Creative Common 1.0.10 rebuilt into `build/libs/` and `jar_archive/`, not installed
-  (the game was running). AL-91 to AL-96 added; AL-52's Vinery wine half is superseded by AL-91.
+  (the game was running). AL-91 to AL-96 added; AL-52's "Vinery wine is refused" reading never held: wines are in the coaster tag and go on with their bottle model (AL-91).
 - 2026-10-20: WTHIT keg lines in the port (`integration/wthit/KegWthit`, its own `waila_plugins.json`,
   `KegBlockEntity#getFermentTime()`): temperature, "Fermenting: Beer 45%", "Beer: Must Be Cold". `-03` rebuilt and
   installed in `mods/` and `server_mods/`. Tests WL-29, WL-30 ([wthit_lines.md](wthit_lines.md) 2.8).
@@ -1371,6 +1343,20 @@ WTHIT shows `cold x2.0`, `cellar x2.0`, `cold cellar x4.0`.
   preheater; PneumaticCraft heat blocks (vortex tube, heat sinks...); Compressed Creativity heater; D&D furnace
   engine; Create boilers; Cooking for Blockheads oven (no block state at all, so it would count while idle). The
   CFB fridge (a 2.7 "maybe") is left out. Decorative ovens (Handcrafted, Fantasy Furniture) left out too: their `lit` is a toggle.
+- **Pack heat scale (since 2026-12-06, plan_cold_sweat.md 2.11):** with Creative Atmosphere's temperature on, the keg
+  reads the block heat (`BlockHeat.at`) instead of the count above. Since 2026-12-10 (row brewin-port #2) that scale's
+  default `[temperature.sources] blocks` ends with `#brewinandchewin:heat_sources=82.5` and
+  `#brewinandchewin:freeze_sources=17.5`, so every block of both tags still warms or chills a keg; the same running
+  gates (`lit` / `active` / `on` true, a `blaze` heater fueled) apply there. Vinery's wine storage reads the same scale
+  through `BnCHeatSources.climate` (step 1-2 cold, 4-5 warm).
+- **Sources beside are enough:** an outdoor heat source must read warm (owner, 2026-12-23). Outdoors at a
+  comfortable base (40 to 60) one open heat source within one block (corners included) reads at least Warm and one cold
+  source at least Chilly; at a chilly base (25 to 40) it takes two heat sources to read Warm (owner, 2026-12-24)
+  (`BlockHeat.kegAt`, `HeatRules.kegHeat`, headless CSW-H65). The pull alone left a lit furnace or magma block
+  (75) at Normal below 49.3, about half of all spring and autumn days. Outdoors, the keg's own contents no longer count
+  as a source (water in it cooled it by 2 to 5 points, enough to read Chilly in early spring). In a cold or freezing place (under 25) the pull alone
+  counts and one source gives Normal; it takes
+  more to reach Warm. Rooms (cellars) keep the room value.
 - **Wine storage (Vinery port, `WineYears.storageKind`):** a storage block is a *cellar* with no sky light and *cold*
   when `BnCHeatSources.isCold` says so: the keg's own count (5x5x5 sources, biome, dimension) at chilly or colder, found
   by reflection, so Vinery runs without Brewin. Bonuses multiply: cellar x2.0, cold x2.0, cold cellar x4.0. The kind
@@ -1437,7 +1423,7 @@ stays as it is.
 
 ### 10.15 Vinery tooltips, Stained Glass, wine box and flying placement (port + pack) (BUILT 2026-10-19; Stained Glass, wine box and flying TESTED 2026-10-20; tooltips reworded, 10.18)
 
-[TODO](todo/TODO.md) `alcohol/vineryport #16`, `#17`, `#18` (scratchpad 2026-10-19).
+[TODO](todo/todo.csv) `alcohol/vineryport #16`, `#17`, `#18` (scratchpad 2026-10-19).
 
 - **Wine size lines (port, `DrinkBlockItem.BottleSize.addSizeLines`):** under the effect line every wine says its size
   and how many stand in one placed block ("Small bottle: 3 per placed block"), then where it can be stored: small
@@ -1467,7 +1453,7 @@ stays as it is.
 
 ### 10.16 Keg fixes, leftover slot, slot rules, any-face input; compost and BlockRunner (port + pack) (BUILT 2026-10-19, scratch server PASSED 2026-10-22 (SQ-OM-01, SQ-OM-03), not tested in game)
 
-[TODO](todo/TODO.md) `alcohol/brewinport #4`, `#5`, `#6`, `#7`; `alcohol/vineryport #6`.
+[TODO](todo/todo.csv) `alcohol/brewinport #4`, `#5`, `#6`, `#7`; `alcohol/vineryport #6`.
 
 - **Tankard slot icon (port, Q1):** the black and purple square on the keg's container slot was
   `item/empty_container_slot_tankard`: the texture ships, but 1.19.2 has no `atlases/*.json`, so a slot icon must be
@@ -1507,12 +1493,14 @@ stays as it is.
 - **Vinery grass slab tint (pack, `alcohol/vineryport #6`):** the slab used the same grass color as grass blocks, but
   Rubidium blends the vanilla grass block's tint per vertex across its neighbors (biome blend above 0) and colors a
   modded block flat, one color per block, so the slab read a shade off. `blocktags.js` puts `vinery:grass_slab` in
-  Rubidium's `#c:blendable_blocks` (`b.t_blendable_blocks`), which opts it into the same blending.
+  Rubidium's `#c:blendable_blocks` (`b.t_blendable_blocks`), which opts it into the same blending. Quark's Greener Grass shifts
+  every tinted block not in its "Block List" (`config/quark-common.toml`), and that list names the grass block, so the
+  slab is in it too (2026-12-24: it had read duller and greyer than the grass beside it, CQ-VB-56).
 - **Tests:** AL-78 to AL-84.
 
 ### 10.17 Wine box looks in Strad's shape, Magnetic inverted, wine texture dump (port) (BUILT 2026-10-19; looks TESTED 2026-10-20, dump untested)
 
-[TODO](todo/TODO.md) `alcohol/vineryport #19`, `#20` (scratchpad 2026-10-19). Replaces 10.14's slim bottles.
+[TODO](todo/todo.csv) `alcohol/vineryport #19`, `#20` (scratchpad 2026-10-19). Replaces 10.14's slim bottles.
 
 - **Box shape (`forge.upstream.BottleLooks`, was `SlimBottles`):** the 10 mediums (every medium but Praetorian:
   Stal, Strad, Magnetic, Aegis, Eiswein, Creeper's Crush, Sun-kissed, Mellohi, Chenet, Apple Cider) lie in the wine box
@@ -1535,7 +1523,7 @@ stays as it is.
 
 ### 10.18 Test results 2026-10-20, recolour tweaks, rack names, climate line (Vinery + Brewin' ports)
 
-[TODO](todo/TODO.md) `alcohol/vineryport #16`, `#21`; `alcohol/brewinport #2` (scratchpad 2026-10-20). Your test
+[TODO](todo/todo.csv) `alcohol/vineryport #16`, `#21`; `alcohol/brewinport #2` (scratchpad 2026-10-20). Your test
 round on the local `-03` jars (10.15, 10.17 and the recolour tweaks below were all in it):
 
 | Result | What | Tests |
@@ -1567,7 +1555,7 @@ round on the local `-03` jars (10.15, 10.17 and the recolour tweaks below were a
 
 ### 10.19 Hopper jams on the press and the cask (port) (BUILT 2026-10-20, scratch server PASSED 2026-10-22 (SQ-OM-07), not tested in game)
 
-[TODO](todo/TODO.md) `alcohol/vineryport #7`, `alcohol/decisions #11`.
+[TODO](todo/todo.csv) `alcohol/vineryport #7`, `alcohol/decisions #11`.
 
 - **The 1.3.10 jams are already gone.** vinery.md 4 described 1.3.10: the press output and every barrel slot took any
   item. In the port each slot takes only what a recipe uses there (press alcohol_part_b.md 7.2; the cask's own 1.5.5 face rules) and
@@ -1604,13 +1592,16 @@ included; every drink gives half a shank of rotten hunger and no saturation and 
 without a Tipsy / drunk effect also give 5 s of Nausea (10 s for drinks made from other drinks); the tooltip line
 reads "Intoxicating Drink".
 
+- **Changed 2026-12-26 (`brewin-port #4`, owner):** alcoholic drinks fill nothing (0 hunger, no saturation, no food icons);
+  Egg Grog and Dread Nog fill 4 hunger, no saturation, with plain shanks: Raspberry Pie keeps AppleSkin's green shanks for
+  bad food only. "Half a rotten shank" in this section's title, text and older tests describes the 2026-10-20 build.
 - **Which drinks (44 when built; 51 since Hearth and Harvest D16, the chain's `[alcohol]` line reads 49 of 51 because Fruits Delight's Bellini and Engineer's Delight's Wodka are absent on it):** the 16 Brewin' drinks, the 26 Vinery wines and ciders, Fruits Delight's Bellini Cocktail and
   Engineer's Delight's Bottle of Wodka. Farmer's Delight / Farmer's Respite apple ciders are left out: they aren't
   alcoholic (no Intoxication, no Nausea, their food values unchanged).
 - **Food values ([alcohol_drinks.js](../kubejs/startup_scripts/cooking/alcohol_drinks.js), `global.alcohol`):**
-  hunger 1, saturation modifier 0, `alwaysEat`, the drink's own effects kept. AppleSkin draws a food's shanks rotten
-  when one of its food effects is harmful (`FoodHelper.isRotten`), and Intoxication is, so every drink shows half a
-  rotten shank. Built with vanilla's `FoodProperties.Builder` rather than KubeJS's `FoodBuilder`, whose `effect()`
+  hunger 0 (`ownHunger`: 4 for Egg Grog and Dread Nog), saturation modifier 0, `alwaysEat`, the drink's own effects
+  kept. AppleSkin draws a food's shanks rotten when one of its food effects is harmful (`FoodHelper.isRotten`), and
+  Intoxication is; Raspberry Pie's `AppleSkinTooltipRendererMixin` leaves a drink without saturation its plain shanks. Built with vanilla's `FoodProperties.Builder` rather than KubeJS's `FoodBuilder`, whose `effect()`
   can't make a hidden effect; the two-overload `effect(...)` call was checked in the pack's Rhino build with a mock
   class (the `MobEffectInstance` overload is picked).
 - **Intoxication:** Brewin's drinks keep theirs (90 to 210 s, hidden). The others get 90 s (Beer's), hidden the same
@@ -1632,7 +1623,9 @@ reads "Intoxicating Drink".
   and a lang override of any bucket renames every other food in it), so the listener runs after Quark's on
   `RenderTooltipEvent.GatherComponents` and swaps that word for "Intoxicating Drink" (gray, lang key
   `tooltip.creativeengineering.intoxicating_drink`) on any food whose effects hold Intoxication: the drink list in
-  `global.alcohol` stays the single source. The earlier KubeJS rename of the effect line (`alcohol_tooltip.js`,
+  `global.alcohol` stays the single source. Most drinks have no hunger since 2026-12-26 and Quark writes no word on
+  such food, so the listener then adds the line itself, under the name (found by CQ-AL-01 and CQ-HH-107, run r1226k).
+  The earlier KubeJS rename of the effect line (`alcohol_tooltip.js`,
   "Intoxicating Drink (m:ss)") is retired so the two lines don't repeat each other: the effect line reads
   "Intoxication (m:ss)" like every other food effect. Not renamed: the keg tank and JEI Fermenting tooltips (8.2),
   the effect itself (HUD, JEED).
@@ -1645,7 +1638,7 @@ reads "Intoxicating Drink".
 
 ### Planned from the scratchpad (2026-10-24)
 
-- [TODO](todo/TODO.md) `alcohol/pack #3` **Vintage brews.** The six Pickling Jar brews (Goblin's Piss, Berserker's Brew,
+- [TODO](todo/todo.csv) `alcohol/pack #3` **Vintage brews.** The six Pickling Jar brews (Goblin's Piss, Berserker's Brew,
   Brashing Tonic, Dragon's Belch, Frost Fermenta, Oily Oaf; [vintage_delight.md](vintage_delight.md) §2.7a) all carry
   vanilla effects in the NBT of a `minecraft:potion`. Plan: put them in their own category and redesign their effects and
   crafts. They are potions, not registered items, so they are outside the 44 drinks of this section. Open: what "own
@@ -1678,9 +1671,14 @@ Display Delight models to the coaster; add WTHIT info.
   In: the 56 Display Delight foods. This replaces the 8.3 allow-list (8.9 Q3).
   **Superseded 2026-10-29:** the generator now reads DD 1.7.0 multipart blockstates, Vinery wine bottles and
   Vintage mason jars, and borrows models for same-sprite drinks; the tag is 304. Current state: [kitchen.md](kitchen.md) 2.3.
+- **No Display Delight models, no mixing (owner, 2026-12-24; `brewin-port #9`, `#6`):** the generator writes no coaster
+  file for a food Display Delight links (`DISPLAY_DELIGHT` in the script turns them back on), so those foods leave the
+  coaster tag: 167 items. A coaster takes one kind of food or drink at a time, up to four of it; config
+  `[coaster] mixedItems` (default false) in the port's common config allows mixing again. A coaster that already holds a
+  mix or a Display Delight food keeps it; a food without a coaster file lies flat. Test CQ-PL-110.
 - **WTHIT (Creative Common `compat/WthitCoaster`, `waila_plugins.json`, needs `brewinandchewin`):** the header already shows
-  the top item (the coaster's clone stack). The body adds "Coaster: 3 / 4", with "(put away)" once a sneak-use took
-  the coaster itself back, and one line per item in the order they went on, repeats folded ("2x Beer"). It reads the
+  the top item (the coaster's clone stack). The body adds "Coaster: 3 / 4", with "(put away)" on an invisible
+  coaster (only from before 2026-12-11: a sneak-use takes the items now), and one line per item in the order they went on, repeats folded ("2x Beer"). It reads the
   client's synced slots through the block entity's `getItems()` by reflection, so Creative Common doesn't compile against the
   port. CEConfig `[coaster] wthit` (default true).
 - **Not done:** coaster models for the Vinery and Farmer's Respite drinks (they can't go on any more); a
@@ -1691,7 +1689,7 @@ Display Delight models to the coaster; add WTHIT info.
 
 User, 2026-10-20: wire up all of the Vinery village houses to spawn in their respective village, as often as the
 flower houses (without competing; boost if rarer than the average house type), blocks remapped to the port.
-Reverses alcohol_part_b.md 5 D8 (skipped 2026-10-19). [TODO](todo/TODO.md) `alcohol/vineryport #14`.
+Reverses alcohol_part_b.md 5 D8 (skipped 2026-10-19). [TODO](todo/todo.csv) `alcohol/vineryport #14`.
 
 - **Pieces (`forge/upstream/VillageHouses`):** the four 1.5.5 NBTs (alcohol_part_b.md 5 D8 table) are read from the donor jar like every
   other upstream file (ARR, nothing shipped: D13), their palettes rewritten in memory and served as

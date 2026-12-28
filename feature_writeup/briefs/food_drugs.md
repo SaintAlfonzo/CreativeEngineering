@@ -1,6 +1,6 @@
 # Brief: food / drugs
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# food`, Sub `drugs`; verified 2026-10-31 (line refs refreshed,
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# food`, Sub `drugs`; verified 2026-10-31 (line refs refreshed,
 `drugs #2` added). There is no feature writeup yet.
 Write one when building (suggested `feature_writeup/smoking.md`, test prefix `SM-`) and list it in
 [feature_writeup/README.md](../README.md). Source: the cooking plan tree, `drugs/smoking` (cooking.md, removed

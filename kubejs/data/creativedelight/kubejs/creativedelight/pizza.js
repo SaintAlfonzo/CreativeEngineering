@@ -28,14 +28,16 @@ ServerEvents.recipes(e => {
 
 		// Pizza assemblies (dishes/meals #5; owner ruling R26): Vintage Delight's three pizzas keep their shaped
 		// crafts and get one assembly on a dough, as the Supreme (brewinandchewin/recipes.js) and Vegan
-		// (veggiesdelight/recipes.js) pizzas: tomato sauce, the second dough, 3 cheese, then the toppings
+		// (veggiesdelight/recipes.js) pizzas. Each starts with the topping only it has, then tomato sauce, the second dough
+		// and the rest: Create picks the assembly by its first step alone (cooking-recipes #2, tools/assembly_clash.py)
 		if (global.CD.on('vintagedelight')) {
 			var F = global.CD.food(e)
-			var base = [i.tomato_sauce, i.any_dough, i.any_cheese, i.any_cheese, i.any_cheese]
-			F.assemble(i.any_dough, base, i.cheese_pizza)
-			F.assemble(i.any_dough, base.concat([[i.t_food_cooked_meat, i.t_food_cooked_fish]]), i.meat_pizza)
+			var base = [i.tomato_sauce, i.any_dough]
+			var cheese = [i.any_cheese, i.any_cheese, i.any_cheese]
+			F.assemble(i.any_dough, [i.any_cheese].concat(base, [i.any_cheese, i.any_cheese]), i.cheese_pizza)
+			F.assemble(i.any_dough, [[i.t_food_cooked_meat, i.t_food_cooked_fish]].concat(base, cheese), i.meat_pizza)
 			if (global.has('fruitsdelight')) {
-				F.assemble(i.any_dough, base.concat([i.pineapple_slice, i.cooked_bacon, i.pineapple_slice]), i.tropical_pizza)
+				F.assemble(i.any_dough, [i.pineapple_slice].concat(base, cheese, [i.cooked_bacon, i.pineapple_slice]), i.tropical_pizza)
 			}
 		}
 	})

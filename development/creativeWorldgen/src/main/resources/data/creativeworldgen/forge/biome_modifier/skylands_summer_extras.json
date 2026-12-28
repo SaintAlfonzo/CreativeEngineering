@@ -1,0 +1,13 @@
+{
+  "type": "forge:remove_features",
+  "biomes": [
+    "terralith:skylands_summer"
+  ],
+  "features": [
+    "terralith:skylands/summer/cactus",
+    "terralith:skylands/summer/glowberries"
+  ],
+  "steps": [
+    "vegetal_decoration"
+  ]
+}

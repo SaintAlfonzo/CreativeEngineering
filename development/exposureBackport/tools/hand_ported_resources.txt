@@ -1,0 +1,18 @@
+# Resource files tools/port_data.py must never overwrite: changed by hand for this port.
+# Paths relative to the resources root. The Expanded filter chests also give the Bumpy Filter (its trial chamber chest is not in 1.19.2).
+data/exposure_expanded/loot_tables/chests/abandoned_mineshaft.json
+data/exposure_expanded/loot_tables/chests/ancient_city.json
+data/exposure_expanded/loot_tables/chests/bastion_other.json
+data/exposure_expanded/loot_tables/chests/buried_treasure.json
+data/exposure_expanded/loot_tables/chests/desert_pyramid.json
+data/exposure_expanded/loot_tables/chests/end_city_treasure.json
+data/exposure_expanded/loot_tables/chests/igloo_chest.json
+data/exposure_expanded/loot_tables/chests/jungle_temple.json
+data/exposure_expanded/loot_tables/chests/nether_bridge.json
+data/exposure_expanded/loot_tables/chests/pillager_outpost.json
+data/exposure_expanded/loot_tables/chests/ruined_portal.json
+data/exposure_expanded/loot_tables/chests/shipwreck_supply.json
+data/exposure_expanded/loot_tables/chests/simple_dungeon.json
+data/exposure_expanded/loot_tables/chests/underwater_ruin_small.json
+data/exposure_expanded/loot_tables/chests/village_temple.json
+data/exposure_expanded/loot_tables/chests/woodland_mansion.json

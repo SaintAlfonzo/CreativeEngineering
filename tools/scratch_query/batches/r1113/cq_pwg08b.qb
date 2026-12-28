@@ -1,6 +1,8 @@
 # r1113 CQ-PWG-08 creative tab check (follows cq_pwg08.qb; the scratch player was in survival)
 pace 2
 ## CQ-PWG-08c | creative inventory pages, Power Grid tab
+@family client/world/tech
+@feature power_grid
 > gamemode creative
 sleep 2
 key e

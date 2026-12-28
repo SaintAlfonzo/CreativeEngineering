@@ -5,6 +5,8 @@
 pace 1
 
 ## SQ-CIF-04 | Common + Compat boot: no Compat class missing in Common
+@family server/load/pack
+@feature creative_split
 bootexpect Done \(
 bootreject NoClassDefFoundError|ClassNotFoundException|Mixin apply failed|InvalidMixinException
 shell ls mods

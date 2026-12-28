@@ -1,0 +1,8 @@
+{
+	"variants": {
+		"facing=north": { "model": "creativeatmosphere:block/thermometer" },
+		"facing=east": { "model": "creativeatmosphere:block/thermometer", "y": 90 },
+		"facing=south": { "model": "creativeatmosphere:block/thermometer", "y": 180 },
+		"facing=west": { "model": "creativeatmosphere:block/thermometer", "y": 270 }
+	}
+}

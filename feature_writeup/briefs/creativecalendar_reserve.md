@@ -1,6 +1,6 @@
 # creativecalendar / reserve: implementation brief
 
-Written 2026-10-31 from [TODO](../todo/TODO.md) `# Creative Calendar`, Sub `reserve` (row 1 open). Feature writeup:
+Written 2026-10-31 from [TODO](../todo/todo.csv) `# Creative Calendar`, Sub `reserve` (row 1 open). Feature writeup:
 [creative_calendar.md](../creative_calendar.md) (no test prefix yet; the row's Tests cell is `none`). The systems
 themselves: [time.md](../time.md), [weather.md](../weather.md), [weather_by_biome.md](../weather_by_biome.md),
 [crops.md](../crops.md) 2.12.1.

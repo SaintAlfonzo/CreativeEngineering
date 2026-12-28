@@ -1,0 +1,2 @@
+tools/scratch_query/batches/r1219ff/client.qb CQ-MG-20,CQ-CM-33
+tools/scratch_query/batches/r1219ff/client.qb CQ-POT-02

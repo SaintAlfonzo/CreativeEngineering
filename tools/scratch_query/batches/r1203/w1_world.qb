@@ -1,0 +1,157 @@
+# Scratch run r1203, wave W1: tests that need a fresh normal world (row writer, 2026-12-03).
+
+@@section 1
+@@title W1 normal world: Snow! Real Magic snowfall, ancient corpses (r1203)
+@@family server/worldgen/weather
+@@feature snow_real_magic
+@@date 2026-12-03
+@@phase worldgen
+@@jars creativecompat creativeloot
+
+## SQ-SRM-07 | Magma stops Snow! Real Magic's snowfall within its range
+@group B
+@commands Snowy plains, a 25 x 25 grass platform at y 140 with one magma block in the middle; thunder, randomTickSpeed 100, 5 minutes (mod-integration #15, SRM-04)
+@pass no snow within 3 blocks of the magma, snow beyond
+@fails `SrmWorldTickMixin`, `[melting] magmaStopsFreezing`
+@jars creativecompat
+@reviewed 2026-12-24
+@superseded covered by SRM-04 (r1206cs/snow.qb, PASS 2026-12-13): this row counted a 7 x 7 square, whose corners lie beyond distance 3; the real leak of its FAIL (blizzard snow) was fixed 2026-12-06
+@from SQ-SRM-07 in r1201d/rows/SRM.qb (draft)
+> gamerule doMobSpawning false
+> execute unless entity snb run pbot spawn snb 0 150 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate biome minecraft:snowy_plains
+waitlog nearest minecraft:snowy_plains is at 300
+capture SN is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {SN1} 70 {SN3} run forceload add ~-16 ~-16 ~16 ~16
+> tp snb {SN1} 150 {SN3}
+sleep 20
+> fill {SN1-12} 140 {SN3-12} {SN1+12} 140 {SN3+12} minecraft:grass_block
+> setblock {SN1} 140 {SN3} minecraft:magma_block
+> weather thunder 100000
+> gamerule randomTickSpeed 100
+sleep 300
+> gamerule randomTickSpeed 3
+> cdevtest count {SN1-3} 141 {SN3-3} {SN1+3} 141 {SN3+3} minecraft:snow
+> cdevtest count {SN1-12} 141 {SN3-12} {SN1+12} 141 {SN3+12} minecraft:snow
+expect verb=count .*n=0\b
+expect verb=count .*n=[1-9]
+look the first count (within 3) is 0, the second (whole platform) above 0
+> weather clear
+> fill {SN1-12} 140 {SN3-12} {SN1+12} 142 {SN3+12} minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-SRM-13 | Blizzards only in thunder, in a seasonal cold biome in winter
+@group B
+@commands Mid Winter in minecraft:taiga (season type cold in season_types.json: snows Late Autumn to Early Spring, blizzards apply; snowy taiga is frozen-typed, snows at every height and never blizzards, plan_cold_sweat.md 11.19); taiga platform at y 140: rain 1 minute, then thunder 2 minutes, `snowrealmagic:snow` entities over the platform box every 2 s, `cdevtest rain` and `cdevtest count` on y 141 every 20 s in rain and once in thunder (mod-integration #23, SRM-26)
+@pass rain: no falling snow entity over the platform, `verb=rain` reads biome=minecraft:taiga, snow layers form (count n >= 1 on y 141); thunder (winter blizzard): one or more falling snow entities over the platform
+@fails `Precipitation.blizzard` / `TempCurves.blizzardClimate` (cold type in winter), `SrmWorldTickMixin` gamerule redirect; no layers in rain: the cold-type winter snow answer (`Precipitation.snows`); none in thunder: too few samples, blizzardFrequency (lower it and rerun). The 8-layer column half is not covered here
+@jars creativecompat
+@reviewed 2026-12-14
+@from SQ-SRM-13 in r1201d/rows/SRM.qb (draft)
+> gamerule doMobSpawning false
+> season set MID_WINTER
+> execute unless entity snb run pbot spawn snb 0 150 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate biome minecraft:taiga
+waitlog nearest minecraft:taiga is at 300
+capture TG nearest minecraft:taiga is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {TG1} 70 {TG3} run forceload add ~-16 ~-16 ~16 ~16
+> tp snb {TG1} 150 {TG3}
+sleep 20
+> fill {TG1-12} 140 {TG3-12} {TG1+12} 140 {TG3+12} minecraft:grass_block
+> fill {TG1-12} 141 {TG3-12} {TG1+12} 160 {TG3+12} minecraft:air
+> gamerule randomTickSpeed 100
+> gamerule snowrealmagic:blizzardFrequency 100
+> weather rain 100000
+sleep 5
+repeat 10
+> execute as @e[type=snowrealmagic:snow,x={TG1-12},y=140,z={TG3-12},dx=24,dy=60,dz=24,limit=1] run say SRM13 rain_falling
+sleep 2
+end
+> cdevtest rain {TG1} 140 {TG3}
+> cdevtest count {TG1-12} 141 {TG3-12} {TG1+12} 141 {TG3+12} minecraft:snow
+> say SRM13 rain1 read
+repeat 10
+> execute as @e[type=snowrealmagic:snow,x={TG1-12},y=140,z={TG3-12},dx=24,dy=60,dz=24,limit=1] run say SRM13 rain_falling
+sleep 2
+end
+> cdevtest rain {TG1} 140 {TG3}
+> cdevtest count {TG1-12} 141 {TG3-12} {TG1+12} 141 {TG3+12} minecraft:snow
+> say SRM13 rain2 read
+repeat 10
+> execute as @e[type=snowrealmagic:snow,x={TG1-12},y=140,z={TG3-12},dx=24,dy=60,dz=24,limit=1] run say SRM13 rain_falling
+sleep 2
+end
+> cdevtest rain {TG1} 140 {TG3}
+> cdevtest count {TG1-12} 141 {TG3-12} {TG1+12} 141 {TG3+12} minecraft:snow
+> say SRM13 rain3 read
+expect verb=rain pos=.* biome=minecraft:taiga( |$)
+expect verb=count .*n=[1-9]
+reject SRM13 rain_falling
+> weather thunder 100000
+sleep 5
+repeat 60
+> execute as @e[type=snowrealmagic:snow,x={TG1-12},y=140,z={TG3-12},dx=24,dy=60,dz=24,limit=1] run say SRM13 thunder_falling
+sleep 2
+end
+> cdevtest rain {TG1} 140 {TG3}
+> cdevtest count {TG1-12} 141 {TG3-12} {TG1+12} 141 {TG3+12} minecraft:snow
+> say SRM13 thunder read
+expect SRM13 thunder_falling
+> gamerule randomTickSpeed 3
+> gamerule snowrealmagic:blizzardFrequency 3500
+> weather clear
+> fill {TG1-12} 140 {TG3-12} {TG1+12} 142 {TG3+12} minecraft:air
+> execute positioned {TG1} 70 {TG3} run forceload remove ~-16 ~-16 ~16 ~16
+> pbot remove snb
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-LOOT-08 | Ancient corpses in fresh chunks: rate and depth
+@feature creative_loot
+@group B
+@commands 1024 fresh chunks (4 forceload boxes); corpse entities counted, positions listed (corpses #2)
+@pass some corpses; counted apart by loot table: cave corpses (creativeloot:corpse/cave) at most about 1 per 32 chunks (32, bound 48) and every one at y 48 or below, most below 16; ocean corpses (corpse/ocean) on the sea floor are listed, not bounded; no feature error
+@fails none: the biome modifier did not apply; far fewer than 32: the 3x3 floor check (`attempts`, `search`)
+@jars creativeloot
+@reviewed 2026-12-14
+@from SQ-LOOT-08 in r1201d/rows/LOOT.qb (draft)
+> forceload add 3072 3072 3327 3327
+sleep 150
+> forceload add 3328 3072 3583 3327
+sleep 150
+> forceload add 3072 3328 3327 3583
+sleep 150
+> forceload add 3328 3328 3583 3583
+sleep 150
+# r1213b: the box is mostly deep ocean; ocean corpses (y -7 to 11 in r1212s) are counted apart by their loot table (ForgeData creativeloot:corpse_loot)
+> execute if entity @e[type=corpse:corpse,x=3072,y=-64,z=3072,dx=512,dy=384,dz=512]
+expect Test passed, count: [1-9]
+> say LOOT08 cave
+> execute as @e[type=corpse:corpse,x=3072,y=-64,z=3072,dx=512,dy=384,dz=512,nbt={ForgeData:{"creativeloot:corpse_loot":"creativeloot:corpse/cave"}}] run data get entity @s Pos
+> say LOOT08 ocean
+> execute as @e[type=corpse:corpse,x=3072,y=-64,z=3072,dx=512,dy=384,dz=512,nbt={ForgeData:{"creativeloot:corpse_loot":"creativeloot:corpse/ocean"}}] run data get entity @s Pos
+> say LOOT08 end
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); L=L[L.rindex('LOOT08 cave'):]; c,o=L.split('LOOT08 ocean')[0], L.split('LOOT08 ocean')[1].split('LOOT08 end')[0]; P=lambda s: [float(y) for y in re.findall(r'has the following entity data: \[-?[0-9.]+d, (-?[0-9.]+)d, -?[0-9.]+d\]', s)]; cy=P(c); oy=P(o); print('SQ-LOOT-08 cave corpses', len(cy), 'y', sorted(cy), '| ocean corpses', len(oy), 'y', sorted(oy)); sys.exit(0 if len(cy) <= 48 and all(y <= 48 for y in cy) else 1)"
+bootreject (ERROR|Exception).*AncientCorpseFeature
+look the shell line: cave count against about 32 x the share of chunks with a cave floor, most cave y below 16; ocean ones on the sea floor
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-LOOT-11 | Every ancient corpse holds an item; no ocean corpse floats
+@feature creative_loot
+@group B
+@commands In the SQ-LOOT-08 chunks: corpses with all three item lists empty, with NoGravity, and the items held (corpses #8, #9)
+@pass no empty ancient corpse, none with NoGravity; LOOK: about 64% hold a sword or pickaxe, about 20% an offhand item
+@fails `guarantee_tool`, `AncientHands`
+@jars creativeloot
+@reviewed 2026-12-03
+@from SQ-LOOT-11 in r1201d/rows/LOOT.qb (draft)
+> execute if entity @e[type=corpse:corpse,x=3072,y=-64,z=3072,dx=512,dy=384,dz=512]
+expect Test passed, count: [1-9]
+> execute as @e[type=corpse:corpse,x=3072,y=-64,z=3072,dx=512,dy=384,dz=512,nbt={Death:{ArmorInventory:[],MainInventory:[],OffHandInventory:[]}}] run say LOOT11 empty
+> execute as @e[type=corpse:corpse,x=3072,y=-64,z=3072,dx=512,dy=384,dz=512,nbt={NoGravity:1b}] run say LOOT11 nogravity
+> execute as @e[type=corpse:corpse,x=3072,y=-64,z=3072,dx=512,dy=384,dz=512] run data get entity @s Death
+reject LOOT11 (empty|nogravity)
+look the Death data: main hand sword or pickaxe about 64%, offhand about 20% (torches 1 to 6 in caves, bread 1 to 3 in oceans); remains ("Ancient Remains") are empty by design: an "empty" line of one is not a fault
+> forceload remove all
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

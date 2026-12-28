@@ -2,6 +2,8 @@
 pace 2
 
 ## SQ-TX-18b | no Compat: cdevreload absent, cdevtest works, no load errors naming creativecompat
+@family server/jarsets/pack
+@feature creative_devtools
 > cdevreload compat
 > cdevtest help
 sleep 2

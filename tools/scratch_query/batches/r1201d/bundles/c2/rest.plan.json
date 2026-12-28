@@ -1,0 +1,582 @@
+[
+ {
+  "id": "SQ-FCK-20",
+  "file": "tools/scratch_query/batches/r1201d/rows/FCK.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1120nv (2026-11-21)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FCK-21",
+  "file": "tools/scratch_query/batches/r1201d/rows/FCK.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1120nv (2026-11-21)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FCB-09",
+  "file": "tools/scratch_query/batches/r1201d/rows/FCK.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FCK-23",
+  "file": "tools/scratch_query/batches/r1201d/rows/FCK.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1120nv (2026-11-21)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-HH-1232",
+  "file": "tools/scratch_query/batches/r1201d/rows/HH.qb",
+  "section": 2,
+  "state": "failed",
+  "why": "FAIL in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-HH-439",
+  "file": "tools/scratch_query/batches/r1201d/rows/HH.qb",
+  "section": 2,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1128q (2026-11-29)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-HH-1502",
+  "file": "tools/scratch_query/batches/r1201d/rows/HH.qb",
+  "section": 2,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1128q (2026-11-29)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-OXD-07",
+  "file": "tools/scratch_query/batches/r1201d/rows/OXD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-OXD-08",
+  "file": "tools/scratch_query/batches/r1201d/rows/OXD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FGD-01",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1201w2r1 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FGD-10",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1201w2r1 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-MDP-06",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1128q (2026-11-29)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-PS-03",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1201w2r1 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FDB-06",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FDB-07",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FR-02",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CDF-06",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-ENGM-04",
+  "file": "tools/scratch_query/batches/r1201d/rows/ENGM.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-ENGM-05",
+  "file": "tools/scratch_query/batches/r1201d/rows/ENGM.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SALT-05",
+  "file": "tools/scratch_query/batches/r1201d/rows/SALT.qb",
+  "section": 2,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1120lr (2026-11-20)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-ENM-01",
+  "file": "tools/scratch_query/batches/r1201d/rows/GLD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CCO-03",
+  "file": "tools/scratch_query/batches/r1201d/rows/CCO.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CM-31",
+  "file": "tools/scratch_query/batches/r1201d/rows/CM.qb",
+  "section": 3,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FCB-01",
+  "file": "tools/scratch_query/batches/r1201d/rows/PSU.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1201w2r1 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-MCL-05",
+  "file": "tools/scratch_query/batches/r1201d/rows/MCL.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CWG-09",
+  "file": "tools/scratch_query/batches/r1201d/rows/CWG.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-CWG-10",
+  "file": "tools/scratch_query/batches/r1201d/rows/CWG.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-VH-04",
+  "file": "tools/scratch_query/batches/r1201d/rows/VH.qb",
+  "section": 1,
+  "state": "capture",
+  "why": "sets a capture SQ-VH-07 reads",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-VH-06",
+  "file": "tools/scratch_query/batches/r1201d/rows/VH.qb",
+  "section": 1,
+  "state": "capture",
+  "why": "sets a capture SQ-VH-07 reads",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-VH-07",
+  "file": "tools/scratch_query/batches/r1201d/rows/VH.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1126qr (2026-11-26)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-IP-15",
+  "file": "tools/scratch_query/batches/r1201d/rows/IP.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-SB-05",
+  "file": "tools/scratch_query/batches/r1201d/rows/SB.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1128q (2026-11-29)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-SB-06",
+  "file": "tools/scratch_query/batches/r1201d/rows/SB.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1128q (2026-11-29)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-SB-07",
+  "file": "tools/scratch_query/batches/r1201d/rows/SB.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1128q (2026-11-29)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-SB-08",
+  "file": "tools/scratch_query/batches/r1201d/rows/SB.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1128q (2026-11-29)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-10 (earth, the beard band)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1120nv (2026-11-21)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-SVA-03",
+  "file": "tools/scratch_query/batches/r1201d/rows/SVA.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1126qr (2026-11-26)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-HH-318",
+  "file": "tools/scratch_query/batches/r1201d/rows/HH.qb",
+  "section": 2,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1128q (2026-11-29)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-HOP-06",
+  "file": "tools/scratch_query/batches/r1201d/rows/HOP.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1128q (2026-11-29)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-HOP-15",
+  "file": "tools/scratch_query/batches/r1201d/rows/HOP.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-META31-02",
+  "file": "tools/scratch_query/batches/r1201d/rows/META31.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-META31-03",
+  "file": "tools/scratch_query/batches/r1201d/rows/META31.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-META31-05",
+  "file": "tools/scratch_query/batches/r1201d/rows/META31.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1128q (2026-11-29)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-META31-06",
+  "file": "tools/scratch_query/batches/r1201d/rows/META31.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-FN-02",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1201w2r2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-FN-03",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1201w2r2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-WCD-04",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1201w2r2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-HH-314",
+  "file": "tools/scratch_query/batches/r1201d/rows/HH.qb",
+  "section": 2,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1128q (2026-11-29)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-HH-321",
+  "file": "tools/scratch_query/batches/r1201d/rows/HH.qb",
+  "section": 2,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1128q (2026-11-29)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-HH-322",
+  "file": "tools/scratch_query/batches/r1201d/rows/HH.qb",
+  "section": 2,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1128q (2026-11-29)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-MOB-N6",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-MOB-N8",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-EF-05",
+  "file": "tools/scratch_query/batches/r1201d/rows/EF.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-EF-10",
+  "file": "tools/scratch_query/batches/r1201d/rows/EF.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1128q (2026-11-29)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-MDL-02",
+  "file": "tools/scratch_query/batches/r1201d/rows/GLD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-MDL-03",
+  "file": "tools/scratch_query/batches/r1201d/rows/GLD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-MDL-04",
+  "file": "tools/scratch_query/batches/r1201d/rows/GLD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-MDL-05",
+  "file": "tools/scratch_query/batches/r1201d/rows/GLD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ }
+]

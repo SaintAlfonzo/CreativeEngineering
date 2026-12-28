@@ -2,6 +2,7 @@ var global = {};
 var console = { log: function () {}, info: function () {}, warn: function () {}, error: function () {} };
 var StartupEvents = { postInit: function () {} };
 var Platform = { isLoaded: function () { return true } };
+var JsonIO = { parseRaw: function (text) { return String(text) } };
 var __cbs = [];
 var ServerEvents = { recipes: function (cb) { __cbs.push(cb) } };
 function __s(v) {
@@ -29,6 +30,7 @@ global.NCH = {
 	incomplete: function (key) { return 'kubejs:incomplete_' + key },
 	_resolveIdCount: function (v) { if (typeof v === 'string') return { id: v, count: 1 }; if (v && v.id) return { id: String(v.id), count: v.count || 1 }; return { id: String(v), count: 1 } },
 	ns: function () { return 'creativedelight' },
+	tagFilled: function () { return true },
 };
 ['remove', 'fdCutting', 'smelting', 'smoking', 'campfireCooking', 'shapeless', 'shaped', 'ceBaking', 'fdCooking', 'createMixing',
 	'createFilling', 'createCompacting', 'hammering', 'ieArcFurnace', 'createSequencedAssembly', 'replaceInput', 'replaceOutput',

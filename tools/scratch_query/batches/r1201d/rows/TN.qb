@@ -1,0 +1,34 @@
+# Scratch queue rows TN (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/TN.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title SQ-TN TNT shrapnel fixes, 2026-11-18 ([tnt_shrapnel.md](../tnt_shrapnel.md) 4, [plan_bugfix_1117.md](../plan_bugfix_1117.md) B1, TODO `gameplay/tnt-and-portal #3`)
+@@date 2026-11-18
+@@jars creativecommon creativecompat
+@@sources feature_writeup/tnt_shrapnel.md
+@@text
+@@text Superflat world, open air (floor y -61). `[shrapnel]` at the defaults: count 24, maxNearby 32, hitsNonLiving false,
+@@text itemBlastDamageFactor 0.5. Each row uses its own area.
+@@text
+@@table
+## SQ-TN-11 | a TNT minecart burst no longer breaks nearby minecarts and armor stands; mobs still take hits
+@group A
+@commands Ring of 8 minecarts, 8 armor stands and 8 NoAI zombies 10 blocks from a TNT minecart at X 2000 (outside the blast, inside the 12-block shrapnel reach); the cart explodes (`TNTFuse:1`); count the survivors
+@pass 8 minecarts and 8 armor stands left; LOOK: some zombies below 20 health (hit); no `creativeatmosphere:shrapnel` left after 2 s
+@fails fewer carts or stands: `ShrapnelEntity.canHitEntity` still hits non-living entities (or `hitsNonLiving` is true in the toml); no zombie hit: the filter drops living targets too
+@superseded runnable row SQ-TN-11 in batches/r1203/w1_gameplay.qb (2026-12-03)
+
+## SQ-TN-12 | chain cap: five TNT going off in one tick fly at most 32 shrapnel pieces
+@group A
+@commands Five primed TNT summoned in one tick 20 blocks up at X 2100 (open air, so no piece stops on a block at once); count `creativeatmosphere:shrapnel` while the pieces fly
+@pass every count reads 32 or fewer; at least one count above 24 (more than one burst fired, so the cap was what held it)
+@fails a count above 32: `ShrapnelSpawner` does not count the pieces in flight (`maxNearby`), or the config holds another value; every count 24 or fewer: only the first burst fired (look for a second explosion) or the count ran after the pieces were gone (timing)
+@superseded runnable row SQ-TN-12 in batches/r1203/w1_gameplay.qb (2026-12-03)
+
+## CQ-TN-13 | a burning TNT item hurts about half as much and knocks back as before
+@group client
+@commands Survival, full health, no armor, Normal difficulty: throw one TNT into a lit campfire 2 blocks away and stand still; note the health lost and how far you are pushed; repeat with `[shrapnel] itemBlastDamageFactor = 1.0` (config screen) and compare
+@pass at 0.5 the health lost is about half of the 1.0 run (shrapnel hits come on top: stand on the far side of a wall from the ring, or set `count = 0` for both runs); the push looks the same
+@fails same damage: `BurnBlastDamage.onHurt` not registered (`CreativeCompat` event bus); no push: knockback depends on the damage (it should not, `Explosion#explode` applies it apart)
+@superseded hand check in feature_writeup/testing/user_checks.md

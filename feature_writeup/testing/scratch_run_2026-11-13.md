@@ -190,7 +190,7 @@ Most remaining non-PASS Power Grid rows are probe or batch faults with fixes in 
 
 ## 9. P11 Power Grid regression plan (written 2026-11-13 by the P11 prep agent)
 
-Plan step P11.1 ([plan_power_grid.md](../plan_power_grid.md) P11): every runnable SQ-PWG row once more on the final
+Plan step P11.1 ([plan_power_grid.md](../old_plans_need_execute/plan_power_grid.md) P11): every runnable SQ-PWG row once more on the final
 jar. **Target jar `jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-17.jar`** (sha1 cbc2ddee37ca, port phase
 10). If the orchestrator names a later fix build, the runner substitutes it (only SQ-PWG-P11A's version and count
 lines change). Batches: `tools/scratch_query/batches/r1113pwg/` (headers hold prep, areas and run lines). Results:

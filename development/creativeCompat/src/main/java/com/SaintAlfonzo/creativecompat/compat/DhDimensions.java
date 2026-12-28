@@ -3,7 +3,7 @@ package com.SaintAlfonzo.creativecompat.compat;
 import java.util.Set;
 
 /**
- * Per-dimension Distant Horizons settings (perf.md 19). DH 3.0.2 has only global ones; the pack narrows them here.
+ * Per-dimension Distant Horizons settings (perf.md 19). DH 3.4.1 has only global ones; the pack narrows them here.
  * No DH classes are referenced, so common code may read this without DH installed.
  *
  * The Nether: no distant generation (mixin.DhNoGenerationMixin), LODs drawn to {@link #NETHER_LOD_RADIUS} chunks

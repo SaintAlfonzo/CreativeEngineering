@@ -1,7 +1,32 @@
 {
-  "type": "minecraft:jigsaw",
+  "type": "creativeworldgen:sky_island",
   "start_pool": "creativeworldgen:sky_island",
-  "size": 1,
+  "pools": [
+    {
+      "biomes": "#creativeworldgen:sky_island/oak",
+      "pool": "creativeworldgen:sky_island/oak"
+    },
+    {
+      "biomes": "#creativeworldgen:sky_island/birch",
+      "pool": "creativeworldgen:sky_island/birch"
+    },
+    {
+      "biomes": "#creativeworldgen:sky_island/spruce",
+      "pool": "creativeworldgen:sky_island/spruce"
+    },
+    {
+      "biomes": "#creativeworldgen:sky_island/dark_oak",
+      "pool": "creativeworldgen:sky_island/dark_oak"
+    },
+    {
+      "biomes": "#creativeworldgen:sky_island/acacia",
+      "pool": "creativeworldgen:sky_island/acacia"
+    },
+    {
+      "biomes": "#creativeworldgen:sky_island/jungle",
+      "pool": "creativeworldgen:sky_island/jungle"
+    }
+  ],
   "biomes": "#minecraft:is_overworld",
   "step": "surface_structures",
   "terrain_adaptation": "none",
@@ -14,8 +39,5 @@
     "max_inclusive": {
       "absolute": 165
     }
-  },
-  "project_start_to_heightmap": "WORLD_SURFACE_WG",
-  "max_distance_from_center": 80,
-  "use_expansion_hack": false
+  }
 }

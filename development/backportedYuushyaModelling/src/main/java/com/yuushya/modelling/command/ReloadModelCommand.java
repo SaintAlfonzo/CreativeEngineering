@@ -18,7 +18,7 @@ public class ReloadModelCommand {
       dispatcher.register(
          (LiteralArgumentBuilder)Commands.literal("yuushya_reload_model")
             .then(
-               ((LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.literal("reload")
+               ((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.literal("reload")
                            .then(
                               Commands.literal("blocks")
                                  .executes(
@@ -59,7 +59,24 @@ public class ReloadModelCommand {
                                  }
                               )
                         ))
-                     // PHASE-B: .then(Commands.literal("texts")...) sends ReloadType.TEXTS (Text Block reload).
+                     .then(
+                        Commands.literal("texts")
+                           .executes(
+                              context -> {
+                                 ServerPlayer player = ((CommandSourceStack)context.getSource()).getPlayer();
+                                 if (player == null) {
+                                    return 0;
+                                 } else {
+                                    YuushyaModellingNetwork.INSTANCE
+                                       .sendTo(
+                                          new ReloadModelPacket(ReloadModelCommand.ReloadType.TEXTS), player.connection.connection, NetworkDirection.PLAY_TO_CLIENT
+                                       );
+                                    player.sendSystemMessage(Component.translatable("command.yuushya_modelling.reload_succeed"));
+                                    return 1;
+                                 }
+                              }
+                           )
+                     ))
                   .then(
                      Commands.literal("all")
                         .executes(

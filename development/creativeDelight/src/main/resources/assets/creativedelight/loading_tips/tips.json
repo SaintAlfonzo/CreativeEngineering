@@ -1,0 +1,260 @@
+{
+	"tips": [
+		{
+			"id": "creativedelight:a_placeable_line_on_a_food_means_it_can_go",
+			"text": "A \"Placeable\" line on a food means it can go on a table, a plate or a coaster",
+			"config": "creativedelight-common:qol.placeableTooltips"
+		},
+		{
+			"id": "creativedelight:a_food_takes_up_to_two_flavors_seasonings_or",
+			"text": "A food holds one flavor (a seasoning, a sauce or salt) and grilled food three; each adds saturation, and most an effect"
+		},
+		{
+			"id": "creativedelight:a_can_holds_several_servings_its_tooltip",
+			"text": "A can holds several servings; its tooltip shows how many are left",
+			"config": "creativedelight-common:canning.enabled"
+		},
+		{
+			"id": "creativedelight:cooking_stations_put_empty_bottles_bowls_and",
+			"text": "Cooking stations put empty bottles, bowls and buckets in leftover slots, and cooking pauses while those are full",
+			"config": ["creativedelight-common:cooking.stallWhenFull", "creativedelight-common:cooking.remainderBuffer"]
+		},
+		{
+			"id": "creativedelight:left_click_a_cooking_pot_or_kettle_with_an",
+			"text": "Press [{key:key.attack}] on a cooking pot or kettle with an empty hand to toggle its handle or lid instead of breaking it"
+		},
+		{
+			"id": "creativedelight:cooking_pots_kettles_jars_sacks_safes",
+			"text": "Cooking pots, kettles, jars, sacks, safes, toolboxes and backpacks keep their contents when broken; kegs keep only the drink",
+			"config": "creativedelight-common:qol.cookwareKeepContents"
+		},
+		{
+			"id": "creativedelight:hold_chopsticks_and_eat_a_roll_or_fish_dish",
+			"text": "Hold chopsticks and eat a roll or fish dish from your off hand to make its effects last longer"
+		},
+		{
+			"id": "creativedelight:farmer_villagers_tend_crops_on_rich_farmland",
+			"text": "Farmer villagers tend crops on rich farmland and fertile soil as well as plain farmland"
+		},
+		{
+			"id": "creativedelight:use_a_fishing_net_on_kelp_or_seagrass_shrimp",
+			"text": "Use a fishing net on kelp or seagrass: shrimp outside cold oceans, coral in warm ones, caviar in rivers, rarely a heart of the sea"
+		},
+		{
+			"id": "creativedelight:jam_and_jello_blocks_of_the_same_fruit_stick",
+			"text": "Jam and jello blocks of the same fruit stick together when moved; other flavors don't"
+		},
+		{
+			"id": "creativedelight:up_to_four_mason_jars_of_the_same_kind_place",
+			"text": "Up to four mason jars place in one block, of the same or different kinds"
+		},
+		{
+			"id": "creativedelight:salt_grows_on_a_salt_dust_block_beside_water",
+			"text": "Salt grows on a salt dust block beside water, 5 times faster on an evaporator; each of its 8 layers gives one salt dust"
+		},
+		{
+			"id": "creativedelight:frogspawn_can_only_be_picked_up_by_breaking",
+			"text": "Frogspawn can only be picked up by breaking it with shears"
+		},
+		{
+			"id": "creativedelight:ghost_peppers_grow_only_on_soul_soil_rich",
+			"text": "Ghost peppers grow only on soul soil, rich soul soil, nulch and crimson or warped nylium",
+			"dimension": "minecraft:the_nether"
+		},
+		{
+			"id": "creativedelight:right_click_ripe_crops_to_harvest_and",
+			"text": "Right-click ripe crops to harvest and replant them; a better hoe harvests a wider area, shown first in its tooltip"
+		},
+		{
+			"id": "creativedelight:watering_cans_come_in_six_tiers_copper_to",
+			"text": "Watering cans come in six tiers, copper to dragon; bigger tiers hold and cover more; cans also soak farmland and put out fires"
+		},
+		{
+			"id": "creativedelight:load_fertilizer_from_your_off_hand_into_a",
+			"text": "Load fertilizer from your off hand into a watering can to fertilize a whole area"
+		},
+		{
+			"id": "creativedelight:refill_a_watering_can_from_any_water_source",
+			"text": "Refill a watering can from any water source, a well or a water cauldron"
+		},
+		{
+			"id": "creativedelight:rain_puts_a_campfire_out_unless_coal",
+			"text": "Rain puts a campfire out unless coal, charcoal, a hay bale or another fuel block is under it; that fuel also sends smoke up high",
+			"config": "creativedelight-common:campfire.rainDouses"
+		},
+		{
+			"id": "creativedelight:soul_campfires_keep_burning_in_the_rain",
+			"text": "Soul campfires keep burning in the rain"
+		},
+		{
+			"id": "creativedelight:kill_mobs_with_a_knife_for_extra_drops_ender",
+			"text": "Kill mobs with a knife for extra drops: Ender Dragon meat and teeth, Shulker meat, bat wings and spider legs",
+			"dimension": "minecraft:the_end"
+		},
+		{
+			"id": "creativedelight:kill_sheep_with_a_knife_for_a_chance_at_a",
+			"text": "Kill sheep with a knife for a chance at a rack of mutton; Looting helps, fire cooks it"
+		},
+		{
+			"id": "creativedelight:guardians_drop_a_shell_you_can_cut_into",
+			"text": "Guardians drop a shell you can cut into fillets; squid drop whole, and a cutting board turns them into calamari and ink"
+		},
+		{
+			"id": "creativedelight:wild_sea_grapes_grow_on_the_floor_of_warm",
+			"text": "Wild sea grapes grow on the floor of warm and lukewarm oceans"
+		},
+		{
+			"id": "creativedelight:place_a_mushroom_on_rich_soil_and_it_slowly",
+			"text": "Place a mushroom on rich soil and it slowly grows into a colony you can harvest"
+		},
+		{
+			"id": "creativedelight:pigs_dig_truffles_out_of_podzol_mud_rooted",
+			"text": "Pigs dig truffles out of podzol, mud, rooted dirt and truffle dirt; show a truffle to a tamed wolf and it finds truffle dirt"
+		},
+		{
+			"id": "creativedelight:breed_pigs_with_truffles_for_a_chance_at",
+			"text": "Breed pigs with truffles for a chance at extra piglets",
+			"config": "hearthandharvest-common:animals.truffleLitterBoost"
+		},
+		{
+			"id": "creativedelight:inky_cap_dishes_give_weak_stomach_for_a",
+			"text": "Inky cap dishes give Weak Stomach for a minute: alcohol or a potion then brings Nausea, Poison and Weakness"
+		},
+		{
+			"id": "creativedelight:fertile_soil_needs_no_tilling_and_cant_be",
+			"text": "Fertile soil needs no tilling and can't be trampled; soak it with a water bucket to make its crops grow faster"
+		},
+		{
+			"id": "creativedelight:a_basket_picks_up_items_dropped_in_front_of",
+			"text": "A basket picks up items dropped in front of its opening, even on its side"
+		},
+		{
+			"id": "creativedelight:some_foods_taste_so_good_that_you",
+			"text": "Some foods taste so good that you accidentally eat the bowl. Be sure to keep extras"
+		},
+		{
+			"id": "creativedelight:mixed_seeds_grow_into_a_random_crop",
+			"text": "Mixed seeds grow into a random crop"
+		},
+		{
+			"id": "creativedelight:strawberries_grown_above_y_192_turn_white",
+			"text": "Strawberries grown above y 192 turn white"
+		},
+		{
+			"id": "creativedelight:cook_skewers_of_meat_fish_or_vegetables_on_a",
+			"text": "Cook skewers or any raw meat or fish on a grill; flip them halfway and take them off before they burn"
+		},
+		{
+			"id": "creativedelight:a_kitchen_sink_is_an_endless_water_source",
+			"text": "A kitchen sink is an endless water source"
+		},
+		{
+			"id": "creativedelight:light_a_campfire_with_flint_and_steel_a_fire",
+			"text": "Light a campfire with flint and steel, a fire charge, a burning arrow or a torch; torches fail in the rain",
+			"config": "creativedelight-common:campfire.torchLights"
+		},
+		{
+			"id": "creativedelight:rest_within_3_blocks_of_a_lit_campfire_to",
+			"text": "Rest within 3 blocks of a lit campfire to get Comfort",
+			"config": "creativedelight-common:campfire.comfort"
+		},
+		{
+			"id": "creativedelight:crops_give_about_a_third_more_on_rich_soil",
+			"text": "Crops give about a third more on rich soil farmland and two thirds more on fertile soil"
+		},
+		{
+			"id": "creativedelight:melon_pumpkin_and_cantaloupe_stems_can_carry",
+			"text": "Melon, pumpkin and cantaloupe stems can carry up to four fruits, one on each side; each one takes longer than the last",
+			"config": "creativedelight-common:stem_fruit.enabled"
+		},
+		{
+			"id": "creativedelight:fill_a_shipping_bin_with_crops_to_sell_them",
+			"text": "Fill a shipping bin with crops to sell them for emeralds; a courier or a balloon picks up each full load"
+		},
+		{
+			"id": "creativedelight:leave_a_rabbit_trap_alone_for_20_minutes_and",
+			"text": "Leave a rabbit trap alone for 20 minutes and it may catch a small animal; keep traps more than 8 blocks apart"
+		},
+		{
+			"id": "creativedelight:a_lunchbox_feeds_you_its_food_slot_by_slot",
+			"text": "A lunchbox feeds you its food slot by slot, and a button on it sets another order; bigger ones have more slots"
+		},
+		{
+			"id": "creativedelight:the_brick_oven_needs_a_fire_campfire_lava_or",
+			"text": "The Oven needs a fire, campfire, lava or magma block below it, and most bakes need a tray, tin or pan"
+		},
+		{
+			"id": "creativedelight:a_whale_oil_lamp_burns_through_a_full_tank",
+			"text": "A whale oil lamp burns through a full tank in 20 minutes, so refill it with a bottle of whale oil"
+		},
+		{
+			"id": "creativedelight:a_field_sprinkler_waters_farmland_within_7",
+			"text": "A field sprinkler waters farmland within 7 blocks and puts out fires; next to a water source it never runs dry"
+		},
+		{
+			"id": "creativedelight:fill_a_water_trough_with_water_and_nearby",
+			"text": "Fill a water trough with water and nearby baby animals grow faster"
+		},
+		{
+			"id": "creativedelight:crows_eat_crops_and_steal_shiny_items_a",
+			"text": "Crows eat crops and steal shiny items; a scarecrow, carved pumpkin or jack o'lantern keeps them 6 blocks away",
+			"config": "hearthandharvest-common:crow.eatCrops"
+		},
+		{
+			"id": "creativedelight:put_a_tree_tapper_on_a_spruce_birch_or_dark",
+			"text": "Put a tree tapper on a spruce, birch or dark oak log to collect sap, and boil it into syrup in a cauldron"
+		},
+		{
+			"id": "creativedelight:sneak_and_right_click_a_chicken_to_pluck_a",
+			"text": "[{key:key.sneak}] + right-click a chicken to pluck a feather, once every 30 seconds",
+			"config": "hearthandharvest-common:animals.chickenPlucking"
+		},
+		{
+			"id": "creativedelight:with_the_tilling_enchantment_sneak_and_use_a",
+			"text": "With the Tilling enchantment, hold [{key:key.sneak}] and use a hoe to till an area up to 5x5 at once"
+		},
+		{
+			"id": "creativedelight:a_wooden_bucket_needs_only_3_planks_and",
+			"text": "A wooden bucket needs only 3 planks and carries water, milk, honey and sap, but not lava"
+		},
+		{
+			"id": "creativedelight:smoothies_ice_cream_and_other_cold_foods",
+			"text": "Smoothies, ice cream and other cold foods less than a minute apart can give you brain freeze",
+			"config": "creativecommon-common:brain_freeze.enabled"
+		},
+		{
+			"id": "creativedelight:a_dispenser_plants_the_seeds_of_a_seed_pouch",
+			"text": "A dispenser plants the seeds of a seed pouch in a 5x5 area in front of it"
+		},
+		{
+			"id": "creativedelight:kill_salmon_with_a_knife_for_a_chance_at",
+			"text": "Kill salmon with a knife for a chance at caviar; cut cod and salmon into slices on a cutting board"
+		},
+		{
+			"id": "creativedelight:kill_an_elder_guardian_with_a_knife_to_get_a",
+			"text": "Kill an Elder Guardian with a knife to get a slab of its meat and its eye"
+		},
+		{
+			"id": "creativedelight:soul_torches_light_only_soul_campfires_and",
+			"text": "Soul torches light only soul campfires, and in the End no other campfire burns",
+			"config": ["creativedelight-common:campfire.soulflameRule", "creativedelight-common:campfire.endUnlightable"],
+			"dimension": "minecraft:the_end"
+		},
+		{
+			"id": "creativedelight:put_food_in_a_water_trough_instead_of_water",
+			"text": "Put food in a water trough instead of water and it breeds nearby adult animals"
+		},
+		{
+			"id": "creativedelight:jump_into_a_stomping_basin",
+			"text": "Jump into a stomping basin to press the fruit inside, faster in heavy armor; four basins in a square join into one"
+		},
+		{
+			"id": "creativedelight:fruit_tree_branches",
+			"text": "Fruit trees grow a new branch every {rate} days, so leave them room",
+			"values": {
+				"rate": "creativedelight-common:fruit_tree_growth.daysPerBranch"
+			},
+			"fallback": "Fruit trees slowly grow new branches, so leave them room"
+		}
+	]
+}

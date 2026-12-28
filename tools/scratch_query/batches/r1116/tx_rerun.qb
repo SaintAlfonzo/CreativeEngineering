@@ -6,6 +6,8 @@
 pace 2
 
 ## SQ-TX-00r | setup
+@family server/setup
+@feature creative_devtools
 > forceload add 896 880 1007 927
 > time set noon
 > gamerule doDaylightCycle false
@@ -17,6 +19,8 @@ pace 2
 sleep 2
 
 ## SQ-TX-01r | help, unknown verb, unloaded pos, missing arg
+@family server/load/pack
+@feature creative_devtools
 > cdevtest help
 > cdevtest bogus
 > cdevtest state 0 -60 4000
@@ -29,6 +33,8 @@ expect \[cdevtest\] verb=count error="missing to x"
 reject Exception|\tat 
 
 ## SQ-TX-05r | blocktick on sand, sent in the same tick as the setblock
+@family server/blocks/pack
+@feature creative_devtools
 pace 0
 > setblock 905 -55 901 minecraft:sand
 > cdevtest blocktick 905 -55 901
@@ -40,6 +46,8 @@ expect verb=blocktick before=minecraft:sand after=minecraft:air
 expect verb=state pos=905,-60,901 state=minecraft:sand
 
 ## SQ-TX-06r | tickwarp 2400
+@family server/blocks/pack
+@feature creative_devtools
 > time query gametime
 capture G0 The time is (\d+)
 > cdevtest tickwarp 2400
@@ -52,6 +60,8 @@ expect verb=tickwarp running=false
 look game time after the warp is at least {G0+2400}
 
 ## SQ-TX-07r | tickwarp 6000 with a bot near the second wheat field (field replanted at age 0)
+@family server/blocks/pack
+@feature creative_devtools
 > fill 920 -60 902 935 -60 917 minecraft:wheat
 > pbot spawn T 927 -60 920 minecraft:overworld creative
 > cdevtest ages 920 -60 902 935 -60 917 minecraft:wheat
@@ -63,6 +73,8 @@ expect verb=tickwarp end=done ticks=6000 asked=6000 .*tps=([2-9]\d|\d{3,})
 expect verb=ages .*n=256 mean=(0\.[1-9]|0\.0[1-9]|[1-9])
 
 ## SQ-TX-08r | watch the chest inventory, bread added during the watch
+@family server/data/pack
+@feature creative_devtools
 > item replace block 900 -60 900 container.1 with minecraft:air
 pace 0
 > cdevtest watch 900 -60 900 40 10 what=inv
@@ -75,6 +87,8 @@ expect verb=watch t=40 .*1:minecraft:bread\*2
 count verb=watch t=(0|10|20|30|40) == 5
 
 ## SQ-TX-12r | Loading Protection and attack (weak with pace 0)
+@family server/player/pack
+@feature creative_devtools
 > pbot spawn A 960 -60 900 minecraft:overworld survival
 sleep 1
 > pbot inv A set 0 minecraft:iron_sword
@@ -92,6 +106,8 @@ expect verb=pbot.attack bot=A target=minecraft:iron_golem strength=0\.[0-2]\d*\b
 look each attack line health_after below health_before
 
 ## SQ-TX-14r | eat bread (difficulty easy for the row), shoot a bow
+@family server/player/pack
+@feature creative_devtools
 > difficulty easy
 > pbot hunger A 10
 > pbot inv A set 0 minecraft:bread 2

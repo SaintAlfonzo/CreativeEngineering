@@ -1,10 +1,12 @@
 package com.SaintAlfonzo.creativedelight.golden.content;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
@@ -16,6 +18,7 @@ import net.minecraft.world.level.block.CakeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -26,17 +29,22 @@ import java.util.function.Supplier;
  * a candle on an uneaten cake makes a vanilla candle cake (the golden cake is gone).
  */
 public class GoldenCakeBlock extends CakeBlock {
-	/** What one slice gives. Golden: 4 hunger, 1.2 saturation, Regeneration II 5 s, Absorption II 2 min. */
+	/**
+	 * What one slice gives: twice and four times the hunger of a cake slice (2) at the cake's saturation modifier, and the
+	 * golden and gilded effects of the sweets. The golden food items take the same set from food_tuning.json
+	 * ({@code golden.sets.sweet}): change both. Golden: Regeneration II 5 s, Speed II 15 s, Nourishment 30 s.
+	 */
 	public enum Slice {
-		GOLDEN(4, 1.2F, List.of(() -> new MobEffectInstance(MobEffects.REGENERATION, 100, 1),
-				() -> new MobEffectInstance(MobEffects.ABSORPTION, 2400, 1))),
-		/** 8 hunger, 8.0 saturation, Regeneration II 20 s, Resistance and Fire Resistance 5 min, Absorption IV 2 min. */
-		ENCHANTED(8, 8.0F, List.of(() -> new MobEffectInstance(MobEffects.REGENERATION, 400, 1),
-				() -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 6000, 0),
-				() -> new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 6000, 0),
-				() -> new MobEffectInstance(MobEffects.ABSORPTION, 2400, 3)));
+		GOLDEN(4, 0.1F, List.of(() -> new MobEffectInstance(MobEffects.REGENERATION, 100, 1),
+				() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 1),
+				() -> nourishment(600))),
+		/** Regeneration III 20 s, Speed III 60 s, Nourishment 60 s. */
+		ENCHANTED(8, 0.1F, List.of(() -> new MobEffectInstance(MobEffects.REGENERATION, 400, 2),
+				() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 2),
+				() -> nourishment(1200)));
 
 		final int hunger;
+		/** The saturation modifier, as a food's */
 		final float saturation;
 		final List<Supplier<MobEffectInstance>> effects;
 
@@ -44,6 +52,12 @@ public class GoldenCakeBlock extends CakeBlock {
 			this.hunger = hunger;
 			this.saturation = saturation;
 			this.effects = effects;
+		}
+
+		/** Farmer's Delight's Nourishment, or null without that mod (this member has no compile dependency on it). */
+		private static MobEffectInstance nourishment(int ticks) {
+			MobEffect effect = ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation("farmersdelight", "nourishment"));
+			return effect == null ? null : new MobEffectInstance(effect, ticks);
 		}
 	}
 
@@ -71,7 +85,10 @@ public class GoldenCakeBlock extends CakeBlock {
 	protected InteractionResult takeSlice(LevelAccessor level, BlockPos pos, BlockState state, Player player) {
 		player.awardStat(Stats.EAT_CAKE_SLICE);
 		player.getFoodData().eat(slice.hunger, slice.saturation);
-		slice.effects.forEach(effect -> player.addEffect(effect.get()));
+		slice.effects.forEach(effect -> {
+			MobEffectInstance given = effect.get();
+			if (given != null) player.addEffect(given);
+		});
 		int bites = state.getValue(BITES);
 		level.gameEvent(player, GameEvent.EAT, pos);
 		if (bites < MAX_BITES) {

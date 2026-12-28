@@ -9,8 +9,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 /**
- * Distant Horizons 3.0.2 draws its own LOD clouds ({@code CloudRenderHandler}) and switches vanilla clouds off.
- * It places them at the level's max build height + 200 (y520 in the overworld) on every frame, ignoring the
+ * Distant Horizons 3.4.1 draws its own LOD clouds ({@code CloudRenderHandler}) and switches vanilla clouds off.
+ * It places them at the level's max build height + 100 (3.0.2: + 200) on every frame, ignoring the
  * vanilla cloud height. Here they follow the vanilla cloud height instead ({@code DimensionSpecialEffects.getCloudHeight},
  * which Rubidium Extra's {@code cloud_height} sets, 350 in this pack), so both cloud layers and Pretty Rain's
  * {@code cloudHeight} agree. The same value drives DH's culling check, which reads the same local.
@@ -21,8 +21,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(targets = "com.seibel.distanthorizons.core.render.renderer.CloudRenderHandler", remap = false)
 public class DhCloudHeightMixin {
 
-	/** DH adds this to getMaxHeight() for the cloud y. */
-	private static final int DH_CLOUD_OFFSET = 200;
+	/** DH adds this to getMaxHeight() for the y of its lowest cloud layer; its two upper layers sit 512 blocks apart above. */
+	private static final int DH_CLOUD_OFFSET = 100;
 
 	@Redirect(method = "preRender", remap = false, require = 1,
 			at = @At(value = "INVOKE", remap = false,

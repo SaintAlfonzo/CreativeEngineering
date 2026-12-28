@@ -119,9 +119,6 @@ if (global.CD) global.CD.genPut('food_types', 'vintagedelight', {
   "canned_cheese_pizza": [
    "cheese_pizza_slice"
   ],
-  "canned_cheese_slice": [
-   "cheese_slice"
-  ],
   "canned_cucumber": [
    "cucumber"
   ],

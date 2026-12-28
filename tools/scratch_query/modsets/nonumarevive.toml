@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 2026-12-13: the full pack with NumaRevive taken out, for server rows that need a real player death (a perfBot killed
+# by a pool or line shock): with NumaRevive loaded a lethal hit downs the player instead (gotchas.md, r1129g).
+# kubejs and config stay the pack's, only srv/mods changes. Row specs:
+#   nonumarevive
+description = "Full pack without NumaRevive (rows that need a player death)"
+source = "pack"
+kubejs = "pack"
+config = "pack"
+default = "nonumarevive"
+
+[variants.nonumarevive]
+drop = ["numarevive-*.jar"]

@@ -12,10 +12,7 @@ ServerEvents.tags('block', event => {
 			i.crushed_block_copper,
 			i.plate_block_copper,
 			i.dust_block_copper,
-	], { exclusive: true })
 
-	//Copper tool
-	t.mineable(event, null, 'copper', [
 		i.ore_iron,
 		i.ds_ore_iron,
 		i.raw_block_iron,

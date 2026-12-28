@@ -4,18 +4,36 @@ ClientEvents.lang('en_us', e => {
 	e.renameItem(global.item.gold_hand, 'Gold Hand')
 	e.renameItem(global.item.powder_pestle, 'Powder Pestle')
 	e.renameItem(global.item.elder_guardian_roll, 'Elder Guardian Roll')
-	e.add('block.salt.salt_lamp', 'Large Salt Lamp')  // The Salt's lamp next to Vintage Delight's (salt merge)
+	// Four ropes, four jobs (merges/materials #2, item_merges.md 5.5); tooltips in tooltips.js
+	e.renameItem(global.item.supplementaries_rope, 'Rope Netting')
+	e.renameItem(global.item.beautify_rope, 'Twine')
+	e.add('salt', 'block.salt.salt_lamp', 'Large Salt Lamp')  // The Salt's lamp next to Vintage Delight's (salt merge)
+	// Cold Sweat's chameleon items are Thermoweave (plan_cold_sweat.md section 9, TODO temperature #61); ids stay
+	e.renameItem(global.item.cs_chameleon_molt, 'Thermoweave Fiber')
+	e.renameItem(global.item.cs_chameleon_helmet, 'Thermoweave Helmet')
+	e.renameItem(global.item.cs_chameleon_chestplate, 'Thermoweave Chestplate')
+	e.renameItem(global.item.cs_chameleon_leggings, 'Thermoweave Leggings')
+	e.renameItem(global.item.cs_chameleon_boots, 'Thermoweave Boots')
+	// Minecraft 26.4's freezing effect (Frostbitten Backport) is Frost in the pack; the temperature level keeps Freezing
+	// (plan_cold_sweat.md 11.6, CS-85, TODO temperature #86). Written into the frostbittenbackport namespace, where its
+	// own lang sets them: the two-argument add writes the minecraft namespace, and the language merge reads namespaces
+	// in no fixed order, so the jar's Freezing names won (CQ-CSW-99, r1211w2b)
+	e.add('frostbittenbackport', 'effect.frostbittenbackport.freezing', 'Frost')
+	e.add('frostbittenbackport', 'item.minecraft.potion.effect.freezing', 'Potion of Frost')
+	e.add('frostbittenbackport', 'item.minecraft.splash_potion.effect.freezing', 'Splash Potion of Frost')
+	e.add('frostbittenbackport', 'item.minecraft.lingering_potion.effect.freezing', 'Lingering Potion of Frost')
+	e.add('frostbittenbackport', 'item.minecraft.tipped_arrow.effect.freezing', 'Arrow of Frost')
 	// Flower pot names: Creative Compat (assets/creativecompat/kubejs/names.js).
 	// JEI info: Salt Dust Blocks do not grow salt (Creative Common block.SaltBlockTicks)
-	e.add('vintagedelight.jei.info.evaporator', 'Place next to water to grow Salt Layers on top. Salt Dust Blocks do not grow salt.')
+	e.add('vintagedelight', 'vintagedelight.jei.info.evaporator', 'Place next to water to grow Salt Layers on top. Salt Dust Blocks do not grow salt.')
 	// Flint and Terrasteel, Dark Fire: Creative Magic (assets/creativemagic/kubejs/names.js).
 
 
 	// Food and Delight-member names (Rustic Delight, Canned Goods, Neapolitan, Delightful, Farmer's Delight, PneumaticCraft
 	// fried food) are Creative Delight's: kubejs/assets/creativedelight/kubejs/<mod>/client.js
 	// Brewin' and Chewin' pizza: the many-topping recipe in cooking/cooking.js
-	e.add('block.brewinandchewin.pizza', 'Supreme Pizza')
-	e.add('item.brewinandchewin.pizza_slice', 'Supreme Pizza Slice')
+	e.add('brewinandchewin', 'block.brewinandchewin.pizza', 'Supreme Pizza')
+	e.add('brewinandchewin', 'item.brewinandchewin.pizza_slice', 'Supreme Pizza Slice')
 
 
 
@@ -34,6 +52,22 @@ ClientEvents.lang('en_us', e => {
 	e.renameItem(global.item.crushed_block_silver, 'Crushed Raw Silver Pile')
 	e.renameItem(global.item.crushed_block_uranium, 'Crushed Raw Uranium Pile')
 
+	e.add('create_dd', 'block.create_dd.item_stockpile', 'Item Silo')
+
+	// Names their mods never wrote (the "missing" list of /cdevdumpnames, kubejs/exported/names.json)
+	e.add('cold_sweat', 'block.cold_sweat.minecart_insulation', 'Minecart Insulation')
+	e.add('cold_sweat', 'block.cold_sweat.slush', 'Slush')
+	e.add('cold_sweat', 'block.cold_sweat.soul_stalk', 'Soul Stalk')
+	e.add('upgrade_aquatic', 'block.upgrade_aquatic.potted_river_sapling', 'Potted Mulberry Sapling')
+	e.add('biomancy', 'effect.biomancy.adrenal_fatigue', 'Adrenal Fatigue')
+	e.add('biomancy', 'effect.biomancy.adrenaline_rush', 'Adrenaline Rush')
+	e.add('biomancy', 'entity.biomancy.acid_blob_projectile', 'Acid Blob')
+	e.add('biomancy', 'entity.biomancy.bloomberry_projectile', 'Bloomberry')
+	e.add('biomancy', 'entity.biomancy.corrosive_acid_projectile', 'Corrosive Acid')
+	e.add('biomancy', 'entity.biomancy.tooth_projectile', 'Tooth')
+	e.add('biomancy', 'entity.biomancy.wither_projectile', 'Wither Shot')
+	e.add('hearthandharvest', 'entity.hearthandharvest.manure_projectile', 'Manure')
+
 	e.renameItem(global.item.zinc_coin, 'Decorative Zinc Coin')
 	e.renameItem(global.item.zinc_coinstack, 'Decorative Zinc Coinstack')
 	e.renameItem(global.item.copper_coin, 'Decorative Copper Coin')
@@ -50,6 +84,28 @@ ClientEvents.lang('en_us', e => {
 	e.renameItem(global.item.cast_iron_coinstack, 'Decorative Cast Iron Coinstack')
 	e.renameItem(global.item.mca_blueprint, 'Village Blueprint')
 	e.renameItem('create_questing:blueprint', 'Quest Blueprint')
+	// Dustrial Decor's rusty iron and sheet metal never age, so they are "Old": Rusted is the last stage of iron that
+	// does (Immersive Weathering, aged by Creative Oxidation; TODO mod-integration #106). Ids stay
+	e.renameItem(global.item.rusty_iron_block, 'Old Iron Block')
+	e.renameItem(global.item.rusty_iron_door, 'Old Iron Door')
+	e.renameItem(global.item.rusty_iron_trapdoor, 'Old Iron Trapdoor')
+	e.renameItem(global.item.rusty_sheet_metal_door, 'Old Sheet Metal Door')
+	e.renameItem(global.item.rusty_sheet_metal_trapdoor, 'Old Sheet Metal Trapdoor')
+	e.renameItem(global.item.rusty_sheet_metal_treading, 'Old Sheet Metal Treading')
+	e.renameItem(global.item.rusty_sheet_metal_treading_slab, 'Old Sheet Metal Treading Slab')
+	e.renameItem(global.item.rusty_sheet_metal_treading_stairs, 'Old Sheet Metal Treading Stairs')
+	e.renameItem(global.item.rusty_sheet_metal_treading_vertical_slab, 'Old Sheet Metal Treading Vertical Slab')
+	e.renameItem(global.item.rusty_sheet_metal_walling, 'Old Sheet Metal Walling')
+	e.renameItem(global.item.rusty_sheet_metal_siding, 'Old Sheet Metal Siding')
+	e.renameItem(global.item.rusty_sheet_metal_paneling, 'Old Sheet Metal Paneling')
+	e.renameItem(global.item.rusty_sheet_metal_plating, 'Old Sheet Metal Plating')
+	e.renameItem(global.item.rusty_sheet_metal_plating_slab, 'Old Sheet Metal Plating Slab')
+	e.renameItem(global.item.rusty_sheet_metal_plating_stairs, 'Old Sheet Metal Plating Stairs')
+	e.renameItem(global.item.rusty_sheet_metal_plating_vertical_slab, 'Old Sheet Metal Plating Vertical Slab')
+	e.renameItem(global.item.short_rusty_iron_door, 'Short Old Iron Door')
+	e.renameItem(global.item.tall_rusty_iron_door, 'Tall Old Iron Door')
+	e.renameItem(global.item.short_rusty_sheet_metal_door, 'Short Old Sheet Metal Door')
+	e.renameItem(global.item.tall_rusty_sheet_metal_door, 'Tall Old Sheet Metal Door')
 	e.renameItem(global.item.modular_accumulator, 'Modular Accumulator')
 	e.renameItem(global.item.crt_tube, 'Cathode-Ray Tube')
 
@@ -137,7 +193,7 @@ ClientEvents.lang('en_us', e => {
 	e.add('desc.immersiveengineering.info.blueprint.disassembly_components', 'Disassembly: Components')
 	e.add('desc.immersiveengineering.info.blueprint.disassembly_springs', 'Disassembly: Springs')
 	e.add('desc.immersiveengineering.info.blueprint.disassembly_small_springs', 'Disassembly: Small Springs')
-	e.add('desc.immersiveengineering.info.blueprint.controlengineering:scope_components', 'Oscilloscope Components')
+	e.add('controlengineering', 'desc.immersiveengineering.info.blueprint.controlengineering:scope_components', 'Oscilloscope Components')
 
 	e.add('entity.minecraft.villager.mechanical_engineer', 'Mechanical Engineer')
 	e.add('entity.minecraft.villager.hydraulic_engineer', 'Hydraulic Engineer')
@@ -191,7 +247,7 @@ ClientEvents.lang('en_us', e => {
 	// Immersive Weathering's nulch is the Nether counterpart of Fertile Soil (crops.md 2.4); the ghost pepper seed
 	// tooltip names it too
 	e.renameItem(global.item.nulch, 'Fertile Soul Soil')
-	e.add('item.vintagedelight.ghost_pepper.planting_soil', 'Requires a soul soil and the heat of the nether to grow')
+	e.add('vintagedelight', 'item.vintagedelight.ghost_pepper.planting_soil', 'Requires a soul soil and the heat of the nether to grow')
 	// Delight dish, crop and fluid names (Oceanic, Fruits, Veggies, Vintage, Ender's, Rustic, Delightful, The Dirty
 	// Stuff, dish renames) and the lunchbox tier names: Creative Delight. Create D&D asphalt is painted Immersive
 	// Petroleum asphalt (server_scripts/engineering/dreams_desires.js)

@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1213b (2026-12-14): live probe for TODO locate #7 (End structures never generate: 0 saved starts in 1075
+# End chunks, census "not_tried"), asked by the orchestrator of 2026-12-13b. Group B (structures on, seed 8675309): the
+# group A rows PRB-ENDCEN-01, -02 and SQ-DNR-E-02 run on a superflat level with generate-structures=false, which may
+# be the census "not_tried" by itself. Reads in order on one fresh world: (a) place an end_city at an end_city slot
+# chunk, (b) census 16 from -1200 0 on never-generated chunks, then the census 48 and the two locates of the group A rows.
+# The census runs at -1200 0 (chunks -91 to -27 on x), clear of the chunks (a) generates around 1352 56.
+# Slot chunk: RandomSpreadPlacement for minecraft:end_cities (spacing 20, separation 11, salt 10387313, triangular) on
+# seed 8675309, region (4, 0) -> chunk 84 3 (block 1352 56), computed offline with Java's LCG.
+
+@@section 1
+@@title r1213b locate #7 End probe on a structures-on world
+@@family server/end/worldgen
+@@feature thirdparty_fixes
+@@date 2026-12-14
+@@reviewed 2026-12-14
+@@jars creativeworldgen creativedelight
+@@sources feature_writeup/plan_scratch_fixes_1213.md
+@@phase worldgen
+@@table
+
+## PRB-END7-01 | End: place structure minecraft:end_city at a slot chunk (1352 56) and log the reply
+@group B
+@commands `execute in minecraft:the_end positioned 1352 70 56 run place structure minecraft:end_city`
+@pass reads only: "Generated structure" or "Failed to place structure" (an end city needs island ground at y 60 or more)
+@fails no reply at all: the command errored (look for Unknown or incomplete command)
+> execute in minecraft:the_end run forceload add 1344 48 1359 63
+sleep 5
+> execute in minecraft:the_end positioned 1352 70 56 run place structure minecraft:end_city
+waitlog (Generated structure|Failed to place structure|Unknown|Incorrect) 300
+> execute in minecraft:the_end run forceload remove 1344 48 1359 63
+look PRB-END7-01: the place reply (Generated or Failed to place) for minecraft:end_city at the slot chunk
+
+## PRB-END7-02 | End: census 16 from -1200 0 on never-generated chunks, then census 48 and the two locates
+@group B
+@commands `execute in minecraft:the_end run cwglocate census 16 -1200 0`; `cwglocate census 48 -1200 0`; locate end_city and endersdelight:end_house from -1200 0
+@pass reads only: census done lines (starts, misses, false negatives) and the two locate replies
+@fails census never finishes: CWG LocateCensus
+> execute in minecraft:the_end run cwglocate census 16 -1200 0
+waitlog \[cwglocate\] census done 1800
+shell python3 -c "import json; d=json.load(open('kubejs/exported/worldgen/locate_census.json')); s=json.dumps(d); import re; [print(k, re.search(r'.{0,10}' + k + r'.{0,400}', s).group(0) if k in s else 'MISSING') for k in ('end_cities', 'end_city', 'end_house')]" 2>&1 | cut -c1-600; true
+> execute in minecraft:the_end run cwglocate census 48 -1200 0
+waitlog \[cwglocate\] census done 2400
+shell python3 -c "import json; d=json.load(open('kubejs/exported/worldgen/locate_census.json')); s=json.dumps(d); import re; [print(k, re.search(r'.{0,10}' + k + r'.{0,400}', s).group(0) if k in s else 'MISSING') for k in ('end_cities', 'end_city', 'end_house')]" 2>&1 | cut -c1-600; true
+> execute in minecraft:the_end positioned -1200 64 0 run locate structure minecraft:end_city
+waitlog (nearest minecraft:end_city|Could not find|end_city.*timed out) 300
+> execute in minecraft:the_end positioned -1200 64 0 run locate structure endersdelight:end_house
+waitlog (nearest endersdelight:end_house|Could not find|end_house.*timed out) 300
+expect \[cwglocate\] census done
+look PRB-END7-02: census done lines, the census rows for end_cities and end_house, the two locate replies

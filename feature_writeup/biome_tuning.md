@@ -2,19 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=c65d2d121c19 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Planned 3, In Progress 1, Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `worldgen/biomes #2` | Planned | S T | Unreachable targets (4 Nether / End + 10 Overworld) |
-| `worldgen/biomes #3` | Planned | S T | Skylands at 15 % |
-| `worldgen/biomes #4` | Planned | none | End model agreement 80 %, one seed |
-| `worldgen/biomes #9` | In Progress | S P T | Shadowlands not spawning in the End; raise the modded End dimension rate |
-| `worldgen/biomes #1` | Testing | S P T | Rarity floor, `target_pct`, 20,000-column samples, cave samples |
-| `worldgen/biomes #8` | Testing | S~ | Live End may lack crystal peaks and void barrens |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | `biome_config.json`: a multiplier or a replacement per biome, for every `multi_noise` dimension (Overworld from Terralith, End from Nullscape, vanilla Nether) | DEPLOYED (in the 2026-09-27 initial commit; the same 17 edits until 2026-10-19), applies to worlds created after it. Overworld rarity floor (53 more edits, `tools/biome_rarity_floor.py`) BUILT 2026-10-19, solved on a scratch server, DEPLOYED with 1.0.9 (2026-10-19 15:54) |
@@ -59,8 +46,8 @@ Share = the biome's % of its layer in the sample set (surface or underground); r
 | Overworld | `terralith:yosemite_cliffs`, `yosemite_lowlands` | 1.5 | 0.14 / 0.11 -> 0.2 / 0.16 % | |
 | Overworld | rarity floor + targets: 41 rare biomes lifted (37 surface, 4 cave), 9 never-spawning biomes targeted (volcanic crater included), 14 donors (tables below) | see below | | 2026-10-19 |
 | End | `nullscape:shadowlands` | 0.75 (0.5 before 2026-11-02, row #9) | 18.933 -> about 14.2 % (old samples; aimed about 16 % of the 21.3 % share) | confirm in the boot log (SQ-WG-BIOME-SHADOW) |
-| End | `nullscape:void_barrens` | 2 (0.75 before 2026-10-30) | 2.71 -> 5.41 % (2026-10-26 samples) | |
-| End | `nullscape:crystal_peaks` | 3 (0.25 before 2026-10-30) | 1.315 -> 3.95 % (2026-10-26 samples) | |
+| End | `nullscape:void_barrens` | 2 (0.75 before 2026-10-30) | 2.71 -> 5.41 % (2026-10-26 samples) | aimed 7.43 %, got 7.865 % (r1222; accepted, owner, 2026-12-23) |
+| End | `nullscape:crystal_peaks` | 3 (0.25 before 2026-10-30) | 1.315 -> 3.95 % (2026-10-26 samples) | aimed 10.14 %, got 7.01 % (r1222; accepted, owner, 2026-12-23) |
 | Nether | `minecraft:nether_wastes` | 2.0 | 34.9 -> 46.8 % | aimed 69.8 % |
 | Nether | `minecraft:basalt_deltas` | 0.666 | 18.6 -> 12.4 % | |
 | Nether | `minecraft:crimson_forest` | 0.75 | 21.4 -> 16.067 % | |
@@ -223,8 +210,9 @@ before), only when an input changed: the result is cached on the input hashes in
     to `biome_config.json` only when they change. Results are cached on the input files' hashes, so a `/reload` with no
     edit costs a hash. The last clean solve is also kept in `generation_scripts/worldgen/biome_layout_cache.json.gz`
     (ships with the pack; key adds a hash of the solver's class files), so a new launch reads it back instead of
-    solving. Delete the file to force a solve; a changed config, baseline, sample, solver setting or Creative Common solver
-    re-solves on its own and rewrites it. Log line on a hit: `inputs unchanged, reusing the last solve (disk)`.
+    solving. Deleting the instance file does not force a solve: `WorldgenFiles.readGzipText` then reads the copy inside the
+    Creative Common jar. Any edit to `biome_config.json` (the key hashes its raw text) forces one; a changed config,
+    baseline, sample, solver setting or Creative Common solver re-solves on its own and rewrites it. Log line on a hit: `inputs unchanged, reusing the last solve (disk)`.
 - **Applying it:** `biome_overrides.js` calls the tuner in `ServerEvents.highPriorityData` (fires during world load,
   world creation included) and adds the files to KubeJS's top-priority virtual datapack, above Terralith and Nullscape.
   Nothing is written to `kubejs/data`.
@@ -317,6 +305,8 @@ before), only when an input changed: the result is cached on the input hashes in
   less than usual.
 - [ ] **WG-05 End:** outer End islands in a new world -> shadowlands noticeably rarer than in a world made with
   `biomeLayout = false`; note how crystal peaks compare (F1).
+  Shadowlands sit in clusters (accepted; owner, 2026-12-16): SQ-WGE-01b wants the nearest one under 3000 blocks from
+  0 0, 3000 0, 0 3000 and -3000 -3000.
 - [ ] **WG-06 Skylands (F3):** `/locate biome terralith:skylands_spring` in a new world -> note the distance.
 - [ ] **WG-07 Replace:** set `replace_with` on a test biome, `/reload`, new world -> that biome never appears; its
   replacement takes its place.
@@ -338,7 +328,7 @@ before), only when an input changed: the result is cached on the input hashes in
 
 - By 2026-09-27 (initial git commit): Java solver (port of the node script), the current 17 edits.
 - 2026-09-30: samples resampled on a new seed and gzipped; model agreement 51 % -> 99 % (Overworld)
-  ([plan_1.0.3.md](plan_1.0.3.md) WG).
+  ([plan_1.0.3.md](plans_archive/plan_1.0.3.md) WG).
 - 2026-10-11: biome merges retired for biome fits.
 - 2026-10-14: samples refreshed (the current file's dates).
 - 2026-10-18: this writeup; findings F1 to F5; tests WG-01 to WG-08. No code changed.

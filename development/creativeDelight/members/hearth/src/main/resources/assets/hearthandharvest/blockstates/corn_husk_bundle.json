@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
+    "axis=x": {
+      "model": "hearthandharvest:block/corn_husk_bundle",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
       "model": "hearthandharvest:block/corn_husk_bundle"
+    },
+    "axis=z": {
+      "model": "hearthandharvest:block/corn_husk_bundle",
+      "x": 90
     }
   }
 }

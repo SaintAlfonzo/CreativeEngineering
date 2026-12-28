@@ -1,0 +1,11 @@
+{
+  "parent": "delightful:block/cantaloupe_plant_stage3",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "delightful:block/cantaloupe_plant",
+    "particle": "delightful:block/cantaloupe_plant",
+    "1": "minecraft:block/melon_top",
+    "2": "minecraft:block/melon_side",
+    "3": "delightful:block/cantaloupe_plant"
+  }
+}

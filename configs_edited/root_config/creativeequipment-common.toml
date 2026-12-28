@@ -51,7 +51,7 @@
 	#Fraction of downward (falling) speed removed each tick the brake is held - e.g. 0.02
 	#removes 2% of the current fall speed per tick. Deliberately gentle and multiplicative
 	#(not the flat per-tick subtraction used above) so the brake trims a dive instead of
-	#cancelling it outright.
+	#canceling it outright.
 	#Range: 0.0 ~ 1.0
 	downwardSlowFactorPerTick = 0.02
 	#Hard cap on fall speed (blocks/tick, positive number) while the brake is held and
@@ -81,7 +81,7 @@
 	#Client: ticks the step-up keys must be held before stepping up (20 = 1 second).
 	#Range: 0 ~ 100
 	holdTicks = 5
-	#Blocks the player may drift sideways from the stool's centre (knockback, pistons) before stepping off.
+	#Blocks the player may drift sideways from the stool's center (knockback, pistons) before stepping off.
 	#Range: 0.05 ~ 0.5
 	maxDrift = 0.3
 	#Taking damage knocks the player off the stool.
@@ -652,7 +652,7 @@
 #each hand ArmorItem an anonymous material named "felsic" / "echo_armor".
 #Add a row here for more materials - no rebuild needed.
 [armor_enchantability]
-	overrides = ["echo_armor:18", "felsic:21"]
+	overrides = ["echo_armor:18", "felsic:21", "immersiveengineering:faraday:5"]
 
 #Tier shields: copper / gold / iron / diamond / netherite / echo / felsic / dragon. 'iron' is
 #the vanilla minecraft:shield itself, tuned like the others. Immersive Engineering's shield
@@ -764,7 +764,7 @@
 			#Range: 0 ~ 100
 			magic = 0
 			#Range: 0 ~ 100
-			physical = 20
+			physical = 40
 			#Range: 0 ~ 100
 			elemental = 0
 
@@ -840,7 +840,7 @@
 			#Range: 0 ~ 100
 			magic = 30
 			#Range: 0 ~ 100
-			physical = 30
+			physical = 50
 			#Range: 0 ~ 100
 			elemental = 30
 
@@ -916,7 +916,7 @@
 			#Range: 0 ~ 100
 			magic = 25
 			#Range: 0 ~ 100
-			physical = 50
+			physical = 70
 			#Range: 0 ~ 100
 			elemental = 0
 
@@ -992,7 +992,7 @@
 			#Range: 0 ~ 100
 			magic = 50
 			#Range: 0 ~ 100
-			physical = 60
+			physical = 80
 			#Range: 0 ~ 100
 			elemental = 0
 
@@ -1068,7 +1068,7 @@
 			#Range: 0 ~ 100
 			magic = 60
 			#Range: 0 ~ 100
-			physical = 70
+			physical = 90
 			#Range: 0 ~ 100
 			elemental = 50
 
@@ -1144,7 +1144,7 @@
 			#Range: 0 ~ 100
 			magic = 75
 			#Range: 0 ~ 100
-			physical = 80
+			physical = 95
 			#Range: 0 ~ 100
 			elemental = 75
 
@@ -1294,7 +1294,7 @@
 		#Percent (0-100) of the hit absorbed, per damage kind. 0 = not blocked. See the [shields] header.
 		[shields.iron.reduction]
 			#Range: 0 ~ 100
-			physical = 40
+			physical = 60
 			#Range: 0 ~ 100
 			elemental = 0
 			#Range: 0 ~ 100
@@ -1415,4 +1415,8 @@
 	#Vertical pixels between overflow rows when compact is true (icons are 9px tall).
 	#Range: 1 ~ 9
 	compactRowSpacing = 4
+
+[faraday_glove]
+	#Client: the Faraday Gloves item texture, "original" or "feet".
+	itemTexture = "feet"
 

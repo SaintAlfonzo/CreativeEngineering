@@ -10,6 +10,8 @@
 pace 2
 
 ## SQ-HH-328 | corn maze locates naturally and generates (longer budget, three origins)
+@family server/worldgen/structures
+@feature hearth_and_harvest
 > locate structure hearthandharvest:corn_maze
 waitlog (is at \[|Could not find a structure of type "hearthandharvest:corn_maze") 650
 > execute positioned 2144 70 -2592 run locate structure hearthandharvest:corn_maze

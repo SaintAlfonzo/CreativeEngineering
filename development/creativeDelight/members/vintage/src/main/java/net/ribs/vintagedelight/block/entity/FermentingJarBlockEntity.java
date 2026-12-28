@@ -176,6 +176,22 @@ public class FermentingJarBlockEntity extends BlockEntity implements MenuProvide
         this.sides.invalidate();
     }
 
+    /**
+     * Creative Delight's mark on a break that gives the jar item (CookwareContents.KEEP_KEY, same string): the contents go
+     * into the item instead of dropping. Only valid in the tick of the break.
+     */
+    private static final String KEEP_KEY = "creativedelight:keep_contents";
+
+    public boolean keepingContents() {
+        CompoundTag data = getPersistentData();
+        return level != null && data.contains(KEEP_KEY) && data.getLong(KEEP_KEY) == level.getGameTime();
+    }
+
+    public boolean holdsAnything() {
+        for (int i = 0; i < itemHandler.getSlots(); i++) if (!itemHandler.getStackInSlot(i).isEmpty()) return true;
+        return !pendingEject.isEmpty();
+    }
+
     public void drops() {
         SimpleContainer inventory = new SimpleContainer(this.itemHandler.getSlots());
         for (int i = 0; i < this.itemHandler.getSlots(); i++) {

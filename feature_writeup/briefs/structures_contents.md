@@ -1,6 +1,6 @@
 # Brief: structures / contents
 
-Written 2026-10-21 from [todo/TODO.md](../todo/TODO.md) `# structures`, Sub `contents`. Feature writeups:
+Written 2026-10-21 from [todo/TODO.md](../todo/todo.csv) `# structures`, Sub `contents`. Feature writeups:
 [structure_tuning.md](../structure_tuning.md) (section 7 Todo "Structure contents", prefix `ST-`),
 [nether_worldgen.md](../nether_worldgen.md) (S1, S2, S5, S28), [mob_spawns.md](../mob_spawns.md) 9 ("Later: pillager
 overhaul"). Java paths are relative to `development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/`.

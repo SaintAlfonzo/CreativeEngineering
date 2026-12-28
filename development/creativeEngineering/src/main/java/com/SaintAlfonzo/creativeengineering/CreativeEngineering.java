@@ -19,7 +19,7 @@ import org.slf4j.Logger;
  * the engineering scripts (components, metals, wood, machines, the former Creative Computers rows). Requires Creative
  * Common (the shared helpers, the startup loader, the Common APIs) and Creative Compat.
  *
- * <p>This jar has no config file: TNT shrapnel, Ore Excavation's undo rules and BlockRunner surfaces are Creative
+ * <p>Its config files are creativeengineering-electrified.toml and creativeengineering-create6.toml: TNT shrapnel, Ore Excavation's undo rules and BlockRunner surfaces are Creative
  * Compat's (with [shrapnel], [surface] and [vein_undo]), the liquid XP bridge is Creative Magic's, the wooden bucket
  * Creative Delight's.
  *
@@ -38,6 +38,19 @@ public class CreativeEngineering {
 		// Precision sawblade and creosote-soaked sawdust (item/), the dragon breathing recipe type and serializer.
 		CreativeEngineeringItems.register(modEventBus);
 		DragonBreathingRecipeType.register(modEventBus);
+		com.SaintAlfonzo.creativeengineering.dust.DustLayers.register(modEventBus);
+
+		// Create 6's industrial iron window and pane (windows/) and item copying (create6/, creativeengineering-create6.toml)
+		if (ModList.get().isLoaded("create")) {
+			com.SaintAlfonzo.creativeengineering.windows.IndustrialIronWindows.register(modEventBus);
+			com.SaintAlfonzo.creativeengineering.create6.Create6Parts.register(modEventBus);
+		}
+
+		// Create Deco's metal set in rose gold (decor/)
+		if (ModList.get().isLoaded("createdeco")) com.SaintAlfonzo.creativeengineering.decor.RoseGoldDecor.register(modEventBus);
+
+		// Electrified rows and pylons (electrified/, creativeengineering-electrified.toml)
+		if (ModList.get().isLoaded("immersiveengineering")) com.SaintAlfonzo.creativeengineering.electrified.Electrified.register(modEventBus);
 
 		// IE: arc recycling of springs, prefixToIngotMap override (onServerAboutToStart).
 		MinecraftForge.EVENT_BUS.register(IECompat.class);
@@ -46,6 +59,8 @@ public class CreativeEngineering {
 		// only, and only with Create, whose emptying recipes it reads.
 		if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient() && ModList.get().isLoaded("create")) {
 			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeengineering.compat.DrinkFluidEffects::onRecipesUpdated);
+			// Create 6 looks from the donor jar (donor/, client only)
+			com.SaintAlfonzo.creativeengineering.donor.Create6Looks.register(modEventBus);
 		}
 
 		LOGGER.info("[creativeengineering] loaded");

@@ -4,27 +4,10 @@ Written 2026-11-29 (plan_creative_flesh.md section 12, phase D1; TODO `mod-integ
 
 Written for: the owner and agents working on the flesh mods. Own mod `creativeflesh` (development/creativeFlesh,
 `creativeflesh-1.0.0.jar`, side both, GPL-3.0-only), package `com.SaintAlfonzo.creativeflesh`. Plan and rulings:
-[plan_creative_flesh.md](plan_creative_flesh.md); Flesh That Hates report: [flesh_that_hates.md](flesh_that_hates.md);
+[plan_creative_flesh.md](old_plans_need_execute/plan_creative_flesh.md); Flesh That Hates report: [flesh_that_hates.md](flesh_that_hates.md);
 the biome: [visceral_heap.md](visceral_heap.md). Test prefix `FTH-` (rows `feature_writeup/testing/rows/FTH.qb`).
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=11655eddf569 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Testing 10), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `mod-integration #38` | Testing | SQ-FTH-32, SQ-FTH-33, SQ-FTH-34, SQ-FTH-34b, SQ-FTH-38, CQ-FTH-32 | Flesh That Hates P1: leave out every FTH block, the Bulwark, the Spawner, both effects, the potion and the Flesh Detector; no griefing, no /fill, no evolution, no incubator growth; flesh names without SCP; upstream bug fixes |
-| `mod-integration #47` | Testing | SQ-FTH-54, CQ-FTH-54, SQ-FTH-55, SQ-FTH-55b, CQ-FTH-55 | Creative Flesh mod: requires Creative Worldgen, Biomes O' Plenty, Flesh That Hates and Biomancy; the Visceral Heap and flesh features turn on only with it |
-| `mod-integration #48` | Testing | SQ-FTH-56, SQ-FTH-57 | Flesh Slice and Cooked Flesh Slice: names, food values, cutting Flesh into 4 and Porous Flesh into 2 on the cutting board and saw |
-| `mod-integration #49` | Testing | SQ-FTH-58, CQ-FTH-56 | With Creative Flesh, the Murmur drops 3 to 6 Elastic Fibers and Elastic Tendon is hidden; the Tendon Whip takes Flesh Tendons and any claw, its tendon loop recolored |
-| `mod-integration #51` | Testing | SQ-FTH-64, SQ-FTH-64b, SQ-FTH-64c, SQ-FTH-64d, SQ-FTH-64e, CQ-FTH-63 | Despoil renamed Harvesting (enchantment, effect, sickle): Uncommon, no empty-hand roll, chance per part from a table per mob, vanilla mobs drop fangs, claws, marrow, bone fragments and other parts |
-| `mod-integration #52` | Testing | SQ-FTH-60, SQ-FTH-61, CQ-FTH-56 | Flesh Bits merged into Flesh Slice (every source and use); raw meats decompose to 1 slice |
-| `mod-integration #53` | Testing | SQ-FTH-62, CQ-FTH-56, SQ-FTH-64, SQ-FTH-64d | Sinew merged into Elastic Fibers (every source and use); mobs drop 1 to 3 fibers in its place |
-| `mod-integration #54` | Testing | CQ-FTH-56 | Flesh recolors: Flesh Slice, Living Flesh (eye kept) and Elastic Fibers on the Biomes O' Plenty flesh palettes; Bile Gland keeps its color |
-| `mod-integration #55` | Testing | SQ-FTH-61, CQ-FTH-56 | Head and skull decomposition: Bone Fragments and Exotic Dust (wither skull Withering Ooze), no Flesh Slices; part of the approved Decomposer yields |
-| `mod-integration #56` | Testing | SQ-FTH-58, SQ-FTH-61, CQ-FTH-56 | Approved Decomposer yields: changed, new and removed inputs (teeth and claws to Sharp Fang and Claw, new Tough Fibers inputs, no golden or cooked food); any claw in the Tendon Whip |
-<!-- generated:status_index end open_work -->
 
 - Requires Creative Common, Creative Compat, Creative Worldgen, Biomes O' Plenty, Architects' Palette, Flesh That Hates
   and Biomancy (all mandatory, AFTER; A2, R1). Flesh That Hates 1.0.1 and Biomancy 2.3.2.0 are untouched jars in
@@ -92,7 +75,7 @@ Biomancy CC BY-NC 4.0, Flesh That Hates AFL 3.0, Alex's Mobs LGPL).
 
 ## 4. Flesh That Hates removals (D2)
 
-Plan: [plan_flesh_that_hates.md](plan_flesh_that_hates.md) 3.1 to 3.4 and A5; report: [flesh_that_hates.md](flesh_that_hates.md).
+Plan: [plan_flesh_that_hates.md](old_plans_need_execute/plan_flesh_that_hates.md) 3.1 to 3.4 and A5; report: [flesh_that_hates.md](flesh_that_hates.md).
 Code: `com.SaintAlfonzo.creativeflesh.fth` (helpers) and `.mixin.fth` (mixins, `remap = false`, SRG names; the AP target
 validator is off).
 
@@ -174,7 +157,7 @@ No pack script names a Flesh That Hates id (checked 2026-11-29), so nothing in K
 
 ## 7. Items and Biomancy merges (D3)
 
-Plan: [plan_creative_flesh.md](plan_creative_flesh.md) sections 4, 6 and 8 (R4, R6, R18 to R24, R43 to R54, R58 to R60,
+Plan: [plan_creative_flesh.md](old_plans_need_execute/plan_creative_flesh.md) sections 4, 6 and 8 (R4, R6, R18 to R24, R43 to R54, R58 to R60,
 A9, A10, A14, A15). Everything here is Creative Flesh's, so it is on only while the jar is loaded.
 
 ### 7.1 Overlays: files served from another mod's pack
@@ -250,7 +233,7 @@ Heads give Bone Fragments and Exotic Dust (wither skull Withering Ooze), no slic
 
 ## 8. Harvesting (D4, `#51`, `#53`)
 
-Plan: [plan_creative_flesh.md](plan_creative_flesh.md) section 7 (R13 to R17, R31, R34 to R42, R51, R61, R62, A11 to
+Plan: [plan_creative_flesh.md](old_plans_need_execute/plan_creative_flesh.md) section 7 (R13 to R17, R31, R34 to R42, R51, R61, R62, A11 to
 A13). Source of truth [harvest_matrix.csv](flesh_that_hates/harvest_matrix.csv) (percent at Harvesting I).
 
 **Names (R13).** Biomancy's Despoil enchantment and effect read Harvesting, the Despoil Sickle ("Flesh Plunderer"
@@ -310,7 +293,7 @@ Java callers: `Harvesting.level(LootContext)` or `Harvesting.level(Entity)`.
 
 ## 9. Flesh mob loot (D5, `#39`)
 
-Plan: [plan_creative_flesh.md](plan_creative_flesh.md) section 5 (R2, R3, R29 to R35, R37, A11). Source of truth
+Plan: [plan_creative_flesh.md](old_plans_need_execute/plan_creative_flesh.md) section 5 (R2, R3, R29 to R35, R37, A11). Source of truth
 [flesh_loot.csv](flesh_that_hates/flesh_loot.csv). `tools/gen_cf_flesh_loot.py` (`/cdevgen run cf_flesh_loot`, `--check`,
 in `check_all.py`) writes `cfoverlay/flesh_that_hates/data/flesh_that_hates/loot_tables/entities/<id>.json`, the default
 table of each kept mob, served from Flesh That Hates' own pack (upstream ships none; its die procedures dropped Flesh
@@ -332,7 +315,7 @@ the proposal's 1-3 (4x would be 4-12); the CSV value ships. The Harvesting modif
 
 ## 10. Flesh mob type, cutting hits, Entrails (D5, `#39`)
 
-Plan: [plan_flesh_that_hates.md](plan_flesh_that_hates.md) 3.2 and 3.7 (R4, R11 to R14, A6, A7); plan_creative_flesh.md
+Plan: [plan_flesh_that_hates.md](old_plans_need_execute/plan_flesh_that_hates.md) 3.2 and 3.7 (R4, R11 to R14, A6, A7); plan_creative_flesh.md
 R30. Config `config/creativeflesh-common.toml` (`CFConfig`, section `[flesh_mobs]`; every number there, A4; copy to
 `configs_edited/` once the owner tunes it).
 
@@ -396,7 +379,7 @@ Flesh Pillager's kills come as msgId `creativeflesh.slash`, the others as `mob`.
 
 ## 11. Conversions in the Heap (D6, `#40`)
 
-Plan: [plan_flesh_that_hates.md](plan_flesh_that_hates.md) section 4 (R1, R3, R9, R10; intake 10 to 14, 24). Code in
+Plan: [plan_flesh_that_hates.md](old_plans_need_execute/plan_flesh_that_hates.md) section 4 (R1, R3, R9, R10; intake 10 to 14, 24). Code in
 `conversion/`; config `[conversion]` in `config/creativeflesh-common.toml` (`CFConfig.CONVERSION`). Data-driven lists are
 Creative Flesh tags (A1: the plan's `creativeworldgen` namespace is `creativeflesh`).
 
@@ -454,7 +437,7 @@ section in `CFConfig` (`FLESH_MOBS`, `CONVERSION`); add `[incubators]` the same 
 
 ## 12. Incubators and lifeforce (D7, `#41`)
 
-Plan: [plan_flesh_that_hates.md](plan_flesh_that_hates.md) section 5 (intake 28 to 44, R5 to R7, A3, A4). Code in
+Plan: [plan_flesh_that_hates.md](old_plans_need_execute/plan_flesh_that_hates.md) section 5 (intake 28 to 44, R5 to R7, A3, A4). Code in
 `incubator/`; config `[incubators]` in `config/creativeflesh-common.toml` (`CFConfig.INCUBATORS`). Every number is a
 config value (A4 first guesses, tuned in D11).
 
@@ -565,6 +548,26 @@ save and load).
 | `particles`, `pulseInterval`, `pulseCount`, `dripChance`, `bigDripInterval`, `bigChunkChance`, `ringInterval`, `ringPoints` | true, 40, 12, 0.25, 10, 0.3, 4, 2 | particles |
 | `hoverMin`, `hoverMax`, `wallClearance`, `nudge` | 1, 3, 3, 1.0 | floating |
 
+### 12.1 Colony awareness (`mod-integration #200`, built 2026-12-17)
+
+Design: [plan_flesh_2.md](plan_flesh_2.md) section 7, approved with R84 (D80 to D82) and R104 (D130, D131). Code: `incubator/Awareness`,
+`AwarenessRules`, `InvestigateGoal`, `IncubatorEvents`, `IncubatorSpawning`, `IncubatorCommand`; config `[awareness]` in
+`config/creativeflesh-common.toml` (`CFConfig.AWARENESS`).
+
+| Part | How it works |
+|---|---|
+| Who notices | the main claiming the chunk; outside every claim the nearest main in range. A big main in range silences small ones (R13, D130); when it dies the last small one reacts |
+| Range | `smallRange` 70, `bigRange` 210 blocks (R43) |
+| Trigger | `fleshTouches` 10 different flesh blocks (`#creativeflesh:conversion_ground`) broken or stepped on by one player, or one attack on a flesh mob. Survival players only. Stepped on: the block under a player on the ground, looked at twice a second, so standing still counts once (D131); the check starts only in claimed chunks and each player has their own cooldown (R104, code to follow) |
+| Spot | the 32 x 32 x 32 cube of the last trigger; a hotbar message ("The flesh has noticed you.") and an update only from a different cube |
+| Forgetting | `forgetTicks` 72000, 3 days (R43) |
+| Mobs | loaded flesh mobs in range without a target walk to the spot at `investigateSpeed` 1.0, look around, then return to normal (`mobsInvestigate`); emerging, floating and big mobs are skipped |
+| Spawns | `IncubatorSpawning.findFace` prefers the valid flesh face nearest the spot; while the spot is fresh and a player is near the tries come twice as often, using at most `extraSpawnShare` 0.5 of the tank (D81) |
+| Saving | with the incubator data: per main the spot, time and the player counters |
+| Command | `/cflesh awareness` prints `awareness main=ID ... spot=X,Y,Z|none ... messages=N` per main |
+
+Flesh with no incubator in range, such as most natural flesh of the Heap, does nothing.
+
 ## 13. Tests
 
 | ID | Check | Row |
@@ -584,6 +587,8 @@ save and load).
 | FTH-62 | Sinew merged, Elastic Tendon hidden; recolors, hidden items in JEI and tabs | SQ-FTH-62, CQ-FTH-56 |
 | FTH-63 | Harvesting names, enchanting table (Uncommon), items, Silk Touch, JEED text | CQ-FTH-63 |
 | FTH-64 | Harvesting drops per the matrix; bone rolls; no parts without Harvesting or from flesh mobs; the sickle as level I | SQ-FTH-64, SQ-FTH-64b to SQ-FTH-64e |
+| FTH-70 | Awareness trigger and cube: ten broken flesh blocks are noticed, nine are not; the same cube says it once. PASSED 2026-12-17 (r1221a, SQ-FTH-70) | SQ-FTH-70 |
+| FTH-71 | Awareness by attack: a hit on a flesh mob from a survival player is noticed (the row reads no spot after the first hit and a spot after the second), never from a creative one. PASSED 2026-12-17 (r1221b, SQ-FTH-71) | SQ-FTH-71 |
 | FTH-27 | Flesh mob tag and type on the 12 mobs | SQ-FTH-27 |
 | FTH-28 | Effects as on a player | SQ-FTH-28 |
 | FTH-29 | Smite V +12.5 against a flesh mob; Smite text | SQ-FTH-29, CQ-FTH-50 |
@@ -604,3 +609,5 @@ save and load).
 | FTH-44 | Promotion: a small main with 5 counted subs, 630 LF and 2000 spent pays 500; a floating Big Incubator becomes main, claim 5 x 5, the small one its sub | SQ-FTH-44 |
 | FTH-45 | Floating: hovers 1 to 3 blocks up, no gravity, nudge at most 1 block per load, never into blocks | SQ-FTH-45 |
 | FTH-46 | Particles: pulse and drips on all, chunk drips on big ones, the ring only on mains; emerging looks | CQ-FTH-46 |
+
+- SQ-FTH-59 FAIL 2026-12-01 (r1130w2): scp_6105 (Snatcher) `cdevtest kill n=20` killed 0, no drops; the other 14 kill lines killed 20 (TODO `mod-integration #39`)

@@ -1,0 +1,64 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "botanypots"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "delightful"
+    }
+  ],
+  "type": "botanypots:crop",
+  "seed": {
+    "item": "delightful:mini_pumpkin_seeds"
+  },
+  "categories": [
+    "dirt",
+    "farmland"
+  ],
+  "growthTicks": 1200,
+  "display": {
+    "type": "botanypots:transitional",
+    "phases": [
+      {
+        "block": "delightful:mini_pumpkin_plant",
+        "properties": {
+          "age": 0
+        }
+      },
+      {
+        "block": "delightful:mini_pumpkin_plant",
+        "properties": {
+          "age": 1
+        }
+      },
+      {
+        "block": "delightful:mini_pumpkin_plant",
+        "properties": {
+          "age": 2
+        }
+      },
+      {
+        "block": "delightful:mini_pumpkin_plant",
+        "properties": {
+          "age": 3
+        }
+      }
+    ]
+  },
+  "drops": [
+    {
+      "chance": 1.0,
+      "output": {
+        "item": "delightful:mini_pumpkin"
+      }
+    },
+    {
+      "chance": 0.05,
+      "output": {
+        "item": "delightful:mini_pumpkin_seeds"
+      }
+    }
+  ]
+}

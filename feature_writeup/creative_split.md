@@ -16,21 +16,6 @@ Written for: the owner, and the agents that will run the audit sweeps. Related: 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=f2ab195651d3 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (Planned 1, Testing 7), 3 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creativesplit/deps #27` | Planned | S C | Audit leftovers: soft Java references, assets, pack files naming Creative jars |
-| `creativesplit/audit #1` | Testing | none | Audit patcherMod and the pack folders for the split: carve Engineering, Equipment, Worldgen, Compat, Calendar, Devtools (and CD / CB rows) first, the remainder becomes Creative Common |
-| `creativesplit/deps #26` | Testing | S | Data that names an optional mod sits behind a guard (audit) |
-| `creativesplit/ids #23` | Testing | S+ C | Ids that name the wrong owner jar: event subscriber mod ids, WTHIT plugin and option ids, JEI plugin uids and category ids, network channels; `ce` / `CE` commands, classes, member mod ids and constants outside Engineering |
-| `creativesplit/ids #24` | Testing | S~ C P | Creative Delight content to the `creativedelight` namespace |
-| `creativesplit/ids #25` | Testing | S+ C P | Other jars to their own namespaces |
-| `creativesplit/namespace #13` | Testing | S~ | Move Creative Common's data to the `creativecommon` namespace; meal tooltips to CD, two fixes to Compat, Curios slots to Equipment |
-| `creativesplit/regression #14` | Testing | S~ C | Feature regression of every Creative jar after the split |
-<!-- generated:status_index end open_work -->
-
 - The audit is **read-only**. It produces an inventory (section 7) that puts every Creative Common class, mixin, config
   section, resource folder and pack-folder script into exactly one target jar, lists the cross-jar calls, and fixes
   the carve order. Execution plans are written per jar after the owner signs off on the audit.
@@ -127,7 +112,7 @@ missed.
 
 Taken from creative_brewing.md 4.1 and creative_calendar.md 3, extended to several jars:
 
-1. **Superseded 2026-11-09 (owner): content is registered under the id of the mod it belongs to**, saves carried by the swap lists ([plan_cd_namespace.md](plan_cd_namespace.md) section 0; TODO `creativesplit/ids #24`, `#25`). Original rule, kept as the record: **Ids stay.** Every registered id keeps the `creativeengineering:` namespace whichever jar registers it (a
+1. **Superseded 2026-11-09 (owner): content is registered under the id of the mod it belongs to**, saves carried by the swap lists ([plan_cd_namespace.md](old_plans_need_execute/plan_cd_namespace.md) section 0; TODO `creativesplit/ids #24`, `#25`). Original rule, kept as the record: **Ids stay.** Every registered id keeps the `creativeengineering:` namespace whichever jar registers it (a
    `DeferredRegister` for that namespace). No conversions (CLAUDE.md). Lang keys keep their names.
    Exception (owner, 2026-11-04, 7.14): Creative Common's own data (nothing registered) moved to `creativecommon`.
 2. **Dependencies point down.** Common depends on nothing of ours. Content jars depend on Common, and Calendar sits
@@ -498,7 +483,7 @@ which sets `defaultRequire: 1`). Client rows and the baby squid row remain. Deta
   `compat/RemainderView` for the WTHIT leftover line. babyMobs and incubationAdditions nested as CD members
   (`members/babymobs`, `members/incubation`; mod ids unchanged). CD scripts: sample syringe, `other/harvest.js`, the
   kitchen, crop and food-fluid tag rows, Delight names and the bowl / basket / soil tooltips.
-- Creative Common 1.1.07 (never installed before; holds both the CB and CD API changes). CB and CD require `[1.1.07,)`.
+- Creative Common 1.1.07 (never installed before; holds both the CB and CD API changes). CB and CD require `1.1.07,)`.
 - Instance config values were moved by hand into the CB and CD files and `configs_edited/`.
 - **Settled (owner):** `other/harvest.js` (metal and ore mining tiers) goes to **Equipment**. It moved to CD in this wave, so the Equipment carve must take it back out of CD's script tree.
 - **Known:** `tools/gen_dd_dishes.py --check` cannot see models inside nested jars (old gap); `tools/remainder_buffer_test`
@@ -506,7 +491,7 @@ which sets `defaultRequire: 1`). Client rows and the baby squid row remain. Deta
 - **Install** (game closed, after SQ-CS2 and SQ-CMP pass): `./gradlew :creativeCommon:installToMods
   :creativeCompat:installToMods :creativeCalendar:installToMods :creativeDelight:installToMods
   :creativeBrewing:installToMods --offline`. Scratch: SQ-CBM, SQ-CBJ4, SQ-CDS, SQ-CDJ4 in
-  [scratch_queue.md](testing/scratch_queue.md).
+  [scratch_queue.md (in the removed `scratch_queue.md`).
 
 - **Installed 2026-11-01:** Creative Common 1.1.07, Compat, Calendar, CD, CB in the dev instance `mods/`.
 - **Client tests on hold (owner):** every client row for waves 2 to 7 is pinned until wave 8 is done or later, then run as one bulk session. Server rows keep running per carve.
@@ -840,6 +825,8 @@ Worldgen had it), Devtools' two Worldgen dumps also `requires: creativeworldgen`
 set, mead, King Danis wine, IE JEI buckets, TMTED items, More Immersive Wires redstone parts, Create Questing blueprint)
 and the dict validators skip absent mods and globs; sky islands in group `sky`.
 
+- SQ-SPF-51 FAIL 2026-12-01 (r1130w2): wooden water bucket placed no water through `pbot use` (vanilla bucket behaves the same in SQ-FCK, bot aim unproven) (TODO `recipes/engineering #10`)
+
 ### 7.19 Interface carve and owner moves (2026-11-07; built, NOT installed by this session, not booted, not tested)
 
 Owner notes of 2026-11-07, with the answers to the conflicts found:
@@ -867,7 +854,7 @@ CQ-CIF-01). `configs_edited/` copies are untouched: the merge moves the values o
 
 ### 7.20 Ids that named the wrong owner jar, `ce` names outside Engineering (2026-11-07; built, NOT installed, not booted, not tested)
 
-Plan and full lists: [plan_owner_ids.md](plan_owner_ids.md) (D1 and D2 taken as recommended). Only ids not saved in
+Plan and full lists: [plan_owner_ids.md](old_plans_need_execute/plan_owner_ids.md) (D1 and D2 taken as recommended). Only ids not saved in
 worlds moved; registered ids, NBT keys, capability ids and the stepstool keybind keep their names (rule 1).
 
 - Fixed: `TitlePlaques` (Compat) and `ArmorOverflowRenderer` (Equipment) kept Common's mod id in
@@ -894,7 +881,7 @@ Build: the nine jars `:build` OK, MassPlacerTest 30/30. Tests: scratch section S
 
 ### 7.21 Optional-mod references in data (2026-11-14; built and installed 23:30, scratch server PASSED r1115)
 
-[plan_bugfix_1114.md](plan_bugfix_1114.md) 5.2. Lint `tools/optional_ref_audit.py` (plain lint, reads the sources and
+[plan_bugfix_1114.md](old_plans_need_execute/plan_bugfix_1114.md) 5.2. Lint `tools/optional_ref_audit.py` (plain lint, reads the sources and
 `mods/`, not the dumps, so not in generators.json; usage in its docstring). Per jar: every data and asset JSON of
 `src/main/resources`, the bundle members, CD's generated `packs/worldgen/` and the instance trees the jar copies in
 (build.gradle `scriptTrees` / `dataTrees`); ids mapped to their mod through the installed jars and has.js `_modOf`;
@@ -926,7 +913,7 @@ Fixed (guard used):
 2. Display Delight dishes: `placed_vegetable_omelet` (Brewin'), `placed_suspicious_bacon_and_eggs` (Hostile Delight),
    `placed_diced_potatoes_with_egg_and_tomato` and `placed_omelette` (More Delight) get `requires` in
    `displaydelight_dishes.json` (no block without the mod, as the corn popsicle) and their loot tables move to
-   `packs/mods/<mod>/`. (`tools/gen_dd_dishes.py` still names the old `creativeengineering/` paths: stale, not run.)
+   `packs/mods/<mod>/`. (`tools/gen_dd_dishes.py` writes these paths since 2026-12-24.)
 3. Hearth and Harvest `four_leaf_clover` block loot (drops Buzzier Bees' clover) to `packs/mods/buzzier_bees/`.
 4. Items from an optional mod inside a shared loot table: the entry becomes a `minecraft:loot_table` reference (same
    weight and functions) to a one-item table `<ns>:mod_items/<mod>/<item>` in `packs/mods/<mod>/`; without the mod it is
@@ -941,11 +928,12 @@ Fixed (guard used):
    `lingerification_list` (IE).
 
 Deferred (TODO `creativesplit/deps #27`): the 53 `java-soft` files (texture and JEI ids, NBT keys, translators,
-defaulted-registry lookups: none can fail a load), the 124 asset files, and the pack's own files that name an
-optional Creative jar (`--pack`: `kubejs/data/vinery/worldgen/configured_feature/*grape_bush.json` x6 name Vinery
-blocks, yet c2_nobrew booted with them; `kubejs/data/salt/loot_tables/cauldron_evaporation/*` x3 and
-`miners_delight/.../potted_gossypium` name CD items). `_biome_rules.js` checks `Platform.isLoaded(ns)`, not
-`global.has.mod`, so a namespace in `_modOf` would read as absent (none in the rules today).
+defaulted-registry lookups: none can fail a load), the 124 asset files, and nothing else: the pack's own
+files that named an optional Creative jar moved into that jar on 2026-12-24. The 6 Vinery `*grape_bush.json` configured
+features are Creative Brewing's own `data/vinery/`; the 3 salt cauldron evaporation tables and Miner's
+`potted_gossypium` are Creative Delight's: its `salt.js` writes the first (`R.cauldronEvaporation`), the second is in
+`packs/mods/miners_delight/`. The Vinery and Miner's ports' upstream packs would still win over the jar files, so their
+translators leave those files out (load order: [pack-layout](agent_notes/pack-layout.md)). `_biome_rules.js` asks `global.has.mod`.
 
 Optional mods behind a guard (the SQ-DEP-09 drop-one set, from `--guarded`): brewinandchewin (CB), buzzier_bees,
 corn_delight, create_factory, fruitsdelight, hostiledelight, moredelight, supplementaries, upgrade_aquatic, vinery (CB),
@@ -961,10 +949,10 @@ Scratch run r1115 (2026-11-15, [scratch_run_2026-11-15.md](testing/scratch_run_2
 
 ## 8. History
 
-- 2026-11-17: P3c of [plan_rules_fixes.md](plan_rules_fixes.md) section 12f: the Vinery grass slab calls `GrassSeasonHook` (Calendar's `VineryGrassSlabSeasonMixin` deleted), the Vinery port registers its clock with `DateMoves` (Calendar's reflection deleted), the coaster offset moved into the Brewin' renderer (Delight's mixin and its `compileOnly project(':backportedBrewin')` deleted); Brewing requires Creative Loot (D25). Kept: `HHBlocks.HOPS_ON` (a registration-time mod check, Delight does not require Brewing), the pizza ids in Feast Plating JEI, Calendar's Nether's Delight class name (owner).
-- 2026-11-17: P3b of [plan_rules_fixes.md](plan_rules_fixes.md) section 12f (D24): Vintage Delight's lush grass calls Calendar's `GrassSeasonHook` itself (Delight requires Calendar) and Calendar's `VintageLushGrassSeasonMixin` is gone; Calendar has `time.DateMoves` for clocks that follow `/ccaltime date`, the Vinery port registers in P3c; Delight requires Creative Loot (D25). Remaining edges in the map (CD and Calendar rows).
-- 2026-11-17: P3a of [plan_rules_fixes.md](plan_rules_fixes.md): every script pack outside Delight and Brewing binds `global.NCH.forPack(<its namespace>)` (Compat recipe ids now `creativecompat:`); `dragon_breathing.js` moved to Magic, `creative_labels.js` to Labels (the Labels jar copies `kubejs/data/creativelabels/kubejs/` and requires Common and KubeJS), `botany_pots.js` to Compat; the tag fills a jar's Java reads moved into that jar (Compat BlockRunner hooks, Equipment bottled air, Common WTHIT Silk Touch); queue SQ-RFX-01 to -06, CQ-RFX-01, -02.
-- 2026-11-17: namespace binding in Common ([plan_rules_fixes.md](plan_rules_fixes.md) section 6, D22): `global.NCH.forPack(ns)` (recipe ids and `R.logName` in the folder's namespace), `global.reg.forPack(ns)` for registrations, `_lib/profession_dict.js`; `tools/namespace_lint.py` in report mode lists what each jar still writes outside its namespace ([namespace_report.md](namespace_report.md)). Scripts switch over in P3.
+- 2026-11-17: P3c of [plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) section 12f: the Vinery grass slab calls `GrassSeasonHook` (Calendar's `VineryGrassSlabSeasonMixin` deleted), the Vinery port registers its clock with `DateMoves` (Calendar's reflection deleted), the coaster offset moved into the Brewin' renderer (Delight's mixin and its `compileOnly project(':backportedBrewin')` deleted); Brewing requires Creative Loot (D25). Kept: `HHBlocks.HOPS_ON` (a registration-time mod check, Delight does not require Brewing), the pizza ids in Feast Plating JEI, Calendar's Nether's Delight class name (owner).
+- 2026-11-17: P3b of [plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) section 12f (D24): Vintage Delight's lush grass calls Calendar's `GrassSeasonHook` itself (Delight requires Calendar) and Calendar's `VintageLushGrassSeasonMixin` is gone; Calendar has `time.DateMoves` for clocks that follow `/ccaltime date`, the Vinery port registers in P3c; Delight requires Creative Loot (D25). Remaining edges in the map (CD and Calendar rows).
+- 2026-11-17: P3a of [plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md): every script pack outside Delight and Brewing binds `global.NCH.forPack(<its namespace>)` (Compat recipe ids now `creativecompat:`); `dragon_breathing.js` moved to Magic, `creative_labels.js` to Labels (the Labels jar copies `kubejs/data/creativelabels/kubejs/` and requires Common and KubeJS), `botany_pots.js` to Compat; the tag fills a jar's Java reads moved into that jar (Compat BlockRunner hooks, Equipment bottled air, Common WTHIT Silk Touch); queue SQ-RFX-01 to -06, CQ-RFX-01, -02.
+- 2026-11-17: namespace binding in Common ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) section 6, D22): `global.NCH.forPack(ns)` (recipe ids and `R.logName` in the folder's namespace), `global.reg.forPack(ns)` for registrations, `_lib/profession_dict.js`; `tools/namespace_lint.py` in report mode lists what each jar still writes outside its namespace ([namespace_report.md](namespace_report.md)). Scripts switch over in P3.
 
 - 2026-11-07, owner: interface (JEI, WTHIT, tooltips) moves to Compat, Detail Armor Bar to Equipment, Caffeinated to
   Delight, Better Beacons potions to Brewing; Gravity and the IE fluid input stay in Common; wandering trader marked for a

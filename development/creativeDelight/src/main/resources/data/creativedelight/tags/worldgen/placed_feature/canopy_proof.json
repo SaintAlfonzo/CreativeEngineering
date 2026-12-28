@@ -21,6 +21,8 @@
 		{"id": "delightful:patch_wild_salmonberries", "required": false},
 		{"id": "farmersrespite:patch_wild_tea_bush", "required": false},
 		{"id": "corn_delight:patch_wild_corn", "required": false},
+		{"id": "creativedelight:wild/mini_melon", "required": false},
+		{"id": "creativedelight:wild/mini_pumpkin", "required": false},
 		{"id": "creativedelight:wild/pumpkin", "required": false},
 		{"id": "creativedelight:wild/raspberry_bush", "required": false},
 		{"id": "creativedelight:wild/sweet_berries", "required": false}

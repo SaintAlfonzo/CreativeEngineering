@@ -110,4 +110,7 @@
 	#The Structure Catalogue world type (cdevplace/StructureCatalogue): lays out every structure on the
 	#first start of such a world, and /cdevplace catalogue build.
 	structureCatalogue = true
+	#The Oxidized Test world type (oxidizedtest/OxidizedTestWorld): lays out every Creative Oxidation
+	#target block in every stage and state on the first start of such a world.
+	oxidizedTest = true
 

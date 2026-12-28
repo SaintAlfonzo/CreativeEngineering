@@ -1,0 +1,18 @@
+{
+  "type": "creativeworldgen:heap_teeth",
+  "config": {
+    "base": [
+      "biomesoplenty:flesh",
+      "biomesoplenty:porous_flesh"
+    ],
+    "height": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 4,
+        "max_inclusive": 12
+      }
+    },
+    "sharp_chance": 0.6,
+    "hanging_chance": 0.5
+  }
+}

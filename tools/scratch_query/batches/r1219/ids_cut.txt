@@ -1,0 +1,35 @@
+# r1219 ids past the caps (server 8 h, client 4 h): next pass (scratch_run_2026-12-18.md section 10); TODO rows after the id; reasons in why.csv
+CQ-UI-04  # client cap (4 h): never run
+CQ-VH-01  # client cap (4 h): never run
+CQ-VH-02  # client cap (4 h): never run
+CQ-VH-04  # client cap (4 h): never run
+CQ-VH-30  # client cap (4 h): never run
+CQ-VTD-02  # client cap (4 h): never run
+CQ-VTD-03  # client cap (4 h): never run
+CQ-VTD-04  # client cap (4 h): never run
+CQ-VTD-05  # client cap (4 h): never run
+CQ-WC-04  # client cap (4 h): never run
+CQ-WL-01  # client cap (4 h): never run
+CQ-WL-07  # client cap (4 h): never run
+CQ-WL-08  # client cap (4 h): never run
+CQ-WL-09  # client cap (4 h): never run
+CQ-WL-10  # client cap (4 h): never run
+CQ-WL-11  # client cap (4 h): never run
+CQ-WL-15  # client cap (4 h): never run
+CQ-WL-16  # client cap (4 h): never run
+CQ-WL-19  # client cap (4 h): never run
+CQ-WL-20  # client cap (4 h): never run
+FF-16  # client cap (4 h): never run
+FF-18  # client cap (4 h): never run
+FF-20  # client cap (4 h): never run
+IP-57  # client cap (4 h): never run
+IP-64  # client cap (4 h): never run
+PL-10  # client cap (4 h): never run
+SQ-BBQ-13  # client cap (4 h): never run
+SQ-TP-17  # client cap (4 h): never run
+SQ-TSY-02  # client cap (4 h): never run
+TI-30  # client cap (4 h): never run
+TT-43  # client cap (4 h): never run
+TT-44  # client cap (4 h): never run
+VTD-87  # client cap (4 h): never run
+SQ-OXD-15  # client cap (4 h): stale: PASS 2026-12-10, change 2026-12-16 (6 days)

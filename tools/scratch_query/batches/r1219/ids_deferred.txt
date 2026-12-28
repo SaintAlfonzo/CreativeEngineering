@@ -1,0 +1,273 @@
+# r1219 deferred ids, with the reason (scratch_run_2026-12-18.md section 10); TODO rows after the id; reasons in why.csv
+AL-41  # no batch row; open writeup test (feature_writeup/alcohol.md:714) needs a server row written
+AL-77  # no batch row; open writeup test (feature_writeup/alcohol.md:670) needs a server row written
+AL-80  # no batch row; open writeup test (feature_writeup/alcohol.md:673) needs a server row written
+AL-81  # no batch row; open writeup test (feature_writeup/alcohol.md:674) needs a server row written
+AL-82  # no batch row; open writeup test (feature_writeup/alcohol.md:675) needs a server row written
+AL-83  # no batch row; open writeup test (feature_writeup/alcohol.md:676) needs a server row written
+AL-84  # no batch row; open writeup test (feature_writeup/alcohol.md:677) needs a server row written
+AL-90  # no batch row; open writeup test (feature_writeup/alcohol.md:683) needs a server row written
+AL-91  # no batch row; open writeup test (feature_writeup/alcohol.md:684) needs a server row written
+BBQ-20  # no batch row; open writeup test (feature_writeup/barbeques_delight.md:816) needs a server row written
+BBQ-21  # no batch row; open writeup test (feature_writeup/barbeques_delight.md:817) needs a server row written
+BBQ-24  # no batch row; open writeup test (feature_writeup/barbeques_delight.md:821) needs a server row written
+BP-05  # no batch row; open writeup test (feature_writeup/backpack_skins.md:106) needs a server row written
+BR-48  # no batch row; open writeup test (feature_writeup/blockrunner.md:919) needs a server row written
+BR-53  # no batch row; open writeup test (feature_writeup/blockrunner.md:896) needs a server row written
+BR-57  # no batch row; open writeup test (feature_writeup/blockrunner.md:937) needs a server row written
+BR-59  # no batch row; open writeup test (feature_writeup/blockrunner.md:939) needs a server row written
+BR-67  # no batch row; open writeup test (feature_writeup/blockrunner.md:952) needs a server row written
+BR-89  # no batch row; open writeup test (feature_writeup/blockrunner.md:975) needs a server row written
+BR-92  # no batch row; open writeup test (feature_writeup/blockrunner.md:978) needs a server row written
+CB-08  # no batch row; open writeup test (feature_writeup/camera_bags.md:131) needs a server row written
+CB-10  # no batch row; open writeup test (feature_writeup/camera_bags.md:136) needs a server row written
+CIC-26  # no batch row; open writeup test (feature_writeup/cozy_cats.md:395) needs a server row written
+CIC-36  # no batch row; open writeup test (feature_writeup/cozy_cats.md:405) needs a server row written
+CMP-74  # no batch row; open writeup test (feature_writeup/creative_compat.md:354) needs a server row written
+CMP-75  # no batch row; open writeup test (feature_writeup/creative_compat.md:355) needs a server row written
+CN-06  # no batch row; open writeup test (feature_writeup/cans.md:169) needs a server row written
+CORN-11  # no batch row; open writeup test (feature_writeup/corn_delight.md:124) needs a server row written
+CP-23  # no batch row; open writeup test (feature_writeup/can_parity.md:1870) needs a server row written
+CP-27  # no batch row; open writeup test (feature_writeup/can_parity.md:1879) needs a server row written
+CP-31  # no batch row; open writeup test (feature_writeup/can_parity.md:1890) needs a server row written
+CQ-LO-01  # draft row (no steps): write the steps first
+CQ-SINK-07  # FAIL 2026-12-10 14:47 FAIL r1210cs, no code change since: waits on its product fix
+CQ-WL-02  # draft row (no steps): write the steps first
+CR-108  # no batch row; open writeup test (feature_writeup/crops.md:1848) needs a server row written
+CR-111  # no batch row; open writeup test (feature_writeup/crops.md:1858) needs a server row written
+CR-76  # no batch row; open writeup test (feature_writeup/crops.md:1778) needs a server row written
+CR-89  # no batch row; open writeup test (feature_writeup/crops.md:1812) needs a server row written
+CR-92  # no batch row; open writeup test (feature_writeup/crops.md:1824) needs a server row written
+CR-94  # no batch row; open writeup test (feature_writeup/crops.md:1838) needs a server row written
+CR-95  # no batch row; open writeup test (feature_writeup/crops.md:1860) needs a server row written
+CR-96  # no batch row; open writeup test (feature_writeup/crops.md:1862) needs a server row written
+CR-98  # no batch row; open writeup test (feature_writeup/crops.md:1832) needs a server row written
+CR-99  # no batch row; open writeup test (feature_writeup/crops.md:1826) needs a server row written
+CS-13  # no batch row; open writeup test (feature_writeup/curios_slots.md:120) needs a server row written
+CS-14  # no batch row; open writeup test (feature_writeup/curios_slots.md:121) needs a server row written
+CSW-84  # draft row (no steps): write the steps first
+CSW-89  # draft row (no steps): write the steps first
+DDP-12  # no batch row; open writeup test (feature_writeup/display_delight.md:205) needs a server row written
+DDP-13  # no batch row; open writeup test (feature_writeup/display_delight.md:184) needs a server row written
+DP-08  # no batch row; open writeup test (feature_writeup/deploy.md:361) needs a server row written
+EF-28  # no batch row; open writeup test (feature_writeup/effects.md:945) needs a server row written
+EN-01  # no batch row; open writeup test (feature_writeup/engineering.md:292) needs a server row written
+EN-18  # no batch row; open writeup test (feature_writeup/engineering.md:319) needs a server row written
+EN-19  # no batch row; open writeup test (feature_writeup/engineering.md:320) needs a server row written
+EN-20  # no batch row; open writeup test (feature_writeup/engineering.md:322) needs a server row written
+FGD-40  # no batch row; open writeup test (feature_writeup/fungi_delight.md:587) needs a server row written
+FO-28  # no batch row; open writeup test (feature_writeup/food.md:1067) needs a server row written
+FO-30  # no batch row; open writeup test (feature_writeup/food.md:1073) needs a server row written
+FO-31  # no batch row; open writeup test (feature_writeup/food.md:1078) needs a server row written
+FO-32  # no batch row; open writeup test (feature_writeup/briefs/food_types-and-tuning.md:85) needs a server row written
+FP-05  # no batch row; open writeup test (feature_writeup/feature_porting.md:228) needs a server row written
+FP-12  # no batch row; open writeup test (feature_writeup/feature_porting.md:234) needs a server row written
+FX-21  # no batch row; open writeup test (feature_writeup/briefs/recipes_magic.md:175) needs a server row written
+GR-05  # no batch row; open writeup test (feature_writeup/gear_tuning.md:431) needs a server row written
+GR-28  # no batch row; open writeup test (feature_writeup/gear_tuning.md:476) needs a server row written
+GR-43  # no batch row; open writeup test (feature_writeup/gear_tuning.md:485) needs a server row written
+GR-44  # no batch row; open writeup test (feature_writeup/gear_tuning.md:489) needs a server row written
+GT-11  # no batch row; open writeup test (feature_writeup/gear_tuning.md:503) needs a server row written
+HNH-48  # no batch row; open writeup test (feature_writeup/old_plans_need_execute/plan_hearth_crow_salt.md:117) needs a server row written
+HNH-68  # no batch row; open writeup test (feature_writeup/old_plans_need_execute/plan_hearth_crow_salt.md:137) needs a server row written
+IP-01  # no batch row; open writeup test (feature_writeup/item_physics.md:344) needs a server row written
+IP-48  # no batch row; open writeup test (feature_writeup/item_physics.md:400) needs a server row written
+IP-55  # no batch row; open writeup test (feature_writeup/item_physics.md:406) needs a server row written
+JC-27  # no batch row; open writeup test (feature_writeup/jei_coverage.md:616) needs a server row written
+JC-30  # no batch row; open writeup test (feature_writeup/briefs/jei_jei-coverage.md:406) needs a server row written
+JC-31  # no batch row; open writeup test (feature_writeup/jei_coverage.md:619) needs a server row written
+JO-12  # no batch row; open writeup test (feature_writeup/jei_ordering.md:378) needs a server row written
+JO-13  # no batch row; open writeup test (feature_writeup/jei_ordering.md:382) needs a server row written
+JO-16  # no batch row; open writeup test (feature_writeup/jei_ordering.md:391) needs a server row written
+JW-10  # no batch row; open writeup test (feature_writeup/jei_world_tabs.md:150) needs a server row written
+JW-13  # no batch row; open writeup test (feature_writeup/jei_world_tabs.md:157) needs a server row written
+JW-19  # no batch row; open writeup test (feature_writeup/briefs/jei_jei-coverage.md:175) needs a server row written
+JW-20  # no batch row; open writeup test (feature_writeup/briefs/jei_jei-coverage.md:206) needs a server row written
+JW-21  # no batch row; open writeup test (feature_writeup/briefs/jei_jei-coverage.md:238) needs a server row written
+JW-22  # no batch row; open writeup test (feature_writeup/briefs/jei_jei-coverage.md:273) needs a server row written
+JW-23  # no batch row; open writeup test (feature_writeup/briefs/jei_jei-coverage.md:356) needs a server row written
+JW-26  # no batch row; open writeup test (feature_writeup/jei_world_tabs.md:192) needs a server row written
+JW-27  # no batch row; open writeup test (feature_writeup/jei_world_tabs.md:195) needs a server row written
+KT-05  # no batch row; open writeup test (feature_writeup/kitchen.md:465) needs a server row written
+KT-12  # no batch row; open writeup test (feature_writeup/kitchen.md:477) needs a server row written
+KT-15  # no batch row; open writeup test (feature_writeup/kitchen.md:481) needs a server row written
+KT-16  # no batch row; open writeup test (feature_writeup/kitchen.md:485) needs a server row written
+KT-17  # no batch row; open writeup test (feature_writeup/kitchen.md:488) needs a server row written
+KT-19  # no batch row; open writeup test (feature_writeup/kitchen.md:493) needs a server row written
+KT-20  # no batch row; open writeup test (feature_writeup/kitchen.md:511) needs a server row written
+KT-27  # no batch row; open writeup test (feature_writeup/kitchen.md:520) needs a server row written
+KT-28  # no batch row; open writeup test (feature_writeup/kitchen.md:524) needs a server row written
+LB-13  # no batch row; open writeup test (feature_writeup/briefs/gear_camera-bags.md:48) needs a server row written
+LO-03  # no batch row; open writeup test (feature_writeup/locate.md:437) needs a server row written
+LO-04  # no batch row; open writeup test (feature_writeup/locate.md:439) needs a server row written
+LO-05  # no batch row; open writeup test (feature_writeup/locate.md:441) needs a server row written
+LO-09  # no batch row; open writeup test (feature_writeup/locate.md:448) needs a server row written
+LO-11  # no batch row; open writeup test (feature_writeup/briefs/structures_terrain.md:226) needs a server row written
+LO-13  # no batch row; open writeup test (feature_writeup/locate.md:460) needs a server row written
+LO-14  # no batch row; open writeup test (feature_writeup/locate.md:462) needs a server row written
+LO-17  # no batch row; open writeup test (feature_writeup/locate.md:467) needs a server row written
+LO-22  # no batch row; open writeup test (feature_writeup/locate.md:474) needs a server row written
+MB-104  # no batch row; open writeup test (feature_writeup/briefs/mobs_mooblooms.md:213) needs a server row written
+MB-97  # no batch row; open writeup test (feature_writeup/briefs/mobs_mooblooms.md:125) needs a server row written
+MB-98  # no batch row; open writeup test (feature_writeup/mooblooms.md:1116) needs a server row written
+MG-28  # no batch row; open writeup test (feature_writeup/item_merges.md:559) needs a server row written
+MG-35  # no batch row; open writeup test (feature_writeup/item_merges.md:566) needs a server row written
+MJ-10  # no batch row; open writeup test (feature_writeup/mixed_jars.md:158) needs a server row written
+MJ-20  # no batch row; open writeup test (feature_writeup/mixed_jars.md:262) needs a server row written
+MND-05  # no batch row; open writeup test (feature_writeup/miners_delight.md:306) needs a server row written
+MND-42  # no batch row; open writeup test (feature_writeup/miners_delight.md:357) needs a server row written
+MS-09  # no batch row; open writeup test (feature_writeup/mob_spawns.md:319) needs a server row written
+MS-23  # no batch row; open writeup test (feature_writeup/mob_spawns.md:333) needs a server row written
+MT-29  # no batch row; open writeup test (feature_writeup/briefs/mobs_tweaks.md:251) needs a server row written
+MT-31  # no batch row; open writeup test (feature_writeup/briefs/mobs_tweaks.md:414) needs a server row written
+MT-32  # no batch row; open writeup test (feature_writeup/briefs/mobs_tweaks.md:416) needs a server row written
+MT-33  # no batch row; open writeup test (feature_writeup/briefs/mobs_tweaks.md:418) needs a server row written
+MT-40  # no batch row; open writeup test (feature_writeup/briefs/mobs_tweaks.md:730) needs a server row written
+NE-10  # no batch row; open writeup test (feature_writeup/nests.md:350) needs a server row written
+NE-14  # no batch row; open writeup test (feature_writeup/nests.md:356) needs a server row written
+NE-15  # no batch row; open writeup test (feature_writeup/briefs/mobs_nests.md:97) needs a server row written
+NE-16  # no batch row; open writeup test (feature_writeup/briefs/mobs_nests.md:198) needs a server row written
+NM-06  # no batch row; open writeup test (feature_writeup/names.md:203) needs a server row written
+NP-05  # no batch row; open writeup test (feature_writeup/nether_portal.md:178) needs a server row written
+NP-12  # no batch row; open writeup test (feature_writeup/nether_portal.md:192) needs a server row written
+NP-15  # no batch row; open writeup test (feature_writeup/nether_portal.md:197) needs a server row written
+NW-21  # no batch row; open writeup test (feature_writeup/briefs/worldgen_biomes_netherblocks.md:210) needs a server row written
+OV-23  # no batch row; open writeup test (feature_writeup/oven.md:546) needs a server row written
+OV-38  # no batch row; open writeup test (feature_writeup/briefs/baking_baked-goods.md:205) needs a server row written
+OV-39  # no batch row; open writeup test (feature_writeup/briefs/baking_baked-goods.md:362) needs a server row written
+OV-42  # no batch row; open writeup test (feature_writeup/oven.md:598) needs a server row written
+PA-07  # no batch row; open writeup test (feature_writeup/immersive_paintings.md:163) needs a server row written
+PB-22  # no batch row; open writeup test (feature_writeup/briefs/potions_potion-buckets.md:113) needs a server row written
+PB-23  # no batch row; open writeup test (feature_writeup/briefs/potions_potion-buckets.md:115) needs a server row written
+PETS-02  # no batch row; open writeup test (feature_writeup/pets.md:127) needs a server row written
+PETS-03  # no batch row; open writeup test (feature_writeup/pets.md:128) needs a server row written
+PETS-08  # no batch row; open writeup test (feature_writeup/pets.md:133) needs a server row written
+PETS-16  # no batch row; open writeup test (feature_writeup/pets.md:141) needs a server row written
+PETS-18  # no batch row; open writeup test (feature_writeup/pets.md:143) needs a server row written
+PL-09  # no batch row; open writeup test (feature_writeup/placeable_food.md:181) needs a server row written
+POT-08  # no batch row; open writeup test (feature_writeup/flower_pots.md:321) needs a server row written
+POT-16  # no batch row; open writeup test (feature_writeup/flower_pots.md:308) needs a server row written
+POT-20  # no batch row; open writeup test (feature_writeup/flower_pots.md:302) needs a server row written
+R4-04  # no batch row; open writeup test (feature_writeup/plans_archive/plan_1.0.4.md:385) needs a server row written
+R4-11  # no batch row; open writeup test (feature_writeup/plans_archive/plan_1.0.4.md:399) needs a server row written
+RB-14  # no batch row; open writeup test (feature_writeup/remainder_buffer.md:401) needs a server row written
+RB-15  # no batch row; open writeup test (feature_writeup/remainder_buffer.md:404) needs a server row written
+RB-16  # no batch row; open writeup test (feature_writeup/remainder_buffer.md:409) needs a server row written
+RB-17  # no batch row; open writeup test (feature_writeup/remainder_buffer.md:413) needs a server row written
+RC-177  # no batch row; open writeup test (feature_writeup/briefs/baking_baked-goods.md:155) needs a server row written
+RC-179  # no batch row; open writeup test (feature_writeup/briefs/baking_baked-goods.md:411) needs a server row written
+RC-180  # no batch row; open writeup test (feature_writeup/briefs/baking_baked-goods.md:412) needs a server row written
+RC-70  # no batch row; open writeup test (feature_writeup/recipes_cooking.md:490) needs a server row written
+RE-29  # no batch row; open writeup test (feature_writeup/briefs/recipes_engineering.md:340) needs a server row written
+ROLL-25  # no batch row; open writeup test (feature_writeup/roll_delight.md:552) needs a server row written
+RP-06  # no batch row; open writeup test (feature_writeup/recipe_progression.md:172) needs a server row written
+RP-11  # no batch row; open writeup test (feature_writeup/briefs/recipes_progression.md:164) needs a server row written
+RW-03  # no batch row; open writeup test (feature_writeup/recipes_wood.md:234) needs a server row written
+RW-16  # no batch row; open writeup test (feature_writeup/briefs/recipes_wood.md:384) needs a server row written
+RW-17  # no batch row; open writeup test (feature_writeup/briefs/recipes_wood.md:386) needs a server row written
+RW-18  # no batch row; open writeup test (feature_writeup/briefs/recipes_wood.md:387) needs a server row written
+SH-44  # no batch row; open writeup test (feature_writeup/shields.md:515) needs a server row written
+SN-11  # no batch row; open writeup test (feature_writeup/sticky_notes.md:704) needs a server row written
+SN-56  # no batch row; open writeup test (feature_writeup/sticky_notes.md:762) needs a server row written
+SN-60  # no batch row; open writeup test (feature_writeup/sticky_notes.md:773) needs a server row written
+SN-61  # no batch row; open writeup test (feature_writeup/sticky_notes.md:775) needs a server row written
+SQ-BBQ2-04  # open LOOK 2026-12-12 08:47 LOOK r1212w3, no change since: judge the existing log (scratch-judge), no rerun
+SQ-EF-02  # open LOOK 2026-12-10 16:59 LOOK r1210s1, no change since: judge the existing log (scratch-judge), no rerun
+SQ-EF-08  # BATCH-FAULT 2026-12-10 12:00 BATCH-FAULT r1210ur, not fixed: rewrite first (deferred_fixes.md or a rewrite pass)
+SQ-EFB-10  # open LOOK 2026-12-18 04:03 LOOK r1217bf, no change since: judge the existing log (scratch-judge), no rerun
+SQ-EFB-21  # BATCH-FAULT 2026-12-18 04:30 BATCH-FAULT r1217bf, not fixed: rewrite first (deferred_fixes.md or a rewrite pass)
+SQ-ELB-06  # draft row (no steps): write the steps first
+SQ-ELB-39  # draft row (no steps): write the steps first
+SQ-FP-03  # draft row (no steps): write the steps first
+SQ-IP-34  # open LOOK 2026-12-12 18:27 LOOK r1212w6, no change since: judge the existing log (scratch-judge), no rerun
+SQ-IP-50  # BATCH-FAULT 2026-12-12 18:30 BATCH-FAULT r1212w6, not fixed: rewrite first (deferred_fixes.md or a rewrite pass)
+SQ-META31-04  # open LOOK 2026-12-10 15:59 LOOK r1210s1, no change since: judge the existing log (scratch-judge), no rerun
+SQ-NP-01  # BATCH-FAULT 2026-12-12 23:50 BATCH-FAULT r1212Lreh, not fixed: rewrite first (deferred_fixes.md or a rewrite pass)
+SQ-NW-05  # BATCH-FAULT 2026-12-10 11:08 BATCH-FAULT r1210u, not fixed: rewrite first (deferred_fixes.md or a rewrite pass)
+SQ-OXD-18  # draft row (no steps): write the steps first
+SQ-STRS-01  # open LOOK 2026-12-07 00:46 LOOK r1206pr, no change since: judge the existing log (scratch-judge), no rerun
+SQ-STRS-04  # open LOOK 2026-12-07 00:54 LOOK r1206pr, no change since: judge the existing log (scratch-judge), no rerun
+SQ-TER-05  # open LOOK 2026-12-10 11:35 LOOK r1210u, no change since: judge the existing log (scratch-judge), no rerun
+SQ-TSY-01  # BATCH-FAULT 2026-11-27 00:47 BATCH-FAULT r1126q2a, not fixed: rewrite first (deferred_fixes.md or a rewrite pass)
+SQ-VH-06c  # FAIL 2026-12-16 17:22 FAIL r1216sr, no code change since: waits on its product fix
+SQ-WG-01  # open LOOK 2026-12-10 10:55 LOOK r1210u, no change since: judge the existing log (scratch-judge), no rerun
+ST-115  # no batch row; open writeup test (feature_writeup/structure_tuning.md:3554) needs a server row written
+ST-133  # no batch row; open writeup test (feature_writeup/briefs/structures_rates-and-groups.md:477) needs a server row written
+ST-135  # no batch row; open writeup test (feature_writeup/briefs/structures_rates-and-groups.md:422) needs a server row written
+ST-191  # no batch row; open writeup test (feature_writeup/structure_tuning.md:3686) needs a server row written
+ST-198  # no batch row; open writeup test (feature_writeup/structure_tuning.md:3709) needs a server row written
+ST-218  # no batch row; open writeup test (feature_writeup/briefs/structures_rates-and-groups.md:271) needs a server row written
+ST-225  # no batch row; open writeup test (feature_writeup/briefs/structures_rates-and-groups.md:561) needs a server row written
+ST-227  # no batch row; open writeup test (feature_writeup/briefs/structures_rates-and-groups.md:565) needs a server row written
+ST-228  # no batch row; open writeup test (feature_writeup/briefs/structures_rates-and-groups.md:628) needs a server row written
+ST-234  # no batch row; open writeup test (feature_writeup/structure_tuning.md:1751) needs a server row written
+ST-238  # no batch row; open writeup test (feature_writeup/structure_tuning.md:1891) needs a server row written
+ST-294  # no batch row; open writeup test (feature_writeup/briefs/structures_contents.md:466) needs a server row written
+ST-295  # no batch row; open writeup test (feature_writeup/briefs/structures_contents.md:469) needs a server row written
+ST-300  # no batch row; open writeup test (feature_writeup/structure_tuning.md:2017) needs a server row written
+ST-305  # no batch row; open writeup test (feature_writeup/structure_tuning.md:2025) needs a server row written
+ST-306  # no batch row; open writeup test (feature_writeup/structure_tuning.md:2151) needs a server row written
+ST-308  # no batch row; open writeup test (feature_writeup/structure_tuning.md:2156) needs a server row written
+ST-315  # no batch row; open writeup test (feature_writeup/structure_tuning.md:2182) needs a server row written
+ST-320  # no batch row; open writeup test (feature_writeup/structure_tuning.md:2179) needs a server row written
+ST-327  # no batch row; open writeup test (feature_writeup/structure_tuning.md:2319) needs a server row written
+ST-328  # no batch row; open writeup test (feature_writeup/structure_tuning.md:1954) needs a server row written
+ST-335  # no batch row; open writeup test (feature_writeup/structure_tuning.md:2335) needs a server row written
+ST-65  # no batch row; open writeup test (feature_writeup/structure_tuning.md:3718) needs a server row written
+STL-16  # no batch row; open writeup test (feature_writeup/stepstool.md:96) needs a server row written
+STRS-30  # no batch row; open writeup test (feature_writeup/perf_stress.md:69) needs a server row written
+STRS-32  # no batch row; open writeup test (feature_writeup/perf_stress.md:73) needs a server row written
+STRS-35  # no batch row; open writeup test (feature_writeup/perf_stress.md:84) needs a server row written
+STRS-36  # no batch row; open writeup test (feature_writeup/perf_stress.md:87) needs a server row written
+STRS-40  # no batch row; open writeup test (feature_writeup/perf_stress.md:88) needs a server row written
+TI-29  # no batch row; open writeup test (feature_writeup/time.md:666) needs a server row written
+TN-01  # no batch row; open writeup test (feature_writeup/tnt_shrapnel.md:108) needs a server row written
+TN-03  # no batch row; open writeup test (feature_writeup/tnt_shrapnel.md:111) needs a server row written
+TN-10  # no batch row; open writeup test (feature_writeup/tnt_shrapnel.md:120) needs a server row written
+UPW-01  # no batch row; open writeup test (feature_writeup/agent_notes/missing-upstream-warning.md:77) needs a server row written
+UPW-02  # no batch row; open writeup test (feature_writeup/agent_notes/missing-upstream-warning.md:81) needs a server row written
+VB-01  # no batch row; open writeup test (feature_writeup/alcohol_part_b.md:1335) needs a server row written
+VB-67  # no batch row; open writeup test (feature_writeup/alcohol_part_b.md:1395) needs a server row written
+VB-93  # no batch row; open writeup test (feature_writeup/alcohol_part_b.md:1421) needs a server row written
+VB-94  # no batch row; open writeup test (feature_writeup/alcohol_part_b.md:1426) needs a server row written
+VB-98  # no batch row; open writeup test (feature_writeup/alcohol_part_b.md:1425) needs a server row written
+VD-02  # no batch row; open writeup test (feature_writeup/veggies_delight.md:570) needs a server row written
+VD-03  # no batch row; open writeup test (feature_writeup/veggies_delight.md:571) needs a server row written
+VD-06  # no batch row; open writeup test (feature_writeup/veggies_delight.md:575) needs a server row written
+VD-21  # no batch row; open writeup test (feature_writeup/veggies_delight.md:600) needs a server row written
+VD-32  # no batch row; open writeup test (feature_writeup/veggies_delight.md:636) needs a server row written
+VD-33  # no batch row; open writeup test (feature_writeup/veggies_delight.md:637) needs a server row written
+VD-42  # no batch row; open writeup test (feature_writeup/veggies_delight.md:580) needs a server row written
+VD-43  # no batch row; open writeup test (feature_writeup/veggies_delight.md:582) needs a server row written
+VD-48  # no batch row; open writeup test (feature_writeup/veggies_delight.md:614) needs a server row written
+VD-51  # no batch row; open writeup test (feature_writeup/veggies_delight.md:621) needs a server row written
+VD-54  # no batch row; open writeup test (feature_writeup/veggies_delight.md:630) needs a server row written
+VTD-10  # no batch row; open writeup test (feature_writeup/vintage_delight.md:749) needs a server row written
+VTD-24  # no batch row; open writeup test (feature_writeup/vintage_delight.md:767) needs a server row written
+VTD-26  # no batch row; open writeup test (feature_writeup/vintage_delight.md:770) needs a server row written
+VTD-32  # no batch row; open writeup test (feature_writeup/vintage_delight.md:778) needs a server row written
+VTD-32a  # no batch row; open writeup test (feature_writeup/vintage_delight.md:780) needs a server row written
+VTD-35  # no batch row; open writeup test (feature_writeup/vintage_delight.md:782) needs a server row written
+VTD-46  # no batch row; open writeup test (feature_writeup/vintage_delight.md:792) needs a server row written
+VTD-48  # no batch row; open writeup test (feature_writeup/vintage_delight.md:797) needs a server row written
+VTD-52  # no batch row; open writeup test (feature_writeup/vintage_delight.md:809) needs a server row written
+VTD-53  # no batch row; open writeup test (feature_writeup/vintage_delight.md:811) needs a server row written
+VTD-70  # no batch row; open writeup test (feature_writeup/briefs/ports_vintageport.md:153) needs a server row written
+VTD-84  # no batch row; open writeup test (feature_writeup/vintage_delight.md:875) needs a server row written
+VTD-85  # no batch row; open writeup test (feature_writeup/vintage_delight.md:878) needs a server row written
+WG-08  # no batch row; open writeup test (feature_writeup/biome_tuning.md:312) needs a server row written
+WG-09  # no batch row; open writeup test (feature_writeup/biome_tuning.md:314) needs a server row written
+WG-13  # no batch row; open writeup test (feature_writeup/biome_tuning.md:323) needs a server row written
+WL-24  # no batch row; open writeup test (feature_writeup/wthit_lines.md:464) needs a server row written
+WL-25  # no batch row; open writeup test (feature_writeup/wthit_lines.md:470) needs a server row written
+WL-28  # no batch row; open writeup test (feature_writeup/wthit_lines.md:479) needs a server row written
+WL-30  # no batch row; open writeup test (feature_writeup/wthit_lines.md:484) needs a server row written
+WL-31  # no batch row; open writeup test (feature_writeup/wthit_lines.md:524) needs a server row written
+WL-32  # no batch row; open writeup test (feature_writeup/wthit_lines.md:488) needs a server row written
+WL-33  # no batch row; open writeup test (feature_writeup/wthit_lines.md:491) needs a server row written
+WL-36  # no batch row; open writeup test (feature_writeup/wthit_lines.md:502) needs a server row written
+WL-38  # no batch row; open writeup test (feature_writeup/wthit_lines.md:510) needs a server row written
+WL-39  # no batch row; open writeup test (feature_writeup/wthit_lines.md:511) needs a server row written
+WL-40  # no batch row; open writeup test (feature_writeup/wthit_lines.md:513) needs a server row written
+WL-41  # no batch row; open writeup test (feature_writeup/wthit_lines.md:517) needs a server row written
+WL-42  # no batch row; open writeup test (feature_writeup/wthit_lines.md:519) needs a server row written

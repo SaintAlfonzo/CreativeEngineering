@@ -1,6 +1,6 @@
 # Brief: structures / netherblockswap
 
-Written 2026-10-21 from [todo/TODO.md](../todo/TODO.md) `# structures`, Sub `netherblockswap`. Feature
+Written 2026-10-21 from [todo/TODO.md](../todo/todo.csv) `# structures`, Sub `netherblockswap`. Feature
 writeups: [nether_worldgen.md](../nether_worldgen.md) (decision sheet, prefix `NW-`), [nether_swaps.md](../nether_swaps.md)
 (generated: every swap in place), [meat_blocks.md](../meat_blocks.md) (generated). Java paths are relative to
 `development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/`.

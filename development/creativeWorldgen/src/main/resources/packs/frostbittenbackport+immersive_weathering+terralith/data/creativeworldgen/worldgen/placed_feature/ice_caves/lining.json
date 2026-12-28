@@ -1,0 +1,5 @@
+{
+  "__comment": "Ice cave layout (CS-172, temperature #105): once per chunk, the feature reads the biome per 4x4x4 cell itself (IceCaveLiningFeature), so no placement modifiers.",
+  "feature": "creativeworldgen:ice_caves/lining",
+  "placement": []
+}

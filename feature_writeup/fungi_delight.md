@@ -27,24 +27,13 @@ This file has three parts:
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=06ded0c435fc -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (In Progress 1, Testing 3), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `ports/fungiport #2` | In Progress | S C T | Dump-driven steps and tuning |
-| `creativedelight/members #42` | Testing | S | Truffle dirt does not generate |
-| `ports/fungiport #1` | Testing | S~ C P T | Fungi Delight backport and integration |
-| `ui/effects #12` | Testing | C | Weak Stomach and Burrowing: drop the 'from' wording, add to the effect provider |
-<!-- generated:status_index end open_work -->
-
 | Part | Where | Status |
 |---|---|---|
-| Mod inventory (2 mushrooms, 2 colonies, truffle and truffle dirt, 2 huge mushrooms, inky goo veil, 32 items, 17 blocks, 2 cow entities, 2 effects, 3 potions, 34 recipe files, pig / wolf / hoglin / sniffer hooks) | §2 | reference, from `FungiDelight-1.20.1-1.3.jar` |
+| Mod inventory (2 mushrooms, 2 colonies, truffle and truffle dirt, 2 huge mushrooms, inky goo veil, 32 items, 16 blocks, 2 cow entities, 2 effects, 3 potions, 34 recipe files, pig / wolf / hoglin / sniffer hooks) | §2 | reference, from `FungiDelight-1.20.1-1.3.jar` |
 | Overlap list | §3 | analysis; small (no other truffle, morel or inky cap in the pack) |
 | Integration list in build order | §4, build record §4.0 | built 2026-10-23, deployed with 1.1.02; dump-driven steps open (TODO `ports/fungiport #2`). Deep scan 2026-11-02: port `-02` is a nested Creative Delight member (`members/fungi`), in the installed CD jar (2026-11-02 14:01); `server_mods/` still `-01` |
 | Decisions for the owner | §5, answered in §5.1 | D1 to D12, each with a recommendation; owner plan 2026-10-23 |
-| Tests | §8 | FGD-01 to FGD-40 not ticked; server side by `/fgdtest all` 135 / 136 (2026-10-26); open: SQ-FGD-12 to -15 (group B), CQ-FGD client rows in [testing/scratch_queue.md](testing/scratch_queue.md). Deep scan 2026-11-02: r1102 on the nested `-02`: SQ-FGD-00 to -11 (with -03b, -07a, -07b) PASS, SQ-FGD-13 PASS, -12 LOOK (mushroom-fields half: SQ-FGD-12m), **-14 FAIL** (no truffle dirt; fixed in `wild_crops.json`, TODO `creativedelight/members #42`, rerun queued), -15 not judged (SQ-FGD-15c); the SQ-FGDC rows are in the postponed worldgen slice of r1102b |
+| Tests | §8 | FGD-01 to FGD-40 not ticked; server side by `/fgdtest all` 135 / 136 (2026-10-26); open: SQ-FGD-12 to -15 (group B), CQ-FGD client rows in `scratch_queue.md` (removed 2026-12-01). Deep scan 2026-11-02: r1102 on the nested `-02`: SQ-FGD-00 to -11 (with -03b, -07a, -07b) PASS, SQ-FGD-13 PASS, -12 LOOK (mushroom-fields half: SQ-FGD-12m), **-14 FAIL** (no truffle dirt; fixed in `wild_crops.json`, TODO `creativedelight/members #42`, rerun queued), -15 not judged (SQ-FGD-15c); the SQ-FGDC rows are in the postponed worldgen slice of r1102b |
 
 - **Source to port from:** `~/.local/share/atlauncher/downloads/FungiDelight-1.20.1-1.3.jar` (Forge 1.20.1, closest
   API; downloaded 2026-10-23 from Modrinth, sha1 checked). 53 classes; decompile with
@@ -105,7 +94,7 @@ All 14 biome modifiers are plain `forge:add_features` / `forge:add_spawns`. Rari
 | | `#forge:is_coniferous`, dark forest | 1 in 32 | `coniferous`, `dark_oak` (23 biomes) |
 | | mushroom fields | 1 in 12 | `mushroom` |
 | Inky cap / morel colony (FD `wild_crop`, mycelium only) | mushroom fields | 1 in 15 each | `mushroom` |
-| Huge inky cap / huge morel | mushroom fields | 1 in 3 / 1 in 4 | `mushroom` |
+| Huge inky cap / huge morel | mushroom fields | about 1 in 11 chunks for either (measured 37 and 40 of 400 chunks, owner rulings 2026-12-12 and R4 2026-12-13: keep the density; SQ-FGD-12m PASS in r1213b1; the per-feature 1 in 3 / 1 in 4 do not add up to it) | `mushroom` |
 | Rooted dirt blob (size 20, replaces dirt, surface height) | `#minecraft:is_taiga`, dark forest | 1 in 3 | `coniferous`, `dark_oak` |
 | Truffle dirt (size 6, replaces rooted dirt, 5 tries) | same | every chunk | same |
 | Inky Cap Cow, Morel Cow spawns (weight 8 each, 3 to 4) | mushroom fields | | `mob_spawns.json` |
@@ -126,14 +115,14 @@ tag that includes sculk, is never used.
 | Hoglin food | Truffles breed hoglins (`HoglinMixin` on `isFood`, HEAD) | 1.19.2 `Hoglin.isFood` is the same (crimson fungus only) |
 | Piglins | Truffle in `#minecraft:piglin_food` | same tag in 1.19.2 |
 | Sniffer | Truffles tempt sniffers (`SnifferAiMixin`); `sniffer_food` tag; `enableSnifferTruffle` config | **1.20 only: no Sniffer in 1.19.2.** Dropped |
-| Weak Stomach (harmful effect) | Eating anything in `#fungidelight:alcohol_reaction` gives Weak Stomach 1:00. While it lasts, finishing an item that is alcohol (`#forge:alcohol`), any non-water potion, or an id in the config list gives Nausea II, Poison II and Weakness II for 0:10. Red tooltip line "Causes Weak Stomach" on the reaction items | The upstream alcohol tag lists 78 ids from 7 mods, mostly absent; see §3.2 |
+| Weak Stomach (harmful effect) | Eating anything in `#fungidelight:alcohol_reaction` gives Weak Stomach 1:00. While it lasts, finishing an item that is alcohol (`#forge:alcohol`), any non-water potion, or an id in the config list gives Nausea I, Poison II and Weakness II for 0:10. Red tooltip line "Causes Weak Stomach" on the reaction items | The upstream alcohol tag lists 78 ids from 7 mods, mostly absent; see §3.2 |
 | Burrowing (beneficial effect) | Shovel-mineable blocks break 1.5x faster (level I) or 2x (level II), via `BreakSpeed`. Tooltip line on potions | |
 | Burrowing potions | Awkward + truffle -> Burrowing 3:00; + redstone -> 8:00; + glowstone -> Burrowing II 1:30. Registered as Forge `BrewingRecipe`s, not `PotionBrewing` mixes | See §3.2: Create's mixer misses Forge brewing recipes |
 | Trades | Farmer level 3: 4 inky cap colonies, 4 morel colonies, 4 brown colonies, 4 red colonies, 4 truffles, each for 1 emerald (the villager buys them). Wandering trader sells inky cap, morel, inky goo veil for 1 emerald | Java `VillagerTradesEvent` |
 | Compost | 14 items put into `ComposterBlock.COMPOSTABLES` in common setup (0.5 to 1.0) | The pack's compost engine clears that table (§4 step 13) |
 | Sounds | 6 events: pig happy (own ogg), pig dig, pig drop, 3 wolf sounds (vanilla sounds re-used) | |
 
-### 2.4 Items and blocks (32 items, 17 blocks)
+### 2.4 Items and blocks (32 items, 16 blocks)
 
 | Group | Items |
 |---|---|
@@ -323,6 +312,21 @@ with the mean of brown and red):
 | inky cap, morel (surface) | `mushroom` | 16 / 15 / 3; 12 / 15 / 4 (upstream) |
 | cave patches (cave) | every overworld biome | inky 1024, morel 1024 (8 floor tries per rolled chunk) |
 | cave colonies (cave) | every overworld biome | 120 each, all four |
+| cave colonies, stone floors (built 2026-12-17, R15) | every cave floor with stone | 1 in 120 chunks per kind at a quarter of the old size |
+| cave colonies, lush caves (built 2026-12-17, R15) | moss of lush caves | 1 in 15 chunks, 12 spots, in place of grass and moss carpet |
+| rooted dirt patches, caves (built 2026-12-17, R16) | outside lush caves | 1 in 24 chunks, radius 2 to 4, a quarter of the patch under mushrooms |
+
+Cave colonies as measured (`fungi-delight-port #3`, r1212L and r1213b1; plan_scratch_fixes_1213_decisions.md D4, D7): the
+placed features need cave air at a random height and then a floor in `#minecraft:dirt` or
+`#minecraft:mushroom_grow_block` within 16 blocks, never stone. Terralith adds gravel and moss to the grow-block tag, so
+colonies and cave singles stand on gravel and moss (all 12 colony blocks of r1213b1 stood on gravel). The real rate is
+far under "1 in 120 chunks": about 2 singles and 3 colony blocks in 8640 chunks below y 50, almost all in lush caves.
+Safe defaults applied, no worldgen change: colonies stay a lush-cave and gravel-floor find; `SQ-FGD-13` wants colonies
+only over dirt-like or gravel floors, none on stone. SQ-FGD-13 still FAILs on its singles count (0 inky or morel singles
+in 4032 chunks, r1213b4). Built 2026-12-17 after the rulings R15 and R16 of plan_scratch_fixes_1213.md (rates in the three
+rows above, agent defaults of plan_bug_session_1216_decisions.md): colonies of all four kinds also stand on stone floors at a
+low rate, lush caves get a higher one on moss, and non-lush caves get rare rooted dirt patches. Never on clay. Gravel is
+kept as a floor and not placed. Not yet counted in a new world: SQ-FGD-13 reruns in run 2 (`fungi-delight-port #3`).
 
 Open values: pairing by color instead of the mean (inky 1/1024, morel 1/2048 singles); swamp morel colonies borrow
 the dark-forest 1/60 (swamps have no FD colony); cave count 8 and 16-block scan are guesses, and `crops_by_biome.md`
@@ -379,7 +383,7 @@ wild-crops rules never match cave biomes (`NEVER = {ocean, cave}`) and mushrooms
 |---|---|---|---|---|
 | Dark forest | single, colony, huge | single, colony, huge | as vanilla / FD | each Fungi form at a small fraction (start: 1 in 4) of the vanilla brown/red form it matches: single patch vs patch, colony vs FD colony, huge vs vanilla dark-forest huge |
 | Any swamp (`swamp`) | no | single, colony, huge | as vanilla / FD | morel forms at the same fraction as the swamp's brown/red patch and colony; huge morel at the dark-forest huge rate |
-| Mushroom fields (`mushroom`) | upstream (1 in 16 patch, 1 in 15 colony, 1 in 3 huge) | upstream (1 in 12, 1 in 15, 1 in 4) | unchanged | upstream |
+| Mushroom fields (`mushroom`) | upstream (1 in 16 patch, 1 in 15 colony, 1 in 3 huge) | upstream (1 in 12, 1 in 15, huge forms about 1 in 11 chunks measured) | unchanged | upstream |
 | Caves | single, rare | single, rare | vanilla cave mushrooms unchanged | inky and morel singles rarer than the vanilla cave brown/red (start: 1 in 3 of it); **rare colonies of all four** (start: 1 in 8 of the surface colony rate, never on stone-only floors without a growable block) |
 | Everywhere else | none | none | unchanged | the upstream "all overworld" patches (1 in 768 / 1 in 384) are dropped; the upstream swamp, birch and taiga/coniferous patches are replaced by the rows above |
 
@@ -470,7 +474,7 @@ using the existing info-page route (step 18).
 
 ### 5.1.6 Items, tags, food, recipes
 
-- **Everything ships:** all 32 items, 17 blocks, 10 dishes, 5 crates, 34 recipe files (Create milling gated as
+- **Everything ships:** all 32 items, 16 blocks, 10 dishes, 5 crates, 34 recipe files (Create milling gated as
   shipped, Botany Pots left out, the three suspicious stews as in §5.1.5). Cooking by the pack rules through
   `global.NCH` ([recipes_cooking.md](recipes_cooking.md)).
 - **Mushroom tag on each item:** every mushroom-type item (inky cap, morel, cleaned cap, cooked cap, truffle,
@@ -480,7 +484,7 @@ using the existing info-page route (step 18).
   users covers the new members.
 - **Truffle Pie:** Fungi's truffle goes into Create Central Kitchen's `truffle_pie` (and slice): a baking recipe in
   the pack's pie system (`baking.js`, through `global.NCH`) with truffle as the filling, so the dead item
-  becomes obtainable ([baked-goods #14](todo/TODO.md) loses a row). This overrides D11's "leave dead".
+  becomes obtainable ([baked-goods #14](todo/todo.csv) loses a row). This overrides D11's "leave dead".
   Built 2026-10-31 (`ports/fungiport #3`): CCK has the block but no item without Environmental, so the pack registers
   `create_central_kitchen:truffle_pie` as a block item (CD `kubejs_startup/create_central_kitchen/truffle_pie_item.js`),
   placeholder sprite Farmer's Delight's chocolate pie (own art: `largecontent/mod-additions #3`), name in CD
@@ -541,7 +545,7 @@ filter value against the live cave biomes, and the starting rates above (FGD-28)
 
 ## 8. In-game test suite (drafted)
 
-- [ ] **FGD-01:** Game loads with the port; `/dumpall` lists 32 items, 17 blocks, 2 entities -> no errors in `latest.log`
+- [ ] **FGD-01:** Game loads with the port; `/dumpall` lists 32 items, 16 blocks, 2 entities -> no errors in `latest.log`
 - [ ] ~~**FGD-02:**~~ moved to FGD-28 (biomes replaced by §5.1.1)
 - [ ] **FGD-03:** Mushroom fields: both colonies, both huge mushrooms, both cows -> present
 - [ ] **FGD-04:** Bone meal on a placed inky cap and morel in low light -> huge form grows; veil hangs under the inky cap
@@ -556,16 +560,16 @@ filter value against the live cave biomes, and the starting rates above (FGD-28)
 - [ ] **FGD-13:** Shear an Inky Cap Cow and a Morel Cow -> cow left, 5 mushrooms
 - [ ] **FGD-14:** Bowl on a Fungi cow -> mushroom stew
 - [ ] ~~**FGD-15:**~~ moved to FGD-30 (breeding is 50 % either parent, §5.1.2)
-- [ ] **FGD-16:** Eat a Cleaned Inky Cap, then drink a pack alcohol -> Weak Stomach, then Nausea II, Poison II, Weakness II for 0:10
+- [ ] **FGD-16:** Eat a Cleaned Inky Cap, then drink a pack alcohol -> Weak Stomach, then Nausea I, Poison II, Weakness II for 0:10
 - [ ] **FGD-17:** Eat a Cleaned Inky Cap, then drink a water bottle and a potion -> water: nothing; potion: the reaction
 - [ ] **FGD-18:** Brew Burrowing in a stand and in a Create mixer (awkward + truffle, + redstone, + glowstone) -> all three in both
 - [ ] **FGD-19:** Burrowing I and II on dirt, gravel, sand vs stone -> 1.5x and 2x on shovel blocks only
 - [ ] **FGD-20:** Each pot meal cooks; JEI shows every recipe -> 7 pot meals, 3 grid meals
 - [ ] **FGD-21:** Eat each dish -> values and effects as tuned (step 7)
-- [ ] **FGD-22:** Crates craft and uncraft; crate breaks drop the crate -> 9 each way
+- [x] **FGD-22:** Crates craft and uncraft; crate breaks drop the crate -> 9 each way *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-02, SQ-W2FR-06).*
 - [ ] ~~**FGD-23:**~~ moved to FGD-35 (cap 16)
 - [ ] **FGD-24:** Compost each item -> chances as in `compost_values.js`
-- [ ] **FGD-25:** Mill an inky cap and a colony in Create -> black dye as §2.6
+- [x] **FGD-25:** Mill an inky cap and a colony in Create -> black dye as §2.6 *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-06).*
 - [ ] **FGD-26:** Dedicated server with the port, client joins -> no missing-class or registry mismatch
 - [ ] **FGD-27:** Lightning on a red mooshroom; on an Inky Cap Cow; `javap` for BROWN -> red becomes brown; Fungi cow unchanged
 - [ ] **FGD-28:** Explore dark forest, swamp, mushroom fields, caves (`/cdevplace`) -> inky only in dark forest, mushroom fields, caves; morel also in swamps; Fungi forms rarer than brown/red; rare colonies of all four in caves

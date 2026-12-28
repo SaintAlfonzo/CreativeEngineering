@@ -8,6 +8,7 @@ if (global.CD) global.CD.genPut('placeable', 'vintagedelight', {
   "ancient_fruit_jam_jar",
   "apple_sauce_jar",
   "banana_jam_jar",
+  "cheese_mold",
   "cheese_pizza",
   "cheese_wheel",
   "cherry_jam_jar",

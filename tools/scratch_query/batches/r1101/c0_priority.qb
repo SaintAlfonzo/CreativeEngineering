@@ -5,6 +5,7 @@
 pace 2
 
 ## CQ-R11-BOOT | client boot and world join clean
+@family client/load/pack
 bootexpect Sound engine started|FIRST_CLIENT_TICK
 bootreject (Mixin apply failed|InvalidInjectionException).*(creativeengineering|creativedelight|creativebrewing|blockheads_additions)
 sleep 5
@@ -16,6 +17,8 @@ sleep 5
 shot joined
 
 ## CQ-PRI-01 | WTHIT silk touch lines
+@family client/tooltips/pack
+@feature creative_common
 > tp @s 200 -55 8 180 20
 sleep 3
 > fill 200 -60 0 216 -60 0 minecraft:air
@@ -52,6 +55,8 @@ shot grass_silk
 look glass, ice, iron ore: green "Silk Touch Required: True"; grass: yellow "Drops Differently"; dirt, oak log: no line; no book icon; silk pickaxe rows per WL-37
 
 ## CQ-PRI-02 | powdered sugar block texture
+@family client/world/pack
+@feature creative_common
 > tp @s 220 -55 8 180 20
 sleep 3
 > setblock 220 -60 0 creativedelight:powdered_sugar_block
@@ -63,6 +68,8 @@ shot powdered_sugar
 look new texture, no magenta checker, edges tile seamlessly (an "Unknown block" = id differs: hand JEI search)
 
 ## CQ-PRI-03 | mod names (WTHIT)
+@family client/tooltips/pack
+@feature creative_common
 > tp @s 230 -55 8 180 20
 sleep 3
 > setblock 230 -60 0 vinery:wine_press
@@ -80,6 +87,8 @@ shot ce_block
 look WTHIT mod line: "Let's Do Vinery (Creative Brewing)", "Brewin' & Chewin' (Creative Brewing)", "Creative Brewing" for the Foundation chair, Creative Engineering without "(Alfonzo)". hand: Mods list screen
 
 ## CQ-PRI-04 | flower pots: WTHIT contents and names
+@family client/tooltips/farming
+@feature creative_common
 > tp @s 240 -55 8 180 20
 sleep 3
 > setblock 240 -60 0 minecraft:potted_poppy
@@ -97,6 +106,8 @@ shot silt_pot
 look WTHIT names; contents shown when planted (hand: plant a flower in each); hover Large Flower Box, Vinery Flower Box, Planter Box, Silt Pot, Rich Hanging Pot tooltips (hand)
 
 ## CQ-HR-06 | raspberry bush ages and WTHIT growth line
+@family client/tooltips/farming
+@feature hearth_and_harvest
 > tp @s 250 -55 8 180 20
 sleep 3
 > setblock 250 -61 0 minecraft:grass_block
@@ -120,6 +131,8 @@ shot all_ages
 look cutout art, no black faces; WTHIT growth line, "Mature" at age 3. hand: hover the pips (season line); walk into a bush (slowed, no damage)
 
 ## CQ-KT-22 | Cooking for Blockheads member: fridge box and racks
+@family client/world/food
+@feature kitchen
 > tp @s 260 -55 8 180 20
 sleep 3
 > setblock 260 -60 0 cookingforblockheads:fridge[facing=south]
@@ -132,6 +145,8 @@ shot racks_fridge
 look fridge textured (no checker), racks in their wood. hand: kitchen.md KT-22 to KT-24 (dyed fridge box)
 
 ## CQ-WC-06 | bone-meal can on a sweet berry bush
+@family client/world/farming
+@feature hearth_and_harvest
 > item replace entity @s hotbar.0 with hearthandharvest:golden_watering_can{WaterLevel:16,BonemealLevel:8,FertilizerItem:"minecraft:bone_meal"}
 > tp @s 270 -55 8 180 20
 sleep 3
@@ -143,6 +158,8 @@ shot berry_before
 look hand: right-click the bush with the can: it grows with splash particles (HNH-45)
 
 ## CQ-WC-07 | can does nothing on saplings and fungi
+@family client/world/farming
+@feature hearth_and_harvest
 > tp @s 274 -55 8 180 20
 sleep 3
 > setblock 274 -60 0 minecraft:oak_sapling
@@ -156,6 +173,8 @@ shot saplings
 look hand: click each with the loaded can: nothing changes, can counts unchanged (HNH-46)
 
 ## CQ-SG-01 | spout gun wets farmland
+@family client/world/interface
+@feature wthit_lines
 > tp @s 290 -55 8 180 20
 sleep 3
 > setblock 290 -61 0 minecraft:farmland[moisture=0]
@@ -166,6 +185,8 @@ shot farmland_dry
 look hand: water Spout Gun at both (HNH-47): both moist; lava / honey guns do not wet
 
 ## CQ-NS-02 | nightstand menu and looks
+@family client/screens/gameplay
+@feature furniture_storage
 > tp @s 300 -55 8 180 20
 sleep 3
 > setblock 300 -60 0 handcrafted:oak_nightstand
@@ -174,6 +195,8 @@ shot nightstand
 look hand: furniture_storage.md NS-01 to NS-05 (open the chest menu by right-click; sheet and lamp unchanged)
 
 ## CQ-OAT-01 | oats at every stage
+@family client/world/farming
+@feature crops
 > tp @s 310 -55 8 180 20
 sleep 3
 > fill 310 -61 0 318 -61 0 minecraft:farmland[moisture=7]
@@ -187,6 +210,8 @@ shot oats
 look bushy at every stage; ripe two tall (VTD-78); an "Unknown block" or bad property = id or age range differs (record)
 
 ## CQ-TSK-01 | treated sticks and tomato vines look
+@family client/world/farming
+@feature treated_sticks
 > tp @s 320 -55 8 180 20
 sleep 3
 > setblock 320 -61 0 minecraft:farmland[moisture=7]
@@ -198,9 +223,12 @@ shot treated_sticks
 look textures present (treated_sticks.md TSK-01 to TSK-05)
 
 ## CQ-JB-01 | JEI berries and pips (hand)
+@family client/jei/farming
 look hand: JEI search "berries" and "pips": Sweet Berries, Glow Berries and both pips listed separately; no doubled pips in the Food tab (JC-32)
 
 ## CQ-CSR-01 | client scripts from the CD jar load once
+@family client/load/food
+@feature creative_delight
 kjsreject (?i)error occurred
 shell grep -c "creativedelight:kubejs/" logs/kubejs/client.log
 look client.log lists every creativedelight:kubejs/... client script once with no new errors; hand: garlic-seasoned popcorn tooltip "Garlic: Speed (0:10)"

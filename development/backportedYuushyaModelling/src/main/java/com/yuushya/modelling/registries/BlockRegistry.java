@@ -6,6 +6,7 @@ package com.yuushya.modelling.registries;
 import com.yuushya.modelling.block.blockstate.YuushyaBlockStates;
 import com.yuushya.modelling.blockentity.itemblock.ItemBlock;
 import com.yuushya.modelling.blockentity.showblock.ShowBlock;
+import com.yuushya.modelling.blockentity.textblock.TextBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.material.Material;
@@ -28,7 +29,12 @@ public class BlockRegistry {
             Properties.of(Material.METAL).noOcclusion().strength(4.0F).lightLevel(blockState -> (Integer)blockState.getValue(YuushyaBlockStates.LIT)), 1
          )
    );
-   // PHASE-B: TEXT_BLOCK ("textblock", TextBlock) is registered with the Text Block (plan section 4, B0).
+   public static final RegistryObject<Block> TEXT_BLOCK = BLOCKS.register(
+      "textblock",
+      () -> new TextBlock(
+            Properties.of(Material.METAL).noOcclusion().strength(4.0F).lightLevel(blockState -> (Integer)blockState.getValue(YuushyaBlockStates.LIT)), 1
+         )
+   );
 
    public static void register(IEventBus bus) {
       BLOCKS.register(bus);

@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "creativedevtools:flower_test",
-    "creativedevtools:structure_catalogue"
+    "creativedevtools:structure_catalogue",
+    "creativedevtools:oxidized_test"
   ]
 }

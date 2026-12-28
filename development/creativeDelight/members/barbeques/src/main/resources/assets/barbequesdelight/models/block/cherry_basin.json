@@ -1,0 +1,7 @@
+{
+  "parent": "barbequesdelight:custom/basin",
+  "textures": {
+    "0": "vinery:block/stripped_dark_cherry_log_side",
+    "particle": "vinery:block/stripped_dark_cherry_log_side"
+  }
+}

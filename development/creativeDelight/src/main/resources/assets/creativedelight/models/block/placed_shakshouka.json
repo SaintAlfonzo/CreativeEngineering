@@ -2,7 +2,7 @@
   "parent": "displaydelight:block/parent_bowl",
   "render_type": "cutout",
   "textures": {
-    "bowl": "displaydelight:block/bowl",
+    "salad_bowl": "displaydelight:block/salad_bowl",
     "food": "veggiesdelight:item/shakshouka",
     "particle": "veggiesdelight:item/shakshouka"
   },
@@ -31,59 +31,49 @@
       "faces": {
         "north": {
           "uv": [
-            16,
-            0,
-            8,
-            1
+            1,
+            14,
+            7,
+            15
           ],
-          "texture": "#bowl"
+          "texture": "#salad_bowl"
         },
         "east": {
           "uv": [
-            15,
-            8,
-            16,
-            0
+            4,
+            13,
+            10,
+            14
           ],
-          "rotation": 270,
-          "texture": "#bowl"
+          "texture": "#salad_bowl"
         },
         "south": {
           "uv": [
-            8,
-            7,
-            16,
-            8
+            0,
+            13,
+            6,
+            14
           ],
-          "texture": "#bowl"
+          "texture": "#salad_bowl"
         },
         "west": {
           "uv": [
-            9,
-            0,
-            8,
-            8
+            5,
+            14,
+            11,
+            15
           ],
-          "rotation": 270,
-          "texture": "#bowl"
-        },
-        "up": {
-          "uv": [
-            0,
-            0,
-            8,
-            8
-          ],
-          "texture": "#bowl"
+          "texture": "#salad_bowl"
         },
         "down": {
           "uv": [
-            8,
-            8,
-            16,
-            0
+            15,
+            1,
+            9,
+            7
           ],
-          "texture": "#bowl"
+          "texture": "#salad_bowl",
+          "cullface": "down"
         }
       }
     },
@@ -92,241 +82,163 @@
       "from": [
         11,
         1,
-        5
+        4
       ],
       "to": [
         12,
         4,
-        11
+        12
       ],
       "rotation": {
         "angle": 0,
         "axis": "y",
         "origin": [
           14,
-          1,
+          0,
           8
         ]
       },
       "faces": {
         "north": {
           "uv": [
-            8,
-            12,
             9,
-            16
+            9,
+            10,
+            12
           ],
-          "texture": "#bowl"
+          "texture": "#salad_bowl"
         },
         "east": {
           "uv": [
-            16,
-            12,
+            0,
+            9,
             8,
-            16
+            12
           ],
-          "texture": "#bowl"
+          "texture": "#salad_bowl"
         },
         "south": {
           "uv": [
-            15,
-            12,
-            16,
-            16
+            7,
+            9,
+            8,
+            12
           ],
-          "texture": "#bowl"
+          "texture": "#salad_bowl"
         },
         "west": {
           "uv": [
             8,
-            8,
+            0,
             16,
-            12
+            3
           ],
-          "texture": "#bowl"
+          "texture": "#salad_bowl"
         },
         "up": {
           "uv": [
+            12,
             16,
-            13,
-            8,
-            12
+            4,
+            15
           ],
-          "rotation": 270,
-          "texture": "#bowl"
+          "rotation": 90,
+          "texture": "#salad_bowl"
         },
         "down": {
           "uv": [
-            8,
-            13,
-            16,
-            14
+            10,
+            14,
+            2,
+            15
           ],
-          "rotation": 270,
-          "texture": "#bowl"
+          "rotation": 90,
+          "texture": "#salad_bowl"
         }
       }
     },
     {
-      "name": "north",
+      "name": "west",
       "from": [
-        5,
+        4,
         1,
         4
       ],
       "to": [
-        11,
-        4,
-        5
-      ],
-      "rotation": {
-        "angle": 0,
-        "axis": "y",
-        "origin": [
-          8,
-          1,
-          2
-        ]
-      },
-      "faces": {
-        "north": {
-          "uv": [
-            8,
-            12,
-            0,
-            16
-          ],
-          "texture": "#bowl"
-        },
-        "east": {
-          "uv": [
-            7,
-            12,
-            8,
-            16
-          ],
-          "texture": "#bowl"
-        },
-        "south": {
-          "uv": [
-            0,
-            8,
-            8,
-            12
-          ],
-          "texture": "#bowl"
-        },
-        "west": {
-          "uv": [
-            0,
-            12,
-            1,
-            16
-          ],
-          "texture": "#bowl"
-        },
-        "up": {
-          "uv": [
-            0,
-            12,
-            8,
-            13
-          ],
-          "texture": "#bowl"
-        },
-        "down": {
-          "uv": [
-            0,
-            15,
-            8,
-            16
-          ],
-          "texture": "#bowl"
-        }
-      }
-    },
-    {
-      "name": "east",
-      "from": [
-        4,
-        1,
-        5
-      ],
-      "to": [
         5,
         4,
-        11
+        12
       ],
       "rotation": {
         "angle": 0,
         "axis": "y",
         "origin": [
-          2,
-          1,
+          4.5,
+          2.5,
           8
         ]
       },
       "faces": {
         "north": {
           "uv": [
-            0,
-            12,
-            1,
-            16
+            9,
+            8,
+            10,
+            11
           ],
-          "texture": "#bowl"
+          "texture": "#salad_bowl"
         },
         "east": {
           "uv": [
             8,
-            8,
             0,
-            12
+            16,
+            3
           ],
-          "texture": "#bowl"
+          "texture": "#salad_bowl"
         },
         "south": {
           "uv": [
+            6,
+            9,
             7,
-            12,
-            8,
-            16
+            12
           ],
-          "texture": "#bowl"
+          "texture": "#salad_bowl"
         },
         "west": {
           "uv": [
             0,
-            12,
+            9,
             8,
-            16
+            12
           ],
-          "texture": "#bowl"
+          "texture": "#salad_bowl"
         },
         "up": {
           "uv": [
-            8,
             12,
-            0,
-            13
+            16,
+            4,
+            15
           ],
-          "rotation": 270,
-          "texture": "#bowl"
+          "rotation": 90,
+          "texture": "#salad_bowl"
         },
         "down": {
           "uv": [
-            0,
-            15,
-            8,
-            16
+            10,
+            14,
+            2,
+            15
           ],
-          "rotation": 270,
-          "texture": "#bowl"
+          "rotation": 90,
+          "texture": "#salad_bowl"
         }
       }
     },
     {
-      "name": "south",
+      "name": "west",
       "from": [
         5,
         1,
@@ -341,65 +253,145 @@
         "angle": 0,
         "axis": "y",
         "origin": [
-          8,
-          1,
-          14
+          9,
+          2.5,
+          11.5
         ]
       },
       "faces": {
         "north": {
           "uv": [
+            10,
+            0,
             16,
-            8,
-            8,
-            12
+            3
           ],
-          "texture": "#bowl"
+          "texture": "#salad_bowl"
         },
         "east": {
           "uv": [
-            15,
-            12,
-            16,
-            16
+            8,
+            9,
+            9,
+            12
           ],
-          "texture": "#bowl"
+          "texture": "#salad_bowl"
         },
         "south": {
           "uv": [
-            8,
-            12,
-            16,
-            16
+            0,
+            9,
+            6,
+            12
           ],
-          "texture": "#bowl"
+          "texture": "#salad_bowl"
         },
         "west": {
           "uv": [
-            8,
-            12,
             9,
-            16
+            9,
+            10,
+            12
           ],
-          "texture": "#bowl"
+          "texture": "#salad_bowl"
         },
         "up": {
           "uv": [
-            8,
             12,
             16,
-            13
+            6,
+            15
           ],
-          "texture": "#bowl"
+          "texture": "#salad_bowl"
         },
         "down": {
           "uv": [
             8,
-            13,
-            16,
-            14
+            14,
+            2,
+            15
           ],
-          "texture": "#bowl"
+          "rotation": 180,
+          "texture": "#salad_bowl"
+        }
+      }
+    },
+    {
+      "name": "west",
+      "from": [
+        5,
+        1,
+        4
+      ],
+      "to": [
+        11,
+        4,
+        5
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          9,
+          2.5,
+          4.5
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            9,
+            6,
+            12
+          ],
+          "texture": "#salad_bowl"
+        },
+        "east": {
+          "uv": [
+            8,
+            9,
+            9,
+            12
+          ],
+          "texture": "#salad_bowl"
+        },
+        "south": {
+          "uv": [
+            8,
+            1,
+            14,
+            4
+          ],
+          "texture": "#salad_bowl"
+        },
+        "west": {
+          "uv": [
+            9,
+            9,
+            10,
+            12
+          ],
+          "texture": "#salad_bowl"
+        },
+        "up": {
+          "uv": [
+            12,
+            16,
+            6,
+            15
+          ],
+          "texture": "#salad_bowl"
+        },
+        "down": {
+          "uv": [
+            8,
+            14,
+            2,
+            15
+          ],
+          "rotation": 180,
+          "texture": "#salad_bowl"
         }
       }
     },

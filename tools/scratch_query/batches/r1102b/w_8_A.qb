@@ -2,11 +2,15 @@
 pace 2
 
 ## SQ-WGE-06c-4 | stored original differs: piece order changed warning in the report, value kept at 7
+@family server/load/worldgen
+@feature creative_worldgen
 bootexpect Done \(
 shell grep -n 'piece order changed under an edited duplicate' kubejs/generation_scripts/worldgen/pool_tag_report.md | grep 'bridge_pillar #2'; r=$?; python3 -c "import json;e=json.load(open('kubejs/generation_scripts/worldgen/pool_config.json'))['pools']['betterfortresses:bridge']['elements']['betterfortresses:bridge/bridge_pillar #2'];print(e);exit(0 if e['current']==7 else 1)" && exit $r
 shell grep -a '\[pool-tuning\]' logs/latest.log | cut -c1-300
 
 ## SQ-IP-16 | /dumpphysics after /reload; audit over the scratch dump (LAST: /reload)
+@family server/load/gameplay
+@feature item_physics
 > reload
 sleep 40
 > dumpphysics

@@ -56,6 +56,7 @@ import umpaz.brewinandchewin.common.tag.BnCTags;
 import umpaz.brewinandchewin.common.utility.AbstractedFluidStack;
 import umpaz.brewinandchewin.common.utility.BnCHeatSources;
 import umpaz.brewinandchewin.common.utility.BnCItemUtils;
+import umpaz.brewinandchewin.common.utility.BnCPackHeat;
 import umpaz.brewinandchewin.common.utility.BnCTextUtils;
 import umpaz.brewinandchewin.common.utility.FluidUnit;
 import umpaz.brewinandchewin.common.utility.KegRecipeWrapper;
@@ -92,6 +93,22 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
    private boolean currentlyOperating = false;
    public int kegTemperature;
    private boolean initialisedTemperature = false;
+   /** The pack's heat (Creative Atmosphere BlockHeat, 0 to 100) at the keg, or NaN: then the count above rules. Synced, not saved. */
+   private double packHeat = Double.NaN;
+   /** The keg step and fermenting speed from packHeat, refreshed with it (updatePackHeat). */
+   private int packStep = 3;
+   private double packSpeed = 1.0;
+   /**
+    * Ruling CS-73 (row temperature #75): the step and speed a ferment runs on, read from packHeat at the start and at
+    * each checkpoint of progress (BnCConfiguration.kegHeatReads: 1, 2, 4, 8 or 16 reads per ferment; default 4), so a
+    * change around the keg takes time to reach the brew. NaN = not read yet (follows packHeat). Not saved.
+    */
+   private double brewHeat = Double.NaN;
+   private int brewStep = 3;
+   private double brewSpeed = 1.0;
+   private int brewRead = -1;
+   /** Fractional fermenting ticks carried between ticks under packSpeed (not saved; at most one tick lost on reload). */
+   private double fermentCarry;
    protected final ContainerData kegData;
    private final Object2IntOpenHashMap<ResourceLocation> usedRecipeTracker;
    private ResourceLocation lastRecipeID;
@@ -136,6 +153,9 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
       if (compound.contains("Temperature", 3)) {
          this.kegTemperature = compound.getInt("Temperature");
       }
+
+      // client copy from the update tag; absent (pack scale off, or a save) -> NaN until the next updateTemperature
+      this.setPackHeat(compound.contains("PackHeat", 6) ? compound.getDouble("PackHeat") : Double.NaN);
 
       this.checkNewRecipe = true;
       this.checkFluidSlot = true;
@@ -190,6 +210,9 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
       compound.putInt("FermentTime", this.fermentTime);
       compound.putInt("FermentTimeTotal", this.fermentTimeTotal);
       compound.putInt("Temperature", this.kegTemperature);
+      if (!Double.isNaN(this.packHeat)) {
+         compound.putDouble("PackHeat", this.packHeat);
+      }
       return compound;
    }
 
@@ -355,7 +378,7 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
       if (this.level == null) {
          return false;
       } else {
-         this.fermentTime++;
+         this.fermentTime += this.fermentTicks(recipe.getFermentTime());
          this.fermentTimeTotal = recipe.getFermentTime();
          if (this.fermentTime < this.fermentTimeTotal) {
             this.setChanged();
@@ -830,7 +853,8 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
     * other blocks (Vinery's cold storage); keep the two in step. The shape matters: Create Central Kitchen 1.3.11.c ships a required mixin into this method (written for 2.0) with
     * defaultRequire 1, so it needs a direct Level.getBlockState call and a second BlockState.is(TagKey) call with a
     * second BlockState local in scope, or the game crashes at boot. Here both its injectors land harmlessly: the first
-    * swaps idle burners for air (as withoutIdleBurner does), the second only touches the freeze-source check.
+    * swaps idle burners for air (as withoutIdleBurner does), the second only touches the freeze-source check. The pack's
+    * heat scale (plan_cold_sweat.md 2.11) is read in updatePackHeat, called after the count with no new locals here.
     */
    public void updateTemperature() {
       int heat = 0;
@@ -865,6 +889,7 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
          temp += 2;
       }
 
+      this.updatePackHeat();
       if (!this.initialisedTemperature || temp != this.kegTemperature) {
          this.kegTemperature = temp;
          this.initialisedTemperature = true;
@@ -872,7 +897,73 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
       }
    }
 
+   /**
+    * Port addition (plan_cold_sweat.md 2.11): reads the pack's heat scale at the keg (BnCPackHeat, Creative Atmosphere by
+    * reflection). Kept out of updateTemperature so that method's calls stay as Create Central Kitchen's mixin needs
+    * them; it only calls this. Syncs to clients when the shown value (whole number) or the step changes.
+    */
+   private void updatePackHeat() {
+      double heat = BnCPackHeat.at(this.level, this.worldPosition);
+      boolean changed = Double.isNaN(heat) != Double.isNaN(this.packHeat)
+         || !Double.isNaN(heat) && (Math.round(heat) != Math.round(this.packHeat) || BnCPackHeat.kegStep(heat) != this.packStep);
+      this.setPackHeat(heat);
+      if (this.fermentTime <= 0) {
+         this.readBrewHeat(-1);
+      }
+      if (changed) {
+         this.inventoryChanged();
+      }
+   }
+
+   private void setPackHeat(double heat) {
+      this.packHeat = heat;
+      this.packStep = Double.isNaN(heat) ? 3 : BnCPackHeat.kegStep(heat);
+      this.packSpeed = Double.isNaN(heat) ? 1.0 : BnCPackHeat.kegSpeed(heat);
+   }
+
+   /** Takes the live pack heat as the brew's heat (CS-73); read = the checkpoint index reached, -1 before a ferment. */
+   private void readBrewHeat(int read) {
+      this.brewHeat = this.packHeat;
+      this.brewStep = this.packStep;
+      this.brewSpeed = this.packSpeed;
+      this.brewRead = read;
+   }
+
+   /** Fermenting ticks this tick: 1 on the old count, else the brew's speed with the fraction carried over. */
+   private int fermentTicks(int total) {
+      if (Double.isNaN(this.packHeat)) {
+         this.fermentCarry = 0.0;
+         this.brewHeat = Double.NaN;
+         return 1;
+      }
+      int read = BnCPackHeat.brewCheckpoint(this.fermentTime, total, BnCConfiguration.kegHeatReads());
+      if (Double.isNaN(this.brewHeat) || this.fermentTime <= 0 || read > this.brewRead) {
+         this.readBrewHeat(read);
+      }
+      this.fermentCarry += this.brewSpeed;
+      int ticks = (int) this.fermentCarry;
+      this.fermentCarry -= ticks;
+      return ticks;
+   }
+
+   /** The pack's heat at the keg (0 to 100), or NaN when the keg uses its own heat count. */
+   public double getPackHeat() {
+      return this.packHeat;
+   }
+
+   /** The fermenting speed multiplier the brew runs on (1 on the old count; the last read, CS-73). */
+   public double getPackSpeed() {
+      if (Double.isNaN(this.packHeat)) {
+         return 1.0;
+      }
+      return Double.isNaN(this.brewHeat) ? this.packSpeed : this.brewSpeed;
+   }
+
+   /** The keg's step, 1 cold to 5 hot: from the pack's heat scale when present, else the heat-tag count. */
    public int getTemperature() {
+      if (!Double.isNaN(this.packHeat)) {
+         return Double.isNaN(this.brewHeat) ? this.packStep : this.brewStep;
+      }
       BnCConfiguration.Common.Keg keg = BnCConfiguration.COMMON_CONFIG.get().keg();
       if (this.kegTemperature <= -keg.cold()) {
          return 1;

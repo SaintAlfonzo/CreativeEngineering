@@ -1,8 +1,8 @@
 // Moved from the pack's startup_scripts/cooking/food_values.js 2026-11-01 (creative_brewing.md 4.5), then from the CB
 // jar to Creative Delight 2026-11-06 (plan_cb_polish.md 4). Startup script in the CD jar: CD rebuild + restart.
 // Food effect changes (effect swaps, Farmer's Respite cake slice effects). The food value copies
-// (global.foodValueCopies): applier creativedelight/food_value_copies.js, rows in delightful/delightful_foods.js and
-// minecraft/food_values.js (CD's kubejs_startup/). None of CD's food edits touch the swapped items (checked 2026-11-01).
+// (global.foodValueCopies): applier creativedelight/food_value_copies.js, rows in the file of
+// the mod that owns the food. None of CD's food edits touch the swapped items (checked 2026-11-01).
 // ItemEvents.modification runs at startup: restart to apply.
 
 // Effect swaps: on each food, the `from` effects go and `to` takes the first one's duration and level. Other effects,
@@ -71,8 +71,42 @@ ItemEvents.modification(e => {
 	e.modify(i.rose_hip_pie_slice, it => it.setFoodProperties(fb => fb.removeEffect(effect(ef.speed))))
 })
 
+// Suspicious Smell is dropped from the pack (effects #27): off the durian foods that gave it, and refused when applied
+// ([effects] removed in creativecommon-common.toml). The effect stays registered, so old saves load.
+ItemEvents.modification(e => {
+	if (!global.has('fruitsdelight')) return
+	var i = global.item
+	var smell = global.effect.resolve(global.effect.suspicious_smell)
+	;['baked_durian', 'durian_jello', 'durian_jelly', 'durian_pie'].forEach(key =>
+		e.modify(i[key], it => it.setFoodProperties(fb => fb.removeEffect(smell))))
+})
+
 // Street Corn gains Fire Resistance 30 s (TODO dishes/meals #63; its Nourishment and Haste stay as HHFoods sets them).
 ItemEvents.modification(e => {
 	if (!global.has('hearthandharvest')) return
 	e.modify(global.item.street_corn, it => it.setFoodProperties(fb => fb.effect(global.effect.fire_resistance, 600, 0, 1.0)))
+})
+
+// Spicy foods give Spicy instead of Fire Resistance (temperature #130, CA-15; Creative Atmosphere gives Spicy on eating
+// to #creativeatmosphere:food/spicy). Same key pattern as that tag's, in kubejs/data/creativeatmosphere/kubejs/tags/
+// temperature_tags.js: change both.
+ItemEvents.modification(e => {
+	if (!global.has('creativeatmosphere')) return
+	var $SpicyRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
+	var $SpicyRL = Java.loadClass('net.minecraft.resources.ResourceLocation')
+	var resistance = global.effect.resolve(global.effect.fire_resistance)
+	var done = []
+	Object.keys(global.food).forEach(k => {
+		var id = global.food[k]
+		if (!/chili|curry|ghost_pepper/.test(k) || typeof id !== 'string' || id.charAt(0) === '#') return
+		var item = $SpicyRegistries.ITEMS.getValue(new $SpicyRL(id))
+		var food = item ? item.getFoodProperties() : null
+		if (!food) return
+		var has = false
+		food.getEffects().forEach(pair => { if (pair.getFirst().getEffect().equals(resistance)) has = true })
+		if (!has) return
+		e.modify(id, it => it.setFoodProperties(fb => fb.removeEffect(resistance)))
+		done.push(id)
+	})
+	console.log('[food values] Fire Resistance taken off ' + done.length + ' spicy foods: ' + done.join(', '))
 })

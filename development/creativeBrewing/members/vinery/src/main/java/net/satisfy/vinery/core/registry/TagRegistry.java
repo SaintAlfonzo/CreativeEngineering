@@ -10,6 +10,8 @@ import net.satisfy.vinery.core.Vinery;
 /** Port: the juice tags keep 1.5.5's names; their contents are the 1.3.10 juice ids (B4.1). */
 public class TagRegistry {
     public static final TagKey<Block> CAN_NOT_CONNECT = BlockTags.create(Vinery.identifier("can_not_connect"));
+    /** Pack addition: the blocks grape seeds can be planted on. */
+    public static final TagKey<Block> GRAPE_SOIL = BlockTags.create(Vinery.identifier("grape_soil"));
     public static final TagKey<Item> IGNORE_BLOCK_ITEM = ItemTags.create(Vinery.identifier("ignore_block_item"));
     public static final TagKey<Item> SMALL_BOTTLE = ItemTags.create(Vinery.identifier("small_bottle"));
     public static final TagKey<Item> LARGE_BOTTLE = ItemTags.create(Vinery.identifier("large_bottle"));

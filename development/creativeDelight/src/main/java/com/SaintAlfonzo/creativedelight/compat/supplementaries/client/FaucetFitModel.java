@@ -67,7 +67,7 @@ public final class FaucetFitModel {
 		public ModelData getModelData(@Nonnull BlockAndTintGetter level, @Nonnull BlockPos pos, @Nonnull BlockState state, @Nonnull ModelData data) {
 			ModelData base = super.getModelData(level, pos, state, data);
 			double[] shift = FaucetFit.shift(level, pos, state);
-			if (shift[0] == 0 && shift[1] == 0) return base;
+			if (shift[0] == 0 && shift[1] == 0 && shift[2] == 0) return base;
 			return base.derive().with(SHIFT, shift).build();
 		}
 
@@ -91,7 +91,8 @@ public final class FaucetFitModel {
 			int[] v = quad.getVertices().clone();
 			for (int i = 0; i + 2 < v.length; i += STRIDE) {
 				v[i] = Float.floatToRawIntBits(Float.intBitsToFloat(v[i]) + (float) shift[0]);
-				v[i + 2] = Float.floatToRawIntBits(Float.intBitsToFloat(v[i + 2]) + (float) shift[1]);
+				v[i + 1] = Float.floatToRawIntBits(Float.intBitsToFloat(v[i + 1]) + (float) shift[1]);
+				v[i + 2] = Float.floatToRawIntBits(Float.intBitsToFloat(v[i + 2]) + (float) shift[2]);
 			}
 			return new BakedQuad(v, quad.getTintIndex(), quad.getDirection(), quad.getSprite(), quad.isShade());
 		}

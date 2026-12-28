@@ -1,5 +1,13 @@
 package umpaz.brewinandchewin.common.block;
 
+import com.mojang.math.Vector3f;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.UseAnim;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -39,6 +47,9 @@ public class CoasterBlock extends BaseEntityBlock {
    public static final IntegerProperty ROTATION = BlockStateProperties.ROTATION_16;
    public static final IntegerProperty SIZE = IntegerProperty.create("size", 0, 4);
    public static final BooleanProperty INVISIBLE = BooleanProperty.create("invisible");
+   private static final TagKey<Item> WARM_FOOD = ItemTags.create(new ResourceLocation("creativeatmosphere", "food/warm"));
+   private static final TagKey<Item> WARM_DRINK = ItemTags.create(new ResourceLocation("creativedelight", "food_family/drink/warm"));
+   private static final DustParticleOptions STEAM = new DustParticleOptions(new Vector3f(0.92F, 0.94F, 0.96F), 0.5F);
    protected static final VoxelShape COASTER_SHAPE = Block.box(3.0, 0.0, 3.0, 13.0, 1.0, 13.0);
    protected static final VoxelShape TRAY_SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 1.0, 15.0);
 
@@ -143,6 +154,19 @@ public class CoasterBlock extends BaseEntityBlock {
       }
 
       return super.getCloneItemStack(level, pos, state);
+   }
+
+   /** Port addition: light steam over the hot drinks on it. */
+   @Override
+   public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+      if (random.nextFloat() < 0.25F && level.getBlockEntity(pos) instanceof CoasterBlockEntity be) {
+         long hot = be.getItems().stream().filter(s -> s.getUseAnimation() == UseAnim.DRINK && (s.is(WARM_FOOD) || s.is(WARM_DRINK))).count();
+         if (hot > 0) {
+            double spread = state.getValue(SIZE) > 1 ? 0.6 : 0.2;
+            level.addParticle(STEAM, pos.getX() + 0.5 + (random.nextDouble() - 0.5) * spread, pos.getY() + 0.55,
+               pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * spread, 0.0, 0.25, 0.0);
+         }
+      }
    }
 
    @Nullable

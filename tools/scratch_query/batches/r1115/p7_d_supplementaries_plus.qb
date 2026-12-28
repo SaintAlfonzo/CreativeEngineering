@@ -4,6 +4,7 @@
 pace 1
 
 ## P7-setup | gamerules, forceload, probe check (not a test row)
+@family server/setup
 bootexpect Done \(
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
@@ -17,6 +18,8 @@ waitlog \[c3\] done 20
 waitlog \[zhh2\] done 20
 
 ## SQ-DEP-09b-supplementaries | supplementaries removed: Done, no ERR line naming it, its creativedelight:mods pack not listed, loot still gives items
+@family server/load/pack
+@feature creative_split
 bootreject Missing or unsupported mandatory
 shell echo "removed jars left in mods: $(ls mods | grep -cE '^(supplementaries-|suppsquared-)')"
 shell test "$(ls mods | grep -cE '^(supplementaries-|suppsquared-)')" = 0

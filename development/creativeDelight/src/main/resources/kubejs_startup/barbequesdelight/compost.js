@@ -17,8 +17,5 @@
 		[i.grilled_mushroom_skewer, 0.5], [i.grilled_pork_sausage_skewer, 0.5], [i.grilled_potato_skewer, 0.5],
 		[i.grilled_rabbit_skewer, 0.5], [i.grilled_salmon_skewer, 0.5], [i.grilled_vegetable_skewer, 0.5],
 		[i.burnt_skewer, 0.25],
-		[i.kebab_wrap, 0.5],
-		[i.kebab_sandwich, 0.75],
-		[i.bibimbap, 1.0],
 	])
 })()

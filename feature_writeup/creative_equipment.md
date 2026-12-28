@@ -10,28 +10,20 @@ earlier ([creative_magic.md](creative_magic.md)).
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=3a33cc98fa1c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creativesplit/equipment #9` | Testing | none | Carve Creative Equipment |
-<!-- generated:status_index end open_work -->
-
 ## 1. What it holds
 
 - **Java** (`com.SaintAlfonzo.creativeequipment`, same subpackages as in Creative Common; 35 classes plus 3 new):
   - `shield/` (tier shields, all but `EffectTickContext`) with `shield/client/`; `stepstool/` with `stepstool/client/`
     (the `creativeequipment:stepstool` network channel, renamed 2026-11-07, plan_owner_ids.md); `backpackskin/` (7); `gear/` (air brake,
-    elytra duplication and its serializer); `item/BottledAir`; `CEQTiers` (copper tool tier, registered in this
-    constructor); `util/ArmorEnchantabilityBridge`, `BonemealCharms`, `ElytraChestplates`;
+    elytra duplication and its serializer); `item/BottledAir`; `CEQTiers` (copper tool tier, unregistered since
+    `gear-tuning #11`); `util/ArmorEnchantabilityBridge`, `BonemealCharms`, `ElytraChestplates`;
     `compat/NockRecipeBookSync` (still needed: it fixes the RecipeBookType count in the recipe packet, which the
     recipe book's removal from the UI does not touch).
   - New: `CreativeEquipment` (main class, every registration that left `CreativeEngineering.java`, same order:
     serializers, shield items, backpack skins, stepstool channel and Curios listeners, air brake, Bottled Air, shield
-    listeners, copper tier; client: shield item properties, stepstool key and client tick), `CEQConfig`,
+    listeners; client: shield item properties, stepstool key and client tick), `CEQConfig`,
     `EquipmentMixinPlugin` (a `GatedMixinPlugin`).
-- **Mixins:** `creativeequipment.mixins.json`, 20 common, none client, SRG with `remap = false`, member prefixes still
+- **Mixins:** `creativeequipment.mixins.json`, 25 common and 7 client as of 2026-12-14 (the 20 below plus the copper poisoning, echo armor (2), Immersive armor material (2), Wardrobe apron and Curios quiver and column mixins; client: 3 backpack skin, the armor bar renderer pair, 2 Curios screen mixins), SRG with `remap = false`, member prefixes still
   `creativeengineering$`: the 20 sweep B Equipment rows (stepstool 2, shields 6, backpack skins 6, Easy Elytra Takeoff 2,
   copper pickaxe, armor enchantability, armor cap, bone meal charm). Gated on their mod: Sophisticated Backpacks,
   Easy Elytra Takeoff, Everything Copper. The rest target vanilla. The three backpack skin mixins that target client
@@ -71,13 +63,12 @@ earlier ([creative_magic.md](creative_magic.md)).
   and both were trimmed. `compat/CuriosSlots` (the feet slot itself) and `CuriosSlotTooltip` stay Common.
 - `perf/WhistleArrowTracker` and `NeaWhistleGoalSkipMixin` stay Common (perf).
 - No content jar calls Equipment. CB's echo tool effects read item ids only.
-- Requires `creativeengineering [1.1.09,)` and `creativecompat [1.0.0,)`, mandatory AFTER.
+- Requires `creativeengineering 1.1.09,)` and `creativecompat [1.0.0,)`, mandatory AFTER.
 
 ## 3. Known effects of the move
 
 - Recipe ids of the moved recipe scripts change namespace (`creativeequipment:`); item, tag and config ids do not.
 - Event listener order shifts a little: Equipment's registrations run in its constructor, after Creative Common and Compat.
-  The copper tier is sorted between stone and iron the same way.
 - Tooltip lines from the moved client rows are added after the pack's own lines for the same item.
 - `tools/shield_test/` (the javac harness for `ShieldConfig`) still uses the old package and needs a path update
   before its next run; `tools/shield_check.py`, `gear_misc_probe.js` and `older_misc_probe.js` (Bottled Air) were
@@ -85,10 +76,15 @@ earlier ([creative_magic.md](creative_magic.md)).
 
 ## 4. Tests
 
-Scratch SQ-CEQ-01 to -08 ([scratch_queue.md](testing/scratch_queue.md)). In game (client rows pinned until wave 8+,
+Scratch SQ-CEQ-01 to -08 ([scratch_queue.md (in the removed `scratch_queue.md`)). In game (client rows pinned until wave 8+,
 creative_split.md 7.8): CQ-CEQ-01 shields, stepstool, backpack skin and air brake on a client.
 
 ## 5. History
+
+- 2026-12-16 (`potions/effects #21`, `ui/tooltips #14`, [creative_oxidation.md](creative_oxidation.md) section 2): hits with
+  unwaxed exposed, weathered and oxidized Everything Copper tools give Poison I (10, 20, 30% for 2, 3, 4 s; `[copper_poisoning]
+  hits`, `<stage>HitChance`, `<stage>HitSeconds`), waxed gear never poisons its holder, and gear that can poison says so in
+  dark red (`effect/CopperPoisoningTooltip`, `tooltip`). Tests OXD-23, OXD-24.
 
 - 2026-11-06 (plan_cb_polish.md 1, built, not installed): every armor and tool effect row (`kubejs_startup/creativeequipment/gear_effects.js`),
   their JEED providers (`equipment/gear_jeed.js`), copper poisoning (`effect/CopperPoisoningHandler`,
@@ -111,7 +107,7 @@ creative_split.md 7.8): CQ-CEQ-01 shields, stepstool, backpack skin and air brak
 - 2026-11-04: carved (wave 7). Creative Common 1.1.09 loses 35 classes, 20 mixins, 9 config sections, the shield models and
   8 lang keys; Equipment takes `harvest.js` back from Creative Delight's tree. Installed 19:17 with Creative Magic and
   a clean-built Creative Delight jar (without `harvest.js`).
-- 2026-11-16: `BonemealCharmMixin` refunds only vanilla `minecraft:bone_meal` (the dragon hoe charm; `gear/tuning #15`, R7, [plan_small_fixes_1116.md](plan_small_fixes_1116.md) P4; brief [gear_tuning.md](briefs/gear_tuning.md)). Built and installed; no test by ruling.
+- 2026-11-16: `BonemealCharmMixin` refunds only vanilla `minecraft:bone_meal` (the dragon hoe charm; `gear/tuning #15`, R7, [plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md) P4; brief [gear_tuning.md](briefs/gear_tuning.md)). Built and installed; no test by ruling.
 
 Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
 

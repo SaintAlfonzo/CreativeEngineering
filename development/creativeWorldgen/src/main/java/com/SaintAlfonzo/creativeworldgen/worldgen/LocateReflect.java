@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -46,6 +47,66 @@ final class LocateReflect {
 	static DistanceManager tickets(ServerChunkCache cache) { return (DistanceManager) get(CACHE_TICKETS, cache); }
 	static LevelAccessor level(StructureManager manager) { return (LevelAccessor) get(MANAGER_LEVEL, manager); }
 	@SuppressWarnings("unchecked")
+	/** Optional fields read by name, null when the class or field is absent (another mod's wrapper or duck field). */
+	private static Field optionalField(String className, String name) {
+		try {
+			Field f = Class.forName(className).getDeclaredField(name);
+			f.setAccessible(true);
+			return f;
+		} catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
+			return null;
+		}
+	}
+
+	private static final Field BLUEPRINT_ORIGINAL = optionalField("com.teamabnormals.blueprint.common.world.modification.ModdedBiomeSource", "originalSource");
+	private static Field iceCavesExtended;
+	private static boolean iceCavesLooked;
+
+	/**
+	 * The multi-noise source behind {@code source}: itself, or the one Blueprint's ModdedBiomeSource wraps (its
+	 * {@code originalSource}; the pack's overworld, structures/rates-and-groups #13: the tie check never ran there).
+	 * Null when there is none.
+	 */
+	static MultiNoiseBiomeSource multiNoise(BiomeSource source) {
+		for (int i = 0; i < 4 && source != null; i++) {
+			if (source instanceof MultiNoiseBiomeSource multi) return multi;
+			if (BLUEPRINT_ORIGINAL == null || !BLUEPRINT_ORIGINAL.getDeclaringClass().isInstance(source)) return null;
+			try {
+				source = (BiomeSource) BLUEPRINT_ORIGINAL.get(source);
+			} catch (IllegalAccessException e) {
+				return null;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * The list lookups on {@code source} really use: Frostbitten Backport's extended list (ice caves, set by its
+	 * MultiNoiseBiomeSourceMixin) when present, else the source's own {@link #parameters}.
+	 */
+	@SuppressWarnings("unchecked")
+	static Climate.ParameterList<Holder<Biome>> lookupParameters(MultiNoiseBiomeSource source) {
+		if (!iceCavesLooked) {
+			try {
+				Field f = MultiNoiseBiomeSource.class.getDeclaredField("frostbittenbackport$extended");
+				f.setAccessible(true);
+				iceCavesExtended = f;
+			} catch (ReflectiveOperationException | RuntimeException e) {
+				iceCavesExtended = null;
+			}
+			iceCavesLooked = true;
+		}
+		if (iceCavesExtended != null) {
+			try {
+				Object v = iceCavesExtended.get(source);
+				if (v != null) return (Climate.ParameterList<Holder<Biome>>) v;
+			} catch (IllegalAccessException ignored) {
+				// fall back to the source's own list
+			}
+		}
+		return parameters(source);
+	}
+
 	static Climate.ParameterList<Holder<Biome>> parameters(MultiNoiseBiomeSource source) {
 		return (Climate.ParameterList<Holder<Biome>>) get(MULTI_NOISE_PARAMETERS, source);
 	}

@@ -1,6 +1,6 @@
 # Brief: recipes / progression
 
-Written 2026-10-21 for the open `recipes/progression` rows of [TODO.md](../todo/TODO.md). Reference writeup:
+Written 2026-10-21 for the open `recipes/progression` rows of [TODO.md](../todo/todo.csv). Reference writeup:
 [recipe_progression.md](../recipe_progression.md) (test prefix **RP-**, last used RP-08; new tests below start at
 RP-09, take the next free number when you add them). Layout: [README.md](README.md).
 

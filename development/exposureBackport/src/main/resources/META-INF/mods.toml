@@ -4,7 +4,7 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
-issueTrackerURL="https://github.com/mortuusars/Exposure/issues"
+issueTrackerURL="https://github.com/SaintAlfonzo/CreativeEngineering/issues"
 
 # ---- exposure: upstream Exposure 1.9.19 (src/main) ----
 [[mods]]
@@ -13,7 +13,9 @@ version="${mod_version}"
 displayName="${mod_name}"
 authors="mortuusars; 1.19.2 backport: SaintAlfonzo"
 displayURL="https://www.curseforge.com/minecraft/mc-mods/exposure"
-logoFile="exposure_icon.png"
+# Credits in NOTICE-upstream-MIT.txt (in the jar).
+logoFile="exposure_backport_logo.png"
+logoBlur=false
 description='''${mod_description}'''
 
 [[dependencies.exposure]]
@@ -42,6 +44,7 @@ side="BOTH"
 [[mods]]
 modId="exposure_expanded"
 version="${mod_version}"
+displayURL="https://github.com/SaintAlfonzo/CreativeEngineering"
 displayName="Exposure: Expanded (backport)"
 authors="Sparkwave, JohnRamRu; 1.19.2 backport: SaintAlfonzo"
 description='''Addon for Exposure that adds new lenses, filters and films.'''
@@ -98,6 +101,7 @@ side="BOTH"
 [[mods]]
 modId="exposureextras"
 version="${mod_version}"
+displayURL="https://github.com/SaintAlfonzo/CreativeEngineering"
 displayName="Exposure Extras"
 authors="SaintAlfonzo"
 logoFile="exposure_icon.png"

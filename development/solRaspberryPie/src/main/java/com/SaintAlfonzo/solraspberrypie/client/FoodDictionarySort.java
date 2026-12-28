@@ -18,7 +18,7 @@ import java.util.Map;
 
 /**
  * The Food Dictionary's list orders (plan_diet_books.md 2.2, 2.3; plan_diet_books_r2.md A8). Uneaten foods: client
- * config {@code [foodDictionary] uneatenSort} (easiest and hardest: base diversity up or down, then food). Eaten foods: {@code eatenSort}, cycled by the sort button: newest unlock
+ * config {@code [foodDictionary] uneatenSort}, cycled by the sort button on their pages (easiest and hardest: base diversity up or down, then food). Eaten foods: {@code eatenSort}, cycled by the sort button: newest unlock
  * first (foods unlocked before the order was stored follow, in the uneaten order), latest eaten first (Apple Pie's meal
  * memory; foods it no longer remembers follow, in the uneaten order), highest food, highest saturation (points
  * restored: hunger x modifier x 2), highest diversity (Apple Pie's base value), or custom ({@code customOrder}, only
@@ -38,6 +38,13 @@ public final class FoodDictionarySort {
 		if (!RpConfig.CLIENT_SPEC.isLoaded()) return;
 		RpConfig.CLIENT.eatenSort.set(eatenMode().next(customConfigured()));
 		RpConfig.CLIENT.eatenSort.save();
+	}
+
+	/** Steps the uneaten order to the next mode and saves the client config. It is also the tie-break of the eaten orders. */
+	public static void cycleUneaten() {
+		if (!RpConfig.CLIENT_SPEC.isLoaded()) return;
+		RpConfig.CLIENT.uneatenSort.set(uneatenMode().next(customConfigured()));
+		RpConfig.CLIENT.uneatenSort.save();
 	}
 
 	/** The custom order is shown only once {@code customOrder} lists something (food-tuning #15). */

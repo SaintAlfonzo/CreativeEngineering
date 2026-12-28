@@ -13,9 +13,9 @@ directly; nothing regenerates this file.
 | Raw veggie / fruit / meat cans (hand-written, [cans.js](../development/creativeDelight/src/main/resources/kubejs_startup/creativeengineering/cans.js)) | 2026-10-13: removed mint, acorn, grapes, mite crust, raw ham/chevon/hoglin/kangaroo/moose/bison/bunfungus; White Strawberries got their own can; Canned Cactus is now Canned Cactus Flesh (and the item Cactus Chunk is renamed Cactus Flesh). Not run in game (CP-01 to CP-05) |
 | Generated cans (cookies, cooked, bread, salad, soup, golden; [can_types.json](../kubejs/generation_scripts/food/can_types.json)) | DEPLOYED with 1.0.6, untested in game (see [food.md](food.md)) |
 | Every remaining `x` row, `/` removals, alt inputs (2026-10-13) | BUILT, not run in game (CP-07 to CP-14): 17 raw fruit, shulker, 12 raw fish, 4 hazard, 2 special, 11 cookies, 10 cooked veggie, 3 cooked meat, 11 pastas, 9 pie fillings, 9 feasts, 2 drinks; 15 `/` cans removed; sliced alt inputs. 6 pie slices skipped (no source). Meal/pie/feast/drink/hazard values are placeholders ([3.1](#new-sections)) |
-| Can crafts, family sprites, values (2026-10-21) | BUILT; values, recipes and removals scratch server PASSED 2026-10-22 (SQ-OF-00 to SQ-OF-03); not run in game (CP-15 to CP-21): the 20 buildable `Want x` rows without a can ([TODO](todo/TODO.md) `cans/canning #14`); the hand-written raw veggie / fruit / meat cans moved into gen_can_types.py (same items, recipes, values and servings; they now carry their food's effects, `#4`; Cactus Flesh follows the rule); Canned Cake 1 cake or 4 slices + sugar / honey (`#15`); Canned Goods' 13 cans that no recipe makes get their family's values, Canned Food and the Hot Hot Hotpot are removed; can-consuming recipes (filling + crust -> pie) are manual only and take full cans only (CP-22 to CP-25); every can without a sprite borrows its family's ([5.1](#sprites)). The 6 pie slices stay without a can (no source) |
+| Can crafts, family sprites, values (2026-10-21) | BUILT; values, recipes and removals scratch server PASSED 2026-10-22 (SQ-OF-00 to SQ-OF-03); not run in game (CP-15 to CP-21): the 20 buildable `Want x` rows without a can ([TODO](todo/todo.csv) `cans/canning #14`); the hand-written raw veggie / fruit / meat cans moved into gen_can_types.py (same items, recipes, values and servings; they now carry their food's effects, `#4`; Cactus Flesh follows the rule); Canned Cake 1 cake or 4 slices + sugar / honey (`#15`); Canned Goods' 13 cans that no recipe makes get their family's values, Canned Food and the Hot Hot Hotpot are removed; can-consuming recipes (filling + crust -> pie) are manual only and take full cans only (CP-22 to CP-25); every can without a sprite borrows its family's ([5.1](#sprites)). The 6 pie slices stay without a can (no source) |
 | Hunger/saturation columns | FILLED 2026-10-21 by `tools/can_audit.py` (rerun after `gen_can_types.py`): Food / Craft sum / Canned h/s, In -> out and Out vs target per row, the full table in [4.3](#value-vs-goal). Values are what the files build; the game confirms them after a restart and `/dumpfood` |
-| Priorities (scratchpad 2026-10-21) | can textures (48 of 235 built cans have their own sprite, [5.1](#sprites); [TODO](todo/TODO.md) `textures/food #1`) and can crafts (recipes for the rest of the `Want x` rows, then the `?` rows; `cans/canning #14`) |
+| Priorities (scratchpad 2026-10-21) | can textures (48 of 235 built cans have their own sprite, [5.1](#sprites); [TODO](todo/todo.csv) `textures/food #1`) and can crafts (recipes for the rest of the `Want x` rows, then the `?` rows; `cans/canning #14`) |
 | Potential cans (2026-10-20 food audit) | DECIDED 2026-10-20 (user): no `?` left (258 `x`, 493 `/`); 26 `x` rows have no can yet (20 to build, 6 pie slices with no source), `cans/canning #14`. Was: 263 rows at Want `?` waiting on a decision: new edible Brewin drinks (Beer, Vodka, Dread Nog), Gingerbread, two tarts, and every family pulled in from [3](#outside): [Hazard](#hazard) (4 built cans listed for the first time), [Egg and dairy](#egg-dairy), [Preserves](#preserves), [Desserts](#desserts), [Cake](#cake), [Sweets](#sweets), [Handheld](#handheld), [Ingredients](#ingredients) |
 | Veggies Delight and Vintage Delight cans, vinegar additive (2026-10-23) | BUILT, needs a restart; not run in game (CP-27 to CP-31). Veggies: 24 new cans (5 raw veggie, 3 cooked veggie, 2 pastas, 3 breads, 4 salads, 5 soups, sweet potato pie filling with its oven and crust routes, plus Glistering Melon Slice from the golden loop). Vintage: 16 cans and 4 shared sources configured, skipped by `gen_can_types.py` (`AWAIT_DUMP`) until a `/dumpfood` with Vintage loaded. Vinegar additive recipe on every raw veggie, fruit, meat and fish can and every salad can (66 cans) |
 
@@ -102,7 +102,7 @@ Baked Potato meals (5, 6), 2 servings. Additive: salt or bone broth.
 | Want | Item | Can | Input (basic / +additive) | Alt input (sliced) | Impl | Texture | Recipe | Food audit | Effects | Food h/s | Craft sum h/s | Canned h/s | In -> out | Out vs target |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | x | Beetroot `minecraft:beetroot` | Canned Beetroot | 8 / 6+1 | - | x | x | x | x | none | 1 / 1.2 | 8 / 9.6 | 10 / 12 | 125% / 125% | 100% / 100% |
-| x | Bell Pepper `rusticdelight:bell_pepper_*` | Canned Bell Pepper | 8 / 6+1 | - | x | x | x | x | none | 2 / 0.8 | 16 / 6.4 | 10 / 12 | 62% / 188% | 100% / 100% |
+| x | Bell Pepper `rusticdelight:bell_pepper_*` | Canned Bell Pepper | 8 / 6+1 | - | x | x | x | x | none | 2 / 0.8 | 12 / 4.8 | 10 / 12 | 83% / 250% | 100% / 100% |
 | x | Cabbage `farmersdelight:cabbage` | Canned Cabbage | 5 / 3+1 | Cabbage Leaf: x | x | x | x | x | none | 2 / 1.6 | 10 / 8 | 10 / 12 | 100% / 150% | 100% / 100% |
 | x | Cactus Flesh `delightful:cactus_flesh` | Canned Cactus Flesh | 4 / 3+1 | - | x | / | x | x | none | 3 / 1.8 | 12 / 7.2 | 10 / 12 | 83% / 167% | 100% / 100% |
 | x | Carrot `minecraft:carrot` | Canned Carrot | 3 / 2+1 | - | x | x | x | x | none | 3 / 3.6 | 9 / 10.8 | 10 / 12 | 111% / 111% | 100% / 100% |
@@ -193,7 +193,7 @@ Meat Meals (5, 3), 4 servings. Additive: salt or bone broth.
 | x | Raw Mutton `minecraft:mutton` | Canned Raw Mutton | 8 / 6+1 | Raw Mutton Chops: x | x | x | x | x | none | 2 / 1.2 | 16 / 9.6 | 20 / 12 | 125% / 125% | 100% / 100% |
 | x | Raw Porkchop `minecraft:porkchop` | Canned Raw Pork | 5 / 4+1 | Raw Bacon: x | x | x | x | x | none | 3 / 1.8 | 15 / 9 | 20 / 12 | 133% / 133% | 100% / 100% |
 | x | Raw Rabbit `minecraft:rabbit` | Canned Raw Rabbit | 5 / 4+1 | - | x | / | x | x | none | 3 / 1.8 | 15 / 9 | 20 / 12 | 133% / 133% | 100% / 100% |
-| x | Shulker Mollusk `endersdelight:shulker_mollusk` | Canned Shulker Flesh | 8 / 6+1 | Shulker Filet: x | x | / | x | x | x | 1 / 0.2 | 8 / 1.6 | 8 / 4 | - | - |
+| x | Shulker Mollusk `endersdelight:shulker_mollusk` | Canned Shulker Flesh | 8 / 6+1 | Shulker Filet: x | x | / | x | x | x | 1 / 0.2 | 8 / 1.6 | 8 / 4 | 100% / 250% | 40% / 33% |
 | / | Ground Strider `nethersdelight:ground_strider` | Canned Ground Strider | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
 | / | Hoglin Ear `nethersdelight:hoglin_ear` | Canned Hoglin Ear | n/a | - | - | - | - | - | none | - | - | - | n/a | n/a |
 | / | Raw Duck `untitledduckmod:raw_duck` | Canned Raw Duck | n/a | - | - | - | - | - | none | - | - | - | n/a | n/a |
@@ -280,7 +280,7 @@ Item x2 meals, 4 servings. Additive: salt.
 | x | Tortilla Chip `corn_delight:tortilla_chip` | Canned Tortilla Chips | 6 / 5+1 | - | x | / | x | x | none | 1 / 0.2 | 6 / 1.2 | 8 / 1.6 | 133% / 133% | 100% / 100% |
 | x | Baked Sweet Potato `veggiesdelight:baked_sweet_potato` | Canned Baked Sweet Potato | 6 / 5+1 | - | x | / | x | x | none | 4 / 4 | 24 / 24 | 32 / 32 | 133% / 133% | 100% / 100% |
 | x | Cooked Inky Cap `fungidelight:cooked_cleaned_cap` (fungi_delight.md step 8; waits on /dumpfood after the restart) | Canned Cooked Inky Cap | - | - | - | - | - | x | - | 6 / 7.2 | 36 / 43.2 | 48 / 57.6 | 133% / 133% | 100% / 100% |
-| x | Cooked Nether Wart `roll_delight:cooked_nether_wart` (Roll Delight port, roll_delight.md 4.1 D14; configured; waits on /dumpfood with the member loaded) | Canned Cooked Nether Wart | - | - | - | - | - | x | - | 6 / 3.6 | 36 / 21.6 | 48 / 28.8 | - | - |
+| x | Cooked Nether Wart `roll_delight:cooked_nether_wart` (Roll Delight port, roll_delight.md 4.1 D14; configured; waits on /dumpfood with the member loaded) | Canned Cooked Nether Wart | - | - | - | - | - | x | - | 6 / 3.6 | 36 / 21.6 | 48 / 28.8 | 133% / 133% | 100% / 100% |
 | x | Kimchi `vintagedelight:kimchi` (fills Canned Kimchi; waits on /dumpfood with Vintage loaded) | Canned Kimchi | - | - | - | - | - | x | - | 4 / 2.4 | 24 / 14.4 | 32 / 19.2 | 133% / 133% | 100% / 100% |
 | x | Pickle `vintagedelight:pickle` (fills Canned Pickled Pickles; waits on /dumpfood with Vintage loaded) | Canned Pickled Pickles | - | - | - | - | - | x | - | 6 / 3.6 | 36 / 21.6 | 48 / 28.8 | 133% / 133% | 100% / 100% |
 | x | Pickled Beetroot `vintagedelight:pickled_beetroot` (configured; waits on /dumpfood with Vintage loaded) | Canned Pickled Beetroot | - | - | - | - | - | x | - | 5 / 4 | 30 / 24 | 40 / 32 | 133% / 133% | 100% / 100% |
@@ -378,7 +378,7 @@ Salad x1.25 meals, 8 servings, fast, effects 0.75x. Vinegar additive: 5 salads +
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | x | Chicken Salad `moredelight:chicken_salad` | Canned Chicken Salad | 6 | - | x | / | x | x | x | 6 / 7.2 | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 107% / 100% |
 | x | Bowl of Exotic Fruits `quarkdelight:bowl_of_exotic_fruits` | Canned Exotic Fruits | 6 | - | x | / | x | x | none | 11 / 11 | 66 / 66 | 112 / 110 | 170% / 167% | 102% / 100% |
-| x | Field Salad `delightful:field_salad` | Canned Field Salad | 6 | - | x | / | x | x | x | 10 / 12 | 60 / 72 | 104 / 110 | 173% / 153% | 104% / 92% |
+| x | Field Salad `delightful:field_salad` | Canned Field Salad | 6 | - | x | / | x | x | x | 10 / 12 | 60 / 72 | 104 / 120 | 173% / 167% | 104% / 100% |
 | x | Fruit Salad `farmersdelight:fruit_salad` | Canned Fruit Salad | 6 | - | x | / | x | x | x | 6 / 7.2 | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 107% / 100% |
 | x | Lush Moss Salad `quarkdelight:lush_moss_salad` | Canned Lush Moss Salad | 6 | - | x | / | x | x | none | 8 / 8 | 48 / 48 | 80 / 80 | 167% / 167% | 100% / 100% |
 | x | Mango Salad `fruitsdelight:mango_salad` | Canned Mango Salad | 6 | - | x | / | x | x | x | 8 / 9.6 | 48 / 57.6 | 80 / 96 | 167% / 167% | 100% / 100% |
@@ -386,7 +386,7 @@ Salad x1.25 meals, 8 servings, fast, effects 0.75x. Vinegar additive: 5 salads +
 | x | Nether Salad `farmersdelight:nether_salad` | Canned Nether Salad | 6 | - | x | / | x | x | x | 5 / 4 | 30 / 24 | 48 / 40 | 160% / 167% | 96% / 100% |
 | x | Broccoli Salad `veggiesdelight:broccoli_salad` | Canned Broccoli Salad | 6 / 5+1 | - | x | / | x | x | x | 6 / 7.2 | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 107% / 100% |
 | x | Cesar Salad `veggiesdelight:cesar_salad` | Canned Cesar Salad | 6 / 5+1 | - | x | / | x | x | x | 10 / 14 | 60 / 84 | 104 / 140 | 173% / 167% | 104% / 100% |
-| x | Coleslaw `veggiesdelight:coleslaw` | Canned Coleslaw | 6 / 5+1 | - | x | / | x | x | x | 12 / 14.4 | 72 / 86.4 | 80 / 96 | 111% / 111% | 67% / 67% |
+| x | Coleslaw `veggiesdelight:coleslaw` | Canned Coleslaw | 6 / 5+1 | - | x | / | x | x | x | 12 / 14.4 | 72 / 86.4 | 120 / 144 | 167% / 167% | 100% / 100% |
 | x | Cucumber Salad `vintagedelight:cucumber_salad` (configured; waits on /dumpfood with Vintage loaded) | Canned Cucumber Salad | - | - | - | - | - | x | - | 8 / 11.2 | 48 / 67.2 | 80 / 112 | 167% / 167% | 100% / 100% |
 | x | Turnip Salad `veggiesdelight:turnip_salad` | Canned Turnip Salad | 6 / 5+1 | - | x | / | x | x | x | 6 / 7.2 | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 107% / 100% |
 | / | Maggot Salad `alexsdelight:maggot_salad` (plan: all salads but maggot salad) | n/a | n/a | - | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
@@ -422,11 +422,11 @@ Soup x1.25 meals, 8 servings, effects 0.75x. Additive: salt or bone broth (3 sou
 | x | Noodle Soup `farmersdelight:noodle_soup` | Canned Noodle Soup | 6 / 3+1 | - | x | / | x | x | x | 14 / 21 | 84 / 126 | 144 / 210 | 171% / 167% | 103% / 100% |
 | x | Pumpkin Soup `farmersdelight:pumpkin_soup` | Canned Pumpkin Soup | 6 / 3+1 | - | x | / | x | x | x | 14 / 21 | 84 / 126 | 144 / 210 | 171% / 167% | 103% / 100% |
 | x | Rabbit Stew `minecraft:rabbit_stew` | Canned Rabbit Stew | 6 / 3+1 | - | x | x | x | x | none | 10 / 12 | 60 / 72 | 104 / 120 | 173% / 167% | 104% / 100% |
-| x | Sinigang `delightful:sinigang` | Canned Sinigang | 6 / 3+1 | - | x | / | x | x | x | 12 / 16.8 | 72 / 100.8 | 152 / 270 | 211% / 268% | 127% / 161% |
+| x | Sinigang `delightful:sinigang` | Canned Sinigang | 6 / 3+1 | - | x | / | x | x | x | 12 / 16.8 | 72 / 100.8 | 120 / 168 | 167% / 167% | 100% / 100% |
 | x | Sopa De Macaco `alexsmobs:sopa_de_macaco` | Canned Sopa De Macaco | 6 / 3+1 | - | x | / | x | x | none | 5 / 4 | 30 / 24 | 48 / 40 | 160% / 167% | 96% / 100% |
 | x | Strider Moss Stew `nethersdelight:strider_moss_stew` | Canned Strider Moss Stew | 6 / 3+1 | - | x | / | x | x | x | 8 / 9.6 | 48 / 57.6 | 80 / 96 | 167% / 167% | 100% / 100% |
 | x | Vegetable Soup `farmersdelight:vegetable_soup` | Canned Vegetable Soup | 6 / 3+1 | - | x | / | x | x | x | 12 / 19.2 | 72 / 115.2 | 120 / 192 | 167% / 167% | 100% / 100% |
-| x | Broccoli Soup `veggiesdelight:broccoli_soup` | Canned Broccoli Soup | 6 / 3+1 | - | x | / | x | x | x | 10 / 14 | 60 / 84 | 104 / 140 | 173% / 167% | 104% / 100% |
+| x | Broccoli Soup `veggiesdelight:broccoli_soup` | Canned Broccoli Soup | 6 / 3+1 | - | x | / | x | x | x | 13 / 18.2 | 78 / 109.2 | 104 / 140 | 133% / 128% | 80% / 77% |
 | x | Cacciatore `veggiesdelight:cacciatore` | Canned Cacciatore | 6 / 3+1 | - | x | / | x | x | x | 14 / 21 | 84 / 126 | 144 / 210 | 171% / 167% | 103% / 100% |
 | x | Cauliflower Soup `veggiesdelight:cauliflower_soup` | Canned Cauliflower Soup | 6 / 3+1 | - | x | / | x | x | x | 10 / 14 | 60 / 84 | 104 / 140 | 173% / 167% | 104% / 100% |
 | x | Garlic Chicken Stew `veggiesdelight:garlic_chicken_stew` | Canned Garlic Chicken Stew | 6 / 3+1 | - | x | / | x | x | x | 12 / 19.2 | 72 / 115.2 | 120 / 192 | 167% / 167% | 100% / 100% |
@@ -459,11 +459,11 @@ Pasta, duck noodles -> Pasta with Duck).
 | x | Vegetable Noodles `farmersdelight:vegetable_noodles` | Canned Vegetable Pasta | 2 | - | x | / | x | x | x | 14 / 21 | 28 / 42 | 44 / 63 | 157% / 150% | 105% / 100% |
 | x | Cornbread Stuffing `corn_delight:cornbread_stuffing` | Canned Cornbread Stuffing | 2 | - | x | / | x | x | x | 12 / 24 | 24 / 48 | 36 / 72 | 150% / 150% | 100% / 100% |
 | x | Creamed Corn `corn_delight:creamed_corn` | Canned Creamed Corn | 2 | - | x | / | x | x | x | 7 / 7 | 14 / 14 | 20 / 21 | 143% / 150% | 95% / 100% |
-| x | Creamy Pasta with Chicken Cuts `moredelight:creamy_pasta_with_chicken_cuts` | Canned Creamy Pasta with Chicken | 2 | - | x | / | x | x | x | 12 / 19.2 | 24 / 38.4 | 36 / 57.6 | 150% / 150% | 100% / 100% |
-| x | Creamy Pasta with Ham `moredelight:creamy_pasta_with_ham` | Canned Creamy Pasta with Ham | 2 | - | x | / | x | x | x | 12 / 19.2 | 24 / 38.4 | 36 / 57.6 | 150% / 150% | 100% / 100% |
+| x | Creamy Pasta with Chicken Cuts `moredelight:creamy_pasta_with_chicken_cuts` | Canned Creamy Pasta with Chicken | 2 | - | x | / | x | x | x | 15 / 24 | 30 / 48 | 36 / 57.6 | 120% / 120% | 80% / 80% |
+| x | Creamy Pasta with Ham `moredelight:creamy_pasta_with_ham` | Canned Creamy Pasta with Ham | 2 | - | x | / | x | x | x | 15 / 24 | 30 / 48 | 36 / 57.6 | 120% / 120% | 80% / 80% |
 | x | Cheese Pasta `vintagedelight:cheese_pasta` (configured; waits on /dumpfood with Vintage loaded) | Canned Cheese Pasta | - | - | - | - | - | x | - | 9 / 13.5 | 18 / 27 | 28 / 40.5 | 156% / 150% | 104% / 100% |
 | x | Pad Thai `vintagedelight:pad_thai` (configured; waits on /dumpfood with Vintage loaded) | Canned Pad Thai | - | - | - | - | - | x | - | 12 / 18 | 24 / 36 | 36 / 54 | 150% / 150% | 100% / 100% |
-| x | Pasta With Broccoli `veggiesdelight:pasta_with_broccoli` | Canned Pasta with Broccoli | 2 | - | x | / | x | x | x | 12 / 19.2 | 24 / 38.4 | 36 / 57.6 | 150% / 150% | 100% / 100% |
+| x | Pasta With Broccoli `veggiesdelight:pasta_with_broccoli` | Canned Pasta with Broccoli | 2 | - | x | / | x | x | x | 15 / 24 | 30 / 48 | 36 / 57.6 | 120% / 120% | 80% / 80% |
 | x | Potato Noodles `veggiesdelight:potato_noodles` | Canned Potato Noodles | 2 | - | x | / | x | x | x | 12 / 19.2 | 24 / 38.4 | 36 / 57.6 | 150% / 150% | 100% / 100% |
 | / | Adzuki Curry `neapolitan:adzuki_curry` | Canned Adzuki Curry | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
 | / | Bacon and Eggs `farmersdelight:bacon_and_eggs` | Canned Bacon and Eggs | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
@@ -580,6 +580,11 @@ Sweet Berry Pie is Farmer's Delight's cheesecake, renamed. Source mods of the sl
 Placeholder goal: one placed feast block + can -> 6 servings worth the feast's serving (a placed feast gives 4). The
 three stuffed hoglin plates share one Hoglin Feast can (block nethersdelight:stuffed_hoglin, valued as the ham plate).
 
+**Sushi is never canned** (owner, 2026-12-10, TODO canning #26): no rice roll, maki, kelp, cod, salmon, calamari or
+cherry blossom roll, nor a sushi feast (Farmer's Delight Rice Roll Medley, Rustic Delight Rice Roll Royale), gets a
+can. Canned Rice Roll Medley and Canned Rice Roll Royale were removed (ids in Creative Delight's swap list
+`removed`); Roll Delight rolls were already excluded (ROLL-27).
+
 | Want | Item | Can | Input (basic / +additive) | Alt input (sliced) | Impl | Texture | Recipe | Food audit | Effects | Food h/s | Craft sum h/s | Canned h/s | In -> out | Out vs target |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | x | Caramel Popcorn `corn_delight:caramel_popcorn` | Canned Caramel Popcorn | 1 (placed feast block) | - | x | / | x | x | none | 5 / 6 | 20 / 24 | 30 / 36 | 150% / 150% | 100% / 100% |
@@ -588,7 +593,7 @@ three stuffed hoglin plates share one Hoglin Feast can (block nethersdelight:stu
 | / | Plate of Stuffed Hoglin Roast `nethersdelight:plate_of_stuffed_hoglin_roast` (shares Canned Hoglin Feast) | Canned Hoglin Feast | n/a | - | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 | / | Plate of Stuffed Hoglin Snout `nethersdelight:plate_of_stuffed_hoglin_snout` (shares Canned Hoglin Feast) | Canned Hoglin Feast | n/a | - | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 | x | Plate of Honey Glazed Ham `farmersdelight:honey_glazed_ham` | Canned Honey Glazed Ham | 1 (placed feast block) | - | x | / | x | x | x | 14 / 21 | 56 / 84 | 84 / 126 | 150% / 150% | 100% / 100% |
-| x | Nachos `corn_delight:nachos_bowl` | Canned Nachos | 1 (placed feast block) | - | x | / | x | x | x | 12 / 24 | 48 / 96 | 72 / 144 | 150% / 150% | 100% / 100% |
+| x | Nachos `corn_delight:nachos_bowl` | Canned Nachos | 1 (placed feast block) | - | x | / | x | x | x | 13 / 26 | 52 / 104 | 72 / 144 | 138% / 138% | 92% / 92% |
 | x | Bowl of Pineapple Fried Rice `fruitsdelight:bowl_of_pineapple_fried_rice` | Canned Pineapple Fried Rice | 1 (placed feast block) | - | x | / | x | x | x | 14 / 22.4 | 56 / 89.6 | 84 / 134.4 | 150% / 150% | 100% / 100% |
 | x | Plate of Roast Chicken `farmersdelight:roast_chicken` | Canned Roast Chicken | 1 (placed feast block) | - | x | / | x | x | x | 14 / 21 | 56 / 84 | 84 / 126 | 150% / 150% | 100% / 100% |
 | x | Plate of Shepherd's Pie `farmersdelight:shepherds_pie` | Canned Shepherd's Pie | 1 (placed feast block) | - | x | / | x | x | x | 14 / 21 | 56 / 84 | 84 / 126 | 150% / 150% | 100% / 100% |
@@ -603,7 +608,7 @@ milk buckets (any milk, iron or wooden, since 2026-11-21), 1 hunger, always edib
 | Want | Item | Can | Input (basic / +additive) | Alt input (sliced) | Impl | Texture | Recipe | Food audit | Effects | Food h/s | Craft sum h/s | Canned h/s | In -> out | Out vs target |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | x | Honey Bottle `minecraft:honey_bottle` | Canned Honey | 4 | - | x | x | x | x | none | 6 / 1.2 | 24 / 4.8 | 24 / 4.8 | 100% / 100% | 100% / 100% |
-| x | Milk Bucket `minecraft:milk_bucket` | Canned Powdered Milk | 4 | - | x | / | x | x | none | n/a | n/a | 4 / 0.8 | n/a | n/a |
+| x | Milk Bucket `minecraft:milk_bucket` | Canned Powdered Milk | 4 | - | x | / | x | x | none | n/a | n/a | 4 / 0.8 | - | - |
 | / | Adzuki Milkshake `neapolitan:adzuki_milkshake` | Canned Adzuki Milkshake | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
 | / | Apple Cider `farmersdelight:apple_cider` | Canned Apple Cider | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
 | / | Apple Cider `farmersrespite:long_apple_cider` | Canned Apple Cider | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
@@ -734,56 +739,56 @@ Golden x0.25 meals, 10 servings, effects 0.25x, 2 golden + honey bottle.
 
 | Want | Item | Can | Input (basic / +additive) | Alt input (sliced) | Impl | Texture | Recipe | Food audit | Effects | Food h/s | Craft sum h/s | Canned h/s | In -> out | Out vs target |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| x | Enchanted Golden Apple `minecraft:enchanted_golden_apple` | Canned Enchanted Golden Apple | None / 2+1 | - | x | / | x | x | x | 16 / 9.6 | 38 / 20.4 | 20 / 320 | 53% / 1569% | 50% / 1333% |
-| x | Enchanted Golden Baked Potato `goldenfood:enchanted_golden_baked_potato` | Canned Enchanted Golden Baked Potato | None / 2+1 | - | x | / | x | x | x | 20 / 24 | 46 / 49.2 | 20 / 320 | 43% / 650% | 40% / 533% |
-| x | Enchanted Golden Beetroot `goldenfood:enchanted_golden_beetroot` | Canned Enchanted Golden Beetroot | None / 2+1 | - | x | / | x | x | x | 4 / 4.8 | 14 / 10.8 | 20 / 320 | 143% / 2963% | 200% / 2667% |
-| x | Enchanted Golden Beetroot Soup `goldenfood:enchanted_golden_beetroot_soup` | Canned Enchanted Golden Beetroot Soup | None / 2+1 | - | x | / | x | x | x | 20 / 24 | 46 / 49.2 | 20 / 320 | 43% / 650% | 40% / 533% |
-| x | Enchanted Golden Bread `goldenfood:enchanted_golden_bread` | Canned Enchanted Golden Bread | None / 2+1 | - | x | / | x | x | x | 20 / 24 | 46 / 49.2 | 20 / 320 | 43% / 650% | 40% / 533% |
-| x | Enchanted Golden Carrot `goldenfood:enchanted_golden_carrot` | Canned Enchanted Golden Carrot | None / 2+1 | - | x | / | x | x | x | 12 / 14.4 | 30 / 30 | 20 / 320 | 67% / 1067% | 67% / 889% |
-| x | Enchanted Golden Chorus Fruit `goldenfood:enchanted_golden_chorus_fruit` | Canned Enchanted Golden Chorus Fruit | None / 2+1 | - | x | / | x | x | x | 16 / 9.6 | 38 / 20.4 | 20 / 320 | 53% / 1569% | 50% / 1333% |
-| x | Enchanted Golden Cooked Beef `goldenfood:enchanted_golden_cooked_beef` | Canned Enchanted Golden Cooked Beef | None / 2+1 | - | x | / | x | x | x | 20 / 32 | 46 / 65.2 | 20 / 320 | 43% / 491% | 40% / 400% |
-| x | Enchanted Golden Cooked Chicken `goldenfood:enchanted_golden_cooked_chicken` | Canned Enchanted Golden Cooked Chicken | None / 2+1 | - | x | / | x | x | x | 20 / 24 | 46 / 49.2 | 20 / 320 | 43% / 650% | 40% / 533% |
-| x | Enchanted Golden Cooked Cod `goldenfood:enchanted_golden_cooked_cod` | Canned Enchanted Golden Cooked Cod | None / 2+1 | - | x | / | x | x | x | 20 / 24 | 46 / 49.2 | 20 / 320 | 43% / 650% | 40% / 533% |
-| x | Enchanted Golden Cooked Mutton `goldenfood:enchanted_golden_cooked_mutton` | Canned Enchanted Golden Cooked Mutton | None / 2+1 | - | x | / | x | x | x | 20 / 32 | 46 / 65.2 | 20 / 320 | 43% / 491% | 40% / 400% |
-| x | Enchanted Golden Cooked Porkchop `goldenfood:enchanted_golden_cooked_porkchop` | Canned Enchanted Golden Cooked Porkchop | None / 2+1 | - | x | / | x | x | x | 20 / 32 | 46 / 65.2 | 20 / 320 | 43% / 491% | 40% / 400% |
-| x | Enchanted Golden Cooked Rabbit `goldenfood:enchanted_golden_cooked_rabbit` | Canned Enchanted Golden Cooked Rabbit | None / 2+1 | - | x | / | x | x | x | 20 / 24 | 46 / 49.2 | 20 / 320 | 43% / 650% | 40% / 533% |
-| x | Enchanted Golden Cooked Salmon `goldenfood:enchanted_golden_cooked_salmon` | Canned Enchanted Golden Cooked Salmon | None / 2+1 | - | x | / | x | x | x | 20 / 32 | 46 / 65.2 | 20 / 320 | 43% / 491% | 40% / 400% |
-| x | Enchanted Golden Cookie `goldenfood:enchanted_golden_cookie` | Canned Enchanted Golden Cookie | None / 2+1 | - | x | / | x | x | x | 8 / 4.8 | 22 / 10.8 | 20 / 320 | 91% / 2963% | 100% / 2667% |
-| x | Enchanted Golden Dried Kelp `goldenfood:enchanted_golden_dried_kelp` | Canned Enchanted Golden Dried Kelp | None / 2+1 | - | x | / | x | x | x | 4 / 2.4 | 14 / 6 | 20 / 320 | 143% / 5333% | 200% / 5333% |
-| x | Enchanted Golden Glow Berries `goldenfood:enchanted_golden_glow_berries` | Canned Enchanted Golden Glow Berries | None / 2+1 | - | x | / | x | x | x | 8 / 1.6 | 22 / 4.4 | 20 / 320 | 91% / 7273% | 100% / 8000% |
-| x | Enchanted Golden Honey Bottle `goldenfood:enchanted_golden_honey_bottle` | Canned Enchanted Golden Honey Bottle | None / 2+1 | - | x | / | x | x | x | 20 / 4 | 46 / 9.2 | 20 / 320 | 43% / 3478% | 40% / 3200% |
-| x | Enchanted Golden Melon Slice `goldenfood:enchanted_golden_melon_slice` | Canned Enchanted Golden Melon Slice | None / 2+1 | - | x | / | x | x | x | 8 / 4.8 | 22 / 10.8 | 20 / 320 | 91% / 2963% | 100% / 2667% |
-| x | Enchanted Golden Milk Bucket `goldenfood:enchanted_golden_milk_bucket` | Canned Enchanted Golden Milk Bucket | None / 2+1 | - | x | / | x | x | x | 8 / 128 | 22 / 257.2 | 20 / 320 | 91% / 124% | 100% / 100% |
+| x | Enchanted Golden Apple `minecraft:enchanted_golden_apple` | Canned Enchanted Golden Apple | None / 2+1 | - | x | / | x | x | x | 16 / 9.6 | 38 / 20.4 | 40 / 24 | 105% / 118% | 100% / 100% |
+| x | Enchanted Golden Baked Potato `goldenfood:enchanted_golden_baked_potato` | Canned Enchanted Golden Baked Potato | None / 2+1 | - | x | / | x | x | x | 20 / 24 | 46 / 49.2 | 50 / 60 | 109% / 122% | 100% / 100% |
+| x | Enchanted Golden Beetroot `goldenfood:enchanted_golden_beetroot` | Canned Enchanted Golden Beetroot | None / 2+1 | - | x | / | x | x | x | 4 / 4.8 | 14 / 10.8 | 10 / 12 | 71% / 111% | 100% / 100% |
+| x | Enchanted Golden Beetroot Soup `goldenfood:enchanted_golden_beetroot_soup` | Canned Enchanted Golden Beetroot Soup | None / 2+1 | - | x | / | x | x | x | 20 / 24 | 46 / 49.2 | 20 / 320 | - | - |
+| x | Enchanted Golden Bread `goldenfood:enchanted_golden_bread` | Canned Enchanted Golden Bread | None / 2+1 | - | x | / | x | x | x | 20 / 24 | 46 / 49.2 | 50 / 60 | 109% / 122% | 100% / 100% |
+| x | Enchanted Golden Carrot `goldenfood:enchanted_golden_carrot` | Canned Enchanted Golden Carrot | None / 2+1 | - | x | / | x | x | x | 12 / 14.4 | 30 / 30 | 30 / 36 | 100% / 120% | 100% / 100% |
+| x | Enchanted Golden Chorus Fruit `goldenfood:enchanted_golden_chorus_fruit` | Canned Enchanted Golden Chorus Fruit | None / 2+1 | - | x | / | x | x | x | 16 / 9.6 | 38 / 20.4 | 40 / 24 | 105% / 118% | 100% / 100% |
+| x | Enchanted Golden Cooked Beef `goldenfood:enchanted_golden_cooked_beef` | Canned Enchanted Golden Cooked Beef | None / 2+1 | - | x | / | x | x | x | 20 / 32 | 46 / 65.2 | 50 / 80 | 109% / 123% | 100% / 100% |
+| x | Enchanted Golden Cooked Chicken `goldenfood:enchanted_golden_cooked_chicken` | Canned Enchanted Golden Cooked Chicken | None / 2+1 | - | x | / | x | x | x | 20 / 24 | 46 / 49.2 | 50 / 60 | 109% / 122% | 100% / 100% |
+| x | Enchanted Golden Cooked Cod `goldenfood:enchanted_golden_cooked_cod` | Canned Enchanted Golden Cooked Cod | None / 2+1 | - | x | / | x | x | x | 20 / 24 | 46 / 49.2 | 50 / 60 | 109% / 122% | 100% / 100% |
+| x | Enchanted Golden Cooked Mutton `goldenfood:enchanted_golden_cooked_mutton` | Canned Enchanted Golden Cooked Mutton | None / 2+1 | - | x | / | x | x | x | 20 / 32 | 46 / 65.2 | 50 / 80 | 109% / 123% | 100% / 100% |
+| x | Enchanted Golden Cooked Porkchop `goldenfood:enchanted_golden_cooked_porkchop` | Canned Enchanted Golden Cooked Porkchop | None / 2+1 | - | x | / | x | x | x | 20 / 32 | 46 / 65.2 | 50 / 80 | 109% / 123% | 100% / 100% |
+| x | Enchanted Golden Cooked Rabbit `goldenfood:enchanted_golden_cooked_rabbit` | Canned Enchanted Golden Cooked Rabbit | None / 2+1 | - | x | / | x | x | x | 20 / 24 | 46 / 49.2 | 50 / 60 | 109% / 122% | 100% / 100% |
+| x | Enchanted Golden Cooked Salmon `goldenfood:enchanted_golden_cooked_salmon` | Canned Enchanted Golden Cooked Salmon | None / 2+1 | - | x | / | x | x | x | 20 / 32 | 46 / 65.2 | 50 / 80 | 109% / 123% | 100% / 100% |
+| x | Enchanted Golden Cookie `goldenfood:enchanted_golden_cookie` | Canned Enchanted Golden Cookie | None / 2+1 | - | x | / | x | x | x | 8 / 4.8 | 22 / 10.8 | 20 / 12 | 91% / 111% | 100% / 100% |
+| x | Enchanted Golden Dried Kelp `goldenfood:enchanted_golden_dried_kelp` | Canned Enchanted Golden Dried Kelp | None / 2+1 | - | x | / | x | x | x | 4 / 2.4 | 14 / 6 | 10 / 6 | 71% / 100% | 100% / 100% |
+| x | Enchanted Golden Glow Berries `goldenfood:enchanted_golden_glow_berries` | Canned Enchanted Golden Glow Berries | None / 2+1 | - | x | / | x | x | x | 8 / 1.6 | 22 / 4.4 | 20 / 4 | 91% / 91% | 100% / 100% |
+| x | Enchanted Golden Honey Bottle `goldenfood:enchanted_golden_honey_bottle` | Canned Enchanted Golden Honey Bottle | None / 2+1 | - | x | / | x | x | x | 20 / 4 | 46 / 9.2 | 20 / 320 | - | - |
+| x | Enchanted Golden Melon Slice `goldenfood:enchanted_golden_melon_slice` | Canned Enchanted Golden Melon Slice | None / 2+1 | - | x | / | x | x | x | 8 / 4.8 | 22 / 10.8 | 20 / 12 | 91% / 111% | 100% / 100% |
+| x | Enchanted Golden Milk Bucket `goldenfood:enchanted_golden_milk_bucket` | Canned Enchanted Golden Milk Bucket | None / 2+1 | - | x | / | x | x | x | 8 / 128 | 22 / 257.2 | 20 / 320 | - | - |
 | x | Enchanted Golden Moss Clump `immersive_weathering:enchanted_golden_moss_clump` | Canned Enchanted Golden Moss Clump | None / 2+1 | - | x | / | x | x | x | 6 / 9.6 | 18 / 20.4 | 20 / 24 | 111% / 118% | 133% / 100% |
-| x | Enchanted Golden Mushroom Stew `goldenfood:enchanted_golden_mushroom_stew` | Canned Enchanted Golden Mushroom Stew | None / 2+1 | - | x | / | x | x | x | 20 / 24 | 46 / 49.2 | 20 / 320 | 43% / 650% | 40% / 533% |
-| x | Enchanted Golden Pumpkin Pie `goldenfood:enchanted_golden_pumpkin_pie` | Canned Enchanted Golden Pumpkin Pie | None / 2+1 | - | x | / | x | x | x | 8 / 128 | 22 / 257.2 | 20 / 320 | 91% / 124% | 100% / 100% |
-| x | Enchanted Golden Rabbit Stew `goldenfood:enchanted_golden_rabbit_stew` | Canned Enchanted Golden Rabbit Stew | None / 2+1 | - | x | / | x | x | x | 20 / 24 | 46 / 49.2 | 20 / 320 | 43% / 650% | 40% / 533% |
-| x | Enchanted Golden Sweet Berries `goldenfood:enchanted_golden_sweet_berries` | Canned Enchanted Golden Sweet Berries | None / 2+1 | - | x | / | x | x | x | 8 / 1.6 | 22 / 4.4 | 20 / 320 | 91% / 7273% | 100% / 8000% |
-| x | Golden Apple `minecraft:golden_apple` | Canned Golden Apple | None / 2+1 | - | x | / | x | x | x | 8 / 4.8 | 22 / 10.8 | 10 / 24 | 45% / 222% | 50% / 200% |
-| x | Golden Baked Potato `goldenfood:golden_baked_potato` | Canned Golden Baked Potato | None / 2+1 | - | x | / | x | x | x | 10 / 12 | 26 / 25.2 | 10 / 24 | 38% / 95% | 40% / 80% |
-| x | Golden Beetroot `goldenfood:golden_beetroot` | Canned Golden Beetroot | None / 2+1 | - | x | / | x | x | x | 2 / 2.4 | 10 / 6 | 10 / 24 | 100% / 400% | 200% / 400% |
-| x | Golden Beetroot Soup `goldenfood:golden_beetroot_soup` | Canned Golden Beetroot Soup | None / 2+1 | - | x | / | x | x | x | 12 / 14.4 | 30 / 30 | 10 / 24 | 33% / 80% | 33% / 67% |
-| x | Golden Bread `goldenfood:golden_bread` | Canned Golden Bread | None / 2+1 | - | x | / | x | x | x | 10 / 12 | 26 / 25.2 | 10 / 24 | 38% / 95% | 40% / 80% |
-| x | Golden Carrot `minecraft:golden_carrot` | Canned Golden Carrot | None / 2+1 | - | x | / | x | x | x | 6 / 7.2 | 18 / 15.6 | 10 / 24 | 56% / 154% | 67% / 133% |
-| x | Golden Chorus Fruit `goldenfood:golden_chorus_fruit` | Canned Golden Chorus Fruit | None / 2+1 | - | x | / | x | x | x | 8 / 4.8 | 22 / 10.8 | 10 / 24 | 45% / 222% | 50% / 200% |
-| x | Golden Cooked Beef `goldenfood:golden_cooked_beef` | Canned Golden Cooked Beef | None / 2+1 | - | x | / | x | x | x | 16 / 25.6 | 38 / 52.4 | 10 / 24 | 26% / 46% | 25% / 38% |
-| x | Golden Cooked Chicken `goldenfood:golden_cooked_chicken` | Canned Golden Cooked Chicken | None / 2+1 | - | x | / | x | x | x | 12 / 14.4 | 30 / 30 | 10 / 24 | 33% / 80% | 33% / 67% |
-| x | Golden Cooked Cod `goldenfood:golden_cooked_cod` | Canned Golden Cooked Cod | None / 2+1 | - | x | / | x | x | x | 10 / 12 | 26 / 25.2 | 10 / 24 | 38% / 95% | 40% / 80% |
-| x | Golden Cooked Mutton `goldenfood:golden_cooked_mutton` | Canned Golden Cooked Mutton | None / 2+1 | - | x | / | x | x | x | 12 / 19.2 | 30 / 39.6 | 10 / 24 | 33% / 61% | 33% / 50% |
-| x | Golden Cooked Porkchop `goldenfood:golden_cooked_porkchop` | Canned Golden Cooked Porkchop | None / 2+1 | - | x | / | x | x | x | 16 / 25.6 | 38 / 52.4 | 10 / 24 | 26% / 46% | 25% / 38% |
-| x | Golden Cooked Rabbit `goldenfood:golden_cooked_rabbit` | Canned Golden Cooked Rabbit | None / 2+1 | - | x | / | x | x | x | 10 / 12 | 26 / 25.2 | 10 / 24 | 38% / 95% | 40% / 80% |
-| x | Golden Cooked Salmon `goldenfood:golden_cooked_salmon` | Canned Golden Cooked Salmon | None / 2+1 | - | x | / | x | x | x | 12 / 19.2 | 30 / 39.6 | 10 / 24 | 33% / 61% | 33% / 50% |
-| x | Golden Cookie `goldenfood:golden_cookie` | Canned Golden Cookie | None / 2+1 | - | x | / | x | x | x | 4 / 2.4 | 14 / 6 | 10 / 24 | 71% / 400% | 100% / 400% |
-| x | Golden Dried Kelp `goldenfood:golden_dried_kelp` | Canned Golden Dried Kelp | None / 2+1 | - | x | / | x | x | x | 2 / 1.2 | 10 / 3.6 | 10 / 24 | 100% / 667% | 200% / 800% |
-| x | Golden Glow Berries `goldenfood:golden_glow_berries` | Canned Golden Glow Berries | None / 2+1 | - | x | / | x | x | x | 4 / 0.8 | 14 / 2.8 | 10 / 24 | 71% / 857% | 100% / 1200% |
-| x | Golden Honey Bottle `goldenfood:golden_honey_bottle` | Canned Golden Honey Bottle | None / 2+1 | - | x | / | x | x | x | 12 / 2.4 | 30 / 6 | 10 / 24 | 33% / 400% | 33% / 400% |
-| x | Golden Melon Slice `goldenfood:golden_melon_slice` | Canned Golden Melon Slice | None / 2+1 | - | x | / | x | x | x | 4 / 2.4 | 14 / 6 | 10 / 24 | 71% / 400% | 100% / 400% |
-| x | Golden Milk Bucket `goldenfood:golden_milk_bucket` | Canned Golden Milk Bucket | None / 2+1 | - | x | / | x | x | x | 4 / 9.6 | 14 / 20.4 | 10 / 24 | 71% / 118% | 100% / 100% |
+| x | Enchanted Golden Mushroom Stew `goldenfood:enchanted_golden_mushroom_stew` | Canned Enchanted Golden Mushroom Stew | None / 2+1 | - | x | / | x | x | x | 20 / 24 | 46 / 49.2 | 20 / 320 | - | - |
+| x | Enchanted Golden Pumpkin Pie `goldenfood:enchanted_golden_pumpkin_pie` | Canned Enchanted Golden Pumpkin Pie | None / 2+1 | - | x | / | x | x | x | 20 / 12 | 46 / 25.2 | 20 / 320 | 43% / 1270% | 40% / 1067% |
+| x | Enchanted Golden Rabbit Stew `goldenfood:enchanted_golden_rabbit_stew` | Canned Enchanted Golden Rabbit Stew | None / 2+1 | - | x | / | x | x | x | 20 / 24 | 46 / 49.2 | 20 / 320 | - | - |
+| x | Enchanted Golden Sweet Berries `goldenfood:enchanted_golden_sweet_berries` | Canned Enchanted Golden Sweet Berries | None / 2+1 | - | x | / | x | x | x | 8 / 1.6 | 22 / 4.4 | 20 / 4 | 91% / 91% | 100% / 100% |
+| x | Golden Apple `minecraft:golden_apple` | Canned Golden Apple | None / 2+1 | - | x | / | x | x | x | 8 / 4.8 | 22 / 10.8 | 20 / 12 | 91% / 111% | 100% / 100% |
+| x | Golden Baked Potato `goldenfood:golden_baked_potato` | Canned Golden Baked Potato | None / 2+1 | - | x | / | x | x | x | 10 / 12 | 26 / 25.2 | 30 / 30 | 115% / 119% | 120% / 100% |
+| x | Golden Beetroot `goldenfood:golden_beetroot` | Canned Golden Beetroot | None / 2+1 | - | x | / | x | x | x | 2 / 2.4 | 10 / 6 | 10 / 6 | 100% / 100% | 200% / 100% |
+| x | Golden Beetroot Soup `goldenfood:golden_beetroot_soup` | Canned Golden Beetroot Soup | None / 2+1 | - | x | / | x | x | x | 12 / 14.4 | 30 / 30 | 10 / 24 | - | - |
+| x | Golden Bread `goldenfood:golden_bread` | Canned Golden Bread | None / 2+1 | - | x | / | x | x | x | 10 / 12 | 26 / 25.2 | 30 / 30 | 115% / 119% | 120% / 100% |
+| x | Golden Carrot `minecraft:golden_carrot` | Canned Golden Carrot | None / 2+1 | - | x | / | x | x | x | 6 / 7.2 | 18 / 15.6 | 20 / 18 | 111% / 115% | 133% / 100% |
+| x | Golden Chorus Fruit `goldenfood:golden_chorus_fruit` | Canned Golden Chorus Fruit | None / 2+1 | - | x | / | x | x | x | 8 / 4.8 | 22 / 10.8 | 20 / 12 | 91% / 111% | 100% / 100% |
+| x | Golden Cooked Beef `goldenfood:golden_cooked_beef` | Canned Golden Cooked Beef | None / 2+1 | - | x | / | x | x | x | 16 / 25.6 | 38 / 52.4 | 40 / 64 | 105% / 122% | 100% / 100% |
+| x | Golden Cooked Chicken `goldenfood:golden_cooked_chicken` | Canned Golden Cooked Chicken | None / 2+1 | - | x | / | x | x | x | 12 / 14.4 | 30 / 30 | 30 / 36 | 100% / 120% | 100% / 100% |
+| x | Golden Cooked Cod `goldenfood:golden_cooked_cod` | Canned Golden Cooked Cod | None / 2+1 | - | x | / | x | x | x | 10 / 12 | 26 / 25.2 | 30 / 30 | 115% / 119% | 120% / 100% |
+| x | Golden Cooked Mutton `goldenfood:golden_cooked_mutton` | Canned Golden Cooked Mutton | None / 2+1 | - | x | / | x | x | x | 12 / 19.2 | 30 / 39.6 | 30 / 48 | 100% / 121% | 100% / 100% |
+| x | Golden Cooked Porkchop `goldenfood:golden_cooked_porkchop` | Canned Golden Cooked Porkchop | None / 2+1 | - | x | / | x | x | x | 16 / 25.6 | 38 / 52.4 | 40 / 64 | 105% / 122% | 100% / 100% |
+| x | Golden Cooked Rabbit `goldenfood:golden_cooked_rabbit` | Canned Golden Cooked Rabbit | None / 2+1 | - | x | / | x | x | x | 10 / 12 | 26 / 25.2 | 30 / 30 | 115% / 119% | 120% / 100% |
+| x | Golden Cooked Salmon `goldenfood:golden_cooked_salmon` | Canned Golden Cooked Salmon | None / 2+1 | - | x | / | x | x | x | 12 / 19.2 | 30 / 39.6 | 30 / 48 | 100% / 121% | 100% / 100% |
+| x | Golden Cookie `goldenfood:golden_cookie` | Canned Golden Cookie | None / 2+1 | - | x | / | x | x | x | 4 / 2.4 | 14 / 6 | 10 / 6 | 71% / 100% | 100% / 100% |
+| x | Golden Dried Kelp `goldenfood:golden_dried_kelp` | Canned Golden Dried Kelp | None / 2+1 | - | x | / | x | x | x | 2 / 1.2 | 10 / 3.6 | 10 / 3 | 100% / 83% | 200% / 100% |
+| x | Golden Glow Berries `goldenfood:golden_glow_berries` | Canned Golden Glow Berries | None / 2+1 | - | x | / | x | x | x | 4 / 0.8 | 14 / 2.8 | 10 / 2 | 71% / 71% | 100% / 100% |
+| x | Golden Honey Bottle `goldenfood:golden_honey_bottle` | Canned Golden Honey Bottle | None / 2+1 | - | x | / | x | x | x | 12 / 2.4 | 30 / 6 | 10 / 24 | - | - |
+| x | Golden Melon Slice `goldenfood:golden_melon_slice` | Canned Golden Melon Slice | None / 2+1 | - | x | / | x | x | x | 4 / 2.4 | 14 / 6 | 10 / 6 | 71% / 100% | 100% / 100% |
+| x | Golden Milk Bucket `goldenfood:golden_milk_bucket` | Canned Golden Milk Bucket | None / 2+1 | - | x | / | x | x | x | 4 / 9.6 | 14 / 20.4 | 10 / 24 | - | - |
 | x | Golden Moss Clump `immersive_weathering:golden_moss_clump` | Canned Golden Moss Clump | None / 2+1 | - | x | / | x | x | x | 4 / 4.8 | 14 / 10.8 | 10 / 12 | 71% / 111% | 100% / 100% |
-| x | Golden Mushroom Stew `goldenfood:golden_mushroom_stew` | Canned Golden Mushroom Stew | None / 2+1 | - | x | / | x | x | x | 12 / 14.4 | 30 / 30 | 10 / 24 | 33% / 80% | 33% / 67% |
-| x | Golden Pumpkin Pie `goldenfood:golden_pumpkin_pie` | Canned Golden Pumpkin Pie | None / 2+1 | - | x | / | x | x | x | 4 / 9.6 | 14 / 20.4 | 10 / 24 | 71% / 118% | 100% / 100% |
-| x | Golden Rabbit Stew `goldenfood:golden_rabbit_stew` | Canned Golden Rabbit Stew | None / 2+1 | - | x | / | x | x | x | 20 / 24 | 46 / 49.2 | 10 / 24 | 22% / 49% | 20% / 40% |
-| x | Golden Sweet Berries `goldenfood:golden_sweet_berries` | Canned Golden Sweet Berries | None / 2+1 | - | x | / | x | x | x | 4 / 0.8 | 14 / 2.8 | 10 / 24 | 71% / 857% | 100% / 1200% |
+| x | Golden Mushroom Stew `goldenfood:golden_mushroom_stew` | Canned Golden Mushroom Stew | None / 2+1 | - | x | / | x | x | x | 12 / 14.4 | 30 / 30 | 10 / 24 | - | - |
+| x | Golden Pumpkin Pie `goldenfood:golden_pumpkin_pie` | Canned Golden Pumpkin Pie | None / 2+1 | - | x | / | x | x | x | 16 / 9.6 | 38 / 20.4 | 10 / 24 | 26% / 118% | 25% / 100% |
+| x | Golden Rabbit Stew `goldenfood:golden_rabbit_stew` | Canned Golden Rabbit Stew | None / 2+1 | - | x | / | x | x | x | 20 / 24 | 46 / 49.2 | 10 / 24 | - | - |
+| x | Golden Sweet Berries `goldenfood:golden_sweet_berries` | Canned Golden Sweet Berries | None / 2+1 | - | x | / | x | x | x | 4 / 0.8 | 14 / 2.8 | 10 / 2 | 71% / 71% | 100% / 100% |
 
 ### 2.18 Special <a id="special"></a>
 
@@ -940,7 +945,7 @@ Added 2026-10-20 from the sweet type: jello, custard, pudding, ice cream, gelati
 
 Added 2026-10-20 from the sweet type: cake slices and the one whole edible cake item. All undecided. Canned Goods has its own `canned_goods:canned_cake` (no recipe here, [3.1](#new-sections)); slices could work like the pie fillings.
 
-Wanted (scratchpad 2026-10-21, [TODO](todo/TODO.md) `cans/canning #15`): one canned cake with 4 servings (a quarter cake each, fast to eat), made from 1 cake + can, or 4 slices + an additive (sugar, honey) + can. The per-slice rows below stay `/`; which id (Canned Goods' `canned_cake` or a pack can) is still open. The slice audit (remove unobtainable slices) is `baking/baked-goods #5`.
+Wanted (scratchpad 2026-10-21, [TODO](todo/todo.csv) `cans/canning #15`): one canned cake with 4 servings (a quarter cake each, fast to eat), made from 1 cake + can, or 4 slices + an additive (sugar, honey) + can. The per-slice rows below stay `/`; which id (Canned Goods' `canned_cake` or a pack can) is still open. The slice audit (remove unobtainable slices) is `baking/baked-goods #5`.
 
 | Want | Item | Can | Input (basic / +additive) | Alt input (sliced) | Impl | Texture | Recipe | Food audit | Effects | Food h/s | Craft sum h/s | Canned h/s | In -> out | Out vs target |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -1078,6 +1083,7 @@ The rest of the sweet type (candy, chocolate, waffles, rolls, muffins, marshmall
 ### 2.25 Handheld <a id="handheld"></a>
 
 The handheld type (sandwiches, burgers, rolls, skewers, stuffed peppers). Added 2026-10-20, all undecided.
+Sushi rolls stay uncanned: see the sushi rule in [2.14](#feast).
 
 | Want | Item | Can | Input (basic / +additive) | Alt input (sliced) | Impl | Texture | Recipe | Food audit | Effects | Food h/s | Craft sum h/s | Canned h/s | In -> out | Out vs target |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -1324,27 +1330,27 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 
 | Section | Cans | In -> out (basic) | In -> out (additive) | Out vs target |
 |---|---:|---|---|---|
-| raw_veggie | 20 | h 62 to 167%, s 83 to 250% | h 83 to 333%, s 167 to 375% | h 100%, s 100% |
+| raw_veggie | 20 | h 83 to 167%, s 83 to 250% | h 111 to 333%, s 167 to 375% | h 100%, s 100% |
 | raw_fruit | 34 | h 83 to 188%, s 94 to 1000% | h 125 to 250%, s 125 to 1499% | h 100 to 140%, s 100 to 167% |
-| raw_meat | 6 | h 125 to 200%, s 100 to 133% | h 167 to 200%, s 100 to 167% | h 40 to 100%, s 33 to 100% |
+| raw_meat | 6 | h 100 to 133%, s 125 to 250% | h 133 to 167%, s 167 to 333% | h 40 to 100%, s 33 to 100% |
 | raw_fish | 12 | h 100 to 200%, s 83 to 500% | h 133 to 267%, s 111 to 667% | h 100%, s 100% |
 | hazard | 5 | h 100 to 200%, s 75 to 500% | n/a | h 40 to 100%, s 33 to 100% |
 | special | 2 | h 125%, s 125% | h 188%, s 188% | h 100%, s 100% |
 | cookies | 13 | h 125%, s 125% | h 167%, s 167% | h 100%, s 100% |
-| cooked_veggie | 25 | h 133%, s 133% | h 160%, s 160% | h 100%, s 100% |
+| cooked_veggie | 26 | h 133%, s 133% | h 160%, s 160% | h 100%, s 100% |
 | cooked_meat | 16 | h 120%, s 120% | h 150%, s 150% | h 100%, s 100% |
-| soup | 42 | h 133 to 211%, s 167 to 268% | h 267 to 422%, s 333 to 536% | h 80 to 127%, s 100 to 161% |
-| golden | 56 | h 22 to 143%, s 46 to 7273% | n/a | h 20 to 200%, s 38 to 8000% |
-| bread | 11 | h 133%, s 133% | h 155%, s 246% | h 100%, s 100% |
-| meal | 23 | h 143 to 160%, s 150% | n/a | h 95 to 107%, s 100% |
+| soup | 50 | h 133 to 178%, s 128 to 167% | h 267 to 356%, s 256 to 334% | h 80 to 107%, s 77 to 100% |
+| golden | 46 | h 26 to 115%, s 71 to 1270% | n/a | h 25 to 200%, s 100 to 1067% |
+| bread | 12 | h 133%, s 133% | h 155%, s 246% | h 100%, s 100% |
+| meal | 23 | h 120 to 160%, s 120 to 150% | n/a | h 80 to 107%, s 80 to 100% |
 | pie | 14 | h 100%, s 100% | n/a | h 100%, s 100% |
-| feast | 9 | h 55 to 150%, s 55 to 150% | n/a | h 100%, s 100% |
+| feast | 29 | h 55 to 600%, s 55 to 600% | n/a | h 92 to 100%, s 92 to 100% |
 | drink | 2 | h 100%, s 100% | n/a | h 100%, s 100% |
 | dairy | 3 | h 125%, s 125% | n/a | h 100%, s 100% |
 | preserve | 2 | h 100%, s 100% | n/a | h 100%, s 100% |
 | dessert | 1 | h 167%, s 167% | h 333%, s 333% | h 100%, s 100% |
 | cake | 1 | h 114%, s 101% | h 200%, s 176% | h 114%, s 101% |
-| salad | 14 | h 111 to 178%, s 111 to 167% | h 133 to 213%, s 133 to 200% | h 67 to 107%, s 67 to 100% |
+| salad | 16 | h 160 to 178%, s 167% | h 192 to 213%, s 200% | h 96 to 107%, s 100% |
 
 **raw_veggie**
 
@@ -1356,7 +1362,7 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 | canned_onion | 5 onion | 10 / 8 | 10 / 12 | 100% / 150% | 6 / 4.8 | 167% / 250% | 10 / 12 | 100% / 100% |
 | canned_potato | 8 any_potato | 8 / 4.8 | 10 / 12 | 125% / 250% | 6 / 3.6 | 167% / 333% | 10 / 12 | 100% / 100% |
 | canned_tomato | 8 tomato | 8 / 4.8 | 10 / 12 | 125% / 250% | 6 / 3.6 | 167% / 333% | 10 / 12 | 100% / 100% |
-| canned_bell_pepper | 8 any_bell_pepper | 16 / 6.4 | 10 / 12 | 62% / 188% | 12 / 4.8 | 83% / 250% | 10 / 12 | 100% / 100% |
+| canned_bell_pepper | 6 any_bell_pepper | 12 / 4.8 | 10 / 12 | 83% / 250% | 8 / 3.2 | 125% / 375% | 10 / 12 | 100% / 100% |
 | canned_cactus_flesh | 4 cactus_flesh | 12 / 7.2 | 10 / 12 | 83% / 167% | 9 / 5.4 | 111% / 222% | 10 / 12 | 100% / 100% |
 | canned_gongylidia | 2 gongylidia | 6 / 14.4 | 10 / 12 | 167% / 83% | 3 / 7.2 | 333% / 167% | 10 / 12 | 100% / 100% |
 | canned_corn | 6 corn | 12 / 4.8 | 10 / 12 | 83% / 250% | 8 / 3.2 | 125% / 375% | 10 / 12 | 100% / 100% |
@@ -1419,7 +1425,7 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 | canned_raw_mutton | 8 raw_mutton | 16 / 9.6 | 20 / 12 | 125% / 125% | 12 / 7.2 | 167% / 167% | 20 / 12 | 100% / 100% |
 | canned_raw_pork | 5 raw_pork | 15 / 9 | 20 / 12 | 133% / 133% | 12 / 7.2 | 167% / 167% | 20 / 12 | 100% / 100% |
 | canned_raw_rabbit | 5 rabbit | 15 / 9 | 20 / 12 | 133% / 133% | 12 / 7.2 | 167% / 167% | 20 / 12 | 100% / 100% |
-| canned_shulker | 1 shulker_meat/shulker_meat_slice | 4 / 4 | 8 / 4 | 200% / 100% | 4 / 4 | 200% / 100% | 20 / 12 | 40% / 33% |
+| canned_shulker | 8 shulker_mollusk/shulker_filet | 8 / 1.6 | 8 / 4 | 100% / 250% | 6 / 1.2 | 133% / 333% | 20 / 12 | 40% / 33% |
 
 **raw_fish**
 
@@ -1502,6 +1508,7 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 | canned_pickled_pepper | 6 pickled_pepper | 36 / 21.6 | 48 / 28.8 | 133% / 133% | 30 / 18 | 160% / 160% | 48 / 28.8 | 100% / 100% |
 | canned_roasted_peanut | 6 roasted_peanut | 24 / 9.6 | 32 / 12.8 | 133% / 133% | 20 / 8 | 160% / 160% | 32 / 12.8 | 100% / 100% |
 | canned_cooked_inky_cap | 6 cooked_cleaned_cap | 36 / 43.2 | 48 / 57.6 | 133% / 133% | 30 / 36 | 160% / 160% | 48 / 57.6 | 100% / 100% |
+| canned_cooked_nether_wart | 6 cooked_nether_wart | 36 / 21.6 | 48 / 28.8 | 133% / 133% | 30 / 18 | 160% / 160% | 48 / 28.8 | 100% / 100% |
 
 **cooked_meat**
 
@@ -1539,14 +1546,18 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 | canned_suspicious_stew | no recipe | n/a | 64 / 71.9 | n/a | - | - | 60 / 72 | 107% / 100% |
 | canned_acacia_blossom_soup | 6 acacia_blossom_soup | 72 / 115.2 | 120 / 192 | 167% / 167% | 36 / 57.6 | 333% / 333% | 120 / 192 | 100% / 100% |
 | canned_adzuki_stew | 6 adzuki_stew | 48 / 57.6 | 80 / 96 | 167% / 167% | 24 / 28.8 | 333% / 333% | 80 / 96 | 100% / 100% |
+| canned_amberveil_stew | 6 amberveil_stew | 24 / 24 | 40 / 40 | 167% / 167% | 12 / 12 | 333% / 333% | 40 / 40 | 100% / 100% |
 | canned_baked_cod_stew | 6 baked_cod_stew | 84 / 126 | 144 / 210 | 171% / 167% | 42 / 63 | 343% / 333% | 140 / 210 | 103% / 100% |
 | canned_beef_stew | 6 beef_stew | 72 / 115.2 | 120 / 192 | 167% / 167% | 36 / 57.6 | 333% / 333% | 120 / 192 | 100% / 100% |
 | canned_ce_beetroot_soup | 6 beetroot_soup | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 18 / 21.6 | 356% / 333% | 60 / 72 | 107% / 100% |
 | canned_bell_pepper_soup | 6 bell_pepper_soup | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 18 / 21.6 | 356% / 333% | 60 / 72 | 107% / 100% |
 | canned_blazing_chili | 6 blazing_chili | 60 / 48 | 104 / 80.1 | 173% / 167% | 30 / 24 | 347% / 334% | 100 / 80 | 104% / 100% |
 | canned_bone_broth | 6 bone_broth | 48 / 67.2 | 80 / 112 | 167% / 167% | 24 / 33.6 | 333% / 333% | 80 / 112 | 100% / 100% |
-| canned_broccoli_soup | 6 broccoli_soup | 60 / 84 | 104 / 140 | 173% / 167% | 30 / 42 | 347% / 333% | 100 / 140 | 104% / 100% |
+| canned_broccoli_soup | 6 broccoli_soup | 78 / 109.2 | 104 / 140 | 133% / 128% | 39 / 54.6 | 267% / 256% | 130 / 182 | 80% / 77% |
 | canned_cacciatore | 6 cacciatore | 84 / 126 | 144 / 210 | 171% / 167% | 42 / 63 | 343% / 333% | 140 / 210 | 103% / 100% |
+| canned_cactus_chili | 6 cactus_chili | 60 / 84 | 104 / 140 | 173% / 167% | 30 / 42 | 347% / 333% | 100 / 140 | 104% / 100% |
+| canned_cactus_soup | 6 cactus_soup | 72 / 86.4 | 120 / 144 | 167% / 167% | 36 / 43.2 | 333% / 333% | 120 / 144 | 100% / 100% |
+| canned_calamari_soup | 6 calamari_soup | 60 / 96 | 104 / 160 | 173% / 167% | 30 / 48 | 347% / 333% | 100 / 160 | 104% / 100% |
 | canned_carrot_soup | 6 carrot_soup | 72 / 115.2 | 120 / 192 | 167% / 167% | 36 / 57.6 | 333% / 333% | 120 / 192 | 100% / 100% |
 | canned_cauliflower_soup | 6 cauliflower_soup | 60 / 84 | 104 / 140 | 173% / 167% | 30 / 42 | 347% / 333% | 100 / 140 | 104% / 100% |
 | canned_chicken_soup | 6 chicken_soup | 84 / 126 | 144 / 210 | 171% / 167% | 42 / 63 | 343% / 333% | 140 / 210 | 103% / 100% |
@@ -1564,10 +1575,14 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 | canned_noodle_soup | 6 noodle_soup | 84 / 126 | 144 / 210 | 171% / 167% | 42 / 63 | 343% / 333% | 140 / 210 | 103% / 100% |
 | canned_oatmeal | 6 oatmeal | 48 / 72 | 80 / 120 | 167% / 167% | 24 / 36 | 333% / 333% | 80 / 120 | 100% / 100% |
 | canned_pickle_soup | 6 pickle_soup | 78 / 132.6 | 128 / 220.9 | 164% / 167% | 39 / 66.3 | 328% / 333% | 130 / 221 | 98% / 100% |
+| canned_potato_soup | 6 potato_soup | 60 / 72 | 104 / 120 | 173% / 167% | 30 / 36 | 347% / 333% | 100 / 120 | 104% / 100% |
+| canned_pufferfish_broth | 6 pufferfish_broth | 48 / 67.2 | 80 / 112 | 167% / 167% | 24 / 33.6 | 333% / 333% | 80 / 112 | 100% / 100% |
 | canned_pumpkin_soup | 6 pumpkin_soup | 84 / 126 | 144 / 210 | 171% / 167% | 42 / 63 | 343% / 333% | 140 / 210 | 103% / 100% |
-| canned_sinigang | 6 sinigang | 72 / 100.8 | 152 / 270 | 211% / 268% | 36 / 50.4 | 422% / 536% | 120 / 168 | 127% / 161% |
+| canned_red_soup | 6 red_soup | 60 / 72 | 104 / 120 | 173% / 167% | 30 / 36 | 347% / 333% | 100 / 120 | 104% / 100% |
+| canned_sinigang | 6 sinigang | 72 / 100.8 | 120 / 168 | 167% / 167% | 36 / 50.4 | 333% / 333% | 120 / 168 | 100% / 100% |
 | canned_sopa_de_macaco | 6 sopa_de_macaco | 30 / 24 | 48 / 40 | 160% / 167% | 15 / 12 | 320% / 334% | 50 / 40 | 96% / 100% |
 | canned_strider_moss_stew | 6 strider_moss_stew | 48 / 57.6 | 80 / 96 | 167% / 167% | 24 / 28.8 | 333% / 333% | 80 / 96 | 100% / 100% |
+| canned_tomato_egg_soup | 6 tomato_egg_soup | 60 / 72 | 104 / 120 | 173% / 167% | 30 / 36 | 347% / 333% | 100 / 120 | 104% / 100% |
 | canned_turnip_beef_stew | 6 turnip_beef_stew | 84 / 126 | 144 / 210 | 171% / 167% | 42 / 63 | 343% / 333% | 140 / 210 | 103% / 100% |
 | canned_vegetable_soup | 6 vegetable_soup | 72 / 115.2 | 120 / 192 | 167% / 167% | 36 / 57.6 | 333% / 333% | 120 / 192 | 100% / 100% |
 
@@ -1576,61 +1591,51 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 | Can | Basic recipe | Input | Output | In -> out | Additive input | In -> out (additive) | Target | Out vs target |
 |---|---|---|---|---|---|---|---|---|
 | canned_golden_nutritional_bar | 2 golden_nutritional_bar + 1 honey_bottle | 26 / 33.2 | 30 / 40 | 115% / 121% | - | - | 25 / 40 | 120% / 100% |
-| canned_pumpkin_pie | no recipe | n/a | 10 / 24 | n/a | - | - | 15 / 18 | 67% / 133% |
-| canned_golden_carrot | no recipe | n/a | 10 / 24 | n/a | - | - | 15 / 18 | 67% / 133% |
-| canned_golden_apples | no recipe | n/a | 10 / 24 | n/a | - | - | 20 / 12 | 50% / 200% |
-| canned_enchanted_apples | no recipe | n/a | 20 / 320 | n/a | - | - | 40 / 24 | 50% / 1333% |
+| canned_pumpkin_pie | no recipe | n/a | 20 / 18 | n/a | - | - | 15 / 18 | 133% / 100% |
+| canned_golden_carrot | no recipe | n/a | 20 / 18 | n/a | - | - | 15 / 18 | 133% / 100% |
+| canned_golden_apples | no recipe | n/a | 20 / 12 | n/a | - | - | 20 / 12 | 100% / 100% |
+| canned_enchanted_apples | no recipe | n/a | 40 / 24 | n/a | - | - | 40 / 24 | 100% / 100% |
 | canned_glistering_melon_slice | 2 glistering_melon_slice + 1 honey_bottle | 14 / 20.4 | 10 / 24 | 71% / 118% | - | - | 10 / 24 | 100% / 100% |
-| canned_golden_apple | 2 golden_apple + 1 honey_bottle | 22 / 10.8 | 10 / 24 | 45% / 222% | - | - | 20 / 12 | 50% / 200% |
-| canned_golden_baked_potato | 2 golden_baked_potato + 1 honey_bottle | 26 / 25.2 | 10 / 24 | 38% / 95% | - | - | 25 / 30 | 40% / 80% |
-| canned_golden_beetroot | 2 golden_beetroot + 1 honey_bottle | 10 / 6 | 10 / 24 | 100% / 400% | - | - | 5 / 6 | 200% / 400% |
-| canned_golden_beetroot_soup | 2 golden_beetroot_soup + 1 honey_bottle | 30 / 30 | 10 / 24 | 33% / 80% | - | - | 30 / 36 | 33% / 67% |
-| canned_golden_bread | 2 golden_bread + 1 honey_bottle | 26 / 25.2 | 10 / 24 | 38% / 95% | - | - | 25 / 30 | 40% / 80% |
-| canned_ce_golden_carrot | 2 golden_carrot + 1 honey_bottle | 18 / 15.6 | 10 / 24 | 56% / 154% | - | - | 15 / 18 | 67% / 133% |
-| canned_golden_chorus_fruit | 2 golden_chorus_fruit + 1 honey_bottle | 22 / 10.8 | 10 / 24 | 45% / 222% | - | - | 20 / 12 | 50% / 200% |
-| canned_golden_cooked_beef | 2 golden_cooked_beef + 1 honey_bottle | 38 / 52.4 | 10 / 24 | 26% / 46% | - | - | 40 / 64 | 25% / 38% |
-| canned_golden_cooked_chicken | 2 golden_cooked_chicken + 1 honey_bottle | 30 / 30 | 10 / 24 | 33% / 80% | - | - | 30 / 36 | 33% / 67% |
-| canned_golden_cooked_cod | 2 golden_cooked_cod + 1 honey_bottle | 26 / 25.2 | 10 / 24 | 38% / 95% | - | - | 25 / 30 | 40% / 80% |
-| canned_golden_cooked_mutton | 2 golden_cooked_mutton + 1 honey_bottle | 30 / 39.6 | 10 / 24 | 33% / 61% | - | - | 30 / 48 | 33% / 50% |
-| canned_golden_cooked_porkchop | 2 golden_cooked_porkchop + 1 honey_bottle | 38 / 52.4 | 10 / 24 | 26% / 46% | - | - | 40 / 64 | 25% / 38% |
-| canned_golden_cooked_rabbit | 2 golden_cooked_rabbit + 1 honey_bottle | 26 / 25.2 | 10 / 24 | 38% / 95% | - | - | 25 / 30 | 40% / 80% |
-| canned_golden_cooked_salmon | 2 golden_cooked_salmon + 1 honey_bottle | 30 / 39.6 | 10 / 24 | 33% / 61% | - | - | 30 / 48 | 33% / 50% |
-| canned_golden_cookie | 2 golden_cookie + 1 honey_bottle | 14 / 6 | 10 / 24 | 71% / 400% | - | - | 10 / 6 | 100% / 400% |
-| canned_golden_dried_kelp | 2 golden_dried_kelp + 1 honey_bottle | 10 / 3.6 | 10 / 24 | 100% / 667% | - | - | 5 / 3 | 200% / 800% |
-| canned_golden_glow_berries | 2 golden_glow_berries + 1 honey_bottle | 14 / 2.8 | 10 / 24 | 71% / 857% | - | - | 10 / 2 | 100% / 1200% |
-| canned_golden_honey_bottle | 2 golden_honey_bottle + 1 honey_bottle | 30 / 6 | 10 / 24 | 33% / 400% | - | - | 30 / 6 | 33% / 400% |
-| canned_golden_melon_slice | 2 golden_melon_slice + 1 honey_bottle | 14 / 6 | 10 / 24 | 71% / 400% | - | - | 10 / 6 | 100% / 400% |
-| canned_golden_milk_bucket | 2 golden_milk_bucket + 1 honey_bottle | 14 / 20.4 | 10 / 24 | 71% / 118% | - | - | 10 / 24 | 100% / 100% |
+| canned_golden_apple | 2 golden_apple + 1 honey_bottle | 22 / 10.8 | 20 / 12 | 91% / 111% | - | - | 20 / 12 | 100% / 100% |
+| canned_golden_baked_potato | 2 golden_baked_potato + 1 honey_bottle | 26 / 25.2 | 30 / 30 | 115% / 119% | - | - | 25 / 30 | 120% / 100% |
+| canned_golden_beetroot | 2 golden_beetroot + 1 honey_bottle | 10 / 6 | 10 / 6 | 100% / 100% | - | - | 5 / 6 | 200% / 100% |
+| canned_golden_bread | 2 golden_bread + 1 honey_bottle | 26 / 25.2 | 30 / 30 | 115% / 119% | - | - | 25 / 30 | 120% / 100% |
+| canned_ce_golden_carrot | 2 golden_carrot + 1 honey_bottle | 18 / 15.6 | 20 / 18 | 111% / 115% | - | - | 15 / 18 | 133% / 100% |
+| canned_golden_chorus_fruit | 2 golden_chorus_fruit + 1 honey_bottle | 22 / 10.8 | 20 / 12 | 91% / 111% | - | - | 20 / 12 | 100% / 100% |
+| canned_golden_cooked_beef | 2 golden_cooked_beef + 1 honey_bottle | 38 / 52.4 | 40 / 64 | 105% / 122% | - | - | 40 / 64 | 100% / 100% |
+| canned_golden_cooked_chicken | 2 golden_cooked_chicken + 1 honey_bottle | 30 / 30 | 30 / 36 | 100% / 120% | - | - | 30 / 36 | 100% / 100% |
+| canned_golden_cooked_cod | 2 golden_cooked_cod + 1 honey_bottle | 26 / 25.2 | 30 / 30 | 115% / 119% | - | - | 25 / 30 | 120% / 100% |
+| canned_golden_cooked_mutton | 2 golden_cooked_mutton + 1 honey_bottle | 30 / 39.6 | 30 / 48 | 100% / 121% | - | - | 30 / 48 | 100% / 100% |
+| canned_golden_cooked_porkchop | 2 golden_cooked_porkchop + 1 honey_bottle | 38 / 52.4 | 40 / 64 | 105% / 122% | - | - | 40 / 64 | 100% / 100% |
+| canned_golden_cooked_rabbit | 2 golden_cooked_rabbit + 1 honey_bottle | 26 / 25.2 | 30 / 30 | 115% / 119% | - | - | 25 / 30 | 120% / 100% |
+| canned_golden_cooked_salmon | 2 golden_cooked_salmon + 1 honey_bottle | 30 / 39.6 | 30 / 48 | 100% / 121% | - | - | 30 / 48 | 100% / 100% |
+| canned_golden_cookie | 2 golden_cookie + 1 honey_bottle | 14 / 6 | 10 / 6 | 71% / 100% | - | - | 10 / 6 | 100% / 100% |
+| canned_golden_dried_kelp | 2 golden_dried_kelp + 1 honey_bottle | 10 / 3.6 | 10 / 3 | 100% / 83% | - | - | 5 / 3 | 200% / 100% |
+| canned_golden_glow_berries | 2 golden_glow_berries + 1 honey_bottle | 14 / 2.8 | 10 / 2 | 71% / 71% | - | - | 10 / 2 | 100% / 100% |
+| canned_golden_melon_slice | 2 golden_melon_slice + 1 honey_bottle | 14 / 6 | 10 / 6 | 71% / 100% | - | - | 10 / 6 | 100% / 100% |
 | canned_golden_moss_clump | 2 golden_moss_clump + 1 honey_bottle | 14 / 10.8 | 10 / 12 | 71% / 111% | - | - | 10 / 12 | 100% / 100% |
-| canned_golden_mushroom_stew | 2 golden_mushroom_stew + 1 honey_bottle | 30 / 30 | 10 / 24 | 33% / 80% | - | - | 30 / 36 | 33% / 67% |
-| canned_golden_pumpkin_pie | 2 golden_pumpkin_pie + 1 honey_bottle | 14 / 20.4 | 10 / 24 | 71% / 118% | - | - | 10 / 24 | 100% / 100% |
-| canned_golden_rabbit_stew | 2 golden_rabbit_stew + 1 honey_bottle | 46 / 49.2 | 10 / 24 | 22% / 49% | - | - | 50 / 60 | 20% / 40% |
-| canned_golden_sweet_berries | 2 golden_sweet_berries + 1 honey_bottle | 14 / 2.8 | 10 / 24 | 71% / 857% | - | - | 10 / 2 | 100% / 1200% |
-| canned_enchanted_golden_apple | 2 enchanted_golden_apple + 1 honey_bottle | 38 / 20.4 | 20 / 320 | 53% / 1569% | - | - | 40 / 24 | 50% / 1333% |
-| canned_enchanted_golden_baked_potato | 2 enchanted_golden_baked_potato + 1 honey_bottle | 46 / 49.2 | 20 / 320 | 43% / 650% | - | - | 50 / 60 | 40% / 533% |
-| canned_enchanted_golden_beetroot | 2 enchanted_golden_beetroot + 1 honey_bottle | 14 / 10.8 | 20 / 320 | 143% / 2963% | - | - | 10 / 12 | 200% / 2667% |
-| canned_enchanted_golden_beetroot_soup | 2 enchanted_golden_beetroot_soup + 1 honey_bottle | 46 / 49.2 | 20 / 320 | 43% / 650% | - | - | 50 / 60 | 40% / 533% |
-| canned_enchanted_golden_bread | 2 enchanted_golden_bread + 1 honey_bottle | 46 / 49.2 | 20 / 320 | 43% / 650% | - | - | 50 / 60 | 40% / 533% |
-| canned_enchanted_golden_carrot | 2 enchanted_golden_carrot + 1 honey_bottle | 30 / 30 | 20 / 320 | 67% / 1067% | - | - | 30 / 36 | 67% / 889% |
-| canned_enchanted_golden_chorus_fruit | 2 enchanted_golden_chorus_fruit + 1 honey_bottle | 38 / 20.4 | 20 / 320 | 53% / 1569% | - | - | 40 / 24 | 50% / 1333% |
-| canned_enchanted_golden_cooked_beef | 2 enchanted_golden_cooked_beef + 1 honey_bottle | 46 / 65.2 | 20 / 320 | 43% / 491% | - | - | 50 / 80 | 40% / 400% |
-| canned_enchanted_golden_cooked_chicken | 2 enchanted_golden_cooked_chicken + 1 honey_bottle | 46 / 49.2 | 20 / 320 | 43% / 650% | - | - | 50 / 60 | 40% / 533% |
-| canned_enchanted_golden_cooked_cod | 2 enchanted_golden_cooked_cod + 1 honey_bottle | 46 / 49.2 | 20 / 320 | 43% / 650% | - | - | 50 / 60 | 40% / 533% |
-| canned_enchanted_golden_cooked_mutton | 2 enchanted_golden_cooked_mutton + 1 honey_bottle | 46 / 65.2 | 20 / 320 | 43% / 491% | - | - | 50 / 80 | 40% / 400% |
-| canned_enchanted_golden_cooked_porkchop | 2 enchanted_golden_cooked_porkchop + 1 honey_bottle | 46 / 65.2 | 20 / 320 | 43% / 491% | - | - | 50 / 80 | 40% / 400% |
-| canned_enchanted_golden_cooked_rabbit | 2 enchanted_golden_cooked_rabbit + 1 honey_bottle | 46 / 49.2 | 20 / 320 | 43% / 650% | - | - | 50 / 60 | 40% / 533% |
-| canned_enchanted_golden_cooked_salmon | 2 enchanted_golden_cooked_salmon + 1 honey_bottle | 46 / 65.2 | 20 / 320 | 43% / 491% | - | - | 50 / 80 | 40% / 400% |
-| canned_enchanted_golden_cookie | 2 enchanted_golden_cookie + 1 honey_bottle | 22 / 10.8 | 20 / 320 | 91% / 2963% | - | - | 20 / 12 | 100% / 2667% |
-| canned_enchanted_golden_dried_kelp | 2 enchanted_golden_dried_kelp + 1 honey_bottle | 14 / 6 | 20 / 320 | 143% / 5333% | - | - | 10 / 6 | 200% / 5333% |
-| canned_enchanted_golden_glow_berries | 2 enchanted_golden_glow_berries + 1 honey_bottle | 22 / 4.4 | 20 / 320 | 91% / 7273% | - | - | 20 / 4 | 100% / 8000% |
-| canned_enchanted_golden_honey_bottle | 2 enchanted_golden_honey_bottle + 1 honey_bottle | 46 / 9.2 | 20 / 320 | 43% / 3478% | - | - | 50 / 10 | 40% / 3200% |
-| canned_enchanted_golden_melon_slice | 2 enchanted_golden_melon_slice + 1 honey_bottle | 22 / 10.8 | 20 / 320 | 91% / 2963% | - | - | 20 / 12 | 100% / 2667% |
-| canned_enchanted_golden_milk_bucket | 2 enchanted_golden_milk_bucket + 1 honey_bottle | 22 / 257.2 | 20 / 320 | 91% / 124% | - | - | 20 / 320 | 100% / 100% |
+| canned_golden_pumpkin_pie | 2 golden_pumpkin_pie + 1 honey_bottle | 38 / 20.4 | 10 / 24 | 26% / 118% | - | - | 40 / 24 | 25% / 100% |
+| canned_golden_sweet_berries | 2 golden_sweet_berries + 1 honey_bottle | 14 / 2.8 | 10 / 2 | 71% / 71% | - | - | 10 / 2 | 100% / 100% |
+| canned_enchanted_golden_apple | 2 enchanted_golden_apple + 1 honey_bottle | 38 / 20.4 | 40 / 24 | 105% / 118% | - | - | 40 / 24 | 100% / 100% |
+| canned_enchanted_golden_baked_potato | 2 enchanted_golden_baked_potato + 1 honey_bottle | 46 / 49.2 | 50 / 60 | 109% / 122% | - | - | 50 / 60 | 100% / 100% |
+| canned_enchanted_golden_beetroot | 2 enchanted_golden_beetroot + 1 honey_bottle | 14 / 10.8 | 10 / 12 | 71% / 111% | - | - | 10 / 12 | 100% / 100% |
+| canned_enchanted_golden_bread | 2 enchanted_golden_bread + 1 honey_bottle | 46 / 49.2 | 50 / 60 | 109% / 122% | - | - | 50 / 60 | 100% / 100% |
+| canned_enchanted_golden_carrot | 2 enchanted_golden_carrot + 1 honey_bottle | 30 / 30 | 30 / 36 | 100% / 120% | - | - | 30 / 36 | 100% / 100% |
+| canned_enchanted_golden_chorus_fruit | 2 enchanted_golden_chorus_fruit + 1 honey_bottle | 38 / 20.4 | 40 / 24 | 105% / 118% | - | - | 40 / 24 | 100% / 100% |
+| canned_enchanted_golden_cooked_beef | 2 enchanted_golden_cooked_beef + 1 honey_bottle | 46 / 65.2 | 50 / 80 | 109% / 123% | - | - | 50 / 80 | 100% / 100% |
+| canned_enchanted_golden_cooked_chicken | 2 enchanted_golden_cooked_chicken + 1 honey_bottle | 46 / 49.2 | 50 / 60 | 109% / 122% | - | - | 50 / 60 | 100% / 100% |
+| canned_enchanted_golden_cooked_cod | 2 enchanted_golden_cooked_cod + 1 honey_bottle | 46 / 49.2 | 50 / 60 | 109% / 122% | - | - | 50 / 60 | 100% / 100% |
+| canned_enchanted_golden_cooked_mutton | 2 enchanted_golden_cooked_mutton + 1 honey_bottle | 46 / 65.2 | 50 / 80 | 109% / 123% | - | - | 50 / 80 | 100% / 100% |
+| canned_enchanted_golden_cooked_porkchop | 2 enchanted_golden_cooked_porkchop + 1 honey_bottle | 46 / 65.2 | 50 / 80 | 109% / 123% | - | - | 50 / 80 | 100% / 100% |
+| canned_enchanted_golden_cooked_rabbit | 2 enchanted_golden_cooked_rabbit + 1 honey_bottle | 46 / 49.2 | 50 / 60 | 109% / 122% | - | - | 50 / 60 | 100% / 100% |
+| canned_enchanted_golden_cooked_salmon | 2 enchanted_golden_cooked_salmon + 1 honey_bottle | 46 / 65.2 | 50 / 80 | 109% / 123% | - | - | 50 / 80 | 100% / 100% |
+| canned_enchanted_golden_cookie | 2 enchanted_golden_cookie + 1 honey_bottle | 22 / 10.8 | 20 / 12 | 91% / 111% | - | - | 20 / 12 | 100% / 100% |
+| canned_enchanted_golden_dried_kelp | 2 enchanted_golden_dried_kelp + 1 honey_bottle | 14 / 6 | 10 / 6 | 71% / 100% | - | - | 10 / 6 | 100% / 100% |
+| canned_enchanted_golden_glow_berries | 2 enchanted_golden_glow_berries + 1 honey_bottle | 22 / 4.4 | 20 / 4 | 91% / 91% | - | - | 20 / 4 | 100% / 100% |
+| canned_enchanted_golden_melon_slice | 2 enchanted_golden_melon_slice + 1 honey_bottle | 22 / 10.8 | 20 / 12 | 91% / 111% | - | - | 20 / 12 | 100% / 100% |
 | canned_enchanted_golden_moss_clump | 2 enchanted_golden_moss_clump + 1 honey_bottle | 18 / 20.4 | 20 / 24 | 111% / 118% | - | - | 15 / 24 | 133% / 100% |
-| canned_enchanted_golden_mushroom_stew | 2 enchanted_golden_mushroom_stew + 1 honey_bottle | 46 / 49.2 | 20 / 320 | 43% / 650% | - | - | 50 / 60 | 40% / 533% |
-| canned_enchanted_golden_pumpkin_pie | 2 enchanted_golden_pumpkin_pie + 1 honey_bottle | 22 / 257.2 | 20 / 320 | 91% / 124% | - | - | 20 / 320 | 100% / 100% |
-| canned_enchanted_golden_rabbit_stew | 2 enchanted_golden_rabbit_stew + 1 honey_bottle | 46 / 49.2 | 20 / 320 | 43% / 650% | - | - | 50 / 60 | 40% / 533% |
-| canned_enchanted_golden_sweet_berries | 2 enchanted_golden_sweet_berries + 1 honey_bottle | 22 / 4.4 | 20 / 320 | 91% / 7273% | - | - | 20 / 4 | 100% / 8000% |
+| canned_enchanted_golden_pumpkin_pie | 2 enchanted_golden_pumpkin_pie + 1 honey_bottle | 46 / 25.2 | 20 / 320 | 43% / 1270% | - | - | 50 / 30 | 40% / 1067% |
+| canned_enchanted_golden_sweet_berries | 2 enchanted_golden_sweet_berries + 1 honey_bottle | 22 / 4.4 | 20 / 4 | 91% / 91% | - | - | 20 / 4 | 100% / 100% |
 
 **bread**
 
@@ -1640,6 +1645,7 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 | canned_sweet_roll | 6 sweet_roll | 36 / 57.6 | 48 / 76.8 | 133% / 133% | - | - | 48 / 76.8 | 100% / 100% |
 | canned_adzuki_bun | 6 adzuki_bun | 30 / 24 | 40 / 32 | 133% / 133% | - | - | 40 / 32 | 100% / 100% |
 | canned_banana_bread | 6 banana_bread | 30 / 36 | 40 / 48 | 133% / 133% | - | - | 40 / 48 | 100% / 100% |
+| canned_cantaloupe_bread | 6 cantaloupe_bread | 54 / 37.8 | 72 / 50.4 | 133% / 133% | - | - | 72 / 50.4 | 100% / 100% |
 | canned_cauliflower_bread | 6 cauliflower_bread | 36 / 43.2 | 48 / 57.6 | 133% / 133% | - | - | 48 / 57.6 | 100% / 100% |
 | canned_cornbread | 6 cornbread | 24 / 24 | 32 / 32 | 133% / 133% | - | - | 32 / 32 | 100% / 100% |
 | canned_garlic_bread | 6 garlic_bread | 30 / 24 | 40 / 32 | 133% / 133% | - | - | 40 / 32 | 100% / 100% |
@@ -1663,16 +1669,16 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 | canned_pearl_pasta | 2 pearl_pasta | 8 / 6.4 | 12 / 9.6 | 150% / 150% | - | - | 12 / 9.6 | 100% / 100% |
 | canned_squid_ink_pasta | 2 squid_ink_pasta | 28 / 42 | 44 / 63 | 157% / 150% | - | - | 42 / 63 | 105% / 100% |
 | canned_vegetable_pasta | 2 vegetable_noodles | 28 / 42 | 44 / 63 | 157% / 150% | - | - | 42 / 63 | 105% / 100% |
-| canned_creamy_chicken_pasta | 2 creamy_pasta_with_chicken_cuts | 24 / 38.4 | 36 / 57.6 | 150% / 150% | - | - | 36 / 57.6 | 100% / 100% |
-| canned_creamy_ham_pasta | 2 creamy_pasta_with_ham | 24 / 38.4 | 36 / 57.6 | 150% / 150% | - | - | 36 / 57.6 | 100% / 100% |
+| canned_creamy_chicken_pasta | 2 creamy_pasta_with_chicken_cuts | 30 / 48 | 36 / 57.6 | 120% / 120% | - | - | 45 / 72 | 80% / 80% |
+| canned_creamy_ham_pasta | 2 creamy_pasta_with_ham | 30 / 48 | 36 / 57.6 | 120% / 120% | - | - | 45 / 72 | 80% / 80% |
 | canned_cornbread_stuffing | 2 cornbread_stuffing | 24 / 48 | 36 / 72 | 150% / 150% | - | - | 36 / 72 | 100% / 100% |
 | canned_creamed_corn | 2 creamed_corn | 14 / 14 | 20 / 21 | 143% / 150% | - | - | 21 / 21 | 95% / 100% |
 | canned_dumplings | 2 dumplings | 16 / 25.6 | 24 / 38.4 | 150% / 150% | - | - | 24 / 38.4 | 100% / 100% |
-| canned_pasta_with_broccoli | 2 pasta_with_broccoli | 24 / 38.4 | 36 / 57.6 | 150% / 150% | - | - | 36 / 57.6 | 100% / 100% |
+| canned_pasta_with_broccoli | 2 pasta_with_broccoli | 30 / 48 | 36 / 57.6 | 120% / 120% | - | - | 45 / 72 | 80% / 80% |
 | canned_potato_noodles | 2 potato_noodles | 24 / 38.4 | 36 / 57.6 | 150% / 150% | - | - | 36 / 57.6 | 100% / 100% |
 | canned_cheese_pasta | 2 cheese_pasta | 18 / 27 | 28 / 40.5 | 156% / 150% | - | - | 27 / 40.5 | 104% / 100% |
 | canned_pad_thai | 2 pad_thai | 24 / 36 | 36 / 54 | 150% / 150% | - | - | 36 / 54 | 100% / 100% |
-| canned_truffle_pasta | 2 truffle_pasta | 24 / 38.4 | 36 / 57.6 | 150% / 150% | - | - | 36 / 57.6 | 100% / 100% |
+| canned_truffle_pasta | 2 truffle_pasta | 30 / 48 | 36 / 57.6 | 120% / 120% | - | - | 45 / 72 | 80% / 80% |
 | canned_mashed_potatoes | 2 mashed_potatoes | 24 / 38.4 | 36 / 57.6 | 150% / 150% | - | - | 36 / 57.6 | 100% / 100% |
 | canned_mashed_sweet_potatoes | 2 veggiesdelight_mashed_potatoes | 20 / 28 | 32 / 42 | 160% / 150% | - | - | 30 / 42 | 107% / 100% |
 
@@ -1702,12 +1708,32 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 | canned_caramel_popcorn | 1 popcorn_box | 20 / 24 | 30 / 36 | 150% / 150% | - | - | 30 / 36 | 100% / 100% |
 | canned_hoglin_feast | 1 stuffed_hoglin | 110 / 165 | 60 / 90 | 55% / 55% | - | - | 60 / 90 | 100% / 100% |
 | canned_honey_glazed_ham | 1 honey_glazed_ham_block | 56 / 84 | 84 / 126 | 150% / 150% | - | - | 84 / 126 | 100% / 100% |
-| canned_nachos | 1 nachos_block | 48 / 96 | 72 / 144 | 150% / 150% | - | - | 72 / 144 | 100% / 100% |
+| canned_nachos | 1 nachos_block | 52 / 104 | 72 / 144 | 138% / 138% | - | - | 78 / 156 | 92% / 92% |
 | canned_pineapple_fried_rice | 1 pineapple_fried_rice | 56 / 89.6 | 84 / 134.4 | 150% / 150% | - | - | 84 / 134.4 | 100% / 100% |
 | canned_roast_chicken | 1 roast_chicken_block | 56 / 84 | 84 / 126 | 150% / 150% | - | - | 84 / 126 | 100% / 100% |
 | canned_shepherds_pie | 1 shepherds_pie_block | 56 / 84 | 84 / 126 | 150% / 150% | - | - | 84 / 126 | 100% / 100% |
 | canned_stuffed_pumpkin | 1 stuffed_pumpkin_block | 56 / 84 | 84 / 126 | 150% / 150% | - | - | 84 / 126 | 100% / 100% |
 | canned_stuffed_shulker | 1 stuffed_shulker | 28 / 50.4 | 42 / 75.6 | 150% / 150% | - | - | 42 / 75.6 | 100% / 100% |
+| canned_omurice | 1 omurice_block | 48 / 76.8 | 72 / 115.2 | 150% / 150% | - | - | 72 / 115.2 | 100% / 100% |
+| canned_mushroom_pot_pie | 1 mushroom_pot_pie_block | 48 / 76.8 | 72 / 115.2 | 150% / 150% | - | - | 72 / 115.2 | 100% / 100% |
+| canned_roasted_mutton_rack | 1 roasted_mutton_rack_block | 56 / 84 | 84 / 126 | 150% / 150% | - | - | 84 / 126 | 100% / 100% |
+| canned_pizza | 1 pizza | 4 / 7.5 | 24 / 45.1 | 600% / 600% | - | - | 24 / 45.1 | 100% / 100% |
+| canned_cheese_pizza | 1 cheese_pizza | 3 / 4.5 | 18 / 27 | 600% / 600% | - | - | 18 / 27 | 100% / 100% |
+| canned_meat_pizza | 1 meat_pizza | 4 / 5.6 | 24 / 33.6 | 600% / 600% | - | - | 24 / 33.6 | 100% / 100% |
+| canned_vegan_pizza | 1 vegan_pizza | 4 / 3.8 | 24 / 22.6 | 600% / 600% | - | - | 24 / 22.6 | 100% / 100% |
+| canned_stuffed_cantaloupe | 1 stuffed_cantaloupe_block | 56 / 84 | 84 / 126 | 150% / 150% | - | - | 84 / 126 | 100% / 100% |
+| canned_dragon_meat_stew | 1 dragon_meat_stew_block | 40 / 48 | 60 / 72 | 150% / 150% | - | - | 60 / 72 | 100% / 100% |
+| canned_grilled_shulker | 1 grilled_shulker_block | 32 / 38.4 | 48 / 57.6 | 150% / 150% | - | - | 48 / 57.6 | 100% / 100% |
+| canned_steamed_dragon_egg | 1 steamed_dragon_egg_block | 48 / 57.6 | 72 / 86.4 | 150% / 150% | - | - | 72 / 86.4 | 100% / 100% |
+| canned_fake_meatloaf | 1 fake_meatloaf | 32 / 41.6 | 48 / 62.4 | 150% / 150% | - | - | 48 / 62.4 | 100% / 100% |
+| canned_glazed_arachnid_limbs | 1 glazed_arachnid_limbs | 48 / 76.8 | 72 / 115.2 | 150% / 150% | - | - | 72 / 115.2 | 100% / 100% |
+| canned_stuffed_squid | 1 stuffed_squid | 50 / 80 | 60 / 96 | 120% / 120% | - | - | 60 / 96 | 100% / 100% |
+| canned_guardian_soup | 1 guardian_soup | 60 / 96 | 90 / 144 | 150% / 150% | - | - | 90 / 144 | 100% / 100% |
+| canned_bell_pepper_medley | 1 bell_pepper_medley | 30 / 42 | 60 / 84 | 200% / 200% | - | - | 60 / 84 | 100% / 100% |
+| canned_pale_bell_pepper_medley | 1 pale_bell_pepper_medley | 30 / 42 | 60 / 84 | 200% / 200% | - | - | 60 / 84 | 100% / 100% |
+| canned_dark_bell_pepper_medley | 1 dark_bell_pepper_medley | 30 / 42 | 60 / 84 | 200% / 200% | - | - | 60 / 84 | 100% / 100% |
+| canned_lasagna | 1 lasagna_pan | 60 / 90 | 84 / 126 | 140% / 140% | - | - | 90 / 135 | 93% / 93% |
+| canned_stuffed_bell_peppers | 1 stuffed_bellpeppers_block | 24 / 31.2 | 48 / 62.4 | 200% / 200% | - | - | 48 / 62.4 | 100% / 100% |
 
 **drink**
 
@@ -1751,15 +1777,17 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 | canned_broccoli_salad | 6 broccoli_salad | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 30 / 36 | 213% / 200% | 60 / 72 | 107% / 100% |
 | canned_cesar_salad | 6 cesar_salad | 60 / 84 | 104 / 140 | 173% / 167% | 50 / 70 | 208% / 200% | 100 / 140 | 104% / 100% |
 | canned_chicken_salad | 6 chicken_salad | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 30 / 36 | 213% / 200% | 60 / 72 | 107% / 100% |
-| canned_coleslaw | 6 coleslaw | 72 / 86.4 | 80 / 96 | 111% / 111% | 60 / 72 | 133% / 133% | 120 / 144 | 67% / 67% |
+| canned_coleslaw | 6 coleslaw | 72 / 86.4 | 120 / 144 | 167% / 167% | 60 / 72 | 200% / 200% | 120 / 144 | 100% / 100% |
 | canned_cucumber_salad | 6 cucumber_salad | 48 / 67.2 | 80 / 112 | 167% / 167% | 40 / 56 | 200% / 200% | 80 / 112 | 100% / 100% |
-| canned_field_salad | 6 field_salad | 60 / 72 | 104 / 110 | 173% / 153% | 50 / 60 | 208% / 183% | 100 / 120 | 104% / 92% |
+| canned_field_salad | 6 field_salad | 60 / 72 | 104 / 120 | 173% / 167% | 50 / 60 | 208% / 200% | 100 / 120 | 104% / 100% |
 | canned_fruit_salad | 6 fruit_salad | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 30 / 36 | 213% / 200% | 60 / 72 | 107% / 100% |
+| canned_gleaming_salad | 6 gleaming_salad | 84 / 126 | 144 / 210 | 171% / 167% | 70 / 105 | 206% / 200% | 140 / 210 | 103% / 100% |
 | canned_inky_caps_salad | 6 inky_caps_salad | 48 / 72 | 80 / 120 | 167% / 167% | 40 / 60 | 200% / 200% | 80 / 120 | 100% / 100% |
 | canned_lush_moss_salad | 6 lush_moss_salad | 48 / 48 | 80 / 80 | 167% / 167% | 40 / 40 | 200% / 200% | 80 / 80 | 100% / 100% |
 | canned_mango_salad | 6 mango_salad | 48 / 57.6 | 80 / 96 | 167% / 167% | 40 / 48 | 200% / 200% | 80 / 96 | 100% / 100% |
 | canned_mixed_salad | 6 mixed_salad | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 30 / 36 | 213% / 200% | 60 / 72 | 107% / 100% |
 | canned_nether_salad | 6 nether_salad | 30 / 24 | 48 / 40 | 160% / 167% | 25 / 20 | 192% / 200% | 50 / 40 | 96% / 100% |
+| canned_sweet_salad | 6 sweet_salad | 48 / 67.2 | 80 / 112 | 167% / 167% | 40 / 56 | 200% / 200% | 80 / 112 | 100% / 100% |
 | canned_turnip_salad | 6 turnip_salad | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 30 / 36 | 213% / 200% | 60 / 72 | 107% / 100% |
 
 <!-- END CAN AUDIT -->
@@ -1787,7 +1815,7 @@ into the pack by hand:
 | chorus_fruit1, tropical_fish1, pufferfish1, posionous_potato1, night_berries1, tough_leather1 | Canned Goods' own cans with no recipe here (Chorus Fruit, Tropical Fish, Pufferfishs, Poisonous Potatos, Night Berries = `canned_spider_eyes`, Tough Jerky = `canned_rotten_flesh`) | same, `kubejs/assets/canned_goods/textures/items/` |
 | cranberries1, raw_cod1, raw_salmon1, raw_beef, raw_mutton, raw_pork | `canned_cranberry`, `canned_raw_cod`, `canned_raw_salmon`, `canned_raw_beef`, `canned_raw_mutton`, `canned_raw_pork` | `development/creativeDelight/src/main/resources/assets/creativeengineering/textures/item/<id>.png` |
 
-Still to draw (scratchpad 2026-10-21, a priority): a sprite for every built can that borrows one ([TODO](todo/TODO.md) `textures/food #1`).
+Still to draw (scratchpad 2026-10-21, a priority): a sprite for every built can that borrows one ([TODO](todo/todo.csv) `textures/food #1`).
 
 **Family sprites (2026-10-21):** a can without its own borrows its family's, set per section in `GROUP_SPRITE`
 (gen_can_types.py): raw veggie -> carrot, raw fruit and special -> apple, salad -> cabbage, raw meat -> raw beef, raw
@@ -1833,15 +1861,16 @@ at Canned Goods' beetroot can any more (it was the fallback until 2026-10-21).
   JEI shows no recipe making a partly full can. 4 Cantaloupe Slices -> Canned Cantaloupe; a Cantaloupe Slice eats as
   3 hunger with no Resistance. Pumpkin: 3 slices + sugar -> Canned Pumpkin (3 servings).
 - [ ] **CP-10 hazard cans:** craft Canned Pufferfishs (8 pufferfish) and eat a serving -> hunger, poison and nausea from
-  Canned Goods; one Canned Tough Jerky serving -> hunger. Effects apply once per serving, not twice.
-- [ ] **CP-11 pie filling:** 4 Apple Pie Slices -> Canned Apple Pie Filling; filling + Pie Crust -> Apple Pie. 4 Durian
-  Pies -> Canned Durian Pie Filling (no pie recipe).
-- [ ] **CP-12 feast:** a placed-feast item (Roast Chicken block item) + can -> Canned Roast Chicken (6 servings);
-  Stuffed Hoglin -> Canned Hoglin Feast.
-- [ ] **CP-13 drinks:** 4 Honey Bottles -> Canned Honey Bottles, 4 glass bottles back; 4 Milk Buckets -> Canned Powdered
-  Milk, 4 buckets back; eating a serving with any effect active clears it.
-- [ ] **CP-14 chorus:** Canned Chorus Fruit (3 chorus fruit) teleports on each serving; Canned Ancient Fruit uses the
-  apple sprite.
+  Canned Goods; one Canned Tough Jerky serving -> hunger. Effects apply once per serving. The pufferfish can keeps
+  Canned Goods' Poison II and Hunger III (stronger than a raw pufferfish's Poison I, Hunger II; owner, 2026-12-10).
+- [x] **CP-11 pie filling:** 4 Apple Pie Slices -> Canned Apple Pie Filling; filling + Pie Crust -> Apple Pie. 4 Durian
+  Pies -> Canned Durian Pie Filling (no pie recipe). *2026-12-04 scratch server PASSED (r1204, SQ-W2D-11).*
+- [x] **CP-12 feast:** a placed-feast item (Roast Chicken block item) + can -> Canned Roast Chicken (6 servings);
+  Stuffed Hoglin -> Canned Hoglin Feast. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-11).*
+- [x] **CP-13 drinks:** 4 Honey Bottles -> Canned Honey Bottles, 4 glass bottles back; 4 Milk Buckets -> Canned Powdered
+  Milk, 4 buckets back; eating a serving with any effect active clears it. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-11).*
+- [x] **CP-14 chorus:** Canned Chorus Fruit (3 chorus fruit) teleports on each serving; Canned Ancient Fruit uses the
+  apple sprite. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-11).*
 - [ ] **CP-15 corn:** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-02, SQ-OF-04; crafting: in game) 6 maize, or 4 + salt -> Canned Corn (2 servings); corn kernels make no can. A knife cuts 1 maize
   into 4 kernels.
 - [ ] **CP-16 cheese:** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-01; the pot run: in game) 4 Flaxen Cheese Wedges in a heated Cooking Pot with an empty can in the container slot -> Canned
@@ -1866,18 +1895,18 @@ at Canned Goods' beetroot can any more (it was the fallback until 2026-10-21).
   recipe; filling + crust in a basin under a mixer, in a mechanical crafter, or in an IE Assembler makes nothing. In a
   crafting terminal with the player's inventory (AE2) the recipe works. Canning recipes (empty can + food) still run in
   the mixer.
-- [ ] **CP-25 dough:** 8 Create dough + can -> Canned Dough (8 servings, not edible, servings bar after a craft uses one).
+- [x] **CP-25 dough:** 8 Create dough + can -> Canned Dough (8 servings, not edible, servings bar after a craft uses one). *2026-12-04 scratch server PASSED (r1204, SQ-W2D-11).*
 - [ ] **CP-26 sweet berry pie:** (recipes and can values: scratch server PASSED 2026-10-22; names: in game) 4 Slice of Sweet Berry Pie + can -> Canned Sweet Berry Pie Filling (4 servings, 3 hunger,
   Speed 30 s); full can + pie crust -> Sweet Berry Pie by hand and in the oven (OV-32).
 - [ ] **CP-27 Veggies raw cans:** 5 Broccoli + can -> Canned Broccoli; 2 Cauliflower or 2 Cauliflower Florets + can ->
   Canned Cauliflower; 3 Zucchini or Zucchini Slices -> Canned Zucchini; Sweet Potato and Turnip as broccoli. Each also
   has a `_salt` and a `_vinegar` recipe: 3 + additive (cauliflower 1 + additive, zucchini 2 + additive).
-- [ ] **CP-28 Veggies cooked, bread, salads, soups, pastas:** 6 Baked Sweet Potato / Roasted Zucchini / Roasted
+- [x] **CP-28 Veggies cooked, bread, salads, soups, pastas:** 6 Baked Sweet Potato / Roasted Zucchini / Roasted
   Cauliflower Florets + can; Cauliflower Bread, Garlic Bread, Mhadjeb (6); the 4 salads (6, or 5 + vinegar); the 5 soups
-  (6, or 3 + broth); Pasta with Broccoli and Potato Noodles (2). Values as can_parity 4.3.
-- [ ] **CP-29 sweet potato pie filling:** 4 Sweet Potato Pie Slices + can -> Canned Sweet Potato Pie Filling; 2 Baked
+  (6, or 3 + broth); Pasta with Broccoli and Potato Noodles (2). Values as can_parity 4.3. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-11).*
+- [x] **CP-29 sweet potato pie filling:** 4 Sweet Potato Pie Slices + can -> Canned Sweet Potato Pie Filling; 2 Baked
   Sweet Potato + 2 sugar + can in the Cooking Pot -> the filling; full filling + Pie Crust -> Sweet Potato Pie by hand
-  and in the oven.
+  and in the oven. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-11).*
 - [ ] **CP-30 vinegar additive:** JEI on Vinegar Bottle shows a `_vinegar` can recipe for Canned Carrot, Canned Apple,
   Canned Raw Beef, Canned Raw Cod and Canned Mixed Salad. Since 2026-11-02 the Vinegar Bottle is merged into the Vinegar Jar: the recipes take the jar (scratch SQ-VNG-01, -02, deep scan 2026-11-02).
 - [ ] **CP-31 Vintage cans (after `/dumpfood` with Vintage loaded, `gen_can_types.py`, restart):** the 16 Vintage cans
@@ -1905,7 +1934,7 @@ at Canned Goods' beetroot can any more (it was the fallback until 2026-10-21).
   level range `[1, 5]` as level 1 only (both ends from the first entry), so the `trades.js` Canned Food filter (and the
   cleric, chef and engineer removals) never reached levels 2 to 5; every range is a real
   `IntRange(1, 5)` now, 0 offers left. CP-09, CP-15 to CP-22 keep their sprite, JEI and eating halves.
-- 2026-10-22: server-side checks queued as SQ-OF-00 to SQ-OF-03 ([testing/scratch_queue.md](testing/scratch_queue.md),
+- 2026-10-22: server-side checks queued as SQ-OF-00 to SQ-OF-03 (`scratch_queue.md` (removed 2026-12-01),
   `tools/older_food_probe.js`, `/ofprobe cans|canextra|canremoved`): every can of can_types.json against its food values,
   effects, servings and recipe ids; the TODO rows' named values (raw-can effects, coffee, pumpkin, cactus, Canned Cake);
   no partly full can, Canned Food or Hot Hot Hotpot recipe, no Canned Food butcher trade. Covers the server half of CP-09,
@@ -1955,7 +1984,7 @@ at Canned Goods' beetroot can any more (it was the fallback until 2026-10-21).
 - 2026-10-20: section 4 settled into decisions (pumpkin fruit, strawberry ratio, banana merge, sliced and whole meat
   inputs, no partial pie cans, golden cans 10 servings at 0.25x / 0.333x, own mod Creative Canning). No code changed.
 - 2026-10-14: the 2026-10-13 can changes (removals, White Strawberries can, Cactus Flesh rename, generated rows, new
-  sprites) ship in pack **1.0.6** (STAGED 2026-10-14, [plan_1.0.6.md](plan_1.0.6.md)); still not run in game (CP-01 to CP-05).
+  sprites) ship in pack **1.0.6** (STAGED 2026-10-14, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)); still not run in game (CP-01 to CP-05).
 - 2026-10-20 (food audit, fresh `/dumpfood` from a scratch server: 1030 foods): renamed ids fixed (Scarlet Pierogi,
   Miss Lilitus Wine `vinery:lilitu_wine`), Vinery's duplicate Mead marked gone. New `?` rows: Beer, Vodka, Dread Nog
   (edible since the Brewin port), Gingerbread and Gingerbread Man (sweets), Fig and Lemon Tart (pie). New families from

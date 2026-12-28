@@ -3,6 +3,8 @@
 pace 1
 
 ## SQ-NS-01c | nightstand items set by NBT, hopper pulls one
+@family server/blocks/gameplay
+@feature furniture_storage
 > data merge block 40 -60 10 {CENightstandItems:[{Slot:0b,id:"minecraft:sugar",Count:1b}]}
 > data merge block 42 -60 10 {CENightstandItems:[{Slot:0b,id:"minecraft:sugar",Count:1b}]}
 > data get block 40 -60 10

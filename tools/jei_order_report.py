@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""JEI order catalog: where every item, fluid, effect and multiblock sits in the pack's JEI order, which ones have no
-place yet (the tagging to-do list, by mod), which JEI never shows and why, and problems in the definition.
+"""JEI order catalog: where every item, fluid, effect and multiblock sits in the pack's JEI order, which ones only
+have their mod's home section (the fill to-do list, by section and mod), which JEI never shows and why, and problems in
+the definition.
 
 Source data:
-  kubejs/exported/jei_order.json   written at each JEI start when CEConfig [jei] orderReport = true
-                                   (Creative Common compat/jei/PackOrderReport)
+  kubejs/exported/jei_order.json   written at each JEI start when creativecompat-common.toml [jei]
+                                   orderReport = true (Creative Compat compat/jei/PackOrderReport)
 
     python3 tools/jei_order_report.py           writes feature_writeup/jei_order_catalog.md
     python3 tools/jei_order_report.py --check   exits 1 when the report lists definition problems
@@ -45,7 +46,7 @@ def main():
 	if not REPORT.exists():
 		# Opt-in report: no input is a skip (exit 2, a warnExit code in generators.json), not a failure.
 		print(f'skipped: {REPORT.relative_to(INSTANCE)} not found; set [jei] orderReport = true in '
-			  f'config/creativecommon-common.toml and join a world to write it')
+			  f'config/creativecompat-common.toml and join a world to write it')
 		sys.exit(2)
 	data = json.loads(REPORT.read_text(encoding='utf-8'))
 	entries = data['entries']
@@ -61,29 +62,26 @@ def main():
 		'',
 		'## 0. Summary',
 		'',
-		'| Type | ' + ' | '.join(c for c, _ in CLASSES) + ' | placed | unplaced (shown) |',
-		'|---|' + '---|' * (len(CLASSES) + 2),
+		'| Type | ' + ' | '.join(c for c, _ in CLASSES) + ' | placed | mod home only | no place |',
+		'|---|' + '---|' * (len(CLASSES) + 3),
 	]
 	for t in types:
 		rows = [e for e in entries if e['type'] == t]
 		cls = Counter(e['class'] for e in rows)
-		placed = sum(1 for e in rows if e['class'] == 'shown' and 'path' in e)
-		unplaced = sum(1 for e in rows if e['class'] == 'shown' and 'path' not in e)
-		lines.append(f'| {t} | ' + ' | '.join(str(cls.get(c, 0)) for c, _ in CLASSES) + f' | {placed} | {unplaced} |')
+		shown = [e for e in rows if e['class'] == 'shown']
+		home = sum(1 for e in shown if e.get('placedBy') == 'home')
+		none = sum(1 for e in shown if 'path' not in e)
+		lines.append(f'| {t} | ' + ' | '.join(str(cls.get(c, 0)) for c, _ in CLASSES) + f' | {len(shown) - home - none} | {home} | {none} |')
 	lines += ['', 'Classes: ' + '; '.join(f'`{c}` {d}' for c, d in CLASSES) + '.', '']
 
-	# 1. placed, in JEI order
-	lines += ['## 1. Placed, in JEI order', '']
-	for t in types:
-		placed = sorted((e for e in entries if e['type'] == t and 'path' in e and e['class'] == 'shown'),
-						key=lambda e: e.get('position', 1 << 62))
-		if not placed:
-			continue
-		lines += [f'### {t}', '', '| Path | Id | Name | Mod | By |', '|---|---|---|---|---|']
-		for e in placed:
-			path = e['path'] + (' (undefined)' if e.get('undefinedPath') else '')
-			lines.append(f"| {md(path)} | `{e['id']}` | {md(e.get('name', ''))} | {e['mod']} | {e.get('placedBy', '')} |")
-		lines.append('')
+	# 1. placed by a node, in JEI order (types that share a tree are mixed)
+	placed = sorted((e for e in entries if 'path' in e and e.get('placedBy') != 'home' and e['class'] == 'shown'),
+					key=lambda e: e.get('position', 1 << 62))
+	lines += ['## 1. Placed, in JEI order', '', '| Path | Type | Id | Name | Mod | By |', '|---|---|---|---|---|---|']
+	for e in placed:
+		path = e['path'] + (' (undefined)' if e.get('undefinedPath') else '')
+		lines.append(f"| {md(path)} | {e['type']} | `{e['id']}` | {md(e.get('name', ''))} | {e['mod']} | {e.get('placedBy', '')} |")
+	lines.append('')
 
 	# 2. problems
 	lines += ['## 2. Definition problems', '']
@@ -103,19 +101,21 @@ def main():
 				lines.append(f'- `{it}`')
 		lines.append('')
 
-	# 3. unplaced by mod (the to-do list)
-	lines += ['## 3. Shown but not placed, by mod (the tagging to-do list)', '']
-	for t in types:
+	# 3. the fill to-do list: what only its mod's home places, by section in JEI order, then what has no place at all
+	lines += ['## 3. Placed only by the mod home, by section (the fill to-do list)', '']
+	by_home = defaultdict(list)
+	for e in entries:
+		if e['class'] == 'shown' and ('path' not in e or e.get('placedBy') == 'home'):
+			by_home[e.get('path', '(no place: the mod has no home)')].append(e)
+	first = lambda rows: min(e.get('position', 1 << 62) for e in rows)
+	for home, rows in sorted(by_home.items(), key=lambda kv: first(kv[1])):
 		by_mod = defaultdict(list)
-		for e in entries:
-			if e['type'] == t and e['class'] == 'shown' and 'path' not in e:
-				by_mod[e['mod']].append(e)
-		if not by_mod:
-			continue
-		lines += [f'### {t} ({sum(len(v) for v in by_mod.values())})', '', '| Mod | Count | Ids |', '|---|---|---|']
-		for mod, rows in sorted(by_mod.items(), key=lambda kv: (-len(kv[1]), kv[0])):
-			ids = ', '.join(f"`{e['id'].split(':', 1)[1]}`" for e in sorted(rows, key=lambda e: e.get('position', 0)))
-			lines.append(f'| {mod} | {len(rows)} | {ids} |')
+		for e in rows:
+			by_mod[(e['id'].split(':', 1)[0], e['type'])].append(e)
+		lines += [f'### {home} ({len(rows)})', '', '| Mod | Type | Count | Ids |', '|---|---|---|---|']
+		for (mod, t), own in sorted(by_mod.items(), key=lambda kv: first(kv[1])):
+			ids = ', '.join(f"`{e['id'].split(':', 1)[1]}`" for e in sorted(own, key=lambda e: e.get('position', 0)))
+			lines.append(f'| {mod} | {t} | {len(own)} | {ids} |')
 		lines.append('')
 
 	# 4. not shown / hidden

@@ -6,31 +6,6 @@ can be potted, a tooltip label on every flower pot, every pot distinct, pots hol
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=1f0b473634bc -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 18 open TODO rows (Planned 1, In Progress 1, Testing 16), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `blocks/framed-and-decor #11` | Planned | C P | Random flower block position |
-| `blocks/flower-pots #10` | In Progress | S C P | Hanging pots place as wall lanterns: remove |
-| `blocks/flower-pots #1` | Testing | S+ C P | Flower pots placeable like candles |
-| `blocks/flower-pots #2` | Testing | CQ-POT-05 | Pottable tooltip and Contains line on every flower pot |
-| `blocks/flower-pots #3` | Testing | S+ P | Remove Handcrafted flower pots from the flower pot world |
-| `blocks/flower-pots #4` | Testing | S+ C P | Framed pots accept flowers before framing |
-| `blocks/flower-pots #5` | Testing | S+ C P | Beautify hanging pot becomes lush hanging pot |
-| `blocks/flower-pots #6` | Testing | C | Rename the Supplementaries flower box to large flower box |
-| `blocks/flower-pots #7` | Testing | C | Vinery flower box centered on the ground |
-| `blocks/flower-pots #8` | Testing | C | 'Can be placed on walls' tooltip on flower boxes |
-| `blocks/flower-pots #9` | Testing | S P | Exclude melon, moss and pumpkin blocks from the flower pot world |
-| `blocks/flower-pots #11` | Testing | S+ C P | Another Furniture flower boxes: missing plants |
-| `blocks/flower-pots #12` | Testing | S+ C P | Floral Enchantment large pot and Vinery flower box: missing models |
-| `blocks/flower-pots #13` | Testing | C | Silt pot and Vinery pot models |
-| `blocks/flower-pots #15` | Testing | C | Glow berries: missing flower box models |
-| `blocks/flower-pots #16` | Testing | C | Glow lichen: missing pot and box models |
-| `blocks/framed-and-decor #5` | Testing | S C P | Botanist workbench as a flower pot |
-| `blocks/framed-and-decor #6` | Testing | S~ C P | Flower potting audit |
-<!-- generated:status_index end open_work -->
-
 | Part | Status | Open |
 |---|---|---|
 | Audit: every holder's accept rule, read from bytecode (section 2) | DONE 2026-10-27 (static); live run 2026-10-27 evening | SQ-POT-05 analysis, CQ-POT-01 |
@@ -114,7 +89,7 @@ gossypium. `/dumppots` replaces this count with the live map.
 | F10 | Supplementaries' hanging pot can only be made from an empty vanilla pot: a framed pot hangs by itself, no other pot hangs | note | none |
 | F11 | Glow lichen, mangrove roots, beachgrass, kelp variants, mushroom colonies, rubberwood sapling, magic peanut (Vintage) have no pot | gap | D1 |
 | F12 | ~~`minecraft:hanging_roots` used on 6 holders threw `Cannot set property DirectionProperty facing to up on immersive_weathering:hanging_roots_wall`~~ FIXED 2026-11-03: Immersive Weathering's `WallRootsBlock.getStateForPlacement` sets `facing` to the clicked face (only N/S/W/E exist), so placing hanging roots against any top or bottom face threw, for players too. CD mixin `immersive_weathering/WallRootsVerticalFaceMixin` returns no wall state for a vertical face (the item then does nothing there) | bug, fixed (CD) | SQ-POT-03 |
-| F13 | ~~Breaking a potted gossypium (Miner's) or potted hemp (IE) dropped nothing~~ FIXED 2026-11-03: Miner's has no loot table for `potted_gossypium`, IE's `potted_hemp` table drops air. Pack tables in `kubejs/data/<ns>/loot_tables/blocks/` drop the pot and the plant (the IE hemp seed). The 2026-10-27 probe data shows no other potted block in the vanilla pot that loses its plant | bug, fixed (data) | SQ-POT-04v |
+| F13 | ~~Breaking a potted gossypium (Miner's) or potted hemp (IE) dropped nothing~~ FIXED 2026-11-03: Miner's has no loot table for `potted_gossypium`, IE's `potted_hemp` table drops air. Pack tables (IE's in `kubejs/data/immersiveengineering/loot_tables/blocks/`, Miner's in Creative Delight's `packs/mods/miners_delight/`) drop the pot and the plant (the IE hemp seed). The 2026-10-27 probe data shows no other potted block in the vanilla pot that loses its plant | bug, fixed (data) | SQ-POT-04v |
 | F14 | Not a bug: r1102b/r1103 saw the Beautify hanging pot drop only the pot. The probe clicked 4 times (plant, take back, plant, take back: Beautify's pot hands the plant back on a second click) and broke an empty pot; its loot table drops the pot and the plant by `potflower`. `pot_probe.js` now replants once and stops on such a toggle (`toggle: true` in the row) and records the first stack frames of an error (`stack`) | note (probe) | SQ-POT-04 |
 
 ### 3.1 Botanist workbench as a flower pot (pack)
@@ -183,7 +158,7 @@ Probe finding (2026-11-28, row decor-and-framed-blocks #1, plan_scratch_fixes_r1
    texture that takes small flowers inside like the flower box (box logic, Supplementaries models) and grows tall
    flowers on top like a planter. Estimate in TODO `potions/enchanting #7`.
 
-### 3.3 Small fixes 2026-11-16 ([plan_small_fixes_1116.md](plan_small_fixes_1116.md) P6, P7)
+### 3.3 Small fixes 2026-11-16 ([plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md) P6, P7)
 
 1. **Whole blocks out of every box** (`blocks/flower-pots #9`, R12): melon, pumpkin, carved pumpkin, jack o'lantern,
    moss block and moss carpet join `#creativecompat:not_in_flower_boxes` (beside azalea and flowering azalea;
@@ -198,7 +173,7 @@ Probe finding (2026-11-28, row decor-and-framed-blocks #1, plan_scratch_fixes_r1
    on walls; the column only shows what that looks like with each plant. No placement change. The owner looks and rules
    keep or remove (POT-19).
 
-### 3.4 Two flower pots in one block (2026-11-22, [plan_unblocked_batch_1121.md](plan_unblocked_batch_1121.md) P1)
+### 3.4 Two flower pots in one block (2026-11-22, [plan_unblocked_batch_1121.md](old_plans_need_execute/plan_unblocked_batch_1121.md) P1)
 
 TODO `blocks/flower-pots #1`; rulings R3 (owner 2026-11-21: the second pot is 2 px taller) and R4 (agent default,
 unconfirmed: two offset vanilla pot cuboids, no new art, height a constant). Creative Compat `compat/DoublePot`,
@@ -224,7 +199,7 @@ unconfirmed: two offset vanilla pot cuboids, no new art, height a constant). Cre
    (`PottedPlantHolder.plants()`). No item, so nothing in JEI or creative search.
 5. **Not covered:** `/dumppots`, `/pottest` and the Flower Test world have no column for it; structures never place it.
 
-### 3.5 Pottable tooltip (2026-11-22, [plan_unblocked_batch_1121.md](plan_unblocked_batch_1121.md) R11)
+### 3.5 Pottable tooltip (2026-11-22, [plan_unblocked_batch_1121.md](old_plans_need_execute/plan_unblocked_batch_1121.md) R11)
 
 TODO `blocks/flower-pots #2`; owner 2026-11-22: a "Pottable" line on every plant item that can go in a pot, none on pot
 items. Creative Compat `compat/PottableTooltip` (client `ItemTooltipEvent`): a block item whose block the vanilla pot's
@@ -287,7 +262,7 @@ take (tall flowers, crops) get no line. CQ-POT-05.
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): FAIL SQ-POT-03: `minecraft:hanging_roots` on 6 holders throws `Cannot set property DirectionProperty` (needs a stack trace in game; old F1 not reproduced); FAIL SQ-POT-04: `beautify:hanging_pot` loses its plant when broken (item loss).
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): FAIL SQ-POT-04v: breaking potted gossypium / potted hemp drops nothing (Miner's `MDBlocks.java` 39 has no loot table; IE `potted_hemp` loot drops air).
 
-Scratch server entries: SQ-POT-01 to SQ-POT-05 in [testing/scratch_queue.md](testing/scratch_queue.md). In game:
+Scratch server entries: SQ-POT-01 to SQ-POT-05 in `scratch_queue.md` (removed 2026-12-01). In game:
 
 - [ ] **POT-09 Flower Test world type (dev instance with Creative Devtools):** Create New World, More World Options, World Type cycles to "Flower Test";
   on entering, chat says "Flower Test: N plants x 12 holders built" within ~30 s; you stand at -5 -5 in front of one
@@ -306,7 +281,7 @@ Scratch server entries: SQ-POT-01 to SQ-POT-05 in [testing/scratch_queue.md](tes
   back on an empty-hand click.
 - [ ] **POT-13 Rich Hanging Pot:** named Rich Hanging Pot; recipe rope, flower pot, rich soil in a column (the old
   rope-over-pot recipe is gone); soil is dark rich soil in every flower variant; hanging under a block WTHIT says
-  Rich Hanging Pot, standing on the ground it says Rich Pot.
+  Rich Hanging Pot, standing on the ground it says Rich Pot. *2026-12-04 scratch server (r1204, SQ-W3D-12): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **POT-14 tooltips and WTHIT:** "Can be placed on walls" on the Large Flower Box, the Vinery flower box (Vinery's
   own "Can be placed" gone) and an oak planter box; WTHIT shows "Contains: Poppy" on a vanilla pot with a poppy, a
   framed pot, a Supplementaries hanging pot, the Large Flower Box ("Poppy, Dandelion"), a planter box, a Rich Hanging
@@ -389,3 +364,5 @@ Scratch server entries: SQ-POT-01 to SQ-POT-05 in [testing/scratch_queue.md](tes
 - 2026-11-22: Pottable tooltip on plant items a flower pot takes (3.5; `blocks/flower-pots #2`, D2 decided): Creative Compat `PottableTooltip`. CQ-POT-05.
 
 Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-PRI-02 PASS; SQ-POT-02 FAIL, known (framed pot takes azalea leaves, moss, pumpkin, melon, hamimelon; hanging pot 0 of 555; TODO decor-and-framed-blocks #1); SQ-POT-04 FAIL and SQ-POT-04v FAIL, known (every holder drops [] on the second pass, vanilla pot included, cause unproven; TODO framed-and-decor #6).
+- SQ-POT-04 FAIL 2026-12-01 (r1130w2): drops [] on all 8 pot holders incl. vanilla flower_pot, third run, cause unproven (TODO `blocks/framed-and-decor #6`)
+- SQ-POT-04v FAIL 2026-12-01 (r1130w2): `cdevtest break` no reply in 30 s, empty row log (TODO `blocks/framed-and-decor #6`)

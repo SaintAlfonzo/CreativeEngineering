@@ -1,6 +1,6 @@
 # mobs / pillagers: implementation brief
 
-Written 2026-10-21 from [TODO](../todo/TODO.md) `# mobs`, Sub `pillagers`. Writeups: [mob_spawns.md](../mob_spawns.md)
+Written 2026-10-21 from [TODO](../todo/todo.csv) `# mobs`, Sub `pillagers`. Writeups: [mob_spawns.md](../mob_spawns.md)
 9 "Later" (test prefix `MS-`) for the biome spawns, [structure_tuning.md](../structure_tuning.md) (`ST-`) for the
 structures. Sibling briefs: [structures_contents.md](structures_contents.md) (`structures/contents #3`,
 pillager spawners), [mobs_spawns.md](mobs_spawns.md) (same rule file), [structures_metas.md](structures_metas.md).

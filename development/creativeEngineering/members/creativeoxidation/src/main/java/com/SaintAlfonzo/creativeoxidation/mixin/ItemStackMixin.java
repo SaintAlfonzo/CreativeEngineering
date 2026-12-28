@@ -18,7 +18,7 @@ public abstract class ItemStackMixin {
 	@Inject(method = "getHoverName", at = @At("RETURN"), cancellable = true)
 	private void creativeoxidation$stagedName(CallbackInfoReturnable<Component> cir) {
 		ItemStack stack = (ItemStack) (Object) this;
-		if (stack.getTag() == null || stack.hasCustomHoverName()) return;
+		if (stack.getTag() == null || stack.hasCustomHoverName() || !OxidationItemData.isTargetItem(stack)) return;
 		Component named = OxidationItemData.displayName(stack, cir.getReturnValue());
 		if (named != cir.getReturnValue()) cir.setReturnValue(named);
 	}

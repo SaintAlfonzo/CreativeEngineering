@@ -2,6 +2,7 @@
 package com.SaintAlfonzo.creativeoxidation.compat.jei;
 
 import com.SaintAlfonzo.creativeoxidation.CreativeOxidation;
+import com.SaintAlfonzo.creativeoxidation.OxidationConfig;
 import com.SaintAlfonzo.creativeoxidation.OxidationCreativeTab;
 import com.SaintAlfonzo.creativeoxidation.OxidationItemData;
 import com.mojang.logging.LogUtils;
@@ -11,6 +12,8 @@ import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
 import mezz.jei.api.registration.ISubtypeRegistration;
+import mezz.jei.api.runtime.IJeiRuntime;
+import java.util.List;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -51,5 +54,25 @@ public class OxidationJEI implements IModPlugin {
 			}
 		}
 		LOGGER.info("[creativeoxidation] JEI subtypes on {} items", n);
+	}
+
+	/** The aged items of [items] jei; the creative tab, when it is on, already gave JEI all of them. */
+	@Override
+	public void onRuntimeAvailable(IJeiRuntime runtime) {
+		List<ItemStack> tab = OxidationConfig.creativeTab() ? OxidationCreativeTab.variants(true) : List.of();
+		List<ItemStack> shown = switch (OxidationConfig.jei()) {
+			case NONE -> List.<ItemStack>of();
+			case UNWAXED -> OxidationCreativeTab.variants(false);
+			case ALL -> OxidationCreativeTab.variants(true);
+		};
+		List<ItemStack> remove = tab.stream().filter(s -> !contains(shown, s)).toList();
+		List<ItemStack> add = shown.stream().filter(s -> !contains(tab, s)).toList();
+		if (!remove.isEmpty()) runtime.getIngredientManager().removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, remove);
+		if (!add.isEmpty()) runtime.getIngredientManager().addIngredientsAtRuntime(VanillaTypes.ITEM_STACK, add);
+		LOGGER.info("[creativeoxidation] JEI lists {} aged items", shown.size());
+	}
+
+	private static boolean contains(List<ItemStack> list, ItemStack stack) {
+		return list.stream().anyMatch(s -> ItemStack.isSameItemSameTags(s, stack));
 	}
 }

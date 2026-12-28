@@ -124,13 +124,5 @@
         0.5
       ]
     }
-  },
-  "overrides": [
-    {
-      "predicate": {
-        "throwing": 1
-      },
-      "model": "hearthandharvest:item/pitchfork_throwing"
-    }
-  ]
+  }
 }

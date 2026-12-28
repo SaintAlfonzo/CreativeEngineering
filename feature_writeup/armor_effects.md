@@ -2,24 +2,13 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=e8408b6d5f89 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (In Progress 1, Testing 3), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `potions/effects #5` | In Progress | S P | Small effect findings |
-| `potions/effects #2` | Testing | S+ P | Dragon bow and crossbow look reversed |
-| `potions/effects #3` | Testing | S+ P | Magic Resistance vs the `magic` damage tag; Poison / Wither cover |
-| `potions/effects #4` | Testing | S+ P | Horse Regeneration level |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Armor effects framework `global.armorEffects`: `piece()` (one item worn), `set()` (full set worn), `mount()` (horse armor) | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3, live in 1.0.6); no test ids before this writeup |
 | Set bonuses on wooden (Immersive Armors), copper, iron, gold, diamond, netherite, felsic, dragon (both chestplates) | DEPLOYED, in-game test pending |
 | Dragon horse armor (`mount()`): Regeneration II, Health Boost II, Resistance II, horse walk once per `mountEffectIntervalTicks` | Regeneration I DEPLOYED with 1.0.4; the three level II effects BUILT 2026-10-31 (`potions/effects #4`, startup: restart), scratch server PASSED r1031 (2026-10-31, SQ-EFX-04) |
 | Tool effects framework `global.toolEffects`: `onHit()` (to the target) and `held()` (to the wielder) | DEPLOYED, in-game test pending |
-| Echo tools on-hit Weakness II + Darkness II; dragon sword / axe / shovel / trident / bow / crossbow on-hit and held effects | DEPLOYED, in-game test pending; dragon bow and crossbow swapped 2026-10-22 (F4); on-hit never applied until F10 (fixed 2026-10-22); built, scratch server PASSED 2026-10-22 for the on-hit half (SQ-GM-02); held effects in game (AE-19, AE-20) |
+| Echo tools on-hit Weakness II + Darkness I; dragon sword / axe / shovel / trident / bow / crossbow on-hit and held effects | DEPLOYED, in-game test pending; dragon bow and crossbow swapped 2026-10-22 (F4); on-hit never applied until F10 (fixed 2026-10-22); built, scratch server PASSED 2026-10-22 for the on-hit half (SQ-GM-02); held effects in game (AE-19, AE-20) |
 | Echo armor set bonus swapped from Resistance II + Strength II to Night Vision + Phantom Bane (`EchoArmorEffectProcedureMixin`), tooltip to match (`EchoArmorTooltipMixin`) | DEPLOYED (Creative Common), in-game test pending |
 | `creativeengineering:magic_resistance` effect (KubeJS) and its damage cut (`MagicResistanceEffect`, 20% per level on the `creativecommon:magic` tag; Poison / Wither ticks at or below its level canceled) | Effect DEPLOYED; tag switch and tick cover BUILT 2026-10-31 (`potions/effects #3`, patcherMod 1.1.04), scratch server PASSED r1031 (2026-10-31, SQ-EFX-02, -03) |
 | Magic Resistance potions (base, long, strong) and their brewing | DEPLOYED; brewing and reagent belong to the potions writeup (backlog row 4); reagent is a placeholder |
@@ -46,7 +35,7 @@ Vanilla 1.19.2 armor and tools carry no potion effects. Create: Deep Dark is the
 - **Echo armor:** a hidden full-set bonus, Resistance II + Strength II. An MCreator procedure
   (`EchoArmorEffectProcedure`) reapplies it every tick at 60 ticks. Each piece's tooltip hard-codes
   "With full set on: Resistance II (infinite) / Strength II (infinite)".
-- **Echo sword:** Weakness II + Darkness II (5 s) on hit, with an "On hit, inflicts to target:" tooltip.
+- **Echo sword:** Weakness II + Darkness I (5 s) on hit, with an "On hit, inflicts to target:" tooltip.
 
 The pack generalizes that idea into two data-driven KubeJS frameworks, one for armor and one for tools, styled on
 CDD's tooltip. The echo armor bonus itself is retargeted in place by two mixins. Magic Resistance is a new effect,
@@ -88,19 +77,22 @@ Tooltip "When worn:" on the item.
 `onHit` effects go to the target, once per hit, for their own duration. `held` effects go to the wielder every tick
 the item is in either hand. Tooltip headers: "On hit, inflicts to target:" (with seconds) and "While held:"
 ("(infinite)"). Level = amplifier + 1.
+Held effects are above level I only where the effect scales with its amplifier (Jump Boost III, Knockback
+Resistance II: Alex's Mobs adds 0.5 knockback resistance per level, Resistance II); Soul Cross, Slow Falling and
+Invisibility do the same at any level and are given at level I (owner, 2026-12-10, gear-tuning #3).
 
 | Tool | On hit (to target) | While held (to wielder) |
 |---|---|---|
-| Echo pickaxe / axe / shovel / hoe (`creativeengineering:echo_*`) | Weakness II 5 s, Darkness II 5 s | |
+| Echo pickaxe / axe / shovel / hoe (`creativeengineering:echo_*`) | Weakness II 5 s, Darkness I 5 s | |
 | Echo sword (`create_deep_dark:echo_sword`) | CDD's own, not the framework | |
-| Dragon sword | Weakness III 10 s, Exsanguination II 7.5 s | Soul Cross II (Botania: heal on kill) |
+| Dragon sword | Weakness III 10 s, Exsanguination II 7.5 s | Soul Cross I (Botania: heal on kill) |
 | Dragon axe | Levitation II 3 s, Exsanguination II 7.5 s | Jump Boost III |
-| Dragon shovel ("discombobulate") | Nausea II 5 s, Hunger II 5 s, Overencumbered II 5 s, Trippy II 5.5 s, Earthquake II 0.5 s, Fear II 0.5 s | Knockback Resistance II (AM) |
-| Dragon trident | Mining Fatigue II 3 s | Slow Falling II |
+| Dragon shovel ("discombobulate") | Nausea I 5 s, Hunger II 5 s, Overencumbered II 5 s, Trippy I 5.5 s, Earthquake I 0.5 s, Fear I 0.5 s | Knockback Resistance II (AM) |
+| Dragon trident | Mining Fatigue II 3 s | Slow Falling I |
 | Dragon bow | Slowness IV 2.5 s, Glowing I 25 s | Invisibility I |
 | Dragon crossbow | Exsanguination II 7.5 s, Weakness III 12.5 s | Resistance II |
 
-`held` specs also carry a `duration`; it is ignored (F3). Hand-written flavor lines for the dragon tools are in
+`held` specs also carry a `duration`: how long the effect stays after the item leaves the hand (F3). Hand-written flavor lines for the dragon tools are in
 [tooltips.js](../kubejs/client_scripts/tooltips.js) around line 815 (none for the bow or crossbow).
 
 ### 2.4 Echo armor set bonus
@@ -178,16 +170,22 @@ several `onHit()` calls on one item add up; armor `piece()` / `mount()` calls re
 - **Shared JS scope:** every server script shares one top-level scope in this Rhino build, so the tool file names its
   class `$ToolMobEffectInstance` (a second `const $MobEffectInstance` threw and knocked a file out).
 
+- **Adding effects:** tooltips go through client `ItemEvents.tooltip` because the item in `ItemEvents.modification` has
+  no tooltip accessor, and the items may be other mods'. New "on hit" or "while held" effects go through
+  `global.toolEffects`, not a one-off handler; anything worn by a mob goes through `mount()`. A mob whose slot has no
+  public accessor like `getSlot` would need a Creative Common mixin.
+
 ## 4. Limits and decisions
 
 ### Findings (2026-10-18)
 
-- **F1.** FIXED 2026-10-19 ([plan_1.0.9.md](plan_1.0.9.md)). **Iron set registered twice** ([func/armor_effects.js](../kubejs/startup_scripts/func/armor_effects.js) lines
+- **F1.** FIXED 2026-10-19 ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)). **Iron set registered twice** ([func/armor_effects.js](../kubejs/startup_scripts/func/armor_effects.js) lines
   212-220, two identical `set()` calls). The tooltip dedupes and the effect is the same, so nothing visible; Conductive
   is just added twice a tick. Fix: delete one call.
 - **F2.** FIXED 2026-10-19 (comment says 7, MAX_EFFECTS). **Stale cap in the header:** the comment says "up to 6 entries"; `MAX_EFFECTS` is 7 and the dragon set uses all
   7. Doc fix.
-- **F3. `held()` durations are ignored.** Every held spec has a `duration` (dragon bow Invisibility 60, crossbow
+- **F3. `held()` durations are ignored.** FIXED 2026-12-24 (`potions/effects #5`): Creative Common `effect/GearEffects.keep` runs a held
+  effect at its own duration, 40 ticks without one. Before: every held spec has a `duration` (dragon bow Invisibility 60, crossbow
   Resistance 60, ...) but held effects always refresh at 40 ticks. Harmless, misleading. Fix: drop the fields or document them.
 - **F4. Dragon bow and crossbow look reversed.** FIXED 2026-10-22 (TODO `potions/effects #2`): on-hit and held swapped in
   `tool_effects.js`, durations and levels kept (Invisibility and Glowing set to level I, their level does nothing).
@@ -198,7 +196,8 @@ several `onHit()` calls on one item add up; armor `piece()` / `mount()` calls re
   - Possible reading: Slowness on the bow is a deliberate zoom (Slowness narrows the FOV) and the rest are drawbacks;
     or on-hit and held were swapped. Neither item has a flavor line in `tooltips.js`, unlike the other dragon tools.
     The tooltip shows target Resistance in green under "On hit, inflicts to target", which reads oddly either way.
-- **F5. On-hit is keyed to the main hand at damage time.**
+- **F5. On-hit is keyed to the main hand at damage time.** Trident part FIXED 2026-12-24 (`GearEffects.hitItem` reads the thrown
+  trident's own item through `AbstractArrowPickupMixin`); arrows and credited damage stay as described.
   - A thrown dragon trident has left the hand, so a thrown hit applies nothing; melee with it works.
   - Arrows apply the bow's or crossbow's on-hit only while it is still in the main hand when the arrow lands (bow in
     the off hand: never).
@@ -218,7 +217,8 @@ several `onHit()` calls on one item add up; armor `piece()` / `mount()` calls re
 - **F8. One effect packet per effect per tick, unmeasured.** Re-adding an effect with a longer duration fires
   `onEffectUpdated`, which syncs the effect to the client. A dragon set plus a held dragon tool is 8 updates a
   player a tick. [perf.md](perf.md) only measured the horse walk. A cheaper version re-adds only when under, say, 20
-  ticks remain. Not proposed until a profile shows it.
+  ticks remain. BUILT 2026-12-24: worn and held effects are added again after 10 of their ticks, about 2 syncs a
+  second instead of 20; `/cdevtest gearfx` counts adds done and saved.
 - **F9. Horse Regeneration level.** BUILT 2026-10-31: Regeneration II, Health Boost II and Resistance II (decided 2026-10-29, TODO `potions/effects #4`). A refresh that extends Health Boost re-runs its modifiers and clamps health to the un-boosted max, so `applyEffects` puts the health back after each pass (bytecode-checked `LivingEntity#onEffectUpdated`, `HealthBoostMobEffect`). Before: level I works, scratch SQ-HT-02 2026-10-28). The old registration named `minecraft:strong_regeneration` (a potion
   id, so it never worked); it was then `minecraft:regeneration` level I ([perf.md](perf.md) 7).
 - **F10. No tool on-hit effect ever applied.** FIXED 2026-10-22 (scratch run, SQ-GM-02): `tool_effects.js` called
@@ -278,42 +278,42 @@ Survival, Normal difficulty. Check hidden effects with `/data get entity @s Acti
   Knockback Resistance, each "(infinite)". Same block on all four pieces.
 - [ ] **AE-02 Set needs all four:** wear three netherite pieces -> none of the three effects. Add the fourth -> all three
   present, no HUD icon, no particles.
-- [ ] **AE-03 Set ends:** take one piece off -> the effects run out within 2 s.
+- [x] **AE-03 Set ends:** take one piece off -> the effects run out within 2 s. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-06).*
 - [ ] **AE-04 Drawback sets:** full iron set -> `immersiveengineering:conductive`; full wooden Immersive Armors set ->
   `flammable`. Iron tooltip shows the block once (F1).
-- [ ] **AE-05 Gold and diamond:** full gold -> Luck + Conductive; full diamond -> Speed (walk speed visibly up).
+- [x] **AE-05 Gold and diamond:** full gold -> Luck + Conductive; full diamond -> Speed (walk speed visibly up). *2026-12-04 scratch server PASSED (r1204, SQ-W2E-06).*
 - [ ] **AE-06 Felsic:** full felsic -> Long Reach (blocks and mobs reachable from further than usual), Jump Boost, Magic Resistance.
 - [ ] **AE-07 Dragon, both chestplates:** full dragon set with `dragon_chestplate` -> all 7 effects. Swap in
   `upgraded_dragon_chestplate` -> still all 7. Its tooltip shows the block once.
-- [ ] **AE-08 Echo bonus:** full echo set -> Night Vision (no flicker) and Phantom Bane; no Resistance, no Strength.
+- [x] **AE-08 Echo bonus:** full echo set -> Night Vision (no flicker) and Phantom Bane; no Resistance, no Strength. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-06).*
 - [ ] **AE-09 Echo tooltip:** hover an echo piece -> "Night Vision (infinite)" and "Phantom Bane (infinite)", nothing
   about Resistance or Strength, and no second "With full set on" block.
-- [ ] **AE-10 Phantom Bane level (F7):** with the echo set, `/data get entity @s ActiveEffects` -> note Phantom Bane's
-  Amplifier (expected 0 since 2026-10-28, F7).
-- [ ] **AE-11 Horse armor:** put dragon horse armor on a tamed horse, wait 5 s; its
-  ActiveEffects shows Regeneration, Health Boost and Resistance (Amplifier 1 each); its health does not drop every 5 s. (No repair half: the armor has no durability, 2026-10-28.) Take the armor off -> gone within 7 s.
+- [x] **AE-10 Phantom Bane level (F7):** with the echo set, `/data get entity @s ActiveEffects` -> note Phantom Bane's
+  Amplifier (expected 0 since 2026-10-28, F7). *2026-12-04 scratch server PASSED (r1204, SQ-W2E-06).*
+- [x] **AE-11 Horse armor:** put dragon horse armor on a tamed horse, wait 5 s; its
+  ActiveEffects shows Regeneration, Health Boost and Resistance (Amplifier 1 each); its health does not drop every 5 s. (No repair half: the armor has no durability, 2026-10-28.) Take the armor off -> gone within 7 s. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-07).*
 - [ ] **AE-12 Horse interval:** set `[perf] mountEffectIntervalTicks = 20` -> newly equipped armor works within 1 s.
   Put it back to 100.
-- [ ] **AE-13 Echo tool on hit:** hit a zombie with the echo pickaxe -> it gets Weakness II and Darkness II (5 s).
+- [ ] **AE-13 Echo tool on hit:** hit a zombie with the echo pickaxe -> it gets Weakness II and Darkness I (5 s).
   Tooltip: "On hit, inflicts to target:", both lines with "(5 sec.)". Same for axe, shovel, hoe.
-- [ ] **AE-14 Off hand doesn't hit:** echo axe in the off hand, punch a zombie -> no effects.
-- [ ] **AE-15 Dragon sword:** hit a mob -> Weakness III 10 s, Exsanguination II 7.5 s. While held: Soul Cross; killing a
-  mob heals you.
-- [ ] **AE-16 Dragon axe:** hit -> target levitates 3 s and bleeds; while held, Jump Boost III (jumps visibly
-  higher).
-- [ ] **AE-17 Dragon shovel:** hit a player or mob -> all six discombobulate effects; while held, Knockback Resistance.
-- [ ] **AE-18 Dragon trident:** melee hit -> Mining Fatigue II 3 s; thrown hit -> nothing (F5). While held: Slow Falling.
+- [x] **AE-14 Off hand doesn't hit:** echo axe in the off hand, punch a zombie -> no effects. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-08).*
+- [ ] **AE-15 Dragon sword:** hit a mob -> Weakness III 10 s, Exsanguination II 7.5 s. While held: Soul Cross I; killing a
+  mob heals you. *2026-12-04 scratch server FAILED (r1204, SQ-W2E-08): an effect of this test came at amplifier 0 (level I), the text said II, now I (DF19, 2026-12-09; held Soul Cross and Slow Falling, shovel Nausea, Trippy and Earthquake); `gear_effects.js` agrees with the run, `armor_effects.md` says II.*
+- [x] **AE-16 Dragon axe:** hit -> target levitates 3 s and bleeds; while held, Jump Boost III (jumps visibly
+  higher). *2026-12-04 scratch server PASSED (r1204, SQ-W2E-08).*
+- [ ] **AE-17 Dragon shovel:** hit a player or mob -> all six discombobulate effects (Nausea, Trippy, Earthquake, Fear at I); while held, Knockback Resistance II. *2026-12-04 scratch server FAILED (r1204, SQ-W2E-08): same as AE-15: amplifier 0 where the text says II.*
+- [ ] **AE-18 Dragon trident:** melee hit -> Mining Fatigue II 3 s; thrown hit -> Mining Fatigue II 3 s as well (F5, since 2026-12-24; SQ-AE-34). While held: Slow Falling I. *2026-12-04 scratch server FAILED (r1204, SQ-W2E-08): same as AE-15: amplifier 0 where the text says II.*
 - [ ] **AE-19 Dragon bow (F4)** (on-hit tables and a main-hand hit: scratch server PASSED 2026-10-22, SQ-GM-02, slowness 3 + glowing 0, no Invisibility
   on the target; held effects need a real ticking player: in game): holding it -> Invisibility, no Slowness or Glowing on you. Shoot a zombie with the bow
   in the main hand -> it gets Slowness IV 2.5 s and Glowing 25 s; tooltip lists Invisibility under held.
 - [ ] **AE-20 Dragon crossbow (F4):** (same split as AE-19; on-hit: scratch server PASSED 2026-10-22, SQ-GM-02, exsanguination 1 + weakness 2) holding it -> Resistance II, no bleeding or Weakness on you. Shoot a zombie -> it
   gets Exsanguination II 7.5 s and Weakness III 12.5 s.
-- [ ] **AE-21 Held in either hand:** dragon axe in the off hand -> Jump Boost III still applies.
-- [ ] **AE-22 Magic Resistance cut:** `/effect give @s creativeengineering:magic_resistance 60 0`, then
-  `/effect give @s minecraft:instant_damage 1 0` -> 4.8 damage instead of 6 (20%). Amplifier 1 -> 3.6.
-- [ ] **AE-23 Only magic:** with Magic Resistance, let a zombie hit you -> full damage; stand in fire -> full damage.
-- [ ] **AE-29 Poison and Wither cover:** with Magic Resistance I, `/effect give @s minecraft:poison 10 0` and
-  `minecraft:wither 10 0` -> no damage, no hurt flash; Poison II -> damage at 80%. A raised shield still never blocks them.
+- [x] **AE-21 Held in either hand:** dragon axe in the off hand -> Jump Boost III still applies. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-08).*
+- [x] **AE-22 Magic Resistance cut:** `/effect give @s creativecommon:magic_resistance 60 0`, then
+  `/effect give @s minecraft:instant_damage 1 0` -> 4.8 damage instead of 6 (20%). Amplifier 1 -> 3.6. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-05).*
+- [x] **AE-23 Only magic:** with Magic Resistance, let a zombie hit you -> full damage; stand in fire -> full damage. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-05).*
+- [x] **AE-29 Poison and Wither cover:** with Magic Resistance I, `/effect give @s minecraft:poison 10 0` and
+  `minecraft:wither 10 0` -> no damage, no hurt flash; Poison II -> damage at 80%. A raised shield still never blocks them. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-05).*
 - [ ] **AE-30 Tag-driven cut:** with Magic Resistance I, another player's Botania relic damage (2) -> 1.6.
 - [ ] **AE-24 Live knob:** `[magic_resistance] reductionPerLevel = 0.5` in the config screen -> Instant Damage I now
   does 3. Put it back to 0.2.
@@ -326,7 +326,7 @@ Survival, Normal difficulty. Check hidden effects with `/data get entity @s Acti
 - 2026-10-03: horse armor effect back on with an interval walk (`mountEffectIntervalTicks`), and its effect id fixed
   (`strong_regeneration` -> `regeneration`). [perf.md](perf.md) 7. Shipped with 1.0.4.
 - 2026-10-18: this writeup; findings F1 to F9; tests AE-01 to AE-24. No code changed.
-- 2026-10-19: F1 fixed, the second iron `set()` deleted ([plan_1.0.9.md](plan_1.0.9.md)).
+- 2026-10-19: F1 fixed, the second iron `set()` deleted ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)).
 - 2026-10-19: F2 and the magic_resistance.js part of F6 fixed (comments only; TODO `pack/docs`).
 - 2026-10-22: F4 fixed, dragon bow and crossbow on-hit and held swapped; AE-19 and AE-20 rewritten.
 - 2026-10-22 (second bulk run): F10 found and fixed (no on-hit tool effect had ever applied); SQ-GM-02 then PASS on

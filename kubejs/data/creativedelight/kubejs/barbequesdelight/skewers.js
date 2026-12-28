@@ -6,6 +6,8 @@
 // get the raw items the member registers under their own namespaces (PackRawSkewers.java), crafted by hand from raw
 // ingredients. Every raw skewer also has a sequenced assembly on its stick (dishes/meals #57): the Barbeque's Delight
 // lines deploy the basin's inputs (main and side alternating, same counts), the pack skewers their raw craft inputs.
+// Create runs the first assembly that fits the stick and the first step, so no two skewers may start on a shared item
+// (cooking-recipes #2; checked by tools/assembly_clash.py): steps / rawSteps put the ingredient that differs first.
 // Recipe ids are creativedelight:<type>/<suffix>.
 ServerEvents.recipes(e => {
 	if (!global.CD || !global.CD.on('barbequesdelight')) return
@@ -35,10 +37,12 @@ ServerEvents.recipes(e => {
 			[i.raw_pork_sausage_skewer, i.grilled_pork_sausage_skewer, n(i.t_skewering_pork, 4), null, 360, [i.cooked_pork]],
 			[i.raw_potato_skewer, i.grilled_potato_skewer, n(i.t_skewering_potato, 2), n(i.t_skewering_bacon, 2), 280, [i.baked_potato, i.cooked_bacon]],
 			[i.raw_rabbit_skewer, i.grilled_rabbit_skewer, n(i.t_skewering_rabbit, 2), n(i.t_skewering_cabbage, 2), 280, [i.rabbit_cooked, i.cabbage]],
-			[i.raw_vegetable_skewer, i.grilled_vegetable_skewer, n(i.t_skewering_vegetables, 2), n(i.t_skewering_fruit, 2), 160, [i.vegetables, i.fruit]],
+			[i.raw_vegetable_skewer, i.grilled_vegetable_skewer, n(i.t_skewering_vegetables, 2), n(i.t_skewering_fruit, 2), 160, [i.vegetables, i.fruit],
+				// fruit first: the vegetable tag holds the first step of the potato, turnip, barbecue and improvised skewers
+				[i.t_skewering_fruit, i.t_skewering_vegetables, i.t_skewering_fruit, i.t_skewering_vegetables]],
 		]
 		bbq.forEach(l => F.skewer({ raw: l[0], cooked: l[1], skewering: { main: l[2], side: l[3] }, grill: l[4],
-			cookedInputs: l[5], shape: 'bbq' }))
+			cookedInputs: l[5], rawSteps: l[6], shape: 'bbq' }))
 
 		//######################### Pack skewers #########################
 		// Raw craft from the raw ingredients (one of each, a diagonal skewer as the Crispy Skewer; the End Skewer
@@ -51,7 +55,7 @@ ServerEvents.recipes(e => {
 			R.remove({ id: 'farmersdelight:barbecue_stick' }, e)
 			F.skewer({ raw: i.raw_bbq_stick, cooked: i.bbq_stick, grill: 320,
 				rawInputs: [i.onion, i.tomato, i.t_food_raw_meat], cookedInputs: [i.onion, i.tomato, i.cooked_meat],
-				steps: [i.onion, i.tomato, i.cooked_meat] })
+				steps: [i.onion, i.tomato, i.cooked_meat], rawSteps: [i.tomato, i.onion, i.t_food_raw_meat] })
 		}
 		// End Skewer (End's Delight end_barbecue_stick, owner): 1 skewer, not 3; Ender's Delight's Shulker Mollusk only
 		// (no End's shulker meat, no shulker tag), no endermite meat. The mollusk has no cooked form, so the heatless
@@ -89,7 +93,7 @@ ServerEvents.recipes(e => {
 			R.remove({ id: 'veggiesdelight:turnip_mutton_skewer' }, e)
 			F.skewer({ raw: i.raw_turnip_mutton_skewer, cooked: i.turnip_mutton_skewer, grill: 320,
 				rawInputs: [i.raw_mutton, i.turnip], cookedInputs: [i.cooked_mutton, i.turnip],
-				steps: [i.turnip, i.cooked_mutton], rawSteps: [i.turnip, i.raw_mutton] })
+				steps: [i.cooked_mutton, i.turnip], rawSteps: [i.turnip, i.raw_mutton] })
 		}
 		// Crispy Skewer (Ender's Delight): the popped chorus fruit is the cooked part, so the raw skewer takes two chorus
 		// fruit; grill as chicken
@@ -98,8 +102,8 @@ ServerEvents.recipes(e => {
 			F.skewer({ raw: i.raw_crispy_skewer, cooked: i.crispy_skewer, grill: 280,
 				rawInputs: [i.mite_crust, i.chorus_fruit, i.chorus_fruit],
 				cookedInputs: [i.mite_crust, i.chorus_fruit, i.popped_chorus_fruit],
-				steps: [i.chorus_fruit, i.popped_chorus_fruit, i.mite_crust],
-				rawSteps: [i.chorus_fruit, i.chorus_fruit, i.mite_crust] })
+				steps: [i.popped_chorus_fruit, i.chorus_fruit, i.mite_crust],
+				rawSteps: [i.mite_crust, i.chorus_fruit, i.chorus_fruit] })
 		}
 		// Cave Skewer (Hostile Delight caveskewer; dishes/meals #58): kept beside the Improvised Skewer.
 		// Miner's Delight's spider leg in place of the spider eye; glow berries and rotten flesh have no cooked form, so the
@@ -110,10 +114,11 @@ ServerEvents.recipes(e => {
 			if (on('miners_delight'))
 				F.skewer({ raw: i.raw_caveskewer, cooked: i.caveskewer, grill: 280,
 					rawInputs: [i.glow_berries, i.spider_leg, i.rotten_flesh],
-					cookedInputs: [i.glow_berries, i.baked_spider_leg, i.rotten_flesh] })
+					cookedInputs: [i.glow_berries, i.baked_spider_leg, i.rotten_flesh],
+					rawSteps: [i.spider_leg, i.glow_berries, i.rotten_flesh] })
 			else
 				F.skewer({ raw: i.raw_caveskewer, cooked: i.caveskewer, grill: 280,
-					rawInputs: [i.glow_berries, i.spider_eye, i.rotten_flesh] })
+					rawInputs: [i.glow_berries, i.spider_eye, i.rotten_flesh], rawSteps: [i.spider_eye, i.glow_berries, i.rotten_flesh] })
 		}
 	})
 })

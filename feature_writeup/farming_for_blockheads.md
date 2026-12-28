@@ -1,5 +1,9 @@
 # Farming for Blockheads: overlap and integration report
 
+> Open rows are in [plan_dated_fixes.md](plan_dated_fixes.md) (since 2026-12-05).
+
+> **Status 2026-12-01: closed.** Open rows moved to [plan_combined_other_jars.md](old_plans_need_execute/plan_combined_other_jars.md) (5); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 Investigation written 2026-11-23. Shipping Bin built 2026-11-25 (phase 1, section 4.1); rabbit trap built 2026-11-25 (phase 2, section 4.2). Jars read: Farming for Blockheads `26.3.0.2` (NeoForge, MC 26.3,
 `DecompiledMods/farmingforblockheads-neoforge-26.3-26.3.0.2.jar`) and `11.3.5` (Fabric, MC 1.19.2,
 `DecompiledMods/1.19.2-farmingforblockheads-fabric-1.19.2-11.3.5.jar`, read for what the 1.19.2 line has). License:
@@ -13,18 +17,6 @@ Scope rule: integration adds no recipe or mechanic that is not in the mod or def
 asks by name; upstream bugs are fixed.
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=c44d3a922eec -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Planned 2, Pinned 1, Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `mod-integration #8` | Planned | C | Courier Spawn Point: final texture (temporary: vanilla cartography table look) |
-| `mod-integration #9` | Planned | S | Courier Spawn Point: final recipe (temporary: chest surrounded by 8 trapdoors of any kind) |
-| `mod-integration #12` | Pinned | S | Rabbit trap: review the biome catch list; add more Alex's Mobs and other catchable mobs by biome |
-| `mod-integration #7` | Testing | S C P T | Farming for Blockheads: port the Shipping Bin only (ARR, 26.3 donor art, own code) |
-| `mod-integration #10` | Testing | S C P T | Farming for Blockheads: port the rabbit trap (pack catch list, biome catch tables, tooltip) |
-<!-- generated:status_index end open_work -->
 
 | Part | Where | Status |
 |---|---|---|
@@ -204,7 +196,7 @@ Tooltip draft (item; Creative Common tooltip helper, [tooltips.md](tooltips.md))
 - "Catches small animals: rabbits, chickens, frogs, cats, ducks, crabs and more."
 - "Lures animals within 8 blocks while you are near; catches local animals while left alone."
 - "Right-click a sprung trap to release the catch. 8 uses."
-- Shift: the full catch list by name (from the tag, so it stays in sync).
+- Shift: the full catch list by name (from the tag, so it stays in sync; types that share a name show once).
 
 **Fishing barrel** (`farmingforblockheads:fishing_barrel`, 26.3 only). Recipe `PSP / PNP / PRP`: planks, string,
 nautilus shell, redstone. A barrel with a rod slot and 8 storage slots; it faces water.
@@ -524,7 +516,7 @@ The rabbit trap (TODO `mod-integration #10`, ruling D7) in Creative Delight's ma
 - [ ] **SHB-08 Hopper:** hopper above feeds inputs; hopper below pulls emeralds -> automated selling works.
 - [ ] **SHB-09 Balloon:** sell under open sky -> balloon inflates, rises out of sight, smoke at the top; hit it -> it pops and a crate falls, no item drops.
 - [ ] **SHB-10 Courier (default walk_in_out):** sell under a roof, no spawn point nearby -> crate on the bin, a named courier walks in from about the configured distance, takes the crate, walks back out, stops, drinks invisibility and vanishes with the crate; it takes no damage.
-- [ ] **SHB-11 Break with contents:** break a bin with inputs, outputs and a buffered overflow -> every item drops.
+- [ ] **SHB-11 Break with contents:** break a bin with inputs, outputs and a buffered overflow -> every item drops. *2026-12-04 scratch server (r1204, SQ-W4G-10): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **SHB-12 JEI and WTHIT:** JEI shows the bin recipe and the 12 value rows; WTHIT shows the stored value.
 - [ ] **SHB-13 Courier modes:** set `courierMode` to `walk_out`, then `at_bin` -> courier appears beside the bin and walks away / drinks on the spot.
 - [ ] **SHB-14 Walk distance:** set `courierWalkDistance` to 4 and to 20 -> the courier's spawn and despawn points move to match.
@@ -566,3 +558,5 @@ The rabbit trap (TODO `mod-integration #10`, ruling D7) in Creative Delight's ma
   CQ-SHB-03; SQ-SHB-01 now expects 3 items.
 
 Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-SHB-01, -02, -05, -07, -10 PASS; SQ-SHB-03 BATCH-FAULT (not judged, reads pinned to exact Items lists, rerun queued); SQ-SHB-08 and -09 FAIL, new (rabbit trap never catches, ocelot and duck traps empty; TODO mod-integration #44).
+- SQ-SHB-08 FAIL 2026-12-01 (r1130w2): rabbit trap AloneSince ticks, no CaughtEntity; ocelot and duck traps empty, same as r1126q (TODO `mod-integration #44`)
+- SQ-SHB-09 FAIL 2026-12-01 (r1130w2): same as SQ-SHB-08 (TODO `mod-integration #44`)

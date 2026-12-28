@@ -1,6 +1,6 @@
 # Brief: ports / vintageport
 
-Written 2026-10-24 from [todo/TODO.md](../todo/TODO.md) `# ports`, Sub `vintageport` (rows 11 to 17, all from the scratchpad;
+Written 2026-10-24 from [todo/TODO.md](../todo/todo.csv) `# ports`, Sub `vintageport` (rows 11 to 17, all from the scratchpad;
 rows 1 to 10 are built, tested or briefed elsewhere). Layout per [README.md](README.md). Writeup:
 [vintage_delight.md](../vintage_delight.md). The port is `development/backportedVintage` (jar `backportedVintage-0.1.6-ce-19.2-03`
 in `mods/`); a port change needs `./gradlew :backportedVintage:build --offline` then `installToMods`, and a game restart.

@@ -8,7 +8,7 @@
 MoreJSEvents.villagerTrades(e => {
 	if (!global.CD || !global.CD.on('barbequesdelight')) return
 	var i = global.item
-	var butcher = 'minecraft:butcher'
+	var butcher = global.profession.butcher
 	var sold = [
 		[i.cumin_powder, 64], [i.pepper_powder, 64], [i.chili_powder, 64],
 		[i.honey_mustard_sauce, 16], [i.buffalo_sauce, 16], [i.barbeque_sauce, 16],

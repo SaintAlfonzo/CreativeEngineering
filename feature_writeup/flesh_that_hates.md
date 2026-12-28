@@ -13,23 +13,11 @@ the "flesh heap", [visceral_heap.md](visceral_heap.md)), with no spreading mecha
 Scope rule: integration adds no recipe or mechanic that is not in the mod or defined by a pack rule unless the owner
 asks by name; upstream bugs are fixed.
 
-**Plan (owner notes 2026-11-25):** [plan_flesh_that_hates.md](plan_flesh_that_hates.md) takes FTH further than this
+**Plan (owner notes 2026-11-25):** [plan_flesh_that_hates.md](old_plans_need_execute/plan_flesh_that_hates.md) takes FTH further than this
 report: no FTH blocks at all, a flesh mob type, conversions only on flesh-mob kills in the Heap, and an incubator
 lifeforce system. Its section 8 lists which decisions below it replaces (D1 to D16); where they differ, the plan wins.
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=d992d1b017f9 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Planned 2, Testing 3), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `mod-integration #30` | Planned | S C P | Biomancy 2 (2.3.2.0) blocks and mobs in the Visceral Heap |
-| `mod-integration #42` | Planned | S C | Flesh That Hates P5: natural flesh spawns in unclaimed Visceral Heap chunks, own solo-oriented pool (owner designs it) |
-| `mod-integration #39` | Testing | SQ-FTH-27, SQ-FTH-28, SQ-FTH-29, SQ-FTH-30, SQ-FTH-31, SQ-FTH-59, SQ-FTH-50, SQ-FTH-51, SQ-FTH-53, CQ-FTH-50 | Flesh That Hates P2: flesh mob type, Smite against it, fire and lava x3, mobs avoid fire and lava; per-mob loot tables (Flesh Slice, Flesh Tendons, Hair, Pus Bubble, Biomancy parts); Entrails (Architects Palette) as a Visceral Heap block with Porous Flesh's properties, veins, globs and recipes |
-| `mod-integration #40` | Testing | SQ-FTH-35, CQ-FTH-35, SQ-FTH-36, SQ-FTH-37 | Flesh That Hates P3: conversions in the Visceral Heap (standing on flesh: pillagers, villagers, witches; killed by flesh mobs: humanoids, animals by size, players beside their corpse) with the red cloud and falling chunks |
-| `mod-integration #41` | Testing | SQ-FTH-39, SQ-FTH-40, SQ-FTH-41, SQ-FTH-42, SQ-FTH-43, SQ-FTH-44, SQ-FTH-45, CQ-FTH-46 | Flesh That Hates P4: incubators hold lifeforce, claim chunks, take subs, spawn flesh mobs from flesh walls and floors for a cost, buff flesh mobs, promote a floating Big Incubator |
-<!-- generated:status_index end open_work -->
 
 | Part | Where | Status |
 |---|---|---|
@@ -48,8 +36,8 @@ lifeforce system. Its section 8 lists which decisions below it replaces (D1 to D
 - Dependencies: Minecraft 1.19.2, Forge 43+, GeckoLib (marked optional, but every mob uses GeckoLib models;
   `geckolib-forge-1.19-3.1.40` is in `mods/`). `mods.toml` says version **1.0.0** while the file says 1.0.1 (B5).
 - Pack references to `flesh_that_hates`: none. Heap context: [visceral_heap.md](visceral_heap.md),
-  [plan_visceral_heap.md](plan_visceral_heap.md), [plan_flesh_recipes.md](plan_flesh_recipes.md); corpse skeletons in
-  the Heap: [plan_corpses.md](plan_corpses.md) item 23.
+  [plan_visceral_heap.md](old_plans_need_execute/plan_visceral_heap.md), [plan_flesh_recipes.md](old_plans_need_execute/plan_flesh_recipes.md); corpse skeletons in
+  the Heap: [plan_corpses.md](old_plans_need_execute/plan_corpses.md) item 23.
 - Dumps: `kubejs/exported/display_names.json` is from 2026-10-20, before BOP was added; `/dumpall` is step 0.
 
 ## 1. Overview
@@ -97,7 +85,7 @@ Hive** draws SCP mobs within 40 blocks to the player. **Shake** is the big incub
 
 | Thing | Overlaps with | Problem | Proposal |
 |---|---|---|---|
-| `flesh_block`, `flesh_dirt`, `flesh_sand` | BOP `flesh` and `porous_flesh` (the Heap's ground, crushed and cultivated by [plan_flesh_recipes.md](plan_flesh_recipes.md)) | Two flesh ground blocks with different looks, drops and uses in the same biome | *overlaps w/ BOP flesh* D4: BOP flesh stays the ground; FTH ground blocks only under FTH trees |
+| `flesh_block`, `flesh_dirt`, `flesh_sand` | BOP `flesh` and `porous_flesh` (the Heap's ground, crushed and cultivated by [plan_flesh_recipes.md](old_plans_need_execute/plan_flesh_recipes.md)) | Two flesh ground blocks with different looks, drops and uses in the same biome | *overlaps w/ BOP flesh* D4: BOP flesh stays the ground; FTH ground blocks only under FTH trees |
 | `flesh_roots` (climbable) | BOP `flesh_tendons` / `flesh_tendons_strand` (climbable since 2026-11-10) | Two climbable flesh strands | *overlaps w/ BOP tendons* keep both: roots grow up from the floor, tendons hang |
 | `flesh_veins` | `minecraft:sculk_vein` shape | Look only | none |
 | `tooth_bush` | Upgrade Aquatic tooth blocks, Alex's Abnormalities tooth sets | Name only; a plant, not a building block | none |
@@ -105,10 +93,10 @@ Hive** draws SCP mobs within 40 blocks to the player. **Shake** is the big incub
 | `cooked_flesh` | cooked meats (6 / 0.4 is below cooked porkchop 8 / 0.8 and cooked chicken 6 / 0.6) | Values off the pack's meat curve | *overlaps w/ cooked meats* D13: values through [food.md](food.md) |
 | Flesh wood set (2 sets of 12) | vanilla and modded woods, [recipes_wood.md](recipes_wood.md) | Planks are in `#minecraft:planks`, logs only in the block tag `#minecraft:logs`, not the item tags (no charcoal, no vanilla campfire) | *overlaps w/ wood rules* step 6 |
 | Heap mobs | the Heap's spawn list (Ghast 50, Zombified Piglin 100, Bone Serpent, Crimson Mosquito, Farseer, Strider, Laviathan; `kubejs/exported/spawns.json`) | Zombified piglins are on FTH's conversion list: an SCP kill turns them into SCP mobs | *overlaps w/ Heap spawns* D6, D7 |
-| Bone corpses | [plan_corpses.md](plan_corpses.md) item 23 (Heap skeletons, open Q21) | Both decorate the Heap; no clash | cross-link only |
+| Bone corpses | [plan_corpses.md](old_plans_need_execute/plan_corpses.md) item 23 (Heap skeletons, open Q21) | Both decorate the Heap; no clash | cross-link only |
 
 Flesh items side by side (FTH, Biomancy, the Heap's BOP items, flesh items already in the pack), for the merge
-study in [plan_flesh_that_hates.md](plan_flesh_that_hates.md) section 7:
+study in [plan_flesh_that_hates.md](old_plans_need_execute/plan_flesh_that_hates.md) section 7:
 
 ![Flesh items](flesh_that_hates/flesh_items.png)
 
@@ -541,7 +529,9 @@ potions, item physics, stack sizes) is a later phase (B11).
 
 ### 10.6 Decisions for the owner
 
-2026-11-29: these wait on in-game analysis ([plan_creative_flesh.md](plan_creative_flesh.md) R26); the defaults column
+2026-12-04: the questions still open are in [plan_flesh_2_decisions.md](plan_flesh_2_decisions.md); this table is the record.
+
+2026-11-29: these wait on in-game analysis ([plan_creative_flesh.md](old_plans_need_execute/plan_creative_flesh.md) R26); the defaults column
 does not apply until then. Despoil is ruled in that plan.
 
 | # | Question | Recommendation | Default if not answered |
@@ -581,7 +571,7 @@ does not apply until then. Despoil is ruled in that plan.
 
 ## 11. History
 
-- 2026-11-25: owner notes taken in as [plan_flesh_that_hates.md](plan_flesh_that_hates.md) (replaces D1 to D16 where
+- 2026-11-25: owner notes taken in as [plan_flesh_that_hates.md](old_plans_need_execute/plan_flesh_that_hates.md) (replaces D1 to D16 where
   they differ); flesh item sheet added to section 2.
 - 2026-11-25: Biomancy 2 (2.3.2.0) added as section 10: blocks, mobs, spread paths, overlap, fold-in, B1 to B12, FTH-17 to
   FTH-26, block texture sheet and renders of the cradle and the five blobs; crafting content deferred (owner).

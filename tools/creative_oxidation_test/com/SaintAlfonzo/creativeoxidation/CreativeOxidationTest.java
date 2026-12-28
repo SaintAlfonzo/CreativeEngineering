@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 
 /**
- * Headless checks of Creative Oxidation (plan_creative_oxidation.md P1, P2, P6): the 34 target ids, the staged art, the B1 decision that
+ * Headless checks of Creative Oxidation (plan_creative_oxidation.md P1, P2, P6): the 38 target ids, the staged art, the B1 decision that
  * StateDefinitionBuilderMixin asks (properties only while Registrate builds a target id; vanilla iron bars and doors,
  * built outside Registrate, and create:andesite_casing get none), the B2 random tick decisions, the aging chances, the
  * item NBT round trip and the creativeoxidation:staged matching rule (R10).
@@ -48,14 +48,15 @@ public class CreativeOxidationTest {
 
 		// target list (plan 2.1 + 2.2)
 		List<String> ids = OxidationTargets.ORDERED_BLOCK_IDS;
-		check(ids.size() == 34, "34 target ids (" + ids.size() + ")");
+		check(ids.size() == 38, "38 target ids (" + ids.size() + ")");
 		check(new HashSet<>(ids).size() == ids.size(), "no duplicate target id");
 		check(ids.stream().filter(i -> i.startsWith("create:")).count() == 18, "18 Create ids");
-		check(ids.stream().filter(i -> i.startsWith("createdeco:")).count() == 14, "14 Create Deco ids");
-		check(ids.stream().filter(i -> i.startsWith("design_decor:")).count() == 2, "2 Design n' Decor ids (the 11 without fitting upstream art left out)");
+		check(ids.stream().filter(i -> i.startsWith("createdeco:")).count() == 13, "13 Create Deco ids");
+		check(ids.stream().filter(i -> i.startsWith("design_decor:")).count() == 6, "6 Design n' Decor ids (boiler, bolt, catwalk, floodlight with 2.2b art since R27; the rest without fitting upstream art left out)");
+		check(ids.contains("creativeoxidation:copper_cauldron"), "the copper cauldron (blocks/new #16)");
 		String tag = java.nio.file.Files.readString(java.nio.file.Path.of(
 				"development/creativeEngineering/members/creativeoxidation/src/main/resources/data/creativeoxidation/tags/blocks/oxidizable_blocks.json"));
-		check(ids.stream().allMatch(i -> tag.contains("\"" + i + "\"")) && tag.split("\"(create|createdeco|design_decor):").length - 1 == ids.size(),
+		check(ids.stream().allMatch(i -> tag.contains("\"" + i + "\"")) && tag.split("\"(create|createdeco|design_decor|creativeoxidation):").length - 1 == ids.size(),
 				"oxidizable_blocks tag lists exactly the target ids");
 		check(!OxidationTargets.isTarget("create:copper_table_cloth") && !OxidationTargets.isTarget("dndecor:copper_boiler"),
 				"absent upstream ids dropped");
@@ -75,7 +76,7 @@ public class CreativeOxidationTest {
 				if (!java.nio.file.Files.exists(java.nio.file.Path.of(file))) missingArt.add(file);
 			}
 		}
-		check(manifest.size() == 62 && missingArt.isEmpty(), "62 manifest sprites, each with 3 staged PNGs (missing " + missingArt + ")");
+		check(manifest.size() == 77 && missingArt.isEmpty(), "77 manifest sprites, each with 3 staged PNGs (missing " + missingArt + ")");
 		long partials = 0;
 		for (String stage : List.of("exposed", "weathered", "oxidized")) {
 			for (String part : List.of("steam_engine/gauge", "steam_engine/gauge_dial", "portable_fluid_interface/block_top",
@@ -96,6 +97,8 @@ public class CreativeOxidationTest {
 		check(build("createdeco:copper_bars", Blocks.IRON_BARS), "createdeco:copper_bars: properties");
 		check(build("create:copper_door", Blocks.OAK_DOOR), "create:copper_door: properties");
 		check(build("design_decor:copper_light", Blocks.IRON_BARS), "design_decor:copper_light: properties");
+		check(build("design_decor:copper_catwalk", Blocks.IRON_BARS), "design_decor:copper_catwalk (R27): properties");
+		check(!build("design_decor:copper_boiler_large", Blocks.IRON_BARS), "design_decor:copper_boiler_large (no 2.2b counterpart, R44): no properties");
 		check(!build("design_decor:copper_screw", Blocks.IRON_BARS), "design_decor:copper_screw (no fitting art): no properties");
 
 		OxidationTargets.beginBuild("create:fluid_pipe");
@@ -124,6 +127,45 @@ public class CreativeOxidationTest {
 		check(OxidationRules.runOwnRandomTick(true, false), "a block that ticks by itself keeps its own randomTick");
 		check(!OxidationRules.runOwnRandomTick(false, false), "a block that ticks only to age: own randomTick (tick()) skipped");
 		check(!OxidationRules.runOwnRandomTick(true, true), "state just aged: own randomTick skipped");
+
+		// copper cauldron (blocks/new #16, R69)
+		int[] capacity = {3, 3, 2, 1};
+		boolean fits = true;
+		for (OxidationStage stage : OxidationStage.values()) {
+			fits &= OxidationRules.cauldronCapacity(stage, false) == capacity[stage.ordinal()] && OxidationRules.cauldronCapacity(stage, true) == 3
+					&& OxidationRules.cauldronLeakChance(stage, true) == 0 && (OxidationRules.cauldronLeakChance(stage, false) > 0) == (capacity[stage.ordinal()] < 3);
+		}
+		check(fits, "cauldron holds 3, 3, 2, 1 levels, waxed 3; only unwaxed weathered and oxidized ones leak");
+		check(Math.abs(OxidationRules.cauldronLeakChance(OxidationStage.WEATHERED, false) - 0.2276) < 0.0005
+				&& Math.abs(OxidationRules.cauldronLeakChance(OxidationStage.OXIDIZED, false) - 0.5689) < 0.0005, "leak chance per random tick 0.228 and 0.569");
+		((net.minecraft.core.MappedRegistry<?>) (Object) net.minecraft.core.Registry.BLOCK).unfreeze();
+		var cauldron = new com.SaintAlfonzo.creativeoxidation.cauldron.CopperCauldronBlock(
+				net.minecraft.world.level.block.state.BlockBehaviour.Properties.of(net.minecraft.world.level.material.Material.METAL));
+		var water = com.SaintAlfonzo.creativeoxidation.cauldron.CopperCauldronBlock.Content.WATER;
+		var lava = com.SaintAlfonzo.creativeoxidation.cauldron.CopperCauldronBlock.Content.LAVA;
+		var level = com.SaintAlfonzo.creativeoxidation.cauldron.CopperCauldronBlock.LEVEL;
+		var old = cauldron.defaultBlockState().setValue(OxidationProperties.STAGE, OxidationStage.OXIDIZED).setValue(OxidationProperties.WAXED, false);
+		check(cauldron.with(old, water, 3).getValue(level) == 1 && cauldron.with(old, lava, 3).getValue(level) == 3, "oxidized: a water bucket leaves 1 level, lava 3");
+		check(cauldron.takes(old, water) && !cauldron.takes(cauldron.with(old, water, 1), water) && !cauldron.takes(cauldron.with(old, lava, 3), water),
+				"takes water empty, not at its capacity nor over lava");
+		check(cauldron.isRandomlyTicking(cauldron.with(old, water, 1)) && !cauldron.isRandomlyTicking(old) && !cauldron.isRandomlyTicking(cauldron.with(old, lava, 3)),
+				"random ticks only with water to lose");
+
+		// sprays (mod-integration #226)
+		var wax = com.SaintAlfonzo.creativeoxidation.spray.Treatment.WAX;
+		var age = com.SaintAlfonzo.creativeoxidation.spray.Treatment.OXIDIZE;
+		check(wax.nextPaths("tall_ec_exposed_copper_door").equals(List.of("tall_ec_waxed_exposed_copper_door"))
+				&& wax.nextPaths("chipped_copper_anvil").equals(List.of("waxed_chipped_copper_anvil")) && wax.nextPaths("waxed_copper_door").isEmpty(),
+				"coating: names of the waxed block");
+		check(age.nextPaths("tall_ec_weathered_copper_door").equals(List.of("tall_ec_oxidized_copper_door"))
+				&& age.nextPaths("chipped_copper_anvil").contains("chipped_exposed_copper_anvil") && age.nextPaths("copper_fence").contains("exposed_copper_fence")
+				&& age.nextPaths("oxidized_copper_fence").isEmpty() && age.nextPaths("waxed_copper_fence").isEmpty(), "oxidizer: names of the next stage");
+		check(wax.treatItem(new ItemStack(Items.COPPER_BLOCK)).is(Items.WAXED_COPPER_BLOCK) && age.treatItem(new ItemStack(Items.COPPER_BLOCK)).is(Items.EXPOSED_COPPER)
+				&& age.treatItem(new ItemStack(Items.OXIDIZED_COPPER)).isEmpty() && age.treatItem(new ItemStack(Items.WAXED_COPPER_BLOCK)).isEmpty()
+				&& wax.treatItem(new ItemStack(Items.IRON_BLOCK)).isEmpty(), "sprays on vanilla copper items");
+		check(wax.applies(Blocks.CUT_COPPER_STAIRS.defaultBlockState()) && age.applies(Blocks.WEATHERED_COPPER.defaultBlockState())
+				&& !age.applies(Blocks.OXIDIZED_COPPER.defaultBlockState()) && !wax.applies(Blocks.WAXED_COPPER_BLOCK.defaultBlockState())
+				&& !age.applies(Blocks.COPPER_ORE.defaultBlockState()) && !wax.applies(Blocks.COPPER_ORE.defaultBlockState()), "sprays: which blocks they change");
 
 		// chances
 		check(OxidationRules.attemptChance(0.0) == 0.0, "speedFactor 0: no attempts");
@@ -167,18 +209,23 @@ public class CreativeOxidationTest {
 		check(parsed.item() == Items.IRON_BARS && parsed.stage() == OxidationStage.EXPOSED && !parsed.waxed(), "JSON round trip");
 		check(net.minecraft.world.item.crafting.Ingredient.of(Items.IRON_BARS).test(exposedStack), "a plain item ingredient still takes a staged item (R15)");
 
-		// P3 drops, placer items, display name
-		check(OxidationRules.dropKeepsStage(true, false, OxidationStage.WEATHERED) && OxidationRules.dropKeepsStage(true, true, OxidationStage.UNAFFECTED),
-				"keepStageOnBreak on: staged or waxed drops keep the stage");
-		check(!OxidationRules.dropKeepsStage(false, true, OxidationStage.OXIDIZED), "keepStageOnBreak off: drops plain");
-		check(!OxidationRules.dropKeepsStage(true, false, OxidationStage.UNAFFECTED), "plain block: nothing written");
-		check(OxidationTargets.isTargetItem("create:fluid_pipe", "create:fluid_pipe"), "fluid pipe item takes the stage");
-		check(OxidationTargets.isTargetItem("createdeco:copper_coinstack", null), "coin stack item (not a BlockItem) takes the stage");
-		check(!OxidationTargets.isTargetItem("minecraft:copper_ingot", null) && !OxidationTargets.isTargetItem("create:andesite_casing", "create:andesite_casing"),
-				"other drops stay plain");
-		check("createdeco:copper_coinstack_block".equals(OxidationTargets.placedBlockOf("createdeco:copper_coinstack"))
-				&& OxidationTargets.placedBlockOf("create:fluid_pipe") == null, "placer item map");
-		check(OxidationTargets.isTarget(OxidationTargets.PLACER_ITEMS.get("createdeco:copper_coinstack")), "placer item places a target");
+		// P3 drops (R51), display name
+		OxidationItemData.StoredState waxedWeathered = new OxidationItemData.StoredState(OxidationStage.WEATHERED, true);
+		check(OxidationItemData.kept(OxidationConfig.Keeps.NOTHING, waxedWeathered).isPlain(), "NOTHING: a plain item");
+		check(OxidationItemData.kept(OxidationConfig.Keeps.STAGE, waxedWeathered).equals(new OxidationItemData.StoredState(OxidationStage.WEATHERED, false))
+				&& OxidationItemData.kept(OxidationConfig.Keeps.STAGE, new OxidationItemData.StoredState(OxidationStage.UNAFFECTED, true)).isPlain(),
+				"STAGE: the stage without wax; a waxed clean block drops the plain item");
+		check(OxidationItemData.kept(OxidationConfig.Keeps.STAGE_AND_WAX, waxedWeathered).equals(waxedWeathered), "STAGE_AND_WAX: both");
+		check(OxidationConfig.breakKeeps() == OxidationConfig.Keeps.STAGE && OxidationConfig.silkTouchKeeps() == OxidationConfig.Keeps.STAGE_AND_WAX
+				&& OxidationConfig.waterAging() && OxidationConfig.jei() == OxidationConfig.JeiItems.UNWAXED && !OxidationConfig.creativeTab(),
+				"defaults of R51");
+		check(OxidationRules.agedLight(15, OxidationStage.UNAFFECTED) == 15 && OxidationRules.agedLight(15, OxidationStage.EXPOSED) == 12
+				&& OxidationRules.agedLight(15, OxidationStage.WEATHERED) == 8 && OxidationRules.agedLight(15, OxidationStage.OXIDIZED) == 4,
+				"aged lamp light 15 -> 15, 12, 8, 4 as the copper bulb (R22)");
+		check(OxidationRules.agedLight(0, OxidationStage.OXIDIZED) == 0 && OxidationRules.agedLight(10, OxidationStage.WEATHERED) == 5,
+				"aged lamp light: unlit stays 0, other levels scale by bulb step");
+		check(OxidationTargets.isTarget("create:fluid_pipe") && !OxidationTargets.isTarget("create:andesite_casing"), "fluid pipe ages, andesite casing does not");
+		check(OxidationTargets.ORDERED_BLOCK_IDS.stream().noneMatch(id -> id.contains("coin")), "coins and coinstacks do not age (R50)");
 		net.minecraft.network.chat.Component base = net.minecraft.network.chat.Component.literal("Fluid Pipe");
 		net.minecraft.network.chat.Component named = OxidationItemData.displayName(weatheredWaxed, base);
 		check(named.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tc
@@ -234,6 +281,39 @@ public class CreativeOxidationTest {
 				&& "exposed".equals(interp.apply(exposedStack, ctxIng))
 				&& "waxed_unaffected".equals(interp.apply(OxidationItemData.staged(plain, OxidationStage.UNAFFECTED, true), ctxIng)),
 				"JEI subtype: none for plain, stage and wax for the 7 variants");
+
+		// P8c: WTHIT line
+		boolean wthitKeys = lang.containsKey("creativeoxidation.wthit.label");
+		for (OxidationStage st : OxidationStage.values()) for (boolean w : new boolean[]{false, true}) {
+			String key = com.SaintAlfonzo.creativeoxidation.compat.wthit.OxidationWthit.lineKey(new OxidationItemData.StoredState(st, w));
+			if (st == OxidationStage.UNAFFECTED && !w ? key != null : !lang.containsKey(key)) wthitKeys = false;
+		}
+		check(wthitKeys, "WTHIT: no line on a plain block, every other state's text is in en_us.json");
+
+		// P5 B3: quads with the same sprite, UVs and stage share one entry, and the cache stays bounded
+		var cache = new com.SaintAlfonzo.creativeoxidation.client.QuadUvCache<String>(100);
+		Object sprite = new Object(), otherSprite = new Object();
+		int[] made = {0};
+		for (int i = 0; i < 1000; i++) {
+			cache.get(new com.SaintAlfonzo.creativeoxidation.client.QuadUvCache.Key(sprite, OxidationStage.EXPOSED, new int[]{1, 2, 3, 4, 5, 6, 7, 8}), () -> "v" + made[0]++);
+		}
+		check(made[0] == 1 && cache.size() == 1, "quad cache: 1000 rebuilt quads with equal UVs make one entry");
+		cache.get(new com.SaintAlfonzo.creativeoxidation.client.QuadUvCache.Key(sprite, OxidationStage.OXIDIZED, new int[]{1, 2, 3, 4, 5, 6, 7, 8}), () -> "v" + made[0]++);
+		cache.get(new com.SaintAlfonzo.creativeoxidation.client.QuadUvCache.Key(otherSprite, OxidationStage.EXPOSED, new int[]{1, 2, 3, 4, 5, 6, 7, 8}), () -> "v" + made[0]++);
+		check(made[0] == 3, "quad cache: another stage or sprite is its own entry");
+		int largest = 0;
+		for (int i = 0; i < 5000; i++) {
+			cache.get(new com.SaintAlfonzo.creativeoxidation.client.QuadUvCache.Key(sprite, OxidationStage.EXPOSED, new int[]{i, 0, 0, 0, 0, 0, 0, 0}), () -> "x");
+			largest = Math.max(largest, cache.size());
+		}
+		check(largest <= 100, "quad cache: never over its limit (" + largest + ")");
+
+		// P5 B4: a remembered stage is only restored at the same place
+		var here = new net.minecraft.core.BlockPos(1, 2, 3);
+		var pending = new ConversionStage.Pending(net.minecraft.world.level.Level.OVERWORLD, here, new OxidationItemData.StoredState(OxidationStage.WEATHERED, true));
+		check(pending.matches(net.minecraft.world.level.Level.OVERWORLD, new net.minecraft.core.BlockPos(1, 2, 3))
+				&& !pending.matches(net.minecraft.world.level.Level.NETHER, here)
+				&& !pending.matches(net.minecraft.world.level.Level.OVERWORLD, here.above()), "pipe swap: stage restored only at the same block and dimension");
 
 		System.out.println(fails == 0 ? "ALL " + checks + " OK" : fails + " FAILED of " + checks);
 		System.exit(fails == 0 ? 0 : 1);

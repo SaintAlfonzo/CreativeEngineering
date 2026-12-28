@@ -94,10 +94,6 @@
       "required": false
     },
     {
-      "id": "createdeco:copper_coinstack_block",
-      "required": false
-    },
-    {
       "id": "createdeco:copper_hull",
       "required": false
     },
@@ -130,12 +126,29 @@
       "required": false
     },
     {
+      "id": "design_decor:copper_boiler",
+      "required": false
+    },
+    {
+      "id": "design_decor:copper_bolt",
+      "required": false
+    },
+    {
+      "id": "design_decor:copper_catwalk",
+      "required": false
+    },
+    {
+      "id": "design_decor:copper_floodlight",
+      "required": false
+    },
+    {
       "id": "design_decor:copper_large_chain",
       "required": false
     },
     {
       "id": "design_decor:copper_light",
       "required": false
-    }
+    },
+    "creativeoxidation:copper_cauldron"
   ]
 }

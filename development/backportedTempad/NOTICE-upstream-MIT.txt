@@ -10,7 +10,7 @@ helpers). Our own work and our changes are GPLv3; the upstream MIT notice below 
 
 This jar contains no upstream resources: no textures, models, blockstates, lang, sounds or shader .json files (All
 Rights Reserved under the licence below), and no upstream data files. Art and data are read at runtime, in memory,
-from the unmodified upstream jar, which must be present in <game dir>/tempad_upstream/:
+from the unmodified upstream jar, which must be present in <game dir>/upstream/:
   tempad-1.21.1-3.0.4-all.jar  (https://modrinth.com/mod/tempad, version 3.0.4 for NeoForge 1.21.1,
                                 https://cdn.modrinth.com/data/gKNwt7xu/versions/T26aJH7E/tempad-1.21.1-3.0.4-all.jar)
 

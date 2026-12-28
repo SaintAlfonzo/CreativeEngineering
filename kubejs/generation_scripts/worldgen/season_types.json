@@ -1,6 +1,6 @@
 {
   "_readme": [
-    "Season types per biome, for Serene Seasons in the overworld. Read by kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js,",
+    "Season types per biome, for Serene Seasons in the overworld. Read by kubejs/data/creativeatmosphere/kubejs/sereneseasons/seasontags.js,",
     "which fills the biome tags creativeworldgen:seasons/<type>; patcherMod seasons/SeasonTypes reads the tags.",
     "Edit, then /reload (tags). Reference: feature_writeup/weather.md; per-biome result:",
     "feature_writeup/weather_by_biome.md (python3 tools/gen_weather_table.py reads this file too).",
@@ -14,7 +14,7 @@
     "  tropical   Serene Seasons' wet/dry cycle, rain in every season but Mid Dry (Late Summer + Early Autumn).",
     "             Jungles, swamps, warm and lukewarm oceans.",
     "  temperate  Serene Seasons' temperate seasons (cools by up to 0.8 in winter), also above 0.8 where the mod",
-    "             would make the biome tropical. Used for oceans and for temperate_highlands.",
+    "             would make the biome tropical. Used for oceans, temperate_highlands and the land biomes with a base temperature of 0.4 to 0.8 (CS-104).",
     "  cold       temperate seasons (cools by up to 0.8 in winter), but snows exactly Late Autumn to Early Spring and",
     "             rains the rest of the year. Taiga, windswept, highland and cold-ocean biomes.",
     "  permanent_spring / permanent_summer / permanent_autumn / permanent_winter",
@@ -24,6 +24,10 @@
     "             Spring / Late Autumn, which falls in the world's winter, and rain the rest of the year.",
     "  adaptive   rivers and beaches: each column takes the type and temperature of the nearest land biome",
     "             (CEConfig [seasons] adaptiveRadius), so a river is arid in a desert and tropical in a jungle.",
+    "  fungal     mushroom biomes and Terralith Mirage Isles (seasons #4, DF38): one season all year, no rain, thunder or snow, no seasonal grass tint,",
+    "             a purple mycelium sky tint (Calendar config [seasons] fungalSkyColor, fungalSkyTint), their own crop",
+    "             column (crops.md 2.12.1). HUD: 'Fungal' with a mushroom icon, counting days through the year. Kept",
+    "             apart from the other types (a fungal biome is in no other list; other mods see it untyped).",
     "",
     "Any listed biome has seasons even if Serene Seasons' blacklist names it (the oceans are on it).",
     "Oceans get seasonal weather (rain/snow) but only frozen-listed oceans freeze over; the rest keep vanilla ice (none).",
@@ -32,12 +36,9 @@
     "Only one list per biome; the order of precedence in code is arid, frozen, permanent_winter, permanent_spring,",
     "permanent_summer, permanent_autumn, dry, tropical, cold, temperate.",
     "",
-    "snow_seasons: biome -> the sub-seasons it may snow in; any other sub-season it rains instead, however cold",
-    "Serene Seasons makes it. Names: early_spring ... late_winter, or a whole season (spring, summer, autumn,",
-    "winter). [] = never snows. Biomes not listed snow whenever they are cold enough. Frozen and permanent",
-    "biomes ignore it (their type decides). Applies below the snow line, CEConfig [seasons] snowLineY (320, build",
-    "height): below it height alone never turns rain into snow; at and above it temperate and cold biomes always",
-    "snow. Filled into the tags creativeworldgen:snow/no_<sub_season> by seasontags.js."
+    "Rain or snow is Creative Atmosphere's (CS-197, [temperature.precipitation]): one answer from the season type, time of",
+    "day, season gradient and day fluctuation, always snow from the climate's fixed snowline up. The per-biome snow_seasons",
+    "list and its creativeatmosphere:snow/no_<sub_season> tags were dropped 2026-12-13 (owner)."
   ],
   "arid": [
     "minecraft:badlands",
@@ -73,7 +74,6 @@
     "terralith:frozen_cliffs",
     "terralith:glacial_chasm",
     "terralith:gravel_desert",
-    "terralith:ice_marsh",
     "terralith:rocky_mountains",
     "terralith:rocky_shrubland",
     "terralith:scarlet_mountains",
@@ -118,9 +118,33 @@
     "terralith:volcanic_peaks"
   ],
   "temperate": [
-    "minecraft:ocean",
+    "minecraft:birch_forest",
+    "minecraft:dark_forest",
     "minecraft:deep_ocean",
-    "terralith:temperate_highlands"
+    "minecraft:flower_forest",
+    "minecraft:forest",
+    "minecraft:meadow",
+    "minecraft:ocean",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "terralith:alpha_islands",
+    "terralith:basalt_cliffs",
+    "terralith:blooming_plateau",
+    "terralith:blooming_valley",
+    "terralith:granite_cliffs",
+    "terralith:lavender_forest",
+    "terralith:lavender_valley",
+    "terralith:lush_valley",
+    "terralith:moonlight_grove",
+    "terralith:moonlight_valley",
+    "terralith:sakura_grove",
+    "terralith:sakura_valley",
+    "terralith:skylands",
+    "terralith:stony_spires",
+    "terralith:temperate_highlands",
+    "terralith:valley_clearing",
+    "terralith:white_cliffs"
   ],
   "cold": [
     "minecraft:cold_ocean",
@@ -138,6 +162,8 @@
     "terralith:forested_highlands",
     "terralith:haze_mountain",
     "terralith:highlands",
+    "terralith:ice_marsh",
+    "terralith:mountain_steppe",
     "terralith:shield",
     "terralith:shield_clearing",
     "terralith:steppe",
@@ -167,33 +193,8 @@
     "terralith:warm_river",
     "terralith:gravel_beach"
   ],
-  "snow_seasons": {
-    "minecraft:ocean": [
-      "winter"
-    ],
-    "minecraft:deep_ocean": [
-      "winter"
-    ],
-    "minecraft:meadow": [
-      "winter"
-    ],
-    "terralith:basalt_cliffs": [
-      "winter"
-    ],
-    "terralith:blooming_plateau": [
-      "winter"
-    ],
-    "terralith:granite_cliffs": [
-      "winter"
-    ],
-    "terralith:lush_valley": [
-      "winter"
-    ],
-    "terralith:valley_clearing": [
-      "winter"
-    ],
-    "terralith:white_cliffs": [
-      "winter"
-    ]
-  }
+  "fungal": [
+    "minecraft:mushroom_fields",
+    "terralith:mirage_isles"
+  ]
 }

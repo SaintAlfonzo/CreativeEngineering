@@ -3,9 +3,12 @@
 pace 2
 
 ## W1R-00 | setup: W1 logs joined (boot 1 to the OOM, boot 2, this boot) for the earth-fill judges
+@family server/setup
 shell cat $INST/perf/runs/r1103w/w/w1_boot1_full.log $INST/perf/runs/r1103w/w/srvlogs/bootW1.log logs/latest.log > ../w1_all.log; echo "earth-fill lines: $(grep -c "\[earth-fill\]" ../w1_all.log)"
 
 ## SQ-EFB-01 | probe: /zq under at spawn prints full lines; earth-fill log has lines (log = ALL)
+@family server/blocks/worldgen
+@feature structure_tuning
 bootexpect \[earth-fill\]
 > zq under {S1} {S3} 4 -
 waitlog \[zq\] (under: \d+ starts|error) 120
@@ -16,6 +19,8 @@ shell echo "earth-fill lines: $(grep -c "\[earth-fill\]" ../w1_all.log || true)"
 look the under lines carry every field (pieces, cols, air-below, water-below, base water, base earth, ring, foreign); 0 starts at an ocean spawn is a pass for the probe, rerun on a square tile (SQ-EFB-02) if so
 
 ## SQ-EFB-02 | air: plains square, kept starts over6 0
+@family server/blocks/worldgen
+@feature structure_tuning
 > forceload add {PL1-400} {PL3-400} {PL1-192} {PL3-192}
 sleep 10
 > zq under {PL1-312} {PL3-312} 6 -
@@ -116,6 +121,8 @@ shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --
 look no village house standing on air (client tour: chunks in the over6 list)
 
 ## SQ-EFB-03 | air, mounds: highlands square
+@family server/blocks/worldgen
+@feature structure_tuning
 > forceload add {HI1-400} {HI3-400} {HI1-192} {HI3-192}
 sleep 10
 > zq under {HI1-312} {HI3-312} 6 -
@@ -217,6 +224,8 @@ shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --
 look mound starts within the limit kept with air-below 0; over the limit CANCELLED (log summary "cancel mound"); two mound starts from the side are a client look
 
 ## SQ-EFB-08 | earth, desert: foreign none; Philip ruins placed twice on sand; no grass on sand
+@family server/blocks/worldgen
+@feature structure_tuning
 > forceload add {DE1+80} {DE3-20} {DE1+140} {DE3+20}
 sleep 10
 > execute positioned {DE1+100} 80 {DE3} run place structure philipsruins:ancient_ruins
@@ -284,6 +293,8 @@ shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks wge 'minecraf
 look grass plants next to sand (the --near count) should be 0 or at the desert edge only; base earth sand / sandstone
 
 ## SQ-EFB-04 | air, earthless pieces: jungle square, then pyramid / igloo / jungle / camp / ruin over every square
+@family server/blocks/worldgen
+@feature structure_tuning
 > forceload add {JU1-300} {JU3-300} {JU1-88} {JU3-88}
 sleep 10
 > zq under {JU1-208} {JU3-208} 6 -
@@ -343,6 +354,8 @@ shell python3 -I $INST/tools/scratch_query/efb_judge.py log ../w1_all.log --id '
 look a camp or ruin more than 6 over air has a CANCELLED line, not a world entry; tents and plinths on the ground (LOOK one camp, one ruin, client)
 
 ## SQ-EFB-05 | water, lakes: river square at maxWaterSurplus 0.5
+@family server/blocks/worldgen
+@feature structure_tuning
 shell grep -n 'maxWaterSurplus' config/creativeworldgen-common.toml | grep -q '= 0.5' && echo 'maxWaterSurplus 0.5'
 > forceload add {RV1-300} {RV3-300} {RV1-88} {RV3-88}
 sleep 10
@@ -404,6 +417,8 @@ shell grep -a '\[earth-fill\]' ../w1_all.log | grep -v predicted | grep -- 'foot
 look every "too wet" start has no probe line; kept footprints at most 60:40 water:ground; record how many kept starts sit between 50:50 and 60:40
 
 ## SQ-EFB-06 | water, coast: villages, no floor in the water, pruned houses gone
+@family server/blocks/worldgen
+@feature structure_tuning
 > forceload add {CO1-300} {CO3-300} {CO1-88} {CO3-88}
 sleep 10
 > zq under {CO1-208} {CO3-208} 6 -
@@ -464,6 +479,8 @@ waitlog Saved the game 300
 shell python3 -I $INST/tools/scratch_query/efb_judge.py gone wge ../w1_all.log --box {CO1-300} {CO3-300} {CO1+300} {CO3+300} --id village
 
 ## SQ-EFB-07 | water kept on purpose: swamp + mangrove stilts, placed ponds and fisherman house
+@family server/blocks/worldgen
+@feature structure_tuning
 > forceload add {SW1-300} {SW3-300} {SW1-88} {SW3-88}
 sleep 10
 > zq under {SW1-208} {SW3-208} 6 -
@@ -588,6 +605,8 @@ shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --
 look huts and towers stand on stilts with water under them, not earth; ponds full, rim intact (client look at the HI +100..+220 x positions)
 
 ## SQ-EFB-09 | earth, other grounds: snowy plains, badlands village, volcanic peaks
+@family server/blocks/worldgen
+@feature structure_tuning
 > forceload add {SN1-300} {SN3-300} {SN1-88} {SN3-88}
 sleep 10
 > zq under {SN1-208} {SN3-208} 6 -
@@ -756,6 +775,8 @@ shell grep '\[zq\] under ' logs/latest.log | grep -E 'base earth: [^|]*(terracot
 look badlands bases terracotta / red sand, volcanic stone or basalt family, snowy snow or dirt under snow per ring (ground_match/exempt is empty today)
 
 ## SQ-EFB-21 | sand base counted: desert oasis + badlands village lines include the sandstone / terracotta floor
+@family server/blocks/worldgen
+@feature structure_tuning
 > forceload add {OA1-300} {OA3-300} {OA1-88} {OA3-88}
 sleep 10
 > zq under {OA1-208} {OA3-208} 6 -
@@ -815,6 +836,8 @@ shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --
 look a T&T badlands village logs hundreds of earth (size medium or larger), not 0 to 16; a house over a river or cliff logs over water / air and is pruned or the start cancelled
 
 ## SQ-EFB-10 | earth, the beard band: fill under 3 kept villages (plains, river, desert)
+@family server/blocks/worldgen
+@feature structure_tuning
 > forceload add {PL1-400} {PL3-400} {PL1-192} {PL3-192}
 sleep 10
 > zq under {PL1-312} {PL3-312} 6 village
@@ -986,10 +1009,14 @@ sleep 10
 look plains fill dirt / grass, desert fill sand / sandstone, little bare stone; the river village (RV square lines in SQ-EFB-05) and one desert village edge from below sea level are a client look
 
 ## SQ-EFB-11 | log vs world: probe columns against each start's earth-fill line
+@family server/load/worldgen
+@feature structure_tuning
 shell python3 -I $INST/tools/scratch_query/efb_judge.py vslog ../w1_all.log
 look at least 20 pairs; copy the table into the run doc
 
 ## SQ-EFB-12 | cancelled really gone; census counts EARTH_FILL rejects
+@family server/worldgen/structures
+@feature structure_tuning
 > save-all flush
 waitlog Saved the game 300
 shell python3 -I $INST/tools/scratch_query/efb_judge.py gone wge ../w1_all.log
@@ -1000,11 +1027,15 @@ shell python3 -c "import json,collections; d=json.load(open('$INST/perf/runs/r11
 look the miss reasons include the earth-fill rejects (name of the reason in the census json)
 
 ## SQ-EFB-13 | pruned pieces gone (village and wet only)
+@family server/load/worldgen
+@feature structure_tuning
 shell python3 -I $INST/tools/scratch_query/efb_judge.py gone wge ../w1_all.log | grep -iE "pruned|contradictions|gone:"
 shell grep -a 'pruned [0-9]* of' ../w1_all.log | grep -v predicted | sed 's/.*\[earth-fill\]//' | cut -c1-200 | head -10
 look one pruned village (client): no street ending in a beard blob or a half path into water (E8)
 
 ## SQ-WGE-03b | undead castle: none in highlands, cancels over air below 800, kept castles at limit 800
+@family server/load/worldgen
+@feature creative_worldgen
 bootexpect eugene:undead_castle at chunk .*over air after beard \(limit 800\).*\(limit 400\)
 shell python3 -I $INST/tools/scratch_query/efb_judge.py starts wge --id 'eugene:undead_castle' | tee ../castles.txt; ! grep -i 'highlands' ../castles.txt | grep -v 'not full'
 shell python3 -I $INST/tools/scratch_query/efb_judge.py log ../w1_all.log --id 'eugene:undead_castle'; grep -a 'eugene:undead_castle at chunk' ../w1_all.log | grep -v predicted | sed 's/.*\[earth-fill\]//' | cut -c1-260 | head -20
@@ -1013,10 +1044,14 @@ shell python3 -c "import json,re,sys; d=json.load(open('$INST/perf/runs/r1103w/w
 look no CANCELLED castle over air below 800; castle count per area about as before (EF-06: 3 found, 1 kept); a kept castle on a slope with no earth over 6+ air is a client look (ST-240)
 
 ## SQ-EFB-14 | undead castle placed blocks: over6 only where logged
+@family server/load/worldgen
+@feature structure_tuning
 shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --id undead_castle
 look each kept castle: over6 columns only where its line logged air (limit 800), max gap recorded; walls from the side is a client look
 
 ## SQ-EFB-15 | meta parts placed by a lake: over6 0, base water 0, foreign none
+@family server/blocks/worldgen
+@feature structure_tuning
 > forceload add {RV1+20} {RV3-60} {RV1+180} {RV3+60}
 sleep 10
 > execute positioned {RV1+60} 100 {RV3} run place structure creativeengineering:meta/farmers_camp
@@ -1030,6 +1065,8 @@ shell grep -a 'dropped [0-9]* of' ../w1_all.log | cut -c1-260 | tail -5
 look the place spots are by the river square centre: if /place says the position is invalid, pick a slope by hand; dropped parts not in the world
 
 ## SQ-EFB-19-CO | waterReach 2 world: census 20 at the coast square
+@family server/worldgen/structures
+@feature structure_tuning
 > celocate census 20 {CO1} {CO3}
 waitlog \[celocate\] census done 900
 shell mkdir -p $INST/perf/runs/r1103w/w && cp kubejs/exported/worldgen/locate_census.json $INST/perf/runs/r1103w/w/w1_census_co20.json && echo copied w1_census_co20
@@ -1038,6 +1075,8 @@ shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --
 # the comparison with waterReach 6 is in w_3_B.qb (SQ-EFB-19)
 
 ## SQ-PSW-02 | Nether: lost soul city in soul sand valley at y 5
+@family server/nether/worldgen
+@feature creative_worldgen
 > execute in minecraft:the_nether run locate structure philipsruins:lost_soul_city
 waitlog (nearest philipsruins:lost_soul_city.* is at|type "?philipsruins:lost_soul_city|philipsruins:lost_soul_city.*timed out|Could not find) 200
 capture NC nearest philipsruins:lost_soul_city.* is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -1049,6 +1088,8 @@ waitlog \[zq\] under: \d+ starts 120
 > execute in minecraft:the_nether run forceload remove {NC1-16} {NC3-16} {NC1+16} {NC3+16}
 
 ## SQ-PSW-02-b | Nether: philipsruins:lost_soul_dungeon
+@family server/nether/worldgen
+@feature creative_worldgen
 > execute in minecraft:the_nether run locate structure philipsruins:lost_soul_dungeon
 waitlog (nearest philipsruins:lost_soul_dungeon.* is at|type "?philipsruins:lost_soul_dungeon|philipsruins:lost_soul_dungeon.*timed out|Could not find) 200
 capture ND nearest philipsruins:lost_soul_dungeon.* is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -1060,6 +1101,8 @@ waitlog \[zq\] under: \d+ starts 120
 > execute in minecraft:the_nether run forceload remove {ND1-16} {ND3-16} {ND1+16} {ND3+16}
 
 ## SQ-PSW-02-c | Nether: philipsruins:rare_ruin
+@family server/nether/worldgen
+@feature creative_worldgen
 > execute in minecraft:the_nether run locate structure philipsruins:rare_ruin
 waitlog (nearest philipsruins:rare_ruin.* is at|type "?philipsruins:rare_ruin|philipsruins:rare_ruin.*timed out|Could not find) 200
 capture NR nearest philipsruins:rare_ruin.* is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -1071,6 +1114,8 @@ waitlog \[zq\] under: \d+ starts 120
 > execute in minecraft:the_nether run forceload remove {NR1-16} {NR3-16} {NR1+16} {NR3+16}
 
 ## SQ-PSW-02-d | Nether: philipsruins:start_nether_ruin
+@family server/nether/worldgen
+@feature creative_worldgen
 > execute in minecraft:the_nether run locate structure philipsruins:start_nether_ruin
 waitlog (nearest philipsruins:start_nether_ruin.* is at|type "?philipsruins:start_nether_ruin|philipsruins:start_nether_ruin.*timed out|Could not find) 200
 capture NS nearest philipsruins:start_nether_ruin.* is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -1082,6 +1127,8 @@ waitlog \[zq\] under: \d+ starts 120
 > execute in minecraft:the_nether run forceload remove {NS1-16} {NS3-16} {NS1+16} {NS3+16}
 
 ## SQ-PSW-02-y | Nether ruins: box y and biome
+@family server/nether/load
+@feature creative_worldgen
 shell grep '\[zq\] under philipsruins:' logs/latest.log | cut -c1-260
 look start boxes: city and dungeon bottoms near y 5 / y 12, rare ruin and blackstone ruin near y 33; biome (soul sand valley; crimson / warped; wastes / basalt deltas) and no lava flood: client tp to the captured NC / ND / NR / NS positions
 

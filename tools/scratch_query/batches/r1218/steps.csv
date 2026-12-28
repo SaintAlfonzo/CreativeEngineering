@@ -1,0 +1,59 @@
+plan,step,phase,file,section,group,ids,est_min
+server_1,1,server,tools/scratch_query/batches/r1201d/rows/CBP.qb,1,B,SQ-CBP-01,4
+server_1,2,server,tools/scratch_query/batches/r1201d/rows/PF.qb,6,C,SQ-PF-17,4
+server_1,3,server,tools/scratch_query/batches/r1201d/rows/CBO.qb,1,A,SQ-CBO-17,4
+server_1,4,server,tools/scratch_query/batches/r1205/S2_nests_golden.qb,1,A,SQ-NE-08,4
+server_1,5,server,tools/scratch_query/batches/r1201d/rows/CBB.qb,1,A,SQ-CBB-03,4
+server_1,6,server,tools/scratch_query/batches/r1205/S2_fungi_food.qb,1,A,SQ-FGD-20,4
+server_1,7,server,tools/scratch_query/batches/r1218a/server.qb,1,A,SQ-ATM-51,4
+server_1,8,server,tools/scratch_query/batches/r1217/run2_server.qb,2,A,SQ-ATM-28,4
+server_1,9,server,tools/scratch_query/batches/r1205/S2_vinery_b.qb,1,A,SQ-VB-51,5
+server_1,10,server,tools/scratch_query/batches/r1205/C2_oven.qb,2,A,SQ-OV-02,5
+server_1,11,server,tools/scratch_query/batches/r1221a/server.qb,4,A,SQ-VH-35,5
+server_1,12,server,tools/scratch_query/batches/r1205/C2_display.qb,1,A,SQ-DDP-08,5
+server_1,13,server,tools/scratch_query/batches/r1206cs/snow.qb,3,A,BR-100,5
+server_1,14,server,tools/scratch_query/batches/r1218/pets.qb,1,A,PETS-05,5
+server_1,15,server,tools/scratch_query/batches/r1218/scratchpad1214.qb,1,A,VBV-05,5
+server_1,16,server,tools/scratch_query/batches/r1206cs/csw.qb,4,B,CSW-03 CSW-39,5
+server_1,17,server,tools/scratch_query/batches/r1211/csw_new.qb,2,A,CSW-76 CSW-96 CSW-97,5
+server_1,18,server,tools/scratch_query/batches/r1212fbb/server.qb,1,A,FBB-21,6
+server_1,19,server,tools/scratch_query/batches/r1215p/pets1.qb,1,A,SQ-PET-01,6
+server_1,20,server,tools/scratch_query/batches/r1215p/pets2.qb,1,A,SQ-PET-10,6
+server_1,21,server,tools/scratch_query/batches/r1216b/bugs.qb,1,A,SQ-MCA-10,6
+server_1,22,server,tools/scratch_query/batches/r1216m/small2.qb,1,A,SQ-VH-22,6
+server_1,23,server,tools/scratch_query/batches/r1218/compat_build.qb,2,A,SQ-CMP-72,6
+server_2,1,server,tools/scratch_query/batches/r1218/misc_build.qb,1,A,MT-66,6
+server_2,2,server,tools/scratch_query/batches/r1201d/rows/FTH.qb,7,B,SQ-FTH-35,6
+server_2,3,server,tools/scratch_query/batches/r1201d/rows/SRM.qb,1,A,SQ-SRM-05,6
+server_2,4,server,tools/scratch_query/batches/r1212L/creative_compat.qb,1,A,CMP-55,6
+server_2,5,server,tools/scratch_query/batches/r1220a/server.qb,1,A,SQ-PET-60 SQ-PET-61,6
+server_2,6,server,tools/scratch_query/batches/r1211/blockcut.qb,1,W,PF-43,6
+server_2,7,server,tools/scratch_query/batches/r1216p/whiskers.qb,1,A,SQ-PET-51 SQ-PET-50,6
+server_2,8,server,tools/scratch_query/batches/r1205/C2_nests.qb,1,A,SQ-NE-01,7
+server_2,9,server,tools/scratch_query/batches/r1215p/pets4.qb,1,A,SQ-PET-40 SQ-PET-44,7
+server_2,10,server,tools/scratch_query/batches/r1218/misc_build.qb,2,A,VBV-06 VBV-07,7
+server_2,11,server,tools/scratch_query/batches/r1206cs/snow.qb,1,A,BR-103 SRM-05 BR-104 BR-99,7
+server_2,12,server,tools/scratch_query/batches/r1211/crops.qb,1,B,CR-112 CR-118 CR-117 WE-37,7
+server_2,13,server,tools/scratch_query/batches/r1205/S1_respite.qb,1,A,SQ-RSP-21,8
+server_2,14,server,tools/scratch_query/batches/r1218/compat_build.qb,1,A,SQ-PET-79 SQ-PET-80 SQ-PET-81,8
+server_2,15,server,tools/scratch_query/batches/r1206cs/csw.qb,1,A,CSW-17 CSW-11 CSW-27 CSW-26 CSW-21,10
+server_2,16,server,tools/scratch_query/batches/r1211/csw_new.qb,1,A,CSW-81 CSW-86 CSW-92 CSW-93 CSW-87 CSW-73 CSW-85 CSW-78 CSW-88,10
+server_2,17,server,tools/scratch_query/batches/r1218/atmosphere_build.qb,1,A,SQ-ATM-67 SQ-ATM-68 SQ-ATM-69 SQ-ATM-70,10
+server_2,18,server,tools/scratch_query/batches/r1215p/pets3.qb,1,A,SQ-PET-20 SQ-PET-27 SQ-PET-28 SQ-PET-29 SQ-PET-30 SQ-PET-32,13
+server_2,19,server,tools/scratch_query/batches/r1218/atmosphere_misc.qb,1,A,LOOT-15 LOOT-16 SRM-39,13
+server_2,20,server,tools/scratch_query/batches/r1218/dated.qb,1,A,EF-35 EF-37 EF-42,19
+server_2,21,server,tools/scratch_query/batches/r1218/atmosphere.qb,2,B,CSW-237 CSW-238,44
+server_2,22,server,tools/scratch_query/batches/r1218/atmosphere.qb,1,A,CSW-217 CSW-225 CSW-226 CSW-227 CSW-228 CSW-229 CSW-230 CSW-231 CSW-235,49
+worldgen,1,worldgen,tools/scratch_query/batches/r1201d/rows/EFB.qb,1,N,SQ-EFB-00,5
+worldgen,2,worldgen,tools/scratch_query/batches/r1206cs/csw.qb,2,B,CSW-29,5
+worldgen,3,worldgen,tools/scratch_query/batches/r1217/server_b.qb,1,B,SQ-FTH-36,6
+worldgen,4,worldgen,tools/scratch_query/batches/r1206cs/csw.qb,6,B,CSW-55 CSW-54,6
+worldgen,5,worldgen,tools/scratch_query/batches/r1211/csw_new.qb,3,B,CSW-98 CSW-94 CSW-82,7
+worldgen,6,worldgen,tools/scratch_query/batches/r1212fbb/server.qb,4,B,FBB-40,8
+worldgen,7,worldgen,tools/scratch_query/batches/r1201d/rows/EFB.qb,1,B,SQ-EFB-01 SQ-EFB-11,10
+worldgen,8,worldgen,tools/scratch_query/batches/r1206cs/snow.qb,2,B,SRM-40,17
+worldgen,9,worldgen,tools/scratch_query/batches/r1206cs/csw.qb,5,B,CSW-24 CSW-28 CSW-22 CSW-02 CSW-43,30
+worldgen,10,worldgen,tools/scratch_query/batches/r1218/atmosphere.qb,3,B,CSW-240 CSW-242,39
+worldgen,11,worldgen,tools/scratch_query/batches/r1218/atmosphere_misc.qb,2,B,CWG-17 FBB-39,39
+long,1,long,tools/scratch_query/batches/r1212L/ST.qb,1,B,ST-240,22
+long,2,long,tools/scratch_query/batches/r1201d/rows/EFB.qb,1,B,SQ-EFB-05 SQ-EFB-03 SQ-EFB-04,27

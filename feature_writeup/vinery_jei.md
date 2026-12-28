@@ -6,14 +6,6 @@ file is kept as history; VJ-01 to VJ-10 can no longer run.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=bf3150c47798 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (In Progress 1), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `alcohol/vineryport #26` | In Progress | C | Shorten Backported Vinery JEI descriptions |
-<!-- generated:status_index end open_work -->
-
 **Numbers below are the retired plugin's (6 grapes, 3 stomps, 2 bottles).** The port's Grape Stomping page follows the pot's current values (12 grapes, `grapevinePotStomps` stomps [4], 4 bottles); its Grape Planting page is documented in [jei_world_tabs.md](jei_world_tabs.md) (JW-16).
 
 **Retired by the Vinery port (2026-10-18, [alcohol_part_b.md](alcohol_part_b.md)):** when `backportedVinery` is loaded, `VineryJEI` registers nothing; the port ships its own five pages (`vinery:wine_fermentation`, `apple_press_mashing`, `apple_press_fermenting`, `grape_stomping`, `wine_aging`). Everything below describes the 1.3.10 setup and stays true only while 1.3.10 is installed.
@@ -82,7 +74,7 @@ Display only. No Vinery behavior, recipe or config is changed.
 
 Brief: [briefs/alcohol_vineryport.md](briefs/alcohol_vineryport.md). Nothing here is built.
 
-- [TODO](todo/TODO.md) `alcohol/vineryport #26`: shorten the JEI description texts of the Backported Vinery items (same trim as the planting text,
+- [TODO](todo/todo.csv) `alcohol/vineryport #26`: shorten the JEI description texts of the Backported Vinery items (same trim as the planting text,
   `jei/jei-coverage #12`). The pages in this writeup stand down when the port is in `mods/`; the texts to cut are the port's own lang
   (`development/backportedVinery`). Not looked at yet.
 

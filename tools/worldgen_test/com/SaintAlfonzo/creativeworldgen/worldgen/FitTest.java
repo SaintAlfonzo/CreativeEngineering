@@ -59,10 +59,13 @@ public class FitTest {
 		String real = Files.readString(Path.of(args[0]));
 		StructureBiomeFits.stage(real);
 		var st = StructureBiomeFits.stagedForTest();
-		// 190 (was 189): Hearth and Harvest's corn maze joined a fit tag in structure_tags.json (e0694ae1, 1.2.02)
-		check(st.structures().size() == 190 && st.fits().size() == 34, "real fits staged: " + st.structures().size() + " structures, " + st.fits().size() + " fits");
+		// 193: the balloon, sky temple and sky island joined land/open_sky (1.4.0 ruling B9)
+		check(st.structures().size() == 193 && st.fits().size() == 35, "real fits staged: " + st.structures().size() + " structures, " + st.fits().size() + " fits");
 		check(st.structures().get("towns_and_towers:village_mushroom_fields").equals(List.of("land/mushroom", "land")),
 				"mushroom village -> land/mushroom + land (was biome_merges.json)");
+		check(st.structures().get("creativeworldgen:sky_island").equals(List.of("land/open_sky"))
+				&& !st.fits().get("land/open_sky").contains("minecraft:jagged_peaks"),
+				"sky island -> land/open_sky alone, no peak biomes");
 		check(st.fits().get("land").isEmpty(), "land lists no biome (parent of the land/* families)");
 		check(st.structures().get("betterdungeons:skeleton_dungeon").equals(List.of("land/any/deep", "land/any", "land"))
 				&& st.fits().get("land/any/deep").contains("terralith:cave/deep_caves"),

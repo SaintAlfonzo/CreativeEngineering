@@ -17,15 +17,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:acacia_blossom_soup\",Count:2,CachedColor:-2700384}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:acacia_blossom_soup\",Count:1,CachedColor:-2700384}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -44,15 +44,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:adzuki_stew\",Count:2,CachedColor:-7983825}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:adzuki_stew\",Count:1,CachedColor:-7983825}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -71,15 +71,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:amberveil_stew\",Count:2,CachedColor:-14728140}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:amberveil_stew\",Count:1,CachedColor:-14728140}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "endersdelight:shulker_bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -98,15 +98,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:aurorasoup\",Count:2,CachedColor:-4091649}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:aurorasoup\",Count:1,CachedColor:-4091649}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -125,15 +125,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:bat_soup\",Count:2,CachedColor:-12504785}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:bat_soup\",Count:1,CachedColor:-12504785}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -184,15 +184,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:bell_pepper_soup\",Count:2,CachedColor:-8577010}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:bell_pepper_soup\",Count:1,CachedColor:-8577010}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -211,15 +211,46 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:blazing_chili\",Count:2,CachedColor:-6673390}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:blazing_chili\",Count:1,CachedColor:-6673390}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "creativedelight:blueberry_lemon_smoothie"
+    },
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:blueberry_lemon_smoothie\",Count:1,CachedColor:-8753216}}}",
+     "label": "1 of 12 filled"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "creativedelight:blueberry_lemon_smoothie",
+     "amount": 250,
+     "label": "Same fluid as this"
+    }
+   ],
+   "notes": [
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -238,15 +269,20 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:bone_broth\",Count:2,CachedColor:-3623798}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:bone_broth\",Count:1,CachedColor:-3623798}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
+    },
+    {
+     "fluid": "creativedelight:bone_broth",
+     "amount": 250,
+     "label": "Same fluid as this"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -265,15 +301,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:broccoli_soup\",Count:2,CachedColor:-5389691}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:broccoli_soup\",Count:1,CachedColor:-5389691}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -292,15 +328,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cacciatore\",Count:2,CachedColor:-4571904}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cacciatore\",Count:1,CachedColor:-4571904}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -319,15 +355,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cactus_chili\",Count:2,CachedColor:-7007208}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cactus_chili\",Count:1,CachedColor:-7007208}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -346,15 +382,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cactus_soup\",Count:2,CachedColor:-10791401}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cactus_soup\",Count:1,CachedColor:-10791401}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -373,15 +409,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:calamari_soup\",Count:2,CachedColor:-14726294}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:calamari_soup\",Count:1,CachedColor:-14726294}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -432,15 +468,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:carrot_soup\",Count:2,CachedColor:-1735679}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:carrot_soup\",Count:1,CachedColor:-1735679}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -459,15 +495,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cauliflower_soup\",Count:2,CachedColor:-2507624}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cauliflower_soup\",Count:1,CachedColor:-2507624}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -486,15 +522,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cave_soup\",Count:2,CachedColor:-11781334}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cave_soup\",Count:1,CachedColor:-11781334}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -513,15 +549,108 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cavern_explorer_stew\",Count:2,CachedColor:-13865884}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cavern_explorer_stew\",Count:1,CachedColor:-13865884}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "creativedelight:cherry_lemon_smoothie"
+    },
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cherry_lemon_smoothie\",Count:1,CachedColor:-2072464}}}",
+     "label": "1 of 12 filled"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "creativedelight:cherry_lemon_smoothie",
+     "amount": 250,
+     "label": "Same fluid as this"
+    }
+   ],
+   "notes": [
+    "Each adds 1 of 12; 12 fill a jar."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "creativedelight:cherry_smoothie"
+    },
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cherry_smoothie\",Count:1,CachedColor:-4708292}}}",
+     "label": "1 of 12 filled"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "creativedelight:cherry_smoothie",
+     "amount": 250,
+     "label": "Same fluid as this"
+    }
+   ],
+   "notes": [
+    "Each adds 1 of 12; 12 fill a jar."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "creativedelight:chorus_smoothie"
+    },
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:chorus_smoothie\",Count:1,CachedColor:-6324299}}}",
+     "label": "1 of 12 filled"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "creativedelight:chorus_smoothie",
+     "amount": 250,
+     "label": "Same fluid as this"
+    }
+   ],
+   "notes": [
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -540,15 +669,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:chorus_stew\",Count:2,CachedColor:-6657376}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:chorus_stew\",Count:1,CachedColor:-6657376}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "endersdelight:shulker_bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -567,15 +696,46 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:corn_soup\",Count:2,CachedColor:-932019}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:corn_soup\",Count:1,CachedColor:-932019}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "creativedelight:cran_apple_smoothie"
+    },
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:cran_apple_smoothie\",Count:1,CachedColor:-3652790}}}",
+     "label": "1 of 12 filled"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "creativedelight:cran_apple_smoothie",
+     "amount": 250,
+     "label": "Same fluid as this"
+    }
+   ],
+   "notes": [
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -594,15 +754,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:creamy_morel_soup\",Count:2,CachedColor:-11517912}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:creamy_morel_soup\",Count:1,CachedColor:-11517912}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -621,15 +781,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:creamy_onion_soup\",Count:2,CachedColor:-3437020}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:creamy_onion_soup\",Count:1,CachedColor:-3437020}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -680,15 +840,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:dragon_breath_and_chorus_soup\",Count:2,CachedColor:-10668708}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:dragon_breath_and_chorus_soup\",Count:1,CachedColor:-10668708}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -707,15 +867,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:enderman_gristle_stew\",Count:2,CachedColor:-12306820}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:enderman_gristle_stew\",Count:1,CachedColor:-12306820}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -734,15 +894,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:endermite_stew\",Count:2,CachedColor:-11912612}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:endermite_stew\",Count:1,CachedColor:-11912612}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "endersdelight:shulker_bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -788,15 +948,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:fig_chicken_stew\",Count:2,CachedColor:-6920366}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:fig_chicken_stew\",Count:1,CachedColor:-6920366}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -815,15 +975,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:fish_egg_noodle_soup\",Count:2,CachedColor:-11041506}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:fish_egg_noodle_soup\",Count:1,CachedColor:-11041506}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -842,15 +1002,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:garlic_chicken_stew\",Count:2,CachedColor:-4620471}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:garlic_chicken_stew\",Count:1,CachedColor:-4620471}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -869,15 +1029,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:ghostly_chili\",Count:2,CachedColor:-11659764}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:ghostly_chili\",Count:1,CachedColor:-11659764}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -896,15 +1056,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:glimmeringchowder\",Count:2,CachedColor:-10013600}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:glimmeringchowder\",Count:1,CachedColor:-10013600}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -923,15 +1083,46 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:glow_squid_stew\",Count:2,CachedColor:-14849980}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:glow_squid_stew\",Count:1,CachedColor:-14849980}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "creativedelight:glowberry_smoothie"
+    },
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:glowberry_smoothie\",Count:1,CachedColor:-874181}}}",
+     "label": "1 of 12 filled"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "creativedelight:glowberry_smoothie",
+     "amount": 250,
+     "label": "Same fluid as this"
+    }
+   ],
+   "notes": [
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -950,15 +1141,46 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:guardiansoup\",Count:2,CachedColor:-11706279}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:guardiansoup\",Count:1,CachedColor:-11706279}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "creativedelight:hawberry_smoothie"
+    },
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:hawberry_smoothie\",Count:1,CachedColor:-3126699}}}",
+     "label": "1 of 12 filled"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "creativedelight:hawberry_smoothie",
+     "amount": 250,
+     "label": "Same fluid as this"
+    }
+   ],
+   "notes": [
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -977,15 +1199,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:insect_stew\",Count:2,CachedColor:-12631748}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:insect_stew\",Count:1,CachedColor:-12631748}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -1004,15 +1226,108 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:kangaroo_stew\",Count:2,CachedColor:-8895183}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:kangaroo_stew\",Count:1,CachedColor:-8895183}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "creativedelight:kiwi_strawberry_smoothie"
+    },
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:kiwi_strawberry_smoothie\",Count:1,CachedColor:-2527126}}}",
+     "label": "1 of 12 filled"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "creativedelight:kiwi_strawberry_smoothie",
+     "amount": 250,
+     "label": "Same fluid as this"
+    }
+   ],
+   "notes": [
+    "Each adds 1 of 12; 12 fill a jar."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "creativedelight:mango_pineapple_smoothie"
+    },
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:mango_pineapple_smoothie\",Count:1,CachedColor:-473536}}}",
+     "label": "1 of 12 filled"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "creativedelight:mango_pineapple_smoothie",
+     "amount": 250,
+     "label": "Same fluid as this"
+    }
+   ],
+   "notes": [
+    "Each adds 1 of 12; 12 fill a jar."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "creativedelight:melon_smoothie"
+    },
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:melon_smoothie\",Count:1,CachedColor:-1013142}}}",
+     "label": "1 of 12 filled"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "creativedelight:melon_smoothie",
+     "amount": 250,
+     "label": "Same fluid as this"
+    }
+   ],
+   "notes": [
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -1031,15 +1346,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:miso_with_bamboo_sprouts\",Count:2,CachedColor:-10189511}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:miso_with_bamboo_sprouts\",Count:1,CachedColor:-10189511}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -1058,15 +1373,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:noodle_soup\",Count:2,CachedColor:-3828941}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:noodle_soup\",Count:1,CachedColor:-3828941}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -1090,6 +1405,11 @@
     },
     {
      "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "creativedelight:nut_milk",
+     "amount": 250,
+     "label": "Same fluid as this"
     }
    ],
    "notes": [
@@ -1117,6 +1437,11 @@
     },
     {
      "item": "vintagedelight:empty_mason_jar"
+    },
+    {
+     "fluid": "creativedelight:nut_milk",
+     "amount": 250,
+     "label": "Same fluid as this"
     }
    ],
    "notes": [
@@ -1139,15 +1464,139 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:oatmeal\",Count:2,CachedColor:-5072260}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:oatmeal\",Count:1,CachedColor:-5072260}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "creativedelight:orange_mango_smoothie"
+    },
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:orange_mango_smoothie\",Count:1,CachedColor:-678598}}}",
+     "label": "1 of 12 filled"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "creativedelight:orange_mango_smoothie",
+     "amount": 250,
+     "label": "Same fluid as this"
+    }
+   ],
+   "notes": [
+    "Each adds 1 of 12; 12 fill a jar."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "creativedelight:orange_peach_smoothie"
+    },
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:orange_peach_smoothie\",Count:1,CachedColor:-812454}}}",
+     "label": "1 of 12 filled"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "creativedelight:orange_peach_smoothie",
+     "amount": 250,
+     "label": "Same fluid as this"
+    }
+   ],
+   "notes": [
+    "Each adds 1 of 12; 12 fill a jar."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "creativedelight:peach_mango_smoothie"
+    },
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:peach_mango_smoothie\",Count:1,CachedColor:-544672}}}",
+     "label": "1 of 12 filled"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "creativedelight:peach_mango_smoothie",
+     "amount": 250,
+     "label": "Same fluid as this"
+    }
+   ],
+   "notes": [
+    "Each adds 1 of 12; 12 fill a jar."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "creativedelight:pear_smoothie"
+    },
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:pear_smoothie\",Count:1,CachedColor:-2699382}}}",
+     "label": "1 of 12 filled"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "creativedelight:pear_smoothie",
+     "amount": 250,
+     "label": "Same fluid as this"
+    }
+   ],
+   "notes": [
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -1166,15 +1615,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:pickle_soup\",Count:2,CachedColor:-1851532}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:pickle_soup\",Count:1,CachedColor:-1851532}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -1193,15 +1642,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:potato_soup\",Count:2,CachedColor:-2258944}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:potato_soup\",Count:1,CachedColor:-2258944}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -1220,15 +1669,46 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:pufferfish_broth\",Count:2,CachedColor:-4226529}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:pufferfish_broth\",Count:1,CachedColor:-4226529}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "creativedelight:raspberry_peach_smoothie"
+    },
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:raspberry_peach_smoothie\",Count:1,CachedColor:-1544326}}}",
+     "label": "1 of 12 filled"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "creativedelight:raspberry_peach_smoothie",
+     "amount": 250,
+     "label": "Same fluid as this"
+    }
+   ],
+   "notes": [
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -1247,15 +1727,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:red_soup\",Count:2,CachedColor:-6086383}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:red_soup\",Count:1,CachedColor:-6086383}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -1274,15 +1754,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:shrimp_stew\",Count:2,CachedColor:-5149377}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:shrimp_stew\",Count:1,CachedColor:-5149377}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -1301,15 +1781,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:shulker_soup\",Count:2,CachedColor:-6205952}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:shulker_soup\",Count:1,CachedColor:-6205952}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -1328,15 +1808,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:sinigang\",Count:2,CachedColor:-5736898}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:sinigang\",Count:1,CachedColor:-5736898}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -1355,15 +1835,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:slimestew\",Count:2,CachedColor:-10913977}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:slimestew\",Count:1,CachedColor:-10913977}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -1382,15 +1862,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:strider_moss_stew\",Count:2,CachedColor:-10081230}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:strider_moss_stew\",Count:1,CachedColor:-10081230}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -1409,15 +1889,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:tomato_egg_soup\",Count:2,CachedColor:-2258927}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:tomato_egg_soup\",Count:1,CachedColor:-2258927}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -1436,15 +1916,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:turnip_beef_stew\",Count:2,CachedColor:-11655399}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"creativedelight:turnip_beef_stew\",Count:1,CachedColor:-11655399}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -1491,15 +1971,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"moonlight:beetroot_soup\",Count:2,CachedColor:-3591116}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"moonlight:beetroot_soup\",Count:1,CachedColor:-3591116}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -1778,15 +2258,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"moonlight:mushroom_stew\",Count:2,CachedColor:-21111}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"moonlight:mushroom_stew\",Count:1,CachedColor:-21111}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -1858,15 +2338,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"moonlight:rabbit_stew\",Count:2,CachedColor:-28593}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"moonlight:rabbit_stew\",Count:1,CachedColor:-28593}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -1923,15 +2403,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"moonlight:suspicious_stew\",Count:2,CachedColor:-4528033}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"moonlight:suspicious_stew\",Count:1,CachedColor:-4528033}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar.",
+    "Each adds 1 of 12; 12 fill a jar.",
     "One potion kind per jar."
    ]
   },
@@ -2033,15 +2513,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"supplementaries:baked_cod_stew\",Count:2,CachedColor:-1258090}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"supplementaries:baked_cod_stew\",Count:1,CachedColor:-1258090}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -2085,15 +2565,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"supplementaries:beef_stew\",Count:2,CachedColor:-9355475}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"supplementaries:beef_stew\",Count:1,CachedColor:-9355475}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -2168,15 +2648,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"supplementaries:chicken_soup\",Count:2,CachedColor:-2185370}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"supplementaries:chicken_soup\",Count:1,CachedColor:-2185370}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -2293,15 +2773,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"supplementaries:fish_stew\",Count:2,CachedColor:-5028832}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"supplementaries:fish_stew\",Count:1,CachedColor:-5028832}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -2473,15 +2953,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"supplementaries:pumpkin_soup\",Count:2,CachedColor:-1865187}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"supplementaries:pumpkin_soup\",Count:1,CachedColor:-1865187}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -2551,15 +3031,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"supplementaries:sopa_de_macaco\",Count:2,CachedColor:-4800124}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"supplementaries:sopa_de_macaco\",Count:1,CachedColor:-4800124}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {
@@ -2655,15 +3135,15 @@
    "outputs": [
     {
      "item": "supplementaries:jar",
-     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"supplementaries:vegetable_soup\",Count:2,CachedColor:-7702491}}}",
-     "label": "2 of 12 filled"
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"supplementaries:vegetable_soup\",Count:1,CachedColor:-7702491}}}",
+     "label": "1 of 12 filled"
     },
     {
      "item": "minecraft:bowl"
     }
    ],
    "notes": [
-    "Each adds 2 of 12; 6 fill a jar."
+    "Each adds 1 of 12; 12 fill a jar."
    ]
   },
   {

@@ -7,8 +7,8 @@ import java.util.Map;
 
 /**
  * Mixin config plugin for creativemagic.mixins.json: the table form of the shared {@link GatedMixinPlugin}
- * (development/shared/mixinplugin). Every Magic mixin targets a class of one mod and applies only when that mod is
- * loaded.
+ * (development/shared/mixinplugin). A Magic mixin on a class of one mod applies only when that mod is loaded; the two Aptitude
+ * mixins target vanilla and always apply.
  */
 public class MagicMixinPlugin extends GatedMixinPlugin {
 

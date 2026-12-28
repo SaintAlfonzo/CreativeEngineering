@@ -1,6 +1,6 @@
 # Brief: dishes / pickles-and-ferments
 
-Written 2026-10-24 from [todo/TODO.md](../todo/TODO.md) `# dishes`, Sub `pickles-and-ferments` (rows 1 to 10, all from the
+Written 2026-10-24 from [todo/TODO.md](../todo/todo.csv) `# dishes`, Sub `pickles-and-ferments` (rows 1 to 10, all from the
 scratchpad); rechecked 2026-10-31 (row 11 and `merges/dishes #9`, the former row 8, added; built rows condensed). Layout per
 [README.md](README.md). Writeups: [vintage_delight.md](../vintage_delight.md) (2.7 recipes, "Planned from the scratchpad"
 and "Built 2026-10-25" in section 5, tests in 8; prefix VTD-), [ocean_delight.md](../ocean_delight.md) 5.4,

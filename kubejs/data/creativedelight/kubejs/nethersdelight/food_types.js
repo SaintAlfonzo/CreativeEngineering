@@ -16,7 +16,7 @@ if (global.CD) global.CD.genPut('food_types', 'nethersdelight', {
   "cooked/meat": [
    "hoglin_sirloin"
   ],
-  "handheld": [
+  "handheld/skewer": [
    "nether_skewer"
   ],
   "soup": [

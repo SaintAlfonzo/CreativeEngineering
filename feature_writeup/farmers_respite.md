@@ -3,7 +3,7 @@
 **BUILT 2026-10-25 (Creative Delight 1.0.0 + patcherMod 1.1.03, installed in `mods/`); Shipped in 1.1.03 (deployed to server and players 2026-10-26); scratch (deep scan 2026-11-02): SQ-RSP-01 to -04, -09 to -11, -13 PASSED (r1101, r1102b), -05 to -07, -12, -15 open (probe could not load the Kettle; pot drop unproven), -08 needs a player, -14 not run; CQ-RSP-01 and RSP- rows not run in game.** Installed: `FarmersRespite-1.19-2.0.jar` (`mods/`, `server_mods/`, `development/creativeCommon/libs/`), 1.19.2.
 Evaluated 2026-10-25 against `devmods/checkNewerVersionForContent/farmersrespite-1.20.1-2.1.2.jar` (1.20.1 / Forge, mods.toml
 says `1.20.1-2.1`), method in [devmods_evaluation.md](devmods_evaluation.md) section 1. Both jars unpacked in `DecompiledMods/`.
-Plan row: `largecontent/mod-additions #21` in [todo/TODO.md](todo/TODO.md).
+Plan row: `largecontent/mod-additions #21` in [todo/TODO.md](todo/todo.csv).
 
 **Licence:** All Rights Reserved (owner-supplied 2026-10-25; both jars' `mods.toml` say MIT). Do not port 2.1 code or art; data facts
 can be rewritten in our own scripts.
@@ -13,18 +13,6 @@ drink fluids, GUI transfer boxes, pipes, right-click fill / drain and Create fil
 fix, two cake-slice effect changes and a death-message fix (section 2).
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=ed78a514cd50 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Testing 5), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `food/drinks #12` | Testing | S+ P | Spout filling for Kettle drinks and the water cup fails to load |
-| `food/drinks #16` | Testing | S P T | Kettle brews too fast |
-| `largecontent/mod-additions #21` | Testing | S~ C P T | Farmer's Respite 2.1.2 changes on the installed 2.0 |
-| `mod-updates #2` | Testing | S | Farmer's Respite kettle recipe count 95 vs 84 expected |
-| `ui/misc #6` | Testing | C | Shrink the Farmer's Respite fluid bar |
-<!-- generated:status_index end open_work -->
 
 ## 1. How it was read
 
@@ -56,16 +44,16 @@ Items marked **(detail)** are my reading of the notes where they were short; cor
 | K3 | **Any usable fluid:** the tank accepts water and every fluid that is the `base` of some Kettle recipe (the teas, long and strong teas, the other drink fluids). One fluid type at a time; a different fluid is refused until the tank is empty. The stored fluid is saved in the block entity **(detail: new NBT key; level stays the blockstate property so models and the 2.0 water texture keep working, tinted by the fluid)** |
 | K4 | **Two GUI boxes** (new slots beside the container slot) to move fluid with bottles: a **fill box** and an **empty box**. Clicking or placing a valid item in one box converts it and puts the converted item in the other box: a full drink bottle in the fill box pours one unit into the tank and the empty glass bottle appears in the other box; an empty glass bottle in the empty box takes one unit and the full drink bottle appears in the other box. The transfer **keeps its direction** (keeps converting the stack, one unit per step, while the tank has room or fluid) until a valid item is put in the other box, which flips it. The boxes accept only valid items (a drink bottle of a fluid the tank can hold, a glass bottle), so **shift-click is safe**. Both boxes can hold items at once (owner, 2026-10-25); the converted item needs room in the other box, else the transfer pauses |
 | K5 | **Long and strong teas:** with the tea in the tank, the Kettle brews the long / strong version from 1 unit of the base tea plus the milk or honey item, one result per brew (2.1 does the same with 4). The tank input in K4 is what makes this reachable by hand |
-| K6 | **Pumps:** the Kettle exposes a fluid handler on every side, so pipes and pumps fill it (valid fluids only, K3) and drain it. Pumps fill **in increments of 250 mB** (owner, 2026-10-25): the handler accepts the largest multiple of 250 it is offered that fits, so the tank always holds whole units and level = stored mB / 250 exactly. Draining likewise moves whole units |
+| K6 | **Pumps:** the Kettle exposes a fluid handler on every side, so pipes and pumps fill it (valid fluids only, K3) and drain it. The handler takes and gives any amount (a Create pump offers 128 mB a tick); what is below 250 mB waits in a pipe buffer (`KettleTankHolder#ce$partial`), so the level moves in whole 250 mB steps (owner, 2026-10-25 asked for whole units; built as the buffer since the pump offers less than 250 mB) |
 | K7 | **Right-click fill and drain:** a filled fluid container right-clicked on the Kettle pours into the tank (water bucket fills the tank, water bottle or drink bottle adds one level); an empty glass bottle right-clicked takes one level as the drink bottle; an empty bucket takes a full tank of a bucketable fluid. Same rules as K3 and K4 (valid fluid, same type, room) |
 | K13 | **Bottles (owner, 2026-10-25):** a brew takes its glass bottle from the **plating slot** (the container slot of 2.0). Extra bottles in the input slots are not used; they move to the **output (remainder) buffer** ([remainder_buffer.md](remainder_buffer.md)) like other leftover containers |
-| K8 | **Recipe format:** `farmersrespite:brewing` is reimplemented to match 2.1's shape: a `base` fluid (fluid id and amount, 250 mB per brew) instead of `needwater`, then `ingredients`, `container`, `cookingtime`, `experience`, and a **single item** `result`. The 30 stock recipes are rewritten in the new format by data (water base for the plain teas, the tea fluid as base for long / strong, the juice or milk drink fluid as base for the recipes that took a drink item). `NCH.frBrewing` gets a `base` option (default water; `needWater: false` is replaced by an explicit base or none); the pack's own `frBrewing` calls (gambler's tea, berry matcha latte, the drinks #7 moves) are migrated in the same change |
+| K8 | **Recipe format:** `farmersrespite:brewing` is reimplemented to match 2.1's shape: a `base` fluid (fluid id and amount, 250 mB per brew) instead of `needwater`, then `ingredients`, `container`, `cookingtime`, `experience`, and a **single item** `result`. The 30 stock recipes are rewritten in the new format by data (water base for the plain teas, the tea fluid as base for long / strong, the juice or milk drink fluid as base for the recipes that took a drink item). A `base` may also be a list of fluids, any one of which the recipe brews on (any milk; sea pickle tea on either juice; `compat/farmersrespite/KettleBases`, the JEI slot takes turns through `KettleJeiBaseMixin`), so the milk drinks and Sea Pickle Tea are one recipe each (2026-12-26). `NCH.frBrewing` gets a `base` option (default water; `needWater: false` is replaced by an explicit base or none); the pack's own `frBrewing` calls (gambler's tea, berry matcha latte, the drinks #7 moves) are migrated in the same change |
 | K9 | **Drink fluids:** every drink the Kettle can brew or hold gets a fluid, built on the pack's existing drink-fluid chain (the potion-like ciders, JEI drink-fluid effect lines, [item_merges.md](item_merges.md) 2.6) rather than a second registry. **All the coffee and tea is implemented in the Kettle (owner, 2026-10-25):** every Farmer's Respite tea and drink plus every Rustic Delight coffee and the Fruits Delight teas get a fluid and a Kettle `base` recipe from the start; the full list is the first build step |
 | K10 | **Filling and emptying for every drink:** `create:filling` (glass bottle + 250 mB -> drink) and `create:emptying` (drink -> glass bottle + 250 mB) for each drink fluid, through an NCH helper, not hand-written events |
 | K11 | **Tooltip and WTHIT:** the Kettle item tooltip lists the stored fluid and level (replaces the stored-drink line in `KettleMealTooltipMixin`); the WTHIT block line shows the fluid name and "n / 4" next to the brew progress and the existing "Holding" leftover lines ([wthit_lines.md](wthit_lines.md) 2.9) |
-| K12 | **Water cup filling:** Create filling and emptying for `miners_delight:water_cup` (cup <-> 250 mB water). The earlier "skip, no cup" no longer applies: the Miner's Delight backport has the cup (`MDItems.WATER_CUP`) |
+| K12 | ~~**Water cup filling:** Create filling and emptying for `miners_delight:water_cup` (cup <-> 250 mB water).~~ Dropped: the Miner's Delight port registers no cup (the Copper Cup and every cup are out, TODO `dishes/meals #53`; `drinks #24`, 2026-12-10) |
 
-Interplay with the open plan: [TODO.md](todo/TODO.md) `food/drinks #7` (6 ingredient slots) and `#8` (juice / tea rule) now build on
+Interplay with the open plan: [TODO.md](todo/todo.csv) `food/drinks #7` (6 ingredient slots) and `#8` (juice / tea rule) now build on
 this tank instead of the item-slot design; the plan row needs a pass once K1 to K12 are built. Teas in both Kettle and pot stay "Kettle is
 2x as efficient" through K2 plus the cheaper ingredient count, not through yield.
 
@@ -115,7 +103,7 @@ Creative Common rebuild if the helpers change.
 ## 4. Details settled (owner, 2026-10-25)
 
 1. K4: both boxes can hold items at once; direction stays latched until the other box gets a valid item.
-2. K6: pumps fill in whole 250 mB units when they can.
+2. K6: the level moves in whole 250 mB units; an offer below 250 mB waits in the pipe buffer.
 3. K13: a brew uses a bottle from the plating slot; spare bottles in the input slots go to the output buffer.
 4. K9: all coffee and tea are brewed in the Kettle from the start.
 
@@ -170,7 +158,7 @@ Scratch (deep scan 2026-11-02): SQ-RSP-01 PASS (r1101 boot), -09 PASS (r1101), -
 - [ ] **RSP-03:** Long Black Tea from black tea in the tank + milk bottle.
 - [ ] **RSP-04 Fill box:** 4 Black Tea pour in one by one, 4 empties appear in the empty box; put glass bottles in the empty box: direction flips, bottles fill from the tank; shift-click a tea goes to the fill box; a stone block can't go in either box.
 - [ ] **RSP-05:** Glass bottle placed in an ingredient slot moves to a leftover slot; the brew still plates from the plating slot.
-- [ ] **RSP-06:** Create pump fills in 250 mB steps (a 100 mB offer is refused, 600 mB gives 500); a pump pulls it empty from below and each side.
+- [ ] **RSP-06:** Create pump raises the level in 250 mB steps (a 100 mB offer is accepted into the pipe buffer and the level moves at 250; 600 mB gives 2 levels with 100 mB left in the buffer); a pump pulls it empty from below and each side.
 - [ ] **RSP-07 Spout and Item Drain:** each new drink fluid both ways; Water Cup <-> Copper Cup + 250 mB water.
 - [ ] **RSP-08 Right-click:** water bottle +1, glass bottle takes one as the drink, empty bucket takes a full tank of water.
 - [ ] **RSP-09 GUI bar:** four steps in the fluid's color, tooltip "Black Tea: 2 / 4" and mB.
@@ -181,7 +169,9 @@ Scratch (deep scan 2026-11-02): SQ-RSP-01 PASS (r1101 boot), -09 PASS (r1101), -
 - [ ] **RSP-14 Slice of Coffee Cake:** Caffeinated 0:30, no Speed; Rose Hip Pie Slice: Regeneration only.
 - [ ] **RSP-15 Wither Roots death message:** "while gardening", and the "whilst fighting" version when a mob hit you.
 - [ ] **RSP-16:** A world with a 2.0 Kettle at 3 water: unchanged and brews.
-- [ ] **RSP-17:** A heated Kettle with water and 2 black tea leaves takes 10 s (not 1 tick) to make one Black Tea.
+- [ ] **RSP-17:** A heated Kettle with water and 2 black tea leaves takes 30 s (`kettleBrewTicks` 600; not 1 tick) to make one Black Tea.
+- [ ] **SQ-RSP-23 Sea Pickle Tea, one recipe:** two heated kettles, one with each juice of the recipe, the same leaves and
+  bottle -> both brew Sea Pickle Tea and lose one level; plain water brews nothing.
 
 ## Owner drink rules (2026-11-02)
 

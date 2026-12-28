@@ -3,6 +3,8 @@
 pace 1
 
 ## SQ-SPFX-01a | IP + Serene Seasons boot: ChunkMap visibility mixin
+@family server/load/worldgen
+@feature creative_split
 bootexpect Done \(
 bootexpect ChunkMap\.m_183760_ set back to private
 bootreject MixinChunkMap_C
@@ -10,6 +12,8 @@ shell grep -hcE "ChunkMap.m_183760_ set back to private" logs/latest.log; true; 
 look exactly one 'set back to private' line in latest.log, no MixinChunkMap_C failure
 
 ## SQ-SPFX-02 | horror lasagna sequenced assembly in the full pack
+@family server/blocks/pack
+@feature creative_split
 > zq rdetail horror_lasagna_sequenced_assembly
 waitlog \[zq\] done 60
 expect creativedelight:createsequencedassembly/horror_lasagna_sequenced_assembly
@@ -18,6 +22,8 @@ shell grep -h "horror_lasagna" logs/kubejs/server.log logs/latest.log | grep -iE
 look 7 steps, filling create_central_kitchen:tomato_sauce 250 mB, result 2 brewinandchewin:horror_lasagna; errlines=0
 
 ## SQ-SPFX-03a | NCH empty-fluid probe
+@family server/blocks/pack
+@feature creative_split
 kjsexpect \[zqnch\] zz_probe_empty_fluid: skipped
 kjsexpect \[zqnch\] zz_probe_good: built
 bootreject Error parsing recipe.*zz_probe
@@ -27,6 +33,8 @@ shell grep -h "\[zqnch\]" logs/latest.log logs/kubejs/server.log | head -4; grep
 look only zz_probe_good listed by rdetail (no zz_probe_empty_fluid recipe, no loose create:kjs_ filling)
 
 ## SQ-SPFX-06 | dict validators clean
+@family server/load/pack
+@feature creative_split
 bootreject \[(item|block|fluid)_dict\] Missing
 bootreject is not validated
 shell grep -A30 "\[item_dict\] Missing\|\[block_dict\] Missing\|\[fluid_dict\] Missing" logs/latest.log | head -40; echo "notvalidated=$(grep -c 'is not validated' logs/latest.log)"; grep "tag entries not checked" logs/latest.log | head

@@ -1,6 +1,6 @@
 # Oven: a Farmer's Delight style baking block
 
-The "new farmers delight oven block" from cooking.md (the cooking plans, folded into [todo/TODO.md](todo/TODO.md) and removed 2026-10-19) (sweet > baked). Java in Creative Common, recipes and
+The "new farmers delight oven block" from cooking.md (the cooking plans, folded into [todo/TODO.md](todo/todo.csv) and removed 2026-10-19) (sweet > baked). Java in Creative Common, recipes and
 tags in KubeJS. Test prefix `OV-`.
 
 The ask, from cooking.md:
@@ -12,29 +12,9 @@ The ask, from cooking.md:
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=7ffdb83e82a0 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 13 open TODO rows (Planned 3, In Progress 3, Testing 7), 2 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `baking/baked-goods #12` | Planned | S C P | Durian and pineapple pie rework |
-| `baking/baked-goods #13` | Planned | S C P | Cherry pie |
-| `baking/baked-goods #14` | Planned | S C P | Unobtainable pie slices |
-| `baking/baked-goods #1` | In Progress | S~ P | Flour, crust and cake base in every baked recipe |
-| `cooking/oven #2` | In Progress | S P | Oven crafting pattern (bakeware is hammered) |
-| `cooking/oven #6` | In Progress | S P | Baking audit |
-| `baking/baked-goods #30` | Testing | SQ-FF-26 | Baking dish bakeware |
-| `baking/baked-goods #31` | Testing | S+ P | Bread baked from dough on a baking sheet |
-| `cans/canning #16` | Testing | S+ C P | Sweet Berry Pie filling can |
-| `cooking/kitchen #14` | Testing | S+ C P | Oven overflow buffer loses bottles and buckets |
-| `cooking/oven #1` | Testing | S+ C P | Oven block, baking recipe type, JEI, bakeware, 38 baking recipes, ingredient counts option, hammered bakeware, hammer no-rotate |
-| `cooking/oven #5` | Testing | S+ P | Muffin yield 4 from baking |
-| `textures/food #3` | Testing | C~ P | Frosting and Cookie Dough textures |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
-| Oven block, block entity, menu/screen, `creativedelight:baking` recipe type, JEI page (Creative Common `oven/`) | BUILT 2026-10-18: compiles against Forge 43.3.9 + JEI 11.8.1; 8 server GameTests pass with FD 1.2.4 loaded (6). First version DEPLOYED with 1.0.7; the 1.0.8 jar (with the counts option) DEPLOYED with 1.0.8 and loaded in single player 2026-10-19. JEI [+] fix DEPLOYED with 1.0.9 (Creative Common 1.0.9) ([plan_1.0.9.md](plan_1.0.9.md)); not tested in game (OV-01 to OV-19) |
+| Oven block, block entity, menu/screen, `creativedelight:baking` recipe type, JEI page (Creative Common `oven/`) | BUILT 2026-10-18: compiles against Forge 43.3.9 + JEI 11.8.1; 8 server GameTests pass with FD 1.2.4 loaded (6). First version DEPLOYED with 1.0.7; the 1.0.8 jar (with the counts option) DEPLOYED with 1.0.8 and loaded in single player 2026-10-19. JEI [+] fix DEPLOYED with 1.0.9 (Creative Common 1.0.9) ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)); not tested in game (OV-01 to OV-19) |
 | Bakeware items: baking sheet, cake pan, pie tin, muffin tin (KubeJS, own textures 2026-10-19 with the muffin tin on the baking sheet's, no durability) | BUILT 2026-10-18, DEPLOYED with 1.0.8; loaded in single player 2026-10-19 (no script errors), not tested |
 | (Superseded 2026-10-22) Baking recipes: 38, from every live muffin, cookie, tart, pie and cake recipe (pot and crafting) with cooking.md's baked changes (flour, pie crust, cake base), each needing its bakeware; muffins plate on paper. Originals kept (2.6) | BUILT 2026-10-18, DEPLOYED with 1.0.8; loaded in single player 2026-10-19 (no script errors), not tested |
 | Baking overhaul: all cake, pie, cookie, crust and cake base recipes removed and rebuilt on shared bases (cake base, pie crust, frosting, cookie dough) + 2 flavor; pies and cookies oven only; pot pie fillings; crust + filling bakes (2.6) | built, scratch server PASSED 2026-10-22 (probe `tools/baking_probe/baking_probe.js`, 19 of 19: items, no other mod's recipe left, every expected id, no Create / IE base recipe, oven matching, spout recipe). Needs a restart (new items). In game: OV-25 to OV-32 |
@@ -366,7 +346,7 @@ Removed 2026-10-18; the real recipes in 2.6 use every bakeware piece.
 
 Smoker-only foods that now cook in the CfB oven include `farmersdelight:ham` -> `smoked_ham` and the pack's own
 `sourdough` -> `sourdough_bread`. Probe: [tools/kitchen_probe/cfb_oven_smoking_probe.js](../tools/kitchen_probe/cfb_oven_smoking_probe.js)
-(`/kotest`, scratch server only; scratch server PASSED 2026-10-22, SQ-OF-06, 4 of 4, see [testing/scratch_queue.md](testing/scratch_queue.md)).
+(`/kotest`, scratch server only; scratch server PASSED 2026-10-22, SQ-OF-06, 4 of 4, see `scratch_queue.md` (removed 2026-12-01)).
 
 ## 3. What the pack does, and why
 
@@ -453,7 +433,7 @@ overrides the muffin recipe ids. If muffins still can't be cooked in game, the c
 - Brewin kegs count a lit oven within range as heat.
 - **Fixed 2026-10-21 (Creative Common 1.1.01, not deployed):** bottles and buckets waiting in the overflow buffer
   disappeared from the GUI when the output item was taken out: the update tag left the buffer out, so each block
-  update emptied the client's copy ([TODO](todo/TODO.md) `cooking/kitchen #14`, [remainder_buffer.md](remainder_buffer.md)
+  update emptied the client's copy ([TODO](todo/todo.csv) `cooking/kitchen #14`, [remainder_buffer.md](remainder_buffer.md)
   3.4). RB-12 in game.
 - **Plating delay (2026-10-21, Creative Common 1.1.01, not deployed):** a bowl recycled into the plating slot shows there
   for `[cooking] recycleShowTicks` (10 ticks) before the result is plated with it ([remainder_buffer.md](remainder_buffer.md)
@@ -472,7 +452,7 @@ overrides the muffin recipe ids. If muffins still can't be cooked in game, the c
   vodka, sweet gelatine bucket, fried shrimp, turnip cake, nutritional bar.
   Still without an oven recipe (hand craft or furnace; no family rule asks for one yet): Banana, Glow, Garlic, Honey and
   Mulberry Bread, Nether Wart Sourdough, Cornbread and tortilla (furnace trio), Create Factory waffles and rolls,
-  pizzas, lasagna. Quiches follow their own rule (shaped + sequenced assembly). Foods without a family: none baked (Biscuit of Totality is in `dessert/other`).
+  pizzas, lasagna. Quiches are oven only, with a pie tin (item_merges.md 2.20). Foods without a family: none baked (Biscuit of Totality is in `dessert/other`).
 
 ## 5. File map
 
@@ -530,37 +510,37 @@ The test sources are scratch-only (not in the repo).
 
 Needs a Creative Common build in `mods/`.
 
-- [ ] **OV-01 Boot:** no registry, recipe or tag errors for `creativedelight:oven`, `creativeengineering:baking/*`,
-  bakeware and the oven tags in `latest.log` / KubeJS logs.
+- [x] **OV-01 Boot:** no registry, recipe or tag errors for `creativedelight:oven`, `creativeengineering:baking/*`,
+  bakeware and the oven tags in `latest.log` / KubeJS logs. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-03).*
 - [ ] **OV-02 Look:** placed oven faces you, looks like an unlit FD stove; lit state shows the lit stove front/top.
 - [ ] **OV-03 Craft:** oven and the four bakeware recipes show in JEI and craft. Baking sheet, pie tin and cake pan show their own textures; the muffin tin looks like the baking sheet.
-- [ ] **OV-04 Heat sources:** lit campfire, fire, magma, lava, blaze burner with fuel -> lit; unlit campfire, empty
-  blaze burner, FD stove, Nether's Delight blackstone stove, another oven -> not lit.
+- [x] **OV-04 Heat sources:** lit campfire, fire, magma, lava, blaze burner with fuel -> lit; unlit campfire, empty
+  blaze burner, FD stove, Nether's Delight blackstone stove, another oven -> not lit. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-07).*
 - [ ] **OV-05 GUI:** right-click opens "Oven": FD pot layout, tool slot left of the grid, flame shows heat, arrow
   fills, heat tooltip reads right.
-- [ ] **OV-06 Bake:** a sample from each table in 2.6 bakes in the oven with its bakeware.
+- [x] **OV-06 Bake:** a sample from each table in 2.6 bakes in the oven with its bakeware. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-07, SQ-W2FR-03).*
 - [ ] **OV-07 Plating:** muffins wait for paper (one per muffin, so 4 a bake); right-click with one serves them. The
   mangosteen cake no longer waits for a bowl.
-- [ ] **OV-08 Pot on top:** campfire -> oven -> cooking pot: the pot cooks; put out the campfire: the pot stops.
+- [x] **OV-08 Pot on top:** campfire -> oven -> cooking pot: the pot cooks; put out the campfire: the pot stops. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-08).*
 - [ ] **OV-09 Tool slot:** only bakeware goes in, one at a time; shift-click routes it there.
-- [ ] **OV-10 Automation:** a hopper or Create funnel on a side fills ingredients; another extracts only output.
+- [x] **OV-10 Automation:** a hopper or Create funnel on a side fills ingredients; another extracts only output. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-08).*
 - [ ] **OV-11 JEI:** "Baking" page lists the 48 recipes with the oven as catalyst and the bakeware left of the grid;
-  counted ingredients show their stack size (apple pie with counts on: crust, 2 apples, sugar, sugar); clicking the GUI arrow opens
+  counted ingredients show their stack size (apple pie with counts on: crust, 3 apples, sugar, sugar); clicking the GUI arrow opens
   it; "+" moves the counted amounts in.
-- [ ] **OV-12 Break / burn:** breaking drops oven and contents; standing on a lit oven hurts unless sneaking.
+- [x] **OV-12 Break / burn:** breaking drops oven and contents; standing on a lit oven hurts unless sneaking. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-08).*
 - [ ] ~~**OV-13 Muffins:** blueberry and cranberry muffins cook in the pot with Create dough.~~ Dropped 2026-10-29: no pot muffins (OV-36).
 - [ ] **OV-15 Bakeware required:** no recipe bakes without its bakeware in the tool slot; the tool stays afterwards.
-  No `dummy_*` recipe in JEI.
-- [ ] **OV-16 Counts off (default):** JEI's apple pie shows 5 single slots (crust, 2 apple, 2 sugar-or-honey); it bakes
-  with one item per slot and takes exactly those. The KubeJS log has no `over 6 slots, dropped` line (2.6.1).
-- [ ] **OV-18 Counts on:** set `ovenIngredientCounts = true`, `/reload`: apple pie shows 4 slots (crust, 2 apples,
-  sugar, sugar); 1 apple in the slot doesn't start, 2 does and takes exactly 1/2/1/1. Honey cake on 2 honey bottles in one
-  slot gives back 2 bottles (leftover slots).
-- [ ] **OV-19 cooking.md swaps:** superseded by the baking overhaul (OV-25 to OV-31). Still checks: muffins take
-  Create wheat flour, not dough; no shepherd's pie in the oven's JEI page.
-- [ ] **OV-17 Hammering:** iron plate on a cutting board + Engineer's Hammer -> baking sheet, the board doesn't turn,
+  No `dummy_*` recipe in JEI. *2026-12-04 scratch server (r1204, SQ-W3D-07): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [ ] **OV-16 Counts off (default):** JEI's apple pie shows 6 single slots (crust, 3 apple, 2 sugar-or-honey; pies take 3 fruit since 2026-11-09); it bakes
+  with one item per slot and takes exactly those. The KubeJS log has no `over 6 slots, dropped` line (2.6.1). *2026-12-04 scratch server (r1204, SQ-W3D-07): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [ ] **OV-18 Counts on:** set `ovenIngredientCounts = true`, `/reload`: apple pie shows 4 slots (crust, 3 apples,
+  sugar, sugar); 1 apple in the slot doesn't start, 3 does and takes exactly 1/3/1/1 (TODO oven #10). Honey cake (1 honey
+  bottle + 1 honeycomb, TODO baking/baked-goods #26) gives back 1 glass bottle (leftover slots); SQ-OV-02.
+- [x] **OV-19 cooking.md swaps:** superseded by the baking overhaul (OV-25 to OV-31). Still checks: muffins take
+  Create wheat flour, not dough; no shepherd's pie in the oven's JEI page. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-03).*
+- [x] **OV-17 Hammering:** iron plate on a cutting board + Engineer's Hammer -> baking sheet, the board doesn't turn,
   the hammer loses 1 durability; repeat down the chain (muffin tin, pie tin) to the cake pan. Hammer + piece in the crafting grid does the
-  same and returns the damaged hammer. The hammer still rotates other blocks and still forms IE multiblocks.
+  same and returns the damaged hammer. The hammer still rotates other blocks and still forms IE multiblocks. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-03).*
 - [ ] **OV-20 Muffin yield:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-05, baking 4, pot 2; the oven bake and plating: in game) one oven bake of blueberry (and cranberry) muffins gives 4, plated on 4 paper
   (the pot half is gone, OV-36).
 - [ ] **OV-23 Other-oven tooltips:** CfB oven shows "Cooks food like a furnace and a smoker"; each of the 7 Fantasy
@@ -569,25 +549,25 @@ Needs a Creative Common build in `mods/`.
   beef still cooks; cobblestone is still refused.
 - [ ] **OV-25 Overhaul boot:** after a restart no KubeJS errors for baking.js; Frosting and Cookie Dough exist (cotton
   boll texture). JEI on any cake, pie or cookie shows only the new recipes plus `*_from_slices`. Uses still list the golden
-  and canned recipes.
+  and canned recipes. *2026-12-04 scratch server (r1204, SQ-W3D-07): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **OV-26 Bases:** raw cake base crafts from 3 flour (or cornmeal) + 2 egg + 2 sugar and from 3 dough + egg + 2
   sugar; the oven (cake pan) bakes a baked base from 2 flour + 2 egg + 2 sugar, from 2 dough + egg + 2 sugar, and from a raw
   base. Pie crust: 3 flour + egg + milk -> 3 and 3 dough + milk -> 3 by hand. None of the bases, crust, frosting or cookie dough
   work in a Create mechanical crafter or mixer, and JEI shows no Create or IE recipe for them. Frosting: sugar + 2 milk
-  -> 2. Cookie dough: dough + 2 sugar (gingerdough look).
-- [ ] **OV-27 Cakes:** baked base + frosting + 2 strawberries crafts a strawberry cake; raw base + frosting + 2
+  -> 2. Cookie dough: dough + 2 sugar (gingerdough look). *2026-12-04 scratch server (r1204, SQ-W3D-07): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [x] **OV-27 Cakes:** baked base + frosting + 2 strawberries crafts a strawberry cake; raw base + frosting + 2
   strawberries bakes one. Baked base + 3 frosting -> cake; baked base + 2 frosting + a cherry -> cake. Honey cake gives
-  back 2 bottles.
-- [ ] **OV-28 Pies:** crust + 2 apples + sugar + honey bottle bakes an apple pie (pie tin), the bottle lands in a
-  leftover slot. No apple pie recipe in the crafting grid. Cooking pot: 2 apples + 2 sugar + empty can in the container slot
+  back 2 bottles. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-03).*
+- [x] **OV-28 Pies:** crust + 3 apples (pies take 3 fruit since 2026-11-09, `baking/baked-goods #41`, SQ-OB-04) + sugar + honey bottle bakes an apple pie (pie tin), the bottle lands in a
+  leftover slot. No apple pie recipe in the crafting grid. Cooking pot: 3 apples + 2 sugar + empty can in the container slot
   -> Canned Apple Pie Filling; crust + filling bakes an apple pie, and also crafts one by hand. Cheesecake: crust + 2
-  sweet berries + 2 sugar in the pie tin.
-- [ ] **OV-29 Opened can:** eat one serving of a pie filling can; crust + that can doesn't start in the oven and
-  gives nothing in the grid; a full can does both.
-- [ ] **OV-30 Cookies:** cookie dough + 2 cocoa beans bakes 12 cookies on the baking sheet; no cookie craft in the grid.
-  Cookie dough + 2 Vinery cherries bakes 12 cherry cookies.
-- [ ] **OV-31 Kept:** 7 cake slices -> cake still crafts; golden cookie / cake / pumpkin pie still craft from the
-  finished item; muffins and tarts unchanged (OV-20).
+  sweet berries + 2 sugar in the pie tin. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-03).*
+- [x] **OV-29 Opened can:** eat one serving of a pie filling can; crust + that can doesn't start in the oven and
+  gives nothing in the grid; a full can does both. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-08).*
+- [x] **OV-30 Cookies:** cookie dough + 2 cocoa beans bakes 12 cookies on the baking sheet; no cookie craft in the grid.
+  Cookie dough + 2 Vinery cherries bakes 12 cherry cookies. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-03).*
+- [x] **OV-31 Kept:** 7 cake slices -> cake still crafts; golden cookie / cake / pumpkin pie still craft from the
+  finished item; muffins and tarts unchanged (OV-20). *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-03).*
 - [ ] **OV-32 Sweet Berry Pie:** (recipes and can values: scratch server PASSED 2026-10-22, `tools/kitchen_probe/sweet_berry_pie_probe.js` 10 of 10; names and the oven screen: in game) the cheesecake shows as Sweet Berry Pie (whole, Slice of Sweet Berry Pie, Incomplete
   Sweet Berry Pie, both Display Delight plates; JEI search "cheesecake" by name finds nothing). Cooking Pot: 2 sweet
   berries + 2 sugar + empty can -> Canned Sweet Berry Pie Filling; 4 slices + empty can also craft one. Pie crust +
@@ -644,8 +624,8 @@ Needs a Creative Common build in `mods/`.
   Everything since (37 recipes, counts, hammered bakeware, the hammer fix, textures, cornmeal) STAGED in pack 1.0.8. Open
   bug from the 2026-10-19 single-player log: JEI [+] on the baking page fails with "references crafting slot index [2]
   but the player cannot pickup from it" (1,413 lines); the transfer handler is unchanged since 1.0.7, so 1.0.7 has it
-  too. Fix for 1.0.9 ([plan_1.0.8.md](plan_1.0.8.md) 2.2).
-- 2026-10-19: JEI [+] fixed for 1.0.9: the ingredient slots answer `mayPickup = true` (Forge's `SlotItemHandler` said false for an empty slot, and JEI checks every crafting slot) ([plan_1.0.9.md](plan_1.0.9.md)). OV-11 checks it.
+  too. Fix for 1.0.9 ([plan_1.0.8.md](plans_archive/plan_1.0.8.md) 2.2).
+- 2026-10-19: JEI [+] fixed for 1.0.9: the ingredient slots answer `mayPickup = true` (Forge's `SlotItemHandler` said false for an empty slot, and JEI checks every crafting slot) ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)). OV-11 checks it.
 - 2026-10-19: status sweep: everything above that was STAGED for 1.0.8 went out with pack 1.0.8 (DEPLOYED 2026-10-19 10:20); the JEI [+] fix with pack 1.0.9 (DEPLOYED 15:54). OV-01 to OV-19 still pending.
 - 2026-10-21 (Creative Common 1.1.01, not deployed): leftover slots no longer go blank on the client after taking the output
   (update tag carries the buffer; TODO `cooking/kitchen #14`, RB-12); a recycled bowl shows in the plating slot for
@@ -666,7 +646,7 @@ Needs a Creative Common build in `mods/`.
   pineapple yield explained in 2.6, left open.
 - 2026-10-22 (user): cheesecake renamed Sweet Berry Pie and given Canned Sweet Berry Pie Filling (pot, 4 slices,
   crust + filling in the oven and by hand); durian and pineapple pies marked for a rework. OV-32.
-- 2026-10-22: live checks queued as SQ-BK-00 to SQ-BK-05 ([testing/scratch_queue.md](testing/scratch_queue.md), probe
+- 2026-10-22: live checks queued as SQ-BK-00 to SQ-BK-05 (`scratch_queue.md` (removed 2026-12-01), probe
   `tools/baking_probe/baking_probe.js`: recipe audit, expected ids, no machine recipes for the bases, oven matching
   with full and opened cans).
 - 2026-10-22 (user): chocolate cake spout recipe restored (baked base + 500 mB chocolate; the removals had swept
@@ -676,7 +656,7 @@ Needs a Creative Common build in `mods/`.
   FAIL was the probe filling 2 apples into one slot with `ovenIngredientCounts` off. Durian and pineapple filling cans
   still have no hand craft back into a pie (TODO `baked-goods #12`).
 - 2026-10-22: muffin yields (OV-20, recipe level) and the CfB oven smoking probe (OV-24, `/kotest`) queued as SQ-OF-05,
-  SQ-OF-06 ([testing/scratch_queue.md](testing/scratch_queue.md)); OV-23 tooltips stay in game.
+  SQ-OF-06 (`scratch_queue.md` (removed 2026-12-01)); OV-23 tooltips stay in game.
 - 2026-10-22 (second bulk run): SQ-OF-05, SQ-OF-06 PASS on the scratch server. OV-24 done; OV-20's oven bake in game.
 - 2026-10-25: own textures for frosting, cookie dough, Create dough, ginger dough and the dough block (palette
   swaps, table in 2.6; textures/food #3). OV-34.

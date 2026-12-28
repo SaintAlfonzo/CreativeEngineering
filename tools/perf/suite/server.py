@@ -126,6 +126,15 @@ class Server:
 			for old in glob.glob(os.path.join(self.srv, "mods", stem + "-*.jar")):
 				os.remove(old)
 			shutil.copy2(extra, os.path.join(self.srv, "mods"))
+		# PERF_DROPJARS="DistantHorizons-* x-*.jar" (r1206ps): globs removed from srv/mods, e.g. a third-party jar whose
+		# own fault (performance-and-server #33) would confound the measured scenes; recorded in the setup result
+		dropped = []
+		# Distant Horizons is off unless PERF_DH=1 (plan_1.4.0_setup.md S18)
+		dh = [] if os.environ.get("PERF_DH") == "1" else ["DistantHorizons-*.jar"]
+		for pat in os.environ.get("PERF_DROPJARS", "").split() + dh:
+			for old in glob.glob(os.path.join(self.srv, "mods", pat)):
+				dropped.append(os.path.basename(old))
+				os.remove(old)
 		jars = sorted(glob.glob(os.path.join(BOT_JAR, "cdevperfbot-*.jar")), key=os.path.getmtime)
 		if not jars:
 			raise RuntimeError("no cdevperfbot jar: ./gradlew :perfBot:build --offline")
@@ -142,7 +151,7 @@ class Server:
 				for f in os.listdir(os.path.join(self.srv, "mods"))
 				if f.startswith(("creativeengineering", "creativedelight", "creativecompat", "creativedevtools", "cdevperfbot"))}
 		return {"jars": len(os.listdir(os.path.join(self.srv, "mods"))), "bot_jar": os.path.basename(jars[-1]),
-				"our_jars": ours}
+				"our_jars": ours, "dropped_jars": dropped}
 
 	def password(self):
 		with open(os.path.join(self.out, "rcon.secret")) as fh:

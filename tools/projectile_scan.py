@@ -4,7 +4,7 @@
 Reads every class in mods/*.jar (nested jars included) and the Mojmap Minecraft jar, walks superclasses to
 net.minecraft.world.entity.projectile.Projectile, and lists every concrete projectile class with its entity id, the
 group its base class gives (same table as Creative Compat surface/PassGroup.byClassChain) and the group its
-creativecompat:passthrough/projectile/<group> tag gives.
+creativeatmosphere:passthrough/projectile/<group> tag gives.
 
 Entity ids come from the registration code: in each method, a constructor reference (Bullet::new, or a lambda that
 does `new Bullet`) is paired with the nearest id-like string constant; the namespace is the jar's mod id. A guess is
@@ -29,8 +29,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'tools', 'projectile_scan.json')
 PROJECTILE = 'net/minecraft/world/entity/projectile/Projectile'
 GROUPS = ['break', 'settle', 'snag', 'linger', 'hang', 'slow', 'exempt']
-TAG = 'creativecompat:passthrough/projectile/'
-EXEMPT_ALL = 'creativecompat:passthrough_exempt/all'
+TAG = 'creativeatmosphere:passthrough/projectile/'
+EXEMPT_ALL = 'creativeatmosphere:passthrough_exempt/all'
 # Creative Compat surface/PassGroup.BY_CLASS, most specific first (keep in step with the Java)
 BY_CLASS = [
 	('net/minecraft/world/entity/projectile/FishingHook', 'snag'),

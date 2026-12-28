@@ -1,0 +1,10 @@
+file                                             likely   risk  stale
+tools/scratch_query/batches/r1201d/rows/EFB.qb        0      0      1
+tools/scratch_query/batches/r1201d/rows/IMS.qb        0      0      1
+tools/scratch_query/batches/r1201d/rows/MELT.qb       0      1      1
+tools/scratch_query/batches/r1201d/rows/PS15B.qb      0      3      1
+tools/scratch_query/batches/r1201d/rows/SHB.qb        0      1      2
+tools/scratch_query/batches/r1201d/rows/TD.qb         0      0      1
+tools/scratch_query/batches/r1201d/rows/TER.qb        0      1      0
+tools/scratch_query/batches/r1201d/rows/WG30.qb       0      3      0
+prescreen: 21 steps, 0 likely findings on 0 rows, 12 risk, 7 stale rows

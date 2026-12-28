@@ -83,6 +83,8 @@ public final class UndeadBabies {
 		armor(drowned, false);
 		BabyRender.register(EntityType.DROWNED, drowned);
 
+		// The baby Frostbitten (Frostbitten Backport) is drawn by that jar itself (row creative-split #12).
+
 		BabyKit<ZombieVillager> zombieVillager = BabyKit.<ZombieVillager>of("zombie_villager", ZombieVillagerModel.class,
 				UndeadBabies::zombieVillager, BabyZombieVillagerModel::new,
 				e -> BabyKit.tex("zombie_villager/zombie_villager_baby.png"));

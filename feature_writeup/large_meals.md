@@ -3,6 +3,10 @@
 Investigation written 2026-10-30 for TODO `largecontent/mod-additions #12` (the Large Meals part). **BUILT 2026-11-01** (build notes in
 section 4.2): member `backportedLargeMeals 1.3.0-ce-19.2-01` nested in the Creative Delight jar; installed in `mods/` (CD jar 2026-11-02 14:01), scratch run r1102b (8), not played (deep scan 2026-11-02).
 **Owner decisions D1-D9 answered 2026-11-01** (section 5); the sections below are updated to match.
+**License ruling (owner, 2026-12-13): Large Meals is MIT.** It replaces the All Rights Reserved reading below; the
+member no longer uses the donor route: its textures, models, lang and loot files are in its own resources, with
+`NOTICE-upstream-MIT.txt` (`creative-delight-members #8`). The donor description below is the 2026-11-01 build.
+
 Jar: `devmods/toBackport/largemeals-1.20.1-1.3.0.jar`, unpacked to `DecompiledMods/largemeals-1.3.0/`, code in
 `DecompiledMods/largemeals-1.3.0-src/` (7 classes). Forge 1.20.1 only, so a **port is needed**. License **All Rights
 Reserved**: donor-jar route (jar kept unmodified in `largemeals_upstream/`, our code written from behavior). The code
@@ -15,16 +19,6 @@ abbreviated in this file. Test prefix `LGM-`.
 asks for it by name. Upstream bugs are fixed (3.5).
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=aac6635185ce -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Testing 3), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `largecontent/mod-additions #12` | Testing | none | Overlap analysis of five small farming mods, then per-mod ports |
-| `largecontent/mod-additions #40` | Testing | S~ C P T | Large Meals 1.3.0 port |
-| `mod-updates #1` | Testing | SQ-LGM-07 | Full omurice block drops the block and a bowl |
-<!-- generated:status_index end open_work -->
 
 | Part | Where | Status |
 |---|---|---|
@@ -125,7 +119,7 @@ Hunger / saturation modifier. Bowl meals return a bowl, stack 16 (FD `bowlFoodIt
 | Red Soup | 10 / 0.6 | Comfort 3 min | tomato, beetroot, onion | |
 | Tomato Egg Soup | 10 / 0.6 | Comfort 3 min | tomato, egg, onion | `#forge:eggs` |
 | Cod Deluxe | 12 / 0.8 | Nourishment 3 min | cod, beetroot, rice, tomato | |
-| Hearty Lunch | 12 / 0.8 | Regeneration 5 s, Nourishment 3 min | 2 bacon, rice, cabbage, carrot, onion | |
+| Hearty Lunch | 12 / 0.8 | Regeneration 5 s, Nourishment 4 min | 2 bacon, rice, cabbage, carrot, onion | |
 | Chicken Curry | 12 / 0.8 | Nourishment 3 min | raw chicken, onion, milk, tomato sauce | D2 |
 | Pasta with Mushroom Sauce | 12 / 0.8 | Nourishment 3 min | 2 brown mushroom, milk, onion, pasta | |
 | Sweet Berry Custard | 7 / 0.6, always edible, stack 16, glass bottle | Regeneration 5 s | sweet berries, milk, egg, sugar | |
@@ -327,16 +321,16 @@ crafts; Large Meals Chicken Curry has no recipe at all: `creativedelight:farmers
 - [ ] **LGM-03:** Cook Potato Soup in the pot with a bowl -> soup out; without a bowl the pot holds the meal
 - [ ] **LGM-04:** Cook Sweet Berry Custard -> needs a glass bottle; stacks to the D-rule size
 - [ ] **LGM-05:** Kill 20 sheep with a knife -> about half drop a raw rack; with a non-knife none
-- [ ] **LGM-06:** Kill a burning sheep with a knife -> cooked rack
+- [x] **LGM-06:** Kill a burning sheep with a knife -> cooked rack *2026-12-04 scratch server PASSED (r1204, SQ-W4G-10).*
 - [ ] **LGM-07:** Cut raw and cooked rack -> 4 mutton chops / 4 cooked mutton chops
 - [ ] **LGM-08:** Cook raw rack in furnace and on campfire -> cooked rack (B2)
 - [ ] **LGM-09:** Place Omurice, serve 4 with bowls -> 4 Bowl of Omurice, then leftovers bowl
-- [ ] **LGM-10:** Break a full and a part-eaten feast -> full: the feast item; part-eaten: a bowl
+- [x] **LGM-10:** Break a full and a part-eaten feast -> full: the feast item; part-eaten: a bowl *2026-12-04 scratch server PASSED (r1204, SQ-W4G-10).*
 - [ ] **LGM-11:** Feast Plating JEI tab -> three Large Meals pages
 - [ ] **LGM-12:** Hover both curries -> "Chicken Curry" (Large Meals) and "End Chicken Curry" (Ender's); Ender's recipes and old saves unaffected
 - [ ] **LGM-13:** Heatless crafts in JEI -> one `_manual_only` per pot meal, absent from the mechanical crafter
 - [ ] **LGM-14:** Display Delight: place a Rice Pudding -> placed block shows, picks back up
-- [ ] **LGM-15:** Eat Hearty Lunch -> Regeneration 5 s and Nourishment 3 min; Spice of Life counts complexity 6
+- [ ] **LGM-15:** Eat Hearty Lunch -> Regeneration 5 s and Nourishment 4 min (4800 ticks, the game value; owner, 2026-12-10); Spice of Life counts complexity 6
 - [ ] **LGM-16:** Eat the four complexity foods and the other 14 -> no `Item is not food` warning; SoL food list shows each once; the three feast servings count from the placed block and from the hand
 - [ ] **LGM-17:** Roasted Rack feast: both pot recipes -> raw-rack and cooked-rack recipes each give the feast; the grid craft appears as heatless only
 - [ ] **LGM-18:** Egg recipes with a duck, goose, parrot and turtle egg; a dragon egg -> the four accepted by Tomato Egg Soup, Omurice, Sweet Berry Custard; the dragon egg rejected
@@ -345,9 +339,15 @@ crafts; Large Meals Chicken Curry has no recipe at all: `creativedelight:farmers
 - [ ] **LGM-21:** Hover all 13 Large Meals foods that have an `lm_` block -> each shows the placeable tooltip line
 - [ ] **LGM-22:** Eat Pufferfish Broth -> Comfort 1 min and Nausea about 5 s; no poison
 - [ ] **LGM-23:** Can Omurice, Mushroom Pot Pie and Roasted Rack of Mutton (placed block + cans), then open each can -> can crafts; uncanning gives servings
-- [ ] **LGM-24:** JEI uses of the raw and cooked mutton rack -> no can recipe
+- [x] **LGM-24:** JEI uses of the raw and cooked mutton rack -> no can recipe *2026-12-04 scratch server PASSED (r1204, SQ-W3D-05).*
+- [ ] **LGM-25:** With no `largemeals-1.20.1-1.3.0.jar` in `upstream/`, start the game -> it starts; every Large Meals
+  item and feast block has its texture and name; a sheep killed with a knife still drops the rack
 
 ## 9. History
+
+- 2026-12-13: art and data bundled into the member (`creative-delight-members #8`), donor loading and the `build_deploy.py` donor
+  entry removed. 70 files match the donor jar except `en_us.json` (rewritten as the translator served it). Source only:
+  not built or installed.
 
 - 2026-11-04 (plan_meals_rolls_bbq.md A): Pufferfish Broth Nausea 5 s; feast cans for the three feasts; pot pie and plate-meal family overrides; LGM-21..24 added. Built into the CD jar; generator output waits for `/dumpall`.
 - 2026-11-02 (deep scan): CD jar with the member in `mods/` since 2026-11-02 14:01; scratch r1102b: SQ-LGM-01 to -09 PASS, SQ-LGM-10 FAIL (curry recipe id clash with Ender's).

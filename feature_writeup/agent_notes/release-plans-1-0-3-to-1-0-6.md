@@ -8,7 +8,7 @@ Merged 2026-10-19 from 4 memories (index compaction).
 
 ## plan-1-0-3
 
-The user asked for a plan only (no implementation) on 2026-09-30. Full design, tests and open questions live in `feature_writeup/plan_1.0.3.md`; indexed under "Release plans" in feature_writeup/README.md.
+The user asked for a plan only (no implementation) on 2026-09-30. Full design, tests and open questions live in `feature_writeup/plans_archive/plan_1.0.3.md`; indexed under "Release plans" in feature_writeup/README.md.
 
 Key findings: the 465 MB payload is 429 MB of jars; TrashSlot per-screen state is client-local `TrashSlotSaveState.json` (T toggles, `.default.json` is copied in when absent); Loading Protection `protectionDuration` 60, cap 300.
 
@@ -19,7 +19,7 @@ RD client side investigated 2026-09-30 (plan 3.5a, static only): client packet p
 **Why:** 1.0.3 focuses on smaller updates, server perf reports and three player-facing bugs.
 **How to apply:** build in the plan's order (SP, PR, IM, TS, DP, RD); move each built part into its own writeup and leave a status line in the plan. Related: [deploy-pipeline](deploy-pipeline.md), [perf-profiling-jfr](perf-profiling-jfr.md), memory `feature-writeup-pattern`.
 
-DP and PR status: [plan_1.0.3.md](../plan_1.0.3.md), [deploy.md](../deploy.md), [perf.md](../perf.md).
+DP and PR status: [plan_1.0.3.md](../plans_archive/plan_1.0.3.md), [deploy.md](../deploy.md), [perf.md](../perf.md).
 
 2026-10-02: the plan doc now covers planned AND done work for the version (user's convention). Section 0.1 "Also in 1.0.3" lists unplanned changes (EX, CB, VJ, CU, CN, NM, FM, WG, CF, DV), found by diffing against deploy/history/1.0.2.json + development/creativeCommon/jar_archive/creativeengineering-1.0.2.jar. Keep 0.1 current as more lands.
 
@@ -28,7 +28,7 @@ Status of each release (staged, deployed, dates): the header of its `feature_wri
 ## plan-1-0-4
 
 On 2026-10-02 the user said that everything after the last push (`d791885 "1.0.3 Deployed"`) is 1.0.4. Writeup:
-`feature_writeup/plan_1.0.4.md`, which follows the plan doc convention ([release-plans-1-0-3-to-1-0-6](release-plans-1-0-3-to-1-0-6.md)). IDs:
+`feature_writeup/plans_archive/plan_1.0.4.md`, which follows the plan doc convention ([release-plans-1-0-3-to-1-0-6](release-plans-1-0-3-to-1-0-6.md)). IDs:
 - XK: join-kick fix ([exposure-backport](exposure-backport.md))
 - RF: refmap fix ([exposure-backport](exposure-backport.md))
 - CB: camera bags moved to exposure_extras ([camera-bag-design](camera-bag-design.md))

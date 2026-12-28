@@ -1,4 +1,6 @@
 ## SQ-HH-1225 | count `drops .*minecraft:feather x1` == 2; count `drops .*: none` == 1
+@family server/entities/farming
+@feature hearth_and_harvest
 > forceload add 3384 3000
 > pbot spawn bot1 3384 -60 3000 minecraft:overworld survival
 > effect clear bot1
@@ -23,6 +25,8 @@ expect interact bot1 pl2: FAIL
 look count `drops .*minecraft:feather x1` == 2; count `drops .*: none` == 1; log matches `interact bot1 pl2: FAIL` (the cooldown read)
 
 ## SQ-HH-1234 | count `drops .*: none` == 1 (the 580-tick read), count `drops .*hearth
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3336 3048
 > pbot spawn bot1 3336 -60 3048 minecraft:overworld survival
 > effect clear bot1
@@ -42,6 +46,8 @@ sleep 3
 look count `drops .*: none` == 1 (the 580-tick read), count `drops .*hearthandharvest:manure x1` == 1 (the 1210-tick read); log has no `Error occurred while handling event`
 
 ## SQ-HH-1236 | count `drops .*hearthandharvest:manure x1` == 1; count `drops .*: none
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3432 3048
 > pbot spawn bot1 3432 -60 3048 minecraft:overworld survival
 > effect clear bot1
@@ -66,6 +72,8 @@ look count `drops .*hearthandharvest:manure x1` == 1; count `drops .*: none` == 
 pace 1
 
 ## SQ-HH-1327 | log matches `drops .*hearthandharvest:raspberry_pie_slice x1`; log mat
+@family server/player/farming
+@feature hearth_and_harvest
 > forceload add 3192 3480
 > pbot spawn bot1 3192 -60 3480 minecraft:overworld survival
 > effect clear bot1

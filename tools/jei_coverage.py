@@ -106,6 +106,8 @@ CYCLING_PAGES = {
 	'botania:dynamic/split_lens',
 	'botania:dynamic/black_hole_talisman_extract',
 	'chimes:glass_bells_custom',
+	'creativedelight:lunchbox/lunchbox_dye',
+	'creativedelight:lunchbox/lunchbox_soap',
 	'cloudstorage:balloon_arrow',
 	'computercraft:colour',
 	'computercraft:disk',
@@ -139,6 +141,8 @@ CYCLING_PAGES = {
 }
 
 UNCOVERED = {
+	'creativeequipment:backpack_skin_clear': ('pack', 'Skinned backpack alone: removes the skin, contents kept (JEI page on the backpacks, jei-coverage #46).', 'info'),
+	'powergrid:crafting_special_string_light_cord': ('mod', 'String Light Cord + dyes: bulb color pattern; the cord alone clears it (JEI page on the cord, jei-coverage #46).', 'info'),
 	'creativeequipment:elytra_duplication': ('pack', 'Elytra + Dragon Scale: crafts a fresh elytra and keeps the original.', 'stand-in'),
 	'alexsmobs:mimicream_repair': ('mod', 'Damaged item + Mimicream: repairs it (AMConfig mimicreamRepair, with a blacklist).', 'stand-in'),
 	'armor_trims:crafting_special_untrimming': ('mod', 'Trimmed armor alone: removes the trim.', 'info'),

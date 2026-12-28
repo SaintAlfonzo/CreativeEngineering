@@ -22,16 +22,6 @@ changelog and JEI world trees, the JFR events and the mixin member prefix.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=3b2557c68710 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 1, Testing 2), 12 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creative-common-publish #9` | Planned |  | P8 release: tag creativecommon-1.3.0, upload Common first, then the dependents |
-| `creativecommon/publish #2` | Testing | S+ C | Neutral defaults for wide distribution |
-| `creativesplit/engineering #10` | Testing | none | Carve Creative Engineering with the Computers rows, then the id swap |
-<!-- generated:status_index end open_work -->
-
 ## 1. What Engineering holds
 
 - **Java** (`com.SaintAlfonzo.creativeengineering`, the same package and subpackages as in Creative Common, so the moved
@@ -140,7 +130,7 @@ scratchpad only). The live `config/` file is left for the first boot to split (S
 
 Non-engineering content moved to Magic, Compat, Equipment, Brewing, Delight and Worldgen; Engineering keeps machines,
 metals, components, coils, wood processing, prepared flesh, hemp fabric, and now ships its own block and item assets.
-No config file of its own any more (sections in `creativecompat-common.toml`). Details: [plan_cb_polish.md](plan_cb_polish.md) 9.
+No config file of its own any more (sections in `creativecompat-common.toml`). Details: [plan_cb_polish.md](plans_archive/plan_cb_polish.md) 9.
 
 KubeJS-registered blocks (dust piles, plate blocks, coil blocks) get their blockstate and models from KubeJS's
 generated pack, which outranks the jar: the scripts set textures with `.textureAll()` / `.texture(face, ...)` and the jar
@@ -150,7 +140,7 @@ holds only the textures. Hand-made JSONs for these ids in the jar are ignored (t
 
 ### 4.2 Weathered Cardboard Box back from Creative Compat (2026-11-24, `creative-compat-publish #8`)
 
-Owner ruling W16 ([plan_wave1_publish.md](plan_wave1_publish.md)): the box returns before Compat 1.0.0. Id
+Owner ruling W16 ([plan_wave1_publish.md](plans_archive/plan_wave1_publish.md)): the box returns before Compat 1.0.0. Id
 `creativeengineering:weathered_cardboard_box` (the id it had in released packs up to 1.1.06); item dict key
 `weathered_cardboard_box` unchanged (now pointing here). Startup `items/decor_blocks.js` (stats of Dustrial Decor's
 box: strength 1.0, blast resistance 0.3, wool sound); axe tag in `tags/storageblocktags.js`; walk speed (soft tier)
@@ -165,7 +155,7 @@ list no longer lists the box. Tests: SQ-CEN-09 (id, tags, recipe), SQ-CEN-10 (ol
 
 ## 5. Tests
 
-Scratch SQ-CEN-01 to -08 ([scratch_queue.md](testing/scratch_queue.md)); SQ-CMG and SQ-CEQ run on the same jars.
+Scratch SQ-CEN-01 to -08 (`scratch_queue.md` (removed 2026-12-01)); SQ-CMG and SQ-CEQ run on the same jars.
 Scratch run r1122cc (2026-11-22, [scratch_run_2026-11-22.md](testing/scratch_run_2026-11-22.md) 8, Common 1.3.0 23c5050d): SQ-CC, SQ-CC12, SQ-CCO, SQ-CGE, SQ-CMV, SQ-CPP, SQ-SPFX pending rows PASS except SQ-CC-03, SQ-CC12-02, SQ-CPP-05 (sand layers, TODO `blockrunner #18`), SQ-SPFX-06 (stale roll medley can ids, TODO `mod-updates #3`) FAIL; SQ-CC-10, SQ-SPFX-01, -03 INCONCLUSIVE (unscripted halves).
 Scratch run r1114 (2026-11-14, [scratch_run_2026-11-14.md](testing/scratch_run_2026-11-14.md) 8): SQ-CEN-02, -02b, -05s PASS (legacy config carry and merge, shrapnel kill); SQ-CMV-02, -03 PASS (Common alone, Armor Trims outside the tested range warns once).
 Common with only its optional mods (no Compat, Calendar or other Creative jar): SQ-CCO-01 to -16, CQ-CCO-01 to -03 (server from `tools/scratch_query/cc_only_srv.sh`, batches `r1107cco/`); scratch r1107cco 2026-11-07: SQ-CCO-01..07, -09..16 PASS, SQ-CCO-08 PARTIAL (Create Gravity inert on the Common-only set, TODO `creativecommon/publish #3`), CQ-CCO-01..03 not run ([scratch_run_2026-11-07.md](testing/scratch_run_2026-11-07.md) 4).
@@ -175,7 +165,7 @@ client rows (creative_split.md 7.8).
 Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-CMV-02 PASS (clean shutdown, all dimensions saved, no exception).
 
 **Install** (game closed; all at once, the jars only work together): `./gradlew :creativeCommon:installToMods
-:creativeEngineering:installToMods :creativeCompat:installToMods :creativeCalendar:installToMods
+:creativeEngineering:installToMods :creativeCompat:installToMods :creativeAtmosphere:installToMods
 :creativeDevtools:installToMods :creativeDelight:installToMods :creativeBrewing:installToMods
 :creativeWorldgen:installToMods :creativeMagic:installToMods :creativeEquipment:installToMods --offline`. Common's
 install moves `creativeengineering-1.1.09.jar` to `development/creativeCommon/jar_archive/displaced/`. Revert: remove the
@@ -478,7 +468,7 @@ installed version and excludes its upper bound; a malformed range counts as out.
 | Required | Forge, Minecraft | `[43,)`, `1.19.2` | 43.3.9 |
 | Required | KubeJS (`kubejs`) | `[1902.6.2-build.73,1902.7)`, also in `mods.toml` (Common's scripts need its mixins) | 1902.6.2-build.73 |
 | Required through KubeJS | Rhino, Architectury (not declared by Common, no direct use) | KubeJS's own | 1902.2.3-build.284, 6.6.92 |
-| Optional, mixins (gated) | JEI 11.8.x, WTHIT (plugins only), Create 0.5.1 (`[0.5.1.i,0.5.2)`), Immersive Weathering 1.2.x, Immersive Engineering 9.2.x, Detail Armor Bar 2.6.x, Armor Trims 1.3.x, WorldEdit 7.2.x, Quark 3.4, Create Gravity 1.2.x, Nock Enough Arrows 1.2.x, Lightman's Currency 2.2.x, Legendary Tooltips 1.4.x (+ Iceberg), Pretty Pipes 1.13.x, FTB Library 1902.4.x, FTB Quests 1902.5.x, Wares 1.2.x, Patchouli 1.19.2-77+, AE2 12.9.x | exact bounds in `MOD_RANGE` | as in `mods/` |
+| Optional, mixins (gated) | JEI 11.8.x, WTHIT (plugins only), Create 0.5.1 (`[0.5.1.i,0.5.2)`), Immersive Weathering 1.2.x, Immersive Engineering 9.2.x, Detail Armor Bar 2.6.x, Armor Trims 1.3.x, WorldEdit 7.2.x, Quark 3.4, Create Gravity 1.2.x, Nock Enough Arrows 1.2.x, Alex's Mobs 1.21.x (`[1.21.1,1.22)`; the pack runs the 1.21.1 jar), Lightman's Currency 2.2.x, Legendary Tooltips 1.4.x (+ Iceberg), Pretty Pipes 1.13.x, FTB Library 1902.4.x, FTB Quests 1902.5.x, Wares 1.2.x, Patchouli 1.19.2-77+, AE2 12.9.x | exact bounds in `MOD_RANGE` | as in `mods/` |
 | Optional, plain compat (no version gate) | WTHIT, Supplementaries + Moonlight, Unlit Campfire, Framed Blocks, Farmer's Delight, Farmer's Respite, Applied Cooking, Create: Deep Dark (armor bar icons by id) | `*` | as in `mods/` |
 
 Optional rows use `versionRange="*"` in `mods.toml`: the gate skips an out-of-range mod, where a range there would stop the
@@ -609,7 +599,7 @@ Client notes (owner, Common + all optionals, 20:24): panorama, creative menu, to
 
 Not changed: `item_dict` WARN `incomplete -> kubejs:incomplete_item` (pack-registered item); the 66 `[mod names] ... not
 loaded` WARNs came from that instance's old config holding the pack's `overrides` list (delete the file to get the empty
-default). Tests SQ-CCB-01, CQ-CCB-01 to -03 ([scratch_queue.md](testing/scratch_queue.md)).
+default). Tests SQ-CCB-01, CQ-CCB-01 to -03 (`scratch_queue.md` (removed 2026-12-01)).
 
 ### 7.4 Low gravity for every falling entity, End oxygen, startup script phase (2026-11-08; built, NOT installed)
 
@@ -618,6 +608,12 @@ projectiles, boats, minecarts and every mob, with no network cost, the dimension
 rule working, a cleaner script load order, and the physics tags named for Compat. Owner answers: client mirror, keep
 low oxygen in the End, per-file header.
 
+- **Since 2026-12-17 the End's gravity is Creative Atmosphere's** ([creative_atmosphere.md](creative_atmosphere.md) 1.1, `[gravity] end`, default 0.5): one number for living things, items, projectiles, boats and fall damage, Create: Gravity's own End value and its 0.925 fall shrinking are off there (`CreateGravityEndMixin`) so the two never stack. Diving boots and elytra gliding keep Overworld gravity. The Mobs and Everything-else bullets below describe Create: Gravity's biome rule, which holds for any other gravity biome.
+- **Since 2026-12-18 Create: Gravity has no falling effect anywhere** (CA-35, `misc-gameplay #18`; Creative Atmosphere
+  `CreateGravityFallMixin`, which replaces `CreateGravityEndMixin`): its gravity handler never gets a biome entry, so no
+  gravity modifier and no fall shrinking in any biome it lists, and `LowGravity.pullScale` is vanilla outside the End
+  (the biome lookups, the client parse and `CreateGravityConfigAccessor` are gone). The Mobs, Everything else, Network and
+  Dimension limit bullets below are history; the End oxygen rule stays. Test: SQ-ATM-70 (batches r1218).
 - **Mobs**: Create: Gravity already lowers the gravity attribute of every living entity in a gravity biome except
   `#create_gravity:low_gravity_blacklist` (= `#forge:bosses`: Ender Dragon, Wither), elytra flyers, creative and
   spectator players and anyone in Create diving boots (`#create_gravity:anti_low_gravity_boots`); falling mobs also
@@ -696,7 +692,7 @@ Before the upload:
 7.6); item 3 (file changelog) is written in 7.6 for 1.3.0, which ships the whole change set since the 1.2.0 tag. Whether
 1.2.0 was ever public is unknown (owner chat, 2026-11-21), so 1.3.0 is the first upload.
 
-### 7.6 Update to 1.3.0 (2026-11-22, [plan_cc_publish_1_3.md](plan_cc_publish_1_3.md), TODO `creative-common-publish #1` to `#9`)
+### 7.6 Update to 1.3.0 (2026-11-22, [plan_cc_publish_1_3.md](plans_archive/plan_cc_publish_1_3.md), TODO `creative-common-publish #1` to `#9`)
 
 Owner ruling (2026-11-21): ship the entire change set since tag `creativecommon-1.2.0` (2026-11-13) as 1.3.0, because
 it adds library API and gameplay content, and require it from every dependent jar (`[1.3.0,)`). The change set is 84

@@ -1,0 +1,25 @@
+# Cold Sweat item settings: pack values only (plan_cold_sweat.md 2.13, rows largecontent/mod-additions #77, temperature #8, #18).
+# Forge fills in every other key with Cold Sweat's default on the first load.
+# No potions in the Hearth.
+# Fuel audit (temperature #18, CS-62): clay is no cold fuel; furnace-type heat fuels follow their furnace burn time against
+# coal (55); cold fuels follow the snowball (10): a snow layer is one snowball (10), a snow block 9 of them (90, SN-15);
+# Cold Sweat's ice (250) and packed ice (1000) kept, blue ice 2500. Positive Hearth values heat, negative cool.
+
+["Hearth Extras"]
+	"Allow Potions in Hearth" = false
+
+["Fuel Items"]
+	Boiler = [["#minecraft:planks", 10], ["#minecraft:coals", 55], ["#minecraft:logs_that_burn", 40], ["minecraft:dried_kelp_block", 40], ["minecraft:coal_block", 500], ["minecraft:magma_block", 333], ["minecraft:lava_bucket", 1000], ["minecraft:blaze_rod", 80], ["minecraft:blaze_powder", 40], ["minecraft:fire_charge", 50], ["minecraft:magma_cream", 40], ["immersiveengineering:coal_coke", 110], ["immersiveengineering:coke", 1000], ["create:blaze_cake", 200]]
+	Icebox = [["minecraft:snowball", 10], ["minecraft:snow", 10], ["minecraft:snow_block", 90], ["minecraft:powder_snow_bucket", 100], ["minecraft:ice", 250], ["minecraft:packed_ice", 1000], ["minecraft:blue_ice", 2500], ["immersive_weathering:icicle", 30]]
+	Hearth = [["#minecraft:planks", 10], ["#minecraft:coals", 55], ["#minecraft:logs_that_burn", 40], ["minecraft:dried_kelp_block", 40], ["minecraft:coal_block", 500], ["minecraft:magma_block", 333], ["minecraft:lava_bucket", 1000], ["minecraft:blaze_rod", 80], ["minecraft:blaze_powder", 40], ["minecraft:fire_charge", 50], ["minecraft:magma_cream", 40], ["immersiveengineering:coal_coke", 110], ["immersiveengineering:coke", 1000], ["create:blaze_cake", 200], ["minecraft:snowball", -10], ["minecraft:snow", -10], ["minecraft:snow_block", -90], ["minecraft:powder_snow_bucket", -100], ["minecraft:ice", -250], ["minecraft:packed_ice", -1000], ["minecraft:blue_ice", -2500], ["immersive_weathering:icicle", -30]]
+
+# Insulation (temperature #55, CS-114): sewing is the pack's insulation kinds ([temperature.clothing] insulationKinds in
+# creativeatmosphere-common.toml; the sewing table opens the pack's menu), so Cold Sweat's insulators and the built-in
+# points of its insulating armor are empty. Its insulating curios still count.
+[Insulation]
+	"Insulation Ingredients" = []
+	"Insulating Armor" = []
+
+# One fill is four drinks, pours or cauldron levels (row temperature #129).
+[Consumables]
+	"Waterskin Uses" = 4

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "creativeengineering:block/pylon/pylon_lv_top",
+    "side": "creativeengineering:block/pylon/pylon_lv_side"
+  }
+}

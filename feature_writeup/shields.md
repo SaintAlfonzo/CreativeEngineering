@@ -2,18 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=307fe03628e0 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Planned 4, Testing 1), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `gear/shields #2` | Planned | S P T | Knockback thresholds and per-tier disable cooldown |
-| `gear/shields #3` | Planned | S P | 1-damage ticks fully blocked |
-| `gear/shields #4` | Planned | S | Shield damage-type sanity check |
-| `gear/tuning #4` | Planned | S P | Gear upgrades keep every NBT |
-| `gear/shields #5` | Testing | S+ C P | Resistance while blocking with echo and up |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Seven tier shield items (copper, gold, diamond, netherite, echo, felsic, dragon) with their own textures | DEPLOYED (Creative Common, shipped since 1.0.3) |
@@ -284,6 +272,42 @@ message ids in `data/creativecommon/damage_tags/<name>.json`:
   - `DamageTags` is the API.
   - `DamageTagLogger` logs each new source once when `logSeenSources = true`.
 
+### 3.1 The copper shield ages (`shields #7`, R61, R68, R81, R88; built 2026-12-17)
+
+With Everything Copper loaded the copper shield ages while held (the selected or first slot, as that mod's own shield), through its
+`ICopperItem`: exposed, weathered, oxidized, with a look per stage (palette-swapped from the copper casing, banner patterns kept).
+A honeycomb in the crafting grid waxes it, the shield alone in the grid loses its wax and then one stage, no axe (D32); a waxed one
+is named "Waxed Exposed Copper Shield" (D33). Wax and stage carry over when it is smithed into an iron or gold shield. Copper poisoning
+counts a carried or worn unwaxed, fully oxidized copper shield like other copper gear; shield hits never poison (D25). Without Everything
+Copper the shield does not age. Tests SH-45, SH-46 below.
+
+### 3.2 Vanilla path and other mods' shield code (read before changing the hooks)
+
+- **Server hit path:** `LivingEntity#hurt` -> `isDamageSourceBlocked` -> `ShieldBlockEvent` -> wear -> the amount minus
+  the blocked part -> `blockUsingShield` (not for projectiles) -> `actuallyHurt`. `LivingHurtEvent` (and KubeJS
+  `EntityEvents.hurt`) fires even at 0 damage, so on-hit tool effects ([armor_effects.md](armor_effects.md) 2.3)
+  probably apply through a full block (read from bytecode, not seen in game).
+- **`ShieldBlockEvent#setBlockedDamage`** clamps to 0..original, so it can only lower a block. No other mod listened
+  to the event at the jar scan.
+- **Identify a shield** by `canPerformAction(SHIELD_BLOCK)` or `ShieldTier.of`, not `instanceof ShieldItem`: the IE
+  shield is an `UpgradeableToolItem`, the Alex's Mobs Shield of the Deep a plain item, the Skelewag sword a sword.
+- **IE shield upgrades** run from `LivingAttackEvent`, before vanilla, with IE's own copy of vanilla's arc test (hits
+  of 3 or more), so widening `isDamageSourceBlocked` doesn't reach them. The shock upgrade discards the projectile and
+  cancels the event: no `ShieldBlockEvent`.
+- **Forge's disable patch:** `Player#disableShield` puts the cooldown on the item in use, and `blockUsingShield` asks
+  the attacker's weapon through `ItemStack#canDisableShield`.
+- **Alex's Mobs:** `SharkToothArrow` overrides `damageShield`; `VoidWormShot` calls `disableShield`.
+- **MineColonies citizens** override `isBlocking` (`instanceof ShieldItem`, no 5-tick delay) and
+  `hurtCurrentlyUsedShield` (health loses at least 0.5, else half the armor-reduced amount; wear is half the amount).
+  Guards only equip `ShieldItem` subclasses.
+- **Other mods in the path:** Responsive Shields changes the 5 in `isBlocking`. Immersive Armors modifies the argument of
+  `actuallyHurt` (what is left after the shield, so it multiplies with the tiers); Vinery injects at the start of
+  `hurt` (fire resistance only). SecurityCraft's Taser and MCA's Grim Reaper only read `isBlocking`.
+- **Knockback:** the attacker's recoil (`blockUsingShield`) and the push on the holder (the attacker's own attack code)
+  both end in `LivingKnockBackEvent`, and the recoil fires first. Filter by the holder's identity, never a shared flag.
+- **New damage category:** add a `ShieldCategory` constant above `OTHER` (declaration order is priority) and reuse a
+  group. A new `ShieldGroup` gets its own config keys, with reduction 0 until `ShieldTier` says otherwise.
+
 ## 4. Limits and decisions
 
 ### Findings (2026-10-05)
@@ -334,6 +358,10 @@ message ids in `data/creativecommon/damage_tags/<name>.json`:
       game the 24 netherite recipes vanished from JEI entirely. Replaced 20:56.
   - Templates come from Armor Trims' bastion loot and its duplication recipe.
   - Decision 2026-10-05: keep the template rule; JEI now matches it (SH-43).
+  - A dedicated server reads the rule and the trim materials from `<world>/serverconfig/armor_trims.toml`, a client
+    (singleplayer too) from `config/armor_trims.toml`. The server file started at the mod's defaults until 2026-12-23: no
+    template needed, 17 materials, an empty Item Upgrading page. `defaultconfigs/armor_trims.toml` now gives new worlds the
+    pack's values, the deploy copies them into an existing one; change both files together. SQ-ATC-05, CQ-ATC-05.
 - **Open TODO in `ShieldTier`:** make the knockback thresholds more reasonable, and add a per-tier disable
   cooldown.
 
@@ -439,74 +467,74 @@ on F3+H. "Raise" means hold right click.
   Fireproof No, Blocks burning No, Blocks thorns No, Knockback threshold 2. Iron gets the same style of lines;
   diamond shows Blocks thorns Yes; netherite shows both Yes.
 - [ ] **SH-05 Partial physical block:** copper raised, let a zombie hit you from the front -> shield sound,
-  about 2.4 damage taken (vanilla shield used to take 0).
+  about 2.4 damage taken (vanilla shield used to take 0). *2026-12-04 scratch server (r1204, SQ-W3G-07): passed with a bare-handed bot instead of a zombie; the rest needs the game.*
 - [x] **SH-06 Percentage reduction:** PASSED 2026-09-24 (reduction confirmed working in game).
-- [ ] **SH-07 Facing, physical:** copper raised, zombie behind you -> full damage, no shield sound.
+- [ ] **SH-07 Facing, physical:** copper raised, zombie behind you -> full damage, no shield sound. *2026-12-04 scratch server (r1204, SQ-W3G-07): passed with a bare-handed bot instead of a zombie; the rest needs the game.*
 - [ ] **SH-08 Arrow:** iron raised, skeleton in front -> 40% blocked, no crash (the 2026-09-24 copper-arrow crash
   was a stale jar).
 - [ ] **SH-09 Piercing arrow:** shoot yourself with a Piercing crossbow bolt via a second player or a pillager
   holding one -> never blocked.
-- [ ] **SH-10 Fire from any side:** stand in fire with netherite raised, facing any way -> no burning damage,
-  shield sound on each tick.
+- [x] **SH-10 Fire from any side:** stand in fire with netherite raised, facing any way -> no burning damage,
+  shield sound on each tick. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-03).*
 - [ ] **SH-11 Lava wear:** netherite raised in lava -> no damage; durability drops by about 5 per lava tick
-  (4 damage -> 1+4).
-- [ ] **SH-12 Round-down:** walk into a cactus with diamond raised (physical 50%) -> no damage while raised,
-  shield sound per tick; lower it -> you take damage.
+  (4 damage -> 1+4). *2026-12-04 scratch server (r1204, SQ-W4G-08): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [x] **SH-12 Round-down:** walk into a cactus with diamond raised (physical 50%) -> no damage while raised,
+  shield sound per tick; lower it -> you take damage. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-03).*
 - [ ] **SH-13 Breakdown mode:** copper, `/summon lightning_bolt` next to you -> half the damage. Iron, same ->
   full damage (electric 0 in breakdown mode).
-- [ ] **SH-14 Poison never blocked:** `/effect give @s minecraft:poison 10`, dragon raised -> poison hurts,
-  no shield sound. (Changed 2026-10-05: gold used to block it.)
-- [ ] **SH-15 Unblockable:** dragon raised, `/effect give @s minecraft:wither 5` -> wither still hurts
-  (armor-piercing physical/other).
-- [ ] **SH-16 Knockback suppressed:** netherite raised, zombie hits -> no push. Copper raised -> pushed.
-- [ ] **SH-17 Dragon effects:** dragon raised, let a zombie hit you -> you get Regeneration, the zombie gets
-  Poison (5 s each).
-- [ ] **SH-18 Disable cooldown (player axe):** second player hits your raised shield with an axe -> shield
-  lowered for about 1 s (`disableCooldownTicks = 20`).
+- [x] **SH-14 Poison never blocked:** `/effect give @s minecraft:poison 10`, dragon raised -> poison hurts,
+  no shield sound. (Changed 2026-10-05: gold used to block it.) *2026-12-04 scratch server PASSED (r1204, SQ-W2E-02).*
+- [x] **SH-15 Unblockable:** dragon raised, `/effect give @s minecraft:wither 5` -> wither still hurts
+  (armor-piercing physical/other). *2026-12-04 scratch server PASSED (r1204, SQ-W2E-02).*
+- [x] **SH-16 Knockback suppressed:** netherite raised, zombie hits -> no push. Copper raised -> pushed. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-07).*
+- [x] **SH-17 Dragon effects:** dragon raised, let another player hit you -> you get Regeneration, the attacker gets
+  Poison (5 s each); the attacker must be a player (a zombie is undead and cannot be poisoned; SQ-W2E-04 2026-12-04). *2026-12-04 scratch server PASSED (r1204, SQ-W2E-04).*
+- [x] **SH-18 Disable cooldown (player axe):** second player hits your raised shield with an axe -> shield
+  lowered for about 1 s (`disableCooldownTicks = 20`). *2026-12-04 scratch server PASSED (r1204, SQ-W3G-07).*
 - [ ] **SH-19 Disable cooldown (mob axe):** a vindicator hits your raised diamond shield until it disables it
   (about 1 in 4 hits) -> shield drops, about 1 s cooldown, shield-break sound. Repeat with the iron shield.
 - [ ] **SH-20 Live durability:** change `[shields.copper].durability` to 50 in the config screen -> the copper
   shield's max durability shows 50 without restart. Put it back.
 - [ ] **SH-21 Iron durability and repair:** `minecraft:shield` shows max 336; anvil: iron ingot repairs it,
-  planks don't.
+  planks don't. *2026-12-04 scratch server (r1204, SQ-W3D-11): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **SH-22 Tier repair:** anvil repairs diamond with a diamond, dragon with a dragon scale; wrong material
   is refused.
 - [ ] **SH-23 Breaking:** worn shield breaks on a block -> break sound, slot emptied, shield lowered.
 - [ ] **SH-24 Master switch:** `[shields] enabled = false` -> copper blocks 100% of a zombie hit and none of
   fire (vanilla rules). Set back to true.
-- [ ] **SH-25 Recipes:** JEI shows the copper/iron/gold shaped recipes, the smithing chain to netherite, and the
-  echo/felsic/dragon assemblies; vanilla's plank shield recipe is gone.
+- [x] **SH-25 Recipes:** JEI shows the copper/iron/gold shaped recipes, the smithing chain to netherite, and the
+  echo/felsic/dragon assemblies; vanilla's plank shield recipe is gone. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-11).*
 - [ ] **SH-26 Smithing keeps NBT:** put a banner on an iron shield (crafting grid), enchant and name it, smith
   it to diamond -> name, enchantments and banner kept.
 - [ ] **SH-27 Assembly NBT, F5:** carry the SH-26 shield on to netherite, then run it through echo assembly ->
   name and enchantments kept; expected: banner lost.
-- [ ] **SH-28 Dragon autorepair:** damage a dragon shield and carry it -> durability recovers over time.
+- [x] **SH-28 Dragon autorepair:** damage a dragon shield and carry it -> durability recovers over time. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-09).*
 - [ ] **SH-29 Damage tag reload:** remove `lightningBolt` from `electric.json` in a datapack override and
   `/reload` -> copper no longer blocks lightning. Remove the override.
 - [ ] **SH-30 Seen-sources log:** `[damage_tags] logSeenSources = true`, get hurt by fire and a zombie ->
   `logs/latest.log` has one `[damage-tags] seen msgId=...` line each with their tags. Turn it off.
-- [ ] **SH-31 Fireproof:** throw a netherite shield into lava -> it survives; a diamond shield burns.
+- [ ] **SH-31 Fireproof:** throw a netherite shield into lava -> it survives; a diamond shield burns. *2026-12-04 scratch server (r1204, SQ-W2E-10): both survive. The netherite half passes; the diamond half follows item physics R14 (diamond is lavaproof), so this text needs an update.*
 - [ ] **SH-32 MineColonies guard:** give a guard a diamond shield -> it equips and raises it.
 - [ ] **SH-33 Banner on every tier:** crafting grid, copper shield + any banner -> bannered copper shield; same
   for gold, diamond, netherite, echo, felsic, dragon. The banner shows on the tier texture, and an already
   bannered shield can't take a second banner.
-- [ ] **SH-34 Burn ticks below netherite:** walk through a fire block and step out still burning, diamond
-  raised -> you burn, no shield sound. Stand in a campfire with gold raised -> same.
+- [x] **SH-34 Burn ticks below netherite:** walk through a fire block and step out still burning, diamond
+  raised -> you burn, no shield sound. Stand in a campfire with gold raised -> same. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-03).*
 - [ ] **SH-35 Burn ticks from netherite:** on fire with netherite raised -> no burning damage, shield sound per
   tick. Same in a campfire, on a magma block and on a lit Farmer's Delight stove. Diamond on magma or a stove
-  -> full damage, no shield sound.
+  -> full damage, no shield sound. *2026-12-04 scratch server (r1204, SQ-W4G-08): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **SH-36 Fireball still blocks:** diamond raised, a dispenser shoots a fire charge at your front -> blocked
   as a projectile (physical 50%), shield sound.
-- [ ] **SH-37 Wither never blocked:** `/effect give @s minecraft:wither 5`, dragon raised -> wither hurts, no
-  shield sound.
-- [ ] **SH-38 Instant damage still blocks:** gold raised, `/effect give @s minecraft:instant_damage` -> 6 damage,
-  30% blocked (4.2 taken), shield sound. Only poison and wither ticks are excluded.
-- [ ] **SH-39 Thorns below diamond:** iron raised, walk into a cactus and through a sweet berry bush -> full
-  damage, no shield sound.
+- [x] **SH-37 Wither never blocked:** `/effect give @s minecraft:wither 5`, dragon raised -> wither hurts, no
+  shield sound. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-02).*
+- [x] **SH-38 Instant damage still blocks:** gold raised, `/effect give @s minecraft:instant_damage` -> 6 damage,
+  30% blocked (4.2 taken), shield sound. Only poison and wither ticks are excluded. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-01).*
+- [x] **SH-39 Thorns below diamond:** iron raised, walk into a cactus and through a sweet berry bush -> full
+  damage, no shield sound. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-03).*
 - [ ] **SH-40 Barbed pane:** diamond raised, stand in a Dustrial Decor barbed pane -> no damage, shield sound per
   tick; gold -> damage.
-- [ ] **SH-41 Modded effect ticks:** `/effect give @s everythingcopper:copper_poisoning 10` and
-  `/effect give @s alexsmobs:exsanguination 10`, dragon raised -> both hurt, no shield sound.
+- [x] **SH-41 Modded effect ticks:** `/effect give @s everythingcopper:copper_poisoning 10` and
+  `/effect give @s alexsmobs:exsanguination 10`, dragon raised -> both hurt, no shield sound. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-02).*
 - [ ] **SH-42 Netherite smithing (F8):** smithing table, diamond shield + Netherite Upgrade Smithing Template +
   netherite ingot -> netherite shield, template used up. Without the template -> no result (Armor Trims).
 - [ ] **SH-43 JEI shows the template (F8):** look up the netherite shield's recipes (R) -> an Item Upgrading
@@ -520,8 +548,19 @@ on F3+H. "Raise" means hold right click.
   for 2 s. Felsic: Resistance II for 2 s. Dragon: Regeneration I (5 s) and Resistance II (2 s); the zombie gets
   Poison. Netherite and below: no effect. The tooltip "On block, you gain:" lists the same. Defaults in
   `ShieldTier` (Creative Common 1.1.01, 2026-10-22) and in the dev `creativeengineering-common.toml`.
+- [ ] **SH-45 Copper shield ages:** hold a copper shield (selected slot) with `speedFactor` raised -> exposed, weathered, oxidized, name and
+  picture change each stage; honeycomb in the grid waxes it ("Waxed ..."), alone in the grid it loses wax, then one stage. (SQ-SH-45 PASS
+  2026-12-17, r1219a, 9 checks; look CQ-SH-45 is an owner look that reads right: [user_checks.md](testing/user_checks.md) "Looks of plan 3")
+- [x] **SH-46 Shield poisoning:** an oxidized copper shield in the inventory can poison its carrier, a waxed one cannot; hits on the shield never
+  poison. (SQ-SH-46 PASS 2026-12-17, r1219a, 13 checks)
+
+### Owner looks on client captures (2026-12-28)
+
+- CQ-SH-45 (copper shield stage colors) and CQ-SH-03 (netherite shield Item Upgrading page) passed.
 
 ## 8. History
+
+- 2026-12-17: the copper shield ages, waxes and scrapes (3.1, `shields #7`); SH-45, SH-46.
 
 - 2026-09-20: research (shield block path and every mod touching shields); tier shields and the damage tag
   layer built.
@@ -553,10 +592,10 @@ on F3+H. "Raise" means hold right click.
 - 2026-10-11: ships in pack 1.0.5 (staged, not deployed): the 2026-10-05 changes are all in the staged Creative Common
   1.0.5 jar (md5 68509043; it replaced both 2026-10-05 builds). Single-player boot with it: no mixin errors.
 - 2026-10-14: pack 1.0.5 was never deployed; everything above that was staged for it ships in pack **1.0.6** (STAGED
-  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plan_1.0.6.md)), unchanged.
+  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)), unchanged.
 - 2026-10-18: felsic shield recipe values corrected to "hardcoded" (no `CRAFTING.FELSIC_SHIELD` section exists); the
   ladder and its assemblies are written up in [gear_tuning.md](gear_tuning.md).
-- 2026-10-19: felsic shield values configurable (`CRAFTING.FELSIC_SHIELD`); `DamageFlag` / `DamageTags` / `DamageTagSnapshot` pre-loaded in `commonSetup` against the 2026-09-24 `NoClassDefFoundError` (Creative Common 1.0.9, [plan_1.0.9.md](plan_1.0.9.md)).
+- 2026-10-19: felsic shield values configurable (`CRAFTING.FELSIC_SHIELD`); `DamageFlag` / `DamageTags` / `DamageTagSnapshot` pre-loaded in `commonSetup` against the 2026-09-24 `NoClassDefFoundError` (Creative Common 1.0.9, [plan_1.0.9.md](plans_archive/plan_1.0.9.md)).
 - 2026-10-22: Resistance on block for echo (I), felsic and dragon (II), 2 s (`gear/shields #5`): `ShieldTier` defaults and
   the instance toml's `shielderEffects`. Creative Common 1.1.01 in `mods/`, not run. SH-44; scratch probe SQ-GM-01.
 - 2026-10-22 (second bulk run): SQ-GM-01 PASS on the scratch server (pillager attackers); the SH-44 tooltip stays in game.

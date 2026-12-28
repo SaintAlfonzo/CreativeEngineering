@@ -1,6 +1,6 @@
 # Brief: gear / tuning
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# gear`, Sub `tuning`; updated 2026-10-31 (brief sweep: rows #14
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# gear`, Sub `tuning`; updated 2026-10-31 (brief sweep: rows #14
 to #20 added, #2 / #3 moved to Built, line refs re-checked). Reference writeups:
 [gear_tuning.md](../gear_tuning.md) (hub: ladder 2.1, stats 2.2 / 2.3, NBT carry 2.7, findings F1 to F13, tests GR-01 to
 GR-30), [shields.md](../shields.md) (2.7 recipes, F5 banners, F8 Armor Trims smithing), [armor_effects.md](../armor_effects.md)
@@ -661,7 +661,7 @@ Settle what the owner's note means, then make the dragon hoe treat Create's tree
 meal.
 
 ### Now
-- **Built 2026-11-16 (owner ruling R7, [plan_small_fixes_1116.md](../plan_small_fixes_1116.md) P4; Creative Equipment
+- **Built 2026-11-16 (owner ruling R7, [plan_small_fixes_1116.md](../old_plans_need_execute/plan_small_fixes_1116.md) P4; Creative Equipment
   installed, not run; no test).** Reading A is retired: the charm keeps its refund for vanilla bone meal only.
   `BonemealCharmMixin` (Creative Equipment) refunds only when the used item is `minecraft:bone_meal`, so a
   `BoneMealItem` subclass from another mod is never refunded; tree fertilizer, manure, IE and Botania fertilizer and

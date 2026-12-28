@@ -4,18 +4,8 @@
 
 Moved from agent memory 2026-11-16 (last edited there 2026-10-02). Repo status docs win over any status line here.
 
-2026-10-02: the user asked for hoe harvest areas per hoe (copper/gold 2x2, iron 3x3, diamond/netherite
-4x4, end gear 5x5) with an auto tooltip. Quark only does odd centered squares (radius r -> 2r-1).
+Writeup: [crops.md](../crops.md) section 2.3 (size per hoe, even sizes, tooltip, mixins; tests CR-26 to CR-30). Quark
+only does odd centered squares. Change sizes by editing the `hoe_harvest/NxN` item tags, not Java; untagged hoes use
+Quark's configured radius. Both area mixins inject at the `getRange` call and replay Quark's loop.
 
-- Tags `creativeengineering:hoe_harvest/<N>x<N>` (N 1..9, largest wins) in kubejs equipmenttags.js
-  "Hoe harvest area". I chose the unlisted ones: wood/stone 1x1, IE steel + manasteel 3x3, elementium
-  4x4, echo/felsic/dragon 5x5. Untagged hoes fall back to Quark's config radius.
-- Creative Common `crops/HoeHarvestArea` (size + area; even N reaches one further on the side of
-  `player.getLookAngle()` per axis), `crops/HoeHarvestTooltip` (lang `creativeengineering.hoe_harvest.*`),
-  `mixin/QuarkHoeAreaHarvestMixin` (SimpleHarvestModule.click) + `QuarkHoeAreaBreakMixin`
-  (HoeHarvestingModule.onBlockBroken): inject at the `getRange` INVOKE, require = 1, replay Quark's loop.
-- Tests CR-26..30 in crops.md section 7 (state there).
-
-**How to apply:** change sizes by editing the tags, not Java. See [crops-harvest-writeup](crops-harvest-writeup.md), [creative-common-coremod](creative-common-coremod.md).
-
-2026-10-02: this ships as Creative Common **1.0.4** (pack 1.0.4), not 1.0.3; now in mods/. See [release-plans-1-0-3-to-1-0-6](release-plans-1-0-3-to-1-0-6.md).
+Related: [crops-harvest-writeup](crops-harvest-writeup.md), [creative-common-coremod](creative-common-coremod.md).

@@ -11,7 +11,7 @@ standalone `-01`; mod id `displaydelight`, display name "Display Delight (Creati
 `displaydelight-1.2.0.jar` (moved to `development/backportedDisplay/jar_archive/displaced/`). Evaluated 2026-10-25 against
 `devmods/checkNewerVersionForContent/displaydelight-1.7.0.jar` (1.20.1 / Forge), method in
 [devmods_evaluation.md](devmods_evaluation.md) section 1. Plan row: `largecontent/mod-additions #22` in
-[todo/TODO.md](todo/TODO.md). How the pack uses the mod: [placeable_food.md](placeable_food.md),
+[todo/TODO.md](todo/todo.csv). How the pack uses the mod: [placeable_food.md](placeable_food.md),
 [placeable_catalog.md](placeable_catalog.md).
 
 **Licence:** LGPLv3 for the mod code and models (Copyright (c) 2024 jkvin114), with a third-party MIT notice (owner-supplied
@@ -23,15 +23,6 @@ are in `development/creativeDelight/members/display/NOTICE-upstream-LGPL.txt`, s
 pack has today (95 with Creative Delight's Farmer's Delight 1.3.4 foods); every 1.2.0 block for a mod in the pack keeps its id, so placed blocks stay.
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=8e46b1edbfd8 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creativedelight/members #36` | Testing | S | Display tentacle plate id lost in old worlds |
-| `largecontent/mod-additions #22` | Testing | S~ C P | Display Delight 1.7.0 port |
-<!-- generated:status_index end open_work -->
 
 ## 1. How it was read
 
@@ -87,7 +78,7 @@ Kept although nothing links to them today: 5 Ender's and 8 Delightful blocks for
 | Wandering trader sells display items whose source mod is missing | **not ported**: those blocks are not in the port (section 4) |
 | Creative tab "Display Delight" with every display item; `DisableCreativeTabItems` empties it | ported (1.2.0 had no tab for food items; JEI lists them either way) |
 | Flame particles on spicy foods (`block/fiery`), steam on hot drinks (`HotDrinkBlock`) | ported (client); in the port: Blazing Chili (the other 7 fiery blocks are My Nether's Delight) and 15 hot drinks |
-| A display block placed on something that is not a full top face (fence, slab top edge, another display block, open trapdoor) stays and grows a wooden leg (`support` state, `wood_support` model); 1.2.0 needed a sturdy top face | ported; `#displaydelight:support_exceptions` also holds `#creativedelight:counter_supports`, so on a Kitchen Counter the plate sits on the worktop with no leg |
+| A display block placed on something without a sturdy top center (bottom slab, another display block, open trapdoor; a fence post counts as sturdy, so no leg there) stays and grows a wooden leg (`support` state, `wood_support` model); 1.2.0 needed a sturdy top face | ported; `#displaydelight:support_exceptions` also holds `#creativedelight:counter_supports`, so on a Kitchen Counter the plate sits on the worktop with no leg |
 | Pistons destroy display blocks (1.20 `PushReaction.DESTROY`) | ported as a block override (1.19.2 has no property for it) |
 | 1.2.0's client mixin adding "Placeable" lines to food tooltips | gone upstream; the pack's own placeable lines ([tooltips.md](tooltips.md)) are unaffected |
 | `Tooltips` and `WanderingTraderSellFoodBlock` config keys | dropped (unused); Forge rewrites `config/displaydelight-common.toml` on first load |
@@ -185,7 +176,7 @@ Farmer's Delight Onion Soup.
 ## 6. Tests
 
 Scratch-server halves are queued as SQ-DDP, the client halves as CQ-DDP in
-[testing/scratch_queue.md](testing/scratch_queue.md). Nested-jar rerun (2026-11-02): DDP-13 is SQ-DDP-06 and SQ-DDP-07; DDP-01 is SQ-DDP-01 and CQ-CDJ-01; run plan in the
+`scratch_queue.md` (removed 2026-12-01). Nested-jar rerun (2026-11-02): DDP-13 is SQ-DDP-06 and SQ-DDP-07; DDP-01 is SQ-DDP-01 and CQ-CDJ-01; run plan in the
 queue section SQ-CDJ5.
 
 - [ ] **DDP-01 Load:** start the game. -> No `displaydelight` error in `logs/latest.log`; the mod list shows "Display Delight
@@ -204,15 +195,15 @@ queue section SQ-CDJ5.
   inventory, the plate stays.
 - [ ] **DDP-06 Silk touch:** break a placed Beef Stew with a silk-touch pickaxe. -> Drops the "Placed Beef Stew" item.
 - [ ] **DDP-07 Particles:** place Blazing Chili and Hot Cocoa. -> Flames above the chili, steam above the cocoa.
-- [ ] **DDP-08 Legs:** place a stew on a fence and on a slab. -> Wooden leg under it. On a Kitchen Counter. -> No leg,
-  sits on the worktop.
+- [ ] **DDP-08 Legs:** place a stew on a bottom slab. -> Wooden leg under it. On a fence post or a Kitchen Counter. -> No
+  leg (fence: sturdy top center, as upstream 1.7.0), sits on the post or the worktop.
 - [ ] **DDP-09 Pack dishes:** place Shakshouka and Omelette (Creative Common dishes), break each. -> Bowl and tray textures
   (no purple / black), one food each.
 - [ ] **DDP-10 Pistons:** push a plated food with a piston. -> It breaks and drops.
 - [ ] **DDP-11 Names and icons:** JEI and WTHIT on 5 new blocks. -> "Placed ..." / "Plated ..." names, 3D icons (no
   purple cube).
-- [ ] **DDP-12 Catalog:** `/dumpplaceable`, then `python3 tools/placeable_catalog.py`. -> About 95 more Display Delight
-  links than the 2026-10-24 dump; nothing unexpected under "Display Delight gaps".
+- [ ] **DDP-12 Catalog:** `/dumpplaceable`, then `python3 tools/placeable_catalog.py`. -> 229 Display Delight links
+  (217 on 2026-10-30; the 2026-10-24 dump had about 95 fewer); nothing unexpected under "Display Delight gaps".
 
 ## 7. History
 

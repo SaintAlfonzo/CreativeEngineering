@@ -2,7 +2,7 @@
 // Forge 1.19.2 (feature_writeup/immersive_portals.md 2.1.1): RegisterCapabilitiesEvent block -> forge/TempadCapabilities;
 // TicketController -> ForgeChunkManager validation callback; the required_location_upgrade feature pack -> config
 // require_location_upgrade + forge/RequiredLocationUpgradeCondition; NeoForge events -> their Forge 1.19.2 names.
-// The upstream art and data come from tempad_upstream/ (forge/UpstreamJars, forge/UpstreamTranslator).
+// The upstream art and data come from upstream/ (forge/UpstreamJars, forge/UpstreamTranslator).
 package earth.terrarium.tempad;
 
 import earth.terrarium.tempad.client.TempadClient;

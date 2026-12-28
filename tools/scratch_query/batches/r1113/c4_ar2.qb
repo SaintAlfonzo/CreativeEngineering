@@ -23,6 +23,8 @@
 pace 2
 
 ## SQ-FLR-03 | Millstone: 20 flesh give exactly 20 meat items (drained into a chest)
+@family server/blocks/mobs
+@feature visceral_heap
 > forceload add 40190 39990 40270 40010
 sleep 3
 > fill 40195 -60 39995 40205 -50 40005 minecraft:air
@@ -47,6 +49,8 @@ reject \[zc4\] inv 40200 -59 40000 total=\d+ .*biomesoplenty:flesh x
 look the chest pools line: meat=20 exactly, flesh used up (millstone inv line empty or near empty); bone near 15, eye near 5, misc near 5; the hopper itself may still hold up to 5 stacks (zc4 inv 40200 -60 40000 by hand if meat is 15-19)
 
 ## SQ-FLR-02b | crushing wheel rig: controller forms AND is valid (setup for SQ-FLR-04)
+@family server/blocks/mobs
+@feature visceral_heap
 # r1114: on a fresh world the c4_ar rig is not there: build the wheels and first-try motors when absent (c4_ar's lines)
 > forceload add 40190 39990 40270 40010
 > execute unless block 40220 -58 40000 create:crushing_wheel run setblock 40220 -58 40000 create:crushing_wheel[axis=z]
@@ -67,6 +71,8 @@ expect FLR crusher valid ok
 > data get block 40222 -58 40000 Speed
 
 ## SQ-FLR-04 | Crushing wheels: 100 pus bubbles about 25 slimeballs, 100 hair about 50 string, nothing else
+@family server/entities/mobs
+@feature visceral_heap
 > kill @e[type=minecraft:item,x=40215,y=-64,z=39995,dx=12,dy=12,dz=10]
 > summon minecraft:item 40221.5 -56.5 40000.5 {Item:{id:"biomesoplenty:pus_bubble",Count:64b}}
 sleep 25
@@ -85,6 +91,8 @@ count \[zc4\] pools meat=0 bone=0 eye=0 misc=0 slime=0 string=(3[5-9]|[4-5]\d|6[
 look first pools line ~25 slime only, second ~50 string only; pus_bubble / hair under "others" means the wheels did not take (or not all of) the stack
 
 ## SQ-FLR-05 | Mixer and basin, heated half: blood renders (the unheated half PASSed in c4_ar)
+@family server/blocks/mobs
+@feature visceral_heap
 > setblock 40240 -60 40000 create:blaze_burner[blaze=smouldering]
 > setblock 40240 -59 40000 minecraft:air
 > setblock 40240 -59 40000 create:basin
@@ -122,6 +130,8 @@ count \[zc4\] tanks 40240 -59 40000 biomesoplenty:blood 250 >= 2
 look heated: flesh 250 mB blood (+ a bone 1 in 4), porous 500 mB, tendons 250 mB, the inv lines show the input used up; the first fuel line (coal block) should already say kindled
 
 ## SQ-BREED-03 | a bee pollinates a wild carrot (poppy hive as control; isfood half PASSed in c4_ar)
+@family server/entities/mobs
+@feature breeding_audit
 > forceload add 40705 39985 40750 40015
 > time set 1000
 > weather clear 100000
@@ -160,6 +170,8 @@ count \[zc4\] bee .* flower=40723,-60,40000 >= 1
 look bee positions change between the readings (the bees move); a carrot-hive bee records flower=40723,-60,40000 (or FlowerPos 40723 -60 40000 in the first hive's Bees); the control hive's bees record the poppy 40739 -60 40000. Poppy found and carrot never = real (wild carrot not pollinable); neither found and the bees still frozen = environment (INCONCLUSIVE)
 
 ## SQ-FDI-02 | which of the 20 foods fdj ate (c4_ar) did not count (carrot=19 applepie=19)
+@family server/blocks/food
+@feature food_dictionary
 > pbot spawn fdj 40600.5 -60 40010.5 minecraft:overworld survival
 sleep 3
 > zc4 sol fdj minecraft:apple
@@ -188,6 +200,8 @@ count \[zc4\] sol fdj .*carrotHas=true >= 19
 look the one line with carrotHas=false (and applepieHas=false) names the food neither book counted; check that item for a food blacklist or a non-food override in the pack before calling it a bug. Max health 22 is Spice of Life: Raspberry Pie's health rung at 5 diet foods (ladder.json), not Carrot hearts
 
 ## SQ-FDI-03 | vanilla cake and candle cake: did the bot's use bite the cake?
+@family server/player/food
+@feature food_dictionary
 > forceload add 40590 39990 40620 40020
 sleep 3
 > fill 40610 -60 39998 40616 -58 40004 minecraft:air

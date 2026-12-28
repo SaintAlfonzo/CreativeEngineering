@@ -2,10 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=82c9ec667fb6 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 1 Complete.
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Pack default screens (`[trash_slot] enabledScreens`, switched on once per client) | DEPLOYED with 1.0.3 (Creative Common 1.0.3) |
@@ -20,7 +16,7 @@
   `CEConfig.TrashSlot`.
 - **Knobs:** `config/creativeengineering-common.toml` `[trash_slot]`: `enabledScreens`, `allContainers`, `excludedScreens`, `positions`, `splitBackpacksByTier`.
 - **Per-client state:** `TrashSlotSaveState.json` (TrashSlot's, one entry per screen) and `TrashSlotSaveState.ce.json` (ours: screens the pack has switched on once). Both live in the game folder and are never deployed.
-- **Keys (TrashSlot):** `T` shows or hides the slot on the current screen, Shift+T locks its position, Delete deletes the hovered stack, Shift+Delete deletes every matching stack. Drag the slot to move it.
+- **Keys (TrashSlot):** `T` shows or hides the slot on the current screen, Shift+T locks its position (on a filled slot under the pointer Shift+T shares the item in chat instead, [pets.md](pets.md) section 4), Delete deletes the hovered stack, Shift+Delete deletes every matching stack. Drag the slot to move it.
 
 ## 1. Overview
 

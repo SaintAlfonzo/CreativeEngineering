@@ -106,7 +106,7 @@ configVersion = 5
 	accidentalAttackRecoveryEnabled = true
 	allowVanillaTaming = true
 	enableFallDamage = false
-	enableTotemReroll = false
+	enableTotemReroll = true
 
 [misc]
 	shouldAlwaysRenderName = true

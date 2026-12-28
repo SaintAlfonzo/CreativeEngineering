@@ -1,6 +1,6 @@
 # Brief: food / types-and-tuning
 
-Written 2026-10-21 from [TODO](../todo/TODO.md) `# food`, rows with Sub `types-and-tuning`; updated 2026-10-31 (brief
+Written 2026-10-21 from [TODO](../todo/todo.csv) `# food`, rows with Sub `types-and-tuning`; updated 2026-10-31 (brief
 sweep: rows 13, 16 to 19 added; #3, #4, #6, #9 brought to the pack of 2026-10-31; Testing rows #2, #5, #10 cut to one
 line). Reference writeups: [food.md](../food.md) (sections 2.3, 3.5, 3.8, 4.2, 4.3; test prefix `FO-`),
 [food_families.md](../food_families.md) (`FF-`), [comfort_nourishment.md](../comfort_nourishment.md) (`CNS-`),

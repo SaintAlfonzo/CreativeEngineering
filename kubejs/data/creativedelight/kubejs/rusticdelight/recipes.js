@@ -16,13 +16,13 @@ ServerEvents.recipes(e => {
 		//######################### Baking (oven.md 2.6) ######################### The new cookies and cheesecakes join
 		// the pack's baking overhaul: upstream's grid recipes out, oven only. Cookies: cookie dough + 2 flavor -> 12.
 		// Maple Cookie (Abnormals Delight, its Autumnity syrup is not in the pack): maple foods take half Rustic's
-		// syrup, half honey as their main flavor (owner, TODO creativedelight/members #16), so one syrup and one honey;
+		// syrup, half honey as their main flavor (owner, TODO creativedelight/members #16), so one syrup and one honey (bottle or comb);
 		// it does not clash with the Syrup Cookie. Each family call sweeps the cookie's and cheesecake's other recipes.
 		var COOKIES = [ // G5 begin (family calls only)
 			[i.syrup_cookie, i.syrup],
 			[i.coffee_cookie, i.roasted_coffee_beans],
 			[i.cherry_blossom_cookie, i.t_cherry_blossom],
-			[i.maple_cookie, i.syrup, i.honey_bottle],
+			[i.maple_cookie, i.syrup, [i.honey_bottle, i.honeycomb]],
 		] // G5 end
 		COOKIES.forEach(c => F.cookieBake(c[1], c[0], c[2]))
 		// Cheesecakes bake like pies with a cheese or a milk: pie crust + 3 flavor + 1 sweet + a cheese wedge or slice,
@@ -43,14 +43,13 @@ ServerEvents.recipes(e => {
 		//######################### Potato Salad ######################### One Potato Salad (TODO merges/dishes #4, owner;
 		// item_merges.md 2.17): Rustic Delight's stays, with its texture; More Delight's and Oceanic Delight's merge into
 		// it (CD swap lists merges_moredelight.json, merges_oceanic_delight_potato.json). Their recipes go (Oceanic's
-		// pickle and cabbage input with them). Cooking Pot: 2 potatoes of any kind (potato, sweet potato, or their slices),
-		// 1 egg, 1 milk, 1 onion or garlic, in a bowl; by hand the same plus 1 more potato.
+		// pickle and cabbage input with them). A salad is crafted in a bowl (food family rule R14), no pot or mixer: 3 potatoes
+		// of any kind (potato, sweet potato, or their slices), 1 egg, 1 milk, 1 onion or garlic.
 		var POTATO_ANY = [i.any_potato, i.t_vegetables_sweet_potato]
-		var ONION_OR_GARLIC = [i.onion, i.t_crops_garlic]
+		var ONION_OR_GARLIC_COLD = [i.t_onion_any, i.t_garlic_any]   // raw or pickled (dishes/meals #29)
 		;['rusticdelight:potato_salad', 'moredelight:cooking/potato_salad', 'oceanic_delight:potato_salad'] // G5 (R.remove ids)
 			.forEach(id => R.remove({ id: id }, e))
-		R.fdCooking([POTATO_ANY, POTATO_ANY, i.eggs, i.milk, ONION_OR_GARLIC], i.potato_salad, e, 'potato_salad', 1.0, 200, i.bowl)
-		R.shapeless(i.potato_salad, [POTATO_ANY, POTATO_ANY, POTATO_ANY, i.eggs, i.milk, ONION_OR_GARLIC, i.bowl], e,
+		R.shapeless(i.potato_salad, [POTATO_ANY, POTATO_ANY, POTATO_ANY, i.eggs, i.milk, ONION_OR_GARLIC_COLD, i.bowl], e,
 			'potato_salad_manual_only')
 
 		//######################### Egg solution #########################
@@ -59,9 +58,6 @@ ServerEvents.recipes(e => {
 			// Batter: wheat flour, cornmeal or rice in each grain slot (TODO dishes/ingredients #24; was 2 wheat flour)
 			R.createMixing(Item.of(i.batter, 2), [[i.t_flour_or_cornmeal, i.rice], [i.t_flour_or_cornmeal, i.rice], Item.of(i.bowl, 2),
 				Fluid.of(f.egg_solution, 250)], e, 'batter_egg_solution', 'heated')
-			// Potato Salad: the pot recipe's 2 potatoes of any kind and onion or garlic (merges/dishes #4; was 1 potato, onion)
-			R.createMixing(i.potato_salad, [POTATO_ANY, POTATO_ANY, ONION_OR_GARLIC, i.bowl, Fluid.of(f.egg_solution, 250)], e,
-				'potato_salad_egg_solution', 'n/a')
 		}
 
 		//######################### Glowing calamari #########################
@@ -72,8 +68,9 @@ ServerEvents.recipes(e => {
 		// soup take it through #forge:raw_fishes/calamari (tags.js).
 		// The cut is the fish family's (CD.food fishSlice, with the bone meal), at Rustic's calamari count of 2.
 		F.fishSlice(i.glowing_calamari, i.glowing_calamari_slice, 2)
-		F.fishCook(i.glowing_calamari, i.cooked_calamari)
-		F.fishCook(i.glowing_calamari_slice, i.cooked_calamari_slice)
+		// Cooked with the plain ones, one recipe each (merges/dishes #15)
+		F.fishCook([i.calamari, i.glowing_calamari], i.cooked_calamari)
+		F.fishCook([i.calamari_slice, i.glowing_calamari_slice], i.cooked_calamari_slice)
 		R.shapeless(Item.of(i.glowing_calamari_roll, 2), [i.glowing_calamari_slice, i.glowing_calamari_slice, i.cooked_rice], e,
 			'glowing_calamari_roll')
 		// Glowing Calamari Crate (creativedelight/members #25): 9 glowing calamari, as Rustic's Calamari Crate
@@ -87,12 +84,15 @@ ServerEvents.recipes(e => {
 		F.mealCraft([i.pasta, i.t_roasted_bell_pepper, i.t_roasted_bell_pepper, i.t_roasted_bell_pepper, i.t_soup_veggie_cooked,
 			i.bowl], i.bell_pepper_pasta)
 		// The other Rustic pot meals (creativedelight/members #26, "heated manual recipes"): the cooked form of each raw part,
-		// one more main ingredient than the pot. Soups take the bone broth, which brings the bowl. Fried foods, spring rolls,
-		// stuffed peppers and pancakes keep the pot only: frying and stuffing need the heat.
+		// one more main ingredient than the pot. Soups take the bone broth, which brings the bowl. Fried foods, stuffed
+		// peppers and pancakes keep the pot only: frying and stuffing need the heat.
 		F.soupCraft([i.t_roasted_bell_pepper, i.t_roasted_bell_pepper, i.t_roasted_bell_pepper, i.t_roasted_bell_pepper],
 			i.bell_pepper_soup)   // pot: 3 peppers
-		F.soupCraft([i.t_cooked_calamari, i.t_cooked_calamari, i.t_baked_potatoes, i.onion, i.milk], i.calamari_soup)   // pot: calamari, potato, onion, milk
-		F.mealCraft([i.cooked_beef, i.cooked_beef, i.t_coffee_food_ingredients, i.carrot, i.t_baked_potatoes, i.bowl],
+		F.soupCraft([i.t_cooked_calamari, i.t_cooked_calamari, i.t_heatless_root_vegetables, i.onion, i.milk], i.calamari_soup)   // pot: calamari, potato, onion, milk
+		// Spring Rolls (food family rule R24): a cooked meat, an egg or a roasted pepper twice for the pot's one raw filling -> 1
+		var ROLL_FILLING = [i.t_food_cooked_meat, i.cooked_eggs, i.t_roasted_bell_pepper]
+		F.mealCraft([i.t_cooking_oil, i.any_dough, i.salad_ingredients, ROLL_FILLING, ROLL_FILLING], i.spring_rolls)
+		F.mealCraft([i.cooked_beef, i.cooked_beef, i.t_coffee_food_ingredients, i.t_heatless_root_vegetables, i.t_heatless_root_vegetables, i.bowl],
 			i.coffee_braised_beef)   // pot: raw beef, a coffee, carrot, potato
 
 		//######################### Roll assemblies #########################

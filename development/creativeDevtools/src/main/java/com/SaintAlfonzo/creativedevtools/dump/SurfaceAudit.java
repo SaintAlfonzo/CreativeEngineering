@@ -2,8 +2,8 @@ package com.SaintAlfonzo.creativedevtools.dump;
 
 import com.SaintAlfonzo.creativedevtools.CreativeDevtools;
 
-import com.SaintAlfonzo.creativecompat.surface.RunSpeed;
-import com.SaintAlfonzo.creativecompat.surface.SurfaceTier;
+import com.SaintAlfonzo.creativeatmosphere.surface.RunSpeed;
+import com.SaintAlfonzo.creativeatmosphere.surface.SurfaceTier;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
@@ -29,8 +29,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 import org.slf4j.Logger;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -44,18 +42,22 @@ import java.util.List;
  * factor outliers.
  *
  * <p>Shapes are asked of an empty world at the origin with an empty collision context, so blocks whose shape depends on
- * neighbors, a block entity or the entity may differ in game; a block that throws is listed with {@code error}.
+ * neighbors, a block entity or the entity may differ in game; a block that throws is listed with {@code error}. Ids that
+ * only an old world still names (Forge fills each with a dummy air block) are left out and counted in the summary.
  */
 @Mod.EventBusSubscriber(modid = CreativeDevtools.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class SurfaceAudit {
 	private static final Logger LOGGER = LogUtils.getLogger();
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 
+	/** Package-private in Forge, so it is compared by name. */
+	private static final String DUMMY_CLASS = "net.minecraftforge.registries.GameData$BlockCallbacks$BlockDummyAir";
+
 	private SurfaceAudit() {}
 
 	@SubscribeEvent
 	public static void onRegisterCommands(RegisterCommandsEvent event) {
-		if (!net.minecraftforge.fml.ModList.get().isLoaded("creativecompat")) return; // reads Compat's surface tiers
+		if (!net.minecraftforge.fml.ModList.get().isLoaded("creativeatmosphere")) return; // reads Elements' surface tiers
 		event.getDispatcher().register(Commands.literal("dumpsurface")
 				.requires(src -> src.hasPermission(2))
 				.executes(ctx -> {
@@ -75,12 +77,16 @@ public final class SurfaceAudit {
 	public static String dump() throws IOException {
 		RunSpeed.clearTierCache(); // read the tags as they are now
 		JsonArray blocks = new JsonArray();
-		int errors = 0, tiered = 0;
+		int errors = 0, tiered = 0, dummies = 0;
 		List<ResourceLocation> keys = new ArrayList<>(ForgeRegistries.BLOCKS.getKeys());
 		keys.sort(ResourceLocation::compareTo);
 		for (ResourceLocation id : keys) {
 			Block block = ForgeRegistries.BLOCKS.getValue(id);
 			if (block == null) continue;
+			if (block.getClass().getName().equals(DUMMY_CLASS)) {
+				dummies++;
+				continue;
+			}
 			JsonObject row = new JsonObject();
 			row.addProperty("id", id.toString());
 			row.addProperty("class", block.getClass().getName());
@@ -113,9 +119,9 @@ public final class SurfaceAudit {
 		root.addProperty("errors", errors);
 		root.add("blocks", blocks);
 		Path out = FMLPaths.GAMEDIR.get().resolve("kubejs/exported/surface_audit.json");
-		Files.createDirectories(out.getParent());
-		Files.writeString(out, GSON.toJson(root) + "\n", StandardCharsets.UTF_8);
-		String summary = blocks.size() + " blocks, " + tiered + " tiered, " + errors + " errors";
+		DumpWriter.writeText(out, () -> GSON.toJson(root) + "\n");   // off the tick (plan_serious_fixes.md D7)
+		String summary = blocks.size() + " blocks, " + tiered + " tiered, " + errors + " errors, "
+				+ dummies + " ids of the world without a block skipped";
 		LOGGER.info("[dumpsurface] {}", summary);
 		return summary;
 	}

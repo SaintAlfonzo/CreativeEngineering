@@ -9,6 +9,8 @@ var b = global.blocks;
 b.dark_fire = 'creativemagic:dark_fire';
 b.hh_four_leaf_clover = 'hearthandharvest:four_leaf_clover'; // placed Four-Leaf Clover (hearth/worldgen), no item of its own
 b.sunflower_stem = 'hearthandharvest:sunflower_stem'; // Sunflower Stem block (HHBlocks), no item; was in item_dict (SQ-AZW-01)
+b.sap_cauldron = 'hearthandharvest:sap_cauldron'; // a cauldron filled with sap (HHBlocks), no item
+b.whale_oil_cauldron = 'creativedelight:whale_oil_cauldron'; // a cauldron with blubber or whale oil (HHBlocks), no item
 b.sweet_berry_bush = 'minecraft:sweet_berry_bush'; // block id (the item is sweet_berries)
 b.emu_nest = 'creativedelight:emu_nest';         // Creative Delight compat/incubation/nest/EmuNests.java
 b.emu_egg_nest = 'creativedelight:emu_egg_nest'; // the 1-6 egg state; no item
@@ -16,6 +18,7 @@ b.whale_oil_lamp = 'creativedelight:whale_oil_lamp';   // dairy-fats-and-batter 
 b.shipping_bin = 'farmingforblockheads:shipping_bin';   // mod-integration #7, CD farm/shippingbin/
 b.courier_spawn = 'farmingforblockheads:courier_spawn';
 b.rabbit_trap = 'farmingforblockheads:rabbit_trap';   // mod-integration #10, CD farm/rabbittrap/
+b.cranberry_stem = 'creativedelight:cranberry_stem';   // crops #70, CD crops/CranberryStem.java; no item
 b.boxed_raw_pasta = 'creativedelight:boxed_raw_pasta';   // dishes/ingredients #8, CD new_foods.js
 b.duck_nest = 'creativedelight:duck_nest';         // Creative Delight compat/incubation/nest/WaterfowlNests.java
 b.duck_egg_nest = 'creativedelight:duck_egg_nest'; // the 1-6 egg state; no item
@@ -27,6 +30,15 @@ b.oven = 'creativedelight:oven';                 // Creative Common oven/OvenBlo
 // Oven heat (feature_writeup/oven.md 2.4): non-stove sources below the oven
 b.magma_block = 'minecraft:magma_block';
 b.lava_cauldron = 'minecraft:lava_cauldron';
+// Create spout targets (mod-integration #221, creativeengineering changes/spout_targets.js)
+b.cauldron = 'minecraft:cauldron';
+b.water_cauldron = 'minecraft:water_cauldron';
+b.copper_cauldron = 'creativeoxidation:copper_cauldron';   // Creative Oxidation (blocks/new #16)
+b.farmland = 'minecraft:farmland';
+b.dirt = 'minecraft:dirt';
+b.coarse_dirt = 'minecraft:coarse_dirt';
+b.rooted_dirt = 'minecraft:rooted_dirt';
+b.mud = 'minecraft:mud';
 b.blaze_burner = 'create:blaze_burner';             // counts only with blaze != none (OvenHeat.isActive)
 b.lit_blaze_burner = 'create:lit_blaze_burner';
 b.blaze_lantern = 'quark:blaze_lantern';
@@ -37,6 +49,7 @@ b.copper_pot = 'miners_delight:copper_pot';
 b.kettle = 'farmersrespite:kettle';
 b.t_cookware_pickup = '#creativedelight:cookware_pickup';   // CD CookwareHandling: sneak right-click picks up, sneak left-click toggles the handle
 b.t_sneak_pickup = '#creativecompat:sneak_pickup';   // Compat storage/SneakPickup: sneak right-click, empty hand, picks up with contents
+b.t_framedblocks_frameable = '#framedblocks:frameable'; // FramedBlocks camo for non-solid blocks; honey and slime added (blockrunner #37, DF50)
 b.sack = 'supplementaries:sack';
 b.suppsquared_sacks = 'suppsquared:sack_*';          // Supplementaries Squared's 16 dyed sacks
 b.stone_cutting_boards = ['farmersdelight:granite_cutting_board', 'farmersdelight:andesite_cutting_board', 'farmersdelight:diorite_cutting_board'];  // cooking/kitchen #25
@@ -178,6 +191,11 @@ b.bbq_dark_oak_basin = 'barbequesdelight:dark_oak_basin';
 b.bbq_mangrove_basin = 'barbequesdelight:mangrove_basin';
 b.bbq_crimson_basin = 'barbequesdelight:crimson_basin';
 b.bbq_warped_basin = 'barbequesdelight:warped_basin';
+b.bbq_ancient_basin = 'barbequesdelight:ancient_basin';
+b.bbq_azalea_basin = 'barbequesdelight:azalea_basin';
+b.bbq_blossom_basin = 'barbequesdelight:blossom_basin';
+b.bbq_twisted_basin = 'barbequesdelight:twisted_basin';
+b.bbq_cherry_basin = 'barbequesdelight:cherry_basin';
 b.bbq_spruce_tray = 'barbequesdelight:spruce_tray';
 b.bbq_birch_tray = 'barbequesdelight:birch_tray';
 b.bbq_jungle_tray = 'barbequesdelight:jungle_tray';
@@ -196,7 +214,6 @@ b.mushroom_pot_pie_block = 'largemeals:mushroom_pot_pie_block';     // FeastBloc
 b.roasted_mutton_rack_block = 'largemeals:roasted_mutton_rack_block'; // FeastBlock, 4 servings
 
 // Tags
-b.any_bricks = '#minecraft:bricks';
 b.t_oven_heat_sources = '#creativedelight:oven_heat_sources'; // OvenHeat.OVEN_HEAT_SOURCES
 b.t_fd_heat_sources = '#farmersdelight:heat_sources';
 b.t_fd_tray_heat_sources = '#farmersdelight:tray_heat_sources';   // fire, campfires, lava
@@ -212,10 +229,14 @@ b.t_own_pick_crops = '#creativedelight:crops/own_pick'; // CropParity.OWN_PICK_C
 b.t_harvest_from_bottom = '#creativedelight:crops/harvest_from_bottom'; // CropParity.HARVEST_FROM_BOTTOM: Quark harvests the lower half when the top half is clicked
 b.t_ghost_pepper_soil = '#vintagedelight:ghost_pepper_soil'; // Vintage port: where ghost pepper seeds plant (vintage_delight.md 2.1)
 b.t_create_non_movable = '#create:non_movable';    // contraptions can't pick these up
+b.t_create_fan_transparent = '#create:fan_transparent';
+b.t_create_dd_industrial_fan_transparent = '#create_dd:industrial_fan_transparent';
 b.t_ice = '#minecraft:ice';                          // ice, packed, blue, frosted, rare-ice
 b.t_hammer_no_rotate = '#creativedelight:hammer_no_rotate'; // IECompat.HAMMER_NO_ROTATE: the IE hammer won't turn these
 b.t_end_plant_soil_slow = '#creativedelight:end_plant_soil_slow'; // endersadditions: End plants survive here, grow slowly (ends_delight.md 3.1)
 b.t_end_plant_soil_fast = '#creativedelight:end_plant_soil_fast'; // same, grow fast
+b.t_wild_coastal_soil = '#creativedelight:wild_coastal_soil';   // gravel: wild cabbages, sea beets, turnips and sugar cane stand here too
+b.t_wild_coastal_crops = '#creativedelight:wild_coastal_crops'; // Farmer's Delight wild crops that take it
 b.t_mineable_axe = '#minecraft:mineable/axe';
 b.t_mineable_pickaxe = '#minecraft:mineable/pickaxe';
 b.t_climbable = '#minecraft:climbable';
@@ -243,6 +264,8 @@ b.t_villager_ladders = '#creativeworldgen:villager_ladders'; // McaVillagerPathL
 b.t_ores = '#forge:ores';
 b.t_storage_blocks = '#forge:storage_blocks';
 b.t_no_world_dye = '#creativecompat:no_world_dye'; // SupplementariesDyeBlocksMixin: dye can't recolour these in world
+b.t_world_dye_keeps_data = '#creativecompat:world_dye_keeps_data'; // SupplementariesDyeBlocksMixin (1.4.0 build): dyed in world with their contents kept
+b.t_no_soap_wash = '#creativecompat:no_soap_wash';               // the same mixin: dye may recolor these, soap never washes them
 b.t_mirror_glass = '#creativecompat:mirror_glass';             // IPMirrorGlassMixin: flint and steel makes Immersive Portals mirrors from these
 b.t_mirror_glass_panes = '#creativecompat:mirror_glass_panes'; // IPMirrorGlassMixin: the same, as glass panes
 b.t_not_mirror_glass = '#creativecompat:not_mirror_glass';     // IPMirrorGlassMixin: never a mirror, even if Immersive Portals would accept the block
@@ -252,21 +275,32 @@ b.t_blendable_blocks = '#c:blendable_blocks';       // Rubidium: per-vertex biom
 
 // Melting (Creative Compat melting/, feature_writeup/melting.md, plan_bugfix_1114.md 3.8). The tags are filled by
 // Creative Compat's tags/melting_tags.js; the Java side reads them (melting/MeltTags.java). Mod globs match block ids.
-b.t_melt_salt = '#creativecompat:melting/salt';                 // salt sources: melt adjacent targets
-b.t_melt_fire = '#creativecompat:melting/fire';                 // fire sources; a block with a lit property counts only while lit
-b.t_melt_lava = '#creativecompat:melting/lava';                 // lava sources besides any block holding lava fluid
-b.t_meltable = '#creativecompat:melting/meltable';              // ice and frosted ice -> water (air when ultra-warm), snow -> air
-b.t_meltable_slow = '#creativecompat:melting/meltable_slow';    // packed and blue ice: one tier down, low chance
-b.t_melt_ultrawarm_instant = '#creativecompat:melting/ultrawarm_instant'; // air the moment it is placed in the Nether
-b.t_melt_saltable = '#creativecompat:melting/saltable';        // the only targets salt melts ([melting] saltProducts)
-b.t_melt_keeps_snow = '#creativecompat:melting/keeps_snow';    // snow resting on these ignores heat and light, not salt
-b.t_melt_magma = '#creativecompat:melting/magma';              // melts snow within 2 at once, stops snow and ice forming
-b.t_melt_lava_only = '#creativecompat:melting/lava_only';      // slow targets only touching lava melts (blue ice, IW permafrost; G11)
-b.t_melt_sluggish = '#creativecompat:melting/sluggish';        // melt at [melting] sluggishMeltFactor of their chance (snow bricks; E1)
-b.t_melt_hot_biomes = '#creativecompat:melting/hot';           // BIOME tag: ice and snow melt there with no source (G11)
-b.t_biome_seasons_arid = '#creativecalendar:seasons/arid';      // BIOME tag, Creative Calendar sereneseasons/seasontags.js
-b.t_biome_seasons_tropical = '#creativecalendar:seasons/tropical'; // BIOME tag, as above
-b.t_biome_seasons_dry = '#creativecalendar:seasons/dry';            // BIOME tag, as above
+b.t_melt_salt = '#creativeatmosphere:melting/salt';                 // salt sources: melt adjacent targets
+b.t_melt_fire = '#creativeatmosphere:melting/fire';                 // fire sources; a block with a lit property counts only while lit
+b.t_melt_lava = '#creativeatmosphere:melting/lava';                 // lava sources besides any block holding lava fluid
+b.t_meltable = '#creativeatmosphere:melting/meltable';              // ice and frosted ice -> water (air when ultra-warm), snow -> air
+b.t_meltable_slow = '#creativeatmosphere:melting/meltable_slow';    // packed and blue ice: one tier down, low chance
+b.t_melt_ultrawarm_instant = '#creativeatmosphere:melting/ultrawarm_instant'; // air the moment it is placed in the Nether
+b.t_melt_saltable = '#creativeatmosphere:melting/saltable';        // the only targets salt melts ([melting] saltProducts)
+b.t_melt_keeps_snow = '#creativeatmosphere:melting/keeps_snow';    // snow resting on these ignores heat and light, not salt
+b.t_melt_magma = '#creativeatmosphere:melting/magma';              // melts snow within 2 at once, stops snow and ice forming
+b.t_melt_lava_only = '#creativeatmosphere:melting/lava_only';      // slow targets only touching lava melts (blue ice, IW permafrost; G11)
+b.t_melt_sluggish = '#creativeatmosphere:melting/sluggish';        // melt at [melting] sluggishMeltFactor of their chance (snow bricks; E1)
+b.t_melt_hot_biomes = '#creativeatmosphere:melting/hot';           // BIOME tag: ice and snow melt there with no source (G11)
+b.t_biome_seasons_arid = '#creativeatmosphere:seasons/arid';      // BIOME tag, Creative Atmosphere sereneseasons/seasontags.js
+b.t_biome_seasons_tropical = '#creativeatmosphere:seasons/tropical'; // BIOME tag, as above
+b.t_biome_seasons_dry = '#creativeatmosphere:seasons/dry';            // BIOME tag, as above
+// Biomes with the deepest natural snow (12 to 18 layers, plan_cold_sweat.md 6.2): cold mountains, ice spikes, ice marsh
+b.biome_frozen_peaks = 'minecraft:frozen_peaks';
+b.biome_jagged_peaks = 'minecraft:jagged_peaks';
+b.biome_snowy_slopes = 'minecraft:snowy_slopes';
+b.biome_ice_spikes = 'minecraft:ice_spikes';
+b.biome_tl_frozen_cliffs = 'terralith:frozen_cliffs';
+b.biome_tl_glacial_chasm = 'terralith:glacial_chasm';
+b.biome_tl_emerald_peaks = 'terralith:emerald_peaks';
+b.biome_tl_scarlet_mountains = 'terralith:scarlet_mountains';
+b.biome_tl_rocky_mountains = 'terralith:rocky_mountains';
+b.biome_tl_ice_marsh = 'terralith:ice_marsh';
 // Frozen decor (plan_post_scratch_1115 B8, E1): melts by [melting] meltProducts (fast tier) or slowSteps (AP packed ice)
 b.melt_iw_snowy = 'immersive_weathering:snowy_*';               // the 16 snowy stone, cobblestone, stone brick blocks -> plain
 b.melt_iw_frosty = 'immersive_weathering:frosty_*';             // frosty glass, pane, grass, fern -> glass, pane, grass, fern
@@ -286,13 +320,31 @@ b.srm_wall = 'snowrealmagic:wall';
 b.srm_slab = 'snowrealmagic:slab';                              // bottom slab
 b.srm_stairs = 'snowrealmagic:stairs';                          // bottom stairs
 b.t_srm_not_containables = '#snowrealmagic:not_containables';  // blocks SRM never snows in place (by hand or snowfall)
+b.t_srm_containables = '#snowrealmagic:containables';          // blocks snow layers fill in place: standing icicles, ice crystals
+b.fb_icicle = 'frostbittenbackport:icicle';
+b.fb_ice_crystal = 'frostbittenbackport:ice_crystal';
 b.t_salt_meltables = '#salt:meltables';                         // The Salt's own melt tag (item click, no-Common fallback); Creative Delight salt/block_tags.js follows melting/saltable
 b.t_fire = '#minecraft:fire';                                   // fire, soul fire, modded fires
 b.t_campfires = '#minecraft:campfires';
+// Glass near heat (Creative Atmosphere glass/GlassHeat.java, rows temperature #34, #35): lava within 2 shatters glass,
+// these sources on a face soot it to dirty glass; heat-proof glass is exempt from both
+b.t_glass = '#forge:glass';
+b.t_glass_panes = '#forge:glass_panes';
+b.t_glass_tinted = '#forge:glass/tinted';
+b.t_glass_panes_tinted = '#forge:glass_panes/tinted';
+b.t_heat_proof_glass = '#creativeatmosphere:heat_proof_glass';
+b.t_glass_soot_sources = '#creativeatmosphere:glass_soot_sources';
 b.ice = 'minecraft:ice';
 b.frosted_ice = 'minecraft:frosted_ice';
 b.packed_ice = 'minecraft:packed_ice';
 b.blue_ice = 'minecraft:blue_ice';
+b.sc_reinforced_ice = 'securitycraft:reinforced_ice';               // SecurityCraft copies (snow layers may rest on them, mod-integration #61)
+b.sc_reinforced_packed_ice = 'securitycraft:reinforced_packed_ice';
+b.t_snow_layer_cannot_survive_on = '#minecraft:snow_layer_cannot_survive_on'; // vanilla: snow layers refuse to rest on these
+b.t_snow = '#minecraft:snow';                                    // snow layers, snow block, powder snow, SRM snowy plant
+b.t_no_snow_drip = '#creativeatmosphere:no_snow_drip';              // no Snow! Real Magic drip sides under a layer on these (mod-integration #60)
+b.t_sinking = '#creativeatmosphere:sinking';                        // full blocks drawn 2 px sunk under feet (surface/SinkingRender)
+b.t_snow_height_frozen = '#creativeatmosphere:snow_height/frozen';  // BIOME tag: natural snow height 12-18 layers (compat/SnowHeights)
 b.rare_ice = 'rare-ice:rare_ice';                               // Rare Ice: ice with an item inside (in #minecraft:ice)
 b.torch = 'minecraft:torch';
 b.wall_torch = 'minecraft:wall_torch';
@@ -362,7 +414,7 @@ b.savanna_grape_bush_white = 'vinery:savanna_grape_bush_white';
 b.taiga_grape_bush_red = 'vinery:taiga_grape_bush_red';
 b.taiga_grape_bush_white = 'vinery:taiga_grape_bush_white';
 b.salmonberry_bush = 'delightful:salmonberry_bush';
-b.bamboo_leaves_full = 'creativecompat:bamboo_leaves_full';
+b.bamboo_leaves_full = 'creativeatmosphere:bamboo_leaves_full';
 b.twisting_vines_plant = 'minecraft:twisting_vines_plant';
 b.weeping_vines_plant = 'minecraft:weeping_vines_plant';
 b.cave_vines = 'minecraft:cave_vines';
@@ -378,6 +430,9 @@ b.coffee_stem_double = 'farmersrespite:coffee_stem_double';
 b.tea_bush = 'farmersrespite:tea_bush';
 b.small_tea_bush = 'farmersrespite:small_tea_bush';
 b.cantaloupe_plant = 'delightful:cantaloupe_plant';
+b.mini_melon_plant = 'delightful:mini_melon_plant';
+b.mini_pumpkin = 'delightful:mini_pumpkin';
+b.mini_pumpkin_plant = 'delightful:mini_pumpkin_plant';
 b.mint_plant = 'neapolitan:mint';
 b.hanging_roots_wall = 'immersive_weathering:hanging_roots_wall';
 b.wither_roots = 'farmersrespite:wither_roots';
@@ -407,7 +462,8 @@ StartupEvents.postInit(() => {
 		}
 		// A glob ('displaydelight:*plated_*') is a matcher, and ids of a mod that is not loaded are guarded where they
 		// are used: neither is a dict error (scratch r1106spf).
-		if (id.indexOf('*') >= 0 || !global.has(id)) continue;
+		// biome_* keys are biome ids (for biome tags).
+		if (id.indexOf('*') >= 0 || key.startsWith('biome_') || !global.has(id)) continue;
 		if (id.startsWith('#')) {
 			// Tag entries are checked after the server starts (server script _lib/dict_tag_check.js, tooling/dictionaries #2).
 			tagEntries++;

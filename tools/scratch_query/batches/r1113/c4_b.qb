@@ -17,6 +17,8 @@
 pace 2
 
 ## SQ-NSM-08a | new world boots on the moved namespaces: no structure or dimension errors, summaries clean
+@family server/load/pack
+@feature namespace_move
 bootexpect Done \(
 bootreject (?i)Unknown structure start|Found reference to unknown structure|Unknown structure piece id
 bootreject (?i)WorldGenSettings.*(error|failed)
@@ -25,6 +27,8 @@ shell grep -nE "\[mob-spawns\]|\[mob_spawns\]|\[bee-nests\]|\[bee_nests\]" logs/
 look mob-spawns and bee-nests summaries present, no rule idle (shell output)
 
 ## SQ-RD-10 | savanna village farms carry Rustic crops (log line and a census of one village)
+@family server/worldgen/structures
+@feature rustic_delight
 bootexpect \[creativedelight\] village farm crops added to \d+
 > locate structure minecraft:village_savanna
 waitlog (?:The nearest minecraft:village_savanna is at|Could not find a structure of type "minecraft:village_savanna") 300
@@ -41,6 +45,8 @@ shell python3 $INST/tools/scratch_query/region_blocks.py blocks r1113c4b 'rustic
 look some savanna farm crops are Rustic cotton (counts in the shell output); plains farms unchanged is not checked here
 
 ## SQ-NSM-08 | the 11 creativeworldgen dimensions open; structures locate under creativeworldgen
+@family server/worldgen/structures
+@feature namespace_move
 > pbot spawn n8 0 160 0 creativeworldgen:hub creative
 sleep 8
 > zq chunk 0 0 creativeworldgen:hub
@@ -94,6 +100,8 @@ shell python3 -c "import json,glob,re;s=set();[s.update(re.findall(r'creativeeng
 look every zq chunk line shows a loaded full chunk (11 dimensions); ls dimensions shows only creativeworldgen; 0 creativeengineering refs in level.dat; the three locates found a target; census lists the groups; no worldgen or calendar tag left under creativeengineering. The Flower Test world preset needs a client (CQ)
 
 ## SQ-GAP-03 | Bushier Flowers worldgen off: 5 forge:none modifiers, zero bushierflowers blocks after pregen
+@family server/worldgen/features
+@feature creative_common
 shell cd $INST && for f in kubejs/data/bushierflowers/forge/biome_modifier/*.json; do printf "%s %s\n" "$(grep -c 'forge:none' "$f")" "$f"; done; ls kubejs/data/bushierflowers/forge/biome_modifier | wc -l
 bootreject (?i)bushierflowers.*(error|exception)
 > chunky world minecraft:overworld

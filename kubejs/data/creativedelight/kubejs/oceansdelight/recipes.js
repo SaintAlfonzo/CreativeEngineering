@@ -18,10 +18,35 @@ ServerEvents.recipes(e => {
 
 		//######################### Braised sea pickle #########################
 		// Also from 2 Sea Pickle Slices (Oceanic's knife cut gives 2 a pickle) in place of the sea pickle
-		// (dishes/pickles-and-ferments #4). Mushrooms, bowl, time and xp as Ocean's own recipe, which stays.
+		// (dishes/pickles-and-ferments #4). Any mushroom, bowl, time and xp as Ocean's own recipe (creativedelight/meal_slots.js).
 		if (global.CD.on('oceanic_delight'))
-			R.fdCooking([i.sea_pickle_slices, i.sea_pickle_slices, i.brown_mushroom, i.brown_mushroom], i.braised_sea_pickle, e,
+			R.fdCooking([i.sea_pickle_slices, i.sea_pickle_slices, i.mushrooms, i.mushrooms], i.braised_sea_pickle, e,
 				'braised_sea_pickle_from_slices', 0.35, 200, i.bowl)
+
+		// By hand (heatless meal rule: farmersdelight/recipes.js "Meals"): one sea pickle more than the pot
+		R.shapeless(i.braised_sea_pickle, [i.sea_pickle, i.sea_pickle, i.mushrooms, i.mushrooms, i.bowl], e, 'braised_sea_pickle_cooked_manual_only')
+
+		//######################### Guardian and fugu rolls #########################
+		// 2 a craft (were 1), as the other two-slice rolls, and one assembly each on cooked rice (ocean-foods #5)
+		var F = global.CD.food(e)
+		;[['fugu_roll', i.fugu_slice], ['elder_guardian_roll', i.elder_guardian_slice]].forEach(r => {
+			R.remove({ id: 'oceansdelight:food/' + r[0] }, e)
+			R.shapeless(Item.of(i[r[0]], 2), [r[1], r[1], i.cooked_rice], e, r[0])
+			F.assemble(i.cooked_rice, [r[1], r[1]], Item.of(i[r[0]], 2))
+		})
+
+		//######################### Pickled onion #########################
+		// Nothing is cooked in these crafts, so a pickled onion does too (dishes/meals #29)
+		// Squid and Pickles (dishes/meals #21): cooked calamari, any root vegetable, any pickled vegetable, any other vegetable
+		// or onion, bowl (was cooked calamari, baked potato, a sea pickle, onion)
+		if (global.CD.on('oceanic_delight')) {
+			R.remove({ id: 'oceanic_delight:squid_and_pickles' }, e)
+			R.shapeless(i.squid_and_pickles, [i.t_cooked_calamari, i.t_heatless_root_vegetables, i.t_pickled_veg, [i.vegetables, i.t_onion_any],
+				i.bowl], e, 'squid_and_pickles')
+			// Any salad leaf (dishes/meals #21; was cabbage)
+			R.replaceInput({ id: 'oceanic_delight:squid_salad' }, i.cabbage, i.salad_ingredients, e)
+		}
+		R.replaceInput({ id: 'oceansdelight:cabbage_wrapped_elder_guardian' }, i.onion, i.t_onion_any, e)
 
 		//######################### Seagrass salad #########################
 		// 2 sea grass in place of 1 (creative_delight.md 34, creativedelight/members #24)
@@ -65,8 +90,6 @@ ServerEvents.recipes(e => {
 			// sea pickle roll, shrimp rice, squid salad and takoyaki take the squid tentacle tag, which is empty once the
 			// tentacles are removed; raw calamari joins that tag instead (oceansdelight/tags.js), so they need no swap here.
 			// (the Seafood Skewer's recipes are barbequesdelight/skewers.js, on cooked calamari already)
-			;['squid_and_pickles'].forEach(r =>
-				R.replaceInput({ id: 'oceanic_delight:' + r }, i.grilled_squid_tentacles, i.t_cooked_calamari, e))
 		}
 		// After the swaps: a removal by input runs at once, so before them it took the dishes too (SQ-CM-32).
 		tentacles.forEach(t => {

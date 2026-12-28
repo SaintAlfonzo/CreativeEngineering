@@ -82,7 +82,7 @@ Not batchable: 5 rows (SQ-SWL-01, SQ-NSM-04, SQ-HCS-10, SQ-RDB-05, SQ-FDI-04), p
 - SQ-NSM-08: structure tags `#creativeworldgen:meta/*`, `#creativeworldgen:group/*`; the `kubejs/exported` structure
   dumps still carry `creativeengineering:` names from before the move (stale dumps, refresh with `/dumpall`).
 - SQ-GAP-07: "Fertile Soil" = `immersive_weathering:mulch_block`; pineapple = `fruitsdelight:pineapple_sapling`.
-- SQ-GAP-05: golden egg = `vintagedelight:golden_egg`; floating tag `creativecompat:physics/floats`.
+- SQ-GAP-05: golden egg = `vintagedelight:golden_egg`; floating tag `creativeatmosphere:physics/floats`.
 
 ## Probes and helpers added
 

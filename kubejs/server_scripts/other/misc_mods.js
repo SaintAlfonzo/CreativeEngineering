@@ -45,6 +45,10 @@ R.remove({id: 'botanypots:supplementaries/crop/flax'}, e)
 R.remove({id: 'create:milling/compat/supplementaries/flax'}, e)
 // Doormat (owner ruling, plan_farming_cooking_batch.md): upstream's flax shape, two Farmer's Delight straw in a row
 R.shaped(i.doormat, ['SS'], { S: i.straw }, e, 'doormat_from_straw')
+// Rope Netting (Supplementaries' rope, renamed in namechanges.js; merges/materials #2, item_merges.md 5.5): three
+// Farmer's Delight ropes in a column, in place of the 3 string recipe
+R.remove({id: 'supplementaries:rope_2'}, e)
+R.shaped(Item.of(i.supplementaries_rope, 3), ['R', 'R', 'R'], { R: i.fd_rope }, e, 'rope_netting_from_rope')
 
 // ============================================================
 // Immersive Weathering
@@ -85,6 +89,29 @@ R.remove({id: 'quarkdelight:cutting/knife/bamboo_mat_carpet'}, e)
 //Create tree fertilizer dead recipe, missing tag input but doesnt want to remove
 R.remove({id: 'create:crafting/tree_fertilizer'}, e)
 
+// Glass in machines (item-physics #17, plan_item_physics_2.md P23, P24). Furnace and blast furnace (the same list):
+// every glass, pane and shard form -> 1 dirty shard (Creative Atmosphere raises the Create fan blasting count). The
+// Clayworks kiln only (no smoker; fan smoking runs kiln recipes): glass -> dirty glass, pane -> dirty pane, shard ->
+// dirty shard. No machine makes clear or colored shards. Cleaning: Create washing, and Supplementaries soap (kept).
+R.remove({id: 'quark:tweaks/smelting/clean_glass'}, e)
+R.remove({id: 'clayworks:quark/clean_glass_from_baking'}, e)
+var GLASS_COLORS = ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan',
+	'purple', 'blue', 'brown', 'green', 'red', 'black']
+var GLASS_BLOCKS = [i.glass].concat(GLASS_COLORS.map(c => i[c + '_stained_glass']))
+var GLASS_PANES = [i.glass_pane].concat(GLASS_COLORS.map(c => i[c + '_stained_glass_pane']))
+var GLASS_SHARDS = [i.clear_shard].concat(GLASS_COLORS.map(c => i[c + '_shard']))
+;[[GLASS_BLOCKS.concat([i.dirty_glass]), 'glass'], [GLASS_PANES.concat([i.dirty_glass_pane]), 'pane'],
+	[GLASS_SHARDS, 'shard']].forEach(([inputs, kind]) => {
+	R.smelting(i.dirty_shard, inputs, e, 'dirty_shard_from_' + kind, 0.1)
+	R.blasting(i.dirty_shard, inputs, e, 'dirty_shard_from_' + kind, 0.1)
+})
+R.kilnBaking(i.dirty_glass, GLASS_BLOCKS, e, 'dirty_glass_from_glass', 0.1)
+R.kilnBaking(i.dirty_glass_pane, GLASS_PANES, e, 'dirty_glass_pane_from_pane', 0.1)
+R.kilnBaking(i.dirty_shard, GLASS_SHARDS, e, 'dirty_shard_from_shard', 0.1)
+R.createSplashing(i.glass, i.dirty_glass, e, 'glass_from_dirty_glass')
+R.createSplashing(i.glass_pane, i.dirty_glass_pane, e, 'glass_pane_from_dirty_glass_pane')
+R.createSplashing(i.clear_shard, i.dirty_shard, e, 'clear_shard_from_dirty_shard')
+
 // ============================================================
 // Upgrade Aquatic
 // ============================================================
@@ -99,11 +126,20 @@ R.bulk('remove', [i.bedroll, i.white_bedroll, i.orange_bedroll, i.magenta_bedrol
 // Enchanted golden apple mechanical craft (blocks/framed-and-decor #9)
 R.remove({ id: 'design_decor:mechanical_crafting/enchanted_golden_apple' }, e)
 
+// Red, Green and Blue Container leave the pack (mod-integration #244, R108/D132 in plan_scratchpad_1214.md): hidden in
+// JEI and stripped of their tags by global.removedItems (startup_scripts/removed/removed_items.js); their stonecutting
+// from an Item Vault is removed here. A broken placed one drops an Item Vault
+// (kubejs/data/design_decor/loot_tables/blocks/<color>_container.json); its contents spill as before.
+R.bulk('remove', [i.red_container, i.green_container, i.blue_container].map(id => [{ output: id }, e]))
+
 // Cardboard merge: Old and Weathered Cardboard Box are only made by washing, Dustrial box -> Old -> Weathered
 R.remove({ output: i.cardboard_box }, e)
 R.remove({ output: i.weathered_cardboard_box }, e)
 R.createSplashing(i.cardboard_box, i.dustrial_decor_cardboard_box, e)
 R.createSplashing(i.weathered_cardboard_box, i.cardboard_box, e)
+// The cardboard sheet is merged into Dustrial Decor's cardboard (startup_scripts/removed/item_merges.js,
+// merges/materials #1): its own craft goes, recipes that took it take the cardboard
+R.remove({id: 'design_decor:crafting/cardboard_sheet'}, e)
 
 // ============================================================
 // Incubation
@@ -114,6 +150,44 @@ R.createSplashing(i.weathered_cardboard_box, i.cardboard_box, e)
 R.shaped(i.twig_nest, ['T T', 'TTT'], { T: [i.twig, i.any_stick] }, e, 'twig_nest')
 // Emu, duck and goose nests and the duck/goose egg crates: recipes ship in Incubation Additions
 // (development/incubationAdditions, packs/<mod id>/data), loaded only with their bird's mod
+
+// ============================================================
+// 2x2 pet beds for mounts (Creative Compat pets/MountBedBlock, PET-52)
+// ============================================================
+
+if (Platform.isLoaded('domesticationinnovation')) {
+	['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan', 'purple', 'blue',
+		'brown', 'green', 'red', 'black'].forEach(color => {
+		R.shaped(i['large_pet_bed_' + color], ['BB', 'BB'], { B: i['pet_bed_' + color] }, e, 'large_pet_bed_' + color)
+	})
+	R.shaped(i.hay_bed, ['HHH', 'PPP'], { H: i.hay_bale, P: i.planks }, e, 'hay_bed')
+}
+
+// ============================================================
+// Any water bucket, any leaves, any grass (1.4.0 rulings B14 and B13)
+// ============================================================
+
+// The wooden water bucket works where the water bucket does and comes back empty. Left on the metal bucket: recipes that
+// turn the bucket itself into something (Colored Water's dyed buckets, redstone acid, D&D's freezing), where a wooden
+// one would come back as metal.
+;[
+	{ mod: 'davebuildingmod', input: i.water_bucket },
+	{ id: 'create:crafting/appliances/dough' },
+	{ id: 'supplementaries:soap' },
+	{ id: /^lightmanscurrency:traders\/(large_)?vending_machine\/washing$/ },
+	{ id: 'biomancy:clay_ball_from_stone_powder' },
+	{ id: 'create_dd:crafting/fan_catalyst/splashing_sail' },
+	{ id: 'redeco:dripleaf_terrarium' },
+	{ id: 'cookingforblockheads:sink' },
+	{ id: 'engineersdecor:independent/small_freezer_recipe' },
+	{ id: 'miners_delight:copper_pot' },
+	{ id: 'vintagedelight:fermenting_jar' },
+	{ id: 'vintagedelight:oat_dough_from_water' },
+].forEach(filter => { R.replaceInput(filter, i.water_bucket, i.t_buckets_water, e) })
+
+R.replaceInput({ id: 'yuushya:sprouting_dirt' }, i.oak_leaves, i.t_leaves, e)
+R.replaceInput({ id: 'yuushya:sprouting_dirt' }, i.birch_leaves, i.t_leaves, e)
+R.replaceInput({ id: 'botania:redstone_root' }, i.fern, [i.t_grass_like, i.t_tall_grass_like], e)
 
 console.log('misc mods finished')
 })

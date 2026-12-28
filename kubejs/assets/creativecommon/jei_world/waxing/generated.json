@@ -3578,6 +3578,930 @@
   },
   {
    "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_cut_iron"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:cut_iron"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_exposed_cut_iron"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:exposed_cut_iron"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_weathered_cut_iron"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:weathered_cut_iron"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_rusted_cut_iron"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:rusted_cut_iron"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_cut_iron_stairs"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:cut_iron_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_exposed_cut_iron_stairs"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:exposed_cut_iron_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_weathered_cut_iron_stairs"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:weathered_cut_iron_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_rusted_cut_iron_stairs"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:rusted_cut_iron_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_cut_iron_slab"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:cut_iron_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_exposed_cut_iron_slab"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:exposed_cut_iron_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_weathered_cut_iron_slab"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:weathered_cut_iron_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_rusted_cut_iron_slab"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:rusted_cut_iron_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_plate_iron"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:plate_iron"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_exposed_plate_iron"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:exposed_plate_iron"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_weathered_plate_iron"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:weathered_plate_iron"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_rusted_plate_iron"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:rusted_plate_iron"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_plate_iron_stairs"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:plate_iron_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_exposed_plate_iron_stairs"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:exposed_plate_iron_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_weathered_plate_iron_stairs"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:weathered_plate_iron_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_rusted_plate_iron_stairs"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:rusted_plate_iron_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_plate_iron_slab"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:plate_iron_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_exposed_plate_iron_slab"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:exposed_plate_iron_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_weathered_plate_iron_slab"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:weathered_plate_iron_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_rusted_plate_iron_slab"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:rusted_plate_iron_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_iron_door"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:iron_door"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_exposed_iron_door"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:exposed_iron_door"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_weathered_iron_door"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:weathered_iron_door"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_rusted_iron_door"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:rusted_iron_door"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_iron_trapdoor"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:iron_trapdoor"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_exposed_iron_trapdoor"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:exposed_iron_trapdoor"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_weathered_iron_trapdoor"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:weathered_iron_trapdoor"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_rusted_iron_trapdoor"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:rusted_iron_trapdoor"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_iron_bars"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:iron_bars"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_exposed_iron_bars"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:exposed_iron_bars"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_weathered_iron_bars"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:weathered_iron_bars"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_rusted_iron_bars"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:rusted_iron_bars"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_cut_iron_vertical_slab"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:cut_iron_vertical_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_exposed_cut_iron_vertical_slab"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:exposed_cut_iron_vertical_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_weathered_cut_iron_vertical_slab"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:weathered_cut_iron_vertical_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_rusted_cut_iron_vertical_slab"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:rusted_cut_iron_vertical_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_plate_iron_vertical_slab"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:plate_iron_vertical_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_exposed_plate_iron_vertical_slab"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:exposed_plate_iron_vertical_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_weathered_plate_iron_vertical_slab"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:weathered_plate_iron_vertical_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:waxed_rusted_plate_iron_vertical_slab"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:rusted_plate_iron_vertical_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
     "everythingcopper"
    ],
    "inputs": [
@@ -4922,930 +5846,6 @@
   },
   {
    "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_cut_iron"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:cut_iron"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_exposed_cut_iron"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:exposed_cut_iron"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_weathered_cut_iron"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:weathered_cut_iron"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_rusted_cut_iron"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:rusted_cut_iron"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_cut_iron_stairs"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:cut_iron_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_exposed_cut_iron_stairs"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:exposed_cut_iron_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_weathered_cut_iron_stairs"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:weathered_cut_iron_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_rusted_cut_iron_stairs"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:rusted_cut_iron_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_cut_iron_slab"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:cut_iron_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_exposed_cut_iron_slab"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:exposed_cut_iron_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_weathered_cut_iron_slab"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:weathered_cut_iron_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_rusted_cut_iron_slab"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:rusted_cut_iron_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_plate_iron"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:plate_iron"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_exposed_plate_iron"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:exposed_plate_iron"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_weathered_plate_iron"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:weathered_plate_iron"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_rusted_plate_iron"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:rusted_plate_iron"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_plate_iron_stairs"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:plate_iron_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_exposed_plate_iron_stairs"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:exposed_plate_iron_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_weathered_plate_iron_stairs"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:weathered_plate_iron_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_rusted_plate_iron_stairs"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:rusted_plate_iron_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_plate_iron_slab"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:plate_iron_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_exposed_plate_iron_slab"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:exposed_plate_iron_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_weathered_plate_iron_slab"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:weathered_plate_iron_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_rusted_plate_iron_slab"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:rusted_plate_iron_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_iron_door"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:iron_door"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_exposed_iron_door"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:exposed_iron_door"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_weathered_iron_door"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:weathered_iron_door"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_rusted_iron_door"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:rusted_iron_door"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_iron_trapdoor"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:iron_trapdoor"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_exposed_iron_trapdoor"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:exposed_iron_trapdoor"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_weathered_iron_trapdoor"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:weathered_iron_trapdoor"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_rusted_iron_trapdoor"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:rusted_iron_trapdoor"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_iron_bars"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:iron_bars"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_exposed_iron_bars"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:exposed_iron_bars"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_weathered_iron_bars"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:weathered_iron_bars"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_rusted_iron_bars"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:rusted_iron_bars"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_cut_iron_vertical_slab"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:cut_iron_vertical_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_exposed_cut_iron_vertical_slab"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:exposed_cut_iron_vertical_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_weathered_cut_iron_vertical_slab"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:weathered_cut_iron_vertical_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_rusted_cut_iron_vertical_slab"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:rusted_cut_iron_vertical_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_plate_iron_vertical_slab"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:plate_iron_vertical_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_exposed_plate_iron_vertical_slab"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:exposed_plate_iron_vertical_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_weathered_plate_iron_vertical_slab"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:weathered_plate_iron_vertical_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "immersive_weathering:waxed_rusted_plate_iron_vertical_slab"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:rusted_plate_iron_vertical_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
     "architects_palette"
    ],
    "inputs": [
@@ -5922,6 +5922,48 @@
    "outputs": [
     {
      "block": "architects_palette:oxidized_copper_nub"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "vintagedelight"
+   ],
+   "inputs": [
+    {
+     "block": "vintagedelight:magic_vine"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "vintagedelight:stripped_magic_vine"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ]
+  },
+  {
+   "requires": [
+    "vintagedelight"
+   ],
+   "inputs": [
+    {
+     "block": "vintagedelight:magic_vine_block"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "vintagedelight:stripped_magic_vine_block"
     }
    ],
    "notes": [
@@ -6699,48 +6741,6 @@
    "outputs": [
     {
      "block": "quark:oxidized_cut_copper_vertical_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "vintagedelight"
-   ],
-   "inputs": [
-    {
-     "block": "vintagedelight:magic_vine"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "vintagedelight:stripped_magic_vine"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes the wax off."
-   ]
-  },
-  {
-   "requires": [
-    "vintagedelight"
-   ],
-   "inputs": [
-    {
-     "block": "vintagedelight:magic_vine_block"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "vintagedelight:stripped_magic_vine_block"
     }
    ],
    "notes": [
@@ -8183,6 +8183,48 @@
   },
   {
    "requires": [
+    "vintagedelight"
+   ],
+   "inputs": [
+    {
+     "block": "vintagedelight:magic_vine"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "vintagedelight:stripped_magic_vine"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes off one oxidation stage."
+   ]
+  },
+  {
+   "requires": [
+    "vintagedelight"
+   ],
+   "inputs": [
+    {
+     "block": "vintagedelight:magic_vine_block"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "block": "vintagedelight:stripped_magic_vine_block"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes off one oxidation stage."
+   ]
+  },
+  {
+   "requires": [
     "create"
    ],
    "inputs": [
@@ -8763,48 +8805,6 @@
    "outputs": [
     {
      "block": "quark:weathered_cut_copper_vertical_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes off one oxidation stage."
-   ]
-  },
-  {
-   "requires": [
-    "vintagedelight"
-   ],
-   "inputs": [
-    {
-     "block": "vintagedelight:magic_vine"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "vintagedelight:stripped_magic_vine"
-    }
-   ],
-   "notes": [
-    "Right-click: scrapes off one oxidation stage."
-   ]
-  },
-  {
-   "requires": [
-    "vintagedelight"
-   ],
-   "inputs": [
-    {
-     "block": "vintagedelight:magic_vine_block"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "vintagedelight:stripped_magic_vine_block"
     }
    ],
    "notes": [
@@ -10553,6 +10553,4758 @@
    "notes": [
     "Right-click: takes the wax off."
    ]
+  },
+  {
+   "requires": [
+    "creativeoxidation"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing"
+      },
+      {
+       "item": "create:fluid_pipe"
+      },
+      {
+       "item": "create:mechanical_pump"
+      },
+      {
+       "item": "create:smart_fluid_pipe"
+      },
+      {
+       "item": "create:fluid_valve"
+      },
+      {
+       "item": "create:copper_valve_handle"
+      },
+      {
+       "item": "create:fluid_tank"
+      },
+      {
+       "item": "create:hose_pulley"
+      },
+      {
+       "item": "create:item_drain"
+      },
+      {
+       "item": "create:spout"
+      },
+      {
+       "item": "create:portable_fluid_interface"
+      },
+      {
+       "item": "create:steam_engine"
+      },
+      {
+       "item": "create:copper_ladder"
+      },
+      {
+       "item": "create:copper_bars"
+      },
+      {
+       "item": "create:copper_scaffolding"
+      },
+      {
+       "item": "create:copper_door"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp"
+      },
+      {
+       "item": "createdeco:copper_bars"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay"
+      },
+      {
+       "item": "createdeco:copper_catwalk"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs"
+      },
+      {
+       "item": "createdeco:copper_hull"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal"
+      },
+      {
+       "item": "createdeco:copper_support"
+      },
+      {
+       "item": "createdeco:green_copper_lamp"
+      },
+      {
+       "item": "createdeco:locked_copper_door"
+      },
+      {
+       "item": "createdeco:red_copper_lamp"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp"
+      },
+      {
+       "item": "design_decor:copper_large_chain"
+      },
+      {
+       "item": "design_decor:copper_light"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "item": "minecraft:honeycomb"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click the placed block.",
+    "Stops oxidation."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "item": "minecraft:honeycomb"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click the placed block.",
+    "Stops oxidation."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "item": "minecraft:honeycomb"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click the placed block.",
+    "Stops oxidation."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "item": "minecraft:honeycomb"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click the placed block.",
+    "Stops oxidation."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing"
+      },
+      {
+       "item": "create:fluid_pipe"
+      },
+      {
+       "item": "create:mechanical_pump"
+      },
+      {
+       "item": "create:smart_fluid_pipe"
+      },
+      {
+       "item": "create:fluid_valve"
+      },
+      {
+       "item": "create:copper_valve_handle"
+      },
+      {
+       "item": "create:fluid_tank"
+      },
+      {
+       "item": "create:hose_pulley"
+      },
+      {
+       "item": "create:item_drain"
+      },
+      {
+       "item": "create:spout"
+      },
+      {
+       "item": "create:portable_fluid_interface"
+      },
+      {
+       "item": "create:steam_engine"
+      },
+      {
+       "item": "create:copper_ladder"
+      },
+      {
+       "item": "create:copper_bars"
+      },
+      {
+       "item": "create:copper_scaffolding"
+      },
+      {
+       "item": "create:copper_door"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp"
+      },
+      {
+       "item": "createdeco:copper_bars"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay"
+      },
+      {
+       "item": "createdeco:copper_catwalk"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs"
+      },
+      {
+       "item": "createdeco:copper_hull"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal"
+      },
+      {
+       "item": "createdeco:copper_support"
+      },
+      {
+       "item": "createdeco:green_copper_lamp"
+      },
+      {
+       "item": "createdeco:locked_copper_door"
+      },
+      {
+       "item": "createdeco:red_copper_lamp"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp"
+      },
+      {
+       "item": "design_decor:copper_large_chain"
+      },
+      {
+       "item": "design_decor:copper_light"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes off one oxidation stage."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes off one oxidation stage."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes off one oxidation stage."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing"
+      },
+      {
+       "item": "create:fluid_pipe"
+      },
+      {
+       "item": "create:mechanical_pump"
+      },
+      {
+       "item": "create:smart_fluid_pipe"
+      },
+      {
+       "item": "create:fluid_valve"
+      },
+      {
+       "item": "create:copper_valve_handle"
+      },
+      {
+       "item": "create:fluid_tank"
+      },
+      {
+       "item": "create:hose_pulley"
+      },
+      {
+       "item": "create:item_drain"
+      },
+      {
+       "item": "create:spout"
+      },
+      {
+       "item": "create:portable_fluid_interface"
+      },
+      {
+       "item": "create:steam_engine"
+      },
+      {
+       "item": "create:copper_ladder"
+      },
+      {
+       "item": "create:copper_bars"
+      },
+      {
+       "item": "create:copper_scaffolding"
+      },
+      {
+       "item": "create:copper_door"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp"
+      },
+      {
+       "item": "createdeco:copper_bars"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay"
+      },
+      {
+       "item": "createdeco:copper_catwalk"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs"
+      },
+      {
+       "item": "createdeco:copper_hull"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal"
+      },
+      {
+       "item": "createdeco:copper_support"
+      },
+      {
+       "item": "createdeco:green_copper_lamp"
+      },
+      {
+       "item": "createdeco:locked_copper_door"
+      },
+      {
+       "item": "createdeco:red_copper_lamp"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp"
+      },
+      {
+       "item": "design_decor:copper_large_chain"
+      },
+      {
+       "item": "design_decor:copper_light"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/axes"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation",
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "item": "immersive_weathering:steel_wool"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing"
+      },
+      {
+       "item": "create:fluid_pipe"
+      },
+      {
+       "item": "create:mechanical_pump"
+      },
+      {
+       "item": "create:smart_fluid_pipe"
+      },
+      {
+       "item": "create:fluid_valve"
+      },
+      {
+       "item": "create:copper_valve_handle"
+      },
+      {
+       "item": "create:fluid_tank"
+      },
+      {
+       "item": "create:hose_pulley"
+      },
+      {
+       "item": "create:item_drain"
+      },
+      {
+       "item": "create:spout"
+      },
+      {
+       "item": "create:portable_fluid_interface"
+      },
+      {
+       "item": "create:steam_engine"
+      },
+      {
+       "item": "create:copper_ladder"
+      },
+      {
+       "item": "create:copper_bars"
+      },
+      {
+       "item": "create:copper_scaffolding"
+      },
+      {
+       "item": "create:copper_door"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp"
+      },
+      {
+       "item": "createdeco:copper_bars"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay"
+      },
+      {
+       "item": "createdeco:copper_catwalk"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs"
+      },
+      {
+       "item": "createdeco:copper_hull"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal"
+      },
+      {
+       "item": "createdeco:copper_support"
+      },
+      {
+       "item": "createdeco:green_copper_lamp"
+      },
+      {
+       "item": "createdeco:locked_copper_door"
+      },
+      {
+       "item": "createdeco:red_copper_lamp"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp"
+      },
+      {
+       "item": "design_decor:copper_large_chain"
+      },
+      {
+       "item": "design_decor:copper_light"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes off one oxidation stage."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation",
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "item": "immersive_weathering:steel_wool"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes off one oxidation stage."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation",
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "item": "immersive_weathering:steel_wool"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes off one oxidation stage."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation",
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"unaffected\",CreativeOxidationWaxed:1b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "item": "immersive_weathering:steel_wool"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing"
+      },
+      {
+       "item": "create:fluid_pipe"
+      },
+      {
+       "item": "create:mechanical_pump"
+      },
+      {
+       "item": "create:smart_fluid_pipe"
+      },
+      {
+       "item": "create:fluid_valve"
+      },
+      {
+       "item": "create:copper_valve_handle"
+      },
+      {
+       "item": "create:fluid_tank"
+      },
+      {
+       "item": "create:hose_pulley"
+      },
+      {
+       "item": "create:item_drain"
+      },
+      {
+       "item": "create:spout"
+      },
+      {
+       "item": "create:portable_fluid_interface"
+      },
+      {
+       "item": "create:steam_engine"
+      },
+      {
+       "item": "create:copper_ladder"
+      },
+      {
+       "item": "create:copper_bars"
+      },
+      {
+       "item": "create:copper_scaffolding"
+      },
+      {
+       "item": "create:copper_door"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp"
+      },
+      {
+       "item": "createdeco:copper_bars"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay"
+      },
+      {
+       "item": "createdeco:copper_catwalk"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs"
+      },
+      {
+       "item": "createdeco:copper_hull"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal"
+      },
+      {
+       "item": "createdeco:copper_support"
+      },
+      {
+       "item": "createdeco:green_copper_lamp"
+      },
+      {
+       "item": "createdeco:locked_copper_door"
+      },
+      {
+       "item": "createdeco:red_copper_lamp"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp"
+      },
+      {
+       "item": "design_decor:copper_large_chain"
+      },
+      {
+       "item": "design_decor:copper_light"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation",
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:1b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "item": "immersive_weathering:steel_wool"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation",
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "item": "immersive_weathering:steel_wool"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "creativeoxidation",
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:1b}"
+      }
+     ]
+    }
+   ],
+   "action": {
+    "item": "immersive_weathering:steel_wool"
+   },
+   "outputs": [
+    {
+     "stacks": [
+      {
+       "item": "create:copper_casing",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:mechanical_pump",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:smart_fluid_pipe",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_valve",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_valve_handle",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:fluid_tank",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:hose_pulley",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:item_drain",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:spout",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:portable_fluid_interface",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:steam_engine",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_ladder",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_scaffolding",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "create:copper_door",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:blue_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_bars_overlay",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_catwalk_stairs",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_hull",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_mesh_fence",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_sheet_metal",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:copper_support",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:green_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:locked_copper_door",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:red_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "createdeco:yellow_copper_lamp",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_large_chain",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the wax off."
+   ],
+   "linked": true
   }
  ]
 }

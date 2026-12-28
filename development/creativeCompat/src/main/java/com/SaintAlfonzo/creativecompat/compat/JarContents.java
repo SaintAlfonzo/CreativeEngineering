@@ -11,18 +11,21 @@ import java.util.function.ToIntFunction;
 /**
  * How {@link WthitHolderContents} reads a Supplementaries jar's items. Mixed jars (several items in one jar) are Creative
  * Compat's (compat.JarMixing, which sets {@link #set} at construction). Unset: a plain per-slot listing (each non-empty
- * slot is its own entry) and a plain count sum.
+ * slot is its own entry), a plain count sum and one item per slot as the capacity.
  */
 public final class JarContents {
 
 	private static volatile Function<List<ItemStack>, List<ItemStack>> kinds = JarContents::perSlot;
 	private static volatile ToIntFunction<Container> total = JarContents::sum;
+	private static volatile ToIntFunction<Container> capacity = Container::getContainerSize;
 
 	private JarContents() {}
 
-	public static void set(Function<List<ItemStack>, List<ItemStack>> kindsFn, ToIntFunction<Container> totalFn) {
+	public static void set(Function<List<ItemStack>, List<ItemStack>> kindsFn, ToIntFunction<Container> totalFn,
+			ToIntFunction<Container> capacityFn) {
 		kinds = kindsFn;
 		total = totalFn;
+		capacity = capacityFn;
 	}
 
 	/** The jar's slots merged into one stack per kind of item, in slot order. */
@@ -33,6 +36,11 @@ public final class JarContents {
 	/** Items in the jar. */
 	public static int total(Container jar) {
 		return total.applyAsInt(jar);
+	}
+
+	/** Items the jar holds when full, with what is inside. */
+	public static int capacity(Container jar) {
+		return capacity.applyAsInt(jar);
 	}
 
 	private static List<ItemStack> perSlot(List<ItemStack> slots) {

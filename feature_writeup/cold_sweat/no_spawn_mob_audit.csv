@@ -1,0 +1,29 @@
+entity,kind,range now,suggested range,reason
+alexsmobs:crow,animal,temperate,temperate,found in most overworld biomes
+alexsmobs:leafcutter_ant,bug,temperate,warm,lives in jungle anthills
+alexsmobs:skelewag,generic,temperate,temperate,undead ocean mob from shipwrecks; water reading as other mobs
+alexsmobs:underminer,generic,temperate,temperate,cave ghost; depth reading already applies
+buzzier_bees:grizzly_bear,animal,temperate,temperate,forest bear
+buzzier_bees:moobloom,animal,temperate,temperate,flower forest cow
+cloudstorage:badloon,generic,temperate,cold,high sky mob; height already cools it
+cloudstorage:bloviator,generic,temperate,cold,high sky mob; height already cools it
+hearthandharvest:crow,animal,temperate,temperate,farm crow
+minecraft:bee,bug,temperate,temperate,from nests in flower and plains biomes
+minecraft:cat,animal,temperate,temperate,village and swamp hut cats
+minecraft:mule,animal,temperate,temperate,bred from horses and donkeys
+minecraft:ravager,generic,temperate,temperate,raid mob
+minecraft:silverfish,bug,temperate,temperate,strongholds and infested stone
+minecraft:skeleton_horse,animal,temperate,temperate,undead horse from skeleton traps; owner may prefer the skeleton kind
+minecraft:tadpole,water,temperate,temperate,grows into a frog of its biome; water mobs ignore water temperature (CS-74)
+minecraft:trader_llama,animal,temperate,temperate,follows wandering traders
+minecraft:zombie_horse,animal,temperate,temperate,undead horse; owner may prefer the zombie kind
+neapolitan:chimpanzee,animal,temperate,warm,jungle animal
+neapolitan:plantain_spider,bug,temperate,warm,jungle spider
+quark:shiba,animal,temperate,temperate,village dog
+upgrade_aquatic:box_jellyfish,water,temperate,temperate,water mobs ignore water temperature (CS-74)
+upgrade_aquatic:cassiopea_jellyfish,water,temperate,temperate,water mobs ignore water temperature (CS-74)
+upgrade_aquatic:flare,generic,temperate,warm,jungle phantom variant
+upgrade_aquatic:goose,animal,temperate,temperate,river and plains bird
+upgrade_aquatic:great_thrasher,generic,temperate,cold,lives in frozen oceans
+upgrade_aquatic:immortal_jellyfish,water,temperate,temperate,water mobs ignore water temperature (CS-74)
+vinery:mule,animal,temperate,temperate,Winemaker's mule

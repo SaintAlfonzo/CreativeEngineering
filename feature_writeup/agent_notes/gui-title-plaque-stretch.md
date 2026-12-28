@@ -23,4 +23,6 @@ Built 2026-10-05 into the Creative Common 1.0.5 jar (no version bump).
   - Check the overflow JSON.
   - Toggle with [gui_title] stretchPlaque / logOverflow.
 
+- **Custom screens that reuse generic_54 must not tile its title band** (2026-12-17): the Engineers texture has the plaque baked in at x 2..76, rows 4..15, so every tile of rows 4..16 stamps another plaque (the villager inventory, CQ-CMP-70). Fill extra panel area from the band right of the plaque (x 78..168, rows 5..16, whole planks) and the frame edges from inside the first slot row (x 0..6 and 169..175, rows 21..32); put labels on a copy of the pack's plaque with `TitlePlaqueLayout.copyFor` via `TitlePlaques.plaqueAt` / `TitlePlaques.draw` (vanilla finds no plaque and draws none). Example and headless preview: `VillagerInventoryScreen`, `tools/villager_inventory_preview.py`.
+
 See [creative-common-coremod](creative-common-coremod.md).

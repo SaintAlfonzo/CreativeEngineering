@@ -31,6 +31,12 @@ R.replaceInput(
 R.remove({id:'create:crafting/kinetics/encased_chain_drive'}, e)
 R.shapeless(Item.of(i.encased_chain_drive, 3), [Item.of(i.chain, 3), i.andesite_casing], e)
 
+// ############################## Water Wheel ##############################
+
+// 8 Immersive Engineering water wheel segments around the shaft instead of planks (engineering-recipes #5); the large
+// wheel keeps its planks
+if (Platform.isLoaded('immersiveengineering')) R.replaceInput({ id: 'create:crafting/kinetics/water_wheel' }, i.planks, i.waterwheel_segment, e)
+
 // ############################## Display Link ##############################
 
 //Display link
@@ -60,6 +66,11 @@ R.replaceInput(
 	i.any_wool,
 	i.any_rope, e
 )
+
+// ############################## Item hatch ##############################
+
+//Create 6's item hatch (#223), priced like there
+R.shapeless(Item.of(i.item_hatch, 1), [i.andesite_alloy, i.iron_trapdoor], e)
 
 console.log('The create utilites event has finished!')
 })

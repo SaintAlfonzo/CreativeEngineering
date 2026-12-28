@@ -1,0 +1,102 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1226f (2026-12-26): popcorn salting with the current salt, and a 200-can sample of the last-serving roll.
+
+@@section 1
+@@title r1226f server: popcorn salting, can returns
+@@family server/player/food
+@@date 2026-12-26
+@@reviewed 2026-12-26
+@@jars creativedelight creativecommon creativedevtools
+@@prep difficulty=normal spawn-monsters=false spawn-animals=false
+
+## SQ-BS-22 | Popcorn takes salt from the crafting table (C2)
+@family server/data/food
+@feature food
+@jars creativedelight creativedevtools
+@code kubejs/data/creativedelight/kubejs/salt
+@from batches/r1217/run2_server.qb
+@group A
+@commands `/zc3 craft` popcorn + salt dust in both orders, bread + salt dust as the control; the tags of popcorn
+@pass the popcorn grids and the bread grid return the food with the salted mark; popcorn's tags hold salt:can_be_salted
+@fails `no recipe` for popcorn only: the tag line in kubejs/data/creativedelight/kubejs/salt/tags.js; for bread too: the salting recipe or forge:salts
+# 2026-12-17: run 1 used salt:salt, which no longer is in forge:salts (only vintagedelight:salt_dust since the salt merge)
+> forceload add 40400 40400 40415 40415
+sleep 2
+> pbot spawn bs22 40400.5 -60 40400.5 minecraft:overworld survival
+sleep 4
+> zc3 craft bs22 corn_delight:popcorn|vintagedelight:salt_dust|-|-|-|-|-|-|-
+> zc3 craft bs22 vintagedelight:salt_dust|corn_delight:popcorn|-|-|-|-|-|-|-
+> zc3 craft bs22 minecraft:bread|vintagedelight:salt_dust|-|-|-|-|-|-|-
+> cdevtest tagsof corn_delight:popcorn
+count \[c3\] craft: == 3
+reject \[c3\] craft: .*no recipe
+expect verb=tagsof .*salt:can_be_salted
+look C2: the result NBT of the three grids carries the salted mark
+> pbot remove bs22
+> forceload remove 40400 40400 40415 40415
+
+## SQ-FO-30 | Last serving, large sample: 200 cans near 130 empty, 50 crushed, 20 nothing
+@group A
+@feature food
+@commands 10 bots eat 20 Canned Beef each at `CanServings:1`; the finish line of each eat names what the hand gets back
+@pass 200 finished eats; empty 110 to 150, crushed 32 to 68, nothing 8 to 33 (wanted 65 / 25 / 10 percent, about three standard deviations)
+@fails `[canning]` chances in `creativedelight-common.toml`, `CanServings.rollReturn`
+@from SQ-FO-24 (6 nothing in 40 over two runs)
+pace 0.05
+> gamerule naturalRegeneration false
+> forceload add 42000 42000 42031 42015
+> pbot spawn cn0 42001.5 -60 42001.5 minecraft:overworld survival
+> pbot spawn cn1 42003.5 -60 42001.5 minecraft:overworld survival
+> pbot spawn cn2 42005.5 -60 42001.5 minecraft:overworld survival
+> pbot spawn cn3 42007.5 -60 42001.5 minecraft:overworld survival
+> pbot spawn cn4 42009.5 -60 42001.5 minecraft:overworld survival
+> pbot spawn cn5 42011.5 -60 42001.5 minecraft:overworld survival
+> pbot spawn cn6 42013.5 -60 42001.5 minecraft:overworld survival
+> pbot spawn cn7 42015.5 -60 42001.5 minecraft:overworld survival
+> pbot spawn cn8 42017.5 -60 42001.5 minecraft:overworld survival
+> pbot spawn cn9 42019.5 -60 42001.5 minecraft:overworld survival
+sleep 5
+> clear @a[name=!nobody]
+repeat 20
+> item replace entity @a weapon.mainhand with canned_goods:canned_beef{CanServings:1}
+> pbot hunger cn0 4 0
+> pbot hunger cn1 4 0
+> pbot hunger cn2 4 0
+> pbot hunger cn3 4 0
+> pbot hunger cn4 4 0
+> pbot hunger cn5 4 0
+> pbot hunger cn6 4 0
+> pbot hunger cn7 4 0
+> pbot hunger cn8 4 0
+> pbot hunger cn9 4 0
+> pbot eat cn0 main
+> pbot eat cn1 main
+> pbot eat cn2 main
+> pbot eat cn3 main
+> pbot eat cn4 main
+> pbot eat cn5 main
+> pbot eat cn6 main
+> pbot eat cn7 main
+> pbot eat cn8 main
+> pbot eat cn9 main
+sleep 3
+end
+sleep 2
+count end=finish item=canned_goods:canned_beef == 200
+count end=finish item=canned_goods:canned_beef result=canned_goods:empty_can >= 110
+count end=finish item=canned_goods:canned_beef result=canned_goods:empty_can <= 150
+count end=finish item=canned_goods:canned_beef result=canned_goods:crushed_empty_can >= 32
+count end=finish item=canned_goods:canned_beef result=canned_goods:crushed_empty_can <= 68
+count end=finish item=canned_goods:canned_beef result=minecraft:air >= 8
+count end=finish item=canned_goods:canned_beef result=minecraft:air <= 33
+> pbot remove cn0
+> pbot remove cn1
+> pbot remove cn2
+> pbot remove cn3
+> pbot remove cn4
+> pbot remove cn5
+> pbot remove cn6
+> pbot remove cn7
+> pbot remove cn8
+> pbot remove cn9
+> forceload remove 42000 42000 42031 42015

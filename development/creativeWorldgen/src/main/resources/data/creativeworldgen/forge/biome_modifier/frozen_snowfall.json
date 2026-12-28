@@ -1,0 +1,6 @@
+{
+  "__comment": "Frozen-typed biomes that declare no precipitation declare snow instead (plan_cold_sweat.md 11.19, row temperature #117): storms draw snow there and layers settle.",
+  "type": "creativeworldgen:precipitation",
+  "biomes": "#creativeworldgen:frozen_snowfall",
+  "precipitation": "snow"
+}

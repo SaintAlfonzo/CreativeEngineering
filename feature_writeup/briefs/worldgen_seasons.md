@@ -1,6 +1,6 @@
 # Brief: worldgen / seasons
 
-Written 2026-10-21 from [todo/TODO.md](../todo/TODO.md) `# worldgen`, Sub `seasons`. Feature writeup:
+Written 2026-10-21 from [todo/TODO.md](../todo/todo.csv) `# worldgen`, Sub `seasons`. Feature writeup:
 [weather.md](../weather.md) (prefix `WE-`). Code: `development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/`
 (paths below are relative to it). Both rows are client-side Creative Common work, so test them in a client, not on a
 scratch server.
@@ -59,7 +59,7 @@ first depends on mixin config load order. **Unknown until looked at in game.**
 - Either way, Serene Seasons' `tickRain` redirects and `SeasonRainColumnMixin`'s `tickRain` part
   (`mixin/SeasonRainColumnMixin.java:30-31`) never run while it rains.
 
-**Mod sides.** Cool Rain is a both-sides mod: a strict network channel `coolrain:main` ([plan_1.0.5.md](../plan_1.0.5.md)
+**Mod sides.** Cool Rain is a both-sides mod: a strict network channel `coolrain:main` ([plan_1.0.5.md](../plans_archive/plan_1.0.5.md)
 3, row "Cool Rain"). Removing it means removing it from the server and every client in one deploy.
 
 **A precedent exists for patching another mod's merged handler.** `compat/CreativeEngineeringMixinPlugin.java:67-89`

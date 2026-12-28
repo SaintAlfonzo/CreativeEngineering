@@ -2,7 +2,7 @@
 // build-logic/src/main/groovy/ce.forge-repack.gradle and gradle.properties; the overlay is src/. Build: ./gradlew
 // :repackedEnds:build --offline (ships only inside :creativeDelight:bundleJar). The overlay also holds the endersadditions mod
 // (plan J1, ends_delight.md 5.9: Ender's Delight 1.1.4's End plants and dishes, our code, package
-// com.SaintAlfonzo.creativedelight.enders); its art and data are read at runtime from enders_upstream/.
+// com.SaintAlfonzo.creativedelight.enders); its art and data are read at runtime from upstream/.
 plugins {
     id 'ce.forge-repack'
 }

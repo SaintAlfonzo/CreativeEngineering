@@ -1,0 +1,160 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1226 (2026-12-26): food warmth after temperature #174.
+
+@@section 1
+@@title r1226 server: no food moves the body at once
+@@family server/player/gameplay
+@@feature cold_sweat
+@@date 2026-12-26
+@@reviewed 2026-12-26
+@@jars creativeatmosphere creativedevtools
+@@prep difficulty=normal spawn-monsters=false spawn-animals=false
+
+## CSW-41 | Waterskin and soul sprout: a hot skin warms the pack's body at once, a cold one cools; soul sprout pulls toward warm over 15 s, no effect
+@family server/player/gameplay
+@group A
+@commands spring noon (comfortable); bot c41 drinks `cold_sweat:filled_waterskin{Temperature:50d}`, Body before and after; bot c41b drinks one with Temperature -50; bot c41c eats `cold_sweat:soul_sprout`
+@pass c41 Body above 50 right after drinking; c41b below 50; c41c has no `creativeatmosphere:chilled`, and its Body moves up toward 67.5 over 15 s; an empty `cold_sweat:waterskin` back in the drinkers' hands. LOOK: pour over the head (wet at its temperature), Cold Sweat's own body readout stays 0 (client, CQ-CSW-32b)
+@fails WaterskinBridge (Cold Sweat skin -> pack body), FoodTemp (soul sprout), ColdSweatBridge holding Cold Sweat's body at 0
+@from CSW-41
+pace 0.5
+> forceload add 17312 16000 17327 16015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_SPRING
+> time set noon
+> fill 17312 62 16000 17327 62 16015 minecraft:stone
+> fill 17312 63 16000 17327 70 16015 minecraft:air
+> pbot spawn c41 17314.5 63 16004.5 minecraft:overworld survival
+> tag c41 add ce_temp_on
+> pbot spawn c41b 17318.5 63 16004.5 minecraft:overworld survival
+> tag c41b add ce_temp_on
+> pbot spawn c41c 17322.5 63 16004.5 minecraft:overworld survival
+> tag c41c add ce_temp_on
+sleep 4
+> clear c41
+> clear c41b
+> clear c41c
+> effect clear c41
+> effect clear c41b
+> effect clear c41c
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done ticks=200 120
+> item replace entity c41 weapon.mainhand with cold_sweat:filled_waterskin{Temperature:50d}
+> item replace entity c41b weapon.mainhand with cold_sweat:filled_waterskin{Temperature:-50d}
+> pbot useitem c41 main 40
+> pbot useitem c41b main 40
+waitlog verb=pbot\.useitem bot=c41 end=\S+ 30
+waitlog verb=pbot\.useitem bot=c41b end=\S+ 30
+> execute as c41 run elementstemp
+> execute as c41b run elementstemp
+> pbot hunger c41c 10
+> pbot inv c41c set 0 cold_sweat:soul_sprout 1
+> pbot inv c41c select 0
+> data get entity c41c ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+capture S0 c41c has the following entity data: (\S+)
+> say C41C before {S0}
+> pbot eat c41c main
+waitlog verb=pbot\.useitem bot=c41c end=\S+ 30
+> cdevtest tickwarp 300
+waitlog verb=tickwarp end=done ticks=300 120
+> data get entity c41c ForgeData."creativeatmosphere:body_temperature"
+sleep 0.2
+> cdevtest player c41c
+expect verb=pbot\.useitem bot=c41 end=finish item=cold_sweat:filled_waterskin result=cold_sweat:waterskin
+expect verb=pbot\.useitem bot=c41b end=finish item=cold_sweat:filled_waterskin result=cold_sweat:waterskin
+count Body (5[1-9]|[6-9]\d)\.\d \w+ \| >= 1
+count Body ([0-4]\d)\.\d \w+ \| >= 1
+reject name=c41c effects=\S*creativeatmosphere:chilled
+expect c41c has the following entity data: (5[5-9]|6\d)(\.\d+)?d$
+> pbot remove c41
+> pbot remove c41b
+> pbot remove c41c
+> fill 17312 62 16000 17327 70 16015 minecraft:air
+> forceload remove 17312 16000 17327 16015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+
+## CSW-42 | Food: warming food gives Warmed and lifts a cold body one level; cooling food Chilled; spicy food Spicy
+@family server/player/gameplay
+@group A
+@commands winter midnight (17.5 cold), bot c42 cold, eats the first item of `#creativeatmosphere:food/warm`; summer noon bot c42b eats the first of `food/cold`; bot c42c eats the first of `food/spicy`; effects and Body after
+@pass c42 gets `creativeatmosphere:warmed` (about 3600 ticks) and its level effect moves from cold to chilly while Body stays cold; c42b gets `creativeatmosphere:chilled`; c42c gets `creativeatmosphere:spicy`. LOOK: spicy at burning (damage every second) and hot penalties gone (not driven here), tooltips and JEI (CQ-CSW-42b)
+@fails FoodTemp (tags, offset, cap at comfortable), BodyTemperature.felt; no effect = the tag is empty (`verb=tag` n=0)
+@from CSW-42
+pace 0.5
+> forceload add 17344 16000 17359 16015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear
+> season set MID_WINTER
+> time set midnight
+# r1211w3: plains is temperate now (temperature #39 / #60); its snow line region (snowRegion, from y48) lowers the winter value and adds a -3 offset from y48, so the row switches the region off to read the plain season values; reset at the end
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion false
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> fill 17344 62 16000 17359 62 16015 minecraft:stone
+> fill 17344 63 16000 17359 70 16015 minecraft:air
+> cdevtest tag item creativeatmosphere:food/warm
+capture FW verb=tag kind=item tag=creativeatmosphere:food/warm n=[1-9]\d* ids=([^,\s]+)
+> cdevtest tag item creativeatmosphere:food/cold
+capture FC verb=tag kind=item tag=creativeatmosphere:food/cold n=[1-9]\d* ids=([^,\s]+)
+> cdevtest tag item creativeatmosphere:food/spicy
+capture FS verb=tag kind=item tag=creativeatmosphere:food/spicy n=[1-9]\d* ids=([^,\s]+)
+> pbot spawn c42 17346.5 63 16004.5 minecraft:overworld survival
+> tag c42 add ce_temp_on
+sleep 4
+> clear c42
+> effect clear c42
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done ticks=600 300
+> execute as c42 run elementstemp
+> cdevtest player c42
+> pbot hunger c42 10
+> pbot inv c42 set 0 {FW} 1
+> pbot inv c42 select 0
+> pbot eat c42 main
+waitlog verb=pbot\.useitem bot=c42 end=\S+ 30
+sleep 2
+> execute as c42 run elementstemp
+> cdevtest player c42
+> season set MID_SUMMER
+> time set noon
+> pbot spawn c42b 17350.5 63 16004.5 minecraft:overworld survival
+> tag c42b add ce_temp_on
+> pbot spawn c42c 17354.5 63 16004.5 minecraft:overworld survival
+> tag c42c add ce_temp_on
+sleep 4
+> clear c42b
+> clear c42c
+> effect clear c42b
+> effect clear c42c
+> pbot hunger c42b 10
+> pbot hunger c42c 10
+> pbot inv c42b set 0 {FC} 1
+> pbot inv c42b select 0
+> pbot inv c42c set 0 delightful:coconut_curry 1
+> pbot inv c42c select 0
+> pbot eat c42b main
+> pbot eat c42c main
+waitlog verb=pbot\.useitem bot=c42b end=\S+ 30
+waitlog verb=pbot\.useitem bot=c42c end=\S+ 30
+> cdevtest player c42b
+> cdevtest player c42c
+count Body (1\d|2[0-4])\.\d cold \| >= 2
+expect name=c42 effects=\S*creativeatmosphere:cold:0:
+expect name=c42 effects=\S*creativeatmosphere:warmed:0:(3[3-6]\d\d)
+expect name=c42 effects=\S*creativeatmosphere:chilly:0:
+expect name=c42b effects=\S*creativeatmosphere:chilled:0:
+expect name=c42c effects=\S*creativeatmosphere:spicy:0:
+> pbot remove c42
+> pbot remove c42b
+> pbot remove c42c
+> fill 17344 62 16000 17359 70 16015 minecraft:air
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.season snowRegion true
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> forceload remove 17344 16000 17359 16015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded
+

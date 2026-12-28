@@ -1,20 +1,10 @@
 # Smoothies
 
 Fruit smoothies and brain freeze. Built 2026-11-23 (plan_ready_now_1123.md section 9); status lives in the TODO rows.
-Rulings in [plan_smoothies.md](plan_smoothies.md), fruit facts in [fruit.md](fruit.md). Replaces Neapolitan's Strawberry Banana
+Rulings in [plan_smoothies.md](old_plans_need_execute/plan_smoothies.md), fruit facts in [fruit.md](fruit.md). Replaces Neapolitan's Strawberry Banana
 Smoothie (removed 2026-10-29, `baking/sweets #5`).
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=c92a1d961ec6 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 1, Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `sweets #10` | Planned | C | Smoothie sprites: set up a mass swap from the strawberry banana placeholder to per-flavor sprites |
-| `sweets #8` | Testing | SQ-SMO-01 SQ-SMO-02 SQ-SMO-03 SQ-SMO-04 CQ-SMO-05 | Smoothie line: 16 fruit smoothies (2 + 1 fruit or slices + bottle), always edible, honey drink sound |
-| `sweets #9` | Testing | SQ-SMO-06 SQ-SMO-07 CQ-SMO-08 | Brain freeze: cold foods eaten close together can freeze the player for 5 to 20 s with a blue action-bar message |
-<!-- generated:status_index end open_work -->
 
 - 16 smoothies (section 2): 2 x first fruit + 1 x second fruit + glass bottle, shapeless.
 - Effects: first fruit at its Fruits Delight base length, second at half, amplifiers kept.
@@ -52,7 +42,7 @@ bottle) and jello lengths ([fruit.md](fruit.md) 3.1); first fruit = base, second
 | 8 | Mango Pineapple | Mango | Pineapple Slice | Strength III 20 s + Rage Aura 20 s | Speed 10 s + Sweetening 10 s |
 | 9 | Melon | Melon Slice | Cantaloupe Slice | Regeneration 40 s | Health Boost 10 s |
 | 10 | Cherry Lemon | Cherry | Lemon Slice | none | Haste 10 s + Refreshing 10 s |
-| 11 | Blueberry Lemon | Blueberry | Lemon Slice | Night Vision 20 s + Brightening 20 s | Haste 10 s + Refreshing 10 s |
+| 11 | Blueberry Lemon | Blueberry | Lemon Slice | Night Vision 20 s | Haste 10 s + Refreshing 10 s |
 | 12 | Pear | Pear | Hawberry | Appetizing 5 min + Lozenge 30 s (owner) | |
 | 13 | Cherry | Cherry | Lychee | none | Strength III 5 s |
 | 14 | Raspberry Peach | Raspberry | Peach | none | Heal Aura 5 s |
@@ -82,37 +72,39 @@ Berry has no fluid: a fluid could not keep the effects.
 | red | Cranberry | Shrinking 40 s | Shrinking 80 s |
 | red | Hawberry | Appetizing 10 s | Appetizing 20 s |
 | red | Raspberry, Strawberries, Sweet Berries, Cherry | none | none |
-| blue | Blueberry | Night Vision 10 s + Brightening 10 s | - |
+| blue | Blueberry | Night Vision 10 s | - |
 | purple | Bayberry | Leaf Piercing 10 s | - |
 | purple | Mulberry | none | - |
 
 Every possible effect set (red pair x third berry): any of {none, Shrinking 40 s, Shrinking 80 s, Appetizing 10 s,
-Appetizing 20 s, Shrinking 40 s + Appetizing 10 s} from the red pair, plus one of {Night Vision 10 s + Brightening 10 s,
+Appetizing 20 s, Shrinking 40 s + Appetizing 10 s} from the red pair, plus one of {Night Vision 10 s,
 Leaf Piercing 10 s, none} from the third berry: 18 effect sets, from no effect at all (e.g. 2 raspberry + mulberry) to
-Shrinking 40 s + Appetizing 10 s + Night Vision 10 s + Brightening 10 s (cranberry + hawberry + blueberry).
+Shrinking 40 s + Appetizing 10 s + Night Vision 10 s (cranberry + hawberry + blueberry).
+
+Fruits Delight's Brightening is on none of them: the pack never applies it (`[effects] removed`, effects.md EF-44).
 
 ## 3. Brain freeze
 
 Owner (2026-11-17, 2026-11-18):
 - Every cold food (tag below) eaten while another was eaten in the last minute rolls once: the 1st roll 20%, +20% per
   further roll in the window (20, 40, 60, 80, 100%).
-- On a hit: the Brain Freeze effect (`creativecommon:brain_freeze`, harmful) for the length below and a blue action-bar
+- On a hit: the Brain Freeze effect (`creativedelight:brain_freeze`, harmful) for the length below and a blue action-bar
   message ("Brain freeze!"). While the effect lasts the frozen ticks are held at full, so the vanilla powdered snow
   overlay draws and the vanilla freeze damage (half a heart every 2 s) and slowdown apply; when it ends the frost thaws
   over about 3.5 s. Vanilla rules stay: leather armor and freeze-immune mobs take no freeze damage, milk clears the
   effect (kept, owner 2026-11-23). The effect is what makes the HUD icon (Immersive Weathering's icicle, owner pick
   2026-11-23) and the JEED page possible (plan_ready_now_1123.md section 9).
 - Length by the number of rolls up to and including the hit: 1 -> 5 s, 2 -> 8 s, 3 -> 11 s, 4 -> 14 s, 5 or more ->
-  20 s. Configurable in `creativecommon-common.toml` `[brain_freeze]`: `enabled`, `windowSeconds` (60), `chanceStep`
+  20 s. Configurable in `creativedelight-common.toml` `[brain_freeze]`: `enabled`, `windowSeconds` (60), `chanceStep`
   (0.2), `lengths` ([5, 8, 11, 14, 20]; the last entry covers every later roll); read live (backup in `configs_edited/`
   when hand-edited).
 - The first cold food after a gap longer than the window starts the count and does not roll; the window runs from
   the previous cold food, so it slides. Counts are per player, on the server, and dropped at logout.
 - A hit resets the count (owner, 2026-11-18). Fire Resistance does not block it (vanilla freeze damage ignores it).
 
-Home: Creative Common (`effect/BrainFreeze.java`, the roll in `effect/BrainFreezeRoll.java`; effects and the cold-food tag
-are Common's, plan_ready_now_1123.md section 9; was planned for Creative Delight). The `#creativecommon:brain_freeze`
-item tag lists what counts; Creative Delight fills it (`smoothie_tags.js`, through `global.tags`), so families join by
+Home: Creative Delight (`food/BrainFreeze.java`, the roll in `food/BrainFreezeRoll.java`), with the foods that cause it; saves with the old
+`creativecommon:` effect id are carried over (`swaps/effects.json`). The `#creativedelight:brain_freeze`
+item tag lists what counts (`smoothie_tags.js`, through `global.tags`), so families join by
 tag, not code.
 
 What counts (owner 2026-11-18: all proposals plus ice cubes, which are edible):
@@ -138,7 +130,7 @@ their family; the milkshakes, the latte and the ice cubes are listed by id; the 
 - Pear smoothie is the "eat at any hunger" drink: Appetizing 5 min (Fruits Delight's own foods give 10 to 20 s).
 - Rejected: capping Strength III to I and fixed 60 s / 30 s lengths (2026-11-17 draft), replaced by the Fruits Delight
   ratios. Rejected: a fixed Mixed Berry effect set.
-- All rulings with dates: [plan_smoothies.md](plan_smoothies.md) section 1.
+- All rulings with dates: [plan_smoothies.md](old_plans_need_execute/plan_smoothies.md) section 1.
 
 ## 5. File map
 
@@ -146,14 +138,14 @@ their family; the milkshakes, the latte and the ice cubes are listed by id; the 
 |---|---|
 | Table (`global.smoothies`), items, fluids, drink callbacks (bottle, Mixed Berry effects, Chorus teleport) | CD `kubejs_startup/creativedelight/smoothies.js` |
 | Grid recipes, Mixed Berry NBT, mixing, Spout and Item Drain | `kubejs/data/creativedelight/kubejs/creativedelight/smoothies.js` (in the CD jar) |
-| Tags: smoothies, honey sound, berry colors, `forge:fruits/cherry`, `#creativecommon:brain_freeze` members, fluid tags | `kubejs/data/creativedelight/kubejs/creativedelight/smoothie_tags.js` |
+| Tags: smoothies, honey sound, berry colors, `forge:fruits/cherry`, `#creativedelight:brain_freeze` members, fluid tags | `kubejs/data/creativedelight/kubejs/creativedelight/smoothie_tags.js` |
 | Mixed Berry tooltip | `kubejs/assets/creativedelight/kubejs/creativedelight/smoothie_tooltip.js` |
 | Honey drink sound | CD `mixin/minecraft/ItemStackHoneyDrinkMixin.java`, `food/HoneyDrinks.java` |
 | Jar soft fluids | CD `data/creativedelight/moonlight/soft_fluids/*_smoothie.json` (hand-written; `tools/gen_soup_soft_fluids.py` keeps them) |
 | Sprites | CD `assets/creativedelight/textures/item/<id>.png`, copies of Neapolitan's strawberry banana smoothie (sources.csv) |
 | Ids | Common `_lib/item_dict.js`, `fluid_dict.js`, `food_dict.js` (`f.drink_<name>_smoothie`), `effect_dict.js` |
 | Food type `drink` | `kubejs/generation_scripts/food/food_types.json` -> `food_catalog.py --members` |
-| Brain freeze | Common `effect/BrainFreeze.java`, `effect/BrainFreezeRoll.java`, `CommonConfig.BrainFreezeConfig`, startup `effects/brain_freeze.js`, lang `effect.creativecommon.brain_freeze(.description)`, `message.creativecommon.brain_freeze`, icon `textures/mob_effect/brain_freeze.png` (vanilla Slowness copy, art_needed_2026-11-22.csv), empty tag `data/creativecommon/tags/items/brain_freeze.json` |
+| Brain freeze | Creative Delight `food/BrainFreeze.java`, `food/BrainFreezeRoll.java`, `CDConfig.BrainFreezeConfig`, startup `creativedelight/brain_freeze.js`, lang `effect.creativedelight.brain_freeze(.description)`, `message.creativedelight.brain_freeze`, icon `textures/mob_effect/brain_freeze.png` (vanilla Slowness copy, art_needed_2026-11-22.csv), empty tag `data/creativecommon/tags/items/brain_freeze.json` |
 
 ## 6. Offline checks
 
@@ -172,8 +164,8 @@ Prefix `SMO-`. Queue rows: `feature_writeup/testing/rows/SMO.qb` (SQ-SMO-01 to -
 | SMO-02 | Cran Apple drinks at full hunger: Shrinking 80 s, Absorption 10 s, the bottle comes back (SQ-SMO-02; PASS r1124nw 2026-11-24) |
 | SMO-03 | Pear: Appetizing 5 min, Lozenge 30 s; Mango Pineapple: Strength III 20 s, Rage Aura 20 s, Speed and Sweetening 10 s (SQ-SMO-03) |
 | SMO-04 | Chorus Smoothie teleports like chorus fruit (SQ-SMO-04) |
-| SMO-05 | Mixed Berry: the tooltip lists the berries' effects (2 cranberry + blueberry: Shrinking 1:20, Night Vision and Brightening 0:10; 2 raspberry + mulberry: No effects), different mixes do not stack, drinking gives them; honey sound; placeholder sprite (CQ-SMO-05) |
-| SMO-06 | `#creativecommon:brain_freeze` holds smoothies, ice cream, popsicles, the cold milkshakes, the latte and ice cubes, not Frozen Flesh; the effect exists (SQ-SMO-06) |
+| SMO-05 | Mixed Berry: the tooltip lists the berries' effects (2 cranberry + blueberry: Shrinking 1:20, Night Vision 0:10; 2 raspberry + mulberry: No effects), different mixes do not stack, drinking gives them; honey sound; placeholder sprite (CQ-SMO-05) |
+| SMO-06 | `#creativedelight:brain_freeze` holds smoothies, ice cream, popsicles, the cold milkshakes, the latte and ice cubes, not Frozen Flesh; the effect exists (SQ-SMO-06) |
 | SMO-07 | Two cold foods within a minute with chance step 1.0: Brain Freeze 5 s, frozen ticks at full, then thawing (SQ-SMO-07) |
 | SMO-08 | In a client: frost overlay, freeze damage, blue "Brain freeze!" above the hotbar, HUD icon, JEED page (CQ-SMO-08) |
 

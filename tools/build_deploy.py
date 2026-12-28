@@ -54,9 +54,11 @@ What goes where:
                            top (the tree is not touched). --snapshot then writes that same text into the
                            tree as <version>.md and starts a fresh unreleased.md.
   config/, defaultconfigs/ every file .gitignore doesn't ignore, minus EXCLUDE (*.toml.bak backups, ...).
-                           config/ is filtered by CONFIG_CLASSES: --config functional (default) leaves out
-                           players' own settings (keybinds, HUD/UI, minimap, video, JEI), --config full ships
-                           all of it. Player files are never removals.
+                           config/ holds only EARLY_CONFIGS (--config split, default): what mods read before
+                           Creative Common runs; it copies the rest from pack_config/ at the start.
+                           --config functional ships config/ without players' own settings (CONFIG_CLASSES:
+                           keybinds, HUD/UI, minimap, video, JEI), --config full all of it. Player files and
+                           files that moved to pack_config/ are never removals.
   server/                  the tracked server/ folder, same rules; lands in the server's root folder
   configs_edited/server_config/*   merged into defaultconfigs/ so a new server world starts with the
                            hand-edited serverconfig values (configs_edited wins on a conflict)
@@ -100,6 +102,7 @@ Run: python3 tools/build_deploy.py [--version X.Y.Z] [--mode update|install] [--
 import argparse
 import atexit
 import contextlib
+import csv
 import datetime
 import fnmatch
 import hashlib
@@ -145,19 +148,32 @@ IN_TREE_MODS = [
 	('creativeDelight', 'creativedelight', True),
 	# Creative Brewing: the same for the Vinery and Brewin' ports (development/creativeBrewing/members/).
 	('creativeBrewing', 'creativebrewing', True),
-	# Creative Calendar: time, seasons, crop seasons (feature_writeup/creative_calendar.md); CD and CB require it.
-	('creativeCalendar', 'creativecalendar', True),
 	# Creative Compat: tweaks to third-party mods (feature_writeup/creative_compat.md); every other Creative jar requires it.
 	('creativeCompat', 'creativecompat', True),
+	# Creative Atmosphere: time, seasons, crop seasons, temperature and world physics (plan_creative_atmosphere.md 14; was
+	# Creative Calendar and Creative Elements); Delight and Brewing require it.
+	('creativeAtmosphere', 'creativeatmosphere', True),
+	# Frostbitten Backport: every Minecraft 26.4 backport (the Frostbitten, ice ball, Freezing; plan_cold_sweat.md 2.8,
+	# creative-split #2). Elements turns cold zombies into its Frostbitten.
+	('frostbittenBackport', 'frostbittenbackport', True),
 	# Tempad 3.0.4 port (feature_writeup/immersive_portals.md 2.1.1): its own jar (so
-	# Compat ships without a donor jar); planned to fold into Creative Computing. Reads tempad_upstream/.
+	# Compat ships without a donor jar); planned to fold into Creative Computing. Reads upstream/.
 	('backportedTempad', 'backportedTempad', True),
-	# Create: Power Grid 0.6.2 port (feature_writeup/plan_power_grid.md): in mods/ for development testing, never staged
+	# Create: Power Grid 0.6.2 port (feature_writeup/old_plans_need_execute/plan_power_grid.md): in mods/ for development testing, never staged
 	# until energy_advanced.md stage 5 (the basic/advanced energy switch). Not required: collect() skips it.
 	('backportedPowerGrid', 'backportedPowerGrid', False),
-	# Yuushya Modelling 2.4.1 backport (feature_writeup/plan_yuushya_backport.md): replaces the stock 2.2.0 jar (same mod
+	# Yuushya Modelling 2.4.1 backport (feature_writeup/old_plans_need_execute/plan_yuushya_backport.md): replaces the stock 2.2.0 jar (same mod
 	# id); installed by plan step A10, so a release needs its jar.
 	('backportedYuushyaModelling', 'backportedYuushyaModelling', True),
+	# Create: Vibrant Vaults 0.2.0 port (briefs/misc_2026-12-17.md section 12, mod-integration #201): colored item vaults
+	# and shipping containers, mod id create_vibrant_vaults; the 101 blocks that need no Create 6 (D122).
+	('backportedVibrantVaults', 'backportedVibrantVaults', True),
+	# Creative Paths (design_via_romana_addon.md, briefs/misc_2026-12-17.md section 13, mod-integration #212): the Via Romana
+	# 1.1.3 addon, mod id creativepaths; reads the Via Romana 2.2.3 donor from upstream/ (never staged: players fetch it).
+	('creativePaths', 'creativePaths', True),
+	# Room For Two 0.2.0 fork (plan_performance.md, rows room-for-two-fork #1 to #5): replaces the third-party
+	# roomfortwo-forge jar (same mod id); the sleeping-villager hitbox without the every-entity hook.
+	('roomForTwo', 'roomForTwo', True),
 	# Creative Loot: the loot engine (chest tuning, drop rules, the LootJS layer) and the global loot modifier merge
 	# (feature_writeup/creative_loot.md). Worldgen, Delight and Brewing require it.
 	('creativeLoot', 'creativeloot', True),
@@ -187,8 +203,9 @@ IN_TREE_EXTRA_SRC = {
 						'development/shared'],
 	'creativeBrewing': ['development/creativeBrewing/members', 'kubejs/data/creativebrewing/kubejs',
 						'kubejs/assets/creativebrewing/kubejs'],
-	'creativeCalendar': ['kubejs/data/creativecalendar/kubejs'],
 	'creativeCompat': ['kubejs/data/creativecompat/kubejs', 'kubejs/assets/creativecompat/kubejs'],
+	'creativeAtmosphere': ['kubejs/data/creativeatmosphere/kubejs', 'kubejs/data/creativeatmosphere/tags/items/physics',
+						 'development/shared'],
 	'creativeLoot': ['kubejs/data/creativeloot/kubejs'],
 	'creativeWorldgen': ['development/creativeWorldgen/members', 'kubejs/data/creativeworldgen/kubejs',
 						 'kubejs/data/moremooblooms/moobloom_spawns', 'development/shared'],
@@ -215,6 +232,16 @@ PINNED_MODS = [
 # Categories old deploy/history snapshots still carry; installed() reads them so a diff from such a snapshot works.
 RETIRED_CATEGORIES = {
 	'rustic_upstream': (('server', 'client'), 'rustic_upstream'),
+	'vinery_upstream': (('server', 'client'), 'vinery_upstream'),
+	'miners_upstream': (('server', 'client'), 'miners_upstream'),
+	'roll_upstream': (('server', 'client'), 'roll_upstream'),
+	'largemeals_upstream': (('server', 'client'), 'largemeals_upstream'),
+	'farmers_upstream': (('server', 'client'), 'farmers_upstream'),
+	'oceanic_upstream': (('server', 'client'), 'oceanic_upstream'),
+	'enders_upstream': (('server', 'client'), 'enders_upstream'),
+	'goldenfood_upstream': (('server', 'client'), 'goldenfood_upstream'),
+	'tempad_upstream': (('server', 'client'), 'tempad_upstream'),
+	'blockheads_upstream': (('server', 'client'), 'blockheads_upstream'),
 }
 
 CATEGORIES = {
@@ -225,33 +252,12 @@ CATEGORIES = {
 	'defaultconfigs': (('server', 'client'), 'defaultconfigs'),
 	'resourcepacks': (('client',), 'resourcepacks'),
 	'shaderpacks': (('client',), 'shaderpacks'),
-	# the unmodified Vinery jars the backport reads its art and data from (alcohol.md B4.8, D14: shipped in the
-	# payload for now; a published pack downloads them from their source instead). Never in mods/.
-	'vinery_upstream': (('server', 'client'), 'vinery_upstream'),
-	# the unmodified Miner's Delight jar the merged backport reads its art and data from (miners_delight.md D12), as
-	# for Vinery. Never in mods/: it has the port's mod id.
-	'miners_upstream': (('server', 'client'), 'miners_upstream'),
-	# the unmodified Roll Delight 1.3.1 jar the Creative Delight port reads its art from (roll_delight.md 4), as for
-	# Miner's Delight. Never in mods/.
-	'roll_upstream': (('server', 'client'), 'roll_upstream'),
-	# the unmodified Large Meals 1.3.0 jar the Creative Delight port reads its art from (large_meals.md 4), as for
-	# Roll Delight. Never in mods/.
-	'largemeals_upstream': (('server', 'client'), 'largemeals_upstream'),
-	# the unmodified Farmer's Structures 1.0.6 jar the Creative Common worldgen donor reads (farmers_structures.md 5).
-	# Never in mods/: it is a NeoForge jar.
-	'farmers_upstream': (('server', 'client'), 'farmers_upstream'),
-	# the unmodified donor jars of the Creative Delight members Oceanic Delight (creative_delight.md 36), Ender's
-	# additions in the End's member (ends_delight.md 5.9) and Golden Food (golden_food.md), as for Miner's Delight.
-	# Never in mods/. (Oceanic and Ender's were missing here, so files[folder] raised KeyError; fixed 2026-11-02.)
-	'oceanic_upstream': (('server', 'client'), 'oceanic_upstream'),
-	'enders_upstream': (('server', 'client'), 'enders_upstream'),
-	'goldenfood_upstream': (('server', 'client'), 'goldenfood_upstream'),
-	# the unmodified Tempad 3.0.4 jar the Tempad port (a bundle member, now in Creative Compat) reads its art and data from (immersive_portals.md
-	# 2.1.1). Never in mods/: it is a NeoForge jar with the port's mod id.
-	'tempad_upstream': (('server', 'client'), 'tempad_upstream'),
-	# the unmodified Farming for Blockheads 26.3.0.2 jar the Creative Delight Shipping Bin port reads its art from
-	# (farming_for_blockheads.md 4 step 0). Never in mods/: it is a NeoForge jar.
-	'blockheads_upstream': (('server', 'client'), 'blockheads_upstream'),
+	# every unmodified donor jar a port reads its art and data from (one folder since 2026-12-13, plan_update_pipeline.md;
+	# the per-donor <name>_upstream/ folders are RETIRED_CATEGORIES). Never in mods/.
+	'upstream': (('server', 'client'), 'upstream'),
+	# the pack's configs at their config/ paths, applied by Creative Common at start (plan_update_pipeline.md R4):
+	# missing -> copied, changed since last applied -> replaced, else the player's file stays (stage_pack_config)
+	'pack_config': (('server', 'client'), 'pack_config'),
 	'server': (('server',), ''),
 }
 TREES = ('kubejs', 'config', 'defaultconfigs', 'server')
@@ -264,6 +270,7 @@ EXCLUDE = [
 	'*/__pycache__/*',
 	'*.pyc',
 	'server/perf/reports/*',   # lag/crash bundles that came FROM the server (perf/report.sh); never sent back
+	'config/creativecommon/pack_config_applied.csv',  # each machine's own record of applied pack configs (R4)
 ]
 # Every file under kubejs/ (path inside kubejs/, fnmatch, first match wins) is one of:
 #   runtime  read by the game on server and client (scripts, datapack, inputs the tuners read)
@@ -295,8 +302,8 @@ KUBEJS_CLASSES = [
 	# Creative Devtools' script trees: dev only, like its jar (feature_writeup/creative_devtools.md)
 	('data/creativedevtools/kubejs/*', 'dev'),
 	('assets/creativedevtools/kubejs/*', 'dev'),
-	# Creative Calendar's server script tree: the same, shipped only inside the creativecalendar jar
-	('data/creativecalendar/kubejs/*', 'dev'),
+	# Creative Atmosphere's server script tree: the same, shipped only inside the creativeatmosphere jar
+	('data/creativeatmosphere/kubejs/*', 'dev'),
 	# Creative Compat's script trees: the same, shipped only inside the creativecompat jar
 	('data/creativecompat/kubejs/*', 'dev'),
 	('assets/creativecompat/kubejs/*', 'dev'),
@@ -348,7 +355,8 @@ KUBEJS_CLASSES = [
 	('generation_scripts/worldgen/flower_features.json', 'runtime'),    # worldgen/wild_flowers.js (snapshot)
 	('generation_scripts/worldgen/meat_block_swaps.json', 'runtime'),   # TemplateBlockSwaps (tools/meat_block_scan.py)
 	('generation_scripts/worldgen/nether_block_swaps.json', 'runtime'),  # TemplateBlockSwaps (tools/gen_nether_swaps.py)
-	('generation_scripts/wthit/silk_touch_blocks.json', 'runtime'),     # data/creativecommon/kubejs/tags/wthittags.js (Needs Silk Touch tag)
+	('generation_scripts/wthit/silk_touch_blocks.json', 'runtime'),
+	('generation_scripts/electrified/insulated_*.csv', 'runtime'),      # Engineering tags/conductive_tags.js (insulated tag)     # data/creativecommon/kubejs/tags/wthittags.js (Needs Silk Touch tag)
 	('generation_scripts/physics/item_physics_families.json', 'dev'),   # tools/item_physics_audit.py output
 	('generation_scripts/worldgen/nether_swap_rules.json', 'dev'),      # tools/gen_nether_swaps.py input
 	('generation_scripts/worldgen/bee_nests_baseline.json', 'dev'),     # tools/gen_bee_nests.py calibration
@@ -367,7 +375,8 @@ KUBEJS_CLASSES = [
 	('generation_scripts/food/placed_food_slices.json', 'runtime'),    # PlacedFoodSol (Spice of Life bites of placed cakes)
 	('generation_scripts/food/food_families.json', 'runtime'),         # CD flavor_tags.js (food family item tags)
 	('generation_scripts/food/comfort_nourishment.json', 'runtime'),   # CD creativedelight/comfort_nourishment.js (tools/gen_comfort_nourishment.py)
-	('generation_scripts/food/food_tuning.json', 'runtime'),           # CD goldenfood/golden_values.js (golden and gilded multipliers)
+	('generation_scripts/food/food_tuning.json', 'runtime'),           # CD goldenfood/golden_values.js (golden sets), creativedelight/dish_values.js (tools/gen_dish_values.py)
+	('generation_scripts/food/dish_values.csv', 'dev'),                # tools/gen_dish_values.py base values and review table
 	('generation_scripts/food/food_dict_index.json', 'dev'),           # tools/food_dict.py lookup only
 	('generation_scripts/food/comfort_nourishment_pins.csv', 'dev'),   # tools/gen_comfort_nourishment.py input
 	('generation_scripts/food/food_diversity.json', 'dev'),            # tools/food_diversity.py input (output is in the CD jar)
@@ -423,7 +432,22 @@ CONFIG_CLASSES = [
 	('transition.json', 'player'),
 	('trender.json', 'player'),
 ]
-CONFIG_MODES = ('functional', 'full')
+# Files a mod reads from its own mixin plugin (or FML before any mod), which can run before Creative Common copies
+# pack_config/ into config/: they also ship straight in config/, so a first install starts with them
+# (plan_update_pipeline.md R13, R16, step 4b). Found by scanning every mixin plugin's constants for config file names.
+EARLY_CONFIGS = frozenset((
+	'fml.toml',                      # FML itself
+	'ferritecore-mixin.toml',
+	'modernfix-mixins.properties',
+	'rubidium-mixins.properties',
+	'sodium-extra.properties',
+	'immediatelyfast.json',
+	'packetfixer.properties',
+	'debugify.json',
+	'polymorph-integrations.toml',
+	'dramaticdoors-common.toml',
+))
+CONFIG_MODES = ('split', 'functional', 'full')
 LOG_HEADER = """# Deploy log
 
 Every version staged by `tools/build_deploy.py`, newest first. Each entry lists what changed since the
@@ -496,6 +520,8 @@ def is_player_config(target_path):
 
 def config_ships(rel, mode, version):
 	cls, until = config_rule(rel)
+	if mode == 'split':
+		return rel in EARLY_CONFIGS
 	return (cls == 'functional' or mode == 'full'
 			or bool(until and version and parse_version(version) <= parse_version(until)))
 
@@ -506,7 +532,7 @@ def collect(pre, root=ROOT, unknown_side=None, config_mode='full', pack_version=
 
     root: the dev instance, or an installed game/server folder to record as a past version (then
     configs_edited isn't merged, and unknown_side is the side of jars mod_sides.md no longer lists).
-    config_mode/pack_version: which config/ files ship (CONFIG_CLASSES); 'full' takes them all."""
+    config_mode/pack_version: which config/ files ship (CONFIG_CLASSES, EARLY_CONFIGS); 'full' takes them all."""
 	files = {c: {} for c in CATEGORIES}
 	mods = {}
 	by_modid, by_jar = read_doc()
@@ -605,53 +631,54 @@ def collect(pre, root=ROOT, unknown_side=None, config_mode='full', pack_version=
 	if os.path.isdir(os.path.join(root, 'shaderpacks')):
 		for rel in walk('shaderpacks', root):
 			files['shaderpacks'][rel[len('shaderpacks/'):]] = os.path.join(root, rel)
-	for folder, (port, label, _src) in UPSTREAM_DONORS.items():
-		upstream = os.path.join(root, folder)
-		for name in sorted(os.listdir(upstream)) if os.path.isdir(upstream) else []:
-			if name.endswith('.jar') and os.path.isfile(os.path.join(upstream, name)):
-				files[folder][name] = os.path.join(upstream, name)
+	# Only jars a port pins ship: the folder also holds dev-only inputs (the Rustic Delight bake donor).
+	pinned = {name for donor in UPSTREAM_DONORS for name in upstream_jars(donor)}
+	upstream = os.path.join(root, UPSTREAM_FOLDER)
+	for name in sorted(os.listdir(upstream)) if os.path.isdir(upstream) else []:
+		if name in pinned and os.path.isfile(os.path.join(upstream, name)):
+			files[UPSTREAM_FOLDER][name] = os.path.join(upstream, name)
+	have = {n: sha1(p) for n, p in files[UPSTREAM_FOLDER].items()}
+	for donor, (port, label, _src) in UPSTREAM_DONORS.items():
 		if root == ROOT and any(j.startswith(port) for j in mods):
-			have = {n: sha1(p) for n, p in files[folder].items()}
-			for name, want in upstream_jars(folder).items():
+			for name, want in upstream_jars(donor).items():
 				if name not in have:
-					pre.error(f'{folder}/{name} missing: the {label} backport refuses to start without it')
+					pre.error(f'{UPSTREAM_FOLDER}/{name} missing: the {label} backport refuses to start without it')
 				elif have[name] != want:
-					pre.error(f'{folder}/{name} has sha1 {have[name]}, the backport pins {want}')
+					pre.error(f'{UPSTREAM_FOLDER}/{name} has sha1 {have[name]}, the backport pins {want}')
 	return files, mods
 
 
-# Donor folders: {folder: (port jar prefix, name in messages, UpstreamJars.java that pins the jars)}.
+# Donors, all in UPSTREAM_FOLDER: {donor: (port jar prefix, name in messages, UpstreamJars.java that pins the jars)}.
+UPSTREAM_FOLDER = 'upstream'
 UPSTREAM_DONORS = {
 	# nested in the Creative Brewing jar, so the CB jar in mods/ is what needs the donor
-	'vinery_upstream': ('creativebrewing', 'Vinery (Creative Brewing)',
+	'vinery': ('creativebrewing', 'Vinery (Creative Brewing)',
 						('creativeBrewing/members/vinery', 'net', 'satisfy', 'vinery', 'forge', 'upstream')),
 	# nested in the Creative Delight jar, so the CD jar in mods/ is what needs the donor
-	'miners_upstream': ('creativedelight', "Miner's Delight (Creative Delight)",
+	'miners': ('creativedelight', "Miner's Delight (Creative Delight)",
 						('creativeDelight/members/miners', 'com', 'sammy', 'minersdelight', 'upstream')),
 	# in the Creative Worldgen jar
-	'farmers_upstream': ('creativeworldgen', "Farmer's Structures donor (Creative Worldgen)",
+	'farmers': ('creativeworldgen', "Farmer's Structures donor (Creative Worldgen)",
 						 ('creativeWorldgen', 'com', 'SaintAlfonzo', 'creativeworldgen', 'worldgen', 'donor')),
-	'roll_upstream': ('creativedelight', 'Roll Delight (Creative Delight)',
+	'roll': ('creativedelight', 'Roll Delight (Creative Delight)',
 					  ('creativeDelight/members/roll', 'com', 'SaintAlfonzo', 'creativedelight', 'roll', 'upstream')),
-	'largemeals_upstream': ('creativedelight', 'Large Meals (Creative Delight)',
-							('creativeDelight/members/largemeals', 'com', 'SaintAlfonzo', 'creativedelight', 'largemeals', 'upstream')),
-	'oceanic_upstream': ('creativedelight', 'Oceanic Delight (Creative Delight)',
+	'oceanic': ('creativedelight', 'Oceanic Delight (Creative Delight)',
 						 ('creativeDelight/members/oceanic', 'com', 'SaintAlfonzo', 'creativedelight', 'oceanic', 'upstream')),
-	'enders_upstream': ('creativedelight', "Ender's Delight Additions (Creative Delight)",
+	'enders': ('creativedelight', "Ender's Delight Additions (Creative Delight)",
 						('creativeDelight/members/ends', 'com', 'SaintAlfonzo', 'creativedelight', 'enders', 'upstream')),
-	'goldenfood_upstream': ('creativedelight', 'Golden Food (Creative Delight)',
+	'goldenfood': ('creativedelight', 'Golden Food (Creative Delight)',
 							('creativeDelight/members/golden', 'com', 'SaintAlfonzo', 'creativedelight', 'golden', 'upstream')),
-	'blockheads_upstream': ('creativedelight', 'Shipping Bin (Creative Delight)',
+	'blockheads': ('creativedelight', 'Shipping Bin (Creative Delight)',
 							('creativeDelight', 'com', 'SaintAlfonzo', 'creativedelight', 'farm', 'shippingbin')),
 	# its own jar
-	'tempad_upstream': ('backportedTempad', 'Tempad',
+	'tempad': ('backportedTempad', 'Tempad',
 						('backportedTempad', 'earth', 'terrarium', 'tempad', 'forge')),
 }
 
 
-def upstream_jars(folder):
+def upstream_jars(donor):
 	"""{jar: sha1} a backport pins (its UpstreamJars.java), so the build checks the same files the game will."""
-	mod, *package = UPSTREAM_DONORS[folder][2]
+	mod, *package = UPSTREAM_DONORS[donor][2]
 	src = os.path.join(DEVELOPMENT, mod, 'src', 'main', 'java', *package, 'UpstreamJars.java')
 	text = open(src, encoding='utf8').read()
 	return dict(re.findall(r'new Jar\("([^"]+)", "([0-9a-f]{40})"', text))
@@ -751,7 +778,7 @@ def check_in_tree_mods(pre):
 					 '(built but not installed? ./gradlew :' + project + ':installToMods)')
 		srcs = [os.path.join(DEVELOPMENT, project, 'src')] + [os.path.join(ROOT, p) for p in IN_TREE_EXTRA_SRC.get(project, [])]
 		newest = max((os.path.getmtime(os.path.join(d, f)) for src in srcs for d, _, fs in os.walk(src) for f in fs
-					  if '/build/' not in d + '/'), default=0)
+					  if not any(x in d + '/' for x in ('/build/', '/jar_archive/', '/run/'))), default=0)  # as the gradle stamp
 		if newest > os.path.getmtime(jar):
 			pre.warn(f'development/{project}/src has changes newer than mods/{deployed[0]} (rebuild + install the jar?)')
 
@@ -913,6 +940,61 @@ def check_changelog(pre, files, version, deployed, stage_dir):
 	print(f'changelog: kubejs/{target} from unreleased.md ({n} bullets)')
 
 
+# Pack version file (plan_update_pipeline.md R9): the version being staged, read by Creative Common on both sides
+# (packversion/PackVersion.FILE) for the join handshake. Under kubejs/ so it ships to the server and the clients and
+# a CurseForge override install places it; never in the tree (the dev instance has none, so it never compares).
+PACK_VERSION_FILE = 'pack_version.txt'
+
+
+def stage_pack_version(files, version, stage_dir):
+	out = os.path.join(stage_dir, PACK_VERSION_FILE)
+	with open(out, 'w', encoding='utf8') as f:
+		f.write(version + '\n')
+	files['kubejs'][PACK_VERSION_FILE] = out
+	print(f'pack version: kubejs/{PACK_VERSION_FILE} = {version}')
+
+
+# pack_config/ (plan_update_pipeline.md R4): every shipped config/ file (player-class ones too) at the same path, plus
+# PACK_CONFIG_PLAYER_LIST naming the player-class ones, which Creative Common copies only when missing
+# (config/PackConfigApply). config/ itself ships only EARLY_CONFIGS (--config split; step 4b), or as before 1.4.0 with
+# --config functional / full.
+PACK_CONFIG_PLAYER_LIST = '_player_files.txt'
+
+
+# Player files whose changed default has to reach existing players once (row releases #7): path (below config/), version
+# (1, 2, ... one higher per push), date, reason.
+PLAYER_CONFIG_VERSIONS = 'tools/player_config_versions.csv'
+
+
+def player_config_versions(root=ROOT):
+	path = os.path.join(root, PLAYER_CONFIG_VERSIONS)
+	if not os.path.isfile(path):
+		return {}
+	with open(path, encoding='utf8', newline='') as f:
+		return {r['path']: int(r['version']) for r in csv.DictReader(f)}
+
+
+def stage_pack_config(files, stage_dir, root=ROOT):
+	pack = {}
+	for rel in not_ignored(walk('config', root)):
+		if excluded(rel):
+			continue
+		pack[rel[len('config/'):]] = os.path.join(root, rel)
+	player = sorted(p for p in pack if config_rule(p)[0] == 'player')
+	versions = player_config_versions(root)
+	stray = sorted(set(versions) - set(player))
+	if stray:
+		raise SystemExit(f'{PLAYER_CONFIG_VERSIONS}: not shipped player files: {stray}')
+	out = os.path.join(stage_dir, PACK_CONFIG_PLAYER_LIST)
+	with open(out, 'w', encoding='utf8') as f:
+		f.write('# config/ paths Creative Common copies only when missing (player settings; build_deploy CONFIG_CLASSES)\n')
+		f.writelines(f'{p},{versions[p]}\n' if p in versions else p + '\n' for p in player)
+	pack[PACK_CONFIG_PLAYER_LIST] = out
+	files['pack_config'] = pack
+	print(f'pack_config: {len(pack) - 1} config files ({len(player)} player settings, copied only when missing; '
+		f'{len(versions)} with a version that replaces the player file once)')
+
+
 def freeze_changelog(version):
 	"""--snapshot: the changelog text that shipped with `version` becomes the tree's <version>.md, and
     unreleased.md starts over (title line only) when it still holds exactly what shipped."""
@@ -1019,14 +1101,17 @@ def diff(prev, cur):
 		b = cur['files'][cat]
 		gone = a.keys() - b.keys()
 		kept = {p for p in gone if cat == 'config' and is_player_config('config/' + p)}
+		moved = {p for p in gone - kept if cat == 'config' and p in cur['files'].get('pack_config', {})}
 		d['files'][cat] = {
 			'added': sorted(b.keys() - a.keys()),
 			'changed': sorted(p for p in b.keys() & a.keys() if a[p] != b[p]),
-			'removed': sorted(gone - kept),
+			'removed': sorted(gone - kept - moved),
 			'no longer shipped (player settings, left in place)': sorted(kept),
+			'now applied from pack_config/ (left in place)': sorted(moved),
 		}
+	applied = {'config/' + p for p in cur['files'].get('pack_config', {})}
 	for target in ('server', 'client'):
-		d['removals'][target] = sorted(p for p in installed(prev, target) - installed(cur, target)
+		d['removals'][target] = sorted(p for p in installed(prev, target) - installed(cur, target) - applied
 									   if not is_player_config(p)) if prev else []
 	return d
 
@@ -1408,7 +1493,7 @@ if [ -d "$here/world_serverconfig" ]; then
     [ -n "$w" ] || continue
     case "$w" in /*) wd=$w ;; *) wd=$dir/$w ;; esac
     if [ ! -f "$wd/level.dat" ]; then echo "no world in $wd (no level.dat): skipped, defaultconfigs/ covers a new one"; continue; fi
-    mkdir -p "$wd/serverconfig" && cp "$here"/world_serverconfig/* "$wd/serverconfig/" &&
+    mkdir -p "$wd/serverconfig" && cp -R "$here"/world_serverconfig/. "$wd/serverconfig/" &&
       echo "copied world_serverconfig/ -> $wd/serverconfig/"
   done
   [ "$target" = client ] && [ -z "$worlds" ] &&
@@ -1523,7 +1608,11 @@ if (Test-Path -LiteralPath $wsc -PathType Container) {
     if (-not (Test-Path -LiteralPath (Join-Path $wd 'level.dat'))) { "no world in $wd (no level.dat): skipped, defaultconfigs\ covers a new one"; continue }
     $sc = Join-Path $wd 'serverconfig'
     [IO.Directory]::CreateDirectory($sc) | Out-Null
-    foreach ($f in Get-ChildItem -LiteralPath $wsc -File) { [IO.File]::Copy($f.FullName, (Join-Path $sc $f.Name), $true) }
+    foreach ($f in Get-ChildItem -LiteralPath $wsc -File -Recurse) {
+      $to = Join-Path $sc $f.FullName.Substring($wsc.Length + 1)
+      [IO.Directory]::CreateDirectory((Split-Path -Parent $to)) | Out-Null
+      [IO.File]::Copy($f.FullName, $to, $true)
+    }
     "copied world_serverconfig\ -> $sc\"
   }
   if ($Target -eq 'client' -and -not $worlds.Count) {
@@ -1563,7 +1652,8 @@ def write_scripts(out, bases, cur, payload):
 			skip = shipped if snap is not cur else set()     # a missing/disabled jar the update restores isn't drift
 			lines = sorted(f'{h}  mods/{rel}' for cat, paths in snap['files'].items()
 						   for rel, h in paths.items()
-						   if CATEGORIES[cat][1] == 'mods' and target in CATEGORIES[cat][0] and rel not in skip)
+						   if cat in CATEGORIES  # an older snapshot can hold a retired category (rustic_upstream)
+						   and CATEGORIES[cat][1] == 'mods' and target in CATEGORIES[cat][0] and rel not in skip)
 			with open(os.path.join(out, 'verify', f'{stem}.sha1'), 'w', encoding='utf8', newline='\n') as f:
 				f.write('\n'.join(lines) + '\n')
 			with open(os.path.join(out, 'verify', f'{stem}.version'), 'w', encoding='utf8', newline='\n') as f:
@@ -1744,6 +1834,10 @@ def render_readme(cur, prev, d, dpay, base, payload):
 			  "`world_serverconfig/` into the server's `level-name` world (client: only the `--world` saves; "
 			  '`--no-world` for none). `LaunchServer.sh` keeps its `MEMORY` and `JAVAPATH` (`.bat`: `maxmemory`, '
 			  f"`javapath`). It ends with verify `--installed` against {cur['version']}.", '']
+	if pay.get('config') == 'split':
+		lines += ["`config/` holds only the files a mod reads before Creative Common runs. The other configs are in "
+				  "`pack_config/`: at the next start Creative Common copies the missing and the changed ones into "
+				  "`config/` and leaves players' own settings alone.", '']
 	if pay.get('config') == 'functional':
 		lines += ["`config/` holds the pack's functional settings only. Players' own settings (keybinds, HUD and UI, "
 				  "minimap, video, JEI layout and bookmarks) are neither shipped nor deleted.", '']
@@ -1752,33 +1846,17 @@ def render_readme(cur, prev, d, dpay, base, payload):
 		rm('server'),
 		("Copy `mods/` into the server's `mods/`" + only_changed + '. Do not copy `client_mods/`.') if has('mods') else
 		'No server jars changed.',
-		f"Copy {folders(('kubejs', 'config', 'defaultconfigs', 'vinery_upstream', 'miners_upstream', 'roll_upstream', 'largemeals_upstream', 'farmers_upstream', 'oceanic_upstream', 'enders_upstream', 'goldenfood_upstream', 'tempad_upstream', 'blockheads_upstream'))} over the server's folders{only_changed}."
-		if folders(('kubejs', 'config', 'defaultconfigs', 'vinery_upstream', 'miners_upstream', 'roll_upstream', 'largemeals_upstream', 'farmers_upstream', 'oceanic_upstream', 'enders_upstream', 'goldenfood_upstream', 'tempad_upstream', 'blockheads_upstream')) else None,
-		('`vinery_upstream/` goes next to `mods/`, never inside it: the Vinery backport reads those two jars and '
-		 'stops the game with a message if they are missing.') if has('vinery_upstream') else None,
-		("`miners_upstream/` goes next to `mods/`, never inside it: the Miner's Delight backport reads that jar and "
-		 'stops the game with a message if it is missing.') if has('miners_upstream') else None,
-		("`roll_upstream/` goes next to `mods/`, never inside it: Creative Delight's Roll Delight port reads that jar "
-		 'and stops the game with a message if it is missing.') if has('roll_upstream') else None,
-		("`largemeals_upstream/` goes next to `mods/`, never inside it: Creative Delight's Large Meals port reads that jar "
-		 'and stops the game with a message if it is missing.') if has('largemeals_upstream') else None,
-		("`farmers_upstream/` goes next to `mods/`, never inside it: Creative Common reads Farmer's Structures 1.0.6 from it for the "
-		 'new farm structures and house pieces. Without it the old 1.0.0 structures run alone.') if has('farmers_upstream') else None,
-		*[(f"`{d}/` goes next to `mods/`, never inside it: Creative Delight's {n} member reads that jar "
-		   'and stops the game with a message if it is missing.') if has(d) else None
-		  for d, n in (('oceanic_upstream', 'Oceanic Delight'), ('enders_upstream', "End's Delight (Ender's additions)"),
-					   ('goldenfood_upstream', 'Golden Food'))],
-		("`blockheads_upstream/` goes next to `mods/`, never inside it: Creative Delight's Shipping Bin reads its art from that "
-		 'jar and stops the game with a message if it is missing.') if has('blockheads_upstream') else None,
-		("`tempad_upstream/` goes next to `mods/`, never inside it: the Tempad port reads that jar "
-		 'and stops the game with a message if it is missing.') if has('tempad_upstream') else None,
+		f"Copy {folders(('kubejs', 'config', 'defaultconfigs', 'upstream', 'pack_config'))} over the server's folders{only_changed}."
+		if folders(('kubejs', 'config', 'defaultconfigs', 'upstream', 'pack_config')) else None,
+		('`upstream/` goes next to `mods/`, never inside it: the ported mods read their art and data from those '
+		 'unmodified jars and stop the game with a message if one is missing.') if has('upstream') else None,
 		('Copy the *contents* of `server/` into the server folder itself (`LaunchServer.sh`/`.bat`, `perf/`); if you '
 		 "changed MEMORY or JAVAPATH in the server's LaunchServer script, set them again.") if has('server') else None,
 		world_step('the server world (`world/`, or the `level-name` folder)'),
 	])
 	rp_order = [p[len('file/'):] for p in cur['resourcePackOrder'] if p.startswith('file/')]
 	show_order = rp_order and (not update or (base or {}).get('resourcePackOrder') != cur['resourcePackOrder'])
-	client_trees = folders(('kubejs', 'config', 'defaultconfigs', 'resourcepacks', 'shaderpacks', 'vinery_upstream', 'miners_upstream', 'roll_upstream', 'largemeals_upstream', 'farmers_upstream', 'oceanic_upstream', 'enders_upstream', 'goldenfood_upstream', 'tempad_upstream', 'blockheads_upstream'))
+	client_trees = folders(('kubejs', 'config', 'defaultconfigs', 'resourcepacks', 'shaderpacks', 'upstream', 'pack_config'))
 	lines += ['', '## Client', ''] + numbered([
 		'Close the game.',
 		rm('client'),
@@ -1838,8 +1916,10 @@ def main():
 					help='update from this version instead of the deployment snapshot in DEPLOYED.json')
 	ap.add_argument('--dry-run', action='store_true', help='print the log entry and payload size; write and copy nothing')
 	ap.add_argument('--full', action='store_true', help='update mode: ship every resource/shader pack anyway')
-	ap.add_argument('--config', choices=CONFIG_MODES, default='functional',
-					help="functional (default): config/ without players' own settings (CONFIG_CLASSES 'player': "
+	ap.add_argument('--config', choices=CONFIG_MODES, default='split',
+					help="split (default): config/ holds only the files mods read before Creative Common runs "
+						 '(EARLY_CONFIGS), the rest comes from pack_config/; '
+						 "functional: config/ without players' own settings (CONFIG_CLASSES 'player': "
 						 'keybinds, HUD/UI, minimap, video, JEI); full: every config file')
 	ap.add_argument('--force', action='store_true', help='build even if a preflight check fails (recorded in the log)')
 	ap.add_argument('--snapshot', nargs='?', const='', metavar='VERSION',
@@ -1878,6 +1958,8 @@ def main():
 	stage_dir = tempfile.mkdtemp(prefix='ce-changelog-')
 	atexit.register(shutil.rmtree, stage_dir, True)
 	check_changelog(pre, files, version, deployed, stage_dir)
+	stage_pack_version(files, version, stage_dir)
+	stage_pack_config(files, stage_dir)
 	check_all_gate(pre, args)
 	if version in deployed_versions(deployed):
 		pre.error(f'{version} is already deployed (DEPLOYED.json): rebuilding it would change the snapshot the '

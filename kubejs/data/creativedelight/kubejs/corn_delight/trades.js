@@ -7,7 +7,7 @@
 MoreJSEvents.villagerTrades(e => {
 	if (!global.CD) return
 	var i = global.item
-	var v = { farmer: 'minecraft:farmer' }
+	var v = { farmer: global.profession.farmer }
 
 	// Level 1 - Novice: buys corn (upstream 16-32 or 32-48 a trade, one random price; here one fixed price)
 	global.trades.villager(e, v.farmer, 1, { buy: [i.corn, 24], sell: [i.emerald, 1], uses: 16, xp: 2, priceMultiplier: 0.05 })

@@ -36,12 +36,15 @@ ItemEvents.tooltip(e => {
 		'block.displaydelight.small_food_plate',
 		'fruitsdelight.tooltip.place',
 	]
+	// Vintage Delight's jars say "Placeable" themselves: dropped only where the pack's line replaces it
+	var MASON_JAR = ['item.vintagedelight.mason_jar.tooltip']
 
 	e.addAdvancedToAll((item, advanced, text) => {
 		if (!global.CD.qol('placeableTooltips')) return
 		// index 0, the name, is kept: the Food Plate item's own name uses one of the stripped keys
 		global.tooltips.stripTooltipKeys(text, STRIP)
 		if (item.hasTag(T_PLACEABLE)) {
+			global.tooltips.stripTooltipKeys(text, MASON_JAR)
 			text.add(tipLine(item.hasTag(T_SNEAK) ? 'Placeable (while sneaking)' : 'Placeable', 'text'))
 		}
 		if (item.hasTag(T_PLATE)) text.add(tipLine('Placeable on plate', 'text'))

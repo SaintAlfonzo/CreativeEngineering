@@ -76,7 +76,7 @@ SQ-CDJ4-04,CDJ4.qb,reviewed,@reviewed 2026-11-20,already rewritten r1118 to crea
 SQ-CDJ4-05,CDJ4.qb,reviewed,@reviewed 2026-11-20,same diff; NCH.cfg check unchanged
 SQ-CDJ4-06,CDJ4.qb,reviewed,@reviewed 2026-11-20,same diff; W kjs is intended (row reads the post-reload log)
 SQ-CDJ4-07,CDJ4.qb,reviewed,@reviewed 2026-11-20,already rewritten r1118 to creativedelight lunchbox ids
-SQ-CEN-05,CEN.qb,bf-fixed,shrapnel id and count,"type creativecompat:shrapnel; count compared with [shrapnel] count in creativecompat-common.toml (pack 24, was 12 from the save prep); chest half still needs the carried save"
+SQ-CEN-05,CEN.qb,bf-fixed,shrapnel id and count,"type creativeatmosphere:shrapnel; count compared with [shrapnel] count in creativecompat-common.toml (pack 24, was 12 from the save prep); chest half still needs the carried save"
 SQ-CEN-01,CEN.qb,reviewed,@reviewed 2026-11-20,"creative_engineering.md / creative_split.md since 2026-11-04: patcherMod -> Creative Common text, forPack helpers, rules-fixes renames; look line already notes the newer versions and counts"
 SQ-CEN-03,CEN.qb,reviewed,@reviewed 2026-11-20,same diff; startup pack order and registry checks unchanged
 SQ-CEN-04,CEN.qb,reviewed,@reviewed 2026-11-20,same diff; sawmill n=216 still matches (all.csv and r1120nv s23)

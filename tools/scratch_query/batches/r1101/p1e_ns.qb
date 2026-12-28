@@ -1,5 +1,7 @@
 pace 1
 ## SQ-NS-01e | Every Compat nightstand drops its stored sugar on break (after the restart)
+@family server/blocks/gameplay
+@feature furniture_storage
 > kill @e[type=item]
 > setblock 42 -60 10 minecraft:air destroy
 sleep 2

@@ -81,15 +81,21 @@ def remove(p):
 
 
 def live_cwds():
-	"""cwd of every running java process (pids only, never command lines)."""
+	"""cwd of every running java process (pids only, never command lines).
+
+	A JVM whose cwd is the instance root (a javac/java logic harness, Gradle) is not a game JVM: game JVMs run in a
+	srv/ or client folder. Counting it would hold every path in the instance (r1208fr, 2026-12-08)."""
 	out = []
+	root = os.path.realpath(str(HERE.parent.parent))
 	try:
 		pids = subprocess.run(['pgrep', '-x', 'java'], capture_output=True, text=True).stdout.split()
 	except OSError:
 		pids = []
 	for pid in pids:
 		try:
-			out.append(os.path.realpath(os.readlink('/proc/%s/cwd' % pid).replace(' (deleted)', '')))
+			cwd = os.path.realpath(os.readlink('/proc/%s/cwd' % pid).replace(' (deleted)', ''))
+			if cwd != root:
+				out.append(cwd)
 		except OSError:
 			pass
 	return out

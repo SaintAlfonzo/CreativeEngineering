@@ -141,7 +141,8 @@ console.log('Armor Effects framework loading')
 		var lines = [text + header + ':']
 		effects.forEach(spec => {
 			var d = describe(spec)
-			lines.push(text + '- §' + d.color + d.name + ' ' + text + '(infinite)')
+			// held tools only (tool_effects.js unlessCrouching)
+			lines.push(text + '- §' + d.color + d.name + ' ' + text + (spec.unlessCrouching ? '(infinite, not while crouching)' : '(infinite)'))
 		})
 		return lines
 	}

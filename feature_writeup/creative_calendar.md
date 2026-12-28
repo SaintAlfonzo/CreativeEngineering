@@ -1,4 +1,7 @@
-# Creative Calendar: calendar, day and night, seasons and biome weather in one mod
+# Creative Calendar: calendar, day and night, seasons and biome weather (part of Creative Atmosphere)
+
+> Since 2026-12-16 this is the calendar part of [Creative Atmosphere](creative_atmosphere.md): mod id `creativeatmosphere`,
+> config `creativeatmosphere-common.toml`, tags `creativeatmosphere:`. Paths and ids below are the old ones.
 
 Written 2026-10-31 (reserved), execution doc since 2026-11-01. Owner, 2026-10-31: "mark the wine clock as part of a
 future migration of the calendar, day-night cycles, season and effects by biomes, that both creative delight and creative
@@ -17,15 +20,6 @@ Written for: the owner and the split agents, as the working reference for Calend
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=b36ae7ada50c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creativecalendar/reserve #1` | Testing | none | Reserve the time, season and biome weather systems for Creative Calendar |
-| `creativesplit/calendar #6` | Testing | none | Carve Creative Calendar |
-<!-- generated:status_index end open_work -->
-
 | | |
 |---|---|
 | Gradle project | `:creativeCalendar`, `development/creativeCalendar` (plain `ce.forge-mod`, no members) |
@@ -41,6 +35,17 @@ Written for: the owner and the split agents, as the working reference for Calend
 
 Calendar holds the pack's time and season systems and sits below the two bundles: **Creative Delight** (crops grow by
 crop season) and **Creative Brewing** (Vinery's wine clock) both require it. Creative Common does not depend on it.
+
+### 1.1 Boundary with Creative Elements (rain or snow)
+
+Calendar keeps time, the season types (tags `seasons/*`), crop seasons, the grass hooks, the season rain rule (arid
+never rains, dry in Mid Wet only, tropical but Mid Dry), the adaptive river and beach swap, the SeasonHUD and tint
+mixins and the Serene Seasons melt mixins (`SereneSeasonsMeltThrottleMixin`, `SereneSeasonsSrmMeltMixin`). Whether it
+rains or snows is Creative Elements' (`temperature/Precipitation`, [weather.md](weather.md) 3.4, `temperature #117`,
+CS-197): Calendar has no snow line, no y80 rule, no per-biome snow seasons (`snow_seasons`, the `snow/no_<sub_season>`
+tags) and no height snow hook. `SeasonTypes.precipitationAt` is the one place Calendar answers the renderer; Elements
+adds the pit floor to it (`CalendarPrecipitationMixin`) and decides the temperature at the end of Serene Seasons'
+read, so both jars install as a pair (an Elements jar older than this Calendar fails at load).
 
 ## 2. Inventory before the carve (2026-10-31, kept for reference)
 
@@ -58,10 +63,10 @@ crop season) and **Creative Brewing** (Vinery's wine clock) both require it. Cre
 ## 3. Rules (the creative_split.md 3 rules as they apply here)
 
 1. **Ids stay** (3.1, no conversions). Calendar registers nothing in a registry. Its tags
-   (`creativeengineering:seasons/*`, `snow/no_*`, `crop_seasons/*`) and every lang key keep the
+   (`creativeengineering:seasons/*`, `crop_seasons/*`) and every lang key keep the
    `creativeengineering` namespace: `CreativeCalendar.NAMESPACE`. `CreativeCalendar.MOD_ID` is for the
    `@Mod.EventBusSubscriber` annotations, the config file, the script packs and, since 2026-11-07
-   ([plan_owner_ids.md](plan_owner_ids.md)), the WTHIT plugin id and line ids (`creativecalendar:crop_seasons`,
+   ([plan_owner_ids.md](old_plans_need_execute/plan_owner_ids.md)), the WTHIT plugin id and line ids (`creativecalendar:crop_seasons`,
    `crop_out_of_season`), which are not saved anywhere.
 2. **Dependencies point down.** Calendar calls no Creative Common Java (it keeps `compileOnly project(':creativeCommon')` for the
    later Common APIs). CD and CB call down into Calendar; Calendar never names CD or CB.
@@ -114,7 +119,7 @@ stays in the pack folder; the dependency is load order and the crop-season growt
 
 | Section | Keys | From |
 |---|---|---|
-| `[seasons]` | `enabled`, `adaptiveRadius`, `snowLineY` | `CEConfig.Seasons` |
+| `[seasons]` | `enabled`, `adaptiveRadius` (no snow keys: rain or snow is Creative Elements', 1.1) | `CEConfig.Seasons` |
 | `[crop_seasons]` | `enabled`, `fertileBonus`, `offPenalty`, `grassOffPenalty` (new 2026-11-03, 0.5: grass spread in winter), `greenhouse`, `caveFertileBelowY`, `caveOffAboveY` | `CEConfig.CropSeasons` |
 | `[time]`, `.day`, `.seasons`, `.wine`, `.wine.boosts` | the 16 `[time]` keys | `CEConfig.Time` |
 | `[perf]` | `seasonsMeltIntervalTicks` (read by `SereneSeasonsMeltThrottleMixin`) | `CEConfig.Perf` |
@@ -134,7 +139,7 @@ scripts `global.CAL.feature(id)`. Every edited value in `config/creativeengineer
 | Server | `kubejs/data/creativecalendar/kubejs/<modid>/` | `data/creativecalendar/kubejs/` | `core/cal_server.js` (checks `global.CAL` on load) |
 | Client | none yet | | |
 
-`sereneseasons/seasontags.js` (season type and snow biome tags) and `sereneseasons/cropseasontags.js` (crop season tags,
+`sereneseasons/seasontags.js` (season type tags) and `sereneseasons/cropseasontags.js` (crop season tags,
 greenhouse glass), both `// requires: sereneseasons`, moved from `kubejs/server_scripts/tags/` (those files are left
 holding a one-line pointer, as CB's moved files were). `global.CAL.recipes(fn)` writes `creativecalendar:` recipe ids;
 Calendar has no recipes yet. Server scripts load from the pack folder on `/reload`; the startup script needs a rebuild
@@ -171,7 +176,7 @@ and restart.
 
 ## 6. Tests
 
-Scratch server: SQ-CAL-01 to -07 and client CQ-CAL-08 in [scratch_queue.md](testing/scratch_queue.md) (section "SQ-CAL").
+Scratch server: SQ-CAL-01 to -07 and client CQ-CAL-08 in `scratch_queue.md` (removed 2026-12-01) (section "SQ-CAL").
 The moved features keep their own suites: TI- ([time.md](time.md)), WE- ([weather.md](weather.md)), CR-89 to CR-97
 ([crops.md](crops.md)), SQ-TD and SQ-CS. In game (after install):
 

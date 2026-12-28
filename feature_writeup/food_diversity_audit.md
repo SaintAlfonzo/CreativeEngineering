@@ -2,7 +2,7 @@
 
 This audit measured each food's Spice of Life diversity against its hunger and saturation, and the processes that add
 too much or too little. The owner's rulings on it (chat 2026-11-21) are built as Raspberry Pie's diversity table:
-[plan_food_diversity_1121.md](plan_food_diversity_1121.md) (rulings, design, open items). **The values in this file are
+[plan_food_diversity_1121.md](old_plans_need_execute/plan_food_diversity_1121.md) (rulings, design, open items). **The values in this file are
 the table's (generator `tools/food_diversity.py`, 2026-11-21) unless marked "was"**; "was" is the 2026-11-19 state
 (Apple Pie's formula plus its config list). Source: the `/dumpfood` export of 2026-11-19 18:28
 (`kubejs/exported/food/foods.json`, 1697 foods; `recipes.json`). The 2026-11-19 per-food flags stay in

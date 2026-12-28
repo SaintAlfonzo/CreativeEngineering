@@ -28,7 +28,7 @@ import java.util.List;
  * GatherComponents listener: the item name, AppleSkin's hunger and saturation row, the diversity line
  * ("Diversity: 1.40", plus "(contributes 0.85)" while the food is in the diet window), Quark's saturation word
  * ("Hearty Meal"), then everything else. Quark's own shank row is off by its config ("Food Tooltips" = false, "Show
- * Saturation" = true). AppleSkin's saturation shares the shank row unless {@code [tooltips] saturationOwnLine}
+ * Saturation" = true). AppleSkin's saturation has its own row, or shares the shank row with {@code [tooltips] saturationOwnLine} off
  * (AppleSkinTooltipRendererMixin). Apple Pie's own "Food Diversity: X" / "Diversity Contribution: X" line at the
  * bottom is removed (the diversity line covers it); its "Last eaten" line stays.
  */
@@ -48,6 +48,11 @@ public final class FoodTooltips {
 			} else if (word == null && el.left().isPresent() && isQuarkWord(el.left().get())) {
 				word = list.remove(i);
 			}
+		}
+		// no hunger: neither row; hunger without saturation: the shanks only
+		if (apple != null && apple.right().get() instanceof FoodRow row) {
+			if (row.solrp$noHunger() || row.solrp$noSaturation()) word = null;
+			if (row.solrp$noHunger()) apple = null;
 		}
 		if (apple == null && word == null && diversity == null) return;
 		int at = afterTitle(list);

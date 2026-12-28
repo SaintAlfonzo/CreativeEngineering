@@ -1,0 +1,208 @@
+# Scratch queue rows SVA (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/SVA.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title Sky Village addon houses (skyvillages #1), 2026-10-30
+@@family server/worldgen/structures
+@@feature sky_village_addons
+@@code kubejs/data/skyvillages tools/skyvillage_addon_remap.json tools/port_structure_jars.py development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LootContainerSwaps.java kubejs/generation_scripts/worldgen/loot_container_swaps.json kubejs/data/creativeloot/kubejs/loot development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/registry development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/registry
+@@phase worldgen
+@@date 2026-10-30
+@@prep A: level-type=minecraft:normal generate-structures=true level-seed=8675309
+@@text
+@@text Data only ([sky_village_addons.md](../sky_village_addons.md)): `kubejs/data/skyvillages` templates and pools, nothing to
+@@text install. Copy `kubejs/data/skyvillages/` to the scratch server, full restart. Looks (SVA-03 to SVA-05) are for the user in
+@@text game; the server half is load errors, placement and loot.
+@@text
+@@table
+## SQ-SVA-01 | Sky Village addon templates and pools load
+@group A
+@commands boot; `grep -iE 'skyvillages\|template' latest.log \| grep -iE 'error\|unknown\|failed'`
+@pass no line for `skyvillages` (SVA-02)
+@fails template file or pool JSON named in the line
+@from batches/r1031/a1_boot.qb passed
+bootreject (?i)skyvillages.*(error|unknown|failed)
+bootreject (?i)(error|failed).*skyvillages
+
+## SQ-SVA-02 | the 17 Sky Village addon templates place
+@group A
+@commands `/place template skyvillages:<path>` for the 8 houses and 9 deco pieces (paths in the doc, 3.1)
+@pass each places; `/data get block` on the keg, wine press, shelf and a cabinet returns a block entity
+@fails swap table entry for that block (`tools/skyvillage_addon_remap.json`), rerun the tool
+@from batches/r1031/a1_world.qb
+@reviewed 2026-11-16
+# r1126q BF-FIX (2026-11-26): the keg and press counts read to x 420; forceload widened from x 400
+> forceload add 100 100 420 220
+sleep 8
+> place template skyvillages:farmersdelight/sky_village_farmersdelight_farm_0 100 -40 100
+> place template skyvillages:farmersdelight/sky_village_farmersdelight_farm_1 140 -40 100
+> place template skyvillages:farmersdelight/sky_village_farmersdelight_farm_2 180 -40 100
+> place template skyvillages:letsdo_brewery/sky_village_letsdo_brewery_0 220 -40 100
+> place template skyvillages:letsdo_brewery/sky_village_letsdo_brewery_1 260 -40 100
+> place template skyvillages:letsdo_vinery/sky_village_letsdo_vinery_0 300 -40 100
+> place template skyvillages:letsdo_vinery/sky_village_letsdo_vinery_1 340 -40 100
+> place template skyvillages:letsdo_vinery/sky_village_letsdo_vinery_2 380 -40 100
+> place template skyvillages:letsdo_brewery/sky_village_letsdo_brewery_deco_0 100 -40 180
+> place template skyvillages:letsdo_brewery/sky_village_letsdo_brewery_deco_1 130 -40 180
+> place template skyvillages:letsdo_brewery/sky_village_letsdo_brewery_deco_2 160 -40 180
+> place template skyvillages:letsdo_brewery/sky_village_letsdo_brewery_deco_3 190 -40 180
+> place template skyvillages:letsdo_brewery/sky_village_letsdo_brewery_deco_4 220 -40 180
+> place template skyvillages:letsdo_brewery/sky_village_letsdo_brewery_deco_5 250 -40 180
+> place template skyvillages:letsdo_brewery/sky_village_letsdo_brewery_deco_6 280 -40 180
+> place template skyvillages:letsdo_brewery/sky_village_letsdo_brewery_deco_7 310 -40 180
+> place template skyvillages:letsdo_brewery/sky_village_letsdo_brewery_deco_8 340 -40 180
+> cdevtest count 100 -40 100 209 0 140 brewinandchewin:keg
+> cdevtest count 210 -40 100 319 0 140 brewinandchewin:keg
+> cdevtest count 320 -40 100 420 0 140 brewinandchewin:keg
+> cdevtest count 100 -40 100 209 0 140 vinery:wine_press
+> cdevtest count 210 -40 100 319 0 140 vinery:wine_press
+> cdevtest count 320 -40 100 420 0 140 vinery:wine_press
+expect verb=count block=brewinandchewin:keg n=[1-9]
+expect verb=count block=vinery:wine_press n=[1-9]
+reject verb=\S+ .*done=0
+count Loaded template "skyvillages == 17
+reject There is no template|Failed to load
+look keg and wine press counts above 0; /data get block on one keg, press, shelf and cabinet returns block entity data (positions from a client fly-by); SVA-04 loot: the farm_0 chest and brewery_1 chests carry LootTable sky_village_weaponsmith / butcher / shepherd
+> forceload remove all
+
+## SQ-SVA-03 | sky villages get addon houses
+@group A
+@commands `/locate structure skyvillages:skyvillage` x5 (teleport, look or count pieces with the structure scan)
+@pass at least one addon house over 5 villages, bridges and villagers attached (SVA-06)
+@fails pool weights in `skyvillage_houses.json`
+@from batches/r1031/w3_terrain.qb
+@reviewed 2026-11-16
+@absent skyvillages:skyvillage (structure id: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
+# 2026-12-04 (generators-and-tests #53): tests Minecraft Comes Alive villagers (they stay on in every test, ruling ST-1)
+# 2026-12-02 r1203 bf2: only the first of the five villages was ever counted: each is located from its own origin, generated and counted from the region files
+# (markers: blocks of the addon templates in skyvillage_houses.json; the vanilla bell or bed as the control that the village is there)
+> locate structure skyvillages:skyvillage
+waitlog nearest skyvillages:skyvillage is at|type "?skyvillages:skyvillage 330
+capture SVA nearest skyvillages:skyvillage is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SVA1-112} {SVA3-112} {SVA1+111} {SVA3+111}
+sleep 200
+> save-all flush
+waitlog Saved the game 120
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '^(farmersdelight:(stove|rope|organic_compost|rich_soil|rich_soil_farmland|straw_bale|dark_oak_cabinet|canvas_rug)|vinery:(fermentation_barrel|apple_press|wine_press|grapevine_lattice|chair|table)|brewinandchewin:(keg|heating_cask|beer))$' --box $(( {SVA1} - 112 )) $(( {SVA3} - 112 )) $(( {SVA1} + 111 )) $(( {SVA3} + 111 )) --json bf2_svA.json
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'minecraft:(white|red|yellow|blue|green|orange|cyan|light_blue|lime)_bed$|minecraft:bell$' --box $(( {SVA1} - 112 )) $(( {SVA3} - 112 )) $(( {SVA1} + 111 )) $(( {SVA3} + 111 ))
+> execute positioned {SVA1} 150 {SVA3} if entity @e[type=#zq:villagers,distance=..160]
+> forceload remove {SVA1-112} {SVA3-112} {SVA1+111} {SVA3+111}
+> execute positioned 3000 100 3000 run locate structure skyvillages:skyvillage
+waitlog nearest skyvillages:skyvillage is at|type "?skyvillages:skyvillage 330
+capture SVB nearest skyvillages:skyvillage is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SVB1-112} {SVB3-112} {SVB1+111} {SVB3+111}
+sleep 200
+> save-all flush
+waitlog Saved the game 120
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '^(farmersdelight:(stove|rope|organic_compost|rich_soil|rich_soil_farmland|straw_bale|dark_oak_cabinet|canvas_rug)|vinery:(fermentation_barrel|apple_press|wine_press|grapevine_lattice|chair|table)|brewinandchewin:(keg|heating_cask|beer))$' --box $(( {SVB1} - 112 )) $(( {SVB3} - 112 )) $(( {SVB1} + 111 )) $(( {SVB3} + 111 )) --json bf2_svB.json
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'minecraft:(white|red|yellow|blue|green|orange|cyan|light_blue|lime)_bed$|minecraft:bell$' --box $(( {SVB1} - 112 )) $(( {SVB3} - 112 )) $(( {SVB1} + 111 )) $(( {SVB3} + 111 ))
+> execute positioned {SVB1} 150 {SVB3} if entity @e[type=#zq:villagers,distance=..160]
+> forceload remove {SVB1-112} {SVB3-112} {SVB1+111} {SVB3+111}
+> execute positioned -3000 100 3000 run locate structure skyvillages:skyvillage
+waitlog nearest skyvillages:skyvillage is at|type "?skyvillages:skyvillage 330
+capture SVC nearest skyvillages:skyvillage is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SVC1-112} {SVC3-112} {SVC1+111} {SVC3+111}
+sleep 200
+> save-all flush
+waitlog Saved the game 120
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '^(farmersdelight:(stove|rope|organic_compost|rich_soil|rich_soil_farmland|straw_bale|dark_oak_cabinet|canvas_rug)|vinery:(fermentation_barrel|apple_press|wine_press|grapevine_lattice|chair|table)|brewinandchewin:(keg|heating_cask|beer))$' --box $(( {SVC1} - 112 )) $(( {SVC3} - 112 )) $(( {SVC1} + 111 )) $(( {SVC3} + 111 )) --json bf2_svC.json
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'minecraft:(white|red|yellow|blue|green|orange|cyan|light_blue|lime)_bed$|minecraft:bell$' --box $(( {SVC1} - 112 )) $(( {SVC3} - 112 )) $(( {SVC1} + 111 )) $(( {SVC3} + 111 ))
+> execute positioned {SVC1} 150 {SVC3} if entity @e[type=#zq:villagers,distance=..160]
+> forceload remove {SVC1-112} {SVC3-112} {SVC1+111} {SVC3+111}
+> execute positioned 3000 100 -3000 run locate structure skyvillages:skyvillage
+waitlog nearest skyvillages:skyvillage is at|type "?skyvillages:skyvillage 330
+capture SVD nearest skyvillages:skyvillage is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SVD1-112} {SVD3-112} {SVD1+111} {SVD3+111}
+sleep 200
+> save-all flush
+waitlog Saved the game 120
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '^(farmersdelight:(stove|rope|organic_compost|rich_soil|rich_soil_farmland|straw_bale|dark_oak_cabinet|canvas_rug)|vinery:(fermentation_barrel|apple_press|wine_press|grapevine_lattice|chair|table)|brewinandchewin:(keg|heating_cask|beer))$' --box $(( {SVD1} - 112 )) $(( {SVD3} - 112 )) $(( {SVD1} + 111 )) $(( {SVD3} + 111 )) --json bf2_svD.json
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'minecraft:(white|red|yellow|blue|green|orange|cyan|light_blue|lime)_bed$|minecraft:bell$' --box $(( {SVD1} - 112 )) $(( {SVD3} - 112 )) $(( {SVD1} + 111 )) $(( {SVD3} + 111 ))
+> execute positioned {SVD1} 150 {SVD3} if entity @e[type=#zq:villagers,distance=..160]
+> forceload remove {SVD1-112} {SVD3-112} {SVD1+111} {SVD3+111}
+> execute positioned -3000 100 -3000 run locate structure skyvillages:skyvillage
+waitlog nearest skyvillages:skyvillage is at|type "?skyvillages:skyvillage 330
+capture SVE nearest skyvillages:skyvillage is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SVE1-112} {SVE3-112} {SVE1+111} {SVE3+111}
+sleep 200
+> save-all flush
+waitlog Saved the game 120
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '^(farmersdelight:(stove|rope|organic_compost|rich_soil|rich_soil_farmland|straw_bale|dark_oak_cabinet|canvas_rug)|vinery:(fermentation_barrel|apple_press|wine_press|grapevine_lattice|chair|table)|brewinandchewin:(keg|heating_cask|beer))$' --box $(( {SVE1} - 112 )) $(( {SVE3} - 112 )) $(( {SVE1} + 111 )) $(( {SVE3} + 111 )) --json bf2_svE.json
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'minecraft:(white|red|yellow|blue|green|orange|cyan|light_blue|lime)_bed$|minecraft:bell$' --box $(( {SVE1} - 112 )) $(( {SVE3} - 112 )) $(( {SVE1} + 111 )) $(( {SVE3} + 111 ))
+> execute positioned {SVE1} 150 {SVE3} if entity @e[type=#zq:villagers,distance=..160]
+> forceload remove {SVE1-112} {SVE3-112} {SVE1+111} {SVE3+111}
+shell python3 -I -c "import json; t=[json.load(open('bf2_sv%s.json'%v))['total'] for v in 'ABCDE']; print('addon house blocks per village',t); raise SystemExit(0 if sum(t) else 1)"
+look bed and bell lines above 0 at each village (the control); villager checks `Test passed`; bridges stay a client look (SVA-06)
+reject verb=\S+ .*done=0
+
+## SQ-SVA-06 | no sky villages in mountain biomes
+@group A
+@commands `/cdevtest tag biome creativeworldgen:land/sky`; `/locate structure skyvillages:skyvillage` from the old stony peaks village and four far points, `/cdevtest state` at each start
+@pass the fit lists no mountain or peak biome (biome_traits.json shapes, plus terralith:mountain_steppe); the village at -2496 2752 (stony peaks, seed 8675309) is gone; no located start stands in a mountain biome (SVA-09)
+@fails `land/sky` in kubejs/generation_scripts/worldgen/biome_fits.json; StructureBiomeFits.java (fits frozen at server start; structureBiomeFits off in CEConfig)
+@code kubejs/generation_scripts/worldgen/biome_fits.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/StructureBiomeFits.java
+@sources feature_writeup/sky_village_addons.md feature_writeup/plan_serious_fixes.md
+@reviewed 2026-12-04
+@absent skyvillages:skyvillage (structure id: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
+# 2026-12-04 (sky-villages #1): owner ruling SF-R1, no sky villages in mountain biomes. Biome checked at the start column, y 100
+> cdevtest tag biome creativeworldgen:land/sky
+waitlog verb=tag kind=biome tag=creativeworldgen:land/sky 60
+expect verb=tag kind=biome tag=creativeworldgen:land/sky n=\d+ ids=.*minecraft:plains
+reject verb=tag kind=biome tag=creativeworldgen:land/sky .*[:,](minecraft|terralith):(frozen_peaks|grove|jagged_peaks|meadow|savanna_plateau|snowy_slopes|stony_peaks|alpine_grove|alpine_highlands|amethyst_canyon|ashen_savanna|blooming_plateau|blooming_valley|caldera|cloud_forest|desert_canyon|desert_spires|emerald_peaks|forested_highlands|fractured_savanna|glacial_chasm|haze_mountain|highlands|jungle_mountains|lavender_valley|moonlight_valley|painted_mountains|rocky_jungle|rocky_mountains|sakura_valley|sandstone_valley|savanna_slopes|scarlet_mountains|siberian_grove|stony_spires|temperate_highlands|volcanic_peaks|warped_mesa|windswept_spires|yosemite_cliffs|mountain_steppe)(,|\s|$)
+> execute positioned -2496 100 2752 run locate structure skyvillages:skyvillage
+waitlog nearest skyvillages:skyvillage is at|type "?skyvillages:skyvillage 330
+reject nearest skyvillages:skyvillage is at \[-2496, (~|-?\d+), 2752\]
+capture SVA nearest skyvillages:skyvillage is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SVA1} {SVA3}
+sleep 10
+> cdevtest state {SVA1} 100 {SVA3}
+> say SVA6 read SVA
+waitlog \] SVA6 read SVA\s*$ 60
+> forceload remove {SVA1} {SVA3}
+> execute positioned 3000 100 3000 run locate structure skyvillages:skyvillage
+waitlog nearest skyvillages:skyvillage is at|type "?skyvillages:skyvillage 330
+capture SVB nearest skyvillages:skyvillage is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SVB1} {SVB3}
+sleep 10
+> cdevtest state {SVB1} 100 {SVB3}
+> say SVA6 read SVB
+waitlog \] SVA6 read SVB\s*$ 60
+> forceload remove {SVB1} {SVB3}
+> execute positioned -3000 100 3000 run locate structure skyvillages:skyvillage
+waitlog nearest skyvillages:skyvillage is at|type "?skyvillages:skyvillage 330
+capture SVC nearest skyvillages:skyvillage is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SVC1} {SVC3}
+sleep 10
+> cdevtest state {SVC1} 100 {SVC3}
+> say SVA6 read SVC
+waitlog \] SVA6 read SVC\s*$ 60
+> forceload remove {SVC1} {SVC3}
+> execute positioned 3000 100 -3000 run locate structure skyvillages:skyvillage
+waitlog nearest skyvillages:skyvillage is at|type "?skyvillages:skyvillage 330
+capture SVD nearest skyvillages:skyvillage is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SVD1} {SVD3}
+sleep 10
+> cdevtest state {SVD1} 100 {SVD3}
+> say SVA6 read SVD
+waitlog \] SVA6 read SVD\s*$ 60
+> forceload remove {SVD1} {SVD3}
+> execute positioned -3000 100 -3000 run locate structure skyvillages:skyvillage
+waitlog nearest skyvillages:skyvillage is at|type "?skyvillages:skyvillage 330
+capture SVE nearest skyvillages:skyvillage is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SVE1} {SVE3}
+sleep 10
+> cdevtest state {SVE1} 100 {SVE3}
+> say SVA6 read SVE
+waitlog \] SVA6 read SVE\s*$ 60
+> forceload remove {SVE1} {SVE3}
+count verb=state pos=-?\d+,100,-?\d+ state= == 5
+reject verb=state pos=-?\d+,100,-?\d+ .*biome=(minecraft|terralith):(frozen_peaks|grove|jagged_peaks|meadow|savanna_plateau|snowy_slopes|stony_peaks|alpine_grove|alpine_highlands|amethyst_canyon|ashen_savanna|blooming_plateau|blooming_valley|caldera|cloud_forest|desert_canyon|desert_spires|emerald_peaks|forested_highlands|fractured_savanna|glacial_chasm|haze_mountain|highlands|jungle_mountains|lavender_valley|moonlight_valley|painted_mountains|rocky_jungle|rocky_mountains|sakura_valley|sandstone_valley|savanna_slopes|scarlet_mountains|siberian_grove|stony_spires|temperate_highlands|volcanic_peaks|warped_mesa|windswept_spires|yosemite_cliffs|mountain_steppe)\s
+
+## SQ-SVA-04 | addon house chests roll Lootr loot tables
+@group A
+@commands open the chest in `sky_village_farmersdelight_farm_0` and the 3 chests in `sky_village_letsdo_brewery_1`
+@pass Lootr chests rolling `sky_village_weaponsmith` / `butcher` / `shepherd` (SVA-07)
+@fails template `LootTable` field
+@from batches/r1031/w3_terrain.qb
+look in the client block: open the chest in sky_village_farmersdelight_farm_0 and the 3 chests in sky_village_letsdo_brewery_1 (placed by SQ-SVA-02 in the A1 world copy): Lootr chests rolling sky_village_weaponsmith / butcher / shepherd (SVA-07)

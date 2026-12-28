@@ -12,29 +12,13 @@ import com.SaintAlfonzo.creativecompat.compat.SackBundle;
 import com.SaintAlfonzo.creativecompat.compat.SophisticatedPolymorphClient;
 import com.SaintAlfonzo.creativecompat.compat.SophisticatedPolymorphCompat;
 import com.SaintAlfonzo.creativecompat.compat.TrashSlotCompat;
-import com.SaintAlfonzo.creativecompat.compat.jei.BurnRows;
 import com.SaintAlfonzo.creativecompat.cats.CatFeather;
 import com.SaintAlfonzo.creativecompat.cats.CozyCats;
 import com.SaintAlfonzo.creativecompat.mobs.MonsterBoxVault;
-import com.SaintAlfonzo.creativecompat.shrapnel.ShrapnelEntities;
-import com.SaintAlfonzo.creativecompat.shrapnel.ShrapnelSpawner;
-import com.SaintAlfonzo.creativecompat.shrapnel.TntShrapnelHandler;
-import com.SaintAlfonzo.creativecompat.surface.CamoSpeedTooltip;
-import com.SaintAlfonzo.creativecompat.surface.PassSync;
-import com.SaintAlfonzo.creativecompat.surface.PassSyncClient;
-import com.SaintAlfonzo.creativecompat.surface.PassThrough;
-import com.SaintAlfonzo.creativecompat.surface.PassValues;
-import com.SaintAlfonzo.creativecompat.surface.SurfaceSpeeds;
-import com.SaintAlfonzo.creativecommon.util.BurnBursts;
 import com.SaintAlfonzo.creativecompat.compat.JarContents;
-import com.SaintAlfonzo.creativecompat.compat.jei.world.WorldRows;
-import com.SaintAlfonzo.creativecompat.compat.jei.world.WorldTab;
 import com.mojang.logging.LogUtils;
-import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.TagsUpdatedEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -55,8 +39,9 @@ import org.slf4j.Logger;
  * of their own. Every other Creative jar requires it; it requires Creative Common. Each tweak applies only when its mod is loaded: mixins through compat/CompatMixinPlugin, listeners
  * through the {@link ModList} checks below.
  *
- * Ids follow the owner (feature_writeup/namespace_move.md): the shrapnel entity, the botanist pot block entity, the
- * cardboard box, models, textures, tags and loot tables use this mod's namespace ({@link #NS}). Lang keys and NBT
+ * Ids follow the owner (feature_writeup/namespace_move.md): the botanist pot block entity, the cardboard box, models,
+ * textures, tags and loot tables use this mod's namespace ({@link #NS}). The ids of the parts that moved to Creative
+ * Elements (the shrapnel and falling layer entities, the surface, melting and physics tags) keep it too. Lang keys and NBT
  * keys keep their original text. This mod id is only the jar's identity, its config file and its script packs.
  */
 @Mod(CreativeCompat.MOD_ID)
@@ -73,16 +58,20 @@ public class CreativeCompat {
 		// No carry-over from older files: the pack-history migrations (sections from creativeengineering-common.toml and
 		// creativecommon-common.toml, the leaf pile and pass-through table rewrites) were dropped before the first
 		// public release (publish_readiness.md PR-CP-17). The one kept: the four [jei] page switches -> [jei] pagesOff
-		// (PR-CP-11), a key rename inside this file; and the wave 2 carve (plan_wave2_publish.md W2-8, W2-3): [melting]
-		// from Creative Common's file and Raspberry Pie's fleetFootedFov, copied once (MovedKeys).
+		// (PR-CP-11), a key rename inside this file. The wave 2 carries ([melting] from Creative Common's file, Raspberry
+		// Pie's fleetFootedFov) went to Creative Atmosphere with those sections (creative-split #1, its MovedKeys).
 		JeiPageKeys.carryOver(FILE);
-		MovedKeys.carryOver(FILE);
 		ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CompatConfig.SPEC, FILE);
+		ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, CompatClientConfig.SPEC, MOD_ID + "-client.toml");
 
 		IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 		modEventBus.addListener(CreativeCompat::commonSetup);
 		// on-demand reload of this file (/cdevreload compat in Creative Devtools; plan_post_scratch_1115b.md E2)
 		CompatConfigReload.init(modEventBus);
+		// the player's JEI order options (compat/jei/PackIngredientOrder)
+		if (FMLEnvironment.dist == Dist.CLIENT) {
+			modEventBus.addListener(com.SaintAlfonzo.creativecompat.compat.jei.JeiOrderBridge::onConfigReload);
+		}
 
 		// Known harmless log lines repeated by the hundred thousand (compat/LogSpamFilter, perf.md 19)
 		com.SaintAlfonzo.creativecompat.compat.LogSpamFilter.install();
@@ -91,36 +80,35 @@ public class CreativeCompat {
 		if (FMLEnvironment.dist == Dist.CLIENT && ModList.get().isLoaded("distanthorizons")) {
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.compat.DhDimensionView.class);
 		}
-
-		// The TNT shrapnel entity (shrapnel/, id creativecompat:shrapnel): fired on
-		// primed-TNT-entity detonation, and for the itemphysic.ItemBurnTransform burn-explosion rule through Common's
-		// util.BurnBursts. Tuning: [shrapnel].
-		ShrapnelEntities.register(modEventBus);
-		MinecraftForge.EVENT_BUS.register(TntShrapnelHandler.class);
-		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.itemphysic.BurnBlastDamage.class);
-		// Moved from Creative Common in the wave 2 carve (plan_wave2_publish.md): melting (melting/; [melting], mixins
-		// MeltingBlockStateMixin, BiomeMeltMixin, VanillaLightMeltMixin, RareIceLightMeltMixin, EndFireMixin; the Saltable
-		// tooltip is melting/SaltableTooltip), the Quark glass shard drops (loot/GlassShardsModifier, feature_writeup/
-		// glass_shards.md), sack sneak pick-up (storage/SneakPickup) and Create: Gravity low gravity (gravity/LowGravity,
-		// LowGravity* mixins, CreateGravityServerStartMixin). Create: Gravity's dimension limit stays in Common (W2-4).
-		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.melting.Melting.class);
-		modEventBus.addListener(com.SaintAlfonzo.creativecompat.melting.Melting::onConfig);
-		com.SaintAlfonzo.creativecompat.loot.GlassShardsModifier.register(modEventBus);
-		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.storage.SneakPickup.class);
-		// Alex's Mobs Fleet-Footed field of view (mobs/FleetFootedFov; the fix is mixin/FleetFootedMixin), from Raspberry
-		// Pie (W2-3)
-		if (FMLEnvironment.dist == Dist.CLIENT && ModList.get().isLoaded("alexsmobs")) {
-			MinecraftForge.EVENT_BUS.addListener(EventPriority.LOW, com.SaintAlfonzo.creativecompat.mobs.FleetFootedFov::onFov);
+		// A dedicated server's own generation switch ([distant_horizons] serverGeneration)
+		if (FMLEnvironment.dist == Dist.DEDICATED_SERVER && ModList.get().isLoaded("distanthorizons")) {
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.compat.DhServerGeneration::onServerAboutToStart);
 		}
+
+		// Moved from Creative Common in the wave 2 carve (plan_wave2_publish.md): the Quark glass shard drops
+		// (loot/GlassShardsModifier, feature_writeup/glass_shards.md) and sack sneak pick-up (storage/SneakPickup).
+		// Walking on blocks, pass-through blocks, melting, item physics, Create: Gravity low gravity, TNT shrapnel and the
+		// Fleet-Footed field of view moved on to Creative Atmosphere (creative-split #1).
+		com.SaintAlfonzo.creativecompat.loot.GlassShardsModifier.register(modEventBus);
+		com.SaintAlfonzo.creativecompat.cats.CatGiftCondition.register(modEventBus);
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.storage.SneakPickup.class);
 		// squid and glow squid flee cachalot whales, the giant squid fights them (wave 1 ruling W17)
 		if (ModList.get().isLoaded("alexsmobs")) {
 			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.mobs.SquidsAndWhales::onJoin);
 		}
-		// Snow! Real Magic falls snow by its snowGravity; the pack's layer fall keeps salt and the rest
-		com.SaintAlfonzo.creativecompat.surface.FallingLayers.srmLoaded();
+		// Power Grid wires as live power for player lines (electrified-blocks #8, R100; Common effect/LineShocks)
+		if (ModList.get().isLoaded("powergrid")) com.SaintAlfonzo.creativecompat.compat.PowerGridLines.register();
+		// the pack's one icicle: Frostbitten Backport's sharp icicle in a player's inventory becomes Immersive Weathering's (CS-204)
+		if (ModList.get().isLoaded("frostbittenbackport") && ModList.get().isLoaded("immersive_weathering")) {
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.compat.SharpIcicleSwap::onPlayerTick);
+		}
 		// golem farm cooldown (plan_small_fixes_1116.md R2)
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.mobs.GolemCooldown::onDeath);
-		BurnBursts.register(ShrapnelSpawner::burst);
+		MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOW, com.SaintAlfonzo.creativecompat.mobs.ChickenFeathers::onDrops);
+		// crows rest on wires (new-blocks #3)
+		if (ModList.get().isLoaded("alexsmobs") && ModList.get().isLoaded("immersiveengineering")) {
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.mobs.CrowWires::onJoin);
+		}
 
 		// Portal Gun dyeing (portalgun/, plan_portal_gun.md 4): the serializer names the gun only by id, so it registers
 		// always; its recipe JSON loads only with the mod.
@@ -130,52 +118,11 @@ public class CreativeCompat {
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.portalgun.PortalGunDissolve.class);
 		}
 
-		// Walking on blocks (surface/; [surface]). Framed / copycat blocks: say on
-		// BlockRunner's speed tooltip line whether they walk like their camo. BlockRunner tier speeds come from
-		// [surface.speed] (mixin/BlockRunnerSpeedConfigMixin): re-apply them when the toml is saved, and log an error
-		// if the mixin never ran.
-		MinecraftForge.EVENT_BUS.register(CamoSpeedTooltip.class);
-		modEventBus.addListener(SurfaceSpeeds::onConfigReload);
-		MinecraftForge.EVENT_BUS.register(SurfaceSpeeds.class);
-		// Pass-through blocks (surface/PassThrough, plan_passthrough.md): the block -> tier cache follows tag reloads; the
-		// value snapshot follows the toml, and the server sends its values to players on join and on save (PassSync).
-		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, TagsUpdatedEvent.class, event -> {
-			PassThrough.clearCache();
-			com.SaintAlfonzo.creativecompat.surface.PassCounts.onTagsUpdated();
-		});
-		// neighbor counts baked into the chunk (surface/PassCounts, plan_post_scratch_1115b.md C2): a chunk capability,
-		// saved on the server; block changes drop them through mixin/LevelChunkPassMixin
-		modEventBus.addListener(com.SaintAlfonzo.creativecompat.surface.PassCounts::registerCaps);
-		MinecraftForge.EVENT_BUS.addGenericListener(net.minecraft.world.level.chunk.LevelChunk.class,
-				com.SaintAlfonzo.creativecompat.surface.PassCounts::attach);
-		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.surface.PassCounts::onChunkLoad);
-		modEventBus.addListener(PassValues::onConfig);
-		// layers fall and stack, the full bamboo leaves, leaf thorns (plan_post_scratch_1115.md G7.5, G7.9, G7.14)
-		com.SaintAlfonzo.creativecompat.surface.FallingLayerEntities.register(modEventBus);
-		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.surface.FallingLayers::onLevelTick);
-		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.surface.FallingLayers::onLevelUnload);
-		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.surface.LeafThorns::onPlayerTick);
-		PassSync.register();
-		MinecraftForge.EVENT_BUS.addListener(PassSync::onLogin);
-		// [debug.passthrough] timing: the 200-tick timing lines (surface/PassTiming, plan 7.3)
-		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.surface.PassTiming::onServerTick);
-		// phase 2: per-chunk long-life arrow sets (surface/PassArrows, plan 5.4)
-		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.surface.PassArrows::onLeave);
-		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.surface.PassArrows::onLevelUnload);
-		if (FMLEnvironment.dist == Dist.CLIENT) {
-			MinecraftForge.EVENT_BUS.addListener(PassSyncClient::onLoggingOut);
-			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.surface.PassTiming::onClientTick);
-		}
-
 		// What Creative Common's WTHIT and JEI code reads from here, through its own holders (no Common class loads this
 		// jar's classes). Read live, so config reloads apply.
 		if (ModList.get().isLoaded("supplementaries")) {
 			// Mixed jars (JarMixing): the WTHIT jar line groups the slots by item
-			JarContents.set(JarMixing::kinds, JarMixing::total);
-		}
-		if (ModList.get().isLoaded("jei")) {
-			// JEI World Interactions: Burning rows (WorldRows is JEI-free; JEI loads its plugin later)
-			WorldRows.provider(WorldTab.BURNING, BurnRows::rows);
+			JarContents.set(JarMixing::kinds, JarMixing::total, JarMixing::capacity);
 		}
 
 		// Corpse screen sections (corpse/CorpseSections, plan_corpses.md 3.6): curio origin tags at death, then the
@@ -191,9 +138,38 @@ public class CreativeCompat {
 		if (ModList.get().isLoaded("beautify")) {
 			BotanistPot.register(modEventBus);
 		}
+		// Inventory screens ([screens]): no Lightman's Currency team and notification buttons (Alt+T opens the Team
+		// Manager), Curios and Cosmetic Armor open from each other (client/InventoryButtons).
+		if (FMLEnvironment.dist == Dist.CLIENT) {
+			com.SaintAlfonzo.creativecompat.client.InventoryButtons.register(modEventBus);
+			// tagged lines above the hotbar wait for each other (row interface #41)
+			com.SaintAlfonzo.creativecompat.client.HotbarLines.register();
+		}
+		// Every mod's Curios slots checked once per server start, log only (compat/CurioSlots; curios_slots.md 5)
+		if (ModList.get().isLoaded("curios")) {
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.compat.CurioSlots::onServerStarted);
+		}
+		// Cosmetic Curios items worn in cosmetic armor slots or on an armor stand (compat/CosmeticFit)
+		if (FMLEnvironment.dist == Dist.CLIENT && ModList.get().isLoaded("curios")) {
+			com.SaintAlfonzo.creativecompat.client.CosmeticFitLayer.register(modEventBus);
+		}
+		// Arrows on an open backpack step through the carried ones (compat/BackpackSteps, client/BackpackArrows).
+		if (ModList.get().isLoaded("sophisticatedbackpacks")) {
+			com.SaintAlfonzo.creativecompat.compat.BackpackSteps.register();
+			if (FMLEnvironment.dist == Dist.CLIENT) {
+				MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.client.BackpackArrows.class);
+			}
+		}
+		// Dramatic Doors' recipes of doors that are not here (compat/DoorRecipes)
+		if (ModList.get().isLoaded("dramaticdoors")) {
+			modEventBus.addListener(com.SaintAlfonzo.creativecompat.compat.DoorRecipes::onLoadComplete);
+		}
 		// Flower box plant models: glow berries / lichen (Supplementaries, Another Furniture, the botanist pot).
 		if (FMLEnvironment.dist == Dist.CLIENT) {
 			modEventBus.addListener(PlantBoxModelsClient::onRegisterAdditional);
+			if (ModList.get().isLoaded("supplementaries")) {
+				modEventBus.addListener(com.SaintAlfonzo.creativecompat.client.AltimeterReload::onRegister);
+			}
 		}
 		// Sacks work like bundles in inventory screens (compat.SackBundle, mixin.SupplementariesSackItemMixin): the
 		// scroll-to-rotate packet. The scroll listener is compat.SackBundleScroll (client).
@@ -228,11 +204,47 @@ public class CreativeCompat {
 		if (ModList.get().isLoaded("quark")) {
 			MinecraftForge.EVENT_BUS.register(MonsterBoxVault.class);
 		}
+		// the item under the mouse or the mob looked at, shared in chat (plan_pet_overhaul.md PET-59)
+		com.SaintAlfonzo.creativecompat.share.ShareChat.register();
+		// the AFK test (misc-gameplay #11): its messages; the events are afk.AfkTests's own subscriber
+		com.SaintAlfonzo.creativecompat.afk.AfkTests.register();
+		if (FMLEnvironment.dist == Dist.CLIENT) com.SaintAlfonzo.creativecompat.client.ShareKeys.register(modEventBus);
+		// MCA villagers: own inventory screen with clothing and armor slots, clothing drawn under armor (mob-and-block-tweaks #11)
+		if (ModList.get().isLoaded("mca")) {
+			com.SaintAlfonzo.creativecompat.villagers.VillagerInventoryMenus.register(modEventBus);
+			if (FMLEnvironment.dist == Dist.CLIENT) com.SaintAlfonzo.creativecompat.client.VillagerClothesRender.register(modEventBus);
+		}
+		// tamed cats nap about half their idle time ([cats] sleepShare)
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.cats.CatSleepGoal::onJoin);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.cats.CatSleepGoal::onSound);
+		// and play with items on the ground ([cats] itemPlaySeconds)
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.cats.CatItemPlayGoal::onJoin);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.cats.CatItemPlayGoal::onLevelTick);
 		// Pet cats (feature_writeup/cozy_cats.md 10): DI's Feather on a Stick hooks mobs for cats to attack ([cats]);
-		// Cozy: no ancient fish trades (with Creative Delight's fish merge), no gender line in the collar tooltip (the chat line and the DI / Cozy mode split
+		// Cozy: no ancient fish trades (with Creative Delight's fish merge), no gender line in the collar tooltip while genders are off (the chat line and the DI / Cozy mode split
 		// are mixins).
 		if (ModList.get().isLoaded("domesticationinnovation")) {
 			MinecraftForge.EVENT_BUS.register(CatFeather.class);
+			// pet beds bring pets back whole (feature_writeup/plan_pet_overhaul.md)
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.pets.PetRevival.class);
+			com.SaintAlfonzo.creativecompat.pets.MountBedBlock.register(modEventBus);
+			// cats in wander mode or at play shed whiskers
+			com.SaintAlfonzo.creativecompat.cats.CatWhiskers.register(modEventBus);
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.cats.CatWhiskers::onTick);
+			// a hovered pet name in chat shows the pet and its stats
+			com.SaintAlfonzo.creativecompat.pets.PetCard.register();
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.pets.PetCard::onLogout);
+			if (FMLEnvironment.dist == Dist.CLIENT) {
+				modEventBus.addListener(com.SaintAlfonzo.creativecompat.client.PetCardView::onFactories);
+				MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.client.PetCardView::onLogout);
+			}
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.pets.PetNet.class);
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.pets.PetLines.class);
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.pets.PetBonds.class);
+			if (ModList.get().isLoaded("cozys_improved_cats")) {
+				// the pet bed is the cat home, in place of Cozy's Cat Bed
+				MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.cats.CatHomes.class);
+			}
 		}
 		if (ModList.get().isLoaded("cozys_improved_cats")) {
 			// after Cozy's own listener (normal priority) has added its ancient fish trades. Only with Creative Delight,
@@ -250,23 +262,11 @@ public class CreativeCompat {
 	}
 
 	private static void commonSetup(FMLCommonSetupEvent event) {
-		// Before any chunk loads: sections count their random tickers on load (melting)
-		event.enqueueWork(com.SaintAlfonzo.creativecompat.melting.Melting::initRandomTicks);
-		// ItemPhysicServerMixin applies when ItemPhysic first loads its server helper; pre-load the split registry it
-		// references so a late transform can resolve it.
-		if (ModList.get().isLoaded("itemphysic")) {
-			forceLoad("com.SaintAlfonzo.creativecompat.itemphysic.ItemPhysicSplit");
-		}
 		// Glow berries and glow lichen in Supplementaries' flower box (checks Supplementaries itself).
 		event.enqueueWork(PlantBoxModels::commonSetup);
-	}
-
-	/** Define a class now (with linking) so it exists before any late Mixin transform needs it. */
-	private static void forceLoad(String className) {
-		try {
-			Class.forName(className, true, CreativeCompat.class.getClassLoader());
-		} catch (Throwable t) {
-			LOGGER.error("[creativecompat] failed to pre-load {}", className, t);
+		// Fans through a soapy sponge (dyeing #10)
+		if (ModList.get().isLoaded("create") && ModList.get().isLoaded("supplementaries")) {
+			event.enqueueWork(() -> com.SaintAlfonzo.creativecompat.compat.SoapyWashingType.register());
 		}
 	}
 
@@ -278,12 +278,18 @@ public class CreativeCompat {
 
 		@SubscribeEvent
 		public static void onClientSetup(FMLClientSetupEvent event) {
-			if (ModList.get().isLoaded("snowrealmagic")) {
-				// plain snow also renders in the pass that draws Snow! Real Magic's drip sides (R11)
-				event.enqueueWork(com.SaintAlfonzo.creativecompat.compat.SnowRealMagicClient::setup);
-			}
 			if (ModList.get().isLoaded("trashslot")) {
 				TrashSlotCompat.register();
+			}
+			if (ModList.get().isLoaded("konkrete")) com.SaintAlfonzo.creativecompat.client.KonkreteLastScreen.register();
+			if (ModList.get().isLoaded("mca")) {
+				event.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(
+						com.SaintAlfonzo.creativecompat.villagers.VillagerInventoryMenus.TYPE.get(),
+						com.SaintAlfonzo.creativecompat.client.VillagerInventoryScreen::new));
+			}
+			if (ModList.get().isLoaded("curios") && ModList.get().isLoaded("domesticationinnovation")) {
+				// a worn Wayward Lantern at the hip (plan_pet_overhaul.md PET-34)
+				event.enqueueWork(com.SaintAlfonzo.creativecompat.client.WornLanternRenderer::register);
 			}
 			if (ModList.get().isLoaded("polymorph")) {
 				CraftingMenuPolymorphClient.register();
@@ -291,18 +297,6 @@ public class CreativeCompat {
 					SophisticatedPolymorphClient.register();
 				}
 			}
-		}
-
-		@SubscribeEvent
-		public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
-			event.registerEntityRenderer(ShrapnelEntities.SHRAPNEL.get(),
-					context -> new ThrownItemRenderer<>(context, 1.0F, false));
-		}
-
-		@SubscribeEvent
-		public static void onRegisterLayerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-			event.registerEntityRenderer(com.SaintAlfonzo.creativecompat.surface.FallingLayerEntities.FALLING_LAYER.get(),
-					net.minecraft.client.renderer.entity.FallingBlockRenderer::new);
 		}
 
 	}

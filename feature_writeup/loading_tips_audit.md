@@ -3,23 +3,10 @@
 Owner request 2026-11-14: find the out of date loading screen tips, decide which to remove and which to rewrite, make
 every tip follow the style rules, and add to the rules that tips are concise and informative and give the full picture
 of one feature (counter cases and sister cases included, several short facts in one tip). Rules:
-[plan_creative_tips.md](plan_creative_tips.md) section 2. Mechanism and file format: [loading_tips.md](loading_tips.md)
-and [plan_loading_tips_screens.md](plan_loading_tips_screens.md). First audit (2026-11-06): loading_tips.md appendix B.
+[plan_creative_tips.md](old_plans_need_execute/plan_creative_tips.md) section 2. Mechanism and file format: [loading_tips.md](loading_tips.md)
+and [plan_loading_tips_screens.md](old_plans_need_execute/plan_loading_tips_screens.md). First audit (2026-11-06): loading_tips.md appendix B.
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=75c26921b996 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Planned 1, In Progress 1, Testing 4), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `ui/loadingtips #2` | Planned | S C | Tip announcements in chat |
-| `ui/loadingtips #3` | In Progress | C | Creative Tips: the pack's own tips |
-| `ui/loadingtips #1` | Testing | S C | Loading screen tip bar and tip packs |
-| `ui/loadingtips #4` | Testing | C | Audit Loading Tips against pack changes |
-| `ui/loadingtips #5` | Testing | C | Tip ids, override packs, tips on every loading screen |
-| `ui/tooltips #16` | Testing | CQ-LTP-16 | Tooltip language: spyglass and bell lines |
-<!-- generated:status_index end open_work -->
 
 | Part | Status |
 |---|---|
@@ -52,7 +39,7 @@ and [plan_loading_tips_screens.md](plan_loading_tips_screens.md). First audit (2
 - **A later pass will change more tips** (owner, 2026-11-14). This audit fixed tips the pack makes wrong; a second
   pass, describing the pack itself, will override more of them with the pack's own facts, for example golden and
   gilded foods (tip 68) and ice melting near light (tip 87). Those tips are true but generic until then. That pass
-  joins the Creative Tips content plan ([plan_creative_tips.md](plan_creative_tips.md)) and edits entries by id.
+  joins the Creative Tips content plan ([plan_creative_tips.md](old_plans_need_execute/plan_creative_tips.md)) and edits entries by id.
 - Do not rerun `tools/loading_tips_migrate.py`: it writes Creative Tips from scratch and would drop this audit.
 
 ## 2. Changes
@@ -161,7 +148,7 @@ The first tip keeps its id and takes the new text; the others go to `remove`.
 | 76 | Potions of Water Breathing are for diving | Potions of Water Breathing let you breathe underwater | not informative |
 | 82 | Cartography tables zoom out your maps | Cartography tables zoom out, copy and lock maps; a cauldron of water wipes one clean | sister uses, Quark Map Washing |
 | 83 | Loom tables make custom banner designs | Looms put patterns on banners; banner pattern items unlock the rare ones | name ('Loom tables') and the rest of the feature |
-| 88 | Blue ice is the slipperiest block | Blue ice is the slipperiest block to walk on; boats get no extra speed on any ice | Quark Disable Ice Roads and iceboatnerf |
+| 88 | Blue ice is the slipperiest block | Blue ice is the slipperiest block to walk on. Boats have 3 speeds on ice, each slower than in vanilla: blue ice is fastest (as fast as vanilla ice), then packed ice, then plain ice | Quark Disable Ice Roads; Compat boat ice tiers (blue 0.98, packed 0.96, ice 0.94; vanilla 0.989, 0.98, 0.98) |
 | 99 | Fireworks boost your elytra flight | Fireworks boost elytra flight; a campfire below lifts you and a soul campfire pulls you down | Quark Campfires Boost Elytra |
 | 114 | Ravagers can be stunned by shields | Blocking a Ravager's bite with a shield stuns it, and it roars to knock you back when it recovers | what 'stunned' does |
 | 118 | Villagers change jobs based on blocks | Villagers take the job of a free workstation nearby and keep it once you have traded with them | counter case |

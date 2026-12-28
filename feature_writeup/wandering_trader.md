@@ -2,16 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=43b373fe8d4d -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 1, Testing 2), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `loot/trader #3` | Planned | S P | Lightman's Currency with Wares |
-| `loot/trader #2` | Testing | S+ P | Fewer Wares trades |
-| `loot/trader #4` | Testing | S P T | Rustic pepper seeds from the wandering trader (rare) |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Spawn timers in server ticks, Wandering Trader and Winemaker independent (`traderIntervalTicks`, `winemakerIntervalTicks`, both 96000) | DEPLOYED with 1.0.4 (2026-10-04); built 2026-10-03, Creative Common 1.0.4 (md5 37ce1023). Scratch dedicated server: level.dat `WanderingTraderSpawnDelay 96000`; the Winemaker spawner's saved wait counted 96000 to 94800 after one step. A natural spawn with a player present is not tested yet (WT-16) |
@@ -233,9 +223,9 @@ weight, then the per-category gap check. Regenerate after any stock change: `/du
 
 ## 7. In-game test suite
 
-- [ ] **WT-01 config:** Create's config screen for Creative Engineering -> a Wandering Trader section with
-  `enabled`, `traderIntervalTicks` 96000, `commonTrades` 25, `rareTrades` 5, `winemakerEnabled`,
-  `winemakerIntervalTicks` 96000.
+- [ ] **WT-01 config:** Create's config screen for Creative Loot -> a Wandering Trader section with
+  `enabled`, `traderIntervalTicks` 96000, `commonTrades` 25, `rareTrades` 5; the Winemaker timer is
+  `config/vinery-common.toml` `[trader]` `ownSpawner` true, `ownSpawnerInterval` 96000 (moved 2026-10-27).
 - [ ] **WT-02 offer count:** summon a trader, open it -> 31 offers: the Pathfinder's Quill first, 25 common, 5 rare.
 - [ ] **WT-03 no repeats:** in WT-02's list -> no rare item twice; common items repeat only for Wares agreements.
 - [ ] **WT-04 rare count live:** set `rareTrades` to 2, summon a new trader -> 28 offers. Set it back to 5.
@@ -249,15 +239,15 @@ weight, then the per-category gap check. Regenerate after any stock change: `/du
   across them Fruits Delight saplings and white jungle grape seeds turn up.
 - [ ] **WT-10 Winemaker wait saved:** play 2 minutes, `/save-all` -> `<world>/data/vinery_winemaker_spawner.dat` (before 2026-10-27: `creativeengineering_winemaker_spawner.dat`)
   exists with `SpawnDelay` below 96000.
-- [ ] **WT-11 no Vinery swap:** `latest.log` has no `[trades] ... wine_trader_chance` warning at server start.
-- [ ] **WT-12 removed stock:** across several summoned traders -> no CC: Tweaked, Advanced Peripherals or Lightman's
-  Currency item, no glowstone, sunstone or moonstone.
-- [ ] **WT-13 delivery agreements:** across several traders -> usually 3 to 7 Sealed Delivery Agreements each, some at
-  6 emeralds and some at 12.
-- [ ] **WT-14 golden listings:** across several traders -> rare offers include a golden food (6 emeralds) and a
-  canned golden food (12), with different golden foods on different traders.
-- [ ] **WT-15 reload:** `/reload`, then check `logs/kubejs/server.log` -> the `[wandering trades]` line shows the
-  same counts as at startup.
+- [x] **WT-11 no Vinery swap:** `latest.log` has no `[trades] ... wine_trader_chance` warning at server start. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-06).*
+- [x] **WT-12 removed stock:** across several summoned traders -> no CC: Tweaked, Advanced Peripherals or Lightman's
+  Currency item, no glowstone, sunstone or moonstone. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-08).*
+- [x] **WT-13 delivery agreements:** across several traders -> usually 3 to 7 Sealed Delivery Agreements each, some at
+  6 emeralds and some at 12. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-08).*
+- [x] **WT-14 golden listings:** across several traders -> rare offers include a golden food (6 emeralds) and a
+  canned golden food (12), with different golden foods on different traders. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-08).*
+- [x] **WT-15 reload:** `/reload`, then check `logs/kubejs/server.log` -> the `[wandering trades]` line shows the
+  same counts as at startup. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-06).*
 - [ ] **WT-16 natural spawns:** in a test world set both intervals to 1200, stand near a village with
   `doMobSpawning` on and wait 20 to 30 minutes -> both a Wandering Trader (with llamas) and a Winemaker (with two
   mules) arrive on their own, separately. Set the intervals back to 96000.
@@ -282,7 +272,7 @@ weight, then the per-category gap check. Regenerate after any stock change: `/du
 - 2026-10-27: the Winemaker spawner moved from Creative Common into the Vinery port (pack_hygiene.md finding 39). Same
   rolls, interval, mules and stay; keys now `vinery-common.toml` `[trader] ownSpawner` / `ownSpawnerInterval`; CEConfig
   `winemakerEnabled` / `winemakerIntervalTicks` and the regex check of the Vinery toml removed. New saved-data name.
-- 2026-11-17: `global.trades.villager(e, profession, level, { buy, buy2, sell, uses, xp, priceMultiplier })` added to the same helper for villager trades, with item_dict and `global.profession` keys ([plan_rules_fixes.md](plan_rules_fixes.md) 12c); the raw `e.addTrade` calls convert in P3.
+- 2026-11-17: `global.trades.villager(e, profession, level, { buy, buy2, sell, uses, xp, priceMultiplier })` added to the same helper for villager trades, with item_dict and `global.profession` keys ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) 12c); the raw `e.addTrade` calls convert in P3.
 
 ## Owner ideas (scratchpad 2026-10-26)
 

@@ -12,10 +12,9 @@ ServerEvents.recipes(e => {
 	global.CD.recipes(() => {
 
 		//######################### Any egg #########################
-		// Create echo cake base and Create Factory cake paste took only the vanilla egg; any egg works (TODO
-		// food/types-and-tuning #6: #forge:eggs holds turtle and parrot eggs). Fried egg and dread nog keep theirs.
+		// Create echo cake base took only the vanilla egg; any egg works (TODO food/types-and-tuning #6: #forge:eggs holds
+		// turtle and parrot eggs). Fried egg and dread nog keep theirs.
 		if (global.has('create_deep_dark')) R.replaceInput({ id: 'create_deep_dark:compacting_echo_cake_base' }, i.minecraft_egg, i.eggs, e)
-		if (global.has('create_factory')) R.replaceInput({ id: 'create_factory:cake_paste' }, i.minecraft_egg, i.eggs, e)
 
 		//######################### Bread rolls ####################
 		// Sweet roll and the Create Factory rolls took only vanilla bread; any bread works (creativedelight/bread_tags.js)
@@ -30,6 +29,10 @@ ServerEvents.recipes(e => {
 		// neapolitan); Brewin' and Chewin's omelet and quiche stay in the pack's cooking.js.
 		R.createMixing(Fluid.of(f.egg_solution, 500), [i.eggs, R.createFluidTag(f.t_milk, 250)], e, 'egg_solution', 'n/a')
 		R.createMixing(Item.of(i.in_dough, 6), [i.flour, i.flour, i.flour, Fluid.of(f.egg_solution, 250)], e, 'dough_egg_solution', 'n/a')
+
+		//######################### Honeycomb #########################
+		// Melted down into 2 sugar in the heated mixer (dishes/ingredients #22)
+		R.createMixing(Item.of(i.sugar, 2), [i.honeycomb], e, 'sugar_from_honeycomb', 'heated')
 
 		//######################### Flour, dough, bread
 		// Combine wheat flours and doughs into create version
@@ -50,7 +53,7 @@ ServerEvents.recipes(e => {
 		// and its IE crusher flour recipes go (IE crushing below gives the pack's flour)
 		R.remove({ id: 'tmted:crusher/wheat_flour' }, e)
 		R.remove({ id: 'tmted:crusher/wheat_flour_from_bale' }, e)
-		R.shapeless(Item.of(i.dough, 1), [i.flour, i.water_bucket], e)
+		R.shapeless(Item.of(i.dough, 1), [i.flour, i.t_buckets_water], e)
 		if (Platform.isLoaded('immersiveengineering')) {
 			R.ieBottling(i.in_dough, f.t_water, i.flour, e, undefined, 250)
 			if (Platform.isLoaded('create_compressed')) {
@@ -78,10 +81,15 @@ ServerEvents.recipes(e => {
 
 		//######################### Waffles #########################
 		// Create Factory's Uncooked Waffle: any dough hammered (Engineer's Hammer on the cutting board, or in the grid),
-		// or pressed (baking/baked-goods #36). The cake paste press and the smoker bake stay.
+		// or pressed (baking/baked-goods #36). The smoker bake stays, the oven bakes them as well. Cake Paste is a removed item (breads-and-dough #1;
+		// CD startup create_factory/factory_items.js): its mixing and its press into the waffle go.
 		if (global.has('create_factory')) {
+			R.remove({ id: 'create_factory:cake_paste' }, e)
+			R.remove({ id: 'create_factory:uncooked_waffle' }, e)
 			R.hammering(i.uncooked_waffle, i.any_dough, e, 'uncooked_waffle')
 			R.createPressing(i.uncooked_waffle, i.any_dough, e, 'uncooked_waffle_from_dough')
+			// The oven bakes it too, on the baking sheet (food family rule R28)
+			R.ceBaking([i.uncooked_waffle], i.waffle, e, 'waffle', global.CD.food(e).ware.sheet)
 		}
 	})
 })

@@ -1,6 +1,6 @@
 # gameplay / blockrunner: implementation brief
 
-Written 2026-10-21 from [TODO](../todo/TODO.md) `# gameplay`, Sub `blockrunner`. Feature writeup:
+Written 2026-10-21 from [TODO](../todo/todo.csv) `# gameplay`, Sub `blockrunner`. Feature writeup:
 [blockrunner.md](../blockrunner.md) (test prefix `BR-`, used up to BR-52; new tests here start at BR-53, check the next
 free number before adding them). Related writeups: [alcohol.md](../alcohol.md) 3.4 / 10.16 (Brewin' blocks),
 [mob_block_tweaks.md](../mob_block_tweaks.md) (leaf piles, MT-25), [tooltips.md](../tooltips.md) (`TT-`, up to TT-30).

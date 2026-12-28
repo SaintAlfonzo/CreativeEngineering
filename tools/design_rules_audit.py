@@ -437,28 +437,26 @@ if wants('testlines'):
 		   for l in out if l.startswith('AMBIGUOUS ')]
 	report('DR-W3', 'test lines the fixer cannot read (WARNING: fix by hand or leave as prose)', amb)
 
-# DR-W6: docs directly in feature_writeup/ with no index row (features.csv `file` or a README link), and index notes
-# longer than status plus one line (features.csv `note` over 160 characters; the log goes to the writeup History).
-if wants('index'):
-	import csv
-	feats = list(csv.DictReader(open(ROOT / 'feature_writeup/status/features.csv', encoding='utf-8')))
-	listed = {f.strip() for x in feats for f in x['file'].split(',')}
+# DR-W6: docs directly in feature_writeup/ with no link in feature_writeup/README.md (its Index or Plans and
+# reference docs tables).
+def readme_links():
 	readme = (ROOT / 'feature_writeup/README.md').read_text(encoding='utf-8')
-	listed |= set(re.findall(r'\]\(([^)#]+)', readme))
+	return readme, set(re.findall(r'\]\(([^)#]+)', readme))
+
+
+if wants('index'):
+	listed = readme_links()[1]
 	hits = [(p, 0, 'no README index row') for p in FILES if re.fullmatch(r'feature_writeup/[^/]+\.md', p)
 			and p[len('feature_writeup/'):] not in listed and not p.endswith('README.md')]
-	report('DR-W6', 'docs with no README index row (add one to features.csv or the Plans and reference docs table)',
+	report('DR-W6', 'docs with no README index row (add one to the Index or the Plans and reference docs table)',
 		   hits, 'files', top=20)
-	hits = [('feature_writeup/status/features.csv', 0, f"{x['key']}: {len(x['note'])} characters") for x in feats
-			if len(x['note']) > 160]
-	report('DR-W6', 'index notes over 160 characters (status plus one line; move the log to the writeup History)', hits)
 
-# DR-W5: writeups (features.csv `file` cells) with no History section. Report only: the History audit is deferred
-# (design_rules V-50, V-51; TODO tooling/design-rules #2), the count keeps it visible.
+# DR-W5: writeups (the README Index table's File cells) with no History section. Report only: the History audit is
+# deferred (design_rules V-50, V-51; TODO tooling/design-rules #2), the count keeps it visible.
 if wants('writeuphistory'):
-	import csv
-	feats = list(csv.DictReader(open(ROOT / 'feature_writeup/status/features.csv', encoding='utf-8')))
-	docs = sorted({f.strip() for x in feats for f in x['file'].split(',') if f.strip().endswith('.md')})
+	readme = readme_links()[0]
+	index = readme.split('\n## Index', 1)[-1].split('\n## ', 1)[0]
+	docs = sorted({d for d in re.findall(r'\]\(([^)#]+\.md)', index)})
 	hits = []
 	for d in docs:
 		p = 'feature_writeup/' + d

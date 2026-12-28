@@ -1,0 +1,716 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1226h (2026-12-27): older rows brought up to the merged recipes and the drinks without hunger (S31, S38, dish-merges #2, merges/dishes #15).
+
+@@section 1
+@@title r1226h server: older rows on the merged recipes
+@@family server/data/food
+@@date 2026-12-26
+@@reviewed 2026-12-26
+@@jars creativedelight creativecommon creativedevtools
+@@prep difficulty=normal spawn-monsters=false spawn-animals=false
+
+## SQ-AL-21 | Brewin' leftovers: compost values, BlockRunner wood tier of the heating cask and ice crate, Canned Kimchi
+@group A
+@commands `/dumpcompost`; `tagsof` the two blocks and the coaster; the two Canned Kimchi recipes; `food` of the can
+@pass kimchi and pickled pickles 0.5, quiche and slice 0.85; both blocks in `blockrunner:surface/wood`, the coaster in no surface tier; Canned Kimchi takes Vintage Delight kimchi and the empty can and gives no effects (alcohol.md 10.16)
+@fails compost.json rows of brewinandchewin; surface_tags.js; creativedelight cans.js canned_kimchi (Brewin's kimchi in place of Vintage's)
+@jars creativebrewing creativedelight creativecommon creativedevtools
+@sources feature_writeup/alcohol.md feature_writeup/alcohol_part_b.md feature_writeup/composting.md feature_writeup/rustic_delight.md feature_writeup/hostile_delight.md feature_writeup/ends_delight.md
+@tier T2
+@from alcohol/brewinport #4
+@family server/data/food
+@feature alcohol
+> dumpcompost
+waitlog Dumped compost table 300
+shell python3 -I $INST/tools/scratch_query/dumpq.py compost brewinandchewin:kimchi=0.5 brewinandchewin:pickled_pickles=0.5 brewinandchewin:quiche=0.85 brewinandchewin:quiche_slice=0.85
+> cdevtest tagsof brewinandchewin:heating_cask
+> cdevtest tagsof brewinandchewin:ice_crate
+> cdevtest tagsof brewinandchewin:coaster
+> cdevtest rdetail creativedelight:shapeless/canned_kimchi
+> cdevtest food creativedelight:canned_kimchi
+expect verb=tagsof id=brewinandchewin:heating_cask block_tags=\S*blockrunner:surface/wood\b
+expect verb=tagsof id=brewinandchewin:ice_crate block_tags=\S*blockrunner:surface/wood\b
+reject verb=tagsof id=brewinandchewin:coaster .*blockrunner:surface/
+expect verb=rdetail id=creativedelight:shapeless/canned_kimchi serializer=\S+ result=creativedelight:canned_kimchi\*1 ingredients=canned_goods:empty_can(,vintagedelight:kimchi){6}/vintagedelight:salt_dust$
+reject verb=rdetail id=creativedelight:shapeless/canned_kimchi\S* .*brewinandchewin:kimchi
+expect verb=food item=creativedelight:canned_kimchi\S* food=true .*effects=-$
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-CM-20 | field salad recipes and tags
+@group A
+@commands same probe
+@pass `creativedelight:shapeless/field_salad_manual_only` exists (it takes the flowers too, merges/dishes #15), `delightful:food/field_salad` does not; tags `#creativedelight:field_salad/root` (5), `/nut` (acorn, peanut), `/green` (8) resolve
+@fails RC-160
+@jars creativecommon creativedelight
+@sources feature_writeup/food.md feature_writeup/briefs/dishes_meals.md feature_writeup/kitchen.md
+@tier T2
+@reviewed 2026-12-26
+@from batches/r1031/a1_data.qb passed
+@family server/data/food
+@feature dishes_meals food kitchen
+> cdevtest recipes field_salad
+> cdevtest tag item creativedelight:field_salad/root
+> cdevtest tag item creativedelight:field_salad/nut
+> cdevtest tag item creativedelight:field_salad/green
+expect creativedelight:shapeless/field_salad_manual_only
+reject creativedelight:shapeless/field_salad_flowers
+reject delightful:food/field_salad
+expect verb=tag kind=item tag=creativedelight:field_salad/root n=5
+expect verb=tag kind=item tag=creativedelight:field_salad/nut n=2
+expect verb=tag kind=item tag=creativedelight:field_salad/green n=8
+reject verb=\S+ .*done=0
+
+## SQ-CP-05 | Can recipes: Canned Cactus Flesh, the five raw Veggies Delight cans with their salt and vinegar versions, Vintage cans
+@group A
+@commands `/cdevtest rdetail` of each can recipe, `/cdevtest reg item` of the Vintage cans
+@pass CP-03: cactus flesh 3 + one of cactus flesh, salt, bone broth or vinegar (one recipe); CP-27: broccoli, sweet potato, turnip 5 / 3 + additive, cauliflower 2 / 1 + additive, zucchini 3 / 2 + additive; CP-31: 19 Vintage cans registered (the writeup says 16: the can list grew), kimchi fills Canned Kimchi (6, 5 + salt), pickle fills Canned Pickled Pickles (the salted cod and salmon half was dropped: both items are removed, owner 2026-12-13 O12)
+@fails `tools/gen_can_types.py` output (`kubejs_startup/<mod>/can_types.js` in the Creative Delight jar) not rebuilt; the dict keys of the inputs
+@jars creativedelight
+@sources feature_writeup/item_merges.md feature_writeup/mixed_jars.md feature_writeup/can_parity.md feature_writeup/large_meals.md feature_writeup/potions.md
+@tier T2
+@reviewed 2026-12-26
+@from CP-03 CP-27 CP-31
+@absent creativedelight:canned_ (the prefix of the CP-31 reg regex, not an id)
+@code development/creativeDelight/src/main/resources/kubejs_startup/delightful/can_types.js development/creativeDelight/src/main/resources/kubejs_startup/veggiesdelight/can_types.js development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight/can_types.js kubejs/generation_scripts/food/can_types.json
+@family server/data/food
+@feature can_parity item_merges large_meals mixed_jars potions
+pace 0.4
+> cdevtest rdetail creativedelight:shapeless/canned_cactus_flesh
+expect verb=rdetail id=creativedelight:shapeless/canned_cactus_flesh serializer=\S+ result="?creativedelight:canned_cactus_flesh\*1 ingredients=(?=(?:\S*?delightful:cactus_flesh(?![a-z_])){4})(?!(?:\S*?delightful:cactus_flesh(?![a-z_])){5})(?=\S*farmersdelight:bone_broth)(?=\S*vintagedelight:salt_dust)
+> cdevtest rdetail creativedelight:shapeless/canned_broccoli
+expect verb=rdetail id=creativedelight:shapeless/canned_broccoli serializer=\S+ result="?creativedelight:canned_broccoli\*1 ingredients=(?=(?:\S*?veggiesdelight:broccoli(?![a-z_])){5})(?!(?:\S*?veggiesdelight:broccoli(?![a-z_])){6})
+> cdevtest rdetail creativedelight:shapeless/canned_broccoli_salt
+expect verb=rdetail id=creativedelight:shapeless/canned_broccoli_salt serializer=\S+ result="?creativedelight:canned_broccoli\*1 ingredients=(?=(?:\S*?veggiesdelight:broccoli(?![a-z_])){3})(?!(?:\S*?veggiesdelight:broccoli(?![a-z_])){4})(?=\S*farmersdelight:bone_broth)(?=\S*vintagedelight:salt_dust)(?=\S*vintagedelight:vinegar)
+> cdevtest rdetail creativedelight:shapeless/canned_sweet_potato
+expect verb=rdetail id=creativedelight:shapeless/canned_sweet_potato serializer=\S+ result="?creativedelight:canned_sweet_potato\*1 ingredients=(?=(?:\S*?veggiesdelight:sweet_potato(?![a-z_])){5})(?!(?:\S*?veggiesdelight:sweet_potato(?![a-z_])){6})
+> cdevtest rdetail creativedelight:shapeless/canned_sweet_potato_salt
+expect verb=rdetail id=creativedelight:shapeless/canned_sweet_potato_salt serializer=\S+ result="?creativedelight:canned_sweet_potato\*1 ingredients=(?=(?:\S*?veggiesdelight:sweet_potato(?![a-z_])){3})(?!(?:\S*?veggiesdelight:sweet_potato(?![a-z_])){4})(?=\S*farmersdelight:bone_broth)(?=\S*vintagedelight:salt_dust)(?=\S*vintagedelight:vinegar)
+> cdevtest rdetail creativedelight:shapeless/canned_turnip
+expect verb=rdetail id=creativedelight:shapeless/canned_turnip serializer=\S+ result="?creativedelight:canned_turnip\*1 ingredients=(?=(?:\S*?veggiesdelight:turnip(?![a-z_])){5})(?!(?:\S*?veggiesdelight:turnip(?![a-z_])){6})
+> cdevtest rdetail creativedelight:shapeless/canned_turnip_salt
+expect verb=rdetail id=creativedelight:shapeless/canned_turnip_salt serializer=\S+ result="?creativedelight:canned_turnip\*1 ingredients=(?=(?:\S*?veggiesdelight:turnip(?![a-z_])){3})(?!(?:\S*?veggiesdelight:turnip(?![a-z_])){4})(?=\S*farmersdelight:bone_broth)(?=\S*vintagedelight:salt_dust)(?=\S*vintagedelight:vinegar)
+> cdevtest rdetail creativedelight:shapeless/canned_cauliflower
+expect verb=rdetail id=creativedelight:shapeless/canned_cauliflower serializer=\S+ result="?creativedelight:canned_cauliflower\*1 ingredients=(?=(?:\S*?veggiesdelight:cauliflower(?![a-z_])){2})(?!(?:\S*?veggiesdelight:cauliflower(?![a-z_])){3})
+> cdevtest rdetail creativedelight:shapeless/canned_zucchini
+expect verb=rdetail id=creativedelight:shapeless/canned_zucchini serializer=\S+ result="?creativedelight:canned_zucchini\*1 ingredients=(?=(?:\S*?veggiesdelight:zucchini(?![a-z_])){3})(?!(?:\S*?veggiesdelight:zucchini(?![a-z_])){4})
+# CP-31
+> cdevtest reg item ^creativedelight:canned_(cheese_pasta|cheese_pizza|cheese_slice|cucumber|cucumber_salad|ghost_pepper|ghostly_chili|kimchi|meat_pizza|oatmeal|oatmeal_cookie|pad_thai|pickle_soup|pickled_beetroot|pickled_onion|pickled_pepper|pickled_pickles|roasted_peanut|surstromming)$
+expect verb=reg kind=item regex=\S+ n=19\b
+> cdevtest rdetail creativedelight:shapeless/canned_kimchi
+expect verb=rdetail id=creativedelight:shapeless/canned_kimchi serializer=\S+ result="?creativedelight:canned_kimchi\*1 ingredients=(?=(?:\S*?vintagedelight:kimchi(?![a-z_])){6})
+> cdevtest makes creativedelight:canned_pickled_pickles
+expect verb=makes id=\S+ result=creativedelight:canned_pickled_pickles\*1
+> cdevtest rdetail creativedelight:shapeless/canned_pickled_pickles
+expect verb=rdetail id=creativedelight:shapeless/canned_pickled_pickles .*ingredients=\S*vintagedelight:pickle
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
+
+## SQ-DRK-03 | tea recipes: Kettle on the juice fluid, heated mixing
+@group A
+@commands Same probe for teas
+@pass Kettle: 9 new teas + hawberry, mango, mangosteen, peach, lychee cherry (spore blossom), dandelion (dandelion) each on its juice fluid with `#farmersrespite:tea_leaves`; azalea and lavender on green tea; sea pickle tea once, on either juice; chorus tea on chorus juice with ender eye; `creativedelight:createmixing/<tea>` heated for each: juice 250 mB + 2 tea leaves + extra + sugar-like -> 250 mB; azalea and sea pickle mix into a bottle
+@fails NCH `_checkFluid` warning: a Fruits Delight fluid id differs
+@jars creativedelight
+@sources feature_writeup/creative_delight_drinks.md
+@tier T2
+@reviewed 2026-12-26
+@from batches/r1102b/s5_A.qb
+@family server/data/food
+@feature creative_delight_drinks
+> cdevtest recipes creativedelight:farmersrespitebrewing/kiwi_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:farmersrespitebrewing/kiwi_tea result=
+> cdevtest recipes creativedelight:createmixing/kiwi_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:createmixing/kiwi_tea result=
+> cdevtest recipes creativedelight:farmersrespitebrewing/turnip_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:farmersrespitebrewing/turnip_tea result=
+> cdevtest recipes creativedelight:createmixing/turnip_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:createmixing/turnip_tea result=
+> cdevtest recipes creativedelight:farmersrespitebrewing/bayberry_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:farmersrespitebrewing/bayberry_tea result=
+> cdevtest recipes creativedelight:createmixing/bayberry_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:createmixing/bayberry_tea result=
+> cdevtest recipes creativedelight:farmersrespitebrewing/hamimelon_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:farmersrespitebrewing/hamimelon_tea result=
+> cdevtest recipes creativedelight:createmixing/hamimelon_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:createmixing/hamimelon_tea result=
+> cdevtest recipes creativedelight:farmersrespitebrewing/carrot_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:farmersrespitebrewing/carrot_tea result=
+> cdevtest recipes creativedelight:createmixing/carrot_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:createmixing/carrot_tea result=
+> cdevtest recipes creativedelight:farmersrespitebrewing/lemon_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:farmersrespitebrewing/lemon_tea result=
+> cdevtest recipes creativedelight:createmixing/lemon_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:createmixing/lemon_tea result=
+> cdevtest recipes creativedelight:farmersrespitebrewing/melon_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:farmersrespitebrewing/melon_tea result=
+> cdevtest recipes creativedelight:createmixing/melon_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:createmixing/melon_tea result=
+> cdevtest recipes creativedelight:farmersrespitebrewing/orange_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:farmersrespitebrewing/orange_tea result=
+> cdevtest recipes creativedelight:createmixing/orange_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:createmixing/orange_tea result=
+> cdevtest recipes creativedelight:farmersrespitebrewing/pear_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:farmersrespitebrewing/pear_tea result=
+> cdevtest recipes creativedelight:createmixing/pear_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:createmixing/pear_tea result=
+> cdevtest recipes creativedelight:farmersrespitebrewing/hawberry_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:farmersrespitebrewing/hawberry_tea result=
+> cdevtest recipes creativedelight:createmixing/hawberry_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:createmixing/hawberry_tea result=
+> cdevtest recipes creativedelight:farmersrespitebrewing/mango_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:farmersrespitebrewing/mango_tea result=
+> cdevtest recipes creativedelight:createmixing/mango_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:createmixing/mango_tea result=
+> cdevtest recipes creativedelight:farmersrespitebrewing/mangosteen_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:farmersrespitebrewing/mangosteen_tea result=
+> cdevtest recipes creativedelight:createmixing/mangosteen_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:createmixing/mangosteen_tea result=
+> cdevtest recipes creativedelight:farmersrespitebrewing/peach_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:farmersrespitebrewing/peach_tea result=
+> cdevtest recipes creativedelight:createmixing/peach_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:createmixing/peach_tea result=
+> cdevtest recipes creativedelight:farmersrespitebrewing/lychee_cherry_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:farmersrespitebrewing/lychee_cherry_tea result=
+> cdevtest recipes creativedelight:createmixing/lychee_cherry_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:createmixing/lychee_cherry_tea result=
+> cdevtest recipes creativedelight:farmersrespitebrewing/dandelion_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:farmersrespitebrewing/dandelion_tea result=
+> cdevtest recipes creativedelight:createmixing/dandelion_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:createmixing/dandelion_tea result=
+> cdevtest recipes creativedelight:farmersrespitebrewing/azalea_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:farmersrespitebrewing/azalea_tea result=
+> cdevtest recipes creativedelight:createmixing/azalea_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:createmixing/azalea_tea result=
+> cdevtest recipes creativedelight:farmersrespitebrewing/lavender_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:farmersrespitebrewing/lavender_tea result=
+> cdevtest recipes creativedelight:createmixing/lavender_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:createmixing/lavender_tea result=
+> cdevtest recipes creativedelight:farmersrespitebrewing/chorus_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:farmersrespitebrewing/chorus_tea result=
+> cdevtest recipes creativedelight:createmixing/chorus_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:createmixing/chorus_tea result=
+> cdevtest recipes creativedelight:farmersrespitebrewing/sea_pickle_tea
+expect \[cdevtest\] verb=recipes id=creativedelight:farmersrespitebrewing/sea_pickle_tea result=
+> cdevtest recipes creativedelight:createmixing/sea_pickle_tea_on_sea_grape
+expect \[cdevtest\] verb=recipes id=creativedelight:createmixing/sea_pickle_tea_on_sea_grape result=
+> cdevtest recipes creativedelight:createmixing/sea_pickle_tea_on_pickerelweed
+expect \[cdevtest\] verb=recipes id=creativedelight:createmixing/sea_pickle_tea_on_pickerelweed result=
+> cdevtest rdetail creativedelight:createmixing/kiwi_tea
+waitlog \[cdevtest\] verb=rdetail text= 30
+> cdevtest rdetail creativedelight:farmersrespitebrewing/chorus_tea
+sleep 2
+kjsreject \[NCH\].*_checkFluid
+reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player)|\[cdevtest\] .*(done=0|error=))
+look rdetail: mixing = juice 250 mB + 2 tea leaves + extra + sugar-like; chorus Kettle on chorus juice with an ender eye
+
+## SQ-DRK-11 | drinking: Haste 30 s, blue adds Night Vision 20 s, pink adds Jump Boost 20 s; bottle back; stacks to 32
+@group A
+@commands `/cdevtest item` and `/cdevtest food` on the three; bot `drk11` drinks each (`pbot useitem drk11 main 40`), `/cdevtest player drk11` after each, `/effect clear` between
+@pass `max_stack=32` for each; food 0 hunger, always edible (S31); after the three drinks the bot's inventory holds `minecraft:glass_bottle*3` (the drink item handler gives the bottle with `player.give`, so it lands in the inventory, not the emptied main hand); lemonade: Haste I about 600 ticks; blue: Haste and Night Vision I about 400 ticks; pink: Haste and Jump Boost I about 400 ticks
+@fails CD startup `creativedelight/drinks.js` effects (R7, D5); stack size from `gen_stack_sizes.py` / the item builder; the bottle remainder in the drink builder
+@jars creativecommon creativedelight
+@sources feature_writeup/creative_delight_drinks.md kubejs/data/creativedelight/kubejs/creativedelight/drinks.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/drinks.js
+@tier T2
+@absent creativedelight:lemonade creativedelight:blue_lemonade creativedelight:pink_lemonade (registered 2026-11-21, after the last /dumpall)
+@family server/player/food
+@feature creative_delight_drinks
+> forceload add 5280 5200 5295 5215
+> cdevtest item creativedelight:lemonade
+expect verb=item item=creativedelight:lemonade .*max_stack=32\b
+> cdevtest item creativedelight:blue_lemonade
+expect verb=item item=creativedelight:blue_lemonade .*max_stack=32\b
+> cdevtest item creativedelight:pink_lemonade
+expect verb=item item=creativedelight:pink_lemonade .*max_stack=32\b
+> cdevtest food creativedelight:lemonade
+expect verb=food item=creativedelight:lemonade\S* food=true nutrition=0 .*always=true
+> pbot spawn drk11 5290.5 -60 5210.5 minecraft:overworld survival
+sleep 2
+> pbot hunger drk11 10
+> effect clear drk11
+> pbot hold drk11 creativedelight:lemonade 1
+> pbot useitem drk11 main 40
+waitlog verb=pbot.useitem bot=drk11 end=finish item=creativedelight:lemonade 30
+> cdevtest player drk11
+expect verb=player name=drk11 .*effects=\S*minecraft:haste:0:(5[6-9]\d|600)\b
+> effect clear drk11
+> pbot hold drk11 creativedelight:blue_lemonade 1
+> pbot useitem drk11 main 40
+waitlog verb=pbot.useitem bot=drk11 end=finish item=creativedelight:blue_lemonade 30
+> cdevtest player drk11
+expect verb=player name=drk11 .*effects=\S*minecraft:night_vision:0:(3[6-9]\d|400)\b
+> effect clear drk11
+> pbot hold drk11 creativedelight:pink_lemonade 1
+> pbot useitem drk11 main 40
+waitlog verb=pbot.useitem bot=drk11 end=finish item=creativedelight:pink_lemonade 30
+> cdevtest player drk11
+expect verb=player name=drk11 .*effects=\S*minecraft:jump_boost:0:(3[6-9]\d|400)\b
+count verb=player name=drk11 .*effects=\S*minecraft:haste:0:(5[6-9]\d|600)\b >= 3
+> pbot inv drk11 get
+waitlog verb=pbot\.inv bot=drk11 filled= 20
+expect verb=pbot\.inv bot=drk11 slot=\d+ item=minecraft:glass_bottle\*3\b
+> pbot remove drk11
+reject \[cdevtest\] .*done=0
+
+## SQ-RE-46 | milk recipes take any milk: heated coffee mixing, Kettle once per milk, wooden buckets in milk recipes, no Golden Milk Bucket recipe
+@group A
+@commands `/cdevtest rdetail creativedelight:createmixing/milk_coffee`; `rdetail` the three hot cocoa Kettle ids (`farmersrespitebrewing/hot_cocoa`, `_goat_milk`, `_nut_milk`); `/cdevtest uses creativedelight:wooden_milk_bucket`, the same for the wooden goat milk bucket; `/cdevtest uses minecraft:milk_bucket`; `rdetail hostiledelight:mbutterrecp`
+@pass milk coffee is a heated `create:mixing` taking `#forge:milk`; one `farmersrespite:brewing` hot cocoa recipe for any milk; the wooden milk buckets are used by Farmer's Delight cooking recipes, Hostile Delight's magical butter and Canned Powdered Milk; no recipe uses either milk bucket to make a Golden Milk Bucket (the golden and gilded Milk Bucket were removed 2026-11-22, owner; changelog "Removed: Golden and gilded Honey Bottle and Milk Bucket")
+@fails `drinks.js` `milk()` (`R.createFluidTag(f.t_milk, 250)`); `kettle.js` MILKS base list (NCH `frBrewing` base array); `milk.js` `replaceInput` list; the Canned Powdered Milk row in `tools/gen_can_types.py` (rerun the generator); a `golden_milk_bucket` recipe: a leftover of the removed golden milk set (Creative Delight golden member `GoldenItems`, golden.js)
+@jars creativecommon creativedelight
+@sources feature_writeup/creative_delight_drinks.md kubejs/data/creativedelight/kubejs/creativedelight/milk.js kubejs/data/creativedelight/kubejs/creativedelight/drinks.js kubejs/data/creativedelight/kubejs/farmersrespite/kettle.js
+@tier T2
+@reviewed 2026-12-26
+@absent creativedelight:wooden_goat_milk_bucket (registered by the Creative Delight jar of 2026-11-21, after the last /dumpall); hostiledelight:mbutterrecp (a recipe id)
+@family server/data/food
+@feature creative_delight_drinks
+> cdevtest rdetail creativedelight:createmixing/milk_coffee
+expect verb=rdetail id=creativedelight:createmixing/milk_coffee serializer=create:mixing
+> cdevtest rdetail creativedelight:farmersrespitebrewing/hot_cocoa
+expect verb=rdetail id=creativedelight:farmersrespitebrewing/hot_cocoa serializer=farmersrespite:brewing result=farmersdelight:hot_cocoa\*1
+> cdevtest uses creativedelight:wooden_milk_bucket
+# 2026-11-26 (r1126q writer-5): the uses lines read `id=X alone=false serializer=Y` (r1124nwr: 150 farmersdelight:cooking lines, none matched the old pattern)
+expect verb=uses id=\S+ alone=\S+ serializer=farmersdelight:cooking
+expect verb=uses id=hostiledelight:mbutterrecp\b
+expect verb=uses id=\S*canned_powdered_milk\b
+reject verb=uses id=\S*golden_milk_bucket
+> cdevtest uses creativedelight:wooden_goat_milk_bucket
+expect verb=uses id=\S*canned_powdered_milk\b
+> cdevtest uses minecraft:milk_bucket
+reject verb=uses id=\S*golden_milk_bucket
+> cdevtest rdetail hostiledelight:mbutterrecp
+reject \[cdevtest\] .*done=0
+look milk_coffee's part=fields (or the ingredients) names the `forge:milk` fluid tag and the heat requirement `heated`; the one hot cocoa recipe replaces the goat milk and nut milk copies
+
+## SQ-RSP-02 | Kettle recipes: 86 farmersrespite:brewing, CD ids, no needwater
+@feature farmers_respite
+@group A
+@commands `/kubejs dump_recipes` or grep the recipe dump for type `farmersrespite:brewing`; count, and grep the JSON for `needwater`
+@pass 86 recipes since 2026-12-26 (8 milk copies and 1 sea pickle copy merged); before that 95 (the 84 of the 2026-11-19 dump plus 11 from 2026-11-21: goat and nut milk copies of hot cocoa, builders tea from leaves, matcha latte and chorus fruit milk tea, and lemonade, blue and pink lemonade), all `creativedelight:farmersrespitebrewing/` ids, no `needwater` key, no `farmersrespite:brewing/` id left
+@fails a mod id still listed: its recipe id changed, fix the `kettle()` row
+@jars creativecommon creativedelight
+@from batches/r1102b/s2_A.qb
+@reviewed 2026-12-26
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/campfire development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersrespite development/creativeDelight/src/main/resources/kubejs_startup/farmersrespite kubejs/data/creativedelight/kubejs/farmersrespite kubejs/startup_scripts/removed
+> cdevtest rdetail farmersrespitebrewing/
+> cdevtest rdetail farmersrespite:brewing/
+> cdevtest rdetail gamblers_tea
+expect verb=rdetail text=farmersrespitebrewing/ n=86\b
+expect verb=rdetail text=farmersrespite:brewing/ n=0\b
+look the count is 86, was 95 (84 in kubejs/exported/recipes/recipe_types.json, 2026-11-19, plus the 8 milk copies and 3 lemonades of farmersrespite/kettle.js, 2026-11-21; n= on the end line counts every match, shown= is capped); all creativedelight:farmersrespitebrewing/, gambler's tea included (ids follow the owning mod); needwater is checked by the brews working in SQ-RSP-05/06/15
+> cdevtest recipes farmersrespitebrewing/
+expect verb=recipes text=farmersrespitebrewing/ n=86\b
+
+## SQ-VTDA-11 | one kimchi, one nut butter: no recipe makes or takes the removed items; the new ones exist
+@group A
+@commands Recipe dump
+@pass No recipe makes or takes Brewin' kimchi, nut butter, nut dough or the nut mash bottle; one pickling kimchi recipe (4 cabbage leaves, salt, any pickleable -> 4), `nut_mash_jar`, `quiche_{meat,fungus,greens}`, `zucchini_quiche` exist
+@fails `vintagedelight/recipes.js`, `brewinandchewin/recipes.js`, `delightful/recipes.js`; TODO `merges/dishes #7`, `#8`, `#9`
+@jars creativecommon creativedelight
+@tier T2
+@reviewed 2026-12-26
+@from batches/r1103/sA_2.qb
+@code development/creativeDelight/members/delightful development/creativeDelight/members/vintage/src/main development/creativeDelight/src/main/resources/kubejs_startup/brewinandchewin development/creativeDelight/src/main/resources/kubejs_startup/delightful development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/data/creativedelight/kubejs/brewinandchewin kubejs/data/creativedelight/kubejs/delightful kubejs/data/creativedelight/kubejs/vintagedelight
+@family server/data/food
+@feature vintage_delight
+> cdevtest makes brewinandchewin:kimchi
+> cdevtest uses brewinandchewin:kimchi
+> cdevtest makes delightful:nut_butter_bottle
+> cdevtest uses delightful:nut_butter_bottle
+> cdevtest makes delightful:nut_dough
+> cdevtest uses delightful:nut_dough
+> cdevtest makes vintagedelight:nut_mash_bottle
+> cdevtest uses vintagedelight:nut_mash_bottle
+> cdevtest recipes kimchi_from_ max=500
+> cdevtest rdetail creativedelight:pickling/kimchi
+> cdevtest recipes nut_mash_jar max=500
+> cdevtest recipes quiche_meat max=500
+> cdevtest recipes quiche_fungus max=500
+> cdevtest recipes quiche_greens max=500
+> cdevtest recipes zucchini_quiche max=500
+expect verb=makes item=brewinandchewin:kimchi n=0
+expect verb=uses item=brewinandchewin:kimchi alone=0 shared=\d+
+expect verb=makes item=delightful:nut_butter_bottle n=0
+expect verb=uses item=delightful:nut_butter_bottle alone=0 shared=\d+
+expect verb=makes item=delightful:nut_dough n=0
+expect verb=uses item=delightful:nut_dough alone=0 shared=\d+
+expect verb=makes item=vintagedelight:nut_mash_bottle n=0
+expect verb=uses item=vintagedelight:nut_mash_bottle alone=0 shared=\d+
+# kept (vintagedelight/recipes.js; 2026-11-19 recipe dump n=7)
+# r1130w2 (2026-11-30): shared=2 per item = the two catch-all any-food recipes (biomancy:digesting/nutrient_paste_from_digesting_*_food, solraspberrypie:diet_log), not takers; a real taker prints alone=true
+reject verb=uses id=\S+ alone=true
+expect verb=rdetail id=\S*kimchi serializer=\S+ result=vintagedelight:kimchi\*4 .*cabbage_leaf
+expect verb=recipes text=kimchi_from_ n=0\b
+expect verb=recipes text=nut_mash_jar n=[1-9]
+expect verb=recipes text=quiche_meat n=[1-9]
+expect verb=recipes text=quiche_fungus n=[1-9]
+expect verb=recipes text=quiche_greens n=[1-9]
+expect verb=recipes text=zucchini_quiche n=[1-9]
+reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
+
+## SQ-RSP-18 | Kettle: a glass bottle in an ingredient slot moves to a leftover slot and the brew still plates; 2 leaves take 30 s for one Black Tea
+@feature farmers_respite
+@family server/blocks/food
+@group A
+@commands water kettles written with bottles in slot 0, and with 2 black tea leaves + a plating bottle; reads at about 27 s and 35 s of game time (kettleBrewTicks 600)
+@pass RSP-05: no glass bottle left in slot 0, the tea plates from slot 3; RSP-17: `BrewTimeTotal` 600 (`creativedelight-common.toml` kettleBrewTicks), no tea after about 540 ticks, one Black Tea by about 700 ticks, `water_level=3`
+@fails heat from the campfire (`cdevtest state` line) or the recipe match (whole NBT); KettleTankMixin (ingredient slot filter, brew time) or kettle.js plain tea on water
+@reviewed 2026-12-26
+@from RSP-05 RSP-17
+pace 0.3
+> forceload add 11160 11064 11191 11095
+sleep 1
+> fill 11160 -61 11064 11191 -61 11095 minecraft:stone
+> setblock 11166 -60 11070 minecraft:campfire[lit=true]
+> setblock 11166 -59 11070 farmersrespite:kettle[water_level=4]
+> setblock 11172 -60 11070 minecraft:campfire[lit=true]
+> setblock 11172 -59 11070 farmersrespite:kettle[water_level=4]
+# RSP-05 bottles in slot 0 next to a brew
+> data merge block 11166 -59 11070 {Inventory:{Size:5,Items:[{Slot:0,id:"minecraft:glass_bottle",Count:3b},{Slot:1,id:"farmersrespite:black_tea_leaves",Count:1b},{Slot:3,id:"minecraft:glass_bottle",Count:1b}]}}
+# RSP-17 timing
+> data merge block 11172 -59 11070 {Inventory:{Size:5,Items:[{Slot:0,id:"farmersrespite:black_tea_leaves",Count:1b},{Slot:1,id:"farmersrespite:black_tea_leaves",Count:1b},{Slot:3,id:"minecraft:glass_bottle",Count:1b}]}}
+sleep 1
+# the bottles have left slot 0: a hopper puts the second leaf there (an NBT write would skip the recipe check)
+> setblock 11166 -58 11070 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"farmersrespite:black_tea_leaves",Count:1b}]}
+> cdevtest state 11172 -60 11070
+> data get block 11172 -59 11070
+> data get block 11172 -59 11070 BrewTimeTotal
+expect has the following block data: 600$
+sleep 25
+> execute if block 11172 -59 11070 farmersrespite:kettle[water_level=4] run say S1RSP RSP17NOTYET
+expect \] S1RSP RSP17NOTYET$
+sleep 8
+> data get block 11172 -59 11070 Inventory
+expect 11172, -59, 11070 has the following block data: .*farmersrespite:black_tea"
+> execute if block 11172 -59 11070 farmersrespite:kettle[water_level=3] run say S1RSP RSP17LEVEL3
+expect \] S1RSP RSP17LEVEL3$
+> data get block 11166 -59 11070 Inventory
+expect 11166, -59, 11070 has the following block data: .*farmersrespite:black_tea"
+reject 11166, -59, 11070 has the following block data: .*\{Slot: 0b?, id: "minecraft:glass_bottle"
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)
+
+## SQ-RSP-22 | Kettle saved at water level 3 with no tank data loads unchanged and brews
+@feature farmers_respite
+@family server/jarsets/food
+@group A
+@commands a kettle placed as `water_level=3` with no tank NBT (as a 2.0 world saved it) on a campfire, restart, then 2 black tea leaves and a bottle
+@pass RSP-16: after the restart `water_level=3`; a Black Tea plates within 640 ticks (30 s brew) and the level drops to 2
+@fails heat from the campfire (`cdevtest state` line) or the recipe match (whole NBT); KettleTankMixin reading an old kettle with no tank NBT
+@reviewed 2026-12-26
+@from RSP-16
+pace 0.5
+> forceload add 11160 11160 11191 11191
+sleep 1
+> fill 11160 -61 11160 11191 -61 11191 minecraft:stone
+> setblock 11166 -60 11166 minecraft:campfire[lit=true]
+> setblock 11166 -59 11166 farmersrespite:kettle[water_level=3]
+> save-all flush
+waitlog Saved the game 120
+restart 600
+> forceload add 11160 11160 11191 11191
+sleep 10
+> execute if block 11166 -59 11166 farmersrespite:kettle[water_level=3] run say S1RSP RSP16KEPT
+waitlog \] S1RSP RSP16KEPT$ 20
+> data merge block 11166 -59 11166 {Inventory:{Size:5,Items:[{Slot:0,id:"farmersrespite:black_tea_leaves",Count:1b},{Slot:1,id:"farmersrespite:black_tea_leaves",Count:1b},{Slot:3,id:"minecraft:glass_bottle",Count:1b}]}}
+sleep 32
+> cdevtest state 11166 -60 11166
+> data get block 11166 -59 11166
+> data get block 11166 -59 11166 Inventory
+waitlog 11166, -59, 11166 has the following block data: .*farmersrespite:black_tea" 20
+> execute if block 11166 -59 11166 farmersrespite:kettle[water_level=2] run say S1RSP RSP16BREWED
+waitlog \] S1RSP RSP16BREWED$ 20
+reject Unknown or incomplete command|Incorrect argument for command
+
+## SQ-CDB-10 | 
+@group A
+@commands JEI: mhadjeb, potato noodle (RC-132, RC-133)
+@pass No mhadjeb or uncooked mhadjeb; Gnocchi and Creamy Gnocchi names; knife on either potato dough gives 2 gnocchi (one recipe); Creamy Gnocchi takes milk, 2 gnocchi, onion / garlic / pickled onion
+@jars creativecommon creativedelight
+@tier T2
+@reviewed 2026-12-27
+@family server/data/food
+@feature creative_delight
+> cdevtest makes veggiesdelight:mhadjeb
+> cdevtest makes veggiesdelight:uncooked_mhadjeb
+> cdevtest rdetail gnocchi
+expect verb=makes item=veggiesdelight:mhadjeb n=0\b
+expect verb=makes item=veggiesdelight:uncooked_mhadjeb n=0\b
+# r1120lr batch fault: Gnocchi is a name only, the item id is veggiesdelight:potato_noodle (recipe creativedelight:farmersdelightcutting/gnocchi_from_sweet_potato_dough)
+expect verb=rdetail id=\S*gnocchi\S* serializer=farmersdelight:cutting result=veggiesdelight:potato_noodle\*2\b ingredients=creativedelight:potato_dough/veggiesdelight:sweet_potato_dough
+reject \[cdevtest\] .*done=0
+look Creamy Gnocchi's ingredients: milk, 2 gnocchi, onion / garlic / pickled onion; names and JEI hiding are client
+
+## SQ-MG-57 | Vintage beach salt patch lays Salt Layers on raw rock salt, which stays beside water
+@group A
+@commands a 15 x 15 sand pad with a water strip on one side; `/place feature vintagedelight:patch_salt` at its center; `/cdevtest count` the patch blocks; random ticks on the pad (60, `nofluids`); count again
+@pass MG-34: Salt Layers (`vintagedelight:salt`) and rock salt blocks (`salt:raw_rock_salt_block`) placed, no Salt Block (`salt:salt_block`, `vintagedelight:salt_block`); the raw rock salt count is the same after the random ticks
+@fails the state swap `vintagedelight:salt_block` -> `salt:raw_rock_salt_block` (`tools/gen_soil_compat.py` STATE_SWAPS; its override of `patch_salt` is not in `kubejs/data/vintagedelight/` now, so the member jar's own feature may be the one that runs); Salt member `Dissolving` rock salt exemption
+@jars creativedelight
+@sources feature_writeup/item_merges.md feature_writeup/mixed_jars.md feature_writeup/can_parity.md feature_writeup/large_meals.md feature_writeup/potions.md
+@tier T2
+@reviewed 2026-12-27
+@from MG-34
+@code tools/gen_soil_compat.py development/creativeDelight/members/vintage/src/main/resources/data/vintagedelight/worldgen/configured_feature/patch_salt.json development/creativeDelight/members/salt/src/main/java/io/github/mortuusars/salt/Dissolving.java
+@family server/blocks/food
+@feature can_parity item_merges large_meals mixed_jars potions
+pace 0.5
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 58128 52000 58159 52031
+sleep 2
+> fill 58128 -60 52000 58159 -50 52031 minecraft:air
+> fill 58128 -61 52000 58159 -61 52031 minecraft:grass_block
+> fill 58136 -62 52008 58150 -61 52022 minecraft:sand
+> fill 58136 -61 52008 58136 -61 52022 minecraft:water
+> place feature vintagedelight:patch_salt 58143 -60 52015
+expect (Placed "?vintagedelight:patch_salt|Failed to place feature)
+> cdevtest count 58136 -62 52008 58150 -58 52022 vintagedelight:salt
+expect verb=count block=vintagedelight:salt n=[1-9]
+> cdevtest count 58136 -62 52008 58150 -58 52022 salt:raw_rock_salt_block
+capture RS verb=count block=salt:raw_rock_salt_block n=(\d+)
+expect verb=count block=salt:raw_rock_salt_block n=[1-9]
+> cdevtest count 58136 -62 52008 58150 -58 52022 salt:salt_block
+expect verb=count block=salt:salt_block n=0\b
+> cdevtest count 58136 -62 52008 58150 -58 52022 vintagedelight:salt_block
+expect verb=count block=vintagedelight:salt_block n=0\b
+> cdevtest randomtick 58137 -62 52008 58150 -61 52022 60 nofluids
+> cdevtest count 58136 -62 52008 58150 -58 52022 salt:raw_rock_salt_block
+# rock salt set by a feature stays the natural block (seasoning #31, salt.md 8.1); only hand placed ones are licks
+waitlog verb=count block=salt:raw_rock_salt_block n={RS}\b 20
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|feature)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+look "Failed to place feature" or 0 layers: the patch needs sand under air at its tries; rerun the place once at another pad spot before calling it a FAIL
+
+## CSW-84 | Machine heat: running IE coke oven 75, blast furnace and alloy smelter 82.5, arc furnace 90, none of them idle; a running vortex tube by its further side; a heat sink at ambient nothing; lit cooking blocks 75
+@group A
+@commands `/cdevtest multiblock` forms the four Immersive Engineering machines from the mod's own templates; `/cdevtest heat` 1 block beside each, idle; `mbfill` loads coal, iron and coke, copper and nickel, iron with coke dust and electrodes and power; heat again. A PneumaticCraft vortex tube under a creative compressor (4.5 bar), a heat sink alone; a lit Creative Delight oven, Quark deepslate furnace and keypad furnace
+@pass CSW-84, read from `sources=` (each heat or cold source in reach as temperature@weight): idle n=0 at all four machines; running: only 75 at the coke oven, only 82.5 at the blast furnace and the alloy smelter, only 90 at the arc furnace, and the reading there (`at`) above the surroundings (`world`); vortex tube n=1 after 20 s, none before the air; heat sink n=0; each lit block 75. LOOK: the vortex tube's source is the side further from ambient (0 to 25 or 75 to 100)
+@fails MachineHeat (listed, pneumatic), HeatConfig.defaultBlocks / defaultMachines, [temperature.sources] machineHeat, pneumaticMinDelta (temperature #91); running=false on the arc furnace line or a coke oven without `active=true`: the machine did not start (batch: slots, power), not the heat
+@jars creativeatmosphere creativebrewing creativedevtools
+@sources feature_writeup/cold_sweat.md
+@tier T2
+@from CSW-84
+@family server/blocks/tech
+@feature cold_sweat
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear 1000000
+> time set noon
+> season set MID_SPRING
+> forceload add 232448 36032 232543 36063
+sleep 3
+> fill 232448 -61 36032 232543 -61 36063 minecraft:stone
+> fill 232448 -60 36032 232543 -54 36063 minecraft:air
+# lowest corners: coke oven 3 x 3 x 3, blast furnace 3 x 3 x 3, alloy smelter 2 x 2 x 2, arc furnace 5 x 5 x 5
+> cdevtest multiblock coke_oven 232452 -60 36040
+> cdevtest multiblock blast_furnace 232468 -60 36040
+> cdevtest multiblock alloy_smelter 232484 -60 36040
+> cdevtest multiblock arcfurnace 232500 -60 36040
+count verb=multiblock name=\S+ formed=true >= 4
+sleep 1
+> cdevtest heat 232451 -59 36041
+> cdevtest heat 232467 -59 36041
+> cdevtest heat 232483 -60 36040
+> cdevtest heat 232499 -58 36042
+expect verb=heat pos=232451,-59,36041 .*n=0 sources=-
+expect verb=heat pos=232467,-59,36041 .*n=0 sources=-
+expect verb=heat pos=232483,-60,36040 .*n=0 sources=-
+expect verb=heat pos=232499,-58,36042 .*n=0 sources=-
+> say CSW84 RUNNING
+> cdevtest mbfill 232453 -59 36041 slot0=minecraft:coal*16
+> cdevtest mbfill 232469 -59 36041 slot0=minecraft:iron_ingot*16 slot1=immersiveengineering:coal_coke*16
+> cdevtest mbfill 232484 -60 36040 slot0=minecraft:copper_ingot*16 slot1=immersiveengineering:ingot_nickel*16 slot2=minecraft:coal*16
+> cdevtest mbfill 232502 -60 36042 slot0=minecraft:iron_ingot*8 slot12=immersiveengineering:dust_coke*8 slot23=immersiveengineering:graphite_electrode slot24=immersiveengineering:graphite_electrode slot25=immersiveengineering:graphite_electrode energy=64000
+sleep 2
+> cdevtest state 232453 -59 36041
+> cdevtest state 232469 -59 36041
+> cdevtest state 232484 -60 36040
+> cdevtest mbfill 232502 -60 36042 energy=64000
+> cdevtest heat 232451 -59 36041
+> cdevtest heat 232467 -59 36041
+> cdevtest heat 232483 -60 36040
+> cdevtest heat 232499 -58 36042
+expect (?P<SETUP_coke_oven_active>verb=state pos=232453,-59,36041 state="immersiveengineering:coke_oven\[[^"]*active.true)
+expect (?P<SETUP_blast_furnace_active>verb=state pos=232469,-59,36041 state="immersiveengineering:blast_furnace\[[^"]*active.true)
+expect (?P<SETUP_alloy_smelter_active>verb=state pos=232484,-60,36040 state="immersiveengineering:alloy_smelter\[[^"]*active.true)
+expect (?P<SETUP_arc_furnace_running>verb=mbfill master=\S+ type=immersiveengineering:arcfurnace_master running=true )
+expect verb=heat pos=232451,-59,36041 .*n=[1-9]\d* sources=75@[\d.]+w?(?:,75@[\d.]+w?)*(?=\s|$)
+expect verb=heat pos=232467,-59,36041 .*n=[1-9]\d* sources=82\.5@[\d.]+w?(?:,82\.5@[\d.]+w?)*(?=\s|$)
+expect verb=heat pos=232483,-60,36040 .*n=[1-9]\d* sources=82\.5@[\d.]+w?(?:,82\.5@[\d.]+w?)*(?=\s|$)
+expect verb=heat pos=232499,-58,36042 .*n=1 sources=90@[\d.]+w?(?=\s|$)
+# PneumaticCraft: the tube faces north, its air side is any but north and south
+> setblock 232516 -60 36040 pneumaticcraft:vortex_tube[facing=north]
+> setblock 232528 -60 36040 pneumaticcraft:heat_sink[facing=down]
+sleep 2
+> cdevtest heat 232515 -60 36040
+expect verb=heat pos=232515,-60,36040 .*n=0 sources=-
+> setblock 232516 -59 36040 pneumaticcraft:creative_compressor{setpoint:4.5f}
+sleep 20
+> cdevtest be 232516 -60 36040
+> cdevtest heat 232515 -60 36040
+> cdevtest heat 232529 -60 36040
+expect verb=heat pos=232515,-60,36040 .*n=1 sources=(?:[01]?\d|2[0-4]|7[5-9]|[89]\d|100)(?:\.\d+)?@[\d.]+w?(?=\s|$)
+expect verb=heat pos=232529,-60,36040 .*n=0 sources=-
+look the vortex tube's `sources=` value against its NBT (`coldHeat` and the hot side): the side further from ambient counts
+# lit cooking blocks, read at once: an oven without fuel may go out on its next tick
+pace 0
+repeat 6
+> setblock 232452 -60 36058 creativedelight:oven[lit=true]
+> cdevtest heat 232451 -60 36058
+end
+> setblock 232468 -60 36058 quark:deepslate_furnace[lit=true]
+> cdevtest heat 232467 -60 36058
+> setblock 232484 -60 36058 securitycraft:keypad_furnace[lit=true]
+> cdevtest heat 232483 -60 36058
+pace 0.3
+expect verb=heat pos=232451,-60,36058 .*n=1 sources=75@
+expect verb=heat pos=232467,-60,36058 .*n=1 sources=75@
+expect verb=heat pos=232483,-60,36058 .*n=1 sources=75@
+> fill 232448 -60 36032 232543 -54 36063 minecraft:air
+> kill @e[type=minecraft:item,x=232448,y=-64,z=36032,dx=95,dy=20,dz=31]
+> forceload remove 232448 36032 232543 36063
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-CORN-05 | cob pipe in the curios tags
+@family server/load/food
+@feature corn_delight
+@group A
+@commands tag dump
+@pass `#curios:head` and `#curios:mouth` hold the Cob Pipe (the pack's slot is Mouth, CORN-06)
+@fails `corn_delight/tags.js`, `tags/curiostags.js`
+@from batches/r1102b/s2_A.qb
+@reviewed 2026-12-27
+@code development/creativeDelight/src/main/resources/kubejs_startup/corn_delight kubejs/data/creativecompat/kubejs/tags kubejs/data/creativedelight/kubejs/corn_delight kubejs/generation_scripts/stacks kubejs/server_scripts/tags/curiostags.js
+# id fix: creativeengineering: -> creativedelight: (ids follow the owning jar since 2026-11-09)
+> cdevtest tagsof creativedelight:cob_pipe
+expect verb=tagsof id=creativedelight:cob_pipe .*item_tags=\S*curios:head
+expect verb=tagsof id=creativedelight:cob_pipe .*item_tags=\S*curios:mouth
+
+## CSW-238 | Pits and caves: in a 3x3 shaft snow falls to y16 and settles down to y32 in Mid Winter, rain to y16 in Mid Summer; a covered andesite cave reads by depth, a fungal cave 50; 18 cave biomes listed
+@group B
+@commands the plains target; a 3x3 shaft from the surface to y0 (stone-lined 5x5, so no fluid runs in); single-column ledges inside: stone at y20, and two more shafts with a 3x3 stone floor at y40 and at y32, a trough on stone at y17 and one at y10; creative bot at the top; `weather rain`; Mid Winter `tickwarp 24000` (each column gets about 6 precipitation ticks), snow layers on each ledge; ledges cleared, Mid Summer `tickwarp 24000`, both trough tanks; `locate biome` terralith:cave/andesite_caves and terralith:cave/fungal_caves, `/elementstemp` at each spot; the scratch config's `[temperature.underground] caves` list counted
+@pass Mid Winter: snow layers on at least 7 of the 9 columns of the y40 floor and of the y32 floor, none on the y20 ledge; Mid Summer: water in the y17 trough, none in the y10 trough (nothing falls below y16); andesite cave line ends `: depth`; fungal cave reads World 50.0 comfortable; caves list 18 entries with terralith:cave/fungal_caves=50.0. Not driven: a ravine open to the sky into a cave biome taking the surface answer (needs a found ravine; owner or a later row)
+@fails Precipitation.openSurface (a pit floor in a cave biome takes the first biome above it that is no listed cave, CS-214), Precipitation pit rule (decisionY 48, floorY 16, snowLayerFloorY 32), TempParams.caveLines / [temperature.underground] caves (CS-214)
+@jars creativeatmosphere creativedevtools
+@sources feature_writeup/cold_sweat.md
+@tier T2
+@reviewed 2026-12-27
+@target minecraft:plains biome
+@family server/worldgen/weather
+@feature cold_sweat
+# r1224 (2026-12-23): the ledges stayed bare in r1218 because the target's shaft runs through terralith:cave/deep_caves, and the
+# weather rule read that cave biome as the surface of its own pit (Precipitation.openSurface). Fixed in the jar of this run
+pace 0.5
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> forceload add {TX-16} {TZ-16} {TX+16} {TZ+16}
+sleep 8
+> elementstemp {TX} 300 {TZ}
+waitlog \(minecraft:plains, \w+\) base .*surface y-?\d+ 90
+sleep 0.6
+capture PY \S+ \(minecraft:plains, \w+\) base .*surface y(-?\d+)
+> fill {TX-2} 0 {TZ-2} {TX+2} {PY+20} {TZ+2} minecraft:stone
+> fill {TX-1} 1 {TZ-1} {TX+1} {PY+30} {TZ+1} minecraft:air
+> fill {TX-2} {PY+21} {TZ-2} {TX+2} {PY+40} {TZ+2} minecraft:air
+# r1224w1r (2026-12-24): single ledges gave snow on 1 of 4 at y40 and 3 of 3 at y32, too few to tell. Two more shafts beside
+# the first, their whole 3x3 floor at y40 and at y32: 9 columns each, counted every 6000 ticks
+> fill {TX+6} 30 {TZ-2} {TX+10} {PY+20} {TZ+2} minecraft:stone
+> fill {TX+7} 41 {TZ-1} {TX+9} {PY+30} {TZ+1} minecraft:air
+> fill {TX-10} 30 {TZ-2} {TX-6} {PY+20} {TZ+2} minecraft:stone
+> fill {TX-9} 33 {TZ-1} {TX-7} {PY+30} {TZ+1} minecraft:air
+> fill {TX-10} {PY+21} {TZ-2} {TX+10} {PY+40} {TZ+2} minecraft:air
+> setblock {TX+1} 20 {TZ-1} minecraft:stone
+> setblock {TX-1} 16 {TZ} minecraft:stone
+> setblock {TX-1} 17 {TZ} hearthandharvest:trough
+> setblock {TX} 9 {TZ} minecraft:stone
+> setblock {TX} 10 {TZ} hearthandharvest:trough
+> pbot spawn b238 {TX+4}.5 {PY+21} {TZ+4}.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to b238 30
+> weather rain 1000000
+> season set MID_WINTER
+> time set noon
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done ticks=6000 600
+> cdevtest count {TX+7} 41 {TZ-1} {TX+9} 41 {TZ+1} minecraft:snow
+capture La1 verb=count block=minecraft:snow n=(\d+)
+> cdevtest count {TX-9} 33 {TZ-1} {TX-7} 33 {TZ+1} minecraft:snow
+capture Lb1 verb=count block=minecraft:snow n=(\d+)
+> say CSW238 floors after 6000: y40 {La1} y32 {Lb1}
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done ticks=6000 600
+> cdevtest count {TX+7} 41 {TZ-1} {TX+9} 41 {TZ+1} minecraft:snow
+capture La2 verb=count block=minecraft:snow n=(\d+)
+> cdevtest count {TX-9} 33 {TZ-1} {TX-7} 33 {TZ+1} minecraft:snow
+capture Lb2 verb=count block=minecraft:snow n=(\d+)
+> say CSW238 floors after 12000: y40 {La2} y32 {Lb2}
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done ticks=6000 600
+> cdevtest count {TX+7} 41 {TZ-1} {TX+9} 41 {TZ+1} minecraft:snow
+capture La3 verb=count block=minecraft:snow n=(\d+)
+> cdevtest count {TX-9} 33 {TZ-1} {TX-7} 33 {TZ+1} minecraft:snow
+capture Lb3 verb=count block=minecraft:snow n=(\d+)
+> say CSW238 floors after 18000: y40 {La3} y32 {Lb3}
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done ticks=6000 600
+> cdevtest count {TX+7} 41 {TZ-1} {TX+9} 41 {TZ+1} minecraft:snow
+capture La4 verb=count block=minecraft:snow n=(\d+)
+> cdevtest count {TX-9} 33 {TZ-1} {TX-7} 33 {TZ+1} minecraft:snow
+capture Lb4 verb=count block=minecraft:snow n=(\d+)
+> say CSW238 floors after 24000: y40 {La4} y32 {Lb4}
+> cdevtest state {TX+8} 41 {TZ}
+> cdevtest state {TX-8} 33 {TZ}
+> elementstemp {TX+8} 41 {TZ}
+> elementstemp {TX-8} 33 {TZ}
+> cdevtest count {TX+1} 21 {TZ-1} {TX+1} 21 {TZ-1} minecraft:snow
+capture Ly20 verb=count block=minecraft:snow n=(\d+)
+> say CSW238 ledge y20 snow {Ly20}
+expect \] CSW238 floors after 24000: y40 [7-9] y32 [7-9]$
+expect \] CSW238 ledge y20 snow 0$
+> fill {TX-1} 1 {TZ-1} {TX+1} 60 {TZ+1} minecraft:air replace minecraft:snow
+> setblock {TX-1} 17 {TZ} minecraft:air
+> setblock {TX-1} 17 {TZ} hearthandharvest:trough
+> setblock {TX} 10 {TZ} minecraft:air
+> setblock {TX} 10 {TZ} hearthandharvest:trough
+> season set MID_SUMMER
+> cdevtest tickwarp 24000
+waitlog verb=tickwarp end=done ticks=24000 1200
+> cdevtest tank {TX-1} 17 {TZ}
+capture T17 verb=tank tanks=\d+ fluids=0:(\S+)
+> say CSW238 trough y17 {T17}
+> cdevtest tank {TX} 10 {TZ}
+capture T10 verb=tank tanks=\d+ fluids=0:(\S+)
+> say CSW238 trough y10 {T10}
+expect \] CSW238 trough y17 minecraft:water
+reject \] CSW238 trough y10 minecraft:water
+# r1219 rewrite (2026-12-18): r1218 located the andesite cell from y0 and got y64, above depthTopY 48 (reads surface by
+# design); the fixed read at y40 hit another listed cave (World 32.5 : cave). The locate now starts at y-32 and the read
+# is at the found cell; a shell step fails the row when that cell is not below y48. The ledge snow part is unchanged
+> execute positioned {TX} -32 {TZ} run locate biome terralith:cave/andesite_caves
+waitlog (The nearest terralith:cave/andesite_caves is at|Could not find a biome of type "terralith:cave/andesite_caves") 600
+capture AC The nearest terralith:cave/andesite_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {AC1} {AC3}
+sleep 5
+shell test "{AC2}" -lt 48 && echo "CSW238 andesite cell y{AC2} below 48" || { echo "CSW238 andesite cell y{AC2} not below depthTopY 48"; exit 1; }
+> say CSW238 andesite
+> elementstemp {AC1} {AC2} {AC3}
+> execute positioned {TX} 0 {TZ} run locate biome terralith:cave/fungal_caves
+waitlog (The nearest terralith:cave/fungal_caves is at|Could not find a biome of type "terralith:cave/fungal_caves") 600
+capture FC The nearest terralith:cave/fungal_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {FC1} {FC3}
+sleep 5
+> say CSW238 fungal
+> elementstemp {FC1} {FC2} {FC3}
+expect World \S+ \w+ \| .* at \S+ \S+ \S+: depth$
+expect World 50\.0 comfortable \| .* at \S+ \S+ \S+: (?!depth)
+shell python3 -I -c 'import re;t=open("config/creativeatmosphere-common.toml").read();m=re.search(r"\n\s*caves\s*=\s*\[(.*?)\]",t,re.S);L=re.findall(r"\"([^\"]*)\"",m.group(1)) if m else [];print("CSW238 caves n=%d fungal=%s"%(len(L),"terralith:cave/fungal_caves=50.0" in L))' | while IFS= read -r l; do echo "say [qshell] $l" > in.fifo; sleep 0.3; done
+sleep 2
+expect \[qshell\] CSW238 caves n=18 fungal=True$
+look CSW-238: the andesite `/elementstemp` (after the andesite mark) is the `: depth` line and the fungal one the 50.0 line; both spots covered (not open to the sky)
+> pbot remove b238
+> weather clear
+> season set MID_SPRING
+> forceload remove {AC1} {AC3}
+> forceload remove {FC1} {FC3}
+> forceload remove {TX-16} {TZ-16} {TX+16} {TZ+16}
+reject Unknown or incomplete command|Incorrect argument for command|Unknown block|That position is not loaded

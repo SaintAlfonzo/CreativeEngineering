@@ -44,7 +44,7 @@ public class ChorusFlameBlock extends EndPlantBlock {
         int age = state.getValue(AGE);
         if (age >= MAX_AGE) return;
         BlockState soil = level.getBlockState(pos.below());
-        if (!EndSoil.isSoil(soil)) return;
+        if (!EndSoil.grows(soil)) return;
         double chance = EndSoil.isFast(soil) ? EAConfig.CHORUSFLAME_GROWTH_FAST.get() : EAConfig.CHORUSFLAME_GROWTH_SLOW.get();
         // fire Forge's crop-grow event so the pack's crop seasons apply (Creative Common seasons/CropSeasons)
         if (random.nextDouble() < chance && ForgeHooks.onCropsGrowPre(level, pos, state, true)) {

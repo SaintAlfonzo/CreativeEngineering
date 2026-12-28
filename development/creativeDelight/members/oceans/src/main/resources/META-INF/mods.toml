@@ -3,10 +3,11 @@
 modLoader="javafml"
 loaderVersion="[43,)"
 license="${mod_license}"
-issueTrackerURL="https://github.com/Scouter456/Oceans_Delight/issues"
+issueTrackerURL="https://github.com/SaintAlfonzo/CreativeEngineering/issues"
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
+displayURL="https://github.com/SaintAlfonzo/CreativeEngineering"
 displayName="${mod_name}"
 logoFile="oceans_delight_logo.png"
 credits=""

@@ -19,6 +19,7 @@
     "RecipeManagerMixin"
   ],
   "client": [
+    "client.AppleSkinTooltipMixin",
     "client.AppleSkinTooltipRendererMixin",
     "client.CarrotBookScreenMixin",
     "client.CarrotFoodDataMixin",
@@ -29,6 +30,7 @@
     "client.FoodBookScreenMixin",
     "client.GuiAccessor",
     "client.GuiMixin",
+    "client.TooltipHandlerMixin",
     "client.UIElementAccessor"
   ],
   "injectors": {

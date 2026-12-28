@@ -67,7 +67,7 @@ public final class CornDelightCompat {
 		if (!isCobPipe(stack)) return;
 		Player player = event.getEntity();
 		boolean curios = ModList.get().isLoaded("curios");
-		boolean equipped = (curios && CornDelightCurios.equip(player, "face", stack))
+		boolean equipped = (curios && CornDelightCurios.equip(player, "mouth", stack))
 				|| equipHead(player, stack)
 				|| (curios && CornDelightCurios.equip(player, "head", stack));
 		if (!equipped) return;

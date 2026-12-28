@@ -6,18 +6,6 @@ Test prefix `MB-`. Sections 1-3 describe Buzzier Bees' moobloom, read from Buzzi
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=5b2ab751068c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Planned 1, In Progress 1, Testing 3), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `textures/art #2` | Planned | C P | Azaleabloom texture |
-| `mobs/mooblooms #3` | In Progress | S P T | Per-biome moobloom shares (D47) |
-| `mobs/mooblooms #1` | Testing | S+ C P | More Mooblooms 1.0 |
-| `mobs/mooblooms #2` | Testing | S+ C | More Mooblooms 1.1 JEI |
-| `mobs/mooblooms #6` | Testing | C | Sunflowers face backwards on the Moobloom JEI tab |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | More Mooblooms 1.0 | `development/moreMooblooms`, jar `moreMooblooms-1.1.0.jar` in `mods/`; 1.1.0 (JEI, section 5) built 2026-10-22, boot check scratch server PASSED 2026-10-22 (SQ-GM-09), DEPLOYED with 1.1.01 (2026-10-22); the 2026-10-27 build (sunflower fix, MB-105) is in `mods/` and went to the client with 1.1.04 (2026-10-29) (rebuilt and installed in `mods/` 2026-10-11 with azaleabloom's moss spawning; DEPLOYED with pack 1.0.6 (2026-10-14), its first release). Install with `./gradlew :moreMooblooms:installToMods`, on the client and the server (same jar on both, 4.2; the deploy ships it to both). Verified on a scratch server (4.14). Rendering, JEI, feeding, grazing and the soul sand valley spawn still need a client (section 8) |
@@ -171,18 +159,18 @@ wither rose (never generates), flowers on trees or in structures.
 
 | Variant | Flower | Per 1000 chunks | Biomes | Most patches per chunk (top 6) |
 |---|---|---|---|---|
-| Bluebloom | cornflower | 33.2 | 35 | `old_growth_birch_forest` 1.33, `terralith:orchid_swamp` 0.60, `terralith:moonlight_grove` 0.58, `terralith:moonlight_valley` 0.58, `windswept_forest` 0.19, `meadow` 0.18 |
+| Bluebloom | cornflower | 33.2 | 36 | `old_growth_birch_forest` 1.33, `terralith:orchid_swamp` 0.60, `terralith:moonlight_grove` 0.58, `terralith:moonlight_valley` 0.58, `windswept_forest` 0.19, `meadow` 0.18 |
 | Lilybloom | lily of the valley | 22.8 | 43 | `birch_forest` 0.39, `terralith:cloud_forest` 0.33, `terralith:moonlight_grove` 0.25, `terralith:moonlight_valley` 0.25, `terralith:temperate_highlands` 0.21, `terralith:yosemite_lowlands` 0.18 |
 | Lilybloom | white tulip | 15.9 | 33 | `old_growth_birch_forest` 1.33, `terralith:blooming_plateau` 0.27, `terralith:blooming_valley` 0.27, `terralith:cloud_forest` 0.25, `terralith:temperate_highlands` 0.17, `terralith:skylands_spring` 0.14 |
-| Moobloom, Sunbloom | dandelion | 18.2 | 61 | `terralith:skylands_summer` 1.45, `terralith:orchid_swamp` 0.60, `terralith:alpha_islands` 0.50, `terralith:alpha_islands_winter` 0.50, `meadow` 0.18, `terralith:skylands_spring` 0.15 |
-| Onionbloom | allium | 14.9 | 20 | `terralith:lavender_forest` 0.80, `terralith:lavender_valley` 0.80, `terralith:sakura_grove` 0.56, `terralith:sakura_valley` 0.56, `meadow` 0.18, `terralith:highlands` 0.16 |
+| Moobloom, Sunbloom | dandelion | 18.2 | 62 | `terralith:skylands_summer` 1.45, `terralith:orchid_swamp` 0.60, `terralith:alpha_islands` 0.50, `terralith:alpha_islands_winter` 0.50, `meadow` 0.18, `terralith:skylands_spring` 0.15 |
+| Onionbloom | allium | 14.9 | 21 | `terralith:lavender_forest` 0.80, `terralith:lavender_valley` 0.80, `terralith:sakura_grove` 0.56, `terralith:sakura_valley` 0.56, `meadow` 0.18, `terralith:highlands` 0.16 |
 | Onionbloom, Peonybloom | pink tulip | 12.1 | 14 | `old_growth_birch_forest` 1.33, `terralith:sakura_grove` 0.58, `terralith:sakura_valley` 0.58, `terralith:blooming_plateau` 0.14, `terralith:blooming_valley` 0.14, `terralith:skylands_spring` 0.14 |
 | Orchidbloom | blue orchid | 20.1 | 14 | `terralith:orchid_swamp` 1.93, `swamp` 0.20, `terralith:moonlight_grove` 0.18, `terralith:moonlight_valley` 0.18, `bamboo_jungle` 0.15, `jungle` 0.15 |
-| Oxeyebloom | azure bluet | 11.9 | 39 | `terralith:cloud_forest` 0.25, `meadow` 0.18, `terralith:ice_marsh` 0.15, `terralith:blooming_plateau` 0.12, `terralith:blooming_valley` 0.12, `terralith:moonlight_grove` 0.12 |
-| Oxeyebloom | oxeye daisy | 11.6 | 45 | `terralith:skylands_summer` 0.73, `birch_forest` 0.28, `terralith:cloud_forest` 0.25, `meadow` 0.18, `terralith:blooming_plateau` 0.12, `terralith:blooming_valley` 0.12 |
+| Oxeyebloom | azure bluet | 11.9 | 40 | `terralith:cloud_forest` 0.25, `meadow` 0.18, `terralith:ice_marsh` 0.15, `terralith:blooming_plateau` 0.12, `terralith:blooming_valley` 0.12, `terralith:moonlight_grove` 0.12 |
+| Oxeyebloom | oxeye daisy | 11.6 | 46 | `terralith:skylands_summer` 0.73, `birch_forest` 0.28, `terralith:cloud_forest` 0.25, `meadow` 0.18, `terralith:blooming_plateau` 0.12, `terralith:blooming_valley` 0.12 |
 | Peonybloom | lilac | 17.9 | 9 | `old_growth_birch_forest` 3.24, `terralith:lavender_forest` 0.25, `terralith:lavender_valley` 0.25, `terralith:highlands` 0.038, `birch_forest` 0.036, `dark_forest` 0.036 |
 | Peonybloom | peony | 6.7 | 17 | `old_growth_birch_forest` 0.84, `terralith:sakura_grove` 0.083, `terralith:sakura_valley` 0.083, `terralith:highlands` 0.038, `birch_forest` 0.036, `dark_forest` 0.036 |
-| Rosebloom | poppy | 21.5 | 67 | `terralith:alpha_islands` 0.53, `terralith:alpha_islands_winter` 0.50, `terralith:temperate_highlands` 0.20, `meadow` 0.18, `terralith:forested_highlands` 0.12, `bamboo_jungle` 0.092 |
+| Rosebloom | poppy | 21.5 | 69 | `terralith:alpha_islands` 0.53, `terralith:alpha_islands_winter` 0.50, `terralith:temperate_highlands` 0.20, `meadow` 0.18, `terralith:forested_highlands` 0.12, `bamboo_jungle` 0.092 |
 | Rosebloom | red tulip | 6.4 | 25 | `terralith:blooming_plateau` 0.14, `terralith:blooming_valley` 0.14, `terralith:skylands_spring` 0.14, `terralith:hot_shrubland` 0.087, `terralith:forested_highlands` 0.083, `terralith:snowy_maple_forest` 0.083 |
 | Rosebloom | rose bush | 3.7 | 17 | `terralith:forested_highlands` 0.077, `terralith:snowy_maple_forest` 0.077, `terralith:temperate_highlands` 0.077, `bamboo_jungle` 0.042, `jungle` 0.042, `sparse_jungle` 0.042 |
 | Sunbloom | orange tulip | 13.0 | 33 | `terralith:moonlight_valley` 1.88, `terralith:temperate_highlands` 0.17, `terralith:blooming_plateau` 0.14, `terralith:blooming_valley` 0.14, `terralith:skylands_spring` 0.14, `terralith:hot_shrubland` 0.11 |
@@ -230,6 +218,7 @@ wither rose (never generates), flowers on trees or in structures.
 | `terralith:rocky_jungle` | 0.30 | yes | 0.38 | 6 | orchidbloom 40, rosebloom 36, sunbloom 14, peonybloom 6, moobloom 5 |
 | `terralith:tropical_jungle` | 0.10 | yes | 0.38 | 6 | orchidbloom 40, rosebloom 36, sunbloom 14, peonybloom 6, moobloom 5 |
 | `terralith:alpine_highlands` | 0.73 | yes | 0.37 | 5 | oxeyebloom 50, bluebloom 33, onionbloom 9, rosebloom 8 |
+| `terralith:mountain_steppe` | <0.03 | yes | 0.37 | 5 | oxeyebloom 50, bluebloom 33, onionbloom 9, rosebloom 8 |
 | `terralith:yellowstone` | 4.28 | yes | 0.36 | 4 | bluebloom 46, lilybloom 30, rosebloom 21 |
 | `terralith:ice_marsh` | 0.54 | yes | 0.35 | 5 | oxeyebloom 47, orchidbloom 29, lilybloom 24 |
 | `dark_forest` | 1.49 | yes | 0.34 | 7 | lilybloom 43, peonybloom 21, rosebloom 17, onionbloom 16 |
@@ -256,7 +245,7 @@ The rest, under 0.25 pool-flower patches per chunk, grouped by the pool flowers 
 |---|---|
 | none | 30: `badlands`, `desert`, `eroded_badlands`, `frozen_peaks`, `frozen_river`, `ice_spikes`, `jagged_peaks`, `mushroom_fields`, `snowy_beach`, `snowy_slopes`, `stony_peaks`, `terralith:ancient_sands`, `terralith:bryce_canyon`, `terralith:desert_canyon`, `terralith:desert_oasis`, `terralith:desert_spires`, `terralith:emerald_peaks`, `terralith:frozen_cliffs`, `terralith:glacial_chasm`, `terralith:gravel_desert`, `terralith:lush_desert`, `terralith:painted_mountains`, `terralith:red_oasis`, `terralith:sandstone_valley`, `terralith:snowy_badlands`, `terralith:stony_spires`, `terralith:volcanic_crater`, `terralith:volcanic_peaks`, `terralith:warped_mesa`, `terralith:white_mesa` |
 | azure bluet, lily of the valley, oxeye daisy, white tulip | 13: `grove`, `snowy_plains`, `snowy_taiga`, `terralith:alpine_grove`, `terralith:birch_taiga`, `terralith:rocky_mountains`, `terralith:scarlet_mountains`, `terralith:siberian_grove`, `terralith:siberian_taiga`, `terralith:skylands_winter`, `terralith:snowy_shield`, `terralith:wintry_forest`, `terralith:wintry_lowlands` |
-| dandelion, poppy | 10: `beach`, `river`, `stony_shore`, `windswept_gravelly_hills`, `terralith:basalt_cliffs`, `terralith:granite_cliffs`, `terralith:gravel_beach`, `terralith:warm_river`, `terralith:white_cliffs`, `terralith:windswept_spires` |
+| dandelion, poppy | 11: `beach`, `river`, `stony_shore`, `windswept_gravelly_hills`, `terralith:basalt_cliffs`, `terralith:granite_cliffs`, `terralith:gravel_beach`, `terralith:skylands`, `terralith:warm_river`, `terralith:white_cliffs`, `terralith:windswept_spires` |
 | allium, azure bluet, cornflower, dandelion, oxeye daisy, poppy | 2: `windswept_hills`, `terralith:caldera` |
 | allium, blue orchid | 2: `mangrove_swamp`, `swamp` |
 | azure bluet, cornflower, oxeye daisy, poppy, sunflower | 2: `terralith:steppe`, `terralith:valley_clearing` |
@@ -667,7 +656,7 @@ A cow that a rule under 100% leaves still gets the rare roll (any variant, by `a
 | Biomes | Bloom % | Variants, bloom % split |
 |---|---|---|
 | `old_growth_birch_forest` | 35% | peonybloom 58, lilybloom 18, bluebloom 16, onionbloom 8 |
-| `terralith:skylands_summer` | 50% | sunbloom 75, moobloom 16, oxeyebloom 9 |
+| `terralith:skylands_summer`, `terralith:skylands_autumn` | 100% (2026-11-02, TODO `mooblooms #4`) | even: summer sunbloom, moobloom, oxeyebloom; autumn moobloom, sunbloom, rosebloom |
 | `terralith:orchid_swamp` | 65% | orchidbloom 63, bluebloom 19, moobloom 18 |
 | `terralith:moonlight_valley` | 75% | sunbloom 66, bluebloom 19, lilybloom 9, orchidbloom 6 |
 | `terralith:blooming_plateau`, `terralith:blooming_valley` | 100% | even: 9 variants, every one but wither- and azaleabloom |
@@ -678,7 +667,7 @@ A cow that a rule under 100% leaves still gets the rare roll (any variant, by `a
 | `terralith:alpha_islands_winter` | 35% | rosebloom 50, moobloom 50|
 | `terralith:moonlight_grove` | 65% | bluebloom 50, lilybloom 23, orchidbloom 15, oxeyebloom 12 |
 | `meadow` | 75% | even: 9 variants, every one but wither- and azaleabloom |
-| `terralith:skylands_spring` | 75% | onionbloom 21, rosebloom 16, sunbloom 15, bluebloom 14, lilybloom 14, moobloom 13, peonybloom 7 |
+| `terralith:skylands_spring` | 100% (owner, 2026-12-23) | even: onionbloom, rosebloom, sunbloom, bluebloom, lilybloom, moobloom, peonybloom |
 | `flower_forest` | 100% | even: 9 variants, every one but wither- and azaleabloom |
 | `sunflower_plains` | 100% | sunbloom 75, moobloom 25 |
 
@@ -703,7 +692,7 @@ A cow that a rule under 100% leaves still gets the rare roll (any variant, by `a
 | `terralith:cold_shrubland`, `terralith:rocky_shrubland` | lilybloom 0.6, oxeyebloom 0.5, moobloom 0.4, rosebloom 0.3, sunbloom 0.2 |
 | `plains` | oxeyebloom 0.5, moobloom 0.4, rosebloom 0.4, bluebloom 0.3, sunbloom 0.2, lilybloom 0.2 |
 | `bamboo_jungle`, `jungle`, `sparse_jungle`, `terralith:amethyst_canyon`, `terralith:amethyst_rainforest`, `terralith:jungle_mountains`, `terralith:rocky_jungle`, `terralith:tropical_jungle` | orchidbloom 0.8, rosebloom 0.7, sunbloom 0.3, peonybloom 0.1, moobloom 0.1 |
-| `terralith:alpine_highlands` | oxeyebloom 1, bluebloom 0.7, onionbloom 0.2, rosebloom 0.1 |
+| `terralith:alpine_highlands`, `terralith:mountain_steppe` | oxeyebloom 1, bluebloom 0.7, onionbloom 0.2, rosebloom 0.1 |
 | `terralith:yellowstone` | bluebloom 1, lilybloom 0.6, rosebloom 0.4 |
 | `terralith:ice_marsh` | oxeyebloom 0.9, orchidbloom 0.6, lilybloom 0.5 |
 | `dark_forest` | lilybloom 0.9, peonybloom 0.4, rosebloom 0.4, onionbloom 0.3 |
@@ -886,7 +875,7 @@ would mean patching BB.
 | D46 | Regrowth: a fresh roll, or the same three flowers back? | a fresh roll |
 | D47 | How many cows become mooblooms, per biome? | by pool-flower patches per chunk (2.8): 1.0 or more 100%, 0.5 to 1.0 25%, 0.25 to 0.5 2%, otherwise only the rare roll. Mix shares under 5% dropped. Claude's first pass, open to retuning |
 | D48 | Flower forest and sunflower plains fall in the 25% tier by the numbers (0.64, 0.63) | kept at 100% by name: they are the named flower biomes, and sunflower plains is Buzzier Bees' moobloom biome. Old growth birch forest (8.3, the densest) is in, although the old rule left it out |
-| D49 | Flower biomes: all 100%? | no, the user's per-biome bloom % and variant splits (2026-10-08): 100% only in blooming plateau/valley, flower forest and sunflower plains; 25% to 75% elsewhere (4.9 table) |
+| D49 | Flower biomes: all 100%? | no, the user's per-biome bloom % and variant splits (2026-10-08): 100% only in blooming plateau/valley, flower forest and sunflower plains; 25% to 75% elsewhere (4.9 table); skylands spring raised to 100% (owner, 2026-12-23) |
 | R6 | A flower in several pools | random variant by default (`feed_weight` 1 each); dandelion 90% moobloom, 10% sunbloom |
 
 ### 4.14 Implementation notes and troubleshooting
@@ -1006,7 +995,7 @@ Blueprint's `SpawnEggItemMixin` (it only sorts `minecraft:` eggs in the creative
 
 Brief: [briefs/mobs_mooblooms.md](briefs/mobs_mooblooms.md). Nothing here is built.
 
-- [TODO](todo/TODO.md) `mobs/mooblooms #6` (bug): the sunflower of a sunbloom faces backwards on the Moobloom Conversion JEI tab. The tab draws the mob
+- [TODO](todo/todo.csv) `mobs/mooblooms #6` (bug): the sunflower of a sunbloom faces backwards on the Moobloom Conversion JEI tab. The tab draws the mob
   with `MoobloomShearingCategory.renderEntity` and the flower layer rotates each slot by `slot.yaw()`; the sunflower model faces one
   fixed way. Check whether the world render is also backwards, then add 180 degrees for sunflower slots (layer or tab only).
 
@@ -1067,7 +1056,7 @@ MB-50, MB-57 and MB-75. Tick a test once it has passed in a client; `[x]` with "
 - [x] **MB-89 Flowers NBT:** `/summon ... {Variant:"moremooblooms:rosebloom",Flowers:["minecraft:poppy","minecraft:dandelion","minecraft:rose_bush[half=upper]"]}` -> the dandelion position is re-rolled from the pool, the other two kept (scratch)
 
 **Spawn eggs and JEI**
-- [ ] **MB-71 JEI eggs:** JEI search "moobloom" -> 11 eggs named "<Name> Spawn Egg" in their colors, each with an info page (pool odds, food, shearing); middle-click a moobloom in creative -> its own egg
+- [ ] **MB-71 JEI eggs:** JEI search `&moobloom_spawn_egg` (a plain search reads names only and finds one) -> 11 eggs named "<Name> Spawn Egg" in their colors, each with an info page (pool odds, food, shearing); middle-click a moobloom in creative -> its own egg
 - [ ] **MB-81 JEI breeding:** JEI uses of the rosebloom egg -> "Moobloom Breeding" pages, e.g. rosebloom + lilybloom -> peonybloom 35%
 - [ ] **MB-100 JEI shearing:** JEI uses of shears -> "Moobloom Shearing", 11 pages; rosebloom shows rose bush 1.5, poppy 1.2, red tulip 0.3 per shear; witherbloom wither rose 0.3; the rendered moobloom cycles through every pool flower and turns with the mouse; the cow egg slot appears (and is gone with `shearBareToCow = false` after a restart)
 - [ ] **MB-101 JEI breeding outputs:** rosebloom egg -> pages for rosebloom + rosebloom -> rosebloom 100%, rosebloom + lilybloom -> peonybloom 35% / random 65%, the random-calf page (no witherbloom); each parent shows its food cycling; moobloom + moobloom -> sunbloom 10% / moobloom 90%
@@ -1081,28 +1070,28 @@ MB-50, MB-57 and MB-75. Tick a test once it has passed in a client; `[x]` with "
 - [ ] **MB-73 Egg on a moobloom:** right-click a lilybloom with a rosebloom egg -> a rosebloom calf; a plain egg -> a lilybloom calf
 
 **Feeding and food**
-- [ ] **MB-29 Feeding:** feed a cow poppies -> one used per try; at about `feedChance` it becomes a rosebloom
-- [ ] **MB-30 Feeding keeps state:** a named calf cow converts -> same name, still a calf, no flowers
-- [ ] **MB-31 Feeding misses:** wheat on a cow (normal cow use), a poppy on a mooshroom, a poppy on a lilybloom -> no conversion, poppy kept
-- [ ] **MB-80 One flower, its variants:** feed cows each of the 17 vanilla flowers -> each converts to the variant whose pool holds it (orange tulip -> sunbloom, azure bluet -> oxeyebloom ...)
+- [x] **MB-29 Feeding:** feed a cow poppies -> one used per try; at about `feedChance` it becomes a rosebloom *2026-12-04 scratch server PASSED (r1204, SQ-W2G-05).*
+- [x] **MB-30 Feeding keeps state:** a named calf cow converts -> same name, still a calf, no flowers *2026-12-04 scratch server PASSED (r1204, SQ-W3G-04).*
+- [x] **MB-31 Feeding misses:** wheat on a cow (normal cow use), a poppy on a mooshroom, a poppy on a lilybloom -> no conversion, poppy kept *2026-12-04 scratch server PASSED (r1204, SQ-W2G-05).*
+- [x] **MB-80 One flower, its variants:** feed cows each of the 17 vanilla flowers -> each converts to the variant whose pool holds it (orange tulip -> sunbloom, azure bluet -> oxeyebloom ...) *2026-12-04 scratch server PASSED (r1204, SQ-W2G-05).*
 - [ ] **MB-90 Shared flowers:** convert about 20 cows with dandelions -> about 90% moobloom, 10% sunbloom; with pink tulips -> about half onionbloom, half peonybloom
-- [ ] **MB-68 Flower food:** a lilybloom ignores wheat, follows and breeds on lily of the valley or white tulips; a calf fed one grows faster
-- [ ] **MB-88 Wild onions:** with Farmer's Delight: onionblooms sometimes grow wild onions; shearing one drops them; wild onions convert a cow to onionbloom, breed two onionblooms and grow an onionbloom calf. Scratch server without Farmer's Delight (MB-59) -> onionbloom loads with allium and pink tulips only, no errors
+- [x] **MB-68 Flower food:** a lilybloom ignores wheat, follows and breeds on lily of the valley or white tulips; a calf fed one grows faster *2026-12-04 scratch server PASSED (r1204, SQ-W3G-04).*
+- [ ] **MB-88 Wild onions:** with Farmer's Delight: onionblooms sometimes grow wild onions; shearing one drops them; wild onions convert a cow to onionbloom, breed two onionblooms and grow an onionbloom calf. Scratch server without Farmer's Delight (MB-59) -> onionbloom loads with allium and pink tulips only, no errors *2026-12-04 scratch server (r1204, SQ-W3G-04): the recipe, tag, data or server half only passed; the rest needs the game.*
 
 **Shearing and regrowth**
 - [x] **MB-85 First shear = carried flowers:** dispenser shears on a grown moobloom -> exactly the flowers in its `Flowers`, it stays a bare moobloom (scratch: 2 poppies + 1 red tulip)
 - [ ] **MB-22 Player shears:** shear each grown variant by hand -> its carried flowers; it stays a moobloom with a bare back
 - [x] **MB-46 Bare state:** shearing a bare moobloom -> explosion puff, it becomes a cow (same name, health, age, leash) and three pool flowers drop (scratch, by dispenser)
 - [ ] **MB-87 Bare shear by weight:** shear 10 bare roseblooms back to cows -> 3 drops each, the totals near the pool weights; witherbloom -> about 0.3 wither roses per shear
-- [ ] **MB-47 Regrow:** pen a sheared moobloom on grass -> within a few minutes it eats (grass turns to dirt) and grows a fresh set of flowers
-- [ ] **MB-48 No grass:** pen a sheared moobloom on dirt or stone -> stays bare
+- [x] **MB-47 Regrow:** pen a sheared moobloom on grass -> within a few minutes it eats (grass turns to dirt) and grows a fresh set of flowers *2026-12-04 scratch server PASSED (r1204, SQ-W3G-04).*
+- [x] **MB-48 No grass:** pen a sheared moobloom on dirt or stone -> stays bare *2026-12-04 scratch server PASSED (r1204, SQ-W3G-04).*
 - [ ] **MB-49 Save bare:** relog with a bare moobloom -> still bare
 - [ ] **MB-51 Dispenser and deployer:** a Create deployer with shears -> the same drops as a player; it stays and goes bare
 - [ ] **MB-52 New mooblooms grown:** a freshly converted cow, a natural spawn and a bred calf once grown -> all show flowers
 - [ ] **MB-69 Grazing animation:** watch a moobloom on grass -> it lowers its head and chews like a sheep
 
 **Breeding**
-- [ ] **MB-76 Cross-breed:** a rosebloom and a bluebloom, each fed its own flower -> they mate
+- [ ] **MB-76 Cross-breed:** a rosebloom and a bluebloom, each fed its own flower -> they mate *2026-12-04 scratch server (r1204, SQ-W3G-04): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **MB-77 Combination:** breed rosebloom x lilybloom 20 times -> about a third peonybloom, the rest random
 - [x] **MB-78 Breeds true:** two roseblooms -> a rosebloom calf (scratch, once); repeat a few times
 - [ ] **MB-79 Random pool:** breed sunbloom x rosebloom (no combination) 20 times -> mixed variants, never witherbloom
@@ -1116,42 +1105,42 @@ MB-50, MB-57 and MB-75. Tick a test once it has passed in a client; `[x]` with "
 - [ ] **MB-94 Flowery tier:** highlands, birch forest, forested highlands -> about one cow in four is a moobloom; birch forest ones mostly lily- and oxeyeblooms
 - [ ] **MB-95 Some-flowers tier:** count over a large area of plains or taiga (`/execute if entity @e[type=moremooblooms:moobloom]` vs cows) -> a few in 100 cows are mooblooms; taiga ones mostly blue- and lilyblooms, plains mixed
 - [ ] **MB-96 Old growth birch forest:** new chunks -> about a third of the cows are mooblooms, mostly peonyblooms
-- [ ] **MB-97 Skylands spring cows:** `/locate biome terralith:skylands_spring`, new chunks -> about three in four cows are mooblooms (the pack adds the cows)
+- [ ] **MB-97 Skylands spring cows:** `/locate biome terralith:skylands_spring`, new chunks -> every cow on the islands is a moobloom (100%, owner, 2026-12-23; the pack adds the cows), the 7 spring variants in equal parts; the ground below is another biome with its own cows. *2026-12-23: the plain cow of scratch run r1222fx was a miscount of `/cdevtest natspawn`: it counted the cow the swap had thrown away; the saved world held the rosebloom in its place and no cow. Verb fixed, retest with the row.*
 - [ ] **MB-37 Rare roll:** set `rareChance` to 1.0, new chunks in a cow biome -> every cow is a moobloom, mixed variants, never witherbloom
 - [ ] **MB-39 Partial rule (format check):** a temporary `kubejs/data` rule of lilybloom 50% somewhere, then count over a large area (`/execute if entity @e[type=...]`) -> about half lilyblooms; remove the rule afterwards
 - [ ] **MB-42 Both spawn paths:** new chunks (chunk generation) and spawns in loaded chunks (natural) both swap
 - [ ] **MB-43 /reload:** edit a `moobloom_spawns` file, `/reload` -> the new rule applies to new spawns
-- [ ] **MB-41 Untouched sources:** cow spawn egg, cow breeding, `/summon minecraft:cow` -> always cows
+- [x] **MB-41 Untouched sources:** cow spawn egg, cow breeding, `/summon minecraft:cow` -> always cows *2026-12-04 scratch server PASSED (r1204, SQ-W2G-05).*
 - [ ] **MB-92 Witherblooms in soul sand valleys:** spend time in a soul sand valley (or `/forceload` an area there and wait) -> now and then a witherbloom on soul sand or soul soil, never another variant; `witherbloomSpawns = false` and a new world -> none
 - [x] **MB-93 Dark placement:** a witherbloom can spawn on soul sand / soul soil without light; another variant can't (needs grass and light); nothing on stone (scratch, by script)
 - [ ] **MB-98 Azaleablooms in lush caves:** 2026-10-11 jar on both sides; explore a lush cave (or `/forceload` one and wait) -> azaleablooms appear on moss blocks, in the dark too, never another variant and never on stone or clay; with an older build none on dark moss
 - [ ] **MB-67 Standalone spawning:** MB-59 server (no pack data, default config) -> cows never become mooblooms on their own; witherblooms still appear in soul sand valleys
 
 **Buzzier Bees set and standalone**
-- [ ] **MB-21 BB mooblooms removed:** load a world with an existing BB moobloom -> it is gone; `/summon buzzier_bees:moobloom` and BB's egg add nothing (latest.log: `removed a Buzzier Bees moobloom`) (scratch: `/summon` removed)
-- [ ] **MB-26 No aura:** stand next to a moobloom 10 s, `/data get entity @s ActiveEffects` -> no `buzzier_bees:sunny`
+- [x] **MB-21 BB mooblooms removed:** load a world with an existing BB moobloom -> it is gone; `/summon buzzier_bees:moobloom` and BB's egg add nothing (latest.log: `removed a Buzzier Bees moobloom`) (scratch: `/summon` removed) *2026-12-04 scratch server PASSED (r1204, SQ-W2G-05).*
+- [x] **MB-26 No aura:** stand next to a moobloom 10 s, `/data get entity @s ActiveEffects` -> no `buzzier_bees:sunny` *2026-12-04 scratch server PASSED (r1204, SQ-W2G-05).*
 - [ ] **MB-27 No bait:** a zombie at night next to a moobloom -> ignores it and doesn't burn
-- [ ] **MB-53 Sunny gone:** JEI and JEED search "Sunny" -> nothing
+- [ ] **MB-53 Sunny gone:** JEI and JEED search "Sunny" -> nothing *2026-12-04 scratch server half (r1204, SQ-W3D-12): `buzzier_bees:sunny` is still registered (denied by `disableSunny`, hidden by the JEED config); the JEI and JEED search is a client check.*
 - [x] **MB-82 Sunny denied:** `/effect give` a mob Sunny -> "Unable to apply this effect" (scratch). With `disableSunny = false` and a restart, a zombie given Sunny at night burns
 - [ ] **MB-83 Old Sunny stripped:** a player saved with Sunny (switch off), then switch on and relog -> the effect is gone
 - [x] **MB-84 Mixin order:** exported `Mob.isSunBurnTick` -> our handler before BB's (scratch, 4.14)
-- [ ] **MB-54 Buttercup gone:** JEI and creative search "buttercup" -> nothing; no yellow dye / milling / cutting recipe
+- [x] **MB-54 Buttercup gone:** JEI and creative search "buttercup" -> nothing; no yellow dye / milling / cutting recipe *2026-12-04 scratch server PASSED (r1204, SQ-W3D-12).*
 - [ ] **MB-55 No buttercup worldgen:** new chunks in sunflower plains -> no buttercup patches
 - [ ] **MB-56 Trader:** reroll several Wandering Traders -> never sells buttercups
-- [ ] **MB-58 Composter:** a buttercup (from an old chunk) in a composter -> not accepted
+- [x] **MB-58 Composter:** a buttercup (from an old chunk) in a composter -> not accepted *2026-12-04 scratch server PASSED (r1204, SQ-W4G-01).*
 - [ ] **MB-62 Hidden items:** creative tab and JEI -> no buttercup, no BB moobloom spawn egg; our egg shows one stack per variant
 - [ ] **MB-60 With BB:** + Buzzier Bees + Blueprint -> the `buzzier_bees/*` sub-packs are active; `/summon buzzier_bees:moobloom` and BB's egg (via `/give`) -> nothing appears
 - [ ] **MB-61 BB spawns off:** new sunflower plains chunks -> no BB mooblooms, cows there again (subject to our rules)
 - [ ] **MB-64 Pack overrides us:** a `kubejs/data/moremooblooms/moobloom_spawns/default.json` and a variant override take effect after `/reload` (pack order: KubeJS above our packs)
 - [ ] **MB-65 Compat tags:** `/dumptags` -> `moremooblooms:moobloom` in every tag from 4.10, and no compat pack loads when its mod is missing (MB-59 server)
 - [ ] **MB-66 Config switches:** turn off `removeMooblooms` -> BB mooblooms can be summoned again; turn it back on -> removed. Turn off `removeButtercupRecipes` -> the yellow dye recipe returns after restart; the other removals stay
-- [ ] **MB-59 Standalone:** scratch server with Forge + More Mooblooms only -> boots; feeding, shearing, regrowth, breeding work; `/datapack list` shows only `moremooblooms:witherbloom_spawns`, no BB or compat packs
+- [ ] **MB-59 Standalone (ships nested in Creative Worldgen; kept, owner 2026-12-05):** scratch server with Forge + Creative Worldgen (carries More Mooblooms) and no other pack mod -> boots; feeding, shearing, regrowth, breeding work; `/datapack list` shows only `moremooblooms:witherbloom_spawns`, no BB or compat packs
 
 **Pack side**
 - [ ] **MB-32 Fodder and cage:** Supplementaries fodder feeds a moobloom; a calf fits in a cage
 - [ ] **MB-33 Predators:** an Alex's Mobs tiger near a moobloom -> it hunts it
 - [ ] **MB-34 Milk tag:** a tag-based milker (if one is in the pack) milks a moobloom; the bucket still works
-- [ ] **MB-35 Beef sample:** syringe on a moobloom -> "Sampled Moobloom.", the cow syringe -> crafts culture beef
+- [ ] **MB-35 Beef sample:** syringe on a moobloom -> "Sampled Moobloom.", the cow syringe -> crafts culture beef *2026-12-04 scratch server (r1204, SQ-W3G-04): the recipe, tag, data or server half only passed; the rest needs the game.*
 
 ## 9. History - DO NOT REMOVE
 
@@ -1196,7 +1185,7 @@ MB-50, MB-57 and MB-75. Tick a test once it has passed in a client; `[x]` with "
   syringe line and the Quark restock ignore. Single player with the staged jar (2026-10-11 14:42) loaded 11 variants,
   37 spawn rules and 10 breeding rules without errors. The version stays 1.0.0 for this first release.
 - 2026-10-14: pack 1.0.5 was never deployed; everything above that was staged for it ships in pack **1.0.6** (STAGED
-  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plan_1.0.6.md)), unchanged.
+  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)), unchanged.
 - 2026-10-22: **More Mooblooms 1.1.0 JEI** (section 5) BUILT, not installed: breeding pages with food and every
   outcome (combination + miss, breeds true, random calf), a shearing category with drops per shear and the rendered
   moobloom cycling its flowers, short info text, JEBr's BB moobloom page hidden. MB-71 reworded, MB-100 to MB-104

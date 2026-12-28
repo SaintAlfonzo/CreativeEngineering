@@ -23,6 +23,8 @@ public final class HHConfig {
     public static final ForgeConfigSpec.IntValue TROUGH_ANIMAL_CAP;
     public static final ForgeConfigSpec.IntValue SPRINKLER_RESCAN_TICKS;
     public static final ForgeConfigSpec.IntValue STOMPING_BASIN_SLOT_LIMIT;
+    public static final ForgeConfigSpec.IntValue STOMPING_BASIN_HEAVY_ARMOR;
+    public static final ForgeConfigSpec.IntValue STOMPING_BASIN_HEAVY_BONUS;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -47,6 +49,8 @@ public final class HHConfig {
         TROUGH_ANIMAL_CAP = b.comment("Water Trough stops breeding when this many animals stand within 20x8x20 blocks of it.").defineInRange("troughBreedingCap", 16, 1, 256);
         SPRINKLER_RESCAN_TICKS = b.comment("Ticks between a Field Sprinkler's scans of its area for farmland, crops and fire (20 = 1 s).").defineInRange("sprinklerRescanTicks", 100, 20, 1200);
         STOMPING_BASIN_SLOT_LIMIT = b.comment("Items that fit in one Stomping Basin slot (one slot alone, four in a 2x2 group).").defineInRange("stompingBasinSlotLimit", 64, 1, 512);
+        STOMPING_BASIN_HEAVY_ARMOR = b.comment("Armor points from which a landing in a Stomping Basin counts as heavy (iron is 15, full armor 20).").defineInRange("stompingBasinHeavyArmor", 11, 0, 30);
+        STOMPING_BASIN_HEAVY_BONUS = b.comment("Extra pressing of a heavy landing in percent. At 34 three heavy landings press four recipes.").defineInRange("stompingBasinHeavyBonus", 34, 0, 1000);
         b.pop();
         b.push("worldgen");
         SALT_CAVES_ENABLED = b.comment("Generate salt caves.").define("saltCaves", true);

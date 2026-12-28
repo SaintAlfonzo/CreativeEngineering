@@ -19,7 +19,7 @@ The paths and ids in the history below are the pre-move ones.
   never match) + 46 crop rules (`where` clauses OR'ed, traits AND'ed, `!x`, add/except), `disable_modifiers`,
   `remove_features`.
 - `kubejs/server_scripts/worldgen/wild_crops.js`: tag `creativeengineering:wild_crops/<key>` via global.tags;
-  highPriorityData writes `forge:none` over each mod modifier and one `forge:add_features` per crop; vanilla
+  highPriorityData writes `creativeworldgen:off` over each mod modifier and one `forge:add_features` per crop; vanilla
   patches listed in Terralith biome files are removed everywhere by ONE `forge:remove_features` and re-added as
   pack copies (`creativeengineering:wild/*`), because Forge removes AFTER adding (re-adding the same id would be
   undone; adding a duplicate risks the feature-order cycle crash). Skips features of unloaded mods (unknown id =

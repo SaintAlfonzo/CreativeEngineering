@@ -2,6 +2,7 @@ package net.satisfy.vinery.forge.upstream;
 
 import net.satisfy.vinery.core.Vinery;
 import net.satisfy.vinery.forge.shared.DonorJars;
+import net.satisfy.vinery.forge.shared.DonorJars.Fetch;
 import net.satisfy.vinery.forge.shared.DonorJars.Jar;
 
 import java.io.ByteArrayInputStream;
@@ -13,16 +14,18 @@ import java.util.Map;
 
 /**
  * The unmodified upstream jars the port reads its art and data from (feature_writeup/alcohol.md B4.8, D13 B). They sit
- * in {@code <game dir>/vinery_upstream/}, never in {@code mods/}: FML would reject the Fabric jar, and the 1.3.10 jar
+ * in {@code <game dir>/upstream/}, never in {@code mods/}: FML would reject the Fabric jar, and the 1.3.10 jar
  * has this mod's id. Both are pinned by sha1, so the translation only ever sees one known input.
  */
 public final class UpstreamJars {
-    public static final String FOLDER = "vinery_upstream";
+    public static final String FOLDER = "upstream";
 
-    public static final Jar VINERY_155 = new Jar("letsdo-vinery-fabric-1.5.5.jar", "9d4c7646b91219a75a432b6dea1d7a7c41faaaec",
-            "https://cdn.modrinth.com/data/1DWmBJVA/versions/PDi0T5xs/letsdo-vinery-fabric-1.5.5.jar (Modrinth, Let's Do Vinery 1.5.5 for Fabric 1.21.1)");
-    public static final Jar VINERY_1310 = new Jar("letsdo-vinery-forge-1.3.10.jar", "fbbd4ae7c10a9d0aa13819e09b70167f3b4ff81c",
-            "https://www.curseforge.com/minecraft/mc-mods/lets-do-vinery/files (Let's Do Vinery 1.3.10 for Forge 1.19.2)");
+    public static final Jar VINERY_155 = new Jar("letsdo-vinery-fabric-1.5.5.jar", "9d4c7646b91219a75a432b6dea1d7a7c41faaaec", Fetch.DIRECT,
+            "https://cdn.modrinth.com/data/1DWmBJVA/versions/PDi0T5xs/letsdo-vinery-fabric-1.5.5.jar",
+            "Modrinth, Let's Do Vinery 1.5.5 for Fabric 1.21.1");
+    public static final Jar VINERY_1310 = new Jar("letsdo-vinery-forge-1.3.10.jar", "fbbd4ae7c10a9d0aa13819e09b70167f3b4ff81c", Fetch.DIRECT,
+            "https://mediafilez.forgecdn.net/files/4793/221/letsdo-vinery-forge-1.3.10.jar",
+            "Let's Do Vinery 1.3.10 for Forge 1.19.2");
     /** Nested in the 1.5.5 jar. */
     private static final String FOUNDATION_ENTRY = "META-INF/jars/foundation-fabric-1.0.1.jar";
 

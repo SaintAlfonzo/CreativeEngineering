@@ -5,6 +5,8 @@
 pace 1
 
 ## SQ-WO-01 | boot, web block logged once, config defaults, probe answers
+@family server/blocks/mobs
+@feature wise_oak
 bootexpect Done \(
 bootreject (?i)wiseoak.*(InjectionError|failed)
 bootreject InvalidInjectionException.*(?i)wiseoak
@@ -21,6 +23,8 @@ expect \[zwo\] 310 -60 300
 > gamerule randomTickSpeed 0
 
 ## SQ-WO-02 | trust command reads, writes, selector, per player
+@family server/blocks/mobs
+@feature wise_oak
 > setblock 320 -60 300 mysticaloaktree:wise_oak
 > wiseoak trust 320 -60 300 G
 > wiseoak trust 320 -60 300 G 80
@@ -39,6 +43,8 @@ expect Trust of H at .*: 0
 look data get line: one record (G) with trust 50, none for H
 
 ## SQ-WO-03 | trust command errors
+@family server/blocks/mobs
+@feature wise_oak
 > wiseoak trust 330 -60 300 G 50
 > setblock 330 -60 300 mysticaloaktree:wise_oak
 > wiseoak trust 330 -60 300 G 101
@@ -56,6 +62,8 @@ expect That position is not loaded
 reject Exception
 
 ## SQ-WO-04 | stays awake by day
+@family server/blocks/mobs
+@feature wise_oak
 > gamerule randomTickSpeed 300
 > time set noon
 > weather clear
@@ -67,6 +75,8 @@ expect \[zwo\] 340 -60 300 .*state=(none|blinking)
 reject \[zwo\] 340 -60 300 .*state=sleeping
 
 ## SQ-WO-05 | sleeps at night, wakes by day, no timer
+@family server/blocks/mobs
+@feature wise_oak
 > setblock 350 -60 300 mysticaloaktree:wise_oak
 > time set midnight
 sleep 30
@@ -82,6 +92,8 @@ expect (?i)found no elements
 reject has the following block data
 
 ## SQ-WO-06 | sleeps in a storm by day, wakes after
+@family server/blocks/mobs
+@feature wise_oak
 > time set noon
 > setblock 360 -60 300 mysticaloaktree:wise_oak
 > weather thunder 600
@@ -95,6 +107,8 @@ expect \[zwo\] 360 -60 300 .*state=sleeping
 expect \[zwo\] 360 -60 300 .*state=(none|blinking)
 
 ## SQ-WO-07 | storm ending at night does not wake it
+@family server/blocks/mobs
+@feature wise_oak
 > time set midnight
 > setblock 370 -60 300 mysticaloaktree:wise_oak
 > weather thunder 600
@@ -111,6 +125,8 @@ expect \[zwo\] 370 -60 300 .*state=(none|blinking)
 > gamerule randomTickSpeed 0
 
 ## SQ-WO-08 | right-click on a sleeper: angry, 600 tick timer
+@family server/player/mobs
+@feature wise_oak
 > time set noon
 > weather clear
 > setblock 380 -60 300 mysticaloaktree:wise_oak[state=sleeping]
@@ -124,6 +140,8 @@ expect has the following block data
 look angry_until = game + 600 within 5 ticks
 
 ## SQ-WO-09 | anger ends in a timed sleep on the game-time basis
+@family server/data/mobs
+@feature wise_oak
 > zwo skip 601
 sleep 3
 > zwo state 380 -60 300
@@ -141,6 +159,8 @@ expect \[zwo\] 380 -60 300 .*state=(none|blinking)
 look sleep_until = game + 12000 within 25 ticks, same value after time add; final state awake
 
 ## SQ-WO-11 | lightning grows an oak sapling into a Wise Oak
+@family server/entities/mobs
+@feature wise_oak
 > setblock 700 -60 300 minecraft:oak_sapling
 > summon minecraft:lightning_bolt 700 -60 300
 sleep 3
@@ -149,6 +169,8 @@ sleep 1
 expect Successfully filled 1 block
 
 ## SQ-WO-12 | no room: sapling restored
+@family server/entities/mobs
+@feature wise_oak
 > setblock 730 -60 300 minecraft:oak_sapling
 > fill 726 -59 296 734 -55 304 minecraft:stone
 > summon minecraft:lightning_bolt 730 -60 300
@@ -160,6 +182,8 @@ expect Test passed
 expect No blocks were filled
 
 ## SQ-WO-13 | birch sapling is ignored
+@family server/entities/mobs
+@feature wise_oak
 > setblock 760 -60 300 minecraft:birch_sapling
 > summon minecraft:lightning_bolt 760 -60 300
 sleep 3
@@ -170,6 +194,8 @@ expect Test passed
 expect No blocks were filled
 
 ## SQ-WO-10 | angry with no timer sleeps at once; save before the restart
+@family server/blocks/mobs
+@feature wise_oak
 > time set noon
 > setblock 400 -60 300 mysticaloaktree:wise_oak[state=angry]
 > wiseoak trust 400 -60 300 G 40

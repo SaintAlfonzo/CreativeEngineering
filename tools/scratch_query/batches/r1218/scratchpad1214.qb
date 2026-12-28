@@ -1,0 +1,110 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1218 (2026-12-18, feature_writeup/testing/scratch_run_2026-12-18.md): writeup tests of the rows in
+# plan_scratchpad_1214.md's scope that had no batch row: Vibrant Vaults on a contraption and under Create's wrench
+# (VBV-05; SQ-VBV-01 to -03 in r1221a/server.qb cover the blocks, joins and drops). Group A superflat (floor top
+# y -61), own area x 151200 to 151250, z 36000 to 36020. The contraption is a Mechanical Bearing on a creative motor
+# (the SQ-OXD-11 pattern, r1210/oxd.qb): it assembles the block on its face while it turns and places it back when the
+# motor goes. A train is not built here (no verb assembles one).
+
+@@section 1
+@@title r1218 superflat: Vibrant Vaults on a contraption and under the wrench (VBV-05)
+@@family server/blocks/tech
+@@feature vibrant_vaults
+@@phase server
+@@date 2026-12-18
+@@reviewed 2026-12-18
+@@jars create_vibrant_vaults creativecommon creativedevtools
+@@sources feature_writeup/vibrant_vaults.md
+@@code development/backportedVibrantVaults
+@@prep difficulty=easy spawn-animals=false spawn-monsters=false
+
+## VBV-05 | Vaults ride a bearing contraption with their contents; Create's wrench turns each color
+@group A
+@commands three Mechanical Bearings (facing up) carry an undyed container, a red container and a red item vault, each holding 64 iron ingots; creative motors under the bearings for 3 s, then removed, 4 s; `/cdevtest inv` of each; then the undyed and the 16 dyed containers in a row (`axis=x`), each clicked on top with `create:wrench` (`/cdevtest use ... held=create:wrench face=up`)
+@pass VBV-05: VBV05 MOVED1 to MOVED3 (the three left the world while the bearings turned: assembled); after the stop each stands again (VBV05 BACK1 to BACK3, any axis) and holds 64 iron ingots (6 `verb=inv slot=0 item=minecraft:iron_ingot*64` lines: 3 before, 3 after; checks read the whole row); the 17 wrench clicks each end with that container at `axis=z`. The train half: owner or a later row (none of the verbs assembles a train)
+@fails MOVED missing: the bearing did not assemble (motor placed after the bearing, speed 0) or the vault's block entity refuses to move (contraption storage registration for the new block entity types); contents gone: the vault is not registered as contraption storage (Create MountedStorage); a wrench click without `axis=z`: the block does not implement Create's wrench rotation (IWrenchable getRotatedBlockState)
+@absent create_vibrant_vaults:shipping_container create_vibrant_vaults:red_item_vault create_vibrant_vaults:white_shipping_container create_vibrant_vaults:orange_shipping_container create_vibrant_vaults:magenta_shipping_container create_vibrant_vaults:light_blue_shipping_container create_vibrant_vaults:yellow_shipping_container create_vibrant_vaults:lime_shipping_container create_vibrant_vaults:pink_shipping_container create_vibrant_vaults:gray_shipping_container create_vibrant_vaults:light_gray_shipping_container create_vibrant_vaults:cyan_shipping_container create_vibrant_vaults:purple_shipping_container create_vibrant_vaults:blue_shipping_container create_vibrant_vaults:brown_shipping_container create_vibrant_vaults:green_shipping_container create_vibrant_vaults:red_shipping_container create_vibrant_vaults:black_shipping_container (new blocks of the build, after the last /dumpall)
+pace 0.3
+> forceload add 151200 36000 151263 36031
+sleep 2
+> fill 151200 -60 36000 151263 -55 36031 minecraft:air
+> setblock 151202 -59 36004 create:mechanical_bearing[facing=up]
+> setblock 151202 -58 36004 create_vibrant_vaults:shipping_container[axis=x]
+> setblock 151206 -59 36004 create:mechanical_bearing[facing=up]
+> setblock 151206 -58 36004 create_vibrant_vaults:red_shipping_container[axis=x]
+> setblock 151210 -59 36004 create:mechanical_bearing[facing=up]
+> setblock 151210 -58 36004 create_vibrant_vaults:red_item_vault[axis=x]
+sleep 2
+> data merge block 151202 -58 36004 {Inventory:{Items:[{Slot:0,id:"minecraft:iron_ingot",Count:64b}]}}
+> data merge block 151206 -58 36004 {Inventory:{Items:[{Slot:0,id:"minecraft:iron_ingot",Count:64b}]}}
+> data merge block 151210 -58 36004 {Inventory:{Items:[{Slot:0,id:"minecraft:iron_ingot",Count:64b}]}}
+> cdevtest inv 151202 -58 36004
+> cdevtest inv 151206 -58 36004
+> cdevtest inv 151210 -58 36004
+waitlog verb=inv done=1 10
+> setblock 151202 -60 36004 create:creative_motor[facing=up]
+> setblock 151206 -60 36004 create:creative_motor[facing=up]
+> setblock 151210 -60 36004 create:creative_motor[facing=up]
+sleep 3
+> execute if block 151202 -58 36004 minecraft:air run say VBV05 MOVED1
+> execute if block 151206 -58 36004 minecraft:air run say VBV05 MOVED2
+> execute if block 151210 -58 36004 minecraft:air run say VBV05 MOVED3
+expect \] VBV05 MOVED1$
+expect \] VBV05 MOVED2$
+expect \] VBV05 MOVED3$
+> setblock 151202 -60 36004 minecraft:air
+> setblock 151206 -60 36004 minecraft:air
+> setblock 151210 -60 36004 minecraft:air
+sleep 4
+> execute if block 151202 -58 36004 create_vibrant_vaults:shipping_container run say VBV05 BACK1
+> execute if block 151206 -58 36004 create_vibrant_vaults:red_shipping_container run say VBV05 BACK2
+> execute if block 151210 -58 36004 create_vibrant_vaults:red_item_vault run say VBV05 BACK3
+expect \] VBV05 BACK1$
+expect \] VBV05 BACK2$
+expect \] VBV05 BACK3$
+> cdevtest inv 151202 -58 36004
+> cdevtest inv 151206 -58 36004
+> cdevtest inv 151210 -58 36004
+sleep 1
+count verb=inv slot=0 item="?minecraft:iron_ingot\*64\b == 6
+> setblock 151210 -60 36016 create_vibrant_vaults:shipping_container[axis=x]
+> setblock 151212 -60 36016 create_vibrant_vaults:white_shipping_container[axis=x]
+> setblock 151214 -60 36016 create_vibrant_vaults:orange_shipping_container[axis=x]
+> setblock 151216 -60 36016 create_vibrant_vaults:magenta_shipping_container[axis=x]
+> setblock 151218 -60 36016 create_vibrant_vaults:light_blue_shipping_container[axis=x]
+> setblock 151220 -60 36016 create_vibrant_vaults:yellow_shipping_container[axis=x]
+> setblock 151222 -60 36016 create_vibrant_vaults:lime_shipping_container[axis=x]
+> setblock 151224 -60 36016 create_vibrant_vaults:pink_shipping_container[axis=x]
+> setblock 151226 -60 36016 create_vibrant_vaults:gray_shipping_container[axis=x]
+> setblock 151228 -60 36016 create_vibrant_vaults:light_gray_shipping_container[axis=x]
+> setblock 151230 -60 36016 create_vibrant_vaults:cyan_shipping_container[axis=x]
+> setblock 151232 -60 36016 create_vibrant_vaults:purple_shipping_container[axis=x]
+> setblock 151234 -60 36016 create_vibrant_vaults:blue_shipping_container[axis=x]
+> setblock 151236 -60 36016 create_vibrant_vaults:brown_shipping_container[axis=x]
+> setblock 151238 -60 36016 create_vibrant_vaults:green_shipping_container[axis=x]
+> setblock 151240 -60 36016 create_vibrant_vaults:red_shipping_container[axis=x]
+> setblock 151242 -60 36016 create_vibrant_vaults:black_shipping_container[axis=x]
+sleep 2
+> cdevtest use 151210 -60 36016 held=create:wrench face=up
+> cdevtest use 151212 -60 36016 held=create:wrench face=up
+> cdevtest use 151214 -60 36016 held=create:wrench face=up
+> cdevtest use 151216 -60 36016 held=create:wrench face=up
+> cdevtest use 151218 -60 36016 held=create:wrench face=up
+> cdevtest use 151220 -60 36016 held=create:wrench face=up
+> cdevtest use 151222 -60 36016 held=create:wrench face=up
+> cdevtest use 151224 -60 36016 held=create:wrench face=up
+> cdevtest use 151226 -60 36016 held=create:wrench face=up
+> cdevtest use 151228 -60 36016 held=create:wrench face=up
+> cdevtest use 151230 -60 36016 held=create:wrench face=up
+> cdevtest use 151232 -60 36016 held=create:wrench face=up
+> cdevtest use 151234 -60 36016 held=create:wrench face=up
+> cdevtest use 151236 -60 36016 held=create:wrench face=up
+> cdevtest use 151238 -60 36016 held=create:wrench face=up
+> cdevtest use 151240 -60 36016 held=create:wrench face=up
+> cdevtest use 151242 -60 36016 held=create:wrench face=up
+sleep 1
+count verb=use main=create:wrench\S* .*state="create_vibrant_vaults:[a-z_]*shipping_container\[axis=z == 17
+> fill 151200 -60 36000 151263 -55 36031 minecraft:air
+> kill @e[type=item,x=151200,y=-62,z=36000,dx=64,dy=10,dz=32]
+> forceload remove 151200 36000 151263 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)

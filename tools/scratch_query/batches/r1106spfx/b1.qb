@@ -2,6 +2,8 @@
 pace 1
 
 ## SQ-SPFX-07 | sky island generates
+@family server/worldgen/features
+@feature creative_split
 bootexpect Done \(
 > pbot spawn qa 0 200 0 minecraft:overworld creative
 > locate structure creativeengineering:sky_island
@@ -17,6 +19,8 @@ shell sleep 5; grep -n "sky_island" $INST/kubejs/generation_scripts/worldgen/str
 look locate within ~2000 blocks; grass between y100-250 at the spot; report lists it under group/sky
 
 ## SQ-SPFX-04c | felsic ore in Nullscape crystal peaks
+@family server/worldgen/features
+@feature creative_split
 bootexpect mod data packs on: .*felsic_gear\+nullscape
 > execute in minecraft:the_end run locate biome nullscape:crystal_peaks
 waitlog (nearest|Could not find).*crystal_peaks 300

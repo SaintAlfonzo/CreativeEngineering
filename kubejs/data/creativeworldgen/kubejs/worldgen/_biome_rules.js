@@ -7,7 +7,7 @@
 //
 // Per rule key in the config:
 //   - biome tag <tagPrefix><key> = the biomes its rule matches (ServerEvents.tags);
-//   - each of the mods' own biome modifiers in disable_modifiers is replaced by forge:none, and one
+//   - each of the mods' own biome modifiers in disable_modifiers is replaced by creativeworldgen:off, and one
 //     <modifierPrefix><key> forge:add_features modifier adds the rule's features to the tag at the rule's step
 //     (ServerEvents.highPriorityData: KubeJS's top-priority virtual datapack, above the mod jars);
 //   - remove_features (vanilla patches that Terralith's biome files list) go into one forge:remove_features
@@ -162,7 +162,7 @@
 				var rule = c.rules[key]
 				// "requires": a mod id the rule's features need beyond their own namespace (a feature only one build of
 				// that mod has, e.g. Rustic Delight 1.7.0's giant peppers, registered by Creative Delight's port)
-				if (rule.requires && !Platform.isLoaded(rule.requires)) {
+				if (rule.requires && !global.has.mod(rule.requires)) {
 					skipped.push(key + ': needs ' + rule.requires)
 					return
 				}
@@ -188,7 +188,7 @@
 				added++
 			})
 			Object.keys(disabled).forEach(function (id) {
-				event.add(modifierPath(id), JSON.stringify({ type: 'forge:none' }))
+				event.add(modifierPath(id), JSON.stringify({ type: 'creativeworldgen:off' }))
 			})
 			var removeIds = Object.keys(removed).sort()
 			if (removeIds.length) {
@@ -235,11 +235,64 @@
 					return
 				}
 				biomesOf(c, key).forEach(function (b) {
-					if (!known[b]) problems.push(key + ': no such biome ' + b)
+					if (!known[b]) {
+						// a biome from a mod that is off (a reduced instance) was never registered: not a config error
+						if (modLoaded(b)) problems.push(key + ': no such biome ' + b)
+					}
 					else if (!members[b]) problems.push(key + ': ' + b + ' is not in #' + opts.tagPrefix + key)
 					else pairs++
 				})
 			})
+			// the biome modifiers' result (wild-crops #19: 0 wild sugar cane with the tag right): each rule's features
+			// must be in the live feature list of its biomes at its step, the removed ids in no overworld biome
+			var featureMisses = 0
+			try {
+				var $Decoration = Java.loadClass('net.minecraft.world.level.levelgen.GenerationStep$Decoration')
+				var liveCache = {}
+				var liveFeatures = function (b, step) {
+					var k = b + '|' + step
+					if (liveCache[k]) return liveCache[k]
+					var out = {}
+					var biome = reg.get(new $ResourceLocation(b))
+					var lists = biome ? biome.getGenerationSettings().features() : null
+					var idx = $Decoration.valueOf(String(step).toUpperCase()).ordinal()
+					if (lists && idx < lists.size()) {
+						var it = lists.get(idx).iterator()
+						while (it.hasNext()) {
+							var id = holderId(it.next())
+							if (id) out[id] = true
+						}
+					}
+					return (liveCache[k] = out)
+				}
+				var removedIds = {}
+				Object.keys(c.rules).forEach(function (key) {
+					var rule = c.rules[key]
+					if (rule.requires && !global.has.mod(rule.requires)) return
+					;(rule.remove_features || []).forEach(function (id) { removedIds[id] = true })
+					var features = (rule.features || []).filter(modLoaded)
+					if (!features.length) return
+					biomesOf(c, key).forEach(function (b) {
+						if (!known[b]) return
+						var live = liveFeatures(b, opts.step(rule))
+						features.forEach(function (f) {
+							if (!live[f]) {
+								featureMisses++
+								problems.push(key + ': ' + f + ' is not in the live ' + opts.step(rule) + ' features of ' + b)
+							}
+						})
+					})
+				})
+				Object.keys(overworld).forEach(function (b) {
+					var live = liveFeatures(b, 'vegetal_decoration')
+					Object.keys(removedIds).forEach(function (id) {
+						if (live[id]) problems.push('removed feature ' + id + ' is still in ' + b)
+					})
+				})
+				console.info(LOG + 'live biome features checked: ' + featureMisses + ' rule features missing')
+			} catch (err) {
+				console.error(LOG + 'could not read the live biome features: ' + err)
+			}
 			problems.forEach(function (p) { console.error(LOG + p) })
 			if (opts.reportUnclassified) {
 				var unclassified = Object.keys(overworld).filter(function (b) { return !c.traits[b] }).sort()

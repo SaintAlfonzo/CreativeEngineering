@@ -172,6 +172,8 @@ public class WineYears {
     /** Tooltip line on the blocks wine ages in. */
     public static void addStorageHint(List<Component> tooltip) {
         tooltip.add(Component.translatable("tooltip.vinerybackport.storage_hint").withStyle(ChatFormatting.GRAY));
+        // row temperature #75, ruling CS-73: bottles read their spot's temperature at the start of each aging day
+        tooltip.add(Component.translatable("tooltip.vinerybackport.storage_delay").withStyle(ChatFormatting.GRAY));
     }
 
     public static int getEffectLevel(ItemStack wine, Level level) {
@@ -223,6 +225,25 @@ public class WineYears {
             data.putInt("storageRate", 100);
             data.putInt("storageKind", 0);
         }
+    }
+
+    /**
+     * Ruling CS-73 (row temperature #75): a stored bottle reads its spot's temperature at the start of each aging day
+     * and keeps it until the next. When the bottle's storage began on an earlier day, the age so far is folded in at
+     * the old rate and storage restarts now at the current spot's kind and rate. True when it changed.
+     */
+    public static boolean refreshStorage(ItemStack wine, Level level, BlockPos pos) {
+        CompoundTag data = data(wine);
+        if (data == null || data.getLong("storedSince") < 0) {
+            return false;
+        }
+        VintageClock.Snapshot clock = VintageClock.of(level);
+        if (!VintageClock.isNewDay(data.getLong("storedSince"), clock.ticks(), clock.ticksPerDay())) {
+            return false;
+        }
+        stopStorage(wine, level);
+        startStorage(wine, level, pos);
+        return true;
     }
 
     public static void setWineAgeDays(ItemStack wine, Level level, int days) {

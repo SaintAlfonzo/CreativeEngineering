@@ -283,9 +283,10 @@ def build(args):
 			soil_cats.setdefault(c, []).append(rid)
 	loaded_crops = loaded_ids('crop')
 	covered = {}
+	own = 'creativecompat:botanypots/crop/'  # this generator's output (OUT_RECIPES): a fresh dump lists it too
 	for rid in loaded_crops:
 		j = recipes.get(rid)
-		if j and 'seed' in j:
+		if j and 'seed' in j and not rid.startswith(own):
 			for s in ingredient_ids(j['seed'], tags):
 				covered.setdefault(s, rid)
 

@@ -23,6 +23,11 @@ ServerEvents.tags('item', e => {
 	t.add(e, i.t_flour_corn, i.cornmeal)
 	t.add(e, i.t_flour_or_cornmeal, [i.flour, i.t_flour_corn])
 
+	// Onion and garlic, raw or pickled (dishes/meals #29): every sandwich and wrap, and the other crafts that cook nothing.
+	// Pots, raw foods cooked later, powders, crates and cans keep the raw tags.
+	t.add(e, i.t_onion_any, [i.onion].concat(global.has(i.pickled_onion) ? [i.pickled_onion] : []))
+	t.add(e, i.t_garlic_any, [i.t_crops_garlic].concat(global.has(i.pickled_garlic) ? [i.pickled_garlic] : []))
+
 	// bakeware: one tag per kind (what a baking recipe's `tool` names) + the oven's tool-slot filter
 	t.add(e, i.t_bakeware_baking_sheet, i.baking_sheet)
 	t.add(e, i.t_bakeware_cake_pan, i.cake_pan)

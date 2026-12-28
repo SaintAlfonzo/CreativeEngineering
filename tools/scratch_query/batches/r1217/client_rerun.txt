@@ -1,0 +1,7 @@
+tools/scratch_query/batches/r1217/client.qb CQ-BS-25,TI-31
+tools/scratch_query/batches/r1205/C1_world.qb CQ-EF-01
+tools/scratch_query/batches/r1205/C2_changelog.qb CQ-CL-15
+tools/scratch_query/batches/r1205/C2_mooblooms.qb CQ-MB-10
+tools/scratch_query/batches/r1205/C3_jei.qb CQ-JO-04
+tools/scratch_query/batches/r1205/C3_wthit.qb CQ-WL-14
+tools/scratch_query/batches/r1206cs/csw_client.qb CSW-05

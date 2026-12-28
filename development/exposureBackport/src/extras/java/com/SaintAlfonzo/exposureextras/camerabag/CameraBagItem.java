@@ -27,8 +27,9 @@ import io.github.mortuusars.exposure.Exposure;
 /**
  * Right-click (either hand) opens the bag. See {@link CameraBag} for storage and what it accepts.
  *
- * <p>Dyeable like leather armor ({@code display.color}): the vanilla dye recipe and cauldron washing both
- * key on {@link DyeableLeatherItem}, and smithing upgrades copy the color along with the contents.
+ * <p>Dyeable like leather armor ({@code display.color}): the vanilla dye recipe keys on {@link DyeableLeatherItem},
+ * cauldron washing on the item ({@link CameraBag} adds each bag to the water cauldron's map), and smithing upgrades
+ * copy the color along with the contents.
  */
 public class CameraBagItem extends Item implements DyeableLeatherItem {
 

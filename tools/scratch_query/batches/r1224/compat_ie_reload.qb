@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224 (2026-12-23): Creative Compat rows of the 1.4.0 bugs. Group A superflat (floor top y -61), own area
+# x 154096 to 154127, z 36000 to 36015.
+
+@@section 1
+@@title r1224 superflat: a /reload during another one and Immersive Engineering's arc recycling (engineering-recipes #6)
+@@family server/data/tech
+@@feature creative_compat
+@@phase server
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativecompat creativedevtools
+@@sources feature_writeup/creative_compat.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/IeArcRecyclingTagsMixin.java
+@@table
+## SQ-CMP-77 | /reload while KubeJS shows another one's empty tags: no "Empty array?" crash, arc furnace recycling still works
+@group A
+@commands an arc furnace melts an iron plate (`/cdevtest multiblock`); `/cdevtest reloadrace`, then /reload: its datapack sync runs with KubeJS's recipe event open and its tag view empty, as when a second /reload loads its tags at that moment; a second arc furnace melts an iron plate
+@pass the server stays up; the forced sync is logged and restored; no `Empty array?`; `[arc-recycling] a /reload is in progress` once; both furnaces give an iron ingot (CMP-77)
+@fails `Empty array?` with ArcRecyclingCalculator in the trace: `IeArcRecyclingTagsMixin` not applied (jars before r1224: the fault of engineering-recipes #6); no ingot from the first furnace: the machine setup, not the mixin
+# r1224rep: overlapping /reloads over RCON put the first sync inside the second /reload in four rounds without the crash; the
+# empty view must also start between two calls of that sync, and about ten /reloads fill the 6 GB heap. So the state is forced.
+pace 1
+> forceload add 154096 36000 154127 36015
+sleep 3
+> cdevtest multiblock arcfurnace 154097 -60 36004 slot0=immersiveengineering:plate_iron slot23=immersiveengineering:graphite_electrode slot24=immersiveengineering:graphite_electrode slot25=immersiveengineering:graphite_electrode energy=64000
+expect verb=multiblock .*formed=true
+capture FA verb=multiblock master=(-?\d+),(-?\d+),(-?\d+)
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=\S+ ticks=400 120
+> cdevtest mbfill {FA1} {FA2} {FA3}
+sleep 1
+expect verb=mbfill master=.*items=\S*\b(1[6-9]|2[01]):\S*(iron_ingot|ingot_iron)
+> cdevtest reloadrace
+expect verb=reloadrace armed=true
+> reload
+waitlog verb=reloadrace restored=sync 240
+expect verb=reloadrace forced=sync
+count \[arc-recycling\] a /reload is in progress == 1
+sleep 5
+> cdevtest multiblock arcfurnace 154112 -60 36004 slot0=immersiveengineering:plate_iron slot23=immersiveengineering:graphite_electrode slot24=immersiveengineering:graphite_electrode slot25=immersiveengineering:graphite_electrode energy=64000
+sleep 1
+capture FB verb=multiblock master=(1541[12]\d),(-?\d+),(-?\d+)
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=\S+ ticks=400 120
+> cdevtest mbfill {FB1} {FB2} {FB3}
+sleep 1
+expect verb=mbfill master=1541[12]\d,.*items=\S*\b(1[6-9]|2[01]):\S*(iron_ingot|ingot_iron)
+reject Empty array\?
+reject falling back to vanilla
+reject verb=(multiblock|mbfill|tickwarp|reloadrace) .*error=
+> forceload remove 154096 36000 154127 36015

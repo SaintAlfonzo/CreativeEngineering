@@ -49,6 +49,26 @@ ServerEvents.recipes(e => {
 		// Delight's 22 jelly recipes had 200.
 		R.setCookTime({ type: 'farmersdelight:cooking', id: /^farmersdelight:cooking\/\w+_jelly$/ }, 400, e)
 
+		//######################### Jello #########################
+		// Gelatin in place of the slime ball (sweeteners-and-syrups #2), and by hand a jar of jam and a gelatin in a bowl -> a
+		// jello, as the pack jams (vintagedelight/jams.js); the jar comes back.
+		var GELATIN = global.has('hostiledelight') ? i.refinedgelatin : i.slime
+		if (GELATIN !== i.slime) R.replaceInput({ id: /^fruitsdelight:mixing\/flowing_\w+_jello$/ }, i.slime, GELATIN, e)
+		;['apple', 'bayberry', 'blueberry', 'chorus', 'cranberry', 'durian', 'fig', 'glowberry', 'hamimelon', 'hawberry', 'kiwi',
+			'lemon', 'lychee', 'mango', 'mangosteen', 'melon', 'orange', 'peach', 'pear', 'persimmon', 'pineapple', 'sweetberry'
+		].forEach(n => R.shapeless(i[n + '_jello'], [i[n + '_jelly'], GELATIN, i.bowl], e, n + '_jello_from_jam'))
+
+		//######################### Bellini #########################
+		// A mixed drink of the Keg (food family rule R20): 2 peaches, a sweetener and ice on rice wine -> 1000 mB, 4 bottles.
+		// The Cooking Pot and mixer recipes go (they made it from water and no wine). Without Brewin' they stay.
+		if (global.has('brewinandchewin')) {
+			R.remove({ id: 'farmersdelight:cooking/bellini_cocktail' }, e)
+			R.remove({ id: 'fruitsdelight:mixing/flowing_bellini_cocktail' }, e)
+			R.bncFermenting(Fluid.of(f.bellini_cocktail, 1000), [i.t_fruits_peach, i.t_fruits_peach, i.any_sweetener_brewing, i.t_ice_cubes],
+				f.rice_wine, e, 'bellini_cocktail', { temperature: 2, time: 4800 })
+			R.bncPouring(i.bellini_cocktail, f.bellini_cocktail, e, 'bellini_cocktail')
+		}
+
 		//######################### Jams take slices ######################### Orange and lemon jam (TODO baking/sweets #6,
 		// dishes/jams #6, owner): every whole-fruit slot of Fruits Delight's pot and heated mixing recipes also takes that
 		// fruit's slice, one for one (2 oranges or 2 orange slices, or one of each). Replaces the separate from-slices

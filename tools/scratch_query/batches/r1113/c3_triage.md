@@ -72,9 +72,9 @@ Devtools 11-10 late); `NOSWAP=1` tests the installed jars.
 |---|---|---|
 | SQ-DCM-01 | `creativecommon: 18 of 18 files` | N of N (22 on 11-12) |
 | SQ-PA-02 | `kubejs/data/creativeengineering/paintings/minecraft` | `kubejs/data/creativecompat/paintings/minecraft` |
-| SQ-MIN-01 | `creativeengineering:seasons/arid` | `creativecalendar:seasons/arid` |
+| SQ-MIN-01 | `creativeengineering:seasons/arid` | `creativeatmosphere:seasons/arid` |
 | SQ-ENGM-02 | `creativeengineering:sky_island`, `waystone_ruin` | `creativeworldgen:sky_island`, `creativeworldgen:waystone_ruin_part` (meta structure) |
-| SQ-ENGM-03 | `creativeengineering:shrapnel`, `creativeengineering:millable_seeds` | `creativecompat:shrapnel`, `creativedelight:millable_seeds`; wooden bucket `creativedelight:wooden_bucket` |
+| SQ-ENGM-03 | `creativeengineering:shrapnel`, `creativeengineering:millable_seeds` | `creativeatmosphere:shrapnel`, `creativedelight:millable_seeds`; wooden bucket `creativedelight:wooden_bucket` |
 | SQ-FCK-04 | `creativeengineering:canned_oatmeal` | `creativedelight:canned_oatmeal` |
 | SQ-FCK-18 | tag `creativeengineering:crops/harvest_from_bottom` | `creativedelight:crops/harvest_from_bottom` |
 | SQ-T1-04 | `creativeengineering:mechanical_crafter` | `create:mechanical_crafter` |

@@ -12,16 +12,6 @@ Written for: the owner and the split agents, as the execution record of the Devt
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=de8848053419 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Testing 3), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creativesplit/devtools #4` | Testing | none | Carve Creative Devtools |
-| `generators-and-tests #18` | Testing | CQ-TXP-01, CQ-TXP-02, CQ-TXC-11, TXQ-OFF-01 to -05 | Paired client + own server runs and mismatch matrix finished; experimental Xvfb display (scratch testing expansion item 5, TX-31, TX-07) |
-| `tooling/generators-and-tests #17` | Testing | SQ-TX-19 to -23, CDV-07 | `/cdevtest` probe verbs, tick warp, random ticks and perfBot test verbs (scratch testing expansion item 3) |
-<!-- generated:status_index end open_work -->
-
 | Piece | Gradle project | Folder | Mod id | Ships |
 |---|---|---|---|---|
 | Creative Devtools (bundle) | `:creativeDevtools` | `development/creativeDevtools` | `creativedevtools` | dev `mods/` only (Q6) |
@@ -75,6 +65,7 @@ Package `com.SaintAlfonzo.creativedevtools` (PM = Creative Common's `com.SaintAl
 | PM `worldgen/SpawnDump` | `dump/` | `/dumpspawns` backing class (script loads the new class name) |
 | PM `perf/PerfCommand` | `perf/` | `/cdevperf`; `PerfEvents`, `PerfJfrEvents`, `MobCapLevels` stay (Common perf mixins use them) |
 | new 2026-11-15 `perf/PassBenchCommand` | `perf/` | `/cdevbench passthrough [calls]` and `... enabled <bool>`: pass-through micro benchmark and master switch (blockrunner.md 3.10, plan_passthrough.md 7.1); registered only with Creative Compat loaded |
+| new 2026-12-27 `perf/LootPilesCommand` | `perf/` | `/cdevbench lootpiles` shows and `... lootpiles <collidableOnly\|restingChecks\|cachedRules\|all> <bool>` sets the `[perf.loot_piles]` switches at once (item_physics.md 11); registered only with Creative Atmosphere loaded |
 | PM `worldgen/MassPlacer` | `cdevplace/` | `/cdevplace`; `CEConfig.VerticalAlign` and the `WorldgenConfig.place*` readers moved into `DevtoolsConfig`; `BiomeLayoutTuner.WORLDGEN_DIR` and `PoolTuner.parseLenient` made public for it; its offline test is `tools/worldgen_test/com/SaintAlfonzo/creativedevtools/cdevplace/MassPlacerTest.java` (`tools/test_worldgen_tools.sh` test 2) |
 | `CreativeEngineering.onServerStarted` IE recycling log | `ie/IeRecyclingDiagnostics` | same log lines, registered only when IE is loaded |
 | `kubejs/server_scripts/_lib/dump_*.js`, `loot_dump.js`, `structure_dump.js`, `villager_trades_dump.js` (25 files) | `kubejs/data/creativedevtools/kubejs/dump/` | command names unchanged |
@@ -104,11 +95,13 @@ Tooling repointed: `tools/generators.json` readme, `tools/perf/suite/server.py` 
 
 ### Structure Catalog (added 2026-11-09)
 
-World type "Structure Catalog" (`data/creativedevtools/worldgen/world_preset/structure_catalogue.json`): on first start it lays out every structure by family. `/cdevplace catalogue build | preview | status | stop`, switch `[features] structureCatalogue`, rules `kubejs/generation_scripts/worldgen/structure_world.json`, report `kubejs/exported/structure_catalogue_report.json`. Details and tests: [plan_structure_catalogue.md](plan_structure_catalogue.md).
+World type "Structure Catalog" (`data/creativedevtools/worldgen/world_preset/structure_catalogue.json`): on first start it lays out every structure by family. `/cdevplace catalogue build | preview | status | stop`, switch `[features] structureCatalogue`, rules `kubejs/generation_scripts/worldgen/structure_world.json`, report `kubejs/exported/structure_catalogue_report.json`. Details and tests: [plan_structure_catalogue.md](old_plans_need_execute/plan_structure_catalogue.md).
+
+World type "Oxidized Test" (`data/creativedevtools/worldgen/world_preset/oxidized_test.json`, `oxidizedtest/OxidizedTestWorld`, registered only with Creative Oxidation loaded): on first start, one line per Creative Oxidation target block with a set per stage (plain, exposed, weathered, oxidized, waxed exposed, weathered, oxidized), each set every other property state except waterlogged ones, doors as pairs, then 11 lines for the iron blocks that rust; switch `[features] oxidizedTest`, report `kubejs/exported/oxidized_test_report.json`. Layout and test: [creative_oxidation.md](creative_oxidation.md) OXD-20, plan ruling R45.
 
 ### /cdevtest and the perfBot test verbs (added 2026-11-15)
 
-[plan_scratch_testing_expansion.md](plan_scratch_testing_expansion.md) item 3 (TX-20, TX-21, TX-22, owner decision
+[plan_scratch_testing_expansion.md](old_plans_need_execute/plan_scratch_testing_expansion.md) item 3 (TX-20, TX-21, TX-22, owner decision
 D4). Built 2026-11-15, harness-tested (`bash tools/scratch_query/cdevtest_harness/run.sh`: parser and line format),
 not booted; live rows SQ-TX-01 to -16 in the queue.
 
@@ -118,7 +111,7 @@ with a space, `"` or `=` is double-quoted (a block state prints `state="minecraf
 `verb=<verb> done=1`, or `error=... done=0` (bad argument, unloaded position, exception: every Throwable is caught, so
 a verb cannot crash the server). Positions are integers; `dim=<id>` picks the level (default: the caller's, the
 console's is the overworld). Nothing loads a chunk: an unloaded position is an error (`forceload add` first), box scans
-skip unloaded columns and report `skipped_columns`. Item arguments: `id`, `id*N`, `id{snbt}` with single-quoted SNBT
+skip unloaded columns and report `skipped_columns`, and refuse a box over 262,144 blocks (64 x 64 x 64). Item arguments: `id`, `id*N`, `id{snbt}` with single-quoted SNBT
 strings (the splitter strips double quotes), `none`. Unknown options and extra words are errors, not ignored.
 
 | Verb | Syntax | Prints |
@@ -131,10 +124,10 @@ strings (the splitter strips double quotes), `none`. Unknown options and extra w
 | place | `place X Y Z STATE [flags=3]` | setBlock with those flags (18 = no updates) |
 | items | `items X Y Z R [keep]` | item entities summed by id, XP orb value; discarded unless keep |
 | entities | `entities X Y Z R [type=ID\|#TAG] [nbt]` | one line per entity (type, uuid, pos, health, name, NBT), then `n`, `by_type` |
-| use | `use X Y Z [as=NAME] [held=ITEM] [face=up] [hit=dx,dy,dz] [hand=main\|off\|both\|client] [sneak] [stand=x,y,z]` | block right click per hand, then both hands and the block state; the fake player stands on the clicked block unless `stand=` names the block its feet are in |
+| use | `use X Y Z [as=NAME] [held=ITEM] [face=up] [hit=dx,dy,dz] [hand=main\|off\|both\|client] [sneak] [stand=x,y,z]` | block right click per hand, then both hands and the block state; the fake player stands on the clicked block unless `stand=` names the block its feet are in. With `as=`, `stand=` is refused (tp the bot first) and `sneak` is ignored (`pbot sneak NAME on`) |
 | useair | `useair [as=NAME] [held=ITEM] [hand=both]` | the item's air use (`zq useitem`) |
 | break | `break X Y Z [as=NAME] [held=ITEM] [keep]` | survival break (BreakEvent, harvest check, tool damage), drops within 3 |
-| kill | `kill X Y Z TYPE [n=1] [held=ITEM] [as=NAME] [fire] [keep]` | N mobs summoned as /summon and killed by a player hit of 1000; drops within 4 (XP orbs come 20 ticks later) |
+| kill | `kill X Y Z TYPE [n=1] [held=ITEM] [as=NAME] [fire] [clearfx] [keep]` | N mobs summoned as /summon and killed by a player hit of 1000; drops within 4 (XP orbs come 20 ticks later) |
 | loot | `loot X Y Z [tool=ITEM] [rolls=1]` | Block.getDrops rolled N times, summed (the block stays) |
 | player | `player NAME` | position, rotation, health, food, saturation, exhaustion, air, XP, mode, shift, pose, sprint, using, hands, effects |
 | chunk | `chunk X Z` | ticket level, status, tickets |
@@ -142,16 +135,36 @@ strings (the splitter strips double quotes), `none`. Unknown options and extra w
 | blocktick | `blocktick X Y Z [fluid]` | the scheduled tick run now; state before and after |
 | tickwarp | `tickwarp N` / `stop` / `status` | the next N server ticks back to back (full ticks: only the wait goes); end line `end=done ticks= ms= tps=` |
 | watch | `watch X Y Z TICKS EVERY [what=state\|inv\|tank\|be] [face=]` | a `t=` line every EVERY ticks, then `end=done` |
-| recipes, rdetail, bytype, uses, makes | as `/zq` (`TEXT`, `SERIALIZER`, `ITEM`; `max=`) | recipe lines (`part=fluids\|numbers\|results\|start\|fields\|stepN` extras in rdetail; a `stepN` line carries `fluids=in:<id>@<n>mB` or `-`) |
+| recipes, rdetail, bytype, uses, makes | as `/zq` (`TEXT`, `SERIALIZER`, `ITEM`); `max=` on the first three only | recipe lines (`part=additives\|fluids\|numbers\|results\|start\|fields\|stepN` extras in rdetail; additives = an IE arc furnace's, `N*COUNTxID/ID/...` with every accepted item, 2026-12-23; a `stepN` line carries `fluids=in:<id>@<n>mB` or `-`) |
 | food, item, attrs | `food ITEM` etc. | food values read stack-sensitive; item class, stack size, use ticks; attribute modifiers per slot |
 | reg, tag, tagsof | `reg KIND REGEX`, `tag KIND TAG`, `tagsof ID` | KIND item, block, fluid, entity, block_entity_type, effect, potion, enchantment, recipe_serializer, menu, sound, attribute, biome |
 | potion, states | `potion ID [ING,ING]`, `states` | registered and brewing outputs; block-state count against 2^20 |
-| season | `season BIOME[,BIOME...]` | one line per biome: `type` (Creative Calendar's cached season type, `SeasonTypes.tagged`, read reflectively; `null` = untagged), `enabled`; error `Creative Calendar not loaded` without the jar |
+| season | `season BIOME[,BIOME...]` | one line per biome: `type` (Creative Atmosphere's cached season type, `SeasonTypes.tagged`, read reflectively; `null` = untagged), `enabled`; error `Creative Atmosphere not loaded` without the jar |
 | floating | `floating X Z R [dim=]` (R up to 64) | sand, red sand and gravel with air or cave air right below, y 0 to 140: up to 10 `block pos` lines, then `n`, `shown`, `skipped_columns` |
 | under | `under X Z RCHUNKS [IDTEXT\|-] [DIM] [earth=TAG]` (RCHUNKS up to 32) | per structure start in the loaded chunks (first 30, sorted by id in each chunk; the SQ-EFB judge, `efb_judge.py under` reads it): `id chunk box pieces cols unloaded_cols air_below air_max over6 water_below water_max base_water base_earth ring foreign`; then `starts`, `skipped_chunks`. Earth tag default `creativeworldgen:earth_fill/earth` |
+| cavespot | `cavespot X Y Z [r=40] [sees=flowing] [biome=ID] [dim=]` (r 8 to 64) | camera spot for a cave shot (2026-12-23, CQ-FTW-01): 3 x 3 x 3 cave air at least 4 under the surface, 6 to 12 blocks from an exposed target with a free sight line, best view of up to 250. `sees` is a comma list of ids, `#tags` and `flowing` (water that is no source), the first that gives a spot wins. `sees feet=x,y,z yaw pitch` (for `tp`), `target target_block seen open spots targets surface biome skipped_columns`; error `no cave spot within r`. Forceload r + 24 around it first |
 | nbt | `nbt ITEM` | `item has_tag tag share_tag potion`; a bare id gets `/zq nbt`'s fixed tag `{Potion:"minecraft:water",CustomPotionColor:1}`, `id{snbt}` its own |
-| natspawn | `natspawn X Z CATEGORY [calls=1000] [keep]` (calls up to 50000) | vanilla `NaturalSpawner.spawnCategoryForChunk` run CALLS times on the loaded chunk at X Z without the mob cap (spawn lists, spawn rules, Forge spawn events, player distance 24 to 128 and the pack's shared group data are the real path; a player or bot must stand in range); mobs discarded after each call unless `keep`. One line per type `type n baby pct first first_baby` (first = the first mob of a call, the first of its pack), then `calls mobs chunk category biome nearest_player spawn_dist ms` (vanilla spawns nothing within 24 blocks of the world spawn point, so a chunk there gives almost no mobs). Added 2026-11-30 for SQ-PSM-09 |
-| layerdump | `layerdump` | plan_post_scratch_1115b.md D0: every block with an integer `layers` / `layer` / `height` / `snow_layers` / `thickness` property, min, max, collision and outline height per value (pixels), class `in_tag` (`creativecompat:passthrough_layers`), `d1_out` (D1's out rows) or `new` (owner question); `tag_without_property` lines; file `kubejs/exported/passthrough_layers_dump.json` |
+| natspawn | `natspawn X Z CATEGORY [calls=1000] [keep] [y=A..B] [list=TYPE,..\|all] [nbt=KEY]` (calls up to 50000) | vanilla `NaturalSpawner.spawnCategoryForChunk` run CALLS times on the loaded chunk at X Z without the mob cap (spawn lists, spawn rules, Forge spawn events, player distance 24 to 128 and the pack's shared group data are the real path; a player or bot must stand in range); mobs discarded after each call unless `keep`. One line per type `type n baby pct first first_baby` (first = the first mob of a call, the first of its pack), then `calls mobs chunk category biome nearest_player spawn_dist ms` (vanilla spawns nothing within 24 blocks of the world spawn point, so a chunk there gives almost no mobs). Added 2026-11-30 for SQ-PSM-09. Since 2026-12-23 it counts the mobs that joined the level (a cow swapped for a moobloom counts as the moobloom; `replaced`, `refused` on the summary line), `y=` draws the start positions from those layers (caves, islands), `list=` prints each such mob: `mob pos biome on was nbt` (`on` the block below, `was` the type it replaced, up to 200 lines) |
+| spot | `spot X1 Z1 X2 Z2 BLOCK\|#TAG [win=16x16] [step=16] [y=A..B] [span=N] [air=1] [biome=ID\|#TAG]` (area up to 256 x 256, loaded chunks) | the window with the most matches (that block, `air` air blocks above, not on leaves, in that biome) inside one band of `span` layers: `x z x2 z2 y at n windows skipped_columns` (`y` the band's bottom, `at` one match); `n=0` and no place without a match. For rows that need a snow field, an ice sheet or a cave floor instead of fixed coordinates |
+| metaparts | `metaparts X Z RCHUNKS [load] [avoid=TAG] [exempt=TAG]` (RCHUNKS up to 16) | each part of every Creative Worldgen meta start: `meta chunk part pos biome exempt near hits` (`hits`: corners and center in the biome tag `avoid`, default `creativeworldgen:coast_river`; `near`: that tag within 96 blocks; `exempt`: the meta is in the structure tag `exempt`, default `creativeworldgen:meta/coast_ok`), then `metas parts bad skipped_chunks`. `load` generates structure starts (no terrain) where there are none: the one verb that may load chunks |
+| sleep / wake | `sleep SEL X Y Z`, `wake SEL` | the selected mob or player really sleeps in the bed there (`sleeping`, `pose`; a player's `refused` reason), or gets up |
+| trades | `trades SEL` | one line per trade offer (`a b result uses max xp out`), then `offers` |
+| chore | `chore SEL harvest\|chop\|hunt\|fish\|prospect\|none [as=PLAYER]` | a Minecraft Comes Alive villager starts that chore as if PLAYER (a bot will do) had asked; `none` drops it |
+| lootroll | `lootroll TABLE N [origin=x,y,z] [dim=]` | N rolls of a loot table, `items` summed by id, `empty` rolls; nothing is dropped |
+| keg | `keg X Y Z [dim=]` | a Brewin' and Chewin' keg (2026-12-23): `pos step name heat speed time total recipe want valid`; `step` (1 cold to 5 hot) and `speed` (percent) are what the ferment runs on, set at its last heat reading, `heat` is the live value; `want` / `valid` the recipe's temperature step and whether it ferments now; `recipe=none` without one |
+| rack | `rack X Y Z [dim=]` | Vinery wine storage: `part=spot` (`kind_name` sunny, cellar, cold_ or warm_ of both, `rate` in percent now), then per bottle `part=wine` with the kind and rate it was stored at and its age, then `wines` |
+| heat | `heat X Y Z [dim=]` | Creative Atmosphere at a block: `world` (surroundings), `at` (with the sources), `keg` and `keg_step` (as a keg there reads it), `n` and `sources=TEMP@WEIGHT,...`, `w` after one behind a wall |
+| multiblock, mbfill | `multiblock NAME X Y Z [slotN=ITEM] [tankN=FLUID@MB] [energy=N] [as=]`, `mbfill X Y Z [the same options]` | an Immersive Engineering multiblock placed from the mod's template (lowest corner at X Y Z, not turned) and formed as by a hammer; `mbfill` loads, or without options reads, a formed one by any of its blocks: `master type running energy queue items tanks` |
+| hurts, setenergy | `hurts SEL TICKS`, `setenergy X Y Z N [face=] [store=FIELD]` | each hit the selected mobs or players take (`t source amount final health_before`), then `end=done n amounts`; the energy a block holds (`before energy max`; an Immersive Engineering connector's source buffer is `store=storageToNet`) |
+| fishroll | `fishroll N X Y Z [as=NAME] [held=ROD] [detail]` (N up to 20000) | N catches of the fishing table with a hook in the water at X Y Z, the player and the rod's luck, each sent through Forge's ItemFishedEvent; `luck open_water canceled caught_enchanted items`, then `part=extra`: what listeners dropped at the player (Book Fishing's books; never spawned) with `levels`; `detail` lists enchantments |
+| schematic | `schematic save NAME X1 Y1 Z1 X2 Y2 Z2`, `schematic print NAME X Y Z anchor=x,y,z [gunpowder=64]`, `schematic play X Y Z`, `schematic status X Y Z` | a box saved to `schematics/uploaded/cdevtest/`; that schematic deployed at `anchor` and put into the Schematicannon at X Y Z; `play` a second later starts it (loading the schematic pauses the cannon); `state status placed to_place missing inventories creative_crate` |
+| tickets | `tickets [max=6]` | what keeps chunks loaded: the holders by ticket level (`full partial unloading unfinished`), the unload queues, `forced`; then `part=type` per ticket type: count, levels and up to `max` chunk positions |
+| reloadrace | `reloadrace` | the next datapack sync (after a /reload) runs as if another /reload were loading its tags: KubeJS's recipe event open, its tag view empty; `forced=sync`, then `restored=sync` (missing when a listener threw) |
+| waituntil | `waituntil X Y Z STATE TIMEOUT` | `end=ok\|timeout t= seen=` once the block is STATE (`id` or `id[prop=value]`, unnamed properties free); TIMEOUT in ticks, runs with `tickwarp` |
+| waitcount | `waitcount SEL MIN MAX TIMEOUT` | the same once the number of selected entities is in MIN..MAX |
+| layerdump | `layerdump` | plan_post_scratch_1115b.md D0: every block with an integer `layers` / `layer` / `height` / `snow_layers` / `thickness` property, min, max, collision and outline height per value (pixels), class `in_tag` (`creativeatmosphere:passthrough_layers`), `d1_out` (D1's out rows) or `new` (owner question); `tag_without_property` lines; file `kubejs/exported/passthrough_layers_dump.json` |
+
+SEL is a target selector without spaces (`@e[type=#zq:villagers,limit=1]`).
 
 Acting player: `as=NAME` is an online player or perfBot bot; without it a Forge fake player of that dimension (profile
 `[cdevtest:<dim>]`, one per dimension: a cached fake player keeps its first level) stands above the target, inventory
@@ -167,9 +180,28 @@ ticked use: the bot's own tick counts the use down; end lines `end=finish` with 
 [walk|sprint] [TIMEOUT]` (forward input and yaw each tick, the server's physics, a jump when blocked; end line
 `end=reached|stuck|timeout|stopped` with ticks, distance and speed; `moveto-stop NAME`), `inv NAME get | set SLOT ITEM
 [COUNT] | clear | select SLOT` (0-8 hotbar, 9-35 main, 36-39 armour feet to head, 40 off hand), `vulnerable NAME on|off`
-(default off), `pickup NAME on|off` (items and XP orbs; default on). Both flags survive a respawn. **Loading Protection:**
+(default off), `pickup NAME on|off` (items and XP orbs; default on), `ack NAME on|off` (the bot answers server teleports as a client
+does; default on), `channel NAME CHANNEL [REPLY]` (the bot tells the server it knows that mod channel and answers each message on it
+with an empty message numbered REPLY; without REPLY it prints `asked`, how many it was sent; 2026-12-23). These flags survive a respawn. `use NAME POS` goes on to the held item's own use, aimed at the block,
+when the block takes no action (reply `use <result> item`). **Loading Protection:**
 every bot is exempt one tick after it spawns: a HIGHEST-priority login listener puts the bot one block above its target
 before that mod records the login spot, so the spawn teleport counts as a move (the mod is not read or patched).
+
+`close NAME` closes the menu a use opened, as Escape does (reply `closed=<menu class>`, or `closed=none`).
+
+**How a bot differs from a real player** (`BotPlayer` extends `ServerPlayer`; checked against the code). A test that
+rests on a row marked "no" needs a real client.
+
+| Behavior | Bot |
+|---|---|
+| Class checks | the same: mods look with `instanceof ServerPlayer` / `Player`. An exact `getClass() == ServerPlayer.class` check misses a bot; only Blueprint's `PredicateAttackGoal` and It Takes a Pillage's `ShieldGoal` have one |
+| Movement, fall damage, item use, attack cooldown | yes, driven by the server tick (`doTick`, `checkFallDamage`, `moveto`, `useitem`) |
+| Death | logged in again at the same spot; its data goes through `restoreFrom`, so `PlayerEvent.Clone` and the respawn event fire. No death screen and no walk back to a bed or anchor |
+| Teleport answers | yes (`ack`, default on) |
+| Menus | opened by a use, closed only by `close` |
+| Mod channels | none, unless told with `channel` |
+| Move packets | no: a mixin on `handleMovePlayer` (the Shocked lock) or an anti-cheat check never sees a bot |
+| Anything client-side (key presses, screens, toasts, sounds, particles, rendering) | no |
 
 **Creative Compat reload** (plan_post_scratch_1115b.md E2; registered only when `creativecompat` is loaded, classes in
 `creativedevtools/compat/`): `/cdevreload compat` (server, permission 3) and `/cdevreloadclient compat` (client
@@ -213,13 +245,15 @@ equivalent and stays a per-feature probe question. Every feature reader stays Ku
 
 ## 4. Tests
 
-Scratch server (SQ-CDV, [scratch_queue.md](testing/scratch_queue.md)) and in game:
+Scratch server (SQ-CDV, `scratch_queue.md` (removed 2026-12-01)) and in game:
 
 - [ ] **CDV-01 Load:** `logs/latest.log` has `[creativedevtools] loaded` with the member list `[cdevperfbot, cdevcapture]`
   and no ERROR for `creativedevtools`; `config/creativedevtools-common.toml` has `[debug.*]` and
   `[worldgen.mass_place]`; `creativeengineering-common.toml` has neither after a start.
 - [ ] **CDV-02 Commands:** `/cdevgen list`, `/cdevperf status`, `/cdevplace status`, `/recipescan`, `/dumpworldjei`,
   `/dumpspawns`, `/flowerworld` exist (tab completion) and run; `/dumpall` reports every dump ok.
+  `/dumpall` still blocks the server for one tick while it converts (about 27.5 s, measured 2026-12-06, SQ-TL-13); accepted
+  for a dev command (owner, 2026-12-09).
 - [ ] **CDV-03 Scripts:** `logs/kubejs/server.log` has `[creativedevtools] server scripts ready` and no
   `writeExportJson` / `guardThrowable` ReferenceError; the test recipes show in JEI under `creativedevtools:` ids.
 - [ ] **CDV-04 Probes:** with `[debug.block_state_sync] enabled = true` a dedicated server writes
@@ -251,6 +285,8 @@ loses the tools, Devtools without the new Creative Common fails on the missing h
   Protection exemption (scratch testing expansion item 3). Built, harness PASS, not installed or booted; SQ-TX queued.
   Same day 15:50: `/cdevtest layerdump` (pass-through D0), `/cdevreload compat` and `/cdevreloadclient compat` (E2),
   `/cdevbench` on `Neighbours.SIDES` / `FACES`.
+- 2026-12-04: `sleep`, `wake`, `trades`, `chore`, `lootroll`, `waituntil`, `waitcount`; bots answer teleports (`pbot ack`)
+  and use the held item when a block passes (generators-and-tests #33, #37, #38, #51).
 
 Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
 
@@ -263,5 +299,7 @@ Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
 - 2026-11-17: IE arc-recycling diagnostics moved from Creative Common's CreativeEngineering.onServerStarted into IeRecyclingDiagnostics (IeRecyclingDiagnostics.java)
 - 2026-11-17: The /zq data verbs (recipes, rdetail, bytype, uses, makes, food, item, attrs, reg, potion, tag, tagsof, states; owner decision D4) and the judge verbs season, floating, under, nbt moved into /cdevtest; the /zq probe is retired (TestData.java, TestJudges.java)
 - 2026-11-30: `/cdevtest natspawn` runs the real natural spawner on one chunk without the mob cap, for the baby squid, glow squid and dolphin share (SQ-PSM-09; the water mob caps of 5 never let 60 of a type gather); pure tally `SpawnTally` in the cdevtest harness (TestSpawns.java, SpawnTally.java)
+- 2026-12-23: probes for the r1222 batch faults (TODO `generators-and-tests #85`): `/cdevtest spot` and `metaparts` (TestSpots.java), `natspawn` counts what joined the level and takes `y=`, `list=`, `nbt=` (MB-97's plain cow was the mob a swap had thrown away), `under` ends with `parts=` (the structures inside a meta start, so a located castle is found in its meta; SQ-NW-05)
+- 2026-12-23: verbs for the draft rows of r1224: `keg`, `rack`, `heat` (TestBrew.java), `multiblock`, `mbfill` (TestIe.java), `hurts`, `setenergy` (TestHits.java), `fishroll` (TestFishing.java), `schematic` (TestSchematic.java), `reloadrace` (TestReloadRace.java) and `/pbot channel` (BotConnection.java). Each needs its mod only when called (`X not loaded` without it). Rows: tools/scratch_query/batches/r1224/verbs_heat.qb, verbs_shock.qb, verbs_misc.qb
 
 Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-CDV-04 PASS (30 createmechanicalcrafting recipes plus the sequenced assembly test).

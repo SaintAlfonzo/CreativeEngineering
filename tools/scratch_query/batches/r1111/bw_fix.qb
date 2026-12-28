@@ -1,5 +1,7 @@
 pace 2
 ## SQ-VH-09 | Nether fortress (Better Fortresses replaces the vanilla one) and bastion
+@family server/nether/worldgen
+@feature visceral_heap
 > execute in minecraft:the_nether run locate structure betterfortresses:fortress
 waitlog (nearest betterfortresses:fortress is at|Could not find) 300
 > execute in minecraft:the_nether run locate structure minecraft:bastion_remnant

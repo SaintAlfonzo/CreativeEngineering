@@ -60,12 +60,6 @@
     "kubejs/data/terralith/worldgen/placed_feature/shrubland/cold/cone_trees.json",
     "kubejs/data/terralith/worldgen/placed_feature/skylands/summer/trees.json",
     "kubejs/data/terralith/worldgen/placed_feature/skylands/trees.json",
-    "kubejs/data/terralith/worldgen/placed_feature/swamp/orchid/flowers.json",
-    "kubejs/data/vinery/worldgen/configured_feature/red_grape_bush.json",
-    "kubejs/data/vinery/worldgen/configured_feature/savanna_red_grape_bush.json",
-    "kubejs/data/vinery/worldgen/configured_feature/savanna_white_grape_bush.json",
-    "kubejs/data/vinery/worldgen/configured_feature/taiga_red_grape_bush.json",
-    "kubejs/data/vinery/worldgen/configured_feature/taiga_white_grape_bush.json",
-    "kubejs/data/vinery/worldgen/configured_feature/white_grape_bush.json"
+    "kubejs/data/terralith/worldgen/placed_feature/swamp/orchid/flowers.json"
   ]
 }

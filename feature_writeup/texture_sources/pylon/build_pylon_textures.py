@@ -101,4 +101,9 @@ for t, m, z in METALS:
 			im.putpixel((x, y), c6.getpixel((x, y)))
 	im.save(tsw)
 	run(COMB, tsw, ring_p, f'{OUT}/pylon_{t}_top.png')
+# 4. rubber-covered face (R68): the LV side swapped to the rubber palette, then the same 3 px border as the metal
+# sides laid back over it, so the border is not darkened by the swap
+rsw = os.path.join(TMP, 'side_sw_rubber.png')
+run(SWAP, f'{OUT}/pylon_lv_side.png', rubber, rsw)
+run(COMB, rsw, ov_p, f'{OUT}/pylon_rubber_side.png')
 print('wrote', sorted(os.listdir(OUT)))

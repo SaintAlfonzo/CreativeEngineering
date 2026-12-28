@@ -1,0 +1,926 @@
+# Scratch run r1205w row writer C1 (2026-12-04): never-run tests of crops, seasons on crops, Botany Pots, Farming for
+# Blockheads (shipping bin, traps), vine shearing and Snow! Real Magic. Not run. Client rows: void capture world (plains),
+# own 32 x 32 cell (x 12000 + 32 n, z 12192). Server rows: group A superflat, own cell (x 12000 + 32 n, z 12400).
+# Biome-bound checks need a client world in that biome (client_capture.md 2.5: the biome is per spec group, no
+# /fillbiome in 1.19.2): those rows are drafts. Map: perf/runs/r1205w/C1_map.csv.
+
+@@section 1
+@@title C1 crops, seasons, farming blocks, client and server (r1205w)
+@@family client/tooltips/farming
+@@feature crops
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativedelight creativeatmosphere creativedevtools
+@@sources feature_writeup/crops.md
+@@code development/creativeDelight/src/main development/creativeCommon/src/main development/creativeAtmosphere/src/main kubejs/assets/creativedelight
+
+## CQ-CR-03 | WTHIT growth lines: hemp, tobacco, grapes, no doubles
+@group client
+@commands place hemp, tobacco, a red grape bush, an empty and a planted grapevine stem, wheat, cocoa, sweet berries, a melon stem, nether wart at set ages; look at each
+@pass CR-59: hemp 0 %, 25, 50, 75, "Growth: Mature" on the last bottom stage, its top half "Mature"; CR-60: tobacco stage 0 / 3 / 7 -> 0 %, 43 %, "Mature"; CR-62: red grape bush stages 1 / 2 / 3 -> 33 %, "67% (Harvestable)", "Mature", an empty stem no line, a planted stem from 25 %; CR-64: each shows exactly one Growth line
+@fails crop_growth.json (stage map), the WTHIT crop progress provider (Creative Delight)
+@from CR-59 CR-60 CR-62 CR-64
+do {"macro": "clean_shot"}
+do {"look": {"from": "12004 103 12196", "at": "12004 101 12200"}}
+do {"wait": "chunks"}
+> forceload add 12000 12192 12015 12207
+> fill 12000 100 12192 12015 100 12207 minecraft:farmland[moisture=7]
+> fill 12000 101 12192 12015 106 12207 minecraft:air
+> setblock 12002 101 12198 the_dirty_stuff:tobacco_seeds[blockstate=0]
+> setblock 12004 101 12198 the_dirty_stuff:tobacco_seeds[blockstate=3]
+> setblock 12006 101 12198 the_dirty_stuff:tobacco_seeds[blockstate=7]
+> setblock 12008 101 12198 minecraft:wheat[age=3]
+> setblock 12010 101 12198 minecraft:melon_stem[age=4]
+> cdevtest state 12002 101 12198
+do {"look": {"from": "12002 102.6 12196", "at": "12002 101.3 12198"}}
+shot tobacco_0
+do {"look": {"from": "12004 102.6 12196", "at": "12004 101.3 12198"}}
+shot tobacco_3
+do {"look": {"from": "12006 102.6 12196", "at": "12006 101.3 12198"}}
+shot tobacco_7
+do {"look": {"from": "12008 102.6 12196", "at": "12008 101.3 12198"}}
+shot wheat_one_line
+do {"look": {"from": "12010 102.6 12196", "at": "12010 101.3 12198"}}
+shot melon_stem_one_line
+do {"macro": "clean_shot_end"}
+look tobacco 0 %, 43 %, "Mature"; wheat and the melon stem one Growth line each. Hemp, grapes, the stem cases and the other CR-64 plants: place them by hand (block ids from `cdevtest reg block`), or extend this row from those replies
+
+## CQ-CR-04 | Hoe tooltips: harvest area lines
+@group client
+@commands tooltips of wooden, stone, copper, golden, iron, steel, manasteel, diamond, netherite, elementium, echo, felsic and dragon hoes
+@pass CR-26: wooden / stone no harvest lines; copper / golden "Harvest area: 2x2, toward where you look"; iron / steel / manasteel "3x3"; diamond / netherite / elementium "4x4, toward where you look"; echo / felsic / dragon "5x5"; each with an area also has the right-click / break line
+@fails the hoe area table and tooltip (Creative Delight harvest)
+@from CR-26
+@reviewed 2026-12-11
+# manasteel 3x3 is the owner's ruling (crops #64, 2026-12-10): the game gave 4x4 in r1209ff, a product fix in the
+# scratch-fixes plan G4; the row stays as written
+do {"tooltip_text": "minecraft:wooden_hoe", "reject": "Harvest area"}
+do {"tooltip_text": "minecraft:stone_hoe", "reject": "Harvest area"}
+do {"tooltip_text": "everythingcopper:copper_hoe", "expect": "Harvest area: 2x2, toward where you look"}
+do {"tooltip_text": "minecraft:golden_hoe", "expect": "Harvest area: 2x2"}
+do {"tooltip_text": "minecraft:iron_hoe", "expect": "Harvest area: 3x3"}
+do {"tooltip_text": "botania:manasteel_hoe", "expect": "Harvest area: 3x3"}
+do {"tooltip_text": "minecraft:diamond_hoe", "expect": "Harvest area: 4x4, toward where you look"}
+do {"tooltip_text": "minecraft:netherite_hoe", "expect": "Harvest area: 4x4"}
+do {"tooltip_text": "botania:elementium_hoe", "expect": "Harvest area: 4x4"}
+do {"tooltip_text": "creativeequipment:echo_hoe", "expect": "Harvest area: 5x5"}
+do {"tooltip_text": "felsic_gear:felsic_hoe", "expect": "Harvest area: 5x5"}
+do {"tooltip_text": "dragonloot:dragon_hoe", "expect": "Harvest area: 5x5"}
+look each hoe with an area also prints the right-click / break line in its READ lines; the IE steel hoe by hand (id not in the dump)
+
+## CQ-CR-05 | Seasons on crop tooltips and WTHIT here lines in plains; greenhouse glass; reload of crop_seasons.json
+@group client
+@commands tooltips of the listed seeds and saplings; wheat on farmland in plains, `/season set MID_SPRING`, `MID_SUMMER`, `MID_WINTER`, look; glass 5 and 10 blocks above, one to the side; hemp and tobacco in mid_winter
+@pass CR-89: (values of CR-112, CR-115, CR-116) wheat seeds "Fertile: Spring" / "Offseason: Winter, Frozen, Arid"; glow berries "Fertile: y<0" / "Offseason: y>64"; red grape seeds "Fertile: Temperate biomes" / "Offseason: Frozen biomes, Arid biomes"; no Serene Seasons "Fertile Seasons" line; CR-90: plains wheat green "Fertile here: grows faster" in mid_spring, none in mid_summer, red "Offseason here: grows slower" in mid_winter, gone with glass 5 above; CR-99: glass 10 above in mid_winter -> green "Greenhouse: preventing offseason debuff", one to the side red again, mid_spring with glass red "Greenhouse: preventing fertile season buff", mid_summer none; CR-92 (plains part): hemp and tobacco red "Offseason here" in mid_winter
+@fails crop_seasons.json, the season tooltip handler, the WTHIT season line and greenhouse check (Creative Atmosphere)
+@from CR-89 CR-90 CR-92 CR-99 CR-112 CR-115 CR-116
+@reviewed 2026-12-24
+# 2026-12-24: r1209ff looked over the wheat (old look offset, WTHIT read Farmland): the target step now proves the
+# crosshair. `season set` takes capital names only. Tooltip values follow the crops #66 redesign.
+do {"tooltip_text": "minecraft:wheat_seeds", "expect": "Fertile: Spring"}
+do {"tooltip_text": "minecraft:wheat_seeds", "expect": "Offseason: Winter, Frozen, Arid"}
+do {"tooltip_text": "minecraft:wheat_seeds", "reject": "Fertile Seasons"}
+do {"tooltip_text": "minecraft:glow_berries", "expect": "Fertile: y<0"}
+do {"tooltip_text": "minecraft:glow_berries", "expect": "Offseason: y>64"}
+do {"tooltip_text": "vinery:red_grape_seeds", "expect": "Fertile: Temperate biomes"}
+do {"tooltip_text": "vinery:red_grape_seeds", "expect": "Offseason: Frozen biomes, Arid biomes"}
+do {"macro": "clean_shot"}
+do {"look": {"from": "12036 103 12196", "at": "12036 101 12200"}}
+do {"wait": "chunks"}
+> forceload add 12032 12192 12047 12207
+> fill 12032 100 12192 12047 100 12207 minecraft:farmland[moisture=7]
+> fill 12032 101 12192 12047 115 12207 minecraft:air
+> setblock 12034 101 12198 minecraft:wheat[age=2]
+> setblock 12040 101 12198 minecraft:wheat[age=2]
+> season set MID_SPRING
+do {"wait": 20}
+do {"look": {"from": "12034 102.6 12196", "at": "12034 101.3 12198"}}
+do {"wait": 10}
+do {"target": true, "expect": "minecraft:wheat at 12034 101 12198"}
+shot wheat_mid_spring
+> season set MID_SUMMER
+do {"wait": 20}
+shot wheat_mid_summer
+> season set MID_WINTER
+do {"wait": 20}
+shot wheat_mid_winter
+> setblock 12034 106 12198 minecraft:glass
+do {"wait": 20}
+shot wheat_winter_glass5
+> setblock 12040 111 12198 minecraft:glass
+do {"look": {"from": "12040 102.6 12196", "at": "12040 101.3 12198"}}
+do {"wait": 10}
+do {"target": true, "expect": "minecraft:wheat at 12040 101 12198"}
+do {"wait": 20}
+shot wheat_winter_glass10
+> setblock 12040 111 12198 minecraft:air
+> setblock 12041 111 12198 minecraft:glass
+do {"wait": 20}
+shot wheat_winter_glass_side
+> setblock 12041 111 12198 minecraft:air
+> setblock 12040 111 12198 minecraft:glass
+> season set MID_SPRING
+do {"wait": 20}
+shot wheat_spring_glass10
+> season set MID_SUMMER
+do {"wait": 20}
+shot wheat_summer_glass10
+do {"macro": "clean_shot_end"}
+look the WTHIT here line in each shot as in the pass text (green spring, none summer, red winter, none under glass 5 above; greenhouse lines with glass 10 above; red with the pane to the side). Pot / mango / fig / taiga grape / Vinery apple tooltips and hemp / tobacco in winter by hand or a follow-up from the reg replies
+
+## CQ-CR-06 | Biome-bound season lines (desert, jungle, taiga, savanna, mushroom fields, Nether, End, caves)
+@family client/world/farming
+@group client
+@commands the CR-92 colony, CR-93, CR-94, CR-95, CR-96, CR-98 setups in each named biome and dimension
+@pass CR-92: crimson fungus colony red in the overworld, green in the Nether; CR-93: nether wart red in the overworld, green in the Nether, chorus flower and Ender crop green in the End, red in the overworld; CR-94: glow berries at y -10 green, y 60 nothing, y 140 red, seasons do not change it; CR-95: a red mushroom colony in Mushroom Fields green all year, in plains temperate; CR-96: pineapple in a jungle green wet / nothing dry, tobacco in a desert green dry / nothing wet, potato in a jungle red all year; CR-98: grapes by biome as listed
+@fails crop_seasons.json biome classes, SeasonTypes
+@from CR-92 CR-93 CR-94 CR-95 CR-96 CR-98
+@reviewed 2026-12-08
+# the plains halves, CR-94 and the Nether / End halves (the void world has both dimensions; `execute in` + tp). The
+# jungle, desert, taiga, savanna and mushroom fields halves (CR-95 green, CR-96, CR-98) need a client world in that
+# biome (client_capture.md 2.5): by hand
+do {"macro": "clean_shot"}
+> forceload add 12128 12192 12143 12207
+> fill 12128 100 12192 12143 100 12207 minecraft:grass_block
+> fill 12128 101 12192 12143 106 12207 minecraft:air
+> setblock 12130 100 12200 minecraft:crimson_nylium
+> setblock 12130 101 12200 nethersdelight:crimson_fungus_colony
+> setblock 12133 100 12200 minecraft:soul_sand
+> setblock 12133 101 12200 minecraft:nether_wart[age=1]
+> setblock 12136 100 12200 minecraft:end_stone
+> setblock 12136 101 12200 minecraft:chorus_flower
+> setblock 12139 100 12200 minecraft:end_stone
+> setblock 12139 101 12200 endersdelight:chorus_flame_block[age=1]
+> setblock 12142 100 12200 minecraft:mycelium
+> setblock 12142 101 12200 farmersdelight:red_mushroom_colony
+> season set mid_winter
+do {"wait": 20}
+do {"look": {"from": "12130.5 102.6 12197.5", "at": "12130.5 101.3 12200.5"}}
+shot ow_crimson_colony_winter
+do {"look": {"from": "12133.5 102.6 12197.5", "at": "12133.5 101.3 12200.5"}}
+shot ow_nether_wart
+do {"look": {"from": "12136.5 102.6 12197.5", "at": "12136.5 101.3 12200.5"}}
+shot ow_chorus_flower
+do {"look": {"from": "12139.5 102.6 12197.5", "at": "12139.5 101.3 12200.5"}}
+shot ow_ender_crop
+do {"look": {"from": "12142.5 102.6 12197.5", "at": "12142.5 101.3 12200.5"}}
+shot ow_mushroom_colony_winter
+> season set mid_spring
+do {"wait": 20}
+shot ow_mushroom_colony_spring
+# CR-94: glow berries under a ceiling at y -10, 60, 140, two seasons
+> fill 12128 -8 12194 12131 -8 12197 minecraft:stone
+> setblock 12129 -9 12195 minecraft:cave_vines[berries=true]
+> fill 12128 62 12194 12131 62 12197 minecraft:stone
+> setblock 12129 61 12195 minecraft:cave_vines[berries=true]
+> fill 12128 142 12194 12131 142 12197 minecraft:stone
+> setblock 12129 141 12195 minecraft:cave_vines[berries=true]
+do {"look": {"from": "12129.5 -10.4 12192.5", "at": "12129.5 -8.6 12195.5"}}
+do {"wait": "chunks"}
+shot glow_berries_y_minus10_spring
+do {"look": {"from": "12129.5 59.6 12192.5", "at": "12129.5 61.4 12195.5"}}
+do {"wait": "chunks"}
+shot glow_berries_y60_spring
+do {"look": {"from": "12129.5 139.6 12192.5", "at": "12129.5 141.4 12195.5"}}
+do {"wait": "chunks"}
+shot glow_berries_y140_spring
+> season set mid_winter
+do {"wait": 20}
+shot glow_berries_y140_winter
+do {"look": {"from": "12129.5 -10.4 12192.5", "at": "12129.5 -8.6 12195.5"}}
+do {"wait": "chunks"}
+shot glow_berries_y_minus10_winter
+# Nether: the crimson colony and nether wart green
+> execute in minecraft:the_nether run forceload add 12128 12192 12143 12207
+> execute in minecraft:the_nether run fill 12128 99 12192 12143 99 12207 minecraft:netherrack
+> execute in minecraft:the_nether run fill 12128 100 12192 12143 106 12207 minecraft:air
+> execute in minecraft:the_nether run setblock 12130 99 12200 minecraft:crimson_nylium
+> execute in minecraft:the_nether run setblock 12130 100 12200 nethersdelight:crimson_fungus_colony
+> execute in minecraft:the_nether run setblock 12133 99 12200 minecraft:soul_sand
+> execute in minecraft:the_nether run setblock 12133 100 12200 minecraft:nether_wart[age=1]
+> execute in minecraft:the_nether run tp @s 12131.5 100 12196.5
+do {"wait": "chunks"}
+do {"look": {"from": "12130.5 101.6 12197.5", "at": "12130.5 100.3 12200.5"}}
+shot nether_crimson_colony
+do {"look": {"from": "12133.5 101.6 12197.5", "at": "12133.5 100.3 12200.5"}}
+shot nether_nether_wart
+do {"player_pos": true, "expect": "dim minecraft:the_nether"}
+# End: chorus flower and the Ender crop green
+> execute in minecraft:the_end run forceload add 12128 12192 12143 12207
+> execute in minecraft:the_end run fill 12128 99 12192 12143 99 12207 minecraft:end_stone
+> execute in minecraft:the_end run fill 12128 100 12192 12143 106 12207 minecraft:air
+> execute in minecraft:the_end run setblock 12136 100 12200 minecraft:chorus_flower
+> execute in minecraft:the_end run setblock 12139 100 12200 endersdelight:chorus_flame_block[age=1]
+> execute in minecraft:the_end run tp @s 12137.5 100 12196.5
+do {"wait": "chunks"}
+do {"look": {"from": "12136.5 101.6 12197.5", "at": "12136.5 100.3 12200.5"}}
+shot end_chorus_flower
+do {"look": {"from": "12139.5 101.6 12197.5", "at": "12139.5 100.3 12200.5"}}
+shot end_ender_crop
+do {"player_pos": true, "expect": "dim minecraft:the_end"}
+> execute in minecraft:the_end run forceload remove 12128 12192 12143 12207
+> execute in minecraft:the_nether run forceload remove 12128 12192 12143 12207
+> execute in minecraft:overworld run tp @s 12136.5 101 12196.5
+do {"wait": "chunks"}
+> season set mid_spring
+> fill 12128 101 12192 12143 106 12207 minecraft:air
+do {"macro": "clean_shot_end"}
+look WTHIT season line per shot: overworld crimson colony, nether wart, chorus flower and Ender crop red, Nether colony and wart green, End chorus flower and Ender crop green (CR-92, CR-93); glow berries green at y -10, nothing at y 60, red at y 140, the same in spring and winter (CR-94); the plains mushroom colony red in winter, green in spring (CR-95 plains half). The biome halves in jungle, desert, taiga, savanna and mushroom fields (CR-95, CR-96, CR-98) by hand
+
+## CQ-CR-07 | Crop overrides and config: crop_growth.json override with F3+T; WTHIT toggles; season reload
+@group client
+@commands copy crop_growth.json to `kubejs/assets/creativedelight/` with salmonberry harvest 4, F3+T; delete, F3+T; WTHIT "Crop progress" off; `[crop_growth] enabled = false`; `showHarvestable = false`; wheat moved to cold in crop_seasons.json, `/reload`
+@pass CR-66: stage 3 salmonberry loses "(Harvestable)" with the override, back after delete; CR-65: WTHIT toggle off removes all the added lines (wheat too), `enabled = false` only the added ones, `showHarvestable = false` drops "(Harvestable)"; CR-97: the wheat tooltip and WTHIT change to the cold lines without a restart, back after
+@fails crop_growth.json loader (resource reload listener), the WTHIT config key, crop_seasons reload listener
+@from CR-65 CR-66 CR-97
+@reviewed 2026-12-08
+# keys (CDConfig.java): creativedelight-common.toml [qol] wthitCropLine (the on/off of the added lines; the doc's
+# `[crop_growth] enabled`) and [crop_growth] showHarvestable; the own config watcher reloads both. The override goes to
+# GAME/kubejs/assets/creativedelight/crop_growth.json (the client game dir has a copy of kubejs/, client_capture.md 2.6);
+# crop_seasons.json is GAME/kubejs/generation_scripts/worldgen/crop_seasons.json. WTHIT's own "Crop progress" toggle
+# (CR-65 first half) is a WTHIT config screen: by hand
+do {"macro": "clean_shot"}
+> forceload add 12160 12192 12175 12207
+> fill 12160 100 12192 12175 100 12207 minecraft:grass_block
+> fill 12160 101 12192 12175 106 12207 minecraft:air
+> setblock 12164 101 12200 delightful:salmonberry_bush[age=3]
+> setblock 12168 100 12200 minecraft:farmland[moisture=7]
+> setblock 12168 101 12200 minecraft:wheat[age=3]
+do {"look": {"from": "12164.5 102.6 12197.5", "at": "12164.5 101.3 12200.5"}}
+do {"wait": "chunks"}
+shot salmonberry_stage3_default
+# CR-66: override with harvest 4, F3+T; delete it, F3+T
+shell mkdir -p kubejs/assets/creativedelight && python3 -I -c "import sys; t=open(sys.argv[1]).read(); n=t.replace('[\"delightful:salmonberry_bush\"], \"harvest\": 3', '[\"delightful:salmonberry_bush\"], \"harvest\": 4'); assert n != t; open('kubejs/assets/creativedelight/crop_growth.json','w').write(n)" "$INST/development/creativeDelight/src/main/resources/assets/creativedelight/crop_growth.json"
+key F3+t
+do {"wait": "resources"}
+do {"look": {"from": "12164.5 102.6 12197.5", "at": "12164.5 101.3 12200.5"}}
+shot salmonberry_stage3_override4
+shell rm -f kubejs/assets/creativedelight/crop_growth.json
+key F3+t
+do {"wait": "resources"}
+do {"look": {"from": "12164.5 102.6 12197.5", "at": "12164.5 101.3 12200.5"}}
+shot salmonberry_stage3_after_delete
+# CR-65 second half: showHarvestable false, then the line switch off
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml crop_growth showHarvestable false
+waitlog \[creativecommon\] creativedelight-common\.toml reloaded 40
+do {"look": {"from": "12164.5 102.6 12197.5", "at": "12164.5 101.3 12200.5"}}
+shot salmonberry_no_harvestable
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml crop_growth showHarvestable true
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml qol wthitCropLine false
+waitlog \[creativecommon\] creativedelight-common\.toml reloaded 40
+do {"look": {"from": "12164.5 102.6 12197.5", "at": "12164.5 101.3 12200.5"}}
+shot salmonberry_cropline_off
+do {"look": {"from": "12168.5 102.6 12197.5", "at": "12168.5 101.3 12200.5"}}
+shot wheat_cropline_off
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml qol wthitCropLine true
+waitlog \[creativecommon\] creativedelight-common\.toml reloaded 40
+# CR-97: wheat moved from temperate to cold, /reload; back
+do {"tooltip_text": "minecraft:wheat_seeds"}
+shell cp kubejs/generation_scripts/worldgen/crop_seasons.json cr07_crop_seasons.bak && python3 -I -c "import json; p='kubejs/generation_scripts/worldgen/crop_seasons.json'; d=json.load(open(p)); b=d['blocks']; b['temperate'].remove('minecraft:wheat'); b['cold'].append('minecraft:wheat'); json.dump(d, open(p, 'w'), indent=1)"
+> reload
+do {"wait": 100}
+do {"tooltip_text": "minecraft:wheat_seeds"}
+do {"look": {"from": "12168.5 102.6 12197.5", "at": "12168.5 101.3 12200.5"}}
+shot wheat_cold_after_reload
+shell mv cr07_crop_seasons.bak kubejs/generation_scripts/worldgen/crop_seasons.json
+> reload
+do {"wait": 100}
+do {"tooltip_text": "minecraft:wheat_seeds"}
+> fill 12160 100 12192 12175 106 12207 minecraft:air
+do {"macro": "clean_shot_end"}
+look CR-66: stage 3 salmonberry "(Harvestable)" in the default shot, gone with the override, back after the delete; CR-65: no "(Harvestable)" with showHarvestable false; with wthitCropLine false the added line gone on the salmonberry, wheat keeps WTHIT's own Growth line (the doc's "only the added ones"); CR-97: the wheat seeds tooltip season READ lines and the wheat WTHIT line read cold after the first reload and temperate again after the second. WTHIT's own "Crop progress" toggle by hand
+
+## SQ-CR-41 | Right-click harvest: flax halves, weeds, tomatoes, glow berries hoe, weeds no replant and on rich soils
+@family server/blocks/farming
+@group A
+@commands fake-player right clicks (`cdevtest use`) on ripe flax top / bottom, ripe weeds (empty hand, hoe), a ripe bottom tomato vine and a vine on a rope, an iron hoe under a ripe glow berry vine; weed item on rich farmland, rich soil, fertile soil
+@fails the right-click harvest rules (Creative Delight harvest), weeds placement tag
+@code development/creativeDelight/src/main
+@from CR-09 CR-16 CR-17 CR-20 CR-108 CR-109
+@reviewed 2026-12-08
+@pass CR-09: flax top half nothing, bottom half harvested, replanted, top gone; CR-16 / CR-108 (owner, 2026-12-05): ripe weeds right-clicked with an empty hand or a hoe are removed and drop; broken they drop dandelions and weeds; CR-17: bottom vine replanted at stage 0, rope vine picked back to stage 0; CR-20: only the tip in range is picked; CR-109: the weed item places on all three soils
+# states: supplementaries:flax[age=0..7,half=lower|upper] (Supplementaries blockstate), immersive_weathering:weeds[age=0..7],
+# farmersdelight:tomatoes[age=0..3,ropelogged], minecraft:cave_vines / cave_vines_plant[berries]; Fertile Soil is
+# immersive_weathering:mulch_block (crops.md 2.4). Model: r1204 w3_play.qb SQ-W3G-01
+pace 0.3
+> gamerule randomTickSpeed 0
+> gamerule doMobSpawning false
+> time set noon
+> forceload add 12000 12400 12015 12415
+sleep 2
+> fill 12000 -61 12400 12015 -61 12415 minecraft:farmland[moisture=7]
+> fill 12000 -60 12400 12015 -54 12415 minecraft:air
+# CR-09 flax halves
+> setblock 12002 -60 12402 supplementaries:flax[age=7,half=lower]
+> setblock 12002 -59 12402 supplementaries:flax[age=7,half=upper]
+> cdevtest use 12002 -59 12402 face=north stand=12002,-60,12404
+> execute if block 12002 -59 12402 supplementaries:flax[age=7,half=upper] run say CR41 FLAX_TOP_NOTHING
+> cdevtest use 12002 -60 12402 face=north stand=12002,-60,12404
+> execute if block 12002 -60 12402 supplementaries:flax[half=lower] unless block 12002 -60 12402 supplementaries:flax[age=7] run say CR41 FLAX_REPLANTED
+> execute unless block 12002 -59 12402 supplementaries:flax run say CR41 FLAX_TOP_GONE
+> cdevtest items 12002 -60 12402 3
+expect \] CR41 FLAX_TOP_NOTHING\s*$
+expect \] CR41 FLAX_REPLANTED\s*$
+expect \] CR41 FLAX_TOP_GONE\s*$
+expect verb=items items=\S*supplementaries:flax
+# CR-16 / CR-108 weeds: empty hand, hoe, break
+> setblock 12005 -60 12402 immersive_weathering:weeds[age=7]
+> cdevtest use 12005 -60 12402 face=up stand=12005,-60,12404
+> execute if block 12005 -60 12402 minecraft:air run say CR41 WEEDS_HAND_REMOVED
+> cdevtest items 12005 -60 12402 3
+> setblock 12007 -60 12402 immersive_weathering:weeds[age=3]
+> cdevtest use 12007 -60 12402 held=minecraft:iron_hoe face=up stand=12007,-60,12404
+> execute if block 12007 -60 12402 minecraft:air run say CR41 WEEDS_HOE_REMOVED
+> setblock 12009 -60 12402 immersive_weathering:weeds[age=7]
+> cdevtest break 12009 -60 12402
+expect \] CR41 WEEDS_HAND_REMOVED\s*$
+expect \] CR41 WEEDS_HOE_REMOVED\s*$
+expect verb=break drops=(?=\S*minecraft:dandelion)(?=\S*immersive_weathering:weeds)
+# CR-17 tomatoes: ripe bottom vine replanted; ripe rope vine picked
+> setblock 12002 -60 12406 farmersdelight:tomatoes[age=3,ropelogged=false]
+> cdevtest use 12002 -60 12406 face=up stand=12002,-60,12408
+> execute if block 12002 -60 12406 farmersdelight:tomatoes[age=0] run say CR41 TOMATO_BOTTOM_REPLANTED
+> setblock 12005 -60 12406 farmersdelight:tomatoes[age=1,ropelogged=false]
+> setblock 12005 -59 12406 farmersdelight:tomatoes[age=3,ropelogged=true]
+> setblock 12005 -58 12406 minecraft:stone
+> cdevtest use 12005 -59 12406 face=north stand=12005,-60,12408
+> execute if block 12005 -59 12406 farmersdelight:tomatoes[age=0,ropelogged=true] run say CR41 TOMATO_ROPE_PICKED
+> cdevtest items 12005 -59 12406 3
+expect \] CR41 TOMATO_BOTTOM_REPLANTED\s*$
+expect \] CR41 TOMATO_ROPE_PICKED\s*$
+expect verb=items items=\S*farmersdelight:tomato:
+# CR-20 glow berries: an iron hoe under a ripe 3-long vine picks only the tip
+> fill 12009 -56 12406 12011 -56 12408 minecraft:stone
+> setblock 12010 -57 12407 minecraft:cave_vines_plant[berries=true]
+> setblock 12010 -58 12407 minecraft:cave_vines_plant[berries=true]
+> setblock 12010 -59 12407 minecraft:cave_vines[berries=true]
+> setblock 12010 -61 12407 minecraft:stone
+> cdevtest use 12010 -59 12407 held=minecraft:iron_hoe face=down stand=12010,-60,12409
+> cdevtest state 12010 -59 12407
+> cdevtest state 12010 -58 12407
+> cdevtest state 12010 -57 12407
+> execute if block 12010 -59 12407 minecraft:cave_vines[berries=false] run say CR41 GLOW_TIP_PICKED
+> execute if block 12010 -57 12407 minecraft:cave_vines_plant[berries=true] run say CR41 GLOW_TOP_KEPT
+expect \] CR41 GLOW_TIP_PICKED\s*$
+expect \] CR41 GLOW_TOP_KEPT\s*$
+# CR-109: the weed item places on Rich Farmland, Rich Soil and Fertile Soil
+> setblock 12002 -61 12412 farmersdelight:rich_soil_farmland
+> setblock 12005 -61 12412 farmersdelight:rich_soil
+> setblock 12008 -61 12412 immersive_weathering:mulch_block
+> cdevtest use 12002 -61 12412 held=immersive_weathering:weeds face=up
+> cdevtest use 12005 -61 12412 held=immersive_weathering:weeds face=up
+> cdevtest use 12008 -61 12412 held=immersive_weathering:weeds face=up
+> cdevtest count 12000 -60 12412 12010 -60 12412 immersive_weathering:weeds
+expect verb=count block=immersive_weathering:weeds n=3\b
+> gamerule randomTickSpeed 3
+> fill 12000 -60 12400 12015 -54 12415 minecraft:air
+> fill 12000 -61 12400 12015 -61 12415 minecraft:grass_block
+look CR-20: the middle vine (y -58) state: the hoe's range from where the fake player stands may reach it (a pick there is a FAIL only if the tip stayed ripe); CR-109's second half (no weeds appear by themselves on rich soils over days) by hand or a long randomtick follow-up
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-CR-42 | Coffee drain, fruit trees, grape bush on fertile soil, no wild flax, pepper config, melon stem wait across restart
+@family server/blocks/farming
+@group A
+@commands coffee on basalt beside wheat with randomtick; an orange sapling grown and a fruiting leaf clicked; red grape seeds on fertile soil and farmland; `[crop_drops.bell_peppers]` edits with `/reload`; a melon stem with one melon, restart mid-wait; winter vs summer melon growth
+@pass CR-34: a Farmer's Respite coffee bush beside wheat breaks on its first random tick (cell air), all 24 wheat stay, no Wither Roots or Wild Coffee Bush; a stage-2 stem picked by hand gives 1 `rusticdelight:coffee_beans` (the coffee merge, item_merges.md 2.8) and goes to age 0; CR-37: a fruiting leaf drops an orange and turns plain, hand-placed leaves never flower; CR-13: record whether red grape seeds plant on fertile soil, farmland refused; CR-46: no wild flax by rivers or beaches (group B); CR-70: `weights 6:1:1` and `[NCH.cfg] CROP_DROPS.redWeight overridden` in the log, `enabled = false` -> `rewrote 0 of 1`; CR-77: the 2nd melon about 5 minutes after the restart (stem_fruit.dat keeps the time); CR-76: winter melons grow slower than summer, WTHIT red line by hand; CR-91: open plot later than glass in winter (eyeball, client)
+@code development/creativeDelight/src/main development/creativeCommon/src/main
+@from CR-13 CR-34 CR-37 CR-46 CR-70 CR-76 CR-77 CR-91
+@reviewed 2026-12-11
+# ids: farmersrespite:coffee_bush[half] / coffee_stem[age,facing] / wither_roots / wild_coffee_bush (Farmer's Respite
+# blockstates), fruitsdelight:orange_leaves[type=leaves|flowers|fruits], Fertile Soil = immersive_weathering:mulch_block.
+# Pepper keys: creativedelight-common.toml [crop_drops.bell_peppers] enabled / redWeight / redBonusChance (CDConfig.java),
+# read by crop_drops.js on /reload. CR-77 / CR-76 (melon timing across a restart, winter vs summer), CR-46 (group B
+# worldgen) and CR-91 (client eyeball) are not in these steps
+pace 0.3
+> gamerule randomTickSpeed 0
+> gamerule doMobSpawning false
+> time set noon
+> forceload add 12032 12400 12047 12415
+sleep 2
+> fill 12032 -61 12400 12047 -61 12415 minecraft:grass_block
+> fill 12032 -60 12400 12047 -54 12415 minecraft:air
+# CR-13: red grape seeds on Fertile Soil (record), on Farmland refused
+> setblock 12034 -61 12402 immersive_weathering:mulch_block
+> setblock 12037 -61 12402 minecraft:farmland[moisture=7]
+> cdevtest use 12034 -61 12402 held=vinery:red_grape_seeds face=up
+> cdevtest use 12037 -61 12402 held=vinery:red_grape_seeds face=up
+> cdevtest state 12034 -60 12402
+> cdevtest state 12037 -60 12402
+expect verb=state pos=12037,-60,12402 state=minecraft:air
+# CR-34: the FR coffee plant is removed by the coffee merge (CoffeeBushRemovedMixin): it breaks on a random tick and
+# never drains the wheat; a stage-2 stem picked by hand gives Rustic's coffee beans
+> fill 12038 -61 12406 12044 -61 12412 minecraft:farmland[moisture=7]
+> setblock 12041 -61 12409 minecraft:basalt
+> fill 12039 -60 12407 12043 -60 12411 minecraft:wheat[age=7]
+> setblock 12041 -60 12409 farmersrespite:coffee_bush[half=lower]
+> setblock 12041 -59 12409 farmersrespite:coffee_bush[half=upper]
+> cdevtest count 12039 -60 12407 12043 -60 12411 minecraft:wheat
+> cdevtest randomtick 12039 -60 12407 12043 -58 12411 400
+> cdevtest count 12039 -60 12407 12043 -60 12411 minecraft:wheat
+> cdevtest count 12039 -60 12407 12043 -59 12411 farmersrespite:wither_roots
+> cdevtest count 12039 -60 12407 12043 -59 12411 farmersrespite:wild_coffee_bush
+> cdevtest state 12041 -60 12409
+expect verb=count block=farmersrespite:wild_coffee_bush n=0\b
+count verb=count block=minecraft:wheat n=24\b == 2
+expect verb=count block=farmersrespite:wither_roots n=0\b
+expect verb=state pos=12041,-60,12409 state=minecraft:air
+> setblock 12034 -61 12409 minecraft:basalt
+> setblock 12034 -60 12409 farmersrespite:coffee_stem[age=2,facing=north]
+> cdevtest use 12034 -60 12409 face=north stand=12034,-60,12411
+> cdevtest items 12034 -60 12409 3
+> cdevtest state 12034 -60 12409
+expect verb=items items=rusticdelight:coffee_beans:1\b
+expect verb=state pos=12034,-60,12409 state="farmersrespite:coffee_stem\[(?=.*age=0)
+# CR-37: a fruiting leaf drops an orange and turns plain; a hand-placed leaf never flowers
+> setblock 12034 -58 12414 minecraft:oak_log
+> setblock 12035 -58 12414 fruitsdelight:orange_leaves[type=fruits]
+> cdevtest use 12035 -58 12414 face=north stand=12035,-60,12412
+> cdevtest items 12035 -58 12414 3
+> cdevtest state 12035 -58 12414
+expect verb=items items=\S*fruitsdelight:orange:
+expect verb=state pos=12035,-58,12414 state="fruitsdelight:orange_leaves\[(?=.*type=leaves)
+> setblock 12038 -60 12414 minecraft:oak_log
+> cdevtest use 12038 -60 12414 held=fruitsdelight:orange_leaves face=up
+> cdevtest randomtick 12038 -59 12414 12038 -59 12414 2000
+> cdevtest state 12038 -59 12414
+expect verb=state pos=12038,-59,12414 state="fruitsdelight:orange_leaves\[(?=.*type=leaves)
+# CR-70: pepper weights from the toml on /reload; switch off; defaults back
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml crop_drops.bell_peppers redWeight 6 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml crop_drops.bell_peppers redBonusChance 0.0
+waitlog \[creativecommon\] creativedelight-common\.toml reloaded 40
+> reload
+waitlog bell peppers: weights 6:1:1 120
+expect \[NCH\.cfg\] \S*CROP_DROPS\.redWeight overridden
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml crop_drops.bell_peppers enabled false
+waitlog \[creativecommon\] creativedelight-common\.toml reloaded 40
+> reload
+sleep 20
+count bell peppers: weights 6:1:1 == 1
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml crop_drops.bell_peppers enabled true && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml crop_drops.bell_peppers redWeight 1 && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml crop_drops.bell_peppers redBonusChance 0.15
+waitlog \[creativecommon\] creativedelight-common\.toml reloaded 40
+> reload
+sleep 20
+> gamerule randomTickSpeed 3
+> fill 12032 -60 12400 12047 -54 12415 minecraft:air
+look CR-13: record the mulch_block state line (red grape bush planted or air; the test only records it); CR-34 is checked above (coffee bush cell air after the random ticks, both wheat counts 24, no wither roots; stem gives 1 rusticdelight:coffee_beans); the wild_coffee_bush count 0; CR-70: after `enabled = false` the reload's crop-drops line (the doc's `rewrote 0 of 1`, or a skip line) and no second weights line. CR-77 / CR-76 (melon wait across a restart, winter vs summer), CR-46 (group B: no wild flax by rivers or beaches) and CR-91 (client) by hand or their own rows
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## CQ-BOT-02 | Botany Pots: JEI times, soil modifier, no bone meal, tooltip
+@family client/jei/farming
+@feature botany_pots
+@group client
+@commands JEI on wheat seeds, wild tomatoes, a poppy in a pot; the soil page; bone meal on a growing pot; tooltip of a pot (TT-43)
+@pass BOT-02: wheat 9600 ticks (8:00); BOT-08: wild tomatoes 9600 (crop speed); BOT-03: poppy 2400; BOT-04: a faster soil grows faster; BOT-05: bone meal does nothing and is not used; BOT-07: the pot tooltip as TT-43
+@fails the Botany Pots crop data overrides (kubejs data), the bone meal block
+@sources feature_writeup/botany_pots.md
+@code kubejs/data development/creativeCommon/src/main
+@from BOT-02 BOT-03 BOT-04 BOT-05 BOT-07 BOT-08
+do {"wait": "jei"}
+do {"screen": "jei_uses:minecraft:wheat_seeds"}
+shot wheat_seeds_uses
+do {"screen": "jei_uses:minecraft:poppy"}
+shot poppy_uses
+do {"screen": "jei_uses:botanypots:terracotta_botany_pot"}
+shot pot_uses
+do {"screen": "close"}
+do {"tooltip_text": "botanypots:terracotta_botany_pot"}
+look the Botany Pots crop page for wheat reads 9600 ticks (8:00), poppy 2400; wild tomatoes 9600 by hand; soil modifiers above 1 on the soil page; the pot tooltip READ against TT-43. BOT-05 bone meal: server-checkable with `cdevtest use held=minecraft:bone_meal` on a planted pot and `cdevtest be` before / after
+
+## CQ-SHB-04 | Shipping bin: craft and place, slots, JEI and WTHIT; rabbit trap tooltip
+@family client/jei/farming
+@feature farming_for_blockheads
+@group client
+@commands JEI recipe of the shipping bin; place it facing west; open it, shift-click crops, try an output slot; WTHIT; trap item tooltip with and without Shift
+@pass SHB-01: `IWI / WEW / IGI` recipe, the bin faces the player, art shows, an axe breaks it fast and it drops itself; SHB-07: shift-click goes to the inputs, an output slot refuses; SHB-12: JEI shows the bin recipe and the 12 value rows, WTHIT the stored value; SHB-26: three behavior lines, with Shift the catch list by name
+@fails the shipping bin and trap blocks (Creative Delight farming), their menus and JEI category
+@sources feature_writeup/farming_for_blockheads.md
+@code development/creativeDelight/src/main
+@from SHB-01 SHB-07 SHB-12 SHB-26
+@reviewed 2026-12-08
+@absent farmingforblockheads:shipping_bin farmingforblockheads:rabbit_trap (registered 2026-11-25, after the last /dumpall)
+# ids farmingforblockheads:shipping_bin and :rabbit_trap (r1201d rows/SHB.qb). ShippingBinMenu: 0-5 inputs, 6-11
+# outputs, 12-38 main inventory, 39-47 hotbar. 5 wheat (20 points) stays below one load, so nothing sells while open
+do {"wait": "jei"}
+do {"screen": "jei_recipes:farmingforblockheads:shipping_bin"}
+shot bin_recipe
+do {"screen": "jei_uses:farmingforblockheads:shipping_bin"}
+shot bin_value_rows
+do {"screen": "close"}
+do {"tooltip_text": "farmingforblockheads:rabbit_trap"}
+do {"tooltip_text": "farmingforblockheads:rabbit_trap", "shift": true}
+do {"macro": "clean_shot"}
+> forceload add 12192 12192 12207 12207
+> fill 12192 100 12192 12207 100 12207 minecraft:stone
+> fill 12192 101 12192 12207 106 12207 minecraft:air
+> clear @s
+> item replace entity @s hotbar.0 with farmingforblockheads:shipping_bin
+> item replace entity @s inventory.0 with minecraft:wheat 5
+> item replace entity @s inventory.1 with minecraft:carrot 3
+do {"slot": 0}
+do {"look": {"from": "12197.5 102.62 12200.5", "at": "12194.5 100.9 12200.5"}}
+do {"use": "block"}
+do {"wait": 10}
+> cdevtest state 12194 101 12200
+expect verb=state pos=12194,101,12200 state="farmingforblockheads:shipping_bin\[(?=.*facing=east)
+do {"look": {"from": "12197.5 102.62 12200.5", "at": "12194.5 101.5 12200.5"}}
+do {"use": "block"}
+do {"wait": 10}
+do {"assert_screen": "ShippingBinScreen"}
+do {"click_slot": 12, "shift": true}
+do {"wait": 5}
+do {"slot_item": 0, "expect": "minecraft:wheat x5"}
+do {"click_slot": 13}
+do {"click_slot": 6}
+do {"wait": 5}
+do {"slot_item": 6, "expect": "empty"}
+do {"click_slot": 13}
+shot bin_gui
+do {"press": "escape"}
+do {"look": {"from": "12197.5 102.6 12200.5", "at": "12194.5 101.5 12200.5"}}
+do {"wait": 10}
+shot bin_wthit_value
+> cdevtest break 12194 101 12200 held=minecraft:iron_axe
+expect verb=break drops=\S*farmingforblockheads:shipping_bin:1
+> clear @s
+> fill 12192 101 12192 12207 106 12207 minecraft:air
+do {"macro": "clean_shot_end"}
+look SHB-01: the bin_recipe page `IWI / WEW / IGI`, the bin art facing the player (east) in bin_gui's world shot, the axe break dropped the bin; SHB-12: bin_value_rows lists the 12 value rows, bin_wthit_value the stored value (20); SHB-26: three behavior lines in the plain trap READ, the catch list by name in the Shift READ; the axe break speed by hand
+
+## SQ-SHB-52 | Shipping bin sales, courier walk and timeout, rabbit trap lure and release (server)
+@family server/blocks/farming
+@feature farming_for_blockheads
+@group A
+@commands bot sells 63 wheat and 31 carrots; courier spawns under a roof; spawn point behind a maze with `courierWalkTimeoutTicks` 200; a rabbit trap in plains with chickens, bot 10 blocks away; release the trap 8 times
+@pass SHB-04: 63 wheat -> 1 emerald, 32 taken, 31 stay; 31 carrots -> 1 emerald, 26 taken, 5 stay, 27 points; SHB-10: crate on the bin, courier walks in from about the configured distance, takes it, walks out, drinks invisibility and vanishes, no damage; SHB-18: teleports after 60 s with the Enderman sound, after 10 s at 200; SHB-21: the nearest chicken walks in, the trap snaps; SHB-22: the chicken steps out, the trap pops off with 7 of 8 uses, gone after 8
+@sources feature_writeup/farming_for_blockheads.md
+@code development/creativeDelight/src/main
+@from SHB-04 SHB-10 SHB-18 SHB-21 SHB-22
+@reviewed 2026-12-08
+@absent farmingforblockheads:shipping_bin farmingforblockheads:courier_spawn farmingforblockheads:shipping_crate farmingforblockheads:courier farmingforblockheads:rabbit_trap (registered 2026-11-25, after the last /dumpall)
+# steps from r1201d rows/SHB.qb SQ-SHB-02, -05, -06 and -08 (ids, bin NBT, courier tags); bin slots 0-5 inputs, 6-11
+# outputs; [shipping_bin] courierWalkTimeoutTicks in creativedelight-common.toml (CDConfig.java). A courier held by
+# Slowness 255 cannot walk, so it reaches the bin only by the timeout teleport
+# r1209ff: group A runs spawn-animals=false, which discards the summoned chickens; the row turns animals on, and off after
+edit sed -i 's/^spawn-animals=.*/spawn-animals=true/' server.properties
+restart
+pace 0.5
+> gamerule doMobSpawning false
+> time set noon
+> forceload add 12064 12400 12127 12415
+sleep 3
+> fill 12064 -61 12400 12127 -61 12415 minecraft:stone
+> fill 12064 -60 12400 12127 -54 12415 minecraft:air
+# SHB-04: 63 wheat sells one load (32 taken, 31 stay); 31 carrots one load (26 taken, 5 stay, 27 points left)
+> setblock 12066 -60 12402 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:wheat",Count:63b}]}
+> setblock 12070 -60 12402 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:carrot",Count:31b}]}
+sleep 4
+> data get block 12066 -60 12402
+> data get block 12070 -60 12402
+expect 12066, -60, 12402 has the following block data: .*(\{Count: 31b, Slot: 0b, id: "minecraft:wheat"\}|\{Slot: 0b, id: "minecraft:wheat", Count: 31b\})
+expect 12066, -60, 12402 has the following block data: .*minecraft:emerald
+expect 12070, -60, 12402 has the following block data: .*(\{Count: 5b, Slot: 0b, id: "minecraft:carrot"\}|\{Slot: 0b, id: "minecraft:carrot", Count: 5b\})
+expect 12070, -60, 12402 has the following block data: .*Value: 27\b
+# SHB-10: under a roof a crate lands on the bin and a courier comes, takes it and leaves
+> fill 12074 -58 12400 12078 -58 12404 minecraft:stone
+> setblock 12076 -60 12402 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:wheat",Count:32b}]}
+sleep 2
+> execute if entity @e[type=farmingforblockheads:shipping_crate,x=12076,y=-59,z=12402,distance=..2] run say SHB52 CRATE
+> execute positioned 12076 -60 12402 if entity @e[type=farmingforblockheads:courier,distance=..20] run say SHB52 COURIER
+sleep 75
+> execute positioned 12076 -60 12402 unless entity @e[type=farmingforblockheads:courier,distance=..40] run say SHB52 COURIER_GONE
+> execute positioned 12076 -59 12402 unless entity @e[type=farmingforblockheads:shipping_crate,distance=..2] run say SHB52 CRATE_TAKEN
+expect \] SHB52 CRATE\s*$
+expect \] SHB52 COURIER\s*$
+expect \] SHB52 COURIER_GONE\s*$
+expect \] SHB52 CRATE_TAKEN\s*$
+# SHB-18: a courier that cannot walk teleports to the bin at the timeout: 200 ticks (10 s); the default 1200 (60 s)
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml shipping_bin courierWalkTimeoutTicks 200
+waitlog \[creativecommon\] creativedelight-common\.toml reloaded 40
+> setblock 12120 -61 12408 farmingforblockheads:courier_spawn
+> fill 12088 -58 12406 12092 -58 12410 minecraft:stone
+> setblock 12090 -60 12408 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:wheat",Count:32b}]}
+sleep 2
+> effect give @e[type=farmingforblockheads:courier] minecraft:slowness 120 255 true
+sleep 5
+> execute positioned 12090 -60 12408 unless entity @e[type=farmingforblockheads:courier,distance=..4] run say SHB52 T200_NOT_YET
+sleep 8
+> execute positioned 12090 -60 12408 if entity @e[type=farmingforblockheads:courier,distance=..4] run say SHB52 T200_TELEPORTED
+> kill @e[type=farmingforblockheads:courier]
+> kill @e[type=farmingforblockheads:shipping_crate]
+> setblock 12090 -60 12408 minecraft:air
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml shipping_bin courierWalkTimeoutTicks 1200
+waitlog \[creativecommon\] creativedelight-common\.toml reloaded 40
+> setblock 12090 -60 12408 farmingforblockheads:shipping_bin[facing=north]{Items:[{Slot:0b,id:"minecraft:wheat",Count:32b}]}
+sleep 2
+> effect give @e[type=farmingforblockheads:courier] minecraft:slowness 120 255 true
+sleep 50
+> execute positioned 12090 -60 12408 unless entity @e[type=farmingforblockheads:courier,distance=..4] run say SHB52 T1200_NOT_YET
+sleep 15
+> execute positioned 12090 -60 12408 if entity @e[type=farmingforblockheads:courier,distance=..4] run say SHB52 T1200_TELEPORTED
+expect \] SHB52 T200_NOT_YET\s*$
+expect \] SHB52 T200_TELEPORTED\s*$
+expect \] SHB52 T1200_NOT_YET\s*$
+expect \] SHB52 T1200_TELEPORTED\s*$
+> kill @e[type=farmingforblockheads:courier]
+> kill @e[type=farmingforblockheads:shipping_crate]
+> setblock 12120 -61 12408 minecraft:stone
+# SHB-21 / SHB-22: a chicken lured in, released 7 of 8 uses; a trap at 7 uses is gone after its 8th release
+> pbot spawn shb52 12100.5 -60 12414.5 minecraft:overworld survival
+sleep 3
+> setblock 12100 -60 12404 farmingforblockheads:rabbit_trap[facing=north]
+> summon minecraft:chicken 12104.5 -60 12404.5 {PersistenceRequired:1b}
+sleep 20
+> data get block 12100 -60 12404
+expect 12100, -60, 12404 has the following block data: .*CaughtEntity: \{.*id: "minecraft:chicken"
+> cdevtest use 12100 -60 12404 as=shb52 face=up
+sleep 1
+> execute if block 12100 -60 12404 minecraft:air run say SHB52 TRAP_POPPED
+> execute if entity @e[type=minecraft:item,x=12100.5,y=-60,z=12404.5,distance=..3,nbt={Item:{id:"farmingforblockheads:rabbit_trap",tag:{TrapDamage:1}}}] run say SHB52 TRAP_7_LEFT
+> kill @e[type=minecraft:item,x=12100.5,y=-60,z=12404.5,distance=..4]
+> kill @e[type=minecraft:chicken,x=12100.5,y=-60,z=12404.5,distance=..8]
+> cdevtest use 12107 -61 12404 as=shb52 held=farmingforblockheads:rabbit_trap{TrapDamage:7} face=up
+> summon minecraft:chicken 12111.5 -60 12404.5 {PersistenceRequired:1b}
+sleep 20
+> cdevtest use 12107 -60 12404 as=shb52 face=up
+sleep 1
+> execute positioned 12107.5 -60 12404.5 unless entity @e[type=minecraft:item,distance=..3,nbt={Item:{id:"farmingforblockheads:rabbit_trap"}}] run say SHB52 TRAP_8TH_GONE
+expect \] SHB52 TRAP_POPPED\s*$
+expect \] SHB52 TRAP_7_LEFT\s*$
+expect \] SHB52 TRAP_8TH_GONE\s*$
+> pbot remove shb52
+> kill @e[type=minecraft:chicken,x=12064,y=-64,z=12400,dx=64,dy=10,dz=16]
+> fill 12064 -60 12400 12127 -54 12415 minecraft:air
+edit sed -i 's/^spawn-animals=.*/spawn-animals=false/' server.properties
+restart
+look SHB-10: courier walk-in and invisibility drink by eye (the console shows arrival and departure only); SHB-18: the Enderman sound at the teleport by hand; SHB-21: the chicken walks in (CaughtEntity), r1126q SQ-SHB-08 failed this (TODO mod-integration #44): a FAIL here is that known bug
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## CQ-VS-10 | Vine shearing: trimmed look, second shear, Botania vine, weeping tip, look toggle
+@family client/world/farming
+@feature vine_shearing
+@group client
+@commands shears on a Floral Enchantment poppy vine 4 long, again on the cut vine; a Botania solid vine; the bottom tip of a weeping vine; `[vine_shearing] trimmedLook = false`, F3+T
+@pass VS-01: 1 durability, vines below vanish, the cut block trimmed like Quark's cut vine, WTHIT "Sheared, stops growing"; VS-03: a second shear does nothing; VS-04: Botania solid vine trimmed in tinted green, stops spreading; VS-05: weeping tip 1 durability, WTHIT "Stopped growing", no growth at high tick speed, bone meal still adds; VS-10: with trimmedLook false the sheared flower vines draw whole
+@fails VineShearing handler (Creative Compat), its `fertile` property, VineShearingClient (trimmed model), WthitSheared
+@sources feature_writeup/vine_shearing.md
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/block
+@from VS-01 VS-03 VS-04 VS-05 VS-10
+@reviewed 2026-12-24
+# r1224 2026-12-24: rewritten. The r1215 FAIL was the row: no block was loaded where the client aimed. Own platform, waits
+# for chunks, and the vines, second shear and look toggle that were left to the hand. The shear sound is not read here.
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule fallDamage false
+> gamemode creative @s
+> forceload add 101120 0 101140 20
+do {"wait": 20}
+> fill 101120 119 0 101140 128 20 minecraft:air
+> fill 101120 119 0 101140 119 20 minecraft:smooth_stone
+> tp @s 101130.5 120 2.5 0 10
+do {"wait": "chunks"}
+> fill 101122 120 10 101132 124 10 minecraft:stone
+> fill 101124 120 9 101124 123 9 floralench:poppy_vine[south=true]
+> fill 101128 121 9 101128 122 9 botania:solid_vine[south=true]
+> setblock 101135 124 9 minecraft:netherrack
+> setblock 101135 123 9 minecraft:weeping_vines_plant
+> setblock 101135 122 9 minecraft:weeping_vines[age=0]
+> gamemode survival @s
+> item replace entity @s hotbar.0 with minecraft:shears
+do [{"slot": 0}, {"wait": 5}]
+do [{"look": {"from": "101124.5 121.62 6.8", "at": "101124.5 122.5 9.95"}}, {"wait": 15}]
+do {"target": true, "expect": "block floralench:poppy_vine"}
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+> execute if block 101124 122 9 floralench:poppy_vine[fertile=false] run say VS10 poppy cut
+> execute if block 101124 121 9 minecraft:air if block 101124 120 9 minecraft:air run say VS10 poppy below gone
+> execute if block 101124 123 9 floralench:poppy_vine[fertile=true] run say VS10 poppy above grows
+> execute if entity @s[nbt={SelectedItem:{id:"minecraft:shears",tag:{Damage:1}}}] run say VS10 damage 1
+shot wthit_poppy crop=hud:wthit
+shot poppy_cut hide=hud,hand,crosshair
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+> execute if entity @s[nbt={SelectedItem:{id:"minecraft:shears",tag:{Damage:1}}}] run say VS10 second shear nothing
+do [{"look": {"from": "101128.5 121.62 6.8", "at": "101128.5 122.5 9.95"}}, {"wait": 15}]
+do {"target": true, "expect": "block botania:solid_vine"}
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+> execute if block 101128 122 9 botania:solid_vine[fertile=false] if block 101128 121 9 minecraft:air run say VS10 solid cut
+> execute if entity @s[nbt={SelectedItem:{id:"minecraft:shears",tag:{Damage:2}}}] run say VS10 damage 2
+shot solid_cut hide=hud,hand,crosshair
+do [{"look": {"from": "101135.5 121.62 6.8", "at": "101135.5 122.8 9.5"}}, {"wait": 15}]
+do {"target": true, "expect": "block minecraft:weeping_vines"}
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+> execute if block 101135 122 9 minecraft:weeping_vines[age=25] run say VS10 tip capped
+> execute if entity @s[nbt={SelectedItem:{id:"minecraft:shears",tag:{Damage:3}}}] run say VS10 damage 3
+shot wthit_weeping crop=hud:wthit
+# the unsheared vine above would spread too
+> fill 101124 122 9 101124 123 9 minecraft:air
+> cdevtest randomtick 101123 120 9 101135 123 9 200
+waitlog verb=randomtick done= 120
+> execute if block 101135 121 9 minecraft:air if block 101135 122 9 minecraft:weeping_vines run say VS10 tip did not grow
+> execute if block 101128 121 9 minecraft:air if block 101127 122 9 minecraft:air if block 101129 122 9 minecraft:air run say VS10 solid did not spread
+> item replace entity @s hotbar.0 with minecraft:bone_meal 4
+do {"wait": 5}
+do [{"walk": 2, "keys": "use"}, {"wait": 10}]
+> execute if block 101135 122 9 minecraft:weeping_vines_plant unless block 101135 121 9 minecraft:air run say VS10 bone meal grows
+> setblock 101124 122 9 floralench:poppy_vine[south=true,fertile=false]
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml vine_shearing trimmedLook false
+sleep 5
+do {"reload": true}
+do [{"look": {"from": "101124.5 121.62 6.8", "at": "101124.5 122.5 9.95"}}, {"wait": 15}]
+shot poppy_toggle_off hide=hud,hand,crosshair
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml vine_shearing trimmedLook true
+sleep 5
+do {"reload": true}
+expect \] VS10 poppy cut$
+expect \] VS10 poppy below gone$
+expect \] VS10 poppy above grows$
+expect \] VS10 damage 1$
+expect \] VS10 second shear nothing$
+expect \] VS10 solid cut$
+expect \] VS10 damage 2$
+expect \] VS10 tip capped$
+expect \] VS10 damage 3$
+expect \] VS10 tip did not grow$
+expect \] VS10 solid did not spread$
+expect \] VS10 bone meal grows$
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> gamemode creative @s
+> fill 101120 119 0 101140 128 20 minecraft:air
+> forceload remove 101120 0 101140 20
+> gamerule fallDamage true
+do {"macro": "clean_shot_end"}
+look wthit_poppy: a line "Sheared, stops growing"; wthit_weeping: a line "Stopped growing"; poppy_cut: the lower vine's bottom is trimmed like Quark's cut vine, flowers kept above the cut; solid_cut: the same trimmed look in tinted green; poppy_toggle_off: the sheared poppy vine is drawn whole, not trimmed
+
+## CQ-SRM-03 | Snow! Real Magic: wading speeds, snowy plants, snowed stairs, overlay, WTHIT names, Rubidium
+@family client/tooltips/gameplay
+@feature snow_real_magic
+@group client
+@commands walk and sprint through 2, 5 and 7 snow layers barefoot; through snow on tall grass and a sweet berry bush; on a snow-topped oak stair; look at a snow layer on stone, dirt, a snowy poppy and a snowy stair
+@pass SRM-05: the same speeds as before SRM, WTHIT "N of 8 layers"; SRM-07: tall grass and bush walk like snow (bush 0.36 where lower), no 0.8 stuck; SRM-17: WTHIT and speed Wood 1.10x on the snowy stair; SRM-25: SRM's snow-drip sides on stone, dirt and under the poppy (owner shot); SRM-30: "Snowy Oak Stairs", "Snowy Poppy"; SRM-23: with Rubidium no missing models or render errors
+@fails the SRM passthrough layer values (creativecompat), the WTHIT name provider, the overlay model
+@sources feature_writeup/snow_real_magic.md
+@code development/creativeCompat/src/main development/creativeCommon/src/main
+@from SRM-05 SRM-07 SRM-17 SRM-23 SRM-25 SRM-30
+do {"macro": "clean_shot"}
+do {"look": {"from": "12100 103 12196", "at": "12100 101 12200"}}
+do {"wait": "chunks"}
+> forceload add 12096 12192 12111 12207
+> fill 12096 100 12192 12111 100 12207 minecraft:stone
+> fill 12096 101 12192 12111 106 12207 minecraft:air
+> fill 12098 101 12194 12098 101 12206 minecraft:snow[layers=2]
+> fill 12100 101 12194 12100 101 12206 minecraft:snow[layers=5]
+> fill 12102 101 12194 12102 101 12206 minecraft:snow[layers=7]
+> tp @s 12098.5 101 12194.5 180 0
+> gamemode survival
+do {"look": {"yaw": 0, "pitch": 0}}
+do {"walk": 40, "keys": "forward"}
+> gamemode creative
+> tp @s 12100.5 101 12194.5 0 0
+> gamemode survival
+do {"walk": 40, "keys": "forward"}
+> gamemode creative
+> tp @s 12102.5 101 12194.5 0 0
+> gamemode survival
+do {"walk": 40, "keys": "forward sprint"}
+> gamemode creative
+do {"look": {"from": "12100 102.6 12193", "at": "12100 101 12196"}}
+shot wthit_snow_layers
+do {"macro": "clean_shot_end"}
+look the walk end lines' bpt for 2, 5 and 7 layers against the before-SRM values in snow_real_magic.md (BR walk-through values); WTHIT "5 of 8 layers"; snowy grass / bush / stair walks, the overlay shots and the WTHIT names (SRM-07, -17, -25, -30) by hand or a follow-up: the snowy block ids come from `cdevtest reg block ^snowrealmagic:`; Rubidium is in the pack, so SRM-23 is the client log of this run (`grep -c "snowrealmagic.*(rror|issing)" latest.log`)
+shell grep -cE "snowrealmagic.*(rror|issing model)" logs/latest.log; true
+
+## SQ-MS-41 | Mob spawn rules: load log, a test rule, switch off, no shiba, animals_spawnable_on
+@family server/load/mobs
+@feature mob_spawns
+@group A
+@commands boot with no rules; add the `test_cow_plains` rule (scale 2 in plains) and restart; `/dumpspawns`; `[worldgen.systems] mobSpawns = false` and restart; `/execute if block` on podzol
+@pass MS-07: `[mob-spawns] 0 of 0 rules` and `no tune_spawns modifier ran`; MS-08: `1 rules, 1 biomes changed, 1 changes`, plains cow 16, generator "(was 8)" and no WARNING; MS-10 / MS-23: log says off, plains cow 8, `#minecraft:animals_spawnable_on` grass_block only; MS-22: no shiba spawns in meadow / peaks, Shiba module items hidden
+@sources feature_writeup/mob_spawns.md
+@code development/creativeWorldgen development/creativeCommon/src/main
+@from MS-07 MS-08 MS-10 MS-22 MS-23
+@reviewed 2026-12-08
+# rules file kubejs/generation_scripts/worldgen/mob_spawns.json (r1205 S1_spawns.qb SQ-MS-02); load lines from
+# mob_spawns.js (`N of M rules and K of L conditions`) and SpawnTuning.summary() (`no tune_spawns modifier ran` only
+# when there are no rules and no conditions); switch creativeworldgen-common.toml [worldgen.systems] mobSpawns
+# MS-07: no rules, no conditions
+edit cp kubejs/generation_scripts/worldgen/mob_spawns.json ms41_mob_spawns.bak && python3 -I -c "import json; p='kubejs/generation_scripts/worldgen/mob_spawns.json'; d=json.load(open(p)); d['rules']=[]; d['conditions']=[]; json.dump(d,open(p,'w'),indent=2)"
+restart 900
+sleep 30
+bootexpect \[mob-spawns\] 0 of 0 rules and 0 of 0 conditions
+bootexpect \[mob-spawns\] .*no tune_spawns modifier ran
+# MS-08: the test rule alone
+edit python3 -I -c "import json; p='kubejs/generation_scripts/worldgen/mob_spawns.json'; d=json.load(open(p)); d['rules']=[{'id':'test_cow_plains','mob':'minecraft:cow','action':'scale','factor':2,'add':['minecraft:plains']}]; d['conditions']=[]; json.dump(d,open(p,'w'),indent=2)"
+restart 900
+waitlog \[mob-spawns\] \d+ rule/biome pairs checked 300
+bootexpect \[mob-spawns\] 1 of 1 rules and 0 of 0 conditions
+bootexpect \[mob-spawns\] .*1 rules, 1 biomes changed, 1 changes
+> dumpspawns
+waitlog \[dumpspawns\] \d+ biomes, \d+ mobs 120
+shell python3 -I -c "import json; d=json.load(open('kubejs/exported/spawns.json')); c=[s for s in d['biomes']['minecraft:plains']['spawners']['creature'] if s['type']=='minecraft:cow']; print('MS-08 plains cow', c)"
+# MS-10 / MS-23: switched off with the rule still in the file
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.systems mobSpawns false
+restart 900
+bootexpect \[mob-spawns\] off in creativeworldgen-common\.toml \[worldgen\.systems\] mobSpawns
+> dumpspawns
+waitlog \[dumpspawns\] \d+ biomes, \d+ mobs 120
+shell python3 -I -c "import json; d=json.load(open('kubejs/exported/spawns.json')); c=[s for s in d['biomes']['minecraft:plains']['spawners']['creature'] if s['type']=='minecraft:cow']; print('MS-10 plains cow', c)"
+> cdevtest tag block minecraft:animals_spawnable_on
+expect verb=tag kind=block tag=minecraft:animals_spawnable_on n=1 ids=minecraft:grass_block\b
+> forceload add 12128 12400 12143 12415
+sleep 2
+> setblock 12130 -61 12402 minecraft:podzol
+> execute if block 12130 -61 12402 #minecraft:animals_spawnable_on run say MS41 PODZOL_IN_TAG
+reject \] MS41 PODZOL_IN_TAG\s*$
+> setblock 12130 -61 12402 minecraft:grass_block
+# back to the pack's rules and the switch on
+edit mv ms41_mob_spawns.bak kubejs/generation_scripts/worldgen/mob_spawns.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.systems mobSpawns true
+restart 900
+waitlog \[mob-spawns\] \d+ rule/biome pairs checked 300
+look the shell lines: MS-08 plains cow weight 16, MS-10 weight 8 (vanilla); MS-08's generator "(was 8)" and no WARNING are the offline generator's output, by hand; MS-22 (no shibas in meadow / peaks, the Shiba module's items hidden in JEI) needs a normal world and a client: by hand
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-WG-41 | Skylands spring distance (new world)
+@family server/worldgen/weather
+@feature biome_tuning
+@group B
+@commands fresh world group B, `/locate biome terralith:skylands_spring`
+@pass WG-06: the locate answers with a distance; note it in the run doc
+@sources feature_writeup/biome_tuning.md
+@code development/creativeWorldgen
+@from WG-06
+> locate biome terralith:skylands_spring
+waitlog (The nearest terralith:skylands_spring is at|Could not find a biome) 300
+look note the distance printed (no pass bar: the test only records it)
+
+## SQ-LO-41 | Explorer maps and LC map trades point at real structures with folding on
+@family server/worldgen/structures
+@feature locate
+@group B
+@commands a cartographer's explorer map trade and a Lightman's Currency map trade with folding on
+@pass LO-09: each map's target is a structure start (`cdevtest under` at the target)
+@sources feature_writeup/locate.md
+@code development/creativeWorldgen
+@from LO-09
+@reviewed 2026-12-24
+# `cdevtest trades` prints each result stack with its NBT (TestCtx.describe), so the explorer map's target is the
+# Decorations x / z of the offered filled_map (made when the offers are first built). Level 2 cartographer: ocean
+# explorer map; level 3: woodland explorer map. The Lightman's Currency map trade needs a trade taken as a player (no
+# verb; S4_drafts.qb SQ-FX-02): by hand
+pace 0.5
+> forceload add 12160 12448 12175 12463
+sleep 3
+> fill 12160 199 12448 12175 199 12463 minecraft:stone
+> fill 12160 200 12448 12175 204 12463 minecraft:air
+> say LO41 floor
+waitlog \] LO41 floor 300
+# r1224w2r: offers are random (a quill took the ocean map of one) and a map is "locating" until Async Locator answers (120 s at
+# most each), so four level 3 cartographers are read once to start the searches and again when they are over
+> summon mca:male_villager 12162.5 200 12452.5 {NoAI:1b,PersistenceRequired:1b,Tags:["lo41","lo41a"],VillagerData:{profession:"minecraft:cartographer",level:3,type:"minecraft:plains"}}
+> summon mca:male_villager 12165.5 200 12452.5 {NoAI:1b,PersistenceRequired:1b,Tags:["lo41","lo41b"],VillagerData:{profession:"minecraft:cartographer",level:3,type:"minecraft:plains"}}
+> summon mca:male_villager 12168.5 200 12452.5 {NoAI:1b,PersistenceRequired:1b,Tags:["lo41","lo41c"],VillagerData:{profession:"minecraft:cartographer",level:3,type:"minecraft:plains"}}
+> summon mca:male_villager 12171.5 200 12452.5 {NoAI:1b,PersistenceRequired:1b,Tags:["lo41","lo41d"],VillagerData:{profession:"minecraft:cartographer",level:3,type:"minecraft:plains"}}
+> say LO41 summoned
+waitlog \] LO41 summoned 120
+sleep 5
+> cdevtest trades @e[tag=lo41a,limit=1]
+sleep 2
+> cdevtest trades @e[tag=lo41b,limit=1]
+sleep 2
+> cdevtest trades @e[tag=lo41c,limit=1]
+sleep 2
+> cdevtest trades @e[tag=lo41d,limit=1]
+sleep 2
+sleep 400
+> say LO41 second read
+> cdevtest trades @e[tag=lo41a,limit=1]
+sleep 2
+> cdevtest trades @e[tag=lo41b,limit=1]
+sleep 2
+> cdevtest trades @e[tag=lo41c,limit=1]
+sleep 2
+> cdevtest trades @e[tag=lo41d,limit=1]
+sleep 2
+capture MA verb=trades offer=\d+ .*result="?minecraft:filled_map\*1\{.*Decorations:\[\{id:\\?"\+\\?",rot:-?\d+\.\d+d,type:9b,x:(-?\d+)\.\d+d,z:(-?\d+)\.\d+d\}\]
+capture MB verb=trades offer=\d+ .*result="?minecraft:filled_map\*1\{.*Decorations:\[\{id:\\?"\+\\?",rot:-?\d+\.\d+d,type:8b,x:(-?\d+)\.\d+d,z:(-?\d+)\.\d+d\}\]
+> kill @e[tag=lo41]
+> forceload add {MA1-32} {MA2-32} {MA1+32} {MA2+32}
+sleep 30
+> cdevtest under {MA1} {MA2} 2
+> forceload remove {MA1-32} {MA2-32} {MA1+32} {MA2+32}
+> forceload add {MB1-32} {MB2-32} {MB1+32} {MB2+32}
+sleep 30
+> cdevtest under {MB1} {MB2} 2
+> forceload remove {MB1-32} {MB2-32} {MB1+32} {MB2+32}
+count verb=under starts=[1-9]\d* == 2
+look the two `under` start lines name an ocean monument and a woodland mansion (ids in the per-start lines) at the map targets; the LC map trade (second half of LO-09) by hand
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## CQ-LO-01 | Distant Horizons clip in the Overworld only
+@family client/world/worldgen
+@feature locate
+@group client
+@commands delete the client's DH data for the Nether and End; fly over the End's outer islands and the Nether with DH generating
+@pass LO-22: no stone floor at y 47 in End LODs, the Nether lava sea drawn; the Overworld clip still works (LO-11)
+@sources feature_writeup/locate.md
+@code development/creativeWorldgen
+@from LO-22
+@owner true
+@draft needs owner: Distant Horizons far LODs in the Nether and End appear only after minutes of real flight with DH generating, and the y 47 floor / lava sea is a look (no driver step reads LODs; the scratch half SQ-WG30-A04 passed 2026-10-30)

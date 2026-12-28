@@ -19,16 +19,19 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 
 /**
  * Item tooltips: the parts of every compound effect the item gives ({@link CompoundEffects}) go under "When Applied:".
  * Effects come from the potion NBT (potions, tipped arrows, potion fluids in bottles), the food properties (Farmer's
- * Delight style foods and drinks, Fruits Delight jellies) and the sources other mods register with
+ * Delight style foods and drinks, Fruits Delight jellies), Botania's brews and the sources other mods register with
  * {@link #addEffectSource} (a wine table). Client only, after every other tooltip handler.
  */
 @Mod.EventBusSubscriber(modid = CreativeCompat.MOD_ID, value = Dist.CLIENT)
 public final class CompoundEffectTooltip {
+
+	private static final boolean BOTANIA = ModList.get().isLoaded("botania");
 
 	/** Extra effect sources other mods register ({@link #addEffectSource}). */
 	private static final List<Function<Item, List<MobEffectInstance>>> SOURCES = new CopyOnWriteArrayList<>();
@@ -47,6 +50,7 @@ public final class CompoundEffectTooltip {
 				}
 			}
 		}
+		if (BOTANIA) effects.addAll(BotaniaBrewEffects.of(stack));
 		effects.addAll(extraEffects(stack.getItem()));
 		if (effects.isEmpty()) return;
 

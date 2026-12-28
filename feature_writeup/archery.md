@@ -2,16 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=4f1f9fb3f1fd -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Testing 3), 3 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `gear/archery #2` | Testing | S+ P | Dragon scale bullets unreachable |
-| `gear/archery #5` | Testing | S+ P | Archery leftovers |
-| `loot/tables #10` | Testing | S+ P | NEA quiver enchanted books still in loot |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Nock Enough Arrows' own recipes removed; every arrow re-made at the fletching table (head + shaft + fin) and on an IE `archery` blueprint | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3, live in 1.0.6); no test ids before this writeup |
@@ -163,13 +153,13 @@ IE's own cartridge recipes are untouched.
   (also [gear_tuning.md](gear_tuning.md) F3 in the same file). One `global.tags.add` call per tag would do.
 - **F5. `#forge:arrow_shaft/blazing` is unused;** the explosive arrow named the blaze rod directly. FIXED 2026-10-22
   (TODO `gear/archery #5`): both explosive arrow recipes take the tag.
-- **F6.** CONFIRMED and FIXED 2026-10-19: the 1.0.8 jar named the method `isDiscoverable`; 1.0.9 uses `m_6592_` ([plan_1.0.9.md](plan_1.0.9.md)). The finding before the fix: **probably only two of the three enchantment overrides applied.** The mixins add `isDiscoverable`,
+- **F6.** CONFIRMED and FIXED 2026-10-19: the 1.0.8 jar named the method `isDiscoverable`; 1.0.9 uses `m_6592_` ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)). The finding before the fix: **probably only two of the three enchantment overrides applied.** The mixins add `isDiscoverable`,
   `canApplyAtEnchantingTable` and `isAllowedOnBooks` without `@Overwrite` and without a refmap. The two Forge
   methods have the same name at runtime, so they work. `isDiscoverable` is a vanilla method (SRG `m_6592_`) and the
   mixin class doesn't extend `Enchantment`, so its Mojmap name is probably not remapped and the method is never
   called. Then `enchant_randomly` loot can still roll the three enchantments, which would explain the red book
   tooltip. Checking that needs `javap` on the built jar; the fix is an SRG-named method or a refmap. The unused
-  `Overwrite` imports are in [TODO](todo/TODO.md) `tooling/patchermod-cleanup #1`.
+  `Overwrite` imports are in [TODO](todo/todo.csv) `tooling/patchermod-cleanup #1`.
 - **F7. `bullets.js` is a stub:** an empty "Removals" section, "Hello!" log lines, one recipe (F1). FIXED 2026-10-22:
   the empty section, the log lines and an unused `global.fluid` are gone; one recipe is left.
 - **F8. Supplementaries' own quiver recipe isn't removed.** If it's enabled in Supplementaries' config, JEI shows two
@@ -218,46 +208,46 @@ replacement or a hidden item.
 
 ## 7. In-game test suite
 
-- [ ] **AR-01 Fletching:** cutting board, feather + knife -> 2 arrow fletchings; emu feather -> 2 feathers.
+- [x] **AR-01 Fletching:** cutting board, feather + knife -> 2 arrow fletchings; emu feather -> 2 feathers. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-01).*
 - [ ] **AR-02 Plain arrows:** fletching table, flint + stick + fletching -> 6 arrows; flint + iron rod + feather -> 6.
 - [ ] **AR-03 Shaft gates:** echoing arrow needs an aluminum rod (a stick or iron rod is refused); teleportation needs a
   silver / electrum / gold / rose gold rod; drill arrow a lead or uranium rod; dousing a metal rod.
-- [ ] **AR-04 Torch arrows:** smelt an arrow -> Quark torch arrow; campfire -> same; arrow + flint and steel in the grid ->
+- [x] **AR-04 Torch arrows:** smelt an arrow -> Quark torch arrow; campfire -> same; arrow + flint and steel in the grid ->
   torch arrow, flint and steel stays with 1 durability less; Deployer with flint and steel on an arrow -> same; 3 arrows +
-  torch -> 3.
-- [ ] **AR-05 NEA recipes gone:** JEI on a slime arrow -> only the pack's fletching and blueprint recipes; the NEA quiver
-  and NEA torch arrow don't show in JEI.
+  torch -> 3. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-03).*
+- [x] **AR-05 NEA recipes gone:** JEI on a slime arrow -> only the pack's fletching and blueprint recipes; the NEA quiver
+  and NEA torch arrow don't show in JEI. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-11).*
 - [ ] **AR-06 Big yields:** reinforced arrow from a dragon scale + steel rod + fletching -> 32; drill arrow from a steel
   drill head -> 64.
 - [ ] **AR-07 Explosive arrow (F5):** TNT + blaze rod (any `#forge:arrow_shaft/blazing`, only the blaze rod today) +
   fletching -> 4, at the fletching table and the archery blueprint; JEI shows the shaft slot as the tag. Recipes:
   scratch server PASSED 2026-10-22 (SQ-GM-04, blueprint and fletching take a blaze rod); the JEI view: client.
-- [ ] **AR-08 Split arrow:** grid, 6 arrows around electrum wire -> 2; brass wire works too. Workbench with the archery
-  blueprint: 4 arrows + wire -> 2 (F2).
-- [ ] **AR-09 Balloon arrow:** grid, balloon + arrow -> balloon arrow.
-- [ ] **AR-10 Archery blueprint:** echoing + ethereal + reinforced arrow over an empty schematic -> archery blueprint;
-  blueprint + empty schematic -> 2 blueprints.
-- [ ] **AR-11 Workbench arrows:** Engineer's Workbench with the archery blueprint lists every arrow in 2.1; flint +
-  stick + feather -> 6 arrows.
-- [ ] **AR-12 Bullet blueprint:** gunpowder + empty casing + gunpowder over an empty schematic -> bullet blueprint; the
-  workbench shows IE's cartridges.
+- [x] **AR-08 Split arrow:** grid, 6 arrows around electrum wire -> 2; brass wire works too. Workbench with the archery
+  blueprint: 4 arrows + wire -> 2 (F2). *2026-12-04 scratch server PASSED (r1204, SQ-W2D-03).*
+- [x] **AR-09 Balloon arrow:** grid, balloon + arrow -> balloon arrow. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-03).*
+- [x] **AR-10 Archery blueprint:** echoing + ethereal + reinforced arrow over an empty schematic -> archery blueprint;
+  blueprint + empty schematic -> 2 blueprints. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-03).*
+- [x] **AR-11 Workbench arrows:** Engineer's Workbench with the archery blueprint lists every arrow in 2.1; flint +
+  stick + feather -> 6 arrows. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-03).*
+- [x] **AR-12 Bullet blueprint:** gunpowder + empty casing + gunpowder over an empty schematic -> bullet blueprint; the
+  workbench shows IE's cartridges. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-03).*
 - [ ] **AR-13 Dragon scale bullets (F1)** (recipe category and input match: scratch server PASSED 2026-10-22, SQ-GM-04, `bullet` only, 64 out; the workbench
   screen: in game): Engineer's Workbench with the bullet blueprint -> the dragon scale recipe is
   listed; 64 casings + 32 gunpowder + a dragon scale -> 64 armor-piercing cartridges.
 - [ ] **AR-14 Enchantments gone:** enchanting table with a book at level 30, many rolls -> never Stockpile, Recovery or
   Cycle; new librarians and cashiers still sell enchanted books, never one of these three (F9); an anvil refuses a book of one. `/give` an enchanted book with Cycle -> red "REMOVED
   ITEM: DO NOT USE".
-- [ ] **AR-15 Quiver:** JEI on the Supplementaries quiver -> the pack's copper recipe; note whether Supplementaries' own
-  recipe is also listed (F8).
+- [x] **AR-15 Quiver:** JEI on the Supplementaries quiver -> the pack's copper recipe; note whether Supplementaries' own
+  recipe is also listed (F8). *2026-12-04 scratch server PASSED (r1204, SQ-W3D-11).*
 - [ ] **AR-16 Slingshot:** the Supplementaries slingshot recipe accepts leather, hemp fabric or canvas where it had
   rabbit hide.
 - [ ] **AR-17 Dedicated server join:** join the dedicated server with NEA installed -> no
-  `DecoderException ... readerIndex` kick; the log has `[nock-recipe-book] added server-side RecipeBookType`.
+  `DecoderException ... readerIndex` kick; the log has `[nock-recipe-book] added server-side RecipeBookType`. *2026-12-04 scratch server (r1204, SQ-W3D-13): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **AR-18 Arrow tooltips:** hover a seeker, split and drill arrow -> one line each ("Homes in on entities", ...).
-- [ ] **AR-19 Repeated blueprint inputs (`tooling/conventions #7`):** Engineer's Workbench with the archery blueprint:
+- [x] **AR-19 Repeated blueprint inputs (`tooling/conventions #7`):** Engineer's Workbench with the archery blueprint:
   2 glowstone dust + 1 arrow -> 2 spectral arrows; 4 arrows + electrum wire -> 2 split arrows (both uncraftable before
   2026-11-16). Redstone components blueprint: 4 of one stone kind + quartz + redstone -> observer; 3 oak planks +
-  amethyst shard + redstone -> note block. Queue: SQ-AR-01 (recipe JSON), CQ-AR-01 (workbench).
+  amethyst shard + redstone -> note block. Queue: SQ-AR-01 (recipe JSON), CQ-AR-01 (workbench). *2026-12-04 scratch server PASSED (r1204, SQ-RFX-17).*
 
 ## 8. History
 
@@ -265,7 +255,7 @@ replacement or a hidden item.
   bullets; shipped with 1.0.3. `NockRecipeBookSync` was first committed 2026-10-02; when it was first built isn't
   recorded.
 - 2026-10-18: this writeup; findings F1 to F8; tests AR-01 to AR-18. No code changed.
-- 2026-10-19: F6 confirmed with `javap` and fixed in Creative Common 1.0.9 (SRG name `m_6592_` in the three NEA mixins, [plan_1.0.9.md](plan_1.0.9.md)). Not run in game.
+- 2026-10-19: F6 confirmed with `javap` and fixed in Creative Common 1.0.9 (SRG name `m_6592_` in the three NEA mixins, [plan_1.0.9.md](plans_archive/plan_1.0.9.md)). Not run in game.
 - 2026-10-22: F1 (`bullet` category), F5 (blazing shaft tag on the explosive arrow) and F7 (`bullets.js` cleanup)
   fixed; F3 kept (Ethereal Arrow stays in the archery blueprint); AR-07, AR-13 updated.
 - 2026-10-22 (second bulk run): SQ-GM-04 PASS on the scratch server; JEI and the workbench screen stay in game.

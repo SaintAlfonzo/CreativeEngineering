@@ -1,0 +1,3 @@
+[diet]
+	#Give a new player the Diet Log and the Liquid Diet Log on their first join.
+	giveBooksOnFirstJoin = false

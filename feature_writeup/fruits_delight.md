@@ -3,7 +3,7 @@
 **Built 2026-10-25 in Creative Delight, Shipped in 1.1.03 (deployed to server and players 2026-10-26); scratch rows SQ-FR-01 to -05 all PASSED (r1101 boot, r1102b 2026-11-02); client tooltip (FR-03) and play open** (section 5; tests FR-01 to FR-06). Installed: `fruitsdelight-0.5.11.jar` (`mods/`, `server_mods/`, `development/creativeCommon/libs/`), 1.19.2.
 Evaluated 2026-10-25 against `devmods/checkNewerVersionForContent/fruitsdelight-1.1.3.jar` (1.20.1 / Forge), method in
 [devmods_evaluation.md](devmods_evaluation.md) section 1. Both jars unpacked in `DecompiledMods/`. Plan row:
-`largecontent/mod-additions #20` in [todo/TODO.md](todo/TODO.md).
+`largecontent/mod-additions #20` in [todo/TODO.md](todo/todo.csv).
 
 **Licence:** LGPL on Forge (owner-supplied 2026-10-25). By `mods.toml`, 0.5.11 is All Rights Reserved and 1.1.3 is LGPL-2.1. Not needed for anything below, since
 1.1.3 adds no content, but upstream code from 1.1.3 could be reused under LGPL if a fix ever needs it.
@@ -12,15 +12,6 @@ Evaluated 2026-10-25 against `devmods/checkNewerVersionForContent/fruitsdelight-
 for the pack is one bug fix (placed Mangosteen Cake), two small recipe changes and two tags.
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=bc432e5bb9d4 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `food/types-and-tuning #15` | Testing | S+ C P T | Comfort vs Nourishment split |
-| `largecontent/mod-additions #20` | Testing | S+ C P | Fruits Delight 1.1.3 changes on the installed 0.5.11 |
-<!-- generated:status_index end open_work -->
 
 ## 1. How it was read
 

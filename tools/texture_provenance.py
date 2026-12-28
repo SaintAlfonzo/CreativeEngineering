@@ -22,20 +22,35 @@ With --write, writes feature_writeup/texture_sources/ledger.csv; without it, a c
 how many ledger rows would change, and writes nothing (plan_process_overhaul.md P3.4 d). Ties between equal sources
 break the same way every run: shortest path, then name.
 
-    python3 tools/texture_provenance.py [--write] [--transcripts DIR]
+    python3 tools/texture_provenance.py [--write] [--no-cache] [--transcripts DIR]
+
+The third-party index is cached per archive (and per top folder of loose PNGs) in tools/.cache/texture_index,
+keyed by path, size and mtime; a rerun decodes only what changed. --no-cache rebuilds without it.
+    python3 tools/texture_provenance.py --commits [BASE]   # FAIL: a texture added or changed since BASE has no row
+    python3 tools/texture_provenance.py --backlog          # own-mod textures with no row, from the ledger
     python3 tools/texture_provenance.py --sheet swap,redo OUT.png              # contact sheet from the ledger
     python3 tools/texture_provenance.py --sheet confirm:edited,unmatched OUT.png
+
+Rows are required (texture_sources.md section 1): every texture added or changed under development/ or kubejs/assets/
+needs a sources.csv row (source, tool and its arguments, use), copies included. `--commits` checks that for every
+commit after BASE (default BASELINE below, the rule's start, 2026-12-01) plus uncommitted and untracked files, using
+git only (fast; check_all `texture_rows`). The backlog is the textures made before the rule that are neither a pixel
+copy (the ledger names their upstream file) nor covered by a row; the ones whose source could not be found are listed
+for the owner in texture_sources/source_unknown.csv and counted apart. --write and the check print both counts.
 
 Statuses: ok | redo (AI transform of human art: redo with the owner's tools from the recorded source) |
 swap (AI art: replace with human art) | confirm (no evidence either way: owner to say). Needs Pillow.
 """
-import argparse, fnmatch, glob, hashlib, io, json, os, re, sys, zipfile
+import argparse, fnmatch, glob, hashlib, io, json, os, re, subprocess, sys, zipfile
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOC = os.path.join(ROOT, 'feature_writeup', 'texture_sources')
 SOURCES = os.path.join(DOC, 'sources.csv')
 LEDGER = os.path.join(DOC, 'ledger.csv')
+UNKNOWN = os.path.join(DOC, 'source_unknown.csv')
+BASELINE = '819129056'   # textures added or changed after this commit need a sources.csv row (slim-down session 4)
+TEX = re.compile(r'^(development/.+|kubejs/assets/.+)/textures/.+\.png$')
 LEDGER_HEAD = ['path', 'pixel_class', 'pixel_match', 'pixel_detail', 'transcript', 'origin', 'source', 'tool',
 			   'used_for', 'status', 'note']
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -62,41 +77,97 @@ def words(name):
 	return {w for w in re.split(r'[_\-\d]+', name) if len(w) > 2 and w not in STOP}
 
 
+CACHE_DIR = os.path.join(ROOT, 'tools', '.cache', 'texture_index')   # untracked; --no-cache skips it
+CACHE_VERSION = 1   # bump when record() changes
+USE_CACHE = True
+
+
+def record(label, data):
+	"""One third-party texture as the index keeps it: (label, pixel sha1, size, RGBA bytes or None, mask keys)."""
+	im = rgba(data)
+	if im is None:
+		return None
+	sha = hashlib.sha1(im.tobytes()).hexdigest()
+	if im.size[0] * im.size[1] > 65536:
+		return (label, sha, im.size, None, ())
+	frames = [im]
+	w, h = im.size
+	if h > w and h % w == 0:
+		frames.append(im.crop((0, 0, w, w)))
+	masks = tuple(k for k, n in map(mask_key, frames) if n > 8)
+	return (label, sha, im.size, im.tobytes(), masks)
+
+
 class Index:
 	def __init__(self):
 		self.pix, self.mask, self.img, self.by_word = {}, {}, {}, {}
 
 	def add(self, label, data):
-		im = rgba(data)
-		if im is None:
+		self.add_record(record(label, data))
+
+	def add_record(self, rec):
+		if rec is None:
 			return
-		self.pix.setdefault(hashlib.sha1(im.tobytes()).hexdigest(), []).append(label)
-		if im.size[0] * im.size[1] > 65536:
+		label, sha, size, raw, masks = rec
+		self.pix.setdefault(sha, []).append(label)
+		if raw is None:
 			return
-		self.img[label] = im
-		frames = [im]
-		w, h = im.size
-		if h > w and h % w == 0:
-			frames.append(im.crop((0, 0, w, w)))
-		for f in frames:
-			k, n = mask_key(f)
-			if n > 8:
-				self.mask.setdefault(k, []).append(label)
+		self.img[label] = Image.frombytes('RGBA', size, raw)
+		for k in masks:
+			self.mask.setdefault(k, []).append(label)
 		for wd in words(os.path.basename(label)[:-4]):
 			self.by_word.setdefault(wd, []).append(label)
 
-	def walk_zip(self, z, label, depth=0):
+	def zip_records(self, z, label, depth=0):
+		out = []
 		for n in z.namelist():
 			if n.endswith('.png') and '/textures/' in n:
-				self.add(f'{label}!{n}', z.read(n))
+				out.append(record(f'{label}!{n}', z.read(n)))
 			elif n.endswith('.jar') and depth < 2:
 				try:
-					self.walk_zip(zipfile.ZipFile(io.BytesIO(z.read(n))), f'{label}!{os.path.basename(n)}', depth + 1)
+					out += self.zip_records(zipfile.ZipFile(io.BytesIO(z.read(n))), f'{label}!{os.path.basename(n)}',
+											depth + 1)
 				except Exception:
 					pass
+		return out
+
+	def walk_zip(self, z, label, depth=0):
+		for rec in self.zip_records(z, label, depth):
+			self.add_record(rec)
+
+
+def stat_key(path):
+	st = os.stat(path)
+	return '%d:%s:%d:%d' % (CACHE_VERSION, path, st.st_size, st.st_mtime_ns)
+
+
+def cached(key, make):
+	"""make() unless the cache holds key's result; a cache file per key, named by its hash."""
+	import gzip, pickle
+	if not USE_CACHE:
+		return make()
+	f = os.path.join(CACHE_DIR, hashlib.sha1(key.encode()).hexdigest() + '.pkl.gz')
+	cached.used.add(f)
+	if os.path.isfile(f):
+		try:
+			with gzip.open(f, 'rb') as fh:
+				return pickle.load(fh)
+		except Exception:
+			pass
+	val = make()
+	os.makedirs(CACHE_DIR, exist_ok=True)
+	with gzip.open(f + '.tmp', 'wb', compresslevel=1) as fh:
+		pickle.dump(val, fh, protocol=pickle.HIGHEST_PROTOCOL)
+	os.replace(f + '.tmp', f)
+	return val
+
+
+cached.used = set()
 
 
 def build_index():
+	"""Every third-party texture on disk. Each archive's records are cached by path, size and mtime (CACHE_DIR), so
+	a rerun decodes only jars that changed; cache files no run used any more are deleted."""
 	idx = Index()
 	jars = []
 	for d in ['mods', 'server_mods', 'client_mods', 'disabledmods', 'devmods', 'jar_archive', 'DecompiledMods',
@@ -110,13 +181,27 @@ def build_index():
 	for j in sorted(set(jars)):
 		if OWN_JAR.match(os.path.basename(j)) or not os.path.isfile(j):
 			continue
+		rel = os.path.relpath(j, ROOT)
 		try:
-			idx.walk_zip(zipfile.ZipFile(j), os.path.relpath(j, ROOT))
+			recs = cached(stat_key(j), lambda: idx.zip_records(zipfile.ZipFile(j), rel))
 		except Exception as e:
 			print('skip', j, e, file=sys.stderr)
+			continue
+		for rec in recs:
+			idx.add_record(rec)
 	for d in ['DecompiledMods'] + [os.path.basename(p) for p in glob.glob(os.path.join(ROOT, '*_upstream'))]:
-		for p in glob.glob(os.path.join(ROOT, d, '**', 'textures', '**', '*.png'), recursive=True):
-			idx.add(os.path.relpath(p, ROOT), open(p, 'rb').read())
+		groups = {}   # one cache file per top folder (DecompiledMods/<mod>, <x>_upstream/<y>)
+		for p in sorted(glob.glob(os.path.join(ROOT, d, '**', 'textures', '**', '*.png'), recursive=True)):
+			groups.setdefault('/'.join(os.path.relpath(p, ROOT).split('/')[:2]), []).append(p)
+		for g, ps in groups.items():
+			key = '\n'.join(stat_key(p) for p in ps)
+			recs = cached(key, lambda: [record(os.path.relpath(p, ROOT), open(p, 'rb').read()) for p in ps])
+			for rec in recs:
+				idx.add_record(rec)
+	if USE_CACHE and os.path.isdir(CACHE_DIR):
+		for f in os.listdir(CACHE_DIR):
+			if os.path.join(CACHE_DIR, f) not in cached.used:
+				os.remove(os.path.join(CACHE_DIR, f))
 	return idx
 
 
@@ -209,6 +294,83 @@ def load_sources():
 	return rows
 
 
+def own_texture(rp):
+	return bool(TEX.match(rp)) and not re.search(r'/(build|bin|run|jar_archive)/', rp)
+
+
+_PATTERNS = {}
+
+
+def covered(rp, src):
+	# patterns compiled once: fnmatch's own cache holds 256 and sources.csv has more, so it recompiled every call
+	for r in src:
+		m = _PATTERNS.get(r[0])
+		if m is None:
+			m = _PATTERNS[r[0]] = re.compile(fnmatch.translate(os.path.normcase(r[0]))).match
+		if m(os.path.normcase(rp)):
+			return r
+	return None
+
+
+def unknown_list():
+	return {r[0] for r in table_io.read(UNKNOWN)[2]} if os.path.isfile(UNKNOWN) else set()
+
+
+def backlog(ledger_rows, src):
+	"""(open, listed): own textures with no sources.csv row that are not pixel copies; listed = in source_unknown.csv."""
+	listed = unknown_list()
+	rows = [r for r in ledger_rows if not covered(r[0], src) and r[1] != 'copy']
+	return [r for r in rows if r[0] not in listed], [r for r in rows if r[0] in listed]
+
+
+def git(*a):
+	return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True).stdout.splitlines()
+
+
+def check_commits(base):
+	"""Every texture added or changed after base (commits, working tree, untracked) has a sources.csv row."""
+	changed = set()
+	for line in git('diff', '--name-status', '--diff-filter=ACMR', base, '--', 'development', 'kubejs/assets'):
+		parts = line.split('\t')
+		changed.add(parts[-1])
+	changed |= set(git('ls-files', '--others', '--exclude-standard', '--', 'development', 'kubejs/assets'))
+	changed = sorted(p for p in changed if own_texture(p) and os.path.isfile(os.path.join(ROOT, p)))
+	src = load_sources()
+	missing = [p for p in changed if not covered(p, src)]
+	for p in missing:
+		print('FAIL %s: added or changed since %s with no row in %s' % (p, base, os.path.relpath(SOURCES, ROOT)))
+	print('texture rows: %d texture(s) added or changed since %s, %d without a row: %s'
+		  % (len(changed), base, len(missing), 'FAIL' if missing else 'OK'))
+	bad = copper_rule(src)
+	return 1 if missing or bad else 0
+
+
+COPPER_ROW = re.compile(r'/creativeoxidation/|/textures/[^,]*/(exposed|weathered|oxidized)/')
+COPPER_WORD = re.compile(r'copper|exposed|weathered|oxidi', re.I)
+
+
+def copper_swap(r):
+	"""True when a sources.csv row is a copper oxidation palette swap the copper rule covers. Not covered:
+	a one-color edit (inline `colors:` palette with --keep-source, no palette image sampled, e.g. the pipe interior
+	rows of ruling R60) and a swap whose source art is not copper (e.g. vanilla's iron cauldron recolored to a
+	copper stage, R82/R89), which --copper would leave unchanged."""
+	if not COPPER_ROW.search(r[0]) or 'palette_swap' not in r[3] or '--copper' in r[3]:
+		return False
+	if ' colors:' in r[3] and '--keep-source' in r[3]:
+		return False
+	return bool(COPPER_WORD.search(r[2].split('palette:')[0]))
+
+
+def copper_rule(src):
+	"""Owner rule 2026-12-09: a copper oxidation texture made with palette_swap passes --copper (non-copper colors
+	neither feed the palette nor get recolored). Rows: sources.csv path under creativeoxidation or a stage folder."""
+	bad = [r[0] for r in src if copper_swap(r)]
+	for p in bad:
+		print('FAIL %s: copper oxidation palette_swap without --copper (texture_sources.md, copper rule)' % p)
+	print('copper rule: %d copper oxidation swap row(s) without --copper: %s' % (len(bad), 'FAIL' if bad else 'OK'))
+	return bad
+
+
 def auto(cls, match, ev):
 	if cls == 'copy':
 		return ('vanilla' if '1.19.2.jar' in match else 'upstream'), 'ok', ''
@@ -227,7 +389,23 @@ def main():
 		re.sub(r'[^A-Za-z0-9]', '-', os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
 	ap.add_argument('--sheet', nargs=2, metavar=('STATUS', 'OUT'))
 	ap.add_argument('--write', action='store_true', help='write the ledger (default: check only)')
+	ap.add_argument('--no-cache', action='store_true', help='decode every third-party jar again, without the index cache')
+	ap.add_argument('--commits', nargs='?', const=BASELINE, metavar='BASE',
+					help='FAIL when a texture added or changed since BASE has no sources.csv row (git only, fast)')
+	ap.add_argument('--backlog', action='store_true', help='list own textures with no row, from the ledger (fast)')
 	a = ap.parse_args()
+	global USE_CACHE
+	USE_CACHE = not a.no_cache
+
+	if a.commits:
+		return check_commits(a.commits)
+	if a.backlog:
+		open_, listed = backlog(table_io.read(LEDGER)[2], load_sources())
+		for r in open_:
+			print('backlog %s (%s, lead %s)' % (r[0], r[1], r[2] or 'none'))
+		print('backlog: %d open, %d listed in %s (source not found)' % (len(open_), len(listed),
+																		 os.path.relpath(UNKNOWN, ROOT)))
+		return 1 if open_ else 0
 
 	if a.sheet and os.path.isfile(LEDGER):
 		return sheet(a.sheet[0], a.sheet[1])
@@ -248,7 +426,7 @@ def main():
 		for rp in sorted(own):
 			cls, match, detail = classify(idx, rp)
 			e = ev.get(os.path.basename(rp)[:-4], set())
-			row = next((r for r in src if fnmatch.fnmatch(rp, r[0])), None)
+			row = covered(rp, src)
 			if row:
 				origin, source, tool, use, status, note = row[1:]
 			else:
@@ -257,9 +435,18 @@ def main():
 			counts[status] = counts.get(status, 0) + 1
 			out.append([rp, cls, match, detail, '+'.join(sorted(e)), origin, source, tool, use, status, note])
 	counts_s = ' '.join(f'{k}={v}' for k, v in sorted(counts.items()))
+	open_, listed = backlog(out, src)
+	counts_s += ' | backlog: %d open, %d source not found (source_unknown.csv)' % (len(open_), len(listed))
 	if a.write:
 		table_io.write(LEDGER, LEDGER_HEAD, out)
 		print('ledger:', os.path.relpath(LEDGER, ROOT), counts_s)
+		# approved rows (status ok) get their recipe written into the PNG's metadata (texture_sources.md 1.1)
+		sys.path.append(ROOT)
+		from texturetools.core import recipe
+		stamped, errors = recipe.sync(ROOT, write_files=True)
+		print('recipes: %d written, %d error(s)' % (len(stamped), len(errors)))
+		for line in errors:
+			print('recipe error', line)
 		return 0
 	old = {r[0]: r for r in table_io.read(LEDGER)[2]}
 	new = {r[0]: r for r in out}
@@ -294,4 +481,4 @@ def sheet(status, out):
 
 
 if __name__ == '__main__':
-	main()
+	sys.exit(main())

@@ -5,17 +5,6 @@ saturation value decides between them. Written so the owner can set pack rules (
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=a08e7def8a2a -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (Planned 2, In Progress 1, Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `food/types-and-tuning #18` | Planned | S P T | Other effects on high-value meals |
-| `food/types-and-tuning #25` | Planned | S P T | Formless foods need another effect |
-| `textures/food #5` | In Progress | S P T | Comfort vs Nourishment rule |
-| `food/types-and-tuning #15` | Testing | S+ C P T | Comfort vs Nourishment split |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Audit (upstream 1.19.2 values, before the delight backports) | DONE 2026-10-26 |
@@ -203,7 +192,7 @@ food (effect line and length in the tooltip), eat it, check the inventory screen
 | CNS-07 | Chunkwich, Pickle; Azalea Tea, Relish Bottle | no Nourishment (other effects kept); no Comfort or Nourishment |
 | CNS-08 | after `/dumpfood` + `python3 tools/gen_can_types.py` + restart: Canned Noodle Soup, Canned Bone Broth | Nourishment; neither |
 
-Scratch server: SQ-CNS in [testing/scratch_queue.md](testing/scratch_queue.md): SQ-CNS-01 PASS r1102b, SQ-CNS-02 batch fault (rerun with `farmersdelight:beef_stew`), SQ-CNS-03 (cans, CNS-08 server half) not run. Related FAILs r1102b: SQ-RD-22, SQ-FDB-04.
+Scratch server: SQ-CNS in `scratch_queue.md` (removed 2026-12-01): SQ-CNS-01 PASS r1102b, SQ-CNS-02 batch fault (rerun with `farmersdelight:beef_stew`), SQ-CNS-03 (cans, CNS-08 server half) not run. Related FAILs r1102b: SQ-RD-22, SQ-FDB-04.
 
 ## 8. History
 

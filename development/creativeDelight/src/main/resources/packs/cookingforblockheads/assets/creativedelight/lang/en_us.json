@@ -35,9 +35,6 @@
   "block.creativedelight.livingwood_fruit_basket": "Livingwood Fruit Basket",
   "block.creativedelight.livingwood_spice_rack": "Livingwood Spice Rack",
   "block.creativedelight.livingwood_tool_rack": "Livingwood Tool Rack",
-  "block.creativedelight.smoked_fruit_basket": "Smoked Fruit Basket",
-  "block.creativedelight.smoked_spice_rack": "Smoked Spice Rack",
-  "block.creativedelight.smoked_tool_rack": "Smoked Tool Rack",
   "block.creativedelight.treated_wood_fruit_basket": "Treated Wood Fruit Basket",
   "block.creativedelight.treated_wood_spice_rack": "Treated Wood Spice Rack",
   "block.creativedelight.treated_wood_tool_rack": "Treated Wood Tool Rack",
@@ -58,5 +55,11 @@
   "block.creativedelight.bamboo_tool_rack": "Bamboo Tool Rack",
   "block.creativedelight.driftwood_fruit_basket": "Driftwood Fruit Basket",
   "block.creativedelight.driftwood_spice_rack": "Driftwood Spice Rack",
-  "block.creativedelight.driftwood_tool_rack": "Driftwood Tool Rack"
+  "block.creativedelight.driftwood_tool_rack": "Driftwood Tool Rack",
+  "block.creativedelight.blossom_fruit_basket": "Blossom Fruit Basket",
+  "block.creativedelight.blossom_spice_rack": "Blossom Spice Rack",
+  "block.creativedelight.blossom_tool_rack": "Blossom Tool Rack",
+  "block.creativedelight.cherry_fruit_basket": "Cherry Fruit Basket",
+  "block.creativedelight.cherry_spice_rack": "Cherry Spice Rack",
+  "block.creativedelight.cherry_tool_rack": "Cherry Tool Rack"
 }

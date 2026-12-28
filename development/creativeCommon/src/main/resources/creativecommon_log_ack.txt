@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Acknowledged log warnings. Read by Creative Common in game (logack/LogAcknowledger) and by tools/log_warnings_scan.py.
+# Verdicts and causes: feature_writeup/log_warnings.md.
+#
+# One rule per line:   <state> <kind> <key>   # <reason>
+#   state   ack   known and harmless          -> logs/acknowledged.log
+#           wip   known and being worked on   -> logs/in_progress.log
+#   kind    blockstate, texref, chain, missingfile, modelload: the key is the namespace (one, or * for all)
+#           text: the key is a piece of the message, up to the " #" of the reason
+# Only WARN and worse is looked at. The first line of a rule also leaves one note in latest.log.
+# Never add: "Error occurred while handling event", "Exception in thread", "Can't keep up".
+
+# models of block states that cannot be shown (log_warnings.md 2 A, C, D)
+ack blockstate redeco            # shelf states the blockstate file does not list
+ack blockstate colored_water     # fluid blocks draw through the fluid renderer
+ack blockstate create_dd         # modular drill states
+ack blockstate nock_enough_arrows # one block
+ack blockstate myrtrees          # one block
+ack chain *                      # template models that are never drawn themselves
+ack missingfile supplementaries  # flag and globe patterns of mods not in the pack
+ack missingfile bedspreads       # banner patterns of other mods
+ack missingfile customizableelytra # banner patterns of other mods
+
+# loading (log_warnings.md 0 and 4)
+ack text Leaked resource: '      # an unclosed model file at load; the trace is the warning's own
+ack text Reference map '         # mods built without a refmap still apply their mixins
+ack text defineId called for: class # Minecraft Comes Alive and Baby Mobs register entity data on purpose
+ack text DetailArmorBarCompat: ' # non-armor entries of the list are skipped
+ack text Failed to process update information # update checks are off or could not connect
+ack text Could not determine mod trust worthiness # ApexCore's download site list is not fetched
+ack text ATM Icon Type '         # Lightman's Currency adds the same icon type three times
+ack text is missing mods.toml file # Forge's own language jars
+ack text uses unexpected schema  # Forge, client jar
+ack text Specified invalid page id in system property guideDev # AE2 guide
+ack text Adding duplicate value 'net.minecraftforge.common.world.NoneBiomeModifier # a biome modifier that is turned off
+ack text Object did not get ID it asked for # Forge maps ids by name; once after an update
+ack text for invalid dist DEDICATED_SERVER # client classes named by scripts on a server

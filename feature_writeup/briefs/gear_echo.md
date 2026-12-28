@@ -1,6 +1,6 @@
 # Brief: gear / echo
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# gear`, Sub `echo`; updated 2026-10-31 (brief sweep: row #2 is now `textures/art #3`, ids and lines re-checked). Reference writeups:
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# gear`, Sub `echo`; updated 2026-10-31 (brief sweep: row #2 is now `textures/art #3`, ids and lines re-checked). Reference writeups:
 [gear_tuning.md](../gear_tuning.md) 2.5 (echo tools), [armor_effects.md](../armor_effects.md) 2.3 (on-hit table), 2.4
 (echo armor bonus), F5 / F7. Code: [echo_tools.js](../../kubejs/startup_scripts/items/echo_tools.js),
 [tool_effects.js](../../kubejs/startup_scripts/func/tool_effects.js) (registrations 109-133),

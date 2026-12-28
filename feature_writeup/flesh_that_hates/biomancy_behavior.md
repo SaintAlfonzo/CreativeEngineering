@@ -4,7 +4,7 @@ Generated 2026-11-29 from `biomancy-forge-1.19.2-2.3.2.0.jar` (decompiled classe
 before any pack change. Read from the code, not run in game. Sources and uses of mob loot, components, fuel items and
 compounds: [biomancy_components.md](biomancy_components.md). Block list, spread-path IDs (M1 to M5, A1) and
 containment decisions B1 to B12: [flesh_that_hates.md](../flesh_that_hates.md) section 10. Plan:
-[plan_creative_flesh.md](../plan_creative_flesh.md).
+[plan_creative_flesh.md](../old_plans_need_execute/plan_creative_flesh.md).
 
 Code references are relative to `DecompiledMods/biomancy-forge-1.19.2-2.3.2.0/src/com/github/elenterius/biomancy/`;
 data references (`data/...`) to the folder above `src/`. 20 ticks = 1 s. Markers: `[WIP]`, `[PH]`, `[Dev Tool]` are

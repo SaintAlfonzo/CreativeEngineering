@@ -31,7 +31,7 @@ import java.util.regex.Pattern;
  * {@code /cdevtest layerdump}: step D0 of plan_post_scratch_1115b.md. Every registered block with an integer property
  * named layers, layer, height, snow_layers or thickness, with min, max and the collision and outline height (in
  * pixels, 0 to 16) at each value, written to {@code kubejs/exported/passthrough_layers_dump.json}. Each block is
- * classed against the live tag {@code creativecompat:passthrough_layers} and the D1 table's "out" rows:
+ * classed against the live tag {@code creativeatmosphere:passthrough_layers} and the D1 table's "out" rows:
  * {@code in_tag}, {@code d1_out}, or {@code new} (not in the table: a question for the owner). Tag members without such
  * a property are listed as {@code tag_without_property}. Shapes are read with an empty world (EmptyBlockGetter); a block
  * whose shape needs a real world prints {@code shape_error}. Needs no Creative Compat (the tag is then empty).
@@ -39,7 +39,7 @@ import java.util.regex.Pattern;
 final class TestLayers {
 
 	static final Set<String> NAMES = Set.of("layers", "layer", "height", "snow_layers", "thickness");
-	static final ResourceLocation TAG = new ResourceLocation("creativecompat", "passthrough_layers");
+	static final ResourceLocation TAG = new ResourceLocation("creativeatmosphere", "passthrough_layers");
 	/** D1 rows marked out by the owner: Create Deco coin stacks, Control Engineering logic cabinet, Copycats. */
 	static final List<Pattern> D1_OUT = List.of(Pattern.compile("^createdeco:[a-z_]*coinstack[a-z_]*$"),
 			Pattern.compile("^controlengineering:logic_cabinet$"), Pattern.compile("^copycats:"));

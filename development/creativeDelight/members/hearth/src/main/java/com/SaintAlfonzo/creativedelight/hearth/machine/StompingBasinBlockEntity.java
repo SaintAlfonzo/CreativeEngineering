@@ -44,6 +44,8 @@ public class StompingBasinBlockEntity extends SyncedBlockEntity {
     @Nullable
     private BlockPos controllerPos;
     private final Map<UUID, Long> stompCooldowns = new HashMap<>();
+    /** Stomp points left from the last landing, below one recipe ({@link StompForce}). */
+    private int carried;
     private final Items items = new Items();
     private final Tank tank = new Tank();
     private LazyOptional<IItemHandler> itemCap = LazyOptional.of(this::capItems);
@@ -178,8 +180,25 @@ public class StompingBasinBlockEntity extends SyncedBlockEntity {
         stompCooldowns.values().removeIf(last -> now - last >= COOLDOWN_TICKS);
         if (stompCooldowns.containsKey(entity.getUUID())) return;
         stompCooldowns.put(entity.getUUID(), now);
+        boolean heavy = entity.getArmorValue() >= HHConfig.STOMPING_BASIN_HEAVY_ARMOR.get();
+        int points = StompForce.land(carried, heavy, HHConfig.STOMPING_BASIN_HEAVY_BONUS.get());
+        boolean pressed = false;
+        while (points >= StompForce.RECIPE && press()) {
+            points -= StompForce.RECIPE;
+            pressed = true;
+        }
+        if (!pressed) return;
+        carried = points % StompForce.RECIPE;
+        boolean group = role == MultiblockPart.CONTROLLER;
+        level.playSound(null, worldPosition.getX() + (group ? 1.0 : 0.5), worldPosition.getY() + 0.5, worldPosition.getZ() + (group ? 1.0 : 0.5),
+                SoundEvents.SLIME_SQUISH, SoundSource.BLOCKS, 0.6F, 0.7F);
+        sync();
+    }
+
+    /** One recipe from what lies in the basin, or false when none fits or the tank has no room. */
+    private boolean press() {
         RecipeWrapper wrapper = new RecipeWrapper(items);
-        if (wrapper.isEmpty()) return;
+        if (wrapper.isEmpty()) return false;
         StompingRecipe recipe = null;
         int[] assignment = null;
         List<StompingRecipe> recipes = level.getRecipeManager().getAllRecipesFor(HHMachines.STOMPING_TYPE.get()).stream()
@@ -192,16 +211,13 @@ public class StompingBasinBlockEntity extends SyncedBlockEntity {
                 break;
             }
         }
-        if (recipe == null) return;
+        if (recipe == null) return false;
         FluidStack fluid = recipe.resultFluid();
-        if (!fluid.isEmpty() && tank.fill(fluid.copy(), IFluidHandler.FluidAction.SIMULATE) < fluid.getAmount()) return;
-        boolean group = role == MultiblockPart.CONTROLLER;
-        level.playSound(null, worldPosition.getX() + (group ? 1.0 : 0.5), worldPosition.getY() + 0.5, worldPosition.getZ() + (group ? 1.0 : 0.5),
-                SoundEvents.SLIME_SQUISH, SoundSource.BLOCKS, 0.6F, 0.7F);
+        if (!fluid.isEmpty() && tank.fill(fluid.copy(), IFluidHandler.FluidAction.SIMULATE) < fluid.getAmount()) return false;
         for (int slot : assignment) items.extractItem(slot, 1, false);
         if (!fluid.isEmpty()) tank.fill(fluid.copy(), IFluidHandler.FluidAction.EXECUTE);
         if (!recipe.getResultItem().isEmpty()) dropAtBasin(recipe.getResultItem().copy());
-        sync();
+        return true;
     }
 
     private void dropAtBasin(ItemStack stack) {
@@ -304,6 +320,7 @@ public class StompingBasinBlockEntity extends SyncedBlockEntity {
         tag.put("Tank", tank.writeToNBT(new CompoundTag()));
         tag.putString("MultiblockRole", role.getSerializedName());
         tag.putInt("FluidCapacity", tank.getCapacity());
+        if (carried > 0) tag.putInt("StompCarry", carried);
         if (controllerPos != null) tag.put("MasterPos", NbtUtils.writeBlockPos(controllerPos));
     }
 
@@ -312,6 +329,7 @@ public class StompingBasinBlockEntity extends SyncedBlockEntity {
         super.load(tag);
         if (tag.contains("Items")) items.deserializeNBT(tag.getCompound("Items"));
         if (tag.contains("FluidCapacity")) tank.setEffectiveCapacity(tag.getInt("FluidCapacity"));
+        carried = tag.getInt("StompCarry");
         if (tag.contains("Tank")) tank.readFromNBT(tag.getCompound("Tank"));
         if (tag.contains("MultiblockRole")) role = MultiblockPart.byName(tag.getString("MultiblockRole"));
         controllerPos = tag.contains("MasterPos") ? NbtUtils.readBlockPos(tag.getCompound("MasterPos")) : null;

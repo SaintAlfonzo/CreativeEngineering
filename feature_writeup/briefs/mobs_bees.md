@@ -1,6 +1,6 @@
 # mobs / bees: implementation brief
 
-Written 2026-10-21 from [TODO](../todo/TODO.md) `# mobs`, Sub `bees`. No feature writeup yet (both rows come from the
+Written 2026-10-21 from [TODO](../todo/todo.csv) `# mobs`, Sub `bees`. No feature writeup yet (both rows come from the
 scratchpad of 2026-10-19). Related: [bee_nests.md](../bee_nests.md) and [worldgen_bee-nests.md](worldgen_bee-nests.md)
 (where nests generate), [flowers.md](../flowers.md) (which flowers grow where), [wthit_lines.md](../wthit_lines.md)
 (the hive "Bees: 2 / 3" line, `ui/wthit #4`), [mooblooms.md](../mooblooms.md) (the buttercup is stripped from every

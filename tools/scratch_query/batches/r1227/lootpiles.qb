@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1227lp (2026-12-27): dropped items behave with the loot pile switches as without them (item_physics.md 11).
+
+@@section 1
+@@title r1227lp server: loot pile behavior
+@@family server/entities/gameplay
+@@feature item_physics
+@@date 2026-12-27
+@@reviewed 2026-12-27
+@@jars creativeatmosphere creativedevtools
+@@prep difficulty=normal spawn-monsters=false spawn-animals=false
+
+## IP-66 | Loot piles: buried items, boats, shulkers, lava, fire, water in eight switch states (IP-66 to IP-69)
+@group A
+@commands `/lptest run` (tools/scratch_query/lootpiles_probe.js): 13 scenes, all switches off, each alone, the defaults, all, off again
+@pass every verdict line ok=true: the same outcome as with the switches off, the longest reaction at most 4 ticks later; buried items out within 10 ticks
+@fails `itemphysic/LootPiles`, `ItemEntityRestMixin`, `ItemPhysicServerMixin`, `ServerLevelItemCollisionMixin` (Creative Atmosphere)
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> forceload add 43008 43008 43135 43167
+> forceload add 43008 43168 43135 43335
+sleep 6
+> lptest run 43010 43010
+waitlog \[lptest\] end= 200
+expect \[lptest\] end=done
+count \[lptest\] verdict == 91
+reject \[lptest\] verdict .*ok=false
+expect scene=buried state=defaults outcome=out:8
+expect scene=on_boat state=defaults outcome=on_top:4
+expect scene=on_shulker state=defaults outcome=on_top:4
+expect scene=lava_bread state=defaults outcome=gone:4
+expect scene=lava_glass_bottle state=defaults outcome=gone:4
+expect scene=lava_netherite_ingot state=defaults outcome=stays:4
+expect scene=fire_bread state=defaults outcome=gone:8
+expect scene=pool_stick state=defaults outcome=floats:4
+expect scene=pool_cobblestone state=defaults outcome=sunk:4
+expect scene=flow_stick state=defaults outcome=carried:4
+
+## IP-70 | Loot piles: each key changed in the file while the world runs
+@group A
+@commands `qrun.py toml` turns each key off and on in the running server's creativeatmosphere-common.toml; `/cdevbench lootpiles` shows what counts
+@pass the server takes up each edit within 8 s, no error from Creative Atmosphere
+@fails `LootPiles.refresh`, the config reload event in Creative Atmosphere
+> cdevbench lootpiles all true
+sleep 3
+shell for k in collidableOnly restingChecks restingFluids cachedRules; do python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml perf.loot_piles $k false; done
+sleep 8
+> cdevbench lootpiles
+waitlog lootpiles collidableOnly=false restingChecks=false restingFluids=false cachedRules=false 10
+shell for k in collidableOnly restingChecks restingFluids; do python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml perf.loot_piles $k true; done
+sleep 8
+> cdevbench lootpiles
+waitlog lootpiles collidableOnly=true restingChecks=true restingFluids=true cachedRules=false 10
+reject ERROR\].*creativeatmosphere

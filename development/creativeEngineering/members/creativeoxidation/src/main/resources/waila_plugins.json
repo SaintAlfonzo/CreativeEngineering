@@ -1,0 +1,8 @@
+{
+  "creativeoxidation:stage": {
+    "entrypoints": {
+      "client": "com.SaintAlfonzo.creativeoxidation.compat.wthit.OxidationWthit"
+    },
+    "side": "client"
+  }
+}

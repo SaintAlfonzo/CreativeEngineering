@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "servings=3": {
+      "model": "creativedelight:block/cheese/red_mushroom_cheese_wheel"
+    },
+    "servings=2": {
+      "model": "creativedelight:block/cheese/red_mushroom_cheese_wheel1"
+    },
+    "servings=1": {
+      "model": "creativedelight:block/cheese/red_mushroom_cheese_wheel2"
+    },
+    "servings=0": {
+      "model": "creativedelight:block/cheese/red_mushroom_cheese_wheel3"
+    }
+  }
+}

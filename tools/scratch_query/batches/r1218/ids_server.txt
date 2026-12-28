@@ -1,0 +1,119 @@
+# r1218 server ids, cheapest first; TODO rows after the id
+SQ-CBP-01  # mod-integration #138
+CSW-17  # temperature #1
+CSW-76  # biomes #25
+SQ-PF-17  # performance-and-server #43
+SQ-CBO-17  # mod-integration #138
+SQ-NE-08  # incubation-nests #1
+CSW-81  # temperature #65, temperature #66
+SQ-CBB-03  # mob-and-block-tweaks #7
+SQ-FGD-20  # fungi-delight-port #1
+CR-112  # crops #65, seasons #4
+SQ-EFB-01  # structures/earthfill #18
+SQ-ATM-51  # temperature #166
+CR-118  # crops #65
+CSW-96  # temperature #81
+CSW-11  # temperature #6
+CSW-27  # temperature #6
+SQ-ATM-28  # misc-gameplay #18
+CSW-86  # temperature #77, temperature #9
+CSW-03  # temperature #6
+CSW-92  # temperature #76
+SQ-VB-51  # vinery-port #6
+CSW-93  # temperature #78, temperature #79
+SQ-OV-02  # oven #10
+BR-103  # blockrunner #27
+CSW-24  # temperature #6
+CSW-87  # temperature #74
+CSW-98  # temperature #80
+CSW-73  # temperature #55
+CSW-85  # temperature #73
+CSW-39  # temperature #8
+SQ-PET-60  # mod-integration #242
+CSW-97  # temperature #85
+SRM-05  # blockrunner #33
+BR-104  # blockrunner #28
+BR-99  # blockrunner #33
+SQ-VH-35  # mod-integration #199
+SQ-DDP-08  # placeable-food #6
+SQ-PET-51  # mod-integration #129
+CSW-78  # temperature #52
+CSW-94  # temperature #79
+CSW-55  # misc-gameplay #18, temperature #110, temperature #9
+BR-100  # blockrunner #33
+CSW-28  # temperature #6
+CSW-22  # temperature #4, temperature #9
+SQ-EFB-00  # structures/earthfill #18
+CR-117  # crops #65, seasons #4
+CSW-88  # temperature #88
+CSW-02  # temperature #6
+CSW-54  # misc-gameplay #18, temperature #132, temperature #9
+CSW-29  # temperature #6
+SQ-PET-50  # mod-integration #129
+SQ-PET-61  # mob-and-block-tweaks #17
+CSW-26  # temperature #103
+WE-37  # seasons #4
+CSW-217  # temperature #52
+CSW-225  # temperature #55, temperature #56
+CSW-226  # temperature #106
+CSW-227  # temperature #102
+CSW-228  # temperature #102
+CSW-229  # temperature #57
+CSW-230  # temperature #107, temperature #108, temperature #65, temperature #66
+CSW-231  # temperature #104
+CSW-235  # temperature #103
+CSW-237  # temperature #117
+CSW-238  # temperature #117
+CSW-240  # mod-integration #162
+CSW-242  # temperature #117
+CWG-17  # corpses #13
+EF-35  # ocean-foods #2
+EF-37  # ocean-foods #2
+EF-42  # ocean-foods #2
+FBB-21  # temperature #85
+FBB-39  # temperature #105
+LOOT-15  # corpses #13, loot-tables #6
+LOOT-16  # loot-tables #6
+MT-66  # mob-and-block-tweaks #15, mob-and-block-tweaks #16
+PETS-05  # mod-integration #138
+SQ-ATM-67  # temperature #166
+SQ-ATM-68  # temperature #166, temperature #168
+SQ-ATM-69  # temperature #110, temperature #166
+SQ-ATM-70  # misc-gameplay #18
+SQ-CMP-72  # mob-and-block-tweaks #20
+SQ-MCA-10  # temperature #124
+SQ-PET-01  # mod-integration #129
+SQ-PET-10  # mod-integration #130, mod-integration #131
+SQ-PET-20  # mod-integration #130
+SQ-PET-27  # mod-integration #134
+SQ-PET-28  # mod-integration #130, mod-integration #137
+SQ-PET-29  # mod-integration #138
+SQ-PET-30  # mod-integration #131
+SQ-PET-32  # mod-integration #134
+SQ-PET-40  # mob-and-block-tweaks #7
+SQ-PET-44  # mobs/tweaks #10
+SQ-PET-79  # mod-integration #242
+SQ-PET-80  # mob-and-block-tweaks #17
+SQ-PET-81  # mob-and-block-tweaks #17
+SQ-VH-22  # mod-integration #195
+SRM-39  # mod-integration #165
+VBV-05  # mod-integration #201
+VBV-06  # mod-integration #244
+VBV-07  # mod-integration #245
+SQ-FTH-35  # mod-integration #103
+SQ-SRM-05  # blockrunner #33
+CSW-82  # temperature #63
+SQ-FTH-36  # mob-and-block-tweaks #15, mob-and-block-tweaks #16, mod-integration #103, mod-integration #104
+CMP-55  # corpses #10, temperature #113
+PF-43  # performance-and-server #19
+SQ-NE-01  # incubation-nests #1
+CSW-21  # temperature #117, temperature #65
+FBB-40  # temperature #105, temperature #43
+SQ-RSP-21  # drinks #23
+SQ-EFB-05  # structures/earthfill #18
+SQ-EFB-11  # structures/earthfill #18
+SQ-EFB-03  # structures/earthfill #18
+SQ-EFB-04  # server-stability #3, structures/earthfill #18
+SRM-40  # mod-integration #163
+ST-240  # temperature #113
+CSW-43  # temperature #9

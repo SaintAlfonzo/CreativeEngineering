@@ -69,7 +69,7 @@ public final class HHBlocks {
     public static final RegistryObject<Block> STRAW_RUG = rug("straw_rug");
     public static final RegistryObject<Block> HOPS_BAG = hops("hops_bag", () -> new Block(Properties.copy(Blocks.WHITE_WOOL)));
     public static final RegistryObject<Block> CORN_HUSK_BUNDLE = BLOCKS.register("corn_husk_bundle",
-            () -> new Block(Properties.copy(Blocks.DRIED_KELP_BLOCK).strength(2.0F, 3.0F).sound(SoundType.CROP)));
+            () -> new RotatedPillarBlock(Properties.copy(Blocks.DRIED_KELP_BLOCK).strength(2.0F, 3.0F).sound(SoundType.CROP)));
     public static final RegistryObject<Block> ROPE_COIL = pillar("rope_coil");
     public static final RegistryObject<Block> SPOOL = pillar("spool");
     public static final RegistryObject<Block> CRIMSON_FUNGUS_CRATE = crateSlab("crimson_fungus_crate");

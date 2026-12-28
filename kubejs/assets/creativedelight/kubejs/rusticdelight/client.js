@@ -8,7 +8,7 @@ ClientEvents.lang('en_us', e => {
 	// Rustic Delight 1.7.0's names for the boll and its crate (rustic_delight.md 5)
 	e.add('item.rusticdelight.cotton_boll', 'Cotton')
 	e.add('block.rusticdelight.cotton_boll_crate', 'Cotton Crate')
-	e.add('block.rusticdelight.coffee', 'Coffee Plant')
+	e.add('rusticdelight', 'block.rusticdelight.coffee', 'Coffee Plant')
 	// The port's own crate (creativedelight/members #25)
 	e.add('block.rusticdelight.glowing_calamari_crate', 'Glowing Calamari Crate')
 	e.add('block.rusticdelight.potted_wild_bell_peppers', 'Potted Wild Bell Peppers')

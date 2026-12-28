@@ -48,7 +48,7 @@ global.NCH = {
 	_packTags: {
 		creativeengineering: 'CE', creativedelight: 'CD', creativeworldgen: 'CWG', creativebrewing: 'CB',
 		creativeloot: 'CL', creativecommon: 'CCM', creativecompat: 'CCP', creativeequipment: 'CEQ',
-		creativemagic: 'CMG', creativecalendar: 'CCAL', creativedevtools: 'CDEV', creativelabels: 'CLAB',
+		creativemagic: 'CMG', creativeatmosphere: 'CCAL', creativedevtools: 'CDEV', creativelabels: 'CLAB',
 	},
 
 	// The recipe helper bound to one script pack's namespace (plan_rules_fixes.md section 6, D22). Every script binds
@@ -66,22 +66,18 @@ global.NCH = {
 		var bound = { _packNs: ns, _override: null }
 		var current = () => bound._override || bound._packNs
 		var own = { ns: true, withNamespace: true, forPack: true, logName: true }
-		Object.keys(nch).forEach(key => {
-			if (own[key] || key === '_ns') return
-			var value = nch[key]
-			if (typeof value === 'function') {
-				bound[key] = function () {
-					var args = arguments
-					return nch.withNamespace(current(), () => value.apply(nch, args))
-				}
-				return
-			}
-			try {
-				Object.defineProperty(bound, key, { get: () => nch[key], enumerable: true })
-			} catch (err) {
-				bound[key] = value
-			}
-		})
+		// A closure keeps every variable of the function it is made in. The two makers see only the key or the function:
+		// a constant's value held here would keep the scripts of the /reload before (performance-and-server #48).
+		var call = (value) => function () {
+			var args = arguments
+			return nch.withNamespace(current(), () => value.apply(nch, args))
+		}
+		var read = (key) => ({ get: () => nch[key], enumerable: true })
+		for (var key of Object.keys(nch)) {
+			if (own[key] || key === '_ns') continue
+			if (typeof nch[key] === 'function') bound[key] = call(nch[key])
+			else Object.defineProperty(bound, key, read(key))
+		}
 		bound.ns = () => current()
 		bound.withNamespace = (other, fn) => {
 			if (!/^[a-z0-9_.-]+$/.test(String(other))) throw new Error('withNamespace: invalid namespace ' + other)
@@ -764,6 +760,12 @@ global.NCH = {
 		e.remove(id)
 	},
 
+	// true when an item tag ('#forge:tortilla', a dict key) has items; for recipes on a tag only an optional mod fills.
+	// Tags are loaded before recipes, so call it inside a recipe event.
+	tagFilled(tag) {
+		try { return Ingredient.of(String(tag)).itemIds.length > 0 } catch (err) { return false }
+	},
+
 	// "Empty array?" (plan_cb_polish.md 3, scratch r1106cbo: 77 failures on the cooking set). kubejs-immersive-engineering
 	// reads an IE output that has no "item" key through IngredientWithSize + IEApi.getPreferredStackbyMod, which throws on
 	// a tag with no items. Every output-filtered remove / replaceOutput tests every recipe's outputs, so one such recipe
@@ -775,13 +777,14 @@ global.NCH = {
 		'crusher', 'fermenter', 'metal_press', 'mixer', 'refinery', 'sawmill', 'squeezer'],
 	_iePrunedFor: null,
 	_pruneEmptyIeOutputs(e) {
-		if (!e || global.NCH._iePrunedFor === e) return
-		global.NCH._iePrunedFor = e
+		// identity hash, not the event itself, so the finished event and its scripts are not kept alive
+		if (!e || global.NCH._iePrunedFor === e.hashCode()) return
+		global.NCH._iePrunedFor = e.hashCode()
 		if (!global.has('immersiveengineering')) return
 		var emptyCache = {}
 		var tagEmpty = function (t) {
 			if (emptyCache[t] === undefined) {
-				try { emptyCache[t] = !(Ingredient.of('#' + t).itemIds.length > 0) } catch (err) { emptyCache[t] = true }
+				emptyCache[t] = !global.NCH.tagFilled('#' + t)
 			}
 			return emptyCache[t]
 		}
@@ -1216,6 +1219,27 @@ global.NCH = {
 		return recipe
 	},
 
+	// A shaped craft of another mod's own shaped type (same JSON as vanilla's, other serializer): the type keeps what its
+	// serializer adds, like Sophisticated Backpacks' default colors. keys: item id, '#tag' or a list of either.
+	//   R.shapedCustom('sophisticatedbackpacks:basic_backpack', i.sophisticatedbackpacks_backpack, ['SLS', 'SCS', 'LLL'],
+	//     { S: i.any_string, L: i.t_hardened_leathers, C: i.t_chest_wooden }, e)
+	shapedCustom(type, output, pattern, keys, e, idOverride) {
+		if (!e) throw new Error('shapedCustom called without event object!')
+		var idSuffix = idOverride ?? global.NCH.toId(output, Object.values(keys)[0], 'shaped')
+		var ctx = 'shapedCustom ' + idSuffix
+		var key = {}
+		Object.keys(keys).forEach((k) => {
+			if (!pattern.some(line => line.indexOf(k) !== -1)) throw new Error(ctx + ': key ' + k + ' is not in the pattern')
+			key[k] = global.NCH._itemJson(keys[k], { countMode: 'none', context: ctx + ' key[' + k + ']' })
+		})
+		return e.custom({
+			type: type,
+			pattern: pattern,
+			key: key,
+			result: global.NCH._itemJson(output, { allowTag: false, context: ctx + ' result' }),
+		}).id(`${global.NCH.ns()}:shaped/${idSuffix}`)
+	},
+
 	shapeless(output, input, e, idOverride, damage, replace, cans) {
 		if (!e) throw new Error('shapeless called without event object!')
 		var idSuffix = global.NCH._canId(idOverride ?? global.NCH.toId(output, input, "shapeless"), cans)
@@ -1453,6 +1477,28 @@ global.NCH = {
 		}).id(`${global.NCH.ns()}:smoking/${idSuffix}`)
 	},
 
+	// Clayworks kiln (clayworks:baking, the smelting JSON shape). Creative Atmosphere lets Create fan smoking run every
+	// baking recipe (plan_item_physics_2.md P24).
+	kilnBaking(output, input, e, idOverride, xp, cookingtime) {
+		if (!global.has('clayworks')) return global.NCH._skip('clayworks')
+		if (!e) throw new Error('kilnBaking called without event object!')
+		xp = xp ?? 0
+		cookingtime = global.NCH._or(cookingtime, 100)
+		var idSuffix = idOverride ?? global.NCH.toId(output, input, "baking")
+		var ctx = 'kilnBaking ' + idSuffix
+
+		var resolvedOutput = global.NCH._resolveIdCount(output)
+		global.NCH._checkItem(resolvedOutput.id, ctx + ' output')
+
+		e.custom({
+			type: 'clayworks:baking',
+			ingredient: global.NCH._itemJson(input, { countMode: 'none', context: ctx + ' input' }),
+			result: resolvedOutput.id,
+			experience: xp,
+			cookingtime: cookingtime
+		}).id(`${global.NCH.ns()}:baking/${idSuffix}`)
+	},
+
 	fletching(arrowhead, shaft, fin, result, e, idOverride) {
 		if (!global.has('nock_enough_arrows')) return global.NCH._skip('nock_enough_arrows')
 		if (!e) throw new Error('fletching called without event object!')
@@ -1520,6 +1566,17 @@ global.NCH = {
 		global.NCH._validateAny(tool, ctx + ' tool')
 		global.NCH._validateAny(output, ctx + ' output')
 
+		// any one of several items: Farmer's Delight reads one ingredient only, so the list goes in as that one
+		if (Array.isArray(input) && input.length > 1) {
+			var one = v => global.NCH._itemJson(v, { countMode: 'none', context: ctx })
+			e.custom({
+				type: 'farmersdelight:cutting',
+				ingredients: [input.map(one)],
+				tool: one(tool),
+				result: (Array.isArray(output) ? output : [output]).map(o => global.NCH._itemJson(o, { allowTag: false, context: ctx + ' output' }))
+			}).id(`${global.NCH.ns()}:farmersdelightcutting/${idSuffix}`)
+			return
+		}
 		e.recipes.farmersdelight
 		.cutting(input, tool, output)
 		.id(`${global.NCH.ns()}:farmersdelightcutting/${idSuffix}`)
@@ -1530,9 +1587,8 @@ global.NCH = {
 	// 250 mB unit; default water; 'none' for a brew that uses no fluid), container (default glass bottle), time (ticks;
 	// left out = Creative Delight's [cooking] kettleBrewTicks, default 600 = 30 s), exp (0.35), tab ('drinks') }. One brew makes one result. A drink
 	// tier like Respite's long / strong teas is the tea's fluid as base plus one ingredient.
-	// base may also be a list of fluids (any milk: cow, goat, nut): the tank holds one fluid and matches it exactly, not
-	// by tag, so each gets its own recipe, the first under the id and the others under <id>_<fluid path>. A fluid of an
-	// absent mod skips its copy only (plan_wood_bucket_batch_1121.md R11).
+	// base may also be a list of fluids (any milk: cow, goat, nut): one recipe that brews on any one of them (Creative
+	// Delight's KettleBases; dish-merges #2). A fluid of an absent mod is left out (plan_wood_bucket_batch_1121.md R11).
 	//   R.frBrewing([i.t_fruits_berries], i.berry_matcha_latte, e, 'berry_matcha_latte', { base: f.matcha_latte })
 	//   R.frBrewing([i.cocoa_beans, sweet], i.hot_cocoa, e, 'hot_cocoa', { base: [f.milk, f.goat_milk, f.nut_milk] })
 	frBrewing(input, output, e, idOverride, opts) {
@@ -1541,21 +1597,22 @@ global.NCH = {
 		opts = opts || {}
 		var inputs = Array.isArray(input) ? input : [input]
 		var idSuffix = idOverride ?? global.NCH.toId(output, input, 'frbrewing')
-		if (Array.isArray(opts.base)) {
-			opts.base.forEach((b, n) => global.NCH.frBrewing(input, output, e,
-				n === 0 ? idSuffix : idSuffix + '_' + String(b).split(':').pop(), Object.assign({}, opts, { base: b })))
-			return
-		}
 		var ctx = 'frBrewing ' + idSuffix
 		if (inputs.length < 1 || inputs.length > 2) global.NCH._warn(ctx, 'the kettle takes 1-2 ingredients')
 		if (opts.needWater !== undefined) global.NCH._warn(ctx, 'needWater is gone: give base (a fluid, or \'none\')')
 		var base = opts.base ?? global.fluid.water
-		if (base !== 'none') global.NCH._checkFluid(base, ctx + ' base')
+		if (Array.isArray(base)) {
+			var all = base
+			base = all.filter(b => b && global.has(b))
+			if (!base.length) return global.NCH._skip(String(all[0]).split(':')[0])
+		}
+		if (base !== 'none') (Array.isArray(base) ? base : [base]).forEach(b => global.NCH._checkFluid(b, ctx + ' base'))
+		var baseJson = b => ({ fluid: b, count: 250 })
 
 		var json = {
 			type: 'farmersrespite:brewing',
 			recipe_book_tab: opts.tab ?? 'drinks',
-			base: base === 'none' ? 'none' : { fluid: base, count: 250 },
+			base: base === 'none' ? 'none' : Array.isArray(base) ? base.map(baseJson) : baseJson(base),
 			ingredients: inputs.map((v, n) => global.NCH._itemJson(v, { countMode: 'none', context: ctx + ' input[' + n + ']' })),
 			result: global.NCH._itemJson(output, { allowTag: false, context: ctx + ' result' }),
 			container: global.NCH._itemJson(opts.container ?? global.item.glass_bottle, { allowTag: false, countMode: 'none', context: ctx + ' container' }),
@@ -1717,6 +1774,39 @@ global.NCH = {
 		e.custom(json).id(`${global.NCH.ns()}:stomping/${idSuffix}`)
 	},
 
+	// Cauldrons (food.md 3.23). Boiling: a filled cauldron block over heat loses one level per stepTicks; at the last level
+	// one container item takes the output. The block (its fill, levels and art) is Java: hearthandharvest:sap_cauldron and
+	// creativedelight:whale_oil_cauldron. Id: <ns>:cauldron_boiling/<idOverride>.
+	//   R.cauldronBoiling(i.syrup, i.glass_bottle, global.blocks.sap_cauldron, 480, e, 'syrup')
+	cauldronBoiling(output, container, cauldron, stepTicks, e, idOverride) {
+		if (!global.has(output)) return global.NCH._skip('creativedelight', global.has.namespace(output))
+		if (!e) throw new Error('cauldronBoiling called without event object!')
+		var idSuffix = idOverride ?? global.NCH.toId(output, container, "boiling")
+		var ctx = 'cauldronBoiling ' + idSuffix
+		e.custom({
+			type: 'creativedelight:cauldron_boiling',
+			cauldron: String(cauldron),
+			container: global.NCH._itemJson(container, { countMode: 'none', context: ctx + ' container' }),
+			result: global.NCH._itemJson(output, { allowTag: false, context: ctx + ' result' }),
+			step_ticks: stepTicks
+		}).id(`${global.NCH.ns()}:cauldron_boiling/${idSuffix}`)
+	},
+
+	// Evaporation: what a heated water cauldron leaves behind (The Salt; it rolls one loot table per water level). Written
+	// in ServerEvents.highPriorityData (e = that event), which outranks every jar's tables.
+	// counts: [1 level, 2 levels, full].
+	//   R.cauldronEvaporation(i.salt_dust, [3, 5, 8], e)
+	cauldronEvaporation(output, counts, e) {
+		if (!e || typeof e.add !== 'function') throw new Error('cauldronEvaporation needs the ServerEvents.highPriorityData event')
+		if (!global.has('salt', output)) return global.NCH._skip('salt', global.has.namespace(output))
+		;['salt_level_1', 'salt_level_2', 'salt_full'].forEach((table, n) => {
+			e.add('salt:loot_tables/cauldron_evaporation/' + table + '.json', global.NCH._jsonText({
+				pools: [{ rolls: 1, bonus_rolls: 0, entries: [{ type: 'minecraft:item', name: String(output),
+					functions: [{ 'function': 'minecraft:set_count', count: counts[n] }] }] }]
+			}))
+		})
+	},
+
 	// Barbeque's Delight (Creative Delight member barbequesdelight, barbeques_delight.md 4 step 7). The port ships no recipe
 	// data; these three types come from here.
 	// Skewering: right-click an Ingredients Basin slot holding Item.of(ingredient, n) with the tool (a stick) in the main
@@ -1834,6 +1924,29 @@ global.NCH = {
 		e.custom(json).id(`${global.NCH.ns()}:fermenting/${idSuffix}`)
 	},
 
+	// Keg pouring (bottling by hand at the keg): 250 mB of fluid -> output, in the output's own container (its craft
+	// remainder: tankard, glass bottle).
+	//   R.bncPouring(i.bellini_cocktail, f.bellini_cocktail, e, 'bellini_cocktail')
+	// container: what takes the fluid out in place of a glass bottle (a cheese: honeycomb); it is then never poured back.
+	bncPouring(output, fluid, e, idOverride, mb, container) {
+		if (!global.has('brewinandchewin')) return global.NCH._skip('brewinandchewin')
+		if (!e) throw new Error('bncPouring called without event object!')
+		var idSuffix = idOverride != null ? idOverride : global.NCH.toId(output, fluid, "pouring")
+		var ctx = 'bncPouring ' + idSuffix
+		var from = global.NCH._fluidJson(fluid, { allowTag: false, context: ctx + ' fluid' })
+		var json = {
+			type: 'brewinandchewin:keg_pouring',
+			fluid: { amount: mb || 250, id: from.fluid },
+			output: global.NCH._itemJson(output, { allowTag: false, context: ctx + ' output' }),
+			unit: 'millibuckets'
+		}
+		if (container) {
+			json.container = global.NCH._itemJson(container, { allowTag: false, context: ctx + ' container' })
+			json.can_fill = false
+		}
+		e.custom(json).id(`${global.NCH.ns()}:pouring/${idSuffix}`)
+	},
+
 	// Vinery's Fermentation Barrel. inputs: 1-3 slots (an entry is one slot; give a repeated fruit once per slot).
 	// juice: { type: 'red_general' | 'white_general' | 'red_grape' | 'white_grape', amount } (the barrel's juice units).
 	vineryFermenting(output, inputs, juice, e, idOverride, opts) {
@@ -1865,6 +1978,28 @@ global.NCH = {
 			bottle: global.NCH._itemJson(bottle, { countMode: 'none', context: ctx + ' bottle' }),
 			output: global.NCH._itemJson(output, { allowTag: false, context: ctx + ' output' })
 		}).id(`${global.NCH.ns()}:apple_fermenting/${idSuffix}`)
+	},
+
+	// ========================================================================
+	// Everything Copper
+	// ========================================================================
+
+	// Everything Copper's two grid recipes for copper gear that carries its `state` and `waxed` data (its serializers
+	// keep the item's other data). wax: the item + honeycomb (its waxing_items tag). scrape: the item alone in the grid,
+	// wax off first, then one stage back. Ids <ns>:copperwaxon/<item>, <ns>:copperscrape/<item>.
+	copperGearWaxScrape(item, e, idOverride) {
+		if (!global.has('everythingcopper')) return global.NCH._skip('everythingcopper')
+		if (!e) throw new Error('copperGearWaxScrape called without event object!')
+		var idSuffix = idOverride ?? global.NCH._pathOf(item)
+		var json = () => global.NCH._itemJson(item, { countMode: 'none', context: 'copperGearWaxScrape ' + idSuffix })
+		e.custom({ type: 'everythingcopper:wax_on', item: json(), wax: { tag: 'everythingcopper:waxing_items' } })
+			.id(`${global.NCH.ns()}:copperwaxon/${idSuffix}`)
+		e.custom({ type: 'everythingcopper:scrape', item: json() }).id(`${global.NCH.ns()}:copperscrape/${idSuffix}`)
+	},
+
+	_pathOf(id) {
+		var s = String(id)
+		return s.substring(s.indexOf(':') + 1)
 	},
 
 	// ========================================================================
@@ -2022,6 +2157,30 @@ global.NCH = {
 		}
 		if (opts.exclusive) json.exclusive_results = true
 		e.custom(json).id(`${global.NCH.ns()}:ddsanding/${idSuffix}`)
+	},
+
+	// Dreams n' Desires freezing fan (create_dd:freezing, catalyst #create_dd:fan_processing_catalysts/freezing). One input
+	// item at a time, up to 12 outputs, chances allowed (each output rolls on its own).
+	//   R.ddFreezing(Item.of(i.snow_block).withChance(0.125), i.snow, e, 'snow/snow_block_from_layer')
+	ddFreezing(output, input, e, idOverride) {
+		if (!global.has('create', 'create_dd')) return global.NCH._skip('create', 'create_dd')
+		if (!e) throw new Error('ddFreezing called without event object!')
+		var idSuffix = idOverride ?? global.NCH.toId(output, input, 'ddfreezing')
+		var ctx = 'ddFreezing ' + idSuffix
+
+		global.NCH._validateAny(input, ctx + ' input')
+		var outputs = Array.isArray(output) ? output : [output]
+		if (outputs.length > 12) global.NCH._warn(ctx, 'freezing takes up to 12 outputs')
+		var results = outputs.map((o, n) => {
+			global.NCH._validateAny(o, ctx + ' output ' + n)
+			return global.NCH._itemJson(o, { countMode: 'flat', includeChance: true, context: ctx + ' output ' + n })
+		})
+
+		e.custom({
+			type: 'create_dd:freezing',
+			ingredients: [global.NCH._itemJson(input, { countMode: 'none', context: ctx + ' input' })],
+			results: results
+		}).id(`${global.NCH.ns()}:ddfreezing/${idSuffix}`)
 	},
 
 	// Flavor craft (Creative Delight food/FlavorRecipe; renamed from seasoning, food/seasoning #25): food + one of each
@@ -2382,7 +2541,9 @@ global.NCH = {
 		.id(`${global.NCH.ns()}:createsaw/${idSuffix}`)
 	},
 
-	createDeploying(output, input, e, idOverride, keepIngredient) {
+	// keepHeldItem (6th argument, true): the deployer's held item is neither used up nor damaged (Create's own recipe
+	// field). keepIngredient (5th) is KubeJS's crafting grid option, which Create's deployer does not read.
+	createDeploying(output, input, e, idOverride, keepIngredient, keepHeldItem) {
 		if (!global.has('create', 'kubejs_create')) return global.NCH._skip('create', 'kubejs_create')
 		if (!e) throw new Error('createDeploying called without event object!')
 		var idSuffix = idOverride ?? global.NCH.toId(output, input, "deploying")
@@ -2397,32 +2558,12 @@ global.NCH = {
 		.id(`${global.NCH.ns()}:createdeploying/${idSuffix}`)
 
 		if (keepIngredient) recipe.keepIngredient(keepIngredient)
+		if (keepHeldItem) recipe.keepHeldItem()
 	},
 
 
-	/*
-	Cutting	Mechanical Saw	inline e.recipes.create.cutting(...) (no dedicated NCH wrapper)
-	Deploying	Deployer	neoCraftHelper.js:1033 createDeploying
-	Pressing	Mechanical Press	inline e.recipes.create.pressing(...)
-	Filling	Spout	neoCraftHelper.js:1142 createFilling
-
-	Rolling	Rolling Mill	neoCraftHelper.js:1160 createRolling — helper exists but no recipe currently puts it inside a sequence
-
-	Polishing	Grinder	neoCraftHelper.js:1271 viPolishing — already used as a step (crystal.js:22)
-	Laser Cutting	Laser	neoCraftHelper.js:1239 viLaserCutting — helper exists, not used as a step yet
-	Vibrating	Vibrating Table	neoCraftHelper.js:1218 viVibrating — helper exists, not used as a step yet
-	Turning	Lathe	no NCH helper
-	Vacuumizing	Vacuum Chamber (evacuate)	viVacuumizing (standalone; not used as a step yet)
-	Pressurizing	Vacuum Chamber (pressurize)	no NCH helper
-	Curving	Curving Press	no NCH helper
-	Hammering	Helve Hammer	no NCH helper
-	Coiling	Coiling machine	no NCH helper
-	Centrifugation	Centrifuge	no NCH helper
-
-	To Add:
-	Fan processes
-	Charging
-	*/
+	// Steps for createSequencedAssembly come from steps(e, inc) below, one per process Create accepts in a sequence. Fan
+	// processing and charging (Create Crafts & Additions' Tesla Coil) cannot be steps.
 
 	// NOTE: idOverride sits in the "first optional arg" slot for positional consistency,
 	// but this function still throws if it's missing - it is not truly optional here.
@@ -2568,6 +2709,8 @@ global.NCH = {
 		global.NCH.createIncompleteItem(event, itemName, texture, colorHex)
 		var id = 'kubejs:' + itemName
 		global.NCH.INCOMPLETE[key] = id
+		// dictionary key i.incomplete_<key>, unless item_dict.js already gives that name to a mod's own item
+		if (global.item && !global.item[itemName]) global.item[itemName] = id
 		return id
 	},
 
@@ -2577,6 +2720,42 @@ global.NCH = {
 		var id = global.NCH.INCOMPLETE[key]
 		if (!id) throw new Error(`incomplete('${key}') not registered - add a row to SEQUENCED_ASSEMBLIES in transition_items.js`)
 		return id
+	},
+
+	// Bare step recipes for createSequencedAssembly, one function per process that can be a step. The standalone helpers
+	// (createDeploying, viVibrating, ...) set a recipe id, which a step must not have. inc: the incomplete item id
+	// (R.incomplete('<key>') or i.<key>); every step takes it and gives it back.
+	//   const s = R.steps(e, R.incomplete('chain'))
+	//   R.createSequencedAssembly(out, start, [s.deploying(i.redstone), s.pressing()], ['chain'], e, 'chain', 3)
+	// A process whose mod is absent returns null; createSequencedAssembly gets the rest through .filter(x => x).
+	steps(e, inc) {
+		if (!e || !inc) throw new Error('steps(e, inc) needs the recipe event and an incomplete item')
+		var own = (mod, type, extra) => {
+			if (!global.has(mod)) return null
+			return e.custom(Object.assign({ type: mod + ':' + type, ingredients: [{ item: inc }], results: [{ item: inc }] }, extra || {}))
+		}
+		var vi = (type, extra) => own('vintageimprovements', type, extra)
+		var create = fn => global.has('create', 'kubejs_create') ? fn() : null
+		return {
+			// Create
+			cutting: () => create(() => e.recipes.create.cutting(inc, inc)),                       // Mechanical Saw
+			pressing: () => create(() => e.recipes.create.pressing(inc, inc)),                     // Mechanical Press
+			deploying: item => create(() => e.recipes.create.deploying(inc, [inc, item])),         // Deployer holding item
+			filling: fluid => create(() => e.recipes.create.filling(inc, [inc, fluid])),           // Spout; fluid = Fluid.of(id, mB)
+			// Create Crafts & Additions: Rolling Mill (single input and result, not lists)
+			rolling: () => global.has('createaddition') ? e.custom({ type: 'createaddition:rolling', input: { item: inc }, result: { item: inc } }) : null,
+			// Create: Vintage Improvements
+			polishing: () => global.has('vintageimprovements') ? global.NCH.viPolishing(inc, inc, e) : null,   // Grinder
+			laserCutting: () => vi('laser_cutting'),                                               // Laser
+			vibrating: () => vi('vibrating'),                                                      // Vibrating Table
+			turning: () => vi('turning'),                                                          // Lathe
+			vacuumizing: ticks => vi('vacuumizing', { processingTime: ticks || 100 }),             // Vacuum Chamber, evacuating
+			pressurizing: ticks => vi('pressurizing', { processingTime: ticks || 100 }),           // Vacuum Chamber, pressurizing
+			curving: mode => vi('curving', { mode: mode || 1 }),                                   // Curving Press; mode = head shape
+			hammering: blows => vi('hammering', { hammerBlows: blows || 1 }),                      // Helve Hammer
+			coiling: color => vi('coiling', { springColor: color || '808080' }),                   // Coiling Machine; hex spring color
+			centrifugation: () => vi('centrifugation'),                                            // Centrifuge
+		}
 	},
 
 	createMechanicalCrafting(output, pattern, keys, e, idOverride) {
@@ -3106,6 +3285,21 @@ global.NCH = {
 		if (opts.stripped) json.stripped = { item: String(opts.stripped) }
 		if (opts.blade) json.blade = String(opts.blade)
 		e.add(global.NCH.ns() + ':recipes/sawmill/' + idSuffix + '.json', global.NCH._jsonText(json))
+	},
+
+	// Switches recipes off before anything parses them: writes each id's own datapack path with a condition that is never
+	// met, in ServerEvents.highPriorityData (e = that event). For recipes of other jars whose item does not exist here:
+	// remove() in the recipe event comes after the parse, so the "Error parsing recipe" / "Failed to parse recipe" lines
+	// stay in the log. ids: one full recipe id or a list.
+	//   R.disableRaw(['create_netherless:soul_sand_from_sequenced_assembly'], e)
+	disableRaw(ids, e) {
+		if (!e || typeof e.add !== 'function') throw new Error('disableRaw needs the ServerEvents.highPriorityData event')
+		var text = global.NCH._jsonText({ type: 'minecraft:crafting_shapeless', conditions: [{ type: 'forge:false' }] });
+		(Array.isArray(ids) ? ids : [ids]).forEach(id => {
+			var at = String(id).indexOf(':')
+			if (id == null || at < 1) throw new Error('disableRaw: not a full recipe id: ' + id)
+			e.add(String(id).substring(0, at) + ':recipes/' + String(id).substring(at + 1) + '.json', text)
+		})
 	},
 
 	// IE Bottling Machine. NBT-aware like ieBlueprint: a result may be Item.of(id, '{nbt}'), an input

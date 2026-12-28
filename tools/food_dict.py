@@ -57,7 +57,7 @@ INGREDIENTS = {
 	# dough and bases
 	'create:dough': 'dough_wheat', 'creativedelight:cookie_dough': 'dough_cookie',
 	'create_confectionery:gingerdough': 'dough_ginger', 'pneumaticcraft:sourdough': 'dough_sourdough',
-	'create_factory:uncooked_waffle': 'dough_waffle', 'create_factory:cake_paste': 'dough_cake_paste',
+	'create_factory:uncooked_waffle': 'dough_waffle',
 	'createaddition:cake_base': 'dough_cake_base', 'createaddition:cake_base_baked': 'cake_cooked_base',
 	# eggs
 	'minecraft:egg': 'egg_chicken', 'minecraft:turtle_egg': 'egg_turtle', 'untitledduckmod:duck_egg': 'egg_duck',
@@ -85,7 +85,7 @@ INGREDIENTS = {
 	# whole produce that is cut before eating, and raw produce that is only cooked with
 	'minecraft:melon': 'fruit_melon', 'minecraft:pumpkin': 'fruit_pumpkin', 'fruitsdelight:pineapple': 'fruit_pineapple',
 	'fruitsdelight:durian': 'fruit_durian', 'fruitsdelight:hamimelon': 'fruit_hamimelon', 'delightful:cantaloupe': 'fruit_cantaloupe',
-	'delightful:mini_melon': 'fruit_mini_melon', 'neapolitan:banana_bunch': 'fruit_banana_bunch',
+	'delightful:mini_melon': 'fruit_mini_melon', 'delightful:mini_pumpkin': 'fruit_mini_pumpkin', 'neapolitan:banana_bunch': 'fruit_banana_bunch',
 	'oceanic_delight:sea_grape_fruit': 'fruit_sea_grape', 'farmersrespite:rose_hips': 'fruit_rose_hips',
 	'minecraft:popped_chorus_fruit': 'fruit_cooked_chorus', 'ends_delight:dried_chorus_flower': 'fruit_dried_chorus_flower',
 	'veggiesdelight:garlic': 'veggie_garlic', 'veggiesdelight:mature_dandelion': 'veggie_dandelion',
@@ -139,7 +139,9 @@ FAMILY_KEY = {
 	'cake/whole': ('cake', ''), 'cake/slice': ('cake', 'slice'), 'cake/muffin': ('cake', ''), 'dessert/brownie': ('cake', ''),
 	'cookie': ('cookie', ''),
 	'dessert/waffle': ('pastry', ''), 'dessert/roll': ('pastry', ''), 'dessert/pastry': ('pastry', ''), 'dessert/pancake': ('pastry', ''),
+	'baked/misc': ('pastry', ''),
 	'candy/bar': ('candy', ''), 'candy/piece': ('candy', ''), 'candy/coated': ('candy', ''), 'candy/marshmallow': ('candy', ''),
+	'candy/gummy': ('candy', ''),
 	'sandwich/square': ('sandwich', 'square'), 'sandwich/roll': ('sandwich', 'roll'), 'sandwich/burger': ('sandwich', 'burger'),
 	'sandwich/wrap': ('sandwich', 'wrap'), 'sandwich/toast': ('sandwich', 'toast'),
 	'skewer': ('dish', ''), 'roll': ('dish', ''), 'stuffed': ('dish', ''), 'pizza/whole': ('dish', ''),

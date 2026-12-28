@@ -10,7 +10,7 @@
 	"rules": [
 		{ "blocks": ["delightful:salmonberry_bush"], "harvest": 3 },
 		{ "blocks": ["hearthandharvest:raspberry_bush"], "harvest": 3 },
-		{ "blocks": ["delightful:cantaloupe_plant"] },
+		{ "blocks": ["delightful:cantaloupe_plant", "delightful:mini_melon_plant", "delightful:mini_pumpkin_plant"] },
 
 		{ "blocks": ["vinery:red_grape_bush", "vinery:white_grape_bush", "vinery:savanna_grape_bush_*", "vinery:taiga_grape_bush_*"], "harvest": 2 },
 		{ "blocks": ["vinery:jungle_grape_bush_*"] },
@@ -39,7 +39,8 @@
 				"upgrade_aquatic:mulberry_vine",
 				"farmersdelight:rice", "farmersdelight:budding_tomatoes",
 				"farmersdelight:brown_mushroom_colony", "farmersdelight:red_mushroom_colony",
-				"nethersdelight:crimson_fungus_colony", "nethersdelight:warped_fungus_colony"
+				"nethersdelight:crimson_fungus_colony", "nethersdelight:warped_fungus_colony",
+				"hearthandharvest:hops_vine"
 		] }
 	]
 }

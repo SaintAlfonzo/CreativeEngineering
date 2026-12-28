@@ -29,15 +29,15 @@ Display `-03`, End's `-03` with Ender's content, Salt, Create: The Salt, Canned 
 `creativebrewing-1.0.0` (2026-11-03 00:08; Vinery `-08`, Brewin' `-05`), `creativeengineering-1.1.08` (Creative Common, 2026-11-02 23:20),
 `creativeworldgen-1.0.0` (2026-11-02 23:16, first install; nests More Mooblooms 1.1.0 and Baby Mobs 1.1.0). Displaced 2026-11-02 to
 `jar_archive/displaced/`: the standalone Salt, Create: The Salt, Canned Goods and Golden Food jars, Creative Common 1.1.07 and the
-standalone More Mooblooms. Reinstalled 2026-11-03 19:45-20:05 with the [plan_scratch_bugfix_1103.md](../plan_scratch_bugfix_1103.md) fixes, first client boot 20:06, no test run yet: Creative Delight (Vintage `-17`, Golden `-02`, Farmer's `-04`), Creative Brewing, Creative Calendar, Creative Worldgen, Creative Labels 1.0.1 (1.0.0 displaced), Creative Common 1.1.08. The
+standalone More Mooblooms. Reinstalled 2026-11-03 19:45-20:05 with the [plan_scratch_bugfix_1103.md](../old_plans_need_execute/plan_scratch_bugfix_1103.md) fixes, first client boot 20:06, no test run yet: Creative Delight (Vintage `-17`, Golden `-02`, Farmer's `-04`), Creative Brewing, Creative Calendar, Creative Worldgen, Creative Labels 1.0.1 (1.0.0 displaced), Creative Common 1.1.08. The
 server needs `goldenfood_upstream/` and `miners_upstream/` copied beside its mods by hand. Queue for this state: SQ-CDJ6,
-SQ-CDJ7 (end of [scratch_queue.md](../testing/scratch_queue.md)). Earlier runs: WG30 (2026-10-30), r1031
+SQ-CDJ7 (end of `scratch_queue.md` (removed 2026-12-01)). Earlier runs: WG30 (2026-10-30), r1031
 ([scratch_run_2026-10-31.md](../testing/scratch_run_2026-10-31.md) section 8: PASS 134, FAIL 10, OPEN 18), r1102b (FAILs reopened as Bug) and r1103 ([scratch_run_2026-11-03.md](../testing/scratch_run_2026-11-03.md), `perf/runs/r1103/FINAL.md`: PASS 171, FAIL 19, OPEN 12, batch fault 2; FAILs on their feature rows, owner items in `creativedelight/members #53`).
 
 
 ## Scratch queue header banners (until 2026-11-16)
 
-Run and "added at the end" banners from the top of [../testing/scratch_queue.md](../testing/scratch_queue.md), verbatim (links there are relative to `feature_writeup/testing/`).
+Run and "added at the end" banners from the top of ../testing/scratch_queue.md (in the removed `scratch_queue.md`), verbatim (links there are relative to `feature_writeup/testing/`).
 
 > **2026-11-16 17:21: RUN r1116 STOPPED (SQ-TX PASS 20, INCONCLUSIVE SQ-TX-18; SQ-PS15B / SQ-PTH-06b, -25c PASS 10, FAIL SQ-PS15B-01, -10, -12, SQ-PTH-25c; SQ-PS15 group A PASS 8, FAIL SQ-PS15-01, -07, -14, -16; SQ-PS15 group B, SQ-PTH-28c and client rows deferred), see Run log and [scratch_run_2026-11-16.md](scratch_run_2026-11-16.md).**
 > **2026-11-15 08:18: RUN r1115 (10 phases: rewritten rows, Power Grid P11 on -18, SQ-MELT, SQ-SPD / SQ-SLK, SQ-HOP, SQ-SY wave 2, SQ-DEP, SQ-QN, older server rows, client with the jar handle gate PASS; FAILs SQ-PWG-82, SQ-MELT-08, -10, SQ-HOP-04, -05, -06, SQ-PG-01c URGENT client crash; SQ-PTH not run), see Run log and [scratch_run_2026-11-15.md](scratch_run_2026-11-15.md).**

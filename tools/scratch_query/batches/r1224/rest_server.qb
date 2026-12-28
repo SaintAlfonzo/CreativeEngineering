@@ -1,0 +1,263 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224: server rows for open test ids that had no runnable row.
+# Coordinates: x 242000 to 242400, z 37000 to 37120 (group A, superflat, ground at y -61); SQ-OM-11 uses the probe's own
+# strip (x 179 to 181, z 95 to 97). Section 2 needs a fresh Structure Catalog level (its own prep, 6 to 10 minutes of building).
+
+@@section 1
+@@title r1224 rest: raid glow, bottled air, serverconfig payload, Farmer's Structures containers, display board drive
+@@phase server
+@@date 2026-12-24
+@@reviewed 2026-12-24
+@@jars creativeworldgen creativeequipment creativecommon creativedevtools powergrid
+@@sources feature_writeup/feature_porting.md feature_writeup/deploy.md feature_writeup/farmers_structures.md feature_writeup/power_grid.md
+@@family server/entities/pack
+@@feature feature_porting
+
+## SQ-OM-10 | Glowing raiders: a pillager added to a raid wave glows, no particles, no icon (ports/featureporting #3, FP-11)
+@group A
+@client false
+@commands `/omprobe raid` with `[raids] glowingRaiders = true` as shipped
+@pass FP-11: the raider has Glowing (level I, the pack's cap), not visible (no particles), no icon
+@fails RaidGlowingMixin (`m_37718_`) not applied
+@from feature_writeup/testing/scratch_run_2026-10-22b.md SQ-OM-10
+> reload
+waitlog Loaded \d+ pocket computer upgrades 300
+sleep 25
+> omprobe raid
+waitlog \[omprobe\] done: \d+ pass, \d+ fail 60
+expect \[omprobe\] INFO \[raids\] glowingRaiders=true
+expect \[omprobe\] PASS raider in a wave glows: amp \d+, visible false, icon false
+expect \[omprobe\] done: 1 pass, 0 fail
+reject \[omprobe\] (FAIL|ERROR|error)
+
+## SQ-OM-14 | Glowing raiders off: a raider gets no Glowing (ports/featureporting #3, FP-11)
+@group A
+@client false
+@commands `[raids] glowingRaiders = false` in config/creativeworldgen-common.toml, restart, `/omprobe raid`, value back to true, restart
+@pass FP-11: with the switch off the raider added to a wave has no Glowing effect
+@fails the INFO line still says glowingRaiders=true: the edit did not reach srv/config; else RaidGlowingMixin ignores the switch. The other three switches of the 2026-10-22 row: vinery weight = VB-98, leaf pile layers = SQ-PTH-16, baby squid chance = config/babymobs-common.toml
+@from feature_writeup/testing/scratch_run_2026-10-22b.md SQ-OM-14
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml raids glowingRaiders false
+restart
+> omprobe raid
+waitlog \[omprobe\] done: \d+ pass, \d+ fail 60
+expect \[omprobe\] INFO \[raids\] glowingRaiders=false
+expect \[omprobe\] PASS glowingRaiders off: no Glowing
+expect \[omprobe\] done: 1 pass, 0 fail
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml raids glowingRaiders true
+restart
+reject \[omprobe\] (FAIL|ERROR|error)
+
+## SQ-OM-11 | Bottled air: a glass bottle under water refills air, a lava bucket in the off hand evaporates the water bottle, no drinking under water (ports/featureporting #3, FP-13)
+@family server/player/gear
+@group A
+@client false
+@commands `/omprobe air`: a fake player in a 3-high water column right-clicks a glass bottle at air 0, again with a lava bucket in the off hand, then a water bottle
+@pass FP-13: air goes from 0 to `airPerBottle`; with the lava bucket the water bottle in slot 10 is gone; the right-click with a water bottle is canceled (3 checks)
+@fails "not in water": the fake player's baseTick did not update the water state (probe); air unchanged: `BottledAir.onRightClickItem` not registered
+@from feature_writeup/testing/scratch_run_2026-10-22b.md SQ-OM-11
+> forceload add 160 80 207 111
+sleep 3
+> omprobe air
+waitlog \[omprobe\] done: \d+ pass, \d+ fail 60
+expect \[omprobe\] INFO \[bottled_air\] enabled=true .*fireEvaporates=true noDrinkingUnderwater=true
+expect \[omprobe\] INFO fake player isInWater true, isUnderWater true
+expect \[omprobe\] PASS glass bottle under water: air 0 -> [1-9]\d*
+expect \[omprobe\] PASS lava bucket in the off hand: the water bottle in slot 10 is gone
+expect \[omprobe\] PASS water bottle under water: drinking canceled \(true\)
+expect \[omprobe\] done: 3 pass, 0 fail
+> forceload remove 160 80 207 111
+reject \[omprobe\] (FAIL|ERROR|error)
+
+## SQ-OM-17 | Release payload: world_serverconfig holds the full set, each file equal to its source, and both README steps name it (pack/release #6, DP-08)
+@family server/setup
+@feature deploy
+@group A
+@client false
+@commands shell on the staged release `deploy/latest/` (the "next real build" of the 2026-10-22 row, no scratch build): every payload file against `configs_edited/server_config`, else `defaultconfigs`; the "Existing worlds" lines of its README
+@pass DP-08: `world_serverconfig/` holds the four files named there (brickhopper, seasonhud, sereneseasons, unlitcampfire) and more, no file differs from its source; README has the "Existing worlds" step twice (server and client), each naming `world_serverconfig/`
+@fails a DIFF line: the source changed after the last build (compare the dates before calling it a fault) or build_deploy.py merged the wrong folder. A source file newer than the build is printed as NEW and is no fault
+@from feature_writeup/testing/scratch_run_2026-10-22b.md SQ-OM-17
+shell cd "$INST/deploy/latest" && head -n 1 README.md && cd world_serverconfig && find . -type f | sort | (bad=0; while read -r p; do s="$INST/configs_edited/server_config/$p"; [ -f "$s" ] || s="$INST/defaultconfigs/$p"; if cmp -s "$p" "$s"; then echo "same $p"; else echo "DIFF $p"; bad=1; fi; done; exit $bad)
+shell cd "$INST/deploy/latest/world_serverconfig" && ls brickhopper-server.toml seasonhud-server.toml sereneseasons-server.toml unlitcampfire-server.toml
+shell for d in configs_edited/server_config defaultconfigs; do (cd "$INST/$d" && find . -type f); done | sort -u | while read -r p; do [ -f "$INST/deploy/latest/world_serverconfig/$p" ] || echo "NEW $p"; done; true
+shell n=$(grep -c 'Existing worlds: .*world_serverconfig/' "$INST/deploy/latest/README.md"); echo "README steps: $n"; [ "$n" = 2 ]
+
+## SQ-OM-18 | An existing world takes the pack's server configs from the release payload (pack/release #6, DP-08)
+@family server/setup
+@feature deploy
+@group A
+@client false
+@commands new level without `defaultconfigs/unlitcampfire-server.toml`, `/omprobe serverconfig`; stop, copy `deploy/latest/world_serverconfig/` into `<level>/serverconfig/`, boot, `/omprobe serverconfig` again; level and defaults back at the end
+@pass DP-08: the world made without the default has the mod's 2000 / 160 / 2000 (3 fail); after the copy it reads the pack's 0 / -1 / 0 (3 pass)
+@fails second read unchanged: Forge did not load the copied file from the world's serverconfig, or the payload lacks it
+@from feature_writeup/testing/scratch_run_2026-10-22b.md SQ-OM-18
+edit cp -f server.properties om18_sp.bak && mv -f defaultconfigs/unlitcampfire-server.toml om18_uc.bak && sed -i 's/^level-name=.*/level-name=sqom18/' server.properties && rm -rf sqom18
+restart
+> omprobe serverconfig
+waitlog \[omprobe\] done: \d+ pass, \d+ fail 60
+expect campfireLitTime = 2000 \(want 0\)
+expect campfireRainUnlitTime = 160 \(want -1\)
+expect soulCampfireLitTime = 2000 \(want 0\)
+expect \[omprobe\] done: 0 pass, 3 fail
+edit cp -R "$INST/deploy/latest/world_serverconfig/." sqom18/serverconfig/
+restart
+> omprobe serverconfig
+waitlog \[omprobe\] done: \d+ pass, \d+ fail 60
+expect \[omprobe\] PASS campfire lit time: .*campfireLitTime = 0 \(want 0\)
+expect \[omprobe\] PASS campfire rain unlit time: .*campfireRainUnlitTime = -1 \(want -1\)
+expect \[omprobe\] PASS soul campfire lit time: .*soulCampfireLitTime = 0 \(want 0\)
+expect \[omprobe\] done: 3 pass, 0 fail
+edit mv -f om18_sp.bak server.properties; mv -f om18_uc.bak defaultconfigs/unlitcampfire-server.toml; rm -rf sqom18
+restart
+
+## CQ-FSD-01 | Farmer's Structures donor: chests, cooking pots and item frames of the placed huts hold their items (largecontent/mod-additions #27)
+@family server/worldgen/structures
+@feature farmers_structures
+@group A
+@client false
+@commands `/place template` of six donor templates; block entity NBT of cooking pots, chests and furnaces and the item frames, each at its offset in the donor file
+@pass user check CQ-FSD-01 "chests, item frames and pots hold items": every listed stack is there with the donor file's count (the ratatouille pot stands on a lit stove and may have cooked one serving), every listed frame holds its item; the shepherd farm's barrel keeps its loot table. Placement, fish variants and varied cook houses: SQ-FSD-01, -03 to -06 (PASS)
+@fails FarmersTranslator `count` -> `Count` (items lost), or an entity id left out (frames); "Could not find template": the donor jar is not in blockheads_upstream / upstream
+@from CQ-FSD-01
+@absent farmers_structures:cacao_spawn_1 farmers_structures:fish_stew_spawn farmers_structures:ratatouille_spawn farmers_structures:squid_spawn farmers_structures:shepherd_farm farmers_structures:aquaculture/aquaculture_cod_spawn (templates the donor pack adds at load)
+pace 0.5
+> forceload add 242000 37000 242255 37031
+waitlog Marked \d+ chunks in minecraft:overworld from 120
+sleep 10
+> place template farmers_structures:cacao_spawn_1 242000 -60 37000
+> place template farmers_structures:fish_stew_spawn 242040 -60 37000
+> place template farmers_structures:ratatouille_spawn 242080 -60 37000
+> place template farmers_structures:squid_spawn 242120 -60 37000
+> place template farmers_structures:shepherd_farm 242160 -60 37000
+> place template farmers_structures:aquaculture/aquaculture_cod_spawn 242210 -60 37000
+sleep 5
+# pots (Inventory.Items), chests and furnaces (Items): 14 stacks
+> execute if data block 242016 -55 37012 Inventory.Items[{id:"minecraft:sugar",Count:5b}]
+> execute if data block 242016 -55 37012 Inventory.Items[{id:"minecraft:cocoa_beans",Count:5b}]
+> execute if data block 242016 -55 37012 Inventory.Items[{id:"minecraft:glass_bottle",Count:31b}]
+> execute if data block 242011 -29 37012 Items[{id:"minecraft:cocoa_beans",Count:3b}]
+> execute if data block 242052 -52 37011 Inventory.Items[{id:"minecraft:bowl",Count:31b}]
+> execute if data block 242048 -52 37009 Items[{id:"minecraft:coal"}]
+> execute if data block 242092 -54 37010 Inventory.Items[{id:"minecraft:beetroot"}]
+> execute if data block 242093 -54 37004 Items[{id:"minecraft:bone_meal",Count:4b}]
+> execute if data block 242093 -54 37006 Items[{id:"minecraft:bone_meal",Count:6b}]
+> execute if data block 242137 -53 37015 Inventory.Items[{id:"minecraft:ink_sac",Count:5b}]
+> execute if data block 242192 -47 37011 Items[{id:"minecraft:glass_bottle",Count:3b}]
+> execute if data block 242189 -51 37019 {LootTable:"minecraft:chests/village/village_shepherd"}
+> execute if data block 242220 -54 37005 Inventory.Items[{id:"minecraft:potato",Count:5b}]
+> execute if data block 242220 -54 37005 Inventory.Items[{id:"minecraft:egg",Count:5b}]
+# frames: 7
+> execute if entity @e[type=minecraft:item_frame,x=242000,y=-60,z=37000,dx=28,dy=48,dz=21,nbt={Item:{id:"minecraft:sugar"}}]
+> execute if entity @e[type=minecraft:item_frame,x=242000,y=-60,z=37000,dx=28,dy=48,dz=21,nbt={Item:{id:"minecraft:bucket"}}]
+> execute if entity @e[type=minecraft:item_frame,x=242040,y=-60,z=37000,dx=24,dy=16,dz=21,nbt={Item:{id:"minecraft:fishing_rod"}}]
+> execute if entity @e[type=minecraft:item_frame,x=242080,y=-60,z=37000,dx=24,dy=16,dz=21,nbt={Item:{id:"minecraft:bone_meal"}}]
+> execute if entity @e[type=minecraft:glow_item_frame,x=242120,y=-60,z=37000,dx=24,dy=20,dz=21,nbt={Item:{id:"minecraft:stone_sword"}}]
+> execute if entity @e[type=minecraft:item_frame,x=242160,y=-60,z=37000,dx=38,dy=26,dz=30,nbt={Item:{id:"minecraft:shears"}}]
+> execute if entity @e[type=minecraft:item_frame,x=242210,y=-60,z=37000,dx=24,dy=14,dz=24,nbt={Item:{id:"minecraft:potato"}}]
+# the full pots, for the items the pack may have renamed
+> cdevtest inv 242052 -52 37011
+> cdevtest inv 242137 -53 37015
+count Loaded template "?farmers_structures: == 6
+count Test passed == 21
+reject Test failed
+> kill @e[type=!minecraft:player,x=242000,y=-64,z=37000,dx=256,dy=60,dz=32]
+> fill 242000 -60 37000 242255 -28 37030 minecraft:air
+> forceload remove 242000 37000 242255 37031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|Could not find template|There is no template)
+
+## CQ-PWG-66 | A Power Grid electric motor turns Create's display board through a cogwheel; no power, no speed (largecontent/mod-additions #86)
+@family server/blocks/tech
+@feature power_grid
+@group A
+@client false
+@commands creative voltage source at 120 V (about 55 RPM; a display board needs 30) wired to an electric motor facing south; a cogwheel on its shaft (axis z) meshing with a `create:display_board` facing north beside it; a display link on a voltage gauge writes to the board; then the source at 0 V
+@pass mod-additions #86: with power the motor and the board have a speed other than 0 and the board shows the link's text; with the source at 0 V the board's Speed is 0
+@fails board Speed 0 while the motor turns: Create's display board is a cogwheel block (FlapDisplayBlock is an ICogWheel without a shaft face), so it needs a cogwheel of the same axis beside it: the first row used a shaft; motor Speed 0: the wires (`zpwg3 w` lines) or ElectricMotorBlockEntity
+@from CQ-PWG-66
+pace 1
+> forceload add 242272 37056 242303 37087
+sleep 4
+> fill 242272 -60 37056 242303 -56 37087 minecraft:air
+> zpwg3 src 242276 -60 37064 120
+waitlog \[zpwg3\] done 20
+> zpwg3 place 242282 -60 37064 powergrid:electric_motor facing=south
+> zpwg3 place 242276 -60 37070 powergrid:voltage_gauge facing=north
+> zpwg3 w 242276 -60 37064 0 242282 -60 37064 0
+> zpwg3 w 242282 -60 37064 1 242276 -60 37064 1
+> zpwg3 w 242276 -60 37064 0 242276 -60 37070 0
+> zpwg3 w 242276 -60 37064 1 242276 -60 37070 1
+> setblock 242282 -60 37065 create:cogwheel[axis=z]
+> setblock 242283 -60 37065 create:display_board[facing=north]
+> zpwg3 place 242276 -59 37070 create:display_link facing=up
+sleep 4
+> zpwg8 dlink 242276 -59 37070 242283 -60 37065 2
+sleep 4
+> zpwg8 dlink 242276 -59 37070 242283 -60 37065 2
+> say PWG66 powered
+> data get block 242282 -60 37064 Speed
+> data get block 242283 -60 37065 Speed
+> zpwg8 board 242283 -60 37065
+expect 242282, -60, 37064 has the following block data: -?[1-9]\d*(\.\d+)?f
+expect 242283, -60, 37065 has the following block data: -?[1-9]\d*(\.\d+)?f
+expect \[zpwg8\] dlink source pos=.*powergrid:voltage_gauge value=
+expect \[zpwg8\] board create:display_board nbt=.*Text
+expect \[zpwg8\] dlink .*activeTarget=\S*DisplayBoardTarget
+> zpwg3 src 242276 -60 37064 0
+sleep 5
+> say PWG66 no power
+> data get block 242283 -60 37065 Speed
+expect 242283, -60, 37065 has the following block data: -?0(\.0)?f
+> fill 242272 -60 37056 242303 -56 37087 minecraft:air
+> forceload remove 242272 37056 242303 37087
+reject \[zpwg\w*\] (error|unknown subcommand)
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+look the `zpwg8 board` line after "PWG66 powered" shows the gauge's voltage as text (about 120 V)
+
+@@section 2
+@@title r1224 rest: Structure Catalog world, layout and dry Underwater columns (tooling/generators-and-tests #13)
+@@phase server
+@@date 2026-12-24
+@@reviewed 2026-12-24
+@@jars creativedevtools
+@@sources feature_writeup/creative_devtools.md feature_writeup/old_plans_need_execute/plan_structure_catalogue.md
+@@code development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/cdevplace kubejs/generation_scripts/worldgen/structure_world.json
+@@family server/worldgen/structures
+@@feature structure_tuning
+@@prep level-type=creativedevtools:structure_catalogue
+
+## CQ-SCAT-09 | Structure Catalog: categories in the rule file's order with gaps of 20, level signs at z -8 to -2, a sign two blocks in front of every column's first item
+@group Catalog preset, fresh level
+@client false
+@commands wait for `Structure Catalogue built`; `/cdevplace catalogue preview`; `save-all flush`; the signs of the strip (z -16 to 15) read from the region files; category extents from kubejs/exported/structure_catalogue_report.json
+@pass SCAT-09: category signs at z -8 read Village, Pillager, Ruins, Underground, Underwater, Sky, Buildings, Nature and Decor, Nether, End, Composite from west to east; each category's sign stands 20 blocks past the last block of the category before it (more only where its widest item was refused); every column has a level sign at z -8, -6, -4 or -2 and an item sign at z 6, as many columns as the preview lists. The 12, 6 and 3 gaps are unit tested (tools/worldgen_test StructureCatalogueTest); the columns themselves: SQ-SCAT-07
+@fails CatalogueLayout (gapBetween, signZ), StructureCatalogue.levelSigns, finishItem; no signs at all: Devtools' place labels switch is off
+@from CQ-SCAT-09
+waitlog Structure Catalogue built 14400
+> cdevplace catalogue preview
+sleep 5
+> save-all flush
+waitlog Saved the game 600
+shell L=$(sed -n 's/^level-name=//p' server.properties); python3 -I -c "import sys,os,glob,json,re; sys.path.insert(0, os.environ['INST']+'/tools/scratch_query'); import region_blocks as R; rep=json.load(open('kubejs/exported/structure_catalogue_report.json')); order=json.load(open('kubejs/generation_scripts/worldgen/structure_world.json'))['order']['categories']; cat=rep['categories']; T=lambda b,i: ''.join(re.findall(r'\"text\":\"([^\"]*)\"', b.get('Text%d'%i,''))); S={(b['x'],b['z']):[T(b,i) for i in (1,2,3,4)] for f in glob.glob(sys.argv[1]+'/region/r.*.mca') for c in R.chunks(f,(0,-16,20000,15)) for b in c.get('block_entities',[]) if b.get('id')=='minecraft:sign' and T(b,1)}; C=sorted((x,re.sub(' ?[0-9]+ items$','',(t[1]+' '+t[2]).strip())) for (x,z),t in S.items() if z==-8 and x>=16); print('category signs', C); names=[n for x,n in C]; ok=[n for n in names]==[n for n in order if n in names] and len(names)==len(order); gaps=[(names[i],C[i][0]-cat[names[i-1]]['maxX']-1) for i in range(1,len(C)) if names[i-1] in cat]; print('gaps', gaps); ok&=bool(gaps) and all(g>=20 for n,g in gaps) and any(g==20 for n,g in gaps); lv={x for x,z in S if z in (-8,-6,-4,-2) and x>=16}; it={x for x,z in S if z==6 and x>=16}; log=open('logs/latest.log',errors='replace').read(); n=len(set(re.findall(r'\[catalogue\] preview (\[(?!Unmapped)[^\]]*\])',log))); print('columns preview',n,'level signs',len(lv),'item signs',len(it),'missing item sign at',sorted(lv-it)[:10],'missing level sign at',sorted(it-lv)[:10]); ok&=(lv==it and len(lv)==n); sys.exit(0 if ok else 1)" "$L"
+reject Watchdog|OutOfMemoryError|\[catalogue\] build aborted
+look shell lines: the category order and gaps; a gap above 20 is right only where the category before it had its widest item refused (SQ-SCAT-08 lists the refusals)
+
+## CQ-SCAT-11 | Structure Catalog: Underwater columns stay dry after 5 minutes of ticks, a village fountain keeps its water
+@group Catalog preset, fresh level
+@needs CQ-SCAT-09
+@client false
+@commands after the build: forceload the Underwater category and the first 48 blocks of the Town centers > Plains column, 6000 ticks warped, `save-all flush`, block palettes of both boxes read from the region files
+@pass SCAT-11: no water, kelp or seagrass in any chunk of the Underwater category (ocean ruins, shipwrecks) after 5 minutes; the Plains town centers (wells and fountain) still hold water. The ocean monument has nothing to look at: it is refused on flat ground (`did not generate`, r1111 and r1217bf)
+@fails StructureCatalogue.dryChunk; water back on the first tick: agent_notes/first-tick-postprocess-water.md; no water in the fountain: `drying` in structure_world.json matches too much
+@from CQ-SCAT-11
+shell for i in $(seq 360); do grep -q 'Structure Catalogue built' logs/latest.log && exit 0; sleep 5; done; echo 'catalogue not built'; exit 1
+shell L=$(sed -n 's/^level-name=//p' server.properties); python3 -I -c "import sys,os,glob,json,re; sys.path.insert(0, os.environ['INST']+'/tools/scratch_query'); import region_blocks as R; cat=json.load(open('kubejs/exported/structure_catalogue_report.json'))['categories']; u=cat['Underwater']; T=lambda b,i: ''.join(re.findall(r'\"text\":\"([^\"]*)\"', b.get('Text%d'%i,''))); S=[(b['x'],b['z'],re.sub(' ?[0-9]+ items$','',(T(b,2)+' '+T(b,3)).strip())) for f in glob.glob(sys.argv[1]+'/region/r.*.mca') for c in R.chunks(f,(0,-16,cat['Village']['maxX'],-1)) for b in c.get('block_entities',[]) if b.get('id')=='minecraft:sign']; tc=min(x for x,z,t in S if z==-4 and t.lower()=='town centers'); p=min(x for x,z,t in S if z==-2 and t=='Plains' and x>=tc); json.dump({'wet':[u['minX'],8,u['maxX'],u['maxZ']],'well':[p,8,p+47,400]}, open('scat11.json','w')); print(open('scat11.json').read())" "$L" && python3 -I -c "import json; d=json.load(open('scat11.json')); q=open('in.fifo','w'); [q.write('forceload add %d %d %d %d\n' % (x,z,min(x+127,b[2]),min(z+127,b[3]))) for b in d.values() for x in range(b[0],b[2]+1,128) for z in range(b[1],b[3]+1,128)]; q.close()"
+waitlog Marked \d+ chunks in minecraft:overworld from 60
+sleep 30
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=\S+ ticks=6000 1200
+> save-all flush
+waitlog Saved the game 600
+shell L=$(sed -n 's/^level-name=//p' server.properties); python3 -I -c "import sys,os,glob,json,collections; sys.path.insert(0, os.environ['INST']+'/tools/scratch_query'); import region_blocks as R; d=json.load(open('scat11.json')); W={'minecraft:'+n for n in ('water','kelp','kelp_plant','seagrass','tall_seagrass')}; r={k:[0,collections.Counter()] for k in d}; [(r[k].__setitem__(0,r[k][0]+1), r[k][1].update(n for s in c.get('sections',[]) for n in R.section_blocks(s)[0] if n in W)) for k,b in d.items() for f in glob.glob(sys.argv[1]+'/region/r.*.mca') for c in R.chunks(f,tuple(b))]; print({k:(v[0],dict(v[1])) for k,v in r.items()}); sys.exit(0 if r['wet'][0]>0 and not r['wet'][1] and r['well'][1]['minecraft:water']>0 else 1)" "$L"
+> forceload remove all
+reject \[cdevtest\] .*(done=0|error=)

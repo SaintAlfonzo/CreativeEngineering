@@ -17,3 +17,8 @@
 	#false to play on those. Login and skins are unaffected. Applies on the next game start.
 	blockMojangReporting = true
 
+#Shocked effect, visual only.
+[shocked]
+	#Field of view multiplier at Shocked I, II and III (1.0 = no zoom).
+	zoom = [0.85, 0.7, 0.55]
+

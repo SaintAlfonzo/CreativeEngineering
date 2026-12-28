@@ -4,10 +4,12 @@ import com.SaintAlfonzo.creativecommon.swap.ConfigRename;
 import com.SaintAlfonzo.creativeworldgen.block.FastLeafDecayPort;
 import com.SaintAlfonzo.creativeworldgen.forgivingvoid.ForgivingVoidBridge;
 import com.SaintAlfonzo.creativeworldgen.mobs.NamedMobs;
+import com.SaintAlfonzo.creativeworldgen.mobs.TakesAPillagePlacements;
 import com.SaintAlfonzo.creativeworldgen.mooshroom.MooshroomFamily;
 import com.SaintAlfonzo.creativeworldgen.worldgen.BeeNests;
 import com.SaintAlfonzo.creativeworldgen.worldgen.DimensionFilter;
 import com.SaintAlfonzo.creativeworldgen.worldgen.EarthFill;
+import com.SaintAlfonzo.creativeworldgen.worldgen.OffModifier;
 import com.SaintAlfonzo.creativeworldgen.worldgen.GroundMatch;
 import com.SaintAlfonzo.creativeworldgen.worldgen.LocateCommand;
 import com.SaintAlfonzo.creativeworldgen.worldgen.MetaSlots;
@@ -84,14 +86,24 @@ public class CreativeWorldgen {
 
 		IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 		modEventBus.addListener(CreativeWorldgen::commonSetup);
-		// Farmer's Structures 1.0.6 data, translated in memory from the donor jar in farmers_upstream/ (worldgen/donor).
+		// Farmer's Structures 1.0.6 data, translated in memory from the donor jar in upstream/ (worldgen/donor).
 		modEventBus.addListener(FarmersDonor::onAddPackFinders);
+		MinecraftForge.EVENT_BUS.addListener(FarmersDonor::onPlayerLoggedIn);
 		// packs/<modid>/: worldgen data naming a mod this jar does not require, added only while that mod is loaded.
 		modEventBus.addListener(com.SaintAlfonzo.creativeworldgen.compat.ModDataPacks::add);
 
 		// Meta structures: the creativeworldgen:meta structure type and its piece types (worldgen/MetaStructure; the
 		// structures themselves are kubejs meta_structures.json).
 		MetaStructure.register(modEventBus);
+		// Snow drifts: the creativeworldgen:snow_drift feature type (worldgen/drift, plan_cold_sweat.md 6.6); its placed
+		// feature and biome modifier are data.
+		com.SaintAlfonzo.creativeworldgen.worldgen.drift.SnowDrifts.register(modEventBus);
+		com.SaintAlfonzo.creativeworldgen.worldgen.dune.SandDunes.register(modEventBus);
+		com.SaintAlfonzo.creativeworldgen.worldgen.icecave.IceCaveLiningFeature.register(modEventBus);
+		// bone block teeth in the Visceral Heap (mod-integration #195)
+		com.SaintAlfonzo.creativeworldgen.visceralheap.HeapTeethFeature.register(modEventBus);
+		// bone shipwrecks in Bile pools there (mod-integration #199)
+		com.SaintAlfonzo.creativeworldgen.visceralheap.HeapWreckFeature.register(modEventBus);
 
 		// Leaf decay ([leaf_decay]): Fast Leaf Decay's air-neighbor trigger, ported in; the range and timing rules are
 		// mixin.LeavesDecayRangeMixin + block.LeafDecayRange.
@@ -108,11 +120,20 @@ public class CreativeWorldgen {
 		MinecraftForge.EVENT_BUS.register(MetaSlots.class);
 		MinecraftForge.EVENT_BUS.register(PlacementPriority.class);
 		MinecraftForge.EVENT_BUS.register(TemplateBlockSwaps.class);
+		// Distance between structure waystones: Waystones' list of placed ones is emptied with the world.
+		if (net.minecraftforge.fml.ModList.get().isLoaded("waystones")) {
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativeworldgen.worldgen.WaystoneSpacing.class);
+		}
 		// Spawn boxes on pillager and witch structures and their meta parts (spawn_boxes.json); box evokers drop no totem.
 		MinecraftForge.EVENT_BUS.register(StructureSpawnBoxes.class);
+		// Takes a Pillage's illagers, in the box pools, get the pillager's spawn placement (the mod registers none).
+		if (ModList.get().isLoaded(TakesAPillagePlacements.MOD)) modEventBus.addListener(TakesAPillagePlacements::onRegister);
 		// Mob spawn tuning: biome modifier type creativeworldgen:tune_spawns (mob_spawns.json); its change record
 		// feeds /dumpspawns and is cleared on stop.
 		SpawnTuning.register(modEventBus);
+		// Biome modifier type creativeworldgen:off: switches a mod's own modifier off (forge:none logs a duplicate ERROR per file).
+		OffModifier.register(modEventBus);
+		com.SaintAlfonzo.creativeworldgen.worldgen.PrecipitationModifier.register(modEventBus);
 		MinecraftForge.EVENT_BUS.register(SpawnTuning.class);
 		// Brown mooshrooms on natural spawns (mob_spawns.json brown_chance); the family's breeding is in mixins.
 		MinecraftForge.EVENT_BUS.register(MooshroomFamily.class);

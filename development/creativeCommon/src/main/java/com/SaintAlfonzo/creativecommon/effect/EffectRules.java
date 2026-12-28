@@ -119,6 +119,17 @@ public final class EffectRules {
 				instance.isAmbient(), instance.isVisible(), true);
 	}
 
+	/** Runs {@code add} with the item icon rule off: a compound's hidden part stays hidden when an item gives the compound. */
+	public static void withoutItemIcon(Runnable add) {
+		Item item = usingItem;
+		usingItem = null;
+		try {
+			add.run();
+		} finally {
+			usingItem = item;
+		}
+	}
+
 	private static boolean forceIconItem(Item item) {
 		List<? extends String> raw;
 		try {

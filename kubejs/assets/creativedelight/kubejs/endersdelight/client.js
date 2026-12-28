@@ -14,17 +14,17 @@ ClientEvents.lang('en_us', e => {
 ItemEvents.tooltip(e => {
 	if (!global.CD) return
 	var i = global.item
-	e.add(i.enderman_sight, tipLine('Enderman drop when killed with a knife', 'text'))
-	e.add(i.mite_crust, tipLine('Endermite drop when killed with a knife', 'text'))
-	e.add(i.shulker_mollusk, tipLine('Shulker drop when killed with a knife', 'text'))
+	e.add(i.enderman_sight, tipLine('Dropped when Enderman is killed with a knife', 'text'))
+	e.add(i.mite_crust, tipLine('Dropped when Endermite is killed with a knife', 'text'))
+	e.add(i.shulker_mollusk, tipLine('Dropped when Shulker is killed with a knife', 'text'))
 })
 
 if (Platform.isLoaded('jei')) {
 	JEIEvents.information(e => {
 		if (!global.CD.qol('jeiInfoPages')) return
 		var i = global.item
-		e.addItem(i.enderman_sight, [Text.of('Dropped by an Enderman killed with a knife.')])
-		e.addItem(i.mite_crust, [Text.of('Dropped by an Endermite killed with a knife.')])
-		e.addItem(i.shulker_mollusk, [Text.of('Dropped by a Shulker killed with a knife.')])
+		e.addItem(i.enderman_sight, [Text.of('Dropped when Enderman is killed with a knife.')])
+		e.addItem(i.mite_crust, [Text.of('Dropped when Endermite is killed with a knife.')])
+		e.addItem(i.shulker_mollusk, [Text.of('Dropped when Shulker is killed with a knife.')])
 	})
 }

@@ -8,46 +8,9 @@ names, and the machine runs of MG-18 / MG-19. Coffee (2.8, built, scratch server
 Swap lists (section 6, TODO `creativedelight/swappers #2`, `#3`): CD merges moved into `swaps/merges_*.json` and the Java world half built 2026-11-02; Creative Common 1.1.08 installed 2026-11-02 23:20 and the CD jar 2026-11-02 23:16 (again 2026-11-03 00:08), not booted (SQ-SWP-01 to -08, queue section SQ-CDJ6).
 
 One item is purged and the survivor takes over everything it did: recipes, tags, loot, and any copy that still
-reaches a player. Open merges are in [todo/TODO.md](todo/TODO.md) family `merges` (plans: section 5), plus `food/drinks #3`.
+reaches a player. Open merges are in [todo/TODO.md](todo/todo.csv) family `merges` (plans: section 5), plus `food/drinks #3`.
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=dc8a5bddb61d -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 30 open TODO rows (In Progress 7, Testing 23), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `merges/baking #1` | In Progress | S C P T | Stackable pancakes |
-| `merges/dishes #5` | In Progress | S C P | Merge cheesy pastas |
-| `merges/dishes #8` | In Progress | S C P | Pizza and quiche |
-| `merges/dishes #10` | In Progress | S P T | Burger audit and loaded burger |
-| `merges/materials #1` | In Progress | S C P | Merge cardboard |
-| `merges/materials #2` | In Progress | S C P | Merge rope |
-| `merges/materials #4` | In Progress | S P | Crate and bag merge |
-| `merges/dishes #1` | Testing | S+ C P | Fish and chips |
-| `merges/dishes #2` | Testing | S+ C P | Mashed potatoes: split, not merged |
-| `merges/dishes #3` | Testing | S+ C P | Stuffed peppers: remove Veggies Delight's |
-| `merges/dishes #4` | Testing | S+ C P | Merge potato salad |
-| `merges/dishes #6` | Testing | S+ C P | Merge Caesar salads |
-| `merges/dishes #7` | Testing | S+ C P | Merge nut butter and nut mash |
-| `merges/dishes #9` | Testing | S+ C P | Merge kimchis |
-| `merges/dishes #11` | Testing | S+ C P | Drop fish tempura |
-| `merges/drinks #1` | Testing | S+ P | Dandelion juice and tea |
-| `merges/fruit #1` | Testing | S+ C P | Merge cantaloupe and hami melon |
-| `merges/fruit #2` | Testing | S P | Apple (define) and the green apple source |
-| `merges/materials #3` | Testing | S C P | Rotten flesh: own prepared block and flesh |
-| `merges/mobs #1` | Testing | S+ P | Merge monkeys |
-| `pack/server #20` | Testing | S+ P | Item merge swap passes in the recipe event |
-| `textures/merges #1` | Testing | C P | Potato salad texture |
-| `textures/merges #2` | Testing | C P | Caesar salad texture |
-| `textures/merges #3` | Testing | C P | Nut butter sandwich texture |
-| `textures/merges #4` | Testing | C P | Kimchi texture |
-| `textures/merges #6` | Testing | C P | Pancake recolours |
-| `textures/merges #7` | Testing | C P | Hami melon popsicle texture |
-| `textures/merges #8` | Testing | C P | Cardboard textures |
-| `textures/merges #9` | Testing | C P | Prepared rotten flesh texture |
-| `ui/names #9` | Testing | C P | Cantaloupe renames |
-<!-- generated:status_index end open_work -->
 
 ## 1. How a merge works
 
@@ -105,7 +68,7 @@ script. The recipe swap tool runs twice per recipe event (once per group); no pa
 | 2.10 | `fruitsdelight:hamimelon_slice`, `fruitsdelight:hamimelon_popsicle`, `creativeengineering:canned_hamimelon` | `delightful:cantaloupe_slice`, `delightful:cantaloupe_popsicle`, `creativeengineering:canned_cantaloupe` | See 2.10: hamimelon line renamed Cantaloupe, Delightful's cantaloupe renamed Mini Cantaloupe |
 
 Related rename (not a merge): Vinery's `vinery:apple_cider` is "Hard Cider" (`client_scripts/namechanges.js`), and
-the apple juice tooltip says "Apple Wine and Hard Cider". FD's and Farmer's Respite's ciders keep "Apple Cider".
+the apple juice tooltip says "Used to craft Apple Wine and Hard Cider" (a pack line since the Vinery port, `kubejs/assets/creativebrewing/kubejs/vinery/tooltips.js`). FD's and Farmer's Respite's ciders keep "Apple Cider".
 
 ### 2.6 Apple cider chain (no purge, built, scratch server PASSED: SQ-MG-00 to SQ-MG-03)
 
@@ -216,11 +179,12 @@ bricks and the 17 lamps stay.
   `salt:salt_packing` and `vintagedelight:salt_block_deconstruct` go. The Evaporator and the salt decor recipes take
   The Salt's block (swap). CD `creativedelight/salt.js` makes salt dust directly (raw rock salt -> 4, heated basin).
 - Tags: salt dust joins `#forge:salts` (The Salt's Salting craft), `#forge:dusts`, `#supplementaries:hourglass_dusts`.
-- Loot: cauldron evaporation (`kubejs/data/salt/loot_tables/cauldron_evaporation/salt_{full,level_1,level_2}.json`)
+- Loot: cauldron evaporation (`R.cauldronEvaporation` in CD `creativedelight/salt.js`)
   gives salt dust, same chances. Everything else (butcher trades, mod code) through the loot and inventory swaps.
 - Worldgen: Vintage's beach salt patch lays The Salt's raw rock salt block under its layers (owner, 2026-10-26; was
-  The Salt's Salt Block, which dissolved by the sea) (`tools/gen_soil_compat.py` `STATE_SWAPS`,
-  `kubejs/data/vintagedelight/worldgen/configured_feature/patch_salt.json`).
+  The Salt's Salt Block, which dissolved by the sea) (set in the Vintage member's own
+  `development/creativeDelight/members/vintage/src/main/resources/data/vintagedelight/worldgen/configured_feature/patch_salt.json`;
+  no `kubejs/data` override exists any more, `tools/gen_soil_compat.py` `STATE_SWAPS` only lists the swap).
 - Large Salt Lamp: The Salt's lamp, renamed (`namechanges.js`). Recipe `large_salt_lamp` (CD `salt.js`): Vintage's
   default lamp outline without its salt on top, every other slot a Salt Block: `SSS / SGS / SDS`, S Salt Block, G
   glowstone, D deepslate tiles (Vintage's lamp uses tiles). Was raw rock salt block, torch, wooden slab.
@@ -447,9 +411,10 @@ kimchi: removed item (CD `vintage_items.js`, only while Brewin' is loaded), id i
 `swaps/removed.json`; the pack's `brewin_kimchi` jar recipe is gone (Creative Brewing `brewinandchewin/alcohol.js`), the
 keg recipe was already removed. Tags: Brewin's kimchi left `#creativedelight:pickled_veg` and the heatless soup veggie
 tag, Vintage's kimchi joins the latter. Canned Kimchi holds only Vintage's kimchi (`tools/gen_can_types.py`; values now
-from Vintage's kimchi: 8 hunger, 0.3, fast). New jar recipes (CD `vintagedelight/recipes.js`, `kimchi_from_<base>`), the
-upstream ghost pepper recipe kept: 4 cabbage leaves + salt + one of cucumber or zucchini (one recipe), onion, `#forge:eggs`,
-sea pickle, beetroot, `#creativedelight:whole_raw_fish` -> 4, upstream time, no pickled pepper side output. The fish
+from Vintage's kimchi: 8 hunger, 0.3, fast). One jar recipe since 2026-12-26
+(`merges/dishes #15`; CD `vintagedelight/recipes.js`, `kimchi`; upstream's ghost pepper recipe removed): 4 cabbage leaves +
+salt + one of `#forge:chilipepper`, cucumber, zucchini, onion, `#forge:eggs`, sea pickle, beetroot or
+`#creativedelight:whole_raw_fish` -> 4, upstream time, no pickled pepper side output. The fish
 tag (CD `vintagedelight/tags.js`): cod, salmon, tropical fish, lionfish, perch, pike, blobfish, flying fish, catfish; no
 slices, squid or shellfish, no pufferfish. Texture: Vintage's own item (`textures/merges #4` needs nothing more).
 
@@ -526,9 +491,15 @@ Creative Delight jar, requires `oceansdelight` and `hostiledelight`; owner 2026-
 cooked pair added so a fillet has one furnace result). Ocean's three cooked tail recipes are removed
 (`oceansdelight/recipes.js`); the Guardian Shell is cut into fillets ([ocean_delight.md](ocean_delight.md) 9).
 
+### 2.25 Chocolate cake slice (built 2026-12-26; TODO `dish-merges #4`)
+
+`create_central_kitchen:chocolate_cake_slice` merges into `abnormals_delight:chocolate_cake_slice`
+(`swaps/merges_create_central_kitchen.json` in the Creative Delight jar, requires both mods). Central Kitchen's cutting
+recipe and its cake-from-slices craft are removed first (`neapolitan/item_merges.js`).
+
 ## 3. Known limits
 
-- Merge count (2026-11-23): the scratch baseline `[itemMerges] creativedelight` reads 49 merges on the full pack (SQ-VTDA-12, SQ-CM-01); a changed count means a list edit since. A recount of `data/creativedelight/swaps/merges_*.json` on 2026-11-23 finds 19 files with 46 `merges` entries; the 3 difference is unexplained (SQ-CM-01 says 18 lists), so the baseline rests on the log, not on this sum.
+- Merge count (2026-11-23): the scratch baseline `[itemMerges] creativedelight` reads 49 merges on the full pack (SQ-VTDA-12, SQ-CM-01); a changed count means a list edit since. Current count (2026-12-23, r1224w1 SQ-SWP-01): 50 item merges live, 49 of them Creative Delight's, with 52 recipes swapped by the CD group (`[itemMerges] creativedelight: 49 merges, 52 recipes swapped`). A recount of `data/creativedelight/swaps/merges_*.json` on 2026-11-23 finds 19 files with 46 `merges` entries; the 3 difference is unexplained (SQ-CM-01 says 18 lists), so the baseline rests on the log, not on this sum.
 - A Neapolitan milk bottle can't be poured back into a milk cauldron (only Neapolitan's own bottle fits, and it no
   longer exists in inventories). A bucket still fills it.
 - The inventory swap covers the player inventory, not other containers. A purged item in a chest placed before the
@@ -559,27 +530,27 @@ cooked pair added so a fillet has one furnace result). Ocean's three cooked tail
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): rerun pending (batch fault) SQ-SALT-06, -08.
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-SWP-06o, -01, -02, -03, -04, -05, -06, -07, -08, SQ-VTDA-12, SQ-SALT-06, -08.
 
-After a full restart, `logs/latest.log` first: `[itemMerges] 4 pack merges registered` (rocky dirt, azalea flowers, the two Little Logistics components, 2.23) and the two
+After a full restart, `logs/latest.log` first: `[itemMerges] 8 pack merges registered` (rocky dirt, azalea flowers, the two Little Logistics components, goat fur, hoglin hide, icicle, cat bed) and the two
 recipe-event lines of 1.1 (SQ-IMS-01), `[food values] 5 effect swaps` with no
 `effect swap:` warning, no `Error occurred while handling event`
 from `item_merges.js` or `cooking.js`, no `ieMixer` warning, no mixin apply error for `JeiFluidHelperTooltipMixin` or
 `QuarkPermafrostStyleMixin`, and no `[jeiRemove]` lines for the purged ids.
 
-- [ ] **MG-01:** JEI: search banana, milk bottle, chocolate cake, diced, rocky dirt -> None of the five purged items show
-- [ ] **MG-02:** `/give @s alexsmobs:banana 5` -> Becomes 5 Neapolitan bananas
+- [ ] **MG-01:** JEI: search banana, milk bottle, chocolate cake, diced, rocky dirt -> None of the five purged items show *2026-12-04 scratch server (r1204, SQ-W3D-06): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [x] **MG-02:** `/give @s alexsmobs:banana 5` -> Becomes 5 Neapolitan bananas *2026-12-04 scratch server PASSED (r1204, SQ-W2G-12).*
 - [ ] **MG-03:** Eat a Neapolitan banana -> Banana peel in the inventory
 - [ ] **MG-04:** Feed / tame a capuchin monkey with a Neapolitan banana -> Accepted
 - [ ] **MG-05:** Break jungle leaves (20+) -> No bananas
-- [ ] **MG-06:** JEI uses of milk bucket; craft bucket + 4 glass bottles -> 4 Farmer's Delight milk bottles; 4 FD bottles + bucket -> milk bucket (3 until 2026-10-25, abnormals_delight.md 3.4)
+- [x] **MG-06:** JEI uses of milk bucket; craft bucket + 4 glass bottles -> 4 Farmer's Delight milk bottles; 4 FD bottles + bucket -> milk bucket (3 until 2026-10-25, abnormals_delight.md 3.4) *2026-12-04 scratch server PASSED (r1204, SQ-W4D-01).*
 - [ ] **MG-07:** Milk cauldron (bucket in), take with a glass bottle -> FD milk bottle
-- [ ] **MG-08:** Spout milk into a glass bottle; matcha latte in the kettle with an FD bottle -> FD bottle; latte brews, one recipe only in JEI
-- [ ] **MG-09:** JEI chocolate cake -> CC&A cake with: baked base + frosting + 2 chocolate bars by hand, 7 slices, oven, spout (baked base + 500 mB chocolate, the pack's recipe only)
-- [ ] **MG-10:** Knife on CC&A cake on a cutting board; knife on the placed cake -> 7 chocolate slices; one slice per use
-- [ ] **MG-11:** Knife on a potato on a cutting board -> 3 Rustic Delight potato slices (2 before 2026-11-01), no diced potatoes recipe
-- [ ] **MG-12:** Cooking pot: diced potatoes with beef using potato slices -> Cooks
+- [ ] **MG-08:** Spout milk into a glass bottle; matcha latte in the kettle with an FD bottle -> FD bottle; latte brews, one recipe only in JEI *2026-12-04 scratch server (r1204, SQ-W3D-06): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [x] **MG-09:** JEI chocolate cake -> CC&A cake with: baked base + frosting + 2 chocolate bars by hand, 7 slices, oven, spout (baked base + 500 mB chocolate, the pack's recipe only) *2026-12-04 scratch server PASSED (r1204, SQ-W3D-06).*
+- [ ] **MG-10:** Knife on CC&A cake on a cutting board; knife on the placed cake -> 7 chocolate slices; one slice per use *2026-12-04 scratch server (r1204, SQ-W4G-10): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [x] **MG-11:** Knife on a potato on a cutting board -> 3 Rustic Delight potato slices (2 before 2026-11-01), no diced potatoes recipe *2026-12-04 scratch server PASSED (r1204, SQ-W2D-12).*
+- [x] **MG-12:** Cooking pot: diced potatoes with beef using potato slices -> Cooks *2026-12-04 scratch server PASSED (r1204, SQ-W3D-06).*
 - [ ] **MG-13:** Hover Vinery cider and apple juice -> "Hard Cider"; tooltip "Apple Wine and Hard Cider"
 - [ ] **MG-14:** JEI Pebble Dirt and Rocky Dirt -> Pebble Dirt (Dave's, slab "Pebble Dirt Slab"): 2 dirt + 2 Twigs pebbles crossed -> 4, coarse dirt -> 8. Rocky Dirt (Twigs'): 2 dirt + 2 cobblestone -> 4, coarse dirt -> 8. One Rocky Dirt only, no rocky dirt -> dirt recipe
-- [ ] **MG-15:** JEI uses of the Apple Cider fluid -> Create Mixing page: + milk bottle -> 1000 mB long, + honey bottle -> 1000 mB strong, both heated. IE Mixer page: same at 1500 mB. None on Automatic Brewing or Automated Potion Mixing
+- [ ] **MG-15:** JEI uses of the Apple Cider fluid -> Create Mixing page: + milk bottle -> 1000 mB long, + honey bottle -> 1000 mB strong, both heated. IE Mixer page: same at 1500 mB. None on Automatic Brewing or Automated Potion Mixing *2026-12-04 scratch server (r1204, SQ-W4D-01): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **MG-16:** Hover the three cider fluids in JEI (ingredient list and a Mixing recipe) -> All "Apple Cider"; under the name "Absorption (1:00)", "Absorption (1:30)", "Absorption II (0:30)" in blue
 - [ ] **MG-17:** Hover the three cider items -> All "Apple Cider" with the same three effect lines
 - [ ] **MG-18:** Heated mixer: 1000 mB cider + 1 milk bottle; then + 1 honey bottle on fresh cider -> 1000 mB long cider, glass bottle left in the basin; 1000 mB strong cider
@@ -589,14 +560,14 @@ from `item_merges.js` or `cooking.js`, no `ieMixer` warning, no mixin apply erro
 - [ ] **MG-22:** New frozen peaks chunks: caves at y 105-140 (`/locate biome minecraft:frozen_peaks`, spectator) -> IW permafrost floors, ceilings and pillars, packed ice walls, no Froststone
 - [ ] **MG-23:** JEI: search coffee (recipe removals: scratch server PASSED 2026-10-22, SQ-CO-01) -> No Farmer's Respite coffee items or kettle coffee recipes; Rustic's Coffee, Milk / Honey / Chocolate / Dark Coffee, beans, bag, wild coffee all there
 - [ ] **MG-24:** (effect swap: scratch server PASSED 2026-10-22, SQ-CO-02) Hover Rustic's Coffee, Milk Coffee, Honey Coffee, Chocolate Coffee, Dark Coffee; drink each -> Caffeinated 1:30, 1:00, 0:45, 0:45, Caffeinated II 0:45; no Speed or Haste. Milk / chocolate coffee still clear one effect
-- [ ] **MG-25:** `/give @s farmersrespite:coffee_berries 3`, `coffee_beans 3`, `strong_coffee 1`, `long_coffee 1` -> 3 Coffee Beans, 3 Roasted Coffee Beans, 1 Dark Coffee, 1 Coffee (Rustic's)
+- [x] **MG-25:** `/give @s farmersrespite:coffee_berries 3`, `coffee_beans 3`, `strong_coffee 1`, `long_coffee 1` -> 3 Coffee Beans, 3 Roasted Coffee Beans, 1 Dark Coffee, 1 Coffee (Rustic's) *2026-12-04 scratch server PASSED (r1204, SQ-W2G-12).*
 - [ ] **MG-26:** (inputs: scratch server PASSED 2026-10-22, SQ-CO-01, coffee cake takes roasted beans) JEI recipes for Coffee Cake and Blazing Chili; uses of Coffee Beans -> Cake and chili take Roasted Coffee Beans; Gambler's Tea (kettle) and Canned Coffee Berries take Coffee Beans; no beans -> red dye
-- [ ] **MG-27:** JEI uses of Rustic's Coffee and Dark Coffee in a Spout / Item Drain -> No Central Kitchen coffee fluid recipe
+- [ ] **MG-27:** JEI uses of Rustic's Coffee and Dark Coffee in a Spout / Item Drain -> No Central Kitchen coffee fluid recipe *2026-12-04 scratch server (r1204, SQ-W3D-06): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **MG-28:** Break a placed FR coffee bush at stage 2 (old world, or `/setblock`) -> Rustic's Coffee Beans drop, no FR berries
 - [ ] **MG-29:** JEI search salt -> One salt item (pink Salt Dust), one Salt Block (The Salt's, pink), no Salt Bucket; Large Salt Lamp plus Vintage's 17 lamps; ores, raw rock salt, buds and cluster pink
 - [ ] **MG-30:** Craft 9 salt dust; craft the block back; JEI uses of Salt Block -> 1 Salt Block; 9 Salt Dust (one recipe each way); Evaporator, salt bricks / pillar / smooth recipes take it
 - [ ] **MG-31:** Craft Large Salt Lamp (7 Salt Block, glowstone center, deepslate tiles bottom middle); place it -> Large Salt Lamp, lights up; no raw rock salt block + torch recipe
-- [ ] **MG-32:** `/give @s salt:salt 3`, `vintagedelight:salt_block 1`; salt a food with salt dust in the grid -> 3 Salt Dust, 1 Salt Block; Salted food
+- [x] **MG-32:** `/give @s salt:salt 3`, `vintagedelight:salt_block 1`; salt a food with salt dust in the grid -> 3 Salt Dust, 1 Salt Block; Salted food *2026-12-04 scratch server PASSED (r1204, SQ-W2G-12).*
 - [ ] **MG-33:** Cauldron of water over a fire until it evaporates; smelt a water bucket -> Salt dust drops; no salt bucket recipe
 - [ ] **MG-34:** New world, beach: find a salt patch (`/place feature vintagedelight:patch_salt`) -> Salt layers on raw rock salt blocks; the rock salt next to the sea stays
 - [ ] **MG-35:** Place an Evaporator with water beside it; wait for layers; place a Salt Block with water beside it -> Salt Layers grow on the Evaporator, textured like the pink Salt Block; the Salt Block grows nothing and dissolves
@@ -604,16 +575,16 @@ from `item_merges.js` or `cooking.js`, no `ieMixer` warning, no mixin apply erro
 - [ ] **MG-37:** Same tick speed: Salt Layer beside water, Salt Layer and Salt Block in rain, Salt Layer next to a torch; raw rock salt block beside water and in rain -> Layers and Salt Blocks by water dissolve; nothing dissolves in rain; the torch-lit layer stays; raw rock salt stays
 - [ ] **MG-38:** JEI: uses of Evaporator, of Salt Layer, of `#salt:meltables` -> Evaporator page (layers on top, up to 8); Salt Layer in the dissolve rows; no "use salt on ice" or dispenser rows; Evaporator info reads "Salt Dust Blocks do not grow salt"
 - [ ] **MG-39:** JEI: search hamimelon, cantaloupe -> Cantaloupe (block), Cantaloupe Seeds, Cantaloupe Slice (Delightful's art), Cantaloupe Popsicle (Delightful's art), Jam, Jello, Juice, Shaved Ice; Mini Cantaloupe, Mini Cantaloupe Seeds; no Hamimelon Slice, no second popsicle, no Canned Hamimelon
-- [ ] **MG-40:** `/give @s fruitsdelight:hamimelon_slice 3`, `fruitsdelight:hamimelon_popsicle`, `creativeengineering:canned_hamimelon` -> 3 Cantaloupe Slices, a Cantaloupe Popsicle, a Canned Cantaloupe
-- [ ] **MG-41:** Craft: 1 slice; 9 slices; (2x2 grid recipe gone since 2026-11-19: the Mini Cantaloupe is cutting only); 1 Cantaloupe Seeds; 1 Mini Cantaloupe Seeds; Mini Cantaloupe + 2 ice cubes + stick -> Cantaloupe Seeds; Cantaloupe; Mini Cantaloupe; Mini Cantaloupe Seeds; Cantaloupe Seeds; Cantaloupe Popsicle
-- [ ] **MG-42:** Knife on a Cantaloupe block on the cutting board; knife on a placed Mini Cantaloupe -> 9 Cantaloupe Slices; 4 Cantaloupe Slices
+- [x] **MG-40:** `/give @s fruitsdelight:hamimelon_slice 3`, `fruitsdelight:hamimelon_popsicle`, `creativeengineering:canned_hamimelon` -> 3 Cantaloupe Slices, a Cantaloupe Popsicle, a Canned Cantaloupe *2026-12-04 scratch server PASSED (r1204, SQ-W2G-12).*
+- [x] **MG-41:** Craft: 1 slice; 9 slices; (2x2 grid recipe gone since 2026-11-19: the Mini Cantaloupe is cutting only); 1 Cantaloupe Seeds; 1 Mini Cantaloupe Seeds; Mini Cantaloupe + 2 ice cubes + stick -> Cantaloupe Seeds; Cantaloupe; Mini Cantaloupe; Mini Cantaloupe Seeds; Cantaloupe Seeds; Cantaloupe Popsicle *2026-12-04 scratch server PASSED (r1204, SQ-W2D-12).*
+- [x] **MG-42:** Knife on a Cantaloupe block on the cutting board; knife on a placed Mini Cantaloupe -> 8 Cantaloupe Slices (was 9; plan_food_batch_1119 A6, SQ-W2D-12 2026-12-04); 4 Cantaloupe Slices *2026-12-04 scratch server PASSED (r1204, SQ-W2D-12).*
 - [ ] **MG-43:** JEI uses of the Cantaloupe Slice: jam, juice, jello, popsicle, exotic fruits bowl, fruit salad, Cantaloupe Bread -> All accept it
 - [ ] **MG-44:** New world, desert and badlands: find wild Cantaloupes and Mini Cantaloupes (`/place feature creativedelight:wild/mini_cantaloupe` to see one); WTHIT on the stem -> Both on sand, red sand or terracotta; stem named Cantaloupe Stem
 - [ ] **MG-45:** Wares package and cardboard box (block and item): look; place an Old and a Weathered Cardboard Box; wash a Dustrial Decor box, then the result, in a Create fan; JEI for other recipes of Old/Weathered -> Wares boxes brown; Weathered gray-brown; only the washing recipes exist; boxes walk and sink like Dustrial's (server half: scratch queue SQ-MG-16)
 - [ ] **MG-46:** Jungle: gorillas and sugar gliders foraging leaves; new world near banana plants -> Neapolitan bananas only; no chimpanzees; JEI shows no chimpanzee spawn egg or head (server half: scratch queue SQ-MG-17 to -20)
 - [ ] **MG-47 Apple tree [game]:** JEI has no Fruits Delight apple sapling or leaves; a Fruits Delight apple sapling
   given by `/give` turns into the Vinery apple tree sapling in the inventory; a new world's forest has no Fruits Delight
-  apple trees; an apple's tooltip reads "Fertile: Autumn" / "Offseason: Winter, Dry".
+  apple trees; an apple's tooltip reads "Fertile: Autumn" / "Offseason: Winter, Dry". *2026-12-04 scratch server (r1204, SQ-W3G-10): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **MG-48 Fish and chips [game]:** JEI shows one Fish and Chips (Veggies Delight's art) with the Cooking Pot
   frying route, no Cod 'n' Chips, Fries or Canned Chips entry; a Cod 'n' Chips given by `/give`
   turns into Fish and Chips in the inventory; eating it returns a bowl (2.13).
@@ -624,9 +595,15 @@ from `item_merges.js` or `cooking.js`, no `ieMixer` warning, no mixin apply erro
   a wall and a ceiling: Twigs' flowers are placed and one item is used; break one: Immersive Weathering's flowers drop;
   crafting a flowering azalea gives 6 of them; right-click on a plain azalea (Immersive Weathering shearing on) still
   re-flowers it (2.21). Server half: SQ-MG-23.
-- [ ] **MG-51 Flax [game]:** JEI has no flax, flax seeds, flax bale or wild flax; rope shows 3 string -> 3, sack shows
+- [ ] **MG-51 Flax [game]:** JEI has no flax, flax seeds, flax bale or wild flax; rope (Rope Netting since 2026-12-18, MG-52) shows 3 Farmer's Delight ropes -> 3, sack shows
   wheat and string; no flax in any chest or trade; the doormat is made from 2 straw in a row (owner, 2026-11-17; 2.22).
   Server half: SQ-MG-24, SQ-FCK-19.
+- [ ] **MG-52 Ropes [game]:** Supplementaries' rope is named Rope Netting and Beautify's rope Twine; Farmer's Delight's
+  rope, Rope Netting and Twine each have their own tooltip line (5.5); Rope Netting is crafted from 3 Farmer's Delight
+  ropes in a column -> 3, with no 3 string recipe (`merges/materials #2`; server half SQ-MG-66, client CQ-MG-52).
+- [ ] **MG-53 Cardboard sheet [game]:** JEI has no Design n' Decor cardboard sheet and no recipe for it; a sheet in an
+  inventory turns into Dustrial Decor cardboard; recipes that took the sheet take the cardboard (`merges/materials #1`;
+  SQ-MG-67).
 
 Server half of MG-35 to MG-37 without a player: `tools/salt_probe/salt_probe.js` (`/salttest`, scratch queue SQ-SALT-05
 to -07) calls each block's random tick itself and times a salt-brick tick against a stone one (added 2026-10-27).
@@ -657,7 +634,7 @@ Probes `tools/item_merges_probe/merge_probe.js` (`/mgtest`, `/mgpf`) and `merge_
 
 ## 5. Planned merges (scratchpad 2026-10-27)
 
-Owner list, moved out of the scratchpad on 2026-10-27. Tracked in [todo/TODO.md](todo/TODO.md) family `merges`
+Owner list, moved out of the scratchpad on 2026-10-27. Tracked in [todo/TODO.md](todo/todo.csv) family `merges`
 (subfamilies `baking`, `dishes`, `drinks`, `fruit`, `materials`, `mobs`); plans in [briefs/](briefs/README.md)
 `merges_*.md`. Nothing here is built yet except where marked. "Survivor" means the item that stays; the purged ids go
 through `global.itemMerges` (section 1). Abbreviations: VD = Veggies Delight, MD = More Delight, PC = PneumaticCraft.
@@ -732,6 +709,8 @@ the chef's hat (Wardrobe / Simple Hats hat removed) confirmed working in game 20
   (Create splashing in `misc_mods.js`): Dustrial Decor box -> Old -> Weathered; their other recipes are removed.
   The Wares boxes and packages are recoloured brown (`textureswapper/cardboard/`). Still open: remove Design and
   Decor's cardboard sheet, one cardboard item with recipes and tags through NCH / `global.tags`, a longer crafting chain.
+  BUILT 2026-12-18 (run r1219, `merges/materials #1`): the sheet is merged into `dustrial_decor:cardboard` (pack merge
+  group) and its craft removed; the longer chain is its own row (MG-53).
 - Rope: four ropes stay, with distinct jobs.
   - Farmer's Delight: tooltip "Climbable, supports the growth of tomato vines. Use again to extend rope lower".
     Recipe unchanged for now.
@@ -740,6 +719,9 @@ the chef's hat (Wardrobe / Simple Hats hat removed) confirmed working in game 20
     to extend rope lower. Requires support like scaffolding"; recipe 3 Farmer's Delight ropes vertically.
   - Beautify: rename to Twine; tooltip "Climbable, acts like chain"; rope extension behavior (like Create shafts);
     keep the existing recipe.
+  - BUILT 2026-12-18 (run r1219, `merges/materials #2`): the renames (`namechanges.js`), the three tooltips
+    (`tooltips.js`) and the Rope Netting recipe (3 Farmer's Delight ropes -> 3, the 3 string recipe removed;
+    `misc_mods.js`). Open: which rope the rope arrows take (four ropes stay) and the Twine extension behavior (MG-52).
 - Rotten flesh: Architect's Palette's block becomes the pack's own prepared block with a prepared flesh item. BUILT
   (`merges/materials #3`): the block is `creativeengineering:prepared_flesh_block` (KubeJS `misc_items.js`, hand-authored
   cube_all model, texture `kubejs/assets/creativeengineering/textures/block/prepared_flesh_block.png`); the item keeps
@@ -815,7 +797,7 @@ untouched, int counts, split sums, fingerprint order-free. JSON: 38 pairs, no du
 SQ-SWP-01 to -08 in the scratch queue (section SQ-CDJ6). 2026-11-03: CD `swaps/merges_*.json` hold 40 pairs after
 2.17 to 2.20; the counts in SWP-01 (43) predate them, so recount at the first boot (plan_creative_delight.md L).
 
-- [ ] **SWP-01:** Restart, `logs/latest.log` -> `[swaps] ... 43 item merge(s)`, `[creativedelight] 43 item merge(s) from the swap lists` (fewer only when a `requires` mod is absent), `[swaps] n item merge(s) live in the world`; no `merged twice`, no `Error occurred while handling event`
+- [x] **SWP-01:** Restart, `logs/latest.log` -> `[swaps] ... 43 item merge(s)`, `[creativedelight] 43 item merge(s) from the swap lists` (fewer only when a `requires` mod is absent), `[swaps] n item merge(s) live in the world`; no `merged twice`, no `Error occurred while handling event` *2026-12-04 scratch server PASSED (r1204, SQ-W4D-06).*
 - [ ] **SWP-02:** JEI: search banana, coffee berries, diced potatoes, Caesar salad -> The purged items are hidden, as before the move (recipes and loot follow the survivors)
 - [ ] **SWP-03:** Put 5 `alexsmobs:banana` with a custom name in a chest (`/data merge`), leave, `/ccswap items` -> 5 Neapolitan bananas, name kept
 - [ ] **SWP-04:** 64 `vintagedelight:vinegar_bottle` in a chest, open it -> Jars in 16-stacks (or the survivor's stack size) in the free slots, total 64; none lost
@@ -823,6 +805,39 @@ SQ-SWP-01 to -08 in the scratch queue (section SQ-CDJ6). 2026-11-03: CD `swaps/m
 - [ ] **SWP-06:** Log out with a purged item in the inventory and ender chest, set `onPlayerDataLoad=false`, rejoin -> Rewritten once (`onceWhenUpdated`); a second rejoin logs nothing
 - [ ] **SWP-07:** Drop a purged stack from an old save (or `/summon item ... {Item:{id:"alexsmobs:banana",Count:3b}}`) -> The item entity holds 3 Neapolitan bananas
 - [ ] **SWP-08:** `onCommand=false`, `/ccswap items` -> Refused with the config key named
+
+### 6.2 Philips Ruins duplicate blocks (`structure-contents #3`, built 2026-12-17)
+
+Philips Ruins has blocks that other mods in the pack already make. Ruled R96 (D67): the duplicates are swapped for their twins while
+templates load; the originals stay registered, so placed blocks in old worlds stay as they are (D104).
+
+| Old (`philipsruins:`) | New | In templates |
+|---|---|---|
+| `sand_stone_brick`, `sandstone_tiles` | Quark sandstone bricks | 14, 7 |
+| `red_sand_stone_brick`, `red_sand_stone_tiles` | Quark red sandstone bricks | 4, 0 |
+| `soul_sand_bricks` | Quark soul sandstone bricks | 0 |
+| `dark_brick`, `mossy_dark_brick` | `create:cut_scorchia_bricks`, `create:small_scorchia_bricks` | 7, 0 |
+| `sculk_bone_block` | `minecraft:bone_block`, same axis | 3 |
+| `sculk_bone_bricks`, slab, stairs, `infested_sculk_bone_bricks` | Philips bone bricks, slab, stairs, bricks | 4, 3, 3, 1 |
+| items `sculk_bone`, `sculk_bone_meal` | `minecraft:bone`, `minecraft:bone_meal` | loot only |
+
+Kept: cracked bone and bone chunk blocks, the obsidian brick set, the bone brick set, the frozen prismarine set.
+
+- **Templates:** `TemplateBlockSwaps` (Creative Worldgen) knew only positions; `kubejs/generation_scripts/worldgen/misc_block_swaps.json`
+  gets a second table, `"byBlock": {"philipsruins:*": {"from": "to"}}`: a template id pattern, then block to block, shared properties carried
+  over, no position lists. The load line `[template-swaps]` counts both tables.
+- **Sculk processor list:** `data/philipsruins/worldgen/processor_list/randomize_sculk_brick.json` runs after the template swap and put
+  sculk bricks back; it is overridden by a KubeJS data file.
+- **Loot:** `chest/sculk_dungeon_loot` named five of the old items; `kubejs/data/creativeloot/kubejs/loot/07_rules.js` removes them.
+- **Recipes and items:** recipes that make an old block are removed and the items hidden through `global.NCH` and dict keys
+  (`kubejs/data/creativeworldgen/kubejs/recipes/philips_blocks.js`). `surface_tags.js` and the item physics families keep the old ids, since
+  placed blocks need them.
+- The Heap's cracked bone ([visceral_heap.md](visceral_heap.md) 8) is a separate row (`structure-contents #6`).
+
+Tests (rows `tools/scratch_query/batches/r1221a/server.qb`):
+
+- [x] **SWP-20 Templates:** place the Philips templates by command -> 0 of each of the 18 old blocks, more than 0 of each new one (Quark sandstone 455, red sandstone 713, scorchia 337, bone bricks above 0). *2026-12-17 scratch server PASSED (r1221b, SQ-SWP-20; the row also places `philipsruins:desert_ruin4`, which has no template, so its line is dead weight).*
+- [x] **SWP-21 Loot and recipes:** roll the sculk dungeon table, list recipes -> no sculk bone item in the rolls; no recipe makes an old block. *2026-12-17 scratch server PASSED (r1221a, SQ-SWP-21).*
 
 ## Owner notes (scratchpad 2026-11-07)
 

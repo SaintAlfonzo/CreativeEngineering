@@ -5,10 +5,6 @@ nothing here is built. One section per mod; Rustic Delight first (2026-10-22).
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=ba133888da4a -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 0 Complete.
-<!-- generated:status_index end open_work -->
-
 | Mod | Version | Surveyed | Notes |
 |---|---|---|---|
 | Rustic Delight | 1.3.0 | 2026-10-22 | 41 item + 46 block textures; every item is live in the pack; 1 orphan texture |

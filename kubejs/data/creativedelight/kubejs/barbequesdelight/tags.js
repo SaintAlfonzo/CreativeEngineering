@@ -2,6 +2,10 @@
 // requires: barbequesdelight
 // Tags of the Barbeque's Delight port (Creative Delight member barbequesdelight, barbeques_delight.md 4 step 2). The port's
 // own data has raw_skewers / grilled_skewers and the mineable tags; the eight raw pack skewers join raw_skewers here. 1.3.0's CarryOn blacklist is dropped (no CarryOn in the pack).
+// [basin key, its logs' tag key]: the modded woods with a basin of their own and no tray (each with its mod)
+var BBQ_MODDED_LOGS = [['bbq_ancient_basin', 't_ancient_logs'], ['bbq_azalea_basin', 't_azalea_logs'],
+	['bbq_blossom_basin', 't_blossom_logs'], ['bbq_twisted_basin', 't_twisted_logs'], ['bbq_cherry_basin', 't_cherry_logs']]
+
 ServerEvents.tags('item', e => {
 	if (!global.CD || !global.CD.on('barbequesdelight')) return
 	var t = global.tags
@@ -45,6 +49,9 @@ ServerEvents.tags('item', e => {
 	// as FD's spruce cutting board takes planks (cutting_boards.js)
 	t.addMatching(e, i.t_bbq_oak_logs, i.any_log, { except: [i.t_spruce_logs, i.t_birch_logs, i.t_jungle_logs,
 		i.t_acacia_logs, i.t_dark_oak_logs, i.t_mangrove_logs, i.t_crimson_logs, i.t_warped_logs] })
+	t.addMatching(e, i.t_bbq_oak_basin_logs, i.any_log, { except: [i.t_spruce_logs, i.t_birch_logs, i.t_jungle_logs,
+		i.t_acacia_logs, i.t_dark_oak_logs, i.t_mangrove_logs, i.t_crimson_logs, i.t_warped_logs]
+		.concat(BBQ_MODDED_LOGS.filter(w => global.has(i[w[0]])).map(w => i[w[1]])) })
 })
 
 ServerEvents.tags('block', e => {
@@ -61,5 +68,5 @@ ServerEvents.tags('block', e => {
 	t.add(e, b.t_blockrunner_wood, [b.bbq_basin, b.bbq_tray, b.bbq_spruce_basin, b.bbq_spruce_tray, b.bbq_birch_basin,
 		b.bbq_birch_tray, b.bbq_jungle_basin, b.bbq_jungle_tray, b.bbq_acacia_basin, b.bbq_acacia_tray, b.bbq_dark_oak_basin,
 		b.bbq_dark_oak_tray, b.bbq_mangrove_basin, b.bbq_mangrove_tray, b.bbq_crimson_basin, b.bbq_crimson_tray,
-		b.bbq_warped_basin, b.bbq_warped_tray])
+		b.bbq_warped_basin, b.bbq_warped_tray].concat(BBQ_MODDED_LOGS.map(w => b[w[0]]).filter(x => global.has(x))))
 })

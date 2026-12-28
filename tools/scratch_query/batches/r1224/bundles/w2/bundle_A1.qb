@@ -1,0 +1,1412 @@
+@@section 1
+@@title bundle A1 (run batch, not queue rows): S1_physics.qb p2_blocks.qb p2_data.qb s_food.qb s_world.qb
+@@date 2026-12-24
+@@phase server
+@@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@table
+
+## CSW-84a | Lit cooking blocks of other mods warm the player like the Farmer's Delight stove; unlit they do not (temperature #91)
+@family server/blocks/gameplay
+@feature cold_sweat
+@group A
+@commands one bot on a platform in mid winter; two blocks beside it in turn: unlit stove, lit stove, lit Creative Delight oven, Quark deepslate and blackstone furnace, SecurityCraft keypad furnace, Engineer's Decor lab furnace; `world_temperature` of the bot 6 s after each
+@pass every lit block reads at least 1 point above the unlit stove and within 0.5 of the lit stove (all are 75 in HeatConfig.defaultBlocks)
+@fails HeatConfig.defaultBlocks; a value equal to the unlit one: the block went out by itself (its state line shows lit=false). The Immersive Engineering and PneumaticCraft half stays with CSW-84 (draft, multiblock fixtures)
+@jars creativeatmosphere creativedevtools
+@sources feature_writeup/cold_sweat.md
+@tier T2
+@from CSW-84
+pace 0.5
+> forceload add 60400 17000 60415 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> season set MID_WINTER
+> time set noon
+> fill 60400 61 17000 60415 62 17015 minecraft:stone
+> fill 60400 63 17000 60415 70 17015 minecraft:air
+> pbot spawn c84a 60407.5 63 17007.5 minecraft:overworld survival
+sleep 4
+> setblock 60409 63 17007 farmersdelight:stove[lit=false]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 63 17007 farmersdelight:stove[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+# the oven lights only over a heat source (oven.md 3.1): magma under a hopper, for the oven alone. Under the whole row the
+# magma warmed the bot past the keypad and lab furnace, which are no full blocks (65.0 for 45.5, r1224w1r)
+> setblock 60409 62 17007 minecraft:hopper
+> setblock 60409 61 17007 minecraft:magma_block
+> setblock 60409 63 17007 creativedelight:oven[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 61 17007 minecraft:stone
+> setblock 60409 62 17007 minecraft:stone
+> setblock 60409 63 17007 quark:deepslate_furnace[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 63 17007 quark:blackstone_furnace[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 63 17007 securitycraft:keypad_furnace[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 63 17007 engineersdecor:small_lab_furnace[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); v=[float(x) for x in re.findall(r'c84a has the following entity data: (-?[0-9.]+)d', L)[-7:]]; print('CSW-84a unlit, stove, oven, deepslate, blackstone, keypad, lab', v); sys.exit(0 if len(v)==7 and all(x >= v[0]+1 and abs(x-v[1]) <= 0.5 for x in v[1:]) else 1)"
+> pbot remove c84a
+> season set MID_SUMMER
+> fill 60400 61 17000 60415 70 17015 minecraft:air
+> forceload remove 60400 17000 60415 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded|Unknown block type
+
+## VB-10 | Grapevine pot: 12 red grapes, a 13th refused; 4 stomps; 4 bottles of red juice, then empty
+@group A
+@commands a survival bot with 13 red grapes clicks the pot 13 times, falls on it 4 times from 2 blocks up, then fills 4 wine bottles
+@pass storage 12 and one grape left after 13 clicks; after 4 falls 4 `vinery:red_grapejuice_wine_bottle` from 4 bottles and storage 0 (alcohol_part_b.md VB-10)
+@fails GrapevinePotBlock / GrapevinePotBlockEntity (MAX_GRAPES, POINTS_PER_STOMP), `grapevinePotStomps` 4 in vinery-common.toml. Client twin CQ-VB-43
+@jars creativebrewing creativedevtools
+@sources feature_writeup/alcohol.md feature_writeup/alcohol_part_b.md
+@tier T2
+@family server/blocks/food
+pace 0.5
+> gamerule doMobSpawning false
+> forceload add 240064 36000 240095 36031
+sleep 2
+> setblock 240070 -60 36008 vinery:grapevine_pot
+> pbot spawn vb10 240072.5 -60 36008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to vb10 30
+sleep 2
+> clear vb10
+> effect clear vb10
+> pbot inv vb10 select 0
+> item replace entity vb10 hotbar.0 with vinery:red_grape 13
+repeat 13
+> pbot use vb10 240070 -60 36008 up
+end
+> cdevtest state 240070 -60 36008
+expect verb=state pos=240070,-60,36008 state="?vinery:grapevine_pot\[[^\]]*storage.12\b
+> clear vb10 vinery:red_grape 0
+expect Found 1 matching items? on player vb10\b
+repeat 4
+> tp vb10 240070.5 -57 36008.5
+sleep 2
+end
+> cdevtest state 240070 -60 36008
+> cdevtest be 240070 -60 36008
+expect verb=state pos=240070,-60,36008 state="?vinery:grapevine_pot\[[^\]]*stage.6\b
+> tp vb10 240072.5 -60 36008.5
+> clear vb10
+> item replace entity vb10 hotbar.0 with vinery:wine_bottle 4
+repeat 4
+> pbot use vb10 240070 -60 36008 up
+end
+> clear vb10 vinery:red_grapejuice_wine_bottle 0
+expect Found 4 matching items on player vb10\b
+> say VB10 after the bottles
+> cdevtest state 240070 -60 36008
+expect verb=state pos=240070,-60,36008 state="?vinery:grapevine_pot\[[^\]]*storage.0\b
+> pbot remove vb10
+> setblock 240070 -60 36008 minecraft:air
+> forceload remove 240064 36000 240095 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## VB-70 | Jungle grapes on the grapevine lattice: red and white seeds plant, grow and harvest; loot packs give bags
+@family server/blocks/farming
+@feature alcohol
+@group A
+@commands jungle red and white seeds used on two lattices; random ticks run to stage 4; each harvested with an empty hand; `makes` of the apple, cherry and grape bags
+@pass both lattices take the seed (age 1, grape jungle_red / jungle_white), reach age 4, give jungle grapes and drop to age 1; the loot half: 10 bags exist and no crate (VB-68). WTHIT lines are a client check
+@fails LegacyLatticeStemBlock.use (seed type), randomTick (needs light 9 and the season)
+@jars creativebrewing creativedevtools
+@sources feature_writeup/alcohol.md feature_writeup/alcohol_part_b.md
+@tier T2
+pace 0.5
+> season set MID_SUMMER
+> time set noon
+> gamerule doDaylightCycle false
+> forceload add 240096 36000 240127 36031
+sleep 2
+> fill 240098 -60 36009 240106 -60 36009 minecraft:stone
+> fill 240098 -60 36007 240106 -60 36007 minecraft:stone
+> setblock 240100 -60 36008 vinery:grapevine_lattice[age=0,facing=north]
+> setblock 240104 -60 36008 vinery:grapevine_lattice[age=0,facing=north]
+> cdevtest use 240100 -60 36008 held=vinery:jungle_grape_seeds_red face=up stand=240100,-59,36006
+> cdevtest use 240104 -60 36008 held=vinery:jungle_grape_seeds_white face=up stand=240104,-59,36006
+> cdevtest state 240100 -60 36008
+> cdevtest state 240104 -60 36008
+expect verb=state pos=240100,-60,36008 state="?vinery:grapevine_lattice\[[^\]]*age=1\b[^\]]*grape=jungle_red\b
+expect verb=state pos=240104,-60,36008 state="?vinery:grapevine_lattice\[[^\]]*age=1\b[^\]]*grape=jungle_white\b
+> cdevtest randomtick 240100 -60 36008 240104 -60 36008 400 nofluids
+sleep 1
+> say VB70 grown
+> cdevtest state 240100 -60 36008
+> cdevtest state 240104 -60 36008
+expect verb=state pos=240100,-60,36008 state="?vinery:grapevine_lattice\[[^\]]*age=4\b
+expect verb=state pos=240104,-60,36008 state="?vinery:grapevine_lattice\[[^\]]*age=4\b
+> cdevtest use 240100 -60 36008 held=none face=up hand=main stand=240100,-59,36006
+> cdevtest use 240104 -60 36008 held=none face=up hand=main stand=240104,-59,36006
+sleep 1
+> cdevtest items 240102 -60 36008 6
+expect verb=items items=\S*vinery:jungle_grapes_red:\d
+expect verb=items items=\S*vinery:jungle_grapes_white:\d
+> say VB70 harvested
+> cdevtest state 240100 -60 36008
+count verb=state pos=240100,-60,36008 state="?vinery:grapevine_lattice\[[^\]]*age=1\b == 2
+> fill 240096 -60 36000 240127 -58 36031 minecraft:air
+> gamerule doDaylightCycle true
+> season set MID_SPRING
+> forceload remove 240096 36000 240127 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## VB-71 | Wine racks: the small oak and cherry racks take a red wine and refuse a juice bottle
+@group A
+@commands a red wine, then a red grape juice bottle used on a small oak rack and on a small cherry rack
+@pass each rack holds one red wine and no juice; the juice bottle stays in hand (registry half: VB-68; size limits PASSED in game as VB-73)
+@fails the rack's item test (alcohol.md 10.11, 10.12)
+@jars creativebrewing creativedevtools
+@sources feature_writeup/alcohol.md feature_writeup/alcohol_part_b.md
+@tier T2
+@family server/blocks/food
+pace 0.5
+> forceload add 240128 36000 240159 36031
+sleep 2
+> setblock 240132 -60 36008 vinery:oak_wine_rack_small[facing=south]
+> setblock 240136 -60 36008 vinery:cherry_wine_rack_small[facing=south]
+> cdevtest use 240132 -60 36008 held=vinery:red_wine face=south hit=0.25,0.75,1 hand=main stand=240132,-60,36010
+> cdevtest use 240136 -60 36008 held=vinery:red_wine face=south hit=0.25,0.75,1 hand=main stand=240136,-60,36010
+> cdevtest use 240132 -60 36008 held=vinery:red_grapejuice_wine_bottle face=south hit=0.75,0.75,1 hand=main stand=240132,-60,36010
+> cdevtest use 240136 -60 36008 held=vinery:red_grapejuice_wine_bottle face=south hit=0.75,0.75,1 hand=main stand=240136,-60,36010
+count verb=use main=vinery:red_grapejuice_wine_bottle\*1 == 2
+> cdevtest be 240132 -60 36008
+> cdevtest be 240136 -60 36008
+count verb=be be=\S+ nbt=.*vinery:red_wine\b == 2
+reject verb=be be=\S+ nbt=.*grapejuice
+> fill 240132 -60 36008 240136 -60 36008 minecraft:air
+> forceload remove 240128 36000 240159 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-VB-65 | Picking ripe cherry leaves drops a rotten cherry about 15 times in 100 (D10)
+@family server/blocks/farming
+@feature alcohol
+@group A
+@commands ripe cherry leaves set and picked by hand 100 times, drops counted
+@pass cherries each time and 5 to 28 rotten cherries (`rottenCherryChance` 0.15, alcohol_part_b.md D10)
+@fails CherryLeaves useWithoutItem (the rotten cherry roll), the config key
+@jars creativebrewing creativedevtools
+@sources feature_writeup/alcohol.md feature_writeup/alcohol_part_b.md
+@tier T2
+@from alcohol/vineryport #2
+@odds 0.15 100
+pace 0.1
+> forceload add 240160 36000 240191 36031
+sleep 2
+repeat 100
+> setblock 240168 -60 36008 vinery:cherry_leaves[age=3,has_cherries=true,can_grow_cherries=true,persistent=true]
+> cdevtest use 240168 -60 36008 held=none face=up hand=main stand=240168,-60,36010
+end
+pace 0.5
+sleep 1
+> cdevtest items 240168 -60 36008 8
+expect verb=items items=\S*vinery:cherry:\d{2,3}\b
+expect verb=items items=\S*vinery:rotten_cherry:([5-9]|1\d|2[0-8])\b
+> setblock 240168 -60 36008 minecraft:air
+> forceload remove 240160 36000 240191 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-CMP-78 | Curio slot tags: MCA's five rings are rings; glasses and eyepatches eyes, lollipop mouth, scarves necklace; /dumpcurios finds no empty slot; Simple Hats fall at death
+@family server/data/gear
+@group A
+@commands `tag item curios:ring / eyes / mouth / necklace`; `/dumpcurios`; the Simple Hats config line
+@pass all five MCA rings in `curios:ring`; the six glasses and eyepatch kinds in `curios:eyes`; `simplehats:stuck_lollipop` in `curios:mouth`; Wardrobe scarves in `curios:necklace`; the dump says "no item: none"; `keepHatOnDeath = false`
+@fails tags/curiostags.js; CuriosDump; simplehats-common.toml. Seen in the client by CQ-CS-20 and CQ-CS-22
+@jars creativecommon creativecompat creativeengineering creativeworldgen creativedevtools
+@sources feature_writeup/gear_tuning.md feature_writeup/curios_slots.md feature_writeup/creative_compat.md feature_writeup/blockrunner.md feature_writeup/recipes_metal.md feature_writeup/recipes_engineering.md feature_writeup/item_merges.md feature_writeup/structure_tuning.md
+@tier T2
+@from creative-compat-publish #37 creative-compat-publish #41 creative-compat-publish #50
+@feature curios_slots creative_compat
+> cdevtest tag item curios:ring
+> cdevtest tag item curios:eyes
+> cdevtest tag item curios:mouth
+> cdevtest tag item curios:necklace
+expect verb=tag kind=item tag=curios:ring .*mca:engagement_ring,mca:engagement_ring_rg,mca:matchmakers_ring,mca:wedding_ring,mca:wedding_ring_rg\b
+expect verb=tag kind=item tag=curios:eyes .*botania:cosmetic_anaglyph_glasses,botania:cosmetic_eyepatch,\S*simplehats:circular_glasses,\S*simplehats:eyepatch\b
+expect verb=tag kind=item tag=curios:mouth .*simplehats:stuck_lollipop\b
+expect verb=tag kind=item tag=curios:necklace .*wardrobe:black_scarf,wardrobe:blue_scarf\b
+> dumpcurios
+waitlog \[dumpcurios\] \d+ slots 60
+expect \[dumpcurios\] \d+ slots, no item: none
+shell grep -E '^\s*keepHatOnDeath\s*=\s*false' config/simplehats-common.toml
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-SALT-09 | BlockRunner tiers: rock salt blocks natural and rough, bales and the salt dust block soft, salt layers dust
+@group A
+@commands `tagsof` each block
+@pass `salt:raw_rock_salt_block` and `hearthandharvest:placed_rock_salt_block` natural_rough; the straw, rice and oat bales and `vintagedelight:salt_block` (Salt Dust Block) soft; `vintagedelight:salt` (salt layers) dust (blocks/new #17)
+@fails creativecompat blocktags.js / creativeatmosphere surface_tags.js
+@jars creativecommon creativecompat creativeengineering creativeworldgen creativedevtools
+@sources feature_writeup/gear_tuning.md feature_writeup/curios_slots.md feature_writeup/creative_compat.md feature_writeup/blockrunner.md feature_writeup/recipes_metal.md feature_writeup/recipes_engineering.md feature_writeup/item_merges.md feature_writeup/structure_tuning.md
+@tier T2
+@from blocks/new #17
+@family server/data/gameplay
+@feature blockrunner seasoning
+> cdevtest tagsof salt:raw_rock_salt_block
+> cdevtest tagsof hearthandharvest:placed_rock_salt_block
+> cdevtest tagsof farmersdelight:straw_bale
+> cdevtest tagsof farmersdelight:rice_bale
+> cdevtest tagsof vintagedelight:oat_bale
+> cdevtest tagsof vintagedelight:salt_block
+> cdevtest tagsof vintagedelight:salt
+count verb=tagsof id=(salt:raw_rock_salt_block|hearthandharvest:placed_rock_salt_block) block_tags=\S*blockrunner:surface/natural_rough\b == 2
+count verb=tagsof id=(farmersdelight:(straw|rice)_bale|vintagedelight:(oat_bale|salt_block)) block_tags=\S*blockrunner:surface/soft\b == 4
+expect verb=tagsof id=vintagedelight:salt block_tags=\S*blockrunner:surface/dust\b
+reject verb=tagsof id=\S+ block_tags=\S*blockrunner:surface/\w+\S*,blockrunner:surface/
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-RM-16 | Every Create Deco item has a recipe but the two removed ones (Zinc Sheet, Netherite Nugget)
+@group A
+@commands `/dumpfood` and `/dumpcraftingaudit` into the server's folder, `/dumpitemsbymod`; each Create Deco item looked up in both recipe files
+@pass the only items without a recipe are `createdeco:zinc_sheet` (recipes_metal.md 2.6: unified into the pack's zinc plate) and `createdeco:netherite_nugget` (removed item since 2026-12, plan131 ruling 13: the canonical nugget is Create Crush Everything's netherite shard)
+@fails a removed recipe with no replacement: the shell line names the item
+@jars creativecommon creativecompat creativeengineering creativeworldgen creativedevtools
+@sources feature_writeup/gear_tuning.md feature_writeup/curios_slots.md feature_writeup/creative_compat.md feature_writeup/blockrunner.md feature_writeup/recipes_metal.md feature_writeup/recipes_engineering.md feature_writeup/item_merges.md feature_writeup/structure_tuning.md
+@tier T2
+@from recipes/materials #5
+@family server/data/tech
+@feature recipes_metal
+> dumpitemsbymod
+sleep 10
+> dumpfood
+waitlog Dumped \d+ foods 600
+> dumpcraftingaudit
+waitlog Audited \d+ crafting recipes 600
+shell python3 -I -c "import json; m=json.load(open('kubejs/exported/items_by_mod/createdeco.json'))['items']; f=open('kubejs/exported/food/recipes.json').read(); a=json.load(open('kubejs/exported/recipes/crafting_audit.json')); R=json.loads(f)['recipes']; out={o['id'] for r in R for o in r.get('out',[]) if isinstance(o,dict) and 'id' in o}; t=json.dumps([r.get('result') for r in a['recipes']]); s=[i for i in m if i not in out and ('\"'+i+'\"') not in t and (i+' ') not in t]; print(len(m),'items, without a recipe:',s); raise SystemExit(0 if set(s)=={'createdeco:zinc_sheet','createdeco:netherite_nugget'} else 1)"
+
+## SQ-RE-48 | Little Logistics' locomotive and tug take the blast furnace that Quark's recipes make; Nether's Delight's is another block
+@group A
+@commands `makes minecraft:blast_furnace`; `rdetail` of the steam locomotive and the tug; `uses` of both blast furnaces
+@pass no vanilla craft; Quark's deepslate and blackstone recipes make `minecraft:blast_furnace`; both Little Logistics recipes take it (recipes_engineering.md F1). LOOK: whether `nethersdelight:blackstone_blast_furnace` works there too: the TODO row says so, F1 calls it "a different block"
+@fails engineering/transport.js replaceInput; Quark's `variant_furnaces` flag off
+@jars creativecommon creativecompat creativeengineering creativeworldgen creativedevtools
+@sources feature_writeup/gear_tuning.md feature_writeup/curios_slots.md feature_writeup/creative_compat.md feature_writeup/blockrunner.md feature_writeup/recipes_metal.md feature_writeup/recipes_engineering.md feature_writeup/item_merges.md feature_writeup/structure_tuning.md
+@tier T2
+@from recipes/engineering #1
+@family server/data/tech
+@feature recipes_engineering
+> cdevtest makes minecraft:blast_furnace
+expect verb=makes id=quark:building/crafting/furnaces/deepslate_blast_furnace result=minecraft:blast_furnace\*1
+expect verb=makes id=quark:building/crafting/furnaces/blackstone_blast_furnace result=minecraft:blast_furnace\*1
+reject verb=makes id=minecraft:blast_furnace\b
+> cdevtest rdetail littlelogistics:steam_locomotive
+> cdevtest rdetail littlelogistics:tug max=200
+expect verb=rdetail id=littlelogistics:steam_locomotive serializer=\S+ result=\S+ ingredients=\S*minecraft:blast_furnace\b
+expect verb=rdetail id=littlelogistics:tug serializer=\S+ result=\S+ ingredients=\S*minecraft:blast_furnace\b
+> cdevtest uses nethersdelight:blackstone_blast_furnace
+look the `uses` lines of nethersdelight:blackstone_blast_furnace: the two Little Logistics recipes are listed, or not (then the TODO row and F1 disagree; report it, no FAIL)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-MG-68 | Prepared flesh block: registered under the pack's id, places and drops itself, 9 to 1 both ways, creosote and smoking recipes
+@group A
+@commands `reg`, `makes` and `rdetail` of the block's recipes; the block placed and broken with a hoe
+@pass `creativeengineering:prepared_flesh_block`: 9 prepared flesh -> 1 and back; creosote filling (Create) and bottling (IE) of Architect's Palette's rotten flesh block; smoking -> `leather_block`; placed it is that block, broken it drops itself (item_merges.md 5). Item half: SQ-JRFTL-01
+@fails misc_items.js registration, engineering/mob_resources.js
+@jars creativecommon creativecompat creativeengineering creativeworldgen creativedevtools
+@sources feature_writeup/gear_tuning.md feature_writeup/curios_slots.md feature_writeup/creative_compat.md feature_writeup/blockrunner.md feature_writeup/recipes_metal.md feature_writeup/recipes_engineering.md feature_writeup/item_merges.md feature_writeup/structure_tuning.md
+@tier T2
+@from merges/materials #3
+@family server/blocks/tech
+@feature item_merges
+> cdevtest makes creativeengineering:prepared_flesh_block
+expect verb=makes id=\S*9_prepared_flesh_to_1_prepared_flesh_block\S* result=creativeengineering:prepared_flesh_block\*1 serializer=minecraft:crafting_shapeless
+expect verb=makes id=\S+ result=creativeengineering:prepared_flesh_block\*1 serializer=create:filling
+> cdevtest rdetail prepared_flesh_block
+expect verb=rdetail id=\S+ serializer=\S+ result=jrftl:prepared_flesh\*9 ingredients=creativeengineering:prepared_flesh_block
+expect verb=rdetail id=\S+ serializer=immersiveengineering:bottling_machine
+expect verb=rdetail id=\S+ serializer=minecraft:smoking result=\S+ ingredients=creativeengineering:prepared_flesh_block
+> forceload add 240032 36000 240047 36015
+sleep 2
+> setblock 240040 -61 36008 minecraft:stone
+> cdevtest use 240040 -61 36008 held=creativeengineering:prepared_flesh_block face=up stand=240038,-60,36008
+> cdevtest state 240040 -60 36008
+expect verb=state pos=240040,-60,36008 state="?creativeengineering:prepared_flesh_block
+> cdevtest break 240040 -60 36008 held=minecraft:iron_hoe
+expect verb=break drops=creativeengineering:prepared_flesh_block:1\b
+> forceload remove 240032 36000 240047 36015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
+
+## SQ-SB-10 | Spawn box pools: evokers in large, large_tower and camp_meta, illusioners in large and large_tower
+@group A
+@commands the pools of the server's spawn_boxes.json; the boxes that use them; the boot lines of the spawn box loader
+@pass evoker in all three pools, illusioner in large and large_tower and not in camp_meta; the boxes meta_large, meta_tower_siege, meta_camps, strongholds, mansion, end_tower and large_towers use them; the loader boxes structures and skips no pool or entity type (structure_tuning.md 3.32, mobs/pillagers #3)
+@fails spawn_boxes.json; `StructureSpawnBoxes` (pool skipped)
+@jars creativecommon creativecompat creativeengineering creativeworldgen creativedevtools
+@sources feature_writeup/gear_tuning.md feature_writeup/curios_slots.md feature_writeup/creative_compat.md feature_writeup/blockrunner.md feature_writeup/recipes_metal.md feature_writeup/recipes_engineering.md feature_writeup/item_merges.md feature_writeup/structure_tuning.md
+@tier T2
+@from mobs/pillagers #3
+@family server/data/mobs
+@feature structure_tuning pillager_structures
+shell python3 -I -c "import json; d=json.load(open('kubejs/generation_scripts/worldgen/spawn_boxes.json')); P={k:{e['type'] for e in d['pools'][k]} for k in ('large','large_tower','camp_meta')}; B={b['id']:b['pool'] for b in d['boxes']}; print(P,B); assert all('minecraft:evoker' in v for v in P.values()); assert 'minecraft:illusioner' in P['large'] and 'minecraft:illusioner' in P['large_tower'] and 'minecraft:illusioner' not in P['camp_meta']; assert (B['meta_large'],B['meta_tower_siege'],B['meta_camps'],B['strongholds'],B['mansion'],B['end_tower'],B['large_towers'])==('large','large_tower','camp_meta','large','large','large_tower','large_tower')"
+bootexpect \[spawn-boxes\] [1-9]\d* structure\(s\) boxed
+bootreject \[spawn-boxes\] (pool (large|large_tower|camp_meta): no entity type|box \S+: no pool|could not read)
+
+## RC-15 | Cornmeal: every crusher gives it, tortillas and cornbread batter need it (dishes/ingredients #1)
+@family server/data/food
+@feature creative_delight
+@group A
+@commands rdetail of the milling, crushing and Immersive Engineering corn recipes, the batter and the raw tortilla; the corn flour tag
+@pass corn gives cornmeal in the millstone, the crushing wheels and the crusher (2); the batter takes 2 cornmeal, the raw tortilla cornmeal; no recipe washes corn into a tortilla; cornmeal is in `#forge:flour/corn` (dishes/ingredients #1)
+@fails CD corn recipes; the flour tag in CD tags.js
+@jars creativecommon creativedelight creativedevtools
+@sources feature_writeup/recipes_cooking.md
+@tier T2
+@reviewed 2026-12-23
+@from RC-15 (recipes_cooking.md), SQ-OF-04 of 2026-10-22
+> cdevtest rdetail creativedelight:createmilling/corn_cornmeal
+expect verb=rdetail id=creativedelight:createmilling/corn_cornmeal serializer=\S+ result=creativedelight:cornmeal\*1\S* ingredients=[^, ]+( |$)
+reject verb=rdetail id=creativedelight:createmilling/corn_cornmeal .*ingredients=\S*\bempty\b
+> cdevtest rdetail creativedelight:createcrushing/corn_cornmeal
+expect verb=rdetail id=creativedelight:createcrushing/corn_cornmeal serializer=\S+ result=creativedelight:cornmeal\*1\S* ingredients=[^, ]+( |$)
+reject verb=rdetail id=creativedelight:createcrushing/corn_cornmeal .*ingredients=\S*\bempty\b
+> cdevtest rdetail creativedelight:iecrushing/corn_cornmeal
+expect verb=rdetail id=creativedelight:iecrushing/corn_cornmeal serializer=\S+ result=creativedelight:cornmeal\*2\S* ingredients=
+reject verb=rdetail id=creativedelight:iecrushing/corn_cornmeal .*ingredients=\S*\bempty\b
+> cdevtest rdetail creativedelight:shapeless/cornbread_batter
+expect verb=rdetail id=creativedelight:shapeless/cornbread_batter serializer=\S+ result=corn_delight:cornbread_batter\*3\S* ingredients=creativedelight:cornmeal,creativedelight:cornmeal,[^, ]+,[^, ]+( |$)
+reject verb=rdetail id=creativedelight:shapeless/cornbread_batter .*ingredients=\S*\bempty\b
+> cdevtest rdetail creativedelight:createsplashing/cornmeal_tortilla_raw
+expect verb=rdetail id=creativedelight:createsplashing/cornmeal_tortilla_raw serializer=\S+ result=corn_delight:tortilla_raw\*1\S* ingredients=creativedelight:cornmeal( |$)
+reject verb=rdetail id=creativedelight:createsplashing/cornmeal_tortilla_raw .*ingredients=\S*\bempty\b
+> cdevtest rdetail creativedelight:shaped/tortilla_raw
+expect id=creativedelight:shaped/tortilla_raw .*result=corn_delight:tortilla_raw\*3 .*ingredients=\S*creativedelight:cornmeal
+> cdevtest makes corn_delight:tortilla_raw
+reject verb=makes id=(?!creativedelight:createsplashing/cornmeal_tortilla_raw)\S+ result=corn_delight:tortilla_raw\S* serializer=create:splashing
+> cdevtest tag item forge:flour/corn
+expect tag=forge:flour/corn n=[1-9].*creativedelight:cornmeal
+reject \[cdevtest\] .*done=0
+
+## RC-55 | Heatless vegetable soup, noodles, ratatouille and corn soup from cooked ingredients (dishes/meals #1)
+@family server/data/food
+@feature creative_delight
+@group A
+@commands rdetail and makes of the four dishes
+@pass each has one grid recipe from cooked ingredients whose id ends in manual_only, and no other shapeless one, so an unheated basin or crafter cannot make it (dishes/meals #1)
+@fails CD `kubejs/data/creativedelight/kubejs/` cooking.js, the "Meals" section
+@jars creativecommon creativedelight creativedevtools
+@sources feature_writeup/recipes_cooking.md
+@tier T2
+@reviewed 2026-12-23
+@from RC-55 (recipes_cooking.md), SQ-OF-07 of 2026-10-22
+> cdevtest rdetail creativedelight:shapeless/vegetable_soup_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/vegetable_soup_cooked_manual_only serializer=\S+ result=farmersdelight:vegetable_soup\*1\S* ingredients=farmersdelight:bone_broth,[^, ]+,[^, ]+,[^, ]+,[^, ]+,[^, ]+( |$)
+reject verb=rdetail id=creativedelight:shapeless/vegetable_soup_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes farmersdelight:vegetable_soup
+expect verb=makes item=farmersdelight:vegetable_soup n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=farmersdelight:vegetable_soup\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/vegetable_noodles_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/vegetable_noodles_cooked_manual_only serializer=\S+ result=farmersdelight:vegetable_noodles\*1\S* ingredients=[^, ]+,minecraft:brown_mushroom,[^, ]+,[^, ]+,[^, ]+,[^, ]+,minecraft:bowl( |$)
+reject verb=rdetail id=creativedelight:shapeless/vegetable_noodles_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes farmersdelight:vegetable_noodles
+expect verb=makes item=farmersdelight:vegetable_noodles n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=farmersdelight:vegetable_noodles\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/ratatouille_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/ratatouille_cooked_manual_only serializer=\S+ result=farmersdelight:ratatouille\*1\S* ingredients=farmersdelight:tomato_sauce,[^, ]+,[^, ]+,[^, ]+,[^, ]+( |$)
+reject verb=rdetail id=creativedelight:shapeless/ratatouille_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes farmersdelight:ratatouille
+expect verb=makes item=farmersdelight:ratatouille n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=farmersdelight:ratatouille\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/corn_soup_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/corn_soup_cooked_manual_only serializer=\S+ result=corn_delight:corn_soup\*1\S* ingredients=farmersdelight:bone_broth,[^, ]+,[^, ]+,[^, ]+,[^, ]+,[^, ]+( |$)
+reject verb=rdetail id=creativedelight:shapeless/corn_soup_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes corn_delight:corn_soup
+expect verb=makes item=corn_delight:corn_soup n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=corn_delight:corn_soup\*\S+ serializer=minecraft:crafting_shapeless( |$)
+reject \[cdevtest\] .*done=0
+
+## RC-56 | Per-meal changes: cooked inputs, tortilla wrap, egg dishes, fruit bowls (dishes/meals #2)
+@family server/data/food
+@feature creative_delight
+@group A
+@commands rdetail and makes of eight dishes
+@pass fried rice, baked cod stew, chicken soup and mushroom rice take cooked ingredients; the mutton wrap a tortilla (grid and assembly); scrambled eggs 3 eggs; the vegetable omelet pot fried eggs, its grid recipe the omelette; the fruit bowls their tags (dishes/meals #2; RC-56 to RC-59)
+@fails CD `kubejs/data/creativedelight/kubejs/` cooking.js, the "Meals" section
+@jars creativecommon creativedelight creativedevtools
+@sources feature_writeup/recipes_cooking.md
+@tier T2
+@reviewed 2026-12-23
+@from RC-56 to RC-59 (recipes_cooking.md), SQ-OF-07 of 2026-10-22
+> cdevtest rdetail creativedelight:shapeless/fried_rice_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/fried_rice_cooked_manual_only serializer=\S+ result=farmersdelight:fried_rice\*1\S* ingredients=farmersdelight:cooked_rice,[^, ]+,[^, ]+,[^, ]+,[^, ]+( |$)
+reject verb=rdetail id=creativedelight:shapeless/fried_rice_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes farmersdelight:fried_rice
+expect verb=makes item=farmersdelight:fried_rice n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=farmersdelight:fried_rice\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/baked_cod_stew_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/baked_cod_stew_cooked_manual_only serializer=\S+ result=farmersdelight:baked_cod_stew\*1\S* ingredients=farmersdelight:bone_broth,[^, ]+,[^, ]+,[^, ]+,farmersdelight:tomato_sauce( |$)
+reject verb=rdetail id=creativedelight:shapeless/baked_cod_stew_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes farmersdelight:baked_cod_stew
+expect verb=makes item=farmersdelight:baked_cod_stew n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=farmersdelight:baked_cod_stew\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/chicken_soup_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/chicken_soup_cooked_manual_only serializer=\S+ result=farmersdelight:chicken_soup\*1\S* ingredients=farmersdelight:bone_broth,[^, ]+,[^, ]+,[^, ]+,[^, ]+( |$)
+reject verb=rdetail id=creativedelight:shapeless/chicken_soup_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes farmersdelight:chicken_soup
+expect verb=makes item=farmersdelight:chicken_soup n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=farmersdelight:chicken_soup\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/mushroom_rice_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/mushroom_rice_cooked_manual_only serializer=\S+ result=farmersdelight:mushroom_rice\*1\S* ingredients=farmersdelight:cooked_rice,minecraft:brown_mushroom,minecraft:brown_mushroom,minecraft:red_mushroom,[^, ]+( |$)
+reject verb=rdetail id=creativedelight:shapeless/mushroom_rice_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes farmersdelight:mushroom_rice
+expect verb=makes item=farmersdelight:mushroom_rice n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=farmersdelight:mushroom_rice\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/mutton_wrap_manual_only
+expect verb=rdetail id=creativedelight:shapeless/mutton_wrap_manual_only serializer=\S+ result=farmersdelight:mutton_wrap\*1\S* ingredients=[^, ]+,[^, ]+,[^, ]+,[^, ]+( |$)
+reject verb=rdetail id=creativedelight:shapeless/mutton_wrap_manual_only .*ingredients=\S*\bempty\b
+> cdevtest rdetail creativedelight:createsequencedassembly/mutton_wrap_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/mutton_wrap_sequenced_assembly serializer=\S+ result=farmersdelight:mutton_wrap\*1\S* ingredients=
+reject verb=rdetail id=creativedelight:createsequencedassembly/mutton_wrap_sequenced_assembly .*ingredients=\S*\bempty\b
+> cdevtest rdetail creativedelight:shapeless/scrambled_eggs_manual_only
+expect verb=rdetail id=creativedelight:shapeless/scrambled_eggs_manual_only serializer=\S+ result=incubation:scrambled_eggs\*1\S* ingredients=[^, ]+,[^, ]+,[^, ]+,[^, ]+,minecraft:bowl( |$)
+reject verb=rdetail id=creativedelight:shapeless/scrambled_eggs_manual_only .*ingredients=\S*\bempty\b
+> cdevtest rdetail creativedelight:shapeless/vegetable_omelet_from_omelette_manual_only
+expect verb=rdetail id=creativedelight:shapeless/vegetable_omelet_from_omelette_manual_only serializer=\S+ result=brewinandchewin:vegetable_omelet\*1\S* ingredients=moredelight:omelette,moredelight:omelette,[^, ]+,[^, ]+,[^, ]+,minecraft:bowl( |$)
+reject verb=rdetail id=creativedelight:shapeless/vegetable_omelet_from_omelette_manual_only .*ingredients=\S*\bempty\b
+> cdevtest rdetail creativedelight:shapeless/bowl_of_exotic_fruits_manual_only
+expect verb=rdetail id=creativedelight:shapeless/bowl_of_exotic_fruits_manual_only serializer=\S+ result=quarkdelight:bowl_of_exotic_fruits\*1\S* ingredients=quark:ancient_fruit,[^, ]+,minecraft:chorus_fruit,minecraft:bowl( |$)
+reject verb=rdetail id=creativedelight:shapeless/bowl_of_exotic_fruits_manual_only .*ingredients=\S*\bempty\b
+> cdevtest rdetail creativedelight:shapeless/fruit_salad_manual_only
+expect verb=rdetail id=creativedelight:shapeless/fruit_salad_manual_only serializer=\S+ result=farmersdelight:fruit_salad\*1\S* ingredients=minecraft:apple,[^, ]+,[^, ]+,[^, ]+,[^, ]+,farmersdelight:pumpkin_slice,minecraft:bowl( |$)
+reject verb=rdetail id=creativedelight:shapeless/fruit_salad_manual_only .*ingredients=\S*\bempty\b
+> cdevtest rdetail creativedelight:createsequencedassembly/fruit_salad_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/fruit_salad_sequenced_assembly serializer=\S+ result=farmersdelight:fruit_salad\*2\S* ingredients=
+reject verb=rdetail id=creativedelight:createsequencedassembly/fruit_salad_sequenced_assembly .*ingredients=\S*\bempty\b
+> cdevtest rdetail brewinandchewin:cooking/vegetable_omelet
+expect id=brewinandchewin:cooking/vegetable_omelet .*result=brewinandchewin:vegetable_omelet\*1( |$)
+> cdevtest rdetail creativedelight:shapeless/mutton_wrap_manual_only
+reject id=creativedelight:shapeless/mutton_wrap_manual_only .*ingredients=\S*minecraft:bread
+reject \[cdevtest\] .*done=0
+
+## RC-60 | Ten burgers: one shaped grid recipe and one assembly each, no shapeless one (dishes/meals #2)
+@family server/data/food
+@feature creative_delight
+@group A
+@commands rdetail and makes of the ten burgers
+@pass each burger has its shaped manual_only recipe and its sequenced assembly, and nothing shapeless makes it (dishes/meals #2)
+@fails CD `kubejs/data/creativedelight/kubejs/` cooking.js, the "Meals" section
+@jars creativecommon creativedelight creativedevtools
+@sources feature_writeup/recipes_cooking.md
+@tier T2
+@reviewed 2026-12-23
+@from RC-60 (recipes_cooking.md), SQ-OF-07 of 2026-10-22
+> cdevtest rdetail creativedelight:shaped/bison_burger_manual_only
+expect verb=rdetail id=creativedelight:shaped/bison_burger_manual_only serializer=\S+ result=alexsdelight:bison_burger\*1\S* ingredients=[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*alexsdelight:bison_patty,?(?:empty,)*[^, ]+,?
+> cdevtest rdetail creativedelight:createsequencedassembly/bison_burger_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/bison_burger_sequenced_assembly serializer=\S+ result=alexsdelight:bison_burger\*1\S* ingredients=
+reject verb=rdetail id=creativedelight:createsequencedassembly/bison_burger_sequenced_assembly .*ingredients=\S*\bempty\b
+> cdevtest makes alexsdelight:bison_burger
+expect verb=makes item=alexsdelight:bison_burger n=[1-9]
+reject verb=makes id=\S+ result=alexsdelight:bison_burger\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shaped/cheese_burger_manual_only
+expect verb=rdetail id=creativedelight:shaped/cheese_burger_manual_only serializer=\S+ result=vintagedelight:cheese_burger\*1\S* ingredients=[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*vintagedelight:cheese_slice,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?
+> cdevtest rdetail creativedelight:createsequencedassembly/cheese_burger_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/cheese_burger_sequenced_assembly serializer=\S+ result=vintagedelight:cheese_burger\*1\S* ingredients=
+reject verb=rdetail id=creativedelight:createsequencedassembly/cheese_burger_sequenced_assembly .*ingredients=\S*\bempty\b
+> cdevtest makes vintagedelight:cheese_burger
+expect verb=makes item=vintagedelight:cheese_burger n=[1-9]
+reject verb=makes id=\S+ result=vintagedelight:cheese_burger\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shaped/cheeseburger_manual_only
+expect verb=rdetail id=creativedelight:shaped/cheeseburger_manual_only serializer=\S+ result=delightful:cheeseburger\*1\S* ingredients=[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?
+> cdevtest rdetail creativedelight:createsequencedassembly/cheeseburger_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/cheeseburger_sequenced_assembly serializer=\S+ result=delightful:cheeseburger\*1\S* ingredients=
+reject verb=rdetail id=creativedelight:createsequencedassembly/cheeseburger_sequenced_assembly .*ingredients=\S*\bempty\b
+> cdevtest makes delightful:cheeseburger
+expect verb=makes item=delightful:cheeseburger n=[1-9]
+reject verb=makes id=\S+ result=delightful:cheeseburger\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shaped/deluxe_burger_manual_only
+expect verb=rdetail id=creativedelight:shaped/deluxe_burger_manual_only serializer=\S+ result=vintagedelight:deluxe_burger\*1\S* ingredients=[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*farmersdelight:cooked_bacon,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*vintagedelight:cheese_slice,?(?:empty,)*[^, ]+,?
+> cdevtest rdetail creativedelight:createsequencedassembly/deluxe_burger_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/deluxe_burger_sequenced_assembly serializer=\S+ result=vintagedelight:deluxe_burger\*1\S* ingredients=
+reject verb=rdetail id=creativedelight:createsequencedassembly/deluxe_burger_sequenced_assembly .*ingredients=\S*\bempty\b
+> cdevtest makes vintagedelight:deluxe_burger
+expect verb=makes item=vintagedelight:deluxe_burger n=[1-9]
+reject verb=makes id=\S+ result=vintagedelight:deluxe_burger\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shaped/deluxe_cheeseburger_manual_only
+expect verb=rdetail id=creativedelight:shaped/deluxe_cheeseburger_manual_only serializer=\S+ result=delightful:deluxe_cheeseburger\*1\S* ingredients=[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*farmersdelight:cooked_bacon,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?
+> cdevtest rdetail creativedelight:createsequencedassembly/deluxe_cheeseburger_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/deluxe_cheeseburger_sequenced_assembly serializer=\S+ result=delightful:deluxe_cheeseburger\*1\S* ingredients=
+reject verb=rdetail id=creativedelight:createsequencedassembly/deluxe_cheeseburger_sequenced_assembly .*ingredients=\S*\bempty\b
+> cdevtest makes delightful:deluxe_cheeseburger
+expect verb=makes item=delightful:deluxe_cheeseburger n=[1-9]
+reject verb=makes id=\S+ result=delightful:deluxe_cheeseburger\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shaped/hamburger_manual_only
+expect verb=rdetail id=creativedelight:shaped/hamburger_manual_only serializer=\S+ result=farmersdelight:hamburger\*1\S* ingredients=[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?
+> cdevtest rdetail creativedelight:createsequencedassembly/hamburger_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/hamburger_sequenced_assembly serializer=\S+ result=farmersdelight:hamburger\*1\S* ingredients=
+reject verb=rdetail id=creativedelight:createsequencedassembly/hamburger_sequenced_assembly .*ingredients=\S*\bempty\b
+> cdevtest makes farmersdelight:hamburger
+expect verb=makes item=farmersdelight:hamburger n=[1-9]
+reject verb=makes id=\S+ result=farmersdelight:hamburger\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shaped/kangaroo_burger_manual_only
+expect verb=rdetail id=creativedelight:shaped/kangaroo_burger_manual_only serializer=\S+ result=alexsmobs:kangaroo_burger\*1\S* ingredients=[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?
+> cdevtest rdetail creativedelight:createsequencedassembly/kangaroo_burger_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/kangaroo_burger_sequenced_assembly serializer=\S+ result=alexsmobs:kangaroo_burger\*1\S* ingredients=
+reject verb=rdetail id=creativedelight:createsequencedassembly/kangaroo_burger_sequenced_assembly .*ingredients=\S*\bempty\b
+> cdevtest makes alexsmobs:kangaroo_burger
+expect verb=makes item=alexsmobs:kangaroo_burger n=[1-9]
+reject verb=makes id=\S+ result=alexsmobs:kangaroo_burger\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shaped/loaded_hamburger_manual_only
+expect verb=rdetail id=creativedelight:shaped/loaded_hamburger_manual_only serializer=\S+ result=moredelight:loaded_hamburger\*1\S* ingredients=[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*farmersdelight:cooked_bacon,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?
+> cdevtest rdetail creativedelight:createsequencedassembly/loaded_hamburger_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/loaded_hamburger_sequenced_assembly serializer=\S+ result=moredelight:loaded_hamburger\*1\S* ingredients=
+reject verb=rdetail id=creativedelight:createsequencedassembly/loaded_hamburger_sequenced_assembly .*ingredients=\S*\bempty\b
+> cdevtest makes moredelight:loaded_hamburger
+expect verb=makes item=moredelight:loaded_hamburger n=[1-9]
+reject verb=makes id=\S+ result=moredelight:loaded_hamburger\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shaped/simple_hamburger_manual_only
+expect verb=rdetail id=creativedelight:shaped/simple_hamburger_manual_only serializer=\S+ result=moredelight:simple_hamburger\*1\S* ingredients=[^, ]+,?(?:empty,)*[^, ]+,?
+> cdevtest rdetail creativedelight:createsequencedassembly/simple_hamburger_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/simple_hamburger_sequenced_assembly serializer=\S+ result=moredelight:simple_hamburger\*1\S* ingredients=
+reject verb=rdetail id=creativedelight:createsequencedassembly/simple_hamburger_sequenced_assembly .*ingredients=\S*\bempty\b
+> cdevtest makes moredelight:simple_hamburger
+expect verb=makes item=moredelight:simple_hamburger n=[1-9]
+reject verb=makes id=\S+ result=moredelight:simple_hamburger\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shaped/vegetarian_burger_manual_only
+expect verb=rdetail id=creativedelight:shaped/vegetarian_burger_manual_only serializer=\S+ result=veggiesdelight:vegetarian_burger\*1\S* ingredients=[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?
+> cdevtest rdetail creativedelight:createsequencedassembly/vegetarian_burger_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/vegetarian_burger_sequenced_assembly serializer=\S+ result=veggiesdelight:vegetarian_burger\*1\S* ingredients=
+reject verb=rdetail id=creativedelight:createsequencedassembly/vegetarian_burger_sequenced_assembly .*ingredients=\S*\bempty\b
+> cdevtest makes veggiesdelight:vegetarian_burger
+expect verb=makes item=veggiesdelight:vegetarian_burger n=[1-9]
+reject verb=makes id=\S+ result=veggiesdelight:vegetarian_burger\*\S+ serializer=minecraft:crafting_shapeless( |$)
+reject \[cdevtest\] .*done=0
+
+## RC-63 | Assemblies for six meals; shepherd's pie takes a cheese wedge; three meals are shaped only (dishes/meals #3)
+@family server/data/food
+@feature creative_delight
+@group A
+@commands rdetail of the six assemblies and the four grid recipes; makes of the shaped-only meals
+@pass six assemblies, the horror lasagna one gives 2; the shepherd's pie grid recipe lists a cheese wedge and no milk; the crispy skewer, crawling sandwich and steak and potatoes have no shapeless recipe (dishes/meals #3; RC-62 to RC-64)
+@fails CD `kubejs/data/creativedelight/kubejs/` cooking.js, the "Meals" section
+@jars creativecommon creativedelight creativedevtools
+@sources feature_writeup/recipes_cooking.md
+@tier T2
+@reviewed 2026-12-23
+@from RC-62 to RC-64 (recipes_cooking.md), SQ-OF-08 of 2026-10-22
+> cdevtest rdetail creativedelight:createsequencedassembly/shepherds_pie_block_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/shepherds_pie_block_sequenced_assembly serializer=\S+ result=farmersdelight:shepherds_pie_block\*1\S* ingredients=
+reject verb=rdetail id=creativedelight:createsequencedassembly/shepherds_pie_block_sequenced_assembly .*ingredients=\S*\bempty\b
+> cdevtest rdetail creativedelight:createsequencedassembly/horror_lasagna_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/horror_lasagna_sequenced_assembly serializer=\S+ result=brewinandchewin:horror_lasagna\*2\S* ingredients=
+reject verb=rdetail id=creativedelight:createsequencedassembly/horror_lasagna_sequenced_assembly .*ingredients=\S*\bempty\b
+> cdevtest rdetail creativedelight:createsequencedassembly/stuffed_potato_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/stuffed_potato_sequenced_assembly serializer=\S+ result=farmersdelight:stuffed_potato\*1\S* ingredients=
+reject verb=rdetail id=creativedelight:createsequencedassembly/stuffed_potato_sequenced_assembly .*ingredients=\S*\bempty\b
+> cdevtest rdetail creativedelight:createsequencedassembly/crispy_skewer_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/crispy_skewer_sequenced_assembly serializer=\S+ result=endersdelight:crispy_skewer\*1\S* ingredients=
+reject verb=rdetail id=creativedelight:createsequencedassembly/crispy_skewer_sequenced_assembly .*ingredients=\S*\bempty\b
+> cdevtest rdetail creativedelight:createsequencedassembly/crawling_sandwich_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/crawling_sandwich_sequenced_assembly serializer=\S+ result=endersdelight:crawling_sandwich\*1\S* ingredients=
+reject verb=rdetail id=creativedelight:createsequencedassembly/crawling_sandwich_sequenced_assembly .*ingredients=\S*\bempty\b
+> cdevtest rdetail creativedelight:createsequencedassembly/steak_and_potatoes_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/steak_and_potatoes_sequenced_assembly serializer=\S+ result=farmersdelight:steak_and_potatoes\*1\S* ingredients=
+reject verb=rdetail id=creativedelight:createsequencedassembly/steak_and_potatoes_sequenced_assembly .*ingredients=\S*\bempty\b
+> cdevtest rdetail creativedelight:shapeless/shepherds_pie_manual_only
+expect verb=rdetail id=creativedelight:shapeless/shepherds_pie_manual_only serializer=\S+ result=farmersdelight:shepherds_pie_block\*1\S* ingredients=[^, ]+,[^, ]+,[^, ]+,[^, ]+,[^, ]+,[^, ]+,[^, ]+,[^, ]+,minecraft:bowl( |$)
+reject verb=rdetail id=creativedelight:shapeless/shepherds_pie_manual_only .*ingredients=\S*\bempty\b
+expect id=creativedelight:shapeless/shepherds_pie_manual_only .*ingredients=\S*cheese
+reject id=creativedelight:shapeless/shepherds_pie_manual_only .*ingredients=\S*(milk_bucket|milk_bottle)
+> cdevtest rdetail creativedelight:shaped/crispy_skewer_from_cooked_manual_only
+expect verb=rdetail id=creativedelight:shaped/crispy_skewer_from_cooked_manual_only serializer=\S+ result=endersdelight:crispy_skewer\*1\S* ingredients=endersdelight:mite_crust,?(?:empty,)*minecraft:chorus_fruit,?(?:empty,)*minecraft:popped_chorus_fruit,?(?:empty,)*minecraft:stick,?
+> cdevtest rdetail creativedelight:shaped/crawling_sandwich_manual_only
+expect verb=rdetail id=creativedelight:shaped/crawling_sandwich_manual_only serializer=\S+ result=endersdelight:crawling_sandwich\*1\S* ingredients=[^, ]+,?(?:empty,)*endersdelight:mite_crust,?(?:empty,)*minecraft:chorus_fruit,?(?:empty,)*[^, ]+,?
+> cdevtest rdetail creativedelight:shaped/steak_and_potatoes_manual_only
+expect verb=rdetail id=creativedelight:shaped/steak_and_potatoes_manual_only serializer=\S+ result=farmersdelight:steak_and_potatoes\*1\S* ingredients=farmersdelight:cooked_rice,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*[^, ]+,?(?:empty,)*minecraft:bowl,?
+> cdevtest makes endersdelight:crispy_skewer
+expect verb=makes item=endersdelight:crispy_skewer n=[1-9]
+reject verb=makes id=\S+ result=endersdelight:crispy_skewer\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest makes endersdelight:crawling_sandwich
+expect verb=makes item=endersdelight:crawling_sandwich n=[1-9]
+reject verb=makes id=\S+ result=endersdelight:crawling_sandwich\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest makes farmersdelight:steak_and_potatoes
+expect verb=makes item=farmersdelight:steak_and_potatoes n=[1-9]
+reject verb=makes id=\S+ result=farmersdelight:steak_and_potatoes\*\S+ serializer=minecraft:crafting_shapeless( |$)
+reject \[cdevtest\] .*done=0
+
+## RC-66 | Eight pot meals from cooked ingredients in the grid; squid ink pasta by heated mixing (dishes/meals #4)
+@family server/data/food
+@feature creative_delight
+@group A
+@commands rdetail and makes of the eight meals; the mixing recipe with its fluids
+@pass each has a manual_only grid recipe and no other shapeless one; squid ink pasta mixes 2 pasta, a raw fish, 2 bowls, 250 mB ink and 250 mB tomato sauce into 2 (dishes/meals #4; RC-66, RC-67)
+@fails CD `kubejs/data/creativedelight/kubejs/` cooking.js, the "Meals" section
+@jars creativecommon creativedelight creativedevtools
+@sources feature_writeup/recipes_cooking.md
+@tier T2
+@reviewed 2026-12-23
+@from RC-66, RC-67 (recipes_cooking.md), SQ-OF-09 of 2026-10-22
+> cdevtest rdetail creativedelight:shapeless/chorus_stew_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/chorus_stew_cooked_manual_only serializer=\S+ result=endersdelight:chorus_stew\*1\S* ingredients=minecraft:popped_chorus_fruit,minecraft:popped_chorus_fruit,minecraft:chorus_flower,endersdelight:shulker_bowl( |$)
+reject verb=rdetail id=creativedelight:shapeless/chorus_stew_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes endersdelight:chorus_stew
+expect verb=makes item=endersdelight:chorus_stew n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=endersdelight:chorus_stew\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/endermite_stew_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/endermite_stew_cooked_manual_only serializer=\S+ result=endersdelight:endermite_stew\*1\S* ingredients=[^, ]+,endersdelight:mite_crust,endersdelight:mite_crust,endersdelight:shulker_bowl( |$)
+reject verb=rdetail id=creativedelight:shapeless/endermite_stew_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes endersdelight:endermite_stew
+expect verb=makes item=endersdelight:endermite_stew n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=endersdelight:endermite_stew\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/crab_pasta_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/crab_pasta_cooked_manual_only serializer=\S+ result=quarkdelight:crab_pasta\*1\S* ingredients=quark:cooked_crab_leg,quark:cooked_crab_leg,[^, ]+,[^, ]+,minecraft:bowl( |$)
+reject verb=rdetail id=creativedelight:shapeless/crab_pasta_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes quarkdelight:crab_pasta
+expect verb=makes item=quarkdelight:crab_pasta n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=quarkdelight:crab_pasta\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/pumpkin_soup_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/pumpkin_soup_cooked_manual_only serializer=\S+ result=farmersdelight:pumpkin_soup\*1\S* ingredients=farmersdelight:bone_broth,farmersdelight:pumpkin_slice,farmersdelight:pumpkin_slice,[^, ]+,[^, ]+,[^, ]+( |$)
+reject verb=rdetail id=creativedelight:shapeless/pumpkin_soup_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes farmersdelight:pumpkin_soup
+expect verb=makes item=farmersdelight:pumpkin_soup n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=farmersdelight:pumpkin_soup\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/pasta_with_meatballs_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/pasta_with_meatballs_cooked_manual_only serializer=\S+ result=farmersdelight:pasta_with_meatballs\*1\S* ingredients=[^, ]+,[^, ]+,[^, ]+,farmersdelight:tomato_sauce( |$)
+reject verb=rdetail id=creativedelight:shapeless/pasta_with_meatballs_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes farmersdelight:pasta_with_meatballs
+expect verb=makes item=farmersdelight:pasta_with_meatballs n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=farmersdelight:pasta_with_meatballs\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/dumplings_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/dumplings_cooked_manual_only serializer=\S+ result=farmersdelight:dumplings\*1\S* ingredients=[^, ]+,[^, ]+,[^, ]+,[^, ]+( |$)
+reject verb=rdetail id=creativedelight:shapeless/dumplings_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes farmersdelight:dumplings
+expect verb=makes item=farmersdelight:dumplings n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=farmersdelight:dumplings\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/cavern_explorer_stew_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/cavern_explorer_stew_cooked_manual_only serializer=\S+ result=quarkdelight:cavern_explorer_stew\*1\S* ingredients=farmersdelight:bone_broth,quark:glow_shroom,quark:glow_shroom,minecraft:glow_ink_sac,[^, ]+( |$)
+reject verb=rdetail id=creativedelight:shapeless/cavern_explorer_stew_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes quarkdelight:cavern_explorer_stew
+expect verb=makes item=quarkdelight:cavern_explorer_stew n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=quarkdelight:cavern_explorer_stew\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/squid_ink_pasta_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/squid_ink_pasta_cooked_manual_only serializer=\S+ result=farmersdelight:squid_ink_pasta\*1\S* ingredients=[^, ]+,[^, ]+,farmersdelight:tomato_sauce,minecraft:ink_sac,minecraft:ink_sac( |$)
+reject verb=rdetail id=creativedelight:shapeless/squid_ink_pasta_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes farmersdelight:squid_ink_pasta
+expect verb=makes item=farmersdelight:squid_ink_pasta n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=farmersdelight:squid_ink_pasta\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:createmixing/squid_ink_pasta_mixing
+expect verb=rdetail id=creativedelight:createmixing/squid_ink_pasta_mixing serializer=\S+ result=farmersdelight:squid_ink_pasta\*2\S* ingredients=[^, ]+,[^, ]+,[^, ]+,minecraft:bowl,minecraft:bowl( |$)
+reject verb=rdetail id=creativedelight:createmixing/squid_ink_pasta_mixing .*ingredients=\S*\bempty\b
+expect id=creativedelight:createmixing/squid_ink_pasta_mixing part=fluids value=\S*ink\S*@250mB
+expect id=creativedelight:createmixing/squid_ink_pasta_mixing part=fluids value=\S*tomato\S*@250mB
+reject \[cdevtest\] .*done=0
+
+## RC-68 | Dog food from cooked meat in the grid, from any raw meat in the pot (dishes/meals #8)
+@family server/data/food
+@feature creative_delight
+@group A
+@commands rdetail and makes of the dog food
+@pass grid: rotten flesh, bone meal, 2 cooked meat, cooked rice, manual_only and the only shapeless one; pot: any raw meat (dishes/meals #8)
+@fails CD `kubejs/data/creativedelight/kubejs/` cooking.js, the "Meals" section
+@jars creativecommon creativedelight creativedevtools
+@sources feature_writeup/recipes_cooking.md
+@tier T2
+@reviewed 2026-12-23
+@from RC-68 (recipes_cooking.md), SQ-OF-11 of 2026-10-22
+> cdevtest rdetail creativedelight:shapeless/dog_food_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/dog_food_cooked_manual_only serializer=\S+ result=farmersdelight:dog_food\*1\S* ingredients=minecraft:rotten_flesh,minecraft:bone_meal,[^, ]+,[^, ]+,farmersdelight:cooked_rice( |$)
+reject verb=rdetail id=creativedelight:shapeless/dog_food_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes farmersdelight:dog_food
+expect verb=makes item=farmersdelight:dog_food n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=farmersdelight:dog_food\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail farmersdelight:cooking/dog_food
+expect verb=rdetail id=farmersdelight:cooking/dog_food serializer=\S+ result=farmersdelight:dog_food\*1\S* ingredients=minecraft:rotten_flesh,minecraft:bone_meal,[^, ]+,[^, ]+( |$)
+reject verb=rdetail id=farmersdelight:cooking/dog_food .*ingredients=\S*\bempty\b
+reject \[cdevtest\] .*done=0
+
+## RC-69 | Fish and Chips from any raw fish in cooking oil; the tempuras and PneumaticCraft's fries stay gone (dishes/meals #7)
+@family server/data/food
+@feature creative_delight
+@group A
+@commands rdetail of the pot recipe; makes of the removed items
+@pass the pot recipe takes cooking oil, a raw fish and 2 potato slices; nothing makes the salmon tempuras or PneumaticCraft chips, removed by merges/dishes #1 and #11 after dishes/meals #7 was written
+@fails CD startup `pneumaticcraft/item_merges.js`, `pneumatic_items.js`
+@jars creativecommon creativedelight creativedevtools
+@sources feature_writeup/recipes_cooking.md
+@tier T2
+@reviewed 2026-12-23
+@from RC-69 (recipes_cooking.md), SQ-OF-10 of 2026-10-22
+> cdevtest rdetail creativedelight:farmersdelightcooking/fish_and_chips
+expect verb=rdetail id=creativedelight:farmersdelightcooking/fish_and_chips serializer=\S+ result=veggiesdelight:fish_and_chips\*1\S* ingredients=[^, ]+,[^, ]+,[^, ]+,[^, ]+( |$)
+reject verb=rdetail id=creativedelight:farmersdelightcooking/fish_and_chips .*ingredients=\S*\bempty\b
+> cdevtest makes pneumaticcraft:chips
+reject verb=makes id=\S+ result=pneumaticcraft:chips\*
+> cdevtest makes pneumaticcraft:salmon_tempura
+reject verb=makes id=\S+ result=pneumaticcraft:salmon_tempura\*
+> cdevtest makes pneumaticcraft:raw_salmon_tempura
+reject verb=makes id=\S+ result=pneumaticcraft:raw_salmon_tempura\*
+> cdevtest makes pneumaticcraft:cod_n_chips
+reject verb=makes id=\S+ result=pneumaticcraft:cod_n_chips\*
+reject \[cdevtest\] .*done=0
+
+## RC-75 | Bone broth grid routes for six soups, heatless routes for seven pastas (dishes/ingredients #4)
+@family server/data/food
+@feature creative_delight
+@group A
+@commands rdetail and makes of the thirteen dishes
+@pass six soups take bone broth and cooked ingredients; seven pasta and noodle dishes have a heatless route; every id ends in manual_only and no other shapeless recipe makes them (dishes/ingredients #4)
+@fails CD `kubejs/data/creativedelight/kubejs/` cooking.js, the "Meals" section
+@jars creativecommon creativedelight creativedevtools
+@sources feature_writeup/recipes_cooking.md
+@tier T2
+@reviewed 2026-12-23
+@from RC-75 (recipes_cooking.md), SQ-IN-01 of 2026-10-22
+> cdevtest rdetail creativedelight:shapeless/acacia_blossom_soup_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/acacia_blossom_soup_cooked_manual_only serializer=\S+ result=alexsdelight:acacia_blossom_soup\*1\S* ingredients=farmersdelight:bone_broth,[^, ]+,[^, ]+,alexsmobs:acacia_blossom,alexsmobs:acacia_blossom( |$)
+reject verb=rdetail id=creativedelight:shapeless/acacia_blossom_soup_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes alexsdelight:acacia_blossom_soup
+expect verb=makes item=alexsdelight:acacia_blossom_soup n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=alexsdelight:acacia_blossom_soup\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/carrot_soup_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/carrot_soup_cooked_manual_only serializer=\S+ result=moredelight:carrot_soup\*1\S* ingredients=farmersdelight:bone_broth,[^, ]+,[^, ]+,[^, ]+,[^, ]+( |$)
+reject verb=rdetail id=creativedelight:shapeless/carrot_soup_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes moredelight:carrot_soup
+expect verb=makes item=moredelight:carrot_soup n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=moredelight:carrot_soup\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/creamy_onion_soup_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/creamy_onion_soup_cooked_manual_only serializer=\S+ result=brewinandchewin:creamy_onion_soup\*1\S* ingredients=farmersdelight:bone_broth,[^, ]+,[^, ]+,[^, ]+,[^, ]+,[^, ]+( |$)
+reject verb=rdetail id=creativedelight:shapeless/creamy_onion_soup_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes brewinandchewin:creamy_onion_soup
+expect verb=makes item=brewinandchewin:creamy_onion_soup n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=brewinandchewin:creamy_onion_soup\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/fig_chicken_stew_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/fig_chicken_stew_cooked_manual_only serializer=\S+ result=fruitsdelight:fig_chicken_stew\*1\S* ingredients=farmersdelight:bone_broth,[^, ]+,[^, ]+,[^, ]+,[^, ]+( |$)
+reject verb=rdetail id=creativedelight:shapeless/fig_chicken_stew_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes fruitsdelight:fig_chicken_stew
+expect verb=makes item=fruitsdelight:fig_chicken_stew n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=fruitsdelight:fig_chicken_stew\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/kangaroo_stew_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/kangaroo_stew_cooked_manual_only serializer=\S+ result=alexsdelight:kangaroo_stew\*1\S* ingredients=farmersdelight:bone_broth,[^, ]+,[^, ]+,[^, ]+,[^, ]+( |$)
+reject verb=rdetail id=creativedelight:shapeless/kangaroo_stew_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes alexsdelight:kangaroo_stew
+expect verb=makes item=alexsdelight:kangaroo_stew n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=alexsdelight:kangaroo_stew\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/miso_with_bamboo_sprouts_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/miso_with_bamboo_sprouts_cooked_manual_only serializer=\S+ result=quarkdelight:miso_with_bamboo_sprouts\*1\S* ingredients=farmersdelight:bone_broth,quark:stripped_bamboo_block,[^, ]+,[^, ]+,quark:moss_paste,minecraft:dried_kelp,minecraft:dried_kelp( |$)
+reject verb=rdetail id=creativedelight:shapeless/miso_with_bamboo_sprouts_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes quarkdelight:miso_with_bamboo_sprouts
+expect verb=makes item=quarkdelight:miso_with_bamboo_sprouts n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=quarkdelight:miso_with_bamboo_sprouts\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/bell_pepper_pasta_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/bell_pepper_pasta_cooked_manual_only serializer=\S+ result=rusticdelight:bell_pepper_pasta\*1\S* ingredients=[^, ]+,[^, ]+,[^, ]+,[^, ]+,[^, ]+,minecraft:bowl( |$)
+reject verb=rdetail id=creativedelight:shapeless/bell_pepper_pasta_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes rusticdelight:bell_pepper_pasta
+expect verb=makes item=rusticdelight:bell_pepper_pasta n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=rusticdelight:bell_pepper_pasta\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/cheesy_pasta_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/cheesy_pasta_cooked_manual_only serializer=\S+ result=brewinandchewin:cheesy_pasta\*1\S* ingredients=brewinandchewin:flaxen_cheese_wedge,[^, ]+,farmersdelight:tomato_sauce,[^, ]+,[^, ]+( |$)
+reject verb=rdetail id=creativedelight:shapeless/cheesy_pasta_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes brewinandchewin:cheesy_pasta
+expect verb=makes item=brewinandchewin:cheesy_pasta n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=brewinandchewin:cheesy_pasta\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/creamy_pasta_with_chicken_cuts_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/creamy_pasta_with_chicken_cuts_cooked_manual_only serializer=\S+ result=moredelight:creamy_pasta_with_chicken_cuts\*1\S* ingredients=[^, ]+,[^, ]+,farmersdelight:cooked_chicken_cuts,farmersdelight:cooked_chicken_cuts,[^, ]+,minecraft:bowl( |$)
+reject verb=rdetail id=creativedelight:shapeless/creamy_pasta_with_chicken_cuts_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes moredelight:creamy_pasta_with_chicken_cuts
+expect verb=makes item=moredelight:creamy_pasta_with_chicken_cuts n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=moredelight:creamy_pasta_with_chicken_cuts\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/creamy_pasta_with_ham_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/creamy_pasta_with_ham_cooked_manual_only serializer=\S+ result=moredelight:creamy_pasta_with_ham\*1\S* ingredients=[^, ]+,[^, ]+,farmersdelight:smoked_ham,[^, ]+,[^, ]+,minecraft:bowl( |$)
+reject verb=rdetail id=creativedelight:shapeless/creamy_pasta_with_ham_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes moredelight:creamy_pasta_with_ham
+expect verb=makes item=moredelight:creamy_pasta_with_ham n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=moredelight:creamy_pasta_with_ham\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/kangaroo_pasta_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/kangaroo_pasta_cooked_manual_only serializer=\S+ result=alexsdelight:kangaroo_pasta\*1\S* ingredients=[^, ]+,[^, ]+,[^, ]+,farmersdelight:tomato_sauce( |$)
+reject verb=rdetail id=creativedelight:shapeless/kangaroo_pasta_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes alexsdelight:kangaroo_pasta
+expect verb=makes item=alexsdelight:kangaroo_pasta n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=alexsdelight:kangaroo_pasta\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/lobster_pasta_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/lobster_pasta_cooked_manual_only serializer=\S+ result=alexsdelight:lobster_pasta\*1\S* ingredients=alexsmobs:cooked_lobster_tail,alexsmobs:cooked_lobster_tail,[^, ]+,farmersdelight:tomato_sauce( |$)
+reject verb=rdetail id=creativedelight:shapeless/lobster_pasta_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes alexsdelight:lobster_pasta
+expect verb=makes item=alexsdelight:lobster_pasta n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=alexsdelight:lobster_pasta\*\S+ serializer=minecraft:crafting_shapeless( |$)
+> cdevtest rdetail creativedelight:shapeless/duck_noodles_cooked_manual_only
+expect verb=rdetail id=creativedelight:shapeless/duck_noodles_cooked_manual_only serializer=\S+ result=abnormals_delight:duck_noodles\*1\S* ingredients=[^, ]+,[^, ]+,[^, ]+,[^, ]+,[^, ]+,minecraft:bowl( |$)
+reject verb=rdetail id=creativedelight:shapeless/duck_noodles_cooked_manual_only .*ingredients=\S*\bempty\b
+> cdevtest makes abnormals_delight:duck_noodles
+expect verb=makes item=abnormals_delight:duck_noodles n=[1-9]
+reject verb=makes id=(?!\S*manual_only)\S+ result=abnormals_delight:duck_noodles\*\S+ serializer=minecraft:crafting_shapeless( |$)
+reject \[cdevtest\] .*done=0
+
+## RC-76 | Ice cubes: 4 by hammer, 3 in the crusher; ice foods take ice or cubes (dishes/ingredients #5)
+@family server/data/food
+@feature creative_delight
+@group A
+@commands rdetail of the hammer, crusher and board recipes; the ice cube tag; an ice cream and the melon popsicle
+@pass hammer (board or grid) gives 4, the Immersive Engineering crusher 3; Neapolitan's own pickaxe cutting recipe is gone; `#forge:ice_cubes` holds ice and ice cubes (dishes/ingredients #5)
+@fails CD neapolitan recipes; the ice cube tag
+@jars creativecommon creativedelight creativedevtools
+@sources feature_writeup/recipes_cooking.md
+@tier T2
+@reviewed 2026-12-23
+@from RC-76 (recipes_cooking.md), SQ-IN-02 of 2026-10-22
+> cdevtest rdetail creativedelight:farmersdelightcutting/ice_cubes_hammering
+expect verb=rdetail id=creativedelight:farmersdelightcutting/ice_cubes_hammering serializer=\S+ result=neapolitan:ice_cubes\*4\S* ingredients=minecraft:ice( |$)
+reject verb=rdetail id=creativedelight:farmersdelightcutting/ice_cubes_hammering .*ingredients=\S*\bempty\b
+> cdevtest rdetail creativedelight:shapeless/ice_cubes_hammering
+expect verb=rdetail id=creativedelight:shapeless/ice_cubes_hammering serializer=\S+ result=neapolitan:ice_cubes\*4\S* ingredients=immersiveengineering:hammer,minecraft:ice( |$)
+reject verb=rdetail id=creativedelight:shapeless/ice_cubes_hammering .*ingredients=\S*\bempty\b
+> cdevtest rdetail creativedelight:iecrushing/ice_cubes
+expect verb=rdetail id=creativedelight:iecrushing/ice_cubes serializer=\S+ result=neapolitan:ice_cubes\*3\S* ingredients=
+reject verb=rdetail id=creativedelight:iecrushing/ice_cubes .*ingredients=\S*\bempty\b
+> cdevtest makes neapolitan:ice_cubes
+reject verb=makes id=(?!creativedelight:farmersdelightcutting/ice_cubes_hammering)\S+ result=neapolitan:ice_cubes\S* serializer=farmersdelight:cutting
+> cdevtest tag item forge:ice_cubes
+expect tag=forge:ice_cubes n=[2-9].*minecraft:ice(,| |$)
+expect tag=forge:ice_cubes .*neapolitan:ice_cubes
+reject \[cdevtest\] .*done=0
+
+## SQ-AL-21 | Brewin' leftovers: compost values, BlockRunner wood tier of the heating cask and ice crate, Canned Kimchi
+@family server/data/food
+@group A
+@commands `/dumpcompost`; `tagsof` the two blocks and the coaster; the two Canned Kimchi recipes; `food` of the can
+@pass kimchi and pickled pickles 0.5, quiche and slice 0.85; both blocks in `blockrunner:surface/wood`, the coaster in no surface tier; Canned Kimchi takes Vintage Delight kimchi and the empty can and gives no effects (alcohol.md 10.16)
+@fails compost.json rows of brewinandchewin; surface_tags.js; creativedelight cans.js canned_kimchi (Brewin's kimchi in place of Vintage's)
+@jars creativebrewing creativedelight creativecommon creativedevtools
+@sources feature_writeup/alcohol.md feature_writeup/alcohol_part_b.md feature_writeup/composting.md feature_writeup/rustic_delight.md feature_writeup/hostile_delight.md feature_writeup/ends_delight.md
+@tier T2
+@from alcohol/brewinport #4
+@feature alcohol
+> dumpcompost
+waitlog Dumped compost table 300
+shell python3 -I $INST/tools/scratch_query/dumpq.py compost brewinandchewin:kimchi=0.5 brewinandchewin:pickled_pickles=0.5 brewinandchewin:quiche=0.85 brewinandchewin:quiche_slice=0.85
+> cdevtest tagsof brewinandchewin:heating_cask
+> cdevtest tagsof brewinandchewin:ice_crate
+> cdevtest tagsof brewinandchewin:coaster
+> cdevtest rdetail creativedelight:shapeless/canned_kimchi
+> cdevtest food creativedelight:canned_kimchi
+expect verb=tagsof id=brewinandchewin:heating_cask block_tags=\S*blockrunner:surface/wood\b
+expect verb=tagsof id=brewinandchewin:ice_crate block_tags=\S*blockrunner:surface/wood\b
+reject verb=tagsof id=brewinandchewin:coaster .*blockrunner:surface/
+expect verb=rdetail id=creativedelight:shapeless/canned_kimchi serializer=\S+ result=creativedelight:canned_kimchi\*1 ingredients=canned_goods:empty_can(,vintagedelight:kimchi){6}$
+reject verb=rdetail id=creativedelight:shapeless/canned_kimchi\S* .*brewinandchewin:kimchi
+expect verb=food item=creativedelight:canned_kimchi\S* food=true .*effects=-$
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-VB-64 | Vinery decisions D4, D5, D7, D9, D12 as built: wine effects, balance numbers, Foundation bundled, no hanging signs, bamboo racks
+@group A
+@commands config and jar reads; `reg` of the ids; `makes` of the three bamboo racks; a bot drinks a Red Wine and a Praetorian Wine and its effects are read
+@pass D4: Red Wine gives Slow Falling and Praetorian Glowing; D5: 6000 / 100 / 25 / 600 / 800 in `[blocks]`; D7: `doapi` content works with no separate Foundation or doapi jar in mods/; D9: no `vinery:*hanging_sign`; D12: three bamboo racks, each with a recipe from Quark's bamboo planks (the bamboo lattice of D12 went with the wood lattices, alcohol.md 10.10). D8 was reversed on 2026-10-20 and is VB-98
+@fails `[wine] effects` in vinery-common.toml; the Foundation subset in the vinery member; ObjectRegistry; recipes/bamboo_wine_rack_*.json
+@jars creativebrewing creativedelight creativecommon creativedevtools
+@sources feature_writeup/alcohol_part_b.md
+@tier T2
+@from alcohol/vineryport #2
+@family server/player/food
+pace 0.5
+shell ls mods | grep -iE '^(letsdo-)?(doapi|foundation|let.s.do)' && exit 1 || echo "no separate doapi or foundation jar"
+shell for kv in "totalFermentationTime = 6000" "maxFluidLevel = 100" "maxFluidIncrease = 25" "applePressMashingTime = 600" "applePressFermentationTime = 800"; do grep -qE "^\s*$kv\s*$" config/vinery-common.toml || { echo "missing: $kv"; exit 1; }; done
+> cdevtest reg item ^vinery:.*hanging_sign$
+expect verb=reg kind=item regex=\S+ n=0\b
+> cdevtest reg item ^vinery:bamboo_wine_rack_(big|mid|small)$
+expect verb=reg kind=item regex=\S+ n=3\b
+> cdevtest rdetail vinery:bamboo_wine_rack
+count verb=rdetail id=vinery:bamboo_wine_rack_(big|mid|small) serializer=\S+ result=vinery:bamboo_wine_rack_(big|mid|small)\*\d+ ingredients=\S*quark:bamboo_planks == 3
+> forceload add 240000 36000 240015 36015
+sleep 2
+> pbot spawn vb64 240008.5 -60 36008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to vb64 30
+sleep 2
+> clear vb64
+> effect clear vb64
+> item replace entity vb64 weapon.mainhand with vinery:red_wine
+> pbot eat vb64 main
+sleep 4
+> cdevtest player vb64
+expect verb=player name=vb64 effects=\S*minecraft:slow_falling
+> effect clear vb64
+> item replace entity vb64 weapon.mainhand with vinery:praetorian_wine
+> pbot eat vb64 main
+sleep 4
+> cdevtest player vb64
+expect verb=player name=vb64 effects=\S*minecraft:glowing
+> pbot remove vb64
+> forceload remove 240000 36000 240015 36015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found)
+
+## VB-68 | Removed duplicate Vinery blocks and old wine racks are out of the registry; the kept ones are in (also VB-71, registry half)
+@family server/data/food
+@feature alcohol
+@group A
+@commands `reg item` and `reg block` over the removed ids, the lattices, the racks and the kept list
+@pass n=0 for crates, barrel, stove, wood fired oven, kitchen sink, `cherry_chair` / `_table` / `_big_table` / `_shelf`, every wood lattice and `wine_rack_1/2/3/5`; the 10 bags, cherry barrel, cabinet, drawer, the 1.3.10 chair, table, big table, shelf, grapevine lattice and the three cherry racks are there
+@fails the REMOVED / KEEPERS lists of the vinery member (alcohol.md 10.10, 10.11). The "Cherry" names (VB-69) and the rack window (VB-72) need a client: CQ-VB-46
+@jars creativebrewing creativedelight creativecommon creativedevtools
+@sources feature_writeup/alcohol.md feature_writeup/alcohol_part_b.md
+@tier T2
+@from VB-68 VB-71
+> cdevtest reg item ^vinery:(\w+_crate|barrel|stove|wood_fired_oven|kitchen_sink|cherry_(chair|table|big_table|shelf)|wine_rack_\d)$
+expect verb=reg kind=item regex=\S+ n=0\b
+> cdevtest reg block ^vinery:(\w+_crate|barrel|stove|wood_fired_oven|kitchen_sink|cherry_(chair|table|big_table|shelf)|wine_rack_\d)$
+expect verb=reg kind=block regex=\S+ n=0\b
+> cdevtest reg item ^vinery:\w+_lattice$
+expect verb=reg kind=item regex=\^vinery:\S+_lattice\$ n=1\b
+expect verb=reg kind=item id=vinery:grapevine_lattice\b
+> cdevtest reg item ^vinery:\w+_bag$
+expect verb=reg kind=item regex=\^vinery:\S+_bag\$ n=10\b
+> cdevtest reg item ^vinery:(cherry_(barrel|cabinet|drawer)|chair|table|big_table|shelf|cherry_wine_rack_(big|mid|small))$
+expect verb=reg kind=item regex=\S+ n=10\b
+bootreject (?i)ERROR.*vinery:(\w+_crate|kitchen_sink|wood_fired_oven|wine_rack_\d)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-FCB-11 | Pack jam pot recipes: 4 fruit, 1 sugar, 1 lemon slice -> 1 jar; every jam and jelly pot recipe cooks 400 ticks
+@family server/data/food
+@feature alcohol
+@group A
+@commands `rdetail` of the 5 jams of dishes/jams #2, of the other pack jams and of Fruits Delight's 22 jellies
+@pass red and green grape, cherry, salmonberry and raspberry: four of the fruit, sugar, `fruitsdelight:lemon_slice`, 1 jar (dishes/jams #5, #7); `getCookTime=400` on the 9 pack jams, the pepper jam and the 22 jellies (dishes/jams #10)
+@fails vintagedelight/jams.js (fruit count, time); the Fruits Delight cooking time override
+@jars creativebrewing creativedelight creativecommon creativedevtools
+@sources feature_writeup/fruits_delight.md
+@tier T2
+@from dishes/jams #2 dishes/jams #10
+> cdevtest rdetail creativedelight:farmersdelightcooking/red_grape_jam_jar
+> cdevtest rdetail creativedelight:farmersdelightcooking/green_grape_jam_jar
+> cdevtest rdetail creativedelight:farmersdelightcooking/cherry_jam_jar
+> cdevtest rdetail creativedelight:farmersdelightcooking/salmonberry_jam_jar
+> cdevtest rdetail creativedelight:farmersdelightcooking/raspberry_jam_jar
+count verb=rdetail id=creativedelight:farmersdelightcooking/(red_grape|green_grape|cherry|salmonberry|raspberry)_jam_jar serializer=farmersdelight:cooking result=vintagedelight:\w+_jam_jar\*1 ingredients=([^, ]+)(,\2){3},[^, ]*sugar[^, ]*,fruitsdelight:lemon_slice$ == 5
+> cdevtest rdetail creativedelight:farmersdelightcooking/ancient_fruit_jam_jar
+> cdevtest rdetail creativedelight:farmersdelightcooking/banana_jam_jar
+> cdevtest rdetail creativedelight:farmersdelightcooking/mulberry_jam_jar
+> cdevtest rdetail creativedelight:farmersdelightcooking/strawberry_jam_jar
+> cdevtest rdetail vintagedelight:cooking/pepper_jam_jar
+count verb=rdetail id=(creativedelight:farmersdelightcooking|vintagedelight:cooking)/\w+_jam_jar part=numbers value="[^"]*getCookTime=400\b == 10
+> cdevtest rdetail _jelly max=400
+count verb=rdetail id=farmersdelight:cooking/\w+_jelly serializer=farmersdelight:cooking == 22
+count verb=rdetail id=farmersdelight:cooking/\w+_jelly part=numbers value="[^"]*getCookTime=400\b == 22
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-HH-1618 | Hops Salad is a shapeless bowl salad: food type salad, 6 / 0.6
+@family server/data/food
+@group A
+@commands `makes`, `tagsof` and `food` of Hops Salad
+@pass one shapeless recipe with a bowl; tag `creativedelight:food_type/salad`; nutrition 6, modifier 0.6
+@fails `F.saladCraft` of the hops salad, food_types.json
+@jars creativebrewing creativedelight creativecommon creativedevtools
+@sources feature_writeup/hearth_and_harvest.md
+@tier T2
+@from dishes/meals #65
+@feature hearth_and_harvest
+> cdevtest rdetail shapeless/hops_salad
+> cdevtest tagsof hearthandharvest:hops_salad
+> cdevtest food hearthandharvest:hops_salad
+expect verb=rdetail id=\S+hops_salad\S* serializer=minecraft:crafting_shapeless result=hearthandharvest:hops_salad\*1 ingredients=hearthandharvest:hops,\S*minecraft:bowl
+expect verb=tagsof id=hearthandharvest:hops_salad .*creativedelight:food_type/salad\b
+expect verb=food item=hearthandharvest:hops_salad\S* food=true nutrition=6 modifier=0\.6\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## PH-16 | Clean boot log: no script error, missing dict key, broken texture source or failed mixin; the bell pepper table is rewritten
+@group A
+@commands the boot log only
+@pass `Done (`; `[crop-drops] rewrote 1 of 1 crop tables` (PH-26); none of the script fault lines; every line that names a mixin fault printed for the LOOK
+@fails the script or mixin the line names; CD rusticdelight/crop_drops.js member switch (PH-26)
+@jars creativebrewing creativedelight creativecommon creativedevtools
+@sources feature_writeup/creative_common.md
+@tier T2
+@from PH-16 PH-26 tooling/conventions #9
+@family server/data/pack
+@feature pack_tooling
+bootexpect Done \(
+bootexpect \[crop-drops\] rewrote 1 of 1 crop tables
+bootreject (Error occurred while handling event|\[time\] vinery|BlockEntityLegacyIdMixin|Mixin apply (for mod \S+ )?failed|InvalidMixinException|InvalidInjectionException)
+shell grep -nE 'Mixin apply|mixin.*(ERROR|FATAL)|(ERROR|FATAL).*[Mm]ixin|is undefined|\[CE potions\]|is broken' logs/latest.log | cut -c1-240 | head -30; true
+shell awk '/\[item_dict\] Missing/{f=1;next} f&&/^\[/{f=0} f' logs/latest.log | head -60
+look the printed lines: no mixin of an own mod failed, no `is undefined` of an own script, no `[CE potions]` fault. The dict list below may only name absent optional mods' ids (log_warnings.md K2, S17: known noise)
+
+## SQ-WC-06 | Season Skylands wild crop tags: each season Skylands gets exactly its list of the ruling, no other crop names one
+@group A
+@commands the biome tag `creativedelight:wild_crops/<key>` of every wild crop rule; the shell line collects the keys that hold each season Skylands
+@pass spring adzuki, cabbage, cherry, onion, strawberry; summer banana, bell pepper, mango, melon, mini melon, peach, rice; autumn apple, wild hops, grape, oats, potato; winter fig, sweet berries, blueberry, taiga grape, rooted dirt (plan_dated_fixes.md DF20, DF28; cocoa in summer and pumpkin in autumn come from Terralith's own features, so a `cocoa` rule tag may also name summer). The caves' and the ground's rules under the islands are other biomes
+@fails kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json `add` lists; the `sky_season` exclusion of the tag script
+@jars creativebrewing creativedelight creativecommon creativedevtools
+@sources feature_writeup/plan_dated_fixes.md
+@tier T2
+@from wild-crops #16
+@family server/data/farming
+@feature creative_worldgen
+pace 0.1
+> cdevtest tag biome creativedelight:wild_crops/cabbage
+> cdevtest tag biome creativedelight:wild_crops/beetroot
+> cdevtest tag biome creativedelight:wild_crops/turnip
+> cdevtest tag biome creativedelight:wild_crops/carrot
+> cdevtest tag biome creativedelight:wild_crops/onion
+> cdevtest tag biome creativedelight:wild_crops/broccoli
+> cdevtest tag biome creativedelight:wild_crops/cauliflower
+> cdevtest tag biome creativedelight:wild_crops/garlic
+> cdevtest tag biome creativedelight:wild_crops/oats
+> cdevtest tag biome creativedelight:wild_crops/peanuts
+> cdevtest tag biome creativedelight:wild_crops/cucumbers
+> cdevtest tag biome creativedelight:wild_crops/sweet_berries
+> cdevtest tag biome creativedelight:wild_crops/pumpkin
+> cdevtest tag biome creativedelight:wild_crops/melon
+> cdevtest tag biome creativedelight:wild_crops/mini_melon
+> cdevtest tag biome creativedelight:wild_crops/cocoa
+> cdevtest tag biome creativedelight:wild_crops/vanilla
+> cdevtest tag biome creativedelight:wild_crops/potato
+> cdevtest tag biome creativedelight:wild_crops/salmonberry
+> cdevtest tag biome creativedelight:wild_crops/raspberry
+> cdevtest tag biome creativedelight:wild_crops/wild_hops
+> cdevtest tag biome creativedelight:wild_crops/blueberry
+> cdevtest tag biome creativedelight:wild_crops/sugar_cane
+> cdevtest tag biome creativedelight:wild_crops/tomato
+> cdevtest tag biome creativedelight:wild_crops/cotton
+> cdevtest tag biome creativedelight:wild_crops/sweet_potato
+> cdevtest tag biome creativedelight:wild_crops/zucchini
+> cdevtest tag biome creativedelight:wild_crops/cantaloupe
+> cdevtest tag biome creativedelight:wild_crops/corn
+> cdevtest tag biome creativedelight:wild_crops/rice
+> cdevtest tag biome creativedelight:wild_crops/bell_pepper
+> cdevtest tag biome creativedelight:wild_crops/giant_bell_pepper
+> cdevtest tag biome creativedelight:wild_crops/coffee
+> cdevtest tag biome creativedelight:wild_crops/tea
+> cdevtest tag biome creativedelight:wild_crops/flax
+> cdevtest tag biome creativedelight:wild_crops/strawberry
+> cdevtest tag biome creativedelight:wild_crops/adzuki
+> cdevtest tag biome creativedelight:wild_crops/mint
+> cdevtest tag biome creativedelight:wild_crops/banana
+> cdevtest tag biome creativedelight:wild_crops/banana_sparse
+> cdevtest tag biome creativedelight:wild_crops/lemon
+> cdevtest tag biome creativedelight:wild_crops/cranberry
+> cdevtest tag biome creativedelight:wild_crops/pineapple
+> cdevtest tag biome creativedelight:wild_crops/hamimelon
+> cdevtest tag biome creativedelight:wild_crops/lychee
+> cdevtest tag biome creativedelight:wild_crops/mango
+> cdevtest tag biome creativedelight:wild_crops/peach
+> cdevtest tag biome creativedelight:wild_crops/orange
+> cdevtest tag biome creativedelight:wild_crops/kiwi
+> cdevtest tag biome creativedelight:wild_crops/bayberry
+> cdevtest tag biome creativedelight:wild_crops/mangosteen
+> cdevtest tag biome creativedelight:wild_crops/durian
+> cdevtest tag biome creativedelight:wild_crops/pear
+> cdevtest tag biome creativedelight:wild_crops/apple
+> cdevtest tag biome creativedelight:wild_crops/grape
+> cdevtest tag biome creativedelight:wild_crops/grape_savanna
+> cdevtest tag biome creativedelight:wild_crops/grape_taiga
+> cdevtest tag biome creativedelight:wild_crops/grape_jungle
+> cdevtest tag biome creativedelight:wild_crops/cherry
+> cdevtest tag biome creativedelight:wild_crops/rubber
+> cdevtest tag biome creativedelight:wild_crops/fig
+> cdevtest tag biome creativedelight:wild_crops/sea_grape
+> cdevtest tag biome creativedelight:wild_crops/hawberry
+> cdevtest tag biome creativedelight:wild_crops/persimmon
+> cdevtest tag biome creativedelight:wild_crops/rooted_dirt
+pace 1
+shell python3 -I -c "import re; T=dict(re.findall(r'verb=tag kind=biome tag=creativedelight:wild_crops/(\w+) n=\d+ ids=(\S+)',open('logs/latest.log',errors='replace').read())); E={'spring':'adzuki cabbage cherry onion strawberry','summer':'banana_sparse bell_pepper mango melon mini_melon peach rice','autumn':'apple wild_hops grape oats potato','winter':'fig sweet_berries blueberry grape_taiga rooted_dirt'}; G={s:{k for k,v in T.items() if 'terralith:skylands_'+s in v.split(',')}-{'cocoa'} for s in E}; D={s:(sorted(set(E[s].split())-G[s]),sorted(G[s]-set(E[s].split()))) for s in E}; print(len(T),'tags read; missing, extra per season:',D); raise SystemExit(1 if len(T)<40 or any(a or b for a,b in D.values()) else 0)"
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-EDL-31 | The three End's Delight dishes take any cookable fungus
+@family server/data/food
+@group A
+@commands the tag, then `rdetail` of Assorted Salad, Roasted Dragon Steak and Dragon Leg with Sauce
+@pass `creativedelight:cookable_fungi` = crimson, warped, inky cap, morel, truffle; each recipe has one ingredient that lists the members of that tag (ends_delight.md 5.1), none keeps crimson fungus alone
+@fails ends_delight/recipes.js replaceInput; the tag script
+@jars creativebrewing creativedelight creativecommon creativedevtools
+@sources feature_writeup/ends_delight.md
+@tier T2
+@from largecontent/mod-additions #15
+@feature ends_delight
+> cdevtest tag item creativedelight:cookable_fungi
+> cdevtest rdetail ends_delight:food/assorted_salad
+> cdevtest rdetail ends_delight:food/roasted_dragon_steak
+> cdevtest rdetail ends_delight:food/dragon_leg_with_sauce_block
+expect verb=tag kind=item tag=creativedelight:cookable_fungi n=5 ids=\S*fungidelight:inky_cap_mushroom,fungidelight:morel_mushroom,fungidelight:truffle,minecraft:crimson_fungus,minecraft:warped_fungus
+count verb=rdetail id=ends_delight:food/(assorted_salad|roasted_dragon_steak|dragon_leg_with_sauce_block) serializer=\S+ result=\S+ ingredients=\S*(fungidelight:\w+|minecraft:(crimson|warped)_fungus)/ == 3
+> cdevtest uses minecraft:warped_fungus
+> cdevtest uses fungidelight:truffle
+count verb=uses id=ends_delight:food/(assorted_salad|roasted_dragon_steak|dragon_leg_with_sauce_block) alone=false == 6
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-HTD-47 | Rotten Ham and Cooked Rotten Ham: rotten meat tag and food type hazard, out of the meat tags
+@family server/data/food
+@group A
+@commands `tagsof` both hams; the tag `forge:rotten_meat`
+@pass `forge:rotten_meat` = rotten flesh and both hams; both hams `creativedelight:food_type/hazard`; neither in a raw or cooked meat tag (hostile_delight.md, TODO row text)
+@fails hostiledelight/tags.js, food_types.json
+@jars creativebrewing creativedelight creativecommon creativedevtools
+@sources feature_writeup/hostile_delight.md
+@tier T2
+@from largecontent/mod-additions #47
+@feature hostile_delight
+> cdevtest tagsof hostiledelight:rottenham
+> cdevtest tagsof hostiledelight:cookedrottenham
+> cdevtest tag item forge:rotten_meat
+expect verb=tagsof id=hostiledelight:rottenham .*creativedelight:food_type/hazard\b\S*,forge:rotten_meat\b
+expect verb=tagsof id=hostiledelight:cookedrottenham .*creativedelight:food_type/hazard\b\S*,forge:rotten_meat\b
+reject verb=tagsof id=hostiledelight:(cooked)?rottenham .*((raw|cooked)[_/]meat|food_type/(raw|cooked|meat))
+expect verb=tag kind=item tag=forge:rotten_meat n=3 ids=hostiledelight:cookedrottenham,hostiledelight:rottenham,minecraft:rotten_flesh
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-CDM-06 | The five fishing net tables load and roll; the net tags are filled
+@group A
+@commands `lootroll` 200 times each of kelp, sea_grass, coral, junk, ocean_treasure; the coral block tag; boot log for parse errors
+@pass every table gives items; `creativedelight:fishing_net/coral` is not empty; no parse error names fishing_net. The in-world nets are DA-09 and DA-11 (PASS r1213b5, r1213b2)
+@fails kubejs/data/creativedelight/loot_tables/gameplay/fishing_net; oceanic_delight/fishing_net_tags.js
+@jars creativebrewing creativedelight creativecommon creativedevtools
+@sources feature_writeup/ocean_delight.md
+@tier T2
+@from creativedelight/members #6
+@family server/data/loot
+@feature ocean_delight
+> cdevtest lootroll creativedelight:gameplay/fishing_net/kelp 200
+> cdevtest lootroll creativedelight:gameplay/fishing_net/sea_grass 200
+> cdevtest lootroll creativedelight:gameplay/fishing_net/coral 200
+> cdevtest lootroll creativedelight:gameplay/fishing_net/junk 200
+> cdevtest lootroll creativedelight:gameplay/fishing_net/ocean_treasure 200
+count verb=lootroll table=creativedelight:gameplay/fishing_net/(kelp|sea_grass|coral|junk|ocean_treasure) rolls=200 empty=\d+ items=\w+: == 5
+> cdevtest tag block creativedelight:fishing_net/coral
+> cdevtest tag block creativedelight:fishing_net/kelp
+> cdevtest tag block creativedelight:fishing_net/sea_grass
+count verb=tag kind=block tag=creativedelight:fishing_net/(coral|kelp|sea_grass) n=[1-9]\d* == 3
+bootreject (?i)(couldn.t parse|failed to (load|parse)).*fishing_net
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-RD-34 | Pepper seed loot: dark seeds in the two ancient city tables, pale seeds in the sky village and cloud balloon tables
+@group A
+@commands `lootroll` 2000 times each: ancient_city, ancient_city_ice_box, the 11 sky village house chests, the cloud balloon; a jungle temple as the control
+@pass dark pepper seeds (loose or as the bag) in both ancient city tables, pale seeds in all 12 sky tables, each in about 3 % of rolls (20 to 110 of 2000); none in the jungle temple (rustic_delight.md 5.4)
+@fails rusticdelight/loot.js (table ids, share 0.03); Creative Loot's rule engine did not run the callback
+@jars creativebrewing creativedelight creativecommon creativedevtools
+@sources feature_writeup/rustic_delight.md
+@tier T2
+@from creativedelight/members #14
+@odds 0.03 2000
+@family server/data/loot
+@feature rustic_delight
+> cdevtest lootroll minecraft:chests/ancient_city 2000
+> cdevtest lootroll minecraft:chests/ancient_city_ice_box 2000
+count verb=lootroll table=minecraft:chests/ancient_city(_ice_box)? rolls=2000 .*rusticdelight:dark_bell_pepper_seeds\w*: == 2
+> cdevtest lootroll skyvillages:chests/sky_village_armorer 2000
+> cdevtest lootroll skyvillages:chests/sky_village_butcher 2000
+> cdevtest lootroll skyvillages:chests/sky_village_cartographer 2000
+> cdevtest lootroll skyvillages:chests/sky_village_fisher 2000
+> cdevtest lootroll skyvillages:chests/sky_village_fletcher 2000
+> cdevtest lootroll skyvillages:chests/sky_village_mason 2000
+> cdevtest lootroll skyvillages:chests/sky_village_normal_house 2000
+> cdevtest lootroll skyvillages:chests/sky_village_shepherd 2000
+> cdevtest lootroll skyvillages:chests/sky_village_temple 2000
+> cdevtest lootroll skyvillages:chests/sky_village_toolsmith 2000
+> cdevtest lootroll skyvillages:chests/sky_village_weaponsmith 2000
+> cdevtest lootroll cloudstorage:chests/loot_balloon 2000
+count verb=lootroll table=(skyvillages:chests/sky_village_\w+|cloudstorage:chests/loot_balloon) rolls=2000 .*rusticdelight:pale_bell_pepper_seeds\w*: == 12
+> cdevtest lootroll minecraft:chests/jungle_temple 2000
+reject verb=lootroll table=minecraft:chests/jungle_temple .*(pale|dark)_bell_pepper_seeds
+look the seed counts per table: 20 to 110 in 2000 rolls (share 0.03, one seed; a bag counts as its seeds)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command)
+
+## SQ-IP-22 | Item physics: a spawn egg (technical family) sinks in water and burns in fire and lava
+@family server/entities/gameplay
+@feature item_physics
+@group A
+@commands zombie spawn eggs summoned over the water, the lava and the fire
+@pass IP-01: the water egg rests at the pool bottom; the lava and fire eggs are gone after 8 s
+@fails technical family missing from the default (sink, burn) or ItemPhysic burn rules
+@jars creativecompat
+@sources feature_writeup/item_physics.md
+@tier T2
+@reviewed 2026-12-04
+@from IP-01
+pace 0.3
+> forceload add 11638 10998 11660 11004
+sleep 2
+> fill 11639 -64 10999 11658 -58 11003 minecraft:stone
+> fill 11640 -63 11000 11657 -58 11002 minecraft:air
+> fill 11640 -63 11000 11642 -61 11002 minecraft:water
+> fill 11646 -63 11000 11648 -61 11002 minecraft:lava
+> setblock 11653 -63 11001 minecraft:netherrack
+> setblock 11653 -62 11001 minecraft:fire
+> setblock 11656 -63 11001 minecraft:campfire[lit=true]
+sleep 1
+> summon minecraft:item 11641.5 -60 11001.5 {Tags:["ip1w"],PickupDelay:32767,Item:{id:"minecraft:zombie_spawn_egg",Count:1b}}
+> summon minecraft:item 11647.5 -60 11001.5 {Tags:["ip1l"],PickupDelay:32767,Item:{id:"minecraft:zombie_spawn_egg",Count:1b}}
+> summon minecraft:item 11653.5 -61.9 11001.5 {Tags:["ip1f"],PickupDelay:32767,Item:{id:"minecraft:zombie_spawn_egg",Count:1b}}
+sleep 8
+> execute if entity @e[tag=ip1w,x=11640,y=-64,z=11000,dx=2,dy=1.6,dz=2] run say S1IP IP01SANK
+expect \] S1IP IP01SANK$
+> execute if entity @e[tag=ip1l] run say S1IP IP01LAVA
+reject \] S1IP IP01LAVA$
+> execute if entity @e[tag=ip1f] run say S1IP IP01FIRE
+reject \] S1IP IP01FIRE$
+> kill @e[type=minecraft:item,x=11639,y=-64,z=10999,dx=20,dy=8,dz=4]
+
+## SQ-IP-23 | Item physics: fireproof iron survives a campfire, not lava; netherrack, diamond and netherite survive lava
+@family server/entities/gameplay
+@feature item_physics
+@group A
+@commands an iron block item on a lit campfire and one in lava; netherrack, a diamond and a netherite ingot in lava
+@pass IP-04: the campfire iron block is still there after 10 s, the lava one is gone; IP-05: the three lava items are still there
+@fails the fireproof and lavaproof physics tags (metal family fireproof, lavaproof family)
+@jars creativecompat
+@sources feature_writeup/item_physics.md
+@tier T2
+@reviewed 2026-12-04
+@from IP-04 IP-05
+pace 0.3
+> forceload add 11638 11006 11660 11012
+sleep 2
+> fill 11639 -64 11007 11658 -58 11011 minecraft:stone
+> fill 11640 -63 11008 11657 -58 11010 minecraft:air
+> fill 11640 -63 11008 11642 -61 11010 minecraft:water
+> fill 11646 -63 11008 11648 -61 11010 minecraft:lava
+> setblock 11653 -63 11009 minecraft:netherrack
+> setblock 11653 -62 11009 minecraft:fire
+> setblock 11656 -63 11009 minecraft:campfire[lit=true]
+sleep 1
+> summon minecraft:item 11656.5 -62 11009.5 {Tags:["ip4c"],PickupDelay:32767,Item:{id:"minecraft:iron_block",Count:1b}}
+> summon minecraft:item 11647.5 -60 11009.5 {Tags:["ip4l"],PickupDelay:32767,Item:{id:"minecraft:iron_block",Count:1b}}
+> summon minecraft:item 11646.5 -60 11008.5 {Tags:["ip5n"],PickupDelay:32767,Item:{id:"minecraft:netherrack",Count:1b}}
+> summon minecraft:item 11647.5 -60 11010.5 {Tags:["ip5d"],PickupDelay:32767,Item:{id:"minecraft:diamond",Count:1b}}
+> summon minecraft:item 11648.5 -60 11009.5 {Tags:["ip5i"],PickupDelay:32767,Item:{id:"minecraft:netherite_ingot",Count:1b}}
+sleep 10
+> execute if entity @e[tag=ip4c] run say S1IP IP04CAMPFIRE
+expect \] S1IP IP04CAMPFIRE$
+> execute if entity @e[tag=ip4l] run say S1IP IP04LAVA
+reject \] S1IP IP04LAVA$
+> execute if entity @e[tag=ip5n] run say S1IP IP05NETHERRACK
+expect \] S1IP IP05NETHERRACK$
+> execute if entity @e[tag=ip5d] run say S1IP IP05DIAMOND
+expect \] S1IP IP05DIAMOND$
+> execute if entity @e[tag=ip5i] run say S1IP IP05NETHERITE
+expect \] S1IP IP05NETHERITE$
+> kill @e[type=minecraft:item,x=11639,y=-64,z=11007,dx=20,dy=8,dz=4]
+
+## SQ-IP-24 | Item physics: an item in both floats and sinks sinks
+@family server/entities/gameplay
+@feature item_physics
+@group A
+@commands a datapack tag adds oak planks to `#creativeatmosphere:physics/sinks` (they are in floats), `/reload`, planks dropped in water; the tag file removed and `/reload`
+@pass IP-03: `cdevtest tagsof` lists both tags; the planks rest at the pool bottom
+@fails the sinks-beats-floats order in the Compat ItemPhysic mixin
+@jars creativecompat
+@sources feature_writeup/item_physics.md
+@tier T2
+@reviewed 2026-12-04
+@from IP-03
+pace 0.3
+> forceload add 11638 11014 11660 11020
+sleep 2
+> fill 11639 -64 11015 11658 -58 11019 minecraft:stone
+> fill 11640 -63 11016 11657 -58 11018 minecraft:air
+> fill 11640 -63 11016 11642 -61 11018 minecraft:water
+> fill 11646 -63 11016 11648 -61 11018 minecraft:lava
+> setblock 11653 -63 11017 minecraft:netherrack
+> setblock 11653 -62 11017 minecraft:fire
+> setblock 11656 -63 11017 minecraft:campfire[lit=true]
+sleep 1
+shell mkdir -p kubejs/data/creativeatmosphere/tags/items/physics && printf '%s\n' '{"replace": false, "values": ["minecraft:oak_planks"]}' > kubejs/data/creativeatmosphere/tags/items/physics/sinks.json
+> reload
+sleep 20
+> cdevtest tagsof minecraft:oak_planks
+expect verb=tagsof id=minecraft:oak_planks .*creativeatmosphere:physics/floats
+expect verb=tagsof id=minecraft:oak_planks .*creativeatmosphere:physics/sinks
+> summon minecraft:item 11641.5 -60 11017.5 {Tags:["ip3"],PickupDelay:32767,Item:{id:"minecraft:oak_planks",Count:1b}}
+sleep 8
+> execute if entity @e[tag=ip3,x=11640,y=-64,z=11016,dx=2,dy=1.6,dz=2] run say S1IP IP03SANK
+expect \] S1IP IP03SANK$
+shell rm -f kubejs/data/creativeatmosphere/tags/items/physics/sinks.json
+> reload
+sleep 20
+> kill @e[type=minecraft:item,x=11639,y=-64,z=11015,dx=20,dy=8,dz=4]
+
+## SQ-IP-25 | Item physics: dropping oak planks from the wood family on /reload makes them sink
+@family server/entities/gameplay
+@feature item_physics
+@group A
+@commands the scratch copy of `physics/family/wood.json` without oak planks, `/reload`, planks dropped in water; file restored and `/reload`
+@pass IP-12: `tagsof` no longer lists physics/floats for oak planks; the planks rest at the pool bottom
+@fails the KubeJS physics tag fill not reading the family tags on /reload
+@jars creativecompat
+@sources feature_writeup/item_physics.md
+@tier T2
+@reviewed 2026-12-04
+@from IP-12
+pace 0.3
+> forceload add 11638 11022 11660 11028
+sleep 2
+> fill 11639 -64 11023 11658 -58 11027 minecraft:stone
+> fill 11640 -63 11024 11657 -58 11026 minecraft:air
+> fill 11640 -63 11024 11642 -61 11026 minecraft:water
+> fill 11646 -63 11024 11648 -61 11026 minecraft:lava
+> setblock 11653 -63 11025 minecraft:netherrack
+> setblock 11653 -62 11025 minecraft:fire
+> setblock 11656 -63 11025 minecraft:campfire[lit=true]
+sleep 1
+shell cp kubejs/data/creativeatmosphere/tags/items/physics/family/wood.json s1_ip12_wood.bak && python3 -I -c "import json; p='kubejs/data/creativeatmosphere/tags/items/physics/family/wood.json'; d=json.load(open(p)); d['values']=[v for v in d['values'] if v!='minecraft:oak_planks']; json.dump(d,open(p,'w'))"
+> reload
+sleep 20
+> cdevtest tagsof minecraft:oak_planks
+reject verb=tagsof id=minecraft:oak_planks .*creativeatmosphere:physics/floats
+> summon minecraft:item 11641.5 -60 11025.5 {Tags:["ip12"],PickupDelay:32767,Item:{id:"minecraft:oak_planks",Count:1b}}
+sleep 8
+> execute if entity @e[tag=ip12,x=11640,y=-64,z=11024,dx=2,dy=1.6,dz=2] run say S1IP IP12SANK
+expect \] S1IP IP12SANK$
+shell mv s1_ip12_wood.bak kubejs/data/creativeatmosphere/tags/items/physics/family/wood.json
+> reload
+sleep 20
+> kill @e[type=minecraft:item,x=11639,y=-64,z=11023,dx=20,dy=8,dz=4]
+
+## SQ-IP-26 | Item physics: burning TNT items hurt a player on Peaceful
+@group A
+@commands `difficulty peaceful`; a vulnerable bot 2 blocks from the lava; a TNT item dropped into the lava
+@pass IP-11: the bot's health is below 20 after the blast
+@fails the item explosion scaling (vanilla Peaceful explosions do no player damage; the pack's item blast should)
+@jars creativecompat
+@sources feature_writeup/item_physics.md
+@tier T2
+@reviewed 2026-12-04
+@from IP-11
+@family server/player/gameplay
+pace 0.3
+> forceload add 11638 11030 11660 11036
+sleep 2
+> fill 11639 -64 11031 11658 -58 11035 minecraft:stone
+> fill 11640 -63 11032 11657 -58 11034 minecraft:air
+> fill 11640 -63 11032 11642 -61 11034 minecraft:water
+> fill 11646 -63 11032 11648 -61 11034 minecraft:lava
+> setblock 11653 -63 11033 minecraft:netherrack
+> setblock 11653 -62 11033 minecraft:fire
+> setblock 11656 -63 11033 minecraft:campfire[lit=true]
+sleep 1
+> difficulty peaceful
+> gamerule naturalRegeneration false
+> pbot spawn ip11 11650.5 -60 11033.5 minecraft:overworld survival
+sleep 5
+> clear ip11
+> effect clear ip11
+> pbot vulnerable ip11 on
+> pbot pickup ip11 off
+> summon minecraft:item 11648.5 -60 11033.5 {Tags:["ip11"],PickupDelay:32767,Item:{id:"minecraft:tnt",Count:1b}}
+sleep 8
+> cdevtest player ip11
+expect verb=player name=ip11 .*health=(1\d|[0-9])(\.\d+)? max=
+> difficulty normal
+> gamerule naturalRegeneration true
+> pbot remove ip11
+> kill @e[type=minecraft:item,x=11639,y=-64,z=11031,dx=20,dy=8,dz=4]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command)

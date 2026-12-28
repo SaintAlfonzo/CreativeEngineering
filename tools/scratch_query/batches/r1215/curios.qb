@@ -1,0 +1,402 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1215 (2026-12-15): Curios and inventory screens (plan_curios_inventory.md), client rows for CS-01 to CS-22
+# and CMP-57 to CMP-66. Capture-driver client on the default flat capture world.
+# Curios menu: 0-45 as the inventory menu (5-8 armor, 9-35 main, 36-44 hotbar, 45 offhand), then by slot priority:
+# 46 head, 47 eyes, 48 mouth, 49 necklace, 50 back, 51 body, 52 calendar, 53 wallet, 54 bracelet, 55 hands, 56-57 ring,
+# 58 belt; without a sash 59 feet, 60-62 charm, 63 compass; with one 59 quiver, 60 spyglass, 61 feet, 62-66 charm,
+# 67 compass. Cosmetic Armor menu: 46-49 cosmetic helmet to boots.
+
+@@section 1
+@@title r1215 curios slots and inventory screens ([plan_curios_inventory.md](../../../../feature_writeup/plan_curios_inventory.md))
+@@family client/screens/gear
+@@feature curios_slots creative_compat
+@@phase client
+@@date 2026-12-15
+@@reviewed 2026-12-15
+@@jars creativeequipment creativecompat creativecommon creativedelight creativedevtools
+@@sources feature_writeup/curios_slots.md feature_writeup/creative_compat.md feature_writeup/testing/user_checks.md
+@@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/compat development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/client
+
+## CQ-CS-03 | Shift-click order: eyes, mouth, hands, belt, spyglass, compass; a second mask goes to head
+@group client
+@client true
+@commands sash, spyglass, compass, hockey mask, Cob Pipe, Falconry Glove, two masks; shift-click each on the Curios screen
+@pass mask in 47 (eyes), pipe in 48 (mouth), glove in 55 (hands), sash in 58, spyglass in 60, compass in 67; a second mask in 46 (head)
+@fails compat/PackSlotRules ORDERS, mixin/CuriosPackQuickMoveMixin, tags/curiostags.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival @s", "allow_fail": true}
+> curios clear @s
+> item replace entity @s hotbar.0 with botania:travel_belt
+> item replace entity @s hotbar.1 with minecraft:spyglass
+> item replace entity @s hotbar.2 with minecraft:compass
+> item replace entity @s hotbar.3 with simplehats:hockeymask
+> item replace entity @s hotbar.4 with creativedelight:cob_pipe
+> item replace entity @s hotbar.5 with alexsmobs:falconry_glove
+> item replace entity @s hotbar.6 with botania:cosmetic_eerie_mask
+do [{"press": "g"}, {"wait": "screen:CuriosScreen"}, {"wait": 10}]
+do [{"click_slot": 36, "shift": true}, {"wait": 10}, {"click_slot": 37, "shift": true}, {"wait": 5}, {"click_slot": 38, "shift": true}, {"wait": 5}, {"click_slot": 39, "shift": true}, {"wait": 5}]
+do [{"click_slot": 40, "shift": true}, {"wait": 5}, {"click_slot": 41, "shift": true}, {"wait": 5}, {"click_slot": 42, "shift": true}, {"wait": 10}]
+do [{"slot_item": 58, "expect": "travel_belt"}, {"slot_item": 60, "expect": "minecraft:spyglass"}, {"slot_item": 67, "expect": "minecraft:compass"}, {"slot_item": 47, "expect": "hockeymask"}]
+do [{"slot_item": 48, "expect": "cob_pipe"}, {"slot_item": 55, "expect": "falconry_glove"}, {"slot_item": 46, "expect": "eerie_mask"}]
+shot worn
+do [{"screen": "close"}, {"wait": 5}, {"press": "v", "shift": true}, {"press": "v", "shift": true}, {"wait": 10}]
+shot third_person
+do [{"press": "v", "shift": true}, {"wait": 5}]
+
+## CQ-CS-08 | One slot line per item, no raw slot names
+@group client
+@client true
+@commands tooltip_text of a stepstool, the hockey mask, the Falconry Glove, the Cob Pipe, the sash and a scarf
+@pass one Slot line each: Feet; Eyes, Head; Hands; Mouth, Head; Belt; no curios.identifier key
+@fails lang of the slot names, tags/curiostags.js
+do {"tooltip_text": "creativeequipment:white_stepstool", "expect": "Slot: *Feet", "reject": "curios\\.identifier"}
+do {"tooltip_text": "simplehats:hockeymask", "expect": "Slot: *(Eyes, *Head|Head, *Eyes)", "reject": "curios\\.identifier"}
+do {"tooltip_text": "alexsmobs:falconry_glove", "expect": "Slot: *Hands", "reject": "curios\\.identifier"}
+do {"tooltip_text": "creativedelight:cob_pipe", "expect": "Slot: *(Mouth, *Head|Head, *Mouth)", "reject": "curios\\.identifier"}
+do {"tooltip_text": "botania:travel_belt", "expect": "Slot: *Belt", "reject": "curios\\.identifier"}
+do {"tooltip_text": "wardrobe:red_scarf", "expect": "Necklace", "reject": "curios\\.identifier"}
+
+## CQ-CS-16 | A sash opens quiver, spyglass and two charm slots; taking it off gives the items back
+@group client
+@client true
+@commands sash on, quiver, spyglass and five charms worn; take the sash off into the inventory
+@pass 68 slots with the sash on, the items worn; after it is off slot 63 is the last one and the quiver, the spyglass and two charms are in the inventory, none lost
+@fails compat/PackSlots.onCurioModifiers, BELT_OPENS ids
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival @s", "allow_fail": true}
+> curios clear @s
+do {"tooltip_text": "botania:travel_belt", "expect": "(?i)charm"}
+do {"tooltip_text": "botania:travel_belt", "expect": "(?i)quiver"}
+do {"tooltip_text": "botania:travel_belt", "expect": "(?i)spyglass"}
+> item replace entity @s hotbar.0 with botania:travel_belt
+> item replace entity @s hotbar.1 with supplementaries:quiver
+> item replace entity @s hotbar.2 with minecraft:spyglass
+do [{"press": "g"}, {"wait": "screen:CuriosScreen"}, {"wait": 10}, {"click_slot": 36, "shift": true}, {"wait": 15}]
+do [{"click_slot": 37, "shift": true}, {"wait": 5}, {"click_slot": 38, "shift": true}, {"wait": 5}]
+do [{"slot_item": 59, "expect": "supplementaries:quiver"}, {"slot_item": 60, "expect": "minecraft:spyglass"}]
+> curios replace charm 0 @s with botania:monocle
+> curios replace charm 1 @s with botania:tiny_planet
+> curios replace charm 2 @s with botania:diva_charm
+> curios replace charm 3 @s with botania:goddess_charm
+> curios replace charm 4 @s with botania:monocle
+do [{"wait": 10}, {"slot_item": 66, "expect": "botania:monocle"}, {"slot_item": 65, "expect": "goddess_charm"}]
+shot filled
+do [{"click_slot": 58}, {"wait": 5}, {"click_slot": 44}, {"wait": 20}]
+do [{"slot_item": 44, "expect": "travel_belt"}, {"slot_item": 58, "expect": "empty"}, {"slot_item": 63, "expect": "empty"}]
+do {"cmd": "execute if entity @s[nbt={Inventory:[{id:\"supplementaries:quiver\"}]}]"}
+do {"cmd": "execute if entity @s[nbt={Inventory:[{id:\"minecraft:spyglass\"}]}]"}
+do {"cmd": "execute if entity @s[nbt={Inventory:[{id:\"botania:goddess_charm\"}]}]"}
+do {"cmd": "execute if entity @s[nbt={Inventory:[{id:\"botania:monocle\"}]}]"}
+shot sash_off
+
+## CQ-CS-18 | Compass slot takes compasses only; the HUD follows each target
+@group client
+@client true
+@commands a stone and a clock refused, then a compass, a lodestone compass 30 blocks away, one with a lodestone in the Nether and a recovery compass with no death
+@pass a clock stays in the inventory; LOOK shots: compass with a distance near spawn and after a 100 block tp, the lodestone compass about 30 m, no text for the two without a target here
+@fails compat/CompassHudRules, client/CompassHud
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival @s", "allow_fail": true}
+> curios clear @s
+> setworldspawn 0 -60 0
+> item replace entity @s hotbar.0 with minecraft:clock
+do [{"press": "g"}, {"wait": "screen:CuriosScreen"}, {"wait": 10}, {"click_slot": 36}, {"wait": 3}, {"click_slot": 63}, {"wait": 5}, {"slot_item": 63, "expect": "empty"}, {"click_slot": 36}, {"wait": 3}, {"screen": "close"}]
+> curios replace compass 0 @s with minecraft:compass
+do [{"wait": 20}, {"slot_item": 0}]
+shot near_spawn
+> tp @s 100.5 -60 0.5 -90 0
+do {"wait": 40}
+shot at_100
+> setblock 130 -61 0 minecraft:lodestone
+> curios replace compass 0 @s with minecraft:compass{LodestonePos:{X:130,Y:-61,Z:0},LodestoneDimension:"minecraft:overworld",LodestoneTracked:1b}
+do {"wait": 40}
+shot lodestone_30
+> curios replace compass 0 @s with minecraft:compass{LodestonePos:{X:130,Y:60,Z:0},LodestoneDimension:"minecraft:the_nether",LodestoneTracked:0b}
+do {"wait": 40}
+shot other_dimension
+> curios replace compass 0 @s with minecraft:recovery_compass
+do {"wait": 40}
+shot recovery_no_death
+> curios clear @s
+> tp @s 0.5 -60 0.5
+
+## CQ-CS-20 | MCA's five rings fit the ring slots
+@group client
+@client true
+@commands shift-click each of the five rings, the slots cleared after two
+@pass each lands in slot 56 or 57
+@fails tags/curiostags.js curios:ring
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival @s", "allow_fail": true}
+> curios clear @s
+> item replace entity @s hotbar.0 with mca:engagement_ring
+> item replace entity @s hotbar.1 with mca:engagement_ring_rg
+do [{"press": "g"}, {"wait": "screen:CuriosScreen"}, {"wait": 10}, {"click_slot": 36, "shift": true}, {"wait": 5}, {"click_slot": 37, "shift": true}, {"wait": 5}]
+do [{"slot_item": 56, "expect": "mca:engagement_ring"}, {"slot_item": 57, "expect": "mca:engagement_ring_rg"}]
+> curios clear @s
+> item replace entity @s hotbar.0 with mca:wedding_ring
+> item replace entity @s hotbar.1 with mca:wedding_ring_rg
+do [{"wait": 10}, {"click_slot": 36, "shift": true}, {"wait": 5}, {"click_slot": 37, "shift": true}, {"wait": 5}]
+do [{"slot_item": 56, "expect": "mca:wedding_ring"}, {"slot_item": 57, "expect": "mca:wedding_ring_rg"}]
+> curios clear @s
+> item replace entity @s hotbar.0 with mca:matchmakers_ring
+do [{"wait": 10}, {"click_slot": 36, "shift": true}, {"wait": 5}, {"slot_item": 56, "expect": "mca:matchmakers_ring"}]
+
+## CQ-CMP-57 | Elytra in the back slot, the eye button hides the wings
+@group client
+@client true
+@commands an elytra, then a Customizable Elytra placed in slot 50, the slot's render button off and on, third person from behind
+@pass both go in slot 50; LOOK: wings with the button on, none with it off
+@fails mixin/ElytraSlotCanEquipMixin, CustomizableElytraRenderToggleMixin
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival @s", "allow_fail": true}
+> curios clear @s
+do [{"press": "v", "shift": true}, {"wait": 5}]
+> item replace entity @s hotbar.0 with minecraft:elytra
+do [{"press": "g"}, {"wait": "screen:CuriosScreen"}, {"wait": 10}, {"click_slot": 36}, {"wait": 3}, {"click_slot": 50}, {"wait": 5}, {"slot_item": 50, "expect": "minecraft:elytra"}, {"screen": "close"}, {"wait": 20}]
+shot elytra_on
+do [{"press": "g"}, {"wait": "screen:CuriosScreen"}, {"wait": 10}, {"click_widget": {"class": "RenderButton", "n": 4}}, {"wait": 10}]
+shot button_off
+do [{"screen": "close"}, {"wait": 20}]
+shot elytra_off
+> curios replace back 0 @s with customizableelytra:customizable_elytra
+do {"wait": 20}
+shot custom_off
+do [{"press": "g"}, {"wait": "screen:CuriosScreen"}, {"wait": 10}, {"slot_item": 50, "expect": "customizable_elytra"}, {"click_widget": {"class": "RenderButton", "n": 4}}, {"wait": 10}, {"screen": "close"}, {"wait": 20}]
+shot custom_on
+do [{"press": "v", "shift": true}, {"press": "v", "shift": true}, {"wait": 5}]
+> curios clear @s
+
+## CQ-CMP-58 | A corpse keeps the curios layout
+@group client
+@client true
+@commands die with a sash, quiver, two rings and a mask worn and a third ring carried; shift-click a ring on the corpse, then Transfer Items
+@pass one ring goes on by shift-click; after Transfer Items mask 47, rings 56 and 57, sash 58, quiver 59; the carried matchmaker's ring is in the inventory; a worn hat (CS-21) is in the corpse, not on the respawned player
+@fails corpse/CorpseCurios, mixin/CorpseContainerBaseMixin, CorpseTransferMessageMixin
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule keepInventory false
+> gamerule doImmediateRespawn true
+> kill @e[type=corpse:corpse]
+sleep 1
+> kill @e[type=item]
+> curios clear @s
+> spawnpoint @s 0 -60 0
+> gamemode survival @s
+> tp @s 0.5 -60 0.5 0 35
+> curios replace belt 0 @s with botania:travel_belt
+do {"wait": 20}
+> curios replace quiver 0 @s with supplementaries:quiver
+> curios replace ring 0 @s with mca:engagement_ring
+> curios replace ring 1 @s with mca:wedding_ring
+> curios replace eyes 0 @s with simplehats:hockeymask
+> curios replace head 0 @s with simplehats:tophat
+> item replace entity @s hotbar.3 with mca:matchmakers_ring
+> tp @s 0.5 -60 2.5 0 0
+# creative: NumaRevive downs a survival player for 30 s instead of killing it
+> gamemode creative @s
+> kill @s
+sleep 3
+> gamemode survival @s
+do [{"press": "g"}, {"wait": "screen:CuriosScreen"}, {"wait": 10}, {"slot_item": 46, "expect": "empty"}, {"slot_item": 47, "expect": "empty"}, {"slot_item": 56, "expect": "empty"}, {"slot_item": 58, "expect": "empty"}, {"slot_item": 63, "expect": "empty"}, {"screen": "close"}]
+> tp @s 0.5 -60 0.5 0 35
+sleep 2
+do {"target": true, "expect": "entity corpse:corpse"}
+do [{"walk": 3, "keys": "use"}, {"wait": "screen:CorpseInventoryScreen"}, {"wait": 20}]
+shot corpse
+do [{"slot_item": 81}, {"slot_item": 82}, {"slot_item": 83}, {"slot_item": 84}, {"slot_item": 85}, {"slot_item": 86}]
+do {"slot_item": 85, "expect": "mca:(engagement|wedding)_ring"}
+do [{"click_slot": 85, "shift": true}, {"wait": 10}, {"slot_item": 85, "expect": "empty"}]
+do {"cmd": "execute unless entity @s[nbt={Inventory:[{id:\"mca:engagement_ring\"}]}] unless entity @s[nbt={Inventory:[{id:\"mca:wedding_ring\"}]}]"}
+do [{"click_widget": "Transfer Items"}, {"wait": 20}, {"screen": "close"}, {"press": "g"}, {"wait": "screen:CuriosScreen"}, {"wait": 15}]
+shot after_transfer
+do [{"slot_item": 46, "expect": "tophat"}, {"slot_item": 47, "expect": "hockeymask"}, {"slot_item": 56, "expect": "engagement_ring"}, {"slot_item": 57, "expect": "wedding_ring"}, {"slot_item": 58, "expect": "travel_belt"}, {"slot_item": 59, "expect": "quiver"}]
+do {"cmd": "execute if entity @s[nbt={Inventory:[{id:\"mca:matchmakers_ring\"}]}]"}
+do {"screen": "close"}
+> kill @e[type=corpse:corpse]
+> curios clear @s
+> gamerule doImmediateRespawn false
+
+## CQ-CMP-59 | No Lightman's Currency buttons on the inventories; Alt+T opens the Team Manager
+@group client
+@client true
+@commands survival and creative inventory widgets; the Team Manager key
+@pass no TeamManagerButton or NotificationButton in either; LOOK: both screens
+@fails client/InventoryButtons.Lightmans
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival @s", "allow_fail": true}
+do [{"press": "e"}, {"wait": 15}, {"widgets": true, "reject": "TeamManagerButton|NotificationButton"}]
+shot survival
+do [{"screen": "close"}, {"cmd": "gamemode creative @s"}, {"wait": 5}, {"screen": "inventory"}, {"wait": 15}, {"screen_info": true, "expect": "CreativeModeInventoryScreen"}, {"widgets": true, "reject": "TeamManagerButton|NotificationButton"}]
+shot creative
+do [{"screen": "close"}, {"wait": 5}, {"key": "alt"}, {"press": "key.creativecompat.team_manager"}, {"wait": 20}, {"screen_info": true, "expect": "TeamManager"}]
+shot team_manager
+
+## CQ-CMP-60 | Curios and Cosmetic Armor screens open each other; a held item is not lost
+@group client
+@client true
+@commands Cosmetic Armor button on the Curios screen, Curios button back, each with an item held
+@pass GuiCosArmorInventory, then CuriosScreen; five diamonds are in the inventory after each
+@fails client/InventoryButtons.Toggle
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival @s", "allow_fail": true}
+> kill @e[type=item]
+> item replace entity @s hotbar.0 with minecraft:diamond 5
+do [{"press": "g"}, {"wait": "screen:CuriosScreen"}, {"wait": 10}, {"click_slot": 36}, {"wait": 3}, {"click_widget": {"class": "GuiCosArmorButton"}}, {"wait": "screen:GuiCosArmorInventory"}, {"wait": 10}]
+do {"cmd": "execute if entity @s[nbt={Inventory:[{id:\"minecraft:diamond\",Count:5b}]}]"}
+shot cosmetic_screen
+do [{"click_slot": 36}, {"wait": 3}, {"click_widget": {"class": "CuriosButton"}}, {"wait": "screen:CuriosScreen"}, {"wait": 10}]
+# Curios keeps the stack on the cursor: put it down before counting
+do [{"click_slot": 36}, {"wait": 5}, {"slot_item": 36, "expect": "minecraft:diamond x5"}]
+do {"cmd": "execute if entity @s[nbt={Inventory:[{id:\"minecraft:diamond\",Count:5b}]}]"}
+do {"cmd": "execute unless entity @e[type=item,distance=..8]"}
+
+## CQ-CMP-61 | Shift-click on the Cosmetic Armor screen: cosmetic slots first, armor slots second
+@group client
+@client true
+@commands an iron set, then a diamond set, shift-clicked helmet to boots
+@pass iron in 46 to 49, diamond in 5 to 8
+@fails mixin/CosArmorQuickMoveMixin
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival @s", "allow_fail": true}
+do [{"cmd": "item replace entity @s hotbar.0 with minecraft:iron_helmet"}, {"cmd": "item replace entity @s hotbar.1 with minecraft:iron_chestplate"}, {"cmd": "item replace entity @s hotbar.2 with minecraft:iron_leggings"}, {"cmd": "item replace entity @s hotbar.3 with minecraft:iron_boots"}]
+do [{"cmd": "item replace entity @s hotbar.4 with minecraft:diamond_helmet"}, {"cmd": "item replace entity @s hotbar.5 with minecraft:diamond_chestplate"}, {"cmd": "item replace entity @s hotbar.6 with minecraft:diamond_leggings"}, {"cmd": "item replace entity @s hotbar.7 with minecraft:diamond_boots"}]
+do [{"press": "e"}, {"wait": 15}, {"click_widget": "CosmeticArmor"}, {"wait": "screen:GuiCosArmorInventory"}, {"wait": 10}]
+# leftovers of earlier rows out of the cosmetic slots
+do [{"click_slot": 46, "button": 0}, {"click_slot": 30}, {"click_slot": 49}, {"click_slot": 31}, {"wait": 5}, {"slot_item": 46, "expect": "empty"}, {"slot_item": 49, "expect": "empty"}]
+do [{"click_slot": 36, "shift": true}, {"wait": 4}, {"click_slot": 37, "shift": true}, {"wait": 4}, {"click_slot": 38, "shift": true}, {"wait": 4}, {"click_slot": 39, "shift": true}, {"wait": 4}]
+do [{"click_slot": 40, "shift": true}, {"wait": 4}, {"click_slot": 41, "shift": true}, {"wait": 4}, {"click_slot": 42, "shift": true}, {"wait": 4}, {"click_slot": 43, "shift": true}, {"wait": 4}]
+do [{"slot_item": 46, "expect": "iron_helmet"}, {"slot_item": 47, "expect": "iron_chestplate"}, {"slot_item": 48, "expect": "iron_leggings"}, {"slot_item": 49, "expect": "iron_boots"}]
+do [{"slot_item": 5, "expect": "diamond_helmet"}, {"slot_item": 6, "expect": "diamond_chestplate"}, {"slot_item": 7, "expect": "diamond_leggings"}, {"slot_item": 8, "expect": "diamond_boots"}]
+# empty the cosmetic slots again for the next rows
+do [{"click_slot": 46}, {"click_slot": 27}, {"click_slot": 47}, {"click_slot": 28}, {"click_slot": 48}, {"click_slot": 29}, {"click_slot": 49}, {"click_slot": 32}, {"wait": 5}, {"slot_item": 46, "expect": "empty"}, {"slot_item": 48, "expect": "empty"}]
+
+## CQ-CMP-62 | Attribute descriptions on the Attributes screen (owner reviews the wording)
+@group client
+@client true
+@owner true
+@commands Attributes tab, hover the first lines
+@pass LOOK: a one or two sentence description on each hovered line
+@fails mixin/L2AttributeScreenMixin, lang
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival @s", "allow_fail": true}
+do [{"press": "e"}, {"wait": 15}, {"click_widget": {"class": "TabAttributes"}}, {"wait": "screen:AttributeScreen"}, {"wait": 10}]
+do {"hover": {"anchor": "center", "x": -50, "y": -67}}
+shot line1
+do {"hover": {"anchor": "center", "x": -50, "y": -47}}
+shot line2
+do {"hover": {"anchor": "center", "x": -50, "y": -27}}
+shot line3
+do {"hover": {"anchor": "center", "x": -50, "y": 13}}
+shot line4
+do {"hover": "off"}
+
+## CQ-CMP-63 | Cosmetic Curios items fit the cosmetic armor slots, not the real ones
+@group client
+@client true
+@commands top hat, Botania mask and scarf into cosmetic 46, scarf into 47; each into armor slots 5 and 6
+@pass 46 and 47 take them; 5 and 6 stay empty; LOOK: each drawn once
+@fails compat/CosmeticFit, mixin/CosArmorSlotFitMixin, client/CosmeticFitLayer
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival @s", "allow_fail": true}
+> curios clear @s
+> item replace entity @s hotbar.0 with simplehats:tophat
+> item replace entity @s hotbar.1 with botania:cosmetic_eerie_mask
+> item replace entity @s hotbar.2 with wardrobe:red_scarf
+do [{"press": "e"}, {"wait": 15}, {"click_widget": "CosmeticArmor"}, {"wait": "screen:GuiCosArmorInventory"}, {"wait": 10}]
+do [{"click_slot": 36}, {"click_slot": 5}, {"wait": 4}, {"slot_item": 5, "expect": "empty"}, {"click_slot": 46}, {"wait": 4}, {"slot_item": 46, "expect": "tophat"}]
+shot hat
+do [{"click_slot": 46}, {"click_slot": 36}, {"wait": 3}, {"click_slot": 37}, {"click_slot": 5}, {"wait": 4}, {"slot_item": 5, "expect": "empty"}, {"click_slot": 46}, {"wait": 4}, {"slot_item": 46, "expect": "eerie_mask"}]
+shot mask
+do [{"click_slot": 46}, {"click_slot": 37}, {"wait": 3}, {"click_slot": 38}, {"click_slot": 6}, {"wait": 4}, {"slot_item": 6, "expect": "empty"}, {"click_slot": 46}, {"wait": 4}, {"slot_item": 46, "expect": "red_scarf"}]
+shot scarf_head
+do [{"click_slot": 46}, {"click_slot": 47}, {"wait": 4}, {"slot_item": 47, "expect": "red_scarf"}]
+shot scarf_chest
+do [{"click_slot": 47}, {"click_slot": 38}, {"wait": 4}, {"slot_item": 46, "expect": "empty"}, {"slot_item": 47, "expect": "empty"}]
+
+## CQ-CMP-64 | Cosmetic Curios items on an armor stand
+@group client
+@client true
+@commands right click an armor stand with a top hat, then a scarf, then twice with an empty hand
+@pass ArmorItems: chest scarf, head hat; empty again after; LOOK: both drawn
+@fails compat/CosmeticFit, mixin/ArmorStandCosmeticMixin
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival @s", "allow_fail": true}
+> kill @e[type=armor_stand]
+> summon minecraft:armor_stand 0.5 -60 2.5 {Rotation:[180f,0f]}
+> tp @s 0.5 -60 0.5 0 15
+> item replace entity @s hotbar.0 with simplehats:tophat
+> item replace entity @s hotbar.1 with wardrobe:red_scarf
+do [{"slot": 0}, {"wait": 10}, {"target": true, "expect": "armor_stand"}, {"walk": 2, "keys": "use"}, {"wait": 10}]
+do {"cmd": "execute if entity @e[type=armor_stand,nbt={ArmorItems:[{},{},{},{id:\"simplehats:tophat\"}]}]"}
+do [{"slot": 1}, {"wait": 5}, {"walk": 2, "keys": "use"}, {"wait": 10}]
+do {"cmd": "execute if entity @e[type=armor_stand,nbt={ArmorItems:[{},{},{id:\"wardrobe:red_scarf\"},{id:\"simplehats:tophat\"}]}]"}
+shot dressed hide=hud
+do [{"slot": 5}, {"look": {"yaw": 0, "pitch": -4}}, {"wait": 5}, {"walk": 2, "keys": "use"}, {"wait": 10}]
+do {"cmd": "execute unless entity @e[type=armor_stand,nbt={ArmorItems:[{id:\"simplehats:tophat\"}]}]"}
+do [{"slot": 6}, {"look": {"yaw": 0, "pitch": 6}}, {"wait": 5}, {"walk": 2, "keys": "use"}, {"wait": 10}]
+do {"cmd": "execute unless entity @e[type=armor_stand,nbt={ArmorItems:[{id:\"wardrobe:red_scarf\"}]}]"}
+> kill @e[type=armor_stand]
+
+## CQ-CMP-65 | Arrows beside an open backpack step through the carried ones
+@group client
+@client true
+@commands three backpacks (hotbar 0 and 1, offhand), open the first, forward three times; one backpack alone
+@pass two Arrow widgets; titles go round all three and back to the first; LOOK: arrows and hover name; with one backpack the arrows are not drawn
+@fails compat/BackpackSteps, client/BackpackArrows
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival @s", "allow_fail": true}
+> curios clear @s
+> item replace entity @s hotbar.0 with sophisticatedbackpacks:backpack
+> item replace entity @s hotbar.1 with sophisticatedbackpacks:iron_backpack
+> item replace entity @s weapon.offhand with sophisticatedbackpacks:gold_backpack
+do [{"slot": 0}, {"use": "item"}, {"wait": "screen:BackpackScreen"}, {"wait": 10}, {"screen_info": true, "expect": "title \"Backpack\""}]
+shot arrows
+do [{"click_widget": "Iron Backpack"}, {"wait": 15}, {"screen_info": true, "expect": "Iron Backpack"}, {"click_widget": "Gold Backpack"}, {"wait": 15}, {"screen_info": true, "expect": "Gold Backpack"}]
+shot gold_hover
+do [{"widgets": true, "expect": "Arrow \"Backpack\""}, {"click_widget": "Iron Backpack"}, {"wait": 15}, {"screen_info": true, "expect": "Iron Backpack"}, {"screen": "close"}]
+> clear @s
+> item replace entity @s hotbar.0 with sophisticatedbackpacks:backpack
+do [{"slot": 0}, {"use": "item"}, {"wait": "screen:BackpackScreen"}, {"wait": 10}]
+shot single_no_arrows
+
+## CQ-CMP-66 | Backpack arrows with a held item: nothing lost or doubled
+@group client
+@client true
+@commands pick up 10 diamonds from a backpack slot, click an arrow, go back; again with the slot filled meanwhile is not staged by one player (left to the owner)
+@pass the 10 diamonds are back in their slot, once; none in the inventory
+@fails compat/BackpackSteps.returnHeld, mixin/BackpackHeldSlotMixin
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"cmd": "gamemode survival @s", "allow_fail": true}
+> kill @e[type=item]
+> item replace entity @s hotbar.0 with sophisticatedbackpacks:backpack
+> item replace entity @s hotbar.1 with sophisticatedbackpacks:iron_backpack
+> item replace entity @s hotbar.8 with minecraft:diamond 10
+do [{"slot": 0}, {"use": "item"}, {"wait": "screen:BackpackScreen"}, {"wait": 10}, {"slot_item": 62, "expect": "minecraft:diamond x10"}, {"click_slot": 62}, {"wait": 3}, {"click_slot": 4}, {"wait": 5}, {"slot_item": 4, "expect": "minecraft:diamond x10"}]
+do [{"click_slot": 4}, {"wait": 4}, {"slot_item": 4, "expect": "empty"}, {"click_widget": "Iron Backpack"}, {"wait": 15}, {"screen_info": true, "expect": "Iron Backpack"}]
+do {"cmd": "execute unless entity @s[nbt={Inventory:[{id:\"minecraft:diamond\"}]}]"}
+do [{"click_widget": {"class": "Arrow"}}, {"wait": 15}, {"screen_info": true, "expect": "title \"Backpack\""}, {"slot_item": 4, "expect": "minecraft:diamond x10"}]
+do {"cmd": "execute unless entity @e[type=item,distance=..8]"}
+
+## CQ-CS-22 | /dumpcurios writes its file
+@group client
+@client true
+@commands dumpcurios
+@pass the log says 17 slots (agent count 2026-12-15) and the file is written
+@fails creativedevtools dump/CuriosDump
+> dumpcurios
+waitlog dump written: kubejs/exported/curios_slots.csv
+expect \[dumpcurios\] 17 slots, no item: none

@@ -1,0 +1,348 @@
+# Row writer C2 (fork F6), 2026-12-04: client rows for never-run WTHIT tests (feature_writeup/wthit_lines.md 7).
+# Capture client (run_captures.py serve, full pack), creative single-player void world with platforms near y 100; each
+# row builds its own stone floor at y 100 in its own 16 x 16 area. perf/runs/r1205w/C2_map.csv maps test ids to rows.
+# Not run. Config rows edit the client's own config/creativecompat-common.toml and reload it with /cdevreload compat.
+
+@@section 1
+@@title C2 WTHIT lines and icons (r1205)
+@@family client/tooltips/interface
+@@feature wthit_lines
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecompat creativedelight creativeatmosphere creativebrewing creativeengineering
+@@sources feature_writeup/wthit_lines.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/WthitRunSpeed.java development/creativeCompat/src/main/resources/waila_plugins.json development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
+@@table
+
+## CQ-WL-01 | WTHIT plugins load and the plugin list reads their names (WL-01, WL-02)
+@group client
+@commands boot log: WTHIT plugin init lines for the 15 `creativecompat:` plugins, `creativedelight:crop_growth`, `creativeatmosphere:crop_seasons`, `creativeengineering:electrified`, `brewinandchewin:keg`; open WTHIT's config (key `key.waila.config`), then Plugin Toggles and Plugin Settings; shots
+@pass no WTHIT plugin error line naming a pack plugin; each plugin's `Initializing plugin` line; LOOK: the lists show Run Speed, Block Model Icons, Coaster Drinks, Jar Contents, Hive Bees and Honey, "Servings, Slices, Eggs and Levels", Campfire Burn and Rain, Sheetmetal Tank Contents, ME Kitchen Station, Pot and Kettle Leftovers, Sheared Grass and Vines, Silk Touch Required, Barriers for Operators, Flower Pot Contents, Crop Growth, Crop Seasons, Keg Fermentation; no raw `config.waila.plugin_` key
+@fails a missing init line: `waila_plugins.json` of that jar (entrypoint class renamed, `required` mod id wrong); a raw key: `config.waila.plugin_<id>` missing from that jar's en_us.json
+@from WL-01 WL-02
+bootexpect Initializing (client |common |)plugin creativecompat:holder_contents
+bootexpect Initializing (client |common |)plugin creativecompat:hive
+bootexpect Initializing (client |common |)plugin creativecompat:state_lines
+bootexpect Initializing (client |common |)plugin creativecompat:operator_blocks
+bootexpect Initializing (client |common |)plugin brewinandchewin:keg
+bootexpect Initializing (client |common |)plugin creativedelight:crop_growth
+bootexpect Initializing (client |common |)plugin creativeatmosphere:crop_seasons
+bootreject (?i)\[WTHIT\].*(error|exception|failed).*(creativecompat|creativedelight|creativeatmosphere|creativeengineering|brewinandchewin|vinery):
+shell grep -oE "Initializing (client |common |)plugin (creativecompat|creativedelight|creativeatmosphere|creativeengineering|brewinandchewin|vinery):[a-z_]+" logs/latest.log | sort -u
+do {"macro": "clean_shot"}
+# WTHIT's Open Config key is unbound in the pack (waila.json5) and no vanilla key mapping: the lists draw these lang names
+shell python3 -I "$INST/tools/scratch_query/batches/r1224/wthit_names.py"
+do {"macro": "clean_shot_end"}
+
+## CQ-WL-02 | Turning a plugin off removes its lines (WL-03)
+@group client
+@commands WTHIT Plugin Toggles: switch off `creativecompat:holder_contents`, `hive`, `state_lines`, `campfire`, `brewinandchewin:keg` one at a time and look at a jar of honey, a beehive with bees, a cake with slices eaten, a lit campfire and a keg; turn each back on
+@pass LOOK: the plugin's lines are gone while it is off and back once it is on again
+@fails the plugin registers its lines outside WTHIT's toggle (a provider added in another plugin's entrypoint)
+@draft needs verb: a client relaunch inside a batch (to apply an edited `config/waila/plugin_toggle.json5`) or a click on a PluginToggleScreen list entry by its label (the toggle is not a labeled widget)
+
+## CQ-WL-03 | Block model icons: Display Delight plates, other mods untouched, model icons outside Display Delight, exclude list (WL-04, WL-05, WL-06, WL-07, WL-08)
+@group client
+@commands place 3 cookies on a plate (`displaydelight:plated_cookie[stacks=3]`), a Plated Hamburger, a Farmer's Delight apple pie, a vanilla cake, a red Colored Water cauldron (level 2), an Immersive Posts steel post (the pack registers wood, aluminum, steel, iron, copper and nickel posts only), a Delightful salmonberry pie, a backpack; look at each, shot; then `[wthit] iconExclude = ["colored_water"]`, `/cdevreload compat`, look at the cauldron again; set it back
+@pass LOOK: plate with 3 cookies drawn as the icon; hamburger shows its item icon (no purple cube); FD pie and cake have WTHIT's normal icons; cauldron, post and Delightful pie show their own models, the backpack its item; with the exclude the cauldron's icon slot is empty
+@fails `BlockModelIcons` / `WthitBlockModelIcon` (iconItems, iconExclude read per call); a purple cube: the item model missing for the block's item
+@reviewed 2026-12-16
+@from WL-04 WL-05 WL-06 WL-07 WL-08
+do {"macro": "clean_shot"}
+> forceload add 6600 0 6615 15
+sleep 2
+> fill 6600 100 0 6615 100 15 minecraft:stone
+> fill 6600 101 0 6615 106 15 minecraft:air
+> setblock 6601 101 4 displaydelight:plated_cookie[stacks=3]
+> setblock 6603 101 4 displaydelight:plated_hamburger
+> setblock 6605 101 4 farmersdelight:apple_pie
+> setblock 6607 101 4 minecraft:cake
+> setblock 6609 101 4 colored_water:red_water_cauldron[level=2]
+> setblock 6611 101 4 immersiveposts:steelpost
+> setblock 6613 101 4 delightful:salmonberry_pie
+> setblock 6601 101 10 sophisticatedbackpacks:backpack
+do {"look": {"from": "6601 103 7", "at": "6601 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "displaydelight:plated_cookie"}
+shot plate_cookies
+do {"look": {"from": "6603 103 7", "at": "6603 101 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "displaydelight:plated_hamburger"}
+shot hamburger
+do {"look": {"from": "6605 103 7", "at": "6605 101.2 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "farmersdelight:apple_pie"}
+shot fd_pie
+do {"look": {"from": "6607 103 7", "at": "6607 101 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "minecraft:cake"}
+shot cake
+do {"look": {"from": "6609 103 7", "at": "6609 101 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "colored_water:red_water_cauldron"}
+shot cauldron
+do {"look": {"from": "6611 103 7", "at": "6611 101 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "immersiveposts:steelpost"}
+shot post
+do {"look": {"from": "6613 103 7", "at": "6613 101.2 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "delightful:salmonberry_pie"}
+shot delightful_pie
+do {"look": {"from": "6601 103 13", "at": "6601 101 10"}}
+do {"wait": 20}
+do {"target": true, "expect": "sophisticatedbackpacks:backpack"}
+shot backpack
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml wthit iconExclude '["colored_water"]'
+> cdevreload compat
+expect \[cdevreload\] compat: .*reloaded
+do {"look": {"from": "6609 103 7", "at": "6609 101 4"}}
+do {"wait": 20}
+shot cauldron_excluded
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml wthit iconExclude '[]'
+> cdevreload compat
+look icons as the pass says; cauldron_excluded has an empty icon slot
+> fill 6600 100 0 6615 106 15 minecraft:air
+> forceload remove 6600 0 6615 15
+do {"macro": "clean_shot_end"}
+
+## CQ-WL-04 | Substitute item and Forge pick icons: D&D powered flywheel, skull pile, skull with candles (WL-09, WL-10)
+@group client
+@reviewed 2026-12-16
+@commands a D&D furnace engine driving a powered flywheel (running); a Supplementaries skull pile of a skeleton and a wither skeleton skull; a skull with candles; look at each part, shot
+@pass LOOK: the running flywheel shows Create's flywheel as the icon (`iconItems` `create_dd:powered_flywheel=create:flywheel`); the skull pile icon is the skull looked at, the other half the other skull; the candle skull shows the skull
+@fails `WthitBlockModelIcon` iconItems lookup, or Forge's hit-aware getCloneItemStack not tried first
+# The icon lookup is by block id (iconItems), for WL-09. D&D turns a powered flywheel without an engine two
+# blocks beside it back into a plain one on a random tick, so a furnace and its engine stand behind it. Skull pile and candle skull are
+# made by a fake-player use (Supplementaries' place-on-skull path) and read back by state.
+do {"macro": "clean_shot"}
+> forceload add 6696 0 6711 15
+sleep 2
+> fill 6696 100 0 6711 100 15 minecraft:stone
+> fill 6696 101 0 6711 106 15 minecraft:air
+> setblock 6698 101 1 minecraft:furnace
+> setblock 6698 101 2 create_dd:furnace_engine[face=wall,facing=south]
+> setblock 6698 101 4 create_dd:powered_flywheel[axis=x]
+> setblock 6702 101 4 minecraft:skeleton_skull
+> cdevtest use 6702 101 4 held=minecraft:wither_skeleton_skull face=up stand=6702,101,6
+> setblock 6706 101 4 minecraft:skeleton_skull
+> cdevtest use 6706 101 4 held=minecraft:candle face=up stand=6706,101,6
+sleep 2
+> cdevtest state 6698 101 4
+expect verb=state pos=6698,101,4 state="create_dd:powered_flywheel
+> cdevtest state 6702 101 4
+expect verb=state pos=6702,101,4 state="supplementaries:skull_pile
+> cdevtest be 6702 101 4
+> cdevtest state 6706 101 4
+expect verb=state pos=6706,101,4 state="supplementaries:skull_candle
+do {"look": {"from": "6698 103 7", "at": "6698 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "create_dd:powered_flywheel"}
+shot powered_flywheel
+do {"look": {"from": "6702 102.62 7", "at": "6702 101.1 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "supplementaries:skull_pile"}
+shot skull_pile_lower
+do {"look": {"from": "6702 102.62 7", "at": "6702 101.25 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "supplementaries:skull_pile"}
+shot skull_pile_upper
+do {"look": {"from": "6706 103 7", "at": "6706 101 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "supplementaries:skull_candle"}
+shot skull_candle
+look WL-09: powered_flywheel shows Create's flywheel as the icon; WL-10: skull_pile_lower and skull_pile_upper show the skull looked at (skeleton below, wither skeleton above, or as the be NBT orders them); skull_candle shows the skull, not a candle
+> fill 6696 100 0 6711 106 15 minecraft:air
+> forceload remove 6696 0 6711 15
+do {"macro": "clean_shot_end"}
+
+## CQ-WL-05 | Jar potion effects line follows holderPotionEffects (WL-14)
+@group client
+@commands a Supplementaries jar filled with Splash Potions of Healing II by a right-click; look at it, shot; `[wthit] holderPotionEffects = false`, `/cdevreload compat`, look again; set it back
+@pass LOOK: with the key on, the Contents line and a blue "Instant Health II" line; off, only the Contents line
+@fails `WthitHolderContents` reads `holderPotionEffects` (it is read on each draw); the jar took no potion: the fake player's use path (fill by hand)
+do {"macro": "clean_shot"}
+> forceload add 6616 0 6631 15
+sleep 2
+> fill 6616 100 0 6631 100 15 minecraft:stone
+> fill 6616 101 0 6631 106 15 minecraft:air
+> setblock 6620 101 4 supplementaries:jar
+> cdevtest use 6620 101 4 held=minecraft:splash_potion{Potion:'minecraft:strong_healing'} face=up stand=6620,101,6
+> cdevtest use 6620 101 4 held=minecraft:splash_potion{Potion:'minecraft:strong_healing'} face=up stand=6620,101,6
+> cdevtest be 6620 101 4
+expect verb=be .*strong_healing
+do {"look": {"from": "6620 103 7", "at": "6620 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "supplementaries:jar"}
+shot effects_on
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml wthit holderPotionEffects false
+> cdevreload compat
+expect \[cdevreload\] compat: .*reloaded
+do {"wait": 20}
+shot effects_off
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml wthit holderPotionEffects true
+> cdevreload compat
+look effects_on: Contents plus a blue Instant Health II line; effects_off: Contents only
+> fill 6616 100 0 6631 106 15 minecraft:air
+> forceload remove 6616 0 6631 15
+do {"macro": "clean_shot_end"}
+
+## CQ-WL-06 | Hive lines with hiveBees off (WL-18)
+@group client
+@commands a beehive with honey level 3 and 2 bees (WL-16's setblock); look, shot; `[wthit] hiveBees = false`, `/cdevreload compat`, look again; set it back. WTHIT's own "Show Beehive Occupants" / "Show Beehive Honey Level" options: set in `config/waila/waila_plugins.json5` (`minecraft:bee.hive_occupants`, `minecraft:bee.hive_honey_level`) by hand when the shots pass
+@pass LOOK: on: "Bees: 2 / 3" first, "Honey Level: 3 / 5" under it; hiveBees off: WTHIT's own lines (bee names, "Honey Level: 3 / 5")
+@fails `WthitHive` reads `hiveBees` per draw; no bees in the hive: the setblock NBT
+do {"macro": "clean_shot"}
+> forceload add 6632 0 6647 15
+sleep 2
+> fill 6632 100 0 6647 100 15 minecraft:stone
+> fill 6632 101 0 6647 106 15 minecraft:air
+> setblock 6636 101 4 minecraft:beehive[honey_level=3]{Bees:[{EntityData:{id:"minecraft:bee"},MinOccupationTicks:100000},{EntityData:{id:"minecraft:bee"},MinOccupationTicks:100000}]}
+do {"look": {"from": "6636 103 7", "at": "6636 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "minecraft:beehive"}
+shot hive_on
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml wthit hiveBees false
+> cdevreload compat
+expect \[cdevreload\] compat: .*reloaded
+do {"wait": 20}
+shot hive_bees_off
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml wthit hiveBees true
+> cdevreload compat
+look hive_on: Bees 2 / 3 then Honey Level 3 / 5; hive_bees_off: WTHIT's own bee lines back
+> fill 6632 100 0 6647 106 15 minecraft:air
+> forceload remove 6632 0 6647 15
+do {"macro": "clean_shot_end"}
+
+## CQ-WL-07 | Cauldron Level lines (WL-23)
+@group client
+@commands a red Colored Water cauldron at level 2, a vanilla water cauldron, a Fruits Delight apple juice cauldron and a powder snow cauldron at level 2; look at each, shot
+@pass LOOK: dyed cauldron "Level: 2 / 3"; vanilla water cauldron only WTHIT's fluid bar, no Level line; juice and powder snow cauldrons show Level lines
+@fails `state_lines.json` cauldron rules (Compat assets) or the vanilla exclusion in `WthitStateLines`
+do {"macro": "clean_shot"}
+> forceload add 6648 0 6663 15
+sleep 2
+> fill 6648 100 0 6663 100 15 minecraft:stone
+> fill 6648 101 0 6663 106 15 minecraft:air
+> setblock 6650 101 4 colored_water:red_water_cauldron[level=2]
+> setblock 6653 101 4 minecraft:water_cauldron[level=3]
+> setblock 6656 101 4 fruitsdelight:apple_cauldron
+> setblock 6659 101 4 minecraft:powder_snow_cauldron[level=2]
+do {"look": {"from": "6650 103 7", "at": "6650 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "colored_water:red_water_cauldron"}
+shot dyed
+do {"look": {"from": "6653 103 7", "at": "6653 101 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "minecraft:water_cauldron"}
+shot water
+do {"look": {"from": "6656 103 7", "at": "6656 101 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "fruitsdelight:apple_cauldron"}
+shot juice
+do {"look": {"from": "6659 103 7", "at": "6659 101 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "minecraft:powder_snow_cauldron"}
+shot powder_snow
+look Level lines as the pass says
+> fill 6648 100 0 6663 106 15 minecraft:air
+> forceload remove 6648 0 6663 15
+do {"macro": "clean_shot_end"}
+
+## CQ-WL-08 | Sheared grass and mycelium show the Sheared line (WL-34)
+@group client
+@commands shears on a grass block and on mycelium (fake player use), an unsheared grass block next to them; look at each, shot
+@pass LOOK: the sheared grass and mycelium show "Sheared, prevents spreading"; the unsheared grass none (particles and sound: by hand once)
+@fails the shear handler in Creative Common (sheared state not set) or `WthitSheared` (creativecompat:sheared)
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon
+do {"macro": "clean_shot"}
+> forceload add 6664 0 6679 15
+sleep 2
+> fill 6664 100 0 6679 100 15 minecraft:stone
+> fill 6664 101 0 6679 106 15 minecraft:air
+> setblock 6666 100 4 minecraft:grass_block
+> setblock 6669 100 4 minecraft:mycelium
+> setblock 6672 100 4 minecraft:grass_block
+> cdevtest use 6666 100 4 held=minecraft:shears face=up stand=6666,101,6
+> cdevtest use 6669 100 4 held=minecraft:shears face=up stand=6669,101,6
+> cdevtest state 6666 100 4
+> cdevtest state 6669 100 4
+do {"look": {"from": "6666 103 6", "at": "6666 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "minecraft:grass_block"}
+shot grass_sheared
+do {"look": {"from": "6669 103 6", "at": "6669 101 4"}}
+do {"wait": 20}
+do {"target": true, "expect": "minecraft:mycelium"}
+shot mycelium_sheared
+do {"look": {"from": "6672 103 6", "at": "6672 101 4"}}
+do {"wait": 20}
+shot grass_plain
+look the two sheared blocks show the Sheared line, the plain grass none
+> fill 6664 100 0 6679 106 15 minecraft:air
+> forceload remove 6664 0 6679 15
+do {"macro": "clean_shot_end"}
+
+## CQ-WL-09 | Barrier and structure void shown to an operator (WL-41)
+@group client
+@commands single player with cheats (an operator): a barrier and a structure void on a stone floor; look at each, shot
+@pass LOOK: WTHIT shows "Barrier" on the barrier and the structure void's name on the void
+@fails `WthitOperatorBlocks` (creativecompat:operator_blocks) or its op check
+do {"macro": "clean_shot"}
+> forceload add 6680 0 6695 15
+sleep 2
+> fill 6680 100 0 6695 100 15 minecraft:stone
+> fill 6680 101 0 6695 106 15 minecraft:air
+> setblock 6684 101 4 minecraft:barrier
+> setblock 6688 101 4 minecraft:structure_void
+do {"look": {"from": "6684 103 7", "at": "6684 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "minecraft:barrier"}
+shot barrier
+do {"look": {"from": "6688 103 7", "at": "6688 101 4"}}
+do {"wait": 20}
+shot structure_void
+look Barrier and Structure Void named by WTHIT
+> fill 6680 100 0 6695 106 15 minecraft:air
+> forceload remove 6680 0 6695 15
+do {"macro": "clean_shot_end"}
+
+## CQ-WL-10 | Barrier hidden after /deop, back after /op without a relog (WL-42)
+@group client
+@commands client joined to the run's own dedicated server (`qrun.py pair`); the console deops the player, the player looks at a barrier; the console ops again, look again
+@pass LOOK: deopped, the barrier shows the block behind it (or nothing); opped again, "Barrier" without a relog
+@fails the op state not re-read by `WthitOperatorBlocks` (cached at login)
+# Pair mode only (`qrun.py pair OUT GAME BATCH RES --rows CQ-WL-10`): `srv>` runs on the server console, `do` on the
+# client; the client's own commands are chat commands, so the player is opped first and moved before the deop.
+srv> op @a
+srv> forceload add 6712 0 6727 15
+sleep 2
+srv> fill 6712 100 0 6727 100 15 minecraft:stone
+srv> fill 6712 101 0 6727 106 15 minecraft:air
+srv> setblock 6716 101 4 minecraft:barrier
+srv> setblock 6716 101 3 minecraft:oak_planks
+srv> setblock 6716 102 3 minecraft:oak_planks
+do {"look": {"from": "6716 102.62 7", "at": "6716 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+do {"target": true, "expect": "minecraft:barrier"}
+shot opped
+srv> deop @a
+srv:expect Made \S+ no longer a server operator
+do {"wait": 40}
+do {"target": true}
+shot deopped
+srv> op @a
+srv:expect Made \S+ a server operator
+do {"wait": 40}
+shot opped_again
+look WL-42: opped shows "Barrier"; deopped shows the oak planks behind it or nothing; opped_again shows "Barrier" again without a relog
+srv> fill 6712 100 0 6727 106 15 minecraft:air
+srv> forceload remove 6712 0 6727 15

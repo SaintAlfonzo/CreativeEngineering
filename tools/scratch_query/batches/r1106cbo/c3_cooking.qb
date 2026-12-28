@@ -1,5 +1,7 @@
 # r1106cbo boot 3: cooking set, group A (SQ-CBC-02)
 ## SQ-CBC-02 | cooking: NCH failures and absent-mods summary
+@family server/jarsets/food
+@feature creative_brewing
 shell grep -h "failed and was skipped" logs/kubejs/startup.log logs/kubejs/server.log | sed -E 's/[0-9]+//g' | sort | uniq -c | sort -rn | head -40
 shell grep -h "failed and was skipped" logs/kubejs/startup.log logs/kubejs/server.log | wc -l
 shell ! grep -h "failed and was skipped" logs/kubejs/startup.log logs/kubejs/server.log | grep -E "Empty array\?|grown_|twig_nest|rope_to__air|canned_mulberry_pie_filling_pie"

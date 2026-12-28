@@ -2,26 +2,16 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=d33867ec4d95 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 2, Testing 1), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `gameplay/tnt-and-portal #5` | Planned | S C P | Flint and Terrasteel is still temporary |
-| `gameplay/tnt-and-portal #6` | Planned | S P | Dark Fire lights portals in any dimension |
-| `gameplay/tnt-and-portal #4` | Testing | S P | Nether portal ignition |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Any ordinary portal ignition fails: the portal doesn't form, the fire turns to soul fire, the obsidian frame turns to crying obsidian (`PortalFailureHandler`) | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3, live in 1.0.6); "until confirmed working" diagnostic log still in |
 | Dark Fire block (`creativemagic:dark_fire`): lights a frame into a working portal | DEPLOYED |
-| Flint and Terrasteel (`creativemagic:flint_and_terrasteel`, 65 uses, flint + terrasteel ingot) places Dark Fire | DEPLOYED, marked **"TEMPORARY testing behavior"** in its own code: no frame check (F1) |
+| Flint and Terrasteel (`creativemagic:flint_and_terrasteel`, 65 uses, flint + terrasteel ingot) places Dark Fire on obsidian and crying obsidian only | works (F1) |
 
 - **Pending:** nothing built and unshipped. NP-01 to NP-12 have never been run (the TODO list says stability isn't
   confirmed). Findings F1 to F6 (section 4) are open; F1 and F2 need your call.
-- **Files to open:** [dimension/PortalFailureHandler.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/dimension/PortalFailureHandler.java),
-  [block/DarkFireBlock.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/block/DarkFireBlock.java),
+- **Files to open:** [dimension/PortalFailureHandler.java](../development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/dimension/PortalFailureHandler.java),
+  [block/DarkFireBlock.java](../development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/block/DarkFireBlock.java),
   [item/FlintAndTerraSteelItem.java](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/item/FlintAndTerraSteelItem.java).
 - **Knobs:** none. The feature has no config switch; turning it off means a jar rebuild.
 
@@ -48,6 +38,11 @@ When a valid frame would light with anything but Dark Fire:
    touching the interior becomes **crying obsidian**. Corners aren't touched (they're never adjacent to the interior).
    If no closed frame is found on either axis, the obsidian is left alone.
 3. The fire becomes **soul fire**, with the fire-extinguish sound.
+4. What it looks like (`PortalFailureEffects`, `tnt-and-portal #43`, plan_scratchpad_1214 R52): a soul cry and purple dust
+   in the shape the portal would have had. Half a second later a burst without damage comes from the lighting point: only
+   then does the frame turn to crying obsidian, and the dust turns white, flies apart and is gone within a second. Portal
+   blocks that Smaller Nether Portals had already placed are removed at once.
+5. The flint and steel that lit it loses 16 durability in all (a quarter). Other ways of lighting cost nothing extra.
 
 Crying obsidian isn't obsidian, so the frame can't be lit again; it has to be rebuilt.
 
@@ -75,8 +70,23 @@ any ordinary fire (owner ruling R3, plan_scratch_findings_1121 F10, 2026-11-21).
 
 - Recipe: shapeless flint + terrasteel ingot ([progression.js](../kubejs/server_scripts/magic/progression.js)).
 - 65 uses (vanilla flint and steel has 64), Miscellaneous tab.
-- Use on a block: if the space in front of the clicked face is air, places Dark Fire there and takes 1 durability.
-  **Any block, anywhere** (F1). Not on non-air spaces.
+- Use on obsidian or crying obsidian: if the space in front of the clicked face is air, places Dark Fire there and takes
+  1 durability. On any other block nothing happens and no durability is lost (F1). No frame check.
+
+### 2.4 Enchanting Aptitude: the first failed light (`tnt-and-portal #44`, built 2026-12-17)
+
+The first failed portal a player lights by hand gives +5 **Enchanting Aptitude** (R53, R73, D102, D103), once, kept through death.
+Creative Magic: attribute `creativemagic:enchanting_aptitude` (default 0, range 0 to 100, synced, added to players); `PortalFailureHandler`
+calls `EnchantingAptitude.onFailedPortal` for the player remembered as the lighter in `PortalFailureEffects` (dispensers and lava
+have no lighter: no bonus; earlier failures do not count). The once flag sits in `Player.PERSISTED_NBT_TAG`
+(`creativemagic:failed_portal_bonus`) and the bonus is a permanent modifier with a fixed UUID; it is put back on `PlayerEvent.Clone`
+and on login when the flag is set and the modifier is missing.
+
+Use: the points add to the item's enchantability inside `EnchantmentHelper.selectEnchantment` (`EnchantmentHelperAptitudeMixin`, a
+redirect of `getEnchantmentValue`, active only while `EnchantmentMenuAptitudeMixin` runs a table pick), so loot and trades read the item's
+own value. Easy Magic's menu calls the same private method, so one wrap serves both. The level costs shown at the table do not change,
+only which enchantments come; the stats text says so. Stats screen: L2 Library `AttributeEntry` after its ten lines (order 11000, behind a
+class-loading guard), text key `creativecompat.attribute.desc.creativemagic.enchanting_aptitude`.
 
 ## 3. What the pack changes
 
@@ -87,7 +97,7 @@ any ordinary fire (owner ruling R3, plan_scratch_findings_1121 F10, 2026-11-21).
   invisible (the client skips rendering air). It now relies on the fire tag.
 - **Item:** `FlintAndTerraSteelItem extends FlintAndSteelItem` and overrides `useOn` without calling the parent, so
   vanilla's fire placement and portal checks are skipped.
-- **With Immersive Portals (2026-11-07, [plan_portal_changes.md](plan_portal_changes.md) N1):** IP redirects
+- **With Immersive Portals (2026-11-07, [plan_portal_changes.md](old_plans_need_execute/plan_portal_changes.md) N1):** IP redirects
   `PortalShape.findEmptyPortalShape` in `BaseFireBlock#onPlace` and, when its own `onFireLitOnObsidian` built a
   portal, returned an empty shape, so `PortalSpawnEvent` never fired and ordinary fire lit seamless portals.
   Creative Magic's `IPFireGateMixin` makes `onFireLitOnObsidian` (and the crouch-ignite path) return false, so the
@@ -98,6 +108,9 @@ any ordinary fire (owner ruling R3, plan_scratch_findings_1121 F10, 2026-11-21).
   `PortalFailureHandler` is still the only place that creates vanilla portal blocks. The gate also posts the
   `PortalSpawnEvent` vanilla would have posted (IP's redirect returns an empty shape in `normal` mode), so the frame
   fails when the fire lands.
+- **Small frames (DF49, `generators-and-tests #54`):** a walkable Dark Fire frame smaller than 2 x 3 (down to 1 x 2)
+  that Immersive Portals declines, or without Immersive Portals, is filled with vanilla portal blocks by
+  `PortalFailureHandler.lightSmallFrame` (vanilla has no frame under 2 x 3).
 - **Smaller Nether Portals:** a flint-and-steel click near obsidian queues a task that fills a fire-holding frame
   with vanilla portal blocks and then posts `PortalSpawnEvent` (through Collective, which ignores a cancel). The
   failure handler counts `minecraft:nether_portal` as frame interior, so those frames turn to crying obsidian and the
@@ -108,12 +121,12 @@ any ordinary fire (owner ruling R3, plan_scratch_findings_1121 F10, 2026-11-21).
 
 ### Findings (2026-10-18)
 
-- **F1. Flint and Terrasteel places Dark Fire on any air block. Your call.** The code calls itself temporary: no
+- **F1. Flint and Terrasteel placed Dark Fire on any air block. Done: obsidian and crying obsidian only (owner, 2026-12-24).** The code calls itself temporary: no
   frame check, so it's also a permanent, unspreading fire and light source anywhere (it damages and ignites mobs
   standing in it). The intended version (per its comment) only places inside a valid obsidian frame. Also: its
   javadoc names a `TerraFireBlock` that no longer exists. DECIDED 2026-10-29: place only on solid blocks; new Dark Fire
   behaviour: faster, reversed animation, no spreading, burns wood blocks very fast with a high ash chance, sustained by
-  every fire and soul-fire sustain block (add more magic sustain blocks). Not built (TODO `gameplay/tnt-and-portal #5`).
+  every fire and soul-fire sustain block (add more magic sustain blocks). TODO `gameplay/tnt-and-portal #5`.
 - **F2. Dark Fire lights portals in any dimension. Your call.** Vanilla only lights portals in the Overworld and the
   Nether; `DarkFireBlock#onPlace` has no such check, so a frame in the End or another dimension opens (and leads to
   the Nether). Add the dimension check, or keep it. DECIDED 2026-10-29: Overworld only. Not built (TODO
@@ -125,7 +138,7 @@ any ordinary fire (owner ruling R3, plan_scratch_findings_1121 F10, 2026-11-21).
   next block update next to it, then vanishes. The comment says soul fire "is the same flame crying obsidian produces
   when lit", which isn't true in vanilla. Harmless; it reads as a puff.
 - **F5. Diagnostic log on every portal attempt** (`[PortalFailureHandler] PortalSpawnEvent fired, state=...`), kept
-  "until confirmed working". Remove after NP-01 to NP-05 pass. In [TODO](todo/TODO.md) `gameplay/tnt-and-portal #4`.
+  "until confirmed working". Remove after NP-01 to NP-05 pass. In [TODO](todo/todo.csv) `gameplay/tnt-and-portal #4`.
 - **F6.** FIXED 2026-10-19 (comment names the fire tag). **Stale comment in `DarkFireBlock#onPlace`:** it still says "Dark Fire's isAir() override means PortalShape's
   interior check already accepts it"; the override is gone (the class comment above it explains the fire tag).
 
@@ -144,7 +157,7 @@ any ordinary fire (owner ruling R3, plan_scratch_findings_1121 F10, 2026-11-21).
 
 ## 5. File map
 
-- patcherMod: [dimension/PortalFailureHandler.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/dimension/PortalFailureHandler.java), [block/DarkFireBlock.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/block/DarkFireBlock.java), [block/CreativeEngineeringBlocks.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/block/CreativeEngineeringBlocks.java) (registration), [item/FlintAndTerraSteelItem.java](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/item/FlintAndTerraSteelItem.java), `item/CreativeEngineeringItems.java` (registration).
+- patcherMod: [dimension/PortalFailureHandler.java](../development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/dimension/PortalFailureHandler.java), [block/DarkFireBlock.java](../development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/block/DarkFireBlock.java), [block/CreativeEngineeringBlocks.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/block/CreativeEngineeringBlocks.java) (registration), [item/FlintAndTerraSteelItem.java](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/item/FlintAndTerraSteelItem.java), `item/CreativeEngineeringItems.java` (registration).
 - Assets: Creative Common `assets/creativeengineering/{blockstates/dark_fire.json, models/block/dark_fire_0/1.json, models/item/flint_and_terrasteel.json, textures/block/dark_fire_*.png, textures/item/flint_and_terrasteel.png}`. `kubejs/assets/creativeengineering/textures/block/dark_fire_*.png` are different images with the same names; the KubeJS copy is the one the game shows.
 - KubeJS: [blocktags.js](../kubejs/server_scripts/tags/blocktags.js) (fire tag), [progression.js](../kubejs/server_scripts/magic/progression.js) (recipe), [namechanges.js](../kubejs/client_scripts/namechanges.js), `item_dict.js` (`i.flint_and_terrasteel`), `block_dict.js` (`b.dark_fire`).
 
@@ -156,27 +169,32 @@ None. The flood fill could be unit-tested headlessly like the worldgen tools (`t
 
 Survival, Overworld, a fresh obsidian frame (4 × 5, corners optional) each time.
 
-- [ ] **NP-01 Flint and steel fails:** light the frame -> no portal, fire-extinguish sound, a soul-fire puff, every
-  frame block except corners is now crying obsidian. `latest.log` has the `PortalSpawnEvent fired` line.
+- [x] **NP-01 Flint and steel fails:** light the frame -> no portal, fire-extinguish sound, a soul-fire puff, every
+  frame block except corners is now crying obsidian. `latest.log` has the `PortalSpawnEvent fired` line. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-01).*
 - [ ] **NP-02 Fire charge and dispenser fail:** same result with a fire charge and with a dispenser firing one.
 - [ ] **NP-03 Dark Fire works:** craft Flint and Terrasteel (flint + terrasteel ingot), use it on the inside bottom of
   the frame -> portal forms; the item loses 1 durability.
 - [ ] **NP-04 Z axis:** build the frame along the other axis -> same result for NP-01 and NP-03.
 - [ ] **NP-05 Travel and return:** go through the NP-03 portal -> a portal forms in the Nether; walk back through it ->
   back in the Overworld.
-- [ ] **NP-06 Smaller frame:** the smallest frame Smaller Nether Portals allows -> Dark Fire lights it; flint and steel
-  ruins it.
-- [ ] **NP-07 Big frame:** a 23 × 23 frame (vanilla's largest) -> Dark Fire lights it; flint and steel turns it all to
-  crying obsidian.
-- [ ] **NP-08 Open frame:** a frame with one block missing -> flint and steel just lights fire (no portal shape, so
-  nothing happens to the obsidian).
-- [ ] **NP-09 Dark Fire anywhere (F1):** use Flint and Terrasteel on a dirt floor -> Dark Fire stays there, lights the
+- [ ] **NP-06 Smaller frame:** the minimum interior is 1 x 2 (walkable; owner, 2026-12-10, generators-and-tests #54): a
+  1 x 1 interior makes no portal; a 1 x 2 one -> Dark Fire lights it; flint and steel ruins it. Without Immersive Portals (or with its mode `vanilla`), the 1 x 2 frame lights vanilla portal blocks (DF49).
+- [x] **NP-07 Big frame:** a 23 × 23 frame (vanilla's largest) -> Dark Fire lights it; flint and steel turns it all to
+  crying obsidian. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-02).*
+- [x] **NP-08 Open frame:** a frame with one block missing -> flint and steel just lights fire (no portal shape, so
+  nothing happens to the obsidian). *2026-12-04 scratch server PASSED (r1204, SQ-W2G-02).*
+- [ ] **NP-09 Dark Fire on obsidian (F1):** use Flint and Terrasteel on dirt -> nothing; on an obsidian floor -> Dark Fire stays there, lights the
   area slightly, sets a zombie walking into it on fire, doesn't spread to nearby wood.
-- [ ] **NP-10 Dark Fire on a wall:** use it on the side of a stone wall -> Dark Fire placed beside the wall stays.
+- [ ] **NP-10 Dark Fire on a wall:** use it on the side of an obsidian wall -> Dark Fire placed beside the wall stays.
   Break the wall -> it disappears.
 - [ ] **NP-11 Other dimension (F2):** in the End, build a frame and use Flint and Terrasteel -> note whether a portal
   forms and where it leads.
 - [ ] **NP-12 Old portal:** a portal lit before the feature (or one in an old world) still works.
+- [ ] **NP-13 Failure looks:** light a frame with a new flint and steel -> a soul cry and purple dust in the portal's
+  shape; half a second later a bang, the frame is crying obsidian, the dust turns white and is gone within a second. You
+  take no damage; the flint and steel has 48 of 64 uses left.
+- [ ] **NP-14 Enchanting Aptitude (`tnt-and-portal #44`):** light a new frame with flint and steel as a survival player, then a second frame -> the attribute reads 0, then 5, and 5 after the second failure (no second bonus). *Server half PASSED (r1221a/r1221b, SQ-NP-20; the bot cannot test death).* Die and respawn -> still 5 (owner, in game).
+- [ ] **NP-15 Stats line (`tnt-and-portal #44`):** inventory, Attributes tab, with the attribute at 5 -> a line "Enchanting Aptitude 5"; its description says it helps at the enchanting table and that the level costs stay the same (owner look CQ-NP-20, [user_checks.md](testing/user_checks.md)). Then enchant an item at the table and check the offered enchantments differ from before the bonus.
 
 ## 8. History
 
@@ -189,3 +207,4 @@ Survival, Overworld, a fresh obsidian frame (4 × 5, corners optional) each time
   portal. Built and installed 16:44; scratch SQ-PRT-01, -02 queued.
 - 2026-11-21: lightning on a frame no longer turns it to crying obsidian first (Immersive Weathering growth skipped on
   frame obsidian, section 2.1); SQ-PRT-01 rerun queued.
+- 2026-12-17: the first failed light gives +5 Enchanting Aptitude, once (2.4, `tnt-and-portal #44`; Creative Magic and Compat). SQ-NP-20 PASS, CQ-NP-20 and the death check are the owner's.

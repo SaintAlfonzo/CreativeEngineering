@@ -1,6 +1,6 @@
 # Brief: potions / potions
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# potions`, Sub `potions` (rows 2 to 9 open, row 1 Complete). Feature
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# potions`, Sub `potions` (rows 2 to 9 open, row 1 Complete). Feature
 writeups: [potions.md](../potions.md) (test prefix `PO-`, last PO-26) and [effects.md](../effects.md) (prefix `EF-`).
 Main code: [potions.js](../../kubejs/startup_scripts/cooking/potions.js) (all potions and mixes) and Creative Common
 `fluidbrewing/` + `potion/` (`development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/`, shortened

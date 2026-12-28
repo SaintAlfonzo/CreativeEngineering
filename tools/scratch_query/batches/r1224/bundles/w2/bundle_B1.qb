@@ -1,0 +1,78 @@
+@@section 1
+@@title bundle B1 (run batch, not queue rows): C1_crops.qb s_food.qb
+@@date 2026-12-24
+@@phase server
+@@text Run-only copy of plan rows that share one group B boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@table
+
+## SQ-LO-41 | Explorer maps and LC map trades point at real structures with folding on
+@group B
+@commands a cartographer's explorer map trade and a Lightman's Currency map trade with folding on
+@pass LO-09: each map's target is a structure start (`cdevtest under` at the target)
+@jars creativecommon creativedelight creativeatmosphere creativedevtools
+@sources feature_writeup/locate.md
+@tier T2
+@reviewed 2026-12-08
+@from LO-09
+@code development/creativeWorldgen
+@family server/worldgen/structures
+@feature locate
+# `cdevtest trades` prints each result stack with its NBT (TestCtx.describe), so the explorer map's target is the
+# Decorations x / z of the offered filled_map (made when the offers are first built). Level 2 cartographer: ocean
+# explorer map; level 3: woodland explorer map. The Lightman's Currency map trade needs a trade taken as a player (no
+# verb; S4_drafts.qb SQ-FX-02): by hand
+pace 0.5
+> forceload add 12160 12448 12175 12463
+sleep 3
+> fill 12160 199 12448 12175 199 12463 minecraft:stone
+> fill 12160 200 12448 12175 204 12463 minecraft:air
+> summon mca:male_villager 12164.5 200 12452.5 {NoAI:1b,PersistenceRequired:1b,Tags:["lo41a"],VillagerData:{profession:"minecraft:cartographer",level:2,type:"minecraft:plains"}}
+> summon mca:male_villager 12170.5 200 12452.5 {NoAI:1b,PersistenceRequired:1b,Tags:["lo41b"],VillagerData:{profession:"minecraft:cartographer",level:3,type:"minecraft:plains"}}
+sleep 2
+> cdevtest trades @e[tag=lo41a,limit=1]
+waitlog verb=trades type=mca:male_villager uuid=\S+ offers=\d+ 600
+capture MA verb=trades offer=\d+ .*result=minecraft:filled_map\*1\{.*Decorations:\[\{id:"\+",rot:-?\d+\.\d+d,type:\d+b,x:(-?\d+)\.\d+d,z:(-?\d+)\.\d+d\}\]
+> cdevtest trades @e[tag=lo41b,limit=1]
+waitlog verb=trades type=mca:male_villager uuid=\S+ offers=\d+ 600
+capture MB verb=trades offer=\d+ .*result=minecraft:filled_map\*1\{.*Decorations:\[\{id:"\+",rot:-?\d+\.\d+d,type:\d+b,x:(-?\d+)\.\d+d,z:(-?\d+)\.\d+d\}\]
+> kill @e[tag=lo41a]
+> kill @e[tag=lo41b]
+> forceload add {MA1-32} {MA2-32} {MA1+32} {MA2+32}
+sleep 30
+> cdevtest under {MA1} {MA2} 2
+> forceload remove {MA1-32} {MA2-32} {MA1+32} {MA2+32}
+> forceload add {MB1-32} {MB2-32} {MB1+32} {MB2+32}
+sleep 30
+> cdevtest under {MB1} {MB2} 2
+> forceload remove {MB1-32} {MB2-32} {MB1+32} {MB2+32}
+count verb=under starts=[1-9]\d* == 2
+look the two `under` start lines name an ocean monument and a woodland mansion (ids in the per-start lines) at the map targets; the LC map trade (second half of LO-09) by hand
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## FS-01 | Quark's sort keeps every item of a 2-tall fridge that holds an oversized stack (cooking/kitchen #7)
+@family server/data/food
+@feature creative_delight
+@group B
+@commands the test script of the plan doc: a 2-tall fridge with 64 mushroom stew, 30 apples, 20 bread, 15 carrots and 9 cooked beef; Quark's own container sort run on it; the totals read again after 5 s
+@pass both reads say PASS: the totals are unchanged and no slot holds more than its item's stack size; no `[quark-sort]` line, which would mean an item could not be put back (cooking/kitchen #7; FS-01 to FS-03). The button click itself (FS-04) sends the same server call
+@fails stew 32 and no apples or carrots: `QuarkSortingHandlerMixin` (Creative Compat) did not apply; no zfridgesort command: the script failed to load, read kubejs/server.log
+@jars creativecommon creativedelight creativedevtools
+@sources feature_writeup/recipes_cooking.md
+@tier T2
+@reviewed 2026-12-23
+@from FS-01 to FS-03 (testing/fridge_sort/plan.md)
+edit cp "$INST/feature_writeup/testing/fridge_sort/zz_scratch_fridgesort.js" kubejs/server_scripts/
+restart
+> forceload add 60432 17000 60447 17015
+sleep 2
+> execute positioned 60436 64 17004 run zfridgesort run
+expect \[zfridgesort\] run: PASS .*oversized=0
+sleep 5
+> execute positioned 60436 64 17004 run zfridgesort check
+expect \[zfridgesort\] check: PASS .*oversized=0
+reject \[zfridgesort\] \w+: FAIL
+reject \[quark-sort\]
+> fill 60438 63 17006 60438 65 17006 minecraft:air
+> forceload remove 60432 17000 60447 17015
+edit rm kubejs/server_scripts/zz_scratch_fridgesort.js
+restart

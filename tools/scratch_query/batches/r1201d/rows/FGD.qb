@@ -1,0 +1,207 @@
+# Scratch queue rows FGD (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/FGD.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title SQ-FGDC Fungi census rerun, 2026-11-02 ([plan_creative_delight.md](../plan_creative_delight.md) I, r1102 [scratch_run_2026-11-02.md](scratch_run_2026-11-02.md) 8; the mushroom half of SQ-FGD-12 and SQ-FGD-15)
+@@family server/worldgen/structures
+@@feature fungi_delight
+@@code development/creativeDelight/members/fungi/src development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mooshroom development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/SpawnTuning.java kubejs/data/creativeworldgen/kubejs/worldgen/mob_spawns.js kubejs/data/creativeworldgen/kubejs/worldgen/mushroom_spawns.js kubejs/generation_scripts/worldgen/mob_spawns.json kubejs/generation_scripts/worldgen/mushroom_spawns.json development/creativeWorldgen/src/main/resources/packs/fungidelight
+@@phase worldgen
+@@date 2026-11-02
+@@jars creativecommon creativedelight
+@@sources feature_writeup/old_plans_need_execute/plan_creative_delight.md feature_writeup/testing/scratch_run_2026-11-02.md
+@@prep B: spawn-animals=true
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && printf '%s' '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"minecraft:mushroom_fields"}}}' > kubejs/data/zztest/dimension/mushroom.json
+@@text
+@@text Targets the installed `mods/creativedelight-1.0.0.jar` (Fungi `-02`). r1102 could not judge these: its mushroom-fields
+@@text square held 3 mushroom-fields chunks in ocean (the locate result is the nearest edge, not the middle), and five 300-radius
+@@text squares held 3 animals in total (chunk-generation spawns are sparse, gotchas.md). Run with the truffle-dirt fix (I6) in, so
+@@text SQ-FGD-14 shares the world. Fresh group B world (`prep_srv.sh OUT cdj5c B spawn-animals=true`, seed 8675309), disk check first
+@@text (`df -h /`, Chunky squares of 300 take about 1 GB each). Batches go in `tools/scratch_query/batches/<run>/`, offline counts
+@@text with `tools/scratch_query/region_blocks.py`.
+@@text
+@@table
+## SQ-FGD-12m | mushroom fields: 300+ chunks; huge forms (inky or morel) about 1 in 11 chunks; singles at the surface; colonies on dirt
+@group B (fresh)
+@commands Chunky radius 150 in the scratch dimension `zztest:mushroom` (fixed biome mushroom_fields); offline `region_blocks.py blocks` for inky / morel singles and `*_mushroom_block` (huge forms) with `--box` over the square
+@pass at least 300 mushroom_fields chunks in the square; huge forms (inky or morel together) in about 1 of 11 chunks, 30 to 45 of 400 (owner ruling 2026-12-12, measured 37 of 400; "chunks with a match by surface biome"); inky cap and morel singles present at the surface; colonies only over dirt / podzol
+@fails dimension missing: the prep line or KubeJS data not read at world creation (BATCH-FAULT); zero huge forms: `[mushroom-spawns]` log line, `mushroomSpawns` in CEConfig
+@reviewed 2026-12-14
+@from batches/r1103w/w_11_B.qb
+# 2026-12-02: seed 8675309 holds 2 mushroom_fields grid points, so the section's prep adds the dimension zztest:mushroom (overworld terrain, mushroom_fields everywhere); 1700 1500 is land on this seed
+> chunky cancel
+> chunky shape square
+> chunky world zztest:mushroom
+> chunky center 1700 1500
+> chunky radius 150
+> chunky start
+waitlog Task finished 5400
+> save-all flush
+waitlog Saved the game 300
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/mushroom" 'fungidelight:(inky_cap|morel)_mushroom_block$' --box 1550 1350 1850 1650
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/mushroom" '(fungidelight:(inky_cap|morel)_mushroom|minecraft:(brown|red)_mushroom)$' --box 1550 1350 1850 1650
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/mushroom" 'fungidelight:[a-z_]+_colony$' --near 'minecraft:(dirt|coarse_dirt|podzol|rooted_dirt|grass_block|mycelium|moss_block)$' --box 1550 1350 1850 1650
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/mushroom" 'minecraft:mycelium$' --box 1550 1350 1850 1650 | grep -i 'surface biome'
+bootreject (?i)(error|exception).*mushroom-spawns
+look "chunks with a match by surface biome": mushroom_fields at least 300 chunks; huge forms (inky or morel together) in about 1 of 11 chunks, 30 to 45 of 400 (R4 2026-12-13: keep the current density); inky and morel singles at depth 0..1; colonies next to dirt / podzol
+
+## SQ-FGD-15c | animal census with enough animals; summoned and egg mooshrooms all red
+@group B, same world
+@commands natural animals: a bot in `zztest:mushroom` (mushroom_fields everywhere), rounds of `/cdevtest tickwarp 1200`, count by `Type`, kill; a bot in a dark forest and a mangrove swamp, rounds of `/cdevtest natspawn X Z creature calls=20000 keep` on three chunks (vanilla's natural spawner without the mob cap, one line per entity type), count by `Type`, kill; then `/summon` 20 `minecraft:mooshroom`, 20 `fungidelight:inky_cap_cow` and 20 `morel_cow` in each biome and 20 mooshroom spawn eggs (FGD-29: summoned and egg mooshrooms all red)
+@pass mushroom fields: at least 20 mooshrooms per sample and about 25 % brown among naturally generated ones; dark forest about 50 % brown; Fungi cows rare in dark forest, morel cows in swamps (r1102: 3 morel cows in the mangrove swamp, 0 elsewhere), both common in mushroom fields; summoned and egg mooshrooms all red
+@fails too few natural animals: read the `verb=natspawn type=` lines (other animals but no mooshroom = ground tag `mooshrooms_spawnable_on` or the `mooshroom_dark_forests` rule; no animals at all = wrong chunk, see `biome=`); wrong share: `SpawnTuning.brownChance` and the two `brown_chance` rules of `mob_spawns.json`
+@reviewed 2026-12-03
+@from batches/r1103w/w_11_B.qb
+# r1203 fix (2026-12-03): the mushroom half moved to the section's scratch dimension zztest:mushroom (seed 8675309 has 2 mushroom_fields grid points, in
+# deep ocean). The Chunky squares held 0 natural mooshrooms or Fungi cows in all three biomes (chunk generation spawns are sparse, gotchas.md), and no
+# [mob-spawns] line names brown_chance. Natural animals now come from live spawning round a bot (MooshroomFamily.onSpecialSpawn colors NATURAL and
+# CHUNK_GENERATION alike): per round 1200 ticks (3 creature cycles), count, kill. The `if entity` line prints every entity there, so a 0 is readable
+> forceload add 1692 1492 1708 1508
+sleep 2
+> gamerule maxEntityCramming 0
+> gamerule doMobSpawning true
+> gamerule doMobLoot false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> locate biome minecraft:dark_forest
+waitlog (nearest minecraft:dark_forest is at|Could not find) 600
+capture DF nearest minecraft:dark_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> locate biome minecraft:mangrove_swamp
+waitlog (nearest minecraft:mangrove_swamp is at|Could not find) 600
+capture MG nearest minecraft:mangrove_swamp is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+pace 0.3
+> execute in zztest:mushroom run forceload add 1692 1492 1708 1508
+> pbot spawn natmf 1700 120 1500 zztest:mushroom creative
+sleep 60
+repeat 30
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 120
+> execute in zztest:mushroom positioned 1700 80 1500 as @e[type=minecraft:mooshroom,distance=..170,nbt={Type:"red"}] run say FGD15n MF red
+> execute in zztest:mushroom positioned 1700 80 1500 as @e[type=minecraft:mooshroom,distance=..170,nbt={Type:"brown"}] run say FGD15n MF brown
+> execute in zztest:mushroom positioned 1700 80 1500 as @e[type=fungidelight:inky_cap_cow,distance=..170] run say FGD15n MF inky
+> execute in zztest:mushroom positioned 1700 80 1500 as @e[type=fungidelight:morel_cow,distance=..170] run say FGD15n MF morel
+> execute in zztest:mushroom positioned 1700 80 1500 if entity @e[type=!minecraft:player,type=!minecraft:item,distance=..170]
+> execute in zztest:mushroom positioned 1700 80 1500 run kill @e[type=!minecraft:player,type=!minecraft:item,distance=..170]
+end
+> pbot remove natmf
+# r1204 fix (2026-12-03): the overworld creature cap (10 for one player, counted over every loaded chunk) was held by the animals of the spawn
+# chunks (37 in the r1203c s34 world file, out of reach of the kill), so no round could spawn a mooshroom. natspawn skips the cap only: biome list,
+# ground, light and SpecialSpawn (brown_chance) are the real path. Chunks: the ones with the most dark forest / swamp ground on seed 8675309
+> pbot spawn natdf {DF1} 120 {DF3} minecraft:overworld creative
+sleep 60
+repeat 4
+> cdevtest natspawn {DF1-8} {DF3+6} creature calls=20000 keep
+waitlog \[cdevtest\] verb=natspawn done= 300
+> cdevtest natspawn {DF1-8} {DF3+22} creature calls=20000 keep
+waitlog \[cdevtest\] verb=natspawn done= 300
+> cdevtest natspawn {DF1-8} {DF3-26} creature calls=20000 keep
+waitlog \[cdevtest\] verb=natspawn done= 300
+> execute in minecraft:overworld positioned {DF1} 80 {DF3} as @e[type=minecraft:mooshroom,distance=..170,nbt={Type:"red"}] run say FGD15n DF red
+> execute in minecraft:overworld positioned {DF1} 80 {DF3} as @e[type=minecraft:mooshroom,distance=..170,nbt={Type:"brown"}] run say FGD15n DF brown
+> execute in minecraft:overworld positioned {DF1} 80 {DF3} as @e[type=fungidelight:inky_cap_cow,distance=..170] run say FGD15n DF inky
+> execute in minecraft:overworld positioned {DF1} 80 {DF3} as @e[type=fungidelight:morel_cow,distance=..170] run say FGD15n DF morel
+> execute in minecraft:overworld positioned {DF1} 80 {DF3} if entity @e[type=!minecraft:player,type=!minecraft:item,distance=..170]
+> execute in minecraft:overworld positioned {DF1} 80 {DF3} run kill @e[type=!minecraft:player,type=!minecraft:item,distance=..170]
+end
+> pbot remove natdf
+> pbot spawn natmg {MG1} 120 {MG3} minecraft:overworld creative
+sleep 60
+repeat 4
+> cdevtest natspawn {MG1-24} {MG3-10} creature calls=20000 keep
+waitlog \[cdevtest\] verb=natspawn done= 300
+> cdevtest natspawn {MG1-24} {MG3-42} creature calls=20000 keep
+waitlog \[cdevtest\] verb=natspawn done= 300
+> cdevtest natspawn {MG1-24} {MG3-26} creature calls=20000 keep
+waitlog \[cdevtest\] verb=natspawn done= 300
+> execute in minecraft:overworld positioned {MG1} 80 {MG3} as @e[type=minecraft:mooshroom,distance=..170,nbt={Type:"red"}] run say FGD15n MG red
+> execute in minecraft:overworld positioned {MG1} 80 {MG3} as @e[type=minecraft:mooshroom,distance=..170,nbt={Type:"brown"}] run say FGD15n MG brown
+> execute in minecraft:overworld positioned {MG1} 80 {MG3} as @e[type=fungidelight:inky_cap_cow,distance=..170] run say FGD15n MG inky
+> execute in minecraft:overworld positioned {MG1} 80 {MG3} as @e[type=fungidelight:morel_cow,distance=..170] run say FGD15n MG morel
+> execute in minecraft:overworld positioned {MG1} 80 {MG3} if entity @e[type=!minecraft:player,type=!minecraft:item,distance=..170]
+> execute in minecraft:overworld positioned {MG1} 80 {MG3} run kill @e[type=!minecraft:player,type=!minecraft:item,distance=..170]
+end
+> pbot remove natmg
+pace 2
+sleep 2
+shell for b in MF DF MG; do echo "$b natural: $(for k in red brown inky morel; do printf "%s %s  " $k "$(grep -c "FGD15n $b $k" logs/latest.log)"; done)"; done
+shell r=$(grep -c "FGD15n MF red" logs/latest.log); b=$(grep -c "FGD15n MF brown" logs/latest.log); n=$((r+b)); echo "MF $n mooshrooms, $b brown (25 % wanted, 10 to 40 accepted)"; [ $n -ge 20 ] && [ $((b*100)) -ge $((n*10)) ] && [ $((b*100)) -le $((n*40)) ]
+shell r=$(grep -c "FGD15n DF red" logs/latest.log); b=$(grep -c "FGD15n DF brown" logs/latest.log); n=$((r+b)); echo "DF $n mooshrooms, $b brown (50 % wanted, 25 to 75 accepted)"; [ $n -ge 20 ] && [ $((b*100)) -ge $((n*25)) ] && [ $((b*100)) -le $((n*75)) ]
+shell i=$(grep -c "FGD15n DF inky" logs/latest.log); m=$(grep -c "FGD15n DF morel" logs/latest.log); s=$(grep -c "FGD15n MG morel" logs/latest.log); echo "DF inky $i morel $m, MG morel $s (each at least 1)"; [ $i -ge 1 ] && [ $m -ge 1 ] && [ $s -ge 1 ]
+> execute in zztest:mushroom run forceload add 1676 1476 1724 1524
+sleep 10
+pace 0.2
+repeat 20
+> execute in zztest:mushroom run summon minecraft:mooshroom 1700 300 1500 {Tags:["fgd15mf"],NoGravity:1b}
+end
+repeat 20
+> execute in zztest:mushroom run summon fungidelight:inky_cap_cow 1700 300 1500 {Tags:["fgd15mf"],NoGravity:1b}
+end
+repeat 20
+> execute in zztest:mushroom run summon fungidelight:morel_cow 1700 300 1500 {Tags:["fgd15mf"],NoGravity:1b}
+end
+pace 2
+> execute in zztest:mushroom run spreadplayers 1700 1500 1 20 false @e[tag=fgd15mf]
+> execute as @e[tag=fgd15mf] run data merge entity @s {NoGravity:0b}
+sleep 3
+> execute as @e[type=minecraft:mooshroom,tag=fgd15mf,nbt={Type:"red"}] run say FGD15c MF summoned red
+> execute as @e[type=minecraft:mooshroom,tag=fgd15mf,nbt={Type:"brown"}] run say FGD15c MF summoned brown
+count FGD15c MF summoned red == 20
+reject FGD15c MF summoned brown
+> forceload add {DF1-24} {DF3-24} {DF1+24} {DF3+24}
+sleep 10
+pace 0.2
+repeat 20
+> summon minecraft:mooshroom {DF1} 300 {DF3} {Tags:["fgd15df"],NoGravity:1b}
+end
+repeat 20
+> summon fungidelight:inky_cap_cow {DF1} 300 {DF3} {Tags:["fgd15df"],NoGravity:1b}
+end
+repeat 20
+> summon fungidelight:morel_cow {DF1} 300 {DF3} {Tags:["fgd15df"],NoGravity:1b}
+end
+pace 2
+> spreadplayers {DF1} {DF3} 1 20 false @e[tag=fgd15df]
+> execute as @e[tag=fgd15df] run data merge entity @s {NoGravity:0b}
+sleep 3
+> execute as @e[type=minecraft:mooshroom,tag=fgd15df,nbt={Type:"red"}] run say FGD15c DF summoned red
+> execute as @e[type=minecraft:mooshroom,tag=fgd15df,nbt={Type:"brown"}] run say FGD15c DF summoned brown
+count FGD15c DF summoned red == 20
+reject FGD15c DF summoned brown
+> forceload add {MG1-24} {MG3-24} {MG1+24} {MG3+24}
+sleep 10
+pace 0.2
+repeat 20
+> summon minecraft:mooshroom {MG1} 300 {MG3} {Tags:["fgd15mg"],NoGravity:1b}
+end
+repeat 20
+> summon fungidelight:inky_cap_cow {MG1} 300 {MG3} {Tags:["fgd15mg"],NoGravity:1b}
+end
+repeat 20
+> summon fungidelight:morel_cow {MG1} 300 {MG3} {Tags:["fgd15mg"],NoGravity:1b}
+end
+pace 2
+> spreadplayers {MG1} {MG3} 1 20 false @e[tag=fgd15mg]
+> execute as @e[tag=fgd15mg] run data merge entity @s {NoGravity:0b}
+sleep 3
+> execute as @e[type=minecraft:mooshroom,tag=fgd15mg,nbt={Type:"red"}] run say FGD15c MG summoned red
+> execute as @e[type=minecraft:mooshroom,tag=fgd15mg,nbt={Type:"brown"}] run say FGD15c MG summoned brown
+count FGD15c MG summoned red == 20
+reject FGD15c MG summoned brown
+> fill {DF1+5} 200 {DF3-1} {DF1+7} 200 {DF3+1} minecraft:stone
+> pbot spawn egg {DF1+3} 201 {DF3} minecraft:overworld survival
+> pbot hold egg minecraft:mooshroom_spawn_egg 20
+repeat 20
+> pbot use egg {DF1+6} 200 {DF3} up
+end
+sleep 2
+> execute positioned {DF1+6} 201 {DF3} as @e[type=minecraft:mooshroom,distance=..6,tag=!fgd15df,nbt={Type:"red"}] run say FGD15c egg red
+> execute positioned {DF1+6} 201 {DF3} as @e[type=minecraft:mooshroom,distance=..6,tag=!fgd15df,nbt={Type:"brown"}] run say FGD15c egg brown
+count FGD15c egg red == 20
+reject FGD15c egg brown
+> pbot remove egg
+> gamerule maxEntityCramming 24
+> gamerule doMobLoot true
+> gamerule doDaylightCycle true
+look Fungi cows in the "natural" lines: both common in MF, rare in DF, morel cows in MG (weight 2 of the swamp animals)

@@ -1,0 +1,86 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224: server row for a TODO row of perf/runs/r1224/client_rows_world.csv whose client half a server read
+# proves. Superflat full pack server, own platform at x 60400 to 60415, z 17000 to 17015, y 61 to 70.
+
+@@section 1
+@@title r1224 server world: lit cooking blocks warm like a stove (TODO `temperature #91`)
+@@family server/blocks/gameplay
+@@feature cold_sweat
+@@phase server
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativeatmosphere creativedevtools
+@@sources feature_writeup/cold_sweat.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature
+@@table world
+
+## CSW-84a | Lit cooking blocks of other mods warm the player like the Farmer's Delight stove; unlit they do not (temperature #91)
+@group A
+@commands one bot on a platform in mid winter; two blocks beside it in turn: unlit stove, lit stove, lit Creative Delight oven, Quark deepslate and blackstone furnace, SecurityCraft keypad furnace, Engineer's Decor lab furnace; `world_temperature` of the bot 6 s after each
+@pass every lit block reads at least 1 point above the unlit stove and within 0.5 of the lit stove (all are 75 in HeatConfig.defaultBlocks); the oven, which needs magma under it to stay lit, is compared with a stove over the same magma
+@fails HeatConfig.defaultBlocks; a value equal to the unlit one: the block went out by itself (its state line shows lit=false). The Immersive Engineering and PneumaticCraft half stays with CSW-84 (draft, multiblock fixtures)
+@from CSW-84
+pace 0.5
+> forceload add 60400 17000 60415 17015
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> season set MID_WINTER
+> time set noon
+> fill 60400 61 17000 60415 62 17015 minecraft:stone
+> fill 60400 63 17000 60415 70 17015 minecraft:air
+> pbot spawn c84a 60407.5 63 17007.5 minecraft:overworld survival
+sleep 4
+> setblock 60409 63 17007 farmersdelight:stove[lit=false]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 63 17007 farmersdelight:stove[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+# the oven lights only over a heat source (oven.md 3.1): magma under a hopper, for the oven alone. Under the whole row the
+# magma warmed the bot past the keypad and lab furnace, which are no full blocks (65.0 for 45.5, r1224w1r)
+> setblock 60409 62 17007 minecraft:hopper
+> setblock 60409 61 17007 minecraft:magma_block
+> setblock 60409 63 17007 creativedelight:oven[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 63 17007 farmersdelight:stove[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 61 17007 minecraft:stone
+> setblock 60409 62 17007 minecraft:stone
+> setblock 60409 63 17007 quark:deepslate_furnace[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 63 17007 quark:blackstone_furnace[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 63 17007 securitycraft:keypad_furnace[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+> setblock 60409 63 17007 engineersdecor:small_lab_furnace[lit=true]
+sleep 6
+> cdevtest state 60409 63 17007
+> data get entity c84a ForgeData."creativeatmosphere:world_temperature"
+> setblock 60409 63 17007 minecraft:air
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); v=[float(x) for x in re.findall(r'c84a has the following entity data: (-?[0-9.]+)d', L)[-8:]]; print('CSW-84a unlit, stove, oven over magma, stove over magma, deepslate, blackstone, keypad, lab', v); sys.exit(0 if len(v)==8 and all(x >= v[0]+1 for x in v[1:]) and abs(v[2]-v[3]) <= 0.5 and all(abs(x-v[1]) <= 0.5 for x in v[4:]) else 1)"
+> pbot remove c84a
+> season set MID_SUMMER
+> fill 60400 61 17000 60415 70 17015 minecraft:air
+> forceload remove 60400 17000 60415 17015
+reject Unknown or incomplete command|Incorrect argument for command|That position is not loaded|Unknown block type

@@ -12,15 +12,6 @@ packed food, drops) is [loot.md](loot.md); this file is the jar.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=ca442e9150f0 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `conventions #15` | Testing | SQ-LOOT-02, SQ-RFX-16 to -18 | Global loot modifiers |
-| `conventions #16` | Testing | SQ-LOOT-01 to -06, SQ-RFX-30, -32 | Split Creative Loot out of Creative Worldgen |
-<!-- generated:status_index end open_work -->
-
 - Requires Creative Common, Creative Compat and LootJS (mandatory, AFTER). Required by Creative Worldgen (since
   2026-11-17); Creative Delight and Creative Brewing add the requirement with their next rebuild (plan P3, D25).
 - Registers the ancient corpse feature, its configured and placed features and the `creativeloot:ancient_corpses`
@@ -44,7 +35,7 @@ packed food, drops) is [loot.md](loot.md); this file is the jar.
   `loot/readme.md` (not copied into the jar).
 - **Java**: `CreativeLoot` (main class, logs `[creativeloot] loaded`), `CLResources` (was Worldgen's `CWGResources`:
   `text(path)` returns a jar resource, so `05_tuning.js` reads the tables from the pack folder in dev and from the jar
-  otherwise), `GlmMerge` and `mixin/LootModifierManagerMixin` (section 2).
+  otherwise), `GlmMerge` and `mixin/LootModifierManagerMixin` (section 2), `DifficultyChanceCondition` (the loot condition `creativeloot:difficulty_chance`, 2c).
 - **Tools** that read or write the tree: `tools/gen_loot_config.py` (`loot_config` generator), `tools/loot_census.py`,
   `tools/loot_breakdown.py`, `tools/optional_ref_audit.py`, `tools/loot_tuning_sim.js` (node sim: runs `loot_core.js`,
   `05_tuning.js`, `07_rules.js`, `09_drops.js`, `loottags.js`, `95_tag_capture.js`; `node tools/loot_tuning_sim.js`).
@@ -92,7 +83,7 @@ swaps and R table rewrites`. `_core/item_merges.js` (Common's item-merge runner)
 
 ## 2c. Ancient corpses and Visceral Heap remains (2026-11-18)
 
-[plan_corpses.md](plan_corpses.md) 3.2 and 3.4, TODO `corpses #2`, `#5`, `#7`. Only with the Corpse mod loaded; the
+[plan_corpses.md](old_plans_need_execute/plan_corpses.md) 3.2 and 3.4, TODO `corpses #2`, `#5`, `#7`. Only with the Corpse mod loaded; the
 decay, names and render are Creative Compat's ([creative_compat.md](creative_compat.md), Corpse decay).
 
 - **Java** `corpse/`: `AncientCorpseModifier` (the serializer, always registered; `data/creativeloot/forge/biome_modifier/ancient_corpses.json`
@@ -146,7 +137,27 @@ decay, names and render are Creative Compat's ([creative_compat.md](creative_com
   does not own since 2026-11-18). Worldgen values apply to chunks generated after the change. A block with
   `"requires": <mod id>` is skipped when the mod is absent (the remains on Biomes O' Plenty, the wood and copper armor
   sets on Immersive Armors and Everything Is Copper, the bone chunk and cracked bone drops on Philip's Ruins), which
-  keeps `tools/optional_ref_audit.py` clean. Loot tables in the jar: `corpse/cave`, `corpse/ocean` only.
+  keeps `tools/optional_ref_audit.py` clean. Loot tables in the jar: `corpse/cave`, `corpse/ocean`, `corpse/frozen` and
+  `chests/cold_equipment` (below).
+- **Offline check:** `tools/test_corpse_config.sh`: every value of the `ancient_corpses` block is read (a misspelled key
+  keeps its default silently) and fits the others.
+- **Cold equipment and frozen corpses** (2026-12-06, rows `loot-tables #4`, `biomes #21`; plan_cold_sweat.md 4, 6.6.4):
+  `chests/cold_equipment` is one warm piece (the curated item tag `#creativeloot:loot/cold_warm_wear`, 21 pieces at weight 1 each, dict key `i.t_loot_cold_warm_wear`, CS-124, `corpses #11`; extra weight on leather boots 7 and the other
+  leather pieces 1 each; leather worn 30% to 90%) and 1 to 3 cold supplies (snowballs, torches, coal, leather, rabbit
+  hide, cooked rabbit, sweet berries, packed ice). `corpse/frozen` rolls it once; Creative Worldgen's snow drift corpses
+  carry it in `creativeloot:corpse_loot`, so `CorpseHooks` rolls it on first open as for ancient corpses. A second pool
+  of `corpse/frozen` rolls 2 to 8 items at 65% (CS-158, `corpses #13`): a copy of the first pool of vanilla 1.19.2's
+  `minecraft:chests/igloo_chest` with vanilla's weights (apples, coal, gold nuggets, wheat, rotten flesh, a stone axe,
+  rarely an emerald; no golden apple, CS-192). The corpse's offhand copper shield (20% of corpses) is Creative
+  Worldgen's ([creative_worldgen.md](creative_worldgen.md) 4c).
+- **Clothing in structure chests** (`loot-tables #6`, CS-101, CS-111, CS-160, CS-187, CS-193; `07_rules.js`): one pool
+  of the cold equipment table is added to cold structure chests (snowy and taiga village houses and Simply Houses taiga
+  chests 15%; igloo, snowy tents, woodcutter treasure 30%), and a hot clothing pool (a worn warm-weather clothing piece
+  or a sun hat, Creative Atmosphere's tags) to desert and savanna houses and Terralith's desert generic chest 15%,
+  pyramids and jungle temples 30%, the Better Desert Temples wardrobe 60%. Each pool's chance goes through the loot
+  condition `creativeloot:difficulty_chance` (`DifficultyChanceCondition`), read when the chest is rolled: peaceful x1.5,
+  easy x1, normal x0.75, hard x0.5 (fixed in code, scaled chance capped at 1). Vanilla 1.19.2 has no such condition,
+  and the pre-roll tables are built once per reload. The frozen corpse's cold equipment roll is not scaled.
 - **Lang** `assets/creativeloot/lang/en_us.json`: `entity.creativeloot.ancient_corpse`, `entity.creativeloot.ancient_remains`.
 
 ## 2d. Wandering Trader spawn and offers (2026-11-24)
@@ -194,6 +205,18 @@ in Common; what the pools hold is still `kubejs/server_scripts/economy/wandering
   Ocean ones have no `NoGravity` (sinking itself: Compat SQ-CMP-16). Queue SQ-LOOT-11, CQ-LOOT-12.
 - [ ] **LOOT-12 Wandering Trader settings:** the carry-over from Common's file and the offer counts read from Loot's
   file ([wandering_trader.md](wandering_trader.md) WT-18). Queue SQ-WT-03, SQ-WT-04.
+- [ ] **LOOT-14 Cold equipment:** `/loot give @s loot creativeloot:chests/cold_equipment` a few times and open a frozen
+  corpse (CWG-16) -> one warm piece (often leather boots) and 1 to 3 cold supplies; the corpse holds them after the
+  first open, a second open rolls nothing more. Over a few rolls: the warm pieces are only
+  leather, goat fur, Wardrobe snowy and taiga pieces, Immersive Armors robes and the frontier cap (the item tag
+  `#creativeloot:loot/cold_warm_wear`, CS-124, `corpses #11`); never Pneumatic armor, horse armor or the ice pendant. A frozen corpse also rolls the igloo copy at 65% (2 to 8 items, no golden apple; CWG-17).
+- [ ] **LOOT-15 Clothing by temperature:** `/difficulty easy`, `/loot give @s loot minecraft:chests/igloo_chest` 20
+  times -> about 6 rolls carry a warm piece and cold supplies; `minecraft:chests/village/village_snowy_house` 20 times
+  -> about 3; `minecraft:chests/desert_pyramid` 20 times -> about 6 worn warm-weather pieces or sun hats (sombrero,
+  straw hat, summer hat); `minecraft:chests/village/village_plains_house` 20 times -> none (CS-160, `loot-tables #6`).
+- [ ] **LOOT-16 Clothing by difficulty:** `minecraft:chests/igloo_chest` 40 times on each difficulty -> about 18 rolls
+  with clothing on peaceful (x1.5), 12 on easy (x1), 9 on normal (x0.75), 6 on hard (x0.5); the multiplier is fixed,
+  no config key (CS-160, CS-187, `loot-tables #6`).
 - [ ] **LOOT-09 Remains:** remains in the Visceral Heap -> a hit breaks them and drops bones; they never despawn. Queue
   SQ-LOOT-09.
 

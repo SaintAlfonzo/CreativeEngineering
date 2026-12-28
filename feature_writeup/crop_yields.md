@@ -5,27 +5,13 @@ Soils and harvesting mechanics: [crops.md](crops.md). Bell pepper color weights:
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=908f19312cff -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (In Progress 1, Testing 6), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `farming/crops #56` | In Progress | S P | Adzuki, bush, peanut and mini cantaloupe soils |
-| `farming/crops #23` | Testing | S+ P T | Better soils raise crop yield |
-| `farming/crops #24` | Testing | S P T | Better soils raise nether crop yield |
-| `farming/crops #53` | Testing | S+ P T | Soil yield wave 2: rounded bases, no Fortune |
-| `farming/crops #54` | Testing | S+ P T | Own picks use soil yield |
-| `farming/crops #55` | Testing | S+ P T | Nether soil yield |
-| `farming/crops #57` | Testing | S P | Cave carrot growth soils |
-<!-- generated:status_index end open_work -->
-
-Second wave (rounded bases, no Fortune, own picks, bushes, nether soils, Botany Pots speed): [plan_crop_yields_wave2.md](plan_crop_yields_wave2.md), BUILT 2026-11-14 (jars built, not installed; SQ-SY-14 to -22 queued). Open: adzuki replant on Rich / Fertile Soil (plan 5.1).
+Second wave (rounded bases, no Fortune, own picks, bushes, nether soils, Botany Pots speed): [plan_crop_yields_wave2.md](old_plans_need_execute/plan_crop_yields_wave2.md), BUILT 2026-11-14 (SQ-SY-14 to -22 not run). Open: adzuki replant on Rich / Fertile Soil (plan 5.1).
 
 | Part | Status | Where |
 |---|---|---|
 | Current drop yields, every overworld farmland crop | reference (loot dump 2026-10-26) | section 2.1 |
 | Soil yield, overworld crops (26) | BUILT 2026-10-28; reworked 2026-11-03 to Rich +33% / Fertile Soil +66% of each crop's average, every crop on, Ender Crop out; Creative Delight jar in `mods/` 2026-11-03; SQ-SY-08 to -13 queued (the 2026-10-28 PASS covered the old values) | section 2.4, 3, `creativedelight/soil_yield.js` |
-| Wave 2: rounded bases, Fortune stripped from 77 crop tables, ripe seeds on cucumber and ghost pepper | BUILT 2026-11-14, not installed; SQ-SY-14, -15, -18 | sections 2.4, 3, 4 |
+| Wave 2: rounded bases, Fortune stripped from 77 crop tables, ripe seeds on cucumber and ghost pepper | BUILT 2026-11-14; SQ-SY-14, -15, -18 | sections 2.4, 3, 4 |
 | Wave 2: own picks (tomato vines, cucumber, ghost pepper, zucchini, 6 bushes, propelplant, colony shearing) | BUILT 2026-11-14, not installed; SQ-SY-16, -17, -19 | section 4 |
 | Wave 2: bushes (6) and nether crops (5) on the soil list | BUILT 2026-11-14, not installed; SQ-SY-17, -19, -20 | sections 2.2, 2.5, 4 |
 
@@ -75,7 +61,7 @@ soil columns are that mean with the soil yield at the default values (section 2.
 | Ender Crop | `ender_crop` | n/a | 1 Ender Pearl, 10% one more | 1 seed, 10% one more (1.1) | 1.10 | out | out | out |
 | Tobacco | `tobacco` | multi | 4 + 1 to 4 Tobacco Leaves (5 to 8) | 1 to 2 seeds (1.57) | 6.71 (base 6.5) | 8.86 | 11.00 | can't grow |
 | Flax (lower half) | `flax` | single | 1 Flax | 1 to 3 seeds (2.14) | 1.00 | 1.33 | 1.66 | can't grow |
-| Hemp (top) | `hemp` | multi | top: 1 to 4 Hemp Fibre (2.88); grown bottom: 1 to 4 (2.5) | 1 seed from each half | 2.88 (base 3) | 3.87 | 4.86 | can't grow |
+| Hemp (top) | `hemp` | multi | top: 1 to 4 Hemp Fiber (2.88); grown bottom: 1 to 4 (2.5) | 1 seed from each half | 2.88 (base 3) | 3.87 | 4.86 | can't grow |
 | Corn (lower half) | `corn` | single | 1 Corn per half (2 per plant) | 1 to 4 seeds per half (2.71) | 1.00 | 1.33 | 1.66 | can't grow |
 | Cave Carrots | `cave_carrots` | multi | 2 to 4 Cave Carrots | (the carrot is the seed) | 3.00 | 3.99 | 4.98 | can't grow |
 | Broccoli | `broccoli` | single | 1 Broccoli | 1 to 4 seeds (2.71) | 1.00 | 1.33 | 1.66 | can't grow |
@@ -227,7 +213,7 @@ Log line on every script load (boot and `/reload`; the switch values only change
 ## 4. Own picks and nether crops (wave 2, built 2026-11-14)
 
 Replaces the 2026-10-28 nether outline (tries / chance keys, all off), dropped on 2026-11-14 for the owner's rules in
-[plan_crop_yields_wave2.md](plan_crop_yields_wave2.md) 4 and 6.
+[plan_crop_yields_wave2.md](old_plans_need_execute/plan_crop_yields_wave2.md) 4 and 6.
 
 **Own picks.** A pick that drops its produce itself never rolls a loot table. Each pick block's `use` (SRG `m_6227_`)
 drops through `Block.popResource` (`m_49840_`); a `@ModifyArg` on that call hands the stack to
@@ -262,6 +248,15 @@ crop holds only on `#vintagedelight:ghost_pepper_soil`. What it lacked was the s
 | Ghost Pepper | Soul Soil | +33% | +66% |
 | Propelplant | netherrack, `#nylium` | +33% | refused (needs code, not a tag) |
 | Fungus colonies | none: they age only on Rich Soul Soil | +33% (their only growth soil) | not placeable |
+
+### Cranberries under water (built 2026-12-16)
+
+A cranberry used on dirt, sand, clay, gravel or farmland under still water plants a Cranberry Stem
+(`creativedelight:cranberry_stem`, Creative Delight `crops/CranberryStem.java`). It grows one block at a time, by random
+ticks or bone meal, to the surface and then puts Fruits Delight's cranberry bush on top, above the water. The water may
+be at most 4 blocks deep and open above; deeper, nothing is planted and the hotbar says so. The bush ripens as on land;
+picking it over water gives the land amount, soil extra included, times `[crop_drops] cranberryWaterYield` (2.0).
+Breaking the bush gives its normal drop. The bush on land is unchanged. A cut stem takes everything above it down.
 
 ## 5. Limits and findings
 
@@ -317,7 +312,7 @@ crop holds only on `#vintagedelight:ghost_pepper_soil`. What it lacked was the s
 
 Scratch run r1115 (2026-11-15, [scratch_run_2026-11-15.md](testing/scratch_run_2026-11-15.md) 8): wave 2 SQ-SY-14 to -21 PASS (`35 crops`, row fixed; sweet potato ripe at `age=5`), CQ-SY-22 PASS (soil tooltips +10 % / +20 %).
 
-Run as SQ-SY-01 to SQ-SY-07 in [testing/scratch_queue.md](testing/scratch_queue.md) (SY-n = SQ-SY-n). All PASS on
+Run as SQ-SY-01 to SQ-SY-07 in `scratch_queue.md` (removed 2026-12-01) (SY-n = SQ-SY-n). All PASS on
 2026-10-28 ([run log](testing/scratch_run_2026-10-28.md)), measured with `tools/soil_yield_probe/sy_probe.js`
 (`/syt roll`, 400 to 1500 loot rolls per case on placed blocks): wheat 1.00 / 1.71 / 1.49 per plant on farmland /
 Rich Farmland / Fertile Soil, carrots 3.71 / 4.42 / 4.20, rice and knife rice extra on Rich Soil only, corn extra on
@@ -327,7 +322,7 @@ Wave 2 is SQ-SY-14 to -22 (queued 2026-11-14; run after -08 to -13).
 
 ## 8. History
 
-- 2026-11-14: wave 2 built ([plan_crop_yields_wave2.md](plan_crop_yields_wave2.md)): bases rounded to 0.5 and moved to
+- 2026-11-14: wave 2 built ([plan_crop_yields_wave2.md](old_plans_need_execute/plan_crop_yields_wave2.md)): bases rounded to 0.5 and moved to
   `soil_yield.json`; Fortune stripped from 77 crop tables; ripe seeds on cucumber and ghost pepper; own-pick soil extra
   (9 mixins); six bushes and five nether crops on the soil list with Rich Soul Soil +33% and Fertile Soul Soil +66%;
   Botany Pots Rich x1.10 (Rich Farmland was x1.25), Fertile Soil x1.20 (new pot soil). Jars built, not installed.

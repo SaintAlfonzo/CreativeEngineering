@@ -1,0 +1,346 @@
+@@section 1
+@@title bundle A3 (run batch, not queue rows): S1_cans.qb S2_g5_merges_jars.qb
+@@date 2026-12-26
+@@phase server
+@@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@prep difficulty=normal spawn-animals=true spawn-npcs=true
+@@table
+
+## SQ-CN-10 | Canned golem: survival dyeing uses one dye, creative none
+@group A
+@commands a survival bot right-clicks a canned golem with 2 blue dye, then in creative with 2 green dye
+@pass CN-05: survival `held_after=minecraft:blue_dye*1` and `Color` 11b; creative `held_after=minecraft:green_dye*2` and `Color` 13b
+@fails CannedGolemDye.interact (shrink only when not creative) or the modified CannedGolemEntity mobInteract hook
+@jars creativedelight creativedevtools
+@sources feature_writeup/cans.md
+@tier T2
+@reviewed 2026-12-04
+@from CN-05
+@code development/creativeDelight/members/cannedgoods/src/main/java/com/SaintAlfonzo/creativedelight/cannedgoods/CannedGolemDye.java development/creativeDelight/members/cannedgoods/src/main/java/net/mcreator/cannedgoods/entity/CannedGolemEntity.java
+@family server/player/food
+@feature cans
+pace 0.5
+> forceload add 11064 11064 11095 11095
+sleep 1
+> fill 11064 -61 11064 11095 -61 11095 minecraft:stone
+> summon canned_goods:canned_golem 11070.5 -60 11070.5 {NoAI:1b,PersistenceRequired:1b,Tags:["cn3g"]}
+> pbot spawn cn3 11070.5 -60 11072.5 minecraft:overworld survival
+sleep 5
+> clear cn3
+> effect clear cn3
+> pbot pickup cn3 off
+> pbot inv cn3 set 0 minecraft:blue_dye 2
+> pbot inv cn3 select 0
+> pbot interact cn3 @e[tag=cn3g,limit=1]
+expect verb=pbot\.interact bot=cn3 target=canned_goods:canned_golem .*held_after=minecraft:blue_dye\*1\b
+> data get entity @e[tag=cn3g,limit=1] Color
+expect has the following entity data: 11b$
+> gamemode creative cn3
+> pbot inv cn3 set 0 minecraft:green_dye 2
+> pbot inv cn3 select 0
+> pbot interact cn3 @e[tag=cn3g,limit=1]
+expect verb=pbot\.interact bot=cn3 target=canned_goods:canned_golem .*held_after=minecraft:green_dye\*2\b
+> data get entity @e[tag=cn3g,limit=1] Color
+expect has the following entity data: 13b$
+> kill @e[tag=cn3g]
+> pbot remove cn3
+reject (\[cdevtest\] .*(done=0|error=)|Unknown or incomplete command|Incorrect argument for command|No entity was found)
+
+## SQ-CN-11 | Canned golem: a golem saved with the old `Color` NBT keeps its colour across a restart
+@group A
+@commands summon a golem with `Color:4b` (yellow, as the pre-repack mixin saved it), `save-all`, `restart`, read `Color`
+@pass CN-08: `Color` reads 4b after the restart and the golem is still there
+@fails CannedGolemDye.load / save (NBT key "Color") in the repacked CannedGolemEntity
+@jars creativedelight creativedevtools
+@sources feature_writeup/cans.md
+@tier T2
+@reviewed 2026-12-04
+@from CN-08
+@code development/creativeDelight/members/cannedgoods/src/main/java/com/SaintAlfonzo/creativedelight/cannedgoods/CannedGolemDye.java development/creativeDelight/members/cannedgoods/src/main/java/net/mcreator/cannedgoods/entity/CannedGolemEntity.java
+@family server/jarsets/food
+@feature cans
+pace 0.5
+> forceload add 11064 11096 11095 11127
+sleep 1
+> fill 11064 -61 11096 11095 -61 11127 minecraft:stone
+> summon canned_goods:canned_golem 11070.5 -60 11100.5 {NoAI:1b,PersistenceRequired:1b,Color:4b,Tags:["cn4g"]}
+> data get entity @e[tag=cn4g,limit=1] Color
+expect has the following entity data: 4b$
+> save-all flush
+waitlog Saved the game 120
+restart 600
+> forceload add 11064 11096 11095 11127
+sleep 10
+> data get entity @e[type=canned_goods:canned_golem,x=11070.5,y=-60,z=11100.5,distance=..2,limit=1] Color
+waitlog has the following entity data: 4b$ 30
+> kill @e[tag=cn4g]
+reject Unknown or incomplete command|Incorrect argument for command
+
+## SQ-MG-51 | Capuchin monkey takes the Neapolitan banana and is tamed by it
+@group A
+@commands a bot holding 32 `neapolitan:banana` right-clicks a pinned capuchin 25 times; `/data get` its Owner; `/cdevtest tagsof neapolitan:banana`
+@pass MG-04: the banana is in `#alexsmobs:bananas`; at least one click takes a banana (held count drops); the capuchin has an Owner after the clicks (Alex's Mobs tames on a banana 1 in 5)
+@fails the banana pair in `kubejs/data/creativedelight/kubejs/alexsmobs/item_merges.js` (Neapolitan banana into `#forge:crops/banana` / `#alexsmobs:bananas`); a stale tag after a jar change (full restart)
+@jars creativedelight
+@sources feature_writeup/item_merges.md feature_writeup/mixed_jars.md feature_writeup/can_parity.md feature_writeup/large_meals.md feature_writeup/potions.md
+@tier T2
+@reviewed 2026-12-04
+@from MG-04
+@code kubejs/data/creativedelight/kubejs/alexsmobs/item_merges.js kubejs/data/creativedelight/kubejs/neapolitan/item_merges.js
+@odds 0.2 25
+@family server/player/food
+@feature can_parity item_merges large_meals mixed_jars potions
+pace 0.5
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 58000 52000 58031 52031
+sleep 2
+> fill 58000 -60 52000 58031 -50 52031 minecraft:air
+> fill 58000 -61 52000 58031 -61 52031 minecraft:grass_block
+> pbot spawn mg51 58004.5 -60 52004.5 minecraft:overworld survival
+sleep 5
+> clear mg51
+> effect clear mg51
+> pbot pickup mg51 off
+> cdevtest tagsof neapolitan:banana
+expect verb=tagsof id=neapolitan:banana item_tags=\S*alexsmobs:bananas
+> summon alexsmobs:capuchin_monkey 58006.5 -60 52004.5 {PersistenceRequired:1b,Tags:["mg51c"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+sleep 2
+> pbot inv mg51 set 0 neapolitan:banana 32
+> pbot inv mg51 select 0
+pace 0.3
+repeat 25
+> pbot interact mg51 @e[tag=mg51c,limit=1]
+end
+pace 0.5
+count verb=pbot\.interact bot=mg51 target=alexsmobs:capuchin_monkey hand=main held_before=neapolitan:banana\*\d+ result=(CONSUME|SUCCESS) >= 1
+> data get entity @e[tag=mg51c,limit=1] Owner
+expect has the following entity data: \[I; -?\d+
+> kill @e[tag=mg51c]
+> pbot remove mg51
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
+look the interact lines: the held banana count drops on the feeding clicks; a tamed capuchin then sits on a click (result SUCCESS, count kept)
+
+## SQ-MG-52 | Jungle leaves drop no bananas: 24 survival breaks and 400 loot rolls
+@group A
+@commands 24 jungle leaves broken by the fake player with an empty hand; `/cdevtest loot` 400 rolls on one more
+@pass MG-05: no banana (`neapolitan:banana`, `alexsmobs:banana`) in any break drop or loot roll; the leaves do drop (sticks or saplings somewhere)
+@fails `config/alexsmobs.toml` `bananasDropFromLeaves` (must stay false); a jungle leaves loot modifier of another mod
+@jars creativedelight
+@sources feature_writeup/item_merges.md feature_writeup/mixed_jars.md feature_writeup/can_parity.md feature_writeup/large_meals.md feature_writeup/potions.md
+@tier T2
+@reviewed 2026-12-04
+@from MG-05
+@code config/alexsmobs.toml kubejs/data/creativedelight/kubejs/alexsmobs/item_merges.js
+@family server/player/food
+@feature can_parity item_merges large_meals mixed_jars potions
+pace 0.3
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 58032 52000 58063 52031
+sleep 2
+> fill 58032 -60 52000 58063 -50 52031 minecraft:air
+> fill 58032 -61 52000 58063 -61 52031 minecraft:grass_block
+> fill 58034 -60 52002 58039 -60 52005 minecraft:jungle_leaves[persistent=true]
+> cdevtest break 58034 -60 52002
+> cdevtest break 58034 -60 52003
+> cdevtest break 58034 -60 52004
+> cdevtest break 58034 -60 52005
+> cdevtest break 58035 -60 52002
+> cdevtest break 58035 -60 52003
+> cdevtest break 58035 -60 52004
+> cdevtest break 58035 -60 52005
+> cdevtest break 58036 -60 52002
+> cdevtest break 58036 -60 52003
+> cdevtest break 58036 -60 52004
+> cdevtest break 58036 -60 52005
+> cdevtest break 58037 -60 52002
+> cdevtest break 58037 -60 52003
+> cdevtest break 58037 -60 52004
+> cdevtest break 58037 -60 52005
+> cdevtest break 58038 -60 52002
+> cdevtest break 58038 -60 52003
+> cdevtest break 58038 -60 52004
+> cdevtest break 58038 -60 52005
+> cdevtest break 58039 -60 52002
+> cdevtest break 58039 -60 52003
+> cdevtest break 58039 -60 52004
+> cdevtest break 58039 -60 52005
+> setblock 58045 -60 52010 minecraft:jungle_leaves[persistent=true]
+> cdevtest loot 58045 -60 52010 tool=minecraft:air rolls=400
+expect verb=loot state="?minecraft:jungle_leaves\S* tool=\S+ rolls=400 drops=
+count verb=break who=fake broken=true before="?minecraft:jungle_leaves >= 24
+reject verb=(break|loot) .*drops=\S*banana
+expect verb=(break|loot) .*drops=\S*(minecraft:stick|minecraft:jungle_sapling)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
+
+## SQ-MG-53 | A placed Farmer's Respite coffee stem at age 2 drops Rustic's Coffee Beans, never FR berries
+@group A
+@commands `farmersrespite:coffee_stem[age=2]` placed without updates; `/cdevtest loot` 20 rolls, then a survival break
+@pass MG-28: drops hold `rusticdelight:coffee_beans`, never `farmersrespite:coffee_berries` (the loot swap of the coffee merge)
+@fails the coffee pair in `kubejs/data/creativedelight/kubejs/_core/item_merges.js` (loot swap); the stem loot table of FR 1.19-2.0 (berries pool at age 2)
+@jars creativedelight
+@sources feature_writeup/item_merges.md feature_writeup/mixed_jars.md feature_writeup/can_parity.md feature_writeup/large_meals.md feature_writeup/potions.md
+@tier T2
+@reviewed 2026-12-04
+@from MG-28
+@code kubejs/data/creativedelight/kubejs/_core/item_merges.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersrespite/CoffeeBushRemovedMixin.java
+@family server/player/food
+@feature can_parity item_merges large_meals mixed_jars potions
+pace 0.5
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 58064 52000 58095 52031
+sleep 2
+> fill 58064 -60 52000 58095 -50 52031 minecraft:air
+> fill 58064 -61 52000 58095 -61 52031 minecraft:grass_block
+> setblock 58070 -61 52006 minecraft:basalt
+> cdevtest place 58070 -60 52006 farmersrespite:coffee_stem[age=2,facing=north] flags=18
+expect verb=place .*farmersrespite:coffee_stem
+> cdevtest loot 58070 -60 52006 rolls=20
+expect verb=loot state="?farmersrespite:coffee_stem\S* .*drops=\S*rusticdelight:coffee_beans
+> cdevtest break 58070 -60 52006
+expect verb=break drops=\S*rusticdelight:coffee_beans
+reject verb=(loot|break) .*drops=\S*farmersrespite:coffee_berries
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|No entity was found)
+
+## SQ-MG-54 | Salt family melts touching ice and snow; Salt Block by water dissolves and grows nothing; rain, torch and rock salt keep
+@group A
+@commands cells in 1-deep holes (y -61) so melt water stays put; `/cdevtest randomtick` on the meltable cell for MG-36, on the salt cell for MG-35 and MG-37 (60 ticks, `nofluids`); rain cells after `weather rain`; `/cdevtest makes vintagedelight:salt_bucket`
+@pass MG-36: ice beside salt bricks, a salt brick stair, a Vintage salt lamp, a Salt Layer and a raw rock salt block is gone, and a snow block beside salt bricks; MG-35: an Evaporator beside water grows a Salt Layer, a Salt Block beside water grows nothing above and is gone; MG-37: a Salt Layer and a Salt Block in rain and a torch-lit Salt Layer stay, raw rock salt beside water and in rain stays; MG-33: no recipe makes a salt bucket
+@fails `SaltBlockTicks` (random ticks switched on for the Vintage family), Salt member `Melting` / `Dissolving` (rain off: `SaltDissolvingInRain`), `SaltLayerRandomTickMixin` (light melt replaced); the evaporator is Vintage's own
+@jars creativedelight
+@sources feature_writeup/item_merges.md feature_writeup/mixed_jars.md feature_writeup/can_parity.md feature_writeup/large_meals.md feature_writeup/potions.md
+@tier T2
+@reviewed 2026-12-04
+@from MG-33 MG-35 MG-36 MG-37
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt/SaltBlockTicks.java development/creativeDelight/members/salt/src/main/java/io/github/mortuusars/salt/Melting.java development/creativeDelight/members/salt/src/main/java/io/github/mortuusars/salt/Dissolving.java kubejs/data/creativedelight/kubejs/creativedelight/salt.js
+@family server/blocks/food
+@feature can_parity item_merges large_meals mixed_jars potions
+pace 0.5
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 58096 52000 58127 52031
+sleep 2
+> fill 58096 -60 52000 58127 -50 52031 minecraft:air
+> fill 58096 -61 52000 58127 -61 52031 minecraft:grass_block
+# MG-36: salt cell at x, the meltable at x+1, both in the ground (y -61); random ticks on the meltable cell only: a
+# salt source's own random tick only schedules a melt tick about 5 s later (Creative Atmosphere Melting, meltTickInterval),
+# the target's random tick rolls meltChance against its 6 neighbors at once
+> setblock 58098 -61 52004 vintagedelight:salt_bricks
+> setblock 58099 -61 52004 minecraft:ice
+> cdevtest randomtick 58099 -61 52004 58099 -61 52004 60 nofluids
+> execute unless block 58099 -61 52004 minecraft:ice run say W5S MG36BRICK
+expect \] W5S MG36BRICK$
+> setblock 58102 -61 52004 vintagedelight:salt_brick_stairs
+> setblock 58103 -61 52004 minecraft:ice
+> cdevtest randomtick 58103 -61 52004 58103 -61 52004 60 nofluids
+> execute unless block 58103 -61 52004 minecraft:ice run say W5S MG36STAIR
+expect \] W5S MG36STAIR$
+> setblock 58106 -61 52004 vintagedelight:salt_lamp_red
+> setblock 58107 -61 52004 minecraft:ice
+> cdevtest randomtick 58107 -61 52004 58107 -61 52004 60 nofluids
+> execute unless block 58107 -61 52004 minecraft:ice run say W5S MG36LAMP
+expect \] W5S MG36LAMP$
+> setblock 58110 -61 52004 vintagedelight:salt[layers=1]
+> setblock 58111 -61 52004 minecraft:ice
+> cdevtest randomtick 58111 -61 52004 58111 -61 52004 60 nofluids
+> execute unless block 58111 -61 52004 minecraft:ice run say W5S MG36LAYER
+expect \] W5S MG36LAYER$
+> setblock 58114 -61 52004 salt:raw_rock_salt_block
+> setblock 58115 -61 52004 minecraft:ice
+> cdevtest randomtick 58115 -61 52004 58115 -61 52004 60 nofluids
+> execute unless block 58115 -61 52004 minecraft:ice run say W5S MG36ROCK
+expect \] W5S MG36ROCK$
+> setblock 58118 -61 52004 vintagedelight:salt_bricks
+> setblock 58119 -61 52004 minecraft:snow_block
+> cdevtest randomtick 58119 -61 52004 58119 -61 52004 60 nofluids
+> execute unless block 58119 -61 52004 minecraft:snow_block run say W5S MG36SNOW
+expect \] W5S MG36SNOW$
+# MG-35: Evaporator beside water grows a layer; Salt Block beside water grows nothing and dissolves
+> setblock 58098 -61 52010 vintagedelight:evaporator
+> setblock 58099 -61 52010 minecraft:water
+> cdevtest randomtick 58098 -61 52010 58098 -61 52010 40 nofluids
+> execute if block 58098 -60 52010 vintagedelight:salt run say W5S MG35EVAP
+expect \] W5S MG35EVAP$
+> setblock 58104 -61 52010 salt:salt_block
+> setblock 58105 -61 52010 minecraft:water
+> cdevtest randomtick 58104 -61 52010 58104 -61 52010 60 nofluids
+> execute if block 58104 -60 52010 minecraft:air unless block 58104 -61 52010 salt:salt_block run say W5S MG35SALTBLOCK
+expect \] W5S MG35SALTBLOCK$
+# MG-37: raw rock salt beside water stays
+> setblock 58110 -61 52010 salt:raw_rock_salt_block
+> setblock 58111 -61 52010 minecraft:water
+> cdevtest randomtick 58110 -61 52010 58110 -61 52010 60 nofluids
+> cdevtest state 58110 -61 52010
+expect verb=state pos=58110,-61,52010 state="?\S*rock_salt
+# MG-37: a torch-lit Salt Layer stays
+> setblock 58116 -60 52010 vintagedelight:salt[layers=1]
+> setblock 58117 -60 52010 minecraft:torch
+> cdevtest randomtick 58116 -60 52010 58116 -60 52010 60 nofluids
+> execute if block 58116 -60 52010 vintagedelight:salt run say W5S MG37TORCH
+expect \] W5S MG37TORCH$
+# MG-37: rain (fades in over about 20 s): Salt Layer, Salt Block and raw rock salt under open sky stay
+> setblock 58098 -60 52016 vintagedelight:salt[layers=1]
+> setblock 58102 -60 52016 salt:salt_block
+> setblock 58106 -60 52016 salt:raw_rock_salt_block
+> weather rain 1000000
+sleep 25
+> cdevtest randomtick 58098 -60 52016 58106 -60 52016 60 nofluids
+> execute if block 58098 -60 52016 vintagedelight:salt if block 58102 -60 52016 salt:salt_block run say W5S MG37RAIN
+expect \] W5S MG37RAIN$
+> cdevtest state 58106 -60 52016
+expect verb=state pos=58106,-60,52016 state="?\S*rock_salt
+> weather clear 1000000
+# MG-33 recipe half: the salt bucket and its recipes are gone
+> cdevtest makes vintagedelight:salt_bucket
+expect verb=makes (item=vintagedelight:salt_bucket n=0|error=)
+reject verb=makes id=\S+ result=vintagedelight:salt_bucket
+reject (\[cdevtest\] verb=(?!makes)\S+ .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+look MG-33 cauldron half (water cauldron over a fire -> salt dust) runs in SQ-SALT2-02; MG-37 layer-beside-water in SQ-SLT-03 (water floods a layer, so this row does not place one)
+
+## SQ-MG-57 | Vintage beach salt patch lays Salt Layers on raw rock salt, which stays beside water
+@group A
+@commands a 15 x 15 sand pad with a water strip on one side; `/place feature vintagedelight:patch_salt` at its center; `/cdevtest count` the patch blocks; random ticks on the pad (60, `nofluids`); count again
+@pass MG-34: Salt Layers (`vintagedelight:salt`) and rock salt blocks (`hearthandharvest:placed_rock_salt_block`) placed, no Salt Block (`salt:salt_block`, `vintagedelight:salt_block`); the raw rock salt count is the same after the random ticks
+@fails the state swap `vintagedelight:salt_block` -> `salt:raw_rock_salt_block` (`tools/gen_soil_compat.py` STATE_SWAPS; its override of `patch_salt` is not in `kubejs/data/vintagedelight/` now, so the member jar's own feature may be the one that runs); Salt member `Dissolving` rock salt exemption
+@jars creativedelight
+@sources feature_writeup/item_merges.md feature_writeup/mixed_jars.md feature_writeup/can_parity.md feature_writeup/large_meals.md feature_writeup/potions.md
+@tier T2
+@reviewed 2026-12-11
+@from MG-34
+@code tools/gen_soil_compat.py development/creativeDelight/members/vintage/src/main/resources/data/vintagedelight/worldgen/configured_feature/patch_salt.json development/creativeDelight/members/salt/src/main/java/io/github/mortuusars/salt/Dissolving.java
+@family server/blocks/food
+@feature can_parity item_merges large_meals mixed_jars potions
+pace 0.5
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 1000000
+> forceload add 58128 52000 58159 52031
+sleep 2
+> fill 58128 -60 52000 58159 -50 52031 minecraft:air
+> fill 58128 -61 52000 58159 -61 52031 minecraft:grass_block
+> fill 58136 -62 52008 58150 -61 52022 minecraft:sand
+> fill 58136 -61 52008 58136 -61 52022 minecraft:water
+> place feature vintagedelight:patch_salt 58143 -60 52015
+expect (Placed "?vintagedelight:patch_salt|Failed to place feature)
+> cdevtest count 58136 -62 52008 58150 -58 52022 vintagedelight:salt
+expect verb=count block=vintagedelight:salt n=[1-9]
+> cdevtest count 58136 -62 52008 58150 -58 52022 hearthandharvest:placed_rock_salt_block
+capture RS verb=count block=hearthandharvest:placed_rock_salt_block n=(\d+)
+expect verb=count block=hearthandharvest:placed_rock_salt_block n=[1-9]
+> cdevtest count 58136 -62 52008 58150 -58 52022 salt:salt_block
+expect verb=count block=salt:salt_block n=0\b
+> cdevtest count 58136 -62 52008 58150 -58 52022 vintagedelight:salt_block
+expect verb=count block=vintagedelight:salt_block n=0\b
+> cdevtest randomtick 58137 -62 52008 58150 -61 52022 60 nofluids
+> cdevtest count 58136 -62 52008 58150 -58 52022 hearthandharvest:placed_rock_salt_block
+# the patch places rock salt as hearthandharvest:placed_rock_salt_block (r1209ffr: 21 of them; salt:raw_rock_salt_block is
+# the mined block), so the second count reads that id too
+waitlog verb=count block=hearthandharvest:placed_rock_salt_block n={RS}\b 20
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|feature)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+look "Failed to place feature" or 0 layers: the patch needs sand under air at its tries; rerun the place once at another pad spot before calling it a FAIL

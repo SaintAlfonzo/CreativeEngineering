@@ -90,7 +90,7 @@ public final class CDConfig {
 	 * file when Forge corrects it.
 	 */
 	public static final String COMMON_FILE = "creativecommon-common.toml";
-	public static final List<String> COMMON_SECTIONS = List.of("bees");
+	public static final List<String> COMMON_SECTIONS = List.of("bees", "brain_freeze");
 
 	public static final ForgeConfigSpec SPEC;
 	public static final CropGrowth CROP_GROWTH;
@@ -107,8 +107,11 @@ public final class CDConfig {
 	public static final ForgeConfigSpec.BooleanValue WILD_CROP_CANOPY_PROOF;
 	public static final Cfb CFB;
 	public static final Bees BEES;
+	public static final BrainFreezeConfig BRAIN_FREEZE;
+	public static final CowMilkConfig COW_MILK;
 	public static final ShippingBin SHIPPING_BIN;
 	public static final RabbitTrap RABBIT_TRAP;
+	public static final FruitTreeGrowth FRUIT_TREES;
 	public static final Incubation INCUBATION;
 	private static final Map<String, ForgeConfigSpec.BooleanValue> MEMBER_SWITCHES = new LinkedHashMap<>();
 	private static final Map<String, ForgeConfigSpec.BooleanValue> QOL = new LinkedHashMap<>();
@@ -167,7 +170,7 @@ public final class CDConfig {
 				"read them on /reload. Off: that part's recipes, drops and tags are not added (the items stay registered).").push("fats");
 		FATS.put(FAT_BLUBBER, b.comment("Blubber: dropped by the Alex's Mobs cachalot whale, cut into animal fat, soap fat.")
 				.define(FAT_BLUBBER, true));
-		FATS.put(FAT_WHALE_OIL, b.comment("Whale oil: rendered from blubber (Create mixer, Cooking Pot), its fluid a lubricant, soap fat.")
+		FATS.put(FAT_WHALE_OIL, b.comment("Whale oil: boiled from blubber in a cauldron over heat, its fluid a lubricant, soap fat.")
 				.define(FAT_WHALE_OIL, true));
 		FATS.put(FAT_ANIMAL_FAT_OIL, b.comment("Animal fat cooks into cooking oil (in place of Delightful's animal oil bottle).")
 				.define(FAT_ANIMAL_FAT_OIL, true));
@@ -203,8 +206,12 @@ public final class CDConfig {
 		INCUBATION = new Incubation(b);
 		// [bees]: from creativecommon-common.toml (wave 2 carve, COMMON_SECTIONS)
 		BEES = new Bees(b);
+		// [brain_freeze]: from creativecommon-common.toml (COMMON_SECTIONS)
+		BRAIN_FREEZE = new BrainFreezeConfig(b);
+		COW_MILK = new CowMilkConfig(b);
 		SHIPPING_BIN = new ShippingBin(b);
 		RABBIT_TRAP = new RabbitTrap(b);
+		FRUIT_TREES = new FruitTreeGrowth(b);
 		SPEC = b.build();
 		com.SaintAlfonzo.creativedelight.compat.SaltConfigBridge.bind(SPEC);
 	}
@@ -449,6 +456,7 @@ public final class CDConfig {
 		public final ForgeConfigSpec.DoubleValue redBonusChance;
 		public final ForgeConfigSpec.DoubleValue greenBonusChance;
 		public final ForgeConfigSpec.DoubleValue yellowBonusChance;
+		public final ForgeConfigSpec.DoubleValue cranberryWaterYield;
 		public final SoilYield SOIL_YIELD;
 
 		private CropDrops(ForgeConfigSpec.Builder b) {
@@ -483,9 +491,15 @@ public final class CDConfig {
 					.defineInRange("yellowBonusChance", 0.15, 0.0, 1.0);
 
 			b.pop(); // bell_peppers
+			cranberryWaterYield = b.comment(
+					"Fruits Delight cranberries planted under water: the berries picked from a bush above water are",
+					"multiplied by this. 1 = the same as a bush on land."
+			).defineInRange("cranberryWaterYield", 2.0, 1.0, 8.0);
 			SOIL_YIELD = new SoilYield(b);
 			b.pop(); // crop_drops
 		}
+
+		public double cranberryWaterYield() { return SPEC.isLoaded() ? cranberryWaterYield.get() : 2.0; }
 	}
 
 	/**
@@ -648,6 +662,7 @@ public final class CDConfig {
 		public final ForgeConfigSpec.BooleanValue remainderBuffer;
 		public final ForgeConfigSpec.BooleanValue stallWhenFull;
 		public final ForgeConfigSpec.BooleanValue ovenIngredientCounts;
+		public final ForgeConfigSpec.BooleanValue ovenSmoking;
 		public final ForgeConfigSpec.IntValue recycleShowTicks;
 		public final ForgeConfigSpec.IntValue kettleBrewTicks;
 
@@ -674,6 +689,8 @@ public final class CDConfig {
 					"ingredient takes one item from its own slot, and recipes that don't fit the 6 slots drop some of",
 					"their repeated items (feature_writeup/oven.md 2.6). Recipes are built at /reload."
 			).define("ovenIngredientCounts", false);
+
+			ovenSmoking = b.comment("The oven also cooks the foods a smoker does, one at a time, alone and with no bakeware in it.").define("ovenSmoking", true);
 
 			recycleShowTicks = b.comment(
 					"Ticks a leftover recycled into the container slot (a bowl-food ingredient's bowl, a milk bottle's",
@@ -755,37 +772,45 @@ public final class CDConfig {
 	/**
 	 * The pack flavor cap ({@code food.Flavors}, feature_writeup/seasonings.md 2): how many flavors one food may carry,
 	 * whether station flavors ({@code grilled}, put on by the Barbeque's Delight Grill) count, and the extra slots
-	 * Grilled gives. Salt's {@code Salted} is separate and never counts. Read live.
+	 * Grilled gives. Salt's {@code Salted} counts as one. Read live.
 	 */
 	public static final class Food {
 		private final ForgeConfigSpec.IntValue maxFlavors;
 		private final ForgeConfigSpec.BooleanValue grilledCountsTowardMax;
 		private final ForgeConfigSpec.IntValue grilledFlavorSlots;
+		private final ForgeConfigSpec.ConfigValue<String> seasonedOverlay;
 
 		private Food(ForgeConfigSpec.Builder b) {
 			b.comment("Pack flavors: seasonings and sauces put on food (feature_writeup/food.md 3.12; renamed from",
 					"seasonings, food/seasoning #25).").push("food");
 
 			maxFlavors = b.comment(
-					"Most flavors one food may carry. A flavor craft that would go past it does not match.",
-					"Which pairs may share a food is still each flavor's combines list. Salt does not count."
-			).defineInRange("maxFlavors", 2, 1, 16);
+					"Most flavors one food may carry, salt included. A flavor craft that would go past it does not match.",
+					"Food that already carries more keeps them. Which pairs may share a food is still each flavor's",
+					"combines list."
+			).defineInRange("maxFlavors", 1, 1, 16);
 
 			grilledCountsTowardMax = b.comment(
 					"On = Grilled (put on by the Barbeque's Delight Grill) counts toward maxFlavors, and the Grill",
-					"does not add it to a skewer that is already full. Off = it never counts."
+					"does not add it to a food that is already full. Off = it never counts."
 			).define("grilledCountsTowardMax", false);
 
 			grilledFlavorSlots = b.comment(
-					"Flavor slots Grilled adds: a grilled food may carry this many flavors past maxFlavors (Grilled gives",
-					"no saturation of its own; plan_food_batch_1119.md R3, R20)."
+					"Flavor slots Grilled adds: a grilled food may carry this many flavors past maxFlavors, so 3 with the",
+					"defaults, salt included."
 			).defineInRange("grilledFlavorSlots", 2, 0, 16);
+
+			seasonedOverlay = b.comment(
+					"Client-side, display only: a seasoned food's icon shows one seasoning overlay, the one of the",
+					"\"first\" or the \"last\" applied flavor (Salt's salting counts). Food seasoned before this",
+					"setting existed shows every overlay, as before (seasoning #36)."
+			).defineInList("seasonedOverlay", "last", java.util.Arrays.asList("first", "last")); // Arrays.asList: Forge tests contains(null) on a missing key, List.of throws
 
 			b.pop(); // food
 		}
 
 		public int maxFlavors() {
-			return SPEC.isLoaded() ? maxFlavors.get() : 2;
+			return SPEC.isLoaded() ? maxFlavors.get() : 1;
 		}
 
 		public boolean grilledCountsTowardMax() {
@@ -794,6 +819,11 @@ public final class CDConfig {
 
 		public int grilledFlavorSlots() {
 			return SPEC.isLoaded() ? grilledFlavorSlots.get() : 2;
+		}
+
+		/** True when the seasoned overlay shows the first applied flavor; false (default) the last. */
+		public boolean overlayFirst() {
+			return SPEC.isLoaded() && "first".equals(seasonedOverlay.get());
 		}
 	}
 
@@ -962,6 +992,62 @@ public final class CDConfig {
 		}
 	}
 
+	/**
+	 * Brain freeze ({@code food/BrainFreeze}, TODO sweets #9, feature_writeup/smoothies.md section 3): every cold food
+	 * ({@code #creativedelight:brain_freeze}) eaten within {@code windowSeconds} of the one before rolls; the n-th roll in
+	 * a row hits at n x {@code chanceStep}. A hit gives the Brain Freeze effect for the n-th entry of {@code lengths}
+	 * (the last entry from then on) and resets the count. Read live.
+	 */
+	public static final class CowMilkConfig {
+		public final ForgeConfigSpec.BooleanValue enabled;
+		public final ForgeConfigSpec.IntValue capacity;
+		public final ForgeConfigSpec.IntValue perSecond;
+
+		private CowMilkConfig(ForgeConfigSpec.Builder b) {
+			b.comment("Milk in a cow: milking takes 1000 mB with a bucket and 250 mB with a bottle, and works only while the",
+					"cow holds that much; it fills again over time.").push("cow_milk");
+			enabled = b.comment("Off: a cow gives milk without limit.").define("enabled", true);
+			capacity = b.comment("The most a cow holds, in mB.").defineInRange("capacity", 1500, 1000, 100000);
+			perSecond = b.comment("mB a cow makes in a second (16: a bucket in 63 s).").defineInRange("perSecond", 16, 1, 100000);
+			b.pop();
+		}
+	}
+
+	public static final class BrainFreezeConfig {
+		public final ForgeConfigSpec.BooleanValue enabled;
+		public final ForgeConfigSpec.IntValue windowSeconds;
+		public final ForgeConfigSpec.DoubleValue chanceStep;
+		public final ForgeConfigSpec.ConfigValue<List<? extends Integer>> lengths;
+
+		private BrainFreezeConfig(ForgeConfigSpec.Builder b) {
+			b.comment(
+					"Brain freeze: cold foods (item tag creativedelight:brain_freeze: smoothies, ice cream, popsicles,",
+					"shaved ice, cold milkshakes, ice cubes) eaten close together can freeze the player: the powdered",
+					"snow overlay and freeze damage while the Brain Freeze effect lasts, and a blue line above the hotbar."
+			).push("brain_freeze");
+
+			enabled = b.comment("Roll for brain freeze at all.").define("enabled", true);
+
+			windowSeconds = b.comment(
+					"A cold food eaten within this many seconds of the previous cold food rolls; a longer gap starts",
+					"the count again."
+			).defineInRange("windowSeconds", 60, 1, 3600);
+
+			chanceStep = b.comment(
+					"Chance of the first roll in a row; each further roll in the window adds this much again",
+					"(0.2: 20%, 40%, 60%, 80%, 100%)."
+			).defineInRange("chanceStep", 0.2, 0.0, 1.0);
+
+			lengths = b.comment(
+					"Brain freeze length in seconds by the number of rolls up to and including the hit: the first",
+					"entry for a hit on the first roll, the second for the second roll, and so on; the last entry",
+					"covers every later roll. A hit resets the count."
+			).defineList("lengths", List.of(5, 8, 11, 14, 20), o -> o instanceof Integer n && n > 0 && n <= 3600);
+
+			b.pop(); // brain_freeze
+		}
+	}
+
 	/** {@code mixin/minecraft/BeehiveHoneycombMixin}: honeycomb from shearing a full hive or nest (farming_crops A9). */
 	public static final class Bees {
 		public final ForgeConfigSpec.IntValue honeycombMultiplier;
@@ -1044,5 +1130,33 @@ public final class CDConfig {
 
 		public int passiveSpacing() { return SPEC.isLoaded() ? passiveSpacing.get() : 8; }
 		public int fullChanceTicks() { return SPEC.isLoaded() ? fullChanceTicks.get() : 24000; }
+	}
+
+	/** {@code [fruit_tree_growth]}: fruit trees that keep growing ({@code trees.FruitTreeGrowth}, vinery.md). */
+	public static final class FruitTreeGrowth {
+		private final Map<String, ForgeConfigSpec.BooleanValue> trees = new LinkedHashMap<>();
+		public final ForgeConfigSpec.IntValue daysPerBranch;
+		public final ForgeConfigSpec.IntValue largestSize;
+		public final ForgeConfigSpec.DoubleValue saplingDropFactor;
+
+		private FruitTreeGrowth(ForgeConfigSpec.Builder b) {
+			b.comment("Standing fruit trees, wild and planted, keep growing: now and then one branch of 2 or 3 logs with leaves",
+					"from the end of a log, while their chunk is loaded. A branch only takes air, grass and the tree's own leaves.")
+					.push("fruit_tree_growth");
+			daysPerBranch = b.comment("Game days between two branches of one tree.").defineInRange("daysPerBranch", 7, 1, 365);
+			largestSize = b.comment("A tree with this many logs grows no more branches. 0 = no limit.")
+					.defineInRange("largestSize", 0, 0, 4096);
+			saplingDropFactor = b.comment("Sapling drops from the leaves of the trees switched on below, as a part of the usual chance",
+					"(0.25 = 75 % fewer, 1 = unchanged).").defineInRange("saplingDropFactor", 0.25, 0.0, 1.0);
+			b.comment("Which trees keep growing. Read when the world starts. apple and cherry are Vinery's, the rest Fruits Delight's.")
+					.push("trees");
+			for (String key : com.SaintAlfonzo.creativedelight.trees.FruitTrees.keys()) trees.put(key, b.define(key, false));
+			b.pop(2);
+		}
+
+		public boolean on(String tree) {
+			ForgeConfigSpec.BooleanValue v = trees.get(tree);
+			return v != null && v.get();
+		}
 	}
 }

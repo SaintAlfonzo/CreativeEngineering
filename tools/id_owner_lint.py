@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Flag ids in the in-tree mods that name a jar other than the one that owns the code.
 
-Plan: feature_writeup/plan_owner_ids.md. Saved ids (registered content, NBT keys, capability ids, keybinds) keep
+Plan: feature_writeup/old_plans_need_execute/plan_owner_ids.md. Saved ids (registered content, NBT keys, capability ids, keybinds) keep
 their old namespace on purpose and are not checked, or are allow-listed below.
 
 Checks, per mod root (a dir with src/main and its own mod id):
@@ -89,11 +89,12 @@ def declared_ids(root):
 
 
 def root_of(path, roots):
-	best = None
-	for r in roots:
-		if r in path.parents and (best is None or len(r.parts) > len(best.parts)):
-			best = r
-	return best
+	"""The deepest mod root above path: the first of its parents, walking up, that is a root (process #18; a scan of
+	every root per file with Path comparisons was most of the lint's time)."""
+	for a in path.parents:
+		if a in roots:
+			return a
+	return None
 
 
 class Consts:

@@ -5,7 +5,7 @@
 //
 // - Fluid tag #forge:milk: minecraft:milk (Forge), goat milk (hearthandharvest/tags.js) and nut milk (here). Every pack
 //   recipe that takes milk fluid takes the tag (f.t_milk through R.createFluidTag / bncFermenting); the Kettle tank
-//   matches one fluid, so its milk recipes come once per milk (farmersrespite/kettle.js, NCH frBrewing base list).
+//   matches fluids by id, so its milk recipes list the three milks (farmersrespite/kettle.js, NCH frBrewing base list).
 //   Slice & Dice's mixer copies of pot recipes take the tag through Creative Delight's SliceAndDiceMilkTagMixin.
 // - Item tag #forge:milk (every #forge:milk recipe input: pot, grid, Kettle, basin): the three wooden milk buckets join
 //   the iron ones and the bottles. A wooden bucket's remainder is the empty wooden bucket, so it comes back.
@@ -43,14 +43,12 @@ ServerEvents.recipes(e => {
 		// Nut Milk bottle <-> 250 mB nut milk (Spout and Item Drain; the Kettle reads the pair)
 		if (global.CD.on('vintagedelight') && f.nut_milk) R.createBottle(i.nut_milk_bottle, f.nut_milk, e, 'nut_milk')
 
-		// Recipes that named the vanilla Milk Bucket (recipe dump). Slice & Dice's copy of the cheese curds pot recipe
-		// follows the pot recipe. An absent mod's id matches nothing.
+		// Recipes that named the vanilla Milk Bucket (recipe dump). An absent mod's id matches nothing.
 		R.replaceInput([
 			{ id: 'cookingforblockheads:milk_jar' },
 			{ id: 'engineersdecor:independent/small_milking_machine_recipe' },
 			{ id: 'hostiledelight:mbutterrecp' },
 		], i.minecraft_milk_bucket, i.t_milk_buckets, e)
-		R.replaceInput({ id: 'vintagedelight:cooking/cheese_curds' }, i.minecraft_milk_bucket, i.t_animal_milk_buckets, e)
 		R.replaceInput({ id: 'slpash_milk:milk_bottle' }, i.minecraft_milk_bucket, i.t_buckets_milk, e)   // (sic) the mod's id
 	})
 })

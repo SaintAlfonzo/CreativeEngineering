@@ -2,7 +2,7 @@
 # More Mooblooms, Baby Mobs, Canned Goods, Golden Food, Salt, Create: The Salt; Creative Delight under its old id).
 # Group A superflat, level sAo; setup in sA_setup.md "Boot 1". The world carries into boots 2 and 3 (new jars).
 # Only setup halves here (row ids end in "o"): what the queue's "boot 1 on the old jars" / "old world" rows need saved.
-# No /zq (the current probe loads Creative Calendar classes, absent in 1.1.06): vanilla commands, clone counts and
+# No /zq (the current probe loads Creative Atmosphere classes, absent in 1.1.06): vanilla commands, clone counts and
 # perfBot only. Home: marker tagged sahome at world spawn, capture SAH (y = SAH2 = air above the superflat grass).
 # Sites (offsets from SAH): golems x+10..+12 z+10; cakes x+20..+22 z+10; Golden chests x+20 / x+23 z+14; End plants
 # x+30..+36 z+10, dishes chest x+30 z+14; mooshroom pen x+40..+46 z+8..+14; cows x+50 z+10; village x+160;
@@ -10,6 +10,7 @@
 pace 2
 
 ## SA1-00 | setup: home marker, clock, weather (not a queue row)
+@family server/setup
 bootexpect Done \(
 > execute unless entity @e[type=minecraft:marker,tag=sahome] run summon minecraft:marker ~ ~ ~ {Tags:["sahome"]}
 sleep 2
@@ -29,6 +30,9 @@ look shell lists the 1.1.06 set: creativeengineering-1.1.04, creative_delight, C
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag))
 
 ## SQ-CNG-03o | old jars: two canned golems, one dyed blue (11b), saved
+@superseded rerun or variant copy of SQ-CNG-03 (live row in r1201d/rows/GLD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
+@family server/jarsets/food
+@feature cans
 > summon canned_goods:canned_golem {SAH1+10} {SAH2} {SAH3+10} {NoAI:1b,PersistenceRequired:1b,Tags:["sacng","sacngblue"]}
 > summon canned_goods:canned_golem {SAH1+12} {SAH2} {SAH3+10} {NoAI:1b,PersistenceRequired:1b,Tags:["sacng","sacngred"]}
 sleep 2
@@ -40,6 +44,9 @@ expect has the following entity data: 14b
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag))
 
 ## SQ-GLD-01o | old jars: golden cake (2 bites eaten), enchanted golden cake (uneaten), two chests of every goldenfood item
+@superseded rerun or variant copy of SQ-GLD-01 (live row in r1201d/rows/GLD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
+@family server/jarsets/food
+@feature golden_food
 > setblock {SAH1+20} {SAH2} {SAH3+10} goldenfood:golden_cake[bites=2]
 > setblock {SAH1+22} {SAH2} {SAH3+10} goldenfood:enchanted_golden_cake[bites=0]
 > setblock {SAH1+20} {SAH2} {SAH3+14} minecraft:chest[facing=north]
@@ -57,6 +64,8 @@ expect StoredEnchantments:\[\{id:"goldenfood:gf_enchantment"
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag))
 
 ## SQ-ENM-02o | old jars: the 4 End plants on end stone (one fruiting void pepper), the 5 dishes in a chest, an End House
+@family server/end/jarsets
+@feature ends_delight
 > fill {SAH1+30} {SAH2-1} {SAH3+10} {SAH1+36} {SAH2-1} {SAH3+10} minecraft:end_stone
 > setblock {SAH1+30} {SAH2} {SAH3+10} endersdelight:amberveil_mushroom
 > setblock {SAH1+32} {SAH2} {SAH3+10} endersdelight:ethereal_saffron_bush
@@ -88,6 +97,9 @@ look End House placed (place structure line) and the clone counts (planks, choru
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag))
 
 ## SQ-CWG-08o | old jars: generated chunks with a placed village, a mooshroom pair (brown, red) in a pen, two cows
+@superseded rerun or variant copy of SQ-CWG-08 (live row in r1201d/rows/CWG.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
+@family server/jarsets/food
+@feature creative_worldgen
 > fill {SAH1+40} {SAH2} {SAH3+8} {SAH1+46} {SAH2+2} {SAH3+14} minecraft:glass hollow
 > fill {SAH1+41} {SAH2+2} {SAH3+9} {SAH1+45} {SAH2+2} {SAH3+13} minecraft:air
 > summon minecraft:mooshroom {SAH1+42} {SAH2} {SAH3+11} {Type:"brown",PersistenceRequired:1b,Tags:["sacwgm","sacwgbrown"]}
@@ -108,6 +120,9 @@ look village placed ("Generated structure" or similar); bell / bed clone counts 
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag))
 
 ## SQ-SWP-06o | old jars: a bot whose ender chest holds 4 alexsmobs:banana, logged out before the merge lists exist
+@superseded rerun or variant copy of SQ-SWP-06 (live row in r1201d/rows/GLD.qb); old probe and world (G6b, generators-and-tests #63, 2026-12-11)
+@family server/jarsets/food
+@feature creative_delight
 > pbot spawn saswp6 {SAH1+5} {SAH2} {SAH3+5} minecraft:overworld survival
 sleep 3
 > item replace entity saswp6 enderchest.0 with alexsmobs:banana 4
@@ -119,5 +134,6 @@ look EnderItems shows 4 alexsmobs:banana before the logout (if perfBot does not 
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag))
 
 ## SA1-99 | save the old world (not a queue row)
+@family server/setup
 > save-all flush
 waitlog Saved the game 60

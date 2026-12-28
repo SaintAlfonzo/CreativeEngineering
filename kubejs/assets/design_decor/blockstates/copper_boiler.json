@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "design_decor:block/copper_boiler/block",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "design_decor:block/copper_boiler/block",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "design_decor:block/copper_boiler/block"
+    },
+    "facing=south": {
+      "model": "design_decor:block/copper_boiler/block"
+    },
+    "facing=up": {
+      "model": "design_decor:block/copper_boiler/block",
+      "x": 90
+    },
+    "facing=west": {
+      "model": "design_decor:block/copper_boiler/block",
+      "y": 90
+    }
+  }
+}

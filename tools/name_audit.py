@@ -181,6 +181,11 @@ def audit(dump, rules, previous=None):
 		if key in seen:
 			return
 		seen.add(key)
+		# items that build their name in code dump no key, or their text as the key: a lang entry cannot rename
+		# them, and KubeJS throws on an empty key, which drops every later lang entry of the event
+		if '.' not in key:
+			reported.append((kind, row, new, why + ', named in code'))
+			return
 		if any(p.search(key) for p in rules['skip']):
 			reported.append((kind, row, new, why + ', skipped by rule'))
 			return
@@ -201,7 +206,7 @@ def audit(dump, rules, previous=None):
 				if key in seen:
 					continue
 				old = previous.get(key)
-				if old and classify_source(row) == 'ours' and row['name'] == old['name']:
+				if old and '.' in key and classify_source(row) == 'ours' and row['name'] == old['name']:
 					seen.add(key)
 					if key in rules['keep']:
 						continue                    # dropped: the mod's own name returns on the next load

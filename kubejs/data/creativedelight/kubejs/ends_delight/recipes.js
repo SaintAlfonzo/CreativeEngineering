@@ -16,20 +16,44 @@ ServerEvents.recipes(e => {
 		R.remove({ id: 'ends_delight:food_smelting/fried_dragon_egg' }, e)
 		R.remove({ id: 'ends_delight:food_smelting/shulker_omelette' }, e)
 
+		//######################### Chorus Fruit Wine #########################
+		// Wines are made in the Fermentation Barrel (food family rule R20): 3 chorus fruit grain on white grape juice, as the
+		// fruit wines (hearthandharvest/recipes.js). Chorus fruit itself makes Vinery's Chorus Wine. The pot recipe, its Slice
+		// & Dice copy and Central Kitchen's mixer recipe go; without Vinery the pot recipe stays.
+		if (global.has('vinery')) {
+			R.remove({ id: 'ends_delight:food/chorus_fruit_wine' }, e)
+			R.remove({ id: 'create_central_kitchen:mixing/chorus_fruit_wine' }, e)
+			R.vineryFermenting(i.chorus_fruit_wine, [i.chorus_fruit_grain, i.chorus_fruit_grain, i.chorus_fruit_grain],
+				{ type: 'white_general', amount: 15 }, e, 'chorus_fruit_wine')
+		}
+
 		//######################### Gear #########################
-		// Dragon Tooth Knife: smithed from the Dragon Egg Shell Knife and a Dragon Tooth (End's 2.6.1; 1.19.2 smithing has
-		// no template), replacing 2.1's shapeless craft. Future: the End gear recipes and their CEConfig values (gear #12).
+		// Dragon Tooth Knife: smithed from a Netherite Knife and a Dragon Tooth, replacing End's shapeless craft. The Dragon
+		// Egg Shell Knife, its base before, is out of the pack and becomes a Netherite Knife (gear/tuning #17, #22;
+		// swaps/merges_ends_delight_knife.json). Its values: Creative Equipment func/tune_tools.js.
+		R.remove({ id: 'ends_delight:dragon_egg_shell_knife' }, e)
 		R.remove({ id: 'ends_delight:dragon_tooth_knife' }, e)
-		R.smithing(i.dragon_tooth_knife, i.dragon_egg_shell_knife, i.dragon_tooth, e, 'dragon_tooth_knife')
+		R.smithing(i.dragon_tooth_knife, i.netherite_knife, i.dragon_tooth, e, 'dragon_tooth_knife')
 
 		//######################### Ingredients #########################
 		// Fungus options (mod-additions #15): the crimson fungus inputs take any cookable fungus (crimson, warped, Fungi
 		// Delight's inky cap, morel and truffle). Ender Noodle already takes either fungus or either mushroom: unchanged.
 		;['ends_delight:food/assorted_salad', 'ends_delight:food/roasted_dragon_steak', 'ends_delight:food/dragon_leg_with_sauce_block']
 			.forEach(id => R.replaceInput({ id: id }, i.crimson_fungus, i.t_cookable_fungi, e))
+		// Any onion, raw, cooked or sliced: all its other parts are cooked (dishes/meals #29)
+		R.replaceInput({ id: 'ends_delight:food/grilled_shulker_block' }, i.onion, i.t_onion_any, e)
+
+		// Any salad leaf in the two salads (dishes/meals #21; was cabbage)
+		;['ends_delight:food/assorted_salad', 'ends_delight:food/end_mixed_salad']
+			.forEach(id => R.replaceInput({ id: id }, i.cabbage, i.salad_ingredients, e))
 
 		// Chorus crate: one unpack route for both crates (#forge:storage_blocks/chorus_fruit, endersdelight/recipes.js)
 		R.remove({ id: 'ends_delight:chorus_fruit_crate_to_chorus_fruit' }, e)
+
+		//######################### Endermite meat #########################
+		// One endermite meat, Ender's Delight's Mite Crust (mod-additions #6): End's raw and dried meat merge into it
+		// (swaps/merges_ends_delight.json), so drying one goes. The merge swaps the dried meat named below for the crust.
+		if (global.CD.on('endersdelight')) R.remove({ output: i.dried_endermite_meat }, e)
 
 		//######################### Meals #########################
 		// Heatless meal rule (farmersdelight/recipes.js "Meals"): every End's pot meal also crafts shapeless from the
@@ -45,7 +69,7 @@ ServerEvents.recipes(e => {
 			e, 'ender_congee_cooked_manual_only')
 		R.shapeless(i.ender_noodle, [i.chorus_sauce, i.roasted_shulker_meat, i.dried_endermite_meat, i.dried_endermite_meat, i.t_cookable_fungi,
 			i.pasta], e, 'ender_noodle_cooked_manual_only')
-		R.shapeless(i.ender_bamboo_rice, [i.bamboo, i.cooked_rice, i.roasted_dragon_meat, i.roasted_dragon_meat, i.chorus_succulent, i.carrot,
+		R.shapeless(i.ender_bamboo_rice, [i.bamboo, i.cooked_rice, i.roasted_dragon_meat, i.roasted_dragon_meat, i.chorus_succulent, i.t_heatless_root_vegetables,
 			i.onion], e, 'ender_bamboo_rice_cooked_manual_only')
 		R.shapeless(i.stir_fried_shulker_meat, [i.tomato_sauce, i.roasted_shulker_meat, i.roasted_shulker_meat, i.chorus_fruit, i.onion],
 			e, 'stir_fried_shulker_meat_cooked_manual_only')

@@ -5,10 +5,11 @@
 modLoader="javafml"
 loaderVersion="[43,)"
 license="${mod_license}"
-issueTrackerURL="https://github.com/mortuusars/Salt/issues"
+issueTrackerURL="https://github.com/SaintAlfonzo/CreativeEngineering/issues"
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
+displayURL="https://github.com/SaintAlfonzo/CreativeEngineering"
 displayName="${mod_name}"
 credits=""
 authors="${mod_authors}"

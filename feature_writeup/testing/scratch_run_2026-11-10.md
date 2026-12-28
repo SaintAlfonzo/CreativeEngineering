@@ -2,7 +2,7 @@
 
 Runner: session creativeengineering2-49. Owner request: general queue from the top, with on-demand priority for the
 session moving Creative Delight content to the `creativedelight` namespace (creativeengineering2-6d,
-[plan_cd_namespace.md](../plan_cd_namespace.md)). Priority rows interrupt at the next row boundary.
+[plan_cd_namespace.md](../old_plans_need_execute/plan_cd_namespace.md)). Priority rows interrupt at the next row boundary.
 
 ## 0. Performance capture
 
@@ -132,6 +132,6 @@ moved jars).
 
 ## Queue banner lines
 
-Moved from the top of [scratch_queue.md](scratch_queue.md) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
+Moved from the top of `scratch_queue.md` (removed 2026-12-01) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
 
 - the boot and exit check b1110 ([scratch_run_2026-11-10.md](scratch_run_2026-11-10.md) 11)

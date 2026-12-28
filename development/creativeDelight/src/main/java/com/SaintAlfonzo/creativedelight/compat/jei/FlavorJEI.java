@@ -63,6 +63,7 @@ public class FlavorJEI implements IModPlugin {
 	private static final ResourceLocation SALT_DUST = new ResourceLocation("vintagedelight", "salt_dust");
 	private static final ResourceLocation MIXER = new ResourceLocation("create", "mechanical_mixer");
 	private static final ResourceLocation CREATE_MIXING = new ResourceLocation("create", "mixing");
+	private static final ResourceLocation GRILLED = new ResourceLocation("barbequesdelight", "grilled");
 	private static final String FLAVOR_PREFIX = "shapeless/flavor/";
 
 	/** Recipe ids now on the Flavor page, per page they came from (set by the last reload). */
@@ -190,6 +191,11 @@ public class FlavorJEI implements IModPlugin {
 		// a pair craft's food ingredient is the first flavor's tag; keep the foods both take
 		List<ItemStack> foods = Arrays.stream(recipe.getFood().getItems())
 				.filter(food -> Flavors.accepts(food, recipe.flavors())).toList();
+		if (recipe.getParts().size() > CDConfig.FOOD.maxFlavors()) {
+			// more flavors than a plain food holds: only food off the Grill takes them
+			foods = foods.stream().filter(Flavors::grillFood).map(ItemStack::copy)
+					.filter(food -> Flavors.addFromStation(food, GRILLED)).toList();
+		}
 		if (foods.isEmpty() || recipe.getParts().size() + 1 > FlavorCategory.MAX_INPUTS) {
 			return null;
 		}

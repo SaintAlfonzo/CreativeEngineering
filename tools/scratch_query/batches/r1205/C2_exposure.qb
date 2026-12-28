@@ -1,0 +1,468 @@
+# Scratch run r1205w row writer C2 (fork F2, 2026-12-04): never-run tests of the Exposure backport and its nested
+# Expanded and Polaroid members (exposure.md EX). Not run. Section 1 server (loot rolls), section 2 client (void capture
+# world, cell x 22352, z 22000). Rows that need a developed photograph, a death, a relog or a server restart are drafts:
+# no command makes a real exposure in this backport that a row could rely on (`/exposure expose` exists, its id hand-off
+# to a photograph item is unverified). Map: perf/runs/r1205w/C2_map.csv.
+
+@@section 1
+@@title C2 Exposure loot, server (r1205w)
+@@family server/load/gameplay
+@@feature exposure
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativedevtools
+@@sources feature_writeup/exposure.md
+@@code development/exposureBackport
+
+## SQ-EX-02 | Village plains house and shipwreck map chests carry aged photographs
+@group A
+@commands `cdevtest lootroll minecraft:chests/village/village_plains_house 60`; same for `minecraft:chests/shipwreck_map`
+@pass EX-24 (server half): both roll sums include `exposure:aged_photograph`; the shipwreck sum also has chromatic or B&W film; the images are CQ-EX-01's shot
+@fails no photographs: the `exposure` global loot modifiers (`data/exposure/loot_modifiers/village_plains_house.json`, `shipwreck_map.json`) not listed in `forge:loot_modifiers/global_loot_modifiers`, or a pack loot filter strips them
+@from EX-24
+> cdevtest lootroll minecraft:chests/village/village_plains_house 60
+> cdevtest lootroll minecraft:chests/shipwreck_map 60
+waitlog \[cdevtest\] verb=lootroll done= 30
+expect verb=lootroll table=minecraft:chests/village/village_plains_house .*items=\S*exposure:aged_photograph
+expect verb=lootroll table=minecraft:chests/shipwreck_map .*items=\S*exposure:aged_photograph
+reject \[cdevtest\] .*(done=0|error=)
+
+@@section 2
+@@title C2 Exposure JEI, film, filters, instant camera, frames, client (r1205w)
+@@family client/jei/gameplay
+@@feature exposure
+@@date 2026-12-04
+@@reviewed 2026-12-04
+@@jars creativecommon creativedevtools
+@@sources feature_writeup/exposure.md
+@@code development/exposureBackport configs_edited/root_config/jei/recipe-category-sort-order.ini
+
+## CQ-EX-01 | Aged photographs from chest loot show their images in hand and in the tooltip
+@group client
+@commands `loot give @s loot minecraft:chests/shipwreck_map` until an aged photograph is in the inventory (up to 10 rolls); hold it in the main hand (first person, shot); tooltip stage shot; same for village plains house
+@pass EX-24 (client half): the held aged photograph draws an image (not blank, not purple-black)
+@fails blank photograph: the aged photograph's texture id (loot NBT) points at an image missing from the jar's `assets/exposure/textures/exposure/...`
+@from EX-24
+do {"macro": "clean_shot"}
+> forceload add 22352 22000 22367 22015
+> fill 22352 100 22000 22367 100 22015 minecraft:stone
+> fill 22352 101 22000 22367 105 22015 minecraft:air
+do {"look": {"from": "22358 102.62 22004", "yaw": 0, "pitch": 20}}
+do {"fly": false}
+> clear @s
+> loot give @s loot minecraft:chests/shipwreck_map
+> loot give @s loot minecraft:chests/shipwreck_map
+> loot give @s loot minecraft:chests/village/village_plains_house
+> loot give @s loot minecraft:chests/village/village_plains_house
+> execute if entity @s[nbt={Inventory:[{id:"exposure:aged_photograph"}]}] run say EX24 photograph in inventory
+do [{"slot_item": 0}, {"slot_item": 1}, {"slot_item": 2}, {"slot_item": 3}, {"slot_item": 4}, {"slot_item": 5}, {"slot_item": 6}, {"slot_item": 7}, {"slot_item": 8}]
+do {"screen": "inventory"}
+shot inventory_after_loot
+do {"screen": "close"}
+expect EX24 photograph in inventory
+look inventory_after_loot holds at least one aged photograph; the slot_item READ lines name its hotbar slot (select that slot by hand if it is not slot 0)
+do {"slot": 0}
+do {"held": true}
+shot held_photograph
+look held_photograph shows an image in the first-person hand view (the held READ line names the item in hand)
+> clear @s
+do {"macro": "clean_shot_end"}
+
+## CQ-EX-02 | JEI: Photograph Printing (Lightroom), Photograph Stacking, developing recipes incl. Create, Expanded recipes
+@group client
+@commands JEI uses of the Lightroom, recipes of a photograph, stacked photographs, developed color film, developed B&W film, an Expanded film (hicap color) and a filter; shots
+@pass EX-23: Photograph Printing with the Lightroom as catalyst, Photograph Stacking, developing recipes for color and B&W film including Create ones (fan / spout / mixing); EX-48: the Expanded films and filters have recipes and the 8 Create developing recipes show
+@fails no category: the backport's JEI plugin not registered (latest.log `JEI` plugin list); Create developing missing: the Create compat recipes under `data/exposure/recipes/create` gated by a mod-loaded condition
+@from EX-23 EX-48
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "jei_uses:exposure:lightroom"}
+do {"screen_info": true}
+shot jei_lightroom_uses
+do {"screen": "jei_recipes:exposure:photograph"}
+shot jei_photograph
+do {"screen": "jei_recipes:exposure:stacked_photographs"}
+shot jei_stacked
+do {"screen": "jei_recipes:exposure:developed_color_film"}
+shot jei_dev_color
+do {"screen": "jei_recipes:exposure:developed_black_and_white_film"}
+shot jei_dev_bw
+do {"screen": "jei_recipes:exposure_expanded:hicap_color_film"}
+shot jei_hicap_color
+do {"screen": "jei_recipes:exposure_expanded:sobel_filter"}
+shot jei_sobel_filter
+do {"screen": "close"}
+do {"jei_search": "hicap", "expect": "n [1-9]"}
+look EX-23: jei_lightroom_uses shows Photograph Printing with the Lightroom catalyst; jei_stacked shows Photograph Stacking; jei_dev_color and jei_dev_bw list the developing recipes with Create pages (count the Create ones: 8 in all with the Expanded films, EX-48); jei_hicap_color and jei_sobel_filter have crafting recipes
+do {"macro": "clean_shot_end"}
+
+## CQ-EX-03 | Hicap film counts 32 frames; Expanded filters show tooltips and fit the filter slot
+@group client
+@commands tooltip_text of hicap color and B&W film; shift tooltips of the 16 Expanded filters; a camera with hicap film and a filter attached: viewfinder up (use), shot
+@pass EX-43: the hicap film tooltip (or the viewfinder counter) shows 32 frames; EX-41: each filter has a shift tooltip line; with the filter in the camera the viewfinder is tinted / distorted (shot); the flip filter's sky upside down is a known fail (exposure.md note)
+@fails 16 frames: the Expanded film's frame count property; no tooltip: the member's lang
+@from EX-41 EX-43
+do {"macro": "clean_shot"}
+do {"tooltip_text": "exposure_expanded:hicap_color_film"}
+do {"tooltip_text": "exposure_expanded:hicap_black_and_white_film"}
+do {"tooltip_text": "exposure_expanded:sobel_filter", "shift": true, "expect": " 2: (?!§9§o)[A-Z]"}
+do {"tooltip_text": "exposure_expanded:pencil_filter", "shift": true, "expect": " 2: (?!§9§o)[A-Z]"}
+do {"tooltip_text": "exposure_expanded:bits_filter", "shift": true, "expect": " 2: (?!§9§o)[A-Z]"}
+do {"tooltip_text": "exposure_expanded:blur_filter", "shift": true, "expect": " 2: (?!§9§o)[A-Z]"}
+do {"tooltip_text": "exposure_expanded:flip_filter", "shift": true, "expect": " 2: (?!§9§o)[A-Z]"}
+do {"tooltip_text": "exposure_expanded:ntsc_filter", "shift": true, "expect": " 2: (?!§9§o)[A-Z]"}
+do {"tooltip_text": "exposure_expanded:art_filter", "shift": true}
+do {"tooltip_text": "exposure_expanded:wobble_filter", "shift": true}
+do {"tooltip": "exposure_expanded:sobel_filter", "shift": true}
+shot sobel_filter_tooltip
+> forceload add 22384 22000 22399 22015
+> fill 22384 100 22000 22399 100 22015 minecraft:grass_block
+> fill 22384 101 22000 22399 105 22015 minecraft:air
+> setblock 22390 101 22008 minecraft:oak_log
+do {"look": {"from": "22390 102.62 22003", "at": "22390 101.5 22008"}}
+do {"fly": false}
+> item replace entity @s weapon.mainhand with exposure:camera
+> item replace entity @s hotbar.1 with exposure_expanded:hicap_color_film
+> item replace entity @s hotbar.2 with exposure_expanded:sobel_filter
+do {"slot": 0}
+look the film and the filter go into the camera through its attachments screen (sneak + use opens it in Exposure 1.19; drag hotbar 1 to the film slot and hotbar 2 to the filter slot by hand if the driver cannot): then raise the viewfinder (use) and take the next shot
+do {"use": "item"}
+do {"wait": 20}
+shot viewfinder_hicap_sobel
+look EX-43: the hicap tooltip_text READ lines or the viewfinder counter read 32 frames; EX-41: every filter's shift tooltip has a line 1; viewfinder_hicap_sobel shows the Sobel edge look and the 0/32 counter (only when the attachments were loaded)
+> clear @s
+> fill 22384 100 22000 22399 105 22015 minecraft:air
+do {"macro": "clean_shot_end"}
+
+## CQ-EX-04 | Glass Photograph Frame shows a photo; sizes and Glow Ink Sac as the plain frame
+@family client/world/gameplay
+@group client
+@commands place a Glass Photograph Frame on a wall with 3x3 space and in a 1-block gap, insert a photograph, Glow Ink Sac; shot
+@pass EX-15: the photo shows in the glass frame; 3x3 on the open wall, 1x1 in the gap; the Glow Ink Sac makes it glow
+@fails frame empty: the glass frame entity renderer; size: the frame's placement size check
+@from EX-15
+do {"macro": "clean_shot"}
+> forceload add 22416 22000 22431 22015
+> fill 22416 100 22000 22431 100 22015 minecraft:stone
+> fill 22416 101 22000 22431 108 22015 minecraft:air
+# open wall (7 x 5) for the 3x3 frame; a second wall with a 1-block niche in front of it for the 1x1 frame
+> fill 22417 101 22010 22423 105 22010 minecraft:stone
+> fill 22425 101 22010 22429 105 22010 minecraft:stone
+> fill 22425 101 22009 22429 105 22009 minecraft:stone
+> setblock 22427 103 22009 minecraft:air
+> kill @e[type=exposure:glass_photograph_frame,x=22416,y=100,z=22000,dx=16,dy=8,dz=16]
+> item replace entity @s weapon.mainhand with exposure:glass_photograph_frame
+do {"slot": 0}
+do {"look": {"from": "22420 103.5 22006", "at": "22420 103 22010"}}
+do {"wait": "chunks"}
+do {"target": true, "expect": "block minecraft:stone at 22420 103 22010"}
+do {"use": "block"}
+do {"wait": 10}
+> execute if entity @e[type=exposure:glass_photograph_frame,x=22420.5,y=103.5,z=22009.5,distance=..2,nbt={Size:2b}] run say EX15 open wall frame is 3x3
+expect EX15 open wall frame is 3x3
+# a loot-table aged photograph (exposure:chests/shipwreck_map entry 1): a real image without taking a shot
+> item replace entity @s weapon.mainhand with exposure:aged_photograph{"exposure:photograph_frame":{identifier:{texture:"exposure:textures/exposure/shipwreck/ship_dock_1.png"}}}
+do {"target": true, "expect": "entity exposure:glass_photograph_frame"}
+do {"walk": 1, "keys": "use", "after": 5}
+> execute if entity @e[type=exposure:glass_photograph_frame,x=22420.5,y=103.5,z=22009.5,distance=..2,nbt={Item:{id:"exposure:aged_photograph"}}] run say EX15 photo in glass frame
+expect EX15 photo in glass frame
+do {"wait": 40}
+shot glass_frame_3x3_photo
+> item replace entity @s weapon.mainhand with minecraft:glow_ink_sac
+do {"walk": 1, "keys": "use", "after": 5}
+> execute if entity @e[type=exposure:glass_photograph_frame,x=22420.5,y=103.5,z=22009.5,distance=..2,nbt={IsGlowing:1b}] run say EX15 glass frame glowing
+expect EX15 glass frame glowing
+> time set midnight
+do {"wait": 10}
+shot glass_frame_glow_night
+> time set day
+# 1x1 in the niche
+> item replace entity @s weapon.mainhand with exposure:glass_photograph_frame
+do {"look": {"from": "22427 103.5 22006", "at": "22427 103 22010"}}
+do {"target": true, "expect": "block minecraft:stone at 22427 103 22010"}
+do {"use": "block"}
+do {"wait": 10}
+> execute if entity @e[type=exposure:glass_photograph_frame,x=22427.5,y=103.5,z=22009.5,distance=..1,nbt={Size:0b}] run say EX15 niche frame is 1x1
+expect EX15 niche frame is 1x1
+> item replace entity @s weapon.mainhand with exposure:aged_photograph{"exposure:photograph_frame":{identifier:{texture:"exposure:textures/exposure/shipwreck/ship_dock_2.png"}}}
+do {"walk": 1, "keys": "use", "after": 5}
+do {"wait": 40}
+shot glass_frame_1x1_photo
+look EX-15: glass_frame_3x3_photo shows the ship dock image over 3x3 blocks with the wall visible around it (glass, no wood border); glass_frame_glow_night shows the photo bright at midnight; glass_frame_1x1_photo shows the second image in the 1x1 niche
+> kill @e[type=exposure:glass_photograph_frame,x=22416,y=100,z=22000,dx=16,dy=8,dz=16]
+> clear @s
+> fill 22416 100 22000 22431 108 22015 minecraft:air
+> forceload remove 22416 22000 22431 22015
+do {"macro": "clean_shot_end"}
+
+## CQ-EX-05 | Camera on a stand: Use looks through it; control ends out of reach, shots work to 100 blocks
+@family client/world/gameplay
+@group client
+@commands place a camera stand, put a loaded camera on it, Use; walk 100 blocks away
+@pass EX-18: Use switches the view to the stand's camera; control ends once the operator is out of reach; a shot works within 100 blocks and malfunctions past it
+@fails `CameraStand` control distance
+@from EX-18
+@reviewed 2026-12-08
+# Code (CameraStandEntity.tick): remote control ends when the operator leaves the stand's interaction range (attack
+# range, a few blocks); the 100-block working_range is the range for a shot (redstone or remote) and past it the stand
+# malfunctions (out_of_working_range_malfunction). The row checks both.
+do {"macro": "clean_shot"}
+> forceload add 22448 22000 22463 22015
+> fill 22448 100 22000 22463 100 22015 minecraft:stone
+> fill 22448 101 22000 22463 106 22015 minecraft:air
+> kill @e[type=exposure:camera_stand,x=22448,y=100,z=22000,dx=16,dy=8,dz=16]
+> gamemode survival
+> clear @s
+> item replace entity @s hotbar.0 with exposure:camera
+> item replace entity @s hotbar.1 with exposure:black_and_white_film
+> item replace entity @s hotbar.2 with exposure:camera_stand
+# film into the camera by the inventory right click (hotswap): pick up the film, right click the camera
+do {"screen": "inventory"}
+do {"wait": 5}
+do {"click_slot": 37}
+do {"click_slot": 36, "button": 1}
+do {"wait": 5}
+do {"slot_item": 36}
+do {"slot_item": 37, "expect": "empty"}
+do {"screen": "close"}
+> gamemode creative
+do {"slot": 2}
+do {"look": {"from": "22455 103 22004", "at": "22455 100 22008"}}
+do {"wait": "chunks"}
+do {"use": "block"}
+do {"wait": 10}
+> execute if entity @e[type=exposure:camera_stand,x=22455.5,y=101,z=22008.5,distance=..1.5] run say EX18 stand placed
+expect EX18 stand placed
+do {"slot": 0}
+do {"look": {"from": "22455 102.62 22006", "at": "22455 101 22008"}}
+do {"target": true, "expect": "entity exposure:camera_stand"}
+do {"walk": 1, "keys": "use", "after": 5}
+> execute if entity @e[type=exposure:camera_stand,x=22455.5,y=101,z=22008.5,distance=..1.5,nbt={Camera:{id:"exposure:camera"}}] run say EX18 camera on stand
+expect EX18 camera on stand
+do {"held": true}
+# empty hand: Use takes control of the stand's camera
+do {"slot": 3}
+do {"walk": 1, "keys": "use", "after": 10}
+do {"wait": 20}
+shot stand_control
+# move 8 blocks away (past the creative interaction range): control ends
+> tp @s 22455 101 22000
+do {"wait": 40}
+shot after_leaving
+# working range: a redstone shot with the owner 50 blocks away fires; 110 blocks away the stand malfunctions
+> tp @s 22455 101 22058
+do {"wait": 20}
+> setblock 22456 101 22008 minecraft:redstone_block
+do {"wait": 10}
+> setblock 22456 101 22008 minecraft:air
+do {"wait": 100}
+> execute unless entity @e[type=exposure:camera_stand,x=22455.5,y=101,z=22008.5,distance=..1.5,nbt={Malfunctioned:1b}] run say EX18 in range no malfunction
+expect EX18 in range no malfunction
+> tp @s 22455 101 22120
+do {"wait": 20}
+> setblock 22456 101 22008 minecraft:redstone_block
+do {"wait": 10}
+> setblock 22456 101 22008 minecraft:air
+do {"wait": 20}
+> execute if entity @e[type=exposure:camera_stand,x=22455.5,y=101,z=22008.5,distance=..1.5,nbt={Malfunctioned:1b}] run say EX18 out of range malfunction
+expect EX18 out of range malfunction
+look EX-18: stand_control is the view through the stand's camera (viewfinder from the stand's position); after_leaving is the player's own view again; the redstone shot within 100 blocks did not malfunction, past 100 it did
+> tp @s 22455 101 22004
+> kill @e[type=exposure:camera_stand,x=22448,y=100,z=22000,dx=16,dy=8,dz=16]
+> clear @s
+> fill 22448 100 22000 22463 106 22015 minecraft:air
+> forceload remove 22448 22000 22463 22015
+do {"macro": "clean_shot_end"}
+
+## CQ-EX-06 | Photos and the film in cameras survive a server restart and relog
+@group client
+@commands dedicated server and client (`qrun.py pair`): take photos, leave a camera with exposed film, restart the server, relog
+@pass EX-21: the photographs still show their images, the camera's film keeps its frames
+@fails exposure data saved under the world's `exposures/` folder not reloaded
+@from EX-21
+@draft needs verb: a pair-mode server restart with a client rejoin (qpair.py has no restart, the capture driver no join step); the photos can come from CQ-EX-08's instant camera steps
+
+## CQ-EX-07 | Viewfinder never eats inventory clicks after death, dimension change, relog, or with E
+@family client/input/gameplay
+@group client
+@commands raise the viewfinder; die and respawn; change dimension; relog; each with the camera in hand, open the inventory and a chest and click items; then with the viewfinder up press E and click items
+@pass EX-25: every click moves items, no shutter sound, no shot taken
+@fails the viewfinder state not cleared on respawn / dimension change / logout (the `-04` fix)
+@from EX-25
+# Death, dimension change and E are driven here; the relog case needs a reconnect the channel cannot make mid-batch and
+# stays a hand check (user_checks.md EX-25). Each case: viewfinder up, the case, then two inventory clicks and two chest
+# clicks that must move items; the camera tooltip READ lines before and after must match (no frame used).
+do {"macro": "clean_shot"}
+> forceload add 22480 22000 22495 22015
+> fill 22480 100 22000 22495 100 22015 minecraft:stone
+> fill 22480 101 22000 22495 106 22015 minecraft:air
+> setblock 22487 101 22008 minecraft:chest{Items:[{Slot:0b,id:"minecraft:apple",Count:8b}]}
+> gamerule keepInventory true
+> gamemode survival
+> clear @s
+> item replace entity @s hotbar.0 with exposure:camera
+> item replace entity @s hotbar.1 with exposure:black_and_white_film
+> item replace entity @s hotbar.2 with minecraft:cobblestone 16
+do {"look": {"from": "22487 102.62 22005", "at": "22487 101 22008"}}
+do {"fly": false}
+do {"wait": 20}
+do {"screen": "inventory"}
+do {"wait": 5}
+do {"click_slot": 37}
+do {"click_slot": 36, "button": 1}
+do {"wait": 5}
+do {"screen": "close"}
+do {"slot": 0}
+do {"tooltip_text": "held"}
+# case 1: death and respawn with the viewfinder up
+do {"use": "item"}
+do {"wait": 10}
+> gamemode creative
+> kill @s
+do {"wait": 40}
+do {"click_widget": "Respawn"}
+do {"wait": 40}
+> gamemode survival
+> tp @s 22487 101 22005 0 0
+do {"wait": 10}
+do {"held": true, "expect": "main exposure:camera"}
+do {"screen": "inventory"}
+do {"wait": 5}
+do {"click_slot": 38}
+do {"click_slot": 9}
+do {"slot_item": 9, "expect": "minecraft:cobblestone x16"}
+do {"click_slot": 9}
+do {"click_slot": 38}
+do {"screen": "close"}
+do {"look": {"from": "22487 102.62 22005", "at": "22487 101 22008"}}
+do {"target": true, "expect": "block minecraft:chest"}
+do {"use": "block"}
+do {"wait": 5}
+do {"click_slot": 0}
+do {"click_slot": 1}
+do {"slot_item": 1, "expect": "minecraft:apple x8"}
+do {"click_slot": 1}
+do {"click_slot": 0}
+do {"screen": "close"}
+do {"tooltip_text": "held"}
+# case 2: dimension change with the viewfinder up
+do {"use": "item"}
+do {"wait": 10}
+> execute in minecraft:the_nether run forceload add 22480 22000 22495 22015
+> execute in minecraft:the_nether run fill 22484 130 22004 22490 130 22010 minecraft:stone
+> execute in minecraft:the_nether run tp @s 22487 131 22007
+do {"wait": 60}
+do {"player_pos": true, "expect": "dim minecraft:the_nether"}
+do {"screen": "inventory"}
+do {"wait": 5}
+do {"click_slot": 38}
+do {"click_slot": 10}
+do {"slot_item": 10, "expect": "minecraft:cobblestone x16"}
+do {"click_slot": 10}
+do {"click_slot": 38}
+do {"screen": "close"}
+> execute in minecraft:the_nether run setblock 22487 131 22009 minecraft:chest{Items:[{Slot:0b,id:"minecraft:apple",Count:8b}]}
+do {"look": {"from": "22487 132.62 22007", "at": "22487 131 22009"}}
+do {"target": true, "expect": "block minecraft:chest"}
+do {"use": "block"}
+do {"wait": 5}
+do {"click_slot": 0}
+do {"click_slot": 1}
+do {"slot_item": 1, "expect": "minecraft:apple x8"}
+do {"screen": "close"}
+> execute in minecraft:the_nether run fill 22484 130 22004 22490 132 22010 minecraft:air
+> execute in minecraft:the_nether run forceload remove 22480 22000 22495 22015
+> execute in minecraft:overworld run tp @s 22487 101 22005 0 0
+do {"wait": 60}
+do {"tooltip_text": "held"}
+# case 3: viewfinder up, then E
+do {"use": "item"}
+do {"wait": 10}
+do {"press": "e"}
+do {"wait": 10}
+do {"screen_info": true}
+do {"click_slot": 38}
+do {"click_slot": 11}
+do {"slot_item": 11, "expect": "minecraft:cobblestone x16"}
+do {"screen": "close"}
+do {"tooltip_text": "held"}
+look EX-25: every click moved its items (the slot_item expects held); the four camera tooltip_text READ blocks are the same (no frame exposed, no shot taken); relog is a hand check
+> clear @s
+> gamerule keepInventory false
+> gamemode creative
+> fill 22480 100 22000 22495 106 22015 minecraft:air
+> forceload remove 22480 22000 22495 22015
+do {"macro": "clean_shot_end"}
+
+## CQ-EX-08 | Instant camera: 12 slides, a shot gives a print and 11 left; print stacking and a full inventory
+@family client/input/gameplay
+@group client
+@commands craft the instant camera, load 12 instant color slides, shoot; shoot with a photo in the inventory, with a stack, with a full inventory
+@pass EX-30: the print appears in the inventory, the count drops to 11; EX-31: prints stack, a print goes on top of a stack, a full inventory drops the print
+@fails Polaroid member's slide handling
+@from EX-30 EX-31
+# Slides load by the inventory right click (InstantCameraItem.overrideOtherStackedOnMe hotswap). Survival: a creative
+# player keeps the slide (printPhotograph). The print goes to the first slot that is empty, a photograph or a stack with
+# room, else it drops. Crafting the camera is CQ-EX-02's JEI check; here it is given.
+do {"macro": "clean_shot"}
+> forceload add 22512 22000 22527 22015
+> fill 22512 100 22000 22527 100 22015 minecraft:stone
+> fill 22512 101 22000 22527 106 22015 minecraft:air
+> setblock 22519 101 22010 minecraft:oak_log
+> gamemode survival
+> clear @s
+> item replace entity @s hotbar.0 with exposure_polaroid:instant_camera
+> item replace entity @s hotbar.1 with exposure_polaroid:instant_color_slide 12
+do {"look": {"from": "22519 102.62 22004", "at": "22519 101 22010"}}
+do {"fly": false}
+do {"wait": 20}
+do {"screen": "inventory"}
+do {"wait": 5}
+do {"click_slot": 37}
+do {"click_slot": 36, "button": 1}
+do {"wait": 5}
+do {"slot_item": 37, "expect": "empty"}
+do {"screen": "close"}
+do {"slot": 0}
+do {"tooltip_text": "held", "expect": "Slides: \\S*12/12"}
+# EX-30: one shot -> a print in slot 1 (the first empty slot), 11 left
+do {"use": "item"}
+do {"wait": 10}
+do {"use": "item"}
+do {"wait": 80}
+do {"slot_item": 1, "expect": "exposure:photograph x1"}
+do {"tooltip_text": "held", "expect": "Slides: \\S*11/12"}
+shot first_print
+# EX-31: a photo in slot 1 -> the next print makes a stack there
+do {"use": "item"}
+do {"wait": 10}
+do {"use": "item"}
+do {"wait": 80}
+do {"slot_item": 1, "expect": "exposure:stacked_photographs"}
+# a stack in slot 1 -> the next print goes on top of it
+do {"use": "item"}
+do {"wait": 10}
+do {"use": "item"}
+do {"wait": 80}
+do {"slot_item": 1, "expect": "exposure:stacked_photographs"}
+do {"slot_item": 2, "expect": "empty"}
+do {"tooltip_text": {"slot": 1}}
+# full inventory -> the print drops
+> clear @s exposure:stacked_photographs
+> give @s minecraft:cobblestone 2240
+do {"slot_item": 35, "expect": "minecraft:cobblestone x64"}
+do {"use": "item"}
+do {"wait": 10}
+do {"use": "item"}
+do {"wait": 80}
+> execute if entity @e[type=item,distance=..5,nbt={Item:{id:"exposure:photograph"}}] run say EX31 print dropped
+expect EX31 print dropped
+do {"tooltip_text": "held", "expect": "Slides: \\S*8/12"}
+shot full_inventory_drop
+look EX-30 / EX-31: first_print shows the print in the hotbar; the stacked_photographs tooltip READ lines (slot 1) count 3 photographs; full_inventory_drop shows the print on the ground
+> kill @e[type=item,distance=..8]
+> clear @s
+> gamemode creative
+> fill 22512 100 22000 22527 106 22015 minecraft:air
+> forceload remove 22512 22000 22527 22015
+do {"macro": "clean_shot_end"}

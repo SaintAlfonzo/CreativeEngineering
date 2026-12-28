@@ -5,7 +5,7 @@
 **2026-11-04:** `-02` built, not installed: declares a mandatory `farmersdelight` dependency (`[1.19.2-1.2.4,)`, AFTER), which upstream never did (creative_split.md 7.17). Scratch SQ-DEP-08.
 2026-10-25 against `devmods/checkNewerVersionForContent/storagedelight-26.10.05-26.3-neoforge.jar` (NeoForge, vanilla
 26.3), method in [devmods_evaluation.md](devmods_evaluation.md) section 1. Both jars unpacked in `DecompiledMods/`. Plan
-row: `largecontent/mod-additions #33` in [todo/TODO.md](todo/TODO.md). No config file. The pack's scripts touch the
+row: `largecontent/mod-additions #33` in [todo/TODO.md](todo/todo.csv). No config file. The pack's scripts touch the
 mod only for the half cabinet conversions (section 6) and the JEI order; it is listed in
 [creative_delight.md](creative_delight.md) as a non-member.
 
@@ -16,14 +16,6 @@ block type, no behavior change. 64 of the 94 could exist in the pack (4 new coun
 bamboo and cherry sets); pale oak and poplar have no wood here.
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=1ee4af0c8e9f -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `largecontent/mod-additions #33` | Testing | S+ C P | Storage Delight 26.10.05 changes on the installed 25.12.09 |
-<!-- generated:status_index end open_work -->
 
 ## 1. How it was read
 
@@ -102,7 +94,7 @@ to `development/repackedStorage/jar_archive/displaced/`).
 
 | ID | Check |
 |---|---|
-| STD-01 | Boot: no registry, model or recipe error mentioning `storagedelight` in `logs/latest.log`; creative tab holds 140 blocks (90 + 50) |
+| STD-01 | Boot: no registry, model or recipe error mentioning `storagedelight` in `logs/latest.log`; creative tab holds 230 blocks (90 + 50, and the 90 half cabinets of section 6) |
 | STD-02 | Craft one countertop of each new stone (Polished Blackstone, Polished Diorite, Stone Bricks, Polished Tuff) on two woods, one nether wood included: slab row + trapdoor + wood slabs; the Tuff one takes a Quark Polished Tuff Slab |
 | STD-03 | Craft all 14 bamboo blocks from Quark Bamboo Planks Slabs and Bamboo Trapdoors (countertops with the matching stone slab; glass doors with a glass pane) |
 | STD-04 | Place a new countertop cabinet, a bamboo drawer and a bamboo cabinet with glass doors: each opens as 27 slots, keeps its items, drops them (and itself) when broken with an axe, model changes open / closed, in all four facings |

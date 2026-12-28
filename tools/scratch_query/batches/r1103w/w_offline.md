@@ -13,7 +13,7 @@
 
 The CE diff is four blocks that exist only in the live `config/` file: `seasonsMeltIntervalTicks`, `[seasons]`,
 `[time]` (with `[time.day]`, `[time.seasons]`, `[time.wine]`), the `cropSeasons` / `cropOutOfSeason` tooltip keys and
-`[crop_seasons]`. All of them are now in `config/creativecalendar-common.toml` (Creative Split wave 1, Creative
+`[crop_seasons]`. All of them are now in `config/creativeatmosphere-common.toml` (Creative Split wave 1, Creative
 Calendar). The backup was cleaned; the live file still carries the orphaned sections. No worldgen value differs.
 Fix (owner): delete those blocks from `config/creativeengineering-common.toml` (the mod no longer reads them), or
 re-copy the cleaned file over it, then the diff is empty. Not done here (config/ is out of this agent's scope).

@@ -1,6 +1,6 @@
 # recipes / wood: implementation brief
 
-Written 2026-10-21 from [TODO](../todo/TODO.md) `# recipes`, Sub `wood`. Feature writeup:
+Written 2026-10-21 from [TODO](../todo/todo.csv) `# recipes`, Sub `wood`. Feature writeup:
 [recipes_wood.md](../recipes_wood.md) (test prefix `RW-`, last id RW-10). Code: `kubejs/data/creativeengineering/kubejs/wood/`
 (`bark.js`, `wood_types.js`, `sawdust.js`, `ash.js`); the IE sawmill side is [engineering.md](../engineering.md) 2.1
 (211 JSONs in Creative Common `data/creativeengineering/recipes/sawmill/`).
@@ -385,7 +385,7 @@ mulberry vines stay. Every recipe that made or used river wood points at oak.
   some mulberry vines; new chunks along a river show the same trees.
 - [ ] **RW-17 River sapling:** bone-meal a river sapling -> an oak-trunk river tree (the Creative Common fix).
 - [ ] **RW-18 Old logs:** break a river log placed before the change (or `/setblock` one) -> drops an oak log; a river
-  planks item in the grid -> oak planks.
+  planks item given to a player -> oak planks in the inventory (no grid craft; the inventory swap, recipes_wood.md RW-18).
 
 ---
 

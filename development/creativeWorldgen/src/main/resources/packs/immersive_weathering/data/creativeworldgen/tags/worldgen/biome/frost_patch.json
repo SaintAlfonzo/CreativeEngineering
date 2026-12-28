@@ -1,0 +1,37 @@
+{
+	"replace": false,
+	"values": [
+		"minecraft:frozen_peaks",
+		"minecraft:jagged_peaks",
+		"minecraft:snowy_slopes",
+		"minecraft:ice_spikes",
+		"minecraft:snowy_plains",
+		"minecraft:snowy_beach",
+		"minecraft:frozen_river",
+		"minecraft:grove",
+		{
+			"id": "terralith:frozen_cliffs",
+			"required": false
+		},
+		{
+			"id": "terralith:glacial_chasm",
+			"required": false
+		},
+		{
+			"id": "terralith:emerald_peaks",
+			"required": false
+		},
+		{
+			"id": "terralith:scarlet_mountains",
+			"required": false
+		},
+		{
+			"id": "terralith:rocky_mountains",
+			"required": false
+		},
+		{
+			"id": "terralith:ice_marsh",
+			"required": false
+		}
+	]
+}

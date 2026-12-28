@@ -2,6 +2,8 @@
 # r1109wo boot A5: all four lists empty, chance 100, threshold 0. SQ-WO-34 edits the srv toml while up.
 pace 1
 ## SQ-WO-33 | all lists empty: nothing, no exception
+@family server/player/mobs
+@feature wise_oak
 > forceload add 270 290 900 320
 sleep 8
 > pbot spawn G 280 -60 280 minecraft:overworld survival
@@ -17,6 +19,8 @@ expect \[zwo\] drops none
 reject Exception
 
 ## SQ-WO-34 | a list edit applies without a restart
+@family server/jarsets/mobs
+@feature wise_oak
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml wise_oak.gifts saplings '["minecraft:oak_sapling"]'
 sleep 15
 # Forge logs the config watcher at DEBUG: look in debug.log, not latest.log

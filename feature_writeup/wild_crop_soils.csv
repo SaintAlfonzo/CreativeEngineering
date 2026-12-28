@@ -1,0 +1,75 @@
+family,crop,spawn_ground,note
+meadow,Adzuki Beans,grass block or grass-like soil,Melons get nothing on mangrove mud
+meadow,Melon,"grass block or grass-like soil, or mud",
+meadow,Pumpkin,grass block or grass-like soil,Melons get nothing on mangrove mud
+meadow,Sweet Berries,grass block or grass-like soil,Melons get nothing on mangrove mud
+meadow,Blueberry,grass block,jungle grape feature ground not read
+meadow,Cranberry,grass block,jungle grape feature ground not read
+meadow,Lemon,grass block,jungle grape feature ground not read
+meadow,Giant Bell Peppers,grass block,jungle grape feature ground not read
+meadow,"Grapes (red, white, savanna, taiga, jungle)",grass block,jungle grape feature ground not read
+meadow,Strawberries,grass block or coarse dirt,
+meadow,Mint,flat grass or dirt,needs room for the pond
+dirt,Carrot,#minecraft:dirt,
+dirt,Onion,#minecraft:dirt,
+dirt,Potato,#minecraft:dirt,
+dirt,Corn,#minecraft:dirt,
+dirt,Bell Pepper,#minecraft:dirt,
+dirt,Coffee,#minecraft:dirt,
+dirt,Cotton,#minecraft:dirt,
+dirt,Broccoli,#minecraft:dirt,
+dirt,Cauliflower,#minecraft:dirt,
+dirt,Garlic,#minecraft:dirt,
+dirt,Cucumbers,#minecraft:dirt,
+dirt,Oats,#minecraft:dirt,
+dirt,Peanuts,#minecraft:dirt,
+dirt,Raspberry,#minecraft:dirt,
+dirt,Salmonberries,#minecraft:dirt,
+dirt,Sweet Potato,#minecraft:dirt,
+dirt,Tea,#minecraft:dirt,
+dirt,Zucchini,#minecraft:dirt,
+dirt,Mini Melon,#minecraft:dirt,
+shore,Cabbage,"sand, dirt or gravel",bare stone gives none
+shore,Sea Beet,"sand, dirt or gravel",bare stone gives none
+shore,Turnip,"sand, dirt or gravel",bare stone gives none
+shore,Cantaloupe,"sand, terracotta or grass-like soil",
+shore,Mini Cantaloupe,"sand, terracotta or grass-like soil",
+shore,Tomato,"#farmersdelight:terrain (dirt, grass, sand, mud)",
+shore,Banana,"grass block, sand or gravel",
+sand,Pineapple,sand,pineapple biomes have little plain sand
+sand,Cactus,sand,pineapple biomes have little plain sand
+sand,Sea Grape,sea floor sand,
+water,Rice,water 1 deep on dirt or sand,
+water,Sugar Cane,"dirt, sand or gravel beside water",ice gives none (frozen biomes have no wild crops)
+fungal,Morel,"mushroom grow blocks, dirt or moss",underground and surface features
+fungal,Inky Cap,"mushroom grow blocks, dirt or moss",underground and surface features
+fungal,mushroom colonies,"mushroom grow blocks, dirt or moss",underground and surface features
+fungal,Huge Morel,feature code (not read),
+fungal,Huge Inky Cap,feature code (not read),
+tree,Durian,sapling soil,
+tree,Persimmon,sapling soil,
+tree,Mangosteen,sapling soil,
+tree,Hawberry,sapling soil,
+tree,Bayberry,sapling soil,
+tree,Lychee,sapling soil,
+tree,Kiwi,sapling soil,
+tree,Orange,sapling soil,
+tree,Fig,sapling soil,
+tree,Cherry,sapling soil,
+tree,Pear,sapling soil,
+tree,Peach,sapling soil,
+tree,Mango,sapling soil,
+tree,Apple,sapling soil,
+tree,Rubber,sapling soil,
+tree,Cocoa (on jungle trees),sapling soil,
+vine,Vanilla,"side of a log, leaves or dirt",hops feature ground not read
+vine,Wild Hops,"side of a log, leaves or dirt",hops feature ground not read
+end,Amberveil,end stone,waits on End biome work; succulent feature not read
+end,Chorusflame,end stone,waits on End biome work; succulent feature not read
+end,Ethereal Saffron,end stone,waits on End biome work; succulent feature not read
+end,Void Pepper,end stone,waits on End biome work; succulent feature not read
+end,Chorus Fruit,end stone,waits on End biome work; succulent feature not read
+end,Chorus Succulent,end stone,waits on End biome work; succulent feature not read
+nether,Propelplant,nylium,waits on Nether biome work
+blob,Truffle Dirt,"replaces ground, not a plant",no soil rule needed
+blob,Rooted Dirt,"replaces ground, not a plant",no soil rule needed

@@ -4,16 +4,6 @@ Written 2026-10-05. Test prefix `NE-`.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=7238c14395c3 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (In Progress 1, Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `mobs/nests #3` | In Progress | S C P | Nest variety in spawning |
-| `mobs/nests #1` | Testing | S+ C P | Incubation Additions 1.0.0 |
-| `mobs/nests #2` | Testing | C | License fix before publishing |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | **Creative Delight's Incubation compartment** (was the own mod Incubation Additions, `incubation_additions`) | Since M8 (2026-11-04, plan_cb_publish.md 3b): part of Creative Delight's own jar (1.1.0, built, not installed), behind a Java load guard (Incubation loaded, `[compartments] incubation` on); ids `creativedelight:*` (swap list `compartments.json` maps `incubation_additions:*` and the older `creativeengineering:*` nests); packs `packs/incubation/<bird mod>/` added only with Incubation and that bird mod. Scratch SQ-CDFO-01 to -03 queued, CQ-CDFO-01 in game. Before M8: nested member `members/incubation` since the Creative Split CD carve (2026-11-01); BUILT 2026-10-05, DEPLOYED with pack 1.0.6 (2026-10-14). |
@@ -211,9 +201,8 @@ and snow get none. New chunks only. Quick look: `/place feature creativedelight:
    rejects those nests in `isValidTarget`, which also gives the "each bird only uses its own nest"
    rule in 2.2.
 5. **Own mod since 2026-10-05.** Everything above lived in Creative Common (`creativeengineering:` ids) up
-   to 1.0.5. `IncubationAdditions.remapOldIds` (a `MissingMappingsEvent` handler, same as Exposure
-   Extras does for the camera bags) loads nests and nest items saved under the old ids as the
-   `creativedelight:` ones, egg counts included.
+   to 1.0.5. Those ids are no longer remapped (removed 2026-12-24, owner, plan_1.4.0_setup.md S16): nests in a save not
+   loaded since then are lost. The `incubation_additions:` ids still load as the `creativedelight:` ones.
 6. **One content set per bird mod.** Incubation is the only hard dependency. `IncubationAdditions`
    keeps a list of sets (Alex's Mobs: emu nest; Untitled Duck Mod: duck/goose nests, egg crates, egg
    item sprites). A set whose mod is missing registers nothing, and `IncubationAdditionsMixinPlugin`
@@ -275,8 +264,7 @@ and snow get none. New chunks only. Quick look: `/place feature creativedelight:
   UVs, so duck nests use the `*_duck_eggs` models; the goose sheet fits the turkey UVs, so geese get
   the larger turkey eggs (same as emus).
 - **Own mod rather than Creative Common,** like Exposure Extras: the nests are a self-contained addon to
-  one mod, with their own deps and mixins. The cost is one more jar to ship, and the id change,
-  which the remap covers.
+  one mod, with their own deps and mixins. The cost is one more jar to ship, and the id change.
 - **Assets live in the jar, overrides in `kubejs/assets/`.** One definition for every model and
   texture; a hotswap is a single PNG with the same path, no model or blockstate copies.
 - **Packs per mod instead of `forge:mod_loaded` conditions.** Conditions only cover recipes (and
@@ -312,7 +300,7 @@ Since M8 (2026-11-04, plan_cb_publish.md 3b) the code is Creative Delight's Incu
 | [compat/Compartments.java](../development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/Compartments.java), [compat/CompartmentPacks.java](../development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CompartmentPacks.java), [compat/CDMixinPlugin.java](../development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java) | load guard (Incubation loaded, `[compartments] incubation`), the built-in packs per bird mod, the mixin gate |
 | [compat/incubation/crate/WaterfowlEggCrates.java](../development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/incubation/crate/WaterfowlEggCrates.java) | duck + goose egg crates |
 | [compat/incubation/client/DuckModEggModels.java](../development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/incubation/client/DuckModEggModels.java) | duck mod egg item model swap (client) |
-| [swaps/compartments.json](../development/creativeDelight/src/main/resources/data/creativedelight/swaps/compartments.json) | old ids (`incubation_additions:*`, `creativeengineering:*` nests) to `creativedelight:*` |
+| [swaps/compartments.json](../development/creativeDelight/src/main/resources/data/creativedelight/swaps/compartments.json) | old ids (`incubation_additions:*`) to `creativedelight:*` |
 | [packs/incubation/alexsmobs/](../development/creativeDelight/src/main/resources/packs/incubation/alexsmobs/) | emu pack (Incubation + Alex's Mobs): assets, recipe, loot tables, `bird_nests` tag, `emu_nest_drops` item tag |
 | [packs/incubation/untitledduckmod/](../development/creativeDelight/src/main/resources/packs/incubation/untitledduckmod/) | duck/goose pack (Incubation + Untitled Duck Mod): assets (nests, crates, egg item sprites), recipes, loot tables, `bird_nests` + `mineable/axe` tags |
 | `packs/incubation/*/data/creativedelight/worldgen/`, `forge/biome_modifier/`, `tags/worldgen/biome/` | wild nests (2.4) |
@@ -348,8 +336,8 @@ Since M8 (2026-11-04, plan_cb_publish.md 3b) the code is Creative Delight's Incu
 
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-NEST-01; SQ-NEST-02 OPEN: 0 nests in swamp and savanna, but no loaded-ground check; hand-check.
 
-- [ ] **NE-01 emu nest recipe:** 5 bark in a U in a crafting table -> 1 Emu Nest, twig-nest sprite.
-- [ ] **NE-02 duck/goose recipes:** `T T`/`GGG` -> Duck Nest; `G G`/`TTT` -> Goose Nest (G grass, T tall grass).
+- [x] **NE-01 emu nest recipe:** 5 bark in a U in a crafting table -> 1 Emu Nest, twig-nest sprite. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-12).*
+- [x] **NE-02 duck/goose recipes:** `T T`/`GGG` -> Duck Nest; `G G`/`TTT` -> Goose Nest (G grass, T tall grass). *2026-12-04 scratch server PASSED (r1204, SQ-W3D-12).*
 - [ ] **NE-03 emu lays in nest:** fence an adult emu with an emu nest, wait up to 10 min -> nest shows 1 emu egg (our recoloured texture), no egg on the ground.
 - [ ] **NE-04 duck lays in nest:** same with a duck and a duck nest -> Duck Egg Nest with 1 egg.
 - [ ] **NE-05 goose lays in nest:** same with a goose and a goose nest.
@@ -359,11 +347,9 @@ Since M8 (2026-11-04, plan_cb_publish.md 3b) the code is Creative Delight's Incu
 - [ ] **NE-09 nests burn and compost:** fire next to a nest spreads to it; an empty nest in a composter has a 65 % chance to add a layer.
 - [ ] **NE-10 hotswap:** place a test PNG at `kubejs/assets/creativedelight/textures/block/emu_eggs.png` (was `incubation_additions/` before M8), F3+T -> emu eggs change, chicken and turkey eggs don't.
 - [ ] **NE-11 duck/goose look:** fill a duck and a goose nest -> each shows its own egg texture (duck eggs on the duck shape, goose eggs as larger turkey-shaped eggs); nest bases and items look like the hay nest; no missing-texture checkerboard.
-- [ ] **NE-12 old world:** load a world that has an emu nest from 1.0.2-1.0.4 (or duck/goose nests from a
-  1.0.5 test) after installing Incubation Additions -> the nests are still there, no "missing registry
-  entries" screen.
+- [ ] ~~**NE-12 old world:**~~ (dropped 2026-12-24: the old-id remap it checked is removed (owner, plan_1.4.0_setup.md S16))
 - [ ] **NE-13 duck mod egg sprites:** hold a duck egg and a goose egg -> the new teal duck egg and pale pink goose egg sprites, not the duck mod's originals; also when thrown (thrown eggs use the item model).
-- [ ] **NE-14 egg crates:** 9 duck eggs -> Duck Egg Crate, crate -> 9 duck eggs; same for goose; crates show the new top/side textures with the chicken crate's bottom, mine fastest with an axe, drop themselves.
+- [ ] **NE-14 egg crates:** 9 duck eggs -> Duck Egg Crate, crate -> 9 duck eggs; same for goose; crates show the new top/side textures with the chicken crate's bottom, mine fastest with an axe, drop themselves. *2026-12-04 scratch server (r1204, SQ-W3D-12): the recipe, tag, data or server half only passed; the rest needs the game.*
 
 - [ ] **NE-15 goose golden egg:** (VTD-32) set `goldenEggChance` to 1, pen a goose with a goose nest -> it places a Golden Egg block beside itself at lay time, never walks to the nest, the nest stays empty. Set it to 0 -> geese lay into nests as before. Without Vintage Delight nothing changes.
 - [ ] **NE-16 golden egg away from walls:** (VTD-32a) chance 1; a goose against a wall or in a corner with open ground within 3 blocks places the egg block on the open ground; in a closed 1x1 pen it drops the item where it stands; never on the far side of a fence.
@@ -393,7 +379,7 @@ Since M8 (2026-11-04, plan_cb_publish.md 3b) the code is Creative Delight's Incu
   ever deployed under its old id (1.0.2), so the remap matters for emu nests already placed in the world (NE-12).
   Both jars booted in single player 2026-10-11 without errors.
 - 2026-10-14: pack 1.0.5 was never deployed; everything above that was staged for it ships in pack **1.0.6** (STAGED
-  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plan_1.0.6.md)), unchanged.
+  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)), unchanged.
 - 2026-10-23: 1.1.0, goose golden egg for the Vintage Delight port (3.11, config `goldenEggChance`). Built,
   `DropSpot` logic test 9/9; not in `mods/`. NE-15, NE-16 added.
 - 2026-10-25: the goose lays the Golden Egg as a block (`GoldenGooseEgg.lay`, `DropSpot.pickBlock`); item only

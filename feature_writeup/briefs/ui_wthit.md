@@ -1,6 +1,6 @@
 # ui / wthit: implementation brief
 
-Written 2026-10-24 from [TODO.md](../todo/TODO.md) `# ui`, Sub `wthit` (row 11 from the scratchpad of 2026-10-24; rows 1 to
+Written 2026-10-24 from [TODO.md](../todo/todo.csv) `# ui`, Sub `wthit` (row 11 from the scratchpad of 2026-10-24; rows 1 to
 10 predate this brief). Layout per [README.md](README.md). Feature writeup: [wthit_lines.md](../wthit_lines.md) (test
 prefix `WL-`, last id WL-33). The pack's WTHIT code is Creative Common `compat/Wthit*.java`, registered in
 `waila_plugins.json`.

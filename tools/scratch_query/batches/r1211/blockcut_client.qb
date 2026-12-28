@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1211w2 (2026-12-11): block state cut, client half (perf.md 11.4 PF-45, PF-122 JEI). Capture driver
+# client (run_captures.py serve) on a copy of the r1211w2 block cut server's world (the Workspace copy after the swap,
+# --world-src), with the r1211w2 snapshot jars (--jar).
+@@section 1
+@@title PF block state cut, client looks, 2026-12-11 ([perf.md](../../../../feature_writeup/perf.md) 11.4 PF-45, PF-122; TODO `performance-and-server #42`, `#44`)
+@@family client/jei/pack
+@@feature perf
+@@date 2026-12-11
+@@jars creativecommon creativedevtools
+@@sources feature_writeup/perf.md
+@@table
+## PF-45 | swapped containers and ladders render, chests open, JEI lists no cut Every Compat item
+@group client
+@commands the swapped cherry chest, drawer and cabinet (232 0 90 to 235 0 90) and the ladders (73 36 125); open the cherry chest; JEI search rose, dreamwood, livingwood, river (Every Compat only)
+@pass LOOK: textures (no purple-black); the chest screen opens; JEI: no Every Compat item of the cut woods except the Handcrafted boards (DF47)
+@fails EveryCompatCutMixin (an item still registered), swap survivors (perf.md 11.4)
+do {"macro": "clean_shot"}
+> gamemode creative
+> forceload add 224 80 239 95
+> forceload add 64 112 79 127
+do {"look": {"from": "233.5 2.6 93.5", "at": "233 0 90"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot containers hide=hud
+do {"look": {"from": "232.5 1.2 92.5", "at": "232 0 90"}}
+do {"wait": 10}
+do {"use": true}
+do {"wait": 20}
+do {"screen_info": true}
+shot chest_open
+do {"screen": "close"}
+do {"look": {"from": "73.5 39.5 122.5", "at": "73 39 125"}}
+do {"wait": "chunks"}
+do {"wait": 20}
+shot ladders hide=hud
+do {"screen": "inventory"}
+do {"wait": "jei"}
+do {"jei_search": "@everycomp rose", "reject": "first \\S*everycomp:(?!hc/\\S*_board)\\S*rose"}
+shot jei_rose
+do {"jei_search": "@everycomp dreamwood", "reject": "first \\S*everycomp:(?!hc/\\S*_board)\\S*dreamwood"}
+shot jei_dreamwood
+do {"jei_search": "@everycomp livingwood", "reject": "first \\S*everycomp:(?!hc/\\S*_board)\\S*livingwood"}
+do {"jei_search": "@everycomp river", "reject": "first \\S*everycomp:(?!hc/\\S*_board)\\S*/river_"}
+shot jei_river
+do {"jei_search": "rose"}
+do {"jei_search": "@dreams smoked", "expect": "n [1-9]"}
+do {"jei_search": "@dreams rose", "expect": "n 0"}
+do {"jei_search": "@steam track", "expect": "n [1-9]"}
+do {"jei_search": "@steam rose", "expect": "n 0"}
+do {"jei_search": "@supplementaries sign", "expect": "n [1-9]"}
+do {"jei_search": "@supplementaries rose", "expect": "n 0"}
+do {"jei_search": "@squared shelf", "expect": "n [1-9]"}
+do {"jei_search": "@squared rose", "expect": "n 0"}
+do {"jei_search": "@weathering bark", "expect": "n [1-9]"}
+do {"jei_search": "@weathering rose", "expect": "n 0"}
+do {"jei_search": "@everycomp rose", "expect": "n 0"}
+shot jei_rose_all
+do {"jei_search": ""}
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look the shots: containers and ladders textured, the chest screen open; the JEI READ lines and shots list no cut wood item but Handcrafted boards; `rose` shows no rose wood, track, sign, shelf or bark (PF-122)

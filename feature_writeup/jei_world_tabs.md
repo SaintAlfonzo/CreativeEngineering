@@ -6,35 +6,13 @@ is the build.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=a549bca912ad -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 15 open TODO rows (In Progress 1, Testing 14), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `jei/jei-coverage #6` | In Progress | S | Mod bugs found by the tabs |
-| `alcohol/vineryport #23` | Testing | C P | JEI tab for grape planting types |
-| `alcohol/vineryport #24` | Testing | SQ-VN-02 | Ripe stem shearing may duplicate seeds |
-| `jei/jei-coverage #5` | Testing | C P | World-interaction tabs |
-| `jei/jei-coverage #16` | Testing | C P | Stripping tab cycles through logs |
-| `jei/jei-coverage #17` | Testing | C P | Soap Washing tab cycles dyed glass and all copper |
-| `jei/jei-coverage #18` | Testing | C P T | Block Dyeing tab cycles every dye input |
-| `jei/jei-coverage #19` | Testing | C P | World tab blocks render as barriers |
-| `jei/jei-coverage #20` | Testing | C P | Burning tab text is cut off |
-| `jei/jei-coverage #21` | Testing | C P | Lava Generation tab becomes Lava Interactions |
-| `jei/jei-coverage #22` | Testing | C P | Mob eggs render as mobs in JEI screens? |
-| `jei/jei-coverage #23` | Testing | C P | Jar Storage tab shows potion fluid as an uncraftable potion |
-| `jei/jei-coverage #25` | Testing | C P | Empty jar JEI icon becomes jar with spout |
-| `jei/jei-coverage #26` | Testing | C P | Knife and Machete Drops: "cut", not "broken" |
-| `jei/jei-coverage #27` | Testing | S C P | Concrete hardening 30 s, not 31 |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Framework: one generic category, rows from resource files, KubeJS and Java providers (Creative Common `compat/jei/world/`) | BUILT 2026-10-22, seen in game. Text pass, arrow, effect and Nothing slots, jar colours: BUILT 2026-10-22 (Creative Common 1.1.01 rebuilt in place), not in `mods/` |
 | 19 tabs (section 2) | BUILT 2026-10-22, rows generated or hand-written; not seen in game |
 | `/dumpworldjei` (Creative Common `devtools/WorldJeiDump`, in `/dumpall`) | BUILT; run 2026-10-26 (`tool_pairs.json` and `mob_buckets.json` are real dumps, no `_fixture`), tool tabs regenerated from it the same day |
 | Moobloom Conversion category (More Mooblooms 1.1.0, rebuilt in place) | BUILT 2026-10-22, in `mods/` (`moreMooblooms-1.1.0`, 2026-10-27 22:50), not seen in game |
-| Tab tweaks ([plan_jei_tab_tweaks.md](plan_jei_tab_tweaks.md)): blocks and mobs drawn in slots, notes as one paragraph, one Jar Storage / Jar Fluids row per potion, jar + faucet icon, regenerated tool tabs, "Cut" wording, Lava Interactions, concrete 30 s | BUILT 2026-10-26, shipped in 1.1.04 (client 2026-10-29; server still 1.1.03), not seen in game. Tests JW-19 to JW-27 |
+| Tab tweaks ([plan_jei_tab_tweaks.md](old_plans_need_execute/plan_jei_tab_tweaks.md)): blocks and mobs drawn in slots, notes as one paragraph, one Jar Storage / Jar Fluids row per potion, jar + faucet icon, regenerated tool tabs, "Cut" wording, Lava Interactions, concrete 30 s | BUILT 2026-10-26, shipped in 1.1.04 (client 2026-10-29; server still 1.1.03), not seen in game. Tests JW-19 to JW-27 |
 | Grape Planting category (Backported Vinery 1.5.5-ce-19.2-04, rebuilt in place) | BUILT 2026-10-22, seen in game; slow/fast text rebuilt 2026-10-22, in `mods/` since (Vinery `-06` installed 2026-10-31 00:41). TODO `alcohol/vineryport #23` |
 
 **Before a release:** run `/dumpworldjei` then `/cdevgen run jei_world` (or `python3 tools/gen_jei_world.py`), so
@@ -114,8 +92,9 @@ pipe-spill collisions; Farmer's Delight bark (cutting board only); candle-skull 
 - Unlit Campfire's config is server-side; `CampfireRows` reads `defaultconfigs/unlitcampfire-server.toml`, so an
   edited world config shows the pack default.
 - **Mod behavior found while building** (shown as it really behaves, not fixed): Salt's melting places water only in
-  ultra-warm dimensions, elsewhere the block becomes air (its config comment says water); two IW growths use
-  `sky_access`, not a valid tick source; Backported Vinery's stem shearing stepped the stem back one
+  ultra-warm dimensions, elsewhere the block becomes air (its config comment says water); two IW growths
+  (`thin_ice_to_ice`, `fire_burns_grass_block`) list `sky_access`, not a valid tick source, so the whole list is dropped and
+  they run on the block's own tick: pack overrides in `kubejs/data/immersive_weathering/block_growths/` name `block_tick`; Backported Vinery's stem shearing stepped the stem back one
   stage, so repeated shearing duplicated seeds: since 2026-11-22 shears drop grapes (ripe) and seeds and empty the stem, as
   upstream 1.3.10 (`alcohol/vineryport #24`). TODO row open: `jei/jei-coverage #6` (salt, IW). The salt rework in 1.1.04 (salt no longer melts ice or snow when
   used or dispensed) may change the salt half: recheck before fixing.
@@ -125,7 +104,7 @@ pipe-spill collisions; Farmer's Delight bark (cutting board only); candle-skull 
 - The axe dump simulates on the world-bottom block under spawn with a fake player; doors skip the Forge event because
   everythingcopper's listener writes the other half even when simulating.
 
-### Tab tweaks (built 2026-10-26, [plan_jei_tab_tweaks.md](plan_jei_tab_tweaks.md))
+### Tab tweaks (built 2026-10-26, [plan_jei_tab_tweaks.md](old_plans_need_execute/plan_jei_tab_tweaks.md))
 
 Briefs: [briefs/jei_jei-coverage.md](briefs/jei_jei-coverage.md). TODO rows `jei/jei-coverage #7`, `#10`, `#11`,
 `#16` to `#27`, `mobs/mooblooms #6`, `ui/effects #9`.
@@ -215,3 +194,6 @@ Tab tweaks (2026-10-26; install the Creative Common jar built 2026-10-26 first):
   read as sentences (a full stop between notes).
 - [ ] **JW-27 Concrete:** place IE liquid concrete on flat ground and time it: it sets after about 30 s (was about
   32 s); the tab says 30 s.
+- [ ] **JW-28 Vinery pages fit their text:** the Grape Planting, Grape Stomping and Wine Aging pages show all their
+  text with no cut-off at the default GUI scale; the Grape Planting page is as tall as its longest page's wrapped text
+  (alcohol/vineryport #26; CQ-JW-03).

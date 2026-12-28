@@ -5,13 +5,15 @@
 // plan_food_batch_1119.md wave E): a flavor goes on a food as NBT (Flavors:[...]) by a creativedelight:flavor craft
 // (global.NCH.flavor, kubejs/data/creativedelight/kubejs/creativedelight/flavor.js), and eating the food adds the
 // flavor's bonus on top of the food's own. Two kinds: a seasoning (a dust or a whole spice) and a sauce. Salt (the Salt
-// mod's Salted) is separate and not listed here; it only takes part in a pair (below). Pre-rename seasoned food keeps
+// mod's Salted) is separate and not listed here; it takes a flavor slot and a part in a pair (below). Pre-rename seasoned food keeps
 // no flavor (owner R4: the old Seasonings NBT is not read).
 //
 // Values (owner R3, R20): every flavor gives +2 saturation points and nothing else from nutrition or healing; its
-// effects and kinds stay. Grilled gives no saturation: it adds flavor slots (creativedelight-common.toml [food]
-// grilledFlavorSlots, default 2) past [food] maxFlavors (default 2). Pairs (global.flavorPairs) give 1 more saturation
-// point together (0.5 a flavor), so a pair is 5.
+// effects and kinds stay. The +2 is a placeholder for most flavors: their real bonuses come with the full flavor
+// integration (owner ruling, food-tuning #74, seasoning #34). A food holds one flavor, salt included
+// (creativedelight-common.toml [food] maxFlavors). Grilled takes no slot and adds two ([food] grilledFlavorSlots), so a
+// grilled food holds three. Pairs (global.flavorPairs) give 1 more saturation point together (0.5 a flavor), so a pair
+// is 5; with the default cap only a grilled food can carry one.
 //
 // key: {
 //   id         flavor id (NBT value, lang key flavor.<ns>.<path>)
@@ -27,8 +29,8 @@
 //   alwaysEdible true: edible when full
 //   damage       health points of damage on eating; damageType 'fire' (default), 'magic' or 'generic'
 //   transform    { chance, duration, amplifier }: each of the food's own effects gets chance x chance, duration x
-//                duration, amplifier + amplifier. fast, alwaysEdible and transform reach a food only if its item asks
-//                food/Flavors.foodProperties (the Barbeque's Delight skewers and combos do)
+//                duration, amplifier + amplifier. fast, alwaysEdible and transform reach every food
+//                (mixin.minecraft.ItemFlavorFoodMixin), except an item with its own getFoodProperties(stack, entity)
 //   station      true: put on by a station only (the Grill's grilled), never crafted; counts toward the cap only
 //                with creativedelight-common.toml [food] grilledCountsTowardMax
 //   addsSlots    true: a food carrying it takes [food] grilledFlavorSlots more flavors (Grilled)
@@ -52,8 +54,9 @@ var grilledSkewers = global.has('barbequesdelight') ? [i.t_grilled_skewers] : []
 // Foods of the sugar + ghost pepper pair (R26): sweet dessert families, minus placed blocks and savory members
 var sweetPairFamilies = ['dessert/waffle', 'dessert/pancake', 'dessert/roll', 'dessert/brownie']
 var sweetPairRemove = [i.beetroot_brownie_tray]
-// Every skewer, raw and grilled, takes all three pairs (dishes/meals #46, owner ruling): garlic + onion, salt + pepper
-// (pepper is on skewers already, Salt's Salted on any food), sugar + ghost pepper
+// Skewers and cooked meats take the same flavors, all but sugar (food/seasoning #22). Raw skewers take
+// the seasonings, not the sauces. Raw meat takes none: only the Grill would carry a flavor over to the cooked meat.
+var meats = ['meat/cooked', 'meat/cooked_cut']
 var skewers = global.has('barbequesdelight') ? [i.t_raw_skewers, i.t_grilled_skewers] : []
 // Sugar alone (not ghost pepper) also goes on every cookie, scone and misc baked good (owner, R31 in
 // plan_food_batch_1119.md): the cookie and baked/misc families, minus their cans, plus the Creative Delight bakes that
@@ -72,21 +75,21 @@ global.flavor = {
 		families: [], add: popcorn },
 	// whole onion and garlic stay; their milled powders do the same (food/seasoning #28, R6)
 	onion:  { id: 'creativedelight:onion',  name: 'Onion',  item: [i.onion, i.onion_powder], saturation: 2, combines: ['garlic'],
-		families: [], add: popcorn.concat(skewers) },
+		families: meats, add: popcorn.concat(skewers) },
 	garlic: { id: 'creativedelight:garlic', name: 'Garlic', item: [i.garlic, i.garlic_powder], saturation: 2,
 		effects: [{ effect: ef.speed, duration: 200, amplifier: 0 }],
-		families: [], add: popcorn.concat(skewers) },
+		families: meats, add: popcorn.concat(skewers) },
 	// sugar or powdered sugar (not the rest of #forge:sugar: glycerol). Popcorn + sugar is Corn Delight's caramel popcorn,
 	// so not on popcorn. Sweet desserts for the sugar + ghost pepper pair (owner ruling R26; agent's pick, listed
 	// for review, widened by the owner to every pancake): waffles, pancakes, sweet rolls and the brownie; never a
-	// placed block (the brownie tray). Every skewer too (the pair on skewers).
+	// placed block (the brownie tray). Not on skewers or meat.
 	sugar:  { id: 'creativedelight:sugar',  name: 'Sugar',  item: [i.sugar, i.powdered_sugar], saturation: 2, combines: ['ghost_pepper'],
-		families: sweetPairFamilies.concat(sugarOnlyFamilies), add: skewers.concat(sugarOnlyAdd),
+		families: sweetPairFamilies.concat(sugarOnlyFamilies), add: sugarOnlyAdd,
 		remove: sweetPairRemove.concat(sugarOnlyRemove) },
 	// Ghost pepper powder, milled from Vintage Delight's ghost pepper (food/seasoning #28); not Barbeque's chili powder.
-	// Popcorn, and the sugar desserts above so the pair has foods.
+	// Popcorn, skewers and meat, and the sugar desserts above.
 	ghost_pepper: { id: 'creativedelight:ghost_pepper', name: 'Ghost Pepper', item: i.ghost_pepper_powder, saturation: 2,
-		combines: ['sugar'], needs: 'vintagedelight', families: sweetPairFamilies, add: popcorn.concat(skewers),
+		combines: ['sugar'], needs: 'vintagedelight', families: sweetPairFamilies.concat(meats), add: popcorn.concat(skewers),
 		remove: sweetPairRemove },
 	// Ice (food/seasoning #3 leftovers; owner ruling R26): Neapolitan's ice cubes in a cold drink, juices and sodas
 	// (warm drinks, teas, coffees and milk drinks stay out). No overlay icon yet (art list).
@@ -98,36 +101,35 @@ global.flavor = {
 
 	// Barbeque's Delight (food/seasoning #11, barbeques_delight.md 4.1, seasonings.md): the three powders are seasonings,
 	// the three sauces sauces (R5). Kinds as 1.3.0; cumin's heal became the +2 saturation (R3). Powders go on raw and
-	// cooked BBQ skewers (a raw skewer's flavors carry over when it is grilled); sauces on cooked ones only (O28). One
+	// cooked skewers (a raw skewer's flavor carries over when it is grilled) and cooked meat; sauces on cooked ones only (O28). One
 	// item per craft: a trade gives 64 powders or 16 sauces (O31). Foods by tag: the raw_skewers tag holds the 8 raw
 	// pack skewers too (dishes/meals #50, plan_meals_rolls_bbq.md C3).
 	cumin: { id: 'barbequesdelight:cumin', name: 'Cumin', item: i.cumin_powder, saturation: 2,
-		needs: 'barbequesdelight', families: [], add: [i.t_raw_skewers, i.t_grilled_skewers] },
+		needs: 'barbequesdelight', families: meats, add: skewers },
 	pepper: { id: 'barbequesdelight:pepper', name: 'Pepper', item: i.pepper_powder, saturation: 2, fast: true,
-		needs: 'barbequesdelight', families: [], add: [i.t_raw_skewers, i.t_grilled_skewers] },
+		needs: 'barbequesdelight', families: meats, add: skewers },
 	chili: { id: 'barbequesdelight:chili', name: 'Chili', item: i.chili_powder, saturation: 2, alwaysEdible: true, damage: 2,
-		needs: 'barbequesdelight', families: [], add: [i.t_raw_skewers, i.t_grilled_skewers] },
+		needs: 'barbequesdelight', families: meats, add: skewers },
 	honey_mustard: { id: 'barbequesdelight:honey_mustard', name: 'Honey Mustard', kind: 'sauce', item: i.honey_mustard_sauce,
-		saturation: 2, transform: { chance: 2, duration: 0.5 }, needs: 'barbequesdelight', families: [], add: [i.t_grilled_skewers] },
+		saturation: 2, transform: { chance: 2, duration: 0.5 }, needs: 'barbequesdelight', families: meats, add: grilledSkewers },
 	buffalo: { id: 'barbequesdelight:buffalo', name: 'Buffalo', kind: 'sauce', item: i.buffalo_sauce, saturation: 2, damage: 2,
-		transform: { duration: 0.5, amplifier: 1 }, needs: 'barbequesdelight', families: [], add: [i.t_grilled_skewers] },
+		transform: { duration: 0.5, amplifier: 1 }, needs: 'barbequesdelight', families: meats, add: grilledSkewers },
 	barbeque: { id: 'barbequesdelight:barbeque', name: 'Barbeque', kind: 'sauce', item: i.barbeque_sauce, saturation: 2,
-		transform: { duration: 2 }, needs: 'barbequesdelight', families: [], add: [i.t_grilled_skewers] },
+		transform: { duration: 2 }, needs: 'barbequesdelight', families: meats, add: grilledSkewers },
 	// Sauces from other mods' items (R5): End's Delight chorus sauce, Hostile Delight glowing and ardent sauce, Vintage
-	// Delight relish. On cooked skewers like the Barbeque's Delight sauces, while that member is on.
+	// Delight relish. On cooked skewers and meat like the Barbeque's Delight sauces, while that member is on.
 	chorus_sauce: { id: 'creativedelight:chorus_sauce', name: 'Chorus Sauce', kind: 'sauce', item: i.chorus_sauce, // G5 (needs)
-		saturation: 2, needs: 'ends_delight', families: [], add: grilledSkewers },
+		saturation: 2, needs: 'ends_delight', families: meats, add: grilledSkewers },
 	glowing_sauce: { id: 'creativedelight:glowing_sauce', name: 'Glowing Sauce', kind: 'sauce', item: i.glowingsauce, // G5 (needs)
-		saturation: 2, needs: 'hostiledelight', families: [], add: grilledSkewers },
-	ardent_sauce: { id: 'creativedelight:ardent_sauce', name: 'Ardent Sauce', kind: 'sauce', item: i.ardentsauce, // G5 (needs)
-		saturation: 2, needs: 'hostiledelight', families: [], add: grilledSkewers },
+		saturation: 2, needs: 'hostiledelight', families: meats, add: grilledSkewers },
+	ardent_sauce: { id: 'creativedelight:ardent_sauce', name: 'Blazing Sauce', kind: 'sauce', item: i.ardentsauce, // G5 (needs)
+		saturation: 2, effects: [{ effect: ef.fire_resistance, duration: 600, amplifier: 0 }], needs: 'hostiledelight', families: meats, add: grilledSkewers },
 	relish: { id: 'creativedelight:relish', name: 'Relish', kind: 'sauce', item: [i.relish_jar, i.relish_bottle],
-		saturation: 2, needs: 'vintagedelight', families: [], add: grilledSkewers },
-	// Grilled (food/seasoning #13): put on only by the Grill when a flipped raw skewer finishes (station: no craft,
-	// no foods). No saturation of its own (R20): it adds [food] grilledFlavorSlots flavor slots. Does not count toward
-	// [food] maxFlavors unless grilledCountsTowardMax. Combines with any flavor. Combos (wrap, sandwich, bibimbap) drop
-	// it from the skewers they hold (O35).
-	grilled: { id: 'barbequesdelight:grilled', name: 'Grilled', station: true, addsSlots: true, combinesAll: true,
+		saturation: 2, needs: 'vintagedelight', families: meats, add: grilledSkewers },
+	// Grilled (food/seasoning #13, #22): put on only by the Grill when a flipped raw skewer or meat finishes (station: no
+	// craft, no foods). It also adds [food] grilledFlavorSlots flavor slots. Does not count toward
+	// [food] maxFlavors unless grilledCountsTowardMax. Combines with any flavor.
+	grilled: { id: 'barbequesdelight:grilled', name: 'Grilled', saturation: 2, station: true, addsSlots: true, combinesAll: true,
 		needs: 'barbequesdelight', families: [], add: [] },
 }
 

@@ -6,6 +6,7 @@ package com.yuushya.modelling.gui.history;
 import com.yuushya.modelling.gui.AbstractEngraveMenu;
 import com.yuushya.modelling.gui.engrave.EngraveBlockResult;
 import com.yuushya.modelling.gui.engrave.EngraveItemResult;
+import com.yuushya.modelling.gui.engrave.EngraveTextResult;
 import com.yuushya.modelling.item.showblocktool.HistoryItem;
 import com.yuushya.modelling.registries.MenuRegistry;
 import java.util.List;
@@ -34,7 +35,10 @@ public class HistoryMenu extends AbstractEngraveMenu {
       return HistoryItem.snapshot(HistoryItem.HISTORY_ITEMBLOCK_ITEM_MAP);
    }
 
-   // PHASE-B: getTextBlockRecipes() -> HistoryItem.snapshot(HistoryItem.HISTORY_TEXTBLOCK_TEXT_MAP).
+   @Override
+   protected List<EngraveTextResult> getTextBlockRecipes() {
+      return HistoryItem.snapshot(HistoryItem.HISTORY_TEXTBLOCK_TEXT_MAP);
+   }
 
    @NotNull
    @Override

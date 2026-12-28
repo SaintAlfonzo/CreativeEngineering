@@ -1,0 +1,27 @@
+{
+ "replace": false,
+ "values": [
+  {"id": "ae2:creative_energy_cell", "required": false},
+  {"id": "ae2:creative_fluid_cell", "required": false},
+  {"id": "ae2:creative_item_cell", "required": false},
+  {"id": "appbot:creative_mana_cell", "required": false},
+  {"id": "botania:corporea_spark_creative", "required": false},
+  {"id": "botania:creative_pool", "required": false},
+  {"id": "create:creative_blaze_cake", "required": false},
+  {"id": "create:creative_crate", "required": false},
+  {"id": "create:creative_fluid_tank", "required": false},
+  {"id": "create:creative_motor", "required": false},
+  {"id": "create_dd:creative_casing", "required": false},
+  {"id": "immersiveengineering:capacitor_creative", "required": false},
+  {"id": "littlelogistics:creative_capacitor", "required": false},
+  {"id": "pneumaticcraft:creative_compressed_iron_block", "required": false},
+  {"id": "pneumaticcraft:creative_compressor", "required": false},
+  {"id": "pneumaticcraft:creative_upgrade", "required": false},
+  {"id": "powergrid:creative_current_source", "required": false},
+  {"id": "powergrid:creative_resistor", "required": false},
+  {"id": "powergrid:creative_voltage_source", "required": false},
+  {"id": "storagedrawers:creative_storage_upgrade", "required": false},
+  {"id": "storagedrawers:creative_vending_upgrade", "required": false},
+  {"id": "tempad:creative_chronometer", "required": false}
+ ]
+}

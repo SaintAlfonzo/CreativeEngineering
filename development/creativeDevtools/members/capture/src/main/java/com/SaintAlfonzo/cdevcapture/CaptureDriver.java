@@ -150,7 +150,7 @@ public final class CaptureDriver {
 	private void tick() throws Exception {
 		phaseTicks++;
 		totalTicks++;
-		if (channel != null && totalTicks % 20 == 0) channel.heartbeat(phase.name(), currentId, serveSeq, totalTicks);
+		if (channel != null) channel.heartbeat(phase.name(), currentId, serveSeq, totalTicks);
 		switch (phase) {
 			case BOOT -> {
 				if (plan.joinServer()) {
@@ -304,12 +304,15 @@ public final class CaptureDriver {
 			fail("bad step: " + ex.getMessage());
 			return;
 		}
+		// a step allowed to run longer than the step timeout (walk, reload) extends the request by the difference
+		for (Steps.Step x : list) serveTimeoutTicks += Math.max(0, x.maxTicks(this) - plan.stepTimeoutTicks());
 		beginSteps(list);
 	}
 
-	/** Before every test: close the screen, release keys, clear inventory and effects, noon, clear weather, creative. */
+	/** Before every test: respawn a dead player and zero its fall distance, close the screen, release keys, clear inventory and effects, noon, clear weather, creative. */
 	private List<Steps.Step> resetSteps() {
 		List<Steps.Step> s = new ArrayList<>();
+		s.add(new Steps.Respawn());
 		s.add(new Steps.Instant("reset", m -> {
 			VirtualInput.releaseAll();
 			capture.clearHide(m);
@@ -392,6 +395,7 @@ public final class CaptureDriver {
 		r.add("steps", stepLog.deepCopy());
 		r.add("reads", reads.deepCopy());
 		r.addProperty("ticks", testTicks);
+		if (mc.player != null && mc.player.isDeadOrDying()) r.addProperty("player_dead", true);
 		if (phase == Phase.SERVE) {
 			channel.reply(serveSeq, r);
 			serveSeq = -1;
@@ -406,6 +410,11 @@ public final class CaptureDriver {
 					StandardOpenOption.CREATE, StandardOpenOption.APPEND);
 		} catch (IOException ex) {
 			LOG.error("[cdevcapture] can't write results", ex);
+		}
+		if (!ok && failure.startsWith("respawn:")) {
+			// a player that cannot respawn fails every later test: stop the batch here
+			abort("player dead, batch stopped after " + currentId + " (" + failure + ")");
+			return;
 		}
 		nextTest();
 	}

@@ -19,6 +19,9 @@ import net.minecraftforge.registries.ForgeRegistries;
  *       lasts and cleared when Steady is added;</li>
  *   <li>a light step: pressure plates (both kinds), tripwires and big dripleaf ignore the holder
  *       ({@code mixin/SteadyBlockTriggersMixin}, {@code SteadyWeightedPlateMixin}, {@code SteadyDripleafMixin}).</li>
+ *   <li>no block slows the holder, speed gains stay ({@code food-tuning #68}): speed and jump factors, {@code stepOn}
+ *       brakes and {@code makeStuckInBlock} ({@code mixin/SteadyBlockSpeedMixin}, {@code SteadyMoveMixin}). The run speed
+ *       modifiers and pass-through tiers are Creative Atmosphere's. The Slowness effect stays.</li>
  * </ul>
  * Effects are looked up lazily by id; without Fruits Delight nothing changes.
  */

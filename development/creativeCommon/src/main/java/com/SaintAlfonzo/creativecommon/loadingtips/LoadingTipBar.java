@@ -14,7 +14,6 @@ import net.minecraft.client.gui.screens.LevelLoadingScreen;
 import net.minecraft.client.gui.screens.ProgressScreen;
 import net.minecraft.client.gui.screens.ReceivingLevelScreen;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.util.FormattedCharSequence;
@@ -25,9 +24,8 @@ import net.minecraftforge.fml.common.Mod;
 import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 import java.util.Set;
 
 /**
@@ -35,8 +33,8 @@ import java.util.Set;
  * (feature_writeup/loading_tips.md section 1; inventory in plan_loading_tips_screens.md section 3). Screens that start
  * or continue a join show it at once; ProgressScreen and the other dirt screens are shared with leaving a world and
  * deleting one, so they show it only inside a join (a loading screen shown less than {@link #JOIN_GAP_MS} ago).
- * One join keeps one tip: tips roll only on the {@code [loading_tips] cycleSeconds} timer, through a shuffled deck that
- * carries over between loads, so no tip repeats until all have shown.
+ * One join keeps one tip: tips roll only on the {@code [loading_tips] cycleSeconds} timer, through a shuffled
+ * {@link TipDeck} that carries over between loads, so no tip repeats until all have shown.
  */
 @Mod.EventBusSubscriber(modid = CreativeCommon.MODID, value = Dist.CLIENT)
 public final class LoadingTipBar {
@@ -56,10 +54,9 @@ public final class LoadingTipBar {
 	/** Dirt-screen titles that never get the bar (leaving a world). */
 	private static final Set<String> NO_BAR_DIRT_TITLES = Set.of("menu.savingLevel");
 
-	private static final List<String> deck = new ArrayList<>();
-	private static int next;
+	private static TipDeck deck = new TipDeck(List.of(), new Random());
 	private static Class<?> lastScreen;
-	private static String current;
+	private static Component current;
 	private static long shownAt;
 	private static long lastLoadingAt;
 
@@ -67,24 +64,14 @@ public final class LoadingTipBar {
 
 	/** The tip list changed (resource reload): start a fresh deck. */
 	static synchronized void reset() {
-		deck.clear();
-		next = 0;
+		deck = new TipDeck(LoadingTips.tips(), new Random());
 		current = null;
 	}
 
-	private static synchronized String nextTip() {
-		List<String> tips = LoadingTips.tips();
-		if (tips.isEmpty()) return null;
-		if (next >= deck.size()) {
-			String last = current;
-			deck.clear();
-			deck.addAll(tips);
-			Collections.shuffle(deck);
-			// Never show the same tip twice in a row across a reshuffle.
-			if (deck.size() > 1 && deck.get(0).equals(last)) Collections.swap(deck, 0, deck.size() - 1);
-			next = 0;
-		}
-		return deck.get(next++);
+	private static synchronized Component nextTip() {
+		ClientTipReader reader = ClientTipReader.INSTANCE;
+		Tip tip = deck.next(t -> t.shows(reader));
+		return tip == null ? null : TipText.component(tip.textFor(reader), ClientTipReader::key);
 	}
 
 	private static String titleKey(Screen s) {
@@ -122,10 +109,9 @@ public final class LoadingTipBar {
 		if (current == null) return;
 
 		Font font = Minecraft.getInstance().font;
-		Component text = I18n.exists(current) ? Component.translatable(current) : Component.literal(current);
 		int width = Math.min(MAX_WIDTH, s.width - 40);
 		int labelWidth = font.width(LABEL) + 4;
-		List<FormattedCharSequence> lines = font.split(text, width - labelWidth);
+		List<FormattedCharSequence> lines = font.split(current, width - labelWidth);
 		int barHeight = lines.size() * font.lineHeight + PAD * 2;
 		int left = (s.width - width) / 2 - PAD;
 		int top = s.height - barHeight - 12;

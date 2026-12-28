@@ -1,7 +1,6 @@
 package net.satisfy.vinery.core.compat.jei;
 
 import net.satisfy.vinery.core.compat.jei.port.GrapePlantingCategory;
-import net.satisfy.vinery.core.compat.jei.port.GrapeStompingCategory;
 import net.satisfy.vinery.core.compat.jei.port.WineAgingCategory;
 
 import mezz.jei.api.IModPlugin;
@@ -43,8 +42,7 @@ public class VineryJEIPlugin implements IModPlugin {
         registration.addRecipeCategories(new FermentationBarrelCategory(registration.getJeiHelpers().getGuiHelper()));
         registration.addRecipeCategories(new ApplePressFermentingCategory(registration.getJeiHelpers().getGuiHelper()));
         registration.addRecipeCategories(new ApplePressMashingCategory(registration.getJeiHelpers().getGuiHelper()));
-        // Port: the two pages Creative Common showed for 1.3.10, now with the port's numbers (vinery_jei.md)
-        registration.addRecipeCategories(new GrapeStompingCategory(registration.getJeiHelpers().getGuiHelper()));
+        // Port: a page Creative Common showed for 1.3.10, now with the port's numbers (vinery_jei.md)
         registration.addRecipeCategories(new WineAgingCategory(registration.getJeiHelpers().getGuiHelper()));
         // Port: which grapes grow where (alcohol/vineryport #23)
         registration.addRecipeCategories(new GrapePlantingCategory(registration.getJeiHelpers().getGuiHelper()));
@@ -63,7 +61,6 @@ public class VineryJEIPlugin implements IModPlugin {
         List<ApplePressMashingRecipe> applePressMashingRecipes = rm.getAllRecipesFor(RecipeTypeRegistry.APPLE_PRESS_MASHING_RECIPE_TYPE.get());
         registration.addRecipes(ApplePressMashingCategory.APPLE_PRESS_MASHING_TYPE, applePressMashingRecipes.stream().toList());
 
-        registration.addRecipes(GrapeStompingCategory.TYPE, GrapeStompingCategory.collect());
         registration.addRecipes(WineAgingCategory.TYPE, WineAgingCategory.collect(fermentationBarrelRecipes));
         registration.addRecipes(GrapePlantingCategory.TYPE, GrapePlantingCategory.collect());
     }
@@ -84,7 +81,6 @@ public class VineryJEIPlugin implements IModPlugin {
         registration.addRecipeCatalyst(ObjectRegistry.FERMENTATION_BARREL.get().asItem().getDefaultInstance(), FermentationBarrelCategory.FERMENTATION_BARREL);
         registration.addRecipeCatalyst(ObjectRegistry.APPLE_PRESS.get().asItem().getDefaultInstance(), ApplePressFermentingCategory.APPLE_PRESS_TYPE);
         registration.addRecipeCatalyst(ObjectRegistry.APPLE_PRESS.get().asItem().getDefaultInstance(), ApplePressMashingCategory.APPLE_PRESS_MASHING_TYPE);
-        registration.addRecipeCatalyst(ObjectRegistry.GRAPEVINE_POT.get().asItem().getDefaultInstance(), GrapeStompingCategory.TYPE);
         registration.addRecipeCatalyst(ObjectRegistry.OAK_WINE_RACK_BIG.get().asItem().getDefaultInstance(), WineAgingCategory.TYPE);
         registration.addRecipeCatalyst(ObjectRegistry.GRAPEVINE_STEM.get().asItem().getDefaultInstance(), GrapePlantingCategory.TYPE);
         registration.addRecipeCatalyst(ObjectRegistry.GRAPEVINE_LATTICE.get().asItem().getDefaultInstance(), GrapePlantingCategory.TYPE);

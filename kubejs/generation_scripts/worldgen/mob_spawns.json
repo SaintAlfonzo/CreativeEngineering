@@ -23,7 +23,7 @@
     "          biomes the clauses or ids matched, not members of an added '#tag'. Unlike crops, ocean and cave biomes match.",
     "  category        for 'set' when the mob is added: monster, creature, ambient, water_creature, water_ambient,",
     "                  underground_water_creature, axolotls, misc",
-    "  disable_modifiers  a mod's own biome modifiers this rule replaces (each becomes forge:none). Optional.",
+    "  disable_modifiers  a mod's own biome modifiers this rule replaces (each becomes creativeworldgen:off). Optional.",
     "  brown_chance    minecraft:mooshroom rules only: chance (0-1) that a mooshroom spawning naturally or with the chunk",
     "                  in the rule's biomes is brown (patcherMod mooshroom/MooshroomFamily). Not eggs, breeding or commands.",
     "                  Works on any action, so 'scale' with factor 1 sets it without touching the weights.",
@@ -35,6 +35,8 @@
     "  condition  light_only  the mob's spawn rule becomes 'light above 8' on any block its placement allows (no ground",
     "                         block requirement). Its own check (Alex's Mobs' 1-in-N roll) still runs.",
     "             water_only  only on the water surface (top block of the column is water). Its own rule still runs.",
+    "             no_sky_check  monsters only: the plain monster rule (dark enough, hostile difficulty) replaces the mob's",
+    "                         own rule, which drops its open-sky test (vanilla strays need open sky, so none spawn in caves).",
     "  mobs       entity ids. Ids of a mod that isn't loaded are left out.",
     "  where / add / except / rules   where it applies, as for rules; 'rules' = the biomes those rule ids match.",
     "             None of them = everywhere.",
@@ -194,6 +196,23 @@
       "notes": "Chickens in every skylands biome, at twice the spring weight."
     },
     {
+      "id": "cow_sky",
+      "mob": "minecraft:cow",
+      "action": "set",
+      "weight": 24,
+      "min": 4,
+      "max": 4,
+      "where": [
+        "sky"
+      ],
+      "except": [
+        "terralith:skylands",
+        "terralith:skylands_winter"
+      ],
+      "label": "worldgen/biomes #3",
+      "notes": "Three times the cows (8 before) in the spring, summer and autumn skylands. More Mooblooms turns every cow there into a moobloom, so this is the moobloom rate."
+    },
+    {
       "id": "rabbit_savanna",
       "mob": "minecraft:rabbit",
       "action": "set",
@@ -317,9 +336,73 @@
       ],
       "label": "plan_hearth_crow_swap.md 6.3 C1",
       "notes": "Alex's Mobs' crow no longer spawns; Hearth and Harvest's crow replaces it and spawns only from nests. AM crowSpawnWeight 0 is the second guard."
+    },
+    {
+      "id": "frostbitten_snowy",
+      "mob": "frostbittenbackport:frostbitten",
+      "action": "set",
+      "weight": 10,
+      "min": 4,
+      "max": 4,
+      "category": "monster",
+      "where": [
+        "snowy"
+      ],
+      "except": [
+        "minecraft:snowy_plains",
+        "minecraft:snowy_slopes",
+        "minecraft:jagged_peaks",
+        "minecraft:ice_spikes",
+        "minecraft:frozen_river",
+        "minecraft:frozen_peaks",
+        "minecraft:frozen_ocean",
+        "minecraft:deep_frozen_ocean"
+      ],
+      "label": "temperature #20",
+      "notes": "Frostbitten Backport's Frostbitten in every snowy biome at 26.4's snowy plains weight (10). The vanilla cold biomes keep the weights the jar's own biome modifiers give (10 or 25, as 26.4)."
+    },
+    {
+      "id": "frostbitten_ice_caves",
+      "mob": "frostbittenbackport:frostbitten",
+      "action": "set",
+      "weight": 50,
+      "min": 4,
+      "max": 4,
+      "category": "monster",
+      "add": [
+        "terralith:cave/ice_caves"
+      ],
+      "label": "temperature #20",
+      "notes": "Frostbitten in Terralith's ice caves at 26.4's ice caves weight (50). The 26.4 ice caves biome itself (temperature #32) carries its own spawns."
+    },
+    {
+      "id": "stray_ice_caves",
+      "mob": "minecraft:stray",
+      "action": "set",
+      "weight": 10,
+      "min": 4,
+      "max": 4,
+      "category": "monster",
+      "add": [
+        "terralith:cave/ice_caves"
+      ],
+      "label": "temperature #32",
+      "notes": "Strays in Terralith's ice caves at 26.4's ice caves weight (10), the other cold mob 26.4's ice caves add (owner 2026-12-05: cold mob spawns move into Terralith's ice caves). The Frostbitten has its own rule above."
     }
   ],
   "conditions": [
+    {
+      "id": "stray_caves",
+      "condition": "no_sky_check",
+      "mobs": [
+        "minecraft:stray"
+      ],
+      "rules": [
+        "stray_ice_caves"
+      ],
+      "label": "temperature #32",
+      "notes": "Vanilla strays spawn only under open sky, so the stray_ice_caves rule gave none in Terralith's ice caves (FBB-13: 0 of 109 cave spawns). Here the stray uses the plain monster rule."
+    },
     {
       "id": "flying_birds",
       "condition": "light_only",

@@ -18,6 +18,10 @@ ServerEvents.tags('block', e => {
 
 	t.add(e, 'minecraft:fire', b.dark_fire)
 
+	// FramedBlocks takes as camo only solid blocks or #framedblocks:frameable; honey and slime join so a frame can carry
+	// their walk speed (blockrunner #37, DF50, plan_dated_fixes.md 4.24)
+	t.add(e, b.t_framedblocks_frameable, [item.honey_block, item.slime_block])
+
 	// Layered Obsidian (startup_scripts/items/decor_blocks.js): mined like obsidian
 	t.mineable(e, 'pickaxe', 'diamond', item.layered_obsidian)
 

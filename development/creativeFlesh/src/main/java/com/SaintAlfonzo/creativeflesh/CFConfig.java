@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * Creative Flesh's COMMON config, {@code config/creativeflesh-common.toml} (plan_flesh_that_hates.md section 6, A4: every
  * number is a config value, first guesses to tune in the eval; plan_creative_flesh.md D5). Phases D6 and D7 add their
- * sections here ({@code [conversion]} since D6, {@code [incubators]} since D7).
+ * sections here ({@code [conversion]} since D6, {@code [incubators]} since D7); {@code [awareness]} is mod-integration #200.
  */
 public final class CFConfig {
 
@@ -18,12 +18,14 @@ public final class CFConfig {
 	public static final FleshMobs FLESH_MOBS;
 	public static final Conversion CONVERSION;
 	public static final Incubators INCUBATORS;
+	public static final Awareness AWARENESS;
 
 	static {
 		ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
 		FLESH_MOBS = new FleshMobs(builder);
 		CONVERSION = new Conversion(builder);
 		INCUBATORS = new Incubators(builder);
+		AWARENESS = new Awareness(builder);
 		SPEC = builder.build();
 	}
 
@@ -287,6 +289,37 @@ public final class CFConfig {
 					.defineInRange("wallClearance", 3, 0, 8);
 			nudge = b.comment("A Big Incubator drifts by up to this many blocks when its chunk loads, if the path is free.")
 					.defineInRange("nudge", 1.0, 0.0, 4.0);
+			b.pop();
+		}
+	}
+
+	/** {@code incubator/Awareness} (row mod-integration #200). */
+	public static final class Awareness {
+		public final ForgeConfigSpec.BooleanValue enabled;
+		public final ForgeConfigSpec.IntValue fleshTouches;
+		public final ForgeConfigSpec.IntValue smallRange;
+		public final ForgeConfigSpec.IntValue bigRange;
+		public final ForgeConfigSpec.IntValue forgetTicks;
+		public final ForgeConfigSpec.BooleanValue mobsInvestigate;
+		public final ForgeConfigSpec.DoubleValue investigateSpeed;
+		public final ForgeConfigSpec.DoubleValue extraSpawnShare;
+
+		Awareness(ForgeConfigSpec.Builder b) {
+			b.comment("Colony awareness: a main incubator notices players who damage its flesh or mobs and remembers the spot.")
+					.push("awareness");
+			enabled = b.comment("Incubators notice damage.").define("enabled", true);
+			fleshTouches = b.comment("Different flesh blocks one player breaks or steps on before a main notices. One hit on a",
+					"flesh mob is always enough.").defineInRange("fleshTouches", 10, 1, 1000);
+			smallRange = b.comment("A small main notices this many blocks around it (and in its claim).")
+					.defineInRange("smallRange", 70, 0, 1000);
+			bigRange = b.comment("A big main notices this many blocks around it; small ones in its range leave it to the big one.")
+					.defineInRange("bigRange", 210, 0, 1000);
+			forgetTicks = b.comment("Ticks after the last damage until the spot is forgotten (24000 = 1 day).")
+					.defineInRange("forgetTicks", 72000, 20, 10000000);
+			mobsInvestigate = b.comment("Flesh mobs without a target walk to the spot and look around.").define("mobsInvestigate", true);
+			investigateSpeed = b.comment("Speed modifier on the way there.").defineInRange("investigateSpeed", 1.0, 0.1, 5.0);
+			extraSpawnShare = b.comment("While a spot is remembered, spawn tries come twice as often; the extra ones use at most",
+					"this share of the tank. 0 = no extra tries.").defineInRange("extraSpawnShare", 0.5, 0.0, 1.0);
 			b.pop();
 		}
 	}

@@ -16,7 +16,7 @@ Written by `python3 tools/wood_mismatch_scan.py`. Do not edit. Every live land s
 | `illager_siege_weapons:trebuchet` | vehicles | plains + highlands + dark_forest | 90% | spruce 144, oak 28, dark_oak 8 | 48% | 58% | dark_forest, T:lush_desert, T:brushland, savanna |
 | `illager_siege_weapons:reinforced_battering_ram` | vehicles | plains + highlands + dark_forest | 97% | spruce 218, oak 47 | 47% | 58% | dark_forest, T:lush_desert, T:brushland, savanna |
 | `illager_siege_weapons:siege_tower` | vehicles | plains + highlands + dark_forest | 81% | spruce 361, oak 60 | 46% | 58% | dark_forest, T:lush_desert, T:brushland, savanna |
-| `towns_and_towers:pillager_outpost_forest` | pillager_settlements | forest | 18% | oak 353, dark_oak 6, spruce 3 | 42% | 59% | T:sakura_grove, old_growth_birch_forest, T:cloud_forest, T:white_cliffs |
+| `towns_and_towers:pillager_outpost_forest` | pillager_settlements | forest | 18% | oak 353, dark_oak 6, spruce 3 | 42% | 59% | T:sakura_grove, old_growth_birch_forest, T:cloud_forest, T:granite_cliffs |
 | `towns_and_towers:pillager_outpost_sunflower_plains` | pillager_settlements | plains + flower | 34% | spruce 600, oak 128 | 36% | 61% | T:sakura_grove, T:hot_shrubland, T:lavender_forest, T:moonlight_grove |
 | `towns_and_towers:pillager_outpost_meadow` | pillager_settlements | plains + flower | 48% | oak 699, spruce 47 | 25% | 76% | T:sakura_grove, T:lavender_forest, T:moonlight_grove, T:moonlight_valley |
 
@@ -73,7 +73,7 @@ Written by `python3 tools/wood_mismatch_scan.py`. Do not edit. Every live land s
 | `subterrestrial:default_cabin` | standalone | own list | 77% | oak 3123, birch 48 | 39% | 61% | dark_forest, mushroom_fields, T:lavender_forest, jagged_peaks |
 | `subterrestrial:ice_cabin` | standalone | own list | 91% | spruce 3107, dark_oak 46 | 33% | 68% | frozen_peaks, ice_spikes, snowy_slopes, snowy_plains |
 
-## Swap (41)
+## Swap (42)
 
 ### Villages and towns (14)
 
@@ -138,12 +138,13 @@ Written by `python3 tools/wood_mismatch_scan.py`. Do not edit. Every live land s
 |---|---|---|---:|---|---:|---:|---|
 | `terralith:glacial_hut` | ruins | icy | 80% | spruce 528, birch 453, dark_oak 67 | 86% | 29% | T:glacial_chasm, frozen_peaks, T:ice_marsh, snowy_plains |
 
-### Other (3)
+### Other (4)
 
 | Structure | Group | Fits now | Wood | Woods | Mismatch | Keep | Foreign in |
 |---|---|---|---:|---|---:|---:|---|
 | `takesapillage:pillager_camp` | pillager_settlements | plains + highlands + taiga | 61% | dark_oak 1801, birch 24, spruce 1 | 98% | 2% | T:yellowstone, plains, T:lush_desert, T:brushland |
-| `skyvillages:skyvillage` | sky | sky | 17% | acacia 2240, spruce 1653, dark_oak 512, jungle 52 | 75% | 16% | T:yellowstone, forest, T:lush_desert, dark_forest |
+| `skyvillages:skyvillage` | sky | sky | 17% | acacia 2240, spruce 1653, dark_oak 512, jungle 52 | 74% | 16% | T:yellowstone, forest, T:lush_desert, dark_forest |
+| `creativeworldgen:sky_island` | sky | own list | 24% | oak 155 | 65% | 35% | T:yellowstone, dark_forest, T:lush_desert, snowy_plains |
 | `eugene:witch_wagon` | vehicles | dark_forest + swamp | 89% | oak 235, dark_oak 102, spruce 15 | 60% | 34% | dark_forest, T:orchid_swamp, mangrove_swamp, T:siberian_taiga |
 
 ## Trim (17)
@@ -231,7 +232,7 @@ Written by `python3 tools/wood_mismatch_scan.py`. Do not edit. Every live land s
 | Structure | Group | Fits now | Wood | Woods | Mismatch | Keep | Foreign in |
 |---|---|---|---:|---|---:|---:|---|
 | `minecraft:village_desert` | settlements | desert + oasis | 3% | jungle 315, birch 12, oak 4, spruce 4 | 100% | 0% | T:lush_desert, T:red_oasis, T:desert_canyon, desert |
-| `towns_and_towers:village_forest` | settlements | forest | 0% | oak 3 | 41% | 59% | T:sakura_grove, old_growth_birch_forest, T:cloud_forest, T:white_cliffs |
+| `towns_and_towers:village_forest` | settlements | forest | 0% | oak 3 | 41% | 59% | T:sakura_grove, old_growth_birch_forest, T:cloud_forest, T:granite_cliffs |
 | `minecraft:village_snowy` | settlements | snowy | 70% | spruce 7143, oak 10 | 18% | 82% | T:ice_marsh, ice_spikes, snowy_slopes, snowy_plains |
 | `towns_and_towers:exclusives/village_tudor` | settlements | plains + highlands | 23% | spruce 1203, oak 3, dark_oak 1, birch 1 | 7% | 93% | T:hot_shrubland, plains, T:highlands, T:rocky_mountains |
 | `towns_and_towers:village_beach` | settlements | beach | 36% | spruce 613, dark_oak 27, oak 16 | 4% | 100% | beach, T:gravel_beach, snowy_beach |

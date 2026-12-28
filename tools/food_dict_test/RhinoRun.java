@@ -33,7 +33,7 @@ public class RhinoRun {
 				+ " + global.food.veggie_slice_cooked_potato + ', parse ' + JSON.stringify(global.subdict.parse('veggie_slice_cooked_potato', global.foodGrammar))"
 				+ " + ', ice_cream ' + JSON.stringify(global.subdict.parse('ice_cream_mint', global.foodGrammar))"
 				+ " + (global.toolKey ? ', tool ' + Object.keys(global.toolKey).length + ' (t.pot_copper -> ' + global.tool.pot_copper + ')' : '')"
-				+ " + (global.miscKey ? ', misc ' + Object.keys(global.miscKey).length + ' (m.seed_oat -> ' + global.misc.seed_oat + ')' : '')", "report", 1, null);
+				+ " + (global.miscKey ? ', misc ' + Object.keys(global.miscKey).length + ' (m.seed_cotton -> ' + global.misc.seed_cotton + ')' : '')", "report", 1, null);
 			System.out.println("loaded: " + out);
 			System.exit(bad ? 1 : 0);
 		} catch (RhinoException e) {

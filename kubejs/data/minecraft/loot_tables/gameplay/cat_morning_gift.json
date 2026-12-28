@@ -1,0 +1,1715 @@
+{
+ "type": "minecraft:gift",
+ "pools": [
+  {
+   "rolls": 1,
+   "bonus_rolls": 0,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "minecraft:rabbit_hide"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "minecraft:rabbit_foot"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "minecraft:chicken"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "minecraft:feather"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "minecraft:rotten_flesh"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "minecraft:string"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:phantom_membrane"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "alexsmobs:maggot"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "alexsmobs:cockroach_wing_fragment"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 40,
+     "name": "alexsmobs:roadrunner_feather",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/item/alexsmobs/roadrunner_feather"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 40,
+     "name": "alexsmobs:emu_feather",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/item/alexsmobs/emu_feather"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 30,
+     "name": "untitledduckmod:duck_feather",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/item/untitledduckmod/duck_feather"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 20,
+     "name": "hearthandharvest:crow_feather",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/item/hearthandharvest/crow_feather"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "alexsmobs:raccoon_tail",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/item/alexsmobs/raccoon_tail"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "alexsmobs:bear_fur",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/item/alexsmobs/bear_fur"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "alexsmobs:bison_fur",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/item/alexsmobs/bison_fur"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "alexsmobs:kangaroo_hide",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/item/alexsmobs/kangaroo_hide"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "alexsmobs:rattlesnake_rattle",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/item/alexsmobs/rattlesnake_rattle"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "alexsmobs:shed_snake_skin",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/item/alexsmobs/shed_snake_skin"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "alexsmobs:tarantula_hawk_wing_fragment",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/item/alexsmobs/tarantula_hawk_wing_fragment"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "alexsmobs:banana_slug_slime",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/item/alexsmobs/banana_slug_slime"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 30,
+     "name": "minecraft:brown_mushroom",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/mushroom"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 30,
+     "name": "minecraft:red_mushroom",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/mushroom"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "alexsmobs:mungal_spores",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/mushroom"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "minecraft:spore_blossom",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/lush_cave"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 25,
+     "name": "minecraft:glow_berries",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/lush_cave"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 30,
+     "name": "minecraft:charcoal",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/volcanic"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 30,
+     "name": "minecraft:stick",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/volcanic"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/forest"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/taiga"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/jungle"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 25,
+     "name": "minecraft:dead_bush",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/desert"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/badlands"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/volcanic"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "minecraft:coal",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/volcanic"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/mountain"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 25,
+     "name": "minecraft:flint",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/beach"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/desert"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/mountain"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "minecraft:gunpowder",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/volcanic"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/desert"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "minecraft:basalt",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/volcanic"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "alexsmobs:cockroach_ootheca",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/infested"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/volcanic"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "underground": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 25,
+     "name": "minecraft:bamboo",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/jungle"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 20,
+     "name": "minecraft:cocoa_beans",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/jungle"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 20,
+     "name": "minecraft:vine",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/jungle"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/swamp"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 20,
+     "name": "alexsmobs:banana",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/jungle"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "alexsmobs:acacia_blossom",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/savanna"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "minecraft:melon_seeds",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/jungle"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "minecraft:spruce_sapling",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/taiga"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 20,
+     "name": "minecraft:fern",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/taiga"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 30,
+     "name": "minecraft:snowball",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/snowy"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "immersive_weathering:icicle",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/snowy"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 25,
+     "name": "minecraft:cactus",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/desert"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/badlands"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 20,
+     "name": "minecraft:clay_ball",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/swamp"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/river"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/lush_cave"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 20,
+     "name": "minecraft:lily_pad",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/swamp"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "minecraft:slime_ball",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/swamp"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "minecraft:kelp",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/ocean"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/beach"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "minecraft:sea_pickle",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/ocean"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/beach"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:nautilus_shell",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/ocean"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/beach"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "quark:crab_shell",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/beach"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 20,
+     "name": "twigs:bronzed_seashell",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/beach"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/ocean"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 20,
+     "name": "twigs:opaline_seashell",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/beach"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 20,
+     "name": "twigs:roseate_seashell",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/beach"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 20,
+     "name": "twigs:tangerine_seashell",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/beach"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 6,
+     "name": "twigs:pebble"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 30,
+     "name": "twigs:twig",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/forest"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "twigs:silt_ball",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/river"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/swamp"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/beach"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "upgrade_aquatic:driftwood",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/beach"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/river"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "upgrade_aquatic:mulberry",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/river"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/swamp"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "minecraft:prismarine_shard",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/ocean"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:prismarine_crystals",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/ocean"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "minecraft:ink_sac",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/ocean"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/river"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/swamp"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:scute",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/beach"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "alexsmobs:crocodile_scute",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/swamp"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "alexsmobs:moose_antler",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/snowy"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "alexsmobs:gazelle_horn",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/savanna"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "alexsmobs:froststalker_horn",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/snowy"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "alexsmobs:ambergris",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/ocean"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/beach"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "alexsmobs:komodo_spit",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/jungle"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "alexsmobs:rocky_shell",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/mountain"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:amethyst_shard",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/amethyst"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "minecraft:pointed_dripstone",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/dripstone"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:echo_shard",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/deep_dark"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:sculk",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/deep_dark"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 20,
+     "name": "minecraft:sunflower",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/sunflower"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "minecraft:cornflower",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/flower"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/plains"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "minecraft:azure_bluet",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/flower"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/plains"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "minecraft:oxeye_daisy",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/flower"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/plains"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "minecraft:allium",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/flower"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 20,
+     "name": "minecraft:poppy",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/plains"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/forest"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 20,
+     "name": "minecraft:dandelion",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/plains"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/forest"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "minecraft:lilac",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/flower"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/forest"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "minecraft:peony",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/flower"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/forest"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "immersive_weathering:azalea_flowers",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/lush_cave"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/sakura"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "immersive_weathering:moss_clump",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/lush_cave"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/swamp"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/jungle"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "hearthandharvest:blue_mum",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/flower"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "hearthandharvest:sunflower_seeds",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/plains"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 30,
+     "name": "minecraft:wheat_seeds",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/plains"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/savanna"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 20,
+     "name": "minecraft:beetroot_seeds",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/plains"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "minecraft:dried_kelp",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/beach"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/ocean"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 8,
+     "name": "minecraft:bone"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "minecraft:bone_meal"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "minecraft:leather"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:egg"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "untitledduckmod:duck_egg",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/river"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/swamp"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/beach"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "alexsmobs:emu_egg",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/savanna"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/badlands"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:name_tag"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:lead"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:book"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "minecraft:gold_nugget"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "minecraft:iron_nugget"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "create:copper_nugget"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "create:zinc_nugget"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "create:brass_nugget"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "create:experience_nugget"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "minecraft:raw_copper",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/mountain"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "underground": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:raw_iron",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/mountain"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "underground": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "salt:salt",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/beach"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/desert"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/ocean"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "salt:raw_rock_salt",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "underground": true
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "alexsmobs:shark_tooth",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/beach"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/ocean"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "alexsmobs:cachalot_whale_tooth",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/ocean"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "minecraft:honeycomb",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/flower"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/forest"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "minecraft:cobweb",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/infested"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "underground": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "alexsmobs:centipede_leg",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "underground": true
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 20,
+     "name": "minecraft:sugar_cane",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/swamp"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/river"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/beach"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/jungle"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "minecraft:glow_lichen",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/lush_cave"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "underground": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:crimson_fungus",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "minecraft:is_nether"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:warped_fungus",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "minecraft:is_nether"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:soul_sand",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "minecraft:is_nether"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "minecraft:poisonous_potato",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/plains"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "farmersrespite:rose_hips",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/forest"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/taiga"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 15,
+     "name": "farmersrespite:green_tea_leaves",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/forest"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/taiga"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/jungle"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 10,
+     "name": "farmersrespite:coffee_berries",
+     "conditions": [
+      {
+       "condition": "minecraft:alternative",
+       "terms": [
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/jungle"
+        },
+        {
+         "condition": "creativecompat:cat_gift",
+         "biome": "creativecompat:cat_gift/savanna"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 30,
+     "name": "fungidelight:morel_mushroom",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/mushroom"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 30,
+     "name": "fungidelight:inky_cap_mushroom",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "biome": "creativecompat:cat_gift/mushroom"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:loot_table",
+     "weight": 60,
+     "name": "creativecompat:gameplay/cat_gift_fish",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "any_water": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

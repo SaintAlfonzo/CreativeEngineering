@@ -262,13 +262,23 @@ def jar_rows(ctx, pack):
 	return storage, emptying
 
 
+DUSTS_PER_LAYER = 3  # creativecompat-common.toml [jars] dustsPerLayer
+
+
 def cookie_rows(pack, cap):
 	rows = []
 	families = sorted(t for t in pack.item_tags if t.startswith('creativedelight:jar_family/'))
 	in_family = set()
+	groups = {t: {m for m in pack.item_tags[t] if pack.ok(m)} for t in families}
+	dusts = {m for m in pack.item_tags.get('creativecompat:jar_dusts', []) if pack.ok(m)}
+	if dusts:
+		in_family.update(dusts)
+		rows.append(row([tag('creativecompat:jar_dusts'), item(JAR)], [item(JAR)],
+						notes=[f'Up to {cap * DUSTS_PER_LAYER}, {DUSTS_PER_LAYER} per layer.', 'One kind per jar.']))
 	for t in families:
-		members = [m for m in pack.item_tags[t] if pack.ok(m)]
-		if not members:
+		members = groups[t]
+		# a group inside a larger one (candies in candy_mix) needs no row of its own
+		if not members or any(members < o for o in groups.values()):
 			continue
 		in_family.update(members)
 		rows.append(row([tag(t), item(JAR)], [item(JAR)],

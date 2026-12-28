@@ -1,5 +1,6 @@
 package com.SaintAlfonzo.creativedelight.oven.jei;
 
+import com.SaintAlfonzo.creativedelight.CDConfig;
 import com.SaintAlfonzo.creativedelight.CreativeDelight;
 import com.SaintAlfonzo.creativedelight.oven.BakingRecipe;
 import com.SaintAlfonzo.creativedelight.oven.OvenMenu;
@@ -8,6 +9,7 @@ import com.SaintAlfonzo.creativedelight.oven.client.OvenScreen;
 
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
@@ -43,6 +45,8 @@ public class OvenJeiPlugin implements IModPlugin {
 	@Override
 	public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
 		registration.addRecipeCatalyst(new ItemStack(OvenRegistry.OVEN_ITEM.get()), BakingRecipeCategory.TYPE);
+		// the smoker's foods (cooking/oven #7)
+		if (CDConfig.COOKING.ovenSmoking.get()) registration.addRecipeCatalyst(new ItemStack(OvenRegistry.OVEN_ITEM.get()), RecipeTypes.SMOKING);
 	}
 
 	@Override

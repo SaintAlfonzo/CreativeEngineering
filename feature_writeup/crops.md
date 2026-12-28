@@ -4,38 +4,6 @@ Test prefix **CR-** · Last updated **2026-11-02** · Overall status **reference
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=1dc441a2a07d -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 25 open TODO rows (Planned 4, In Progress 2, Testing 19), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `farming/crops #10` | Planned | C P | Melon and pumpkin growth stages |
-| `farming/crops #14` | Planned | S P | Bone meal in planters |
-| `farming/wild-crops #1` | Planned | S P T | Densities moved by the placement system |
-| `farming/wild-crops #2` | Planned | S P T | Ground limits |
-| `farming/wild-crops #3` | In Progress | S P T | Biome gaps and choices |
-| `farming/wild-crops #4` | In Progress | S P T | Sources and duplicates |
-| `creativedelight/members #12` | Testing | S~ P T | Wild crop system into Creative Delight |
-| `farming/crops #1` | Testing | S+ P | Crop findings G8 to G15 |
-| `farming/crops #2` | Testing | S P | Crop parity for G-list crops |
-| `farming/crops #5` | Testing | S+ C~ P T | Realistic growth seasons |
-| `farming/crops #6` | Testing | S+ P | Apples only from apple trees |
-| `farming/crops #9` | Testing | S+ P T | Bell pepper colors |
-| `farming/crops #11` | Testing | S+ P T | Extra stem fruit |
-| `farming/crops #12` | Testing | S+ P | Extra stem fruit ignores seasons |
-| `farming/crops #15` | Testing | S P | Other plants in random growth? |
-| `farming/crops #17` | Testing | S P | Wet farmland from buckets and water bottles |
-| `farming/crops #19` | Testing | S P T | Village farms grow Rustic crops by the wild-crop rules |
-| `farming/crops #20` | Testing | S+ C P | Melon and pumpkin stems connect to their own fruit |
-| `farming/crops #28` | Testing | S~ P | Grasses: half-speed spread in summer and tropical seasons |
-| `farming/crops #29` | Testing | S+ P | Tomato ropes and sticks harvestable with the hoe harvest area |
-| `farming/trees #3` | Testing | S+ P | Lemon tree yield |
-| `farming/wild-crops #11` | Testing | S | Wild crop table generator misses Rustic Delight's JSON placed features |
-| `food/drinks #3` | Testing | S+ C P~ | Merges |
-| `ports/vintageport #8` | Testing | S+ P | Right-click harvest resets to age 0 |
-| `ui/wthit #10` | Testing | C P | Crop growing season on WTHIT |
-<!-- generated:status_index end open_work -->
-
 | Part | Where | Status |
 |---|---|---|
 | Per-crop table: type, soils, right-click, hoe right-click, hoe break | §2.1 | reference; CR-01 to CR-20 check the surprising parts |
@@ -54,7 +22,7 @@ Test prefix **CR-** · Last updated **2026-11-02** · Overall status **reference
 | Wild-crops batch 2026-10-22: tea in 20 biomes, Vinery grapes under the system, wild flax off, Rustic Delight patches out of bone meal, white strawberries from Y 192 | §2.8, §4 V1, V6, V7, V20 | BUILT 2026-10-22 (data + KubeJS), DEPLOYED 1.1.01; `tools/test_wild_crops.sh` passes (53 crop tags, 52 add modifiers); built, scratch server PASSED 2026-10-22 (SQ-WC-00 to SQ-WC-05); CR-83, CR-86 to CR-88 in game |
 | Wild plants, bushes and trees on Immersive Weathering soils (humus, fluvisol, silt, vertisol, cryosol, rooted grass; not permafrost) | §2.8.1 | BUILT 2026-10-05, scratch-server tested (12 features x 9 grounds, before/after); the 65 `kubejs/data` overrides are DEPLOYED with 1.0.6 (2026-10-14); only new chunks change; CR-67, CR-68 |
 | Village farm crops: farm fields grow crops of the village's climate (`VillageFarmCrops`, `village_farms.json`) | §2.11 | BUILT 2026-10-25, DEPLOYED 1.1.03 (new villages only); SQ-VF-01 to -05 (group B) never run (not in r1102b's scope either, deep scan 2026-11-02); TODO `farming/crops #16`; `#19` (Rustic crops by wild rule) BUILT 2026-11-02, unreleased, SQ-PSD-06 LOOK in r1102b (not judged yet) |
-| Growing seasons: every crop has a type (temperate, cold, warm dry, warm wet, Nether, End, cave, mushroom); each season is fertile (+25 %), neutral or off (-25 %) by the biome's calendar | §2.12.1 + generated [crop_seasons_audit.md](crop_seasons_audit.md) | BUILT 2026-10-30 (Creative Common 1.1.04, Vinery `-06`, CD Ender's `-02`; installed 2026-10-31 00:29 to 00:44); scratch server PASSED r1031 (2026-10-31, SQ-CS-01 to -06, -08, -09); shipped 1.1.05; client CQ-CS-07 PASSED r1101 (tooltips, WTHIT here line); CR-89 to CR-99 in game pending; F-SS1, F-SS2 resolved. Since the Creative Split the season code lives in Creative Calendar (`development/creativeCalendar`, `seasons/CropSeasons`). Grasses typed (winter offseason, `farming/crops #28`) 2026-11-02, unreleased: r1102b SQ-PST-01, -02, -06, -07 PASS, the spread-rate rows batch faults (rerun) |
+| Growing seasons: every crop has a type (temperate, cold, warm dry, warm wet, Nether, End, cave, mushroom); each season is fertile (+25 %), neutral or off (-25 %) by the biome's calendar | §2.12.1 + generated [crop_seasons_audit.md](crop_seasons_audit.md) | BUILT 2026-10-30 (Creative Common 1.1.04, Vinery `-06`, CD Ender's `-02`; installed 2026-10-31 00:29 to 00:44); scratch server PASSED r1031 (2026-10-31, SQ-CS-01 to -06, -08, -09); shipped 1.1.05; client CQ-CS-07 PASSED r1101 (tooltips, WTHIT here line); CR-89 to CR-99 in game pending; F-SS1, F-SS2 resolved. Since the Creative Split the season code lives in Creative Atmosphere (`development/creativeAtmosphere`, `seasons/CropSeasons`). Grasses typed (winter offseason, `farming/crops #28`) 2026-11-02, unreleased: r1102b SQ-PST-01, -02, -06, -07 PASS, the spread-rate rows batch faults (rerun) |
 
 - **Open first:** §2.1 for "can I plant X on Y" or "does X replant on right-click". §2.2 and §2.3 explain why.
 - **Knobs:** `config/quark-common.toml` sections `[tweaks.simple_harvest]` and `[tweaks.hoe_harvesting]`.
@@ -225,18 +193,22 @@ the plant is caught by the area break when you break a plant with a hoe (breaks 
 
 | Crop | Block | Grows on | Right-click | Hoe RC | Hoe break |
 |---|---|---|---|---|---|
-| Coffee (plant Coffee Beans) | `farmersrespite:coffee_bush`, grows into `coffee_stem` + `coffee_bush_top`, later `coffee_stem_double` / `_middle` | basalt, polished basalt, smooth basalt, magma block | own pick from a stem at stage 2: 1 coffee berry (back to 0) | pick | yes |
-| Pineapple (plant a Pineapple Sapling) | `fruitsdelight:pineapple` | **sand, red sand, coarse dirt** (`#fruitsdelight:pineapple_grows_on`) | none (break at stage 4) | no | yes |
+| Coffee (Farmer's Respite; removed by the coffee merge, an old plant breaks on its next random tick, see Coffee below) | `farmersrespite:coffee_bush`, grows into `coffee_stem` + `coffee_bush_top`, later `coffee_stem_double` / `_middle` | basalt, polished basalt, smooth basalt, magma block | own pick from a stem at stage 2: 1 coffee berry (back to 0) | pick | yes |
+| Pineapple (plant a Pineapple Sapling) | `fruitsdelight:pineapple` | **sand, red sand, coarse dirt, farmland soils** (`#fruitsdelight:pineapple_grows_on`) | none (break at stage 4) | no | yes |
 | Fruit trees: apple, bayberry, durian, fig, hawberry, kiwi, lychee, mango, mangosteen, orange, peach, pear, persimmon | `fruitsdelight:*_sapling`, fruit on `fruitsdelight:*_leaves` | sapling: vanilla sapling soils | right-click (or walk into) fruiting leaves: drops the fruit, back to plain leaves | no | no (leaves aren't plants) |
 
-- **Coffee drains crops (G14).** Outside the Nether a coffee plant only grows by eating a `CropBlock` within 2
-  blocks: each growth step turns that crop into Wither Roots or a Wild Coffee Bush. In an ultrawarm dimension (the
-  Nether) it grows without that. Bone meal is off (`enableBoneMealCoffeeBush = false`).
+- **Coffee (G14, resolved by the coffee merge):** Farmer's Respite's coffee plant is removed ([item_merges.md
+  2.8](item_merges.md), owner, 2026-10-22): its beans are Rustic Delight's, so it cannot be planted, and a plant
+  already in a world breaks on its next random tick (`CoffeeBushRemovedMixin`), dropping Rustic's coffee items, so it
+  never drains a crop into Wither Roots. Rustic Delight's coffee bush is the pack's coffee crop.
 - **Fruit trees:** only natural leaves (`persistent=false`) flower and fruit; leaves you place never do. Flowers
   spread leaf to leaf and some decay (Fruits Delight config `flowerDecayChance`). Ripe durians also drop on their
   own as falling blocks.
 - **Wild plants** (`corn_delight:wild_corn`, `farmersrespite:wild_tea_bush`, `wild_coffee_bush`,
-  `fruitsdelight:wild_pineapple`) are break-for-drops worldgen plants, not crops.
+  `fruitsdelight:wild_pineapple`, every other `wild_*` plant, Farmer's Delight's sandy shrub) are break-for-drops worldgen plants, not crops.
+- **Flowers, mushrooms and fronds** (Botania's flowers, petals and mushrooms, Fungi Delight's single mushrooms, beachgrass,
+  flowering rush, banana fronds, mature dandelion) break for the block; no growth stage, no replant.
+- **Column plants:** Upgrade Aquatic's kelps and Cold Sweat's soul stalk: break above the base, the base regrows.
 
 **Nether and colony crops**
 
@@ -296,8 +268,8 @@ includes the pack's echo hoe, Dragon Hoe and Felsic Hoe.
 |---|---|---|
 | Wooden, Stone | 1x1 (no area) | `creativedelight:hoe_harvest/1x1` |
 | Copper, Golden | 2x2 | `hoe_harvest/2x2` |
-| Iron, IE Steel | 3x3 | `hoe_harvest/3x3` |
-| Diamond, Netherite, Elementium, Manasteel | 4x4 | `hoe_harvest/4x4` |
+| Iron, IE Steel, Manasteel | 3x3 | `hoe_harvest/3x3` |
+| Diamond, Netherite, Elementium | 4x4 | `hoe_harvest/4x4` |
 | Echo, Felsic, Dragon (end gear) | 5x5 | `hoe_harvest/5x5` |
 | Any other hoe | Quark's own: 5x5 in `#quark:big_harvesting_hoes`, else 3x3 | none |
 
@@ -477,8 +449,8 @@ companion plant within 6, y ±3. Chances are in `farmersdelight-common.toml` `[w
 | Tea (Farmer's Respite) | `farmersrespite:wild_tea_bush` | vanilla **Swamp only** | every chunk, but only 3 tries, so a bush or two | `#minecraft:dirt` | Fern |
 | Coffee (Farmer's Respite) | `farmersrespite:wild_coffee_bush` | **Basalt Deltas** (Nether) | every chunk, 64 tries at a random height (y ±6) | basalt | **Wither Roots** |
 | Cotton (Rustic Delight) | `rusticdelight:wild_cotton` | `#minecraft:is_forest`: forest, birch, old-growth birch, flower forest, dark forest, grove, Terralith Alpine Grove and Cloud Forest | 1/96 (`wild_cotton_chance`) | `#minecraft:dirt` | 32 tries within 6 |
-| Bell Pepper (Rustic Delight) | `rusticdelight:wild_bell_peppers` | `#minecraft:is_jungle`: 3 vanilla jungles + 5 Terralith jungles | 1/15 (`wild_bell_peppers_chance`) | `#minecraft:dirt` | 48 tries within 4 |
-| Coffee (Rustic Delight) | `rusticdelight:wild_coffee` | same 8 jungles | 1/15 (`wild_coffee_chance`) | `#minecraft:dirt` | 48 tries within 6. A different coffee item from Farmer's Respite's |
+| Bell Pepper (Rustic Delight) | `rusticdelight:wild_bell_peppers` | `warm dry grassy` (13 biomes: savannas, wooded badlands and 8 Terralith dry warm biomes, plus Terralith Skylands Summer; moved out of the jungles 2026-12-02) | 1/15 (`wild_bell_peppers_chance`) | `#minecraft:dirt` | 48 tries within 4 |
+| Coffee (Rustic Delight) | `rusticdelight:wild_coffee` | `warm dry grassy` (12 biomes: the bell pepper list without Skylands Summer) | 1/15 (`wild_coffee_chance`) | `#minecraft:dirt` | 48 tries within 6. A different coffee item from Farmer's Respite's |
 | Salmonberries (Delightful) | `delightful:wild_salmonberries` | `#delightful:salmonberry_spawns`: the same 8 forests as cotton | 1/35 | `#minecraft:dirt` | Grass |
 | Mini Melon (Delightful) | `delightful:mini_melon` | plains, sunflower plains, meadow, snowy plains, Terralith Highlands, Alpine Highlands, Rocky Shrubland | 1/35 | `#minecraft:dirt` | 64 tries within 4 |
 | Cantaloupe (Delightful) | `delightful:cantaloupe` | beach, snowy beach, Terralith Gravel Beach | 1/55 | `#delightful:cantaloupe_spawns` (dirt, grass, sand...) | 64 tries within 3 |
@@ -487,7 +459,7 @@ companion plant within 6, y ±3. Chances are in `farmersdelight-common.toml` `[w
 Rustic Delight's three patches are flower-type features. Bone meal on grass in those forests and
 jungles picks from the biome's flower features, so it can also grow wild cotton, peppers and coffee.
 
-**Table generator, Rustic rows (2026-11-16, `farming/wild-crops #11`, [plan_small_fixes_1116.md](plan_small_fixes_1116.md)
+**Table generator, Rustic rows (2026-11-16, `farming/wild-crops #11`, [plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md)
 P7).** Rustic Delight is a Creative Delight port, so `tools/gen_crop_worldgen_table.py` no longer lists the dead upstream
 Java placed features (`JAVA_PLACED` rows dropped); the Rustic blocks (wild cotton, wild bell peppers, wild coffee and
 the red, yellow and green bell pepper blocks) are in `CROP_BLOCKS`, and `RUSTIC_CHANCE` mirrors the port's
@@ -694,7 +666,7 @@ rows corrected 2026-10-21 to the 2026-10-10 rules)
 | Pumpkin | cold grassy forest, not snowy + "autumn" | 11: taigas, windswept forest, birch taiga, cloud forest, forested highlands, haze mountain, shield, siberian taiga, Yellowstone, skylands autumn |
 | Melon, Mini Melon, Vanilla, Rice, Bell Pepper, Coffee (RD) | warm wet, not cliff | 11: the 8 jungles, mangrove and orchid swamps, skylands summer |
 | Cocoa | warm wet, not cliff, minus biomes that already grow cocoa trees | 3 new: bamboo jungle, mangrove swamp, orchid swamp (the 8 others keep their own trees) |
-| Sugar Cane | rivers + beaches | 6: river, warm river, frozen river, beach, snowy beach, gravel beach |
+| Sugar Cane | rivers, beaches, swamps and every warm wet biome, never cold ones (`wild-crops #18`, `#19`, 2026-12-11, 2026-12-17) | 16 on 2026-12-17: river, warm river, beach, gravel beach, swamps, the jungles and the other warm wet biomes; frozen river, snowy beach and ice marsh are out |
 | Tomato, Cotton, Cantaloupe, Corn | warm dry grassy | 12: savannas (plateau, windswept, slopes, ashen, fractured, badlands), wooded badlands, arid highlands, brushland, shrublands |
 | Brown/Red Mushroom Colony | mushroom + dark forest | 2: mushroom fields, dark forest |
 | Tea | temperate wet grassy + every swamp + every jungle + cherry (sakura) + dark forest, Lush Valley, Cloud Forest (2026-10-22) | 20: swamp, mangrove, orchid swamp, ice marsh, the 9 jungles, sakura grove and valley, dark forest, Lush Valley, Cloud Forest, Blooming Valley, Mirage Isles |
@@ -754,6 +726,20 @@ tagged wet). The rest of the cold biomes are moderate (taiga downfall 0.8) or dr
 - "Dark forests" means `minecraft:dark_forest` only. Temperate Highlands has some dark oaks but is a mountain.
 - Mirage Isles is tagged `forge:is_mushroom` but has no mycelium, so it counts as a temperate wet forest, not a mushroom
   biome. Fungal Caves and the Glimmering Weald are caves, where a surface feature never lands.
+
+**Season Skylands (DF20, `wild-crops #16`, 2026-12-09).** Each of the four season Skylands spawns exactly the owner's
+list, in place of the crops and fruit trees the general rules gave it (this replaces the "skylands" mentions in the
+table above and the Skylands Autumn pumpkin stand-in of V16). The four carry the trait `sky_season`, which the wild
+crop rules skip like `ocean` and `cave`; each listed crop's rule names its Skylands in `add`. Spring: cherry trees,
+onion, adzuki beans, cabbage, strawberries. Summer: mango and peach trees, melon, mini melon, banana, rice, bell
+peppers. Autumn: Vinery apple tree, wild hops, plain red and white grapes, potato, oats, and pumpkins from Terralith's
+own Skylands pumpkin patch in place of the wild crops pumpkin rule (DF28). Winter: fig tree, sweet berries,
+blueberries, red and white taiga grapes, and truffle ground (rooted and truffle dirt; the rule names Skylands Winter in
+`add`, DF28). Kept as they are: the mushroom and cave rules every biome has (mushroom colonies, inky caps, morels, cave
+carrots) and the cocoa on Skylands Summer's jungle trees (a Terralith biome feature, not a wild crop rule). Terralith's
+cactus and the glow berries under the islands of Skylands Summer are removed by a `forge:remove_features` modifier
+for that biome only, in Creative Worldgen (`creativeworldgen:skylands_summer_extras`, DF28). Per-season list:
+[wild_crops_skylands_review.csv](wild_crops_skylands_review.csv).
 
 #### 2.8.1 Immersive Weathering soils (`tools/gen_soil_compat.py`)
 
@@ -1054,10 +1040,10 @@ Findings (2026-10-30):
 
 #### 2.12.1 Season model (owner spec 2026-10-30, BUILT 2026-10-30)
 
-**As built** (Creative Calendar since 2026-11-01, before that Creative Common: `seasons/CropSeasons`, `CropSeasonTooltip`, `compat/WthitCropSeasons`,
+**As built** (Creative Atmosphere since 2026-11-01, before that Creative Common: `seasons/CropSeasons`, `CropSeasonTooltip`, `compat/WthitCropSeasons`,
 `mixin/CropSeasonGrowHookMixin`; data [crop_seasons.json](../kubejs/generation_scripts/worldgen/crop_seasons.json) ->
 [cropseasontags.js](../kubejs/data/creativecalendar/kubejs/sereneseasons/cropseasontags.js) -> block and item tags
-`creativeengineering:crop_seasons/<type>`; `[crop_seasons]` in `creativecalendar-common.toml`):
+`creativeengineering:crop_seasons/<type>`; `[crop_seasons]` in `creativeatmosphere-common.toml`):
 
 - Serene Seasons' crop rule is off (`config/sereneseasons/fertility.toml` `seasonal_crops = false`,
   `crop_tooltips = false`, copy in `configs_edited/root_config/sereneseasons/`). Its season tags stay in the mods but do
@@ -1115,7 +1101,7 @@ Findings (2026-10-30):
   blocks that spread are off in winter only [summer and the wet and dry seasons]"; replaces the 2026-11-03 rule of
   summer, wet and dry off). Grass, tall grass, ferns and large ferns show no growing seasons in tooltips and WTHIT.
   Rows SQ-PST-03, -08, -09c, -10c, -11, -11b test winter at `grassOffPenalty` (r1120fix, 2026-11-20).
-  Grass spreads without the crop-grow event, so Creative Calendar hooks it directly: `GrassSpreadSeasonMixin` on the
+  Grass spreads without the crop-grow event, so Creative Atmosphere hooks it directly: `GrassSpreadSeasonMixin` on the
   vanilla grass-block random tick (spread onto dirt; a covered grass block still turns to dirt at full speed; mycelium
   and nylium share the class but are untyped) and `IWGrowthSeasonMixin` on Immersive Weathering's block growths (a
   growth whose owner is typed and that places a block of the owner's type: grass sprouting on grass blocks, grass
@@ -1129,7 +1115,7 @@ Findings (2026-10-30):
   mutated). Their spread does not all run through the vanilla tick, so one Pseudo mixin per target (2026-11-03, was one
   four-target `ModdedGrassSpreadSeasonMixin` with `require = 0` that r1103 showed live on the Vinery slab only:
   SQ-PST-08, -10, -11, -11b ratios 0.97 to 1.04) hooks each, each gated on its own mod and `require = 1`, through
-  `seasons/GrassSeasonHook` (Serene Seasons checked there; the first call per target logs `[creativecalendar] grass
+  `seasons/GrassSeasonHook` (Serene Seasons checked there; the first call per target logs `[creativeatmosphere] grass
   season hook live: <target>`). `IWGrassSpreadSeasonMixin` and `VineryGrassSlabSeasonMixin` sit on the light check that
   opens the spread (`getMaxLocalRawBrightness`, first call), so what the tick does before it (covered slab turning back
   to dirt slab, IW path wear recovering) keeps full speed; `BotaniaGrassSeasonMixin` (`tick`) hooks HEAD,
@@ -1158,6 +1144,152 @@ Findings (2026-10-30):
   flower, Ender crop, chorus flame and succulent End (owner confirmed 2026-10-30; the succulent grows by bone meal only,
   so its type shows in the tooltip only). Floral Enchantment "fruit-tree bushes": the jar has none (only the 17
   flower bushes), nothing to match yet.
+
+**Redesign ruled 2026-12-10 (DF33 in [plan_dated_fixes.md](plan_dated_fixes.md) 4.23; built 2026-12-11, see "As built" at
+the end of this block; Testing).** Replaces the
+rules above where they differ once built. Rows: `crops #65` (per-crop types), `crops #66` (climate rules), `seasons #4`
+(fungal season), `crops #67` (banana and rubber tree hooks), `wild-crops #18` (sugar cane wild rule), `crops #68`
+(flower bushes untyped). Audit input: [crop_season_review.csv](crop_season_review.csv).
+
+Biome climates: four-season, frozen, wet (tropical), dry, arid, and a new fungal one. Frozen is the existing permanent
+winter set (snowy plains and the like); arid is the existing arid set.
+
+| Type | Four-season biome | Tropical (wet/dry) and dry biome | Arid | Frozen | Fungal |
+|---|---|---|---|---|---|
+| temperate | as today | neutral both seasons | off | off | neutral |
+| autumn_fruit | as today | neutral both seasons | off | off | neutral |
+| cold | as today | off both seasons | off | fertile | neutral |
+| warm_dry | fertile summer, neutral spring and autumn, off winter | fertile dry, neutral wet | neutral | off | neutral |
+| warm_wet | fertile summer, neutral spring and autumn, off winter | fertile wet, neutral dry | off | off | neutral |
+| mushroom | neutral spring, summer, autumn; off winter | neutral both seasons (dry: DF35) | off | off | fertile |
+| desert (new; cactus) | neutral summer, off spring, autumn, winter | dry biomes: neutral dry, off wet; wet biomes: off | fertile | off | neutral |
+| cave | by height only: fertile below y 0, neutral y 0 to 64, off above y 64 (was off above y 128) | same | same (DF35) | same (DF35) | same |
+| grape chain | by biome family, not season (below), frozen and arid included (DF35) | | | | |
+| nether, end | unchanged | | | | |
+
+- The arid and frozen columns hold all year. In the frozen column only cold crops are fertile; in the arid column only
+  warm_dry crops are neutral (desert crops fertile); every other crop is off.
+- **Fungal season** (mushroom biomes): one all-year season. No rain, thunder or snow; a purple mycelium sky tint; every
+  crop neutral except mushroom crops, which are fertile. It needs a mushroom season icon: options are shown to the
+  owner next to the existing season icons (human art or the owner's tools only).
+- **Grapes** follow a chain of biome families: frozen - cold - temperate - warm (dry, wet) - arid. Fertile in their own
+  family, neutral one step away, off two or more steps away; warm dry and warm wet neighbor each other and temperate.
+- DF35 (owner, 2026-12-10): the cave height rule and the grape chain win over the all-year frozen and arid rules;
+  the mushroom type is neutral in dry biomes in both seasons, as in tropical ones.
+
+**As built 2026-12-11** (Creative Atmosphere; rows `crops #65` to `#68`, `seasons #4`, `wild-crops #18`; agent defaults
+DF36 to DF41 in [plan_dated_fixes_decisions.md](plan_dated_fixes_decisions.md)):
+- `CropSeasons.Type` carries an `arid` and a `fungal` column beside the four seasons and wet/dry; frozen and permanent
+  winter biomes read the winter column (the table's frozen column equals it for every type). New type `desert`
+  (cactus). Temperate and autumn fruit are neutral in both wet/dry seasons. Mushroom has its own table and stays
+  fertile in any `#forge:is_mushroom` biome (Fungal Caves, Glimmering Weald, Mirage Isles included, DF38). Grass is off
+  in arid biomes (DF36, owner, 2026-12-13; built 2026-12-11 as neutral).
+- Grapes: `CropSeasons.grapeFertility` on the family chain (families frozen, cold, temperate, warm dry, warm wet,
+  arid); grapes are neutral in fungal biomes (DF39). Tooltip off lists: temperate grapes "Frozen biomes, Arid biomes",
+  cold grapes "Warm biomes, Arid biomes", warm grapes "Frozen biomes, Cold biomes".
+- Tooltips and WTHIT add "Frozen" (beside the winter column) and "Arid" to the fertile and offseason lists where
+  those columns are fertile or off, "Fungal" only to the fertile list (DF40, owner, 2026-12-13): e.g. wheat
+  "Offseason: Winter, Frozen, Arid", cactus "Fertile: Arid" / "Offseason: Spring, Autumn, Winter, Frozen, Wet",
+  mushroom colonies "Fertile: Fungal" / "Offseason: Winter, Frozen, Arid".
+- Cave crops off above y 64: `caveOffAboveY` default and `config/creativeatmosphere-common.toml` (copy in
+  `configs_edited/root_config/`).
+- Fungal season: biome tag `creativeatmosphere:seasons/fungal` from season_types.json `fungal` (Mushroom Fields and,
+  since 2026-12-13, Terralith Mirage Isles, DF38), kept outside `SeasonTypes.Type` so other jars that switch over the type (Creative Atmosphere's climate) see an
+  untagged biome; details in [weather.md](weather.md) 3.1.
+- Per-crop types in crop_seasons.json as the table above; flax dropped from the json; the 17 Floral Enchantment bushes
+  untyped (`floralench:sunflower_bush` too; `hearthandharvest:sunflower_stem` stays warm_dry); tomato on a treated
+  stick (`creativedelight:treated_stick_tomatoes`) warm_dry. Mini melon: Delightful's `delightful:mini_melon` is in the pack
+  (the repacked Delightful jar in Creative Delight) and fires the crop-grow event: typed warm_wet, block and item
+  (DF41, owner, 2026-12-13).
+- Banana (`crops #67`): Neapolitan's `BananaFrondBlock` fires the crop-grow event when a frond grows a banana, so no
+  hook: the three frond blocks are typed warm_wet. Rubber tree: `SaplingSeasonGrowHookMixin` fires the crop-grow event
+  from the vanilla sapling random tick for typed sapling blocks only (`myrtrees:rubberwood_sapling`, warm_wet); untyped
+  saplings fire nothing. The fluid output part waits on `engineering/dreams-and-desires #2`.
+- Sugar cane wild rule (`wild-crops #18`, `#19`): `river !cold`, `beach !cold`, `swamp !cold`, `warm wet` (frozen river, snowy beach and ice marsh out). Every chunk of these biomes rolls one patch of 64 tries within 7 blocks (owner, 2026-12-14; the "tropical = every warm wet biome" reading is an agent default, 2026-12-17); a patch still needs water beside the ground. Applied 2026-12-17.
+
+Per crop (68 review rows; "kept" = type unchanged; "spread pass" and "spread pass 2" = moved in the owner's two later rounds the same day, which override the first list):
+
+| Crop | Type before | Ruled type | Note |
+|---|---|---|---|
+| wheat | temperate | temperate (kept) |  |
+| carrot | temperate | temperate (kept) |  |
+| beetroot | temperate | temperate (kept) |  |
+| pumpkin | temperate | autumn_fruit |  |
+| cabbage | temperate | cold | spread pass |
+| onion | temperate | temperate (kept) |  |
+| tomato | temperate | warm_dry | all Farmer's Delight tomato blocks |
+| tomato on a treated stick | none (untyped) | warm_dry | same as tomato |
+| flax | temperate | (removed) | flax leaves the pack; no season work |
+| corn | temperate | autumn_fruit |  |
+| salmonberry | temperate | cold |  |
+| raspberry | temperate | warm_wet | spread pass |
+| hemp | temperate | temperate (kept) |  |
+| strawberry | temperate | temperate (kept) | wild rule unchanged |
+| adzuki bean | temperate | temperate (kept) |  |
+| cranberry | temperate | temperate (kept) | spread pass 2 |
+| lemon | temperate | warm_wet |  |
+| orange | temperate | warm_wet |  |
+| pear | temperate | autumn_fruit |  |
+| kiwi | temperate | warm_dry | wild rule stays jungle; spread pass 2 |
+| broccoli | temperate | cold | spread pass 2 |
+| cauliflower | temperate | autumn_fruit |  |
+| garlic | temperate | autumn_fruit |  |
+| turnip | temperate | cold | spread pass |
+| zucchini | temperate | warm_dry |  |
+| cucumber | temperate | temperate (kept) |  |
+| oat | temperate | cold | spread pass |
+| cherry | temperate | temperate (kept) |  |
+| potato | temperate | autumn_fruit |  |
+| flower bushes | temperate | untyped | no growth speed to change |
+| sweet berries | cold | autumn_fruit |  |
+| blueberry | cold | cold (kept) |  |
+| fig | cold | cold (kept) | wild rule and Skylands Winter unchanged |
+| hawberry | cold | cold (kept) |  |
+| persimmon | cold | autumn_fruit |  |
+| mint | cold | cold (kept) |  |
+| mulberry | cold | temperate | spread pass |
+| sunflower | warm_dry | warm_dry (kept) | summer, dry |
+| cactus | warm_dry | desert (new) |  |
+| hami melon | warm_dry | warm_dry (kept) |  |
+| bell pepper | warm_dry | warm_dry (kept) | all colors |
+| cotton | warm_dry | autumn_fruit | spread pass |
+| coffee | warm_dry | warm_dry (kept) |  |
+| peanut | warm_dry | autumn_fruit | spread pass |
+| sweet potato | warm_dry | autumn_fruit | spread pass |
+| tobacco | warm_dry | warm_dry (kept) |  |
+| cantaloupe | warm_dry | warm_dry (kept) |  |
+| vanilla | warm_dry | autumn_fruit | spread pass 2 |
+| melon | warm_wet | warm_wet (kept) |  |
+| mini melon | warm_wet (DF41) | warm_wet |  |
+| cocoa | warm_wet | warm_wet (kept) |  |
+| sugar cane | warm_wet | warm_wet (kept) | no wild spawns in cold biomes |
+| bamboo | warm_wet | temperate | spread pass |
+| rice | warm_wet | warm_wet (kept) |  |
+| tea | warm_wet | temperate | spread pass |
+| pineapple | warm_wet | warm_wet (kept) |  |
+| lychee, mango, bayberry, mangosteen, durian | warm_wet | warm_wet (kept) |  |
+| peach | warm_wet | temperate | spread pass |
+| banana | none (untyped) | warm_wet | Creative Atmosphere growth hook if stalk growth fires no grow event |
+| rubber tree | none (untyped) | warm_wet | growth hook; the season will also scale its fluid output once that integration is built |
+| apple | autumn_fruit | autumn_fruit (kept) |  |
+| hops | autumn_fruit | autumn_fruit (kept) |  |
+| grapes | grape_* | grape chain |  |
+| cave carrot | cave | cave (kept) | new heights |
+| cave vines | cave | cave (kept) | new heights |
+| nether and End crops | nether, end | nether, end (kept) | unchanged |
+| mushroom colonies | mushroom | mushroom (kept) | mushroom rules |
+| kelp, sea grape, sea pickle | none | none (kept) |  |
+
+Resulting fertile-season spread (four-season biomes, 62 seasonal crops): spring 14, summer 25, autumn 14, winter 9 (after spread pass 2).
+
+| Family | Spring | Summer | Autumn | Winter |
+|---|---|---|---|---|
+| Fruit trees | 3 | 9 | 3 | 2 |
+| Berries | 2 | 1 | 1 | 2 |
+| Grains | 1 | 1 | 1 | 1 |
+| Veggies | 5 | 3 | 6 | 3 |
+| Fruit | 0 | 5 | 0 | 0 |
+| Other | 3 | 6 | 3 | 1 |
 
 **Owner spec as given:**
 
@@ -1278,6 +1410,10 @@ G1 to G3 are fixed (§2.6). The rest are open, each with a suggested fix for you
   right-click does nothing, break them. Same tag script: weeds can be hand-planted on Rich Farmland
   (`#immersive_weathering:fertile_blocks`, read only by `WeedsBlock.mayPlaceOn`); natural growth stays on vanilla
   Farmland (IW `block_growths/weeds*.json` owner block), so rich soils never grow weeds by themselves (Q1, `farming/crops #4`). CR-108, CR-109.
+  **Update 2026-12-09 (`crops #61`):** right-click now harvests: empty hand or hoe at any age drops the loot and removes
+  the weed (CD `WeedHarvest`); the Create harvester takes weeds at any age and leaves air (`HarvesterWeedsMixin`);
+  a weed set back to age 0 from a higher age is removed (`WeedsNoReplantMixin`); the Quark hoe area harvest still skips weeds.
+  `/setblock ...weeds[age=0]` places a fresh weed and stays, so do not use it to test the reset.
 - **G9 Flax top half doesn't respond to right-click.** Flax forwards the click to its lower half, but
   Quark rejects the forwarded click because the hit position is still the top block. Click the lower
   half or the farmland.
@@ -1397,17 +1533,17 @@ Planned (scratchpad 2026-10-21):
 
 - **Bell pepper colours.** Done 2026-10-21, see §3 (even split; only red / green / yellow exist).
 - **Melon and pumpkin stages.** Smaller pumpkin / melon stages before full size, maybe with the Fantasy Furniture
-  stackable pumpkin model; large 2x2 / 3x3 pumpkins are `ports/autumnityport #3` ([TODO](todo/TODO.md)
+  stackable pumpkin model; large 2x2 / 3x3 pumpkins are `ports/autumnityport #3` ([TODO](todo/todo.csv)
   `farming/crops #10`).
 
 ### Planned from the scratchpad (2026-10-24)
 
 Brief: [briefs/farming_crops.md](briefs/farming_crops.md). Nothing here is built.
 
-- [TODO](todo/TODO.md) `farming/crops #14`: define bone meal for crops in Supplementaries planters. `PlanterBlock` has no random tick or bone meal code, so
+- [TODO](todo/todo.csv) `farming/crops #14`: define bone meal for crops in Supplementaries planters. `PlanterBlock` has no random tick or bone meal code, so
   bone meal on the plant above already works as vanilla; the open part is whether a rich planter should boost like Rich Soil (20% per
   random tick, 2.4). Open: intended behavior (recommended: works, plus the Rich Soil boost for the rich planter).
-- [TODO](todo/TODO.md) `farming/crops #15`: "other plants in random growth": the note names no system. Candidates: the soil boost (Rich Soil, Fertile Soil
+- [TODO](todo/todo.csv) `farming/crops #15`: "other plants in random growth": the note names no system. Candidates: the soil boost (Rich Soil, Fertile Soil
   via `MulchBlockCropGrowthMixin`), Immersive Weathering growths, stem fruit (2.10). Open: which system and which plants.
 
 ## 5. File map
@@ -1425,8 +1561,8 @@ Brief: [briefs/farming_crops.md](briefs/farming_crops.md). Nothing here is built
   `mixin/QuarkHoeAreaBreakMixin`; [equipmenttags.js](../kubejs/server_scripts/tags/equipmenttags.js) "Hoe harvest area"
 - Extra stem fruit (§2.10): Creative Common `crops/StemExtraFruit.java`, `mixin/AttachedStemExtraFruitMixin`, `CEConfig` `[stem_fruit]`
 - Crop seasons (§2.12.1): [crop_seasons.json](../kubejs/generation_scripts/worldgen/crop_seasons.json) (the types, the file
-  to edit), [cropseasontags.js](../kubejs/data/creativecalendar/kubejs/sereneseasons/cropseasontags.js) (tags), Creative Calendar `seasons/CropSeasons`
-  (growth, rules), `seasons/CropSeasonTooltip`, `compat/WthitCropSeasons`, `mixin/CropSeasonGrowHookMixin`, `creativecalendar-common.toml`
+  to edit), [cropseasontags.js](../kubejs/data/creativecalendar/kubejs/sereneseasons/cropseasontags.js) (tags), Creative Atmosphere `seasons/CropSeasons`
+  (growth, rules), `seasons/CropSeasonTooltip`, `compat/WthitCropSeasons`, `mixin/CropSeasonGrowHookMixin`, `creativeatmosphere-common.toml`
   `[crop_seasons]`, [fertility.toml](../config/sereneseasons/fertility.toml) (`seasonal_crops = false`)
 - Growing seasons (§2.12): [tools/crop_season_audit.py](../tools/crop_season_audit.py) -> [crop_seasons_audit.md](crop_seasons_audit.md); `/dumpcropgrowth` ([dump_crop_growth.js](../kubejs/server_scripts/_lib/dump_crop_growth.js)) records each block's item for it; [config/sereneseasons/fertility.toml](../config/sereneseasons/fertility.toml)
 - [kubejs/client_scripts/namechanges.js](../kubejs/client_scripts/namechanges.js): Fertile Soil rename
@@ -1509,14 +1645,14 @@ Everything in §2 was read from decompiled classes (2026-10-02). To re-check aft
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): PASS SQ-PSF-01, -03, -05, -06, -07b, -08a; OPEN (no verdict, rerun row written) SQ-PSF-07, -08b; rerun pending (batch fault) SQ-PSF-02, -04, -08, -09.
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-PSF-08a, -08, -08b, SQ-PSD-01, SQ-PSF-02, -04, -07.
 
-- [ ] **CR-01 Tobacco soils:** tobacco seeds plant on Farmland, Rich Farmland and Fertile Soil. On Rich Soil and dirt they're refused.
-- [ ] **CR-02 Tobacco replant:** right-click a stage-7 tobacco with an empty hand -> 4+ leaves and 0-1 seeds drop, and the plant is back at stage 0. Right-click an unripe one -> nothing.
-- [ ] **CR-03 Wheat replant:** right-click ripe wheat with an empty hand -> wheat and seeds drop (one seed fewer than breaking), and the wheat is back at stage 0.
-- [ ] **CR-04 Any item harvests:** right-click ripe wheat while holding a stick or a block -> it's harvested, and the block isn't placed.
-- [ ] **CR-05 Hoe area size:** iron hoe right-click on a ripe field -> 3x3 replanted, no durability lost. Diamond hoe -> 4x4. Echo hoe -> 5x5.
-- [ ] **CR-06 Hoe on grass:** iron hoe right-click on grass next to ripe wheat -> the grass is tilled, no harvest.
-- [ ] **CR-07 Hoe break:** break one ripe wheat with an iron hoe in a half-ripe field -> the 3x3 around it breaks, unripe ones included, and nothing replants.
-- [ ] **CR-08 Rich Soil vs crops:** cabbage seeds on Rich Soil are refused. On Rich Farmland and Fertile Soil they plant.
+- [x] **CR-01 Tobacco soils:** tobacco seeds plant on Farmland, Rich Farmland and Fertile Soil. On Rich Soil and dirt they're refused. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-03).*
+- [x] **CR-02 Tobacco replant:** right-click a stage-7 tobacco with an empty hand -> 4+ leaves and 0-1 seeds drop, and the plant is back at stage 0. Right-click an unripe one -> nothing. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-01).*
+- [x] **CR-03 Wheat replant:** right-click ripe wheat with an empty hand -> wheat and seeds drop (one seed fewer than breaking), and the wheat is back at stage 0. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-01).*
+- [x] **CR-04 Any item harvests:** right-click ripe wheat while holding a stick or a block -> it's harvested, and the block isn't placed. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-01).*
+- [x] **CR-05 Hoe area size:** iron hoe right-click on a ripe field -> 3x3 replanted, no durability lost. Diamond hoe -> 4x4. Echo hoe -> 5x5. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-02).*
+- [x] **CR-06 Hoe on grass:** iron hoe right-click on grass next to ripe wheat -> the grass is tilled, no harvest. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-02).*
+- [x] **CR-07 Hoe break:** break one ripe wheat with an iron hoe in a half-ripe field -> the 3x3 around it breaks, unripe ones included, and nothing replants. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-04).*
+- [x] **CR-08 Rich Soil vs crops:** cabbage seeds on Rich Soil are refused. On Rich Farmland and Fertile Soil they plant. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-03).*
 - [ ] **CR-09 Flax halves:** right-click a ripe flax's top half -> nothing. Its lower half -> harvested, replanted, and the top half gone.
 - [ ] **CR-10 Hemp hoe break:** with a row of grown hemp, break one top with a hoe -> the neighboring tops break and the bottoms stay and regrow.
 - [ ] **CR-100 Hemp right-click [hoe area: scratch PASSED r1102b, SQ-PSD-02; empty-hand bottom click OPEN, SQ-PSD-01 / game]:** right-click a ripe hemp top (or its full-grown bottom) with an empty hand -> the top breaks and drops Hemp Fiber, the bottom stays at full growth and grows a new top. An unripe plant: nothing. An iron hoe on a ripe row: every ripe top in the hoe's area harvested, the hoe loses 1 durability. A stick in hand: nothing.
@@ -1534,34 +1670,34 @@ Everything in §2 was read from decompiled classes (2026-10-02). To re-check aft
 - [ ] **CR-104 Stems on Fertile Soil (`farming/crops #21`) [scratch SQ-PSF-08 batch fault, -08b OPEN in r1102b / game]:** a melon stem on soaked Fertile Soil and one on hydrated
   Farmland, light 15, `randomTickSpeed 3`: they grow at about the same pace (the Fertile Soil one no longer races
   ahead). `fertileSoilBoost = true`: the Fertile Soil stem grows far faster again.
-- [ ] **CR-11 Rice:** right-click ripe panicles -> rice drops and the panicles go back to stage 0.
+- [x] **CR-11 Rice:** right-click ripe panicles -> rice drops and the panicles go back to stage 0. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-01).*
 - [ ] **CR-12 Berry pips on soils:** Sweet Berry Pips plant on Rich Soil, Rich Farmland and Fertile Soil. Iron hoe right-click on a ripe bush patch picks 3x3 bushes.
 - [ ] **CR-13 Grape bush on Fertile Soil:** red grape seeds on Fertile Soil in full light -> record whether they plant (unknown, see §2.1). On Farmland -> refused.
-- [ ] **CR-14 Nether Wart soils:** plants on Fertile Soul Soil (Nulch). Refused on Fertile Soil.
+- [x] **CR-14 Nether Wart soils:** plants on Fertile Soul Soil (Nulch). Refused on Fertile Soil. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-03).*
 - [ ] **CR-14a Grape bushes on IW soils:** stand on a humus or fluvisol patch and run `/place feature vinery:red_grape_bush`, then `/place feature vinery:taiga_white_grape_bush` -> bushes land on the soil blocks as well as on grass (before the fix they skipped them).
 - [ ] **CR-15 Ender Crop light:** ender seeds on Rich Farmland in daylight -> refused. Under a roof with no light -> plant.
-- [ ] **CR-16 Weeds:** right-click ripe weeds -> they come back at stage 0 (G8).
+- [ ] **CR-16 Weeds:** harvest weeds at any age by any harvest source (empty-hand or hoe right-click, break, Create harvester; the Quark hoe area harvest still skips weeds) -> the weed is removed (the harvester leaves air), no stage 0 regrowth; a weed set back to age 0 from a higher age is removed too (owner, 2026-12-05, `crops #61`).
 - [ ] **CR-17 Tomatoes:** right-click a ripe bottom vine -> replanted at stage 0. Right-click a ripe vine on a rope -> tomatoes picked, back to stage 0.
 - [ ] **CR-18 Stems and hoe break:** break a crop with a hoe next to a pumpkin stem -> the stem breaks too.
-- [ ] **CR-19 Sugar cane without water:** sugar cane on Rich Soil and on Fertile Soil with no water nearby -> it plants.
+- [x] **CR-19 Sugar cane without water:** sugar cane on Rich Soil and on Fertile Soil with no water nearby -> it plants. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-03).*
 - [ ] **CR-20 Glow berries hoe click:** iron hoe right-click under a ripe glow berry vine -> only the bottom (tip) block in range is picked.
-- [ ] **CR-21 Tobacco hoe replant:** a 3x3 of ripe tobacco, iron hoe right-click on the middle -> all 9 replanted at stage 0, no durability lost.
-- [ ] **CR-22 Tobacco hoe break:** break one tobacco with an iron hoe in a 3x3 patch (ripe and unripe) -> the whole 3x3 breaks, nothing replants.
+- [x] **CR-21 Tobacco hoe replant:** a 3x3 of ripe tobacco, iron hoe right-click on the middle -> all 9 replanted at stage 0, no durability lost. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-02).*
+- [x] **CR-22 Tobacco hoe break:** break one tobacco with an iron hoe in a 3x3 patch (ripe and unripe) -> the whole 3x3 breaks, nothing replants. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-02).*
 - [ ] **CR-23 Dry farmland keeps tobacco:** tobacco on farmland with no water in range -> after a few minutes the farmland is dry but stays farmland and the tobacco stays. Bare dry farmland next to it turns to dirt.
 - [ ] **CR-24 Tobacco on soaked Fertile Soil:** soak Fertile Soil (water bucket), plant tobacco in daylight -> it ripens visibly faster than tobacco on dry Fertile Soil next to it.
 - [ ] **CR-25 Tobacco soil swap:** tobacco on Rich Farmland; break the soil -> the tobacco pops (drops a seed) as with wheat.
 - [ ] **CR-26 Tooltips:** hover each hoe. Wooden/stone -> no harvest lines. Copper/golden -> "Harvest area: 2x2, toward where you look". Iron/steel/manasteel -> "3x3". Diamond/netherite/elementium -> "4x4, toward where you look". Echo/felsic/dragon -> "5x5". Every one with an area also shows the right-click/break line.
-- [ ] **CR-27 2x2 direction:** in a ripe 5x5 wheat field, stand south of the middle facing north-east, golden hoe right-click the middle -> it plus the block north, the block east and the block north-east replant (4 total). Face north-west -> the west side instead.
-- [ ] **CR-28 4x4 right-click:** diamond hoe right-click the middle of a ripe 7x7 field facing north-east -> 16 replanted: 1 block west/south of the middle and 2 blocks north/east.
-- [ ] **CR-29 Area break:** break one wheat in a full field with a copper hoe -> 4 gone (2x2). Netherite -> 16. Dragon -> 25. Wooden hoe -> only the one broken.
-- [ ] **CR-30 Wooden hoe right-click:** wooden hoe right-click a ripe wheat in a field -> only that one replants. On a ripe sweet berry bush -> it's picked by vanilla's own click, the neighbors aren't.
+- [x] **CR-27 2x2 direction:** in a ripe 5x5 wheat field, stand south of the middle facing north-east, golden hoe right-click the middle -> it plus the block north, the block east and the block north-east replant (4 total). Face north-west -> the west side instead. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-02).*
+- [x] **CR-28 4x4 right-click:** diamond hoe right-click the middle of a ripe 7x7 field facing north-east -> 16 replanted: 1 block west/south of the middle and 2 blocks north/east. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-02).*
+- [x] **CR-29 Area break:** break one wheat in a full field with a copper hoe -> 4 gone (2x2). Netherite -> 16. Dragon -> 25. Wooden hoe -> only the one broken. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-04).*
+- [x] **CR-30 Wooden hoe right-click:** wooden hoe right-click a ripe wheat in a field -> only that one replants. On a ripe sweet berry bush -> it's picked by vanilla's own click, the neighbors aren't. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-02).*
 
 - [ ] **CR-31 Corn replant:** right-click the lower half of ripe corn -> corn drops, the lower half is back at stage 0 and the top half breaks and drops its corn. Right-click the top half (empty hand, then an iron hoe) -> the same harvest of the lower half (G13 fixed 2026-11-07).
-- [ ] **CR-32 Corn soils:** corn seeds plant on Farmland, Rich Farmland and Fertile Soil; refused on dirt and Rich Soil.
+- [x] **CR-32 Corn soils:** corn seeds plant on Farmland, Rich Farmland and Fertile Soil; refused on dirt and Rich Soil. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-03).*
 - [ ] **CR-33 Tea:** tea seeds plant on grass, Rich Soil, Farmland, Rich Farmland and Fertile Soil (G12 fixed 2026-11-07); a grown two-high bush on Farmland survives a neighbor update (place and break a block beside it). Shears on a grown bush -> leaves + sticks, back to a small bush; empty hand and iron hoe right-click -> nothing.
-- [ ] **CR-34 Coffee drain:** coffee beans on basalt next to a wheat patch in the Overworld -> as the coffee grows, wheat within 2 blocks turns into Wither Roots / Wild Coffee Bush. A stem at stage 2 gives 1 berry on an empty-hand click.
-- [ ] **CR-35 Fruit bushes:** blueberry bush at stage 4 -> right-click gives 1-2 berries and it drops to stage 2; iron hoe right-click on a ripe patch picks 3x3. Lemon: right-click the top half of a ripe lemon tree -> lemons drop.
-- [ ] **CR-36 Pineapple:** pineapple sapling plants on sand and coarse dirt, refused on grass and farmland.
+- [ ] **CR-34 Coffee drain gone:** a Farmer's Respite coffee bush set beside wheat (`/setblock`) -> it breaks on its next random tick, the wheat stays, no Wither Roots or Wild Coffee Bush. A stage-2 stem gives 1 Rustic coffee bean on an empty-hand click.
+- [ ] **CR-35 Fruit bushes:** blueberry bush at stage 4 -> right-click gives 1-2 berries and it drops to stage 2; iron hoe right-click on a ripe patch picks 3x3. Lemon: right-click the top half of a ripe lemon tree -> lemons drop. *2026-12-04 scratch server (r1204, SQ-W3G-01): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [ ] **CR-36 Pineapple:** pineapple sapling plants on sand, coarse dirt and farmland, refused on grass (farmland allowed: owner, 2026-12-10).
 - [ ] **CR-37 Fruit tree:** grow an orange tree from a sapling, wait for fruit -> right-click a fruiting leaf drops an orange and the leaf turns plain. Leaves placed by hand never flower.
 
 Wild generation (§2.7). Use a new world, or chunks nobody has explored. `/locate biome <id>` finds the biome.
@@ -1570,7 +1706,7 @@ Wild generation (§2.7). Use a new world, or chunks nobody has explored. `/locat
 - [ ] **CR-39 Temperate wild crops:** in a forest or plains -> wild carrot patches with a Coarse Dirt floor and Grass, wild onions with Alliums, and wild corn (about four times as common as the other two).
 - [ ] **CR-40 Strawberries and adzuki:** vanilla `plains` -> strawberry patches, most bushes red and ripe, a few unripe on Coarse Dirt. Vanilla `forest` -> adzuki sprouts on plain Dirt. Break a ripe sprout -> the dirt under it becomes Adzuki Soil and a new sprout appears later.
 - [ ] **CR-41 Mint pond:** `windswept_hills` -> a small pond ringed by mint, usually with one spruce beside it.
-- [ ] **CR-42 Jungle:** `jungle` -> banana plants on gravel patches (sometimes with chimpanzees), wild bell peppers, Rustic Delight wild coffee, melons, cocoa on jungle trees, lychee or mango trees.
+- [ ] **CR-42 Jungle:** `jungle` -> banana plants on gravel patches (sometimes with chimpanzees), melons, cocoa on jungle trees, lychee or mango trees.
 - [ ] **CR-43 Bone meal flowers:** bone-meal a big grass area in a `jungle` several times -> flowers only, never a wild bell pepper or wild coffee (V7, plain patches since 2026-10-22).
 - [ ] **CR-44 Swamp and Nether:** vanilla `swamp` -> one or two wild tea bushes with ferns in most chunks. `basalt_deltas` -> wild coffee bushes and Wither Roots on basalt. `crimson_forest` -> propelplant on nylium.
 - [ ] **CR-45 River trees:** `river` -> small river trees on the banks, some with mulberry vines hanging from the leaves.
@@ -1581,9 +1717,9 @@ CR-38 to CR-45 describe the mods' own spawns: since §2.8 they only hold with `c
 Pack wild-crop placement (§2.8). Needs Creative Common 1.0.4 rebuilt 2026-10-03 in `mods/` for CR-58 (the scripts default to on
 without it). New world, or unexplored chunks; `/locate biome <id>`.
 
-- [ ] **CR-47 Loads:** create a world -> it loads. `logs/latest.log` has `[wild-crops] 46 crop modifiers added, 44 mod modifiers
-  off, 11 biome-file patches removed` and, after the world loads, `[wild-crops] <n> crop/biome pairs in 46 crop tags` with no
-  `problems` and no "not in" warnings. `[leaf-apples] apples removed from 2 of 2 leaf tables`.
+- [ ] **CR-47 Loads:** create a world -> it loads. `logs/latest.log` has `[wild-crops] 69 crop modifiers added, 51 mod modifiers
+  off, 12 biome-file patches removed` and, after the world loads, `[wild-crops] <n> crop/biome pairs in 70 crop tags` with no
+  `problems` and no "not in" warnings. `[leaf-apples] apples removed from 2 of 2 leaf tables`. *2026-12-04 scratch server FAILED (r1204, SQ-W3D-13): 5 overworld biomes match no rule (terralith cave/crystal_caves, cave/desert_caves, cave/ice_caves, mountain_steppe, skylands).*
 - [ ] **CR-48 Coast:** `beach` -> wild cabbages, sea beets, pineapples, sugar cane. `terralith:white_cliffs` or `granite_cliffs`
   -> cabbages and sea beets on grassy cliff tops (no Sandy Shrub off sand). No cantaloupes on beaches any more.
 - [ ] **CR-49 Temperate:** `plains` and `forest` -> wild carrots and onions; no wild corn, no strawberries in plains.
@@ -1591,7 +1727,7 @@ without it). New world, or unexplored chunks; `/locate biome <id>`.
 - [ ] **CR-50 Cold:** `taiga` -> sweet berries, wild potatoes, salmonberries, pumpkins, fig and hawberry trees (no
   blueberries or strawberries since the 2026-10-10 rules). `snowy_taiga` -> sweet berries, blueberries and persimmon trees.
 - [ ] **CR-51 Cold wet:** `terralith:ice_marsh` or `yellowstone` -> cranberry bushes. Jungles and swamps have none.
-- [ ] **CR-52 Warm wet:** `jungle` -> melons, mini melons, vanilla vines, wild rice in shallow water, bell peppers, RD wild coffee,
+- [ ] **CR-52 Warm wet:** `jungle` -> melons, mini melons, vanilla vines, wild rice in shallow water,
   bananas, lemon bushes and the five fruit trees (lychee, mango, peach, orange, kiwi). `mangrove_swamp` -> a few jungle trees
   with cocoa, bayberry/mangosteen/durian trees.
 - [ ] **CR-53 Warm dry:** `savanna` -> wild tomatoes, cotton, cantaloupes and corn. `desert` -> none of those; hamimelons on
@@ -1599,7 +1735,7 @@ without it). New world, or unexplored chunks; `/locate biome <id>`.
 - [ ] **CR-54 Mushrooms:** `dark_forest` -> brown and red mushroom colonies on the shaded floor (not on leaves). `mushroom_fields`
   -> colonies on mycelium.
 - [ ] **CR-55 Tea and mint:** `swamp`, `mangrove_swamp` and `jungle` -> wild tea bushes (CR-83 for the rest). `grove` or `terralith:highlands` -> mint ponds. No mint in plains, meadow or windswept hills (2026-10-10 rules).
-- [ ] **CR-56 Sugar cane only by rivers and beaches:** a desert lake or swamp has no sugar cane; a river bank has it.
+- [ ] **CR-56 Sugar cane by rivers, beaches, swamps and the tropics:** a desert lake or a frozen river has no wild sugar cane; river banks, beaches, swamps and jungles have it (`wild-crops #19`, 2026-12-17: swamps and warm wet biomes added to the rivers and beaches of 2026-12-11).
 - [ ] **CR-57 Leaf drops [scratch server PASSED 2026-10-22, SQ-CD-02, 2000 rolls each / game]:** break 200 oak leaves, 200 dark oak leaves and 200 Myrtrees rubberwood leaves (or
   `/loot spawn ~ ~ ~ mine ~ ~ ~` on placed leaves) -> saplings and sticks, no apples; the log has
   `[leaf-apples] apples removed from 3 of 3 leaf tables`. Break jungle leaves -> no Alex's Mobs bananas. Basalt Deltas -> no wild coffee bushes.
@@ -1626,7 +1762,7 @@ without it). New world, or unexplored chunks; `/locate biome <id>`.
   colonies on them like the grass around (adzuki is rare, 1 in 128 chunks; `/place feature neapolitan:patch_adzuki_sprouts` on humus works).
 - [ ] **CR-68 Swamps and badlands:** Ice Marsh fluvisol carries cranberry/blueberry/sweet berry bushes, Orchid Swamp fluvisol carries melons and
   orchids, badlands vertisol can carry hamimelon. Permafrost never carries any of them.
-- [ ] **CR-69 Bell pepper split [scratch server PASSED 2026-10-22, SQ-CD-01, each color 0.40 to 0.56 / game]:** `/reload` -> the log has `[crop-drops] rewrote 1 of 1 crop tables`. Harvest 30+ ripe
+- [ ] **CR-69 Bell pepper split [scratch server PASSED 2026-10-22, SQ-CD-01, each color 0.40 to 0.56 / game]:** `/reload` -> the log has `[crop-drops] bell peppers: weights 1:1:1 (red:green:yellow), bonus 0.15 / 0.15 / 0.15`. Harvest 30+ ripe
   bell peppers (or `/setblock ~ ~ ~ rusticdelight:bell_peppers[age=7]` then `/loot spawn ~ ~1 ~ mine ~ ~ ~` repeatedly) ->
   red, green and yellow each about a third, roughly 1.45 peppers per harvest. Unripe plants drop only a seed.
 - [ ] **CR-70 Pepper config [game]:** in `config/creativeengineering-common.toml` `[crop_drops.bell_peppers]` set
@@ -1672,14 +1808,21 @@ Needs Creative Common 1.1.04 built 2026-10-30 after 21:40, backportedVinery `-06
 PASSED r1031 (2026-10-31; SQ-CS-03 to -05 on a plains superflat), including the CR-91 growth comparison; CQ-CS-07
 (tooltips, WTHIT) is the client half: PASSED r1101 (2026-11-01).
 
-- [ ] **CR-89 Tooltips [game]:** wheat seeds "Fertile: Spring" / "Offseason: Winter, Dry"; potato "Fertile: Winter" /
-  "Offseason: Summer, Wet, Dry" on fig sapling, fig and hawberry; potato as wheat; tobacco seeds "Fertile: Summer, Dry" /
-  "Offseason: Winter"; pineapple sapling and mango "Fertile: Summer, Wet" / "Offseason: Winter"; ghost pepper seeds
-  "Season: Nether"; glow berries "Fertile: y<0" / "Offseason: y>128"; taiga grape seeds "Fertile: Cold biomes" /
-  "Offseason: Warm biomes"; red grape seeds "Fertile: Temperate biomes" only; Vinery apple sapling "Fertile: Autumn" /
-  "Offseason: Winter, Dry", and the apple the same. No Serene Seasons "Fertile Seasons" line on any item.
+Since crops #66 (2026-12-11) the values of CR-94, CR-95, CR-96 and CR-98 follow the redesign (CR-89 is rewritten to it):
+retest with CR-112 to CR-119 (potato is autumn fruit, glow berries off above y 64, mushroom colonies neutral in plains in spring,
+potato no longer off in a jungle, grapes on the family chain).
+
+- [ ] **CR-89 Tooltips [game]:** wheat seeds "Fertile: Spring" / "Offseason: Winter, Frozen, Arid"; potato "Fertile:
+  Autumn" / "Offseason: Winter, Frozen, Arid"; fig sapling, fig and hawberry "Fertile: Winter, Frozen" / "Offseason:
+  Summer, Wet, Dry, Arid"; tobacco seeds "Fertile: Summer, Dry" / "Offseason: Winter, Frozen"; pineapple sapling and
+  mango "Fertile: Summer, Wet" / "Offseason: Winter, Frozen, Arid"; ghost pepper seeds "Season: Nether"; glow berries
+  "Fertile: y<0" / "Offseason: y>64"; taiga grape seeds "Fertile: Cold biomes" / "Offseason: Warm biomes, Arid biomes";
+  red grape seeds "Fertile: Temperate biomes" / "Offseason: Frozen biomes, Arid biomes"; Vinery apple sapling "Fertile:
+  Autumn" / "Offseason: Winter, Frozen, Arid", and the apple the same. No Serene Seasons "Fertile Seasons" line on any
+  item.
 - [ ] **CR-90 WTHIT here line [game]:** wheat in plains: `/season set mid_spring` green "Fertile here: grows faster";
-  `mid_summer` no here line; `mid_winter` red "Offseason here: grows slower", gone with glass 5 blocks above. In a
+  `mid_summer` no here line; `mid_winter` red "Offseason here: grows slower", with glass 5 blocks above green
+  "Greenhouse: preventing offseason debuff". In a
   jungle the same wheat reads off in the dry season (`/season set mid_summer`) and nothing in the wet.
 - [ ] **CR-91 Speed [game or scratch]:** two 9x9 wheat plots on hydrated farmland in plains, `randomTickSpeed` 100,
   one under glass: in `mid_winter` the open plot ripens visibly later than the glass plot; in `mid_spring` the open
@@ -1708,8 +1851,11 @@ PASSED r1031 (2026-10-31; SQ-CS-03 to -05 on a plains superflat), including the 
   dry Farmland -> the 3x3 under it soaks and the wheat is not harvested.
 - [ ] **CR-107 Left alone [game]:** sneak + water bucket on dry Farmland -> a water source is placed as in vanilla; a
   water bucket on the side face of Farmland next to a 1-deep hole -> water goes into the hole.
-- [ ] **CR-108 Weeds no replant [game]:** right-click ripe Weeds with an empty hand and with a hoe -> nothing; break
-  them -> dandelions and weeds drop.
+- [ ] **CR-108 Weeds no replant [game]:** harvest Weeds at any age with an empty hand, a hoe and a harvester -> the weed is removed and its drops come out
+  (owner, 2026-12-05: any harvest removes it); break them -> dandelions and weeds drop.
+  Also: a Create harvester on a young weed (age 0 to 2) -> the weed is taken and the block is air, not replanted.
+  Caveat: `/setblock immersive_weathering:weeds[age=0]` places a fresh weed (no reset from a higher age), so it stays;
+  test the reset rule only by harvesting a grown weed.
 - [ ] **CR-109 Weeds on rich soils [game]:** plant the weed item on Rich Farmland, Rich Soil and Fertile Soil -> it
   places on all three; leave a field of Rich Farmland and Fertile Soil next to tall grass for a few days -> no weeds
   appear by themselves (vanilla Farmland nearby can still get them).
@@ -1721,6 +1867,36 @@ PASSED r1031 (2026-10-31; SQ-CS-03 to -05 on a plains superflat), including the 
   season; in plains it follows temperate (green spring, red winter).
 - [ ] **CR-96 Wet/dry calendar [game]:** pineapple in a jungle green in the wet (`/season set mid_winter`), nothing in
   the dry; tobacco in a desert (arid) green in the dry season, nothing in the wet; potato in a jungle red all year.
+- [ ] **CR-112 Retyped tooltips [game]:** (crops #65, #68) pumpkin seeds "Fertile: Autumn" / "Offseason: Winter, Frozen, Arid";
+  tomato seeds and the tomato on a treated stick "Fertile: Summer, Dry" / "Offseason: Winter, Frozen"; cabbage seeds
+  "Fertile: Winter, Frozen" / "Offseason: Summer, Wet, Dry, Arid"; bamboo "Fertile: Spring" / "Offseason: Winter, Frozen, Arid";
+  potato "Fertile: Autumn"; a Floral Enchantment poppy bush and sunflower bush show no season lines; Hearth and
+  Harvest sunflower seeds still "Fertile: Summer, Dry"; the mini melon "Fertile: Summer, Wet" (DF41); wheat
+  "Offseason: Winter, Frozen, Arid".
+- [ ] **CR-113 All-year climates [game]:** (crops #66) wheat in a desert (arid) red "Offseason here" in every season;
+  tobacco in a desert nothing; wheat in a jungle nothing in both wet and dry; cabbage in a jungle red; cabbage in snowy
+  plains green in `mid_summer`; tomato in snowy plains red.
+- [ ] **CR-114 Desert type [game]:** cactus tooltip "Fertile: Arid" / "Offseason: Spring, Autumn, Winter, Frozen, Wet"; cactus
+  in a desert green in any season; in a savanna nothing in the dry season (`mid_summer`), red in the wet
+  (`mid_winter`); in a jungle red in both; in plains nothing in `mid_summer`, red in `mid_spring`.
+- [ ] **CR-115 Cave heights [game]:** glow berries "Offseason: y>64"; under a ceiling at y -10 green, y 40 nothing,
+  y 80 red; in a desert or snowy plains the same (height wins over arid and frozen).
+- [ ] **CR-116 Grape chain [game]:** red grape seeds "Fertile: Temperate biomes" / "Offseason: Frozen biomes, Arid
+  biomes"; a red grape bush in snowy plains red, in a taiga nothing, in a desert red; a taiga grape bush in snowy
+  plains nothing, in a savanna red, in a desert red; a savanna grape bush in a desert nothing, in a jungle nothing, in
+  a taiga red; any grape bush in Mushroom Fields nothing.
+- [ ] **CR-117 Mushroom and fungal [game]:** red mushroom colony tooltip "Fertile: Fungal" / "Offseason: Winter, Frozen, Arid";
+  in Mushroom Fields green in every season; in plains nothing in `mid_summer`, red in `mid_winter`; in a desert red;
+  wheat in Mushroom Fields nothing in every season.
+- [ ] **CR-118 Banana and rubber [game]:** a banana frond and a rubberwood sapling in plains: WTHIT "Fertile: Summer,
+  Wet" / "Offseason: Winter, Frozen, Arid"; `mid_summer` green, `mid_winter` red; an oak sapling shows no season lines.
+  Speed (scratch, optional): 20 rubberwood saplings, `randomTickSpeed` 100, `mid_winter` vs `mid_summer`: winter grows
+  fewer trees in the same time.
+- [ ] **CR-119 Sugar cane wild [game]:** new chunks around a frozen river, a snowy beach, a river and a beach -> every
+  wild sugar cane stands in a river, beach, gravel beach, warm river, swamp or warm wet biome (never a frozen river, snowy
+  beach or ice marsh), and there is some. Read the biome under each cane, not a count per square: every chunk of these
+  biomes rolls one patch of 64 tries within 7 blocks, spreads 4 blocks past its biome and needs a water edge at sea level,
+  so one square can hold none (2026-12-17, `wild-crops #19`).
 - [ ] **CR-97 Reload [game]:** move `minecraft:wheat` from temperate to cold in crop_seasons.json, `/reload`: wheat seeds
   tooltip and WTHIT change to the cold lines without a restart. Put it back, `/reload`.
 
@@ -1739,7 +1915,7 @@ PASSED r1031 (2026-10-31; SQ-CS-03 to -05 on a plains superflat), including the 
   1.0.3 `build/libs`, not copied to `mods/`, not deployed.
 - **2026-10-02:** everything built since the 1.0.3 deploy is pack 1.0.4: the crop parity layer and the hoe
   areas ship in Creative Common 1.0.4 (the earlier "1.0.3" labels were the unbumped jar name), now in `mods/`, not
-  deployed, not boot-tested. See [plan_1.0.4.md](plan_1.0.4.md).
+  deployed, not boot-tested. See [plan_1.0.4.md](plans_archive/plan_1.0.4.md).
 - **2026-10-02:** 1.0.4 mods added from their decompiled jars (Corn Delight 1.0.3 + Mysterious Mountain Lib
   1.2.3, Farmer's Respite 2.0, Fruits Delight 0.5.11): corn (two-high, lower half replants), tea (shears only, no
   farmland), coffee (basalt/magma, drains nearby crops), blueberry/cranberry/lemon bushes, pineapple (sand), the
@@ -1773,7 +1949,7 @@ PASSED r1031 (2026-10-31; SQ-CS-03 to -05 on a plains superflat), including the 
   refreshed `wild_crops.json` are STAGED for 1.0.6 (not deployed); the staged jar booted in single player without
   errors. The ghost-block fix (state id overflow) ships in the same jar.
 - 2026-10-14: pack 1.0.5 was never deployed; everything above that was staged for it ships in pack **1.0.6** (STAGED
-  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plan_1.0.6.md)), unchanged.
+  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)), unchanged.
 - 2026-10-20: `crop_growth_coverage.py` skips the Vinery port's lattice vines and grass slab (10 UNKNOWN -> 0), found in
   the WTHIT coverage audit ([wthit_lines.md](wthit_lines.md) 4.2).
 - 2026-10-21: bell pepper colors even (§3, `loot/09_crop_drops.js`, TODO `farming/crops #9`). Offline sim of the rewritten
@@ -1835,3 +2011,7 @@ PASSED r1031 (2026-10-31; SQ-CS-03 to -05 on a plains superflat), including the 
   (rarity 1/24) beside the 1/64 ones (`farming/wild-crops #5`); Mini melon (`farming/crops #25`) stays a note: its plant
   growth and seed shape will mirror the Mini Cantaloupe. CD tag script and worldgen data. CR-108 to CR-111.
 - 2026-11-16: crop table generator: Rustic Delight port rows (CROP_BLOCKS, RUSTIC_CHANCE from the port's ChanceFilter), dead JAVA_PLACED rows dropped, crops_by_biome.md regenerated (2.7; `farming/wild-crops #11`, plan_small_fixes_1116.md). Headless tests pass; no live test.
+- 2026-12-11 (orchestration 2026-12-11, dated fixes DF33): crop season redesign built in Creative Calendar and
+  crop_seasons.json (arid, frozen and fungal columns, desert type, cave off above y 64, grape chain, 32 crops retyped,
+  flower bushes untyped, sapling grow hook for the rubber tree, banana fronds typed); sugar cane no longer wild in cold
+  biomes. CR-112 to CR-119 (`crops #65` to `#68`, `wild-crops #18`, `seasons #4`).

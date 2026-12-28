@@ -16,7 +16,7 @@ final class DisplayFoods {
         DisplayItems.food(DisplayBlocks.stackable("plated_cookie", 4));
         DisplayItems.food(DisplayBlocks.plated("plated_pumpkin_pie"));
         DisplayItems.food(DisplayBlocks.drink("glow_berry_custard"));
-        DisplayItems.food(DisplayBlocks.drink("apple_cider"));
+        DisplayItems.food(DisplayBlocks.hotDrink("apple_cider"));
         DisplayItems.food(DisplayBlocks.drink("melon_juice"));
         DisplayItems.food(DisplayBlocks.hotDrink("hot_cocoa"));
         DisplayItems.food(DisplayBlocks.food("cooked_rice"));

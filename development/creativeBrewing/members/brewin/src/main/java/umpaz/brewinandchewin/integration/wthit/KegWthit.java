@@ -29,7 +29,8 @@ import umpaz.brewinandchewin.common.utility.BnCTextUtils;
  * Port addition, WTHIT plugin (feature_writeup/wthit_lines.md 2.8): the keg's temperature and fermentation, which the
  * keg only syncs to clients when its inventory changes. WTHIT's own Forge lines already list the keg's items and tank.
  * Lines: "Temperature: Warm"; then, while a recipe matches, "Fermenting: Beer 45%" or, when the keg is the wrong
- * temperature for it, "Beer: Must Be Cold" (the recipe book's words). Declared in {@code waila_plugins.json}; off with
+ * temperature for it, "Beer: Must Be Cold" (the recipe book's words). With the pack's heat scale on (plan_cold_sweat.md
+ * 2.11) the temperature line adds the heat, "Temperature: Warm (64)", and "Keg speed: 110%" follows it. Declared in {@code waila_plugins.json}; off with
  * {@code wthitKeg} in brewinandchewin-client.toml.
  */
 public final class KegWthit implements IWailaCommonPlugin, IWailaClientPlugin, IBlockComponentProvider,
@@ -37,6 +38,7 @@ public final class KegWthit implements IWailaCommonPlugin, IWailaClientPlugin, I
 
     private static final String KEY = "brewinandchewin";
     private static final ResourceLocation TEMPERATURE = new ResourceLocation("brewinandchewin", "keg_temperature");
+    private static final ResourceLocation SPEED = new ResourceLocation("brewinandchewin", "keg_speed");
     private static final ResourceLocation FERMENTING = new ResourceLocation("brewinandchewin", "keg_fermenting");
 
     @Override
@@ -55,6 +57,11 @@ public final class KegWthit implements IWailaCommonPlugin, IWailaClientPlugin, I
         CompoundTag out = new CompoundTag();
         int temperature = keg.getTemperature();
         out.putInt("Temp", temperature);
+        double heat = keg.getPackHeat();
+        if (!Double.isNaN(heat)) {
+            out.putInt("Heat", (int) Math.round(heat));
+            out.putInt("Speed", (int) Math.round(keg.getPackSpeed() * 100.0));
+        }
         Optional<KegFermentingRecipe> recipe = keg.getRecipeWithoutTemperature();
         if (recipe.isPresent()) {
             KegFermentingRecipe r = recipe.get();
@@ -73,8 +80,15 @@ public final class KegWthit implements IWailaCommonPlugin, IWailaClientPlugin, I
         if (!data.contains("Temp") || !BnCConfiguration.wthitKeg.get()) {
             return;
         }
-        tooltip.setLine(TEMPERATURE, new PairComponent(BnCTextUtils.getTranslation("wthit.keg.temperature"),
-                temperatureName(data.getInt("Temp"))));
+        Component step = temperatureName(data.getInt("Temp"));
+        if (data.contains("Heat")) {
+            step = Component.translatable("brewinandchewin.wthit.keg.heat", step, data.getInt("Heat"));
+        }
+        tooltip.setLine(TEMPERATURE, new PairComponent(BnCTextUtils.getTranslation("wthit.keg.temperature"), step));
+        if (data.contains("Speed")) {
+            tooltip.setLine(SPEED, new PairComponent(BnCTextUtils.getTranslation("wthit.keg.speed"),
+                    Component.translatable("brewinandchewin.wthit.keg.speed_value", data.getInt("Speed"))));
+        }
         if (!data.contains("Making")) {
             return;
         }

@@ -9,4 +9,4 @@ var Java = { loadClass: function (n) { return {} } };
 var Item = { exists: function () { return true } };
 var Ingredient = { of: function () { return { itemIds: ['minecraft:stone'] } } };
 var __recipes = [];
-var __E = { custom: function (json) { var r = { json: json, id: null }; __recipes.push(r); return { id: function (s) { r.id = String(s); return this } } } };
+var __E = { hashCode: function () { return 1 }, custom: function (json) { var r = { json: json, id: null }; __recipes.push(r); return { id: function (s) { r.id = String(s); return this } } } };

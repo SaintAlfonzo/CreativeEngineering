@@ -2,6 +2,8 @@
 pace 2
 
 ## SQ-PWG-35b | zpwg4 check after the probe fix: clutch display source, redstone converter, spinning_rotor damage
+@family server/blocks/tech
+@feature power_grid
 shell cp $INST/tools/scratch_query/pwg_p4_probe.js kubejs/server_scripts/zz_pwg_p4_probe.js
 > reload
 sleep 40

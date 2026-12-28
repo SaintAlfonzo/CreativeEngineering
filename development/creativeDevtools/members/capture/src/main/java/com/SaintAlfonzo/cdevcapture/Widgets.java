@@ -13,6 +13,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.Slot;
+import net.minecraftforge.client.ForgeHooksClient;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -38,7 +39,9 @@ import java.util.Set;
  * {"click": {"x": gx, "y": gy} | {"px": wx, "py": wy}, "button": 0}  raw click, GUI or window pixels
  * {"press": "escape" | "e" | "enter" | "key.inventory" ..., "shift": false}
  *                                                        a key: to the open screen (keyPressed / keyReleased), or with
- *                                                        no screen through the key mapping (escape = pause menu)
+ *                                                        no screen through the key mapping (escape = pause menu);
+ *                                                        "own": true presses a mapping on a key of its own, for one
+ *                                                        whose default key another mapping shares
  * </pre>
  */
 final class Widgets {
@@ -122,6 +125,31 @@ final class Widgets {
 		return new double[]{e.rect()[0] + e.rect()[2] / 2.0, e.rect()[1] + e.rect()[3] / 2.0};
 	}
 
+	/**
+	 * Where a widget is drawn on a screen that scales its own content (Raspberry Pie's food book): such a screen maps the
+	 * mouse back with a {@code ...unscale(double, int)} method, and a click has to land on the drawn place. Other screens:
+	 * the widget's own center.
+	 */
+	static double[] onScreen(Screen s, double[] c) {
+		for (Class<?> k = s.getClass(); k != null && k != Screen.class; k = k.getSuperclass()) {
+			for (java.lang.reflect.Method m : k.getDeclaredMethods()) {
+				if (!m.getName().endsWith("unscale") || m.getParameterCount() != 2 || m.getParameterTypes()[0] != double.class) continue;
+				try {
+					m.setAccessible(true);
+					return new double[]{scaled(m, s, c[0], s.width), scaled(m, s, c[1], s.height)};
+				} catch (ReflectiveOperationException | RuntimeException e) {
+					return c;
+				}
+			}
+		}
+		return c;
+	}
+
+	private static double scaled(java.lang.reflect.Method m, Screen s, double v, int size) throws ReflectiveOperationException {
+		double at0 = (double) m.invoke(s, 0.0, size), at1 = (double) m.invoke(s, 1.0, size);
+		return at1 == at0 ? v : (v - at0) / (at1 - at0);   // the method is linear: solve it for the screen position
+	}
+
 	static void parkMouse(Minecraft mc, double gx, double gy) {
 		Window w = mc.getWindow();
 		VirtualInput.mouseX = gx * w.getScreenWidth() / w.getGuiScaledWidth();
@@ -134,6 +162,8 @@ final class Widgets {
 		double x, y;
 		int button;
 		boolean shift0;
+		/** Frame the mouse got to its place, tick of the click; -1 before. */
+		int parked = -1, clicked = -1;
 
 		Act(String kind, JsonObject o) {
 			super(kind);
@@ -151,20 +181,25 @@ final class Widgets {
 			Minecraft mc = d.mc;
 			switch (kind) {
 				case "click_slot", "click_widget", "click" -> {
-					if (ticks == 0) {
+					// The mouse is there for two rendered frames before the click: some screens (MCA's comb page) act on
+					// what their last frame found under the cursor, not on the click's own position
+					if (clicked < 0) {
 						Screen s = screen(mc);
 						target(mc, s);
+						parkMouse(mc, x, y);
+						if (parked < 0) parked = d.frames;
+						if (d.frames < parked + 2) return false;
 						shift0 = VirtualInput.shift;
 						VirtualInput.shift = shift0 || Steps.bool(o, "shift");
-						parkMouse(mc, x, y);
 						note = kind + " at " + (int) x + "," + (int) y + " -> " + s.mouseClicked(x, y, button);
+						clicked = ticks;
 						return false;
 					}
-					if (ticks == 1) {
+					if (ticks == clicked + 1) {
 						if (mc.screen != null) mc.screen.mouseReleased(x, y, button);
 						VirtualInput.shift = shift0;
 					}
-					return ticks >= 3;
+					return ticks >= clicked + 3;
 				}
 				case "type_into" -> {
 					if (ticks == 0) {
@@ -172,7 +207,7 @@ final class Widgets {
 						JsonElement ref = o.get("type_into");
 						if (ref != null && !ref.isJsonNull()) {
 							Entry e = resolve(s, ref);
-							double[] c = centre(e);
+							double[] c = onScreen(s, centre(e));
 							s.mouseClicked(c[0], c[1], 0);
 							s.mouseReleased(c[0], c[1], 0);
 							if (e.l() instanceof EditBox eb) {
@@ -222,7 +257,7 @@ final class Widgets {
 				}
 				case "press" -> {
 					if (ticks == 0) {
-						press(mc, o.get("press").getAsString(), Steps.bool(o, "shift"));
+						press(mc, o.get("press").getAsString(), Steps.bool(o, "shift"), Steps.bool(o, "own"));
 						return false;
 					}
 					return ticks >= 3;
@@ -242,7 +277,7 @@ final class Widgets {
 					y = acs.getGuiTop() + slots.get(n).y + 8;
 				}
 				case "click_widget" -> {
-					double[] c = centre(resolve(s, o.get("click_widget")));
+					double[] c = onScreen(s, centre(resolve(s, o.get("click_widget"))));
 					x = c[0];
 					y = c[1];
 				}
@@ -260,7 +295,9 @@ final class Widgets {
 			}
 		}
 
-		private void press(Minecraft mc, String name, boolean shift) {
+		private void press(Minecraft mc, String name, boolean shift, boolean own) {
+			// Curios drops its key press while the window has no focus, and a capture client mostly has none
+			mc.setWindowActive(true);
 			String n = name.trim().toLowerCase(Locale.ROOT);
 			KeyMapping mapping = null;
 			for (KeyMapping km : mc.options.keyMappings) if (km.getName().equals(name)) mapping = km;
@@ -270,24 +307,56 @@ final class Widgets {
 			} catch (IllegalArgumentException e) {
 				key = InputConstants.UNKNOWN;
 			}
+			if (mapping != null && (own || key == InputConstants.UNKNOWN) && mc.screen == null) {
+				pressSpare(mapping);
+				return;
+			}
 			if (key == InputConstants.UNKNOWN) throw new Steps.StepFailed("press: unknown key " + name);
 			int mods = shift ? 1 : 0; // GLFW_MOD_SHIFT
 			boolean s0 = VirtualInput.shift;
 			VirtualInput.shift = s0 || shift;
 			try {
 				if (mc.screen != null) {
-					note = "screen keyPressed " + key.getName() + " -> " + mc.screen.keyPressed(key.getValue(), 0, mods);
-					if (mc.screen != null) mc.screen.keyReleased(key.getValue(), 0, mods);
+					note = "screen keyPressed " + key.getName() + " -> " + screenKey(mc.screen, key.getValue(), mods);
+					if (mc.screen != null) screenKeyUp(mc.screen, key.getValue(), mods);
 				} else if (key.getValue() == InputConstants.KEY_ESCAPE) {
 					mc.pauseGame(false);
 					note = "pause menu";
 				} else {
 					KeyMapping.click(key);
+					// as KeyboardHandler does: some mods (FTB Chunks) open their screen from this event, not from the mapping
+					ForgeHooksClient.onKeyInput(key.getValue(), 0, InputConstants.PRESS, mods);
+					ForgeHooksClient.onKeyInput(key.getValue(), 0, InputConstants.RELEASE, mods);
 					note = "mapping click " + key.getName();
 				}
 			} finally {
 				VirtualInput.shift = s0;
 			}
+		}
+
+		/** A key down as {@code KeyboardHandler.keyPress} sends it: Forge's screen events around the screen's own handling. */
+		private static boolean screenKey(Screen s, int key, int mods) {
+			s.afterKeyboardAction();
+			return ForgeHooksClient.onScreenKeyPressedPre(s, key, 0, mods)
+					|| s.keyPressed(key, 0, mods)
+					|| ForgeHooksClient.onScreenKeyPressedPost(s, key, 0, mods);
+		}
+
+		private static void screenKeyUp(Screen s, int key, int mods) {
+			if (ForgeHooksClient.onScreenKeyReleasedPre(s, key, 0, mods) || s.keyReleased(key, 0, mods)) return;
+			ForgeHooksClient.onScreenKeyReleasedPost(s, key, 0, mods);
+		}
+
+		/** A mapping without a key (a mod's unbound default), or one that shares its key, gets F25 for this one press. */
+		private void pressSpare(KeyMapping mapping) {
+			InputConstants.Key spare = InputConstants.Type.KEYSYM.getOrCreate(InputConstants.KEY_F25);
+			InputConstants.Key before = mapping.getKey();
+			mapping.setKey(spare);
+			KeyMapping.resetMapping();
+			KeyMapping.click(spare);
+			mapping.setKey(before);
+			KeyMapping.resetMapping();
+			note = "mapping click " + mapping.getName() + " (spare key)";
 		}
 	}
 }

@@ -16,6 +16,8 @@ import org.slf4j.Logger;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * The tip resource packs built into this jar ({@code resourcepacks/<folder>/}), registered as required client
@@ -35,6 +37,11 @@ public final class LoadingTipPacks {
 	};
 
 	private LoadingTipPacks() {}
+
+	/** The packs' folders under resourcepacks/. */
+	static List<String> folders() {
+		return Arrays.stream(PACKS).map(p -> p[0]).toList();
+	}
 
 	@SubscribeEvent
 	public static void onAddPackFinders(AddPackFindersEvent event) {

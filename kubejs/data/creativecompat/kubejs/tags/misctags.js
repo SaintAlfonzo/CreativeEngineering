@@ -38,4 +38,22 @@ ServerEvents.tags('item', e => {
 	// Every backtank Create itself accepts as an air source (Create Goggles' five) and the goggle diving helmets count.
 	t.add(e, 'create_gravity:backtanks', '#create:pressurized_air_sources')
 	t.add(e, 'create_gravity:diving_helmets', [i.goggle_diving_helmet, i.goggle_netherite_diving_helmet])
+
+	// Dusts fill a Supplementaries jar like a fluid, 3 per layer (compat/JarMixing, mixed_jars.md); the glowing ones
+	// light the jar a little
+	if (global.has('supplementaries')) {
+		t.add(e, i.t_jar_dusts, [i.t_dusts, i.gunpowder])
+		t.add(e, i.t_jar_glowing, [i.redstone, i.glowstone, i.gunpowder])
+		t.add(e, i.t_jar_cookies, i.t_jar_dusts)
+	}
+
+	// What calms a cat a player hit by accident (cats/CatCare; cozy_cats.md 10).
+	// Cats play only with creativecompat:cat_toys (cats/CatItemPlayGoal, PET-61, row mob-and-block-tweaks #17): the jar
+	// holds wool, string, the glass bottle, earth, sticks, saplings and flowers; more items go in here. The pack's pebbles
+	// and twigs join. creativecompat:cat_ignored (empty here) takes items out again.
+	if (global.has('twigs')) t.add(e, 'creativecompat:cat_toys', [i.twigs_pebble, i.twig])
+	if (global.has('botania')) t.add(e, 'creativecompat:cat_toys', [i.pebble, i.livingwood_twig, i.dreamwood_twig])
+	if (global.has('cozys_improved_cats')) {
+		t.add(e, 'creativecompat:cat_peace', [i.wheat, i.feather, i.feather_on_a_stick, '#cozys-improved-cats:cat_food'])
+	}
 })

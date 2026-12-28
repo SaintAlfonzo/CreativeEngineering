@@ -8,12 +8,16 @@
 pace 2
 
 ## SQ-EFX-01 | effect mixins apply
+@family server/load/effects
+@feature effects
 bootreject (Mixin apply failed|InvalidInjectionException).*(CopperPoisoningEffectMixin|LivingEntityEffectRemapMixin|FruitsDelightEffectFuncMixin|CaffeinatedEffectMixin|LivingEntityUseItemIconMixin|CreateTeaPipeIconMixin|MobEffectTickContextMixin)
 bootreject (?i)removeByPotion.*(error|fail)
 bootreject Ignoring invalid wine effect entry
 bootexpect \[(CE )?potions\]
 
 ## SQ-EFX-02 | Magic Resistance I stops Poison I
+@family server/entities/effects
+@feature effects
 # perfBot bots are invulnerable (Bots.java setInvulnerable): damage reads use a NoAI pillager "qp" on Normal
 # (zombies are undead: no Poison). Pillager max health 24.
 > difficulty normal
@@ -29,6 +33,8 @@ look the two Health reads are equal (24.0f)
 > effect clear @e[tag=qp,limit=1]
 
 ## SQ-EFX-03 | Poison II at 80 %, Wither I none
+@family server/data/effects
+@feature effects
 # control first: Poison II without Magic Resistance, then with; same 6 s window
 > effect give @e[tag=qp,limit=1] minecraft:instant_damage 1 0
 > effect give @e[tag=qp,limit=1] minecraft:instant_health 1 5
@@ -54,6 +60,8 @@ look reads in pairs: control drop D (no Magic Resistance); with it, about 0.8 x 
 > effect clear @e[tag=qp,limit=1]
 
 ## SQ-EFX-04 | Dragon Horse Armor: Regeneration II, Health Boost II, Resistance II
+@family server/entities/effects
+@feature effects
 > summon minecraft:horse -46 -60 -50 {Tame:1b}
 > item replace entity @e[type=minecraft:horse,limit=1,sort=nearest] horse.armor with dragonloot:dragon_horse_armor
 sleep 10
@@ -68,6 +76,8 @@ look Ids 10, 21 and 11 at Amplifier 1b; the second Health read not lower than th
 > kill @e[type=minecraft:horse]
 
 ## SQ-EFX-05 | Agility -> Climbing, Resilience -> Knockback Resistance, Chorus -> Teleport
+@family server/data/effects
+@feature effects
 > data get entity qe Pos
 > effect give qe neapolitan:agility 30 0
 > effect give qe quark:resilience 30 0
@@ -82,6 +92,8 @@ look the second Pos differs from the first (Teleport); an "Unknown effect" for a
 > effect clear qe
 
 ## SQ-EFX-06 | Restfulness and Power Outage do nothing; no Flare
+@family server/entities/effects
+@feature effects
 > effect give qe upgrade_aquatic:restfulness 1 0
 > effect give qe alexsmobs:power_down 10 0
 > data get entity qe ActiveEffects
@@ -92,6 +104,8 @@ reject has the following entity data.*(restfulness|power_down)
 expect Test failed
 
 ## SQ-EFX-07 | Caffeinated holds Phantom Bane; time since rest untouched, reset when it ends
+@family server/data/effects
+@feature effects
 > scoreboard objectives add rest minecraft.custom:minecraft.time_since_rest
 sleep 3
 > scoreboard players get qe rest
@@ -106,6 +120,8 @@ look rest score: rises between the first two reads (not -24000), reads 0 (or a f
 > scoreboard objectives remove rest
 
 ## SQ-EFX-08 | oxidized copper armor poisons (interval 10 s, chance 1.0 in the scratch toml)
+@family server/data/effects
+@feature effects
 > effect clear qe
 > item replace entity qe armor.head with everythingcopper:copper_helmet{state:"oxidized"}
 > item replace entity qe armor.chest with everythingcopper:copper_chestplate{state:"oxidized"}
@@ -125,6 +141,8 @@ look the first read has Poison (Id 19), Duration about 200 ticks (4 + 3 x 2 s); 
 > clear qe
 
 ## SQ-EFX-09 | Copper Poisoning gives Poison I 8 s, no direct damage
+@family server/data/effects
+@feature effects
 > effect give @e[tag=qp,limit=1] minecraft:instant_health 1 5
 sleep 1
 > data get entity @e[tag=qp,limit=1] Health
@@ -137,6 +155,8 @@ look Poison Duration about 160 ticks, Amplifier 0b; Health right after the give 
 > effect clear @e[tag=qp,limit=1]
 
 ## SQ-EFX-10 | Jellie Wine: four effects at the wine's level
+@family server/data/effects
+@feature effects
 > vinery effect vinery:jellie_wine qe
 sleep 1
 > data get entity qe ActiveEffects
@@ -149,11 +169,15 @@ look a "vinery effect" syntax error = drink a Jellie Wine in the client block in
 > effect clear qe
 
 ## SQ-EFX-11 | Awkward + Crab Shell brews Knockback Resistance; cocoa beans nothing
+@family server/blocks/effects
+@feature effects
 > zq potion minecraft:awkward quark:crab_shell,minecraft:cocoa_beans
 expect quark:crab_shell -> minecraft:potion .*(?i)knockback
 expect minecraft:cocoa_beans -> nothing
 
 ## SQ-RW-28 | Dreams & Desires rose, rubber, spirit wood removed (new row, recipes_wood.md 2.6)
+@family server/blocks/tech
+@feature recipes_wood
 > zq makes create_dd:rose_planks
 > zq makes create_dd:rubber_planks
 > zq makes create_dd:spirit_planks

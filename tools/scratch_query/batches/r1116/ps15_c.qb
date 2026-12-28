@@ -3,6 +3,8 @@
 pace 1
 
 ## SQ-PS15-16b | boot without upgrade_aquatic and alexsabnormalities: Done, no unknown registry key, upgrade_aquatic in the off list
+@family server/jarsets/gameplay
+@feature melting
 shell grep -n "mod data packs on" logs/latest.log | cut -c1-300
 shell grep -nE "/ERROR\]|Unknown registry key" logs/latest.log | grep -i "upgrade_aquatic" | head -5
 shell grep -cE "/ERROR\]" logs/latest.log; true
@@ -13,11 +15,14 @@ bootreject (/ERROR\]|ERROR).*upgrade_aquatic
 look shell: no ERROR line naming upgrade_aquatic; the total ERROR count recorded for comparison with boot 1
 
 ## P3-SETUP3 | gamerules, forceload (not a row)
+@family server/setup
 > gamerule randomTickSpeed 0
 > forceload add 280 280 380 420
 sleep 2
 
 ## SQ-PS15-03c | SaltLayerVanishChance 0.05: 20 ice under a 1-layer salt layer (L1), beside a Salt Block (L2), beside a 1-layer salt layer (L3)
+@family server/blocks/gameplay
+@feature melting
 pace 0.2
 > fill 298 -61 328 362 -58 340 minecraft:grass_block replace minecraft:water
 > fill 298 -60 328 362 -58 340 minecraft:air
@@ -255,6 +260,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(salt|hearth|creativedel
 look chance 0.05: per layout ice 0 / water 20; L1 salt layers left and item drops (support loss pops the layer before the listener can roll); L2 salt_block 20 kept; L3 layers left (1.0: 0, 0.0: 20 unless washed) and drops; the L3 state read right after each melt shows the same-tick vanish
 
 ## SQ-PS15-01r | (Rare Ice insert off) salt dust click on plain ice x3: layer on top, ice kept; then random ticks
+@family server/player/gameplay
+@feature melting
 > fill 298 -61 298 320 -61 302 minecraft:grass_block
 > fill 298 -60 298 320 -55 302 minecraft:air
 > kill @e[type=minecraft:item]
@@ -278,6 +285,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(salt|hearth|creativedel
 look the click places a layer and leaves the ice; after the ticks the ice is water and the layer (no support) popped or kept: record
 
 ## SQ-PS15-07r | (Rare Ice insert off) Salt Melt on ice, packed, blue, snow block, powder snow, stone; 64 uses; dispenser on ice
+@family server/player/gameplay
+@feature melting
 > pbot spawn SM 300.5 -60 376.5 minecraft:overworld survival
 sleep 3
 > pbot inv SM clear

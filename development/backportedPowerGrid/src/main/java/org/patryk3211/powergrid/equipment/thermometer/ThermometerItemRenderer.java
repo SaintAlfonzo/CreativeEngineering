@@ -50,6 +50,9 @@ public class ThermometerItemRenderer extends CustomRenderedItemModelRenderer {
     public static void clientTick() {
         Minecraft mc = Minecraft.getInstance();
         var player = mc.player;
+        // Creative Engineering: no entry on a server without Power Grid
+        if(!ModdedBlocks.THERMOMETER.isPresent())
+            return;
         var item = ModdedBlocks.THERMOMETER.get().asItem();
         if(player != null && (player.getMainHandItem().is(item) || player.getOffhandItem().is(item))) {
             if (mc.hitResult != null && mc.hitResult.getType() == HitResult.Type.BLOCK) {

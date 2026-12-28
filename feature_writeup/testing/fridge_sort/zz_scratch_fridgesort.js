@@ -22,7 +22,14 @@ let zfsLastPos = null
 
 ServerEvents.commandRegistry(event => {
 	const { commands: Commands } = event
-	const zfsMode = mode => Commands.literal(mode).executes(ctx => zfsRun(ctx.source, mode))
+	const zfsMode = mode => Commands.literal(mode).executes(ctx => {
+		try {
+			return zfsRun(ctx.source, mode)
+		} catch (e) {
+			ctx.source.sendFailure(Text.red(`[zfridgesort] ${mode}: FAIL ${e}`))
+			return 0
+		}
+	})
 	event.register(
 		Commands.literal('zfridgesort')
 			.requires(src => src.hasPermission(2))
@@ -32,13 +39,14 @@ ServerEvents.commandRegistry(event => {
 	)
 })
 
+// Rhino keeps the first value of a const declared in a loop body, so these are var
 function zfsTotals(cont) {
 	const totals = {}
 	let over = 0
 	for (let zfsSlot = 0; zfsSlot < cont.getContainerSize(); zfsSlot++) {
-		const st = cont.getItem(zfsSlot)
+		var st = cont.getItem(zfsSlot)
 		if (st.isEmpty()) continue
-		const key = String(st.getItem())
+		var key = String(st.getItem())
 		totals[key] = (totals[key] || 0) + st.getCount()
 		if (st.getCount() > st.getMaxStackSize()) over++
 	}
@@ -60,24 +68,24 @@ function zfsSame(a, b) {
 }
 
 function zfsRun(src, mode) {
-	const level = src.getLevel()
+	var level = src.getLevel()
 	if (mode !== 'check') {
-		const ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
-		const ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
-		const BlockPos = Java.loadClass('net.minecraft.core.BlockPos')
-		const fridge = ForgeRegistries.BLOCKS.getValue(new ResourceLocation('cookingforblockheads:fridge')).defaultBlockState()
-		const bottom = new BlockPos(src.getPosition()).east(2).south(2)
+		var ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
+		var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
+		var BlockPos = Java.loadClass('net.minecraft.core.BlockPos')
+		var fridge = ForgeRegistries.BLOCKS.getValue(new ResourceLocation('cookingforblockheads:fridge')).defaultBlockState()
+		var bottom = new BlockPos(Math.floor(src.getPosition().x()) + 2, Math.floor(src.getPosition().y()), Math.floor(src.getPosition().z()) + 2)
 		level.setBlock(bottom.below(), Java.loadClass('net.minecraft.world.level.block.Blocks').STONE.defaultBlockState(), 3)
 		level.setBlock(bottom, fridge, 3)
 		level.setBlock(bottom.above(), fridge, 3)
 		zfsLastPos = bottom
-		const cont = level.getBlockEntity(bottom).getCombinedContainer()
+		var cont = level.getBlockEntity(bottom).getCombinedContainer()
 		cont.clearContent()
 		ZFS_FILL.forEach(row => cont.setItem(row[0], Item.of(row[1], row[2])))
 		src.sendSuccess(Text.yellow(`[zfridgesort] built 2-tall fridge at ${bottom.getX()} ${bottom.getY()} ${bottom.getZ()} (size ${cont.getContainerSize()})`), false)
 		if (mode === 'run') {
-			const SortingHandler = Java.loadClass('vazkii.quark.base.handler.SortingHandler')
-			const InvWrapper = Java.loadClass('net.minecraftforge.items.wrapper.InvWrapper')
+			var SortingHandler = Java.loadClass('vazkii.quark.base.handler.SortingHandler')
+			var InvWrapper = Java.loadClass('net.minecraftforge.items.wrapper.InvWrapper')
 			SortingHandler.sortInventory(new InvWrapper(cont), 0, cont.getContainerSize(), null)
 		}
 	}
@@ -85,19 +93,19 @@ function zfsRun(src, mode) {
 		src.sendFailure(Text.red('[zfridgesort] no fridge built yet'))
 		return 0
 	}
-	const be = level.getBlockEntity(zfsLastPos)
+	var be = level.getBlockEntity(zfsLastPos)
 	if (be === null) {
 		src.sendFailure(Text.red('[zfridgesort] fridge is gone'))
 		return 0
 	}
-	const now = zfsTotals(be.getCombinedContainer())
-	const want = zfsExpected()
+	var now = zfsTotals(be.getCombinedContainer())
+	var want = zfsExpected()
 	if (mode === 'fill') {
 		src.sendSuccess(Text.yellow(`[zfridgesort] filled: have=${JSON.stringify(now.totals)} oversized=${now.over} (1 expected before sorting)`), false)
 		return 1
 	}
-	const ok = zfsSame(now.totals, want) && now.over === 0
-	const line = `[zfridgesort] ${mode}: ${ok ? 'PASS' : 'FAIL'} have=${JSON.stringify(now.totals)} want=${JSON.stringify(want)} oversized=${now.over}`
+	var ok = zfsSame(now.totals, want) && now.over === 0
+	var line = `[zfridgesort] ${mode}: ${ok ? 'PASS' : 'FAIL'} have=${JSON.stringify(now.totals)} want=${JSON.stringify(want)} oversized=${now.over}`
 	console.info(line)
 	src.sendSuccess(ok ? Text.green(line) : Text.red(line), false)
 	return ok ? 1 : 0

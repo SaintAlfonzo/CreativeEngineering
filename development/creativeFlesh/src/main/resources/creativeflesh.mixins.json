@@ -32,6 +32,8 @@
 		"biomancy.BiomancyCatGiftMixin",
 		"biomancy.BiomancyButcherTradesMixin",
 		"biomancy.BiomancyHarvestingRarityMixin",
+		"biomancy.BiomancyBileNetherMixin",
+		"biomancy.BiomancyBileImmuneMixin",
 		"items.HiddenItemsTabMixin"
 	],
 	"client": [

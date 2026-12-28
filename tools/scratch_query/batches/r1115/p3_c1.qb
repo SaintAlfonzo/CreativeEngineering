@@ -7,6 +7,8 @@
 pace 1
 
 ## SQ-MELT-09 | Common + Compat: fire and lava melt as in -02 / -03; [melting] tags salt 0; no melting error or warning
+@family server/blocks/gameplay
+@feature melting
 bootexpect \[melting\] tags: \d+ meltable, \d+ slow, 0 salt
 # Forge fills a fresh config with "Incorrect key melting... corrected" WARN lines (no config/ in this set): not a fault
 bootreject (?i)(ERROR|WARN)(?!.*Incorrect key).*melting|melting.*(Exception|NoClassDefFound)

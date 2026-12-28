@@ -178,12 +178,6 @@ if (global.CD) global.CD.genPut('food_types', 'rusticdelight', {
    "calamari",
    "calamari_slice"
   ],
-  "canned_rice_roll_royale": [
-   "calamari_roll",
-   "cherry_blossom_roll",
-   "bell_pepper_roll_red",
-   "kelp_roll_slice"
-  ],
   "canned_roasted_bell_pepper": [
    "roasted_bell_pepper_green",
    "roasted_bell_pepper_red",

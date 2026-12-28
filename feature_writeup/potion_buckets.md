@@ -2,17 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=71fc87f0bbcd -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (Testing 4), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `potions/potion-buckets #1` | Testing | S C P | Potion buckets and machine-tipped arrows |
-| `potions/potion-buckets #3` | Testing | S+ P | Dispensed potion clouds have no owner |
-| `potions/potion-buckets #4` | Testing | C P | Survival bucket cooldown never applies |
-| `potions/potion-buckets #5` | Testing | S+ C P | No-effect potion buckets burst Night Vision |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Three potion buckets (`creativeengineering:potion_bucket`, `splash_potion_bucket`, `lingering_potion_bucket`): right-click a block to burst a dome of potion clouds | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3, live in 1.0.6); the dome shape was never confirmed in game |
@@ -95,8 +84,8 @@ bottle recipes but get no bucket recipes. Machine tipped arrows also skip no-eff
 ### 2.4 Tooltip
 
 Vanilla bottle style: one line per effect, "Name II (0:30)", blue for beneficial, red for harmful; "No Effects" on a
-blank bucket. No attribute lines (vanilla's "+20% Speed" appendix). Durations are the potion's, not × `effectMult`
-(F2).
+blank bucket. No attribute lines (vanilla's "+20% Speed" appendix). Durations are the applied ones: the potion's duration × the bucket's
+`effectMult` (F2; strong regeneration lingering 450 ticks × 1.2 = 0:27, as the cloud gives; owner, 2026-12-13).
 
 ### 2.5 Machine-tipped arrows
 
@@ -131,15 +120,21 @@ Lingering `create:potion` only; one recipe pair per potion.
   bottling recipe is hand-written JSON, the Spout one goes through `R.createFilling`. Vanilla's
   `crafting_special_tippedarrow` stays.
 
+- **Also:** `AreaEffectCloud.reapplicationDelay` (the re-dose interval) has no public setter, so it is not a knob.
+  `Component.withStyle` is ambiguous in this Rhino: use `.blue()`, `.red()`, `.gray()`. The dispenser handler is
+  passed by a method call (`setHandler`), where Rhino's function-to-interface coercion is reliable. IE's own
+  `immersiveengineering:potion_bucket` is in `global.removedItems`. The Spout tipping recipe matches the potion NBT
+  exactly, so a potion with extra NBT (`CustomPotionColor`) doesn't match.
+
 ## 4. Limits and decisions
 
 ### Findings (2026-10-18)
 
-- **F1.** FIXED 2026-10-19: discount kept on purpose, comment rewritten ([plan_1.0.9.md](plan_1.0.9.md)). **Machine tipping is cheaper than crafting, and the comment says otherwise. Your call.** The file header says
+- **F1.** FIXED 2026-10-19: discount kept on purpose, comment rewritten ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)). **Machine tipping is cheaper than crafting, and the comment says otherwise. Your call.** The file header says
   "SAME potion cost as the hand craft": bottler 8 arrows per 250 mB, Spout 31 mB per arrow. The code is 1 arrow per
   20 mB (bottler) and 25 mB (Spout): 36% and 20% cheaper than the grid. Either set 31 mB on both (31.25 floors to 31),
   or keep the discount and fix the comment.
-- **F2.** FIXED 2026-10-19: the tooltip shows the applied duration via `global.potionArea.scaled` ([plan_1.0.9.md](plan_1.0.9.md)). **Tooltip durations ignore `effectMult`.** A lingering bucket gives 1.2 × what its tooltip says, a splash bucket
+- **F2.** FIXED 2026-10-19: the tooltip shows the applied duration via `global.potionArea.scaled` ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)). **Tooltip durations ignore `effectMult`.** A lingering bucket gives 1.2 × what its tooltip says, a splash bucket
   1.1 ×. Scale the tooltip or add a "× 1.2" line.
 - **F3. The bottle remainder is global.** DECIDED 2026-10-29 (owner): keep it global. Added for the bucket fill recipe, but it also changes vanilla
   tipped arrows (you now get the glass bottle back) and any modded grid recipe that eats a potion. Farmer's Delight's
@@ -201,45 +196,46 @@ recipes)` with N > 0.
 
 - [ ] **PB-01 Looks:** `/give` each bucket with `{Potion:"minecraft:swiftness"}` -> light-blue liquid, bucket body
   untinted; a blank bucket's liquid is white.
-- [ ] **PB-02 Tooltip:** hover a strong regeneration lingering bucket -> "Regeneration II (0:22)" in blue (vanilla
-  bottle wording); a blank bucket -> gray "No Effects".
-- [ ] **PB-03 Burst, regular:** right-click the ground with a Swiftness potion bucket -> one small cloud grows for under
-  2 s; standing in it gives Swiftness. The bucket becomes an empty bucket.
+- [ ] **PB-02 Tooltip:** hover a strong regeneration lingering bucket -> "Regeneration II (0:27)" in blue (the potion's 0:22
+  scaled by the lingering bucket's ×1.2, owner 2026-12-13); a blank bucket -> gray "No Effects".
+- [x] **PB-03 Burst, regular:** right-click the ground with a Swiftness potion bucket -> one small cloud grows for under
+  2 s; standing in it gives Swiftness. The bucket becomes an empty bucket. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-05).*
 - [ ] **PB-04 Dome:** lingering bucket on flat ground -> four stacked rings, widest at the bottom, the top ring about 1.5
   blocks up, fading after 5 s. Record how it looks (F7).
-- [ ] **PB-05 Full-length effects:** stand in a Swiftness (3:00) lingering bucket's cloud -> about 3:36 of Swiftness
-  (3:00 × 1.2), not 0:45.
-- [ ] **PB-06 Air click does nothing:** right-click the sky -> nothing, bucket kept.
-- [ ] **PB-07 Off hand:** bucket in the off hand, right-click a block -> nothing.
-- [ ] **PB-08 Creative keeps it:** in creative the bucket isn't used up.
-- [ ] **PB-09 Cooldown:** two clicks within a second -> the second does nothing.
-- [ ] **PB-10 Dispenser:** dispenser with a poison bucket, powered -> cloud in front of it; the dispenser now holds an
-  empty bucket.
-- [ ] **PB-11 Fill by hand:** crafting grid, empty bucket + 4 Potions of Swiftness -> Swiftness Potion Bucket, 4 glass
-  bottles left in the grid. 3 Swiftness + 1 Healing -> no result.
-- [ ] **PB-12 Tier must match:** empty bucket + 4 splash Swiftness -> splash bucket, not a regular one.
-- [ ] **PB-13 Drain by hand:** Swiftness bucket + 4 glass bottles -> 4 Potions of Swiftness, empty bucket left in the
-  grid.
-- [ ] **PB-14 Spout:** 1000 mB lingering Swiftness `create:potion`, Spout over an empty bucket on a depot -> lingering
-  Swiftness bucket.
-- [ ] **PB-15 Item Drain:** that bucket into an Item Drain -> 1000 mB lingering Swiftness + empty bucket.
-- [ ] **PB-16 IE Bottling:** Bottling Machine with 1000 mB `create:potion` and an empty bucket -> potion bucket.
+- [x] **PB-05 Full-length effects:** stand in a Swiftness (3:00) lingering bucket's cloud -> about 3:36 of Swiftness
+  (3:00 × 1.2), not 0:45. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-11).*
+- [x] **PB-06 Air click does nothing:** right-click the sky -> nothing, bucket kept. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-05).*
+- [x] **PB-07 Off hand:** bucket in the off hand, right-click a block -> nothing. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-05).*
+- [x] **PB-08 Creative keeps it:** in creative the bucket isn't used up. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-05).*
+- [x] **PB-09 Cooldown:** two clicks within a second -> the second does nothing. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-05).*
+- [x] **PB-10 Dispenser:** dispenser with a poison bucket, powered -> cloud in front of it; the dispenser now holds an
+  empty bucket. *2026-12-04 scratch server PASSED (r1204, SQ-W2E-11).*
+- [x] **PB-11 Fill by hand:** crafting grid, empty bucket + 4 Potions of Swiftness -> Swiftness Potion Bucket, 4 glass
+  bottles left in the grid. 3 Swiftness + 1 Healing -> no result. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-05).*
+- [x] **PB-12 Tier must match:** empty bucket + 4 splash Swiftness -> splash bucket, not a regular one. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-05).*
+- [x] **PB-13 Drain by hand:** Swiftness bucket + 4 glass bottles -> 4 Potions of Swiftness, empty bucket left in the
+  grid. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-05).*
+- [x] **PB-14 Spout:** 1000 mB lingering Swiftness `create:potion`, Spout over an empty bucket on a depot -> lingering
+  Swiftness bucket. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-05).*
+- [x] **PB-15 Item Drain:** that bucket into an Item Drain -> 1000 mB lingering Swiftness + empty bucket. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-05).*
+- [x] **PB-16 IE Bottling:** Bottling Machine with 1000 mB `create:potion` and an empty bucket -> potion bucket. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-05).*
 - [ ] **PB-17 Bottle remainder:** vanilla tipped arrow craft (8 arrows + lingering potion) -> 8 tipped arrows and a glass
   bottle stays in the grid.
-- [ ] **PB-18 Bottler tipping:** Bottling Machine with lingering Poison `create:potion` and arrows -> Arrows of Poison, 20
-  mB each.
-- [ ] **PB-19 Spout tipping:** Spout with lingering Poison over arrows -> one tipped arrow per 25 mB.
-- [ ] **PB-20 JEI:** look up Arrow of Poison -> crafting, Bottling Machine and Spout recipes; look up the potion bucket ->
-  crafting, Spout, Bottling Machine; U on it -> drain and Item Drain.
+- [x] **PB-18 Bottler tipping:** Bottling Machine with lingering Poison `create:potion` and arrows -> Arrows of Poison, 20
+  mB each. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-05).*
+- [x] **PB-19 Spout tipping:** Spout with lingering Poison over arrows -> one tipped arrow per 25 mB. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-05).*
+- [ ] **PB-20 JEI:** look up Arrow of Poison -> one Tipped Arrows page: by hand, Spout, Bottling Machine; look up the
+  Potion Bucket of Swiftness -> one Potion Buckets page: fill and drain by hand, Spout, Item Drain, Bottling Machine (U on
+  it shows the same page).
 - [ ] **PB-21 No noise:** JEI: Arrow of Awkward and Water Potion Bucket have no recipe; Swiftness bucket recipes are
   still there; the `potion bottling done (N recipes)` log count drops.
 - [ ] **PB-22 No-effect bucket:** `/give @s creativeengineering:potion_bucket{Potion:"minecraft:awkward"}`, right-click
   a block: nothing happens, bucket kept. A bucket with no NBT still bursts Night Vision.
 - [ ] **PB-23 Survival cooldown:** survival, two Swiftness buckets in the hotbar, burst one and switch to the other
   within a second: the second is on cooldown (white sweep on the slot).
-- [ ] **PB-24 Dispenser owner:** place a new dispenser, load a Harming potion bucket (II), power it with a pig in front
+- [x] **PB-24 Dispenser owner:** place a new dispenser, load a Harming potion bucket (II), power it with a pig in front
   (not undead: Harming heals them): the pig dies and drops XP, and `/scoreboard objectives add k minecraft.killed:minecraft.pig`
-  then a second kill shows 1 for you. An old dispenser, or the placer logged out: no XP, no credit.
+  then a second kill shows 1 for you. An old dispenser, or the placer logged out: no XP, no credit. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-05).*
 
 ## 8. History
 
@@ -247,7 +243,7 @@ recipes)` with N > 0.
   recipes; bottle remainder fixed to `setCraftingRemainder` 2026-09-12.
 - By 2026-09-27 (initial git commit): all of the above plus machine-tipped arrows; shipped with 1.0.3.
 - 2026-10-18: this writeup; findings F1 to F7; tests PB-01 to PB-20. No code changed.
-- 2026-10-19: F1 (comment now states the machine discount as intended: grid 31.25, Spout 25, Bottler 20 mB an arrow) and F2 (tooltip durations x `effectMult`) fixed for 1.0.9 ([plan_1.0.9.md](plan_1.0.9.md)). Not run in game.
+- 2026-10-19: F1 (comment now states the machine discount as intended: grid 31.25, Spout 25, Bottler 20 mB an arrow) and F2 (tooltip durations x `effectMult`) fixed for 1.0.9 ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)). Not run in game.
 - 2026-10-23: survival cooldown fixed (`potions/potion-buckets #4`); no-effect potion buckets no longer burst Night
   Vision and are kept, and no bucket / tipped arrow recipes are made for no-effect potions (`#5`, F5). Tests PB-21 to
   PB-23. Dispensed no-effect buckets are still emptied (the dispenser path ignores the empty result). Not run in game.

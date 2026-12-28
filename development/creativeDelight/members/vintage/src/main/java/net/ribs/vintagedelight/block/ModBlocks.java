@@ -30,6 +30,7 @@ import net.ribs.vintagedelight.block.custom.GoldenEggBlock;
 import net.ribs.vintagedelight.block.custom.LushGrassBlock;
 import net.ribs.vintagedelight.block.custom.MagicVineBlock;
 import net.ribs.vintagedelight.block.custom.MasonJarBlock;
+import net.ribs.vintagedelight.block.custom.MixedMasonJarBlock;
 import net.ribs.vintagedelight.block.custom.OatBlock;
 import net.ribs.vintagedelight.block.custom.PeanutBlock;
 import net.ribs.vintagedelight.block.custom.PizzaBlock;
@@ -113,6 +114,10 @@ public class ModBlocks {
     public static final RegistryObject<Block> CHERRY_JAM_JAR = BLOCKS.register("cherry_jam_jar", () -> jar(ModItems.CHERRY_JAM_JAR));
     public static final RegistryObject<Block> SALMONBERRY_JAM_JAR = BLOCKS.register("salmonberry_jam_jar", () -> jar(ModItems.SALMONBERRY_JAM_JAR));
     public static final RegistryObject<Block> RASPBERRY_JAM_JAR = BLOCKS.register("raspberry_jam_jar", () -> jar(ModItems.RASPBERRY_JAM_JAR));
+
+    // Pack addition (TODO items/jars #14): 2 to 4 jars of different kinds; no item
+    public static final RegistryObject<Block> MIXED_MASON_JARS = BLOCKS.register("mixed_mason_jars",
+        () -> new MixedMasonJarBlock(Properties.copy(Blocks.GLASS).strength(0.3F).sound(SoundType.GLASS)));
 
     public static final RegistryObject<Block> CHEESE_WHEEL = BLOCKS.register("cheese_wheel", () -> new PieBlock(Properties.copy(Blocks.CAKE), ModItems.CHEESE_SLICE));
 

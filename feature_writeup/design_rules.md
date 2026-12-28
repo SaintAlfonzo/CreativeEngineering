@@ -9,10 +9,6 @@ section 9 lists every violation found (ids `V-NN`, for later fixes), and section
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=82c9ec667fb6 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 1 Complete.
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Collection of existing rules (sections 2 to 6) | Collected 2026-11-13: 63 rules and 7 formatting observations (section 11 lists the sources) |
@@ -103,7 +99,7 @@ section 9 lists every violation found (ids `V-NN`, for later fixes), and section
 | DR-W4 | Scratch queue rows are a table `ID / Group / Commands / Pass / If it fails` (`@@table`), or `ID / World / Commands / Pass / If it fails` (`@@table world`) when the rows need a particular world, ids `SQ-<feature>-NN` (server) and `CQ-<feature>-NN` (client), in a dated section at the end of the queue. The queue's top keeps the 5 newest dated banner lines; older ones move to the run doc of their date (G7). | Hard | skill `scratch-test` part A |
 | DR-W5 | Any change to a feature updates its writeup in the same session: values, file map, tests and a dated History line. | Hard | CLAUDE.md "Done means"; README.md |
 | DR-W6 | Feature state (built, deployed, tested, versions) lives in the repo docs: README.md index, TODO.md, `plan_*.md`, deploy.md. Memory holds only rules, gotchas and mechanics. | Hard | CLAUDE.md; memory `memory-vs-docs-policy` |
-| DR-W7 | TODO.md: categories with `##` feature families; row id `family/sub #n` never changes; columns Id / Change / Status / Tests / Work / Details / Decisions / Writeup (Tests added after the memory note was written); order by status (Bug, Planned, Pinned, In Progress, Testing, Complete), then Id; Complete rows move to the archive table. Cite rows as "[TODO](todo/TODO.md) `family/sub #n`". | Memory | note [todo-layout](agent_notes/todo-layout.md) (TODO.md header gives part of it) |
+| DR-W7 | TODO.md: categories with `##` feature families; row id `family/sub #n` never changes; columns Id / Change / Status / Tests / Work / Details / Decisions / Writeup (Tests added after the memory note was written); order by status (Bug, Planned, Pinned, In Progress, Testing, Complete), then Id; Complete rows move to the archive table. Cite rows as "[TODO](todo/todo.csv) `family/sub #n`". | Memory | note [todo-layout](agent_notes/todo-layout.md) (TODO.md header gives part of it) |
 | DR-W8 | New ideas go in `todo/scratchpad.md` first; "translate the scratchpad" turns each note into a TODO row. | Hard | README.md intro; note [todo-layout](agent_notes/todo-layout.md) |
 | DR-W9 | Links inside docs are relative markdown links (`../kubejs/...`). In chat, files and images are clickable workspace links, never bare paths; images are copied into the repo as one small combined sheet. | Memory | memory `links-not-filepaths` |
 | DR-W10 | "Visualize" means markdown tables in the writeup. Never publish claude.ai artifacts. | Hard | CLAUDE.md; memory `no-published-artifacts` |
@@ -125,7 +121,7 @@ section 9 lists every violation found (ids `V-NN`, for later fixes), and section
 | DR-C3 | Dict entry form, one per line: `i.key = 'ns:path';`, `i.key = '#ns:path';` (tag), `i.key = i.other;` (alias). Key forms: `<form>_<metal>` for material chains (`plate_steel`), bare mod path for machines, `cr_` for colliding Create utilities, `<ns>_<path>` for addon collisions. | Memory | memory `item-dict-mechanics` |
 | DR-C4 | One solution per job: no second system beside an existing framework (compost, loot, item merges, food values, `NCH.cfg`, armor and tool effects). | Hard | pack_hygiene.md 1 (group G) |
 | DR-C5 | No version gates or fallbacks between in-tree pieces that always ship together. | Hard | pack_hygiene.md (group A) |
-| DR-C6 | Food code goes in Creative Delight's trees, one folder per mod; brewing, alcohol and the Winemaker in Creative Brewing; effects and potions in Common; gear rows in Equipment; time and seasons in Creative Calendar. | Memory | memory `creative-delight-routing`; creative_delight.md 956 |
+| DR-C6 | Food code goes in Creative Delight's trees, one folder per mod; brewing, alcohol and the Winemaker in Creative Brewing; effects and potions in Common; gear rows in Equipment; time and seasons in Creative Atmosphere. | Memory | memory `creative-delight-routing`; creative_delight.md 956 |
 | DR-C7 | Dependencies point down: Common depends on nothing of ours; content jars depend on Common. One owner per file; mixed files are split by row. Exception (owner, 2026-11-22): Raspberry Pie ships standalone with no Common dependency. | Hard | creative_split.md 3, rules 2 and 7 |
 | DR-C8 | Jar scripts follow the Creative Delight and Creative Brewing layout. Each jar script pack has its own scope; only `global` crosses. | Hard | creative_split.md rules 5 and 9 |
 
@@ -191,18 +187,18 @@ The agenda for making these rules hard. Each item names the rule ids it would se
 
 - **G1 Spelling** (closed 2026-11-16: DR-L7). The docs mixed British and American spelling: `colour` 608 times, `color` 84 (mostly in code
   names); "capitalization" 2, "capitalization" 5. Pick one for prose (code identifiers follow the language or API).
-  **Decided 2026-11-16** ([plan_rules_fixes.md](plan_rules_fixes.md) D20: American; code identifiers follow their API).
+  **Decided 2026-11-16** ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) D20: American; code identifiers follow their API).
 - **G2 Code formatting** (closed 2026-11-16: DR-C21 to DR-C24). Indent per language, tabs or spaces, line length, brace style, and
   whether to add an `.editorconfig` (editors apply it with no build change) or a formatter (Spotless rewrites files
   and would need a one-time reformat commit).
-  **Decided 2026-11-16** ([plan_rules_fixes.md](plan_rules_fixes.md) D7: tabs as indent in every own source file, Python included; no trailing whitespace; `.editorconfig`; line length and braces free).
+  **Decided 2026-11-16** ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) D7: tabs as indent in every own source file, Python included; no trailing whitespace; `.editorconfig`; line length and braces free).
 - **G3 Comments** (closed 2026-11-16: DR-C26). When a comment or doc comment is required, what it may say (no history or status in
   code comments?), and file headers (license line or none).
-  **Decided 2026-11-16** ([plan_rules_fixes.md](plan_rules_fixes.md) D8: comments say what the code does now (DR-C26); history goes to the writeup; no file header rule).
+  **Decided 2026-11-16** ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) D8: comments say what the code does now (DR-C26); history goes to the writeup; no file header rule).
 - **G4 Commit messages** (DR-C27). Format and length, or leave free.
 - **G5 Decision citations** (DR-L5). "owner" (279 uses) or "user" (43, older): settle on one word and the form
   "(owner, YYYY-MM-DD)".
-  **Decided 2026-11-16** ([plan_rules_fixes.md](plan_rules_fixes.md) D9: "owner", form "(owner, YYYY-MM-DD)").
+  **Decided 2026-11-16** ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) D9: "owner", form "(owner, YYYY-MM-DD)").
 - **G6 Writeup prose.** Only the changelog has written prose rules (DR-P4). Should writeups follow the same
   terse, facts-only style, and who is "you" (README.md and tooltips.md address the owner as "you")?
 - **G7 Writeup size.** Some writeups have grown very large (creative_delight.md is 2,124 lines). Set a size at which
@@ -221,14 +217,14 @@ Conflicts the 2026-11-14 audit found between a written rule and what the files d
 - **G11 License string** (closed 2026-11-16: DR-C19). The rule says `license="GNU GPL3"`; all 44 jars use `GPL-3.0-only` (SPDX), with
   an "upstream; overlay" form for repacks. Likely fix: change the rule text. Also settle NOTICE file names
   (`NOTICE-upstream-<licence>.txt` for donors, `NOTICE-thirdparty.txt` for libraries).
-  **Decided 2026-11-16** ([plan_rules_fixes.md](plan_rules_fixes.md) D1: `GPL-3.0-only`; NOTICE form `NOTICE-<scope>-<licence>.txt` (plan section 8)).
+  **Decided 2026-11-16** ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) D1: `GPL-3.0-only`; NOTICE form `NOTICE-<scope>-<licence>.txt` (plan section 8)).
 - **G12 Old value in changelog bullets** (closed 2026-11-16: DR-P4). The rule says "(was 2)"; every file since 1.1.03 uses `[2]` (335
   uses), and unreleased.md mixes both.
-  **Decided 2026-11-16** ([plan_rules_fixes.md](plan_rules_fixes.md) D10: brackets `[2]`; DR-P4 text to change).
+  **Decided 2026-11-16** ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) D10: brackets `[2]`; DR-P4 text to change).
 - **G13 Test form** (DR-W3). The README wants ticked checkbox lines; the integration-report skill asks for
   `| ID | Test | Pass |` tables (27 files). Tables cannot be ticked. Also: one form for a retired id, and whether a
   result note may sit between the bold name and the colon (117 lines do this).
-  **Decided 2026-11-16** ([plan_rules_fixes.md](plan_rules_fixes.md) D12: checkbox lines, colon inside the bold, notes after the colon; the integration-report table converts).
+  **Decided 2026-11-16** ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) D12: checkbox lines, colon inside the bold, notes after the colon; the integration-report table converts).
 - **G14 Status words for docs that are not builds** (DR-L2). 52 index rows say reference, audit, plan, research,
   archived and so on; scratch runs write PASS / FAIL / INCONCLUSIVE; findings tables write FIXED / OPEN / DONE.
   Extend the legend or replace them. This file used DONE until 2026-11-14.
@@ -236,18 +232,18 @@ Conflicts the 2026-11-14 audit found between a written rule and what the files d
   bag id remap move our own data, not another version's. Exempt them, or set a release to remove them.
 - **G16 Recipe-book unlocks** (closed 2026-11-16: DR-C14). The Oven calls `awardRecipes` like the furnace and Farmer's Delight. Exempt
   recipe-book parity, or drop it.
-  **Decided 2026-11-16** ([plan_rules_fixes.md](plan_rules_fixes.md) D23: no recipe unlocks of any kind; the Oven, Keg and Copper Pot stop awarding, and a Common mixin blocks the rest).
+  **Decided 2026-11-16** ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) D23: no recipe unlocks of any kind; the Oven, Keg and Copper Pot stop awarding, and a Common mixin blocks the rest).
 - **G17 JEI and WTHIT in player text** (DR-L3). Players know these mods by the abbreviation (75 and 25 uses in
   deployed changelogs). Exempt them, or spell them out.
 - **G18 Writeup layout variants** (DR-W2, DR-W5). 35 writeups add sections after History; integration reports, jar
   upgrades, plans and audits use their own layouts. Name the allowed layouts, say whether appendix sections may
   follow History, and fix the History order (oldest first, appended: 87 files; 11 newest first; 21 mixed).
 - **G19 Arrows** (closed 2026-11-16: DR-L7, DR-W3) in test lines: `->` (441) and `→` (895) are mixed, often in one file. Pick one.
-  **Decided 2026-11-16** ([plan_rules_fixes.md](plan_rules_fixes.md) D21: `->`).
+  **Decided 2026-11-16** ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) D21: `->`).
 - **G20 Upstream-id exceptions** (DR-C10, DR-C9). `baby_mobs` and `more_mooblooms` (mod id, package, mixin json,
   config name), the `vinery_backport` lang namespace, Golden Food's `minecraft:` overrides and CE's
   `jrftl:prepared_flesh` are deliberate. List them as named exceptions, or rename what is not saved data.
-  **Decided 2026-11-16** ([plan_rules_fixes.md](plan_rules_fixes.md) D11: Baby Mobs and More Mooblooms are ours and are renamed; exceptions are `jrftl:prepared_flesh` and Golden Food's `minecraft:` overrides).
+  **Decided 2026-11-16** ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) D11: Baby Mobs and More Mooblooms are ours and are renamed; exceptions are `jrftl:prepared_flesh` and Golden Food's `minecraft:` overrides).
 
 ## 8. Compliance by rule (audit 2026-11-14)
 
@@ -324,7 +320,7 @@ gap in section 7 say so. Deployed changelog files are frozen: their breaks are r
 | V-04 | DR-C5 | `creativedelight/salt/SaltBlockTicks.java:64`, `compat/jei/SeasoningJEI.java:107`, `compat/DisplayDelightDishes.java:48`, `compat/jei/FeastPlatingJEI.java:36`, `food/PlacedFoodSol.java:117` | `ModList.isLoaded` on members that are always bundled in CD (Farmer's Delight is even mandatory) | Delete the checks and the dead branches | med | 2026-11-17 Built, untested for Creative Delight (CDConfig.member / CDConfig.on; Farmer's Delight checks deleted; SQ-RFX-12); Brewing's Java checks are all third-party mods (no change) |
 | V-05 | DR-C5 | `creativeDelight/members/barbeques/.../compat/PackSeasonings.java:47-61, 150-160` | Reflection with a "without Creative Delight" fallback its own javadoc calls impossible | Compile against CD (`compileOnly`) or fail loudly | low | 2026-11-17 Built, untested (Barbeques compiles against Creative Delight; SQ-RFX-15) |
 | V-06 | DR-C12, DR-C4 | `development/exposureBackport/src/extras/java/com/SaintAlfonzo/exposureextras/ExposureExtras.java:65-79` | Hand-written `MissingMappingsEvent` remap beside the jar's own swap list (pack_hygiene 11) | Move the ids into `owner_namespace.json` `replaces`; delete the handler (G15) | med | 2026-11-17 Built, untested: hand `MissingMappingsEvent` deleted; `creativeengineering:<tier>_camera_bag` are `replaces` entries in Exposure's swap list (SQ-EX-01, SQ-RFX-27) |
-| V-07 | DR-C4 | `development/creativeCalendar/.../CalendarConfigMigration.java` (171 lines) | Own config migrator beside Common's `swap.ConfigRename` | Use `ConfigRename.carrySections` | low | 2026-11-17 Built, untested: `CalendarConfigMigration` deleted; `ConfigRename.carrySections` for `[seasons]`, `[crop_seasons]`, `[time]`, `[perf]`, `[wthit]` (SQ-CAL-09) |
+| V-07 | DR-C4 | `development/creativeAtmosphere/.../CalendarConfigMigration.java` (171 lines) | Own config migrator beside Common's `swap.ConfigRename` | Use `ConfigRename.carrySections` | low | 2026-11-17 Built, untested: `CalendarConfigMigration` deleted; `ConfigRename.carrySections` for `[seasons]`, `[crop_seasons]`, `[time]`, `[perf]`, `[wthit]` (SQ-CAL-09) |
 | V-08 | DR-P15 | 8 member trees ship `data/forge/loot_modifiers/global_loot_modifiers.json` (exposureBackport x2, brewin, hearth, vintage, veggies, ends, rustic) | Forge may read only the first jar's copy, so other members' loot modifiers may not load | Check in game (loot probe or `/forge` count); if confirmed, merge or give each a unique list. Queue a scratch row | med | 2026-11-17 Built, untested: GlmMerge in Creative Loot; every member list moved to a `data/<ns>/glm_entries.json` fragment (9 fragments, 56 entries; Ends' upstream list left out by `replaced_resources`, Rustic's bake and the Brewin', Veggies and Vintage port scripts write fragments); Delight and Brewing gate by member switch; lint `design_rules_audit.py glm` (SQ-LOOT-02, SQ-RFX-16 to -18) |
 | V-09 | DR-P15 | `development/creativeEngineering/src/main/resources/assets/creativeengineering/lang/.en_us.json` | Stray hidden lang copy ships in the jar | Delete it | low | 2026-11-17 Built, untested (`.en_us.json` deleted; names in the Engineering lang and registrations, CQ-RFX-01) |
 | V-10 | DR-C9, DR-C11 | `"[creativeengineering]"` log tags in `creativedelight/compat/DisplayDelightDishes.java:62,71`, `DisplayDelightDishBlocks.java:57`; logger names in `creativeCompat/.../ItemBurnTransform.java:42`, `creativeDevtools/.../StructureCatalogue.java:73`, `MassPlacer.java:95`; ticket `creativeengineering_locate` in `creativeWorldgen/.../LocateLoads.java:51` | Runtime names point at the wrong jar (not saved data) | Use each jar's mod id; add the pattern to `id_owner_lint.py` | low | 2026-11-17 Built, untested for the Display Delight sites (P3b) and the rest (P3a) |
@@ -333,7 +329,7 @@ gap in section 7 say so. Deployed changelog files are frozen: their breaks are r
 | V-13 | DR-C19 | NOTICE names: `NOTICE-upstream-MIT.txt` (19), `NOTICE-thirdparty.txt`, `NOTICE-vinery-upstream.txt`, `NOTICE-upstream.txt`, `NOTICE`, `NOTICE-commonmark.txt`, `NOTICE-upstream-MIT-enders.txt`; `development/backportedPowerGrid/LICENSE` holds Apache 2.0 | No single naming form; Power Grid's `LICENSE` is the upstream license | G11: settle names; rename Power Grid's file to `NOTICE-upstream-Apache.txt` | low | Fixed 2026-11-17 (NOTICE renames, audit check) |
 | V-14 | DR-C15 | `development/creativeDelight/members/miners` (34 files in `com.sammy.minersdelight`) | ARR rewrite keeps the upstream package, unlike the other ARR rewrites | Repackage to `com.SaintAlfonzo.creativedelight.miners`, or record the reason in miners_delight.md | low | Not applicable: upstream-license member (owner, 2026-11-17). Miner's is an ARR donor-jar member like golden, roll, largemeals and oceanic: our own code, no NOTICE file, the same lint scope; its package stays `com.sammy.minersdelight` because Create Central Kitchen 1.3.11.c has three mixins that target its class names (miners_delight.md D1) |
 | V-15 | DR-C14 | `creativedelight/oven/OvenBlockEntity.java:365-368` | `awardRecipes` unlocks recipe-book entries | G16 | low | 2026-11-17 Built, untested: Common mixin (P2), Oven and Copper Pot award calls gone, XP pop kept (SQ-AV-02, -03); Keg the same (SQ-AV-04) |
-| V-16 | DR-C7 | `development/creativeDelight/build.gradle:52` (`compileOnly project(':backportedBrewin')`, coaster mixin); `creativeCalendar/.../VineryGrassSlabSeasonMixin.java`, `VintageLushGrassSeasonMixin.java` | Sideways edges (gated, so rule 2 allows them) | Record in creative_split.md, or move each patch into the target jar | low | 2026-11-17 Built, untested: Vintage lush grass and the Vinery grass slab call GrassSeasonHook directly (both Calendar mixins deleted; SQ-PST-10c, -09c); the Vinery port registers with Calendar's DateMoves (reflection deleted; SQ-RFX-24); the coaster offset is in the Brewin' renderer (mixin and compileOnly deleted; CQ-RFX-04). Kept edges in creative_split.md |
+| V-16 | DR-C7 | `development/creativeDelight/build.gradle:52` (`compileOnly project(':backportedBrewin')`, coaster mixin); `creativeAtmosphere/.../VineryGrassSlabSeasonMixin.java`, `VintageLushGrassSeasonMixin.java` | Sideways edges (gated, so rule 2 allows them) | Record in creative_split.md, or move each patch into the target jar | low | 2026-11-17 Built, untested: Vintage lush grass and the Vinery grass slab call GrassSeasonHook directly (both Calendar mixins deleted; SQ-PST-10c, -09c); the Vinery port registers with Calendar's DateMoves (reflection deleted; SQ-RFX-24); the coaster offset is in the Brewin' renderer (mixin and compileOnly deleted; CQ-RFX-04). Kept edges in creative_split.md |
 | V-17 | DR-W16 | `mod_sides.md` | No row for `mods/debugify-1.1.0-forge-1.19.2.jar`, `mods/creativeLabels-1.0.1.jar`, `mods/backportedPowerGrid-0.6.2-ce-19.2-17.jar` | Add the rows. Note: Power Grid is in `mods/` though the port plan keeps gate jars in `jar_archive/pwg_gate/`; check that is intended | med | Fixed 2026-11-17 (Labels row, build_deploy skips Power Grid, audit covers client_mods/) |
 | V-18 | DR-L2, G3 | `patcherMod` 143 times in 70 own Java files and 8 mods.toml files (for example `creativeDevtools/.../mods.toml:25` "becomes creativecommon at the Q1 swap") | Stale name and future-tense plan status in comments | Replace with "Creative Common"; drop the plan wording | low | Built, untested 2026-11-17: `tools/rename_patchermod.py` (plan section 13), hits left as written in [patchermod_left.csv](patchermod_left.csv); SQ-RFX-28 |
 | V-19 | G3 | 261 dated history lines in 120 own Java files (for example `CreativeCommon.java:172`) | History in code comments (no rule yet) | Decide in G3 | low | Fixed 2026-11-17: 919 dated comment sentences in 586 code files moved to 37 writeup Histories by `tools/history_extract.py` (DR-C26); rules kept undated, listed in [history_extract_review.md](history_extract_review.md); lint `comment_dates` in check_all |
@@ -363,7 +359,7 @@ gap in section 7 say so. Deployed changelog files are frozen: their breaks are r
 | V-38 | DR-C4 | `rusticdelight/crop_drops.js:80`, `creativedelight/soil_yield.js:134`; raw `LootJS.modifiers` in 5 CD loot scripts | Own loot rewrites beside Worldgen's pre-roll engine; no `global.LOOT` id check | Route through `global.CWG.lootRules` / `global.LOOT` | low | 2026-11-17 Built, untested: Creative Loot's drops engine gained swapDrop, onlyDrop, rewrite, afterTables and the silkTouch, state, holding, notHolding, killedByPlayer options; the five CD loot.js files, crop_drops.js and soil_yield.js declare rules only (SQ-RFX-21 to -23). Left: `_core/item_merges.js` (Common's item-merge runner, not a loot rule) |
 | V-39 | DR-C4 | `kubejs/assets/creativedelight/kubejs/_qol/placeable_tooltip.js:30-44`; `creativeequipment/func/tune_armor.js:57-60`, `func/tune_tools.js:59-62` | Copies of `global.tooltips.removeTooltipKey` and of the tuner half (pack_hygiene 33, 34) | Use the shared ones; factor out | low | 2026-11-17 Built, untested: Equipment (P3a); placeable_tooltip.js through global.tooltips.stripTooltipKeys (P3b, CQ-RFX-03) |
 | V-40 | DR-C8 | `kubejs/data/creativedevtools/kubejs/create/metal_test_recipes.js:20`, `wood_test_recipes.js:22` | Two top-level `function buildGrid` in one scope; the later replaces the first | One copy, or IIFE each file | low | 2026-11-17 Built, untested (Devtools _lib/build_grid.js) |
-| V-41 | DR-C7 | `kubejs/server_scripts/tags/blocktags.js:598-606` (`creativecompat:` tags), `tags/feature_port_tags.js:9` (`creativeequipment:`), `tags/wthittags.js:13-14` (`creativecommon:`) | The pack folder fills tags a jar's Java reads | Move each to its jar's script pack | low | 2026-11-17 Built, untested (SQ-RFX-03); `jei_order_tags.js` moved to Compat's pack (P3c). Left: `creativecompat:physics/floats` in `animal_tags.js`, computed before that script removes the wild plants from the flower tags (an ordering dependency; owner) |
+| V-41 | DR-C7 | `kubejs/server_scripts/tags/blocktags.js:598-606` (`creativecompat:` tags), `tags/feature_port_tags.js:9` (`creativeequipment:`), `tags/wthittags.js:13-14` (`creativecommon:`) | The pack folder fills tags a jar's Java reads | Move each to its jar's script pack | low | 2026-11-17 Built, untested (SQ-RFX-03); `jei_order_tags.js` moved to Compat's pack (P3c). Left: `creativeatmosphere:physics/floats` in `animal_tags.js`, computed before that script removes the wild plants from the flower tags (an ordering dependency; owner) |
 | V-42 | DR-C17 | `kubejs/data/creativedevtools/kubejs/dump/dump_food.js:220`, `dump/dump_recipes.js:39,97` | `recipe.getType()` in a loop over all recipes (guarded) | Serializer key, as `dump_crafting_audit.js` does | low | 2026-11-17 Built, untested (serializer key; SQ-RFX-02 dump) |
 | V-43 | DR-P12 | 50 lines in 21 files (for example `kubejs/assets/creativedelight/kubejs/ends_delight/tooltips.js:9-15`, `supplementaries/client.js:7-11`, `kubejs/client_scripts/tooltips.js:337-339`, `creativebrewing/potion_buckets.js:54,70`); raw `§7`/`§a` in `creativecommon/effects/armor_effects.js:141-144`, `tool_effects.js:72-77` | Tooltip colors outside the `col.*` legend | `global.tooltips.col.<role>` | med | 2026-11-17 Built, untested outside Brewing (P3a, P3b Delight: CQ-RFX-03) |
 | V-44 | DR-P12 | `kubejs/client_scripts/tooltips.js` (159 `col.dark_gray`, Material Information), `creativebrewing/vinery/tooltips.js:38` (`col.lpurple`) | Colors picked by look; the legend has no role for data lines | Add a role key (for example `col.data`) | low | 2026-11-17 Built, untested (P3a, P3b Delight: CQ-RFX-03; Brewing's chorus wine line `col.strange`, P3c) |
@@ -474,7 +470,7 @@ each area's numbering. Counts are from 2026-11-14.
 - [creative_split.md](creative_split.md) 3 (rules 1 to 11)
 - [pack_hygiene.md](pack_hygiene.md) 1 (rules checked, groups A to K)
 - [advancements.md](advancements.md); [creative_brewing.md](creative_brewing.md) 2; [creative_delight.md](creative_delight.md) 9, 29
-- [todo/TODO.md](todo/TODO.md) header; [testing/scratch_queue.md](testing/scratch_queue.md) header
+- [todo/TODO.md](todo/todo.csv) header; `scratch_queue.md` (removed 2026-12-01) header
 - Skills: `.claude/skills/` `integration-report`, `port`, `release`, `scratch-test` (and its gotchas.md), `add-mod`
 - Tools: `tools/changelog_lint.py`, `tools/name_audit.py`, `tools/id_owner_lint.py`, `tools/texture_provenance.py`
 - Claude memory (feedback entries): no-emojis-in-files, feature-writeup-pattern, todo-layout, links-not-filepaths,
@@ -491,7 +487,7 @@ each area's numbering. Counts are from 2026-11-14.
 - 2026-11-14: compliance audit of the whole repo. Sections 8 (result per rule), 9 (violations V-01 to V-62, all
   Open) and 10 (proposed rules from unwritten conventions) added; gaps G11 to G20 added; DR-W7 columns and DR-C19
   corrected to match the files; `tools/design_rules_audit.py` added (report only).
-- 2026-11-16: G2, G3, G5, G11, G12, G13 and G20 decided in [plan_rules_fixes.md](plan_rules_fixes.md) section 0; DR-W3
+- 2026-11-16: G2, G3, G5, G11, G12, G13 and G20 decided in [plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) section 0; DR-W3
   points to the new [testing/test_prefix_index.md](testing/test_prefix_index.md).
 - 2026-11-16: G1 (American spelling) and G19 (`->`) decided, plan D20, D21.
 - 2026-11-16: G16 decided (recipe unlocks removed entirely, plan D23); every V-id scheduled in plan_rules_fixes.md.

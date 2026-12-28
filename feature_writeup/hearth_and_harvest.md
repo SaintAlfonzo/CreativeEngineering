@@ -12,22 +12,6 @@ Scope rule: integration adds no recipe or mechanic that is not in the mod or def
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=7c57bf047385 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 9 open TODO rows (Planned 4, Testing 5), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `blocks/new #22` | Planned | S P T | Manure buildup system |
-| `gameplay/misc #17` | Planned | S C P | Feather fluff |
-| `gameplay/misc #18` | Planned | C P | Dreamcatcher: tooltip, placeable, sleep rewards |
-| `ui/names #11` | Planned | S C P | Wardrobe backpacks: rename, no slots tooltip, no storage |
-| `blocks/new #21` | Testing | S P | Pitchfork: Pinned rules (3 s on players; bosses, flying and swimming mobs exempt) |
-| `farming/crops #8` | Testing | S+ C P | Watering can |
-| `farming/crops #32` | Testing | S+ C P | Create spout gun wets farmland |
-| `largecontent/mod-additions #10` | Testing | none | Examine Hearth and Harvest in full |
-| `locate #6` | Testing | S+ P T | Corn maze cannot be located within the 120 s search deadline |
-<!-- generated:status_index end open_work -->
-
 | Part | Where | Status |
 |---|---|---|
 | Overlap, same item in an installed mod | 2.1 | 104 ids on 2026-10-30; 2026-11-06 refresh: 57 of 95 rows unchanged, 38 changed (mostly closed by an owner decision), 4 wrong ids fixed |
@@ -155,15 +139,15 @@ Searched: `item_dict.js`, `items_by_mod/*.json`, `display_names.json`, in-tree l
 
 | H&H item | Overlaps with | Decision |
 |---|---|---|
-| Crow Spawn Egg (Crow entity) | `alexsmobs:crow` (entity; spawns in `flying_birds`) | **Drop the entity (D2, owner 2026-11-05)**; its mechanics go onto AM's crow (3.2). Not built **Reversed (owner, 2026-11-06, N20): add H&H's crow entity to compare with AM's crow** (D2 mechanics-only route on hold). The comparison decides which crow carries the tame / shoulder / fetch / steal mechanics; [plan_hearth_crow_salt.md](plan_hearth_crow_salt.md) needs a revision once decided. **Settled 2026-11-10 (owner, D-2 of [plan_hearth_crow_swap.md](plan_hearth_crow_swap.md)): H&H's crow ported (`hearthandharvest:crow`, `crow_spawn_egg`) and replaces AM's crow; built, not installed (4.7).** |
-| Farmer's Hat | `wardrobe:farmers_hat_helmet`, `vinery:straw_hat`, `simplehats:farmerbrim`, `simplehats:summerhat` (Farmer Brim missed on 2026-10-30) | **Drop the item (D8, owner 2026-11-04 / 2026-11-05)**; the XP-on-harvest rule goes on the four pack hats (3.2). Hat list needs owner confirmation **Reversed (owner, 2026-11-06, N20): add the H&H Farmer's Hat** (D8 drop withdrawn); the XP-on-harvest rule goes on it and, if kept, the four pack hats. Compare against the four pack hats. **Settled (owner, 2026-11-06, N21): keep the Farmer's Hat effect on all four pack hats and on the H&H hat.** The H&H hat is ported. |
+| Crow Spawn Egg (Crow entity) | `alexsmobs:crow` (entity; spawns in `flying_birds`) | **Drop the entity (D2, owner 2026-11-05)**; its mechanics go onto AM's crow (3.2). Not built **Reversed (owner, 2026-11-06, N20): add H&H's crow entity to compare with AM's crow** (D2 mechanics-only route on hold). The comparison decides which crow carries the tame / shoulder / fetch / steal mechanics; [plan_hearth_crow_salt.md](old_plans_need_execute/plan_hearth_crow_salt.md) needs a revision once decided. **Settled 2026-11-10 (owner, D-2 of [plan_hearth_crow_swap.md](old_plans_need_execute/plan_hearth_crow_swap.md)): H&H's crow ported (`hearthandharvest:crow`, `crow_spawn_egg`) and replaces AM's crow; built, not installed (4.7).** |
+| Farmer's Hat | `wardrobe:farmers_hat_helmet`, `vinery:straw_hat`, `simplehats:farmerbrim`, `simplehats:summerhat` (Farmer Brim missed on 2026-10-30) | **Drop the item (D8, owner 2026-11-04 / 2026-11-05)**; the XP-on-harvest rule goes on the four pack hats (3.2). Hat list needs owner confirmation **Reversed (owner, 2026-11-06, N20): add the H&H Farmer's Hat** (D8 drop withdrawn); the XP-on-harvest rule goes on it and, if kept, the four pack hats. Compare against the four pack hats. **Settled (owner, 2026-11-06, N21): keep the Farmer's Hat effect on all four pack hats and on the H&H hat.** The H&H hat is ported. **Summer hat removed (owner, 2026-11-09, `mod-additions #54`): the list is the H&H hat, the Wardrobe farmer's hat, the Vinery straw hat and the Farmer Brim.** |
 | Wooden Bucket | `creativeengineering:wooden_bucket`, `myrtrees:wooden_bucket` | **Drop** |
 | Seed Pouch | `quark:seed_pouch` | **Drop (D8, owner note 2026-11-05)**; extend Quark's pouch instead (3.2). Not built |
 | Sprinkler | `sliceanddice:sprinkler` (Create machine), `create_things_and_misc:sprinkler` | **Keep, renamed "Field Sprinkler" (D9, owner 2026-11-04)**: passive, non-Create; see 3.1 **Add confirmed (owner, 2026-11-06, N20).** |
 | Watering Can | TODO `farming/crops #8` | **Built** (4.0): H&H's id, six tiers; shipped |
 | Scarecrow | planned dressable scarecrow (`blocks/new #8`) | **Keep the plain block (owner, 2026-11-05, D13 answer)**: added to `#alexsmobs:crow_fears` and `#creativedelight:repels_crows`; the dressable one stays its own row. Recipe needs a farmer's hat (swap to Wardrobe's or Vinery's). Not built **Add confirmed (owner, 2026-11-06, N20).** **Accepts any farmer's hat (owner, 2026-11-06, N21)** (the four pack hats and the H&H hat, through one hat tag), not only the H&H hat. |
 | Trough | `quark:feeding_trough` | **Keep (D9, owner 2026-11-04)**: also takes water (babies grow faster) next to Quark's trough. Not built **Implement for evaluation (owner, 2026-11-06, N21)** (ported as an eval build next to Quark's trough; keep or drop after in-game testing). **N22 investigation and decision:** water is a mechanic (upstream: a 1000 mB tank that accepts only `minecraft:water` and only while the food slot is empty; fills 4 mB a second in rain; every 80 ticks each baby animal within 10x4x10 blocks ages 16 ticks faster for 10 mB). Restrict the tank to water only (still the check `Fluids.WATER`: no potion, modded or flowing-water variants, no other fluid through pipes or the fluid capability), keep the food mode as is. **Rename to differentiate from Quark's "Feeding Trough": "Water Trough"** (name confirmed by the owner, N22 follow-up). Details in 3.1 Trough. |
-| Nest | Incubation nests (egg incubators, take no arbitrary items) | **Keep the 4-slot ground nest as the crow-stash sink only (plan P2; reverses the 2026-10-30 "Drop")**; no chicken laying. Not built **Reversed (owner, 2026-11-06, N21): drop nests totally.** No ground nest block, no stash, no nest worldgen, no chicken laying (supersedes plan P2 and the line above). **Reversed again 2026-11-10 ([plan_hearth_crow_swap.md](plan_hearth_crow_swap.md) 5): the nest stays as the Crow Nest, generated on temperate forest tree tops and village house roofs with stolen items and a crow flock; ground nests dropped; Crow Nest to 2 Straw crafted, 3 milled (4.7).** |
+| Nest | Incubation nests (egg incubators, take no arbitrary items) | **Keep the 4-slot ground nest as the crow-stash sink only (plan P2; reverses the 2026-10-30 "Drop")**; no chicken laying. Not built **Reversed (owner, 2026-11-06, N21): drop nests totally.** No ground nest block, no stash, no nest worldgen, no chicken laying (supersedes plan P2 and the line above). **Reversed again 2026-11-10 ([plan_hearth_crow_swap.md](old_plans_need_execute/plan_hearth_crow_swap.md) 5): the nest stays as the Crow Nest, generated on temperate forest tree tops and village house roofs with stolen items and a crow flock; ground nests dropped; Crow Nest to 2 Straw crafted, 3 milled (4.7).** |
 | Animal Feed | `farmersdelight:horse_feed` (horses only), `supplementaries:fodder` | not an overlap: **Keep** (3.1) **Not included (owner, 2026-11-06, N21).** Breeding foods differ per animal and are documented on the animal items; the per-animal difference matters, so an audit is still needed first (owner). |
 | Sink (`basin`), Counter, Drawer | CfB sink / counter, Handcrafted, Redeco, Another Furniture, Storage Delight | **Drop (D10, owner 2026-11-04)** |
 | Empty Crate | `quark:crate` ("Empty Crate"), IE crate (name only) | **Keep, renamed "Bottle Crate" (D10, 2026-11-04 investigate, owner note 2026-11-05)**: no overlap found (bottle and egg display crate); see 3.1. Not built **Investigate the Bottle Crate (owner, 2026-11-06, N20).** |
@@ -212,7 +196,7 @@ Owner 2026-11-06 (N20): compare the textures of the storage rows below once more
 | H&H system | Pack system | Decision |
 |---|---|---|
 | Salting (food + salt = Salted, +25 % hunger, -10 % saturation) | The Salt's Salting craft (`#forge:salts`), Seasoning JEI page (now in Creative Delight), the seasonings framework (cap 2); item_merges 2.9 | **Same mechanic. Drop H&H's** (`SaltingRecipe`, `SaltedEffectEvents`, `SaltedFoodTooltipHandler`) |
-| Crow entity (spawn, tame, shoulder, fetch, steal, scarecrow repel) | Alex's Mobs crow (`flying_birds`, drops a vanilla feather) | **Mechanics on AM's crow (D2, owner 2026-11-05)**; entity not ported. Comparison and per-feature calls in 3.2 **2026-11-10: H&H crow ported, AM crow no longer spawns ([plan_hearth_crow_swap.md](plan_hearth_crow_swap.md); 4.7).** |
+| Crow entity (spawn, tame, shoulder, fetch, steal, scarecrow repel) | Alex's Mobs crow (`flying_birds`, drops a vanilla feather) | **Mechanics on AM's crow (D2, owner 2026-11-05)**; entity not ported. Comparison and per-feature calls in 3.2 **2026-11-10: H&H crow ported, AM crow no longer spawns ([plan_hearth_crow_swap.md](old_plans_need_execute/plan_hearth_crow_swap.md); 4.7).** |
 | Nests (chickens lay into them, hoppers) | Incubation nests | **Drop the laying**; nest block kept as stash sink (2.1) **Nests dropped totally (owner, 2026-11-06, N21).** |
 | Pig / rabbit litters (1 in 3 breedings +1 baby) | Fungi Delight truffle litters (extra piglets) | **Add both, boost the truffle effect (D14 / N3, owner 2026-11-04 / 2026-11-05)**; pigs no longer wait for `tweaks #13`. Built (4.4) |
 | Cow bottle milking | FD milk bottle (Neapolitan milk merged, pack milk fluids alcohol.md 4.1) | **Add (D14 / N4)**: glass bottle on a cow gives `farmersdelight:milk_bottle`, never an H&H bottle. Built (4.4) |
@@ -383,7 +367,7 @@ Values are hunger / saturation modifier; durations in seconds; "II" = amplifier 
 
 | System | Behavior | Decision |
 |---|---|---|
-| Crow mechanics on Alex's Mobs' crow | H&H crow: tame by corn kernels (1 in 5), shoulder, fetch, steal shiny items into nests, crop pecking, wariness / trust. AM crow already shoulders, picks up items, deposits into item-frame chests, scatters from pumpkins and the scarecrow tag; its peck is animation only (no crop damage) and it drops a vanilla feather | **D2 (owner, 2026-11-05): implement on AM's crow, H&H entity not ported.** Per feature: **crop pecking: owner 2026-11-05, crows damage crops, default on** (a goal resetting crop age over a pack tag; mobGriefing and a config gate; about 90 lines); **shiny stealing: as the plan (C2)**, cheap variant if wanted (about 40 lines drop beside an Incubation nest) or the full steal goal with the ported nest (about 150 + 250 lines); tame crows must not steal; **trust system: deep dive first (owner, 2026-11-05)**, mixin on `mobInteract` would change every AM taming, config switch default off; **crow feather item and Bad Omen brew: added (owner, 2026-11-05, reverses the earlier drop advice)**. Plan: [plan_hearth_crow_salt.md](plan_hearth_crow_salt.md) (P1 to P7, R1, R2, C2, S1 to S7, tests HNH-48 to HNH-68). Hook: `EntityJoinLevelEvent` adding goals (as `FoxBerryGoals`), mixin only for private state. Not built **(owner, 2026-11-06, N21): both crows (AM's with the mechanics, and H&H's) need an in-game evaluation** before the crow question is final; nests are dropped, so theft has no stash (see the plan). **owner 2026-11-08 (N26-2): nests are no longer dropped outright; they are evaluated with the crows.** **2026-11-10: moved onto the ported H&H crow; D2 reversed ([plan_hearth_crow_swap.md](plan_hearth_crow_swap.md)).** |
+| Crow mechanics on Alex's Mobs' crow | H&H crow: tame by corn kernels (1 in 5), shoulder, fetch, steal shiny items into nests, crop pecking, wariness / trust. AM crow already shoulders, picks up items, deposits into item-frame chests, scatters from pumpkins and the scarecrow tag; its peck is animation only (no crop damage) and it drops a vanilla feather | **D2 (owner, 2026-11-05): implement on AM's crow, H&H entity not ported.** Per feature: **crop pecking: owner 2026-11-05, crows damage crops, default on** (a goal resetting crop age over a pack tag; mobGriefing and a config gate; about 90 lines); **shiny stealing: as the plan (C2)**, cheap variant if wanted (about 40 lines drop beside an Incubation nest) or the full steal goal with the ported nest (about 150 + 250 lines); tame crows must not steal; **trust system: deep dive first (owner, 2026-11-05)**, mixin on `mobInteract` would change every AM taming, config switch default off; **crow feather item and Bad Omen brew: added (owner, 2026-11-05, reverses the earlier drop advice)**. Plan: [plan_hearth_crow_salt.md](old_plans_need_execute/plan_hearth_crow_salt.md) (P1 to P7, R1, R2, C2, S1 to S7, tests HNH-48 to HNH-68). Hook: `EntityJoinLevelEvent` adding goals (as `FoxBerryGoals`), mixin only for private state. Not built **(owner, 2026-11-06, N21): both crows (AM's with the mechanics, and H&H's) need an in-game evaluation** before the crow question is final; nests are dropped, so theft has no stash (see the plan). **owner 2026-11-08 (N26-2): nests are no longer dropped outright; they are evaluated with the crows.** **2026-11-10: moved onto the ported H&H crow; D2 reversed ([plan_hearth_crow_swap.md](old_plans_need_execute/plan_hearth_crow_swap.md)).** |
 | Scarecrow repels crows | tag only | `crow_fears` and the pack's repels tag (2.1). Not built Needs an in-game eval of the crows (owner, 2026-11-06, N21). |
 | Salt licking | right-click degrades a salt block (5 % per lick), honeycomb waxes, axe unwaxes, salt restores; last lick pops 1 salt; every animal gets a goal to stay within 12 blocks of salt and lick every 8 min | **Implement (D13, owner 2026-11-05)** on the pack's block: three stage blocks plus waxed variants as `SaltSandBlock`s in the pack's peach palette (quantile map from H&H's texture), dispenser rule, lick-block registry instead of a per-animal scan (S5). Side effect: pens beside salt blocks. Not built |
 | Salt caves | 33-block carved caves, salt shell with calcite and tuff, 1.2 % pools, drips; 1 in 24 chunks, Y -40 to 30, dry / desert / badlands / savanna / beach | **Implement swapped (D13, owner note 2026-11-05)**: shell of raw rock salt block (a Salt Block shell would dissolve into the pools), drips become The Salt's buds and cluster (removes `SaltDripBlock`, 204 lines), Forge biome tags, config for rarity and height. Port of the 428-line feature plus a biome modifier. Final cave call still open |
@@ -450,7 +434,7 @@ Owner, 2026-10-30: the watering can only, now, through Creative Common; the rest
   |---|---|---|---|---|---|
   | Copper | `hearthandharvest:watering_can` (1.4.1 id) | 1x1 | 8 | 1 | crafted: 5 copper ingots around a bucket |
   | Iron | `hearthandharvest:iron_watering_can` | 2x2 | 12 | 1 | + iron block |
-  | Gold | `hearthandharvest:golden_watering_can` | 3x3 | 16 (1.4.1's can) | 1 | + gold block |
+  | Gold | `hearthandharvest:golden_watering_can` | 3x3 | 16 (1.4.1's can) | 1 | + gold or rose gold block |
   | Diamond | `hearthandharvest:diamond_watering_can` | 4x4 | 20 | 2 | + diamond |
   | Netherite | `hearthandharvest:netherite_watering_can` | 5x5 | 32 | 3 (all) | + netherite ingot; fire resistant |
   | Dragon | `hearthandharvest:dragon_watering_can` | 7x7 | 64 | 3 (all) | + Dragon Loot dragon scale; fire resistant |
@@ -543,7 +527,7 @@ bullets); scratch PASSED r1101 (SQ-HR-01 to -05, CQ-HR-06).
   compost uses the pack rules (seeds and fruit categories), no own row. Cans, food families, names, JEI coverage and
   stack sizes come from `/dumpall` + `/cdevgen` after install.
 - Tests HNH-03, HNH-04 (raspberry half), HNH-34 to HNH-37; scratch SQ-HR-01 to SQ-HR-05, CQ-HR-06: all PASSED r1101
-  (SQ-HR-04: the item id is `hearthandharvest:raspberry`; SQ-HR-05: 26 biomes in `wild_crops/raspberry`).
+  (SQ-HR-04: the item id is `hearthandharvest:raspberry`; SQ-HR-05: 44 biomes in `wild_crops/raspberry`).
 
 ### 4.2 Remaining fold-in, in build order
 
@@ -605,7 +589,7 @@ Everything here is in the member (`backportedHearth-1.4.1-ce-19.2-04`) unless na
 | Pitchfork | 250 durability, 3D in hand, flat in GUI. Instant on hay, straw, rugs, manure block, crops, leaves. Grass and ferns give 2 to 4 straw instead of their drops; mature wheat, rice, oats and hemp give straw **on top of** normal drops (N23-17, B8). Thrown: hits up to 3 entities; Pinned 10 s, 3 s on players; bosses, flying and swimming mobs exempt (N25, `#hearthandharvest:pinned_immune` for the ones class checks miss); melee applies nothing |
 | Tapper and sap | Tree Tapper on spruce, dark oak or birch log: 50 % per 2 s for 10 mB, 1000 mB tank, buckets and pipes drain it, comparator output. Sap bucket on a cauldron, over fire: 2 steps of 24 s, then a bottle takes 1 Rustic Delight syrup. B6 fixed. **Not ported:** the tapper's fluid preview renderer, own sap particle (vanilla honey drip). The waterlogged state is dropped |
 | Pungent, Tempting | Behavior added with B10 fixed: holders scan once a second; a mob gets its goal only when first near a holder. Brain mobs ignore Pungent as upstream |
-| Corn husk | 25 % on harvest (config, loot modifier, so hand, hoe and Create harvesters), 25 % on milling and crushing, 75 % on the cutting board; a husk grinds to 20 % cornmeal on the machines. Chances are the build's choice (N23-1 left them open) |
+| Corn husk | 25 % on harvest (config, loot modifier, so hand, hoe and Create harvesters), 25 % on milling and crushing, 75 % on the cutting board; since 2026-12-26 a husk is processed as a Corncob (`#creativedelight:corncobs`, [corn_delight.md](corn_delight.md) 2.1) and no longer grinds to 20 % cornmeal. Chances are the build's choice (N23-1 left them open) |
 | Crow feather | Replaces the feather on Alex's Mobs' crow (step 5) **2026-11-10: from the H&H crow's own loot table (0 to 1, looting); the AM loot modifier is gone.** |
 | Drinks | Juices: Apple Press, 1 fruit + glass bottle (upstream cost 2 fruit a bottle; the press takes one item). Wines: Fermentation Barrel, 3 fruit + 15 juice + wine bottle, red juice for blueberry, raspberry, sweet berry, white for glow berry, melon, lemon. Root Beer and Moonshine: Brewin' keg. Wines and Moonshine in `global.alcohol` (Creative Brewing). New helpers `R.vineryFermenting` and `R.vineryPressing` |
 | Fixed from tranche 1 | The syrup waffle models failed to load in the installed jar (`neoforge:composite`). The rebuilt jar has none |
@@ -681,7 +665,7 @@ Choices the build made where the plan, an owner note or upstream did not settle 
 | J61 | `#creativedelight:crow_food` = `#forge:seeds`, corn, corn seeds; no AM eggs or sugar. Mixin on AM `canTargetItem` skips crow food for wild crows except wheat seeds, so the 1 in 8 path can fire. AM's 30 % wheat-seed taming stays. **AM is now a hard runtime dependency of the member** (required mixin) | All of `crow_foodstuffs`; leave AM (1 in 8 never fires) | `crow_salt_tags.js`, `EntityCrowFoodMixin` **2026-11-10: the AM mixin is gone with the swap; the member no longer needs AM; wheat seeds are now eaten from the ground like other crow food.** |
 | J62 | Shiny list: `#forge:ingots` except netherite and every id containing "brick" (the pack tags bricks as ingots). The "rare-tier tag" of N24-8 does not exist in the dumps; cut by hand: netherite shard, terrasteel ingot and nugget, refined radiance, shadow steel, experience nugget | Keep them | `crow_salt_tags.js` |
 | J63 | Edible crops: wheat, pumpkin and melon stems, sweet berry, FD cabbage, tomatoes, budding tomatoes, raspberry, blueberry, cranberry, salmonberry, strawberry, stick, rope and treated stick tomatoes, peanut, corn. **No crow-proof corn state** (Corn Delight has none) | Grapevines, more crops | `crow_salt_tags.js` |
-| J64 | Scary for crows: player, villager, MCA male and female villagers; `has_crows` is 32 of the 44 crow biomes (snow, rock, sky ones left out); nest rarity 1 in 32 (upstream) | Vanilla pair; all 44; lower rarity | `crow_salt_tags.js`, `placed_feature/nest.json` **2026-11-10: `has_crows` and the ground nest removed; tree-top nests in `creativedelight:crow_nest_forests` at 1 in 6 chunks, roof nests 25 percent per house ([plan_hearth_crow_swap.md](plan_hearth_crow_swap.md) 5).** |
+| J64 | Scary for crows: player, villager, MCA male and female villagers; `has_crows` is 32 of the 44 crow biomes (snow, rock, sky ones left out); nest rarity 1 in 32 (upstream) | Vanilla pair; all 44; lower rarity | `crow_salt_tags.js`, `placed_feature/nest.json` **2026-11-10: `has_crows` and the ground nest removed; tree-top nests in `creativedelight:crow_nest_forests` at 1 in 6 chunks, roof nests 25 percent per house ([plan_hearth_crow_swap.md](old_plans_need_execute/plan_hearth_crow_swap.md) 5).** |
 | J65 | Crow goals: tempt priority 3 (outranks AM's Scatter), flee and repel priority 1, speeds 1.4 and 1.3 (upstream's were for its own move control); an alarmed wild crow drops its target and flees; taming sets AM command 1 (follow); corn breeding for tame crows through an event, `crow.cornBreeding`, corn and corn seeds only | Upstream speeds; keep AM's retaliation; every crow food | `CrowEvents`, `CrowFleeGoal`, `CrowLogic` **2026-11-10: the goals are registered by `CrowEntity` (same priorities and speeds), straight flight goes through the H&H move control; no AM command on taming.** |
 | J66 | Theft numbers: per-second chance `crow.stealChance` 0.1, victim within 10, reach 2, chase limit 200 ticks, cooldown 100 to 180; random eligible hotbar slot, selected included; never an item with NBT or an edible item; action-bar message "A crow stole your X"; the chased player is exempt from flee, others 2.5 | Other values; silent as upstream | `CrowSeekShinyGoal`, `CrowLogic` |
 | J67 | `crow.dropOnHurt` boolean, on: any hit drops the loot (N24-8 said "hit hard"; no damage threshold). Off: held back one tick so AM cannot drop it. Right-clicking a wild crow with loot makes it drop it, protected. After escaping, the crow keeps it to the timeout (N24-8). Loot leaving the crow is unlimited-life and invulnerable even with `doMobLoot` off | A damage threshold; upstream drop on arrival; respect the gamerule | `CrowEvents`, `CrowLogic` |
@@ -730,9 +714,9 @@ Member `backportedHearth-1.4.1-ce-19.2-04`, in the Creative Delight jar. Creativ
 
 Also: the Corn Maze's corn walls can be walked through (J38); Alex's Mobs was a hard dependency of the member (J61) until the crow swap (4.7); the Creative Worldgen and Creative Calendar jars were not rebuilt, the instance copies of the generated tables are read first, so a release must rebuild them.
 
-### 4.7 Crow swap: H&H crow, nest spawning, tree and roof nests (built 2026-11-10; not installed, not run)
+### 4.7 Crow swap: H&H crow, nest spawning, tree and roof nests (built 2026-11-10)
 
-Plan and decisions: [plan_hearth_crow_swap.md](plan_hearth_crow_swap.md) (D-1 to D-7, N1 to N4). Fixes the 1.2.02 chunk
+Plan and decisions: [plan_hearth_crow_swap.md](old_plans_need_execute/plan_hearth_crow_swap.md) (D-1 to D-7, N1 to N4). Fixes the 1.2.02 chunk
 generation crash (the crow spawn check read past the worldgen region). Scratch rows SQ-HCS-01 to -12, CQ-HCS-01, and the
 SQ-HH crow rows rewritten for the new entity.
 
@@ -740,7 +724,7 @@ SQ-HH crow rows rewritten for the new entity.
 |---|---|
 | Crow | `hearthandharvest:crow` and `crow_spawn_egg`: entity, move control, flight pose, model, the five keyframe animations (`animateWalk` shimmed), renderer, held item and shoulder layers, four sounds, texture, feather loot table. The member's tuned goals retargeted from AM through `CrowAccess` to `CrowEntity`; upstream's wander, item and fetch goals and the shoulder hop-off added. Wariness is a field saved under `Wariness` with the old keys. No advancements |
 | Spawning | No biome entries. A generated nest brings 2 to 3 crows; a generated nest refills one crow per 5 minutes while a player is within 48 and fewer than 3 crows are within 24 (`nest/NestCrows`, random ticks). Player nests make none. Spawn check and both area scans removed |
-| Nests | Tree tops in 8 temperate forest biomes, 1 in 6 chunks (`nest_tree_top`, top_layer_modification). Village house roofs, 25 percent per house, one column in the middle third of the house box, in-chunk only (`ChunkGeneratorCrowNestMixin`, `nest/RoofNests`). Loot tables `chests/crow_nest`, `chests/crow_nest_village` rolled on first touch. Ground nests dropped; existing ones generate crows |
+| Nests | Tree tops in 8 temperate forest biomes, target 1 in 8 forest chunks (owner ruling 2026-12-12; measured about 1 in 16: TODO row raises it) (`nest_tree_top`, top_layer_modification). Village house roofs, 25 percent per house, one column in the middle third of the house box, in-chunk only (`ChunkGeneratorCrowNestMixin`, `nest/RoofNests`). Loot tables `chests/crow_nest`, `chests/crow_nest_village` rolled on first touch. Ground nests dropped; existing ones generate crows |
 | AM crow | Spawn rule `no_alexsmobs_crow`, `crowSpawnWeight` 0, egg in `removed_items.js`, dropped from `flying_birds`; mixin, `CrowAccess`, feather modifier and `alexsmobs:crow_fears` removed. Saved AM crows stay |
 | Data | Crow Nest name, straw recipes (2 crafted, 3 milled), `does_not_poop`, dict key `crow_spawn_egg`, new config keys (`nestFlockMin`/`Max`, `nestCrowCap`, `nestCrowRange`, `nestRespawnMinutes`, `nestPlayerRange`, `playerNestsSpawnCrows`, `villageRoofNests`, `villageRoofNestChance`, `fetchItems`, `fetchThrownItems`, `leaveShoulderToFetch`) |
 
@@ -749,7 +733,7 @@ to `configs_edited/` once the game has written the new keys.
 
 ### 4.8 Bugfix batch from the r1111 to r1114 runs (built and installed 2026-11-14, cd-a; not run)
 
-Plan: [plan_bugfix_1114.md](plan_bugfix_1114.md) 1, 3.1 to 3.7, 3.10, 4.3, 4.6, 5.1, 6.1, 7.3. Tests: the "SQ-SPD / SQ-SLK and
+Plan: [plan_bugfix_1114.md](old_plans_need_execute/plan_bugfix_1114.md) 1, 3.1 to 3.7, 3.10, 4.3, 4.6, 5.1, 6.1, 7.3. Tests: the "SQ-SPD / SQ-SLK and
 Creative Delight fixes" and "SQ-HOP / Hearth and Harvest hops, tilled end stone, stomping basin" sections of the scratch
 queue (3.1, 3.2, 3.10: SQ-HOP-01 to -11, CQ-HOP-01, SQ-HH-304, -1546, -1546b, -1546c, -266, -266b, -266c).
 
@@ -774,7 +758,7 @@ queue (3.1, 3.2, 3.10: SQ-HOP-01 to -11, CQ-HOP-01, SQ-HH-304, -1546, -1546b, -1
 
 ### 4.9 Small fixes 2026-11-16 (built and installed; not run)
 
-Plan: [plan_small_fixes_1116.md](plan_small_fixes_1116.md) P2 (R4, R5). Tests HNH-101, HNH-102; queue SQ-HOP-12 to -14,
+Plan: [plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md) P2 (R4, R5). Tests HNH-101, HNH-102; queue SQ-HOP-12 to -14,
 CQ-HOP-02 (rows `testing/rows/HOP.qb` section 2).
 
 | Part | State |
@@ -839,7 +823,7 @@ Recorded from the owner's list, with what the investigation found. Nothing is bu
 | N23-6 | Drunk overlap | Upstream Drunk escalates to blindness and item drops; pack has Tipsy + Intoxication in `global.alcohol` | **Not ported, drinks use Tipsy / Intoxication (2.2, N20)**; compare result stays: no overlap left to add. Restated |
 | N23-7 | Sugar cube boost and horseshoes stack as horse bonuses; can the sugar cube be told apart (sugar + honey, rename "Sugar Horse Treat")? | Horse Boost is Supplementaries' Sugar Cube (hidden effect), the horseshoe gives no speed (3.1). The Supplementaries cube is also the decorative / feeding item | **Add**: both apply and stack (HNH-81). Differentiating: a separate item is the cleaner route: **Sugar Horse Treat** (sugar + honey), horse-only, gives the boost; the Supplementaries cube keeps its own uses. **Owner 2026-11-07: separate item, the Supplementaries sugar cube keeps its boost.** Sugar Horse Treat (sugar + honey) gives the same boost and stacks with the horseshoe and the cube |
 | N23-8 | Luck route: Bad Omen + fermented spider eye; where does the Four-Leaf Clover come from | Bad Omen from the crow feather (P5). The pack already brews Luck from Awkward + Four-Leaf Clover (1.1.03). Buzzier Bees' clover is **an item only** (no block, no loot table or worldgen in the jar); the pack places it in chest loot only | **Add** Bad Omen + fermented spider eye = Luck route (long / strong variants). **Clover (owner, 2026-11-07): placeable block and a rare worldgen feature.** The item places a clover block (breaking it drops the item, no tool needed). **Biomes, settled:** flower forest, meadow, Terralith Moonlight Grove, Moonlight Valley, Blooming Plateau, Blooming Valley, Lavender Forest, Lavender Valley, Lush Valley, vanilla sunflower plains, and the pack's flowergrove, flowerhills, flowerridge. **Buzzier Bees' clover patch feature also generates rarely in each of these biomes**. Through the pack worldgen tables (`wild_flowers.json` / biome modifiers); chest loot stays. Not added: Sakura, Valley Clearing, plains, forest |
-| N23-9 | Salt lick: 4 rock salt in a square, the existing rock salt texture on the lick shape, slurp sound on lick by player or animal | Plan in [plan_hearth_crow_salt.md](plan_hearth_crow_salt.md) | **Add** the crafting recipe (2x2 rock salt) and texture to the plan; a slurp sound (new sound event, existing vanilla sound as fallback, e.g. a pitched drink or honey sound) played on player use and on the animal lick goal. Tests HNH-48 to HNH-68 get a row |
+| N23-9 | Salt lick: 4 rock salt in a square, the existing rock salt texture on the lick shape, slurp sound on lick by player or animal | Plan in [plan_hearth_crow_salt.md](old_plans_need_execute/plan_hearth_crow_salt.md) | **Add** the crafting recipe (2x2 rock salt) and texture to the plan; a slurp sound (new sound event, existing vanilla sound as fallback, e.g. a pitched drink or honey sound) played on player use and on the animal lick goal. Tests HNH-48 to HNH-68 get a row |
 | N23-10 | No chicken pick-up to glide; Carry On not in the pack | Gliding with a held chicken is upstream. **Carry On is not installed** (only `Carry Cats 2.5`, a different mod; the Carry On tag in barbeques is dropped) | **Drop gliding** (keep plucking, 3.2); nothing to remove for Carry On. Verified in `mods/` |
 | N23-11 | Player pooping | Upstream: player Shift+P (1 hunger, 15 s) drops manure; animals drop manure after feeding (3.2) | **Owner 2026-11-07: not added.** Animal manure stays |
 | N23-12 | Both hoe enchantments, tiered | Upstream: Harvesting = cube flood-fill of ripe crops, Tilling = ring by a hard-coded map (B9). Pack: per-hoe `hoe_harvest/NxN` areas (Creative Delight `HoeHarvestArea`, Quark Simple Harvest) | **Owner 2026-11-07, reverses D21 for both.** **Harvesting I / II / III set the hoe's harvest area to 3x3 / 4x4 / 5x5** through the existing hoe harvest mechanic (`HoeHarvestArea`); the H&H cube harvest is not ported. A hoe whose own area is already that size or larger is unchanged (the enchant never shrinks it). **Tilling I / II / III let the hoe till 3x3 / 4x4 / 5x5** (sneak-use; even sizes reach one block toward the look direction as `HoeHarvestArea` does); **1 durability per block tilled** (upstream costs 1 per use). Tillable set: everything the hoe tool action tills **including modded dirts, Immersive Weathering / Rich Soil, and end stone** (**tilled end stone (owner, 2026-11-07) is its own farmland-type block**, used for ender crops (**which crops: left for a later ender crop audit**): a new block (tilled end stone texture, moisture and trample rules as farmland, ender crops may plant on it); check the pack's existing End crop soils first). Enchants are Java enchantments on 1.19.2 (hoes, max III) **Changed 2026-11-08 (N26-8): Harvesting dropped; Tilling tiers stand as an eval build.** |
@@ -972,6 +956,9 @@ Nothing is built. Each answer is also written into the row it concerns.
 
 ## 8. In-game test suite (drafted)
 
+- [ ] **CQ-HH-107:** hover Blueberry Wine, Lemon Wine, Moonshine -> each reads "Intoxicating Drink" (none "Disgusting Snack"), no
+  food icons.
+
 Scratch run r1115 (2026-11-15, [scratch_run_2026-11-15.md](testing/scratch_run_2026-11-15.md) 8): SQ-HH-328 PASS on three seeds within the shipped 120 s (77 s, 7.9 s, 39.4 s); SQ-HH-309, -434, -440, -440b, -1505, -1507, -1534, -1546, -1546b, -1546c, -1574, -1575, -1593, -266, -266b, -266c PASS; SQ-HH-482 PASS (a cow at 24 that strolls to 22 is pulled in too). Hops: SQ-HOP-01 to -03, -07 to -11 PASS; SQ-HOP-04 FAIL (a stick replaces an age-1 vine, owner); SQ-HOP-05 FAIL (Compat vine shearing sets `fertile` first, `sterilized` needs a second use; fix with the pass-through session); SQ-HOP-06 / SQ-HH-304 FAIL (0 wild hops over about 740 forest chunks, owner). Salt lick: SQ-SLK-02 to -04 PASS, SQ-SLK-01 fixed by fix-2 (reach), rerun -01c PASS. SQ-HCS-10 PASS (aggregate), SQ-OB-05, -07, -08, -10, -11 PASS (row texts updated). Client: CQ-HOP-01, CQ-SLK-01, SQ-OB-02 PASS.
 
 Scratch run r1124fx (2026-11-24, [scratch_run_2026-11-24.md](testing/scratch_run_2026-11-24.md) 1): SQ-HH-228, -1606 to -1611, SQ-HOP-04, -12 PASS; SQ-HH-304 FAIL (wild_hops 0 at two 256-chunk sites; TODO scratch-1115-follow-ups #13); SQ-HH-227, -262, -1232, -1273, -1292 FAIL again; SQ-HCS-03 INCONCLUSIVE (9 nests, about 20 expected).
@@ -1055,11 +1042,11 @@ Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_
 | HNH-94 | Harvesting enchantment (N26-8) does not exist in JEI, the enchanting table or loot; hoe harvest areas are unchanged | |
 | HNH-95 | Clarity (N26-9): refuses and clears Blindness and Darkness; compare with Brightening for the eval | |
 | HNH-97 | Pigs and rabbits bred 30 times each: litters of 1 to 3, about 2 on average, never a Quark litter on top; truffle-fed pigs larger on average, on top of Fungi Delight's extra piglets | |
-| HNH-98 | Corn Husk from harvesting mature corn (about 1 in 4), cutting corn (about 3 in 4), milling corn; a husk ground to cornmeal 1 in 5 | |
+| HNH-98 | Corn Husk from harvesting mature corn (about 1 in 4), cutting corn (about 3 in 4), milling corn; a husk ground, cut or crushed gives what a Corncob gives | |
 | HNH-99 | Alex's Mobs crow drops Crow Feathers, not feathers | |
 | HNH-100 | Waffle with Syrup shows its syrup model at each stack size | |
 | HNH-96 | Crow nests (N26-2): nest generates, crows use it alongside both crows in the eval; if kept, nests appear more often in villages | |
-| HNH-101 | Hops vine (4.9): a stick or empty hand on ages 0 to 2 does nothing; age 3 gives 1 to 2 hops and goes to age 1; bone meal, manure, tree fertilizer, IE and Botania fertilizer, organic mash grow it one age and are used up; the fertilizer bag grows it and loses 1 durability (SQ-HOP-12, -13, -04) | |
+| HNH-101 | Hops vine (4.9): a stick or empty hand on ages 0 to 2 does nothing; age 3 gives 1 to 2 hops and goes to age 1; bone meal, manure, tree fertilizer, IE and Botania fertilizer, organic mash grow it one age and are used up (Organic Mash instead runs bone meal 3 times: +3 ages capped at age 3, one mash used, so an age 1 vine goes to age 3; HopsVineBlock passes organic_mash through to OrganicMashItem; owner 2026-12-05, `vintage-delight-port #2`); the fertilizer bag grows it and loses 1 durability (SQ-HOP-12, -13, -04) | |
 | HNH-102 | Straw rug, hay rug, canvas rug (4.9): breaking one shows the crack only on the 0 to 1 block box, no crack on the overhanging fringe; the rug itself still draws its fringe; a full block's crack is unchanged (CQ-HOP-02) | |
 
 ### 8.1 Scratch coverage (2026-11-08)
@@ -1070,7 +1057,7 @@ Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_
 
 **Run r1112 (2026-11-12), batch-fault reruns:** 62 rows rerun or rejudged ([scratch_run_2026-11-12.md](testing/scratch_run_2026-11-12.md) 8): PASS 58 (Machines 209, 223, 233, 266, 274, 319, 320; Crow 418 to 466, 485, 496, 499, 502; Gear 1505 to 1606; row-text 206, 412, 1524, 1529, 1540, 1590), FAIL 3: -474 (salt dust places a Vintage Delight salt layer on an unworn block, owner question `largecontent/mod-additions #73` (7)), -482 (cow at the radius edge never makes a lick trip, `#76`), -1555 (lattice dries the farmland, hops never grow, `#75`); INCONCLUSIVE -1534 (rerun alone). Not run: -1551 (two-boot row), -1607 to -1611 (real player), -1574, -1575 (crash `#65`).
 
-Rows are in the "SQ-HH full suite" section of [scratch_queue.md](testing/scratch_queue.md). Numbers are `SQ-HH-` ids unless named. None has run.
+Rows are in the "SQ-HH full suite" section of `scratch_queue.md` (removed 2026-12-01). Numbers are `SQ-HH-` ids unless named. None has run.
 
 | Test | Rows |
 |---|---|
@@ -1080,7 +1067,7 @@ Rows are in the "SQ-HH full suite" section of [scratch_queue.md](testing/scratch
 | HNH-4 | existing SQ-HR-05; SQ-HH-302 to -304 (hops) |
 | HNH-5 | 1547 to -1557, CQ-HH-503 |
 | HNH-6 | 305 to -308, CQ-HH-302 |
-| HNH-7 | 1114 to -1117, -1205, CQ-HH-102 (stale: wines ferment in Vinery's barrel, only Root Beer and Moonshine use the keg) |
+| HNH-7 | 1114 to -1117, -1205, CQ-HH-107 (replaces CQ-HH-102; wines ferment in Vinery's barrel, only Root Beer and Moonshine use the keg) |
 | HNH-8 | 1140 (stale: Pickled Cabbage dropped) |
 | HNH-9 | 1322 (Vintage's jam family; no H&H jam ids) |
 | HNH-10 | 1121, -1133, -1217 to -1219, -1308 |
@@ -1209,7 +1196,7 @@ Rows are in the "SQ-HH full suite" section of [scratch_queue.md](testing/scratch
 - 2026-10-31: splash particles on every plant the can grows; tree growers (saplings, propagules, fungi, azaleas,
   mushrooms) excluded; the water Spout Gun (Create: Misc and Things) soaks farmland it hits (Creative Common
   `compat/SpoutGunFarmland`, `ProjectileImpactEvent`). Tests HNH-45 to HNH-47.
-- 2026-11-05: owner directed the crow mechanics (on AM's crow), nest stash, scarecrow and salt lick to be implemented; plan written in [plan_hearth_crow_salt.md](plan_hearth_crow_salt.md) (tests HNH-48 to HNH-68), nothing built.
+- 2026-11-05: owner directed the crow mechanics (on AM's crow), nest stash, scarecrow and salt lick to be implemented; plan written in [plan_hearth_crow_salt.md](old_plans_need_execute/plan_hearth_crow_salt.md) (tests HNH-48 to HNH-68), nothing built.
 - 2026-11-06: full content scan (H&H only, Extra Delight later) (now merged into sections 2 and 3): food and drink values, non-food behavior, N18 overlap refresh, N5 / N6 / N7 / N8 / N9 / N16 answered (5.6); horse boost corrected (Sugar Cubes, not the horseshoe); B6 to B12, D15 to D26, tests HNH-69 to HNH-80. Nothing built.
 - 2026-11-06: report rewritten around five questions (overlap items and blocks, overlap systems, new items and blocks, new systems, integration required) with each decision in its row; sections 5.1 to 5.6 and 10 folded into those rows, section 5 is now an index. Nothing built.
 
@@ -1247,7 +1234,7 @@ Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
 
 ## Owner notes (scratchpad 2026-11-09)
 
-Owner change list for the member, all in [TODO](todo/TODO.md) under Hearth and Harvest (`largecontent/mod-additions #54` to `#64`) or the family the item belongs to. Status was checked against the code on 2026-11-09; nothing below is built unless it says so.
+Owner change list for the member, all in [TODO](todo/todo.csv) under Hearth and Harvest (`largecontent/mod-additions #54` to `#64`) or the family the item belongs to. Status was checked against the code on 2026-11-09; nothing below is built unless it says so.
 
 | Note | Status | Row |
 |---|---|---|

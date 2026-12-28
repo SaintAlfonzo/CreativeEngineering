@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1225 (2026-12-24, plan_1.4.0_setup.md step 6): off-thread Level.random and what /reload keeps.
+
+@@section 1
+@@title r1225 server: Level.random probe with worldgen, heap kept by /reload
+@@family server/perf
+@@date 2026-12-24
+@@reviewed 2026-12-24
+@@jars creativecommon creativecompat
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true
+@@prep toml creativedevtools-common.toml debug.level_random probe true
+
+## SQ-LR-02 | No off-thread Level.random caller while land generates and mobs spawn
+@group A
+@feature perf
+@commands probe on; forceload new land in the Overworld, Nether and End with mobs around; read the probe's lines
+@pass no `[LevelRandomProbe]` line; a line names the caller to fix (pack/server #8)
+@fails fixes_compat.md F4
+@from SQ-LR-01 SQ-CDV-04
+pace 1
+> forceload add 20000 20000 20127 20127
+> execute in minecraft:the_nether run forceload add 3000 3000 3095 3095
+> execute in minecraft:the_end run forceload add 3000 3000 3095 3095
+sleep 60
+repeat 10
+> execute in minecraft:overworld run summon minecraft:zombie 20040 120 20040
+> execute in minecraft:overworld run summon minecraft:cow 20060 120 20060
+end
+> forceload add 21000 20000 21127 20127
+sleep 60
+bootreject \[LevelRandomProbe\]
+
+## SQ-RLD-01 | Heap kept by each /reload, and what holds it
+@group A
+@feature perf
+@commands reload_heap.sh start; live heap after a full collection at boot and after 1, 2 and 3 /reloads; paths to the GC roots
+@pass the live heap grows by less than 50 MB per /reload
+@fails performance-and-server #48: read reload_heap.txt in the server folder for the holder
+pace 1
+shell bash $INST/tools/scratch_query/reload_heap.sh gc boot
+shell bash $INST/tools/scratch_query/reload_heap.sh start
+> reload
+waitlog Added \d+ recipes 300
+sleep 20
+shell bash $INST/tools/scratch_query/reload_heap.sh gc one
+> reload
+waitlog Added \d+ recipes 300
+sleep 20
+shell bash $INST/tools/scratch_query/reload_heap.sh gc two
+> reload
+waitlog Added \d+ recipes 300
+sleep 20
+shell bash $INST/tools/scratch_query/reload_heap.sh gc three
+shell bash $INST/tools/scratch_query/reload_heap.sh roots
+look the four `[reload_heap]` lines: MB after boot, one, two, three

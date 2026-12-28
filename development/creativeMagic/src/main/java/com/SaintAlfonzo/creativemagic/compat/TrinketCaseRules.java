@@ -22,7 +22,10 @@ public final class TrinketCaseRules {
 		return CMGConfig.BOTANIA.trinketCaseAnyItem.get() && !stack.isEmpty();
 	}
 
-	/** The stack is the case whose inventory {@code caseInventory} is (Botania's {@code ItemBackedInventory}). */
+	/**
+	 * The stack is the case whose inventory {@code caseInventory} is (Botania's {@code ItemBackedInventory}). Server only:
+	 * the client's menu has a plain container ({@code TrinketCaseMenuMixin} stops the case's own key on both sides).
+	 */
 	public static boolean isOpenCase(Container caseInventory, ItemStack stack) {
 		return caseInventory instanceof ItemBackedInventoryAccessor acc && acc.creativeengineering$stack() == stack;
 	}

@@ -4,10 +4,6 @@ Test prefix **PT-** · Last updated **2026-11-02** · Overall status **BUILT 202
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=ba133888da4a -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 0 Complete.
-<!-- generated:status_index end open_work -->
-
 Every item that puts a growing plant in the world gets one dark green tooltip line naming its family. The family comes
 from the class of the block the item places, so any mod's plants are covered with no list to keep.
 
@@ -60,6 +56,7 @@ glowing mushrooms pass vanilla's huge brown mushroom feature; Fungi Delight's ba
 From an offline run of the same rules over the 2026-10-30 `/dumpplaceable` block-item list with block classes resolved
 from the jars (scratch work, not a pack tool). Counts: Seed Item 47 (+ adzuki beans, + Hearth and Harvest raspberry pips
 added after that dump), Plantable Crop 14, Sapling 37, Fungi Sapling 23, Water Plant 11, Vertical Crop 5, Vine 23.
+Live counts in `latest.log` (reload line, checked 2026-12-17): Seed Item 50, Plantable Crop 14, Sapling 37, Fungi Sapling 23, Water Plant 11, Vertical Crop 5, Vine 24.
 The live counts print in `logs/latest.log` as `[plantable] seed=.., crop=.., ...`.
 
 - **Seed Item:** berry_good glow berry and sweet berry pips; Delightful cantaloupe seeds, salmonberry pips; Ender Crop

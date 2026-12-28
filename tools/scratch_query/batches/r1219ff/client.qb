@@ -1,0 +1,114 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1219ff (2026-12-18 prep): second pass of feature_writeup/plan_scratch_food_farming.md (TODO
+# performance-and-server #41). Driver rewrites of the three never-run food and farming client rows that lived only in
+# the old-format r1101/c1_client.qb (copy of r1031), where each was a "hand:" look with no steps (r1101 world QA_A1
+# targets are gone). Same ids, so these copies are the newest. Capture client (run_captures.py serve, fresh
+# flat_creative copy every launch); each row builds its own stone floor at y 100 far from spawn.
+# Run: client_chunks.py with perf/runs/r1219ff/client_list.txt (CQ-POT-02 last: it presses F3+T).
+
+@@section 1
+@@title r1219ff never-run food and farming client rows, driver rewrites of r1101 c1_client.qb (2026-12-18)
+@@family client/jei/food
+@@phase client
+@@date 2026-12-18
+@@reviewed 2026-12-18
+@@jars creativecompat creativedelight creativecommon creativedevtools
+@@table
+
+## CQ-MG-20 | chimpanzee spawn egg and head hidden in JEI; the banner pattern stays
+@family client/jei/food
+@feature item_merges
+@group client
+@commands JEI search `chimpanzee`; JEI search `@neapolitan` read; shots
+@pass item_merges.md 2.1 and MG-46: no `neapolitan:chimpanzee_spawn_egg` or `neapolitan:chimpanzee_head` in either search; LOOK: the chimpanzee banner pattern still listed (crafted)
+@fails spawn egg or head listed: `kubejs/startup_scripts/removed/removed_items.js` (`i.chimpanzee_spawn_egg`, head) or the item_dict keys behind them
+@sources feature_writeup/item_merges.md kubejs/startup_scripts/removed/removed_items.js
+@from feature_writeup/item_merges.md MG-46
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "inventory"}
+do {"jei_search": "chimpanzee", "reject": "chimpanzee_(spawn_egg|head)"}
+shot jei_chimpanzee
+do {"jei_search": "@neapolitan", "reject": "chimpanzee_(spawn_egg|head)"}
+shot jei_neapolitan
+do {"jei_search": ""}
+do {"screen": "close"}
+look jei_chimpanzee and jei_neapolitan: no chimpanzee spawn egg or head; the chimpanzee banner pattern is there
+do {"macro": "clean_shot_end"}
+
+## CQ-CM-33 | Storage Delight blocks together in wood order in JEI; mod name "Storage Delight (Creative Delight)"
+@family client/jei/farming
+@feature storage_delight
+@group client
+@commands JEI search `@storagedelight`; tooltip of the oak drawer; shots
+@pass storage_delight.md STD-01 and section 6, creative_delight.md members #23: the search lists the 230 blocks (n in the 220s to 250s: hidden items aside), first oak pieces (wood order oak, spruce, birch, jungle, acacia, dark oak, mangrove, crimson, warped, bamboo; each half cabinet after its cabinet); the tooltip's mod line reads "Storage Delight (Creative Delight)"; LOOK: the shot shows the wood order
+@fails no blocks or another order: `kubejs/startup_scripts/jei/order.js` (jeiStorageList, `creativecompat:jei/storage_delight` tag); mod name: the repackedStorage jar's mods.toml displayName
+@sources feature_writeup/storage_delight.md kubejs/startup_scripts/jei/order.js
+@from SQ-CM-33 SQ-CM-34
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "inventory"}
+do {"jei_search": "@storagedelight", "expect": "n 2[2-5]\\d first storagedelight:oak_"}
+shot jei_storagedelight
+do {"jei_search": ""}
+do {"screen": "close"}
+do {"tooltip_text": "storagedelight:oak_drawer", "expect": "Storage Delight \\(Creative Delight\\)"}
+look jei_storagedelight: Storage Delight blocks in wood order, oak first, bamboo last, each half cabinet right after its cabinet
+do {"macro": "clean_shot_end"}
+
+## CQ-POT-02 | botanist workbench draws its plant: four plants, four facings, green fern, kept through F3+T (POT-08)
+@family client/world/farming
+@feature flower_pots
+@group client
+@commands four `beautify:botanist_workbench` facing north, east, south, west; `/cdevtest use` a poppy, an oak sapling, a fern and a lilac into them; a Botania mystical flower into a fifth; shots before and after F3+T
+@pass flower_pots.md 3.1 and POT-08: each of the four benches' block entity holds its plant (`Plant`); the fifth holds none (mystical flower refused); after the resource reload the four still hold their plants; LOOK: each plant sits in the bench's small pot at 2/3 size, turned with its bench, the fern green, the same after F3+T
+@fails no plant: `BotanistWorkbenchPotMixin` / `compat/BotanistPot.use` (vanilla pot map); not drawn or wrong size or facing: `compat/BotanistPotClient` (model wrap at bake time); gone after F3+T: the wrap is lost on a reload
+@sources feature_writeup/flower_pots.md
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat
+@from feature_writeup/flower_pots.md POT-08
+# last in the client list and alone on its line: F3+T (r1209ff, 2026-12-09: rows after a reload ran on a changed client)
+do {"macro": "clean_shot"}
+> forceload add 42000 42000 42015 42015
+sleep 2
+> fill 42000 100 42000 42015 100 42015 minecraft:stone
+> fill 42000 101 42000 42015 106 42015 minecraft:air
+> setblock 42002 101 42004 beautify:botanist_workbench[facing=north]
+> setblock 42004 101 42004 beautify:botanist_workbench[facing=east]
+> setblock 42006 101 42004 beautify:botanist_workbench[facing=south]
+> setblock 42008 101 42004 beautify:botanist_workbench[facing=west]
+> setblock 42010 101 42004 beautify:botanist_workbench[facing=south]
+> cdevtest use 42002 101 42004 held=minecraft:poppy face=up
+> cdevtest use 42004 101 42004 held=minecraft:oak_sapling face=up
+> cdevtest use 42006 101 42004 held=minecraft:fern face=up
+> cdevtest use 42008 101 42004 held=minecraft:lilac face=up
+> cdevtest use 42010 101 42004 held=botania:white_mystical_flower face=up
+> cdevtest be 42002 101 42004
+expect verb=be .*poppy
+> cdevtest be 42004 101 42004
+expect verb=be .*oak_sapling
+> cdevtest be 42006 101 42004
+expect verb=be .*fern
+> cdevtest be 42008 101 42004
+expect verb=be .*lilac
+> cdevtest be 42010 101 42004
+reject verb=be .*mystical_flower
+do {"look": {"from": "42006 103 42008", "at": "42006 101 42004"}}
+do {"wait": "chunks"}
+do {"wait": 10}
+shot workbenches_front
+do {"look": {"from": "42006 106.6 42005", "at": "42006 101 42004"}}
+do {"wait": 10}
+shot workbenches_top
+do {"reload": true}
+do {"look": {"from": "42006 103 42008", "at": "42006 101 42004"}}
+do {"wait": "chunks"}
+do {"wait": 10}
+shot workbenches_after_reload
+> cdevtest be 42002 101 42004
+expect verb=be .*poppy
+> cdevtest be 42006 101 42004
+expect verb=be .*fern
+look workbenches_front and workbenches_top: poppy, oak sapling, fern, lilac each in the bench's small pot at about 2/3 size, turned with the bench's facing (north, east, south, west), the fern green; the fifth bench empty; workbenches_after_reload: the same four plants drawn
+> fill 42000 100 42000 42015 106 42015 minecraft:air
+> forceload remove 42000 42000 42015 42015
+do {"macro": "clean_shot_end"}

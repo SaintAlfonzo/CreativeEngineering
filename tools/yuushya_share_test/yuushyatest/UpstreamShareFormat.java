@@ -37,6 +37,12 @@ public final class UpstreamShareFormat {
 		}
 	}
 
+	record SharedTextInformation(Set<String> mods, List<TextShareData> texts) {
+		record TextShareData(List<Double> pos, List<Float> rot, List<Float> scales, List<String> textLines, boolean isCulled, boolean isMirror,
+				boolean isShown) {
+		}
+	}
+
 	public static void main(String[] args) throws Exception {
 		Map<String, String> props = new LinkedHashMap<>();
 		props.put("facing", "north");
@@ -52,8 +58,12 @@ public final class UpstreamShareFormat {
 						new ShareItemInformation.ItemShareData.ShareItemStack("minecraft:grass_block",
 								new JsonPrimitive("{Count:1b,id:\"minecraft:grass_block\"}")),
 						-16711936, true, false)));
+		SharedTextInformation texts = new SharedTextInformation(new LinkedHashSet<>(), List.of(
+				new SharedTextInformation.TextShareData(List.of(0.0, -16.0, 0.0), List.of(0.0F, 45.0F, 0.0F), List.of(0.5F, 0.5F, 0.5F),
+						List.of("{\"font\":\"minecraft:uniform\",\"text\":\"Hi\"}"), false, true, true)));
 		Path out = Path.of(args[0]);
 		Files.writeString(out.resolve("upstream_block.json"), GSON.toJson(blocks, ShareBlockInformation.class));
 		Files.writeString(out.resolve("upstream_item.json"), GSON.toJson(items, ShareItemInformation.class));
+		Files.writeString(out.resolve("upstream_text.json"), GSON.toJson(texts, SharedTextInformation.class));
 	}
 }

@@ -1,6 +1,6 @@
 # ui / names: implementation brief
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# ui`, Sub `names` (row 6 open; rows 1 to 5 Testing).
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# ui`, Sub `names` (row 6 open; rows 1 to 5 Testing).
 Feature writeup: [names.md](../names.md) (test prefix `NM-`, last id NM-13).
 
 ## Scope and order
@@ -20,7 +20,7 @@ pack already calls "Canned Night Berries".
 - [namechanges.js](../../kubejs/client_scripts/namechanges.js) line 66:
   `e.renameItem('neapolitan:chocolate_spider_eye', 'Chocolate Night Berries')`, next to line 65
   `e.renameItem('canned_goods:canned_spider_eyes', 'Canned Night Berries')`. Both were added together for pack 1.0.3
-  ([plan_1.0.3.md](../plan_1.0.3.md) NM: "Chocolate Spider Eye to Chocolate Night Berries"), git 5c06f29 (2026-10-02).
+  ([plan_1.0.3.md](../plans_archive/plan_1.0.3.md) NM: "Chocolate Spider Eye to Chocolate Night Berries"), git 5c06f29 (2026-10-02).
 - `renameItem` writes the key under the item's own namespace (verified, KubeJS 1902.6.2-build.73 `LangEventJS.renameItem`:
   `add(item.kjs$getMod(), item.getDescriptionId(), name)`), so it is `neapolitan` / `item.neapolitan.chocolate_spider_eye`,
   which beats Neapolitan's own "Chocolate Spider Eye" (Neapolitan 4.1.0 en_us). This is the same placement the names
@@ -35,7 +35,7 @@ pack already calls "Canned Night Berries".
 
 ### Build
 Nothing to build. Steps to close it:
-1. In game, check NM-14 below. If it passes, the row is done (the TODO owner sets it Complete or drops it).
+1. In game, check NM-16 below. If it passes, the row is done (the TODO owner sets it Complete or drops it).
 2. If the user saw "Chocolate Spider Eye" somewhere specific, it is a place that doesn't use the item name (a hard-coded
    string, a quest description, a book page). Ask where, then fix that text at its source.
 3. Optional, for consistency: move lines 65 and 66 into
@@ -54,7 +54,7 @@ None.
 - JEI search "spider" no longer finds it; search "night berries" or `@neapolitan`.
 
 ### Tests (NM-)
-- [ ] **NM-14:** JEI and inventory hover on `neapolitan:chocolate_spider_eye` -> "Chocolate Night Berries"; Canned Goods' spider
+- [ ] **NM-16:** JEI and inventory hover on `neapolitan:chocolate_spider_eye` -> "Chocolate Night Berries"; Canned Goods' spider
   eye can -> "Canned Night Berries".
 
 ---

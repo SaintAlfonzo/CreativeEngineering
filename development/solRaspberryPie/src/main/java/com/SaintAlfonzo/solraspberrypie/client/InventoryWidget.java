@@ -11,17 +11,21 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiComponent;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.CreativeModeTab;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 /**
- * The diet bar on the survival inventory (11.1): active flat bonuses first (gold frame), then active filled slots.
+ * The diet bar on the survival inventory and on the creative screen's inventory tab (11.1): active flat bonuses first (gold frame), then active filled slots.
  * Click (locked) opens the effect screen; unlocked, it drags and snaps to the inventory's edges on both axes at once.
  * Hidden while the recipe book is open (the Curios panel is its own screen, so the bar is not drawn there).
  */
@@ -38,8 +42,39 @@ public final class InventoryWidget {
 	private static int dragX, dragY;
 	private static Rect2i lastRect;
 
-	public static boolean shown(InventoryScreen inv) {
-		return RpConfig.CLIENT.widgetEnabled.get() && ClientState.ready() && !inv.getRecipeBookComponent().isVisible();
+	/** The screen as one the bar belongs on: the survival inventory, or the creative screen on its inventory tab; else null. */
+	public static AbstractContainerScreen<?> host(Screen screen) {
+		if (screen instanceof InventoryScreen inv) return inv;
+		if (screen instanceof CreativeModeInventoryScreen creative && creative.getSelectedTab() == CreativeModeTab.TAB_INVENTORY.getId()) return creative;
+		return null;
+	}
+
+	public static boolean shown(AbstractContainerScreen<?> inv) {
+		return RpConfig.CLIENT.widgetEnabled.get() && ClientState.ready()
+				&& !(inv instanceof InventoryScreen survival && survival.getRecipeBookComponent().isVisible());
+	}
+
+	/** Width of the survival inventory, which the stored position is for. */
+	private static final int SURVIVAL_W = 176;
+
+	/** The stored x on a screen {@code width} wide: a place right of the survival inventory stays right of a wider one. */
+	public static int toScreenX(int stored, int width) {
+		return stored >= SURVIVAL_W ? stored + width - SURVIVAL_W : stored;
+	}
+
+	/** The x to store for a place on a screen {@code width} wide; the reverse of {@link #toScreenX}. */
+	public static int toStoredX(int x, int width) {
+		return x >= width ? x - width + SURVIVAL_W : Math.min(x, SURVIVAL_W - 1);
+	}
+
+	private static int relX(AbstractContainerScreen<?> inv) {
+		return dragging ? dragX : toScreenX(RpConfig.CLIENT.widgetX.get(), inv.getXSize());
+	}
+
+	/** Called when another screen, or another creative tab, is drawn. */
+	static void notDrawn() {
+		lastRect = null;
+		dragging = false;
 	}
 
 	/** The last cells and the state and ladder they were built from: rebuilt on a new state, not every frame (PR-RP-20). */
@@ -68,9 +103,9 @@ public final class InventoryWidget {
 	}
 
 	/** The bar's rectangle in screen coordinates (vertical beside the inventory, horizontal above or below it). */
-	public static Rect2i rect(InventoryScreen inv) {
+	public static Rect2i rect(AbstractContainerScreen<?> inv) {
 		int n = Math.max(1, cells().size());
-		int relX = dragging ? dragX : RpConfig.CLIENT.widgetX.get();
+		int relX = relX(inv);
 		int relY = dragging ? dragY : RpConfig.CLIENT.widgetY.get();
 		boolean vertical = vertical(inv);
 		int w = vertical ? CELL + 2 * PAD : n * CELL + 2 * PAD;
@@ -78,8 +113,8 @@ public final class InventoryWidget {
 		return new Rect2i(inv.getGuiLeft() + relX, inv.getGuiTop() + relY, w, h);
 	}
 
-	private static boolean vertical(InventoryScreen inv) {
-		int relX = dragging ? dragX : RpConfig.CLIENT.widgetX.get();
+	private static boolean vertical(AbstractContainerScreen<?> inv) {
+		int relX = relX(inv);
 		return relX <= -(CELL + 2 * PAD) || relX >= inv.getXSize();
 	}
 
@@ -87,7 +122,7 @@ public final class InventoryWidget {
 		return lastRect;
 	}
 
-	public static void render(InventoryScreen inv, PoseStack pose, int mouseX, int mouseY) {
+	public static void render(AbstractContainerScreen<?> inv, PoseStack pose, int mouseX, int mouseY) {
 		if (!shown(inv)) {
 			lastRect = null;
 			return;
@@ -148,7 +183,7 @@ public final class InventoryWidget {
 		return tip;
 	}
 
-	public static boolean mousePressed(InventoryScreen inv, double mx, double my, int button) {
+	public static boolean mousePressed(AbstractContainerScreen<?> inv, double mx, double my, int button) {
 		if (!shown(inv) || button != 0) return false;
 		Rect2i r = rect(inv);
 		if (!r.contains((int) mx, (int) my)) return false;
@@ -156,16 +191,16 @@ public final class InventoryWidget {
 			EffectScreen.open();
 			return true;
 		}
+		dragX = relX(inv);
 		dragging = true;
 		moved = false;
 		grabX = mx - r.getX();
 		grabY = my - r.getY();
-		dragX = RpConfig.CLIENT.widgetX.get();
 		dragY = RpConfig.CLIENT.widgetY.get();
 		return true;
 	}
 
-	public static boolean mouseDragged(InventoryScreen inv, double mx, double my) {
+	public static boolean mouseDragged(AbstractContainerScreen<?> inv, double mx, double my) {
 		if (!dragging) return false;
 		moved = true;
 		int gl = inv.getGuiLeft(), gt = inv.getGuiTop(), iw = inv.getXSize(), ih = inv.getYSize();
@@ -192,11 +227,11 @@ public final class InventoryWidget {
 		return best;
 	}
 
-	public static boolean mouseReleased() {
+	public static boolean mouseReleased(AbstractContainerScreen<?> inv) {
 		if (!dragging) return false;
 		dragging = false;
 		if (moved) {
-			RpConfig.CLIENT.widgetX.set(dragX);
+			RpConfig.CLIENT.widgetX.set(toStoredX(dragX, inv.getXSize()));
 			RpConfig.CLIENT.widgetY.set(dragY);
 			RpConfig.CLIENT_SPEC.save();
 		}

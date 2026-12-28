@@ -1,0 +1,157 @@
+@@section 1
+@@title bundle A8 (run batch, not queue rows): w2_food_recipes.qb w3_data.qb
+@@date 2026-12-26
+@@phase server
+@@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@prep difficulty=peaceful spawn-animals=false spawn-monsters=false spawn-npcs=false
+@@table
+
+## SQ-W2FR-05 | Veggies Delight recipes and tags
+@group A
+@commands `/cdevtest rdetail`, `makes`, `reg`, `tagsof`
+@pass as the Veggies test list
+@fails `veggiesdelight/*.js` in Creative Delight
+@jars creativecommon creativedelight
+@tier T2
+@reviewed 2026-12-03
+@from VD-08 VD-09 VD-11 VD-13 VD-16 VD-18 VD-20 VD-22 VD-24 VD-46
+@family server/data/food
+# VD-08 no own bell pepper
+> cdevtest reg item veggiesdelight:.*bellpepper(_seeds|_crate)?$
+reject verb=reg .*id=veggiesdelight:bellpepper(_seeds|_crate)?\b
+> cdevtest reg block ^veggiesdelight:(wild_)?bellpeppers?(_crop|_crate)?$
+expect verb=reg kind=block regex=\S*bellpepper\S* n=0
+# VD-09 the copied seasons (table in veggies_delight.md)
+> cdevtest tagsof veggiesdelight:broccoli_crop
+> cdevtest tagsof veggiesdelight:garlic_crop
+> cdevtest tagsof veggiesdelight:turnip_crop
+expect verb=tagsof id=veggiesdelight:broccoli_crop block_tags=\S*sereneseasons:spring_crops
+expect verb=tagsof id=veggiesdelight:garlic_crop block_tags=\S*sereneseasons:spring_crops
+expect verb=tagsof id=veggiesdelight:turnip_crop block_tags=\S*sereneseasons:spring_crops
+> cdevtest tagsof veggiesdelight:garlic_crop
+> cdevtest tagsof veggiesdelight:zucchini_crop
+expect verb=tagsof id=veggiesdelight:garlic_crop block_tags=\S*sereneseasons:summer_crops
+expect verb=tagsof id=veggiesdelight:zucchini_crop block_tags=\S*sereneseasons:summer_crops
+> cdevtest tagsof veggiesdelight:broccoli_crop
+> cdevtest tagsof veggiesdelight:cauliflower_crop
+> cdevtest tagsof veggiesdelight:garlic_crop
+> cdevtest tagsof veggiesdelight:sweet_potato_crop
+> cdevtest tagsof veggiesdelight:turnip_crop
+expect verb=tagsof id=veggiesdelight:broccoli_crop block_tags=\S*sereneseasons:autumn_crops
+expect verb=tagsof id=veggiesdelight:cauliflower_crop block_tags=\S*sereneseasons:autumn_crops
+expect verb=tagsof id=veggiesdelight:garlic_crop block_tags=\S*sereneseasons:autumn_crops
+expect verb=tagsof id=veggiesdelight:sweet_potato_crop block_tags=\S*sereneseasons:autumn_crops
+expect verb=tagsof id=veggiesdelight:turnip_crop block_tags=\S*sereneseasons:autumn_crops
+> cdevtest tagsof veggiesdelight:cauliflower_crop
+> cdevtest tagsof veggiesdelight:sweet_potato_crop
+> cdevtest tagsof veggiesdelight:turnip_crop
+expect verb=tagsof id=veggiesdelight:cauliflower_crop block_tags=\S*sereneseasons:winter_crops
+expect verb=tagsof id=veggiesdelight:sweet_potato_crop block_tags=\S*sereneseasons:winter_crops
+expect verb=tagsof id=veggiesdelight:turnip_crop block_tags=\S*sereneseasons:winter_crops
+# VD-11 no smoked bell pepper
+> cdevtest reg item ^veggiesdelight:smoked_bell
+expect verb=reg kind=item regex=\S*smoked_bell\S* n=0
+# VD-13 and VD-24 pot meals by hand only, never in the Create mixer
+> cdevtest makes veggiesdelight:broccoli_soup
+reject verb=makes id=(?!\S*(manual_only|from_slices))\S+ result=veggiesdelight:broccoli_soup\*\d+ serializer=minecraft:crafting_
+expect verb=makes id=\S*manual_only result=veggiesdelight:broccoli_soup\*
+> cdevtest makes veggiesdelight:cauliflower_soup
+reject verb=makes id=(?!\S*(manual_only|from_slices))\S+ result=veggiesdelight:cauliflower_soup\*\d+ serializer=minecraft:crafting_
+expect verb=makes id=\S*manual_only result=veggiesdelight:cauliflower_soup\*
+> cdevtest makes veggiesdelight:garlic_chicken_stew
+reject verb=makes id=(?!\S*(manual_only|from_slices))\S+ result=veggiesdelight:garlic_chicken_stew\*\d+ serializer=minecraft:crafting_
+expect verb=makes id=\S*manual_only result=veggiesdelight:garlic_chicken_stew\*
+> cdevtest makes veggiesdelight:turnip_beef_stew
+reject verb=makes id=(?!\S*(manual_only|from_slices))\S+ result=veggiesdelight:turnip_beef_stew\*\d+ serializer=minecraft:crafting_
+expect verb=makes id=\S*manual_only result=veggiesdelight:turnip_beef_stew\*
+> cdevtest makes veggiesdelight:cacciatore
+reject verb=makes id=(?!\S*(manual_only|from_slices))\S+ result=veggiesdelight:cacciatore\*\d+ serializer=minecraft:crafting_
+expect verb=makes id=\S*manual_only result=veggiesdelight:cacciatore\*
+> cdevtest makes veggiesdelight:shakshouka
+reject verb=makes id=(?!\S*(manual_only|from_slices))\S+ result=veggiesdelight:shakshouka\*\d+ serializer=minecraft:crafting_
+expect verb=makes id=\S*manual_only result=veggiesdelight:shakshouka\*
+# VD-16 fermented garlic honey only in the jar
+> cdevtest rdetail veggiesdelight:compat/vintagedelight/fermenting/fermented_garlic
+expect verb=rdetail id=veggiesdelight:compat/vintagedelight/fermenting/fermented_garlic serializer=\S+ result=veggiesdelight:fermented_garlic_honey\*1( |$)
+> cdevtest makes veggiesdelight:fermented_garlic_honey
+reject verb=makes id=\S+ result=veggiesdelight:fermented_garlic_honey\*\d+ serializer=(minecraft:crafting|farmersdelight:cooking)
+# VD-18 stack sizes
+> cdevtest item veggiesdelight:broccoli_soup
+expect verb=item item=veggiesdelight:broccoli_soup .*max_stack=32\b
+> cdevtest item veggiesdelight:carrot_juice
+expect verb=item item=veggiesdelight:carrot_juice .*max_stack=32\b
+> cdevtest item veggiesdelight:turnip_salad
+expect verb=item item=veggiesdelight:turnip_salad .*max_stack=32\b
+# VD-20 wraps need a tortilla
+> cdevtest rdetail creativedelight:shapeless/vegetables_wrap_manual_only
+expect verb=rdetail id=creativedelight:shapeless/vegetables_wrap_manual_only serializer=\S+ result=\S+( |$).*corn_delight:tortilla
+> cdevtest rdetail creativedelight:shapeless/chicken_fajitas_wrap_manual_only
+expect verb=rdetail id=creativedelight:shapeless/chicken_fajitas_wrap_manual_only serializer=\S+ result=\S+( |$).*corn_delight:tortilla
+> cdevtest makes veggiesdelight:vegetables_wrap
+> cdevtest makes veggiesdelight:chicken_fajitas_wrap
+reject verb=makes id=veggiesdelight:\S+ result=veggiesdelight:(vegetables_wrap|chicken_fajitas_wrap)\*
+# VD-22 sweet potato dough
+> cdevtest rdetail veggiesdelight:sweet_potato_dough_from_eggs
+expect verb=rdetail id=veggiesdelight:sweet_potato_dough_from_eggs serializer=\S+ result=veggiesdelight:sweet_potato_dough\*3( |$)
+> cdevtest rdetail veggiesdelight:sweet_potato_dough_from_water
+expect verb=rdetail id=veggiesdelight:sweet_potato_dough_from_water serializer=\S+ result=veggiesdelight:sweet_potato_dough\*3( |$)
+# VD-46 sliced sweet potato tags
+> cdevtest tagsof creativedelight:sliced_sweet_potato
+expect verb=tagsof id=creativedelight:sliced_sweet_potato .*item_tags=\S*forge:sliced_potato\b
+expect verb=tagsof id=creativedelight:sliced_sweet_potato .*item_tags=\S*forge:sliced_potatoes\b
+expect verb=tagsof id=creativedelight:sliced_sweet_potato .*item_tags=\S*forge:vegetables/sweet_potato\b
+expect verb=tagsof id=creativedelight:sliced_sweet_potato .*item_tags=\S*forge:vegetables/potato\b
+expect verb=tagsof id=creativedelight:sliced_sweet_potato .*item_tags=\S*creativedelight:food_type/raw/veggie/sliced\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
+
+## SQ-W3D-01 | Magic: disenchanter, printer, rotor, sculk, ender chest, pouch, cloud chest, compass
+@group A
+@commands `/cdevtest rdetail`, `makes` and `uses` of the recipes the writeups name
+@pass every check matches the value of the writeup
+@fails the recipes of Creative Magic
+@jars creativemagic creativecommon
+@tier T2
+@reviewed 2026-12-04
+@from RA-01 RA-02 RA-03 RA-04 RA-05 RA-06 RA-08 RA-07
+@family server/data/food
+pace 0.5
+# RA-01
+> cdevtest rdetail creativemagic:shaped/create_sandpaper_to_1_disenchanter_by_shaped
+expect verb=rdetail id=creativemagic:shaped/create_sandpaper_to_1_disenchanter_by_shaped serializer=\S+ result="?create_enchantment_industry:disenchanter\*
+> cdevtest uses create:experience_block
+expect verb=uses id=creativemagic:shaped/create_sandpaper_to_1_disenchanter_by_shaped .*
+> cdevtest uses create:item_drain
+expect verb=uses id=creativemagic:shaped/create_sandpaper_to_1_disenchanter_by_shaped .*
+# RA-02
+> cdevtest rdetail creativemagic:shaped/fluid_tank_to_1_printer_by_shaped
+expect verb=rdetail id=creativemagic:shaped/fluid_tank_to_1_printer_by_shaped serializer=\S+ result="?create_enchantment_industry:printer\*
+> cdevtest uses minecraft:dried_kelp
+expect verb=uses id=creativemagic:shaped/fluid_tank_to_1_printer_by_shaped .*
+> cdevtest rdetail creativemagic:shaped/propeller_to_1_experience_rotor_by_shaped
+expect verb=rdetail id=creativemagic:shaped/propeller_to_1_experience_rotor_by_shaped serializer=\S+ result="?create_enchantment_industry:experience_rotor\*
+> cdevtest uses create:propeller
+expect verb=uses id=creativemagic:shaped/propeller_to_1_experience_rotor_by_shaped .*
+# RA-03
+> cdevtest rdetail creativemagic:createmixing/experience_50_to_4_sculk_by_mixing
+expect verb=rdetail id=creativemagic:createmixing/experience_50_to_4_sculk_by_mixing serializer=\S+ result="?minecraft:sculk\*4\b
+expect verb=rdetail id=creativemagic:createmixing/experience_50_to_4_sculk_by_mixing part=fluids .*in:\S*experience\S*@50mB
+# RA-04
+> cdevtest uses botania:third_eye
+expect verb=uses id=minecraft:ender_chest .*
+> cdevtest uses minecraft:ender_pearl
+expect verb=uses id=botania:third_eye .*
+# RA-05 (the recipe; the pouch in use needs a client)
+> cdevtest rdetail creativemagic:enderstorage/ender_pouch
+expect verb=rdetail id=creativemagic:enderstorage/ender_pouch serializer=\S+ result="?enderstorage:ender_pouch\*
+> cdevtest uses immersiveengineering:hemp_fabric
+expect verb=uses id=creativemagic:enderstorage/ender_pouch .*
+# RA-06
+> cdevtest uses minecraft:ender_chest
+expect verb=uses id=cloudstorage:cloud_chest .*
+# RA-08
+> cdevtest uses botania:terrasteel_ingot
+expect verb=uses id=naturescompass:natures_compass .*
+# RA-07 note test: whether any recipe exists
+> cdevtest recipes explorerscompass
+expect verb=recipes text=explorerscompass n=\d+
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

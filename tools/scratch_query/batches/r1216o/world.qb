@@ -1,0 +1,373 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch list r1216o (2026-12-16): the Oxidized Test world after generators-and-tests #76, #77 and #79 (replaces r1212L SQ-OXD-20).
+
+@@title SQ-OXD-20 Oxidized Test world (r1216o, 2026-12-16; [creative_oxidation.md](../../../../feature_writeup/creative_oxidation.md) OXD-20; TODO `generators-and-tests #66`, `#76`, `#77`, `#79`)
+@@family server/load/pack
+@@feature creative_oxidation creative_devtools
+@@phase server
+@@date 2026-12-16
+@@reviewed 2026-12-16
+@@jars creativedevtools creativeengineering
+@@sources feature_writeup/creative_oxidation.md feature_writeup/old_plans_need_execute/plan_creative_oxidation.md
+@@code development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/oxidizedtest/OxidizedTestWorld.java development/creativeDevtools/src/main/resources/data/creativedevtools/worldgen/world_preset/oxidized_test.json
+@@prep level-type=creativedevtools:oxidized_test generate-structures=false
+
+## SQ-OXD-20 | Oxidized Test world: a fresh dedicated world of that type builds 37 copper and 11 iron lines, doors with both halves, nothing waterlogged
+@group A
+@commands fresh world with `level-type=creativedevtools:oxidized_test` (own boot); wait for the builder line; `gamerule randomTickSpeed`; forceload x 0-255, z 0-1023 (four 256-chunk boxes); `/cdevtest count` of each copper id in each of the 7 set boxes and of each iron id in its own set box (x1 = 4 + 35 * set, 31 wide, y -59 to -57, z 4 to 1023); judge tools/scratch_query/oxd20_check.py against kubejs/exported/oxidized_test_report.json
+@pass OXD-20 server part: log `[oxidizedtest] Oxidized Test built: 48 lines`; randomTickSpeed 0; oxd20_check.py exits 0 (48 lines, no skipped, each set count equals the report's per_set, total the sum, plain equal to each of the other six, no skipped column)
+@fails no builder line: preset or its world_preset/normal.json tag entry missing from the Devtools jar, isPreset layer signature out of step with oxidized_test.json, `[features] oxidizedTest` off; a count off: OxidizedTestWorld.build / statesOf / place; a box fault (y outside -59..-57, z2 past 1023) is the row's, not the product's
+@jars creativedevtools creativeengineering
+bootexpect Done \(
+waitlog \[oxidizedtest\] Oxidized Test built: 48 lines 600
+> gamerule randomTickSpeed
+expect Gamerule randomTickSpeed is currently set to: 0
+pace 0.5
+> forceload add 0 0 255 255
+> forceload add 0 256 255 511
+> forceload add 0 512 255 767
+> forceload add 0 768 255 1023
+sleep 20
+pace 0
+> cdevtest count 4 -59 4 34 -57 1023 create:copper_casing
+> cdevtest count 39 -59 4 69 -57 1023 create:copper_casing
+> cdevtest count 74 -59 4 104 -57 1023 create:copper_casing
+> cdevtest count 109 -59 4 139 -57 1023 create:copper_casing
+> cdevtest count 144 -59 4 174 -57 1023 create:copper_casing
+> cdevtest count 179 -59 4 209 -57 1023 create:copper_casing
+> cdevtest count 214 -59 4 244 -57 1023 create:copper_casing
+> cdevtest count 4 -59 4 34 -57 1023 create:fluid_pipe
+> cdevtest count 39 -59 4 69 -57 1023 create:fluid_pipe
+> cdevtest count 74 -59 4 104 -57 1023 create:fluid_pipe
+> cdevtest count 109 -59 4 139 -57 1023 create:fluid_pipe
+> cdevtest count 144 -59 4 174 -57 1023 create:fluid_pipe
+> cdevtest count 179 -59 4 209 -57 1023 create:fluid_pipe
+> cdevtest count 214 -59 4 244 -57 1023 create:fluid_pipe
+> cdevtest count 4 -59 4 34 -57 1023 create:encased_fluid_pipe
+> cdevtest count 39 -59 4 69 -57 1023 create:encased_fluid_pipe
+> cdevtest count 74 -59 4 104 -57 1023 create:encased_fluid_pipe
+> cdevtest count 109 -59 4 139 -57 1023 create:encased_fluid_pipe
+> cdevtest count 144 -59 4 174 -57 1023 create:encased_fluid_pipe
+> cdevtest count 179 -59 4 209 -57 1023 create:encased_fluid_pipe
+> cdevtest count 214 -59 4 244 -57 1023 create:encased_fluid_pipe
+> cdevtest count 4 -59 4 34 -57 1023 create:glass_fluid_pipe
+> cdevtest count 39 -59 4 69 -57 1023 create:glass_fluid_pipe
+> cdevtest count 74 -59 4 104 -57 1023 create:glass_fluid_pipe
+> cdevtest count 109 -59 4 139 -57 1023 create:glass_fluid_pipe
+> cdevtest count 144 -59 4 174 -57 1023 create:glass_fluid_pipe
+> cdevtest count 179 -59 4 209 -57 1023 create:glass_fluid_pipe
+> cdevtest count 214 -59 4 244 -57 1023 create:glass_fluid_pipe
+> cdevtest count 4 -59 4 34 -57 1023 create:mechanical_pump
+> cdevtest count 39 -59 4 69 -57 1023 create:mechanical_pump
+> cdevtest count 74 -59 4 104 -57 1023 create:mechanical_pump
+> cdevtest count 109 -59 4 139 -57 1023 create:mechanical_pump
+> cdevtest count 144 -59 4 174 -57 1023 create:mechanical_pump
+> cdevtest count 179 -59 4 209 -57 1023 create:mechanical_pump
+> cdevtest count 214 -59 4 244 -57 1023 create:mechanical_pump
+> cdevtest count 4 -59 4 34 -57 1023 create:smart_fluid_pipe
+> cdevtest count 39 -59 4 69 -57 1023 create:smart_fluid_pipe
+> cdevtest count 74 -59 4 104 -57 1023 create:smart_fluid_pipe
+> cdevtest count 109 -59 4 139 -57 1023 create:smart_fluid_pipe
+> cdevtest count 144 -59 4 174 -57 1023 create:smart_fluid_pipe
+> cdevtest count 179 -59 4 209 -57 1023 create:smart_fluid_pipe
+> cdevtest count 214 -59 4 244 -57 1023 create:smart_fluid_pipe
+> cdevtest count 4 -59 4 34 -57 1023 create:fluid_valve
+> cdevtest count 39 -59 4 69 -57 1023 create:fluid_valve
+> cdevtest count 74 -59 4 104 -57 1023 create:fluid_valve
+> cdevtest count 109 -59 4 139 -57 1023 create:fluid_valve
+> cdevtest count 144 -59 4 174 -57 1023 create:fluid_valve
+> cdevtest count 179 -59 4 209 -57 1023 create:fluid_valve
+> cdevtest count 214 -59 4 244 -57 1023 create:fluid_valve
+> cdevtest count 4 -59 4 34 -57 1023 create:copper_valve_handle
+> cdevtest count 39 -59 4 69 -57 1023 create:copper_valve_handle
+> cdevtest count 74 -59 4 104 -57 1023 create:copper_valve_handle
+> cdevtest count 109 -59 4 139 -57 1023 create:copper_valve_handle
+> cdevtest count 144 -59 4 174 -57 1023 create:copper_valve_handle
+> cdevtest count 179 -59 4 209 -57 1023 create:copper_valve_handle
+> cdevtest count 214 -59 4 244 -57 1023 create:copper_valve_handle
+> cdevtest count 4 -59 4 34 -57 1023 create:fluid_tank
+> cdevtest count 39 -59 4 69 -57 1023 create:fluid_tank
+> cdevtest count 74 -59 4 104 -57 1023 create:fluid_tank
+> cdevtest count 109 -59 4 139 -57 1023 create:fluid_tank
+> cdevtest count 144 -59 4 174 -57 1023 create:fluid_tank
+> cdevtest count 179 -59 4 209 -57 1023 create:fluid_tank
+> cdevtest count 214 -59 4 244 -57 1023 create:fluid_tank
+> cdevtest count 4 -59 4 34 -57 1023 create:hose_pulley
+> cdevtest count 39 -59 4 69 -57 1023 create:hose_pulley
+> cdevtest count 74 -59 4 104 -57 1023 create:hose_pulley
+> cdevtest count 109 -59 4 139 -57 1023 create:hose_pulley
+> cdevtest count 144 -59 4 174 -57 1023 create:hose_pulley
+> cdevtest count 179 -59 4 209 -57 1023 create:hose_pulley
+> cdevtest count 214 -59 4 244 -57 1023 create:hose_pulley
+> cdevtest count 4 -59 4 34 -57 1023 create:item_drain
+> cdevtest count 39 -59 4 69 -57 1023 create:item_drain
+> cdevtest count 74 -59 4 104 -57 1023 create:item_drain
+> cdevtest count 109 -59 4 139 -57 1023 create:item_drain
+> cdevtest count 144 -59 4 174 -57 1023 create:item_drain
+> cdevtest count 179 -59 4 209 -57 1023 create:item_drain
+> cdevtest count 214 -59 4 244 -57 1023 create:item_drain
+> cdevtest count 4 -59 4 34 -57 1023 create:spout
+> cdevtest count 39 -59 4 69 -57 1023 create:spout
+> cdevtest count 74 -59 4 104 -57 1023 create:spout
+> cdevtest count 109 -59 4 139 -57 1023 create:spout
+> cdevtest count 144 -59 4 174 -57 1023 create:spout
+> cdevtest count 179 -59 4 209 -57 1023 create:spout
+> cdevtest count 214 -59 4 244 -57 1023 create:spout
+> cdevtest count 4 -59 4 34 -57 1023 create:portable_fluid_interface
+> cdevtest count 39 -59 4 69 -57 1023 create:portable_fluid_interface
+> cdevtest count 74 -59 4 104 -57 1023 create:portable_fluid_interface
+> cdevtest count 109 -59 4 139 -57 1023 create:portable_fluid_interface
+> cdevtest count 144 -59 4 174 -57 1023 create:portable_fluid_interface
+> cdevtest count 179 -59 4 209 -57 1023 create:portable_fluid_interface
+> cdevtest count 214 -59 4 244 -57 1023 create:portable_fluid_interface
+> cdevtest count 4 -59 4 34 -57 1023 create:steam_engine
+> cdevtest count 39 -59 4 69 -57 1023 create:steam_engine
+> cdevtest count 74 -59 4 104 -57 1023 create:steam_engine
+> cdevtest count 109 -59 4 139 -57 1023 create:steam_engine
+> cdevtest count 144 -59 4 174 -57 1023 create:steam_engine
+> cdevtest count 179 -59 4 209 -57 1023 create:steam_engine
+> cdevtest count 214 -59 4 244 -57 1023 create:steam_engine
+> cdevtest count 4 -59 4 34 -57 1023 create:copper_ladder
+> cdevtest count 39 -59 4 69 -57 1023 create:copper_ladder
+> cdevtest count 74 -59 4 104 -57 1023 create:copper_ladder
+> cdevtest count 109 -59 4 139 -57 1023 create:copper_ladder
+> cdevtest count 144 -59 4 174 -57 1023 create:copper_ladder
+> cdevtest count 179 -59 4 209 -57 1023 create:copper_ladder
+> cdevtest count 214 -59 4 244 -57 1023 create:copper_ladder
+> cdevtest count 4 -59 4 34 -57 1023 create:copper_bars
+> cdevtest count 39 -59 4 69 -57 1023 create:copper_bars
+> cdevtest count 74 -59 4 104 -57 1023 create:copper_bars
+> cdevtest count 109 -59 4 139 -57 1023 create:copper_bars
+> cdevtest count 144 -59 4 174 -57 1023 create:copper_bars
+> cdevtest count 179 -59 4 209 -57 1023 create:copper_bars
+> cdevtest count 214 -59 4 244 -57 1023 create:copper_bars
+> cdevtest count 4 -59 4 34 -57 1023 create:copper_scaffolding
+> cdevtest count 39 -59 4 69 -57 1023 create:copper_scaffolding
+> cdevtest count 74 -59 4 104 -57 1023 create:copper_scaffolding
+> cdevtest count 109 -59 4 139 -57 1023 create:copper_scaffolding
+> cdevtest count 144 -59 4 174 -57 1023 create:copper_scaffolding
+> cdevtest count 179 -59 4 209 -57 1023 create:copper_scaffolding
+> cdevtest count 214 -59 4 244 -57 1023 create:copper_scaffolding
+> cdevtest count 4 -59 4 34 -57 1023 create:copper_door
+> cdevtest count 39 -59 4 69 -57 1023 create:copper_door
+> cdevtest count 74 -59 4 104 -57 1023 create:copper_door
+> cdevtest count 109 -59 4 139 -57 1023 create:copper_door
+> cdevtest count 144 -59 4 174 -57 1023 create:copper_door
+> cdevtest count 179 -59 4 209 -57 1023 create:copper_door
+> cdevtest count 214 -59 4 244 -57 1023 create:copper_door
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:blue_copper_lamp
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:blue_copper_lamp
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:blue_copper_lamp
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:blue_copper_lamp
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:blue_copper_lamp
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:blue_copper_lamp
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:blue_copper_lamp
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:copper_bars
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:copper_bars
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:copper_bars
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:copper_bars
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:copper_bars
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:copper_bars
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:copper_bars
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:copper_bars_overlay
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:copper_bars_overlay
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:copper_bars_overlay
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:copper_bars_overlay
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:copper_bars_overlay
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:copper_bars_overlay
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:copper_bars_overlay
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:copper_catwalk
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:copper_catwalk
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:copper_catwalk
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:copper_catwalk
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:copper_catwalk
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:copper_catwalk
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:copper_catwalk
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:copper_catwalk_stairs
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:copper_catwalk_stairs
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:copper_catwalk_stairs
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:copper_catwalk_stairs
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:copper_catwalk_stairs
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:copper_catwalk_stairs
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:copper_catwalk_stairs
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:copper_hull
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:copper_hull
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:copper_hull
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:copper_hull
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:copper_hull
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:copper_hull
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:copper_hull
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:copper_mesh_fence
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:copper_mesh_fence
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:copper_mesh_fence
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:copper_mesh_fence
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:copper_mesh_fence
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:copper_mesh_fence
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:copper_mesh_fence
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:copper_sheet_metal
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:copper_sheet_metal
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:copper_sheet_metal
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:copper_sheet_metal
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:copper_sheet_metal
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:copper_sheet_metal
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:copper_sheet_metal
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:copper_support
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:copper_support
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:copper_support
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:copper_support
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:copper_support
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:copper_support
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:copper_support
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:green_copper_lamp
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:green_copper_lamp
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:green_copper_lamp
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:green_copper_lamp
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:green_copper_lamp
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:green_copper_lamp
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:green_copper_lamp
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:locked_copper_door
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:locked_copper_door
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:locked_copper_door
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:locked_copper_door
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:locked_copper_door
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:locked_copper_door
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:locked_copper_door
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:red_copper_lamp
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:red_copper_lamp
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:red_copper_lamp
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:red_copper_lamp
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:red_copper_lamp
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:red_copper_lamp
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:red_copper_lamp
+> cdevtest count 4 -59 4 34 -57 1023 createdeco:yellow_copper_lamp
+> cdevtest count 39 -59 4 69 -57 1023 createdeco:yellow_copper_lamp
+> cdevtest count 74 -59 4 104 -57 1023 createdeco:yellow_copper_lamp
+> cdevtest count 109 -59 4 139 -57 1023 createdeco:yellow_copper_lamp
+> cdevtest count 144 -59 4 174 -57 1023 createdeco:yellow_copper_lamp
+> cdevtest count 179 -59 4 209 -57 1023 createdeco:yellow_copper_lamp
+> cdevtest count 214 -59 4 244 -57 1023 createdeco:yellow_copper_lamp
+> cdevtest count 4 -59 4 34 -57 1023 design_decor:copper_boiler
+> cdevtest count 39 -59 4 69 -57 1023 design_decor:copper_boiler
+> cdevtest count 74 -59 4 104 -57 1023 design_decor:copper_boiler
+> cdevtest count 109 -59 4 139 -57 1023 design_decor:copper_boiler
+> cdevtest count 144 -59 4 174 -57 1023 design_decor:copper_boiler
+> cdevtest count 179 -59 4 209 -57 1023 design_decor:copper_boiler
+> cdevtest count 214 -59 4 244 -57 1023 design_decor:copper_boiler
+> cdevtest count 4 -59 4 34 -57 1023 design_decor:copper_bolt
+> cdevtest count 39 -59 4 69 -57 1023 design_decor:copper_bolt
+> cdevtest count 74 -59 4 104 -57 1023 design_decor:copper_bolt
+> cdevtest count 109 -59 4 139 -57 1023 design_decor:copper_bolt
+> cdevtest count 144 -59 4 174 -57 1023 design_decor:copper_bolt
+> cdevtest count 179 -59 4 209 -57 1023 design_decor:copper_bolt
+> cdevtest count 214 -59 4 244 -57 1023 design_decor:copper_bolt
+> cdevtest count 4 -59 4 34 -57 1023 design_decor:copper_catwalk
+> cdevtest count 39 -59 4 69 -57 1023 design_decor:copper_catwalk
+> cdevtest count 74 -59 4 104 -57 1023 design_decor:copper_catwalk
+> cdevtest count 109 -59 4 139 -57 1023 design_decor:copper_catwalk
+> cdevtest count 144 -59 4 174 -57 1023 design_decor:copper_catwalk
+> cdevtest count 179 -59 4 209 -57 1023 design_decor:copper_catwalk
+> cdevtest count 214 -59 4 244 -57 1023 design_decor:copper_catwalk
+> cdevtest count 4 -59 4 34 -57 1023 design_decor:copper_floodlight
+> cdevtest count 39 -59 4 69 -57 1023 design_decor:copper_floodlight
+> cdevtest count 74 -59 4 104 -57 1023 design_decor:copper_floodlight
+> cdevtest count 109 -59 4 139 -57 1023 design_decor:copper_floodlight
+> cdevtest count 144 -59 4 174 -57 1023 design_decor:copper_floodlight
+> cdevtest count 179 -59 4 209 -57 1023 design_decor:copper_floodlight
+> cdevtest count 214 -59 4 244 -57 1023 design_decor:copper_floodlight
+> cdevtest count 4 -59 4 34 -57 1023 design_decor:copper_large_chain
+> cdevtest count 39 -59 4 69 -57 1023 design_decor:copper_large_chain
+> cdevtest count 74 -59 4 104 -57 1023 design_decor:copper_large_chain
+> cdevtest count 109 -59 4 139 -57 1023 design_decor:copper_large_chain
+> cdevtest count 144 -59 4 174 -57 1023 design_decor:copper_large_chain
+> cdevtest count 179 -59 4 209 -57 1023 design_decor:copper_large_chain
+> cdevtest count 214 -59 4 244 -57 1023 design_decor:copper_large_chain
+> cdevtest count 4 -59 4 34 -57 1023 design_decor:copper_light
+> cdevtest count 39 -59 4 69 -57 1023 design_decor:copper_light
+> cdevtest count 74 -59 4 104 -57 1023 design_decor:copper_light
+> cdevtest count 109 -59 4 139 -57 1023 design_decor:copper_light
+> cdevtest count 144 -59 4 174 -57 1023 design_decor:copper_light
+> cdevtest count 179 -59 4 209 -57 1023 design_decor:copper_light
+> cdevtest count 214 -59 4 244 -57 1023 design_decor:copper_light
+> cdevtest count 4 -59 4 34 -57 1023 immersive_weathering:cut_iron
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_cut_iron
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_cut_iron
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_cut_iron
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_cut_iron
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_cut_iron
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_cut_iron
+> cdevtest count 4 -59 4 34 -57 1023 immersive_weathering:plate_iron
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_plate_iron
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_plate_iron
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_plate_iron
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_plate_iron
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_plate_iron
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_plate_iron
+> cdevtest count 4 -59 4 34 -57 1023 minecraft:iron_bars
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_iron_bars
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_iron_bars
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_iron_bars
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_iron_bars
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_iron_bars
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_iron_bars
+> cdevtest count 4 -59 4 34 -57 1023 minecraft:iron_door
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_iron_door
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_iron_door
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_iron_door
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_iron_door
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_iron_door
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_iron_door
+> cdevtest count 4 -59 4 34 -57 1023 minecraft:iron_trapdoor
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_iron_trapdoor
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_iron_trapdoor
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_iron_trapdoor
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_iron_trapdoor
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_iron_trapdoor
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_iron_trapdoor
+> cdevtest count 4 -59 4 34 -57 1023 immersive_weathering:cut_iron_slab
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_cut_iron_slab
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_cut_iron_slab
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_cut_iron_slab
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_cut_iron_slab
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_cut_iron_slab
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_cut_iron_slab
+> cdevtest count 4 -59 4 34 -57 1023 immersive_weathering:cut_iron_stairs
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_cut_iron_stairs
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_cut_iron_stairs
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_cut_iron_stairs
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_cut_iron_stairs
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_cut_iron_stairs
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_cut_iron_stairs
+> cdevtest count 4 -59 4 34 -57 1023 immersive_weathering:cut_iron_vertical_slab
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_cut_iron_vertical_slab
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_cut_iron_vertical_slab
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_cut_iron_vertical_slab
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_cut_iron_vertical_slab
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_cut_iron_vertical_slab
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_cut_iron_vertical_slab
+> cdevtest count 4 -59 4 34 -57 1023 immersive_weathering:plate_iron_slab
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_plate_iron_slab
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_plate_iron_slab
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_plate_iron_slab
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_plate_iron_slab
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_plate_iron_slab
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_plate_iron_slab
+> cdevtest count 4 -59 4 34 -57 1023 immersive_weathering:plate_iron_stairs
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_plate_iron_stairs
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_plate_iron_stairs
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_plate_iron_stairs
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_plate_iron_stairs
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_plate_iron_stairs
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_plate_iron_stairs
+> cdevtest count 4 -59 4 34 -57 1023 immersive_weathering:plate_iron_vertical_slab
+> cdevtest count 39 -59 4 69 -57 1023 immersive_weathering:exposed_plate_iron_vertical_slab
+> cdevtest count 74 -59 4 104 -57 1023 immersive_weathering:weathered_plate_iron_vertical_slab
+> cdevtest count 109 -59 4 139 -57 1023 immersive_weathering:rusted_plate_iron_vertical_slab
+> cdevtest count 144 -59 4 174 -57 1023 immersive_weathering:waxed_exposed_plate_iron_vertical_slab
+> cdevtest count 179 -59 4 209 -57 1023 immersive_weathering:waxed_weathered_plate_iron_vertical_slab
+> cdevtest count 214 -59 4 244 -57 1023 immersive_weathering:waxed_rusted_plate_iron_vertical_slab
+pace 0.5
+sleep 2
+shell python3 -I "$INST/tools/scratch_query/oxd20_check.py"
+> forceload remove all
+reject \[oxidizedtest\] could not
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|Too many chunks)

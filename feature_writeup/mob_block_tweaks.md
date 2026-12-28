@@ -5,21 +5,6 @@ listed here in the backlog, are in [gear_tuning.md](gear_tuning.md).
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=458d9937964d -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (Testing 8), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `farming/trees #1` | Testing | S+ P T | Leaf life distance + decay timing + Fast Leaf Decay port |
-| `flowers #3` | Testing | S+ P | Bushier Flowers worldgen off file by file |
-| `mobs/tweaks #1` | Testing | S~ P | Mob and block tweaks |
-| `mobs/tweaks #5` | Testing | S P T | Quark monster boxes |
-| `mobs/tweaks #6` | Testing | S C P | Named mobs |
-| `mobs/tweaks #7` | Testing | S~ P | Seagulls can't take lunchboxes |
-| `mobs/tweaks #12` | Testing | C | MCA villager eye color |
-| `mobs/tweaks #15` | Testing | S P | Villagers: gates solid, Dramatic Doors usable, ladders |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Bubble columns don't push big water mobs (squid, dolphins, turtles, Alex's Mobs whales, sharks, seals, giant squid) | DEPLOYED with 1.0.6 (built 2026-10-02, staged for 1.0.5 as `BC`); in-game test pending |
@@ -38,7 +23,7 @@ listed here in the backlog, are in [gear_tuning.md](gear_tuning.md).
   now in `disabledmods/`). MT-01 to MT-25 untested in game (BR-28 stays in its writeup). Findings F1 to F7 (section 4);
   F6 (diagonal-only leaves) is a possible follow-up.
 - **Files to open:** [BubbleColumnImmunityMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BubbleColumnImmunityMixin.java),
-  [BushierFlowersDisableMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BushierFlowersDisableMixin.java),
+  [BushierFlowersDisableMixin](../development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/BushierFlowersDisableMixin.java),
   [FeedingTroughModuleMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/FeedingTroughModuleMixin.java),
   [block_properties.js](../kubejs/startup_scripts/changes/block_properties.js),
   [LeafDecayRange](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/block/LeafDecayRange.java),
@@ -95,7 +80,7 @@ for them. Players, items, boats and every other mob are unchanged.
 | Bone meal on a vanilla flower | grown bush | vanilla bone meal (Flower Patch's behavior) |
 | Bone meal on a grown bush | pops a loose flower | vanilla bone meal |
 | Dispenser with bone meal | same as above | vanilla |
-| Worldgen | grown bushes in plains, meadow, flower forest, swamp, default | none (5 biome modifiers replaced by `forge:none`) |
+| Worldgen | grown bushes in plains, meadow, flower forest, swamp, default | none (5 biome modifiers replaced by `creativeworldgen:off`) |
 | Crafting | | 4 of a flower -> its grown bush, shapeless (13 bushes: allium, azure bluet, blue orchid, cornflower, dandelion, lily of the valley, orange / pink / red / white tulip, oxeye daisy, poppy, wither rose) |
 
 Existing bushes, their dye recipes and potted versions stay.
@@ -149,7 +134,7 @@ its `removeBlock`. The port removes leaves in `tick`, so that hook never fired. 
 same IW method after the port's `removeBlock` (IW's chance `spawn_entity_from_decay` 0.3, its blacklist, a 1-5 layer
 pile in the leaf's place that then falls, the falling-leaves particles). Switch: `[leaf_decay] leafPiles` (default
 true). How tall a pile must be to slow you: since 2026-11-15 `[surface.passthrough.leaf_pile] minLayers` (default 4, shared
-with Twigs bamboo leaves; the pass-through `leaf_pile` tier, [plan_passthrough.md](plan_passthrough.md) 3.1). Until
+with Twigs bamboo leaves; the pass-through `leaf_pile` tier, [plan_passthrough.md](plans_archive/plan_passthrough.md) 3.1). Until
 then `[leaf_piles] slowFromLayers` and `mixin/LeafPileSlowMixin` (both removed; an old value is carried on boot by
 `surface/LeafPileMigration`). The WTHIT Walk Through line uses the same value. The server sends its values to clients.
 
@@ -288,7 +273,7 @@ dead.
 
 ### 2.10 Squid and cachalot whales (added 2026-11-02, TODO `mobs/tweaks #18`; reworked 2026-11-24, `creative-compat-publish #9`)
 
-Owner ruling W17 (2026-11-23, [plan_wave1_publish.md](plan_wave1_publish.md); supersedes the 2026-11-02 flee tuning and
+Owner ruling W17 (2026-11-23, [plan_wave1_publish.md](plans_archive/plan_wave1_publish.md); supersedes the 2026-11-02 flee tuning and
 its `[giant_squid]` config, which is gone):
 
 - **Squid and glow squid flee cachalot whales.** A vanilla squid or glow squid in water swims away from any Alex's Mobs
@@ -303,7 +288,7 @@ Creative Compat: `AmGiantSquidAvoidWhalesMixin` (cancels the goal's `canUse`, ga
 `mobs/SquidsAndWhales` (goals added on `EntityJoinLevelEvent`, server side, registered only with Alex's Mobs loaded).
 The radii are fixed (16, 24, 12); no config. Queue: SQ-MT-04 to -06 (SQ-PSM-08 superseded).
 
-### 2.11 Iron golem farm cooldown (added 2026-11-16, R2, [plan_small_fixes_1116.md](plan_small_fixes_1116.md) P6)
+### 2.11 Iron golem farm cooldown (added 2026-11-16, R2, [plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md) P6)
 
 A village that loses iron golems fast stops summoning new ones for a while; it replaces Quark's "Disable Iron Farms"
 nerf, which stays off (2.13). Creative Compat `mobs/GolemCooldown` (SavedData `creativecompat_golem_cooldown`, one per
@@ -336,6 +321,18 @@ blocks and the tripwire hook dupe. Off: Nerf Mending, No Nerf for Mending II, di
 Farms (iron golems would drop no iron; 2.11 limits farms instead), Disable Ice Roads (boats would not glide on ice;
 2.12 slows them instead).
 
+### 2.14 Alex's Mobs searches run less often (added 2026-12-26, `mobs/tweaks #17`)
+
+Marked list: [alexs_mobs.csv](audits/2026-12-24/alexs_mobs.csv). Creative Compat mixins, gated on Alex's Mobs in
+`CompatMixinPlugin`:
+
+| Mixin | Change |
+|---|---|
+| `AmCaravanCooldownMixin` | elephant, gorilla and leafcutter ant caravan goals: the entity search at most once per 20 ticks per animal; 20 ticks' wait after a failed or unreachable path |
+| `AmSearchRangeMixin` | gorilla leaf search and grizzly bear beehive search range 32 -> 16 |
+| `AmSugarGliderWallMixin` | sugar glider keeps each wall check for 5 ticks (was every tick); a new block is checked at once |
+| `AmPupfishSearchMixin` | devils hole pupfish pool search every 200 ticks (was 10) until it is found |
+
 ## 3. What the pack changes
 
 - **Bubble columns:** `BubbleColumnImmunityMixin` cancels `BubbleColumnBlock#entityInside` (SRG `m_7892_`) at the head
@@ -343,8 +340,10 @@ Farms (iron golems would drop no iron; 2.11 limits farms instead), Disable Ice R
   mobs that override those without calling super.
 - **Bushier Flowers:** `BushierFlowersDisableMixin` empties `ModBlocks.validFlowers` and `grownFlowers` after the class
   initializes, so both of the mod's growth paths miss every check and fall through to vanilla. Worldgen: the mod's 5
-  biome modifier files are overridden with `{"type": "forge:none"}` in `kubejs/data/bushierflowers/forge/biome_modifier/`.
-  Recipes: [flowers.js](../kubejs/server_scripts/other/flowers.js).
+  biome modifier files are overridden with `{"type": "creativeworldgen:off"}` in `kubejs/data/bushierflowers/forge/biome_modifier/`.
+  Recipes: [flowers.js](../kubejs/server_scripts/other/flowers.js). Buzzier Bees' short flower fertilizing (bone meal pops
+  a copy of any flower block) would pop a grown bush, so the 13 grown bushes are on `buzzier_bees:flower_blacklist`
+  (flowers.js, 2026-12-10, `mob-and-block-tweaks #6`); loose flowers still pop a copy.
 - **Trough:** `FeedingTroughModuleMixin` (head and return of `FeedingTroughModule#temptWithTroughs`) with the stamp on
   `TemptGoal` added by `TemptGoalTroughRetryMixin` through the `compat/TroughRetryAccess` interface.
 - **Block properties:** `BlockEvents.modification` in [block_properties.js](../kubejs/startup_scripts/changes/block_properties.js).
@@ -438,7 +437,7 @@ Farms (iron golems would drop no iron; 2.11 limits farms instead), Disable Ice R
 
 ## 5. File map
 
-- patcherMod mixins: [BubbleColumnImmunityMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BubbleColumnImmunityMixin.java), [BushierFlowersDisableMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BushierFlowersDisableMixin.java), [FeedingTroughModuleMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/FeedingTroughModuleMixin.java), [TemptGoalTroughRetryMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/TemptGoalTroughRetryMixin.java); [compat/TroughRetryAccess.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat/TroughRetryAccess.java); `CEConfig.Perf.troughMissCooldownTicks`.
+- patcherMod mixins: [BubbleColumnImmunityMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BubbleColumnImmunityMixin.java), [BushierFlowersDisableMixin](../development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/BushierFlowersDisableMixin.java), [FeedingTroughModuleMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/FeedingTroughModuleMixin.java), [TemptGoalTroughRetryMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/TemptGoalTroughRetryMixin.java); [compat/TroughRetryAccess.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat/TroughRetryAccess.java); `CEConfig.Perf.troughMissCooldownTicks`.
 - Leaf decay: [LeavesDecayRangeMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LeavesDecayRangeMixin.java), [block/LeafDecayRange.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/block/LeafDecayRange.java), [block/FastLeafDecayPort.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/block/FastLeafDecayPort.java) (registered in `CreativeEngineering`), `CEConfig.LeafDecay`; tools [leaf_path_scan.py](../tools/leaf_path_scan.py), [leaf_path_probe.js](../tools/leaf_path_probe.js), [leaf_decay_probe.js](../tools/leaf_decay_probe.js). `disabledmods/FastLeafDecay-30.jar` (removed, row gone from [mod_sides.md](../mod_sides.md)).
 - MCA eyes: [McaCombEyeColourMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/McaCombEyeColourMixin.java) (client), lang `creativeengineering.mca_eyes.*`; how MCA picks eyes: [briefs/mobs_tweaks.md](briefs/mobs_tweaks.md) tweaks #12.
 - Named mobs: [mobs/NamedMobs.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mobs/NamedMobs.java) (registered in `CreativeEngineering`), `CEConfig.NamedMobs`, patcherMod lang `chat.creativeengineering.named_mob.title`.
@@ -462,6 +461,10 @@ Farms (iron golems would drop no iron; 2.11 limits farms instead), Disable Ice R
 
 ## 7. In-game test suite
 
+- [ ] **SQ-MT-19 Elephant caravan:** 4 elephants near a tusked leader in a pen follow it within 1200 ticks (at least 3 of 4
+  within 14 blocks), and again after the leader is moved 28 blocks.
+- [ ] **SQ-MT-20 Grizzly beehive:** bears find and empty a full bee nest 10 blocks away.
+- [ ] **SQ-MT-21 Gorillas and sugar gliders:** gorillas still pick leaves within 16 blocks; sugar gliders still climb a log wall.
 - [ ] **MT-01 Squid ignore columns:** soul sand column in a 1 × 1 water pillar, push a squid in -> it swims normally,
   not shot up. Same for a dolphin and a turtle.
 - [ ] **MT-02 Magma column:** magma column, a glow squid inside -> not pulled to the floor.
@@ -471,9 +474,9 @@ Farms (iron golems would drop no iron; 2.11 limits farms instead), Disable Ice R
   again. Remove the override.
 - [ ] **MT-06 No bush from bone meal:** bone meal on a poppy -> vanilla behavior (or Flower Patch's), no grown poppy.
 - [ ] **MT-07 Grown bush, bone meal:** bone meal on an existing grown poppy -> no loose poppy popped off.
-- [ ] **MT-08 Dispenser:** dispenser with bone meal facing a dandelion -> no grown dandelion.
+- [x] **MT-08 Dispenser:** dispenser with bone meal facing a dandelion -> no grown dandelion. *2026-12-04 scratch server PASSED (r1204, SQ-W3G-09).*
 - [ ] **MT-09 No worldgen:** new chunks in plains, meadow, flower forest and swamp -> no Bushier Flowers bushes.
-- [ ] **MT-10 Craft a bush:** 4 cornflowers in the grid -> 1 grown cornflower.
+- [x] **MT-10 Craft a bush:** 4 cornflowers in the grid -> 1 grown cornflower. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-12).*
 - [ ] **MT-11 Trough still works:** two adult cows, a Quark feeding trough with wheat within 10 blocks, no player
   nearby -> they eat from it and breed.
 - [ ] **MT-12 Trough off switch:** `[perf] troughMissCooldownTicks = 0` -> same as MT-11 (and vanilla-Quark cost). Put
@@ -546,13 +549,14 @@ Farms (iron golems would drop no iron; 2.11 limits farms instead), Disable Ice R
   world, also after a relog. Change the eyes, press Escape -> nothing saved, no use lost. Pick a hairstyle after
   changing the eyes -> both saved, 2 uses lost. A heterochromia villager shows its fixed two-color art.
 
-- [ ] **MT-34 Box stays:** find or `/setblock` a `quark:monster_box`, walk up -> it growls, mobs spawn, the box stays
-  and its flames stop.
+- [x] **MT-34 Box stays:** find or `/setblock` a `quark:monster_box`, walk up -> it growls, mobs spawn, the box stays
+  and its flames stop. *2026-12-04 scratch server PASSED (r1204, SQ-W2G-11).*
 - [ ] **MT-35 Reward:** kill the wave -> one stack pops out of the box top once (ender chest sound); walking up again
   within the cooldown does nothing.
 - [ ] **MT-36 Re-arm:** `[monster_box] cooldownTicks = 200` (game stopped), repeat -> 10 s after the reward the
   flames are back and it growls again.
 - [ ] **MT-37 Off switch:** `vaultMode = false` -> Quark behavior (the box breaks itself after spawning).
+- [ ] **MT-39 Sleeping villagers:** an adult and a baby Minecraft Comes Alive villager asleep in beds -> arms and legs lie straight along the body and do not move (CQ-MT-39).
 - [ ] **MT-47 Single item:** over several waves, each reward is exactly one stack from the reward table; never a
   monster box, TNT or infested block. Wave mobs drop only their normal loot.
 - [ ] **MT-48 Obsidian hardness:** survival, diamond pickaxe -> about 9.4 s, same as obsidian next to it; iron pickaxe
@@ -582,6 +586,9 @@ Farms (iron golems would drop no iron; 2.11 limits farms instead), Disable Ice R
 - [ ] **MT-55 Quark nerfs:** an enderman by a grass field never picks up a block; a creeper blows up blocks; killing a
   sheep drops no wool; a villager with a cure discount loses it when zombified again; an iron golem still drops iron;
   Mending repairs as before; an Elytra works in the Overworld.
+- [ ] **MT-66 Nether mob loot [scratch]:** in the Nether, kill 10 zombified piglins as a player, restart the server, kill 10
+  more -> both times loot and XP drop; `config/pdgamerules-common.toml` still holds only Nether `doMobLoot = "true"`
+  (Per-Dimension Game Rules' example, Nether loot off, is gone: ruling R21, `mob-and-block-tweaks #15`, `#16`).
 
 ## 8. History
 
@@ -590,7 +597,7 @@ Farms (iron golems would drop no iron; 2.11 limits farms instead), Disable Ice R
 - 2026-10-03: feeding-trough retry (perf fix, shipped in 1.0.4).
 - 2026-10-10: Bushier Flowers growth and worldgen off, 4-flower recipes (shipped in 1.0.6).
 - 2026-10-18: this writeup; findings F1 to F4; tests MT-01 to MT-12. No code changed.
-- 2026-10-19: leaf decay range ([TODO](todo/TODO.md) `farming/trees #1`): `[leaf_decay]` (default 12), `LeavesDecayRangeMixin`
+- 2026-10-19: leaf decay range ([TODO](todo/todo.csv) `farming/trees #1`): `[leaf_decay]` (default 12), `LeavesDecayRangeMixin`
   + `LeafDecayRange`, Creative Common 1.0.9 rebuilt into `mods/` (not deployed). Every tree feature and template measured
   (longest 10); scratch server: MT-13 to MT-16 passed. Findings F5, F6; tools leaf_path_scan.py, leaf_path_probe.js.
 - 2026-10-19 (later): decay only after a neighbor change (`onlyWhenDisturbed`, tick hook) and Fast Leaf Decay ported

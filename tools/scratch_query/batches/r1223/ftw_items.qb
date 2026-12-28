@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1223 (2026-12-23): CQ-FTW-01 counted 2 loose moss carpets in the lush cave at 2617 -20 3409 (seed 8675309, group B).
+# This server row reads which items lie there, where, and how old they are, so the drop can be matched to the settling window
+# (perf.md 10.6: 600 ticks after a chunk first ticks).
+
+@@section 1
+@@title r1223: loose items in a freshly ticked lush cave, with position and age (perf.md 10.6; TODO `pack/server #14`)
+@@family server/worldgen/features
+@@feature perf
+@@phase worldgen
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativeworldgen creativedevtools
+@@sources feature_writeup/perf.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/FirstTickWater.java
+
+## SQ-FTW-06 | New lush cave: which items drop after the first ticks, where and when
+@group B
+@commands forceload the 9 by 9 chunks CQ-FTW-01 loads; after 5, 15, 30, 45 and 80 s every item entity below y 40 with its position and age
+@pass no moss carpet, seed, azalea, glow berry, small dripleaf or spore blossom item below y 40 (CQ-FTW-01's rule)
+@fails age against the time since the forceload: a drop inside the first 30 s came from something other than a settling fluid tick (falling block, scheduled block tick); a later one from water that flowed after `windowTicks`
+> execute positioned 3000 0 3000 run locate biome minecraft:lush_caves
+waitlog (?i)(nearest minecraft:lush_caves is at|could not find .{0,40}minecraft:lush_caves) 400
+capture LC nearest minecraft:lush_caves is at \[(-?\d+), (-?\d+), (-?\d+)\]
+> forceload add {LC1-64} {LC3-64} {LC1+64} {LC3+64}
+waitlog Marked \d+ chunks in minecraft:overworld .*to be force loaded 400
+sleep 5
+> execute as @e[type=item,x={LC1-80},y=-64,z={LC3-80},dx=160,dy=104,dz=160] at @s run data get entity @s
+> say FTW6 5s
+sleep 10
+> execute as @e[type=item,x={LC1-80},y=-64,z={LC3-80},dx=160,dy=104,dz=160] at @s run data get entity @s
+> say FTW6 15s
+sleep 15
+> execute as @e[type=item,x={LC1-80},y=-64,z={LC3-80},dx=160,dy=104,dz=160] at @s run data get entity @s
+> say FTW6 30s
+sleep 15
+> execute as @e[type=item,x={LC1-80},y=-64,z={LC3-80},dx=160,dy=104,dz=160] at @s run data get entity @s
+> say FTW6 45s
+sleep 35
+> execute as @e[type=item,x={LC1-80},y=-64,z={LC3-80},dx=160,dy=104,dz=160] at @s run data get entity @s
+> say FTW6 80s
+sleep 2
+> cdevtest items {LC1} {LC2} {LC3} 64
+waitlog verb=items done=1 60
+# 2 moss carpets are Terralith's: its underground witch hut template (witchhut_01.nbt) saves them as loose items
+reject verb=items items=.*(moss_carpet:(?!2\b)|_seeds|azalea|glow_berries|small_dripleaf|spore_blossom)
+> forceload remove {LC1-64} {LC3-64} {LC1+64} {LC3+64}

@@ -49,6 +49,7 @@ global.removedItems.push(
 	i.cast_iron_spring,
 	i.small_cast_iron_spring,
 	i.steel_rod,
+	i.rose_gold_rod,
 	i.steel_wire,
 	i.steel_ingot,
 	i.brass_knife,
@@ -80,7 +81,7 @@ global.removedItems.push(
 	i.netherite_nugget,
 	i.netherite_sheet,
 	i.copper_shield,
-	i.nugget_copper_create,
+	i.nugget_copper_ie,
 	i.crushed_quicksilver_pile,
 	i.createaddition_spool,
 	i.creative_energy,
@@ -98,6 +99,10 @@ global.removedItems.push(
 	i.rusty_iron_ingot,
 	i.rusty_iron_nugget,
 	i.rusty_sheet_metal,
+	i.rusty_iron_plate,
+	i.rusty_iron_plate_slab,
+	i.rusty_iron_plate_stairs,
+	i.rusty_iron_plate_vertical_slab,
 	i.blaze_spring,
 	i.calorite_spring,
 	i.desh_spring,
@@ -370,7 +375,7 @@ global.removedItems.push(
 	// Nut butter and jam sandwiches take the forge:jams tag, so Fruits Delight's jams cover them.
 	i.jelly_bottle,
 	i.glow_jelly_bottle,
-	// No prickly pear source in the pack (Ecologics is not installed), so the juice cannot be made (delightful.md 2.6).
+	// No prickly pear source without Ecologics, which is not installed (delightful.md 2.6); taken off the list with it, below
 	i.prickly_pear_juice,
 	// Neapolitan's Strawberry Banana Smoothie, the only smoothie (TODO dishes/sweets #5); recipe removed in Creative Delight
 	// neapolitan/recipes.js
@@ -392,16 +397,59 @@ global.removedItems.push(
 	// Alex's Mobs' crow does not spawn: Hearth and Harvest's crow replaces it (plan_hearth_crow_swap.md 6.3; spawn rule
 	// no_alexsmobs_crow in mob_spawns.json, crowSpawnWeight 0). Crows already in saves stay.
 	i.spawn_egg_crow,
-	// Barbeque's Delight's Bibimbap is dropped from the pack (plan_wood_bucket_batch_1121.md R18).
-	i.bibimbap,
-	// and its Kebab Wrap and Kebab Sandwich (owner ruling, skewers #1; plan_meals_rolls_bbq.md assumption 4). Their
-	// assembly incomplete items stay registered (Creative Delight cd_transition_items.js) with no recipe.
-	i.kebab_wrap,
-	i.kebab_sandwich
+	// Create: Dreams & Desires' gilded rose tools and excavation drill leave the pack (plan_item_physics_2.md P6,
+	// TODO item-physics #19). Recipes removed in creativeengineering/kubejs/engineering/dreams_desires.js.
+	i.gilded_rose_sword,
+	i.gilded_rose_pickaxe,
+	i.gilded_rose_axe,
+	i.gilded_rose_shovel,
+	i.gilded_rose_hoe,
+	i.excavation_drill,
+	// Create: Dreams & Desires' visor helmet leaves the pack (CS-131, TODO mod-integration #168). Recipe removed in
+	// server_scripts/other/dead_recipe_removal.js.
+	i.visor_helmet,
+	// 26.4 brittle ice is ported by Frostbitten Backport but disabled in the pack (plan_cold_sweat.md CS-92,
+	// TODO temperature #46).
+	i.brittle_ice,
+	// Cold Sweat's chameleon leaves the game (plan_cold_sweat.md CS-116, TODO temperature #62; the mob itself is
+	// Creative Atmosphere's temperature/coldsweat/NoChameleon). Its molt stays as Thermoweave Fiber.
+	i.cs_chameleon_spawn_egg
 );
 
 // Floral Enchantment's 31 large pots (empty and filled) are hidden; a pack pot replaces them (flower_pots.md 3.2.9).
 // Placed ones keep working. Recipe removed in server_scripts/other/flowers.js.
 Object.keys(i).filter(k => k.indexOf('floral_large_') === 0).forEach(k => global.removedItems.push(i[k]))
+
+// Frostbitten Backport's sharp icicle: always registered (CS-204); the pack hides it and swaps it into the pack icicle,
+// Immersive Weathering's (CS-82, CS-89, row temperature #85; Creative Compat swaps/sharp_icicle.json and SharpIcicleSwap).
+global.removedItems.push(i.sharp_icicle)
+
+// Prickly pear juice shows when Ecologics brings the fruit (drinks #19; recipes: Creative Delight drinks.js)
+if (Platform.isLoaded('ecologics')) global.removedItems.splice(global.removedItems.indexOf(i.prickly_pear_juice), 1)
+
+// Philips Ruins blocks that duplicate other mods' (structure-contents #3, misc_2026-12-17 brief part 2): templates place
+// Quark, Create and vanilla blocks instead (misc_block_swaps.json byBlock), loot gives bones (creativeloot 07_rules.js),
+// recipes removed in data/creativeworldgen/kubejs/recipes/philips_blocks.js. Placed ones stay (D104).
+if (Platform.isLoaded('philipsruins')) global.removedItems.push(
+	i.philips_sand_stone_brick,
+	i.philips_sandstone_tiles,
+	i.philips_red_sand_stone_brick,
+	i.philips_red_sand_stone_tiles,
+	i.philips_soul_sand_bricks,
+	i.philips_dark_brick,
+	i.philips_mossy_dark_brick,
+	i.philips_sculk_bone,
+	i.philips_sculk_bone_meal,
+	i.philips_sculk_bone_block,
+	i.philips_sculk_bone_bricks,
+	i.philips_sculk_bone_bricks_slab,
+	i.philips_sculk_bone_bricks_stairs,
+	i.philips_infested_sculk_bone_bricks
+)
+
+// Create: Design n' Decor's Red, Green and Blue Container (mod-integration #244, R108/D132): still registered, so placed
+// ones and their contents stay. Recipes removed in server_scripts/other/misc_mods.js; a broken one drops an Item Vault
+// (kubejs/data/design_decor/loot_tables/blocks/).
+if (Platform.isLoaded('design_decor')) global.removedItems.push(i.red_container, i.green_container, i.blue_container)
 
 console.log(`[jeiRemove] ${global.removedItems.length} removed items registered (pack list added)`)

@@ -7,6 +7,7 @@
 //   /zhh1 fx SEL                  active effects of SEL ("id amp ticks")
 //   /zhh1 dist SEL1 SEL2          distance between two entities
 //   /zhh1 goals TAG               how many EffectAuras goals the tagged mob holds
+//   /zhh1 auras                   EffectAuras.debugState(): holders, their aura effects, goal counts, pulses (hearth-and-harvest #17)
 //   /zhh1 drops X Y Z R           item entities within R of X Y Z, summed by id, then discarded
 //   /zhh1 skip N                  advance the overworld game time by N ticks (scheduled ticks and game-time timers come due)
 //   /zhh1 throw NAME TICKS        releases the bot's main-hand throwable after TICKS of charge
@@ -118,6 +119,7 @@
 	const $HLootP = Java.loadClass('net.minecraft.world.level.storage.loot.parameters.LootContextParams')
 	const $HSlot = Java.loadClass('net.minecraft.world.entity.EquipmentSlot')
 	const $HAnimal = Java.loadClass('net.minecraft.world.entity.animal.Animal')
+	const $HTag = Java.loadClass('net.minecraft.nbt.CompoundTag')
 	function out(s) { console.info('[zhh1] ' + s) }
 	function level(server) { return server.overworld() }
 	function player(server, name) {
@@ -180,6 +182,8 @@
 					new $HArrayList(e.goalSelector.getAvailableGoals()).forEach(w => { if (String(w.getGoal()).indexOf('AuraGoal') >= 0) n++ })
 					out('goals ' + a[1] + ': ' + n)
 				}
+			} else if (what == 'auras') {
+				out('auras: ' + Java.loadClass('com.SaintAlfonzo.creativedelight.hearth.effect.EffectAuras').debugState())
 			} else if (what == 'drops') {
 				let x = parseInt(a[1]), y = parseInt(a[2]), z = parseInt(a[3]), r = parseInt(a[4])
 				let box = new $HAABB(x - r, y - r, z - r, x + r + 1, y + r + 1, z + r + 1), sum = {}
@@ -299,7 +303,16 @@
 					let pa = type.create(lv), pb = type.create(lv)
 					pa.setPos(x + 0.5, y, z + 0.5); pb.setPos(x + 0.5, y, z + 0.5)
 					lv.addFreshEntity(pa); lv.addFreshEntity(pb)
-					if (truffle) pa.getPersistentData().putBoolean('FD_TruffleBred', true)
+					// r1201d fixer (SQ-HH-1232): in KubeJS 1902.6.2 getPersistentData() is kjs$getPersistentData
+					// (saved as KubeJSPersistentData), not Forge's ForgeData that AnimalEvents and Fungi Delight read; the flag
+					// goes in through the entity NBT (Forge's Entity.load reads ForgeData into getPersistentData())
+					if (truffle) {
+						let t = pa.saveWithoutId(new $HTag()), fd = t.getCompound('ForgeData')
+						fd.putBoolean('FD_TruffleBred', true)
+						t.put('ForgeData', fd)
+						pa.load(t)
+						if (k == 0) out('litter truffle flag ' + pa.saveWithoutId(new $HTag()).getCompound('ForgeData').getBoolean('FD_TruffleBred'))
+					}
 					pa.spawnChildFromBreeding(lv, pb)
 					lv.getEntitiesOfClass($HAnimal, box).forEach(e => { if (e.isBaby()) babies++; e.discard() })
 				}

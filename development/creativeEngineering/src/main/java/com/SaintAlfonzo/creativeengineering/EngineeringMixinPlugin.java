@@ -23,6 +23,10 @@ public class EngineeringMixinPlugin extends GatedMixinPlugin {
 	private static final Map<String, List<String>> NEEDS_MOD = Map.ofEntries(
 			// IE tag utils (arc recycling springs), concrete set time, the sawmill blade routing (sawmill/)
 			Map.entry("IETagUtilsMixin", IE),
+			// Electrified rows (electrified/)
+			Map.entry("ServerLevelBlockChangeMixin", IE),
+			Map.entry("ServerPlayerGameModeRowUseMixin", IE),
+			Map.entry("EnergyConnectorOffsetMixin", IE),
 			Map.entry("IEConcreteSetTimeMixin", IE),
 			Map.entry("SawmillRecipeMixin", IE),
 			Map.entry("SawmillRecipeSerializerMixin", IE),
@@ -55,7 +59,10 @@ public class EngineeringMixinPlugin extends GatedMixinPlugin {
 	private static final Map<String, String> MOD_RANGE = Map.ofEntries(
 			Map.entry("create", "[0.5.1.i,0.5.2)"),
 			Map.entry("immersiveengineering", "[1.19.2-9.2.4-170,1.19.2-9.3)"),
-			Map.entry("jei", "[11.8.1.1034,11.9)"));
+			Map.entry("computercraft", "[1.101.4,1.102)"),
+			Map.entry("jei", "[11.8.1.1034,11.9)"),
+			Map.entry("xaeroworldmap", "[1.40.11,1.41)"),
+			Map.entry("ftbchunks", "[1902.4.7-build.420,1902.5)"));
 
 	public EngineeringMixinPlugin() {
 		super("[creativeengineering]", NEEDS_MOD, MOD_RANGE);
@@ -64,8 +71,22 @@ public class EngineeringMixinPlugin extends GatedMixinPlugin {
 	/** Mixins on Create's JEI categories: they need Create and JEI both, where the table gate is any of its mods. */
 	private static final Set<String> NEEDS_CREATE_AND_JEI = Set.of("JeiCrushingPoolsMixin", "JeiMillingPoolsMixin");
 
+	/** Package of the mixins on Create's ComputerCraft code (create6/cc): they need Create and CC: Tweaked both. */
+	private static final String COMPUTERS = ".mixin.cc.";
+
+	/** Package of the train map's mixins (create6/trainmap): they need Create, and the two on a map mod also that mod. */
+	private static final String TRAIN_MAP = ".mixin.trainmap.";
+
 	@Override
 	public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+		if (mixinClassName.contains(COMPUTERS)) return modOn("create") && modOn("computercraft");
+		if (mixinClassName.contains(TRAIN_MAP)) {
+			return modOn("create") && switch (mixinClassName.substring(mixinClassName.lastIndexOf('.') + 1)) {
+				case "GuiMapMixin" -> modOn("xaeroworldmap");
+				case "RegionMapPanelMixin" -> modOn("ftbchunks");
+				default -> true;
+			};
+		}
 		if (NEEDS_CREATE_AND_JEI.contains(mixinClassName.substring(mixinClassName.lastIndexOf('.') + 1)))
 			return modOn("create") && modOn("jei");
 		return super.shouldApplyMixin(targetClassName, mixinClassName);

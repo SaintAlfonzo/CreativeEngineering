@@ -1,0 +1,12 @@
+group,texture,blocks
+a part of a copper block,create:block/cam_linkage,steam_engine
+a part of a copper block,create:block/item_drain_top,item_drain
+b copper item,create:item/copper_door,
+b copper item,create:item/copper_ingot,
+b copper item,create:item/copper_nugget,
+b copper item,create:item/copper_sheet,
+b copper item,create:item/crushed_raw_copper,
+b copper armor (worn),create:models/armor/copper_diving_layer_1,
+c same family,create:block/creative_fluid_tank,creative_fluid_tank
+c same family,create:block/creative_fluid_tank_connected,
+c same family,create:block/creative_fluid_tank_window,creative_fluid_tank

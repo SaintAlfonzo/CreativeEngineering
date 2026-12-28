@@ -78,23 +78,26 @@ R.ieBlueprint({ item: i.shark_tooth_arrow, count: 10 }, [i.shark_tooth, i.arrow_
 // ============================================================
 // Torch Arrow
 // ============================================================
-//Smelt
-R.bulk('smelting', [
-	[i.torch_arrow, i.arrow, e],
-]);
-//Campfire cook
-R.campfireCooking(i.torch_arrow,i.arrow,e);
-//Crafting
-R.bulk('shapeless', [
-	[i.torch_arrow,[i.flint_and_steel, i.arrow],e,null,[i.flint_and_steel, 1]],
-	[Item.of(i.torch_arrow, 3),[Item.of(i.arrow, 3), i.torch],e],
-]);
-//Deploying
-R.createDeploying(i.torch_arrow, [i.arrow, i.flint_and_steel], e, null, i.flint_and_steel);
-//Fletching
-R.fletching(i.coal, i.wooden_arrow_shaft, i.any_fletching, { item: i.torch_arrow, count: 4 }, e);
-//IE Blueprint
-R.ieBlueprint({ item: i.torch_arrow, count: 4 }, [i.coal, i.wooden_arrow_shaft, i.any_fletching], 'archery', e, 'torch_arrow');
+// Quark's Torch Arrow (gear-tuning #1, BUG-D6): only with Quark loaded
+if (global.has(i.torch_arrow)) {
+	//Smelt
+	R.bulk('smelting', [
+		[i.torch_arrow, i.arrow, e],
+	]);
+	//Campfire cook
+	R.campfireCooking(i.torch_arrow,i.arrow,e);
+	//Crafting
+	R.bulk('shapeless', [
+		[i.torch_arrow,[i.flint_and_steel, i.arrow],e,null,[i.flint_and_steel, 1]],
+		[Item.of(i.torch_arrow, 3),[Item.of(i.arrow, 3), i.torch],e],
+	]);
+	//Deploying
+	R.createDeploying(i.torch_arrow, [i.arrow, i.flint_and_steel], e, null, i.flint_and_steel);
+	//Fletching
+	R.fletching(i.coal, i.wooden_arrow_shaft, i.any_fletching, { item: i.torch_arrow, count: 4 }, e);
+	//IE Blueprint
+	R.ieBlueprint({ item: i.torch_arrow, count: 4 }, [i.coal, i.wooden_arrow_shaft, i.any_fletching], 'archery', e, 'torch_arrow');
+}
 
 // ============================================================
 // Redstone Torch Arrow
@@ -272,11 +275,14 @@ R.ieBlueprint({ item: i.drill_arrow, count: 64 }, [i.drillhead_steel, i.heavy_ar
 // ============================================================
 // Split Arrow
 // ============================================================
-//Shaped
-R.shaped(Item.of(i.split_arrow, 2),['a a', 'awa', 'a a'],{a: i.arrow,w: [i.wire_electrum, i.wire_brass]},e);
-//IE Blueprint
-R.ieBlueprint({ item: i.split_arrow, count: 2 }, [i.arrow, i.arrow, i.arrow, i.arrow, i.wire_electrum], 'archery', e, 'split_arrow_electrum');
-R.ieBlueprint({ item: i.split_arrow, count: 2 }, [i.arrow, i.arrow, i.arrow, i.arrow, i.wire_brass], 'archery', e, 'split_arrow_brass');
+// Nock Enough Arrows' Split Arrow (gear-tuning #1): only with the mod loaded
+if (global.has(i.split_arrow)) {
+	//Shaped
+	R.shaped(Item.of(i.split_arrow, 2),['a a', 'awa', 'a a'],{a: i.arrow,w: [i.wire_electrum, i.wire_brass]},e);
+	//IE Blueprint
+	R.ieBlueprint({ item: i.split_arrow, count: 2 }, [i.arrow, i.arrow, i.arrow, i.arrow, i.wire_electrum], 'archery', e, 'split_arrow_electrum');
+	R.ieBlueprint({ item: i.split_arrow, count: 2 }, [i.arrow, i.arrow, i.arrow, i.arrow, i.wire_brass], 'archery', e, 'split_arrow_brass');
+}
 
 // ============================================================
 // Balloon Arrow
@@ -289,10 +295,13 @@ R.bulk('shapeless', [
 // Related
 // ============================================================
 
-//Quiver recipe
-R.shaped(Item.of(i.quiver, 1), ['TCT', 'TCT', ' T '], {T: [i.leather, i.hemp_fabric, i.canvas], C: i.ingot_copper}, e)
-//Swap rabbit hide in slingshot
-R.replaceInput({ id: 'supplementaries:slingshot' },i.rabbit_hide, [i.leather, i.hemp_fabric, i.canvas], e)
+// Supplementaries' quiver and slingshot (gear-tuning #1): only with the mod loaded
+if (global.has(i.quiver)) {
+	//Quiver recipe
+	R.shaped(Item.of(i.quiver, 1), ['TCT', 'TCT', ' T '], {T: [i.leather, i.hemp_fabric, i.canvas], C: i.ingot_copper}, e)
+	//Swap rabbit hide in slingshot
+	R.replaceInput({ id: 'supplementaries:slingshot' },i.rabbit_hide, [i.leather, i.hemp_fabric, i.canvas], e)
+}
 
 console.log('The archery event has finished!')
 })

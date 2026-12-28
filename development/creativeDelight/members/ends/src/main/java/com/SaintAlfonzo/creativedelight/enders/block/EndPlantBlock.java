@@ -1,16 +1,18 @@
 package com.SaintAlfonzo.creativedelight.enders.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * An End bush (Ender's Delight 1.1.4 CustomBushBlock): survives only on End plant soil ({@link EndSoil}) below it, breaks
- * otherwise (BushBlock's updateShape). Amberveils and Ethereal Saffron use it as is: no growth, so no random ticks.
+ * otherwise (BushBlock's updateShape). Planted only on soil it grows on ({@link EndSoil#grows}). Amberveils and Ethereal Saffron use it as is: no growth, so no random ticks.
  */
 public class EndPlantBlock extends BushBlock {
     private final VoxelShape shape;
@@ -18,6 +20,13 @@ public class EndPlantBlock extends BushBlock {
     public EndPlantBlock(Properties properties, VoxelShape shape) {
         super(properties);
         this.shape = shape;
+    }
+
+    @Nullable
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return EndSoil.grows(context.getLevel().getBlockState(context.getClickedPos().below()))
+                ? super.getStateForPlacement(context) : null;
     }
 
     @Override

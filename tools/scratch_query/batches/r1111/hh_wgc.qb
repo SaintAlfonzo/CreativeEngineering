@@ -1,6 +1,8 @@
 pace 1
 
 ## SQ-HH-321 | `raw_rock_salt_block: [1-9]\d{2,}` (at least 100 blocks over 144 deser
+@family server/worldgen/features
+@feature hearth_and_harvest
 # setup/shell: qrun.py toml
 > locate biome minecraft:desert
 waitlog nearest minecraft:desert is at 300
@@ -12,6 +14,8 @@ look UNPARSED CMD: saltCaveRarity 1 ;; saltCaveMinY -40 ;; saltCaveMaxY 30 ;; cp
 look `raw_rock_salt_block: [1-9]\d{2,}` (at least 100 blocks over 144 desert chunks with rarity 1, J33 placed feature plus biome modifier; `canPlace` rejects some sites over water or lava, not most)
 
 ## SQ-HH-322 | `raw_rock_salt_block: 0` (salt caves stay in their biomes; no `minecra
+@family server/worldgen/biomes
+@feature hearth_and_harvest
 > execute positioned {D1+2000} 70 {D3} run locate biome minecraft:forest
 waitlog nearest minecraft:forest is at 300
 capture G is at \[(-?\d+), (~|-?\d+), (-?\d+)\]

@@ -1,7 +1,7 @@
 // Startup script in the CB jar: runs after the pack folder and CD; CB rebuild + restart. Alcoholic
 // drinks (alcohol.md 11). Every drink listed here:
-//   - fills half a shank (hunger 1) and gives no saturation; AppleSkin draws the shank rotten, since Intoxication is
-//     a harmful effect
+//   - fills nothing and gives no saturation (brewin-port #4), but the egg drinks in ownHunger, which
+//     fill 2 shanks
 //   - can be drunk at any time (alwaysEat)
 //   - gives Brewin' and Chewin's Intoxication (no saturation from food while it lasts), hidden like Brewin's own.
 //     Brewin's drinks keep their own duration; the rest get intoxicationTicks
@@ -15,7 +15,8 @@
 // Startup values: restart to apply.
 
 global.alcohol = {
-	hunger: 1,
+	hunger: 0,
+	ownHunger: { egg_grog: 4, dread_nog: 4 },
 	intoxicationTicks: 90 * 20,     // Beer's
 	nauseaTicks: 5 * 20,
 	mixedNauseaTicks: 10 * 20,
@@ -52,7 +53,7 @@ global.alcohol.drinks.forEach(key => {
 			unlessHas: ['brewinandchewin:tipsy'] })
 	}
 	global.foodValueCopies.absolute(key, {
-		nutrition: A.hunger, saturationMod: 0, alwaysEat: true,
+		nutrition: A.ownHunger[key] || A.hunger, saturationMod: 0, alwaysEat: true,
 		keepEffects: true, dropEffects: [global.effect.nausea], effects: effects,
 		requireEffects: ['brewinandchewin:intoxication', 'brewinandchewin:tipsy'],
 	})

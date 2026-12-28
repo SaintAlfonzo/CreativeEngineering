@@ -6,6 +6,7 @@ import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Predicate;
 
+import com.SaintAlfonzo.creativecommon.CommonConfig;
 import com.mojang.logging.LogUtils;
 
 import net.minecraft.world.effect.MobEffect;
@@ -30,8 +31,13 @@ public final class PermanentEffects {
 
 	private static final Logger LOG = LogUtils.getLogger();
 
-	/** Gear instances are refreshed at 40 ticks; anything longer is another source of the same effect. */
-	public static final int GEAR_MAX_DURATION = 100;
+	/**
+	 * The longest a gear instance can be: held tools are given a few seconds, worn armor [effects] armorEffectSeconds.
+	 * Anything longer is another source of the same effect.
+	 */
+	private static int gearMaxDuration() {
+		return Math.max(100, CommonConfig.EFFECTS.armorEffectSeconds.get() * 20);
+	}
 
 	private static final List<Predicate<MobEffectInstance>> SOURCES = new CopyOnWriteArrayList<>();
 	private static volatile Set<MobEffect> gear = Set.of();
@@ -54,7 +60,7 @@ public final class PermanentEffects {
 		if (i.isAmbient()) {
 			return true;
 		}
-		if (i.getDuration() <= GEAR_MAX_DURATION && gear.contains(i.getEffect())) {
+		if (i.getDuration() <= gearMaxDuration() && gear.contains(i.getEffect())) {
 			return true;
 		}
 		for (Predicate<MobEffectInstance> source : SOURCES) {

@@ -1,0 +1,522 @@
+[
+ {
+  "id": "CSW-84a",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "VB-10",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "VB-70",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "VB-71",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-VB-65",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-CMP-78",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-SALT-09",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-RM-16",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-RE-48",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-MG-68",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-SB-10",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "RC-15",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "RC-55",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "RC-56",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "RC-60",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "RC-63",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "RC-66",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "RC-68",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "RC-69",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "RC-75",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "RC-76",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-AL-21",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-VB-64",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "VB-68",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-FCB-11",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-HH-1618",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "PH-16",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-WC-06",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-EDL-31",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-HTD-47",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-CDM-06",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-RD-34",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-IP-22",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-IP-23",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-IP-24",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-IP-25",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-IP-26",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-DY-04",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A2.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "KT-18",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A2.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "BR-28",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A2.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-FCK-26",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A2.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-OXD-32",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A2.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "EN-19",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A2.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-CSW-248",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A2.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-EN-32",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A2.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "CQ-SINK-07",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_A3.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-LO-41",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_B1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "FS-01",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_B1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "CSW-238",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_B2.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-LO-42",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_B3.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-LO-43",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_B3.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-LO-44",
+  "file": "tools/scratch_query/batches/r1224/bundles/w2/bundle_B3.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ }
+]

@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import com.SaintAlfonzo.creativedelight.CDConfig;
 import com.SaintAlfonzo.creativedelight.CreativeDelight;
 
 import net.minecraft.client.Minecraft;
@@ -18,6 +19,7 @@ import net.minecraft.client.resources.model.ModelManager;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -30,7 +32,9 @@ import net.minecraftforge.fml.common.Mod;
 /**
  * Flavored food icons: the food's own model with one overlay per flavor on top, salt first (Salt's
  * {@code salt:item/salted_overlay} when the stack carries {@code Salted}), then each {@link Flavors} id in NBT order,
- * overlay model {@code <ns>:item/seasoned/<path>} (textures from {@code textureswapper/seasoning/make_seasoning.py}). A
+ * overlay model {@code <ns>:item/seasoned/<path>} (textures from {@code textureswapper/seasoning/make_seasoning.py}).
+ * When the stack notes its first and last applied flavor ({@link Flavors#FIRST} / {@link Flavors#LAST}, Salt counts),
+ * only that one's overlay is drawn, picked by {@code creativedelight-common.toml [food] seasonedOverlay}. A
  * flavor without an overlay model draws none. Hooked into {@code ItemRenderer.getModel} by
  * {@code mixin.FlavoredItemModelMixin}, so inventory, hand, dropped items and JEI all show it.
  *
@@ -68,11 +72,22 @@ public final class FlavoredItemModel implements BakedModel {
 			return base;
 		}
 		List<ResourceLocation> ids = new ArrayList<>();
-		if (tag.contains("Salted")) {
+		boolean salted = tag.contains("Salted");
+		List<ResourceLocation> flavors = Flavors.of(stack);
+		// seasoning #36: one overlay, the first or last applied flavor ([food] seasonedOverlay); food seasoned before
+		// the first / last notes existed (or whose noted flavor came off) shows every overlay, as before
+		ResourceLocation picked = Flavors.applied(stack, CDConfig.FOOD.overlayFirst());
+		if (picked != null && Flavors.SALTED.equals(picked) && salted) {
 			ids.add(SALT_OVERLAY);
-		}
-		for (ResourceLocation id : Flavors.of(stack)) {
-			ids.add(overlayModel(id));
+		} else if (picked != null && flavors.contains(picked)) {
+			ids.add(overlayModel(picked));
+		} else {
+			if (salted) {
+				ids.add(SALT_OVERLAY);
+			}
+			for (ResourceLocation id : flavors) {
+				ids.add(overlayModel(id));
+			}
 		}
 		if (ids.isEmpty()) {
 			return base;
@@ -94,8 +109,15 @@ public final class FlavoredItemModel implements BakedModel {
 	@SubscribeEvent
 	public static void onRegisterModels(ModelEvent.RegisterAdditional event) {
 		event.register(SALT_OVERLAY);
+		// Only flavors that ship an overlay model: registering one with no file logs "Unable to load model" (seasoning
+		// #32, #35, SQ-MIN-05); a flavor without one draws no overlay, as resolve() already does.
+		ResourceManager resources = Minecraft.getInstance().getResourceManager();
 		for (ResourceLocation id : Flavors.ids()) {
-			event.register(overlayModel(id));
+			ResourceLocation model = overlayModel(id);
+			ResourceLocation file = new ResourceLocation(model.getNamespace(), "models/" + model.getPath() + ".json");
+			if (resources.getResource(file).isPresent()) {
+				event.register(model);
+			}
 		}
 	}
 

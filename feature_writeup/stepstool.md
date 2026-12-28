@@ -4,14 +4,6 @@ Test prefix **STL-** · Last updated **2026-10-31** · Overall status **BUILT 20
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=cc40f10a7877 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `cooking/kitchen #17` | Testing | S+ C P | Stepstool |
-<!-- generated:status_index end open_work -->
-
 | Part | Where | Status |
 |---|---|---|
 | 16 items `creativeengineering:<colour>_stepstool`, Another Furniture tall stool models | [stepstools.js](../kubejs/startup_scripts/items/stepstools.js), `item_dict.js` | BUILT, needs restart |

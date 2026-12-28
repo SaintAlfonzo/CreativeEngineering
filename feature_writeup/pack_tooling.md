@@ -6,20 +6,6 @@ the feature-specific uses. Deploy tooling is in [deploy.md](deploy.md), the perf
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=95f0d6101cf2 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 2, Testing 5), 2 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `tooling/generators-and-tests #2` | Planned | none | Headless tests need this machine's caches |
-| `tooling/generators-and-tests #3` | Planned | S | Removed items keep their recipes |
-| `tooling/conventions #1` | Testing | S | Raw `e.custom` and `e.add` against the helper rule |
-| `tooling/conventions #2` | Testing | S | Define-once violations |
-| `tooling/conventions #6` | Testing | S C | Test recipes shipped |
-| `tooling/dictionaries #1` | Testing | S~ | item_dict tag check runs before tags load |
-| `tooling/generators-and-tests #1` | Testing | S | More tools in `/cdevgen` |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Dictionaries: `global.item` (12,511 keys), `global.blocks`, `global.fluid`, effect and multiblock dicts, `global.removedItems` (309) | in use since the initial commit; startup validation logs missing ids (tag keys: F1, F2) |
@@ -31,7 +17,7 @@ the feature-specific uses. Deploy tooling is in [deploy.md](deploy.md), the perf
 | `tools/pack_paths.py`: shared instance paths, item_dict parser, lenient JSON loader, vanilla / Forge jar locator for the Python tools | in use since 2026-10-27 |
 | Headless tests: 9 `tools/test_*.sh` suites (Java on Creative Common classes, the pack's Rhino fork, node sims, Python), plus GameTest projects | in use; machine-specific paths (F7) |
 | Root Gradle build: one build for the 5 in-tree mods, `ce.forge-mod` convention plugin, `installToMods` | in use |
-| Item-loss repro harness (`tools/item_repro/`) | ran 2026-09-30; found the Sophisticated Backpacks wipe ([plan_1.0.3.md](plan_1.0.3.md) 4.7) |
+| Item-loss repro harness (`tools/item_repro/`) | ran 2026-09-30; found the Sophisticated Backpacks wipe ([plan_1.0.3.md](plans_archive/plan_1.0.3.md) 4.7) |
 | Slice & Dice `_manual_only` recipe ids | in use (2 recipes) |
 
 - **Pending (2026-10-31):** F5, F8 and F9 built 2026-10-27 and shipped in 1.1.04 (client 2026-10-29), their checks not
@@ -83,7 +69,7 @@ config, the Java dump and dev commands, and its jar is built by the root Gradle 
   `i.key = 'value'` lines grouped by value before adding a key for an id that may already have one.
 - **State:** 12,511 item keys (2026-10-18 count); an "Unsorted (Possible
   duplicates)" section near the top; 911 candidate entries and 689 unmapped ids still in
-  [startup_scripts/todo/](../kubejs/startup_scripts/todo/) ([TODO](todo/TODO.md) `tooling/dictionaries #3`).
+  [startup_scripts/todo/](../kubejs/startup_scripts/todo/) ([TODO](todo/todo.csv) `tooling/dictionaries #3`).
 - **Dict tag check (`tooling/dictionaries #2`, 2026-11-20):** block and fluid tags are bound after startup and after the
   recipe load, so the dicts' own postInit checks skip them and NCH only records the fluid tags recipes pass
   (`global.NCH._fluidTagsSeen`, no more "not validated" warnings). Creative Common's server script
@@ -95,7 +81,7 @@ config, the Java dump and dev commands, and its jar is built by the root Gradle 
 - **Removed items:** hidden in JEI and given a red "REMOVED ITEM: DO NOT USE" line
   ([jeichanges.js](../kubejs/client_scripts/jeichanges.js)), stripped of every item tag, and every recipe still naming
   one can be listed by [recipe_scan.js](../kubejs/server_scripts/_lib/recipe_scan.js) (`/recipescan`, or once per
-  session at load with CEConfig `[debug.recipe_scan] runAtLoad`; off by default; feeds `todo/recipes_to_remove.txt`). The recipes themselves are removed by hand in the feature scripts.
+  session at load with CEConfig `[debug.recipe_scan] runAtLoad`; off by default). The recipes themselves are removed by hand in the feature scripts.
 
 ### 2.2 Recipe helpers (`global.NCH`, [neoCraftHelper.js](../kubejs/startup_scripts/func/neoCraftHelper.js))
 
@@ -113,6 +99,9 @@ config, the Java dump and dev commands, and its jar is built by the root Gradle 
 - **Amounts as arguments (`gear/tuning #12`):** `echoAssembly(out, base, key, e, potionA, potionB, lavaMb, potionAMb,
   potionBMb, loops)` and `dragonAssembly(out, base, key, e, potion, mb, loops, breathMb)`; each amount left undefined
   keeps the old value (250 mB fills, 1 loop).
+- **Sequence steps:** `R.steps(e, incomplete)` gives the bare steps of a sequenced assembly (press, deploy, fill, cut, vibrate, laser and the rest),
+  each already on the incomplete item; a step of a mod that is not installed is `null`. `registerIncomplete` adds the item's `global.item` key.
+  Test: `nch_test/steps_test.js`.
 - **Types covered:** vanilla (shaped, shapeless with damaged-ingredient and can-servings options, smelting, blasting,
   smoking, campfire, stonecutting, smithing), Farmer's Delight (cooking, cutting), the pack's own (`ceBaking`,
   `dragonBreathing`, `elytraDuplication`, the echo / felsic / dragon assemblies), Nock Enough Arrows fletching, Create
@@ -175,6 +164,10 @@ folders through Creative Common because KubeJS can't).
 | `/dumploot`, `/dumptrades`, `/loottuning` | loot and trades ([loot.md](loot.md), [wandering_trader.md](wandering_trader.md)) |
 | `/dumpbeenests [reset]` | measured nests per biome ([bee_nests.md](bee_nests.md)); **not** in `/dumpall` (a session that generated nothing would overwrite a measurement) |
 | `/dumpall` | runs every dump above except `/dumpbeenests` through the real dispatcher, in order (quick registry dumps first, `/dumpclimate` and `/dumpclimatecaves` last; `/dumpclimate` takes about 4.5 minutes at its 20,000-column default); a failing dump is reported and skipped |
+
+`tools/dump_client.sh RUN [--install]` does all of it on a throwaway client (`/dumpall full`, `/recipescan`, the client's `/cdevdumpnames`,
+`/cdevdumpicons` and `/dumpwinetextures`) and copies the files to `perf/runs/RUN/exported`; `--install` also to `kubejs/exported` and the
+comparison baseline. Its world has one biome, so `/dumpclimatecaves` is reported as failed there and keeps its last file.
 
 [java_guard.js](../kubejs/server_scripts/_lib/java_guard.js) `guardThrowable(fn)` catches `java.lang.Error`s that
 Rhino's `try/catch` can't (a `NoClassDefFoundError` used to kill `/dumprecipes` silently).
@@ -294,7 +287,7 @@ which `audit_loot_containers.py` uses too.
 with a lag proxy between them; a client script makes random inventory actions, a server script counts every item
 each tick, `summarize.py` reports losses and desyncs per phase. Run 2026-09-30 (about 50,000 actions): 3 permanent
 losses, all the Sophisticated Backpacks storage wipe, no vanilla click path lost items. Results and recovery in
-[plan_1.0.3.md](plan_1.0.3.md) 4.7.
+[plan_1.0.3.md](plans_archive/plan_1.0.3.md) 4.7.
 
 ### 2.10 Slice & Dice `_manual_only`
 
@@ -322,16 +315,16 @@ Everything here is the pack's own; nothing replaces a mod. The conventions and t
 
 ### Findings (2026-10-18)
 
-- **F1.** CHECKED 2026-10-26 (SQ-INV-02): not the case, the startup check listed 19 item ids and 0 tag keys; whether an empty tag key is still reported is open ([TODO](todo/TODO.md) `tooling/dictionaries #1`). **`item_dict` probably reports every tag key as missing.** Its tag check runs at `StartupEvents.postInit`, before
+- **F1.** CHECKED 2026-10-26 (SQ-INV-02): not the case, the startup check listed 19 item ids and 0 tag keys; whether an empty tag key is still reported is open ([TODO](todo/todo.csv) `tooling/dictionaries #1`). **`item_dict` probably reports every tag key as missing.** Its tag check runs at `StartupEvents.postInit`, before
   any datapack (and so any tag) has loaded, so `Ingredient.of('#...').itemIds` is empty for all 238 tag keys. Check
   `logs/latest.log` for `[item_dict] Missing/invalid item IDs` (TL-01). If so, move the tag half to a server-side
   check (`ServerEvents.tags` or the first recipe event).
 - **F2. Block, fluid and NCH fluid tags aren't validated** (each logs "not validated (tag support not yet
-  implemented)"). In [TODO](todo/TODO.md) `tooling/dictionaries #2`.
+  implemented)"). In [TODO](todo/todo.csv) `tooling/dictionaries #2`.
 - **F3.** DELETED 2026-10-22. **`global.config` was dead.** `func/config.js` (a self-healing JSON config under
   `config/creativeengineering/`) has no caller; dragon autorepair, its first user, moved to CEConfig, and the folder
   didn't exist.
-- **F4.** DECIDED 2026-10-29: a config option, on for now ([TODO](todo/TODO.md) `tooling/conventions #6`, not built). **Test recipes ship in the pack. Your call.** In `server_scripts/_lib/`:
+- **F4.** DECIDED 2026-10-29: a config option, on for now ([TODO](todo/todo.csv) `tooling/conventions #6`, not built). **Test recipes ship in the pack. Your call.** In `server_scripts/_lib/`:
   - `metal_test_recipes.js`: a mechanical crafting recipe per metal (15 metals + netherite) that takes one of every form
     of the metal (ore to component, up to 20 items) for 1 ingot;
   - `wood_test_recipes.js`: the same idea for wood;
@@ -343,17 +336,18 @@ Everything here is the pack's own; nothing replaces a mod. The conventions and t
 - **F6.** FIXED 2026-10-19 (all three). **Stale references:** `test_crop_growth.sh` names `feature_writeup/crop_growth.md` (it's [crops.md](crops.md)
   2.9); `neoCraftHelper.js` line 1 says `kubejs/server_scripts/helpers/recipes.js`; the `NCH.cfg` example uses toml
   keys instead of field names ([gear_tuning.md](gear_tuning.md) F12).
-- **F7.** Open ([TODO](todo/TODO.md) `tooling/generators-and-tests #2`). **Headless tests need this machine's caches.** `java_test_cp.sh` reads `~/.local/share/atlauncher/libraries` and
+- **F7.** Open ([TODO](todo/todo.csv) `tooling/generators-and-tests #2`). **Headless tests need this machine's caches.** `java_test_cp.sh` reads `~/.local/share/atlauncher/libraries` and
   the ForgeGradle cache's mapped Forge jar; the remainder-buffer GameTests download FD and Respite. A fresh clone (or a
   cloud session) can't run the Java parts until those exist.
-- **F8.** FIXED 2026-10-27 (pack_hygiene 20, [TODO](todo/TODO.md) `tooling/conventions #2`). **Duplicate dict keys:** 55 keys are assigned twice (same id each time). Harmless; the "Unsorted (Possible
+- **F8.** FIXED 2026-10-27 (pack_hygiene 20, [TODO](todo/todo.csv) `tooling/conventions #2`). **Duplicate dict keys:** 55 keys are assigned twice (same id each time). Harmless; the "Unsorted (Possible
   duplicates)" section is where to start.
-- **F9.** BUILT 2026-10-27 (pack_hygiene 13 to 17, [TODO](todo/TODO.md) `tooling/conventions #1`; leftovers listed there). **Convention drift found by the writeups:** raw `e.custom` in `potion_bottling.js` and `tipped_arrows.js`
+- **F9.** BUILT 2026-10-27 (pack_hygiene 13 to 17, [TODO](todo/todo.csv) `tooling/conventions #1`; leftovers listed there). **Convention drift found by the writeups:** raw `e.custom` in `potion_bottling.js` and `tipped_arrows.js`
   (`NCH.ieBottling` exists; a `createEmptying` helper doesn't), raw tag `e.add` in `equipmenttags.js` (44 lines) and
   literal entity ids in `entitytags.js` (no entity dict). See [potions.md](potions.md) F6, [archery.md](archery.md)
   F4, [mob_block_tweaks.md](mob_block_tweaks.md) F1.
-- **F10.** Open by design ([TODO](todo/TODO.md) `tooling/generators-and-tests #3`). **Removed items don't remove their recipes.** `recipe_scan.js` only lists them; each removal is by hand. Fine
-  as a design, but a removed item's recipe survives until someone acts on the list.
+- **F10.** Fixed (TODO `tooling/generators-and-tests #3`). A removed item does not take its recipes along: `/recipescan` lists them, and each is removed or
+  re-pointed by id in the feature script (`metal/metal_base_materials.js` for metals, `other/dead_recipe_removal.js` for the rest). The scan reports no
+  recipe that makes a removed item (SQ-FCB-01); `tools/dump_client.sh` runs it with every client dump. Recipes that only take one as an input stay.
 
 ### Known limits
 
@@ -420,8 +414,8 @@ Everything here is the pack's own; nothing replaces a mod. The conventions and t
   longer copies jars.)
 - [ ] **TL-15 Gradle:** `./gradlew :creativeCommon:build` succeeds (libs populated); `./gradlew :creativeCommon:installToMods`
   moves the old jar to `jar_archive/displaced/`.
-- [ ] **TL-16 `_manual_only`:** JEI on cooking oil -> the cooking-pot recipe (2 oil from 6 ingredients) and a separate
-  heated mixing recipe (1 oil from 3 + a bottle); no mixer copy of the pot recipe.
+- [x] **TL-16 `_manual_only`:** JEI on cooking oil -> the cooking-pot recipe (2 oil from 6 ingredients) and a separate
+  heated mixing recipe (1 oil from 3 + a bottle); no mixer copy of the pot recipe. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-04).*
 - [ ] **TL-17 Dict tag check:** boot -> one `[dict_tag_check] N dict and NCH tags checked` line, problem lines only for
   tags that are really empty or unknown; no "fluid tag ... is not validated" lines. Queue: SQ-TL-10.
 - [ ] **TL-18 Tag result refused:** boot -> a bare tag in a result slot logs `in a result slot` and the recipe is skipped;
@@ -430,9 +424,9 @@ Everything here is the pack's own; nothing replaces a mod. The conventions and t
 ## 8. History
 
 - Before 2026-09-27: dictionaries, NCH (migrated from the older `global.CE`, whose commented-out blocks in
-  three files were deleted 2026-10-22, [TODO](todo/TODO.md) `tooling/conventions #3`), tag helper, CEConfig, the first dump commands.
+  three files were deleted 2026-10-22, [TODO](todo/todo.csv) `tooling/conventions #3`), tag helper, CEConfig, the first dump commands.
 - 2026-09-27 (initial git commit): root Gradle build and manifest tooling.
-- 2026-09-30: item-loss repro harness run ([plan_1.0.3.md](plan_1.0.3.md) 4.7).
+- 2026-09-30: item-loss repro harness run ([plan_1.0.3.md](plans_archive/plan_1.0.3.md) 4.7).
 - 2026-09-27 to 2026-10-02 (first commits): `/dumpall` and `generators.json` (2026-09-27), `java_test_cp.sh` (2026-09-28), the
   `/cdevgen` command (2026-10-02). The Rhino, node and GameTest harnesses and more dumps came with their features (each
   dated in its feature writeup).
@@ -600,7 +594,7 @@ Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
 - 2026-11-15: Scratch fixes 2026-11-15 (scratch run r1115 phase 11): SQ-PTH-03 (vanilla's fast-fall reset clip on webs), SQ-PTH-11 (break projectiles stalled in any web), the 7.2 performance fallback (region counts, per-tick count cache) (tools/passthrough_test/com/SaintAlfonzo/creativecompat/surface/PassFixesTest.java)
 - 2026-11-15: Written 2026-11-15 (r1115 runner-7) (tools/scratch_query/zqn_probe.js)
 - 2026-11-15: MIGRATED 2026-11-15 in part: the rt path (random ticks without a player) is /cdevtest randomtick BOX N (creative_devtools.md); tick and tree stay here (they build their own fixtures) (tools/leaf_pile_probe.js)
-- 2026-11-15: Offline checks for pass-through blocks, phases 1, 2, 3 and 5 (feature_writeup/plan_passthrough.md 8): tier defaults, rule results (ring 0/5/6/8, cube 0/5/6/25/26), neighbor counts, growth rules (one- and two-block crops, hemp enum, rice panicles), minLayers, fall distance per block passed, modifier / wading / field of view math, item stick point, tag ids, the phase 2 pure logic (multi-cell item stick path, surrounded climb, arrow despawn limit and cap pick, projectile group defaults and tag ids), phases 3 and 5 (the [leaf_piles] -> [surface.passthrough.leaf_pile] minLayers move, on fixtures and a copy of the live config; the WTHIT Walk Through / Fall Through / Neighbors format; StuckInBlock untiered only), [surface.passthrough] spec and the sync packet; scratch fixes 2026-11-15 (fast-fall reset clip, break stall, region counts, per-tick count cache); the 1115b rework (plan_post_scratch_1115b.md: lone / stacked / dense web fall, breakStallTicks, 4 / 6 neighbor model, baked chunk counts and their invalidation keying, growth vs neighbors, config migration, sync format 2, layer height rule) (tools/test_passthrough.sh)
+- 2026-11-15: Offline checks for pass-through blocks, phases 1, 2, 3 and 5 (feature_writeup/plans_archive/plan_passthrough.md 8): tier defaults, rule results (ring 0/5/6/8, cube 0/5/6/25/26), neighbor counts, growth rules (one- and two-block crops, hemp enum, rice panicles), minLayers, fall distance per block passed, modifier / wading / field of view math, item stick point, tag ids, the phase 2 pure logic (multi-cell item stick path, surrounded climb, arrow despawn limit and cap pick, projectile group defaults and tag ids), phases 3 and 5 (the [leaf_piles] -> [surface.passthrough.leaf_pile] minLayers move, on fixtures and a copy of the live config; the WTHIT Walk Through / Fall Through / Neighbors format; StuckInBlock untiered only), [surface.passthrough] spec and the sync packet; scratch fixes 2026-11-15 (fast-fall reset clip, break stall, region counts, per-tick count cache); the 1115b rework (plan_post_scratch_1115b.md: lone / stacked / dense web fall, breakStallTicks, 4 / 6 neighbor model, baked chunk counts and their invalidation keying, growth vs neighbors, config migration, sync format 2, layer height rule) (tools/test_passthrough.sh)
 - 2026-11-15: what Forge then does: correct the file against the spec; the carried value must survive then the 2026-11-15 move (PassConfigMigration): leaf_pile -> layers, minLayers 5 carried (tools/passthrough_test/com/SaintAlfonzo/creativecompat/surface/PassPhase35Test.java)
 - 2026-11-15: MIGRATED 2026-11-15 in part (creative_devtools.md): items -> /cdevtest items | entities type=minecraft:item nbt, inv -> /pbot inv NAME get, hit -> /pbot attack NAME @e[...] (or /cdevtest kill) (tools/scratch_query/hh_crow_probe.js)
 - 2026-11-15: MIGRATED 2026-11-15 in part (creative_devtools.md): items -> /cdevtest entities type=minecraft:item nbt, tank -> /cdevtest tank, inv -> /cdevtest inv, age -> /cdevtest ages (tools/scratch_query/pwg_p6_probe.js)
@@ -634,3 +628,11 @@ Lines moved out of code comments (2026-11-22, plan_rules_fixes.md section 17):
 - 2026-11-21: palette_swap() as of 2026-11-21, frozen for the parity check (tools/test_palette_swap.sh)
 
 Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-NCH-02 PASS; SQ-TL-09 BATCH-FAULT (not judged: scratch server lacked tools/generators.json, copy step added, rerun queued); SQ-TL-10 BATCH-FAULT (not judged: summary logged at boot, now bootexpect, rerun queued; 2 flagged tags to check: any_bricks, no_world_dye empty on purpose).
+
+Lines moved out of code comments (2026-12-05, plan_rules_fixes.md section 17):
+
+- 2026-12-01: the row library since 2026-12-01 (tools/scratch_query/qrows.py)
+
+Lines moved out of code comments (2026-12-13, plan_rules_fixes.md section 17):
+
+- 2026-12-12: The reference is the assets the jar shipped before the cache, removed from git history on 2026-12-12 (creative-split #17) and kept untracked in frostbittenbackport_assets/reference/shipped_assets_6d710f11b/ (tools/test_frostbitten_assets.sh)

@@ -26,9 +26,16 @@ import java.util.stream.Stream;
  * Ids under creativeworldgen: upgrade_aquatic (driftwood on
  * land, the flotilla driftwood meta part), farmersdelight and fungidelight (wild mushroom colonies and patches),
  * miners_delight (cave carrots), vintagedelight (wild ghost peppers).
+ * packs/immersive_weathering/: frost patches on bare stone in frozen biomes (temperature #148).
  * packs/immersive_weathering+upgrade_aquatic/: Immersive Weathering coral growth for Upgrade Aquatic corals.
+ * packs/frostbittenbackport+immersive_weathering/: 26.4 (thin) icicle clusters beside Immersive Weathering's in icy
+ * biomes (FB-5; the pack's kubejs/data halves Immersive Weathering's own). packs/frostbittenbackport+immersive_weathering+terralith/:
+ * 26.4 ice crystals and thin-ice crevasses in Terralith's ice caves (temperature #32, plan_cold_sweat.md 2.8).
+ * packs/frostbittenbackport+immersive_weathering+rare_ice+terralith/: Rare Ice's vein run again after the ice cave
+ * lining and crevasses, so their ice holds rare ice at Rare Ice's chance (CS-159, mod-integration #162).
  * packs/biomesoplenty+creativeflesh/: the Visceral Heap's Nether surface rule and biome tags, on only with Creative Flesh
  * (plan_creative_flesh.md A3; the BOP containment itself is Java, visceralheap/, and stays on with BOP alone).
+ * packs/biomancy+biomesoplenty+creativeflesh/: Bile lakes and falls and bone wrecks in the Visceral Heap (mod-integration #196, #199).
  * Also Upgrade Aquatic's own overridden ids (upgrade_aquatic:river_tree configured feature, trees_river
  * and driftwood_* placed features), here so a pack without Upgrade Aquatic boots (plan_post_scratch_1115.md D5). UA registers those in Java, so a datapack entry here still overrides them.
  */

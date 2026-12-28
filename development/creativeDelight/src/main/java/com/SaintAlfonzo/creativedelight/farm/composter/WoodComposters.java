@@ -43,6 +43,7 @@ public final class WoodComposters {
 		OVERWORLD.put("ancient", "quark:ancient_planks");
 		OVERWORLD.put("blossom", "quark:blossom_planks");
 		OVERWORLD.put("azalea", "quark:azalea_planks");
+		OVERWORLD.put("cherry", "vinery:cherry_planks");
 		NETHER.put("crimson", "minecraft:crimson_planks");
 		NETHER.put("warped", "minecraft:warped_planks");
 	}

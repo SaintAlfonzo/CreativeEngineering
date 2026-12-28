@@ -1,0 +1,43 @@
+Creative Engineering: code from Create 6
+
+Creative Engineering's own code is licensed under the GNU General Public License v3 (creativeengineering-LICENSE.txt). The parts
+below are written after Create 6's code (https://github.com/Creators-of-Create/Create), which is under the MIT License. None of Create's
+assets, which are All Rights Reserved, are in this jar.
+
+Item copying (create6/ItemCopyingRecipe): Create 6.0.10, foundation/recipe/ItemCopyingRecipe.
+Wrench menu (create6/WrenchMenu*, Create6Net): Create 6.0.10, content/contraptions/wrench/RadialWrenchMenu, RadialWrenchHandler and
+RadialWrenchMenuSubmitPacket.
+Cardboard stealth (create6/CardboardStealth*): Create 6.0.10, content/equipment/armor/CardboardArmorHandler, CardboardArmorHandlerClient
+and CardboardArmorStealthOverlay.
+Item hatch (create6/ItemHatch*): Create 6.0.10, content/logistics/itemHatch/ItemHatchBlock, ItemHatchBlockEntity, ItemHatchHandler and
+HatchFilterSlot.
+ComputerCraft peripherals (create6/cc, mixin/cc): Create 6.0.10, compat/computercraft (CreativeMotorPeripheral, NixieTubePeripheral,
+SignalPeripheral, StickerPeripheral, TrackObserverPeripheral, SyncedPeripheral and the events), content/redstone/nixieTube
+(NixieTubeBlockEntity.ComputerSignal, NixieTubeRenderer) and the computer hooks of the blocks.
+Train map (create6/trainmap, mixin/trainmap): Create 6.0.10, compat/trainmap (all but JourneyTrainMap), foundation/mixin/compat/xaeros and
+BezierConnection.rasterise.
+
+
+-------------------------------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) The Create Team / The Creators of Create
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

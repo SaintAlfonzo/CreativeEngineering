@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline tests for the tiered scratch queue (plan_process_overhaul.md Phase 2, PROC-20 to PROC-28). No game: a fake
+"""Offline tests for the tiered scratch queue (plan_process_overhaul.md Phase 2, PROC-21 to PROC-28; PROC-20 went with the queue 2026-12-01). No game: a fake
 scratch_server.sh writes commands into a fake latest.log, rows files live in a temp dir (QROWS_DIR). Run by
 tools/test_queue_rows.sh (check_all.py)."""
 import glob
@@ -91,27 +91,6 @@ def row(rid, steps, extra=''):
 	return '## %s | t\n@group A\n@commands c\n@pass p\n@fails f\n%s%s\n\n' % (rid, extra, steps)
 
 
-@case('PROC-20 rows round trip: every queue rows block equals its .qb section; qrows check OK')
-def t20():
-	os.environ.pop('QROWS_DIR')
-	import importlib
-	importlib.reload(qrows)
-	try:
-		q = qrows.QUEUE.read_text().split('\n')
-		n = 0
-		for name, (f, sec) in qrows.sections_by_block().items():
-			i = next(k for k, l in enumerate(q) if l.startswith('<!-- generated:status_index begin %s ' % name))
-			j = q.index('<!-- generated:status_index end %s -->' % name, i)
-			assert q[i + 1:j] == qrows.render(sec), '%s differs from its .qb section' % name
-			n += 1
-		assert n > 100, 'only %d rows blocks' % n
-		fails, _ = qrows.check()
-		assert not fails, fails[:3]
-	finally:
-		os.environ['QROWS_DIR'] = str(ROWS)
-		importlib.reload(qrows)
-
-
 @case('PROC-21 qrun runs a rows file: steps run, a draft row is listed and not run, --section selects')
 def t21():
 	p = write_rows('ZT.qb', SECTION % ('zjar', 'T2') + row('SQ-ZT-01', '> say hello\nexpect \\[fake\\] say hello')
@@ -139,6 +118,20 @@ def t21b():
 	d = json.loads((res / 'results.json').read_text())
 	assert d.get('SQ-ZW-01', {}).get('result') == 'PASS', d
 	assert d.get('SQ-ZW-02', {}).get('result') == 'FAIL', d
+
+
+@case('PROC-21c qrun: a waitlog never matches the boot-time EventSubclassTransformer "Could not find parent" line')
+def t21c():
+	noise = '> say [net.minecraftforge.eventbus.EventSubclassTransformer/EVENTBUS]: Could not find parent net/x/Y\n'
+	p = write_rows('ZN.qb', SECTION % ('zjar', 'T2') + row('SQ-ZN-01', noise + 'waitlog (nearest zz is at|Could not find) 3')
+				   + row('SQ-ZN-02', noise + '> say Could not find a structure of type zz\n'
+								  'waitlog (nearest zz is at|Could not find) 3'))
+	out = fake_out('o21c')
+	res = TMP / 'r21c'
+	subprocess.run(QRUN + ['run', str(out), str(p), str(res), '--no-watch'], capture_output=True, text=True)
+	d = json.loads((res / 'results.json').read_text())
+	assert d.get('SQ-ZN-01', {}).get('result') == 'FAIL', d
+	assert d.get('SQ-ZN-02', {}).get('result') == 'PASS', d
 
 
 @case('PROC-22 plan: a one-jar stamp change plans T1 of that jar plus its T2 rows, not the others; under 1 h')
@@ -190,7 +183,7 @@ def t22b():
 		f.unlink()
 	same, edit = 'tools/jarstamp.py', 'tools/session_role.py'
 	mj = 'development/creativeCompat/src/main/resources/creativecompat.mixins.json'
-	cls = 'development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting'
+	cls = 'development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/melting'
 
 	def sec(name, jar, extra):
 		write_rows(name + '.qb', SECTION.replace('@@jars %s', '@@jars %s\n' + extra) % (jar, 'T2')
@@ -203,12 +196,12 @@ def t22b():
 	sec('ZE', 'jarb', '@@code ' + edit)
 	sec('ZF', 'jara', '@@code %s %s' % (same, mj))
 	sec('ZG', 'jara', '@@code %s\n@@owns %s' % (mj, mj))
-	sec('ZH', 'creativecompat', '@@code ' + cls)
+	sec('ZH', 'creativeatmosphere', '@@code ' + cls)
 	saved = (qplan.jar_state, qplan.history, qplan._commit_at, qplan._diff_files, qplan._commit_ok, qplan._changed_lines)
 	qplan.jar_state = lambda: {'jara': {'id': 'A2', 'changed': time.time(), 'name': 'a.jar', 'side': 'server'},
 							   'jarb': {'id': 'B1', 'changed': time.time(), 'name': 'b.jar', 'side': 'server'},
-							   'creativecompat': {'id': 'C2', 'changed': time.time(), 'name': 'c.jar', 'side': 'server'}}
-	stamps = {'jara': 'A1', 'jarb': 'B1', 'creativecompat': '1.0.0+abcdef0.2611210000'}
+							   'creativeatmosphere': {'id': 'C2', 'changed': time.time(), 'name': 'c.jar', 'side': 'server'}}
+	stamps = {'jara': 'A1', 'jarb': 'B1', 'creativeatmosphere': '1.0.0+abcdef0.2611210000'}
 	qplan.history = lambda: {'SQ-%s-01' % n: ('2026-11-16', 'rz', 'PASS', stamps, 0) for n in
 							 ('ZA', 'ZB', 'ZC', 'ZD', 'ZE', 'ZF', 'ZG', 'ZH')}
 	# the tree at the PASS time differs from now in edit and the mixins list; the stamped Compat build in mj only
@@ -282,7 +275,7 @@ def t23():
 		assert any(x[0] == 'E' and 'stale' in x[3] for x in fs), 'stale not an error when the source changed in session'
 		# P3.4 h: a change confined to a generated block or a section 0 status paragraph is not a source change
 		base = '# T\n\n## 0. At a glance\n\nText.\n'
-		gen = base + '<!-- generated:status_index begin x sha1=1 -->\n| a |\n<!-- generated:status_index end x -->\n'
+		gen = base + '<!-- generated:qrows begin x sha1=1 -->\n| a |\n<!-- generated:qrows end x -->\n'
 		sec0 = base.replace('Text.', '**README index entry, moved here 2026-11-16 (owner ruling D6).** Status: X\nmore\n\nText.')
 		assert qrowlint._status_free(gen) == qrowlint._status_free(base), 'generated block counted'
 		assert qrowlint._status_free(sec0) == qrowlint._status_free(base), 'section 0 paragraph counted'
@@ -320,7 +313,8 @@ def t24():
 		probs = qpin.verify(out)
 		assert any('changed since prep' in p for p in probs), probs
 	else:  # stamped jar: the stamp is in ce-build.json; rewrite it
-		data = {n: zipfile.ZipFile(m).read(n) for n in zipfile.ZipFile(m).namelist()}
+		with zipfile.ZipFile(m) as z:   # one open: a ZipFile per entry re-read the whole directory (quadratic)
+			data = {n: z.read(n) for n in z.namelist()}
 		data['META-INF/ce-build.json'] = json.dumps({'mod_id': qpin.own_info(m)[0], 'stamp': 'zz-new'}).encode()
 		with zipfile.ZipFile(m, 'w') as z:
 			for n, b in data.items():
@@ -441,6 +435,8 @@ def ra2():
 	p = write_rows('ZR.qb', SECTION % ('zjar', 'T2')
 				   + row('SQ-ZR-01', '> say before\nedit echo "$OUT" > edited.txt\nrestart 20\n> say after\n'
 							'expect say before\nexpect say after\nbootreject say before\nwaitlog say after 5')
+				   + row('SQ-ZR-03', '> say third\nbootexpect say third\nbootreject say fourth\nrestart 20\n> say fourth\n'
+							'bootexpect say fourth\nbootreject say third')
 				   + row('SQ-ZR-02', '> say next\nexpect say next\nreject say before'))
 	out = fake_out('or2')
 	res = TMP / 'rr2'
@@ -448,9 +444,10 @@ def ra2():
 	d = json.loads((res / 'results.json').read_text())
 	assert d.get('SQ-ZR-01', {}).get('result') == 'PASS', (d, r.stdout[-600:])
 	assert d.get('SQ-ZR-02', {}).get('result') == 'PASS', (d, r.stdout[-600:])
+	assert d.get('SQ-ZR-03', {}).get('result') == 'PASS', ('boot checks before a restart read the old boot', d)
 	assert (out / 'srv/edited.txt').read_text().strip() == str(out), 'edit ran with OUT set, cwd srv'
 	assert 'say before' in (out / 'srv/logs/qrun_boot1.log').read_text()
-	assert (out / 'boots.txt').read_text().count('boot') == 1, 'fake boots: one restart'
+	assert (out / 'boots.txt').read_text().count('boot') == 2, 'fake boots: two restarts'
 	v = json.loads((res / 'verdicts/SQ-ZR-01.json').read_text())
 	assert [c['step'] for c in v['checks']][:2] == ['edit', 'restart'], v['checks']
 	# no Done after the restart: the row FAILs, the batch ends before the next row
@@ -864,6 +861,8 @@ BENIGN_LINES = [
 	"com.google.gson.JsonSyntaxException: Unknown item 'merequester:requester_terminal'",
 	'[26Nov2026 04:10:46.371] [main/ERROR] [net.minecraft.server.ServerAdvancementManager/]: Parsing error loading '
 	"custom advancement dramaticdoors:recipes/redstone/tall_bop_fir_door: Unknown item id 'biomesoplenty:fir_door'",
+	'java.net.ConnectException: Connection refused',
+	'\tat vazkii.quark.base.handler.ContributorRewardHandler$ThreadContributorListLoader.run(ContributorRewardHandler.java:133) [Quark-3.4-418.jar%23777!/:3.4-418]',
 ]
 KEPT_LINES = [
 	# the unknown id is not the condition's mod, a creative* mod, no condition, our recipe namespace, a command error
@@ -874,6 +873,8 @@ KEPT_LINES = [
 	BENIGN_LINES[2].replace("'merequester:requester_terminal'", "'merequester:other'"),
 	BENIGN_LINES[3].replace('dramaticdoors:', 'creativeengineering:'),
 	"[Server thread/INFO] [minecraft/DedicatedServer]: Unknown item 'creativecommon:missing'",
+	'java.net.ConnectException: Connection refused: creativecommon',
+	'\tat com.SaintAlfonzo.creativecommon.Foo.bar(Foo.java:1) ~[?:?]',
 ]
 
 
@@ -939,6 +940,110 @@ def t31():
 	assert (x / 's03/srv/world').exists() and (R / 'perf/runs/rLive/s00/srv/world').exists(), 'live or referenced deleted'
 	assert not (R / s / 'boots/02_rX_s01/b.jfr').exists() and not (R / 'perf/parsed/sess_sA_02_rX_s01').exists()
 	assert len(glob.glob(str(R / 'perf/cleanup/*.csv'))) >= 1, 'no cleanup log'
+
+
+@case('ST-32 reruns pull in the rows a row leans on: bot, capture, forceload, config edit, @needs; setup rows get no verdict')
+def st32():
+	import qneeds
+	import qrun
+	p = write_rows('ZN.qb', SECTION % ('zjar', 'T2')
+				   + row('SQ-ZN-01', '> pbot spawn qa 1 -60 1 minecraft:overworld survival')
+				   + row('SQ-ZN-02', '> forceload add 800 800 820 820\ncapture POS at (\\d+)')
+				   + row('SQ-ZN-03', 'edit python3 "$INST/tools/scratch_query/qrun.py" toml config/a.toml s fireRate 3\nrestart')
+				   + row('SQ-ZN-04', '> cdevtest use 1 -60 1 as=qa')
+				   + row('SQ-ZN-05', '> setblock 810 -60 810 minecraft:stone')
+				   + row('SQ-ZN-06', '> say {POS}')
+				   + row('SQ-ZN-07', '> say fireRate')
+				   + row('SQ-ZN-08', '> say x', '@needs SQ-ZN-04\n')
+				   + row('ZN-09', '> say x') + row('SQ-ZN-10', '> say y', '@needs ZN-09, SQ-ZN-07\n'))
+	rows = qrun.parse(str(p))
+	want = {'04': ['01'], '05': ['02'], '06': ['02'], '07': ['03'], '08': ['01', '04'], '01': [],
+			'10': ['03', '07', '09']}
+	for i, exp in want.items():
+		got = sorted(x[-2:] for x in qneeds.needs(rows, ['SQ-ZN-' + i]))
+		assert got == exp, (i, got)
+	out, res = TMP / 'st32', TMP / 'st32_res'
+	(out / 'srv/mods').mkdir(parents=True)
+	(out / 'srv/logs').mkdir()
+	(out / 'srv/logs/latest.log').write_text('')
+	r = subprocess.run(QRUN + ['run', str(out), str(p), str(res), '--no-watch', '--no-pin', '--rows', 'SQ-ZN-01,SQ-ZN-08',
+							   '--setup', 'SQ-ZN-01'], capture_output=True, text=True, timeout=60)
+	have = sorted(x.name for x in (res / 'verdicts').glob('*.json'))
+	assert have == ['SQ-ZN-08.json'], (have, r.stdout[-300:], r.stderr[-300:])
+
+
+@case('generators-and-tests #78: key sends a key mapping name in its own case')
+def gt78():
+	import qrun
+	got = [qrun.DriverClient.key_name(k) for k in ('key.togglePerspective', 'F5', 'Escape', 'key.swapOffhand')]
+	assert got == ['key.togglePerspective', 'f5', 'escape', 'key.swapOffhand'], got
+
+
+@case('generators-and-tests #71: a note inside the id is an error, a note after the | is not')
+def gt71():
+	p = write_rows('ZK.qb', SECTION % ('zjar', 'T2') + row('SQ-ZK-01 (all)', '> say x') + row('SQ-ZK-02', '> say (y)'))
+	got = [x[2] for x in qrowlint.lint_file(p) if 'part of the id' in x[3]]
+	assert got == ['SQ-ZK-01 (all)'], got
+
+
+@case('ST-37 a row log spans the midnight rotation; a replaced log with no new archive is a new boot')
+def st37():
+	import gzip
+	import qrun
+	d = TMP / 'st37'
+	d.mkdir()
+	(d / 'latest.log').write_text('a\n')
+	log = qrun.Log(str(d / 'latest.log'))
+	off = log.size()
+	with open(d / 'latest.log', 'a') as f:
+		f.write('b\n')
+	os.rename(d / 'latest.log', d / 'old')
+	with gzip.open(d / '2026-12-05-1.log.gz', 'wb') as f:
+		f.write((d / 'old').read_bytes())
+	(d / 'latest.log').write_text('c\n')
+	assert log.since(off) == ['b', 'c'] and log.since(0) == ['a', 'b', 'c'] and log.size() == 6, log.since(0)
+	(d / 'latest.log').unlink()
+	(d / 'latest.log').write_text('new boot\n')
+	(d / 'old').unlink()
+	assert log.since(0) == ['new boot'], log.since(0)
+
+
+@case('ST-52 a mod-set switch keeps the test\'s config edits')
+def st52():
+	import qmodset
+	out = TMP / 'st52'
+	srv, old = out / 'srv', out / 'old'
+	for p, text in ((srv / 'config/a.toml', '[s]\nk = 1\n'), (old / 'config/a.toml', '[s]\nk = 9\n'),
+					(old / 'config/gone.toml', '[s]\nk = 8\n')):
+		p.parent.mkdir(parents=True, exist_ok=True)
+		p.write_text(text)
+	(out / 'config_edits.csv').write_text('config/a.toml,s,k,5\nconfig/a.toml,s,k,9\nconfig/gone.toml,s,k,8\n')
+	qmodset.keep_edits(out, srv, old)
+	assert 'k = 9' in (srv / 'config/a.toml').read_text() and 'k = 8' in (srv / 'config/gone.toml').read_text()
+
+
+@case('ST-35 a row target comes from the seed list, and a missing one ends the row')
+def st35():
+	import qrun
+	import qtarget
+	out = TMP / 'st35'
+	(out / 'srv/logs').mkdir(parents=True)
+	(out / 'srv/logs/latest.log').write_text('')
+	(out / 'srv/server.properties').write_text('a=1\nlevel-seed=77\n')
+	old, qtarget.STORE = qtarget.STORE, TMP / 'st35_store'
+	try:
+		qtarget.save('77', {'a:b': dict(id='a:b', kind='biome', dim='minecraft:overworld', x=16, z=-32, found='yes'),
+							'a:c': dict(id='a:c', kind='biome', dim='minecraft:overworld', x='', z='', found='no')})
+		sent = []
+		t = qrun.Server(str(out))
+		t.cmd = sent.append
+		row = {'id': 'SQ-X-1', 'title': 't', 'line': 1, 'meta': {'target': 'a:b'}, 'steps': [('cmd', 'tp {TX} {TZ+1}', 0)]}
+		qrun.run_row(t, row, str(out / 'res'))
+		assert sent == ['execute in minecraft:overworld run forceload add 16 -32', 'tp 16 -31'], sent
+		row['meta']['target'] = 'a:c'
+		assert qrun.run_row(t, row, str(out / 'res'))['result'] == 'INCONCLUSIVE'
+	finally:
+		qtarget.STORE = old
 
 
 def main():

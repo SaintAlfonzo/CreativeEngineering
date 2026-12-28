@@ -7,6 +7,7 @@
 pace 1
 
 ## P7-setup | gamerules, forceload, probe check (not a test row)
+@family server/setup
 bootexpect Done \(
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
@@ -20,6 +21,8 @@ waitlog \[c3\] done 20
 waitlog \[zhh2\] done 20
 
 ## SQ-DEP-09a | full pack: every creativedelight:mods pack enabled; corn maze loot; pancake, jam jar, clover drops; no ERR line
+@family server/blocks/food
+@feature creative_split
 > datapack list enabled
 waitlog data packs? enabled 20
 expect creativedelight:mods/brewinandchewin\b

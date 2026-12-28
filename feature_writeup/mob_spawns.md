@@ -6,23 +6,9 @@ file that changes spawn weights per biome, adds mobs to biomes and removes them.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=cf7cb1fdf555 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 1, In Progress 2, Testing 4), 2 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `mobs/spawns #3` | Planned | S P T | Alex's Mobs and duck / goose parity |
-| `mobs/pillagers #1` | In Progress | S P T | Pillager overhaul |
-| `mobs/spawns #5` | In Progress | S P | Allay spawns |
-| `mobs/mooblooms #4` | Testing | S P | Skylands cows and mooblooms |
-| `mobs/pillagers #2` | Testing | S C P | End pillagers in diving gear |
-| `mobs/spawns #1` | Testing | S P | First spawn block (12 rules, 3 conditions, spawn ground) |
-| `mobs/spawns #4` | Testing | S P | Lone villagers |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
-| `/dumpspawns` (KubeJS `kubejs/server_scripts/_lib/dump_spawns.js` -> Creative Common `worldgen/SpawnDump`) | BUILT 2026-10-09, in `/dumpall`; first real dump 2026-10-09 21:58 (`kubejs/exported/spawns.json`) |
+| `/dumpspawns` (KubeJS `kubejs/server_scripts/_lib/dump_spawns.js` -> Creative Common `worldgen/SpawnDump`) | BUILT 2026-10-09, in `/dumpall full` (plain `/dumpall` leaves the worldgen dumps out since 2026-11-22); first real dump 2026-10-09 21:58 (`kubejs/exported/spawns.json`) |
 | `tools/gen_spawn_table.py` -> [spawns_by_biome.md](spawns_by_biome.md) | BUILT; report generated from the real dump 2026-10-09 |
 | Spawn tuning: `mob_spawns.json` -> `worldgen/mob_spawns.js` -> biome modifier `creativeengineering:tune_spawns` (Creative Common `worldgen/SpawnTuning`) | BUILT, offline tests pass; 12 rules for the first block of section 9 (2026-10-09); DEPLOYED with pack 1.0.6 (2026-10-14); single player 2026-10-11 applied them (`12 rules, 94 biomes changed, 286 changes`), spawns not looked at |
 | Spawn conditions (`light_only`, `water_only`; Creative Common `worldgen/SpawnConditions` + `SpawnPlacementsConditionsMixin`) and spawn ground (every dirt in the animal ground tags + `AnimalWalkTargetMixin`, `MushroomCowWalkTargetMixin`) | BUILT 2026-10-09, offline tests pass; in Creative Common 1.0.5 (in `mods/`), DEPLOYED with pack 1.0.6 (2026-10-14); conditions applied in single player (`flying_birds, chicken_shores, waterfowl_ponds`) |
@@ -33,7 +19,7 @@ file that changes spawn weights per biome, adds mobs to biomes and removes them.
 
 - **Jar:** Creative Common's `worldgen/SpawnTuning` (since 1.0.5, first shipped in pack 1.0.6). The scripts load it directly;
   the older-jar fallback was removed 2026-10-27 ([pack_hygiene.md](pack_hygiene.md) finding 4).
-- **Measure:** `/dumpspawns` (or `/dumpall`), then `python3 tools/gen_spawn_table.py` (or `/cdevgen run spawns_by_biome`).
+- **Measure:** `/dumpspawns` (or `/dumpall full`), then `python3 tools/gen_spawn_table.py` (or `/cdevgen run spawns_by_biome`).
 - **Knobs:** `kubejs/generation_scripts/worldgen/mob_spawns.json` (rules, section 3); CEConfig
   `[worldgen.systems] mobSpawns` (off = every mob as its mod ships it). Rejoin to apply.
 - **Preview without the game:** edit the rules, run the generator: it applies them to the last dump's untuned spawners.
@@ -162,14 +148,14 @@ since the last restart), a WARNING says so.
 | `action` | `set`: spawn at `weight` (and `min`/`max` when given). Where the mob already spawns, its entries become one, in place, keeping its group unless given; where it doesn't, it is added to `category` (default the mob's own), group 1-1 unless given. Weight 0 = remove. `scale`: every existing weight x `factor`, rounded half up, at least 1; 0 = remove; never adds. `remove`: every entry, every category |
 | `where` / `add` / `except` | as `wild_crops.json`: `where` clauses OR'ed, traits in a clause AND'ed, `!trait` negated, traits from the `biomes` table in `wild_crops.json` (overworld only). `add`: biome ids or `#tags` (Nether, End). `except`: ids; it can't take members out of an added `#tag`. Unlike crops, ocean and cave biomes match |
 | `category`, `min`, `max` | for `set` |
-| `disable_modifiers` | a mod's own biome modifiers this rule replaces, each written as `forge:none` |
+| `disable_modifiers` | a mod's own biome modifiers this rule replaces, each written as `creativeworldgen:off` (Forge's `forge:none` logs a duplicate ERROR per file after the first) |
 | `label`, `notes` | shown in the report |
 
 **How it is applied:** `kubejs/server_scripts/worldgen/mob_spawns.js` (pattern of `wild_crops.js`):
 - `ServerEvents.tags('worldgen/biome')`: one biome tag per rule with the matched ids and `#tag` references
   (`global.tags`).
 - `ServerEvents.highPriorityData`: ONE biome modifier, `creativeengineering:forge/biome_modifier/mob_spawns.json`,
-  of type `creativeengineering:tune_spawns`, holding every usable rule in file order; plus `forge:none` over each
+  of type `creativeengineering:tune_spawns`, holding every usable rule in file order; plus `creativeworldgen:off` over each
   `disable_modifiers` id of a loaded mod. Numbers written JS-style (no Gson `2.0`). Nothing is written when CEConfig
   `mobSpawns` is off or the jar has no `SpawnTuning` (logged as an error when rules exist).
 - `ServerEvents.loaded`: checks the live tags against the rules and logs `SpawnTuning.summary()`: rules, biomes
@@ -193,7 +179,7 @@ since the last restart), a WARNING says so.
 | `duck_wetlands`, `goose_wetlands` | duck 6 / goose 4 (2-4) in swamps and on beaches, spawning anywhere as on rivers | 9.6 |
 | `duck_ponds`, `goose_ponds` | duck 4 / goose 3 (2-4) in grassy land biomes (not swamp, river, beach, sky); water only, see 3.1 | 9.6 |
 | `lone_villagers` | villager 1 (1-1), creature, in plains, sunflower plains, steppe, valley clearing, meadow, blooming plateau, highlands; condition `lone_villagers_daylight` (light_only). The villager keeps its type: vanilla `SpawnerData` would turn MISC types into a pig, so Creative Worldgen's `mixin/SpawnerDataMiscMixin` skips the swap for the whitelist in `worldgen/MiscSpawnTypes` (R1, owner, 2026-11-28; built 2026-11-28, row mob-spawns #1) | spawns #4 |
-| `no_alexsmobs_crow` | Alex's Mobs' crow removed from every overworld biome; Hearth and Harvest's crow, which spawns only from nests, replaces it (2026-11-10) | [plan_hearth_crow_swap.md](plan_hearth_crow_swap.md) 6.3 |
+| `no_alexsmobs_crow` | Alex's Mobs' crow removed from every overworld biome; Hearth and Harvest's crow, which spawns only from nests, replaces it (2026-11-10) | [plan_hearth_crow_swap.md](old_plans_need_execute/plan_hearth_crow_swap.md) 6.3 |
 | `allay_mystical` | allay 3 (1-2), creature, in Terralith moonlight, lavender and amethyst biomes and the Mirage Isles; condition `allay_daylight` (light_only) | spawns #5 |
 
 Shiba (9.4) is off at the source: Quark's `Shiba` module is `false` in `config/quark-common.toml` (and `configs_edited/`).
@@ -300,7 +286,7 @@ Trader, patrols, phantoms and villages don't use biome lists (section 4).
    lines must match. Covers set/scale/remove, add with and without category, weight/factor 0, rounding, duplicates,
    remove-then-add, unchanged sets.
 2. **Rhino:** `mob_spawns.js` in the pack's Rhino fork with the fixture rules: every tag equals the generator's
-   selection, the modifier holds every rule in order with the right fields and JS-style numbers, `forge:none` for
+   selection, the modifier holds every rule in order with the right fields and JS-style numbers, `creativeworldgen:off` for
    `disable_modifiers`.
 3. **Rhino edge cases:** bad rules (id, action, missing weight, duplicate id, trait typo, tag in `except`, bad
    category) are reported and left out; switch off and a missing mod write nothing
@@ -322,21 +308,21 @@ has cow (More Mooblooms' set switches Buzzier Bees' removal off).
 
 ## 7. In-game test suite
 
-- [ ] **MS-01 dump runs:** `/dumpspawns` -> green chat line "Dumped spawns: N biomes, M mobs", `kubejs/exported/spawns.json` written, no errors in latest.log
-- [ ] **MS-02 dumpall:** `/dumpall` -> includes `/dumpspawns`, reports ok
-- [ ] **MS-03 vanilla spot check:** plains entry in spawns.json matches section 2.3
-- [ ] **MS-04 modifiers applied:** sunflower plains lists `minecraft:cow` (Buzzier Bees' removal switched off by More Mooblooms); meadow lists cow 8 (`moobloom_cows.json`)
+- [x] **MS-01 dump runs:** `/dumpspawns` -> green chat line "Dumped spawns: N biomes, M mobs", `kubejs/exported/spawns.json` written, no errors in latest.log *2026-12-04 scratch server PASSED (r1204, SQ-W4D-07).*
+- [ ] **MS-02 dumpall:** `/dumpall full` -> includes `/dumpspawns`, reports ok (plain `/dumpall` does not run it)
+- [x] **MS-03 vanilla spot check:** plains entry in spawns.json matches section 2.3 *2026-12-04 scratch server PASSED (r1204, SQ-W4D-07).*
+- [x] **MS-04 modifiers applied:** sunflower plains lists `minecraft:cow` (Buzzier Bees' removal switched off by More Mooblooms); meadow lists cow 8 (`moobloom_cows.json`) *2026-12-04 scratch server PASSED (r1204, SQ-W4D-07).*
 - [ ] **MS-05 generator:** `python3 tools/gen_spawn_table.py` writes spawns_by_biome.md without errors or WARNING lines
 - [ ] **MS-06 cow table:** `--mob minecraft:cow` output pasted into mooblooms.md; its biome list covers every biome with a rule in mooblooms.md 4.9 except those the rule file adds cows to
 - [ ] **MS-07 load log, no rules:** rejoin -> latest.log has `[mob-spawns] 0 of 0 rules` and, after load, `no tune_spawns modifier ran`
 - [ ] **MS-08 a test rule applies:** add `{ "id": "test_cow_plains", "mob": "minecraft:cow", "action": "scale", "factor": 2, "add": ["minecraft:plains"] }`, rejoin -> log `1 rules, 1 biomes changed, 1 changes`; `/dumpspawns` -> plains cow 16; generator shows "(was 8)" and no WARNING. Remove the rule afterwards
 - [ ] **MS-09 change record:** with the MS-08 rule, spawns.json `tuning.biomes["minecraft:plains"].changes` = `test_cow_plains: scaled x2.0: 8 -> 16` and `before` lists cow 8
 - [ ] **MS-10 switch off:** CEConfig `[worldgen.systems] mobSpawns = false` with the MS-08 rule, rejoin -> log says off, plains cow 8
-- [ ] **MS-11 conditions:** spawns_by_biome.md section 6 names `Animal.checkAnimalSpawnRules` for cow and a registering class for an Alex's Mobs animal
+- [ ] **MS-11 conditions:** spawns_by_biome.md section 6 names `Animal.checkAnimalSpawnRules` for cow and a registering class for an Alex's Mobs animal *2026-12-04 scratch server (r1204, SQ-W4D-07): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **MS-12 /cdevgen:** `/cdevgen run spawns_by_biome dumps` runs `/dumpspawns` then the generator, chat lists spawns_by_biome.md as changed
-- [ ] **MS-13 plan rules load:** install the jar, rejoin -> latest.log `[mob-spawns] 12 of 12 rules and 3 of 3 conditions`, and after load `12 rules, N biomes changed ...; conditions: flying_birds, chicken_shores, waterfowl_ponds`; no `[mob-spawns]` errors
-- [ ] **MS-14 dump shows them:** `/dumpspawns`, then `python3 tools/gen_spawn_table.py` -> no WARNING lines; spawns.json `tuning.conditions` lists the 3 ids; dark forest lists mooshroom 8; plains cow 16
-- [ ] **MS-15 dirt ground:** creative, a fresh world or new chunks in a podzol-heavy biome (old growth taiga) -> cows/pigs/sheep spawn on podzol and coarse dirt; `/execute if block ~ ~-1 ~ #minecraft:animals_spawnable_on` on podzol succeeds
+- [x] **MS-13 plan rules load:** install the jar, rejoin -> latest.log `[mob-spawns] 12 of 12 rules and 3 of 3 conditions`, and after load `12 rules, N biomes changed ...; conditions: flying_birds, chicken_shores, waterfowl_ponds`; no `[mob-spawns]` errors *2026-12-04 scratch server PASSED (r1204, SQ-W4D-07).*
+- [x] **MS-14 dump shows them:** `/dumpspawns`, then `python3 tools/gen_spawn_table.py` -> no WARNING lines; spawns.json `tuning.conditions` lists the 3 ids; dark forest lists mooshroom 8; plains cow 16 *2026-12-04 scratch server PASSED (r1204, SQ-W4D-07).*
+- [ ] **MS-15 dirt ground:** creative, a fresh world or new chunks in a podzol-heavy biome (old growth taiga) -> cows/pigs/sheep spawn on podzol and coarse dirt; `/execute if block ~ ~-1 ~ #minecraft:animals_spawnable_on` on podzol succeeds *2026-12-04 scratch server (r1204, SQ-W4D-05): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **MS-16 night on dirt:** at night, new chunks of a dirt/podzol biome (natural spawns; `/summon` skips the checks) -> animals appear on dirt, not only on grass
 - [ ] **MS-17 mooshroom dark forest:** `/locate biome minecraft:dark_forest`, explore new chunks -> mooshroom herds of 2-4 on grass/podzol
 - [ ] **MS-18 flying birds on stone/sand:** windswept or beach biome where seagulls / eagles are listed -> they appear on stone and sand in daylight, none in caves or dark spots
@@ -371,7 +357,7 @@ has cow (More Mooblooms' set switches Buzzier Bees' removal off).
   12 rules (94 biomes, 286 changes) and the 3 conditions without errors. New spawns appear in loaded chunks too
   (spawn lists are read live), unlike the worldgen systems. MS-01 to MS-12 still pending.
 - 2026-10-14: pack 1.0.5 was never deployed; everything above that was staged for it ships in pack **1.0.6** (STAGED
-  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plan_1.0.6.md)), unchanged.
+  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)), unchanged.
 - 2026-11-02 (plan_worldgen_edit N5 to N9): `spawns #4`, `#5`, `pillagers #2`, `mooblooms #4`. lone villagers, allays in mystical biomes, outpost allay cage weight 3 [1], spawn boxes `allay_temples` (category creature) and `end_tower`, `server_scripts/mobs/end_divers.js` (End illagers and witches in the copper diving set, drop 0; not drawn: illager renderers have no armor layer). The "leave predators" premise was false: every Alex's Mobs roll is 1 except the sunbird. One box per structure: pillager structures (monster box) cannot take an allay box until boxes resolve per category. Skylands: spring to autumn 100 % mooblooms (even per variant), winter plain cows. Tests SQ-MOB-N5 to -N8, SQ-WGE-16.
 
 ## 9. Plans

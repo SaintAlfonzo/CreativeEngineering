@@ -16,8 +16,8 @@ public class EquipmentMixinPlugin extends GatedMixinPlugin {
 	private static final List<String> EASY_ELYTRA = List.of("easyelytratakeoff");
 
 	private static final Map<String, List<String>> NEEDS_MOD = Map.ofEntries(
-			// Copper tool tier on Everything Copper's pickaxe (CEQTiers)
-			Map.entry("CopperPickaxeItemMixin", List.of("everythingcopper")),
+			// Copper tool tier on Everything Copper's five tools (CEQTiers)
+			Map.entry("CopperToolTierMixin", List.of("everythingcopper")),
 			// Backpack skins (backpackskin/)
 			Map.entry("BackpackSkinItemRendererMixin", BACKPACKS),
 			Map.entry("BackpackSkinBakedModelMixin", BACKPACKS),
@@ -34,7 +34,24 @@ public class EquipmentMixinPlugin extends GatedMixinPlugin {
 			Map.entry("EchoArmorTooltipMixin", List.of("create_deep_dark")),
 			// Detail Armor Bar overflow row
 			Map.entry("ArmorBarRendererAccessor", List.of("detailab")),
-			Map.entry("ArmorBarRendererOverflowTickMixin", List.of("detailab")));
+			Map.entry("ArmorBarRendererOverflowTickMixin", List.of("detailab")),
+			// Immersive Armors robe and Divine durability, enchantability, effects (robes/; temperature #92)
+			Map.entry("ImmersiveArmorMaterialAccessor", List.of("immersive_armors")),
+			Map.entry("ImmersiveArmorMaterialMixin", List.of("immersive_armors")),
+			// Wardrobe aprons in the chest armor slot (wardrobe/; temperature #101)
+			Map.entry("WardrobeApronSlotMixin", List.of("wardrobe")),
+			// Pack slots in Curios: shift-click order, saved Face and cosmetic head items, slot types taken away (compat/PackSlots)
+			Map.entry("CuriosPackQuickMoveMixin", List.of("curios")),
+			Map.entry("CuriosLoadMixin", List.of("curios")),
+			Map.entry("CuriosSlotTypesMixin", List.of("curios")),
+			// Curios screen without a scroll bar, every slot in columns of 8 (compat/CuriosColumns; interface #35)
+			Map.entry("CuriosContainerColumnsMixin", List.of("curios")),
+			Map.entry("CuriosScreenColumnsMixin", List.of("curios")));
+
+	/** Mixins that need every one of these mods (the table above needs any one). */
+	private static final Map<String, List<String>> NEEDS_ALL = Map.of(
+			// Curios' JEI handler: its JEI area widened to the columns (interface #35)
+			"CuriosJeiAreaMixin", List.of("curios", "jei"));
 
 	/** Tested version ranges. */
 	private static final Map<String, String> MOD_RANGE = Map.ofEntries(
@@ -42,5 +59,12 @@ public class EquipmentMixinPlugin extends GatedMixinPlugin {
 
 	public EquipmentMixinPlugin() {
 		super("[creativeequipment]", NEEDS_MOD, MOD_RANGE);
+	}
+
+	@Override
+	public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+		List<String> all = NEEDS_ALL.get(mixinClassName.substring(mixinClassName.lastIndexOf('.') + 1));
+		if (all != null) return all.stream().allMatch(GatedMixinPlugin::isLoaded);
+		return super.shouldApplyMixin(targetClassName, mixinClassName);
 	}
 }

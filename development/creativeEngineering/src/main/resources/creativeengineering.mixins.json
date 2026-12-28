@@ -6,6 +6,9 @@
   "plugin": "com.SaintAlfonzo.creativeengineering.EngineeringMixinPlugin",
   "mixins": [
     "IETagUtilsMixin",
+    "ServerLevelBlockChangeMixin",
+    "ServerPlayerGameModeRowUseMixin",
+    "EnergyConnectorOffsetMixin",
     "IEConcreteSetTimeMixin",
     "ImmersivePostsRegistrationMixin",
     "ImmersivePostsValidItemMixin",
@@ -21,12 +24,27 @@
     "CreateTeaPipeIconMixin",
     "FluidTagInputMixin",
     "CrushingOutputCapMixin",
-    "ProcessingInventoryMixin"
+    "ProcessingInventoryMixin",
+    "cc.ComputerBehaviourMixin",
+    "cc.ComputerPartsMixin",
+    "cc.SyncedPeripheralMixin",
+    "cc.NixieTubeBlockEntityMixin",
+    "cc.NixieTubeBlockMixin",
+    "cc.SignalBlockEntityMixin",
+    "cc.SignalBlockMixin",
+    "cc.TrackObserverBlockEntityMixin",
+    "cc.SpeedGaugeBlockEntityMixin",
+    "cc.StressGaugeBlockEntityMixin",
+    "trainmap.TrainStatusAccessor"
   ],
   "client": [
     "SkullBlockEntityMixin",
     "JeiFluidHelperTooltipMixin",
     "JeiCrushingPoolsMixin",
-    "JeiMillingPoolsMixin"
+    "JeiMillingPoolsMixin",
+    "cc.NixieTubeRendererMixin",
+    "trainmap.GuiMapMixin",
+    "trainmap.RegionMapPanelMixin",
+    "trainmap.TrackGraphSyncPacketMixin"
   ]
 }

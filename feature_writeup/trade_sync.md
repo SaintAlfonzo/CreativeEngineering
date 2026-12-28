@@ -1,14 +1,10 @@
 # Trade sync: server trades for JER on dedicated-server clients
 
 Status: BUILT 2026-11-03 (Creative Common `trader/TradeSync`, `trader/client/TradeSyncClient`), installed in this instance's
-`mods/`, not booted. Scratch rows SQ-TSY-01, -02 and client rows CQ-TSY-01 ([scratch_queue.md](testing/scratch_queue.md)).
+`mods/`, not booted. Scratch rows SQ-TSY-01, -02 and client rows CQ-TSY-01 (`scratch_queue.md` (removed 2026-12-01)).
 Needs the new Creative Common on **both** the server and the client.
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=ba133888da4a -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 0 Complete.
-<!-- generated:status_index end open_work -->
 
 ## 1. Problem
 

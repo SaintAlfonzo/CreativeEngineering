@@ -108,6 +108,13 @@ var i = global.item;
 	// dragon_horse_armor is not an ArmorItem (HorseArmorItem) — kjs$setArmor* won't
 	// take. Tune its protection via a datapack attribute or Creative Common if needed.
 
+	// ────────────────────────────────── Faraday ─────────────────────────────────
+	// iron's protection (plan_shocked_electrified R42); ench 5 from config armor_enchantability (mat "immersiveengineering:faraday")
+	tune(i.armor_faraday_head,  { armor: 2 })
+	tune(i.armor_faraday_chest, { armor: 6 })
+	tune(i.armor_faraday_legs,  { armor: 5 })
+	tune(i.armor_faraday_feet,  { armor: 2 })
+
 	global.tuneArmor(armorSpecs)
 })()
 

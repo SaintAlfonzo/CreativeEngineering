@@ -10,7 +10,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 
 /** Client wiring: key mappings, the message queue tick, the inventory widget's render and input events. */
 public final class ClientSetup {
@@ -28,20 +28,25 @@ public final class ClientSetup {
 			com.SaintAlfonzo.solraspberrypie.logic.Diversity.forget();
 		});
 		MinecraftForge.EVENT_BUS.addListener((ScreenEvent.Render.Post e) -> {
-			if (e.getScreen() instanceof InventoryScreen inv) InventoryWidget.render(inv, e.getPoseStack(), e.getMouseX(), e.getMouseY());
+			AbstractContainerScreen<?> inv = InventoryWidget.host(e.getScreen());
+			if (inv != null) InventoryWidget.render(inv, e.getPoseStack(), e.getMouseX(), e.getMouseY());
+			else InventoryWidget.notDrawn();
 		});
 		MinecraftForge.EVENT_BUS.addListener((ScreenEvent.MouseButtonPressed.Pre e) -> {
-			if (e.getScreen() instanceof InventoryScreen inv && InventoryWidget.mousePressed(inv, e.getMouseX(), e.getMouseY(), e.getButton())) e.setCanceled(true);
+			AbstractContainerScreen<?> inv = InventoryWidget.host(e.getScreen());
+			if (inv != null && InventoryWidget.mousePressed(inv, e.getMouseX(), e.getMouseY(), e.getButton())) e.setCanceled(true);
 		});
 		MinecraftForge.EVENT_BUS.addListener((ScreenEvent.MouseDragged.Pre e) -> {
-			if (e.getScreen() instanceof InventoryScreen inv && InventoryWidget.mouseDragged(inv, e.getMouseX(), e.getMouseY())) e.setCanceled(true);
+			AbstractContainerScreen<?> inv = InventoryWidget.host(e.getScreen());
+			if (inv != null && InventoryWidget.mouseDragged(inv, e.getMouseX(), e.getMouseY())) e.setCanceled(true);
 		});
 		MinecraftForge.EVENT_BUS.addListener((ScreenEvent.MouseButtonReleased.Pre e) -> {
-			if (e.getScreen() instanceof InventoryScreen && InventoryWidget.mouseReleased()) e.setCanceled(true);
+			AbstractContainerScreen<?> inv = InventoryWidget.host(e.getScreen());
+			if (inv != null && InventoryWidget.mouseReleased(inv)) e.setCanceled(true);
 		});
 		MinecraftForge.EVENT_BUS.addListener((ScreenEvent.KeyPressed.Pre e) -> {
 			// Not cancelled: TrashSlot reads the same key and both widgets toggle together (11.1).
-			if (e.getScreen() instanceof InventoryScreen
+			if (InventoryWidget.host(e.getScreen()) != null
 					&& RpKeys.LOCK.isActiveAndMatches(com.mojang.blaze3d.platform.InputConstants.getKey(e.getKeyCode(), e.getScanCode()))) {
 				InventoryWidget.toggleLock();
 			}

@@ -1,28 +1,13 @@
 # Deploy pipeline: update payloads, deployment snapshots, kubejs classes
 
 BUILT 2026-09-30; offline checks passed (section 6). Every deploy is a bullet in [section 8](#8-history) and an
-entry in [deploy/DEPLOY_LOG.md](../deploy/DEPLOY_LOG.md). Deployed now (generated from
-[deploy/DEPLOYED.json](../deploy/DEPLOYED.json) by `tools/status_index.py`; never hand-edited):
+entry in [deploy/DEPLOY_LOG.md](../deploy/DEPLOY_LOG.md). The deployed version per side and the last marks are in
+[deploy/DEPLOYED.json](../deploy/DEPLOYED.json) (written by `build_deploy.py`).
 
-<!-- generated:status_index begin deploy sha1=502b96d0d995 -->
-| Side | Version | Since |
-|---|---|---|
-| server | 1.2.02 | 2026-11-09 17:59 |
-| client | 1.2.02 | 2026-11-09 17:46 |
-
-Last marks: 1.2.02 2026-11-09 17:59 (server); 1.2.02 2026-11-09 17:46 (client); 1.2.01 2026-11-04 22:15 (server); 1.2.01 2026-11-04 22:15 (client); 1.2.00 2026-11-03 20:55 (server)
-<!-- generated:status_index end deploy -->
+Payloads are copied to a machine by hand. How players' own installs are to get updates (CurseForge) is in
+[Player updates](#player-updates-curseforge).
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=b7e8d36ae7e4 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, Testing 1), 3 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `alcohol/vineryport #4` | Planned | none | Upstream jars on publish |
-| `pack/release #6` | Testing | S+ C P | World serverconfig payload in every build |
-<!-- generated:status_index end open_work -->
 
 | Part | Status | Open |
 |---|---|---|
@@ -34,10 +19,11 @@ Last marks: 1.2.02 2026-11-09 17:59 (server); 1.2.02 2026-11-09 17:46 (client); 
 | Mod sides (`mod_sides.md`): a jar with no row stops the build; a row whose side changed is listed under "Mods whose side changed" and the jar moves between `mods/` and `client_mods/` | BUILT; 2026-10-11: 4 rows added (Breedable Killer Rabbit server, Cool Rain both, MEED both, Pretty Rain client), JEED moved client -> both; 2026-10-14: 4 rows (Campsite Structures, restApi, Unlit Campfire both; rsec server), 417 rows | [mod_sides.md](../mod_sides.md) |
 | Display Delight item models: preflight warns when `gen_display_delight_models.py --check` fails or the DD export is older than the jar ([wthit_lines.md](wthit_lines.md) F3) | BUILT 2026-10-20; passes | `check_display_delight_models` |
 | In-tree mods (`IN_TREE_MODS`): Creative Common, exposureBackport, incubationAdditions, moreMooblooms, backportedVinery and backportedBrewin (2026-10-18; the two ports replaced by the `creativeBrewing` bundle 2026-10-31, which nests them); preflight checks `mods/` equals the build, the shipped jar is archived | BUILT; two jars with one mod id in `mods/` stop the build since 1.0.9 (4) | `IN_TREE_MODS` |
-| Vinery donor jars (`vinery_upstream` category, both sides; [alcohol_part_b.md](alcohol_part_b.md) 4.8, D14): the two unmodified Vinery jars ship in the payload for now (a published pack downloads them from Modrinth / CurseForge instead, not built). Preflight: while the port is in `mods/` (since 2026-10-31: the `creativebrewing` jar that nests it), each jar must exist with the sha1 `UpstreamJars.java` pins. README step: copy `vinery_upstream/` next to `mods/` | BUILT 2026-10-18, not run (the port isn't in `mods/` yet) | `vinery_upstream_jars`, `collect` |
-| Raspberry Pie nested jars ([plan_rp_standalone.md](plan_rp_standalone.md) P1, A1): Apple Pie 2.2.0 and Carrot 1.14.0 ship inside `solRaspberryPie-<ver>.jar` (Jar-in-Jar, unmodified, LGPL-2.1, sha1-pinned in its `bundle_external_jars`), the recorded exception to the no-hosting rule ([upstream-jar-distribution-policy](agent_notes/upstream-jar-distribution-policy.md)). A loose `solapplepie` or `SoL-Carrot` jar beside it is a duplicate mod id and stops the stage; `gen_pack_manifest.py` lists them under the bundle ("nested") and leaves a loose copy out | BUILT 2026-11-21, not run | `collect` (duplicate ids), `gen_pack_manifest.py` `nested_mods` |
+| Donor jars (`upstream` category, both sides): only the jars the ports pin in their `UpstreamJars.java` ship, from the one `upstream/` folder; the old `<name>_upstream` categories are retired, so a payload lists their files as removals. Preflight: while a port is in `mods/`, each of its donor jars must exist with the pinned sha1. A missing or wrong jar on a machine is fetched by the game itself ([Player updates](#player-updates-curseforge)) | BUILT 2026-10-18 (Vinery); one folder 2026-12-13, dry run only | `UPSTREAM_DONORS`, `upstream_jars`, `collect` |
+| Raspberry Pie nested jars ([plan_rp_standalone.md](old_plans_need_execute/plan_rp_standalone.md) P1, A1): Apple Pie 2.2.0 and Carrot 1.14.0 ship inside `solRaspberryPie-<ver>.jar` (Jar-in-Jar, unmodified, LGPL-2.1, sha1-pinned in its `bundle_external_jars`), the recorded exception to the no-hosting rule ([upstream-jar-distribution-policy](agent_notes/upstream-jar-distribution-policy.md)). A loose `solapplepie` or `SoL-Carrot` jar beside it is a duplicate mod id and stops the stage; `gen_pack_manifest.py` lists them under the bundle ("nested") and leaves a loose copy out | BUILT 2026-11-21, not run | `collect` (duplicate ids), `gen_pack_manifest.py` `nested_mods` |
 | `world_serverconfig/` payload folder: the full serverconfig set every build, with README steps to copy it into existing worlds (server and single-player saves) | BUILT 2026-10-21; scratch server PASSED 2026-10-22 (SQ-OM-17 scratch build, SQ-OM-18 world boot); a real release build and a single-player save in game (DP-08) | `main` (after `select_payload`), `render_readme` |
 | Mod-update checklist: [Mod updates](#mod-updates-version-pinned-fixes) lists the version-pinned fixes; preflight warns when a pinned jar in `mods/` changed (`PINNED_MODS`, `check_pinned_mods`) | BUILT 2026-10-26; the check passes on the current `mods/` and warns on a changed file (offline) | `PINNED_MODS` |
+| Player updates: `kubejs/pack_version.txt` and `pack_config/` in every payload, donor fetch and join handshake in our mods ([Player updates](#player-updates-curseforge)) | BUILT 2026-12-13, not run in game; CurseForge export not built | [plan_update_pipeline.md](plan_update_pipeline.md) |
 | Climate samples gzipped and moved out of `exported/` | BUILT (Creative Common 1.0.3, copied to `mods/`); tuner output byte-identical | [BiomeLayoutTuner.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativeengineering/worldgen/BiomeLayoutTuner.java), [dump_climate.js](../kubejs/server_scripts/_lib/dump_climate.js) |
 
 **Day to day:**
@@ -102,7 +88,7 @@ deploy/latest/
   verify/<target>.installed.sha1          this version's jars per target (both modes)
   apply.sh  apply.ps1      sh apply.sh server /path/to/server  |  apply.ps1 client "C:\...\instance" -World saves\<w>
   removals_server.txt removals_client.txt
-  mods/ client_mods/ kubejs/ config/ defaultconfigs/ server/ resourcepacks/ shaderpacks/ vinery_upstream/
+  mods/ client_mods/ kubejs/ config/ defaultconfigs/ server/ resourcepacks/ shaderpacks/ upstream/ pack_config/
                            only the new and changed files; folders with nothing new are absent
   world_serverconfig/      every pack serverconfig file (defaultconfigs + configs_edited/server_config), complete
                            in both modes; README: copy into <world>/serverconfig/ of existing worlds by hand
@@ -160,9 +146,14 @@ Generator-only files stay home (dev): e.g. `biome_merge_proposals.json`, `bee_ne
 
 ### config classes (functional vs full)
 
-`--config functional` (the default) ships the pack's settings and leaves players' own alone; `--config full`
+`--config split` (the default since 2026-12-24, plan_update_pipeline.md step 4b) puts only `EARLY_CONFIGS` into `config/`:
+the ten files a mod or FML reads before Creative Common runs. Every other config reaches the player through `pack_config/`
+([section](#pack_config-and-config)), so an update no longer overwrites or removes them by itself. The two older modes
+stay for a hand-applied payload:
+`--config functional` ships the pack's settings and leaves players' own alone; `--config full`
 ships every config file. Each file under `config/` matches a rule in `CONFIG_CLASSES` (first match wins);
 an unmatched file is functional.
+Every shipped `config/` file is also staged in `pack_config/` ([Player updates](#player-updates-curseforge)).
 
 | Class | Ships | Paths |
 |---|---|---|
@@ -196,7 +187,7 @@ From 1.1.01 every payload carries the players' notes for its version ([changelog
 ### New world pregen
 
 When the final server world is created (not on updates): Chunky around spawn, then Distant Horizons `dh pregen`, with
-nobody online. Steps in `deploy/RUNBOOK.md` section 7 (shipped in every payload); background and decisions in
+nobody online. Set Creative Compat's `[distant_horizons] serverGeneration` to true for the pregen (the pack ships false). Steps in `deploy/RUNBOOK.md` section 7 (shipped in every payload); background and decisions in
 [briefs/worldgen_locate.md](briefs/worldgen_locate.md) `locate #3`. Test LO-21.
 
 ### Mod updates (version-pinned fixes)
@@ -253,9 +244,9 @@ just stops working (at most a log warning) or breaks later in play. The pack's m
   server and client payloads (one payload from the older mark is enough while both sides move together).
 - **Two jars with one mod id aren't caught.** Mod changes are keyed by mod id, so a second jar for an id that is
   already shipped is neither listed as added nor stopped by preflight. 1.0.7 shipped `backportedBrewin-...-01.jar`
-  beside `BrewinAndChewin-1.19-2.0.jar` this way ([plan_1.0.7.md](plan_1.0.7.md) 2.2). Proposed: a preflight error
+  beside `BrewinAndChewin-1.19-2.0.jar` this way ([plan_1.0.7.md](plans_archive/plan_1.0.7.md) 2.2). Proposed: a preflight error
   when `mods/` (or `client_mods/`) holds two jars with one mod id. Built 2026-10-19 in `collect()` (dev instance only; an installed folder is recorded as it is).
-- **`rustic_upstream/` is no longer shipped** (2026-11-10, [plan_rustic_fold_in.md](plan_rustic_fold_in.md)). Rustic
+- **`rustic_upstream/` is no longer shipped** (2026-11-10, [plan_rustic_fold_in.md](old_plans_need_execute/plan_rustic_fold_in.md)). Rustic
   Delight's MIT art and data are baked into the `backportedRustic` member (from `-02`), so `build_deploy.py` dropped the
   folder from the payload, `UPSTREAM_DONORS` and the README note. A machine that still has the folder from an older
   version ignores it; players may delete it. The jar stays in the dev instance as the bake script's pinned source.
@@ -264,6 +255,9 @@ just stops working (at most a log warning) or breaks later in play. The pack's m
 
 ## 5. File map
 
+- Player updates: [DonorJars.java](../development/shared/upstream/ce/shared/DonorJars.java),
+  [PackVersion.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/packversion/PackVersion.java),
+  [PackConfigApply.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/config/PackConfigApply.java)
 - [tools/build_deploy.py](../tools/build_deploy.py): `KUBEJS_CLASSES`, `snapshot`, `load_base`, `select_payload`, `write_scripts`, `render_readme`
 - [deploy/DEPLOYED.json](../deploy/DEPLOYED.json), [deploy/DEPLOY_LOG.md](../deploy/DEPLOY_LOG.md), `deploy/history/<ver>.json`
 - [WorldgenFiles.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativeengineering/worldgen/WorldgenFiles.java): gzip read/write
@@ -273,12 +267,120 @@ just stops working (at most a log warning) or breaks later in play. The pack's m
 
 ## 6. Offline checks (2026-09-30)
 
+- `tools/test_pack_version.sh`: offline test of the pack version handshake's version comparison.
 - `deploy/latest/` (the 1.0.2 payload) matched `history/1.0.2.json` file for file before the snapshot (1974 files, 0 mismatches).
 - Headless BiomeLayoutTuner run (scratch copies, gz only vs legacy only): identical override files for all three dimensions, 0 errors, `biome_config.json` stats identical apart from `samples.file`.
 - Rhino (the pack's fork): the dump writer keeps integers as integers, `writeGzipText` skips unchanged content, and probing a missing static method reads as absent.
 - Scratch build (patched `OUT`/`HISTORY`/`LOG`/`DEPLOYED`): update from 1.0.2 staged, 20 files.
 - A fake 1.0.2 server built from the real 1.0.2 payload: verify OK. After applying removals and copying the payload, its `mods/` (340) and `kubejs/` (891) equal `history/1.0.3.json` exactly. One corrupted jar, a missing jar and an extra jar: three lines, DRIFT, exit 1.
 - Guards: `--version 1.0.2` refused; a history json edited after its snapshot refused; the base moves to 1.0.3 only after both targets are snapshotted.
+
+## Player updates (CurseForge)
+
+How a player who installed the pack from its CurseForge page is to receive an update. The mod side and the two payload
+outputs are built and installed (2026-12-13), not run in game; the CurseForge export is not built. Order, rulings and
+what is still open: [plan_update_pipeline.md](plan_update_pipeline.md), rows `releases #5` and `releases #6`
+([todo.csv](todo/todo.csv)). The server is still updated by hand with a payload (R8).
+
+### ATLauncher's update
+
+- For an instance installed from a CurseForge project, ATLauncher asks CurseForge for the project's newest file in the
+  installed file's channel. Pressing Play on an outdated instance shows "Update Available"; Yes reinstalls the pack. It
+  has no command-line option to update, so the player has to accept.
+- The update deletes every file the previous version shipped in `overrides/` and every pack mod, then writes the new
+  ones. User-added mods, files the pack never shipped, `options.txt` and `servers.dat` stay.
+- So a file a player may edit must never be in `overrides/`: it would be replaced on each update.
+
+(Read from ATLauncher's source on 2026-12-13, not run.)
+
+### Donor jars
+
+The ports read art and data from unmodified third-party jars in `upstream/` at the game root, never `mods/`, pinned by
+sha1. The list is the `new Jar(...)` lines of each port's `UpstreamJars.java`;
+[donors.csv](../tools/donor_fetch/donors.csv) is generated from them. At game start
+[DonorJars](../development/shared/upstream/ce/shared/DonorJars.java) checks each port's jars and fetches what is missing
+or wrong (R5, R10):
+
+| Kind | What happens | If it cannot be fetched |
+|---|---|---|
+| `DIRECT` | Downloaded, sha1 checked, moved into `upstream/`; client and dedicated server | The game stops with the path and URL. After one failed connection the other downloads are skipped for that start |
+| `BROWSER` (the author blocks third-party downloads) | Any jar in the player's Downloads folder with the right sha1 is copied; otherwise the file page opens (client only, once per port) | The game stops with the list; the player puts the file in `upstream/` or leaves it in Downloads and starts again |
+| `PACK` (ships with the pack) | Never fetched | The message says to reinstall or update the pack |
+
+`-Dcreativeengineering.donorjars.nofetch=true` turns fetching off. Creative Worldgen's Farmer's Structures donor uses
+the same code and only warns. [DonorFetch.java](../tools/donor_fetch/DonorFetch.java) does the same from a command
+line.
+
+### Pack version handshake
+
+`build_deploy.py` writes the staged version into `kubejs/pack_version.txt` in every payload (never into the tree, so the
+dev instance has none and never compares). On join, a server with Creative Common sends its version
+([PackVersion](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/packversion/PackVersion.java),
+no internet call) (R9):
+
+- Client older: it leaves the server and shows the outdated screen ("Pack update needed": both versions, how to update,
+  Close game, Back to title screen).
+- Client newer: one yellow chat line; it stays connected.
+- Equal, not a dotted number, or the file missing on either side: nothing.
+
+Order for a release: publish the CurseForge pack file and wait for its approval, then update the server. A server
+updated first turns away every client that cannot update yet.
+
+### `pack_config/` and `config/`
+
+`config/` is the player's copy. The pack's configs ship in `pack_config/`, which ATLauncher replaces on each update, and
+[PackConfigApply](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/config/PackConfigApply.java)
+copies them over at game start, before Forge loads client and common configs (R4, R16):
+
+| Case | Result |
+|---|---|
+| File missing in `config/` | Copied (a first install gets every file) |
+| Pack file changed since the one last applied | Copied over the player's file (the whole file) |
+| Pack file unchanged | Left alone |
+| File listed in `pack_config/_player_files.txt` (`CONFIG_CLASSES` `player`) | Copied only when missing |
+
+- The record of applied hashes is `config/creativecommon/pack_config_applied.csv`; it is never shipped.
+- The first start with `pack_config/` on an existing install has no record, so every non-player file that differs is
+  replaced once, player edits included. The first public update that carries it therefore ships together with the player
+  settings store below (R12).
+- A mod that reads its config from its own mixin plugin may read it before the copy and see a change one start later.
+  Those files (`EARLY_CONFIGS` in `build_deploy.py`: FML, FerriteCore, ModernFix, Rubidium, Sodium Extra, ImmediatelyFast,
+  Packet Fixer, Debugify, Polymorph integrations, Dramatic Doors) also ship directly in `config/` (R13, R16), the only
+  ones that do.
+- The server gets `pack_config/` too (R13).
+
+### Player settings kept on the server
+
+[playersettings/](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/playersettings/) in Creative
+Common (`releases #6`; R12, R14, R15). The server a player joins can keep a copy of `options.txt` (keybinds, video, sound)
+and of the files on `pack_config/_player_files.txt`. The last server's address in `options.txt` is left out.
+
+| On join | The client |
+|---|---|
+| No answer for this server yet, no copy there | asks "Save your settings on this server?" once (save / never) |
+| Copy there, and the game folder has no answer (fresh install) or another pack version (update), and the settings differ | asks whether to restore; then "Restart the game" (close / later) |
+| Otherwise, answer "save" | sends the settings again when they changed |
+| Answer "never" | does nothing |
+
+- Escape answers nothing: the question comes back on the next join.
+- Restored files wait in `config/creativecommon/restore_pending/` and are put in place at the next start, after
+  `pack_config/`: the running game writes `options.txt` when it closes. `options.txt` is merged by key (saved values win,
+  keybinds of new mods stay).
+- A file the pack replaced since (higher version in `_player_files.txt`, `releases #7`) is not restored.
+- A client takes only `options.txt` and files on its own player list from a server, at most 256 files and 8 MiB.
+- Server side: `<world>/creativecommon/player_settings/<uuid>.zip` with a `.properties` (time, digest), at most 1 MiB,
+  one upload per player in 10 s. The host of a single-player world is skipped.
+- Commands for the player: `/playersettings save`, `restore`, `forget` (deletes the copy and stops asking). Switch:
+  `[player_settings] enabled` in `creativecommon-common.toml`.
+- The client's answers: `config/creativecommon/player_settings.csv` (random id per server, answer, pack version).
+- Offline check: `tools/test_player_settings.sh`.
+
+### Build outputs
+
+`build_deploy.py` stages `kubejs/pack_version.txt` (`stage_pack_version`) and `pack_config/` with `_player_files.txt`
+(`stage_pack_config`) in every payload, for both sides. The CurseForge pack has to carry both, plus the resource packs
+and no shader packs (R3); our own jars and forks each need a CurseForge project (step 5, not built). Tests: PLU-01 to
+PLU-07 in [section 7](#7-in-game-test-suite).
 
 ## 7. In-game test suite
 
@@ -293,6 +395,41 @@ just stops working (at most a log warning) or breaks later in play. The pack's m
 - [ ] **DP-10 pinned-mod warning:** first real staging after 2026-10-26 -> no `version-pinned fixes` warning while
   `mods/` holds the pinned jars. *Offline 2026-10-26: quiet on the current `mods/`; a changed pinned name warns.*
 - [ ] **DP-07 /dumpclimate:** in a world, `/dumpclimate` -> writes `generation_scripts/worldgen/climate/*.json.gz` (about 0.2 MB total), `/reload` solves with them.
+
+Player updates (`releases #5`), on a throwaway instance or a copy, never by editing the tree's files:
+
+- [ ] **PLU-01 direct donor download:** client, delete `upstream/endersdelight-1.1.4.jar`, start the game -> it reaches
+  the title screen, the jar is back, `latest.log` has `Donor jar endersdelight-1.1.4.jar is missing or not the pinned
+  file: downloading it on this client` and `downloaded and checked`.
+- [ ] **PLU-02 browser donor:** client, delete `upstream/miners_delight-1.19.2-1.1.2.jar`, no copy in the Downloads
+  folder, start -> the CurseForge file page opens once and the game stops with a message naming the missing path, the
+  URL and the Downloads option. Download the file, leave it in Downloads (renamed is fine), start again -> the log says
+  `copied from the Downloads folder`, the jar is in `upstream/`, the game starts.
+- [ ] **PLU-03 pack version:** server with `1.3.1` in `kubejs/pack_version.txt`. Client with `1.3.0`, join -> it is
+  disconnected onto the outdated screen with both versions; Back to title screen works; join again, Close game exits.
+  Client with `1.3.2` -> joins, one yellow chat line that the server runs the older pack. Client with `1.3.1`, or without
+  the file -> joins, nothing shown.
+- [ ] **PLU-04 pack_config:** instance with a `pack_config/` folder (a payload's) and an empty `config/`, start -> every
+  file is copied (`pack_config: N new file(s) copied`) and `config/creativecommon/pack_config_applied.csv` is written.
+  Edit two files in `config/`, change one of the same two in `pack_config/`, start -> the changed one is replaced, the
+  other keeps the edit. Change a file listed in `_player_files.txt` in `pack_config/` -> `config/` keeps its copy; delete
+  that file from `config/`, start -> it is copied back.
+- [ ] **PLU-05 settings saved:** client joins a dedicated server for the first time -> after about two seconds the
+  question "Save your settings on this server?"; Save them here -> chat line "Your settings are saved on this server.",
+  the world has `creativecommon/player_settings/<uuid>.zip` without a `lastServer` line in its `options.txt`. Change a
+  keybind, join again -> no question, saved again. Do not save -> never asked again.
+- [ ] **PLU-06 settings restored:** second game folder with the same account and other keybinds, join -> the restore
+  question with the time of the copy; Restore -> "Restart the game"; Close game, start -> the keybinds and client configs
+  of the first folder, `latest.log` names the restored files. The same after changing `kubejs/pack_version.txt` on both
+  sides in the first folder (settings changed since the copy).
+- [ ] **PLU-07 settings commands:** `/playersettings forget` -> the zip is gone, no question on the next join;
+  `/playersettings restore` without a copy -> "This server has no copy of your settings."; single player -> "This server
+  does not keep player settings."
+- [ ] **CQ-PLU-08 settings, first start:** jump bound to J before the start; join, "Save them here" -> the server's copy
+  holds jump on J.
+- [ ] **CQ-PLU-09 settings, fresh install:** answers file gone and jump back on Space; join, "Restore the saved settings",
+  "Later" -> the restore question, then "Restart the game".
+- [ ] **CQ-PLU-10 settings, third start:** jump is on J in `options.txt`; no settings question within 10 s.
 
 ## 8. History
 
@@ -315,7 +452,7 @@ from the DEPLOYED.json mark it writes; `--backfill-history VERSION...` adds miss
 - 2026-10-14: **1.0.6 staged** (`--version 1.0.6`): update from 1.0.4 (both sides still run it), 1255 files / 23.2 MB
   (mods 28, client_mods 4, kubejs 1205, config 16, defaultconfigs 1, resourcepacks 1), removals 5 per side. Folds in the
   never-deployed 1.0.5 (its history json stays as an undeployed version; the changelog counts from it). Structure tuning
-  ships INCOMPLETE ([plan_1.0.6.md](plan_1.0.6.md)). New `KUBEJS_CLASSES` rules for `meat_block_swaps.json` and
+  ships INCOMPLETE ([plan_1.0.6.md](plans_archive/plan_1.0.6.md)). New `KUBEJS_CLASSES` rules for `meat_block_swaps.json` and
   `nether_block_swaps.json` (runtime, read by TemplateBlockSwaps) and `nether_swap_rules.json` (dev); 4 mod_sides rows;
   `pack/manifest.json` regenerated. Staging archived the shipped 1.0.6 jar over the unshipped 2026-10-11 build of the same
   version (lost nothing: its source is in the shipped jar). Next: copy out, then `--snapshot 1.0.6`.
@@ -326,9 +463,9 @@ from the DEPLOYED.json mark it writes; `--backfill-history VERSION...` adds miss
   yet snapshotted), deployed and recorded 19:43 (both sides). An 18:36 build had auto-bumped to 1.0.8 and left a log
   section with no history json.
 - 2026-10-19: 1.0.8 STAGED 01:16, update from 1.0.7: 38 files, 5.4 MB; the stray 1.0.8 section was replaced.
-  `pack/manifest.json` regenerated first. Found while writing [plan_1.0.7.md](plan_1.0.7.md): 1.0.7 shipped two
+  `pack/manifest.json` regenerated first. Found while writing [plan_1.0.7.md](plans_archive/plan_1.0.7.md): 1.0.7 shipped two
   Brewin' jars with one mod id unnoticed (4, not fixed). Next: copy out, then `--snapshot 1.0.8`.
-- 2026-10-19: preflight error for two jars with one mod id in `mods/` ([plan_1.0.9.md](plan_1.0.9.md)).
+- 2026-10-19: preflight error for two jars with one mod id in `mods/` ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)).
 - 2026-10-19: 1.0.8 restaged 10:06 (replaces the 01:16 staging, whose Creative Common jar could not boot a dedicated server),
   copied out and recorded 10:20 (both sides). 1.0.9 staged and deployed 15:54 (update from 1.0.8, 35 files, 5.5 MB;
   both sides), with the warning that `pack/manifest.json` is out of date with `mods/` (TODO `pack/release #1`).
@@ -355,7 +492,7 @@ from the DEPLOYED.json mark it writes; `--backfill-history VERSION...` adds miss
   post-1.1.02 bullets stay (next version is 1.1.03). Next update builds from 1.1.02.
 - 2026-10-26: "Mod updates" checklist for the version-pinned Creative Common fixes (D&D, Supplementaries + Breezy, Create,
   Easy Elytra Takeoff) and preflight `check_pinned_mods` (`PINNED_MODS`): warns when the jar in `mods/` for a pinned
-  prefix is not the pinned file ([TODO](todo/TODO.md) `pack/server #7`, closes [fixes_compat.md](fixes_compat.md) F3).
+  prefix is not the pinned file ([TODO](todo/todo.csv) `pack/server #7`, closes [fixes_compat.md](fixes_compat.md) F3).
 - 2026-10-26: 1.1.03 staged (undistributed; server and players are on 1.1.02). Update from 1.1.02: 267 files / 22.0 MB
   (8 mods, 234 kubejs, 12 config), removals 205 server / 206 client. Preflight fixes: `KUBEJS_CLASSES` rules for
   `food_families.json` (runtime, read by CD `seasoning_tags.js`) and `food_dict_index.json` (dev); the duplicate-mod-id
@@ -374,7 +511,7 @@ from the DEPLOYED.json mark it writes; `--backfill-history VERSION...` adds miss
   server snapshot. Built with warnings (Creative Common and Vintage sources newer than the jars in `mods/`). Found by the
   2026-10-31 TODO scan: the payload's `creativeengineering-1.1.04.jar` (2026-10-29 22:02, 3,283,729 bytes) and
   `creativedelight-1.0.0.jar` (2026-10-29 18:18) are not the jars in the client instance (both 2026-10-29 17:16), so
-  this payload would give the server a different 1.1.04 than the client: check before copying ([TODO](todo/TODO.md)
+  this payload would give the server a different 1.1.04 than the client: check before copying ([TODO](todo/todo.csv)
   `pack/release #7`). Since then Creative Common 1.1.04 (2026-10-31 00:44), Creative Delight (00:29), Vinery `-06` (00:41),
   Brewin' `-04` (00:30) and three new third-party jars (Botany Pots, Cozy's Improved Cats, Room for Two) went into
   `mods/`; they belong to the next version.
@@ -409,7 +546,11 @@ from the DEPLOYED.json mark it writes; `--backfill-history VERSION...` adds miss
 - 2026-11-22: `resourcepacks/Copycat Framed Block.zip` rewritten without `assets/framedblocks/lang/en_us.json` (the other 60
   entries byte-identical; backup in `configs_edited/resourcepacks/`), so framed blocks keep their Framed Blocks names
   (`blocks/framed-and-decor #2`, D4 in plan_easy_fixes_1122.md). The next client payload carries it as 1 resource pack file.
+- 2026-12-02 00:13: 1.3.0 recorded as deployed with `--snapshot` (server, client). Payload: update from 1.2.02, config functional: 402 files, 61.8 MB. Build stamps for 17 own jars.
+- 2026-12-04 12:53: 1.3.0 recorded as deployed with `--snapshot` (server, client). Payload: update from 1.2.02, config functional: 402 files, 61.8 MB. Build stamps for 17 own jars. Notes: Shipped to client and servers; replaces the 2026-12-02 mark, the payload holds the reworded changelog.
 
 ## Owner notes (scratchpad 2026-11-07)
 
-- Upstream folders: download an upstream jar into `mods/` first, then move it into an upstream folder system; unify the ten `*_upstream/` root folders under one `/upstream`. Row `tooling/generators-and-tests #12`.
+- Upstream folders: download an upstream jar into `mods/` first, then move it into an upstream folder system; unify the ten `*_upstream/` root folders under one `/upstream`. Row `tooling/generators-and-tests #12`. The one
+  folder is built (2026-12-13, [Donor jars](#donor-jars)); the game downloads into `upstream/` directly, not through
+  `mods/`.

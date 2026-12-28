@@ -1,0 +1,212 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1215p (2026-12-15): pet overhaul step 1 (plan_pet_overhaul.md, mod-integration #129). Group A superflat.
+# Each row walls a pet onto a pet bed until DI links it, kills it, and moves the clock one day. The bot is the owner.
+
+@@section 1
+@@title r1215p pet bed revival with full data (plan_pet_overhaul.md step 1)
+@@family server/entities/mobs
+@@feature cozy_cats
+@@date 2026-12-15
+@@jars creativecompat
+@@sources feature_writeup/plan_pet_overhaul.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/pets development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/DiPetDeathMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/DiPetBedRevivalMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CozyNoNewCollarMixin.java
+@@prep spawn-animals=true
+@@table
+
+## SQ-PET-01 | a wolf comes back whole at dawn, twice
+@group A
+@commands wolf on a bed, kill, one day on, read it; kill again, one day on
+@pass linked to the bed; absent after the kill; back once with its name, ForgeData petmark 77, sitting, pet_deaths 1, then 2
+@fails pets/PetRevival (record, bedTick, revive) and its mixins; a missing HasPetBed is the setup, not the code
+pace 1
+> forceload add 27996 27996 28004 28004
+sleep 4
+> pbot spawn peta 28003 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity peta UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> fill 27999 -60 27999 28001 -59 28001 minecraft:glass
+> fill 28000 -60 28000 28000 -59 28000 minecraft:air
+> setblock 28000 -60 28000 domesticationinnovation:pet_bed_red
+> summon minecraft:wolf 28000.5 -59 28000.5 {Sitting:1b,Tags:["pt1"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"pt1"}',PersistenceRequired:1b,ForgeData:{petmark:77}}
+sleep 25
+> data get entity @e[type=minecraft:wolf,x=28000,y=-59,z=28000,distance=..6,limit=1]
+waitlog HasPetBed: 1b 20
+> kill @e[type=minecraft:wolf,x=28000,y=-59,z=28000,distance=..6,limit=1]
+sleep 4
+> execute unless entity @e[type=minecraft:wolf,x=28000,y=-59,z=28000,distance=..6,limit=1] run say pt1 gone
+waitlog pt1 gone 10
+> time add 24000
+sleep 5
+> data get entity @e[type=minecraft:wolf,x=28000,y=-59,z=28000,distance=..6,limit=1]
+waitlog creativecompat:pet_deaths.?: 1 15
+expect petmark: 77
+expect Sitting: 1b
+> kill @e[type=minecraft:wolf,x=28000,y=-59,z=28000,distance=..6,limit=1]
+sleep 4
+> time add 24000
+sleep 5
+> data get entity @e[type=minecraft:wolf,x=28000,y=-59,z=28000,distance=..6,limit=1]
+waitlog creativecompat:pet_deaths.?: 2 15
+> execute if entity @e[type=minecraft:wolf,x=28000,y=-59,z=28000,distance=..8]
+waitlog Test passed, count: 1 10
+
+## SQ-PET-02 | a Cozy cat comes back whole, once, with no Cat Collar
+@group A
+@commands tamed cat on a bed (Cozy swaps it), NBT read, kill, owner inventory read, one day on, NBT read again
+@pass one improved_cat back with the same data, death count one higher, full hunger; the owner got no cat_collar; no "inert" line
+@fails pets/PetRevival (record, bedTick, revive) and its mixins; a missing HasPetBed is the setup, not the code; CozyRevival.add for the ledger; CozyNoNewCollarMixin for a collar
+pace 1
+> forceload add 28036 27996 28044 28004
+sleep 4
+> pbot spawn petb 28043 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity petb UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> fill 28039 -60 27999 28041 -59 28001 minecraft:glass
+> fill 28040 -60 28000 28040 -59 28000 minecraft:air
+> setblock 28040 -60 28000 domesticationinnovation:pet_bed_red
+> summon minecraft:cat 28040.5 -59 28000.5 {Sitting:1b,Tags:["pt2"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"pt2"}',PersistenceRequired:1b,ForgeData:{petmark:77}}
+sleep 25
+> data get entity @e[type=cozys-improved-cats:improved_cat,x=28040,y=-59,z=28000,distance=..6,limit=1]
+waitlog HasPetBed: 1b 20
+> kill @e[type=cozys-improved-cats:improved_cat,x=28040,y=-59,z=28000,distance=..6,limit=1]
+sleep 5
+> pbot inv petb get
+sleep 2
+reject cat_collar
+> time add 24000
+sleep 5
+> data get entity @e[type=cozys-improved-cats:improved_cat,x=28040,y=-59,z=28000,distance=..6,limit=1]
+sleep 2
+> execute if entity @e[type=cozys-improved-cats:improved_cat,x=28040,y=-59,z=28000,distance=..8]
+waitlog Test passed, count: 1 10
+reject is inert
+look compare the two cat NBT lines: same pet id, class, variant, genetics, bond; death count +1; hunger full
+
+## SQ-PET-03 | a pet waiting for dawn survives a restart
+@group A
+@commands wolf on a bed, kill, save and restart, bot back, one day on
+@pass back once after the restart with petmark 77
+@fails pets/PetRevival (record, bedTick, revive) and its mixins; a missing HasPetBed is the setup, not the code; PetRecords save and load
+pace 1
+> forceload add 28076 27996 28084 28004
+sleep 4
+> pbot spawn petc 28083 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity petc UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> fill 28079 -60 27999 28081 -59 28001 minecraft:glass
+> fill 28080 -60 28000 28080 -59 28000 minecraft:air
+> setblock 28080 -60 28000 domesticationinnovation:pet_bed_red
+> summon minecraft:wolf 28080.5 -59 28000.5 {Sitting:1b,Tags:["pt3"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"pt3"}',PersistenceRequired:1b,ForgeData:{petmark:77}}
+sleep 25
+> data get entity @e[type=minecraft:wolf,x=28080,y=-59,z=28000,distance=..6,limit=1]
+waitlog HasPetBed: 1b 20
+> kill @e[type=minecraft:wolf,x=28080,y=-59,z=28000,distance=..6,limit=1]
+sleep 3
+restart
+> forceload add 28076 27996 28084 28004
+> pbot spawn petc 28083 -60 28000 minecraft:overworld survival
+sleep 4
+> time add 24000
+sleep 6
+> data get entity @e[type=minecraft:wolf,x=28080,y=-59,z=28000,distance=..6,limit=1]
+waitlog creativecompat:pet_deaths.?: 1 15
+> execute if entity @e[type=minecraft:wolf,x=28080,y=-59,z=28000,distance=..8]
+waitlog Test passed, count: 1 10
+
+## SQ-PET-04 | the pet waits for its owner (PET-50)
+@group A
+@commands wolf killed, owner bot removed, one day on, look; bot back, look
+@pass absent while the owner is offline, back once when they return
+@fails ownerReady
+pace 1
+> forceload add 28116 27996 28124 28004
+sleep 4
+> pbot spawn petd 28123 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity petd UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> fill 28119 -60 27999 28121 -59 28001 minecraft:glass
+> fill 28120 -60 28000 28120 -59 28000 minecraft:air
+> setblock 28120 -60 28000 domesticationinnovation:pet_bed_red
+> summon minecraft:wolf 28120.5 -59 28000.5 {Sitting:1b,Tags:["pt4"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"pt4"}',PersistenceRequired:1b,ForgeData:{petmark:77}}
+sleep 25
+> data get entity @e[type=minecraft:wolf,x=28120,y=-59,z=28000,distance=..6,limit=1]
+waitlog HasPetBed: 1b 20
+> kill @e[type=minecraft:wolf,x=28120,y=-59,z=28000,distance=..6,limit=1]
+sleep 3
+> pbot remove petd
+sleep 2
+> time add 24000
+sleep 6
+> execute unless entity @e[type=minecraft:wolf,x=28120,y=-59,z=28000,distance=..6,limit=1] run say pt4 waits
+waitlog pt4 waits 10
+> pbot spawn petd 28123 -60 28000 minecraft:overworld survival
+sleep 6
+> execute if entity @e[type=minecraft:wolf,x=28120,y=-59,z=28000,distance=..8]
+waitlog Test passed, count: 1 10
+
+## SQ-PET-05 | a blocked bed keeps the pet until it is free
+@group A
+@commands wolf killed, stone above the bed, one day on, look; stone removed, look
+@pass absent while blocked, back once when free
+@fails revive: noCollision and the kept record
+pace 1
+> forceload add 28156 27996 28164 28004
+sleep 4
+> pbot spawn pete 28163 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity pete UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> fill 28159 -60 27999 28161 -59 28001 minecraft:glass
+> fill 28160 -60 28000 28160 -59 28000 minecraft:air
+> setblock 28160 -60 28000 domesticationinnovation:pet_bed_red
+> summon minecraft:wolf 28160.5 -59 28000.5 {Sitting:1b,Tags:["pt5"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"pt5"}',PersistenceRequired:1b,ForgeData:{petmark:77}}
+sleep 25
+> data get entity @e[type=minecraft:wolf,x=28160,y=-59,z=28000,distance=..6,limit=1]
+waitlog HasPetBed: 1b 20
+> kill @e[type=minecraft:wolf,x=28160,y=-59,z=28000,distance=..6,limit=1]
+sleep 3
+> setblock 28160 -59 28000 minecraft:stone
+> time add 24000
+sleep 6
+> execute unless entity @e[type=minecraft:wolf,x=28160,y=-59,z=28000,distance=..6,limit=1] run say pt5 waits
+waitlog pt5 waits 10
+> setblock 28160 -59 28000 minecraft:air
+sleep 5
+> execute if entity @e[type=minecraft:wolf,x=28160,y=-59,z=28000,distance=..8]
+waitlog Test passed, count: 1 10
+
+## SQ-PET-06 | a cat that never had a pet bed dies for good and gives no collar (PET-1, PET-11)
+@group A
+@commands tamed cat without a bed holding a diamond, kill, inventory and items read, one day on
+@pass no cat, no cat_collar; the diamond drops
+@fails CozyNoNewCollarMixin
+pace 1
+> forceload add 28196 27996 28204 28004
+sleep 4
+> pbot spawn petf 28203 -60 28000 minecraft:overworld survival
+sleep 3
+> data get entity petf UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> fill 28199 -60 27999 28201 -59 28001 minecraft:glass
+> fill 28200 -60 28000 28200 -59 28000 minecraft:air
+> summon minecraft:cat 28200.5 -59 28000.5 {Sitting:1b,Tags:["pt6"],Owner:[I;{U1},{U2},{U3},{U4}],CustomName:'{"text":"pt6"}',PersistenceRequired:1b,ForgeData:{petmark:77}}
+sleep 25
+> pbot pickup petf off
+> item replace entity @e[type=cozys-improved-cats:improved_cat,x=28200,y=-59,z=28000,distance=..6,limit=1] weapon.mainhand with minecraft:diamond
+> data merge entity @e[type=cozys-improved-cats:improved_cat,x=28200,y=-59,z=28000,distance=..6,limit=1] {HandDropChances:[2.0f,2.0f]}
+sleep 1
+> kill @e[type=cozys-improved-cats:improved_cat,x=28200,y=-59,z=28000,distance=..6,limit=1]
+sleep 4
+> cdevtest items 28200 -59 28000 6 keep
+waitlog minecraft:diamond 10
+> pbot inv petf get
+sleep 2
+reject cat_collar
+> time add 24000
+sleep 5
+> execute unless entity @e[type=cozys-improved-cats:improved_cat,x=28200,y=-59,z=28000,distance=..6,limit=1] run say pt6 gone
+waitlog pt6 gone 10

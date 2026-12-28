@@ -1,22 +1,11 @@
 # Composting: the pack's composter table, rules, values and exclusions
 
 The 12 wooden composters are Creative Delight content since 2026-11-24 (moved from Creative Common in the wave 2 carve,
-[plan_wave2_publish.md](plan_wave2_publish.md) W2-9; [creative_delight.md](creative_delight.md)).
+[plan_wave2_publish.md](old_plans_need_execute/plan_wave2_publish.md) W2-9; [creative_delight.md](creative_delight.md)).
 
 Test prefix `CM-` (the backlog proposed `CP-`, which [can_parity.md](can_parity.md) already uses).
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=05da558d8447 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (Planned 1, Testing 3), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `farming/composting #2` | Planned | S P T | Fertile Soul Soil (Nulch) recipe: review, then move into the compost file |
-| `farming/composting #4` | Testing | S+ P T | Seed milling to bone meal |
-| `farming/composting #5` | Testing | S+ P | Expand organic compost |
-| `farming/composting #6` | Testing | S+ P | Merge the organic mash compost recipe |
-<!-- generated:status_index end open_work -->
 
 | Part | Status |
 |---|---|
@@ -147,10 +136,10 @@ the first rebuild), `now` (each item's chance, whether a value or a rule put it 
   old rules.
 - **F3. `gen_compost_values.py` isn't in `/cdevgen`.** It's a manual `--add-new` after adding mods (output is now deterministic, so it could join; was: the file is hand-edited,
   so a blind regeneration would be wrong). Fine as is; noted for the tooling list ([pack_tooling.md](pack_tooling.md) F5).
-- **F4. The nulch recipe** sits in `sawdust.js` (line 83) with a note that it belongs with compost ([TODO](todo/TODO.md) `farming/composting #2`).
+- **F4. The nulch recipe** sits in `sawdust.js` (line 83) with a note that it belongs with compost ([TODO](todo/todo.csv) `farming/composting #2`).
 
 - **Planned (scratchpad 2026-10-21):** milling seeds gives a small chance of bone meal, worse than the composter
-  (32 seeds to 1 bone meal) ([TODO](todo/TODO.md) `farming/composting #4`).
+  (32 seeds to 1 bone meal) ([TODO](todo/todo.csv) `farming/composting #4`).
 
 ### Known limits
 
@@ -185,15 +174,15 @@ have no row yet.
 
 Use a composter and watch its level; or read `/dumpcompost`.
 
-- [ ] **CM-01 Rebuild log:** `/reload` -> `[compost] ...: N compostable` in the log; no "do not exist" warnings.
-- [ ] **CM-02 Seeds and flowers:** wheat seeds raise the level about 3 times in 10; any flower (vanilla or Botania) every
-  time.
-- [ ] **CM-03 Modded crop:** a Farmer's Delight tomato -> about 65 %.
-- [ ] **CM-04 Baked:** bread -> about 85 %; a pie -> always.
-- [ ] **CM-05 Excluded:** a Canned Goods can, a golden carrot and a Botania world seed -> refused.
+- [x] **CM-01 Rebuild log:** `/reload` -> `[compost] ...: N compostable` in the log; no "do not exist" warnings. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-06).*
+- [x] **CM-02 Seeds and flowers:** wheat seeds raise the level about 3 times in 10; any flower (vanilla or Botania) every
+  time. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-01).*
+- [x] **CM-03 Modded crop:** a Farmer's Delight tomato -> about 65 %. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-01).*
+- [x] **CM-04 Baked:** bread -> about 85 %; a pie -> always. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-01).*
+- [x] **CM-05 Excluded:** a Canned Goods can, a golden carrot and a Botania world seed -> refused. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-01).*
 - [ ] **CM-06 Dump:** `/dumpcompost` -> `kubejs/exported/compost/compost.json` with `original`, `now`, `excluded`; skim
   `now` for odd items (F1).
-- [ ] **CM-07 Hopper:** a hopper feeding seeds into a composter -> accepted at the same chance.
+- [x] **CM-07 Hopper:** a hopper feeding seeds into a composter -> accepted at the same chance. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-01).*
 - [ ] **CM-08 Client agrees:** on the dedicated server, right-click a composter with a modded crop -> the client shows
   the fill (no desync), same as the server.
 - [ ] **CM-09 Compost dirt slot:** JEI on Organic Compost -> the dirt slot of the two crafting and two mixing recipes
@@ -220,7 +209,7 @@ Use a composter and watch its level; or read `/dumpcompost`.
 
 - By 2026-09-27 (initial git commit): engine, rules, exclusions, `compost_values.js` generated from the first
   `/dumpcompost`, the dump and the generator; shipped with 1.0.3.
-- 2026-10-02: values merged for the 1.0.4 mods ([plan_1.0.4.md](plan_1.0.4.md) DR).
+- 2026-10-02: values merged for the 1.0.4 mods ([plan_1.0.4.md](plans_archive/plan_1.0.4.md) DR).
 - 2026-10-18: this writeup; findings F1 to F4; tests CM-01 to CM-08. No code changed.
 - 2026-10-19: the Brewin' 4.5.0 port's four chances (kimchi, pickled pickles, quiche, quiche slice) added by hand as
   rows ([alcohol.md](alcohol.md) 10.16); 688 values. Not deployed yet.

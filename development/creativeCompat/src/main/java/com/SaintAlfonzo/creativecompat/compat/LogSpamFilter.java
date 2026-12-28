@@ -39,7 +39,7 @@ public final class LogSpamFilter extends AbstractFilter {
 		if (!(LogManager.getContext(false) instanceof LoggerContext context)) return;
 		LogSpamFilter filter = new LogSpamFilter();
 		filter.start();
-		context.getConfiguration().addFilter(filter);
+		com.SaintAlfonzo.creativecommon.logack.LogAcknowledger.addFirst(context.getConfiguration(), filter);
 		context.updateLoggers();
 	}
 

@@ -1,5 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativecompat.mixin;
 
+import com.SaintAlfonzo.creativecompat.cats.CatModes;
 import com.SaintAlfonzo.creativecompat.cats.CozyCats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -17,8 +19,8 @@ import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
  * Cozy's Improved Cats owns cat modes (cozy_cats.md decision D2, {@link CozyCats}). Domestication Innovation's
  * {@code CatMixin} injects at the owner's sit toggle in {@code Cat.mobInteract} (m_6071_, first
  * {@code setOrderedToSit} m_21839_) and replaces it with its follow / wander / stay cycle. This injects at the same
- * call with a lower priority (900 vs DI's 1000), so it is applied first and runs first: on a Cozy cat it does the
- * vanilla toggle and returns vanilla's result, and DI's callback is never reached. Other cats are untouched.
+ * call with a lower priority (900 vs DI's 1000), so it is applied first and runs first: a Cozy cat goes to its next mode
+ * ({@link CatModes}) and vanilla's result is returned; DI's callback is never reached. Other cats are untouched.
  * Locals at that call (1.19.2): ItemStack, Item, InteractionResult; on a mismatch the injection is skipped
  * (fail-soft) and DI keeps the click.
  */
@@ -34,7 +36,7 @@ public abstract class CatCozyCommandMixin {
 											 ItemStack stack, Item item, InteractionResult result) {
 		Cat self = (Cat) (Object) this;
 		if (CozyCats.isCozy(self)) {
-			self.setOrderedToSit(!self.isOrderedToSit());
+			CatModes.click(self, player);
 			cir.setReturnValue(result);
 		}
 	}

@@ -35,6 +35,7 @@ public class BnCConfiguration {
    private static ForgeConfigSpec.BooleanValue stallWhenFull;
    private static ForgeConfigSpec.BooleanValue enableRecipeBookKeg;
    private static ForgeConfigSpec.BooleanValue taggedItemsOnly;
+   private static ForgeConfigSpec.BooleanValue mixedItems;
 
    private static ForgeConfigSpec.EnumValue<FluidUnit> fluidDisplayUnit;
    private static ForgeConfigSpec.EnumValue<Client.DisplaySettings> oppositeFluidDisplay;
@@ -49,6 +50,18 @@ public class BnCConfiguration {
    private static ForgeConfigSpec.BooleanValue renderFluidInKeg;
    /** Port setting (wthit_lines.md 2.8): the WTHIT keg lines; read directly, it isn't part of the upstream records. */
    public static ForgeConfigSpec.BooleanValue wthitKeg;
+   /** Port setting (row temperature #75, CS-73): pack heat reads per ferment; read directly, not part of the records. */
+   private static ForgeConfigSpec.ConfigValue<Integer> kegHeatReads;
+
+   /** Heat reads per ferment (1, 2, 4, 8 or 16); 4 before the config loads. */
+   public static int kegHeatReads() {
+      try {
+         Integer reads = kegHeatReads.get();
+         return reads == null ? 4 : reads;
+      } catch (IllegalStateException e) {
+         return 4;
+      }
+   }
 
    static {
       Common.Keg kd = Common.Keg.DEFAULT;
@@ -82,6 +95,10 @@ public class BnCConfiguration {
       stallWhenFull = common.comment("Port setting (not in 4.5.0): with remainderBuffer on, should the Keg wait instead of fermenting when a batch's leftovers wouldn't fit?",
             "False ferments anyway and throws what doesn't fit.", "Default: " + kd.stallWhenFull())
          .define("stallWhenFull", kd.stallWhenFull());
+      kegHeatReads = common.comment("Port setting (not in 4.5.0): with Creative Atmosphere's heat scale, how often a fermenting Keg reads the heat around it",
+            "and sets its step and speed: 1 = at the start only, 2 = start and half, 4 = each quarter, 8 = each 8th, 16 = each 16th.",
+            "Between reads the brew keeps the last reading. Default: 4")
+         .defineInList("kegHeatReads", 4, java.util.Arrays.asList(1, 2, 4, 8, 16));
       common.pop();
       common.push("recipe_book");
       enableRecipeBookKeg = common.comment("Should the Keg have a Recipe Book available on its interface?", "Default: " + Common.RecipeBook.DEFAULT.enabled())
@@ -92,6 +109,9 @@ public class BnCConfiguration {
             "The tag lists the items with their own coaster model, so nothing is drawn as a flat item. False takes any item, as in 4.5.0.",
             "Default: " + Common.Coaster.DEFAULT.taggedItemsOnly())
          .define("taggedItemsOnly", Common.Coaster.DEFAULT.taggedItemsOnly());
+      mixedItems = common.comment("Port setting: may one Coaster hold different foods or drinks? False: only more of the item already on it.",
+            "Default: " + Common.Coaster.DEFAULT.mixedItems())
+         .define("mixedItems", Common.Coaster.DEFAULT.mixedItems());
       common.pop();
       COMMON_SPEC = common.build();
 
@@ -132,7 +152,7 @@ public class BnCConfiguration {
          new Common.Keg(kegCapacityUnit.get(), kegCapacity.get(), kegCold.get(), kegChilly.get(), kegWarm.get(), kegHot.get(), kegBiomeTemp.get(), kegDimTemp.get(),
             pipeDrainOnlyWhenIdle.get(), remainderBuffer.get(), stallWhenFull.get()),
          new Common.RecipeBook(enableRecipeBookKeg.get()),
-         new Common.Coaster(taggedItemsOnly.get())
+         new Common.Coaster(taggedItemsOnly.get(), mixedItems.get())
       ));
       CLIENT_CONFIG = new Holder<>(CLIENT_SPEC, Client.DEFAULT, () -> new Client(
          fluidDisplayUnit.get(), oppositeFluidDisplay.get(), numbedHeartFlickering.get(), intoxicationFoodOverlay.get(), scrambleChat.get(),
@@ -239,8 +259,8 @@ public class BnCConfiguration {
       }
 
       /** Port: not in 4.5.0. */
-      public record Coaster(boolean taggedItemsOnly) {
-         public static final BnCConfiguration.Common.Coaster DEFAULT = new BnCConfiguration.Common.Coaster(true);
+      public record Coaster(boolean taggedItemsOnly, boolean mixedItems) {
+         public static final BnCConfiguration.Common.Coaster DEFAULT = new BnCConfiguration.Common.Coaster(true, false);
       }
    }
 }

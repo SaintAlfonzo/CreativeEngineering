@@ -41,6 +41,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 INST = HERE.parent.parent
+sys.path.insert(0, str(INST / 'tools'))
+import table_io  # noqa: E402
 RUNS = INST / 'perf/runs'
 RUNNER = INST / 'feature_writeup/testing/RUNNER.md'
 # overridable for the offline test (tools/test_queue_rows.sh)
@@ -91,6 +93,11 @@ def runner_state():
 
 def runner_write(fields):
 	"""Rewrite the State / Updated / Phase / ETA / Run lines of the claim block, keep everything else."""
+	with table_io.locked(RUNNER):
+		_runner_write(fields)
+
+
+def _runner_write(fields):
 	_, text = runner_state()
 	for k, v in fields.items():
 		line = '%s: %s' % (k, v)
@@ -98,10 +105,16 @@ def runner_write(fields):
 			text = re.sub(r'^%s: .*$' % k, line.replace('\\', '\\\\'), text, count=1, flags=re.M)
 		else:
 			text = re.sub(r'^(Updated: .*)$', lambda m: m.group(1) + '\n' + line, text, count=1, flags=re.M)
-	RUNNER.write_text(text)
+	table_io.replace_text(RUNNER, text)
 
 
 def claim(d):
+	# state read and claim under one lock, so two drives started at once cannot both claim
+	with table_io.locked(RUNNER):
+		_claim(d)
+
+
+def _claim(d):
 	st, text = runner_state()
 	mine = re.search(r'^Run: %s\b' % re.escape(d.run), text, re.M)
 	if st not in (None, 'idle') and not mine:
@@ -173,6 +186,7 @@ def build_steps(plan_rows):
 			st['modset'] = ms
 	out = list(steps.values())
 	for s in out:
+		setup_rows(s, meta)
 		boot_phases(s, meta, files)
 	import qlint
 	import qrun
@@ -187,6 +201,31 @@ def boot_of(m):
 	"""A row's @boot (1 when absent or not a number; qlint E boot flags the bad ones)."""
 	v = str((m or {}).get('boot') or '1').strip()
 	return int(v) if v.isdigit() and int(v) >= 1 else 1
+
+
+def setup_rows(s, meta):
+	"""Earlier rows of the section the planned rows lean on (qneeds.py) join the step, listed in s['setup_only']."""
+	sys.path.insert(0, str(HERE))
+	import qneeds
+	import qrun
+	path = INST / s['file']
+	if not path.is_file():
+		return
+	same = {}
+	for r in qrun.parse(str(path), errors=[]):
+		m = meta.get((s['file'], r['id']), {})
+		if str(r['section']) != str(s['section']) or not r['steps'] or m.get('superseded') or m.get('draft') \
+				or m.get('client') == 'true' or world_letter(m.get('group')) != s['group'] \
+				or (m.get('modset') or '') != s.get('modset', ''):
+			continue
+		same.setdefault(boot_of(m), []).append(r)
+	add = {}
+	for rows in same.values():
+		add.update(qneeds.needs(rows, [r['id'] for r in rows if r['id'] in s['rows']]))
+	if add:
+		s['setup_only'] = add
+		pos = {r['id']: i for i, r in enumerate(x for b in sorted(same) for x in same[b])}
+		s['rows'] = sorted(list(s['rows']) + list(add), key=lambda r: pos.get(r, 10 ** 6))
 
 
 def boot_phases(s, meta, files):
@@ -507,6 +546,7 @@ def prep_boot1(d, i, s, out, level):
 	"""prep_srv.sh (or, for a step with a mod set, qmodset.py build) with the section's (boot 1) @@prep, then its
 	actions."""
 	d.log('step %d: prep %s group %s' % (i + 1, out, s['group']))
+	(Path(out) / 'config_edits.csv').unlink(missing_ok=True)   # qrun.record_edit: edits of an earlier prep of this folder
 	try:
 		prep = section_prep(s['file'], s['section'], s['group'])
 	except (ValueError, SystemExit) as e:
@@ -600,6 +640,8 @@ def _boot_and_run(d, i, s, out, res, todo, boot, tag, keep=False):
 		d.log('step %d%s: %d rows' % (i + 1, tag, len(todo)))
 		cmd = [sys.executable, str(HERE / 'qrun.py'), 'run', str(out), str(INST / s['file']), str(res), '--rows',
 			   ','.join(todo)] + (['--no-watch', '--no-probes'] if noboot else []) + (['--keep-forceloads'] if keep else [])
+		if s.get('setup_only'):
+			cmd += ['--setup', ','.join(s['setup_only'])]
 		with open(d.dir / ('s%02d_qrun.txt' % i), 'a') as f:
 			p = subprocess.Popen(cmd, stdout=f, stderr=subprocess.STDOUT)
 			while p.poll() is None:
@@ -753,6 +795,9 @@ def main(argv):
 		print(__doc__)
 		return 2
 	cmd, run = argv[0], argv[1]
+	if run.startswith('-'):
+		print(__doc__)
+		sys.exit('not a run name: %s' % run)
 	if cmd == 'watchdog':
 		pid, out = int(argv[1]), argv[2]
 		while True:

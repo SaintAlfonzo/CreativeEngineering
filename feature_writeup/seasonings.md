@@ -14,19 +14,6 @@ seasonings, its three sauces are sauces.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=54f89990b92c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Planned 4, Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `dishes/meals #61` | Planned | S C P | Any item in the off hand or basin for skewering |
-| `food/seasoning #22` | Planned | S C P | Grill raw meat for the grilled effect; burnt meat |
-| `food/seasoning #23` | Planned | S C P | Sauces on more meat-like foods |
-| `textures/food #11` | Planned | C | Cumin, pepper and chili powder as dusts |
-| `dishes/meals #46` | Testing | SQ-FF-30 | Skewer fold: the pack's skewers join the Barbeque's Delight system |
-| `dishes/meals #62` | Testing | C P | Skewering QoL: basin grab, input tags, JEI, wood variants |
-<!-- generated:status_index end open_work -->
-
 ## 1. Catalog (current state)
 
 **Fold built 2026-11-03** (barbeques_delight.md 4.5; in the Creative Delight jar installed 2026-11-03 00:08, not booted; SQ-BBQF-01 to -07): the six BBQ rows below are pack seasonings now (`barbequesdelight:<name>` in `seasonings.js`), put on by a
@@ -114,7 +101,7 @@ Checked against the code 2026-11-04. "Built" items are in the CD jar installed 2
 
 | Note | State | Row |
 |---|---|---|
-| Seasoned icon position per item or family (several on one food overlap) | Planned | [TODO](todo/TODO.md) `food/seasoning #9` |
+| Seasoned icon position per item or family (several on one food overlap) | Planned | [TODO](todo/todo.csv) `food/seasoning #9` |
 | Clearer off-hand slot (JEI) | Built: off-hand sprite left of the slot | `dishes/meals #62` |
 | Grill raw meat for the grilled effect; burnt meat item copied from the burnt skewer | Planned | `food/seasoning #22` |
 | Take 1 item from the Ingredients Basin with a full hand | Built: sneak grab | `dishes/meals #62` |
@@ -167,12 +154,26 @@ Owner rulings R3 to R7, R20, R24.
   baked good: the `cookie` and `baked/misc` families minus their cans, plus the Creative Delight plain donut, oatmeal
   raisin cookie and seven fruit scones until the next food_families run files them. Test SQ-FF-32.
 - **Ice** (`#3` leftovers, R26): Neapolitan's Ice Cubes (`#forge:ice_cubes`) as the Ice flavor on `drink/juice` and
-  `drink/soda`; +2 saturation like every flavor, no overlay icon yet (art list). Dill, cream and onion and placeable
+  `drink/soda`; +2 saturation like every flavor; its icon uses Salt's overlay until it has art (owner, 2026-12-10). Dill, cream and onion and placeable
   popcorn variants are still open on the row. Test SQ-FF-30.
 - **Powders** (`#28`): Onion Powder, Garlic Powder, Ghost Pepper Powder (`creativedelight:*_powder`), 2 from one crop by
   the pack's food grinding (crushing wheels, millstone, mortar). Onion and garlic powder put on the onion and garlic
   flavors (the whole crops still do); ghost pepper powder is the new Ghost Pepper flavor (popcorn for now). Art:
   `palette_swap.py --invert` on Barbeque's chili powder with each crop's sprite (texture_sources/sources.csv); the
   crops' green stems came into the palettes. Pepper powder stays trade-only (R7, `#12`).
-- Tests: SQ-FO-12 to SQ-FO-15, CQ-FO-62.
+- **One of each** (owner, 2026-12-10): a flavor never goes on a food twice. A flavor craft whose flavor the food
+  already carries does not match (no output; `Flavors.canAdd`), and Salt's salting refuses an already salted food.
+  This held before seasoning #36; nothing was built for it.
+- **Overlay: first or last applied** (`seasoning #36`, owner 2026-12-10): the `Flavors` list stays sorted, and the food
+  also notes the first and the last flavor put on it (`FlavorFirst`, `FlavorLast`; Salt's salting counts, as
+  `salt:salted`). A food's icon then shows only that one flavor's overlay, picked by the client-side setting
+  creativedelight-common.toml `[food] seasonedOverlay` (`"last"` default, or `"first"`). Food seasoned before the
+  change (no notes), or whose noted flavor came off (the Grill's Grilled on a combo), shows every overlay as before.
+  The same flavors put on in a different order no longer stack together (accepted). A food that already had a flavor
+  before the notes existed gets only a last note.
+- Tests: SQ-FO-12 to SQ-FO-15, CQ-FO-62, CQ-FO-76.
 
+### Owner looks on client captures (2026-12-28)
+
+- CQ-FO-76 (seasoned popcorn overlay): no pass or fail given; the seasonings look only slightly different from each other.
+  Real flavor icons are `seasoning #44`, part of the food additions flavor work.

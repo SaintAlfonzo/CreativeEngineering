@@ -33,9 +33,11 @@ import jarstamp  # noqa: E402
 ROOT = HERE.parent.parent
 MOD_SIDES = ROOT / 'mod_sides.md'
 # jars prep_srv.sh or a row's @@prep adds on purpose that have no mod_sides.md row (dev-only; the loose Apple Pie jar is
-# SQ-RPS-04's fixture from jar_archive/displaced/, r1123rp)
+# SQ-RPS-04's fixture from jar_archive/displaced/, r1123rp; Creative Calendar and Creative Elements are
+# SQ-ATM-01's, batches/r1224/atm_oldsave.sh)
 EXTRAS = (re.compile(r'cdevperfbot-.*\.jar$'), re.compile(r'backportedPowerGrid-.*\.jar$'),
-		re.compile(r'solapplepie-1\.19\.2-2\.2\.0\.jar$'))
+		re.compile(r'solapplepie-1\.19\.2-2\.2\.0\.jar$'),
+		re.compile(r'creative(calendar|elements)-1\.0\.0\.jar$'))
 
 
 @lru_cache(maxsize=1)

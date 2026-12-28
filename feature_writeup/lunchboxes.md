@@ -8,15 +8,6 @@ count), `mobs/tweaks #7` (seagulls), scratchpad 2026-10-29 (reskinning).
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=235518adf4c7 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `items/storage-and-item-loss #9` | Testing | S+ C P | Lunchbox tiers, skins and dye |
-| `mobs/tweaks #7` | Testing | S~ P | Seagulls can't take lunchboxes |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Netherite Lunchbox (18 slots, 2 x 9, fire resistant) | BUILT 2026-10-29, scratch server PASSED r1031 (2026-10-31, SQ-LB-01), in game pending |
@@ -152,6 +143,7 @@ with no step for the skin, and Supplementaries' recipe would compete with the pa
 ## 6. Offline checks
 
 - `python3 tools/gen_lunchbox_looks.py --check` (exit 0 = textures and models match the source art).
+- `tools/test_lunchbox_recipes.sh`: offline test of the lunchbox recipes.
 - `./gradlew :creativeCommon:build --offline` (2026-10-29: clean, no mixin target warnings for the seagull mixins).
 - `node --check` on `lunchboxes.js`, `neoCraftHelper.js`, `namechanges.js`.
 
@@ -175,6 +167,9 @@ with no step for the skin, and Supplementaries' recipe would compete with the pa
 - [ ] **LB-10 Dyed skin:** dye an Iron Lunchbox wearing the copper skin -> copper-shaped box with dyed base.
 - [ ] **LB-11 Soap:** dyed and skinned box + Soap -> dye gone, skin stays; + Soap again -> own look; undyed unskinned box +
   Soap -> no result. Contents kept each time.
+- [ ] **LB-16 JEI:** uses of a Copper Lunchbox -> Crafting tab with the dye pages (16 colors, then mixes), the soap page and
+  the iron upgrade; Smithing tab with a page per look it takes (Lunchbag, the four berry baskets). Uses of Soap -> the
+  lunchbox soap page.
 - [ ] **LB-12 Seagulls:** stand on a beach with only lunchboxes (with food inside) and one Bread in the inventory ->
   gulls take the Bread, never a box. Drop a lunchbox near gulls -> they ignore it (MT-26).
 - [ ] **LB-14 Eaten food counts, not the box:** fill a Netherite Lunchbox with 3 foods never eaten, eat from it

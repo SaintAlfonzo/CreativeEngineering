@@ -4,22 +4,6 @@ Test prefix **TT-** · Last updated **2026-11-02** · Overall status **DEPLOYED 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=a52d9c66c451 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 9 open TODO rows (Planned 2, Testing 7), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `ui/tooltips #2` | Planned | C | Tooltips to add (items) |
-| `ui/tooltips #3` | Planned | C | Tooltips to add (mods) |
-| `alcohol/vineryport #16` | Testing | C~ P | Vinery tooltips |
-| `blocks/framed-and-decor #2` | Testing | CQ-TT-06 | Copycat resource pack keeps the framed block name |
-| `tooltips #19` | Testing | C | Food tooltip order (Raspberry Pie pass): AppleSkin hunger and saturation at the top (option: saturation on its own line), Quark shank row removed (config first), diversity line before Quark's saturation word |
-| `tooltips #21` | Testing | C | Duplicate mod name line in item tooltips (Sapling / Minecraft / Pottable / Minecraft) |
-| `ui/tooltips #4` | Testing | C~ P | AppleSkin bars in more screens |
-| `ui/tooltips #5` | Testing | C | Large tooltips run off the bottom |
-| `ui/tooltips #12` | Testing | C | Growth season tooltip on tree fruits |
-<!-- generated:status_index end open_work -->
-
 The pack's tooltip layer adds about 455 hand-written lines, removes or rewrites lines other mods ship,
 and draws the lines for the pack's own frameworks (armor effects, tool effects, shields, potion
 buckets, walk speed). Anything that changes a tooltip gets recorded here; the feature it describes
@@ -41,10 +25,15 @@ keeps its own writeup.
 | Placeable food lines ("Placeable", "(while sneaking)", "Placeable on plate", "Placeable on small plate"); DD + Fruits Delight placement lines removed | [placeable_tooltip.js](../kubejs/assets/creativedelight/kubejs/_qol/placeable_tooltip.js), tags from [placeable_food.md](placeable_food.md) | DEPLOYED with 1.0.6 (2026-10-14), PL-01 to PL-08 |
 | Plantable lines ("Seed Item", "Plantable Crop", "Sapling", "Fungi Sapling", "Water Plant", "Vine", "Vertical Crop") | [PlantableTooltip.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/PlantableTooltip.java) (Creative Common, client; script until 2026-11-29, [perf.md](perf.md) 20), tags from [plantable.md](plantable.md) | BUILT 2026-11-01, PT-01 to PT-06 |
 | "Pottable" (dark green) on every plant item a flower pot takes, none on pot items (`blocks/flower-pots #2`, owner 2026-11-22) | Creative Compat `compat/PottableTooltip`, lang `tooltip.creativecompat.pottable` ([flower_pots.md](flower_pots.md) 3.5) | 2026-11-22; CQ-POT-05 |
+| "Oxidizes" on copper that ages, "Rusts" on iron that ages, none on waxed (gray, `tooltips #28`) | Creative Oxidation `client/OxidationTooltip`, lang `creativeoxidation.tooltip.*` | built 2026-12-16, test OXD-23 |
+| "Acts as a Create vault" (gray) on every Vibrant Vaults container item (`mod-integration #201`, R94) | `backportedVibrantVaults` `VaultItem`, lang `tooltip.create_vibrant_vaults.acts_as_vault` | built 2026-12-17; CQ-VBV-01 is the owner's look |
+| Enchanting Aptitude on the Attributes screen: "Better enchantments at the enchanting table. The level costs shown there stay the same." (`tnt-and-portal #44`) | Creative Compat, L2 Library entry, lang `creativecompat.attribute.desc.creativemagic.enchanting_aptitude` | built 2026-12-17; CQ-NP-20 is the owner's look |
+| Villager screen tooltips: "Armor points, knockback resistance, toughness, resistances, set bonuses and other clothing bonuses." on the Armor plaque and empty armor slots, "Heat and cold protection and other clothing bonuses." on the Clothes plaque and empty clothes slots (`mob-and-block-tweaks #11`, D160; wrapped at 190 px) | Creative Compat `client/VillagerInventoryScreen` | built 2026-12-17; CQ-CMP-70 is the owner's look |
+| "Attacks can inflict copper poisoning", "Can inflict copper poisoning while held" or "while worn" on unwaxed aged copper gear (dark red, `ui/tooltips #14`) | Creative Equipment `effect/CopperPoisoningTooltip`, lang `creativeequipment.tooltip.copper_poisoning.*` | built 2026-12-16, test OXD-23 |
 | Legendary Tooltips name underline no longer crosses the spinning item model (Iceberg's title break moved after LT's model spacer) | Creative Common client mixin `IcebergTitleBreakMixin` | BUILT 2026-10-05, in Creative Common 1.0.5, DEPLOYED with 1.0.6; TT-16 |
 | AppleSkin food bars in JEI recipe slots + catalysts and in Lightman's Currency trade buttons / storage tabs (those screens drew tooltips without the item stack) | Creative Common `JeiRecipeLayoutTooltipMixin`, `JeiRecipesGuiTooltipMixin`, `LCEasyScreenHelperMixin`, `LCEasyGuiGraphicsMixin`, `compat/LightmansTooltipStacks` | BUILT 2026-10-05, in Creative Common 1.0.5, DEPLOYED with 1.0.6; TT-17, TT-18. The other screens: next row |
 | AppleSkin food bars in the rest of the food screens: FD cooking pot, Farmer's Respite kettle, Central Kitchen cooking/brewing guides and the Oven (finished-meal slot); Brewin' keg tank (GUI, recipe book, JEI tank over the tankard); Vinery recipe book; TrashSlot; Pretty Pipes terminal; FTB Quests task/reward/description items; Wares agreement; Patchouli books; AE2 crafting tables, pattern encoding amount slots and guidebook | Creative Common `compat/MealSlotTooltip`, `FtbTooltipStacks`, `AeTooltipStacks` + 17 client mixins (list in section 3); the Brewin' and Vinery ports | BUILT 2026-10-20 (Creative Common 1.1.01, Brewin' `-03`, Vinery `-04`), in `mods/`, not tested in game; TT-19 to TT-30 |
-| Brewin' & Chewin' (backport): Heating Cask / Ice Crate keg-source lines; "Placeable on a coaster"; keg drink effect lines and the pipe-rule line ("Pipes can only drain it while it isn't fermenting", only while `pipeDrainOnlyWhenIdle` is on) on the keg item, the keg GUI's tank and the JEI Fermenting result tank | tooltips.js "Food / Farmers Delight"; placeable_tooltip.js; the port (`KegItem`, `KegScreen`, JEI `FermentingRecipeCategory`) | BUILT 2026-10-18, DEPLOYED with 1.0.8 (Brewin' `-02`, [plan_1.0.8.md](plan_1.0.8.md) AL); [alcohol.md](alcohol.md) 8.2, 8.3, 8.7, AL-49 to AL-52, AL-64 |
+| Brewin' & Chewin' (backport): Heating Cask / Ice Crate keg-source lines; "Placeable on a coaster"; keg drink effect lines and the pipe-rule line ("Pipes can only drain it while it isn't fermenting", only while `pipeDrainOnlyWhenIdle` is on) on the keg item, the keg GUI's tank and the JEI Fermenting result tank | tooltips.js "Food / Farmers Delight"; placeable_tooltip.js; the port (`KegItem`, `KegScreen`, JEI `FermentingRecipeCategory`) | BUILT 2026-10-18, DEPLOYED with 1.0.8 (Brewin' `-02`, [plan_1.0.8.md](plans_archive/plan_1.0.8.md) AL); [alcohol.md](alcohol.md) 8.2, 8.3, 8.7, AL-49 to AL-52, AL-64 |
 | Alcoholic drinks: Quark's saturation word reads "Intoxicating Drink" instead of "Disgusting Snack" on every food with the Intoxication food effect; Vinery wines list their food effects | Creative Common `food/IntoxicatingDrinkTooltip` (`[alcohol] quarkLine`); the Vinery port (`DrinkBlockItem`) | BUILT 2026-10-20 (Creative Common 1.1.01), not tested; [alcohol.md](alcohol.md) 11, AL-88. The 2026-10-20 KubeJS effect-line rename (`alcohol_tooltip.js`) was retired the same day |
 | Shield Shift view "Blocks burning" / "Blocks thorns" lines | Creative Common `ShieldTooltip` ([shields.md](shields.md)) | DEPLOYED with 1.0.6; SH-04 |
 | Creative Common tooltips: tier shields, vanilla shield, echo armor set bonus, D&D jetpack crash fix | Creative Common | VERIFIED / see memories |
@@ -152,7 +141,7 @@ the shank row; client config `[tooltips] saturationOwnLine` for AppleSkin's own 
   The pack's own lang file was edited: "Copycat" -> "Framed Copycat" in every block name and chest title
   (177 entries), and the two gate doors the pack missed were added. Tools keep their pack names
   ("Copycat Hammer" etc.) because nothing duplicates them.
-  Since 2026-11-22 (owner ruling D4, [plan_easy_fixes_1122.md](plan_easy_fixes_1122.md), TODO `blocks/framed-and-decor #2`)
+  Since 2026-11-22 (owner ruling D4, [plan_easy_fixes_1122.md](old_plans_need_execute/plan_easy_fixes_1122.md), TODO `blocks/framed-and-decor #2`)
   the pack ships without that lang file (the other 60 entries byte-identical): every framed block and tool shows the
   Framed Blocks jar's name (and the pack's own overrides); the pack only retextures. Test CQ-TT-06.
 
@@ -173,8 +162,9 @@ the shank row; client config `[tooltips] saturationOwnLine` for AppleSkin's own 
   PNC's lang) only while Shift is held, in aqua with `§` color codes, else a "Hold Shift" line. `pnc_tooltips.js`
   (startup script, Forge listener at LOW, after PNC's NORMAL) swaps that hint for the text: wrapped by PNC's own
   `PneumaticCraftUtils.splitString` (which turns `${br}` into line breaks), color codes stripped, gray. Holding Shift
-  still shows PNC's own aqua text. Pack wording goes in `kubejs/assets/pneumaticcraft/lang/en_us.json` (glycerol:
-  "Tastes sweet!").
+  still shows PNC's own aqua text. Pack wording goes in `kubejs/assets/pneumaticcraft/lang/en_us.json`. Glycerol keeps PNC's own
+  text ("By-product of Biodiesel production"): its "Tastes sweet!" override was dropped, since glycerol is not sugar
+  (owner, 2026-12-10).
 - **Create: Deep Dark echo armor set bonus:** Creative Common `EchoArmorTooltipMixin` shows the pack's
   replacement bonus (Night Vision + Phantom Bane). See memory `echo-armor-set-bonus`.
 
@@ -189,12 +179,12 @@ the shank row; client config `[tooltips] saturationOwnLine` for AppleSkin's own 
   - Their Speed Multiplier line reads "matches its camo (newest camo sets walk behaviors for hybrid blocks)" (your wording, 2026-09-27).
 
 **Added for Hearth and Harvest** (`kubejs/assets/creativedelight/kubejs/hearthandharvest/client.js`, gray; 2026-11-14,
-[plan_bugfix_1114.md](plan_bugfix_1114.md) 1.2)
+[plan_bugfix_1114.md](old_plans_need_execute/plan_bugfix_1114.md) 1.2)
 - Quark seed pouch: "Tops up from seeds picked up while on the hotbar", "In a dispenser: plants up to 25 seeds in a 5x5",
   "Facing air: plants on the blocks below; facing soil: plants on top", "Stays in the dispenser" (was "Plants in a dispenser").
 - Bundle: "In a dispenser: plants its first seed; stays in the dispenser".
 - End stone and Ender Crop's Tilled End Stone (with Ender Crop): "Till end stone with a netherite hoe" (2026-11-14,
-  [plan_bugfix_1114.md](plan_bugfix_1114.md) 3.2). A lower hoe on end stone shows "End stone needs a netherite hoe" on the
+  [plan_bugfix_1114.md](old_plans_need_execute/plan_bugfix_1114.md) 3.2). A lower hoe on end stone shows "End stone needs a netherite hoe" on the
   action bar (hearth member lang).
 
 **Added for Vinery** ("Vinery" section; text written 2026-10-19 for the 1.5.5 port, [alcohol.md](alcohol.md) 10.15)
@@ -365,7 +355,7 @@ Hover items in JEI or the inventory. BlockRunner's Speed Multiplier line is off 
   their slot. No item shows the "Slot:" line twice. A non-curio item (stone) has none.
 - [ ] **TT-41 PneumaticCraft:** without Shift, hover the Air Canister -> its description in gray, wrapped, no "Hold
   Shift" line; the Pressure Gauge Module -> the formula and text in gray (no blue or aqua), paragraphs on their own
-  lines; Glycerol -> "Tastes sweet!" in gray. Holding Shift -> PNC's own aqua text.
+  lines; Glycerol -> PNC's own description in gray, no "Tastes sweet!" line. Holding Shift -> PNC's own aqua text.
 - [ ] **TT-42 No Speed Multiplier line:** hover asphalt, stone and a framed cube. -> No "Speed Multiplier" line; look at the
   placed blocks with WTHIT -> the walk speed line is still there (`gameplay/blockrunner #6`).
 - [ ] **TT-43 Botany Pots:** hover a terracotta, a concrete and a hopper botany pot -> "Useful for flowers, not great for
@@ -390,7 +380,7 @@ Hover items in JEI or the inventory. BlockRunner's Speed Multiplier line is off 
 - [] Cans- Needs appleskin mixin. (shanks, saturation, of single meal, standard appleskin render) x(number of meals in can)
 - [] Chalk- Right click to mark block w/ arrow, hold right click to change mark (Chalk 1.6.4 code: it is sneak + right-click that opens the symbol picker; plan in [briefs/ui_tooltips.md](briefs/ui_tooltips.md))
 - [] Pretty Pipes- Use pipe wrench w/ block in off-hand to add cover
-- [x] Lunchboxes- number of slots: `Slots: N` under the name, BUILT 2026-10-29 (Creative Common `lunchbox/LunchboxTooltip`, [lunchboxes.md](lunchboxes.md) LB-02; scratchpad 2026-10-21, [TODO](todo/TODO.md) `ui/tooltips #2`)
+- [x] Lunchboxes- number of slots: `Slots: N` under the name, BUILT 2026-10-29 (Creative Common `lunchbox/LunchboxTooltip`, [lunchboxes.md](lunchboxes.md) LB-02; scratchpad 2026-10-21, [TODO](todo/todo.csv) `ui/tooltips #2`)
 - [] AE2 cables- how to make covers, once the covers are hidden from JEI (scratchpad 2026-10-21, `jei/jei-coverage #3`)
 - [] Flower pots- a label on every pot, every pot distinct (scratchpad 2026-10-21, `blocks/framed-and-decor #6`)
 
@@ -419,11 +409,11 @@ Not a line but the tooltip box: large item tooltips should run off the bottom of
   and Lightman's Currency) with TT-16 to TT-18; placeable lines and the shield Shift lines marked STAGED for 1.0.6
   (not deployed). The camo-speed wording row was stale: it shipped long ago.
 - 2026-10-14: pack 1.0.5 was never deployed; everything above that was staged for it ships in pack **1.0.6** (STAGED
-  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plan_1.0.6.md)), unchanged.
+  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)), unchanged.
 - **2026-10-18:** Brewin' & Chewin' backport lines: Heating Cask and Ice Crate (tooltips.js), "Placeable on a coaster"
   (fifth placeable tag, [placeable_food.md](placeable_food.md)), and in the port the drink's effect lines plus the pipe
   rule on the keg item, keg tank and JEI result tank ([alcohol.md](alcohol.md) 8.2, 8.3, 8.7).
-- 2026-10-19: the Brewin' lines above STAGED in pack 1.0.8 ([plan_1.0.8.md](plan_1.0.8.md) AL).
+- 2026-10-19: the Brewin' lines above STAGED in pack 1.0.8 ([plan_1.0.8.md](plans_archive/plan_1.0.8.md) AL).
 - 2026-10-19 late: Vinery text written for the port (`tooltips.js` block lines and Chorus Wine; wine size and storage
   capacity lines in the port), placeholders and the dead grape key removals dropped. TT-15 retired to VB-84 to VB-86
   ([alcohol.md](alcohol.md) 10.15).
@@ -459,3 +449,4 @@ Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
 - 2026-11-01: Bowl, basket and soil lines: Creative Delight (assets/creativedelight/kubejs/farmersdelight/client.js, 2026-11-01) (kubejs/client_scripts/tooltips.js)
 - 2026-11-01: Delight dish, crop and fluid names (Oceanic, Fruits, Veggies, Vintage, Ender's, Rustic, Delightful, The Dirty Stuff, dish renames) and the lunchbox tier names: Creative Delight (assets/creativedelight/kubejs/creativedelight/names.js, moved 2026-11-01) (kubejs/client_scripts/namechanges.js)
 - 2026-11-29: one mod name line per tooltip: WTHIT's item-tooltip mod name skipped when Mod Name Tooltip is loaded (Creative Compat `WthitItemModNameMixin`, TODO `tooltips #21`, CQ-TT-07).
+- 2026-12-17: three lines added (Vibrant Vaults containers, Enchanting Aptitude, villager screen plaques), plan 5 of [plan_scratchpad_1214.md](plan_scratchpad_1214.md).

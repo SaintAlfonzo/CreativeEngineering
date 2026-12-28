@@ -4,6 +4,8 @@
 pace 1
 
 ## SQ-TP-27b | allow_location_saving = false
+@family server/data/gameplay
+@feature immersive_portals
 bootexpect Done \(
 shell grep -E "^allow_" config/tempad-common.toml
 > pbot spawn qa 0.5 -60 0.5 minecraft:overworld survival
@@ -20,6 +22,8 @@ waitlog \[ztp\] menu 20
 expect \[ztp\] menu none\(inventory\)
 
 ## SQ-TP-22a | allow_intradimensional_travel = false (config case)
+@family server/blocks/gameplay
+@feature immersive_portals
 > kill @e[type=tempad:timedoor]
 > ztp open qa tempad:default Far East
 waitlog \[ztp\] open 20
@@ -29,6 +33,8 @@ waitlog \[ztp\] open .*Hell 20
 expect \[ztp\] open .*"Hell Spot".* -> message none chronons 6000 -> 5000
 
 ## SQ-TP-22b | allow_interdimensional_travel = false (config watcher, no restart)
+@family server/blocks/gameplay
+@feature immersive_portals
 > kill @e[type=tempad:timedoor]
 shell sed -i 's/^allow_intradimensional_travel = false/allow_intradimensional_travel = true/; s/^allow_interdimensional_travel = true/allow_interdimensional_travel = false/' config/tempad-common.toml; grep -E "^allow_" config/tempad-common.toml
 sleep 6
@@ -43,6 +49,8 @@ expect \[ztp\] open .*"Far East".* -> message none chronons 6000 -> 5000
 look Hell Spot refused with the interdimensional key; Far East opens (intra back on)
 
 ## SQ-TP-22c | intradimensional_travel_not_supported tag (overworld)
+@family server/blocks/gameplay
+@feature immersive_portals
 > kill @e[type=tempad:timedoor]
 shell sed -i 's/^allow_interdimensional_travel = false/allow_interdimensional_travel = true/' config/tempad-common.toml; mkdir -p kubejs/data/tempad/tags/dimension_type; echo '{"replace":false,"values":["minecraft:overworld"]}' > kubejs/data/tempad/tags/dimension_type/intradimensional_travel_not_supported.json
 sleep 3
@@ -56,6 +64,8 @@ expect \[ztp\] open .*"Far East".* -> message ".*" key entity\.tempad\.timedoor\
 look key is the tag case (intradimensional), not intradimensional_all
 
 ## SQ-TP-22d | leaving_not_supported tag (overworld), Nether target
+@family server/nether/blocks
+@feature immersive_portals
 shell rm kubejs/data/tempad/tags/dimension_type/intradimensional_travel_not_supported.json; echo '{"replace":false,"values":["minecraft:overworld"]}' > kubejs/data/tempad/tags/dimension_type/leaving_not_supported.json
 > reload
 waitlog Added [0-9]+ recipes, removed 120
@@ -65,6 +75,8 @@ waitlog \[ztp\] open 20
 expect \[ztp\] open .*"Hell Spot".* -> message ".*" key entity\.tempad\.timedoor\.fail\.leaving chronons 6000 -> 6000
 
 ## SQ-TP-22e | entering_not_supported tag (the_nether), Nether target
+@family server/nether/blocks
+@feature immersive_portals
 shell rm kubejs/data/tempad/tags/dimension_type/leaving_not_supported.json; echo '{"replace":false,"values":["minecraft:the_nether"]}' > kubejs/data/tempad/tags/dimension_type/entering_not_supported.json
 > reload
 waitlog Added [0-9]+ recipes, removed 120

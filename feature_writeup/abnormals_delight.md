@@ -3,7 +3,7 @@
 **Decided 2026-10-25 (owner); all five changes BUILT 2026-10-25 (section 3), Creative Delight jar installed; Shipped in 1.1.03 (deployed to server and players 2026-10-26); scratch SQ-ABD-01 to 05 PASSED 2026-10-26; ABD-01 to 05 not run in game.** Installed: `abnormals_delight-1.19.2-4.1.2.jar` (`mods/`, `server_mods/`), 1.19.2 Forge. Evaluated
 2026-10-25 against `devmods/checkNewerVersionForContent/abnormals_delight-1.21.1-6.0.3.jar` (1.21.1 NeoForge), method in
 [devmods_evaluation.md](devmods_evaluation.md) section 1. Both jars unpacked in `DecompiledMods/`. Plan row:
-`largecontent/mod-additions #26` in [todo/TODO.md](todo/TODO.md). Config: `config/abnormals_delight-common.toml` (one key,
+`largecontent/mod-additions #26` in [todo/TODO.md](todo/todo.csv). Config: `config/abnormals_delight-common.toml` (one key,
 `replaceFDItemGroup`, unchanged in 6.0.3).
 
 **Licence:** Abnormals License 1.0 (June 2020, Copyright (c) 2020 Team Abnormals, All Rights Reserved; owner-supplied 2026-10-25).
@@ -18,16 +18,6 @@ the update: Boatload / Upgrade Aquatic salvaging, the Adzuki Curry grid craft, t
 smelting XP, and 4 Milk Bottles per bucket (all built). The rest is the 1.21 / FD 1.3 data format.
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=032442d13df7 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 2, Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `food/drinks #11` | Planned | S C P T | Re-add Cherry Cream Soda and a fruit soda line |
-| `ports/cavesandchasmsport #1` | Planned | S C P | Caverns and Chasms port |
-| `largecontent/mod-additions #26` | Testing | S+ C P | Abnormals Delight 6.0.3 changes on the installed 4.1.2 |
-<!-- generated:status_index end open_work -->
 
 ## 1. How it was read
 
@@ -49,7 +39,7 @@ smelting XP, and 4 Milk Bottles per bucket (all built). The rest is the 1.21 / F
 
 | Change | Host mod | Proposed |
 |---|---|---|
-| 8 Copper Knives (plain, exposed, weathered, oxidized, and waxed of each), `WeatheringKnifeItem`; Caverns and Chasms copper tier (Stone tier without it); crafted from a copper block and a stick; oxidize and wax via C&C data maps | Caverns and Chasms | **postponed** (owner, 2026-10-25): part of the Caverns and Chasms port ([TODO.md](todo/TODO.md) ports #1); the copper tier and weathering belong to that port, the knives follow it |
+| 8 Copper Knives (plain, exposed, weathered, oxidized, and waxed of each), `WeatheringKnifeItem`; Caverns and Chasms copper tier (Stone tier without it); crafted from a copper block and a stick; oxidize and wax via C&C data maps | Caverns and Chasms | **postponed** (owner, 2026-10-25): part of the Caverns and Chasms port ([TODO.md](todo/todo.csv) ports #1); the copper tier and weathering belong to that port, the knives follow it |
 | Plum Cabinet | Environmental 1.21 (plum wood) | **no** (owner, 2026-10-25): no new cabinets |
 | Cherry Cabinet removed (vanilla cherry has an FD cabinet in 1.20) | Environmental | no: no new cabinets, and not obtainable in the pack today |
 
@@ -176,7 +166,7 @@ this FD reads, so nothing carries over. (`farmersdelight:pumpkin_slice` also app
 
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): PASS SQ-ABD-02, -03, -04, -05.
 
-Prefix `ABD-`. SQ-ABD-01 to 05 PASSED by `/zq` in the 2026-10-26 scratch run ([scratch_queue.md](testing/scratch_queue.md)), -02 to -05 again r1102b 2026-11-02; the in-game ABD rows stay pending. Client half: CQ-ABD-01 (JEI pages, deep scan 2026-11-02).
+Prefix `ABD-`. SQ-ABD-01 to 05 PASSED by `/zq` in the 2026-10-26 scratch run (`scratch_queue.md` (removed 2026-12-01)), -02 to -05 again r1102b 2026-11-02; the in-game ABD rows stay pending. Client half: CQ-ABD-01 (JEI pages, deep scan 2026-11-02).
 
 - [ ] **ABD-01 Slice XP:** smelt a Perch Slice and a Pike Slice in a furnace -> 0.35 xp each; smoker and campfire unchanged.
 - [ ] **ABD-02 Salvaging (3.1):** driftwood door / sign / trapdoor / fence / gate / plate / button /
@@ -186,8 +176,8 @@ Prefix `ABD-`. SQ-ABD-01 to 05 PASSED by `/zq` in the 2026-10-26 scratch run ([s
   craft it in the grid; the Cooking Pot still takes them.
 - [ ] **ABD-04 Pickerelweed (3.3):** Cooking Pot with two blue, two purple and one of each -> juice; same for Pike
   with Beetroot.
-- [ ] **ABD-05 Milk (3.4):** bucket + 4 bottles -> 4 FD bottles; 4 bottles + bucket -> milk bucket; JEI shows no
-  3-bottle recipe.
+- [x] **ABD-05 Milk (3.4):** bucket + 4 bottles -> 4 FD bottles; 4 bottles + bucket -> milk bucket; JEI shows no
+  3-bottle recipe. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-01).*
 
 ## Owner ideas (scratchpad 2026-10-26)
 

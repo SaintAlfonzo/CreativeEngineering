@@ -1,6 +1,7 @@
 {
   "parent": "create:block/steam_engine/gauge_dial",
   "textures": {
-    "2": "creativeoxidation:block/exposed/boiler_gauge"
+    "0": "creativeoxidation:block/exposed/boiler_gauge",
+    "particle": "creativeoxidation:block/exposed/boiler_gauge"
   }
 }

@@ -14,6 +14,7 @@ ServerEvents.tags('item', e => {
 	])
 	t.add(e, 'creativeengineering:carbon_filament', [i.paper, i.bamboo])
 
+	t.add(e, 'forge:glass_panes', i.industrial_iron_window_pane)
 
 	// Precision sawblade blueprint templates — the "shape reference" ingredient for the
 	// vertical_planks / railing sawblades. No upstream tag exists for either shape, so the
@@ -33,6 +34,21 @@ ServerEvents.tags('item', e => {
 		i.railing_twisted,
 		i.railing_ancient, i.railing_azalea, i.railing_blossom,
 	])
+})
+
+ServerEvents.tags('block', e => {
+	var t = global.tags
+	var i = global.item
+
+	// The industrial iron window and pane: the tags of Create's ornate iron pair.
+	t.add(e, 'minecraft:impermeable', i.industrial_iron_window)
+	t.add(e, 'forge:glass_panes', i.industrial_iron_window_pane)
+
+	// Creative Oxidation's copper cauldron, as vanilla's
+	t.add(e, 'minecraft:cauldrons', i.copper_cauldron)
+	t.mineable(e, 'pickaxe', null, i.copper_cauldron)
+
+	t.mineable(e, 'pickaxe', null, i.item_hatch)
 })
 
 console.log('engineering tags finished')

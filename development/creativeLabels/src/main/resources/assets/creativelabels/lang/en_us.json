@@ -13,6 +13,7 @@
 	"creativelabels.tooltip.note.2": "Can be placed on blocks",
 	"creativelabels.tooltip.note.3": "Can be dyed when placed",
 	"creativelabels.tooltip.note.4": "Right-click an item in your inventory to add this note to it",
+	"creativelabels.tooltip.note.5": "Keeps its text when picked up",
 
 	"creativelabels.tooltip.label.1": "Place on a block face",
 	"creativelabels.tooltip.label.2": "Sneak + right-click with an item: show it",

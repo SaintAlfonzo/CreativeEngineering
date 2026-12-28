@@ -1,0 +1,3 @@
+match,reason
+"// items no physics rule needs to reach (R50, item-physics #26): an item id, '#tag', 'mod:*' or '~regex' on the full id, like item_physics_overrides.csv; the pack's removed items are excluded without a row",
+"~^barbequesdelight:(bibimbap|kebab_wrap|kebab_sandwich)$","no longer registered; still in the 2026-12-27 dump, drop this row after the next one"

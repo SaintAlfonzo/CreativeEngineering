@@ -1,0 +1,109 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1218 (2026-12-18, feature_writeup/testing/scratch_run_2026-12-18.md): writeup tests of the rows in
+# plan_pet_overhaul.md's scope that had no batch row. Group A superflat (floor top y -61), own area x 151000 to 151040,
+# z 36000 to 36024. Only PETS-05's server half is here; client or owner: PETS-02 (the Wayward Lantern drawn at the hip,
+# a render), PETS-03 (colored hotbar lines one after another: the server's `pet line` log lines are checked in SQ-PET-29
+# and SQ-PET-30, the display is client), PETS-08 (a real night: a cat's AI lies on the owner's bed and the gift comes at
+# wake-up; the gift tables by bed biome are SQ-PET-40 to -43 in r1215p/pets4.qb), and PETS-05's "no gaps" look.
+
+@@section 1
+@@title r1218 superflat: Large Pet Bed and Hay Bed placed four ways, a broken quarter drops one bed (PETS-05)
+@@family server/blocks/mobs
+@@feature pets
+@@phase server
+@@date 2026-12-18
+@@reviewed 2026-12-18
+@@jars creativecompat creativedevtools
+@@sources feature_writeup/pets.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/pets/MountBedBlock.java
+@@prep difficulty=easy spawn-animals=false spawn-monsters=false
+
+## PETS-05 | Large Pet Bed in two colors and the Hay Bed, placed facing all four ways: four quarters each; breaking any quarter drops one bed
+@group A
+@commands a survival bot turned south, west, north and east (`tp` yaw) places a red and a blue Large Pet Bed and a Hay Bed on the ground (`/cdevtest use ... as=p05 held=... face=up`), 12 beds; `/cdevtest count` of the 3x3 around each clicked spot; `/cdevtest break` of the clicked quarter (it is part 1, 3, 2 and 0 for the four facings), count again
+@pass PETS-05 server half: every placement stands as 4 blocks of its bed (count n=4, 4 lines per bed id); each break drops exactly one bed of that id (`verb=break drops=<id>:1`, 4 a bed id) and leaves n=0 (4 lines per bed id); LOOK (client, owner): one whole bed, no gaps, in all 12
+@fails MountBedBlock.getStateForPlacement (clicked block = near left quarter, part from look and right), setPlacedBy (the other three, flags 18), updateShape (a quarter goes when its neighbor quarter does) and the part 0 drop (loot table on part 0 only; the others destroyed by shape update drop through part 0); n under 4: a quarter cell was not free or the look direction was read wrong; drops 0 or 2: the loot table or the shape-update destroy path
+pace 0.5
+> forceload add 150992 35984 151039 36031
+sleep 2
+> fill 150992 -60 35990 151039 -55 36028 minecraft:air
+> pbot spawn p05 150996 -60 35996 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to p05 30
+sleep 2
+> clear p05
+> tp p05 151004.5 -60 36002.5 0 30
+> cdevtest use 151004 -61 36004 as=p05 held=creativecompat:large_pet_bed_red face=up
+> cdevtest count 151003 -60 36003 151005 -60 36005 creativecompat:large_pet_bed_red
+> tp p05 151014.5 -60 36004.5 90 30
+> cdevtest use 151012 -61 36004 as=p05 held=creativecompat:large_pet_bed_red face=up
+> cdevtest count 151011 -60 36003 151013 -60 36005 creativecompat:large_pet_bed_red
+> tp p05 151020.5 -60 36006.5 180 30
+> cdevtest use 151020 -61 36004 as=p05 held=creativecompat:large_pet_bed_red face=up
+> cdevtest count 151019 -60 36003 151021 -60 36005 creativecompat:large_pet_bed_red
+> tp p05 151026.5 -60 36004.5 -90 30
+> cdevtest use 151028 -61 36004 as=p05 held=creativecompat:large_pet_bed_red face=up
+> cdevtest count 151027 -60 36003 151029 -60 36005 creativecompat:large_pet_bed_red
+> tp p05 151004.5 -60 36010.5 0 30
+> cdevtest use 151004 -61 36012 as=p05 held=creativecompat:large_pet_bed_blue face=up
+> cdevtest count 151003 -60 36011 151005 -60 36013 creativecompat:large_pet_bed_blue
+> tp p05 151014.5 -60 36012.5 90 30
+> cdevtest use 151012 -61 36012 as=p05 held=creativecompat:large_pet_bed_blue face=up
+> cdevtest count 151011 -60 36011 151013 -60 36013 creativecompat:large_pet_bed_blue
+> tp p05 151020.5 -60 36014.5 180 30
+> cdevtest use 151020 -61 36012 as=p05 held=creativecompat:large_pet_bed_blue face=up
+> cdevtest count 151019 -60 36011 151021 -60 36013 creativecompat:large_pet_bed_blue
+> tp p05 151026.5 -60 36012.5 -90 30
+> cdevtest use 151028 -61 36012 as=p05 held=creativecompat:large_pet_bed_blue face=up
+> cdevtest count 151027 -60 36011 151029 -60 36013 creativecompat:large_pet_bed_blue
+> tp p05 151004.5 -60 36018.5 0 30
+> cdevtest use 151004 -61 36020 as=p05 held=creativecompat:hay_bed face=up
+> cdevtest count 151003 -60 36019 151005 -60 36021 creativecompat:hay_bed
+> tp p05 151014.5 -60 36020.5 90 30
+> cdevtest use 151012 -61 36020 as=p05 held=creativecompat:hay_bed face=up
+> cdevtest count 151011 -60 36019 151013 -60 36021 creativecompat:hay_bed
+> tp p05 151020.5 -60 36022.5 180 30
+> cdevtest use 151020 -61 36020 as=p05 held=creativecompat:hay_bed face=up
+> cdevtest count 151019 -60 36019 151021 -60 36021 creativecompat:hay_bed
+> tp p05 151026.5 -60 36020.5 -90 30
+> cdevtest use 151028 -61 36020 as=p05 held=creativecompat:hay_bed face=up
+> cdevtest count 151027 -60 36019 151029 -60 36021 creativecompat:hay_bed
+sleep 2
+> cdevtest break 151004 -60 36004
+> cdevtest count 151003 -60 36003 151005 -60 36005 creativecompat:large_pet_bed_red
+> cdevtest break 151012 -60 36004
+> cdevtest count 151011 -60 36003 151013 -60 36005 creativecompat:large_pet_bed_red
+> cdevtest break 151020 -60 36004
+> cdevtest count 151019 -60 36003 151021 -60 36005 creativecompat:large_pet_bed_red
+> cdevtest break 151028 -60 36004
+> cdevtest count 151027 -60 36003 151029 -60 36005 creativecompat:large_pet_bed_red
+> cdevtest break 151004 -60 36012
+> cdevtest count 151003 -60 36011 151005 -60 36013 creativecompat:large_pet_bed_blue
+> cdevtest break 151012 -60 36012
+> cdevtest count 151011 -60 36011 151013 -60 36013 creativecompat:large_pet_bed_blue
+> cdevtest break 151020 -60 36012
+> cdevtest count 151019 -60 36011 151021 -60 36013 creativecompat:large_pet_bed_blue
+> cdevtest break 151028 -60 36012
+> cdevtest count 151027 -60 36011 151029 -60 36013 creativecompat:large_pet_bed_blue
+> cdevtest break 151004 -60 36020
+> cdevtest count 151003 -60 36019 151005 -60 36021 creativecompat:hay_bed
+> cdevtest break 151012 -60 36020
+> cdevtest count 151011 -60 36019 151013 -60 36021 creativecompat:hay_bed
+> cdevtest break 151020 -60 36020
+> cdevtest count 151019 -60 36019 151021 -60 36021 creativecompat:hay_bed
+> cdevtest break 151028 -60 36020
+> cdevtest count 151027 -60 36019 151029 -60 36021 creativecompat:hay_bed
+sleep 2
+count verb=count block=creativecompat:large_pet_bed_red n=4\b == 4
+count verb=count block=creativecompat:large_pet_bed_blue n=4\b == 4
+count verb=count block=creativecompat:hay_bed n=4\b == 4
+count verb=break drops=creativecompat:large_pet_bed_red:1 stacks=1\b == 4
+count verb=break drops=creativecompat:large_pet_bed_blue:1 stacks=1\b == 4
+count verb=break drops=creativecompat:hay_bed:1 stacks=1\b == 4
+count verb=count block=creativecompat:large_pet_bed_red n=0\b == 4
+count verb=count block=creativecompat:large_pet_bed_blue n=0\b == 4
+count verb=count block=creativecompat:hay_bed n=0\b == 4
+look PETS-05 (client, owner): the 12 beds stand whole with no gaps (user_checks.md)
+> pbot remove p05
+> kill @e[type=item,x=150992,y=-62,z=35984,dx=48,dy=8,dz=48]
+> forceload remove 150992 35984 151039 36031
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

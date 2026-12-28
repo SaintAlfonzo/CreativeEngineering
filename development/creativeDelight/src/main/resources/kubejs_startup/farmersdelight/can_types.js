@@ -901,38 +901,6 @@ if (global.CD) global.CD.genPut('can_types', 'farmersdelight', {
    ],
    "texture": "canned_goods:items/canned_food"
   },
-  "canned_rice_roll_medley": {
-   "section": "feast",
-   "existing": false,
-   "name": "Canned Rice Roll Medley",
-   "servings": 6,
-   "hunger": 6,
-   "modifier": 0.5,
-   "meat": false,
-   "fast": true,
-   "always": false,
-   "glow": false,
-   "effects": [],
-   "sources": [
-    "kelp_roll_slice",
-    "cod_roll",
-    "salmon_roll"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "rice_medley"
-       ],
-       "n": 1
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_food"
-  },
   "canned_tomato_sauce": {
    "section": "preserve",
    "existing": false,

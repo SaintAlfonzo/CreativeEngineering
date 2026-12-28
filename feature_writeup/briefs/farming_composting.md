@@ -1,6 +1,6 @@
 # farming / composting: implementation brief
 
-Written 2026-10-21 from [TODO](../todo/TODO.md) `# farming`, Sub `composting`. Feature writeup:
+Written 2026-10-21 from [TODO](../todo/todo.csv) `# farming`, Sub `composting`. Feature writeup:
 [composting.md](../composting.md) (tests CM-01 to CM-08 and CP-01; CM-09 and up are now creative_delight.md's ids, so
 new composting tests take the CP- prefix); the soil recipes are also documented in [recipes_wood.md](../recipes_wood.md)
 2.3 (`RW-`). Updated 2026-10-31 (brief sweep): #2 re-scoped to the owner's recipe review, #5 added, #4 built and shipped

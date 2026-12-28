@@ -1,0 +1,11 @@
+{
+  "parent": "delightful:block/cantaloupe_plant_stage3",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "delightful:block/mini_pumpkin_plant",
+    "particle": "delightful:block/mini_pumpkin_plant",
+    "1": "delightful:block/mini_pumpkin_top",
+    "2": "delightful:block/mini_pumpkin_side",
+    "3": "delightful:block/mini_pumpkin_plant"
+  }
+}

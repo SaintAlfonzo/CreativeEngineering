@@ -1,20 +1,16 @@
 package com.SaintAlfonzo.creativecompat;
 
-import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-
-import com.SaintAlfonzo.creativecompat.surface.PassTier;
-import com.SaintAlfonzo.creativecompat.surface.PassValues;
-import com.SaintAlfonzo.creativecompat.surface.SurfaceTier;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
  * Creative Compat's COMMON config, {@code config/creativecompat-common.toml}. No carry-over from older files
- * (publish_readiness.md PR-CP-17), apart from the [jei] page switches ({@link JeiPageKeys}) and the wave 2 carve
- * (plan_wave2_publish.md W2-8, {@link MovedKeys}): {@code [melting]} from creativecommon-common.toml and
- * {@code [fleet_footed] fov} from Raspberry Pie's {@code [effects] fleetFootedFov} (solraspberrypie-client.toml).
+ * (publish_readiness.md PR-CP-17), apart from the [jei] page switches ({@link JeiPageKeys}). The sections of the parts
+ * that moved to Creative Atmosphere ([fleet_footed], [item_physics], [boat_friction], [shrapnel],
+ * [surface], [melting], [debug] and their [mixins] keys; row creative-split #1) are copied into
+ * creativeatmosphere-common.toml by that jar's MovedKeys; Forge then drops them from this file.
  */
 public final class CompatConfig {
 
@@ -24,13 +20,14 @@ public final class CompatConfig {
 	public static final MonsterBox MONSTER_BOX;
 	public static final TrashSlot TRASH_SLOT;
 	public static final Cats CATS;
-	public static final FleetFooted FLEET_FOOTED;
+	public static final Share SHARE;
+	public static final Afk AFK;
 	public static final Golems GOLEMS;
-	public static final BoatFriction BOAT_FRICTION;
+	public static final Chickens CHICKENS;
+	public static final Crows CROWS;
+	public static final WaterSplash WATER_SPLASH;
+	public static final Jars JARS;
 	public static final Paintings PAINTINGS;
-	public static final Shrapnel SHRAPNEL;
-	public static final ItemPhysics ITEM_PHYSICS;
-	public static final Surface SURFACE;
 	public static final VeinUndo VEIN_UNDO;
 	public static final Jei JEI;
 	public static final GuiTitle GUI_TITLE;
@@ -42,12 +39,9 @@ public final class CompatConfig {
 	public static final ImmersivePortals IMMERSIVE_PORTALS;
 	public static final PortalGun PORTAL_GUN;
 	public static final Corpses CORPSES;
-	public static final MeltingConfig MELTING;
-	public static final Debug DEBUG;
+	public static final Icicles ICICLES;
+	public static final DistantHorizons DISTANT_HORIZONS;
 	public static final Mixins MIXINS;
-
-	/** How the WTHIT Run Speed line writes a multiplier: 1.50x or +50%. */
-	public enum SpeedFormat { MULTIPLIER, PERCENT }
 
 	static {
 		ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -56,16 +50,19 @@ public final class CompatConfig {
 		MONSTER_BOX = new MonsterBox(builder);
 		TRASH_SLOT = new TrashSlot(builder);
 		CATS = new Cats(builder);
-		// Alex's Mobs Fleet-Footed field of view, from Raspberry Pie (plan_wave2_publish.md W2-3)
-		FLEET_FOOTED = new FleetFooted(builder);
-		// golem farm cooldown and boat ice friction (plan_small_fixes_1116.md R2, R3)
+		// plan_pet_overhaul.md PET-59
+		SHARE = new Share(builder);
+		// the AFK test (misc-gameplay #11, D113)
+		AFK = new Afk(builder);
+		// golem farm cooldown (plan_small_fixes_1116.md R2)
 		GOLEMS = new Golems(builder);
-		BOAT_FRICTION = new BoatFriction(builder);
+		// plan_scratchpad_1214.md R56, R34
+		CHICKENS = new Chickens(builder);
+		CROWS = new Crows(builder);
+		WATER_SPLASH = new WaterSplash(builder);
+		// dusts in Supplementaries jars (compat/JarMixing, items/jars #2)
+		JARS = new Jars(builder);
 		PAINTINGS = new Paintings(builder);
-		SHRAPNEL = new Shrapnel(builder);
-		// dropped items on water and lava surfaces (feature_writeup/item_physics.md 10, rulings R4, R16, R17, R23)
-		ITEM_PHYSICS = new ItemPhysics(builder);
-		SURFACE = new Surface(builder);
 		VEIN_UNDO = new VeinUndo(builder);
 		// from creativecommon-common.toml
 		JEI = new Jei(builder);
@@ -80,16 +77,66 @@ public final class CompatConfig {
 		PORTAL_GUN = new PortalGun(builder);
 		// Corpse mod decay (feature_writeup/plan_corpses.md 3.1, rulings 1 to 4, 18 to 20, 23)
 		CORPSES = new Corpses(builder);
-		// melting, from Creative Common (plan_wave2_publish.md W2-8; melting/, feature_writeup/melting.md)
-		MELTING = new MeltingConfig(builder);
-		// developer switches (plan_passthrough.md 7.3)
-		DEBUG = new Debug(builder);
+		// one icicle item for both icicles (plan_cold_sweat.md 2.8, FB-5)
+		ICICLES = new Icicles(builder);
+		// feature_writeup/perf.md 21
+		DISTANT_HORIZONS = new DistantHorizons(builder);
 		// enable keys of the vanilla-changing mixins (compat/MixinSwitches; publish_readiness.md PR-CP-04)
 		MIXINS = new Mixins(builder);
 		SPEC = builder.build();
 	}
 
 	private CompatConfig() {}
+
+	/** Distant Horizons on a dedicated server ({@code compat.DhServerGeneration}). */
+	public static final class DistantHorizons {
+		public final ForgeConfigSpec.BooleanValue serverGeneration;
+
+		private DistantHorizons(ForgeConfigSpec.Builder b) {
+			b.comment("Distant Horizons.").push("distant_horizons");
+			serverGeneration = b.comment(
+					"Dedicated servers only: may Distant Horizons generate distant terrain nobody has visited? False turns its",
+					"generatorPlan off on the server and for the players on it; DistantHorizons.toml keeps its value, which",
+					"singleplayer uses. Set true before /dh pregen. Read at server start."
+			).define("serverGeneration", true);
+			b.pop();
+		}
+	}
+
+	/**
+	 * Immersive Weathering's and Frostbitten Backport's icicles from one item (FB-5, row {@code temperature #31}):
+	 * {@code mixin.IwIciclePlaceMixin} and the WTHIT names in {@code compat.WthitIcicles}.
+	 */
+	public static final class Icicles {
+		public final ForgeConfigSpec.DoubleValue sharedItemThinChance;
+		public final ForgeConfigSpec.BooleanValue wthitNames;
+		public final ForgeConfigSpec.DoubleValue weaponDamage;
+		public final ForgeConfigSpec.IntValue weaponUses;
+		public final ForgeConfigSpec.IntValue thickBaseMinLength;
+		public final ForgeConfigSpec.DoubleValue thickBaseShare;
+
+		private Icicles(ForgeConfigSpec.Builder b) {
+			b.comment(
+					"Immersive Weathering's icicle item places Immersive Weathering's thick icicle or Minecraft 26.4's thin",
+					"one (Frostbitten Backport). A segment added to a column keeps that column's type."
+			).push("icicles");
+			sharedItemThinChance = b.comment("Chance a new icicle column is the thin (26.4) type. 0: always thick (Immersive Weathering's).")
+					.defineInRange("sharedItemThinChance", 0.5, 0.0, 1.0);
+			wthitNames = b.comment(
+					"WTHIT: an icicle column of 1 or 2 is named 'Icicle'; from 3 on 'Thin Icicle' (26.4) or 'Thick Icicle'",
+					"(Immersive Weathering)."
+			).define("wthitNames", true);
+			weaponDamage = b.comment("The icicle is a weapon (plan_cold_sweat.md 11.5): attack damage added in the main hand.")
+					.defineInRange("weaponDamage", 2.5, 0.0, 20.0);
+			weaponUses = b.comment("Hits an icicle takes before it breaks off the stack (a Frostbitten never wears it). 0: not damageable.",
+					"Needs a restart.").defineInRange("weaponUses", 8, 0, 1000);
+			thickBaseMinLength = b.comment("A thick icicle column shows the attached base (Frostbitten Backport's frosty collar at its",
+					"support) only at this length and longer (the thin icicle's baseMinLength is 4).").defineInRange("thickBaseMinLength", 4, 1, 16);
+			thickBaseShare = b.comment("Share of long enough thick icicle columns that show the base, picked by the column's first segment",
+					"(plan_cold_sweat.md 11.6: 1/3).").defineInRange("thickBaseShare", 0.3333, 0.0, 1.0);
+			b.pop(); // icicles
+		}
+	}
 
 	/** Biome-tinted moss block and moss carpet ({@code block.MossTint}). Client side only. */
 	public static final class Moss {
@@ -262,15 +309,40 @@ public final class CompatConfig {
 	 * section 10). Server side; read live.
 	 */
 	public static final class Cats {
+		public final ForgeConfigSpec.DoubleValue whiskerWanderDays;
+		public final ForgeConfigSpec.DoubleValue whiskerFeatherChance;
 		public final ForgeConfigSpec.BooleanValue featherHooksMobs;
 		public final ForgeConfigSpec.BooleanValue hookHostile;
 		public final ForgeConfigSpec.BooleanValue hookNeutralAndPassive;
 		public final ForgeConfigSpec.BooleanValue hookPlayers;
 		public final ForgeConfigSpec.IntValue buffSeconds;
 		public final ForgeConfigSpec.IntValue buffLevel;
+		public final ForgeConfigSpec.DoubleValue sleepShare;
+		public final ForgeConfigSpec.IntValue itemPlaySeconds;
 
 		private Cats(ForgeConfigSpec.Builder b) {
 			b.comment("Pet cats and the Feather on a Stick (server side).").push("cats");
+
+			sleepShare = b.comment(
+					"Share of its idle time a tamed cat spends asleep, day or night (0: cats do not nap on their own).",
+					"Cozy's Improved Cats cats with a home nap in their bed for this share."
+			).defineInRange("sleepShare", 0.5, 0.0, 0.95);
+
+			itemPlaySeconds = b.comment(
+					"Seconds between two plays of a tamed cat with an item on the ground, on average (0: never). It knocks the",
+					"item about or carries it 5 to 10 blocks. Only items of the tag creativecompat:cat_toys (wool, string, glass",
+					"bottles, earth, sticks and twigs, saplings, flowers; add more there), never food, a thrown Yarn Ball, an item",
+					"younger than 10 seconds or one of the tag creativecompat:cat_ignored, and only while the gamerule",
+					"mobGriefing is on."
+			).defineInRange("itemPlaySeconds", 180, 0, 86400);
+
+			whiskerWanderDays = b.comment(
+					"Days a tamed cat wanders on average before it drops a Cat Whisker (0: none from wandering). The same cat",
+					"drops at most one a day."
+			).defineInRange("whiskerWanderDays", 3.0, 0.0, 1000.0);
+			whiskerFeatherChance = b.comment(
+					"Chance of a Cat Whisker each time a cat plays with its owner's Feather on a Stick (one roll per cast)."
+			).defineInRange("whiskerFeatherChance", 0.2, 0.0, 1.0);
 
 			featherHooksMobs = b.comment(
 					"true: a cast Feather on a Stick sticks to a mob it hits, like a fishing hook (reeling in lets go, no",
@@ -299,16 +371,41 @@ public final class CompatConfig {
 		}
 	}
 
-	/** Alex's Mobs Fleet-Footed ({@code mobs/FleetFootedFov}; the fix is {@code mixin/FleetFootedMixin}). Client side. */
-	public static final class FleetFooted {
-		public final ForgeConfigSpec.DoubleValue fov;
+	/** Sharing an item or a mob in chat ({@code share.ShareChat}). Read live. */
+	public static final class Share {
+		public final ForgeConfigSpec.IntValue cooldownSeconds;
+		public final ForgeConfigSpec.IntValue mobRange;
 
-		private FleetFooted(ForgeConfigSpec.Builder b) {
-			b.comment("Alex's Mobs Fleet-Footed effect (client side).").push("fleet_footed");
-			fov = b.comment("Share of the field-of-view widening that Fleet-Footed's speed bonus causes while it applies:",
-							"1.0 = unchanged, 0.0 = none. Other speed changes widen the view as usual.")
-					.defineInRange("fov", 0.25, 0.0, 1.0);
-			b.pop(); // fleet_footed
+		private Share(ForgeConfigSpec.Builder b) {
+			b.comment("The key that shares the item under the mouse, or the mob looked at, in chat (Shift + T by default).").push("share");
+			cooldownSeconds = b.comment("Seconds between two shares of one player, items and mobs together (server side).")
+					.defineInRange("cooldownSeconds", 5, 0, 3600);
+			mobRange = b.comment("Blocks up to which a mob in view can be shared (both sides: the client picks, the server checks).")
+					.defineInRange("mobRange", 16, 1, 64);
+			b.pop(); // share
+		}
+	}
+
+	/** The AFK test ({@code afk.AfkTests}, row misc-gameplay #11, D113). Server side; read every second. */
+	public static final class Afk {
+		public final ForgeConfigSpec.IntValue idleMinutes;
+		public final ForgeConfigSpec.IntValue ignoreSeconds;
+		public final ForgeConfigSpec.IntValue maxFailures;
+		public final ForgeConfigSpec.BooleanValue unloadChunks;
+
+		private Afk(ForgeConfigSpec.Builder b) {
+			b.comment("The AFK test: a player idle this long gets a small item test. While it is open mobs leave them alone;",
+					"ignored, the player is AFK: counted as asleep while somebody really sleeps, no experience orbs, no fishing catch.",
+					"Creative and spectator players are not tested.").push("afk");
+			idleMinutes = b.comment("Minutes without moving, looking or acting before the test. 0 = never.")
+					.defineInRange("idleMinutes", 10, 0, 1440);
+			ignoreSeconds = b.comment("Seconds the test may stay unanswered before the player counts as AFK.")
+					.defineInRange("ignoreSeconds", 60, 5, 3600);
+			maxFailures = b.comment("Wrong answers after which the player is let through.")
+					.defineInRange("maxFailures", 5, 1, 100);
+			unloadChunks = b.comment("While the test is open the chunks around the player unload (other players' and forced",
+					"chunks stay); the player's own chunk stays loaded.").define("unloadChunks", true);
+			b.pop(); // afk
 		}
 	}
 
@@ -329,7 +426,7 @@ public final class CompatConfig {
 					"Player-built golems neither count nor are affected.").define("enabled", true);
 			deaths = b.comment("Golem deaths in one village that start the cooldown.").defineInRange("deaths", 5, 1, 1000);
 			window = b.comment("Those deaths must fall within this many ticks (12000 = 10 minutes).").defineInRange("window", 12000, 1, 10_000_000);
-			cooldown = b.comment("Ticks the village summons no golems (24000 = 1 in-game day).").defineInRange("cooldown", 24000, 1, 10_000_000);
+			cooldown = b.comment("Ticks the village summons no golems (24000 = 20 minutes).").defineInRange("cooldown", 24000, 1, 10_000_000);
 
 			b.pop(); // golems
 		}
@@ -339,75 +436,74 @@ public final class CompatConfig {
 		}
 	}
 
-	/**
-	 * Dropped items on water and lava surfaces ({@code itemphysic.ItemSurfaceFloat}, feature_writeup/item_physics.md 10).
-	 * Both sides read it: item motion is simulated on the client too.
-	 */
-	public static final class ItemPhysics {
-		public final ForgeConfigSpec.BooleanValue surfaceFloat;
-		public final ForgeConfigSpec.BooleanValue damping;
-		public final ForgeConfigSpec.BooleanValue skimOnLayers;
-		public final Motion skim;
-		public final Motion floating;
-		public final Motion lava;
-		public final ForgeConfigSpec.DoubleValue maxPush;
+	/** Feathers of a killed chicken ({@code mobs.ChickenFeathers}; mob-and-block-tweaks #12). Server side. */
+	public static final class Chickens {
+		public final ForgeConfigSpec.BooleanValue featherBurst;
+		public final ForgeConfigSpec.IntValue feathersMin;
+		public final ForgeConfigSpec.IntValue feathersMax;
 
-		private ItemPhysics(ForgeConfigSpec.Builder b) {
-			b.comment("Dropped items on water and lava surfaces (both sides; needs ItemPhysic). Which items skim, float or sink",
-					"comes from the item tags creativecompat:physics/skims, floats, sinks, lavaproof and lava_sinks.").push("item_physics");
-
-			surfaceFloat = b.comment("Light items (physics/skims) rest on the water surface, and lavaproof items other than heavy",
-					"blocks (physics/lava_sinks) rest on the lava surface, instead of diving and bobbing.").define("surfaceFloat", true);
-			damping = b.comment("Other floating items dip once and then rest at the surface instead of bobbing for good.")
-					.define("damping", true);
-			skimOnLayers = b.comment("Items that skim on water or lava also rest on top of snow layers and the other layers items",
-					"can sink into (pass-through layers, surface layers) instead of sinking in.").define("skimOnLayers", true);
-			skim = new Motion(b, "skim", "Light items on water.", 0.45, 0.12, 0.05);
-			floating = new Motion(b, "float", "Other floating items on water (with damping on).", 0.75, 0.06, 0.15);
-			lava = new Motion(b, "lava", "Lavaproof items on lava.", 0.35, 0.10, 0.08);
-			maxPush = b.comment("Most vertical speed the surface spring adds in one tick (blocks per tick).")
-					.defineInRange("maxPush", 0.06, 0.0, 1.0);
-
-			b.pop(); // item_physics
+		private Chickens(ForgeConfigSpec.Builder b) {
+			b.comment("Feathers of a killed grown chicken (server side).").push("chickens");
+			featherBurst = b.comment("The feathers pop out one by one in separate directions with a soft poof. Off: the normal drop.")
+					.define("featherBurst", true);
+			feathersMin = b.comment("Fewest feathers.").defineInRange("feathersMin", 2, 0, 64);
+			feathersMax = b.comment("Most feathers, before Looting (each level adds up to one).").defineInRange("feathersMax", 4, 0, 64);
+			b.pop(); // chickens
 		}
 
-		/** One surface spring: vertical speed = speed x drag + (rest height - height) x spring. */
-		public static final class Motion {
-			public final ForgeConfigSpec.DoubleValue drag;
-			public final ForgeConfigSpec.DoubleValue spring;
-			public final ForgeConfigSpec.DoubleValue depth;
-
-			private Motion(ForgeConfigSpec.Builder b, String key, String what, double drag, double spring, double depth) {
-				b.comment(what).push(key);
-				this.drag = b.comment("Share of the vertical speed kept each tick (lower settles faster).")
-						.defineInRange("drag", drag, 0.0, 1.0);
-				this.spring = b.comment("Pull toward the rest height, per block of distance.")
-						.defineInRange("spring", spring, 0.0, 1.0);
-				this.depth = b.comment("How far below the surface the item's bottom rests (blocks).")
-						.defineInRange("depth", depth, 0.0, 1.0);
-				b.pop();
-			}
+		public static boolean on() {
+			return SPEC.isLoaded() && CHICKENS.featherBurst.get();
 		}
 	}
 
-	/**
-	 * Boat-only block friction ({@code surface.BoatFriction}, mixin {@code BoatIceFrictionMixin}; R3, plan_small_fixes_1116.md).
-	 * Vanilla: ice and packed ice 0.98, blue ice 0.989. Other slippery blocks can join the list (gameplay/blockrunner #4).
-	 */
-	public static final class BoatFriction {
-		public final ForgeConfigSpec.BooleanValue enabled;
-		public final ForgeConfigSpec.ConfigValue<List<? extends String>> blocks;
+	/** Crows that rest on wires ({@code mobs.CrowWires}; new-blocks #3). Server side. */
+	public static final class Crows {
+		public final ForgeConfigSpec.BooleanValue wires;
+		public final ForgeConfigSpec.IntValue wireInterval;
+		public final ForgeConfigSpec.DoubleValue maxSlope;
+		public final ForgeConfigSpec.DoubleValue chargedChance;
 
-		private BoatFriction(ForgeConfigSpec.Builder b) {
-			b.comment("Block friction for boats only (both sides: the rider's client moves the boat). Players, mobs and items keep",
-					"the block's own slipperiness.").push("boat_friction");
+		private Crows(ForgeConfigSpec.Builder b) {
+			b.comment("Alex's Mobs crows on Immersive Engineering wires, ropes and cables (server side).").push("crows");
+			wires = b.comment("Crows fly to a wire near them and rest on it. Wires never shock a crow.").define("wires", true);
+			wireInterval = b.comment("A free crow looks for a wire once in this many ticks on average.")
+					.defineInRange("wireInterval", 600, 20, 72000);
+			maxSlope = b.comment("Steepest wire a crow sits on: height over distance (0.6 is about 31 degrees).")
+					.defineInRange("maxSlope", 0.6, 0.0, 10.0);
+			chargedChance = b.comment("Share of the crows that show a made-up energy bar in WTHIT while they sit on a wire. 0 = none.",
+					"No energy leaves the wire.").defineInRange("chargedChance", 0.05, 0.0, 1.0);
+			b.pop(); // crows
+		}
+	}
 
-			enabled = b.comment("Use the list below for boats.").define("enabled", true);
-			blocks = b.comment("\"block id=friction\" rows. Higher is slipperier; vanilla ice and packed ice 0.98, blue ice 0.989,",
-					"other blocks 0.6.").defineList("blocks",
-					List.of("minecraft:blue_ice=0.98", "minecraft:packed_ice=0.96", "minecraft:ice=0.94"), o -> o instanceof String);
+	/** Splashes that Effective makes on flowing water ({@code client.FlowingSplash}; interface #38). Client side. */
+	public static final class WaterSplash {
+		public final ForgeConfigSpec.DoubleValue speed;
 
-			b.pop(); // boat_friction
+		private WaterSplash(ForgeConfigSpec.Builder b) {
+			b.comment("Splash particles on flowing water (client side, needs Effective). Their number is Effective's own",
+					"\"splash abundance\".").push("waterSplash");
+			speed = b.comment("Their speed, as a part of the normal one. 1 = unchanged.").defineInRange("speed", 1.0 / 3.0, 0.0, 1.0);
+			b.pop(); // waterSplash
+		}
+	}
+
+	/** Dusts in Supplementaries jars ({@code compat.JarMixing}, feature_writeup/mixed_jars.md). */
+	public static final class Jars {
+		public final ForgeConfigSpec.IntValue dustsPerLayer;
+		public final ForgeConfigSpec.IntValue glow;
+
+		private Jars(ForgeConfigSpec.Builder b) {
+			b.comment("Dusts in Supplementaries jars (client and server; read live).").push("jars");
+			dustsPerLayer = b.comment(
+					"Dusts (item tag creativecompat:jar_dusts) per layer of a jar. A jar has as many layers as",
+					"Supplementaries' jar capacity (12), so 3 = 36 dusts in a full jar."
+			).defineInRange("dustsPerLayer", 3, 1, 5);
+			glow = b.comment(
+					"Light level of a placed jar with a glowing item in it (item tag creativecompat:jar_glowing: redstone,",
+					"glowstone, gunpowder). 0 = none. A placed jar takes a new value the next time its contents change."
+			).defineInRange("glow", 4, 0, 15);
+			b.pop(); // jars
 		}
 	}
 
@@ -451,558 +547,6 @@ public final class CompatConfig {
 		}
 	}
 
-	/**
-	 * Dials for TNT shrapnel ({@code shrapnel.ShrapnelEntity} / {@code ShrapnelSpawner}) -
-	 * fired both when a primed TNT entity detonates ({@code shrapnel.TntShrapnelHandler}, a
-	 * plain Forge {@code ExplosionEvent.Detonate} listener) and when a dropped TNT item is
-	 * consumed by Creative Compat's {@code itemphysic.ItemBurnTransform} EXPLODE rule (through {@code util.BurnBursts})
-	 * ({@code global.itemPhysics.burnExplode('minecraft:tnt', ..., true)} in
-	 * {@code kubejs_startup/creativecompat/item_physics.js} opts a rule into shrapnel).
-	 */
-	public static final class Shrapnel {
-		public final ForgeConfigSpec.BooleanValue enabled;
-		public final ForgeConfigSpec.IntValue count;
-		public final ForgeConfigSpec.DoubleValue speed;
-		public final ForgeConfigSpec.DoubleValue speedVariance;
-		public final ForgeConfigSpec.DoubleValue verticalAngle;
-		public final ForgeConfigSpec.DoubleValue maxDistance;
-		public final ForgeConfigSpec.DoubleValue damage;
-		public final ForgeConfigSpec.ConfigValue<String> item;
-		public final ForgeConfigSpec.IntValue maxNearby;
-		public final ForgeConfigSpec.BooleanValue hitsNonLiving;
-		public final ForgeConfigSpec.DoubleValue itemBlastDamageFactor;
-
-		private Shrapnel(ForgeConfigSpec.Builder b) {
-			b.comment(
-					"TNT shrapnel: when a primed TNT entity or a burning TNT item explodes, it also",
-					"flings out a burst of fast, gravity-immune projectiles mostly along the horizontal",
-					"plane (with some vertical variation) that despawn once they've traveled far enough."
-			).push("shrapnel");
-
-			enabled = b.comment("Master on/off switch for TNT shrapnel.")
-					.define("enabled", true);
-
-			count = b.comment("Number of shrapnel projectiles spawned per TNT explosion, spread evenly around the full circle.")
-					.defineInRange("count", 24, 0, 512);
-
-			speed = b.comment("Base shrapnel speed, in blocks/tick.")
-					.defineInRange("speed", 1.4, 0.0, 10.0);
-
-			speedVariance = b.comment(
-					"Random speed variation as a fraction of the base speed (e.g. 0.25 = each piece",
-					"gets a random speed between 75% and 125% of speed)."
-			).defineInRange("speedVariance", 0.25, 0.0, 1.0);
-
-			verticalAngle = b.comment(
-					"Max vertical launch angle in degrees, either side of dead-level (0 = perfectly",
-					"horizontal, 90 = could fire straight up/down). Each piece rolls an independent",
-					"random angle in [-verticalAngle, +verticalAngle]."
-			).defineInRange("verticalAngle", 15.0, 0.0, 90.0);
-
-			maxDistance = b.comment("Distance in blocks a shrapnel piece travels before it despawns.")
-					.defineInRange("maxDistance", 12.0, 0.5, 128.0);
-
-			damage = b.comment("Damage dealt to whatever a shrapnel piece hits.")
-					.defineInRange("damage", 3.0, 0.0, 100.0);
-
-			item = b.comment("Item id rendered as the flying shrapnel piece.")
-					.define("item", "minecraft:iron_nugget");
-
-			maxNearby = b.comment(
-					"Chain cap: most shrapnel pieces in flight within 32 blocks of a new burst. A burst",
-					"fires only the pieces left under the cap, so a chain of TNT does not flood the level.",
-					"0 = no cap."
-			).defineInRange("maxNearby", 32, 0, 4096);
-
-			hitsNonLiving = b.comment(
-					"Shrapnel also hits minecarts, boats, item frames and armor stands (false: living",
-					"things only, so a burst no longer breaks nearby carts or turns TNT minecarts into items)."
-			).define("hitsNonLiving", false);
-
-			itemBlastDamageFactor = b.comment(
-					"Damage factor of the explosion of a burning TNT item (fire or lava); its knockback is unchanged."
-			).defineInRange("itemBlastDamageFactor", 0.5, 0.0, 1.0);
-
-			b.pop(); // shrapnel
-		}
-	}
-
-	/**
-	 * Everything about walking on blocks ({@code surface/} package): BlockRunner's tier speeds,
-	 * sticky facing, camouflage and visual sinking, all under one {@code [surface]} section (one
-	 * folder in Create's Configs screen). {@code [surface.speed]} is generated from
-	 * {@link SurfaceTier}, so a new tier shows up here with no edits to this class.
-	 */
-	public static final class Surface {
-		public final Map<SurfaceTier, ForgeConfigSpec.DoubleValue> speed = new EnumMap<>(SurfaceTier.class);
-		public final Sticky sticky;
-		public final Camouflage camouflage;
-		public final Sinking sinking;
-		public final Wthit wthit;
-		public final Passthrough passthrough;
-
-		private Surface(ForgeConfigSpec.Builder b) {
-			b.comment(
-					"Walking on blocks: speed per surface tier (BlockRunner), sticky pistons, framed / copycat",
-					"blocks and visual sinking. Tier contents are the blockrunner:surface/* block tags",
-					"(kubejs blocktags.js). Keep this section the same on server and client, apart from",
-					"[surface.sinking], which is client-side only."
-			).push("surface");
-
-			b.comment(
-					"Walk-speed multiplier per surface tier. 1.0 = normal speed, 1.5 = 50% faster, 0.5 = half.",
-					"These replace the tier entries in config/blockrunner.json, which now only holds one-off",
-					"block overrides. The server's values are sent to players. Saving the file re-applies",
-					"them straight away; you feel a change after stepping onto a new block."
-			).push("speed");
-			for (SurfaceTier t : SurfaceTier.values()) {
-				speed.put(t, b.comment(t.description()).defineInRange(t.key(), t.defaultSpeed(), 0.05, 4.0));
-			}
-			b.pop(); // speed
-
-			sticky = new Sticky(b);
-			camouflage = new Camouflage(b);
-			sinking = new Sinking(b);
-			wthit = new Wthit(b);
-			passthrough = new Passthrough(b);
-
-			b.pop(); // surface
-		}
-
-		/** Dials for {@code surface.StickyFacing}. */
-		public static final class Sticky {
-			public final ForgeConfigSpec.BooleanValue faceUpOnly;
-
-			private Sticky(ForgeConfigSpec.Builder b) {
-				b.comment("The sticky tier (sticky pistons, piston heads, sticky launchers).").push("sticky");
-
-				faceUpOnly = b.comment(
-						"true: a sticky piston only slows you while its sticky face points up (a piston head",
-						"only while it's a sticky head). false: every block in the tier slows you whichever way it faces."
-				).define("faceUpOnly", true);
-
-				b.pop(); // sticky
-			}
-		}
-
-		/** Dials for {@code surface.CamoSpeed}. */
-		public static final class Camouflage {
-			public final ForgeConfigSpec.BooleanValue copyCamo;
-
-			private Camouflage(ForgeConfigSpec.Builder b) {
-				b.comment("Walk speed on framed / copycat blocks (FramedBlocks, Copycats+, Create copycats).")
-						.push("camouflage");
-
-				copyCamo = b.comment(
-						"true: walk like the camo block (its own tier speed). Hybrid blocks holding several",
-						"materials use the one inserted most recently. false: the camouflage tier's flat speed.",
-						"Independent of [surface.sinking] copyCamo."
-				).define("copyCamo", true);
-
-				b.pop(); // camouflage
-			}
-		}
-
-		/** Dials for {@code surface.SinkingRender} (client-side, visual only). */
-		public static final class Sinking {
-			public final ForgeConfigSpec.IntValue depthPixels;
-			public final ForgeConfigSpec.BooleanValue copyCamo;
-
-			private Sinking(ForgeConfigSpec.Builder b) {
-				b.comment(
-						"Visual soul-sand-style sinking: entities standing on a full block in the soft, dust,",
-						"spongy or very_sticky tier (#creativecompat:sinking) are drawn lower, and so is the",
-						"camera. Collision, hitboxes, movement, mob AI and shadows are untouched."
-				).push("sinking");
-
-				depthPixels = b.comment("How far the camera and entities appear to sink, in 1/16-block pixels (soul sand's real sink is 2). 0 = off.")
-						.defineInRange("depthPixels", 2, 0, 8);
-
-				copyCamo = b.comment(
-						"true: full framed / copycat blocks (cubes, hybrid double slabs, anything with a full",
-						"block shape) sink like their camo, the newest one in a hybrid. Frames that aren't a",
-						"full block never sink, same as any other block. false: frames never sink.",
-						"Independent of [surface.camouflage] copyCamo."
-				).define("copyCamo", true);
-
-				b.pop(); // sinking
-			}
-		}
-
-		/**
-		 * Pass-through blocks ({@code surface.PassThrough}, feature_writeup/plan_passthrough.md): how fast you walk and
-		 * fall through blocks you stand in (crops, grass, ropes, vines, cobwebs, leaf piles). One table per
-		 * {@link PassTier}, generated from the enum, so a new tier shows up here with no edits to this class. The
-		 * server sends its values to players ({@code surface.PassSync}); a client uses them while connected.
-		 */
-		public static final class Passthrough {
-			public final ForgeConfigSpec.BooleanValue enabled;
-			public final ForgeConfigSpec.IntValue arrowLifeTicks;
-			public final ForgeConfigSpec.IntValue arrowLongLifeCap;
-			public final ForgeConfigSpec.IntValue breakStallTicks;
-			public final Map<PassTier, Tier> tiers = new EnumMap<>(PassTier.class);
-			/** {@code [surface.passthrough.layers] snowWalkThrough} (set by the layer tier's table). */
-			public ForgeConfigSpec.BooleanValue snowWalkThrough;
-			/** {@code [surface.passthrough.layers] snowFullBecomesBlock} (set by the layer tier's table). */
-			public ForgeConfigSpec.BooleanValue snowFullBecomesBlock;
-			/** {@code [surface.passthrough.layers] snowFullEnterLayers} (set by the layer tier's table). */
-			public ForgeConfigSpec.IntValue snowFullEnterLayers;
-			// [surface.passthrough.layers] jump and fall (synced, surface.LayerMotion; plan_post_scratch_1115.md G7.13)
-			public ForgeConfigSpec.IntValue snowJumpLayers;
-			public ForgeConfigSpec.DoubleValue snowJumpFactor;
-			public ForgeConfigSpec.DoubleValue snowFallSpeed;
-			public ForgeConfigSpec.IntValue leafJumpLayers;
-			public ForgeConfigSpec.DoubleValue leafJumpFactor;
-			public ForgeConfigSpec.DoubleValue leafFallSpeed;
-			// [surface.passthrough.layers] server side: falling layers (surface.FallingLayers, G7.5), leaf thorns and mob
-			// pathing (surface.LeafThorns, G7.13/G7.14), bamboo leaf drops (surface.BambooLeafDrops, G7.9)
-			public ForgeConfigSpec.BooleanValue layersFall;
-			// layers a placed block may replace (surface.SurfaceLayers.replaceable)
-			public ForgeConfigSpec.IntValue replaceMaxLayers;
-			public ForgeConfigSpec.DoubleValue thornChance;
-			public ForgeConfigSpec.IntValue thornLayers;
-			public ForgeConfigSpec.DoubleValue thornMinSpeed;
-			public ForgeConfigSpec.DoubleValue thornPartialMinSpeed;
-			public ForgeConfigSpec.IntValue thornCooldownTicks;
-			public ForgeConfigSpec.IntValue pathBlockLayers;
-			// [surface.passthrough.layers] mobs in snow layers (surface.SnowLayers, G11): who stands on top, climbing out
-			public ForgeConfigSpec.DoubleValue snowLightVolume;
-			public ForgeConfigSpec.BooleanValue snowMobClimb;
-			public ForgeConfigSpec.BooleanValue snowSunkPathing;
-			public ForgeConfigSpec.DoubleValue bambooLeafChance;
-			public ForgeConfigSpec.IntValue bambooLeafMaxLayers;
-			// [surface.passthrough.layers] client side: leaf pile models (surface.LeafPileModels, plan_owner_notes_1119.md)
-			public ForgeConfigSpec.BooleanValue leafInsideFaces;
-			public ForgeConfigSpec.EnumValue<com.SaintAlfonzo.creativecompat.surface.LeafPileModels.TallTexture> leafTallTexture;
-			// [surface.passthrough.layers] dust particles (surface.DustParticles, plan_owner_notes_1119.md)
-			public ForgeConfigSpec.BooleanValue dustParticles;
-
-			/** The synced jump and fall values ({@link com.SaintAlfonzo.creativecompat.surface.LayerMotion}). */
-			public com.SaintAlfonzo.creativecompat.surface.LayerMotion motion() {
-				return new com.SaintAlfonzo.creativecompat.surface.LayerMotion(snowJumpLayers.get(), snowJumpFactor.get(),
-						snowFallSpeed.get(), leafJumpLayers.get(), leafJumpFactor.get(), leafFallSpeed.get());
-			}
-
-			private Passthrough(ForgeConfigSpec.Builder b) {
-				b.comment(
-						"Walking and falling through blocks you stand in rather than on: crops, grass, ropes, vines,",
-						"cobwebs, barbed wire, berry bushes, layered blocks (snow, leaf piles). Tier contents are the",
-						"creativecompat:passthrough/<tier> block tags (layers: creativecompat:passthrough_layers; kubejs",
-						"passthrough_tags.js); a block slows you while your box touches its outline. Several at once: the",
-						"lowest walk and the lowest fall win. Soil speed (the surface tiers) multiplies with the walk value.",
-						"Spectators, flying players, elytra gliding and swimming are never slowed. The server's values are",
-						"sent to players on join and on save. A saved edit applies when Forge's file watcher sees it; an",
-						"editor that saves by replacing the file is missed: then run /cdevreload compat (Creative",
-						"Devtools) or restart."
-				).push("passthrough");
-
-				enabled = b.comment("Master switch. false = every pass-through block behaves as before this system (its",
-								"own vanilla or mod slowdown).")
-						.define("enabled", true);
-				arrowLifeTicks = b.comment(
-						"Ticks a pickable arrow stuck in a block or a web lasts before it despawns (vanilla 1200 = 1",
-						"minute). Unpickable arrows (skeletons, Infinity, multishot) keep vanilla's minute.")
-						.defineInRange("arrowLifeTicks", 12000, 1200, 1728000);
-				arrowLongLifeCap = b.comment(
-						"Long-life arrows per chunk. When one more sticks, the oldest drops to vanilla's minute (and",
-						"despawns at once if it is already past it).")
-						.defineInRange("arrowLongLifeCap", 128, 0, 4096);
-				breakStallTicks = b.comment(
-						"Snowballs, ender pearls, fireballs and the other projectiles that break on impact: ticks one",
-						"must stay stopped (under 0.05 blocks per tick) inside a web before it breaks where it stopped",
-						"(an ender pearl teleports there). 0 = off (they break only in a web enclosed on every side).")
-						.defineInRange("breakStallTicks", PassValues.DEFAULT_STALL_TICKS, 0, 100);
-
-				for (PassTier t : PassTier.values()) {
-					tiers.put(t, new Tier(b, t, this));
-				}
-
-				b.pop(); // passthrough
-			}
-
-			/**
-			 * One {@code [surface.passthrough.<tier>]} table. The layer tier's table holds only the keys its rule uses
-			 * (fall, depthStriderPasses, the layer keys); the others keep their defaults there and are null.
-			 */
-			public static final class Tier {
-				public final ForgeConfigSpec.DoubleValue walk;
-				public final ForgeConfigSpec.DoubleValue fall;
-				public final ForgeConfigSpec.EnumValue<PassTier.Growth> growth;
-				public final ForgeConfigSpec.EnumValue<PassTier.Neighbours> neighbours;
-				public final ForgeConfigSpec.IntValue denseFrom;
-				public final ForgeConfigSpec.DoubleValue denseWalk;
-				public final ForgeConfigSpec.DoubleValue denseFall;
-				public final ForgeConfigSpec.BooleanValue denseResetsFall;
-				public final ForgeConfigSpec.EnumValue<PassTier.Surround> surrounded;
-				public final ForgeConfigSpec.IntValue surroundedAt;
-				public final ForgeConfigSpec.IntValue minLayers;
-				public final ForgeConfigSpec.BooleanValue walkOnlyMoving;
-				public final ForgeConfigSpec.EnumValue<PassTier.ItemRule> items;
-				public final ForgeConfigSpec.DoubleValue itemStickChance;
-				public final ForgeConfigSpec.BooleanValue projectiles;
-				public final ForgeConfigSpec.BooleanValue depthStriderPasses;
-				public final ForgeConfigSpec.DoubleValue snowMaxSlow;
-				public final ForgeConfigSpec.DoubleValue leafMaxSlow;
-				private final PassTier.Values defaults;
-
-				private Tier(ForgeConfigSpec.Builder b, PassTier t, Passthrough parent) {
-					PassTier.Values d = t.defaults();
-					defaults = d;
-					b.comment(t.description()).push(t.key());
-					if (t.layered()) {
-						walk = null;
-						growth = null;
-						neighbours = null;
-						denseFrom = null;
-						denseWalk = null;
-						denseFall = null;
-						denseResetsFall = null;
-						surrounded = null;
-						surroundedAt = null;
-						walkOnlyMoving = null;
-						items = null;
-						itemStickChance = null;
-						projectiles = null;
-						snowMaxSlow = b.comment(
-								"Walk multiplier inside snow layers at 7 of 8 layers, the highest walk-through height (a full",
-								"layer becomes a snow block). One layer does not slow; from 2 layers the value falls in",
-								"equal steps to this one at 7. Also any other layer block outside the leaf layers.")
-								.defineInRange("snowMaxSlow", d.snowMaxSlow(), 0.05, 1.0);
-						leafMaxSlow = b.comment(
-								"Walk multiplier inside leaf layers (Immersive Weathering leaf piles, Twigs bamboo leaves;",
-								"tag creativecompat:passthrough_layers_open) at full height. Leaf layers are walk-through",
-								"at every height and never act as a solid block.")
-								.defineInRange("leafMaxSlow", d.leafMaxSlow(), 0.05, 1.0);
-						minLayers = b.comment("Piles with fewer layers than this are ignored (one layer never slows).")
-								.defineInRange("minLayers", d.minLayers(), 1, 16);
-						parent.snowWalkThrough = b.comment(
-								"Snow layers 1 to 7 have no collision for mobs and players (8: snowFullEnterLayers): they walk through at the",
-								"slowdown above. Leather boots and light mobs (snowLightVolume, entity tag",
-								"creativecompat:snow_layer_light) stand on top at the snow surface speed; sneaking sinks in.",
-								"Off: vanilla snow collision.")
-								.define("snowWalkThrough", true);
-						parent.snowFullBecomesBlock = b.comment(
-								"A snow layer that reaches 8 layers (placed, or found on a random tick) becomes a snow block.")
-								.define("snowFullBecomesBlock", true);
-						parent.snowFullEnterLayers = b.comment(
-								"A full snow layer (8 layers) is walk-through for a mob or player on the ground inside snow of",
-								"at least this many layers beside it (or already inside it), at snowMaxSlow; anyone else stands",
-								"on top of it at full block height, sneaking or not, so a jump from shallower snow lands on it.",
-								"Snow walks through in equal steps from 1 layer down to snowMaxSlow at 8.",
-								"0: a full layer keeps vanilla's collision (walk-through stays 1 to 7, snowMaxSlow at 7).")
-								.defineInRange("snowFullEnterLayers",
-										com.SaintAlfonzo.creativecompat.surface.PassValues.DEFAULT_FULL_ENTER, 0, 8);
-						com.SaintAlfonzo.creativecompat.surface.LayerMotion m =
-								com.SaintAlfonzo.creativecompat.surface.LayerMotion.DEFAULTS;
-						parent.snowJumpLayers = b.comment(
-								"From this many snow layers up, jumping from inside the snow is as weak as in powder snow.")
-								.defineInRange("snowJumpLayers", m.snowJumpLayers(), 1, 8);
-						parent.snowJumpFactor = b.comment(
-								"Jump power multiplier in snow from snowJumpLayers up (0.67: a hop of about 0.63 blocks, like",
-								"powder snow; 1.0 = normal jump).")
-								.defineInRange("snowJumpFactor", m.snowJumpFactor(), 0.1, 1.0);
-						parent.snowFallSpeed = b.comment(
-								"Fastest fall inside snow layers, blocks per tick (powder snow's is 0.12; 0 = no limit).")
-								.defineInRange("snowFallSpeed", m.snowFallSpeed(), 0.0, 4.0);
-						parent.leafJumpLayers = b.comment("From this many leaf layers up, jumping from inside the pile is weaker.")
-								.defineInRange("leafJumpLayers", m.leafJumpLayers(), 1, 8);
-						parent.leafJumpFactor = b.comment(
-								"Jump power multiplier in leaf layers from leafJumpLayers up (0.9: about 1.05 blocks, still",
-								"enough to jump onto a block beside the pile; 1.0 = normal jump).")
-								.defineInRange("leafJumpFactor", m.leafJumpFactor(), 0.1, 1.0);
-						parent.leafFallSpeed = b.comment(
-								"Fastest fall inside leaf layers, blocks per tick (0 = no limit).")
-								.defineInRange("leafFallSpeed", m.leafFallSpeed(), 0.0, 4.0);
-						parent.layersFall = b.comment(
-								"Snow layers, salt layers, Twigs bamboo leaves (and the full bamboo leaves), Immersive",
-								"Engineering sawdust and Supplementaries fodder fall when the block below is gone and stack",
-								"on landing (capped at the most layers, the rest lands on top; items drop when it cannot",
-								"land). Tag creativecompat:falling_layers. Immersive Weathering's layers and Supplementaries",
-								"ash fall by their own code either way. Off: those blocks stay as before (server side).")
-								.define("layersFall", true);
-						parent.replaceMaxLayers = b.comment(
-								"Snow layers, leaf piles and Twigs bamboo leaves up to this many layers are replaced by a",
-								"block placed into them, like grass. Every other layer (sand, ash, salt, sawdust, fodder) is",
-								"never replaced; it only takes more of its own layers. 0 = nothing is replaced. Set the same",
-								"value on server and client.")
-								.defineInRange("replaceMaxLayers", 3, 0, 8);
-						parent.thornChance = b.comment(
-								"Chance per check that a player moving through a leaf pile is pricked (half a heart, sweet",
-								"berry bush damage). Lowered by a quarter for each armor piece worn; full armor never pricks.",
-								"0 = off (server side).")
-								.defineInRange("thornChance", 0.25, 0.0, 1.0);
-						parent.thornLayers = b.comment("Leaf piles of at least this many layers prick.")
-								.defineInRange("thornLayers", 6, 1, 8);
-						parent.thornMinSpeed = b.comment(
-								"In a full leaf pile, pricks only while moving at least this fast (1.0 = walking),",
-								"measured against the pile's own slowdown.")
-								.defineInRange("thornMinSpeed", 1.0, 0.0, 4.0);
-						parent.thornPartialMinSpeed = b.comment(
-								"In a partial leaf pile (thornLayers up to one below full), pricks only while moving at",
-								"least this fast (1.3 = sprinting), measured against the pile's own slowdown. A sprinting",
-								"player also counts from thornMinSpeed up.")
-								.defineInRange("thornPartialMinSpeed", 1.3, 0.0, 4.0);
-						parent.thornCooldownTicks = b.comment("Ticks between prick checks.")
-								.defineInRange("thornCooldownTicks", 20, 1, 1200);
-						parent.pathBlockLayers = b.comment(
-								"Mobs do not path through leaf piles of at least this many layers (9 = off; server side).")
-								.defineInRange("pathBlockLayers", 6, 1, 9);
-						parent.snowLightVolume = b.comment(
-								"Mobs whose hitbox (width x width x height, in blocks) is at most this stand on top of",
-								"snow layers; bigger mobs sink in. Entity tag creativecompat:snow_layer_light adds mobs",
-								"of any size. Players stand on top only in leather boots. 0 = by tag only (server side).")
-								.defineInRange("snowLightVolume", 0.3, 0.0, 8.0);
-						parent.snowMobClimb = b.comment(
-								"A mob sunk into snow layers climbs out when it walks into a block, like a ladder (server",
-								"side).")
-								.define("snowMobClimb", true);
-						parent.snowSunkPathing = b.comment(
-								"Mobs path over the top of snow layers; a mob already sunk in paths through them at the",
-								"ground below, and drops a path that still runs over the top. Off: vanilla snow pathing",
-								"for every mob (server side).")
-								.define("snowSunkPathing", true);
-						parent.bambooLeafChance = b.comment(
-								"Grown bamboo with leaves drops Twigs bamboo leaves beside it: chance per random tick for",
-								"each free side (Immersive Weathering's leaf pile chance is 0.0005). 0 = off (server side).")
-								.defineInRange("bambooLeafChance", 0.0005, 0.0, 1.0);
-						parent.bambooLeafMaxLayers = b.comment(
-								"Dropped bamboo leaves pile up to this many layers (5 to 8 are the full bamboo leaves block).")
-								.defineInRange("bambooLeafMaxLayers", 4, 1, 8);
-						parent.leafInsideFaces = b.comment(
-								"Client: leaf piles (Immersive Weathering piles, Twigs and full bamboo leaves) also draw their",
-								"faces from the inside, so a head inside a pile sees its leaves. Applied at the next resource reload.")
-								.define("leafInsideFaces", true);
-						parent.leafTallTexture = b.comment(
-								"Client: texture of the tall Immersive Weathering piles, whose own 'heavy' texture has no",
-								"see-through pixels. MEDIUM = the pile's own medium texture, TREE = the leaves block's texture,",
-								"HEAVY = unchanged. Applied at the next resource reload.")
-								.defineEnum("leafTallTexture", com.SaintAlfonzo.creativecompat.surface.LeafPileModels.TallTexture.MEDIUM);
-						parent.dustParticles = b.comment(
-								"Client: blocks in the tag creativecompat:dust_particles puff dust colored like the block when",
-								"walked in or on, and burst when landed on (Supplementaries ash's rule).")
-								.define("dustParticles", true);
-						fall = b.comment("Multiplier on downward speed each tick inside a walk-through pile, and on fall",
-										"distance per block passed.")
-								.defineInRange("fall", d.fall(), 0.0, 1.0);
-						depthStriderPasses = b.comment("Depth Strider boots walk through unslowed.")
-								.define("depthStriderPasses", d.depthStriderPasses());
-						b.pop();
-						return;
-					}
-					snowMaxSlow = null;
-					leafMaxSlow = null;
-					minLayers = null;
-					walk = b.comment("Horizontal speed multiplier while inside (1.0 = normal).")
-							.defineInRange("walk", d.walk(), 0.05, 1.5);
-					fall = b.comment("Multiplier on downward speed each tick, and on fall distance per block passed.")
-							.defineInRange("fall", d.fall(), 0.0, 1.0);
-					growth = b.comment("ANY: always. HALF: own growth at least half. TALL_HALF: a tall crop's lower block decides for both.")
-							.defineEnum("growth", d.growth());
-					neighbours = b.comment(
-									"Density count: NONE, SIDES (the 4 side-adjacent blocks, same layer) or FACES (the 6",
-									"face-adjacent blocks). Same-tier blocks count, grown or not.")
-							.defineEnum("neighbours", d.neighbours(), PassTier.Neighbours.CONFIG);
-					denseFrom = b.comment("Neighbor count at which the dense values apply (above the shape's max: never).")
-							.defineInRange("denseFrom", d.denseFrom(), 1, 6);
-					denseWalk = b.comment("Walk multiplier once dense.")
-							.defineInRange("denseWalk", d.denseWalk(), 0.05, 1.5);
-					denseFall = b.comment("Fall multiplier once dense.")
-							.defineInRange("denseFall", d.denseFall(), 0.0, 1.0);
-					denseResetsFall = b.comment("Fall damage resets every tick while dense.")
-							.define("denseResetsFall", d.denseResetsFall());
-					surrounded = b.comment("What a count of surroundedAt does: NONE, or WEB (falling stops; hang, climb and sink at web speed).")
-							.defineEnum("surrounded", d.surrounded());
-					surroundedAt = b.comment("Neighbor count that makes a block surrounded (clamped to the shape's max: 4 or 6).")
-							.defineInRange("surroundedAt", d.surroundedAt(), 1, 6);
-					walkOnlyMoving = b.comment("Walk slowdown only while moving horizontally through the block (vines).")
-							.define("walkOnlyMoving", d.walkOnlyMoving());
-					items = b.comment("Dropped items and experience orbs: NONE, or STICK (they stop inside the block).")
-							.defineEnum("items", d.items());
-					itemStickChance = b.comment("With items = STICK: chance per tick that an item inside stops where it is.")
-							.defineInRange("itemStickChance", d.itemStickChance(), 0.0, 1.0);
-					projectiles = b.comment("Projectiles are slowed in every direction (modded bullets never are).")
-							.define("projectiles", d.projectiles());
-					depthStriderPasses = b.comment("Depth Strider boots walk through unslowed.")
-							.define("depthStriderPasses", d.depthStriderPasses());
-					b.pop();
-				}
-
-				private static <T> T or(ForgeConfigSpec.ConfigValue<T> v, T d) {
-					return v == null ? d : v.get();
-				}
-
-				/** The live values as one snapshot. */
-				public PassTier.Values values() {
-					PassTier.Values d = defaults;
-					return new PassTier.Values(or(walk, d.walk()), fall.get(), or(growth, d.growth()),
-							or(neighbours, d.neighbours()).canonical(), or(denseFrom, d.denseFrom()),
-							or(denseWalk, d.denseWalk()), or(denseFall, d.denseFall()),
-							or(denseResetsFall, d.denseResetsFall()), or(surrounded, d.surrounded()),
-							or(surroundedAt, d.surroundedAt()), or(minLayers, d.minLayers()),
-							or(walkOnlyMoving, d.walkOnlyMoving()), or(items, d.items()),
-							or(itemStickChance, d.itemStickChance()), or(projectiles, d.projectiles()),
-							depthStriderPasses.get(), or(snowMaxSlow, d.snowMaxSlow()),
-							or(leafMaxSlow, d.leafMaxSlow()));
-				}
-			}
-		}
-
-		/** Dials for {@code surface.WthitRunSpeed} (client-side, display only). */
-		public static final class Wthit {
-			public final ForgeConfigSpec.BooleanValue enabled;
-			public final ForgeConfigSpec.BooleanValue hideUntyped;
-			public final ForgeConfigSpec.BooleanValue hideNormal;
-			public final ForgeConfigSpec.BooleanValue showTier;
-			public final ForgeConfigSpec.EnumValue<SpeedFormat> format;
-			public final ForgeConfigSpec.BooleanValue passThrough;
-
-			private Wthit(ForgeConfigSpec.Builder b) {
-				b.comment(
-						"A 'Run Speed' line in WTHIT's look-at overlay: the speed you'd walk at on that block, by",
-						"the same rules as movement (camo and sticky facing included). Blocks you pass through",
-						"get no Run Speed line: pass-through blocks get the passThrough lines below, and the few",
-						"others that slow you from inside (powder snow, bamboo spikes) a 'walking through' line;",
-						"thin layers (carpet, 1-2 snow layers) show the block beneath, which is the one you walk on.",
-						"Client-side only; it reads BlockRunner's own speed table, no server traffic."
-				).push("wthit");
-
-				enabled = b.comment("Master on/off switch for the line.")
-						.define("enabled", true);
-
-				hideUntyped = b.comment(
-						"true: no line on blocks nothing gives a speed to: no surface tier, no blockrunner.json",
-						"entry, no speed of their own, and they don't slow you from inside. Those are always 1.0,",
-						"so this only matters with hideNormal = false: tiered 1.0 blocks (Glass, Dirt) still show."
-				).define("hideUntyped", true);
-
-				hideNormal = b.comment("true: no line on any block at normal speed (1.0), tiered or not.")
-						.define("hideNormal", true);
-
-				showTier = b.comment(
-						"true: name the surface tier after the value, e.g. 'Run Speed: 1.50\u00d7 (Asphalt)', and add",
-						"notes: 'from camo', 'sticky face not up', 'block below' (thin layers), 'own speed'",
-						"(soul sand), 'walking through' (cobwebs and other blocks that slow you from inside)."
-				).define("showTier", true);
-
-				format = b.comment("MULTIPLIER: 1.50\u00d7 / 0.88\u00d7. PERCENT: +50% / -12%.")
-						.defineEnum("format", SpeedFormat.MULTIPLIER);
-
-				passThrough = b.comment(
-						"Pass-through blocks ([surface.passthrough]: crops, ropes, vines, cobwebs, layered blocks):",
-						"'Walk Through: 0.50\u00d7 (Dense neighbors) on Farmland (Tilled)' (the block's walk value times",
-						"the soil's speed; the soil is named only when its speed is not 1.00; layered blocks add '3 of 8",
-						"layers'), 'Fall Through: 0.20\u00d7' or 'Fall Through: stopped' (a surrounded web), and",
-						"'Neighbors: 3 of 4' for tiers that count them. A pile high enough to act whole gets the Run Speed line.",
-						"hideNormal hides a 1.00 walk or fall line. No line for a crop below its growth rule or when",
-						"you are exempt (Depth Strider on a leaf pile). Uses the server's values. false = no lines.",
-						"Read on every overlay refresh, so a saved change applies at once (see [surface.passthrough])."
-				).define("passThrough", true);
-
-				b.pop(); // wthit
-			}
-		}
-	}
-
 	/** Rules on Ore Excavation's {@code /undo_excavation} ([[excavation.VeinUndo]]). */
 	public static final class VeinUndo {
 		public final ForgeConfigSpec.IntValue cooldownSeconds;
@@ -1039,6 +583,7 @@ public final class CompatConfig {
 		public final ForgeConfigSpec.BooleanValue orderReport;
 		public final ForgeConfigSpec.ConfigValue<List<? extends String>> pagesOff;
 		public final ForgeConfigSpec.EnumValue<FluidScale> fluidAmountScale;
+		public final ForgeConfigSpec.BooleanValue searchCache;
 
 		/** How JEI tanks turn a fluid amount into a fill height ({@code mixin.JeiFluidTankScaleMixin}). */
 		public enum FluidScale { LOG, SQRT, LINEAR }
@@ -1055,9 +600,9 @@ public final class CompatConfig {
 
 			packOrder = b.comment(
 					"Order JEI's ingredient list by the pack's definition (kubejs/startup_scripts/jei/order.js) and its",
-					"creativecompat:jei/... tags: by type (items, multiblocks, fluids, effects), then category, then",
-					"each category's own order. Ingredients with no place keep JEI's own order ([sorting] in",
-					"config/jei/jei-client.ini) after the placed ones of their type. Off: JEI's own order only.",
+					"creativecompat:jei/... tags: by section, items with their fluids and multiblocks, then each section's own",
+					"order. An ingredient no section names goes to its mod's section; one without that keeps JEI's own order",
+					"([sorting] in config/jei/jei-client.ini) after the placed ones. Off: JEI's own order only.",
 					"Takes effect the next time JEI starts (rejoin or /reload). Default off (JEI's order); the pack sets true."
 			).define("packOrder", false);
 
@@ -1082,6 +627,13 @@ public final class CompatConfig {
 					"LINEAR: JEI's own (fill = amount / tank size, so small amounts are a sliver).",
 					"Takes effect at once."
 			).defineEnum("fluidAmountScale", FluidScale.LOG);
+
+			searchCache = b.comment(
+					"Keep JEI's tooltip search text (#) and colors (^) in config/creativecompat/jei_search_cache.gz, so a join",
+					"does not ask every item again. Made again after a change to mods, resource packs, scripts, configs, the",
+					"language or the tooltip setting; the texts are also checked a few per tick after each join. Tooltips on",
+					"screen are never taken from it. false deletes the file at the next JEI start."
+			).define("searchCache", true);
 
 			b.pop(); // jei
 		}
@@ -1148,6 +700,9 @@ public final class CompatConfig {
 	/** Screen look (client side): {@code mixin/ScreenBackgroundDimMixin}. */
 	public static final class Screens {
 		public final ForgeConfigSpec.BooleanValue dimWorldBehindScreens;
+		public final ForgeConfigSpec.BooleanValue hideLightmansButtons;
+		public final ForgeConfigSpec.BooleanValue curiosCosmeticButtons;
+		public final ForgeConfigSpec.BooleanValue backpackArrows;
 
 		private Screens(ForgeConfigSpec.Builder b) {
 			b.comment("Screen look (client side).").push("screens");
@@ -1157,6 +712,16 @@ public final class CompatConfig {
 					"Off: the world stays undimmed. Menus outside a world (title screen) are unchanged.",
 					"Takes effect the next time a screen draws."
 			).define("dimWorldBehindScreens", true);
+			hideLightmansButtons = b.comment(
+					"Take Lightman's Currency's Team Manager and notification buttons off the survival and creative",
+					"inventory. The Team Manager opens with its key (Alt+T); notifications are still written to the chat."
+			).define("hideLightmansButtons", true);
+			curiosCosmeticButtons = b.comment(
+					"The Curios screen has a Cosmetic Armor button and the Cosmetic Armor screen a Curios button."
+			).define("curiosCosmeticButtons", true);
+			backpackArrows = b.comment(
+					"Arrows beside the hotbar of an open Sophisticated Backpacks backpack step through the carried ones."
+			).define("backpackArrows", true);
 
 			b.pop(); // screens
 		}
@@ -1354,7 +919,7 @@ public final class CompatConfig {
 					"Also show 'Silk Touch Required: False' (red) on every other block. Off by default."
 			).define("silkTouchShowFalse", false);
 
-			// cropSeasons, cropOutOfSeason: creativecalendar-common.toml [wthit] (Creative Calendar)
+			// cropSeasons, cropOutOfSeason: creativeatmosphere-common.toml [wthit] (Creative Atmosphere)
 
 			operatorBlocks = b.comment(
 					"WTHIT's blacklist hides barriers, structure voids and light blocks from everyone. With this on, players",
@@ -1386,6 +951,7 @@ public final class CompatConfig {
 		public final ForgeConfigSpec.IntValue mirrorViewDistance;
 		public final ForgeConfigSpec.IntValue portalGunViewDistance;
 		public final ForgeConfigSpec.IntValue netherViewDistance;
+		public final ForgeConfigSpec.BooleanValue netherPortalView;
 		public final Fog nether;
 		public final Fog portalGun;
 		public final Fog mirror;
@@ -1414,6 +980,12 @@ public final class CompatConfig {
 					"fog below fades it). Immersive Portals loads the far side to its indirectLoadingRadiusCap (2 chunks",
 					"in this pack). 0 = the normal render distance."
 			).defineInRange("netherViewDistance", 32, 0, 512);
+			netherPortalView = b.comment(
+					"Nether portals show the world on the other side. false = a closed purple portal with the End",
+					"portal's stars behind the sheet: nothing is drawn through it, clicks do not reach through, and",
+					"the server loads less of the far side for this player. Walking through stays seamless. For",
+					"slower computers; Portal Gun portals and mirrors are not affected."
+			).define("netherPortalView", true);
 
 			b.comment(
 					"Fog drawn while looking through a portal, per portal type. Distances are blocks past the portal",
@@ -1497,6 +1069,8 @@ public final class CompatConfig {
 		public final ForgeConfigSpec.DoubleValue sinkSpeed;
 		public final ForgeConfigSpec.BooleanValue sectionedScreen;
 		public final ForgeConfigSpec.IntValue curioCap;
+		public final ForgeConfigSpec.IntValue frozenRiseTime;
+		public final ForgeConfigSpec.BooleanValue debugCurios;
 
 		private Corpses(ForgeConfigSpec.Builder b) {
 			b.comment("Corpse mod decay on world time (server side). Times are in ticks (20 = 1 second, 24000 = 1 in-game day)",
@@ -1531,230 +1105,17 @@ public final class CompatConfig {
 					"window, each item where it was worn, instead of on the Additional Items pages.").define("sectionedScreen", true);
 			curioCap = b.comment("Curio slots on the corpse screen (columns of 12). Curios past this count stay on the Additional Items pages.",
 					"Synced to clients through the corpse, so only the server's value counts.").defineInRange("curioCap", 24, 0, 48);
+			frozenRiseTime = b.comment("Frozen corpses (snow drifts): ticks after one is fully looted before it rises as a stray or a",
+					"Frostbitten (1200 = 1 minute). Putting an item back resets it. Applies whether or not enabled is on.")
+					.defineInRange("frozenRiseTime", 1200, 0, Integer.MAX_VALUE);
+			debugCurios = b.comment("Log every curio at death, in the corpse and when it is put back on, to trace a lost or doubled item.")
+					.define("debugCurios", false);
 
 			b.pop(); // corpses
 		}
 
 		public static boolean on() {
 			return SPEC.isLoaded() && CORPSES.enabled.get();
-		}
-	}
-
-	/**
-	 * Melting ({@code melting/} package, feature_writeup/melting.md): salt, fire and lava melt ice and snow; packed and
-	 * blue ice step down one tier at a low chance. Sources and targets are the {@code creativecompat:melting/*} block
-	 * tags. Every value but {@code extraRandomTickBlocks} is read live.
-	 */
-	public static final class MeltingConfig {
-		public final ForgeConfigSpec.BooleanValue enabled;
-		public final ForgeConfigSpec.IntValue saltRange;
-		public final ForgeConfigSpec.IntValue fireRange;
-		public final ForgeConfigSpec.IntValue lavaRange;
-		public final ForgeConfigSpec.IntValue slowLavaRange;
-		public final ForgeConfigSpec.IntValue slowMagmaRange;
-		public final ForgeConfigSpec.DoubleValue meltChance;
-		public final ForgeConfigSpec.DoubleValue slowMeltChance;
-		public final ForgeConfigSpec.BooleanValue placeWater;
-		public final ForgeConfigSpec.BooleanValue vanillaLightMelting;
-		public final ForgeConfigSpec.BooleanValue ultraWarmInstantMelt;
-		public final ForgeConfigSpec.ConfigValue<List<? extends String>> slowSteps;
-		public final ForgeConfigSpec.ConfigValue<List<? extends String>> extraRandomTickBlocks;
-		public final ForgeConfigSpec.DoubleValue snowLayerMeltChance;
-		public final ForgeConfigSpec.IntValue meltTickInterval;
-		public final ForgeConfigSpec.IntValue magmaInstantRange;
-		public final ForgeConfigSpec.BooleanValue magmaStopsFreezing;
-		public final ForgeConfigSpec.IntValue saltMeltSnowLayers;
-		public final ForgeConfigSpec.ConfigValue<List<? extends Integer>> saltSourceSnowLayerOdds;
-		public final ForgeConfigSpec.ConfigValue<List<? extends String>> saltProducts;
-		public final ForgeConfigSpec.ConfigValue<List<? extends String>> meltProducts;
-		public final ForgeConfigSpec.DoubleValue sluggishMeltFactor;
-		public final ForgeConfigSpec.IntValue hotMeltTickInterval;
-		public final ForgeConfigSpec.BooleanValue endContactOnly;
-		public final ForgeConfigSpec.BooleanValue endNoFire;
-
-		private MeltingConfig(ForgeConfigSpec.Builder b) {
-			b.comment(
-					"Melting: salt, fire and lava melt ice and snow (server side). Sources are the block tags",
-					"creativecompat:melting/salt, /fire (a block with a lit property counts only while lit) and /lava (plus any",
-					"block holding lava fluid); targets are /meltable (ice and frosted ice become water, snow loses a layer, frozen",
-					"decor becomes its meltProducts row, the rest air) and /meltable_slow (packed and blue ice, IW cryosol and",
-					"permafrost, one tier down; only lava and magma heat them, /lava_only ones only by touching lava). Salt melts",
-					"only /saltable blocks. A pair is found by the target's random tick or by a source's own random tick",
-					"(magma, lava, salt blocks); the target then gets a melt tick every meltTickInterval while a source stays in",
-					"reach, rolling its chance each time. Ranges are spheres measured through any blocks: 1 = the 6 touching",
-					"blocks, 0 = this source never melts that kind. A target looks past its 6 neighbors for fire and lava only",
-					"when block light reaches it, so a fire behind a sealed wall melts nothing. feature_writeup/melting.md."
-			).push("melting");
-
-			enabled = b.comment("Master switch for salt, fire and lava melting. The Salt item click is The Salt's own and not covered.")
-					.define("enabled", true);
-			saltRange = b.comment("Salt: reach for every target (meltable and meltable_slow). 1 = touching. Above 1 every",
-							"target scans a sphere on each roll (salt gives no light to gate it), so keep it at 1 on big glaciers.")
-					.defineInRange("saltRange", 1, 0, 4);
-			fireRange = b.comment("Fire, torches, lanterns, glowstone, magma: reach for meltable targets.")
-					.defineInRange("fireRange", 3, 0, 8);
-			lavaRange = b.comment("Lava: reach for meltable targets.")
-					.defineInRange("lavaRange", 4, 0, 8);
-			slowLavaRange = b.comment("Lava: reach for meltable_slow targets (packed ice, cryosol). Blue ice and permafrost",
-							"(creativecompat:melting/lava_only) melt only touching lava, whatever this says. Other fire never melts them.")
-					.defineInRange("slowLavaRange", 2, 0, 8);
-			slowMagmaRange = b.comment("Magma (creativecompat:melting/magma): reach for meltable_slow targets that are not lava_only.")
-					.defineInRange("slowMagmaRange", 2, 0, 8);
-			meltChance = b.comment(
-					"Chance per tick (its random tick and each melt tick) that a meltable target with a source in reach",
-					"melts. Snow layers use snowLayerMeltChance."
-			).defineInRange("meltChance", 0.4, 0.0, 1.0);
-			slowMeltChance = b.comment("The same for meltable_slow targets, one tier per success.")
-					.defineInRange("slowMeltChance", 0.05, 0.0, 1.0);
-			placeWater = b.comment("Melted ice (#minecraft:ice) leaves a water source; false leaves air. Ultra-warm dimensions",
-							"(the Nether) always leave air.")
-					.define("placeWater", true);
-			vanillaLightMelting = b.comment(
-					"Vanilla melts ice above block light 11 and snow layers above 11, from any light (sea lanterns,",
-					"shroomlights, redstone lamps). false: only the sources above melt anything (torches, lanterns and",
-					"glowstone through the fire rule). true: vanilla's light melting runs as well. Serene Seasons' seasonal",
-					"melt and Immersive Weathering's ice melt are their own and not touched by this."
-			).define("vanillaLightMelting", false);
-			ultraWarmInstantMelt = b.comment(
-					"Blocks in creativecompat:melting/ultrawarm_instant (snow layers, snow blocks, powder snow) become air the",
-					"moment they are placed in an ultra-warm dimension (the Nether): by hand, dispenser, /setblock or a mod."
-			).define("ultraWarmInstantMelt", true);
-			slowSteps = b.comment(
-					"\"from=to\" block ids: what a meltable_slow target becomes when it melts. A meltable_slow block with no",
-					"row here melts fully, like a meltable one."
-			).defineList("slowSteps", List.of(
-					"minecraft:blue_ice=minecraft:packed_ice",
-					"minecraft:packed_ice=minecraft:ice",
-					"immersive_weathering:permafrost=immersive_weathering:cryosol",
-					"immersive_weathering:cryosol=minecraft:dirt",
-					"architects_palette:polished_packed_ice=minecraft:ice",
-					"architects_palette:chiseled_packed_ice=minecraft:ice",
-					"architects_palette:packed_ice_pillar=minecraft:ice"
-			), o -> o instanceof String str && str.matches("[a-z0-9_.-]+:[a-z0-9_/.-]+=[a-z0-9_.-]+:[a-z0-9_/.-]+"));
-			extraRandomTickBlocks = b.comment(
-					"Blocks that get random ticks so they can find a fire or lava by themselves (vanilla gives none to these).",
-					"Ice, frosted ice, snow layers and Immersive Weathering's snowy and frosty blocks tick already. A target left",
-					"out (packed and blue ice, cryosol, permafrost) is found only by a source's own tick (magma, lava, salt",
-					"blocks). Sources listed here (Molten Nether Bricks, The Salt's Salt Block, the Hearth and Harvest salt licks)",
-					"scan from their own tick like magma; without it they melt only targets that tick themselves. Read once at",
-					"startup: a change needs a restart."
-			).defineList("extraRandomTickBlocks", List.of(
-					"minecraft:snow_block",
-					"minecraft:powder_snow",
-					"immersive_weathering:thin_ice",
-					"immersive_weathering:snow_bricks",
-					"immersive_weathering:snow_brick_slab",
-					"immersive_weathering:snow_brick_stairs",
-					"immersive_weathering:snow_brick_wall",
-					"immersive_weathering:snow_brick_vertical_slab",
-					"architects_palette:coarse_snow",
-					"architects_palette:molten_nether_bricks",
-					// salt sources that do not random tick by themselves (SQ-MELT-11): without this, packed ice beside them never melts
-					"salt:salt_block",
-					"hearthandharvest:lightly_licked_salt_block",
-					"hearthandharvest:well_licked_salt_block",
-					"hearthandharvest:heavily_licked_salt_block",
-					"hearthandharvest:waxed_salt_block",
-					"hearthandharvest:waxed_lightly_licked_salt_block",
-					"hearthandharvest:waxed_well_licked_salt_block",
-					"hearthandharvest:waxed_heavily_licked_salt_block"
-			), o -> o instanceof String str && str.matches("[a-z0-9_.-]+:[a-z0-9_/.-]+"));
-			snowLayerMeltChance = b.comment("Chance per tick that a snow layer with a source in reach loses one layer.")
-					.defineInRange("snowLayerMeltChance", 0.8, 0.0, 1.0);
-			meltTickInterval = b.comment(
-					"Ticks between melt ticks of a target with a source in reach (75 to 125 percent of this, vanilla scheduled",
-					"ticks saved with the chunk). 100 = 5 s. 0 = off: targets melt only on random ticks, as before 2026-11-17."
-			).defineInRange("meltTickInterval", 100, 0, 12000);
-			magmaInstantRange = b.comment(
-					"Snow (layers, blocks, powder snow) within this reach of a block in creativecompat:melting/magma melts at",
-					"once: when placed, on magma's own tick, or on its melt tick. 0 = off."
-			).defineInRange("magmaInstantRange", 2, 0, 4);
-			magmaStopsFreezing = b.comment(
-					"No snow forms from snowfall and no water freezes into ice within fireRange of a creativecompat:melting/magma",
-					"block (the weather's snow and ice placement, server only; world generation is not checked)."
-			).define("magmaStopsFreezing", true);
-			saltMeltSnowLayers = b.comment(
-					"Snow layers one Salt Melt use or one salt dispense removes; a Snow Block counts as 8 layers. A salt block",
-					"melting by its tick removes as saltSourceSnowLayerOdds says."
-			).defineInRange("saltMeltSnowLayers", 4, 1, 8);
-			saltSourceSnowLayerOdds = b.comment(
-					"Snow layers one melt by a salt block (or another salt source) removes: weights for 1, 2, 3, ... layers.",
-					"Default: 1 layer 55%, 2 layers 35%, 3 layers 10%. An empty list removes 1."
-			).defineListAllowEmpty(List.of("saltSourceSnowLayerOdds"), () -> List.of(55, 35, 10),
-					o -> o instanceof Integer i && i >= 0 && i <= 1000);
-			saltProducts = b.comment(
-					"\"from=to\" block ids: what a saltable block becomes when salt melts it (shared properties copied). Not",
-					"listed: ice (#minecraft:ice) becomes water as placeWater says, anything else air. Snow loses layers instead."
-			).defineList("saltProducts", List.of(
-					"minecraft:packed_ice=minecraft:ice",
-					"immersive_weathering:cryosol=minecraft:dirt"
-			), o -> o instanceof String str && str.matches("[a-z0-9_.-]+:[a-z0-9_/.-]+=[a-z0-9_.-]+:[a-z0-9_/.-]+"));
-			meltProducts = b.comment(
-					"\"from=to\" block ids: what a meltable target becomes when heat melts it (and salt, when saltProducts has",
-					"no row), every property the two share copied by name (facing, half, slab type, wall sides, waterlogged).",
-					"minecraft:water becomes air in ultra-warm dimensions or with placeWater off. Not listed: water for",
-					"#minecraft:ice, else air. A row whose product is missing (mod not loaded) is skipped."
-			).defineList("meltProducts", List.of(
-					"immersive_weathering:snowy_stone=minecraft:stone",
-					"immersive_weathering:snowy_stone_slab=minecraft:stone_slab",
-					"immersive_weathering:snowy_stone_stairs=minecraft:stone_stairs",
-					"immersive_weathering:snowy_stone_wall=immersive_weathering:stone_wall",
-					"immersive_weathering:snowy_stone_vertical_slab=quark:stone_vertical_slab",
-					"immersive_weathering:snowy_cobblestone=minecraft:cobblestone",
-					"immersive_weathering:snowy_cobblestone_slab=minecraft:cobblestone_slab",
-					"immersive_weathering:snowy_cobblestone_stairs=minecraft:cobblestone_stairs",
-					"immersive_weathering:snowy_cobblestone_wall=minecraft:cobblestone_wall",
-					"immersive_weathering:snowy_cobblestone_vertical_slab=quark:cobblestone_vertical_slab",
-					"immersive_weathering:snowy_stone_bricks=minecraft:stone_bricks",
-					"immersive_weathering:snowy_stone_brick_slab=minecraft:stone_brick_slab",
-					"immersive_weathering:snowy_stone_brick_stairs=minecraft:stone_brick_stairs",
-					"immersive_weathering:snowy_stone_brick_wall=minecraft:stone_brick_wall",
-					"immersive_weathering:snowy_stone_brick_vertical_slab=quark:stone_brick_vertical_slab",
-					"immersive_weathering:snowy_chiseled_stone_bricks=minecraft:chiseled_stone_bricks",
-					"immersive_weathering:frosty_glass=minecraft:glass",
-					"immersive_weathering:frosty_glass_pane=minecraft:glass_pane",
-					"immersive_weathering:frosty_grass=minecraft:grass",
-					"immersive_weathering:frosty_fern=minecraft:fern",
-					"immersive_weathering:thin_ice=minecraft:water",
-					"architects_palette:coarse_snow=minecraft:gravel"
-			), o -> o instanceof String str && str.matches("[a-z0-9_.-]+:[a-z0-9_/.-]+=[a-z0-9_.-]+:[a-z0-9_/.-]+"));
-			sluggishMeltFactor = b.comment("Chance multiplier for creativecompat:melting/sluggish targets (snow bricks).")
-					.defineInRange("sluggishMeltFactor", 0.25, 0.0, 1.0);
-			hotMeltTickInterval = b.comment(
-					"Hot places: in an ultra-warm dimension (the Nether) every target but the lava_only ones (blue ice,",
-					"permafrost), and in a creativecompat:melting/hot biome (arid, dry and tropical) ice, snow and frozen decor, take a",
-					"melt tick this often with no source needed, rolling meltChance each time (the slow tier too). 0 = off."
-			).defineInRange("hotMeltTickInterval", 20, 0, 12000);
-			endContactOnly = b.comment(
-					"The End: every source (salt, fire, magma, lava) melts only the blocks touching it; no reach, no magma",
-					"instant zone past the touching blocks.")
-					.define("endContactOnly", true);
-			endNoFire = b.comment(
-					"No minecraft:fire in the End: any placement of it is refused (flint and steel, fire charges, lava, End",
-					"crystals, commands) and fire already there goes out on its next tick. Soul fire is not affected.")
-					.define("endNoFire", true);
-
-			b.pop(); // melting
-		}
-	}
-
-	/** Developer switches; all off by default. */
-	public static final class Debug {
-		public final ForgeConfigSpec.BooleanValue passthroughTiming;
-
-		private Debug(ForgeConfigSpec.Builder b) {
-			b.comment("Developer switches (all off by default).").push("debug");
-			b.comment("Pass-through blocks ([surface.passthrough], plan_passthrough.md 7.3).").push("passthrough");
-			passthroughTiming = b.comment(
-					"true: time the pass-through hook and log one '[passthrough-timing]' line every 200 ticks, for",
-					"the server and the client separately: hook calls, total and longest time, entity-ticks inside a",
-					"pass-through block, neighbor counts, and the tick time they share. Read them with",
-					"python3 tools/perf/passthrough_timing.py logs/latest.log. Read every tick, so it applies as soon",
-					"as the file is reloaded (an editor that saves by replacing the file is missed by Forge's watcher:",
-					"run /cdevreload compat or restart)."
-			).define("timing", false);
-			b.pop(); // passthrough
-			b.pop(); // debug
 		}
 	}
 

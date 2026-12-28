@@ -112,11 +112,38 @@ public final class OxidationRules {
 		return out;
 	}
 
+	/** Copper bulb light per stage over 15 (R22): unaffected 15, exposed 12, weathered 8, oxidized 4. */
+	private static final int[] BULB_LIGHT = {15, 12, 8, 4};
+
 	/**
-	 * Breaking a staged or waxed block (P3, R8): the drops keep the stage when {@code keepStageOnBreak} is on and the
-	 * state is not plain; only drops that are a target's own item ({@link OxidationTargets#isTargetItem}) get it.
+	 * Light of an aged copper lamp (R22, TODO mod-integration #153): the clean light x 15, 12, 8, 4 over 15 by stage, as
+	 * the copper bulb; waxed keeps its stage's level (the stage alone decides). Rounded to the nearest level.
 	 */
-	public static boolean dropKeepsStage(boolean keepStageOnBreak, boolean waxed, OxidationStage stage) {
-		return keepStageOnBreak && (waxed || stage != OxidationStage.UNAFFECTED);
+	public static int agedLight(int cleanLight, OxidationStage stage) {
+		if (cleanLight <= 0) return cleanLight;
+		return (cleanLight * BULB_LIGHT[stage.ordinal()] + 7) / 15;
+	}
+
+	/** Levels of water a copper cauldron holds (R69): clean and exposed 3, weathered 2, oxidized 1, waxed always 3. */
+	public static int cauldronCapacity(OxidationStage stage, boolean waxed) {
+		if (waxed) return 3;
+		return switch (stage) {
+			case UNAFFECTED, EXPOSED -> 3;
+			case WEATHERED -> 2;
+			case OXIDIZED -> 1;
+		};
+	}
+
+	/** Mean seconds between two random ticks of a block at vanilla's randomTickSpeed 3 (4096 blocks in a section). */
+	private static final double RANDOM_TICK_SECONDS = 4096.0 / 3.0 / 20.0;
+
+	/** Chance per random tick that a cauldron loses a level of water: one in 5 minutes weathered, in 2 oxidized, never waxed. */
+	public static double cauldronLeakChance(OxidationStage stage, boolean waxed) {
+		if (waxed) return 0;
+		return switch (stage) {
+			case UNAFFECTED, EXPOSED -> 0;
+			case WEATHERED -> RANDOM_TICK_SECONDS / 300.0;
+			case OXIDIZED -> RANDOM_TICK_SECONDS / 120.0;
+		};
 	}
 }

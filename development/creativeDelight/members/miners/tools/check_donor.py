@@ -3,7 +3,7 @@
 
     python3 development/creativeDelight/members/miners/tools/check_donor.py
 
-Reads the upstream jar in miners_upstream/ (as MinersTranslator does: the stray minersdelight namespace moved to
+Reads the upstream jar in upstream/ (as MinersTranslator does: the stray minersdelight namespace moved to
 miners_delight, files naming a REMOVED id dropped), the port's ids from MDItems / MDBlocks / MDPotions, and
 kubejs/exported/ (items_by_mod, fluids.json, tags/*_tags.json, the last /dumpall). Reports every item, block, tag,
 loot type or condition that a recipe, loot table or tag names but nothing provides, and
@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MOD = os.path.dirname(HERE)
 INSTANCE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(MOD))))
 EXPORTED = os.path.join(INSTANCE, 'kubejs', 'exported')
-DONOR = os.path.join(INSTANCE, 'miners_upstream', 'miners_delight-1.20.1-1.4.5-backport.jar')
+DONOR = os.path.join(INSTANCE, 'upstream', 'miners_delight-1.20.1-1.4.5-backport.jar')
 JAVA = os.path.join(MOD, 'src', 'main', 'java', 'com', 'sammy', 'minersdelight')
 NS = 'miners_delight'
 # Same set as MinersTranslator.REMOVED (the hot cocoa cup, D3; the Copper Cup and every cup, dishes/meals #53)

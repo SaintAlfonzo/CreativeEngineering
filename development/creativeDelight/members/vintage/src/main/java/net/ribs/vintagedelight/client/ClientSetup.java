@@ -14,6 +14,7 @@ import net.ribs.vintagedelight.VintageDelight;
 import net.ribs.vintagedelight.block.ModBlocks;
 import net.ribs.vintagedelight.block.entity.ModBlockEntities;
 import net.ribs.vintagedelight.block.entity.renderer.FermentingJarBlockEntityRenderer;
+import net.ribs.vintagedelight.block.entity.renderer.MixedMasonJarBlockEntityRenderer;
 import net.ribs.vintagedelight.screen.FermentingJarScreen;
 import net.ribs.vintagedelight.screen.ModMenuTypes;
 
@@ -42,5 +43,6 @@ public class ClientSetup {
     @SubscribeEvent
     public static void registerBER(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.FERMENTING_JAR_BE.get(), FermentingJarBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.MIXED_MASON_JARS_BE.get(), MixedMasonJarBlockEntityRenderer::new);
     }
 }

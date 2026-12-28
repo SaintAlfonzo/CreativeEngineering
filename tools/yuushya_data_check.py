@@ -8,7 +8,9 @@ Upstream's 1.20.1 jar shipped 1.21 data (singular `recipe/` and `loot_table/` fo
 - pack.mcmeta pack_format 9
 - data/<ns>/ has no 1.21 singular folders; recipes in recipes/, loot in loot_tables/
 - every recipe parses, has a known type, result in the 1.19.2 form (crafting {"item": id[, "count"]}; stonecutting
-  "result": id + "count"), no "category", 52 recipes
+  "result": id + "count"), no "category", 54 recipes (52 upstream + the Text Block, mod-integration #111, + cube_0
+  from the stonecutter, DF31)
+- the 32 primitives: each is cut from any of the other 31 (DF31, decor-and-framed-blocks #7), no self-cut
 - every loot table parses, entries name an item
 - every yuushya: id a recipe or loot table names is registered in the source (ItemRegistry / BlockRegistry)
 - every literal lang key in the Java source, every registered item/block name and the enum-built screen keys
@@ -25,8 +27,9 @@ ROOT = Path(__file__).resolve().parent.parent
 PROJ = ROOT / 'development' / 'backportedYuushyaModelling'
 RES = PROJ / 'src' / 'main' / 'resources'
 SRC = PROJ / 'src' / 'main' / 'java'
-EXPECTED_RECIPES = 52
-VANILLA_KEYS = {'narrator.select', 'options.generic_value', 'options.percent_value'}
+EXPECTED_RECIPES = 54
+PRIMITIVES = 32
+VANILLA_KEYS = {'narration.edit_box', 'narrator.select', 'options.generic_value', 'options.percent_value'}
 
 errors = []
 
@@ -76,6 +79,7 @@ def walk_items(node, where, ids):
 
 def check_data(ids):
 	n = 0
+	cuts = {}
 	for ns in sorted((RES / 'data').iterdir()):
 		for bad in ('recipe', 'loot_table', 'advancement', 'tags/item', 'tags/block'):
 			if (ns / bad).exists():
@@ -94,6 +98,9 @@ def check_data(ids):
 				if not isinstance(r, str) or not isinstance(d.get('count'), int):
 					err(f'{where}: stonecutting result must be a string id plus "count"')
 				item_ref(r, where, ids)
+				ing = d.get('ingredient')
+				ing = ing if isinstance(ing, list) else [ing]
+				cuts[r] = {i.get('item') for i in ing if isinstance(i, dict)}
 			elif t in ('minecraft:crafting_shaped', 'minecraft:crafting_shapeless'):
 				if not isinstance(r, dict) or 'item' not in r or 'id' in r:
 					err(f'{where}: result must be {{"item": id}} (found {r!r})')
@@ -122,7 +129,12 @@ def check_data(ids):
 			walk_items(d, where, ids)
 	if n != EXPECTED_RECIPES:
 		err(f'{n} recipes, expected {EXPECTED_RECIPES}')
-	for t in ('showblock', 'itemblock'):
+	if len(cuts) != PRIMITIVES:
+		err(f'{len(cuts)} stonecutting results, expected {PRIMITIVES} primitives')
+	for r, ins in sorted(cuts.items()):
+		if ins != set(cuts) - {r}:
+			err(f'stonecutting {r}: inputs must be the other {PRIMITIVES - 1} primitives (DF31)')
+	for t in ('showblock', 'itemblock', 'textblock'):
 		if not (RES / 'data' / 'yuushya' / 'loot_tables' / 'blocks' / f'{t}.json').is_file():
 			err(f'loot_tables/blocks/{t}.json missing')
 
@@ -133,7 +145,7 @@ def check_lang(ids):
 	for k in sorted(set(re.findall(r'translatable\(\s*"([A-Za-z0-9_.]+)"', text))):
 		if k not in lang and k not in VANILLA_KEYS and not k.endswith('.'):
 			err(f'lang key {k} used in code, missing from en_us')
-	blocks = {'showblock', 'itemblock'}
+	blocks = {'showblock', 'itemblock', 'textblock'}
 	for i in ids:
 		k = ('block.yuushya.' if i in blocks else 'item.yuushya.') + i
 		if k not in lang:
@@ -144,7 +156,8 @@ def check_lang(ids):
 			err(f'en_us {k}: no registered {m.group(1)} (bug B4 kind)')
 	# enum-built keys: Mode("x") -> gui.<screen>.mode.x, BlockShape -> gui.showBlockScreen.shape.<name>
 	for screen, f in (('showBlockScreen', 'gui/showblock/ShowBlockScreen.java'),
-					  ('itemBlockScreen', 'gui/itemblock/ItemBlockScreen.java')):
+					  ('itemBlockScreen', 'gui/itemblock/ItemBlockScreen.java'),
+					  ('showBlockScreen', 'gui/textblock/TextBlockScreen.java')):
 		p = SRC / 'com' / 'yuushya' / 'modelling' / f
 		body = p.read_text(encoding='utf-8').split('enum Mode', 1)
 		if len(body) == 2:

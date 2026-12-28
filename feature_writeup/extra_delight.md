@@ -37,14 +37,6 @@ text in those rows is kept for history and marked "(rev 2026-11-09)" where it no
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=a9b206a6118a -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `largecontent/mod-additions #11` | Testing | none | Examine Extra Delight in full |
-<!-- generated:status_index end open_work -->
-
 | Part | Where | Status |
 |---|---|---|
 | Inventory: 1490 named ids (668 item, 822 block lang keys; 1441 item models), 35 fluids, 3 effects, 0 potions, 0 entities, 1 dimension + biome + 23 structures, 7 fruit / spice trees, 2 woods, 10 crops + 11 wild crops, about 2470 recipe files, 21 chest GLMs, 2160 advancements | 1 | read from the jar |
@@ -674,7 +666,7 @@ Nothing here is built. D4 says drop; this section is so you can decide with the 
 
 Pack facts that matter for D4: the pack's corn is Corn Delight's, which has no `DENSE` state; with ED corn dropped (D4) nothing
 triggers the portal. Keeping the dimension therefore needs either ED's corn crop kept for this purpose only or a hook on Corn
-Delight's corn. The real-date check also clashes with Creative Calendar's reserved time and season handling, and
+Delight's corn. The real-date check also clashes with Creative Atmosphere's reserved time and season handling, and
 `allYearSpooky` is the only way around the date; the portal would be live every autumn in normal play (B7).
 H&H's Corn Maze structure (stage 2) is a separate maze with no dimension change.
 

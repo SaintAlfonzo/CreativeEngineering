@@ -1,0 +1,268 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1226 (2026-12-27): older client rows near the 1.4.0 setup follow-up, copied from their batches.
+
+@@section 1
+@@title r1226 client: older tooltip, kettle and merge rows
+@@family client/tooltips/food
+@@feature food
+@@phase client
+@@date 2026-12-26
+@@reviewed 2026-12-26
+@@jars creativecommon creativedelight creativebrewing creativeatmosphere creativecompat solraspberrypie creativedevtools
+
+## CQ-RPI-127 | Food rows by value: no hunger shows neither row, hunger without saturation shows shanks only
+@group client
+@client true
+@feature raspberry_pie
+@family client/tooltips/food
+@commands JEI search and hover of Black Tea (0 / 0), Dread Nog (4 / 0) and Rabbit Stew (both)
+@pass Black Tea has no shank and no saturation icon and no saturation word; Dread Nog has two shanks (4 hunger) and nothing for saturation; Rabbit Stew has shanks and saturation icons
+@fails FoodRow / FoodTooltips.gather, AppleSkinTooltipMixin, AppleSkinTooltipRendererMixin (Raspberry Pie)
+@from alcohol/brewin-port #4
+@jars solraspberrypie
+@sources feature_writeup/raspberry_pie.md
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do [{"screen": "inventory"}, {"wait": 10}]
+do {"jei_search": "&farmersrespite black tea", "expect": "farmersrespite:black_tea"}
+do {"wait": 20}
+shot no_hunger hover=jei:farmersrespite:black_tea
+do {"jei_search": "dread nog", "expect": "brewinandchewin:dread_nog"}
+do {"wait": 20}
+shot shanks_only hover=jei:brewinandchewin:dread_nog
+do {"jei_search": "rabbit stew", "expect": "minecraft:rabbit_stew"}
+do {"wait": 20}
+shot both_rows hover=jei:minecraft:rabbit_stew
+look no_hunger: no food icons at all; shanks_only: two shanks, no saturation icon, no "x0"; both_rows: shanks then saturation icons
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-RPI-128 | The food diversity table of 2026-12-27 is in the game (S31)
+@group client
+@client true
+@feature raspberry_pie
+@family client/tooltips/food
+@commands tooltip of a cookie, a Soul Sprout, an Apple Scone and a Blue Lemonade
+@pass Diversity 1.03 (was 2.21), 0.87 (was 0.45), 2.1 (new) and "does not contribute to food diversity"
+@fails tools/food_diversity.py output not in the Creative Delight jar
+@from S31
+@jars creativedelight
+@sources feature_writeup/raspberry_pie.md
+do {"tooltip_text": "minecraft:cookie", "expect": "Diversity: 1.03"}
+do {"tooltip_text": "cold_sweat:soul_sprout", "expect": "Diversity: 0.8"}
+do {"tooltip_text": "creativedelight:apple_scone", "expect": "Diversity: 2.1"}
+do {"tooltip_text": "creativedelight:blue_lemonade", "expect": "does not contribute to food diversity"}
+
+## CQ-AL-01 | heat, cold, keg, cask and crate tooltip lines; coaster tag line; Quark "Intoxicating Drink"
+@feature alcohol
+@family client/tooltips/food
+@group client
+@commands tooltip_text reads of furnace, brazier, blaze burner, campfire, snow block, ice, permafrost (Immersive Weathering; quark:permafrost is the Froststone stone, not cold, tooltips #24), keg (empty and with beer), Heating Cask, Ice Crate, beer, vodka, Bellini, Bottle of Wodka, Aegis Wine, rotten flesh, Hamburger, Hot Cocoa, Green Tea, stone
+@pass AL-77: heat blocks "Heats the surrounding environment" then "Useful for keg brewing and wine casking"; cold blocks "Cools ..." and the same line; keg "Sensitive to hot and cold blocks in the environment". AL-51: cask and crate show the keg source line (cask also stove and steam lines: LOOK at the read). AL-64 (tooltip half): keg shows "Pipes can only drain it while it isn't fermenting". AL-50 (item half): a keg item holding beer lists Tipsy and Intoxication like the beer tankard. AL-88: beer, vodka, Bellini, Wodka, Aegis Wine say "Intoxicating Drink", rotten flesh "Disgusting Snack"; effect lines read "Intoxication (m:ss)"; the wine lists its own effect, then Intoxication and Nausea. AL-93 / AL-52 (tooltip half): "Placeable on a coaster" on beer, Hot Cocoa and Aegis Wine, not on the Hamburger and Green Tea (Display Delight models only, brewin-port #9), not on stone
+@fails heat/cold lines: `BnCClientForgeEvents.onItemTooltip` or the `#brewinandchewin:heat_sources` / `freeze_sources` tags; Quark word: `IntoxicatingDrinkTooltip` (Creative Brewing) or `[alcohol] quarkLine`; coaster line: `placeable_tags.js` tag fill; keg effect lines: `KegItem.appendHoverText` / `BoozeItem.addFluidEffectLines`
+@reviewed 2026-12-26
+@from AL-77 AL-51 AL-64 AL-50 AL-88 AL-93 AL-52
+do {"tooltip_text": "minecraft:furnace", "expect": "Heats the surrounding environment"}
+do {"tooltip_text": "minecraft:furnace", "expect": "Useful for keg brewing and wine casking"}
+do {"tooltip_text": "decorative_blocks:brazier", "expect": "Heats the surrounding environment"}
+do {"tooltip_text": "create:blaze_burner", "expect": "Heats the surrounding environment"}
+do {"tooltip_text": "minecraft:campfire", "expect": "Heats the surrounding environment"}
+do {"tooltip_text": "minecraft:snow_block", "expect": "Cools the surrounding environment"}
+do {"tooltip_text": "minecraft:ice", "expect": "Cools the surrounding environment"}
+do {"tooltip_text": "immersive_weathering:permafrost", "expect": "Cools the surrounding environment"}
+do {"tooltip_text": "immersive_weathering:permafrost", "expect": "Useful for keg brewing and wine casking"}
+do {"tooltip_text": "brewinandchewin:keg", "expect": "Sensitive to hot and cold blocks in the environment"}
+do {"tooltip_text": "brewinandchewin:keg", "expect": "Pipes can only drain it while it isn't fermenting"}
+do {"tooltip_text": "brewinandchewin:keg", "nbt": "{BlockEntityTag:{FluidTank:{FluidName:\"brewinandchewin:beer\",Amount:1000}}}", "expect": "Tipsy"}
+do {"tooltip_text": "brewinandchewin:keg", "nbt": "{BlockEntityTag:{FluidTank:{FluidName:\"brewinandchewin:beer\",Amount:1000}}}", "expect": "Intoxication"}
+do {"tooltip_text": "brewinandchewin:beer", "expect": "Tipsy"}
+do {"tooltip_text": "brewinandchewin:heating_cask"}
+do {"tooltip_text": "brewinandchewin:ice_crate"}
+do {"tooltip_text": "brewinandchewin:beer", "expect": "Intoxicating Drink", "reject": "Disgusting Snack"}
+do {"tooltip_text": "brewinandchewin:beer", "expect": "Intoxication \\(\\d+:\\d\\d\\)"}
+do {"tooltip_text": "brewinandchewin:vodka", "expect": "Intoxicating Drink"}
+do {"tooltip_text": "fruitsdelight:bellini_cocktail", "expect": "Intoxicating Drink"}
+do {"tooltip_text": "tmted:bottle_of_wodka", "expect": "Intoxicating Drink"}
+do {"tooltip_text": "vinery:aegis_wine", "expect": "Intoxicating Drink"}
+do {"tooltip_text": "vinery:aegis_wine", "expect": "Nausea"}
+do {"tooltip_text": "minecraft:rotten_flesh", "expect": "Disgusting Snack"}
+do {"tooltip_text": "farmersdelight:hamburger", "reject": "Placeable on a coaster"}
+do {"tooltip_text": "brewinandchewin:beer", "expect": "Placeable on a coaster"}
+do {"tooltip_text": "farmersdelight:hot_cocoa", "expect": "Placeable on a coaster"}
+do {"tooltip_text": "vinery:aegis_wine", "expect": "Placeable on a coaster"}
+do {"tooltip_text": "farmersrespite:green_tea", "reject": "Placeable on a coaster"}
+do {"tooltip_text": "minecraft:stone", "reject": "Placeable on a coaster"}
+look AL-51: Heating Cask READ lines carry the keg source line plus the stove and steam lines; Ice Crate the keg source line. AL-50: the keg-with-beer Tipsy / Intoxication durations equal the beer tankard's. AL-88: the Aegis Wine lines run its own effect, then Intoxication, then Nausea.
+
+## CSW-42b | Food tooltips: blazing chili shows "Spicy food"; warming and cooling food lines; JEI pages
+@feature cold_sweat
+@family client/world/gameplay
+@group client
+@commands tooltip text of farmersrespite:blazing_chili and of the first items of the warm and cold food tags (shot of a JEI search)
+@pass blazing chili "Spicy food"; LOOK: a stew "Warming food", ice cream "Cooling food", the Warmed / Chilled / Spicy effects with JEED text after eating (owner)
+@fails kubejs/assets/creativeatmosphere/kubejs/clothing_tooltips.js food lines, tags creativeatmosphere:food/*
+@from CSW-42
+do {"tooltip_text": "farmersrespite:blazing_chili", "expect": "Spicy food"}
+do {"tooltip_text": "minecraft:mushroom_stew", "allow_fail": true}
+do {"tooltip_text": "minecraft:beetroot_soup", "allow_fail": true}
+look CSW-42b: the READ lines of the stews show "Warming food" when they are in #creativeatmosphere:food/warm (cdevtest tag in CSW-42 lists the tag)
+
+## CQ-RSP-02 | Kettle: fill and empty boxes, right-click fluids, GUI bar, item and WTHIT tank lines, JEI page
+@family client/jei/food
+@feature farmers_respite
+@group client
+@commands place a kettle on a heat source; open it; pour 4 Black Tea in; glass bottles in the empty box; shift-click; right-click with water bottle, glass bottle, empty bucket; hover the bar; break and place back; WTHIT; JEI Kettle page
+@pass RSP-04: teas pour in one by one, 4 empties in the empty box, glass bottles flip the direction and fill from the tank, shift-click a tea goes to the fill box, stone refused; RSP-08: water bottle +1, glass bottle takes one, empty bucket takes a full tank; RSP-09: four steps in the fluid's color, tooltip "Black Tea: 2 / 4" and mB; RSP-10: item tooltip "Tank: Water, 3 / 4", placed back level 3; RSP-11: WTHIT "Tank: Black Tea 2 / 4"; RSP-12: the JEI page shows the base fluid, Rustic coffees and five Fruits Delight teas listed
+@fails the pack's kettle tank (Farmer's Respite mixins in creativeDelight), the WTHIT provider
+@sources feature_writeup/farmers_respite.md
+@code development/creativeDelight/src/main
+@from RSP-04 RSP-08 RSP-09 RSP-10 RSP-11 RSP-12
+do {"macro": "clean_shot"}
+do {"look": {"from": "12100 103 12132", "at": "12100 101 12136"}}
+do {"wait": "chunks"}
+> forceload add 12096 12128 12111 12143
+> fill 12096 100 12128 12111 100 12143 minecraft:stone
+> fill 12096 101 12128 12111 106 12143 minecraft:air
+> setblock 12100 101 12134 minecraft:campfire[lit=true]
+> setblock 12100 102 12134 farmersrespite:kettle
+> item replace entity @s hotbar.0 with minecraft:potion{Potion:"minecraft:water"} 1
+> item replace entity @s hotbar.2 with minecraft:potion{Potion:"minecraft:water"} 1
+> item replace entity @s hotbar.3 with minecraft:potion{Potion:"minecraft:water"} 1
+> item replace entity @s hotbar.1 with minecraft:glass_bottle 2
+do {"slot": 0}
+do {"look": {"from": "12100 104 12132", "at": "12100 101.8 12134"}}
+do [{"use": "block"}, {"wait": 10}, {"slot": 2}, {"use": "block"}, {"wait": 10}, {"slot": 3}, {"use": "block"}, {"wait": 10}]
+> cdevtest tank 12100 102 12134
+do {"slot": 1}
+do {"use": "block"}
+do {"wait": 10}
+> cdevtest tank 12100 102 12134
+shot kettle_wthit
+do {"slot": 8}
+do {"use": "block"}
+do {"wait": 10}
+do {"screen_info": true}
+do {"hover": {"anchor": "gui", "x": 35, "y": 32}}
+do {"wait": 5}
+shot kettle_gui_bar
+do {"screen": "close"}
+> cdevtest break 12100 102 12134 keep
+do {"tooltip_text": "farmersrespite:kettle"}
+do {"screen": "jei_uses:farmersrespite:kettle"}
+shot kettle_jei
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look tank after 3 water bottles reads 3 / 4 steps of water (mB), after the glass bottle one less; WTHIT tank line in kettle_wthit; the bar tooltip in kettle_gui_bar ; the kettle item tooltip "Tank: Water, 2 / 4" style line (break kept the tank); kettle_jei lists Rustic coffees and Fruits Delight teas. Black Tea pours, empty box flip, empty bucket (RSP-04, RSP-08 rest) by hand
+
+## CQ-FO-73 | Fats: Blubber and Whale Oil names, animal fat and seed oil to cooking oil in JEI (dishes/ingredients #10)
+@feature botany_pots comfort_nourishment composting food_families raspberry_pie roll_delight tooltips
+@family client/jei/farming
+@from batches/r1208/client_tail.qb
+@group client
+@client true
+@commands tooltips of creativedelight:blubber, creativedelight:whale_oil, delightful:animal_fat; JEI recipes of rusticdelight:cooking_oil and uses of creativedelight:blubber, shots
+@pass names Blubber, Whale Oil, Animal Fat; LOOK: cooking oil from animal fat and from seeds; blubber on the knife gives 2 animal fat
+@fails CD fats rows (wave D): blubber, whale oil, [fats] switches
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "creativedelight:blubber", "expect": " 0: .*Blubber$"}
+do {"tooltip_text": "creativedelight:whale_oil", "expect": " 0: .*Whale Oil$"}
+do {"tooltip_text": "delightful:animal_fat", "expect": " 0: .*Animal Fat$"}
+do {"screen": "jei_recipes:rusticdelight:cooking_oil"}
+do {"wait": 20}
+shot cooking_oil
+do {"screen": "close"}
+do {"screen": "jei_uses:creativedelight:blubber"}
+do {"wait": 20}
+shot blubber_uses
+do {"screen": "close"}
+do {"macro": "clean_shot_end"}
+look dishes/ingredients #10 log: cooking_oil lists animal fat -> cooking oil and seed -> cooking oil; blubber_uses shows a knife cut to 2 animal fat and soap
+
+## CQ-MG-60 | Merged cakes, quiche, jams and pickles: the recipe pages show one recipe set each
+@feature food
+@family client/jei/food
+@group client
+@client true
+@commands JEI recipe or use page of each item; its tab list
+@pass Chocolate Cake has Baking, crafting and Spout tabs; Quiche a Baking tab; Cherry Jam a Cooking Pot page; LOOK: the jam takes 4 cherries, 1 sugar and a lemon slice; kimchi and vinegar show Pickling Jar recipes (TODO baking/baked-goods #5, merges/dishes #8, dishes/jams #2, merges/dishes #9, dishes/pickles-and-ferments #11)
+@fails the JEI category plugin or the recipe itself missing on the client; a tab that must not be there: a mod recipe the pack should have removed
+@from item_merges.md MG-09, vintage_delight.md VTD-83 VTD-86
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "close"}
+do [{"screen": "jei_recipes:createaddition:chocolate_cake"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*creativedelight:baking(,|$))(?=.*minecraft:crafting(,|$))(?=.*create:spout_filling(,|$))"}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:createaddition:chocolate_cake"}, {"wait": 15}, {"screen_info": true, "expect": "RecipesGui"}]
+shot chocolate_cake hide=hand,crosshair
+do {"screen": "close"}
+do [{"screen": "jei_recipes:brewinandchewin:quiche"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*creativedelight:baking(,|$))"}]
+do {"screen": "close"}
+do [{"screen": "jei_recipes:brewinandchewin:quiche"}, {"wait": 5}, {"jei_tab": "creativedelight:baking"}, {"wait": 15}]
+shot quiche hide=hand,crosshair
+do {"screen": "close"}
+do [{"screen": "jei_recipes:vintagedelight:cherry_jam_jar"}, {"wait": 5}, {"jei_tab": true, "expect": " tabs (?=.*farmersdelight:cooking(,|$))"}]
+do {"jei_tab": "farmersdelight:cooking"}
+do {"wait": 10}
+shot cherry_jam_pot hide=hand,crosshair
+do {"screen": "close"}
+do [{"screen": "jei_recipes:vintagedelight:kimchi"}, {"wait": 5}, {"jei_tab": "vintagedelight:fermenting"}, {"wait": 15}]
+shot kimchi hide=hand,crosshair
+do {"screen": "close"}
+do [{"screen": "jei_recipes:vintagedelight:vinegar_jar"}, {"wait": 5}, {"jei_tab": "vintagedelight:fermenting"}, {"wait": 15}]
+shot vinegar hide=hand,crosshair
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+look cherry_jam_pot: 4 cherries, 1 sugar, 1 lemon slice, a mason jar; quiche: pie tin with crust, cheese wedge, milk; kimchi: Pickling Jar with 4 cabbage leaves and salt; vinegar: jam or apple mash, no bottle recipe
+
+## CQ-MG-58 | Merged items list one survivor: tentacles, kimchi, salts, cantaloupe, azalea flowers, Farmer's Respite coffee, Caesar Salad
+@feature food
+@family client/jei/food
+@group client
+@client true
+@commands JEI searches by name, then the name line of each item's tooltip
+@pass no tentacle item of Miner's, Ocean's or Oceanic Delight; one Kimchi plus its can; no Salt Bucket; one cantaloupe slice and popsicle and no Hamimelon; Immersive Weathering's Azalea Flowers only; Rustic's coffee only; the salad reads Caesar Salad (veggies_delight.md VD-40) (TODO creativedelight/members #24, merges/dishes #9, food/seasoning #6, merges/fruit #1, flowers #5, food/drinks #3, creativedelight/members #11, merges/dishes #6)
+@fails a pack rename or removal not applied: CD `kubejs/assets/creativedelight/kubejs/<mod>/names.js`, `removedItems` (JEI hiding), CD `data/creativedelight/swaps/merges_*.json`; two ids with one name: the merge purge
+@from item_merges.md MG-23 MG-29 MG-39 MG-50, veggies_delight.md VD-40
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"jei_search": "tentacle", "reject": "[ ,](miners_delight:\\S*|oceansdelight:\\S*|oceanic_delight:\\S*)(,|$)"}
+do {"jei_search": "kimchi", "expect": " n 2 first (?=.*vintagedelight:kimchi(,|$))(?=.*creativedelight:canned_kimchi(,|$))"}
+do {"jei_search": "salt bucket", "expect": " n 0 first"}
+do {"jei_search": "salt layer", "expect": "(?=.*[ ,]vintagedelight:salt(,|$))"}
+do {"jei_search": "hamimelon", "expect": " n 0 first"}
+do [{"jei_search": "cantaloupe", "expect": "[ ,]fruitsdelight:hamimelon(,|$)"}, {"tooltip_text": "fruitsdelight:hamimelon", "expect": " 0: *(§.)*Cantaloupe *$"}]
+do [{"jei_search": "mini cantaloupe", "expect": "[ ,]delightful:cantaloupe(,|$)"}, {"tooltip_text": "delightful:cantaloupe", "expect": " 0: *(§.)*Mini Cantaloupe *$"}]
+do {"jei_search": "cantaloupe popsicle", "expect": " n 2 first delightful:cantaloupe_popsicle,displaydelight:df_plated_cantaloupe_popsicle$"}
+do {"jei_search": "cantaloupe slice", "expect": " n 1 first delightful:cantaloupe_slice$"}
+do {"jei_search": "azalea flowers", "expect": "(?=.*[ ,]immersive_weathering:azalea_flowers(,|$))"}
+do {"jei_search": "azalea flowers", "reject": "[ ,](twigs:azalea_flowers)(,|$)"}
+do {"jei_search": "coffee beans", "reject": "[ ,](farmersrespite:\\S*)(,|$)"}
+do {"jei_search": "coffee beans", "expect": "(?=.*[ ,]rusticdelight:coffee_beans(,|$))"}
+do [{"jei_search": "caesar salad", "expect": "[ ,]veggiesdelight:cesar_salad(,|$)"}, {"tooltip_text": "veggiesdelight:cesar_salad", "expect": " 0: *(§.)*Caesar Salad *$"}]
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## CQ-FO-77 | Whale Oil Lamp shows its oil; glycerol no longer reads as a sweetener
+@feature food
+@family client/tooltips/food
+@group client
+@client true
+@commands tooltip text of the named items
+@pass a new lamp reads "Oil: 1000 / 1000 mB"; no sweet or sugar line on Glycerol (TODO dairy-fats-and-batter #3, dishes/ingredients #29)
+@fails the tooltip script or handler for that item: CD `kubejs/assets/creativedelight/kubejs/<mod>/client.js`, `kubejs/client_scripts/tooltips.js`, the Java tooltip named in the TODO row
+@from CQ-FO-64 (user_checks.md)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "creativedelight:whale_oil_lamp", "expect": " 0: *Whale Oil Lamp *$"}
+do {"tooltip_text": "creativedelight:whale_oil_lamp", "expect": "Oil: 1000 / 1000 mB"}
+do {"tooltip_text": "pneumaticcraft:glycerol", "reject": "(?i)sweet|sugar"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}

@@ -1,0 +1,272 @@
+[
+ {
+  "id": "SQ-CR-03",
+  "file": "tools/scratch_query/batches/r1205/S3_a_play.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-TN-13",
+  "file": "tools/scratch_query/batches/r1205/S4_tnt.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-CMP-80",
+  "file": "tools/scratch_query/batches/r1224/p2_entities.qb",
+  "section": 3,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "LGM-25",
+  "file": "tools/scratch_query/batches/r1224/p2_worldgen.qb",
+  "section": 2,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-FBB-18b",
+  "file": "tools/scratch_query/batches/r1212fbb/server.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-TN-14",
+  "file": "tools/scratch_query/batches/r1224/p2_entities.qb",
+  "section": 2,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-TN-41",
+  "file": "tools/scratch_query/batches/r1224/p2_entities.qb",
+  "section": 2,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-W2E-10",
+  "file": "tools/scratch_query/batches/r1224/p2_entities.qb",
+  "section": 2,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-DY-03",
+  "file": "tools/scratch_query/batches/r1205/S3_b_play.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-EN-26",
+  "file": "tools/scratch_query/batches/r1205/S3_b_play.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-EN-27",
+  "file": "tools/scratch_query/batches/r1205/S3_b_play.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-GR-53",
+  "file": "tools/scratch_query/batches/r1224/p2_entities.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-CSW-249",
+  "file": "tools/scratch_query/batches/r1224/p2_entities.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-CMP-79",
+  "file": "tools/scratch_query/batches/r1224/p2_entities.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-CS-10",
+  "file": "tools/scratch_query/batches/r1224/p2_entities.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-RPI-112",
+  "file": "tools/scratch_query/batches/r1224/p2_entities.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "CSW-107",
+  "file": "tools/scratch_query/batches/r1224/p2_entities.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "CSW-103",
+  "file": "tools/scratch_query/batches/r1224/p2_entities.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-OB-09",
+  "file": "tools/scratch_query/batches/r1224/p2_entities.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-META31-01",
+  "file": "tools/scratch_query/batches/r1201d/rows/META31.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-META31-09",
+  "file": "tools/scratch_query/batches/r1201d/rows/META31.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-WC-07",
+  "file": "tools/scratch_query/batches/r1224/p2_worldgen.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "ST-199",
+  "file": "tools/scratch_query/batches/r1224/p2_worldgen.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "ST-234",
+  "file": "tools/scratch_query/batches/r1224/p2_worldgen.qb",
+  "section": 1,
+  "phase": "worldgen",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-LO-45",
+  "file": "tools/scratch_query/batches/r1205/S3_b_locate.qb",
+  "section": 2,
+  "phase": "long",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-LO-46",
+  "file": "tools/scratch_query/batches/r1205/S3_b_locate.qb",
+  "section": 3,
+  "phase": "long",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-16",
+  "file": "tools/scratch_query/batches/r1224/s_efb16.qb",
+  "section": 1,
+  "phase": "long",
+  "state": "open",
+  "why": "r1224",
+  "tier": "T2",
+  "client": false
+ }
+]

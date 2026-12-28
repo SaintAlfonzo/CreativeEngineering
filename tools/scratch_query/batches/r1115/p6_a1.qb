@@ -10,6 +10,7 @@
 pace 1
 
 ## P6-setup | gamerules, forceloads, probe check (not a test row)
+@family server/setup
 bootexpect Done \(
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
@@ -26,6 +27,8 @@ waitlog \[zc4\] done 20
 reject \[zc4\] cmd \w+ missing
 
 ## SQ-SY-14 | boot lines: Fortune strip on 70+ tables, 36 crops, nether soils, no "no base", PickSoilYieldMixin applied
+@family server/load/farming
+@feature crop_yields
 bootexpect \[soil-yield\] Fortune stripped: \d+ terms on ([7-9]\d|\d{3,}) crop tables
 bootexpect \[soil-yield\] 36 crops \(.*sweet_berry.*\)
 bootexpect \[soil-yield\] 36 crops \(.*lemon.*\)
@@ -40,6 +43,8 @@ shell grep -ic "PickSoilYield" logs/latest.log; grep -i "mixin" logs/latest.log 
 look shell lines: soils list and crop list as the pass text
 
 ## SQ-SY-ids | id lookups for p6_a2.qb (not a queue row)
+@family server/setup
+@feature crop_yields
 > zq blocks sweet_potato
 > zq blocks lemon_tree
 > zq blocks propelplant
@@ -58,6 +63,8 @@ waitlog \[zq\] done 20
 look ids for p6_a2.qb
 
 ## SQ-SPD-08b | Nether pouch of wart x10 at roof y 129 and at y 61: 10 wart each, pouch emptied and kept; Nether bundle plants 1 on the centre; overworld control 10
+@family server/nether/blocks
+@feature crops
 > execute in minecraft:the_nether run fill 705 128 495 715 131 505 minecraft:air
 > execute in minecraft:the_nether run fill 709 128 498 713 128 502 minecraft:soul_sand
 > execute in minecraft:the_nether run setblock 710 129 500 minecraft:dispenser[facing=east]
@@ -98,6 +105,8 @@ reject Exception
 look the three pouch Items lines: quark:seed_pouch in Slot 0 with no storedItem / itemCount; bundle Items Count 2b
 
 ## SQ-BBQW-02t | stick on each slot of a warped basin holding one beef: CONSUME, stick kept, no stick block, basin 1 beef
+@family server/player/food
+@feature barbeques_delight
 > fill 296 -60 356 316 -56 376 minecraft:air
 > pbot spawn c6b 303.5 -60 366.5 minecraft:overworld survival
 sleep 3
@@ -119,6 +128,8 @@ reject \[zc2\] useat c6b main PASS
 look basin inv 0:1 minecraft:beef only; state above the basin air
 
 ## SQ-BBQW-02 | skewering on a warped basin still works (2 beef, stick, cabbage in the off hand)
+@family server/player/food
+@feature barbeques_delight
 > clear c6b
 > setblock 302 -60 370 barbequesdelight:warped_basin[facing=north]{Items:{Items:[{Slot:0,id:"minecraft:beef",Count:2b}]}}
 > zc2 inv 302 -60 370
@@ -134,6 +145,8 @@ expect \[zp\] inv c6b: .*barbequesdelight:raw_beef_skewer
 > pbot remove c6b
 
 ## SQ-SLK-01c | cow at 18 blocks: reaches the salt and licks it within 1600 ticks (interval 200, stage chance 1.0)
+@family server/entities/food
+@feature salt
 > forceload add 21890 3994 21950 4006
 sleep 3
 > kill @e[type=!player,x=21890,y=-62,z=3994,dx=60,dy=8,dz=12]

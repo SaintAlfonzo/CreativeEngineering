@@ -54,20 +54,33 @@ public class CreativeDevtools {
 		BlockStateSyncDebug.register();
 		LevelRandomProbe.register();
 
-		// /cdevbench passthrough: Creative Compat's pass-through micro benchmark (plan_passthrough.md 7.1)
 		if (ModList.get().isLoaded("creativecompat")) {
-			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.perf.PassBenchCommand::onRegisterCommands);
 			// /cdevreload compat (server) and /cdevreloadclient compat (client): CompatConfigReload (plan_post_scratch_1115b.md E2)
 			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.compat.CompatReloadCommand::onRegisterCommands);
 			if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {
 				MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.compat.CompatReloadClient::onRegisterClientCommands);
 			}
 		}
+		// /cdevbench passthrough: Creative Atmosphere's pass-through micro benchmark (plan_passthrough.md 7.1); /cdevreload
+		// elements and /cdevreloadclient elements: AtmosphereConfigReload (creative-split #1)
+		if (ModList.get().isLoaded("creativeatmosphere")) {
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.perf.PassBenchCommand::onRegisterCommands);
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.perf.LootPilesCommand::onRegisterCommands);
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.compat.ElementsReloadCommand::onRegisterCommands);
+			if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {
+				MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.compat.ElementsReloadClient::onRegisterClientCommands);
+			}
+		}
 
 		if (ModList.get().isLoaded("immersiveengineering")) MinecraftForge.EVENT_BUS.register(IeRecyclingDiagnostics.class);
 
+		// Oxidized Test world type (generators-and-tests #66): every Creative Oxidation target in every stage and state
+		if (ModList.get().isLoaded("creativeoxidation"))
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedevtools.oxidizedtest.OxidizedTestWorld.class);
+
 		// /cdevtest: the scratch-test probe verbs in Java, tick warp and random ticks (creative_devtools.md, /cdevtest)
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.test.TestCommand::onRegisterCommands);
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.plots.PlotCommand::onRegisterCommands);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedevtools.test.TestTicks::onServerTick);
 
 		List<String> missing = MEMBERS.stream().filter(id -> !ModList.get().isLoaded(id)).toList();

@@ -24,17 +24,16 @@ ServerEvents.recipes(e => {
 		//Swap flour to dough
 		R.remove({ id: 'pneumaticcraft:sourdough' }, e)
 		R.shapeless(Item.of(i.sourdough, 1), [i.yeast_culture_bucket, i.dough, i.dough, i.dough, i.dough, i.dough, i.dough, i.dough, i.dough], e)
-		// Make smoking
+		// Furnace, smoker and campfire, as every dough (breads-and-dough #3; was the smoker only)
 		R.remove({ id: 'pneumaticcraft:sourdough_bread' }, e)
-		R.smoking(i.sourdough_bread, i.sourdough, e)
+		global.CD.food(e).breadCook(i.sourdough, i.sourdough_bread)
 		// Oven: sourdough has its own bread, so it bakes into that and not plain bread (farmersdelight/recipes.js "Bread from
 		// dough"; TODO baking/baked-goods #31), 1 / 3 / 6 on a baking sheet
 		;[1, 3, 6].forEach(k => {
 			R.ceBaking([k > 1 ? { id: i.sourdough, count: k } : i.sourdough], Item.of(i.sourdough_bread, k), e, 'sourdough_bread_' + k,
 				{ exp: 0.1, time: 200, tool: i.t_bakeware_baking_sheet })
 		})
-		// slice to 3 bread
-		R.fdCutting(i.sourdough_bread, i.any_knife, Item.of(i.bread, 3), e)
+		// The knife cuts it into 4 bread slices like every loaf (creativedelight/bread_recipes.js), so no cut into plain bread
 		// Mixing
 		if (Platform.isLoaded('create')) {
 			R.createMixing(Item.of(i.sourdough, 8), [Fluid.of(f.yeast_culture, 500), i.dough, i.dough, i.dough, i.dough, i.dough, i.dough, i.dough, i.dough], e, undefined, 'heated')
@@ -61,7 +60,7 @@ ServerEvents.recipes(e => {
 		if (global.CD.on('veggiesdelight')) {
 			R.remove({ id: 'veggiesdelight:cooking/fish_and_chips' }, e)
 			R.remove({ id: 'veggiesdelight:compat/moredelight/cooking/fish_and_chips' }, e)
-			R.fdCooking([i.t_cooking_oil, i.t_food_raw_fish, i.t_sliced_potato, i.t_sliced_potato], i.fish_and_chips, e,
+			R.fdCooking([i.t_cooking_oil, i.t_raw_fish_no_roe, i.t_sliced_potato, i.t_sliced_potato], i.fish_and_chips, e,
 				'fish_and_chips', 0.35, 200, i.bowl)
 		}
 	})

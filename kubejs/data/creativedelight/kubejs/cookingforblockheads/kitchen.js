@@ -13,9 +13,10 @@ var CD_RACK_WOODS = {
 	oak: 'slab_oak', spruce: 'slab_spruce', birch: 'slab_birch', jungle: 'slab_jungle', acacia: 'slab_acacia',
 	dark_oak: 'slab_dark_oak', mangrove: 'slab_mangrove', crimson: 'slab_crimson', warped: 'slab_warped',
 	twisted: 'slab_twisted', dreamwood: 'dreamwood_planks_slab', livingwood: 'livingwood_planks_slab',
-	smoked: 'smoked_slab', treated_wood: 'slab_treated_wood_horizontal',
+	treated_wood: 'slab_treated_wood_horizontal',
 	vertical_treated_wood: 'slab_treated_wood_vertical', rubberwood: 'planks_rubberwood', ancient: 'slab_ancient',
-	azalea: 'slab_azalea', bamboo: 'bamboo_planks_slab', driftwood: 'slab_driftwood'
+	azalea: 'slab_azalea', bamboo: 'bamboo_planks_slab', driftwood: 'slab_driftwood',
+	blossom: 'slab_blossom', cherry: 'cherry_slab'
 }
 
 ServerEvents.tags('item', e => {
@@ -62,7 +63,7 @@ ServerEvents.recipes(e => {
 			R.shaped(Item.of(i[w + '_fruit_basket']), ['SPS'], { S: slab, P: i.any_wooden_pressure_plates }, e, w + '_fruit_basket')
 		})
 		// CfB's own Spice Rack, Tool Rack and Fruit Basket are merged into the oak versions (TODO cooking/kitchen #24; CD
-		// startup cookingforblockheads/item_merges.js): their recipes go, so only the 20 wood versions are made
+		// startup cookingforblockheads/item_merges.js): their recipes go, so only the wood versions are made
 		R.remove({ output: i.cfb_fruit_basket }, e)
 		R.remove({ output: i.cfb_spice_rack }, e)
 		R.remove({ output: i.cfb_tool_rack }, e)

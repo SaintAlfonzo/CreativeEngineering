@@ -9,6 +9,8 @@
 pace 1
 
 ## SQ-GLD-16 | old golden stews, cans and the jar fluid gone without warnings; /give fails; other golden foods intact
+@family server/jarsets/food
+@feature golden_food
 bootexpect Done \(
 bootreject (?i)^(?!.*MinecraftServer/\]: unknown item).*(missing|unidentified|unknown).*goldenfood:(enchanted_)?golden_(mushroom_stew|beetroot_soup|rabbit_stew)
 bootreject (?i)^(?!.*MinecraftServer/\]: unknown item).*(missing|unidentified|unknown).*creativedelight:canned_(enchanted_)?golden_(mushroom_stew|beetroot_soup|rabbit_stew)

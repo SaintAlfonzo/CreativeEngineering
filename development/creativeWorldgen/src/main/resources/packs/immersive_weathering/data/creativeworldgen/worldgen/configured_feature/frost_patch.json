@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:multiface_growth",
+	"config": {
+		"block": "immersive_weathering:frost",
+		"search_range": 6,
+		"can_place_on_floor": true,
+		"can_place_on_ceiling": false,
+		"can_place_on_wall": true,
+		"chance_of_spreading": 0.9,
+		"can_be_placed_on": "#creativeworldgen:frost_patch_stone"
+	}
+}

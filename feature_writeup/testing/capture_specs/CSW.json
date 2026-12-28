@@ -1,0 +1,323 @@
+{
+  "group": "CSW",
+  "world": "csw_taiga",
+  "biome": "minecraft:snowy_taiga",
+  "client_config": {},
+  "tests": [
+    {
+      "id": "CSW-98-pillager",
+      "covers": [
+        "CSW-98"
+      ],
+      "title": "Pillager in a snowy taiga with its cold-biome gear (CS-121)",
+      "expect": "The pillager stands on a stone pad in snow, drawn at an isometric angle, wearing the armor listed for it in the CS-121 table (witch gear is worn but not drawn).",
+      "steps": [
+        {
+          "cmd": "fill $X-4 $Y-1 $Z-4 $X+4 $Y-1 $Z+4 minecraft:stone",
+          "allow_fail": true
+        },
+        {
+          "cmd": "fill $X-4 $Y $Z-4 $X+4 $Y+5 $Z+4 minecraft:air",
+          "allow_fail": true
+        },
+        {
+          "cmd": "summon minecraft:pillager $X+0.5 $Y $Z+0.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[-45f,0f]}"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "look": {
+            "from": "$X+3.3 $Y+2.6 $Z+3.3",
+            "at": "$X+0.5 $Y+0.9 $Z+0.5"
+          }
+        },
+        {
+          "wait": "chunks"
+        }
+      ],
+      "capture": [
+        {
+          "name": "",
+          "crop": "center:240x240",
+          "hide": [
+            "chat",
+            "hand",
+            "crosshair",
+            "hotbar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CSW-98-vindicator",
+      "covers": [
+        "CSW-98"
+      ],
+      "title": "Vindicator in a snowy taiga with its cold-biome gear (CS-121)",
+      "expect": "The vindicator stands on a stone pad in snow, drawn at an isometric angle, wearing the armor listed for it in the CS-121 table (witch gear is worn but not drawn).",
+      "steps": [
+        {
+          "cmd": "fill $X-4 $Y-1 $Z-4 $X+4 $Y-1 $Z+4 minecraft:stone",
+          "allow_fail": true
+        },
+        {
+          "cmd": "fill $X-4 $Y $Z-4 $X+4 $Y+5 $Z+4 minecraft:air",
+          "allow_fail": true
+        },
+        {
+          "cmd": "summon minecraft:vindicator $X+0.5 $Y $Z+0.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[-45f,0f]}"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "look": {
+            "from": "$X+3.3 $Y+2.6 $Z+3.3",
+            "at": "$X+0.5 $Y+0.9 $Z+0.5"
+          }
+        },
+        {
+          "wait": "chunks"
+        }
+      ],
+      "capture": [
+        {
+          "name": "",
+          "crop": "center:240x240",
+          "hide": [
+            "chat",
+            "hand",
+            "crosshair",
+            "hotbar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CSW-98-evoker",
+      "covers": [
+        "CSW-98"
+      ],
+      "title": "Evoker in a snowy taiga with its cold-biome gear (CS-121)",
+      "expect": "The evoker stands on a stone pad in snow, drawn at an isometric angle, wearing the armor listed for it in the CS-121 table (witch gear is worn but not drawn).",
+      "steps": [
+        {
+          "cmd": "fill $X-4 $Y-1 $Z-4 $X+4 $Y-1 $Z+4 minecraft:stone",
+          "allow_fail": true
+        },
+        {
+          "cmd": "fill $X-4 $Y $Z-4 $X+4 $Y+5 $Z+4 minecraft:air",
+          "allow_fail": true
+        },
+        {
+          "cmd": "summon minecraft:evoker $X+0.5 $Y $Z+0.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[-45f,0f]}"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "look": {
+            "from": "$X+3.3 $Y+2.6 $Z+3.3",
+            "at": "$X+0.5 $Y+0.9 $Z+0.5"
+          }
+        },
+        {
+          "wait": "chunks"
+        }
+      ],
+      "capture": [
+        {
+          "name": "",
+          "crop": "center:240x240",
+          "hide": [
+            "chat",
+            "hand",
+            "crosshair",
+            "hotbar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CSW-98-illusioner",
+      "covers": [
+        "CSW-98"
+      ],
+      "title": "Illusioner in a snowy taiga with its cold-biome gear (CS-121)",
+      "expect": "The illusioner stands on a stone pad in snow, drawn at an isometric angle, wearing the armor listed for it in the CS-121 table (witch gear is worn but not drawn).",
+      "steps": [
+        {
+          "cmd": "fill $X-4 $Y-1 $Z-4 $X+4 $Y-1 $Z+4 minecraft:stone",
+          "allow_fail": true
+        },
+        {
+          "cmd": "fill $X-4 $Y $Z-4 $X+4 $Y+5 $Z+4 minecraft:air",
+          "allow_fail": true
+        },
+        {
+          "cmd": "summon minecraft:illusioner $X+0.5 $Y $Z+0.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[-45f,0f]}"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "look": {
+            "from": "$X+3.3 $Y+2.6 $Z+3.3",
+            "at": "$X+0.5 $Y+0.9 $Z+0.5"
+          }
+        },
+        {
+          "wait": "chunks"
+        }
+      ],
+      "capture": [
+        {
+          "name": "",
+          "crop": "center:240x240",
+          "hide": [
+            "chat",
+            "hand",
+            "crosshair",
+            "hotbar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CSW-98-witch",
+      "covers": [
+        "CSW-98"
+      ],
+      "title": "Witch in a snowy taiga with its cold-biome gear (CS-121)",
+      "expect": "The witch stands on a stone pad in snow, drawn at an isometric angle, wearing the armor listed for it in the CS-121 table (witch gear is worn but not drawn).",
+      "steps": [
+        {
+          "cmd": "fill $X-4 $Y-1 $Z-4 $X+4 $Y-1 $Z+4 minecraft:stone",
+          "allow_fail": true
+        },
+        {
+          "cmd": "fill $X-4 $Y $Z-4 $X+4 $Y+5 $Z+4 minecraft:air",
+          "allow_fail": true
+        },
+        {
+          "cmd": "summon minecraft:witch $X+0.5 $Y $Z+0.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[-45f,0f]}"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "look": {
+            "from": "$X+3.3 $Y+2.6 $Z+3.3",
+            "at": "$X+0.5 $Y+0.9 $Z+0.5"
+          }
+        },
+        {
+          "wait": "chunks"
+        }
+      ],
+      "capture": [
+        {
+          "name": "",
+          "crop": "center:240x240",
+          "hide": [
+            "chat",
+            "hand",
+            "crosshair",
+            "hotbar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CSW-98-villager",
+      "covers": [
+        "CSW-98"
+      ],
+      "title": "Villager in a snowy taiga with its cold-biome gear (CS-121)",
+      "expect": "The villager stands on a stone pad in snow, drawn at an isometric angle, wearing the armor listed for it in the CS-121 table (witch gear is worn but not drawn).",
+      "steps": [
+        {
+          "cmd": "fill $X-4 $Y-1 $Z-4 $X+4 $Y-1 $Z+4 minecraft:stone",
+          "allow_fail": true
+        },
+        {
+          "cmd": "fill $X-4 $Y $Z-4 $X+4 $Y+5 $Z+4 minecraft:air",
+          "allow_fail": true
+        },
+        {
+          "cmd": "summon minecraft:villager $X+0.5 $Y $Z+0.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[-45f,0f]}"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "look": {
+            "from": "$X+3.3 $Y+2.6 $Z+3.3",
+            "at": "$X+0.5 $Y+0.9 $Z+0.5"
+          }
+        },
+        {
+          "wait": "chunks"
+        }
+      ],
+      "capture": [
+        {
+          "name": "",
+          "crop": "center:240x240",
+          "hide": [
+            "chat",
+            "hand",
+            "crosshair",
+            "hotbar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CSW-98-wandering_trader",
+      "covers": [
+        "CSW-98"
+      ],
+      "title": "Wandering Trader in a snowy taiga with its cold-biome gear (CS-121)",
+      "expect": "The wandering trader stands on a stone pad in snow, drawn at an isometric angle, wearing the armor listed for it in the CS-121 table (witch gear is worn but not drawn).",
+      "steps": [
+        {
+          "cmd": "fill $X-4 $Y-1 $Z-4 $X+4 $Y-1 $Z+4 minecraft:stone",
+          "allow_fail": true
+        },
+        {
+          "cmd": "fill $X-4 $Y $Z-4 $X+4 $Y+5 $Z+4 minecraft:air",
+          "allow_fail": true
+        },
+        {
+          "cmd": "summon minecraft:wandering_trader $X+0.5 $Y $Z+0.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[-45f,0f]}"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "look": {
+            "from": "$X+3.3 $Y+2.6 $Z+3.3",
+            "at": "$X+0.5 $Y+0.9 $Z+0.5"
+          }
+        },
+        {
+          "wait": "chunks"
+        }
+      ],
+      "capture": [
+        {
+          "name": "",
+          "crop": "center:240x240",
+          "hide": [
+            "chat",
+            "hand",
+            "crosshair",
+            "hotbar"
+          ]
+        }
+      ]
+    }
+  ]
+}

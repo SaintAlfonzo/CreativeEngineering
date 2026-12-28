@@ -26,6 +26,8 @@
 pace 1
 
 ## SQ-PWG-90 | rerun 2: -17 loads (phase 10.0), registries, 116 recipes, zpwg10 check; the recipe line now splits blank pattern cells from unresolved ingredients
+@family server/blocks/tech
+@feature power_grid
 bootexpect Done \(
 bootexpect Power grid starting, prepare to be electrocuted \(1\.19\.2 port, phase 10(\.0)?\)
 bootexpect Loaded 28 component items
@@ -93,6 +95,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look ns entity_type and recipe_serializer lists (string_light_cord, crafting_special_string_light_cord new); every zpwg10 recipe class= and serializer= value; tool line of ceiling_tile (needsTool, ironPickaxeCorrect: record); shell: no mixin error and no ERROR line naming the P10 blocks
 
 ## SQ-PWG-76 | setup again (passed in pwg17): P9c forceload, zpwg9c check, chain source board for SQ-PWG-78 to -82
+@family server/jarsets/tech
+@feature power_grid
 > forceload add 1135 1855 1200 1915
 sleep 8
 > zpwg9c check
@@ -123,10 +127,14 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look the "recipes P9d (absent)" label is P9c's, all three =true since -16; shell: no mixin error line
 
 ## SQ-PWG-SETUP15 | P9c area (forceloaded in SQ-PWG-76): clear its generated animals (not a row)
+@family server/load/tech
+@feature power_grid
 > kill @e[type=!minecraft:player,x=1135,y=-64,z=1855,dx=65,dy=40,dz=60]
 sleep 2
 
 ## SQ-PWG-78 | survival chain 1 (passed in pwg16 and pwg17; run again: the chain below takes its schematic): deployer copies the held design onto a blank on a depot
+@family server/jarsets/tech
+@feature power_grid
 > zpwg9c depot 1142 -60 1866 create:empty_schematic 1
 waitlog \[zpwg9c\] done 20
 > zpwg9c deployer 1142 -58 1866 none
@@ -147,6 +155,8 @@ reject \[zpwg\w*\] (error|unknown subcommand)
 reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 
 ## SQ-PWG-79 | again (passed in pwg17; makes the unetched circuit SQ-PWG-80 etches): survival chain 2, unetched circuit sequenced assembly (deployers with the IE copper plate, press; RecipeApplierMixin keeps the design)
+@family server/jarsets/tech
+@feature power_grid
 > zpwg9c line 1142 -60 1874 unetched
 waitlog \[zpwg9c\] done 20
 sleep 1
@@ -184,6 +194,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look loop 1 progress about 0.5; stuck at one step: the deployer at that step kept its stack (show); a different item on the end depot: a pack recipe clash on create:dough (record)
 
 ## SQ-PWG-80 | rerun 2: survival chain 3, acid by mixing (redstone and blaze powder in before the water) and etching in a heated basin
+@family server/jarsets/tech
+@feature power_grid
 > zpwg9c basin 1142 -60 1890
 waitlog \[zpwg9c\] done 20
 > zpwg9c put 1142 -60 1890 minecraft:redstone 1
@@ -219,6 +231,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look pack clash: creativedelight water_salt (heated, 1000 mB water -> 2 salt, fluid only) took the water in r1114 when the water went in first; salt dust in the basin again: record; speeds of mixer (1142 -58), cog (1143 -58) and motor (1143 -57): all non-zero means the cog route works; mixer 0 with the cog turning: record (Create, not Power Grid); no acid with the mixer running: another mixing recipe took the inputs (record the output); incomplete circuit without Schematic: BasinRecipeMixin
 
 ## SQ-PWG-82 | rerun 2: arm on a belt: B25 (a depot output first, then the belt), the ArmBlockEntityMixin lock, parts given only after the circuit is locked; the circuit finishes on the belt
+@family server/blocks/tech
+@feature power_grid
 > zpwg9c line 1142 -60 1906 plain
 waitlog \[zpwg9c\] done 20
 sleep 1

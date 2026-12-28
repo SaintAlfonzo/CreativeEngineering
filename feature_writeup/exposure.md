@@ -2,15 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=b5e8fff1fd90 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 2), 3 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `loot/tables #8` | Planned | S P | Bumpy filter has no source |
-| `ports/exposureport #2` | Planned | S C P | Exposure Catalog 1.1.2 port |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Exposure 1.9.19 base port (`exposure`): camera, films, lightroom, albums, frames, camera stand, projector | DEPLOYED (in `mods/`, ships with 1.0.3), in-game test pending (EX-11, EX-17 PASSED); album text fix `-03` with 1.0.6 (EX-13), viewfinder click fix `-04` with 1.0.7 (EX-25) |
@@ -21,7 +12,7 @@
 | Pack customization (KubeJS recipes, tags, loot rules) | none yet; everything is upstream behavior |
 
 - **What it is:** our own port of Exposure 1.9.19 and two of its addons from NeoForge 1.21.1 to Forge 1.19.2.
-  Everything is in one jar, `mods/exposureBackport-1.9.19-ce-19.2-04.jar` (DEPLOYED with pack 1.0.7; `-02` shipped with 1.0.4, `-03` with 1.0.6), built from
+  Everything is in one jar, `mods/exposureBackport-1.9.19-ce-19.2-05.jar` (`-02` shipped with 1.0.4, `-03` with 1.0.6, `-04` with 1.0.7), built from
   [development/exposureBackport](../development/exposureBackport/). It replaced Exposure 1.6.0.
 - **Files to open:** the port's [README.md](../development/exposureBackport/README.md) (layout, conventions,
   every deviation from upstream), [Exposure.java](../development/exposureBackport/src/main/java/io/github/mortuusars/exposure/Exposure.java)
@@ -74,8 +65,8 @@ Right clicking the camera with one of those items in an inventory swaps it strai
 - **Copying and aging:** crafting copies a photo (paper + dyes) or ages it (brown dye or Supplementaries
   antique ink).
 
-**Camera Stand.** A camera placed on it is operated remotely from up to 100 blocks away. Sneak + Use
-configures the camera. It has a self-timer, can take redstone-triggered shots, and malfunctions when nobody
+**Camera Stand.** A camera placed on it is looked through and operated from within reach of the stand; its
+shots work with the player up to 100 blocks away. Sneak + Use configures the camera. It has a self-timer, can take redstone-triggered shots, and malfunctions when nobody
 is in range to fix it.
 
 **Interplanar Projector.** Rename it to an image URL or a file path, then use it as a camera filter: the
@@ -170,6 +161,7 @@ palette with `/exposure palette export <id> json <file>`.
 | village_desert / savanna / snowy_house | NES / C64 / CGA film: 2 pre-exposed + 1 blank, 10% each |
 | village_temple, woodland_mansion, ancient_city, bastion_other, buried_treasure, desert_pyramid, end_city_treasure, igloo_chest, jungle_temple, nether_bridge, pillager_outpost, shipwreck_supply, ruined_portal, underwater_ruin_small | one Expanded filter each, 20% (deconverge, desaturate, sobel, ntsc, pencil, bits, wobble, art, color_convolve, blobs, scan_pincushion x2, flip, blur) |
 | trial_chamber_corridor | bumpy filter: **never rolls**, 1.19.2 has no trial chambers |
+| every chest above with an Expanded filter (16) | bumpy filter beside it in the same pool, 20% each, at most one of the two (about 18% each) |
 
 ### Configs (defaults; the pack changes none)
 
@@ -249,8 +241,7 @@ palette with `/exposure palette export <id> json <file>`.
 - **Catalog is on hold** (owner, 2026-10-01). Its 1230-line GUI needs a 1.19.2 rewrite. Its source set,
   mixin configs and mods.toml entry exist but are empty.
 - **Expanded's filters are loot-only**, as upstream. The bumpy filter's only chest (trial chambers) doesn't
-  exist in 1.19.2, so it can't be found. Options: a KubeJS recipe, or adding it to another chest through the
-  loot rules ([loot.md](loot.md)). Not done; it's a pack decision.
+  exist in 1.19.2, so it is in the chests of the 16 other filters (owner, 2026-12-16).
 - **Datapack registries load at world start.** A new lens, filter or palette needs a world rejoin (or server
   restart), not just `/reload`.
 - **Projector URL loading** is limited to the allowed domains in `exposure-client.toml` on servers. Files load
@@ -268,6 +259,29 @@ palette with `/exposure palette export <id> json <file>`.
   feasibility study (2026-09-30) found 1.9.19 is a rewrite, and every addon depends on 1.9 internals.
 - **Rejected:** shipping each addon as its own resource pack inside the jar. Build-time merging keeps one pack
   and works the same in dev runs.
+
+### Traps when changing the port
+
+- **Client classes from common code:** never touch one, not even as a method argument type. The verifier then loads
+  `LocalPlayer` on servers.
+- **1.20+ behavior the port loses:** look for identity compares on objects built from item data (they are new on every
+  read) and for `force` or extra-overload arguments the port tool dropped.
+- **Widget focus:** 1.19.2's `setFocused` on a screen only stores the field, and `setInitialFocus` then calls
+  `changeFocus(true)`, which toggles a widget's flag off again. Any upstream widget relying on 1.20 focus needs the
+  backport screens' `moveFocus` path. Only `TextBox` is flagged: buttons and photo slots draw highlighted while
+  `isHoveredOrFocused()`, so they would stay lit after a click.
+- **Synced data with a codec over 1.19.2 `serializeToJson`** (predicates, int bounds): strip JSON nulls
+  (`BackportCodecs.withoutNulls`), or converting to NBT for the login packet throws and every player is kicked on
+  join. The stack trace is only in the server log ("Error receiving packet"). Single player and a server boot never
+  encode that packet: test with a real client joining a dedicated server.
+- **Refmaps:** the jar packs each source set's refmap from `build/tmp` and MixinGradle silently skips a missing one;
+  dev runs never show it, clients crash with "could not find any targets". `build.gradle` declares the refmap as a
+  compile output and fails the jar without it. To rebuild one:
+  `./gradlew :exposureBackport:compilePolaroidJava --rerun`.
+- **Subclassing Exposure classes from Creative Common** hits the SRG/Mojang library split; `fg.deobf` for the jar is
+  the likely way round.
+- The `-04` viewfinder fix came from a player's "mouse clicks stopped working" report; it was never proven to be that
+  player's cause.
 
 ## 5. File map
 
@@ -315,8 +329,8 @@ Base (camera, film, printing):
 - [ ] **EX-03 controls:** Sneak in the viewfinder -> controls; change shutter speed, zoom with scroll, set the self-timer -> the shot fires after the timer.
 - [x] **EX-04 lens range:** without a lens the zoom stops at 18-55mm; with a spyglass 55-200mm.
 - [ ] **EX-05 flash:** shoot in a dark room with the flash on -> the photo is lit.
-- [ ] **EX-06 develop by crafting:** color film + awkward, thick, mundane potions -> developed color film; B&W film + water bottle -> developed B&W film.
-- [ ] **EX-07 develop with Create:** run exposed color film through spouts (awkward, thick, mundane, 250 mB each) -> developed film that still has its frames in the Lightroom.
+- [ ] **EX-06 develop by crafting:** color film + awkward, thick, mundane potions -> developed color film; B&W film + water bottle -> developed B&W film. *2026-12-04 scratch server (r1204, SQ-W3D-12): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [x] **EX-07 develop with Create:** run exposed color film through spouts (awkward, thick, mundane, 250 mB each) -> developed film that still has its frames in the Lightroom. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-12).*
 - [ ] **EX-08 print B&W:** Lightroom in light 13+, developed B&W film + paper + black dye -> photograph, XP; in the dark -> "Not enough light".
 - [ ] **EX-09 print color:** developed color film + paper + cyan, magenta, yellow, black dyes -> color photograph.
 - [ ] **EX-10 chromatic:** shoot three B&W frames through red, green, blue panes; Tinted Glass on top of the Lightroom -> chromatic mode prints a color photograph.
@@ -332,7 +346,7 @@ Photographs:
 
 Camera stand and projector:
 - [x] **EX-17 stand film count:** a camera on a stand, take shots remotely -> the film count updates without opening the menu. PASSED 2026-10-01 (after the fix).
-- [ ] **EX-18 stand control:** place a camera on a stand, Use -> you look through it; walk past 100 blocks -> control stops.
+- [ ] **EX-18 stand control:** place a camera on a stand, Use -> you look through it; step out of reach -> control stops; a redstone shot works within 100 blocks and malfunctions past it.
 - [ ] **EX-19 projector:** rename an Interplanar Projector to an imgur image URL, use it as the filter, shoot -> the photo is that image; the projector is consumed only in consume mode.
 
 Server and sharing:
@@ -358,7 +372,7 @@ Expanded:
 - [ ] **EX-43 hicap:** hicap film shows 32 frames on the counter.
 - [ ] **EX-44 hires:** a hires photo in a 3x3 frame is visibly sharper than a normal one.
 - [ ] **EX-45 instant slides:** palette and hires instant slides load into the Instant Camera and print in their palette / at higher resolution.
-- [ ] **EX-46 Create developing:** an exposed Expanded film through spouts -> developed film with its frames.
+- [x] **EX-46 Create developing:** an exposed Expanded film through spouts -> developed film with its frames. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-12).*
 - [ ] **EX-47 Expanded loot:** fresh village houses (plains, desert, savanna, snowy) sometimes hold palette films, some pre-exposed with pictures; a fresh dungeon sometimes has the antialias filter.
 - [ ] **EX-48 JEI:** JEI shows the Expanded recipes and the 8 Create developing recipes.
 
@@ -375,11 +389,11 @@ Before deploying 1.0.3:
 - 2026-10-11: `-03` (album note/title text boxes take keys again, EX-13) ships in pack 1.0.5 (staged, not deployed);
   the 1.0.5 removals delete `-02` on both machines.
 - 2026-10-14: pack 1.0.5 was never deployed; everything above that was staged for it ships in pack **1.0.6** (STAGED
-  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plan_1.0.6.md)), unchanged (`-03`).
+  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)), unchanged (`-03`).
 - 2026-10-14: `-04` built: the viewfinder is dropped when the ticking player has no active camera and on logout (it is
   static, so it outlived respawns, dimension changes and rejoins), and Forge's `MouseButton.Pre` hook ignores clicks
   while a screen is open. Before, a stuck viewfinder ate clicks inside inventories.
-- 2026-10-19: `-04` had gone out in pack 1.0.7 (DEPLOYED 2026-10-18, [plan_1.0.7.md](plan_1.0.7.md) EX). Unchanged in
+- 2026-10-19: `-04` had gone out in pack 1.0.7 (DEPLOYED 2026-10-18, [plan_1.0.7.md](plans_archive/plan_1.0.7.md) EX). Unchanged in
   1.0.8.
 - 2026-10-19: `-03` and `-04` fixes written up in 3.6; EX-25 added for `-04`.
 - 2026-10-25: leftovers cleared (the 1.6.0 config backup and the Exposure-Create Compatibility pack, section 4).

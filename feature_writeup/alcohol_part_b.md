@@ -9,23 +9,6 @@ jars as resource donors, 4.8)**
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=cb1e0862a893 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Planned 3, In Progress 1, Testing 6), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `alcohol/vineryport #3` | Planned | S C P T | Wine effect reshuffle (7.4) |
-| `alcohol/vineryport #4` | Planned | none | Upstream jars on publish |
-| `alcohol/vineryport #5` | Planned | C | I25 tool reruns and `#missing` models |
-| `merges/materials #4` | In Progress | S P | Crate and bag merge |
-| `alcohol/vineryport #1` | Testing | S~ C~ P | Vinery 1.5.5 port |
-| `alcohol/vineryport #2` | Testing | S~ C~ P | Decisions built with the recommendation |
-| `alcohol/vineryport #9` | Testing | S C P T | Grape stomping: 12 grapes, 4 stomps, 4 bottles |
-| `alcohol/vineryport #14` | Testing | S+ C P | Vinery village houses |
-| `alcohol/vineryport #27` | Testing | S+ C P | Jellie Wine: the enchanted golden apple set |
-| `ui/effects #3` | Testing | C P | Merge backported effect descriptions with JEED |
-<!-- generated:status_index end open_work -->
-
 **README index entry, moved here 2026-11-16 (owner ruling D6).** Feature: Alcohol: Vinery backport (Fabric 1.5.5 / MC 1.21.1 -> Forge 1.19.2 as Backported Vinery: juice-level barrel, 2-stage apple press, storage/cellar wine aging, new effects, cherry -> dark_cherry rename, removed blocks, Foundation subset, 75 migration issues; the 1.3.10 old-world conversion was removed 2026-10-27, the winemaker spawner moved into the port). Status: port `-01` DEPLOYED with 1.0.7 (replaces Vinery 1.3.10 + doapi; hotfix for the grass slab crash); `-02` with B7 and section 10 DEPLOYED with 1.0.8 (not tested in game); D3-D5, D7-D10, D12 built with the recommendation; `-03` (10.9 to 10.19: sizes, racks, box looks, tooltips, hopper jams; wines eat as rotten food, section 11) then `-04` (village houses in vanilla villages, section 13) DEPLOYED with 1.1.01, `-05` to the client with 1.1.04; VB-73, VB-74, VB-81 to VB-83, VB-87 to VB-89, VB-91 PASSED 2026-10-20, the rest of VB-01 to VB-94 pending
 
 | Part | Status |
@@ -191,7 +174,7 @@ except chorus (10), creepers crush (100) and mellohi (1).
 |---|---|---|
 | Shape | 1 block | 2 blocks tall (upper and lower half) |
 | Stage 1 (mashing) | 1 apple -> 1 apple mash, hardcoded, 72 ticks | `apple_mashing` recipes: apple -> mash; honeycomb block -> 4 honeycomb. **600 ticks** (`applePressMashingTime`) |
-| Stage 2 (fermenting) | none (the barrel made apple juice) | `apple_fermenting` recipes: mash + wine bottle -> apple juice; honeycomb + wine bottle -> honey bottle. **800 ticks** (`applePressFermentationTime`) |
+| Stage 2 (fermenting) | none (the barrel made apple juice) | `apple_fermenting` recipes: mash + wine bottle -> apple juice; honeycomb + glass bottle -> honey bottle (port, 7.2). **800 ticks** (`applePressFermentationTime`) |
 | Slots | 0 in, 1 out | 0 apple, 1 mash (stage 1 output and stage 2 input), 2 bottle, 3 output |
 | Hoppers | any item into either slot (jams) | sides insert by recipe; output from the sides or bottom |
 
@@ -203,7 +186,7 @@ except chorus (10), creepers crush (100) and mellohi (1).
 | Grapevine stem | ages 0-4; shears prune it | same, plus **grapevine leaves**: a red or white stem on a non-stem block grows up to 11 leaf blocks around it 4800-9600 ticks after planting (`grapevineLeavesEnabled`) |
 | Lattice | one `grapevine_lattice` | 10 woods; block entity; connects left/right, floor or wall placement, an axe toggles the support post, shears prune, hanging-grape model on 15%; leaf particles |
 | Wild bushes | grow by vanilla random tick | growth chance 0.5 x `grapeGrowthMultiplier`; min light 10 (savanna 14, taiga 5 and needs podzol / coarse dirt / grass within 4); foxes eat ripe grapes (mixin) |
-| Apple / cherry leaves | `can_have_*` / `has_*` properties; rotten cherry chance | Foundation `FruitLeavesBlock`: `can_grow_*` / `has_*` / `age` 0-3, 30% of placed leaves can fruit, growth chance 0.4 each; picking drops 1-4 fruit. **No rotten cherry source anywhere in 1.5.5** (no loot table, recipe or code) |
+| Apple / cherry leaves | `can_have_*` / `has_*` properties; rotten cherry chance | Foundation `FruitLeavesBlock`: `can_grow_*` / `has_*` / `age` 0-3, 30% of placed leaves can fruit, growth chance 0.4 each; picking drops 1-3 fruit. **No rotten cherry source anywhere in 1.5.5** (no loot table, recipe or code). **Pack ([vinery.md](vinery.md) 2.9):** placed leaves never fruit and bone meal needs a fruiting leaf; Silk Touch on a fruiting leaf drops it with its state, so it keeps fruiting where it is placed |
 | Grape juice | drink | drinking it also **cures Poison** and gives the wine bottle back |
 | Stackable log | stack of logs that can be lit | a campfire: 4 food slots, campfire recipes, burns 12000 ticks, refuel with burnable logs, put out with a shovel or water bottle, lit by flint and steel / fire charge / burning projectiles, hurts entities on it, light 13 |
 | Grass / dirt slabs | `grass_slab`, `dirt_slab` | grass slab spreads to dirt (mixin on vanilla grass spreading), plants can't sit on a bottom grass slab, shovels can't path a slab, `dirt_path_slab` added |
@@ -216,7 +199,7 @@ except chorus (10), creepers crush (100) and mellohi (1).
 | Year length | 16 days (pack) | `daysPerYear` 24 |
 | Years per level | 2 (pack) | `yearsPerEffectLevel` 6; `maxLevel` 5 |
 | Duration | fixed per wine | 1800 + 200 per year, max 15000 (`durationPerYear`, `maxDuration`) |
-| Storage | ages anywhere | ages anywhere, or only in storage (`ageOnlyInStorage`). In any storage block with **no sky light** it ages x1.5 (`cellarAgingMultiplier`) |
+| Storage | ages anywhere | ages anywhere, or only in storage (`ageOnlyInStorage`). In any storage block with **no sky light** it ages x2.0 (`cellarAgingMultiplier`) |
 | Tooltip | year | effect + level + duration, age in years, days to the next level, "fully aged" |
 | Placing | sneak to place | same; the placed bottle keeps the stack in a `vinery:storage` block entity |
 | Old stacks | - | the 1.5.5 codec reads a legacy `year` field as `brewedDay = year x daysPerYear` |
@@ -311,10 +294,10 @@ Each row is something the port has to handle. The ID is used in 4 and 5.
 | F1 | 1.21 folder names: `recipe/`, `loot_table/`, `advancement/`, `tags/item`, `tags/block` | rename to `recipes/`, `loot_tables/`, `advancements/`, `tags/items`, `tags/blocks` |
 | F2 | Result stacks `{"id": ..., "count": ...}` | `{"item": ..., "count": ...}` |
 | F3 | `c:` tags (`c:grapes`, `c:berries`, `c:seeds`, `c:milk`, stripped logs/wood) | `forge:` equivalents (1.3.10 already shipped both `c:` and `forge:`; keep both) |
-| F4 | Advancement JSON: `"items": ["vinery:x"]` predicates, `inventory_changed`, loot reward table | 1.19.2 predicate shape `{"items": ["vinery:x"]}` inside `conditions.items`; reward loot table moves to `loot_tables/advancements/` |
+| F4 | Advancement JSON: `"items": ["vinery:x"]` predicates, `inventory_changed`, loot reward table | Dropped: the pack has no advancements, so the translator skips the folder (2026-12-24) |
 | F5 | Smithing transform recipe with template (banner) | legacy `minecraft:smithing` (base + addition) |
 | F6 | Block loot tables use `copy_components` for the storage pot / barrel | `copy_nbt` from `BlockEntityTag` |
-| F7 | Worldgen JSON: 1.21 `tree` / `random_patch` configs | mostly the same in 1.19.2. The pack overrides 6 grape-bush configured features in `kubejs/data/vinery/worldgen/configured_feature/`; keep those ids and formats |
+| F7 | Worldgen JSON: 1.21 `tree` / `random_patch` configs | mostly the same in 1.19.2. The pack has its own 6 grape-bush configured features (since 2026-12-24 in `development/creativeBrewing/src/main/resources/data/vinery/worldgen/configured_feature/`); keep those ids and formats |
 | F8 | Village structure NBTs (2.6) | not ported (dead upstream, stale palettes). If wanted later: remap palettes with the 4.1 table and add them through the pack's pool tooling |
 
 ### 3.3 Old worlds and old items
@@ -363,7 +346,7 @@ no code.
 | I16 | `startup_scripts/func/tool_effects.js` | echo "discombobulate" uses `vinery:trippy`, which 1.5.5 removes. D3 |
 | I17 | `kubejs/assets/creativeengineering/lang/en_us.json` | 17 JEED descriptions for old effects (all TODO); rewrite for the 2.5 set |
 | I18 | `generation_scripts/worldgen/wild_crops.json` | names `vinery:tree_apple`, `vinery:tree_cherry`, `add_apple_tree`, `add_cherry_tree`: same ids kept (P15), so no change |
-| I19 | `kubejs/data/vinery/worldgen/configured_feature/*grape_bush.json` (6 overrides) | same ids in 1.5.5. Re-diff against the new defaults |
+| I19 | the 6 `*grape_bush.json` configured features, our own files in `development/creativeBrewing/src/main/resources/data/vinery/worldgen/configured_feature/` since 2026-12-24 | same ids in 1.5.5. Re-diff against the new defaults |
 | I20 | `config/ftbquests/quests/chapters/progression.snbt` | `vinery:flower_pot` (icon + task) and `vinery:flower_box` task: removed upstream. D2 |
 | I21 | Alcohol Part A 2.7 heat audit | `vinery:stove` and `vinery:wood_fired_oven` are FD heat sources today; 1.5.5 removes both and has no `farmersdelight` tag at all. D2. The new fired `stackable_log` is a heat-source candidate |
 | I22 | `config/everycomp-wood_types.toml` | `[types.wood_type.vinery]` / `leaves_type` keys follow D1 |
@@ -418,7 +401,7 @@ Both parts are Copyright (c) 2022 Satisfy.
   - That applies to 1.3.10's resources as well (`/forge/src/main/resources/` is listed).
   - Today the pack ships the official 1.3.10 jar unchanged, which is normal modpack use.
   - Repackaging 1.3.10 textures inside our jar is not normal modpack use.
-- The pack's own existing overrides (`kubejs/data/vinery/worldgen/configured_feature/*.json`, 6 files) are edited
+- The pack's own existing overrides (`development/creativeBrewing/src/main/resources/data/vinery/worldgen/configured_feature/`, 6 files) are edited
   copies of upstream data. Shipping them is the same kind of use the pack already makes of many mods' data. They're
   noted here only so the question isn't forgotten.
 - doapi 1.1.0b declares `license = "ARR"`. The port no longer needs it, so nothing of doapi gets copied.
@@ -629,7 +612,7 @@ Rows shared with Part A 3.1 (data components, codecs, packets, `c:` tags) apply 
 | I16 | no change (D3 keeps trippy) |
 | I17 | the 17 `effect.vinery.*` TODO placeholders removed (they would hide 1.5.5's real descriptions); trippy's description is in the port's lang. `tools/gen_effect_descriptions.py` now also reads the 1.5.5 donor jar and drops placeholders whose effect is gone |
 | I18 | no change (same ids) |
-| I19 | re-diffed: 1.5.5 only lowers `tries` (36 -> 32 or 33) on four bushes; the pack's overrides (soil test) stay as they are |
+| I19 | re-diffed: 1.5.5 only lowers `tries` (36 -> 32 or 33) on four bushes; the pack's overrides (soil test) stay as they are. 2026-12-24 (`creativesplit/deps #27`): rewritten as Creative Brewing's own files, same ids; the port's `UpstreamTranslator` no longer serves these six, since its data pack loads above the Creative Brewing jar's own data (SQ-VN-10, SQ-VN-11) |
 | I20 | no change (D2 keeps the flower pot and box) |
 | I21 | no change: 1.3.10's `farmersdelight:heat_sources` tag still loads with the kept stove and oven. The fired stackable log stays a 2.7 candidate |
 | I22 | no change (D1 keeps the wood ids) |
@@ -678,7 +661,7 @@ clients get the clock in `VintageClockPacket`.
 | `worldDayMinutes` | 0 (auto) | for `dayUnit = WORLD`: the length of one world day in real minutes; 0 = measure it |
 | `yearsPerEffectLevel` | 2 (kept) | as today |
 | `maxLevel` | 5 | as 1.5.5 |
-| `cellarAgingMultiplier` | 1.5 | 1.5.5 storage bonus with no sky light, applied to clock ticks |
+| `cellarAgingMultiplier` | 2.0 | 1.5.5 storage bonus with no sky light, applied to clock ticks |
 | `ageOnlyInStorage` | false | 1.5.5 setting, kept |
 | `durationPerYear`, `maxDuration` | 200, 15000 | 1.5.5 effect length growth, kept |
 
@@ -726,7 +709,7 @@ clients get the clock in `VintageClockPacket`.
 - "Age: 1 year, 3 days".
 - "Next level in 4 days (about 1 h 20 min of play; 53 min in a cellar)".
 - "Fully aged".
-- "In storage: cellar ×1.5" while it's in a rack.
+- "In storage: cellar ×2.0" while it's in a rack.
 
 **Later, not now:** a `SEASONS` mode that ties the wine year to the Serene Seasons year.
 
@@ -739,7 +722,7 @@ These go in Creative Common's WTHIT plugin (next to Run Speed and Growth), not F
 | Grapevine Pot | grape type and count; stomps done / needed (heavy-armor bonus shown when it applies); juice bottles left |
 | Aging Barrel | juice type and level (x / 100); current recipe and progress %; bottles in the bottle slot |
 | Apple Press | mashing % and fermenting %, each with its input |
-| Racks, shelves, wine box, placed wine bottle, storage pot | contents. Wines also show their age, level, and "cellar ×1.5" when there's no sky light |
+| Racks, shelves, wine box, placed wine bottle, storage pot | contents. Wines also show their age, level, and "cellar ×2.0" when there's no sky light |
 | Stackable log | lit or not; burn time left; cooking slots |
 | Grapevine stem / lattice | growth already comes from the crop-growth line (`crop_growth.json`, I8); add "leaves pending" for stems |
 
@@ -797,8 +780,9 @@ read its assets and data from that jar. **Verdict: feasible.** Checked 2026-10-1
 **Design**
 
 - **Packs:** the port adds packs in `AddPackFindersEvent` for `CLIENT_RESOURCES` and `SERVER_DATA`: required, fixed,
-  position bottom. Resource packs, KubeJS (`kubejs/data/vinery/worldgen/configured_feature/*`) and datapacks still
-  override them.
+  position bottom. Resource packs, KubeJS (`kubejs/data/`) and datapacks still
+  override them; another mod jar's own `data/` does not (`mod:<id>` packs load below built-in ones), so a file Creative
+  Brewing owns must be left out of the upstream view.
 - **Layers, top first:**
   1. The port's own files: shims we write (the 20 `cherry_*` -> `dark_cherry_*` blockstates and item models) and any
      data we decide to write ourselves.
@@ -1342,7 +1326,7 @@ Audited 2026-10-19 with bottle sizes and racks: [storage_audit.md](storage_audit
 ### 7.15 Next asks (scratchpad 2026-10-21)
 
 - **Cellar mechanic:** audit how wine storage actually ages (cellar / sunny, cold / warm, 10.13) and write it up where
-  players see it (guide book, tooltip or JEI). [TODO](todo/TODO.md) `alcohol/vineryport #22`.
+  players see it (guide book, tooltip or JEI). [TODO](todo/todo.csv) `alcohol/vineryport #22`.
 - **JEI tab for grape planting types:** which grapes grow where. `alcohol/vineryport #23`.
 - **Apple cider merge:** merge the apple ciders (Farmer's Delight, Farmer's Respite). Vinery's Apple Cider is a wine and
   alcoholic (section 11), the other two aren't, so the merge has to pick which one survives. `food/drinks #3`.
@@ -1356,16 +1340,16 @@ Audited 2026-10-19 with bottle sizes and racks: [storage_audit.md](storage_audit
 - [ ] **VB-05 Output stacks:** two red wines in a row stack in slot 5 (same day)
 - [ ] **VB-06 Empty juice:** sneak-right-click with an empty hand -> juice level 0, splash sound
 - [ ] **VB-07 Cask hoppers:** juice and bottles from the top, ingredients from the side, output from below; nothing jams
-- [ ] **VB-08 Apple press:** apples -> mash (600 t); mash + wine bottle -> apple juice (800 t); honeycomb block -> 4 honeycomb -> honey bottle
+- [ ] **VB-08 Apple press:** apples -> mash (600 t); mash + wine bottle -> apple juice (800 t); honeycomb block -> 4 honeycomb; honeycomb + glass bottle -> honey bottle (7.2; a wine bottle makes none)
 - [ ] **VB-09 Press is 2 tall:** breaking either half drops one press and the contents
 - [ ] **VB-10 Pot stomping:** 12 red grapes (a 13th refused; half-full look from the 6th), 4 jumps -> 4 red juice, pot empty after; JEI page and WTHIT say 12 grapes / 4 stomps
 - [ ] **VB-11 Pot one type:** red grape then white grape -> white refused
-- [ ] **VB-12 Grapevine leaves:** plant red seeds on a stem on dirt -> leaves around it within 4800-9600 ticks
+- [ ] **VB-12 Grapevine leaves:** plant red seeds on a stem on dirt -> leaves around it within 4800-9600 ticks; a lone stem takes the seeds and grows grapes (and bone meal) like the top of a two-stem vine, while the bottom stem of a taller vine stays the trunk; every planting with red or white seeds schedules the leaves once (port fix 2026-12-10, row vinery-port #3)
 - [ ] **VB-13 Lattice:** place oak lattice on a wall, plant jungle seeds, grows; axe toggles support; shears prune
 - [ ] **VB-14 Lattice connect:** 3 in a row -> left/middle/right models
 - [ ] **VB-15 Taiga bush soil:** taiga bush with no podzol/coarse dirt/grass within 4 -> doesn't grow
 - [ ] **VB-16 Fox:** fox eats ripe grapes from a bush
-- [ ] **VB-17 Fruit leaves:** apple leaves fruit and drop 1-4 apples; cherry leaves sometimes drop a rotten cherry (D10)
+- [ ] **VB-17 Fruit leaves:** variant apple leaves on a tree fruit and drop 1-3 apples; cherry leaves sometimes drop a rotten cherry (D10); placed leaves never fruit, Silk Touch drops included (VN-18)
 - [ ] **VB-18 Stackable log:** light with flint and steel, cook 4 raw beef, refuel with a log, put out with a shovel
 - [ ] **VB-19 Wine aging in a cellar:** wine in a rack with no sky light ages x2.5 (`/wine info`; was x1.5 before 7.8)
 - [ ] ~~**VB-20 Aging pace:**~~ superseded 2026-10-18 by the sun clock in months (7.8; time.md TI-18, TI-19). default settings -> `/wine time` shows about 28 h per year and 16 days per year; `/wine info` on a new wine says level up after 32 days
@@ -1385,14 +1369,14 @@ Audited 2026-10-19 with bottle sizes and racks: [storage_audit.md](storage_audit
 - [ ] ~~**VB-34 Today's pace measured:**~~ superseded 2026-10-18 (7.8): play through one full world day with `dayUnit = WORLD`, `worldDayMinutes = 0` -> the measured day length is about 106 min, close to the 28.2 h-per-year default
 - [ ] ~~**VB-35 Sleep and /time don't age:**~~ reversed 2026-10-18: sleeping ages wine (time.md TI-17): `/wine info` on a wine, sleep through a night and `/time add 24000` -> the age is unchanged
 - [ ] ~~**VB-36 Rescale:**~~ superseded 2026-10-18 (keys are months now, 7.8): set `playtimeHoursPerYear` 5, `daysPerYear` 15, reload -> an existing wine's age and level change at once; `/wine clock add 5h` -> exactly 1 more year
-- [ ] **VB-37 Cellar:** two fresh wines, one in a rack in a dark cellar, one in a rack under sky; after the same time the cellar one is about 2.5x older
+- [ ] **VB-37 Cellar:** two fresh wines, one in a rack in a dark cellar, one in a rack under sky; after the same time the cellar one is about 2.0x older
 - [ ] **VB-38 Old and new blocks side by side:** place old chair / table / crate / barrel / wine_rack_1 next to their new counterparts -> both work; note any look-alikes to hide
 - [ ] **VB-39 WTHIT lines:** look at a pot mid-stomp, a cask mid-ferment, a press, a rack of wines in a cellar -> lines per 4.6
 - [ ] **VB-40 Winemaker set settings:** `damageMode = NONE` -> 50 bone meal uses, no durability lost; `ONE_PIECE` + `damageAmount 3` -> one piece loses 3 per damaging use
 - [ ] **VB-41 Upstream jar check:** remove `vinery_upstream/letsdo-vinery-fabric-1.5.5.jar` -> client and server both stop with the file name and download page; a renamed or different jar is refused the same way
 - [ ] **VB-42 Missing art sweep:** first boot, grep the log for missing models and textures under `vinery:` and `foundation:` -> only the 21 known upstream dangling references (4.8)
 - [ ] **VB-43 Donor layering:** stove, kitchen sink and flower box show their 1.3.10 art; `cherry_planks` shows the 1.5.5 dark-cherry art; the lang says "Dark Cherry"
-- [ ] **VB-44 Overrides still win:** the pack's `kubejs/data/vinery/worldgen/configured_feature/*` grape-bush configs are the ones in use (`/dumpall` or a locate), not upstream's
+- [ ] **VB-44 Overrides still win:** the pack's `development/creativeBrewing/src/main/resources/data/vinery/worldgen/configured_feature/`* grape-bush configs are the ones in use (`/dumpall` or a locate), not upstream's
 - [ ] **VB-45 Boots:** client and dedicated server start with the port and both mod ids (`vinery`, `foundation`) in the mod list; log has `[vinery-upstream] N data files ...` and no `vinery` / `foundation` errors
 - [ ] **VB-46 Plains advancement:** `fruits_of_the_field` is granted on entering plains, not in other biomes
 - [ ] **VB-47 WTHIT config:** the WTHIT config has a Vinery page with 5 toggles; turning one off hides only its lines; a fresh storage pot in a structure shows nothing and still has its loot when opened
@@ -1418,7 +1402,7 @@ Audited 2026-10-19 with bottle sizes and racks: [storage_audit.md](storage_audit
 - [x] **VB-73 Rack fit by size (10.12, 10.14):** PASSED 2026-10-20 ("all vinery bottle shape and case size"). Was: 9x rack takes Red, refuses Stal, Sun-kissed, Eiswein and Cristel; 4x rack and wine box take Red and Eiswein, refuse Cristel; the single-bottle rack takes all three; juice bottles go nowhere
 - [x] **VB-74 Shrink to slot (10.12):** PASSED 2026-10-20 ("all vinery bottle shape and case size"). Was: Praetorian (no box look) lies inside its 4x slot and the wine box without poking out the back or front; Red Wine draws at full size; the box-look wines are VB-82 / VB-83
 - [ ] **VB-75 One place to change (10.12):** set Red Wine's limit to 1 in `ObjectRegistry`, build -> Red stacks 1 per block, goes only in the single-bottle rack, and `/kubejs` or JEI shows it under `#vinery:large_bottle`; set it back
-- [ ] **VB-76 Storage labels (10.13):** *Logic: scratch server PASSED 2026-10-22 (SQ-OM-05).* wine put in a rack in daylight -> WTHIT "sunny x1.0"; ringed by snow blocks -> "cold sunny x2.0"; next to a lit furnace -> "warm sunny x0.75"; underground with nothing -> "cellar x2.0"; underground with ice -> "cold cellar x4.0"; underground with a lit furnace -> "warm cellar x1.5"
+- [ ] **VB-76 Storage labels (10.13):** *Logic: scratch server PASSED 2026-10-22 (SQ-OM-05).* in a comfortable place (e.g. temperate spring, dry weather), wine put in a rack in daylight -> WTHIT "sunny x1.0"; ringed by snow blocks -> "cold sunny x2.0"; next to a lit furnace -> "warm sunny x0.75"; underground with nothing -> "cellar x2.0"; underground with ice -> "cold cellar x4.0"; underground with a lit furnace -> "warm cellar x1.5"; in a chilly place (25 to 40, e.g. temperate winter) one lit furnace beside the rack still gives "warm", in a cold or freezing one it does not (owner, 2026-12-23)
 - [ ] **VB-77 Wine tooltip + command (10.13):** the stored wine's tooltip says "In storage: <label> x<rate>" as in VB-76; `/wine storage` says "Storage here: <label>, wine ages at <percent>%" (green above 100, gold below)
 - [ ] **VB-78 Rack tooltips (10.13):** every 9x / 4x / single-bottle rack and the wine box -> "Wine aging is sped up by dark and cold environments, slowed by warm ones"; JEI Wine Aging page shows the cold and warm lines
 - [ ] **VB-80 Warm slows (10.13):** a fresh wine racked by a lit furnace in daylight -> its tooltip's next-level estimate is 4/3 of an unracked one; `/wine info` on it over time -> the age only goes up
@@ -1512,7 +1496,7 @@ Audited 2026-10-19 with bottle sizes and racks: [storage_audit.md](storage_audit
   `i.mead` and `i.calendar` removed from `item_dict.js`, and `mead` from the generated placeable, stack-size and
   food-type lists. Every other port item was already mapped.
 - 2026-10-19: `-01` (with the grass slab hotfix) had gone out in pack 1.0.7, DEPLOYED 2026-10-18 19:43. `-02` (7,
-  section 10) STAGED in pack 1.0.8 ([plan_1.0.8.md](plan_1.0.8.md) VB). On the live world it removes `vinery:mead`,
+  section 10) STAGED in pack 1.0.8 ([plan_1.0.8.md](plans_archive/plan_1.0.8.md) VB). On the live world it removes `vinery:mead`,
   `vinery:king_danis_wine` and `vinery:calendar` (all present in `-01`). Next build bumped to `-03`.
 - 2026-10-19: `-02` DEPLOYED with pack 1.0.8 (10:20, server + clients). VB-01 to VB-66 pending.
 - 2026-10-19: 7.14 built into `-03`: grape pot 12 grapes, 4 stomps, 4 bottles (TODO alcohol-decisions #4 option A).

@@ -8,6 +8,13 @@
 ClientEvents.lang('en_us', e => {
 	if (!global.CD || !global.item) return
 	var title = s => s.split('_').map(w => w.charAt(0).toUpperCase() + w.substring(1)).join(' ')
+	// Golden Food's golden melon slice is merged into vanilla's glistering one (swaps/merges_goldenfood.json), which takes
+	// the name; the enchanted slice below stays Gilded
+	if (global.CD.on('goldenfood')) {
+		e.renameItem(global.item.glistering_melon_slice, 'Golden Melon Slice')
+		e.renameItem(global.item.canned_glistering_melon_slice, 'Canned Golden Melon Slice')
+		if (global.has(global.item.glistering_melon_crate)) e.renameItem(global.item.glistering_melon_crate, 'Golden Melon Crate')
+	}
 	var seen = {}
 	Object.keys(global.item).forEach(key => {
 		var id = global.item[key]

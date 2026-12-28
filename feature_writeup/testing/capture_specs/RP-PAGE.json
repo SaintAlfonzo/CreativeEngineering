@@ -1,0 +1,1930 @@
+{
+ "group": "RP-PAGE",
+ "world": "flat_creative",
+ "client_config": {},
+ "tests": [
+  {
+   "id": "RP-PG-01",
+   "covers": [],
+   "title": "Ladder after diversity went up, then down",
+   "expect": "The ladder page shows the lower diversity now and the higher one as highest.",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "screen": "close"
+    },
+    {
+     "cmd": "solrp reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "solrp carrot reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "gamemode survival"
+    },
+    {
+     "fly": false
+    },
+    {
+     "wait": "20"
+    },
+    {
+     "cmd": "solrp diversity set @s 40"
+    },
+    {
+     "wait": "20"
+    },
+    {
+     "cmd": "solrp diversity set @s 22"
+    },
+    {
+     "wait": "20"
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with solapplepie:food_book"
+    },
+    {
+     "wait": "5"
+    },
+    {
+     "use": "item"
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "widgets": true
+    },
+    {
+     "click_widget": {
+      "class": "PageFlipButton",
+      "n": 1
+     }
+    },
+    {
+     "wait": "10"
+    }
+   ],
+   "capture": [
+    {
+     "crop": "gui"
+    }
+   ]
+  },
+  {
+   "id": "RP-PG-02",
+   "covers": [],
+   "title": "Full diet of vanilla foods",
+   "expect": "The Diet Log lists the foods eaten.",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "screen": "close"
+    },
+    {
+     "cmd": "solrp reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "solrp carrot reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "gamemode survival"
+    },
+    {
+     "fly": false
+    },
+    {
+     "wait": "20"
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:apple 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:baked_potato 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:beef 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:beetroot 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:beetroot_soup 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:bread 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:carrot 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:chicken 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cod 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cooked_beef 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cooked_chicken 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cooked_cod 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cooked_mutton 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cooked_porkchop 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cooked_rabbit 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cooked_salmon 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cookie 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:dried_kelp 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:glow_berries 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:golden_apple 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:golden_carrot 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:honey_bottle 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:melon_slice 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:mushroom_stew 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:mutton 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:porkchop 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:potato 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:pumpkin_pie 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:rabbit 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:rabbit_stew 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:salmon 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:sweet_berries 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect clear @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with solapplepie:food_book"
+    },
+    {
+     "wait": "5"
+    },
+    {
+     "use": "item"
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "widgets": true
+    }
+   ],
+   "capture": [
+    {
+     "crop": "gui"
+    }
+   ]
+  },
+  {
+   "id": "RP-PG-03",
+   "covers": [],
+   "title": "Diet Bonuses screen with four slots",
+   "expect": "Four slots with effects.",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "screen": "close"
+    },
+    {
+     "cmd": "solrp reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "solrp carrot reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "gamemode survival"
+    },
+    {
+     "fly": false
+    },
+    {
+     "wait": "20"
+    },
+    {
+     "cmd": "solrp diversity set @s 50"
+    },
+    {
+     "wait": "20"
+    },
+    {
+     "press": "key.solraspberrypie.open"
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "click_widget": "Choose"
+    },
+    {
+     "wait": "5"
+    },
+    {
+     "click_widget": 0
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "click_widget": "Choose"
+    },
+    {
+     "wait": "5"
+    },
+    {
+     "click_widget": 0
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "click_widget": "Choose"
+    },
+    {
+     "wait": "5"
+    },
+    {
+     "click_widget": 0
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "click_widget": "Choose"
+    },
+    {
+     "wait": "5"
+    },
+    {
+     "click_widget": 0
+    },
+    {
+     "wait": "10"
+    }
+   ],
+   "capture": [
+    {
+     "crop": "gui"
+    }
+   ]
+  },
+  {
+   "id": "RP-PG-04",
+   "covers": [],
+   "title": "A grayed slot that kept its choice",
+   "expect": "Slot 3 is grayed and still shows its effect.",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "screen": "close"
+    },
+    {
+     "cmd": "solrp reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "solrp carrot reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "gamemode survival"
+    },
+    {
+     "fly": false
+    },
+    {
+     "wait": "20"
+    },
+    {
+     "cmd": "solrp diversity set @s 50"
+    },
+    {
+     "wait": "20"
+    },
+    {
+     "press": "key.solraspberrypie.open"
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "click_widget": "Choose"
+    },
+    {
+     "wait": "5"
+    },
+    {
+     "click_widget": 0
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "click_widget": "Choose"
+    },
+    {
+     "wait": "5"
+    },
+    {
+     "click_widget": 0
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "click_widget": "Choose"
+    },
+    {
+     "wait": "5"
+    },
+    {
+     "click_widget": 0
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "screen": "close"
+    },
+    {
+     "cmd": "solrp diversity set @s 20"
+    },
+    {
+     "wait": "20"
+    },
+    {
+     "press": "key.solraspberrypie.open"
+    },
+    {
+     "wait": "10"
+    }
+   ],
+   "capture": [
+    {
+     "crop": "gui"
+    }
+   ]
+  },
+  {
+   "id": "RP-PG-05",
+   "covers": [],
+   "title": "Action bar message",
+   "expect": "The message about a lost bonus is readable (shot a few ticks after it appears).",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "screen": "close"
+    },
+    {
+     "cmd": "solrp reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "solrp carrot reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "gamemode survival"
+    },
+    {
+     "fly": false
+    },
+    {
+     "wait": "20"
+    },
+    {
+     "cmd": "solrp diversity set @s 50"
+    },
+    {
+     "wait": "20"
+    },
+    {
+     "press": "key.solraspberrypie.open"
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "click_widget": "Choose"
+    },
+    {
+     "wait": "5"
+    },
+    {
+     "click_widget": 0
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "click_widget": "Choose"
+    },
+    {
+     "wait": "5"
+    },
+    {
+     "click_widget": 0
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "click_widget": "Choose"
+    },
+    {
+     "wait": "5"
+    },
+    {
+     "click_widget": 0
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "screen": "close"
+    },
+    {
+     "cmd": "solrp diversity set @s 20"
+    },
+    {
+     "wait": "5"
+    }
+   ],
+   "capture": [
+    {
+     "crop": "full"
+    }
+   ]
+  },
+  {
+   "id": "RP-PG-06",
+   "covers": [],
+   "title": "Inventory diet bar",
+   "expect": "The inventory with the diet bar, one icon hovered.",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "screen": "close"
+    },
+    {
+     "cmd": "solrp reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "solrp carrot reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "gamemode survival"
+    },
+    {
+     "fly": false
+    },
+    {
+     "wait": "20"
+    },
+    {
+     "cmd": "solrp diversity set @s 50"
+    },
+    {
+     "wait": "20"
+    },
+    {
+     "press": "key.solraspberrypie.open"
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "click_widget": "Choose"
+    },
+    {
+     "wait": "5"
+    },
+    {
+     "click_widget": 0
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "click_widget": "Choose"
+    },
+    {
+     "wait": "5"
+    },
+    {
+     "click_widget": 0
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "screen": "close"
+    },
+    {
+     "screen": "inventory"
+    },
+    {
+     "wait": "10"
+    }
+   ],
+   "capture": [
+    {
+     "crop": "full"
+    }
+   ]
+  },
+  {
+   "id": "RP-PG-07",
+   "covers": [],
+   "title": "Drop confirm panel",
+   "expect": "The panel lists the foods that age out and the bonus lost.",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "screen": "close"
+    },
+    {
+     "cmd": "solrp reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "solrp carrot reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "gamemode survival"
+    },
+    {
+     "fly": false
+    },
+    {
+     "wait": "20"
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:apple 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:baked_potato 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:beef 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:beetroot 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:beetroot_soup 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:bread 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:carrot 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:chicken 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cod 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cooked_beef 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cooked_chicken 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cooked_cod 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cooked_mutton 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cooked_porkchop 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cooked_rabbit 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cooked_salmon 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cookie 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:dried_kelp 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:glow_berries 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:golden_apple 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:golden_carrot 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:honey_bottle 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:melon_slice 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:mushroom_stew 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect clear @s",
+     "allow_fail": true
+    },
+    {
+     "press": "key.solraspberrypie.open"
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "click_widget": "Choose"
+    },
+    {
+     "wait": "5"
+    },
+    {
+     "click_widget": 0
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "click_widget": "Choose"
+    },
+    {
+     "wait": "5"
+    },
+    {
+     "click_widget": 0
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "click_widget": "Choose"
+    },
+    {
+     "wait": "5"
+    },
+    {
+     "click_widget": 0
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "click_widget": "Drop"
+    },
+    {
+     "wait": "10"
+    }
+   ],
+   "capture": [
+    {
+     "crop": "gui"
+    }
+   ]
+  },
+  {
+   "id": "RP-PG-08",
+   "covers": [],
+   "title": "Carrot Food Dictionary",
+   "expect": "The eaten foods page, then the uneaten pages.",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "screen": "close"
+    },
+    {
+     "cmd": "solrp reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "solrp carrot reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "gamemode survival"
+    },
+    {
+     "fly": false
+    },
+    {
+     "wait": "20"
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:apple 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:baked_potato 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:beef 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:beetroot 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:beetroot_soup 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:bread 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:carrot 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:chicken 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cod 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cooked_beef 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cooked_chicken 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect give @s minecraft:hunger 60 255"
+    },
+    {
+     "cmd": "effect clear @s minecraft:nausea",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:cooked_cod 2"
+    },
+    {
+     "wait": "15"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "effect clear @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with solcarrot:food_book"
+    },
+    {
+     "wait": "5"
+    },
+    {
+     "use": "item"
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "widgets": true
+    }
+   ],
+   "capture": [
+    {
+     "crop": "gui"
+    }
+   ]
+  },
+  {
+   "id": "RP-PG-09",
+   "covers": [],
+   "title": "Liquid Diet Log",
+   "expect": "The log lists milk and a potion.",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "screen": "close"
+    },
+    {
+     "cmd": "solrp reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "solrp carrot reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "gamemode survival"
+    },
+    {
+     "fly": false
+    },
+    {
+     "wait": "20"
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:milk_bucket"
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with minecraft:potion{Potion:\"minecraft:swiftness\"}"
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "eat": true
+    },
+    {
+     "cmd": "item replace entity @s weapon.mainhand with solraspberrypie:liquid_diet_log"
+    },
+    {
+     "wait": "5"
+    },
+    {
+     "use": "item"
+    },
+    {
+     "wait": "10"
+    },
+    {
+     "widgets": true
+    }
+   ],
+   "capture": [
+    {
+     "crop": "gui"
+    }
+   ]
+  },
+  {
+   "id": "RP-PG-10",
+   "covers": [],
+   "title": "Diet Log recipe",
+   "expect": "The Just Enough Items recipe of the Diet Log.",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "screen": "close"
+    },
+    {
+     "cmd": "solrp reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "solrp carrot reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "gamemode survival"
+    },
+    {
+     "fly": false
+    },
+    {
+     "wait": "20"
+    },
+    {
+     "screen": "jei_recipes:solapplepie:food_book"
+    },
+    {
+     "wait": "20"
+    }
+   ],
+   "capture": [
+    {
+     "crop": "gui"
+    }
+   ]
+  },
+  {
+   "id": "RP-PG-11",
+   "covers": [],
+   "title": "Liquid Diet Log recipe",
+   "expect": "The Just Enough Items recipe of the Liquid Diet Log.",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "screen": "close"
+    },
+    {
+     "cmd": "solrp reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "solrp carrot reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "gamemode survival"
+    },
+    {
+     "fly": false
+    },
+    {
+     "wait": "20"
+    },
+    {
+     "screen": "jei_recipes:solraspberrypie:liquid_diet_log"
+    },
+    {
+     "wait": "20"
+    }
+   ],
+   "capture": [
+    {
+     "crop": "gui"
+    }
+   ]
+  },
+  {
+   "id": "RP-PG-12",
+   "covers": [],
+   "title": "Food tooltip beside a drink's",
+   "expect": "The food has a Diversity line, the drink has none.",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "screen": "close"
+    },
+    {
+     "cmd": "solrp reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "solrp carrot reset @s",
+     "allow_fail": true
+    },
+    {
+     "cmd": "gamemode survival"
+    },
+    {
+     "fly": false
+    },
+    {
+     "wait": "20"
+    },
+    {
+     "cmd": "solrp diversity set @s 22"
+    },
+    {
+     "tooltip": "minecraft:golden_carrot"
+    }
+   ],
+   "capture": [
+    {
+     "crop": "auto",
+     "name": "food"
+    }
+   ]
+  }
+ ]
+}

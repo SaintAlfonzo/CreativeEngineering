@@ -4,7 +4,8 @@
 One executable, sub-commands:
 	texturetools [gui] [--screen NAME]      the Kivy app (default)
 	texturetools palette_swap ARGS...       texturetools.cli.palette_swap (same for combine_tex, paint_tex,
-	                                        scale_tex, upscale_sprites)
+	                                        scale_tex, upscale_sprites,
+	                                        grid_sheet, recipe_tex)
 	texturetools --version                  version and the bundled library versions
 	texturetools selftest                   GUI smoke test (texturetools/tests/test_gui_smoke.py) in the bundle; needs
 	                                        a display: run it under xvfb-run. Temp dirs only, nothing else written.
@@ -13,7 +14,7 @@ Also runs from a checkout: python3 texturetools/packaging/tt_entry.py ...
 import os
 import sys
 
-CLI_TOOLS = ("palette_swap", "combine_tex", "paint_tex", "scale_tex", "upscale_sprites")
+CLI_TOOLS = ("palette_swap", "combine_tex", "paint_tex", "scale_tex", "upscale_sprites", "grid_sheet", "recipe_tex")
 USAGE = "usage: texturetools [gui [--screen NAME] | {0} ARGS... | selftest | --version]".format(" | ".join(CLI_TOOLS))
 
 if not getattr(sys, "frozen", False):

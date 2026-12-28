@@ -1,7 +1,7 @@
 # Scratch queue run 2026-10-28: recent feature block, then bot players and the perf suite
 
 Owner request (2026-10-28 01:10): run the performance stress-test queue. Block 1 is the recent feature checks
-from [scratch_queue.md](scratch_queue.md). Block 2 is the perfBot rows (SQ-PB-01 (now SQ-PFS-01) to -05) and the perf suite. Capture
+from `scratch_queue.md` (removed 2026-12-01). Block 2 is the perfBot rows (SQ-PB-01 (now SQ-PFS-01) to -05) and the perf suite. Capture
 performance the whole way through. Summaries are saved regularly and never truncated (raw recordings may be capped).
 When a bug blocks a test, debug it. When the only fix would change a feature's behavior, record it here for review
 and leave the feature as it is. This file is updated after every step, so it survives a machine crash.
@@ -190,7 +190,7 @@ Arrows 1.7% (`TemptByWhistleGoal#canUse` on every mob), Regrowth 1.6%, Domestica
 
 ## Queue banner lines
 
-Moved from the top of [scratch_queue.md](scratch_queue.md) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
+Moved from the top of `scratch_queue.md` (removed 2026-12-01) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
 
 - the 2026-10-28 night run (recent feature block, bot players, perf suite g1; [scratch_run_2026-10-28.md](scratch_run_2026-10-28.md))
 - the 2026-10-27 evening run measuring the perf fixes (wgp_* worlds, group A qa_1027; perf.md 10.9)

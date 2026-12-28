@@ -53,6 +53,8 @@
 pace 1
 
 ## SQ-PWG-90 | -17 loads (phase 10): version, registries (+9 blocks, +5 items, +4 block entities, string light cord entity and serializer), 116 recipes, zpwg10 check (B33, B34), P10 ponder structures
+@family server/blocks/tech
+@feature power_grid
 bootexpect Done \(
 bootexpect Power grid starting, prepare to be electrocuted \(1\.19\.2 port, phase 10\)
 bootexpect Loaded 28 component items
@@ -126,6 +128,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look ns entity_type and recipe_serializer lists (string_light_cord, crafting_special_string_light_cord new); every zpwg10 recipe class= value; tool line of ceiling_tile (needsTool, ironPickaxeCorrect: record); zpwg5 quirks of the two P10 structures (record); shell: no mixin error and no ERROR line naming the P10 blocks
 
 ## SQ-PWG-SETUP17 | P10 area (forceloaded in SQ-PWG-90) and the ponder strip: clear generated animals; no mob spawning, no fire spread, clear weather (not a row)
+@family server/load/tech
+@feature power_grid
 > gamerule doMobSpawning false
 > gamerule doFireTick false
 > weather clear
@@ -133,6 +137,8 @@ look ns entity_type and recipe_serializer lists (string_light_cord, crafting_spe
 sleep 2
 
 ## SQ-PWG-91 | ceiling tile attachments, placement helper, wrench, drops (B32)
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -58 2010 powergrid:ceiling_tile
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1102 -58 2010 powergrid:ceiling_tile
@@ -175,6 +181,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look helper: which neighbour got the tile (record all four); the lamp state= after the bulb (empty -> lamp); drops order (record)
 
 ## SQ-PWG-95 | string light cord on the grid: numbers, B31 (stray light blocks), B30 (rewire leaves no old wires), burn-out
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 src 1100 -58 2060 0
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1108 -58 2060 powergrid:ceiling_tile_junction
@@ -230,6 +238,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look 0 V pattern about [b02e26 5e7c16 3c44aa] (each channel may read one lower); filament 100 V about 1116 (glow about 0.42), 120 V about 1607; light blocks after the first lazy tick: 0 (B31: the two set by hand are gone); after cut the junction reads 0 V (B30); 130 V: the last lights call shows cords 0 and 0 light blocks (burnt), items 0
 
 ## SQ-PWG-92 | ceiling tile lamp on the grid: 120 V lamp_on, 60 V, 0 V, LV bulb at 12 V
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -58 2020 powergrid:ceiling_tile
 waitlog \[zpwg3\] done 20
 > zpwg10 attach 1100 -58 2020 powergrid:factory_light
@@ -271,6 +281,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look 120 V: ticks to lamp_on (the six reads), T about 1450 as SQ-PWG-52's fixture; 60 V state and emission (record against SQ-PWG-52 at 60 V); terminals T0 - T1 at each read
 
 ## SQ-PWG-93 | ceiling tile solar against a solar panel (single), and a four-tile multiblock in series
+@family server/blocks/tech
+@feature power_grid
 > time set 6000
 waitlog Set the time 20
 > weather clear
@@ -317,6 +329,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look single: the ceiling solar's terminal voltage and goggle power equal the solar panel's within 1 % (compare the zpwg10 and zpwg6 solar reads); controller= its own position; multiblock: controller the same position on 1103 as on 1100, terminal voltage about 4 x the single (series string, as SQ-PWG-54)
 
 ## SQ-PWG-94 | ceiling connector and junction in a circuit (12 V over 10 ohm through the connector)
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 src 1100 -60 2050 12
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1103 -58 2050 powergrid:ceiling_tile_connector
@@ -341,6 +355,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look ohm about 1.2 A (12 V over 10 ohm less the copper wire drop: record R= and I=); the connector be shows one terminal, the junction two (T0, T1) at 0 V
 
 ## SQ-PWG-96 | P10 deploying recipes by machines (copper plating, string light cord); design table and solar panel bearing craftable
+@family server/blocks/tech
+@feature power_grid
 > zpwg9c depot 1100 -60 2070 minecraft:copper_block 1
 waitlog \[zpwg9c\] done 20
 > zpwg9c deployer 1100 -58 2070 immersiveengineering:plate_copper 2
@@ -370,6 +386,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look the items ride unchanged: the deployer speed (show of the deployer) or the recipe (SQ-PWG-90 zpwg10 check); a different output on the copper block: a pack deploying recipe on minecraft:copper_block clashes (record the item)
 
 ## SQ-PWG-SHOW17 | showcase left in the world for the client tour cq_pwg17.qb (CQ-PWG-28): lit string lights, plating wall, lit ceiling with attachments (not a row)
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 src 1100 -60 2023 120
 waitlog \[zpwg3\] done 20
 > zpwg3 src 1100 -58 2080 0
@@ -410,6 +428,8 @@ sleep 5
 sleep 5
 
 ## SQ-PWG-84 | rerun of the -16 checks on -17 (version, phase and counts: SQ-PWG-90): zpwg9b / zpwg9c / zpwg9d check with the fixed probes, RecipeApplierMixin boost branch
+@family server/blocks/tech
+@feature power_grid
 > forceload add 1095 1920 1200 1990
 sleep 8
 > zpwg9b check
@@ -451,10 +471,14 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look the "items of P9c and P9d (expect none)" label is P9b's (all seven registered since P9d); applier out keeps name, Unbreaking and ProbeKeep (RecipeApplierMixin boost branch); a type= other than create:deploying on a boost: the recipe is not in Create's deploying list (deployers would not find it)
 
 ## SQ-PWG-SETUP16 | P9d area (forceloaded in SQ-PWG-84): clear its generated animals (not a row)
+@family server/load/tech
+@feature power_grid
 > kill @e[type=!minecraft:player,x=1095,y=-64,z=1920,dx=105,dy=40,dz=70]
 sleep 2
 
 ## SQ-PWG-72 | rerun of the P9b check on -17: zpwg9 check (SQ-PWG-67 tag), zpwg9b check, reload (version, phase, counts: SQ-PWG-90)
+@family server/blocks/tech
+@feature power_grid
 > forceload add 1090 1805 1130 1850
 sleep 8
 > zpwg9 check
@@ -491,10 +515,14 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look tag size=27 missing=[create:copper_nugget] is the pack's removal (not the jar); zpwg9b check identical before and after the reload
 
 ## SQ-PWG-SETUP14A | P9b area (forceloaded in SQ-PWG-72): clear its generated animals (not a row)
+@family server/load/tech
+@feature power_grid
 > kill @e[type=!minecraft:player,x=1090,y=-64,z=1805,dx=40,dy=40,dz=45]
 sleep 2
 
 ## SQ-PWG-73 | rerun: design table power by cord (100 / 130 V) with step lines, menus, packets, B21 reach with the menu closed, item NBT round trip, write (B23) and load
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1100 -60 1810 powergrid:circuit_design_table facing=north
 waitlog \[zpwg3\] done 20
 > zpwg3 place 1100 -60 1813 powergrid:socket facing=down
@@ -560,6 +588,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look cord: the last "cord step N" line before any "unexpected error" names the call that threw (N=5 or 7: CordItem.useOn as a fake player: record the server log lines around it; a fault in the port's useOn is a finding); "close:" lines (a menu that stayed open after closeContainer: record); 100 V power about 20.8, 130 V about 35.2 (480 ohm); write clears the table's design (upstream schematic.clear)
 
 ## SQ-PWG-76 | rerun of the P9c check on -17 (version, phase, counts: SQ-PWG-90): zpwg9c check, chain source board
+@family server/jarsets/tech
+@feature power_grid
 > forceload add 1135 1855 1200 1915
 sleep 8
 > zpwg9c check
@@ -590,10 +620,14 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look the "recipes P9d (absent)" label is P9c's, all three =true since -16; shell: no mixin error line
 
 ## SQ-PWG-SETUP15 | P9c area (forceloaded in SQ-PWG-76): clear its generated animals (not a row)
+@family server/load/tech
+@feature power_grid
 > kill @e[type=!minecraft:player,x=1135,y=-64,z=1855,dx=65,dy=40,dz=60]
 sleep 2
 
 ## SQ-PWG-78 | survival chain 1 (passed in pwg16; run again because the chain below takes its schematic): deployer copies the held design onto a blank on a depot
+@family server/jarsets/tech
+@feature power_grid
 > zpwg9c depot 1142 -60 1866 create:empty_schematic 1
 waitlog \[zpwg9c\] done 20
 > zpwg9c deployer 1142 -58 1866 none
@@ -614,6 +648,8 @@ reject \[zpwg\w*\] (error|unknown subcommand)
 reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 
 ## SQ-PWG-79 | rerun: survival chain 2, unetched circuit sequenced assembly (deployers with the IE copper plate, press; RecipeApplierMixin keeps the design)
+@family server/jarsets/tech
+@feature power_grid
 > zpwg9c line 1142 -60 1874 unetched
 waitlog \[zpwg9c\] done 20
 sleep 1
@@ -651,6 +687,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look loop 1 progress about 0.5; stuck at one step: the deployer at that step kept its stack (show); a different item on the end depot: a pack recipe clash on create:dough (record)
 
 ## SQ-PWG-80 | rerun: survival chain 3, acid by mixing (mixer driven through a gearbox) and etching in a heated basin
+@family server/jarsets/tech
+@feature power_grid
 > zpwg9c basin 1142 -60 1890
 waitlog \[zpwg9c\] done 20
 > zpwg9c bfill 1142 -60 1890 minecraft:water 1000
@@ -685,6 +723,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look speeds of mixer (Y -58), gearbox (Y -57) and motor (Y -57, Z 1889): all non-zero means the gearbox route works; mixer 0 with gearbox non-zero: the mixer's own connection (Create, not Power Grid; record for the scratch-test gotchas); no acid with the mixer running: another mixing recipe took the inputs (record the output); incomplete circuit without Schematic: BasinRecipeMixin
 
 ## SQ-PWG-81 | rerun: survival chain 4, the arm (driven through a gearbox) inserts parts into the incomplete circuit on a depot (ArmInteractionPointMixin)
+@family server/jarsets/tech
+@feature power_grid
 > zpwg9c depot 1146 -60 1898
 waitlog \[zpwg9c\] done 20
 > zpwg9c take 1146 -60 1890 1146 -60 1898
@@ -721,6 +761,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look still incomplete: the Assembly inserted=k/3 and missing= of the last depot show; arm and gearbox speeds (the last two shows); the arm holds nothing at the end
 
 ## SQ-PWG-82 | rerun: arm on a belt (arm driven through a gearbox): B25 (a depot output first, then the belt) and the ArmBlockEntityMixin lock; the circuit finishes on the belt
+@family server/blocks/tech
+@feature power_grid
 > zpwg9c line 1142 -60 1906 plain
 waitlog \[zpwg9c\] done 20
 sleep 1
@@ -758,6 +800,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look belt show: position about @4.5 and Assembly inserted 1 to 3 (record); rides past the arm: B25 or the lock window (slower belt motor, rerun); loose parts on the belt: powerGrid$handleBelt not reached; arm speed in the last show
 
 ## SQ-PWG-83 | rerun: battery sequenced assembly with acid (IE copper plate deployer, spout step)
+@family server/blocks/tech
+@feature power_grid
 > zpwg9c line 1142 -60 1882 battery
 waitlog \[zpwg9c\] done 20
 sleep 1
@@ -791,6 +835,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look loop 2 step=6; a byproduct (conductive_casing, create:copper_sheet, zinc_sheet at 5 / 2 / 2 %) in "loop done": rerun this row and record; spout never fills: the step order or the spout fluid
 
 ## SQ-PWG-85 | rerun: boost by deployers (Unbreaking now on the probe tools): depot, no second boost, belt (saw, zapper)
+@family server/blocks/tech
+@feature power_grid
 > zpwg9c depot 1102 -60 1930
 waitlog \[zpwg9c\] done 20
 > zpwg9d tool 1102 -60 1930 powergrid:portable_drill 30
@@ -844,6 +890,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look keys of the boosted drill and saw include Boosted, Damage, display, Enchantments, ProbeKeep; deployer hands: 1102 x1, 1106 still x2 after 200 ticks (baton boosted once), belt deployer x2 (saw and zapper)
 
 ## SQ-PWG-88 | rerun on pigs: boosted Electro-Baton (20 and 26 max health) and Electro-Zapper (single, chain, low power, empty) against SQ-PWG-59 / -60
+@family server/jarsets/tech
+@feature power_grid
 > summon minecraft:pig 1100 -60 1965 {NoAI:1b}
 waitlog Summoned new 20
 > summon minecraft:pig 1104 -60 1965 {NoAI:1b,Health:26.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:26.0d}]}
@@ -928,6 +976,8 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look the 26-health pig's maxHealth line (if the attribute did not take, record and compare amp with (30 - maxHealth) x 1); deltas: single -16, chain -5.333 each, low power -3.2 each on all three, empty -8; the fake player's missing-connection line after a zap is expected (as SQ-PWG-60)
 
 ## SQ-PWG-89 | rerun: electrical gizmo sequenced assembly, two lines (Z 1985 and 1988; the byproduct chance is 20 %)
+@family server/blocks/tech
+@feature power_grid
 > zpwg9c line 1102 -60 1985 plain
 waitlog \[zpwg9c\] done 20
 sleep 1
@@ -978,12 +1028,16 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
 look both loop done lines (record each output: electrical_gizmo or a byproduct: zinc_sheet 7 %, polished_rose_quartz 5, gold_nugget 3, copper_nugget 2, repeater 3); two byproducts: rerun this row at Z 1987 / 1990 is not free (chunk row shared with P10 at 1995): pick Z 1925
 
 ## SQ-PWG-SETUP63 | forceload X 1290 to 1320, Z 1590 to 1615 for the SQ-PWG-63 rerun; clear its animals (not a row)
+@family server/load/tech
+@feature power_grid
 > forceload add 1290 1590 1320 1615
 sleep 5
 > kill @e[type=!minecraft:player,x=1290,y=-64,z=1590,dx=30,dy=40,dz=25]
 sleep 2
 
 ## SQ-PWG-63 | rerun with the p8 direct use (fake-player clicks no longer go through Create's value box handler): PWG-38 modular display: insert, flip coils, module type, dye and wrench on the slot, value box, removal, burnout, drops
+@family server/blocks/tech
+@feature power_grid
 > zpwg3 place 1300 -60 1600 powergrid:modular_display facing=north
 > zpwg8 fp 1300 -60 1598
 > zpwg8 hold powergrid:display_module 4

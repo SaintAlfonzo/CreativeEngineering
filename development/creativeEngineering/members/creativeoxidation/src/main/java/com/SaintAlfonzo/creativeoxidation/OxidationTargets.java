@@ -3,16 +3,20 @@
 package com.SaintAlfonzo.creativeoxidation;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 /**
  * The block ids that carry the stage and waxed properties (plan_creative_oxidation.md 2.1 and 2.2: 32 Create and Create
- * Deco blocks with upstream art, the 2 Design n' Decor blocks upstream's dndecor art fits), and the B1 fix: upstream added the properties to every
+ * Deco blocks with upstream art, the 2 Design n' Decor blocks upstream's dndecor art fits, and since R27 the Design n'
+ * Decor copper boiler, bolt, catwalk and floodlight with Design n' Decor 2.2b art), and the B1 fix: upstream added the properties to every
  * block of 48 classes (all iron bars, doors, panes, casings, windows, pillars). Here a mixin on Registrate's
  * BlockBuilder.createEntry names the block being built ({@link #beginBuild}), and StateDefinition.Builder.create adds
  * the properties only when that pending id is a target ({@link #takeForStateDefinition}). Create, Create Deco and
  * Design n' Decor all register their blocks through Registrate.
+ *
+ * Create Deco's decorative copper coin and coinstack do not age (R50).
+ *
+ * The copper cauldron (blocks/new #16) is our own block: it has the properties in its own state definition, not from here.
  *
  * No Minecraft types here, so tools/test_creative_oxidation.sh can check the decision without a game.
  */
@@ -42,8 +46,6 @@ public final class OxidationTargets {
 		"createdeco:copper_bars_overlay",
 		"createdeco:copper_catwalk",
 		"createdeco:copper_catwalk_stairs",
-		// upstream's createdeco:copper_coinstack (Create Deco 2.x block id); in 1.3.3 copper_coinstack is the item
-		"createdeco:copper_coinstack_block",
 		"createdeco:copper_hull",
 		"createdeco:copper_mesh_fence",
 		"createdeco:copper_sheet_metal",
@@ -52,16 +54,15 @@ public final class OxidationTargets {
 		"createdeco:locked_copper_door",
 		"createdeco:red_copper_lamp",
 		"createdeco:yellow_copper_lamp",
+		"design_decor:copper_boiler",
+		"design_decor:copper_bolt",
+		"design_decor:copper_catwalk",
+		"design_decor:copper_floodlight",
 		"design_decor:copper_large_chain",
-		"design_decor:copper_light"
+		"design_decor:copper_light",
+		"creativeoxidation:copper_cauldron"
 	);
 	public static final Set<String> BLOCK_IDS = Set.copyOf(ORDERED_BLOCK_IDS);
-
-	/**
-	 * Target blocks whose item is not a BlockItem of the block: item id -> block id. Create Deco 1.3.3's coin stack block
-	 * drops and is placed by the plain item createdeco:copper_coinstack (CoinStackItem).
-	 */
-	public static final Map<String, String> PLACER_ITEMS = Map.of("createdeco:copper_coinstack", "createdeco:copper_coinstack_block");
 
 	/** The id of the block Registrate is constructing on this thread, or null. */
 	private static final ThreadLocal<String> PENDING = new ThreadLocal<>();
@@ -75,20 +76,6 @@ public final class OxidationTargets {
 
 	public static boolean isTarget(String namespace, String path) {
 		return isTarget(namespace + ":" + path);
-	}
-
-	/**
-	 * An item that carries a target's stage (drops, P3): a BlockItem of a target block ({@code blockItemBlockId}, null
-	 * for other items), or one of {@link #PLACER_ITEMS}. A glass or encased fluid pipe drops the plain fluid pipe item,
-	 * which takes the stage too.
-	 */
-	public static boolean isTargetItem(String itemId, String blockItemBlockId) {
-		return isTarget(blockItemBlockId) || PLACER_ITEMS.containsKey(itemId);
-	}
-
-	/** The target block a non-BlockItem places ({@link #PLACER_ITEMS}), or null. */
-	public static String placedBlockOf(String itemId) {
-		return itemId == null ? null : PLACER_ITEMS.get(itemId);
 	}
 
 	/** Registrate is about to construct the block {@code modid:name} on this thread. */

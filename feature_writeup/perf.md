@@ -6,38 +6,6 @@ The pack's own JFR events (3.6, 2026-10-26) are built, headless-tested, scratch 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=6ecd3e8c1582 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 25 open TODO rows (Bug 1, Planned 3, Pinned 1, In Progress 2, Testing 18), 3 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `pack/server #25` | Bug | S~ P | Generated falling blocks fall on first tick |
-| `gear/tuning #16` | Planned | S C | Audit trimmable armors and their trim render cost |
-| `pack/server #12` | Planned | S P T | Heap near the cap (server 6 GB, client 10 GB) |
-| `tooling/generators-and-tests #8` | Planned | S | Feature tests for Creative Common and the in-tree mods |
-| `structures/terrain #4` | Pinned | S C P | Avoid straight lines in worldgen noise |
-| `pack/server #21` | In Progress | S~ P | Block state count |
-| `pack/server #38` | In Progress | C | Client swapping, Nether DH, season color cost, log spam (live client recording 2026-11-07) |
-| `pack/server #9` | Testing | S~ | Performance tooling gaps |
-| `pack/server #10` | Testing | S+ C~ P | Armor Trims JEI page costs 58 s per world join |
-| `pack/server #11` | Testing | S+ P T | Distant Horizons cost on server and client |
-| `pack/server #13` | Testing | S~ C P | Worldgen 3.5x slower than 2026-09-28 |
-| `pack/server #14` | Testing | S+ C P | Cave plants drop as items when chunks first tick |
-| `pack/server #15` | Testing | S+ P | KubeJS per-dimension tick handlers |
-| `pack/server #16` | Testing | C~ P | CTM model bake at client startup |
-| `pack/server #17` | Testing | S+ P | WorldEdit init on every server start |
-| `pack/server #18` | Testing | S+ P | Stronghold rings recomputed every start |
-| `pack/server #19` | Testing | S+ P | Biome tuner solve on every launch |
-| `pack/server #20` | Testing | S+ P | Item merge swap passes in the recipe event |
-| `pack/server #22` | Testing | S+ C~ P | ModernFix evaluation |
-| `pack/server #24` | Testing | S+ C P | Season tint cost in client chunk meshing |
-| `pack/server #26` | Testing | S+ P | Copycats occlusion check throws on unkeyed holders |
-| `pack/server #29` | Testing | S+ P | Immersive Weathering random-tick dispatch |
-| `pack/server #30` | Testing | S~ P | Whistle goal and underground bees |
-| `pack/server #31` | Testing | S+ P T | Mob cap levels, spawn radius and vertical band |
-| `pack/server #36` | Testing | S P | Forced mob-cap level 2 spawns no monsters on a superflat |
-<!-- generated:status_index end open_work -->
-
 The server records what it spends CPU time on, all the time, at a cost too small to measure: Java Flight
 Recorder (JFR), built into Java, no mod. When it lags, `perf/dump.sh` on the server saves the last minutes to a
 `.jfr` file. On the dev machine, `tools/perf/perf_report.py` turns that file into one HTML page that answers
@@ -170,7 +138,7 @@ command line alone; with several servers running it asks for `-ServerPid`.
 ### 3.5 Server report: `report.sh` on the server, `ingest_report.py` here
 
 One command on the server gathers everything a crash or lag investigation needs into one archive; one command
-here turns it into a start page. Designed in [plan_1.0.3.md](plan_1.0.3.md) section 2 (PR).
+here turns it into a start page. Designed in [plan_1.0.3.md](plans_archive/plan_1.0.3.md) section 2 (PR).
 
 **`server/perf/report.sh [window] [tag]`** (default window 30m) -> `perf/reports/<date>-<time>[-tag].zip`
 (`.tar.gz` without `zip`). The table of contents is in `server/perf/README.md`. Behaviour:
@@ -271,7 +239,7 @@ Closes the blind spots of sampling (section 4) with measured times. Creative Com
   table on a synthetic 20 s recording and still renders a 1.0.x recording with a note. Mixin application, the SRG
   targets in a live JVM and the overhead need the scratch server (SQ-PF).
 
-### 3.7 Markdown report and `sp.sh wait` (2026-11-29, T1 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #14`)
+### 3.7 Markdown report and `sp.sh wait` (2026-11-29, T1 of [plan_load_tick_perf.md](old_plans_need_execute/plan_load_tick_perf.md) 3b, TODO `performance-and-server #14`)
 
 `perf_report.py` writes `perf/reports/<name>.md` next to the HTML report (unchanged; `--no-html` skips it). Code:
 `tools/perf/report_md.py`. Sections, in order:
@@ -345,7 +313,7 @@ Tests:
 - [ ] **PF-24 `sp.sh wait` live:** recording from attach to exit, sidecar written twice, both reports built, the
   Loading section covers the stages after the attach (CQ-PF-03).
 
-### 3.8 Server tick hooks, normal and deep level (2026-11-29, T2 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #15`)
+### 3.8 Server tick hooks, normal and deep level (2026-11-29, T2 of [plan_load_tick_perf.md](old_plans_need_execute/plan_load_tick_perf.md) 3b, TODO `performance-and-server #15`)
 
 Measured times for the parts of the server tick that 3.6 only saw in CPU samples. Code in Creative Common
 `perf/` (`PerfTickEvents` the events, `PerfT2` switching, levels and the per-second flush, `PerfTimer` nested timers,
@@ -389,8 +357,11 @@ per id, and the biggest ids join the top causes (by self time where the hook has
   top causes). A call inside an already timed hook is always timed, so self times stay exact; listener calls are the exception (they keep their own stride: no parent subtracts them, and with the nested rule events posted inside timed entity ticks made about 1,000 listener calls a tick timed, 2.8 ms per tick with HPET; fixed 2026-11-29, SQ-PF-16). Path searches,
   functions and command blocks are rare and always timed. The deep level times every call of its hooks; its cost
   estimate (deep timer calls x clock pair cost / server tick time of the window) is in the report header.
-  The 3.6 entity and block entity hooks time every tick, so on this machine they cost about 2.4 us per entity tick:
-  a follow-up, not changed here.
+  The 3.6 entity and block entity hooks time every tick, so on this machine they cost about 2.4 us per entity tick
+  while a recording runs. The report takes that out again (`report_md.py` `drop_hook_cost`, 2026-12-24,
+  `performance-and-server #21`): the clock cost the game measured at load times the timed calls. Run conditions show it
+  per tick beside the mean tick without it, and the entity and block entity tables, the mods and Top causes have it
+  subtracted. Without a recording a hook reads one flag (owner, 2026-12-24: hooks may cost time only while testing).
 - **Overhead with recording off:** one static boolean per hook call (0.6 ns per random tick start and end pair,
   headless). At the normal level on the HPET machine: about 165 ns per random tick at a 1/16 stride, headless; the
   live A/B is SQ-PF-16.
@@ -424,7 +395,7 @@ Tests:
 - [x] **PF-28 Deep level live:** `/cdevperf deep 60`, the window and cost in the report, the deep tables (SQ-PF-15). PASS r1129pf 2026-11-29.
 - [x] **PF-29 Normal-level cost A/B:** within run-to-run noise (SQ-PF-16). PASS r1129pf 2026-11-29 after the listener stride fix (db1d73598): mean tick 18.5, 17.2 ms on vs 17.0, 16.8 ms off; before it 19.8, 19.1 vs 17.0, 16.2.
 
-### 3.9 Loading events and recording from launch (2026-11-29, T5 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #18`)
+### 3.9 Loading events and recording from launch (2026-11-29, T5 of [plan_load_tick_perf.md](old_plans_need_execute/plan_load_tick_perf.md) 3b, TODO `performance-and-server #18`)
 
 Measured times for loading, which 3.7's Loading section only had from log lines and samples. Code in Creative Common
 `perf/` (`PerfLoadEvents` the events, `PerfLoad` the logic, `PerfLoadStages` the stage marks on both sides) and
@@ -491,7 +462,7 @@ Tests:
 - [ ] **PF-32 Client from launch:** `sp.sh launch-args`, the whole timeline from JVM start to ready, JEI plugins and
   filter parts (CQ-PF-05). partial r1129pf 2026-11-29: the capture client records from JVM start (eval_client.py), Loading timeline, JEI steps, plugins and filter parts all filled; `sp.sh launch-args` itself not used (the owner's launcher config is not edited unattended).
 
-### 3.10 World generation and lighting (2026-11-29, T3 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #16`)
+### 3.10 World generation and lighting (2026-11-29, T3 of [plan_load_tick_perf.md](old_plans_need_execute/plan_load_tick_perf.md) 3b, TODO `performance-and-server #16`)
 
 Measured times for chunk generation and the light engine, which 3.6 to 3.8 only saw as the `Worker-Main` share of the
 samples and vanilla's `minecraft.ChunkGeneration`. Code in Creative Common `perf/` (`PerfGenEvents` the events, `PerfGen`
@@ -567,7 +538,7 @@ Tests:
 - [x] **PF-39 Launch switch:** named density functions timed, no codec exception (SQ-PF-20). PASS r1129pf 2026-11-29.
 - [x] **PF-40 Normal-level cost A/B:** pregen rate within run-to-run noise (SQ-PF-21). PASS r1129pf 2026-11-29: 729 chunks in 57, 54 s with the hooks, 55, 53 s without (same-setting spread 2 to 3 s).
 
-### 3.11 Client frames (2026-11-29, T4 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #17`)
+### 3.11 Client frames (2026-11-29, T4 of [plan_load_tick_perf.md](old_plans_need_execute/plan_load_tick_perf.md) 3b, TODO `performance-and-server #17`)
 
 Measured frame times on a client, which 3.7's Client frames section only had from render-thread samples. Code in
 Creative Common `perf/` (`PerfFrameEvents` the events, `PerfFrames` the logic, `PerfMixinScan` the other-mixin names),
@@ -785,6 +756,8 @@ Notes:
 
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): PASS SQ-ATC-02, -03, -04, SQ-PF-02, -05, SQ-WE-03, -04; not run SQ-WE-04b.
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-WE-04b.
+- SQ-PF-01 FAIL 2026-12-01 (r1130w2): `/cdevperf status` hooks line lists entity tick, random tick, chunk tick, natural spawning and others as not run with a pig and hopper ticking (TODO `pack/server #9`)
+- SQ-PF-02 FAIL 2026-12-01 (r1130w2): report has no Entity types table (no minecraft:pig) with a pig ticking, same cause as SQ-PF-01 (TODO `pack/server #9`)
 
 - [ ] **PF-01 recording starts:** deploy the build that includes `server/` and start the server with
   `LaunchServer.sh`/`.bat` -> the console shows `Started recording 1`, `perf/jfr-repo/<date>_<pid>/` exists,
@@ -966,7 +939,7 @@ list or call `contains`.
   Armor Trims lists; `contains` answers from a set. Same entries and order as Armor Trims builds.
 
 Tests: SQ-ATC-01 to -04 (scratch server, probe `tools/armor_trims_cache_test/atc_probe.js`), CQ-ATC-01 to -03
-(client, JEI start time and trim rendering) in [scratch_queue.md](testing/scratch_queue.md).
+(client, JEI start time and trim rendering) in `scratch_queue.md` (removed 2026-12-01).
 
 ### 10.4 Fix for finding 6: horse walks (built 2026-10-27; scratch 2026-10-27 found `level.players()` broken, fixed; player check PASSED on a bot 2026-10-28, SQ-HT-02 / -03)
 
@@ -978,7 +951,7 @@ Before: 16 Rhino calls per tick per script, and a full entity walk of every load
 1 call per tick per script, which returns at the modulo check on all but one tick per interval.
 Side effect: a horse in a loaded dimension with no player in it (spawn chunks, chunk loaders) no longer gets the
 effect or the repair until a player enters. The player-slot passes (`PlayerEvents.tick`) are unchanged.
-Tests: SQ-HT-01 to -03 in [scratch_queue.md](testing/scratch_queue.md), AE-11 / AE-12 in game.
+Tests: SQ-HT-01 to -03 in `scratch_queue.md` (removed 2026-12-01), AE-11 / AE-12 in game.
 
 ### 10.5 CTM model bake (finding 8, investigated 2026-10-27; CTM removed 2026-10-27, out of 1.1.04)
 
@@ -1002,7 +975,7 @@ Options were: remove CTM (those two blocks lose connected textures, about 20 s b
 `getMaterials` / `getDependencies` per unbaked model inside `onModelBake`. No 1.19.2 Forge replacement found.
 
 **Done 2026-10-27: CTM removed.** Jar moved to `disabledmods/`, `mod_sides.md` row deleted, `pack/manifest.json` and
-`MODLIST.md` regenerated (412 mods). Test: CQ-CTM-01 in [scratch_queue.md](testing/scratch_queue.md).
+`MODLIST.md` regenerated (412 mods). Test: CQ-CTM-01 in `scratch_queue.md` (removed 2026-12-01).
 
 ### 10.6 Fix for finding 5: no drops from first-tick water (built 2026-10-27, scratch server PASSED 2026-10-27)
 
@@ -1043,7 +1016,7 @@ items.
 Side effects: inside the window a player's water, or any block a fluid tick breaks there, also drops nothing (only in
 never-visited land). Not covered: drops from later scheduled block ticks (sugar cane, cactus, bamboo checking their
 support a tick after the flow), and the falling gravel and sand from generated `block_ticks`.
-Tests: SQ-FTW-01 to -05, CQ-FTW-01 in [scratch_queue.md](testing/scratch_queue.md); count with
+Tests: SQ-FTW-01 to -05, CQ-FTW-01 in `scratch_queue.md` (removed 2026-12-01); count with
 `python3 tools/perf/eval/entity_census.py WORLD`.
 
 ### 10.7 Finding 4 traced: EarthFill and the noise stage (investigated 2026-10-27; options 1-4 built, 10.8)
@@ -1108,7 +1081,7 @@ structures 1.1%, and an unknown part of `JigsawStructure` (2.1%, assembles befor
 
 Owner decision 2026-10-27: build options 1-4, the cliffs change to terrain accepted. Option 5 is NOT TO BE BUILT (owner decision 2026-10-27: small gain, touches the determinism contract; TODO
 `perf #13`). Status: BUILT, installed 2026-10-27 15:14, scratch server PASSED 2026-10-27 except SQ-WGP-06 (cliffs alone) and the client rows
-(SQ-WGP-01 to -08, CQ-WGP-01/-02 in [scratch_queue.md](testing/scratch_queue.md)).
+(SQ-WGP-01 to -08, CQ-WGP-01/-02 in `scratch_queue.md` (removed 2026-12-01)).
 
 | Option | What was built | Exact? | Switch |
 |---|---|---|---|
@@ -1130,7 +1103,7 @@ igloo 0 in both. No family shifts one way, so grid 4 is kept.
 ### 10.9 Measured on scratch servers: did the fixes help? (2026-10-27 evening)
 
 Yes. Same seed, square, jar set and machine as the 10.1 evaluation; one scratch server per world, one at a time
-(`tools/perf/eval/wgp_run.sh`, series and group A run in [testing/scratch_queue.md](testing/scratch_queue.md) Run log).
+(`tools/perf/eval/wgp_run.sh`, series and group A run in `scratch_queue.md` (removed 2026-12-01) Run log).
 Jar: Creative Common 1.1.03 built 13:45 (options 1-4, Armor Trims cache, first-tick water), installed 15:14 and hard-linked
 into every world, so all seven ran the same build. DH on in all. `wgp_old` = every new option off and first-tick water
 off: the same-day "before"; `wgp_new` = as shipped.
@@ -1342,6 +1315,186 @@ client JFR of the next real launch would confirm them (`tools/perf/eval/eval_cli
 Worldgen and runtime: section 10 (options 1-4 of 10.7 built, Distant Horizons decision open in TODO
 `pack/server #11`).
 
+### 11.4 Every Compat block cut (built 2026-12-11, TODO `performance-and-server #42`, decision DF11) and D&D rose wood (`#44`)
+
+The owner marked 613 Every Compat blocks cut in [block_state_cut_list.csv](block_state_cut_list.csv) (marks
+2026-12-09, [block_state_cut_list.md](block_state_cut_list.md) "Owner marks"). These are all the furniture and decor of
+river (Upgrade Aquatic), cactus and cactus extra (Domum Ornamentum), bamboo (Quark), rubber, spirit and rose (Create:
+Dreams & Desires), rubberwood (MyrTrees), and dreamwood and livingwood (Botania). That is 15,036 counted states,
+about 30,000 real.
+
+Every Compat 2.5.36 has no switch for it: its wood and entry config is read for tabs, tags, recipes and assets, never
+at registration. Creative Common:
+- `EveryCompatCutMixin` (on `CompatModule.isEntryAlreadyRegistered`, HEAD) answers "already registered" for a cut id.
+  Every entry set (`SimpleEntrySet`, `ItemOnlyEntrySet`, `QuarkSimpleEntrySet`) asks this before it builds a block,
+  so a cut block gets no block, no item, no place in its set's block entity type and no generated assets, tags or
+  recipes. Sets built on another set skip on their own: Quark trapped chests check the chest set, and Handcrafted
+  counter and cupboard items check `counter_1` / `cupboard_1`. The mixin needs `everycomp` in its tested range
+  (`CommonMixinPlugin`). Compiling it needs the Every Compat jar in `development/creativeCommon/libs/`.
+- `compat/BlockCuts` reads the ids from `creativecommon/block_cuts.csv` in the jar. The list is in the jar because
+  Every Compat registers before any config is read. The boot log has one line:
+  `[block cuts] 613 Every Compat blocks listed as cut`.
+- Save swaps: `data/creativecommon/swaps/block_cuts.json` (`replaces`) moves every cut id to the same Every Compat
+  block in a kept wood (decision DF42). The block kind and its block entity type carry over, so a placed chest or
+  drawer keeps its contents. Every Compat's Quark chests, Storage Drawers and Handcrafted sets have block entity types
+  of their own, so a vanilla or base-mod target would leave the saved block entity on the wrong block.
+- Handcrafted item-only ids (2026-12-11, decision DF47): Every Compat's counter, cupboard, drawer and shelf items of a
+  wood register only while its base block (`counter_1`, `cupboard_1`, `shelf_1`) does, so they vanish with the cut;
+  the board item has no condition and still registers. The same swap file moves the 35 `everycomp:hc/<wood>_board`,
+  `_counter`, `_cupboard`, `_drawer` and `_shelf` ids of dreamwood, livingwood, rubber, spirit, rubberwood, bamboo
+  and river to the same item in DF42's kept wood (checked against the item dump; never cut ids, so the board swaps
+  stay inert while boards register). Rose's five are in the D&D list below. Survivor rules of the merged woods
+  versus the cut: DF46.
+- Both files come from `tools/gen_block_cuts.py`, which reads the owner marks. The `block_cuts` check in check_all
+  fails when they are out of date, or when a survivor is not usable (2026-12-11, `performance-and-server #45`): a cut
+  id itself (either list), not registered on the current jars (the item dump; a Handcrafted numbered block counts when
+  its wood has a Handcrafted item; `--blocks <state range dump>` adds a block list), or hanging on a cut set (a Quark
+  trapped chest on its chest, a Handcrafted counter, cupboard, drawer or shelf item on its `_1` block, anything of a
+  wood whose planks `MOD_CUTS` cuts). Candidates that fail are skipped in the DF42 order. Some rows the cut list keeps
+  are not registered at all (`everycomp:af/vinery/cherry_drawer`, `everycomp:fd/vinery/cherry_cabinet`), so the rose
+  drawer goes to the Quark azalea drawer and the rose and rubberwood cabinets to the Quark azalea cabinet.
+  Rerun the tool after a mark changes.
+- Ids a save holds as Forge dummies: once a world loads with an id gone and no swap for it, Forge 1.19.2 keeps a
+  one-state dummy block under the id and lists it as `dummied` in the save; every later load re-creates the dummy
+  before `MissingMappingsEvent`, so no swap fires. The Domum Ornamentum cactus ids (116; the current jars register
+  none of them, cut or not) were dummies in `Workspace` this way. `GameDataDummySwapMixin` (on
+  `GameData.injectSnapshot`, HEAD) takes every dummied id a swap list moves, and whose survivor is registered, off the
+  save's dummied list, so it is missing as usual and `SwapRemapper` remaps it. Boot log:
+  `[swaps] N dummied id(s) in the save handed back to the swap lists`. Ids listed as removed keep the dummy.
+
+`Workspace` census (`tools/block_census.py`, all statuses, 2026-12-10/11): 9 cut ids placed, 71 blocks in 4 overworld
+chunks:
+
+| Placed id | Count | Chunk | Survivor |
+|---|---|---|---|
+| `everycomp:af/create_dd/rose_drawer` | 1 | 14 5 | `everycomp:af/quark/azalea_drawer` |
+| `everycomp:fd/botania/dreamwood_cabinet` | 1 | 14 5 | `everycomp:fd/quark/ancient_cabinet` |
+| `everycomp:q/create_dd/rose_chest` | 1 | 14 5 | `everycomp:q/vinery/cherry_chest` |
+| `everycomp:q/botania/dreamwood_ladder` | 7 | 4 7 | `everycomp:q/vinery/cherry_ladder` |
+| `everycomp:q/botania/livingwood_ladder` | 9 | 4 7 | `everycomp:q/vinery/cherry_ladder` |
+| `everycomp:q/domum_ornamentum/cactus_extra_ladder` | 7 | 4 7 | `everycomp:q/vinery/cherry_ladder` |
+| `everycomp:q/domum_ornamentum/cactus_ladder` | 43 | 4 7 | `everycomp:q/vinery/cherry_ladder` |
+| `everycomp:q/domum_ornamentum/cactus_chest` | 1 | 3 -2 | `everycomp:q/vinery/cherry_chest` |
+| `everycomp:sd/quark/bamboo_full_drawers_1` | 1 | 13 2 | `everycomp:sd/quark/azalea_full_drawers_1` |
+
+Catalogs cleaned: the 368 `item_dict.js` entries for cut ids (no script used their keys), and the three cut
+picture-frame lines in `kubejs/data/creativeengineering/kubejs/engineering/fabric.js`. Left to regenerate from the next
+dump (not hand-edited): the physics family tags (`required: false` entries, `item_physics_audit.py`), the WTHIT
+silk-touch list (`gen_silk_touch_blocks.py`) and `jei_world/stripping/generated.json`. The JEI world tab skips ids that
+are not registered.
+
+Create: Dreams & Desires rose wood (built 2026-12-11, TODO `performance-and-server #44`, decision DF45): its own 13
+blocks (541 real states: planks 1, slab 6, stairs 80, four logs and woods 12, fence 32, fence gate 64, pressure plate
+2, button 24, trapdoor 64, sliding door 256), the Steam 'n' Rails rose tracks built on it (standard, wide and narrow, 76
+states each, 228) and their 3 incomplete items, and the ids other mods build from the rose wood type: Supplementaries
+hanging sign and sign post, Supplementaries Squared item shelf, Immersive Weathering bark, and the 5 Handcrafted items of
+Every Compat whose blocks #42 already cut. That is 769 states, plus the hanging sign and shelf blocks. D&D has no
+switch; Creative Common:
+- `DesiresWoodCutMixin` (on `WoodEntry.create`, HEAD) answers a cut wood with the mod's own `WoodTypes.NA` entry, which
+  registers nothing and leaves every field null. The wood is cut when `create_dd:<wood>_planks` is in the list.
+- `DesiresWoodTypeCutMixin` guards the two runtime readers of those fields: the sliding door block entity type's valid
+  blocks (class init; a null supplier would throw when the type is built) and `regStrippables(entry)` at common setup
+  (`entry.log.get()`). Not guarded because they never run in a game: `CuttingRecipeGen` (data generation only) and the
+  folding door partial model, which only names a model file in the jar.
+- `RailwaysDesiresTrackCutMixin` takes the cut wood out of Steam 'n' Rails' D&D track list
+  (`DreamsAndDesiresTrackCompat.register`). Without it Railways registers the rose tracks anyway: its
+  `shouldRegisterMissing` is true while D&D is loaded, with a missing slab as the sleeper.
+- With the rose planks gone, Moonlight finds no rose wood type, so the Every Compat, Supplementaries, Supplementaries
+  Squared and Immersive Weathering rose ids vanish without a mixin of their own.
+- `TagLoaderBlockCutsMixin` removes the listed ids from every loaded tag file before the tags are built. D&D names its
+  rose wood in about fifty vanilla, Forge and Create tags, and Railways its tracks in `create:tracks`,
+  `create:girdable_tracks`, `minecraft:mineable/pickaxe` and two relocation tags. A required entry that names an
+  unregistered id would drop the whole tag (the 11.3 crash cause).
+- `JsonReloadBlockCutsMixin` (on `SimpleJsonResourceReloadListener.prepare`, RETURN) leaves out every recipe that names a
+  listed id and the block loot table of every listed block, before vanilla or KubeJS parse them: 18 recipes (15 D&D, 3
+  Railways track assemblies) and 16 block loot tables in the current jars. Without it they would fail to parse, or,
+  once the swap aliases are in, turn into copies of the oak recipes.
+- The list is `creativecommon/mod_block_cuts.csv` in the jar (28 ids), the swaps
+  `data/creativecommon/swaps/mod_block_cuts.json`. Both come from the `MOD_CUTS` table in `tools/gen_block_cuts.py`,
+  which also checks every survivor against the item dumps (check_all `block_cuts`). The mixins are gated on
+  `create_dd` `[1.2c.Beta Mid-Dev,1.3)` and `railways` `[1.6.6+forge-mc1.19.2,1.7)`. Compiling needs the Steam 'n' Rails
+  jar in `development/creativeCommon/libs/`.
+- Survivors (DF45): the oak twins the pack already merged rose into (`removed_woods.js`, recipes_wood.md 2.6): D&D
+  blocks to vanilla oak (the sliding door to `minecraft:oak_door`), tracks to Railways' oak tracks, the sign and hanging
+  sign to Supplementaries oak and the bark to oak bark. The Every Compat items follow DF42 (Vinery cherry, the drawer to
+  Quark azalea), and the shelf goes to Supplementaries Squared's Vinery cherry shelf, the same block kind.
+- `Workspace` census (`block_census.py`, all three dimensions, all statuses): none of the 18 rose block ids is placed.
+- Catalogs: the 28 ids' `item_dict.js` keys and the `removedWoods.rose` group are gone. The rose tracks left
+  `global.removedWoodTracks`. The other groups also lost 162 pairs whose keys #42 had removed: undefined keys made
+  `NCH.remove` refuse the whole purge in `server_scripts/wood/removed_woods.js`.
+
+Tests:
+- [x] **PF-41 Cut list and swaps headless:** `python3 tools/gen_block_cuts.py --check` (check_all `block_cuts`): 613
+  ids, 351 survivors, outputs current (376 survivors since the 35 Handcrafted item swaps, 2026-12-11). Every survivor is in the kept rows of the cut list and in the 2026-12 dumps.
+  Creative Common builds (2026-12-11).
+- [ ] **PF-42 Boot clean:** server boot with the new Creative Common -> the log has `[block cuts] 613 Every Compat
+  blocks listed as cut`. No mixin apply error for `EveryCompatCutMixin`, no `[creativecommon]` skip warning for
+  `everycomp`, and no tag or recipe load error naming an `everycomp:` id. `/give @p everycomp:q/create_dd/rose_chest`
+  fails with an unknown item, while `/give @p everycomp:q/vinery/cherry_chest` and
+  `/give @p everycomp:hc/vinery/cherry_counter` work.
+- [x] **PF-43 State count:** turn on `[debug.block_state_sync] enabled=true` (creativedevtools-common.toml) and boot
+  once with the old Creative Common and once with the new one -> sum the state column of
+  `logs/cdev_block_state_ranges_server.txt` for both. The new file has 613 fewer `everycomp:` blocks and about 30,000
+  fewer states (record the exact drop here).
+  **PASS 2026-12-23** (r1222fx, [run doc](testing/scratch_run_2026-12-22.md) 8; old = the deployed 1.3.0 set, new =
+  the pack of that day):
+
+  | Count | Old (1.3.0) | New | Drop |
+  |---|---|---|---|
+  | All blocks | 15,363 | 15,115 | 248 (515 ids gone, 267 new) |
+  | All states | 775,846 | 763,791 | 12,055 net |
+  | `everycomp:` blocks | 929 | 432 | 497 |
+  | `everycomp:` states | | | 27,490 |
+  | D&D rose blocks (`#44`) | 16 | 0 | 16 (769 states) |
+
+  The Every Compat drop is the cut alone: every one of the 497 ids gone is on the cut list, none of the 613 is left, and
+  no `everycomp:` id was added. The other 116 listed ids (Domum Ornamentum cactus) are in neither set (no Domum
+  Ornamentum blocks), so the drop is 497 and not 613. The net total is smaller than 27,490 because other mods added blocks since 1.3.0.
+- [ ] **PF-44 Save swap:** on a copy of `saves/Workspace` (never the original) with the new jar -> the log's
+  `[swaps]` lines show the 9 placed ids remapped, a `dummied id(s) in the save handed back` line (the Domum
+  Ornamentum cactus ids, dummies in `Workspace`) and no `survivor is not registered`. After a save,
+  `block_census.py <copy> <the 9 ids>` finds 0 and the survivors are in chunks 14 5, 4 7, 3 -2 and 13 2 (the rose
+  drawer as `everycomp:af/quark/azalea_drawer`, 2026-12-11). The cherry chests and the azalea drawers hold the same
+  items as the rose and cactus chests, the rose drawer and the bamboo drawer did: use
+  `/data get block` on the copy before (old jar) and after. Handcrafted items: with the old jar put
+  `everycomp:hc/botania/dreamwood_counter`, `everycomp:hc/upgrade_aquatic/river_shelf` and
+  `everycomp:hc/quark/bamboo_drawer` in a chest of the copy (`/item replace block`) -> after the new jar the chest
+  holds `everycomp:hc/quark/ancient_counter`, `everycomp:hc/upgrade_aquatic/driftwood_shelf` and
+  `everycomp:hc/quark/azalea_drawer`.
+- [ ] **PF-45 Client look:** on a client of that copy -> the swapped chests, drawers, cabinet and ladders render with
+  their textures (no purple-black), the chests open, and JEI lists no Every Compat item of the cut woods (search
+  `rose_`, `dreamwood_`, `river_`), except the Handcrafted boards, which still register (DF47).
+- [x] **PF-120 Rose cut list headless:** `python3 tools/gen_block_cuts.py --check` -> "other mods: 28 ids, 28
+  survivors", every survivor in the item dumps. A javac harness on the built classes: `BlockCuts` cuts D&D Rose and the
+  rose tracks and keeps Smoked, Rubber and Spirit, and the `create_dd:rose_logs` tag is not listed. Creative Common
+  builds (2026-12-11).
+- [ ] **PF-121 Rose boot clean:** server boot with the new Creative Common -> the log has `[block cuts] 28 block and item
+  ids of cut woods of other mods listed`, `[block cuts] Create: Dreams & Desires Rose wood left out`, `[block cuts] 18
+  recipes of cut woods left out` and `[block cuts] 16 block loot tables of cut woods left out`. No mixin apply error for
+  the three D&D and Railways mixins, no `[creativecommon]` skip warning for `create_dd` or `railways`, no `Couldn't load
+  tag` and no recipe or loot parse error naming `create_dd:` or `railways:`. Railways logs `Registering tracks for
+  Dreams and Desires` once. `[removedWoods] 3 woods merged into oak`, no `[itemMerges] ... already merged` line, and
+  the `removed_woods.js` recipe purge raises no `remove refused`. `/reload` repeats the two "left out" lines and no
+  error.
+- [ ] **PF-122 Rose ids gone:** `/give @p create_dd:rose_planks`, `create_dd:rose_door`,
+  `railways:track_create_dd_rose` and `supplementaries:create_dd/hanging_sign_rose` fail with an unknown item.
+  `/give @p create_dd:smoked_door` and `railways:track_create_dd_smoked` work. A smoked sliding door placed and opened
+  slides (its block entity loads), a stripped smoked log comes from axing a smoked log, and an oak or smoked plank still
+  mines faster with an axe (`minecraft:mineable/axe` intact). JEI search `rose` shows no rose wood, track, sign, shelf or
+  bark.
+- [ ] **PF-123 Rose swap:** on a copy of `saves/Workspace` (never the original) with the old jar, fill a chest with
+  `/item replace block <chest> container.N with ...` (not through the inventory: the pack's merge turns rose items in
+  a player's inventory into oak): a rose plank, rose sliding door, rose track and rose hanging sign. Then load the copy
+  with the new jar -> the chest holds
+  oak planks, an oak door, an oak track and a Supplementaries oak hanging sign, and the log's `[swaps]` lines name no
+  `survivor is not registered`. Add `everycomp:hc/create_dd/rose_counter` and `everycomp:hc/create_dd/spirit_shelf`
+  (the latter from the 2026-12-11 Handcrafted swaps): they come back as `everycomp:hc/vinery/cherry_counter` and
+  `everycomp:hc/architects_palette/twisted_shelf`.
+- [ ] **PF-124 Rose state count:** with `[debug.block_state_sync] enabled=true`, sum `logs/cdev_block_state_ranges_server.txt`
+  for the old and new Creative Common (PF-43's two boots can serve) -> no `create_dd:*rose*` or
+  `railways:track_create_dd_rose*` row; record the drop here (expected about 770 more states than the Every Compat cut
+  alone).
+
 ## 12. Overall measurement, 2026-10-27 night (all changes together)
 
 Owner request: one overall before/after, no per-fix worlds. Same seed (-8188900049893920259), square, machine and
@@ -1497,7 +1650,7 @@ queue runs driven through `scratch_server.sh` only. Servers the suite owns (`srv
 | `collect.sh` (background, every 5 s): per boot `boots/NN_level/meta.env` (start, level, type, seed, jar-list hash, JVM args), `proc.tsv` (CPU seconds, RSS, threads), `latest.log` every 30 s; at exit it moves `perf/exit/hotspot-pid-PID-*.jfr` in (or copies the left-over `jfr-repo` folder), with the console tail and crash reports | BUILT; first live use is the next bulk run |
 | `session_report.py`: per boot `perf_report.py` HTML and `ticks.tsv` (ServerTick, ChunkWait, slow KubeJS); `summary.md` / `summary.json` with boots (launch to Done, `Done (`, KubeJS recipe event, RSS, how it ended), segments by mark (tick median / p95 / max / over 50 ms, busy %, CPU cores, chunk waits, slow KubeJS calls, change against a baseline session) and every tick over 50 ms with the commands sent in the 60 s before (`summary.json`, `worst_ticks.tsv`; `summary.md` shows the 50 longest; the cap of 25 was lifted 2026-10-28, owner: summaries never capped); malformed `proc.tsv` rows skipped | BUILT; first live run 2026-10-28 (session `q1028`, 8 boots: collector, exit-recording move, killed-boot `repo/` copy and segment stats all worked; run `report` between boots to keep the summary current) |
 
-How to use it in a bulk run: [testing/scratch_queue.md](testing/scratch_queue.md), "Perf session". Output in
+How to use it in a bulk run: `scratch_queue.md` (removed 2026-12-01), "Perf session". Output in
 `perf/sessions/<name>/` (untracked). The collector never parses while a server is up (that would load the CPU it
 measures); run `report` after the last server stops. Segments assume one scratch server at a time (the
 one-JVM rule); a mark applies to whichever server is up.
@@ -1805,7 +1958,7 @@ and the local-cap path in `MobCapMixin`. Note: `#forge:monsters` does not hold z
   call, not a recompile loop). Candidate: disable `jdk.Deoptimization` in `server/perf/ce-server.jfc` so the 512 MB cap
   keeps the full 30 min.
 
-### 19.1 Built (2026-11-07 evening; Creative Compat and Creative Calendar built, NOT installed: game running)
+### 19.1 Built (2026-11-07 evening; Creative Compat and Creative Atmosphere built, NOT installed: game running)
 
 - **Log spam**: Compat `compat/LogSpamFilter`, a config-level filter on the running log4j context (installed in the
   Compat constructor). Each listed message passes once per session after an info note, the rest are denied. Listed:
@@ -1829,7 +1982,7 @@ and the local-cap path in `MobCapMixin`. Note: `#forge:monsters` does not hold z
   per dimension: `SeasonBiomeConfigMixin` (HEAD returns a known answer, RETURN stores; the tag overrides store too),
   new `SeasonServerConfigMixin` (`isDimensionWhitelisted`), `SeasonColorUtilMixin` @Redirect of the two
   `BooleanValue.get()` (require 2). Cleared on TagsUpdatedEvent (`SeasonTypes.onTagsUpdated`) and on
-  ModConfigEvent Loading/Reloading of Creative Calendar and of Serene Seasons (its own mod bus through
+  ModConfigEvent Loading/Reloading of Creative Atmosphere and of Serene Seasons (its own mod bus through
   `FMLModContainer.getEventBus()`). Season and sub-season are still read live. Expected: about 350 of the 546
   getBiomeColor samples gone; the rest is Xaero's registry lookup (`MappedRegistry.get`, 44) and the color math.
   Not changed: Xaero `biome_blending` (true); turning it off would cut the calls 9x more but gives hard biome edges.
@@ -1870,7 +2023,7 @@ work) cut the "via portals" share, fog color sampling most of all.
 
 Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-HT-02 BATCH-FAULT (not judged: scratch server spawn-animals=false discards summoned horses; needs @@prep spawn-animals=true on HT.qb section 1, rerun in R2); SQ-IPO-01 BATCH-FAULT (not judged, stale 770,959 baseline in the shell guard, now the 2^20 ceiling, rerun queued); SQ-IPO-02 BATCH-FAULT (not judged: no truss formed at 2706 -57, needs Immersive Posts truss mechanics, rewrite pass).
 
-## 20. World load and server tick fixes (2026-11-29, [plan_load_tick_perf.md](plan_load_tick_perf.md))
+## 20. World load and server tick fixes (2026-11-29, [plan_load_tick_perf.md](old_plans_need_execute/plan_load_tick_perf.md))
 
 Design, baseline and rulings are in the plan; status in the TODO rows `performance-and-server #9` to `#11`.
 
@@ -1893,6 +2046,15 @@ Design, baseline and rulings are in the plan; status in the TODO rows `performan
   `isSleeping` (`m_5803_`) returns it for villagers. Room For Two 0.2.0's `EntityMixin` (`getBoundingBox` TAIL) calls
   `Villager.isSleeping` on every box read; MCA's `VillagerEntityMCA` extends `Villager` and its `onSyncedDataUpdated`
   calls super, so both kinds are covered.
+- **JEI search cache** (P5, row `#13`; built 2026-12-24, Creative Compat `compat/jei/JeiSearchCache`): the tooltip
+  strings (`#`) and colors (`^`) of every JEI entry are stored in `config/creativecompat/jei_search_cache.gz` (untracked,
+  not shipped) and used at the next JEI start; in the measured join they were 7.4 of the filter step's 11.1 s. The search
+  tree is still built each time. Stale: colors when a jar, resource pack, pack asset or startup script changed; tooltips
+  also on any script, data or config change (configs by content; `FolderState` lists what is skipped), the language and
+  the advanced-tooltip setting. The log names the first five changes. After a cached start the tooltips are made again,
+  1 ms per client tick, and changed ones are stored for the next join. On-screen tooltips are always live. Known stale
+  until then: food history and tag lines. Switch `[jei] searchCache`; off deletes the file. Tests
+  `tools/test_jei_search_cache.sh`, CQ-PF-09, CQ-PF-10.
 - **JEI start cheap fixes** (P4, row `#12`; measured in the final pass):
   - The plantable tooltip line moved from `kubejs/client_scripts/plantable_tooltip.js` (now an empty stub, so a pack
     update overwrites it) to Common `client/PlantableTooltip`, run by `client/AllItemTooltips` through
@@ -1906,7 +2068,7 @@ Design, baseline and rulings are in the plan; status in the TODO rows `performan
     nested Spice of Life configs' `matchesAnyPattern(id, patterns)` answered once per item id and pattern list (keyed by
     the list's identity, which Forge's ConfigValue cache replaces on load and reload), cleared on `onConfigReload`.
 
-Measured 2026-11-29 (r1129pf, numbers in [plan_load_tick_perf.md](plan_load_tick_perf.md) 4.1): server start to join
+Measured 2026-11-29 (r1129pf, numbers in [plan_load_tick_perf.md](old_plans_need_execute/plan_load_tick_perf.md) 4.1): server start to join
 56 -> 12 s, command functions 10.3% -> 0.1%, Room For Two hook gone from the sampled mods; P4 gave no measurable JEI
 gain (filter about 12 s either way, JEI start 1 to 2 s slower on the perf hold jars).
 
@@ -1921,3 +2083,112 @@ Tests (queue PF.qb section 2):
   sleeping, waking and Room For Two's share-a-bed look as before on the client (CQ-PF-02). partial r1129pf 2026-11-29: SQ-PF-13 batch fault (vanilla NBT-summoned villagers wake within 2 s with or without the mixin), MCA part as designed; Room For Two gone from the sampled mods; CQ-PF-02 not run.
 - [ ] **PF-25 JEI cheap fixes:** tooltips, `#sapling` / `#placeable` / `^red` results and the hidden donor items the
   same on the release and the held jars, filter and JEI start times noted (CQ-PF-04, queue section 4). partial r1129pf 2026-11-29: tooltip lines of 1,549 items identical; filter and JEI start times in plan_load_tick_perf.md 4.1 (no gain); JEI search results and donor items not compared (needs typing into the JEI field).
+
+## 21. Distant Horizons 3.4.1, and Turbo
+
+### 21.1 Update to 3.4.1 (`performance-and-server #49`)
+
+Ruling: the pack updates to 3.4.1 and the existing tweaks follow it, no more testing (owner, 2026-12-27; replaces R102's "test only").
+Measured in run r1227dh (2026-12-27) with `tools/perf/dh_bench.py`: capture client, 6 GB heap, seed 8675309, unexplored land, 64-chunk radius,
+frame limit off. A section is 64 x 64 blocks; the view holds 1600.
+
+| | 3.0.2 | 3.4.1, new effects off | 3.4.1, new effects on |
+|---|---|---|---|
+| Sections after 4 min | 114, 119 | 1600, 1600 | 1600 |
+| Sections after 8 min | 318, 320 | 1600 | 1600 |
+| of these in full detail | all | about 420 | about 400 |
+| Frames per second, 4 directions | 121 / 80 / 87 / 91 and 123 / 81 / 85 / 80 | 102 / 74 / 76 / 78 | 73 / 49 / 60 / 60 |
+| Processor cores in use while filling | 5.8 | 6.4 | 6.5 |
+| Live heap | 4.9 GB | 4.6 GB | 5.0 GB |
+
+- The speed comes from the rough surface pass (ground only, no trees or villages), about 1200 sections in one minute. Full detail follows at the
+  old pace. With `generatorPlan = "CHUNKS_ONLY"` (no rough pass) 407 sections after 8 min.
+- One run per 3.4.1 column (a second run with the effects off died after 5 min), two for 3.0.2; the repeats were cut off when testing ended.
+- Terrain saved by 3.0.2 carries over: all 474 sections were there on the first join with 3.4.1.
+- Nether trips: 3.4.1 still crashes without `DhBlitVertexStateMixin` (2 of 2 launches, trip 1); with it ten trips pass
+  ([fixes_compat.md](fixes_compat.md) 2.35).
+- Unexplained: one run per version died in the Java garbage collector (`G1RebuildRemSetClosure`, `G1CMOopClosure`: a damaged heap), and one
+  3.0.2 run in the mod's SQLite library while the benchmark had the live database open. The benchmark reads a copy since. Rows `performance-and-server #66` and `#67`.
+
+**What the pack does with it**
+
+- `config/DistantHorizons.toml`: format 4 -> 6. The mod deletes an older file and starts over (radius 256, updater on), so the pack's
+  values were carried into a file 3.4.1 wrote (`dh_bench.py port`) and `tools/player_config_versions.csv` replaces each player's file once.
+- New effects (R111, owner, 2026-12-27): plant models (`enableNonCollidingBlockModels`, needs `enableBlockModels`) and the extra cloud
+  layers (`enableMultiLayerClouds`) are on; textures and anti-aliasing are off. The table's "on" column has all five on; this mix was
+  not measured and should cost at most that.
+- `enableServerGeneration` is gone: one `generatorPlan` covers singleplayer and servers. Compat's `[distant_horizons] serverGeneration`
+  (pack: false, PFR-9) turns the plan off on a dedicated server through the mod's API (`compat/DhServerGeneration`), so players on it do not
+  ask for terrain either. Set it to true before `/dh pregen`.
+- Compat's Distant Horizons mixins are for `[3.4.1,3.5)`. Clouds: the mod adds 100 to the build height (was 200), so
+  `DhCloudHeightMixin` subtracts 100.
+
+- `numberOfThreads` is 2 for now (3 before; owner, 2026-12-27) until the comparison in 21.3 is run.
+
+### 21.2 Turbo (investigated 2026-12-16, nothing built)
+
+Row `performance-and-server #47`; question D95 in [plan_scratchpad_1214_decisions.md](plan_scratchpad_1214_decisions.md).
+
+**Answer: skip the port for now, update Distant Horizons first.** Distant Horizons 3.4.1 exists for 1.19.2 (2026-12-09), and
+since 3.3.0 it has its own fast surface generator for 1.19.2 and newer. The pack has 3.0.2-b.
+
+| | Turbo 1.6.6 (2026-12-15) |
+|---|---|
+| License | MIT ([source](https://github.com/Pocky-l/dhturbo)); a port is allowed with the notice |
+| Versions | 1.20.1 to 26.3; needs Distant Horizons 3.3.3 to 3.4 |
+| Method | Distant Horizons asks it for far terrain. It computes the ground height from the world's noise without generating chunks, then adds the surface rules, trees and structures with the game's own seeds. 16 mixins into Distant Horizons also change loading order and drawing |
+| Its own numbers | whole view 3 s instead of 44 s in a new world; about 7 times faster than Distant Horizons' generator with under a fifth of the CPU time; 94 to 98 % of land heights exact. Not measured by us; the Distant Horizons version it was compared with is not stated |
+| Terralith and Tectonic | supported; Tectonic takes it about twice as long |
+| Port size | about 12,000 lines without its test tools; all Distant Horizons classes it names exist in 3.4.1 for 1.19.2 |
+
+What it would not do here:
+
+- **Dedicated server:** it helps a new singleplayer world. A server that has Distant Horizons installed keeps its seed, so
+  players there do not generate distant terrain with Turbo, and ours has server generation off (PFR-9,
+  [plan_performance.md](plan_performance.md)).
+- **Pack worldgen:** terrain changes made by Creative Worldgen mixins during chunk generation would be missing in the
+  distance unless each is added. Creative Worldgen also has its own shortcut for distant chunks (`DistantClip`), which
+  Turbo would go around.
+- **Memory:** the heap cost of Distant Horizons (`performance-and-server #33`) is in storing and building its terrain,
+  which Turbo keeps.
+
+What the Distant Horizons update brings (from its changelogs): the fast surface generator, generation pausing while the
+server is busy or the player moves fast, about half the disk load, fixes for memory leaks, and a fix for drawing with
+Immersive Portals present. That last one and the rendering rewrite make it a candidate for the Nether teleport crash
+(`performance-and-server #8`), whose notes already name a newer Distant Horizons as the next test.
+
+Checked in 21.1: 3.3.3 resets the Distant Horizons config, so the pack's values have to be set again;
+OpenGL 3.3 becomes the minimum (3.2.0); whether distant terrain already saved in a world carries over.
+Creative Compat's two mixins still find their targets in the 3.4.1 jar (`AbstractDhServerLevel.shouldDoWorldGen`, the height
+call in `CloudRenderHandler`); read from the classes only, not run. If distant terrain is still slow after that, Turbo can be ported onto 3.4.1.
+
+### 21.3 Threads and generator plans (`performance-and-server #65`, not run)
+
+Runs, settings and what decides: [plan_dh_threads.md](plan_dh_threads.md).
+
+- [ ] **CQ-DHT-01** 1, 2 and 3 threads, two runs each, full pack, unexplored land -> a table of full-detail sections after 8 min, frame rate
+  while filling and server tick time per count, and no client crash
+- [ ] **CQ-DHT-02** generator plans `DISABLED`, `SURFACE_ONLY` and `CHUNKS_ONLY` at 2 threads against `SURFACE_THEN_CHUNKS` -> the same table per
+  plan
+
+## 22. Idle tick time and laptop reboots (measured 2026-12-25, `performance-and-server #5`)
+
+Question: idle ticks went from 1.2-2.5 ms to 5-6 ms on 2026-11-21. Is that the machine or the pack?
+
+**Finding: the machine.** The speed changes only where the laptop was restarted, and it changed back once with the full
+pack (tick medians in [perf_digest.csv](testing/perf_digest.csv), restarts from `last -x reboot`):
+
+| Laptop started | Idle and light ticks |
+|---|---|
+| 2026-11-07 13:20 | 1.2-2.5 ms |
+| 2026-11-20 17:41, 11-26, 11-28, 12-01, 12-03 | 5-6 ms |
+| 2026-12-05 01:10 | 1.5-2.5 ms (r1206a to r1206cs6, 385 to 387 jars) |
+| 2026-12-10 01:31, 2026-12-13 15:04 | 5-6 ms; r1225idle G02: mean 5.82, p95 6.44, 2,209 chunks |
+
+- A pack that only grows cannot go fast, slow, fast, slow. The old jar set is gone, so no direct old-against-new run was made.
+- Which machine setting differs is not known. The kernel is the same (6.5.0-45), and on 2026-12-25 the energy setting and the
+  power profile both read performance.
+- `tools/perf/BurstCheck.java` times fixed work without the game. In this slow laptop start: 3.9 ms back to back, 5.4 ms at 20 a
+  second, 5.3 ms with two other cores busy. So pauses between ticks explain about a third extra, not the whole step.
+- To confirm: run it again after the next reboot, and compare when idle ticks are fast.
+- Compare tick times only between runs of the same laptop start. Before and after numbers that cross a reboot can be off by 3x.

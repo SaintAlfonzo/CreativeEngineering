@@ -596,18 +596,26 @@
 	function pickling(server, level) {
 		let jb = block(VT + 'fermenting_jar')
 		check('Pickling Jar block', jb != null && String($VReg.BLOCKS.getKey(jb)) == VT + 'fermenting_jar', jb == null ? 'null' : String($VReg.BLOCKS.getKey(jb)))
-		// side mapping: top 6 ingredient slots, sides the container slot, bottom the 2 outputs and the remainder slot (-04)
-		let pos = jarAt(level, 200), be = level.getBlockEntity(pos)
+		// automation faces (remainder_buffer.md 3.8): every face inserts, a container into the container slot and anything
+		// else into the ingredient slots; the top shows the ingredients and the container slot (7) and pulls the
+		// ingredients; the sides and the bottom show every slot, outputs first (10), and pull the outputs and the leftover
+		// slot; no face pulls the container slot
+		let pos = jarAt(level, 200), be = level.getBlockEntity(pos), inv = be.getInventory()
 		let up = side(be, $VDir.UP), north = side(be, $VDir.NORTH), down = side(be, $VDir.DOWN)
-		check('item handler sides', up != null && north != null && down != null && up.getSlots() == 6 && north.getSlots() == 1 && down.getSlots() == 3,
+		check('item handler sides', up != null && north != null && down != null && up.getSlots() == 7 && north.getSlots() == 10 && down.getSlots() == 10,
 			'up ' + (up ? up.getSlots() : 'none') + ', side ' + (north ? north.getSlots() : 'none') + ', down ' + (down ? down.getSlots() : 'none'))
 		if (up == null || north == null || down == null) return
-		let rej = north.insertItem(0, Item.of(VT + 'cucumber'), false)
-		check('side refuses a non-container', rej.getCount() == 1, 'left ' + rej.getCount())
-		let bot = down.insertItem(0, Item.of(VT + 'cucumber'), false)
-		check('bottom refuses inserts', bot.getCount() == 1, 'left ' + bot.getCount())
+		function ingredients(id) { let n = 0; for (let k = 0; k < 6; k++) { let s = inv.getStackInSlot(k); if (!s.isEmpty() && itemId(s) == id) n += s.getCount() } return n }
+		let sideIn = north.insertItem(0, Item.of(VT + 'cucumber'), false)
+		check('side puts a non-container in the ingredient slots', sideIn.isEmpty() && ingredients(VT + 'cucumber') == 1, slots(inv))
+		let botIn = down.insertItem(0, Item.of(VT + 'cucumber'), false)
+		check('bottom puts a non-container in the ingredient slots', botIn.isEmpty() && ingredients(VT + 'cucumber') == 2, slots(inv))
 		let cont = north.insertItem(0, Item.of('minecraft:glass_bottle'), false)
-		check('side takes a glass bottle', cont.isEmpty() && itemId(be.getInventory().getStackInSlot(6)) == 'minecraft:glass_bottle', slots(be.getInventory()))
+		check('side takes a glass bottle', cont.isEmpty() && itemId(inv.getStackInSlot(6)) == 'minecraft:glass_bottle', slots(inv))
+		// views: top index 6 = container slot; side and bottom index 3 = container slot, index 4 = ingredient slot 0
+		check('no face pulls the container slot', up.extractItem(6, 1, true).isEmpty() && north.extractItem(3, 1, true).isEmpty() && down.extractItem(3, 1, true).isEmpty(), slots(inv))
+		check('bottom and side do not pull ingredients', down.extractItem(4, 64, true).isEmpty() && north.extractItem(4, 64, true).isEmpty(), slots(inv))
+		check('top pulls ingredients', !up.extractItem(0, 1, true).isEmpty(), slots(inv))
 		// 5 cucumbers + salt dust -> 5 pickles (The Salt's salt is merged into the dust, item_merges.md 2.9)
 		let pr = rget(server, VT + 'fermenting/pickle_from_fermenting')
 		let pt = pr ? pr.getProcessingTime() : 2400

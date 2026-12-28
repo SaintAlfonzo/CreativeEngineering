@@ -88,16 +88,21 @@ public class CreativeDelight {
 		VillageFarmCrops.PROCESSORS.register(FMLJavaModLoadingContext.get().getModEventBus());
 		VillageFarmCrops.LEGACY_PROCESSORS.register(FMLJavaModLoadingContext.get().getModEventBus());
 		MinecraftForge.EVENT_BUS.addListener(VillageFarmCrops::onServerAboutToStart);
+		// Fruit trees that keep growing (trees/, [fruit_tree_growth]) and their fewer saplings
+		com.SaintAlfonzo.creativedelight.trees.FruitTreeSaplingsModifier.register(FMLJavaModLoadingContext.get().getModEventBus());
+		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativedelight.trees.FruitTrees::onServerAboutToStart);
 		TreatedSticks.register(FMLJavaModLoadingContext.get().getModEventBus());
 		// Wooden bucket and its farm fluids (farm/bucket/)
 		com.SaintAlfonzo.creativedelight.farm.bucket.WoodenBuckets.register(FMLJavaModLoadingContext.get().getModEventBus());
 		// Whale Oil Lamp (fats/)
 		com.SaintAlfonzo.creativedelight.fats.WhaleOilLamp.register(FMLJavaModLoadingContext.get().getModEventBus());
+		com.SaintAlfonzo.creativedelight.cooking.CauldronBoiling.register(FMLJavaModLoadingContext.get().getModEventBus());
+		com.SaintAlfonzo.creativedelight.fats.WhaleOilCauldron.register(FMLJavaModLoadingContext.get().getModEventBus());
 		// Placeable plain and flavored popcorn boxes (food/seasoning #3), with Corn Delight only
 		com.SaintAlfonzo.creativedelight.food.popcorn.PopcornBoxes.register(FMLJavaModLoadingContext.get().getModEventBus());
 		// Wood composters, one per species (farm/composter/, feature_writeup/composting.md); moved from Creative Common (W2-9)
 		com.SaintAlfonzo.creativedelight.farm.composter.WoodComposters.register(FMLJavaModLoadingContext.get().getModEventBus());
-		// Shipping Bin port (farm/shippingbin/, farming_for_blockheads.md; needs blockheads_upstream/)
+		// Shipping Bin port (farm/shippingbin/, farming_for_blockheads.md; needs upstream/)
 		com.SaintAlfonzo.creativedelight.farm.shippingbin.ShippingBin.register(FMLJavaModLoadingContext.get().getModEventBus());
 		com.SaintAlfonzo.creativedelight.farm.rabbittrap.RabbitTrap.register(FMLJavaModLoadingContext.get().getModEventBus());
 		registerKitchen(FMLJavaModLoadingContext.get().getModEventBus());
@@ -135,6 +140,7 @@ public class CreativeDelight {
 		com.SaintAlfonzo.creativedelight.loot.BiomeTagCondition.register(modBus);
 		// Powdered sugar block + bucket (food/PowderedSugarRegistry). Item and recipes are KubeJS.
 		com.SaintAlfonzo.creativedelight.food.PowderedSugarRegistry.register(modBus);
+		com.SaintAlfonzo.creativedelight.food.cheese.CheeseRegistry.register(modBus);
 		// Display Delight placed blocks for foods it has none for (compat/DisplayDelightDishes).
 		com.SaintAlfonzo.creativedelight.compat.DisplayDelightDishes.register(modBus);
 		// The oven's leftover slots show on WTHIT through Common's RemainderView (compat/WthitRemainderBuffer).
@@ -166,6 +172,8 @@ public class CreativeDelight {
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.compat.CornDelightCompat.class);
 		}
 		// Torches light campfires and the "placed unlit" campfire tooltip ([campfire], plan_post_scratch_1115 G3, G7.8).
+		// Brain freeze (the MobEffect is KubeJS, kubejs_startup/creativedelight/brain_freeze.js; [brain_freeze])
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.BrainFreeze.class);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.campfire.CampfireTorch.class);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.campfire.CampfireEnd.class);
 		// Canopy-proof wild crop heightmap ([worldgen] wildCropCanopyProofHeightmap, E2): tag cache cleared on tag reload.
@@ -179,6 +187,11 @@ public class CreativeDelight {
 		// Multi-serving cans ([canning]): max-servings cache cleared on tag reload + the "Servings" tooltip line.
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.CanServings.class);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.CanServingsTooltip.class);
+		// Crouch-click picks up a placed dish, a full feast or cake, a placed pile (placeable-food #7, placeable_food.md 3.4).
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.PlacedFoodPickup.class);
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.SliceReassembly.class);
+		// A cow holds 1500 mB of milk and fills again (dairy-fats-and-batter #6).
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.farm.CowMilk.class);
 		// "Can be eaten when full" on every always-edible food (food-tuning #62).
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.AlwaysEdibleTooltip.class);
 		// Pack flavors (kubejs_startup/creativedelight/flavors.js): the craft, the bonus and the tooltip lines.
@@ -194,6 +207,11 @@ public class CreativeDelight {
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.crops.HoeHarvestTooltip.class);
 		// Water bucket / bottle soaks farmland soils (farming/crops #17)
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.crops.WaterOnSoil.class);
+		// cranberries planted under water (crops #70)
+		com.SaintAlfonzo.creativedelight.crops.CranberryStem.register(FMLJavaModLoadingContext.get().getModEventBus());
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.crops.CranberryStem.class);
+		// Weeds: any harvest removes them, never a replant (crops #61)
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.crops.WeedHarvest.class);
 		modBus.addListener(CreativeDelight::commonSetup);
 	}
 

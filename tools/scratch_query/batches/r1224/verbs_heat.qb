@@ -1,0 +1,250 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1224 (2026-12-23): the temperature drafts that needed a test verb: CSW-53 (was a draft in r1206cs/csw.qb),
+# CSW-84 and CSW-89 (were drafts in r1211/csw_new.qb). Verbs `/cdevtest keg`, `rack`, `heat`, `multiblock`, `mbfill` need
+# the creativedevtools jar built 2026-12-23. Group A superflat (ground top y -61), own area x 232448-232607,
+# z 36032-36063; CSW-53 needs a normal world (group B: it locates plains and snowy plains).
+
+@@section 1
+@@title r1224 superflat: heat of running machines, kegs and wine racks between two readings
+@@family server/player/gameplay
+@@feature cold_sweat
+@@phase server
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativeatmosphere creativebrewing creativedevtools
+@@sources feature_writeup/cold_sweat.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature
+@@prep difficulty=normal spawn-monsters=false
+
+## CSW-84 | Machine heat: running IE coke oven 75, blast furnace and alloy smelter 82.5, arc furnace 90, none of them idle; a running vortex tube by its further side; a heat sink at ambient nothing; lit cooking blocks 75
+@family server/blocks/tech
+@group A
+@commands `/cdevtest multiblock` forms the four Immersive Engineering machines from the mod's own templates; `/cdevtest heat` 1 block beside each, idle; `mbfill` loads coal, iron and coke, copper and nickel, iron with coke dust and electrodes and power; heat again. A PneumaticCraft vortex tube under a creative compressor (4.5 bar), a heat sink alone; a lit Creative Delight oven, Quark deepslate furnace and keypad furnace
+@pass CSW-84, read from `sources=` (each heat or cold source in reach as temperature@weight): idle n=0 at all four machines; running: only 75 at the coke oven, only 82.5 at the blast furnace and the alloy smelter, only 90 at the arc furnace, and the reading there (`at`) above the surroundings (`world`); vortex tube n=1 after 20 s, none before the air; heat sink n=0; each lit block 75. LOOK: the vortex tube's source is the side further from ambient (0 to 25 or 75 to 100)
+@fails MachineHeat (listed, pneumatic), HeatConfig.defaultBlocks / defaultMachines, [temperature.sources] machineHeat, pneumaticMinDelta (temperature #91); running=false on the arc furnace line or a coke oven without `active=true`: the machine did not start (batch: slots, power), not the heat
+@from CSW-84
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear 1000000
+> time set noon
+> season set MID_SPRING
+> forceload add 232448 36032 232543 36063
+sleep 3
+> fill 232448 -61 36032 232543 -61 36063 minecraft:stone
+> fill 232448 -60 36032 232543 -54 36063 minecraft:air
+# lowest corners: coke oven 3 x 3 x 3, blast furnace 3 x 3 x 3, alloy smelter 2 x 2 x 2, arc furnace 5 x 5 x 5
+> cdevtest multiblock coke_oven 232452 -60 36040
+> cdevtest multiblock blast_furnace 232468 -60 36040
+> cdevtest multiblock alloy_smelter 232484 -60 36040
+> cdevtest multiblock arcfurnace 232500 -60 36040
+count verb=multiblock name=\S+ formed=true >= 4
+sleep 1
+> cdevtest heat 232451 -59 36041
+> cdevtest heat 232467 -59 36041
+> cdevtest heat 232483 -60 36040
+> cdevtest heat 232499 -58 36042
+expect verb=heat pos=232451,-59,36041 .*n=0 sources=-
+expect verb=heat pos=232467,-59,36041 .*n=0 sources=-
+expect verb=heat pos=232483,-60,36040 .*n=0 sources=-
+expect verb=heat pos=232499,-58,36042 .*n=0 sources=-
+> say CSW84 RUNNING
+> cdevtest mbfill 232453 -59 36041 slot0=minecraft:coal*16
+> cdevtest mbfill 232469 -59 36041 slot0=minecraft:iron_ingot*16 slot1=immersiveengineering:coal_coke*16
+> cdevtest mbfill 232484 -60 36040 slot0=minecraft:copper_ingot*16 slot1=immersiveengineering:ingot_nickel*16 slot2=minecraft:coal*16
+> cdevtest mbfill 232502 -60 36042 slot0=minecraft:iron_ingot*8 slot12=immersiveengineering:dust_coke*8 slot23=immersiveengineering:graphite_electrode slot24=immersiveengineering:graphite_electrode slot25=immersiveengineering:graphite_electrode energy=64000
+sleep 2
+> cdevtest state 232453 -59 36041
+> cdevtest state 232469 -59 36041
+> cdevtest state 232484 -60 36040
+> cdevtest mbfill 232502 -60 36042 energy=64000
+> cdevtest heat 232451 -59 36041
+> cdevtest heat 232467 -59 36041
+> cdevtest heat 232483 -60 36040
+> cdevtest heat 232499 -58 36042
+expect (?P<SETUP_coke_oven_active>verb=state pos=232453,-59,36041 state="immersiveengineering:coke_oven\[[^"]*active.true)
+expect (?P<SETUP_blast_furnace_active>verb=state pos=232469,-59,36041 state="immersiveengineering:blast_furnace\[[^"]*active.true)
+expect (?P<SETUP_alloy_smelter_active>verb=state pos=232484,-60,36040 state="immersiveengineering:alloy_smelter\[[^"]*active.true)
+expect (?P<SETUP_arc_furnace_running>verb=mbfill master=\S+ type=immersiveengineering:arcfurnace_master running=true )
+expect verb=heat pos=232451,-59,36041 .*n=[1-9]\d* sources=75@[\d.]+w?(?:,75@[\d.]+w?)*(?=\s|$)
+expect verb=heat pos=232467,-59,36041 .*n=[1-9]\d* sources=82\.5@[\d.]+w?(?:,82\.5@[\d.]+w?)*(?=\s|$)
+expect verb=heat pos=232483,-60,36040 .*n=[1-9]\d* sources=82\.5@[\d.]+w?(?:,82\.5@[\d.]+w?)*(?=\s|$)
+expect verb=heat pos=232499,-58,36042 .*n=1 sources=90@[\d.]+w?(?=\s|$)
+# PneumaticCraft: the tube faces north, its air side is any but north and south
+> setblock 232516 -60 36040 pneumaticcraft:vortex_tube[facing=north]
+> setblock 232528 -60 36040 pneumaticcraft:heat_sink[facing=down]
+sleep 2
+> cdevtest heat 232515 -60 36040
+expect verb=heat pos=232515,-60,36040 .*n=0 sources=-
+> setblock 232516 -59 36040 pneumaticcraft:creative_compressor{setpoint:4.5f}
+sleep 20
+> cdevtest be 232516 -60 36040
+> cdevtest heat 232515 -60 36040
+> cdevtest heat 232529 -60 36040
+expect verb=heat pos=232515,-60,36040 .*n=1 sources=(?:[01]?\d|2[0-4]|7[5-9]|[89]\d|100)(?:\.\d+)?@[\d.]+w?(?=\s|$)
+expect verb=heat pos=232529,-60,36040 .*n=0 sources=-
+look the vortex tube's `sources=` value against its NBT (`coldHeat` and the hot side): the side further from ambient counts
+# lit cooking blocks, read at once: an oven without fuel may go out on its next tick
+pace 0
+> setblock 232452 -60 36058 creativedelight:oven[lit=true]
+> cdevtest heat 232451 -60 36058
+> setblock 232468 -60 36058 quark:deepslate_furnace[lit=true]
+> cdevtest heat 232467 -60 36058
+> setblock 232484 -60 36058 securitycraft:keypad_furnace[lit=true]
+> cdevtest heat 232483 -60 36058
+pace 0.3
+expect verb=heat pos=232451,-60,36058 .*n=1 sources=75@
+expect verb=heat pos=232467,-60,36058 .*n=1 sources=75@
+expect verb=heat pos=232483,-60,36058 .*n=1 sources=75@
+> fill 232448 -60 36032 232543 -54 36063 minecraft:air
+> kill @e[type=minecraft:item,x=232448,y=-64,z=36032,dx=95,dy=20,dz=31]
+> forceload remove 232448 36032 232543 36063
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|does not (have property|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## CSW-89 | Kegs and Vinery between two readings: a campfire lit after the start changes a keg's step and speed at the next quarter only (kegHeatReads 4), never with 1; a stored bottle's rate changes at the next aging day
+@family server/blocks/food
+@group A
+@commands a keg of beer (9,600 ticks) at comfortable, a campfire lit beside it after the start; `/cdevtest keg` 5 s later and after `tickwarp` past a quarter; the same with `[keg] kegHeatReads = 1` past a quarter and past three quarters; a small wine rack with packed ice beside it and a red wine in it, the ice swapped for a lit campfire, `/cdevtest rack` before and after `/wine clock add 1 days`
+@pass CSW-89 (CS-73): 5 s after the campfire the heat is at least 60 (warm) while step stays 3; past the quarter step is 4 and the speed changed; with 1 read step stays 3 past three quarters. Rack: spot cold_sunny 200 and the bottle at 200; after the swap the spot reads warm_sunny 75 and the bottle still 200; after the next aging day the bottle is at 75. LOOK: speed of the first keg equal in its first two lines, another value in the third; the item tooltips (keg, rack) are client
+@fails KegBlockEntity.fermentTicks / readBrewHeat, BnCPackHeat.brewCheckpoint, `[keg] kegHeatReads`; Vinery StorageBlockEntity.serverTick, WineYears.refreshStorage; step 4 at once = the live step is used; heat under 60 beside the campfire = BlockHeat.kegAt (temperature #75)
+@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/entity/KegBlockEntity.java development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/wine/WineYears.java
+@from CSW-89
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear 1000000
+> time set noon
+> season set MID_SPRING
+> forceload add 232560 36032 232607 36047
+sleep 3
+> fill 232560 -61 36032 232607 -61 36047 minecraft:stone
+> fill 232560 -60 36032 232607 -56 36047 minecraft:air
+> setblock 232564 -60 36040 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:wheat",Count:3b},{Slot:1,id:"minecraft:dandelion",Count:3b},{Slot:2,id:"minecraft:brown_mushroom",Count:3b}]}}
+sleep 6
+> cdevtest keg 232564 -60 36040
+expect (?P<SETUP_keg_ferments_at_comfortable>verb=keg pos=232564,-60,36040 step=3 name=normal heat=(?:4\d|5\d)(?:\.\d+)? speed=[\d.]+ time=[1-9]\d* total=9600 )
+> setblock 232565 -60 36040 minecraft:campfire[lit=true]
+sleep 5
+> say CSW89 CAMPFIRE_5S
+> cdevtest keg 232564 -60 36040
+expect verb=keg pos=232564,-60,36040 step=3 name=normal heat=[67]\d(?:\.\d+)? speed=
+reject verb=keg pos=232564,-60,36040 step=4 .*time=(?:\d{1,3}|1\d{3}|2[0-3]\d\d)\b
+> cdevtest tickwarp 3400
+waitlog verb=tickwarp end=done ticks=3400 300
+> say CSW89 PAST_A_QUARTER
+> cdevtest keg 232564 -60 36040
+expect verb=keg pos=232564,-60,36040 step=4 name=warm heat=[67]\d(?:\.\d+)? speed=[\d.]+ time=(?:2[4-9]\d\d|[34]\d{3})\b
+look the speed of the keg at 232564: the same in the first two lines, another one in the third
+> setblock 232564 -60 36040 minecraft:air
+> setblock 232565 -60 36040 minecraft:air
+# live edit on purpose: Common's OwnConfigWatcher reloads brewinandchewin-common.toml 1 s after a save (S2_alcohol.qb)
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/brewinandchewin-common.toml keg kegHeatReads 1
+sleep 4
+> setblock 232576 -60 36040 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:wheat",Count:3b},{Slot:1,id:"minecraft:dandelion",Count:3b},{Slot:2,id:"minecraft:brown_mushroom",Count:3b}]}}
+sleep 6
+> cdevtest keg 232576 -60 36040
+expect (?P<SETUP_second_keg_ferments>verb=keg pos=232576,-60,36040 step=3 name=normal heat=[45]\d(?:\.\d+)? speed=[\d.]+ time=[1-9])
+> setblock 232577 -60 36040 minecraft:campfire[lit=true]
+> cdevtest tickwarp 3400
+waitlog verb=tickwarp end=done ticks=3400 300
+> cdevtest keg 232576 -60 36040
+> cdevtest tickwarp 5000
+waitlog verb=tickwarp end=done ticks=5000 300
+> cdevtest keg 232576 -60 36040
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/brewinandchewin-common.toml keg kegHeatReads 4
+expect verb=keg pos=232576,-60,36040 step=3 name=normal heat=[67]\d(?:\.\d+)? speed=[\d.]+ time=(?:2[4-9]\d\d|[34]\d{3})\b
+expect verb=keg pos=232576,-60,36040 step=3 name=normal heat=[67]\d(?:\.\d+)? speed=[\d.]+ time=(?:7[2-9]\d\d|[89]\d{3})\b
+reject verb=keg pos=232576,-60,36040 step=4\b
+# the rack: open to the sky (sunny 100), cold x2, warm x0.75 (VB-76)
+> setblock 232592 -60 36040 vinery:oak_wine_rack_small[facing=south]
+> setblock 232593 -60 36040 minecraft:packed_ice
+sleep 2
+> cdevtest use 232592 -60 36040 held=vinery:red_wine face=south hit=0.5,0.75,1.0 hand=main
+count verb=use main=empty off=\S+ state="vinery:oak_wine_rack_small == 1
+> cdevtest rack 232592 -60 36040
+expect verb=rack pos=232592,-60,36040 part=spot kind=2 kind_name=cold_sunny rate=200\b
+expect verb=rack pos=232592,-60,36040 part=wine slot=\d+ item=vinery:red_wine kind=2 kind_name=cold_sunny rate=200 stored=true
+> setblock 232593 -60 36040 minecraft:campfire[lit=true]
+sleep 6
+> say CSW89 RACK_WARMED
+> cdevtest rack 232592 -60 36040
+count verb=rack pos=232592,-60,36040 part=spot kind=4 kind_name=warm_sunny rate=75\b >= 1
+count verb=rack pos=232592,-60,36040 part=wine .*kind_name=cold_sunny rate=200\b >= 2
+> wine clock add 1 days
+sleep 12
+> say CSW89 NEXT_DAY
+> cdevtest rack 232592 -60 36040
+expect verb=rack pos=232592,-60,36040 part=wine slot=\d+ item=vinery:red_wine kind=4 kind_name=warm_sunny rate=75 stored=true
+count verb=rack pos=232592,-60,36040 part=wine .*kind_name=cold_sunny rate=200\b == 2
+> fill 232560 -60 36032 232607 -56 36047 minecraft:air
+> kill @e[type=minecraft:item,x=232560,y=-64,z=36032,dx=47,dy=20,dz=15]
+> forceload remove 232560 36032 232607 36047
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+@@section 2
+@@title r1224 normal world: a keg at comfortable, beside a campfire and in a snowy biome
+@@family server/blocks/food
+@@feature cold_sweat
+@@phase server
+@@date 2026-12-23
+@@reviewed 2026-12-23
+@@jars creativeatmosphere creativebrewing creativedevtools
+@@sources feature_writeup/cold_sweat.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature
+@@prep difficulty=normal spawn-monsters=false
+
+## CSW-53 | Keg on the new scale: comfortable, warm beside a lit campfire, cold in a snowy biome; keg speed 75% to 125%; a cold recipe ferments only in the cold
+@group B
+@commands plains in Mid Spring at noon: two kegs of Steel Toe Stout (a cold recipe, `temperature` 1), one with a lit campfire beside it; snowy plains in Mid Winter: the same keg; `/cdevtest keg` on each after 10 s
+@pass CSW-53, server half: plains keg step 3 (heat 40 to 60) and beside the campfire step 4 (60 or more), both `valid=false` with time 0; snowy plains step 1 (under 25), `valid=true`, time counting; every speed between 75 and 125. The WTHIT lines are CQ-CSW-53b
+@fails Brewin' keg temperature hook (BnCPackHeat, BlockHeat.kegAt; temperature #15), KegBlockEntity.isValidTemp; `recipe=none`: the inputs changed (kubejs brewinandchewin/alcohol.js, Steel Toe Stout), a batch fault
+@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/entity/KegBlockEntity.java kubejs/data/creativebrewing/kubejs/brewinandchewin/alcohol.js
+@from CSW-53
+pace 0.5
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> weather clear 1000000
+> time set noon
+> season set MID_SPRING
+> execute positioned 0 100 0 run locate biome minecraft:plains
+waitlog (The nearest minecraft:plains is at|Could not find a biome of type \"minecraft:plains\") 600
+capture PL The nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {PL1-16} {PL3-16} {PL1+16} {PL3+16}
+sleep 8
+> elementstemp {PL1} 300 {PL3}
+waitlog \(minecraft:plains, \w+\) base .*surface y\d+ 60
+capture PLY \S+ \(minecraft:plains, \w+\) base .*surface y(-?\d+)
+> fill {PL1-8} {PLY+1} {PL3-8} {PL1+8} {PLY+1} {PL3+8} minecraft:stone
+> fill {PL1-8} {PLY+2} {PL3-8} {PL1+8} {PLY+30} {PL3+8} minecraft:air
+> setblock {PL1-6} {PLY+2} {PL3} brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:strongroot_ale",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"immersiveengineering:dust_copper",Count:1b},{Slot:1,id:"minecraft:crimson_fungus",Count:1b},{Slot:2,id:"minecraft:nether_wart",Count:1b},{Slot:3,id:"minecraft:blaze_powder",Count:1b}]}}
+> setblock {PL1+5} {PLY+2} {PL3} minecraft:campfire[lit=true]
+> setblock {PL1+6} {PLY+2} {PL3} brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:strongroot_ale",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"immersiveengineering:dust_copper",Count:1b},{Slot:1,id:"minecraft:crimson_fungus",Count:1b},{Slot:2,id:"minecraft:nether_wart",Count:1b},{Slot:3,id:"minecraft:blaze_powder",Count:1b}]}}
+sleep 10
+> cdevtest keg {PL1-6} {PLY+2} {PL3}
+> cdevtest keg {PL1+6} {PLY+2} {PL3}
+expect verb=keg pos=\S+ step=3 name=normal heat=[45]\d(?:\.\d+)? speed=(?:7[5-9]|[89]\d|1[01]\d|12[0-5])(?:\.\d)? time=0 total=4800 recipe=\S*steel_toe_stout_from_strongroot_ale want=1 valid=false
+expect verb=keg pos=\S+ step=4 name=warm heat=[67]\d(?:\.\d+)? speed=(?:7[5-9]|[89]\d|1[01]\d|12[0-5])(?:\.\d)? time=0 total=4800 recipe=\S*steel_toe_stout_from_strongroot_ale want=1 valid=false
+> fill {PL1-8} {PLY+2} {PL3-8} {PL1+8} {PLY+3} {PL3+8} minecraft:air
+> forceload remove {PL1-16} {PL3-16} {PL1+16} {PL3+16}
+> season set MID_WINTER
+> execute positioned 0 100 0 run locate biome minecraft:snowy_plains
+waitlog (The nearest minecraft:snowy_plains is at|Could not find a biome of type \"minecraft:snowy_plains\") 600
+capture SP The nearest minecraft:snowy_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SP1-16} {SP3-16} {SP1+16} {SP3+16}
+sleep 8
+> elementstemp {SP1} 300 {SP3}
+waitlog \(minecraft:snowy_plains, \w+\) base .*surface y\d+ 60
+capture SPY \S+ \(minecraft:snowy_plains, \w+\) base .*surface y(-?\d+)
+> fill {SP1-8} {SPY+1} {SP3-8} {SP1+8} {SPY+1} {SP3+8} minecraft:stone
+> fill {SP1-8} {SPY+2} {SP3-8} {SP1+8} {SPY+30} {SP3+8} minecraft:air
+> setblock {SP1} {SPY+2} {SP3} brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:strongroot_ale",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"immersiveengineering:dust_copper",Count:1b},{Slot:1,id:"minecraft:crimson_fungus",Count:1b},{Slot:2,id:"minecraft:nether_wart",Count:1b},{Slot:3,id:"minecraft:blaze_powder",Count:1b}]}}
+sleep 10
+> cdevtest keg {SP1} {SPY+2} {SP3}
+expect verb=keg pos=\S+ step=1 name=cold heat=(?:1?\d|2[0-4])(?:\.\d+)? speed=(?:7[5-9]|[89]\d|1[01]\d|12[0-5])(?:\.\d)? time=[1-9]\d* total=4800 recipe=\S*steel_toe_stout_from_strongroot_ale want=1 valid=true
+> fill {SP1-8} {SPY+2} {SP3-8} {SP1+8} {SPY+3} {SP3+8} minecraft:air
+> forceload remove {SP1-16} {SP3-16} {SP1+16} {SP3+16}
+> season set EARLY_SPRING
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

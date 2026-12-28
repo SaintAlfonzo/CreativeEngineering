@@ -10,6 +10,9 @@ Usage:
     python combine_textures.py --batch <base> <overlay_dir> <output_dir>
                                [--pattern "{name}.png"] [--mode ...]
     Add --center to either form to allow an overlay smaller than the base.
+    Add --rect X0,Y0,X1,Y1 (repeatable) to use only the overlay pixels inside those boxes (single-file mode).
+    With --offset the boxes are in the overlay's own coordinates and the cut piece is then moved, so
+    --rect 18,2,29,13 --offset=-6,-2 pastes that box at 12,0 (2026-12-09).
     Add --lcm to either form to scale both images up to a shared size first.
 
 Arguments:
@@ -78,6 +81,9 @@ Layer stack and bulk options (P2, plan_texture_tools_gui.md section 4). Any of t
 parser; without them the old parser and output are unchanged:
     --mode screen|overlay|subtract|min|max
                 New blend modes (W3C separable blends on raw values).
+    --mode keep|cut
+                Mask modes (2026-12-05, texture-tooling #2): keep the base only where the overlay has any alpha
+                (keep), or clear the base there (cut). The overlay's colors are not drawn.
     --opacity O Overlay opacity 0..1 (default 1).
     --offset X,Y
                 Move the overlay by whole pixels after placement (negative allowed).
@@ -138,8 +144,8 @@ from PIL import Image
 
 from texturetools.core.combine import *  # noqa: F401,F403 (the old module's names, for importers)
 from texturetools.core import batch
-from texturetools.core.combine import (ANCHORS, BLEND_MODES, FIT_POLICIES, MODES, NEW_MODES, OFFSET_MODES, Layer,
-										  combine, combine_dir, combine_stack, count_stack_jobs, fit_overlay, lcm_pair,
+from texturetools.core.combine import (ANCHORS, BLEND_MODES, FIT_POLICIES, MASK_MODES, MODES, NEW_MODES, OFFSET_MODES,
+										  Layer, combine, combine_dir, combine_stack, count_stack_jobs, fit_overlay, lcm_pair,
 										  parse_color, stack_from_dict, stack_jobs)
 from texturetools.core.image_io import *  # noqa: F401,F403
 from texturetools.core.image_io import load_rgba_array, save_raw
@@ -154,9 +160,9 @@ def _extended(argv):
 	for i, a in enumerate(argv):
 		if a.split("=", 1)[0] in EXT_FLAGS:
 			return True
-		if a == "--mode" and i + 1 < len(argv) and argv[i + 1] in NEW_MODES:
+		if a == "--mode" and i + 1 < len(argv) and argv[i + 1] in NEW_MODES + MASK_MODES:
 			return True
-		if a.startswith("--mode=") and a[7:] in NEW_MODES:
+		if a.startswith("--mode=") and a[7:] in NEW_MODES + MASK_MODES:
 			return True
 	return False
 
@@ -194,6 +200,8 @@ def _build_parser(extended):
 		action="store_true",
 		help="Scale both images to the least common multiple of their sizes first",
 	)
+	# --rect X0,Y0,X1,Y1 (module docstring): kept out of usage so the old parser's text stays byte-identical (parity T2)
+	parser.add_argument("--rect", action="append", help=argparse.SUPPRESS)
 	parser.add_argument("--mask", help="paint: PNG whose alpha > 0 pixels are painted (default: base's opaque pixels)")
 	parser.add_argument("--strength", type=float, default=1.0, help="paint: share of the base's shading kept, 0..1 (default 1)")
 	parser.add_argument("--inset", type=int, default=0, help="paint: sample the overlay N px in from its edges")
@@ -204,6 +212,21 @@ def _build_parser(extended):
 
 
 LEGACY_BLEND = "--legacy-blend"
+
+
+def _keep_rects(arr, rects):
+	"""The overlay with alpha 0 outside the union of the --rect boxes (X0,Y0,X1,Y1, top-left origin, inclusive)."""
+	import numpy as np
+	keep = np.zeros(arr.shape[:2], dtype=bool)
+	for text in rects:
+		try:
+			x0, y0, x1, y1 = (int(v) for v in text.split(","))
+		except ValueError:
+			raise SystemExit("Error: --rect must be X0,Y0,X1,Y1: {0}".format(text))
+		keep[max(0, y0):y1 + 1, max(0, x0):x1 + 1] = True
+	out = arr.copy()
+	out[..., 3] = np.where(keep, out[..., 3], 0)
+	return out
 
 
 def _add_ext_args(parser):
@@ -340,6 +363,8 @@ def ext_main(argv):
 					 inset=args.inset, clip=args.clip, anchor=anchor, legacy_blend=args.legacy_blend, **layer_opts)
 
 	if args.batch:
+		if getattr(args, "rect", None):
+			_fail("--rect works in single-file mode only")
 		if not os.path.isdir(args.overlay):
 			_fail("overlay directory not found: {0}".format(args.overlay))
 		layers = [Layer(args.base), top(None)]
@@ -361,8 +386,11 @@ def ext_main(argv):
 		return
 	if not os.path.exists(args.overlay):
 		_fail("overlay file not found: {0}".format(args.overlay))
+	overlay = args.overlay
+	if getattr(args, "rect", None):   # boxes in the unmoved overlay's coordinates, cut before --offset moves it
+		overlay = _keep_rects(load_rgba_array(args.overlay), args.rect)
 	try:
-		arr, layout = combine_stack([Layer(args.base), top(args.overlay)], return_layout=True, **opts)
+		arr, layout = combine_stack([Layer(args.base), top(overlay)], return_layout=True, **opts)
 	except ValueError as e:
 		_fail(e)
 	if args.dry_run:
@@ -408,6 +436,8 @@ def main(argv=None):
 
 	base_arr = load_rgba_array(args.base)
 	overlay_arr = load_rgba_array(args.overlay)
+	if getattr(args, "rect", None):
+		overlay_arr = _keep_rects(overlay_arr, args.rect)
 	info = None
 	if args.lcm:
 		try:

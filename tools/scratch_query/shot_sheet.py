@@ -3,18 +3,20 @@
 """Owner review sheets: one labeled contact sheet per test row from qrun client shots.
 
     shot_sheet.py OUT_DIR DIR [DIR ...] [--rows ID,ID] [--width 640] [--cols 2]
+                  [--since "YYYY-MM-DD HH:MM"]   leave out shots written before this time
 
 Each DIR is a test_captures/judgement/qrun_* folder. Shots are grouped by the row id prefix of their file name
 (`CQ-CMP-18_curio_hover.png` -> CQ-CMP-18); a later DIR replaces an earlier DIR's shots for the same row (pass a
 rerun folder last). Writes OUT_DIR/<ROW>.png, each shot scaled to --width and captioned with its shot name.
 """
 import argparse
+import datetime
 import re
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-ROW = re.compile(r"^((?:CQ|SQ)-[A-Z0-9]+-\d+[a-z]?)_(.+)\.png$")
+ROW = re.compile(r"^((?:(?:CQ|SQ)-)?[A-Z0-9]+-\d+[a-z]?)_(.+)\.png$")
 
 
 def main():
@@ -22,16 +24,18 @@ def main():
 	ap.add_argument("out")
 	ap.add_argument("dirs", nargs="+")
 	ap.add_argument("--rows", default="")
+	ap.add_argument("--since", default="")
 	ap.add_argument("--width", type=int, default=640)
 	ap.add_argument("--cols", type=int, default=2)
 	a = ap.parse_args()
 	want = {r for r in a.rows.split(",") if r}
+	since = datetime.datetime.fromisoformat(a.since).timestamp() if a.since else 0
 	rows = {}
 	for d in a.dirs:
 		found = {}
 		for p in sorted(Path(d).glob("*.png")):
 			m = ROW.match(p.name)
-			if m and (not want or m.group(1) in want):
+			if m and (not want or m.group(1) in want) and p.stat().st_mtime >= since:
 				found.setdefault(m.group(1), []).append((m.group(2), p))
 		rows.update(found)
 	out = Path(a.out)

@@ -183,6 +183,36 @@ def downscale_array(arr, factor):
 	return arr[::f, ::f].copy()
 
 
+def downscale_mode_array(arr, factor):
+	"""Whole-number scale-down (texture-tooling #2): each factor x factor block becomes its most common opaque
+	(alpha > 0) color; a tie goes to the color met first in reading order; an all-transparent block stays
+	transparent. No new colors are made. Size must divide."""
+	if int(factor) != factor or factor < 1:
+		raise ValueError("factor must be a whole number of 1 or more")
+	f = int(factor)
+	h, w = arr.shape[:2]
+	if h % f or w % f:
+		raise ValueError("{0}x{1} is not a multiple of {2}".format(w, h, f))
+	out = np.zeros((h // f, w // f, arr.shape[2]), dtype=arr.dtype)
+	for by in range(h // f):
+		for bx in range(w // f):
+			block = arr[by * f:(by + 1) * f, bx * f:(bx + 1) * f].reshape(-1, arr.shape[2])
+			counts, first = {}, {}
+			for i, px in enumerate(block):
+				if px[3] <= 0:
+					continue
+				k = tuple(int(v) for v in px)
+				counts[k] = counts.get(k, 0) + 1
+				first.setdefault(k, i)
+			if counts:
+				best = max(counts, key=lambda k: (counts[k], -first[k]))
+				out[by, bx] = best
+	return out
+
+
+DOWN_METHODS = {"topleft": downscale_array, "mode": downscale_mode_array}
+
+
 def alpha_bbox(arr):
 	"""(x0, y0, x1, y1) inclusive bounds of alpha > 0, or None when fully transparent (trim's box)."""
 	ys, xs = np.nonzero(arr[:, :, 3] > 0)

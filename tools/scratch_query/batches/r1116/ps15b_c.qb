@@ -2,6 +2,8 @@
 pace 1
 
 ## SQ-PTH-06r2 | fresh items and orbs into a lone web (i7a) and a cube top (i7c), save for boot 3
+@family server/entities/gameplay
+@feature blockrunner
 > setblock 1060 -57 1130 minecraft:cobweb
 > fill 1067 -59 1129 1069 -57 1131 minecraft:cobweb
 > summon minecraft:item 1060.5 -54 1130.5 {Item:{id:"minecraft:stone",Count:1b},PickupDelay:32767,Motion:[0.02d,0d,0.01d],Tags:["i7a","i7"]}

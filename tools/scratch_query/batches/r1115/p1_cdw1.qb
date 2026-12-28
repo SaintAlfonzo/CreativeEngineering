@@ -5,6 +5,8 @@
 pace 1
 
 ## SQ-CDW-01 | myrtrees removed: no datapack error, level created, wild crop packs line lists it under off
+@family server/load/farming
+@feature creative_delight
 bootexpect Done \(
 bootreject ^(?!.*json id corn_delight:).*(Failed to validate datapack|Unknown registry key|Errors in currently selected datapacks)
 bootexpect \[creativedelight\] wild crop worldgen packs on: \[.*\]; off \(mod not loaded\): \[[^]]*myrtrees[^]]*\]
@@ -14,6 +16,8 @@ shell ls kubejs/data/creativedelight/
 look the level is created (Done); no worldgen dir in srv kubejs/data/creativedelight; the packs line as expected
 
 ## SQ-HH-328s2 | corn maze locate from spawn within the shipped 120 s deadline (seed 20261115), then the maze census
+@family server/worldgen/structures
+@feature hearth_and_harvest
 > locate structure hearthandharvest:corn_maze
 waitlog (?:The nearest hearthandharvest:corn_maze is at|Could not find) 200
 shell grep -E "\[locate\].*corn_maze" logs/latest.log | tail -2 | cut -c1-260

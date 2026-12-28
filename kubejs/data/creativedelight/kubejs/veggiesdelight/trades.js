@@ -6,7 +6,7 @@
 MoreJSEvents.villagerTrades(e => {
 	if (!global.CD || !global.CD.on('veggiesdelight')) return
 	var i = global.item
-	var v = { farmer: 'minecraft:farmer' }
+	var v = { farmer: global.profession.farmer }
 
 	// Farmer: Veggies Delight's produce trades, as upstream had them in code. Its bell pepper trade is dropped with the crop.
 	// Level 1 - Novice

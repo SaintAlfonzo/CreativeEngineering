@@ -47,10 +47,10 @@ public class HangingSkilletBlock extends BaseEntityBlock {
 	public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
 	// Wall on the north side (facing south): pan 14 x 14, 4 deep; the handle above is not part of the shape.
-	private static final VoxelShape NORTH = Block.box(1.0, 1.0, 0.0, 15.0, 15.0, 4.0);
-	private static final VoxelShape SOUTH = Block.box(1.0, 1.0, 12.0, 15.0, 15.0, 16.0);
-	private static final VoxelShape WEST = Block.box(0.0, 1.0, 1.0, 4.0, 15.0, 15.0);
-	private static final VoxelShape EAST = Block.box(12.0, 1.0, 1.0, 16.0, 15.0, 15.0);
+	private static final VoxelShape NORTH = Block.box(1.0, 1.0, 1.0, 15.0, 15.0, 5.0);
+	private static final VoxelShape SOUTH = Block.box(1.0, 1.0, 11.0, 15.0, 15.0, 15.0);
+	private static final VoxelShape WEST = Block.box(1.0, 1.0, 1.0, 5.0, 15.0, 15.0);
+	private static final VoxelShape EAST = Block.box(11.0, 1.0, 1.0, 15.0, 15.0, 15.0);
 
 	public HangingSkilletBlock(Properties properties) {
 		super(properties);

@@ -1,0 +1,16 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "minecraft:ice_spikes",
+    "minecraft:frozen_river",
+    "minecraft:frozen_peaks",
+    "minecraft:frozen_ocean",
+    "minecraft:deep_frozen_ocean"
+  ],
+  "spawners": {
+    "type": "frostbittenbackport:frostbitten",
+    "weight": 25,
+    "minCount": 4,
+    "maxCount": 4
+  }
+}

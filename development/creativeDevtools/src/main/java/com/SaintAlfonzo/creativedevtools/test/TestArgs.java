@@ -25,6 +25,7 @@ public final class TestArgs {
 	private final List<String> pos = new ArrayList<>();
 	private final Map<String, String> opts = new LinkedHashMap<>();
 	private int next;
+	private String raw = "";
 
 	private TestArgs() {
 	}
@@ -33,6 +34,7 @@ public final class TestArgs {
 	 * {@code flags} are options, everything else without '=' is positional. */
 	public static TestArgs parse(String raw, String... flags) {
 		TestArgs a = new TestArgs();
+		a.raw = raw == null ? "" : raw.trim();
 		for (String tok : tokens(raw == null ? "" : raw)) {
 			int eq = tok.indexOf('=');
 			// "id[age=7]" and "{a:1}" carry '=' or ':' inside brackets: only a key made of word characters is an option
@@ -52,20 +54,31 @@ public final class TestArgs {
 		return false;
 	}
 
+	/** Quotes inside brackets are part of the value ({@code {id:"minecraft:apple"}}); outside them they group words, and
+	 * a backslash keeps a quote as text. */
 	static List<String> tokens(String raw) {
 		List<String> out = new ArrayList<>();
 		StringBuilder cur = new StringBuilder();
 		boolean quoted = false, any = false;
+		int depth = 0;
 		for (int i = 0; i < raw.length(); i++) {
 			char ch = raw.charAt(i);
-			if (ch == '"') {
+			if (ch == '\\' && quoted && i + 1 < raw.length() && raw.charAt(i + 1) == '"') {
+				if (depth > 0) cur.append(ch);
+				cur.append('"');
+				i++;
+			} else if (ch == '"') {
 				quoted = !quoted;
+				if (depth > 0) cur.append(ch);
 				any = true;
 			} else if (Character.isWhitespace(ch) && !quoted) {
 				if (any) out.add(cur.toString());
 				cur.setLength(0);
 				any = false;
+				depth = 0;
 			} else {
+				if (!quoted && (ch == '{' || ch == '[')) depth++;
+				if (!quoted && (ch == '}' || ch == ']') && depth > 0) depth--;
 				cur.append(ch);
 				any = true;
 			}
@@ -113,6 +126,14 @@ public final class TestArgs {
 	/** Three integers (a block position). */
 	public int[] xyz(String what) {
 		return new int[]{integer(what + " x"), integer(what + " y"), integer(what + " z")};
+	}
+
+	/** The whole argument string as typed (for a verb that passes it on, such as a command line); consumes every
+	 * positional token and option. */
+	public String rest() {
+		next = pos.size();
+		opts.clear();
+		return raw;
 	}
 
 	/** Positional tokens left over: a call with extra words is refused, so a typo does not pass silently. */

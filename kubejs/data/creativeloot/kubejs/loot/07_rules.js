@@ -131,6 +131,88 @@
 		}, { name: 'glass shards' })
 	}
 
+	// ── Fortune horseshoe: the reagent that brews Luck into strong Luck (plan_serious_fixes.md DF7) ──
+	// One extra pool per chest: a Hearth and Harvest horseshoe with Fortune I to III (enchant_randomly over a fixed list
+	// picks any level). Rare; stables and barns most, village smiths next, ruins least (agent pick).
+	if (Item.exists(i.horseshoe)) {
+		var fortuneHorseshoe = function (chance) {
+			return {
+				rolls: 1,
+				conditions: [{ condition: 'minecraft:random_chance', chance: chance }],
+				entries: [{ type: 'minecraft:item', name: i.horseshoe,
+					functions: [{ function: 'minecraft:enchant_randomly', enchantments: ['minecraft:fortune'] }] }],
+			}
+		}
+		L.addPool(/^(bighorsestable|smallhorsestable|llama_stable|animal_barn):chests\/fixed\//,
+			fortuneHorseshoe(0.10), { name: 'fortune horseshoe (stables)' })
+		L.addPool([
+			'minecraft:chests/village/village_weaponsmith', 'minecraft:chests/village/village_toolsmith',
+			/^terralith:village\/desert\/smith/,
+		], fortuneHorseshoe(0.04), { name: 'fortune horseshoe (smiths)' })
+		L.addPool([
+			'philipsruins:chest/ruin_loot', 'philipsruins:chest/level_one_ruins_loot', /^forest_ruins:chests\/fixed\//,
+		], fortuneHorseshoe(0.03), { name: 'fortune horseshoe (ruins)' })
+	}
+
+	// ── clothing by biome temperature (plan_cold_sweat.md CS-101, CS-111, CS-160; row loot-tables #6) ──
+	// One extra pool per chest of a cold or hot structure. Cold: one roll of the cold equipment table (a warm piece and
+	// cold supplies, the frozen corpse's table). Hot: one warm-weather clothing piece or sun hat, worn. Base chance by
+	// structure: village and inn chests least, ruins, camps and igloos more, temples and pyramids most. Scaled by world
+	// difficulty at roll time with a multiplier fixed in code (CS-160, CS-187: peaceful x1.5, easy x1, normal x0.75,
+	// hard x0.5; condition creativeloot:difficulty_chance, DifficultyChanceCondition in this jar).
+	var tagName = function (t) { return t.charAt(0) === '#' ? t.substring(1) : t }
+	var coldPool = function (chance) {
+		return {
+			rolls: 1,
+			conditions: [{ condition: 'creativeloot:difficulty_chance', chance: chance }],
+			entries: [{ type: 'minecraft:loot_table', name: 'creativeloot:chests/cold_equipment' }],
+		}
+	}
+	var worn = [{ function: 'minecraft:set_damage', damage: { type: 'minecraft:uniform', min: 0.3, max: 0.9 } }]
+	var hotPool = function (chance) {
+		return {
+			rolls: 1,
+			conditions: [{ condition: 'creativeloot:difficulty_chance', chance: chance }],
+			entries: [
+				{ type: 'minecraft:tag', name: tagName(i.t_clothing_cool), expand: true, weight: 3, functions: worn },
+				{ type: 'minecraft:tag', name: tagName(i.t_clothing_sun_hat), expand: true, weight: 2, functions: worn },
+			],
+		}
+	}
+	L.addPool([
+		'minecraft:chests/village/village_snowy_house', 'minecraft:chests/village/village_taiga_house',
+		'simply_houses:chests/taiga_house/taiga_house_normal', 'simply_houses:chests/taiga_inn/taiga_inn_normal',
+		'simply_houses:chests/taiga_woodcutter/taiga_woodcutter_normal',
+		'simply_houses:chests/taiga_forge/taiga_forge_normal',
+	], coldPool(0.15), { name: 'cold clothing (villages)' })
+	L.addPool([
+		'minecraft:chests/igloo_chest', /^snowy_tents:chests\/fixed\//,
+		'simply_houses:chests/taiga_woodcutter/taiga_woodcutter_treasure',
+	], coldPool(0.3), { name: 'cold clothing (ruins and camps)' })
+	if (Platform.isLoaded('creativeatmosphere')) {
+		L.addPool([
+			'minecraft:chests/village/village_desert_house', 'minecraft:chests/village/village_savanna_house',
+			'terralith:village/desert/generic',
+		], hotPool(0.15), { name: 'hot clothing (villages)' })
+		L.addPool([
+			'minecraft:chests/desert_pyramid', 'minecraft:chests/jungle_temple', 'betterdeserttemples:chests/storage',
+			'betterjungletemples:chests/campsite', 'philipsruins:chest/desert_pyramid_loot',
+		], hotPool(0.3), { name: 'hot clothing (temples)' })
+		L.addPool(['betterdeserttemples:chests/wardrobe'], hotPool(0.6), { name: 'hot clothing (wardrobe)' })
+	}
+
+	// Philips Ruins' sculk dungeon (structure-contents #3): its sculk bone items are hidden, so the chest gives the plain
+	// ones instead, at the same weights in the same pool (the two brick entries become one).
+	if (Platform.isLoaded('philipsruins')) {
+		var sculk = 'philipsruins:chest/sculk_dungeon_loot'
+		L.remove([i.philips_sculk_bone, i.philips_sculk_bone_meal, i.philips_sculk_bone_block, i.philips_sculk_bone_bricks,
+			i.philips_infested_sculk_bone_bricks], { tables: sculk })
+		L.add(sculk, i.bone, { weight: 14, pool: 0 })
+		L.add(sculk, i.bonemeal, { weight: 14, pool: 0 })
+		L.add(sculk, i.bone_block, { weight: 14, pool: 0 })
+		L.add(sculk, i.philips_bone_bricks, { weight: 28, pool: 0 })
+	}
+
 	// ── containers that name a table nobody ships (always empty): one roll of a sibling ───────
 	L.alias('kaisyn:village/village_birch_forest_house',                    'minecraft:chests/village/village_plains_house')
 	L.alias('kaisyn:village/village_forest_ruins/forest_ruins_butcher',     'minecraft:chests/village/village_butcher')

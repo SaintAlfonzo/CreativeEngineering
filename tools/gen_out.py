@@ -167,8 +167,10 @@ def write_member_scripts(gen_id, name, parts, default_root, what, check=False, p
 	root = out_root(gen_id, default_root)
 	mark = header(gen_id).split(';')[0]
 	server = (INSTANCE / DATA_ROOT) in (root, *root.parents)
+	# a member folder is named after the mod id: KubeJS drops the priority and requires lines of a script whose folder
+	# name has a hyphen (cozys-improved-cats)
 	# CD's own startup folder is creativedelight/ (plan_cb_polish.md 4), also for its creativeengineering: items
-	folder = (lambda ns: STARTUP_FOLDER.get(ns, ns)) if root == INSTANCE / STARTUP_ROOT else (lambda ns: ns)
+	folder = (lambda ns: STARTUP_FOLDER.get(ns, ns)) if root == INSTANCE / STARTUP_ROOT else requires_mod
 	want = {root / folder(ns) / f'{name}.js': member_text(gen_id, name, ns, parts[ns], what, server, post) for ns in sorted(parts)}
 	changed = [p for p, t in want.items() if not p.exists() or p.read_text(encoding='utf-8') != t]
 	stale = [p for p in sorted(root.glob(f'*/{name}.js'))

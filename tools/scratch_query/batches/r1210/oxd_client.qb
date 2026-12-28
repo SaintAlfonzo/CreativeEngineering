@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1210pb (2026-12-10): Creative Oxidation client rows still open on TODO mod-integration #31 (item names,
+# R3) and #32 (OXD-09 quad cache memory). Capture-driver format (run_captures.py serve; `>` runs on the integrated
+# server as the player). Own area x 23200-23240 z 23200-23240 y 110 in the capture world.
+
+@@section 1
+@@title CQ-OXD Creative Oxidation: staged item names and the bounded quad cache, 2026-12-10 ([plan_creative_oxidation.md](../../../../feature_writeup/old_plans_need_execute/plan_creative_oxidation.md), [creative_oxidation.md](../../../../feature_writeup/creative_oxidation.md) OXD-05, OXD-09; TODO `mod-integration #31`, `mod-integration #32`)
+@@family client/tooltips/tech
+@@feature creative_oxidation
+@@phase client
+@@date 2026-12-10
+@@jars creativeengineering creativedevtools
+@@sources feature_writeup/creative_oxidation.md
+@@code development/creativeEngineering/members/creativeoxidation/src
+@@text
+@@text Creative Engineering 2.0.0 with Creative Oxidation nested. Item stage and wax live in the stack NBT `CreativeOxidationStage` / `CreativeOxidationWaxed`; the name comes from ItemStackMixin (getHoverName) with the lang keys `item.creativeoxidation.variant.*` ("Waxed Weathered %s"). An anvil rename writes `display.Name`, so the rename is given as that NBT.
+@@table
+## CQ-OXD-02 | names: "Waxed Weathered Fluid Pipe", "Exposed Copper Casing"; a rename wins; plain item unchanged (R3)
+@group client
+@commands give a waxed weathered Fluid Pipe and read its slot NBT; tooltip text of the waxed weathered pipe, the exposed casing, the pipe with `display.Name` "Line A" (as an anvil writes it) and a plain pipe; tooltip shots of the staged and the renamed pipe
+@pass READ tooltip_text line 0: `Waxed Weathered Fluid Pipe`, `Exposed Copper Casing`, `Line A`, `Fluid Pipe`; slot NBT after the give has `CreativeOxidationStage` and no `display`; LOOK: the staged name is not italic, the renamed one is (as any rename)
+@fails plain name on the staged items: ItemStackMixin (getHoverName) not applied or the lang keys missing from the nested jar; rename ignored: the mixin overrides custom names (hasCustomHoverName check in OxidationItemData)
+do {"macro": "clean_shot"}
+> give @s create:fluid_pipe{CreativeOxidationStage:"weathered",CreativeOxidationWaxed:1b}
+do {"wait": 10}
+do {"slot_item": 0, "expect": "create:fluid_pipe x1 nbt .*CreativeOxidationStage:\"weathered\"", "reject": "display"}
+do {"tooltip_text": "create:fluid_pipe", "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}", "expect": " 0: Waxed Weathered Fluid Pipe$"}
+do {"tooltip_text": "create:copper_casing", "nbt": "{CreativeOxidationStage:\"exposed\"}", "expect": " 0: Exposed Copper Casing$"}
+do {"tooltip_text": "create:fluid_pipe", "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b,display:{Name:'{\"text\":\"Line A\"}'}}", "expect": " 0: Line A$"}
+do {"tooltip_text": "create:fluid_pipe", "expect": " 0: Fluid Pipe$"}
+do {"tooltip": "create:fluid_pipe", "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b}"}
+shot staged_pipe
+do {"tooltip": "create:fluid_pipe", "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:1b,display:{Name:'{\"text\":\"Line A\"}'}}"}
+shot renamed_pipe
+do {"screen": "close"}
+> clear @s
+do {"macro": "clean_shot_end"}
+look staged_pipe: "Waxed Weathered Fluid Pipe" in plain (not italic) text; renamed_pipe: "Line A" in italic
+
+## CQ-OXD-45 | quad cache: 5 minutes over a 32x32 staged casing and tank build, live heap settles (OXD-09, B3)
+@family client/world/tech
+@group client
+@commands build 32x32 Copper Casings and a 32x16 Fluid Tank layer at y 110 to 111; 10 rounds of: restage the whole build (exposed, then oxidized; every chunk re-meshes), fly back and forth over it, stand 15 s, live heap after a forced GC (`live_heap.sh` on the client JVM, file `oxd09_heap.txt` in the game dir)
+@pass every heap read works (shell exit 0); the check line exits 0: the highest of the last three reads is at most 15 % plus 100 MB over the third read; LOOK: the heap list in `rows/CQ-OXD-45.shell.txt` levels off rather than climbing each round
+@fails steady climb: QuadUvCache not bounded or keyed per quad instance (member client/QuadUvCache.java); `LIVEHEAP none`: the client JVM cwd is not the game dir (live_heap.sh DIR argument)
+do {"macro": "clean_shot"}
+> forceload add 23184 23184 23247 23247
+> fill 23196 108 23196 23240 116 23240 minecraft:air
+> fill 23200 110 23200 23231 110 23231 create:copper_casing[creativeoxidation_stage=exposed]
+> fill 23200 111 23200 23231 111 23215 create:fluid_tank[creativeoxidation_stage=weathered]
+> tp @s 23216 116 23198
+do {"wait": "chunks"}
+do {"fly": true}
+do {"look": {"from": "23216 117.62 23198", "yaw": 0, "pitch": 40}}
+do {"wait": 100}
+shell set -o pipefail; rm -f oxd09_heap.txt; bash $INST/tools/scratch_query/live_heap.sh . | tee -a oxd09_heap.txt
+shell set -o pipefail; bash $INST/tools/scratch_query/live_heap.sh . | tee -a oxd09_heap.txt
+repeat 10
+> fill 23200 110 23200 23231 110 23231 create:copper_casing[creativeoxidation_stage=oxidized]
+> fill 23200 111 23200 23231 111 23215 create:fluid_tank[creativeoxidation_stage=exposed]
+do {"walk": 60, "keys": "forward"}
+do {"walk": 60, "keys": "back"}
+> fill 23200 110 23200 23231 110 23231 create:copper_casing[creativeoxidation_stage=exposed]
+> fill 23200 111 23200 23231 111 23215 create:fluid_tank[creativeoxidation_stage=weathered]
+do {"walk": 60, "keys": "forward"}
+do {"walk": 60, "keys": "back"}
+do {"wait": 300}
+shell set -o pipefail; bash $INST/tools/scratch_query/live_heap.sh . | tee -a oxd09_heap.txt
+end
+shell python3 -c "import re,sys;v=[int(m) for m in re.findall(r'LIVEHEAP (\d+) MB',open('oxd09_heap.txt').read())];print('heap MB',v);sys.exit(0 if len(v)>=8 and max(v[-3:])<=v[2]*1.15+100 else 1)"
+do {"fly": false}
+do {"wait": 40}
+do {"macro": "clean_shot_end"}
+look rows/CQ-OXD-45.shell.txt: the heap MB list levels off after the first rounds (no climb of tens of MB every round)

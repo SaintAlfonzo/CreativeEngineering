@@ -12,6 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraftforge.event.server.ServerAboutToStartEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -28,6 +29,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
+import java.util.regex.Pattern;
 
 /**
  * Per-template, per-position block swaps, applied to a structure template once when it is loaded, so every later
@@ -39,7 +41,9 @@ import java.util.WeakHashMap;
  * e.g. the village waystone's glowstone), all in the same format:
  * {"templates": {"template id": [{"pos": [x, y, z], "from": "block id", "to": {"Name": ..., "Properties": {...}}}]}}.
  * A swap applies only where the template still has "from" at "pos" (a mod update that moved things is skipped and
- * logged). Read at every world load; templates load lazily, so a template loaded before (none: they are per server)
+ * logged). A second table swaps every block of a kind in the templates of a pattern (structure-contents #3: duplicate
+ * Philips Ruins blocks), after the positions: {"byBlock": {"namespace:path with *": {"from block": "to block"}}}; the
+ * properties both blocks have (axis, facing, half, waterlogged) are carried over. Read at every world load; templates load lazily, so a template loaded before (none: they are per server)
  * would keep its blocks. Switch: CWGConfig [worldgen.systems] templateBlockSwaps.
  *
  * Mixin: StructureTemplateManagerSwapMixin (StructureTemplateManager#get RETURN).
@@ -57,7 +61,11 @@ public final class TemplateBlockSwaps {
 
 	record Swap(BlockPos pos, Block from, BlockState to) {}
 
+	/** One "byBlock" entry: the templates it covers and block to block. */
+	record BlockTable(Pattern templates, Map<Block, Block> blocks) {}
+
 	private static volatile Map<ResourceLocation, List<Swap>> swaps = Map.of();
+	private static volatile List<BlockTable> byBlock = List.of();
 	private static final Set<StructureTemplate> DONE = Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
 
 	private TemplateBlockSwaps() {}
@@ -69,6 +77,7 @@ public final class TemplateBlockSwaps {
 
 	static void load() {
 		Map<ResourceLocation, Map<BlockPos, Swap>> byPos = new HashMap<>();
+		List<BlockTable> tables = new ArrayList<>();
 		String reading = null;
 		try {
 			for (String config : CONFIGS) {
@@ -96,11 +105,13 @@ public final class TemplateBlockSwaps {
 					Map<BlockPos, Swap> at = byPos.computeIfAbsent(id, k -> new java.util.LinkedHashMap<>());
 					for (Swap sw : list) at.put(sw.pos(), sw);
 				}
+				if (doc.has("byBlock")) readByBlock(doc.getAsJsonObject("byBlock"), tables);
 			}
 			}
 		} catch (Exception ex) {
 			LOG.error("[template-swaps] could not read {}, no swaps this session", reading, ex);
 			byPos.clear();
+			tables.clear();
 		}
 		Map<ResourceLocation, List<Swap>> out = new HashMap<>();
 		int n = 0;
@@ -109,9 +120,53 @@ public final class TemplateBlockSwaps {
 			n += e.getValue().size();
 		}
 		swaps = Map.copyOf(out);
+		byBlock = List.copyOf(tables);
 		DONE.clear();
-		LOG.info("[template-swaps] {} block swap(s) in {} template(s){}", n, out.size(),
+		LOG.info("[template-swaps] {} block swap(s) in {} template(s), {} block table(s){}", n, out.size(), tables.size(),
 				WorldgenConfig.templateBlockSwapsEnabled() ? "" : " (off in CWGConfig [worldgen.systems])");
+	}
+
+	private static void readByBlock(JsonObject o, List<BlockTable> into) {
+		for (Map.Entry<String, JsonElement> e : o.entrySet()) {
+			Map<Block, Block> blocks = new HashMap<>();
+			for (Map.Entry<String, JsonElement> b : e.getValue().getAsJsonObject().entrySet()) {
+				ResourceLocation from = ResourceLocation.tryParse(b.getKey()), to = ResourceLocation.tryParse(b.getValue().getAsString());
+				if (from == null || to == null || !ForgeRegistries.BLOCKS.containsKey(from) || !ForgeRegistries.BLOCKS.containsKey(to)) {
+					LOG.warn("[template-swaps] byBlock {}: {} -> {} names no block, skipped", e.getKey(), b.getKey(), b.getValue());
+					continue;
+				}
+				blocks.put(ForgeRegistries.BLOCKS.getValue(from), ForgeRegistries.BLOCKS.getValue(to));
+			}
+			if (!blocks.isEmpty()) into.add(new BlockTable(glob(e.getKey()), Map.copyOf(blocks)));
+		}
+	}
+
+	/** "philipsruins:*" as a pattern over whole template ids. */
+	private static Pattern glob(String templates) {
+		return Pattern.compile("\\Q" + templates.replace("*", "\\E.*\\Q") + "\\E");
+	}
+
+	private static Map<Block, Block> blocksFor(ResourceLocation id) {
+		Map<Block, Block> out = Map.of();
+		for (BlockTable t : byBlock) {
+			if (!t.templates().matcher(id.toString()).matches()) continue;
+			if (out.isEmpty()) out = t.blocks();
+			else {
+				out = new HashMap<>(out);
+				out.putAll(t.blocks());
+			}
+		}
+		return out;
+	}
+
+	private static BlockState withSharedProperties(BlockState from, Block to) {
+		BlockState out = to.defaultBlockState();
+		for (Property<?> p : from.getProperties()) out = copy(from, out, p);
+		return out;
+	}
+
+	private static <T extends Comparable<T>> BlockState copy(BlockState from, BlockState to, Property<T> p) {
+		return to.hasProperty(p) ? to.setValue(p, from.getValue(p)) : to;
 	}
 
 	/** {"Name": id, "Properties": {...}}: null for an unknown block. */
@@ -132,8 +187,9 @@ public final class TemplateBlockSwaps {
 	/** StructureTemplateManager#get: swap the template's marked blocks, once per loaded template. */
 	@SuppressWarnings("unchecked")
 	public static void apply(ResourceLocation id, StructureTemplate template) {
-		List<Swap> list = swaps.get(id);
-		if (list == null || !WorldgenConfig.templateBlockSwapsEnabled() || !DONE.add(template)) return;
+		List<Swap> list = swaps.getOrDefault(id, List.of());
+		Map<Block, Block> kinds = blocksFor(id);
+		if (list.isEmpty() && kinds.isEmpty() || !WorldgenConfig.templateBlockSwapsEnabled() || !DONE.add(template)) return;
 		int done = 0, missed = 0;
 		try {
 			for (Object palette : (List<Object>) PALETTES.get(template)) {
@@ -150,6 +206,15 @@ public final class TemplateBlockSwaps {
 						}
 					}
 					if (!hit) missed++;
+				}
+				if (!kinds.isEmpty()) {
+					for (int i = 0; i < blocks.size(); i++) {
+						StructureTemplate.StructureBlockInfo info = blocks.get(i);
+						Block to = kinds.get(info.state.getBlock());
+						if (to == null) continue;
+						blocks.set(i, new StructureTemplate.StructureBlockInfo(info.pos, withSharedProperties(info.state, to), info.nbt));
+						done++;
+					}
 				}
 				PALETTE_BLOCKS.set(palette, blocks);
 				((Map<?, ?>) PALETTE_CACHE.get(palette)).clear();

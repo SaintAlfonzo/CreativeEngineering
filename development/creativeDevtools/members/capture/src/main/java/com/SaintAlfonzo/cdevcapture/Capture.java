@@ -76,11 +76,11 @@ final class Capture {
 		if (hide.contains("chat") && e.getOverlay().id().equals(VanillaGuiOverlay.CHAT_PANEL.id())) e.setCanceled(true);
 	}
 
-	/** Applied before the settle frames of a capture. Chat and toasts are cleared whatever {@code hide} says. */
+	/** Applied before the settle frames of a capture. Chat and toasts are cleared whatever {@code hide} says; {@code keep_chat} in it spares the chat. */
 	void applyHide(Minecraft mc, Set<String> what) {
 		hide.clear();
 		hide.addAll(what);
-		mc.gui.getChat().clearMessages(false);
+		if (!what.contains("keep_chat")) mc.gui.getChat().clearMessages(false);
 		mc.getToasts().clear();
 		mc.options.renderDebug = what.contains("debug") ? false : mc.options.renderDebug;
 		mc.options.hideGui = what.contains("hud");

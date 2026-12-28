@@ -110,12 +110,33 @@ public final class HHLootModifiers {
             return CODEC.get();
         }
 
-        /** By the block's "age" property, so modded crops that are not CropBlocks (hemp, rice) work; no age counts as mature. */
+        /**
+         * By the block's "age" property, so modded crops that are not CropBlocks (rice) work, or by an enum "growth" property
+         * (Immersive Engineering hemp: bottom0..bottom4, top0); neither property counts as mature.
+         */
         private static boolean isMature(BlockState state) {
             for (Property<?> property : state.getProperties()) {
                 if (property instanceof IntegerProperty age && "age".equals(property.getName())) {
                     return state.getValue(age) >= age.getPossibleValues().stream().max(Integer::compare).orElse(0);
                 }
+                if ("growth".equals(property.getName())) return isLastGrowthStage(state, property);
+            }
+            return true;
+        }
+
+        /**
+         * An enum stage named prefix + number is mature when no value with the same prefix has a higher number
+         * (bottom4 and top0 for hemp); a value without a trailing number counts as mature.
+         */
+        private static <T extends Comparable<T>> boolean isLastGrowthStage(BlockState state, Property<T> property) {
+            String current = property.getName(state.getValue(property));
+            String prefix = current.replaceAll("\\d+$", "");
+            if (prefix.equals(current)) return true;
+            int stage = Integer.parseInt(current.substring(prefix.length()));
+            for (T value : property.getPossibleValues()) {
+                String name = property.getName(value);
+                String digits = name.substring(Math.min(prefix.length(), name.length()));
+                if (name.startsWith(prefix) && digits.matches("\\d+") && Integer.parseInt(digits) > stage) return false;
             }
             return true;
         }

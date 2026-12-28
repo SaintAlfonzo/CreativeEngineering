@@ -58,9 +58,8 @@ central files, or only in lines naming none of an entry's KEYs, is central-only:
     qrun.py plan --release        T3: T3 rows, T1 of every own jar, the owner playtest list (see playtest)
     qrun.py playtest [--out FILE] the owner playtest checklist: @owner rows and client rows nobody automates
     qrun.py states [--code C]     per rows file: counts by state
-    qrun.py archive [--apply]     sections whose rows are all current (P2.5); --apply marks them @@archived, then
-                                  status_index.py moves them to scratch_queue_archive.md with their verdict history;
-                                  archived sections with a row no longer current lose @@archived (back to the queue)
+    qrun.py archive [--apply]     sections whose rows are all current (P2.5); --apply marks them @@archived;
+                                  archived sections with a row no longer current lose @@archived
     qrun.py never [--out FILE]    never-run rows per section (runnable / draft / client), for the owner (P2.5)
 """
 import collections
@@ -120,8 +119,8 @@ def jar_state():
 
 def history():
 	"""row id -> newest (day, run, word, stamps or None)."""
-	import status_index
-	runs = status_index.read_runs()
+	import qblocks
+	runs = qblocks.read_runs()
 	out = {}
 	when = {}
 	for rid, run in runs.items():
@@ -461,7 +460,7 @@ def estimate(selected):
 	return lo, hi
 
 
-TODO_ROWS = ROOT / 'feature_writeup/todo/rows'
+TODO_CSV = ROOT / 'feature_writeup/todo/todo.csv'
 
 
 def waited_ids():
@@ -469,13 +468,12 @@ def waited_ids():
 	import csv
 	import re
 	out = set()
-	for f in sorted(TODO_ROWS.glob('*.csv')):
-		if f.name == 'archive.csv':
-			continue
-		with open(f, newline='', encoding='utf-8') as fh:
-			for r in csv.DictReader(fh):
-				if r.get('status') == 'Testing':
-					out.update(re.findall(r'\b[SC]Q-[A-Za-z0-9]+-[A-Za-z0-9]+\b', r.get('queue') or ''))
+	if not TODO_CSV.exists():
+		return out
+	with open(TODO_CSV, newline='', encoding='utf-8') as fh:
+		for r in csv.DictReader(fh):
+			if r.get('status') == 'Testing':
+				out.update(re.findall(r'\b[SC]Q-[A-Za-z0-9]+-[A-Za-z0-9]+\b', r.get('queue') or ''))
 	return out
 
 
@@ -682,7 +680,7 @@ def archive(argv):
 					sec['meta'].pop('archived', None)
 			hdr = [l for l in p.read_text().split('\n')[:3] if l.startswith('#')]
 			qrows.write_qb(p, f['code'], f['sections'], hdr)
-		print('marked; run python3 tools/status_index.py to move them to scratch_queue_archive.md')
+		print('marked')
 	return 0
 
 

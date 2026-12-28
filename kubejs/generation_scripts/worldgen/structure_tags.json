@@ -974,14 +974,22 @@
         "small_cat_statues:*"
       ]
     },
+    "group/jungle_temples": {
+      "note": "Jungle temples: YUNG's jungle temple and the vanilla jungle temple, which takes a share of YUNG's temple slots (\"replaces\" in structure_groups.json); meta/jungle_temple_ruins takes a share of YUNG's temple slots as its anchor. Own grid since 2026-12-27 (structures/rates-and-groups #2).",
+      "values": [
+        "betterjungletemples:jungle_temple",
+        "minecraft:jungle_pyramid",
+        "creativeworldgen:meta/jungle_temple_ruins"
+      ]
+    },
     "group/surface_dungeons": {
-      "note": "Surface dungeons: YUNG's jungle temple, the vanilla jungle temple (in 10% of YUNG's temple slots, \"replaces\" in structure_groups.json), the woodland mansion, Terralith's spire, the T&T desert mimic, Philip's badlands dungeon. The witch huts and desert temples have their own groups (group/witch_huts, group/desert_temples). The jungle temple with ruins (meta/jungle_temple_ruins) takes its slots from YUNG's jungle temple here (2026-10-30).",
+      "note": "Surface dungeons: the woodland mansion, Terralith's spire, the T&T desert mimic, Philip's badlands dungeon, the undead castle. The witch huts, desert temples and jungle temples have their own groups (group/witch_huts, group/desert_temples, group/jungle_temples).",
       "values": [
         "#dungeon/surface",
         "!#type/sky",
         "!#group/witch_huts",
         "!#group/desert_temples",
-        "creativeworldgen:meta/jungle_temple_ruins"
+        "!#group/jungle_temples"
       ]
     },
     "group/desert_temples": {
@@ -1797,6 +1805,14 @@
         "skyvillages:skyvillage"
       ]
     },
+    "land/open_sky": {
+      "note": "Biome fit: Balloons, sky temple and floating island, with the sky meta structures they anchor. Spawn in the land/open_sky biomes: everywhere but the mountain peaks. Real tag: creativeworldgen:land/open_sky.",
+      "values": [
+        "cloudstorage:big_balloon",
+        "cloudstorage:sky_temple",
+        "creativeworldgen:sky_island"
+      ]
+    },
     "meta/large_ruins": {
       "note": "Large land ruins (about 15 to 26 blocks across): anchors of meta/ruin_cluster, the ruin of meta/pillager_camp_ruin. Read from the templates: Philip's level-three ruins (13 to 22 wide), the ancient towers, the forgotten church. Real tag: creativeworldgen:meta/large_ruins. The rare ruin left 2026-11-02 (moved to the Nether).",
       "values": [
@@ -1966,6 +1982,25 @@
         "creativeworldgen:meta/fortified_ruins",
         "creativeworldgen:meta/fortified_camps",
         "creativeworldgen:meta/town_villages"
+      ]
+    },
+    "priority/landmarks": {
+      "note": "Placement priority: big, rare or hard to place structures that win over every lower rank (camps, towers, dungeons, houses, ruins), not over the big settlements; villages lose nothing, since peaceful structures ignore hostile ones (structure_groups.json priority.structures; structures/rates-and-groups #4, owner, 2026-12-27). Metas are listed by name.",
+      "values": [
+        "minecraft:mansion",
+        "betterdeserttemples:desert_temple",
+        "minecraft:desert_pyramid",
+        "creativeworldgen:meta/desert_temple_ruins",
+        "creativeworldgen:meta/meteorite_desert_pyramid",
+        "betterjungletemples:jungle_temple",
+        "minecraft:jungle_pyramid",
+        "creativeworldgen:meta/jungle_temple_ruins",
+        "eugene:undead_castle",
+        "mysticrift_pillagers_towers_aris:*",
+        "creativeworldgen:meta/pillager_great_tower_siege",
+        "#type/fort",
+        "creativeworldgen:meta/pillager_stronghold_siege",
+        "philipsruins:ocean_fortress"
       ]
     },
     "meta/pillager_large_towers": {

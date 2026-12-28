@@ -1,0 +1,5 @@
+{"prep": "NOSWAP=1 bash $INST/tools/scratch_query/prep_srv.sh {OUT} pwgpres A",
+ "cases": [
+  {"id": "CQ-PWG-70", "title": "a client with Power Grid is refused by a server without it (powergrid:presence)",
+   "srv_drop": ["backportedPowerGrid-*.jar"], "cli_drop": ["DistantHorizons*"], "expect": "refuse"}
+ ]}

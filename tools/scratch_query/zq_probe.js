@@ -51,7 +51,7 @@
 	const $ZQBR = Java.loadClass('net.minecraftforge.common.brewing.BrewingRecipeRegistry')
 	const $ZQRK = Java.loadClass('net.minecraft.resources.ResourceKey')
 	const $ZQHand = Java.loadClass('net.minecraft.world.InteractionHand')
-	// loaded on first use: a boot without Creative Calendar (r1106cbp p6) must still register /zq
+	// loaded on first use: a boot without Creative Atmosphere (r1106cbp p6) must still register /zq
 	let $ZQSeason = null
 	function out(s) { console.info('[zq] ' + s) }
 	function zqIng(g) {
@@ -150,7 +150,7 @@
 			} else if (what == 'season') {
 				// SeasonTypes.tagged (the cached season type) of each biome in a comma list
 				let reg = server.registryAccess().registryOrThrow($ZQReg.BIOME_REGISTRY)
-				if ($ZQSeason === null) $ZQSeason = Java.loadClass('com.SaintAlfonzo.creativecalendar.seasons.SeasonTypes')
+				if ($ZQSeason === null) $ZQSeason = Java.loadClass('com.SaintAlfonzo.creativeatmosphere.seasons.SeasonTypes')
 				arg.split(',').forEach(b => {
 					let h = reg.getHolderOrThrow($ZQRK.create($ZQReg.BIOME_REGISTRY, new $ZQRL(b)))
 					out('season ' + b + ': ' + $ZQSeason.tagged(h))

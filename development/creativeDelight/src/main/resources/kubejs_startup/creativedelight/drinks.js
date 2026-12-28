@@ -7,9 +7,9 @@
 // Art: this jar's assets/creativeengineering/textures/item/<id>.png, recoloured from Farmer's Respite's green tea (teas) and
 // Farmer's Delight's melon juice (juices), both MIT (notice beside them).
 //
-// Values: the drink family's (Fruits Delight's teas and juices: 1 hunger, 0.2 modifier, always drinkable, 32 per
-// stack, the glass bottle comes back). No effects yet: the effects of teas and juices wait for their audit
-// (creative_delight_drinks.md 5).
+// Values: teas, juices and lemonade fill nothing (0 hunger, 0 saturation; brewin-port #4), always
+// drinkable, 32 per stack, the glass bottle comes back. No effects yet: the effects of teas and juices wait for their
+// audit (creative_delight_drinks.md 5).
 
 const $DrinkUseAnim = Java.loadClass('net.minecraft.world.item.UseAnim')
 
@@ -20,7 +20,7 @@ StartupEvents.registry('item', e => {
 	var drink = (id, name, effects) => reg.item(e, id).displayName(name).maxStackSize(32)
 		.useAnimation($DrinkUseAnim.DRINK)
 		.food(f => {
-			f.hunger(1).saturation(0.2).alwaysEdible(true)
+			f.hunger(0).saturation(0).alwaysEdible(true)
 			;(effects || []).forEach(x => f.effect(x[0], x[1] * 20, 0, 1.0))
 			f.eaten(ev => {
 				var p = ev.player
@@ -72,11 +72,35 @@ StartupEvents.registry('fluid', e => {
 	fluid(f.pink_lemonade, 'Pink Lemonade', 0xF2A7B8)
 })
 
-// Warm drinks (TODO food/drinks #14, plan_food_batch_1119.md R11; family drink/warm in food_families.py): hot cocoa,
-// Farmer's Respite's strong hot cocoa and Farmer's Delight's apple cider take the tea values (1 hunger, 0.2 modifier,
-// always drinkable); their own effects stay. They already stack to 32 and hand the bottle back. Applied by
-// food_value_copies.js (rows written directly: this file loads before the applier defines absolute()).
+// Drink values of the other mods' drinks (brewin-port #4: "few drinks should give hunger"; the marked list is the
+// drinks.csv audit). Milk drinks and hot chocolate fill 2 hunger and 0.8 saturation,
+// hot cocoa keeps its warm drink value, a honey preserve the honey bottle's; every other drink fills nothing
+// and can be drunk at any time. Effects stay. Alcohol: Creative Brewing's alcohol_drinks.js. Applied by food_value_copies.js
+// (rows written directly: this file loads before the applier defines absolute()).
 global.foodValueCopies = global.foodValueCopies || {}
-;['hot_cocoa', 'strong_hot_cocoa', 'farmersdelight_apple_cider'].forEach(key => {
-	global.foodValueCopies[key] = { absolute: { nutrition: 1, saturationMod: 0.2, alwaysEat: true } }
+global.drinkValues = [
+	{ nutrition: 2, saturationMod: 0.2, drinks: [
+		'hot_chocolate_bottle', 'soothing_hot_chocolate',
+		'berry_matcha_latte', 'matcha_latte', 'bubble_tea', 'chorus_fruit_milk_tea',
+		'matcha_milkshake', 'salmonberry_milkshake', 'mango_milkshake', 'adzuki_milkshake', 'banana_milkshake',
+		'chocolate_milkshake', 'mint_milkshake', 'strawberry_milkshake', 'vanilla_milkshake',
+		'nut_milk_bottle', 'nut_milk_jar',
+	] },
+	{ nutrition: 1, saturationMod: 0.2, alwaysEat: true, drinks: ['hot_cocoa', 'strong_hot_cocoa'] },
+	{ nutrition: 6, saturationMod: 0.1, drinks: ['fermented_garlic_honey'] },
+	{ nutrition: 0, saturationMod: 0, alwaysEat: true, drinks: [
+		'honey_coffee', 'farmersdelight_apple_cider',
+		// juice
+		'bayberry_soup', 'hamimelon_juice', 'kiwi_juice', 'lemon_juice', 'orange_juice', 'pear_juice',
+		'prickly_pear_juice', 'nautilus_juice',
+		// tea
+		'ender_nectar', 'hawberry_tea', 'lychee_cherry_tea', 'mango_tea', 'mangosteen_tea', 'peach_tea', 'seacucumbertea',
+	] },
+]
+global.drinkValues.forEach(row => {
+	row.drinks.forEach(key => {
+		var fields = { nutrition: row.nutrition, saturationMod: row.saturationMod }
+		if (row.alwaysEat) fields.alwaysEat = true
+		global.foodValueCopies[key] = { absolute: fields }
+	})
 })

@@ -15,11 +15,10 @@ ServerEvents.recipes(e => {
 	global.CD.recipes(() => {
 
 		//######################### Bread ####################
-		// #forge:bread takes every bread, slice and toast (creativedelight/bread_tags.js). Garlic bread and the slicing
-		// recipe turn a bread into more bread, so they stay on the plain loaves (4 garlic bread from a garlic bread, or 4
-		// slices from a slice, would copy items).
+		// #forge:bread takes every bread, slice and toast (creativedelight/bread_tags.js). Garlic bread turns a bread into
+		// more bread, so it stays on the plain loaves (4 garlic bread from a garlic bread would copy items). Slicing:
+		// creativedelight/bread_recipes.js.
 		R.replaceInput({ id: 'veggiesdelight:garlic_bread' }, i.t_bread, i.t_bread_loaf, e)
-		R.replaceInput({ id: 'veggiesdelight:compat/moredelight/cutting/bread_slice' }, i.t_bread, i.t_bread_loaf, e)
 
 		//######################### Garlic cloves #########################
 		// A bulb gives 2 cloves by hand and 5 on the cutting board or in the mixer; 6 cloves craft back into a bulb, so no
@@ -68,12 +67,11 @@ ServerEvents.recipes(e => {
 		// Potato noodle is Gnocchi and potato noodles are Creamy Gnocchi (namechanges.js; TODO dishes/meals #33). Gnocchi:
 		// the potato pot recipe as before, or 2 from sweet potato dough or potato dough on the board.
 		// Creamy Gnocchi: milk, 2 gnocchi and onion, garlic or pickled onion; Vintage's cheese variant stays.
-		R.fdCutting(fd.dough_sweet_potato, i.any_knife, Item.of(fd.grain_potato_noodle, 2), e, 'gnocchi_from_sweet_potato_dough')
 		// Potato Dough (TODO dishes/ingredients #27; item: CD startup creativedelight/produce.js): the sweet potato dough's
 		// two grid recipes with potatoes (2 potatoes + wheat flour + egg or water bucket -> 3), cut into 2 gnocchi
 		R.shapeless(Item.of(fd.dough_potato, 3), [i.potato, i.potato, i.flour, i.eggs], e, 'potato_dough_from_eggs')
-		R.shapeless(Item.of(fd.dough_potato, 3), [i.potato, i.potato, i.flour, i.t_buckets_water], e, 'potato_dough_from_water')
-		R.fdCutting(fd.dough_potato, i.any_knife, Item.of(fd.grain_potato_noodle, 2), e, 'gnocchi_from_potato_dough')
+		R.shapeless(Item.of(fd.dough_potato, 3), [i.potato, i.potato, i.flour, R.tagFilled(i.t_buckets_water) ? i.t_buckets_water : i.water_bucket], e, 'potato_dough_from_water')
+		R.fdCutting([fd.dough_potato, fd.dough_sweet_potato], i.any_knife, Item.of(fd.grain_potato_noodle, 2), e, 'gnocchi')
 		R.remove({ id: 'veggiesdelight:cooking/potato_noodles' }, e)
 		R.fdCooking([i.milk, fd.grain_potato_noodle, fd.grain_potato_noodle, [i.onion, i.t_crops_garlic, fd.veggie_pickled_onion]], fd.dish_potato_noodles, e,
 			'creamy_gnocchi', 1.0, 200, i.bowl)
@@ -90,6 +88,13 @@ ServerEvents.recipes(e => {
 		R.ceBaking([fd.dough_pie_crust, i.t_cheese_wedge, i.milk, i.eggs, n(fd.veggie_cooked_zucchini, 2)], fd.dish_zucchini_quiche, e,
 			'zucchini_quiche', { exp: 0.1, time: 200, tool: i.t_bakeware_pie_tin })
 
+		//######################### Lasagna #########################
+		// Oven with a baking dish, not the pot (food family rule R22, pizza-pasta-and-pancakes #2); the pot's six slots, any
+		// cheese for the milk (baking/baked-goods #21), served in a bowl as before.
+		R.remove({ id: 'veggiesdelight:cooking/lasagna_pan' }, e)
+		R.ceBaking([i.any_dough, i.any_dough, i.tomato_sauce, i.any_cheese, [i.t_raw_bacon, i.raw_beef, i.raw_chicken, i.raw_mutton, i.raw_pork],
+			[i.any_bell_pepper, i.carrot, i.onion, i.zucchini]], i.lasagna_pan, e, 'lasagna_pan', Object.assign({}, F.ware.dish, { container: i.bowl }))
+
 		//######################### Vegan pizza ######################### Pizza family rule (food_families.md
 		// `pizza/whole`; owner, creativedelight/members #20, #30 R5): base row any dough, tomato sauce, any dough;
 		// toppings above (VD's own: bell pepper, a vegetable, onion). One shaped recipe (manual only) plus one assembly
@@ -97,7 +102,7 @@ ServerEvents.recipes(e => {
 		R.remove({ id: 'veggiesdelight:vegan_pizza' }, e)
 		R.shaped(fd.dish_vegan_pizza, ['abc', 'xOx'], { a: i.any_bell_pepper, b: i.vegetables, c: i.onion, x: i.any_dough, O: fd.sauce_tomato },
 			e, 'vegan_pizza_manual_only')
-		F.assemble(i.any_dough, [fd.sauce_tomato, i.any_dough, i.any_bell_pepper, i.vegetables, i.onion], fd.dish_vegan_pizza)
+		F.assemble(i.any_dough, [i.any_bell_pepper, fd.sauce_tomato, i.any_dough, i.vegetables, i.onion], fd.dish_vegan_pizza)   // pepper first: creativedelight/pizza.js
 
 		//######################### Stuffed zucchini #########################
 		// Stuffed family rule (food_families.md `stuffed`; creativedelight/members #30 R6): both VD stuffed zucchinis are one
@@ -110,20 +115,12 @@ ServerEvents.recipes(e => {
 		// Patty family (creativedelight/members #30 R11): the raw patty cooks by the cooking trio like any cooked cut piece
 		// (VD's own furnace, smoker and campfire recipes are replaced by the family's).
 		F.veggieCook(fd.veggie_vegetarian_patty, fd.veggie_cooked_vegetarian_patty)
-		// Miner's Delight's cave carrot (dishes/ingredients #43): cut for 2 raw patties, the baked one for 2 cooked ones
+		// Miner's Delight's cave carrot (dishes/ingredients #43): cut for 2 raw patties. The baked one cuts into Cave Carrot
+		// Patties instead (miners_delight/recipes.js; ruling B94), so one input has one result.
 		if (global.CD.on('miners_delight')) {
 			R.fdCutting(i.cave_carrot, i.any_knife, Item.of(fd.veggie_vegetarian_patty, 2), e, 'raw_veggie_patty_from_cave_carrot')
-			R.fdCutting(i.baked_cave_carrot, i.any_knife, Item.of(fd.veggie_cooked_vegetarian_patty, 2), e, 'cooked_veggie_patty_from_baked_cave_carrot')
 		}
-		// Burger rule (creativedelight/recipes.js): shaped, toppings on top, patty in the middle, bread at the bottom,
-		// plus one assembly. Started on the patty, as the egg burger: assemblies on bread need a first step of their own.
-		R.remove({ id: 'veggiesdelight:vegetarian_burger' }, e)
-		// The patty slot takes tofu too (#creativedelight:veggie_patty, TODO dishes/ingredients #17; creativedelight/patties.js)
-		F.burgerAssemble(['C T', ' P ', ' B '], { C: i.cabbage, T: i.tomato, P: i.t_veggie_patty, B: i.t_bread },
-			fd.sandwich_burger_vegetarian, [i.cabbage, i.tomato, i.t_bread], i.t_veggie_patty)
-		// VD's shapeless More Delight burgers on its patty go; the patty is in their shaped recipes and assemblies instead
-		;['simple_hamburger', 'hamburger_with_egg', 'loaded_hamburger'].forEach(b =>
-			R.remove({ id: 'veggiesdelight:compat/moredelight/' + b }, e))
+		// The Vegetarian Burger and the Zucchini Sandwich: creativedelight/sandwiches.js
 
 		//######################### Turnip mutton skewer #########################
 		// Raw skewer, cooking, heatless craft and assembly: barbequesdelight/skewers.js (F.skewer, plan_meals_rolls_bbq.md C4)
@@ -131,12 +128,14 @@ ServerEvents.recipes(e => {
 		//######################### Stuffed Bell Peppers removed #########################
 		// The feast and its serving are in removedItems (veggies_items.js; TODO merges/dishes #3, M3); Rustic's stay.
 		R.remove({ output: fd.feast_stuffed_bellpeppers }, e)
-		R.remove({ output: fd.dish_stuffed_bellpepper }, e)
+		R.remove({ output: i.stuffed_bellpepper }, e)
 
-		//######################### Sweet potato dough ######################### Dough-for-bread rule (owner, TODO
-		// baking/baked-goods #17, #31): like every plain dough it bakes into bread only in the oven on a baking sheet
-		// (#forge:dough, farmersdelight/recipes.js); VD's furnace, smoker and campfire bread go.
+		//######################### Sweet potato and potato dough ######################### Every dough cooks into its bread
+		// in the furnace, smoker and campfire (owner, breads-and-dough #3; overrules baking/baked-goods #31), and in the oven
+		// (#forge:dough, farmersdelight/recipes.js). VD's own three recipes give way to the family's.
 		;['smelting', 'smoking', 'campfire_cooking'].forEach(t => R.remove({ id: 'veggiesdelight:bread_from_' + t }, e))
+		F.breadCook(i.sweet_potato_dough, i.minecraft_bread)
+		F.breadCook(i.potato_dough, i.minecraft_bread)
 
 		//######################### Mashed Sweet Potatoes #########################
 		// Mashed family (TODO merges/dishes #2, M2): Veggies Delight's is Mashed Sweet Potatoes (client.js) and takes only

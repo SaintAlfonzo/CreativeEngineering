@@ -5,6 +5,7 @@ package com.yuushya.modelling.registries;
 
 import com.yuushya.modelling.blockentity.itemblock.ItemBlockEntity;
 import com.yuushya.modelling.blockentity.showblock.ShowBlockEntity;
+import com.yuushya.modelling.blockentity.textblock.TextBlockEntity;
 import java.util.function.Supplier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -21,7 +22,9 @@ public class BlockEntityRegistry {
    public static final Supplier<BlockEntityType<ItemBlockEntity>> ITEM_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register(
       "itemblockentity", () -> Builder.of(ItemBlockEntity::new, new Block[]{(Block)BlockRegistry.ITEM_BLOCK.get()}).build(null)
    );
-   // PHASE-B: TEXT_BLOCK_ENTITY ("textblockentity") is registered with the Text Block (plan section 4, B0).
+   public static final Supplier<BlockEntityType<TextBlockEntity>> TEXT_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register(
+      "textblockentity", () -> Builder.of(TextBlockEntity::new, new Block[]{(Block)BlockRegistry.TEXT_BLOCK.get()}).build(null)
+   );
 
    public static void register(IEventBus bus) {
       BLOCK_ENTITY_TYPES.register(bus);

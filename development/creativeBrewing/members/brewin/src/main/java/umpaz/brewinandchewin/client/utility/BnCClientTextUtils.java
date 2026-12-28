@@ -1,12 +1,15 @@
 package umpaz.brewinandchewin.client.utility;
 
 import java.util.Optional;
+import java.util.function.Function;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
 import org.jetbrains.annotations.Nullable;
 import umpaz.brewinandchewin.common.BnCConfiguration;
 import umpaz.brewinandchewin.common.registry.BnCEffects;
@@ -94,5 +97,17 @@ public class BnCClientTextUtils {
    public static Component signLine(Component line) {
       BnCConfiguration.Client config = BnCConfiguration.CLIENT_CONFIG.get();
       return modifyComponents(line, 0L, ownTipsy(Minecraft.getInstance().player), config.levelSignScramble());
+   }
+
+   /**
+    * The four sign lines built fresh from scrambled text, leaving the sign's render cache alone. Called by
+    * TipsySignRendererMixin; it lives here because a mixin package may only hold mixin classes.
+    */
+   public static FormattedCharSequence[] scrambledSignLines(SignBlockEntity sign, boolean filtered, Function<Component, FormattedCharSequence> splitter) {
+      FormattedCharSequence[] lines = new FormattedCharSequence[4];
+      for (int i = 0; i < 4; i++) {
+         lines[i] = splitter.apply(signLine(sign.getMessage(i, filtered)));
+      }
+      return lines;
    }
 }

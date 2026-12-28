@@ -184,7 +184,9 @@ public final class IncubatorEvents {
 			BlockPos pos = mob.blockPosition();
 			if (!pos.equals(inc.pos)) data.register(inc.id, pos, inc.big);
 			int phase = (int) ((time + (inc.id.getLeastSignificantBits() & 0xFFFF)) & Integer.MAX_VALUE);
-			if (phase % cfg.spawnInterval.get() == 0) IncubatorSummons.trySpawn(level, data, inc, mob);
+			int interval = cfg.spawnInterval.get();
+			if (phase % interval == 0) IncubatorSummons.trySpawn(level, data, inc, mob, false);
+			else if (phase % interval == interval / 2) IncubatorSummons.trySpawn(level, data, inc, mob, true);
 			if (inc.isMain()) {
 				if (phase % cfg.buffInterval.get() == 0) buffs(level, inc, mob);
 				if (phase % 100 == 0 && !inc.big) IncubatorSummons.tryPromote(level, data, inc, mob);

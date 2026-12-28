@@ -10,7 +10,7 @@ var t = global.tags
 // Chestplates that glide but aren't a vanilla ElytraItem — Creative Common's Easy Elytra
 // Takeoff mixins read this (EasyElytraTakeoffHelperMixin = rocket-takeoff is allowed at
 // all; EasyElytraTakeoffGroundCheckMixin = allowed even mid-fall / on thin blocks).
-global.tags.add(e, 'creativeequipment:elytra_chestplates', [i.upgraded_dragon_chestplate])
+global.tags.add(e, 'creativeequipment:elytra_chestplates', [i.upgraded_dragon_chestplate, i.tarantula_hawk_elytra])
 
 // Bottled Air (item.BottledAir, [bottled_air]): the "fire type" items that evaporate the filled bottle when held in the
 // other hand (the mod's list: campfires, fire charge, lava bucket, magma block).
@@ -19,15 +19,14 @@ t.add(e, 'creativeequipment:bottled_air/fire_sources', [i.campfire, i.soul_campf
 // Armor Trims allowlist (gear/tuning #14, gear_tuning.md Armor Trims): only standard armor drawn on the vanilla armor
 // model can be trimmed. Creative Common compat/ArmorTrimsItemCache keeps only these in Armor Trims' trimmable list (smithing
 // table, JEI trim pages, the trimmed-item decorator, untrimming); an empty tag means no filter. Out: hats, mob heads,
-// diving gear, backtanks, goggles, Immersive Armors, Wardrobe, Botania and other custom models (audit: gear/tuning #16).
+// diving gear, backtanks, goggles, Immersive Armors, Wardrobe, Botania and other custom models (audit: gear/tuning #16);
+// leather and chainmail (1.4.0 ruling B72); Immersive Engineering steel and PneumaticCraft compressed iron (B85). 38 items.
 var trimPieces = ['helmet', 'chestplate', 'leggings', 'boots']
-var trimSets = ['leather', 'chainmail', 'iron', 'golden', 'diamond', 'netherite',  // vanilla
-	'copper', 'echo', 'felsic', 'dragon']                                             // Everything Copper, D&D echo, Felsic, Dragon Loot
+var trimSets = ['iron', 'golden', 'diamond', 'netherite',  // vanilla
+	'copper', 'rose_gold', 'echo', 'felsic', 'dragon']                                // Everything Copper, rose gold, D&D echo, Felsic, Dragon Loot
 var trimmable = []
 trimSets.forEach(m => trimPieces.forEach(p => trimmable.push(i[m + '_' + p])))
-trimmable.push(i.turtle_helmet, i.upgraded_dragon_chestplate,
-	i.armor_steel_head, i.armor_steel_chest, i.armor_steel_legs, i.armor_steel_feet,  // Immersive Engineering steel
-	i.compressed_iron_helmet, i.compressed_iron_chestplate, i.compressed_iron_leggings, i.compressed_iron_boots)  // PneumaticCraft
+trimmable.push(i.turtle_helmet, i.upgraded_dragon_chestplate)
 t.add(e, i.t_trimmable_armor, trimmable)
 
 // Dragon-tier gear (every output of end_gear.js's dragonAssembly, dragonloot's own
@@ -36,12 +35,13 @@ t.add(e, i.t_trimmable_armor, trimmable)
 // too - the elytra-capable variant a player wears INSTEAD of the base chestplate (see
 // armor_effects.js's dragonEffects set, which registers the same set bonus for both
 // for the same reason). dragon_horse_armor is repaired via dragon_autorepair.js's own
-// AbstractHorse walk (worn in the horse's inventory slot, not a player slot/hand).
+// AbstractHorse walk (worn in the horse's inventory slot, not a player slot/hand). Not in: the Dragon Anvil and the
+// Air Brake, which have no durability to repair.
 global.tags.add(e, 'creativeequipment:dragon_gear', [
 	i.dragon_helmet, i.dragon_chestplate, i.upgraded_dragon_chestplate, i.dragon_leggings, i.dragon_boots,
 	i.dragon_sword, i.dragon_pickaxe, i.dragon_axe, i.dragon_shovel, i.dragon_hoe,
-	i.dragon_crossbow, i.dragon_bow, i.dragon_trident, i.dragon_anvil, i.dragon_horse_armor,
-	i.ce_dragon_shield, i.air_brake
+	i.dragon_crossbow, i.dragon_bow, i.dragon_trident, i.dragon_horse_armor,
+	i.ce_dragon_shield
 ])
 
 // Items that trigger Creative Common's BonemealCharmMixin ("infinite bonemeal" - see
@@ -50,6 +50,10 @@ global.tags.add(e, 'creativeequipment:dragon_gear', [
 // Read by com.SaintAlfonzo.creativeequipment.util.BonemealCharms.TAG; tunable via
 // CEQConfig.BonemealCharm (chance/damageChance/damagePerUse).
 global.tags.add(e, 'creativeequipment:bonemeal_charms', [i.dragon_hoe])
+
+// Hardened leather: Wardrobe's and Immersive Engineering's ersatz leather (backpack, saddle, leather horse armor:
+// equipment/leather.js, gear/tuning #8)
+t.add(e, i.t_leather_hardened, [i.hardened_leather, i.ersatz_leather])
 
 // Hoe harvest area tags: Creative Delight (creativeengineering/crop_tags.js).
 

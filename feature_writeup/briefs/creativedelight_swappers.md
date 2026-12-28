@@ -1,6 +1,6 @@
 # creativedelight / swappers briefs
 
-Written 2026-10-25, checked 2026-10-31 against [TODO](../todo/TODO.md) `# creativedelight`, Sub `swappers`. All Pinned: the
+Written 2026-10-25, checked 2026-10-31 against [TODO](../todo/todo.csv) `# creativedelight`, Sub `swappers`. All Pinned: the
 owner said swappers come later, with no notes on timing. Plan only. Feature writeup:
 [creative_delight.md](../creative_delight.md) 11 (design), 8.1 (`swappers.*` keys), 17 Q19; test prefix `CDS-`.
 

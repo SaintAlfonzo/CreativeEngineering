@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/cauldron",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "particle": "creativeoxidation:block/copper_cauldron_side",
+    "top": "creativeoxidation:block/copper_cauldron_top",
+    "bottom": "creativeoxidation:block/copper_cauldron_bottom",
+    "side": "creativeoxidation:block/copper_cauldron_side",
+    "inside": "creativeoxidation:block/copper_cauldron_inner"
+  }
+}

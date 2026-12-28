@@ -43,10 +43,10 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Pack flavors: a food carries the flavors put on it as NBT {@code Flavors:["ns:id", ...]} (sorted, so the
- * order they went on doesn't split stacks), and eating it adds each one's bonus on top of the food. Definitions come
+ * order they went on doesn't split stacks; only the first and last applied are noted, {@link #FIRST} / {@link #LAST}), and eating it adds each one's bonus on top of the food. Definitions come
  * from KubeJS at startup ({@code development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/flavors.js} -> {@link #define}), on both sides: the
  * server needs them to match {@link FlavorRecipe} and apply the bonus, the client for {@link FlavorTooltip}.
- * Salt's {@code Salted} is its own mechanism and untouched.
+ * Salt's {@code Salted} is its own mechanism, but takes a flavor slot like any other flavor ({@link #canSalt}).
  */
 public final class Flavors {
 
@@ -233,13 +233,19 @@ public final class Flavors {
 				|| da.kinds().combinesAll() || db.kinds().combinesAll());
 	}
 
+	/** {@link #canAdd(List, boolean, List)} for what {@code food} carries now, Salt's salting included. */
+	public static boolean canAdd(ItemStack food, List<ResourceLocation> adding) {
+		return canAdd(of(food), salted(food), adding);
+	}
+
 	/**
 	 * True if every one of {@code adding} is defined, new to the food, every pair among the food's flavors plus
-	 * {@code adding} combines, and the result is within the cap ({@code [food] maxFlavors}; station flavors such as
-	 * {@code grilled} count only with {@code [food] grilledCountsTowardMax}). Flavors that are no longer defined
-	 * count toward nothing.
+	 * {@code adding} combines, and the result is within the cap ({@code [food] maxFlavors}; {@code salted} takes a
+	 * slot, station flavors such as {@code grilled} only with {@code [food] grilledCountsTowardMax}). Flavors that are
+	 * no longer defined count toward nothing. Food seasoned under a higher cap keeps its flavors; it only takes no
+	 * more, except a flavor that needs no slot (Grilled).
 	 */
-	public static boolean canAdd(List<ResourceLocation> existing, List<ResourceLocation> adding) {
+	public static boolean canAdd(List<ResourceLocation> existing, boolean salted, List<ResourceLocation> adding) {
 		List<ResourceLocation> all = new ArrayList<>(existing);
 		for (ResourceLocation id : adding) {
 			if (DEFINITIONS.get(id) == null || all.contains(id)) {
@@ -252,7 +258,24 @@ public final class Flavors {
 			}
 			all.add(id);
 		}
-		return counted(all) <= cap(all);
+		return counted(adding) == 0 || counted(all) + (salted ? 1 : 0) <= cap(all);
+	}
+
+	/** True if {@code food} is not salted yet and has a free flavor slot for the salt (Salt's craft asks this). */
+	public static boolean canSalt(ItemStack food) {
+		List<ResourceLocation> ids = of(food);
+		return !salted(food) && counted(ids) + 1 <= cap(ids);
+	}
+
+	/** The foods the Grill can make, so the ones that can carry Grilled: cooked skewers and cooked meat. */
+	private static final List<TagKey<Item>> GRILLED_FOODS = List.of(
+			TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation("barbequesdelight", "grilled_skewers")),
+			TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation("creativedelight", "food_family/meat/cooked")),
+			TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation("creativedelight", "food_family/meat/cooked_cut")));
+
+	/** True if {@code food} is a cooked skewer or cooked meat ({@link #GRILLED_FOODS}). */
+	public static boolean grillFood(ItemStack food) {
+		return GRILLED_FOODS.stream().anyMatch(food::is);
 	}
 
 	/** The cap for a food carrying {@code ids}: {@code [food] maxFlavors}, plus {@code grilledFlavorSlots} when one of them adds slots (Grilled). */
@@ -292,7 +315,7 @@ public final class Flavors {
 	 * compile against Creative Delight).
 	 */
 	public static boolean addFromStation(ItemStack stack, ResourceLocation id) {
-		if (!canAdd(of(stack), List.of(id))) {
+		if (!canAdd(stack, List.of(id))) {
 			return false;
 		}
 		with(stack, List.of(id));
@@ -306,6 +329,15 @@ public final class Flavors {
 			return stack;
 		}
 		CompoundTag tag = stack.getTag();
+		if (tag != null) {
+			// a removed flavor is no longer the first or last applied; the model then falls back
+			if (id.toString().equals(tag.getString(FIRST))) {
+				tag.remove(FIRST);
+			}
+			if (id.toString().equals(tag.getString(LAST))) {
+				tag.remove(LAST);
+			}
+		}
 		if (ids.isEmpty()) {
 			if (tag != null) {
 				tag.remove(TAG);
@@ -325,8 +357,8 @@ public final class Flavors {
 
 	/**
 	 * The food's properties with its flavors' fast, always-edible and transform kinds applied ({@code base} itself
-	 * when none of them changes the food). Items whose {@code getFoodProperties(stack, entity)} calls this get the
-	 * kinds: the Barbeque's Delight skewers and combos (through reflection). Transforms apply in NBT order.
+	 * when none of them changes the food). Every item's {@code getFoodProperties(stack, entity)} asks this
+	 * ({@code mixin.minecraft.ItemFlavorFoodMixin}). Transforms apply in NBT order.
 	 */
 	public static FoodProperties foodProperties(ItemStack stack, @Nullable FoodProperties base) {
 		if (base == null) {
@@ -402,17 +434,68 @@ public final class Flavors {
 		return out;
 	}
 
-	/** {@code stack} (modified) with {@code adding} added to its flavors, the list kept sorted. */
+	/**
+	 * {@code stack} (modified) with {@code adding} added to its flavors, the list kept sorted. The first and last
+	 * applied flavor are noted beside it ({@link #recordApplied}).
+	 */
 	public static ItemStack with(ItemStack stack, Collection<ResourceLocation> adding) {
+		List<ResourceLocation> before = of(stack);
+		boolean hadAny = !before.isEmpty() || salted(stack);
+		List<ResourceLocation> added = new ArrayList<>();
+		for (ResourceLocation id : adding) {
+			if (!before.contains(id) && !added.contains(id)) {
+				added.add(id);
+			}
+		}
 		Set<ResourceLocation> all = new TreeSet<>(Comparator.comparing(ResourceLocation::toString));
-		all.addAll(of(stack));
+		all.addAll(before);
 		all.addAll(adding);
 		ListTag list = new ListTag();
 		for (ResourceLocation id : all) {
 			list.add(StringTag.valueOf(id.toString()));
 		}
 		stack.getOrCreateTag().put(TAG, list);
+		recordApplied(stack, hadAny, added);
 		return stack;
+	}
+
+	/** NBT keys beside the sorted list: the first and the last flavor put on the food (seasoning #36). */
+	public static final String FIRST = "FlavorFirst";
+	public static final String LAST = "FlavorLast";
+
+	/** True if the stack carries Salt's {@code Salted} tag. */
+	public static boolean salted(ItemStack stack) {
+		CompoundTag tag = stack.getTag();
+		return tag != null && tag.contains("Salted");
+	}
+
+	/**
+	 * Notes {@code added} (new to the food, in the order they went on; {@link #SALTED} for Salt's salting) as the
+	 * last applied flavor, and the first one as the first applied when the food carried none before ({@code hadAny}
+	 * false). Food seasoned before these keys existed has no {@link #FIRST}; it stays without one, and
+	 * {@code FlavoredItemModel} falls back to every overlay. The same flavors put on in a
+	 * different order no longer stack.
+	 */
+	public static void recordApplied(ItemStack stack, boolean hadAny, List<ResourceLocation> added) {
+		if (added.isEmpty()) {
+			return;
+		}
+		CompoundTag tag = stack.getOrCreateTag();
+		if (!hadAny) {
+			tag.putString(FIRST, added.get(0).toString());
+		}
+		tag.putString(LAST, added.get(added.size() - 1).toString());
+	}
+
+	/** The noted first ({@code first} true) or last applied flavor, or null when not noted. */
+	@Nullable
+	public static ResourceLocation applied(ItemStack stack, boolean first) {
+		CompoundTag tag = stack.getTag();
+		String key = first ? FIRST : LAST;
+		if (tag == null || !tag.contains(key, Tag.TAG_STRING)) {
+			return null;
+		}
+		return ResourceLocation.tryParse(tag.getString(key));
 	}
 
 	/**

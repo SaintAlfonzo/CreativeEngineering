@@ -6,22 +6,6 @@ Sawmill's per-blade recipes (which replace IE's own log and plank sawmill recipe
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=231aa37d8349 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 9 open TODO rows (Planned 1, In Progress 1, Testing 7), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `recipes/materials #7` | Planned | S P | Fern, grass and leaf parity in crafts |
-| `structures/contents #2` | In Progress | S P | River tree and driftwood cleanup |
-| `engineering/dreams-and-desires #1` | Testing | S+ C P | Smoked wood recipe |
-| `engineering/dreams-and-desires #4` | Testing | S+ C P | Extra woods |
-| `engineering/dreams-and-desires #10` | Testing | S+ C P | Smokable shape tags too wide |
-| `recipes/wood #1` | Testing | S+ P | Twisted wood duplicate |
-| `recipes/wood #2` | Testing | S P | Leftover comments |
-| `recipes/wood #3` | Testing | S+ C P | River wood -> oak, Mulberry tree |
-| `recipes/wood #4` | Testing | S+ P | Leather from fermenting bark |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Bark: stripping a log on the Create saw or Farmer's Delight cutting board gives that species' Immersive Weathering bark; bark reattaches for 6 species | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3) |
@@ -125,7 +109,8 @@ Dramatic Doors' 2, Supplementaries' 2, Supp Squared's item shelf, Abnormals Deli
 Weathering's bark. Twins: the same shape in oak from the same mod (Every Compat's per mod); bookshelf, ladder,
 beehive, UA's chests -> vanilla; UA boards -> Architect's Palette oak boards; the large and furnace boats -> Boatload's
 oak ones; the item shelf -> Supplementaries' (oak). Every Compat keeps registering the river blocks
-(`config/everycomp-wood_types.toml` unchanged), so worlds that hold them don't lose blocks.
+(`config/everycomp-wood_types.toml` unchanged), so worlds that hold them don't lose blocks. Since the block cut (2026-12,
+perf.md) Every Compat's 57 are no longer registered; old worlds get the driftwood twin (`swaps/block_cuts.json`).
 
 The tree stays and is the **Mulberry tree**: river leaves, sapling, leaf pile, carpet, hedge and Immersive Weathering's
 leaf pile are renamed Mulberry (`namechanges.js`; the potted sapling in `name_rules.json`). Its trunk is oak:
@@ -168,7 +153,9 @@ leaves or worldgen, no recipe or loot table outputs their logs, and nothing in t
 sets are merged into oak the same way as river (`removedWoods.rose / rubber / spirit`, 82 ids each): the D&D blocks, Every
 Compat variants, Supplementaries and Supp Squared signs and shelves, plus the Immersive Weathering bark (-> oak bark). Their
 Railways tracks (18 ids, no oak twin) are only hidden and their recipes removed (`global.removedWoodTracks`). Smoked wood stays
-(it has its own recipe, RW-23). Tests RW-28 and SQ-RW-28. TODO `engineering/dreams-and-desires #4`.
+(it has its own recipe, RW-23). Tests RW-28 and SQ-RW-28. TODO `engineering/dreams-and-desires #4`. Rose is cut whole
+since `performance-and-server #44` (perf.md 11.4): its blocks, tracks and the other mods' rose variants never register, so
+`removedWoods.rose` is gone and saves swap them to the same oak twins.
 
 **Finding (scratch run 2026-10-22, SQ-RW-04): river trees almost never generate.** The override works through the
 holder (UA's `trees_river` grew 90 river leaves, 21 oak logs, 0 river logs), but worldgen placed no river tree at three
@@ -186,7 +173,7 @@ are NCH's generated ones, so they ignore counts (F1).
 
 ### Findings (2026-10-18)
 
-- **F1.** FIXED 2026-10-19 ([plan_1.0.9.md](plan_1.0.9.md)). **IE crusher: planks have no recipe and logs probably give 2, not 3.** `sawdust.js` line 28 is
+- **F1.** FIXED 2026-10-19 ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)). **IE crusher: planks have no recipe and logs probably give 2, not 3.** `sawdust.js` line 28 is
   `R.ieCrushing(Item.of(i.sawdust, 2), i.any_log, e)` where the pattern (and the Create line above it) says planks. NCH ids
   ignore counts, so both log recipes get the same id and the later one (2) most likely replaces the 3. Fix: `i.any_planks`.
   Check with RW-03.
@@ -220,9 +207,9 @@ are NCH's generated ones, so they ignore counts (F1).
 
 ### Planned from the scratchpad (2026-10-24)
 
-- [TODO](todo/TODO.md) `recipes/wood #4`: any tree bark ferments into leather (new recipes). Open: machine (Vintage Pickling Jar,
+- [TODO](todo/todo.csv) `recipes/wood #4`: any tree bark ferments into leather (new recipes). Open: machine (Vintage Pickling Jar,
   recommended, or the Brewin' keg) and the bark count per leather. Plan: [recipes_wood](briefs/recipes_wood.md).
-- [TODO](todo/TODO.md) `recipes/materials #7`: ferns count as grass, tall ferns as tall grass, and leaves match in many crafts.
+- [TODO](todo/todo.csv) `recipes/materials #7`: ferns count as grass, tall ferns as tall grass, and leaves match in many crafts.
   Today only the `forge:mulch/green` tag (grass, tall grass, fern, large fern; `wood_tags.js`) treats them alike. Open: which crafts.
   Plan: [recipes_materials](briefs/recipes_materials.md) `materials #7`.
 
@@ -242,19 +229,19 @@ None.
 
 ## 7. In-game test suite
 
-- [ ] **RW-01 Saw bark:** an oak log on the Create saw -> stripped oak log, about half the time oak bark.
-- [ ] **RW-02 Cutting board:** a spruce wood on the cutting board with an axe -> stripped spruce wood + spruce bark 3 times
-  in 4.
+- [x] **RW-01 Saw bark:** an oak log on the Create saw -> stripped oak log, about half the time oak bark. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-09).*
+- [x] **RW-02 Cutting board:** a spruce wood on the cutting board with an axe -> stripped spruce wood + spruce bark 3 times
+  in 4. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-09).*
 - [ ] **RW-03 IE crusher (F1):** an oak log -> note 2 or 3 sawdust; oak planks -> note whether accepted.
-- [ ] **RW-04 Crushing wheels:** 10 planks -> about 15 sawdust; a millstone takes them too.
-- [ ] **RW-05 Reattach:** mangrove bark + stripped mangrove log -> mangrove log; oak bark + stripped oak log -> nothing.
-- [ ] **RW-06 Creosote sawdust:** spout 250 mB creosote on sawdust -> creosote sawdust; mix 4 + 4 -> 6 wood pellets.
-- [ ] **RW-07 Soils:** mixer recipe for compost and fertile soil ×6 -> as 2.3.
+- [x] **RW-04 Crushing wheels:** 10 planks -> about 15 sawdust; a millstone takes them too. *2026-12-04 scratch server PASSED (r1204, SQ-W4D-03).*
+- [x] **RW-05 Reattach:** mangrove bark + stripped mangrove log -> mangrove log; oak bark + stripped oak log -> nothing. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-09).*
+- [x] **RW-06 Creosote sawdust:** spout 250 mB creosote on sawdust -> creosote sawdust; mix 4 + 4 -> 6 wood pellets. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-09).*
+- [x] **RW-07 Soils:** mixer recipe for compost and fertile soil ×6 -> as 2.3. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-09).*
 - [ ] **RW-32 One stripped-log sawmill recipe (F4):** JEI on a stripped oak or mangrove log in the IE sawmill -> one recipe (6 planks + wood dust), not two (SQ-RW-32).
 - [ ] **RW-31 Rich soil to fertile soil:** 3 Rich Soil anywhere in the crafting grid -> 1 Fertile Soil; JEI shows it beside the mulch recipes.
-- [ ] **RW-08 Saw shapes:** blossom planks on the saw with a filter -> each shape in JEI, slabs ×2.
-- [ ] **RW-09 Soot:** scrape a dirty brick chimney with an axe 20 times -> about 15 soot.
-- [ ] **RW-10 Torch:** animal fat over a stick -> 12 torches.
+- [x] **RW-08 Saw shapes:** blossom planks on the saw with a filter -> each shape in JEI, slabs ×2. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-03).*
+- [x] **RW-09 Soot:** scrape a dirty brick chimney with an axe 20 times -> about 15 soot. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-09).*
+- [x] **RW-10 Torch:** animal fat over a stick -> 12 torches. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-09).*
 - [ ] **RW-15 River set gone [game: JEI and names; the startup log lines: scratch server PASSED 2026-10-22, SQ-RW-00, 92 purged, no recipe makes one]:** JEI search `river` -> only Mulberry Leaves, Mulberry Sapling, Pile of Mulberry Leaves,
   Mulberry Leaf Carpet, Mulberry Hedge, Mulberry Leaf Pile (IW); the hedge recipe takes river leaves over an oak log (x2).
   The startup log shows `[removedWoods] 1 woods merged into oak` and no `[item_dict] Missing` line for river or oak ids.
@@ -262,9 +249,12 @@ None.
   mulberry vines; new chunks along a river show the same trees, about 4x as many as before on river banks (8 tries per
   chunk); `zfw rivertrees R` on a river with dry banks places some.
 - [x] **RW-17 Mulberry sapling [scratch server PASSED 2026-10-22, SQ-RW-02, switch off gives river logs]:** bone-meal a Mulberry Sapling -> the oak-trunk tree (Creative Common `MulberrySapling`).
-- [ ] **RW-18 Old river items [block drops: scratch server PASSED 2026-10-22, SQ-RW-03, x5 each / game for the inventory swap]:** `/setblock ~ ~ ~ upgrade_aquatic:river_log` and break it -> an oak log;
-  `/give @s upgrade_aquatic:river_planks 4` -> 4 oak planks in the inventory; same for an Every Compat one
-  (`everycomp:hc/upgrade_aquatic/river_chair` -> Handcrafted oak chair).
+- [ ] **RW-18 Old river items [block drops: scratch server PASSED 2026-10-22, SQ-RW-03, x5 each]:** `/setblock ~ ~ ~ upgrade_aquatic:river_log` and break it -> an oak log;
+  `/give @s upgrade_aquatic:river_planks 4` -> 4 oak planks in the inventory; same for river bark, a river cabinet and a river fence
+  picked up from the ground. Not a grid craft: the swap runs on `PlayerEvents.inventoryChanged` (any filled slot of the player
+  inventory that changes, and every filled slot at login; `server_scripts/other/item_merges.js`). River planks in a chest stay river planks
+  until a player takes them. Every Compat's river items (`everycomp:hc/upgrade_aquatic/river_chair`) are not registered since the
+  block cut ([perf.md](perf.md)): an old world's become the driftwood ones at load (PF-43).
 - [ ] **RW-19 Mulberry names [game]:** the river leaves, sapling, potted sapling, leaf pile, carpet, hedge and the IW
   leaf pile show as Mulberry (Mulberry Leaves, Mulberry Sapling, ...) in hand, JEI and WTHIT; no "River" name left.
 - [ ] **RW-20 Hedge recipe [scratch server PASSED 2026-10-22, SQ-RW-00, one recipe, oak log, x2 / game]:** JEI shows one Mulberry Hedge recipe: Mulberry Leaves over an
@@ -277,7 +267,7 @@ None.
 - [ ] **RW-24 Create filling:** oak planks + 125 mB creosote under a spout -> treated wood; spruce planks the same; smoked planks with 100 mB -> treated wood.
 - [ ] **RW-25 IE bottling:** the same three cases in the Bottling Machine; smoked planks with 100 mB works, oak planks with 100 mB does not.
 - [ ] **RW-26 No overlap:** JEI shows smoked planks only in the 100 mB recipes, and the createaddition recipe is gone.
-- [ ] **RW-28 D&D woods gone [game]:** JEI search `rose`, `rubber`, `spirit`: no log, wood, planks, door, Every Compat furniture, sign, track or bark of those woods (rose gold, rose quartz, raw rubber and rubber blocks stay); the item list has no D&D bark. `/give @s create_dd:rose_planks 4` gives 4 oak planks. Startup log: `[removedWoods] 4 woods merged into oak`, no `[item_dict] Missing` line.
+- [ ] **RW-28 D&D woods gone [game]:** JEI search `rose`, `rubber`, `spirit`: no log, wood, planks, door, Every Compat furniture, sign, track or bark of those woods (rose gold, rose quartz, raw rubber and rubber blocks stay); the item list has no D&D bark. `/give @s create_dd:rubber_planks 4` gives 4 oak planks. Startup log: `[removedWoods] 3 woods merged into oak` (rose is cut whole, PF-121), no `[item_dict] Missing` line.
 - [ ] **RW-27 Bark leather:** 4 bark (mixed species, also crimson scales and driftwood bark) + salt in the Pickling Jar -> 1 leather after 2400 ticks; non-bark logs do nothing.
 - [ ] **RW-29 Azalea wood restored [game, after restart]:** JEI search `azalea`: Quark azalea log, wood, planks and
   shapes, door, boat, chest, sign, Every Compat furniture, Lightman's Currency displays, Railways azalea tracks,
@@ -293,7 +283,7 @@ None.
 
 - By 2026-09-27 (initial git commit): the folder as it is; shipped with 1.0.3. Unchanged in git since.
 - 2026-10-18: this writeup; findings F1 to F6; tests RW-01 to RW-10. No code changed.
-- 2026-10-19: F1 fixed, `sawdust.js` crushes `i.any_planks` in the IE crusher ([plan_1.0.9.md](plan_1.0.9.md)). RW-03 checks it.
+- 2026-10-19: F1 fixed, `sawdust.js` crushes `i.any_planks` in the IE crusher ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)). RW-03 checks it.
 - 2026-10-22: removed woods (2.6), river wood merged into oak, the river tree renamed Mulberry with an oak trunk
   (datapack + Creative Common `MulberrySapling`). Tests RW-15 to RW-18.
 - 2026-10-22 (doc audit): jar state corrected (`MulberrySapling` is in the `mods/` jar since 11:06); all 92 river ids

@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.Material;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -58,6 +59,11 @@ public class CreativeCommon
 	// Constructor — wires up event buses and registers items
 	// -------------------------------------------------------------------------
 	public CreativeCommon() {
+		// the pack's config rule, if the mixin plugin did not run it already (config/PackConfigApply; R4)
+		com.SaintAlfonzo.creativecommon.config.PackConfigApply.applyOnce();
+		// update checks and other lookups mods make by themselves (privacy.md 4.2); some run in a constructor
+		com.SaintAlfonzo.creativecommon.privacy.ModContacts.install();
+		com.SaintAlfonzo.creativecommon.logack.LogAcknowledger.install();
 		IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 		modEventBus.addListener(this::commonSetup);
 		// T5 loading stage marks (perf.md 3.9); first, so "mods constructing" is as early as this mod gets
@@ -88,9 +94,24 @@ public class CreativeCommon
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.MagicResistanceEffect.class);
 		// Wither Immunity (the MobEffect is KubeJS, effects/wither_immunity.js; TODO food-tuning #47)
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.WitherImmunityEffect.class);
-		// Brain freeze (the MobEffect is KubeJS, effects/brain_freeze.js; [brain_freeze]; TODO sweets #9)
-		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.BrainFreeze.class);
+		// Shocked (the MobEffect is Java, effect/Shocked; [shocked]; TODO effects #29 to #31)
+		com.SaintAlfonzo.creativecommon.effect.Shocked.register(modEventBus);
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.Shocked.class);
+		com.SaintAlfonzo.creativecommon.effect.ShockedUse.register();
+		com.SaintAlfonzo.creativecommon.effect.WireHold.register();
+		// player lines touching live power (electrified-blocks #8, R98 to R105): sources come from Engineering and Compat
+		com.SaintAlfonzo.creativecommon.effect.LineShocks.register();
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.LineShocks.class);
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.ShockedUse.class);
+		// Toxin (the MobEffect is Java, effect/Toxin; TODO ocean-foods #1, #2)
+		com.SaintAlfonzo.creativecommon.effect.Toxin.register(modEventBus);
+		com.SaintAlfonzo.creativecommon.effect.CatsGrace.register(modEventBus);
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.CatsGrace.class);
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.Toxin.class);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.PhantomBaneRules.class);
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.PhantomFear.class);
+		// Movement in lava and Lava Swimmer's fire immunity (mixin LivingEntityLavaTravelMixin; [lava]; TODO items/item-physics #7)
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.LavaMovement.class);
 		// Raspberry Pie ladder effects (food-tuning #51, #57): Steady's slip immunity, Emptiness's parts
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.SteadyRules.class);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.effect.HeldEffectParts.class);
@@ -106,6 +127,18 @@ public class CreativeCommon
 		// feature_writeup/trade_sync.md).
 		com.SaintAlfonzo.creativecommon.trader.TradeSync.register();
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.trader.TradeSync.class);
+		// Pack version handshake: an older client is disconnected with an update screen (packversion/;
+		// plan_update_pipeline.md R9)
+		com.SaintAlfonzo.creativecommon.packversion.PackVersion.register();
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.packversion.PackVersion.class);
+		// Players' own settings kept on the server they join, offered back after a pack update or a fresh install
+		// (playersettings/; plan_update_pipeline.md R12, R14, R15)
+		com.SaintAlfonzo.creativecommon.playersettings.PlayerSettings.register();
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.playersettings.PlayerSettings.class);
+		if (FMLEnvironment.dist == Dist.CLIENT)
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.playersettings.client.PlayerSettingsClient.class);
+		// Tips in chat, from the loading screens' files (loadingtips/; [chat_tips]; TODO ui/loadingtips #2)
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.loadingtips.ChatTips.class);
 		// Gear-held effects marked for the client (armor and tool scripts -> effect/GearEffectMarks), so the inventory
 		// effect list puts them in its permanent column (plan_diet_books_r2.md B2, mixin.EffectColumnsMixin).
 		com.SaintAlfonzo.creativecommon.effect.GearEffectMarks.register();
@@ -121,6 +154,8 @@ public class CreativeCommon
 		// Remainder buffer (cooking/): Creative Delight; the WTHIT line reads compat.RemainderView. Armor Trims' item
 		// lists cached once the registry locks; the trimmable list resets on tag reload (perf.md 10.2 #1).
 		com.SaintAlfonzo.creativecommon.compat.ArmorTrimsItemCache.init();
+		// Woods Moonlight must not find (compat/BlockCuts, performance-and-server #53); before any registry fills
+		if (net.minecraftforge.fml.ModList.get().isLoaded("moonlight")) com.SaintAlfonzo.creativecommon.compat.BlockCuts.removeWoodTypes();
 		// Emu / duck / goose nests live in their own mod: development/incubationAdditions.
 
 		// Register this class for FORGE bus events (e.g. onServerStarted, attachCaps)
@@ -139,7 +174,12 @@ public class CreativeCommon
 
 		// Per-hoe Quark harvest area and its tooltip: Creative Delight.
 
-		// [time], seasons and crop seasons (/ccaltime): Creative Calendar (development/creativeCalendar).
+		// [time], seasons and crop seasons (/ccaltime): Creative Atmosphere (development/creativeAtmosphere).
+
+		// Ingots and chiseled bone bricks recolored from the player's own files (metal-and-materials #3, structure-contents #7)
+		if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient()) {
+			com.SaintAlfonzo.creativecommon.recolor.RecolorPack.register(modEventBus);
+		}
 
 		modEventBus.addListener(com.SaintAlfonzo.creativecommon.util.ModDisplayNames::onConfigReload);
 		// Own config watcher (plan_post_scratch_1115.md G11): our mods' config files reload on any save, debounced 1 s
@@ -217,8 +257,10 @@ public class CreativeCommon
 			// the oven screen: Creative Delight.
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.trader.client.TradeSyncClient.class);
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.client.PermanentEffectsEvents.class);
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.client.ShockedClient.class);
 			com.SaintAlfonzo.creativecommon.client.PerfLoadClient.register();
 			com.SaintAlfonzo.creativecommon.client.PerfFramesClient.register();
+			if (net.minecraftforge.fml.ModList.get().isLoaded("kubejs")) com.SaintAlfonzo.creativecommon.client.ScriptContextRelease.register();
 		}
 
 		// Stepstool key, tier shield item properties: Creative Equipment.

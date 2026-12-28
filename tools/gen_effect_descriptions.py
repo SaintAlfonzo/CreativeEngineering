@@ -39,7 +39,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lang_index  # noqa: E402
 
 ROOT = str(lang_index.INSTANCE)
-# The Vinery backport reads its lang from vinery_upstream/ at runtime (feature_writeup/alcohol.md B4.8); lang_index
+# The Vinery backport reads its lang from upstream/ at runtime (feature_writeup/alcohol.md B4.8); lang_index
 # reads both jars there. Names of effects the port dropped (1.3.10 only) get nothing: main() keeps registered ones.
 KUBEJS_ASSETS = os.path.join(ROOT, "kubejs", "assets")
 OUT_FILE = os.path.join(KUBEJS_ASSETS, "creativeengineering", "lang", "en_us.json")
@@ -60,9 +60,6 @@ NO_DESCRIPTION = {("alexsmobs", "power_down")}
 # (display name set directly via .displayName(Text.of(...)) or a Java Component).
 # key: "mod:path" -> display name to use when generating the placeholder text.
 EXTRA_EFFECTS = {
-	# Creative Brewing's own effect: name and description ship in the CB jar (assets/creativebrewing/lang, plan_cb_publish
-	# M3), which lang_index reads from mods/, so this row only matters before that jar is installed.
-	"creativebrewing:magic_resistance": "Magic Resistance",
 	# Everything Copper ships no name for it (effects.md F1); the placeholder still needs a key to sit on.
 	"everythingcopper:copper_poisoning": "Copper Poisoning",
 }

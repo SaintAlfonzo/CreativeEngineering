@@ -5,7 +5,7 @@
 // Food types, barbequesdelight part. Readers merge every part with global.CD.genMerge('food_types') (creative_delight.md 28.2).
 if (global.CD) global.CD.genPut('food_types', 'barbequesdelight', {
  "types": {
-  "handheld": [
+  "handheld/skewer": [
    "grilled_beef_skewer",
    "grilled_chicken_skewer",
    "grilled_cod_skewer",
@@ -15,12 +15,7 @@ if (global.CD) global.CD.genPut('food_types', 'barbequesdelight', {
    "grilled_potato_skewer",
    "grilled_rabbit_skewer",
    "grilled_salmon_skewer",
-   "grilled_vegetable_skewer",
-   "kebab_sandwich",
-   "kebab_wrap"
-  ],
-  "meal": [
-   "bibimbap"
+   "grilled_vegetable_skewer"
   ],
   "hazard": [
    "burnt_skewer"

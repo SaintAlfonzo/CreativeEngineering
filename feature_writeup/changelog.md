@@ -5,16 +5,6 @@ checks pass; the owner has used the button in game (CL-13 found 2026-10-27, fixe
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=dd4b8d06b0ac -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Testing 3), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `ui/changelog #1` | Testing | S+ C~ P | Player changelog on the title screen and pause menu |
-| `ui/changelog #2` | Testing | none | Historic changelogs 1.0.0 to 1.0.9 |
-| `ui/changelog #3` | Testing | C P | What's New tooltip renders under the New in Version tooltip |
-<!-- generated:status_index end open_work -->
-
 | Part | Status | Where it will live |
 |---|---|---|
 | Changelog source files (one Markdown file per version, plus the working list) | BUILT | `kubejs/assets/creativecommon/changelog/` (`1.1.01.md` to `1.1.04.md` frozen, `unreleased.md` working list) |
@@ -178,10 +168,15 @@ When a change adds a family, place it by category; when it adds a bullet, place 
 
 ### 3.6 Writing rules (the part that matters most)
 
-**When to write.** The same session that gets a change to the point where it can affect play in the dev instance
-(its TODO row reaches Testing). Not when it is planned, and not "later". If the change belongs to a family the
-working list has no heading for yet, add the heading then; if it touches a thing that already has a bullet
-elsewhere, move them together into a family for it (3.2).
+**When to write.** (owner, 2026-12-01, process slim-down.) One bullet per plan when the plan finishes, or one per
+feature when a feature that is not part of a plan finishes. Not per change, not when it is planned. If the change
+belongs to a family the working list has no heading for yet, add the heading then; if it touches a thing that
+already has a bullet elsewhere, move them together into a family for it (3.2).
+
+**Review pass before distribution.** Before any changelog is distributed (a release, a staged payload, a published
+page), one pass reviews and rewrites `unreleased.md` as a whole: merge bullets that became one change, reword to
+these rules, drop bullets for changes later reverted or pulled. Then `python3 tools/changelog_lint.py` must be clean.
+The `release` skill runs this pass in its pre-checks.
 
 **Keep the working list true.** Every later change during the same development cycle updates whatever it touches
 in `unreleased.md`: rewrite a bullet when the feature changes again, merge bullets that became one change, delete
@@ -208,8 +203,10 @@ enjoy it.)
   Wine Rack."). Detail lists go in sub-bullets.
 - Use in-game names exactly as the game shows them. Never registry ids, file names, config keys, mod internals,
   test ids or TODO ids.
-- Fixes state the bug in past tense ("The Oven accepted no fuel."), adding the new behavior only if it is not
-  obvious from the bug.
+- Say the current state first, in present tense, then the old behavior in plain language only when it helps (owner,
+  2026-12-02): "Pies show the Placeable tooltip line once [twice]." Not "Pies showed the Placeable tooltip line
+  twice." Old behavior goes in brackets after the new, as for values. A fix with no other fact to give may say what no
+  longer happens ("A Seed Pouch in a dispenser no longer crashes the server.")
 - Intro: one plain line of scope ("All changes since 1.0.9."), no summary of highlights.
 - Commands only when players can run them, in backticks. Settings only if players can change them (client
   settings, keybinds).
@@ -302,7 +299,7 @@ is not run in dev.
 - [../tools/changelog_lint.py](../tools/changelog_lint.py)
 - [../tools/test_changelog.sh](../tools/test_changelog.sh), [../tools/changelog_test/](../tools/changelog_test/)
 - [deploy.md](deploy.md) ("Player changelog step")
-- [todo/TODO.md](todo/TODO.md) `ui/changelog #1`, `#2`
+- [todo/TODO.md](todo/todo.csv) `ui/changelog #1`, `#2`
 
 ## 6. Offline checks (2026-10-21, all pass)
 

@@ -2,30 +2,27 @@
 
 Written 2026-11-01 (Creative Split wave 3, [creative_split.md](creative_split.md) 7.6; TODO `creativesplit/compat #5`).
 Publishing as 1.0.0: [project page](project_pages/creative_compat.md),
-[file changelog](project_pages/creative_compat_changelog_1_0_0.md), [plan_wave1_publish.md](plan_wave1_publish.md). The
+[file changelog](project_pages/creative_compat_changelog_1_0_0.md), [plan_wave1_publish.md](plans_archive/plan_wave1_publish.md). The
 page was checked against the `1.0.0+db212e956` jar on 2026-11-24.
 
 Written for: the owner and agents working on the split. Own mod `creativecompat` (development/creativeCompat,
 `creativecompat-1.0.0.jar`, side both): the pack's tweaks to third-party mods that have no wider system of their own,
 plus the features moved from Creative Common and Raspberry Pie in wave 2 (section 1).
 
+> **Moved to Creative Atmosphere (2026-12-06, row `creative-split #1`):** surface and pass-through (`surface/`), melting,
+> item physics, gravity, shrapnel, the field of view part of Fleet Footed and the Snow! Real Magic code now live in
+> [creative_elements.md](creative_elements.md) (`development/creativeAtmosphere`, config `creativeatmosphere-common.toml`,
+> where [agent_notes/creative-elements-split.md](agent_notes/creative-elements-split.md) lists every path). Sections below
+> that describe them under `creativecompat/` give the pre-split paths; ids keep the `creativecompat` namespace.
+
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=b1df0693f5e1 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Testing 6), 2 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creative-compat-publish #26` | Testing | CQ-CMP-41 SQ-CMP-40 | Remove the one-color Nether fog from Creative Compat: [nether_fog] setting, NetherFogColour, pack config line and project page line; every Nether biome keeps its own fog color, through portals too |
-| `creative-compat-publish #27` | Testing | SQ-CMP-43 SQ-CMP-44 SQ-CMP-45 | Standalone features that depend on pack scripts |
-| `creativecompat/publish #1` | Testing | C S+ | Compat crashes at load without the Tempad upstream jar |
-| `licence/compat #1` | Testing | C | Paintings out of the Compat jar |
-| `licence/compat #2` | Testing | C | Banner-derived textures and MineColonies leftovers |
-| `licence/compat #3` | Testing | C | Compat: cardboard notice, moss texture, TrashSlot overwrite |
-<!-- generated:status_index end open_work -->
 
 ## 1. What it holds
 
+- **Distant Horizons 3.4** (hooks for `[3.4.1,3.5)`, installed 2026-12-27, not seen in game; [perf.md](perf.md) 21.1, [fixes_compat.md](fixes_compat.md)
+  2.35): the Nether crash and portal hooks; no generation in the Nether and its 32-chunk radius (`compat/DhDimensions`); clouds at the vanilla
+  height (the mod adds 100 to the build height); `[distant_horizons] serverGeneration` (default true, the pack sets false) turns the mod's
+  generator off on a dedicated server, since 3.4 has one `generatorPlan` for singleplayer and servers (`compat/DhServerGeneration`).
 - **Java** (`com.SaintAlfonzo.creativecompat`, same subpackages as in Creative Common): `compat/` (banner pattern atlas,
   botanist pot, Polymorph in Sophisticated / vanilla crafting, Supplementaries jar mixing, jar fluid pipes (JarFluidPipes, 2026-11-02), Handcrafted nightstands,
   plant box models, Quark safe sort, sack bundle and scroll, spout gun farmland, Supplementaries flower box, TrashSlot),
@@ -64,14 +61,14 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
   grouped recipe page ids to leave off; the jars that add the pages ask `CompatConfig.JEI.pageOn(id)`: `seasoning`,
   `cans` (Creative Delight), `potion_buckets`, `tipped_arrows` (Creative Brewing). `[gui_title] logOverflow` defaults
   to false (PR-CP-16; the pack's own config file keeps its value).
-- **Leaf piles (2026-11-15, pass-through phase 3, [plan_passthrough.md](plan_passthrough.md) 3.1):** `LeafPileSlowMixin`
+- **Leaf piles (2026-11-15, pass-through phase 3, [plan_passthrough.md](plans_archive/plan_passthrough.md) 3.1):** `LeafPileSlowMixin`
   and `surface/LeafPileSlow` are gone; IW leaf piles and Twigs bamboo leaves are the `leaf_pile` pass-through tier,
   threshold `[surface.passthrough.leaf_pile] minLayers` (default 4). `surface/LeafPileMigration` moves an old
   `[leaf_piles] slowFromLayers` value there on boot (the old value wins unless it is the default 4 and `minLayers`
   exists) and drops the section (dropped 2026-11-22 with the other migrations). IW's `leaf_piles_slow` no longer sets the slowdown (the tier cancels IW's
   `makeStuckInBlock`), but it still gates IW's spruce thorn damage, which sits in the same branch: thorns need
   `leaf_piles_slow = true` and, with the mixin gone, IW's own 4+ layers (6+ for damage), whatever `minLayers` says.
-- **Pass-through config (2026-11-15, [plan_passthrough.md](plan_passthrough.md), feature doc [blockrunner.md](blockrunner.md) 3.10):**
+- **Pass-through config (2026-11-15, [plan_passthrough.md](plans_archive/plan_passthrough.md), feature doc [blockrunner.md](blockrunner.md) 3.10):**
 
   | Table | Keys (default) | Side |
   |---|---|---|
@@ -80,7 +77,7 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
   | `[surface.wthit] passThrough` | true: Walk Through / Fall Through / Neighbors lines | client |
   | `[debug.passthrough] timing` | false; true logs a `[passthrough-timing]` line per side every 200 ticks (`tools/perf/passthrough_timing.py` reads them) | both, applies on save |
 
-- **Corpse decay (2026-11-18, [plan_corpses.md](plan_corpses.md) 3.1, TODO `corpses #1`, `corpses #6`):** `corpse/`
+- **Corpse decay (2026-11-18, [plan_corpses.md](old_plans_need_execute/plan_corpses.md) 3.1, TODO `corpses #1`, `corpses #6`):** `corpse/`
   (`CorpseDecay` stage rules, `CorpseState` synced flags, `CorpseRender` client draw) with `CorpseDecayMixin` (common) and
   `CorpseRendererMixin` (client), both gated on `corpse`. The Corpse mod's loaded-tick clock is switched off (its
   `skeleton_time` and empty `despawn.time` are ignored while `[corpses] enabled`; `force_time` still applies, on world
@@ -102,7 +99,20 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
   Skeletons sink (`skeletonsSink`, `sinkSpeed` 0.1 blocks a tick; ruling 27, TODO `corpses #9`): a skeleton-stage
   corpse (player, ancient or remains) in water or lava speeds down to `sinkSpeed` instead of the Corpse mod's upward
   drift (a `@ModifyArg` on the y of its one `setDeltaMovement` in `tick`); player-model corpses keep floating.
-- **Corpse screen sections (round 1 of TODO `corpses #4`, [plan_corpses.md](plan_corpses.md) 3.6, rulings 10, 31, 32):**
+- **Frozen corpses (2026-12-06, snow drifts `biomes #21`, [plan_cold_sweat.md](plan_cold_sweat.md) 2.8 and 6.6.4):**
+  `corpse/FrozenCorpses` (look bits, rising), `FrozenCorpseRender` (client looks), `BareStray` with `StrayBareMixin`
+  (common) and `StrayClothingBareMixin` (client), all gated on `corpse`. Creative Worldgen's drift feature sets
+  `Frozen` (1 a disrobed stray, 2 a Frostbitten, 3 a Frostbitten with its frost layer) in the `creativecompat:corpse`
+  compound; three synced flag bits carry it. Named "Frozen Corpse" (`entity.creativecompat.frozen_corpse`). Drawn on
+  the corpse's dummy skeleton: the stray model and texture without clothes, its 26.4 frost split by armor (lower half
+  of the leg frost while boots are in the corpse, upper half of the arm frost while a chestplate is); or the
+  Frostbitten body (Frostbitten Backport's texture, arms down) with or without its whole frost layer. Existing textures
+  only, read from their paths; without Frostbitten Backport a Frostbitten corpse draws and rises as the stray. Frozen
+  corpses never decay or despawn. Once fully looted (Creative Loot's `creativeloot:corpse_loot` table rolled and every
+  item taken) and `[corpses] frozenRiseTime` (1200 ticks, FC-1) later, it rises: a stray with no bow and no clothes
+  (synced, saved `CreativeCompatBare` flag on the stray) or a Frostbitten, with no random gear; an item put back resets
+  the wait. Any corpse whose loot table is still to roll now counts as holding items for the empty timers.
+- **Corpse screen sections (round 1 of TODO `corpses #4`, [plan_corpses.md](old_plans_need_execute/plan_corpses.md) 3.6, rulings 10, 31, 32):**
   `corpse/CorpseSections` (layout, tags, the server slot view), `CorpseCurios` (the only Curios API caller) and
   `CorpseSectionsClient` (frames, tooltips, model). Cosmetic armor and curios stay in the Corpse mod's additional items
   (so a corpse holding only them is not empty) but show in their own slots: 4 cosmetic slots on the top row between the
@@ -128,7 +138,7 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
   view and `setSlots(0)`), `CorpseGuisMixin` (redirect in `lambda$openCorpseGUI$1`, the button flag),
   `CorpseTransferMessageMixin` (`executeServerSide` before `transferItems`; also gated on `curios`) and the client
   `CorpseScreenMixin` (`ScreenBase.m_7286_` TAIL).
-- **Corpse models (round 2 of TODO `corpses #4`, [plan_corpses.md](plan_corpses.md) 3.6, rulings 4, 10, 35):** both
+- **Corpse models (round 2 of TODO `corpses #4`, [plan_corpses.md](old_plans_need_execute/plan_corpses.md) 3.6, rulings 4, 10, 35):** both
   corpse models show the dead player's curios and cosmetic armor, following the contents. The synced section tag also
   carries `Curios` (each curio-tagged stack still in the corpse: slot, index, cosmetic, `Hidden` when the player had its
   render toggled off; recorded at death by `CorpseCurios`), rebuilt once a second. Player model: the Corpse mod's dummy
@@ -143,7 +153,7 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
   owner ruling M2, 2026-11-22). The skeleton is dressed with the cosmetic armor
   over its real armor (`CorpseSectionsClient.withCosmetics`). Curios API calls only in `CorpseCurios` and
   `CorpseCuriosClient`.
-- **Item Trash Can screen (2026-11-23, [plan_ready_now_1123.md](plan_ready_now_1123.md) 8, ruling R1, TODO
+- **Item Trash Can screen (2026-11-23, [plan_ready_now_1123.md](old_plans_need_execute/plan_ready_now_1123.md) 8, ruling R1, TODO
   `storage-and-item-loss #17`):** Trash Cans 1.0.18. A plain right-click on `trashcans:item_trash_can` opens a
   three-row chest screen ("Trash Can", `container.creativecompat.trash_can`; "(deleted on close)" dropped from the title 2026-11-25, creative-compat-publish #23) over a fresh 27-slot
   container that is never saved and is cleared when the screen closes, as FTB Essentials' trash can; shift-click from
@@ -171,13 +181,96 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
   flower pot tooltips). Each tree opens with `_compat_core.js`. The Compat tooltips call the pack's tooltip helpers
   through `global.tooltips` (published by `client_scripts/tooltips.js`), at event time.
 
-- **Wave 2 carve from Creative Common (2026-11-24; [plan_wave2_publish.md](plan_wave2_publish.md), TODO `creative-common-publish #17`, `raspberry-pie-publish #25`):**
-  - Melting ([melting.md](melting.md)): `melting/` (Melting, MeltTags, SaltableTooltip), mixins `MeltingBlockStateMixin`, `BiomeMeltMixin`, `VanillaLightMeltMixin`, `RareIceNoInsertMixin` (no hand insertion into ice, Rare Ice from world generation only), `RareIceLightMeltMixin` (rare_ice) and `EndFireMixin`; `[melting]` in `creativecompat-common.toml` (all keys, `endNoFire` included); tags `creativecompat:melting/*`; lang key `creativecompat.tooltip.saltable`; enable keys `[mixins] meltingBlockState`, `biomeMelt`, `vanillaLightMelt`, `endFire`. Creative Delight's salt code calls `creativecompat.melting.Melting`.
+- **Wave 2 carve from Creative Common (2026-11-24; [plan_wave2_publish.md](old_plans_need_execute/plan_wave2_publish.md), TODO `creative-common-publish #17`, `raspberry-pie-publish #25`):**
+  - Melting ([melting.md](melting.md)): `melting/` (Melting, MeltTags, SaltableTooltip), mixins `MeltingBlockStateMixin`, `BiomeMeltMixin`, `VanillaLightMeltMixin`, `RareIceNoInsertMixin` (no hand insertion into ice, Rare Ice from world generation only), `RareIceLightMeltMixin` (rare_ice) and `EndFireMixin`; `[melting]` in `creativecompat-common.toml` (all keys, `endNoFire` included); tags `creativeatmosphere:melting/*`; lang key `creativecompat.tooltip.saltable`; enable keys `[mixins] meltingBlockState`, `biomeMelt`, `vanillaLightMelt`, `endFire`. Creative Delight's salt code calls `creativecompat.melting.Melting`.
   - Glass shards ([glass_shards.md](glass_shards.md)): `loot/GlassShardsModifier`, serializer `creativecompat:glass_shards`, definition, Forge list entry (replace false) and the `glm_entries.json` fragment (Common ships none).
   - Sack sneak pick-up ([storage_audit.md](storage_audit.md) 7): `storage/SneakPickup`, tag `#creativecompat:sneak_pickup`, script `tags/sneak_pickup_tags.js`.
   - Create: Gravity low gravity ([creative_engineering.md](creative_engineering.md) 7): `gravity/LowGravity` and the `LowGravity*` mixins for items, blocks, projectiles and boats, `CreateGravityConfigAccessor`, `LowGravityItemPhysicMixin` (needs ItemPhysic and Create Gravity) and `CreateGravityServerStartMixin` (the dedicated-server start fix, split from Common's `CreateGravityDimensionMixin`); gated on create_gravity [1.2.0,1.3). Common keeps `CreateGravityDimensionMixin` and `[perf] gravityLimitDimensions` / `gravityDimensions` (W2-4), exposed as `perf/GravityDimensions`, which `LowGravity` asks.
   - Fleet-Footed ([raspberry_pie.md](raspberry_pie.md) 12.2; from Raspberry Pie): `FleetFootedMixin` (alexsmobs [1.21.1,1.22) plus the member check, in `CompatMixinPlugin`) and `mobs/FleetFootedFov`; client `[fleet_footed] fov` (0.25, 0 to 1). Raspberry Pie alone has no Fleet-Footed fix (W2-3).
-  - Carry-over (`MovedKeys`, runs before the config registers): `[melting]` from `creativecommon-common.toml` (whole section copied when Compat's file is new, merged when it lacks `[melting]`; one WARN when nothing was copied and Common's file still has it); `fleetFootedFov` from `solraspberrypie-client.toml` `[effects]` into `[fleet_footed] fov`. Log lines `[swaps] config sections [melting] carried over|merged`, `[swaps] config [effects] fleetFootedFov = X carried over`. No registered ids moved, so no swap entries. Optional mods.toml rows added: create_gravity, alexsmobs, rare_ice.
+  - Carry-over (`MovedKeys`, runs before the config registers): `[melting]` from `creativecommon-common.toml` (whole section copied when Compat's file is new, merged when it lacks `[melting]`; one WARN when nothing was copied and Common's file still has it); `fleetFootedFov` from `solraspberrypie-client.toml` `[effects]` into `[fleet_footed] fov`. Log lines `[swaps] config sections [melting] carried over|merged`, `[swaps] config [effects] fleetFootedFov = X carried over`. No registered ids moved, so no swap entries. Optional mods.toml rows added: create_gravity, alexsmobs, rare_ice. Since 2026-12-06 (`creative-split #1`) both carries, `[melting]` and `[fleet_footed] fov` are Creative Atmosphere's (`creativeatmosphere-common.toml`); `FleetFootedMixin` stays here.
+
+- **Inventory screens and worn items (2026-12-15, [plan_curios_inventory.md](plan_curios_inventory.md)):**
+  - `client/WoodPanel`: the Engineer's wood panel of the Curios screen ([curios_slots.md](curios_slots.md) 3) and L2 Library's
+    Attributes screen (`L2TextScreenPanelMixin`, `L2AttributeScreenMixin`, which also adds the hover descriptions, lang
+    `creativecompat.attribute.desc.<namespace>.<path>`).
+  - `client/InventoryButtons` (`[screens] hideLightmansButtons`, `curiosCosmeticButtons`): Lightman's Currency's Team Manager and
+    notification buttons are off both inventories. Its button was the only way into the Team Manager, so a key opens it (Alt+T);
+    the ejected-items button stays. The Curios screen has a Cosmetic Armor button and the reverse.
+  - `CosArmorQuickMoveMixin`: shift-click on the Cosmetic Armor screen fills the cosmetic slot first.
+  - **Cosmetic fit** (`compat/CosmeticFit`, `CosmeticFitRules`, `client/CosmeticFitLayer`): items in `#creativecompat:cosmetic_curios` (Simple
+    Hats, Botania's cosmetics, Wardrobe's scarves, book hats, lanterns on a stick and aprons) fit Cosmetic Armor's slots and armor
+    stands, never the real armor slots. The place follows the Curios slot tag: head, eyes, mouth -> head; body, back,
+    necklace, hands -> chest; belt -> legs; feet -> feet; curio -> head or chest. An armor stand takes the topmost free place that
+    fits. The item's own Curios renderer draws it; Simple Hats have none and are drawn by vanilla's head layer
+    (`CustomHeadCosmeticMixin` keeps that layer off the others). `tools/test_cosmetic_fit.sh`.
+  - **Worn elytra** (`compat/ElytraOwnSlot`, `ElytraSlotCanEquipMixin`, `CustomizableElytraCanEquipMixin`): an elytra in the back slot no longer counts
+    itself as a second one, which threw it out on every load. `CustomizableElytraRenderToggleMixin` makes the slot's eye button
+    hide Customizable Elytra; it hooks `tryFindElytra`, because flight also uses `getCurioElytra`.
+  - **Corpse** (`corpse/CorpseCurios`, `CorpseContainerBaseMixin`, `CorpseCuriosCompatLayoutMixin`): Transfer Items puts each curio back in its own slot,
+    then in a free slot of its type, opening the belt's slots in the same click; shift-click puts one curio back on; carried
+    curios stay in the inventory. `[corpses] debugCurios` logs each move.
+  - **Backpack arrows** (`compat/BackpackSteps`, `client/BackpackArrows`, `[screens] backpackArrows`): arrows left and right of the hotbar on an open
+    Sophisticated Backpacks backpack step through the carried ones (inventory, offhand, armor, Curios); a held item first goes
+    back to the slot it came from, moved by the server only. Vanilla's recipe book arrows; nothing copied from the mod.
+
+- **Small mob and wash additions (2026-12-16, [plan_scratchpad_1214.md](plan_scratchpad_1214.md)):**
+  - `mobs/ChickenFeathers` (`mob-and-block-tweaks #12`, `[chickens]`): a killed grown chicken pops 2 to 4 feathers, each in its
+    own direction, with a soft poof; they replace the loot table's 0 to 2. Looting adds up to its level. Chicks drop none.
+  - `mobs/CrowWires`, `mobs/CrowShocks`, `compat/WthitCrow` (`new-blocks #3`, `[crows]`): Alex's Mobs crows fly to Immersive
+    Engineering wires, ropes and cables and sit on them where the sag is no steeper than `maxSlope`, about once per
+    `wireInterval` ticks. They leave when a player comes near or the wire goes. Wires never shock or push a crow
+    (`IeWirePushMixin`). One crow in 20 (`chargedChance`, fixed by its UUID) shows a made-up energy buffer in WTHIT.
+  - `compat/SoapyAir`, `SoapyWashingType` (`dyeing #10`): a Create fan blowing through soapy water, and a Supplementaries
+    bellows behind it, wash the dye off blocks, items and sheep in the stream ([dyeing.md](dyeing.md)).
+  - `client/HotbarLines`, `client/FlowingSplash`: message placement above the hotbar, and Effective's splashes where water
+    flows into water (client only).
+
+### 1.1 Bug session additions (2026-12-17, [plan_bug_session_1216.md](plan_bug_session_1216.md) steps 2 and 4)
+
+| Part | What it does | Row |
+|---|---|---|
+| `compat/SiegeFuse`, `SiegeUseFuseMixin`, `SiegeRedstoneFuseMixin` | Blocky Siege's cannon, mortar and giant cannon count the fuse down in a block tick they schedule themselves. World generation places them without that first tick, so the weapons of ships and camps burned and never fired. After the mod handles a click or a redstone signal, a lit weapon with no pending tick gets one. Proven: a generated cannon stayed unlit, then burned for 6 s with `tick=false` (SQ-BS-21b, run 1) | `mod-integration #215` |
+| `revive/BleedOut`, `NumaReviveBleedOutMixin` | NuMa Revive kills a bleeding player with a plain `kill()`. The downing hit is kept and the bleed-out death repeats its type and attacker, so the mob's death message and kill credit return. A player who logs out bleeding and bleeds out after the login gets a plain "died" (agent default, 2026-12-17) | `mod-integration #40` |
+| `compat/DoorRecipes` | Dramatic Doors writes door recipes in code, past every data file; each one for an absent door failed at every load. Once at load complete they leave the lists; the short blossom door is cut from Quark's blossom door | `performance-and-server #1` |
+| `compat/ReadyChunks`, `ReadyChunkCollisionMixin`, `ReadyChunkPlayerTickMixin`, `ReadyChunkEntityTickMixin`, `ReadyChunkPositionMixin`, `CloudStorageSkySpawnMixin` | The server does not wait for land that is still generating under a player: collisions skip it, a new position does not load it (a Forge addition), and the player's tick pauses until it is there, as the client's own tick does. Cloud Storage's sky mob spawner skips such places. `hasChunk` is no help: it accepts a chunk that still generates. STRS-35 at 4 players: mean tick 74.8 -> 19.2 ms, time in ticks over 250 ms 70.5 -> 2.3 s of two minutes, ramp stop 4 -> 32 players (there MCA's villager queue waits, `performance-and-server #50`). The season lookup of Creative Atmosphere (`SeasonTypes.readable`) had the same wait. Only players skip it; mobs, boats and minecarts the server moves, and a player at a portal, still wait (agent default, 2026-12-17) | `performance-and-server #40` |
+| `compat/jei/ArmorTrimsSmithing`, `ArmorTrimsJeiMixin`, `RemovedEffectsJEI`, `cycling/` | Armor Trims' own JEI call is canceled (its crash dropped the mod's pages from the second JEI start); pages for removed effects; recipe cycling pages for ivy, vial, sack dye and shader bags; lunchbox looks (`cycling/LunchboxSkins`) | `jei-coverage #40` to `#45` |
+| `StateLines`, `WthitStateLines` | Pancake plates read the servings by the pancakes left: up to six pancakes "n / 6", a higher stack "n / 12" (agent default, 2026-12-17) | `wthit #23` |
+
+Tests: SQ-BS-21 and SQ-BS-55 (siege weapons by hand, after a reload and generated with a ship), SQ-BS-50 (Dramatic Doors), STRS-35
+(collision wait), CQ-BS-41 and CQ-BS-42 (Central Kitchen pages and the Miner's Cooking Guide), CQ-WL-14 (plate counts). Run 1 passed
+SQ-BS-21b; SQ-BS-04 failed on the door lines before the fix. Run 2 (r1217b, 2026-12-17): SQ-BS-21, SQ-BS-55, SQ-BS-50 PASS (SQ-BS-55: whether the cannon keeps its ball is an owner check); SQ-BS-04 not rerun; the CQ-WL-14 plate counts PASS; STRS-35 retest, CQ-BS-41 and CQ-BS-42 still open.
+
+### 1.2 Plan 5 additions (2026-12-17, [plan_scratchpad_1214.md](plan_scratchpad_1214.md) parts 4, 8 and 9)
+
+| Part | What it does | Row |
+|---|---|---|
+| `afk/AfkTests`, `AfkPuzzle`, `AfkHold`, `client/AfkScreen`, mixins `AfkSkipPlayerMixin`, `IPAfkChunkLoaderMixin`, `AfkSleepStatusMixin` | The AFK test (below) | `misc-gameplay #11` |
+| `portals/NetherPortalView`, `PortalLimits` | The client option `netherPortalView` closes the view through Nether portals ([immersive_portals.md](immersive_portals.md) 2.5) | `tnt-and-portal #42` |
+| `villagers/`, `compat/VillagerAccess`, `compat/VillagerClothes`, `client/VillagerInventoryScreen`, `VillagerClothesRender`, mixins `McaVillagerAccessMixin`, `McaVillagerDropsMixin` | MCA villager inventory, armor and clothes ([design_mca_villager_inventory.md](design_mca_villager_inventory.md)) | `mob-and-block-tweaks #11` |
+| `McaVillagerSleepPoseMixin` (client) | sleeping Minecraft Comes Alive villagers lie still: arms and legs straight, no baby wobble in bed ([briefs/mobs_tweaks.md](briefs/mobs_tweaks.md)) | `mobs/tweaks #2` |
+| L2 Library attribute line | Enchanting Aptitude text on the Attributes screen ([nether_portal.md](nether_portal.md) 2.4) | `tnt-and-portal #44` |
+
+**AFK test** (D113, D137, D138; R20, R74; server config `[afk]` in `config/creativecompat-common.toml`): `idleMinutes` 10 (0 = off) without
+moving, looking or acting (`getLastActionTime` and keys) gives a survival or adventure player a 3 x 3 grid of vanilla item icons with the
+line "click the boats" (boats of every wood and chest boats, minecarts of five kinds, or the bell), the world behind it blurred (vanilla
+`shaders/post/blur.json`). A right answer ends it; a wrong one starts a new test, and after `maxFailures` 5 the player is let through.
+Left for `ignoreSeconds` 60 the player is AFK: "[AFK]" in the tab list, counted as asleep for the sleep count but only while somebody
+really sleeps (R20 and R74 contradict each other; this meets both), no experience orbs and no fishing catch. A death, a disconnect or a hit
+by a player ends the test.
+
+- **Mobs:** `LivingChangeTargetEvent` cancels new targets and the current ones are dropped once at the start.
+- **Chunks** (`unloadChunks`, default on): while the test is open the chunks around the player unload. Two places, both needed:
+  `ChunkMap.skipPlayer` answers true (`AfkSkipPlayerMixin`), and Immersive Portals' `ChunkVisibility.getBaseChunkLoaders`, which loads by
+  its own list and cancels the game's, returns nothing (`IPAfkChunkLoaderMixin`). Other players' and forced chunks stay. **The player's own chunk
+  stays loaded**: Immersive Portals adds no ticket for chunks it already sent and `skipPlayer` drops the game's player ticket, so
+  `AfkHold` holds a radius 1 region ticket (the player's chunk ticking, the eight around loaded) while chunks are skipped.
+- **Protocol:** `afk` channel; the start message carries id, word, 9 items and seconds left; the answer carries id and 9 bits, at most one a
+  second, only for the open test's id. The right bits never leave the server.
+- **Exempt:** bots and fake players (any subclass of `ServerPlayer`), creative and spectator players, clients without the channel; `/afktest
+  start NAME` still works on anybody. Commands (permission 2): `/afktest start|status|timeout|answer NAME ...`; status prints
+  `[afktest] NAME state=none|testing|afk failures=N`.
+- **Ruled, not built:** R105 (2026-12-17) AFK rules are off in singleplayer; nothing checks for it yet (`misc-gameplay #11`).
+- Captures on a dev client need `idleMinutes = 0`. Not tested: the blur with a shader pack, two real players (sleep with one AFK).
 
 ## 2. Edges to Common and hooks for the jars above (Common never imports Compat)
 
@@ -217,7 +310,7 @@ constructor. `tools/design_rules_audit.py sideways` (DR-C7) checks it.
   Floral Enchantment large pot (`other/flowers.js`); wild plants, Botania special flowers, the flower crown and azalea
   piles out of the flower tags (`tags/flower_tags.js`, next to `animal_tags.js`). Recipe ids keep the `creativecompat`
   namespace. The Nether fog color was Java behind `[nether_fog] enabled` (default false, the pack set true); removed
-  2026-11-28 (`creative-compat-publish #26`, owner ruling N1, [plan_wave1_rebuild.md](plan_wave1_rebuild.md)): every Nether
+  2026-11-28 (`creative-compat-publish #26`, owner ruling N1, [plan_wave1_rebuild.md](old_plans_need_execute/plan_wave1_rebuild.md)): every Nether
   biome keeps its own fog color, through Immersive Portals portals too; the portal fog distances
   (`[immersive_portals.fog]`, `portals/PortalFog`) stay. Pack behavior unchanged otherwise.
 - Moved into the jar (2026-11-28, `creative-compat-publish #27`, owner ruling N3): the BlockRunner surface tier tags (all
@@ -238,7 +331,7 @@ constructor. `tools/design_rules_audit.py sideways` (DR-C7) checks it.
 
 ## 4. Tests
 
-Scratch SQ-CMP-01 to -08 ([scratch_queue.md](testing/scratch_queue.md)). In game: CMP-01 open a Supplementaries jar
+Scratch SQ-CMP-01 to -08 (`scratch_queue.md` (removed 2026-12-01)). In game: CMP-01 open a Supplementaries jar
 with two potions and read the WTHIT line; CMP-02 (campfire) moved to SQ-CFR / CQ-CFR-01 with the code; CMP-03 TrashSlot
 and Polymorph in a Sophisticated crafting upgrade; CMP-04 MCA comb eye colors and a Bedspreads / Elytra banner.
 Item Trash Can screen (2026-11-23, queue section 6): SQ-CMP-34 (mixin applies, hopper insertion still deletes), -35
@@ -250,6 +343,35 @@ tab). Corpse decay: SQ-CMP-10 to -13 and CQ-CMP-14 (queue section 3); sinking sk
 SQ-CMP-17 and CQ-CMP-18 (screenshot look-check), -19, -20.
 Scratch run r1122cc (2026-11-22, [scratch_run_2026-11-22.md](testing/scratch_run_2026-11-22.md) 8, Compat 23c5050d): SQ-CMP-03 to -08, -11 to -13 PASS; SQ-CMP-01 BATCH-FAULT (typed mixin count; fixed 2026-11-22, `cmp_mixin_check.py`); sand-layer recipes without Immersive Weathering FAIL (SQ-CC-03, SQ-CC12-02, SQ-CPP-05, TODO `blockrunner #18`; guarded 2026-11-22, rerun after the Compat rebuild).
 Scratch run r1123cx (2026-11-23, [scratch_run_2026-11-23.md](testing/scratch_run_2026-11-23.md) 10, Compat 2e68d8807, publish gate): 34 rows, PASS 30; SQ-CMP-01 (86 listed, 76 applied, 10 gated), -03 to -08, -11 to -13, -23 to -25, SQ-SMK-18 to -20, SQ-PA-01 to -04, SQ-MT-01, -02, SQ-BPT-01, CQ-BPT-01, -03 PASS; SQ-NS-01 FAIL (nightstand with a hopper below takes nothing, TODO `decor-and-framed-blocks #3`); SQ-SG-02, -03 FAIL (no grass spreads, controls included, TODO `creative-calendar #2`); CQ-TSL-02 shots for the owner.
+
+Plan 5 (2026-12-17, [run doc](testing/scratch_run_2026-12-17.md) 13 to 18; rows `tools/scratch_query/batches/r1221a/`):
+
+- [x] **AFK-01 Answers:** start the test with `/afktest start`, answer right -> no test; four wrong answers -> still testing; the fifth -> none. *2026-12-17 scratch server PASSED (r1221b, SQ-AFK-01).*
+- [x] **AFK-02 Mobs:** a zombie beside a player in the test -> no damage while the test is open, damage within 15 s after it. *PASSED by reading (r1221c, SQ-AFK-02: the zombie hit 3 s after the answer).*
+- [x] **AFK-03 Chunks:** a far chunk is loaded, unloaded in the test, loaded again; the player's own chunk is always loaded. *PASSED (r1221e, SQ-AFK-03, after the chunk hold).*
+- [x] **AFK-04 Sleep:** an AFK player does not hold up the night and cannot end it alone -> still night after the first part, morning after the second. *PASSED (r1221b, SQ-AFK-04).*
+- [ ] **AFK-05 Look:** `/afktest start` on a client, click two items and send, then answer right -> a 3 x 3 grid centered on a blurred world, one line naming one kind of item; still open after the wrong answer; closed after the right one. Owner look CQ-AFK-01 ([user_checks.md](testing/user_checks.md)).
+- [ ] **AFK-06 Singleplayer:** play singleplayer idle for the configured time -> no test (R105; not built).
+- [x] **CMP-70 Villager access:** a stranger's inventory, armor and sethome commands are refused; a creative player beside the villager gets the menu; the far command from a creative bot 40 blocks away is refused. *PASSED (r1221c, r1221g, SQ-CMP-70).*
+- [x] **CMP-71 Villager armor and drops:** a villager with an iron chestplate in storage and leather boots as clothes, armor on, killed -> chestplate in the armor slot (marked as armor), boots in the feet clothing slot (data version 3), exactly one chestplate and one pair of boots on the ground. *PASSED by reading (r1221h, SQ-CMP-71).*
+- [ ] **CMP-72 Villager screen:** open a villager's inventory with MCA's button as a creative player -> 27 storage, 4 armor and 4 clothes slots, the villager, its temperature, the armor setting; hover the empty helmet slot and the Clothes plaque for tooltips; the chestplate is drawn on the villager outside. Owner look CQ-CMP-70 (third round r1221oc; [design_mca_villager_inventory.md](design_mca_villager_inventory.md) 7).
+- [ ] **CMP-73 Weather clothing:** a cold villager with a warm piece in storage, and one with it only in a home chest -> it changes within 10 s, one piece at a time, the old piece to storage. Not run.
+- [ ] **CMP-74 Temperature from clothes and stand-in armor:** a villager with an iron chestplate and iron boots as armor and leather boots as clothes -> its temperature counts the chestplate for the chest (no clothes there) and the leather boots for the feet (clothing wins); rerun SQ-CSW-247 and CQ-ATM-03 with this rule (R109, row `mob-and-block-tweaks #20`, built 2026-12-18; server row SQ-CMP-72 in `tools/scratch_query/batches/r1218/compat_build.qb`).
+- [ ] **CMP-75 Stand-in armor drawn dimmed:** the same villager's inventory -> the chestplate is drawn faded in the empty chest clothes slot, nothing in the filled feet clothes slot; shift-click and placing a piece into the faded slot work as on an empty slot (look CQ-CMP-71, row `mob-and-block-tweaks #20`).
+- [ ] **CMP-77 /reload during another one:** a /reload whose datapack sync runs while KubeJS shows the empty tags of another one (`/cdevtest reloadrace` forces it) -> no "Empty array?" crash; an arc furnace still recycles an iron plate (SQ-CMP-77). Not run.
+
+Frozen corpses (2026-12-06, `biomes #21`): **CMP-53** look: summon or find frozen corpses of each look (CWG-16) ->
+a stray without clothes, frost on the legs only while boots are in it and on the upper arms only while a chestplate is
+(taking a piece out takes its frost), a Frostbitten with and without the frost layer, all lying; WTHIT and the name say
+"Frozen Corpse" (user_checks.md). **CMP-54** rising (rewritten 2026-12-14 for ruling R3, `temperature #114`): take
+every item from a frozen corpse but its worn armor and held items -> about 1 minute later a clothless stray (it stays
+bare after a rejoin) or a Frostbitten stands in its place, wearing and holding exactly what was left (an emptied
+corpse: nothing; no bow, no spawn clothes), every piece dropping on death (drop chance over 1) and never despawning
+(PersistenceRequired); an item left in the main inventory (not the held one), an additional item (Curios, elytra slot)
+or loot not yet rolled keeps it a corpse; putting an item back first stops it; a frozen corpse never opened never
+despawns. **CMP-55** risen stray with Supplementaries and Survivality loaded (both mix Stray): rising never crashes the
+server (`corpses #10`), the stray is bare on a client, and after a server restart it is still there (never despawns)
+and still bare. CMP-54 PASS in r1213b5 (2026-12-14); the restart part and CMP-55 stay owner and client checks.
 
 Box move and squid (2026-11-24, `creative-compat-publish #8`, `#9`): SQ-CMP-09s and CQ-CMP-09 superseded by SQ-CEN-09 and
 CQ-CEN-02 (the box is Creative Engineering's, [creative_engineering.md](creative_engineering.md) 4.2); squid and whales
@@ -263,13 +385,28 @@ Jar-filled tags and pack-gated Cozy changes (2026-11-28, queue section 10, `crea
 (standalone tiers and deny tag), -44 (full pack counts against the last dump), -45 (Cozy trades with and without Creative
 Delight; draft).
 
-Wave 2 carve (2026-11-24, queue): SQ-MELT-21 and -22 (carry-over, merge and new file), -23 (new tag namespace), -24 (End no fire), CQ-MELT-02 (tooltip); SQ-GSH-10 to -12; SQ-SNP-06; SQ-CGE-17, -18; CQ-RPI-94 (fov carry-over), CQ-RPI-95 (Fleet-Footed fix and fov; superseded 2026-11-30 by SQ-RPI-97, the fix with two perf bots, and CQ-RPI-94), SQ-RPI-96 (Raspberry Pie alone). Headless: `tools/test_melting.sh` 34/34.
+Wave 2 carve (2026-11-24, queue): SQ-MELT-21 and -22 (carry-over, merge and new file), -23 (new tag namespace), -24 (End no fire), CQ-MELT-02 (tooltip); SQ-GSH-10 to -12; SQ-SNP-06; SQ-CGE-17, -18; CQ-RPI-94 (fov carry-over, into Creative Atmosphere since 2026-12-06), CQ-RPI-95 (Fleet-Footed fix and fov; superseded 2026-11-30 by SQ-RPI-97, the fix with two perf bots, and CQ-RPI-94), SQ-RPI-96 (Raspberry Pie alone). Headless: `tools/test_melting.sh` 34/34.
+
+Inventory screens and worn items (2026-12-15, [plan_curios_inventory.md](plan_curios_inventory.md); all in
+[user_checks.md](testing/user_checks.md)): **CMP-56** elytra stay in the back slot after a rejoin. **CMP-57** the eye button hides
+them. **CMP-58** corpse keeps the curios layout. **CMP-59** no Lightman's Currency buttons, Alt+T opens the Team Manager. **CMP-60**
+Curios and Cosmetic Armor screens open each other. **CMP-61** shift-click armor to the cosmetic slots. **CMP-62** attribute
+descriptions. **CMP-63** cosmetic curios in cosmetic armor slots. **CMP-64** cosmetic curios on armor stands. **CMP-65** backpack
+arrows. **CMP-66** backpack arrows with a held item.
+
+Small mob additions (2026-12-16): SQ-MOB-FEATHER-01 (feathers by count and direction), SQ-NB-03 (a crow lands on a live wire
+and takes no shock), client looks CQ-MOB-FEATHER-02 and CQ-NB-04 ([user_checks.md](testing/user_checks.md)).
 
 ## 5. History
 
+- 2026-12-23: `IeArcRecyclingTagsMixin`: a /reload started inside another one crashed the server with "Empty array?" (`engineering-recipes #6`). From the start of a /reload to the end of its recipe event KubeJS shows every item tag as empty; the datapack sync of the first /reload, where Immersive Engineering fills its arc recycling recipes from the other recipes' outputs, fell in that time. The calculation now reads the loaded tags. It is not put off: the recipes go to the clients right after the sync, and an unfilled recycling list throws there.
+- 2026-12-17: plan 5: AFK test, closed Nether portal view option, villager inventory screen, access guard, clothes and armor slots (1.2; `misc-gameplay #11`, `tnt-and-portal #42`, `mob-and-block-tweaks #11`).
+- 2026-12-17: siege fuse, bleed-out attacker, Dramatic Doors recipes, ready-chunk skips, Armor Trims and cycling JEI pages (1.1).
+- 2026-12-16: chicken feathers, crows on wires, soapy air, hotbar lines, flowing splashes (section 1, last entry).
+- 2026-12-15: inventory screens and worn items (section 1, last entry; plan_curios_inventory.md steps 3 and 5 to 8).
 - 2026-11-28: the one-color Nether fog removed (`NetherFogColour`, `[nether_fog]`; `#26`, N1); the surface tier and vein
   undo deny tags filled by the jar, the Cozy guide and trade changes gated on Creative Delight (`#27`, N3); the nightstand
-  item handler removed (`decor-and-framed-blocks #3`, N5). Plan: [plan_wave1_rebuild.md](plan_wave1_rebuild.md).
+  item handler removed (`decor-and-framed-blocks #3`, N5). Plan: [plan_wave1_rebuild.md](old_plans_need_execute/plan_wave1_rebuild.md).
 - 2026-11-25: `CorpseAdditionalContainerMixin$Loose` (a nested class in the mixin package, IllegalClassLoadError on the
   first Additional Items menu) moved to `corpse/LooseAdditionalItems`; the other mixins hold no nested or anonymous class
   (`creative-compat-publish #25`). Pack tuning to the pack folder and the `[nether_fog]` switch (`#13`, section 3);
@@ -345,7 +482,7 @@ Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
 - 2026-11-07: [jei], [gui_title], [toasts], [tooltips], [coaster], [wthit] came from Creative Common's file with the interface code (2026-11-07); before the 2026-11-04 swap they were in patcherMod's creativeengineering-common.toml (development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java)
 - 2026-11-07: The saved per-portal flag (IP default on) is ignored, so the wrong values saved on Portal Gun portals since 2026-11-07 are harmless (development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/IPExitLiftMixin.java)
 - 2026-11-07: Sections taken over from Creative Common's creativecommon-common.toml (interface carve, 2026-11-07) (development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java)
-- 2026-11-07: Immersive Portals and the Portal Gun (feature_writeup/plan_portal_changes.md, 2026-11-07) (development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java)
+- 2026-11-07: Immersive Portals and the Portal Gun (feature_writeup/old_plans_need_execute/plan_portal_changes.md, 2026-11-07) (development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java)
 - 2026-11-07: Nether terrain under the roof is mostly hidden by fog anyway, and its generation (basalt deltas especially) was a large part of DH's world-gen thread time on 2026-11-07 (development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DhDimensions.java)
 - 2026-11-07: Vanilla measures and draws every line of every sign in block entity range on every frame: 1.8% of the render thread on 2026-11-07 (perf.md 19.3), mostly line widths and glyphs, for text too small to read (development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SignTextDistanceMixin.java)
 - 2026-11-10: Ids follow the owner (feature_writeup/namespace_move.md): the shrapnel entity, the botanist pot block entity, the cardboard box, models, textures, tags and loot tables use this mod's namespace ({@link #NS}); until 2026-11-10 they were {@code creativeengineering}, and data/creativecompat/swaps/owner_namespace.json carries old saves (development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java)

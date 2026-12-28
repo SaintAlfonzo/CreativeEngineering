@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Scratch run r1216g, normal world (seed 8675309): frost patches, sand dunes, storm sand (plan_creative_atmosphere.md
+# groups 7 and 9).
+
+@@section 1
+@@title r1216g world generation and storms (temperature #148; biomes #30; misc-gameplay #13)
+@@family server/worldgen/features
+@@feature creative_worldgen
+@@phase server
+@@date 2026-12-16
+@@jars creativeatmosphere creativeworldgen creativedevtools
+@@sources feature_writeup/plan_creative_atmosphere.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/dune development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/weather/StormSand.java
+@@prep difficulty=normal spawn-monsters=false
+@@table world
+
+## SQ-ATM-40 | Dunes: deserts generate with sand layers and whole sand blocks over the old ground
+@group B
+@commands 4 x 4 chunks of desert; sand layers counted by height; floating sand counted
+@pass several hundred sand layers with layers 1 to 7 all present; no floating sand
+@fails SandDuneFeature, DuneMath, biome modifier sand_dunes
+@target minecraft:desert biome
+pace 0.5
+> forceload add {TX-32} {TZ-32} {TX+31} {TZ+31}
+sleep 25
+> cdevtest ages {TX-32} 60 {TZ-32} {TX+31} 110 {TZ+31} immersive_weathering:sand_layer_block prop=layers
+> cdevtest count {TX-32} 60 {TZ-32} {TX+31} 110 {TZ+31} immersive_weathering:sand_layer_block
+> cdevtest floating {TX} {TZ} 32
+expect verb=ages .*\bn=[1-9][0-9]{2,}\b
+look hist spreads over 1 to 7; floating n is 0 or only under overhangs
+
+## SQ-ATM-41 | Storm sand: a thunderstorm lays sand layers in the desert, at most 4 and only near a player; they wear off after
+@group B
+@commands a bot in the desert; sand layers before, after 12000 ticks of thunder and after 48000 ticks of clear weather
+@pass more layers after the storm, fewer again after the clear weather, near the first count
+@fails weather/StormSand, [weather.sand_piles]
+@target minecraft:desert biome
+pace 0.5
+> gamerule doWeatherCycle false
+> gamerule doDaylightCycle false
+> forceload add {TX-32} {TZ-32} {TX+31} {TZ+31}
+sleep 15
+> pbot spawn sst {TX}.5 150 {TZ}.5 minecraft:overworld creative
+sleep 4
+> weather clear
+> say SAND before
+> cdevtest ages {TX-32} 60 {TZ-32} {TX+31} 110 {TZ+31} immersive_weathering:sand_layer_block prop=layers
+> weather thunder
+sleep 8
+> cdevtest tickwarp 12000
+waitlog verb=tickwarp end=done 600
+> say SAND storm
+> cdevtest ages {TX-32} 60 {TZ-32} {TX+31} 110 {TZ+31} immersive_weathering:sand_layer_block prop=layers
+> weather clear
+sleep 8
+> cdevtest tickwarp 48000
+waitlog verb=tickwarp end=done 900
+> say SAND after
+> cdevtest ages {TX-32} 60 {TZ-32} {TX+31} 110 {TZ+31} immersive_weathering:sand_layer_block prop=layers
+look n times mean (all layers) grows in the storm and falls again to about the first value
+> pbot remove sst
+
+## SQ-ATM-42 | Frost patches on the surface stone of a frozen biome
+@group B
+@commands 4 x 4 chunks at frozen peaks or the snowy slopes near them; frost blocks counted
+@pass at least one frost block on stone
+@fails creativeworldgen:frost_patch (built-in data pack immersive_weathering), biome tag frost_patch
+@target minecraft:frozen_peaks biome
+pace 0.5
+> forceload add {TX-32} {TZ-32} {TX+31} {TZ+31}
+sleep 25
+> cdevtest count {TX-32} 80 {TZ-32} {TX+31} 140 {TZ+31} immersive_weathering:frost
+> cdevtest count {TX-32} 141 {TZ-32} {TX+31} 200 {TZ+31} immersive_weathering:frost
+> cdevtest count {TX-32} 201 {TZ-32} {TX+31} 260 {TZ+31} immersive_weathering:frost
+look the three n add up to more than 0

@@ -1,0 +1,13 @@
+{
+  "__comment": "Rock the ice cave lining may replace (IceCaveLiningFeature, CS-172): stone types, dirt, gravel; ores stay.",
+  "replace": false,
+  "values": [
+    "#minecraft:base_stone_overworld",
+    "minecraft:calcite",
+    "#minecraft:dirt",
+    "minecraft:gravel",
+    "minecraft:clay",
+    "minecraft:dripstone_block",
+    "minecraft:smooth_basalt"
+  ]
+}

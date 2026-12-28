@@ -83,6 +83,8 @@ def handle(cmd):
 		log("java.lang.OutOfMemoryError: Java heap space")
 		threading.Timer(0.3, lambda: os._exit(1)).start()
 		return "oom"
+	if cmd.startswith("fake exists "):
+		return str(os.path.exists(cmd[12:]))
 	if cmd == "fake crashnext":
 		open("crash_next_boot", "w").write("1")
 		return "armed"

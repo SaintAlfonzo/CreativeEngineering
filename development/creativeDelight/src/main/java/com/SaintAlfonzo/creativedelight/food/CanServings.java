@@ -9,6 +9,8 @@ import com.mojang.logging.LogUtils;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -151,6 +153,9 @@ public final class CanServings {
 	 * @return the stack left in the hand
 	 */
 	public static ItemStack finishServing(ItemStack stack, Level level, Player player) {
+		int open = isPartial(stack) ? 0 : findOpenCan(player.getInventory(), stack);
+		// the first serving of a full can opens it: the lid snaps like a breaking tool. Both sides run this, the player's own client plays it
+		if (open < 0) level.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 0.6F, 1.0F);
 		ItemStack single = stack.copy();
 		single.setCount(1);
 		single.getItem().finishUsingItem(single, level, player);

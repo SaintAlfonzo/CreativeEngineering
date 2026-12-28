@@ -1,0 +1,132 @@
+[
+ {
+  "step": 2,
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "id": "SQ-EFB-16",
+  "line": 1226,
+  "sev": "W",
+  "code": "stale",
+  "class": "stale",
+  "msg": "stale: feature_writeup/structure_tuning.md changed 2026-12-16, after the row was reviewed (2026-12-04); rewrite the row and set @reviewed"
+ },
+ {
+  "step": 8,
+  "file": "tools/scratch_query/batches/r1201d/rows/MELT.qb",
+  "id": "SQ-MELT-P2",
+  "line": 978,
+  "sev": "W",
+  "code": "cfgedit",
+  "class": "risk",
+  "msg": "config edited while the game runs: Forge may not reload it (r1110 SQ-WO-34, r1114 SQ-TP-22b); set it with qrun.py toml before the boot"
+ },
+ {
+  "step": 10,
+  "file": "tools/scratch_query/batches/r1201d/rows/PS15B.qb",
+  "id": "SQ-PS15B-14",
+  "line": 979,
+  "sev": "W",
+  "code": "cfgedit",
+  "class": "risk",
+  "msg": "config edited while the game runs: Forge may not reload it (r1110 SQ-WO-34, r1114 SQ-TP-22b); set it with qrun.py toml before the boot"
+ },
+ {
+  "step": 10,
+  "file": "tools/scratch_query/batches/r1201d/rows/PS15B.qb",
+  "id": "SQ-PS15B-16",
+  "line": 1114,
+  "sev": "W",
+  "code": "cfgedit",
+  "class": "risk",
+  "msg": "config edited while the game runs: Forge may not reload it (r1110 SQ-WO-34, r1114 SQ-TP-22b); set it with qrun.py toml before the boot"
+ },
+ {
+  "step": 10,
+  "file": "tools/scratch_query/batches/r1201d/rows/PS15B.qb",
+  "id": "SQ-PS15B-19",
+  "line": 1194,
+  "sev": "W",
+  "code": "dead-id",
+  "class": "risk",
+  "msg": "dead id: creativeatmosphere:falling_layer not in the registry dump"
+ },
+ {
+  "step": 14,
+  "file": "tools/scratch_query/batches/r1201d/rows/SHB.qb",
+  "id": "SQ-SHB-06",
+  "line": 175,
+  "sev": "W",
+  "code": "cfgedit",
+  "class": "risk",
+  "msg": "config edited while the game runs: Forge may not reload it (r1110 SQ-WO-34, r1114 SQ-TP-22b); set it with qrun.py toml before the boot"
+ },
+ {
+  "step": 14,
+  "file": "tools/scratch_query/batches/r1201d/rows/SHB.qb",
+  "id": "SQ-SHB-06",
+  "line": 124,
+  "sev": "W",
+  "code": "dead-id",
+  "class": "risk",
+  "msg": "dead id: farmingforblockheads:courier not in the registry dump"
+ },
+ {
+  "step": 14,
+  "file": "tools/scratch_query/batches/r1201d/rows/SHB.qb",
+  "id": "SQ-SHB-06",
+  "line": 137,
+  "sev": "W",
+  "code": "dead-id",
+  "class": "risk",
+  "msg": "dead id: farmingforblockheads:shipping_crate not in the registry dump"
+ },
+ {
+  "step": 17,
+  "file": "tools/scratch_query/batches/r1201d/rows/TER.qb",
+  "id": "SQ-TER-06",
+  "line": 114,
+  "sev": "W",
+  "code": "dead-id",
+  "class": "risk",
+  "msg": "dead id: minecraft:amethyst_geode not in the registry dump"
+ },
+ {
+  "step": 18,
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "id": "SQ-WG30-E01 **PASS 2026-10-30**: every line `surplus limit 0.0`; inland square 359 starts, 15 canceled, 6 too wet (all share-only, ratios 1.76 to inf, none under 1.5); coast r 200: 143 starts, 0 too wet; no kept start with water > ground; the 470 / 425 village is not in this world (weight strip)",
+  "line": 303,
+  "sev": "W",
+  "code": "waitlog",
+  "class": "risk",
+  "msg": "/Task finished for minecraft:overworld/ is also SQ-WG30-C02 **PARTIAL 2026-10-30**: census done (100,616 slot chunks, 2,749 starts, 316 s, 5 false negatives: old refinery x4 and a mineshaft, reason biome); at density 1 the counts are too small to judge evenness (settlements 6 starts in 17 slots); counts in structure_tuning.md 3.27's wait for a slow reply: a late reply to that row satisfies this one"
+ },
+ {
+  "step": 18,
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "id": "SQ-WG30-B03 **PASS 2026-10-30**: ancient city center 6 soul lanterns (+57 soul sand), bone dungeon start 1 soul lantern",
+  "line": 151,
+  "sev": "W",
+  "code": "dead-id",
+  "class": "risk",
+  "msg": "dead id: philipsruins:bone_dungeon_start not in the registry dump"
+ },
+ {
+  "step": 18,
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "id": "SQ-WG30-B04 **PASS 2026-10-30**: 1 zombie + 3 small dungeons placed and scanned (y 28 to 38): plain lanterns (44) and campfires, coarse dirt, no soul block in them; the only soul blocks in the scanned area are inside a Philip's `lost_soul_city` start (y -53..1)",
+  "line": 170,
+  "sev": "W",
+  "code": "dead-id",
+  "class": "risk",
+  "msg": "dead id: betterdungeons:zombie_dungeon not in the registry dump"
+ },
+ {
+  "step": 18,
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "id": "SQ-WG30-B04 **PASS 2026-10-30**: 1 zombie + 3 small dungeons placed and scanned (y 28 to 38): plain lanterns (44) and campfires, coarse dirt, no soul block in them; the only soul blocks in the scanned area are inside a Philip's `lost_soul_city` start (y -53..1)",
+  "line": 171,
+  "sev": "W",
+  "code": "dead-id",
+  "class": "risk",
+  "msg": "dead id: betterdungeons:small_dungeon not in the registry dump"
+ }
+]

@@ -18,7 +18,7 @@ ServerEvents.recipes(e => {
 	var i = global.item
 	var f = global.fluid
 	var R = global.NCH.forPack('creativedelight')
-	// Any milk in the tank (plan_wood_bucket_batch_1121.md R11): cow, goat or nut milk, one recipe each (frBrewing)
+	// Any milk in the tank (plan_wood_bucket_batch_1121.md R11): cow, goat or nut milk, in one recipe (frBrewing)
 	var MILKS = [f.milk, f.goat_milk, f.nut_milk]
 	var kettle = (removeId, input, output, id, base, opts) => {
 		if (removeId) R.remove({ id: removeId }, e)
@@ -63,10 +63,10 @@ ServerEvents.recipes(e => {
 		})
 
 		//######################### 1. Other mods' #########################
-		// Builder's Tea, two ways as before: Central Kitchen's (tea leaves + milk on water, 2 bottles) and Delightful's
+		// Builder's Tea, two ways as before: Central Kitchen's (tea leaves + milk on water; one bottle, as every brew: drinks #25) and Delightful's
 		// (tea leaves + leaves, milk-bottle container -> milk base)
 		// G5 begin: kettle rows (NCH frBrewing; the remove ids are recipe ids)
-		kettle('create_central_kitchen:brewing/builders_tea', [i.t_respite_tea_leaves, i.milk], Item.of(i.builders_tea, 2), 'builders_tea', f.water)
+		kettle('create_central_kitchen:brewing/builders_tea', [i.t_respite_tea_leaves, i.milk], i.builders_tea, 'builders_tea', f.water)
 		kettle('create:fr/tea', [i.t_tea_leaves, i.t_leaves], i.builders_tea, 'builders_tea_from_leaves', MILKS)
 		// lavender tea: the drink rules (creativedelight/drinks.js)
 		// matcha latte: honey is any sugar-like (food/drinks #15)
@@ -97,6 +97,29 @@ ServerEvents.recipes(e => {
 
 		//######################### 2. The same file adds the flavored coffees straight from the plain coffee tank
 		// (milk + additive in one brew).
+
+		//######################### 2. Milk drinks and fruit juices that had no Kettle recipe (drinks #25) #########################
+		// Smoothies, milkshakes from ice cream and sodas stay out of the Kettle (ruling B56): cold drinks.
+		// Milk drinks: one flavor and a sugar-like on milk. Hot Chocolate takes a chocolate bar and Chocolate Milk cocoa
+		// powder, since cocoa beans and sugar are the Hot Cocoa above.
+		// G5 begin: kettle hands each row to NCH frBrewing, which skips absent mods
+		if (global.has('quarkdelight')) kettle(null, [i.bottled_cloud, i.cocoa_beans], i.cloud_latte, 'cloud_latte', MILKS, { container: i.bottled_cloud })
+		if (global.has('corn_delight')) kettle(null, [i.t_crops_corn, i.any_sweetener_drink], i.creamy_corn_drink, 'creamy_corn_drink', MILKS)
+		if (global.has('fruitsdelight')) kettle(null, [i.t_fruits_mango, i.any_sweetener_drink], i.mango_milkshake, 'mango_milkshake', MILKS)
+		if (global.has('create_confectionery')) {
+			kettle(null, [i.t_bars_chocolate, i.any_sweetener_drink], i.hot_chocolate_bottle, 'hot_chocolate_bottle', MILKS)
+			kettle(null, [i.marshmallow], i.soothing_hot_chocolate, 'soothing_hot_chocolate', f.hot_chocolate)
+			if (global.has('hearthandharvest'))
+				kettle(null, [i.cocoa_powder, i.any_sweetener_drink], i.chocolate_milk_bottle, 'chocolate_milk_bottle', MILKS)
+		}
+		if (global.has('vintagedelight')) kettle(null, [i.peanut, i.any_sweetener_drink], i.nut_milk_bottle, 'nut_milk_bottle', f.water)
+		// Hearth and Harvest's and Vinery's juices: 2 fruit on water, the juice rule (creativedelight/drinks.js). The Apple
+		// Press recipes (1 fruit) stay.
+		if (global.has('hearthandharvest')) [['blueberry', i.blueberry, i.blueberry_juice], ['cherry', i.cherry, i.cherry_juice],
+			['glow_berry', i.glow_berries, i.glow_berry_juice], ['raspberry', i.t_fruits_raspberries, i.raspberry_juice],
+			['sweet_berry', i.sweet_berries, i.sweet_berry_juice]].forEach(j => kettle(null, [j[1], j[1]], j[2], j[0] + '_juice', f.water))
+		if (global.has('vinery')) kettle(null, [i.apple, i.apple], i.apple_juice, 'apple_juice', f.water)
+		// G5 end
 
 		//######################### 3. Spout and Item Drain pairs #########################
 		// G5 begin: BOTTLES only reaches R.createBottle

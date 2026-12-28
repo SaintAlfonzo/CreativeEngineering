@@ -68,7 +68,7 @@ correctness part was run.
 ## 4. Open issues (for you)
 
 1. **The undead castle rarely survives:** in area 2, 4 of 5 rolled castles were canceled by earth fill (huge,
-   bearded, on slopes in its plains/highlands/taiga fits). The terrain under two of them varies by 30 and 12-15
+   bearded, on slopes in its plains/highlands/taiga fits). The terrain under two of them varies by 30 and 12 to 15
    blocks. The fifth was dropped by the peaceful radius. Earth fill is doing its job; the options are to narrow
    the fits (for example drop `land/highlands`) or relax its mound limit. Your call.
 2. **Earth fill can't see stone bases:** size and checks count only earth base blocks

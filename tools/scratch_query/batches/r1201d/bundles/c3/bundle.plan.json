@@ -1,0 +1,152 @@
+[
+ {
+  "id": "SQ-SHB-08",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c3/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SHB-09",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c3/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CS2-02",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c3/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1101 (2026-11-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CS2-01",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c3/bundle_A1.qb",
+  "section": 1,
+  "state": "capture",
+  "why": "sets a capture SQ-CS2-03 reads",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CS2-03",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c3/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1101 (2026-11-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-MND-18",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c3/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1128q (2026-11-29)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FF-23",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c3/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SALT-01",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c3/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1028 (2026-10-28)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SPF-51",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c3/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-LGM-07",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c3/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1126q (2026-11-26)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-OXD-14",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c3/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FF-26",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c3/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-ROLL-11",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c3/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1128q (2026-11-29)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-VTD8-03 (Vintage -18, strict per slot)",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c3/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1120nv (2026-11-21)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-POT-04",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c3/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ }
+]

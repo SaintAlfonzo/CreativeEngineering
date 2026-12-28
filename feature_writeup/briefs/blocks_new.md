@@ -1,6 +1,6 @@
 # blocks / new: implementation brief
 
-Written 2026-10-24 from [todo/TODO.md](../todo/TODO.md) `# blocks`, Sub `new` (rows 11 and 12, from the scratchpad of
+Written 2026-10-24 from [todo/TODO.md](../todo/todo.csv) `# blocks`, Sub `new` (rows 11 and 12, from the scratchpad of
 2026-10-24); rows 1 to 6 and 8 to 10 added 2026-10-31 (row 7, mushroom crates, is Complete: Fungi Delight). Layout per
 [README.md](README.md). There is no feature writeup for new blocks yet: tests use a new prefix `BL-` (BL-01, then
 placeholders `BL-new1` to `BL-new9`, numbered when queued) until one exists; rare ice tests go in

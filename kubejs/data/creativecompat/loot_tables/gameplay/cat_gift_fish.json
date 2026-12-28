@@ -1,0 +1,204 @@
+{
+ "type": "minecraft:gift",
+ "pools": [
+  {
+   "rolls": 1,
+   "bonus_rolls": 0,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 6,
+     "name": "minecraft:cod",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "water": "creativecompat:cat_gift/water/minecraft/cod"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 6,
+     "name": "minecraft:salmon",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "water": "creativecompat:cat_gift/water/minecraft/salmon"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "minecraft:tropical_fish",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "water": "creativecompat:cat_gift/water/minecraft/tropical_fish"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:pufferfish",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "water": "creativecompat:cat_gift/water/minecraft/pufferfish"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 6,
+     "name": "upgrade_aquatic:perch",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "water": "creativecompat:cat_gift/water/upgrade_aquatic/perch"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "upgrade_aquatic:pike",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "water": "creativecompat:cat_gift/water/upgrade_aquatic/pike"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "upgrade_aquatic:lionfish",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "water": "creativecompat:cat_gift/water/upgrade_aquatic/lionfish"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "alexsmobs:raw_catfish",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "water": "creativecompat:cat_gift/water/alexsmobs/raw_catfish"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "alexsmobs:flying_fish",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "water": "creativecompat:cat_gift/water/alexsmobs/flying_fish"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "alexsmobs:lobster_tail",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "water": "creativecompat:cat_gift/water/alexsmobs/lobster_tail"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "quark:crab_leg",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "water": "creativecompat:cat_gift/water/quark/crab_leg"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "oceanic_delight:shrimp",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "water": "creativecompat:cat_gift/water/oceanic_delight/shrimp"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "oceanic_delight:squid_tentacles",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "water": "creativecompat:cat_gift/water/oceanic_delight/squid_tentacles"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "oceanic_delight:salmon_eggs",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "water": "creativecompat:cat_gift/water/oceanic_delight/salmon_eggs"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "miners_delight:squid",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "water": "creativecompat:cat_gift/water/miners_delight/squid"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "alexsmobs:lost_tentacle",
+     "conditions": [
+      {
+       "condition": "creativecompat:cat_gift",
+       "water": "creativecompat:cat_gift/water/alexsmobs/lost_tentacle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "bonus_rolls": 0,
+   "conditions": [
+    {
+     "condition": "minecraft:random_chance",
+     "chance": 0.4
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "alexsmobs:fish_bones"
+    }
+   ]
+  }
+ ]
+}

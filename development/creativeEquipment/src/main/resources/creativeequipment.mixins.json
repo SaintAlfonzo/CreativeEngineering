@@ -7,7 +7,7 @@
   "mixins": [
     "EntityStepstoolCollisionMixin",
     "ServerGamePacketListenerStepstoolMixin",
-    "CopperPickaxeItemMixin",
+    "CopperToolTierMixin",
     "BackpackSkinBlockEntityMixin",
     "BackpackSkinBlockShapeMixin",
     "BackpackSkinEquipMixin",
@@ -24,14 +24,23 @@
     "ArmorCapMixin",
     "CopperPoisoningEffectMixin",
     "EchoArmorEffectProcedureMixin",
-    "EchoArmorTooltipMixin"
+    "EchoArmorTooltipMixin",
+    "ImmersiveArmorMaterialAccessor",
+    "ImmersiveArmorMaterialMixin",
+    "WardrobeApronSlotMixin",
+    "CuriosPackQuickMoveMixin",
+    "CuriosLoadMixin",
+    "CuriosSlotTypesMixin",
+    "CuriosContainerColumnsMixin"
   ],
   "client": [
     "BackpackSkinItemRendererMixin",
     "BackpackSkinBakedModelMixin",
     "BackpackSkinWornMixin",
     "ArmorBarRendererAccessor",
-    "ArmorBarRendererOverflowTickMixin"
+    "ArmorBarRendererOverflowTickMixin",
+    "CuriosScreenColumnsMixin",
+    "CuriosJeiAreaMixin"
   ],
   "server": []
 }

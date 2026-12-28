@@ -34,6 +34,7 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 import net.minecraftforge.event.server.ServerAboutToStartEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -122,7 +123,8 @@ public final class StructureSpawnBoxes {
 				ResourceLocation id = new ResourceLocation(o.get("type").getAsString());
 				var type = Registry.ENTITY_TYPE.getOptional(id);
 				if (type.isEmpty()) {
-					LOG.warn("[spawn-boxes] pool {}: no entity type {}, skipped", e.getKey(), id);
+					// a mod that is not loaded is left out quietly; a missing type of a loaded mod is a mistake in the file
+					if (ModList.get().isLoaded(id.getNamespace())) LOG.warn("[spawn-boxes] pool {}: no entity type {}, skipped", e.getKey(), id);
 					continue;
 				}
 				int min = o.has("minCount") ? o.get("minCount").getAsInt() : 1;

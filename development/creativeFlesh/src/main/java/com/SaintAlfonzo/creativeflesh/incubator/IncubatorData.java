@@ -16,8 +16,10 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -45,6 +47,10 @@ public final class IncubatorData extends SavedData {
 		public final List<UUID> subs = new ArrayList<>();
 		public final List<Long> claim = new ArrayList<>();
 		public final Map<UUID, Double> spawned = new LinkedHashMap<>();
+		/** Where this main last noticed a player ({@link Awareness}), when, and how many players' messages that made. */
+		@Nullable public BlockPos spot;
+		public long spotTime;
+		public int messages;
 
 		Incubator(UUID id, BlockPos pos, boolean big, long order) {
 			this.id = id;
@@ -61,6 +67,8 @@ public final class IncubatorData extends SavedData {
 	private final Map<UUID, Incubator> incubators = new LinkedHashMap<>();
 	private final Map<Long, UUID> claims = new HashMap<>();
 	private final Map<UUID, UUID> spawnedBy = new HashMap<>();
+	/** Player -> the different flesh blocks counted so far ({@link Awareness}). */
+	private final Map<UUID, Set<Long>> touched = new HashMap<>();
 	private long nextOrder;
 
 	public static IncubatorData get(ServerLevel level) {
@@ -172,6 +180,7 @@ public final class IncubatorData extends SavedData {
 			heir.main = null;
 			claim(heir);
 			heir.spent = inc.spent;
+			inheritSpot(heir, inc);
 			heir.lf = CFConfig.INCUBATORS.inheritTank.get() ? inc.lf : 0;
 			for (int i = 1; i < heirs.size(); i++) {
 				heirs.get(i).main = null;
@@ -193,6 +202,7 @@ public final class IncubatorData extends SavedData {
 		claim(big);
 		big.lf = Math.max(0, old.lf - cost);
 		big.spent = old.spent + cost;
+		inheritSpot(big, old);
 		old.lf = 0;
 		old.main = id;
 		big.subs.add(old.id);
@@ -285,6 +295,30 @@ public final class IncubatorData extends SavedData {
 		return cost == null ? null : Map.entry(inc, cost);
 	}
 
+	// ---- awareness (mod-integration #200) --------------------------------------------------------------------------
+
+	/** Counts a flesh block a player broke or stepped on; true when that was the {@code needed}th different one. */
+	boolean touch(UUID player, long block, int needed) {
+		Set<Long> blocks = touched.computeIfAbsent(player, p -> new LinkedHashSet<>());
+		int before = blocks.size();
+		boolean enough = AwarenessRules.touch(blocks, block, needed);
+		if (blocks.size() != before) setDirty();
+		return enough;
+	}
+
+	void remember(Incubator main, BlockPos spot, long time, boolean told) {
+		main.spot = spot.immutable();
+		main.spotTime = time;
+		if (told) main.messages++;
+		setDirty();
+	}
+
+	private static void inheritSpot(Incubator heir, Incubator old) {
+		heir.spot = old.spot;
+		heir.spotTime = old.spotTime;
+		heir.messages = old.messages;
+	}
+
 	// ---- save, load ------------------------------------------------------------------------------------------------
 
 	@Override
@@ -311,9 +345,23 @@ public final class IncubatorData extends SavedData {
 				spawned.add(m);
 			}
 			t.put("Spawned", spawned);
+			if (inc.spot != null) {
+				t.put("Spot", NbtUtils.writeBlockPos(inc.spot));
+				t.putLong("SpotTime", inc.spotTime);
+				t.putInt("Messages", inc.messages);
+			}
 			list.add(t);
 		}
 		tag.put("Incubators", list);
+		ListTag players = new ListTag();
+		for (Map.Entry<UUID, Set<Long>> e : touched.entrySet()) {
+			if (e.getValue().isEmpty()) continue;
+			CompoundTag t = new CompoundTag();
+			t.putUUID("Id", e.getKey());
+			t.put("Blocks", new LongArrayTag(new ArrayList<>(e.getValue())));
+			players.add(t);
+		}
+		tag.put("Touched", players);
 		tag.putLong("NextOrder", nextOrder);
 		return tag;
 	}
@@ -334,8 +382,18 @@ public final class IncubatorData extends SavedData {
 				CompoundTag m = (CompoundTag) raw2;
 				inc.spawned.put(m.getUUID("Id"), m.getDouble("Cost"));
 			}
+			if (t.contains("Spot", Tag.TAG_COMPOUND)) {
+				inc.spot = NbtUtils.readBlockPos(t.getCompound("Spot"));
+				inc.spotTime = t.getLong("SpotTime");
+				inc.messages = t.getInt("Messages");
+			}
 			data.incubators.put(inc.id, inc);
 			data.nextOrder = Math.max(data.nextOrder, inc.order + 1);
+		}
+		for (Tag raw : tag.getList("Touched", Tag.TAG_COMPOUND)) {
+			CompoundTag t = (CompoundTag) raw;
+			Set<Long> blocks = data.touched.computeIfAbsent(t.getUUID("Id"), p -> new LinkedHashSet<>());
+			for (long b : t.getLongArray("Blocks")) blocks.add(b);
 		}
 		for (Incubator inc : data.incubators.values()) {
 			for (long c : inc.claim) data.claims.putIfAbsent(c, inc.id);

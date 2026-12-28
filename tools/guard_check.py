@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Guard check (feature_writeup/plan_cb_publish.md M2, 3.3): every script row in Creative Brewing's chain jars that names
+"""Guard check (feature_writeup/old_plans_need_execute/plan_cb_publish.md M2, 3.3): every script row in Creative Brewing's chain jars that names
 an id of an optional mod must be guarded, so the jars boot with an empty pack folder and only their hard dependencies.
 
 A jar's required mods: its own mod ids and nested members', every mandatory dependency in those mods.toml files, and the
@@ -41,13 +41,14 @@ DEV = ROOT / 'development'
 JARS = {
 	'creativecommon': ('creativeCommon', ['kubejs/data/creativecommon/kubejs', 'kubejs/assets/creativecommon/kubejs']),
 	'creativecompat': ('creativeCompat', ['kubejs/data/creativecompat/kubejs', 'kubejs/assets/creativecompat/kubejs']),
-	'creativecalendar': ('creativeCalendar', ['kubejs/data/creativecalendar/kubejs']),
+	'frostbittenbackport': ('frostbittenBackport', []),
+	'creativeatmosphere': ('creativeAtmosphere', ['kubejs/data/creativeatmosphere/kubejs', 'kubejs/assets/creativeatmosphere/kubejs']),
 	'creativedelight': ('creativeDelight', ['kubejs/data/creativedelight/kubejs', 'kubejs/assets/creativedelight/kubejs']),
 	'creativebrewing': ('creativeBrewing', ['kubejs/data/creativebrewing/kubejs', 'kubejs/assets/creativebrewing/kubejs']),
 }
-OWN_NAMESPACES = {'minecraft', 'forge', 'c', 'kubejs', 'creativeengineering', 'creativecommon', 'creativecompat',
-				  'creativecalendar', 'creativedelight', 'creativebrewing', 'creativeequipment', 'creativemagic',
-				  'creativeworldgen', 'creativeloot', 'creativedevtools', 'creativelabels', 'creativeflesh'}
+OWN_NAMESPACES = {'minecraft', 'forge', 'c', 'kubejs', 'creativeengineering', 'creativecommon', 'creativecompat', 'creativeatmosphere',
+				  'creativeatmosphere', 'creativedelight', 'creativebrewing', 'creativeequipment', 'creativemagic',
+				  'creativeworldgen', 'creativeloot', 'creativedevtools', 'creativelabels', 'creativeflesh', 'frostbittenbackport'}
 DICTS = {'item', 'fluid', 'blocks', 'effect', 'food', 'tool', 'misc'}
 HELPERS = {'NCH', 'tags', 'tooltips'}
 # `// G5` at the end of a row, or `// G5 begin` ... `// G5 end` around a table: the rows only ever reach the NCH, tags or

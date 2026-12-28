@@ -29,42 +29,6 @@ This file has three parts:
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=027dbb52860e -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 29 open TODO rows (Planned 4, In Progress 2, Testing 23), 3 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `alcohol/pack #3` | Planned | S C P T | Vintage brews |
-| `dishes/pickles-and-ferments #5` | Planned | S C P | Enzymes from crushed or milled mushrooms |
-| `dishes/pickles-and-ferments #9` | Planned | S C P | Pickled egg for the century egg |
-| `ports/vintageport #6` | Planned | S C P | Magic Peanut Wandering Trader trade |
-| `dishes/meals #29` | In Progress | S C P | Fermented veg in uncooked crafts |
-| `dishes/pickles-and-ferments #2` | In Progress | S C P | Pickle recipes take real pickles only |
-| `creativedelight/members #32` | Testing | S+ C P | Vintage Delight: Mixed Seeds becomes a real seed |
-| `dishes/jams #1` | Testing | S~ C P | Merge all jams into one jam jar |
-| `dishes/pickles-and-ferments #1` | Testing | S+ C P | Remove pickled pickles; pickled sea pickle |
-| `dishes/pickles-and-ferments #3` | Testing | S+ C P | Pickle soup |
-| `dishes/pickles-and-ferments #6` | Testing | S C P | Vinegar craft |
-| `dishes/pickles-and-ferments #10` | Testing | S+ P T | Fermented garlic honey effects |
-| `dishes/pickles-and-ferments #11` | Testing | S+ C P | Vinegar: drop bottle recipe, accept any jam |
-| `jei/jei-coverage #15` | Testing | C | Better JEI screens for Vintage Delight |
-| `merges/dishes #9` | Testing | S+ C P | Merge kimchis |
-| `ports/vintageport #1` | Testing | S~ C P | Vintage Delight backport and integration |
-| `ports/vintageport #2` | Testing | S~ C | Dump-driven steps |
-| `ports/vintageport #3` | Testing | S+ C P | Cooking rules for Vintage foods |
-| `ports/vintageport #5` | Testing | S+ P | Crops loot tables |
-| `ports/vintageport #7` | Testing | S+ P | Ghost pepper seeds plant on farmland |
-| `ports/vintageport #8` | Testing | S+ P | Right-click harvest resets to age 0 |
-| `ports/vintageport #11` | Testing | S+ C P | Remove Vintage Delight's salted fish |
-| `ports/vintageport #12` | Testing | S+ P | Wild ghost pepper seed yield |
-| `ports/vintageport #13` | Testing | S+ P | Ghost charcoal edible |
-| `ports/vintageport #14` | Testing | S P | Golden egg out of the Magic Peanut spawn |
-| `ports/vintageport #15` | Testing | C | Fermenting jar time in seconds |
-| `ports/vintageport #16` | Testing | S+ C P | Bottle output buffer on the fermenting jar |
-| `ports/vintageport #17` | Testing | S+ C | Remove pickling slime block |
-| `ports/vintageport #18` | Testing | S+ P | Magic Peanut, Smooth Salt Block, Vine Tile drop nothing |
-<!-- generated:status_index end open_work -->
-
 | Part | Where | Status |
 |---|---|---|
 | Decisions taken 2026-10-23 (purges, keep-all duplicates, wild placement, soils, pickling, no Dehydrated, vinegar, loot unwired, geese) | §1 | SETTLED |
@@ -246,7 +210,7 @@ Findings (2026-10-23, from both jars and the web):
   - JEI information page (CD client `vintagedelight/jei_info.js`).
   - Tests VTD-46, VTD-79; scratch SQ-MXS-01 to -03.
 
-**Vinegar from apple mash (2026-11-16, `dishes/pickles-and-ferments #6`, R9, [plan_small_fixes_1116.md](plan_small_fixes_1116.md)).**
+**Vinegar from apple mash (2026-11-16, `dishes/pickles-and-ferments #6`, R9, [plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md)).**
 Vinegar is made in the Pickling Jar from 3 Vinery apple mash + any mushroom (`#forge:mushrooms`) -> 1 vinegar jar + 3
 organic mash, 2400 ticks (`creativedelight:pickling/vinegar_from_apple_mash`, CD `vintagedelight/jams.js`). The mushroom
 stands in for a crushed fungus enzyme until `pickles-and-ferments #5` adds one. The jam route
@@ -675,7 +639,7 @@ addition.
 Briefs: [dishes_jams](briefs/dishes_jams.md), [dishes_pickles-and-ferments](briefs/dishes_pickles-and-ferments.md),
 [ports_vintageport](briefs/ports_vintageport.md), [alcohol_pack](briefs/alcohol_pack.md). Nothing is built.
 
-- **Jams** ([TODO](todo/TODO.md) `dishes/jams #1`): every jam becomes Fruits Delight's jam item with Vintage's jam block, in
+- **Jams** ([TODO](todo/todo.csv) `dishes/jams #1`): every jam becomes Fruits Delight's jam item with Vintage's jam block, in
   mason jars; mason jars take glass panes; a new empty-jar texture; jams recolour per fruit. Replaces S2's "keep both" for
   the Vintage jams (§3.1). Open: which jar item stays (recommend the mason jar).
   Hearth and Harvest (survey 2026-10-30, [hearth_and_harvest.md](hearth_and_harvest.md) 2.1) adds raspberry, cherry and
@@ -757,48 +721,49 @@ Briefs: [dishes_jams](briefs/dishes_jams.md), [dishes_pickles-and-ferments](brie
 
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): PASS SQ-VP-03, -05, -05b, -09, -10, -11, -16, SQ-VTD4-03, -05, -05o, -07, -08, SQ-VTD6-02a, SQ-VTD7-01; FAIL SQ-VP-06: pepper jam and relish lose the `_bottle` container: stale `kubejs/data/vintagedelight/moonlight/soft_fluids/pepper_jam.json`, `relish.json` shadow the member files; FAIL SQ-VTD6-01: wild ghost peppers stay on grass: `GhostPepperWildCropBlock.mayPlaceOn` takes `#minecraft:nylium`, which Terralith fills with grass, mycelium, moss; FAIL SQ-VTD7-02: bales and Salt Blocks are in `blockrunner:surface/soft` 0.88x (`blocktags.js` 341-346), the changelog says 1.05x (owner decides); OPEN (no verdict, rerun row written) SQ-VP-15, SQ-VTD8-02c; rerun pending (batch fault) SQ-VP-04, -07, SQ-VTD6-02, SQ-VTD8-02, -02b.
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-VTD9-01, SQ-VTDA-11, -13, -10, SQ-VP-04, -07, SQ-VTD8-02, -02b, -02c; FAIL SQ-VP-06: the 9 PackJams Forge fluids share ids with the data soft fluids, so pepper jam jars are not soft-fluid items (`jam/PackJams.java` 122-124); SQ-VTD6-02 OPEN: own-pick crops reset age, but the fruit was seen neither dropped nor in the bot; hand-check in the client.
+- SQ-VTD4-04 FAIL 2026-12-01 (r1130w2): broken jar B (output slot 7 + bottle slot 9) dropped the jar and the glass bottle but no fermented garlic honey (TODO `creativedelight/members #37`)
 
 Crops and worldgen
 
-- [ ] **VTD-01:** Oats and peanuts plant on farmland, Rich Farmland and Fertile Soil, grow to age 7 and drop produce (and
-  seeds where they have them); a knife on ripe oats gives straw; right-click and the hoe area harvest and replant them.
+- [x] **VTD-01:** Oats and peanuts plant on farmland, Rich Farmland and Fertile Soil, grow to age 7 and drop produce (and
+  seeds where they have them); a knife on ripe oats gives straw; right-click and the hoe area harvest and replant them. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-01, SQ-W2FP-02).*
 - [ ] **VTD-02 Cucumber replant mark:** right-click at age 7 gives 1 to 2 and drops to age 5; note whether Quark's
   generic replant fires instead; with a hoe over an area, note what each plant does.
 - [ ] **VTD-03 Ghost pepper replant mark:** same as VTD-02. Seeds plant on Soul Soil, Rich Soul Soil and Fertile Soul Soil; the seed tooltip names those three; they
   refuse nylium, farmland, dirt and the rest.
-- [ ] **VTD-04:** Zucchini (Veggies, `VD-25`) with a hoe over an area: picks and drops back 3 ages without double-firing.
+- [x] **VTD-04:** Zucchini (Veggies, `VD-25`) with a hoe over an area: picks and drops back 3 ages without double-firing. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-03).*
 - [ ] **VTD-05:** WTHIT shows a growth line on every Vintage crop.
 - [ ] **VTD-06:** Wild oats, peanuts and cucumbers appear only where their `wild_crops.json` rules name, on any dirt soil
   (Grass, Podzol, Rich Soil, Fertile Soil, IW soils); a wild plant can be placed by hand on each of them.
 - [ ] **VTD-07:** Wild ghost peppers appear in crimson and warped forests on nylium and nowhere else in the Nether.
-- [ ] **VTD-08:** No gearo bush exists. The Magic Peanut drops from ripe peanuts at about 1 %; planted, it grows a magic vine tree
-  with Lush Grass under it and an 80 % Golden Egg on top; magic vine logs cut to Vine Tiles; Vine Net and Lush Grass exist.
-- [ ] **VTD-08b:** Vine tiles come only from cutting a stripped magic vine (cutting board and Create); slab and stairs from tiles.
+- [x] **VTD-08:** No gearo bush exists. The Magic Peanut drops from ripe peanuts at about 0.05 % (S1, was 1 %); planted, it grows a magic vine tree
+  with Lush Grass under it and no Golden Egg on top (port `-04`, `vintageport #14`, VTD-68); magic vine logs cut to Vine Tiles; Vine Net and Lush Grass exist. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-02, SQ-W2FR-04).*
+- [x] **VTD-08b:** Vine tiles come only from cutting a stripped magic vine (cutting board and Create); slab and stairs from tiles. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-04).*
 - [ ] **VTD-47 The test set verdict:** after play, write keep / purge for the magic vine tree line into S1.
-- [ ] **VTD-08a Lush Grass:** bone meal places flower forest / meadow / grass features; a hoe turns it into Rich Soil
-  Farmland; a tree grown beside it leaves it as grass.
-- [ ] **VTD-09:** A Golden Egg block drops the reward table.
+- [x] **VTD-08a Lush Grass:** bone meal places flower forest / meadow / grass features; a hoe turns it into Rich Soil
+  Farmland; a tree grown beside it leaves it as grass. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-04).*
+- [x] **VTD-09:** A Golden Egg block drops the reward table. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-02).*
 
 Machines
 
 - [ ] **VTD-10 Pickling jar:** 5 cucumbers + salt -> pickle; hopper in from the top, out from the bottom.
 - [ ] **VTD-11:** The jar takes salt dust in every salt recipe (since the salt merge, item_merges.md 2.9, The Salt's salt
   is salt dust in any inventory; no recipe names `salt:salt`).
-- [ ] **VTD-12:** Evaporator next to water grows salt layers; salt dust places and thickens a layer; salt bucket -> 3 dust.
+- [x] **VTD-12:** Evaporator next to water grows salt layers; salt dust places and thickens a layer; there is no salt bucket (removed by the salt merge, item_merges.md 2.9). *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-04).*
 - [ ] **VTD-13 Cheese mold:** 4 curds -> wheel after a random tick -> slices; JEI explains it.
-- [ ] **VTD-14:** Mason jars stack 1 to 4 on a block; jar + 3 bottles <-> 3 bottles.
-- [ ] **VTD-15:** Fermented garlic honey is made in the pickling jar.
+- [x] **VTD-14:** Mason jars stack 1 to 4 on a block; jar + 3 bottles <-> 3 bottles. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-05, SQ-W2FR-04).*
+- [x] **VTD-15:** Fermented garlic honey is made in the pickling jar. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-05).*
 - [ ] **VTD-16:** The Brewin' pickling recipes (pickled pickles, kimchi) are made in the jar and no longer in the keg; the
   keg still makes beer.
 
 Food and recipes
 
 - [ ] **VTD-20:** Every Vintage food has a food type tag and the type's values.
-- [ ] **VTD-20a:** Oat dough works in the `#forge:dough` recipes (cake base, pie crust, cookie dough, dumplings, cucumber
-  dough); JEI lists it in those recipes. Cucumber dough does not.
-- [ ] **VTD-21:** Pizzas bake in the oven; oat bread follows the pack's bread chain.
+- [x] **VTD-20a:** Oat dough works in the `#forge:dough` recipes (cake base, pie crust, cookie dough, dumplings, cucumber
+  dough); JEI lists it in those recipes. Cucumber dough does not. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-05).*
+- [x] **VTD-21:** Pizzas are not baked: a shaped recipe plus a sequenced assembly (food_families.md `pizza/whole`; the oven has no pizza recipe, oven.md 2.6); oat bread follows the pack's bread chain. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-04).*
 - [ ] **VTD-22:** Each Vintage pot meal has a heatless grid route where the rule says so.
-- [ ] **VTD-23:** The 6 custom-effect brews come out of the jar (Goblin's Piss with a fermented spider eye, not a gearo berry); record how the potion mixers and fluid handle them.
+- [x] **VTD-23:** The 6 custom-effect brews come out of the jar (Goblin's Piss with a fermented spider eye, not a gearo berry); record how the potion mixers and fluid handle them. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-04).*
 - [ ] **VTD-24 Vinegar cans:** salad + vinegar + empty can -> a can; vinegar appears as a cooking ingredient only where a
   food rule says so.
 - [ ] **VTD-25:** Placed jars, pizzas and the cheese mold show the placeable tooltip.
@@ -816,7 +781,7 @@ Loot, mobs, geese, hats
   the golden egg on the open ground, not against the wall; in a closed 1x1 pen it drops where it stands.
 - [ ] **VTD-35 Century egg:** the jar takes any egg (hen, duck, goose, emu) + coal + salt and gives a century egg after 3
   hours.
-- [ ] **VTD-33:** Vintage chef hats exist in 16 colors; Simple Hats' chef's hat is gone from hat bags and recipes.
+- [x] **VTD-33:** Vintage chef hats exist in 16 colors; Simple Hats' chef's hat is gone from hat bags and recipes. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-04).*
 - [ ] **VTD-34:** Advancement files are present in the jar and the pack still drops all advancements at load.
 
 Overlap review and UI
@@ -847,39 +812,39 @@ Overlap review and UI
   Vintage food; Pickle Soup, Ghostly Chili and Oatmeal go in a Supplementaries jar in their own color (VD: Carrot
   Juice, Dandelion Juice, Turnip Water, Fermented Garlic Honey too, and a jar of carrot juice fills from a tank);
   Pickled Egg and Century Egg compost (0.6, 0.9), a Cucumber Crate composts at 1.0.
-- [ ] **VTD-54 Block drops (after `vintageport #18`):** in survival, break a placed Magic Peanut, Smooth Salt Block and
+- [x] **VTD-54 Block drops (after `vintageport #18`):** in survival, break a placed Magic Peanut, Smooth Salt Block and
   Vine Tile by hand: each drops itself. Place a Cheese Wheel, a Cheese Pizza and a Meat Pizza; break one whole (4
-  slices), take one slice from another and break it (3 slices); a Creeper or TNT blast may drop some slices (the tables use `survives_explosion`; owner 2026-11-02: fine, scratch r1102 got 4).
+  slices), take one slice from another and break it (3 slices); a Creeper or TNT blast may drop some slices (the tables use `survives_explosion`; owner 2026-11-02: fine, scratch r1102 got 4). *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-02).*
 - [ ] **VTD-65 Salted fish out:** JEI has no Salted Cod or Salted Salmon and no recipe for them; Surstromming still
   pickles; the canned fish and canned cooked salmon still craft from cooked cod / salmon.
-- [ ] **VTD-66 Wild ghost pepper seeds:** millstone and crushing wheels give 2 Ghost Pepper Seeds + 1 cyan dye, the IE
-  Crusher 3 seeds + 1 cyan dye.
-- [ ] **VTD-67 Ghost charcoal:** eat it at full hunger: Wither I 0:05 and Fire Resistance 3:00, no hunger restored; it
-  still burns in a furnace.
+- [x] **VTD-66 Wild ghost pepper seeds:** millstone and crushing wheels give 2 Ghost Pepper Seeds + 1 cyan dye, the IE
+  Crusher 3 seeds + 1 cyan dye. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-04).*
+- [x] **VTD-67 Ghost charcoal:** eat it at full hunger: Wither I 0:05 and Fire Resistance 3:00, no hunger restored; it
+  still burns in a furnace. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-06).*
 - [ ] **VTD-68 No golden egg on the tree:** grow a Magic Peanut tree: nothing on top of the trunk; a goose can still lay
   a golden egg. Scratch: SQ-VTD9-01 (server).
 - [ ] **VTD-69 Jar time:** JEI Pickling Jar page: Berserker's Brew (400 ticks) shows 20s, a pickle (2400) 2min, leather
   (4800) 4min.
-- [ ] **VTD-70 Jar leftover slot:** fermented garlic honey (garlic + honey bottle) leaves the glass bottle in the new slot
+- [x] **VTD-70 Jar leftover slot:** fermented garlic honey (garlic + honey bottle) leaves the glass bottle in the new slot
   right of the outputs; a hopper under the jar pulls it; breaking the jar drops it; a jar from an older save keeps its
-  items; with the slot full of another item the jar waits.
-- [ ] **VTD-71 No slime from the jar:** Slime Block has no Pickling Jar recipe in JEI.
-- [ ] **VTD-72 Any salt:** Berserker's Brew and leather (rotten flesh, tree bark, vinegar) pickle with Create: The Salt's
-  salt as well as Vintage's salt dust.
-- [ ] **VTD-73 Honey jar fluid:** a Honey Jar empties into a Supplementaries jar as honey (honey color, "Honey"), and
-  fills back into an empty mason jar; it no longer counts as apple sauce.
-- [ ] **VTD-75 Ghost pepper soil:** ghost pepper seeds plant on Soul Soil, Rich Soul Soil and Nulch only; farmland, Rich
+  items; with the slot full of another item the jar waits. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-05).*
+- [x] **VTD-71 No slime from the jar:** Slime Block has no Pickling Jar recipe in JEI. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-05).*
+- [x] **VTD-72 Any salt:** Berserker's Brew and leather (rotten flesh, tree bark, vinegar) pickle with Create: The Salt's
+  salt as well as Vintage's salt dust. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-04).*
+- [x] **VTD-73 Honey jar fluid:** a Honey Jar empties into a Supplementaries jar as honey (honey color, "Honey"), and
+  fills back into an empty mason jar; it no longer counts as apple sauce. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-11).*
+- [x] **VTD-75 Ghost pepper soil:** ghost pepper seeds plant on Soul Soil, Rich Soul Soil and Nulch only; farmland, Rich
   Farmland, Fertile Soil, dirt, grass and nylium refuse them. A wild ghost pepper places on nylium and those three, not on
-  grass or dirt. A ghost pepper already on farmland (old save) breaks when a neighbor updates.
+  grass or dirt. A ghost pepper already on farmland (old save) breaks when a neighbor updates. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-04).*
 - [ ] **VTD-77 Salt layer icon:** (port `-07`) the Salt layer item in JEI, the inventory and the hand is a thin pink-white
   slab like the snow layer's item, not the salt dust pile. Placing it still places one layer.
-- [ ] **VTD-76 Own pick, not Quark:** ripe cucumber, ghost pepper and zucchini with an empty hand: 1 to 2 cucumbers (1
+- [x] **VTD-76 Own pick, not Quark:** ripe cucumber, ghost pepper and zucchini with an empty hand: 1 to 2 cucumbers (1
   pepper, 1 to 2 zucchini), no seeds, back to stage 5 (zucchini 4). Same with a wooden hoe. With an iron hoe over a 3x3 of
   ripe and unripe ones: every ripe one picks once, unripe ones stay, no double drops. Wheat in the same area still
-  replants to stage 0.
-- [ ] **VTD-74 Crop loot:** `/loottuning` (or the log) lists the Vintage crop packs (oat bale, oat bag, peanut, cucumber,
+  replants to stage 0. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-03).*
+- [x] **VTD-74 Crop loot:** `/loottuning` (or the log) lists the Vintage crop packs (oat bale, oat bag, peanut, cucumber,
   ghost pepper crates) and the Rustic bell pepper crates and seed bag; village house, ruined portal and bastion hoglin
-  stable chests can hold the Vintage crops.
+  stable chests can hold the Vintage crops. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-13).*
 
 Oat look (2026-10-31)
 
@@ -891,7 +856,7 @@ Pickles (2026-10-25)
 
 - [ ] **VTD-55 Pickling Jar:** 5 sea pickles + salt -> 5 Pickled Sea Pickles; Pickled Pickles are not in JEI, creative or
   loot, and an old stack turns into Pickled Sea Pickles.
-- [ ] **VTD-57 Cooking pot:** each pickled veggie in the pickle slot makes pickle soup, with any 2 vegetables.
+- [x] **VTD-57 Cooking pot:** each pickled veggie in the pickle slot makes pickle soup, with any 2 vegetables. *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-04).*
 
 Vintage work run (2026-11-03)
 
@@ -900,8 +865,8 @@ Port `-14` and the CD scripts are in the CD jar installed 2026-11-03 00:08 (Crea
 - [ ] **VTD-80 Wild ghost pepper soil:** (port `-14`, `vintageport #7`) with Terralith, a wild ghost pepper does not stay on
   grass, mycelium or moss (it breaks on the next neighbor update); it places on crimson and warped nylium, Soul Soil,
   Rich Soul Soil and Nulch.
-- [ ] **VTD-81 Salt layer from inside:** (`food/seasoning #7`) stand in a 2-layer salt patch and use Salt Dust on it up to 8
-  layers: the layer grows, you are not pushed up. Walk onto a 6-layer salt block from the side: you still step up.
+- [x] **VTD-81 Salt layer from inside:** (`food/seasoning #7`) stand in a 2-layer salt patch and use Salt Dust on it up to 8
+  layers: the layer grows, you are not pushed up. Walk onto a 6-layer salt block from the side: you still step up. *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-04).*
 - [ ] **VTD-82 JEI pages:** (`jei/jei-coverage #15`) Organic Mash's page reads "Fermented organic mash, used as an enhanced
   fertilizer or to make compost."; Salt Layer, Cheese Mold and every mason jar (empty and filled) have an information page.
 - [ ] **VTD-83 Kimchi:** (`merges/dishes #9`) JEI shows one kimchi (Vintage's); Pickling Jar: 4 cabbage leaves + salt +

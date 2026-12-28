@@ -27,7 +27,6 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 	private static final List<String> DOMESTICATION = List.of("domesticationinnovation");
 	private static final List<String> COZY = List.of("cozys_improved_cats");
 	private static final List<String> ORE_EXCAVATION = List.of("oreexcavation");
-	private static final List<String> BLOCKRUNNER = List.of("blockrunner");
 	private static final List<String> IMM_PTL = List.of("imm_ptl_core");
 
 	private static final Map<String, List<String>> NEEDS_MOD = Map.ofEntries(
@@ -37,6 +36,11 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			// Create: Dreams & Desires jetpack tooltip null-level guard
 			Map.entry("JetpackItemTooltipMixin", List.of("create_dd")),
 			Map.entry("SupplementariesDyeBlocksMixin", SUPPLEMENTARIES),
+			// soap gives the undyed look for color sets with no base (DF2, compat/UndyedLook)
+			Map.entry("SupplementariesSoapUndyedMixin", SUPPLEMENTARIES),
+			Map.entry("SupplementariesSoapRecipeUndyedMixin", SUPPLEMENTARIES),
+			// flint and steel dispensing falls back to the earlier behavior, not a throw (DF1, misc-gameplay #4)
+			Map.entry("TintedCampfiresDispenseMixin", List.of("tintedcampfires")),
 			Map.entry("SupplementariesJarTileMixin", SUPPLEMENTARIES),
 			Map.entry("SupplementariesJarItemTooltipMixin", SUPPLEMENTARIES),
 			Map.entry("SupplementariesSackItemMixin", SUPPLEMENTARIES),
@@ -45,107 +49,122 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("SupplementariesJarItemRendererMixin", SUPPLEMENTARIES),
 			// Moonlight's ItemDisplayTile, used by the jar mixin
 			Map.entry("ItemDisplayTileAccessor", List.of("moonlight")),
-			Map.entry("ItemPhysicServerMixin", List.of("itemphysic")),
-			Map.entry("CampfireItemBurnMixin", List.of("itemphysic")),
+			// renamed soft fluids in saved jars and goblets (swap lists; creativedelight/members #2)
+			Map.entry("SoftFluidRenameMixin", List.of("moonlight")),
 			Map.entry("BotanistWorkbenchPotMixin", List.of("beautify")),
 			// Nether / End crops grow only in their dimension (BotanyPotDimensionMixin, botany_pots.md 3)
 			Map.entry("BotanyPotDimensionMixin", List.of("botanypots")),
 			Map.entry("FramedFlowerPotUnframedMixin", List.of("framedblocks")),
 			Map.entry("SiltPotSoilMixin", List.of("twigs")),
-			// falling and stacking layers, bamboo leaf drops (surface/FallingLayers, BambooLeafDrops; G7.5, G7.9)
-			Map.entry("TwigsBambooLeavesMixin", List.of("twigs")),
-			Map.entry("BambooLeafDropMixin", List.of("twigs")),
-			Map.entry("IeSawdustFallMixin", List.of("immersiveengineering")),
-			Map.entry("SuppFodderFallMixin", SUPPLEMENTARIES),
-			// surface layers stand on their visible top (surface/SurfaceLayers)
-			Map.entry("IwLayerCollisionMixin", List.of("immersive_weathering")),
-			Map.entry("SuppAshCollisionMixin", SUPPLEMENTARIES),
-			Map.entry("IeSawdustCollisionMixin", List.of("immersiveengineering")),
-			// layer rules: replacing, full fall damage, 9th layer to the full block (surface/SurfaceLayers)
-			Map.entry("IwLayerRulesMixin", List.of("immersive_weathering")),
-			Map.entry("IwSandLayerFallMixin", List.of("immersive_weathering")),
-			Map.entry("IwLeafPileReplaceMixin", List.of("immersive_weathering")),
-			Map.entry("SuppAshRulesMixin", SUPPLEMENTARIES),
-			// MCA villagers avoid deep leaf piles (surface/LeafThorns, G7.14)
-			Map.entry("McaLeafPilePathMixin", List.of("mca")),
+			// Shocked: wire push, full Faraday set (Common effect/Shocked; plan_shocked_electrified.md)
+			Map.entry("IeWirePushMixin", List.of("immersiveengineering")),
+			Map.entry("IeWireBurnMixin", List.of("immersiveengineering")),
+			Map.entry("IeFaradaySetMixin", List.of("immersiveengineering")),
+			// JEI's multiblock pages on a client of a server, villager pages without a job site (fixes_compat.md 2.37, 2.38)
+			Map.entry("IeClientTemplateMixin", List.of("immersiveengineering")),
+			Map.entry("JerVillagerNoPoiMixin", List.of("jeresources")),
+			Map.entry("PowerGridWirePushMixin", List.of("powergrid")),
 			// cached villager sleeping flag behind Room For Two's bounding box hook (plan_load_tick_perf.md P3)
 			Map.entry("VillagerSleepCacheMixin", List.of("roomfortwo")),
 			Map.entry("QuarkSortingHandlerMixin", QUARK),
+			Map.entry("QuarkCutVineSupportMixin", QUARK),
+			// sharing in chat is ours (share/ShareChat): Quark's key and its unchecked packet do nothing
+			Map.entry("QuarkItemSharingMixin", QUARK),
+			Map.entry("QuarkShareMessageMixin", QUARK),
 			Map.entry("MonsterBoxBlockEntityMixin", QUARK),
 			// old placed paintings move to the creativecompat painting ids (namespace_move.md D-PAINT)
 			Map.entry("ImmersivePaintingMotiveAliasMixin", List.of("immersive_paintings")),
 			Map.entry("AnotherFurniturePlanterRenderMixin", List.of("another_furniture")),
 			Map.entry("McaCombEyeColourMixin", List.of("mca")),
+			Map.entry("McaVillagerSleepPoseMixin", List.of("mca")),
+			// MCA's armor task moves armor out of storage and back, clothes in their own slots (temperature #124, mob-and-block-tweaks #11)
+			Map.entry("McaArmorKeepsClothesMixin", List.of("mca")),
+			Map.entry("McaButtonAccessMixin", List.of("mca")),
+			Map.entry("McaInteractDataMixin", List.of("mca")),
+			Map.entry("McaInteractReachMixin", List.of("mca")),
+			Map.entry("McaVillagerAccessMixin", List.of("mca")),
+			Map.entry("McaVillagerDropsMixin", List.of("mca")),
+			// clothing goes along when a villager turns into a zombie and back (mob-and-block-tweaks #11)
+			Map.entry("McaConvertClothesMixin", List.of("mca")),
+			// Portable Wardrobe's keys do nothing outside a world (mod-integration #217)
+			Map.entry("PortableWardrobeKeyMixin", List.of("portablewardrobe")),
 			Map.entry("BedspreadsBannerPatternMixin", List.of("bedspreads")),
 			Map.entry("CustomizableElytraBannerPatternMixin", List.of("customizableelytra")),
+			// a closed JEI page does not hold the recipes of the load before a /reload (performance-and-server #48)
+			Map.entry("KonkreteLastScreenAccessor", List.of("konkrete")),
 			Map.entry("TrashSlotGuiHandlerMixin", TRASHSLOT),
 			Map.entry("TrashSlotComponentMixin", TRASHSLOT),
 			Map.entry("TrashSlotSaveStateAccessor", TRASHSLOT),
 			// Item Trash Can: 27-slot delete-on-close screen, sneak keeps the filter (compat/TrashCanScreen)
 			Map.entry("TrashCansItemCanUseMixin", List.of("trashcans")),
+			Map.entry("EffectiveFlowingSplashMixin", List.of("effective_fg")),
+			Map.entry("SoapColorInvoker", List.of("supplementaries")),
+			Map.entry("AltimeterModelCacheAccessor", List.of("supplementaries")),
+			Map.entry("BellowsSoapyAirMixin", List.of("supplementaries")),
+			Map.entry("CreateFanSoapyAirMixin", List.of("create", "supplementaries")),
+			Map.entry("FlowingSplashSpeedMixin", List.of("effective_fg")),
 			Map.entry("DhCloudHeightMixin", List.of("distanthorizons")),
 			Map.entry("DhNoGenerationMixin", List.of("distanthorizons")),
+			Map.entry("DhBlitVertexStateMixin", List.of("distanthorizons")),
+			Map.entry("DhPortalAreaVertexStateMixin", List.of("distanthorizons", "imm_ptl_core")),
+			Map.entry("DhPortalPassMixin", List.of("distanthorizons", "imm_ptl_core")),
+			Map.entry("DhPortalScreenVertexStateMixin", List.of("distanthorizons", "imm_ptl_core")),
 			Map.entry("XaeroAtlasColourMixin", List.of("xaeroworldmap")),
 			// Hats worn in the pack's Curios Face slot drawn like the head slot (curios_slots.md)
 			Map.entry("SimpleHatsFaceSlotMixin", List.of("simplehats")),
+			// Attributes tab (nested in Fruits Delight) on the Engineer's wood panel (client/WoodPanel)
+			Map.entry("L2TextScreenPanelMixin", List.of("l2library")),
+			Map.entry("L2AttributeScreenMixin", List.of("l2library")),
 			// Feather on a Stick as a cat command (cats.CatFeather); the FishingHook ones check FeatherEntity
 			Map.entry("DiFeatherEntityMixin", DOMESTICATION),
+			// pet beds revive whole pets (pets.PetRevival)
+			Map.entry("DiPetDeathMixin", DOMESTICATION),
+			Map.entry("DiPetBedRevivalMixin", DOMESTICATION),
+			Map.entry("DiPetBedRemovedMixin", DOMESTICATION),
+			// the Wayward Lantern's net (pets.PetNet)
+			Map.entry("DiLanternMixin", DOMESTICATION),
+			Map.entry("PetCardHoverMixin", DOMESTICATION),
+			Map.entry("DiNoLanternRequestMixin", DOMESTICATION),
 			Map.entry("FishingHookFeatherPullMixin", DOMESTICATION),
 			// Cozy's Improved Cats (cats.CozyCats)
 			Map.entry("CozyMessageGenderMixin", COZY),
+			Map.entry("CozyWitchlingGiftMixin", COZY),
+			Map.entry("CozyHomeNapMixin", COZY),
+			// food, forgiveness, Yarn Ball and Dreamer fixes (cats.CatCare)
+			Map.entry("CozyRecoveryInvoker", COZY),
+			Map.entry("CozyRecoveryItemsMixin", COZY),
+			Map.entry("CozyInteractionMixin", COZY),
+			Map.entry("CozyCatEntityMixin", COZY),
+			Map.entry("CozyDreamerBottlesMixin", COZY),
+			Map.entry("CozyFetchHungryMixin", COZY),
+			Map.entry("CozyYarnThrowMixin", COZY),
+			// vanilla cat -> Cozy cat swap deferred out of the entity load (server-stability #8, SF-D13)
+			Map.entry("CozyCatReplaceDeferMixin", COZY),
 			// Alex's Mobs giant squid never flees cachalot whales (it fights them, mobs/SquidsAndWhales)
 			Map.entry("AmGiantSquidAvoidWhalesMixin", List.of("alexsmobs")),
+			// Alex's Mobs' costly searches run less often (mobs/tweaks #17)
+			Map.entry("AmCaravanCooldownMixin", List.of("alexsmobs")),
+			Map.entry("AmSearchRangeMixin", List.of("alexsmobs")),
+			Map.entry("AmSugarGliderWallMixin", List.of("alexsmobs")),
+			Map.entry("AmPupfishSearchMixin", List.of("alexsmobs")),
 			// Alex's Mobs Fleet-Footed fix, from Raspberry Pie (W2-3); also needs its target's members (fleetFootedMatches)
 			Map.entry("FleetFootedMixin", List.of("alexsmobs")),
-			// Create: Gravity low gravity and the dedicated server start fix, from Creative Common (wave 2 carve, W2-4);
-			// the ItemPhysic tie needs Create: Gravity too (NEEDS_ALL)
-			Map.entry("CreateGravityServerStartMixin", List.of("create_gravity")),
-			Map.entry("CreateGravityConfigAccessor", List.of("create_gravity")),
-			Map.entry("LowGravityPullMixin", List.of("create_gravity")),
-			Map.entry("LowGravitySlowPullMixin", List.of("create_gravity")),
-			Map.entry("LowGravityArrowMixin", List.of("create_gravity")),
-			Map.entry("LowGravityLlamaSpitMixin", List.of("create_gravity")),
-			Map.entry("LowGravityBoatMixin", List.of("create_gravity")),
-			Map.entry("LowGravityThrowableMixin", List.of("create_gravity")),
-			// melting, from Creative Common: Rare Ice's own light melting. No MOD_RANGE row: the jar's mods.toml version
-			// is ${file.jarVersion} with no Implementation-Version, and the redirect is require = 0, so any loaded Rare
-			// Ice keeps it (SQ-MELT-09)
-			Map.entry("RareIceLightMeltMixin", List.of("rare_ice")),
 			// Rare Ice from world generation only: no hand insertion into ice (melting.md)
 			Map.entry("RareIceNoInsertMixin", List.of("rare_ice")),
-			// Snow! Real Magic fold-in (snow_real_magic.md 4, rulings R6, R16, R17): magma vs its snowfall and no SRM ice
-			// melt, walk-through for its snowy plant, one pack grass spread tick
-			Map.entry("SrmWorldTickMixin", List.of("snowrealmagic")),
-			Map.entry("SrmSnowCollisionMixin", List.of("snowrealmagic")),
-			Map.entry("SrmGrassSpreadMixin", List.of("snowrealmagic")),
-			// part B (snow_real_magic.md 4c, R10 to R13, R18, R19): scoops, look off, salt guards, blizzards, ice chance,
-			// drip sides
-			Map.entry("SrmUseMixin", List.of("snowrealmagic")),
-			Map.entry("SrmHooksMixin", List.of("snowrealmagic")),
-			Map.entry("SrmFallingSnowMixin", List.of("snowrealmagic")),
-			Map.entry("SrmGameruleDefaultsMixin", List.of("snowrealmagic")),
-			Map.entry("SrmSnowPlaceLookMixin", List.of("snowrealmagic")),
-			Map.entry("SrmLookOptionsMixin", List.of("snowrealmagic")),
-			Map.entry("SrmLookSaveMixin", List.of("snowrealmagic")),
-			Map.entry("SrmRenderMixin", List.of("snowrealmagic")),
 			// Ore Excavation undo rules (excavation/)
+			// a bleed-out death keeps its attacker (revive/BleedOut)
+			Map.entry("NumaReviveBleedOutMixin", List.of("numarevive")),
+			// structure siege weapons fire (compat/SiegeFuse)
+			Map.entry("SiegeRedstoneFuseMixin", List.of("blocky_siege")),
+			Map.entry("SiegeUseFuseMixin", List.of("blocky_siege")),
+			// Sky mobs spawn only in loaded chunks (compat/ReadyChunks, performance-and-server #40)
+			Map.entry("CloudStorageSkySpawnMixin", List.of("cloudstorage")),
+			Map.entry("McaSpawnQueueMixin", List.of("mca")),
 			Map.entry("OreExcavationBlockHistoryMixin", ORE_EXCAVATION),
 			Map.entry("OreExcavationCommandUndoMixin", ORE_EXCAVATION),
 			Map.entry("OreExcavationHistoryMixin", ORE_EXCAVATION),
 			Map.entry("OreExcavationMiningAgentMixin", ORE_EXCAVATION),
 			Map.entry("OreExcavationSchedulerMixin", ORE_EXCAVATION),
-			// BlockRunner surfaces (surface/)
-			Map.entry("BlockRunnerBlockStateMixin", BLOCKRUNNER),
-			Map.entry("BlockRunnerSpeedConfigMixin", BLOCKRUNNER),
-			// pass-through field of view: BlockRunner's own FOV recompute steps aside for surface.PassFov
-			Map.entry("BlockRunnerFovMixin", BLOCKRUNNER),
-			// pass-through phase 2 (plan_passthrough.md 5.1, 5.3): pickarang and chakram snag, torch arrow web pickup
-			Map.entry("QuarkPickarangPassMixin", QUARK),
-			Map.entry("QuarkTorchArrowPickupMixin", QUARK),
-			Map.entry("BotaniaChakramPassMixin", List.of("botania")),
-			// Camouflage order on Framed Blocks and Copycats+ (surface/LastInserted*)
-			Map.entry("FramedDoubleCamoOrderMixin", List.of("framedblocks")),
-			Map.entry("CopycatMaterialOrderMixin", List.of("copycats")),
 			// Portal changes (plan_portal_changes.md): gun portal despawn, opaque gun portals, mirror glass, mirror
 			// limits and portal fog
 			Map.entry("PortalGunHeartbeatMixin", List.of("portalgun")),
@@ -157,10 +176,20 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("IPPortalRenderingAccessor", IMM_PTL),
 			Map.entry("IPPortalRenderLimitsMixin", IMM_PTL),
 			Map.entry("IPPortalFogMixin", IMM_PTL),
+			// the AFK test keeps one chunk loader (misc-gameplay #11)
+			Map.entry("IPAfkChunkLoaderMixin", IMM_PTL),
+			// closed Nether portal view (tnt-and-portal #42, portals/NetherPortalView)
+			Map.entry("IPNetherOverlayMixin", IMM_PTL),
+			Map.entry("IPNetherClickMixin", IMM_PTL),
+			Map.entry("IPNetherLoadMixin", IMM_PTL),
 			// Corpse decay, wither look and live equipment (corpse/, plan_corpses.md 3.1)
 			Map.entry("CorpseDecayMixin", List.of("corpse")),
 			Map.entry("CorpseNameMixin", List.of("corpse")),
 			Map.entry("CorpseRendererMixin", List.of("corpse")),
+			// Frozen corpses rise as a bare stray (corpse/FrozenCorpses, snow drifts biomes #21)
+			Map.entry("StrayBareMixin", List.of("corpse")),
+			Map.entry("StrayBareSaveMixin", List.of("corpse")),
+			Map.entry("StrayClothingBareMixin", List.of("corpse")),
 			// Corpse screen sections: cosmetic armor and curio slots, Additional Items without them (plan_corpses.md 3.6)
 			Map.entry("CorpseInventoryContainerMixin", List.of("corpse")),
 			Map.entry("CorpseContainerBaseMixin", List.of("corpse")),
@@ -178,8 +207,10 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("JeiIngredientFilterAccessor", List.of("jei")),
 			Map.entry("JeiIngredientFilterMixin", List.of("jei")),
 			Map.entry("JeiStarterMixin", List.of("jei")),
+			Map.entry("JeiListElementInfoMixin", List.of("jei")),
 			Map.entry("JeiPluginCallerMixin", List.of("jei")),
 			Map.entry("JeiIngredientManagerMixin", List.of("jei")),
+			Map.entry("ArmorTrimsJeiMixin", List.of("armor_trims", "jei")),
 			Map.entry("LCEasyScreenHelperMixin", List.of("lightmanscurrency")),
 			Map.entry("LCEasyGuiGraphicsMixin", List.of("lightmanscurrency")),
 			Map.entry("IcebergTitleBreakMixin", List.of("legendarytooltips")),
@@ -230,14 +261,17 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("immersiveengineering", "[1.19.2-9.2.4-170,1.19.2-9.3)"),
 			Map.entry("immersive_weathering", "[1.19.2-1.2.10,1.19.2-1.3)"),
 			Map.entry("mca", "[7.5.20+1.19.2,7.6)"),
+			Map.entry("portablewardrobe", "[1.0.2,1.1)"),
 			Map.entry("quark", "[3.4-418,3.5)"),
 			Map.entry("immersive_paintings", "[0.6.7+1.19.2,0.7)"),
 			Map.entry("another_furniture", "[1.19.2-2.1.4,1.19.2-2.2)"),
 			Map.entry("bedspreads", "[6.0.0+1.19.2,6.1)"),
 			Map.entry("customizableelytra", "[1.19.0-1.7.4,1.19.0-1.8)"),
+			Map.entry("l2library", "[1.9.7,1.10)"),
 			Map.entry("trashslot", "[12.1.0,12.2)"),
 			Map.entry("trashcans", "[1.0.18,1.1)"),
-			Map.entry("distanthorizons", "[3.0.2-b,3.1)"),
+			Map.entry("distanthorizons", "[3.4.1,3.5)"),
+			Map.entry("effective_fg", "[1.3.4,1.4)"),
 			Map.entry("xaeroworldmap", "[1.40.11,1.41)"),
 			Map.entry("simplehats", "[1.19.2-0.3.2,1.19.2-0.4)"),
 			Map.entry("domesticationinnovation", "[1.6.1,1.7)"),
@@ -250,10 +284,14 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("copycats", "[2.2.2+mc.1.19.2-forge,2.3)"),
 			Map.entry("portalgun", "[5.0.0,5.1)"),
 			Map.entry("imm_ptl_core", "[2.3.7,2.4)"),
+			Map.entry("corpsecurioscompat", "[2.2.2,2.3)"),
+			Map.entry("cosmeticarmorreworked", "[1.19.2-v1a,1.19.2-v2)"),
+			Map.entry("elytraslot", "[6.1.2,6.2)"),
 			Map.entry("corpse", "[1.19.2-1.0.17,1.19.2-1.1)"),
 			Map.entry("curios", "[1.19.2-5.1.6.4,1.19.2-5.2)"),
 			Map.entry("breezy", "[1.0.8,1.1)"),
 			Map.entry("polymorph", "[0.46.6+1.19.2,0.47)"),
+			Map.entry("sophisticatedbackpacks", "[1.19.2-3.20.2.1035,1.19.2-3.21)"),
 			Map.entry("sophisticatedcore", "[1.19.2-0.6.4.730,1.19.2-0.7)"),
 			Map.entry("geckolib3", "[3.1.40,3.2)"),
 			Map.entry("immediatelyfast", "[1.4.0+1.19.2,1.5)"),
@@ -277,8 +315,18 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			// Polymorph target calling SophisticatedPolymorphCompat (instanceof StorageContainerMenuBase)
 			Map.entry("PolymorphRecipeSelectionPacketMixin", POLYMORPH_SOPHISTICATED),
 			Map.entry("IECraftingTablePolymorphMixin", List.of("polymorph", "immersiveengineering")),
+			// IE's recycling recipes filled while KubeJS holds a /reload's empty tag view (engineering-recipes #6)
+			Map.entry("IeArcRecyclingTagsMixin", List.of("immersiveengineering", "kubejs")),
 			// Skips DI's three-mode click on Cozy cats only; nothing to do without both
 			Map.entry("CatCozyCommandMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
+			// No new Cat Collars: DI's pet beds revive cats
+			Map.entry("CozyNoNewCollarMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
+			// the guide's own pages: pet beds in place of cat beds and collars, no ancient fish (cats.CatGuide)
+			Map.entry("CozyGuidebookMixin", List.of("cozys_improved_cats", "domesticationinnovation", "creativedelight")),
+			// DI's pet bed is the cat home (cats.CatHomes)
+			Map.entry("CozyPetBedHomeMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
+			Map.entry("CozyTrainingStringBedMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
+			Map.entry("CozyPetBedPathMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
 			// Cozy's home goal calls cats.CatFeather, which uses DI's FeatherEntity (publish_readiness.md PR-CP-07)
 			Map.entry("CozyHomeGoalFeatherMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
 			// WTHIT's item-tooltip mod name is dropped only when Mod Name Tooltip adds it (one line, ui/tooltips)
@@ -288,14 +336,34 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("CreateBreakerMonsterBoxMixin", List.of("create", "quark")),
 			// Immersive Weathering's azalea flowers place Twigs' azalea flowers block (item_merges.md 2.21)
 			Map.entry("IwAzaleaFlowersPlaceMixin", List.of("immersive_weathering", "twigs")),
+			// Immersive Weathering's icicle item places Frostbitten Backport's 26.4 icicle too (FB-5, temperature #31)
+			Map.entry("IwIciclePlaceMixin", List.of("immersive_weathering", "frostbittenbackport")),
+			// the pack icicle is a weapon (CS-82, CS-89, temperature #85)
+			Map.entry("IwIcicleWeaponMixin", List.of("immersive_weathering")),
+			// the thick icicle's attached base (CS-88, temperature #87); its art is Frostbitten Backport's collar
+			Map.entry("IwIcicleBaseStateMixin", List.of("immersive_weathering", "frostbittenbackport")),
+			Map.entry("IwIcicleBaseMixin", List.of("immersive_weathering", "frostbittenbackport")),
+			// Immersive Weathering's thin ice holds its water over air (crevasse lids, CS-92, biomes #26)
+			Map.entry("IwThinIceNoSpillMixin", List.of("immersive_weathering")),
+			// broken thin ice turns to water only beside 2 water sources, otherwise air (CS-153, biomes #26)
+			Map.entry("IwThinIceBreakMixin", List.of("immersive_weathering")),
+			// mined thin ice: IceBlock.playerDestroy places no second water source (FBB-41, biomes #26)
+			Map.entry("IwThinIceDestroyMixin", List.of("immersive_weathering")),
 			// Transfer Items returns curios to their recorded slots (corpse/CorpseCurios, plan_corpses.md 3.6 item 4)
 			Map.entry("CorpseTransferMessageMixin", List.of("corpse", "curios")),
-			// Immersive Weathering's rain melt on Snow! Real Magic's snowy plant keeps the plant (snow_real_magic.md B5)
-			Map.entry("IwSnowMeltSrmMixin", List.of("immersive_weathering", "snowrealmagic")),
+			Map.entry("BackpackHeldSlotMixin", List.of("sophisticatedbackpacks", "sophisticatedcore")),
+			Map.entry("CosArmorQuickMoveMixin", List.of("cosmeticarmorreworked")),
+			// cosmetic Curios items in cosmetic armor slots and on armor stands (compat/CosmeticFit)
+			Map.entry("CosArmorSlotFitMixin", List.of("cosmeticarmorreworked", "curios")),
+			Map.entry("ArmorStandCosmeticMixin", List.of("curios")),
+			Map.entry("CustomHeadCosmeticMixin", List.of("curios")),
+			Map.entry("CorpseCuriosCompatLayoutMixin", List.of("corpse", "corpsecurioscompat", "curios")),
+			// Worn elytra stay in their Curios slot and follow its eye button (compat/ElytraOwnSlot)
+			Map.entry("ElytraSlotCanEquipMixin", List.of("elytraslot", "curios")),
+			Map.entry("CustomizableElytraCanEquipMixin", List.of("customizableelytra", "curios")),
+			Map.entry("CustomizableElytraRenderToggleMixin", List.of("customizableelytra", "curios")),
 			// GeckoLib item in the hotbar flushing ImmediatelyFast's HUD item batch (plan_portal_gun.md 2)
-			Map.entry("GeckoItemHudBatchMixin", List.of("geckolib3", "immediatelyfast")),
-			// Dropped items follow Create: Gravity's low gravity: ItemPhysic's pull, scaled by gravity.LowGravity (wave 2)
-			Map.entry("LowGravityItemPhysicMixin", List.of("itemphysic", "create_gravity")));
+			Map.entry("GeckoItemHudBatchMixin", List.of("geckolib3", "immediatelyfast")));
 
 	/** True when {@code modId} is loaded at a version in {@code spec}; a loaded jar at another version logs once. */
 	private static boolean exactOn(String mixin, String modId, String spec) {
@@ -334,12 +402,6 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 		if (all != null) return all.stream().allMatch(this::modOn);
 		if (!super.shouldApplyMixin(targetClassName, mixinClassName)) return false;
 		if (name.equals("FleetFootedMixin")) return fleetFootedMatches(targetClassName);
-		if (name.equals("VanillaLightMeltMixin") && targetClassName.endsWith(".SnowLayerBlock") && modOn("snowrealmagic")) {
-			// Snow! Real Magic replaces SnowLayerBlock's random tick (no light read left to redirect) and melts snow
-			// layers itself; the ice target keeps the light melt.
-			LOGGER.info("[creativecompat] Snow! Real Magic loaded: snow layers melt by its rules, not [melting]");
-			return false;
-		}
 		return true;
 	}
 

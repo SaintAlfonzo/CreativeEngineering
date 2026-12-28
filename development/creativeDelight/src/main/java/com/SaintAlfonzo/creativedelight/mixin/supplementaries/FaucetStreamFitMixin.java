@@ -27,6 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class FaucetStreamFitMixin {
 
 	@Unique private double ce$dx;
+	@Unique private double ce$dy;
 	@Unique private double ce$dz;
 	@Unique private int ce$segments = FaucetFit.UPSTREAM_SEGMENTS;
 
@@ -38,20 +39,22 @@ public abstract class FaucetStreamFitMixin {
 		Level level = be.getLevel();
 		if (level == null) {
 			ce$dx = 0;
+			ce$dy = 0;
 			ce$dz = 0;
 			ce$segments = FaucetFit.UPSTREAM_SEGMENTS;
 			return;
 		}
 		double[] shift = FaucetFit.shift(level, be.getBlockPos(), be.getBlockState());
 		ce$dx = shift[0];
-		ce$dz = shift[1];
-		ce$segments = FaucetFit.segments(level, be.getBlockPos());
+		ce$dy = shift[1];
+		ce$dz = shift[2];
+		ce$segments = FaucetFit.segments(level, be.getBlockPos(), shift);
 	}
 
 	@Redirect(method = RENDER, require = 1, at = @At(value = "INVOKE", ordinal = 0, remap = false,
 			target = "Lcom/mojang/blaze3d/vertex/PoseStack;m_85837_(DDD)V"))
 	private void ce$shiftStream(PoseStack pose, double x, double y, double z) {
-		pose.translate(x + ce$dx, y, z + ce$dz);
+		pose.translate(x + ce$dx, y + ce$dy, z + ce$dz);
 	}
 
 	@ModifyConstant(method = RENDER, require = 1, constant = @Constant(intValue = 16))

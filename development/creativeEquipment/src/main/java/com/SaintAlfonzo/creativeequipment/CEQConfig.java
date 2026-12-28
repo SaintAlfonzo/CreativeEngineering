@@ -38,6 +38,8 @@ public final class CEQConfig {
 	public static final Tooltips TOOLTIPS;
 	public static final CopperPoisoning COPPER_POISONING;
 	public static final ArmorOverflow ARMOR_OVERFLOW;
+	public static final FaradayGlove FARADAY_GLOVE;
+	public static final Curios CURIOS;
 
 	/** Sections carried over from Creative Common's creativecommon-common.toml. */
 	public static final List<String> COMMON_SECTIONS = List.of("armor_overflow");
@@ -65,6 +67,8 @@ public final class CEQConfig {
 		COPPER_POISONING = new CopperPoisoning(builder);
 		// from creativecommon-common.toml
 		ARMOR_OVERFLOW = new ArmorOverflow(builder);
+		FARADAY_GLOVE = new FaradayGlove(builder);
+		CURIOS = new Curios(builder);
 		SPEC = builder.build();
 	}
 
@@ -78,6 +82,37 @@ public final class CEQConfig {
 					"Every item that fits a Curios slot shows Curios' \"Slot:\" line, also when the item's own mod",
 					"hides or replaces it. Off: only the lines Curios and the item's mod add."
 			).define("curiosSlotLine", true);
+			b.pop();
+		}
+	}
+
+	/** The pack's Curios slots ({@code compat.CuriosSlots}, {@code compat.PackSlots}). */
+	public static final class Curios {
+		public final ForgeConfigSpec.BooleanValue compass;
+		public final ForgeConfigSpec.ConfigValue<List<? extends String>> disabledSlots;
+
+		private Curios(ForgeConfigSpec.Builder b) {
+			b.comment("Curios slots. A change needs a restart.").push("curios");
+			compass = b.comment(
+					"The compass slot, and the worn compass with its distance beside the hotbar. Off: neither; a",
+					"worn compass goes back to the inventory."
+			).define("compass", true);
+			disabledSlots = b.comment(
+					"Curios slot types removed for every player, by id (\"feet\", \"bracelet\", ...). Items worn in",
+					"one go back to the inventory."
+			).defineListAllowEmpty(List.of("disabledSlots"), List::of, o -> o instanceof String);
+			b.pop();
+		}
+	}
+
+	/** Faraday Gloves ({@code faraday.FaradayGlove}). */
+	public static final class FaradayGlove {
+		public final ForgeConfigSpec.ConfigValue<String> itemTexture;
+
+		private FaradayGlove(ForgeConfigSpec.Builder b) {
+			b.push("faraday_glove");
+			itemTexture = b.comment("Client: the Faraday Gloves item texture, \"original\" or \"feet\".")
+					.define("itemTexture", "original", o -> "original".equals(o) || "feet".equals(o));
 			b.pop();
 		}
 	}
@@ -458,7 +493,7 @@ public final class CEQConfig {
 
 			overrides = b.defineList(
 					"overrides",
-					List.of("echo_armor:18", "felsic:21"),
+					List.of("echo_armor:18", "felsic:21", "immersiveengineering:faraday:5"),
 					o -> o instanceof String s && s.indexOf(':') > 0
 			);
 
@@ -738,9 +773,15 @@ public final class CEQConfig {
 		public final ForgeConfigSpec.IntValue maxSeconds;
 		public final ForgeConfigSpec.IntValue effectPoisonSeconds;
 
+		public final ForgeConfigSpec.BooleanValue hits;
+		/** By stage: exposed, weathered, oxidized. */
+		public final ForgeConfigSpec.DoubleValue[] hitChance = new ForgeConfigSpec.DoubleValue[3];
+		public final ForgeConfigSpec.IntValue[] hitSeconds = new ForgeConfigSpec.IntValue[3];
+		public final ForgeConfigSpec.BooleanValue tooltip;
+
 		private CopperPoisoning(ForgeConfigSpec.Builder b) {
 			b.comment(
-					"Fully oxidized Everything Copper gear (armor worn, or any piece in the hotbar or",
+					"Fully oxidized, unwaxed Everything Copper gear (armor worn, or any piece in the hotbar or",
 					"offhand) poisons its holder now and then, and the Copper Poisoning effect (copper",
 					"nuggets) gives Poison instead of dealing damage itself."
 			).push("copper_poisoning");
@@ -765,6 +806,18 @@ public final class CEQConfig {
 					"gives level II, so twice this)."
 			).defineInRange("effectPoisonSeconds", 4, 1, 600);
 
+			hits = b.comment("Melee hits with exposed, weathered or oxidized copper tools can poison. Waxed and clean tools never do.")
+					.define("hits", true);
+			String[] stages = {"exposed", "weathered", "oxidized"};
+			double[] chances = {0.10, 0.20, 0.30};
+			for (int i = 0; i < 3; i++) {
+				hitChance[i] = b.comment("Chance per hit with a tool at this stage.")
+						.defineInRange(stages[i] + "HitChance", chances[i], 0.0, 1.0);
+				hitSeconds[i] = b.comment("Poison I seconds from that hit.")
+						.defineInRange(stages[i] + "HitSeconds", 2 + i, 1, 600);
+			}
+			tooltip = b.comment("Warning line on copper gear that can poison (client side).")
+					.define("tooltip", true);
 			b.pop(); // copper_poisoning
 		}
 	}

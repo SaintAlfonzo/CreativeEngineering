@@ -2,19 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=caf534bd1289 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Planned 5, Testing 1), 4 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `potions/effects #12` | Planned | S P | Oiled: source |
-| `potions/enchanting #8` | Planned | S P | Floral enchantment: BlockRunner slowdown speed |
-| `potions/potions #2` | Planned | S | Batch sizes differ between machines |
-| `potions/potions #4` | Planned | S P | Placeholder reagents |
-| `potions/potions #10` | Planned | S P | Every vanilla effect brewable through the pack's own systems |
-| `creative-common-publish #24` | Testing | CQ-CC13-05 | Potion names missing from the Common jar |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | 12 `kubejs:*` potions from vanilla effects (resistance, health boost, absorption, glowing, saturation, wither, levitation, mining fatigue, hunger, nausea, blindness, darkness) with base / long / strong brews | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3, live in 1.0.6); no test ids before this writeup |
@@ -99,6 +86,12 @@ KubeJS's potion registry runs before any mod's mob effects exist, so potions for
 | Phantom Bane | `better_beacons:phantom_bane` | celestite shard (Geode+) | `CommonPotions` (must be Better Beacons' real effect object: its phantom-spawn check compares by identity) |
 | Magic Resistance | `creativeengineering:magic_resistance` | amethyst shard (**placeholder**) | `CommonPotions` ([armor_effects.md](armor_effects.md) 2.5) |
 
+Creative Atmosphere's **Frost Immunity** (`creativeatmosphere:frost_immunity`, `long_frost_immunity`, 3:00 and 6:00;
+registered with Cold Sweat loaded, in place of Cold Sweat's Ice Resistance since 2026-12-17, `temperature #130`) is brewed from
+the mixes in `potions.js` (`FROST_POTION_MIXES`, Creative Brewing): Mundane Potion + mint leaves, + redstone for the long one;
+without Neapolitan, Fire Resistance + fermented spider eye (long from long Fire Resistance). The soul sprout recipe is gone;
+old Ice Resistance bottles load as Frost Immunity. Test: CSW-13 ([cold_sweat.md](cold_sweat.md)).
+
 ### 2.3 Other mods' potions made to work everywhere
 
 | Source | Steps re-added as item-agnostic mixes | Why |
@@ -110,6 +103,11 @@ KubeJS's potion registry runs before any mod's mob effects exist, so potions for
 | Fungi Delight (port, 2026-10-23) | truffle + awkward -> Burrowing 3:00; redstone -> 8:00; glowstone -> Burrowing II 1:30. Registered in the port's Java as vanilla `PotionBrewing` mixes, not Forge brewing recipes, so the stand, Create Automatic Brewing, both mixers, bottling, splash / lingering, the potion buckets and tipped arrows all see them. Burrowing: shovel-mineable blocks break 1.5x (I) / 2x (II) faster. Weak Stomach (harmful, from inky caps and durian) has no potion | upstream used `BrewingRecipeRegistry`, which the mixers miss ([fungi_delight.md](fungi_delight.md) 5.1.4) |
 | Buzzier Bees / vanilla | four-leaf clover + awkward -> Luck, redstone -> long; silverfish bottle + awkward -> Unluck, redstone -> long | Luck had no brew. Reagent marked "TODO: better/magic ingredient" (`potions.js` line 86). Out of date: Buzzier Bees already brews Luck from the clover and lengthens Bad Luck, so rows 1, 2 and 4 are duplicates; only silverfish -> Bad Luck is new ([effects.md](effects.md) F6) |
 
+Alex's Mobs was the only mod found whose potions couldn't be modified as splash or lingering (audit of every brew):
+Quark, Buzzier Bees and PuzzlesLib mods use `PotionBrewing` mixes, Geode Plus's `IBrewingRecipe` keeps the bottle type,
+and SecurityCraft, Botania's Brewery and MineColonies potions are not stand brewing. Create's mixer also reads Forge
+recipes, but only `instanceof BrewingRecipe` (Alex's Mobs' are, Geode Plus's are not).
+
 ### 2.4 Machines
 
 | Machine | What it does | Batch | Set up by |
@@ -118,7 +116,7 @@ KubeJS's potion registry runs before any mod's mob effects exist, so potions for
 | Create Automatic Brewing (Mechanical Mixer + basin) | every mix and container conversion, rebuilt after MoreJS adds the pack's | 1000 mB | `potions.js` part 3 (postInit) |
 | Create mixer, dragon's breath | splash + 250 mB dragon's breath fluid -> lingering, **heated**; the item dragon's breath recipe is removed | 1000 mB | `DragonBreathBrewing` + `MechanicalMixerBlockEntityMixin` |
 | IE Mixer | every mix in REGULAR, SPLASH and LINGERING; per potion REGULAR + gunpowder -> SPLASH and SPLASH + dragon's breath item -> LINGERING; thick/mundane bases | 1500 mB (into lingering: 1000 mB) | `PotionRecipeGeneratorsMixin`, `PotionHelperMixin` |
-| IE Refinery, Lingerification | REGULAR or SPLASH + 250 mB `#forge:fluid/dragon_breath` -> LINGERING, 120 RF/t | 1500 mB | `Lingerification` + `data/creativeengineering/recipes/lingerification_list.json` |
+| IE Refinery, Lingerification | REGULAR or SPLASH + 250 mB `#forge:fluid/dragon_breath` -> LINGERING, 120 RF/t | 1000 mB | `Lingerification` + `data/creativeengineering/recipes/lingerification_list.json` |
 | IE Bottling Machine | 250 mB `create:potion` + glass bottle -> potion / splash / lingering item, per potion | 250 mB | [potion_bottling.js](../kubejs/data/creativeengineering/kubejs/engineering/potion_bottling.js) |
 | Create Spout / Item Drain | Create's own bottle fill and empty | 250 mB | Create |
 
@@ -179,6 +177,28 @@ line 66). Potion buckets and tipped arrows on these machines: [potion_buckets.md
 - **JEI categories:** registered in `DragonBreathingJEI` (the pack's JEI plugin); each swaps its IE parent's private
   `type` field by reflection. `JEIHelperMixin` filters the same recipes out of IE's own pages.
 
+### 3.1 Traps when changing these mixins and scripts
+
+- **kubejs-immersive-engineering intercepts every `immersiveengineering:*` recipe,** raw JSON included. A by-id
+  `"fluid"` input throws and the recipe silently fails to register, so KubeJS recipes use fluid tags (the by-id form
+  of `FluidTagInputMixin` is for jar data). Unknown keys and `nbt` sub-keys survive, but the mixer schema strips NBT
+  off a fluid `result`: such recipes are built in Java (the IE Mixer's lava vision). IE reads a fluid result's `tag` as
+  an SNBT string.
+- **`JEIHelperMixin` redirects:** the slice needs `ordinal = 0`, or it also catches IE's later `getFiltered` calls, the
+  cast throws and every IE JEI page after the Refinery disappears. The handler is non-static (like its target) and
+  keeps the `JEIHelper` receiver parameter; otherwise the required mixin config fails and the game crashes at JEI setup.
+- **IE fluid slot tooltips:** the Refinery's two input slots have no `addTooltipCallback`, so that mixin redirects
+  `addIngredients` for them; the other categories redirect `addTooltipCallback`.
+- **IE Refinery inputs** match in either tank order.
+- `immersiveengineering:potion` fluid is neither produced nor consumed; IE's chemthrower potion spray and potion bullets
+  still work (shared fluid tag, items).
+- If the log says `Automatic Brewing: rebuild FAILED` (reflection blocked), the fallback is a Creative Common
+  `@Invoker` on `createRecipes` / `sortRecipesByItem`.
+- **No refmap in Creative Common:** `@Accessor` on a Minecraft field fails the annotation processor; read
+  `POTION_MIXES` / `CONTAINER_MIXES` by reflection with the SRG name.
+- **Rhino in `potions.js`:** a Java class object is `X.__javaObject__`, not `X.class`, and a `const` inside a `try`
+  throws "redeclaration of var" (use a function-scoped `var`). Either one silently kills the whole `postInit` block.
+
 ## 4. Limits and decisions
 
 - **Without MoreJS** (a minimal instance): `potions.js` part 2 skips the brewing mixes with a warning instead of a
@@ -187,18 +207,16 @@ line 66). Potion buckets and tipped arrows on these machines: [potion_buckets.md
 
 ### Findings (2026-10-18)
 
-- **F1. Batch sizes differ between machines.** DECIDED 2026-10-29 (owner): keep the IE Mixer's 1500 mB batch (TODO `potions/potions #2`; the brief's matching build drops Lingerification to 1000). Create 1000 mB; IE Mixer 1500 mB, but 1000 mB for the step
-  into lingering "so Create and IE stay in step"; Lingerification 1500 mB + 250 mB dragon's breath. So 250 mB of
-  dragon's breath makes 1000 mB of lingering in the Create mixer and 1500 mB in the Refinery, and one dragon's breath
-  bottle makes 1000 mB in the IE Mixer. Either is fine; the comment in the IE Mixer class implies they were meant to
-  line up.
+- **F1. Batch sizes differ between machines.** DECIDED 2026-10-29 (owner, `potions/potions #2`): one lingering rate
+  everywhere, 1000 mB per 250 mB of dragon's breath or per dragon's breath item: Create mixer, IE Mixer's step into
+  lingering, Lingerification. The IE Mixer keeps 1500 mB for regular and splash brewing.
 - **F2. Lingering from regular, only on the Refinery.** DECIDED 2026-10-29 (owner): keep the Refinery shortcut (TODO `potions/potions #3`, no change). Lingerification takes regular or splash; the Create
   mixer and the IE Mixer only convert splash (vanilla's rule). Keep the Refinery as the shortcut, or drop its
   regular -> lingering recipes.
 - **F3. Placeholder reagents:** Magic Resistance (amethyst shard, `potions.js` line 72) and Luck (four-leaf clover,
-  line 86). In [TODO](todo/TODO.md) `potions/potions #4`.
+  line 86). In [TODO](todo/todo.csv) `potions/potions #4`.
 - **F4. `TEMP diagnostic` log on every bundle drain** (`PotionFluidHandlerMixin` line 62). One INFO line per bundle
-  emptied. In [TODO](todo/TODO.md) `tooling/patchermod-cleanup #1`; delete it.
+  emptied. In [TODO](todo/todo.csv) `tooling/patchermod-cleanup #1`; delete it.
 - **F5.** FIXED 2026-10-19 (javadoc names `potions.js` part 3). **Stale doc:** `DragonBreathBrewing`'s javadoc says the item dragon's breath mixes are stripped by
   `kubejs/startup_scripts/changes/dragon_breath.js`; there is no such file, it's `potions.js` part 3.
 - **F6.** FIXED 2026-10-27 ([pack_hygiene.md](pack_hygiene.md) 3.3 finding 13, TODO `tooling/conventions #1`, PH-07). **Raw `e.custom` in `potion_bottling.js`.** Bottling, filling and emptying are hand-written JSON, against the
@@ -251,22 +269,22 @@ there should be no `[CE potions] mix skipped` or `Automatic Brewing rebuild FAIL
 
 Creative for setup, survival-like for the machines. Use JEI (R / U) and F3+H.
 
-- [ ] **PO-01 Load log:** after a boot, `logs/latest.log` has non-zero counts for all five lines in section 0 and no
-  `mix skipped` or `FAILED` line.
-- [ ] **PO-02 Pack potion, stand:** brewing stand, awkward potion + iron block -> Potion of Resistance; + redstone ->
-  8:00; + glowstone -> Resistance II 1:30.
-- [ ] **PO-03 Thick and mundane bases:** thick + golden apple -> Health Boost; mundane + echo shard -> Darkness.
-- [ ] **PO-04 Modded effect potions:** thick + wrappist shard -> Long Reach; thick + celestite shard -> Phantom Bane;
-  drink Phantom Bane and skip three nights -> no phantoms.
-- [ ] **PO-05 Splash modifiers (AM):** splash Potion of Knockback Resistance + redstone in a brewing stand -> long
-  splash version (failed before the fix).
-- [ ] **PO-06 Poison resistance re-base:** Potion of Poison II + centipede leg -> Poison Resistance; AM's poison bottle
-  route still works.
-- [ ] **PO-07 Haste:** awkward + golden coffee beans -> Haste, in the brewing stand and in the Create mixer.
+- [x] **PO-01 Load log:** after a boot, `logs/latest.log` has non-zero counts for all five lines in section 0 and no
+  `mix skipped` or `FAILED` line. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-01).*
+- [x] **PO-02 Pack potion, stand:** brewing stand, awkward potion + iron block -> Potion of Resistance; + redstone ->
+  8:00; + glowstone -> Resistance II 1:30. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-04).*
+- [x] **PO-03 Thick and mundane bases:** thick + golden apple -> Health Boost; mundane + echo shard -> Darkness. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-04).*
+- [x] **PO-04 Modded effect potions:** thick + wrappist shard -> Long Reach; thick + celestite shard -> Phantom Bane;
+  drink Phantom Bane and skip three nights -> no phantoms. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-04).*
+- [x] **PO-05 Splash modifiers (AM):** splash Potion of Knockback Resistance + redstone in a brewing stand -> long
+  splash version (failed before the fix). *2026-12-04 scratch server PASSED (r1204, SQ-W2D-04).*
+- [x] **PO-06 Poison resistance re-base:** Potion of Poison II + centipede leg -> Poison Resistance; AM's poison bottle
+  route still works. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-04).*
+- [x] **PO-07 Haste:** awkward + golden coffee beans -> Haste, in the brewing stand and in the Create mixer. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-04).*
 - [ ] **PO-08 Automatic Brewing has pack potions:** JEI Automatic Brewing page shows awkward + iron block ->
   Resistance. A heated basin with 1000 mB awkward potion + an iron block under a Mechanical Mixer brews it.
 - [ ] **PO-09 No duplicate AM recipes:** JEI Automatic Brewing for long lava vision -> exactly one recipe per bottle type.
-- [ ] **PO-10 Dragon's breath item gone from Create:** JEI shows no Automatic Brewing recipe with a dragon's breath item.
+- [x] **PO-10 Dragon's breath item gone from Create:** JEI shows no Automatic Brewing recipe with a dragon's breath item. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-08).*
 - [ ] **PO-11 Dragon's breath fluid, Create:** heated basin, 1000 mB splash Swiftness + 250 mB dragon's breath fluid,
   mixer -> 1000 mB lingering Swiftness. Unheated -> nothing. JEI Automatic Brewing lists the recipe.
 - [ ] **PO-12 IE Mixer regular:** IE Mixer with 1500 mB awkward `create:potion` + iron block -> 1500 mB Resistance
@@ -277,11 +295,11 @@ Creative for setup, survival-like for the machines. Use JEI (R / U) and F3+H.
 - [ ] **PO-15 IE Mixer thick base:** 1500 mB thick + golden apple -> Health Boost (blocked before `PotionHelperMixin`).
 - [ ] **PO-16 IE Mixer lava vision:** 1500 mB lava + bone serpent tooth -> Lava Vision. Create mixer: 1000 mB lava +
   tooth, heated -> Lava Vision.
-- [ ] **PO-17 Lingerification:** IE Refinery, 1500 mB regular Resistance + 250 mB dragon's breath fluid -> 1500 mB
+- [ ] **PO-17 Lingerification:** IE Refinery, 1000 mB regular Resistance + 250 mB dragon's breath fluid -> 1000 mB
   lingering Resistance; same from splash.
-- [ ] **PO-18 IE Bottling:** Bottling Machine, `create:potion` Resistance + glass bottles -> Potions of Resistance
+- [x] **PO-18 IE Bottling:** Bottling Machine, `create:potion` Resistance + glass bottles -> Potions of Resistance
   (250 mB each). Splash and lingering fluids give splash and lingering bottles. IE's own `immersiveengineering:potion`
-  bottling recipes are gone from JEI.
+  bottling recipes are gone from JEI. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-08).*
 - [ ] **PO-19 JEI pages:** JEI shows "Automated Potion Mixing" with the IE Mixer as catalyst and "Lingerification" with
   the Refinery; IE's own Mixer and Refinery pages have no potion recipes.
 - [ ] **PO-20 JEI fluid tooltips:** hover the fluid slots on Automated Potion Mixing, Lingerification and the Bottling
@@ -292,10 +310,12 @@ Creative for setup, survival-like for the machines. Use JEI (R / U) and F3+H.
   bottles; the bundle is used up.
 - [ ] **PO-23 Bundle JEI:** the Spout page has no recipe that fills a potion bundle; the Item Drain page shows 750 mB
   for a full bundle.
-- [ ] **PO-24 Strong Magic Resistance:** thick + amethyst shard -> Magic Resistance; + glowstone -> Magic Resistance II.
-- [ ] **PO-25 Luck:** awkward + four-leaf clover -> Potion of Luck; + redstone -> long Luck.
-- [ ] **PO-26 Speed III:** Swiftness II + gazelle horn -> Speed III (AM), on the brewing stand and in the Create mixer.
+- [x] **PO-24 Strong Magic Resistance:** thick + amethyst shard -> Magic Resistance; + glowstone -> Magic Resistance II. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-08).*
+- [x] **PO-25 Luck:** awkward + four-leaf clover -> Potion of Luck; + redstone -> long Luck. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-08).*
+- [x] **PO-26 Speed III:** Swiftness II + gazelle horn -> Speed III (AM), on the brewing stand and in the Create mixer. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-08).*
 - [ ] **PO-27 Burrowing:** awkward + truffle -> Burrowing, + redstone -> long, + glowstone -> Burrowing II, on the brewing stand, in the Create mixer and the IE Mixer; JEED shows the Burrowing and Weak Stomach descriptions (= FGD-18, FGD-37).
+- [ ] **PO-32 Lingerification rate:** IE Refinery, 1000 mB splash Resistance + 250 mB dragon's breath -> 1000 mB lingering
+  Resistance, as the Create mixer and the IE Mixer.
 
 ## 8. History
 

@@ -36,20 +36,5 @@ if (global.CD) global.CD.genPut('placeable', 'largemeals', {
   "roasted_mutton_rack",
   "sweet_berry_custard",
   "tomato_egg_soup"
- ],
- "placeable_on_coaster": [
-  "cod_deluxe",
-  "hearty_lunch",
-  "lm_chicken_curry",
-  "mushroom_pot_pie",
-  "omurice",
-  "pasta_with_mushroom_sauce",
-  "potato_soup",
-  "pufferfish_broth",
-  "red_soup",
-  "rice_pudding",
-  "roasted_mutton_rack",
-  "sweet_berry_custard",
-  "tomato_egg_soup"
  ]
 })

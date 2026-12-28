@@ -125,7 +125,7 @@
 		// Brewin' dishes: Creative Delight brewinandchewin/recipes.js
 		expectIds(server, ['creativedelight:createmixing/vegetable_omelet_egg_solution',
 			'creativedelight:createsequencedassembly/quiche_egg_solution_sequenced_assembly'])
-		expectIds(server, [C + 'createmixing/frosting', C + 'createcompacting/frosting', C + 'createfilling/cake_frosting_spout',
+		expectIds(server, [C + 'createmixing/frosting', C + 'createcompacting/frosting', C + 'createmixing/cake_frosting',
 			C + 'shapeless/frosting_manual_only'])
 		// berry matcha latte (RC-73)
 		expectGone(server, ['delightful:food/berry_matcha_latte_from_matcha_latte_neapolitan'])

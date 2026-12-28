@@ -2,7 +2,8 @@
 // requires: hearthandharvest
 // Tags of the Hearth and Harvest block machines ported into the Creative Delight member hearthandharvest
 // (hearth_and_harvest.md 3.1, 3.2). Bottle Crate membership: 1.4.1's short bottles mapped to pack ids (ominous bottle and
-// its own cooking oil / syrup out, Rustic's in) plus every glass-bottle drink in kubejs/exported/food/drinks.json.
+// its own cooking oil / syrup out, Rustic's in) plus every drink that leaves a glass bottle, by food family
+// (mod-additions #61). Wines, beers and spirits are left out: they go on racks (J49).
 // The tall-wine entries are dropped (D10): Vinery's racks hold wines. Flat rendering for whatever has no 3D display model.
 ServerEvents.tags('item', e => {
 	if (!global.CD || !global.CD.on('hearthandharvest')) return
@@ -16,7 +17,17 @@ ServerEvents.tags('item', e => {
 		i.melon_juice, i.strong_melon_juice, i.hot_cocoa, i.strong_hot_cocoa, i.gamblers_tea, i.long_gamblers_tea,
 		i.strong_gamblers_tea, i.cherry_cream_soda, i.passion_aloe_nectar, i.pickerelweed_juice
 	])
-	t.add(e, i.t_hh_crateable, [i.minecraft_egg, i.turtle_egg])
+	// G5 begin: NO_BOTTLE only filters ids, SAUCES is filtered by mod
+	// Drinks in a can, a jar, a shell or a cloud, not a glass bottle
+	var NO_BOTTLE = [i.oculemonade, i.reef_cola, i.soda, i.honey_jar, i.nut_milk_jar, i.nautilus_juice, i.cloud_latte]
+	t.add(e, i.t_hh_bottles, global.CD.familyFoods(['drink']).filter(id => NO_BOTTLE.indexOf(id) < 0))
+	// Bottled sauces, spreads and oil
+	var SAUCES = [i.fish_oil, i.nut_butter_bottle, i.fermented_garlic_honey, i.apple_sauce_bottle, i.nut_mash_bottle, i.relish_bottle,
+		i.pepper_jam_bottle, i.glow_berry_jam_bottle, i.sweet_berry_jam_bottle].filter(id => typeof id === 'string' && Platform.isLoaded(id.split(':')[0]))
+	t.add(e, i.t_hh_bottles, SAUCES)
+	// G5 end
+	// Any egg: duck, goose, emu, crocodile, terrapin and parrot eggs too
+	t.add(e, i.t_hh_crateable, [i.minecraft_egg, i.turtle_egg, i.eggs])
 })
 
 ServerEvents.tags('block', e => {

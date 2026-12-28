@@ -1,6 +1,6 @@
 # Brief: ports / veggiesport
 
-Written 2026-10-24 from [todo/TODO.md](../todo/TODO.md) `# ports`, Sub `veggiesport`. Only row 2 gained scratchpad
+Written 2026-10-24 from [todo/TODO.md](../todo/todo.csv) `# ports`, Sub `veggiesport`. Only row 2 gained scratchpad
 2026-10-24 scope here (folded text); the other rows have no brief yet. Layout per [README.md](README.md). Feature
 writeup: [veggies_delight.md](../veggies_delight.md) (5.1 marked merges). The port is the in-tree mod
 `development/backportedVeggies` (mod id `veggiesdelight`); merges go through `global.itemMerges`

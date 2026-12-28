@@ -9,7 +9,7 @@ ItemEvents.tooltip(e => {
 	var T = global.tooltips
 	if (!T) { console.error('[creativedelight] global.tooltips missing: the pack\'s client_scripts/tooltips.js did not run'); return }
 	T.addTooltips(e,
-		[i.raw_mutton_rack, ['Obtained by killing a Sheep with a Knife', T.col.uncm]],
-		[i.cooked_mutton_rack, ['Obtained by killing a burning Sheep with a Knife', T.col.uncm]]
+		[i.raw_mutton_rack, ['Dropped when Sheep is killed with a knife', T.col.uncm]],
+		[i.cooked_mutton_rack, ['Dropped when burning Sheep is killed with a knife', T.col.uncm]]
 	)
 })

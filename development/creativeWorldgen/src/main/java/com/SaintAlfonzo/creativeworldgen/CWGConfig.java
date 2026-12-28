@@ -296,6 +296,10 @@ public final class CWGConfig {
 		public final LocateCfg locate;
 		public final DistantCfg distant;
 		public final FirstTickWaterCfg firstTickWater;
+		public final SnowDriftsCfg snowDrifts;
+		public final VisceralHeapCfg visceralHeap;
+		public final ForgeConfigSpec.BooleanValue sandDunes;
+		public final ForgeConfigSpec.IntValue waystoneDistance;
 
 		private Worldgen(ForgeConfigSpec.Builder b) {
 			b.comment(
@@ -318,6 +322,13 @@ public final class CWGConfig {
 			locate = new LocateCfg(b);
 			distant = new DistantCfg(b);
 			firstTickWater = new FirstTickWaterCfg(b);
+			snowDrifts = new SnowDriftsCfg(b);
+			visceralHeap = new VisceralHeapCfg(b);
+			sandDunes = b.comment("Low, wide sand dunes in deserts and badlands (4 to 16 sand layers; needs Immersive Weathering).")
+					.define("sandDunes", true);
+			waystoneDistance = b.comment("Least distance in blocks between two waystones that generate as part of a structure (villages, waystone",
+							"ruins); the later one is left out. Waystones' own value is 100. Lone waystones follow its frequency setting.")
+					.defineInRange("waystoneDistance", 250, 0, 10000);
 			b.pop(); // worldgen
 		}
 	}
@@ -348,6 +359,7 @@ public final class CWGConfig {
 		public final ForgeConfigSpec.BooleanValue templateBlockSwaps;
 		public final ForgeConfigSpec.BooleanValue spawnBoxes;
 		public final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> removeSpawners;
+		public final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> removeSpawnersIn;
 		public final ForgeConfigSpec.BooleanValue permafrostMerge;
 		public final ForgeConfigSpec.BooleanValue mulberrySapling;
 		public final ForgeConfigSpec.BooleanValue firstTickWater;
@@ -435,6 +447,9 @@ public final class CWGConfig {
 					"TemplateSpawnerFilter); the spawn boxes take their place. A template that loses one also loses its spawners with",
 					"no mob. Empty list: every spawner stays. Rejoin; new chunks only.")
 					.defineList("removeSpawners", java.util.List.of("minecraft:pillager"), o -> o instanceof String);
+			removeSpawnersIn = b.comment("Mods (namespaces) whose structure templates lose every mob spawner, whatever it spawns; the spawn boxes take",
+					"their place. Rejoin; new chunks only.")
+					.defineList("removeSpawnersIn", java.util.List.of("philipsruins"), o -> o instanceof String);
 			permafrostMerge = b.comment("Quark's frozen peaks cave style lays Immersive Weathering's permafrost on floors, ceilings and pillars",
 					"instead of Quark's own block (renamed Froststone; Creative Common QuarkPermafrostStyleMixin). Walls stay packed ice.",
 					"Off: Quark's block. New chunks only.")
@@ -789,7 +804,7 @@ public final class CWGConfig {
 			large = b.comment("[maxOverAir, maxMound] for large structures (a village, a fortified village, a mansion).")
 					.defineList("large", List.of(160, 64), o -> o instanceof Integer i && i >= -1);
 			huge = b.comment("[maxOverAir, maxMound] for huge structures.")
-					.defineList("huge", List.of(320, 128), o -> o instanceof Integer i && i >= -1);
+					.defineList("huge", List.of(240, 128), o -> o instanceof Integer i && i >= -1);
 			b.pop(); // sizes
 		}
 	}
@@ -1007,6 +1022,80 @@ public final class CWGConfig {
 					"each time the water spreads to a block. 0: no window (vanilla drops). Applies at once.")
 					.defineInRange("windowTicks", 600, 0, 72000);
 			b.pop(); // first_tick_water
+		}
+	}
+
+	/** Snow drifts ({@code worldgen/drift}, plan_cold_sweat.md 6.6, rows biomes #18 to #21). */
+	public static final class SnowDriftsCfg {
+		public final ForgeConfigSpec.BooleanValue enabled;
+		public final ForgeConfigSpec.BooleanValue debugGlass;
+		public final ForgeConfigSpec.IntValue snowfieldChunks;
+		public final ForgeConfigSpec.IntValue forestPatchChunks;
+		public final ForgeConfigSpec.IntValue forestBallChunks;
+		public final ForgeConfigSpec.IntValue mountainBallChunks;
+		public final ForgeConfigSpec.IntValue moundChunks;
+		public final ForgeConfigSpec.IntValue attempts;
+		public final ForgeConfigSpec.DoubleValue minFit;
+		public final ForgeConfigSpec.IntValue spawnSafeRadius;
+		public final ForgeConfigSpec.IntValue corpseOneIn;
+		public final ForgeConfigSpec.IntValue corpseStrayWeight;
+		public final ForgeConfigSpec.IntValue corpseFrostbittenWeight;
+		public final ForgeConfigSpec.IntValue corpseFrostbittenFrostWeight;
+		public final ForgeConfigSpec.DoubleValue corpseBootsChance;
+		public final ForgeConfigSpec.DoubleValue corpseChestplateChance;
+		public final ForgeConfigSpec.DoubleValue corpseIronShare;
+
+		private SnowDriftsCfg(ForgeConfigSpec.Builder b) {
+			b.comment(
+					"Snow drifts: deep patches of snow layers in snowy biomes (wide snowfields in open snow, small patches and",
+					"shallow buried balls in snowy forests, buried balls and mounds with a pocket in mountains and the ice",
+					"marsh). Biome groups are the biome tags creativeworldgen:snow_drifts/open, forest, mountain, marsh.",
+					"Rates are one in N chunks of that group. Only chunks generated afterwards change."
+			).push("snow_drifts");
+			enabled = b.comment("Generate snow drifts.").define("enabled", true);
+			debugGlass = b.comment("Debug only: every full 8-layer snow cell of a drift generates as glass instead, so shapes",
+					"can be seen from outside (size and rarity evaluation). Leave off for play.").define("debugGlass", false);
+			snowfieldChunks = b.comment("Open snow: one snowfield (16-32 wide, 4-16 layers, spots up to 24) per N chunks.")
+					.defineInRange("snowfieldChunks", 8, 1, 4096);
+			forestPatchChunks = b.comment("Snowy forests: one small patch (4-8 wide, 4-16 layers) per N chunks.")
+					.defineInRange("forestPatchChunks", 12, 1, 4096);
+			forestBallChunks = b.comment("Snowy forests: one shallow buried ball (6-9 wide, 32-48 layers, a deep trap) per N chunks.")
+					.defineInRange("forestBallChunks", 20, 1, 4096);
+			mountainBallChunks = b.comment("Mountains and the ice marsh: one buried ball (6-10 wide, 40-64 layers, a deep trap) per N chunks.")
+					.defineInRange("mountainBallChunks", 8, 1, 4096);
+			moundChunks = b.comment("Mountains: one small mound with a pocket (5-8 wide, 32-56 layers, 1-2 blocks above the",
+					"ground, a deep trap) per N chunks.").defineInRange("moundChunks", 20, 1, 4096);
+			attempts = b.comment("Spots tried per drift; the one the shape fits best wins.").defineInRange("attempts", 6, 1, 32);
+			minFit = b.comment("Lowest fit score (0 to 1) a spot needs: the share of the shape's columns at a usable height,",
+					"for traps mixed with how enclosed the rim is.").defineInRange("minFit", 0.6, 0.0, 1.0);
+			spawnSafeRadius = b.comment("No deep traps within this many blocks of the world spawn.")
+					.defineInRange("spawnSafeRadius", 128, 0, 100000);
+			corpseOneIn = b.comment("A frozen corpse lies at the bottom of one in N deep traps (needs the Corpse mod). 0: none.")
+					.defineInRange("corpseOneIn", 10, 0, 100000);
+			corpseStrayWeight = b.comment("Corpse looks, relative weights: a disrobed stray...")
+					.defineInRange("corpseStrayWeight", 1, 0, 1000);
+			corpseFrostbittenWeight = b.comment("...a Frostbitten without its frost layer (needs Frostbitten Backport)...")
+					.defineInRange("corpseFrostbittenWeight", 1, 0, 1000);
+			corpseFrostbittenFrostWeight = b.comment("...a Frostbitten with its frost layer (needs Frostbitten Backport).")
+					.defineInRange("corpseFrostbittenFrostWeight", 1, 0, 1000);
+			corpseBootsChance = b.comment("A stray corpse wears boots this often (frost on its legs while they are on).")
+					.defineInRange("corpseBootsChance", 0.5, 0.0, 1.0);
+			corpseChestplateChance = b.comment("A stray corpse wears a chestplate this often (frost on its upper arms while it is on).")
+					.defineInRange("corpseChestplateChance", 0.5, 0.0, 1.0);
+			corpseIronShare = b.comment("Share of a stray corpse's armor that is iron; the rest is leather.")
+					.defineInRange("corpseIronShare", 0.25, 0.0, 1.0);
+			b.pop(); // snow_drifts
+		}
+	}
+
+	public static final class VisceralHeapCfg {
+		public final ForgeConfigSpec.DoubleValue crackedBoneShare;
+
+		private VisceralHeapCfg(ForgeConfigSpec.Builder b) {
+			b.comment("The Visceral Heap (Nether). Only chunks generated afterwards change.").push("visceral_heap");
+			crackedBoneShare = b.comment("Share of the bone blocks in teeth and bone spines that are cracked bone (needs Philips Ruins).")
+					.defineInRange("crackedBoneShare", 0.35, 0.0, 1.0);
+			b.pop(); // visceral_heap
 		}
 	}
 

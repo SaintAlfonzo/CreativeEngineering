@@ -1,0 +1,92 @@
+[
+ {
+  "id": "SQ-SMK-44",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 13,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-45",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 13,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-46",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 13,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-47",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 13,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-29",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 9,
+  "state": "stale",
+  "why": "source changed: development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/visceralheap/HeapHiddenItems.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-30",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 9,
+  "state": "stale",
+  "why": "source changed: development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/visceralheap/HeapHiddenItems.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-31",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 9,
+  "state": "stale",
+  "why": "source changed: development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/visceralheap/HeapHiddenItems.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-32",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 9,
+  "state": "stale",
+  "why": "source changed: development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/visceralheap/HeapHiddenItems.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-PROC-14",
+  "file": "tools/scratch_query/batches/r1201d/rows/PROC.qb",
+  "section": 3,
+  "state": "failed",
+  "why": "HARNESS in r1126q2a (2026-11-27)",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ }
+]

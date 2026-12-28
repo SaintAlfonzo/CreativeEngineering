@@ -7,6 +7,7 @@ path. `--apply` rewrites.
 	python3 tools/us_spelling.py                  # dry run, doc and lang scope
 	python3 tools/us_spelling.py --apply
 	python3 tools/us_spelling.py --scope code     # comments and strings in code (plan phase P5), same word list
+	python3 tools/us_spelling.py --scope lang     # own en_us.json files only (the install gate's spelling_lang)
 	python3 tools/us_spelling.py --lint           # remaining hits only (for design_rules_audit.py)
 	python3 tools/us_spelling.py FILE ...         # only these files
 
@@ -28,7 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MEMORY = Path.home() / '.claude/projects' / re.sub(r'[^A-Za-z0-9]', '-', str(ROOT)) / 'memory'
 SKIP = re.compile(r'(^|/)(exported|logs|jar_archive|build|deploy|loot_catalog)/|_upstream/|moved_code_backup/|'
 				  r'kubejs/assets/creativecommon/changelog/(?!unreleased\.md)')
-GENERATED = {'feature_writeup/todo/TODO.md', 'feature_writeup/testing/scratch_queue.md', 'feature_writeup/README.md'}
+GENERATED = set()  # scratch_queue.md went with the queue (2026-12-01)
 # Own lang files: our jars' own namespaces and the pack's kubejs/assets overrides. Repack and port members keep
 # their upstream text (D20).
 OWN_LANG = re.compile(r'^(development/(creative[A-Za-z]+|solRaspberryPie)/src/main/resources/assets/[a-z]+/lang/en_us\.json|'
@@ -42,8 +43,8 @@ STEMS = {
 	'centre': 'center', 'metre': 'meter', 'litre': 'liter', 'theatre': 'theater', 'calibre': 'caliber',
 	'licence': 'license', 'defence': 'defense', 'offence': 'offense',
 	'catalogue': 'catalog', 'programme': 'program', 'analogue': 'analog',
-	'grey': 'gray', 'mould': 'mold', 'plough': 'plow', 'sceptre': 'scepter',
-	# not here: aluminium (Immersive Engineering's item names say Aluminium), fibre (an item physics family key)
+	'grey': 'gray', 'mould': 'mold', 'plough': 'plow', 'sceptre': 'scepter', 'fibre': 'fiber',
+	# not here: aluminium (Immersive Engineering's item names say Aluminium); fibre joined 2026-12-10 (item physics R39)
 }
 STEM_END = r'(s|ed|ing|ings|ful|ish|ist|ists|ite|ites|less|y|ness|able)?'
 # -ise verbs (explicit list: advertise, exercise, surprise, otherwise and the like never change)
@@ -86,6 +87,17 @@ def build():
 
 
 PATS = build()
+# Prefilter (process #18): every PATS hit contains one of these stems or words, matched with re.I. Masking only blanks
+# characters, so a hit in the masked text is a hit in the raw text: no stem in the raw text means nothing to change.
+# A substring test on lowered text is exact once the four non-ASCII characters re.I equates with ASCII letters are
+# folded first (found by testing every code point: dotted and dotless i, long s, Kelvin sign).
+STEM_KEYS = sorted(set(STEMS) | set(ISE) | set(DOUBLE_L))
+RE_I_FOLD = str.maketrans({'\u0130': 'i', '\u0131': 'i', '\u017f': 's', '\u212a': 'k'})
+
+
+def has_stem(text):
+	low = text.lower() if text.isascii() else text.translate(RE_I_FOLD).lower()
+	return any(k in low for k in STEM_KEYS)
 
 
 def case_like(src, dst):
@@ -114,6 +126,8 @@ def blank_spans(line):
 
 def convert(text, arrows=True, keep=()):
 	"""(new_text, [(old, new)]) for one line or one lang value; words in `keep` stay."""
+	if not has_stem(text) and not (arrows and '→' in text):
+		return text, []
 	masked = blank_spans(text)
 	for w in keep:
 		masked = re.sub(r'\b' + w + r'\w*', lambda m: ' ' * len(m.group(0)), masked, flags=re.I)
@@ -155,13 +169,18 @@ def git(*a):
 	return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True).stdout.split('\n')
 
 
+def lang_scope():
+	"""Own en_us.json files only: shipped player text, linted at install (check_all spelling_lang)."""
+	return [ROOT / f for f in git('ls-files', '*en_us.json') if f and OWN_LANG.match(f)]
+
+
 def doc_scope():
 	files = [f for f in git('ls-files', 'feature_writeup/*.md', '.claude/*.md', 'CLAUDE.md', 'mod_sides.md',
-							'feature_writeup/todo/rows/*.csv', 'feature_writeup/status/features.csv', 'feature_writeup/todo/layout.md',
-							'feature_writeup/testing/rows/*.qb', 'kubejs/assets/creativecommon/changelog/unreleased.md')
+							'feature_writeup/todo/todo.csv',
+							'kubejs/assets/creativecommon/changelog/unreleased.md')
 			 if f and not SKIP.search(f) and f not in GENERATED]
 	out = [ROOT / f for f in files if not generated_doc(ROOT / f)]
-	out += [ROOT / f for f in git('ls-files', '*en_us.json') if f and OWN_LANG.match(f)]
+	out += lang_scope()
 	if MEMORY.is_dir():
 		out += sorted(MEMORY.glob('*.md'))
 	return out
@@ -227,6 +246,10 @@ def code_scope():
 			and (not f.endswith('.java') or '/com/SaintAlfonzo/' in f)]
 
 
+SPAN_START = re.compile(r'[/#"\'`]')
+STR_STOP = {'"': re.compile(r'["\n\\]'), "'": re.compile(r"['\n\\]"), '`': re.compile(r'[`\\]')}
+
+
 def code_spans(path, text):
 	"""(start, end, kind) offsets of comments and string literals; kind is 'comment' or 'string'."""
 	spans = []
@@ -248,6 +271,11 @@ def code_spans(path, text):
 	c_like = path.suffix in ('.java', '.js', '.gradle', '.kts')
 	i, n = 0, len(text)
 	while i < n:
+		# every other character falls to `i += 1` below: jump to the next one a branch can take (process #18)
+		m = SPAN_START.search(text, i)
+		if not m:
+			break
+		i = m.start()
 		ch = text[i]
 		if c_like and text.startswith('//', i) and text[i - 1:i] != ':':
 			j = text.find('\n', i)
@@ -266,8 +294,16 @@ def code_spans(path, text):
 			i = j
 		elif ch in '"\'' or (ch == '`' and path.suffix == '.js'):
 			j = i + 1
-			while j < n and text[j] != ch and (text[j] != '\n' or ch == '`'):
-				j += 2 if text[j] == '\\' else 1
+			stop = STR_STOP[ch]
+			while j < n:   # ordinary characters step by 1: jump to the next quote, newline or backslash
+				k = stop.search(text, j)
+				if not k:
+					j = n
+					break
+				j = k.start()
+				if text[j] != '\\':
+					break
+				j += 2
 			spans.append((i, min(j + 1, n), 'string'))
 			i = j + 1
 		else:
@@ -280,11 +316,13 @@ def process_code(path, apply):
 	if not path.exists():
 		return []  # tracked but deleted in the working tree (a generator removed it)
 	text = path.read_text(encoding='utf-8')
+	if not has_stem(text) and '→' not in text:
+		return []   # convert() finds nothing in any span of this file (process #18)
 	edits, changes = [], []
 	keep_lines = {i for i, l in enumerate(text.split('\n'), 1) if 'spelling: keep' in l}
 	for a, b, kind in code_spans(path, text):
 		span = text[a:b]
-		if text.count('\n', 0, a) + 1 in keep_lines:
+		if keep_lines and text.count('\n', 0, a) + 1 in keep_lines:
 			continue
 		if kind == 'string':
 			body = span.strip('"\'`rbfRBF')
@@ -317,10 +355,10 @@ def main():
 	ap.add_argument('--apply', action='store_true')
 	ap.add_argument('--lint', action='store_true')
 	ap.add_argument('--report', default=str(Path(tempfile.gettempdir()) / 'us_spelling_report.txt'))
-	ap.add_argument('--scope', choices=['docs', 'code'], default='docs')
+	ap.add_argument('--scope', choices=['docs', 'code', 'lang'], default='docs')
 	ap.add_argument('files', nargs='*')
 	a = ap.parse_args()
-	paths = [Path(f).resolve() for f in a.files] or (doc_scope() if a.scope == 'docs' else code_scope())
+	paths = [Path(f).resolve() for f in a.files] or {'docs': doc_scope, 'code': code_scope, 'lang': lang_scope}[a.scope]()
 	rep, total, words = [], 0, {}
 	for p in paths:
 		c = (process_code if a.scope == 'code' else process)(p, a.apply and not a.lint)

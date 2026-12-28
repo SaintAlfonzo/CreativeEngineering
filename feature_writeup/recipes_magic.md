@@ -8,14 +8,6 @@ trades) in [archery.md](archery.md); the Flint and Terrasteel recipe in [nether_
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=e61861ff236a -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Planned 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `recipes/magic #1` | Planned | S P | Explorer's Compass |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Create Enchantment Industry: disenchanter, experience rotor and printer rebuilt around Create's experience block; Compressed Creativity memory essence mixing removed | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3) |
@@ -105,14 +97,14 @@ None.
 
 ## 7. In-game test suite
 
-- [ ] **RA-01 Disenchanter:** JEI -> sandpaper, item drain, 3 experience blocks; craft it.
-- [ ] **RA-02 Printer and rotor:** JEI each -> the recipes in 2.1.
-- [ ] **RA-03 Sculk:** unheated mixer, 2 sculk + 50 mB liquid XP -> 4 sculk.
-- [ ] **RA-04 Ender chest:** JEI ender chest -> Botania third eye; third eye -> ender pearl.
-- [ ] **RA-05 Ender Storage:** craft an ender pouch with hemp fabric and modded leather -> works, frequency set.
-- [ ] **RA-06 Cloud chest:** JEI cloud chest -> ender chest in the centre.
+- [x] **RA-01 Disenchanter:** JEI -> sandpaper, item drain, 3 experience blocks; craft it. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-01).*
+- [x] **RA-02 Printer and rotor:** JEI each -> the recipes in 2.1. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-01).*
+- [x] **RA-03 Sculk:** unheated mixer, 2 sculk + 50 mB liquid XP -> 4 sculk. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-01).*
+- [x] **RA-04 Ender chest:** JEI ender chest -> Botania third eye; third eye -> ender pearl. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-01).*
+- [ ] **RA-05 Ender Storage:** craft an ender pouch with hemp fabric and modded leather -> works, frequency set. *2026-12-04 scratch server (r1204, SQ-W3D-01): the recipe, tag, data or server half only passed; the rest needs the game.*
+- [x] **RA-06 Cloud chest:** JEI cloud chest -> ender chest in the centre. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-01).*
 - [ ] **RA-07 Explorer's Compass (F1):** JEI -> note any recipe.
-- [ ] **RA-08 Nature's Compass:** JEI -> terrasteel ingot.
+- [x] **RA-08 Nature's Compass:** JEI -> terrasteel ingot. *2026-12-04 scratch server PASSED (r1204, SQ-W3D-01).*
 
 ## 8. History
 

@@ -6,16 +6,6 @@ Where every pack-owned texture came from, the texture rule, and the textures tha
 
 ## 0. At a glance (2026-11-13)
 
-<!-- generated:status_index begin open_work sha1=6570adee0e96 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 3), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `textures/tools #2` | Planned | C | Swap the AI echo tool textures |
-| `textures/tools #3` | Planned | C | Redo the AI-transformed textures with the owner's tools |
-| `textures/tools #4` | Planned | none | Owner confirms the textures with no provenance evidence |
-<!-- generated:status_index end open_work -->
-
 **Tool.** The owner's texture tools (palette swap, combine, painter, editor, scale) are documented in [texture_tools.md](texture_tools.md). With dev mode on, a Run offers a provenance row for `texture_sources/sources.csv` (source, tool, use) and reminds to rerun `python3 tools/texture_provenance.py --write`; the row is appended only on confirm.
 
 2743 PNGs under `development/**/textures` and `kubejs/assets/**/textures` (build output skipped).
@@ -57,8 +47,34 @@ were preview and contact sheets only.
   Test: `tools/test_palette_swap.sh` (in `check_all.py`).
 - Not allowed: AI-drawn pixels, AI-chosen palettes or ramps, and one-off AI scripts that transform pixels themselves
   (hue shifts, brightness maps, greyscale splits) instead of going through the tools above.
-- Every texture that is not a plain upstream copy gets a row in `sources.csv` in the same session: source file(s) and
-  jar, tool, and what it is used for. Rerun `python3 tools/texture_provenance.py --write` after adding or changing textures.
+- Every new or altered texture the pack or its mods use or distribute (human-made, copied or derived) gets a row in
+  `sources.csv` in the same session: source file(s) and jar, tool and its arguments, and what it is used for. Rerun
+  `python3 tools/texture_provenance.py --write` after adding or changing textures.
+- Recipe in the file (owner, 2026-12-26): a texture is approved when its `sources.csv` row has status `ok`, and written
+  up when that row names its source and tool. `texture_provenance.py --write` then stores both in the PNG's `recipe`
+  metadata (pixels unchanged); any repo PNG named in `source` that has a recipe is nested, so steps chain. It covers rows
+  added or changed after commit b34a3e607; older textures are the backfill row under Texture Tooling. By hand:
+  `python3 textureswapper/recipe_tex.py show|set|sync`. Machine paths and email addresses are refused. An image editor
+  may drop the field; the next `--write` restores it from the row.
+- Enforced since 2026-12-01: `texture_provenance.py --commits` (check_all `texture_rows`, git only) FAILs when a texture
+  under `development/` or `kubejs/assets/` added or changed after commit 819129056 has no row. Older textures: pixel
+  copies are covered by the ledger's match; the rest were backfilled (240 rows, notes "backfill 2026-12-01", source by
+  pixel test plus a name or shared-pixel rule, tool not recorded); the 93 whose source was not found are listed for the
+  owner in [source_unknown.csv](texture_sources/source_unknown.csv), kept as they are. `--backlog` lists any left.
+- Copper rule (owner, 2026-12-09): a copper oxidation palette swap leaves non-copper colors out on both sides, via
+  `palette_swap.py --copper`. Source pixels that are not copper (grays, black, indicator lights) stay as they are, while
+  pale cream highlights count as copper (owner, 2026-12-09); a part the owner leaves out by position is pasted back
+  from the source with `combine_tex.py --rect`; palette pixels that are not copper (steel grays, black, a valve handle, marker pixels) are not sampled. The
+  two selections are `COPPER_SOURCE_KEEP` and `COPPER_PALETTE` in `texturetools/core/palette.py`. `texture_rows` FAILs
+  a `sources.csv` row under `creativeoxidation/` or a stage folder (`exposed/`, `weathered/`, `oxidized/`) whose tool
+  runs `palette_swap` without `--copper`. Not covered (2026-12-18, `texture-tooling #8`): a one-color edit (inline
+  `colors:` with `--keep-source`, no palette sampled, as the pipe interior rows of R60) and a swap whose source art is not
+  copper (vanilla's iron cauldron, R82/R89), which `--copper` would leave unchanged. Applied backwards: the five Creative Oxidation swap rows (15 textures) were
+  rebuilt on 2026-12-09 (TODO `mod-integration #141`).
+- Shape rule for art fitted to another layout: the output has exactly the target layout's shape (alpha). Build on
+  the palette-swapped target sheet and paste the other art only where it has the same part, cut with
+  `combine_tex.py --rect` and moved with `--offset`; never use the other art as the base, since `combine_tex.py`
+  pastes and never erases.
 
 ## 2. Statuses and what to do
 
@@ -153,7 +169,48 @@ Every owned-tool texture's source, tool and use is in `sources.csv` (families) a
 | Glowing Calamari items (CD) | Rustic calamari, slice, roll; glow ink sac palette; rice layer combined back | `palette_swap.py` (art notice) | Glowing Calamari, Slice, Roll |
 | Cardboard Box and Package items | owner's drafts | by hand | Wares items |
 
+## 7.1 Sprites made while the game loads (`RCL-`, built 2026-12-17)
+
+Rows `metal-and-materials #3`, `#4`, `structure-contents #7` (R33, R92, R98, D106, D125, D126, D127). The sources of these recolors may not
+be shared (Updated Engineering: no license file, Abnormals License; Philips Ruins and Create Deco: All Rights Reserved), so nothing of them is
+in our jars or on disk. Creative Common `recolor/RecolorPack` (modeled on `Create6Looks`, a `MemoryPackResources` pack above the
+player's resource packs through `BuiltInPacks.addOnTop`) reads the shape from the player's own installed file, applies the owner's
+palette with `recolor/PaletteSwap` (the rank mode of `textureswapper/palette_swap.py`, with `--drop-darkest` and `--preserve`) in memory
+and serves the result. Client only. A missing file: the sprite keeps its own look and the log has one line. `tools/test_recolor_pack.sh`
+runs the Python tool and the Java code on the same files and compares every pixel.
+
+| Sprite | Shape from | Palette | Overrides |
+|---|---|---|---|
+| red electrum ingot | Updated Engineering electrum ingot | ProjectRed red ingot | `projectred_core:item/red_ingot` |
+| silver ingot | Updated Engineering silver ingot | 9 listed colors, the darkest 2 dropped | `immersiveengineering:item/metal_ingot_silver` |
+| nickel ingot | Updated Engineering nickel ingot | 9 listed colors, the darkest 2 dropped | `immersiveengineering:item/metal_ingot_nickel` |
+| chiseled bone bricks | Philips Ruins chiseled bone bricks | fractured bone bricks, 25 percent of the original kept | `philipsruins:block/chiseled_bone_bricks` |
+| 14 rose gold decor sprites | the player's Create Deco 1.3.3 gold sprites (sheet metal, catwalks, bars, hull, ladder, support, chain link, cage lamp) | `mca:rose_gold_block` | new ids under `creativeengineering:block/palettes` |
+
+- The pack must lie above the player's resource packs because Updated Engineering is an enabled pack with the same ingot paths. The ingots
+  keep the recolored look even when the player turns Updated Engineering off in the pack screen, as long as its file is in the
+  resource pack folder (D125). Without the file the ingots keep their own look; no fallback shape.
+- **Updated Engineering is All Rights Reserved** (R103, 2026-12-17): every swap that starts from it is to be replaced, 51 baked sprites
+  listed in `sources.csv` plus these three ingots (`texture-tooling #9`). The Philips Ruins source stays on the D106 default until ruled.
+  The load-time work is to be benchmarked (`performance-and-server #51`).
+- No wither version of the chiseled bricks exists; Architect's Palette has its own withered bricks and skull block, unchanged.
+- Rose gold decor blocks: 15 blocks `creativeengineering:rose_gold_*` (sheet metal with slab, vertical slab and stairs, bars, mesh fence,
+  hull, catwalk, catwalk stairs, ladder, support, cage lamp in four colors), registered only with Create Deco and, per R108/D127, only
+  with MCA Reborn loaded; built from Create Deco's public block classes, blockstates and models rewritten from the jar (no copied json),
+  loot, tags, `global.NCH` recipes from `vintageimprovements:rose_gold_sheet` and `mca:rose_gold_ingot`, dict keys, lang. No coin stack (D107)
+  and no panel bars (D126).
+
+Tests:
+
+- [x] **RCL-01 Rose gold decor registry:** list the blocks -> 15 blocks; ten drop themselves; 15 have a recipe. *2026-12-17 scratch server PASSED (r1221a, SQ-RCL-01).*
+- [ ] **RCL-02 Ingots and skull:** red electrum, silver and nickel ingots beside iron, gold and steel (hand bar and tooltips), and a wall of chiseled, fractured and plain bone bricks -> the three ingots have the Updated Engineering shape in red, pale blue gray and brown gray; the skull is faint against the bricks. Owner look CQ-RCL-01 ([user_checks.md](testing/user_checks.md)).
+- [ ] **RCL-03 Rose gold decor look:** every rose gold block in front of its gold twin, a 4 x 4 wall of sheet metal, four lamps -> no purple and black, the same shapes as gold in the rose gold color, the wall joins into one sheet. Owner look CQ-RCL-02.
+- [ ] **RCL-04 Without the files:** remove the Updated Engineering and Create Deco files, start the client -> the old ingot art, no rose gold decor sprites, one log line each, no crash. Not run.
+
 ## 8. History
 
+- 2026-12-01: rows required for every new or altered texture, commit check, backlog backfill and the unknown-source
+  list (process slim-down session 4, [report](todo/slimdown_report_4.md)).
 - 2026-11-13: texture rule set by the owner; `tools/texture_provenance.py`, ledger, sources table, sheets. Owner
   flagged the echo tools and the calamari crate: echo tools swap, glowing crate redo, plain crate is upstream.
+- 2026-12-17: 7.1 written: sprites recolored while the game loads (ingots, chiseled bone bricks, rose gold decor); R103 ruled Updated Engineering art may not be used (`texture-tooling #9`).

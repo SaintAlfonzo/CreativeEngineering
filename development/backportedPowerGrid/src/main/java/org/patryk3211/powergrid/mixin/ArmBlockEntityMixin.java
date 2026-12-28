@@ -43,6 +43,9 @@ public abstract class ArmBlockEntityMixin {
             shift = At.Shift.AFTER,
             target = "Lcom/simibubi/create/content/kinetics/mechanicalArm/ArmBlockEntity;tickMovementProgress()Z"))
     private void powerGrid$tickLockCircuitOnBelt(CallbackInfo ci) {
+        // Creative Engineering: arms tick on the client too, where a server without Power Grid leaves no entry
+        if(!ModdedItems.INCOMPLETE_CIRCUIT.isPresent())
+            return;
         for(var point : outputs) {
             var beltBE = BeltHelper.getSegmentBE(point.getLevel(), point.getPos());
             if (beltBE == null)

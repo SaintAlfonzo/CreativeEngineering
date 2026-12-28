@@ -55,21 +55,20 @@ global.CD = {
 	// Generated data (creative_delight.md 28.2, framework #7): a generator writes one script per member,
 	// <member>/<name>.js headed `// requires: <member>`, that calls genPut(name, member, data). Startup parts
 	// (can_types) are put once at startup, server parts (food_types, placeable, mortar_catalog) on every load.
+	// Keys are 'name/member' in this one table: a table per name would be made by the first server load and keep it
+	// in memory (agent_notes/reload-memory-kept-by-startup-closures.md).
 	_gen: {},
 
 	genPut(name, member, data) {
-		var g = global.CD._gen
-		if (!g[name]) g[name] = {}
-		g[name][member] = data
+		global.CD._gen[name + '/' + member] = data
 	},
 
 	// Every member's part merged in member order: arrays are joined, objects merged one level down (an array
 	// under a key is joined too), so { types: { 'raw/fruit': [...] } } parts become one map of joined lists.
 	genMerge(name) {
-		var g = global.CD._gen[name] || {}
 		var out = {}
-		Object.keys(g).sort().forEach(member => {
-			var part = g[member]
+		global.CD.genMembers(name).forEach(member => {
+			var part = global.CD._gen[name + '/' + member]
 			Object.keys(part).forEach(field => {
 				var v = part[field]
 				if (Array.isArray(v)) { out[field] = (out[field] || []).concat(v); return }
@@ -85,7 +84,7 @@ global.CD = {
 	},
 
 	genMembers(name) {
-		return Object.keys(global.CD._gen[name] || {}).sort()
+		return Object.keys(global.CD._gen).filter(k => k.indexOf(name + '/') === 0).map(k => k.substring(name.length + 1)).sort()
 	},
 }
 

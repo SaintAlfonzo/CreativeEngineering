@@ -4,6 +4,7 @@ import com.SaintAlfonzo.creativeworldgen.CWGConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -36,7 +37,8 @@ import java.util.function.Predicate;
  *
  * A geode that stays and still reaches the sea floor is patched after it places (floorPatch, TODO structures/terrain
  * #6). SWAP: its outer and middle layer from the old floor up become the floor block that column had before, so it
- * stays a mound of sea floor with the opening into its crystals. CUT: its blocks above the old floor become water and
+ * stays a mound of sea floor with the opening into its crystals (stone where the mound hangs over water, so sand and
+ * gravel don't fall). CUT: its blocks above the old floor become water and
  * the rim left on the surface becomes the floor block. The untouched geodes are left as they are.
  */
 public final class OceanGeodes {
@@ -80,8 +82,8 @@ public final class OceanGeodes {
 	// ── floorPatch ───────────────────────────────────────────────────────────
 
 	/**
-	 * The floor before the geode: per column of its box (x-major) the top solid y and its block (null: no floor in the
-	 * box), and whether the shell is swapped (SWAP) or cut (CUT).
+	 * The floor before the geode: per column of its box (x-major) the top solid y, which may lie below the box, and its
+	 * block (null: the floor is above the box), and whether the shell is swapped (SWAP) or cut (CUT).
 	 */
 	record Floor(int minX, int minZ, int sizeX, int sizeZ, int minY, int maxY, int[] floorY, BlockState[] floor, Set<Block> shell, Set<Block> inner,
 			boolean swap) {}
@@ -111,7 +113,7 @@ public final class OceanGeodes {
 				int x = origin.getX() + min + dx, z = origin.getZ() + min + dz;
 				int y = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 1;
 				floorY[dx * size + dz] = y;
-				if (y < minY || y > maxY) continue;
+				if (y > maxY) continue;   // buried; a floor below the box (a cliff under the geode) is noted, the shell hangs in the water there
 				floor[dx * size + dz] = level.getBlockState(new BlockPos(x, y, z));
 				any = true;
 			}
@@ -173,7 +175,7 @@ public final class OceanGeodes {
 	 * One column, from the box top down. Above the old floor, CUT turns the geode's blocks into water (air over the sea
 	 * level) and SWAP turns its shell blocks into the floor block and stops at its inner layer (the opening); air under
 	 * water becomes water (an opened cavity) all the way down; at or under the old floor the first shell block becomes
-	 * the floor block. Stops at the first other block (natural ground, or the inner layer). Returns the blocks changed.
+	 * the floor block. A swapped falling block with water or air under it is stone (deepslate under y 0). Stops at the first other block (natural ground, or the inner layer). Returns the blocks changed.
 	 */
 	static int patchColumn(Blocks3 world, int x, int z, int top, int bottom, int oldFloor, BlockState floor, int seaLevel, Set<Block> shell, Set<Block> inner,
 			boolean swap) {
@@ -189,7 +191,7 @@ public final class OceanGeodes {
 			if (y > oldFloor) {
 				if (!isShell && !inner.contains(s.getBlock())) return changed;   // something on the floor that isn't the geode
 				if (swap && !isShell) return changed;   // the opening into the crystals
-				world.set(x, y, z, swap ? floor : (y < seaLevel ? Blocks.WATER : Blocks.AIR).defaultBlockState());
+				world.set(x, y, z, swap ? held(world, x, y, z, floor) : (y < seaLevel ? Blocks.WATER : Blocks.AIR).defaultBlockState());
 				changed++;
 				continue;
 			}
@@ -197,6 +199,12 @@ public final class OceanGeodes {
 			return changed;
 		}
 		return changed;
+	}
+
+	/** The floor block, or rock when it would fall: a sand or gravel mound over a drop needs something to rest on. */
+	private static BlockState held(Blocks3 world, int x, int y, int z, BlockState floor) {
+		if (!(floor.getBlock() instanceof FallingBlock) || !FallingBlock.isFree(world.get(x, y - 1, z))) return floor;
+		return (y < 0 ? Blocks.DEEPSLATE : Blocks.STONE).defaultBlockState();
 	}
 
 	private static boolean isWater(BlockState s) { return s.getFluidState().getType().isSame(net.minecraft.world.level.material.Fluids.WATER); }

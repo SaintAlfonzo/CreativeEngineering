@@ -3,20 +3,21 @@ package earth.terrarium.tempad.forge;
 
 import earth.terrarium.tempad.Tempad;
 import earth.terrarium.tempad.shared.DonorJars;
+import earth.terrarium.tempad.shared.DonorJars.Fetch;
 import earth.terrarium.tempad.shared.DonorJars.Jar;
 
 import java.util.Map;
 
 /**
  * The unmodified Tempad 3.0.4 jar (feature_writeup/immersive_portals.md 2.1.1, TP-D1). It sits in
- * {@code <game dir>/tempad_upstream/}, never in {@code mods/}: it is a NeoForge jar with this mod's id. Pinned by sha1,
+ * {@code <game dir>/upstream/}, never in {@code mods/}: it is a NeoForge jar with this mod's id. Pinned by sha1,
  * so the translation only ever sees one known input. Its art is All Rights Reserved and is never copied into our jar;
  * its data files are MIT.
  */
 public final class UpstreamJars {
-    public static final String FOLDER = "tempad_upstream";
+    public static final String FOLDER = "upstream";
 
-    public static final Jar TEMPAD_304 = new Jar("tempad-1.21.1-3.0.4-all.jar", "7a4d6837c6f7a4c9a8f4e7054952df25c148033e", "https://cdn.modrinth.com/data/gKNwt7xu/versions/T26aJH7E/tempad-1.21.1-3.0.4-all.jar (Modrinth, Tempad 3.0.4 for NeoForge 1.21.1)");
+    public static final Jar TEMPAD_304 = new Jar("tempad-1.21.1-3.0.4-all.jar", "7a4d6837c6f7a4c9a8f4e7054952df25c148033e", Fetch.DIRECT, "https://cdn.modrinth.com/data/gKNwt7xu/versions/T26aJH7E/tempad-1.21.1-3.0.4-all.jar", "Modrinth, Tempad 3.0.4 for NeoForge 1.21.1");
 
     /** Olympus (MIT, Terrarium), the UI library upstream nests in its jar; its GUI art and lang are used by the screens. */
     public static final String OLYMPUS_NESTED = "META-INF/jarjar/olympus-neoforge-1.21-1.0.18.jar";

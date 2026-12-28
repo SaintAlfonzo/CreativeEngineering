@@ -1,6 +1,7 @@
 # Run r1101 client worldgen tour in QA_W2 (copy of r11w2, seed 8675309): spectator views of logged positions.
 pace 2
 ## CQ-WGLOOK-W2 | worldgen looks in the W2 world
+@family client/world/worldgen
 sleep 100
 > gamemode spectator
 > time set noon

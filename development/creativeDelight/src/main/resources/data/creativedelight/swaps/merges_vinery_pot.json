@@ -1,0 +1,12 @@
+{
+  "_comment": "Item merge list (swap lists 'merges', SwapLists.java; feature_writeup/item_merges.md 6): Vinery's Grapevine Pot is out of the pack and purged onto Hearth and Harvest's Stomping Basin, the same kind of block: jump in it to press grapes into the same juice bottles, faster in heavy armor (alcohol/vineryport #29). The pot's item and block stay registered: every stack in the world follows the survivor, a placed pot loads, works, and gives its grapes back when broken. Its craft is removed in kubejs/data/creativedelight/kubejs/hearthandharvest/vinery_stomping.js. Never prune.",
+  "requires": [
+    "vinery",
+    "hearthandharvest"
+  ],
+  "merges": {
+    "hearthandharvest:stomping_basin": [
+      "vinery:grapevine_pot"
+    ]
+  }
+}
