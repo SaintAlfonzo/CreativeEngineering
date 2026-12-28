@@ -7,8 +7,9 @@ Findings behind the ruling: [wood_types.md](../../investigations_1.4.0/wood_type
 
 **Runner, 2026-12-27: this overrides the text below.** The four driftwood Lightman's items stay (B78: "the entire set stays"), so the
 cut list has 469 ids (407 blocks) and D1 covers only twisted and cherry. Lists that point at `everycomp:lc/*driftwood*` still get the
-oak target (D4). D2 to D5 are taken as written. The test world of section 6 is built later with the jars that
-`installToMods` keeps in `jar_archive/displaced/`, so 3c does not wait for it.
+oak target (D4). D2 to D5 are taken as written. The test world of section 6 is built later with
+the pack's own jars from before 3c, saved in `jar_archive/pre_3c/` (local only; a jar replaced under the same name is not archived by
+`installToMods`), so 3c does not wait for it. Scripts of the same state: commit 0cdd02ed5.
 
 "Default, unconfirmed" marks a choice nobody has ruled on. Java paths are under
 `development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/` unless said otherwise.

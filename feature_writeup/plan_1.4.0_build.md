@@ -333,4 +333,6 @@ installed, disk cleared, and whether a changelog bullet was added.
 - 2026-12-27: 35 draft test rows for steps 1 and 2, with older rows to correct: [tests_draft](todo/build_1_4_0/tests_draft/README.md).
 - 2026-12-27: step 3b built: tip fields, chat tips, 130 pack tips, corrected tips and tooltips; held tips and tips that steps 4 and 6
   must change: [step3b_results.md](todo/build_1_4_0/step3b_results.md). Phantom limit is 2 hours of play (2 pack days), not 6 days.
+- Step 9 note: the before world of the wood test uses the jars in `jar_archive/pre_3c/` with the scripts of commit 0cdd02ed5; keep that
+  folder until the test has passed.
 - Deploy note: set `giveBooksOnFirstJoin = false` by hand in the live world's `serverconfig/solraspberrypie-server.toml`.
