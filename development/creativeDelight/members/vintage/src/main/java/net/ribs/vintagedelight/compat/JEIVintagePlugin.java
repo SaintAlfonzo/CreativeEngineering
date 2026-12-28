@@ -35,9 +35,8 @@ public class JEIVintagePlugin implements IModPlugin {
         registration.addIngredientInfo(new ItemStack(ModBlocks.SALT_BLOCK.get()), VanillaTypes.ITEM_STACK, Component.translatable("vintagedelight.jei.info.salt_block"));
         registration.addIngredientInfo(new ItemStack(ModBlocks.EVAPORATOR.get()), VanillaTypes.ITEM_STACK, Component.translatable("vintagedelight.jei.info.evaporator"));
         registration.addIngredientInfo(new ItemStack(ModItems.ORGANIC_MASH.get()), VanillaTypes.ITEM_STACK, Component.translatable("vintagedelight.jei.info.organic_compost"));
-        // Pack pages (jei/jei-coverage #15): salt layer growth, the Cheese Mold, jar stacking
+        // Pack pages (jei/jei-coverage #15): salt layer growth, jar stacking
         registration.addIngredientInfo(new ItemStack(ModBlocks.SALT_LAYER.get()), VanillaTypes.ITEM_STACK, Component.translatable("vintagedelight.jei.info.salt_layer"));
-        registration.addIngredientInfo(new ItemStack(ModBlocks.CHEESE_MOLD.get()), VanillaTypes.ITEM_STACK, Component.translatable("vintagedelight.jei.info.cheese_mold"));
         List<ItemStack> jars = ModBlocks.BLOCKS.getEntries().stream()
             .map(entry -> entry.get())
             .filter(block -> block instanceof MasonJarBlock)

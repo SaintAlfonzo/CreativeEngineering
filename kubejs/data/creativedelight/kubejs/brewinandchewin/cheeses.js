@@ -1,6 +1,7 @@
 // requires: creativedelight
 // requires: brewinandchewin
-// Red mushroom and warped cheese (dishes/ingredients #9), made as Brewin's Flaxen and Scarlet Cheese: the Keg ferments
+// Chalky Cheese (red_mushroom_cheese) and Cyan Cheese (warped_cheese) (dishes/ingredients #9), made as Brewin's Flaxen and
+// Scarlet Cheese, with the same sweetener slots (creativebrewing brewinandchewin/alcohol.js): the Keg ferments
 // 1000 mB of cow or goat milk, a honeycomb takes it out as an unripe wheel, which ripens when placed. Blocks and items:
 // food/cheese/CheeseRegistry.java. Keg times follow the other cheeses.
 ServerEvents.recipes(e => {
@@ -13,7 +14,7 @@ ServerEvents.recipes(e => {
 	global.CD.recipes(() => {
 		R.bncFermenting(Fluid.of(f.red_mushroom_cheese, 1000), [i.red_mushroom, i.red_mushroom, i.any_sweetener_brewing], f.t_animal_milk, e,
 			'red_mushroom_cheese_from_milk', { temperature: 4, category: 'meals' })
-		R.bncFermenting(Fluid.of(f.warped_cheese, 1000), [i.warped_fungus, i.nether_wart, i.any_sweetener_brewing], f.t_animal_milk, e,
+		R.bncFermenting(Fluid.of(f.warped_cheese, 1000), [i.warped_fungus, i.nether_wart, i.sugar], f.t_animal_milk, e,
 			'warped_cheese_from_milk', { temperature: 5, category: 'meals' })
 		;['red_mushroom_cheese', 'warped_cheese'].forEach(n => {
 			var wheel = i[n + '_wheel'], wedge = i[n + '_wedge']

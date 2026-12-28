@@ -159,10 +159,10 @@
   "config.waila.plugin_creativedelight.powdered_sugar_name": "Powdered Sugar Name",
   "config.waila.plugin_creativedelight.cookware_toggle": "Cookware: Punch to Toggle",
   "config.waila.plugin_creativedelight.shipping_bin": "Shipping Bin",
-  "block.creativedelight.unripe_red_mushroom_cheese_wheel": "Unripe Red Mushroom Cheese Wheel",
-  "block.creativedelight.red_mushroom_cheese_wheel": "Red Mushroom Cheese Wheel",
-  "item.creativedelight.red_mushroom_cheese_wedge": "Red Mushroom Cheese Wedge",
-  "block.creativedelight.unripe_warped_cheese_wheel": "Unripe Warped Cheese Wheel",
-  "block.creativedelight.warped_cheese_wheel": "Warped Cheese Wheel",
-  "item.creativedelight.warped_cheese_wedge": "Warped Cheese Wedge"
+  "block.creativedelight.unripe_red_mushroom_cheese_wheel": "Unripe Chalky Cheese Wheel",
+  "block.creativedelight.red_mushroom_cheese_wheel": "Chalky Cheese Wheel",
+  "item.creativedelight.red_mushroom_cheese_wedge": "Chalky Cheese Wedge",
+  "block.creativedelight.unripe_warped_cheese_wheel": "Unripe Cyan Cheese Wheel",
+  "block.creativedelight.warped_cheese_wheel": "Cyan Cheese Wheel",
+  "item.creativedelight.warped_cheese_wedge": "Cyan Cheese Wedge"
 }

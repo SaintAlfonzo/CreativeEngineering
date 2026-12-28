@@ -705,7 +705,7 @@ def main():
 	name = args.name or re.sub(r'\.jfr$', '', os.path.basename(os.path.normpath(args.recording)))
 	parsed = os.path.join(ROOT, 'perf', 'parsed', name)
 	ensure_parsed(args.recording, parsed)
-	idx = modindex.build(args.mods, os.path.join(ROOT, 'perf', '.cache', 'modindex.json'))
+	idx = modindex.build(args.mods, os.environ.get('PERF_MODINDEX_CACHE') or os.path.join(ROOT, 'perf', '.cache', 'modindex.json'))
 	srg = modindex.load_srg(args.tsrg)
 	if not srg:
 		print('note: no tsrg at %s - method names stay SRG (m_12345_)' % args.tsrg)

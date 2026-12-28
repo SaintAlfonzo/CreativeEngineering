@@ -569,8 +569,9 @@
 			#0 = off (server side).
 			#Range: 0.0 ~ 1.0
 			thornChance = 0.25
-			#A mob sunk into snow layers climbs out when it walks into a block, like a ladder (server
-			#side).
+			#A mob sunk into snow layers climbs out when it walks into a block, like a ladder, and a mob
+			#sunk under the stand height of a deep pile climbs back up to it. Off: a sunk mob stays
+			#sunk (server side).
 			snowMobClimb = true
 			#Client: blocks in the tag creativecompat:dust_particles puff dust colored like the block when
 			#walked in or on, and burst when landed on (Supplementaries ash's rule).
@@ -1327,8 +1328,10 @@
 
 	#Precipitation (CS-197): rain or snow is one answer from the biome's season type: its season value (gradient,
 	#day fluctuation, snow-season lowering) plus the time of day; snow below cold's top edge. Height never decides,
-	#except that from the climate's snowline up it always snows. Cave biomes listed in [temperature.underground] caves
-	#snow when their value is cold. Biomes that declare no precipitation stay dry (dry and tropical still rain in Mid Wet).
+	#except that from the climate's snowline up it always snows. A cave biome listed in [temperature.underground] caves
+	#takes the surface season's answer where its column is open to the sky at precipDecisionY, else snows when its value
+	#is cold. Biomes that declare no precipitation stay dry (dry and tropical still rain in Mid Wet). Snow with thunder
+	#is a blizzard only in winter where the snow is seasonal (temperate, cold).
 	[temperature.precipitation]
 		#Always snow from this y up: temperate and permanent spring and autumn.
 		#Range: -64.0 ~ 4096.0
@@ -1378,7 +1381,10 @@
 		coolJoin = 40.0
 		#Below joinY: pairs of [y, value], y falling; held below the last.
 		shared = [-32.0, 60.0, -48.0, 75.0, -64.0, 90.0]
-		#Cave biomes that set the temperature, "biome_id=value". Others go by depth.
+		#Cave biomes that set the temperature, "biome_id=value"; "biome_id=depth" goes by depth. Rain or
+		#snow in a listed cave open to the sky at precipDecisionY follows the surface season, else its value (snow when
+		#cold, rain at depth); every cave biome should be listed,
+		#an unlisted one keeps Serene Seasons' answer (CS-208). Unlisted biomes go by depth.
 		caves = ["minecraft:lush_caves=67.5", "terralith:cave/underground_jungle=67.5", "minecraft:dripstone_caves=32.5", "terralith:cave/deep_caves=32.5", "minecraft:deep_dark=32.5", "terralith:cave/ice_caves=17.5", "terralith:cave/frostfire_caves=17.5", "terralith:cave/desert_caves=82.5", "terralith:cave/thermal_caves=82.5", "terralith:cave/mantle_caves=95.0", "frostbittenbackport:ice_caves=17.5", "terralith:cave/andesite_caves=depth", "terralith:cave/diorite_caves=depth", "terralith:cave/granite_caves=depth", "terralith:cave/tuff_caves=depth", "terralith:cave/fungal_caves=50.0", "terralith:cave/infested_caves=depth", "terralith:cave/crystal_caves=depth"]
 
 	#Body temperature drift (EX-11): toward the surroundings at perSecond points a second, times the factors.
@@ -1549,7 +1555,7 @@
 		#true: Cold Sweat's shivering, ice overlay, view sway and heat blur follow the pack's body
 		#temperature (its own body temperature is held at 0). Restart to apply.
 		coldSweatVisuals = true
-		#Slowness at cold and hot: movement speed share lost.
+		#Slowness at cold and freezing (the heat levels never slow): movement speed share lost.
 		#Range: 0.0 ~ 1.0
 		slowness = 0.15
 		#Mining Fatigue at cold and hot: mining speed share lost.
@@ -1657,6 +1663,15 @@
 		#Pull of a tank block full of fluid or a pipe carrying it, as a share of a block source.
 		#Range: 0.0 ~ 1.0
 		pipeShare = 0.5
+		#A Cooking for Blockheads fridge cools waterskins down to this (points; 30 is chilly, not freezing).
+		#Range: 0.0 ~ 100.0
+		fridgeWater = 30.0
+		#Points a fridge cools a waterskin at each update (hotter water takes longer).
+		#Range: 0.0 ~ 100.0
+		fridgeCoolPerUpdate = 10.0
+		#Fixed times a day the fridge cooling updates (evenly from dawn).
+		#Range: 1 ~ 96
+		fridgeUpdatesPerDay = 8
 
 	#Heat and cold sources (2.11): every source within reach pulls the surroundings toward its own temperature,
 	#by share x falloff (1 beside, 0 past the reach) x wall per wall between. Worked out once a second per player,
@@ -1704,6 +1719,17 @@
 		#PneumaticCraft heat blocks count by their own temperature (hot or cold) once this many kelvin off their ambient. Needs machines = true.
 		#Range: 0.0 ~ 2000.0
 		pneumaticMinDelta = 10.0
+		#Projectile temperature (CS-171, CS-198): a player hit moves the body toward a target value, never
+		#past it and never the other way. "projectile id=target", or "shooter id>target" for arrows a mob shot, each
+		#optionally ",points" (the most one hit moves the body; without it projectilePoints). Also falling blocks that hurt
+		#(Immersive Weathering's falling icicle). "mob id@held item id=target" for a mob's melee hit with that item in hand
+		#(a stray's icicle, CS-209).
+		projectiles = ["minecraft:snowball=17.5,3", "frostbittenbackport:ice_ball=17.5,6", "alexsmobs:ice_shard=17.5,6", "immersive_weathering:falling_icicle=17.5,6", "minecraft:stray>17.5,6", "frostbittenbackport:parched>67.5,6", "minecraft:stray@immersive_weathering:icicle=17.5,6", "minecraft:stray@frostbittenbackport:sharp_icicle=17.5,6"]
+		#Most one projectile hit moves the body when its line names no points (points; 15 = one level).
+		#Range: 0.0 ~ 100.0
+		projectilePoints = 6.0
+		#Item cooldown in ticks after throwing (CS-198, like ender pearls): "item id=ticks".
+		throwCooldowns = ["minecraft:snowball=5", "frostbittenbackport:ice_ball=10"]
 
 	#Wetness and drying (2.9).
 	[temperature.wetness]
@@ -1782,7 +1808,7 @@
 		#Animals feel this many levels less outside their range.
 		#Range: 0 ~ 3
 		animalPull = 1
-		#Spawn acclimation cap of animals and water mobs (points, EX-10).
+		#Spawn acclimation cap of animals (points, EX-10); water mobs get none (they read their home value, CS-74).
 		#Range: 0.0 ~ 100.0
 		animalAcclimation = 45.0
 		#Spawn acclimation cap of villagers (points, EX-10); above the raiders' so villagers outlast their biome's extremes.
@@ -1857,10 +1883,13 @@
 		splitBurning = 0.3
 		#Creeper explosion knockback multipliers, freezing to burning.
 		creeperKnockback = [0.25, 0.5, 0.75, 1.0, 1.5, 2.25, 3.0]
-		#Rows that replace the shipped table: "entity id=kind,range[,small]". Kinds: animal, water, villager,
+		#Rows that replace the shipped table: "entity id=kind,range[,small|depth]". Kinds: animal, water, villager,
 		#skeleton, zombie, fire, heat, flesh, slime, magma_cube, creeper, bug, generic, frozen, immune. Ranges: cold, temperate, warm,
 		#hot, none.
 		overrides = []
+		#Depth-acclimated mobs (table size "depth", the cave centipede, CS-144): cap of the spawn shift that makes their first reading comfortable, in points.
+		#Range: 0.0 ~ 100.0
+		depthAcclimation = 45.0
 
 	#Water freezing (2.12, 11.5; Cold Sweat's own freezing and ice drops stay off). Water sources random tick: water
 	#with sky access (its column's top block) freezes where the steady temperature (biome, season, height or

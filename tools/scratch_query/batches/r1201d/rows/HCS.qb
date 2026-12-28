@@ -63,12 +63,12 @@ reject (?i)Exception.*(Crow|Nest|RoofNests)
 shell grep -nE "Can't keep up" logs/latest.log | tail -5; grep -nE "Exception|ERROR" logs/latest.log | grep -iE "crow|nest" | head -5
 look no Can't keep up during the walk worth attention; no crow / nest exception (JFR hot methods checked after the run)
 
-## SQ-HCS-03 | Chunky 30 x 30 chunks of forest: nests on leaves, about 1 in 6 chunks
+## SQ-HCS-03 | Chunky 30 x 30 chunks of forest: nests on leaves, about 1 in 8 forest chunks (target)
 @phase long
 @group B
-@reviewed 2026-12-04
+@reviewed 2026-12-12
 @commands Chunky 30 x 30 chunks in `minecraft:forest` (seed with a large forest); then a script or `/cdevfind hearthandharvest:nest` count over the area
-@pass Every nest sits on leaves with nothing above (depth 0, leaves neighbor); none on grass or the ground; the rate is judged per forest: in the census line "chunks with a match by surface biome" the `minecraft:forest` chunks (and the other `crow_nest_forests` biomes) hold a nest in about 1 chunk in 6; the 900-chunk square total is not judged (r1126q: 9 nests in 961 chunks, mostly not forest)
+@pass Every nest sits on leaves with nothing above (depth 0, leaves neighbor); none on grass or the ground; the rate is judged per forest: in the census line "chunks with a match by surface biome" the `minecraft:forest` chunks (and the other `crow_nest_forests` biomes) hold a nest in about 1 chunk in 8 (owner ruling 2026-12-12; measured about 1 in 16, so FAIL until the code row raises it); the 900-chunk square total is not judged (r1126q: 9 nests in 961 chunks, mostly not forest)
 @fails No nests: biome tag `creativedelight:crow_nest_forests` empty or modifier `nest_tree_top` not loaded (`/cdevplace` the placed feature); nests on the ground: heightmap in `placed_feature/nest_tree_top.json`
 @from batches/r1111/b1.qb
 # FO located here (r1124fx runner-1, 2026-11-24): SQ-HCS-02, which captured it, is not in the selection

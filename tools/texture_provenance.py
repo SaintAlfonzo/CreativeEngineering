@@ -440,6 +440,13 @@ def main():
 	if a.write:
 		table_io.write(LEDGER, LEDGER_HEAD, out)
 		print('ledger:', os.path.relpath(LEDGER, ROOT), counts_s)
+		# approved rows (status ok) get their recipe written into the PNG's metadata (texture_sources.md 1.1)
+		sys.path.append(ROOT)
+		from texturetools.core import recipe
+		stamped, errors = recipe.sync(ROOT, write_files=True)
+		print('recipes: %d written, %d error(s)' % (len(stamped), len(errors)))
+		for line in errors:
+			print('recipe error', line)
 		return 0
 	old = {r[0]: r for r in table_io.read(LEDGER)[2]}
 	new = {r[0]: r for r in out}

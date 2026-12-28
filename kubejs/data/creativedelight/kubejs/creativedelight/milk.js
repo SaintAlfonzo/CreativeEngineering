@@ -43,14 +43,12 @@ ServerEvents.recipes(e => {
 		// Nut Milk bottle <-> 250 mB nut milk (Spout and Item Drain; the Kettle reads the pair)
 		if (global.CD.on('vintagedelight') && f.nut_milk) R.createBottle(i.nut_milk_bottle, f.nut_milk, e, 'nut_milk')
 
-		// Recipes that named the vanilla Milk Bucket (recipe dump). Slice & Dice's copy of the cheese curds pot recipe
-		// follows the pot recipe. An absent mod's id matches nothing.
+		// Recipes that named the vanilla Milk Bucket (recipe dump). An absent mod's id matches nothing.
 		R.replaceInput([
 			{ id: 'cookingforblockheads:milk_jar' },
 			{ id: 'engineersdecor:independent/small_milking_machine_recipe' },
 			{ id: 'hostiledelight:mbutterrecp' },
 		], i.minecraft_milk_bucket, i.t_milk_buckets, e)
-		R.replaceInput({ id: 'vintagedelight:cooking/cheese_curds' }, i.minecraft_milk_bucket, i.t_animal_milk_buckets, e)
 		R.replaceInput({ id: 'slpash_milk:milk_bottle' }, i.minecraft_milk_bucket, i.t_buckets_milk, e)   // (sic) the mod's id
 	})
 })

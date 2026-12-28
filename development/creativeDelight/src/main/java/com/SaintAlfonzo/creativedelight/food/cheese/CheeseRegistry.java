@@ -17,8 +17,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * The red mushroom and warped cheeses (dishes/ingredients #9), sets like Brewin' and Chewin's Flaxen and Scarlet cheese:
- * unripe wheel, wheel and wedge. Only with Brewin' and Chewin', whose Keg makes them. The textures are copies of its art.
+ * Chalky Cheese (red_mushroom_cheese) and Cyan Cheese (warped_cheese) (dishes/ingredients #9), sets like Brewin' and Chewin's Flaxen and Scarlet cheese:
+ * unripe wheel, wheel and wedge. Only with Brewin' and Chewin', whose Keg makes them. The textures are its art, recolored.
+ * On a coaster: assets/creativedelight/brewinandchewin/coaster/.
  * Fluids: kubejs_startup/brewinandchewin/cheese_fluids.js; recipes: creativedelight/kubejs/brewinandchewin/cheeses.js.
  */
 public final class CheeseRegistry {

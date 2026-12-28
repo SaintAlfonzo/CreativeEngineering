@@ -2,7 +2,7 @@
 // requires: farmersdelight
 // Cheese, not milk, in cheesy dishes (TODO dishes/meals #45, plan_food_batch_1119.md A1, R13): the mods' Cooking Pot
 // recipes that used a milk for their cheese take any cheese (#forge:cheese: the flaxen and red mushroom wedges and
-// the goat cheese slice; Scarlet and warped cheese are not in it). Slice & Dice's mixer copies follow the pot recipes. The pack's own grid
+// the goat cheese slice; Scarlet and Cyan Cheese are not in it). Slice & Dice's mixer copies follow the pot recipes. The pack's own grid
 // routes are changed where they are made (veggiesdelight/cooking.js, fungidelight/cooking.js, moredelight/recipes.js,
 // farmersdelight/recipes.js); the outputs' values went up for the dearer input (Creative Delight startup
 // creativedelight/cheese_values.js). Mashed potatoes keep milk (owner ruling R13).

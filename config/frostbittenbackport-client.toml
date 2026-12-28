@@ -1,0 +1,10 @@
+
+[assets]
+	#Path (absolute, or relative to the game folder) to a Minecraft 26.4 client jar to read the textures, sounds and models from first. Empty: look in
+	#the launcher's folders, then download from Mojang. The assets are built once into frostbittenbackport_assets/
+	#in the game folder; delete that folder to rebuild them.
+	localJar = ""
+	#Use nothing but localJar: no launcher folders and no download. With no cache yet, the 26.4 sounds
+	#(which are not in the jar) stay missing, so this mostly tests the missing-assets warning.
+	offline = false
+

@@ -3,14 +3,14 @@
 	#Chance a Frostbitten spawns holding an ice ball (it throws only while it holds one). 26.4: 0.25.
 	#Range: 0.0 ~ 1.0
 	iceBallChance = 0.25
-	#Chance a Frostbitten without an ice ball spawns holding a sharp icicle (pack addition).
+	#Chance a Frostbitten without an ice ball spawns holding a sharp icicle (not in 26.4).
 	#Range: 0.0 ~ 1.0
 	icicleChance = 0.5333
 	#Item id of the icicle a Frostbitten holds; an unknown id falls back to the sharp icicle.
 	icicleItem = "immersive_weathering:icicle"
 
 [iceCaves]
-	#26.4's ice caves biome in the overworld: cold, dry places under ocean-like continentalness with packed ice and calcite bands, large icicles and their own ores. Added to the overworld's multi-noise biome source when a world loads (no TerraBlender); the saved world does not depend on it. 26.4: on. Pack: off (CS-93).
+	#26.4's ice caves biome in the overworld: cold, dry places under ocean-like continentalness with packed ice and calcite bands, large icicles and their own ores. Added to the overworld's multi-noise biome source when a world loads (no TerraBlender); the saved world does not depend on it. 26.4: on.
 	generate = false
 
 [conversions]
@@ -20,10 +20,10 @@
 	skeletonLeather = true
 
 [icicles]
-	#An icicle column shows the attached base (the frosty collar at its support) only at this length and longer. 26.4: 1 (every column). Pack: 4 (FB-6).
+	#An icicle column shows the attached base (the frosty collar at its support) only at this length and longer. 26.4: 1 (every column).
 	#Range: 1 ~ 16
 	baseMinLength = 4
-	#Share of long enough icicle columns that show the base, picked by the column's first segment. 26.4: 1.0. Pack: 2/3 (FB-7; Immersive Weathering's thick icicles have no base state).
+	#Share of long enough icicle columns that show the base, picked by the column's first segment. 26.4: 1.0.
 	#Range: 0.0 ~ 1.0
 	baseShare = 0.6667
 

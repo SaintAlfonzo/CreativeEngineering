@@ -6,10 +6,10 @@
 // data/creativedelight/kubejs/vintagedelight/recipes.js. Surstromming stays.
 global.removedItems.push(global.item.salted_cod, global.item.salted_salmon)
 
-// Vintage's Cheese Wheel and Cheese Slice are out (dairy-fats-and-batter #13): hidden in JEI, tags stripped, ids kept;
-// their recipes are removed in data/creativedelight/kubejs/vintagedelight/recipes.js. Dishes take any cheese
-// (#forge:cheese). The Cheese Mold and Cheese Curds stay.
-global.removedItems.push(global.item.cheese_wheel, global.item.cheese_slice)
+// Vintage's cheese is out (dairy-fats-and-batter #13): wheel, slice, mold and curds are hidden in JEI, tags stripped, ids
+// kept; their recipes are removed in data/creativedelight/kubejs/vintagedelight/recipes.js. Dishes take any cheese
+// (#forge:cheese).
+global.removedItems.push(global.item.cheese_wheel, global.item.cheese_slice, global.item.cheese_mold, global.item.cheese_curds)
 
 // One kimchi (merges/dishes #9, owner): Vintage's kimchi wins. Brewin's kimchi is removed, not merged: hidden in JEI,
 // tags stripped, its recipes not carried over (Creative Brewing's alcohol.js drops the pack's jar recipe). The new

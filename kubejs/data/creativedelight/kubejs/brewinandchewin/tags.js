@@ -30,7 +30,9 @@ ServerEvents.tags('item', e => {
 	// bell peppers top a pizza (Rustic Delight 1.7.0 adds them to Brewin's tag; our Brewin port reads foods/pizza_topping)
 	t.add(e, i.t_pizza_topping, i.any_bell_pepper)
 
-	// The red mushroom and warped cheeses count as Brewin's (cheeses.js; dishes/ingredients #9)
+	// Chalky and Cyan Cheese (red_mushroom_cheese, warped_cheese) count as Brewin's (cheeses.js; dishes/ingredients #9).
+	// Their wedges have a coaster model (Creative Delight assets, brewinandchewin/coaster/)
+	t.add(e, i.t_placeable_on_coaster, [i.red_mushroom_cheese_wedge, i.warped_cheese_wedge])
 	t.add(e, i.t_cheese_wedge, [i.red_mushroom_cheese_wedge, i.warped_cheese_wedge])
 	t.add(e, i.any_cheese, i.red_mushroom_cheese_wedge)   // as the Flaxen wedge; the Nether cheeses stay out
 	t.add(e, 'brewinandchewin:cheese_wheels/ripe', [i.red_mushroom_cheese_wheel, i.warped_cheese_wheel])

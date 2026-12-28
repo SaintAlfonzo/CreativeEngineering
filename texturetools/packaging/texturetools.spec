@@ -26,6 +26,8 @@ hidden += [
 	# CLIs, reached through tt_entry.py sub-commands
 	"texturetools.cli.palette_swap", "texturetools.cli.combine_tex", "texturetools.cli.paint_tex",
 	"texturetools.cli.scale_tex", "texturetools.cli.upscale_sprites",
+	"texturetools.cli.grid_sheet", "texturetools.core.iso", "texturetools.core.entity_shapes",
+	"texturetools.cli.recipe_tex", "texturetools.core.recipe",
 	# `texturetools selftest` runs the GUI smoke test in the bundle
 	"texturetools.tests.test_gui_smoke",
 	# Pillow formats the tools read and write

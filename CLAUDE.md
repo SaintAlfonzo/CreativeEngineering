@@ -54,7 +54,9 @@ user asks for one, follow its skill.
   `textureswapper/palette_swap.py` / `combine_tex.py` / `scale_tex.py` / `upscale_sprites.py` on a source and palette
   the owner picked (ask when not given). Every new or altered texture (copies too) gets a row in
   `feature_writeup/texture_sources/sources.csv` (source, tool and its arguments, use) in the same session; rerun
-  `python3 tools/texture_provenance.py --write`. Rule and audit: [texture_sources.md](feature_writeup/texture_sources.md).
+  `python3 tools/texture_provenance.py --write`. That run also writes each approved row's (status `ok`) source and tool
+  into the PNG's `recipe` metadata (`textureswapper/recipe_tex.py`), so write `tool` with its full arguments and
+  `source` with repo paths or asset names. Rule and audit: [texture_sources.md](feature_writeup/texture_sources.md).
 - **Tables are CSV** (header row, UTF-8, Python `csv` or `tools/table_io.py`); no new TSV files.
 - Hand-edited config: also copy it to `configs_edited/root_config/<same path>` (or `server_config/`).
 - Backports and ports: no old-version or cross-mod conversions. Never use advancements (the pack

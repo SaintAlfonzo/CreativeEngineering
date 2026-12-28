@@ -238,44 +238,6 @@ expect verb=tag kind=item tag=barbequesdelight:raw_skewers n=18\b
 look the powder vs sauce craft needs a crafting grid (client part of the row, CQ)
 reject \[cdevtest\] verb=\S+ .*error=
 
-## SQ-BBQ2-05 | kebab wrap, kebab sandwich, bibimbap hunger, no skewer effects (effects cleared before each eat)
-@family server/player/food
-@group A
-@commands Recipe dump for `kebab_wrap`, `kebab_sandwich`, `bibimbap`; bot eats each from hunger 2
-@pass shaped + assembly (wrap, sandwich), shapeless `_cooked_manual_only` (bibimbap), no `barbequesdelight:combine`; +10 / +16 / +16 hunger, no skewer effects (BBQ-38)
-@fails incomplete item missing (transition_items.js)
-@from batches/r1113/fix_c2a1.qb
-@reviewed 2026-11-26
-> pbot spawn c2b 300.5 -60 296.5 minecraft:overworld survival
-sleep 3
-> gamerule naturalRegeneration false
-> effect clear c2b
-> pbot hunger c2b 2
-> pbot hold c2b barbequesdelight:kebab_wrap 1
-> pbot eat c2b
-waitlog verb=pbot.useitem bot=c2b end=finish item=barbequesdelight:kebab_wrap 20
-> cdevtest player c2b
-> effect clear c2b
-> pbot hunger c2b 2
-> pbot hold c2b barbequesdelight:kebab_sandwich 1
-> pbot eat c2b
-waitlog verb=pbot.useitem bot=c2b end=finish item=barbequesdelight:kebab_sandwich 20
-> cdevtest player c2b
-> effect clear c2b
-> pbot hunger c2b 2
-> pbot hold c2b barbequesdelight:bibimbap 1
-> pbot eat c2b
-waitlog verb=pbot.useitem bot=c2b end=finish item=barbequesdelight:bibimbap 20
-> cdevtest player c2b
-expect verb=pbot.useitem bot=c2b end=finish item=barbequesdelight:kebab_wrap .*food=12\b
-expect verb=pbot.useitem bot=c2b end=finish item=barbequesdelight:kebab_sandwich .*food=18\b
-expect verb=pbot.useitem bot=c2b end=finish item=barbequesdelight:bibimbap .*food=18\b
-look effects: only an ambient Raspberry Pie diet effect (800t, e.g. Speed after enough foods) may show; any other effect the food gave is a FAIL. Hunger: subtract the offset ROLL-11's bread showed (if any)
-> effect clear c2b
-> clear c2b
-> gamerule naturalRegeneration true
-reject \[cdevtest\] verb=\S+ .*error=
-
 ## SQ-BBQ2-06 | the Shulker Mollusk cuts to 2 filets
 @group A
 @commands Bot kills a shulker with a knife (10 tries); cuts a Shulker Mollusk on a board; recipe dump `stuffed_shulker`

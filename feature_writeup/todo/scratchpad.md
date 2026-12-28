@@ -146,3 +146,72 @@ feature_writeup/texture_sources/source_unknown.csv
 - animals killed by other animals for food drop less meat and bones in place of those that dont drop
 
 - steel cauldron holds more
+
+- water flows through partial blocks like fence and gates, similar to original update aquatic waterlogging snapshot behavior
+
+- soaping (through wet sponge next to soap) is a create fan recipe
+- bellows as simplified slower create fan, can soap items and blocks in front of it, smokes/washs/soaps/freezes but doesnt smelt/blast/superheat, processes 1 item at a time
+    - jei page parity, ponder scene
+
+- washing and dyeing containers/storage blocks item retention audits
+
+- rename flint and steel to fire striker, keep flint and steel and jei lookup key
+- cook any soup or stew in a cauldron
+- stem tooltips while wearing goggles
+    - existing, physical properties of materials and stem jokes
+    - vacuum tube, ic functionality and history
+    - electron tube: a primative charge cell that functions similar to a vacuum tube. rename to redstone tube?
+
+- industrial heat sources
+    - should heat rooms
+    - allows boosting heat up to hot or burning, depending on room size and machine type and count
+
+
+- day linked mechanics, 'stardew' progression
+    - add interactable widget screen for calendar item
+        - render 28 days
+        - allow players to set repeating reminders, on days of the week or number of days
+        - event reminders on serrver
+    - potential features tied to days passing
+        - single growth step at dawn
+            - cheese production and aging
+            - brewing and alcohol aging
+            - fruit tree growth
+            - crop growth
+                - growth % value is stored with crop and stage reflects to update it after certain milestones
+                - this allows more granular growth behavior
+            - animal breeding cooldowns
+        - variety per day
+            - trades changing, server events/sales cycling
+            - weather (rain/thunder/clear all day)
+            - daily luck variation
+        - new restrictions and features
+            - bonemeal a crop once per day to give it a growth boost that night, emits particles when bonemealed and shows in wthit, never instanly grows crops. applies to all fertilizers, some are better than others
+            - watering can gives watered state to crops each day
+                - boosts growth in temperate and cold
+                - provides a very small boost in warm wet biomes
+                - avoids a small growth penalty in warm dry
+                - avoids a large penalty in arid
+                - provides a large penalty in frozen or winter 
+                - fertilizing watering can waters and fertilizes crops at the same time
+            - shorten days down again to compensate, still longer than vanilla
+            - weather totems
+    - other notes
+        - magic bonemeal, behaves as vanilla bonemeal without limits
+
+- shit
+    - monkeys and gorillas throw manure brick
+    - horses drop manure slowly, more rapidly when being ridden
+    - large animals drop manure
+    - mooshrooms poop mushrooms and mushroom colonies (planted), turn grasses to podzol and podzol to mycelium
+    - mooblooms poop their flowers on the ground (planted)
+    - animals drop manure layers when they are cramped, manure layers have low chance to poision 1 for 15 seconds when walking through, increasing as layers increase
+- horses can kick the player if they walk behind an untamed horse, unique death message
+- mud fluid
+    - slow moving like lava
+    - half hitbox, so 1 mud fluid block can only be submerged to knees 1/2 a block
+- other stardew mechanics
+    - bundles as quests, wares delivery bundle mechanic
+    - moss growing on trees
+        - can be tied to daily growth
+    - mushroooms, mushroom colonies, and moss growing on stumps on grass near other mushrooms/moss/greenery

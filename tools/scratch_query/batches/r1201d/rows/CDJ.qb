@@ -533,7 +533,7 @@ look (c) slot 7 holds 3 fermented garlic honey, slot 9 stays 64 glass bottles, e
 > forceload remove {H1} {H3+76} {H1+8} {H3+92}
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml vintage.pickling_jar stallWhenFull true
 restart
-## SQ-VTD8-03 (Vintage -18, strict per slot)
+## SQ-VTD8-03 | (Vintage -18, strict per slot)
 @family server/blocks/food
 @group A
 @commands place a jar; (a) `/data merge block` slots 0-4 with 1 cucumber each and slot 5 with 1 salt (pickle: 5 cucumbers + salt); (b) slots 0-2 with 2 cucumbers each, slot 3 with 1 salt (6 cucumbers in 3 slots); (c) slots 0-4 with 3 cucumbers each, slot 5 with 3 salt; wait the recipe time + 20 t after each, `/data get block`

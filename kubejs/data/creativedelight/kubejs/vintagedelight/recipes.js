@@ -116,11 +116,13 @@ ServerEvents.recipes(e => {
 		R.remove({ id: 'vintagedelight:salted_salmon' }, e)
 
 		//######################### Cheese #########################
-		// Cheese Wheel and Cheese Slice: hidden and without a recipe, ids kept (dairy-fats-and-batter #13; CD startup
-		// vintagedelight/vintage_items.js). The Cheese Mold still sets its curds into a wheel. Slice & Dice copies the cut
-		// only while it is there.
+		// Cheese Wheel, Cheese Slice, Cheese Mold and Cheese Curds: hidden and without a recipe, ids kept
+		// (dairy-fats-and-batter #13; CD startup vintagedelight/vintage_items.js). Slice & Dice copies the cut and the pot
+		// recipe only while they are there. A placed mold still works with curds a player has.
 		R.remove({ id: 'vintagedelight:cheese_wheel_from_slices' }, e)
 		R.remove({ id: 'vintagedelight:cutting/cheese_wheel_from_cutting' }, e)
+		R.remove({ id: 'vintagedelight:cheese_mold' }, e)
+		R.remove({ id: 'vintagedelight:cooking/cheese_curds' }, e)
 
 		//######################### Wild ghost pepper seeds #########################
 		// 2 seeds from the millstone and crushing wheels, 3 from the IE Crusher (were 1 each; vintageport #12).

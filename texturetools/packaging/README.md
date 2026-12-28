@@ -27,6 +27,8 @@ glibc 2.35 or newer (Ubuntu 22.04 and later, or a similar distribution), X11 or 
 | `./texturetools paint_tex ARGS...` | Painter |
 | `./texturetools scale_tex ARGS...` | Scale |
 | `./texturetools upscale_sprites ARGS...` | Batch sprite upscale |
+| `./texturetools grid_sheet ARGS...` | Labeled grid of textures and isometric block models |
+| `./texturetools recipe_tex ARGS...` | Show or write the recipe stored in a PNG |
 | `./texturetools --version` | Version and library versions |
 | `./texturetools selftest` | Opens the app, visits every screen and checks it (needs a display; `xvfb-run ./texturetools selftest` for a hidden one) |
 
