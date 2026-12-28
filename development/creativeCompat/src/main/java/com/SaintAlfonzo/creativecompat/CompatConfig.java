@@ -426,7 +426,7 @@ public final class CompatConfig {
 					"Player-built golems neither count nor are affected.").define("enabled", true);
 			deaths = b.comment("Golem deaths in one village that start the cooldown.").defineInRange("deaths", 5, 1, 1000);
 			window = b.comment("Those deaths must fall within this many ticks (12000 = 10 minutes).").defineInRange("window", 12000, 1, 10_000_000);
-			cooldown = b.comment("Ticks the village summons no golems (24000 = 1 in-game day).").defineInRange("cooldown", 24000, 1, 10_000_000);
+			cooldown = b.comment("Ticks the village summons no golems (24000 = 20 minutes).").defineInRange("cooldown", 24000, 1, 10_000_000);
 
 			b.pop(); // golems
 		}

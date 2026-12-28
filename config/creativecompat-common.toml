@@ -256,7 +256,7 @@
 
 #Iron golem farm cooldown (server side). A village is its meeting point (bell) within 64 blocks.
 [golems]
-	#Ticks the village summons no golems (24000 = 1 in-game day).
+	#Ticks the village summons no golems (24000 = 20 minutes).
 	#Range: 1 ~ 10000000
 	cooldown = 24000
 	#Those deaths must fall within this many ticks (12000 = 10 minutes).

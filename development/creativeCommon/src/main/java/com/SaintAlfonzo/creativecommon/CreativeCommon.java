@@ -137,6 +137,8 @@ public class CreativeCommon
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.playersettings.PlayerSettings.class);
 		if (FMLEnvironment.dist == Dist.CLIENT)
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.playersettings.client.PlayerSettingsClient.class);
+		// Tips in chat, from the loading screens' files (loadingtips/; [chat_tips]; TODO ui/loadingtips #2)
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.loadingtips.ChatTips.class);
 		// Gear-held effects marked for the client (armor and tool scripts -> effect/GearEffectMarks), so the inventory
 		// effect list puts them in its permanent column (plan_diet_books_r2.md B2, mixin.EffectColumnsMixin).
 		com.SaintAlfonzo.creativecommon.effect.GearEffectMarks.register();

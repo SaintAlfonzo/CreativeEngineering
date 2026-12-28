@@ -155,7 +155,7 @@ ItemEvents.tooltip(e => {
 
 	addTooltipPattern(e, 'supplementaries:present*', ['Pack items for player w/ message, only recipient can open', col.norm]);
 	addTooltipPattern(e, 'supplementaries:trapped_present*', ['Pack items for player w/ message, only recipient can open', col.norm]);
-	addTooltipPattern(e, 'supplementaries:sack*', ['Retains 9-slot inventory when picked up, 3+ sacks will overencumber the player, can be dyed', col.norm]);
+	addTooltipPattern(e, 'supplementaries:sack*', ['Retains 16-slot inventory when picked up, more than 3 filled sacks will overencumber the player, can be dyed', col.norm]);
 
 	addTooltips(e,
 		[i.faucet, ['Drains blocks containing fluid into inventory below, waterlogged blocks act as infinite source', col.uncm]],
@@ -196,15 +196,15 @@ ItemEvents.tooltip(e => {
 		[i.statue, ['Holds items, waves when powered', col.norm]],
 		[i.goblet, ['Holds most fluids, right-click to drink', col.norm]],
 		[i.quiver,
-			['Swap between up to 7 different arrows!', col.uncm],
+			['Swap between up to 9 different arrows!', col.uncm],
 			['Hold [R] and scroll to swap', col.norm]],
 		[i.slice_map, ['Map of a specific altitude', col.norm]],
-		[i.bomb, ['Throwable explosive, doesn\'t damage blocks', col.uncm]],
+		[i.bomb, ['Throwable explosive, breaks only fragile blocks', col.uncm]],
 		[i.blue_bomb,
-			['Powerful throwable explosive, doesn\'t damage blocks', col.rare],
+			['Powerful throwable explosive, breaks only fragile blocks', col.rare],
 			['Detonates nearby creepers', col.norm]],
 		[i.spiky_bomb,
-			['Powerful throwable explosive, doesn\'t damage blocks', col.rare],
+			['Powerful throwable explosive, breaks only fragile blocks', col.rare],
 			['Shoots shrapnel projectiles', col.norm]],
 		[i.rope_arrow, ['Deploys a rope coil where it lands', col.uncm]],
 		[i.antique_ink, ['Age your signs, maps, globes, and written books', col.rare]],

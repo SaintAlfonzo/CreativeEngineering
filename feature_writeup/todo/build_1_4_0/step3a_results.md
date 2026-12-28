@@ -10,7 +10,7 @@ Plan: [plan_1.4.0_build.md](../../plan_1.4.0_build.md). Rows are linked by id; s
 | creativecommon-common.toml `[effects]` | `armorEffectSeconds` | 40 | length of worn armor effects (was 2 s, fixed) |
 | | `armorEffectRenewSeconds` | 10 | given again at this many seconds left, one second earlier in practice |
 | | `removed` | + `fruitsdelight:suspicious_smell` | effect no longer applied |
-| creativecommon-common.toml `[phantoms]` | `insomniaMultiplier` | 2.0 | 144000 ticks without sleep (vanilla 72000) |
+| creativecommon-common.toml `[phantoms]` | `insomniaMultiplier` | 2.0 | 144000 ticks without sleep (vanilla 72000): 2 hours of play, 2 pack days |
 | | `onlySleepless` | true | phantoms attack only players over that limit |
 | | `baneFleeRange` | 16 | blocks from a player with Phantom Bane |
 | | `baneDespawnSeconds` | 10 | a scared phantom is gone after this, no drops |
@@ -61,7 +61,7 @@ All are in the code, in `config/` and in `configs_edited/root_config/`.
 
 ## Other follow-ups
 
-- The loading tip "Phantoms spawn after three nights without sleep" (`tips.json`) is now six nights (step 3b).
+- The loading tip "Phantoms spawn after three nights without sleep" (`tips.json`) is corrected in step 3b.
 - Equipment rows for B4 (felsic Haste I, dragon Haste II) are step 6.
 - `tools/jei_world/tab_drops.py` knows the dust row and hides groups inside a larger one; the tab needs a new dump and run.
 - `gen_can_types.py --members` also splits the powdered milk can into new files; that part was not kept.

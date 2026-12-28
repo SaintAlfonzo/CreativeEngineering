@@ -19,7 +19,7 @@ ItemEvents.tooltip(e => {
 			[i.bowl, ['Warning: Sometimes Consumed', col.warn]],
 			[i.fd_basket, ['Collects items from the block in front of opening, can be placed sideways', col.uncm]],
 			[i.rich_soil, ['Crops grow slightly faster; till it into Rich Farmland', col.uncm],['Can cultivate mushroom colonies from mushrooms', col.uncm]],
-			[i.rich_farmland, ['Crops grow slightly faster and it can\'t be trampled!', col.uncm],['Can cultivate mushroom colonies from mushrooms', col.uncm]],
+			[i.rich_farmland, ['Crops grow slightly faster and it can\'t be trampled!', col.uncm]],
 			[i.fertile_soil, ['Crops grow significantly faster and can\'t be trampled!', col.rare],['Doesn\'t need to be tilled, can be soaked w/ water to increase plant growth', col.rare]],
 			[i.nulch, ['Grows nether crops faster', col.rare],['Can be filled w/ lava, but watch your feet!', col.rare]]
 		);

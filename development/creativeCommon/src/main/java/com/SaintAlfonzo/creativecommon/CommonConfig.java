@@ -49,6 +49,7 @@ public final class CommonConfig {
 	public static final ShockedConfig SHOCKED;
 	public static final LavaConfig LAVA;
 	public static final PhantomConfig PHANTOMS;
+	public static final ChatTipsConfig CHAT_TIPS;
 	public static final ChunkSaveConfig CHUNK_SAVE;
 
 	static {
@@ -89,6 +90,8 @@ public final class CommonConfig {
 		LAVA = new LavaConfig(builder);
 		// [phantoms]: time without sleep, targets, Phantom Bane (effect/PhantomFear, TODO mob-and-block-tweaks #14)
 		PHANTOMS = new PhantomConfig(builder);
+		// [chat_tips]: a loading screen tip in chat now and then (loadingtips/ChatTips, TODO ui/loadingtips #2)
+		CHAT_TIPS = new ChatTipsConfig(builder);
 		// [chunk_save]: chunk data handed to the save thread is a copy (mixin/ChunkStorageSaveCopyMixin,
 		// mixin/IOWorkerPendingCopyMixin, TODO server-stability #3)
 		CHUNK_SAVE = new ChunkSaveConfig(builder);
@@ -637,7 +640,7 @@ public final class CommonConfig {
 			b.comment("Phantoms: when they come, whom they attack, what Phantom Bane does to them (server side, read live).").push("phantoms");
 
 			insomniaMultiplier = b.comment(
-					"Time without sleep before phantoms come, as a multiple of vanilla's 3 days. 2.0 = 6 days, 1.0 = vanilla."
+					"Time without sleep before phantoms come, as a multiple of vanilla's hour of play (72000 ticks). 2.0 = 2 hours."
 			).defineInRange("insomniaMultiplier", 2.0, 0.1, 100.0);
 			onlySleepless = b.comment(
 					"true: phantoms attack only players who have gone that long without sleep. false: anyone in reach, as in",
@@ -652,6 +655,22 @@ public final class CommonConfig {
 			).defineInRange("baneDespawnSeconds", 10, 0, 600);
 
 			b.pop(); // phantoms
+		}
+	}
+
+	/** Tips in chat ({@code loadingtips/ChatTips}, TODO ui/loadingtips #2). Server side, read live. */
+	public static final class ChatTipsConfig {
+		public final ForgeConfigSpec.BooleanValue enabled;
+		public final ForgeConfigSpec.IntValue minutes;
+
+		private ChatTipsConfig(ForgeConfigSpec.Builder b) {
+			b.comment("Tips in chat: the pack's own loading screen tips, one at a time (server side, read live).").push("chat_tips");
+			enabled = b.comment(
+					"true: each player gets a tip in chat now and then. A player turns their own off with",
+					"/playersettings tips off. false: nobody gets any."
+			).define("enabled", true);
+			minutes = b.comment("Minutes of a player's own play time between two tips.").defineInRange("minutes", 20, 1, 1440);
+			b.pop(); // chat_tips
 		}
 	}
 

@@ -19,7 +19,7 @@ ItemEvents.tooltip(e => {
 		[i.fermentation_barrel, ['Pour in juice (one type at a time) and add the ingredients and a wine bottle', col.norm],
 			['Sneak right-click with an empty hand to pour the juice out', col.norm]],
 		// Growing
-		[i.grapevine_stem, ['Place two high and plant grape seeds on the top one; jungle grapes need a lattice', col.norm],
+		[i.grapevine_stem, ['Plant grape seeds on it, one stem or two high; jungle grapes need a lattice', col.norm],
 			['Shears give the seed back; breaking a planted stem loses it', col.norm]],
 		// Hops plant on it too (plan_bugfix_1114 3.1; the hops grape type in the port)
 		[i.grapevine_lattice, [global.has.mod('hearthandharvest') ? 'Plant jungle grape seeds or hops on it' : 'Plant jungle grape seeds on it', col.norm],

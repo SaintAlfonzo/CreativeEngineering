@@ -101,6 +101,7 @@
 /config/creativecommon/changelog_seen.txt
 # each player's own answers and restored settings (deploy.md "Player settings kept on the server"), JEI search cache
 /config/creativecommon/player_settings.csv
+/config/creativecommon/loading_tips_seen.csv
 /config/creativecommon/restore_pending/
 /config/creativecompat/jei_search_cache.gz*
 # Claude Code per-machine settings

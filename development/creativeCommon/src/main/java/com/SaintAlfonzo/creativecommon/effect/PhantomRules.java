@@ -7,7 +7,7 @@ package com.SaintAlfonzo.creativecommon.effect;
  */
 public final class PhantomRules {
 
-	/** Vanilla: phantoms can come for a player who has not slept for 3 days. */
+	/** Vanilla: phantoms can come for a player who has not slept for 72000 ticks (3 vanilla days, one hour of play). */
 	public static final int VANILLA_LIMIT_TICKS = 72000;
 
 	private PhantomRules() {}

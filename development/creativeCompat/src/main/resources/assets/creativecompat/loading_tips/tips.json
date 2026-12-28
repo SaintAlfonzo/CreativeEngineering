@@ -1,0 +1,308 @@
+{
+  "tips": [
+    {
+      "id": "creativecompat:fill_a_silt_pot_with_rooted_dirt_and_any",
+      "text": "Fill a silt pot with rooted dirt and any plant will grow in it"
+    },
+    {
+      "id": "creativecompat:flower_boxes_can_hang_on_walls",
+      "text": "Flower boxes can hang on walls"
+    },
+    {
+      "id": "creativecompat:shear_a_vine_to_stop_it_from_growing",
+      "text": "Shear a vine to stop it from growing",
+      "config": "creativecompat-common:vine_shearing.enabled"
+    },
+    {
+      "id": "creativecompat:operators_can_look_at_barriers_structure",
+      "text": "Operators can look at barriers, structure voids and light blocks; other players see through them",
+      "config": "creativecompat-common:wthit.operatorBlocks",
+      "admin": true
+    },
+    {
+      "id": "creativecompat:glide_over_a_campfire_on_a_hay_bale_coal_or",
+      "text": "Glide over a campfire on a hay bale, coal or charcoal block for a lift; a soul campfire on one pulls you down",
+      "dimension": "minecraft:the_end"
+    },
+    {
+      "id": "creativecompat:animals_have_no_sex_or_gender_so_any_two_of",
+      "text": "Animals have no sex or gender, so any two of the same kind can breed"
+    },
+    {
+      "id": "creativecompat:a_poisonous_potato_has_a_1_in_10_chance_to",
+      "text": "A poisonous potato has a 1 in 10 chance to keep a baby animal small for good, and may poison it"
+    },
+    {
+      "id": "creativecompat:shear_a_grass_block_to_stop_it_spreading_or",
+      "text": "Shear a grass block to stop it spreading or turning to dirt; bone meal undoes it, but not on lush grass or grass slabs"
+    },
+    {
+      "id": "creativecompat:some_blocks_drop_nothing_or_something_else",
+      "text": "Some blocks drop nothing, or something else, unless mined with Silk Touch; look at a block to check",
+      "config": "creativecompat-common:wthit.silkTouch"
+    },
+    {
+      "id": "creativecompat:an_me_kitchen_station_must_be_linked_to_an",
+      "text": "An ME kitchen station must be linked to an ME security terminal to work"
+    },
+    {
+      "id": "creativecompat:stack_up_to_8_pancakes_and_top_them_with",
+      "text": "Stack up to 8 pancakes and top them with honey or chocolate"
+    },
+    {
+      "id": "creativecompat:a_quiver_holds_up_to_9_kinds_of_arrow_hold_r",
+      "text": "A quiver holds up to 9 kinds of arrow; hold [{key:supplementaries.keybind.quiver}] and scroll to choose one"
+    },
+    {
+      "id": "creativecompat:corundum_clusters_bend_and_tint_beacon_beams",
+      "text": "Corundum clusters bend and tint beacon beams; tinted glass dims them"
+    },
+    {
+      "id": "creativecompat:right_click_a_ladder_with_another_ladder_to",
+      "text": "Right-click a ladder with another ladder to extend it downward"
+    },
+    {
+      "id": "creativecompat:sneak_in_front_of_a_hollow_log_to_crawl",
+      "text": "Hold [{key:key.sneak}] in front of a hollow log to crawl through it"
+    },
+    {
+      "id": "creativecompat:you_can_place_a_sponge_straight_onto_water",
+      "text": "You can place a sponge straight onto water"
+    },
+    {
+      "id": "creativecompat:mud_brick_lattices_hold_water_without",
+      "text": "Mud brick lattices hold water without spilling it"
+    },
+    {
+      "id": "creativecompat:land_on_a_feather_block_to_take_no_fall",
+      "text": "Land on a feather block to take no fall damage"
+    },
+    {
+      "id": "creativecompat:light_crying_obsidian_for_a_soul_fire_that",
+      "text": "Light crying obsidian for a soul fire that never goes out"
+    },
+    {
+      "id": "creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a",
+      "text": "Put a Creeper, Skeleton or Zombie head on a fence: hostile mobs keep 5 blocks away, except raiders on patrol and bosses"
+    },
+    {
+      "id": "creativecompat:dye_item_frames_quivers_books_lunchboxes_and",
+      "text": "Dye item frames, quivers, books, lunchboxes and goggles any color in the crafting grid, mixing dyes as for leather"
+    },
+    {
+      "id": "creativecompat:place_a_second_framed_slab_or_panel_into_the",
+      "text": "Place a second framed slab or panel into the first to mix two materials in one block"
+    },
+    {
+      "id": "creativecompat:a_sleeping_bag_skips_the_night_without",
+      "text": "A sleeping bag skips the night without moving your spawn point"
+    },
+    {
+      "id": "creativecompat:a_natures_compass_guides_you_to_any_biome",
+      "text": "A nature's compass guides you to any biome"
+    },
+    {
+      "id": "creativecompat:give_your_pet_a_pet_bed_if_it_dies_it_comes",
+      "text": "Give your pet a pet bed: if it dies, it comes back there the next morning"
+    },
+    {
+      "id": "creativecompat:use_a_deed_of_ownership_on_your_pet_then_let",
+      "text": "Use a deed of ownership on your pet, then let another player use it on the pet to make it theirs"
+    },
+    {
+      "id": "creativecompat:hook_a_mob_with_a_feather_on_a_stick_and",
+      "text": "Hook a mob with a feather on a stick and your cats nearby attack it, stronger and tougher for 10 seconds",
+      "config": "creativecompat-common:cats.featherHooksMobs"
+    },
+    {
+      "id": "creativecompat:a_rotten_apple_turns_a_horse_into_a_zombie",
+      "text": "A rotten apple turns a horse into a zombie horse, and a sinister carrot turns that into a skeleton horse"
+    },
+    {
+      "id": "creativecompat:bind_a_flute_to_your_horse_and_play_it_to",
+      "text": "Bind a flute to your horse and play it to call the horse to you"
+    },
+    {
+      "id": "creativecompat:piles_of_books_near_an_enchanting_table",
+      "text": "Piles of books near an enchanting table count: four books, or three enchanted books, are worth one bookshelf"
+    },
+    {
+      "id": "creativecompat:an_end_crystal_on_a_pedestal_where_a",
+      "text": "An end crystal on a pedestal where a bookshelf would stand gives an enchanting table 3 bookshelves of power",
+      "dimension": "minecraft:the_end"
+    },
+    {
+      "id": "creativecompat:make_your_own_music_discs_at_the_etching",
+      "text": "Make your own music discs at the etching table from blank discs and music labels"
+    },
+    {
+      "id": "creativecompat:an_album_cover_holds_nine_discs_and_an_album",
+      "text": "An album cover holds nine discs, and an album jukebox plays them in order"
+    },
+    {
+      "id": "creativecompat:a_boombox_plays_its_disc_while_you_carry_it",
+      "text": "A boombox plays its disc while you carry it; others hear it only while you hold it, and [{key:key.sneak}] + right-click pauses it"
+    },
+    {
+      "id": "creativecompat:lay_gunpowder_as_a_fuse_trail_to_set_off_tnt",
+      "text": "Lay gunpowder as a fuse trail to set off TNT from a distance"
+    },
+    {
+      "id": "creativecompat:honeycomb_and_tallow_wax_copper_iron_and",
+      "text": "Honeycomb and tallow wax copper, iron and glass; steel wool scrubs rust, oxidation and wax off metal"
+    },
+    {
+      "id": "creativecompat:hold_two_matchmakers_rings_and_use_one_on_a",
+      "text": "Hold two matchmaker's rings and use one on a villager to marry it to another unmarried villager within 5 blocks"
+    },
+    {
+      "id": "creativecompat:catch_a_small_slime_in_a_bucket_it_jiggles",
+      "text": "Catch a small slime in a bucket: it jiggles when you stand in a slime chunk"
+    },
+    {
+      "id": "creativecompat:a_storage_crate_holds_640_items_of_any_kind",
+      "text": "A storage crate holds 640 items of any kind, whatever their stack size"
+    },
+    {
+      "id": "creativecompat:fill_a_feeding_trough_and_nearby_animals",
+      "text": "Fill a feeding trough and nearby animals feed and breed on their own"
+    },
+    {
+      "id": "creativecompat:pistons_can_push_chests_and_other_storage",
+      "text": "Pistons can push chests and other storage blocks, and dispensers can place blocks"
+    },
+    {
+      "id": "creativecompat:obsidian_pressure_plates_only_trigger_for",
+      "text": "Obsidian pressure plates only trigger for players"
+    },
+    {
+      "id": "creativecompat:an_ender_watcher_gives_a_redstone_signal",
+      "text": "An ender watcher gives a redstone signal when a player looks at it, stronger near its center"
+    },
+    {
+      "id": "creativecompat:animals_wont_cross_grates_and_items_fall",
+      "text": "Animals won't cross grates, and items fall through them"
+    },
+    {
+      "id": "creativecompat:cog_blocks_carry_analog_redstone_signals_in",
+      "text": "Cog blocks carry analog redstone signals in every direction, up and down too, one level weaker per block"
+    },
+    {
+      "id": "creativecompat:a_powered_gold_door_or_trapdoor_locks_as_it",
+      "text": "A powered gold door or trapdoor locks as it is, open or closed: no hand can move it"
+    },
+    {
+      "id": "creativecompat:hold_shulker_shells_in_both_hands_and_sneak",
+      "text": "Hold shulker shells in both hands and [{key:key.sneak}] + right-click a chest to pack it, items and all, into a shulker box",
+      "dimension": "minecraft:the_end"
+    },
+    {
+      "id": "creativecompat:wrap_items_in_a_present_with_a_note_only_the",
+      "text": "Wrap items in a present with a note; only the named player can open it"
+    },
+    {
+      "id": "creativecompat:sacks_keep_their_contents_when_picked_up_but",
+      "text": "Sacks keep their contents when picked up, but carrying more than three filled ones slows you down"
+    },
+    {
+      "id": "creativecompat:rename_a_key_to_set_its_code_then_lock_safes",
+      "text": "Rename a key to set its code, then lock safes and netherite doors with it"
+    },
+    {
+      "id": "creativecompat:a_faucet_empties_the_cauldron_jar_tank_hive",
+      "text": "A faucet empties the cauldron, jar, tank, hive or chest behind it into what is below; open it by hand or with redstone"
+    },
+    {
+      "id": "creativecompat:bellows_speed_up_furnaces_smokers_kilns_and",
+      "text": "Bellows speed up furnaces, smokers, kilns and campfires; press them by hand, by jumping on them or with redstone"
+    },
+    {
+      "id": "creativecompat:soap_washes_dye_wax_rust_and_oxidation_off",
+      "text": "Soap washes dye, wax, rust and oxidation off blocks, and dye off sheep, dog collars and items"
+    },
+    {
+      "id": "creativecompat:right_click_bamboo_spikes_with_a_lingering",
+      "text": "Right-click bamboo spikes with a lingering potion and they pass its effect on, 16 times"
+    },
+    {
+      "id": "creativecompat:right_click_a_globe_to_read_your_x_and_z",
+      "text": "Right-click a globe to read your X and Z coordinates, and an altimeter to read your height",
+      "config": "supplementaries-client:blocks.globe.show_coordinates"
+    },
+    {
+      "id": "creativecompat:catch_small_animals_and_most_babies_in_a",
+      "text": "Catch small animals and most babies in a cage; bees, slimes and other tiny mobs also fit in a jar"
+    },
+    {
+      "id": "creativecompat:push_a_flint_block_past_an_iron_block_with_a",
+      "text": "Push a flint block past an iron block with a piston to strike fire"
+    },
+    {
+      "id": "creativecompat:bombs_hurt_mobs_but_break_only_fragile",
+      "text": "Bombs hurt mobs but break only fragile blocks such as plants, and they set off TNT; blue bombs set off nearby Creepers"
+    },
+    {
+      "id": "creativecompat:a_trowel_places_a_random_block_from_your",
+      "text": "A trowel places a random block from your hotbar, good for blending floors, walls and paths"
+    },
+    {
+      "id": "creativecompat:a_warp_stone_teleports_you_to_your_waystones",
+      "text": "A warp stone teleports you to your waystones from anywhere, once every 5 minutes"
+    },
+    {
+      "id": "creativecompat:when_you_die_your_corpse_keeps_your_items",
+      "text": "When you die, your corpse keeps your items, curios and cosmetic armor; an emptied corpse disappears after 5 minutes",
+      "config": "creativecompat-common:corpses.enabled"
+    },
+    {
+      "id": "creativecompat:a_village_that_loses_5_iron_golems_within_10",
+      "text": "A village that loses 5 Iron Golems within 10 minutes summons no more for 20 minutes; golems you build don't count",
+      "config": "creativecompat-common:golems.enabled"
+    },
+    {
+      "id": "creativecompat:kill_everything_a_monster_box_spawns_for_a",
+      "text": "Kill everything a monster box spawns for a reward; it arms again after an hour, and breaks only while you hold [{key:key.sneak}]",
+      "config": "creativecompat-common:monster_box.vaultMode"
+    },
+    {
+      "id": "creativecompat:drop_an_item_on_the_trash_slot_beside_your",
+      "text": "Drop an item on the trash slot beside your inventory to delete it; click the empty slot to take the last one back"
+    },
+    {
+      "id": "creativecompat:press_shift_t_over_an_item_or_while_looking",
+      "text": "Press [{key:key.creativecompat.share}] over an item, or while looking at a mob, to show it to everyone in chat"
+    },
+    {
+      "id": "creativecompat:lost_a_pet_or_its_bed_place_wear_or_hold_a",
+      "text": "Lost a pet, or its bed? Place, wear or hold a wayward lantern and it finds its way back to you"
+    },
+    {
+      "id": "creativecompat:banners_can_hang_under_blocks_and_from_rope",
+      "text": "Banners can hang under blocks and from rope"
+    },
+    {
+      "id": "creativecompat:right_click_a_belt_sail_seat_toolbox_fridge",
+      "text": "Right-click a belt, sail, seat, toolbox, fridge, kitchen counter or smokestack with a dye to color it in place"
+    },
+    {
+      "id": "creativecompat:a_faucet_on_a_water_source_or_a_waterlogged",
+      "text": "A faucet on a water source or a waterlogged block never runs dry"
+    },
+    {
+      "id": "creativecompat:blow_air_through_a_wet_sponge_next_to_soap",
+      "text": "Blow air through a wet sponge next to soap with a bellows or fan to wash dye off items and blocks"
+    },
+    {
+      "id": "creativecompat:mix_treats_of_one_family_in_a_jar_such_as",
+      "text": "Mix treats of one family in a jar, such as cookies, candies or berries; the top one comes out first"
+    },
+    {
+      "id": "creativecompat:feed_a_horse_sugar_cubes_for_30_seconds_of",
+      "text": "Feed a horse sugar cubes for 30 seconds of extra speed; a block of sugar cubes dissolves in water"
+    },
+    {
+      "id": "creativecompat:jar_capacity",
+      "text": "A jar holds 12 bottles of a fluid, 12 treats or 36 of a dust, and keeps them when you break it"
+    }
+  ]
+}

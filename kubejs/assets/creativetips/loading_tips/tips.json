@@ -2,6 +2,7 @@
   "override": true,
   "priority": 10,
   "remove": [
+    "loading_tips:cactus_blocks_destroy_items",
     "loading_tips:dont_dig_straight_down",
     "loading_tips:wearing_gold_prevents_piglin_attacks",
     "loading_tips:barter_with_piglins_using_gold_ingots",
@@ -245,7 +246,7 @@
     },
     {
       "id": "loading_tips:pigs_love_carrots",
-      "text": "Pigs breed with carrots, potatoes, beetroot or golden carrots, and have litters of 2 to 3 piglets"
+      "text": "Pigs breed with carrots, potatoes, beetroot or golden carrots, and have litters of 1 to 3 piglets"
     },
     {
       "id": "loading_tips:shear_sheep_for_more_wool",
@@ -265,11 +266,13 @@
     },
     {
       "id": "loading_tips:blazes_are_weak_to_snowballs",
-      "text": "Blazes are weak to snowballs"
+      "text": "Blazes are weak to snowballs",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:soul_sand_slows_you_down",
-      "text": "Soul sand slows you down unless your boots have Soul Speed, which makes you faster on soul sand and soul soil"
+      "text": "Soul sand slows you down unless your boots have Soul Speed, which makes you faster on soul sand and soul soil",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:scaffolding_is_great_for_building",
@@ -329,7 +332,7 @@
     },
     {
       "id": "loading_tips:frogs_eat_small_slimes_and_magma_cubes",
-      "text": "Frogs eat small Slimes for slimeballs and small Magma Cubes for froglight in the Frog's colour, set by its biome"
+      "text": "Frogs eat small Slimes for slimeballs and small Magma Cubes for froglight in the Frog's color, set by its biome"
     },
     {
       "id": "loading_tips:mud_is_made_from_dirt_and_water",
@@ -349,7 +352,7 @@
     },
     {
       "id": "loading_tips:campfires_can_cook_four_items",
-      "text": "Campfires place unlit and cook four items; rain puts one out unless a hay bale, thatch, coal, charcoal, coke or dried kelp block is under it"
+      "text": "Campfires place unlit and cook four items"
     },
     {
       "id": "loading_tips:bells_alert_villagers_to_raids",
@@ -385,7 +388,8 @@
     },
     {
       "id": "loading_tips:chorus_fruit_teleports_you_randomly",
-      "text": "Chorus fruit teleports you randomly"
+      "text": "Chorus fruit teleports you randomly",
+      "dimension": "minecraft:the_end"
     },
     {
       "id": "loading_tips:gold_apples_give_extra_health_hearts",
@@ -441,7 +445,8 @@
     },
     {
       "id": "loading_tips:fireballs_can_be_hit_back_at_ghasts",
-      "text": "Fireballs can be hit back at Ghasts"
+      "text": "Fireballs can be hit back at Ghasts",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:magma_blocks_deal_damage_when_stepped_on",
@@ -449,7 +454,7 @@
     },
     {
       "id": "loading_tips:ice_blocks_melt_near_light_sources",
-      "text": "Ice melts near bright light, but packed and blue ice never do"
+      "text": "Ice melts near bright light, packed ice near lava or magma, and blue ice only where lava touches it"
     },
     {
       "id": "loading_tips:blue_ice_is_the_slipperiest_block",
@@ -457,11 +462,13 @@
     },
     {
       "id": "loading_tips:lava_flows_further_in_the_nether",
-      "text": "Lava flows further in the Nether"
+      "text": "Lava flows further in the Nether",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:water_cannot_be_placed_in_the_nether",
-      "text": "Water cannot be placed in the Nether, except in a cauldron"
+      "text": "Water cannot be placed in the Nether, except in a cauldron",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:sponge_blocks_soak_up_nearby_water",
@@ -473,23 +480,27 @@
     },
     {
       "id": "loading_tips:beacons_require_a_pyramid_base",
-      "text": "A beacon's pyramid size unlocks effects, a richer base block strengthens them, payment sets the range, glass colours the beam"
+      "text": "A beacon's pyramid size unlocks effects, a richer base block strengthens them, payment sets the range, glass colors the beam"
     },
     {
       "id": "loading_tips:elytra_let_you_glide_through_the_sky",
-      "text": "Elytra let you glide from a height; repair them with phantom membrane"
+      "text": "Elytra let you glide from a height; repair them with phantom membrane",
+      "dimension": "minecraft:the_end"
     },
     {
       "id": "loading_tips:fireworks_boost_your_elytra_flight",
-      "text": "Fireworks boost elytra flight; a campfire below lifts you and a soul campfire pulls you down"
+      "text": "Fireworks boost elytra flight",
+      "dimension": "minecraft:the_end"
     },
     {
       "id": "loading_tips:shulker_boxes_are_portable_chests",
-      "text": "Shulker boxes keep their items when broken; craft them from shulker shells, dropped by Shulkers in End Cities"
+      "text": "Shulker boxes keep their items when broken; craft them from shulker shells, dropped by Shulkers in End Cities",
+      "dimension": "minecraft:the_end"
     },
     {
       "id": "loading_tips:end_crystals_respawn_the_ender_dragon",
-      "text": "End crystals respawn the Ender Dragon"
+      "text": "End crystals respawn the Ender Dragon",
+      "dimension": "minecraft:the_end"
     },
     {
       "id": "loading_tips:silverfish_spawn_from_infested_blocks_and",
@@ -581,19 +592,23 @@
     },
     {
       "id": "loading_tips:magma_cubes_are_immune_to_fire",
-      "text": "Magma cubes are immune to fire"
+      "text": "Magma cubes are immune to fire",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:piglin_brutes_never_barter",
-      "text": "Piglin Brutes never barter"
+      "text": "Piglin Brutes never barter",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:hoglins_are_afraid_of_warped_fungus_nether",
-      "text": "Hoglins breed with crimson fungus and flee warped fungus, portals and respawn anchors; out of the Nether they become Zoglins"
+      "text": "Hoglins breed with crimson fungus and flee warped fungus, portals and respawn anchors; out of the Nether they become Zoglins",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:bastions_are_full_of_gold_blocks",
-      "text": "Bastions hold gold blocks and rich loot, Pigstep disc included"
+      "text": "Bastions hold gold blocks and rich loot, Pigstep disc included",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:compasses_point_to_world_spawn",
@@ -602,10 +617,6 @@
     {
       "id": "loading_tips:daylight_detectors_activate_when_exposed_to",
       "text": "Daylight detectors give a signal in sunlight, or at night once clicked to invert them"
-    },
-    {
-      "id": "loading_tips:cactus_blocks_destroy_items",
-      "text": "Cactus blocks destroy items"
     },
     {
       "id": "loading_tips:sand_falls_if_there_is_no_block_below",
@@ -665,15 +676,18 @@
     },
     {
       "id": "loading_tips:nether_gold_ore_drops_nuggets",
-      "text": "Nether gold ore and gilded blackstone drop gold nuggets"
+      "text": "Nether gold ore and gilded blackstone drop gold nuggets",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:twisting_vines_grow_upward",
-      "text": "Twisting vines grow up and weeping vines grow down; both can be climbed"
+      "text": "Twisting vines grow up and weeping vines grow down; both can be climbed",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:basalt_forms_from_blue_ice_and_lava",
-      "text": "Lava flowing over soul soil next to blue ice turns into basalt"
+      "text": "Lava flowing over soul soil next to blue ice turns into basalt",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:cobblestone_forms_from_water_and_lava",
@@ -697,11 +711,13 @@
     },
     {
       "id": "loading_tips:shulkers_fire_levitation_bullets",
-      "text": "Shulkers fire levitation bullets"
+      "text": "Shulkers fire levitation bullets",
+      "dimension": "minecraft:the_end"
     },
     {
       "id": "loading_tips:end_ships_hold_the_elytra",
-      "text": "Every player can take an elytra from each End ship"
+      "text": "Every player can take an elytra from each End ship",
+      "dimension": "minecraft:the_end"
     },
     {
       "id": "loading_tips:armor_stands_can_hold_any_item",
@@ -861,7 +877,7 @@
     },
     {
       "id": "loading_tips:phantoms_spawn_if_you_havent_slept_for_three",
-      "text": "Phantoms spawn after three nights without sleep; wind chimes keep them away"
+      "text": "Phantoms come once you have played for two hours without sleep; wind chimes keep them away"
     },
     {
       "id": "loading_tips:slow_falling_potions_are_made_using_phantom",
@@ -933,31 +949,38 @@
     },
     {
       "id": "loading_tips:end_crystal_beams_can_be_blocked_with_blocks_to",
-      "text": "End crystal beams can be blocked with blocks to stop the Dragon's heal"
+      "text": "End crystal beams can be blocked with blocks to stop the Dragon's heal",
+      "dimension": "minecraft:the_end"
     },
     {
       "id": "loading_tips:the_dragon_breath_can_be_collected_in_glass",
-      "text": "The dragon breath can be collected in glass bottles"
+      "text": "The dragon breath can be collected in glass bottles",
+      "dimension": "minecraft:the_end"
     },
     {
       "id": "loading_tips:lingering_potions_are_made_using_dragon_breath",
-      "text": "Lingering potions are made using dragon breath"
+      "text": "Lingering potions are made using dragon breath",
+      "dimension": "minecraft:the_end"
     },
     {
       "id": "loading_tips:wither_skeletons_only_spawn_in_nether_fortresses",
-      "text": "Wither Skeletons spawn only in Nether Fortresses and sometimes drop their skull"
+      "text": "Wither Skeletons spawn only in Nether Fortresses and sometimes drop their skull",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:wither_skulls_are_needed_to_summon_the_wither",
-      "text": "Three Wither Skeleton skulls on a T of soul sand or soul soil summon the Wither, which drops a Nether star"
+      "text": "Three Wither Skeleton skulls on a T of soul sand or soul soil summon the Wither, which drops a Nether star",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:netherite_armor_is_fireproof_and_wont_burn_in",
-      "text": "Netherite armor is fireproof and won't burn in lava"
+      "text": "Netherite armor is fireproof and won't burn in lava",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:ancient_debris_is_most_common_at_y_level_15_in",
-      "text": "Ancient debris is most common around y 15 in the Nether and smelts into netherite scrap"
+      "text": "Ancient debris is most common around y 15 in the Nether and smelts into netherite scrap",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:lodestones_allow_compasses_to_point_to_a",
@@ -965,27 +988,33 @@
     },
     {
       "id": "loading_tips:piglins_love_gold_and_will_barter_with_you_for",
-      "text": "Piglins love gold and will barter with you for it"
+      "text": "Piglins love gold and will barter with you for it",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:wear_gold_armor_to_stop_piglins_from_attacking",
-      "text": "Wear gold armor to stop Piglins from attacking you"
+      "text": "Wear gold armor to stop Piglins from attacking you",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:piglin_brutes_protect_bastions_and_cannot_be",
-      "text": "Piglin Brutes protect Bastions and cannot be distracted by gold"
+      "text": "Piglin Brutes protect Bastions and cannot be distracted by gold",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:zombified_piglins_are_neutral_until_you_attack",
-      "text": "Zombified Piglins are neutral until you attack them"
+      "text": "Zombified Piglins are neutral until you attack them",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:ghast_tears_are_used_to_brew_regeneration",
-      "text": "Ghast tears are used to brew Regeneration potions"
+      "text": "Ghast tears are used to brew Regeneration potions",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:magma_cream_is_used_for_fire_resistance_potions",
-      "text": "Magma cream is used for Fire Resistance potions"
+      "text": "Magma cream is used for Fire Resistance potions",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:ruined_portals_appear_in_both_the_overworld_and",
@@ -993,15 +1022,18 @@
     },
     {
       "id": "loading_tips:respawn_anchors_allow_you_to_set_your_spawn_in",
-      "text": "Respawn anchors, made from crying obsidian and charged with glowstone, set your spawn in the Nether and explode elsewhere"
+      "text": "Respawn anchors, made from crying obsidian and charged with glowstone, set your spawn in the Nether and explode elsewhere",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:blackstone_can_be_used_as_a_substitute_for",
-      "text": "Blackstone can be used as a substitute for cobblestone"
+      "text": "Blackstone can be used as a substitute for cobblestone",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:basalt_deltas_are_home_to_magma_cubes_and_ash",
-      "text": "Basalt Deltas are home to Magma Cubes and ash particles"
+      "text": "Basalt Deltas are home to Magma Cubes and ash particles",
+      "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:crafting_coal_into_a_block_of_coal_gives_you_8",
@@ -1026,6 +1058,16 @@
     {
       "id": "loading_tips:frost_walker_boots_let_you_walk_on_water_and",
       "text": "Frost Walker boots freeze the water under you so you can walk on it"
+    },
+    {
+      "id": "creativetips:jei_search_prefixes",
+      "text": "In the JEI search, @ finds a mod, # tooltip text, $ a tag and ^ a color, as in @create, $logs or ^red",
+      "weight": 3
+    },
+    {
+      "id": "creativetips:jei_search_combined",
+      "text": "Search words in JEI add up: @create ^red shows red Create items, and a minus leaves items out, as in ^red -@create",
+      "weight": 3
     }
   ]
 }

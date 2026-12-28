@@ -238,7 +238,7 @@
 
 #Phantoms: when they come, whom they attack, what Phantom Bane does to them (server side, read live).
 [phantoms]
-	#Time without sleep before phantoms come, as a multiple of vanilla's 3 days. 2.0 = 6 days, 1.0 = vanilla.
+	#Time without sleep before phantoms come, as a multiple of vanilla's hour of play (72000 ticks). 2.0 = 2 hours.
 	#Range: 0.1 ~ 100.0
 	insomniaMultiplier = 2.0
 	#true: phantoms attack only players who have gone that long without sleep. false: anyone in reach, as in
@@ -251,6 +251,15 @@
 	#fly away. 0 = none despawns.
 	#Range: 0 ~ 600
 	baneDespawnSeconds = 10
+
+#Tips in chat: the pack's own loading screen tips, one at a time (server side, read live).
+[chat_tips]
+	#true: each player gets a tip in chat now and then. A player turns their own off with
+	#/playersettings tips off. false: nobody gets any.
+	enabled = true
+	#Minutes of a player's own play time between two tips.
+	#Range: 1 ~ 1440
+	minutes = 20
 
 #Chunk saving: protects chunk data on its way to the region file.
 [chunk_save]

@@ -366,8 +366,6 @@ var i = global.item;
 		[i.cr_filter, ['Craftable with tough fabric', col.eng]],
 		[i.cr_attribute_filter, ['Craftable with tough fabric', col.eng]],
 		[i.cr_nozzle, ['Craftable with tough fabric', col.eng]],
-		[i.cr_pulley, ['Craftable with tough fabric', col.eng]],
-		[i.cr_sail, ['Craftable with tough fabric', col.eng]],
 		[i.speaker, ['Make announcements in chat, display message on screen, or speak through narrator', col.rare]],
 		[i.woven_mesh, ['Craftable with tough fabric', col.eng]],
 		[i.mechanical_crafter, ['Crafted with gold', col.eng]],

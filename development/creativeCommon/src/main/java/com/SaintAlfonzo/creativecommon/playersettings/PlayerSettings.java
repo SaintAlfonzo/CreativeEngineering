@@ -2,6 +2,7 @@
 package com.SaintAlfonzo.creativecommon.playersettings;
 
 import com.SaintAlfonzo.creativecommon.CommonConfig;
+import com.SaintAlfonzo.creativecommon.loadingtips.ChatTips;
 import com.mojang.logging.LogUtils;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -189,6 +190,7 @@ public final class PlayerSettings {
 		for (Action a : new Action[] {Action.SAVE, Action.RESTORE, Action.FORGET}) {
 			root.then(Commands.literal(a.name().toLowerCase(java.util.Locale.ROOT)).executes(ctx -> command(ctx.getSource(), a)));
 		}
+		root.then(ChatTips.command()); // the player's own switch for tips in chat
 		event.getDispatcher().register(root);
 	}
 
