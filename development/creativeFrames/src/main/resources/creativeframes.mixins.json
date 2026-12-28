@@ -5,10 +5,25 @@
 	"compatibilityLevel": "JAVA_17",
 	"plugin": "com.SaintAlfonzo.creativeframes.FramesMixinPlugin",
 	"mixins": [
+		"BlueprintCountMixin",
 		"ContraptionOldFramesMixin",
+		"CopycatLockMixin",
+		"CopycatRulesMixin",
+		"CreateCopycatRulesMixin",
+		"CreateWrenchClickMixin",
+		"FramedBlockToolsMixin",
+		"FramedDeformToolsMixin",
+		"FramedHarvestMixin",
+		"FramedLeftClickToolsMixin",
+		"FramedSplitLineMixin",
+		"MultiCopycatRulesMixin",
 		"TemplateOldFramesMixin"
 	],
-	"client": [],
+	"client": [
+		"client.CopycatGlowMixin",
+		"client.OverlayItemToolsMixin",
+		"client.OverlayToolsMixin"
+	],
 	"injectors": {
 		"defaultRequire": 1
 	}

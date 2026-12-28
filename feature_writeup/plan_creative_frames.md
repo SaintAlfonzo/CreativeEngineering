@@ -110,6 +110,13 @@ The main ones were listed to the owner on 2026-12-28; the owner answered with th
 - 3b: conversion of blocks and stacks is off in the code (`Conversion.READY`) until step 3f has plant support and slope collision; step 3f turns it on.
 - 3b: a structure with several palettes keeps its old blocks, which convert once placed. Files on disk are never rewritten.
 - 3b: old stacks with a `BlockStateTag`, and filled door stacks, stay as they are.
+- 3c: the tool clicks run after FTB Chunks' claim check (priority HIGH, registered last), not at HIGHEST, which would work inside claims.
+- 3c: the wrench turns a copycat shape around the clicked side, else around the next axis that changes it, and its inner blocks turn along. It never
+  makes another block of it (Stairs do not become Vertical Stairs). Fence, wall and pane turn only when locked. Shafts, cogwheels and pipes keep
+  Create's own wrench use, now without losing the inner block.
+- 3c: the hammer leaves a fluid inside a framed block to the bucket. On a collapsible block it collapses; the split line is the wrench's.
+- 3c: glowstone dust makes copycat shapes glow, as it does framed ones. A reinforced copycat shape looks no different.
+- 3c: a Blueprint copy of a shape made of parts (slab, board, byte, half layers) keeps the exact place of its parts; other shapes turn as placed.
 
 ## Jar findings (step 2, 2026-12-27)
 
@@ -166,7 +173,7 @@ one before. They finish before steps 7 (JEI order), 9 (runs) and 10 (hand-over) 
 | 2 | Block lists and JEI order | agent / owner | done 2026-12-28 | not run | none |
 | 3a | Mod skeleton, block table, registry, switches | agent | done 2026-12-28 | not run | none |
 | 3b | Extra data on copycat blocks; conversion of placed blocks, stacks, contraptions, schematics | agent | done 2026-12-28, switched off until 3f (`Conversion.READY`) | headless only | none |
-| 3c | Tools: Create wrench, Engineer's Hammer, Engineer's Screwdriver, Key, Reinforcement, Blueprint | agent | no | not run | 3b |
+| 3c | Tools: Create wrench, Engineer's Hammer, Engineer's Screwdriver, Key, Reinforcement, Blueprint | agent | done 2026-12-28 | headless only | 3b |
 | 3d | Stacking: 38 double blocks by placement | agent | no | not run | 3b |
 | 3e | New blocks: 24, the Horizontal Layer item, the tall door fixes | agent | no | not run | 3b |
 | 3f | Placement outline, Schematicannon, slope collision, rails on slopes | agent | no | not run | 3d, 3e |

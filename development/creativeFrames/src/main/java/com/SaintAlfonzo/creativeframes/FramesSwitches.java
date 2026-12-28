@@ -29,6 +29,20 @@ public final class FramesSwitches {
 	static {
 		put("TemplateOldFramesMixin", "Old framed blocks in structures and schematics convert as they are read.", "framedblocks", "copycats", "create");
 		put("ContraptionOldFramesMixin", "Old framed blocks on moving contraptions convert as they are read.", "framedblocks", "copycats", "create");
+		put("CopycatRulesMixin", "Copycat blocks always drop, burn like their inner block, and can be reinforced and glow.", "framedblocks", "copycats", "create");
+		put("MultiCopycatRulesMixin", "The same for copycat blocks with several inner blocks.", "framedblocks", "copycats", "create");
+		put("CreateCopycatRulesMixin", "The same for Create's copycat step and panel.", "framedblocks", "copycats", "create");
+		put("FramedHarvestMixin", "Framed iron doors, trapdoors and special pressure plates drop when broken by hand.", "framedblocks");
+		put("CopycatLockMixin", "The Framed Key locks the shape of copycat fences, walls, panes and stairs.", "framedblocks", "copycats", "create");
+		put("CreateWrenchClickMixin", "Other wrenches and the Engineer's Hammer follow the tool rules on copycat blocks.", "copycats", "create");
+		put("FramedBlockToolsMixin", "Engineer's Hammer and Screwdriver work on framed blocks.", "framedblocks");
+		put("FramedLeftClickToolsMixin", "Left click with the new tools: chest latch, water in plates, item frame background, see-through side.", "framedblocks");
+		put("FramedDeformToolsMixin", "Left click with the Engineer's Hammer: collapse a block, move a prism corner.", "framedblocks");
+		put("FramedSplitLineMixin", "The Engineer's Hammer collapses a collapsible block and does not turn its split line.", "framedblocks");
+		put("BlueprintCountMixin", "The Framed Blueprint takes the right number of inner blocks when two parts hold the same one.", "framedblocks");
+		put("CopycatGlowMixin", "Copycat blocks made to glow light up at once.", "copycats", "create");
+		put("OverlayToolsMixin", "Hints at the crosshair show for the new tools.", "framedblocks");
+		put("OverlayItemToolsMixin", "The rest of these hints.", "framedblocks");
 	}
 
 	private FramesSwitches() {}

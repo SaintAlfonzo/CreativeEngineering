@@ -22,5 +22,6 @@ public final class FrameRegistry {
 		BLOCKS.register(bus);
 		ITEMS.register(bus);
 		BLOCK_ENTITIES.register(bus);
+		ReinforcementDrop.SERIALIZERS.register(bus);
 	}
 }
