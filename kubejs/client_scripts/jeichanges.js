@@ -11,9 +11,17 @@ function hideWaxedCopper(e) {
 	(global.copperFamilies || []).forEach(c => c.waxed.forEach(id => e.hide(id)));
 }
 
+// Creative Frames: old framed and copycat items another block took over, and the dropped tools (startup jei/frames.js).
+// They keep working and carry no "removed item" tooltip, so they are not in global.removedItems.
+function hideOldFrames(e) {
+	if (!Platform.isLoaded('creativeframes')) return;
+	global.jeiFrames.hidden.forEach(id => { if (Item.exists(id)) e.hide(id); });
+}
+
 JEIEvents.hideItems(e => {
 	hideRemovedItems(e);
 	hideWaxedCopper(e);
+	hideOldFrames(e);
 });
 
 // ============================================================

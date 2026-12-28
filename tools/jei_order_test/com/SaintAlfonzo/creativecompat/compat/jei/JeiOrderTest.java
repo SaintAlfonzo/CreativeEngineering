@@ -28,7 +28,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * Runs the pack's JEI order definition in the pack's own Rhino, then places and sorts every id of the dumps
@@ -43,12 +45,15 @@ public final class JeiOrderTest {
 			CC + "_lib/multiblock_dict.js", CC + "func/tag_helper.js",
 			"development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering/func/copper_families.js",
 			"development/creativeCompat/src/main/resources/kubejs_startup/creativecompat/func/jei_order.js",
-			"kubejs/startup_scripts/jei/mod_homes.js", "kubejs/startup_scripts/jei/order.js", "tools/jei_order_test/collect.js"};
+			"kubejs/startup_scripts/jei/mod_homes.js", "kubejs/startup_scripts/jei/frames.js", "kubejs/startup_scripts/jei/order.js", "tools/jei_order_test/collect.js"};
 	/** plan_jei_order.md section 2. */
 	private static final List<String> SECTIONS = List.of("gear", "guns", "arrows", "wood", "resources", "metal", "nether_materials",
 			"end_materials", "pets", "music_discs", "exposure", "spawn_eggs", "bubbles", "utility", "engineering", "farming", "food",
 			"environment", "vegetation", "earth", "nether_earth", "end_earth", "building_sets", "decor", "train_decor", "oxidized",
 			"cosmetics", "simple_magic", "magic_mods", "botania", "flesh", "potions", "effects", "technical");
+
+	/** The block table of Creative Frames, in JEI order. */
+	private static final String FRAMES = "development/creativeFrames/src/main/resources/creativeframes/blocks.json";
 
 	private static int failed;
 
@@ -144,6 +149,43 @@ public final class JeiOrderTest {
 		check(names.indexOf("minecraft:cut_copper") < cut, "the clean item stays in its own section");
 		check(names.indexOf("effect:minecraft:speed") > names.indexOf("minecraft:tipped_arrow"), "effects after potions");
 		check(names.indexOf("ftbquests:barrier") > names.indexOf("effect:minecraft:luck"), "technical items end the list");
+		frames(root, ran.getAsJsonArray("framesHidden"), placed, names);
+	}
+
+	/** Creative Frames: the shown items stand together in the table's order, the hidden ones are not among them. */
+	private static void frames(Path root, JsonArray hidden, Placements placed, List<String> names) throws Exception {
+		List<String> want = new ArrayList<>();
+		Set<String> gone = new TreeSet<>();
+		for (JsonElement e : frameRows(root)) {
+			JsonObject row = e.getAsJsonObject();
+			if (row.has("replaces")) row.getAsJsonArray("replaces").forEach(old -> gone.add(old.getAsString()));
+			(row.has("order") ? want : gone).add(row.get("id").getAsString());
+		}
+		List<String> got = names.stream().filter(n -> {
+			Placement p = n.contains("{") || n.startsWith("fluid:") || n.startsWith("effect:") || n.startsWith("multiblock:") ? null
+					: placed.placeOf(new TypedId("item", new ResourceLocation(n)));
+			return p != null && !p.isHome() && p.pathString().equals("building_sets/frames");
+		}).toList();
+		same(got.stream().filter(want::contains).toList(), want, "framed blocks in the order of creative_frames_blocks.csv");
+		// every style of the headstock is an item; the table has one row for all
+		same(got.stream().filter(n -> !want.contains(n)).collect(Collectors.toCollection(TreeSet::new)),
+				names.stream().filter(n -> n.startsWith("railways:copycat_headstock_")).collect(Collectors.toCollection(TreeSet::new)),
+				"the other headstock styles, nothing else");
+		int plain = got.indexOf("railways:copycat_headstock");
+		check(got.subList(plain, plain + 7).stream().allMatch(n -> n.startsWith("railways:copycat_headstock")), "headstock styles side by side");
+		int start = names.indexOf(got.get(0));
+		same(names.subList(start, start + got.size()), got, "framed blocks stand together, " + got.size() + " items");
+		Set<String> hides = new TreeSet<>();
+		hidden.forEach(e -> hides.add(e.getAsString()));
+		same(hides, gone, "hidden: the " + gone.size() + " replaced and dropped items");
+		same(hides.stream().filter(id -> !names.contains(id)).toList(), List.of(), "every hidden id is in the dumps");
+		// neither shown nor hidden: a new or renamed item the table lacks
+		same(names.stream().filter(n -> n.matches("(framedblocks|copycats|creativeframes):.*|create:copycat_.*") && !got.contains(n) && !hides.contains(n)).toList(),
+				List.of(), "no framed or copycat item is in neither list");
+	}
+
+	private static JsonArray frameRows(Path root) throws Exception {
+		return JsonParser.parseString(Files.readString(root.resolve(FRAMES))).getAsJsonObject().getAsJsonArray("rows");
 	}
 
 	private static Map<String, Set<ResourceLocation>> dumpIds(Path root, Definition def) throws Exception {
@@ -154,6 +196,11 @@ public final class JeiOrderTest {
 				JsonParser.parseString(Files.readString(f)).getAsJsonObject().getAsJsonArray("items").forEach(e -> ids.get("item").add(new ResourceLocation(e.getAsString())));
 			}
 		}
+		// the mod's own new items, until a dump holds them
+		frameRows(root).forEach(e -> {
+			String id = e.getAsJsonObject().get("id").getAsString();
+			if (id.startsWith("creativeframes:")) ids.get("item").add(new ResourceLocation(id));
+		});
 		for (String id : JsonParser.parseString(Files.readString(root.resolve("kubejs/exported/fluids.json"))).getAsJsonObject().keySet()) {
 			if (!id.contains("flowing") && !id.equals("minecraft:empty")) ids.get("fluid").add(new ResourceLocation(id));
 		}

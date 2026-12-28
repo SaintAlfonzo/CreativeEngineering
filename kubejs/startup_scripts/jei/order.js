@@ -355,7 +355,10 @@ global.jeiOrder.define({
 			{ id: 'earth' },
 			{ id: 'nether_earth' },
 			{ id: 'end_earth' },
-			{ id: 'building_sets', sort: ['group:color', 'mod', 'creative'] },
+			{ id: 'building_sets', sort: ['group:color', 'mod', 'creative'], children: [
+				// Creative Frames: framed and copycat blocks of all mods, the order of creative_frames_blocks.csv (jei/frames.js)
+				{ id: 'frames', sort: ['list'], list: global.jeiFrames.list },
+			] },
 			{ id: 'decor' },
 			{ id: 'train_decor' },
 			// every aged and waxed state, by its clean item's own place (R12): Creative Oxidation's stages are NBT on the

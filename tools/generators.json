@@ -608,6 +608,13 @@
 			"apply": "restart (startup script)"
 		},
 		{
+			"id": "frame_jei",
+			"script": "tools/gen_frame_jei.py",
+			"groups": ["jei"],
+			"outputs": ["kubejs/startup_scripts/jei/frames.js"],
+			"apply": "restart (startup script)"
+		},
+		{
 			"id": "jei_order_report",
 			"script": "tools/jei_order_report.py",
 			"groups": ["reports", "jei"],

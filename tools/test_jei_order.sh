@@ -7,6 +7,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"; L="$HOME/.local/share/atlauncher/libra
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 cd "$ROOT"
 python3 tools/gen_jei_mod_homes.py --check
+python3 tools/gen_frame_jei.py --check   # reads development/creativeFrames/src/main/resources/creativeframes/blocks.json
 source tools/java_test_cp.sh
 CP="$CP:$(ls mods/rhino-forge-*.jar | head -1):$(find "$C/org.jetbrains/annotations" -name '*.jar' ! -name '*sources*' | sort | tail -1)"
 javac -proc:none -cp "$CP" -d "$T" development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/PackOrderTree.java \
