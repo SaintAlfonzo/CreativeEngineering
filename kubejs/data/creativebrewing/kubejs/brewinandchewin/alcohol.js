@@ -42,13 +42,22 @@ var paleJaneBark = Ingredient.of(i.any_bark).getStacks().isEmpty() ? i.tree_bark
 R.bncFermenting(Fluid.of(f.pale_jane, 1000), [i.honey_bottle, paleJaneBark, i.lily_of_the_valley, i.any_sweetener_brewing], f.rice_wine, e, 'pale_jane_from_rice_wine',
 	{ temperature: 4, time: 4800 })
 
+// Grain for beer, mead and vodka: 2 hops with Hearth and Harvest (mod-additions #64), else wheat
+var GRAIN = global.CD && global.CD.on('hearthandharvest') ? [i.hops, i.hops] : [i.wheat]
+
 // Beer: dandelion in place of wheat seeds
 R.remove({ id: 'brewinandchewin:fermenting/beer_from_water' }, e)
-R.bncFermenting(Fluid.of(f.beer, 1000), [i.wheat, i.dandelion, i.brown_mushroom], f.water, e, 'beer_from_water')
+R.bncFermenting(Fluid.of(f.beer, 1000), GRAIN.concat([i.dandelion, i.brown_mushroom]), f.water, e, 'beer_from_water')
 
 // Mead: red mushroom in place of wheat seeds (the only mead now; Vinery's is gone, alcohol.md B7.6)
 R.remove({ id: 'brewinandchewin:fermenting/mead_from_honey' }, e)
-R.bncFermenting(Fluid.of(f.mead, 1000), [i.wheat, i.red_mushroom, i.sweet_berries], f.honey, e, 'mead_from_honey')
+R.bncFermenting(Fluid.of(f.mead, 1000), GRAIN.concat([i.red_mushroom, i.sweet_berries]), f.honey, e, 'mead_from_honey')
+
+// Vodka: hops in place of wheat; without Hearth and Harvest upstream's recipe stays
+if (GRAIN.length > 1) {
+	R.remove({ id: 'brewinandchewin:fermenting/vodka_from_water' }, e)
+	R.bncFermenting(Fluid.of(f.vodka, 1000), [i.potato].concat(GRAIN, [i.wheat_seeds]), f.water, e, 'vodka_from_water')
+}
 
 // Bloody Mary: salt in place of sweet berries
 R.remove({ id: 'brewinandchewin:fermenting/bloody_mary_from_vodka' }, e)

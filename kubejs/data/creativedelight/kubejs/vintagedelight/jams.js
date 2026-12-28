@@ -149,7 +149,9 @@ ServerEvents.recipes(e => {
 		// Per jam, Fruits Delight's family: pot 4 fruit + sugar + lemon slice -> 1 jar (the new jams; the older jars have
 		// theirs above); 8 jars <-> 1 jam block, 8 bowls of jello <-> 1 jello block. Create: Spout and Item Drain at 125 mB
 		// a jar or bowl, 1000 mB compacts to a block; heated mixing: the pot's ingredients + 100 mB water -> 125 mB jam, a
-		// slime ball + 125 mB jam -> 125 mB melted jello. The cauldron chain is in the Vintage port (JamCauldrons).
+		// gelatin (slime ball without Hostile Delight) + 125 mB jam -> 125 mB melted jello. By hand a jar of jam and a gelatin in
+		// a bowl -> a jello; the jar comes back (sweeteners-and-syrups #2). The cauldron chain is in the Vintage port (JamCauldrons).
+		var GELATIN = global.has('hostiledelight') ? i.refinedgelatin : i.slime
 		packJams().filter(j => j.ok && (String(j.fruit).charAt(0) !== '#' || R.tagFilled(j.fruit))).forEach(j => {
 			var fruits = []
 			for (var k = 0; k < (j.fruitCount || 4); k++) fruits.push(j.fruit)
@@ -162,6 +164,8 @@ ServerEvents.recipes(e => {
 			R.shapeless(j.jelloBlock, eight(j.jello), e, j.n + '_jello_block')
 			R.shapeless(Item.of(j.jello, 8), [j.jelloBlock].concat(eight(i.bowl)), e, j.n + '_jello_from_block')
 
+			R.shapeless(j.jello, [j.jar, GELATIN, i.bowl], e, j.n + '_jello_from_jam')
+
 			if (!Platform.isLoaded('create')) return
 			R.createBottle(j.jello, j.melted, e, j.n + '_jello', { container: i.bowl, mb: 125 })
 			R.createCompacting(j.jelloBlock, Fluid.of(j.melted, 1000), e, j.n + '_jello_block')
@@ -169,7 +173,7 @@ ServerEvents.recipes(e => {
 			R.createBottle(j.jar, j.jam, e, j.n + '_jam_jar', { container: i.empty_mason_jar, mb: 125 })
 			if (j.n !== 'mulberry') R.createCompacting(j.block, Fluid.of(j.jam, 1000), e, j.n + '_jam_block')
 			R.createMixing(Fluid.of(j.jam, 125), pot.concat([Fluid.of(global.fluid.water, 100)]), e, j.n + '_jam', 'heated')
-			R.createMixing(Fluid.of(j.melted, 125), [i.slime, Fluid.of(j.jam, 125)], e, j.n + '_jello', 'heated')
+			R.createMixing(Fluid.of(j.melted, 125), [GELATIN, Fluid.of(j.jam, 125)], e, j.n + '_jello', 'heated')
 		})
 
 		//######################### Nut milk jar (dishes/jams #8) #########################

@@ -13,9 +13,10 @@ ServerEvents.recipes(e => {
 
 		//######################### Adzuki Curry #########################
 		// 4.1.2's grid craft took the raw beans and banana, like the Cooking Pot recipe. 6.0.3 takes the cooked ones,
-		// as the pack's other heatless crafts of pot dishes do; the Cooking Pot recipe keeps the raw ones.
+		// as the pack's other heatless crafts of pot dishes do; the Cooking Pot recipe (creativedelight/meal_slots.js) keeps the
+		// raw ones. Any root, and a pumpkin slice or any vegetable (dishes/meals #21).
 		R.remove({ id: 'abnormals_delight:neapolitan/adzuki_curry' }, e)
-		R.shapeless(i.adzuki_curry, [i.roasted_adzuki_beans, i.dried_banana, i.carrot, i.pumpkin_slice, i.bowl], e, 'adzuki_curry_cooked_manual_only')
+		R.shapeless(i.adzuki_curry, [i.roasted_adzuki_beans, i.dried_banana, i.t_heatless_root_vegetables, [i.pumpkin_slice, i.vegetables], i.bowl], e, 'adzuki_curry_cooked_manual_only')
 
 		//######################### Milk Bottles #########################
 		// Abnormals Delight turns Farmer's Delight's bucket <-> bottle recipes off while Neapolitan is loaded, so

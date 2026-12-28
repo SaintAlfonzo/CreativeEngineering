@@ -88,6 +88,13 @@ ServerEvents.recipes(e => {
 		R.ceBaking([fd.dough_pie_crust, i.t_cheese_wedge, i.milk, i.eggs, n(fd.veggie_cooked_zucchini, 2)], fd.dish_zucchini_quiche, e,
 			'zucchini_quiche', { exp: 0.1, time: 200, tool: i.t_bakeware_pie_tin })
 
+		//######################### Lasagna #########################
+		// Oven with a baking dish, not the pot (food family rule R22, pizza-pasta-and-pancakes #2); the pot's six slots, any
+		// cheese for the milk (baking/baked-goods #21), served in a bowl as before.
+		R.remove({ id: 'veggiesdelight:cooking/lasagna_pan' }, e)
+		R.ceBaking([i.any_dough, i.any_dough, i.tomato_sauce, i.any_cheese, [i.t_raw_bacon, i.raw_beef, i.raw_chicken, i.raw_mutton, i.raw_pork],
+			[i.any_bell_pepper, i.carrot, i.onion, i.zucchini]], i.lasagna_pan, e, 'lasagna_pan', Object.assign({}, F.ware.dish, { container: i.bowl }))
+
 		//######################### Vegan pizza ######################### Pizza family rule (food_families.md
 		// `pizza/whole`; owner, creativedelight/members #20, #30 R5): base row any dough, tomato sauce, any dough;
 		// toppings above (VD's own: bell pepper, a vegetable, onion). One shaped recipe (manual only) plus one assembly
@@ -108,10 +115,10 @@ ServerEvents.recipes(e => {
 		// Patty family (creativedelight/members #30 R11): the raw patty cooks by the cooking trio like any cooked cut piece
 		// (VD's own furnace, smoker and campfire recipes are replaced by the family's).
 		F.veggieCook(fd.veggie_vegetarian_patty, fd.veggie_cooked_vegetarian_patty)
-		// Miner's Delight's cave carrot (dishes/ingredients #43): cut for 2 raw patties, the baked one for 2 cooked ones
+		// Miner's Delight's cave carrot (dishes/ingredients #43): cut for 2 raw patties. The baked one cuts into Cave Carrot
+		// Patties instead (miners_delight/recipes.js; ruling B94), so one input has one result.
 		if (global.CD.on('miners_delight')) {
 			R.fdCutting(i.cave_carrot, i.any_knife, Item.of(fd.veggie_vegetarian_patty, 2), e, 'raw_veggie_patty_from_cave_carrot')
-			R.fdCutting(i.baked_cave_carrot, i.any_knife, Item.of(fd.veggie_cooked_vegetarian_patty, 2), e, 'cooked_veggie_patty_from_baked_cave_carrot')
 		}
 		// The Vegetarian Burger and the Zucchini Sandwich: creativedelight/sandwiches.js
 

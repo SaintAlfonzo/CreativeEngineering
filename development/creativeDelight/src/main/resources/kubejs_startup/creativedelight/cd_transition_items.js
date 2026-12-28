@@ -63,6 +63,8 @@ StartupEvents.registry('item', e => {
 		['bell_pepper_roll_orange'], ['bell_pepper_roll_white'], ['bell_pepper_roll_pink'],
 		['bell_pepper_roll_blue'], ['bell_pepper_roll_purple'], ['bell_pepper_roll_black'],
 		['cherry_blossom_roll'], ['calamari_roll'], ['glowing_calamari_roll'], ['rice_roll_royale'],
+		// Oceanic and Ocean's Delight rolls (CD oceanic_delight and oceansdelight recipes.js, ocean-foods #5)
+		['shrimp_roll'], ['egg_roll'], ['fish_egg_roll'], ['sea_pickle_roll'], ['fugu_roll'], ['elder_guardian_roll'],
 		['stuffed_zucchini_boat'],
 		['stuffed_zucchinis'],
 		['turnip_mutton_skewer'],

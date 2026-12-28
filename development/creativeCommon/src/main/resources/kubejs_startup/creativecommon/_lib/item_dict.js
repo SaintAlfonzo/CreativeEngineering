@@ -2655,6 +2655,8 @@ i.t_roasted_bell_pepper = '#creativedelight:roasted_bell_pepper';   // Rustic's 
 // Creative Delight jar replaces the 1.3.0 jar, so only Creative Delight's scripts use them.
 i.syrup                        = 'rusticdelight:syrup';
 i.t_syrup                      = '#rusticdelight:syrup';
+i.t_pancake_syrup              = '#supplementaries:pancake_syrup';  // what a placed pancake takes as syrup
+i.t_cooked_prickly_pear        = '#ecologics:cooked_prickly_pear';  // Ecologics is not in the pack; the juice returns with it
 i.syrup_coffee                 = 'rusticdelight:syrup_coffee';
 i.pumpkin_coffee               = 'rusticdelight:pumpkin_coffee';
 i.cherry_blossom_coffee        = 'rusticdelight:cherry_blossom_coffee';
@@ -2833,10 +2835,8 @@ i.t_gems_certus_quartz         = '#forge:gems/certus_quartz';
 i.t_chilipepper                = '#forge:chilipepper';
 i.t_exotic_fruit = '#creativedelight:exotic_fruit';
 i.t_fruit_salad_slice = '#creativedelight:fruit_salad_slice';
-// Field salad slot alternatives (dishes/meals #39; CD delightful/tags.js)
-i.t_field_salad_root  = '#creativedelight:field_salad/root';
+// Field salad nut slot (dishes/meals #39; CD creativedelight/meal_tags.js); its other slots: t_foraged, t_greens
 i.t_field_salad_nut   = '#creativedelight:field_salad/nut';
-i.t_field_salad_green = '#creativedelight:field_salad/green';
 // Vegetables for Veggie Noodles dough (dishes/meals #43; CD vintagedelight/tags.js)
 i.t_veggie_noodle_veg = '#creativedelight:veggie_noodle_veg';
 // Seeds eaten raw and used in edible-seed recipes (trail mix; dishes/ingredients #40; CD creativedelight/tags.js)
@@ -15892,7 +15892,10 @@ i.t_cooked_non_root_vegetables     = '#creativedelight:cooked_non_root_vegetable
 i.t_tree_fruit                     = '#creativedelight:tree_fruit';
 i.t_vine_fruit                     = '#creativedelight:vine_fruit';                 // every grape, kiwi
 i.t_foraged                        = '#creativedelight:foraged';                    // hanging roots, mushrooms, vines, glow lichen, edible seeds
-i.t_greens                         = '#creativedelight:greens';
+i.t_greens                         = '#creativedelight:greens';                     // salad leaves and green vegetables
+i.t_heatless_root_vegetables       = '#creativedelight:heatless_root_vegetables';   // cooked roots, raw carrot, beetroot, turnip: crafts by hand
+i.t_raw_dragon_meat                = '#forge:raw_dragon_meat';
+i.t_raw_fish_no_roe                = '#creativedelight:raw_fish_no_roe';            // the raw fish food type without fish eggs
 // not registered yet
 i.enzymes                          = 'creativedelight:enzymes';
 i.cherry_pie                       = 'create_central_kitchen:cherry_pie';

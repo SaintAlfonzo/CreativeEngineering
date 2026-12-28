@@ -28,10 +28,11 @@ ServerEvents.recipes(e => {
 				i.stuffed_burrito, { first: 3 })
 		}
 		R.shapeless(i.cheese_pasta, [i.pasta, i.any_cheese, i.any_cheese, i.any_cheese, i.bowl], e, 'cheese_pasta_cooked_manual_only')
-		R.shapeless(i.pad_thai, [i.pasta, i.ghost_pepper, Item.of(i.chicken_cuts_cooked, 2), i.nut_mash_jar, i.roasted_peanut, i.bowl], e,
+		// Pad Thai: any cooked meat, a ghost pepper or a roasted bell pepper (dishes/meals #21; was cooked chicken cuts, ghost pepper)
+		R.shapeless(i.pad_thai, [i.pasta, [i.ghost_pepper, i.t_roasted_bell_pepper, i.t_roasted_bell_pepper_slice], i.t_food_cooked_meat, i.t_food_cooked_meat, i.nut_mash_jar, i.roasted_peanut, i.bowl], e,
 			'pad_thai_cooked_manual_only')
 		// Heatless: the same pickled veggie slot (twice, as the 2 pickles) and any 2 vegetables as the pot recipe (vintagedelight/recipes.js)
-		R.shapeless(i.pickle_soup, [i.bone_broth, i.t_pickled_veg, i.t_pickled_veg, i.vegetables, i.vegetables, i.beetroot, i.salad_ingredients], e,
+		R.shapeless(i.pickle_soup, [i.bone_broth, i.t_pickled_veg, i.t_pickled_veg, i.vegetables, i.vegetables, i.t_heatless_root_vegetables, i.salad_ingredients], e,
 			'pickle_soup_cooked_manual_only')
 	})
 })

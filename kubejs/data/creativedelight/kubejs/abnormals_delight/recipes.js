@@ -21,8 +21,8 @@ ServerEvents.recipes(e => {
 		// cut from the duck item only: #forge:raw_duck also holds the fillet, so the tag made a fillet -> 2 fillets loop (SQ-CDFW-07)
 		F.meatCut(i.raw_duck, i.duck_fillet)
 		F.meatCook(i.duck_fillet, i.cooked_duck_fillet)
-		R.fdCooking([i.t_raw_duck, i.pasta, i.carrot, i.vegetables], i.duck_noodles, e, 'duck_noodles', 1.0, 200, i.bowl)
+		R.fdCooking([i.t_raw_duck, i.pasta, i.t_root_vegetables, i.vegetables], i.duck_noodles, e, 'duck_noodles', 1.0, 200, i.bowl)
 		// Heatless craft (rule in farmersdelight/recipes.js "Meals"): pastas take no broth, the pot's bowl
-		F.mealCraft([i.t_cooked_duck, i.t_cooked_duck, i.pasta, i.carrot, i.t_soup_veggie_cooked, i.bowl], i.duck_noodles)
+		F.mealCraft([i.t_cooked_duck, i.t_cooked_duck, i.pasta, i.t_heatless_root_vegetables, i.t_soup_veggie_cooked, i.bowl], i.duck_noodles)
 	})
 })

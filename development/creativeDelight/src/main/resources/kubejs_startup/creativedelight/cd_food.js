@@ -424,6 +424,20 @@ global.CD.absentIn = function (v, depth) {
 	return null
 }
 
+// Every food of the listed food families and their subfamilies, as item ids ('soup' takes soup/soup and soup/stew), from the
+// generated family list (tools/food_families.py; food_families.md). Foods of a mod that is not loaded are left out.
+global.CD.familyFoods = function (names) {
+	var path = 'kubejs/generation_scripts/food/food_families.json', families = {}, out = {}
+	try { families = JSON.parse(String(global.genText(path))).families } catch (err) {
+		console.error('[food families] could not read ' + path + ': ' + err)
+	}
+	Object.keys(families).forEach(g => {
+		if (!names.some(n => g === n || g.indexOf(n + '/') === 0)) return
+		families[g].forEach(id => { if (Platform.isLoaded(String(id).split(':')[0])) out[id] = true })
+	})
+	return Object.keys(out)
+}
+
 // Fluid.of(id, amount), or the bare id when that fluid is absent (its mod is not loaded and no other mod registers it).
 // Fluid.of of an unknown fluid gives the empty fluid, which NCH cannot tell from a real one; the bare id makes the NCH
 // call it is passed to skip as absent (rule G5, plan_cb_publish.md M2). With every mod loaded it is Fluid.of.

@@ -53,6 +53,7 @@ f.mead = 'brewinandchewin:mead';
 f.egg_grog = 'brewinandchewin:egg_grog';
 f.strongroot_ale = 'brewinandchewin:strongroot_ale';
 f.rice_wine = 'brewinandchewin:rice_wine';
+f.bellini_cocktail = 'fruitsdelight:bellini_cocktail';
 f.glittering_grenadine = 'brewinandchewin:glittering_grenadine';
 f.steel_toe_stout = 'brewinandchewin:steel_toe_stout';
 f.pale_jane = 'brewinandchewin:pale_jane';

@@ -32,12 +32,12 @@ ServerEvents.recipes(e => {
 		R.replaceInput({ id: 'delightful:food/crab_rangoon' }, i.dough, i.any_dough, e)
 
 		//######################### Field salad #########################
-		// (TODO dishes/meals #39) Upstream: 2 salad ingredients, cactus steak, carrot, salmonberries, acorn, bowl. Each
-		// slot takes a set (delightful/tags.js): any berry; carrot, onion, beetroot, corn or turnip; acorn or peanut;
-		// cactus steak, broccoli, cauliflower, zucchini, cucumber or green bell pepper. Each of the 2 salad ingredient
-		// slots (cabbage, lettuce, dandelion leaves) also takes a flower (one recipe, merges/dishes #15).
+		// (TODO dishes/meals #39, food-tuning #82) Upstream: 2 salad ingredients, cactus steak, carrot, salmonberries, acorn,
+		// bowl. Each slot takes a set (creativedelight/meal_tags.js): a green; something foraged (hanging roots, mushrooms,
+		// vines, glow lichen, edible seeds; was a root vegetable, onion or corn); any berry; any nut. Each of the 2 salad
+		// ingredient slots (cabbage, lettuce, dandelion leaves) also takes a flower (one recipe, merges/dishes #15).
 		R.remove({ id: 'delightful:food/field_salad' }, e)
-		var FIELD_SALAD = [i.t_field_salad_green, i.t_field_salad_root, i.t_berries, i.t_field_salad_nut, i.bowl]
+		var FIELD_SALAD = [i.t_greens, i.t_foraged, i.t_berries, i.t_field_salad_nut, i.bowl]
 		var LEAF = [i.salad_ingredients, i.t_flowers]
 		R.shapeless(i.field_salad, [LEAF, LEAF].concat(FIELD_SALAD), e, 'field_salad_manual_only')
 
@@ -51,8 +51,8 @@ ServerEvents.recipes(e => {
 		})
 
 		//######################### Cactus #########################
-		// corn comes from Corn Delight (#forge:crops/corn); without it the recipe would name a tag that does not exist
-		if (global.has('corn_delight')) R.fdCooking([i.raw_pork, i.t_crops_cactus, i.tomato_sauce, i.t_hot_spices, i.t_crops_corn], i.cactus_chili, e, 'cactus_chili', 1.0, 200, i.bowl)
+		// Any raw meat (dishes/meals #21; was pork). Corn comes from Corn Delight (#forge:crops/corn); without it the recipe would name a tag that does not exist
+		if (global.has('corn_delight')) R.fdCooking([i.t_food_raw_meat, i.t_crops_cactus, i.tomato_sauce, i.t_hot_spices, i.t_crops_corn], i.cactus_chili, e, 'cactus_chili', 1.0, 200, i.bowl)
 		// The Cactus Soup Cup is the Copper Pot's serving (cup_conversion in the repack)
 		R.fdCooking([i.t_crops_cactus, i.rice, i.tomato, i.onion], i.cactus_soup, e, 'cactus_soup', 1.0, 200, i.bowl)
 
@@ -90,7 +90,7 @@ ServerEvents.recipes(e => {
 
 		//######################### Cooked rice #########################
 		// Shapeless craft rice dishes w/ cooked_rice (heatless meal rule, farmersdelight/recipes.js "Meals")
-		F.mealCraft([i.cooked_rice, i.cooked_fish, i.cooked_fish, i.cooked_pork, i.tomato_sauce, i.onion, i.fruit], i.sinigang)
+		F.mealCraft([i.cooked_rice, i.cooked_fish, i.cooked_fish, i.t_food_cooked_meat, i.tomato_sauce, i.onion, i.fruit], i.sinigang)
 
 		//######################### Berry matcha latte #########################
 		// With Farmer's Respite loaded Delightful drops its grid lattes, so the berry latte had only a grid recipe that ate

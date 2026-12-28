@@ -74,5 +74,19 @@ ServerEvents.tags('item', e => {
 	var add = MEAT_DISHES.filter(id => typeof id === 'string' && Platform.isLoaded(id.split(':')[0]))
 	t.add(e, i.t_can_be_salted, add)
 	if (Platform.isLoaded('corn_delight')) t.add(e, i.t_can_be_salted, i.popcorn) // seasoning #38
+
+	// Every savory dish, by food family (food/seasoning #1): vegetable dishes, soups, stews, pasta, plates, rolls, salads.
+	// Whole pizzas, quiches and lasagnas are out, since a placed block loses its salt; their slices take it. The list holds
+	// the sweet ones, the bars, and the three intermediates removed below.
+	var SAVORY = ['meat/cooked', 'meat/cooked_cut', 'fish/cooked', 'fish/cooked_cut', 'veggie/cooked', 'veggie/cooked_cut', 'egg', 'pizza/slice',
+		'quiche/slice', 'lasagna/serving', 'sandwich', 'skewer', 'roll', 'stuffed', 'snack', 'salad', 'soup', 'meal', 'feast/serving']
+	var NOT_SALTED = [ // G5 begin: only compared with ids
+		i.bone_broth, i.cooked_rice, i.tomato_sauce,
+		i.caramel_popcorn, i.nachos_block, i.crunchy_bar, i.nutritional_bar, i.nutrient_bar,
+		i.syrup_sandwich, i.pb_j, i.toast_with_chocolate, i.toast_with_glow_berries, i.toast_with_honey, i.toast_with_sweet_berries,
+		i.cherry_blossom_roll, i.fruit_salad, i.gleaming_salad, i.mango_salad, i.candiedsalad, i.bowl_of_exotic_fruits, i.sweet_salad,
+		i.oatmeal, i.overnight_oats, i.stuffed_cantaloupe, i.stuffed_cod, i.cooked_flesh_slice
+	] // G5 end
+	t.add(e, i.t_can_be_salted, global.CD.familyFoods(SAVORY).filter(id => NOT_SALTED.indexOf(id) < 0))
 	t.remove(e, i.t_can_be_salted, [i.bone_broth, i.cooked_rice, i.tomato_sauce])
 })

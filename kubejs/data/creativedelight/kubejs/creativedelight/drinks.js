@@ -58,6 +58,9 @@ ServerEvents.recipes(e => {
 			['turnip', i.turnip_water, f.turnip_water, i.turnip, 'veggiesdelight', []],
 		]
 		// G5 end
+		// Prickly pear (drinks #19): only with Ecologics, the one source of the fruit; without it the juice is hidden
+		// (startup_scripts/removed/removed_items.js)
+		if (global.has('ecologics')) JUICES.push(['prickly_pear', i.prickly_pear_juice, null, i.t_cooked_prickly_pear, 'delightful', []])
 		JUICES.forEach(j => {
 			if (j[4] && !on(j[4])) return
 			j[5].forEach(id => R.remove({ id: id }, e))
@@ -185,7 +188,8 @@ ServerEvents.recipes(e => {
 		// G5 end
 
 		//######################### 3. Lattes #########################
-		// Cloud latte: milk, cocoa beans and two bottled clouds (one is the container); its Slice & Dice copy follows
+		// Cloud latte: milk, cocoa beans and two bottled clouds (one is the container); its Slice & Dice copy follows. Kettle:
+		// farmersrespite/kettle.js
 		// G5 begin: NCH calls through pot
 		if (on('quarkdelight')) {
 			R.remove({ id: 'quarkdelight:cooking/cloud_latte' }, e)

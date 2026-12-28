@@ -375,7 +375,7 @@ global.removedItems.push(
 	// Nut butter and jam sandwiches take the forge:jams tag, so Fruits Delight's jams cover them.
 	i.jelly_bottle,
 	i.glow_jelly_bottle,
-	// No prickly pear source in the pack (Ecologics is not installed), so the juice cannot be made (delightful.md 2.6).
+	// No prickly pear source without Ecologics, which is not installed (delightful.md 2.6); taken off the list with it, below
 	i.prickly_pear_juice,
 	// Neapolitan's Strawberry Banana Smoothie, the only smoothie (TODO dishes/sweets #5); recipe removed in Creative Delight
 	// neapolitan/recipes.js
@@ -429,6 +429,9 @@ Object.keys(i).filter(k => k.indexOf('floral_large_') === 0).forEach(k => global
 // Frostbitten Backport's sharp icicle: always registered (CS-204); the pack hides it and swaps it into the pack icicle,
 // Immersive Weathering's (CS-82, CS-89, row temperature #85; Creative Compat swaps/sharp_icicle.json and SharpIcicleSwap).
 global.removedItems.push(i.sharp_icicle)
+
+// Prickly pear juice shows when Ecologics brings the fruit (drinks #19; recipes: Creative Delight drinks.js)
+if (Platform.isLoaded('ecologics')) global.removedItems.splice(global.removedItems.indexOf(i.prickly_pear_juice), 1)
 
 // Philips Ruins blocks that duplicate other mods' (structure-contents #3, misc_2026-12-17 brief part 2): templates place
 // Quark, Create and vanilla blocks instead (misc_block_swaps.json byBlock), loot gives bones (creativeloot 07_rules.js),

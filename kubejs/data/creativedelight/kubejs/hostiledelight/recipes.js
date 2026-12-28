@@ -13,6 +13,26 @@ ServerEvents.recipes(e => {
 
 		// Its burger and two sandwiches: creativedelight/sandwiches.js
 
+		//######################### Gelatin #########################
+		// One Gelatin (dishes/ingredients #30, sweeteners-and-syrups #2), from the Cooking Pot: slime ball, bone meal, sugar.
+		// The Bone Gelatin bottle merges into it (swaps/merges_hostiledelight.json), so its craft and the smoking of it go.
+		// Jello takes it in place of the slime ball: vintagedelight/jams.js, fruitsdelight/recipes.js.
+		R.remove({ id: 'hostiledelight:bonegrecp' }, e)
+		R.remove({ id: 'hostiledelight:refinedgrecp' }, e)
+		R.fdCooking([i.slime, i.bonemeal, i.any_sugar], i.refinedgelatin, e, 'gelatin', 0.35, 200)
+
+		//######################### Slime Syrup #########################
+		// The pot gives 2 from the craft's ingredients (mod-additions #51); the craft stays at 1
+		R.fdCooking([i.candiedslime, i.candiedslime, i.honey_bottle], Item.of(i.silmesyrup, 2), e, 'slime_syrup', 0.35, 200)
+
+		//######################### Candied Salad, Spiked Tartare #########################
+		// Any green in place of the ferns (dishes/meals #15)
+		R.replaceInput({ id: 'hostiledelight:csaladrecp' }, i.fern, i.t_greens, e)
+		// Cactus flesh or steak in place of the cactus block, and the fillet in place of the ground guardian
+		R.remove({ id: 'hostiledelight:gtartarerecp' }, e)
+		R.shapeless(i.guardiantartar, [i.guardianfillet, i.guardianfillet, global.has('delightful') ? [i.t_crops_cactus, i.cactus_steak] : i.cactus,
+			i.bowl], e, 'spiked_tartare')
+
 		//######################### Ice cubes ######################### (HTD-24) The ender and slime popsicles take ice
 		// or ice cubes, as every other ice food (neapolitan/recipes.js): #forge:ice_cubes holds both.
 		R.replaceInput([{ id: 'hostiledelight:enderpoprecp' }, { id: 'hostiledelight:slimepoprecp' }], i.ice, i.t_ice_cubes, e)

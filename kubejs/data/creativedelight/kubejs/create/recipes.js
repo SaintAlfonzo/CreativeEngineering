@@ -30,6 +30,10 @@ ServerEvents.recipes(e => {
 		R.createMixing(Fluid.of(f.egg_solution, 500), [i.eggs, R.createFluidTag(f.t_milk, 250)], e, 'egg_solution', 'n/a')
 		R.createMixing(Item.of(i.in_dough, 6), [i.flour, i.flour, i.flour, Fluid.of(f.egg_solution, 250)], e, 'dough_egg_solution', 'n/a')
 
+		//######################### Honeycomb #########################
+		// Melted down into 2 sugar in the heated mixer (dishes/ingredients #22)
+		R.createMixing(Item.of(i.sugar, 2), [i.honeycomb], e, 'sugar_from_honeycomb', 'heated')
+
 		//######################### Flour, dough, bread
 		// Combine wheat flours and doughs into create version
 		R.remove({ id: 'create:crushing/misc/scrap_hay_block' }, e)
@@ -77,13 +81,15 @@ ServerEvents.recipes(e => {
 
 		//######################### Waffles #########################
 		// Create Factory's Uncooked Waffle: any dough hammered (Engineer's Hammer on the cutting board, or in the grid),
-		// or pressed (baking/baked-goods #36). The smoker bake stays. Cake Paste is a removed item (breads-and-dough #1;
+		// or pressed (baking/baked-goods #36). The smoker bake stays, the oven bakes them as well. Cake Paste is a removed item (breads-and-dough #1;
 		// CD startup create_factory/factory_items.js): its mixing and its press into the waffle go.
 		if (global.has('create_factory')) {
 			R.remove({ id: 'create_factory:cake_paste' }, e)
 			R.remove({ id: 'create_factory:uncooked_waffle' }, e)
 			R.hammering(i.uncooked_waffle, i.any_dough, e, 'uncooked_waffle')
 			R.createPressing(i.uncooked_waffle, i.any_dough, e, 'uncooked_waffle_from_dough')
+			// The oven bakes it too, on the baking sheet (food family rule R28)
+			R.ceBaking([i.uncooked_waffle], i.waffle, e, 'waffle', global.CD.food(e).ware.sheet)
 		}
 	})
 })

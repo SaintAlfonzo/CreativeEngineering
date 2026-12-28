@@ -48,11 +48,11 @@ ServerEvents.recipes(e => {
 
 		//######################### Cornbread stuffing #########################
 		// One recipe (TODO merges/dishes #12): Corn Delight's took a baked potato, Veggies Delight's a baked sweet potato;
-		// the one recipe takes either. Time and xp as upstream.
+		// the one recipe takes either, and any berry (dishes/meals #21; was sweet berries). Time and xp as upstream.
 		R.remove({ id: 'corn_delight:cooking/cornbread_stuffing' }, e)
 		R.remove({ id: 'veggiesdelight:compat/corndelight/cooking/cornbread_stuffing' }, e)
 		var bakedPotato = global.CD.on('veggiesdelight') ? [i.baked_potato, i.baked_sweet_potato] : i.baked_potato
-		R.fdCooking([i.cornbread, i.vegetables, bakedPotato, i.sweet_berries], i.cornbread_stuffing, e, 'cornbread_stuffing', 0.5, 200)
+		R.fdCooking([i.cornbread, i.vegetables, bakedPotato, i.t_berries], i.cornbread_stuffing, e, 'cornbread_stuffing', 0.5, 200)
 
 		//######################### Egg solution #########################
 		// The pack's egg solution fluid: 250 mB stands in for one egg and its milk (create/recipes.js)

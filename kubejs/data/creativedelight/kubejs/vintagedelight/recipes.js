@@ -70,10 +70,11 @@ ServerEvents.recipes(e => {
 
 		//######################### Pickle soup #########################
 		// Pickle soup (dishes/pickles-and-ferments #3): the pickle slot takes any pickled veggie (#creativedelight:pickled_veg,
-		// tags.js), and the carrot and potato slots any vegetable (the veggie variant). Beetroot, salad ingredient, time and
-		// xp as upstream.
+		// tags.js), the carrot and potato slots any vegetable (the veggie variant), the beetroot any root (dishes/meals #21).
+		// Salad ingredient, time and xp as upstream. Veggies Delight's compat version is the same dish and goes.
 		R.remove({ id: 'vintagedelight:cooking/pickle_soup' }, e)
-		R.fdCooking([i.t_pickled_veg, i.vegetables, i.vegetables, i.beetroot, i.salad_ingredients], i.pickle_soup, e,
+		R.remove({ id: 'veggiesdelight:compat/vintagedelight/cooking/pickle_soup' }, e)
+		R.fdCooking([i.t_pickled_veg, i.vegetables, i.vegetables, i.t_root_vegetables, i.salad_ingredients], i.pickle_soup, e,
 			'pickle_soup', 1.0, 200)
 
 		//######################### One salt #########################
@@ -97,6 +98,10 @@ ServerEvents.recipes(e => {
 			R.vdPickling(Item.of(f[1], 3), [Item.of(i.slime_block, 2), f[2], f[3], i.salt_salt_block, i.vinegar_jar], e, id,
 				{ time: 2400 }) // vinegar jar: its empty mason jar returns as the leftover
 		})
+
+		// Century Egg: from a pickled egg and coal, same three hours (dishes/pickles-and-ferments #9; was an egg, coal and salt)
+		R.remove({ id: 'vintagedelight:fermenting/century_egg_from_fermenting' }, e)
+		R.vdPickling(i.century_egg, [i.pickled_egg, i.coal], e, 'century_egg_from_fermenting', { time: 216000 })
 
 		// Tactical Fishing writes a catch recipe for every bucket item. No salt bucket (removed) and no powdered sugar
 		// bucket catch.
@@ -139,6 +144,11 @@ ServerEvents.recipes(e => {
 		//######################### Overnight oats #########################
 		// A craft beside the Pickling Jar recipe (TODO dishes/meals #22): 3 raw oats, a fruit slice, a berry, milk, bowl
 		R.shapeless(i.overnight_oats, [i.raw_oats, i.raw_oats, i.raw_oats, i.t_fruit_salad_slice, i.t_berries, i.milk, i.bowl], e, 'overnight_oats')
+
+		//######################### Honey #########################
+		// The dry sweets take a honeycomb for the honey bottle (food-tuning #80)
+		;['chocolate_granola_bar', 'deluxe_granola_bar', 'fruity_granola_bar', 'honey_roasted_peanut'].forEach(n =>
+			R.replaceInput({ id: 'vintagedelight:' + n }, i.honey_bottle, [i.honey_bottle, i.honeycomb], e))
 
 		// Its two burgers and the Nut Mash and Jam Sandwich: creativedelight/sandwiches.js
 	})

@@ -115,7 +115,7 @@
 	nightshade_berry_sack = true
 	nut_butter_and_jelly_sandwich = true
 	nut_butter_bottle = true
-	prickly_pear_juice = false
+	prickly_pear_juice = true
 	quartz_cabinet = true
 	raw_goat = false
 	rock_candy = true

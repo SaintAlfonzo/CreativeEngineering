@@ -74,6 +74,7 @@ ClientEvents.lang('en_us', e => {
 		corn_soup: 'Corn Stew', canned_corn_soup: 'Canned Corn Stew',
 		bat_soup: 'Bat Stew', canned_bat_soup: 'Canned Bat Stew',
 		shulker_soup: 'Shulker Stew',
+		pufferfish_broth: 'Pufferfish Stew', canned_pufferfish_broth: 'Canned Pufferfish Stew',
 		noodle_soup: 'Pork Stew', canned_noodle_soup: 'Canned Pork Stew',
 		guardiansoup: 'Guardian Stew', guardian_soup: 'Guardian Stew',
 		bowl_of_guardian_soup: 'Bowl of Guardian Stew', canned_guardian_soup: 'Canned Guardian Stew',
@@ -100,6 +101,10 @@ ClientEvents.lang('en_us', e => {
 	e.renameItem(global.item.deluxe_burger, 'Loaded Burger')  // Vintage's "The Burger"; merges/dishes #10
 	e.add('block.supplementaries.pancake', 'Pancake')  // owner (creativedelight/members #15): "Pancake", the tooltip says stackable (supplementaries/client.js)
 	if (global.has('fruitsdelight')) e.renameItem(global.item.jelly_bread, 'Bread with Jam')  // dishes/jams #3
+	if (global.has('fruitsdelight')) {   // pie family names (baking/baked-goods #6)
+		e.renameItem(global.item.lemon_tart, 'Lemon Pie')
+		e.renameItem(global.item.fig_tart, 'Fig Pie')
+	}
 	e.renameItem(global.item.coffee_cheesecake, 'Coffee Pie')  // creativedelight/members #25
 	e.add('rusticdelight', 'item.rusticdelight.coffee_cheesecake_slice', 'Slice of Coffee Pie')
 	// The Dirty Stuff: the leaf package and the tobacco package both read "Tobacco Package" (food/drugs #2).

@@ -17,6 +17,8 @@ ServerEvents.recipes(e => {
 
 		//######################### Toast #########################
 		// Cheese Toast (more_delight.md 2.5): toast + a Flaxen Cheese Wedge, as the other toppings.
+		// Honey toast: a honeycomb spreads as the honey bottle does (dishes/ingredients #22)
+		R.replaceInput({ id: 'moredelight:toast_with_honey' }, i.honey_bottle, [i.honey_bottle, i.honeycomb], e)
 		R.shapeless(i.cheese_toast, [i.toast, i.flaxen_cheese_wedge], e, 'cheese_toast')
 
 		//######################### Mashed Potatoes #########################

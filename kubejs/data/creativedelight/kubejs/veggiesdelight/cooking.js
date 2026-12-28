@@ -35,11 +35,15 @@ ServerEvents.recipes(e => {
 			['stuffed_zucchini_boat', 'veggiesdelight:compat/vintagedelight/stuffed_zucchini_boat'],
 		].forEach(m => R.remove({ id: m[1] }, e))
 		R.shapeless(fd.salad_broccoli, [fd.veggie_broccoli, i.tomato, i.t_onion_any, i.bowl], e, 'broccoli_salad_manual_only')
-		// The one Caesar Salad (TODO merges/dishes #6; Oceanic's merged into it): lettuce (cabbage), tomato, cheese, bread
-		R.shapeless(fd.salad_cesar, [i.cabbage, i.tomato, i.any_cheese, i.t_bread, i.bowl], e, 'cesar_salad_manual_only')
-		R.shapeless(fd.salad_coleslaw, [fd.veggie_zucchini, i.any_potato, i.carrot, i.cabbage, i.bowl], e, 'coleslaw_manual_only')
+		// The one Caesar Salad (TODO merges/dishes #6; Oceanic's merged into it): any salad leaf, tomato, cheese, bread
+		R.shapeless(fd.salad_cesar, [i.salad_ingredients, i.tomato, i.any_cheese, i.t_bread, i.bowl], e, 'cesar_salad_manual_only')
+		R.shapeless(fd.salad_coleslaw, [fd.veggie_zucchini, i.t_root_vegetables, i.t_root_vegetables, i.salad_ingredients, i.bowl], e, 'coleslaw_manual_only')
 		R.shapeless(fd.salad_turnip, [i.salad_ingredients, fd.veggie_turnip, i.bowl], e, 'turnip_salad_manual_only')
-		R.shapeless(fd.dish_steak_and_broccoli, [i.cooked_beef, fd.veggie_broccoli, fd.grain_cooked_rice], e, 'steak_and_broccoli_cooked_manual_only')
+		// Steak and Broccoli: any side (meals #35). Rice and mash bring their bowl; the baked side needs one
+		R.shapeless(fd.dish_steak_and_broccoli, [i.cooked_beef, fd.veggie_broccoli, [fd.grain_cooked_rice, i.mashed_potatoes, i.veggiesdelight_mashed_potatoes]], e,
+			'steak_and_broccoli_cooked_manual_only')
+		R.shapeless(fd.dish_steak_and_broccoli, [i.cooked_beef, fd.veggie_broccoli, [i.t_baked_potatoes, i.t_cooked_root_vegetables, i.t_cooked_non_root_vegetables], i.bowl], e,
+			'steak_and_broccoli_baked_cooked_manual_only')
 		R.shapeless(fd.dish_garlic_rice_with_cauliflower, [fd.veggie_cooked_garlic_clove, Item.of(fd.veggie_cooked_cauliflower_floret, 2), fd.grain_cooked_rice], e,
 			'garlic_rice_with_cauliflower_cooked_manual_only')
 		R.shapeless(fd.dish_garlic_baked_cod, [i.cooked_cod, Item.of(fd.veggie_cooked_garlic_clove, 2), i.onion, i.bowl], e, 'garlic_baked_cod_cooked_manual_only')
@@ -53,7 +57,7 @@ ServerEvents.recipes(e => {
 		R.shapeless(fd.soup_cauliflower, [fd.soup_bone_broth, Item.of(fd.veggie_cooked_cauliflower_floret, 5), i.milk], e, 'cauliflower_soup_cooked_manual_only')
 		R.shapeless(fd.soup_garlic_chicken_stew, [fd.soup_bone_broth, Item.of(fd.veggie_cooked_garlic_clove, 2), i.cooked_chicken, i.cooked_chicken, i.milk], e,
 			'garlic_chicken_stew_cooked_manual_only')
-		R.shapeless(fd.soup_turnip_beef_stew, [fd.soup_bone_broth, Item.of(fd.veggie_turnip, 2), i.carrot, i.cooked_beef], e, 'turnip_beef_stew_cooked_manual_only')
+		R.shapeless(fd.soup_turnip_beef_stew, [fd.soup_bone_broth, Item.of(fd.veggie_turnip, 2), i.t_heatless_root_vegetables, i.cooked_beef], e, 'turnip_beef_stew_cooked_manual_only')
 		R.shapeless(fd.soup_cacciatore, [i.t_roasted_bell_pepper, i.cooked_chicken, i.cooked_chicken, fd.sauce_tomato], e, 'cacciatore_cooked_manual_only')
 		R.shapeless(fd.egg_cauliflower_kuku, [Item.of(fd.veggie_cooked_cauliflower_floret, 3), i.onion, fd.veggie_cooked_garlic_clove, i.milk, i.bowl], e,
 			'cauliflower_kuku_cooked_manual_only')
@@ -61,10 +65,12 @@ ServerEvents.recipes(e => {
 		R.shapeless(fd.dish_mashed_potatoes_veggiesdelight, [Item.of(fd.veggie_cooked_sweet_potato, 3), i.milk, i.bowl], e,
 			'mashed_sweet_potatoes_cooked_manual_only')
 		R.shapeless(fd.dish_pasta_with_broccoli, [i.pasta, Item.of(fd.veggie_broccoli, 2), i.any_cheese, i.bowl], e, 'pasta_with_broccoli_cooked_manual_only')
-		R.shapeless(fd.dish_rice_and_vegetables, [fd.grain_cooked_rice, i.carrot, i.onion, fd.veggie_cooked_zucchini, i.t_soup_veggie_cooked, i.t_soup_veggie_cooked], e,
+		R.shapeless(fd.dish_rice_and_vegetables, [fd.grain_cooked_rice, i.t_heatless_root_vegetables, i.onion, i.t_soup_veggie_cooked, i.t_soup_veggie_cooked, i.t_soup_veggie_cooked], e,
 			'rice_and_vegetables_cooked_manual_only')
-		R.shapeless(fd.dish_roasted_vegetables, [fd.veggie_cooked_potato, i.carrot, i.onion, fd.sauce_tomato, i.t_soup_veggie_cooked, i.t_soup_veggie_cooked,
-			i.t_roasted_bell_pepper], e, 'roasted_vegetables_cooked_manual_only')
+		var COOKED_ROOT = i.t_cooked_root_vegetables, COOKED_VEG = i.t_cooked_non_root_vegetables
+		// Roasted Vegetables (food plan 4.21): 2 cooked roots, 4 other cooked vegetables, a roasted pepper; no tomato sauce, so a bowl
+		R.shapeless(fd.dish_roasted_vegetables, [COOKED_ROOT, COOKED_ROOT, COOKED_VEG, COOKED_VEG, COOKED_VEG, COOKED_VEG,
+			[i.t_roasted_bell_pepper, i.t_roasted_bell_pepper_slice], i.bowl], e, 'roasted_vegetables_cooked_manual_only')
 		R.shapeless(fd.egg_shakshouka, [i.t_roasted_bell_pepper, i.onion, fd.sauce_tomato, i.cooked_eggs, i.cooked_eggs], e, 'shakshouka_cooked_manual_only')
 		R.shapeless(fd.dish_stuffed_zucchinis, [Item.of(fd.veggie_cooked_zucchini, 3), fd.sauce_tomato, VD_COOKED_MEAT], e, 'stuffed_zucchinis_cooked_manual_only')
 		R.shapeless(fd.dish_turnip_cake, [Item.of(fd.veggie_turnip, 2), fd.grain_wheat, fd.grain_cooked_rice, i.cooked_meat], e, 'turnip_cake_cooked_manual_only')

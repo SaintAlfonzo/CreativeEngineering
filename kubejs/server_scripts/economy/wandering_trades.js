@@ -31,12 +31,11 @@ MoreJSEvents.wandererTrades(e => {
 	t.sell(e, t.COMMON, [i.lilac, i.peony, i.rose_bush, i.sunflower, i.flowering_rush], { emeralds: 1, maxUses: 8 })
 
 	// seeds and crop starters. Berry Good makes the berries unplantable, so the pips are sold, not the berries.
-	// Left out as Nether/End: nether wart, chorus flower, propelplant cane, Farmer's Respite coffee beans
-	// (its wild coffee only grows in the Nether).
+	// Left out as Nether/End: nether wart, chorus flower, propelplant cane.
 	t.sell(e, t.COMMON, [
 		i.corn_seeds, i.tea_seeds,
 		i.blueberry, i.cranberry, i.hamimelon_seeds, i.lemon_seeds,
-		i.sweet_berry_pips, i.glow_berry_pips,
+		i.sweet_berry_pips, i.glow_berry_pips, i.strawberry_pips, i.salmonberry_pips,
 		i.minecraft_carrot, i.minecraft_potato, i.cocoa_beans, i.bamboo,
 		i.seed, i.mulberry,
 	], { emeralds: 1, maxUses: 12 })

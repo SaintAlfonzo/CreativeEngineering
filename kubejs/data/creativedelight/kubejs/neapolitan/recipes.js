@@ -20,6 +20,10 @@ ServerEvents.recipes(e => {
 		// The Strawberry Banana Smoothie is removed (global.removedItems; TODO dishes/sweets #5)
 		R.remove({ output: i.strawberry_banana_smoothie }, e)
 
+		//######################### Vanilla pudding #########################
+		// Cooking Pot, as the other puddings and custards (food family rule R28); the grid craft stays
+		R.fdCooking([i.eggs, i.dried_vanilla_pods, i.milk, i.any_sweetener], i.vanilla_pudding, e, 'vanilla_pudding', 1.0, 200, i.bowl)
+
 		//######################### Egg solution #########################
 		// The pack's egg solution fluid: 250 mB stands in for one egg and its milk (create/recipes.js)
 		if (Platform.isLoaded('create')) {
@@ -45,8 +49,7 @@ ServerEvents.recipes(e => {
 		// FD's melon popsicle recipe is Abnormals Delight's while Neapolitan is loaded (farmersdelight:melon_popsicle doesn't load)
 		// G5 begin: recipe ids handed only to R.replaceInput
 		var iceFoods = ['abnormals_delight:neapolitan/melon_popsicle', 'moredelight:chocolate_popsicle', 'fruitsdelight:kiwi_popsicle',
-			'fruitsdelight:hamimelon_shaved_ice', 'farmersdelight:cooking/bellini_cocktail',
-			'fruitsdelight:mixing/flowing_bellini_cocktail']
+			'fruitsdelight:hamimelon_shaved_ice']
 		// G5 end
 		R.replaceInput(iceFoods.map(id => ({ id: id })), i.ice, i.t_ice_cubes, e)
 

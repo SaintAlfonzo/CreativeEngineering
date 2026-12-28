@@ -23,10 +23,13 @@ ServerEvents.recipes(e => {
 		F.assemble(i.cooked_rice, [i.cooked_rice, i.cooked_rice, i.dried_kelp, i.dried_kelp, i.dried_kelp], i.rice_roll)
 
 		// Salmon Maki Roll (registry id amazing_salmon_roll, D4)
-		R.shaped(i.amazing_salmon_roll, ['SSS', 'RSR', 'KKK'], { S: i.salmon_slice, R: i.cooked_rice, K: i.dried_kelp }, e,
+		// The middle slice may be caviar, by hand only (food-tuning #83)
+		var SLICE_OR_CAVIAR = global.CD.on('oceanic_delight') ? [i.salmon_slice, i.caviar] : i.salmon_slice
+		R.shaped(i.amazing_salmon_roll, ['SSS', 'RCR', 'KKK'], { S: i.salmon_slice, C: SLICE_OR_CAVIAR, R: i.cooked_rice, K: i.dried_kelp }, e,
 			'amazing_salmon_roll')
-		F.assemble(i.cooked_rice, [i.salmon_slice, i.salmon_slice, i.salmon_slice, i.salmon_slice, i.cooked_rice,
-			i.dried_kelp, i.dried_kelp, i.dried_kelp], i.amazing_salmon_roll)
+		// The kelp goes first: on cooked rice a salmon slice first is the Salmon Roll's assembly
+		F.assemble(i.cooked_rice, [i.dried_kelp, i.dried_kelp, i.dried_kelp, i.salmon_slice, i.salmon_slice, i.salmon_slice,
+			i.salmon_slice, i.cooked_rice], i.amazing_salmon_roll)
 
 		R.shaped(i.mushroom_roll, [' C ', 'RMR', 'KKK'], { C: i.cabbage, R: i.cooked_rice, M: i.brown_mushroom_colony,
 			K: i.dried_kelp }, e, 'mushroom_roll')
@@ -42,10 +45,11 @@ ServerEvents.recipes(e => {
 		// Golden Roll: the golden food rule on the Rice Roll (ring of 8 gold nuggets, heated mixer, Arc Furnace)
 		F.goldenGild(i.rice_roll, i.golden_roll, i.any_nugget_gold)
 
-		// Tobiko Roll: frogspawn (shears drop, 2.4) + 3 Rice Roll Slices -> 3; the assembly starts on a slice
-		R.shapeless(Item.of(i.tobiko_roll, 3), [i.frogspawn, i.rice_roll_slice, i.rice_roll_slice, i.rice_roll_slice], e,
+		// Tobiko Roll: frogspawn (shears drop, 2.4) or caviar + 3 Rice Roll Slices -> 3; the assembly starts on a slice
+		var ROE = global.CD.on('oceanic_delight') ? [i.frogspawn, i.caviar] : i.frogspawn
+		R.shapeless(Item.of(i.tobiko_roll, 3), [ROE, i.rice_roll_slice, i.rice_roll_slice, i.rice_roll_slice], e,
 			'tobiko_roll')
-		F.assemble(i.rice_roll_slice, [i.rice_roll_slice, i.rice_roll_slice, i.frogspawn], Item.of(i.tobiko_roll, 3))
+		F.assemble(i.rice_roll_slice, [i.rice_roll_slice, i.rice_roll_slice, ROE], Item.of(i.tobiko_roll, 3))
 
 		// Nether Roll: 2 raw pork or Prepared Flesh (mixed allowed) + Cooked Nether Wart -> 2; the grid hands the bowl back
 		R.shapeless(Item.of(i.nether_roll, 2), [i.t_nether_roll_meat, i.t_nether_roll_meat, i.cooked_nether_wart], e,

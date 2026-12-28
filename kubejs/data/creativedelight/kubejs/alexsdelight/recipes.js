@@ -15,7 +15,7 @@ ServerEvents.recipes(e => {
 		//######################### Meals #########################
 		// Heatless meal rule: farmersdelight/recipes.js "Meals". Bone broth routes (TODO dishes/ingredients #4), same rule.
 		F.soupCraft([i.onion, i.pasta, i.acacia_blossom, i.acacia_blossom], i.acacia_blossom_soup)
-		F.soupCraft([i.t_cooked_kangaroo, i.t_cooked_kangaroo, i.carrot, i.beetroot], i.kangaroo_stew)
+		F.soupCraft([i.t_cooked_kangaroo, i.t_cooked_kangaroo, i.t_heatless_root_vegetables, i.t_heatless_root_vegetables], i.kangaroo_stew)
 		// Pastas take no broth: the pot's bowl (tomato sauce brings its own)
 		F.mealCraft([i.t_cooked_kangaroo, i.t_cooked_kangaroo, i.pasta, i.tomato_sauce], i.kangaroo_pasta)
 		F.mealCraft([i.lobster_tail_cooked, i.lobster_tail_cooked, i.pasta, i.tomato_sauce], i.lobster_pasta)
@@ -32,6 +32,9 @@ ServerEvents.recipes(e => {
 		//######################### Salad #########################
 		// Nothing is cooked, so a pickled onion does too (dishes/meals #29)
 		R.replaceInput({ id: 'alexsdelight:maggot_salad_recipe' }, i.onion, i.t_onion_any, e)
+		// Any salad leaf and any raw root vegetable (dishes/meals #21; was cabbage, beetroot)
+		R.replaceInput({ id: 'alexsdelight:maggot_salad_recipe' }, i.cabbage, i.salad_ingredients, e)
+		R.replaceInput({ id: 'alexsdelight:maggot_salad_recipe' }, i.minecraft_beetroot, i.t_root_vegetables, e)
 
 		//######################### Protein #########################
 		//Fish

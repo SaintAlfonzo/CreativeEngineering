@@ -3,7 +3,8 @@
 // requires: farmersdelight
 // Cooking Pot versions of the Create filling food recipes (plan_food_diversity_1121.md I9, R3). The spout uses
 // 250 mB of coating per item, which is one coating item (a bar, or a honey bottle); the pot takes 1.5x that, batched:
-// 2 bases + 3 coating items -> 2 dishes. Milk and jelly fills (sweet roll, jelly bread) are not coatings and stay
+// 2 bases + 3 coating items -> 2 dishes. Honey bread takes honeycombs (food-tuning #80), since bread and honey
+// bottles are the honey roll. Milk and jelly fills (sweet roll, jelly bread) are not coatings and stay
 // spout only. Diversity of the results comes from the pot rule (tools/food_diversity.py).
 ServerEvents.recipes(e => {
 	if (!global.CD) return
@@ -43,8 +44,13 @@ ServerEvents.recipes(e => {
 			[i.ruby_chocolate_candy, caramel, ruby], [i.ruby_chocolate_candy_1, i.t_bars_chocolate, ruby], [i.ruby_chocolate_candy_2, white, ruby], [i.ruby_chocolate_candy_3, dark, ruby],
 			[i.white_chocolate_candy, caramel, white], [i.white_chocolate_candy_1, i.t_bars_chocolate, white], [i.white_chocolate_candy_2, dark, white], [i.white_chocolate_candy_3, ruby, white])
 	}
+	// Neapolitan's four chocolate sweets (baking/sweets #13)
+	if (global.has('neapolitan')) {
+		rows.push([i.chocolate_strawberries, i.t_fruits_strawberry, milk], [i.chocolate_spider_eye, i.spider_eye, milk],
+			[i.mint_chocolate, i.mint_leaves, milk], [i.vanilla_chocolate_fingers, i.dried_vanilla_pods, milk])
+	}
 	if (global.has('buzzier_bees')) {
-		rows.push([i.glazed_porkchop, i.porkchop_cooked, honey], [i.honey_bread, i.t_bread, honey])
+		rows.push([i.glazed_porkchop, i.porkchop_cooked, honey], [i.honey_bread, i.t_bread, i.honeycomb])
 	}
 
 	global.CD.recipes(() => {

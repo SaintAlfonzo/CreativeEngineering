@@ -55,6 +55,33 @@ ServerEvents.recipes(e => {
 			F.wrapAssemble([i.t_baked_cave_carrot, i.t_onion_any], i.vegan_wrap)
 		}
 
+		//######################### Veggie Meatloaf #########################
+		// Miner's Fake Meatloaf, renamed (dishes/meals #68, #70): 3 baked cave carrots and an onion. The item, not Miner's
+		// baked cave carrot tag, which also holds the vegan patty. Time, xp and bowl as upstream.
+		R.remove({ id: 'miners_delight:cooking/fake_meatloaf' }, e)
+		R.fdCooking([i.baked_cave_carrot, i.baked_cave_carrot, i.baked_cave_carrot, i.onion], i.fake_meatloaf, e, 'veggie_meatloaf', 2.0, 400, i.bowl)
+
+		//######################### Honey #########################
+		// Nutritional bar: a honeycomb for the honey bottle too (food-tuning #80)
+		R.replaceInput({ id: 'miners_delight:nutritional_bar' }, i.honey_bottle, [i.honey_bottle, i.honeycomb], e)
+
+		//######################### Disabled items #########################
+		// Takoyaki (Oceanic Delight's stays), Glow Ink Pasta (Hostile Delight's Glowing Ink Pasta stays) and Moss (vanilla
+		// moss stays): hidden and without a recipe, ids kept (plan_1.4.0_build.md B95; CD startup miners_delight/miners_items.js)
+		;[i.takoyaki, i.glow_ink_pasta, i.miners_delight_moss].forEach(id => {
+			R.remove({ output: id }, e)
+			R.remove({ input: id }, e)
+		})
+
+		//######################### Heatless meals #########################
+		// Heatless meal rule: farmersdelight/recipes.js "Meals" (investigations_1.4.0/miners_overlap.md 3)
+		F.soupCraft([i.smoked_bat_wing, i.smoked_bat_wing, i.smoked_bat_wing], i.bat_soup)
+		F.soupCraft([i.baked_cave_carrot, i.red_mushroom, i.brown_mushroom, i.brown_mushroom, i.brown_mushroom], i.cave_soup)
+		F.soupCraft([i.t_cooked_insect_meat, i.t_cooked_insect_meat, i.t_cooked_insect_meat, i.t_cooked_insect_meat, i.t_cooked_insect_meat],
+			i.insect_stew)
+		// the baked cave carrot item: the tag's vegan patty is a patty of the Pasta with Meatballs craft too
+		F.mealCraft([i.baked_cave_carrot, i.baked_cave_carrot, i.pasta, i.tomato_sauce], i.pasta_with_veggieballs)
+
 		//######################### Pickled onion #########################
 		// Vegan Steak and Potatoes cooks nothing, so a pickled onion does too (dishes/meals #29)
 		R.replaceInput({ id: 'miners_delight:vegan_steak_and_potatoes' }, i.onion, i.t_onion_any, e)

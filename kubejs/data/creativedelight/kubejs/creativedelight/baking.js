@@ -17,7 +17,7 @@
 //   pie          oven: crust + 3 fruit + 2 sugar (honey bottles count as sugar), or crust + a full can of that
 //                pie's filling. Filling: 3 fruit + 2 sugar in the cooking pot, an empty can in the container slot.
 //                Filling + crust also crafts by hand (creativedelight/canning.js, from the can json's "pie" field).
-//   cookie       oven only: cookie dough + 2 flavor -> 12
+//   cookie       oven only: cookie dough + 2 flavor -> 12 (honey: a bottle or a honeycomb, food-tuning #80)
 //   hand pie     oven only: pie crust + the mod's filling -> 1 (baking sheet)
 // "Manual craft" = an NCH id ending in _manual_only, which Create's mixer and mechanical crafter skip. The bases have
 // no Create or IE machine recipe (every other mod's is removed below), except frosting through its fluid.
@@ -72,8 +72,9 @@ ServerEvents.recipes(e => {
 			['truffle_pie', i.truffle, null],                // CCK's (dead: gated on Environmental), from Fungi Delight's truffle (fungi_delight.md 5.1.6)
 			['chorus_fruit_pie', i.chorus_fruit_grain, null], // End's Delight's; no can: Ender's chorus pie owns the chorus filling
 		]
+		var HONEY = [i.honey_bottle, i.honeycomb]   // each slot takes either
 		var COOKIES = [
-			['cookie', i.cocoa_beans], ['honey_cookie', i.honey_bottle], ['sweet_berry_cookie', i.sweet_berries],
+			['cookie', i.cocoa_beans], ['honey_cookie', HONEY, HONEY], ['sweet_berry_cookie', i.sweet_berries],
 			['green_tea_cookie', i.green_tea_leaves], ['bayberry_cookie', i.t_fruits_bayberry],
 			['cranberry_cookie', i.t_fruits_cranberry], ['persimmon_cookie', i.dried_persimmon],
 			['lemon_cookie', i.t_fruits_lemon], ['mulberry_cookie', i.mulberry], ['uncanny_cookies', i.mite_crust],
@@ -169,6 +170,8 @@ ServerEvents.recipes(e => {
 		//######################### Pies (pie tin) #########################
 		// The oven refuses an opened can (BakingRecipe skips partial CanServings), so only a full filling bakes a pie.
 		PIES.forEach(p => F.pieBake(p[1], i[p[0]], p[2]))
+		// The Truffle Pie's slice had no recipe (food family rule R15): its cutting recipe is gated on Environmental too
+		F.pieSlice(i.truffle_pie, i.truffle_pie_slice)   // G5
 
 		//######################### Cookies (baking sheet) #########################
 		COOKIES.forEach(c => F.cookieBake(c[1], i[c[0]], c[2]))

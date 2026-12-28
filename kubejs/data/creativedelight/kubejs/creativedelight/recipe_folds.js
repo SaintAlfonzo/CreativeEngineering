@@ -36,12 +36,7 @@ ServerEvents.recipes(e => {
 			if (global.has('corn_delight'))
 				fold('veggiesdelight:compat/corndelight/cooking/turnip_cake', ['veggiesdelight:cooking/turnip_cake'], i.t_crops_corn,
 					[i.t_crops_corn, i.farmersdelight_rice])
-			if (global.CD.on('vintagedelight')) {
-				fold('vintagedelight:cooking/ghostly_chili', ['veggiesdelight:compat/vintagedelight/cooking/ghostly_chili'],
-					i.minecraft_carrot, [i.minecraft_carrot, i.t_crops_garlic])
-				fold('vintagedelight:cooking/pad_thai', ['veggiesdelight:compat/vintagedelight/cooking/pad_thai'],
-					i.ghost_pepper, [i.ghost_pepper, i.t_crops_garlic])
-			}
+			// Ghostly Chili and Pad Thai: one recipe each in meal_slots.js
 		}
 
 		// Azalea flowers: the bush or its leaves

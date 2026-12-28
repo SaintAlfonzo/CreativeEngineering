@@ -60,7 +60,7 @@ ServerEvents.recipes(e => {
 		if (global.CD.on('veggiesdelight')) {
 			R.remove({ id: 'veggiesdelight:cooking/fish_and_chips' }, e)
 			R.remove({ id: 'veggiesdelight:compat/moredelight/cooking/fish_and_chips' }, e)
-			R.fdCooking([i.t_cooking_oil, i.t_food_raw_fish, i.t_sliced_potato, i.t_sliced_potato], i.fish_and_chips, e,
+			R.fdCooking([i.t_cooking_oil, i.t_raw_fish_no_roe, i.t_sliced_potato, i.t_sliced_potato], i.fish_and_chips, e,
 				'fish_and_chips', 0.35, 200, i.bowl)
 		}
 	})
