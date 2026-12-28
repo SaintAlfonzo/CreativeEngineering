@@ -808,25 +808,7 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "sources": [
     "golden_melon_slice"
    ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "golden_melon_slice"
-       ],
-       "n": 2
-      },
-      {
-       "any": [
-        "honey_bottle"
-       ],
-       "n": 1
-      }
-     ]
-    }
-   ],
+   "recipes": [],
    "texture": "canned_goods:items/canned_golden_apples"
   },
   "canned_golden_pumpkin_pie": {

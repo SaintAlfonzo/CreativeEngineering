@@ -6,14 +6,14 @@ tips in `kubejs/assets/`.
 Do not edit by hand: edit the pack's
 `tips.json` and run the script again. How the tips are shown: [loading_tips.md](loading_tips.md).
 
-Effective list: **344 tips**. In a pack that others override, a tip marked *replaced* shows the
+Effective list: **346 tips**. In a pack that others override, a tip marked *replaced* shows the
 overriding text and *removed* does not show.
 
 | Pack | Folder | Tips in file |
 |---|---|---|
 | Loading Tips | `loading_tips` | 532 |
 | Creative Compat | `development/creativeCompat/src/main/resources` | 73 |
-| Creative Delight | `development/creativeDelight/src/main/resources` | 57 |
+| Creative Delight | `development/creativeDelight/src/main/resources` | 59 |
 | Creative Tips | `kubejs` | 211 |
 
 ## Loading Tips
@@ -784,10 +784,10 @@ Creative Compat: the jar's own tips, shown while it is installed
 
 Creative Delight: the jar's own tips, shown while it is installed
 
-`assets/creativedelight/loading_tips/tips.json`, priority 0, 57 tips
+`assets/creativedelight/loading_tips/tips.json`, priority 0, 59 tips
 
 1. `creativedelight:a_placeable_line_on_a_food_means_it_can_go` A "Placeable" line on a food means it can go on a table, a plate or a coaster *(while `creativedelight-common:qol.placeableTooltips` is on)*
-2. `creativedelight:a_food_takes_up_to_two_flavors_seasonings_or` A food takes up to two flavors, seasonings or sauces: each adds saturation and most an effect, and some pairs add more
+2. `creativedelight:a_food_takes_up_to_two_flavors_seasonings_or` A food holds one flavor (a seasoning, a sauce or salt) and grilled food three; each adds saturation, and most an effect
 3. `creativedelight:a_can_holds_several_servings_its_tooltip` A can holds several servings; its tooltip shows how many are left *(while `creativedelight-common:canning.enabled` is on)*
 4. `creativedelight:cooking_stations_put_empty_bottles_bowls_and` Cooking stations put empty bottles, bowls and buckets in leftover slots, and cooking pauses while those are full *(while `creativedelight-common:cooking.stallWhenFull` is on; while `creativedelight-common:cooking.remainderBuffer` is on)*
 5. `creativedelight:left_click_a_cooking_pot_or_kettle_with_an` Press [{key:key.attack}] on a cooking pot or kettle with an empty hand to toggle its handle or lid instead of breaking it
@@ -796,7 +796,7 @@ Creative Delight: the jar's own tips, shown while it is installed
 8. `creativedelight:farmer_villagers_tend_crops_on_rich_farmland` Farmer villagers tend crops on rich farmland and fertile soil as well as plain farmland
 9. `creativedelight:use_a_fishing_net_on_kelp_or_seagrass_shrimp` Use a fishing net on kelp or seagrass: shrimp outside cold oceans, coral in warm ones, caviar in rivers, rarely a heart of the sea
 10. `creativedelight:jam_and_jello_blocks_of_the_same_fruit_stick` Jam and jello blocks of the same fruit stick together when moved; other flavors don't
-11. `creativedelight:up_to_four_mason_jars_of_the_same_kind_place` Up to four mason jars of the same kind place in one block
+11. `creativedelight:up_to_four_mason_jars_of_the_same_kind_place` Up to four mason jars place in one block, of the same or different kinds
 12. `creativedelight:salt_grows_on_a_salt_dust_block_beside_water` Salt grows on a salt dust block beside water, 5 times faster on an evaporator; each of its 8 layers gives one salt dust
 13. `creativedelight:frogspawn_can_only_be_picked_up_by_breaking` Frogspawn can only be picked up by breaking it with shears
 14. `creativedelight:ghost_peppers_grow_only_on_soul_soil_rich` Ghost peppers grow only on soul soil, rich soul soil, nulch and crimson or warped nylium *(after the first visit to `minecraft:the_nether`)*
@@ -819,7 +819,7 @@ Creative Delight: the jar's own tips, shown while it is installed
 31. `creativedelight:some_foods_taste_so_good_that_you` Some foods taste so good that you accidentally eat the bowl. Be sure to keep extras
 32. `creativedelight:mixed_seeds_grow_into_a_random_crop` Mixed seeds grow into a random crop
 33. `creativedelight:strawberries_grown_above_y_192_turn_white` Strawberries grown above y 192 turn white
-34. `creativedelight:cook_skewers_of_meat_fish_or_vegetables_on_a` Cook skewers of meat, fish or vegetables on a grill; flip them halfway and take them off before they burn
+34. `creativedelight:cook_skewers_of_meat_fish_or_vegetables_on_a` Cook skewers or any raw meat or fish on a grill; flip them halfway and take them off before they burn
 35. `creativedelight:a_kitchen_sink_is_an_endless_water_source` A kitchen sink is an endless water source
 36. `creativedelight:light_a_campfire_with_flint_and_steel_a_fire` Light a campfire with flint and steel, a fire charge, a burning arrow or a torch; torches fail in the rain *(while `creativedelight-common:campfire.torchLights` is on)*
 37. `creativedelight:rest_within_3_blocks_of_a_lit_campfire_to` Rest within 3 blocks of a lit campfire to get Comfort *(while `creativedelight-common:campfire.comfort` is on)*
@@ -827,22 +827,24 @@ Creative Delight: the jar's own tips, shown while it is installed
 39. `creativedelight:melon_pumpkin_and_cantaloupe_stems_can_carry` Melon, pumpkin and cantaloupe stems can carry up to four fruits, one on each side; each one takes longer than the last *(while `creativedelight-common:stem_fruit.enabled` is on)*
 40. `creativedelight:fill_a_shipping_bin_with_crops_to_sell_them` Fill a shipping bin with crops to sell them for emeralds; a courier or a balloon picks up each full load
 41. `creativedelight:leave_a_rabbit_trap_alone_for_20_minutes_and` Leave a rabbit trap alone for 20 minutes and it may catch a small animal; keep traps more than 8 blocks apart
-42. `creativedelight:the_brick_oven_needs_a_fire_campfire_lava_or` The brick Oven needs a fire, campfire, lava or magma block below it, and most bakes need a tray, tin or pan
-43. `creativedelight:a_whale_oil_lamp_burns_through_a_full_tank` A whale oil lamp burns through a full tank in 20 minutes, so refill it with a bottle of whale oil
-44. `creativedelight:a_field_sprinkler_waters_farmland_within_7` A field sprinkler waters farmland within 7 blocks and puts out fires; next to a water source it never runs dry
-45. `creativedelight:fill_a_water_trough_with_water_and_nearby` Fill a water trough with water and nearby baby animals grow faster
-46. `creativedelight:crows_eat_crops_and_steal_shiny_items_a` Crows eat crops and steal shiny items; a scarecrow, carved pumpkin or jack o'lantern keeps them 6 blocks away *(while `hearthandharvest-common:crow.eatCrops` is on)*
-47. `creativedelight:put_a_tree_tapper_on_a_spruce_birch_or_dark` Put a tree tapper on a spruce, birch or dark oak log to collect sap, and boil it into syrup in a cauldron
-48. `creativedelight:sneak_and_right_click_a_chicken_to_pluck_a` [{key:key.sneak}] + right-click a chicken to pluck a feather, once every 30 seconds *(while `hearthandharvest-common:animals.chickenPlucking` is on)*
-49. `creativedelight:with_the_tilling_enchantment_sneak_and_use_a` With the Tilling enchantment, hold [{key:key.sneak}] and use a hoe to till an area up to 5x5 at once
-50. `creativedelight:a_wooden_bucket_needs_only_3_planks_and` A wooden bucket needs only 3 planks and carries water, milk, honey and sap, but not lava
-51. `creativedelight:smoothies_ice_cream_and_other_cold_foods` Smoothies, ice cream and other cold foods less than a minute apart can give you brain freeze *(while `creativecommon-common:brain_freeze.enabled` is on)*
-52. `creativedelight:a_dispenser_plants_the_seeds_of_a_seed_pouch` A dispenser plants the seeds of a seed pouch in a 5x5 area in front of it
-53. `creativedelight:kill_salmon_with_a_knife_for_a_chance_at` Kill salmon with a knife for a chance at caviar; cut cod and salmon into slices on a cutting board
-54. `creativedelight:kill_an_elder_guardian_with_a_knife_to_get_a` Kill an Elder Guardian with a knife to get a slab of its meat and its eye
-55. `creativedelight:soul_torches_light_only_soul_campfires_and` Soul torches light only soul campfires, and in the End no other campfire burns *(after the first visit to `minecraft:the_end`; while `creativedelight-common:campfire.soulflameRule` is on; while `creativedelight-common:campfire.endUnlightable` is on)*
-56. `creativedelight:put_food_in_a_water_trough_instead_of_water` Put food in a water trough instead of water and it breeds nearby adult animals
-57. `creativedelight:fruit_tree_branches` Fruit trees grow a new branch every {rate} days, so leave them room *(without the config value: Fruit trees slowly grow new branches, so leave them room)*
+42. `creativedelight:a_lunchbox_feeds_you_its_food_slot_by_slot` A lunchbox feeds you its food slot by slot, and a button on it sets another order; bigger ones have more slots
+43. `creativedelight:the_brick_oven_needs_a_fire_campfire_lava_or` The Oven needs a fire, campfire, lava or magma block below it, and most bakes need a tray, tin or pan
+44. `creativedelight:a_whale_oil_lamp_burns_through_a_full_tank` A whale oil lamp burns through a full tank in 20 minutes, so refill it with a bottle of whale oil
+45. `creativedelight:a_field_sprinkler_waters_farmland_within_7` A field sprinkler waters farmland within 7 blocks and puts out fires; next to a water source it never runs dry
+46. `creativedelight:fill_a_water_trough_with_water_and_nearby` Fill a water trough with water and nearby baby animals grow faster
+47. `creativedelight:crows_eat_crops_and_steal_shiny_items_a` Crows eat crops and steal shiny items; a scarecrow, carved pumpkin or jack o'lantern keeps them 6 blocks away *(while `hearthandharvest-common:crow.eatCrops` is on)*
+48. `creativedelight:put_a_tree_tapper_on_a_spruce_birch_or_dark` Put a tree tapper on a spruce, birch or dark oak log to collect sap, and boil it into syrup in a cauldron
+49. `creativedelight:sneak_and_right_click_a_chicken_to_pluck_a` [{key:key.sneak}] + right-click a chicken to pluck a feather, once every 30 seconds *(while `hearthandharvest-common:animals.chickenPlucking` is on)*
+50. `creativedelight:with_the_tilling_enchantment_sneak_and_use_a` With the Tilling enchantment, hold [{key:key.sneak}] and use a hoe to till an area up to 5x5 at once
+51. `creativedelight:a_wooden_bucket_needs_only_3_planks_and` A wooden bucket needs only 3 planks and carries water, milk, honey and sap, but not lava
+52. `creativedelight:smoothies_ice_cream_and_other_cold_foods` Smoothies, ice cream and other cold foods less than a minute apart can give you brain freeze *(while `creativecommon-common:brain_freeze.enabled` is on)*
+53. `creativedelight:a_dispenser_plants_the_seeds_of_a_seed_pouch` A dispenser plants the seeds of a seed pouch in a 5x5 area in front of it
+54. `creativedelight:kill_salmon_with_a_knife_for_a_chance_at` Kill salmon with a knife for a chance at caviar; cut cod and salmon into slices on a cutting board
+55. `creativedelight:kill_an_elder_guardian_with_a_knife_to_get_a` Kill an Elder Guardian with a knife to get a slab of its meat and its eye
+56. `creativedelight:soul_torches_light_only_soul_campfires_and` Soul torches light only soul campfires, and in the End no other campfire burns *(after the first visit to `minecraft:the_end`; while `creativedelight-common:campfire.soulflameRule` is on; while `creativedelight-common:campfire.endUnlightable` is on)*
+57. `creativedelight:put_food_in_a_water_trough_instead_of_water` Put food in a water trough instead of water and it breeds nearby adult animals
+58. `creativedelight:jump_into_a_stomping_basin` Jump into a stomping basin to press the fruit inside, faster in heavy armor; four basins in a square join into one
+59. `creativedelight:fruit_tree_branches` Fruit trees grow a new branch every {rate} days, so leave them room *(without the config value: Fruit trees slowly grow new branches, so leave them room)*
 
 ## Creative Tips
 

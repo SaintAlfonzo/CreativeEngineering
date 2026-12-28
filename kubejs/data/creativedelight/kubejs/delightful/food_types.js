@@ -50,7 +50,6 @@ if (global.CD) global.CD.genPut('food_types', 'delightful', {
   "handheld": [
    "cheeseburger",
    "chunk_nugget",
-   "chunkwich",
    "crab_rangoon",
    "deluxe_cheeseburger",
    "nut_butter_and_jelly_sandwich"

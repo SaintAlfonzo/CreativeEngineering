@@ -492,7 +492,6 @@ moose_ribs,default,0
 rainbow_jelly,default,0
 catfish,default,0
 shrimp_fried_rice,default,0
-bibimbap,default,0
 burnt_skewer,default,0
 grilled_beef_skewer,default,0
 grilled_chicken_skewer,default,0
@@ -504,8 +503,6 @@ grilled_potato_skewer,default,0
 grilled_rabbit_skewer,default,0
 grilled_salmon_skewer,default,0
 grilled_vegetable_skewer,default,0
-kebab_sandwich,default,0
-kebab_wrap,default,0
 sweet_berry_meatballs,default,0
 sweet_berry_mince,default,0
 mana_bottle,default,0
@@ -654,7 +651,6 @@ cantaloupe_slice,default,0
 cheeseburger,default,0
 chopped_clover,default,0
 chunk_nugget,default,0
-chunkwich,default,0
 cooked_goat,default,0
 cooked_marshmallow_stick,default,0
 venison_chops_cooked,default,0
