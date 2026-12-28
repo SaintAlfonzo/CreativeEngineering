@@ -16,6 +16,7 @@ if (global.CD) global.CD.genPut('can_servings', 'delightful', {
   "canned_cantaloupe_bread": 4,
   "canned_cactus_chili": 8,
   "canned_cactus_soup": 8,
-  "canned_stuffed_cantaloupe": 6
+  "canned_stuffed_cantaloupe": 6,
+  "canned_blueberry_pie_filling": 4
  }
 })

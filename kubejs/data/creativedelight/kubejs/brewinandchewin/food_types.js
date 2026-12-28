@@ -37,6 +37,7 @@ if (global.CD) global.CD.genPut('food_types', 'brewinandchewin', {
    "beer",
    "bloody_mary",
    "brewinandchewin_mead",
+   "dragon_brew",
    "dread_nog",
    "egg_grog",
    "glittering_grenadine",

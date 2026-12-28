@@ -125,8 +125,8 @@ if (global.CD) global.CD.genPut('can_types', 'fungidelight', {
    "existing": false,
    "name": "Canned Truffle Pasta",
    "servings": 4,
-   "hunger": 9,
-   "modifier": 0.8,
+   "hunger": 11,
+   "modifier": 0.818,
    "meat": false,
    "fast": false,
    "always": false,
@@ -174,6 +174,12 @@ if (global.CD) global.CD.genPut('can_types', 'fungidelight', {
      "ticks": 450,
      "amp": 0,
      "chance": 1
+    },
+    {
+     "effect": global.effect.comfort,
+     "ticks": 1800,
+     "amp": 0,
+     "chance": 1
     }
    ],
    "sources": [
@@ -216,8 +222,8 @@ if (global.CD) global.CD.genPut('can_types', 'fungidelight', {
    "existing": false,
    "name": "Canned Creamy Morel Soup",
    "servings": 8,
-   "hunger": 13,
-   "modifier": 0.673,
+   "hunger": 8,
+   "modifier": 0.656,
    "meat": false,
    "fast": false,
    "always": false,

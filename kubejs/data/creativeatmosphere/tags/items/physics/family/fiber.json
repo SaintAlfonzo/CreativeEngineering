@@ -217,7 +217,6 @@
   {"id": "etched:complex_music_label", "required": false},
   {"id": "etched:music_label", "required": false},
   {"id": "everycomp:hc/architects_palette/twisted_fancy_bed", "required": false},
-  {"id": "everycomp:hc/create_dd/smoked_fancy_bed", "required": false},
   {"id": "everycomp:hc/quark/ancient_fancy_bed", "required": false},
   {"id": "everycomp:hc/quark/azalea_fancy_bed", "required": false},
   {"id": "everycomp:hc/quark/blossom_fancy_bed", "required": false},

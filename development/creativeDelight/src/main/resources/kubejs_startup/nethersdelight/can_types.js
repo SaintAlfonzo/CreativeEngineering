@@ -46,13 +46,20 @@ if (global.CD) global.CD.genPut('can_types', 'nethersdelight', {
    "existing": false,
    "name": "Canned Strider Moss Stew",
    "servings": 8,
-   "hunger": 10,
-   "modifier": 0.6,
+   "hunger": 8,
+   "modifier": 0.562,
    "meat": false,
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.comfort,
+     "ticks": 900,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "strider_moss_stew"
    ],

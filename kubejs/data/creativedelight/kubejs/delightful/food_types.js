@@ -89,6 +89,9 @@ if (global.CD) global.CD.genPut('food_types', 'delightful', {
   ]
  },
  "canned": {
+  "canned_blueberry_pie_filling": [
+   "blueberry_pie_slice"
+  ],
   "canned_cactus_chili": [
    "cactus_chili"
   ],

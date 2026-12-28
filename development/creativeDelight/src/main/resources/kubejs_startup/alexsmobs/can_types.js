@@ -426,13 +426,20 @@ if (global.CD) global.CD.genPut('can_types', 'alexsmobs', {
    "existing": false,
    "name": "Canned Sopa De Macaco",
    "servings": 8,
-   "hunger": 6,
-   "modifier": 0.417,
+   "hunger": 8,
+   "modifier": 0.375,
    "meat": true,
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.comfort,
+     "ticks": 900,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "sopa_de_macaco"
    ],

@@ -872,214 +872,6 @@
   },
   {
    "requires": [
-    "create_dd",
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "create_dd:rose_log"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "create_dd:stripped_rose_log"
-    },
-    {
-     "item": "immersive_weathering:create_dd/rose_bark"
-    }
-   ],
-   "notes": [
-    "Right-click the placed block.",
-    "Also drops 1 bark."
-   ]
-  },
-  {
-   "requires": [
-    "create_dd",
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "create_dd:rose_wood"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "create_dd:stripped_rose_wood"
-    },
-    {
-     "item": "immersive_weathering:create_dd/rose_bark"
-    }
-   ],
-   "notes": [
-    "Right-click the placed block.",
-    "Also drops 1 bark."
-   ]
-  },
-  {
-   "requires": [
-    "create_dd",
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "create_dd:smoked_log"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "create_dd:stripped_smoked_log"
-    },
-    {
-     "item": "immersive_weathering:create_dd/smoked_bark"
-    }
-   ],
-   "notes": [
-    "Right-click the placed block.",
-    "Also drops 1 bark."
-   ]
-  },
-  {
-   "requires": [
-    "create_dd",
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "create_dd:smoked_wood"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "create_dd:stripped_smoked_wood"
-    },
-    {
-     "item": "immersive_weathering:create_dd/smoked_bark"
-    }
-   ],
-   "notes": [
-    "Right-click the placed block.",
-    "Also drops 1 bark."
-   ]
-  },
-  {
-   "requires": [
-    "create_dd",
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "create_dd:rubber_log"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "create_dd:stripped_rubber_log"
-    },
-    {
-     "item": "immersive_weathering:create_dd/rubber_bark"
-    }
-   ],
-   "notes": [
-    "Right-click the placed block.",
-    "Also drops 1 bark."
-   ]
-  },
-  {
-   "requires": [
-    "create_dd",
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "create_dd:rubber_wood"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "create_dd:stripped_rubber_wood"
-    },
-    {
-     "item": "immersive_weathering:create_dd/rubber_bark"
-    }
-   ],
-   "notes": [
-    "Right-click the placed block.",
-    "Also drops 1 bark."
-   ]
-  },
-  {
-   "requires": [
-    "create_dd",
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "create_dd:spirit_log"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "create_dd:stripped_spirit_log"
-    },
-    {
-     "item": "immersive_weathering:create_dd/spirit_bark"
-    }
-   ],
-   "notes": [
-    "Right-click the placed block.",
-    "Also drops 1 bark."
-   ]
-  },
-  {
-   "requires": [
-    "create_dd",
-    "immersive_weathering"
-   ],
-   "inputs": [
-    {
-     "block": "create_dd:spirit_wood"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "create_dd:stripped_spirit_wood"
-    },
-    {
-     "item": "immersive_weathering:create_dd/spirit_bark"
-    }
-   ],
-   "notes": [
-    "Right-click the placed block.",
-    "Also drops 1 bark."
-   ]
-  },
-  {
-   "requires": [
     "immersive_weathering",
     "upgrade_aquatic"
    ],
@@ -1148,7 +940,6 @@
   },
   {
    "requires": [
-    "immersive_weathering",
     "upgrade_aquatic"
    ],
    "inputs": [
@@ -1162,19 +953,14 @@
    "outputs": [
     {
      "block": "upgrade_aquatic:stripped_river_log"
-    },
-    {
-     "item": "immersive_weathering:upgrade_aquatic/river_bark"
     }
    ],
    "notes": [
-    "Right-click the placed block.",
-    "Also drops 1 bark."
+    "Right-click the placed block."
    ]
   },
   {
    "requires": [
-    "immersive_weathering",
     "upgrade_aquatic"
    ],
    "inputs": [
@@ -1188,14 +974,10 @@
    "outputs": [
     {
      "block": "upgrade_aquatic:stripped_river_wood"
-    },
-    {
-     "item": "immersive_weathering:upgrade_aquatic/river_bark"
     }
    ],
    "notes": [
-    "Right-click the placed block.",
-    "Also drops 1 bark."
+    "Right-click the placed block."
    ]
   },
   {
@@ -1769,48 +1551,6 @@
    ],
    "inputs": [
     {
-     "block": "everycomp:q/botania/livingwood_post"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "everycomp:q/botania/stripped_livingwood_post"
-    }
-   ],
-   "notes": [
-    "Right-click the placed block."
-   ]
-  },
-  {
-   "requires": [
-    "everycomp"
-   ],
-   "inputs": [
-    {
-     "block": "everycomp:q/botania/dreamwood_post"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "everycomp:q/botania/stripped_dreamwood_post"
-    }
-   ],
-   "notes": [
-    "Right-click the placed block."
-   ]
-  },
-  {
-   "requires": [
-    "everycomp"
-   ],
-   "inputs": [
-    {
      "block": "everycomp:q/architects_palette/twisted_post"
     }
    ],
@@ -1820,90 +1560,6 @@
    "outputs": [
     {
      "block": "everycomp:q/architects_palette/stripped_twisted_post"
-    }
-   ],
-   "notes": [
-    "Right-click the placed block."
-   ]
-  },
-  {
-   "requires": [
-    "everycomp"
-   ],
-   "inputs": [
-    {
-     "block": "everycomp:q/create_dd/rose_post"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "everycomp:q/create_dd/stripped_rose_post"
-    }
-   ],
-   "notes": [
-    "Right-click the placed block."
-   ]
-  },
-  {
-   "requires": [
-    "everycomp"
-   ],
-   "inputs": [
-    {
-     "block": "everycomp:q/create_dd/smoked_post"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "everycomp:q/create_dd/stripped_smoked_post"
-    }
-   ],
-   "notes": [
-    "Right-click the placed block."
-   ]
-  },
-  {
-   "requires": [
-    "everycomp"
-   ],
-   "inputs": [
-    {
-     "block": "everycomp:q/create_dd/rubber_post"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "everycomp:q/create_dd/stripped_rubber_post"
-    }
-   ],
-   "notes": [
-    "Right-click the placed block."
-   ]
-  },
-  {
-   "requires": [
-    "everycomp"
-   ],
-   "inputs": [
-    {
-     "block": "everycomp:q/create_dd/spirit_post"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "everycomp:q/create_dd/stripped_spirit_post"
     }
    ],
    "notes": [
@@ -1937,27 +1593,6 @@
    ],
    "inputs": [
     {
-     "block": "everycomp:q/upgrade_aquatic/river_post"
-    }
-   ],
-   "action": {
-    "tag": "forge:tools/axes"
-   },
-   "outputs": [
-    {
-     "block": "everycomp:q/upgrade_aquatic/stripped_river_post"
-    }
-   ],
-   "notes": [
-    "Right-click the placed block."
-   ]
-  },
-  {
-   "requires": [
-    "everycomp"
-   ],
-   "inputs": [
-    {
      "block": "everycomp:q/vinery/cherry_post"
     }
    ],
@@ -1971,6 +1606,222 @@
    ],
    "notes": [
     "Right-click the placed block."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "architects_palette:overgrown_algal_brick_slab"
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:shears"
+   },
+   "outputs": [
+    {
+     "block": "architects_palette:algal_brick_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: cuts the growth off. Nothing drops."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "architects_palette:overgrown_algal_brick_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:shears"
+   },
+   "outputs": [
+    {
+     "block": "architects_palette:algal_brick_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: cuts the growth off. Nothing drops."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "architects_palette:overgrown_algal_brick_vertical_slab"
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:shears"
+   },
+   "outputs": [
+    {
+     "block": "architects_palette:algal_brick_vertical_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: cuts the growth off. Nothing drops."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "architects_palette:overgrown_algal_brick_wall"
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:shears"
+   },
+   "outputs": [
+    {
+     "block": "architects_palette:algal_brick_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: cuts the growth off. Nothing drops."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "architects_palette:overgrown_algal_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:shears"
+   },
+   "outputs": [
+    {
+     "block": "architects_palette:algal_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: cuts the growth off. Nothing drops."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "floralench:allium_mossy_cobblestone",
+      "floralench:azure_bluet_mossy_cobblestone",
+      "floralench:blue_orchid_mossy_cobblestone",
+      "floralench:cornflower_mossy_cobblestone",
+      "floralench:dandelion_mossy_cobblestone",
+      "floralench:lilac_mossy_cobblestone",
+      "floralench:lily_of_the_valley_mossy_cobblestone",
+      "floralench:orange_tulip_mossy_cobblestone",
+      "floralench:oxeye_daisy_mossy_cobblestone",
+      "floralench:peony_mossy_cobblestone",
+      "floralench:pink_tulip_mossy_cobblestone",
+      "floralench:poppy_mossy_cobblestone",
+      "floralench:red_tulip_mossy_cobblestone",
+      "floralench:rose_bush_mossy_cobblestone",
+      "floralench:sunflower_mossy_cobblestone",
+      "floralench:white_tulip_mossy_cobblestone",
+      "floralench:wither_rose_mossy_cobblestone"
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:shears"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:mossy_cobblestone"
+    }
+   ],
+   "notes": [
+    "Right-click: cuts the growth off. Nothing drops."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "floralench:allium_mossy_stone_brick",
+      "floralench:azure_bluet_mossy_stone_brick",
+      "floralench:blue_orchid_mossy_stone_brick",
+      "floralench:cornflower_mossy_stone_brick",
+      "floralench:dandelion_mossy_stone_brick",
+      "floralench:lilac_mossy_stone_brick",
+      "floralench:lily_of_the_valley_mossy_stone_brick",
+      "floralench:orange_tulip_mossy_stone_brick",
+      "floralench:oxeye_daisy_mossy_stone_brick",
+      "floralench:peony_mossy_stone_brick",
+      "floralench:pink_tulip_mossy_stone_brick",
+      "floralench:poppy_mossy_stone_brick",
+      "floralench:red_tulip_mossy_stone_brick",
+      "floralench:rose_bush_mossy_stone_brick",
+      "floralench:sunflower_mossy_stone_brick",
+      "floralench:white_tulip_mossy_stone_brick",
+      "floralench:wither_rose_mossy_stone_brick"
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:shears"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:mossy_stone_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: cuts the growth off. Nothing drops."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "minecraft:muddy_mangrove_roots"
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/hoes"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:mangrove_roots"
+    }
+   ],
+   "notes": [
+    "Right-click: scrapes the mud off."
    ]
   }
  ]

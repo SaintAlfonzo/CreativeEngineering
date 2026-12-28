@@ -32,6 +32,10 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "orange_scone",
    "peach_scone"
   ],
+  "dairy": [
+   "red_mushroom_cheese_wedge",
+   "warped_cheese_wedge"
+  ],
   "sweet": [
    "carrot_muffin",
    "corn_popsicle",
@@ -114,6 +118,7 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "canned_blazing_chili",
    "canned_blobfish",
    "canned_blueberry",
+   "canned_blueberry_pie_filling",
    "canned_boiled_blue_pickerelweed",
    "canned_boiled_corn",
    "canned_boiled_purple_pickerelweed",
@@ -146,6 +151,7 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "canned_cheesy_pasta",
    "canned_cherry",
    "canned_cherry_cookie",
+   "canned_cherry_pie_filling",
    "canned_chicken_salad",
    "canned_chicken_soup",
    "canned_chocolate_pie_filling",
@@ -254,6 +260,7 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "canned_honey_bread",
    "canned_honey_cookie",
    "canned_honey_glazed_ham",
+   "canned_hops_salad",
    "canned_inky_caps_salad",
    "canned_insect_stew",
    "canned_jerky",
@@ -337,6 +344,7 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "canned_raw_pork",
    "canned_raw_rabbit",
    "canned_raw_salmon",
+   "canned_red_mushroom_cheese",
    "canned_red_soup",
    "canned_roast_chicken",
    "canned_roasted_adzuki_beans",
@@ -358,7 +366,6 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "canned_steamed_dragon_egg",
    "canned_strawberry",
    "canned_strider_moss_stew",
-   "canned_stuffed_bell_peppers",
    "canned_stuffed_cantaloupe",
    "canned_stuffed_pumpkin",
    "canned_stuffed_shulker",
@@ -384,9 +391,17 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "canned_vegan_pizza",
    "canned_vegetable_pasta",
    "canned_vegetable_soup",
+   "canned_warped_cheese",
    "canned_white_strawberry",
    "canned_zucchini"
   ]
  },
- "canned": {}
+ "canned": {
+  "canned_red_mushroom_cheese": [
+   "red_mushroom_cheese_wedge"
+  ],
+  "canned_warped_cheese": [
+   "warped_cheese_wedge"
+  ]
+ }
 })

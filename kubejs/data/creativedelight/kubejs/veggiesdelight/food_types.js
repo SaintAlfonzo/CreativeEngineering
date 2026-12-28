@@ -151,9 +151,6 @@ if (global.CD) global.CD.genPut('food_types', 'veggiesdelight', {
   "canned_roasted_zucchini": [
    "roasted_zucchini"
   ],
-  "canned_stuffed_bell_peppers": [
-   "stuffed_bellpepper"
-  ],
   "canned_sweet_potato": [
    "sweet_potato",
    "sliced_sweet_potato"

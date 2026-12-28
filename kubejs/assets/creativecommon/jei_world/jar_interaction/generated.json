@@ -958,7 +958,7 @@
   {
    "requires": [
     "creativedelight",
-    "hostiledelight"
+    "oceansdelight"
    ],
    "inputs": [
     {
@@ -972,7 +972,7 @@
    ],
    "outputs": [
     {
-     "item": "hostiledelight:guardiansoup"
+     "item": "oceansdelight:bowl_of_guardian_soup"
     }
    ],
    "notes": [

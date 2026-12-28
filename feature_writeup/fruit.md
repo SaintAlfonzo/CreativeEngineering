@@ -124,61 +124,64 @@ Which fruit goes into which food family (TODO `fruit #4`), from recipe ingredien
 
 28 fruits (28 in `#forge:fruits`, 10 in `#forge:berries`). A cell counts the family's members with a recipe that takes the fruit by item or by a tag of at most 4 items; recipes on a wide tag (`#forge:fruits`, `#forge:fruits/berries`) credit no fruit. Columns: families 3 or more fruits go into; "Other" lists the rest. Source: the `/dumpall` recipe and tag dumps.
 
-| Fruit | Id | `preserve/jam` | `can` | `drink/juice` | `drink/tea` | `baked/misc` | `alcohol/wine` | `pie/whole` | `cake/whole` | `cookie` | `meal/plate` | `golden` | `fruit/cooked` | `cake/muffin` | `dessert/pudding` | `candy/coated` | `salad` | `feast/whole` | `fruit/berry` | `fruit/slice` | `candy/gummy` | `frozen/ice_cream` | `frozen/popsicle` | Other | Families |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Apple | `minecraft:apple` | 1 | 2 | 2 | - | 1 | - | 1 | - | - | 1 | 1 | 1 | - | - | 6 | 1 | - | 1 | - | - | - | - | `ingredient/sauce` 1, `ingredient/other` 1, `drink/warm` 1 | 14 |
-| Banana | `neapolitan:banana` | 1 | 1 | - | - | - | - | - | 1 | - | 1 | - | 1 | - | - | - | - | - | - | - | - | 1 | - | `bread/loaf` 1 | 7 |
-| Bayberry | `fruitsdelight:bayberry` | 1 | 1 | 2 | 1 | - | - | - | - | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 5 |
-| Blueberry | `fruitsdelight:blueberry` | 1 | 1 | 4 | - | 1 | 1 | - | - | - | - | - | - | 1 | 1 | - | - | - | - | - | - | - | - | - | 7 |
-| Cantaloupe Slice | `delightful:cantaloupe_slice` | 1 | 1 | 2 | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 1 | - | 1 | `bread/loaf` 1, `frozen/shaved_ice` 1, `sandwich/wrap` 1 | 9 |
-| Cherry | `vinery:cherry` | 1 | 1 | 3 | - | 1 | 4 | - | 1 | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 7 |
-| Chorus Fruit | `minecraft:chorus_fruit` | 1 | 2 | 2 | 3 | - | 2 | 1 | - | - | 2 | 1 | - | - | - | - | 3 | 3 | - | - | - | - | - | `veggie/raw` 1, `ingredient/sauce` 1, `sandwich/roll` 1, `skewer` 2, `roll` 1, `soup/soup` 1, `soup/stew` 1, `meal/fried` 1, `drink/other` 1 | 19 |
-| Cranberry | `fruitsdelight:cranberry` | 1 | 1 | 1 | - | 1 | - | - | 1 | 1 | - | - | - | 2 | - | - | - | - | - | - | - | - | - | - | 7 |
-| Fig | `fruitsdelight:fig` | 1 | 1 | - | - | - | - | - | - | - | - | - | - | - | 1 | - | - | - | - | - | - | - | - | `pie/small` 1, `soup/stew` 1 | 5 |
-| Glow Berries | `minecraft:glow_berries` | 1 | 1 | 2 | - | - | 3 | - | - | - | - | 1 | - | - | 2 | - | 1 | 2 | - | - | - | - | - | `fruit/whole` 1, `sandwich/toast` 1, `skewer` 1, `soup/soup` 1, `meal/pasta` 1, `alcohol/mixed` 1 | 14 |
-| Hawberry | `fruitsdelight:hawberry` | 1 | 1 | 3 | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | `candy/piece` 2 | 5 |
-| Kiwi | `fruitsdelight:kiwi` | 1 | 1 | 2 | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 1 | - | 5 |
-| Lemon | `fruitsdelight:lemon` | 1 | 1 | 2 | 1 | 1 | 1 | - | - | 1 | - | - | - | 1 | - | - | - | - | - | 1 | - | - | - | `pie/small` 1 | 10 |
-| Lychee | `fruitsdelight:lychee` | 1 | 1 | 2 | 1 | - | - | - | - | - | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | 5 |
-| Mango | `fruitsdelight:mango` | 1 | 1 | 4 | 1 | - | - | - | - | - | - | - | - | - | - | - | 1 | - | - | - | - | - | - | `drink/milk` 1 | 6 |
-| Mangosteen | `fruitsdelight:mangosteen` | 1 | 1 | 1 | 1 | - | - | - | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 5 |
-| Melon Slice | `minecraft:melon_slice` | 1 | 1 | 1 | 1 | - | 1 | - | - | - | 1 | 2 | - | - | - | - | - | - | - | - | 1 | - | 1 | - | 9 |
-| Mulberry | `upgrade_aquatic:mulberry` | 1 | 2 | 1 | - | - | - | 1 | - | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 5 |
-| Orange | `fruitsdelight:orange` | 1 | 1 | 1 | 1 | 1 | - | - | - | - | - | - | - | 1 | - | - | - | - | - | 1 | - | - | - | - | 7 |
-| Peach | `fruitsdelight:peach` | 1 | 1 | 4 | 1 | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | `alcohol/mixed` 1 | 6 |
-| Pear | `fruitsdelight:pear` | 1 | 1 | 2 | 1 | - | - | - | - | - | - | - | 1 | - | - | 1 | - | - | - | - | - | - | - | - | 6 |
-| Persimmon | `fruitsdelight:persimmon` | 1 | 1 | - | - | - | - | - | - | - | - | - | 1 | - | - | - | - | - | - | - | - | - | - | - | 3 |
-| Pineapple | `fruitsdelight:pineapple` | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 1 | - | 1 | - | - | - | - | 2 |
-| Raspberry | `hearthandharvest:raspberry` | 1 | - | 2 | - | 1 | 1 | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 5 |
-| Salmonberries | `delightful:salmonberries` | 1 | 2 | - | - | - | - | 1 | - | - | - | - | - | - | - | - | - | - | - | - | 1 | 1 | - | - | 5 |
-| Strawberries | `neapolitan:strawberries` | 1 | 1 | 2 | - | 1 | - | - | 1 | - | - | - | - | - | - | 1 | - | - | 1 | - | - | 2 | - | `candy/piece` 1 | 9 |
-| Sweet Berries | `minecraft:sweet_berries` | 1 | 2 | 2 | - | - | 3 | 1 | 1 | 1 | 2 | 1 | - | - | 2 | 6 | - | 1 | 1 | - | - | - | - | `ingredient/other` 1, `sandwich/toast` 1, `alcohol/brew` 2, `alcohol/spirit` 1 | 17 |
-| White Strawberries | `neapolitan:white_strawberries` | - | 1 | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 2 |
+| Fruit | Id | `preserve/jam` | `can` | `drink/smoothie` | `drink/juice` | `drink/tea` | `baked/misc` | `pie/sweet/whole` | `alcohol/wine` | `cookie` | `cake/whole` | `golden` | `fruit/cooked` | `cake/muffin` | `dessert/pudding` | `candy/coated` | `feast/whole` | `fruit/berry` | `fruit/slice` | `candy/piece` | `candy/gummy` | `frozen/ice_cream` | `frozen/popsicle` | `sandwich` | `salad` | `drink/lemonade` | Other | Families |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Apple | `minecraft:apple` | 1 | 2 | 1 | 1 | - | 1 | 1 | - | - | - | 3 | 1 | - | - | 6 | - | 1 | - | - | - | - | - | - | - | - | `fruit/whole` 1, `ingredient/sauce` 1, `ingredient/other` 1, `meal/fruit` 1, `drink/warm` 1 | 15 |
+| Banana | `neapolitan:banana` | 1 | 1 | - | - | - | - | - | - | - | 1 | - | 1 | - | - | - | - | - | - | - | - | 1 | - | - | - | - | `bread/loaf` 1, `meal/veggie` 1 | 7 |
+| Bayberry | `fruitsdelight:bayberry` | 1 | 1 | 1 | 1 | 1 | - | - | - | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 6 |
+| Blueberry | `fruitsdelight:blueberry` | 1 | 1 | 2 | 1 | - | 1 | 1 | 1 | - | - | - | - | 1 | 1 | - | - | - | - | - | - | - | - | - | - | 1 | - | 10 |
+| Cantaloupe Slice | `delightful:cantaloupe_slice` | 1 | 1 | 1 | 1 | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 1 | - | 1 | - | - | - | `bread/loaf` 1, `frozen/shaved_ice` 1, `snack` 1 | 10 |
+| Cherry | `vinery:cherry` | 1 | 1 | 2 | 1 | - | 1 | 1 | 4 | 1 | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 9 |
+| Chorus Fruit | `minecraft:chorus_fruit` | 1 | 2 | 1 | 1 | 3 | - | 1 | 1 | - | - | 1 | - | - | - | - | 3 | - | - | - | - | - | - | 1 | 3 | - | `veggie/raw` 1, `ingredient/sauce` 1, `skewer` 2, `roll` 1, `soup/soup` 2, `meal/meat` 3 | 17 |
+| Cranberry | `fruitsdelight:cranberry` | 1 | 1 | 1 | - | - | 1 | - | - | 1 | 1 | - | - | 2 | - | - | - | - | - | - | - | - | - | - | - | - | - | 7 |
+| Fig | `fruitsdelight:fig` | 1 | 1 | - | - | - | - | - | - | - | - | - | - | - | 1 | - | - | - | - | - | - | - | - | - | - | - | `pie/sweet/small` 1, `soup/stew` 1 | 5 |
+| Glow Berries | `minecraft:glow_berries` | 1 | 1 | 1 | 1 | - | - | - | 3 | - | - | 1 | - | - | 2 | - | 2 | - | - | - | - | - | - | 1 | 1 | - | `fruit/whole` 1, `skewer` 1, `soup/soup` 1, `alcohol/mixed` 1 | 14 |
+| Hawberry | `fruitsdelight:hawberry` | 1 | 1 | 2 | 1 | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | 2 | - | - | - | - | - | - | - | 6 |
+| Kiwi | `fruitsdelight:kiwi` | 1 | 1 | 1 | 1 | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 1 | - | - | - | - | 6 |
+| Lemon | `fruitsdelight:lemon` | 1 | 1 | - | 1 | 1 | 1 | - | 1 | 1 | - | - | - | 1 | - | - | - | - | 1 | - | - | - | - | - | - | 1 | `pie/sweet/small` 1 | 11 |
+| Lychee | `fruitsdelight:lychee` | 1 | 1 | 1 | 1 | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | `meal/meat` 1 | 6 |
+| Mango | `fruitsdelight:mango` | 1 | 1 | 3 | 1 | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 1 | - | `drink/milk` 1 | 7 |
+| Mangosteen | `fruitsdelight:mangosteen` | 1 | 1 | - | 1 | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | 1 | - | - | - | - | - | - | - | 5 |
+| Melon Slice | `minecraft:melon_slice` | 1 | 1 | 1 | - | 1 | - | - | 1 | - | - | 1 | - | - | - | - | - | - | - | - | 1 | - | 1 | - | - | - | `meal/fruit` 1 | 9 |
+| Mulberry | `upgrade_aquatic:mulberry` | 1 | 2 | 1 | - | - | - | 1 | - | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 5 |
+| Orange | `fruitsdelight:orange` | 1 | 1 | - | 1 | 1 | 1 | - | - | - | - | - | - | 1 | - | - | - | - | 1 | - | - | - | - | - | - | - | - | 7 |
+| Peach | `fruitsdelight:peach` | 1 | 1 | 3 | 1 | 1 | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | `alcohol/mixed` 1 | 7 |
+| Pear | `fruitsdelight:pear` | 1 | 1 | 1 | 1 | 1 | - | - | - | - | - | - | 1 | - | - | 1 | - | - | - | - | - | - | - | - | - | - | - | 7 |
+| Persimmon | `fruitsdelight:persimmon` | 1 | 1 | - | - | - | - | - | - | - | - | - | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 3 |
+| Pineapple | `fruitsdelight:pineapple` | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 1 | - | 1 | - | - | - | - | - | - | - | - | 2 |
+| Raspberry | `hearthandharvest:raspberry` | 1 | - | 1 | 1 | - | 1 | 1 | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 6 |
+| Salmonberries | `delightful:salmonberries` | 1 | 2 | - | - | - | - | 1 | - | - | - | - | - | - | - | - | - | - | - | - | 1 | 1 | - | - | - | - | - | 5 |
+| Strawberries | `neapolitan:strawberries` | 1 | 1 | 1 | - | - | 1 | - | - | - | 1 | - | - | - | - | 1 | - | 1 | - | 1 | - | 2 | - | - | - | 1 | - | 10 |
+| Sweet Berries | `minecraft:sweet_berries` | 1 | 2 | - | 2 | - | - | 1 | 3 | 1 | 1 | 1 | - | - | 2 | 6 | 1 | 1 | - | - | - | - | - | 1 | - | - | `ingredient/other` 1, `alcohol/brew` 2, `alcohol/spirit` 1 | 16 |
+| White Strawberries | `neapolitan:white_strawberries` | - | 1 | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 2 |
 
 Fruits missing from each column family:
 
 - `preserve/jam` (26 of 28): Pineapple, White Strawberries
 - `can` (26 of 28): Pineapple, Raspberry
-- `drink/juice` (23 of 28): Banana, Fig, Persimmon, Pineapple, Salmonberries
+- `drink/smoothie` (19 of 28): Banana, Fig, Lemon, Mangosteen, Orange, Persimmon, Pineapple, Salmonberries, Sweet Berries
+- `drink/juice` (18 of 28): Banana, Cranberry, Fig, Melon Slice, Mulberry, Persimmon, Pineapple, Salmonberries, Strawberries, White Strawberries
 - `drink/tea` (13 of 28): Apple, Banana, Blueberry, Cherry, Cranberry, Fig, Glow Berries, Mulberry, Persimmon, Pineapple, Raspberry, Salmonberries, Strawberries, Sweet Berries, White Strawberries
 - `baked/misc` (9 of 28): Banana, Bayberry, Cantaloupe Slice, Chorus Fruit, Fig, Glow Berries, Hawberry, Kiwi, Lychee, Mango, Mangosteen, Melon Slice, Mulberry, Pear, Persimmon, Pineapple, Salmonberries, Sweet Berries, White Strawberries
+- `pie/sweet/whole` (8 of 28): Banana, Bayberry, Cantaloupe Slice, Cranberry, Fig, Glow Berries, Hawberry, Kiwi, Lemon, Lychee, Mango, Mangosteen, Melon Slice, Orange, Peach, Pear, Persimmon, Pineapple, Strawberries, White Strawberries
 - `alcohol/wine` (8 of 28): Apple, Banana, Bayberry, Cantaloupe Slice, Cranberry, Fig, Hawberry, Kiwi, Lychee, Mango, Mangosteen, Mulberry, Orange, Peach, Pear, Persimmon, Pineapple, Salmonberries, Strawberries, White Strawberries
-- `pie/whole` (6 of 28): Banana, Bayberry, Blueberry, Cantaloupe Slice, Cherry, Cranberry, Fig, Glow Berries, Hawberry, Kiwi, Lemon, Lychee, Mango, Mangosteen, Melon Slice, Orange, Peach, Pear, Persimmon, Pineapple, Strawberries, White Strawberries
-- `cake/whole` (6 of 28): Apple, Bayberry, Blueberry, Cantaloupe Slice, Chorus Fruit, Fig, Glow Berries, Hawberry, Kiwi, Lemon, Lychee, Mango, Melon Slice, Mulberry, Orange, Peach, Pear, Persimmon, Pineapple, Raspberry, Salmonberries, White Strawberries
 - `cookie` (6 of 28): Apple, Banana, Blueberry, Cantaloupe Slice, Chorus Fruit, Fig, Glow Berries, Hawberry, Kiwi, Lychee, Mango, Mangosteen, Melon Slice, Orange, Peach, Pear, Persimmon, Pineapple, Raspberry, Salmonberries, Strawberries, White Strawberries
-- `meal/plate` (6 of 28): Bayberry, Blueberry, Cantaloupe Slice, Cherry, Cranberry, Fig, Glow Berries, Hawberry, Kiwi, Lemon, Mango, Mangosteen, Mulberry, Orange, Peach, Pear, Persimmon, Pineapple, Raspberry, Salmonberries, Strawberries, White Strawberries
+- `cake/whole` (5 of 28): Apple, Bayberry, Blueberry, Cantaloupe Slice, Chorus Fruit, Fig, Glow Berries, Hawberry, Kiwi, Lemon, Lychee, Mango, Mangosteen, Melon Slice, Mulberry, Orange, Peach, Pear, Persimmon, Pineapple, Raspberry, Salmonberries, White Strawberries
 - `golden` (5 of 28): Banana, Bayberry, Blueberry, Cantaloupe Slice, Cherry, Cranberry, Fig, Hawberry, Kiwi, Lemon, Lychee, Mango, Mangosteen, Mulberry, Orange, Peach, Pear, Persimmon, Pineapple, Raspberry, Salmonberries, Strawberries, White Strawberries
 - `fruit/cooked` (4 of 28): Bayberry, Blueberry, Cantaloupe Slice, Cherry, Chorus Fruit, Cranberry, Fig, Glow Berries, Hawberry, Kiwi, Lemon, Lychee, Mango, Mangosteen, Melon Slice, Mulberry, Orange, Peach, Pineapple, Raspberry, Salmonberries, Strawberries, Sweet Berries, White Strawberries
 - `cake/muffin` (4 of 28): Apple, Banana, Bayberry, Cantaloupe Slice, Cherry, Chorus Fruit, Fig, Glow Berries, Hawberry, Kiwi, Lychee, Mango, Mangosteen, Melon Slice, Mulberry, Peach, Pear, Persimmon, Pineapple, Raspberry, Salmonberries, Strawberries, Sweet Berries, White Strawberries
 - `dessert/pudding` (4 of 28): Apple, Banana, Bayberry, Cantaloupe Slice, Cherry, Chorus Fruit, Cranberry, Hawberry, Kiwi, Lemon, Lychee, Mango, Mangosteen, Melon Slice, Mulberry, Orange, Peach, Pear, Persimmon, Pineapple, Raspberry, Salmonberries, Strawberries, White Strawberries
 - `candy/coated` (4 of 28): Banana, Bayberry, Blueberry, Cantaloupe Slice, Cherry, Chorus Fruit, Cranberry, Fig, Glow Berries, Hawberry, Kiwi, Lemon, Lychee, Mango, Mangosteen, Melon Slice, Mulberry, Orange, Peach, Persimmon, Pineapple, Raspberry, Salmonberries, White Strawberries
-- `salad` (4 of 28): Banana, Bayberry, Blueberry, Cantaloupe Slice, Cherry, Cranberry, Fig, Hawberry, Kiwi, Lemon, Lychee, Mangosteen, Melon Slice, Mulberry, Orange, Peach, Pear, Persimmon, Pineapple, Raspberry, Salmonberries, Strawberries, Sweet Berries, White Strawberries
 - `feast/whole` (4 of 28): Apple, Banana, Bayberry, Blueberry, Cantaloupe Slice, Cherry, Cranberry, Fig, Hawberry, Kiwi, Lemon, Lychee, Mango, Mangosteen, Melon Slice, Mulberry, Orange, Peach, Pear, Persimmon, Raspberry, Salmonberries, Strawberries, White Strawberries
 - `fruit/berry` (3 of 28): Banana, Bayberry, Blueberry, Cantaloupe Slice, Cherry, Chorus Fruit, Cranberry, Fig, Glow Berries, Hawberry, Kiwi, Lemon, Lychee, Mango, Mangosteen, Melon Slice, Mulberry, Orange, Peach, Pear, Persimmon, Pineapple, Raspberry, Salmonberries, White Strawberries
 - `fruit/slice` (3 of 28): Apple, Banana, Bayberry, Blueberry, Cantaloupe Slice, Cherry, Chorus Fruit, Cranberry, Fig, Glow Berries, Hawberry, Kiwi, Lychee, Mango, Mangosteen, Melon Slice, Mulberry, Peach, Pear, Persimmon, Raspberry, Salmonberries, Strawberries, Sweet Berries, White Strawberries
+- `candy/piece` (3 of 28): Apple, Banana, Bayberry, Blueberry, Cantaloupe Slice, Cherry, Chorus Fruit, Cranberry, Fig, Glow Berries, Kiwi, Lemon, Lychee, Mango, Melon Slice, Mulberry, Orange, Peach, Pear, Persimmon, Pineapple, Raspberry, Salmonberries, Sweet Berries, White Strawberries
 - `candy/gummy` (3 of 28): Apple, Banana, Bayberry, Blueberry, Cherry, Chorus Fruit, Cranberry, Fig, Glow Berries, Hawberry, Kiwi, Lemon, Lychee, Mango, Mangosteen, Mulberry, Orange, Peach, Pear, Persimmon, Pineapple, Raspberry, Strawberries, Sweet Berries, White Strawberries
 - `frozen/ice_cream` (3 of 28): Apple, Bayberry, Blueberry, Cantaloupe Slice, Cherry, Chorus Fruit, Cranberry, Fig, Glow Berries, Hawberry, Kiwi, Lemon, Lychee, Mango, Mangosteen, Melon Slice, Mulberry, Orange, Peach, Pear, Persimmon, Pineapple, Raspberry, Sweet Berries, White Strawberries
 - `frozen/popsicle` (3 of 28): Apple, Banana, Bayberry, Blueberry, Cherry, Chorus Fruit, Cranberry, Fig, Glow Berries, Hawberry, Lemon, Lychee, Mango, Mangosteen, Mulberry, Orange, Peach, Pear, Persimmon, Pineapple, Raspberry, Salmonberries, Strawberries, Sweet Berries, White Strawberries
+- `sandwich` (3 of 28): Apple, Banana, Bayberry, Blueberry, Cantaloupe Slice, Cherry, Cranberry, Fig, Hawberry, Kiwi, Lemon, Lychee, Mango, Mangosteen, Melon Slice, Mulberry, Orange, Peach, Pear, Persimmon, Pineapple, Raspberry, Salmonberries, Strawberries, White Strawberries
+- `salad` (3 of 28): Apple, Banana, Bayberry, Blueberry, Cantaloupe Slice, Cherry, Cranberry, Fig, Hawberry, Kiwi, Lemon, Lychee, Mangosteen, Melon Slice, Mulberry, Orange, Peach, Pear, Persimmon, Pineapple, Raspberry, Salmonberries, Strawberries, Sweet Berries, White Strawberries
+- `drink/lemonade` (3 of 28): Apple, Banana, Bayberry, Cantaloupe Slice, Cherry, Chorus Fruit, Cranberry, Fig, Glow Berries, Hawberry, Kiwi, Lychee, Mango, Mangosteen, Melon Slice, Mulberry, Orange, Peach, Pear, Persimmon, Pineapple, Raspberry, Salmonberries, Sweet Berries, White Strawberries
 
 <!-- FRUIT_MATRIX:END -->
 

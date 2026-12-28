@@ -80,7 +80,14 @@ if (global.CD) global.CD.genPut('can_types', 'vintagedelight', {
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.rage_aura,
+     "ticks": 200,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "ghost_pepper"
    ],
@@ -599,7 +606,14 @@ if (global.CD) global.CD.genPut('can_types', 'vintagedelight', {
    "fast": true,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.nourishment,
+     "ticks": 2400,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "cheese_pizza_slice"
    ],
@@ -629,7 +643,14 @@ if (global.CD) global.CD.genPut('can_types', 'vintagedelight', {
    "fast": true,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.nourishment,
+     "ticks": 2400,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "meat_pizza_slice"
    ],
@@ -713,8 +734,8 @@ if (global.CD) global.CD.genPut('can_types', 'vintagedelight', {
    "existing": false,
    "name": "Canned Ghostly Chili",
    "servings": 8,
-   "hunger": 15,
-   "modifier": 0.8,
+   "hunger": 18,
+   "modifier": 0.778,
    "meat": false,
    "fast": false,
    "always": false,
@@ -774,13 +795,20 @@ if (global.CD) global.CD.genPut('can_types', 'vintagedelight', {
    "existing": false,
    "name": "Canned Oatmeal",
    "servings": 8,
-   "hunger": 10,
+   "hunger": 15,
    "modifier": 0.75,
    "meat": false,
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.comfort,
+     "ticks": 3600,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "oatmeal"
    ],
@@ -821,8 +849,8 @@ if (global.CD) global.CD.genPut('can_types', 'vintagedelight', {
    "existing": false,
    "name": "Canned Pickle Soup",
    "servings": 8,
-   "hunger": 16,
-   "modifier": 0.863,
+   "hunger": 18,
+   "modifier": 0.826,
    "meat": false,
    "fast": false,
    "always": false,

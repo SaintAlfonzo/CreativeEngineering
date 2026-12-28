@@ -4,6 +4,37 @@
 // Generated cans (values, effects, recipes), goldenfood part. Readers merge every part with global.CD.genMerge('can_types') (creative_delight.md 28.2).
 if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
  "cans": {
+  "canned_golden_melon_slice": {
+   "section": "golden",
+   "existing": false,
+   "name": "Canned Golden Melon Slice",
+   "servings": 10,
+   "hunger": 1,
+   "modifier": 1.2,
+   "meat": false,
+   "fast": false,
+   "always": true,
+   "glow": false,
+   "effects": [
+    {
+     "effect": global.effect.regeneration,
+     "ticks": 33,
+     "amp": 1,
+     "chance": 1
+    },
+    {
+     "effect": global.effect.absorption,
+     "ticks": 800,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
+   "sources": [
+    "golden_melon_slice"
+   ],
+   "recipes": [],
+   "texture": "canned_goods:items/canned_golden_apples"
+  },
   "canned_golden_baked_potato": {
    "section": "golden",
    "existing": false,
@@ -18,19 +49,19 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 0,
+     "effect": global.effect.jump_boost,
+     "ticks": 200,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -73,19 +104,19 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 0,
+     "effect": global.effect.jump_boost,
+     "ticks": 200,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -128,19 +159,19 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 0,
+     "effect": global.effect.speed,
+     "ticks": 100,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -183,19 +214,19 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 0,
+     "effect": global.effect.speed,
+     "ticks": 200,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -237,20 +268,20 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "glow": false,
    "effects": [
     {
-     "effect": global.effect.regeneration,
-     "ticks": 25,
+     "effect": global.effect.absorption,
+     "ticks": 400,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 0,
+     "effect": global.effect.resistance,
+     "ticks": 100,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -292,20 +323,20 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "glow": false,
    "effects": [
     {
-     "effect": global.effect.regeneration,
-     "ticks": 25,
+     "effect": global.effect.absorption,
+     "ticks": 400,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 0,
+     "effect": global.effect.resistance,
+     "ticks": 100,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -347,20 +378,20 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "glow": false,
    "effects": [
     {
-     "effect": global.effect.regeneration,
-     "ticks": 25,
+     "effect": global.effect.absorption,
+     "ticks": 400,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 0,
+     "effect": global.effect.resistance,
+     "ticks": 100,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -402,20 +433,20 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "glow": false,
    "effects": [
     {
-     "effect": global.effect.regeneration,
-     "ticks": 25,
+     "effect": global.effect.absorption,
+     "ticks": 400,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 0,
+     "effect": global.effect.resistance,
+     "ticks": 100,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -457,20 +488,20 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "glow": false,
    "effects": [
     {
-     "effect": global.effect.regeneration,
-     "ticks": 25,
+     "effect": global.effect.absorption,
+     "ticks": 400,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 0,
+     "effect": global.effect.resistance,
+     "ticks": 100,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -512,20 +543,20 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "glow": false,
    "effects": [
     {
-     "effect": global.effect.regeneration,
-     "ticks": 25,
+     "effect": global.effect.absorption,
+     "ticks": 400,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 0,
+     "effect": global.effect.resistance,
+     "ticks": 100,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -567,20 +598,20 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "glow": false,
    "effects": [
     {
-     "effect": global.effect.regeneration,
-     "ticks": 25,
+     "effect": global.effect.absorption,
+     "ticks": 400,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 0,
+     "effect": global.effect.resistance,
+     "ticks": 100,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -623,19 +654,19 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 0,
+     "effect": global.effect.speed,
+     "ticks": 100,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -678,19 +709,19 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 0,
+     "effect": global.effect.jump_boost,
+     "ticks": 200,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -733,19 +764,19 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 0,
+     "effect": global.effect.speed,
+     "ticks": 200,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -774,12 +805,12 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    ],
    "texture": "canned_goods:items/canned_golden_apples"
   },
-  "canned_golden_melon_slice": {
+  "canned_golden_pumpkin_pie": {
    "section": "golden",
    "existing": false,
-   "name": "Canned Golden Melon Slice",
+   "name": "Canned Golden Pumpkin Pie",
    "servings": 10,
-   "hunger": 1,
+   "hunger": 4,
    "modifier": 0.3,
    "meat": false,
    "fast": false,
@@ -788,56 +819,19 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.nourishment,
-     "ticks": 600,
-     "amp": 0,
-     "chance": 1
-    }
-   ],
-   "sources": [
-    "golden_melon_slice"
-   ],
-   "recipes": [],
-   "texture": "canned_goods:items/canned_golden_apples"
-  },
-  "canned_golden_pumpkin_pie": {
-   "section": "golden",
-   "existing": false,
-   "name": "Canned Golden Pumpkin Pie",
-   "servings": 10,
-   "hunger": 1,
-   "modifier": 1.2,
-   "meat": false,
-   "fast": false,
-   "always": true,
-   "glow": false,
-   "effects": [
-    {
-     "effect": global.effect.regeneration,
-     "ticks": 25,
+     "effect": global.effect.speed,
+     "ticks": 100,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 0,
-     "chance": 1
-    },
-    {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -880,19 +874,19 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 0,
+     "effect": global.effect.speed,
+     "ticks": 200,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -935,31 +929,19 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": global.effect.resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.fire_resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 3,
+     "effect": global.effect.jump_boost,
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -1002,31 +984,19 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": global.effect.resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.fire_resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 3,
+     "effect": global.effect.jump_boost,
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -1069,31 +1039,19 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": global.effect.resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.fire_resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 3,
+     "effect": global.effect.speed,
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -1136,31 +1094,19 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": global.effect.resistance,
-     "ticks": 1500,
+     "effect": global.effect.night_vision,
+     "ticks": 800,
      "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.fire_resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 3,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -1203,31 +1149,19 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": global.effect.resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.fire_resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 3,
+     "effect": global.effect.speed,
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -1269,32 +1203,20 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "glow": true,
    "effects": [
     {
-     "effect": global.effect.regeneration,
-     "ticks": 100,
-     "amp": 1,
+     "effect": global.effect.absorption,
+     "ticks": 800,
+     "amp": 3,
      "chance": 1
     },
     {
      "effect": global.effect.resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.fire_resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.absorption,
-     "ticks": 600,
+     "ticks": 400,
      "amp": 3,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 1200,
+     "ticks": 800,
      "amp": 0,
      "chance": 1
     }
@@ -1336,32 +1258,20 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "glow": true,
    "effects": [
     {
-     "effect": global.effect.regeneration,
-     "ticks": 100,
-     "amp": 1,
+     "effect": global.effect.absorption,
+     "ticks": 800,
+     "amp": 3,
      "chance": 1
     },
     {
      "effect": global.effect.resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.fire_resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.absorption,
-     "ticks": 600,
+     "ticks": 400,
      "amp": 3,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 1200,
+     "ticks": 800,
      "amp": 0,
      "chance": 1
     }
@@ -1403,32 +1313,20 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "glow": true,
    "effects": [
     {
-     "effect": global.effect.regeneration,
-     "ticks": 100,
-     "amp": 1,
+     "effect": global.effect.absorption,
+     "ticks": 800,
+     "amp": 3,
      "chance": 1
     },
     {
      "effect": global.effect.resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.fire_resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.absorption,
-     "ticks": 600,
+     "ticks": 400,
      "amp": 3,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 1200,
+     "ticks": 800,
      "amp": 0,
      "chance": 1
     }
@@ -1470,32 +1368,20 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "glow": true,
    "effects": [
     {
-     "effect": global.effect.regeneration,
-     "ticks": 100,
-     "amp": 1,
+     "effect": global.effect.absorption,
+     "ticks": 800,
+     "amp": 3,
      "chance": 1
     },
     {
      "effect": global.effect.resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.fire_resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.absorption,
-     "ticks": 600,
+     "ticks": 400,
      "amp": 3,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 1200,
+     "ticks": 800,
      "amp": 0,
      "chance": 1
     }
@@ -1537,32 +1423,20 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "glow": true,
    "effects": [
     {
-     "effect": global.effect.regeneration,
-     "ticks": 100,
-     "amp": 1,
+     "effect": global.effect.absorption,
+     "ticks": 800,
+     "amp": 3,
      "chance": 1
     },
     {
      "effect": global.effect.resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.fire_resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.absorption,
-     "ticks": 600,
+     "ticks": 400,
      "amp": 3,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 1200,
+     "ticks": 800,
      "amp": 0,
      "chance": 1
     }
@@ -1604,32 +1478,20 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "glow": true,
    "effects": [
     {
-     "effect": global.effect.regeneration,
-     "ticks": 100,
-     "amp": 1,
+     "effect": global.effect.absorption,
+     "ticks": 800,
+     "amp": 3,
      "chance": 1
     },
     {
      "effect": global.effect.resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.fire_resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.absorption,
-     "ticks": 600,
+     "ticks": 400,
      "amp": 3,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 1200,
+     "ticks": 800,
      "amp": 0,
      "chance": 1
     }
@@ -1671,32 +1533,20 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "glow": true,
    "effects": [
     {
-     "effect": global.effect.regeneration,
-     "ticks": 100,
-     "amp": 1,
+     "effect": global.effect.absorption,
+     "ticks": 800,
+     "amp": 3,
      "chance": 1
     },
     {
      "effect": global.effect.resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.fire_resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.absorption,
-     "ticks": 600,
+     "ticks": 400,
      "amp": 3,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 1200,
+     "ticks": 800,
      "amp": 0,
      "chance": 1
     }
@@ -1739,31 +1589,19 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": global.effect.resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.fire_resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 3,
+     "effect": global.effect.speed,
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -1806,31 +1644,19 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": global.effect.resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.fire_resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 3,
+     "effect": global.effect.jump_boost,
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -1873,31 +1699,19 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": global.effect.resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.fire_resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 3,
+     "effect": global.effect.speed,
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -1940,31 +1754,19 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": global.effect.resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.fire_resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 3,
+     "effect": global.effect.speed,
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -1998,8 +1800,8 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "existing": false,
    "name": "Canned Gilded Pumpkin Pie",
    "servings": 10,
-   "hunger": 2,
-   "modifier": 8.0,
+   "hunger": 5,
+   "modifier": 0.3,
    "meat": false,
    "fast": false,
    "always": true,
@@ -2007,31 +1809,19 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": global.effect.resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.fire_resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 3,
+     "effect": global.effect.speed,
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -2074,31 +1864,19 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": global.effect.resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.fire_resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 3,
+     "effect": global.effect.speed,
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }

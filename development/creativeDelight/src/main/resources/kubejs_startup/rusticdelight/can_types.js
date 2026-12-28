@@ -442,13 +442,20 @@ if (global.CD) global.CD.genPut('can_types', 'rusticdelight', {
    "existing": false,
    "name": "Canned Bell Pepper Soup",
    "servings": 8,
-   "hunger": 8,
-   "modifier": 0.562,
+   "hunger": 9,
+   "modifier": 0.583,
    "meat": false,
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.comfort,
+     "ticks": 900,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "bell_pepper_soup"
    ],
@@ -488,10 +495,10 @@ if (global.CD) global.CD.genPut('can_types', 'rusticdelight', {
   "canned_calamari_soup": {
    "section": "soup",
    "existing": false,
-   "name": "Canned Calamari Soup",
+   "name": "Canned Calamari Stew",
    "servings": 8,
-   "hunger": 13,
-   "modifier": 0.769,
+   "hunger": 15,
+   "modifier": 0.8,
    "meat": false,
    "fast": false,
    "always": false,

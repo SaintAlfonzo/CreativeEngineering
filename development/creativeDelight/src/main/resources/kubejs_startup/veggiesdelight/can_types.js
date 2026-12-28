@@ -487,8 +487,8 @@ if (global.CD) global.CD.genPut('can_types', 'veggiesdelight', {
    "existing": false,
    "name": "Canned Pasta with Broccoli",
    "servings": 4,
-   "hunger": 9,
-   "modifier": 0.8,
+   "hunger": 11,
+   "modifier": 0.818,
    "meat": false,
    "fast": false,
    "always": false,
@@ -665,7 +665,7 @@ if (global.CD) global.CD.genPut('can_types', 'veggiesdelight', {
    "existing": false,
    "name": "Canned Lasagna",
    "servings": 6,
-   "hunger": 14,
+   "hunger": 15,
    "modifier": 0.75,
    "meat": false,
    "fast": false,
@@ -689,36 +689,6 @@ if (global.CD) global.CD.genPut('can_types', 'veggiesdelight', {
       {
        "any": [
         "lasagna_pan"
-       ],
-       "n": 1
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_food"
-  },
-  "canned_stuffed_bell_peppers": {
-   "section": "feast",
-   "existing": false,
-   "name": "Canned Stuffed Bell Peppers",
-   "servings": 6,
-   "hunger": 8,
-   "modifier": 0.65,
-   "meat": false,
-   "fast": false,
-   "always": false,
-   "glow": false,
-   "effects": [],
-   "sources": [
-    "stuffed_bellpepper"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "stuffed_bellpeppers_block"
        ],
        "n": 1
       }
@@ -978,6 +948,12 @@ if (global.CD) global.CD.genPut('can_types', 'veggiesdelight', {
      "ticks": 75,
      "amp": 0,
      "chance": 1
+    },
+    {
+     "effect": global.effect.comfort,
+     "ticks": 900,
+     "amp": 0,
+     "chance": 1
     }
    ],
    "sources": [
@@ -1020,8 +996,8 @@ if (global.CD) global.CD.genPut('can_types', 'veggiesdelight', {
    "existing": false,
    "name": "Canned Broccoli Soup",
    "servings": 8,
-   "hunger": 13,
-   "modifier": 0.673,
+   "hunger": 15,
+   "modifier": 0.7,
    "meat": false,
    "fast": false,
    "always": false,
@@ -1075,8 +1051,8 @@ if (global.CD) global.CD.genPut('can_types', 'veggiesdelight', {
    "existing": false,
    "name": "Canned Cacciatore",
    "servings": 8,
-   "hunger": 18,
-   "modifier": 0.729,
+   "hunger": 10,
+   "modifier": 0.75,
    "meat": false,
    "fast": false,
    "always": false,
@@ -1130,8 +1106,8 @@ if (global.CD) global.CD.genPut('can_types', 'veggiesdelight', {
    "existing": false,
    "name": "Canned Cauliflower Soup",
    "servings": 8,
-   "hunger": 13,
-   "modifier": 0.673,
+   "hunger": 18,
+   "modifier": 0.681,
    "meat": false,
    "fast": false,
    "always": false,
@@ -1185,8 +1161,8 @@ if (global.CD) global.CD.genPut('can_types', 'veggiesdelight', {
    "existing": false,
    "name": "Canned Garlic Chicken Stew",
    "servings": 8,
-   "hunger": 15,
-   "modifier": 0.8,
+   "hunger": 18,
+   "modifier": 0.778,
    "meat": false,
    "fast": false,
    "always": false,
@@ -1240,8 +1216,8 @@ if (global.CD) global.CD.genPut('can_types', 'veggiesdelight', {
    "existing": false,
    "name": "Canned Turnip Beef Stew",
    "servings": 8,
-   "hunger": 18,
-   "modifier": 0.729,
+   "hunger": 13,
+   "modifier": 0.721,
    "meat": false,
    "fast": false,
    "always": false,

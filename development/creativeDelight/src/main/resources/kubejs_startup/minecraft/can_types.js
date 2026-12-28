@@ -477,7 +477,14 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.hunger,
+     "ticks": 600,
+     "amp": 0,
+     "chance": 0.3
+    }
+   ],
    "sources": [
     "beef"
    ],
@@ -548,6 +555,12 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
      "ticks": 600,
      "amp": 0,
      "chance": 0.3
+    },
+    {
+     "effect": global.effect.poison,
+     "ticks": 100,
+     "amp": 0,
+     "chance": 0.1
     }
    ],
    "sources": [
@@ -614,7 +627,14 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.hunger,
+     "ticks": 600,
+     "amp": 0,
+     "chance": 0.3
+    }
+   ],
    "sources": [
     "mutton"
    ],
@@ -679,7 +699,14 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.hunger,
+     "ticks": 600,
+     "amp": 0,
+     "chance": 0.3
+    }
+   ],
    "sources": [
     "porkchop"
    ],
@@ -744,7 +771,14 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.hunger,
+     "ticks": 600,
+     "amp": 0,
+     "chance": 0.3
+    }
+   ],
    "sources": [
     "rabbit"
    ],
@@ -1638,8 +1672,8 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "section": "soup",
    "existing": true,
    "servings": 8,
-   "hunger": 13,
-   "modifier": 0.577,
+   "hunger": 14,
+   "modifier": 0.589,
    "meat": false,
    "fast": false,
    "always": false,
@@ -1647,7 +1681,7 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "effects": [
     {
      "effect": global.effect.comfort,
-     "ticks": 3600,
+     "ticks": 450,
      "amp": 0,
      "chance": 1
     }
@@ -1697,7 +1731,14 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.comfort,
+     "ticks": 450,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "mushroom_stew"
    ],
@@ -1931,19 +1972,19 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": global.effect.absorption,
-     "ticks": 600,
+     "effect": global.effect.night_vision,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -1966,19 +2007,19 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": global.effect.absorption,
-     "ticks": 600,
+     "effect": global.effect.night_vision,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -2032,7 +2073,14 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.comfort,
+     "ticks": 450,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "beetroot_soup"
    ],
@@ -2066,7 +2114,14 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.comfort,
+     "ticks": 450,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "beetroot_soup"
    ],
@@ -2106,18 +2161,30 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
   "canned_glistering_melon_slice": {
    "section": "golden",
    "existing": false,
-   "name": "Canned Glistering Melon Slice",
+   "name": "Canned Golden Melon Slice",
    "servings": 10,
    "hunger": 1,
-   "modifier": 1.2,
+   "modifier": 0.3,
    "meat": false,
    "fast": false,
    "always": true,
    "glow": false,
    "effects": [
     {
+     "effect": global.effect.regeneration,
+     "ticks": 33,
+     "amp": 1,
+     "chance": 1
+    },
+    {
+     "effect": global.effect.speed,
+     "ticks": 200,
+     "amp": 1,
+     "chance": 1
+    },
+    {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -2160,19 +2227,19 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 0,
+     "effect": global.effect.speed,
+     "ticks": 200,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -2215,19 +2282,19 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": global.effect.absorption,
-     "ticks": 600,
+     "effect": global.effect.night_vision,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -2270,31 +2337,19 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": global.effect.resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.fire_resistance,
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.absorption,
-     "ticks": 600,
-     "amp": 3,
+     "effect": global.effect.speed,
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }

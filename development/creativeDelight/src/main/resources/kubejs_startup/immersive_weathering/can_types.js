@@ -10,7 +10,7 @@ if (global.CD) global.CD.genPut('can_types', 'immersive_weathering', {
    "name": "Canned Golden Moss Clump",
    "servings": 10,
    "hunger": 1,
-   "modifier": 0.6,
+   "modifier": 0.1,
    "meat": false,
    "fast": false,
    "always": true,
@@ -18,13 +18,19 @@ if (global.CD) global.CD.genPut('can_types', 'immersive_weathering', {
    "effects": [
     {
      "effect": global.effect.regeneration,
-     "ticks": 50,
+     "ticks": 33,
+     "amp": 1,
+     "chance": 1
+    },
+    {
+     "effect": global.effect.jump_boost,
+     "ticks": 200,
      "amp": 1,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -58,34 +64,28 @@ if (global.CD) global.CD.genPut('can_types', 'immersive_weathering', {
    "existing": false,
    "name": "Canned Gilded Moss Clump",
    "servings": 10,
-   "hunger": 2,
-   "modifier": 0.6,
+   "hunger": 1,
+   "modifier": 0.2,
    "meat": false,
    "fast": false,
    "always": true,
    "glow": true,
    "effects": [
     {
-     "effect": global.effect.absorption,
-     "ticks": 400,
+     "effect": global.effect.regeneration,
+     "ticks": 133,
      "amp": 2,
      "chance": 1
     },
     {
-     "effect": global.effect.regeneration,
-     "ticks": 75,
-     "amp": 1,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.water_breathing,
+     "effect": global.effect.jump_boost,
      "ticks": 400,
      "amp": 2,
      "chance": 1
     },
     {
      "effect": global.effect.nourishment,
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }

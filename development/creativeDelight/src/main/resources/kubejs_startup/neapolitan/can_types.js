@@ -391,10 +391,10 @@ if (global.CD) global.CD.genPut('can_types', 'neapolitan', {
   "canned_adzuki_stew": {
    "section": "soup",
    "existing": false,
-   "name": "Canned Adzuki Stew",
+   "name": "Canned Adzuki Soup",
    "servings": 8,
-   "hunger": 10,
-   "modifier": 0.6,
+   "hunger": 8,
+   "modifier": 0.562,
    "meat": false,
    "fast": false,
    "always": false,
@@ -403,6 +403,12 @@ if (global.CD) global.CD.genPut('can_types', 'neapolitan', {
     {
      "effect": global.effect.harmony,
      "ticks": 300,
+     "amp": 0,
+     "chance": 1
+    },
+    {
+     "effect": global.effect.comfort,
+     "ticks": 900,
      "amp": 0,
      "chance": 1
     }

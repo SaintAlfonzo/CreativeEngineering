@@ -4,6 +4,44 @@
 // Generated cans (values, effects, recipes), create_central_kitchen part. Readers merge every part with global.CD.genMerge('can_types') (creative_delight.md 28.2).
 if (global.CD) global.CD.genPut('can_types', 'create_central_kitchen', {
  "cans": {
+  "canned_cherry_pie_filling": {
+   "section": "pie",
+   "existing": false,
+   "name": "Canned Cherry Pie Filling",
+   "servings": 4,
+   "hunger": 3,
+   "modifier": 0.3,
+   "meat": false,
+   "fast": true,
+   "always": false,
+   "glow": false,
+   "effects": [
+    {
+     "effect": global.effect.speed,
+     "ticks": 600,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
+   "sources": [
+    "cherry_pie_slice"
+   ],
+   "recipes": [
+    {
+     "suffix": "",
+     "inputs": [
+      {
+       "any": [
+        "cherry_pie_slice"
+       ],
+       "n": 4
+      }
+     ]
+    }
+   ],
+   "pie": "cherry_pie",
+   "texture": "canned_goods:items/canned_pumpkin_pie"
+  },
   "canned_mulberry_pie_filling": {
    "section": "pie",
    "existing": false,

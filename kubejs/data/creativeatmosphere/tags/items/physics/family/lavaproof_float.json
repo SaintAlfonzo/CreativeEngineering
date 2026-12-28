@@ -81,6 +81,7 @@
   {"id": "dragonloot:upgraded_dragon_chestplate", "required": false},
   {"id": "dreamcatcher:dreamcatcher", "required": false},
   {"id": "endportal:purpur_eye", "required": false},
+  {"id": "ends_delight:dragon_tooth_knife", "required": false},
   {"id": "ends_delight:purpur_knife", "required": false},
   {"id": "exposureextras:netherite_camera_bag", "required": false},
   {"id": "farmersdelight:netherite_knife", "required": false},

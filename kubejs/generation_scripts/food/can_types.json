@@ -1073,7 +1073,14 @@
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": "fruitsdelight:rage_aura",
+     "ticks": 200,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "ghost_pepper"
    ],
@@ -3199,7 +3206,14 @@
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": "minecraft:hunger",
+     "ticks": 600,
+     "amp": 0,
+     "chance": 0.3
+    }
+   ],
    "sources": [
     "beef"
    ],
@@ -3270,6 +3284,12 @@
      "ticks": 600,
      "amp": 0,
      "chance": 0.3
+    },
+    {
+     "effect": "minecraft:poison",
+     "ticks": 100,
+     "amp": 0,
+     "chance": 0.1
     }
    ],
    "sources": [
@@ -3336,7 +3356,14 @@
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": "minecraft:hunger",
+     "ticks": 600,
+     "amp": 0,
+     "chance": 0.3
+    }
+   ],
    "sources": [
     "mutton"
    ],
@@ -3401,7 +3428,14 @@
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": "minecraft:hunger",
+     "ticks": 600,
+     "amp": 0,
+     "chance": 0.3
+    }
+   ],
    "sources": [
     "porkchop"
    ],
@@ -3466,7 +3500,14 @@
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": "minecraft:hunger",
+     "ticks": 600,
+     "amp": 0,
+     "chance": 0.3
+    }
+   ],
    "sources": [
     "rabbit"
    ],
@@ -4097,7 +4138,7 @@
     {
      "effect": "minecraft:nausea",
      "ticks": 300,
-     "amp": 2,
+     "amp": 0,
      "chance": 1
     }
    ],
@@ -4165,14 +4206,7 @@
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [
-    {
-     "effect": "minecraft:hunger",
-     "ticks": 600,
-     "amp": 0,
-     "chance": 0.3
-    }
-   ],
+   "effects": [],
    "sources": [
     "perch",
     "perch_slice"
@@ -4241,14 +4275,7 @@
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [
-    {
-     "effect": "minecraft:hunger",
-     "ticks": 600,
-     "amp": 0,
-     "chance": 0.3
-    }
-   ],
+   "effects": [],
    "sources": [
     "pike",
     "pike_slice"
@@ -5442,7 +5469,14 @@
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": "farmersdelight:comfort",
+     "ticks": 1200,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "cooked_rice"
    ],
@@ -7390,8 +7424,8 @@
    "section": "soup",
    "existing": true,
    "servings": 8,
-   "hunger": 13,
-   "modifier": 0.577,
+   "hunger": 14,
+   "modifier": 0.589,
    "meat": false,
    "fast": false,
    "always": false,
@@ -7399,7 +7433,7 @@
    "effects": [
     {
      "effect": "farmersdelight:comfort",
-     "ticks": 3600,
+     "ticks": 450,
      "amp": 0,
      "chance": 1
     }
@@ -7449,7 +7483,14 @@
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": "farmersdelight:comfort",
+     "ticks": 450,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "mushroom_stew"
    ],
@@ -7491,7 +7532,7 @@
    "name": "Canned Bayberry Soup",
    "servings": 8,
    "hunger": 1,
-   "modifier": 0.25,
+   "modifier": 0.0,
    "meat": false,
    "fast": false,
    "always": true,
@@ -7600,13 +7641,20 @@
    "existing": false,
    "name": "Canned Bat Soup",
    "servings": 8,
-   "hunger": 9,
-   "modifier": 0.438,
+   "hunger": 8,
+   "modifier": 0.422,
    "meat": false,
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": "farmersdelight:comfort",
+     "ticks": 900,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "bat_soup"
    ],
@@ -7648,8 +7696,8 @@
    "existing": false,
    "name": "Canned Cave Soup",
    "servings": 8,
-   "hunger": 13,
-   "modifier": 0.385,
+   "hunger": 8,
+   "modifier": 0.375,
    "meat": false,
    "fast": false,
    "always": false,
@@ -7703,13 +7751,20 @@
    "existing": false,
    "name": "Canned Insect Stew",
    "servings": 8,
-   "hunger": 10,
-   "modifier": 0.45,
+   "hunger": 18,
+   "modifier": 0.438,
    "meat": false,
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": "farmersdelight:nourishment",
+     "ticks": 3600,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "insect_stew"
    ],
@@ -7751,16 +7806,28 @@
    "existing": false,
    "name": "Canned Golden Nutritional Bar",
    "servings": 10,
-   "hunger": 3,
-   "modifier": 0.667,
+   "hunger": 5,
+   "modifier": 0.55,
    "meat": false,
    "fast": false,
-   "always": false,
+   "always": true,
    "glow": false,
    "effects": [
     {
+     "effect": "minecraft:regeneration",
+     "ticks": 33,
+     "amp": 1,
+     "chance": 1
+    },
+    {
+     "effect": "minecraft:speed",
+     "ticks": 100,
+     "amp": 1,
+     "chance": 1
+    },
+    {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -8147,7 +8214,14 @@
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": "farmersdelight:nourishment",
+     "ticks": 1800,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "pearl_pasta"
    ],
@@ -8245,8 +8319,8 @@
    "existing": false,
    "name": "Canned Creamy Pasta with Chicken",
    "servings": 4,
-   "hunger": 9,
-   "modifier": 0.8,
+   "hunger": 11,
+   "modifier": 0.818,
    "meat": false,
    "fast": false,
    "always": false,
@@ -8282,8 +8356,8 @@
    "existing": false,
    "name": "Canned Creamy Pasta with Ham",
    "servings": 4,
-   "hunger": 9,
-   "modifier": 0.8,
+   "hunger": 11,
+   "modifier": 0.818,
    "meat": false,
    "fast": false,
    "always": false,
@@ -8423,8 +8497,8 @@
    "existing": false,
    "name": "Canned Pasta with Broccoli",
    "servings": 4,
-   "hunger": 9,
-   "modifier": 0.8,
+   "hunger": 11,
+   "modifier": 0.818,
    "meat": false,
    "fast": false,
    "always": false,
@@ -8577,8 +8651,8 @@
    "existing": false,
    "name": "Canned Truffle Pasta",
    "servings": 4,
-   "hunger": 9,
-   "modifier": 0.8,
+   "hunger": 11,
+   "modifier": 0.818,
    "meat": false,
    "fast": false,
    "always": false,
@@ -8719,6 +8793,82 @@
     }
    ],
    "pie": "apple_pie",
+   "texture": "canned_goods:items/canned_pumpkin_pie"
+  },
+  "canned_blueberry_pie_filling": {
+   "section": "pie",
+   "existing": false,
+   "name": "Canned Blueberry Pie Filling",
+   "servings": 4,
+   "hunger": 3,
+   "modifier": 0.3,
+   "meat": false,
+   "fast": true,
+   "always": false,
+   "glow": false,
+   "effects": [
+    {
+     "effect": "minecraft:speed",
+     "ticks": 600,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
+   "sources": [
+    "blueberry_pie_slice"
+   ],
+   "recipes": [
+    {
+     "suffix": "",
+     "inputs": [
+      {
+       "any": [
+        "blueberry_pie_slice"
+       ],
+       "n": 4
+      }
+     ]
+    }
+   ],
+   "pie": "blueberry_pie",
+   "texture": "canned_goods:items/canned_pumpkin_pie"
+  },
+  "canned_cherry_pie_filling": {
+   "section": "pie",
+   "existing": false,
+   "name": "Canned Cherry Pie Filling",
+   "servings": 4,
+   "hunger": 3,
+   "modifier": 0.3,
+   "meat": false,
+   "fast": true,
+   "always": false,
+   "glow": false,
+   "effects": [
+    {
+     "effect": "minecraft:speed",
+     "ticks": 600,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
+   "sources": [
+    "cherry_pie_slice"
+   ],
+   "recipes": [
+    {
+     "suffix": "",
+     "inputs": [
+      {
+       "any": [
+        "cherry_pie_slice"
+       ],
+       "n": 4
+      }
+     ]
+    }
+   ],
+   "pie": "cherry_pie",
    "texture": "canned_goods:items/canned_pumpkin_pie"
   },
   "canned_chocolate_pie_filling": {
@@ -9295,7 +9445,7 @@
    "existing": false,
    "name": "Canned Nachos",
    "servings": 6,
-   "hunger": 12,
+   "hunger": 13,
    "modifier": 1.0,
    "meat": false,
    "fast": false,
@@ -9688,7 +9838,14 @@
    "fast": true,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": "farmersdelight:nourishment",
+     "ticks": 2400,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "cheese_pizza_slice"
    ],
@@ -9718,7 +9875,14 @@
    "fast": true,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": "farmersdelight:nourishment",
+     "ticks": 2400,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "meat_pizza_slice"
    ],
@@ -10224,7 +10388,7 @@
    "existing": false,
    "name": "Canned Lasagna",
    "servings": 6,
-   "hunger": 14,
+   "hunger": 15,
    "modifier": 0.75,
    "meat": false,
    "fast": false,
@@ -10248,36 +10412,6 @@
       {
        "any": [
         "lasagna_pan"
-       ],
-       "n": 1
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_food"
-  },
-  "canned_stuffed_bell_peppers": {
-   "section": "feast",
-   "existing": false,
-   "name": "Canned Stuffed Bell Peppers",
-   "servings": 6,
-   "hunger": 8,
-   "modifier": 0.65,
-   "meat": false,
-   "fast": false,
-   "always": false,
-   "glow": false,
-   "effects": [],
-   "sources": [
-    "stuffed_bellpepper"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "stuffed_bellpeppers_block"
        ],
        "n": 1
       }
@@ -10408,6 +10542,68 @@
    "pot": true,
    "texture": "canned_goods:items/canned_food"
   },
+  "canned_red_mushroom_cheese": {
+   "section": "dairy",
+   "existing": false,
+   "name": "Canned Chalky Cheese",
+   "servings": 4,
+   "hunger": 5,
+   "modifier": 1.0,
+   "meat": false,
+   "fast": false,
+   "always": false,
+   "glow": false,
+   "effects": [],
+   "sources": [
+    "red_mushroom_cheese_wedge"
+   ],
+   "recipes": [
+    {
+     "suffix": "",
+     "inputs": [
+      {
+       "any": [
+        "red_mushroom_cheese_wedge"
+       ],
+       "n": 4
+      }
+     ]
+    }
+   ],
+   "pot": true,
+   "texture": "canned_goods:items/canned_food"
+  },
+  "canned_warped_cheese": {
+   "section": "dairy",
+   "existing": false,
+   "name": "Canned Cyan Cheese",
+   "servings": 4,
+   "hunger": 5,
+   "modifier": 1.0,
+   "meat": false,
+   "fast": false,
+   "always": false,
+   "glow": false,
+   "effects": [],
+   "sources": [
+    "warped_cheese_wedge"
+   ],
+   "recipes": [
+    {
+     "suffix": "",
+     "inputs": [
+      {
+       "any": [
+        "warped_cheese_wedge"
+       ],
+       "n": 4
+      }
+     ]
+    }
+   ],
+   "pot": true,
+   "texture": "canned_goods:items/canned_food"
+  },
   "canned_cheese_slice": {
    "section": "dairy",
    "existing": false,
@@ -10429,8 +10625,7 @@
      "inputs": [
       {
        "any": [
-        "goat_cheese_slice",
-        "red_mushroom_cheese_wedge"
+        "goat_cheese_slice"
        ],
        "n": 4
       }
@@ -10743,19 +10938,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
+     "effect": "minecraft:night_vision",
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -10778,19 +10973,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
+     "effect": "minecraft:night_vision",
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -10799,6 +10994,37 @@
     "golden_carrot"
    ],
    "recipes": []
+  },
+  "canned_golden_melon_slice": {
+   "section": "golden",
+   "existing": false,
+   "name": "Canned Golden Melon Slice",
+   "servings": 10,
+   "hunger": 1,
+   "modifier": 1.2,
+   "meat": false,
+   "fast": false,
+   "always": true,
+   "glow": false,
+   "effects": [
+    {
+     "effect": "minecraft:regeneration",
+     "ticks": 33,
+     "amp": 1,
+     "chance": 1
+    },
+    {
+     "effect": "minecraft:absorption",
+     "ticks": 800,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
+   "sources": [
+    "golden_melon_slice"
+   ],
+   "recipes": [],
+   "texture": "canned_goods:items/canned_golden_apples"
   },
   "canned_golden_apples": {
    "section": "golden",
@@ -10844,7 +11070,14 @@
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": "farmersdelight:comfort",
+     "ticks": 450,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "beetroot_soup"
    ],
@@ -11727,6 +11960,66 @@
    ],
    "texture": "creativedelight:item/canned_cabbage"
   },
+  "canned_hops_salad": {
+   "section": "salad",
+   "existing": false,
+   "name": "Canned Hops Salad",
+   "servings": 8,
+   "hunger": 8,
+   "modifier": 0.562,
+   "meat": false,
+   "fast": true,
+   "always": false,
+   "glow": false,
+   "effects": [
+    {
+     "effect": "minecraft:regeneration",
+     "ticks": 75,
+     "amp": 0,
+     "chance": 1
+    },
+    {
+     "effect": "farmersdelight:comfort",
+     "ticks": 900,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
+   "sources": [
+    "hops_salad"
+   ],
+   "recipes": [
+    {
+     "suffix": "",
+     "inputs": [
+      {
+       "any": [
+        "hops_salad"
+       ],
+       "n": 6
+      }
+     ]
+    },
+    {
+     "suffix": "_vinegar",
+     "inputs": [
+      {
+       "any": [
+        "hops_salad"
+       ],
+       "n": 5
+      },
+      {
+       "any": [
+        "vinegar"
+       ],
+       "n": 1
+      }
+     ]
+    }
+   ],
+   "texture": "creativedelight:item/canned_cabbage"
+  },
   "canned_inky_caps_salad": {
    "section": "salad",
    "existing": false,
@@ -11742,6 +12035,12 @@
     {
      "effect": "minecraft:luck",
      "ticks": 450,
+     "amp": 0,
+     "chance": 1
+    },
+    {
+     "effect": "farmersdelight:comfort",
+     "ticks": 1800,
      "amp": 0,
      "chance": 1
     }
@@ -11847,8 +12146,8 @@
      "chance": 1
     },
     {
-     "effect": "fruitsdelight:rage_aura",
-     "ticks": 450,
+     "effect": "farmersdelight:comfort",
+     "ticks": 1800,
      "amp": 0,
      "chance": 1
     }
@@ -11905,6 +12204,12 @@
      "ticks": 75,
      "amp": 0,
      "chance": 1
+    },
+    {
+     "effect": "farmersdelight:comfort",
+     "ticks": 900,
+     "amp": 0,
+     "chance": 1
     }
    ],
    "sources": [
@@ -11959,6 +12264,12 @@
      "ticks": 180,
      "amp": 0,
      "chance": 0.3
+    },
+    {
+     "effect": "farmersdelight:comfort",
+     "ticks": 900,
+     "amp": 0,
+     "chance": 1
     }
    ],
    "sources": [
@@ -12073,6 +12384,12 @@
      "ticks": 75,
      "amp": 0,
      "chance": 1
+    },
+    {
+     "effect": "farmersdelight:comfort",
+     "ticks": 900,
+     "amp": 0,
+     "chance": 1
     }
    ],
    "sources": [
@@ -12115,8 +12432,8 @@
    "existing": false,
    "name": "Canned Acacia Blossom Soup",
    "servings": 8,
-   "hunger": 15,
-   "modifier": 0.8,
+   "hunger": 8,
+   "modifier": 0.75,
    "meat": false,
    "fast": false,
    "always": false,
@@ -12168,10 +12485,10 @@
   "canned_adzuki_stew": {
    "section": "soup",
    "existing": false,
-   "name": "Canned Adzuki Stew",
+   "name": "Canned Adzuki Soup",
    "servings": 8,
-   "hunger": 10,
-   "modifier": 0.6,
+   "hunger": 8,
+   "modifier": 0.562,
    "meat": false,
    "fast": false,
    "always": false,
@@ -12180,6 +12497,12 @@
     {
      "effect": "neapolitan:harmony",
      "ticks": 300,
+     "amp": 0,
+     "chance": 1
+    },
+    {
+     "effect": "farmersdelight:comfort",
+     "ticks": 900,
      "amp": 0,
      "chance": 1
     }
@@ -12223,10 +12546,10 @@
   "canned_amberveil_stew": {
    "section": "soup",
    "existing": false,
-   "name": "Canned Amberveil Stew",
+   "name": "Canned Amberveil Soup",
    "servings": 8,
-   "hunger": 5,
-   "modifier": 0.5,
+   "hunger": 8,
+   "modifier": 0.469,
    "meat": false,
    "fast": false,
    "always": false,
@@ -12241,6 +12564,12 @@
     {
      "effect": "minecraft:speed",
      "ticks": 1800,
+     "amp": 0,
+     "chance": 1
+    },
+    {
+     "effect": "farmersdelight:comfort",
+     "ticks": 900,
      "amp": 0,
      "chance": 1
     }
@@ -12286,7 +12615,7 @@
    "existing": false,
    "name": "Canned Baked Cod Stew",
    "servings": 8,
-   "hunger": 18,
+   "hunger": 9,
    "modifier": 0.729,
    "meat": false,
    "fast": false,
@@ -12341,7 +12670,7 @@
    "existing": false,
    "name": "Canned Beef Stew",
    "servings": 8,
-   "hunger": 15,
+   "hunger": 10,
    "modifier": 0.8,
    "meat": false,
    "fast": false,
@@ -12402,7 +12731,14 @@
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": "farmersdelight:comfort",
+     "ticks": 450,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "beetroot_soup"
    ],
@@ -12444,13 +12780,20 @@
    "existing": false,
    "name": "Canned Bell Pepper Soup",
    "servings": 8,
-   "hunger": 8,
-   "modifier": 0.562,
+   "hunger": 9,
+   "modifier": 0.583,
    "meat": false,
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": "farmersdelight:comfort",
+     "ticks": 900,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "bell_pepper_soup"
    ],
@@ -12492,19 +12835,13 @@
    "existing": false,
    "name": "Canned Blazing Chili",
    "servings": 8,
-   "hunger": 13,
-   "modifier": 0.385,
+   "hunger": 9,
+   "modifier": 0.389,
    "meat": false,
    "fast": false,
    "always": false,
    "glow": false,
    "effects": [
-    {
-     "effect": "minecraft:fire_resistance",
-     "ticks": 900,
-     "amp": 0,
-     "chance": 1
-    },
     {
      "effect": "farmersdelight:comfort",
      "ticks": 3600,
@@ -12553,13 +12890,20 @@
    "existing": false,
    "name": "Canned Bone Broth",
    "servings": 8,
-   "hunger": 10,
-   "modifier": 0.7,
+   "hunger": 8,
+   "modifier": 0.656,
    "meat": false,
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": "farmersdelight:comfort",
+     "ticks": 900,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "bone_broth"
    ],
@@ -12601,8 +12945,8 @@
    "existing": false,
    "name": "Canned Broccoli Soup",
    "servings": 8,
-   "hunger": 13,
-   "modifier": 0.673,
+   "hunger": 15,
+   "modifier": 0.7,
    "meat": false,
    "fast": false,
    "always": false,
@@ -12656,8 +13000,8 @@
    "existing": false,
    "name": "Canned Cacciatore",
    "servings": 8,
-   "hunger": 18,
-   "modifier": 0.729,
+   "hunger": 10,
+   "modifier": 0.75,
    "meat": false,
    "fast": false,
    "always": false,
@@ -12711,8 +13055,8 @@
    "existing": false,
    "name": "Canned Cactus Chili",
    "servings": 8,
-   "hunger": 13,
-   "modifier": 0.673,
+   "hunger": 18,
+   "modifier": 0.681,
    "meat": false,
    "fast": false,
    "always": false,
@@ -12772,8 +13116,8 @@
    "existing": false,
    "name": "Canned Cactus Soup",
    "servings": 8,
-   "hunger": 15,
-   "modifier": 0.6,
+   "hunger": 11,
+   "modifier": 0.614,
    "meat": false,
    "fast": false,
    "always": false,
@@ -12825,10 +13169,10 @@
   "canned_calamari_soup": {
    "section": "soup",
    "existing": false,
-   "name": "Canned Calamari Soup",
+   "name": "Canned Calamari Stew",
    "servings": 8,
-   "hunger": 13,
-   "modifier": 0.769,
+   "hunger": 15,
+   "modifier": 0.8,
    "meat": false,
    "fast": false,
    "always": false,
@@ -12937,8 +13281,8 @@
    "existing": false,
    "name": "Canned Cauliflower Soup",
    "servings": 8,
-   "hunger": 13,
-   "modifier": 0.673,
+   "hunger": 18,
+   "modifier": 0.681,
    "meat": false,
    "fast": false,
    "always": false,
@@ -12990,10 +13334,10 @@
   "canned_chicken_soup": {
    "section": "soup",
    "existing": false,
-   "name": "Canned Chicken Soup",
+   "name": "Canned Chicken Stew",
    "servings": 8,
-   "hunger": 18,
-   "modifier": 0.729,
+   "hunger": 13,
+   "modifier": 0.721,
    "meat": false,
    "fast": false,
    "always": false,
@@ -13045,10 +13389,10 @@
   "canned_chorus_stew": {
    "section": "soup",
    "existing": false,
-   "name": "Canned Chorus Stew",
+   "name": "Canned Chorus Soup",
    "servings": 8,
-   "hunger": 5,
-   "modifier": 0.5,
+   "hunger": 8,
+   "modifier": 0.469,
    "meat": false,
    "fast": false,
    "always": false,
@@ -13057,6 +13401,12 @@
     {
      "effect": "endersdelight:phasing",
      "ticks": 150,
+     "amp": 0,
+     "chance": 1
+    },
+    {
+     "effect": "farmersdelight:comfort",
+     "ticks": 900,
      "amp": 0,
      "chance": 1
     }
@@ -13100,10 +13450,10 @@
   "canned_corn_soup": {
    "section": "soup",
    "existing": false,
-   "name": "Canned Corn Soup",
+   "name": "Canned Corn Stew",
    "servings": 8,
-   "hunger": 13,
-   "modifier": 0.865,
+   "hunger": 14,
+   "modifier": 0.884,
    "meat": false,
    "fast": false,
    "always": false,
@@ -13157,8 +13507,8 @@
    "existing": false,
    "name": "Canned Creamy Morel Soup",
    "servings": 8,
-   "hunger": 13,
-   "modifier": 0.673,
+   "hunger": 8,
+   "modifier": 0.656,
    "meat": false,
    "fast": false,
    "always": false,
@@ -13212,8 +13562,8 @@
    "existing": false,
    "name": "Canned Creamy Onion Soup",
    "servings": 8,
-   "hunger": 15,
-   "modifier": 0.8,
+   "hunger": 18,
+   "modifier": 0.778,
    "meat": false,
    "fast": false,
    "always": false,
@@ -13265,10 +13615,10 @@
   "canned_endermite_stew": {
    "section": "soup",
    "existing": false,
-   "name": "Canned Endermite Stew",
+   "name": "Canned Endermite Soup",
    "servings": 8,
-   "hunger": 5,
-   "modifier": 0.4,
+   "hunger": 8,
+   "modifier": 0.375,
    "meat": false,
    "fast": false,
    "always": false,
@@ -13277,6 +13627,12 @@
     {
      "effect": "minecraft:strength",
      "ticks": 450,
+     "amp": 0,
+     "chance": 1
+    },
+    {
+     "effect": "farmersdelight:comfort",
+     "ticks": 900,
      "amp": 0,
      "chance": 1
     }
@@ -13322,8 +13678,8 @@
    "existing": false,
    "name": "Canned Fig Chicken Stew",
    "servings": 8,
-   "hunger": 15,
-   "modifier": 0.8,
+   "hunger": 14,
+   "modifier": 0.786,
    "meat": false,
    "fast": false,
    "always": false,
@@ -13438,8 +13794,8 @@
    "existing": false,
    "name": "Canned Garlic Chicken Stew",
    "servings": 8,
-   "hunger": 15,
-   "modifier": 0.8,
+   "hunger": 18,
+   "modifier": 0.778,
    "meat": false,
    "fast": false,
    "always": false,
@@ -13493,8 +13849,8 @@
    "existing": false,
    "name": "Canned Ghostly Chili",
    "servings": 8,
-   "hunger": 15,
-   "modifier": 0.8,
+   "hunger": 18,
+   "modifier": 0.778,
    "meat": false,
    "fast": false,
    "always": false,
@@ -13554,8 +13910,8 @@
    "existing": false,
    "name": "Canned Kangaroo Stew",
    "servings": 8,
-   "hunger": 13,
-   "modifier": 0.769,
+   "hunger": 18,
+   "modifier": 0.778,
    "meat": false,
    "fast": false,
    "always": false,
@@ -13609,8 +13965,8 @@
    "existing": false,
    "name": "Canned Miso with Bamboo Sprouts",
    "servings": 8,
-   "hunger": 13,
-   "modifier": 0.673,
+   "hunger": 10,
+   "modifier": 0.7,
    "meat": false,
    "fast": false,
    "always": false,
@@ -13655,7 +14011,7 @@
   "canned_noodle_soup": {
    "section": "soup",
    "existing": false,
-   "name": "Canned Noodle Soup",
+   "name": "Canned Pork Stew",
    "servings": 8,
    "hunger": 18,
    "modifier": 0.729,
@@ -13712,13 +14068,20 @@
    "existing": false,
    "name": "Canned Oatmeal",
    "servings": 8,
-   "hunger": 10,
+   "hunger": 15,
    "modifier": 0.75,
    "meat": false,
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": "farmersdelight:comfort",
+     "ticks": 3600,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "oatmeal"
    ],
@@ -13759,8 +14122,8 @@
    "existing": false,
    "name": "Canned Pickle Soup",
    "servings": 8,
-   "hunger": 16,
-   "modifier": 0.863,
+   "hunger": 18,
+   "modifier": 0.826,
    "meat": false,
    "fast": false,
    "always": false,
@@ -13814,8 +14177,8 @@
    "existing": false,
    "name": "Canned Potato Soup",
    "servings": 8,
-   "hunger": 13,
-   "modifier": 0.577,
+   "hunger": 11,
+   "modifier": 0.614,
    "meat": false,
    "fast": false,
    "always": false,
@@ -13867,10 +14230,10 @@
   "canned_pufferfish_broth": {
    "section": "soup",
    "existing": false,
-   "name": "Canned Pufferfish Broth",
+   "name": "Canned Pufferfish Stew",
    "servings": 8,
-   "hunger": 10,
-   "modifier": 0.7,
+   "hunger": 18,
+   "modifier": 0.681,
    "meat": false,
    "fast": false,
    "always": false,
@@ -13928,10 +14291,10 @@
   "canned_pumpkin_soup": {
    "section": "soup",
    "existing": false,
-   "name": "Canned Pumpkin Soup",
+   "name": "Canned Pumpkin Stew",
    "servings": 8,
-   "hunger": 18,
-   "modifier": 0.729,
+   "hunger": 16,
+   "modifier": 0.762,
    "meat": false,
    "fast": false,
    "always": false,
@@ -13985,8 +14348,8 @@
    "existing": false,
    "name": "Canned Red Soup",
    "servings": 8,
-   "hunger": 13,
-   "modifier": 0.577,
+   "hunger": 10,
+   "modifier": 0.6,
    "meat": false,
    "fast": false,
    "always": false,
@@ -14040,8 +14403,8 @@
    "existing": false,
    "name": "Canned Sinigang",
    "servings": 8,
-   "hunger": 15,
-   "modifier": 0.7,
+   "hunger": 18,
+   "modifier": 0.681,
    "meat": false,
    "fast": false,
    "always": false,
@@ -14101,13 +14464,20 @@
    "existing": false,
    "name": "Canned Sopa De Macaco",
    "servings": 8,
-   "hunger": 6,
-   "modifier": 0.417,
+   "hunger": 8,
+   "modifier": 0.375,
    "meat": true,
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": "farmersdelight:comfort",
+     "ticks": 900,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "sopa_de_macaco"
    ],
@@ -14149,13 +14519,20 @@
    "existing": false,
    "name": "Canned Strider Moss Stew",
    "servings": 8,
-   "hunger": 10,
-   "modifier": 0.6,
+   "hunger": 8,
+   "modifier": 0.562,
    "meat": false,
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": "farmersdelight:comfort",
+     "ticks": 900,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "strider_moss_stew"
    ],
@@ -14197,8 +14574,8 @@
    "existing": false,
    "name": "Canned Tomato Egg Soup",
    "servings": 8,
-   "hunger": 13,
-   "modifier": 0.577,
+   "hunger": 8,
+   "modifier": 0.562,
    "meat": false,
    "fast": false,
    "always": false,
@@ -14252,8 +14629,8 @@
    "existing": false,
    "name": "Canned Turnip Beef Stew",
    "servings": 8,
-   "hunger": 18,
-   "modifier": 0.729,
+   "hunger": 13,
+   "modifier": 0.721,
    "meat": false,
    "fast": false,
    "always": false,
@@ -14307,8 +14684,8 @@
    "existing": false,
    "name": "Canned Vegetable Soup",
    "servings": 8,
-   "hunger": 15,
-   "modifier": 0.8,
+   "hunger": 14,
+   "modifier": 0.786,
    "meat": false,
    "fast": false,
    "always": false,
@@ -14360,18 +14737,30 @@
   "canned_glistering_melon_slice": {
    "section": "golden",
    "existing": false,
-   "name": "Canned Glistering Melon Slice",
+   "name": "Canned Golden Melon Slice",
    "servings": 10,
    "hunger": 1,
-   "modifier": 1.2,
+   "modifier": 0.3,
    "meat": false,
    "fast": false,
    "always": true,
    "glow": false,
    "effects": [
     {
+     "effect": "minecraft:regeneration",
+     "ticks": 33,
+     "amp": 1,
+     "chance": 1
+    },
+    {
+     "effect": "minecraft:speed",
+     "ticks": 200,
+     "amp": 1,
+     "chance": 1
+    },
+    {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -14414,19 +14803,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 0,
+     "effect": "minecraft:speed",
+     "ticks": 200,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -14469,19 +14858,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 0,
+     "effect": "minecraft:jump_boost",
+     "ticks": 200,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -14524,19 +14913,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 0,
+     "effect": "minecraft:jump_boost",
+     "ticks": 200,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -14579,19 +14968,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 0,
+     "effect": "minecraft:speed",
+     "ticks": 100,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -14634,19 +15023,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
+     "effect": "minecraft:night_vision",
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -14689,19 +15078,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 0,
+     "effect": "minecraft:speed",
+     "ticks": 200,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -14743,20 +15132,20 @@
    "glow": false,
    "effects": [
     {
-     "effect": "minecraft:regeneration",
-     "ticks": 25,
+     "effect": "minecraft:absorption",
+     "ticks": 400,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 0,
+     "effect": "minecraft:resistance",
+     "ticks": 100,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -14798,20 +15187,20 @@
    "glow": false,
    "effects": [
     {
-     "effect": "minecraft:regeneration",
-     "ticks": 25,
+     "effect": "minecraft:absorption",
+     "ticks": 400,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 0,
+     "effect": "minecraft:resistance",
+     "ticks": 100,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -14853,20 +15242,20 @@
    "glow": false,
    "effects": [
     {
-     "effect": "minecraft:regeneration",
-     "ticks": 25,
+     "effect": "minecraft:absorption",
+     "ticks": 400,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 0,
+     "effect": "minecraft:resistance",
+     "ticks": 100,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -14908,20 +15297,20 @@
    "glow": false,
    "effects": [
     {
-     "effect": "minecraft:regeneration",
-     "ticks": 25,
+     "effect": "minecraft:absorption",
+     "ticks": 400,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 0,
+     "effect": "minecraft:resistance",
+     "ticks": 100,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -14963,20 +15352,20 @@
    "glow": false,
    "effects": [
     {
-     "effect": "minecraft:regeneration",
-     "ticks": 25,
+     "effect": "minecraft:absorption",
+     "ticks": 400,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 0,
+     "effect": "minecraft:resistance",
+     "ticks": 100,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -15018,20 +15407,20 @@
    "glow": false,
    "effects": [
     {
-     "effect": "minecraft:regeneration",
-     "ticks": 25,
+     "effect": "minecraft:absorption",
+     "ticks": 400,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 0,
+     "effect": "minecraft:resistance",
+     "ticks": 100,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -15073,20 +15462,20 @@
    "glow": false,
    "effects": [
     {
-     "effect": "minecraft:regeneration",
-     "ticks": 25,
+     "effect": "minecraft:absorption",
+     "ticks": 400,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 0,
+     "effect": "minecraft:resistance",
+     "ticks": 100,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -15129,19 +15518,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 0,
+     "effect": "minecraft:speed",
+     "ticks": 100,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -15184,19 +15573,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 0,
+     "effect": "minecraft:jump_boost",
+     "ticks": 200,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -15239,19 +15628,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 0,
+     "effect": "minecraft:speed",
+     "ticks": 200,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -15280,50 +15669,13 @@
    ],
    "texture": "canned_goods:items/canned_golden_apples"
   },
-  "canned_golden_melon_slice": {
-   "section": "golden",
-   "existing": false,
-   "name": "Canned Golden Melon Slice",
-   "servings": 10,
-   "hunger": 1,
-   "modifier": 0.3,
-   "meat": false,
-   "fast": false,
-   "always": true,
-   "glow": false,
-   "effects": [
-    {
-     "effect": "minecraft:regeneration",
-     "ticks": 25,
-     "amp": 1,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "farmersdelight:nourishment",
-     "ticks": 600,
-     "amp": 0,
-     "chance": 1
-    }
-   ],
-   "sources": [
-    "golden_melon_slice"
-   ],
-   "recipes": [],
-   "texture": "canned_goods:items/canned_golden_apples"
-  },
   "canned_golden_moss_clump": {
    "section": "golden",
    "existing": false,
    "name": "Canned Golden Moss Clump",
    "servings": 10,
    "hunger": 1,
-   "modifier": 0.6,
+   "modifier": 0.1,
    "meat": false,
    "fast": false,
    "always": true,
@@ -15331,13 +15683,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 50,
+     "ticks": 33,
+     "amp": 1,
+     "chance": 1
+    },
+    {
+     "effect": "minecraft:jump_boost",
+     "ticks": 200,
      "amp": 1,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -15371,8 +15729,8 @@
    "existing": false,
    "name": "Canned Golden Pumpkin Pie",
    "servings": 10,
-   "hunger": 1,
-   "modifier": 1.2,
+   "hunger": 4,
+   "modifier": 0.3,
    "meat": false,
    "fast": false,
    "always": true,
@@ -15380,19 +15738,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 0,
+     "effect": "minecraft:speed",
+     "ticks": 100,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -15435,19 +15793,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 25,
+     "ticks": 33,
      "amp": 1,
      "chance": 1
     },
     {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 0,
+     "effect": "minecraft:speed",
+     "ticks": 200,
+     "amp": 1,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }
@@ -15490,31 +15848,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": "minecraft:resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:fire_resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 3,
+     "effect": "minecraft:speed",
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -15557,31 +15903,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": "minecraft:resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:fire_resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 3,
+     "effect": "minecraft:jump_boost",
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -15624,31 +15958,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": "minecraft:resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:fire_resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 3,
+     "effect": "minecraft:jump_boost",
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -15691,31 +16013,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": "minecraft:resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:fire_resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 3,
+     "effect": "minecraft:speed",
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -15758,31 +16068,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": "minecraft:resistance",
-     "ticks": 1500,
+     "effect": "minecraft:night_vision",
+     "ticks": 800,
      "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:fire_resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 3,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -15825,31 +16123,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": "minecraft:resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:fire_resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 3,
+     "effect": "minecraft:speed",
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -15891,32 +16177,20 @@
    "glow": true,
    "effects": [
     {
-     "effect": "minecraft:regeneration",
-     "ticks": 100,
-     "amp": 1,
+     "effect": "minecraft:absorption",
+     "ticks": 800,
+     "amp": 3,
      "chance": 1
     },
     {
      "effect": "minecraft:resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:fire_resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
+     "ticks": 400,
      "amp": 3,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 1200,
+     "ticks": 800,
      "amp": 0,
      "chance": 1
     }
@@ -15958,32 +16232,20 @@
    "glow": true,
    "effects": [
     {
-     "effect": "minecraft:regeneration",
-     "ticks": 100,
-     "amp": 1,
+     "effect": "minecraft:absorption",
+     "ticks": 800,
+     "amp": 3,
      "chance": 1
     },
     {
      "effect": "minecraft:resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:fire_resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
+     "ticks": 400,
      "amp": 3,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 1200,
+     "ticks": 800,
      "amp": 0,
      "chance": 1
     }
@@ -16025,32 +16287,20 @@
    "glow": true,
    "effects": [
     {
-     "effect": "minecraft:regeneration",
-     "ticks": 100,
-     "amp": 1,
+     "effect": "minecraft:absorption",
+     "ticks": 800,
+     "amp": 3,
      "chance": 1
     },
     {
      "effect": "minecraft:resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:fire_resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
+     "ticks": 400,
      "amp": 3,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 1200,
+     "ticks": 800,
      "amp": 0,
      "chance": 1
     }
@@ -16092,32 +16342,20 @@
    "glow": true,
    "effects": [
     {
-     "effect": "minecraft:regeneration",
-     "ticks": 100,
-     "amp": 1,
+     "effect": "minecraft:absorption",
+     "ticks": 800,
+     "amp": 3,
      "chance": 1
     },
     {
      "effect": "minecraft:resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:fire_resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
+     "ticks": 400,
      "amp": 3,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 1200,
+     "ticks": 800,
      "amp": 0,
      "chance": 1
     }
@@ -16159,32 +16397,20 @@
    "glow": true,
    "effects": [
     {
-     "effect": "minecraft:regeneration",
-     "ticks": 100,
-     "amp": 1,
+     "effect": "minecraft:absorption",
+     "ticks": 800,
+     "amp": 3,
      "chance": 1
     },
     {
      "effect": "minecraft:resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:fire_resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
+     "ticks": 400,
      "amp": 3,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 1200,
+     "ticks": 800,
      "amp": 0,
      "chance": 1
     }
@@ -16226,32 +16452,20 @@
    "glow": true,
    "effects": [
     {
-     "effect": "minecraft:regeneration",
-     "ticks": 100,
-     "amp": 1,
+     "effect": "minecraft:absorption",
+     "ticks": 800,
+     "amp": 3,
      "chance": 1
     },
     {
      "effect": "minecraft:resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:fire_resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
+     "ticks": 400,
      "amp": 3,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 1200,
+     "ticks": 800,
      "amp": 0,
      "chance": 1
     }
@@ -16293,32 +16507,20 @@
    "glow": true,
    "effects": [
     {
-     "effect": "minecraft:regeneration",
-     "ticks": 100,
-     "amp": 1,
+     "effect": "minecraft:absorption",
+     "ticks": 800,
+     "amp": 3,
      "chance": 1
     },
     {
      "effect": "minecraft:resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:fire_resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
+     "ticks": 400,
      "amp": 3,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 1200,
+     "ticks": 800,
      "amp": 0,
      "chance": 1
     }
@@ -16361,31 +16563,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": "minecraft:resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:fire_resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 3,
+     "effect": "minecraft:speed",
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -16428,31 +16618,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": "minecraft:resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:fire_resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 3,
+     "effect": "minecraft:jump_boost",
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -16495,31 +16673,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": "minecraft:resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:fire_resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 3,
+     "effect": "minecraft:speed",
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -16562,31 +16728,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": "minecraft:resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:fire_resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 3,
+     "effect": "minecraft:speed",
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -16620,34 +16774,28 @@
    "existing": false,
    "name": "Canned Gilded Moss Clump",
    "servings": 10,
-   "hunger": 2,
-   "modifier": 0.6,
+   "hunger": 1,
+   "modifier": 0.2,
    "meat": false,
    "fast": false,
    "always": true,
    "glow": true,
    "effects": [
     {
-     "effect": "minecraft:absorption",
-     "ticks": 400,
+     "effect": "minecraft:regeneration",
+     "ticks": 133,
      "amp": 2,
      "chance": 1
     },
     {
-     "effect": "minecraft:regeneration",
-     "ticks": 75,
-     "amp": 1,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:water_breathing",
+     "effect": "minecraft:jump_boost",
      "ticks": 400,
      "amp": 2,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -16681,8 +16829,8 @@
    "existing": false,
    "name": "Canned Gilded Pumpkin Pie",
    "servings": 10,
-   "hunger": 2,
-   "modifier": 8.0,
+   "hunger": 5,
+   "modifier": 0.3,
    "meat": false,
    "fast": false,
    "always": true,
@@ -16690,31 +16838,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": "minecraft:resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:fire_resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 3,
+     "effect": "minecraft:speed",
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }
@@ -16757,31 +16893,19 @@
    "effects": [
     {
      "effect": "minecraft:regeneration",
-     "ticks": 100,
-     "amp": 1,
+     "ticks": 133,
+     "amp": 2,
      "chance": 1
     },
     {
-     "effect": "minecraft:resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:fire_resistance",
-     "ticks": 1500,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "minecraft:absorption",
-     "ticks": 600,
-     "amp": 3,
+     "effect": "minecraft:speed",
+     "ticks": 400,
+     "amp": 2,
      "chance": 1
     },
     {
      "effect": "farmersdelight:nourishment",
-     "ticks": 1200,
+     "ticks": 400,
      "amp": 0,
      "chance": 1
     }

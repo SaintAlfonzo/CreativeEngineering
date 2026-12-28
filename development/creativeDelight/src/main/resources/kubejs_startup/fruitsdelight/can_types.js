@@ -1507,7 +1507,7 @@ if (global.CD) global.CD.genPut('can_types', 'fruitsdelight', {
    "name": "Canned Bayberry Soup",
    "servings": 8,
    "hunger": 1,
-   "modifier": 0.25,
+   "modifier": 0.0,
    "meat": false,
    "fast": false,
    "always": true,
@@ -1845,8 +1845,8 @@ if (global.CD) global.CD.genPut('can_types', 'fruitsdelight', {
      "chance": 1
     },
     {
-     "effect": global.effect.rage_aura,
-     "ticks": 450,
+     "effect": global.effect.comfort,
+     "ticks": 1800,
      "amp": 0,
      "chance": 1
     }
@@ -1891,8 +1891,8 @@ if (global.CD) global.CD.genPut('can_types', 'fruitsdelight', {
    "existing": false,
    "name": "Canned Fig Chicken Stew",
    "servings": 8,
-   "hunger": 15,
-   "modifier": 0.8,
+   "hunger": 14,
+   "modifier": 0.786,
    "meat": false,
    "fast": false,
    "always": false,

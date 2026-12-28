@@ -309,11 +309,31 @@
        "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
       },
       {
+       "item": "design_decor:copper_boiler",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_bolt",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_floodlight",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
        "item": "design_decor:copper_large_chain",
        "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
       },
       {
        "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "creativeoxidation:copper_cauldron",
        "nbt": "{CreativeOxidationStage:\"exposed\",CreativeOxidationWaxed:0b}"
       }
      ]
@@ -414,10 +434,25 @@
        "item": "createdeco:yellow_copper_lamp"
       },
       {
+       "item": "design_decor:copper_boiler"
+      },
+      {
+       "item": "design_decor:copper_bolt"
+      },
+      {
+       "item": "design_decor:copper_catwalk"
+      },
+      {
+       "item": "design_decor:copper_floodlight"
+      },
+      {
        "item": "design_decor:copper_large_chain"
       },
       {
        "item": "design_decor:copper_light"
+      },
+      {
+       "item": "creativeoxidation:copper_cauldron"
       }
      ]
     }
@@ -553,11 +588,31 @@
        "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
       },
       {
+       "item": "design_decor:copper_boiler",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_bolt",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_floodlight",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
        "item": "design_decor:copper_large_chain",
        "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
       },
       {
        "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "creativeoxidation:copper_cauldron",
        "nbt": "{CreativeOxidationStage:\"weathered\",CreativeOxidationWaxed:0b}"
       }
      ]
@@ -658,10 +713,25 @@
        "item": "createdeco:yellow_copper_lamp"
       },
       {
+       "item": "design_decor:copper_boiler"
+      },
+      {
+       "item": "design_decor:copper_bolt"
+      },
+      {
+       "item": "design_decor:copper_catwalk"
+      },
+      {
+       "item": "design_decor:copper_floodlight"
+      },
+      {
        "item": "design_decor:copper_large_chain"
       },
       {
        "item": "design_decor:copper_light"
+      },
+      {
+       "item": "creativeoxidation:copper_cauldron"
       }
      ]
     }
@@ -797,11 +867,31 @@
        "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
       },
       {
+       "item": "design_decor:copper_boiler",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_bolt",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_catwalk",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "design_decor:copper_floodlight",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
        "item": "design_decor:copper_large_chain",
        "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
       },
       {
        "item": "design_decor:copper_light",
+       "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
+      },
+      {
+       "item": "creativeoxidation:copper_cauldron",
        "nbt": "{CreativeOxidationStage:\"oxidized\",CreativeOxidationWaxed:0b}"
       }
      ]
@@ -902,10 +992,25 @@
        "item": "createdeco:yellow_copper_lamp"
       },
       {
+       "item": "design_decor:copper_boiler"
+      },
+      {
+       "item": "design_decor:copper_bolt"
+      },
+      {
+       "item": "design_decor:copper_catwalk"
+      },
+      {
+       "item": "design_decor:copper_floodlight"
+      },
+      {
        "item": "design_decor:copper_large_chain"
       },
       {
        "item": "design_decor:copper_light"
+      },
+      {
+       "item": "creativeoxidation:copper_cauldron"
       }
      ]
     }

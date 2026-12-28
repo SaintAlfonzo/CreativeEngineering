@@ -1128,11 +1128,11 @@
   {
    "requires": [
     "creativedelight",
-    "hostiledelight"
+    "oceansdelight"
    ],
    "inputs": [
     {
-     "item": "hostiledelight:guardiansoup"
+     "item": "oceansdelight:bowl_of_guardian_soup"
     },
     {
      "item": "supplementaries:jar"
@@ -3175,6 +3175,25 @@
   {
    "inputs": [
     {
+     "tag": "creativecompat:jar_dusts"
+    },
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "notes": [
+    "Up to 36, 3 per layer.",
+    "One kind per jar."
+   ]
+  },
+  {
+   "inputs": [
+    {
      "tag": "creativedelight:jar_family/apples"
     },
     {
@@ -3251,26 +3270,7 @@
   {
    "inputs": [
     {
-     "tag": "creativedelight:jar_family/candies"
-    },
-    {
-     "item": "supplementaries:jar"
-    }
-   ],
-   "outputs": [
-    {
-     "item": "supplementaries:jar"
-    }
-   ],
-   "notes": [
-    "Up to 12, one per layer.",
-    "Any mix of the group shares a jar."
-   ]
-  },
-  {
-   "inputs": [
-    {
-     "tag": "creativedelight:jar_family/chocolate_bars"
+     "tag": "creativedelight:jar_family/candy_mix"
     },
     {
      "item": "supplementaries:jar"
@@ -3327,7 +3327,26 @@
   {
    "inputs": [
     {
-     "tag": "creativedelight:jar_family/marshmallows"
+     "tag": "creativedelight:jar_family/fuels"
+    },
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "notes": [
+    "Up to 12, one per layer.",
+    "Any mix of the group shares a jar."
+   ]
+  },
+  {
+   "inputs": [
+    {
+     "tag": "creativedelight:jar_family/gems"
     },
     {
      "item": "supplementaries:jar"

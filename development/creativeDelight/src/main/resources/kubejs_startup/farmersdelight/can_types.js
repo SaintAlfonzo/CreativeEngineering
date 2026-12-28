@@ -370,7 +370,14 @@ if (global.CD) global.CD.genPut('can_types', 'farmersdelight', {
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.comfort,
+     "ticks": 1200,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "cooked_rice"
    ],
@@ -1115,6 +1122,12 @@ if (global.CD) global.CD.genPut('can_types', 'farmersdelight', {
      "ticks": 75,
      "amp": 0,
      "chance": 1
+    },
+    {
+     "effect": global.effect.comfort,
+     "ticks": 900,
+     "amp": 0,
+     "chance": 1
     }
    ],
    "sources": [
@@ -1169,6 +1182,12 @@ if (global.CD) global.CD.genPut('can_types', 'farmersdelight', {
      "ticks": 180,
      "amp": 0,
      "chance": 0.3
+    },
+    {
+     "effect": global.effect.comfort,
+     "ticks": 900,
+     "amp": 0,
+     "chance": 1
     }
    ],
    "sources": [
@@ -1211,7 +1230,7 @@ if (global.CD) global.CD.genPut('can_types', 'farmersdelight', {
    "existing": false,
    "name": "Canned Baked Cod Stew",
    "servings": 8,
-   "hunger": 18,
+   "hunger": 9,
    "modifier": 0.729,
    "meat": false,
    "fast": false,
@@ -1266,7 +1285,7 @@ if (global.CD) global.CD.genPut('can_types', 'farmersdelight', {
    "existing": false,
    "name": "Canned Beef Stew",
    "servings": 8,
-   "hunger": 15,
+   "hunger": 10,
    "modifier": 0.8,
    "meat": false,
    "fast": false,
@@ -1321,13 +1340,20 @@ if (global.CD) global.CD.genPut('can_types', 'farmersdelight', {
    "existing": false,
    "name": "Canned Bone Broth",
    "servings": 8,
-   "hunger": 10,
-   "modifier": 0.7,
+   "hunger": 8,
+   "modifier": 0.656,
    "meat": false,
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.comfort,
+     "ticks": 900,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "bone_broth"
    ],
@@ -1367,10 +1393,10 @@ if (global.CD) global.CD.genPut('can_types', 'farmersdelight', {
   "canned_chicken_soup": {
    "section": "soup",
    "existing": false,
-   "name": "Canned Chicken Soup",
+   "name": "Canned Chicken Stew",
    "servings": 8,
-   "hunger": 18,
-   "modifier": 0.729,
+   "hunger": 13,
+   "modifier": 0.721,
    "meat": false,
    "fast": false,
    "always": false,
@@ -1477,7 +1503,7 @@ if (global.CD) global.CD.genPut('can_types', 'farmersdelight', {
   "canned_noodle_soup": {
    "section": "soup",
    "existing": false,
-   "name": "Canned Noodle Soup",
+   "name": "Canned Pork Stew",
    "servings": 8,
    "hunger": 18,
    "modifier": 0.729,
@@ -1532,10 +1558,10 @@ if (global.CD) global.CD.genPut('can_types', 'farmersdelight', {
   "canned_pumpkin_soup": {
    "section": "soup",
    "existing": false,
-   "name": "Canned Pumpkin Soup",
+   "name": "Canned Pumpkin Stew",
    "servings": 8,
-   "hunger": 18,
-   "modifier": 0.729,
+   "hunger": 16,
+   "modifier": 0.762,
    "meat": false,
    "fast": false,
    "always": false,
@@ -1589,8 +1615,8 @@ if (global.CD) global.CD.genPut('can_types', 'farmersdelight', {
    "existing": false,
    "name": "Canned Vegetable Soup",
    "servings": 8,
-   "hunger": 15,
-   "modifier": 0.8,
+   "hunger": 14,
+   "modifier": 0.786,
    "meat": false,
    "fast": false,
    "always": false,

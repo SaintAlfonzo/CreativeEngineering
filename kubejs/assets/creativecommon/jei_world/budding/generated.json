@@ -382,12 +382,11 @@
    ],
    "outputs": [
     {
-     "item": "geode:budding_celestite",
-     "label": "Silk Touch"
+     "block": "minecraft:air"
     }
    ],
    "notes": [
-    "Only with Silk Touch.",
+    "Drops nothing, even with Silk Touch.",
     "A piston breaks it."
    ]
   },
@@ -496,12 +495,11 @@
    ],
    "outputs": [
     {
-     "item": "geode:budding_diamond",
-     "label": "Silk Touch"
+     "block": "minecraft:air"
     }
    ],
    "notes": [
-    "Only with Silk Touch.",
+    "Drops nothing, even with Silk Touch.",
     "A piston breaks it."
    ]
   },
@@ -605,12 +603,11 @@
    ],
    "outputs": [
     {
-     "item": "geode:budding_echo",
-     "label": "Silk Touch"
+     "block": "minecraft:air"
     }
    ],
    "notes": [
-    "Only with Silk Touch.",
+    "Drops nothing, even with Silk Touch.",
     "A piston breaks it."
    ]
   },
@@ -719,12 +716,11 @@
    ],
    "outputs": [
     {
-     "item": "geode:budding_emerald",
-     "label": "Silk Touch"
+     "block": "minecraft:air"
     }
    ],
    "notes": [
-    "Only with Silk Touch.",
+    "Drops nothing, even with Silk Touch.",
     "A piston breaks it."
    ]
   },
@@ -831,12 +827,11 @@
    ],
    "outputs": [
     {
-     "item": "geode:budding_lapis",
-     "label": "Silk Touch"
+     "block": "minecraft:air"
     }
    ],
    "notes": [
-    "Only with Silk Touch.",
+    "Drops nothing, even with Silk Touch.",
     "A piston breaks it."
    ]
   },
@@ -944,12 +939,11 @@
    ],
    "outputs": [
     {
-     "item": "geode:budding_nether_ancient_debris",
-     "label": "Silk Touch"
+     "block": "minecraft:air"
     }
    ],
    "notes": [
-    "Only with Silk Touch.",
+    "Drops nothing, even with Silk Touch.",
     "A piston breaks it."
    ]
   },
@@ -1057,12 +1051,11 @@
    ],
    "outputs": [
     {
-     "item": "geode:budding_nether_glowstone",
-     "label": "Silk Touch"
+     "block": "minecraft:air"
     }
    ],
    "notes": [
-    "Only with Silk Touch.",
+    "Drops nothing, even with Silk Touch.",
     "A piston breaks it."
    ]
   },
@@ -1171,12 +1164,11 @@
    ],
    "outputs": [
     {
-     "item": "geode:budding_nether_gold_nugget",
-     "label": "Silk Touch"
+     "block": "minecraft:air"
     }
    ],
    "notes": [
-    "Only with Silk Touch.",
+    "Drops nothing, even with Silk Touch.",
     "A piston breaks it."
    ]
   },
@@ -1285,12 +1277,11 @@
    ],
    "outputs": [
     {
-     "item": "geode:budding_nether_quartz",
-     "label": "Silk Touch"
+     "block": "minecraft:air"
     }
    ],
    "notes": [
-    "Only with Silk Touch.",
+    "Drops nothing, even with Silk Touch.",
     "A piston breaks it."
    ]
   },
@@ -1395,12 +1386,11 @@
    ],
    "outputs": [
     {
-     "item": "geode:budding_prismarine",
-     "label": "Silk Touch"
+     "block": "minecraft:air"
     }
    ],
    "notes": [
-    "Only with Silk Touch.",
+    "Drops nothing, even with Silk Touch.",
     "A piston breaks it."
    ]
   },
@@ -1508,12 +1498,11 @@
    ],
    "outputs": [
     {
-     "item": "geode:budding_redstone",
-     "label": "Silk Touch"
+     "block": "minecraft:air"
     }
    ],
    "notes": [
-    "Only with Silk Touch.",
+    "Drops nothing, even with Silk Touch.",
     "A piston breaks it."
    ]
   },
@@ -1618,12 +1607,11 @@
    ],
    "outputs": [
     {
-     "item": "geode:budding_wrappist",
-     "label": "Silk Touch"
+     "block": "minecraft:air"
     }
    ],
    "notes": [
-    "Only with Silk Touch.",
+    "Drops nothing, even with Silk Touch.",
     "A piston breaks it."
    ]
   },

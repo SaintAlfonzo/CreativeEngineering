@@ -120,8 +120,7 @@
    ],
    "inputs": [
     {
-     "block_tag": "minecraft:fire",
-     "label": "Top block, open sky"
+     "block_tag": "minecraft:fire"
     },
     {
      "block": "minecraft:grass_block",
@@ -134,7 +133,7 @@
     }
    ],
    "notes": [
-    "Rain or snow 5%: grows below, into grass block"
+    "Random tick 5%: grows below, into grass block"
    ]
   },
   {
@@ -1715,7 +1714,7 @@
    "inputs": [
     {
      "block": "immersive_weathering:thin_ice",
-     "label": "Top block, open sky; Biome: icy biomes; Only thin ice that can still spread"
+     "label": "Biome: icy biomes; Only thin ice that can still spread"
     }
    ],
    "outputs": [
@@ -1724,7 +1723,7 @@
     }
    ],
    "notes": [
-    "Rain or snow 10%: changes in place",
+    "Random tick 10%: changes in place",
     "Icy biomes, next to packed ice"
    ]
   },

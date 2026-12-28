@@ -9,13 +9,20 @@ if (global.CD) global.CD.genPut('can_types', 'miners_delight', {
    "existing": false,
    "name": "Canned Bat Soup",
    "servings": 8,
-   "hunger": 9,
-   "modifier": 0.438,
+   "hunger": 8,
+   "modifier": 0.422,
    "meat": false,
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.comfort,
+     "ticks": 900,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "bat_soup"
    ],
@@ -57,8 +64,8 @@ if (global.CD) global.CD.genPut('can_types', 'miners_delight', {
    "existing": false,
    "name": "Canned Cave Soup",
    "servings": 8,
-   "hunger": 13,
-   "modifier": 0.385,
+   "hunger": 8,
+   "modifier": 0.375,
    "meat": false,
    "fast": false,
    "always": false,
@@ -112,13 +119,20 @@ if (global.CD) global.CD.genPut('can_types', 'miners_delight', {
    "existing": false,
    "name": "Canned Insect Stew",
    "servings": 8,
-   "hunger": 10,
-   "modifier": 0.45,
+   "hunger": 18,
+   "modifier": 0.438,
    "meat": false,
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.nourishment,
+     "ticks": 3600,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "insect_stew"
    ],
@@ -160,16 +174,28 @@ if (global.CD) global.CD.genPut('can_types', 'miners_delight', {
    "existing": false,
    "name": "Canned Golden Nutritional Bar",
    "servings": 10,
-   "hunger": 3,
-   "modifier": 0.667,
+   "hunger": 5,
+   "modifier": 0.55,
    "meat": false,
    "fast": false,
-   "always": false,
+   "always": true,
    "glow": false,
    "effects": [
     {
+     "effect": global.effect.regeneration,
+     "ticks": 33,
+     "amp": 1,
+     "chance": 1
+    },
+    {
+     "effect": global.effect.speed,
+     "ticks": 100,
+     "amp": 1,
+     "chance": 1
+    },
+    {
      "effect": global.effect.nourishment,
-     "ticks": 600,
+     "ticks": 200,
      "amp": 0,
      "chance": 1
     }

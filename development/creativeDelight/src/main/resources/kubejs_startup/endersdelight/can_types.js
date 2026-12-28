@@ -151,7 +151,14 @@ if (global.CD) global.CD.genPut('can_types', 'endersdelight', {
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.nourishment,
+     "ticks": 1800,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "pearl_pasta"
    ],
@@ -260,10 +267,10 @@ if (global.CD) global.CD.genPut('can_types', 'endersdelight', {
   "canned_amberveil_stew": {
    "section": "soup",
    "existing": false,
-   "name": "Canned Amberveil Stew",
+   "name": "Canned Amberveil Soup",
    "servings": 8,
-   "hunger": 5,
-   "modifier": 0.5,
+   "hunger": 8,
+   "modifier": 0.469,
    "meat": false,
    "fast": false,
    "always": false,
@@ -278,6 +285,12 @@ if (global.CD) global.CD.genPut('can_types', 'endersdelight', {
     {
      "effect": global.effect.speed,
      "ticks": 1800,
+     "amp": 0,
+     "chance": 1
+    },
+    {
+     "effect": global.effect.comfort,
+     "ticks": 900,
      "amp": 0,
      "chance": 1
     }
@@ -321,10 +334,10 @@ if (global.CD) global.CD.genPut('can_types', 'endersdelight', {
   "canned_chorus_stew": {
    "section": "soup",
    "existing": false,
-   "name": "Canned Chorus Stew",
+   "name": "Canned Chorus Soup",
    "servings": 8,
-   "hunger": 5,
-   "modifier": 0.5,
+   "hunger": 8,
+   "modifier": 0.469,
    "meat": false,
    "fast": false,
    "always": false,
@@ -333,6 +346,12 @@ if (global.CD) global.CD.genPut('can_types', 'endersdelight', {
     {
      "effect": global.effect.phasing,
      "ticks": 150,
+     "amp": 0,
+     "chance": 1
+    },
+    {
+     "effect": global.effect.comfort,
+     "ticks": 900,
      "amp": 0,
      "chance": 1
     }
@@ -376,10 +395,10 @@ if (global.CD) global.CD.genPut('can_types', 'endersdelight', {
   "canned_endermite_stew": {
    "section": "soup",
    "existing": false,
-   "name": "Canned Endermite Stew",
+   "name": "Canned Endermite Soup",
    "servings": 8,
-   "hunger": 5,
-   "modifier": 0.4,
+   "hunger": 8,
+   "modifier": 0.375,
    "meat": false,
    "fast": false,
    "always": false,
@@ -388,6 +407,12 @@ if (global.CD) global.CD.genPut('can_types', 'endersdelight', {
     {
      "effect": global.effect.strength,
      "ticks": 450,
+     "amp": 0,
+     "chance": 1
+    },
+    {
+     "effect": global.effect.comfort,
+     "ticks": 900,
      "amp": 0,
      "chance": 1
     }

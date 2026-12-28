@@ -378,7 +378,6 @@
   {"id": "enderstorage:ender_pouch", "required": false},
   {"id": "ends_delight:dragon_egg_shell_knife", "required": false},
   {"id": "ends_delight:dragon_tooth", "required": false},
-  {"id": "ends_delight:dragon_tooth_knife", "required": false},
   {"id": "ends_delight:end_stove", "required": false},
   {"id": "ends_delight:half_dragon_egg_shell", "required": false},
   {"id": "ends_delight:non_hatchable_dragon_egg", "required": false},

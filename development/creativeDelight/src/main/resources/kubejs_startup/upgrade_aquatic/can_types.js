@@ -90,7 +90,7 @@ if (global.CD) global.CD.genPut('can_types', 'upgrade_aquatic', {
     {
      "effect": global.effect.nausea,
      "ticks": 300,
-     "amp": 2,
+     "amp": 0,
      "chance": 1
     }
    ],
@@ -158,14 +158,7 @@ if (global.CD) global.CD.genPut('can_types', 'upgrade_aquatic', {
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [
-    {
-     "effect": global.effect.hunger,
-     "ticks": 600,
-     "amp": 0,
-     "chance": 0.3
-    }
-   ],
+   "effects": [],
    "sources": [
     "perch",
     "perch_slice"
@@ -234,14 +227,7 @@ if (global.CD) global.CD.genPut('can_types', 'upgrade_aquatic', {
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [
-    {
-     "effect": global.effect.hunger,
-     "ticks": 600,
-     "amp": 0,
-     "chance": 0.3
-    }
-   ],
+   "effects": [],
    "sources": [
     "pike",
     "pike_slice"

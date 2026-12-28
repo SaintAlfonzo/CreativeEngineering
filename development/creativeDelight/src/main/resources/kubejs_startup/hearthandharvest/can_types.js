@@ -25,8 +25,7 @@ if (global.CD) global.CD.genPut('can_types', 'hearthandharvest', {
      "inputs": [
       {
        "any": [
-        "goat_cheese_slice",
-        "red_mushroom_cheese_wedge"
+        "goat_cheese_slice"
        ],
        "n": 4
       }
@@ -35,6 +34,66 @@ if (global.CD) global.CD.genPut('can_types', 'hearthandharvest', {
    ],
    "pot": true,
    "texture": "canned_goods:items/canned_food"
+  },
+  "canned_hops_salad": {
+   "section": "salad",
+   "existing": false,
+   "name": "Canned Hops Salad",
+   "servings": 8,
+   "hunger": 8,
+   "modifier": 0.562,
+   "meat": false,
+   "fast": true,
+   "always": false,
+   "glow": false,
+   "effects": [
+    {
+     "effect": global.effect.regeneration,
+     "ticks": 75,
+     "amp": 0,
+     "chance": 1
+    },
+    {
+     "effect": global.effect.comfort,
+     "ticks": 900,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
+   "sources": [
+    "hops_salad"
+   ],
+   "recipes": [
+    {
+     "suffix": "",
+     "inputs": [
+      {
+       "any": [
+        "hops_salad"
+       ],
+       "n": 6
+      }
+     ]
+    },
+    {
+     "suffix": "_vinegar",
+     "inputs": [
+      {
+       "any": [
+        "hops_salad"
+       ],
+       "n": 5
+      },
+      {
+       "any": [
+        "vinegar"
+       ],
+       "n": 1
+      }
+     ]
+    }
+   ],
+   "texture": "creativedelight:item/canned_cabbage"
   }
  }
 })

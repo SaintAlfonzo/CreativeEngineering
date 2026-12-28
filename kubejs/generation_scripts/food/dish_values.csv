@@ -28,8 +28,8 @@ vegetable_soup,farmersdelight:vegetable_soup,soup,12,0.8,7,11,,,,creativedelight
 blazing_chili,farmersrespite:blazing_chili,soup,10,0.4,4.5,7,,,,creativedelight:farmersdelightcooking/blazing_chili,minecraft:blaze_powder=0 + minecraft:blaze_powder=0 + minecraft:nether_wart=0 + minecraft:nether_wart=0 + rusticdelight:roasted_coffee_beans=2 + #creativedelight:food_type/raw/meat=2.5
 fig_chicken_stew,fruitsdelight:fig_chicken_stew,soup,12,0.8,7.5,11,,,,farmersdelight:cooking/fig_chicken_stew,#forge:raw_chicken=1.5 + #forge:fruits/fig=3 + #forge:fruits/fig=3
 creamy_morel_soup,fungidelight:creamy_morel_soup,soup,10,0.7,4,6,,,,fungidelight:cooking/creamy_morel_soup,#forge:mushrooms/morel=0 + #forge:mushrooms/morel=0 + #forge:milk=2 + #forge:crops/onion=2
-aurorasoup,hostiledelight:aurorasoup,soup,6,0.5,1,6,,,,hostiledelight:asouprecp,minecraft:amethyst_shard=0 + hostiledelight:rawendermite=1
-glimmeringchowder,hostiledelight:glimmeringchowder,soup,8,1,1,6,,,,hostiledelight:gchowderrecp,minecraft:popped_chorus_fruit=0 + hostiledelight:rawendermite=1 + minecraft:ender_pearl=0
+aurorasoup,hostiledelight:aurorasoup,soup,6,0.5,1,6,,,,hostiledelight:asouprecp,minecraft:amethyst_shard=0 + endersdelight:mite_crust=1
+glimmeringchowder,hostiledelight:glimmeringchowder,soup,8,1,1,6,,,,hostiledelight:gchowderrecp,minecraft:popped_chorus_fruit=0 + endersdelight:mite_crust=1 + minecraft:ender_pearl=0
 slimestew,hostiledelight:slimestew,soup,4,0.3,2,6,,,,hostiledelight:slimesrecp,hostiledelight:candiedslime=1 + hostiledelight:silmesyrup=1 + minecraft:slime_ball=0
 potato_soup,largemeals:potato_soup,soup,10,0.6,6,9,,,,creativedelight:farmersdelightcooking/potato_soup,#forge:vegetables/potato=1 + #forge:vegetables/potato=1 + #forge:crops/onion=2 + #forge:milk=2
 pufferfish_broth,largemeals:pufferfish_broth,soup,8,0.7,9,14,,,yes,creativedelight:farmersdelightcooking/pufferfish_broth,minecraft:pufferfish=1 + #creativedelight:root_vegetables=2 + #creativedelight:root_vegetables=2 + #forge:crops/onion=2 + #forge:milk=2
@@ -119,7 +119,6 @@ dragon_leg,ends_delight:dragon_leg,raw meat,,,,,,Hunger 30 s 30 %,,,
 enderman_gristle,ends_delight:enderman_gristle,raw meat,,,,,,Hunger 30 s 30 %,,,
 raw_dragon_meat,ends_delight:raw_dragon_meat,raw meat,,,,,,Hunger 30 s 30 %,,,
 raw_dragon_meat_cuts,ends_delight:raw_dragon_meat_cuts,raw meat,,,,,,Hunger 30 s 30 %,,,
-raw_ender_mite_meat,ends_delight:raw_ender_mite_meat,raw meat,,,,,,Hunger 30 s 30 %,,,
 raw_ender_sausage,ends_delight:raw_ender_sausage,raw meat,,,,,,Hunger 30 s 30 %,,,
 bacon,farmersdelight:bacon,raw meat,,,,,,Hunger 30 s 30 %,,,
 chicken_cuts,farmersdelight:chicken_cuts,raw meat,,,,,,"Hunger 30 s 30 %, Poison 5 s 10 %",,,
@@ -127,7 +126,6 @@ ham,farmersdelight:ham,raw meat,,,,,,Hunger 30 s 30 %,,,
 minced_beef,farmersdelight:minced_beef,raw meat,,,,,,Hunger 30 s 30 %,,,
 mutton_chops,farmersdelight:mutton_chops,raw meat,,,,,,Hunger 30 s 30 %,,,
 raw_sausage,hearthandharvest:raw_sausage,raw meat,,,,,,Hunger 30 s 30 %,,,
-rawendermite,hostiledelight:rawendermite,raw meat,,,,,,Hunger 30 s 30 %,,,
 raw_mutton_rack,largemeals:raw_mutton_rack,raw meat,,,,,,Hunger 30 s 30 %,,,
 beef,minecraft:beef,raw meat,,,,,,Hunger 30 s 30 %,,,
 chicken,minecraft:chicken,raw meat,,,,,,"Hunger 30 s 30 %, Poison 5 s 10 %",,,
@@ -149,6 +147,7 @@ perch_slice,abnormals_delight:perch_slice,raw fish,,,,,,no Hunger,,,
 pike_slice,abnormals_delight:pike_slice,raw fish,,,,,,no Hunger,,,
 raw_catfish_slice,alexsdelight:raw_catfish_slice,raw fish,,,,,,no Hunger,,,
 blobfish,alexsmobs:blobfish,raw fish,,,,,,no Hunger,,,
+cosmic_cod,alexsmobs:cosmic_cod,raw fish,,,,,,no Hunger,,,
 flying_fish,alexsmobs:flying_fish,raw fish,,,,,,no Hunger,,,
 lobster_tail,alexsmobs:lobster_tail,raw fish,,,,,,no Hunger,,,
 catfish,alexsmobs:raw_catfish,raw fish,,,,,,no Hunger,,,
@@ -159,7 +158,6 @@ shulker_mollusk,endersdelight:shulker_mollusk,raw fish,,,,,,no Hunger,,,
 cod_slice,farmersdelight:cod_slice,raw fish,,,,,,no Hunger,,,
 salmon_slice,farmersdelight:salmon_slice,raw fish,,,,,,no Hunger,,,
 guardianfillet,hostiledelight:guardianfillet,raw fish,,,,,,no Hunger,,,
-guardianpatty,hostiledelight:guardianpatty,raw fish,,,,,,no Hunger,,,
 cod,minecraft:cod,raw fish,,,,,,no Hunger,,,
 salmon,minecraft:salmon,raw fish,,,,,,no Hunger,,,
 tropical_fish,minecraft:tropical_fish,raw fish,,,,,,no Hunger,,,

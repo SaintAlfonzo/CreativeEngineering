@@ -332,8 +332,6 @@
   {"id": "engineersdecor:panzerglass_block", "required": false},
   {"id": "everycomp:c/architects_palette/twisted_window", "required": false},
   {"id": "everycomp:c/architects_palette/twisted_window_pane", "required": false},
-  {"id": "everycomp:c/create_dd/smoked_window", "required": false},
-  {"id": "everycomp:c/create_dd/smoked_window_pane", "required": false},
   {"id": "everycomp:c/quark/ancient_window", "required": false},
   {"id": "everycomp:c/quark/ancient_window_pane", "required": false},
   {"id": "everycomp:c/quark/azalea_window", "required": false},

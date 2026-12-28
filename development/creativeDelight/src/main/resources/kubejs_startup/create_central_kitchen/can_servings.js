@@ -4,6 +4,7 @@
 // Servings per can, create_central_kitchen part. Readers merge every part with global.CD.genMerge('can_servings') (creative_delight.md 28.2).
 if (global.CD) global.CD.genPut('can_servings', 'create_central_kitchen', {
  "servings": {
-  "canned_mulberry_pie_filling": 4
+  "canned_mulberry_pie_filling": 4,
+  "canned_cherry_pie_filling": 4
  }
 })

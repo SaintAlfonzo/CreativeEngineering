@@ -20,6 +20,9 @@ if (global.CD) global.CD.genPut('food_types', 'create_central_kitchen', {
   ]
  },
  "canned": {
+  "canned_cherry_pie_filling": [
+   "cherry_pie_slice"
+  ],
   "canned_mulberry_pie_filling": [
    "mulberry_pie_slice"
   ]

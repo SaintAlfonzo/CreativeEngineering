@@ -216,19 +216,13 @@ if (global.CD) global.CD.genPut('can_types', 'farmersrespite', {
    "existing": false,
    "name": "Canned Blazing Chili",
    "servings": 8,
-   "hunger": 13,
-   "modifier": 0.385,
+   "hunger": 9,
+   "modifier": 0.389,
    "meat": false,
    "fast": false,
    "always": false,
    "glow": false,
    "effects": [
-    {
-     "effect": global.effect.fire_resistance,
-     "ticks": 900,
-     "amp": 0,
-     "chance": 1
-    },
     {
      "effect": global.effect.comfort,
      "ticks": 3600,

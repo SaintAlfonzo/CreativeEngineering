@@ -82,6 +82,9 @@ if (global.CD) global.CD.genPut('food_types', 'hearthandharvest', {
  "canned": {
   "canned_cheese_slice": [
    "goat_cheese_slice"
+  ],
+  "canned_hops_salad": [
+   "hops_salad"
   ]
  }
 })

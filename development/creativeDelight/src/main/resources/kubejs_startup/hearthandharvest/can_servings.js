@@ -4,6 +4,7 @@
 // Servings per can, hearthandharvest part. Readers merge every part with global.CD.genMerge('can_servings') (creative_delight.md 28.2).
 if (global.CD) global.CD.genPut('can_servings', 'hearthandharvest', {
  "servings": {
-  "canned_cheese_slice": 4
+  "canned_cheese_slice": 4,
+  "canned_hops_salad": 8
  }
 })
