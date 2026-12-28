@@ -1,0 +1,162 @@
+[
+ {
+  "id": "FRM-01",
+  "file": "tools/scratch_query/batches/r1228/frames_server.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "never",
+  "why": "new row, plan_creative_frames.md 5b",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "FRM-02",
+  "file": "tools/scratch_query/batches/r1228/frames_server.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "never",
+  "why": "new row, plan_creative_frames.md 5b",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "FRM-03",
+  "file": "tools/scratch_query/batches/r1228/frames_server.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "never",
+  "why": "new row, plan_creative_frames.md 5b",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "FRM-04",
+  "file": "tools/scratch_query/batches/r1228/frames_server.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "never",
+  "why": "new row, plan_creative_frames.md 5b",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "FRM-05",
+  "file": "tools/scratch_query/batches/r1228/frames_server.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "never",
+  "why": "new row, plan_creative_frames.md 5b",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "FRM-06",
+  "file": "tools/scratch_query/batches/r1228/frames_server.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "never",
+  "why": "new row, plan_creative_frames.md 5b",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "FRM-07",
+  "file": "tools/scratch_query/batches/r1228/frames_server.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "never",
+  "why": "new row, plan_creative_frames.md 5b",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "FRM-08",
+  "file": "tools/scratch_query/batches/r1228/frames_server.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "never",
+  "why": "new row, plan_creative_frames.md 5b",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "FRM-09",
+  "file": "tools/scratch_query/batches/r1228/frames_server.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "never",
+  "why": "new row, plan_creative_frames.md 5b",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "FRM-10",
+  "file": "tools/scratch_query/batches/r1228/frames_server.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "never",
+  "why": "new row, plan_creative_frames.md 5b",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "FRM-11",
+  "file": "tools/scratch_query/batches/r1228/frames_server.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "never",
+  "why": "new row, plan_creative_frames.md 5b",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "FRM-12",
+  "file": "tools/scratch_query/batches/r1228/frames_server.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "never",
+  "why": "new row, plan_creative_frames.md 5b",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "FRM-13",
+  "file": "tools/scratch_query/batches/r1228/frames_server.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "never",
+  "why": "new row, plan_creative_frames.md 5b",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "FRM-14",
+  "file": "tools/scratch_query/batches/r1228/frames_server.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "never",
+  "why": "new row, plan_creative_frames.md 5b",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "FRM-15",
+  "file": "tools/scratch_query/batches/r1228/frames_server.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "never",
+  "why": "new row, plan_creative_frames.md 5b",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "FRM-16",
+  "file": "tools/scratch_query/batches/r1228/frames_server.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "never",
+  "why": "new row, plan_creative_frames.md 5b",
+  "tier": "T2",
+  "client": false
+ }
+]

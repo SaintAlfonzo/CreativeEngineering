@@ -1,0 +1,230 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1228 client (2026-12-28, plan_creative_frames.md step 5b): looks at the gallery that FRM-16 (frames_server.qb) built, on a copy
+# of that world. Gallery: 14 blocks per line in table order from x 62466, lines 3 apart from z 1026 (empty) and z 1073 (oak planks inside).
+
+@@section 1
+@@title r1228 client: Creative Frames gallery, previews, JEI
+@@family client/world/gameplay
+@@feature creative_frames
+@@phase client
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativeframes creativecommon creativecompat creativedevtools
+@@sources feature_writeup/plan_creative_frames.md
+@@code development/creativeFrames/src/main/java/com/SaintAlfonzo/creativeframes/client
+
+## FRM-20 | All framed blocks, empty
+@group client
+@client true
+@commands eight shots of the gallery from the south, seven blocks wide, three or four lines each
+@pass LOOK: every block shows framed wood in its own shape; no purple and black, no missing or see-through face, no zinc copycat texture
+@fails client/FrameModels, EmptyFrameModel, TallDoorModel, models/, tools/gen_frame_models.py
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamemode creative @s
+> time set noon
+> tp @s 62486 -50 1046 180 40
+do {"wait": 20}
+do {"wait": "chunks"}
+do [{"look": {"from": "62475.5 -50.5 1036.5", "at": "62475.5 -59.5 1029.0"}}, {"wait": 20}]
+shot empty_1a hide=hand,crosshair
+do [{"look": {"from": "62496.5 -50.5 1036.5", "at": "62496.5 -59.5 1029.0"}}, {"wait": 20}]
+shot empty_1b hide=hand,crosshair
+do [{"look": {"from": "62475.5 -50.5 1045.5", "at": "62475.5 -59.5 1038.0"}}, {"wait": 20}]
+shot empty_2a hide=hand,crosshair
+do [{"look": {"from": "62496.5 -50.5 1045.5", "at": "62496.5 -59.5 1038.0"}}, {"wait": 20}]
+shot empty_2b hide=hand,crosshair
+do [{"look": {"from": "62475.5 -50.5 1054.5", "at": "62475.5 -59.5 1047.0"}}, {"wait": 20}]
+shot empty_3a hide=hand,crosshair
+do [{"look": {"from": "62496.5 -50.5 1054.5", "at": "62496.5 -59.5 1047.0"}}, {"wait": 20}]
+shot empty_3b hide=hand,crosshair
+do [{"look": {"from": "62475.5 -50.5 1065.0", "at": "62475.5 -59.5 1057.5"}}, {"wait": 20}]
+shot empty_4a hide=hand,crosshair
+do [{"look": {"from": "62496.5 -50.5 1065.0", "at": "62496.5 -59.5 1057.5"}}, {"wait": 20}]
+shot empty_4b hide=hand,crosshair
+reject Unknown or incomplete command|Incorrect argument for command
+look every block shows framed wood in its own shape; no purple and black, no holes, no zinc. Blocks by shot, back line first, left to right: 1a: Block, Slab, Beam, Half Beam, Mini Cube, Step, Vertical Step, Layer, Horizontal Layer, Half Layer, Horizontal Half Layer, Vertical Half Layer, Board, Box, Vertical Half Stairs, Post, Wall, Fence, Fence Gate, Iron Fence Gate, Lattice; 1b: Byte, Byte Panel, Panel, Half Panel, Horizontal Pane, Pane, Bars, Catwalk, Slice, Vertical Slice, Corner Slice, Stairs, Vertical Stairs, Half Stairs, Slope, Vertical Slope, Half Slope, Glowing Cube, Bouncy Cube, Redstone Block, Target; 2a: Ghost Block, One-Way Window, Collapsible Block, Chest, Secret Storage, Fancy Rail, Fancy Powered Rail, Fancy Powered Rail Slope, Fancy Detector Rail Slope, Fancy Activator Rail Slope, Button, Stone Button, Iron Button, Gold Button, Lever, Torch, Soul Torch, Redstone Torch, Sign, Flower Pot, Pressure Plate; 2b: Fancy Detector Rail, Fancy Activator Rail, Rail Slope, Powered Rail Slope, Detector Rail Slope, Activator Rail Slope, Fancy Rail Slope, Exposed Copper Button, Weathered Copper Button, Oxidized Copper Button, Large Button, Large Stone Button, Item Frame, Glow Item Frame, Stone Pressure Plate, Light Weighted Pressure Plate, Heavy Weighted Pressure Plate, Obsidian Pressure Plate, Trapdoor, Iron Trapdoor, Exposed Iron Trapdoor; 3a: Weathered Iron Trapdoor, Rusted Iron Trapdoor, Gold Trapdoor, Silver Trapdoor, Lead Trapdoor, Tooth Trapdoor, Netherite Trapdoor, Gold Door, Silver Door, Lead Door, Tooth Door, Netherite Door, Sliding Door, Folding Door, Headstock (7 styles), Slope Layer, Slope Slab, Elevated Slope Slab, Slope Panel, Extended Slope Panel, Sloped Stairs; 3b: Short Door, Short Iron Door, Door, Iron Door, Exposed Iron Door, Weathered Iron Door, Rusted Iron Door, Tall Door, Tall Iron Door, Ladder, Shaft, Cogwheel, Large Cogwheel, Fluid Pipe, Vertical Sloped Stairs, Pyramid, Pyramid Slab, Corner Slope, Inner Corner Slope, Prism Corner, Inner Prism Corner; 4a: Threeway Corner, Inner Threeway Corner, Prism, Inner Prism, Sloped Prism, Inner Sloped Prism, Flat Slope Slab Corner, Double Stairs, Vertical Double Stairs, Divided Stairs, Vertical Divided Stairs, Divided Slab, Divided Vertical Slab (Horizontal), Divided Vertical Slab (Vertical), Double Slope Panel, Inverted Double Slope Panel, Extended Double Slope Panel, Stacked Slope Panel, Double Corner, Double Prism Corner, Double Threeway Corner, Flat Elevated Inner Double Slope Slab Corner, Flat Double Slope Panel Corner, Flat Inverse Double Slope Panel Corner, Flat Stacked Slope Panel Corner, Flat Stacked Inner Slope Panel Corner, Flat Extended Double Slope Panel Corner, Flat Extended Inner Double Slope Panel Corner; 4b: Flat Inner Slope Slab Corner, Flat Elevated Slope Slab Corner, Flat Elevated Inner Slope Slab Corner, Flat Slope Panel Corner, Flat Inner Slope Panel Corner, Flat Extended Slope Panel Corner, Flat Extended Inner Slope Panel Corner, Double Slope, Divided Slope, Double Half Slope, Double Slope Slab, Inverted Double Slope Slab, Elevated Double Slope Slab, Stacked Slope Slab, Double Prism, Double Sloped Prism, Flat Double Slope Slab Corner, Flat Inverse Double Slope Slab Corner, Flat Stacked Slope Slab Corner, Flat Stacked Inner Slope Slab Corner, Flat Elevated Double Slope Slab Corner, Framing Saw
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## FRM-21 | All framed blocks, filled
+@group client
+@client true
+@commands eight shots of the gallery from the south, seven blocks wide, three or four lines each
+@pass LOOK: every block that takes a block inside shows oak planks on all of it; no purple and black, no missing or see-through face, no zinc copycat texture
+@fails client/FrameModels, EmptyFrameModel, TallDoorModel, models/, tools/gen_frame_models.py
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamemode creative @s
+> time set noon
+> tp @s 62486 -50 1093 180 40
+do {"wait": 20}
+do {"wait": "chunks"}
+do [{"look": {"from": "62475.5 -50.5 1083.5", "at": "62475.5 -59.5 1076.0"}}, {"wait": 20}]
+shot filled_1a hide=hand,crosshair
+do [{"look": {"from": "62496.5 -50.5 1083.5", "at": "62496.5 -59.5 1076.0"}}, {"wait": 20}]
+shot filled_1b hide=hand,crosshair
+do [{"look": {"from": "62475.5 -50.5 1092.5", "at": "62475.5 -59.5 1085.0"}}, {"wait": 20}]
+shot filled_2a hide=hand,crosshair
+do [{"look": {"from": "62496.5 -50.5 1092.5", "at": "62496.5 -59.5 1085.0"}}, {"wait": 20}]
+shot filled_2b hide=hand,crosshair
+do [{"look": {"from": "62475.5 -50.5 1101.5", "at": "62475.5 -59.5 1094.0"}}, {"wait": 20}]
+shot filled_3a hide=hand,crosshair
+do [{"look": {"from": "62496.5 -50.5 1101.5", "at": "62496.5 -59.5 1094.0"}}, {"wait": 20}]
+shot filled_3b hide=hand,crosshair
+do [{"look": {"from": "62475.5 -50.5 1112.0", "at": "62475.5 -59.5 1104.5"}}, {"wait": 20}]
+shot filled_4a hide=hand,crosshair
+do [{"look": {"from": "62496.5 -50.5 1112.0", "at": "62496.5 -59.5 1104.5"}}, {"wait": 20}]
+shot filled_4b hide=hand,crosshair
+reject Unknown or incomplete command|Incorrect argument for command
+look every block that takes a block inside shows oak planks on all of it; no purple and black, no holes, no zinc. Blocks by shot, back line first, left to right: 1a: Block, Slab, Beam, Half Beam, Mini Cube, Step, Vertical Step, Layer, Horizontal Layer, Half Layer, Horizontal Half Layer, Vertical Half Layer, Board, Box, Vertical Half Stairs, Post, Wall, Fence, Fence Gate, Iron Fence Gate, Lattice; 1b: Byte, Byte Panel, Panel, Half Panel, Horizontal Pane, Pane, Bars, Catwalk, Slice, Vertical Slice, Corner Slice, Stairs, Vertical Stairs, Half Stairs, Slope, Vertical Slope, Half Slope, Glowing Cube, Bouncy Cube, Redstone Block, Target; 2a: Ghost Block, One-Way Window, Collapsible Block, Chest, Secret Storage, Fancy Rail, Fancy Powered Rail, Fancy Powered Rail Slope, Fancy Detector Rail Slope, Fancy Activator Rail Slope, Button, Stone Button, Iron Button, Gold Button, Lever, Torch, Soul Torch, Redstone Torch, Sign, Flower Pot, Pressure Plate; 2b: Fancy Detector Rail, Fancy Activator Rail, Rail Slope, Powered Rail Slope, Detector Rail Slope, Activator Rail Slope, Fancy Rail Slope, Exposed Copper Button, Weathered Copper Button, Oxidized Copper Button, Large Button, Large Stone Button, Item Frame, Glow Item Frame, Stone Pressure Plate, Light Weighted Pressure Plate, Heavy Weighted Pressure Plate, Obsidian Pressure Plate, Trapdoor, Iron Trapdoor, Exposed Iron Trapdoor; 3a: Weathered Iron Trapdoor, Rusted Iron Trapdoor, Gold Trapdoor, Silver Trapdoor, Lead Trapdoor, Tooth Trapdoor, Netherite Trapdoor, Gold Door, Silver Door, Lead Door, Tooth Door, Netherite Door, Sliding Door, Folding Door, Headstock (7 styles), Slope Layer, Slope Slab, Elevated Slope Slab, Slope Panel, Extended Slope Panel, Sloped Stairs; 3b: Short Door, Short Iron Door, Door, Iron Door, Exposed Iron Door, Weathered Iron Door, Rusted Iron Door, Tall Door, Tall Iron Door, Ladder, Shaft, Cogwheel, Large Cogwheel, Fluid Pipe, Vertical Sloped Stairs, Pyramid, Pyramid Slab, Corner Slope, Inner Corner Slope, Prism Corner, Inner Prism Corner; 4a: Threeway Corner, Inner Threeway Corner, Prism, Inner Prism, Sloped Prism, Inner Sloped Prism, Flat Slope Slab Corner, Double Stairs, Vertical Double Stairs, Divided Stairs, Vertical Divided Stairs, Divided Slab, Divided Vertical Slab (Horizontal), Divided Vertical Slab (Vertical), Double Slope Panel, Inverted Double Slope Panel, Extended Double Slope Panel, Stacked Slope Panel, Double Corner, Double Prism Corner, Double Threeway Corner, Flat Elevated Inner Double Slope Slab Corner, Flat Double Slope Panel Corner, Flat Inverse Double Slope Panel Corner, Flat Stacked Slope Panel Corner, Flat Stacked Inner Slope Panel Corner, Flat Extended Double Slope Panel Corner, Flat Extended Inner Double Slope Panel Corner; 4b: Flat Inner Slope Slab Corner, Flat Elevated Slope Slab Corner, Flat Elevated Inner Slope Slab Corner, Flat Slope Panel Corner, Flat Inner Slope Panel Corner, Flat Extended Slope Panel Corner, Flat Extended Inner Slope Panel Corner, Double Slope, Divided Slope, Double Half Slope, Double Slope Slab, Inverted Double Slope Slab, Elevated Double Slope Slab, Stacked Slope Slab, Double Prism, Double Sloped Prism, Flat Double Slope Slab Corner, Flat Inverse Double Slope Slab Corner, Flat Stacked Slope Slab Corner, Flat Stacked Inner Slope Slab Corner, Flat Elevated Double Slope Slab Corner, Framing Saw
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## FRM-22 | Tall doors, short doors, Metal doors and trapdoors, buttons from near
+@group client
+@client true
+@commands close shots of the gallery blocks, empty and with oak planks inside
+@pass LOOK: the tall doors are one door of three blocks, not three stacked ones; the metal of each door and trapdoor has the color of the real one behind the framed wood; the buttons differ in color
+@fails client/TallDoorModel, FramedLook; textures of the metal parts
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamemode creative @s
+> time set noon
+> tp @s 62486 -50 1056 180 40
+do {"wait": 20}
+do {"wait": "chunks"}
+do [{"look": {"from": "62489.0 -55.4 1051.5", "at": "62489.0 -58.5 1047.5"}}, {"wait": 20}]
+shot tall_empty hide=hand,crosshair
+do [{"look": {"from": "62496.5 -54.64 1050.9", "at": "62496.5 -59.6 1044.5"}}, {"wait": 20}]
+shot doors_empty hide=hand,crosshair
+do [{"look": {"from": "62475.5 -54.64 1053.9", "at": "62475.5 -59.6 1047.5"}}, {"wait": 20}]
+shot doors2_empty hide=hand,crosshair
+do [{"look": {"from": "62502.5 -55.88 1046.3", "at": "62502.5 -59.6 1041.5"}}, {"wait": 20}]
+shot trapdoors_empty hide=hand,crosshair
+do [{"look": {"from": "62475.5 -53.4 1052.5", "at": "62475.5 -59.6 1044.5"}}, {"wait": 20}]
+shot trapdoors2_empty hide=hand,crosshair
+do [{"look": {"from": "62484.5 -55.26 1044.1", "at": "62484.5 -59.6 1038.5"}}, {"wait": 20}]
+shot buttons_empty hide=hand,crosshair
+do [{"look": {"from": "62489.0 -55.4 1098.5", "at": "62489.0 -58.5 1094.5"}}, {"wait": 20}]
+shot tall_filled hide=hand,crosshair
+do [{"look": {"from": "62496.5 -54.64 1097.9", "at": "62496.5 -59.6 1091.5"}}, {"wait": 20}]
+shot doors_filled hide=hand,crosshair
+do [{"look": {"from": "62475.5 -54.64 1100.9", "at": "62475.5 -59.6 1094.5"}}, {"wait": 20}]
+shot doors2_filled hide=hand,crosshair
+do [{"look": {"from": "62502.5 -55.88 1093.3", "at": "62502.5 -59.6 1088.5"}}, {"wait": 20}]
+shot trapdoors_filled hide=hand,crosshair
+do [{"look": {"from": "62475.5 -53.4 1099.5", "at": "62475.5 -59.6 1091.5"}}, {"wait": 20}]
+shot trapdoors2_filled hide=hand,crosshair
+do [{"look": {"from": "62484.5 -55.26 1091.1", "at": "62484.5 -59.6 1085.5"}}, {"wait": 20}]
+shot buttons_filled hide=hand,crosshair
+reject Unknown or incomplete command|Incorrect argument for command
+look tall: two doors three blocks high, hinges and handle once; doors, doors2: metals in the colors of the original doors (exposed, weathered, rusted, gold, silver, lead, tooth, netherite), short doors one block high; trapdoors the same; buttons: wood, stone, iron, gold, exposed, weathered, oxidized
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## FRM-23 | Previews: row, second piece
+@group client
+@client true
+@commands a held Framed Beam at a beam, a Framed Slab at a slab, Framed Half Stairs at half stairs: the outline before the click
+@pass LOOK: beam: outline of the next beam at its end; slab: outline of the upper half; half stairs: outline of the second half in the same block
+@fails stack/Stacking, stack/Lines, client/; no outline at all: Create placement helper not registered
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamemode creative @s
+> time set noon
+> tp @s 62470 -58 1130 180 40
+do {"wait": 20}
+do {"wait": "chunks"}
+> fill 62468 -60 1121 62486 -57 1129 minecraft:air
+> setblock 62470 -60 1124 copycats:copycat_beam[axis=x]
+> setblock 62475 -60 1124 copycats:copycat_slab[axis=y,type=bottom]
+> setblock 62480 -60 1124 framedblocks:framed_half_stairs
+> item replace entity @s weapon.mainhand with copycats:copycat_beam 4
+do {"wait": 10}
+do [{"look": {"from": "62471.7 -57.9 1126.6", "at": "62470.5 -59.5 1124.5"}}, {"wait": 20}]
+shot beam_row hide=hand
+> item replace entity @s weapon.mainhand with copycats:copycat_slab 4
+do {"wait": 10}
+do [{"look": {"from": "62476.7 -57.9 1126.6", "at": "62475.5 -59.55 1124.5"}}, {"wait": 20}]
+shot slab_second hide=hand
+> item replace entity @s weapon.mainhand with framedblocks:framed_half_stairs 4
+do {"wait": 10}
+do [{"look": {"from": "62481.7 -57.9 1126.6", "at": "62480.5 -59.6 1124.5"}}, {"wait": 20}]
+shot half_stairs_second hide=hand
+> clear @s
+> fill 62468 -60 1121 62486 -57 1129 minecraft:air
+reject Unknown or incomplete command|Incorrect argument for command
+look beam_row, slab_second, half_stairs_second: a white outline or ghost of the piece that comes next, none inside another block
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## FRM-24 | JEI: framed blocks in the order of the list
+@group client
+@client true
+@family client/jei/interface
+@commands JEI search for framed, first page; the saw page of the Framed Slab
+@pass the first entry is the Framed Block; the page runs in the order of feature_writeup/renders/creative_frames/jei_order.png; no old copycat zinc icon; the saw recipe takes a Framed Block
+@fails kubejs/startup_scripts/jei/frames.js, order.js; SawJeiMixin
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "\"framed block\"", "expect": "copycats:copycat_block"}
+do {"wait": 20}
+do {"jei_search": "framed", "expect": "copycats:copycat_block"}
+do {"wait": 20}
+shot jei_first_page
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "\"framed slab\"", "expect": "copycats:copycat_slab"}
+do {"wait": 20}
+do {"screen": "jei_recipes:copycats:copycat_slab"}
+do {"wait": 20}
+shot slab_recipes
+do {"jei_search": ""}
+reject Unknown or incomplete command|Incorrect argument for command
+look jei_first_page against feature_writeup/renders/creative_frames/jei_order.png: same order from the first line on; slab_recipes: a crafting or saw page whose input is the Framed Block
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+
+## FRM-25 | JEI: old framed and copycat items are gone, tooltips of the new ones
+@group client
+@client true
+@family client/tooltips/interface
+@commands JEI searches for old names, tooltip text of eight items
+@pass the old names find nothing (n 0); each tooltip has its lines from creative_frames_blocks.csv
+@fails kubejs/startup_scripts/jei/frames.js; kubejs/assets/creativeframes/kubejs/_frame_text.js, tooltips.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "\"framed cube\"", "expect": "n 0"}
+do {"wait": 10}
+do {"jei_search": "\"framed double slab\"", "expect": "n 0"}
+do {"wait": 10}
+do {"jei_search": "\"framed corner pillar\"", "expect": "n 0"}
+do {"wait": 10}
+do {"jei_search": "copycat"}
+do {"wait": 20}
+shot search_copycat
+do {"tooltip_text": "copycats:copycat_block", "expect": "Right-click with a block: puts it inside"}
+do {"tooltip_text": "copycats:copycat_slab", "expect": "Holds 2 blocks when doubled"}
+do {"tooltip_text": "creativeframes:lead_door", "expect": "Opens and closes after 3 quick clicks"}
+do {"tooltip_text": "creativeframes:gold_door", "expect": "A redstone signal locks it"}
+do {"tooltip_text": "creativeframes:iron_button", "expect": "Pressed for 5 seconds"}
+do {"tooltip_text": "creativeframes:short_framed_door", "expect": "A door one block high"}
+do {"tooltip_text": "dramaticdoors:tall_framed_door", "expect": "A door three blocks high"}
+do {"tooltip_text": "creativeframes:horizontal_layer", "expect": "Stands against a wall"}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "framed gold door", "expect": "creativeframes:gold_door"}
+do {"wait": 20}
+shot gold_door_tip hover=jei:creativeframes:gold_door
+do {"jei_search": ""}
+reject Unknown or incomplete command|Incorrect argument for command
+look search_copycat: no block has Copycat in its name (a tooltip or mod name match is fine); gold_door_tip: name Framed Gold Door, two lines, icon with framed wood and gold
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}

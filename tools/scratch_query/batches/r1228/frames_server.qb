@@ -1,0 +1,380 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1228 (2026-12-28, plan_creative_frames.md step 5b): Creative Frames on a server, three boots on one superflat world.
+# Boot 1 has the conversion off and builds the old content; boot 2 turns it on, checks it and runs every other scene; boot 3 is the
+# reload and builds the gallery the client rows (frames_client.qb) look at. The scenes are in tools/scratch_query/frames_probe.js.
+
+@@section 1
+@@title r1228 server: Creative Frames
+@@family server/blocks/gameplay
+@@feature creative_frames
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativeframes creativecommon creativecompat creativeatmosphere creativedevtools
+@@sources feature_writeup/plan_creative_frames.md
+@@code development/creativeFrames/src/main/java/com/SaintAlfonzo/creativeframes
+@@prep difficulty=normal spawn-monsters=false spawn-animals=false
+@@prep toml creativeframes-common.toml conversion placedBlocks false
+@@prep toml creativeframes-common.toml conversion items false
+@@prep toml creativecommon-swaps.toml swappers onceWhenUpdated false
+@@prep boot=2: toml creativeframes-common.toml conversion placedBlocks true
+@@prep boot=2: toml creativeframes-common.toml conversion items true
+@@prep boot=2: toml creativecommon-swaps.toml swappers onceWhenUpdated true
+
+## FRM-01 | Old content: every old framed and copycat block in every state, filled, and old items in chests, carts and on the ground
+@group A
+@commands `/frt old build`: 32 old blocks in all states that matter, inner blocks in turn; nine special cases; chests with every old item plain and filled; double slabs as dropped stacks (64, 20) and in chest minecarts (27 full stacks, 5 stacks with room); a structure template, a schematic and a turning contraption of six old blocks. Conversion is off
+@pass sum=oldbuild bad=0: every block is there with its inner blocks, one contraption with 7 inner blocks
+@fails a batch fault: the setup of FRM-02 to FRM-04 is not complete
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> gamerule doTileDrops true
+> forceload add 61440 1024 61567 1151
+sleep 5
+> frt old build 61442 1026
+waitlog \[frt\] end= 300
+expect \[frt\] end=oldbuild
+expect \[frt\] sum=oldbuild n=\d+ bad=0
+reject \[frt\] (.*ok=false|error)
+bootexpect \[creativeframes\] block table: \d+ rows, 32 old ids with a new block
+reject old framed blocks: \{
+> cdevtest schematic save frtold 61442 -60 1126 61444 -60 1127
+expect verb=schematic file=cdevtest/frtold\.nbt
+look the line "oldcount": blocks and inner, to compare with FRM-02 and FRM-15
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## FRM-02 | Conversion on world load: no placed block, inner block or item is lost
+@group A
+@boot 2
+@commands `/frt old check ... first` on the world of FRM-01, now loaded with the conversion on
+@pass sum=old bad=0. Each block has its new id, or its old one for the listed reasons (corner of vertical stairs, slope face turned by hand, pressed, fluid inside, item with data, connected textures off); same inner blocks, reinforcement, glow, lock and water; oldcount inner = want, lost=0. Chests: sums equal, a double slab or panel counts as two. Dropped 64 double slabs stay old, dropped 20 become 40 slabs; the full cart keeps 27 x 64 old ones, the cart with room holds 640 slabs and no old one. Template, contraption and what it puts down: 6 new blocks, 7 inner blocks. Shapes (oldshape): at most 12 % off, slopes 30 %
+@fails convert/FrameConverter (state or data), Conversion (chunk, door halves), FrameStacks and Creative Common ItemMerges (stacks), ContraptionOldFramesMixin, TemplateOldFramesMixin
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> gamerule doTileDrops true
+> forceload add 61440 1024 61567 1151
+sleep 5
+> frt old check 61442 1026 first
+waitlog \[frt\] end= 300
+expect \[frt\] end=old
+expect \[frt\] sum=old n=\d+ bad=0
+reject \[frt\] (.*ok=false|error)
+bootexpect old framed blocks: \{converted=\d+
+bootreject conversion stopped|no such state|no slot took
+reject oldshape .*ok=false
+look the line "oldcount": blocks and inner equal the line of FRM-01
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## FRM-03 | A schematic saved with old blocks prints the new ones
+@group A
+@boot 2
+@commands the schematic of FRM-01 printed by a Schematicannon with a creative crate
+@pass sum=sample bad=0: the six new blocks with their 7 inner blocks
+@fails TemplateOldFramesMixin, FrameSchematics; status other than finished = batch fault
+> forceload add 61440 1024 61567 1151
+sleep 3
+> setblock 61541 -60 1126 create:creative_crate
+> setblock 61542 -60 1126 create:schematicannon
+sleep 1
+> cdevtest schematic print frtold 61542 -60 1126 anchor=61550,-60,1126
+sleep 2
+> cdevtest schematic play 61542 -60 1126
+sleep 25
+> cdevtest schematic status 61542 -60 1126
+> frt old sample schematic 61550 1126
+waitlog \[frt\] end= 30
+expect \[frt\] sum=sample n=1 bad=0
+reject \[frt\] (.*ok=false|error)
+> fill 61541 -60 1124 61554 -58 1130 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## FRM-04 | Each framed block: place, fill, reinforce, glow, wrench, screwdriver, hammer, fill, break
+@group A
+@boot 2
+@commands `/frt life`: every shown block of the table, by clicks of a player in survival
+@pass sum=life bad=0, n=176: one item placed; polished andesite used = inner blocks held; no tool loses an inner block; the hammer gives all back; breaking drops the block, all inner blocks and the reinforcement
+@fails tools/ (FrameTools, ToolClicks), ReinforcementDrop, loot tables; "not placed" of a wall-only block can be the batch
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> gamerule doTileDrops true
+> forceload add 61696 1024 61807 1103
+sleep 5
+> frt life 61698 1026
+waitlog \[frt\] end= 400
+expect \[frt\] end=life
+expect \[frt\] sum=life n=\d+ bad=0
+reject \[frt\] (.*ok=false|error)
+> forceload remove 61696 1024 61807 1103
+count \[frt\] life case=\S+ == 176
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+look the notes: no_glow, wrench_same and takes_no_inner only on blocks where the block list says so
+
+## FRM-05 | Reinforced layers, slabs and boards taken off piece by piece
+@group A
+@boot 2
+@commands a reinforced Layer of 8, a double Slab and a Board on six sides, taken off with sneak and the Create wrench
+@pass sum=parts bad=0: one piece per click, the reinforcement comes once, with the last piece; the inner blocks come back once each
+@fails ReinforcementDrop.onlyPart, FrameExtras
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> gamerule doTileDrops true
+> forceload add 61696 1088 61727 1103
+sleep 5
+> frt parts 61698 1096
+waitlog \[frt\] end= 60
+expect \[frt\] end=parts
+expect \[frt\] sum=parts n=\d+ bad=0
+reject \[frt\] (.*ok=false|error)
+> forceload remove 61696 1088 61727 1103
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## FRM-06 | Metal doors, trapdoors, short doors, iron gate and buttons: hand, signal, delays, key
+@group A
+@boot 2
+@commands `/frt doors`: clicks and redstone blocks, ticks counted
+@pass sum=doors bad=0. Ticks after the signal ends: Exposed Iron 10, Weathered Iron 20, others at once; Tooth shuts 20 ticks after a click; Rusted Iron flips at each new signal; Gold and Netherite by hand only, Gold locked by a signal; Silver by hand only with a signal; Lead at the third click. Buttons: Iron 100, Gold 4, Exposed 35, Weathered 40, Oxidized 45 ticks (one tick off is fine)
+@fails block/MetalDoor, MetalTrapdoor, MetalFrame, MetalButton, ShortFramedDoor, IronFenceGate
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> gamerule doTileDrops true
+> forceload add 61824 1024 61887 1071
+sleep 5
+> frt doors 61826 1027
+waitlog \[frt\] end= 120
+expect \[frt\] end=doors
+expect \[frt\] sum=doors n=\d+ bad=0
+reject \[frt\] (.*ok=false|error)
+> forceload remove 61824 1024 61887 1071
+count \[frt\] doors case=\S+ == 30
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## FRM-07 | A second piece placed into a framed piece makes the double block
+@group A
+@boot 2
+@commands `/frt stack`: two states of each double block, from either piece
+@pass sum=stack bad=0: the double block is there, one item used, the inner block kept and dropped once
+@fails stack/Doubles, Stacking, CarryOver
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> gamerule doTileDrops true
+> forceload add 61952 1024 62063 1071
+sleep 5
+> frt stack 61954 1026
+waitlog \[frt\] end= 200
+expect \[frt\] end=stack
+expect \[frt\] sum=stack n=\d+ bad=0
+reject \[frt\] (.*ok=false|error)
+> forceload remove 61952 1024 62063 1071
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## FRM-08 | A click on a framed block goes on with the row
+@group A
+@boot 2
+@commands `/frt rows`: each block with a row line, and the Copycats+ ones
+@pass sum=rows bad=0: the neighbor on the row has the same orientation, one item used, and the next click reaches the second place
+@fails stack/Lines, SlopeRowMixin, FramedSplitLineMixin
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> gamerule doTileDrops true
+> forceload add 62080 1024 62191 1087
+sleep 5
+> frt rows 62084 1028
+waitlog \[frt\] end= 200
+expect \[frt\] end=rows
+expect \[frt\] sum=rows n=\d+ bad=0
+reject \[frt\] (.*ok=false|error)
+> forceload remove 62080 1024 62191 1087
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## FRM-09 | Slopes, plants, fire and explosions
+@group A
+@boot 2
+@commands `/frt slopes`: collision of every slope state, armor stands on a slope, a poppy on filled blocks, oak planks inside blocks with fire and TNT beside them
+@pass sum=slopes bad=0: slopes reach from 0 to 1 with about half the volume; a poppy stands on grass inside and not on stone or an empty block; planks inside burn and blow up, reinforced ones do not
+@fails SlopeShapeMixin, InnerPrismShapeMixin, FrameRules, CopycatRulesMixin, MultiCopycatRulesMixin
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> gamerule doTileDrops true
+> forceload add 62208 1024 62271 1071
+sleep 5
+> frt slopes 62210 1026
+waitlog \[frt\] end= 120
+expect \[frt\] end=slopes
+expect \[frt\] sum=slopes n=\d+ bad=0
+reject \[frt\] (.*ok=false|error)
+> forceload remove 62208 1024 62271 1071
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## FRM-10 | Every trapdoor of the pack in a Framed Panel (decor-and-framed-blocks #17)
+@group A
+@boot 2
+@commands `/frt panel`: each trapdoor item clicked on an empty Framed Panel
+@pass sum=panel bad=0: the vanilla trapdoors go in, no item is lost; the refused ones are listed
+@fails Create CopycatPanelBlock.getAcceptedBlockState; code only for refused ones (#17)
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> gamerule doTileDrops true
+> forceload add 62288 1024 62303 1039
+sleep 5
+> frt panel 62296 1032
+waitlog \[frt\] end= 120
+expect \[frt\] end=panel
+expect \[frt\] sum=panel n=\d+ bad=0
+reject \[frt\] (.*ok=false|error)
+> forceload remove 62288 1024 62303 1039
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+look the lines "panel refused": the ids that need code for #17
+
+## FRM-11 | Recipes: each framed item has one, no old item has one
+@group A
+@boot 2
+@commands `/frt recipes` over the loaded recipes
+@pass sum=recipes bad=0; framing_saw_results over 100 and other_mods over 50
+@fails kubejs/data/creativeframes/kubejs/recipes/frame_recipes.js, SawRecipeMixin
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> gamerule doTileDrops true
+> frt recipes
+waitlog \[frt\] end= 60
+expect \[frt\] end=recipes
+expect \[frt\] sum=recipes n=\d+ bad=0
+reject \[frt\] (.*ok=false|error)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+look the counts of saw results
+
+## FRM-12 | Schematicannon: special framed blocks cost the right items and arrive whole
+@group A
+@boot 2
+@commands `/frt print build`, a print from barrels with exactly these items, `/frt print check`
+@pass sums bad=0: each block asks for itself and each inner block once (a copycat door with two inner blocks, glow and reinforcement: one door, two blocks, one Glowstone Dust, one Framed Reinforcement); the copy has the same inner blocks in every door part, sign text, plant, framed item, target color, corners, glow and reinforcement; the barrels are empty
+@fails schematic/FrameSchematics, Print*Mixin; status not finished = batch fault
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> gamerule doTileDrops true
+> forceload add 62336 1024 62367 1055
+sleep 5
+> frt print build 62344 1026
+waitlog \[frt\] end= 30
+expect \[frt\] end=printbuild
+expect \[frt\] sum=printbuild n=\d+ bad=0
+reject \[frt\] (.*ok=false|error)
+sleep 1
+> cdevtest schematic print frtnew 62340 -60 1034 anchor=62344,-60,1038
+sleep 2
+> cdevtest schematic play 62340 -60 1034
+sleep 60
+> cdevtest schematic status 62340 -60 1034
+> frt print check 62344 1026
+waitlog \[frt\] end=(printcheck|error) 30
+expect \[frt\] sum=printcheck n=17 bad=0
+reject \[frt\] (.*ok=false|error)
+> forceload remove 62336 1024 62367 1055
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## FRM-13 | Schematicannon: a copycat door printed over a standing one
+@group A
+@boot 2
+@commands `/frt print overbuild`, a print that may replace block entities, `/frt print overcheck`
+@pass sums bad=0: the standing empty door gets both inner blocks, glow and reinforcement; the items asked for are those of one door
+@fails PrintPartsMixin, FrameSchematics.placeParts
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> gamerule doTileDrops true
+> forceload add 62384 1024 62415 1055
+sleep 5
+> frt print overbuild 62392 1026
+waitlog \[frt\] end= 30
+expect \[frt\] end=printoverbuild
+reject \[frt\] (.*ok=false|error)
+sleep 1
+> cdevtest schematic print frtover 62388 -60 1034 anchor=62392,-60,1038
+sleep 2
+> cdevtest schematic play 62388 -60 1034
+sleep 15
+> cdevtest schematic status 62388 -60 1034
+> frt print overcheck 62392 1026
+waitlog \[frt\] end=(printovercheck|error) 30
+expect \[frt\] sum=printovercheck n=2 bad=0
+reject \[frt\] (.*ok=false|error)
+> forceload remove 62384 1024 62415 1055
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## FRM-14 | Other jars: plant in an empty framed pot, sounds and walk speed of the inner block
+@group A
+@boot 2
+@commands `/frt others`; bots on oak planks, on a Framed Block and on a Framed Slab with oak planks inside, BlockRunner modifier read
+@pass sum=others bad=0; the three bots have the same speed modifier
+@fails Creative Compat FramedFlowerPotUnframedMixin; Creative Atmosphere surface/CamoSpeed, CopycatsPlusCamo
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> gamerule doTileDrops true
+> forceload add 62432 1024 62463 1055
+sleep 5
+> frt others 62434 1026
+waitlog \[frt\] end= 30
+expect \[frt\] end=others
+expect \[frt\] sum=others n=\d+ bad=0
+reject \[frt\] (.*ok=false|error)
+> setblock 62436 -60 1040 minecraft:oak_planks
+> setblock 62442 -60 1040 copycats:copycat_block{Material:{Name:"minecraft:oak_planks"},Item:{id:"minecraft:oak_planks",Count:1b},EnableCT:1b}
+> setblock 62448 -60 1040 copycats:copycat_slab[axis=y,type=top]{material_data:{top:{material:{Name:"minecraft:oak_planks"},consumedItem:{id:"minecraft:oak_planks",Count:1b},enableCT:1b}}}
+> pbot spawn frma 62436.5 -59 1040.5 minecraft:overworld survival
+> pbot spawn frmb 62442.5 -59 1040.5 minecraft:overworld survival
+> pbot spawn frmc 62448.5 -59 1040.5 minecraft:overworld survival
+sleep 4
+> attribute frma minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+> attribute frmb minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+> attribute frmc minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+sleep 1
+expect on attribute Speed for entity frma is -?0\.\d*[1-9]
+expect on attribute Speed for entity frmb is -?0\.\d*[1-9]
+expect on attribute Speed for entity frmc is -?0\.\d*[1-9]
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read(); v=[float(re.findall(r'on attribute Speed for entity '+n+r' is (-?[0-9.eE-]+)', L)[-1]) for n in ('frma','frmb','frmc')]; print('FRM-14', v); sys.exit(0 if max(v)-min(v) < 1e-6 else 1)"
+> pbot remove frma
+> pbot remove frmb
+> pbot remove frmc
+> forceload remove 62432 1024 62463 1055
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+look the lines "others no_camo_speed": blocks nobody walks on (buttons, signs, plates) may lack the tag, full blocks, slabs, stairs and slopes may not
+
+## FRM-15 | The converted world after one more restart
+@group A
+@boot 3
+@commands `/frt old check ... again` on the same places
+@pass sum=old bad=0; the log counts no newly converted block; the dropped stack of 64 double slabs and the full cart are still old and whole
+@fails Conversion.set (chunk not saved), ItemMerges.entity
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> gamerule doTileDrops true
+> forceload add 61440 1024 61567 1151
+sleep 5
+> frt old check 61442 1026 again
+waitlog \[frt\] end= 300
+expect \[frt\] end=old
+expect \[frt\] sum=old n=\d+ bad=0
+reject \[frt\] (.*ok=false|error)
+sleep 12
+bootreject old framed blocks: \{.*converted=
+bootreject conversion stopped
+look the line "oldcount": the same as in FRM-02
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## FRM-16 | Gallery for the client rows: all blocks empty and filled
+@group A
+@boot 3
+@commands `/frt gallery`: 14 blocks per line, the empty half first, the filled half south of it
+@pass sum=gallery bad=0, n=352; the area stays loaded in the world the client copies
+@fails a block that is not placed by a click (see FRM-04)
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> gamerule doTileDrops true
+> forceload add 62464 1016 62527 1135
+sleep 5
+> frt gallery 62466 1026
+waitlog \[frt\] end= 200
+expect \[frt\] end=gallery
+expect \[frt\] sum=gallery n=\d+ bad=0
+reject \[frt\] (.*ok=false|error)
+> save-all flush
+sleep 5
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
