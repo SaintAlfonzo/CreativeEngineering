@@ -98,16 +98,27 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B72 | `gear/tuning #14`, `#16` | Trims on full standard armor only, no chainmail, leather, cloth or unique models. Keep iron, golden, diamond, netherite, copper, rose gold, echo, felsic, dragon and the turtle helmet; remove leather and chainmail. IE steel and PneumaticCraft compressed iron stay as today until the owner has seen their renders |
 | B73 | `gear/tuning #16` | "postpone run measure": no trim cost measurement in 1.4.0 runs |
 | B74 | `gear/shields #4` | "The code, 40 to 100": raise the shipped shield config (and `configs_edited`) to the code's physical values |
+| B77 | `structures/sky #4` | Start round. The nine per-chunk island features (1 per 47 x 47 chunks) are thinned to about 1 per 100 x 100 and moved to y 150 to 230; the structure stays at B9's 1 per 400 |
+| B78 | `structures/contents #2` | Start round, replaces B10's oak planks and the set cleanup: "the log stays and crafts to driftwood planks. the entire set stays and is craftable, and any wooden item washed turns to a driftwood item if its in the set". B10's rates stand |
+| B79 | golden food | Start round, replaces B55's melon names: "remove golden food golden slice, use glistering as the golden slice in the chain". Vanilla glistering is named Golden Melon Slice and is the input of the enchanted slice, which keeps the name Gilded Melon Slice; `goldenfood:golden_melon_slice` swaps to vanilla glistering |
+| B80 | `largecontent/mod-additions #7` | Start round: cave carrots down from 5.2 % of cave floors to about 1.1 %, as the other cave plants |
+| B81 | `blocks/new #12` | Start round: Rare Ice is removed; the owner accepts that items frozen inside placed blocks are lost |
+| B82 | `gameplay/misc #9` | Start round: a name box in the grindstone screen, active with one item in; taking the item only renames it |
+| B83 | `alcohol/vineryport #29` | Start round: "remove the vinery pot, ensure hearth and harvests has heavy behavior and expands to 2x2 when placed as so" |
 
 Ruled earlier and part of this run: `alcohol/vineryport #29`, `gear/shields #3`, `gameplay/misc #9` (renaming goes in
 the grindstone, `gear-tuning #6`), `misc-gameplay #5` (End only), `potions/potions #7` (the two brews of food plan 4.20).
 
 ## Agent defaults (unconfirmed)
 
-None open. A1 to A5 are rulings B45 to B49. Where an audit or the food plan differs from a ruling here, the ruling
+None waiting. A1 to A5 are rulings B45 to B49. Where an audit or the food plan differs from a ruling here, the ruling
 wins; audit defaults no ruling names stand as written there.
 
 - A6: B50 "served raw" includes rolls with kelp or sea pickle; the run lists every food that gets or loses an effect.
+- A8: `minecraft:darkness` in B2 is applied at level II as ruled, although DF4 (2026-12-05) found some effects have no level II.
+- A9 (B83): the grapevine pot item swaps to the stomping basin and its recipe goes. The block stays registered so placed pots
+  load; breaking one gives its contents back.
+- A10 (B78): washing is Create's fan washing, one recipe per item type of the driftwood set, from any other wood's form.
 - A7: stacks of the removed dragon egg shell knife swap to the netherite knife (the new smithing base).
 
 ## Investigation results
@@ -122,8 +133,8 @@ ruled above join the step of the jar they touch.
 
 | Step | Work | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 0 | Preflight, premise checks, the start round of questions | agent, owner | no | not run | none |
-| 1 | Wave 1 of the food plan (R3): review the uncommitted diff, finish, check, commit | agent | no | not run | none |
+| 0 | Preflight, premise checks, the start round of questions | agent, owner | no | done 2026-12-27 | none |
+| 1 | Wave 1 of the food plan (R3): review the uncommitted diff, finish, check, commit | agent | 2026-12-27, installed | not run | none |
 | 2 | Food plan R4 wave 2 (scripts) and audit F BUILD 1; rulings that need no jar: B6 to B11 worldgen data, B13, B14, B72, B74, approved tips (B65) | agent | no | not run | step 1 |
 | 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java), B63 dyeing, B66, B67 (tip code), B68 | agent | no | not run | step 1 |
 | 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38, B41, B44, B48, B50 to B57, B59, B62, B70, B71 | agent | no | not run | step 3 |
@@ -133,6 +144,14 @@ ruled above join the step of the jar they touch.
 | 8 | Lists from the build for the owner: B13 leaf list, B24 changes, B38 keg table, B39 renames; audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
 | 9 | Server runs, then client runs, fix and retest until none fails; perf last and alone | agent | no | not run | steps 2 to 7 |
 | 10 | Final `/dumpall`, `check_all`, `check_all --docs`, writeups, test lists, user checks, changelog, hand-over | agent | no | not run | step 9 |
+
+Briefs (premises checked against the code 2026-12-27; read the one for your step before editing):
+[step 1](todo/build_1_4_0/step1_wave1.md), [steps 2 and 3](todo/build_1_4_0/step2_3_brief.md),
+[food: steps 2, 4, 5 and 7](todo/build_1_4_0/step4_5_7_food_brief.md), [step 6](todo/build_1_4_0/step6_brief.md). B77 to B83
+answer their owner questions.
+
+Step corrections from the briefs: B30, B37, B47 and B59 (Common part) belong to step 3; B2 to B4, keg times, the hummingbird feeder and knife stats
+to step 6; B9 heights, B10 rates, B11 ore depth and B80 to the Creative Worldgen build.
 
 Step notes:
 - Every row: check the premise against the code first; a row already done is closed with evidence.
@@ -191,3 +210,6 @@ installed, disk cleared, and whether a changelog bullet was added.
 - 2026-12-27: B63 to B69 added (dyeing, loading tips, campfire fuel, JEI order); nothing built.
 - 2026-12-27: audits and investigations split into [plan_1.4.0_investigations.md](plan_1.4.0_investigations.md).
 - 2026-12-27: B70 to B74 (End knives, armor trims, shields) and the investigation results section added; nothing built.
+- 2026-12-27: run started. Premise briefs written, start round answered (B77 to B83), A8 to A10 added.
+- 2026-12-27: step 1 built and installed (Creative Common, Creative Delight). Fixed on review: install lint guard, Chicken Salad
+  onion, a clashing Steak and Potatoes assembly.
