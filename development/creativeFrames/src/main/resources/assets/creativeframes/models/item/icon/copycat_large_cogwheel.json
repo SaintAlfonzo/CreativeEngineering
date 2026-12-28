@@ -1,0 +1,9 @@
+{
+	"parent": "copycats:item/copycat_large_cogwheel",
+	"render_type": "minecraft:cutout",
+	"textures": {
+		"1": "framedblocks:block/framed_block",
+		"4": "framedblocks:block/framed_block",
+		"particle": "framedblocks:block/framed_block"
+	}
+}

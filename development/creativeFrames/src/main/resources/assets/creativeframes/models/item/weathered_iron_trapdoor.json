@@ -1,0 +1,6 @@
+{
+	"parent": "framedblocks:item/framed_iron_trapdoor",
+	"textures": {
+		"underlay": "creativeframes:block/weathered_iron_behind"
+	}
+}

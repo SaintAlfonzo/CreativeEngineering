@@ -1,0 +1,7 @@
+{
+	"parent": "copycats:item/copycat_fluid_pipe",
+	"render_type": "minecraft:cutout",
+	"textures": {
+		"2": "framedblocks:block/framed_block"
+	}
+}

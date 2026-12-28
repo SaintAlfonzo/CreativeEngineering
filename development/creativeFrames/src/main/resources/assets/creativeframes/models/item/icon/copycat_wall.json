@@ -1,0 +1,8 @@
+{
+	"parent": "copycats:item/copycat_wall",
+	"render_type": "minecraft:cutout",
+	"textures": {
+		"0": "framedblocks:block/framed_block",
+		"particle": "framedblocks:block/framed_block"
+	}
+}

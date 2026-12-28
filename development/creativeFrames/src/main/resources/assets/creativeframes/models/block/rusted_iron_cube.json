@@ -1,0 +1,7 @@
+{
+	"parent": "framedblocks:block/framed_iron_cube",
+	"render_type": "minecraft:cutout",
+	"textures": {
+		"underlay": "creativeframes:block/rusted_iron_behind"
+	}
+}

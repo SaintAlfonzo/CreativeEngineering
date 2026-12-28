@@ -1,0 +1,26 @@
+{
+	"parent": "copycats:block/copycat_base/fence_gate",
+	"loader": "forge:composite",
+	"textures": {
+		"particle": "framedblocks:block/framed_block"
+	},
+	"children": {
+		"behind": {
+			"parent": "copycats:block/copycat_base/fence_gate",
+			"render_type": "minecraft:cutout",
+			"textures": {
+				"0": "minecraft:block/iron_block",
+				"particle": "minecraft:block/iron_block"
+			}
+		},
+		"frame": {
+			"parent": "copycats:block/copycat_base/fence_gate",
+			"render_type": "minecraft:cutout",
+			"textures": {
+				"0": "framedblocks:block/framed_block",
+				"particle": "framedblocks:block/framed_block"
+			}
+		}
+	},
+	"item_render_order": ["behind", "frame"]
+}

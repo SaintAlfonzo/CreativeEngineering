@@ -3,8 +3,15 @@ package com.SaintAlfonzo.creativeframes.client;
 
 import com.copycatsplus.copycats.content.copycat.slab.CopycatSlabBlock;
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
+import com.copycatsplus.copycats.foundation.copycat.model.CopycatModelCore;
+import com.copycatsplus.copycats.foundation.copycat.model.forge.CopycatModelForge;
+import com.copycatsplus.copycats.foundation.copycat.multistate.IMultiStateCopycatBlock;
+import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.decoration.copycat.CopycatBlock;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -18,6 +25,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.client.model.data.ModelData;
 import net.minecraftforge.registries.ForgeRegistries;
 import xfacthd.framedblocks.api.ghost.GhostRenderBehaviour;
 
@@ -74,6 +82,15 @@ public final class CopycatPreview implements GhostRenderBehaviour {
 	public boolean canRenderAt(ItemStack stack, ItemStack proxied, BlockHitResult hit, BlockPlaceContext context, BlockState hitState, BlockState state, BlockPos pos) {
 		return GhostRenderBehaviour.super.canRenderAt(stack, proxied, hit, context, hitState, state, pos)
 				&& (!hasSecondBlock(stack, proxied) || context.getLevel().getBlockState(pos.above()).canBeReplaced(context));
+	}
+
+	/** Copycat models draw nothing without the block inside; the preview shows the empty frame. */
+	@Override
+	public ModelData appendModelData(ItemStack stack, ItemStack proxied, BlockPlaceContext context, BlockState state, boolean secondPass, ModelData data) {
+		Map<String, BlockState> parts = new HashMap<>();
+		Set<String> names = state.getBlock() instanceof IMultiStateCopycatBlock multi ? multi.storageProperties() : Set.of(CopycatModelCore.MATERIAL_KEY);
+		for (String name : names) parts.put(name, AllBlocks.COPYCAT_BASE.getDefaultState());
+		return data.derive().with(CopycatModelForge.MATERIALS_PROPERTY, parts).build();
 	}
 
 	private static Block block(ItemStack stack) {

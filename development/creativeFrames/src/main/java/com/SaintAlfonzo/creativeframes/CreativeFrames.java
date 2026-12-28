@@ -51,7 +51,7 @@ public final class CreativeFrames {
 		});
 		event.enqueueWork(() -> ItemMerges.addRules(FrameStacks.rules(FrameTable.get().converts(),
 				id -> ForgeRegistries.ITEMS.containsKey(new ResourceLocation(id)), GameEnv.INSTANCE,
-				() -> Conversion.READY && FramesConfig.CONVERT_STACKS.get()), Conversion.READY ? "frames1" : "frames0"));
+				() -> Conversion.READY && FramesConfig.CONVERT_STACKS.get()), Conversion.READY && FramesConfig.CONVERT_STACKS.get() ? "frames1" : "frames0"));
 	}
 
 	public static ResourceLocation id(String path) {

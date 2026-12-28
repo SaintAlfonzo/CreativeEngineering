@@ -1,0 +1,7 @@
+{
+	"parent": "railways:item/copycat_headstock_link_and_pin",
+	"render_type": "minecraft:cutout",
+	"textures": {
+		"3": "framedblocks:block/framed_block"
+	}
+}

@@ -1,0 +1,62 @@
+{
+	"generated_by": "tools/gen_frame_models.py",
+	"swap": {
+		"copycats:copycat_beam": "creativeframes:item/icon/copycat_beam",
+		"copycats:copycat_block": "creativeframes:item/icon/copycat_block",
+		"copycats:copycat_board": "framedblocks:framed_floor_board#inventory",
+		"copycats:copycat_box": "creativeframes:item/icon/copycat_box",
+		"copycats:copycat_byte": "creativeframes:item/icon/copycat_byte",
+		"copycats:copycat_byte_panel": "creativeframes:item/icon/copycat_byte_panel",
+		"copycats:copycat_catwalk": "creativeframes:item/icon/copycat_catwalk",
+		"copycats:copycat_cogwheel": "creativeframes:item/icon/copycat_cogwheel",
+		"copycats:copycat_corner_slice": "creativeframes:item/icon/copycat_corner_slice",
+		"copycats:copycat_door": "framedblocks:framed_door#inventory",
+		"copycats:copycat_fence": "creativeframes:item/icon/copycat_fence",
+		"copycats:copycat_fence_gate": "creativeframes:item/icon/copycat_fence_gate",
+		"copycats:copycat_flat_pane": "framedblocks:framed_horizontal_pane#inventory",
+		"copycats:copycat_fluid_pipe": "creativeframes:item/icon/copycat_fluid_pipe",
+		"copycats:copycat_folding_door": "creativeframes:item/icon/copycat_folding_door",
+		"copycats:copycat_ghost_block": "creativeframes:item/icon/copycat_ghost_block",
+		"copycats:copycat_half_layer": "creativeframes:item/icon/copycat_half_layer",
+		"copycats:copycat_half_panel": "creativeframes:item/icon/copycat_half_panel",
+		"copycats:copycat_ladder": "creativeframes:item/icon/copycat_ladder",
+		"copycats:copycat_large_cogwheel": "creativeframes:item/icon/copycat_large_cogwheel",
+		"copycats:copycat_layer": "creativeframes:item/icon/copycat_layer",
+		"copycats:copycat_pane": "framedblocks:framed_pane#inventory",
+		"copycats:copycat_shaft": "creativeframes:item/icon/copycat_shaft",
+		"copycats:copycat_slab": "framedblocks:framed_slab#inventory",
+		"copycats:copycat_slice": "creativeframes:item/icon/copycat_slice",
+		"copycats:copycat_sliding_door": "creativeframes:item/icon/copycat_sliding_door",
+		"copycats:copycat_slope": "framedblocks:framed_slope#inventory",
+		"copycats:copycat_slope_layer": "creativeframes:item/icon/copycat_slope_layer",
+		"copycats:copycat_stacked_half_layer": "creativeframes:item/icon/copycat_stacked_half_layer",
+		"copycats:copycat_stairs": "framedblocks:framed_stairs#inventory",
+		"copycats:copycat_trapdoor": "framedblocks:framed_trapdoor#inventory",
+		"copycats:copycat_vertical_half_layer": "creativeframes:item/icon/copycat_vertical_half_layer",
+		"copycats:copycat_vertical_slice": "creativeframes:item/icon/copycat_vertical_slice",
+		"copycats:copycat_vertical_stairs": "framedblocks:framed_vertical_stairs#inventory",
+		"copycats:copycat_vertical_step": "creativeframes:item/icon/copycat_vertical_step",
+		"copycats:copycat_wall": "creativeframes:item/icon/copycat_wall",
+		"copycats:copycat_wooden_button": "framedblocks:framed_button#inventory",
+		"create:copycat_panel": "creativeframes:item/icon/copycat_panel",
+		"create:copycat_step": "creativeframes:item/icon/copycat_step",
+		"framedblocks:framed_large_stone_button": "creativeframes:item/icon/framed_large_stone_button",
+		"framedblocks:framed_stone_button": "creativeframes:item/icon/framed_stone_button",
+		"railways:copycat_headstock": "creativeframes:item/icon/copycat_headstock",
+		"railways:copycat_headstock_buffer": "creativeframes:item/icon/copycat_headstock_buffer",
+		"railways:copycat_headstock_knuckle_coupler": "creativeframes:item/icon/copycat_headstock_knuckle_coupler",
+		"railways:copycat_headstock_link_and_pin": "creativeframes:item/icon/copycat_headstock_link_and_pin",
+		"railways:copycat_headstock_link_and_pin_linkless": "creativeframes:item/icon/copycat_headstock_link_and_pin_linkless",
+		"railways:copycat_headstock_screwlink_coupler": "creativeframes:item/icon/copycat_headstock_screwlink_coupler",
+		"railways:copycat_headstock_split_knuckle_coupler": "creativeframes:item/icon/copycat_headstock_split_knuckle_coupler"
+	},
+	"placed": {
+		"copycats:copycat_slope_layer": {
+			"facing": "south",
+			"layers": "2"
+		},
+		"copycats:copycat_large_cogwheel": {
+			"axis": "y"
+		}
+	}
+}

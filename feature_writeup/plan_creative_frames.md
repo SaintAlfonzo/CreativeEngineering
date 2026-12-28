@@ -147,6 +147,9 @@ The main ones were listed to the owner on 2026-12-28; the owner answered with th
 - 4a: the saw makes the plain Framed Headstock; the 6 other styles only go in, at the same value. The 23 old shapes still go in at their old value.
 - 4a: with the switch `sawRecipe` off, the script leaves out what FramedBlocks' own saw refuses and logs one warning. Both saw switches have to be the
   same on server and client. A saw recipe takes 3 extra items at most.
+- 4b: the corner shapes of Vertical Stairs keep the copycat shape with the framed texture while empty (FramedBlocks has no equal shape). A filled metal
+  button shows four corner posts in its metal. Metal and short doors keep FramedBlocks' look when filled; tall doors keep Dramatic Doors' icons.
+- 4b: the zinc resource pack (CF57) was moved to `jar_archive/removed/`; `options.txt` still names it, which the game ignores.
 - 4c: the 7 headstocks are "Framed Headstock (style)". Hidden old items keep their old names, so a block that stayed old can be told apart.
 - 4c: Copycats+' "Hold Shift" lines stay, reworded. The Schematicannon line stands on the Framed Block and in a loading tip only.
 - 4c: the new blocks count as wood when dropped (they float and burn), as FramedBlocks' do; copycat shapes stay metal, as before.
@@ -215,7 +218,7 @@ one before. They finish before steps 7 (JEI order), 9 (runs) and 10 (hand-over) 
 | 3e | New blocks: 24, the Horizontal Layer item, the tall door fixes | agent | done 2026-12-28, models follow in 4b | headless only | 3b |
 | 3f | Placement outline, Schematicannon, slope collision, rails on slopes | agent | done 2026-12-28 | headless only | 3d, 3e |
 | 4a | Framing Saw change, recipes | agent | done 2026-12-28 | headless only | 3e |
-| 4b | Textures, models, item icons | agent | no | not run | 3e |
+| 4b | Textures, models, item icons | agent | done 2026-12-28 | headless only | 3e |
 | 4c | Names, tooltips, tool guide, loading tip | agent | done 2026-12-28 | headless only | 3c, 3e |
 | 4d | JEI: hidden items, order; old recipes off | agent | done 2026-12-28 | headless only | 4a |
 | 5a | Headless checks complete, `check_all` | agent | no | not run | 4d |

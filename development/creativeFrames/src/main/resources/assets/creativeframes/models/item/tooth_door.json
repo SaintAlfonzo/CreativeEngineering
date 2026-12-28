@@ -1,0 +1,6 @@
+{
+	"parent": "creativeframes:item/metal_door",
+	"textures": {
+		"behind": "creativeframes:block/tooth_behind"
+	}
+}
