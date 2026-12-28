@@ -92,11 +92,12 @@ public final class RpConfig {
 			b.pop();
 			b.pop();
 			b.push("foodDictionary");
-			uneatenSort = b.comment("Food Dictionary (Spice of Life: Carrot Edition) order of the uneaten foods: MOD_NAME (mod, then name),",
+			uneatenSort = b.comment("Food Dictionary (Spice of Life: Carrot Edition) order of the uneaten foods, also set by the sort button on",
+							"those pages: MOD_NAME (mod, then name),",
 							"NAME (A-Z), EASIEST (lowest base diversity first, then food), HARDEST (highest base diversity first, then food),",
 							"HIGHEST_FOOD (hunger restored),",
 							"HIGHEST_SATURATION (saturation points restored), HIGHEST_DIVERSITY (base diversity), CUSTOM (customOrder;",
-							"only while customOrder is not empty).")
+							"only while customOrder is not empty). Foods that tie in an eatenSort order follow in this order.")
 					.defineEnum("uneatenSort", UneatenSort.MOD_NAME);
 			eatenSort = b.comment("Food Dictionary order of the eaten foods, also set by the sort button on those pages: NEWEST_UNLOCK,",
 							"LATEST_EATEN (Apple Pie's meal memory), HIGHEST_FOOD, HIGHEST_SATURATION, HIGHEST_DIVERSITY, CUSTOM (as for",
@@ -148,7 +149,15 @@ public final class RpConfig {
 	}
 
 	/** A config value not listed here resets to the default when the config loads. */
-	public enum UneatenSort { MOD_NAME, NAME, EASIEST, HARDEST, HIGHEST_FOOD, HIGHEST_SATURATION, HIGHEST_DIVERSITY, CUSTOM }
+	public enum UneatenSort {
+		MOD_NAME, NAME, EASIEST, HARDEST, HIGHEST_FOOD, HIGHEST_SATURATION, HIGHEST_DIVERSITY, CUSTOM;
+
+		/** The next mode; CUSTOM only while it is configured. */
+		public UneatenSort next(boolean customConfigured) {
+			UneatenSort n = values()[(ordinal() + 1) % values().length];
+			return n == CUSTOM && !customConfigured ? values()[0] : n;
+		}
+	}
 
 	public enum EatenSort {
 		NEWEST_UNLOCK, LATEST_EATEN, HIGHEST_FOOD, HIGHEST_SATURATION, HIGHEST_DIVERSITY, CUSTOM;

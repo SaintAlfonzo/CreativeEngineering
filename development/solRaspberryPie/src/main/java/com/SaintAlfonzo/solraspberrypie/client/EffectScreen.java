@@ -428,10 +428,38 @@ public class EffectScreen extends Screen {
 			y += 12;
 		}
 		drawString(pose, font, Component.translatable(preview.lines.isEmpty() ? "solraspberrypie.confirm.nothing_lost" : "solraspberrypie.confirm.lost"), left + 8, y, 0xFFFFFF);
-		y += 11;
-		for (int i = 0; i < preview.lines.size() && y < top + height0 - 30; i++) {
-			drawString(pose, font, preview.lines.get(i), left + 14, y, preview.yellow.get(i) ? 0xFFFF55 : 0xFF5555);
-			y += 10;
+		drawLosses(pose, y + 11, mouseX, mouseY);
+	}
+
+	/**
+	 * The loss list: down to the buttons, then a second and a third column to the right. Columns share the panel's
+	 * width; a cut text shows whole on hover. Lines past the third column are counted in its last row, which lists them
+	 * on hover.
+	 */
+	private void drawLosses(PoseStack pose, int y0, int mouseX, int mouseY) {
+		int n = preview.lines.size();
+		int rows = Math.max(1, (top + height0 - 30 - y0 + 9) / 10);
+		int cols = Math.min(3, Math.max(1, (n + rows - 1) / rows));
+		int colW = (panelW - 16) / cols;
+		boolean over = n > rows * cols;
+		int own = over ? rows * cols - 1 : n;
+		for (int i = 0; i < own; i++) {
+			drawLoss(pose, preview.lines.get(i), preview.yellow.get(i) ? 0xFFFF55 : 0xFF5555, List.of(preview.lines.get(i)),
+					left + 8 + (i / rows) * colW, y0 + (i % rows) * 10, colW - 6, mouseX, mouseY);
+		}
+		if (over) {
+			List<Component> rest = preview.lines.subList(own, n);
+			drawLoss(pose, Component.literal("+" + rest.size()), 0xFF5555, rest, left + 8 + (cols - 1) * colW, y0 + (rows - 1) * 10, colW - 6, mouseX, mouseY);
+		}
+	}
+
+	/** One entry of the loss list; {@code tip} on hover when the text is cut or stands for several lines. */
+	private void drawLoss(PoseStack pose, Component line, int color, List<Component> tip, int x, int y, int w, int mouseX, int mouseY) {
+		String text = line.getString();
+		String shown = font.width(text) <= w ? text : font.plainSubstrByWidth(text, w - font.width("...")) + "...";
+		drawString(pose, font, shown, x, y, color);
+		if ((!shown.equals(text) || tip.size() > 1) && in(mouseX, mouseY, x, y, w, 10)) {
+			hoverTips.add(() -> renderComponentTooltip(pose, tip, mouseX, mouseY));
 		}
 	}
 

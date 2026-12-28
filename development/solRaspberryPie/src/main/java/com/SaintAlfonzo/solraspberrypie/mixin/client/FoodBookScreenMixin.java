@@ -11,11 +11,9 @@ import com.tarinoita.solsweetpotato.client.gui.FoodBookScreen;
 import com.tarinoita.solsweetpotato.client.gui.elements.UIElement;
 import com.tarinoita.solsweetpotato.client.gui.elements.UIImage;
 import com.tarinoita.solsweetpotato.tracking.FoodList;
-import net.minecraft.client.gui.GuiComponent;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.events.GuiEventListener;
-import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.client.gui.screens.Screen;
@@ -97,14 +95,7 @@ public abstract class FoodBookScreenMixin extends Screen {
 			UIElement.render(pose, element, mouseX, mouseY);
 			return;
 		}
-		Rectangle f = img.frame, t = img.image.partOfTexture;
-		int half = t.width / 2;
-		RenderSystem.setShader(GameRenderer::getPositionTexShader);
-		RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
-		RenderSystem.setShaderTexture(0, img.image.textureLocation);
-		GuiComponent.blit(pose, f.x, f.y, 0, t.x, t.y, half, t.height, 256, 256);
-		GuiComponent.blit(pose, f.x + half, f.y, extra, t.height, t.x + half, t.y, 1, t.height, 256, 256);
-		GuiComponent.blit(pose, f.x + half + extra, f.y, 0, t.x + half, t.y, t.width - half, t.height, 256, 256);
+		DietLogPages.drawBook(pose, img.image.textureLocation, img.frame.x, img.frame.y, img.image.partOfTexture, extra);
 	}
 
 	/** Apple Pie's diversity page at its configured position and scale, around its top center (1.4). */

@@ -1,0 +1,21 @@
+feature,change,path
+#40 ladder icons,added,development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/LadderCells.java
+"#40 ladder icons, #50 book drawing",changed,development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/DietLogPages.java
+#50 book drawing,changed,development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/mixin/client/FoodBookScreenMixin.java
+#41 standalone ladder,changed,development/solRaspberryPie/src/main/resources/solraspberrypie/default_ladder.json
+#42 and #44 loss lines,changed,development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/logic/SlotActions.java
+#45 loss columns,changed,development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/EffectScreen.java
+#48 uneaten sorts,changed,development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/RpConfig.java
+#48 uneaten sorts,changed,development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/FoodDictionarySort.java
+#48 uneaten sorts,changed,development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/mixin/client/CarrotBookScreenMixin.java
+#50 Liquid Diet Log,added,development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/DrinkPages.java
+#50 Liquid Diet Log,changed,development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/LiquidDietLogScreen.java
+#51 creative inventory,changed,development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/InventoryWidget.java
+#51 creative inventory,changed,development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/ClientSetup.java
+#51 creative inventory,changed,development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/EffectFilter.java
+#51 creative inventory,changed,development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/mixin/client/EffectRenderingInventoryScreenMixin.java
+#51 creative inventory,changed,development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/compat/RpJeiPlugin.java
+#44 #48 #50 texts,changed,development/solRaspberryPie/src/main/resources/assets/solraspberrypie/lang/en_us.json
+tests,changed,tools/rp_test/com/SaintAlfonzo/solraspberrypie/ladder/RpStandaloneTest.java
+step 5 docs,added,feature_writeup/todo/build_1_4_0/step5_results.md
+step 5 docs,added,feature_writeup/todo/build_1_4_0/step5_files.csv

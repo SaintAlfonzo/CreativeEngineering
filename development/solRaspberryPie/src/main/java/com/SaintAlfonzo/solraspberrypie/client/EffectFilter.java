@@ -4,6 +4,8 @@ package com.SaintAlfonzo.solraspberrypie.client;
 import com.SaintAlfonzo.solraspberrypie.RpConfig;
 import com.SaintAlfonzo.solraspberrypie.SolRaspberryPie;
 import com.SaintAlfonzo.solraspberrypie.net.S2CState;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraftforge.fml.ModList;
@@ -51,10 +53,14 @@ public final class EffectFilter {
 		return out == null ? all : out;
 	}
 
-	/** Inventory list: diet effects hide while the widget is on (the widget shows them). */
-	public static Collection<MobEffectInstance> inventory(Collection<MobEffectInstance> all) {
+	/**
+	 * Inventory list: diet effects hide while the widget is on (the widget shows them). The creative screen draws the
+	 * widget on its inventory tab only, so its other tabs list every effect.
+	 */
+	public static Collection<MobEffectInstance> inventory(Collection<MobEffectInstance> all, Screen screen) {
 		S2CState s = ClientState.state;
 		if (s == null || s.applied.isEmpty() || !widgetOn()) return all;
+		if (screen instanceof CreativeModeInventoryScreen && InventoryWidget.host(screen) == null) return all;
 		List<MobEffectInstance> out = null;
 		int n = 0;
 		for (MobEffectInstance i : all) {

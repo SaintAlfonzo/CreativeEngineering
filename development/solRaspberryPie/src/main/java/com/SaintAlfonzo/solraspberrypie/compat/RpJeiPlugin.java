@@ -9,6 +9,8 @@ import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.runtime.IJeiRuntime;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.resources.ResourceLocation;
@@ -29,13 +31,18 @@ public class RpJeiPlugin implements IModPlugin {
 
 	@Override
 	public void registerGuiHandlers(IGuiHandlerRegistration registration) {
-		registration.addGuiContainerHandler(InventoryScreen.class, new IGuiContainerHandler<InventoryScreen>() {
+		registration.addGuiContainerHandler(InventoryScreen.class, widgetArea());
+		registration.addGuiContainerHandler(CreativeModeInventoryScreen.class, widgetArea());
+	}
+
+	private static <T extends AbstractContainerScreen<?>> IGuiContainerHandler<T> widgetArea() {
+		return new IGuiContainerHandler<>() {
 			@Override
-			public List<Rect2i> getGuiExtraAreas(InventoryScreen screen) {
+			public List<Rect2i> getGuiExtraAreas(T screen) {
 				Rect2i r = InventoryWidget.lastRect();
 				return r == null ? List.of() : List.of(r);
 			}
-		});
+		};
 	}
 
 	@Override
