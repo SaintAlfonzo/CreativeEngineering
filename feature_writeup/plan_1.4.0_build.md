@@ -340,6 +340,7 @@ installed, disk cleared, and whether a changelog bullet was added.
 - 2026-12-27: step 3c built: 469 wood ids cut, all become oak ([results](todo/build_1_4_0/step3c_results.md)). Do not open a world with
   smoked chests or drawers that matters before the before/after test has passed.
 - 2026-12-27: step 3d built: phantoms after 5 sleepless nights (B117), in place of the 2 hour limit.
+- Step 9 note (owner, 2026-12-28): no Steady test runs before the rest of Steady is built in step 6 (`food-tuning #68`).
 - Step 9 note: the before world of the wood test uses the jars in `jar_archive/pre_3c/` with the scripts of commit 0cdd02ed5; keep that
   folder until the test has passed.
 - Deploy note: set `giveBooksOnFirstJoin = false` by hand in the live world's `serverconfig/solraspberrypie-server.toml`.

@@ -1,7 +1,10 @@
 # Draft server rows for 1.4.0 build steps 3a to 3d
 
 Written 2026-12-28 against commit 369dd4560. Linted and dry-run only: no row has run. The rows of steps 1 and 2 are in
-[README.md](README.md). Later build steps can change expected values, most of all step 6 (`EF-57`).
+[README.md](README.md). Later build steps can change expected values, most of all step 6.
+
+**Postponed (owner, 2026-12-28):** every Steady row waits until the rest of Steady is built in step 6. `EF-57` is in its own file,
+`e_steady_after_step6.qb`; the older Steady rows (`food-tuning #51`, `#68`, `#76`) wait with it.
 
 ## Boots and order
 
@@ -71,7 +74,7 @@ Its `selftest` passes and catches 13 made-up kinds of loss.
 | MJ-22 to MJ-24 | items/jars #2 | Dust jars: 36 dusts, refusals, reload, light, comparator, hoppers | C1 | |
 | MJ-25 | items/jars #2 | Sweets, gems and fuels groups | C1 | |
 | EF-56 | effects #27 | Durian foods without Suspicious Smell | C1 | |
-| EF-57 | food-tuning #68 | Steady in cobwebs and on soul sand | C1 | |
+| EF-57 | food-tuning #68 | Steady in cobwebs and on soul sand | after step 6 | |
 | RC-201 | recipes/engineering #1, #4, gear/tuning #8 | Engines, cart wheel, plow, hardened leather | C1 | SQ-RE-48 |
 | LTP-19, LTP-20 | ui/loadingtips #2 | Tips in chat, the player's switch and the world switch | C1 | |
 | PF-125 to PF-128 | wood-recipes #2 | Build and save the old world | D1 | |
@@ -97,5 +100,5 @@ Old rows and writeup tests that assert the state before step 3: [rows_to_correct
 ## Not covered
 
 - Held gear effects and Creative Atmosphere's part of Steady: build step 6.
-- The Upgrade Aquatic potions Insomnia and Restfulness change only time since rest. The count follows nights, so by the code
-  Insomnia no longer brings phantoms sooner; nobody has ruled on that.
+- The Upgrade Aquatic potions Insomnia and Restfulness are removed from the pack (`potions/effects #9`), so the change of B117 does not
+  touch them. Biomancy's Insomnia Cure resets time since rest, and with it the count of nights.

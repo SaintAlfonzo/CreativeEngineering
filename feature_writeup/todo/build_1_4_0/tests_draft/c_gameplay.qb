@@ -5,7 +5,7 @@
 # (/zph N), which qrun copies in. The clock is moved by rows EF-53 to EF-55: keep the file order. No row has run.
 
 @@section 1
-@@title 1.4.0 steps 3a, 3b, 3d: worn effects, phantoms, Haste, dust jars, Steady, durian, recipes, tips in chat
+@@title 1.4.0 steps 3a, 3b, 3d: worn effects, phantoms, Haste, dust jars, durian, recipes, tips in chat
 @@family server/player/gameplay
 @@feature armor_effects
 @@phase server
@@ -526,61 +526,6 @@ sleep 1
 > data get entity ef56 ActiveEffects
 reject effects=\S*fruitsdelight:suspicious_smell
 > pbot remove ef56
-reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
-
-## EF-57 | Steady: cobwebs, soul sand and honey do not slow its holder; without it they do
-@group A
-@commands two pigs fall through 14 layers of cobweb, one with Steady; two bots walk 14 blocks of soul sand, one with Steady
-@pass the Steady pig stands on the ground after 4 s with 10 health, the other still hangs in the webs; the Steady bot walks at normal speed (about 0.2 blocks a tick), the other clearly slower
-@fails SteadyMoveMixin (makeStuckInBlock), SteadyBlockSpeedMixin (speed factor). Webs and soul sand also pass through Creative Atmosphere (BlockRunner, pass-through tiers): its Steady part is build step 6, before that this row may fail there
-@from food-tuning #68
-@family server/entities/effects
-@feature effects
-@odds the walking half compares bot speeds and was never tried; judge the two `speed_bpt` values against each other
-@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/SteadyRules.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/SteadyMath.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SteadyMoveMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SteadyBlockSpeedMixin.java
-pace 0.3
-> forceload add 285520 30000 285551 30031
-sleep 3
-> fill 285524 -60 30004 285526 -47 30006 minecraft:cobweb
-> fill 285524 -45 30004 285526 -45 30006 minecraft:stone
-> summon minecraft:pig 285525.5 -44 30005.5 {Tags:["ef57a"],PersistenceRequired:1b}
-> fill 285532 -60 30004 285534 -47 30006 minecraft:cobweb
-> fill 285532 -45 30004 285534 -45 30006 minecraft:stone
-> summon minecraft:pig 285533.5 -44 30005.5 {Tags:["ef57b"],PersistenceRequired:1b}
-> effect give @e[tag=ef57a] fruitsdelight:astringent 120 0
-sleep 1
-> fill 285524 -45 30004 285526 -45 30006 minecraft:air
-> fill 285532 -45 30004 285534 -45 30006 minecraft:air
-sleep 4
-> execute if entity @e[tag=ef57a,x=285520,y=-61,z=30000,dx=12,dy=2,dz=12] run say EF57 STEADY-DOWN
-> execute if entity @e[tag=ef57b,x=285528,y=-57,z=30000,dx=12,dy=16,dz=12] run say EF57 PLAIN-HANGS
-> data get entity @e[tag=ef57a,limit=1] Health
-expect \] EF57 STEADY-DOWN$
-expect \] EF57 PLAIN-HANGS$
-expect has the following entity data: 10\.0f$
-> kill @e[tag=ef57a]
-> kill @e[tag=ef57b]
-> fill 285520 -60 30000 285551 -44 30031 minecraft:air
-> fill 285524 -61 30016 285544 -61 30022 minecraft:soul_sand
-> pbot spawn ef57s 285526.5 -60 30017.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to ef57s 30
-> clear ef57s
-> effect clear ef57s
-> pbot spawn ef57p 285526.5 -60 30021.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to ef57p 30
-> clear ef57p
-> effect clear ef57p
-> effect give ef57s fruitsdelight:astringent 120 0
-> pbot moveto ef57s 285541 30017 walk 400
-waitlog verb=pbot\.moveto bot=ef57s end=reached 30
-> pbot moveto ef57p 285541 30021 walk 400
-waitlog verb=pbot\.moveto bot=ef57p end=reached 30
-expect verb=pbot\.moveto bot=ef57s end=reached .*speed_bpt=0\.(1[7-9]|2)
-expect verb=pbot\.moveto bot=ef57p end=reached .*speed_bpt=0\.(0|1[0-5])
-look the two `speed_bpt` values: the Steady bot is about twice as fast on soul sand
-> pbot remove ef57s
-> pbot remove ef57p
-> fill 285520 -61 30000 285551 -61 30031 minecraft:grass_block
 reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
 
 ## RC-201 | Recipes of step 3a: engines, cart wheel, plow, backpack, saddle, leather horse armor
