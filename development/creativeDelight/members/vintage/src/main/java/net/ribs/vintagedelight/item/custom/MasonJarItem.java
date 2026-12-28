@@ -43,7 +43,9 @@ public class MasonJarItem extends BlockItem {
         ItemStack stack = context.getItemInHand();
         BlockState state = level.getBlockState(pos);
         if (player != null && state.is(this.getBlock()) && state.getValue(MasonJarBlock.JARS) < MasonJarBlock.MAX_JARS) {
-            if (!level.isClientSide) {
+            if (stack.hasTag()) {   // the plain block would lose it
+                if (!level.isClientSide) MixedMasonJarBlock.add(level, pos, state, player, stack);
+            } else if (!level.isClientSide) {
                 level.setBlock(pos, state.setValue(MasonJarBlock.JARS, state.getValue(MasonJarBlock.JARS) + 1), 3);
                 level.playSound(null, pos, SoundEvents.GLASS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
                 if (!player.getAbilities().instabuild) {
@@ -61,6 +63,19 @@ public class MasonJarItem extends BlockItem {
             return result == InteractionResult.CONSUME ? InteractionResult.CONSUME_PARTIAL : result;
         }
         return this.place(new BlockPlaceContext(context));
+    }
+
+    @Nullable
+    @Override
+    protected BlockState getPlacementState(BlockPlaceContext context) {
+        return MixedMasonJarBlock.placed(super.getPlacementState(context), context.getItemInHand());
+    }
+
+    @Override
+    protected boolean updateCustomBlockEntityTag(BlockPos pos, Level level, @Nullable Player player, ItemStack stack, BlockState state) {
+        boolean changed = super.updateCustomBlockEntityTag(pos, level, player, stack, state);
+        if (!level.isClientSide && stack.hasTag()) MixedMasonJarBlock.fill(level, pos, stack);
+        return changed;
     }
 
     @Override

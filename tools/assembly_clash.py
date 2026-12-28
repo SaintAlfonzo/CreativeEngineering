@@ -316,8 +316,20 @@ def removed_by(rows, dumped):
 								 'output': [o['id'] for o in r['out']]}[k]) for k, v in f.items())
 	filters = [r['rec']['args'][0] for r in rows if r.get('rec') and r['kind'] == 'recipes' and r['rec']['call'] == 'e.remove'
 			   and r['rec'].get('args')]
+	# most filters name one id: looked up, not tried on every recipe
+	flat, ids, rest = list(filters), set(), []
+	while flat:
+		f = flat.pop()
+		if isinstance(f, list):
+			flat += f
+			continue
+		one = f.get('id') if isinstance(f, dict) and set(f) == {'id'} else f
+		if isinstance(one, str) and (f is one or not one.startswith('/')):
+			ids.add(one)
+		elif isinstance(f, dict):
+			rest.append(f)
 	for r in dumped:
-		if any(hit(f, r) for f in filters):
+		if r['id'] in ids or any(hit(f, r) for f in rest):
 			gone.add(r['id'])
 	return gone
 

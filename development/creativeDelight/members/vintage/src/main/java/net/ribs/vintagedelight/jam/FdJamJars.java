@@ -68,13 +68,13 @@ public final class FdJamJars {
         boolean mixed = !sameJar && !player.isShiftKeyDown() && player.mayBuild() && MixedMasonJarBlock.hasRoom(state);
         if (!sameJar && !mixed && !player.isShiftKeyDown()) return;   // eaten as before
 
-        if (sameJar) {
+        if (sameJar && !stack.hasTag()) {
             if (!level.isClientSide) {
                 level.setBlock(pos, state.setValue(MasonJarBlock.JARS, state.getValue(MasonJarBlock.JARS) + 1), 3);
                 level.playSound(null, pos, SoundEvents.GLASS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
                 if (!player.getAbilities().instabuild) stack.shrink(1);
             }
-        } else if (mixed) {
+        } else if (sameJar || mixed) {   // the plain block would lose the jam's tag
             if (!level.isClientSide) MixedMasonJarBlock.add(level, pos, state, player, stack);
         } else {
             BlockPlaceContext ctx = new BlockPlaceContext(new UseOnContext(player, e.getHand(), e.getHitVec()));
@@ -84,7 +84,8 @@ public final class FdJamJars {
             if (place == null || !place.canSurvive(level, at)) return;
             if (!level.isClientSide) {
                 place = place.setValue(MasonJarBlock.WATERLOGGED, level.getFluidState(at).getType() == Fluids.WATER);
-                level.setBlock(at, place, Block.UPDATE_ALL);
+                level.setBlock(at, MixedMasonJarBlock.placed(place, stack), Block.UPDATE_ALL);
+                if (stack.hasTag()) MixedMasonJarBlock.fill(level, at, stack);
                 level.playSound(null, at, SoundEvents.GLASS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
                 if (!player.getAbilities().instabuild) stack.shrink(1);
             }

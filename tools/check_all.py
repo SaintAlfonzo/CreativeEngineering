@@ -222,6 +222,13 @@ LINTS = {
 					   + sorted({str(p.relative_to(ROOT)) for g in ('kubejs/data/*/kubejs', 'kubejs/data/*/tags', 'development/*/src/main/resources/kubejs_startup',
 																 'development/*/src/main/resources/data/*/tags')
 								 for p in ROOT.glob(g)}), 9, False),
+	# food values of the startup scripts, run headless: fixed values, and no change when the scripts or tools/gen_dish_values.py
+	# run again on their own result
+	'food_values': (['python3', 'tools/food_values.py', '--test'],
+					['tools/food_values.py', 'tools/food_values_test/', 'tools/assembly_test/', 'tools/assembly_clash.py', 'tools/gen_dish_values.py',
+					 'kubejs/generation_scripts/food/food_tuning.json', 'kubejs/generation_scripts/food/comfort_nourishment.json',
+					 'kubejs/exported/food/foods.json', 'kubejs/startup_scripts/']
+					+ sorted({str(p.relative_to(ROOT)) for p in ROOT.glob('development/*/src/main/resources/kubejs_startup')}), 9, False),
 	# R50 (item-physics #26): every dumped item reached by a physics rule or on the exclude list; fails in dev
 	'item_physics_unruled': (['python3', 'tools/item_physics_audit.py', '--lint'],
 							 ['kubejs/exported/items_by_mod/', 'kubejs/exported/tags/', 'kubejs/exported/physics/',

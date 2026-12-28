@@ -56,7 +56,8 @@ public final class BBQItems {
         return Collections.unmodifiableMap(map);
     }
 
-    /** 10 raw (not edible) and 10 cooked skewers; both return the stick when crafted with or eaten. */
+    /** 10 raw skewers (food values: Creative Delight's creativedelight/dish_values.js) and 10 cooked ones; both return the
+     * stick when crafted with or eaten. */
     public enum Skewer {
         COD(7, 1.0F),
         SALMON(7, 1.0F),

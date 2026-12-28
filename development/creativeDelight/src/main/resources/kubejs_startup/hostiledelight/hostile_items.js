@@ -31,7 +31,8 @@ global.removedItems.push('kubejs:incomplete_guardianburger', 'kubejs:incomplete_
 // rotten apple (food_types.json), each with a 20% chance of Poison II for 5 s. Hunger and saturation stay.
 // Eaten effects (largecontent/mod-additions #43): upstream gives them in code when the food is finished, so no tooltip,
 // JEED page or can knew them. They are food properties here and mixin/hostiledelight/PlainEffectProceduresMixin.java stops
-// the code of the same foods. Times as upstream; Glowing, Fire Resistance, Water Breathing, Night Vision, Nausea and
+// the code of the same foods. Times as upstream, except the Blazing Apple and the Blazing Sauce
+// (Fire Resistance 3 min); the Spiked Tartare's effects are in creativedelight/seafood_effects.js. Glowing, Fire Resistance, Water Breathing, Night Vision, Nausea and
 // Dioxide are level I, since level II of them does nothing more. Aurora Soup, Slime Gummy, Ender Cream and its cookie
 // keep their code (they remove effects or give experience); Ender Substance keeps its 8 damage and shows its Resistance
 // here: kubejs/assets/creativedelight/kubejs/hostiledelight/tooltips.js. Applied by creativedelight/food_value_copies.js.
@@ -44,8 +45,8 @@ global.foodValueCopies = global.foodValueCopies || {}
 		cookedrottenham: [poison], rottenpie: [poison], friedturtleegg: [poison], suspiciousbaconandaggs: [poison],
 		greenpie: [{ effect: ef.nausea, ticks: 600 }, poison],
 		blazecookie: [{ effect: ef.strength, ticks: 360, amplifier: 2 }],
-		blazingapple: [{ effect: ef.fire_resistance, ticks: 600 }, { effect: ef.absorption, ticks: 600, amplifier: 2 }],
-		ardentsauce: [{ effect: ef.fire_resistance, ticks: 600 }],
+		blazingapple: [{ effect: ef.fire_resistance, ticks: 3600 }, { effect: ef.absorption, ticks: 600, amplifier: 2 }],
+		ardentsauce: [{ effect: ef.fire_resistance, ticks: 3600 }],
 		caveskewer: [{ effect: ef.glowing, ticks: 60 }, { effect: ef.hunger, ticks: 60, amplifier: 7 }],
 		endersubstance: [{ effect: ef.resistance, ticks: 600, amplifier: 3 }],
 		glimmeringchowder: [{ effect: ef.regeneration, ticks: 120, amplifier: 3 }],
@@ -57,7 +58,6 @@ global.foodValueCopies = global.foodValueCopies || {}
 		glowwaxshuffle: [{ effect: ef.glowing, ticks: 600 }, { effect: ef.haste, ticks: 600, amplifier: 2 },
 			{ effect: ef.absorption, ticks: 600, amplifier: 3 }],
 		guardianfillet: [{ effect: 'hostiledelight:dioxide', ticks: 600 }],
-		guardiantartar: [{ effect: ef.water_breathing, ticks: 600 }],
 		magmabrownie: [{ effect: ef.absorption, ticks: 600, amplifier: 2 }, { effect: ef.fire_resistance, ticks: 1200 }],
 		popsiclime: [{ effect: ef.jump_boost, ticks: 120, amplifier: 3 }],
 		seacucumbertea: [{ effect: ef.water_breathing, ticks: 1800 }],
@@ -65,4 +65,6 @@ global.foodValueCopies = global.foodValueCopies || {}
 		slimestew: [{ effect: ef.jump_boost, ticks: 1000, amplifier: 1 }],
 	}
 	Object.keys(rows).forEach(k => global.foodValueCopies.absolute(k, { effects: rows[k] }))
+	// The Blazing Apple is an apple with more: its saturation modifier, 6 hunger. The sauce has the same Fire Resistance
+	global.foodValueCopies.absolute('blazingapple', { nutrition: 6, saturationMod: 0.3 })
 })()

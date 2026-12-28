@@ -28,6 +28,10 @@ Object.keys(global.delightfulFoodValues).forEach(key => {
 	global.foodValueCopies[key] = { absolute: { nutrition: v[0], saturationMod: v[1] } }
 })
 
+// Blueberry pie slice: Speed I 30 s like the slices of the other fruit pies (was Speed II)
+global.foodValueCopies.blueberry_pie_slice = { absolute: { keepEffects: true, dropEffects: ['speed'],
+	effects: [{ effect: 'speed', ticks: 600 }] } }
+
 // Food value copies (rows of global.foodValueCopies, applied by creativedelight/food_value_copies.js).
 //   cantaloupe_slice <- pumpkin_slice              Delightful's 4 / 0.8 + Resistance was far above the other melon
 //                                                  slices (feature_writeup/can_parity.md 4.1)

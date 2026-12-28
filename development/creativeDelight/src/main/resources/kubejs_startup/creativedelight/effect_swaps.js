@@ -1,8 +1,8 @@
 // Moved from the pack's startup_scripts/cooking/food_values.js 2026-11-01 (creative_brewing.md 4.5), then from the CB
 // jar to Creative Delight 2026-11-06 (plan_cb_polish.md 4). Startup script in the CD jar: CD rebuild + restart.
 // Food effect changes (effect swaps, Farmer's Respite cake slice effects). The food value copies
-// (global.foodValueCopies): applier creativedelight/food_value_copies.js, rows in delightful/delightful_foods.js and
-// minecraft/food_values.js (CD's kubejs_startup/). None of CD's food edits touch the swapped items (checked 2026-11-01).
+// (global.foodValueCopies): applier creativedelight/food_value_copies.js, rows in the file of
+// the mod that owns the food. None of CD's food edits touch the swapped items (checked 2026-11-01).
 // ItemEvents.modification runs at startup: restart to apply.
 
 // Effect swaps: on each food, the `from` effects go and `to` takes the first one's duration and level. Other effects,

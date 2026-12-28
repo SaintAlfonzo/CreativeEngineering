@@ -19,15 +19,19 @@
 // ItemEvents.modification runs at startup: restart to apply.
 // This file is the one applier. The rows live in the file of the mod that owns the target item, each adding to
 // global.foodValueCopies (created with `global.foodValueCopies = global.foodValueCopies || {}`):
-//   delightful/delightful_foods.js   cantaloupe_slice; absolute: the 3.8.1 hunger and saturation (delightfulFoodValues)
+//   delightful/delightful_foods.js   cantaloupe_slice; absolute: the 3.8.1 hunger and saturation (delightfulFoodValues),
+//                                    blueberry_pie_slice
 //   fruitsdelight/fruits_foods.js    absolute: bellini_cocktail (dedupeEffects)
-//   vintagedelight/vintage_items.js  absolute: ghost_charcoal
+//   vintagedelight/vintage_items.js  absolute: ghost_charcoal, ghost_pepper
+//   hostiledelight/hostile_items.js  absolute: the rotten foods and the foods with eaten effects
 //   Creative Brewing creativebrewing/alcohol_drinks.js  absolute: every alcoholic drink (global.alcohol)
-//   minecraft/food_values.js         glistering_melon_slice
 //   creativedelight/cheese_values.js absolute: the dishes whose milk became cheese (dishes/meals #45)
 //   creativedelight/pizza_values.js  absolute: the five pizza slices (baking/baked-goods #20, 0.75x the mod slice)
 //   creativedelight/edible_seeds.js  absolute: the five edible seeds (dishes/ingredients #40)
 //   creativedelight/drinks.js        absolute: the drinks of every mod (brewin-port #4)
+//   creativedelight/seafood_effects.js  absolute: the effects of seafood rolls and raw seafood dishes
+//   creativedelight/dish_values.js   absolute, generated (tools/gen_dish_values.py): soups, skewers, cultures, raw meat and fish
+// Golden and gilded foods are set later, by goldenfood/golden_values.js.
 // The effect swaps and Farmer's Respite cake slice effects: Creative Brewing's kubejs_startup/creativeengineering/
 // effect_swaps.js (moved from the pack's cooking/food_values.js).
 global.foodValueCopies = global.foodValueCopies || {}

@@ -515,6 +515,15 @@
 			"apply": "/reload (Immersive Paintings re-reads its datapack paintings)"
 		},
 		{
+			"id": "dish_values",
+			"script": "tools/gen_dish_values.py",
+			"groups": ["food"],
+			"dumps": ["dumpfood", "dumptags item"],
+			"outputs": ["kubejs/generation_scripts/food/food_tuning.json", "kubejs/generation_scripts/food/dish_values.csv"],
+			"apply": "run comfort_nourishment next (its lengths follow the new hunger), then restart the game (FoodProperties are startup data)",
+			"highlight": ["note: "]
+		},
+		{
 			"id": "comfort_nourishment",
 			"script": "tools/gen_comfort_nourishment.py",
 			"groups": ["food"],

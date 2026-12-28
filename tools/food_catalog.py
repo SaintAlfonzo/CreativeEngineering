@@ -20,6 +20,7 @@ no type yet get the automatic rules below (and are printed so you can move them)
 item_dict key gets one in the generated "Food mods" block of item_dict.js.
 """
 import argparse
+import functools
 import json
 import re
 import sys
@@ -29,6 +30,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pack_paths  # noqa: E402
 import gen_out  # noqa: E402
+import table_io  # noqa: E402
 
 INSTANCE = Path(__file__).resolve().parent.parent
 EXPORT = INSTANCE / 'kubejs/exported/food'
@@ -322,7 +324,15 @@ def excluded_reason(fid):
 	for p, why in EXCLUDE_PREFIX.items():
 		if fid.startswith(p):
 			return why
-	return None
+	return dish_parts().get(fid)
+
+
+@functools.lru_cache(maxsize=None)
+def dish_parts():
+	"""Raw skewers and meat cultures: edible (tools/gen_dish_values.py), but no raw meat that a recipe or a can may take."""
+	table = INSTANCE / 'kubejs/generation_scripts/food/dish_values.csv'
+	why = {'raw skewer': 'raw skewer, only grilled', 'culture': 'meat culture, only grown and cut'}
+	return {r['item']: why[r['kind']] for r in table_io.read_dicts(table) if r['kind'] in why}
 
 
 def classify(f, cooked_from, cut_from, feast_servings):

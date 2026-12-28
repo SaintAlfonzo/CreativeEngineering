@@ -29,7 +29,9 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Two to four mason jars of different kinds in one block. It has no item: a jar used on a block of another kind of jar
- * turns that block into this one, and it turns back once the jars left are all of one kind. The jars themselves are in
+ * turns that block into this one, and it turns back once the jars left are all of one kind. A jar with a tag (salted or
+ * flavored jam, a custom name) is always kept here, also alone or among its own kind, since the plain blocks only hold a
+ * number. The jars themselves are in
  * {@link MixedMasonJarBlockEntity}; the {@code jars} state is their number (the shape).
  */
 public class MixedMasonJarBlock extends MasonJarBlock implements EntityBlock {
@@ -63,6 +65,24 @@ public class MixedMasonJarBlock extends MasonJarBlock implements EntityBlock {
         be.jars().add(player.getAbilities().instabuild ? one(stack) : stack.split(1));
         refresh(level, pos, be);
         level.playSound(null, pos, SoundEvents.GLASS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+    }
+
+    /** The state to place for a jar: its own block's, or this block's when the jar has a tag to keep. */
+    @Nullable
+    public static BlockState placed(@Nullable BlockState own, ItemStack stack) {
+        return own != null && stack.hasTag() ? copyState(own, ModBlocks.MIXED_MASON_JARS.get()) : own;
+    }
+
+    /**
+     * Server: after {@link #placed} was set, puts one of the stack's jars in. A state of more than one jar took the place
+     * of a block of the same kind, whose jars were plain. The stack itself is left to the caller.
+     */
+    public static void fill(Level level, BlockPos pos, ItemStack stack) {
+        if (!(level.getBlockEntity(pos) instanceof MixedMasonJarBlockEntity be)) return;
+        be.jars().clear();
+        for (int n = level.getBlockState(pos).getValue(JARS); n > 1; n--) be.jars().add(new ItemStack(stack.getItem()));
+        be.jars().add(one(stack));
+        refresh(level, pos, be);
     }
 
     private static ItemStack one(ItemStack stack) {

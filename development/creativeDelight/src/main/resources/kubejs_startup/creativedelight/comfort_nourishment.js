@@ -6,8 +6,9 @@
 // The rules are in tools/gen_comfort_nourishment.py and its output, generation_scripts/food/comfort_nourishment.json
 // (/cdevgen run comfort_nourishment). Edit the rules and rerun the tool; don't edit the JSON.
 //   set    bowls, mason jars, shulker bowls and copper cup meals (120 s under 10 hunger, 240 s from 10 up, Comfort
-//          at 7 or less 60 s), golden foods (Nourishment 120 s, enchanted 240 s) and kept Comfort at 7 or less
-//          (60 s): both effects go, the listed one is added ("none" = neither)
+//          at 7 or less 60 s), golden foods (Nourishment for as long as their set in food_tuning.json), foods given an
+//          effect by their food type and kept Comfort at 7 or less (60 s): both effects go, the listed one is added
+//          ("none" = neither)
 //   keep   ruled foods with no recipe found: left as they are (hand check, appendix B.2)
 //   strip  bottles: both effects go
 //   every other food loses Nourishment and keeps Comfort. Cans (creativeengineering, canned_goods) are skipped:

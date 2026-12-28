@@ -1,0 +1,35 @@
+feature,change,path
+values generator,added,tools/gen_dish_values.py
+values generator,added,development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/dish_values.js
+values generator,changed,tools/generators.json
+values generator,changed,tools/build_deploy.py
+values generator,changed,tools/assembly_clash.py
+values generator,changed,tools/food_catalog.py
+values generator,changed,development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/food_value_copies.js
+values generator,changed,development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cheese_values.js
+values generator,changed,development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/effect_swaps.js
+values generator,changed,development/creativeDelight/members/barbeques/src/main/java/com/SaintAlfonzo/creativedelight/barbeques/registry/BBQItems.java
+values generator,changed,development/creativeDelight/members/barbeques/src/main/java/com/SaintAlfonzo/creativedelight/barbeques/registry/PackRawSkewers.java
+values generator,generated,kubejs/generation_scripts/food/food_tuning.json
+values generator,generated,kubejs/generation_scripts/food/dish_values.csv
+values check,added,tools/food_values.py
+values check,added,tools/food_values_test/FoodRun.java
+values check,added,tools/food_values_test/foods.js
+values check,changed,tools/check_all.py
+golden sets,changed,development/creativeDelight/src/main/resources/kubejs_startup/goldenfood/golden_values.js
+golden sets,changed,development/creativeDelight/members/golden/src/main/java/com/SaintAlfonzo/creativedelight/golden/content/GoldenCakeBlock.java
+golden sets,deleted,development/creativeDelight/src/main/resources/kubejs_startup/minecraft/food_values.js
+seafood effects,added,development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/seafood_effects.js
+single foods,changed,development/creativeDelight/src/main/resources/kubejs_startup/hostiledelight/hostile_items.js
+single foods,changed,development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight/vintage_items.js
+single foods,changed,development/creativeDelight/src/main/resources/kubejs_startup/delightful/delightful_foods.js
+meat cultures,changed,kubejs/data/creativedelight/kubejs/creativedelight/cultivated_meat.js
+comfort by form,changed,tools/gen_comfort_nourishment.py
+comfort by form,changed,kubejs/generation_scripts/food/comfort_nourishment_pins.csv
+comfort by form,changed,development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/comfort_nourishment.js
+comfort by form,generated,kubejs/generation_scripts/food/comfort_nourishment.json
+tagged jars,changed,development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block/custom/MixedMasonJarBlock.java
+tagged jars,changed,development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/item/custom/MasonJarItem.java
+tagged jars,changed,development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/jam/FdJamJars.java
+results,added,feature_writeup/todo/build_1_4_0/step4c_results.md
+results,added,feature_writeup/todo/build_1_4_0/step4c_files.csv

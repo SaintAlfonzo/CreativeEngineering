@@ -24,6 +24,10 @@ global.foodValueCopies = global.foodValueCopies || {}
 global.foodValueCopies.ghost_charcoal = { absolute: { nutrition: 0, saturationMod: 0, alwaysEat: true,
 	effects: [{ effect: 'wither', ticks: 100 }, { effect: 'fire_resistance', ticks: 3600 }] } }
 
+// A raw ghost pepper gives Rage Aura I for 10 s; hunger and saturation stay
+global.foodValueCopies.ghost_pepper = { absolute: { keepEffects: true, dropEffects: ['rage_aura'],
+	effects: [{ effect: 'rage_aura', ticks: 200 }] } }
+
 // Pickled Sea Pickle (TODO dishes/pickles-and-ferments #1): sea pickles from the Pickling Jar, no honey (recipe in
 // data/creativedelight/kubejs/vintagedelight/recipes.js). It replaces Brewin' and Chewin's Pickled Pickles, which merge
 // into it (the pair is in item_merges.js here; recipes, loot and inventories swap). Values: the Pickled
