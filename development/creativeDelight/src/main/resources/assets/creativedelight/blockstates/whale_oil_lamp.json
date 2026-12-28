@@ -1,9 +1,15 @@
 {
   "variants": {
-    "hanging=false": {
+    "hanging=false,lit=false": {
+      "model": "creativedelight:block/whale_oil_lamp_off"
+    },
+    "hanging=false,lit=true": {
       "model": "creativedelight:block/whale_oil_lamp"
     },
-    "hanging=true": {
+    "hanging=true,lit=false": {
+      "model": "creativedelight:block/whale_oil_lamp_hanging_off"
+    },
+    "hanging=true,lit=true": {
       "model": "creativedelight:block/whale_oil_lamp_hanging"
     }
   }

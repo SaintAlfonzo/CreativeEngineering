@@ -70,7 +70,8 @@ Run as step 7b of [plan_1.4.0_build.md](plan_1.4.0_build.md). Approved look:
    must leave these woods out. Treated recipes take `#forge:treated_wood`.
 6. Remove the Livingwood, Rubberwood and vertical treated spice racks, tool racks and fruit baskets (9 blocks), with
    save swaps (vertical treated -> treated: agent default, unconfirmed; the other two -> oak).
-7. Cut `everycomp:q/vinery/cherry_ladder` and `cherry_bookshelf`; check that Every Compat's other Blossom and Ancient
+7. Cut `everycomp:q/vinery/cherry_ladder` and `cherry_bookshelf` (set their `mark` in block_state_cut_list.csv only in
+   this step, with our twins registered as `gen_block_cuts.py` survivors: an earlier mark fails check `block_cuts`); check that Every Compat's other Blossom and Ancient
    blocks pick up the new colors.
 8. `sources.csv` rows, tests, user checks, writeup, changelog bullet.
 

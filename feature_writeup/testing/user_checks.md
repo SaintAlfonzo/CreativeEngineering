@@ -518,7 +518,7 @@ Each wants your eyes; the readings are the orchestrator's from the pictures ([ru
 ## Dairy, Fats and Batter (dishes_and_ingredients)
 
 - **CQ-FO-64** creative and survival; craft a lamp and hover it; place and light it, set `burnTicks` to 1 and `tankMb` to 100 in the config to watch it run out; refill with a Whale Oil bottle; break it with oil left and hover the dropped item; try a second bottle on a full lamp -> a crafted lamp reads "Oil: 1000 / 1000 mB"; lit, it goes out (light 0) when the oil reaches 0 and flint and steel then does nothing; a bottle adds 250 mB (glass bottle back, not in creative) and is refused when it does not fit; the broken lamp's item shows the oil it had and places with it | `dairy-fats-and-batter #1`
-- **CQ-FO-63** At night, place a Whale Oil Lamp on the ground and one hanging, light them -> both look like a vanilla lantern and light up like one. | [food.md](../food.md)
+- **CQ-FO-63** At night, place a Whale Oil Lamp on the ground and one hanging, look at them unlit, then light them -> light gray iron; unlit the glass is stone gray and still; lit it is pale sunny quartz yellow, animated, and lights up like a lantern; the item icon shows the lit look. | [food.md](../food.md)
 
 ## Dish Merges (dishes_and_ingredients)
 

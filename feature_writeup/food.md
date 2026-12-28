@@ -881,8 +881,9 @@ Textures (sources in [sources.csv](texture_sources/sources.csv), authors in the 
 same shape, strength and sound; placed unlit (light 0), lit by hand with flint and steel (1 durability) or a fire charge
 (used up) to light 15, the lantern's. Water puts it out and an unlit waterlogged lamp cannot be lit. Recipe 8 iron nuggets
 around a Whale Oil (`fats.js`, behind `whaleOil`); `#minecraft:mineable/pickaxe`; drops itself. Model parents
-`template_lantern` / `template_hanging_lantern` (cutout) on a copy of the vanilla lantern texture (block, animated, and
-item); the recolor waits for an owner palette (owner, 2026-11-22).
+`template_lantern` / `template_hanging_lantern` (cutout), one pair lit and one unlit. Textures
+(`dairy-fats-and-batter #10`, owner 2026-12-28): the vanilla lantern recolored with `palette_swap.py`, lighter iron for the
+metal, sunny quartz for the lit flame, stone for the unlit flame (still, no flicker); the item keeps the lit look.
 
 Oil tank (`dairy-fats-and-batter #3`, owner values 2026-11-22, F3; CD `fats/WhaleOilLampBlockEntity`, `WhaleOilLampItem`,
 config `[whale_oil_lamp]` in `creativedelight-common.toml`, read live): `tankMb` 1000, a crafted lamp (no
