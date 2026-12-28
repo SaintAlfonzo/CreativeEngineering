@@ -132,8 +132,9 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B108 | extends B105 | "rename handcrafted to rustic oven, give it a note abount only smoking" |
 | B109 | shields, extends B87 to B90 and B106 | "fireballs are half fire half physical as well. gold should block 50 fire, diamond blocks 65. machines count as physical. biomancy spikes is physical, biomany acid is acid" |
 | B110 | extends B102 | "all copy cat blocks will become framed blocks (palette swap and recipe swap), framed blocks that exist as copycat blocks are dropped, all framed blocks should function in the schematicannon, create wrench and preview/extend behavior on copycat blocks should be applied to all framed blocks that remain" |
+| B111 | extends B110, answers of the [map](investigations_1.4.0/copycat_framed_map.md) section 8 | Look: "Dark wood": the copycat textures of the map's section 6 with palette `framedblocks:textures/block/framed_block.png`, `palette_swap.py`; resource pack "Copycat Framed Block" off. Wrench: "Same as copycats". Half twins: "Keep all seven" (38 blocks dropped, 105 stay). Recipes: "all copycat/framed blocks are made from crafting a framed block (simplest plank and stick recipe) and stonecutting or using those blocks in crafting patterns. use crafting patterns for the standard block shapes, stonecutting for the rest" |
 
-B100 to B110 (B107 to B110 in a second round) were given in the investigation session on 2026-12-27 and relayed here.
+B100 to B111 (B107 to B111 in later rounds) were given in the investigation session on 2026-12-27 and relayed here.
 
 Ruled earlier and part of this run: `alcohol/vineryport #29`, `gear/shields #3`, `gameplay/misc #9` (renaming goes in
 the grindstone, `gear-tuning #6`), `misc-gameplay #5` (End only), `potions/potions #7` (the two brews of food plan 4.20).
@@ -157,9 +158,12 @@ wins; audit defaults no ruling names stand as written there.
 - A14 (B110, reading): the copycat blocks stay as the working blocks and take the framed look, names and recipes. The shape list
   and the palette sources go to the owner first. A dropped framed block holds a camo block: placed ones need a conversion that
   keeps it, never a plain id swap. Map and size of the work: [copycat_framed_map.md](investigations_1.4.0/copycat_framed_map.md);
-  not started before the owner answers its section 8.
+  its section 8 is answered by B111.
 - A13 (`structures/contents #10`): waystones enter the diamond pickaxe tag only together with the Creative Compat code that
   stops a lesser tool from breaking them (step 6); the tag alone would destroy the block for nothing.
+- A15 (B111): the base item is the Framed Block (`copycats:copycat_block`, in place of `framed_cube`), 4 from the plank and stick
+  recipe framed cubes have today; blocks that need more than wood keep their extra ingredient; output counts go to the owner as a
+  list. The zinc and framing saw recipes go; the Framing Saw itself stays, unhidden, until the owner rules on it.
 - A7: stacks of the removed dragon egg shell knife swap to the netherite knife (the new smithing base).
 
 ## Investigation results
@@ -223,8 +227,9 @@ ruled above join the step of the jar they touch.
 | 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38, B41, B44, B48, B50 to B57, B59, B62, B70, B71, B93 (kitchen blocks), B97 (its tips), B103, B105 (oven names and tooltips) | agent | no | not run | step 3 |
 | 5 | Raspberry Pie (R4 wave 6), B30 | agent | no | not run | step 3 |
 | 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust), B59 to B62, B87 to B91 (Equipment, with B74), B97 (Compat tips), B98 to B101, B104 to B109, waystone tag with its code (A13) | agent | no | not run | step 3 |
+| 6b | Copycat and framed merge (B102, B110, B111, A14, A15): conversion of placed blocks and stacks first, then textures, names, recipes, wrench, extend preview, Schematicannon fixes, tooltips | agent | no | not run | step 6 |
 | 7 | Food families, one dump, can types (R4 wave 8, the two cans of B96); then JEI order fill, [plan_jei_order.md](plan_jei_order.md) steps 3 to 6 (B69) | agent | no | not run | steps 2, 4, 5 |
-| 8 | Copycat and framed merge (B102, B110), only once the owner has answered section 8 of the map. Lists from the build for the owner: B13 leaf list, B24 changes, B38 keg table, B39 renames; audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
+| 8 | Lists from the build for the owner: B13 leaf list, B24 changes, B38 keg table, B39 renames; audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
 | 9 | Server runs, then client runs, fix and retest until none fails, the behavior of every accepted tip (B97) included; perf last and alone | agent | no | not run | steps 2 to 7 |
 | 10 | Final `/dumpall`, `check_all`, `check_all --docs`, writeups, test lists, user checks, changelog, hand-over | agent | no | not run | step 9 |
 
