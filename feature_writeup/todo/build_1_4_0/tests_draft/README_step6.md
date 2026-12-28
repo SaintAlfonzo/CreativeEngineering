@@ -96,7 +96,7 @@ Written against commit 93af0e299. "Test" is the row of the table in [step6_2_res
 | RC-204, RC-205 | Sawdust, partial, full output, hopper | Six ovens; totals through hoppers | H4 | text |
 | GT-311, GT-312 | Gear upgrade | Eight crafts and one assembly | H4 | text |
 | EF-63 | Tea pipe | Haste of about 20 s | H4 | text |
-| PTH-31 | Spider paths | 11 corridors | H4 | text, razor wire times LOOK |
+| SQ-PTH-31 | Spider paths | 11 corridors | H4 | text, razor wire times LOOK |
 | CR-126 | Deep crops, crop seasons off | Wheat and Nether Wart at Y 47 and 48 | H4 | text |
 | WG-43, ST-342 | Islands, island structure | Number and heights | B1 | text |
 | ST-343 | Refinery | One ore a pile, by depth | B1 | text, shares LOOK |
@@ -125,7 +125,7 @@ island and driftwood modes of the last were tried on made-up logs and an old wor
 
 - **Found by reading, being fixed in part 3b; `EF-62` and `ST-342` expect the fixed state:** razor wire divides the motion itself
   (`RazorWireBlockEntity.onEntityCollision`), leaf thorns took a Steady walker for a sprinter (`LeafThorns`), the island structure lay one
-  block too low. Whether the razor wire fix covers spiders too is not known, so `PTH-31` only prints those times.
+  block too low. Whether the razor wire fix covers spiders too is not known, so `SQ-PTH-31` only prints those times.
 - **Hanging Cobweb is not in the pack:** `HeapAllowlist` drops it before it is registered. No row; the player-visible line is void.
 - The results name a stone lane as control. Smooth stone has its own speed (1.05), so `EF-58` compares with grass.
 
@@ -133,7 +133,7 @@ island and driftwood modes of the last were tried on made-up logs and an old wor
 
 - The pump and open pipe (`EF-63`), the Spout over a Depot (`GT-312`), the hopper pair (`RC-205`): a setup check or the tank tells a dead
   rig from a wrong result.
-- Spiders in roofed corridors with an iron golem without AI as target (`PTH-31`); the open corridor is the control.
+- Spiders in roofed corridors with an iron golem without AI as target (`SQ-PTH-31`); the open corridor is the control.
 - Bounds for the bot without Steady (`EF-58`, `EF-60`) are estimates; compare the pair.
 - The flat dimensions `zztest:low` and `zztest:high` (`ST-342`, `ST-343`), and DEBUG lines of the islands in `logs/debug.log`.
 - `CR-126` and `CQ-BR-111` edit a config while the game runs (lint warning `cfgedit`); both set it back.
@@ -158,9 +158,9 @@ Written against commit d96b62213. "Test" is the row of the table in [step6_3a_re
 | GT-315, GT-316 | 6, 7 | Tooth knife against armor and a shield; bow, crossbow, trident against the plain ones | I1 | text |
 | GT-317 | 8, 9, section 3 | Uses, enchantability, rarity, horse armor, End knives | I1 | text |
 | GR-54, GR-55 | 10 to 14 | Click repair, material, refusals, gamerule, deployer | I1 | text |
-| GR-56 | 17 | 64 stone counted over ten ways to take or leave them | I1 | text, **FAIL expected** |
+| GR-56 | 17 | 64 stone counted over ten ways to take or leave them | I1 | text |
 | GR-57 | 15, 16 | Enchantment, contents, experience, empty name, two items | I1 | text |
-| CEQ-09 | 19 | Air, no water bottle touched, breaks | I1 | text |
+| SQ-CEQ-09 | 19 | Air, no water bottle touched, breaks | I1 | text |
 | CQ-GR-58 | 15, 16, 18 | Name box and the key E | I2 | text, box LOOK |
 | CQ-GR-59 | 11 to 13 | Refusal message, planks, JEI page | I2 | text, message and page LOOK |
 | CQ-GT-318 | 8 | JEI tooltips of seven items | I2 | text, colors LOOK |

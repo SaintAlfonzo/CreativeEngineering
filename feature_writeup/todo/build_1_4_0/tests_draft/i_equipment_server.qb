@@ -886,7 +886,7 @@ expect gr57 has the following entity data: .*Count: 7b
 > setblock 290920 -60 31090 minecraft:air
 reject (\[zeq\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
 
-## CEQ-09 | Bottled Air: a glass bottle under water gives 150 air; beside a lava bucket it stays a glass bottle or breaks, and no water bottle is touched
+## SQ-CEQ-09 | Bottled Air: a glass bottle under water gives 150 air; beside a lava bucket it stays a glass bottle or breaks, and no water bottle is touched
 @group A
 @commands a bot under water for 9 s uses a glass bottle, then ten more with a lava bucket in the off hand; a water bottle waits in slot 9
 @pass air goes up by about 150; the first use adds a water bottle; the ten uses beside the lava bucket add none and leave the one in slot 9; 1 to 9 of 16 glass bottles break

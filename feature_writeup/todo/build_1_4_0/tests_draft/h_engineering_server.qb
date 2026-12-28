@@ -195,7 +195,7 @@ expect ef63 has the following entity data: (3\d\d|400)$
 > fill 290496 -60 31008 290511 -58 31023 minecraft:air
 reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
 
-## PTH-31 | Spiders, cave spiders and Plantain Spiders path through webs, barbed and razor wire unslowed; zombies do not plan through razor wire
+## SQ-PTH-31 | Spiders, cave spiders and Plantain Spiders path through webs, barbed and razor wire unslowed; zombies do not plan through razor wire
 @group A
 @family server/entities/mobs
 @feature blockrunner
