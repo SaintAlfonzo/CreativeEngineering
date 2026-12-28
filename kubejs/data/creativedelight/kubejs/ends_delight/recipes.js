@@ -48,6 +48,11 @@ ServerEvents.recipes(e => {
 		// Chorus crate: one unpack route for both crates (#forge:storage_blocks/chorus_fruit, endersdelight/recipes.js)
 		R.remove({ id: 'ends_delight:chorus_fruit_crate_to_chorus_fruit' }, e)
 
+		//######################### Endermite meat #########################
+		// One endermite meat, Ender's Delight's Mite Crust (mod-additions #6): End's raw and dried meat merge into it
+		// (swaps/merges_ends_delight.json), so drying one goes. The merge swaps the dried meat named below for the crust.
+		if (global.CD.on('endersdelight')) R.remove({ output: i.dried_endermite_meat }, e)
+
 		//######################### Meals #########################
 		// Heatless meal rule (farmersdelight/recipes.js "Meals"): every End's pot meal also crafts shapeless from the
 		// cooked form of each raw ingredient, with one more main ingredient than the pot. Raw shulker / dragon meat ->

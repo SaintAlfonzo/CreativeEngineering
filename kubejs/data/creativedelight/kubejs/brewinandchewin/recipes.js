@@ -39,8 +39,8 @@ ServerEvents.recipes(e => {
 		R.remove({ id: 'brewinandchewin:pizza' }, e)
 		R.shaped(i.pizza, ['cmf', 'upo', 'xtx'], { c: i.any_cheese, m: i.t_food_cooked_meat, f: i.t_food_cooked_fish, u: i.mushrooms,
 			p: PIZZA_PEPPER, o: i.onion, x: i.any_dough, t: i.tomato_sauce }, e, 'pizza_manual_only')
-		global.CD.food(e).assemble(i.any_dough, [i.tomato_sauce, i.any_dough, i.any_cheese, i.t_food_cooked_meat, i.t_food_cooked_fish,
-			i.mushrooms, PIZZA_PEPPER, i.onion], i.pizza)
+		global.CD.food(e).assemble(i.any_dough, [i.mushrooms, i.tomato_sauce, i.any_dough, i.any_cheese, i.t_food_cooked_meat,
+			i.t_food_cooked_fish, PIZZA_PEPPER, i.onion], i.pizza)   // mushroom first: creativedelight/pizza.js
 
 		// Ham and Cheese Sandwich: creativedelight/sandwiches.js
 

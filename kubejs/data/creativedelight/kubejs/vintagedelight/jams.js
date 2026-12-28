@@ -113,8 +113,8 @@ ServerEvents.recipes(e => {
 		//######################### Vinegar #########################
 		// R9 (plan_small_fixes_1116.md, replaced by owner ruling F5; ingredients #47): vinegar is 3 apple mash or
 		// 1 apple jam (Fruits Delight's Apple Jelly) + an enzyme in the pickling jar. Any mushroom (#forge:mushrooms) works
-		// as the enzyme. When the crushed-mushroom enzyme comes (dishes/pickles-and-ferments #5) it joins as a second,
-		// more efficient enzyme (more vinegar per craft) and is the only one some crafts take; the mushroom stays. Vintage's
+		// as the enzyme. Enzymes (ground mushrooms, enzymes.js; dishes/pickles-and-ferments #5) do more: 6 vinegar per craft
+		// from the same mash or jam (ruling B57), against 1 with a mushroom. Vintage's
 		// own jam routes (any jam bottle or jar) stay removed. Upstream time and organic mash kept.
 		R.remove({ id: 'vintagedelight:fermenting/vinegar_from_jam_bottles' }, e)
 		R.remove({ id: 'vintagedelight:fermenting/vinegar_from_jam' }, e)
@@ -122,6 +122,10 @@ ServerEvents.recipes(e => {
 			{ time: 2400, secondary: Item.of(i.organic_mash, 3) })
 		if (Platform.isLoaded('fruitsdelight'))
 			R.vdPickling(i.vinegar_jar, [i.apple_jelly, i.mushrooms], e, 'vinegar_from_apple_jam', { time: 2400 })
+		R.vdPickling(Item.of(i.vinegar_jar, 6), [Item.of(i.apple_mash, 3), i.enzymes], e, 'vinegar_from_apple_mash_enzymes',
+			{ time: 2400, secondary: Item.of(i.organic_mash, 3) })
+		if (Platform.isLoaded('fruitsdelight'))
+			R.vdPickling(Item.of(i.vinegar_jar, 6), [i.apple_jelly, i.enzymes], e, 'vinegar_from_apple_jam_enzymes', { time: 2400 })
 
 		//######################### Grape, cherry, salmonberry and raspberry jam #########################
 		// Salmonberry and raspberry (TODO dishes/jams #7, Vintage port -13): same pattern

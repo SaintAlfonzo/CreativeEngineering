@@ -202,7 +202,7 @@ JAVA_PLACED = {
 for _name, _n in FRUIT_TREES:
 	JAVA_PLACED[f'fruitsdelight:tree/{_name}_tree'] = dict(
 		crop=_name.capitalize() + ' (tree)', mods=[count_extra(0, 1 / _n, 1), HM_FLOOR],
-		ground='sapling soil, no water above', notes=f'1 tree per {_n} chunks; natural leaves flower and fruit')
+		ground='sapling soil, no water above', notes='natural leaves flower and fruit')
 
 # Biomes a mod injects into a dimension after the biome source is built, so /dumpbiomes lists no dimension.
 RUNTIME_BIOMES = {'quark:glimmering_weald': 'minecraft:overworld'}   # Quark UndergroundBiomeHandler
@@ -371,6 +371,12 @@ def holder_set(spec, tags, cache, all_biomes):
 
 # ── feature walking ──────────────────────────────────────────────────────────
 
+def java_feature(cid):
+	"""JAVA_PLACED entry of the mod feature a configured feature id belongs to, or None. The mods name both alike; Fruits
+	Delight's natural trees add _wild, Neapolitan has one banana plant for its three rates."""
+	return JAVA_PLACED.get({'neapolitan:banana_plant': 'neapolitan:banana_plant_common'}.get(cid, cid.removesuffix('_wild')))
+
+
 def crops_in(fid, placed, configured, kind, seen):
 	"""Crop labels reachable from a placed ('p') or configured ('c') feature id."""
 	key = (kind, fid)
@@ -385,6 +391,8 @@ def crops_in(fid, placed, configured, kind, seen):
 			return {JAVA_PLACED[fid]['crop']}
 		return set()
 	out = {COCOA if c == 'cocoa' else c for c in JAVA_CONFIGURED.get(fid, [])}
+	if fid not in configured and java_feature(fid):   # a pack placed copy (creativedelight:wild/*) of a Java feature
+		out.add(java_feature(fid)['crop'])
 	if fid in configured:
 		out |= crops_in_value(configured[fid][1], placed, configured, seen)
 	return out
@@ -608,7 +616,9 @@ def build_rows(fb, world, crop_set, area, oceans, dim_of, notes_by_feature):
 		if fid in placed:
 			src = placed[fid][0]
 			rate, where, notes = placement_info(placed[fid][1].get('placement', []))
-			ground, extra = '', ''
+			target = placed[fid][1].get('feature')
+			j = java_feature(target) if isinstance(target, str) and target not in world[3] else None
+			ground, extra = (j['ground'], j['notes']) if j else ('', '')
 		elif fid in JAVA_PLACED:
 			j = JAVA_PLACED[fid]
 			src = 'Java'

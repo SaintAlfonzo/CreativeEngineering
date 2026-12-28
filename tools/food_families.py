@@ -438,7 +438,7 @@ def classify(r):
 	if has(n, 'wrap', 'taco', 'fajita'):
 		return 'sandwich/wrap'
 	# 'barbecue stick': End's and Miner's sticks before their Skewer renames reach the dump (plan_meals_rolls_bbq.md C5)
-	if has(n, 'skewer', 'on a stick', 'barbecue stick', 'corn dog', 'meatballs') and t == 'handheld':
+	if has(n, 'skewer', 'on a stick', 'barbecue stick', 'corn dog', 'meatballs') and t in ('handheld', 'handheld/skewer'):
 		return 'skewer'
 	if has(n, 'hawberry roll'):
 		return 'candy/piece'

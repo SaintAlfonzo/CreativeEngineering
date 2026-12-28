@@ -31,11 +31,14 @@ var compatSpecies = [
 	{ log: i.log_driftwood, wood: i.wood_driftwood, strippedLog: i.log_driftwood_stripped, strippedWood: i.wood_driftwood_stripped, bark: i.upgrade_aquatic_driftwood_bark, cutLog: 'create:cutting/compat/upgrade_aquatic/driftwood_log', cutWood: 'create:cutting/compat/upgrade_aquatic/driftwood', fdLog: 'abnormals_delight:upgrade_aquatic/cutting/driftwood_log', fdWood: 'abnormals_delight:upgrade_aquatic/cutting/driftwood' },
 ]
 
+// Vinery's cherry (wood-recipes #3, B93): no mod ships a saw or cutting board recipe for it, so no ids to remove
+if (global.has(i.cherry_log)) compatSpecies.push({ log: i.cherry_log, wood: i.cherry_wood, strippedLog: i.stripped_cherry_log, strippedWood: i.stripped_cherry_wood, bark: i.cherry_bark, hollowLog: i.hollow_cherry_log, reattach: true, ownFd: true })
+
 var all = species.concat(compatSpecies)
 
 // ── Removing existing create log/wood cutting, replace with addition of bark ──
-R.bulk('remove', all.map(s => [{ id: s.cutLog }, e]))
-R.bulk('remove', all.map(s => [{ id: s.cutWood }, e]))
+R.bulk('remove', all.filter(s => s.cutLog).map(s => [{ id: s.cutLog }, e]))
+R.bulk('remove', all.filter(s => s.cutWood).map(s => [{ id: s.cutWood }, e]))
 
 R.bulk('createSaw', all.map(s => [
 	[s.strippedLog, Item.of(s.bark).withChance(0.5)], s.log, e
@@ -63,6 +66,13 @@ R.bulk('fdCutting', fdSpecies.map(s => [s.wood, R.AXE, [s.strippedWood, Item.of(
 // Twisted: no mod ships a cutting-board recipe for its log or wood, so there is nothing to remove; these add the only ones
 R.fdCutting(i.log_twisted, R.AXE, [i.log_twisted_stripped, Item.of(i.bark_twisted).withChance(0.50)], e)
 R.fdCutting(i.wood_twisted, R.AXE, [i.wood_twisted_stripped, Item.of(i.bark_twisted).withChance(0.75)], e)
+
+// Cherry: the same, with its hollow log
+compatSpecies.filter(s => s.ownFd).forEach(s => {
+	R.fdCutting(s.log, R.AXE, [s.strippedLog, Item.of(s.bark).withChance(0.50)], e)
+	R.fdCutting(s.wood, R.AXE, [s.strippedWood, Item.of(s.bark).withChance(0.75)], e)
+	R.fdCutting(s.hollowLog, R.AXE, s.bark, e)
+})
 
 // Quark trio + driftwood: quarkdelight / abnormals_delight fdCutting removal/add
 var compatFd = compatSpecies.filter(s => s.fdLog)

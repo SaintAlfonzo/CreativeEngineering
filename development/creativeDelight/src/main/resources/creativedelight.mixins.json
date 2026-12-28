@@ -8,6 +8,8 @@
     "fruitsdelight.FruitsDelightFoodDataAnchorMixin",
     "hostiledelight.DioxideDrownMixin",
     "hostiledelight.CollapsingHurtMixin",
+    "hostiledelight.EnderCreamCookieXpMixin",
+    "hostiledelight.EnderCreamXpMixin",
     "mysteriousmountainlib.MmlibFoodPropertiesMixin",
     "upgradeaquatic.MulberryJamMasonJarMixin",
     "fruitsdelight.FruitsDelightLeafCheckMixin",

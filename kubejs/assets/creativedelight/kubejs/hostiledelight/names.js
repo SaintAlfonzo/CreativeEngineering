@@ -11,4 +11,7 @@ ClientEvents.lang('en_us', e => {
 	e.renameItem(i.suspiciousbaconandaggs, 'Green Eggs and Ham')
 	e.renameItem(i.magmabrownie, 'Magma Gummy')
 	e.renameItem(i.slimebrownie, 'Slime Gummy')
+	// largecontent/mod-additions #6
+	e.renameItem(i.magicalbutter, 'Ender Cream')
+	e.renameItem(i.magicbuttercookie, 'Ender Cream Cookie')
 })

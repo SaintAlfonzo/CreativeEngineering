@@ -34,6 +34,9 @@ StartupEvents.registry('item', e => {
 	reg.item(e, global.item.pickled_sea_pickle).displayName('Pickled Sea Pickle').food(f => {
 		f.hunger(4).saturation(0.3).fastToEat(true)
 	})
+	// Enzymes (dishes/pickles-and-ferments #5): ground mushrooms, the better starter for vinegar (recipes: enzymes.js and
+	// jams.js in data/creativedelight/kubejs/vintagedelight/). Not food.
+	reg.item(e, global.item.enzymes).displayName('Enzymes').texture('creativedelight:item/enzymes')
 })
 
 // One salt (TODO food/seasoning #6): Vintage's pink salt dust is the pack's salt, so The Salt's salt merges into it;

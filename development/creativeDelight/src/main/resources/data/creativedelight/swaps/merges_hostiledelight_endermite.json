@@ -1,0 +1,16 @@
+{
+  "_comment": "Item merge list (swap lists 'merges', SwapLists.java; feature_writeup/item_merges.md 6): Hostile Delight's raw and cooked endermite are purged onto Ender's Delight's Mite Crust, the only endermite meat, and its Crawling Cookie onto Ender's Uncanny Cookie, which has the same recipe after that (largecontent/mod-additions #6, hostile-delight #1). Both items stay registered; recipes, tags and every stack in the world follow the survivor. Their own cooking recipes and the endermite's meat drop are removed in kubejs/data/creativedelight/kubejs/hostiledelight/{recipes,loot}.js. Never prune.",
+  "requires": [
+    "endersdelight",
+    "hostiledelight"
+  ],
+  "merges": {
+    "endersdelight:mite_crust": [
+      "hostiledelight:rawendermite",
+      "hostiledelight:cookendermite"
+    ],
+    "endersdelight:uncanny_cookies": [
+      "hostiledelight:mitecookie"
+    ]
+  }
+}

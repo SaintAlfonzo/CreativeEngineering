@@ -30,7 +30,7 @@ ServerEvents.tags('item', e => {
 		// endersdelight
 		i.crawling_sandwich, i.crispy_skewer, i.ender_paella, i.endermite_stew, i.steak_fries,
 		// ends_delight
-		i.dried_endermite_meat, i.end_barbecue_stick, i.ender_bamboo_rice, i.ender_congee, i.ender_noodle, i.ender_sausage,
+		i.end_barbecue_stick, i.ender_bamboo_rice, i.ender_congee, i.ender_noodle, i.ender_sausage,
 		i.enderman_gristle_stew, i.roasted_dragon_meat, i.roasted_dragon_meat_cuts, i.roasted_dragon_steak,
 		i.roasted_shulker_meat, i.roasted_shulker_meat_slice, i.shulker_soup, i.smoked_dragon_leg,
 		i.stir_fried_shulker_meat,
@@ -41,7 +41,7 @@ ServerEvents.tags('item', e => {
 		i.stuffed_morels,
 		// hostiledelight
 		// (Rotten Pie, Green Pie and Green Eggs and Ham are not saltable: largecontent/mod-additions #48)
-		i.aurorasoup, i.carrotmite, i.cookedguardianfillet, i.cookedrottenham, i.cookendermite, i.glimmeringchowder,
+		i.aurorasoup, i.carrotmite, i.cookedguardianfillet, i.cookedrottenham, i.glimmeringchowder,
 		i.glowpasta, i.guardianburger, i.guardianross, i.guardiansandwich, i.guardiansashimi,
 		i.guardiansoup, i.guardiantartar, i.miteymeal,
 		// miners_delight

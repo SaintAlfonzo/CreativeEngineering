@@ -42,7 +42,7 @@ STALE_NAMESPACES = {'refinedstorage', 'domum_ornamentum', 'tobacconistmod', 'str
 GOLDEN_TYPES = {'golden', 'golden/enchanted'}                      # uncanned golden foods
 BOWL_TYPES = {'meal', 'meal/feast', 'soup', 'salad'}               # bowl meals, salads, feast plates
 DRINK_TYPES = {'drink', 'drink/alcohol'}
-HANDHELD_TYPES = {'handheld'}                                      # corndogs, sandwiches, burgers
+HANDHELD_TYPES = {'handheld', 'handheld/skewer'}                   # corndogs, sandwiches, burgers
 INGREDIENT_TYPES = {'ingredient'}                                  # cooking oil, jams, batter, sauces
 
 # Canned drinks and the three "meal" items that are not bowl food stay at 64.

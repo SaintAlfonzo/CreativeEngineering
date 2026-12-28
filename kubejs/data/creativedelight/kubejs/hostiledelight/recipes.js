@@ -37,6 +37,20 @@ ServerEvents.recipes(e => {
 		// or ice cubes, as every other ice food (neapolitan/recipes.js): #forge:ice_cubes holds both.
 		R.replaceInput([{ id: 'hostiledelight:enderpoprecp' }, { id: 'hostiledelight:slimepoprecp' }], i.ice, i.t_ice_cubes, e)
 
+		//######################### Endermites, Ender Cream #########################
+		// One endermite meat, Ender's Delight's Mite Crust (hostile-delight #1): the raw and cooked endermite merge into it
+		// (swaps/merges_hostiledelight_endermite.json), so cooking one goes and the merge swaps the meat in Aurora Soup,
+		// Glimmering Chowder, Mitey Meal, Ender Cream, Carrotmite and Ender Substance. The Crawling Cookie would then bake as
+		// the Uncanny Cookie does (creativedelight/baking.js) and merges into it, so its craft goes too.
+		if (global.CD.on('endersdelight')) {
+			R.remove({ output: i.cookendermite }, e)
+			R.remove({ output: i.mitecookie }, e)
+		} else {
+			F.cookieBake(i.rawendermite, i.mitecookie)
+		}
+		// Ender Substance takes the dragon's breath itself, not the Dragon Tonic brewed from it
+		R.replaceInput({ id: 'hostiledelight:esubsrecp' }, i.dragontonic, i.dragon_breath, e)
+
 		//######################### Upstream bugs ######################### B2: ppicklerecp outputs
 		// `preapredseapickle` (typo).
 		R.remove({ id: 'hostiledelight:ppicklerecp' }, e)

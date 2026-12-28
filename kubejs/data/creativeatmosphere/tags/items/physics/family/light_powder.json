@@ -12,6 +12,7 @@
   {"id": "create_confectionery:crushed_cocoa", "required": false},
   {"id": "create_deep_dark:sculk_flour", "required": false},
   {"id": "creativedelight:cornmeal", "required": false},
+  {"id": "creativedelight:enzymes", "required": false},
   {"id": "creativedelight:powdered_sugar", "required": false},
   {"id": "creativeengineering:creosote_soaked_sawdust", "required": false},
   {"id": "delightful:matcha", "required": false},

@@ -59,7 +59,6 @@ if (global.CD) global.CD.genPut('food_types', 'farmersdelight', {
   ],
   "handheld": [
    "bacon_sandwich",
-   "bbq_stick",
    "cabbage_rolls",
    "chicken_sandwich",
    "cod_roll",
@@ -71,6 +70,9 @@ if (global.CD) global.CD.genPut('food_types', 'farmersdelight', {
    "mutton_wrap",
    "salmon_roll",
    "stuffed_potato"
+  ],
+  "handheld/skewer": [
+   "bbq_stick"
   ],
   "salad": [
    "fruit_salad",

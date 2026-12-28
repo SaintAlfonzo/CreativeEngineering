@@ -46,7 +46,6 @@ if (global.CD) global.CD.genPut('food_types', 'miners_delight', {
    "bat_rolls",
    "cave_hamburger",
    "crunchy_bar",
-   "improvised_barbecue_stick",
    "insect_sandwich",
    "insect_wrap",
    "nutritional_bar",
@@ -54,6 +53,9 @@ if (global.CD) global.CD.genPut('food_types', 'miners_delight', {
    "tentacles_on_a_stick",
    "vegan_hamburger",
    "vegan_wrap"
+  ],
+  "handheld/skewer": [
+   "improvised_barbecue_stick"
   ],
   "soup": [
    "bat_soup",

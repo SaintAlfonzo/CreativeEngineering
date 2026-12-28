@@ -59,7 +59,8 @@ TYPES = OrderedDict([
 	('dairy', 'Cheese'),
 	('sweet', 'Desserts and confectionery: cake/pie slices, cookies, candy, chocolate, ice cream'),
 	('sweet/pancake', 'Pancakes eaten as items: single pancakes and pancake dishes (food_families.md dessert/pancake)'),
-	('handheld', 'Sandwiches, burgers, wraps, rolls, skewers, stuffed vegetables, pizza/quiche slices'),
+	('handheld', 'Sandwiches, burgers, wraps, rolls, stuffed vegetables, pizza/quiche slices'),
+	('handheld/skewer', 'Cooked skewers and barbecue sticks (corn dogs stay in handheld)'),
 	('salad', 'Salads'),
 	('soup', 'Soups, stews and broths'),
 	('meal', 'Plated meal (bowl or plate)'),
@@ -181,6 +182,7 @@ R_DRINK = re.compile(r'((^|_)(juice|tea|latte|coffee|milkshake|smoothie|cider|le
 R_SWEET = re.compile(r'(cake_slice|gateau_slice|pie_slice|cheesecake|cookie|cookies|candy|candies|chocolate|fudge|marshmallow|'
 					 r'marshmellow|ice_cream|popsicle|gummy|custard|pudding|gelatine|bonbon|eclair|glazed_berries|caramel|'
 					 r'(caramel|chocolate|honey|sweet)_roll$|waffle|beignet|gingerbread|smore|honeyed_apple|candy_cane|glazed_walnut|glowgurt)')
+R_SKEWER = re.compile(r'(skewer|barbecue_stick)')
 R_HANDHELD = re.compile(r'(sandwich|burger|wrap$|_roll$|_rolls$|skewer|barbecue_stick|kebab|dumplings|stuffed_potato|'
 						r'stuffed_bell_pepper|pizza_slice|quiche_slice|bruschetta|chunkwich|rangoon|meatballs|tempura|'
 						r'chunk_nugget)')
@@ -356,6 +358,8 @@ def classify(f, cooked_from, cut_from, feast_servings):
 		return 'sweet/pancake'
 	if R_SWEET.search(p):
 		return 'sweet'
+	if R_SKEWER.search(p):
+		return 'handheld/skewer'
 	if R_HANDHELD.search(p) and f.get('remainder') not in BOWLS:
 		return 'handheld'
 	if R_EGG.search(p) and 'and_egg' not in p:

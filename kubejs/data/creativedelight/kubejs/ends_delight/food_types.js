@@ -13,7 +13,6 @@ if (global.CD) global.CD.genPut('food_types', 'ends_delight', {
    "dragon_leg",
    "enderman_gristle",
    "raw_dragon_meat",
-   "raw_ender_mite_meat",
    "raw_ender_sausage",
    "shulker_meat"
   ],
@@ -22,7 +21,6 @@ if (global.CD) global.CD.genPut('food_types', 'ends_delight', {
    "shulker_meat_slice"
   ],
   "cooked/meat": [
-   "dried_endermite_meat",
    "ender_sausage",
    "roasted_dragon_meat",
    "roasted_shulker_meat",
@@ -42,8 +40,10 @@ if (global.CD) global.CD.genPut('food_types', 'ends_delight', {
    "chorus_fruit_popsicle"
   ],
   "handheld": [
-   "end_barbecue_stick",
    "stuffed_rice_cake"
+  ],
+  "handheld/skewer": [
+   "end_barbecue_stick"
   ],
   "salad": [
    "assorted_salad",

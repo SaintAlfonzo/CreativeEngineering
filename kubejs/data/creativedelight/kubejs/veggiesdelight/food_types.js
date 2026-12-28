@@ -45,12 +45,14 @@ if (global.CD) global.CD.genPut('food_types', 'veggiesdelight', {
    "chicken_fajitas_wrap",
    "garlic_stuffed_mushrooms",
    "stuffed_zucchini_boat",
-   "turnip_mutton_skewer",
    "vegan_pizza_slice",
    "vegetables_wrap",
    "vegetarian_burger",
    "zucchini_quiche_slice",
    "zucchini_sandwich"
+  ],
+  "handheld/skewer": [
+   "turnip_mutton_skewer"
   ],
   "salad": [
    "broccoli_salad",

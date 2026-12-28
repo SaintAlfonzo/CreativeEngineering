@@ -12,6 +12,4 @@ JEIEvents.information(e => {
 	e.addItem(i.dragon_tooth, [Text.of('Dropped by the Ender Dragon (1 or 2). Killed with a knife or a machete: 1 more.')])
 	e.addItem(i.shulker_meat, [Text.of('Dropped when Shulker is killed with a knife or machete.')])
 	e.addItem(i.enderman_gristle, [Text.of('Dropped when Enderman is killed with a knife or machete.')])
-	e.addItem(i.raw_ender_mite_meat, [Text.of('Dropped when Endermite is killed with a knife or machete.')])
-	e.addItem(i.dried_endermite_meat, [Text.of('Dropped when burning Endermite is killed with a knife or machete.')])
 })

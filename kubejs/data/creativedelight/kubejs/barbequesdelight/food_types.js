@@ -6,6 +6,10 @@
 if (global.CD) global.CD.genPut('food_types', 'barbequesdelight', {
  "types": {
   "handheld": [
+   "kebab_sandwich",
+   "kebab_wrap"
+  ],
+  "handheld/skewer": [
    "grilled_beef_skewer",
    "grilled_chicken_skewer",
    "grilled_cod_skewer",
@@ -15,9 +19,7 @@ if (global.CD) global.CD.genPut('food_types', 'barbequesdelight', {
    "grilled_potato_skewer",
    "grilled_rabbit_skewer",
    "grilled_salmon_skewer",
-   "grilled_vegetable_skewer",
-   "kebab_sandwich",
-   "kebab_wrap"
+   "grilled_vegetable_skewer"
   ],
   "meal": [
    "bibimbap"

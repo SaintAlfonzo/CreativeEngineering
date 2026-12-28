@@ -14,6 +14,4 @@ ItemEvents.tooltip(e => {
 	e.add(i.dragon_tooth, tipLine('Ender Dragon drop; more when killed with a knife or machete', 'text'))
 	e.add(i.shulker_meat, tipLine('Dropped when Shulker is killed with a knife or machete', 'text'))
 	e.add(i.enderman_gristle, tipLine('Dropped when Enderman is killed with a knife or machete', 'text'))
-	e.add(i.raw_ender_mite_meat, tipLine('Dropped when Endermite is killed with a knife or machete', 'text'))
-	e.add(i.dried_endermite_meat, tipLine('Dropped when burning Endermite is killed with a knife or machete', 'text'))
 })

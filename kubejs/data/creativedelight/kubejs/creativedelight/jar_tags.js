@@ -20,7 +20,7 @@ ServerEvents.tags('item', e => {
 			i.enchanted_golden_cookie, i.uncanny_cookies, i.mana_cookie, i.gingerbread_man,
 			// the rest of the cookie family (food_families.md `cookie`, baking audit)
 			i.oatmeal_cookie, i.bat_cookie, i.chorus_cookie, i.blazecookie, i.guardiancookie,
-			i.magicbuttercookie, i.magmacookie, i.mitecookie, i.pearlcookie,
+			i.magicbuttercookie, i.magmacookie, i.pearlcookie,
 		],
 		// honeyed, caramel and chocolate apples
 		candied_apples: [

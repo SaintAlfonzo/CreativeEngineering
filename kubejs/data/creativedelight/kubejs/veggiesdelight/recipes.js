@@ -102,7 +102,7 @@ ServerEvents.recipes(e => {
 		R.remove({ id: 'veggiesdelight:vegan_pizza' }, e)
 		R.shaped(fd.dish_vegan_pizza, ['abc', 'xOx'], { a: i.any_bell_pepper, b: i.vegetables, c: i.onion, x: i.any_dough, O: fd.sauce_tomato },
 			e, 'vegan_pizza_manual_only')
-		F.assemble(i.any_dough, [fd.sauce_tomato, i.any_dough, i.any_bell_pepper, i.vegetables, i.onion], fd.dish_vegan_pizza)
+		F.assemble(i.any_dough, [i.any_bell_pepper, fd.sauce_tomato, i.any_dough, i.vegetables, i.onion], fd.dish_vegan_pizza)   // pepper first: creativedelight/pizza.js
 
 		//######################### Stuffed zucchini #########################
 		// Stuffed family rule (food_families.md `stuffed`; creativedelight/members #30 R6): both VD stuffed zucchinis are one

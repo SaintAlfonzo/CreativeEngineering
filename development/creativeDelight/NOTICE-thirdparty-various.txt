@@ -28,6 +28,10 @@ block/blubber_slime*.png, fluid/whale_oil_*.png) are recolors of:
 Only colors (no pixels) are taken from Biomes O' Plenty's white sand (blubber) and Botania's sunny quartz pillar
 (whale oil).
 
+The Enzymes texture (assets/creativedelight/textures/item/enzymes.png) is a recolor of the pack's powdered sugar, whose shape
+is the Cocoa Powder of Create Confectionery by Furti_Two (as above). Its colors are taken from vanilla's brown mushroom and
+mushroom stem (Mojang Studios).
+
 MIT License (Rustic Delight: Copyright (c) 2025 PhantomWing; Hearth and Harvest: Copyright (c) AlabasterLeking;
 Create Confectionery: Copyright (c) Furti_Two)
 

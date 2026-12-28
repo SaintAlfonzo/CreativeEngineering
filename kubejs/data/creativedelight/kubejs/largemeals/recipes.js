@@ -81,7 +81,7 @@ ServerEvents.recipes(e => {
 		//######################### Sequenced assemblies on a bowl (one per feast) #########################
 		F.assemble(i.bowl, [i.cooked_rice, i.cooked_chicken, i.cooked_chicken, i.cooked_eggs, i.carrot, i.cabbage], i.omurice_block)
 		F.assemble(i.bowl, [i.pie_crust, i.brown_mushroom_colony, i.cooked_chicken, i.cooked_chicken, i.carrot, i.cabbage], i.mushroom_pot_pie_block)
-		F.assemble(i.bowl, [i.cooked_rice, i.cooked_rice, i.cooked_rice, i.cooked_mutton_rack, i.carrot, i.carrot, i.t_baked_potatoes, i.t_baked_potatoes],
+		F.assemble(i.bowl, [i.cooked_mutton_rack, i.cooked_rice, i.cooked_rice, i.cooked_rice, i.carrot, i.carrot, i.t_baked_potatoes, i.t_baked_potatoes],
 			i.roasted_mutton_rack_block)
 	})
 })

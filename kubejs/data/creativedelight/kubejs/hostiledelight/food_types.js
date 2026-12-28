@@ -9,15 +9,13 @@ if (global.CD) global.CD.genPut('food_types', 'hostiledelight', {
    "preparedseapickle"
   ],
   "raw/meat": [
-   "ghasttentacle",
-   "rawendermite"
+   "ghasttentacle"
   ],
   "raw/fish/sliced": [
    "guardianfillet",
    "guardianpatty"
   ],
   "cooked/meat": [
-   "cookendermite",
    "grilledghast"
   ],
   "cooked/fish/sliced": [
@@ -40,18 +38,19 @@ if (global.CD) global.CD.genPut('food_types', 'hostiledelight', {
    "magmabrownie",
    "magmacookie",
    "magmajelly",
-   "mitecookie",
    "pearlcookie",
    "popsiclime",
    "slimebrownie"
   ],
   "handheld": [
-   "caveskewer",
    "ghastroll",
    "guardianburger",
    "guardianroll",
    "guardiansandwich",
    "turtleeggsandwich"
+  ],
+  "handheld/skewer": [
+   "caveskewer"
   ],
   "salad": [
    "candiedsalad"

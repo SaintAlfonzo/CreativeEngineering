@@ -24,6 +24,7 @@ if (global.CD) global.CD.genPut('food_types', 'creativeengineering', {
   "sweet": [],
   "sweet/pancake": [],
   "handheld": [],
+  "handheld/skewer": [],
   "salad": [],
   "soup": [],
   "meal": [],

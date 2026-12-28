@@ -186,6 +186,8 @@ global.CD.food = function (e) {
 		// Wheat flour or cornmeal (baking/baked-goods #2). The sequenced assembly on paper takes the oven's ingredients,
 		// the milk as 250 mB of any milk, and gives 6 (owner; was the oven's 4).
 		// second: a second fruit in place of the second of the two (orange cranberry, lemon poppy)
+		// The assembly deploys the fruit first: Create runs the first assembly that fits the paper and the first step, so with
+		// flour first only one muffin could be made (cooking-recipes #2, tools/assembly_clash.py)
 		muffinBake(fruit, output, second) {
 			var s = suffix(output, '')
 			R.remove({ type: 'farmersdelight:cooking', output: output, not: OURS }, e)
@@ -193,7 +195,7 @@ global.CD.food = function (e) {
 			R.ceBaking(fruits.concat([i.t_flour_or_cornmeal, i.t_milk_bottle, i.eggs, i.any_sweetener]), Item.of(output, V.muffinsOven), e, s, ware.muffin)
 			var fl = global.fluid
 			if (fl && fl.t_milk)
-				F.assemble(i.paper, [i.t_flour_or_cornmeal, i.eggs, SWEET, fruit, second || fruit, { fill: R.createFluidTag(fl.t_milk, 250) }],
+				F.assemble(i.paper, [fruit, i.t_flour_or_cornmeal, i.eggs, SWEET, second || fruit, { fill: R.createFluidTag(fl.t_milk, 250) }],
 					Item.of(output, V.muffinsPaper))
 		},
 		// Brownie tray (dessert/brownie, baking/baked-goods #18): every other recipe of the tray goes; slices -> tray
@@ -230,6 +232,7 @@ global.CD.food = function (e) {
 		//######################### Hand food #########################
 		// tail: goes in the id, for a food with a second assembly
 		assemble(base, steps, output, loops, tail) {
+			// The first step must tell the foods on one base apart (tools/assembly_clash.py): Create never looks past it
 			if (!Platform.isLoaded('create')) return
 			var key = incKey(output)
 			var inc = R.incomplete(key)

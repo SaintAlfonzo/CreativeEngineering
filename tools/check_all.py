@@ -207,6 +207,13 @@ LINTS = {
 						  ['tools/recipe_clash.py', 'kubejs/exported/recipes/', 'kubejs/exported/food/recipes.json',
 						   'kubejs/exported/tags/item_tags.json', 'kubejs/data/creativedelight/kubejs/creativedelight/baking.js'],
 						  1, False),
+	# no two sequenced assemblies share a start item and a first step (B113, cooking-recipes #2); runs every script headless
+	'assembly_clash': (['python3', 'tools/assembly_clash.py'],
+					   ['tools/assembly_clash.py', 'tools/assembly_test/', 'kubejs/server_scripts/', 'kubejs/startup_scripts/', 'mods/',
+						'kubejs/exported/food/recipes.json', 'kubejs/exported/tags/']
+					   + sorted({str(p.relative_to(ROOT)) for g in ('kubejs/data/*/kubejs', 'kubejs/data/*/tags', 'development/*/src/main/resources/kubejs_startup',
+																 'development/*/src/main/resources/data/*/tags')
+								 for p in ROOT.glob(g)}), 9, False),
 	# R50 (item-physics #26): every dumped item reached by a physics rule or on the exclude list; fails in dev
 	'item_physics_unruled': (['python3', 'tools/item_physics_audit.py', '--lint'],
 							 ['kubejs/exported/items_by_mod/', 'kubejs/exported/tags/', 'kubejs/exported/physics/',
