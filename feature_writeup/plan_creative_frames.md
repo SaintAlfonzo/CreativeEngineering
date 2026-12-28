@@ -1,7 +1,7 @@
 # Creative Frames plan (2026-12-27)
 
 **Type:** plan ([layout.md](todo/layout.md) type b). The mod that merges FramedBlocks and Create copycats. Open decisions:
-[plan_creative_frames_decisions.md](plan_creative_frames_decisions.md) (none open; D13 to D27 are CF64 to CF78). Block lists (step 2):
+[plan_creative_frames_decisions.md](plan_creative_frames_decisions.md) (none open; D13 to D27 are CF64 to CF78, later rulings run to CF90). Block lists (step 2):
 [creative_frames_blocks.csv](creative_frames_blocks.csv) and
 [creative_frames_special_blocks.csv](creative_frames_special_blocks.csv). Older block map (jar facts only):
 [copycat_framed_map.md](investigations_1.4.0/copycat_framed_map.md). Sheets:
@@ -267,6 +267,10 @@ one before. They finish before steps 7 (JEI order), 9 (runs) and 10 (hand-over) 
 | 6f | Shared rules: `decor-and-framed-blocks #21` | agent | no | not run | owner's go; 6b |
 | 6g | Waterlogged doors, buttons, gates: `decor-and-framed-blocks #24` | agent | no | not run | owner's go |
 | 6h | Tooltips, loading tips, enchanting power line: `decor-and-framed-blocks #25` | agent | no | not run | owner's go; 6a to 6g |
+| 6i | Two separate layers: `decor-and-framed-blocks #26` | agent | no | not run | owner's go |
+| 6j | Framed Key messages: `decor-and-framed-blocks #27` | agent | no | not run | owner's go |
+| 6k | Item data stripped in schematics: `decor-and-framed-blocks #28` | agent | no | not run | owner's go |
+| 6l | Door look switch: `decor-and-framed-blocks #29` | agent | no | not run | owner's go |
 
 Trapdoor in a panel (CF11, CF32): row `decor-and-framed-blocks #17`, tested in 5b; code only for trapdoors the panel refuses.
 
@@ -417,6 +421,10 @@ Counts are from the tag dump. SecurityCraft's glass saves its owner, so it stays
 - **Check first:** a fluid without a block of its own (Create's teas and potions) may crash the framed code, which sets a level on that block. Both kinds must refuse it.
 - Test: each shape with water, lava, a modded fluid, glass, ice, leaves and a window; break, reload, stack, move on a contraption, print.
 
+**Which shapes take a fluid (CF84, CF87; narrows CF59).** None in slopes and other slanted shapes, torches, chests, secret storage, rails, cogwheels, shafts, fluid pipes, ladders,
+fences, gates, bars, panes, flower pot, sign, lever, target, bouncy cube or redstone block. Item frames, the collapsible block, lattices, walls, posts, box, catwalk, headstocks,
+the one-way window, the ghost block and the other right-angle shapes take one, as do plates, buttons and doors.
+
 ### 6c Mod name (CF61)
 
 - Today the name follows the id: "Framed Blocks", "Create: Copycats+", "Create", "Dramatic Doors", "Railways" or "Creative Frames".
@@ -432,8 +440,8 @@ Counts are from the tag dump. SecurityCraft's glass saves its owner, so it stays
 - Water or lava inside makes the block, or only that part of a block with parts, walk-through. Its outline stays, so a bucket still takes the fluid out and the block can be broken.
 - Whoever is inside swims, stops burning and drowns as in water, or burns as in lava. This needs the entity's fluid check to see the drawn shape of the part; the block must not
   report a real fluid to the world, else it flows out to its neighbors.
-- Off while filled: plates, buttons, lever, bouncy cube, redstone block, target, doors, trapdoors and gates by hand or signal. A pressed or powered block is released first.
-- Agent defaults, unconfirmed: a framed chest, storage or item frame still opens, so nothing is locked in; rails keep working; the fluid never spreads, sets nothing around it on
+- Off while filled: plates and buttons (CF85). A pressed or powered one is released first. Doors, and trapdoors like them (agent default, unconfirmed), still open and close by hand or signal and have no collision (CF85).
+- Agent defaults, unconfirmed: a filled item frame still opens; the fluid never spreads, sets nothing around it on fire and cannot be pumped; a block with one part of water keeps its other parts solid; plants and torches on a filled block fall off as from any block without a full side. Chests and rails take no fluid (CF84).
   fire and cannot be pumped; a block with one part of water keeps its other parts solid; plants, torches and rails on a filled block fall off as from any block without a full side.
 - Loss risk: a torch or rail on the block drops as an item, never vanishes.
 - Test: each shape with parts, half water and half stone; a player, a mob, an item and a boat in water and in lava; a door filled while open; a plate filled while pressed.
@@ -485,6 +493,15 @@ and the see-through side of the One-Way Window; the cogwheel's wooden rim.
   blocks inside, one block pays for all parts, click again to turn, joined texture switch, enchanting power by size, waterlogging.
 - The look-at tooltip shows the enchanting power of a block that has any. No mod in the pack does this today; which blocks give power is audited in [enchant_power.md](enchant_power.md).
   Agent default, unconfirmed: it shows on every such block, bookshelves included, not only on framed ones.
+
+### 6i to 6l (CF81 to CF83, CF86)
+
+- **Layers (CF81):** Horizontal Layer becomes a block of its own, on wall faces, up to a full block; the Layer keeps floor and ceiling. Neither adds to the other, each drops
+  itself. Wall layers already placed must become the new block with their inner block and layer count kept (loss risk).
+- **Key messages (CF82):** "This block's shape is locked", "This block's shape is unlocked", "This block doesn't change shape with its neighbors".
+- **Schematics (CF83):** a framed item frame saves its item without data and the Schematicannon asks for the plain item. Sign click actions stay.
+- **Door look (CF86):** a filled metal or short door switches between the framed and the copycat look, both halves together, saved per door. Needs the second model, as 6e does.
+  Sketch of the two looks (approximate): [filled metal doors](renders/creative_frames/filled_metal_doors.png).
 
 ## Execution prompt (steps 3 to 5)
 
