@@ -1,0 +1,470 @@
+old id,kind,new id,block state properties that must carry over,block entity and what it holds,group,ruling
+create_dd:smoked_button,block+item,minecraft:oak_button,"face, facing, powered",no,D&D wood (own blocks),B92
+create_dd:smoked_door,block+item,minecraft:oak_door,"facing, open, hinge, powered, half (visible is dropped, oak has no such property)","yes: create_dd:sliding_door, holds nothing; not needed by oak",D&D wood (own blocks),B92
+create_dd:smoked_fence,block+item,minecraft:oak_fence,"north, east, south, west, waterlogged",no,D&D wood (own blocks),B92
+create_dd:smoked_fence_gate,block+item,minecraft:oak_fence_gate,"facing, open, powered, in_wall",no,D&D wood (own blocks),B92
+create_dd:smoked_log,block+item,minecraft:oak_log,axis,no,D&D wood (own blocks),B92
+create_dd:smoked_wood,block+item,minecraft:oak_wood,axis,no,D&D wood (own blocks),B92
+create_dd:smoked_planks,block+item,minecraft:oak_planks,,no,D&D wood (own blocks),B92
+create_dd:smoked_pressure_plate,block+item,minecraft:oak_pressure_plate,powered,no,D&D wood (own blocks),B92
+create_dd:smoked_slab,block+item,minecraft:oak_slab,"type, waterlogged",no,D&D wood (own blocks),B92
+create_dd:smoked_stairs,block+item,minecraft:oak_stairs,"facing, half, shape, waterlogged",no,D&D wood (own blocks),B92
+create_dd:smoked_trapdoor,block+item,minecraft:oak_trapdoor,"facing, open, half, powered, waterlogged",no,D&D wood (own blocks),B92
+create_dd:stripped_smoked_log,block+item,minecraft:stripped_oak_log,axis,no,D&D wood (own blocks),B92
+create_dd:stripped_smoked_wood,block+item,minecraft:stripped_oak_wood,axis,no,D&D wood (own blocks),B92
+create_dd:rubber_button,block+item,minecraft:oak_button,"face, facing, powered",no,D&D wood (own blocks),B92
+create_dd:rubber_door,block+item,minecraft:oak_door,"facing, open, hinge, powered, half",no,D&D wood (own blocks),B92
+create_dd:rubber_fence,block+item,minecraft:oak_fence,"north, east, south, west, waterlogged",no,D&D wood (own blocks),B92
+create_dd:rubber_fence_gate,block+item,minecraft:oak_fence_gate,"facing, open, powered, in_wall",no,D&D wood (own blocks),B92
+create_dd:rubber_log,block+item,minecraft:oak_log,axis,no,D&D wood (own blocks),B92
+create_dd:rubber_wood,block+item,minecraft:oak_wood,axis,no,D&D wood (own blocks),B92
+create_dd:rubber_planks,block+item,minecraft:oak_planks,,no,D&D wood (own blocks),B92
+create_dd:rubber_pressure_plate,block+item,minecraft:oak_pressure_plate,powered,no,D&D wood (own blocks),B92
+create_dd:rubber_slab,block+item,minecraft:oak_slab,"type, waterlogged",no,D&D wood (own blocks),B92
+create_dd:rubber_stairs,block+item,minecraft:oak_stairs,"facing, half, shape, waterlogged",no,D&D wood (own blocks),B92
+create_dd:rubber_trapdoor,block+item,minecraft:oak_trapdoor,"facing, open, half, powered, waterlogged",no,D&D wood (own blocks),B92
+create_dd:stripped_rubber_log,block+item,minecraft:stripped_oak_log,axis,no,D&D wood (own blocks),B92
+create_dd:stripped_rubber_wood,block+item,minecraft:stripped_oak_wood,axis,no,D&D wood (own blocks),B92
+create_dd:spirit_button,block+item,minecraft:oak_button,"face, facing, powered",no,D&D wood (own blocks),B92
+create_dd:spirit_door,block+item,minecraft:oak_door,"facing, open, hinge, powered, half (visible is dropped, oak has no such property)","yes: create_dd:sliding_door, holds nothing; not needed by oak",D&D wood (own blocks),B92
+create_dd:spirit_fence,block+item,minecraft:oak_fence,"north, east, south, west, waterlogged",no,D&D wood (own blocks),B92
+create_dd:spirit_fence_gate,block+item,minecraft:oak_fence_gate,"facing, open, powered, in_wall",no,D&D wood (own blocks),B92
+create_dd:spirit_log,block+item,minecraft:oak_log,axis,no,D&D wood (own blocks),B92
+create_dd:spirit_wood,block+item,minecraft:oak_wood,axis,no,D&D wood (own blocks),B92
+create_dd:spirit_planks,block+item,minecraft:oak_planks,,no,D&D wood (own blocks),B92
+create_dd:spirit_pressure_plate,block+item,minecraft:oak_pressure_plate,powered,no,D&D wood (own blocks),B92
+create_dd:spirit_slab,block+item,minecraft:oak_slab,"type, waterlogged",no,D&D wood (own blocks),B92
+create_dd:spirit_stairs,block+item,minecraft:oak_stairs,"facing, half, shape, waterlogged",no,D&D wood (own blocks),B92
+create_dd:spirit_trapdoor,block+item,minecraft:oak_trapdoor,"facing, open, half, powered, waterlogged",no,D&D wood (own blocks),B92
+create_dd:stripped_spirit_log,block+item,minecraft:stripped_oak_log,axis,no,D&D wood (own blocks),B92
+create_dd:stripped_spirit_wood,block+item,minecraft:stripped_oak_wood,axis,no,D&D wood (own blocks),B92
+railways:track_create_dd_smoked,block+item,railways:track_oak,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways D&D tracks,B92
+railways:track_create_dd_smoked_wide,block+item,railways:track_oak_wide,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways D&D tracks,B92
+railways:track_create_dd_smoked_narrow,block+item,railways:track_oak_narrow,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways D&D tracks,B92
+railways:track_incomplete_create_dd_smoked,item,railways:track_incomplete_oak,,no,Railways D&D tracks,B92
+railways:track_incomplete_create_dd_smoked_wide,item,railways:track_incomplete_oak_wide,,no,Railways D&D tracks,B92
+railways:track_incomplete_create_dd_smoked_narrow,item,railways:track_incomplete_oak_narrow,,no,Railways D&D tracks,B92
+railways:track_create_dd_rubber,block+item,railways:track_oak,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways D&D tracks,B92
+railways:track_create_dd_rubber_wide,block+item,railways:track_oak_wide,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways D&D tracks,B92
+railways:track_create_dd_rubber_narrow,block+item,railways:track_oak_narrow,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways D&D tracks,B92
+railways:track_incomplete_create_dd_rubber,item,railways:track_incomplete_oak,,no,Railways D&D tracks,B92
+railways:track_incomplete_create_dd_rubber_wide,item,railways:track_incomplete_oak_wide,,no,Railways D&D tracks,B92
+railways:track_incomplete_create_dd_rubber_narrow,item,railways:track_incomplete_oak_narrow,,no,Railways D&D tracks,B92
+railways:track_create_dd_spirit,block+item,railways:track_oak,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways D&D tracks,B92
+railways:track_create_dd_spirit_wide,block+item,railways:track_oak_wide,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways D&D tracks,B92
+railways:track_create_dd_spirit_narrow,block+item,railways:track_oak_narrow,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways D&D tracks,B92
+railways:track_incomplete_create_dd_spirit,item,railways:track_incomplete_oak,,no,Railways D&D tracks,B92
+railways:track_incomplete_create_dd_spirit_wide,item,railways:track_incomplete_oak_wide,,no,Railways D&D tracks,B92
+railways:track_incomplete_create_dd_spirit_narrow,item,railways:track_incomplete_oak_narrow,,no,Railways D&D tracks,B92
+supplementaries:create_dd/hanging_sign_smoked,block+item,supplementaries:hanging_sign_oak,"attachment, axis, waterlogged","yes: supplementaries:hanging_sign, text and 1 item; same type on oak","Signs, shelves, bark of D&D wood",B92
+supplementaries:create_dd/sign_post_smoked,item,supplementaries:sign_post_oak,,"no (a placed post is supplementaries:sign_post; it stores the wood name, unknown name -> oak, text kept)","Signs, shelves, bark of D&D wood",B92
+suppsquared:create_dd/item_shelf_smoked,block+item,supplementaries:item_shelf,"facing, waterlogged","yes: supplementaries:item_shelf, 1 item; same type on oak","Signs, shelves, bark of D&D wood",B92
+immersive_weathering:create_dd/smoked_bark,item,immersive_weathering:oak_bark,,no,"Signs, shelves, bark of D&D wood",B92
+supplementaries:create_dd/hanging_sign_rubber,block+item,supplementaries:hanging_sign_oak,"attachment, axis, waterlogged","yes: supplementaries:hanging_sign, text and 1 item; same type on oak","Signs, shelves, bark of D&D wood",B92
+supplementaries:create_dd/sign_post_rubber,item,supplementaries:sign_post_oak,,"no (a placed post is supplementaries:sign_post; it stores the wood name, unknown name -> oak, text kept)","Signs, shelves, bark of D&D wood",B92
+suppsquared:create_dd/item_shelf_rubber,block+item,supplementaries:item_shelf,"facing, waterlogged","yes: supplementaries:item_shelf, 1 item; same type on oak","Signs, shelves, bark of D&D wood",B92
+immersive_weathering:create_dd/rubber_bark,item,immersive_weathering:oak_bark,,no,"Signs, shelves, bark of D&D wood",B92
+supplementaries:create_dd/hanging_sign_spirit,block+item,supplementaries:hanging_sign_oak,"attachment, axis, waterlogged","yes: supplementaries:hanging_sign, text and 1 item; same type on oak","Signs, shelves, bark of D&D wood",B92
+supplementaries:create_dd/sign_post_spirit,item,supplementaries:sign_post_oak,,"no (a placed post is supplementaries:sign_post; it stores the wood name, unknown name -> oak, text kept)","Signs, shelves, bark of D&D wood",B92
+suppsquared:create_dd/item_shelf_spirit,block+item,supplementaries:item_shelf,"facing, waterlogged","yes: supplementaries:item_shelf, 1 item; same type on oak","Signs, shelves, bark of D&D wood",B92
+immersive_weathering:create_dd/spirit_bark,item,immersive_weathering:oak_bark,,no,"Signs, shelves, bark of D&D wood",B92
+everycomp:af/create_dd/smoked_planter_box,block+item,another_furniture:oak_planter_box,"facing, type, attached","yes: another_furniture:planter_box, planted flowers; same type on oak",Every Compat smoked,B92
+everycomp:af/create_dd/smoked_shutter,block+item,another_furniture:oak_shutter,"facing, type, open, left, powered, waterlogged",no,Every Compat smoked,B92
+everycomp:af/create_dd/smoked_table,block+item,another_furniture:oak_table,"facing, leg_1, leg_2, leg_3, leg_4, update, waterlogged",no,Every Compat smoked,B92
+everycomp:af/create_dd/smoked_chair,block+item,another_furniture:oak_chair,"facing, tucked, waterlogged",no,Every Compat smoked,B92
+everycomp:af/create_dd/smoked_shelf,block+item,another_furniture:oak_shelf,"type, facing, waterlogged","yes: another_furniture:shelf, items; same type on oak",Every Compat smoked,B92
+everycomp:af/create_dd/smoked_drawer,block+item,another_furniture:oak_drawer,"facing, open","yes: another_furniture:drawer, items; same type on oak",Every Compat smoked,B92
+everycomp:af/create_dd/smoked_bench,block+item,another_furniture:oak_bench,"facing, type_1, type_2, back, waterlogged",no,Every Compat smoked,B92
+everycomp:db/create_dd/smoked_beam,block+item,decorative_blocks:oak_beam,axis,no,Every Compat smoked,B92
+everycomp:db/create_dd/smoked_palisade,block+item,decorative_blocks:oak_palisade,"north, east, west, south, waterlogged",no,Every Compat smoked,B92
+everycomp:db/create_dd/smoked_support,block+item,decorative_blocks:oak_support,"facing, waterlogged, up, horizontal_shape, vertical_shape",no,Every Compat smoked,B92
+everycomp:db/create_dd/smoked_seat,block+item,decorative_blocks:oak_seat,"facing, waterlogged, occupied, attached, post",no,Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_chair,block+item,handcrafted:oak_chair,"shape, facing, waterlogged","yes: everycomp:hc_chair, cushion item, own type -> handcrafted:chair",Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_table,block+item,handcrafted:oak_table,"table_shape, sheet_shape, waterlogged","yes: everycomp:hc_table, sheet item, own type -> handcrafted:table",Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_bench,block+item,handcrafted:oak_bench,"shape, facing, waterlogged","yes: everycomp:hc_bench, cushion item, own type -> handcrafted:wooden_bench",Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_couch,block+item,handcrafted:oak_couch,"shape, facing, waterlogged","yes: everycomp:hc_couch, cushion item, own type -> handcrafted:couch",Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_fancy_bed,block+item,handcrafted:oak_fancy_bed,"shape, facing, part, occupied","yes: everycomp:hc_fancy_bed, sheet item, own type -> handcrafted:fancy_bed",Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_dining_bench,block+item,handcrafted:oak_dining_bench,"shape, facing, waterlogged","yes: everycomp:hc_dining_bench, cushion item, own type -> handcrafted:dining_bench",Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_nightstand,block+item,handcrafted:oak_nightstand,"facing, waterlogged","yes: everycomp:hc_nightstand, one item, own type -> handcrafted:nightstand",Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_desk,block+item,handcrafted:oak_desk,"facing, waterlogged","yes: everycomp:hc_desk, one item, own type -> handcrafted:desk",Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_side_table,block+item,handcrafted:oak_side_table,"facing, waterlogged","yes: everycomp:hc_side_table, sheet item, own type -> handcrafted:side_table",Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_counter_1,block,handcrafted:oak_counter_1,"shape, facing","yes: everycomp:hc_counter_1, one item, own type -> handcrafted:counter",Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_counter_2,block,handcrafted:oak_counter_2,"shape, facing","yes: everycomp:hc_counter_1, one item, own type -> handcrafted:counter",Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_counter_3,block,handcrafted:oak_counter_3,"shape, facing","yes: everycomp:hc_counter_1, one item, own type -> handcrafted:counter",Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_cupboard_1,block,handcrafted:oak_cupboard_1,facing,"yes: everycomp:hc_cupboard_1, 27 slots, own type -> handcrafted:storage",Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_cupboard_2,block,handcrafted:oak_cupboard_2,facing,"yes: everycomp:hc_cupboard_1, 27 slots, own type -> handcrafted:storage",Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_drawer_1,block,handcrafted:oak_drawer_1,"shape, facing","yes: everycomp:hc_cupboard_1, 27 slots, own type -> handcrafted:storage",Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_drawer_2,block,handcrafted:oak_drawer_2,"shape, facing","yes: everycomp:hc_cupboard_1, 27 slots, own type -> handcrafted:storage",Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_drawer_3,block,handcrafted:oak_drawer_3,"shape, facing","yes: everycomp:hc_cupboard_1, 27 slots, own type -> handcrafted:storage",Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_drawer_4,block,handcrafted:oak_drawer_4,"shape, facing","yes: everycomp:hc_cupboard_1, 27 slots, own type -> handcrafted:storage",Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_shelf_1,block,handcrafted:oak_shelf_1,"shape, facing","yes: everycomp:hc_shelf_1, one item, own type -> handcrafted:shelf",Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_pillar_trim,block+item,handcrafted:oak_pillar_trim,"trim, facing, waterlogged",no,Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_corner_trim,block+item,handcrafted:oak_corner_trim,"trim, facing, half, waterlogged",no,Every Compat smoked,B92
+everycomp:tw/create_dd/smoked_table,block+item,twigs:oak_table,"waterlogged, update, four leg sides",no,Every Compat smoked,B92
+everycomp:ap/create_dd/smoked_railing,block+item,architects_palette:oak_railing,"north, east, west, south, waterlogged",no,Every Compat smoked,B92
+everycomp:ap/create_dd/smoked_boards,block+item,architects_palette:oak_boards,,no,Every Compat smoked,B92
+everycomp:ap/create_dd/smoked_board_slab,block+item,architects_palette:oak_board_slab,"type, waterlogged",no,Every Compat smoked,B92
+everycomp:ap/create_dd/smoked_board_wall,block+item,architects_palette:oak_board_wall,"up, north, east, south, west, waterlogged",no,Every Compat smoked,B92
+everycomp:ap/create_dd/smoked_board_stairs,block+item,architects_palette:oak_board_stairs,"facing, half, shape, waterlogged",no,Every Compat smoked,B92
+everycomp:bd/create_dd/smoked_trellis,block+item,beautify:oak_trellis,"facing, ceilling, flowers",no,Every Compat smoked,B92
+everycomp:bd/create_dd/smoked_blinds,block+item,beautify:oak_blinds,"open, facing, hidden",no,Every Compat smoked,B92
+everycomp:bd/create_dd/smoked_picture_frame,block+item,beautify:oak_picture_frame,"frame_motive, facing",no,Every Compat smoked,B92
+everycomp:c/create_dd/smoked_window,block+item,create:oak_window,,no,Every Compat smoked,B92
+everycomp:c/create_dd/smoked_window_pane,block+item,create:oak_window_pane,"north, east, south, west, waterlogged",no,Every Compat smoked,B92
+everycomp:dd/create_dd/tall_smoked_door,block+item,dramaticdoors:tall_oak_door,"third, facing, open, hinge, powered, waterlogged",no,Every Compat smoked,B92
+everycomp:dd/create_dd/short_smoked_door,block+item,dramaticdoors:short_oak_door,"facing, open, hinge, powered, waterlogged",no,Every Compat smoked,B92
+everycomp:fd/create_dd/smoked_cabinet,block+item,farmersdelight:oak_cabinet,"facing, open","yes: farmersdelight:cabinet, items; same type on oak",Every Compat smoked,B92
+everycomp:lc/create_dd/auction_stand_smoked,block+item,lightmanscurrency:auction_stand_oak,,"yes: lightmanscurrency:auction_stand, holds nothing; same type on oak",Every Compat smoked,B92
+everycomp:lc/create_dd/shelf_smoked,block+item,lightmanscurrency:shelf_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Every Compat smoked,B92
+everycomp:lc/create_dd/shelf_2x2_smoked,block+item,lightmanscurrency:shelf_2x2_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Every Compat smoked,B92
+everycomp:lc/create_dd/bookshelf_trader_smoked,block+item,lightmanscurrency:bookshelf_trader_oak,facing,"yes: lightmanscurrency:book_trader, trader id (stock and money are in world data); same type on oak",Every Compat smoked,B92
+everycomp:q/create_dd/smoked_bookshelf,block+item,minecraft:bookshelf,,no,Every Compat smoked,B92
+everycomp:q/create_dd/smoked_post,block+item,quark:oak_post,"axis, waterlogged, six chain_* sides",no,Every Compat smoked,B92
+everycomp:q/create_dd/stripped_smoked_post,block+item,quark:stripped_oak_post,"axis, waterlogged, six chain_* sides",no,Every Compat smoked,B92
+everycomp:q/create_dd/vertical_smoked_planks,block+item,quark:vertical_oak_planks,,no,Every Compat smoked,B92
+everycomp:q/create_dd/smoked_ladder,block+item,minecraft:ladder,"facing, waterlogged",no,Every Compat smoked,B92
+everycomp:q/create_dd/hollow_smoked_log,block+item,quark:hollow_oak_log,"axis, waterlogged",no,Every Compat smoked,B92
+everycomp:q/create_dd/smoked_chest,block+item,quark:oak_chest,"facing, type, waterlogged","yes: everycomp:q_chest, 27 slots, own type -> quark:variant_chest",Every Compat smoked,B92
+everycomp:q/create_dd/smoked_trapped_chest,block+item,quark:oak_trapped_chest,"facing, type, waterlogged","yes: everycomp:q_trapped_chest, 27 slots, own type -> quark:variant_trapped_chest",Every Compat smoked,B92
+everycomp:sd/create_dd/smoked_full_drawers_1,block+item,storagedrawers:oak_full_drawers_1,facing,"yes: everycomp:sd_full_drawers_1, drawer contents and upgrades, own type -> storagedrawers:standard_drawers_1",Every Compat smoked,B92
+everycomp:sd/create_dd/smoked_full_drawers_2,block+item,storagedrawers:oak_full_drawers_2,facing,"yes: everycomp:sd_full_drawers_2, drawer contents and upgrades, own type -> storagedrawers:standard_drawers_2",Every Compat smoked,B92
+everycomp:sd/create_dd/smoked_full_drawers_4,block+item,storagedrawers:oak_full_drawers_4,facing,"yes: everycomp:sd_full_drawers_4, drawer contents and upgrades, own type -> storagedrawers:standard_drawers_4",Every Compat smoked,B92
+everycomp:sd/create_dd/smoked_half_drawers_1,block+item,storagedrawers:oak_half_drawers_1,facing,"yes: everycomp:sd_half_drawers_1, drawer contents and upgrades, own type -> storagedrawers:standard_drawers_1",Every Compat smoked,B92
+everycomp:sd/create_dd/smoked_half_drawers_2,block+item,storagedrawers:oak_half_drawers_2,facing,"yes: everycomp:sd_half_drawers_2, drawer contents and upgrades, own type -> storagedrawers:standard_drawers_2",Every Compat smoked,B92
+everycomp:sd/create_dd/smoked_half_drawers_4,block+item,storagedrawers:oak_half_drawers_4,facing,"yes: everycomp:sd_half_drawers_4, drawer contents and upgrades, own type -> storagedrawers:standard_drawers_4",Every Compat smoked,B92
+everycomp:sd/create_dd/smoked_trim,block+item,storagedrawers:oak_trim,,no,Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_board,item,handcrafted:oak_board,,no,Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_counter,item,handcrafted:oak_counter,,no,Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_cupboard,item,handcrafted:oak_cupboard,,no,Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_drawer,item,handcrafted:oak_drawer,,no,Every Compat smoked,B92
+everycomp:hc/create_dd/smoked_shelf,item,handcrafted:oak_shelf,,no,Every Compat smoked,B92
+everycomp:hc/create_dd/rubber_board,item,handcrafted:oak_board,,no,Leftover boards,B92; wood_types.md choice 10
+everycomp:hc/create_dd/spirit_board,item,handcrafted:oak_board,,no,Leftover boards,B92; wood_types.md choice 10
+everycomp:hc/botania/dreamwood_board,item,handcrafted:oak_board,,no,Leftover boards,B92; wood_types.md choice 10
+everycomp:hc/botania/livingwood_board,item,handcrafted:oak_board,,no,Leftover boards,B92; wood_types.md choice 10
+everycomp:hc/myrtrees/rubberwood_board,item,handcrafted:oak_board,,no,Leftover boards,B92; wood_types.md choice 10
+everycomp:hc/quark/bamboo_board,item,handcrafted:oak_board,,no,Leftover boards,B92; wood_types.md choice 10
+everycomp:hc/upgrade_aquatic/river_board,item,handcrafted:oak_board,,no,Leftover boards,B92; wood_types.md choice 10
+everycomp:lc/architects_palette/auction_stand_twisted,block+item,lightmanscurrency:auction_stand_oak,,"yes: lightmanscurrency:auction_stand, holds nothing; same type on oak",Every Compat Lightman's leftovers,B92; wood_types.md choice 10
+everycomp:lc/vinery/auction_stand_cherry,block+item,lightmanscurrency:auction_stand_oak,,"yes: lightmanscurrency:auction_stand, holds nothing; same type on oak",Every Compat Lightman's leftovers,B92; wood_types.md choice 10
+everycomp:lc/architects_palette/shelf_twisted,block+item,lightmanscurrency:shelf_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Every Compat Lightman's leftovers,B92; wood_types.md choice 10
+everycomp:lc/vinery/shelf_cherry,block+item,lightmanscurrency:shelf_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Every Compat Lightman's leftovers,B92; wood_types.md choice 10
+everycomp:lc/architects_palette/shelf_2x2_twisted,block+item,lightmanscurrency:shelf_2x2_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Every Compat Lightman's leftovers,B92; wood_types.md choice 10
+everycomp:lc/vinery/shelf_2x2_cherry,block+item,lightmanscurrency:shelf_2x2_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Every Compat Lightman's leftovers,B92; wood_types.md choice 10
+everycomp:lc/architects_palette/bookshelf_trader_twisted,block+item,lightmanscurrency:bookshelf_trader_oak,facing,"yes: lightmanscurrency:book_trader, trader id (stock and money are in world data); same type on oak",Every Compat Lightman's leftovers,B92; wood_types.md choice 10
+everycomp:lc/vinery/bookshelf_trader_cherry,block+item,lightmanscurrency:bookshelf_trader_oak,facing,"yes: lightmanscurrency:book_trader, trader id (stock and money are in world data); same type on oak",Every Compat Lightman's leftovers,B92; wood_types.md choice 10
+supplementaries:upgrade_aquatic/hanging_sign_river,block+item,supplementaries:hanging_sign_oak,"attachment, axis, waterlogged","yes: supplementaries:hanging_sign, text and 1 item; same type on oak",River leftovers,B92
+supplementaries:upgrade_aquatic/sign_post_river,item,supplementaries:sign_post_oak,,"no (a placed post is supplementaries:sign_post; it stores the wood name, unknown name -> oak, text kept)",River leftovers,B92
+suppsquared:upgrade_aquatic/item_shelf_river,block+item,supplementaries:item_shelf,"facing, waterlogged","yes: supplementaries:item_shelf, 1 item; same type on oak",River leftovers,B92
+immersive_weathering:upgrade_aquatic/river_bark,item,immersive_weathering:oak_bark,,no,River leftovers,B92
+creativedelight:smoked_fruit_basket,block+item,creativedelight:oak_fruit_basket,"facing, waterlogged","yes: cookingforblockheads:fruit_basket, 27 slots; same type on oak",Creative Delight smoked racks,B92
+creativedelight:smoked_spice_rack,block+item,creativedelight:oak_spice_rack,facing,"yes: cookingforblockheads:spice_rack, items; same type on oak",Creative Delight smoked racks,B92
+creativedelight:smoked_tool_rack,block+item,creativedelight:oak_tool_rack,facing,"yes: cookingforblockheads:tool_rack, 2 items; same type on oak",Creative Delight smoked racks,B92
+lightmanscurrency:auction_stand_biomesoplenty_cherry,block+item,lightmanscurrency:auction_stand_oak,,"yes: lightmanscurrency:auction_stand, holds nothing; same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:bookshelf_trader_biomesoplenty_cherry,block+item,lightmanscurrency:bookshelf_trader_oak,facing,"yes: lightmanscurrency:book_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_biomesoplenty_cherry,block+item,lightmanscurrency:shelf_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_2x2_biomesoplenty_cherry,block+item,lightmanscurrency:shelf_2x2_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_cherry,block+item,lightmanscurrency:card_display_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_cherry_black,block+item,lightmanscurrency:card_display_oak_black,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_cherry_blue,block+item,lightmanscurrency:card_display_oak_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_cherry_brown,block+item,lightmanscurrency:card_display_oak_brown,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_cherry_cyan,block+item,lightmanscurrency:card_display_oak_cyan,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_cherry_gray,block+item,lightmanscurrency:card_display_oak_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_cherry_green,block+item,lightmanscurrency:card_display_oak_green,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_cherry_light_blue,block+item,lightmanscurrency:card_display_oak_light_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_cherry_light_gray,block+item,lightmanscurrency:card_display_oak_light_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_cherry_lime,block+item,lightmanscurrency:card_display_oak_lime,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_cherry_magenta,block+item,lightmanscurrency:card_display_oak_magenta,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_cherry_orange,block+item,lightmanscurrency:card_display_oak_orange,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_cherry_pink,block+item,lightmanscurrency:card_display_oak_pink,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_cherry_purple,block+item,lightmanscurrency:card_display_oak_purple,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_cherry_white,block+item,lightmanscurrency:card_display_oak_white,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_cherry_yellow,block+item,lightmanscurrency:card_display_oak_yellow,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:auction_stand_biomesoplenty_dead,block+item,lightmanscurrency:auction_stand_oak,,"yes: lightmanscurrency:auction_stand, holds nothing; same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:bookshelf_trader_biomesoplenty_dead,block+item,lightmanscurrency:bookshelf_trader_oak,facing,"yes: lightmanscurrency:book_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_biomesoplenty_dead,block+item,lightmanscurrency:shelf_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_2x2_biomesoplenty_dead,block+item,lightmanscurrency:shelf_2x2_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_dead,block+item,lightmanscurrency:card_display_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_dead_black,block+item,lightmanscurrency:card_display_oak_black,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_dead_blue,block+item,lightmanscurrency:card_display_oak_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_dead_brown,block+item,lightmanscurrency:card_display_oak_brown,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_dead_cyan,block+item,lightmanscurrency:card_display_oak_cyan,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_dead_gray,block+item,lightmanscurrency:card_display_oak_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_dead_green,block+item,lightmanscurrency:card_display_oak_green,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_dead_light_blue,block+item,lightmanscurrency:card_display_oak_light_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_dead_light_gray,block+item,lightmanscurrency:card_display_oak_light_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_dead_lime,block+item,lightmanscurrency:card_display_oak_lime,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_dead_magenta,block+item,lightmanscurrency:card_display_oak_magenta,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_dead_orange,block+item,lightmanscurrency:card_display_oak_orange,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_dead_pink,block+item,lightmanscurrency:card_display_oak_pink,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_dead_purple,block+item,lightmanscurrency:card_display_oak_purple,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_dead_white,block+item,lightmanscurrency:card_display_oak_white,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_dead_yellow,block+item,lightmanscurrency:card_display_oak_yellow,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:auction_stand_biomesoplenty_fir,block+item,lightmanscurrency:auction_stand_oak,,"yes: lightmanscurrency:auction_stand, holds nothing; same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:bookshelf_trader_biomesoplenty_fir,block+item,lightmanscurrency:bookshelf_trader_oak,facing,"yes: lightmanscurrency:book_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_biomesoplenty_fir,block+item,lightmanscurrency:shelf_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_2x2_biomesoplenty_fir,block+item,lightmanscurrency:shelf_2x2_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_fir,block+item,lightmanscurrency:card_display_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_fir_black,block+item,lightmanscurrency:card_display_oak_black,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_fir_blue,block+item,lightmanscurrency:card_display_oak_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_fir_brown,block+item,lightmanscurrency:card_display_oak_brown,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_fir_cyan,block+item,lightmanscurrency:card_display_oak_cyan,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_fir_gray,block+item,lightmanscurrency:card_display_oak_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_fir_green,block+item,lightmanscurrency:card_display_oak_green,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_fir_light_blue,block+item,lightmanscurrency:card_display_oak_light_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_fir_light_gray,block+item,lightmanscurrency:card_display_oak_light_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_fir_lime,block+item,lightmanscurrency:card_display_oak_lime,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_fir_magenta,block+item,lightmanscurrency:card_display_oak_magenta,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_fir_orange,block+item,lightmanscurrency:card_display_oak_orange,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_fir_pink,block+item,lightmanscurrency:card_display_oak_pink,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_fir_purple,block+item,lightmanscurrency:card_display_oak_purple,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_fir_white,block+item,lightmanscurrency:card_display_oak_white,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_fir_yellow,block+item,lightmanscurrency:card_display_oak_yellow,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:auction_stand_biomesoplenty_hellbark,block+item,lightmanscurrency:auction_stand_oak,,"yes: lightmanscurrency:auction_stand, holds nothing; same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:bookshelf_trader_biomesoplenty_hellbark,block+item,lightmanscurrency:bookshelf_trader_oak,facing,"yes: lightmanscurrency:book_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_biomesoplenty_hellbark,block+item,lightmanscurrency:shelf_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_2x2_biomesoplenty_hellbark,block+item,lightmanscurrency:shelf_2x2_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_hellbark,block+item,lightmanscurrency:card_display_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_hellbark_black,block+item,lightmanscurrency:card_display_oak_black,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_hellbark_blue,block+item,lightmanscurrency:card_display_oak_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_hellbark_brown,block+item,lightmanscurrency:card_display_oak_brown,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_hellbark_cyan,block+item,lightmanscurrency:card_display_oak_cyan,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_hellbark_gray,block+item,lightmanscurrency:card_display_oak_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_hellbark_green,block+item,lightmanscurrency:card_display_oak_green,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_hellbark_light_blue,block+item,lightmanscurrency:card_display_oak_light_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_hellbark_light_gray,block+item,lightmanscurrency:card_display_oak_light_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_hellbark_lime,block+item,lightmanscurrency:card_display_oak_lime,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_hellbark_magenta,block+item,lightmanscurrency:card_display_oak_magenta,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_hellbark_orange,block+item,lightmanscurrency:card_display_oak_orange,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_hellbark_pink,block+item,lightmanscurrency:card_display_oak_pink,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_hellbark_purple,block+item,lightmanscurrency:card_display_oak_purple,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_hellbark_white,block+item,lightmanscurrency:card_display_oak_white,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_hellbark_yellow,block+item,lightmanscurrency:card_display_oak_yellow,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:auction_stand_biomesoplenty_jacaranda,block+item,lightmanscurrency:auction_stand_oak,,"yes: lightmanscurrency:auction_stand, holds nothing; same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:bookshelf_trader_biomesoplenty_jacaranda,block+item,lightmanscurrency:bookshelf_trader_oak,facing,"yes: lightmanscurrency:book_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_biomesoplenty_jacaranda,block+item,lightmanscurrency:shelf_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_2x2_biomesoplenty_jacaranda,block+item,lightmanscurrency:shelf_2x2_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_jacaranda,block+item,lightmanscurrency:card_display_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_jacaranda_black,block+item,lightmanscurrency:card_display_oak_black,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_jacaranda_blue,block+item,lightmanscurrency:card_display_oak_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_jacaranda_brown,block+item,lightmanscurrency:card_display_oak_brown,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_jacaranda_cyan,block+item,lightmanscurrency:card_display_oak_cyan,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_jacaranda_gray,block+item,lightmanscurrency:card_display_oak_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_jacaranda_green,block+item,lightmanscurrency:card_display_oak_green,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_jacaranda_light_blue,block+item,lightmanscurrency:card_display_oak_light_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_jacaranda_light_gray,block+item,lightmanscurrency:card_display_oak_light_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_jacaranda_lime,block+item,lightmanscurrency:card_display_oak_lime,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_jacaranda_magenta,block+item,lightmanscurrency:card_display_oak_magenta,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_jacaranda_orange,block+item,lightmanscurrency:card_display_oak_orange,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_jacaranda_pink,block+item,lightmanscurrency:card_display_oak_pink,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_jacaranda_purple,block+item,lightmanscurrency:card_display_oak_purple,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_jacaranda_white,block+item,lightmanscurrency:card_display_oak_white,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_jacaranda_yellow,block+item,lightmanscurrency:card_display_oak_yellow,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:auction_stand_biomesoplenty_magic,block+item,lightmanscurrency:auction_stand_oak,,"yes: lightmanscurrency:auction_stand, holds nothing; same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:bookshelf_trader_biomesoplenty_magic,block+item,lightmanscurrency:bookshelf_trader_oak,facing,"yes: lightmanscurrency:book_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_biomesoplenty_magic,block+item,lightmanscurrency:shelf_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_2x2_biomesoplenty_magic,block+item,lightmanscurrency:shelf_2x2_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_magic,block+item,lightmanscurrency:card_display_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_magic_black,block+item,lightmanscurrency:card_display_oak_black,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_magic_blue,block+item,lightmanscurrency:card_display_oak_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_magic_brown,block+item,lightmanscurrency:card_display_oak_brown,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_magic_cyan,block+item,lightmanscurrency:card_display_oak_cyan,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_magic_gray,block+item,lightmanscurrency:card_display_oak_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_magic_green,block+item,lightmanscurrency:card_display_oak_green,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_magic_light_blue,block+item,lightmanscurrency:card_display_oak_light_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_magic_light_gray,block+item,lightmanscurrency:card_display_oak_light_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_magic_lime,block+item,lightmanscurrency:card_display_oak_lime,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_magic_magenta,block+item,lightmanscurrency:card_display_oak_magenta,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_magic_orange,block+item,lightmanscurrency:card_display_oak_orange,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_magic_pink,block+item,lightmanscurrency:card_display_oak_pink,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_magic_purple,block+item,lightmanscurrency:card_display_oak_purple,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_magic_white,block+item,lightmanscurrency:card_display_oak_white,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_magic_yellow,block+item,lightmanscurrency:card_display_oak_yellow,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:auction_stand_biomesoplenty_mahogany,block+item,lightmanscurrency:auction_stand_oak,,"yes: lightmanscurrency:auction_stand, holds nothing; same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:bookshelf_trader_biomesoplenty_mahogany,block+item,lightmanscurrency:bookshelf_trader_oak,facing,"yes: lightmanscurrency:book_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_biomesoplenty_mahogany,block+item,lightmanscurrency:shelf_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_2x2_biomesoplenty_mahogany,block+item,lightmanscurrency:shelf_2x2_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_mahogany,block+item,lightmanscurrency:card_display_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_mahogany_black,block+item,lightmanscurrency:card_display_oak_black,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_mahogany_blue,block+item,lightmanscurrency:card_display_oak_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_mahogany_brown,block+item,lightmanscurrency:card_display_oak_brown,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_mahogany_cyan,block+item,lightmanscurrency:card_display_oak_cyan,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_mahogany_gray,block+item,lightmanscurrency:card_display_oak_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_mahogany_green,block+item,lightmanscurrency:card_display_oak_green,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_mahogany_light_blue,block+item,lightmanscurrency:card_display_oak_light_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_mahogany_light_gray,block+item,lightmanscurrency:card_display_oak_light_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_mahogany_lime,block+item,lightmanscurrency:card_display_oak_lime,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_mahogany_magenta,block+item,lightmanscurrency:card_display_oak_magenta,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_mahogany_orange,block+item,lightmanscurrency:card_display_oak_orange,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_mahogany_pink,block+item,lightmanscurrency:card_display_oak_pink,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_mahogany_purple,block+item,lightmanscurrency:card_display_oak_purple,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_mahogany_white,block+item,lightmanscurrency:card_display_oak_white,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_mahogany_yellow,block+item,lightmanscurrency:card_display_oak_yellow,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:auction_stand_biomesoplenty_palm,block+item,lightmanscurrency:auction_stand_oak,,"yes: lightmanscurrency:auction_stand, holds nothing; same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:bookshelf_trader_biomesoplenty_palm,block+item,lightmanscurrency:bookshelf_trader_oak,facing,"yes: lightmanscurrency:book_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_biomesoplenty_palm,block+item,lightmanscurrency:shelf_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_2x2_biomesoplenty_palm,block+item,lightmanscurrency:shelf_2x2_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_palm,block+item,lightmanscurrency:card_display_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_palm_black,block+item,lightmanscurrency:card_display_oak_black,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_palm_blue,block+item,lightmanscurrency:card_display_oak_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_palm_brown,block+item,lightmanscurrency:card_display_oak_brown,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_palm_cyan,block+item,lightmanscurrency:card_display_oak_cyan,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_palm_gray,block+item,lightmanscurrency:card_display_oak_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_palm_green,block+item,lightmanscurrency:card_display_oak_green,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_palm_light_blue,block+item,lightmanscurrency:card_display_oak_light_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_palm_light_gray,block+item,lightmanscurrency:card_display_oak_light_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_palm_lime,block+item,lightmanscurrency:card_display_oak_lime,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_palm_magenta,block+item,lightmanscurrency:card_display_oak_magenta,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_palm_orange,block+item,lightmanscurrency:card_display_oak_orange,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_palm_pink,block+item,lightmanscurrency:card_display_oak_pink,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_palm_purple,block+item,lightmanscurrency:card_display_oak_purple,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_palm_white,block+item,lightmanscurrency:card_display_oak_white,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_palm_yellow,block+item,lightmanscurrency:card_display_oak_yellow,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:auction_stand_biomesoplenty_redwood,block+item,lightmanscurrency:auction_stand_oak,,"yes: lightmanscurrency:auction_stand, holds nothing; same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:bookshelf_trader_biomesoplenty_redwood,block+item,lightmanscurrency:bookshelf_trader_oak,facing,"yes: lightmanscurrency:book_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_biomesoplenty_redwood,block+item,lightmanscurrency:shelf_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_2x2_biomesoplenty_redwood,block+item,lightmanscurrency:shelf_2x2_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_redwood,block+item,lightmanscurrency:card_display_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_redwood_black,block+item,lightmanscurrency:card_display_oak_black,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_redwood_blue,block+item,lightmanscurrency:card_display_oak_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_redwood_brown,block+item,lightmanscurrency:card_display_oak_brown,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_redwood_cyan,block+item,lightmanscurrency:card_display_oak_cyan,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_redwood_gray,block+item,lightmanscurrency:card_display_oak_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_redwood_green,block+item,lightmanscurrency:card_display_oak_green,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_redwood_light_blue,block+item,lightmanscurrency:card_display_oak_light_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_redwood_light_gray,block+item,lightmanscurrency:card_display_oak_light_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_redwood_lime,block+item,lightmanscurrency:card_display_oak_lime,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_redwood_magenta,block+item,lightmanscurrency:card_display_oak_magenta,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_redwood_orange,block+item,lightmanscurrency:card_display_oak_orange,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_redwood_pink,block+item,lightmanscurrency:card_display_oak_pink,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_redwood_purple,block+item,lightmanscurrency:card_display_oak_purple,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_redwood_white,block+item,lightmanscurrency:card_display_oak_white,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_redwood_yellow,block+item,lightmanscurrency:card_display_oak_yellow,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:auction_stand_biomesoplenty_umbran,block+item,lightmanscurrency:auction_stand_oak,,"yes: lightmanscurrency:auction_stand, holds nothing; same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:bookshelf_trader_biomesoplenty_umbran,block+item,lightmanscurrency:bookshelf_trader_oak,facing,"yes: lightmanscurrency:book_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_biomesoplenty_umbran,block+item,lightmanscurrency:shelf_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_2x2_biomesoplenty_umbran,block+item,lightmanscurrency:shelf_2x2_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_umbran,block+item,lightmanscurrency:card_display_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_umbran_black,block+item,lightmanscurrency:card_display_oak_black,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_umbran_blue,block+item,lightmanscurrency:card_display_oak_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_umbran_brown,block+item,lightmanscurrency:card_display_oak_brown,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_umbran_cyan,block+item,lightmanscurrency:card_display_oak_cyan,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_umbran_gray,block+item,lightmanscurrency:card_display_oak_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_umbran_green,block+item,lightmanscurrency:card_display_oak_green,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_umbran_light_blue,block+item,lightmanscurrency:card_display_oak_light_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_umbran_light_gray,block+item,lightmanscurrency:card_display_oak_light_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_umbran_lime,block+item,lightmanscurrency:card_display_oak_lime,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_umbran_magenta,block+item,lightmanscurrency:card_display_oak_magenta,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_umbran_orange,block+item,lightmanscurrency:card_display_oak_orange,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_umbran_pink,block+item,lightmanscurrency:card_display_oak_pink,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_umbran_purple,block+item,lightmanscurrency:card_display_oak_purple,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_umbran_white,block+item,lightmanscurrency:card_display_oak_white,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_umbran_yellow,block+item,lightmanscurrency:card_display_oak_yellow,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:auction_stand_biomesoplenty_willow,block+item,lightmanscurrency:auction_stand_oak,,"yes: lightmanscurrency:auction_stand, holds nothing; same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:bookshelf_trader_biomesoplenty_willow,block+item,lightmanscurrency:bookshelf_trader_oak,facing,"yes: lightmanscurrency:book_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_biomesoplenty_willow,block+item,lightmanscurrency:shelf_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:shelf_2x2_biomesoplenty_willow,block+item,lightmanscurrency:shelf_2x2_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_willow,block+item,lightmanscurrency:card_display_oak,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_willow_black,block+item,lightmanscurrency:card_display_oak_black,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_willow_blue,block+item,lightmanscurrency:card_display_oak_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_willow_brown,block+item,lightmanscurrency:card_display_oak_brown,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_willow_cyan,block+item,lightmanscurrency:card_display_oak_cyan,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_willow_gray,block+item,lightmanscurrency:card_display_oak_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_willow_green,block+item,lightmanscurrency:card_display_oak_green,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_willow_light_blue,block+item,lightmanscurrency:card_display_oak_light_blue,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_willow_light_gray,block+item,lightmanscurrency:card_display_oak_light_gray,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_willow_lime,block+item,lightmanscurrency:card_display_oak_lime,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_willow_magenta,block+item,lightmanscurrency:card_display_oak_magenta,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_willow_orange,block+item,lightmanscurrency:card_display_oak_orange,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_willow_pink,block+item,lightmanscurrency:card_display_oak_pink,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_willow_purple,block+item,lightmanscurrency:card_display_oak_purple,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_willow_white,block+item,lightmanscurrency:card_display_oak_white,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+lightmanscurrency:card_display_biomesoplenty_willow_yellow,block+item,lightmanscurrency:card_display_oak_yellow,facing,"yes: lightmanscurrency:item_trader, trader id (stock and money are in world data); same type on oak",Lightman's Currency BOP,B92
+railways:track_biomesoplenty_cherry,block+item,railways:track_oak,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_cherry,item,railways:track_incomplete_oak,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_cherry_wide,block+item,railways:track_oak_wide,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_cherry_wide,item,railways:track_incomplete_oak_wide,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_cherry_narrow,block+item,railways:track_oak_narrow,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_cherry_narrow,item,railways:track_incomplete_oak_narrow,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_dead,block+item,railways:track_oak,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_dead,item,railways:track_incomplete_oak,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_dead_wide,block+item,railways:track_oak_wide,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_dead_wide,item,railways:track_incomplete_oak_wide,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_dead_narrow,block+item,railways:track_oak_narrow,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_dead_narrow,item,railways:track_incomplete_oak_narrow,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_fir,block+item,railways:track_oak,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_fir,item,railways:track_incomplete_oak,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_fir_wide,block+item,railways:track_oak_wide,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_fir_wide,item,railways:track_incomplete_oak_wide,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_fir_narrow,block+item,railways:track_oak_narrow,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_fir_narrow,item,railways:track_incomplete_oak_narrow,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_hellbark,block+item,railways:track_oak,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_hellbark,item,railways:track_incomplete_oak,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_hellbark_wide,block+item,railways:track_oak_wide,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_hellbark_wide,item,railways:track_incomplete_oak_wide,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_hellbark_narrow,block+item,railways:track_oak_narrow,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_hellbark_narrow,item,railways:track_incomplete_oak_narrow,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_jacaranda,block+item,railways:track_oak,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_jacaranda,item,railways:track_incomplete_oak,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_jacaranda_wide,block+item,railways:track_oak_wide,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_jacaranda_wide,item,railways:track_incomplete_oak_wide,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_jacaranda_narrow,block+item,railways:track_oak_narrow,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_jacaranda_narrow,item,railways:track_incomplete_oak_narrow,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_magic,block+item,railways:track_oak,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_magic,item,railways:track_incomplete_oak,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_magic_wide,block+item,railways:track_oak_wide,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_magic_wide,item,railways:track_incomplete_oak_wide,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_magic_narrow,block+item,railways:track_oak_narrow,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_magic_narrow,item,railways:track_incomplete_oak_narrow,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_mahogany,block+item,railways:track_oak,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_mahogany,item,railways:track_incomplete_oak,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_mahogany_wide,block+item,railways:track_oak_wide,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_mahogany_wide,item,railways:track_incomplete_oak_wide,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_mahogany_narrow,block+item,railways:track_oak_narrow,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_mahogany_narrow,item,railways:track_incomplete_oak_narrow,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_palm,block+item,railways:track_oak,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_palm,item,railways:track_incomplete_oak,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_palm_wide,block+item,railways:track_oak_wide,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_palm_wide,item,railways:track_incomplete_oak_wide,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_palm_narrow,block+item,railways:track_oak_narrow,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_palm_narrow,item,railways:track_incomplete_oak_narrow,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_redwood,block+item,railways:track_oak,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_redwood,item,railways:track_incomplete_oak,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_redwood_wide,block+item,railways:track_oak_wide,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_redwood_wide,item,railways:track_incomplete_oak_wide,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_redwood_narrow,block+item,railways:track_oak_narrow,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_redwood_narrow,item,railways:track_incomplete_oak_narrow,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_umbran,block+item,railways:track_oak,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_umbran,item,railways:track_incomplete_oak,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_umbran_wide,block+item,railways:track_oak_wide,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_umbran_wide,item,railways:track_incomplete_oak_wide,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_umbran_narrow,block+item,railways:track_oak_narrow,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_umbran_narrow,item,railways:track_incomplete_oak_narrow,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_willow,block+item,railways:track_oak,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_willow,item,railways:track_incomplete_oak,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_willow_wide,block+item,railways:track_oak_wide,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_willow_wide,item,railways:track_incomplete_oak_wide,,no,Railways BOP tracks,B92
+railways:track_biomesoplenty_willow_narrow,block+item,railways:track_oak_narrow,"shape, turn, waterlogged","yes: create:track, curves; each curve also stores its track material as text, needs the material map",Railways BOP tracks,B92
+railways:track_incomplete_biomesoplenty_willow_narrow,item,railways:track_incomplete_oak_narrow,,no,Railways BOP tracks,B92
+dramaticdoors:short_bop_cherry_door,block+item,dramaticdoors:short_oak_door,"facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92
+dramaticdoors:tall_bop_cherry_door,block+item,dramaticdoors:tall_oak_door,"third, facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92
+dramaticdoors:short_bop_dead_door,block+item,dramaticdoors:short_oak_door,"facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92
+dramaticdoors:tall_bop_dead_door,block+item,dramaticdoors:tall_oak_door,"third, facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92
+dramaticdoors:short_bop_fir_door,block+item,dramaticdoors:short_oak_door,"facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92
+dramaticdoors:tall_bop_fir_door,block+item,dramaticdoors:tall_oak_door,"third, facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92
+dramaticdoors:short_bop_hellbark_door,block+item,dramaticdoors:short_oak_door,"facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92
+dramaticdoors:tall_bop_hellbark_door,block+item,dramaticdoors:tall_oak_door,"third, facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92
+dramaticdoors:short_bop_jacaranda_door,block+item,dramaticdoors:short_oak_door,"facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92
+dramaticdoors:tall_bop_jacaranda_door,block+item,dramaticdoors:tall_oak_door,"third, facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92
+dramaticdoors:short_bop_magic_door,block+item,dramaticdoors:short_oak_door,"facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92
+dramaticdoors:tall_bop_magic_door,block+item,dramaticdoors:tall_oak_door,"third, facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92
+dramaticdoors:short_bop_mahogany_door,block+item,dramaticdoors:short_oak_door,"facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92
+dramaticdoors:tall_bop_mahogany_door,block+item,dramaticdoors:tall_oak_door,"third, facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92
+dramaticdoors:short_bop_palm_door,block+item,dramaticdoors:short_oak_door,"facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92
+dramaticdoors:tall_bop_palm_door,block+item,dramaticdoors:tall_oak_door,"third, facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92
+dramaticdoors:short_bop_redwood_door,block+item,dramaticdoors:short_oak_door,"facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92
+dramaticdoors:tall_bop_redwood_door,block+item,dramaticdoors:tall_oak_door,"third, facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92
+dramaticdoors:short_bop_umbran_door,block+item,dramaticdoors:short_oak_door,"facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92
+dramaticdoors:tall_bop_umbran_door,block+item,dramaticdoors:tall_oak_door,"third, facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92
+dramaticdoors:short_bop_willow_door,block+item,dramaticdoors:short_oak_door,"facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92
+dramaticdoors:tall_bop_willow_door,block+item,dramaticdoors:tall_oak_door,"third, facing, open, hinge, powered, waterlogged",no,Dramatic Doors BOP,B92

@@ -177,6 +177,10 @@ wins; audit defaults no ruling names stand as written there.
   line comes at most every 10 s, the times Cozy uses for cats.
 - A18 (B87 to B90, B109): looking up or down for a shield means 45 degrees or steeper. A machine hit with no machine block found
   nearby is blocked from any side. The Chemthrower's lava and the seething fan (B115) count as fire, like Create's lava fan.
+- A19 (B92, B78; [step3c_design.md](todo/build_1_4_0/step3c_design.md)): the switched-off twisted and cherry Lightman's Currency blocks
+  go, the driftwood ones stay. The leftovers of cut woods include river's sign post and bark. The 656 blocks cut earlier become oak too
+  in worlds not opened since; converted worlds keep what they have. The cheaper creosote recipe goes with smoked planks.
+  Contents of placed chests, drawers and shelves and the curves of tracks are carried over.
 - A7: stacks of the removed dragon egg shell knife swap to the netherite knife (the new smithing base).
 
 ## Investigation results
