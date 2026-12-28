@@ -141,3 +141,11 @@ owners). In game:
 - [ ] **PETS-16:** Drop sticks near a tame cat for a few minutes -> it carries or bats them, none ends on an edge above lava
 - [ ] **PETS-17:** Sneak-use a Training String on your cat, hover the cat's name in a pet news line (its stats card), read the Cat Care Guide, then feed two of your cats a Cat Treat each -> no gender anywhere; a kitten is born (server half SQ-PET-79 in `r1218/compat_build.qb`; look CQ-PET-17)
 - [ ] **PETS-18:** Drop a diamond, an iron ingot, a book and a poppy near a tame cat for a few minutes -> only the poppy is carried or batted (server rows SQ-PET-80, SQ-PET-81 in `r1218/compat_build.qb`)
+
+### Owner looks on client captures (2026-12-28)
+
+- CQ-PET-11 (shared wolf card) passed.
+- Planned changes from CQ-PET-13 and CQ-PET-16, not built: the Cat Treat heals instead of breeding (`mod-integration #262`),
+  Cozy Cats gets a proper mod display name (`mod-integration #263`), and every pet needs to have slept in a pet bed to wander,
+  with a new hotbar line (`mod-integration #257`). Sections above describe the current build.
+- CQ-PET-15 (cat and sticks) was not judged: cats play only with toy items since 2026-12-18, so the shots are stale.

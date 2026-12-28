@@ -173,3 +173,7 @@ Owner rulings R3 to R7, R20, R24.
   before the notes existed gets only a last note.
 - Tests: SQ-FO-12 to SQ-FO-15, CQ-FO-62, CQ-FO-76.
 
+### Owner looks on client captures (2026-12-28)
+
+- CQ-FO-76 (seasoned popcorn overlay): no pass or fail given; the seasonings look only slightly different from each other.
+  Real flavor icons are `seasoning #44`, part of the food additions flavor work.

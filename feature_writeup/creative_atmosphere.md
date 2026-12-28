@@ -177,6 +177,12 @@ slots will apply temperature effects like clothing; code to follow. Tests: CMP-7
   (body under the surroundings); off -> none; off with F3 open -> both. Owner look CQ-ATM-10 (r1218a: off, no icons; on, both icons, body below). (`temperature #160`)
 - The parts keep their own lists: `CAL-`, `CSW-`, `BR-`, `SRM-`, `MELT-`, `IPH-`.
 
+### Owner looks on client captures (2026-12-28)
+
+- CQ-ATM-08 (Thermometer item) passed. CQ-ATM-10 (both icons) passed for the case with both icons forced and comfortable weather shown;
+  the separate "show when comfortable" option is `temperature #187`, not built.
+- CQ-ATM-09 shots were not judged: they show the wall block from before the gauge (CQ-ATM-11 covers the gauge).
+
 ## 5. History
 
 - 2026-12-19: the client JEI scripts (`kubejs/assets/creativeatmosphere/kubejs/clothing_tooltips.js`, `jei_hidden_technical.js`) wrap their `JEIEvents` call in `Platform.isLoaded('jei')` (JEI is optional; `creative-split #23`, CQ-CCB-03, r1219); the generator `tools/item_physics_audit.py` writes the guard too.

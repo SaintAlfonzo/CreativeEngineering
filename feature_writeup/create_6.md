@@ -238,6 +238,14 @@ a notice; files are GPL-3.0-only.
 | Train map (`#218`) | tracks, stations, signals and moving trains with tooltips and a button on Xaero's World Map and FTB Chunks' large map; positions only to players with a map open, every 5 ticks; Xaero's map keeps the game running (D47 to D50). Looks read right on both maps |
 | Sprays, copper cauldron, wax icon | [creative_oxidation.md](creative_oxidation.md) 2.1, [create_waxed_up.md](create_waxed_up.md) |
 
+### Owner looks on client captures (2026-12-28)
+
+- CSIX-01, -02 (train map) passed. Long trains on long routes are still to compare in game ([user_checks.md](testing/user_checks.md)).
+- CSIX-03 (wrench menu) passed; kept after the owner asked for its source (Create 6.0.10 radial wrench menu).
+- CSIX-10, -11 (Create 6 art with and without the donor jar) passed; the rope pulley in motion is still to judge in game.
+- CSIX-12 (cardboard stealth look) passed. A set bonus tooltip and a loading tip are `mod-integration #261`, not built.
+- CSIX-14 (industrial iron windows, item hatch) passed.
+
 ## 9. History
 
 - 2026-12-16: investigation written, nothing built (`mod-integration #171`).

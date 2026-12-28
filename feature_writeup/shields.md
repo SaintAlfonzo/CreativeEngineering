@@ -554,6 +554,10 @@ on F3+H. "Raise" means hold right click.
 - [x] **SH-46 Shield poisoning:** an oxidized copper shield in the inventory can poison its carrier, a waxed one cannot; hits on the shield never
   poison. (SQ-SH-46 PASS 2026-12-17, r1219a, 13 checks)
 
+### Owner looks on client captures (2026-12-28)
+
+- CQ-SH-45 (copper shield stage colors) and CQ-SH-03 (netherite shield Item Upgrading page) passed.
+
 ## 8. History
 
 - 2026-12-17: the copper shield ages, waxes and scrapes (3.1, `shields #7`); SH-45, SH-46.

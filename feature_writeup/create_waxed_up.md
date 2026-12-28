@@ -149,6 +149,10 @@ use, off hand while placing, both door halves, all copper by id, never iron; ups
 crafting recipe. Art: exact copies of upstream's two sprites and the spray sound, rows in `sources.csv`. Tests: SQ-OXD-29 (by hand),
 SQ-OXD-30 (off hand, doors, deployer), SQ-OXD-31 (recipes), CQ-OXD-59 (look); they cover WXU-01 to WXU-07, SQ-OXD-29, -30, -31 PASS (r1219b to r1219d); CQ-OXD-59 is an owner look that reads right.
 
+### Owner looks on client captures (2026-12-28)
+
+- CQ-OXD-59 (Oxidizer Spray picture, name, tooltip) passed.
+
 ## 9. History
 
 - 2026-12-16: investigation written, nothing built (`mod-integration #188`).

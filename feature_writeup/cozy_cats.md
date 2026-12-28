@@ -298,6 +298,11 @@ it when the cat is no longer live (unloaded again, killed, already replaced); Co
 SQ-WGE-05b (no crash), CIC-03 (a pre-install tamed cat is still converted, owned, same name, collar and variant), CIC-24
 (pet shop and kitten crate cats still convert).
 
+### Owner looks on client captures (2026-12-28)
+
+- Planned, not built: the Cat Treat stops breeding cats and heals them (`mod-integration #262`); proper mod display name
+  (`mod-integration #263`).
+
 ## 9. History
 
 - 2026-10-30: investigation written (Cozy jar and decompiled code, DI code and the pack's DI fold-in, overlap search

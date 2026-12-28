@@ -268,6 +268,13 @@ Needs the game (nothing run yet): `/dumpall` (recipe dumps still list `create_ox
 `/dumpworldjei`, then `/cdevgen jei_world` (waxing, soaping, lightning rows in `generated.json`), then a client
 restart. `pack/manifest.json` regeneration is left to the owner.
 
+### Owner looks on client captures (2026-12-28)
+
+- CQ-OXD-56 (cauldron stages) and CQ-OXD-59 (Oxidizer Spray picture, name, tooltip) passed.
+- CQ-OXD-57: the wax icon may be too big on inventory items; to be checked in game before any change (`interface #31`,
+  [user_checks.md](testing/user_checks.md)).
+- CQ-OXD-58 shots were not judged: taken before the JEI order was rebuilt.
+
 ## 8. History
 
 - 2026-12-17: phase O8 built (2.1): copper cauldron, copper sprays, wax icon, JEI order and washing for 23 families, spouts and

@@ -333,6 +333,10 @@ Use JEI (recipe and usage views) and a creative test world with Create, IE and P
 - [x] **RE-19 Leather from flesh:** spout 250 mB creosote on rotten flesh -> prepared flesh; smoker -> leather. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-07).*
 - [x] **RE-20 Seashells:** sand on a vibrating table -> seashells, sometimes a nautilus shell. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-07).*
 
+### Owner looks on client captures (2026-12-28)
+
+- CQ-RE-01 (wooden cauldrons with each fluid, wooden bucket icons) passed.
+
 ## 8. History
 
 - By 2026-09-27 (initial git commit): the folder built, first on `global.CE` (the commented copy in

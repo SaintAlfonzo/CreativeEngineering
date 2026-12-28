@@ -27,6 +27,53 @@ Run doc: [scratch_run_2026-12-22.md](scratch_run_2026-12-22.md) section 8.
 - **ST-335** End fly-over past 1050 blocks, spire clusters seen from below -> every base sits on end stone, none hangs over the void (positions in `perf/runs/r1222long/s01_res/rows/ST-335.shell.txt`) | `structures/contents #5`, [structure_tuning.md](../structure_tuning.md)
 - **UPW-02** Single player with the Farmer's Structures donor jar missing -> the chat line about the missing jar shows | `publish-readiness #12`, [missing-upstream-warning.md](../agent_notes/missing-upstream-warning.md)
 
+## Kettle looks of the r1226 run (owner, 2026-12-27)
+
+- **CQ-RSP-24** JEI, recipes of Hot Cocoa, the Kettle tab: watch the milk bar for a few seconds -> it cycles through the milks | `merges/dishes #2`, [farmers_respite.md](../farmers_respite.md)
+
+## Tree growth of the r1226 run (owner, 2026-12-27)
+
+- **CQ-VN-04** Grow an apple tree for several weeks beside a newly grown one -> the older one is wider with more leafy branches, no bare log ends ([shot](../../test_captures/judgement/qrun_r1226_client_res/CQ-VN-04_trees.png), passed; check in play) | [vinery.md](../vinery.md)
+
+## Oxidation parts, final pass (owner, 2026-12-27)
+
+- **CQ-OXD-52** In a copper world, look at pipes, pumps, valves and hose pulleys at every stage -> parts match the copper around them (the r1208 shots passed; final pass in game) | `mod-integration #204`, [creative_oxidation.md](../creative_oxidation.md)
+
+## Oxidation floor and doors, by hand (owner, 2026-12-27)
+
+- **CQ-OXD-49** In a copper world, stacked and single tanks, engines and doors at every stage, including tank tops -> aged parts line up with their neighbors | `mod-integration #147`, [creative_oxidation.md](../creative_oxidation.md)
+- **CQ-OXD-50** Grated doors and trapdoors at every stage -> the art is right on all sides | `mod-integration #147`, [creative_oxidation.md](../creative_oxidation.md)
+
+## Catwalks and door icons, by hand (owner, 2026-12-27)
+
+- **CQ-OXD-50** 3x3 catwalk floors and both door styles at every stage -> catwalks join, stage colors match | `mod-integration #147`, [creative_oxidation.md](../creative_oxidation.md)
+- **CQ-OXD-50** Copper door and trapdoor items beside their placed blocks ([icons](../../test_captures/judgement/qrun_oxd12/CQ-OXD-50_door_items_inventory.png)) -> the second and third icons match the block palette (they did not seem to in the shot) | `mod-integration #147`, [creative_oxidation.md](../creative_oxidation.md)
+
+## Water splashes and temperature plots by hand (owner, 2026-12-27)
+
+- **CQ-INT-38** Stand at a waterfall into a basin: splash droplets stay low over the basin and come at a calm rate (shot [waterfall a](../../test_captures/judgement/qrun_r1216m_looks_client_res/CQ-INT-38_waterfall_a.png) showed them halfway up the column; rate looked better).
+- **CQ-ATM-07** Walk the west, east and room temperature test plots (`/cdevplots temperature`) and name any plot that is wrong ([plots west](../../test_captures/judgement/qrun_r1216g_atm_client_res/CQ-ATM-07_plots_west.png) and [plots east](../../test_captures/judgement/qrun_r1216g_atm_client_res/CQ-ATM-07_plots_east.png) passed on sight, as did [plots rooms](../../test_captures/judgement/qrun_r1216g_atm_client_res/CQ-ATM-07_plots_rooms.png)).
+
+## Screen drops and breath by hand (owner, 2026-12-27)
+
+- **CQ-NP-14** Light a failed Nether portal at night and watch it: purple dust and souls fill the frame, then a white burst (shot [portal c](../../test_captures/judgement/qrun_r1216m_looks_client_res/CQ-NP-14_portal_c.png) showed only sparse dust).
+- **CQ-ATM-06** Stand in a desert in a thunderstorm and watch the blowing sand: judge amount and grain size; none in plain rain or clear weather (shot [desert thunder](../../test_captures/judgement/qrun_r1216g_atm_client_res/CQ-ATM-06_desert_thunder.png) showed scattered square specks).
+- **CQ-ATM-04** At freezing, hold an item in first person: the hand shakes, more than at cold (shots [hand a](../../test_captures/judgement/qrun_r1216g_atm_client_res/CQ-ATM-04_hand_a.png), [hand b](../../test_captures/judgement/qrun_r1216g_atm_client_res/CQ-ATM-04_hand_b.png) cannot show motion).
+- **CQ-ATM-02** Stand in the cold and watch the screen: water drops are few, small and light blue (shot [drops cold a](../../test_captures/judgement/qrun_r1216g_atm_client_res/CQ-ATM-02_drops_cold_a.png) showed tall blue-gray streaks).
+- **CQ-ATM-04** In the cold, third person: one breath puff about every five seconds, pushed forward before it rises; the look passed on the shot [breath b](../../test_captures/judgement/qrun_r1216g_atm_client_res/CQ-ATM-04_breath_b.png).
+
+## Wax icon size (owner, 2026-12-27)
+
+- **CQ-OXD-57** In a game, open an inventory holding waxed copper items -> the honeycomb does not look too big on the icons and stack counts stay readable | `interface #31`
+
+## Create 6 rope pulley (owner, 2026-12-27)
+
+- **CQ-CSIX-10** In a game, run a rope pulley -> the Create 6 art looks right in motion (the still shots passed) | `mod-integration #235`
+
+## Train map with long trains (owner, 2026-12-27)
+
+- **CQ-CSIX-01** In a game, run a long train over a long route with the world map open -> the drawn train sits where the real one is, along its whole length | `mod-integration #218`
+
 ## Portal look of the r1225 run (owner, 2026-12-26)
 
 Run doc: [scratch_run_2026-12-24.md](scratch_run_2026-12-24.md) section 5.
