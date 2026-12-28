@@ -6,6 +6,7 @@ import net.minecraft.nbt.Tag;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -16,6 +17,56 @@ import java.util.TreeMap;
  */
 public final class ItemMergeCore {
 	private ItemMergeCore() {}
+
+	/**
+	 * A change of a saved stack that is more than a new id (Creative Frames: the inner block in {@code BlockEntityTag}, two
+	 * slabs for a double slab). Registered with {@link ItemMerges#addRules}.
+	 */
+	public interface StackRule {
+		/** The new saved stack (its {@code Count} is not read), or null to leave this one. Must not change {@code stack}. */
+		CompoundTag convert(CompoundTag stack);
+
+		/** New items per old item. */
+		default int factor() {
+			return 1;
+		}
+	}
+
+	/**
+	 * Applies the rule of the stack's id in place. {@code nested}: the stack lies in another item, where the new count
+	 * must fit one stack, else it stays until it is taken out; otherwise the caller multiplies the count.
+	 */
+	public static boolean applyRule(CompoundTag stack, Map<String, StackRule> rules, boolean nested) {
+		StackRule rule = rules.get(stack.getString("id"));
+		if (rule == null) return false;
+		int count = stack.getInt("Count");
+		if (nested && rule.factor() > 1 && count * rule.factor() > 64) return false;
+		CompoundTag out = rule.convert(stack.copy());
+		if (out == null) return false;
+		Tag saved = stack.get("Count");
+		for (String key : List.copyOf(stack.getAllKeys())) stack.remove(key);
+		for (String key : out.getAllKeys()) stack.put(key, out.get(key));
+		if (nested && rule.factor() > 1) stack.putByte("Count", (byte) (count * rule.factor()));
+		else stack.put("Count", saved);
+		return true;
+	}
+
+	/** {@link #rewriteNested(Tag, Map)} for the stack rules, over everything inside {@code tag} but not {@code tag} itself. */
+	public static int rulesInside(Tag tag, Map<String, StackRule> rules) {
+		int n = 0;
+		if (tag instanceof CompoundTag c) {
+			for (String key : List.copyOf(c.getAllKeys())) n += rule(c.get(key), rules);
+		} else if (tag instanceof ListTag list && (list.getElementType() == Tag.TAG_COMPOUND || list.getElementType() == Tag.TAG_LIST)) {
+			for (Tag child : list) n += rule(child, rules);
+		}
+		return n;
+	}
+
+	private static int rule(Tag tag, Map<String, StackRule> rules) {
+		int n = 0;
+		if (tag instanceof CompoundTag c && c.contains("id", Tag.TAG_STRING) && c.contains("Count", Tag.TAG_ANY_NUMERIC) && applyRule(c, rules, true)) n++;
+		return n + rulesInside(tag, rules);
+	}
 
 	/**
 	 * Rewrites, in place, the id of every saved item stack in {@code tag}: any compound with a string {@code id} and a

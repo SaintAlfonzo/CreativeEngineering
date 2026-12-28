@@ -26,7 +26,16 @@ public final class FramesSwitches {
 	/** Mixin simple name -> row; the order is the file's order. */
 	public static final Map<String, Row> MIXINS = new LinkedHashMap<>();
 
+	static {
+		put("TemplateOldFramesMixin", "Old framed blocks in structures and schematics convert as they are read.", "framedblocks", "copycats", "create");
+		put("ContraptionOldFramesMixin", "Old framed blocks on moving contraptions convert as they are read.", "framedblocks", "copycats", "create");
+	}
+
 	private FramesSwitches() {}
+
+	private static void put(String mixin, String comment, String... mods) {
+		MIXINS.put(mixin, new Row(List.of(mods), comment));
+	}
 
 	/** The toml key of a mixin: its simple name without {@code Mixin}, first letter lower case. */
 	public static String key(String mixin) {

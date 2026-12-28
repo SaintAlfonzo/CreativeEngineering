@@ -107,6 +107,9 @@ The main ones were listed to the owner on 2026-12-28; the owner answered with th
   Stone Button follow the button rule too. Palettes: the trapdoor of each metal for its door and trapdoor (the doors have black hinges).
 - CF46: "horizontal, then vertical" puts Horizontal Pane before Pane and Horizontal Half Layer before Vertical Half Layer.
 - CF48: the Key does nothing on shapes that never change with their neighbors.
+- 3b: conversion of blocks and stacks is off in the code (`Conversion.READY`) until step 3f has plant support and slope collision; step 3f turns it on.
+- 3b: a structure with several palettes keeps its old blocks, which convert once placed. Files on disk are never rewritten.
+- 3b: old stacks with a `BlockStateTag`, and filled door stacks, stay as they are.
 
 ## Jar findings (step 2, 2026-12-27)
 
@@ -162,7 +165,7 @@ one before. They finish before steps 7 (JEI order), 9 (runs) and 10 (hand-over) 
 | 1 | Previews for CF9 and CF47 | agent | done 2026-12-28 | not run | none |
 | 2 | Block lists and JEI order | agent / owner | done 2026-12-28 | not run | none |
 | 3a | Mod skeleton, block table, registry, switches | agent | done 2026-12-28 | not run | none |
-| 3b | Extra data on copycat blocks; conversion of placed blocks, stacks, contraptions, schematics | agent | no | not run | 3a |
+| 3b | Extra data on copycat blocks; conversion of placed blocks, stacks, contraptions, schematics | agent | done 2026-12-28, switched off until 3f (`Conversion.READY`) | headless only | none |
 | 3c | Tools: Create wrench, Engineer's Hammer, Engineer's Screwdriver, Key, Reinforcement, Blueprint | agent | no | not run | 3b |
 | 3d | Stacking: 38 double blocks by placement | agent | no | not run | 3b |
 | 3e | New blocks: 24, the Horizontal Layer item, the tall door fixes | agent | no | not run | 3b |

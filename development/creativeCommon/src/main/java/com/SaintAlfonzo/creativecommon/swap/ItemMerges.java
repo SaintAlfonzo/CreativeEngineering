@@ -77,6 +77,9 @@ public final class ItemMerges {
 	private static volatile Map<Item, Item> pairs;
 	private static volatile Map<String, String> idPairs = Map.of();
 	private static volatile String fingerprint = "";
+	/** Old item id -> its change, from {@link #addRules}. */
+	private static volatile Map<String, ItemMergeCore.StackRule> rules = Map.of();
+	private static String rulesVersion = "";
 
 	/** Loaded server chunks per level (for the command), and those whose stamp is current (for onceWhenUpdated). */
 	private static final Map<ResourceKey<Level>, Set<Long>> LOADED = new ConcurrentHashMap<>();
@@ -105,7 +108,9 @@ public final class ItemMerges {
 				ids.put(m.old().toString(), m.survivor().toString());
 			}
 			idPairs = Collections.unmodifiableMap(ids);
-			fingerprint = ItemMergeCore.fingerprint(ids);
+			Map<String, String> stamp = new HashMap<>(ids);
+			if (!rulesVersion.isEmpty()) stamp.put("rules", rulesVersion);
+			fingerprint = ItemMergeCore.fingerprint(stamp);
 			pairs = Collections.unmodifiableMap(items);
 			LOGGER.info("[swaps] {} item merge(s) live in the world (list {})", items.size(), fingerprint);
 			return pairs;
@@ -117,7 +122,21 @@ public final class ItemMerges {
 	}
 
 	private static boolean idle() {
-		return pairs().isEmpty();
+		return pairs().isEmpty() && rules.isEmpty();
+	}
+
+	/**
+	 * Stack changes of another jar, for old items that stay registered (Creative Frames). {@code version} goes into the
+	 * fingerprint: chunks and players checked before are checked again when it changes. Call in common setup.
+	 */
+	public static void addRules(Map<String, ItemMergeCore.StackRule> more, String version) {
+		synchronized (ItemMerges.class) {
+			Map<String, ItemMergeCore.StackRule> all = new HashMap<>(rules);
+			all.putAll(more);
+			rules = Collections.unmodifiableMap(all);
+			rulesVersion += version + ";";
+			pairs = null;
+		}
 	}
 
 	// ---------------------------------------------------------------- one stack
@@ -129,12 +148,22 @@ public final class ItemMerges {
 	public static ItemStack convert(ItemStack stack) {
 		if (stack.isEmpty()) return stack;
 		boolean top = pairs().containsKey(stack.getItem());
-		if (!top && !stack.hasTag()) return stack;
+		ItemMergeCore.StackRule rule = rules.isEmpty() ? null : rules.get(String.valueOf(ForgeRegistries.ITEMS.getKey(stack.getItem())));
+		if (!top && rule == null && !stack.hasTag()) return stack;
 		CompoundTag saved = stack.save(new CompoundTag());
-		if (ItemMergeCore.rewriteNested(saved, idPairs) == 0) return stack;
+		int changed = ItemMergeCore.rewriteNested(saved, idPairs);
+		int factor = 1;
+		if (!rules.isEmpty()) {
+			changed += ItemMergeCore.rulesInside(saved, rules);
+			if (rule != null && ItemMergeCore.applyRule(saved, rules, false)) {
+				changed++;
+				factor = rule.factor();
+			}
+		}
+		if (changed == 0) return stack;
 		ItemStack out = ItemStack.of(saved);
 		if (out.isEmpty()) return stack;   // never delete: an id that will not load leaves the stack as it was
-		out.setCount(stack.getCount());   // the save writes Count as a byte; keep large modded counts
+		out.setCount(stack.getCount() * factor);   // the save writes Count as a byte; keep large modded counts
 		return out;
 	}
 

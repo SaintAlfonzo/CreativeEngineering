@@ -783,6 +783,12 @@ read-only item handlers, containers in chunks that never load.
 
 The KubeJS inventory swap of 1.1 still runs for both groups (it drops NBT; the Java login and open triggers keep it).
 
+**Stack rules (2026-12-28).** A change that is more than a new id is a rule in code: `ItemMerges.addRules(id -> StackRule,
+version)`, called in common setup. The rule gets the saved stack and gives the new one, or null to leave it; `factor()` is the number
+of new items per old one. A nested stack that would not fit in one slot stays until it is taken out. Rules use the same triggers and
+places as the merges, and their version is part of the fingerprint. They touch no recipe, loot or tag. Used by Creative Frames
+(`convert/FrameStacks`, [plan_creative_frames.md](plan_creative_frames.md) step 3b), whose old items must not be in a `merges` list.
+
 **Merges collapse mixed ingredients.** A merge runs `replaceInput(purged -> survivor)` over every recipe, and KubeJS
 replaces the whole ingredient that matches the purged item, not just that item: an any-of ingredient naming a purged
 item becomes the survivor alone. Soap's six-fat ingredient (Compat `misc_mods.js`) named Delightful's Animal Oil Bottle

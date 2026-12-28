@@ -4,7 +4,10 @@
 	"package": "com.SaintAlfonzo.creativeframes.mixin",
 	"compatibilityLevel": "JAVA_17",
 	"plugin": "com.SaintAlfonzo.creativeframes.FramesMixinPlugin",
-	"mixins": [],
+	"mixins": [
+		"ContraptionOldFramesMixin",
+		"TemplateOldFramesMixin"
+	],
 	"client": [],
 	"injectors": {
 		"defaultRequire": 1
