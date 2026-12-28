@@ -79,5 +79,9 @@ if (global.CD) global.CD.genPut('food_types', 'hearthandharvest', {
    "charred_marshmallow_stick"
   ]
  },
- "canned": {}
+ "canned": {
+  "canned_cheese_slice": [
+   "goat_cheese_slice"
+  ]
+ }
 })

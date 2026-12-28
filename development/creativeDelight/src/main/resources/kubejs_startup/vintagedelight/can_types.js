@@ -648,37 +648,6 @@ if (global.CD) global.CD.genPut('can_types', 'vintagedelight', {
    ],
    "texture": "canned_goods:items/canned_food"
   },
-  "canned_cheese_slice": {
-   "section": "dairy",
-   "existing": false,
-   "name": "Canned Cheese Slices",
-   "servings": 4,
-   "hunger": 5,
-   "modifier": 0.8,
-   "meat": false,
-   "fast": true,
-   "always": false,
-   "glow": false,
-   "effects": [],
-   "sources": [
-    "cheese_slice"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "cheese_slice"
-       ],
-       "n": 4
-      }
-     ]
-    }
-   ],
-   "pot": true,
-   "texture": "canned_goods:items/canned_food"
-  },
   "canned_cucumber_salad": {
    "section": "salad",
    "existing": false,
