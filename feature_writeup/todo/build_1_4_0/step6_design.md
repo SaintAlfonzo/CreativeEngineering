@@ -11,10 +11,10 @@ pick, not an owner ruling. Method names are official; the SRG name for the mixin
 |---|---|---|
 | 1 | Brief 5.4 (stop three handlers, restore by hand in Clone) duplicates items: FTB Quests and Moonlight copy items in Clone while the gamerule reads off | Scoped gamerule instead, section 1 |
 | 2 | Cozy cannot store Wander without a home (`CatFeatureState` throws "Cat mode requires a home") | Bedless wander is Cozy Follow plus DI command 0 (B100) |
-| 3 | Cozy's Guard only warns the owner and makes the monster glow; it never attacks | Cats keep it. Default; tell the owner |
-| 4 | Axolotl and frog attack, but their brain AI fights added goals | Left out of guarding, against the letter of B100 with B107. Tell the owner |
+| 3 | Cozy's Guard only warns the owner and makes the monster glow; it never attacks | Right as it is: cats attack only with the Feather on a Stick (B114) |
+| 4 | Axolotl and frog attack, but their brain AI fights added goals | They guard by marking (section 2.3a), like pets that cannot attack (B116) |
 | 5 | Likely bug today: Cozy cats are forced to DI command 0, and DI lets `FollowOwnerGoal` run only at command 2, so a cat in Follow would not follow | Fixed by section 2.2; confirm in game first |
-| 6 | IE's Chemthrower and the Dreams & Desires seething fan use the id `lava` | "Shields cant block lava" (B88) covers them too |
+| 6 | IE's Chemthrower and the Dreams & Desires seething fan use the id `lava` | They can be blocked (B115): only `Entity.lavaHurt` counts as real lava, section 3.1a |
 
 ## 1. End death (`misc-gameplay #5`), Creative Compat
 
@@ -141,11 +141,29 @@ Follow = Cozy FOLLOW + DI 2. Bedless wander = Cozy FOLLOW + DI 0, not sitting. W
 
 **Main risk:** the click takes a mod's own empty-hand action, such as mounting. For an elephant or grizzly bear, check first; if the click mounts, require sneaking for that type.
 
+### 2.3a Marking guards (B116, replaces B107)
+
+Every own pet that has slept at a bed gets the guard mode. Pets in `guard_pets` attack (2.3); all others mark, axolotl and frog
+included. So the tag no longer decides who can guard, only how.
+
+- **Click, state, post, config:** as in 2.3. Drop the "in the tag" condition from the click; pick the goals by the tag.
+- **Goal** `PetGuardMarkGoal`, in place of `PetGuardTargetGoal`: every 20 ticks look for the nearest visible `Enemy` within `guardRadius` of the
+  post. Found, and no mark in the last 200 ticks: glow the monster for 60 ticks and send the line. Never set a target. For axolotl and frog
+  do this from the server tick of the pet, not as a goal, and leave their movement alone (they stay free, near the post only by chance).
+- **Hotbar line:** `HotbarMessages.send` to the owner when online and in the same dimension. Lang `message.creativecompat.pet.marked`
+  "%s has marked a hostile" (pet name). Pets that attack send none (default).
+- **Cats:** Cozy already glows the monster and warns (`CatHomeGoal.warn`, 200 tick cooldown, 60 tick glow). Only its text changes: set
+  `home.cozys-improved-cats.guard_warning` to "%s has marked a hostile" (it passes the monster as a second argument, which may stay unused).
+  Check that `MessageUtil.send` with `true` means the hotbar.
+- **Cats attack** only through `FeatherAttackGoal` (B114): add no guard target goal to them.
+- **Tests:** in 2.4 the sugar glider is no longer refused: it marks a zombie, the owner gets one line, the zombie loses no health; a second line
+  only after 10 s; a cat in Guard marks and never attacks, and attacks a mob hooked with the feather.
+
 ### 2.4 Tests
 
 - **Headless** (`tools/test_pets.sh`): extend `ClickModesTest` with the bedless cycle Sit -> Follow -> Wander -> Sit; new `PetGuardTest` for click result by (command scheme, sitting, guarding,
   slept, in tag) and for the end of the state; the 0/1/2 meaning per scheme.
-- **Server:** wolf that slept guards and kills a zombie; one that never slept does not; sugar glider refused; guard after a chunk reload and after revival; Cozy cat follows, then wanders without a bed;
+- **Server:** wolf that slept guards and kills a zombie; one that never slept does not; sugar glider marks (2.3a); guard after a chunk reload and after revival; Cozy cat follows, then wanders without a bed;
   old saved cat migrates once.
 - **Live only:** patrol feel, flying and swimming pets, cycle order per mod.
 
@@ -162,7 +180,8 @@ Target table: [shields_matrix.md](../../investigations_1.4.0/shields_matrix.md) 
 | `onFire` with the projectile flag (dispenser charge) | remove `onFire` from `armor_piercing.json` | Same, by live flags |
 | `mob` or `player` with the fire flag (foxhound, incendiary minigun) | none | Same, by live flags |
 | `biomancy.corrosive_acid_projectile` | `chemical.json` | Chemical, facing |
-| `lava` | new `shield_never.json` | Never blocked, no wear. `create.fan_lava` stays fire |
+| `lava` from `Entity.lavaHurt` | none; decided by scope, 3.1a | Never blocked, no wear |
+| `lava` from elsewhere (IE Chemthrower, seething fan) | already fire | Fire (B115), like `create.fan_lava` |
 | `anvil`, `fallingBlock`, `fallingStalactite`, `fallingIcicle` | new `from_above.json`; `fallingIcicle` out of `cold.json` | Physical, looking up |
 | `stalagmite`, `icicle`, `biomancy.spike_fall_on` | new `from_below.json`; `icicle` out of `cold.json`; the Biomancy id into `piercing.json` | Physical, looking down |
 | `create.mechanical_saw`, `create.mechanical_drill`, `create.mechanical_roller`, `create.crush`, `ieSawmill`, `ieCrushed`, `spinning_rotor` | new `machine_hit.json`; `spinning_rotor` also `blunt.json` | Physical, facing the block |
@@ -181,6 +200,18 @@ Target table: [shields_matrix.md](../../investigations_1.4.0/shields_matrix.md) 
 
 Files only add tags; live flags add theirs on top. Update each file's `description`.
 
+### 3.1a Real lava against other lava damage (B115)
+
+Vanilla lava and the lava cauldron hurt through `Entity.lavaHurt` (`m_20093_`). The Chemthrower (`ChemthrowerShotEntity`) and the seething fan
+(`DesireFanProcessingTypes$SeethingType.affectEntity`, 10 damage) call `hurt(DamageSource.LAVA, x)` directly [read]. All share the one static source, so
+the id cannot tell them apart.
+
+- Mixin on `Entity.lavaHurt`, HEAD and RETURN: a thread-local flag "real lava", cleared at server tick start. Only server side.
+- `verdict` step 1 becomes "id `lava` and the flag is set -> false". There is no `shield_never.json`.
+- Without the flag: fire, with the same gate and rules as `create.fan_lava`. Chemthrower: hold the shot's position for the call (as for the turret
+  bullets in `HitOrigin`), so it needs facing. The fire it sets afterwards follows the burning tick rule.
+- Test rows: real lava 4 -> 4 on every tier; seething fan 10 -> 10, 5, 7.5, 3.5, 0, 0, 0, 0 (copper to dragon); Chemthrower in front blocked, behind not.
+
 ### 3.2 Java
 
 - **`ShieldCategory`:** add `FIRE_PHYSICAL("fire_physical", PHYSICAL, id("fire_physical"))` after `EXPLOSION`. This solves the order problem: `classify` returns the first match, so today fireballs and the
@@ -192,7 +223,7 @@ Files only add tags; live flags add theirs on top. Update each file's `descripti
 - **`ShieldConfig.reduction(tier, category, source)`** returns `float` (42.5, 67.5, 97.5). FIRE_PHYSICAL: `(fire + physical) / 2F`, fire from the breakdown or else the blanket. Callers: `ShieldBlocking`,
   `ShieldBlockHandler` (`reductionPct` becomes float). `ShieldTooltip` uses the group overload, unchanged. `ShieldEffects` picks up the new filter name by itself; name it in the `CEQConfig` comment.
 - **`ShieldBlocking.verdict`**, after the effect tick check:
-  1. `shield_never` tag -> false
+  1. real lava (3.1a) -> false
   2. tick gate, as today
   3. reduction <= 0 -> false; gate -> true
   4. `from_above` -> `getXRot() <= -lookAngle`; `from_below` -> `getXRot() >= lookAngle` (looking down is positive)

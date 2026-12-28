@@ -135,6 +135,9 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B111 | extends B110, answers of the [map](investigations_1.4.0/copycat_framed_map.md) section 8 | Look: "Dark wood": the copycat textures of the map's section 6 with palette `framedblocks:textures/block/framed_block.png`, `palette_swap.py`; resource pack "Copycat Framed Block" off. Wrench: "Same as copycats". Half twins: "Keep all seven" (38 blocks dropped, 105 stay). Recipes: "all copycat/framed blocks are made from crafting a framed block (simplest plank and stick recipe) and stonecutting or using those blocks in crafting patterns. use crafting patterns for the standard block shapes, stonecutting for the rest" |
 | B112 | replaces B111's stonecutting | "swap stonecutting for framed saw usage. all framed blocks are in the framed saw, more efficient than the shaped crafting recipes with framed blocks (similar to stonecutter)" |
 | B113 | `cooking-recipes #2` | "split the assembly collisions by changing recipe order": no two assemblies share a start item and first step; only the order changes, not the ingredients. Step 2c |
+| B114 | cats, answers A17 | "cats only attack with the feather on a stick": a guarding cat marks and alerts, it does not attack by itself |
+| B115 | shields, replaces a part of A18 | "chemthrower lava and seething fan can be blocked by shields": only touching real lava is never blocked |
+| B116 | pets, replaces B107 | "any mob that cant attack still has a guard mode after resting, where they mark mobs and alert the owner. owners should be alerted by a hotbar message saying 'PETNAME has marked a hostile'" |
 
 B100 to B112 (B107 to B112 in later rounds) were given in the investigation session on 2026-12-27 and relayed here.
 
@@ -169,10 +172,11 @@ wins; audit defaults no ruling names stand as written there.
   crafting pattern (B112); check first that the saw can make another mod's block.
 - A16 (step 6 design, [step6_design.md](todo/build_1_4_0/step6_design.md)): End death keeps XP and Curse of Vanishing items, and
   counts deaths by other players (`misc-gameplay #5`).
-- A17 (B100, B107): cats keep Cozy's Guard, which warns and marks the monster but never attacks. Axolotls and frogs attack but
-  cannot guard, because their own AI works against added goals. Guard radius 10, chase limit 16, bed within 32 blocks.
+- A17 (B100, B114, B116): axolotls and frogs guard by marking, because their own AI works against an attack goal. Pets that
+  attack while guarding send no hotbar line. Guard radius 10, chase limit 16, bed within 32 blocks; a mark glows for 3 s and the
+  line comes at most every 10 s, the times Cozy uses for cats.
 - A18 (B87 to B90, B109): looking up or down for a shield means 45 degrees or steeper. A machine hit with no machine block found
-  nearby is blocked from any side. The Chemthrower's lava and the seething fan are never blocked, as they share lava's id.
+  nearby is blocked from any side. The Chemthrower's lava and the seething fan (B115) count as fire, like Create's lava fan.
 - A7: stacks of the removed dragon egg shell knife swap to the netherite knife (the new smithing base).
 
 ## Investigation results
@@ -235,7 +239,7 @@ ruled above join the step of the jar they touch.
 | 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java), B63 dyeing, B66, B67 (tip code), B68, B85 (trim drawing), B87 to B89 (damage tags), B92, dictionary keys of B93, B97 (dimension gate) | agent | no | not run | step 1 |
 | 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38, B41, B44, B48, B50 to B57, B59, B62, B70, B71, B93 (kitchen blocks), B97 (its tips), B103, B105 (oven names and tooltips) | agent | no | not run | step 3 |
 | 5 | Raspberry Pie (R4 wave 6), B30 | agent | no | not run | step 3 |
-| 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust), B59 to B62, B87 to B91 (Equipment, with B74), B97 (Compat tips), B98 to B101, B104 to B109, waystone tag with its code (A13) | agent | no | not run | step 3 |
+| 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust), B59 to B62, B87 to B91 (Equipment, with B74), B97 (Compat tips), B98 to B101, B104 to B109, B114 to B116, waystone tag with its code (A13) | agent | no | not run | step 3 |
 | 6b | **On hold (2026-12-27).** Copycat and framed merge (B102, B110 to B112, A14, A15): the owner made it its own mod, see [plan_creative_frames.md](plan_creative_frames.md); do not build from B110 to B112 | agent | no | not run | stays in 1.4.0, but this build does not touch it now (owner, 2026-12-27, relayed by the investigation session); open items in [plan_creative_frames_decisions.md](plan_creative_frames_decisions.md) |
 | 7 | Food families, one dump, can types (R4 wave 8, the two cans of B96); then JEI order fill, [plan_jei_order.md](plan_jei_order.md) steps 3 to 6 (B69) | agent | no | not run | steps 2, 4, 5 |
 | 8 | Lists from the build for the owner: B13 leaf list, B24 changes, B38 keg table, B39 renames; audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
