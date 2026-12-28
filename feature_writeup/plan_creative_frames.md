@@ -153,6 +153,8 @@ The main ones were listed to the owner on 2026-12-28; the owner answered with th
 - 4c: the 7 headstocks are "Framed Headstock (style)". Hidden old items keep their old names, so a block that stayed old can be told apart.
 - 4c: Copycats+' "Hold Shift" lines stay, reworded. The Schematicannon line stands on the Framed Block and in a loading tip only.
 - 4c: the new blocks count as wood when dropped (they float and burn), as FramedBlocks' do; copycat shapes stay metal, as before.
+- 5b: a hand counts as the right tool for every framed block, so the look-at tooltip shows a check mark; breaking copycat shapes by hand is about
+  three times as fast as before, like the other framed shapes.
 - 4d: the shown list and the hidden items come from the block table (`tools/gen_frame_jei.py`). Old items hide whenever the mod is there, also with
   the conversion switched off.
 - 3f: Slope Layer keeps Copycats+' half-high collision: CF31 names only Slope and Vertical Slope.

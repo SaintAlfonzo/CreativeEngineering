@@ -14,6 +14,7 @@
 //   /frt slopes X Z           slope height, plants on filled blocks, fire and explosion rules
 //   /frt panel X Z            every trapdoor of the pack in a Framed Panel (decor-and-framed-blocks #17)
 //   /frt print build|check|overbuild|overcheck X Z    special blocks through the Schematicannon with exactly the items Create asks for
+//   /frt broken X Z           filled doors broken by a player, TNT and a removed floor
 //   /frt others X Z           what other jars of the pack do with these blocks: plant in an empty pot, sounds, walk speed tag
 //   /frt recipes              a recipe for each shown item, none for an old one
 //   /frt gallery X Z          all blocks, empty and filled, for the client shots
@@ -44,6 +45,7 @@
 	const $FrBlock = Java.loadClass('net.minecraft.world.level.block.Block')
 	const $FrBlocks = Java.loadClass('net.minecraft.world.level.block.Blocks')
 	const $FrTrap = Java.loadClass('net.minecraft.world.level.block.TrapDoorBlock')
+	const $FrGlue = Java.loadClass('com.simibubi.create.content.contraptions.glue.SuperGlueEntity')
 	const $FrNeed = Java.loadClass('com.simibubi.create.content.schematics.requirement.ItemRequirement')
 	const $FrTable = Java.loadClass('com.SaintAlfonzo.creativeframes.table.FrameTable')
 	const $FrDoubles = Java.loadClass('com.SaintAlfonzo.creativeframes.stack.Doubles')
@@ -274,7 +276,8 @@
 				let pressed = p.powered == 'true' || p.power != null && p.power != '0'
 				let stays = id == 'framedblocks:framed_vertical_stairs' && p.type != 'vertical' || id == 'framedblocks:framed_slope' && p.yslope == 'true'
 					|| /button|plate/.test(id) && pressed
-				out.push({ id: id, to: c[id], s: e.s, p: p, a: INNER[n % 5], b: INNER[(n + 1) % 5], extra: extra, door: door, stays: stays, n: n,
+				let to = id == 'framedblocks:framed_slope' && p.type == 'horizontal' ? 'copycats:copycat_vertical_slope' : c[id]
+				out.push({ id: id, to: to, s: e.s, p: p, a: INNER[n % 5], b: INNER[(n + 1) % 5], extra: extra, door: door, stays: stays, n: n,
 					at: pos(X + 2 * (n % 60), Y, Z + 2 * Math.floor(n / 60)), two: id.indexOf('_double_') > 0 })
 				n++
 			})
@@ -425,7 +428,7 @@
 			verdict('oldbuild', 'template', man.save(name), '')
 			// contraption: motor, bearing, the sample glued together on top
 			sample(level, X + 20, Y + 2, Z + 100)
-			run(server, 'summon create:super_glue ' + (X + 20) + ' ' + (Y + 2) + ' ' + (Z + 100) + ' {From:[0.0d,0.0d,0.0d],To:[3.0d,1.0d,2.0d]}')
+			level.addFreshEntity(new $FrGlue(level, new $FrBox(X + 20, Y + 2, Z + 100, X + 23, Y + 3, Z + 102)))   // /summon would reset its box
 			run(server, 'setblock ' + (X + 21) + ' ' + (Y + 1) + ' ' + (Z + 100) + ' create:mechanical_bearing[facing=up]')
 			run(server, 'setblock ' + (X + 21) + ' ' + Y + ' ' + (Z + 100) + ' create:creative_motor[facing=up]')
 		})
@@ -526,9 +529,14 @@
 
 	const FLOOR = { d: 'up', x: 0.5, y: 1, z: 0.5 }
 
+	/** Items that put down several boards at once: [boards]. They have no block of their own. */
+	const BOARDS = { 'copycats:copycat_box': 6, 'copycats:copycat_catwalk': 3 }
+	const BOARD = 'copycats:copycat_board'
+
 	function shown() {
-		return arr($FrTable.get().rows()).filter(r => r.shown() && r.block() != null && hasItem(String(r.id())) && hasBlock(String(r.block())))
-			.map(r => ({ id: String(r.id()), block: String(r.block()), all: [String(r.block())].concat(arr(r.also()).map(String), arr(r.siblings()).map(String)), kind: String(r.kind()), line: r.line() }))
+		let block = r => String(r.id()) in BOARDS ? BOARD : String(r.block())
+		return arr($FrTable.get().rows()).filter(r => r.shown() && r.block() != null && hasItem(String(r.id())) && hasBlock(block(r)))
+			.map(r => ({ id: String(r.id()), block: block(r), all: [block(r)].concat(arr(r.also()).map(String), arr(r.siblings()).map(String)), kind: String(r.kind()), line: r.line() }))
 	}
 	/** Puts an item down as a player: on the floor, else at the wall behind. */
 	function put(p, level, at, id, n) {
@@ -579,6 +587,10 @@
 			}
 			if (p.getMainHandItem().getCount() != 1) why.push('placing took ' + (2 - p.getMainHandItem().getCount()))
 			hold(p, null)
+			if (r.id in BOARDS) {
+				let st = at_(level, at).p, n = DIRS.filter(d => st[d] == 'true').length
+				if (n != BOARDS[r.id]) why.push('boards=' + n + ' want=' + BOARDS[r.id])
+			}
 			let texts = () => parts(level, at, ids).map(q => data(level, q)), names = () => { let l = []; texts().forEach(t => { l = l.concat(inner(t)) }); return l }
 			let count0 = parts(level, at, ids).length, used = fill(p, level, at, ids, 16, most), n = names().length, strong = 0
 			if (n == 0) notes.push('takes_no_inner')
@@ -600,6 +612,7 @@
 				alive('reinforcement')
 				let g = tool('minecraft:glowstone_dust', 2)
 				if (g != 1 || !texts().some(t => on(t, 'glowing'))) notes.push('no_glow')
+				else if (/torch/.test(r.id)) notes.push('own_light=' + level.getBlockState(at).getLightEmission(level, at))   // a torch keeps its own
 				else if (level.getBlockState(at).getLightEmission(level, at) != 15) why.push('light=' + level.getBlockState(at).getLightEmission(level, at))
 				alive('glow')
 				let old = String(level.getBlockState(at))
@@ -627,9 +640,9 @@
 			p.getInventory().clearContent()
 			drops(level, at, 4)
 			dig(p, at)
-			let d = plus(drops(level, at, 4), held(p)), own = r.id == 'creativeframes:horizontal_layer' ? 'copycats:copycat_layer' : r.id
+			let d = plus(drops(level, at, 4), held(p)), own = r.id == 'creativeframes:horizontal_layer' ? 'copycats:copycat_layer' : r.id in BOARDS ? BOARD : r.id, times = BOARDS[r.id] || 1
 			if (parts(level, at, ids).length != 0) why.push('still there')
-			if (d[own] != 1) why.push('dropped itself ' + (d[own] || 0) + ' times')
+			if (d[own] != times) why.push('dropped ' + (d[own] || 0) + ' of ' + times + ' ' + own)
 			if ((d[STONE] || 0) != n) why.push('dropped ' + (d[STONE] || 0) + ' of ' + n + ' inner')
 			if ((d[STRONG] || 0) != strong) why.push('dropped ' + (d[STRONG] || 0) + ' of ' + strong + ' reinforcement')
 			verdict('life', r.id, why.length == 0, (why.length ? 'why="' + why.join('; ') + '" ' : '') + 'parts=' + count0 + ' inner=' + n + ' drops=' + show(d) + ' notes=' + notes.join('+'))
@@ -847,7 +860,7 @@
 
 	// ---------------------------------------------------------------- second pieces and rows
 
-	function filledData(id, n) { return /^framedblocks:|^creativeframes:(?!iron_fence_gate)/.test(id) ? '{camo:' + camo(n) + ',updated:2b}' : copycat(n) }
+	function filledData(id, n) { return /^framedblocks:|^dramaticdoors:|^creativeframes:(?!iron_fence_gate)/.test(id) ? '{camo:' + camo(n) + ',updated:2b}' : copycat(n) }
 	function stack(level, X, Z) {
 		begin('stack')
 		let seen = {}, todo = []
@@ -914,6 +927,11 @@
 			})
 			if (made == null) { verdict('rows', r.id, false, 'no click goes on with it, axes=' + (axes || '?') + ' from=' + String(st)); return }
 			click(p, level, at, made.f)
+			if (/copycat_(slab|panel)$/.test(r.id)) {   // these go on in a plane: the next click takes the next free side
+				let n = DIRS.filter(d => at_(level, pos(at.getX() + STEP[d][0], at.getY() + STEP[d][1], at.getZ() + STEP[d][2])).id == base.id).length
+				verdict('rows', r.id, made.took == 1 && n == 2 && p.getMainHandItem().getCount() == 2, 'plane, neighbors=' + n + ' tries=' + tries)
+				return
+			}
 			let s = STEP[made.d], far = at_(level, pos(at.getX() + 2 * s[0], at.getY() + 2 * s[1], at.getZ() + 2 * s[2]))
 			verdict('rows', r.id, made.took == 1 && far.id == base.id, 'axes=' + (axes || '-') + ' went=' + made.d + ' took=' + made.took + ' second=' + far.id + ' tries=' + tries)
 		}))
@@ -994,6 +1012,48 @@
 		end('slopes')
 	}
 
+	// ---------------------------------------------------------------- doors broken in every way
+
+	/** Each filled part of a door, broken by a player at each part, by TNT and by a removed floor: one door and every inner block come out. */
+	function broken(server, level, X, Z) {
+		begin('broken')
+		let kinds = [['dramaticdoors:tall_framed_door', 'third', ['lower', 'middle', 'upper']], ['dramaticdoors:tall_framed_iron_door', 'third', ['lower', 'middle', 'upper']],
+			['framedblocks:framed_iron_door', 'half', ['lower', 'upper']], ['creativeframes:gold_door', 'half', ['lower', 'upper']], ['copycats:copycat_door', 'half', ['lower', 'upper']], ['creativeframes:short_framed_door', null, [null]]]
+		let cases = []
+		kinds.forEach(k => k[2].map((part, i) => [i]).concat([k[2].map((part, i) => i)]).forEach(full => {
+			k[2].forEach((part, i) => cases.push({ k: k, full: full, how: 'player_' + (part || 'only'), i: i }))
+			cases.push({ k: k, full: full, how: 'floor', i: 0 }, { k: k, full: full, how: 'tnt', i: 0 })
+		}))
+		cases.forEach(c => {
+			let at = pos(X, Y + 1, Z), p = null, name = c.k[0] + '_filled_' + c.full.map(i => c.k[2][i] || 'only').join('+') + '_' + c.how, thrown = ''
+			step(() => {
+				p = fake(level, 'FrtBreak')
+				for (let x = -3; x <= 3; x++) for (let z = -3; z <= 3; z++) for (let y = 0; y <= 5; y++) level.setBlock(pos(X + x, Y + y, Z + z), (y == 0 ? $FrBlocks.OBSIDIAN : $FrBlocks.AIR).defaultBlockState(), 18)
+				drops(level, at, 8)
+				c.k[2].forEach((part, i) => {
+					let want = { facing: 'north' }
+					if (c.k[1] != null) want[c.k[1]] = part
+					set(level, at.above(i), stateOf(c.k[0], want), c.full.indexOf(i) >= 0 ? filledData(c.k[0], INNER[2 + i]) : null)
+				})
+				c.want = c.full.map(i => INNER[2 + i][0])
+				c.ready = c.k[2].map((part, i) => inner(data(level, at.above(i)))).reduce((a, b) => a.concat(b), []).length == c.full.length
+				try {
+					if (c.how == 'floor') level.destroyBlock(at.below(), false)
+					else if (c.how == 'tnt') run(server, 'summon minecraft:tnt ' + X + '.5 ' + (Y + 1) + ' ' + (Z + 1) + '.5 {Fuse:1}')
+					else dig(p, at.above(c.i))
+				} catch (err) { thrown = ' thrown=' + err }
+			})
+			wait(4)
+			step(() => {
+				let d = plus(drops(level, at, 8), held(p)), left = c.k[2].filter((part, i) => at_(level, at.above(i)).id == c.k[0]).length, ok = c.ready && thrown == '' && left == 0 && d[c.k[0]] == 1
+				c.want.forEach(n => { if (d[n] != 1) ok = false })
+				if (INNER.some(n => n != null && c.want.indexOf(n[0]) < 0 && d[n[0]])) ok = false
+				verdict('broken', name, ok, 'ready=' + c.ready + ' left=' + left + ' drops=' + show(d) + thrown)
+			})
+		})
+		end('broken')
+	}
+
 	// ---------------------------------------------------------------- trapdoors in a panel, recipes
 
 	function panel(level, X, Z) {
@@ -1026,18 +1086,19 @@
 	function recipes(server) {
 		begin('recipes')
 		step(() => {
-			let makes = {}, saw = {}, skipped = 0
+			let makes = {}, saw = {}, values = {}, skipped = 0
 			arr(server.getRecipeManager().getRecipes()).forEach(r => {
 				let out = null
 				try { out = r.getResultItem() } catch (err) { skipped++ }
 				if (out == null || out.isEmpty()) return
-				let id = itemId(out)
+				let id = itemId(out), sawn = String($FrReg.RECIPE_SERIALIZERS.getKey(r.getSerializer())) == 'framedblocks:frame'
+				if (sawn && r.isDisabled()) { values[id] = true; return }   // only says what the item is worth in the saw
 				makes[id] = (makes[id] || 0) + 1
-				if (String($FrReg.RECIPE_SERIALIZERS.getKey(r.getSerializer())) == 'framedblocks:frame') saw[id] = (saw[id] || 0) + 1
+				if (sawn) saw[id] = (saw[id] || 0) + 1
 			})
 			shown().forEach(r => { total++; if (!makes[r.id]) verdict('recipes', r.id, false, 'no recipe makes it') })
 			Object.keys(converts()).forEach(id => { total++; if (makes[id]) verdict('recipes', id, false, 'old item, ' + makes[id] + ' recipes make it') })
-			say('recipes framing_saw_results=' + Object.keys(saw).length + ' other_mods=' + Object.keys(saw).filter(k => k.indexOf('framedblocks:') != 0).length + ' unread=' + skipped)
+			say('recipes framing_saw_results=' + Object.keys(saw).length + ' other_mods=' + Object.keys(saw).filter(k => k.indexOf('framedblocks:') != 0).length + ' value_rows=' + Object.keys(values).length + ' unread=' + skipped)
 		})
 		end('recipes')
 	}
@@ -1229,6 +1290,7 @@
 				else if (a[0] == 'slopes') slopes(server, level, x, z)
 				else if (a[0] == 'panel') panel(level, x, z)
 				else if (a[0] == 'recipes') recipes(server)
+				else if (a[0] == 'broken') broken(server, level, x, z)
 				else if (a[0] == 'others') others(level, x, z)
 				else if (a[0] == 'print') print(server, level, a[1], Number(a[2]), Number(a[3]))
 				else if (a[0] == 'gallery') gallery(server, level, x, z)

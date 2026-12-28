@@ -26,6 +26,12 @@
 - **Fixed:** Dedicated servers failed to start with the pack's world physics mod.
 - **Removed:** Dimensional Paintings and Witch Mobility; their items and brooms are gone from worlds.
 
+## Framed Blocks <!-- icon: copycats:copycat_block -->
+
+- **Changed:** Framed Blocks and copycats are one set; place a second piece for double blocks; new doors, trapdoors and buttons; old ones change over [two sets].
+  - Create wrench turns, Engineer's Hammer empties, Engineer's Screwdriver turns the texture.
+  - No zinc recipes; schematics keep the insides.
+
 ## Copper and Iron Aging <!-- icon: create:fluid_pipe -->
 
 - **Changed:** Design n' Decor Copper Boilers, Copper Bolts, Copper Catwalks and Copper Floodlights age and take wax [stayed plain].

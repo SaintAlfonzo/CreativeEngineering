@@ -337,6 +337,46 @@ shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').r
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
 look the lines "others no_camo_speed": blocks nobody walks on (buttons, signs, plates) may lack the tag, full blocks, slabs, stairs and slopes may not
 
+## FRM-17 | Each trapdoor of the pack, clicked on a Framed Panel on the floor and at a wall: accepted or refused, with the reason
+@group A
+@boot 2
+@commands `/frtrap` (frames_trapdoor_probe.js): every item whose block is a TrapDoorBlock, is tagged as a trapdoor or has trapdoor in its id; one click by a player in survival on an empty Framed Panel (floor, wall), then the panel is broken by hand
+@pass bad=0: a trapdoor goes in exactly when its block is a TrapDoorBlock with half, open and facing, except the two of Copycats+, which are refused; the item is used once and comes back once
+@fails an ok=false line: with reason click_...: the click did not reach the panel; back other than 1/1: an item is lost or doubled
+> gamerule doTileDrops true
+> gamerule doMobSpawning false
+> forceload add 62480 1168 62495 1183
+sleep 5
+> frtrap 62488 1176
+waitlog \[frtrap\] end= 120
+expect \[frtrap\] end=done
+expect \[frtrap\] sum=trapdoors accepted=\d\d+ refused=\d+ with_data=\d+ bad=0
+expect \[frtrap\] case=minecraft:oak_trapdoor ok=true accepted=true
+expect \[frtrap\] case=minecraft:iron_trapdoor ok=true accepted=true
+reject \[frtrap\] (.*ok=false|error)
+> forceload remove 62480 1168 62495 1183
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+look the lines with accepted=true data=true: framed trapdoors and others with data go in, but the panel shows them empty or plain
+
+## FRM-18 | Filled doors broken by a player at each part, by TNT and by a removed floor
+@group A
+@boot 2
+@commands `/frt broken`: tall, normal and short framed doors with an inner block in each part alone and in all parts
+@pass sum=broken bad=0: nothing is thrown, no part stays, one door and each inner block come out once
+@fails TallDoorDropsMixin (Dramatic Doors gives a list nobody may add to); a server crash in this row = the same from TNT
+> gamerule doMobSpawning false
+> gamerule doFireTick false
+> gamerule doTileDrops true
+> forceload add 62496 1184 62543 1215
+sleep 5
+> frt broken 62520 1200
+waitlog \[frt\] end= 120
+expect \[frt\] end=broken
+expect \[frt\] sum=broken n=\d+ bad=0
+reject \[frt\] (.*ok=false|error)
+> forceload remove 62496 1184 62543 1215
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
 ## FRM-15 | The converted world after one more restart
 @group A
 @boot 3

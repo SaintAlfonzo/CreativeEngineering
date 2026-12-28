@@ -50,6 +50,7 @@ prefix, its owner doc and the renamed ones are in
 | Plantable items | [plantable.md](plantable.md) | `PT-` |
 | Dyeing | [dyeing.md](dyeing.md) | `DY-` |
 | Furniture storage | [furniture_storage.md](furniture_storage.md) | `NS-` |
+| Creative Frames (merged framed and copycat blocks) | [creative_frames.md](creative_frames.md) | `FRM-` |
 | Placed treated sticks | [treated_sticks.md](treated_sticks.md) | `TSK-` |
 | Gold panning | [gold_panning.md](gold_panning.md) | none |
 | Mixed jars | [mixed_jars.md](mixed_jars.md) | `MJ-` |

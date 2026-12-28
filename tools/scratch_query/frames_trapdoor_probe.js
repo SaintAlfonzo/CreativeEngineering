@@ -6,7 +6,7 @@
 //
 // Create takes a block when it is a TrapDoorBlock with half, open and facing (CopycatSpecialCases.isTrapdoorMaterial), before its deny tag, the
 // check for blocks with data and the shape check. So each refused one needs a reason here: not a TrapDoorBlock, a property is missing, or the click
-// never reached the panel. Lines: `[frtrap] case=ID ok= accepted= reason= data= floor= wall= back=`, `[frtrap] sum=`, `[frtrap] end=done`.
+// never reached the panel; Copycats+ keeps its own copycat blocks out. Lines: `[frtrap] case=ID ok= accepted= reason= data= floor= wall= back=`, `[frtrap] sum=`, `[frtrap] end=done`.
 // data=true: the trapdoor keeps something in a block entity (framed ones their inner block), which a panel does not carry: it shows the plain block.
 ;(() => {
 	const $FtStr = Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType')
@@ -66,15 +66,17 @@
 		let took = p.getMainHandItem().isEmpty()
 		p.gameMode.destroyBlock(q)
 		let got = items()[id] || 0
+		// a refused one may stand beside the panel instead
+		for (let x = -2; x <= 2; x++) for (let y = 0; y <= 3; y++) for (let z = -2; z <= 2; z++) if (idOf(at(x, y, z)) == id) got++
 		return { inside: inside, ok: inside != 'create:copycat_base' && inside != '-', took: took, back: got, res: res }
 	}
 	function check(item) {
 		let id = String($FtReg.ITEMS.getKey(item)), block = $FtBlock.byItem(item), t = String(block.defaultBlockState())
-		let trap = block instanceof $FtTrap, props = ['half=', 'open=', 'facing='].filter(k => t.indexOf(k) < 0), want = trap && props.length == 0
+		let trap = block instanceof $FtTrap, props = ['half=', 'open=', 'facing='].filter(k => t.indexOf(k) < 0), copycat = id.indexOf('copycats:') == 0, want = trap && props.length == 0 && !copycat
 		let floor = one(id, 'up'), wall = one(id, 'south'), both = floor.ok && wall.ok, data = block instanceof $FtEntity
 		// the item is used once and comes back once, whether it went in or not
 		let whole = floor.back == 1 && wall.back == 1 && (!floor.ok || floor.took) && (!wall.ok || wall.took)
-		let why = both ? '-' : !trap ? 'no_TrapDoorBlock' : props.length ? 'lacks_' + props.join('').replace(/=/g, '_') : 'click_' + floor.res + '_' + wall.res
+		let why = both ? '-' : copycat ? 'copycat_in_copycat' : !trap ? 'no_TrapDoorBlock' : props.length ? 'lacks_' + props.join('').replace(/=/g, '_') : 'click_' + floor.res + '_' + wall.res
 		let ok = whole && both == want
 		if (both) sum.yes++; else sum.no++
 		if (both && data) sum.data++

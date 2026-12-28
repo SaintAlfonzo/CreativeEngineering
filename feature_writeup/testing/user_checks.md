@@ -963,7 +963,6 @@ Each wants your eyes; the readings are the orchestrator's from the pictures ([ru
 - **TT-01** IP asphalt: hover Asphalt Concrete, its slab and its stairs. -> No "Increases walking speed" line on any; no Speed Multiplier line either (2026-11-02). | [tooltips.md](../tooltips.md)
 - **TT-02** Crushed piles: hover a Create Compressed crushed aluminium pile. -> Name only. | [tooltips.md](../tooltips.md)
 - **TT-09** No dead patterns: search `logs/latest.log` for `[addTooltipPattern]`. -> Every line reports more than 0 matches. | [tooltips.md](../tooltips.md)
-- **TT-10** Names: search JEI for "copycat slab". -> "Framed Copycat Slab" (FramedBlocks) and "Copycat Slab" (Copycats+) show as two distinct names. A placed Framed Copycat Chest's GUI title reads "Framed Copycat Chest", and the two gate doors are "Framed Copycat Gate" / "Framed Copycat Iron Gate". | [tooltips.md](../tooltips.md)
 - **TT-14** Grape lines gone: hover each grape and each grape seed in JEI. -> Name (and food / mod lines) only, no italic "can be found in... Biomes" or "needs sunlight" line. | [tooltips.md](../tooltips.md)
 - **TT-16** Underline (1.0.5): hover a diamond chestplate and a netherite sword in the inventory, over a few launches -> the line under the name sits below the spinning model, never across it | [tooltips.md](../tooltips.md)
 - **TT-17** AppleSkin in JEI (1.0.5): open the JEI recipe page of bread, hover the output slot and the catalyst column's crafting table -> the bread slot shows AppleSkin's hunger/saturation bar; the recipe slots also show tooltip images (bundles), like the item list | [tooltips.md](../tooltips.md)
@@ -1035,8 +1034,12 @@ Each wants your eyes; the readings are the orchestrator's from the pictures ([ru
 
 ## Decor and Framed Blocks (items_and_blocks)
 
+- **FRM-31** Creative Frames: look at a One-Way Window, item frame, plate and Collapsible Block holding the new tools -> the hints beside the crosshair name the Create wrench and Engineer's Hammer; left click changes each mode | `decor-and-framed-blocks #16`
+- **FRM-34** place a second piece into a block whose inner block framed blocks do not take -> "No second piece fits here: the block inside this one would be lost", nothing used up | `decor-and-framed-blocks #16`
+- **FRM-38** hold a tall framed door at a floor -> the preview shows all three blocks | `decor-and-framed-blocks #16`
+- **FRM-39** open a Framing Saw -> the empty input shows the Framed Block; cut a copycat shape -> the one you picked comes out | `decor-and-framed-blocks #16`
+- **FRM-40** hover the Create wrench, Engineer's Hammer and Screwdriver, and a Copycats+ block with Shift -> framed-block lines, no old tool or "Copycat" wording | `decor-and-framed-blocks #16`
 - **CQ-NS-02** NS-01 to NS-05 (chest menu, sheet and lamp unchanged) -> as written in furniture_storage.md | `blocks/framed-and-decor #12`
-- **CQ-TT-06** Resource pack `Copycat Framed Block` enabled (it is in the pack's default list); F3+T; hover a Framed Slab, a Framed Chest and the Framed Hammer in JEI; place a Framed Chest and open it -> names read Framed Slab, Framed Chest, Framed Hammer (no "Copycat" in any framed name or the chest title); the framed blocks still wear the Copycat textures | `blocks/framed-and-decor #2`
 - **CQ-BPT-02** (owner) Loom a bed-sized banner with a Botania (Tiny Potato), Immersive Engineering (Hammer), Buzzier Bees (Honeycomb) and Neapolitan (Chimpanzee) pattern; apply each to a Bedspreads bed and to a Customizable Elytra (wear it, F5) -> each pattern shows on the quilt and on both wings, placed like the mods' own patterns. | [fixes_compat.md](../fixes_compat.md)
 
 ## New Blocks (items_and_blocks)

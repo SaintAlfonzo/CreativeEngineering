@@ -140,6 +140,26 @@
   "client": false
  },
  {
+  "id": "FRM-17",
+  "file": "tools/scratch_query/batches/r1228/frames_server.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "never",
+  "why": "new row, plan_creative_frames.md 5b",
+  "tier": "T2",
+  "client": false
+ },
+ {
+  "id": "FRM-18",
+  "file": "tools/scratch_query/batches/r1228/frames_server.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "never",
+  "why": "new row, plan_creative_frames.md 5b",
+  "tier": "T2",
+  "client": false
+ },
+ {
   "id": "FRM-15",
   "file": "tools/scratch_query/batches/r1228/frames_server.qb",
   "section": 1,

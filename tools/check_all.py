@@ -63,7 +63,7 @@ TEST_EST = {
 	'test_afk': 1,
 	'test_dyeing': 12,
 	'test_paths': 1,
-	'test_frames': 1,
+	'test_frames': 30,
 	'test_frame_text': 2,
 	'test_brain_freeze': 1,
 	'test_brewing_heat': 1,

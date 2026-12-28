@@ -55,6 +55,7 @@ the note. A new note gets a link on its subsystem's line here (add a line for a 
 ## Machines, blocks, movement
 - **Recipes driven by config** — NCH.cfg, CEConfig recipe value, recipe tuning: [config-driven-recipe-values](config-driven-recipe-values.md)
 - **Create and IE machines** — components, coils, wire, Create config GUI, sawmill, sawblade, Power Grid: [ce-components-coils](ce-components-coils.md), [create-config-string-widget](create-config-string-widget.md), [sawblade-recipe-routing](sawblade-recipe-routing.md), [power-grid-port](power-grid-port.md)
+- **Creative Frames** — creativeframes, framed blocks, copycat, FramedBlocks, Copycats+, Framing Saw, conversion of old blocks, Schematicannon, tall door: [creative-frames](creative-frames.md)
 - **Block surfaces and dropped items** — walk speed, BlockRunner, camouflage, copycat, framed, sinking, soul sand, ItemPhysic, fire, lava, Creative Elements, new mod, melting, surface: [creative-elements-split](creative-elements-split.md), [blockrunner-speed-tiers](blockrunner-speed-tiers.md), [camo-walk-speed](camo-walk-speed.md), [sinking-blocks-investigation](sinking-blocks-investigation.md), [itemphysic-fire-lava-split](itemphysic-fire-lava-split.md)
 
 ## Gear, combat, effects

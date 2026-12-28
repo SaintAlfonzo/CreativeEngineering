@@ -177,8 +177,8 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
   fixes only); recipe ids keep the `creativecompat` namespace. The Botany Pots crop recipes and the two dimension tags
   (`kubejs/data/creativecompat/recipes/`, `tags/`, written by `tools/gen_botany_crops.py`) are copied into the jar since
   2026-11-22 (PR-CP-10); client
-  `kubejs/assets/creativecompat/kubejs/` (flower pot names, the Misc Mods, Quark, Supplementaries, Framed / Copycat and
-  flower pot tooltips). Each tree opens with `_compat_core.js`. The Compat tooltips call the pack's tooltip helpers
+  `kubejs/assets/creativecompat/kubejs/` (flower pot names, the Misc Mods, Quark, Supplementaries and flower pot tooltips; framed
+  and copycat lines moved to [creative_frames.md](creative_frames.md) 2026-12-28). Each tree opens with `_compat_core.js`. The Compat tooltips call the pack's tooltip helpers
   through `global.tooltips` (published by `client_scripts/tooltips.js`), at event time.
 
 - **Wave 2 carve from Creative Common (2026-11-24; [plan_wave2_publish.md](old_plans_need_execute/plan_wave2_publish.md), TODO `creative-common-publish #17`, `raspberry-pie-publish #25`):**

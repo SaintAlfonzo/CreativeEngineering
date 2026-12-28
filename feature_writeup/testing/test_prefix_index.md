@@ -134,6 +134,7 @@ same pass as the renames.
 | `FP-` | [feature_porting.md](../feature_porting.md) |  |  |  |
 | `FR-` | [fruits_delight.md](../fruits_delight.md) | CQ-FR (1), SQ-FR (5) |  |  |
 | `FTH-` | [flesh_that_hates.md](../flesh_that_hates.md) |  | creative_flesh.md | Creative Flesh (the mod that builds the Flesh That Hates plan) defines its phase tests here too |
+| `FRM-` | [creative_frames.md](../creative_frames.md) |  |  | new 2026-12-28, Creative Frames (`decor-and-framed-blocks #16`) |
 | `FS-` | [testing/fridge_sort/plan.md](../testing/fridge_sort/plan.md) |  |  |  |
 | `FX-` | [fixes_compat.md](../fixes_compat.md) |  | briefs/recipes_magic.md |  |
 | `GLD-` | [golden_food.md](../golden_food.md) | CQ-GLD (3), SQ-GLD (16) |  |  |
