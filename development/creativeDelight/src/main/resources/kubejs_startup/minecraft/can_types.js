@@ -1804,7 +1804,7 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "effects": [],
    "clear_effects": true,
    "sources": [
-    "t_milk_buckets"
+    "minecraft_milk_bucket"
    ],
    "recipes": [
     {
@@ -1812,7 +1812,7 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
      "inputs": [
       {
        "any": [
-        "minecraft_milk_bucket"
+        "t_milk_buckets"
        ],
        "n": 4
       }
