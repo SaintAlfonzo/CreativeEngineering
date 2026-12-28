@@ -28,9 +28,10 @@
 
 ## Framed Blocks <!-- icon: copycats:copycat_block -->
 
-- **Changed:** Framed Blocks and copycats are one set; place a second piece for double blocks; new doors, trapdoors and buttons; old ones change over [two sets].
-  - Create wrench turns, Engineer's Hammer empties, Engineer's Screwdriver turns the texture.
-  - No zinc recipes; schematics keep the insides.
+- **Changed:** Framed Blocks and copycats are one set; a second piece makes double blocks; new doors and buttons; old ones convert [two sets].
+  - Framed Block passes light, filled or not.
+  - Create wrench turns, Engineer's Hammer empties, Screwdriver turns textures.
+  - No zinc; schematics keep insides.
 
 ## Copper and Iron Aging <!-- icon: create:fluid_pipe -->
 
