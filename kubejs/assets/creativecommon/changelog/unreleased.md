@@ -28,7 +28,7 @@
 
 ## Framed Blocks <!-- icon: copycats:copycat_block -->
 
-- **Changed:** Framed Blocks and copycats are one set; a second piece makes double blocks; new doors and buttons; old ones convert [two sets].
+- **Changed:** Framed Blocks and copycats are one set; two pieces make doubles; new doors, trapdoors, buttons; old ones convert [two sets].
   - Framed Block passes light, filled or not.
   - Create wrench turns, Engineer's Hammer empties, Screwdriver turns textures.
   - No zinc; schematics keep insides.
