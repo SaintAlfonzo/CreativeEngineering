@@ -139,6 +139,8 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B115 | shields, replaces a part of A18 | "chemthrower lava and seething fan can be blocked by shields": only touching real lava is never blocked |
 | B116 | pets, replaces B107 | "any mob that cant attack still has a guard mode after resting, where they mark mobs and alert the owner. owners should be alerted by a hotbar message saying 'PETNAME has marked a hostile'". Same day: "pets that attack should also send the hotbar line. the other defaults are good" (confirms marking for axolotls and frogs, and at most one alert every 10 s per pet) |
 | B117 | `mob-and-block-tweaks #14`, replaces its "twice as late" | "set minimum sleepless nights in a row for phantom spawns to 5, regardless of day length" |
+| B118 | `kitchen #43` | Owner, 2026-12-28: "build a fix to keep the client updated on what the next food in the box with the current setting will be if eaten". The tooltip names the real next food in all three settings, on servers too; random picks its next food in advance, so the worst to best range goes (step 4b) |
+| B118 | pets, replaces the wander half of B100 (`mod-integration #257`) | "all pets require a bed to wander" (owner, 2026-12-28): a pet must have slept in a pet bed before it can wander, and the line without one reads "Sleeping at a pet bed unlocks more modes". Guard rules (B116) stay. CT-231 follows |
 
 B100 to B112 (B107 to B112 in later rounds) were given in the investigation session on 2026-12-27 and relayed here.
 
