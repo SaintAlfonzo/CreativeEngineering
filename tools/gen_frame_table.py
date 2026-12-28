@@ -66,6 +66,8 @@ def table():
 			siblings.update(i for i in replaces if i in SIBLINGS)
 			if r['shape'].startswith('framed while empty'):
 				row['empty'] = 'framed'
+			if re.search(r'outline: add: (row|line) ', r['new_code']):
+				row['line'] = True
 			rows.append(row)
 	if orders != list(range(1, len(orders) + 1)):
 		errors.append('the jei column is not 1, 2, 3, ... from top to bottom')

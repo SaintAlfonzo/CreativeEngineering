@@ -5,6 +5,8 @@ import com.SaintAlfonzo.creativecommon.swap.ItemMerges;
 import com.SaintAlfonzo.creativeframes.convert.Conversion;
 import com.SaintAlfonzo.creativeframes.convert.FrameStacks;
 import com.SaintAlfonzo.creativeframes.convert.GameEnv;
+import com.SaintAlfonzo.creativeframes.schematic.FrameSchematics;
+import com.SaintAlfonzo.creativeframes.stack.Lines;
 import com.SaintAlfonzo.creativeframes.stack.Stacking;
 import com.SaintAlfonzo.creativeframes.table.FrameTable;
 import com.SaintAlfonzo.creativeframes.tools.DoorBlueprint;
@@ -43,7 +45,9 @@ public final class CreativeFrames {
 			FrameRegistry.addGateToCopycats();
 			ToolClicks.register();
 			Stacking.register();
+			Lines.register();
 			DoorBlueprint.register();
+			FrameSchematics.register();
 		});
 		event.enqueueWork(() -> ItemMerges.addRules(FrameStacks.rules(FrameTable.get().converts(),
 				id -> ForgeRegistries.ITEMS.containsKey(new ResourceLocation(id)), GameEnv.INSTANCE,

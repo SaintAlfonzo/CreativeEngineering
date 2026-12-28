@@ -38,9 +38,10 @@ public record FrameTable(List<Row> rows, Map<String, String> converts) {
 	 * @param replaces old ids this row took over: converted, hidden in JEI, still registered
 	 * @param siblings block ids without an item that belong to this row: never converted
 	 * @param empty    {@code framed} when the block draws the FramedBlocks model until it is filled
+	 * @param line     a click with the same item on the placed block goes on with the row it stands in
 	 */
 	public record Row(String id, String block, List<String> also, String name, String kind, String family, int order,
-					  List<String> replaces, List<String> siblings, String empty) {
+					  List<String> replaces, List<String> siblings, String empty, boolean line) {
 
 		public boolean shown() {
 			return order > 0;
@@ -85,7 +86,7 @@ public record FrameTable(List<Row> rows, Map<String, String> converts) {
 
 	private static Row row(JsonObject o) {
 		return new Row(text(o, "id"), text(o, "block"), list(o, "also"), text(o, "name"), text(o, "kind"), text(o, "family"),
-				o.has("order") ? o.get("order").getAsInt() : 0, list(o, "replaces"), list(o, "siblings"), text(o, "empty"));
+				o.has("order") ? o.get("order").getAsInt() : 0, list(o, "replaces"), list(o, "siblings"), text(o, "empty"), o.has("line"));
 	}
 
 	private static String text(JsonObject o, String key) {

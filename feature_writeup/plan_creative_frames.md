@@ -107,7 +107,8 @@ The main ones were listed to the owner on 2026-12-28; the owner answered with th
   Stone Button follow the button rule too. Palettes: the trapdoor of each metal for its door and trapdoor (the doors have black hinges).
 - CF46: "horizontal, then vertical" puts Horizontal Pane before Pane and Horizontal Half Layer before Vertical Half Layer.
 - CF48: the Key does nothing on shapes that never change with their neighbors.
-- 3b: conversion of blocks and stacks is off in the code (`Conversion.READY`) until step 3f has plant support and slope collision; step 3f turns it on.
+- 3b: conversion of blocks and stacks is off in the code (`Conversion.READY`) until step 3f has plant support and slope collision; step 3f turned it on (2026-12-28).
+  A jar with it on goes into `mods/` only after the scratch runs of 5b passed.
 - 3b: a structure with several palettes keeps its old blocks, which convert once placed. Files on disk are never rewritten.
 - 3b: old stacks with a `BlockStateTag`, and filled door stacks, stay as they are.
 - 3c: the tool clicks run after FTB Chunks' claim check (priority HIGH, registered last), not at HIGHEST, which would work inside claims.
@@ -130,6 +131,15 @@ The main ones were listed to the owner on 2026-12-28; the owner answered with th
 - 3e: the Layer and the Horizontal Layer make the same block, so each adds to any layer; a broken one drops the Layer. The Layer goes on floors and
   ceilings, the Horizontal Layer on walls.
 - 3e: a Blueprint copy of a door costs the inner blocks of every part and never copies the lock.
+- 3f: a click with the same item on a placed block goes on with its row (Create's placement help, its range setting, sneaking places next to it) for the
+  33 rows of the list and copycat stairs. A row runs along the axis on which the shape does not change; full blocks, fences, walls, panes and shapes
+  that grow by parts or layers only get the preview, since a click on them already does something else or the same.
+- 3f: only one preview shows: the second piece of a double block, else the next block of a row, else the block itself. Copycat blocks use
+  FramedBlocks' preview, which its setting `showGhostBlocks` turns off.
+- 3f: the Schematicannon prints the inner blocks of all door parts by the lowest part, and a tall framed door as one door. A framed item frame
+  stays empty when its item carries data (a map, a filled bag), a sign loses lines with a click action, chests come out empty.
+- 3f: Slope Layer keeps Copycats+' half-high collision: CF31 names only Slope and Vertical Slope.
+- 3f: plants stand on a full side of a copycat block whose inner blocks there are in FramedBlocks' soil tag.
 
 ## Jar findings (step 2, 2026-12-27)
 
@@ -189,7 +199,7 @@ one before. They finish before steps 7 (JEI order), 9 (runs) and 10 (hand-over) 
 | 3c | Tools: Create wrench, Engineer's Hammer, Engineer's Screwdriver, Key, Reinforcement, Blueprint | agent | done 2026-12-28 | headless only | 3b |
 | 3d | Stacking: 38 double blocks by placement | agent | done 2026-12-28 | headless only | 3b |
 | 3e | New blocks: 24, the Horizontal Layer item, the tall door fixes | agent | done 2026-12-28, models follow in 4b | headless only | 3b |
-| 3f | Placement outline, Schematicannon, slope collision, rails on slopes | agent | no | not run | 3d, 3e |
+| 3f | Placement outline, Schematicannon, slope collision, rails on slopes | agent | done 2026-12-28 | headless only | 3d, 3e |
 | 4a | Framing Saw change, recipes | agent | no | not run | 3e |
 | 4b | Textures, models, item icons | agent | no | not run | 3e |
 | 4c | Names, tooltips, tool guide, loading tip | agent | no | not run | 3c, 3e |

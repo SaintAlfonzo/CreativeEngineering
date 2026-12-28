@@ -46,6 +46,15 @@ public final class FramesSwitches {
 		put("VillagerDoorMixin", "Villagers open and close the Short Framed Door.");
 		put("TallDoorFillMixin", "A block in the other hand fills all three parts of a tall framed door.", "framedblocks", "dramaticdoors");
 		put("TallDoorPreviewMixin", "The placement preview of a tall framed door shows its top part.", "framedblocks", "dramaticdoors");
+		put("SlopeShapeMixin", "Copycat slopes are solid as high as they are drawn.", "copycats", "create");
+		put("SlopeRowMixin", "A row of upside-down copycat slopes goes on upside down.", "copycats", "create");
+		put("PrintFramedMixin", "The Schematicannon prints the inner blocks of all framed blocks.", "framedblocks", "create");
+		put("PrintLookMixin", "The Schematicannon prints sign text, plant, framed item, target color and collapsed corners.", "framedblocks", "create");
+		put("PrintPartsMixin", "The Schematicannon prints the inner blocks of upper door parts, and glow, walk-through and reinforcement of copycat blocks.", "framedblocks", "copycats", "create");
+		put("PrintCostMixin", "The Schematicannon asks for what the line above adds. Switch both together.", "framedblocks", "copycats", "create");
+		put("PrintTallDoorMixin", "The Schematicannon prints a tall framed door as one door.", "framedblocks", "create");
+		put("PlacementPreviewMixin", "The placement preview shows the second piece of a double block in its place.", "framedblocks", "copycats", "create");
+		put("RowPreviewMixin", "Only one placement preview shows at a time.", "framedblocks", "copycats", "create");
 		put("CopycatGlowMixin", "Copycat blocks made to glow light up at once.", "copycats", "create");
 		put("OverlayToolsMixin", "Hints at the crosshair show for the new tools.", "framedblocks");
 		put("OverlayItemToolsMixin", "The rest of these hints.", "framedblocks");

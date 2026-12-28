@@ -20,6 +20,13 @@
 		"InnerPrismShapeMixin",
 		"LayerPlacementMixin",
 		"MultiCopycatRulesMixin",
+		"PrintCostMixin",
+		"PrintFramedMixin",
+		"PrintLookMixin",
+		"PrintPartsMixin",
+		"PrintTallDoorMixin",
+		"SlopeRowMixin",
+		"SlopeShapeMixin",
 		"TallDoorFillMixin",
 		"TemplateOldFramesMixin",
 		"VillagerDoorMixin"
@@ -28,6 +35,8 @@
 		"client.CopycatGlowMixin",
 		"client.OverlayItemToolsMixin",
 		"client.OverlayToolsMixin",
+		"client.PlacementPreviewMixin",
+		"client.RowPreviewMixin",
 		"client.TallDoorPreviewMixin"
 	],
 	"injectors": {

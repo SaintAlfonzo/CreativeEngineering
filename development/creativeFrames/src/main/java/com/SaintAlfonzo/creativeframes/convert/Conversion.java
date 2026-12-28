@@ -42,11 +42,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  */
 public final class Conversion {
 
-	/**
-	 * Placed blocks convert only once plants, torches and ladders keep their hold on the new blocks: plan step 3f (plant
-	 * support, collision of slopes). Until then every old block stays (step6b_premises.md L6).
-	 */
-	public static final boolean READY = false;
+	/** On since plan step 3f gave the new blocks plant support and full slope collision, so nothing that stands on them falls off. */
+	public static final boolean READY = true;
 
 	private static volatile Map<Block, String> old;
 	private static volatile Set<String> oldIds;

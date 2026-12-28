@@ -5,6 +5,7 @@ import com.SaintAlfonzo.creativeframes.FramesConfig;
 import com.copycatsplus.copycats.CCBlocks;
 import com.copycatsplus.copycats.content.copycat.slope.CopycatSlopeBlock;
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
+import com.simibubi.create.foundation.placement.PlacementOffset;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -37,12 +39,12 @@ import xfacthd.framedblocks.common.util.FramedUtils;
 
 /**
  * Placing a second piece into the free part of a block makes the double block (plan CF20), and a rail on a copycat slope makes the rail
- * slope, as FramedBlocks does on its own slope. Sneaking places next to the block instead, as with every block.
+ * slope, as FramedBlocks does on its own slope. The same click goes on with a row of blocks ({@link Lines}). Sneaking places next to the block instead, as with every block.
  */
 public final class Stacking {
 
-	/** What a click makes. */
-	public record Target(BlockState state, boolean second, BlockState added) {}
+	/** What a click makes: the whole block, which slot the new piece takes, the piece whose sound plays, and the piece as the preview draws it. */
+	public record Target(BlockState state, boolean second, BlockState added, BlockState ghost) {}
 
 	private Stacking() {}
 
@@ -57,7 +59,13 @@ public final class Stacking {
 		BlockPos pos = event.getPos();
 		ItemStack stack = event.getItemStack();
 		Target target = target(level, player, event.getHand(), stack, event.getHitVec());
-		if (target == null) return;
+		if (target == null) {
+			PlacementOffset next = Lines.next(level, player, stack, event.getHitVec());
+			if (next == null) return;
+			event.setCanceled(true);
+			event.setCancellationResult(next.placeInWorld(level, (BlockItem) stack.getItem(), player, event.getHand(), event.getHitVec()));
+			return;
+		}
 		event.setCanceled(true);
 		BlockState old = level.getBlockState(pos);
 		CarryOver.Held held = CarryOver.held(level, pos, old);
@@ -92,7 +100,7 @@ public final class Stacking {
 			next = next.setValue(BlockStateProperties.WATERLOGGED, placed.getValue(BlockStateProperties.WATERLOGGED));
 		if (next.hasProperty(FramedProperties.Y_SLOPE))
 			next = next.setValue(FramedProperties.Y_SLOPE, (placed.hasProperty(FramedProperties.Y_SLOPE) ? placed : next.getBlock().defaultBlockState()).getValue(FramedProperties.Y_SLOPE));
-		return new Target(next, !m.placedFirst(), m.added());
+		return new Target(next, !m.placedFirst(), m.added(), m.added());
 	}
 
 	private static boolean places(BlockItem item, String id) {
@@ -124,6 +132,8 @@ public final class Stacking {
 		BlockState next = FramedUtils.getRailSlopeBlock(stack.getItem()).defaultBlockState()
 				.setValue(PropertyHolder.ASCENDING_RAIL_SHAPE, FramedUtils.getAscendingRailShapeFromDirection(facing))
 				.setValue(BlockStateProperties.WATERLOGGED, placed.getValue(BlockStateProperties.WATERLOGGED));
-		return new Target(next, false, Blocks.RAIL.defaultBlockState());
+		BlockState ghost = stack.getItem() instanceof BlockItem item && item.getBlock() instanceof BaseRailBlock block
+				? block.defaultBlockState().setValue(block.getShapeProperty(), next.getValue(PropertyHolder.ASCENDING_RAIL_SHAPE)) : null;
+		return new Target(next, false, Blocks.RAIL.defaultBlockState(), ghost);
 	}
 }

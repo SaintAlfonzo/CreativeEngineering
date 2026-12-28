@@ -4,15 +4,20 @@ package com.SaintAlfonzo.creativeframes;
 import com.SaintAlfonzo.creativeframes.convert.FrameConverter;
 import com.SaintAlfonzo.creativeframes.tools.CopycatSlots;
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlockEntity;
+import com.copycatsplus.copycats.foundation.copycat.multistate.IMultiStateCopycatBlock;
 import java.util.List;
 import java.util.function.ToIntFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Vec3i;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SupportType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.IPlantable;
 import xfacthd.framedblocks.api.FramedBlocksAPI;
+import xfacthd.framedblocks.api.util.Utils;
 
 /**
  * What a copycat block does like a FramedBlocks block (plan CF48, CF55, CF56): it burns like its inner block, an empty one like
@@ -55,6 +60,21 @@ public final class FrameRules {
 
 	public static int fireSpread(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
 		return fire(state, level, pos, 5, m -> m.getFireSpreadSpeed(level, pos, face));
+	}
+
+	/** As on framed blocks: a plant stands on a full side when the inner block there is one of the soils in FramedBlocks' tag. */
+	public static boolean sustains(BlockState state, BlockGetter level, BlockPos pos, Direction side, IPlantable plant) {
+		if (!state.isFaceSturdy(level, pos, side, SupportType.FULL)) return false;
+		List<CopycatSlots.Slot> slots = slots(state, level, pos);
+		if (state.getBlock() instanceof IMultiStateCopycatBlock block && slots.size() > 1) {
+			ToIntFunction<CopycatSlots.Slot> out = s -> {   // how far to that side the part lies
+				Vec3i at = block.getVectorFromProperty(state, s.name());
+				return at.getX() * side.getStepX() + at.getY() * side.getStepY() + at.getZ() * side.getStepZ();
+			};
+			int last = slots.stream().mapToInt(out).max().getAsInt();
+			slots = slots.stream().filter(s -> out.applyAsInt(s) == last).toList();
+		}
+		return !slots.isEmpty() && slots.stream().allMatch(s -> s.material().is(Utils.CAMO_SUSTAIN_PLANT) && s.material().canSustainPlant(level, pos, side, plant));
 	}
 
 	/** The highest value of the parts; an empty part counts as framed wood. */

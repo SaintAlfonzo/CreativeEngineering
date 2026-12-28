@@ -24,6 +24,7 @@ public final class FramesClient {
 	public static void setup(FMLClientSetupEvent event) {
 		FramedBlocksClientAPI api = FramedBlocksClientAPI.getInstance();
 		api.registerGhostRenderBehaviour(new DoorGhostRenderBehaviour(), FrameRegistry.DOORS.values().stream().map(RegistryObject::get).toArray(Block[]::new));
+		api.registerGhostRenderBehaviour(new CopycatPreview(), CopycatPreview.items());
 		Block[] tall = TallDoors.blocks();
 		if (tall.length > 0) api.registerGhostRenderBehaviour(new TallDoorPreview(), tall);
 	}
