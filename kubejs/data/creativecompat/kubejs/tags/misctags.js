@@ -39,6 +39,14 @@ ServerEvents.tags('item', e => {
 	t.add(e, 'create_gravity:backtanks', '#create:pressurized_air_sources')
 	t.add(e, 'create_gravity:diving_helmets', [i.goggle_diving_helmet, i.goggle_netherite_diving_helmet])
 
+	// Dusts fill a Supplementaries jar like a fluid, 3 per layer (compat/JarMixing, mixed_jars.md); the glowing ones
+	// light the jar a little
+	if (global.has('supplementaries')) {
+		t.add(e, i.t_jar_dusts, [i.t_dusts, i.gunpowder])
+		t.add(e, i.t_jar_glowing, [i.redstone, i.glowstone, i.gunpowder])
+		t.add(e, i.t_jar_cookies, i.t_jar_dusts)
+	}
+
 	// What calms a cat a player hit by accident (cats/CatCare; cozy_cats.md 10).
 	// Cats play only with creativecompat:cat_toys (cats/CatItemPlayGoal, PET-61, row mob-and-block-tweaks #17): the jar
 	// holds wool, string, the glass bottle, earth, sticks, saplings and flowers; more items go in here. The pack's pebbles

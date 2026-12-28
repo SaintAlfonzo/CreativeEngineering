@@ -1,5 +1,5 @@
 {
-  "_comment": "plan_cb_polish.md 2 (2026-11-06, owner decision): every potion and mob effect the Creative mods register lives in Creative Common under creativecommon: (were creativebrewing:, before that creativeengineering: and kubejs:). The Magic Resistance effect and potion share one entry (registries by id). Potion ids saved as NBT strings are mapped by PotionByNameRemapMixin from this same list. Never prune. The Better Beacons potions (long_reach, phantom_bane and variants) went back to Creative Brewing on 2026-11-07: their rows are in data/creativebrewing/swaps/better_beacons_potions.json.",
+  "_comment": "plan_cb_polish.md 2 (2026-11-06, owner decision): every potion and mob effect the Creative mods register lives in Creative Common under creativecommon: (were creativebrewing:, before that creativeengineering: and kubejs:). The Magic Resistance effect and potion share one entry (registries by id). Potion ids saved as NBT strings are mapped by PotionByNameRemapMixin from this same list. Never prune. The Better Beacons potions (long_reach, phantom_bane and variants) went back to Creative Brewing on 2026-11-07: their rows are in data/creativebrewing/swaps/better_beacons_potions.json. Haste: the potions of the Creative Delight members Rustic Delight and Miner's Delight (1.4.0, TODO potions/effects #17).",
   "replaces": {
     "creativecommon:magic_resistance": [
       "creativebrewing:magic_resistance",
@@ -48,6 +48,18 @@
     "creativecommon:strong_absorption": [
       "creativebrewing:strong_absorption",
       "kubejs:strong_absorption"
+    ],
+    "creativecommon:haste": [
+      "rusticdelight:haste",
+      "miners_delight:haste"
+    ],
+    "creativecommon:long_haste": [
+      "rusticdelight:long_haste",
+      "miners_delight:long_haste"
+    ],
+    "creativecommon:strong_haste": [
+      "rusticdelight:strong_haste",
+      "miners_delight:strong_haste"
     ],
     "creativecommon:glowing": [
       "creativebrewing:glowing",

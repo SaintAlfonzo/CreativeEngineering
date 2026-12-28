@@ -236,7 +236,7 @@ ruled above join the step of the jar they touch.
 | 0 | Preflight, premise checks, the start round of questions | agent, owner | no | done 2026-12-27 | none |
 | 1 | Wave 1 of the food plan (R3): review the uncommitted diff, finish, check, commit | agent | 2026-12-27, installed | not run | none |
 | 2 | Food plan R4 wave 2 (scripts) and audit F BUILD 1; rulings that need no jar: B6 to B11 worldgen data, B13, B14, B72, B74, B84, B85 (tag), the recipe and tag work of B93 to B96 | agent | 2a done and installed 2026-12-27; 2b (food recipes) done 2026-12-27; 2c (assembly order, wild crops, skewers, enzymes, woods, kit) done 2026-12-27 | not run | step 1 |
-| 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java), B63 dyeing, B66, B67 (tip code), B68, B85 (trim drawing), B87 to B89 (damage tags), B92, dictionary keys of B93, B97 (dimension gate) | agent | no | not run | step 1 |
+| 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java), B63 dyeing, B66, B67 (tip code), B68, B85 (trim drawing), B87 to B89 (damage tags), B92, dictionary keys of B93, B97 (dimension gate) | agent | 3a done (gameplay); 3b: tips code, B92 | not run | step 1 |
 | 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38, B41, B44, B48, B50 to B57, B59, B62, B70, B71, B93 (kitchen blocks), B97 (its tips), B103, B105 (oven names and tooltips) | agent | no | not run | step 3 |
 | 5 | Raspberry Pie (R4 wave 6), B30 | agent | no | not run | step 3 |
 | 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust), B59 to B62, B87 to B91 (Equipment, with B74), B97 (Compat tips), B98 to B101, B104 to B109, B114 to B116, waystone tag with its code (A13) | agent | no | not run | step 3 |
@@ -324,4 +324,7 @@ installed, disk cleared, and whether a changelog bullet was added.
   Left for later steps: jungle river check, gravel survival, FM13 and mini pumpkin (Java); racks, fruit basket, basins and
   cherry composter (step 4); trays and cutting boards (owner art). Left alone: a Deployer cannot make Empty Cans because Power Grid's transformer core starts the same way; pressing first there would turn plates left under any
   Press into cores.
+- 2026-12-27: step 3a built: audit F BUILD 2, B4 framework, B12, B30, B37, B47, B59 (Common part), B85 trim drawing; config keys, old
+  ids and what step 6 still owes: [step3a_results.md](todo/build_1_4_0/step3a_results.md). `ui/misc #1` waits for the owner's icon.
+- 2026-12-27: 35 draft test rows for steps 1 and 2, with older rows to correct: [tests_draft](todo/build_1_4_0/tests_draft/README.md).
 - Deploy note: set `giveBooksOnFirstJoin = false` by hand in the live world's `serverconfig/solraspberrypie-server.toml`.

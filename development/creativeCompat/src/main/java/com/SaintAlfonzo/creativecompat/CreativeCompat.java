@@ -122,7 +122,7 @@ public class CreativeCompat {
 		// jar's classes). Read live, so config reloads apply.
 		if (ModList.get().isLoaded("supplementaries")) {
 			// Mixed jars (JarMixing): the WTHIT jar line groups the slots by item
-			JarContents.set(JarMixing::kinds, JarMixing::total);
+			JarContents.set(JarMixing::kinds, JarMixing::total, JarMixing::capacity);
 		}
 
 		// Corpse screen sections (corpse/CorpseSections, plan_corpses.md 3.6): curio origin tags at death, then the

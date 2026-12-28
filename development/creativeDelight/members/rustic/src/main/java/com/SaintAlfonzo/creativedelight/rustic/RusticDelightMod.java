@@ -6,7 +6,6 @@ import com.SaintAlfonzo.creativedelight.rustic.logic.RDEvents;
 import com.SaintAlfonzo.creativedelight.rustic.registry.RDBlocks;
 import com.SaintAlfonzo.creativedelight.rustic.registry.RDItems;
 import com.SaintAlfonzo.creativedelight.rustic.registry.RDLoot;
-import com.SaintAlfonzo.creativedelight.rustic.registry.RDPotions;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
@@ -32,7 +31,6 @@ public class RusticDelightMod {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         RDBlocks.BLOCKS.register(bus);
         RDItems.ITEMS.register(bus);
-        RDPotions.POTIONS.register(bus);
         RDLoot.MODIFIERS.register(bus);
         RDLoot.PLACEMENTS.register(bus);
         CraftingHelper.register(EnabledCondition.Serializer.INSTANCE);

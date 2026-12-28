@@ -25,7 +25,8 @@ const $ToolMobEffectInstance = Java.loadClass('net.minecraft.world.effect.MobEff
 // Held effects are marked gear-held for the inventory effect list's permanent column (plan_diet_books_r2.md B2).
 const $ToolGearMarks = Java.loadClass('com.SaintAlfonzo.creativecommon.effect.GearEffectMarks')
 const $ToolGearEffects = Java.loadClass('com.SaintAlfonzo.creativecommon.effect.GearEffects')
-const HELD_DEFAULT_TICKS = 40 // a held row without a duration, same as armor_effects.js
+const HELD_DEFAULT_TICKS = 40 // a held row without a duration
+const HELD_CROUCH_TICKS = 10 // same for an unlessCrouching row: gone half a second after the wielder crouches
 
 EntityEvents.hurt(event => {
 	var heldId = String($ToolGearEffects.hitItem(event.getSource()))
@@ -61,13 +62,16 @@ PlayerEvents.tick(event => {
 		if (offStack && !offStack.isEmpty()) heldIds.push(String(offStack.getItem().getId()))
 	} catch (err) {}
 
+	var crouching = player.isCrouching()
 	heldIds.forEach(id => {
 		var effects = TE.HELD[id]
 		if (!effects) return
 		effects.forEach(spec => {
+			// skipped, never removed: the same effect from a beacon or a potion stays
+			if (spec.unlessCrouching && crouching) return
 			var me = global.armorEffects._resolveEffect(spec.effect)
 			if (!me) return
-			$ToolGearEffects.keep(player, me, spec.duration || HELD_DEFAULT_TICKS, spec.amplifier || 0, spec.visible === true)
+			$ToolGearEffects.keep(player, me, spec.duration || (spec.unlessCrouching ? HELD_CROUCH_TICKS : HELD_DEFAULT_TICKS), spec.amplifier || 0, spec.visible === true)
 			$ToolGearMarks.mark(player, me)
 		})
 	})

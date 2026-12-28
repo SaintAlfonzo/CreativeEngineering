@@ -48,6 +48,7 @@ public final class CommonConfig {
 	public static final Logging LOGGING;
 	public static final ShockedConfig SHOCKED;
 	public static final LavaConfig LAVA;
+	public static final PhantomConfig PHANTOMS;
 	public static final ChunkSaveConfig CHUNK_SAVE;
 
 	static {
@@ -86,6 +87,8 @@ public final class CommonConfig {
 		SHOCKED = new ShockedConfig(builder);
 		// [lava]: movement in lava, Lava Swimmer (effect/LavaMovement, TODO items/item-physics #7)
 		LAVA = new LavaConfig(builder);
+		// [phantoms]: time without sleep, targets, Phantom Bane (effect/PhantomFear, TODO mob-and-block-tweaks #14)
+		PHANTOMS = new PhantomConfig(builder);
 		// [chunk_save]: chunk data handed to the save thread is a copy (mixin/ChunkStorageSaveCopyMixin,
 		// mixin/IOWorkerPendingCopyMixin, TODO server-stability #3)
 		CHUNK_SAVE = new ChunkSaveConfig(builder);
@@ -133,7 +136,8 @@ public final class CommonConfig {
 			mountEffectIntervalTicks = b.comment(
 					"Ticks between passes that apply a worn horse armor's effects (dragon horse armor: Regeneration).",
 					"The pass walks every entity in the level, which cost too much every tick. Effects last",
-					"this + 40 ticks, so they stay on. A newly equipped armor starts working within one interval."
+					"this long on top of [effects] armorEffectSeconds, so they stay on. A newly equipped armor",
+					"starts working within one interval."
 			).defineInRange("mountEffectIntervalTicks", 100, 1, 1200);
 
 			// feature_writeup/random_tick_audit.md, perf/IdleRandomTicks
@@ -364,6 +368,8 @@ public final class CommonConfig {
 		public final ForgeConfigSpec.ConfigValue<List<? extends String>> remap;
 		public final ForgeConfigSpec.ConfigValue<List<? extends String>> removed;
 		public final ForgeConfigSpec.ConfigValue<List<? extends String>> levelCaps;
+		public final ForgeConfigSpec.IntValue armorEffectSeconds;
+		public final ForgeConfigSpec.IntValue armorEffectRenewSeconds;
 
 		private Effects(ForgeConfigSpec.Builder b) {
 			b.comment("Mob effects (client and server).").push("effects");
@@ -500,6 +506,14 @@ public final class CommonConfig {
 					"xaeroworldmap:no_world_map=1",
 					"xaeroworldmap:no_world_map_harmful=1"
 			), o -> o instanceof String s && s.matches("[a-z0-9_.-]+:[a-z0-9_/.-]+=[1-9][0-9]*"));
+			armorEffectSeconds = b.comment(
+					"How long the effects of worn armor (armor pieces, full sets, horse armor) are given for, in seconds. They",
+					"last up to this long after the armor comes off. Client and server, read live."
+			).defineInRange("armorEffectSeconds", 40, 1, 600);
+			armorEffectRenewSeconds = b.comment(
+					"The effects of worn armor are given again when this many seconds are left (one second earlier, so the",
+					"icon never blinks and Night Vision never flickers). Above armorEffectSeconds means every tick."
+			).defineInRange("armorEffectRenewSeconds", 10, 0, 600);
 			b.pop(); // effects
 		}
 	}
@@ -609,6 +623,35 @@ public final class CommonConfig {
 			).defineInRange("lavaWalkerMaxWidth", 0.6, 0.0, 8.0);
 
 			b.pop(); // lava
+		}
+	}
+
+	/** Phantoms ({@code effect/PhantomFear}, TODO mob-and-block-tweaks #14). Server side, read live. */
+	public static final class PhantomConfig {
+		public final ForgeConfigSpec.DoubleValue insomniaMultiplier;
+		public final ForgeConfigSpec.BooleanValue onlySleepless;
+		public final ForgeConfigSpec.DoubleValue baneFleeRange;
+		public final ForgeConfigSpec.IntValue baneDespawnSeconds;
+
+		private PhantomConfig(ForgeConfigSpec.Builder b) {
+			b.comment("Phantoms: when they come, whom they attack, what Phantom Bane does to them (server side, read live).").push("phantoms");
+
+			insomniaMultiplier = b.comment(
+					"Time without sleep before phantoms come, as a multiple of vanilla's 3 days. 2.0 = 6 days, 1.0 = vanilla."
+			).defineInRange("insomniaMultiplier", 2.0, 0.1, 100.0);
+			onlySleepless = b.comment(
+					"true: phantoms attack only players who have gone that long without sleep. false: anyone in reach, as in",
+					"vanilla."
+			).define("onlySleepless", true);
+			baneFleeRange = b.comment(
+					"Phantoms this close (blocks) to a player with Phantom Bane fly away. 0 = they do not."
+			).defineInRange("baneFleeRange", 16.0, 0.0, 128.0);
+			baneDespawnSeconds = b.comment(
+					"A phantom scared by Phantom Bane is gone after this many seconds, without drops. Named phantoms only",
+					"fly away. 0 = none despawns."
+			).defineInRange("baneDespawnSeconds", 10, 0, 600);
+
+			b.pop(); // phantoms
 		}
 	}
 

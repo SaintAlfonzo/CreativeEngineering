@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativecommon.effect;
 
+import com.SaintAlfonzo.creativecommon.CommonConfig;
+
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -31,19 +33,37 @@ public final class GearEffects {
 	}
 
 	/**
-	 * Keeps {@code effect} running on {@code entity} at {@code duration} ticks. Every add syncs the effect to the client
-	 * and re-runs its attribute modifiers, so nothing is added while one of the same or a higher level still has nearly
-	 * the full time left.
+	 * Keeps {@code effect} running on {@code entity} at {@code duration} ticks, put back twice a second (held tools: the
+	 * effect ends {@code duration} after the item leaves the hand).
 	 */
 	public static void keep(LivingEntity entity, MobEffect effect, int duration, int amplifier, boolean visible) {
+		keep(entity, effect, duration, amplifier, visible, duration - Math.min(REFRESH_EVERY, duration / 2));
+	}
+
+	/**
+	 * Keeps {@code effect} running on {@code entity}: given {@code duration} ticks, and again once {@code renewAt} or
+	 * fewer are left (worn armor, {@code effects #23}). Every add syncs the effect to the client and re-runs its attribute
+	 * modifiers, so nothing is added while one of the same or a higher level has more time left than that.
+	 */
+	public static void keep(LivingEntity entity, MobEffect effect, int duration, int amplifier, boolean visible, int renewAt) {
 		MobEffectInstance now = entity.getEffect(effect);
-		int margin = Math.min(REFRESH_EVERY, duration / 2);
-		if (now != null && now.getAmplifier() >= amplifier && now.getDuration() > duration - margin) {
+		if (now != null && !GearRules.needsRenewal(now.getAmplifier(), now.getDuration(), amplifier, renewAt)) {
 			skipped++;
 			return;
 		}
 		applied++;
 		entity.addEffect(new MobEffectInstance(effect, duration, amplifier, false, visible));
+	}
+
+	/**
+	 * Script API: keeps an effect of worn armor running at the config's lengths ([effects] armorEffectSeconds,
+	 * armorEffectRenewSeconds). {@code passInterval} is the number of ticks between two calls for the same entity (0 or 1
+	 * for a call each tick), added to both so the effect never lapses between passes.
+	 */
+	public static void keepWorn(LivingEntity entity, MobEffect effect, int amplifier, boolean visible, int passInterval) {
+		int duration = GearRules.wornDuration(CommonConfig.EFFECTS.armorEffectSeconds.get(), passInterval);
+		int renewAt = GearRules.wornRenewAt(CommonConfig.EFFECTS.armorEffectSeconds.get(), CommonConfig.EFFECTS.armorEffectRenewSeconds.get(), passInterval);
+		keep(entity, effect, duration, amplifier, visible, renewAt);
 	}
 
 	/**

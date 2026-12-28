@@ -545,9 +545,15 @@ def meal_values(src, mult):
 	return hunger, modifier
 
 
+# effects the pack never applies ([effects] removed in creativecommon-common.toml): cans don't copy them (effects #27)
+DROPPED_EFFECTS = {'fruitsdelight:suspicious_smell'}
+
+
 def scaled_effects(src, dur, fixed_ticks=None):
 	out = []
 	for fx in src.get('effects') or []:
+		if fx['effect'] in DROPPED_EFFECTS:
+			continue
 		ticks = (fixed_ticks or {}).get(fx['effect']) or max(1, int(round(fx['seconds'] * dur * 20)))
 		out.append(OrderedDict([('effect', fx['effect']), ('ticks', ticks), ('amp', fx['amplifier']),
 								('chance', fx['chance'])]))

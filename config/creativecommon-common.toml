@@ -41,7 +41,8 @@
 	gravityDimensions = ["minecraft:the_end"]
 	#Ticks between passes that apply a worn horse armor's effects (dragon horse armor: Regeneration).
 	#The pass walks every entity in the level, which cost too much every tick. Effects last
-	#this + 40 ticks, so they stay on. A newly equipped armor starts working within one interval.
+	#this long on top of [effects] armorEffectSeconds, so they stay on. A newly equipped armor
+	#starts working within one interval.
 	#Range: 1 ~ 1200
 	mountEffectIntervalTicks = 100
 	#Block states that can no longer change on a random tick (full-grown colonies, waxed lanterns,
@@ -115,12 +116,20 @@
 	remap = ["neapolitan:agility=vinery:climbing_effect", "fruitsdelight:chorus=vinery:teleport", "quark:resilience=alexsmobs:knockback_resistance", "createaddition:shocking=creativecommon:shocked"]
 	#Effects that are never applied (LivingEntity#addEffect refuses them). Their brews are removed
 	#by KubeJS (the potion scripts). Server side, read live.
-	removed = ["upgrade_aquatic:restfulness", "upgrade_aquatic:insomnia", "alexsmobs:power_down", "alexsmobs:fear", "fruitsdelight:brightening"]
+	removed = ["upgrade_aquatic:restfulness", "upgrade_aquatic:insomnia", "alexsmobs:power_down", "alexsmobs:fear", "fruitsdelight:brightening", "fruitsdelight:suspicious_smell"]
 	#Highest level an effect can have, "namespace:effect=LEVEL" (1 = level I). A higher level from any
 	#source (food, drink, wine, potion, mob, command) is lowered to it when applied, and every tooltip
 	#and the effect list show the capped level. The defaults are the effects that do the same at every
 	#level (feature_writeup/effects.md 2.1, Leveled N). Client and server, read live.
 	levelCaps = ["minecraft:nausea=1", "minecraft:fire_resistance=1", "minecraft:water_breathing=1", "minecraft:invisibility=1", "minecraft:blindness=1", "minecraft:night_vision=1", "minecraft:glowing=1", "minecraft:slow_falling=1", "minecraft:dolphins_grace=1", "minecraft:darkness=1", "alexsmobs:bug_pheromones=1", "alexsmobs:clinging=1", "alexsmobs:earthquake=1", "alexsmobs:fear=1", "alexsmobs:fleet_footed=1", "alexsmobs:lava_vision=1", "alexsmobs:oiled=1", "alexsmobs:poison_resistance=1", "alexsmobs:power_down=1", "alexsmobs:sunbird_blessing=1", "alexsmobs:sunbird_curse=1", "alexsmobs:tigers_blessing=1", "better_beacons:patrol_nullifier=1", "better_beacons:phantom_bane=1", "botania:allure=1", "botania:bloodthirst=1", "botania:clear=1", "botania:emptiness=1", "botania:feather_feet=1", "botania:soul_cross=1", "brewinandchewin:intoxication=1", "buzzier_bees:sunny=1", "create_confectionery:rest=1", "create_confectionery:stimulation=1", "createaddition:shocking=1", "endersdelight:phasing=1", "farmersdelight:comfort=1", "farmersdelight:nourishment=1", "fruitsdelight:alienating=1", "fruitsdelight:appetizing=1", "fruitsdelight:astringent=1", "fruitsdelight:brightening=1", "fruitsdelight:chorus=1", "fruitsdelight:digesting=1", "fruitsdelight:disgusted=1", "fruitsdelight:leaf_piercing=1", "fruitsdelight:rage_aura=1", "fruitsdelight:recovering=1", "fruitsdelight:refreshing=1", "fruitsdelight:shrinking=1", "fruitsdelight:sliding=1", "fruitsdelight:suspicious_smell=1", "fruitsdelight:sweetening=1", "fungidelight:weak_stomach=1", "hearthandharvest:clarity=1", "hearthandharvest:pinned=1", "hostiledelight:collapsing=1", "hostiledelight:dioxide=1", "immersiveengineering:concrete_feet=1", "immersiveengineering:slippery=1", "immersiveengineering:stunned=1", "immersivepetroleum:anti_fire=1", "neapolitan:agility=1", "neapolitan:harmony=1", "neapolitan:slipping=1", "neapolitan:vanilla_scent=1", "oceanic_delight:instant_breath=1", "untitledduckmod:intimidation=1", "via_romana:travellers_fatigue=1", "vinery:climbing_effect=1", "vinery:lava_walker=1", "vinery:party_effect=1", "vinery:teleport=1", "vinery:trippy=1", "vinery:water_walker=1", "xaerominimap:no_cave_maps=1", "xaerominimap:no_cave_maps_harmful=1", "xaerominimap:no_entity_radar=1", "xaerominimap:no_entity_radar_harmful=1", "xaerominimap:no_minimap=1", "xaerominimap:no_minimap_harmful=1", "xaerominimap:no_waypoints=1", "xaerominimap:no_waypoints_harmful=1", "xaeroworldmap:no_cave_maps=1", "xaeroworldmap:no_cave_maps_harmful=1", "xaeroworldmap:no_world_map=1", "xaeroworldmap:no_world_map_harmful=1"]
+	#How long the effects of worn armor (armor pieces, full sets, horse armor) are given for, in seconds. They
+	#last up to this long after the armor comes off. Client and server, read live.
+	#Range: 1 ~ 600
+	armorEffectSeconds = 40
+	#The effects of worn armor are given again when this many seconds are left (one second earlier, so the
+	#icon never blinks and Night Vision never flickers). Above armorEffectSeconds means every tick.
+	#Range: 0 ~ 600
+	armorEffectRenewSeconds = 10
 
 #Tuning for creativecommon:magic_resistance's damage reduction against
 #the creativecommon:magic damage tag (the same tag the shields' MAGIC column
@@ -226,6 +235,22 @@
 	#when at most this wide (a small one is 0.52 wide, a medium one 1.04).
 	#Range: 0.0 ~ 8.0
 	lavaWalkerMaxWidth = 0.6
+
+#Phantoms: when they come, whom they attack, what Phantom Bane does to them (server side, read live).
+[phantoms]
+	#Time without sleep before phantoms come, as a multiple of vanilla's 3 days. 2.0 = 6 days, 1.0 = vanilla.
+	#Range: 0.1 ~ 100.0
+	insomniaMultiplier = 2.0
+	#true: phantoms attack only players who have gone that long without sleep. false: anyone in reach, as in
+	#vanilla.
+	onlySleepless = true
+	#Phantoms this close (blocks) to a player with Phantom Bane fly away. 0 = they do not.
+	#Range: 0.0 ~ 128.0
+	baneFleeRange = 16.0
+	#A phantom scared by Phantom Bane is gone after this many seconds, without drops. Named phantoms only
+	#fly away. 0 = none despawns.
+	#Range: 0 ~ 600
+	baneDespawnSeconds = 10
 
 #Chunk saving: protects chunk data on its way to the region file.
 [chunk_save]

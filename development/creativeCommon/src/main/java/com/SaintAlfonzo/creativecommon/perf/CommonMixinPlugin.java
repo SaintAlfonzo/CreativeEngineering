@@ -74,6 +74,7 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 			// T4 client frame hooks (perf.md 3.11): chunk builds on Rubidium's builder threads
 			Map.entry("RubidiumChunkBuildPerfMixin", List.of("rubidium")),
 			Map.entry("ArmorTrimsLargeItemListsMixin", List.of("armor_trims")),
+			Map.entry("ArmorTrimTextureMixin", List.of("armor_trims")),
 			Map.entry("WorldEditSkipStateIdInitMixin", List.of("worldedit")),
 			Map.entry("WorldEditBlockStateIdAccessMixin", List.of("worldedit")),
 			Map.entry("QuarkSpiralSpiresTeleportMixin", List.of("quark")),

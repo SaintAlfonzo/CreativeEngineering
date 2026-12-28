@@ -8,7 +8,11 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
+import com.SaintAlfonzo.creativecompat.CompatConfig;
+
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.Item;
@@ -25,6 +29,10 @@ import net.minecraft.world.item.ItemStack;
  * Items in no family still go in a jar on their own, as before. What goes in a jar at all is still
  * {@code #supplementaries:cookies}. feature_writeup/mixed_jars.md.
  *
+ * <p>Dusts ({@code #creativecompat:jar_dusts}, {@code items/jars #2}) share a layer: config [jars] dustsPerLayer of them
+ * per slot (3, so 36 in a jar of 12), one kind per jar, drawn as a level ({@code client/JarDustRenderer}). A jar
+ * with something of {@code #creativecompat:jar_glowing} in it gives a little light.
+ *
  * <p>Everything here works on the jar as a plain {@link Container} so it runs on the tile, the client copy and the
  * dummy tile Supplementaries builds from a jar item in an inventory.
  */
@@ -34,7 +42,59 @@ public final class JarMixing {
 	private static final Set<String> FAMILY_NAMESPACES = ConcurrentHashMap.newKeySet();
 	private static final String FAMILY_PREFIX = "jar_family/";
 
+	private static final TagKey<Item> DUSTS = TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation("creativecompat", "jar_dusts"));
+	private static final TagKey<Item> GLOWING = TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation("creativecompat", "jar_glowing"));
+
 	private JarMixing() {}
+
+	/** Items like {@code stack} in one layer. */
+	public static int perLayer(ItemStack stack) {
+		return stack.is(DUSTS) ? CompatConfig.JARS.dustsPerLayer.get() : 1;
+	}
+
+	/** True when the jar holds dust, which is drawn as a level instead of layers. */
+	public static boolean isDust(ItemStack stack) {
+		return stack.is(DUSTS);
+	}
+
+	/** Most items one slot of the jar takes with what is inside: {@code perLayer} of the first item, 1 when empty. */
+	public static int perSlot(Container jar) {
+		for (int i = 0; i < jar.getContainerSize(); i++) {
+			ItemStack s = jar.getItem(i);
+			if (!s.isEmpty()) return perLayer(s);
+		}
+		return 1;
+	}
+
+	/** Items the jar holds when full, with what is inside. */
+	public static int capacity(Container jar) {
+		return JarLayers.capacity(jar.getContainerSize(), perSlot(jar));
+	}
+
+	/** Light of the jar's contents (config [jars] glow), 0 without a glowing item. */
+	public static int light(Container jar) {
+		for (int i = 0; i < jar.getContainerSize(); i++) {
+			if (jar.getItem(i).is(GLOWING)) return CompatConfig.JARS.glow.get();
+		}
+		return 0;
+	}
+
+	/** The slot that takes one more {@code stack}: a layer of it with room, else the lowest empty one, else -1. */
+	public static int roomSlot(Container jar, ItemStack stack) {
+		int per = perLayer(stack);
+		if (per > 1) {
+			for (int i = 0; i < jar.getContainerSize(); i++) {
+				ItemStack s = jar.getItem(i);
+				if (!s.isEmpty() && s.getCount() < per && ItemStack.isSameItemSameTags(s, stack)) return i;
+			}
+		}
+		return firstEmpty(jar);
+	}
+
+	/** True when one more {@code stack} fits by count (kinds: {@link #canMix}). */
+	public static boolean hasRoom(Container jar, ItemStack stack) {
+		return total(jar) < JarLayers.capacity(jar.getContainerSize(), perLayer(stack)) && roomSlot(jar, stack) >= 0;
+	}
 
 	/** Makes the {@code <namespace>:jar_family/<name>} item tags jar families. Call it from the mod's constructor. */
 	public static void addFamilyNamespace(String namespace) {
@@ -99,22 +159,25 @@ public final class JarMixing {
 	}
 
 	/**
-	 * Puts the contents back into one item per slot from the bottom, keeping their order: fills the gap an
-	 * extraction from the middle left (Supplementaries' inventory tweak takes slot 0, item handlers any slot), and
-	 * splits the one big stack of a jar saved before mixing ("Cookie x5" in slot 0). Anything past the last slot is
-	 * dropped, which only happens if the jar capacity config was lowered.
+	 * Puts the contents back into one item (dusts: {@link #perLayer}) per slot from the bottom, keeping their order:
+	 * fills the gap an extraction from the middle left (Supplementaries' inventory tweak takes slot 0, item handlers any
+	 * slot), and splits the one big stack of a jar saved before mixing ("Cookie x5" in slot 0). Nothing in the list is
+	 * lost ({@link JarLayers#pack}).
 	 */
 	public static void normalize(NonNullList<ItemStack> slots) {
-		List<ItemStack> layers = new ArrayList<>();
+		List<JarLayers.Layer<ItemStack>> contents = new ArrayList<>();
 		for (ItemStack s : slots) {
-			for (int n = 0; n < s.getCount(); n++) {
-				ItemStack one = s.copy();
-				one.setCount(1);
-				layers.add(one);
-			}
+			if (!s.isEmpty()) contents.add(new JarLayers.Layer<>(s, s.getCount()));
 		}
+		List<JarLayers.Layer<ItemStack>> layers =
+				JarLayers.pack(contents, ItemStack::isSameItemSameTags, JarMixing::perLayer, slots.size());
 		for (int i = 0; i < slots.size(); i++) {
-			slots.set(i, i < layers.size() ? layers.get(i) : ItemStack.EMPTY);
+			ItemStack layer = ItemStack.EMPTY;
+			if (i < layers.size()) {
+				layer = layers.get(i).item().copy();
+				layer.setCount(layers.get(i).count());
+			}
+			slots.set(i, layer);
 		}
 	}
 

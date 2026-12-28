@@ -230,6 +230,17 @@
 	#Takes effect the next time a screen draws.
 	dimWorldBehindScreens = true
 
+#Dusts in Supplementaries jars (client and server; read live).
+[jars]
+	#Dusts (item tag creativecompat:jar_dusts) per layer of a jar. A jar has as many layers as
+	#Supplementaries' jar capacity (12), so 3 = 36 dusts in a full jar.
+	#Range: 1 ~ 5
+	dustsPerLayer = 3
+	#Light level of a placed jar with a glowing item in it (item tag creativecompat:jar_glowing: redstone,
+	#glowstone, gunpowder). 0 = none. A placed jar takes a new value the next time its contents change.
+	#Range: 0 ~ 15
+	glow = 4
+
 #Immersive Paintings: every modded painting variant is offered on its Datapacks page, built from the
 #art in the installed mod jars when the world's data loads (server side). Vanilla paintings come from
 #the pack's own datapack, not from here.

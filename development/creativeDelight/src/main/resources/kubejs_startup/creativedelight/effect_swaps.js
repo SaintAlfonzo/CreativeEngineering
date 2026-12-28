@@ -71,6 +71,16 @@ ItemEvents.modification(e => {
 	e.modify(i.rose_hip_pie_slice, it => it.setFoodProperties(fb => fb.removeEffect(effect(ef.speed))))
 })
 
+// Suspicious Smell is dropped from the pack (effects #27): off the durian foods that gave it, and refused when applied
+// ([effects] removed in creativecommon-common.toml). The effect stays registered, so old saves load.
+ItemEvents.modification(e => {
+	if (!global.has('fruitsdelight')) return
+	var i = global.item
+	var smell = global.effect.resolve(global.effect.suspicious_smell)
+	;['baked_durian', 'durian_jello', 'durian_jelly', 'durian_pie'].forEach(key =>
+		e.modify(i[key], it => it.setFoodProperties(fb => fb.removeEffect(smell))))
+})
+
 // Street Corn gains Fire Resistance 30 s (TODO dishes/meals #63; its Nourishment and Haste stay as HHFoods sets them).
 ItemEvents.modification(e => {
 	if (!global.has('hearthandharvest')) return

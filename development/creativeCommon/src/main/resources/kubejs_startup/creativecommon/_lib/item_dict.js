@@ -2045,7 +2045,11 @@ i.spiky_bomb = 'supplementaries:bomb_spiky';
 i.antique_ink = 'supplementaries:antique_ink';
 i.candy = 'supplementaries:candy';
 i.t_jar_cookies = '#supplementaries:cookies';    // what a Supplementaries jar takes at all (kubejs/data/creativedelight/kubejs/creativedelight/jar_tags.js)
-// What may share one jar (Creative Common compat/JarMixing): two items mix when one jar_family tag holds both.
+// Dusts fill a jar like a fluid, 3 per layer; the glowing ones light the jar (Creative Compat compat/JarMixing)
+i.t_jar_dusts = '#creativecompat:jar_dusts';
+i.t_jar_glowing = '#creativecompat:jar_glowing';
+i.t_dusts = '#forge:dusts';
+// What may share one jar (Creative Compat compat/JarMixing): two items mix when one jar_family tag holds both.
 i.t_jar_family_cookies = '#creativedelight:jar_family/cookies';
 i.t_jar_family_candied_apples = '#creativedelight:jar_family/candied_apples';
 i.t_jar_family_candied_berries = '#creativedelight:jar_family/candied_berries';
@@ -2055,6 +2059,9 @@ i.t_jar_family_chocolate_bars = '#creativedelight:jar_family/chocolate_bars';
 i.t_jar_family_apples = '#creativedelight:jar_family/apples';
 i.t_jar_family_berries = '#creativedelight:jar_family/berries';
 i.t_jar_family_dried_fruit = '#creativedelight:jar_family/dried_fruit';
+i.t_jar_family_candy_mix = '#creativedelight:jar_family/candy_mix';      // every candy, marshmallow and chocolate bar
+i.t_jar_family_gems = '#creativedelight:jar_family/gems';
+i.t_jar_family_fuels = '#creativedelight:jar_family/fuels';
 i.enderman_head = 'supplementaries:enderman_head';
 i.sugar_cube = 'supplementaries:sugar_cube';
 i.speaker = 'supplementaries:speaker_block';
@@ -15883,6 +15890,7 @@ i.ac_plow                          = 'astikorcarts:plow';
 i.bound_leather                    = 'wardrobe:bound_leather';
 i.hardened_leather                 = 'wardrobe:hardened_leather';
 i.t_leather_hardened               = '#forge:leather/hardened';           // hardened and ersatz leather (gear/tuning #8)
+i.any_string                       = '#forge:string';
 i.food_dictionary                  = 'solcarrot:food_book';
 i.diet_log                         = 'solapplepie:food_book';
 // Food tags of the 1.4.0 meals (plan_food_farming.md 4.17, 4.21, 4.24)

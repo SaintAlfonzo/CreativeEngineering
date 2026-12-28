@@ -22,5 +22,8 @@ $(java -cp "$T:$RHINO:$GSON" NchRun "$ROOT" tools/nch_test/prelude.js tools/nch_
 # tooling/conventions #4: the sequenced assembly steps and the incomplete item dictionary keys
 OUT="$OUT
 $(java -cp "$T:$RHINO:$GSON" NchRun "$ROOT" tools/nch_test/prelude.js "$C/func/has.js" "$C/_lib/item_dict.js" "$C/_lib/fluid_dict.js" "$C/func/neoCraftHelper.js" tools/nch_test/steps_test.js)"
+# gear/tuning #8: shaped crafts of another mod's own type
+OUT="$OUT
+$(java -cp "$T:$RHINO:$GSON" NchRun "$ROOT" tools/nch_test/prelude.js "$C/func/has.js" "$C/_lib/item_dict.js" "$C/_lib/fluid_dict.js" "$C/func/neoCraftHelper.js" tools/nch_test/shaped_custom_test.js)"
 echo "$OUT"
 case "$OUT" in *FAIL*) exit 1;; esac

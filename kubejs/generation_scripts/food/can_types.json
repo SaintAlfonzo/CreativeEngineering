@@ -5593,12 +5593,6 @@
      "ticks": 200,
      "amp": 0,
      "chance": 1
-    },
-    {
-     "effect": "fruitsdelight:suspicious_smell",
-     "ticks": 400,
-     "amp": 0,
-     "chance": 1
     }
    ],
    "sources": [
@@ -9016,12 +9010,6 @@
     {
      "effect": "fruitsdelight:alienating",
      "ticks": 800,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": "fruitsdelight:suspicious_smell",
-     "ticks": 1600,
      "amp": 0,
      "chance": 1
     }

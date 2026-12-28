@@ -1356,12 +1356,6 @@ if (global.CD) global.CD.genPut('can_types', 'fruitsdelight', {
      "ticks": 200,
      "amp": 0,
      "chance": 1
-    },
-    {
-     "effect": global.effect.suspicious_smell,
-     "ticks": 400,
-     "amp": 0,
-     "chance": 1
     }
    ],
    "sources": [
@@ -1577,12 +1571,6 @@ if (global.CD) global.CD.genPut('can_types', 'fruitsdelight', {
     {
      "effect": global.effect.alienating,
      "ticks": 800,
-     "amp": 0,
-     "chance": 1
-    },
-    {
-     "effect": global.effect.suspicious_smell,
-     "ticks": 1600,
      "amp": 0,
      "chance": 1
     }

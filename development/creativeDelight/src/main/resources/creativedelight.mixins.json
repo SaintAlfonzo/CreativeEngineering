@@ -29,6 +29,7 @@
     "minecraft.SweetBerryPickSoilYieldMixin",
     "minecraft.BeehiveHoneycombMixin",
     "fruitsdelight.FruitsDelightEffectFuncMixin",
+    "fruitsdelight.FruitsDelightRemovedEffectsMixin",
     "farmersdelight.CookingPotRemainderMixin",
     "farmersdelight.CookingPotMenuRemainderMixin",
     "farmersdelight.CookingPotItemHandlerMixin",

@@ -127,6 +127,17 @@ def in_source(new):
 	return new in _LITERALS or new.split(":", 1)[-1] in _LITERALS
 
 
+def script_potion(new):
+	"""True when the target is a potion of global.creativePotions (Creative Common effects/potions.js), newer than the dump."""
+	path = os.path.join(ROOT, "development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/potions.js")
+	m = re.fullmatch(r"creativecommon:(?:(long|strong)_)?(\w+)", new)
+	if not m or not os.path.isfile(path):
+		return False
+	with open(path, encoding="utf-8") as f:
+		row = re.search(r"^\t" + m.group(2) + r":\s+\{ effect: .*$", f.read(), re.M)
+	return bool(row) and (not m.group(1) or m.group(1) + ":" in row.group(0))
+
+
 def soft_fluid(new):
 	"""True when the target is a Moonlight soft fluid of our jars: a data file, in no registry dump."""
 	ns, path = new.split(":", 1)
@@ -148,7 +159,7 @@ def swaps(now):
 		for key in ("replaces", "merges"):
 			for new, olds in j.get(key, {}).items():
 				covered.update(olds)
-				if not every or new in every or (key == "merges" and not active) or soft_fluid(new):
+				if not every or new in every or (key == "merges" and not active) or soft_fluid(new) or script_potion(new):
 					continue
 				if "block" in now:
 					# recipe serializers, features, biome modifiers and the like are in no dump: registered in our Java

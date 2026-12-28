@@ -26,6 +26,7 @@ public final class CompatConfig {
 	public static final Chickens CHICKENS;
 	public static final Crows CROWS;
 	public static final WaterSplash WATER_SPLASH;
+	public static final Jars JARS;
 	public static final Paintings PAINTINGS;
 	public static final VeinUndo VEIN_UNDO;
 	public static final Jei JEI;
@@ -59,6 +60,8 @@ public final class CompatConfig {
 		CHICKENS = new Chickens(builder);
 		CROWS = new Crows(builder);
 		WATER_SPLASH = new WaterSplash(builder);
+		// dusts in Supplementaries jars (compat/JarMixing, items/jars #2)
+		JARS = new Jars(builder);
 		PAINTINGS = new Paintings(builder);
 		VEIN_UNDO = new VeinUndo(builder);
 		// from creativecommon-common.toml
@@ -482,6 +485,25 @@ public final class CompatConfig {
 					"\"splash abundance\".").push("waterSplash");
 			speed = b.comment("Their speed, as a part of the normal one. 1 = unchanged.").defineInRange("speed", 1.0 / 3.0, 0.0, 1.0);
 			b.pop(); // waterSplash
+		}
+	}
+
+	/** Dusts in Supplementaries jars ({@code compat.JarMixing}, feature_writeup/mixed_jars.md). */
+	public static final class Jars {
+		public final ForgeConfigSpec.IntValue dustsPerLayer;
+		public final ForgeConfigSpec.IntValue glow;
+
+		private Jars(ForgeConfigSpec.Builder b) {
+			b.comment("Dusts in Supplementaries jars (client and server; read live).").push("jars");
+			dustsPerLayer = b.comment(
+					"Dusts (item tag creativecompat:jar_dusts) per layer of a jar. A jar has as many layers as",
+					"Supplementaries' jar capacity (12), so 3 = 36 dusts in a full jar."
+			).defineInRange("dustsPerLayer", 3, 1, 5);
+			glow = b.comment(
+					"Light level of a placed jar with a glowing item in it (item tag creativecompat:jar_glowing: redstone,",
+					"glowstone, gunpowder). 0 = none. A placed jar takes a new value the next time its contents change."
+			).defineInRange("glow", 4, 0, 15);
+			b.pop(); // jars
 		}
 	}
 

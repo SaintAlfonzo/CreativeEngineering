@@ -1219,6 +1219,27 @@ global.NCH = {
 		return recipe
 	},
 
+	// A shaped craft of another mod's own shaped type (same JSON as vanilla's, other serializer): the type keeps what its
+	// serializer adds, like Sophisticated Backpacks' default colors. keys: item id, '#tag' or a list of either.
+	//   R.shapedCustom('sophisticatedbackpacks:basic_backpack', i.sophisticatedbackpacks_backpack, ['SLS', 'SCS', 'LLL'],
+	//     { S: i.any_string, L: i.t_hardened_leathers, C: i.t_chest_wooden }, e)
+	shapedCustom(type, output, pattern, keys, e, idOverride) {
+		if (!e) throw new Error('shapedCustom called without event object!')
+		var idSuffix = idOverride ?? global.NCH.toId(output, Object.values(keys)[0], 'shaped')
+		var ctx = 'shapedCustom ' + idSuffix
+		var key = {}
+		Object.keys(keys).forEach((k) => {
+			if (!pattern.some(line => line.indexOf(k) !== -1)) throw new Error(ctx + ': key ' + k + ' is not in the pattern')
+			key[k] = global.NCH._itemJson(keys[k], { countMode: 'none', context: ctx + ' key[' + k + ']' })
+		})
+		return e.custom({
+			type: type,
+			pattern: pattern,
+			key: key,
+			result: global.NCH._itemJson(output, { allowTag: false, context: ctx + ' result' }),
+		}).id(`${global.NCH.ns()}:shaped/${idSuffix}`)
+	},
+
 	shapeless(output, input, e, idOverride, damage, replace, cans) {
 		if (!e) throw new Error('shapeless called without event object!')
 		var idSuffix = global.NCH._canId(idOverride ?? global.NCH.toId(output, input, "shapeless"), cans)

@@ -26,7 +26,7 @@ CHECKS = [
 def main():
 	data = json.load(open(sys.argv[1] if len(sys.argv) > 1 else 'kubejs/exported/worldgen/locate_census.json'))
 	built = {r['structure']: r['built'] for r in data['structures']}
-	print('center %s, radius %s, false negatives %s, errors %s, cancelled %s' % (data['centerChunk'], data['radiusChunks'],
+	print('center %s, radius %s, false negatives %s, errors %s, canceled %s' % (data['centerChunk'], data['radiusChunks'],
 		data['falseNegatives'], data['errors'], data['cancelled']))
 	bad = data['cancelled'] or data['falseNegatives'] or data['errors']
 	if bad: print('BAD census itself')

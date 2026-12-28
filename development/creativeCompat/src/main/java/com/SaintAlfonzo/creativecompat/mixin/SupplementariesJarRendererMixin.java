@@ -1,5 +1,6 @@
 package com.SaintAlfonzo.creativecompat.mixin;
 
+import com.SaintAlfonzo.creativecompat.client.JarDustRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Vector3f;
 import java.util.Random;
@@ -22,7 +23,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * Mixed jars ({@code SupplementariesJarTileMixin}): a placed jar draws each slot's own item as a layer. Supplementaries
  * draws {@code getDisplayedItem()} (slot 0) once per count; here its count reads 0 so that loop draws nothing, and
- * the HEAD inject draws the layers with the same transforms and the same per-position random turn of each layer.
+ * the HEAD inject draws the layers with the same transforms and the same per-position random turn of each layer. Dusts
+ * are drawn as a level instead ({@code JarDustRenderer}).
  */
 @Mixin(value = JarBlockTileRenderer.class, remap = false)
 public abstract class SupplementariesJarRendererMixin {
@@ -33,6 +35,9 @@ public abstract class SupplementariesJarRendererMixin {
 												  MultiBufferSource buffer, int light, int overlay, CallbackInfo ci) {
 		Container jar = (Container) tile;
 		if (jar.isEmpty()) {
+			return;
+		}
+		if (JarDustRenderer.draw(jar, pose, buffer, light, true)) {
 			return;
 		}
 		Random rand = new Random(tile.getBlockPos().asLong());

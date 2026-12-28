@@ -38,7 +38,6 @@ const CUSTOM_POTIONS = {
 	resistance:     { base: 'awkward', reagent: global.item.block_iron },
 	health_boost:   { base: 'thick',   reagent: global.item.golden_apple },
 	absorption:     { base: 'mundane', reagent: global.item.golden_apple },
-	// no haste here: Rustic Delight already registers rusticdelight:haste (see RD_POTION_MIXES)
 	glowing:        { base: 'awkward', reagent: global.item.glow_ink },
 	// no saturation: the Saturation brew (thick + golden carrot) is dropped (potions/potions #8);
 	// creativecommon:saturation stays registered so saved bottles keep their potion
@@ -60,8 +59,7 @@ const CUSTOM_POTIONS = {
 const CB_POTION_MIXES = [
 	// pack-original effect (CB's CommonPotions.java, same timing dance as
 	// above since KubeJS's own 'potion' registry runs too early to see even its own
-	// 'mob_effect' registrations - see magic_resistance.js). amethyst_shard is a placeholder
-	// reagent - retune later.
+	// 'mob_effect' registrations - see magic_resistance.js).
 	[global.item.amethyst_shard, 'minecraft:thick',                    'creativecommon:magic_resistance'],
 	[global.item.redstone,       'creativecommon:magic_resistance',   'creativecommon:long_magic_resistance'],
 	[global.item.glowstone, 'creativecommon:magic_resistance',   'creativecommon:strong_magic_resistance'],
@@ -102,6 +100,11 @@ if (global.has(global.item.lionfish)) {
 	TOXIN_POTION_MIXES.push([global.item.lionfish, 'minecraft:awkward', 'creativecommon:antidote'])
 }
 
+// Haste (potions/effects #17): golden coffee beans, Rustic Delight's reagent, so only with it loaded
+if (global.has(global.item.golden_coffee_beans)) {
+	CUSTOM_POTIONS.haste = { base: 'awkward', reagent: global.item.golden_coffee_beans }
+}
+
 const LENGTHEN_REAGENT = global.item.redstone
 const AMPLIFY_REAGENT = global.item.glowstone
 
@@ -111,7 +114,6 @@ const AMPLIFY_REAGENT = global.item.glowstone
 // Base brew + lengthen + amplify; no fermented spider eye corruption step.
 // [reagent, fromPotion, toPotion]
 
-//TODO: give better/magic brewing ingredient
 const LUCK_POTION_MIXES = []
 // every potion a Buzzier Bees luck mix can output; removeByPotion(null, null, <this>) clears them
 const LUCK_POTIONS = []
@@ -139,19 +141,6 @@ if (global.has('upgrade_aquatic')) {
 	REMOVED_POTIONS.push('upgrade_aquatic:restfulness', 'upgrade_aquatic:restfulness_strong',
 		'upgrade_aquatic:insomnia', 'upgrade_aquatic:insomnia_strong')
 }
-
-// Haste — Rustic Delight registers rusticdelight:haste / long_haste / strong_haste. 1.3.0 brews
-// them through its own IBrewingRecipe class (regular potion item only); Creative Delight's 1.7.0
-// port registers no brewing at all, so these mixes are the only route there. Create's
-// PotionMixingRecipes and IE's PotionHelper only read `instanceof BrewingRecipe` from the
-// Forge registry, so RD's haste is invisible to every mixer and has no splash/lingering
-// modifier steps. Re-add the same three steps as item-agnostic PotionBrewing.Mix entries
-// (same reagents as RD). [reagent, fromPotion, toPotion]
-const RD_POTION_MIXES = [
-	[global.item.golden_coffee_beans, 'minecraft:awkward',     'rusticdelight:haste'],
-	[global.item.redstone,            'rusticdelight:haste',   'rusticdelight:long_haste'],
-	[global.item.glowstone,      'rusticdelight:haste',   'rusticdelight:strong_haste'],
-]
 
 // Alex's Mobs modifier steps. AM locks its own brews to the regular potion item +
 // exact NBT, so lengthen / amplify / upgrade stop working once a potion is
@@ -283,9 +272,6 @@ MoreJSEvents.registerPotionBrewing(event => {
 		const p = potion(id)
 		if (p !== null) event.removeByPotion(null, null, p)
 	})
-
-	// Haste — Rustic Delight's own potions, made item-agnostic
-	RD_POTION_MIXES.forEach(row => mix(row[0], row[1], row[2]))
 
 	// Frost Immunity: Creative Atmosphere's potions
 	FROST_POTION_MIXES.forEach(row => mix(row[0], row[1], row[2]))

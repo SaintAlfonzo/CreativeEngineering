@@ -15,6 +15,8 @@ global.creativePotions = (function () {
 	resistance:     { effect: global.effect.resistance,     dur: 180 * S, long: 480 * S, strong: [90 * S, 1] },
 	health_boost:   { effect: global.effect.health_boost,   dur: 180 * S, long: 480 * S, strong: [90 * S, 1] },
 	absorption:     { effect: global.effect.absorption,     dur: 120 * S, long: 300 * S, strong: [120 * S, 1] },
+	// the one Haste potion (potions/effects #17): Rustic Delight's and Miner's Delight's bottles turn into it
+	haste:          { effect: global.effect.haste,          dur: 180 * S, long: 480 * S, strong: [90 * S, 1] },
 	glowing:        { effect: global.effect.glowing,        dur: 90 * S,  long: 240 * S },
 	saturation:     { effect: global.effect.saturation,     dur: 5 },
 	wither:         { effect: global.effect.wither,         dur: 40 * S,  long: 90 * S,  strong: [20 * S, 1] },

@@ -11,9 +11,9 @@ var i = global.item;
 
 // Replace iron in little logistics w/ iron plate
 R.replaceInput(
-  { mod: 'littlelogistics' },
-  i.ingot_iron,
-  i.any_plate_iron, e)
+	{ mod: 'littlelogistics' },
+	i.ingot_iron,
+	i.any_plate_iron, e)
 
 // ############################## Rail ##############################
 
@@ -59,9 +59,9 @@ R.ieBlueprint(Item.of(i.controller_rail, 8), [i.electron_tube, Item.of(i.powered
 
 // Put iron wire in vehicle link item
 R.replaceInput(
-  { id: 'littlelogistics:spring' },
-  i.string,
-  i.any_wire_iron, e)
+	{ id: 'littlelogistics:spring' },
+	i.string,
+	i.any_wire_iron, e)
 // Chain to vehicle link
 R.shapeless(Item.of(i.ll_spring, 2), [i.chain], e)
 //vehicle link sequence assembly
@@ -89,21 +89,23 @@ R.shaped(Item.of(i.ll_fluid_car, 1), ['T', 'C'], {T: i.cr_tank, C: i.ll_seater_c
 R.remove({id:'littlelogistics:fluid_barge'}, e)
 R.shaped(Item.of(i.ll_fluid_barge, 1), [' T ', 'III'], {T: i.cr_tank, I: i.any_plate_iron}, e)
 
-//replace furnace w/ blast furnace in locomotive and tug
+// Steam engines need the blackstone blast furnace (Nether's Delight) in place of the furnace (recipes/engineering #1);
+// without Nether's Delight the vanilla blast furnace
+const engineFurnace = global.has('nethersdelight') ? i.blackstone_blast_furnace : i.blast_furnace
 R.replaceInput(
-  { id: 'littlelogistics:steam_locomotive' },
-  i.furnace,
-  i.blast_furnace, e)
+	{ id: 'littlelogistics:steam_locomotive' },
+	i.furnace,
+	engineFurnace, e)
 R.replaceInput(
-  { id: 'littlelogistics:tug' },
-  i.furnace,
-  i.blast_furnace, e)
+	{ id: 'littlelogistics:tug' },
+	i.furnace,
+	engineFurnace, e)
 
 // Replace stairs in seater barge for CR seat
 R.replaceInput(
-  { id: 'littlelogistics:seater_barge' },
-  i.any_wooden_stairs,
-  i.any_seat, e)
+	{ id: 'littlelogistics:seater_barge' },
+	i.any_wooden_stairs,
+	i.any_seat, e)
 
 // ############################## Wireless ##############################
 
@@ -128,6 +130,19 @@ R.shaped(Item.of(i.ll_fluid_hopper, 1), ['GPG','GTG', 'PH '], {G: i.glass, P: i.
 //Replace vehicle charger recipe
 R.remove({id:'littlelogistics:vessel_charger'}, e)
 R.shaped(Item.of(i.ll_vessel_charger, 1), [' E ','VIV', 'RIR'], {E: i.coil_block_electrum, V: i.vacuum_tube, I: i.any_rod_iron, R: i.redstone_block}, e)
+
+// ############################## Horse Carts ##############################
+
+// AstikorCarts (recipes/engineering #4): iron-rimmed wheel, iron plow blade; the two carts stay planks and wheels
+if (global.has('astikorcarts')) {
+	R.remove({id:'astikorcarts:wheel'}, e)
+	R.shaped(Item.of(i.ac_wheel, 1), ['SPS', 'P P', 'SPS'], {S: i.any_stick, P: i.any_plate_iron}, e, 'ac_wheel')
+	R.ieBlueprint(Item.of(i.ac_wheel, 2), [{ id: i.any_plate_iron, count: 2 }, Item.of(i.stick_treated, 4)], 'railtransport', e, 'ac_wheel_by_railtransport')
+	R.replaceInput(
+		{ id: 'astikorcarts:plow' },
+		i.any_stick,
+		i.any_plate_iron, e)
+}
 
 console.log('The transport event has finished!')
 })

@@ -51,6 +51,10 @@ global.tags.add(e, 'creativeequipment:dragon_gear', [
 // CEQConfig.BonemealCharm (chance/damageChance/damagePerUse).
 global.tags.add(e, 'creativeequipment:bonemeal_charms', [i.dragon_hoe])
 
+// Hardened leather: Wardrobe's and Immersive Engineering's ersatz leather (backpack, saddle, leather horse armor:
+// equipment/leather.js, gear/tuning #8)
+t.add(e, i.t_leather_hardened, [i.hardened_leather, i.ersatz_leather])
+
 // Hoe harvest area tags: Creative Delight (creativeengineering/crop_tags.js).
 
 // Add fletching tag to feathers and fletchings
