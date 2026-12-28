@@ -7,7 +7,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 - Java 17
 - JVM args: `-XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:G1NewSizePercent=5 -XX:G1ReservePercent=10 -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=32M`
 
-## Mods (425: 382 both, 43 client)
+## Mods (424: 381 both, 43 client)
 
 | Side | Mod | Mod id | Version | File | Source |
 |---|---|---|---|---|---|
@@ -159,7 +159,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | Debugify Reforged | `debugify` | [Forge 1.19.2] 1.1.0 | `debugify-1.1.0-forge-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/debugify-reforged/files/4705473) |
 | both | Decorative Blocks | `decorative_blocks` | Decorative Blocks-forge-1.19.2-3.0.0.jar | `Decorative Blocks-forge-1.19.2-3.0.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/decorative-blocks/files/3941638) |
 | client | Detail Armor Bar [Forge] | `detailab` | 2.6.4+1.19.2-forge | `DetailArmorBar-2.6.4+1.19.2-forge.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/detail-armor-bar-forge/files/3920487) [MR](https://modrinth.com/mod/detail-armor-bar/version/kKIctwmh) |
-| both | Distant Horizons: A Level of Detail mod | `distanthorizons` | 3.0.2-b-1.19.2 | `DistantHorizons-3.0.2-b-1.19.2-fabric-forge.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/distant-horizons/files/7977102) [MR](https://modrinth.com/mod/distanthorizons/version/LMv5jaNg) |
+| both | Distant Horizons: A Level of Detail mod | `distanthorizons` | 3.4.1-1.19.2 | `DistantHorizons-3.4.1-1.19.2-fabric-forge.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/distant-horizons/files/10154145) [MR](https://modrinth.com/mod/distanthorizons/version/lDaJWQlI) |
 | both | Do a Barrel Roll | `do_a_barrel_roll` | 2.6.2+1.19-forge | `do-a-barrel-roll-2.6.2+1.19.2-forge.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/do-a-barrel-roll/files/4385174) [MR](https://modrinth.com/mod/do-a-barrel-roll/version/nybnGUJv) |
 | both | Domestication Innovation | `domesticationinnovation` | 1.6.1 | `domesticationinnovation-1.6.1-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/domestication-innovation/files/4154024) [MR](https://modrinth.com/mod/domestication-innovation/version/FQhDA1rS) |
 | both | Don't void Arrows | `dont_void_arrows` | 1.1.0 | `don't void arrows V.1.1-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/dont-void-arrows/files/4826449) [MR](https://modrinth.com/mod/dont-void-arrows/version/P45Hguef) |
@@ -299,7 +299,6 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | Mysterious Mountain Lib | `mysterious_mountain_lib` | 1.2.3-1.19.2 | `mysterious_mountain_lib-1.2.3-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/mysterious-mountain-lib/files/4547401) [MR](https://modrinth.com/mod/mmlib/version/Oe3zPknB) |
 | both | Mystical Oak Tree | `mysticaloaktree` | mysticaloaktree-1.19.2-1.10.jar | `mysticaloaktree-1.19.2-1.10.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/mystical-oak-tree/files/4654181) |
 | both | Nature's Compass | `naturescompass` | 1.19.2-1.10.0-forge | `NaturesCompass-1.19.2-1.10.0-forge.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/natures-compass/files/4118390) [MR](https://modrinth.com/mod/natures-compass/version/N4ONofeB) |
-| both | NC's Revive | `numarevive` | 1.19-1.2-RELEASE | `numarevive-1.19-1.2-RELEASE.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/numacrystals-revive/files/7019195) [MR](https://modrinth.com/mod/numarevive/version/dF1MxlGS) |
 | both | Neapolitan | `neapolitan` | 4.1.0 | `neapolitan-1.19.2-4.1.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/neapolitan/files/4783978) [MR](https://modrinth.com/mod/neapolitan/version/8qmVV9M7) |
 | client | Neko's Enchanted Books | `nebs` | 1.19-2.0.3 | `NekosEnchantedBooks-1.19-2.0.3.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/nekos-enchanted-books/files/6180640) [MR](https://modrinth.com/mod/nekos-enchanted-books/version/G0oQtyG8) |
 | both | Nethered End Portal | `endportal` | End Portal 1.19.2 ver1.2 | `endportal-1.19.2-ver1.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/nethered-end-portal/files/4770255) |

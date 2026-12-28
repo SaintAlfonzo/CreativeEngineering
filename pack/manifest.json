@@ -841,25 +841,25 @@
       }
     },
     {
-      "file": "DistantHorizons-3.0.2-b-1.19.2-fabric-forge.jar",
+      "file": "DistantHorizons-3.4.1-1.19.2-fabric-forge.jar",
       "name": "Distant Horizons: A Level of Detail mod",
-      "version": "3.0.2-b-1.19.2",
-      "sha1": "353c9bcbcaae91b57792b9fe52fe7691bfa4e6f4",
+      "version": "3.4.1-1.19.2",
+      "sha1": "b9793e29abe99fda7224c61b0b3d738cd65bf2bf",
       "modId": "distanthorizons",
       "side": "both",
       "source": {
         "curseforge": {
           "projectId": 508933,
-          "fileId": 7977102,
+          "fileId": 10154145,
           "slug": "distant-horizons",
-          "url": "https://www.curseforge.com/minecraft/mc-mods/distant-horizons/files/7977102"
+          "url": "https://www.curseforge.com/minecraft/mc-mods/distant-horizons/files/10154145"
         },
         "modrinth": {
           "projectId": "uCdwusMi",
-          "versionId": "LMv5jaNg",
+          "versionId": "lDaJWQlI",
           "slug": "distanthorizons",
-          "url": "https://modrinth.com/mod/distanthorizons/version/LMv5jaNg",
-          "download": "https://cdn.modrinth.com/data/uCdwusMi/versions/LMv5jaNg/DistantHorizons-3.0.2-b-1.19.2-fabric-forge.jar"
+          "url": "https://modrinth.com/mod/distanthorizons/version/lDaJWQlI",
+          "download": "https://cdn.modrinth.com/data/uCdwusMi/versions/lDaJWQlI/DistantHorizons-3.4.1-1.19.2-fabric-forge.jar"
         }
       }
     },
@@ -4624,7 +4624,7 @@
       "file": "creativeatmosphere-1.0.0.jar",
       "name": "creativeatmosphere-1.0.0",
       "version": "",
-      "sha1": "24df4a4179af56f673754e12061396e47362d5c4",
+      "sha1": "4aa54dbe2b29c7231c14e543654e048149eb4eb8",
       "modId": "creativeatmosphere",
       "side": "both",
       "source": "local"
@@ -4633,7 +4633,7 @@
       "file": "creativebrewing-1.0.0.jar",
       "name": "creativebrewing-1.0.0.jar",
       "version": "Unknown",
-      "sha1": "bc896ad1d9d04fd4f5d7863929351561ac446d60",
+      "sha1": "7aa928828aeae2b0785a145c5ebe2705ccdc7f00",
       "modId": "creativebrewing",
       "side": "both",
       "source": "local",
@@ -4642,13 +4642,13 @@
           "file": "backportedVinery-1.5.5-ce-19.2-09.jar",
           "modId": "vinery",
           "version": "1.5.5-ce-19.2-09",
-          "sha1": "ea40588f5c7523ce2966ff75247ff38fe489f6ba"
+          "sha1": "07ef3edb62f5c55055de62c7a71464ae9f01c5d3"
         },
         {
           "file": "backportedBrewin-4.5.0-ce-19.2-05.jar",
           "modId": "brewinandchewin",
           "version": "4.5.0-ce-19.2-05",
-          "sha1": "33fde8b33757486bf5a87aeac951b273c0f0c3ae"
+          "sha1": "42fa4df17732fe94b415647fb945cc49b1000c2e"
         }
       ]
     },
@@ -4656,7 +4656,7 @@
       "file": "creativecommon-1.3.0.jar",
       "name": "creativecommon-1.3.0",
       "version": "",
-      "sha1": "6e960e52f8c5cd5d9155fb12a748acd68b85b1c7",
+      "sha1": "d0de5a9634c1154b62be6f217563ebbe94578321",
       "modId": "creativecommon",
       "side": "both",
       "source": "local"
@@ -4665,7 +4665,7 @@
       "file": "creativecompat-1.1.0.jar",
       "name": "creativecompat-1.1.0",
       "version": "",
-      "sha1": "5a15d935b47eff1f3f3f64873052fddaa88c7a2a",
+      "sha1": "c81c52f2f4e2584df91ad3a4bef28e0e6f5f2e50",
       "modId": "creativecompat",
       "side": "both",
       "source": "local"
@@ -4674,7 +4674,7 @@
       "file": "creativedelight-1.1.0.jar",
       "name": "creativedelight-1.1.0.jar",
       "version": "Unknown",
-      "sha1": "5d59a89eae7638733859e743a47adecdc4c89495",
+      "sha1": "8f1bc19ebe9e7b73f0d4d8ede3b78b1662cdb21f",
       "modId": "creativedelight",
       "side": "both",
       "source": "local",
@@ -4683,121 +4683,121 @@
           "file": "repackedFarmers-1.19.2-1.2.4-ce-19.2-04.jar",
           "modId": "farmersdelight",
           "version": "1.19.2-1.2.4-ce-19.2-04",
-          "sha1": "e1c865cdfb574dd10af4cbd067107d84275798f9"
+          "sha1": "20fcebce21a5876c5d32e5c4fa2df9f938ef8062"
         },
         {
           "file": "repackedOceans-1.0.2-1.19.2-ce-19.2-02.jar",
           "modId": "oceansdelight",
           "version": "1.0.2-1.19.2-ce-19.2-02",
-          "sha1": "af5af5cdb3775e1630a64f4adc2c794767eeb7c4"
+          "sha1": "8342d1ba9a55016927f5abcd0bd42d95e36dc8b0"
         },
         {
           "file": "portedOceanic-1.0.1-ce-19.2-02.jar",
           "modId": "oceanic_delight",
           "version": "1.0.1-ce-19.2-02",
-          "sha1": "c969a25f953b5e19de6b82a5665eeaef4575b0ca"
+          "sha1": "0caa32815ea48ba59819766609e43b82186a0b31"
         },
         {
           "file": "repackedEnds-1.19.2-2.1-ce-19.2-04.jar",
           "modId": "ends_delight",
           "version": "1.19.2-2.1-ce-19.2-04",
-          "sha1": "f3ec384618907c546814c3f55e31472a67785ae7"
+          "sha1": "20ae91be1a8a5d10c3089edc718d76b283d1f044"
         },
         {
           "file": "repackedNethers-1.19-3.1-ce-19.2-01.jar",
           "modId": "nethersdelight",
           "version": "1.19-3.1-ce-19.2-01",
-          "sha1": "c7471393d95a36b24686757bc248aa8c35d1c569"
+          "sha1": "61543568b98ba9ded2361948d4afcc855981f312"
         },
         {
           "file": "backportedRustic-1.7.0-ce-19.2-02.jar",
           "modId": "rusticdelight",
           "version": "1.7.0-ce-19.2-02",
-          "sha1": "9882b84924e3347daf3acaab1dde4ea48b1ccb1e"
+          "sha1": "89cc58759fd64a83234291b34bf83904b1c765b3"
         },
         {
           "file": "repackedDelightful-3.4.1-ce-19.2-01.jar",
           "modId": "delightful",
           "version": "3.4.1-ce-19.2-01",
-          "sha1": "bb9b3da90e3224975ada4cac93e851bbd70e6eba"
+          "sha1": "94e92308247867d8af60e7fcb62697d0d9f113e2"
         },
         {
           "file": "backportedHearth-1.4.1-ce-19.2-04.jar",
           "modId": "hearthandharvest",
           "version": "1.4.1-ce-19.2-04",
-          "sha1": "5a4c6d100aa6cf38aba18f21575f80319d48090d"
+          "sha1": "50a78521f06abecab6ec6e4405a1a68ce9a6c8bf"
         },
         {
           "file": "backportedRoll-1.3.1-ce-19.2-01.jar",
           "modId": "roll_delight",
           "version": "1.3.1-ce-19.2-01",
-          "sha1": "0abfeec8a78e3ea439a8536fab870c52e5d6463a"
+          "sha1": "a20e4ea2bb658f990b5abf38c55b548e62ef46b7"
         },
         {
           "file": "backportedLargeMeals-1.3.0-ce-19.2-02.jar",
           "modId": "largemeals",
           "version": "1.3.0-ce-19.2-02",
-          "sha1": "70bc304b3cdefeb4c72f68e1d784f41091b1c373"
+          "sha1": "9bfd81d108aab66b399e8bc9e88e8e33f8cb71b8"
         },
         {
           "file": "backportedBarbeques-1.3.0-ce-19.2-01.jar",
           "modId": "barbequesdelight",
           "version": "1.3.0-ce-19.2-01",
-          "sha1": "d1a32f549b78d8be0f21df32d9ccf9a118c40bc1"
+          "sha1": "1d108b3324c7f1ad98cd54c2872d44d10c027b4c"
         },
         {
           "file": "backportedVeggies-1.9.2-ce-19.2-05.jar",
           "modId": "veggiesdelight",
           "version": "1.9.2-ce-19.2-05",
-          "sha1": "19ae01ba2092767373f1758d854b0735ac843af0"
+          "sha1": "e6e71e20212f2311ba628d1798e46bece655e231"
         },
         {
           "file": "backportedVintage-0.1.6-ce-19.2-18.jar",
           "modId": "vintagedelight",
           "version": "0.1.6-ce-19.2-18",
-          "sha1": "97c1b0f969c60c83ac4aa354140ac2951ea81e45"
+          "sha1": "b227599d090f1b787df69af7e9ec39c846e6aa54"
         },
         {
           "file": "backportedFungi-1.3-ce-19.2-02.jar",
           "modId": "fungidelight",
           "version": "1.3-ce-19.2-02",
-          "sha1": "39483ddc1b9d0e17dff5d913888de43c5a25d15d"
+          "sha1": "43d3c7a5eaf07a225b8e236d421ad88a5f5c9db6"
         },
         {
           "file": "backportedMiners-1.4.5-ce-19.2-06.jar",
           "modId": "miners_delight",
           "version": "1.4.5-ce-19.2-06",
-          "sha1": "16a0ca29e4ae118a4362a2e27a31a547404b89c8"
+          "sha1": "f00385f1a4df62e1a5202d2d67f8e8701dc1cfbc"
         },
         {
           "file": "backportedDisplay-1.7.0-ce-19.2-03.jar",
           "modId": "displaydelight",
           "version": "1.7.0-ce-19.2-03",
-          "sha1": "40829bef5db24eba1bcb59ccdd01e26bfaa242e2"
+          "sha1": "3238662f07060a7a7c7a98efa7a2c9c0d9063ae5"
         },
         {
           "file": "repackedSalt-1.2.4.1-ce-19.2-04.jar",
           "modId": "salt",
           "version": "1.2.4.1-ce-19.2-04",
-          "sha1": "248785c29999d90ead69c70f93606b567fc921a0"
+          "sha1": "2a2f504b5ba59fd7ab20a282c111140ab93a6098"
         },
         {
           "file": "repackedCreateSalt-1.19.2-1.1.0-ce-19.2-01.jar",
           "modId": "create__the_salt",
           "version": "1.19.2-1.1.0-ce-19.2-01",
-          "sha1": "c46e9568af95da73646551471e92f7ef094c826c"
+          "sha1": "b3dcd2cfde9c8ae1f710b72088695ac4e8f165af"
         },
         {
           "file": "repackedCannedGoods-1.19.2-3-ce-19.2-01.jar",
           "modId": "canned_goods",
           "version": "1.19.2-3-ce-19.2-01",
-          "sha1": "fdb0b1b9b5c6abd788aedffe85f9f3b4f03ce2ba"
+          "sha1": "368ba3fcbee00f68f811467fd55a8d059279a5a1"
         },
         {
           "file": "portedGolden-2.0.0-ce-19.2-02.jar",
           "modId": "goldenfood",
           "version": "2.0.0-ce-19.2-02",
-          "sha1": "9955d5c2b606cbe1d135c002519e3089b5c4876e"
+          "sha1": "c5be689e32adfdc477b260d2395a4dcffb538606"
         }
       ]
     },
@@ -7154,29 +7154,6 @@
       }
     },
     {
-      "file": "numarevive-1.19-1.2-RELEASE.jar",
-      "name": "NC's Revive",
-      "version": "1.19-1.2-RELEASE",
-      "sha1": "26570d1eb36c46be3057afabef9d3f0205d75a77",
-      "modId": "numarevive",
-      "side": "both",
-      "source": {
-        "curseforge": {
-          "projectId": 1220174,
-          "fileId": 7019195,
-          "slug": "numacrystals-revive",
-          "url": "https://www.curseforge.com/minecraft/mc-mods/numacrystals-revive/files/7019195"
-        },
-        "modrinth": {
-          "projectId": "zsAOJC9Q",
-          "versionId": "dF1MxlGS",
-          "slug": "numarevive",
-          "url": "https://modrinth.com/mod/numarevive/version/dF1MxlGS",
-          "download": "https://cdn.modrinth.com/data/zsAOJC9Q/versions/dF1MxlGS/numarevive-1.19-1.2-RELEASE.jar"
-        }
-      }
-    },
-    {
       "file": "old_swamp_fisherman_house-1.0.2-forge-1.19.2.jar",
       "name": "Old fisherman swamp house",
       "version": "old_swamp_fisherman_house-1.0.2-forge-1.19.2.jar",
@@ -7967,7 +7944,7 @@
       "file": "solRaspberryPie-1.0.0.jar",
       "name": "solRaspberryPie-1.0.0.jar",
       "version": "Unknown",
-      "sha1": "03253482527e42cc542bd9d7e76f5375fecb7b2e",
+      "sha1": "f7526eebc2cd57b36d6f7f01b5f999b602569ba8",
       "modId": "solraspberrypie",
       "side": "both",
       "source": "local",
