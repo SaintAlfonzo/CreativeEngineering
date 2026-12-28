@@ -1,0 +1,88 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-27): structure sets, spawn weights, structure census and cave carrots for build steps 1 to
+# 2c. World group B: a NEW normal world on seed 8675309 (the census is compared with run r1224w2 on that seed). ST-339 takes
+# about 14 minutes and MND-61 pregenerates about 5000 chunks. Rows with an old id are corrected copies of that row.
+
+@@section 1
+@@title 1.4.0 steps 1 to 2c: worldgen on a fresh world
+@@family server/worldgen/structures
+@@feature creative_worldgen
+@@phase worldgen
+@@date 2026-12-27
+@@reviewed 2026-12-27
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=false level-seed=8675309
+@@jars creativeworldgen creativecommon creativedelight creativedevtools
+@@sources feature_writeup/creative_worldgen.md
+@@code kubejs/generation_scripts/worldgen development/creativeWorldgen/src/main
+
+## ST-338 | Structure sets as loaded: jungle temple group, sky, flotilla, clouds off the peaks
+@group B, fresh world
+@commands `/dumpstructuregen`; `structure_check.py sets`; the boot log
+@pass jungle temples 32/20 with the YUNG temple, the vanilla temple and the ruins, none left in the surface dungeons; sky separation 12; flotilla spacing 24; big balloon and sky temple have no peak biome
+@fails kubejs/generation_scripts/worldgen/structure_groups.json, biome_fits.json; the generator output not rebuilt into the pack
+@from structures/rates-and-groups #2, #4, structures/sky #3, structures/metas #3
+bootreject \[structure-(tuning|frequency)\] (bad|structure set creativeworldgen)
+bootreject (Failed to parse|Couldn't parse|Error adding) .*(structure_set|worldgen/structure)
+bootexpect \[structure-frequency\] \d+ structure\(s\) in \d+ set\(s\) roll a frequency below 1
+shell rm -f kubejs/exported/worldgen/structuregen.json
+> dumpstructuregen
+waitlog structuregen\.json 300
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/structure_check.py" sets
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## MB-106 | Skylands of spring, summer and autumn: cow weight 24, pack of 4 (three times the mooblooms)
+@group B, fresh world
+@commands `/dumpspawns`; `structure_check.py cows`
+@pass minecraft:cow at weight 24, 4 to 4 in the three biomes; `skylands` and `skylands_winter` not raised
+@fails kubejs/generation_scripts/worldgen/mob_spawns.json `cow_sky`; the rule table not staged (config `mobSpawns`)
+@from worldgen/biomes #3
+@feature mooblooms
+@family server/worldgen/biomes
+# MB-97 (r1222/c2_crops.qb) stays valid: it shows live that every cow there becomes a moobloom
+shell rm -f kubejs/exported/spawns.json
+> dumpspawns
+sleep 15
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/structure_check.py" cows
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## MND-61 | Wild cave carrots: lush moss holds about as many per open floor as other caves
+@group B, fresh world
+@commands Chunky radius 400 around 1700 1500 and radius 250 around the nearest lush caves; `cave_floors.py carrots`, its two rates compared
+@pass carrots on lush moss and elsewhere; the lush rate is 0.4 to 3 times the other one (it was more than 4 times)
+@fails kubejs/generation_scripts/worldgen/mushroom_spawns.json lush_cave_carrots; placed feature creativeworldgen:wild/cave_carrots/lush
+@from batches/r1217/run2_server.qb SQ-BS-41, largecontent/mod-additions #7
+@feature miners_delight
+@family server/worldgen/features
+# the script prints BAD for its own old rule (lush at least 4 times); only the ratio line below counts
+> chunky cancel
+> chunky world minecraft:overworld
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 400
+> chunky start
+waitlog Task finished for minecraft:overworld 5400
+> execute in minecraft:overworld positioned 1700 -20 1500 run locate biome minecraft:lush_caves
+waitlog (?i)(nearest minecraft:lush_caves is at|could not find minecraft:lush_caves) 400
+capture LC nearest minecraft:lush_caves is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> say MND61 LUSH
+> chunky center {LC1} {LC3}
+> chunky radius 250
+> chunky start
+shell for i in $(seq 1 360); do sed -n '/MND61 LUSH/,$p' logs/latest.log | grep -q 'Task finished for minecraft:overworld' && exit 0; sleep 5; done; exit 1
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/scratch_query/batches/r1217/cave_floors.py" carrots --max-y 49 | python3 -I -c "import re,sys; t=sys.stdin.read(); print(t); a,b=map(float,re.search(r'lush moss ([0-9.]+), stone of other caves ([0-9.]+)',t).groups()); print('ratio',a/b if b else None); assert b>0 and 0.4<=a/b<=3"
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## ST-339 | Structure census of 257 x 257 chunks: refineries, shipwrecks, temples, sieges and meteorites rarer, flotillas more common
+@group B, fresh world, seed 8675309
+@commands `/cwglocate census 128 -1712 1488`; `census_check.py` against the r1224w2 census of the same square
+@pass every line ok: built counts inside the bounds of the new rates
+@fails kubejs/generation_scripts/worldgen/structure_config.json, structure_groups.json, meta_structures.json; one count just outside its bound is chance: judge by hand
+@from structures/rates-and-groups #2, #4, #8, structures/rates #1, structures/sky #1, #4, structures/metas #3, structure-contents #1
+shell rm -f kubejs/exported/worldgen/locate_census.json
+> cwglocate census 128 -1712 1488
+waitlog \[cwglocate\] census done 2400
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/census_check.py"
+look the refinery line: about 38 of 77 before; the other counts are small, a value one off its bound is no failure
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)

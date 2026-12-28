@@ -1,0 +1,767 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-27): live server rows for build steps 1, 2a, 2b and 2c. World group A (superflat, ground at
+# y -61), one boot, no restart. x 280000 to 280900, z 30000 to 30060, one 32 x 32 area per row. SQ-FP-02 needs a NEW world.
+# Rows with an old id are corrected copies of that row (tests_draft/rows_to_correct.csv).
+
+@@section 1
+@@title 1.4.0 steps 1 to 2c: merges, machines, food, shields, campfires, starter kit in play
+@@family server/blocks/food
+@@feature creative_delight
+@@phase server
+@@date 2026-12-27
+@@reviewed 2026-12-27
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=true
+@@jars creativecommon creativedelight creativeengineering creativeequipment creativecompat creativedevtools
+@@sources feature_writeup/recipes_cooking.md
+@@code development/creativeDelight/src/main/resources kubejs/data/creativedelight/kubejs
+
+## MG-69 | Merged foods of 1.4.0: stacks in a chest, an ender chest and on the ground become the kept item
+@group A
+@commands a chest with the 7 old ids, a bot with three of them in inventory and ender chest, one dropped stack; `/ccswap items`; the chunk saved, unloaded and loaded; all read
+@pass the three endermite meats and the dried one are Mite Crust, the mite cookie is Uncanny Cookies, the bone gelatin is Gelatin, the Loaded Burger is the Deluxe Burger; counts kept; no old id left
+@fails the merge rows of the swap lists (creativedelight swaps, item_merges); an old id still registered is only rewritten by a rule, a purged one by the id alias
+@from dish-merges #1, hostile-delight #1, dishes/ingredients #22
+@feature item_merges
+@sources feature_writeup/item_merges.md
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap/ItemMerges.java
+@absent ends_delight:raw_ender_mite_meat ends_delight:dried_endermite_meat hostiledelight:rawendermite hostiledelight:cookendermite hostiledelight:mitecookie hostiledelight:bonegelatin moredelight:loaded_hamburger (old ids, written on purpose)
+> gamerule doMobSpawning false
+> forceload add 280000 30000 280031 30031
+sleep 3
+> setblock 280004 -60 30004 minecraft:chest{Items:[{Slot:0b,id:"ends_delight:raw_ender_mite_meat",Count:3b},{Slot:1b,id:"ends_delight:dried_endermite_meat",Count:4b},{Slot:2b,id:"hostiledelight:rawendermite",Count:5b},{Slot:3b,id:"hostiledelight:cookendermite",Count:6b},{Slot:4b,id:"hostiledelight:mitecookie",Count:7b},{Slot:5b,id:"hostiledelight:bonegelatin",Count:8b},{Slot:6b,id:"moredelight:loaded_hamburger",Count:9b}]}
+> summon minecraft:item 280010.5 -60 30010.5 {Item:{id:"hostiledelight:cookendermite",Count:6b},PickupDelay:32767,Age:-32768}
+> pbot spawn mg69 280020.5 -60 30020.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to mg69 30
+> clear mg69
+> pbot pickup mg69 off
+> pbot inv mg69 set 0 ends_delight:raw_ender_mite_meat 4
+> pbot inv mg69 set 1 moredelight:loaded_hamburger 2
+> item replace entity mg69 enderchest.0 with hostiledelight:bonegelatin 5
+> ccswap items
+sleep 3
+> cdevtest inv 280004 -60 30004
+expect verb=inv slot=0 item=endersdelight:mite_crust\*3\b
+expect verb=inv slot=1 item=endersdelight:mite_crust\*4\b
+expect verb=inv slot=2 item=endersdelight:mite_crust\*5\b
+expect verb=inv slot=3 item=endersdelight:mite_crust\*6\b
+expect verb=inv slot=4 item=endersdelight:uncanny_cookies\*7\b
+expect verb=inv slot=5 item=hostiledelight:refinedgelatin\*8\b
+expect verb=inv slot=6 item=vintagedelight:deluxe_burger\*9\b
+> cdevtest items 280010 -60 30010 4 keep
+expect verb=items items=endersdelight:mite_crust:6\b
+> pbot inv mg69 get
+expect verb=pbot\.inv bot=mg69 slot=0 item=endersdelight:mite_crust\*4\b
+expect verb=pbot\.inv bot=mg69 slot=1 item=vintagedelight:deluxe_burger\*2\b
+> data get entity mg69 EnderItems
+expect has the following entity data: .*"hostiledelight:refinedgelatin"
+> pbot remove mg69
+> save-all flush
+waitlog Saved the game 120
+> forceload remove 280000 30000 280031 30031
+sleep 10
+> forceload add 280000 30000 280031 30031
+sleep 3
+> say MG69 reloaded
+> data get block 280004 -60 30004 Items
+reject has the following (block|entity) data: .*"(ends_delight:raw_ender_mite_meat|ends_delight:dried_endermite_meat|hostiledelight:rawendermite|hostiledelight:cookendermite|hostiledelight:mitecookie|hostiledelight:bonegelatin|moredelight:loaded_hamburger)"
+> setblock 280004 -60 30004 minecraft:air
+> kill @e[type=minecraft:item,x=280000,y=-64,z=30000,dx=32,dy=20,dz=32]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## RC-199 | Live Deployers: 14 assemblies on four shared bases each start as their own food
+@group A
+@commands creative motors, Deployers and Depots; paper, dough, smooth stone slab and stick, each with the first item of one assembly in the Deployer; 600 ticks; the Depots read
+@pass each Depot holds the `incomplete_` item of its own assembly
+@fails a step order in the script named in RC-198; all stations unchanged: Deployers not turning or empty (setup, batch fault)
+@from cooking-recipes #2
+> gamerule doMobSpawning false
+> forceload add 280064 30000 280095 30031
+sleep 3
+> pbot spawn rc199 280080 -60 30028 minecraft:overworld creative
+sleep 4
+> setblock 280066 -60 30004 create:depot
+> setblock 280065 -58 30004 create:creative_motor[facing=east]
+> setblock 280066 -58 30004 create:deployer[facing=down,axis_along_first=true]{Mode:"USE",Inventory:[{Slot:0b,id:"fruitsdelight:blueberry",Count:1b}]}
+> cdevtest use 280066 -60 30004 held=minecraft:paper face=up hand=main stand=280066,-60,30006
+> setblock 280070 -60 30004 create:depot
+> setblock 280069 -58 30004 create:creative_motor[facing=east]
+> setblock 280070 -58 30004 create:deployer[facing=down,axis_along_first=true]{Mode:"USE",Inventory:[{Slot:0b,id:"minecraft:carrot",Count:1b}]}
+> cdevtest use 280070 -60 30004 held=minecraft:paper face=up hand=main stand=280070,-60,30006
+> setblock 280074 -60 30004 create:depot
+> setblock 280073 -58 30004 create:creative_motor[facing=east]
+> setblock 280074 -58 30004 create:deployer[facing=down,axis_along_first=true]{Mode:"USE",Inventory:[{Slot:0b,id:"veggiesdelight:zucchini",Count:1b}]}
+> cdevtest use 280074 -60 30004 held=minecraft:paper face=up hand=main stand=280074,-60,30006
+> setblock 280078 -60 30004 create:depot
+> setblock 280077 -58 30004 create:creative_motor[facing=east]
+> setblock 280078 -58 30004 create:deployer[facing=down,axis_along_first=true]{Mode:"USE",Inventory:[{Slot:0b,id:"vintagedelight:cheese_slice",Count:1b}]}
+> cdevtest use 280078 -60 30004 held=create:dough face=up hand=main stand=280078,-60,30006
+> setblock 280082 -60 30004 create:depot
+> setblock 280081 -58 30004 create:creative_motor[facing=east]
+> setblock 280082 -58 30004 create:deployer[facing=down,axis_along_first=true]{Mode:"USE",Inventory:[{Slot:0b,id:"minecraft:cooked_beef",Count:1b}]}
+> cdevtest use 280082 -60 30004 held=create:dough face=up hand=main stand=280082,-60,30006
+> setblock 280086 -60 30004 create:depot
+> setblock 280085 -58 30004 create:creative_motor[facing=east]
+> setblock 280086 -58 30004 create:deployer[facing=down,axis_along_first=true]{Mode:"USE",Inventory:[{Slot:0b,id:"fruitsdelight:pineapple_slice",Count:1b}]}
+> cdevtest use 280086 -60 30004 held=create:dough face=up hand=main stand=280086,-60,30006
+> setblock 280090 -60 30004 create:depot
+> setblock 280089 -58 30004 create:creative_motor[facing=east]
+> setblock 280090 -58 30004 create:deployer[facing=down,axis_along_first=true]{Mode:"USE",Inventory:[{Slot:0b,id:"minecraft:brown_mushroom",Count:1b}]}
+> cdevtest use 280090 -60 30004 held=create:dough face=up hand=main stand=280090,-60,30006
+> setblock 280066 -60 30012 create:depot
+> setblock 280065 -58 30012 create:creative_motor[facing=east]
+> setblock 280066 -58 30012 create:deployer[facing=down,axis_along_first=true]{Mode:"USE",Inventory:[{Slot:0b,id:"rusticdelight:bell_pepper_green",Count:1b}]}
+> cdevtest use 280066 -60 30012 held=create:dough face=up hand=main stand=280066,-60,30014
+> setblock 280070 -60 30012 create:depot
+> setblock 280069 -58 30012 create:creative_motor[facing=east]
+> setblock 280070 -58 30012 create:deployer[facing=down,axis_along_first=true]{Mode:"USE",Inventory:[{Slot:0b,id:"minecraft:redstone",Count:1b}]}
+> cdevtest use 280070 -60 30012 held=minecraft:smooth_stone_slab face=up hand=main stand=280070,-60,30014
+> setblock 280074 -60 30012 create:depot
+> setblock 280073 -58 30012 create:creative_motor[facing=east]
+> setblock 280074 -58 30012 create:deployer[facing=down,axis_along_first=true]{Mode:"USE",Inventory:[{Slot:0b,id:"minecraft:quartz",Count:1b}]}
+> cdevtest use 280074 -60 30012 held=minecraft:smooth_stone_slab face=up hand=main stand=280074,-60,30014
+> setblock 280078 -60 30012 create:depot
+> setblock 280077 -58 30012 create:creative_motor[facing=east]
+> setblock 280078 -58 30012 create:deployer[facing=down,axis_along_first=true]{Mode:"USE",Inventory:[{Slot:0b,id:"minecraft:prismarine_crystals",Count:1b}]}
+> cdevtest use 280078 -60 30012 held=minecraft:smooth_stone_slab face=up hand=main stand=280078,-60,30014
+> setblock 280082 -60 30012 create:depot
+> setblock 280081 -58 30012 create:creative_motor[facing=east]
+> setblock 280082 -58 30012 create:deployer[facing=down,axis_along_first=true]{Mode:"USE",Inventory:[{Slot:0b,id:"minecraft:popped_chorus_fruit",Count:1b}]}
+> cdevtest use 280082 -60 30012 held=minecraft:stick face=up hand=main stand=280082,-60,30014
+> setblock 280086 -60 30012 create:depot
+> setblock 280085 -58 30012 create:creative_motor[facing=east]
+> setblock 280086 -58 30012 create:deployer[facing=down,axis_along_first=true]{Mode:"USE",Inventory:[{Slot:0b,id:"endersdelight:mite_crust",Count:1b}]}
+> cdevtest use 280086 -60 30012 held=minecraft:stick face=up hand=main stand=280086,-60,30014
+> setblock 280090 -60 30012 create:depot
+> setblock 280089 -58 30012 create:creative_motor[facing=east]
+> setblock 280090 -58 30012 create:deployer[facing=down,axis_along_first=true]{Mode:"USE",Inventory:[{Slot:0b,id:"miners_delight:spider_leg",Count:1b}]}
+> cdevtest use 280090 -60 30012 held=minecraft:stick face=up hand=main stand=280090,-60,30014
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=\S+ ticks=600 240
+> say RC199 blueberry_muffin
+> data get block 280066 -60 30004
+> say RC199 carrot_muffin
+> data get block 280070 -60 30004
+> say RC199 zucchini_muffin
+> data get block 280074 -60 30004
+> say RC199 cheese_pizza
+> data get block 280078 -60 30004
+> say RC199 meat_pizza
+> data get block 280082 -60 30004
+> say RC199 tropical_pizza
+> data get block 280086 -60 30004
+> say RC199 pizza
+> data get block 280090 -60 30004
+> say RC199 vegan_pizza
+> data get block 280066 -60 30012
+> say RC199 repeater
+> data get block 280070 -60 30012
+> say RC199 comparator
+> data get block 280074 -60 30012
+> say RC199 redstone_randomizer
+> data get block 280078 -60 30012
+> say RC199 crispy_skewer
+> data get block 280082 -60 30012
+> say RC199 raw_crispy_skewer
+> data get block 280086 -60 30012
+> say RC199 raw_caveskewer
+> data get block 280090 -60 30012
+shell python3 -I -c "import re,sys; T=open('logs/latest.log',errors='replace').read(); g=lambda n: (re.findall('RC199 '+n+r'\b.*?has the following block data: ([^\n]*)',T,re.S) or [''])[-1]; r={n: re.findall(r'id: .((?!create:)[a-z_]+:[a-z_0-9]+)',g(n))[:3] for n in sys.argv[1:]}; [print(n,v) for n,v in r.items()]; assert all('kubejs:incomplete_'+n in v for n,v in r.items())" blueberry_muffin carrot_muffin zucchini_muffin cheese_pizza meat_pizza tropical_pizza pizza vegan_pizza repeater comparator redstone_randomizer crispy_skewer raw_crispy_skewer raw_caveskewer
+> pbot remove rc199
+> fill 280064 -60 30000 280095 -58 30031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## RC-200 | Dough bakes in a furnace, a smoker and on a campfire
+@group A
+@commands oat dough in a furnace, potato dough in a smoker, sourdough and cucumber dough on a campfire, a dough block in a smoker; 700 ticks; all read
+@pass bread, bread, one sourdough bread and one bread on the ground, one bread block
+@fails the bread recipes of vintagedelight/recipes.js, veggiesdelight/recipes.js, pneumaticcraft/recipes.js, architects_palette/recipes.js
+@from breads-and-dough #1, #2, #3
+> gamerule doMobSpawning false
+> forceload add 280128 30000 280159 30031
+sleep 3
+> setblock 280130 -60 30004 minecraft:furnace{Items:[{Slot:1b,id:"minecraft:coal",Count:2b}]}
+> setblock 280133 -60 30004 minecraft:smoker{Items:[{Slot:1b,id:"minecraft:coal",Count:2b}]}
+> setblock 280136 -60 30004 minecraft:smoker{Items:[{Slot:1b,id:"minecraft:coal",Count:2b}]}
+> item replace block 280130 -60 30004 container.0 with vintagedelight:oat_dough 1
+> item replace block 280133 -60 30004 container.0 with creativedelight:potato_dough 1
+> item replace block 280136 -60 30004 container.0 with create_compressed:dough_block 1
+> pbot spawn rc200 280144 -60 30020 minecraft:overworld creative
+sleep 4
+> setblock 280144 -60 30006 minecraft:campfire[lit=true]
+> cdevtest use 280144 -60 30006 held=pneumaticcraft:sourdough face=up hand=main stand=280144,-60,30009
+> cdevtest use 280144 -60 30006 held=vintagedelight:cucumber_dough face=up hand=main stand=280144,-60,30009
+> cdevtest be 280144 -60 30006
+> cdevtest tickwarp 700
+waitlog verb=tickwarp end=\S+ ticks=700 240
+> data get block 280130 -60 30004 Items
+> data get block 280133 -60 30004 Items
+> data get block 280136 -60 30004 Items
+count has the following block data: .*"minecraft:bread" == 2
+expect has the following block data: .*"architects_palette:bread_block"
+> cdevtest items 280144 -60 30006 5 keep
+expect verb=items items=\S*pneumaticcraft:sourdough_bread:1\b
+expect verb=items items=\S*minecraft:bread:1\b
+> pbot remove rc200
+> kill @e[type=minecraft:item,x=280128,y=-64,z=30000,dx=32,dy=20,dz=32]
+> fill 280128 -60 30000 280159 -58 30031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## RW-37 | Encased Fan washing turns wood into driftwood, form by form
+@group A
+@commands four glass lanes: motor, Encased Fan, a water source, a stack on the ground in the stream (oak planks, spruce stairs, birch doors, dark oak trapdoors); 600 ticks; items read
+@pass every stack is the driftwood item of its own form, count kept
+@fails the washes_to_driftwood tags or splashing recipes of wood/driftwood.js; an unchanged stack: the fan or the water source (setup)
+@from structures/contents #2
+@feature recipes_wood
+@family server/blocks/tech
+@sources feature_writeup/recipes_wood.md
+@code kubejs/data/creativeengineering/kubejs/wood/driftwood.js
+> gamerule doMobSpawning false
+> forceload add 280192 30000 280223 30031
+sleep 3
+> fill 280195 -60 30003 280201 -57 30005 minecraft:glass
+> fill 280196 -60 30004 280200 -58 30004 minecraft:air
+> setblock 280196 -60 30004 create:encased_fan[facing=east]
+> setblock 280195 -60 30004 create:creative_motor[facing=east]{ScrollValue:128}
+> setblock 280197 -60 30004 minecraft:water
+> summon minecraft:item 280199.5 -60 30004.5 {Item:{id:"minecraft:oak_planks",Count:8b},PickupDelay:32767,Age:-32768}
+> fill 280195 -60 30009 280201 -57 30011 minecraft:glass
+> fill 280196 -60 30010 280200 -58 30010 minecraft:air
+> setblock 280196 -60 30010 create:encased_fan[facing=east]
+> setblock 280195 -60 30010 create:creative_motor[facing=east]{ScrollValue:128}
+> setblock 280197 -60 30010 minecraft:water
+> summon minecraft:item 280199.5 -60 30010.5 {Item:{id:"minecraft:spruce_stairs",Count:8b},PickupDelay:32767,Age:-32768}
+> fill 280195 -60 30015 280201 -57 30017 minecraft:glass
+> fill 280196 -60 30016 280200 -58 30016 minecraft:air
+> setblock 280196 -60 30016 create:encased_fan[facing=east]
+> setblock 280195 -60 30016 create:creative_motor[facing=east]{ScrollValue:128}
+> setblock 280197 -60 30016 minecraft:water
+> summon minecraft:item 280199.5 -60 30016.5 {Item:{id:"minecraft:birch_door",Count:4b},PickupDelay:32767,Age:-32768}
+> fill 280195 -60 30021 280201 -57 30023 minecraft:glass
+> fill 280196 -60 30022 280200 -58 30022 minecraft:air
+> setblock 280196 -60 30022 create:encased_fan[facing=east]
+> setblock 280195 -60 30022 create:creative_motor[facing=east]{ScrollValue:128}
+> setblock 280197 -60 30022 minecraft:water
+> summon minecraft:item 280199.5 -60 30022.5 {Item:{id:"minecraft:dark_oak_trapdoor",Count:4b},PickupDelay:32767,Age:-32768}
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=\S+ ticks=600 240
+> cdevtest items 280199 -60 30004 2 keep
+expect verb=items items=\S*upgrade_aquatic:driftwood_planks:8\b
+reject verb=items items=\S*minecraft:oak_planks:
+> cdevtest items 280199 -60 30010 2 keep
+expect verb=items items=\S*upgrade_aquatic:driftwood_stairs:8\b
+reject verb=items items=\S*minecraft:spruce_stairs:
+> cdevtest items 280199 -60 30016 2 keep
+expect verb=items items=\S*upgrade_aquatic:driftwood_door:4\b
+reject verb=items items=\S*minecraft:birch_door:
+> cdevtest items 280199 -60 30022 2 keep
+expect verb=items items=\S*upgrade_aquatic:driftwood_trapdoor:4\b
+reject verb=items items=\S*minecraft:dark_oak_trapdoor:
+> kill @e[type=minecraft:item,x=280192,y=-64,z=30000,dx=32,dy=20,dz=32]
+> fill 280192 -60 30000 280223 -56 30031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VTD-90 | Millstone grinds mushrooms into enzymes; the Fermenting Jar makes 6 vinegar from mash or jam with enzymes
+@group A
+@commands two Millstones on creative motors with 4 brown mushrooms and 1 red mushroom block; two Fermenting Jars, 3 apple mash or 1 apple jam with one enzymes; 2600 ticks; all read
+@pass 4 enzymes and 2 enzymes; 6 vinegar jars in each Fermenting Jar
+@fails vintagedelight/enzymes.js and jams.js; nothing ground: the motor under the Millstone (setup)
+@from dishes/pickles-and-ferments #5, ingredients #47
+@feature vintage_delight
+@sources feature_writeup/vintage_delight.md
+@code kubejs/data/creativedelight/kubejs/vintagedelight/enzymes.js kubejs/data/creativedelight/kubejs/vintagedelight/jams.js
+@absent creativedelight:enzymes (new in 1.4.0, the registry dump is older)
+> gamerule doMobSpawning false
+> forceload add 280256 30000 280287 30031
+sleep 3
+> setblock 280260 -60 30004 create:creative_motor[facing=up]{ScrollValue:128}
+> setblock 280260 -59 30004 create:millstone{InputInventory:{Size:1,Items:[{Slot:0,id:"minecraft:brown_mushroom",Count:4b}]}}
+> setblock 280264 -60 30004 create:creative_motor[facing=up]{ScrollValue:128}
+> setblock 280264 -59 30004 create:millstone{InputInventory:{Size:1,Items:[{Slot:0,id:"minecraft:red_mushroom_block",Count:1b}]}}
+> setblock 280270 -60 30004 vintagedelight:fermenting_jar{inventory:{Items:[{Slot:0,id:"vinery:apple_mash",Count:1b},{Slot:1,id:"vinery:apple_mash",Count:1b},{Slot:2,id:"vinery:apple_mash",Count:1b},{Slot:3,id:"creativedelight:enzymes",Count:1b}]}}
+> setblock 280274 -60 30004 vintagedelight:fermenting_jar{inventory:{Items:[{Slot:0,id:"fruitsdelight:apple_jelly",Count:1b},{Slot:1,id:"creativedelight:enzymes",Count:1b}]}}
+> cdevtest tickwarp 1300
+waitlog verb=tickwarp end=\S+ ticks=1300 240
+> cdevtest tickwarp 1301
+waitlog verb=tickwarp end=\S+ ticks=1301 240
+> cdevtest inv 280260 -59 30004
+> cdevtest inv 280264 -59 30004
+expect verb=inv slot=\d+ item=creativedelight:enzymes\*4\b
+expect verb=inv slot=\d+ item=creativedelight:enzymes\*2\b
+> cdevtest be 280270 -60 30004
+> cdevtest be 280274 -60 30004
+> cdevtest inv 280270 -60 30004
+> cdevtest inv 280274 -60 30004
+count verb=inv slot=\d+ item=vintagedelight:vinegar_jar\*6 == 2
+> fill 280256 -60 30000 280287 -58 30031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## HTD-48 | Endermites drop Mite Crust to a knife and no meat without one
+@group A
+@commands `/cdevtest kill` 20 endermites with an iron knife, 20 with an empty hand, drops summed
+@pass with the knife 20 or more Mite Crust and no other endermite meat; with the empty hand none of them
+@fails the endermite rules of hostiledelight/loot.js and the End's Delight knife table
+@from hostile-delight #1
+@feature hostile_delight
+@family server/entities/food
+@sources feature_writeup/hostile_delight.md
+@code kubejs/data/creativedelight/kubejs/hostiledelight/loot.js
+> gamerule doMobSpawning false
+> forceload add 280320 30000 280351 30031
+sleep 3
+> fill 280320 -61 30000 280351 -61 30031 minecraft:stone
+> say HTD48 knife
+> cdevtest kill 280335 -60 30015 minecraft:endermite n=20 held=farmersdelight:iron_knife
+expect verb=kill .*drops=\S*endersdelight:mite_crust:\d+
+> say HTD48 hand
+> cdevtest kill 280335 -60 30015 minecraft:endermite n=20 held=none
+count verb=kill .*drops=\S*endersdelight:mite_crust == 1
+reject verb=kill .*drops=\S*(hostiledelight:(rawendermite|cookendermite)|ends_delight:\w*mite)
+look the crust count of the knife line: one per endermite is the written rate; tell the runner if it is far off
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## HTD-49 | Magical Butter gives 55 experience points, its cookie 7, at level 0 and at level 20
+@group A
+@commands a survival bot eats one of each, is set to 20 levels, eats one of each again; `xp_total` read before and after every meal
+@pass xp_total rises by 55, 7, 55 and 7
+@fails the XP hooks of the two foods (hostiledelight food script): a level instead of points, or the mod's own effect still on
+@from largecontent/mod-additions #6
+@feature hostile_delight
+@family server/player/food
+@sources feature_writeup/hostile_delight.md
+> gamerule doMobSpawning false
+> forceload add 280384 30000 280415 30031
+sleep 3
+> pbot spawn htd49 280400.5 -60 30016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to htd49 30
+> clear htd49
+> xp set htd49 0 points
+> xp set htd49 0 levels
+> say HTD49 begin
+> cdevtest player htd49
+> pbot hunger htd49 10 0
+> pbot inv htd49 set 0 hostiledelight:magicalbutter 1
+> pbot inv htd49 select 0
+> pbot eat htd49 main
+waitlog verb=pbot\.useitem bot=htd49 end=(finish|released) 30
+sleep 1
+> cdevtest player htd49
+> pbot hunger htd49 10 0
+> pbot inv htd49 set 0 hostiledelight:magicbuttercookie 1
+> pbot inv htd49 select 0
+> pbot eat htd49 main
+waitlog verb=pbot\.useitem bot=htd49 end=(finish|released) 31
+sleep 1
+> cdevtest player htd49
+> xp set htd49 20 levels
+> cdevtest player htd49
+> pbot hunger htd49 10 0
+> pbot inv htd49 set 0 hostiledelight:magicalbutter 1
+> pbot inv htd49 select 0
+> pbot eat htd49 main
+waitlog verb=pbot\.useitem bot=htd49 end=(finish|released) 32
+sleep 1
+> cdevtest player htd49
+> pbot hunger htd49 10 0
+> pbot inv htd49 set 0 hostiledelight:magicbuttercookie 1
+> pbot inv htd49 select 0
+> pbot eat htd49 main
+waitlog verb=pbot\.useitem bot=htd49 end=(finish|released) 33
+sleep 1
+> cdevtest player htd49
+shell python3 -I -c "import re; T=open('logs/latest.log',errors='replace').read().rsplit('HTD49 begin',1)[1]; v=[int(a) for a in re.findall(r'verb=player name=htd49 .*?xp_total=(\d+)',T)]; print(v); assert len(v)==6 and [v[1]-v[0],v[2]-v[1],v[4]-v[3],v[5]-v[4]]==[55,7,55,7]"
+> pbot remove htd49
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-OM-06 | Rain puts out a campfire on stone or a rice bale; on the 18 fuel blocks it stays lit; a soul campfire stays lit
+@group A
+@commands lit campfires on stone, a rice bale and 18 fuel blocks and a soul campfire on stone, open sky at y 70; `weather rain`, 260 ticks; unlitcampfire-server.toml read
+@pass only the campfires on stone and the rice bale are out; `campfireLitTime = 0`
+@fails CampfireRain; `#creativecommon:campfire/rain_proof_fuel` (blocktags.js); a lit time other than 0: defaultconfigs not copied
+@from batches/r1222/c5_server.qb, misc-gameplay #19
+@feature creative_split
+@family server/blocks/gameplay
+@sources feature_writeup/agent_notes/campfire-rain.md
+@code development/creativeCommon/src/main/resources
+> gamerule doMobSpawning false
+> forceload add 280448 30000 280479 30031
+sleep 3
+> fill 280448 68 30000 280479 68 30015 minecraft:stone
+> setblock 280450 69 30004 minecraft:stone
+> setblock 280450 70 30004 minecraft:campfire[lit=true]
+> setblock 280453 69 30004 farmersdelight:rice_bale
+> setblock 280453 70 30004 minecraft:campfire[lit=true]
+> setblock 280456 69 30004 minecraft:coal_block
+> setblock 280456 70 30004 minecraft:campfire[lit=true]
+> setblock 280459 69 30004 quark:charcoal_block
+> setblock 280459 70 30004 minecraft:campfire[lit=true]
+> setblock 280462 69 30004 architects_palette:charcoal_block
+> setblock 280462 70 30004 minecraft:campfire[lit=true]
+> setblock 280465 69 30004 minecraft:hay_block
+> setblock 280465 70 30004 minecraft:campfire[lit=true]
+> setblock 280468 69 30004 farmersdelight:straw_bale
+> setblock 280468 70 30004 minecraft:campfire[lit=true]
+> setblock 280471 69 30004 quark:thatch
+> setblock 280471 70 30004 minecraft:campfire[lit=true]
+> setblock 280474 69 30004 twigs:bamboo_thatch
+> setblock 280474 70 30004 minecraft:campfire[lit=true]
+> setblock 280477 69 30004 neapolitan:frond_thatch
+> setblock 280477 70 30004 minecraft:campfire[lit=true]
+> setblock 280450 69 30007 upgrade_aquatic:beachgrass_thatch
+> setblock 280450 70 30007 minecraft:campfire[lit=true]
+> setblock 280453 69 30007 immersiveengineering:coke
+> setblock 280453 70 30007 minecraft:campfire[lit=true]
+> setblock 280456 69 30007 immersivepetroleum:petcoke_block
+> setblock 280456 70 30007 minecraft:campfire[lit=true]
+> setblock 280459 69 30007 createaddition:biomass_pellet_block
+> setblock 280459 70 30007 minecraft:campfire[lit=true]
+> setblock 280462 69 30007 minecraft:dried_kelp_block
+> setblock 280462 70 30007 minecraft:campfire[lit=true]
+> setblock 280465 69 30007 upgrade_aquatic:kelp_block
+> setblock 280465 70 30007 minecraft:campfire[lit=true]
+> setblock 280468 69 30007 upgrade_aquatic:ochre_kelp_block
+> setblock 280468 70 30007 minecraft:campfire[lit=true]
+> setblock 280471 69 30007 upgrade_aquatic:polar_kelp_block
+> setblock 280471 70 30007 minecraft:campfire[lit=true]
+> setblock 280474 69 30007 upgrade_aquatic:thorny_kelp_block
+> setblock 280474 70 30007 minecraft:campfire[lit=true]
+> setblock 280477 69 30007 upgrade_aquatic:tongue_kelp_block
+> setblock 280477 70 30007 minecraft:campfire[lit=true]
+> setblock 280450 69 30013 minecraft:stone
+> setblock 280450 70 30013 minecraft:soul_campfire[lit=true]
+> weather rain
+> cdevtest tickwarp 40
+waitlog verb=tickwarp end=\S+ ticks=40 240
+> cdevtest tickwarp 220
+waitlog verb=tickwarp end=\S+ ticks=220 240
+> execute if block 280450 70 30004 minecraft:campfire[lit=false]
+> execute if block 280453 70 30004 minecraft:campfire[lit=false]
+> execute if block 280456 70 30004 minecraft:campfire[lit=true]
+> execute if block 280459 70 30004 minecraft:campfire[lit=true]
+> execute if block 280462 70 30004 minecraft:campfire[lit=true]
+> execute if block 280465 70 30004 minecraft:campfire[lit=true]
+> execute if block 280468 70 30004 minecraft:campfire[lit=true]
+> execute if block 280471 70 30004 minecraft:campfire[lit=true]
+> execute if block 280474 70 30004 minecraft:campfire[lit=true]
+> execute if block 280477 70 30004 minecraft:campfire[lit=true]
+> execute if block 280450 70 30007 minecraft:campfire[lit=true]
+> execute if block 280453 70 30007 minecraft:campfire[lit=true]
+> execute if block 280456 70 30007 minecraft:campfire[lit=true]
+> execute if block 280459 70 30007 minecraft:campfire[lit=true]
+> execute if block 280462 70 30007 minecraft:campfire[lit=true]
+> execute if block 280465 70 30007 minecraft:campfire[lit=true]
+> execute if block 280468 70 30007 minecraft:campfire[lit=true]
+> execute if block 280471 70 30007 minecraft:campfire[lit=true]
+> execute if block 280474 70 30007 minecraft:campfire[lit=true]
+> execute if block 280477 70 30007 minecraft:campfire[lit=true]
+> execute if block 280450 70 30013 minecraft:soul_campfire[lit=true]
+count Test passed == 21
+shell L=$(sed -n 's/^level-name=//p' server.properties); f="$L/serverconfig/unlitcampfire-server.toml"; grep -nE "campfireLitTime|soulCampfireLitTime" "$f"; grep -qE "^[[:space:]]*campfireLitTime = 0[[:space:]]*$" "$f"
+> weather clear
+> fill 280448 68 30000 280479 70 30015 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-CFR-09 | A campfire over any of the 18 fuel blocks is a signal fire; over stone or a rice bale it is not
+@group A
+@commands the same 20 floors, campfires placed with signal_fire=false, then the block under each set again so the neighbor update runs
+@pass signal_fire=true over the 18 fuels, false over stone and the rice bale
+@fails mixin/CampfireSignalFuelMixin; the fuel tag (blocktags.js)
+@from batches/r1219/rows/BUILD.qb, misc-gameplay #19
+@feature creative_split
+@family server/blocks/gameplay
+@sources feature_writeup/agent_notes/campfire-rain.md
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/CampfireSignalFuelMixin.java
+> gamerule doMobSpawning false
+> forceload add 280512 30000 280543 30031
+sleep 3
+> setblock 280514 -60 30004 minecraft:stone
+> setblock 280514 -59 30004 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 280517 -60 30004 farmersdelight:rice_bale
+> setblock 280517 -59 30004 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 280520 -60 30004 minecraft:coal_block
+> setblock 280520 -59 30004 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 280523 -60 30004 quark:charcoal_block
+> setblock 280523 -59 30004 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 280526 -60 30004 architects_palette:charcoal_block
+> setblock 280526 -59 30004 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 280529 -60 30004 minecraft:hay_block
+> setblock 280529 -59 30004 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 280532 -60 30004 farmersdelight:straw_bale
+> setblock 280532 -59 30004 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 280535 -60 30004 quark:thatch
+> setblock 280535 -59 30004 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 280538 -60 30004 twigs:bamboo_thatch
+> setblock 280538 -59 30004 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 280541 -60 30004 neapolitan:frond_thatch
+> setblock 280541 -59 30004 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 280514 -60 30007 upgrade_aquatic:beachgrass_thatch
+> setblock 280514 -59 30007 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 280517 -60 30007 immersiveengineering:coke
+> setblock 280517 -59 30007 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 280520 -60 30007 immersivepetroleum:petcoke_block
+> setblock 280520 -59 30007 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 280523 -60 30007 createaddition:biomass_pellet_block
+> setblock 280523 -59 30007 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 280526 -60 30007 minecraft:dried_kelp_block
+> setblock 280526 -59 30007 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 280529 -60 30007 upgrade_aquatic:kelp_block
+> setblock 280529 -59 30007 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 280532 -60 30007 upgrade_aquatic:ochre_kelp_block
+> setblock 280532 -59 30007 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 280535 -60 30007 upgrade_aquatic:polar_kelp_block
+> setblock 280535 -59 30007 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 280538 -60 30007 upgrade_aquatic:thorny_kelp_block
+> setblock 280538 -59 30007 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 280541 -60 30007 upgrade_aquatic:tongue_kelp_block
+> setblock 280541 -59 30007 minecraft:campfire[lit=true,signal_fire=false]
+> setblock 280514 -60 30004 minecraft:cobblestone
+> setblock 280514 -60 30004 minecraft:stone
+> setblock 280517 -60 30004 minecraft:cobblestone
+> setblock 280517 -60 30004 farmersdelight:rice_bale
+> setblock 280520 -60 30004 minecraft:cobblestone
+> setblock 280520 -60 30004 minecraft:coal_block
+> setblock 280523 -60 30004 minecraft:cobblestone
+> setblock 280523 -60 30004 quark:charcoal_block
+> setblock 280526 -60 30004 minecraft:cobblestone
+> setblock 280526 -60 30004 architects_palette:charcoal_block
+> setblock 280529 -60 30004 minecraft:cobblestone
+> setblock 280529 -60 30004 minecraft:hay_block
+> setblock 280532 -60 30004 minecraft:cobblestone
+> setblock 280532 -60 30004 farmersdelight:straw_bale
+> setblock 280535 -60 30004 minecraft:cobblestone
+> setblock 280535 -60 30004 quark:thatch
+> setblock 280538 -60 30004 minecraft:cobblestone
+> setblock 280538 -60 30004 twigs:bamboo_thatch
+> setblock 280541 -60 30004 minecraft:cobblestone
+> setblock 280541 -60 30004 neapolitan:frond_thatch
+> setblock 280514 -60 30007 minecraft:cobblestone
+> setblock 280514 -60 30007 upgrade_aquatic:beachgrass_thatch
+> setblock 280517 -60 30007 minecraft:cobblestone
+> setblock 280517 -60 30007 immersiveengineering:coke
+> setblock 280520 -60 30007 minecraft:cobblestone
+> setblock 280520 -60 30007 immersivepetroleum:petcoke_block
+> setblock 280523 -60 30007 minecraft:cobblestone
+> setblock 280523 -60 30007 createaddition:biomass_pellet_block
+> setblock 280526 -60 30007 minecraft:cobblestone
+> setblock 280526 -60 30007 minecraft:dried_kelp_block
+> setblock 280529 -60 30007 minecraft:cobblestone
+> setblock 280529 -60 30007 upgrade_aquatic:kelp_block
+> setblock 280532 -60 30007 minecraft:cobblestone
+> setblock 280532 -60 30007 upgrade_aquatic:ochre_kelp_block
+> setblock 280535 -60 30007 minecraft:cobblestone
+> setblock 280535 -60 30007 upgrade_aquatic:polar_kelp_block
+> setblock 280538 -60 30007 minecraft:cobblestone
+> setblock 280538 -60 30007 upgrade_aquatic:thorny_kelp_block
+> setblock 280541 -60 30007 minecraft:cobblestone
+> setblock 280541 -60 30007 upgrade_aquatic:tongue_kelp_block
+sleep 1
+> execute if block 280514 -59 30004 minecraft:campfire[signal_fire=false]
+> execute if block 280517 -59 30004 minecraft:campfire[signal_fire=false]
+> execute if block 280520 -59 30004 minecraft:campfire[signal_fire=true]
+> execute if block 280523 -59 30004 minecraft:campfire[signal_fire=true]
+> execute if block 280526 -59 30004 minecraft:campfire[signal_fire=true]
+> execute if block 280529 -59 30004 minecraft:campfire[signal_fire=true]
+> execute if block 280532 -59 30004 minecraft:campfire[signal_fire=true]
+> execute if block 280535 -59 30004 minecraft:campfire[signal_fire=true]
+> execute if block 280538 -59 30004 minecraft:campfire[signal_fire=true]
+> execute if block 280541 -59 30004 minecraft:campfire[signal_fire=true]
+> execute if block 280514 -59 30007 minecraft:campfire[signal_fire=true]
+> execute if block 280517 -59 30007 minecraft:campfire[signal_fire=true]
+> execute if block 280520 -59 30007 minecraft:campfire[signal_fire=true]
+> execute if block 280523 -59 30007 minecraft:campfire[signal_fire=true]
+> execute if block 280526 -59 30007 minecraft:campfire[signal_fire=true]
+> execute if block 280529 -59 30007 minecraft:campfire[signal_fire=true]
+> execute if block 280532 -59 30007 minecraft:campfire[signal_fire=true]
+> execute if block 280535 -59 30007 minecraft:campfire[signal_fire=true]
+> execute if block 280538 -59 30007 minecraft:campfire[signal_fire=true]
+> execute if block 280541 -59 30007 minecraft:campfire[signal_fire=true]
+count Test passed == 20
+> fill 280512 -60 30000 280543 -59 30015 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-W3G-07 | Raised shields let 60, 50, 40, 30 and 20 % of a hit through from the front: copper, gold, iron, diamond, netherite
+@group A
+@commands five pairs of bots, one wooden sword hit (4 damage) each on a raised shield; then the copper one from behind
+@pass health left 17.6, 18, 18.4, 18.8; netherite 20 (0.8 left is under 1 and is rounded away); from behind the whole 4 go through
+@fails `[shields.<tier>.reduction] physical` in creativeequipment-common.toml, the round-down rule
+@from batches/r1204/w3_play.qb, gear/shields #4
+@feature shields
+@family server/player/gear
+@sources feature_writeup/shields.md
+@code development/creativeEquipment/src/main/java
+# the knockback and axe parts of the old row (SH-07, SH-16, SH-18) did not change and stay in r1204
+> gamerule doMobSpawning false
+> forceload add 280576 30000 280607 30031
+sleep 3
+pace 0.3
+> gamerule naturalRegeneration false
+> time set noon
+> weather clear 1000000
+> pbot spawn sv0 280579.5 -60 30004.5 minecraft:overworld survival
+> pbot spawn sa0 280579.5 -60 30012.5 minecraft:overworld survival
+> pbot spawn sv1 280585.5 -60 30004.5 minecraft:overworld survival
+> pbot spawn sa1 280585.5 -60 30012.5 minecraft:overworld survival
+> pbot spawn sv2 280591.5 -60 30004.5 minecraft:overworld survival
+> pbot spawn sa2 280591.5 -60 30012.5 minecraft:overworld survival
+> pbot spawn sv3 280597.5 -60 30004.5 minecraft:overworld survival
+> pbot spawn sa3 280597.5 -60 30012.5 minecraft:overworld survival
+> pbot spawn sv4 280603.5 -60 30004.5 minecraft:overworld survival
+> pbot spawn sa4 280603.5 -60 30012.5 minecraft:overworld survival
+sleep 6
+> clear sv0
+> effect clear sv0
+> pbot vulnerable sv0 on
+> pbot pickup sv0 off
+> clear sa0
+> effect clear sa0
+> pbot vulnerable sa0 on
+> pbot pickup sa0 off
+> pbot inv sv0 set 40 creativeequipment:copper_shield 1
+> pbot inv sa0 set 0 minecraft:wooden_sword 1
+> pbot inv sa0 select 0
+> tp sv0 280579.5 -60 30004.5 0 0
+> tp sa0 280579.5 -60 30006.5 180 0
+> pbot useitem sv0 off 400
+> clear sv1
+> effect clear sv1
+> pbot vulnerable sv1 on
+> pbot pickup sv1 off
+> clear sa1
+> effect clear sa1
+> pbot vulnerable sa1 on
+> pbot pickup sa1 off
+> pbot inv sv1 set 40 creativeequipment:gold_shield 1
+> pbot inv sa1 set 0 minecraft:wooden_sword 1
+> pbot inv sa1 select 0
+> tp sv1 280585.5 -60 30004.5 0 0
+> tp sa1 280585.5 -60 30006.5 180 0
+> pbot useitem sv1 off 400
+> clear sv2
+> effect clear sv2
+> pbot vulnerable sv2 on
+> pbot pickup sv2 off
+> clear sa2
+> effect clear sa2
+> pbot vulnerable sa2 on
+> pbot pickup sa2 off
+> pbot inv sv2 set 40 minecraft:shield 1
+> pbot inv sa2 set 0 minecraft:wooden_sword 1
+> pbot inv sa2 select 0
+> tp sv2 280591.5 -60 30004.5 0 0
+> tp sa2 280591.5 -60 30006.5 180 0
+> pbot useitem sv2 off 400
+> clear sv3
+> effect clear sv3
+> pbot vulnerable sv3 on
+> pbot pickup sv3 off
+> clear sa3
+> effect clear sa3
+> pbot vulnerable sa3 on
+> pbot pickup sa3 off
+> pbot inv sv3 set 40 creativeequipment:diamond_shield 1
+> pbot inv sa3 set 0 minecraft:wooden_sword 1
+> pbot inv sa3 select 0
+> tp sv3 280597.5 -60 30004.5 0 0
+> tp sa3 280597.5 -60 30006.5 180 0
+> pbot useitem sv3 off 400
+> clear sv4
+> effect clear sv4
+> pbot vulnerable sv4 on
+> pbot pickup sv4 off
+> clear sa4
+> effect clear sa4
+> pbot vulnerable sa4 on
+> pbot pickup sa4 off
+> pbot inv sv4 set 40 creativeequipment:netherite_shield 1
+> pbot inv sa4 set 0 minecraft:wooden_sword 1
+> pbot inv sa4 select 0
+> tp sv4 280603.5 -60 30004.5 0 0
+> tp sa4 280603.5 -60 30006.5 180 0
+> pbot useitem sv4 off 400
+sleep 1
+> pbot attack sa0 sv0
+> pbot attack sa1 sv1
+> pbot attack sa2 sv2
+> pbot attack sa3 sv3
+> pbot attack sa4 sv4
+sleep 1
+> cdevtest player sv0
+expect name=sv0 .*health=17\.6\d* max=20
+> cdevtest player sv1
+expect name=sv1 .*health=18(\.0\d*)? max=20
+> cdevtest player sv2
+expect name=sv2 .*health=18\.4\d* max=20
+> cdevtest player sv3
+expect name=sv3 .*health=18\.8\d* max=20
+> cdevtest player sv4
+expect name=sv4 .*health=20(\.0)? max=20
+# from behind the shield does nothing
+> pbot useitem sv0 off 400
+> tp sv0 280579.5 -60 30004.5 180 0
+sleep 1
+> pbot attack sa0 sv0
+sleep 1
+> cdevtest player sv0
+expect name=sv0 .*health=13\.6\d* max=20
+> pbot remove sv0
+> pbot remove sa0
+> pbot remove sv1
+> pbot remove sa1
+> pbot remove sv2
+> pbot remove sa2
+> pbot remove sv3
+> pbot remove sa3
+> pbot remove sv4
+> pbot remove sa4
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-FP-02 | Starter kit: each new player gets one of the two kits with one Animal Dictionary and one Diet Log; a returning one gets nothing
+@group A, new world
+@commands six new bots, inventories read; one leaves, is emptied and joins again
+@pass every inventory is exactly the kit named in the `[starter-kit]` log line: Default (wooden sword, 9 bread, 2 books, leather boots, shield) or Engineer (copper pickaxe and axe, 8 bread, 2 books, leather boots, copper shield); no second book; nothing on the second join
+@fails starter_kit.js; a second book: giveBookOnStartup (alexsmobs.toml) or giveBooksOnFirstJoin (defaultconfigs/solraspberrypie-server.toml) still on, or an old world
+@from batches/r1205/S4_misc.qb, FP-03, items/starter-kit #1
+@feature feature_porting
+@family server/player/pack
+@sources feature_writeup/feature_porting.md
+@code kubejs/server_scripts/other/starter_kit.js
+@jars creativecompat
+> gamerule doMobSpawning false
+> forceload add 280640 30000 280671 30031
+sleep 3
+> pbot spawn fp2a 280644.5 -60 30004.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to fp2a 30
+> pbot spawn fp2b 280648.5 -60 30004.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to fp2b 30
+> pbot spawn fp2c 280652.5 -60 30004.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to fp2c 30
+> pbot spawn fp2d 280656.5 -60 30004.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to fp2d 30
+> pbot spawn fp2e 280660.5 -60 30004.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to fp2e 30
+> pbot spawn fp2f 280664.5 -60 30004.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to fp2f 30
+sleep 2
+> say FP02 first
+> pbot inv fp2a get
+> pbot inv fp2b get
+> pbot inv fp2c get
+> pbot inv fp2d get
+> pbot inv fp2e get
+> pbot inv fp2f get
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/kit_check.py" fp2a fp2b fp2c fp2d fp2e fp2f
+> clear fp2a
+> pbot remove fp2a
+sleep 2
+> pbot spawn fp2a 280644.5 -60 30004.5 minecraft:overworld survival
+sleep 4
+> say FP02 second
+> pbot inv fp2a get
+waitlog verb=pbot\.inv bot=fp2a filled=0 20
+> pbot remove fp2a
+> pbot remove fp2b
+> pbot remove fp2c
+> pbot remove fp2d
+> pbot remove fp2e
+> pbot remove fp2f
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
