@@ -1,12 +1,16 @@
 # Creative Frames plan (2026-12-27)
 
 **Type:** plan ([layout.md](todo/layout.md) type b). The mod that merges FramedBlocks and Create copycats. Open decisions:
-[plan_creative_frames_decisions.md](plan_creative_frames_decisions.md) (none open). Block map:
+[plan_creative_frames_decisions.md](plan_creative_frames_decisions.md) (none open). Block lists (step 2):
+[creative_frames_blocks.csv](creative_frames_blocks.csv) and
+[creative_frames_special_blocks.csv](creative_frames_special_blocks.csv). Older block map (jar facts only):
 [copycat_framed_map.md](investigations_1.4.0/copycat_framed_map.md). Sheets:
+[framed and copycat look](renders/creative_frames/framed_vs_copycat.png),
+[all 38 doubles with their pieces](renders/creative_frames/doubles_38.png),
 [overlap](renders/investigations_1.4.0/copycat_framed_iso_1_overlap.png),
 [framed slopes](renders/investigations_1.4.0/copycat_framed_iso_2_framed_slopes.png),
 [framed other](renders/investigations_1.4.0/copycat_framed_iso_3_framed_other.png),
-[double blocks](renders/investigations_1.4.0/copycat_framed_iso_4_doubles.png). Conversion mechanics (mapping superseded):
+[double blocks, superseded](renders/investigations_1.4.0/copycat_framed_iso_4_doubles.png) (4 missing, some corner pieces wrong). Conversion mechanics (mapping superseded):
 [step6b_design.md](todo/build_1_4_0/step6b_design.md).
 
 Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.md) (step 6b). Nothing is built.
@@ -40,6 +44,13 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 | CF23 | "create wrench rotates, engineers hammer removes, engineers screwdriver rotates texture, add loading tip and tooltip on the tools and a tool guide tooltip on the framed block" (D5) | As written, on framed and copycat shapes alike. Replaces CF4's wrench use | 2026-12-27 | AskUserQuestion |
 | CF24 | "Wood on copycat, all" (D9) | Fence, fence gate, ladder, beam, step, vertical step, byte, byte panel and wall use the copycat shape with the framed block texture | 2026-12-27 | AskUserQuestion |
 | CF25 | "Framed Block" (D6) | 8 cogwheels, large cogwheels or fluid pipes around a Framed Block give 8 framed ones | 2026-12-27 | AskUserQuestion |
+| CF26 | "framed when empty, copycat look when filled. stairs and vertical stairs seem to look wrong in the copycat shape in the render" | Blocks that exist in both mods (not the CF24 ones) draw the framed model while empty and the copycat model once filled. The render had used the item icon; it now shows the placed stairs | 2026-12-27 | AskUserQuestion |
+| CF27 | "Keep framed ones" | Exception to CF18: the FramedBlocks versions of the wooden, stone, light and heavy weighted pressure plate, stone button, iron door and iron trapdoor survive, with their stone, gold and iron look and water in plates. The copycat ones convert to them | 2026-12-27 | AskUserQuestion |
+| CF28 | "determine how many of these have unique behavior compared to existing block types. iron and gold button, gold doors and trapdoor should, check the other simple redstone, none of the other suggestions should be framed" | New framed blocks: iron and gold button; gold, silver, lead and tooth door and trapdoor (10). Checked in the code: silver, lead and tooth each do something no framed block does yet. No framed version for weathering, owner and lock, or own-shape blocks | 2026-12-27 | AskUserQuestion |
+| CF29 | "panel and panes are placable on any face, layers are split between layer and horizontal layer"; "to be clear, panes are panels centered on a block like glass and iron bars? if so these should be 2 different items" | One Panel item for any side (no Horizontal Panel; changes CF7). Pane and Horizontal Pane stay two items; both sit in the middle of the block | 2026-12-27 | AskUserQuestion |
+| CF30 | "Layer is flat" | Layer goes on floor and ceiling, Horizontal Layer stands against walls. Both place the same block | 2026-12-27 | AskUserQuestion |
+| CF31 | "Full height" | Slope and Vertical Slope get collision as high as they are drawn; the copycat ones reach half | 2026-12-27 | AskUserQuestion |
+| CF32 | "Test, then tooltip only" (CF11) | Create's panel already takes vanilla-style trapdoors by its code. Row `decor-and-framed-blocks #17` becomes a live test over the pack's trapdoors, code only for refused ones | 2026-12-27 | AskUserQuestion |
 
 ## Earlier rulings this replaces
 
@@ -52,22 +63,41 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 
 ## Agent defaults, unconfirmed
 
-- CF6 pairs: horizontal layer is a new item; the copycat layer can already face sideways, so no new shape is needed.
+- CF19: both blocks are named Divided Vertical Slab. Neither has an item, so the name shows only when looking at one.
+- CF20: the 4 inner doubles missing from the old sheet leave JEI like the others. Item stacks of doubles turn into their two pieces.
+- Crafting patterns only where the block is made straight from Framed Blocks (or by CF2, CF3, CF12, CF25); pairs such as Stairs and
+  Vertical Stairs turn into each other 1 to 1; every other shape is made in the Framing Saw only. Trapdoor: 6 Framed Blocks -> 2.
+- The saw gives as much as today, or as Copycats+ gives per zinc for shapes only it has. For slabs, bouncy and glowing cubes that equals crafting.
+- A second piece on the slanted side fills the block; on the flat side it makes the inverted form.
 - Where two pieces can make more than one double block, the way the second piece is placed decides (half slope: onto the
   opposite half gives the Double Half Slope, onto the side half the Divided Slope).
 - Recipe method stays as B111 and B112 of the build plan (crafting patterns for standard shapes, the Framing Saw for all).
 - The Framed Hammer, Wrench and Screwdriver are dropped; the Framed Key and Blueprint are not part of the merge. Sneak and
-  right-click with the Create wrench still picks the block up. The Framed Wrench's special modes move with rotation.
-- Modded buttons, doors and trapdoors with their own behavior (CF3): the build lists them from the dump for the owner
-  before making any.
+  right-click with the Create wrench still picks the block up. The Framed Wrench's
+  left-click modes go to the Create wrench, the Framed Hammer's to the Engineer's Hammer.
+
+## Jar findings (step 2, 2026-12-27)
+
+Read from the code of FramedBlocks 6.8.6, Copycats+ 2.2.2 and Create 0.5.1.i, the pieces also from a headless run. Nothing was tested in game.
+
+- **Doubles:** 38 exist, not 34, and every one can be made by placement. Only straight stairs take a second piece. FramedBlocks stacks only
+  slab on slab and panel on panel by itself; the rest is new code. Where the first piece is a copycat, its inner block must be carried over.
+- **Two results from the same pieces:** Step + Step, Half Slope, Slope Slab, Slope Panel, and flat inner + flat corner. The clicked side decides.
+- **Framing Saw:** `FramingSawRecipeSerializer.findResultType` refuses results that are not FramedBlocks blocks. A small mixin is needed there
+  and in the recipe sorting; menu, screen and JEI page need nothing.
+- **Wood on copycat shapes:** every empty copycat draws `create:block/copycat_base`; one model override to the framed block texture changes all, no
+  art copied. Item icons: own models that take the copycat model as parent and replace its textures. The slope icons need another model.
+- **Resource pack "Copycat Framed Block"** must be off, else framed wood turns to zinc.
+- **Lost on conversion:** the alternate skin of the Framed Cube, and the locked shape (Framed Key) of fence, pane, stairs and wall.
+- **Outline:** Copycats+ has it on 9 blocks and Create on 2; the lists say where it must be added.
 
 ## Order
 
 | Step | Work | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
 | 1 | Previews for CF9: palette swaps outside the shipped assets, sheet for the listed shapes | agent | wood preview 2026-12-27; recolor dropped (CF21) | not run | none |
-| 2 | Block list: one line per final block (name, source shape, inputs, orientations, recipe, JEI place), with the CF3 list | agent / owner | no | not run | step 1 |
-| 3 | Mod: blocks, stacking, conversion of placed blocks and stacks, tools, placement preview, Schematicannon | agent | no | not run | step 2 |
+| 2 | Block list: one line per final block (name, source shape, inputs, orientations, recipe, JEI place), with the CF3 list | agent / owner | lists written 2026-12-27 | not run | owner approval of the lists |
+| 3 | Mod: blocks, stacking, conversion of placed blocks and stacks, tools, placement preview, Schematicannon | agent | no | not run | step 2 approval |
 | 4 | Textures, names, recipes, tooltips (tool guide, CF23), loading tip, JEI order | agent | no | not run | step 3 |
 | 5 | Tests, writeup, changelog | agent | no | not run | step 4 |
 
