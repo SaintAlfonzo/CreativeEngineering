@@ -18,6 +18,7 @@ build notes of the Creative Frames mod stay in [plan_creative_frames.md](plan_cr
 
 | Rows | What |
 |---|---|
+| `decor-and-framed-blocks #26` to `#29` | two separate layers, key messages, schematic item data, door look switch |
 | `decor-and-framed-blocks #18` to `#25` | step 6, [notes](plan_creative_frames.md#next-steps-step-6) |
 | `decor-and-framed-blocks #5` | creative middle click |
 | `decor-and-framed-blocks #2` | Xaero's minimap and world map |
