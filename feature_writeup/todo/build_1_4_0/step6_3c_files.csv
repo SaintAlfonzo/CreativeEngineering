@@ -1,0 +1,82 @@
+feature,change,path
+All parts,added,feature_writeup/todo/build_1_4_0/step6_3c_files.csv
+All parts,added,feature_writeup/todo/build_1_4_0/step6_3c_results.md
+All parts,added,tools/compat_rules_test/com/SaintAlfonzo/creativecompat/Checks.java
+All parts,added,tools/compat_rules_test/com/SaintAlfonzo/creativecompat/CompatRulesTest.java
+All parts,added,tools/test_compat_rules.sh
+All parts,changed,config/creativecompat-common.toml
+All parts,changed,configs_edited/root_config/creativecompat-common.toml
+All parts,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
+All parts,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java
+All parts,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java
+All parts,changed,development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json
+All parts,changed,development/creativeCompat/src/main/resources/creativecompat.mixins.json
+All parts,changed,kubejs/assets/creativecompat/kubejs/names.js
+All parts,changed,tools/check_all.py
+Corpse hits,added,tools/compat_rules_test/com/SaintAlfonzo/creativecompat/corpse/CorpseHitTest.java
+Corpse hits,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseDecay.java
+Corpse hits,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseDecayMixin.java
+Fixes to part 3b,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/FtbLeaderboardMixin.java
+Fixes to part 3b,added,tools/compat_rules_test/com/SaintAlfonzo/creativecompat/compat/WaystoneBreakingTest.java
+Fixes to part 3b,added,tools/compat_rules_test/com/SaintAlfonzo/creativecompat/death/EndDeathLineTest.java
+Fixes to part 3b,added,tools/compat_rules_test/stub/net/minecraftforge/network/NetworkInstance.java
+Fixes to part 3b,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WaystoneBreaking.java
+Fixes to part 3b,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/death/EndDeath.java
+Fixes to part 3b,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/DiDrumCommandMixin.java
+Fixes to part 3b,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/pets/PetGuard.java
+Fixes to part 3b,changed,development/creativeCompat/src/main/resources/data/creativecompat/tags/entity_types/guard_pets.json
+Fixes to part 3b,changed,feature_writeup/todo/build_1_4_0/step6_3b_results.md
+Fixes to part 3b,changed,tools/optional_ref_audit.py
+Fuel tooltip,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/FuelTooltip.java
+Fuel tooltip,added,tools/compat_rules_test/com/SaintAlfonzo/creativecompat/compat/FuelTooltipTest.java
+Goggle lines,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/GoggleLines.java
+Goggle lines,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/GoggleRules.java
+Goggle lines,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WthitGoggleLinesMixin.java
+Goggle lines,added,tools/compat_rules_test/com/SaintAlfonzo/creativecompat/compat/GoggleRulesTest.java
+Hummingbird feeder,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/AmHummingbirdFeederMixin.java
+Hummingbird feeder,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs/FeederFood.java
+JEI effect page,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/EffectPages.java
+JEI effect page,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/JeedEffectCategoryMixin.java
+JEI effect page,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/JeedEffectPageMixin.java
+JEI effect page,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/JeedPageTextMixin.java
+JEI search shortcuts,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/ModShortcuts.java
+JEI search shortcuts,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/JeiPrefixParserMixin.java
+JEI search shortcuts,added,tools/compat_rules_test/com/SaintAlfonzo/creativecompat/compat/jei/ModShortcutsTest.java
+JEI search shortcuts,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/JeiListElementInfoMixin.java
+JEI sorting,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/PackIngredientOrder.java
+JEI sorting,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/PackOrderTree.java
+JEI sorting,changed,development/creativeCompat/src/main/resources/kubejs_startup/creativecompat/func/jei_order.js
+JEI sorting,changed,tools/jei_order_test/com/SaintAlfonzo/creativecompat/compat/jei/JeiOrderTest.java
+Jungle rivers,added,development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops/BiomeNearby.java
+Jungle rivers,added,kubejs/data/creativedelight/worldgen/placed_feature/wild/rice_jungle_river.json
+Jungle rivers,added,kubejs/data/creativedelight/worldgen/placed_feature/wild/sugar_cane_jungle_river.json
+Jungle rivers,added,tools/crop_placement_test/com/SaintAlfonzo/creativedelight/crops/BiomeNearbyTest.java
+Jungle rivers,changed,development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java
+Jungle rivers,changed,kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json
+Jungle rivers,changed,tools/gen_crop_worldgen_table.py
+Jungle rivers,changed,tools/test_crop_placement.sh
+Jungle rivers,generated,feature_writeup/crops_by_biome.md
+Nether fog,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/fog/BiomeFog.java
+Nether fog,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/fog/FogRules.java
+Nether fog,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BiomeFogColorMixin.java
+Nether fog,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/NetherFogMixin.java
+Nether fog,added,tools/compat_rules_test/com/SaintAlfonzo/creativecompat/fog/FogRulesTest.java
+Nether fog,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DhDimensionView.java
+Nether fog,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DhDimensions.java
+Night vision command,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/commands/CcCommand.java
+Offhand map,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/OffhandMapMixin.java
+Slime names,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/client/SlimeNames.java
+Squid size,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SquidRendererMixin.java
+Squid size,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs/SquidSize.java
+Villager inventory,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/client/VillagerInventoryScreen.java
+Villager inventory,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/villagers/VillagerInventoryMenu.java
+Villager inventory,changed,tools/villager_inventory_preview.py
+Villager inventory,generated,feature_writeup/renders/villager_inventory/engineers.png
+Villager inventory,generated,feature_writeup/renders/villager_inventory/engineers_long_name.png
+Villager inventory,generated,feature_writeup/renders/villager_inventory/vanilla.png
+Wardrobe backpacks,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WardrobeBackpackBlockEntityMixin.java
+Wardrobe backpacks,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WardrobeBackpackBlockMixin.java
+Wardrobe backpacks,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WardrobeBackpackItemHandlerMixin.java
+Wardrobe backpacks,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WardrobeBackpackItemMixin.java
+Wardrobe backpacks,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WardrobeBackpackSlotMixin.java
+Wardrobe backpacks,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WardrobeBackpackTooltipMixin.java

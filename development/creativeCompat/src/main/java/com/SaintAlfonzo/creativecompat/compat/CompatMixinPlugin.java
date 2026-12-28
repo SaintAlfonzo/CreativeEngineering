@@ -156,6 +156,8 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("AmSearchRangeMixin", List.of("alexsmobs")),
 			Map.entry("AmSugarGliderWallMixin", List.of("alexsmobs")),
 			Map.entry("AmPupfishSearchMixin", List.of("alexsmobs")),
+			// honey and every sugar fill the hummingbird feeder (mobs/FeederFood)
+			Map.entry("AmHummingbirdFeederMixin", List.of("alexsmobs")),
 			// Alex's Mobs Fleet-Footed fix, from Raspberry Pie (W2-3); also needs its target's members (fleetFootedMatches)
 			Map.entry("FleetFootedMixin", List.of("alexsmobs")),
 			// Rare Ice from world generation only: no hand insertion into ice (melting.md)
@@ -219,6 +221,8 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("JeiIngredientFilterMixin", List.of("jei")),
 			Map.entry("JeiStarterMixin", List.of("jei")),
 			Map.entry("JeiListElementInfoMixin", List.of("jei")),
+			// @mca, @ie and the like in the mod search (compat/jei/ModShortcuts)
+			Map.entry("JeiPrefixParserMixin", List.of("jei")),
 			Map.entry("JeiPluginCallerMixin", List.of("jei")),
 			Map.entry("JeiIngredientManagerMixin", List.of("jei")),
 			Map.entry("ArmorTrimsJeiMixin", List.of("armor_trims", "jei")),
@@ -227,6 +231,13 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("IcebergTitleBreakMixin", List.of("legendarytooltips")),
 			Map.entry("PrettyPipesTerminalTooltipMixin", List.of("prettypipes")),
 			Map.entry("FtbTooltipListAccessor", List.of("ftblibrary")),
+			Map.entry("WardrobeBackpackItemMixin", List.of("wardrobe")),
+			Map.entry("WardrobeBackpackBlockMixin", List.of("wardrobe")),
+			Map.entry("WardrobeBackpackSlotMixin", List.of("wardrobe")),
+			Map.entry("WardrobeBackpackItemHandlerMixin", List.of("wardrobe")),
+			Map.entry("WardrobeBackpackBlockEntityMixin", List.of("wardrobe")),
+			Map.entry("WardrobeBackpackTooltipMixin", List.of("wardrobe")),
+			Map.entry("FtbLeaderboardMixin", List.of("ftbessentials")),
 			Map.entry("FtbGuiHelperMixin", List.of("ftblibrary")),
 			Map.entry("FtbScreenWrapperTooltipMixin", List.of("ftblibrary")),
 			Map.entry("FtbMenuScreenWrapperTooltipMixin", List.of("ftblibrary")),
@@ -239,7 +250,11 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("AePatternEncodingTooltipMixin", List.of("ae2")),
 			Map.entry("AeGuideItemTooltipMixin", List.of("ae2")),
 			Map.entry("JeedEffectInfoMixin", List.of("jeed")),
-			Map.entry("JeedEffectRendererMixin", List.of("jeed")));
+			Map.entry("JeedEffectRendererMixin", List.of("jeed")),
+			// a taller effect page, one slot for a long provider list (compat/jei/EffectPages)
+			Map.entry("JeedEffectPageMixin", List.of("jeed")),
+			Map.entry("JeedPageTextMixin", List.of("jeed")),
+			Map.entry("JeedEffectCategoryMixin", List.of("jeed")));
 
 	private static final List<String> POLYMORPH_SOPHISTICATED = List.of("polymorph", "sophisticatedcore");
 
@@ -288,6 +303,8 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("domesticationinnovation", "[1.6.1,1.7)"),
 			Map.entry("waystones", "[11.4.2,11.5)"),
 			Map.entry("ftbchunks", "[1902.4.7-build.420,1902.5)"),
+			Map.entry("wardrobe", "[1.0.3,1.1)"),
+			Map.entry("ftbessentials", "[1902.3.5-build.120,1902.4)"),
 			Map.entry("ftbteams", "[1902.2.14-build.123,1902.3)"),
 			Map.entry("cozys_improved_cats", "[2.1.0,2.2)"),
 			Map.entry("alexsmobs", "[1.21.1,1.22)"),
@@ -350,6 +367,7 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			// Cozy's home goal calls cats.CatFeather, which uses DI's FeatherEntity (publish_readiness.md PR-CP-07)
 			Map.entry("CozyHomeGoalFeatherMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
 			// WTHIT's item-tooltip mod name is dropped only when Mod Name Tooltip adds it (one line, ui/tooltips)
+			Map.entry("WthitGoggleLinesMixin", List.of("wthit", "create")),
 			Map.entry("WthitItemModNameMixin", List.of("wthit", "modnametooltip")),
 			Map.entry("PrettyPipesCraftingTerminalPolymorphMixin", List.of("polymorph", "prettypipes")),
 			// Create's breaker target, Quark's monster box

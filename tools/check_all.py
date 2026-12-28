@@ -70,6 +70,7 @@ TEST_EST = {
 	'test_mod_contacts': 3,
 	'test_loading_tips': 4,
 	'test_log_ack': 3,
+	'test_compat_rules': 3,
 	'test_config_watcher': 1,
 	'test_creative_oxidation': 6,
 	'test_crop_growth': 1,

@@ -501,6 +501,8 @@ def placement_info(mods):
 			notes.append('dry land' if m.get('max_water_depth', 0) == 0 else f"water up to {m['max_water_depth']} deep")
 		elif t == 'minecraft:environment_scan':
 			notes.append('scans for a ceiling/floor')
+		elif t == 'creativedelight:biome_nearby':
+			notes.append(f"only within {m['distance']} blocks of {m['biomes']}")
 	return rate, ' then '.join(where) or 'surface (feature finds it)', notes
 
 
@@ -637,7 +639,9 @@ def build_rows(fb, world, crop_set, area, oceans, dim_of, notes_by_feature):
 			n = ([extra] if extra else []) + notes + ([notes_by_feature[fid]] if fid in notes_by_feature else [])
 			if crop == COCOA and fid not in JAVA_PLACED:
 				n.append('rate counts trees; cocoa only on vanilla-style jungle trees (CocoaDecorator 0.2)')
-			per1000 = {d: (rate or 0) * pct / 100 * 1000 for d, pct in dims.items()}
+			# the area next to another biome is not known: such a feature counts as nothing in the totals
+			nearby = any(x.startswith('only within ') for x in notes)
+			per1000 = {d: 0.0 if nearby else (rate or 0) * pct / 100 * 1000 for d, pct in dims.items()}
 			rows.append(dict(crop=crop, feature=fid, source=src, rate=rate, where=where, ground=ground,
 							 notes='; '.join(n), biomes=sorted(bmap), trees=crop == COCOA,
 							 how=sorted(set(bmap.values())), area_pct=dict(dims), per_1000_chunks=per1000))
@@ -777,7 +781,8 @@ def write_md(rows, rows_default, wild, area, dim_of, dropped, checks):
 			 'biomes are left out: a surface attempt there lands on water or in another biome. "no area data" means the '
 			 'biomes have no sampled area (skylands, caves).')
 	L.append('- **Per 1000 chunks**: rate x share x 1000. An upper bound: an attempt still fails when the ground, water or '
-			 'space test fails (wild cabbages need sand or dirt at the spot).')
+			 'space test fails (wild cabbages need sand or dirt at the spot). A feature that also needs another biome nearby '
+			 '(jungle rivers) shows "-" and is not in the totals: that area is not measured.')
 	L.append('- **Height**: where the attempt is placed. "surface" means the top block of the column (heightmap).\n')
 
 	L.append('## 1. Per crop: pack placement against the mods\' defaults\n')

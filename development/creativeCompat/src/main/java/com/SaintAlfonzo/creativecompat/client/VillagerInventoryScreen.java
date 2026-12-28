@@ -11,6 +11,8 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -45,17 +47,26 @@ public class VillagerInventoryScreen extends AbstractContainerScreen<VillagerInv
 	/** Widest label (Font.width) that keeps its plaque (pad plus a 4px end-cap) clear of the worn slots. */
 	private static final int LABEL_MAX = VillagerInventoryMenu.WORN_X - 2 - LABEL_X - 5;
 	private static final int ARMOR_LABEL_Y = VillagerInventoryMenu.ARMOR_Y + 4, CLOTHES_LABEL_Y = VillagerInventoryMenu.CLOTHES_Y + 4;
-	/** The level label sits right under the clothes row (its plaque starts 3 px above the text), the armor button under it. */
-	private static final int LEVEL_Y = VillagerInventoryMenu.CLOTHES_Y + 23;
+	/** The level label one row under the clothes label, the armor button under it. */
+	private static final int LEVEL_Y = CLOTHES_LABEL_Y + 18;
 	private static final int BUTTON_Y = LEVEL_Y + 11, BUTTON_W = 110, BUTTON_H = 20;
 	/** The armor button's label is drawn at this scale, centered. */
 	private static final float BUTTON_TEXT_SCALE = 0.75f;
 	/** Where the slots of the inventory's armor column sit in inventory.png (18 px square, as in InventoryMenu). */
 	private static final ResourceLocation INVENTORY = new ResourceLocation("textures/gui/container/inventory.png");
 	private static final int INV_SLOT_U = 7, INV_SLOT_V = 7;
-	/** The villager's box, right of the worn slots, framed like a slot. */
-	private static final int BOX_LEFT = VillagerInventoryMenu.WORN_X - 1 + 4 * 18 + 2, BOX_RIGHT = RIGHT_X;
-	private static final int BOX_TOP = PANEL_TOP, BOX_BOTTOM = BUTTON_Y + BUTTON_H;
+	/** The villager's box, centered in the room right of the worn slots, from their top to the armor button's bottom. */
+	private static final int BOX_W = 36, BOX_H = 60;
+	private static final int BOX_LEFT = (VillagerInventoryMenu.WORN_X - 1 + 4 * 18 + 2 + RIGHT_X - BOX_W) / 2, BOX_RIGHT = BOX_LEFT + BOX_W;
+	private static final int BOX_TOP = (VillagerInventoryMenu.ARMOR_Y - 2 + BUTTON_Y + BUTTON_H - BOX_H) / 2, BOX_BOTTOM = BOX_TOP + BOX_H;
+	/** The box's outline: the gold of the frames in the Engineers GUIs' inventory.png. */
+	private static final int BOX_BORDER = 0xFFB5873E;
+	/** Temperature levels (the menu's data) the picture shows: shivering up to COLD, sweat from WARM. */
+	private static final int FREEZING = 1, COLD = 2, WARM = 5, BURNING = 7;
+	private static final ResourceLocation FROST = new ResourceLocation("textures/misc/powder_snow_outline.png");
+	private static final ResourceLocation DROPLET = new ResourceLocation("textures/particle/drip_fall.png");
+	/** Where on the body the sweat droplets start, px from the box's middle. */
+	private static final int[] DROPLET_X = {-5, 3, -1, 5};
 	private static final int[] LEVEL_COLORS = {0x404040, 0x2060C0, 0x3070C0, 0x4080B0, 0x404040, 0xB07020, 0xC05010, 0xC02010};
 
 	private Button armorButton;
@@ -147,7 +158,7 @@ public class VillagerInventoryScreen extends AbstractContainerScreen<VillagerInv
 		blit(pose, x, y + PANEL_BOTTOM + 54, 0, 126, imageWidth, 96);
 		wornSlots(pose, x, y);
 		standIns(pose, x, y);
-		slotFrame(pose, x + BOX_LEFT, y + BOX_TOP, BOX_RIGHT - BOX_LEFT, BOX_BOTTOM - BOX_TOP);
+		fill(pose, x + BOX_LEFT, y + BOX_TOP, x + BOX_RIGHT, y + BOX_BOTTOM, BOX_BORDER);
 		fill(pose, x + BOX_LEFT + 1, y + BOX_TOP + 1, x + BOX_RIGHT - 1, y + BOX_BOTTOM - 1, 0xFF000000);
 
 		Plaque plaque = TitlePlaques.plaqueAt(CHEST, SRC_TITLE_Y + 3, LABEL_X);
@@ -163,9 +174,48 @@ public class VillagerInventoryScreen extends AbstractContainerScreen<VillagerInv
 
 		LivingEntity villager = menu.villager();
 		if (villager != null) {
+			int level = menu.temperature();
+			float ticks = minecraft.level == null ? 0 : minecraft.level.getGameTime() % 24000 + partialTick;
 			int scale = 26, cx = x + (BOX_LEFT + BOX_RIGHT) / 2, feet = y + BOX_BOTTOM - 4;
+			// a step of one pixel, twice as often when freezing
+			if (level >= FREEZING && level <= COLD) cx += (int) (ticks / level) % 2;
 			InventoryScreen.renderEntityInInventory(cx, feet, scale, cx - mouseX, feet - scale * 3 / 2 - mouseY, villager);
+			temperatureMarks(pose, x, y, level, ticks);
 		}
+	}
+
+	/**
+	 * What the villager's temperature does to it, over its picture: vanilla's frost rim when freezing, flames at its feet
+	 * when burning, sweat droplets running down from warm on.
+	 */
+	private void temperatureMarks(PoseStack pose, int x, int y, int level, float ticks) {
+		if (level != FREEZING && level < WARM) return;
+		int left = x + BOX_LEFT + 1, top = y + BOX_TOP + 1, w = BOX_W - 2, h = BOX_H - 2;
+		RenderSystem.setShader(GameRenderer::getPositionTexShader);
+		RenderSystem.setShaderColor(1, 1, 1, 1);
+		RenderSystem.enableBlend();
+		RenderSystem.defaultBlendFunc();
+		// the picture was drawn far in front of the screen
+		RenderSystem.disableDepthTest();
+		if (level == FREEZING) {
+			RenderSystem.setShaderTexture(0, FROST);
+			blit(pose, left, top, w, h, 0, 0, 256, 256, 256, 256);
+		} else {
+			RenderSystem.setShaderTexture(0, DROPLET);
+			int drops = level - WARM + 2, bodyTop = y + BOX_BOTTOM - 4 - 46;
+			for (int i = 0; i < drops; i++) {
+				float way = (ticks / 40 + i / (float) drops) % 1;
+				blit(pose, x + (BOX_LEFT + BOX_RIGHT) / 2 + DROPLET_X[i] - 2, bodyTop + (int) (way * 30), 4, 4, 0, 0, 8, 8, 8, 8);
+			}
+			if (level == BURNING) {
+				TextureAtlasSprite fire = ModelBakery.FIRE_1.sprite();
+				RenderSystem.setShaderTexture(0, fire.atlas().location());
+				blit(pose, left + (w - 28) / 2, top + h - 28, 0, 28, 28, fire);
+			}
+		}
+		RenderSystem.enableDepthTest();
+		RenderSystem.disableBlend();
+		RenderSystem.setShaderTexture(0, CHEST);
 	}
 
 	/**
@@ -211,24 +261,6 @@ public class VillagerInventoryScreen extends AbstractContainerScreen<VillagerInv
 	private void plaqueFor(PoseStack pose, Plaque plaque, int textX, int textY, int textW) {
 		TitlePlaques.draw(pose, leftPos, topPos, CHEST, TitlePlaqueLayout.copyFor(plaque, SRC_TITLE_Y, textX, textY, textW));
 		RenderSystem.setShaderTexture(0, CHEST);
-	}
-
-	/** A slot's frame stretched to a box: its 1px edges tiled, corners copied. Texture slot at (7, 17), 18 square. */
-	private void slotFrame(PoseStack pose, int bx, int by, int w, int h) {
-		for (int dx = 1; dx < w - 1; dx += 16) {
-			int tw = Math.min(16, w - 1 - dx);
-			blit(pose, bx + dx, by, 8, 17, tw, 1);
-			blit(pose, bx + dx, by + h - 1, 8, 34, tw, 1);
-		}
-		for (int dy = 1; dy < h - 1; dy += 16) {
-			int th = Math.min(16, h - 1 - dy);
-			blit(pose, bx, by + dy, 7, 18, 1, th);
-			blit(pose, bx + w - 1, by + dy, 24, 18, 1, th);
-		}
-		blit(pose, bx, by, 7, 17, 1, 1);
-		blit(pose, bx + w - 1, by, 24, 17, 1, 1);
-		blit(pose, bx, by + h - 1, 7, 34, 1, 1);
-		blit(pose, bx + w - 1, by + h - 1, 24, 34, 1, 1);
 	}
 
 	private static Component armorLabel() {

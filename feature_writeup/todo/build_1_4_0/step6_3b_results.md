@@ -32,20 +32,21 @@ package folders left out).
 
 | What | Old | New |
 |---|---|---|
-| Death in the End before the first dragon kill | items dropped or in a corpse, XP lost | inventory, worn items and XP kept; line "Ancient dragon magic preserved your form after death" |
+| Death in the End before the first dragon kill | items dropped or in a corpse, XP lost | inventory, worn items and XP kept; line "Ancient dragon magic preserved your form after death" (the line never came with this part's jar; fixed in [part 3c](step6_3c_results.md)) |
 | Click order of a pet that slept in a pet bed | stay, follow, wander | one mode more: guard |
 | Guarding pets that fight | - | attack hostile mobs within 10 blocks of the bed, let go at 16; "PETNAME has marked a hostile" |
 | Guarding pets that do not fight, axolotls and frogs | - | the hostile mob glows for 3 s, same line, at most every 10 s |
 | Pet that never slept in a pet bed | could wander | stays or follows; "Sleeping at a pet bed unlocks more modes" |
 | Newly tamed pet | wanders | sits if taming made it sit, else follows |
 | Command Drum, wander | every pet | only pets that slept in a pet bed |
+| Command Drum, any command | - | ends a guard; for pets without command modes (goose, Alex's Mobs) only since part 3c |
 | Cozy cats in Follow | stood still | follow and teleport to the owner |
 | Cozy cat on guard, its line | "%s spotted a nearby threat: %s." | "%s has marked a hostile" |
 | Cat without a bed, Follow line | "%s follows you. Link a Pet Bed for more modes" | "%s follows you", then the bed line |
-| Waystones and sharestones | any pickaxe | diamond or netherite pickaxe; other tools do not break them |
+| Waystones and sharestones | any pickaxe | diamond or netherite pickaxe; other tools and a bare hand do not break them (this part's jar still let every tool through; fixed in part 3c) |
 | Waystone list | 60 % of the screen's height | 85 % |
 | Vines | foliage color of the biome | grass color of the biome |
-| FTB Essentials: warp, rtp, kickme, trashcan, enderchest, leaderboard, rec, nick | on | off, for operators too |
+| FTB Essentials: warp, rtp, kickme, trashcan, enderchest, leaderboard, rec, nick | on | off, for operators too (leaderboard only since part 3c: the mod ignored that key) |
 | FTB Chunks | 25 force-loaded chunks, own minimap, waypoints and death points | none; claims stay at 500 |
 | Claims | FTB Chunks' own map | also on Xaero's World Map; right-click or drag there to claim and unclaim |
 | Rare Ice | in ice caves | removed; placed blocks become ice, items frozen inside are lost |
@@ -75,7 +76,7 @@ Default files only reach new worlds. In each existing world, server stopped:
 
 | File | Edit |
 |---|---|
-| `<world>/serverconfig/ftbessentials.snbt` | `enabled: false` in `teleportation.warp`, `teleportation.rtp`, and in `misc`: `kickme`, `trashcan`, `rec`, `nick`, `enderchest`, `leaderboard` |
+| `<world>/serverconfig/ftbessentials.snbt` | `enabled: false` in `teleportation.warp`, `teleportation.rtp`, and in `misc`: `kickme`, `trashcan`, `rec`, `nick`, `enderchest`, `leaderboard` (the last one counts only with the Creative Compat jar of part 3c) |
 | `<world>/serverconfig/ftbchunks-world.snbt` | `max_force_loaded_chunks: 0`, `force_disable_minimap: true` |
 | `local/ftbchunks/client-config.snbt` on each client | `in_world_waypoints: false`, `death_waypoints: false` |
 
@@ -136,6 +137,8 @@ run before it failed `test_perf_gen`, a timing check, while a second check_all s
 - The guard state is in Citadel's synced data, not in the persistent data of the design, so client and server read a click alike.
 - End death has no `[mixins]` keys: one of its four mixins without the others would lose items. `[end_death] keepInventory` is the switch.
 - Portstones and warp plates keep their tool.
+- FTB Essentials' `leaderboard.enabled` stays in the default file: the key is the mod's own, and since part 3c Creative Compat makes the
+  mod follow it.
 - Force-loaded chunks look like claimed ones on Xaero's map. A selection may hold 1024 chunks.
 - The razor wire fix is in Creative Atmosphere, not Common or Engineering: the list of mobs that pass webs is there.
 - Hanging Cobweb: Creative Worldgen's `HeapAllowlist` keeps Biomes O' Plenty from registering it, so the part 2 change does nothing in

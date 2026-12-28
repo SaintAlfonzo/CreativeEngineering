@@ -20,9 +20,14 @@ import mezz.jei.gui.ingredients.IngredientFilter;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraftforge.fluids.FluidStack;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -34,6 +39,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.function.BiConsumer;
+import java.util.stream.Collectors;
 
 /**
  * The pack's own order for JEI's ingredient list (feature_writeup/jei_ordering.md). JEI 11.8.1 sorts its list
@@ -176,7 +182,7 @@ public final class PackIngredientOrder {
 			for (IListElement<?> element : elements) {
 				Entry entry = entryOf(element, manager);
 				entries.put(element, entry);
-				sorter.addPlain(entry);
+				sorter.add(entry);
 			}
 			for (IListElement<?> element : elements) {
 				if (!keys.containsKey(element)) keys.put(element, sorter.keyOf(entries.get(element)));
@@ -229,7 +235,34 @@ public final class PackIngredientOrder {
 		Integer jei = jeiIndex.get(element);
 		CompoundTag tag = ingredient instanceof ItemStack stack ? stack.getTag() : ingredient instanceof FluidStack fluid ? fluid.getTag() : null;
 		return new Entry(typeKey(typed.getType()), id, tag, id == null ? "" : safeModId(helper, ingredient, id), element.getCreatedIndex(),
-				jei != null ? jei : (long) Integer.MAX_VALUE + element.getCreatedIndex(), () -> safeName(helper, ingredient));
+				jei != null ? jei : (long) Integer.MAX_VALUE + element.getCreatedIndex(), () -> safeName(helper, ingredient), tag == null ? null : variantOf(tag));
+	}
+
+	/** The potion of a bottle, bundle, bucket, arrow or fluid, or the stored enchantments of a book. */
+	@Nullable
+	private static PackOrderTree.Variant variantOf(CompoundTag tag) {
+		if (tag.contains("Potion", Tag.TAG_STRING)) {
+			Potion potion = PotionUtils.getPotion(tag);
+			List<MobEffectInstance> effects = potion.getEffects();
+			if (effects.isEmpty()) return new PackOrderTree.Variant(PackOrderTree.POTION, tag.getString("Potion"), null, bottle(tag), 0, 0);
+			MobEffectInstance first = effects.get(0);
+			return new PackOrderTree.Variant(PackOrderTree.POTION,
+					effects.stream().map(e -> String.valueOf(Registry.MOB_EFFECT.getKey(e.getEffect()))).collect(Collectors.joining(" ")),
+					Registry.MOB_EFFECT.getKey(first.getEffect()), bottle(tag), first.getAmplifier(), first.getDuration());
+		}
+		ListTag stored = tag.getList(EnchantedBookItem.TAG_STORED_ENCHANTMENTS, Tag.TAG_COMPOUND);
+		if (stored.isEmpty()) return null;
+		String ids = stored.stream().map(e -> ((CompoundTag) e).getString("id")).collect(Collectors.joining(" "));
+		return new PackOrderTree.Variant(PackOrderTree.ENCHANTMENT, ids, null, 0, stored.getCompound(0).getInt("lvl"), 0);
+	}
+
+	/** The form of Create's potion fluid. */
+	private static int bottle(CompoundTag tag) {
+		return switch (tag.getString("Bottle")) {
+			case "SPLASH" -> 1;
+			case "LINGERING" -> 2;
+			default -> 0;
+		};
 	}
 
 	/** The client's synced tags of a type's registry (multiblocks have none). */

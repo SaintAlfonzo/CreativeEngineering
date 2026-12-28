@@ -4,9 +4,9 @@ package com.SaintAlfonzo.creativecompat.death;
 import com.SaintAlfonzo.creativecommon.util.HotbarMessages;
 import com.SaintAlfonzo.creativecompat.CompatConfig;
 import com.mojang.logging.LogUtils;
-import java.util.Collections;
+import java.util.HashSet;
 import java.util.Set;
-import java.util.WeakHashMap;
+import java.util.UUID;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -17,6 +17,7 @@ import net.minecraft.world.level.dimension.end.EndDragonFight;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import org.slf4j.Logger;
 
@@ -37,8 +38,8 @@ public final class EndDeath {
 	/** Ticks after the respawn, so that the line is not hidden by the loading screen. */
 	private static final int LINE_AFTER = 40;
 
-	/** Players who came back with their things and have not been told yet. */
-	private static final Set<ServerPlayer> TO_TELL = Collections.newSetFromMap(new WeakHashMap<>());
+	/** Players who came back with their things and have not been told yet. By UUID: a respawn changes the id an entity hashes by. */
+	private static final Set<UUID> TO_TELL = new HashSet<>();
 
 	private EndDeath() {}
 
@@ -113,7 +114,7 @@ public final class EndDeath {
 		if (!(event.getEntity() instanceof ServerPlayer player) || !marked(event.getOriginal())) return;
 		// in case a mod copied all data of the dead player
 		player.getPersistentData().remove(MARK);
-		if (CompatConfig.END_DEATH.message.get()) TO_TELL.add(player);
+		if (CompatConfig.END_DEATH.message.get()) tellLater(player);
 	}
 
 	@SubscribeEvent
@@ -122,9 +123,28 @@ public final class EndDeath {
 	}
 
 	@SubscribeEvent
+	public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+		tellNow(event.getEntity());
+	}
+
+	@SubscribeEvent
+	public static void onStopped(ServerStoppedEvent event) {
+		TO_TELL.clear();
+	}
+
+	static void tellLater(Entity player) {
+		TO_TELL.add(player.getUUID());
+	}
+
+	/** True once for each {@link #tellLater}. */
+	static boolean tellNow(Entity player) {
+		return TO_TELL.remove(player.getUUID());
+	}
+
+	@SubscribeEvent
 	public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
 		if (TO_TELL.isEmpty() || event.phase != TickEvent.Phase.END || event.player.tickCount < LINE_AFTER
-				|| !(event.player instanceof ServerPlayer player) || !TO_TELL.remove(player)) return;
+				|| !(event.player instanceof ServerPlayer player) || !tellNow(player)) return;
 		HotbarMessages.send(player, "end", "return", Component.translatable("creativecompat.end_death.kept"));
 	}
 }

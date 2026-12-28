@@ -5,11 +5,12 @@
 
     python3 tools/villager_inventory_preview.py [--scale 3]
 
-Composes the same blits as VillagerInventoryScreen.renderBg (worn-area fill, slot frames, villager box, label plaques
-copied from the pack's title plaque) plus the vanilla font, the button from widgets.png and a gray stand-in for the
-villager, then checks the layout: no parchment in the worn area outside the label plaques, no two parts overlapping, no
-text over a slot. Slot positions are read from VillagerInventoryMenu.java; the screen's own constants are mirrored
-below and must follow the Java. Writes feature_writeup/renders/villager_inventory/vanilla.png, engineers.png and
+Composes the same blits as VillagerInventoryScreen.renderBg (worn-area fill, slot frames, villager box and its line,
+label plaques copied from the pack's title plaque) plus the vanilla font, the button from widgets.png and a gray
+stand-in for the villager, then checks the layout: the four labels evenly spaced, the slot rows centered on the middle
+ones, no parchment in the worn area outside the label plaques, no two parts overlapping, no text over a slot. Slot
+positions are read from VillagerInventoryMenu.java; the screen's own constants are mirrored below and must follow the
+Java. Writes feature_writeup/renders/villager_inventory/vanilla.png, engineers.png and
 engineers_long_name.png. Test renders, not pack textures: nothing is written into an assets folder.
 """
 import argparse
@@ -55,12 +56,15 @@ FILL_U, FILL_V, FILL_W, FILL_H, EDGE_V, LEFT_W, RIGHT_X = 78, 5, 91, 12, 21, 7, 
 LABEL_X = 8
 LABEL_MAX = WORN_X - 2 - LABEL_X - 5
 ARMOR_LABEL_Y, CLOTHES_LABEL_Y = ARMOR_Y + 4, CLOTHES_Y + 4
-LEVEL_Y = CLOTHES_Y + 23
+LEVEL_Y = CLOTHES_LABEL_Y + 18
 BUTTON_Y, BUTTON_W, BUTTON_H = LEVEL_Y + 11, 110, 20
 BUTTON_TEXT_SCALE = 0.75
 INV_SLOT_U = INV_SLOT_V = 7
-BOX_LEFT, BOX_RIGHT = WORN_X - 1 + 4 * 18 + 2, RIGHT_X
-BOX_TOP, BOX_BOTTOM = PANEL_TOP, BUTTON_Y + BUTTON_H
+BOX_W, BOX_H = 36, 60
+BOX_LEFT = (WORN_X - 1 + 4 * 18 + 2 + RIGHT_X - BOX_W) // 2
+BOX_TOP = (ARMOR_Y - 2 + BUTTON_Y + BUTTON_H - BOX_H) // 2
+BOX_RIGHT, BOX_BOTTOM = BOX_LEFT + BOX_W, BOX_TOP + BOX_H
+BOX_BORDER = (0xB5, 0x87, 0x3E, 255)
 INVENTORY_LABEL_Y = PLAYER_Y - 11
 TITLE_MAX = IMAGE_W - 8 - LABEL_X - 5
 # mirrored from TitlePlaqueLayout
@@ -174,21 +178,10 @@ def compose(tex, inv, icons, widgets, title, level_name, level_color):
 	for row_y in (ARMOR_Y, CLOTHES_Y):
 		blit(WORN_X - 2, row_y - 1, INV_SLOT_U - 1, INV_SLOT_V, 1, 18, inv)
 	blit(WORN_X - 2, ARMOR_Y - 2, INV_SLOT_U - 1, INV_SLOT_V - 1, 1, 1, inv)
-	# villager box: slot frame edges tiled, corners copied, black inside
-	bx, by, bw, bh = BOX_LEFT, BOX_TOP, BOX_RIGHT - BOX_LEFT, BOX_BOTTOM - BOX_TOP
-	for dx in range(1, bw - 1, 16):
-		tw = min(16, bw - 1 - dx)
-		blit(bx + dx, by, 8, 17, tw, 1)
-		blit(bx + dx, by + bh - 1, 8, 34, tw, 1)
-	for dy in range(1, bh - 1, 16):
-		th = min(16, bh - 1 - dy)
-		blit(bx, by + dy, 7, 18, 1, th)
-		blit(bx + bw - 1, by + dy, 24, 18, 1, th)
-	blit(bx, by, 7, 17, 1, 1)
-	blit(bx + bw - 1, by, 24, 17, 1, 1)
-	blit(bx, by + bh - 1, 7, 34, 1, 1)
-	blit(bx + bw - 1, by + bh - 1, 24, 34, 1, 1)
+	# villager box: a one pixel gold line, black inside (the temperature marks are not drawn here)
+	bx, by, bw, bh = BOX_LEFT, BOX_TOP, BOX_W, BOX_H
 	d = ImageDraw.Draw(img)
+	d.rectangle((bx, by, bx + bw - 1, by + bh - 1), fill=BOX_BORDER)
 	d.rectangle((bx + 1, by + 1, bx + bw - 2, by + bh - 2), fill=(0, 0, 0, 255))
 	parts.append(('villager box', bx, by, bx + bw, by + bh))
 
@@ -264,6 +257,11 @@ def overlaps(a, b):
 
 def check(name, worn_only, parts, texts, plaque):
 	problems = []
+	rows = [SRC_TITLE_Y, ARMOR_LABEL_Y, CLOTHES_LABEL_Y, LEVEL_Y]
+	if len({b - a for a, b in zip(rows, rows[1:])}) != 1:
+		problems.append(f'labels not evenly spaced: {rows}')
+	if ARMOR_Y + CLOTHES_Y + 16 != ARMOR_LABEL_Y + CLOTHES_LABEL_Y + 8:
+		problems.append('the slot rows are not centered between the two middle labels')
 	px = worn_only.load()
 	stray = [(x, y) for y in range(PANEL_TOP, PANEL_BOTTOM) for x in range(IMAGE_W) if is_fill(px[x, y])]
 	if stray:

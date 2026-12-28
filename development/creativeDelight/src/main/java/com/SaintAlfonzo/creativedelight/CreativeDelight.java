@@ -138,6 +138,7 @@ public class CreativeDelight {
 		com.SaintAlfonzo.creativedelight.oven.OvenRegistry.register(modBus);
 		// creativedelight:biome_tag loot condition for the fishing net tables
 		com.SaintAlfonzo.creativedelight.loot.BiomeTagCondition.register(modBus);
+		com.SaintAlfonzo.creativedelight.crops.BiomeNearby.register(modBus);
 		// Powdered sugar block + bucket (food/PowderedSugarRegistry). Item and recipes are KubeJS.
 		com.SaintAlfonzo.creativedelight.food.PowderedSugarRegistry.register(modBus);
 		com.SaintAlfonzo.creativedelight.food.cheese.CheeseRegistry.register(modBus);

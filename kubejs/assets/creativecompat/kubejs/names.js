@@ -24,4 +24,26 @@ ClientEvents.lang('en_us', e => {
 
 	// Cozy's guarding cats tell their owner with the line of the other pets (message.creativecompat.pet.marked)
 	e.add('cozys-improved-cats', 'home.cozys-improved-cats.guard_warning', '%s has marked a hostile')
+
+	// Wardrobe's backpacks store nothing (mixin/WardrobeBackpackItemMixin)
+	;['', 'Large ', 'Travel '].forEach(size => {
+		var id = size.trim().toLowerCase() + (size ? '_' : '') + 'backpack'
+		e.add('wardrobe', 'item.wardrobe.' + id, 'Decorative ' + size + 'Backpack')
+		e.add('wardrobe', 'block.wardrobe.' + id + '_block', 'Decorative ' + size + 'Backpack')
+	})
+
+	// Slimes and magma cubes named alike, either way around ([names] slimes in creativecompat-common.toml)
+	var cubes = String(Java.loadClass('com.SaintAlfonzo.creativecompat.client.SlimeNames').pair()) == 'CUBES'
+	var slime = cubes ? 'Slime Cube' : 'Slime'
+	var magma = cubes ? 'Magma Cube' : 'Magma Slime'
+	var named = [['slime', slime], ['magma_cube', magma]]
+	named.forEach(n => {
+		e.add('minecraft', 'entity.minecraft.' + n[0], n[1])
+		e.add('minecraft', 'item.minecraft.' + n[0] + '_spawn_egg', n[1] + ' Spawn Egg')
+		e.add('minecraft', 'subtitles.entity.' + n[0] + '.death', n[1] + ' dies')
+		e.add('minecraft', 'subtitles.entity.' + n[0] + '.hurt', n[1] + ' hurts')
+		e.add('minecraft', 'subtitles.entity.' + n[0] + '.squish', n[1] + ' squishes')
+	})
+	e.add('minecraft', 'subtitles.entity.slime.attack', slime + ' attacks')
+	e.add('quark', 'item.quark.slime_in_a_bucket', 'Bucket of ' + slime)
 })

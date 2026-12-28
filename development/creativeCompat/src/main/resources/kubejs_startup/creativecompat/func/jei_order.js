@@ -37,6 +37,10 @@
 //                                                             //   mod       modOrder rank (unlisted mods after, by id)
 //                                                             //   name      display name, A-Z
 //                                                             //   creative  creative tab order
+//                                                             //   potion    potion stacks: per effect (in the effects' own
+//                                                             //             order) the ids in `list` order, each by level and
+//                                                             //             length; Create's fluid as drink, splash, lingering
+//                                                             //   enchantment  books and tomes: per enchantment, level 1 up
 //                                                             //   facet:x   the facet x of the definition
 //                                                             //   group:x   the facets of the player's choice for x
 //     list:     [global.item.copper_sword, ...],              // exact ids: members (tagged too) and their order
@@ -69,7 +73,7 @@ global.jeiOrder = {
 	TAG_ROOT: 'creativecompat:jei/',
 	// definition type key -> tag registry (null: no registry, placed by `list` only)
 	TAG_REGISTRY: { item: 'item', fluid: 'fluid', effect: 'mob_effect', multiblock: null },
-	SORT_MODES: ['list', 'mod', 'name', 'alphabetical', 'creative'],
+	SORT_MODES: ['list', 'mod', 'name', 'alphabetical', 'creative', 'potion', 'enchantment'],
 	SHARED_TREE: 'main',
 
 	_def: { types: [], modOrder: [], trees: {}, packHidden: {} },

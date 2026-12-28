@@ -87,6 +87,8 @@ ALLOW = [
 	("development/creativeWorldgen/src/main/resources/packs/biomancy+biomesoplenty+creativeflesh/data/creativeworldgen/"
 	 "worldgen/configured_feature/heap_bone_wreck.json",
 	 "template ids: HeapWreckFeature.pick passes over a template that does not exist"),
+	("development/creativeWorldgen/src/main/resources/packs/frostbittenbackport+immersive_weathering+rare_ice+terralith/",
+	 "the folder is a data pack that loads only with Rare Ice (mod id rare_ice, namespace rare-ice), which left the pack in 1.4.0"),
 ]
 # Namespaces that are not mods: tag-only or id-shaped strings in our data.
 NOT_MODS = {

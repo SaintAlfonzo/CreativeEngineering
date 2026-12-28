@@ -37,9 +37,10 @@ public class VillagerInventoryMenu extends AbstractContainerMenu {
 	public static final int STORAGE = 27, ARMOR = 27, CLOTHES = 31, PLAYER = 35;
 	/**
 	 * Slot positions in the screen (VillagerInventoryScreen draws the same). WORN_X leaves room for the "Armor" and
-	 * "Clothes" labels and their plaques; STORAGE_Y leaves a line under the armor button for the temperature level.
+	 * "Clothes" labels and their plaques. Title, "Armor", "Clothes" and the temperature level stand 18 px apart (y 6, 24,
+	 * 42, 60), each row's slots centered on its label; STORAGE_Y leaves room for the level and the armor button.
 	 */
-	public static final int WORN_X = 52, ARMOR_Y = 17, CLOTHES_Y = 35, STORAGE_Y = 92, PLAYER_Y = STORAGE_Y + 67;
+	public static final int WORN_X = 52, ARMOR_Y = 20, CLOTHES_Y = 38, STORAGE_Y = 94, PLAYER_Y = STORAGE_Y + 67;
 	/** Data: 0 the temperature level (1 freezing to 7 burning, 0 unknown), 1 the armor setting (1 always). */
 	public static final int TEMPERATURE = 0, ARMOR_ALWAYS = 1;
 	/** Menu button: switch the armor setting. */

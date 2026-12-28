@@ -58,6 +58,7 @@ public final class JeiOrderTest {
 		packDefinition(root, ran, args.length > 1 && args[1].equals("list"));
 		groupings(ran);
 		rules();
+		variants(root);
 		System.out.println(failed == 0 ? "all JEI order checks passed" : failed + " check(s) FAILED");
 		System.exit(failed == 0 ? 0 : 1);
 	}
@@ -246,6 +247,80 @@ public final class JeiOrderTest {
 				"own, beside, child, child's home, homes by mod order then type, NBT by stack id, unplaced, atEnd, next tree");
 	}
 
+	// ---- the sorts by potion and by enchantment, over every potion of the dump ----
+
+	private static void variants(Path root) throws Exception {
+		Definition def = Definition.parse("""
+				{"types": [["item", "fluid", "effect"]], "typeHome": {"effect": "effects"}, "trees": {"main": [
+					{"id": "books", "sort": ["enchantment", "list"], "list": ["minecraft:enchanted_book", "quark:ancient_tome"]},
+					{"id": "potions", "sort": ["potion", "list"], "list": ["minecraft:potion", "minecraft:splash_potion", "minecraft:lingering_potion",
+						"potionbundles:potion_bundle", "creativebrewing:potion_bucket", "fluid:create:potion", "minecraft:tipped_arrow"]},
+					{"id": "effects", "sort": ["list"], "list": ["effect:minecraft:speed", "effect:minecraft:slowness", "effect:minecraft:poison"]}]}}""");
+		Placements placed = Placements.build(def, (type, action) -> { });
+		List<Entry> entries = new ArrayList<>();
+		Set<String> effects = new LinkedHashSet<>();
+		List<String> forms = List.of("item minecraft:tipped_arrow 0", "fluid create:potion 2", "fluid create:potion 0", "fluid create:potion 1",
+				"item creativebrewing:potion_bucket 0", "item potionbundles:potion_bundle 0", "item minecraft:lingering_potion 0",
+				"item minecraft:splash_potion 0", "item minecraft:potion 0");
+		int potions = 0;
+		for (String form : forms) {
+			String[] f = form.split(" ");
+			for (Map.Entry<String, JsonElement> mod : JsonParser.parseString(Files.readString(root.resolve("kubejs/exported/potions.json"))).getAsJsonObject().entrySet()) {
+				for (Map.Entry<String, JsonElement> potion : mod.getValue().getAsJsonObject().entrySet()) {
+					JsonArray of = potion.getValue().getAsJsonObject().getAsJsonArray("effects");
+					List<String> ids = new ArrayList<>();
+					of.forEach(e -> ids.add(e.getAsJsonObject().get("effect").getAsString()));
+					// one effect JEI does not list
+					ids.stream().filter(id -> !id.equals("minecraft:luck")).forEach(effects::add);
+					JsonObject first = of.isEmpty() ? null : of.get(0).getAsJsonObject();
+					entries.add(variant(f[0], f[1], potion.getKey(), entries.size(), new PackOrderTree.Variant(PackOrderTree.POTION,
+							first == null ? potion.getKey() : String.join(" ", ids), first == null ? null : new ResourceLocation(ids.get(0)),
+							Integer.parseInt(f[2]), first == null ? 0 : first.get("amplifier").getAsInt(), first == null ? 0 : first.get("duration").getAsInt())));
+					potions++;
+				}
+			}
+		}
+		effects.forEach(id -> entries.add(entry("effect", id, null, entries.size())));
+		// as the creative tabs list them: the highest level first, the others later
+		String[][] books = {{"minecraft:enchanted_book", "sharpness", "5"}, {"minecraft:enchanted_book", "mending", "1"}, {"quark:ancient_tome", "sharpness", "6"},
+				{"minecraft:enchanted_book", "sharpness", "1"}, {"minecraft:enchanted_book", "sharpness", "10"}, {"minecraft:enchanted_book", "sharpness", "2"}};
+		for (String[] b : books) {
+			entries.add(variant("item", b[0], b[1] + " " + b[2], entries.size(), new PackOrderTree.Variant(PackOrderTree.ENCHANTMENT, b[1], null, 0, Integer.parseInt(b[2]), 0)));
+		}
+		List<Entry> sorted = sort(def, placed, Map.of(), entries);
+		same(sorted.subList(0, books.length).stream().map(e -> e.tag().getString("is")).toList(),
+				List.of("sharpness 1", "sharpness 2", "sharpness 5", "sharpness 10", "sharpness 6", "mending 1"), "per enchantment the books by level, then the tomes");
+
+		List<Entry> bottles = sorted.subList(books.length, books.length + potions);
+		List<String> groups = new ArrayList<>();
+		for (Entry e : bottles) {
+			String group = e.variant().group();
+			if (groups.isEmpty() || !groups.get(groups.size() - 1).equals(group)) groups.add(group);
+		}
+		same(groups.size(), new LinkedHashSet<>(groups).size(), "each effect's potions stay together");
+		check(groups.indexOf("minecraft:water") < groups.indexOf("minecraft:speed"), "potions without effects first");
+		check(groups.indexOf("minecraft:speed") + 1 == groups.indexOf("minecraft:slowness") && groups.indexOf("minecraft:slowness") < groups.indexOf("minecraft:poison"),
+				"effects in the order of the effects section");
+		same(groups.get(groups.size() - 1), "minecraft:luck", "potions of an effect JEI lacks last");
+		same(bottles.stream().filter(e -> e.variant().group().equals("minecraft:poison")).map(e -> e.id().getPath() + " " + e.variant().form() + " "
+				+ e.tag().getString("is").substring("minecraft:".length())).toList(), poison(), "drink, splash, lingering, bundle, bucket, fluid, arrow, each by level and length");
+	}
+
+	private static List<String> poison() {
+		List<String> out = new ArrayList<>();
+		for (String form : List.of("potion 0", "splash_potion 0", "lingering_potion 0", "potion_bundle 0", "potion_bucket 0", "potion 0", "potion 1", "potion 2", "tipped_arrow 0")) {
+			for (String kind : List.of("poison", "long_poison", "strong_poison")) out.add(form + " " + kind);
+		}
+		return out;
+	}
+
+	private static Entry variant(String type, String id, String is, int index, PackOrderTree.Variant variant) {
+		CompoundTag tag = new CompoundTag();
+		tag.putString("is", is);
+		ResourceLocation rl = new ResourceLocation(id);
+		return new Entry(type, rl, tag, rl.getNamespace(), index, index, rl::getPath, variant);
+	}
+
 	// ---- shared ----
 
 	private static CompoundTag stage(String stage, boolean waxed) {
@@ -257,12 +332,12 @@ public final class JeiOrderTest {
 
 	private static Entry entry(String type, String id, CompoundTag tag, int index) {
 		ResourceLocation rl = new ResourceLocation(id);
-		return new Entry(type, rl, tag, rl.getNamespace(), index, index, rl::getPath);
+		return new Entry(type, rl, tag, rl.getNamespace(), index, index, rl::getPath, null);
 	}
 
 	private static List<Entry> sort(Definition def, Placements placed, Map<String, String> options, List<Entry> entries) {
 		Sorter sorter = new Sorter(def, placed, options);
-		entries.forEach(sorter::addPlain);
+		entries.forEach(sorter::add);
 		Map<Entry, Key> keys = new java.util.IdentityHashMap<>();
 		entries.forEach(e -> keys.put(e, sorter.keyOf(e)));
 		List<Entry> sorted = new ArrayList<>(entries);

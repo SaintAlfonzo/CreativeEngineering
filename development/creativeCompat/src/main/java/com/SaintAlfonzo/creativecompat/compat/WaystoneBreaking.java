@@ -5,13 +5,14 @@ import com.SaintAlfonzo.creativecompat.CompatConfig;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 
 /**
- * A waystone or sharestone does not break under a tool that is too weak ({@code [waystones] rightToolOnly}). Vanilla only
- * slows such a tool down and drops nothing, which would lose the waystone and everybody's way to it.
+ * A waystone or sharestone does not break under a tool that is too weak ({@code [waystones] rightToolOnly}). The tool
+ * tags alone do nothing here: Waystones' blocks ask for no tool, so a bare hand would take them too.
  */
 public final class WaystoneBreaking {
 
@@ -26,10 +27,13 @@ public final class WaystoneBreaking {
 
 	/** Both sides: the client shows no cracks, the server takes no block. */
 	public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
-		BlockState state = event.getState();
-		if ((state.is(WAYSTONES) || state.is(SHARESTONES)) && CompatConfig.WAYSTONES.rightToolOnly.get()
-				&& !event.getEntity().hasCorrectToolForDrops(state)) {
+		if (tooWeak(event.getEntity().getMainHandItem(), event.getState()) && CompatConfig.WAYSTONES.rightToolOnly.get()) {
 			event.setCanceled(true);
 		}
+	}
+
+	/** Asks the held stack; {@code Player.hasCorrectToolForDrops} is always true for a block that asks for no tool. */
+	static boolean tooWeak(ItemStack held, BlockState state) {
+		return (state.is(WAYSTONES) || state.is(SHARESTONES)) && !held.isCorrectToolForDrops(state);
 	}
 }

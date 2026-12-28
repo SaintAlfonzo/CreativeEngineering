@@ -1,25 +1,32 @@
 package com.SaintAlfonzo.creativecompat.compat;
 
+import com.SaintAlfonzo.creativecompat.CompatConfig;
 import com.SaintAlfonzo.creativecompat.CreativeCompat;
 import com.seibel.distanthorizons.api.DhApi;
+import com.seibel.distanthorizons.api.enums.rendering.EDhApiFogFalloff;
 import com.seibel.distanthorizons.api.interfaces.config.IDhApiConfig;
 import com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue;
 import com.seibel.distanthorizons.api.interfaces.config.client.IDhApiFarFogConfig;
 import com.seibel.distanthorizons.api.interfaces.config.client.IDhApiGraphicsConfig;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /**
- * Client half of {@link DhDimensions}: when a client level loads (join, dimension change), the Nether gets DH API
- * overrides for its LOD radius and far fog; any other level clears them, so the config file applies again. API
- * overrides are never written to DistantHorizons.toml. Runs before DH's own level-load handler (HIGHEST). perf.md 19.
+ * Client half of {@link DhDimensions}: in the Nether, DH API overrides for its LOD radius and far fog; in any other level
+ * they are cleared, so the config file applies again. API overrides are never written to DistantHorizons.toml.
  *
- * The far-fog distances are fractions of the LOD radius, so the shorter radius pulls the fog in by itself; the fog is
- * also pinned on (DH fog enabled, end 1.0 = the LOD edge, max thickness 1.0) so the cutoff is never a hard edge, whatever
- * the player set. Fog start, falloff, density and color stay as configured.
+ * The level the player is in decides, looked at each tick: Immersive Portals creates (and so loads) a second client level
+ * for the far side of a portal, and changes the player's level without loading one. The first level of a session is
+ * known when it loads, before DH's own level-load handler (HIGHEST).
+ *
+ * The far-fog distances are fractions of the LOD radius. With [fog] nether off, the shorter radius pulls the fog in by
+ * itself and the fog is pinned on (end 1.0 = the LOD edge, max thickness 1.0), so the cutoff is never a hard edge. With it
+ * on, DH either draws no fog or continues the terrain's: linear, between the same two distances.
  */
 public final class DhDimensionView {
 
@@ -29,8 +36,14 @@ public final class DhDimensionView {
 
 	@SubscribeEvent(priority = EventPriority.HIGHEST)
 	public static void onLevelLoad(LevelEvent.Load event) {
-		if (!(event.getLevel() instanceof ClientLevel level)) return;
-		apply(DhDimensions.NETHER.equals(level.dimension().location().toString()));
+		if (event.getLevel() instanceof ClientLevel level && Minecraft.getInstance().level == null) apply(isNether(level));
+	}
+
+	@SubscribeEvent
+	public static void onClientTick(TickEvent.ClientTickEvent event) {
+		if (event.phase != TickEvent.Phase.END) return;
+		ClientLevel level = Minecraft.getInstance().level;
+		if (level != null && isNether(level) != applied) apply(!applied);
 	}
 
 	@SubscribeEvent
@@ -38,25 +51,49 @@ public final class DhDimensionView {
 		apply(false);
 	}
 
+	/** Whether DH draws terrain past the render distance. */
+	public static boolean drawsFarTerrain() {
+		IDhApiConfig configs = DhApi.Delayed.configs;
+		return configs != null && Boolean.TRUE.equals(configs.graphics().renderingEnabled().getValue());
+	}
+
+	private static boolean isNether(ClientLevel level) {
+		return DhDimensions.NETHER.equals(level.dimension().location().toString());
+	}
+
 	private static void apply(boolean nether) {
 		if (!nether && !applied) return;
 		IDhApiConfig configs = DhApi.Delayed.configs;
 		if (configs == null) return;
+		applied = nether;
 		try {
 			IDhApiGraphicsConfig graphics = configs.graphics();
 			IDhApiFarFogConfig farFog = graphics.fog().farFog();
-			if (nether) {
+			CompatConfig.Fog ours = CompatConfig.FOG;
+			if (!nether) {
+				graphics.chunkRenderDistance().clearValue();
+				graphics.fog().enableDhFog().clearValue();
+				farFog.farFogStartDistance().clearValue();
+				farFog.farFogEndDistance().clearValue();
+				farFog.farFogMinThickness().clearValue();
+				farFog.farFogMaxThickness().clearValue();
+				farFog.farFogFalloff().clearValue();
+			} else if (ours.nether.get()) {
+				int chunks = ours.netherFarTerrain.get();
+				float radius = chunks * 16.0F;
+				set(graphics.chunkRenderDistance(), chunks);
+				set(graphics.fog().enableDhFog(), ours.netherFarTerrainFog.get());
+				set(farFog.farFogStartDistance(), Math.min(ours.netherStart.get(), ours.netherEnd.get() - 1) / radius);
+				set(farFog.farFogEndDistance(), ours.netherEnd.get() / radius);
+				set(farFog.farFogMinThickness(), 0.0F);
+				set(farFog.farFogMaxThickness(), 1.0F);
+				set(farFog.farFogFalloff(), EDhApiFogFalloff.LINEAR);
+			} else {
 				set(graphics.chunkRenderDistance(), DhDimensions.NETHER_LOD_RADIUS);
 				set(graphics.fog().enableDhFog(), true);
 				set(farFog.farFogEndDistance(), 1.0F);
 				set(farFog.farFogMaxThickness(), 1.0F);
-			} else {
-				graphics.chunkRenderDistance().clearValue();
-				graphics.fog().enableDhFog().clearValue();
-				farFog.farFogEndDistance().clearValue();
-				farFog.farFogMaxThickness().clearValue();
 			}
-			applied = nether;
 		} catch (Throwable t) {
 			CreativeCompat.LOGGER.error("[creativecompat] Distant Horizons dimension overrides failed", t);
 		}

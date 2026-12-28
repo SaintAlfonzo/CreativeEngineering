@@ -39,6 +39,10 @@ public final class MixinSwitches {
 		put("ScreenBackgroundDimMixin", "[screens] dimWorldBehindScreens (client).");
 		put("RenderSystemShaderTextureMixin", "Finds a container screen's background for the title plaques (client).");
 		put("GuiEffectIconMixin", "HUD effect icons for effects listed in Creative Common's [effects] forceHudIcon (client).");
+		put("OffhandMapMixin", "A map in the offhand keeps still and stays up while rowing ([offhand_map] steady, client).");
+		put("SquidRendererMixin", "Smaller squid and glow squid models ([mobs] squidScale, client).");
+		put("BiomeFogColorMixin", "Fog colors per biome ([fog] colors, client).");
+		put("NetherFogMixin", "Fog distance in the Nether ([fog], client).");
 		put("SignTextDistanceMixin", "Sign text not drawn far from the camera (client).");
 	}
 

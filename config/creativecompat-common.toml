@@ -72,9 +72,9 @@
 	#Allowed Values: LOG, SQRT, LINEAR
 	fluidAmountScale = "LOG"
 	#Order JEI's ingredient list by the pack's definition (kubejs/startup_scripts/jei/order.js) and its
-	#creativecompat:jei/... tags: by type (items, multiblocks, fluids, effects), then category, then
-	#each category's own order. Ingredients with no place keep JEI's own order ([sorting] in
-	#config/jei/jei-client.ini) after the placed ones of their type. Off: JEI's own order only.
+	#creativecompat:jei/... tags: by section, items with their fluids and multiblocks, then each section's own
+	#order. An ingredient no section names goes to its mod's section; one without that keeps JEI's own order
+	#([sorting] in config/jei/jei-client.ini) after the placed ones. Off: JEI's own order only.
 	#Takes effect the next time JEI starts (rejoin or /reload). Default off (JEI's order); the pack sets true.
 	packOrder = true
 	#Write kubejs/exported/jei_order.json at every JEI start: every item, fluid, effect and multiblock with
@@ -93,6 +93,23 @@
 	#most-complete first (the share of inputs you already have). Other screens keep JEI's own order.
 	#Takes effect the next time a recipe lookup opens.
 	craftableFirst = true
+	#Keep JEI's tooltip search text (#) and colors (^) in config/creativecompat/jei_search_cache.gz, so a join
+	#does not ask every item again. Made again after a change to mods, resource packs, scripts, configs, the
+	#language or the tooltip setting; the texts are also checked a few per tick after each join. Tooltips on
+	#screen are never taken from it. false deletes the file at the next JEI start.
+	searchCache = true
+	#Short words for the mod search: "word=entry, entry" makes @word show the items of every entry. An entry is a
+	#mod id or mod:item, with * for any text, or @word for another line's entries. A shortcut replaces the search
+	#for a mod with that word in its name. Takes effect the next time JEI starts (rejoin or /reload).
+	modShortcuts = ["mca=mca", "create=create, create_*, createaddition, createappliedkinetics, createdeco, createframed, creategbd, creategoggles, copycats, railways, powergrid, vintageimprovements, design_decor, bellsandwhistles, interiors, extendedgears, sliceanddice, compressedcreativity, cccbridge, littlecontraptions, nocubescreateexp", "ie=immersiveengineering, immersivepetroleum, immersiveposts, more_immersive_wires, controlengineering, engineersdecor, tmted", "pc=pneumaticcraft, compressedcreativity", "storage=storagedrawers, sophisticatedbackpacks, enderstorage, ae2, fulleng, prettypipes, ppfluids, trashcans, create_vibrant_vaults, storagedelight, brickhopper, minecraft:*chest, minecraft:barrel, minecraft:*hopper, minecraft:*shulker_box, minecraft:*chest_minecart, minecraft:hopper_minecart, quark:*chest, quark:crate, supplementaries:sack, supplementaries:safe, everythingcopper:*hopper, farmersdelight:*cabinet, create:item_vault, immersiveengineering:*crate", "redstone=projectred_*, gates, computercraft, advancedperipherals, minecraft:redstone*, minecraft:repeater, minecraft:comparator, minecraft:*piston, minecraft:observer, minecraft:dispenser, minecraft:dropper, minecraft:*hopper, minecraft:lever, minecraft:daylight_detector, minecraft:target, minecraft:tripwire_hook, minecraft:note_block, minecraft:*_button, minecraft:*_pressure_plate, minecraft:sculk_sensor, quark:redstone_randomizer, quark:ender_watcher, supplementaries:cog_block, create:*redstone*", "engineering=@create, @ie, @pc, creativeengineering, creativeoxidation, projectred_*, gates, computercraft, advancedperipherals, ae2, fulleng, prettypipes, ppfluids, littlelogistics"]
+	#Just Enough Effect Descriptions: pixels for the text and the item slots on an effect's page (the mod: 90).
+	#The page grows by the same amount; a longer text still goes on to the next page.
+	#Takes effect the next time JEI starts (rejoin or /reload).
+	#Range: 90 ~ 240
+	effectTextHeight = 135
+	#Effects whose page shows one slot that cycles through everything that gives the effect, not up to 14 slots.
+	#Takes effect the next time JEI starts (rejoin or /reload).
+	collapsedEffects = ["hostiledelight:dioxide", "hostiledelight:collapsing"]
 
 #Pop-up toasts in the top-right corner (client side).
 [toasts]
@@ -129,6 +146,22 @@
 	renderSystemShaderTexture = true
 	#A tooltip taller than the screen keeps its top on screen (client).
 	screenTooltipTop = true
+	#Player collisions do not wait for chunks that are still generating.
+	readyChunkCollision = true
+	#A player's tick pauses while the land around their feet is still generating.
+	readyChunkPlayerTick = true
+	#The same for the world's own tick of a player.
+	readyChunkEntityTick = true
+	#Placing a player on land that is still generating does not wait for it.
+	readyChunkPosition = true
+	#A map in the offhand keeps still and stays up while rowing ([offhand_map] steady, client).
+	offhandMap = true
+	#Smaller squid and glow squid models ([mobs] squidScale, client).
+	squidRenderer = true
+	#Fog colors per biome ([fog] colors, client).
+	biomeFogColor = true
+	#Fog distance in the Nether ([fog], client).
+	netherFog = true
 
 #WTHIT look-at overlay lines (client side). See feature_writeup/wthit_lines.md.
 [wthit]
@@ -205,6 +238,13 @@
 	#in slot order, '2 Poppy' for a double); a Twigs silt pot 'Rooted Dirt: Yes / No'. A Beautify hanging
 	#pot standing on the ground is named 'Rich Pot'.
 	potContents = true
+	#WTHIT plugins whose lines on blocks show only while you wear goggles (Create's, or anything Create counts as
+	#goggles). config/waila/plugin_toggle.json5 names every plugin. Empty = none.
+	goggleLines = ["creativeengineering:electrified", "creativecompat:kitchen_station"]
+	#WTHIT's own bars that need goggles on the blocks of goggleMods: energy, fluid, progress, item. Empty = none.
+	goggleBars = ["energy", "fluid", "progress"]
+	#The engineering mods, for goggleBars: mod ids, with * for any text.
+	goggleMods = ["create", "create_*", "createaddition", "createappliedkinetics", "creategbd", "sliceanddice", "compressedcreativity", "cccbridge", "railways", "powergrid", "vintageimprovements", "creativeengineering", "creativeoxidation", "immersiveengineering", "immersivepetroleum", "immersiveposts", "more_immersive_wires", "controlengineering", "engineersdecor", "tmted", "pneumaticcraft", "projectred_*", "computercraft", "advancedperipherals", "ae2", "fulleng", "appbot", "appliedcooking", "prettypipes", "ppfluids", "littlelogistics"]
 
 	#One switch per state line (a label added by an overriding state_lines.json is always on).
 	[wthit.state_lines]
@@ -229,6 +269,13 @@
 	#Off: the world stays undimmed. Menus outside a world (title screen) are unchanged.
 	#Takes effect the next time a screen draws.
 	dimWorldBehindScreens = true
+	#Take Lightman's Currency's Team Manager and notification buttons off the survival and creative
+	#inventory. The Team Manager opens with its key (Alt+T); notifications are still written to the chat.
+	hideLightmansButtons = true
+	#The Curios screen has a Cosmetic Armor button and the Cosmetic Armor screen a Curios button.
+	curiosCosmeticButtons = true
+	#Arrows beside the hotbar of an open Sophisticated Backpacks backpack step through the carried ones.
+	backpackArrows = true
 
 #Dusts in Supplementaries jars (client and server; read live).
 [jars]
@@ -356,6 +403,12 @@
 	#Frostbitten (1200 = 1 minute). Putting an item back resets it. Applies whether or not enabled is on.
 	#Range: > 0
 	frozenRiseTime = 1200
+	#Hits by a player that turn an empty corpse into a skeleton, and as many again that break the skeleton.
+	#It never drops anything. 0 = corpses cannot be hit.
+	#Range: 0 ~ 100
+	hitsPerStage = 2
+	#Log every curio at death, in the corpse and when it is put back on, to trace a lost or doubled item.
+	debugCurios = false
 
 #Shears on a modded vine (Floral Enchantment's flower vines, Botania's solid vine) stop it growing,
 #as Quark's Shear Vines does for the vanilla vine. Shears on the tip of a weeping, twisting or cave
@@ -406,6 +459,11 @@
 	#below fades it instead). 0 = the normal render distance.
 	#Range: 0 ~ 512
 	mirrorViewDistance = 32
+	#Nether portals show the world on the other side. false = a closed purple portal with the End
+	#portal's stars behind the sheet: nothing is drawn through it, clicks do not reach through, and
+	#the server loads less of the far side for this player. Walking through stays seamless. For
+	#slower computers; Portal Gun portals and mirrors are not affected.
+	netherPortalView = true
 
 	#Fog drawn while looking through a portal, per portal type. Distances are blocks past the portal
 	#plane: clear up to start, full fog at end. enabled = false keeps the normal fog. Keep nether.end at
@@ -465,6 +523,24 @@
 	#Peaceful and neutral mobs (animals, villagers, iron golems, wolves, endermen, zombified piglins, ...) can
 	#be hooked. The caster's own pets never can.
 	hookNeutralAndPassive = false
+	#Share of its idle time a tamed cat spends asleep, day or night (0: cats do not nap on their own).
+	#Cozy's Improved Cats cats with a home nap in their bed for this share.
+	#Range: 0.0 ~ 0.95
+	sleepShare = 0.5
+	#Seconds between two plays of a tamed cat with an item on the ground, on average (0: never). It knocks the
+	#item about or carries it 5 to 10 blocks. Only items of the tag creativecompat:cat_toys (wool, string, glass
+	#bottles, earth, sticks and twigs, saplings, flowers; add more there), never food, a thrown Yarn Ball, an item
+	#younger than 10 seconds or one of the tag creativecompat:cat_ignored, and only while the gamerule
+	#mobGriefing is on.
+	#Range: 0 ~ 86400
+	itemPlaySeconds = 180
+	#Days a tamed cat wanders on average before it drops a Cat Whisker (0: none from wandering). The same cat
+	#drops at most one a day.
+	#Range: 0.0 ~ 1000.0
+	whiskerWanderDays = 3.0
+	#Chance of a Cat Whisker each time a cat plays with its owner's Feather on a Stick (one roll per cast).
+	#Range: 0.0 ~ 1.0
+	whiskerFeatherChance = 0.2
 
 #Guard mode of pets that have slept in a pet bed. Cozy's Improved Cats cats have their own.
 [pets]
@@ -492,6 +568,8 @@
 	#A tooltip taller than the screen starts at the top and runs off the bottom (vanilla keeps the
 	#bottom on screen and cuts off the name). Takes effect on the next frame.
 	keepTopOnScreen = true
+	#"Smelts 8 items" on everything a furnace burns. Takes effect at once.
+	smeltsItems = true
 
 #Immersive Weathering's icicle item places Immersive Weathering's thick icicle or Minecraft 26.4's thin
 #one (Frostbitten Backport). A segment added to a column keeps that column's type.
@@ -524,3 +602,105 @@
 	#generatorPlan off on the server and for the players on it; DistantHorizons.toml keeps its value, which
 	#singleplayer uses. Set true before /dh pregen. Read at server start.
 	serverGeneration = false
+
+#The key that shares the item under the mouse, or the mob looked at, in chat (Shift + T by default).
+[share]
+	#Seconds between two shares of one player, items and mobs together (server side).
+	#Range: 0 ~ 3600
+	cooldownSeconds = 5
+	#Blocks up to which a mob in view can be shared (both sides: the client picks, the server checks).
+	#Range: 1 ~ 64
+	mobRange = 16
+
+#The AFK test: a player idle this long gets a small item test. While it is open mobs leave them alone;
+#ignored, the player is AFK: counted as asleep while somebody really sleeps, no experience orbs, no fishing catch.
+#Creative and spectator players are not tested.
+[afk]
+	#Minutes without moving, looking or acting before the test. 0 = never.
+	#Range: 0 ~ 1440
+	idleMinutes = 10
+	#Seconds the test may stay unanswered before the player counts as AFK.
+	#Range: 5 ~ 3600
+	ignoreSeconds = 60
+	#Wrong answers after which the player is let through.
+	#Range: 1 ~ 100
+	maxFailures = 5
+	#While the test is open the chunks around the player unload (other players' and forced
+	#chunks stay); the player's own chunk stays loaded.
+	unloadChunks = true
+
+#Feathers of a killed grown chicken (server side).
+[chickens]
+	#The feathers pop out one by one in separate directions with a soft poof. Off: the normal drop.
+	featherBurst = true
+	#Fewest feathers.
+	#Range: 0 ~ 64
+	feathersMin = 2
+	#Most feathers, before Looting (each level adds up to one).
+	#Range: 0 ~ 64
+	feathersMax = 4
+
+#Alex's Mobs crows on Immersive Engineering wires, ropes and cables (server side).
+[crows]
+	#Crows fly to a wire near them and rest on it. Wires never shock a crow.
+	wires = true
+	#A free crow looks for a wire once in this many ticks on average.
+	#Range: 20 ~ 72000
+	wireInterval = 600
+	#Steepest wire a crow sits on: height over distance (0.6 is about 31 degrees).
+	#Range: 0.0 ~ 10.0
+	maxSlope = 0.6
+	#Share of the crows that show a made-up energy bar in WTHIT while they sit on a wire. 0 = none.
+	#No energy leaves the wire.
+	#Range: 0.0 ~ 1.0
+	chargedChance = 0.05
+
+#Splash particles on flowing water (client side, needs Effective). Their number is Effective's own
+#"splash abundance".
+[waterSplash]
+	#Their speed, as a part of the normal one. 1 = unchanged.
+	#Range: 0.0 ~ 1.0
+	speed = 0.3333333333333333
+
+#Fog (client only). What a Nether portal shows has its own distances, [immersive_portals.fog.nether].
+[fog]
+	#Fog in the Nether at the distances below. It shows with Distant Horizons too, whose enableVanillaFog = false
+	#hides the game's fog. Off: the game's own fog, or none with Distant Horizons. Takes effect at once.
+	nether = true
+	#Blocks from you where the Nether's fog starts (96 = 6 chunks).
+	#Range: 0 ~ 1024
+	netherStart = 96
+	#Blocks from you where it hides everything (192 = 12 chunks). Without Distant Horizons it ends with the
+	#render distance, if that is nearer.
+	#Range: 1 ~ 1024
+	netherEnd = 192
+	#Fog color per biome, "biome=RRGGBB", in any dimension and through Immersive Portals. A biome not listed keeps
+	#its own. Empty: every biome keeps its own. Takes effect at once.
+	colors = ["minecraft:nether_wastes=5A0C08", "minecraft:basalt_deltas=000000", "minecraft:crimson_forest=C9552F", "minecraft:warped_forest=0C4F54", "minecraft:soul_sand_valley=4B3826"]
+	#Distant Horizons: chunks of distant terrain drawn in the Nether while nether above is on. Read when you enter
+	#the Nether.
+	#Range: 1 ~ 4096
+	netherFarTerrain = 12
+	#Distant Horizons: fog on that distant terrain, at the distances and in the color above. Off: distant terrain
+	#has no fog, so past the render distance it stands out against the fogged ground. Read when you enter the Nether.
+	netherFarTerrainFog = false
+
+#Display names (client only).
+[names]
+	#CUBES: "Slime Cube" and "Magma Cube". SLIMES: "Slime" and "Magma Slime". Their spawn eggs, subtitles and
+	#Quark's Bucket of Slime follow. Press F3+T or restart after changing it.
+	#Allowed Values: CUBES, SLIMES
+	slimes = "CUBES"
+
+#Vanilla mobs.
+[mobs]
+	#Size of squid and glow squid, model and hitbox (1 = vanilla's 0.8 blocks). Same value on server and clients.
+	#A squid takes a new value when it is loaded again.
+	#Range: 0.25 ~ 2.0
+	squidScale = 0.75
+
+#A map held in the offhand (client only).
+[offhand_map]
+	#It keeps still while you walk, turn, jump or take damage, and stays up while you row a boat.
+	steady = true
+

@@ -214,7 +214,13 @@
 			"label": "Sugar Cane (rivers)",
 			"where": ["river !cold"],
 			"features": ["creativedelight:wild/sugar_cane_river"],
-			"notes": "The same patch in 1 of 12 chunks, about half the vanilla rate (owner, 2026-12-27). A river biome next to cold land is still minecraft:river (temperate) and keeps its cane; Frozen River has none. The higher rate of jungle rivers waits for the river check (wild-crops #26)."
+			"notes": "The same patch in 1 of 12 chunks, about half the vanilla rate (owner, 2026-12-27). A river biome next to cold land is still minecraft:river (temperate) and keeps its cane; Frozen River has none. Jungle rivers: sugar_cane_jungle_river."
+		},
+		"sugar_cane_jungle_river": {
+			"label": "Sugar Cane (jungle rivers)",
+			"where": ["river !cold"],
+			"features": ["creativedelight:wild/sugar_cane_jungle_river"],
+			"notes": "1 of 12 chunks on top of the river's own, together 1 of 6, only where a jungle (#minecraft:is_jungle) lies within 32 blocks (placement modifier creativedelight:biome_nearby; owner, 2026-12-27)."
 		},
 		"tomato": {
 			"label": "Tomato",
@@ -262,7 +268,14 @@
 			"features": ["creativedelight:wild/rice"],
 			"requires": "farmersdelight",
 			"disable_modifiers": ["farmersdelight:wild_rice"],
-			"notes": "Warm wet ground and the temperate and warm coasts, 1 in 12 chunks: a full water source 1 deep over dirt or sand. Jungle rivers wait for the river check (wild-crops #26)."
+			"notes": "Warm wet ground and the temperate and warm coasts, 1 in 12 chunks: a full water source 1 deep over dirt or sand. Jungle rivers: rice_jungle_river."
+		},
+		"rice_jungle_river": {
+			"label": "Rice (jungle rivers)",
+			"where": ["river !cold"],
+			"features": ["creativedelight:wild/rice_jungle_river"],
+			"requires": "farmersdelight",
+			"notes": "1 of 6 chunks, only where a jungle (#minecraft:is_jungle) lies within 32 blocks; no other river has rice (owner, 2026-12-27)."
 		},
 		"bell_pepper": {
 			"label": "Bell Pepper",

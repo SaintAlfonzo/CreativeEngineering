@@ -80,6 +80,15 @@ public final class CorpseDecay {
 		return new Result(stage, sinceEmpty >= t.emptyDespawn());
 	}
 
+	/** A player's hit on an empty corpse: the new stage, the hits counted toward the next one, and whether it is gone. */
+	public record Hit(int stage, int hits, boolean gone) {}
+
+	/** {@code perStage} hits turn the player model into a skeleton, as many again break the skeleton (withered or not). */
+	public static Hit hit(int stage, int hits, int perStage) {
+		if (hits + 1 < perStage) return new Hit(stage, hits + 1, false);
+		return stage < SKELETON ? new Hit(SKELETON, 0, false) : new Hit(stage, 0, true);
+	}
+
 	/** The dimension kind for a dimension id ({@code minecraft:the_nether}). */
 	public static Kind kind(String dimension) {
 		if (!CompatConfig.SPEC.isLoaded()) return Kind.NORMAL;

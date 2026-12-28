@@ -17,3 +17,9 @@ javac -proc:none -nowarn -cp "$T/stub:$X" -d "$T/out" tools/crop_placement_test/
 java -cp "$T/stub:$T/out:$X" CropPlacementTest > "$T/out.txt" 2>&1 || true
 grep -E '^(FAIL|ALL|[0-9]+ FAILED)|Exception|Error|^	at ' "$T/out.txt" || true
 grep -q '^ALL [0-9]* OK' "$T/out.txt"
+# the river plants that need a jungle beside the river (wild-crops #26)
+Y="$CP:$ROOT/development/creativeDelight/build/classes/java/main"
+javac -proc:none -nowarn -cp "$T/stub:$Y" -d "$T/out" tools/crop_placement_test/com/SaintAlfonzo/creativedelight/crops/BiomeNearbyTest.java
+java -cp "$T/stub:$T/out:$Y" com.SaintAlfonzo.creativedelight.crops.BiomeNearbyTest > "$T/out2.txt" 2>&1 || true
+grep -E '^(FAIL|ALL|[0-9]+ FAILED)|Exception|Error|^	at ' "$T/out2.txt" || true
+grep -q '^ALL [0-9]* OK' "$T/out2.txt"

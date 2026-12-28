@@ -85,10 +85,26 @@ final class PackOrderTree {
 
 	/**
 	 * One ingredient to sort. {@code mod}: the mod JEI shows for it; {@code created}: JEI's registration order;
-	 * {@code fallback}: its position in JEI's own order.
+	 * {@code fallback}: its position in JEI's own order; {@code variant}: what the sorts {@code potion} and
+	 * {@code enchantment} read, null for any other stack.
 	 */
 	record Entry(String type, @Nullable ResourceLocation id, @Nullable CompoundTag tag, String mod, int created,
-				 long fallback, Supplier<String> name) {}
+				 long fallback, Supplier<String> name, @Nullable Variant variant) {}
+
+	/**
+	 * One stack among those of an id that differ by their potion or their stored enchantment.
+	 *
+	 * @param sort   the sort mode it is for, {@link #POTION} or {@link #ENCHANTMENT}
+	 * @param group  what keeps together: the ids of all effects or enchantments; a potion without effects by its own id
+	 * @param effect the first effect of a potion; its place among the effects is the group's place
+	 * @param form   Create's potion fluid is one id with three forms: 0 drink, 1 splash, 2 lingering
+	 * @param level  effect or enchantment level
+	 * @param length ticks of a potion
+	 */
+	record Variant(String sort, String group, @Nullable ResourceLocation effect, int form, int level, int length) {}
+
+	static final String POTION = "potion";
+	static final String ENCHANTMENT = "enchantment";
 
 	/** The jei tags of one registry: calls back with each tag id and its members. */
 	interface TagSource {
@@ -578,7 +594,7 @@ final class PackOrderTree {
 		}
 	}
 
-	/** Makes the keys of one sort. Add every element without NBT through {@link #addPlain} before the first key. */
+	/** Makes the keys of one sort. Add every element through {@link #add} before the first key. */
 	static final class Sorter {
 		private final Definition def;
 		private final Placements placed;
@@ -587,6 +603,8 @@ final class PackOrderTree {
 		private final Map<TypedId, Entry> plain = new HashMap<>();
 		private final Map<TypedId, Key> plainKeys = new HashMap<>();
 		private final Map<List<String>, List<String>> chains = new HashMap<>();
+		/** Variant sort and group -> the registration order of its first stack. */
+		private final Map<String, Integer> groupCreated = new HashMap<>();
 
 		Sorter(Definition def, Placements placed, Map<String, String> options) {
 			this.def = def;
@@ -594,8 +612,9 @@ final class PackOrderTree {
 			this.options = options;
 		}
 
-		void addPlain(Entry e) {
+		void add(Entry e) {
 			if (e.id != null && e.tag == null) plain.putIfAbsent(new TypedId(e.type, e.id), e);
+			if (e.variant != null) groupCreated.merge(e.variant.sort + " " + e.variant.group, e.created, Math::min);
 		}
 
 		Key keyOf(Entry e) {
@@ -634,7 +653,7 @@ final class PackOrderTree {
 			return new Key(def.treeRank(e.type), p.atEnd, p.ranks, p.names, leaf, e.fallback, 0, e.fallback);
 		}
 
-		/** The key from the id alone; NBT variants share it. */
+		/** The key from the id; NBT variants share it, except under the sorts {@code potion} and {@code enchantment}. */
 		private Key idKey(Entry e, TypedId id) {
 			Placement placement = placed.ownPlace(id);
 			if (placement == null) return unplaced(e);
@@ -653,6 +672,7 @@ final class PackOrderTree {
 					}
 					case "name" -> leaf.add(e.name.get().toLowerCase(Locale.ROOT));
 					case "creative" -> leaf.add(e.created);
+					case POTION, ENCHANTMENT -> addVariant(leaf, mode, e, node != null ? node.listIndex.getOrDefault(id, Integer.MAX_VALUE) : 0);
 					default -> {
 						Facet facet = mode.startsWith("facet:") ? def.facets.get(mode.substring(6)) : null;
 						if (facet != null) leaf.add(facet.rankOf(e.id));
@@ -660,6 +680,27 @@ final class PackOrderTree {
 				}
 			}
 			return at(placement, e, leaf.toArray());
+		}
+
+		/**
+		 * Potions: per effect, in the order the effects themselves have, the forms in the node's {@code list} order, each
+		 * by level and length. Potions without effects come first, then those of effects JEI lacks. Enchantments: each
+		 * from its lowest level up, in the order JEI met them. Stacks with neither go last.
+		 */
+		private void addVariant(List<Object> leaf, String mode, Entry e, int listed) {
+			Variant v = e.variant != null && e.variant.sort.equals(mode) ? e.variant : null;
+			if (v == null) {
+				leaf.add(3);
+				return;
+			}
+			Key effect = v.effect == null ? null : plainKey(new TypedId("effect", v.effect));
+			leaf.add(v.effect == null ? 0 : effect != null ? 1 : 2);
+			leaf.add(effect != null ? effect : groupCreated.getOrDefault(mode + " " + v.group, e.created));
+			leaf.add(v.group);
+			leaf.add(listed);
+			leaf.add(v.form);
+			leaf.add(v.level);
+			leaf.add(v.length);
 		}
 
 		/** A sort chain with each {@code group:<name>} replaced by the facets of the player's choice (else the first one). */

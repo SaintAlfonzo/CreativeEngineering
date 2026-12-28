@@ -270,8 +270,8 @@ public final class PetGuard {
 		}
 	}
 
-	/** Mode changes from elsewhere: the Command Drum, a revival. */
-	static void stop(LivingEntity pet) {
+	/** Mode changes from elsewhere: the Command Drum (mixin/DiDrumCommandMixin), a revival. */
+	public static void stop(LivingEntity pet) {
 		if (!guarding(pet)) return;
 		write(pet, null);
 		if (pet instanceof Mob mob) mob.setTarget(null);
@@ -361,11 +361,9 @@ public final class PetGuard {
 		}
 	}
 
-	/** Used by mixin/DiDrumCommandMixin: whether the drum may give this command. Any command ends a guard. */
+	/** Used by mixin/DiDrumCommandMixin: whether the drum may give this command. */
 	public static boolean drum(Object animal, int command) {
-		if (!(animal instanceof LivingEntity pet)) return true;
-		stop(pet);
-		return GuardRules.drum(command, Pets.slept(pet));
+		return !(animal instanceof LivingEntity pet) || GuardRules.drum(command, Pets.slept(pet));
 	}
 
 	// ------------------------------------------------------------------ the guard itself

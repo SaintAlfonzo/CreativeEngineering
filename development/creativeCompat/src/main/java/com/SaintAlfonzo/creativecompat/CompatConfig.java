@@ -3,6 +3,7 @@ package com.SaintAlfonzo.creativecompat;
 import java.util.List;
 import java.util.Map;
 
+import com.SaintAlfonzo.creativecompat.compat.jei.ModShortcuts;
 import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
@@ -45,6 +46,10 @@ public final class CompatConfig {
 	public static final Claims CLAIMS;
 	public static final Icicles ICICLES;
 	public static final DistantHorizons DISTANT_HORIZONS;
+	public static final Fog FOG;
+	public static final Names NAMES;
+	public static final Mobs MOBS;
+	public static final OffhandMap OFFHAND_MAP;
 	public static final Mixins MIXINS;
 
 	static {
@@ -90,12 +95,98 @@ public final class CompatConfig {
 		ICICLES = new Icicles(builder);
 		// feature_writeup/perf.md 21
 		DISTANT_HORIZONS = new DistantHorizons(builder);
+		FOG = new Fog(builder);
+		NAMES = new Names(builder);
+		MOBS = new Mobs(builder);
+		OFFHAND_MAP = new OffhandMap(builder);
 		// enable keys of the vanilla-changing mixins (compat/MixinSwitches; publish_readiness.md PR-CP-04)
 		MIXINS = new Mixins(builder);
 		SPEC = builder.build();
 	}
 
 	private CompatConfig() {}
+
+	/** Vanilla mobs ({@code mobs.SquidSize}). */
+	public static final class Mobs {
+		public final ForgeConfigSpec.DoubleValue squidScale;
+
+		private Mobs(ForgeConfigSpec.Builder b) {
+			b.comment("Vanilla mobs.").push("mobs");
+			squidScale = b.comment(
+					"Size of squid and glow squid, model and hitbox (1 = vanilla's 0.8 blocks). Same value on server and clients.",
+					"A squid takes a new value when it is loaded again."
+			).defineInRange("squidScale", 0.75, 0.25, 2.0);
+			b.pop(); // mobs
+		}
+	}
+
+	/** A map in the offhand ({@code mixin.OffhandMapMixin}). */
+	public static final class OffhandMap {
+		public final ForgeConfigSpec.BooleanValue steady;
+
+		private OffhandMap(ForgeConfigSpec.Builder b) {
+			b.comment("A map held in the offhand (client only).").push("offhand_map");
+			steady = b.comment("It keeps still while you walk, turn, jump or take damage, and stays up while you row a boat.")
+					.define("steady", true);
+			b.pop(); // offhand_map
+		}
+	}
+
+	/** Names of vanilla mobs ({@code client.SlimeNames}). */
+	public static final class Names {
+		public final ForgeConfigSpec.EnumValue<Slimes> slimes;
+
+		/** CUBES: Slime Cube and Magma Cube. SLIMES: Slime and Magma Slime. */
+		public enum Slimes { CUBES, SLIMES }
+
+		private Names(ForgeConfigSpec.Builder b) {
+			b.comment("Display names (client only).").push("names");
+			slimes = b.comment(
+					"CUBES: \"Slime Cube\" and \"Magma Cube\". SLIMES: \"Slime\" and \"Magma Slime\". Their spawn eggs, subtitles and",
+					"Quark's Bucket of Slime follow. Press F3+T or restart after changing it."
+			).defineEnum("slimes", Slimes.CUBES);
+			b.pop(); // names
+		}
+	}
+
+	/** Fog of the Nether and fog colors per biome ({@code fog.BiomeFog}). */
+	public static final class Fog {
+		public final ForgeConfigSpec.BooleanValue nether;
+		public final ForgeConfigSpec.IntValue netherStart;
+		public final ForgeConfigSpec.IntValue netherEnd;
+		public final ForgeConfigSpec.ConfigValue<List<? extends String>> colors;
+		public final ForgeConfigSpec.IntValue netherFarTerrain;
+		public final ForgeConfigSpec.BooleanValue netherFarTerrainFog;
+
+		private Fog(ForgeConfigSpec.Builder b) {
+			b.comment("Fog (client only). What a Nether portal shows has its own distances, [immersive_portals.fog.nether].").push("fog");
+			nether = b.comment(
+					"Fog in the Nether at the distances below. It shows with Distant Horizons too, whose enableVanillaFog = false",
+					"hides the game's fog. Off: the game's own fog, or none with Distant Horizons. Takes effect at once."
+			).define("nether", true);
+			netherStart = b.comment("Blocks from you where the Nether's fog starts (96 = 6 chunks).").defineInRange("netherStart", 96, 0, 1024);
+			netherEnd = b.comment(
+					"Blocks from you where it hides everything (192 = 12 chunks). Without Distant Horizons it ends with the",
+					"render distance, if that is nearer."
+			).defineInRange("netherEnd", 192, 1, 1024);
+			colors = b.comment(
+					"Fog color per biome, \"biome=RRGGBB\", in any dimension and through Immersive Portals. A biome not listed keeps",
+					"its own. Empty: every biome keeps its own. Takes effect at once."
+			).defineListAllowEmpty(List.of("colors"), () -> List.of(
+					"minecraft:nether_wastes=5A0C08", "minecraft:basalt_deltas=000000", "minecraft:crimson_forest=C9552F",
+					"minecraft:warped_forest=0C4F54", "minecraft:soul_sand_valley=4B3826"),
+					com.SaintAlfonzo.creativecompat.fog.FogRules::isColor);
+			netherFarTerrain = b.comment(
+					"Distant Horizons: chunks of distant terrain drawn in the Nether while nether above is on. Read when you enter",
+					"the Nether."
+			).defineInRange("netherFarTerrain", 12, 1, 4096);
+			netherFarTerrainFog = b.comment(
+					"Distant Horizons: fog on that distant terrain, at the distances and in the color above. Off: distant terrain",
+					"has no fog, so past the render distance it stands out against the fogged ground. Read when you enter the Nether."
+			).define("netherFarTerrainFog", false);
+			b.pop(); // fog
+		}
+	}
 
 	/** Distant Horizons on a dedicated server ({@code compat.DhServerGeneration}). */
 	public static final class DistantHorizons {
@@ -670,6 +761,9 @@ public final class CompatConfig {
 		public final ForgeConfigSpec.ConfigValue<List<? extends String>> pagesOff;
 		public final ForgeConfigSpec.EnumValue<FluidScale> fluidAmountScale;
 		public final ForgeConfigSpec.BooleanValue searchCache;
+		public final ForgeConfigSpec.ConfigValue<List<? extends String>> modShortcuts;
+		public final ForgeConfigSpec.IntValue effectTextHeight;
+		public final ForgeConfigSpec.ConfigValue<List<? extends String>> collapsedEffects;
 
 		/** How JEI tanks turn a fluid amount into a fill height ({@code mixin.JeiFluidTankScaleMixin}). */
 		public enum FluidScale { LOG, SQRT, LINEAR }
@@ -720,6 +814,44 @@ public final class CompatConfig {
 					"language or the tooltip setting; the texts are also checked a few per tick after each join. Tooltips on",
 					"screen are never taken from it. false deletes the file at the next JEI start."
 			).define("searchCache", true);
+
+			modShortcuts = b.comment(
+					"Short words for the mod search: \"word=entry, entry\" makes @word show the items of every entry. An entry is a",
+					"mod id or mod:item, with * for any text, or @word for another line's entries. A shortcut replaces the search",
+					"for a mod with that word in its name. Takes effect the next time JEI starts (rejoin or /reload)."
+			).defineListAllowEmpty(List.of("modShortcuts"), () -> List.of(
+					"mca=mca",
+					"create=create, create_*, createaddition, createappliedkinetics, createdeco, createframed, creategbd, creategoggles, "
+							+ "copycats, railways, powergrid, vintageimprovements, design_decor, bellsandwhistles, interiors, extendedgears, "
+							+ "sliceanddice, compressedcreativity, cccbridge, littlecontraptions, nocubescreateexp",
+					"ie=immersiveengineering, immersivepetroleum, immersiveposts, more_immersive_wires, controlengineering, "
+							+ "engineersdecor, tmted",
+					"pc=pneumaticcraft, compressedcreativity",
+					"storage=storagedrawers, sophisticatedbackpacks, enderstorage, ae2, fulleng, prettypipes, ppfluids, trashcans, "
+							+ "create_vibrant_vaults, storagedelight, brickhopper, minecraft:*chest, minecraft:barrel, minecraft:*hopper, "
+							+ "minecraft:*shulker_box, minecraft:*chest_minecart, minecraft:hopper_minecart, quark:*chest, quark:crate, "
+							+ "supplementaries:sack, supplementaries:safe, everythingcopper:*hopper, farmersdelight:*cabinet, "
+							+ "create:item_vault, immersiveengineering:*crate",
+					"redstone=projectred_*, gates, computercraft, advancedperipherals, minecraft:redstone*, minecraft:repeater, "
+							+ "minecraft:comparator, minecraft:*piston, minecraft:observer, minecraft:dispenser, minecraft:dropper, "
+							+ "minecraft:*hopper, minecraft:lever, minecraft:daylight_detector, minecraft:target, minecraft:tripwire_hook, "
+							+ "minecraft:note_block, minecraft:*_button, minecraft:*_pressure_plate, minecraft:sculk_sensor, "
+							+ "quark:redstone_randomizer, quark:ender_watcher, supplementaries:cog_block, create:*redstone*",
+					"engineering=@create, @ie, @pc, creativeengineering, creativeoxidation, projectred_*, gates, computercraft, "
+							+ "advancedperipherals, ae2, fulleng, prettypipes, ppfluids, littlelogistics"),
+					ModShortcuts::isLine);
+
+			effectTextHeight = b.comment(
+					"Just Enough Effect Descriptions: pixels for the text and the item slots on an effect's page (the mod: 90).",
+					"The page grows by the same amount; a longer text still goes on to the next page.",
+					"Takes effect the next time JEI starts (rejoin or /reload)."
+			).defineInRange("effectTextHeight", 135, 90, 240);
+
+			collapsedEffects = b.comment(
+					"Effects whose page shows one slot that cycles through everything that gives the effect, not up to 14 slots.",
+					"Takes effect the next time JEI starts (rejoin or /reload)."
+			).defineListAllowEmpty(List.of("collapsedEffects"), () -> List.of("hostiledelight:dioxide", "hostiledelight:collapsing"),
+					o -> o instanceof String s && s.contains(":"));
 
 			b.pop(); // jei
 		}
@@ -819,6 +951,7 @@ public final class CompatConfig {
 	 */
 	public static final class Tooltips {
 		public final ForgeConfigSpec.BooleanValue keepTopOnScreen;
+		public final ForgeConfigSpec.BooleanValue smeltsItems;
 
 		private Tooltips(ForgeConfigSpec.Builder b) {
 			b.comment("Item tooltips (client side).").push("tooltips");
@@ -827,6 +960,8 @@ public final class CompatConfig {
 					"A tooltip taller than the screen starts at the top and runs off the bottom (vanilla keeps the",
 					"bottom on screen and cuts off the name). Takes effect on the next frame."
 			).define("keepTopOnScreen", true);
+
+			smeltsItems = b.comment("\"Smelts 8 items\" on everything a furnace burns. Takes effect at once.").define("smeltsItems", true);
 
 			b.pop(); // tooltips
 		}
@@ -860,6 +995,9 @@ public final class CompatConfig {
 	 * feature_writeup/wthit_lines.md. Each is also a WTHIT plugin toggle (config/waila/plugin_toggle.json5).
 	 */
 	public static final class Wthit {
+		public final ForgeConfigSpec.ConfigValue<List<? extends String>> goggleLines;
+		public final ForgeConfigSpec.ConfigValue<List<? extends String>> goggleBars;
+		public final ForgeConfigSpec.ConfigValue<List<? extends String>> goggleMods;
 		public final ForgeConfigSpec.BooleanValue iconBlockModel;
 		public final ForgeConfigSpec.BooleanValue iconForgePick;
 		public final ForgeConfigSpec.BooleanValue iconSubstitutes;
@@ -888,6 +1026,25 @@ public final class CompatConfig {
 
 		private Wthit(ForgeConfigSpec.Builder b) {
 			b.comment("WTHIT look-at overlay lines (client side). See feature_writeup/wthit_lines.md.").push("wthit");
+
+			goggleLines = b.comment(
+					"WTHIT plugins whose lines on blocks show only while you wear goggles (Create's, or anything Create counts as",
+					"goggles). config/waila/plugin_toggle.json5 names every plugin. Empty = none."
+			).defineListAllowEmpty(List.of("goggleLines"), () -> List.of("creativeengineering:electrified", "creativecompat:kitchen_station"),
+					com.SaintAlfonzo.creativecompat.compat.GoggleRules::isId);
+			goggleBars = b.comment(
+					"WTHIT's own bars that need goggles on the blocks of goggleMods: energy, fluid, progress, item. Empty = none."
+			).defineListAllowEmpty(List.of("goggleBars"), () -> List.of("energy", "fluid", "progress"),
+					o -> List.of("energy", "fluid", "progress", "item").contains(o));
+			goggleMods = b.comment(
+					"The engineering mods, for goggleBars: mod ids, with * for any text."
+			).defineListAllowEmpty(List.of("goggleMods"), () -> List.of(
+					"create", "create_*", "createaddition", "createappliedkinetics", "creategbd", "sliceanddice", "compressedcreativity",
+					"cccbridge", "railways", "powergrid", "vintageimprovements", "creativeengineering", "creativeoxidation",
+					"immersiveengineering", "immersivepetroleum", "immersiveposts", "more_immersive_wires", "controlengineering",
+					"engineersdecor", "tmted", "pneumaticcraft", "projectred_*", "computercraft", "advancedperipherals", "ae2", "fulleng",
+					"appbot", "appliedcooking", "prettypipes", "ppfluids", "littlelogistics"),
+					o -> o instanceof String);
 
 			iconBlockModel = b.comment(
 					"Block model icons: a block with no item (or whose item draws as the purple/black missing model)",
@@ -1144,6 +1301,7 @@ public final class CompatConfig {
 		public final ForgeConfigSpec.IntValue skeletonTime;
 		public final ForgeConfigSpec.IntValue emptySkeletonTime;
 		public final ForgeConfigSpec.IntValue emptyDespawnTime;
+		public final ForgeConfigSpec.IntValue hitsPerStage;
 		public final ForgeConfigSpec.IntValue netherSkeletonTime;
 		public final ForgeConfigSpec.IntValue netherWitherTime;
 		public final ForgeConfigSpec.IntValue netherEmptySkeletonTime;
@@ -1169,6 +1327,8 @@ public final class CompatConfig {
 					.defineInRange("emptySkeletonTime", 600, 0, Integer.MAX_VALUE);
 			emptyDespawnTime = b.comment("An emptied corpse is removed this long after it became empty, in every dimension (6000 = 5 min).",
 					"Putting items back in resets it.").defineInRange("emptyDespawnTime", 6000, 0, Integer.MAX_VALUE);
+			hitsPerStage = b.comment("Hits by a player that turn an empty corpse into a skeleton, and as many again that break the skeleton.",
+					"It never drops anything. 0 = corpses cannot be hit.").defineInRange("hitsPerStage", 2, 0, 100);
 			netherSkeletonTime = b.comment("Nether: a corpse that still holds items turns into a skeleton this long after death (24000 = 1 day).")
 					.defineInRange("netherSkeletonTime", 24000, 0, Integer.MAX_VALUE);
 			netherWitherTime = b.comment("Nether: it turns into a wither skeleton this long after it became a skeleton (24000 = 1 day).",
