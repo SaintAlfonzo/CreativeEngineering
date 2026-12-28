@@ -7,23 +7,42 @@ package com.SaintAlfonzo.creativecommon.effect;
  */
 public final class PhantomRules {
 
-	/** Vanilla: phantoms can come for a player who has not slept for 72000 ticks (3 vanilla days, one hour of play). */
-	public static final int VANILLA_LIMIT_TICKS = 72000;
+	/** The spawner rolls {@code random(time since rest) >= 72000}. */
+	private static final int SPAWNER_LIMIT = 72000;
+	private static final int VANILLA_DAY = 24000;
 
 	private PhantomRules() {}
 
-	/** Ticks without sleep after which phantoms come. */
-	public static long limitTicks(double multiplier) {
-		return Math.round(VANILLA_LIMIT_TICKS * multiplier);
+	/**
+	 * A player's sleepless nights in a row. {@code day}: the day count at the last look; {@code rest}: Time Since Rest then;
+	 * {@code slept}: they slept during the night that is still running.
+	 */
+	public record Nights(int count, long day, int rest, boolean slept) {
+
+		/** Someone looked at for the first time, or back online: a night that ended while they were away does not count. */
+		public static Nights since(int count, long day, int rest, boolean slept) {
+			return new Nights(count, day, rest, slept);
+		}
+
+		/** The next look. A day begins at sunrise, so a new day means a night has ended, however long it was. */
+		public Nights next(long nowDay, int nowRest, boolean night) {
+			if (nowRest < rest) return new Nights(0, nowDay, nowRest, night);
+			if (nowDay == day) return new Nights(count, day, nowRest, slept);
+			return new Nights(nowDay > day && !slept ? count + 1 : count, nowDay, nowRest, false);
+		}
 	}
 
-	/** Time since rest as the spawner is given it: divided, so its fixed 72000 stands for {@link #limitTicks}. */
-	public static int spawnerRest(int ticksSinceRest, double multiplier) {
-		return multiplier <= 0 ? ticksSinceRest : (int) Math.min(Integer.MAX_VALUE, ticksSinceRest / multiplier);
+	public static boolean isSleepless(int nights, int needed) {
+		return nights >= needed;
 	}
 
-	public static boolean isSleepless(int ticksSinceRest, double multiplier) {
-		return ticksSinceRest >= limitTicks(multiplier);
+	/**
+	 * Time since rest as the spawner is given it: too little before the needed nights, after them what vanilla has one
+	 * day past its own limit (1 in 4 rolls), and a day more for each night after that.
+	 */
+	public static int spawnerRest(int nights, int needed) {
+		if (!isSleepless(nights, needed)) return 1;
+		return (int) Math.min(Integer.MAX_VALUE, SPAWNER_LIMIT + VANILLA_DAY * (nights - needed + 1L));
 	}
 
 	/** Where to fly: {@code distance} blocks straight away from (fromX, fromZ), a little up. Never the same point. */

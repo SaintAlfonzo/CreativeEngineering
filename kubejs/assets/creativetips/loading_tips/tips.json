@@ -877,7 +877,11 @@
     },
     {
       "id": "loading_tips:phantoms_spawn_if_you_havent_slept_for_three",
-      "text": "Phantoms come once you have played for two hours without sleep; wind chimes keep them away"
+      "text": "Phantoms come after {nights} nights in a row without sleep; wind chimes keep them away",
+      "values": {
+        "nights": "creativecommon-common:phantoms.sleeplessNights"
+      },
+      "fallback": "Phantoms come after several nights in a row without sleep; wind chimes keep them away"
     },
     {
       "id": "loading_tips:slow_falling_potions_are_made_using_phantom",

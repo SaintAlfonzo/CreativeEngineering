@@ -46,11 +46,25 @@ public class EffectRulesTest {
 		check("higher level needs renewal", GearRules.needsRenewal(0, 500, 1, 220));
 		check("higher potion left alone", !GearRules.needsRenewal(2, 500, 1, 220));
 
-		check("6 days", PhantomRules.limitTicks(2.0) == 144000);
-		check("vanilla", PhantomRules.limitTicks(1.0) == 72000 && PhantomRules.spawnerRest(72001, 1.0) == 72001);
-		check("spawner sees half", PhantomRules.spawnerRest(144000, 2.0) == 72000);
-		check("no overflow", PhantomRules.spawnerRest(Integer.MAX_VALUE, 0.1) == Integer.MAX_VALUE);
-		check("limit is sleepless", PhantomRules.isSleepless(144000, 2.0) && !PhantomRules.isSleepless(143999, 2.0));
+		check("4 nights are too few", !PhantomRules.isSleepless(4, 5) && PhantomRules.spawnerRest(4, 5) == 1);
+		check("5 nights: 1 in 4", PhantomRules.isSleepless(5, 5) && PhantomRules.spawnerRest(5, 5) == 96000);
+		check("more with each night", PhantomRules.spawnerRest(6, 5) == 120000);
+		check("no overflow", PhantomRules.spawnerRest(Integer.MAX_VALUE, 0) == Integer.MAX_VALUE);
+		// look: (day, rest, night). Long and short days count the same, since only sunrises do.
+		for (int dayTicks : new int[] {24000, 72000}) {
+			PhantomRules.Nights n = PhantomRules.Nights.since(0, 0, 0, false);
+			for (int t = 20; t <= 5 * dayTicks; t += 20) n = n.next(t / dayTicks, t, t % dayTicks >= dayTicks / 2);
+			check("5 sunrises awake, day of " + dayTicks, n.count() == 5);
+		}
+		PhantomRules.Nights four = PhantomRules.Nights.since(4, 10, 9000, false);
+		check("skipped by others counts", four.next(11, 9020, false).count() == 5);
+		PhantomRules.Nights woke = four.next(11, 5, false);
+		check("slept until sunrise", woke.count() == 0 && !woke.slept() && woke.next(12, 9000, false).count() == 1);
+		PhantomRules.Nights late = four.next(11, 9020, false).next(11, 5, false);
+		check("rest reset seen after sunrise", late.count() == 0 && late.next(12, 9000, false).count() == 1);
+		PhantomRules.Nights nap = four.next(10, 5, true);
+		check("nap in the night", nap.count() == 0 && nap.next(11, 6000, false).count() == 0 && nap.next(11, 6000, false).next(12, 30000, false).count() == 1);
+		check("time set back", four.next(3, 9020, false).count() == 4);
 		double[] away = PhantomRules.awayFrom(3, 80, 4, 0, 0, 25);
 		check("straight away", Math.abs(away[0] - 18) < 1e-9 && Math.abs(away[2] - 24) < 1e-9 && away[1] > 80);
 		double[] above = PhantomRules.awayFrom(5, 80, 5, 5, 5, 24);

@@ -1017,7 +1017,7 @@ Creative Tips: Creative Engineering tips for the world loading screen (pack-held
 165. `loading_tips:vindicators_named_johnny_will_attack_every` Vindicators named 'Johnny' will attack every nearby mob *(replacement)*
 166. `loading_tips:totems_of_undying_must_be_held_to_save_you_from` A totem of undying saves you from your hand or your charm slot *(replacement)*
 167. `loading_tips:vexes_are_summoned_by_evokers_and_can_fly` Vexes are summoned by Evokers and can fly through walls *(replacement)*
-168. `loading_tips:phantoms_spawn_if_you_havent_slept_for_three` Phantoms come once you have played for two hours without sleep; wind chimes keep them away *(replacement)*
+168. `loading_tips:phantoms_spawn_if_you_havent_slept_for_three` Phantoms come after {nights} nights in a row without sleep; wind chimes keep them away *(replacement)* *(without the config value: Phantoms come after several nights in a row without sleep; wind chimes keep them away)*
 169. `loading_tips:slow_falling_potions_are_made_using_phantom` Slow Falling potions are made using phantom membranes *(replacement)*
 170. `loading_tips:drowned_mobs_can_spawn_with_tridents_and` Drowned mobs can spawn with tridents and nautilus shells *(replacement)*
 171. `loading_tips:scutes_are_dropped_when_baby_turtles_grow_into` Scutes are dropped when baby Turtles grow into adults *(replacement)*

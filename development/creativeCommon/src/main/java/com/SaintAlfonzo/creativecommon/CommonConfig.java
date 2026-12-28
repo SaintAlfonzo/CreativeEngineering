@@ -631,7 +631,7 @@ public final class CommonConfig {
 
 	/** Phantoms ({@code effect/PhantomFear}, TODO mob-and-block-tweaks #14). Server side, read live. */
 	public static final class PhantomConfig {
-		public final ForgeConfigSpec.DoubleValue insomniaMultiplier;
+		public final ForgeConfigSpec.IntValue sleeplessNights;
 		public final ForgeConfigSpec.BooleanValue onlySleepless;
 		public final ForgeConfigSpec.DoubleValue baneFleeRange;
 		public final ForgeConfigSpec.IntValue baneDespawnSeconds;
@@ -639,11 +639,12 @@ public final class CommonConfig {
 		private PhantomConfig(ForgeConfigSpec.Builder b) {
 			b.comment("Phantoms: when they come, whom they attack, what Phantom Bane does to them (server side, read live).").push("phantoms");
 
-			insomniaMultiplier = b.comment(
-					"Time without sleep before phantoms come, as a multiple of vanilla's hour of play (72000 ticks). 2.0 = 2 hours."
-			).defineInRange("insomniaMultiplier", 2.0, 0.1, 100.0);
+			sleeplessNights = b.comment(
+					"Nights in a row a player has to go without sleep before phantoms come for them, however long a night is.",
+					"A night counts at sunrise when the player is online and has not slept in it. Any sleep starts again at 0."
+			).defineInRange("sleeplessNights", 5, 0, 1000);
 			onlySleepless = b.comment(
-					"true: phantoms attack only players who have gone that long without sleep. false: anyone in reach, as in",
+					"true: phantoms attack only players who have gone that many nights without sleep. false: anyone in reach, as in",
 					"vanilla."
 			).define("onlySleepless", true);
 			baneFleeRange = b.comment(

@@ -238,10 +238,11 @@
 
 #Phantoms: when they come, whom they attack, what Phantom Bane does to them (server side, read live).
 [phantoms]
-	#Time without sleep before phantoms come, as a multiple of vanilla's hour of play (72000 ticks). 2.0 = 2 hours.
-	#Range: 0.1 ~ 100.0
-	insomniaMultiplier = 2.0
-	#true: phantoms attack only players who have gone that long without sleep. false: anyone in reach, as in
+	#Nights in a row a player has to go without sleep before phantoms come for them, however long a night is.
+	#A night counts at sunrise when the player is online and has not slept in it. Any sleep starts again at 0.
+	#Range: 0 ~ 1000
+	sleeplessNights = 5
+	#true: phantoms attack only players who have gone that many nights without sleep. false: anyone in reach, as in
 	#vanilla.
 	onlySleepless = true
 	#Phantoms this close (blocks) to a player with Phantom Bane fly away. 0 = they do not.

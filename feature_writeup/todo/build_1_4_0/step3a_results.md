@@ -10,7 +10,7 @@ Plan: [plan_1.4.0_build.md](../../plan_1.4.0_build.md). Rows are linked by id; s
 | creativecommon-common.toml `[effects]` | `armorEffectSeconds` | 40 | length of worn armor effects (was 2 s, fixed) |
 | | `armorEffectRenewSeconds` | 10 | given again at this many seconds left, one second earlier in practice |
 | | `removed` | + `fruitsdelight:suspicious_smell` | effect no longer applied |
-| creativecommon-common.toml `[phantoms]` | `insomniaMultiplier` | 2.0 | 144000 ticks without sleep (vanilla 72000): 2 hours of play, 2 pack days |
+| creativecommon-common.toml `[phantoms]` | `sleeplessNights` | 5 | nights in a row without sleep, counted at sunrise (B117, step 3d) |
 | | `onlySleepless` | true | phantoms attack only players over that limit |
 | | `baneFleeRange` | 16 | blocks from a player with Phantom Bane |
 | | `baneDespawnSeconds` | 10 | a scared phantom is gone after this, no drops |
