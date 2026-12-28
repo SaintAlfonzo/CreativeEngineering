@@ -9,7 +9,7 @@ its own `@@section` and in its own section below.
 | Boot | File | World | Dry-run minutes, without boots |
 |---|---|---|---|
 | F1 | [f_food.qb](f_food.qb), 25 rows (9 + 10 + 4 + 2) | new superflat; restarts once, in the last row of section 2 | 12 to 75, plus the restart |
-| F2 | [f_world.qb](f_world.qb), 3 rows (2 + 1 of step 6, `WG-42`) | new normal world, seed 8675309, not shared with `b_crops.qb` | five Chunky runs of up to 1700 chunks: plan an hour |
+| F2 | [f_world.qb](f_world.qb), 4 rows (2 + 2 of step 6, `WG-42` and `WG-45`) | new normal world, seed 8675309, not shared with `b_crops.qb` | five Chunky runs of up to 1700 chunks: plan an hour |
 | F3 | [f_client.qb](f_client.qb), 9 rows (5 + 3 + 1) | shared client launch, void capture world | 5 |
 | F4 | [f_pair.qb](f_pair.qb), 6 rows (1 + 5) | client joined to its own superflat server; section 2 first | 9 to 12 |
 | D1 | [f_old_before.qb](f_old_before.qb), 4 rows (2 + 2 of step 6) | the before boot of the wood world, before `d_wood_before.qb` | 1 |

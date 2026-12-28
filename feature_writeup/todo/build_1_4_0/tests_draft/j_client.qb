@@ -19,7 +19,7 @@
 @client true
 @commands in the End, survival, armor, a belt, 5 levels, the inventory open with 7 diamonds on the cursor and 3 logs in the grid; `/kill`, respawn, the hotbar line at about 1, 2, 3 and 6 s; then the inventory
 @pass text: 7 diamonds, 3 logs, the helmet, the belt and 5 levels are back, no corpse and no item left in the End. LOOK: the line above the hotbar in one of the first three shots, not in the last
-@fails expected as built (read and tried in a small Java program, not in game): everything is kept but the line never shows. EndDeath.onClone puts the new player into a hash set while it still has its own entity id; PlayerList.respawn then gives it the old player's id, which is its hash code, so TO_TELL.remove in onPlayerTick finds nothing. A bot does show it (its respawn keeps the new id), so only this row tests the line
+@fails no line: a jar older than step 6 part 3c, or EndDeath.tellLater and tellNow (the player is remembered by UUID, as the respawn changes the id an entity hashes by). Things missing: the server rows SQ-CMP-81 and -82 tell more
 @from step6_3b_results.md tests End death keeps, End death, held stack
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/death
 do [{"screen": "close"}, {"wait": 3}]

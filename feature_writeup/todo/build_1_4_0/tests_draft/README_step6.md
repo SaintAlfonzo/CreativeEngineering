@@ -4,8 +4,8 @@ Written 2026-12-28. One section per step part. Linted and dry-run only: no row h
 Before a run, `tools/jarstamp.py pending` must not list `creativeCommon`, `creativeBrewing`, `creativeDelight`, `creativeCompat`,
 `creativeDevtools`; for part 2 also `creativeEngineering`, `creativeAtmosphere`, `creativeWorldgen`, `solRaspberryPie` and
 `creativeEquipment`; for part 3a
-`creativeEquipment` and `creativeCommon` together; for part 3b `creativeCompat`. `EF-62`, `ST-342` and `SQ-PTH-31` expect the fixes of
-part 3b (`creativeAtmosphere`, `creativeWorldgen`).
+`creativeEquipment` and `creativeCommon` together; for parts 3b and 3c `creativeCompat` and `creativeDelight` together (the 3b rows
+expect the fixes of 3c). `EF-62`, `ST-342` and `SQ-PTH-31` expect the fixes of part 3b (`creativeAtmosphere`, `creativeWorldgen`).
 
 ## Boots and order
 
@@ -23,13 +23,22 @@ part 3b (`creativeAtmosphere`, `creativeWorldgen`).
 | I2 | [i_client.qb](i_client.qb), 5 rows | the H2 launch | 4 |
 | J1 | [j_compat_server.qb](j_compat_server.qb), 13 rows | a **new** superflat world where no dragon was killed; `SQ-CMP-81` to `-85` first and in order | 11 to 25 |
 | J2 | [j_client.qb](j_client.qb), 5 rows | the H2 launch, as long as no other row killed the dragon there | 5 |
+| K1 | [k_tweaks_server.qb](k_tweaks_server.qb), 6 rows | world A, any server with that prep (it installs [tweaks_probe.js](tweaks_probe.js)) | 4 to 8 |
+| K2 | [k_client.qb](k_client.qb) section 2, 7 rows | the H2 launch, if that one is started with the probe (below) | 5 to 25 |
+| K3 | same file, section 1: `CQ-CMP-98` | its own launch **with Distant Horizons** | 4 to 8 |
+| K4 | same file, section 3: `CQ-CMP-106`, then `CQ-CMP-101` again | its own launch: slime names swapped, GUI scale 4 | 2 |
 | B1 | [b_world.qb](b_world.qb), sections 1 and 2, 9 rows | one new world on seed 8675309; run the prep of section 2 | about 45000 Chunky chunks, hours |
-| F2 | [f_world.qb](f_world.qb) section 2, 1 row | the F2 world: run the prep of section 2 on the same OUT, or a world of its own | one Chunky run of about 780 chunks |
+| F2 | [f_world.qb](f_world.qb) sections 2 and 3, 2 rows | the F2 world: run the preps of both sections on the same OUT before its first boot, or a world of its own | Chunky runs of about 780 and twice 2300 chunks |
 
 `T=feature_writeup/todo/build_1_4_0/tests_draft`, from the repo root:
 
 - H2: `run_captures.py serve`, then `qrun.py client GAME $T/h_client.qb RES --rows CQ-AL-103,CQ-AL-104,CQ-PO-42,CQ-WL-45,CQ-UI-05`.
 - H3: `run_captures.py serve --config config/creativecommon-client.toml:window:icon=false`, then the same with `--rows CQ-UI-06`.
+- K2 to K4 need `P="--file $PWD/$T/tweaks_probe.js=kubejs/server_scripts/zz_tweaks_probe.js"` on the launch (the client's `kubejs` is a copy):
+  - K2: `run_captures.py serve $P`, also good for H2, H5, I2 and J2; `--rows CQ-CMP-99,CQ-CMP-100,CQ-CMP-101,CQ-CMP-102,CQ-CMP-103,CQ-CMP-104,CQ-CMP-105`.
+  - K3: `run_captures.py serve --dh --xmx 6G --option renderDistance=8 $P`, `--rows CQ-CMP-98`.
+  - K4: `run_captures.py serve --option guiScale=4 --config 'config/creativecompat-common.toml:names:slimes="SLIMES"' $P`,
+    `--rows CQ-CMP-106,CQ-CMP-101`, with a result folder of its own.
 - `run_captures.py serve` has no help option: `serve --help` starts a client.
 
 ## Part 1: kegs, Dragon Brew, potions, scripts, window icon
@@ -222,15 +231,9 @@ parsed, with the pack's Rhino; it moves to `tools/scratch_query/` with the rows 
 
 ### Questions and known states
 
-Found by reading, not by running. The first three rows should FAIL (`CQ-CMP-88` in its LOOK) until the code changes:
-
-- **`CQ-CMP-88`, the End death line:** `EndDeath` remembers the new player in a hash set (`TO_TELL`). `PlayerList.respawn` gives that player
-  its old entity id afterwards, and the id is its hash, so the entry is not found again. The items are kept. Bots respawn another way and
-  do get the line, so J1 cannot show this.
-- **`SQ-CMP-86`, bare hand and wrong pickaxe:** `WaystoneBreaking` asks `Player.hasCorrectToolForDrops`, which is true for every tool
-  when the block does not require one, and Waystones 11.4.2 does not set that.
-- **`SQ-CMP-87`, `/leaderboard`:** FTB Essentials registers it without asking its config.
-- **`PETS-20`, the goose's guard (a LOOK):** `DiDrumCommandMixin` covers pets with Domestication Innovation's own command only.
+Four bugs found by reading are fixed in part 3c, and the rows expect the fixed state: the End death line on a real client (`CQ-CMP-88`),
+waystones broken by a bare hand or any tool (`SQ-CMP-86`), `/leaderboard` still there (`SQ-CMP-87`), and the guard of a goose
+that the Command Drum did not end (`PETS-20`, now checked by text).
 
 ### Rigs that were never tried
 
@@ -247,10 +250,54 @@ Found by reading, not by running. The first three rows should FAIL (`CQ-CMP-88` 
 - Vines in a swamp and a jungle: the capture world has one biome.
 - Hotbar lines for bots: they have no screen.
 
+## Part 3c: Wardrobe backpacks, corpses, feeder, jungle rivers, Nether fog, JEI, goggles
+
+Written against commit 9b2b364b5. "Test" is the row of the table in [step6_3c_results.md](../step6_3c_results.md) section 5.
+
+| Test id | Test | What it proves | Boot | Judged by |
+|---|---|---|---|---|
+| SQ-CMP-92 | Backpacks | All three kinds filled: use, place, open, pick up, break; items counted at every step; empty ones do not open | K1 | text |
+| SQ-CMP-93 | Backpacks | Hopper, dropper and item handlers: out only | K1 | text |
+| SQ-CMP-94, -95 | Corpse | 14 corpses hit 8 times; a real one with nothing but Curios | K1 | text |
+| SQ-CMP-96 | Feeder | 13 cases, bottles counted, full inventory | K1 | text, the bird LOOK |
+| SQ-CMP-97 | `/cc nv`, Squid | On, off, potion, permission; 0.6 blocks after a chunk reload | K1 | text |
+| WG-45 | Jungle river | 6000 runs of the placement rules, then plants in generated chunks ([river_check.py](river_check.py)) | F2 | text |
+| SQ-CMP-86, -87, PETS-20, CQ-CMP-88 | part 3b's test lines | The four fixes | J1, J2 | text, line LOOK |
+| CQ-CMP-98 | Nether fog, Distant terrain | Five biomes; the wastes with and without fog on distant terrain | K3 | LOOK |
+| CQ-CMP-99 | Search shortcuts, Fuel line, Slime names | Seven shortcuts and `@minecraft`, fuel times, new names | K2 | text, one LOOK |
+| CQ-CMP-100 | Effect page | Dioxide, Collapsing, two long texts | K2 | LOOK |
+| CQ-CMP-101 | Villager screen | Mild, cold, hot; two GUI scales | K2, K4 | LOOK |
+| CQ-CMP-102 | Goggles | Tank, capacitor, kitchen station, furnace, with and without | K2 | LOOK |
+| CQ-CMP-103 | Offhand map | At rest, standing and in a boat | K2 | LOOK |
+| CQ-CMP-104 | Squid | Model against a block | K2 | LOOK, size by text |
+| CQ-CMP-105 | Backpacks | The screen refuses items, gives them out, no ghost items | K2 | text |
+| CQ-CMP-106 | Slime names | The other pair of names | K4 | text |
+
+### Questions and known states
+
+- **Fog on distant terrain** (section 7 of the results): the pair `nether_wastes` and `wastes_far_fogged` of `CQ-CMP-98` is for the owner.
+- Ancient remains with Creative Loot's own mark still break at the first hit, with their items as drops, as before. `SQ-CMP-94`
+  tests remains with Creative Compat's mark only.
+
+### Rigs that were never tried
+
+- The probe was only parsed with the pack's Rhino. It moves to `tools/scratch_query/` with the rows (until then the linter does not know `/zct`).
+- `WG-45` uses two checkerboard dimensions, river with jungle and river with plains: `/place feature` skips the placement rules.
+- `/zct vista` looks for the longest free view within 24 blocks. A shot against a near wall says nothing: move and shoot again.
+- `CQ-CMP-101` waits 10 s for a new temperature. Judge the marks against the level word on the same screen.
+- Filled backpacks are made by the probe, not taken from a 1.3.0 world. The save format is the same.
+
+### Not covered, by hand
+
+- Offhand map while walking, jumping, hurt or rowing; a villager shivering: motion is not judged from shots.
+- Overworld after the Nether with Distant Horizons, and a look through a portal: the capture world is void (portal view: `CQ-CMP-41`).
+- Fog with shaders; the Engineers GUI pack off for the villager screen; the electrified line of a powered wire; slime subtitles.
+- A different `squidScale` on server and client; a river that runs through a natural jungle.
+
 ## Older rows that are wrong now
 
-[rows_to_correct_step6.csv](rows_to_correct_step6.csv): 53 entries (18 of part 1, 16 of part 2, 9 of part 3a, 10 of
-part 3b), found by searching, not by running.
+[rows_to_correct_step6.csv](rows_to_correct_step6.csv): 61 entries (18 of part 1, 16 of part 2, 9 of part 3a, 10 of
+part 3b, 8 of part 3c), found by searching, not by running.
 Drafts `FO-83` and `KT-39` are corrected already.
 Those of part 1 are mostly keg rows that wait in game ticks or stop the day clock: a keg now needs `/time add`, and a keg set up
 with `FermentTime` needs `FermentTimeTotal` beside it.

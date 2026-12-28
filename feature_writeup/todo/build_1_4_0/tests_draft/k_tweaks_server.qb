@@ -1,0 +1,377 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-28): server rows of build step 6 part 3c: Wardrobe backpacks, corpse hits, feeder, /cc nv, squid.
+# World group A (superflat, ground y -61), any server with this prep. Overworld x 293000 to 293255, z 31008 to 31071; End and
+# Nether x and z 440 to 455. tweaks_probe.js adds /zct. The waystone, leaderboard and drum fixes are SQ-CMP-86, -87 and PETS-20
+# in j_compat_server.qb, jungle rivers are section 3 of f_world.qb, the client half is k_client.qb. No row has run.
+
+@@section 1
+@@title 1.4.0 step 6 part 3c: decorative backpacks give their items out, hits on empty corpses, feeder, night vision, squid size
+@@family server/blocks/gameplay
+@@feature creative_compat
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=true
+@@prep copy feature_writeup/todo/build_1_4_0/tests_draft/tweaks_probe.js kubejs/server_scripts/zz_tweaks_probe.js
+@@jars creativecompat creativedelight creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_3c_results.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseDecay.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/commands
+
+## SQ-CMP-92 | Wardrobe backpacks that hold items: nothing goes in, everything comes out, nothing is lost or doubled over use, place, open, pick up and break; empty ones do not open
+@group A
+@commands for each of the three backpacks, a bot with a filled one (cobblestone, a named worn sword, a filled shulker box, a potion, pearls and more): use; cursor click, drag, number key and shift-click into it; take two stacks out; place and pick up twice with a look inside; place and break. Then the same with an empty one
+@pass every step says equal=true (all items counted, those inside backpacks, block and ground too); put_in=0 with the item and the block; taken=65; the filled one opens, the empty one opens neither as item nor as block and can still be placed and picked up
+@fails equal=false: the diff line names the item. put_in above 0: WardrobeBackpackSlotMixin. An empty one opens: WardrobeBackpackItemMixin or -BlockMixin. Contents lost at pick or place: setStackInSlot refused, as isItemValid is false now. menu=InventoryMenu at open: the filled backpack was taken for empty
+@from step6_3c_results.md test Backpacks; ui/names #11
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WardrobeBackpackItemMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WardrobeBackpackBlockMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WardrobeBackpackBlockEntityMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WardrobeBackpackItemHandlerMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WardrobeBackpackSlotMixin.java
+pace 0.4
+> forceload add 293008 31008 293023 31023
+sleep 3
+> kill @e[type=minecraft:item,x=293015,y=-60,z=31015,distance=..20]
+> pbot spawn bpa 293012.5 -60 31015.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to bpa 30
+sleep 1
+> clear bpa
+> effect clear bpa
+> pbot pickup bpa off
+> zct pack bpa backpack 293015 -60 31015
+> kill @e[type=minecraft:item,x=293015,y=-60,z=31015,distance=..20]
+> zct empty bpa backpack 293015 -60 31015
+> zct pack bpa large_backpack 293015 -60 31015
+> kill @e[type=minecraft:item,x=293015,y=-60,z=31015,distance=..20]
+> zct empty bpa large_backpack 293015 -60 31015
+> zct pack bpa travel_backpack 293015 -60 31015
+> kill @e[type=minecraft:item,x=293015,y=-60,z=31015,distance=..20]
+> zct empty bpa travel_backpack 293015 -60 31015
+count \[zct\] pack backpack \S+ equal=true == 12
+expect \[zct\] pack backpack open equal=true menu=BackpackGUIMenu\b
+expect \[zct\] pack backpack push equal=true menu=BackpackGUIMenu put_in=0$
+expect \[zct\] pack backpack take equal=true menu=BackpackGUIMenu taken=65$
+count \[zct\] pack backpack place\d equal=true menu=InventoryMenu block=wardrobe:backpack_block hand=minecraft:air == 3
+expect \[zct\] pack backpack open_block equal=true menu=BackpackGUIMenu\b
+expect \[zct\] pack backpack push_block equal=true menu=BackpackGUIMenu put_in=0$
+count \[zct\] pack backpack pick\d equal=true menu=InventoryMenu hand=wardrobe:backpack air=true == 2
+expect \[zct\] pack backpack break equal=true .*air=true
+expect \[zct\] empty backpack use menu=InventoryMenu
+expect \[zct\] empty backpack place block=wardrobe:backpack_block hand=minecraft:air
+expect \[zct\] empty backpack open_block menu=InventoryMenu
+expect \[zct\] empty backpack pick hand=wardrobe:backpack air=true
+count \[zct\] pack large_backpack \S+ equal=true == 12
+expect \[zct\] pack large_backpack open equal=true menu=LargeBackpackGUIMenu\b
+expect \[zct\] pack large_backpack push equal=true menu=LargeBackpackGUIMenu put_in=0$
+expect \[zct\] pack large_backpack take equal=true menu=LargeBackpackGUIMenu taken=65$
+count \[zct\] pack large_backpack place\d equal=true menu=InventoryMenu block=wardrobe:large_backpack_block hand=minecraft:air == 3
+expect \[zct\] pack large_backpack open_block equal=true menu=LargeBackpackGUIMenu\b
+expect \[zct\] pack large_backpack push_block equal=true menu=LargeBackpackGUIMenu put_in=0$
+count \[zct\] pack large_backpack pick\d equal=true menu=InventoryMenu hand=wardrobe:large_backpack air=true == 2
+expect \[zct\] pack large_backpack break equal=true .*air=true
+expect \[zct\] empty large_backpack use menu=InventoryMenu
+expect \[zct\] empty large_backpack place block=wardrobe:large_backpack_block hand=minecraft:air
+expect \[zct\] empty large_backpack open_block menu=InventoryMenu
+expect \[zct\] empty large_backpack pick hand=wardrobe:large_backpack air=true
+count \[zct\] pack travel_backpack \S+ equal=true == 12
+expect \[zct\] pack travel_backpack open equal=true menu=TravelBackpackGUIMenu\b
+expect \[zct\] pack travel_backpack push equal=true menu=TravelBackpackGUIMenu put_in=0$
+expect \[zct\] pack travel_backpack take equal=true menu=TravelBackpackGUIMenu taken=65$
+count \[zct\] pack travel_backpack place\d equal=true menu=InventoryMenu block=wardrobe:travel_backpack_block hand=minecraft:air == 3
+expect \[zct\] pack travel_backpack open_block equal=true menu=TravelBackpackGUIMenu\b
+expect \[zct\] pack travel_backpack push_block equal=true menu=TravelBackpackGUIMenu put_in=0$
+count \[zct\] pack travel_backpack pick\d equal=true menu=InventoryMenu hand=wardrobe:travel_backpack air=true == 2
+expect \[zct\] pack travel_backpack break equal=true .*air=true
+expect \[zct\] empty travel_backpack use menu=InventoryMenu
+expect \[zct\] empty travel_backpack place block=wardrobe:travel_backpack_block hand=minecraft:air
+expect \[zct\] empty travel_backpack open_block menu=InventoryMenu
+expect \[zct\] empty travel_backpack pick hand=wardrobe:travel_backpack air=true
+> kill @e[type=minecraft:item,x=293015,y=-60,z=31015,distance=..20]
+> pbot remove bpa
+> forceload remove 293008 31008 293023 31023
+reject (\[zct\] (error|diff)|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-CMP-93 | Hoppers and machines empty a placed Wardrobe backpack and put nothing into one, nor into the item
+@group A
+@commands a placed Travel Backpack with 30 items in five stacks, a hopper with sticks above it, a hopper and a chest below, a powered dropper with sticks beside it; the same without contents; sticks offered through the item handler of every side and to the item in hand
+@pass after 20 s the chest and the hopper below hold the 30 items, the backpack none; the hoppers above and both droppers keep their 5 sticks; taken=0 four times
+@fails sticks gone: WardrobeBackpackBlockEntityMixin (canPlaceItem) or a side the wrapper does not ask; items stay inside: canTakeItemThroughFace; taken above 0 for the item: WardrobeBackpackItemHandlerMixin
+@from step6_3c_results.md test Backpacks
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WardrobeBackpackItemMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WardrobeBackpackBlockMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WardrobeBackpackBlockEntityMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WardrobeBackpackItemHandlerMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WardrobeBackpackSlotMixin.java
+pace 0.4
+> forceload add 293040 31008 293063 31023
+sleep 3
+> setblock 293044 -60 31015 minecraft:chest
+> setblock 293044 -59 31015 minecraft:hopper[facing=down]
+> setblock 293044 -58 31015 wardrobe:travel_backpack_block{Items:[{Slot:0b,id:"minecraft:cobblestone",Count:15b},{Slot:4b,id:"minecraft:cooked_beef",Count:12b},{Slot:9b,id:"minecraft:diamond_sword",Count:1b,tag:{Damage:5}},{Slot:20b,id:"minecraft:shulker_box",Count:1b,tag:{BlockEntityTag:{Items:[{Slot:0b,id:"minecraft:emerald",Count:9b}]}}},{Slot:26b,id:"minecraft:diamond",Count:1b}]}
+> setblock 293043 -58 31015 minecraft:dropper[facing=east]{Items:[{Slot:0b,id:"minecraft:stick",Count:5b}]}
+> setblock 293044 -57 31015 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:stick",Count:5b}]}
+> setblock 293042 -58 31015 minecraft:redstone_block
+> zct insert 293044 -58 31015 full
+> setblock 293056 -60 31015 minecraft:chest
+> setblock 293056 -59 31015 minecraft:hopper[facing=down]
+> setblock 293056 -58 31015 wardrobe:travel_backpack_block
+> setblock 293055 -58 31015 minecraft:dropper[facing=east]{Items:[{Slot:0b,id:"minecraft:stick",Count:5b}]}
+> setblock 293056 -57 31015 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:stick",Count:5b}]}
+> setblock 293054 -58 31015 minecraft:redstone_block
+> zct insert 293056 -58 31015 bare
+> pbot spawn bpb 293050.5 -60 31012.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to bpb 30
+sleep 1
+> clear bpb
+> effect clear bpb
+> pbot pickup bpb off
+> zct give bpb travel_backpack
+> zct insertitem bpb item_full
+> pbot inv bpb set 0 wardrobe:backpack 1
+> zct insertitem bpb item_bare
+sleep 20
+> zct box 293044 -60 31015 full_chest
+> zct box 293044 -59 31015 full_below
+> zct box 293044 -58 31015 full_pack
+> zct box 293044 -57 31015 full_above
+> zct box 293043 -58 31015 full_dropper
+> zct box 293056 -60 31015 bare_chest
+> zct box 293056 -59 31015 bare_below
+> zct box 293056 -58 31015 bare_pack
+> zct box 293056 -57 31015 bare_above
+> zct box 293055 -58 31015 bare_dropper
+count \[zct\] insert \S+ taken=0$ == 4
+expect \[zct\] box full_chest minecraft:chest stacks=5 items=30 (?=.*minecraft:cobblestone\*15\b)(?=.*minecraft:cooked_beef\*12\b)(?=.*minecraft:diamond\*1\b)(?=.*minecraft:diamond_sword\+\*1\b)(?=.*minecraft:shulker_box\+\*1\b)
+expect \[zct\] box full_below minecraft:hopper stacks=0 items=0
+expect \[zct\] box full_pack wardrobe:travel_backpack_block stacks=0 items=0
+expect \[zct\] box bare_chest minecraft:chest stacks=0 items=0
+expect \[zct\] box bare_pack wardrobe:travel_backpack_block stacks=0 items=0
+count \[zct\] box (full|bare)_(above|dropper) \S+ stacks=1 items=5 minecraft:stick\*5 == 4
+> fill 293042 -60 31015 293057 -57 31015 minecraft:air
+> kill @e[type=minecraft:item,x=293050,y=-60,z=31015,distance=..20]
+> pbot remove bpb
+> forceload remove 293040 31008 293063 31023
+reject (\[zct\] (error|diff)|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-CMP-94 | Hits on corpses: only empty ones wear down (2 hits a skeleton, 2 more gone); items anywhere in it, loot not yet rolled, frozen corpses and remains survive 8 hits
+@group A
+@commands summoned corpses: empty in the Overworld, Nether and End; empty Ancient; one stack in the main, armor, offhand and additional slots; loot table not yet rolled; frozen with and without items; remains; a bot hits each up to 8 times. One hit once, stocked for 3 s, emptied and hit again. One that takes 16 hits of no player
+@pass the three empty ones: player, skeleton, skeleton, gone; the ancient one gone at the second hit; the other eight unchanged after 8 hits with their stack; the restocked one starts over (player, then skeleton); no item on the ground
+@fails an item corpse gone = items lost, stop here: CorpseDecayMixin.creativecompat$hit asks isEmpty (main, armor, offhand, additional) and FrozenCorpses.pendingLoot. The empty one a skeleton at once: 30 s passed before the hits (rig)
+@from step6_3c_results.md test Corpse; creative-compat-publish #48
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseDecay.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseDecayMixin.java
+pace 0.4
+> gamerule doMobLoot true
+> forceload add 293072 31008 293103 31023
+> execute in minecraft:the_nether run forceload add 440 440
+> execute in minecraft:the_end run forceload add 440 440
+sleep 4
+> pbot spawn cha 293088.5 -60 31010.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to cha 30
+sleep 1
+> clear cha
+> effect clear cha
+> pbot pickup cha off
+> summon corpse:corpse 293074.5 -60 31018.5 {Tags:["ch_main"],NoGravity:1b,Death:{PlayerName:"Test",MainInventory:[{Slot:0b,id:"minecraft:diamond",Count:3b}]}}
+> summon corpse:corpse 293077.5 -60 31018.5 {Tags:["ch_armor"],NoGravity:1b,Death:{PlayerName:"Test",ArmorInventory:[{Slot:3b,id:"minecraft:diamond_helmet",Count:1b}]}}
+> summon corpse:corpse 293080.5 -60 31018.5 {Tags:["ch_offhand"],NoGravity:1b,Death:{PlayerName:"Test",OffHandInventory:[{Slot:0b,id:"minecraft:shield",Count:1b}]}}
+> summon corpse:corpse 293083.5 -60 31018.5 {Tags:["ch_extra"],NoGravity:1b,Death:{PlayerName:"Test",Items:[{id:"botania:travel_belt",Count:1b,tag:{"creativecompat:curio":{Slot:"belt",Index:0,Cosmetic:0b}}}]}}
+> summon corpse:corpse 293086.5 -60 31018.5 {Tags:["ch_loot"],NoGravity:1b,Death:{PlayerName:"Test"},ForgeData:{"creativeloot:corpse_loot":"minecraft:chests/simple_dungeon"}}
+> summon corpse:corpse 293089.5 -60 31018.5 {Tags:["ch_frozen"],NoGravity:1b,Death:{PlayerName:"Test",MainInventory:[{Slot:0b,id:"minecraft:diamond",Count:3b}]},"creativecompat:corpse":{Frozen:1b}}
+> summon corpse:corpse 293092.5 -60 31018.5 {Tags:["ch_frozen_bare"],NoGravity:1b,Death:{PlayerName:"Test"},"creativecompat:corpse":{Frozen:1b}}
+> summon corpse:corpse 293095.5 -60 31018.5 {Tags:["ch_remains"],NoGravity:1b,Death:{PlayerName:"Test"},"creativecompat:corpse":{Remains:1b,Stage:1b}}
+> summon corpse:corpse 293100.5 -60 31018.5 {Tags:["ch_empty"],NoGravity:1b,Death:{PlayerName:"Test"}}
+> summon corpse:corpse 293100.5 -60 31014.5 {Tags:["ch_ancient"],NoGravity:1b,Death:{PlayerName:"Test"},"creativecompat:corpse":{Ancient:1b,Stage:1b}}
+> summon corpse:corpse 293096.5 -60 31014.5 {Tags:["ch_again"],NoGravity:1b,Death:{PlayerName:"Test"}}
+> summon corpse:corpse 293092.5 -60 31014.5 {Tags:["ch_poke"],NoGravity:1b,Death:{PlayerName:"Test"}}
+> execute in minecraft:the_nether run summon corpse:corpse 447.5 90 447.5 {Tags:["ch_nether"],NoGravity:1b,Death:{PlayerName:"Test"}}
+> execute in minecraft:the_end run summon corpse:corpse 447.5 90 447.5 {Tags:["ch_end"],NoGravity:1b,Death:{PlayerName:"Test"}}
+sleep 2
+> zct hit cha ch_empty 8 empty
+> zct hit cha ch_nether 8 nether
+> zct hit cha ch_end 8 end
+> zct hit cha ch_ancient 8 ancient
+> zct poke ch_poke 8 poke
+> zct hit cha ch_again 1 again1
+> zct stock ch_again {id:"minecraft:stone",Count:1b}
+sleep 3
+> zct stock ch_again -
+> zct hit cha ch_again 2 again2
+> zct hit cha ch_main 8 main
+> zct hit cha ch_armor 8 armor
+> zct hit cha ch_offhand 8 offhand
+> zct hit cha ch_extra 8 extra
+> zct hit cha ch_loot 8 loot
+> zct hit cha ch_frozen 8 frozen
+> zct hit cha ch_frozen_bare 8 frozen_bare
+> zct hit cha ch_remains 8 remains
+> execute if entity @e[type=minecraft:item,x=293088,y=-60,z=31016,distance=..24] run say CMP94 ITEMS-ON-GROUND
+sleep 2
+> execute if entity @e[type=corpse:corpse,tag=ch_main] run say CMP94 THERE main
+> execute if entity @e[type=corpse:corpse,tag=ch_armor] run say CMP94 THERE armor
+> execute if entity @e[type=corpse:corpse,tag=ch_offhand] run say CMP94 THERE offhand
+> execute if entity @e[type=corpse:corpse,tag=ch_extra] run say CMP94 THERE extra
+> execute if entity @e[type=corpse:corpse,tag=ch_loot] run say CMP94 THERE loot
+> execute if entity @e[type=corpse:corpse,tag=ch_frozen] run say CMP94 THERE frozen
+> execute if entity @e[type=corpse:corpse,tag=ch_frozen_bare] run say CMP94 THERE frozen_bare
+> execute if entity @e[type=corpse:corpse,tag=ch_remains] run say CMP94 THERE remains
+count \[zct\] hit (empty|nether|end) 1:player/0 2:skeleton/0 3:skeleton/0 4:gone \. == 3
+expect \[zct\] hit ancient 1:skeleton/0 2:gone \.
+count \[zct\] hit (main|armor|offhand|extra) (\d:player/1 ){8}\. == 4
+expect \[zct\] hit loot (\d:player/0 ){8}\.
+expect \[zct\] hit frozen (\d:skeleton/1 ){8}\.
+count \[zct\] hit (frozen_bare|remains) (\d:skeleton/0 ){8}\. == 2
+expect \[zct\] hit again1 1:player/0 \.
+expect \[zct\] hit again2 1:player/0 2:skeleton/0 \.
+expect \[zct\] poke poke player
+count \] CMP94 THERE \S+ == 8
+reject \] CMP94 ITEMS-ON-GROUND
+> kill @e[type=corpse:corpse,x=293088,y=-60,z=31016,distance=..40]
+> execute in minecraft:the_nether run kill @e[type=corpse:corpse,x=447,y=90,z=447,distance=..20]
+> execute in minecraft:the_end run kill @e[type=corpse:corpse,x=447,y=90,z=447,distance=..20]
+> pbot remove cha
+> forceload remove 293072 31008 293103 31023
+> execute in minecraft:the_nether run forceload remove 440 440
+> execute in minecraft:the_end run forceload remove 440 440
+reject (\[zct\] (error|diff)|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-CMP-95 | Corpse of a player who died with nothing but Curios: 8 hits of another player leave it and its items; opened and emptied, it breaks
+@group A
+@commands a bot with a Travel Belt and a wallet with 12 gold coins as its only things is killed; a second bot hits the corpse 8 times; the first slots are emptied through the entity data and the corpse hit 4 times
+@pass the corpse holds the same number of stacks (1 or more) after all 8 hits; with the additional items removed it goes: player, skeleton, skeleton, gone
+@fails gone during the first 8 hits: the Curios of a corpse are not in Death.getAdditionalItems, so isEmpty is true for them. `1:player/0`: the belt was not on the bot (rig)
+@from step6_3c_results.md test Corpse, filled
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseDecay.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseDecayMixin.java
+pace 0.4
+> gamerule keepInventory false
+> forceload add 293120 31008 293135 31023
+sleep 3
+> pbot spawn chb 293124.5 -60 31015.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to chb 30
+sleep 1
+> clear chb
+> effect clear chb
+> pbot pickup chb off
+> pbot spawn chc 293131.5 -60 31015.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to chc 30
+sleep 1
+> clear chc
+> effect clear chc
+> pbot pickup chc off
+> curios clear chb
+> curios replace belt 0 chb with botania:travel_belt
+> curios replace wallet 0 chb with lightmanscurrency:wallet_diamond{Items:[{Slot:0b,id:"lightmanscurrency:coin_gold",Count:12b}]}
+sleep 1
+> kill chb
+sleep 3
+> tag @e[type=corpse:corpse,x=293124,y=-60,z=31015,distance=..5,limit=1] add ch_real
+> zct hit chc ch_real 8 real
+> data get entity @e[tag=ch_real,limit=1] Death.Items
+> data modify entity @e[tag=ch_real,limit=1] Death.Items set value []
+sleep 2
+> zct hit chc ch_real 4 real_empty
+expect \[zct\] hit real 1:player/([1-9]\d*) 2:player/\1 3:player/\1 4:player/\1 5:player/\1 6:player/\1 7:player/\1 8:player/\1 \.
+expect \[zct\] hit real_empty 1:player/0 2:skeleton/0 3:skeleton/0 4:gone \.
+look the Death.Items line: the belt and the wallet with its 12 coins (a wallet that Lightman's Currency keeps elsewhere is no fault of this change)
+> kill @e[type=corpse:corpse,x=293124,y=-60,z=31015,distance=..12]
+> kill @e[type=minecraft:item,x=293124,y=-60,z=31015,distance=..12]
+> pbot remove chb
+> pbot remove chc
+> forceload remove 293120 31008 293135 31023
+reject (\[zct\] (error|diff)|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-CMP-96 | Hummingbird feeder: sugar, powdered sugar and honey fill it once, honey and water give the bottle back, also with a full inventory; the bird drinks from it
+@group A
+@commands a survival bot uses 13 stacks on feeders set to empty, water, sweet and both; the drink sweeteners listed; a hummingbird 4 blocks from a full feeder for 60 s
+@pass each line as expected: one item used where the contents change, none where they do not, one bottle back for honey and water, on the ground when the inventory is full. LOOK: the bird
+@fails AmHummingbirdFeederMixin, FeederFood.fill and take. A bottle too many: useItem still gives its own. `to=none`: the feeder popped off (rig)
+@from step6_3c_results.md test Feeder; B62
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs/FeederFood.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/AmHummingbirdFeederMixin.java
+pace 0.4
+> forceload add 293152 31008 293167 31023
+sleep 3
+> pbot spawn fda 293158.5 -60 31013.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to fda 30
+sleep 1
+> clear fda
+> effect clear fda
+> pbot pickup fda off
+> zct feeder fda 293158 -60 31016
+expect \[zct\] feeder sugar from=0 to=2 used=1 bottles=0 ground=0$
+expect \[zct\] feeder powdered from=0 to=2 used=1 bottles=0 ground=0$
+expect \[zct\] feeder honey from=0 to=2 used=1 bottles=1 ground=0$
+expect \[zct\] feeder honey_on_water from=1 to=3 used=1 bottles=1 ground=0$
+expect \[zct\] feeder last_honey from=1 to=3 used=1 bottles=1 ground=0$
+expect \[zct\] feeder honey_full_inventory from=1 to=3 used=1 bottles=0 ground=1$
+expect \[zct\] feeder second_honey from=2 to=2 used=0 bottles=0 ground=0$
+expect \[zct\] feeder second_sugar from=3 to=3 used=0 bottles=0 ground=0$
+expect \[zct\] feeder water from=0 to=1 used=1 bottles=1 ground=0$
+expect \[zct\] feeder water_on_sweet from=2 to=3 used=1 bottles=1 ground=0$
+expect \[zct\] feeder second_water from=1 to=1 used=0 bottles=0 ground=0$
+expect \[zct\] feeder healing_potion from=2 to=2 used=0 bottles=0 ground=0$
+expect \[zct\] feeder stick from=1 to=1 used=0 bottles=0 ground=0$
+count \[zct\] sweetener \S+ leaves= >= 3
+> pbot remove fda
+> setblock 293158 -60 31016 alexsmobs:hummingbird_feeder[contents=3]
+> summon alexsmobs:hummingbird 293162.5 -57 31016.5 {Tags:["fdb"],PersistenceRequired:1b}
+sleep 60
+> cdevtest state 293158 -60 31016
+> data get entity @e[tag=fdb,limit=1] HLPX
+look sweetener lines: whatever leaves a container is in the tests above (honey only, as far as the tag was read); the feeder reads contents 0 or the bird has HLPX 293158: it found the feeder
+> kill @e[tag=fdb]
+> fill 293152 -60 31008 293167 -56 31023 minecraft:air
+> forceload remove 293152 31008 293167 31023
+reject (\[zct\] (error|diff)|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-CMP-97 | /cc nv: endless Night Vision without particles, off with the second use, replaces a potion; operators only. Squid and Glow Squid are 0.6 blocks, also after a reload of their chunk
+@group A
+@commands the command run twice as a bot, then over a Night Vision of 100 s and once more; who may use it as a player and as an operator; the hitboxes of both squids and a cod; the squids again after their chunk was unloaded; both killed
+@pass ticks 2147483647 or a little under with particles=false icon=true, then 0; the same over the potion; cc=no for the player, yes for the operator; squid 0.60 x 0.60, eyes 0.30, cod 0.50 x 0.30; an ink sac and a glow ink sac on the ground
+@fails CcCommand.nightVision, requires level 2; SquidSize.onSize (width 0.80 = the config was not loaded when the entity was made), [mobs] squidScale
+@from step6_3c_results.md tests /cc nv, Squid; misc-gameplay #2, mob-and-block-tweaks #1
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/commands/CcCommand.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs/SquidSize.java
+pace 0.4
+> forceload add 293184 31008 293199 31023
+sleep 3
+> pbot spawn nva 293188.5 -60 31013.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to nva 30
+sleep 1
+> clear nva
+> effect clear nva
+> pbot pickup nva off
+> execute as nva run cc nv
+> zct nv nva first
+> execute as nva run cc nv
+> zct nv nva second
+> effect give nva minecraft:night_vision 100
+> execute as nva run cc nv
+> zct nv nva potion
+> execute as nva run cc nv
+> zct nv nva last
+> zct cmds nva cc
+> op @a[name=nva]
+> zct cmds nva cc
+> deop @a[name=nva]
+count \[zct\] nv (first|potion) ticks=21474836\d\d particles=false icon=true == 2
+count \[zct\] nv (second|last) ticks=0$ == 2
+expect \[zct\] cmds nva level2=false cc=no \.
+expect \[zct\] cmds nva level2=true cc=yes \.
+> summon minecraft:squid 293190.5 -60 31017.5 {Tags:["sq_squid"],NoAI:1b,PersistenceRequired:1b,Air:30000s}
+> summon minecraft:glow_squid 293193.5 -60 31017.5 {Tags:["sq_glow_squid"],NoAI:1b,PersistenceRequired:1b,Air:30000s}
+> summon minecraft:cod 293196.5 -60 31017.5 {Tags:["sq_cod"],NoAI:1b,PersistenceRequired:1b,Air:30000s}
+> zct size sq_squid squid
+> zct size sq_glow_squid glow_squid
+> zct size sq_cod cod
+> pbot remove nva
+> forceload remove 293184 31008 293199 31023
+sleep 20
+> execute if block 293190 -61 31017 minecraft:grass_block run say CMP97 STILL-LOADED
+> forceload add 293184 31008 293199 31023
+sleep 4
+> zct size sq_squid again_squid
+> zct size sq_glow_squid again_glow_squid
+count \[zct\] size (again_)?(glow_)?squid width=0\.60 height=0\.60 eye=0\.30 == 4
+expect \[zct\] size cod width=0\.50 height=0\.30\b
+> kill @e[tag=sq_squid]
+> kill @e[tag=sq_glow_squid]
+sleep 2
+> cdevtest items 293192 -60 31017 8
+expect verb=items items=\S*minecraft:ink_sac:
+expect verb=items items=\S*minecraft:glow_ink_sac:
+expect That position is not loaded
+reject \] CMP97 STILL-LOADED
+> kill @e[type=!player,x=293192,y=-60,z=31017,distance=..12]
+> forceload remove 293184 31008 293199 31023
+reject (\[zct\] (error|diff)|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|No player was found|no such bot|no such item)

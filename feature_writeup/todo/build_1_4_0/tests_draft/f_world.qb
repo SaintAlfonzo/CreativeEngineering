@@ -132,3 +132,55 @@ shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^
 shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/frostfire" '^minecraft:soul_lantern$' --box 1480 1280 1920 1720 --json s.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("s.json"))["total"]; ok=eval(sys.argv[1]); print(sys.argv[2], n, "OK" if ok else "BAD"); sys.exit(not ok)' "n>=20" "soul lanterns"
 shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/frostfire" '^minecraft:blue_ice$' --box 1480 1280 1920 1720 --json s.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("s.json"))["total"]; ok=eval(sys.argv[1]); print(sys.argv[2], n, "OK" if ok else "BAD"); sys.exit(not ok)' "n>=100" "blue ice"
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+@@section 3
+@@title 1.4.0 step 6 part 3c: rice and more sugar cane in rivers beside a jungle
+@@family server/worldgen/features
+@@feature crops
+@@phase worldgen
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false level-seed=8675309
+@@prep copy feature_writeup/todo/build_1_4_0/tests_draft/tweaks_probe.js kubejs/server_scripts/zz_tweaks_probe.js
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in jungle plains; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:checkerboard","scale":2,"biomes":["minecraft:river","minecraft:%s"]}}}' "$b" > "kubejs/data/zztest/dimension/jr_$b.json"; done
+@@jars creativedelight creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_3c_results.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops/BiomeNearby.java kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json
+
+## WG-45 | Rivers beside a jungle: rice in 1 of 6 chunks and sugar cane twice as often; rivers beside plains have neither change
+@group B, fresh world with zztest dimensions
+@commands two checkerboard dimensions of 64 block squares, river with jungle and river with plains; the placement rules of the three features run 6000 times each on river chunks; then Chunky radius 384 in both, rice and sugar cane counted in the middle of the river squares
+@pass per 1000 tries beside a jungle: rice 140 to 190 (expected 167, a little less at the edges), the extra sugar cane 68 to 98 (83), the usual river sugar cane 68 to 98; beside plains 0, 0 and 68 to 98. Generated: rice beside jungle, none beside plains
+@fails BiomeNearby (placement type creativedelight:biome_nearby), wild_crops.json (the modifier misses minecraft:river: the biome rule then passes nothing). "no placed feature": the jar is older than the data, which does not load. The bounds are four standard deviations wide or more. "no dimension": the prep line (batch fault)
+@from step6_3c_results.md test Jungle river; wild-crops #26 (owner, 2026-12-27)
+# /place feature takes the plant without its placement rules, so it cannot show this
+> chunky cancel
+> gamerule doMobSpawning false
+> zct tries zztest:jr_jungle 1700 1500 5 6000 creativedelight:wild/rice_jungle_river jungle_rice
+> zct tries zztest:jr_jungle 1700 1500 5 6000 creativedelight:wild/sugar_cane_jungle_river jungle_extra_cane
+> zct tries zztest:jr_jungle 1700 1500 5 6000 creativedelight:wild/sugar_cane_river jungle_cane
+> zct tries zztest:jr_plains 1700 1500 5 6000 creativedelight:wild/rice_jungle_river plains_rice
+> zct tries zztest:jr_plains 1700 1500 5 6000 creativedelight:wild/sugar_cane_jungle_river plains_extra_cane
+> zct tries zztest:jr_plains 1700 1500 5 6000 creativedelight:wild/sugar_cane_river plains_cane
+waitlog \[zct\] (tries plains_cane|error) 600
+expect \[zct\] tries jungle_rice .* per_1000=1([4-8]\d|90)$
+expect \[zct\] tries jungle_extra_cane .* per_1000=(6[89]|[78]\d|9[0-8])$
+count \[zct\] tries (jungle|plains)_cane .* per_1000=(6[89]|[78]\d|9[0-8])$ == 2
+count \[zct\] tries plains_(rice|extra_cane) .* passed=0 per_1000=0$ == 2
+> chunky world zztest:jr_jungle
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 384
+> chunky start
+waitlog Task finished for zztest:jr_jungle 3600
+> chunky world zztest:jr_plains
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 384
+> chunky start
+waitlog Task finished for zztest:jr_plains 3600
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/feature_writeup/todo/build_1_4_0/tests_draft/river_check.py" 1316 1116 2084 1884
+look the two river_check lines: sugar cane beside jungle in about twice as many chunks as beside plains (few chunks have water beside grass, so a rough number)
+reject (\[zct\] error|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

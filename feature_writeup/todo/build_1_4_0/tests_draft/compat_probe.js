@@ -177,7 +177,7 @@
 				var p = player(server, a[1])
 				if (a[2] != '-') p.containerMenu.setCarried(stack(a[2]))
 				if (a[3] != '-') a[3].split(',').forEach((t, k) => p.containerMenu.getSlot(k + 1).set(stack(t)))
-				out('hold ' + a[1] + ' menu=' + p.containerMenu.getClass().getSimpleName() + ' ' + census(p).filter(x => x[0] == 'cursor' || x[0] == 'grid').map(x => x[0] + ':' + x[1] + '*' + x[2]).join(' '))
+				out('hold ' + a[1] + ' menu=' + String(p.containerMenu).split('@')[0].split('.').pop() + ' ' + census(p).filter(x => x[0] == 'cursor' || x[0] == 'grid').map(x => x[0] + ':' + x[1] + '*' + x[2]).join(' '))
 				return
 			}
 			case 'full': {

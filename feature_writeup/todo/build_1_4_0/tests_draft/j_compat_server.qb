@@ -460,8 +460,8 @@ reject (\[zcp\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|
 ## PETS-20 | Command Drum: wander only for the pet that slept, stay and follow for both; it ends a wolf's guard, a goose's too
 @group A
 @commands two wolves in follow, one that slept in a bed, a third on guard, and a goose on guard; the drum struck three times (wander, stay, follow)
-@pass after wander: slept 0, the other still 2, the guard over; after stay 1 and 1; after follow 2 and 2. LOOK: the goose line after follow
-@fails DiDrumCommandMixin, GuardRules.drum. The goose is expected to FAIL to follow as built (read, not run): DI gives commands only to IComandableMob, so PetGuard.drum never sees a goose and its guard goes on; tell the runner, the design says any drum command ends a guard
+@pass after wander: slept 0, the other still 2, the guard over; after stay 1 and 1; after follow 2 and 2; the goose, on guard before the first and again before the third, is off guard after both
+@fails DiDrumCommandMixin, GuardRules.drum. Only the goose stays on guard: a jar older than step 6 part 3c, or creativecompat$endGuard (the glow that every pet in reach gets)
 @from step6_3b_results.md test Drum; B118
 pace 0.4
 > gamerule doMobSpawning false
@@ -497,6 +497,7 @@ sleep 1
 > zcp pet p20s slept0
 > zcp pet p20n never0
 > zcp pet p20g guard0
+> zcp pet p20d goose1
 expect \[zcp\] pet slept0 minecraft:wolf command=0 sits=0 guard=false
 expect \[zcp\] pet never0 minecraft:wolf command=2\b
 expect \[zcp\] pet guard0 minecraft:wolf command=0 sits=0 guard=false
@@ -508,15 +509,16 @@ expect \[zcp\] pet slept1 minecraft:wolf command=1 sits=1
 expect \[zcp\] pet never1 minecraft:wolf command=1 sits=1
 > pbot interact ptb @e[tag=p20d,limit=1]
 sleep 1
-> zcp pet p20d goose1
+> zcp pet p20d goose2
 > pbot use ptb 292072 -60 31034
 sleep 1
 > zcp pet p20s slept2
 > zcp pet p20n never2
-> zcp pet p20d goose2
+> zcp pet p20d goose3
 expect \[zcp\] pet slept2 minecraft:wolf command=2 sits=0
 expect \[zcp\] pet never2 minecraft:wolf command=2 sits=0
-look goose2 says guard=false (the drum ends every guard); guard=true is the gap named above
+count \[zcp\] pet goose[02] untitledduckmod:goose .*guard=true == 2
+count \[zcp\] pet goose[13] untitledduckmod:goose .*guard=false == 2
 > kill @e[type=!player,x=292064,y=-64,z=31008,dx=96,dy=40,dz=64]
 > pbot remove ptb
 reject (\[zcp\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|That position is not loaded|No player was found|No entity was found|no such bot|no such item)
@@ -834,7 +836,7 @@ reject (\[zcp\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|
 @group A
 @commands two waystones, two sharestones, a portstone and a warp plate placed by a bot; the share of each block broken per tick with a bare hand, an iron, a diamond and a netherite pickaxe; the waystone and a sharestone then mined with diamond
 @pass hand and iron: 0 or less for the four waystones and sharestones, above 0 for the other two; diamond and netherite: above 0 for all; the mined ones are gone and lie on the ground as items
-@fails `block_wants_tool=false`: expected as built (read, not run). Waystones 11.4.2 sets no tool requirement on its blocks (ModBlocks.defaultProperties), so Player.hasCorrectToolForDrops is true for a bare hand and WaystoneBreaking.onBreakSpeed never cancels; the tag alone does nothing. The block needs setRequiresTool(true) or the check the tag itself (ItemStack.isCorrectToolForDrops)
+@fails a jar older than step 6 part 3c (WaystoneBreaking then asked Player.hasCorrectToolForDrops, true for every tool as these blocks ask for none): hand and iron above 0. The held stack is asked now (ItemStack.isCorrectToolForDrops); diamond at 0 = a block is missing in the tags mineable/pickaxe or needs_diamond_tool. `drops=true block_wants_tool=false` in the lines is right: that is the mod's own state
 @from step6_3b_results.md tests Waystone, wrong tool and right tool; A13
 pace 0.3
 > forceload add 292192 31008 292239 31039
@@ -919,7 +921,7 @@ reject (\[zcp\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|
 @family server/load/gameplay
 @commands the world's two FTB files; which commands a player and an operator may use; sethome, home; a claim and a force load through FTB Chunks' own calls
 @pass both files hold the pack's values; the first seven commands yes, the others no at both levels; home brings the bot back; claim=true load=false limit=0 claims=500
-@fails values missing: `defaultconfigs/` was not copied (rig) or an old world. `leaderboard=yes` alone: expected as built (read, not run). FTB Essentials 1902.3.5 registers /leaderboard without asking its setting (MiscCommands.register), so the default file cannot switch it off
+@fails values missing: `defaultconfigs/` was not copied (rig) or an old world. `leaderboard=yes` alone: a jar older than step 6 part 3c, or FtbLeaderboardMixin (ordinal 3 of MiscCommands.register) after an update of FTB Essentials
 @odds the command names of rec and nick are recording, streaming and nickname
 @from step6_3b_results.md tests FTB commands, Force loading; B32
 pace 0.4
