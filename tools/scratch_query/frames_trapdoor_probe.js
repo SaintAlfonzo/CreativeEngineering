@@ -27,7 +27,6 @@
 	const $FtBlocks = Java.loadClass('net.minecraft.world.level.block.Blocks')
 	const $FtTrap = Java.loadClass('net.minecraft.world.level.block.TrapDoorBlock')
 	const $FtEntity = Java.loadClass('net.minecraft.world.level.block.EntityBlock')
-	const $FtTags = Java.loadClass('net.minecraft.tags.BlockTags')
 	const PANEL = 'create:copycat_panel', Y = -60
 
 	let todo = [], level = null, X = 0, Z = 0, p = null, sum = { yes: 0, no: 0, bad: 0, data: 0 }
@@ -65,7 +64,7 @@
 		let be = level.getBlockEntity(q), m = be == null ? null : /Material: ?\{[^{}]*?Name: ?"([^"]+)"|Name: ?"([^"]+)"/.exec(String(be.saveWithoutMetadata())), inside = m == null ? '-' : m[1] || m[2]
 		let took = p.getMainHandItem().isEmpty()
 		p.gameMode.destroyBlock(q)
-		let got = items()[id] || 0
+		let got = (items()[id] || 0) + (id == 'framedblocks:framed_trapdoor' ? items()['copycats:copycat_trapdoor'] || 0 : 0)   // a loose old one changes over at once
 		// a refused one may stand beside the panel instead
 		for (let x = -2; x <= 2; x++) for (let y = 0; y <= 3; y++) for (let z = -2; z <= 2; z++) if (idOf(at(x, y, z)) == id) got++
 		return { inside: inside, ok: inside != 'create:copycat_base' && inside != '-', took: took, back: got, res: res }
@@ -110,7 +109,7 @@
 			sum = { yes: 0, no: 0, bad: 0, data: 0 }
 			todo = arr($FtReg.ITEMS.getValues()).filter(i => {
 				let b = $FtBlock.byItem(i)
-				return b != $FtBlocks.AIR && (b instanceof $FtTrap || b.defaultBlockState().is($FtTags.TRAPDOORS) || /trapdoor/.test(String($FtReg.ITEMS.getKey(i))))
+				return b instanceof $FtTrap || b != $FtBlocks.AIR && /trapdoor/.test(String($FtReg.ITEMS.getKey(i)))
 			})
 			say('start items=' + todo.length)
 			return 1

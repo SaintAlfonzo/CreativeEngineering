@@ -7,6 +7,7 @@ import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlockEntity;
 import com.copycatsplus.copycats.foundation.copycat.multistate.IMultiStateCopycatBlockEntity;
 import com.simibubi.create.AllItems;
+import com.simibubi.create.content.decoration.copycat.CopycatBlock;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -25,6 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.Tags;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -47,6 +49,13 @@ public final class ToolClicks {
 	public static void register() {
 		MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGH, ToolClicks::rightClick);
 		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, ToolClicks::leftClick);
+		MinecraftForge.EVENT_BUS.addListener(ToolClicks::harvest);
+	}
+
+	/** Every framed block drops whatever breaks it (plan CF55); this also gives the look-at tooltip its check mark and a hand the usual speed. */
+	private static void harvest(PlayerEvent.HarvestCheck event) {
+		Block block = event.getTargetBlock().getBlock();
+		if (block instanceof ICopycatBlock || block instanceof CopycatBlock || block instanceof IFramedBlock) event.setCanHarvest(true);
 	}
 
 	private static void rightClick(PlayerInteractEvent.RightClickBlock event) {

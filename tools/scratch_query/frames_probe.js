@@ -577,7 +577,7 @@
 		begin('life')
 		shown().slice(from, to).forEach((r, i) => step(() => {
 			let at = pos(X + 5 * (i % 20), Y, Z + 6 * Math.floor(i / 20)), p = fake(level, 'FrtLife'), why = [], notes = [], ids = r.all
-			let most = r.kind == 'double' || /slab|board|byte|half_layer|cog/.test(r.id) ? 2 : 1
+			let most = r.kind == 'double' || /slab|board|byte|half_layer/.test(r.id) ? 2 : 1   // a cogwheel's second part takes the same block for free
 			room(level, at)
 			drops(level, at, 4)
 			if (!put(p, level, at, r.id, 2) || ids.indexOf(at_(level, at).id) < 0) {
@@ -586,6 +586,7 @@
 				return
 			}
 			if (p.getMainHandItem().getCount() != 1) why.push('placing took ' + (2 - p.getMainHandItem().getCount()))
+			if (/pipe/.test(r.id)) level.getBlockEntity(at).tick()   // Create sets a pipe up in its first tick; no player clicks before it
 			hold(p, null)
 			if (r.id in BOARDS) {
 				let st = at_(level, at).p, n = DIRS.filter(d => st[d] == 'true').length
@@ -1046,6 +1047,10 @@
 			wait(4)
 			step(() => {
 				let d = plus(drops(level, at, 8), held(p)), left = c.k[2].filter((part, i) => at_(level, at.above(i)).id == c.k[0]).length, ok = c.ready && thrown == '' && left == 0 && d[c.k[0]] == 1
+				if (c.how == 'floor' && c.k[1] == null) {   // Dramatic Doors' short doors need no floor
+					verdict('broken', name, c.ready && left == 1 && show(d) == show({}), 'stays, left=' + left + ' drops=' + show(d) + thrown)
+					return
+				}
 				c.want.forEach(n => { if (d[n] != 1) ok = false })
 				if (INNER.some(n => n != null && c.want.indexOf(n[0]) < 0 && d[n[0]])) ok = false
 				verdict('broken', name, ok, 'ready=' + c.ready + ' left=' + left + ' drops=' + show(d) + thrown)
