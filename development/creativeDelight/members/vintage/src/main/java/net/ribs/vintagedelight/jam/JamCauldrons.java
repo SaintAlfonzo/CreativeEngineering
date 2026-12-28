@@ -29,9 +29,10 @@ import net.ribs.vintagedelight.item.ModItems;
 /**
  * Cauldron jam for the pack's jams, Fruits Delight's chain: a water cauldron with a lemon slice is lemonade; heated,
  * each fruit makes it a fruit cauldron (12 levels, one per fruit, 4 per jam jar put back in); full and heated, sugar
- * makes it a jam cauldron (3 jars); heated, a slime ball makes that jello. An empty mason jar takes one jar of jam, a
+ * makes it a jam cauldron (3 jars); heated, refined gelatin makes that jello (a slime ball without Hostile Delight). An empty mason jar takes one jar of jam, a
  * bowl one bowl of jello. A jar of jam in a full water cauldron gives a fruit cauldron at 4. Fruits Delight's own jam
- * cauldrons are emptied with an empty mason jar too (was a glass bottle; jams are mason jars, dishes/jams #1).
+ * cauldrons are emptied with an empty mason jar too (was a glass bottle; jams are mason jars, dishes/jams #1), and take
+ * the same gelatin.
  */
 public final class JamCauldrons {
     private JamCauldrons() {}
@@ -98,6 +99,8 @@ public final class JamCauldrons {
         Item jar = ModItems.EMPTY_MASON_JAR.get();
         Block lemonBlock = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("fruitsdelight", "lemonade_cauldron"));
         Item water = item("fruitsdelight:dummy_cauldron");
+        Item refined = item("hostiledelight:refinedgelatin");
+        Item gelatin = refined == null ? Items.SLIME_BALL : refined;
         if (!(lemonBlock instanceof FDCauldronBlock lemon) || water == null) return;
 
         for (PackJams.Line l : PackJams.LINES.values()) {
@@ -123,7 +126,7 @@ public final class JamCauldrons {
                 s -> s.getValue(FRUIT_LEVEL) == MAX ? null : s.setValue(FRUIT_LEVEL, Math.min(MAX, s.getValue(FRUIT_LEVEL) + 4))));
             CauldronRecipe.create(fruit, Items.SUGAR, 1, FDCauldronInteraction.withHeat(
                 s -> s.getValue(FRUIT_LEVEL) == MAX ? jamC.defaultBlockState() : null), jamC.asItem());
-            CauldronRecipe.create(jamC, Items.SLIME_BALL, 1, FDCauldronInteraction.withHeat(
+            CauldronRecipe.create(jamC, gelatin, 1, FDCauldronInteraction.withHeat(
                 s -> jelloC.defaultBlockState().setValue(JAM_LEVEL, s.getValue(JAM_LEVEL))), jelloC.asItem());
             CauldronRecipe.create(jamC.getInteractions(), jamC.asItem(), jar, 3, FDCauldronInteraction.of(
                 s -> s.getValue(JAM_LEVEL) == 1 ? Blocks.CAULDRON.defaultBlockState() : s.setValue(JAM_LEVEL, s.getValue(JAM_LEVEL) - 1),
@@ -133,7 +136,8 @@ public final class JamCauldrons {
                 new ItemStack(jello), SoundEvents.BOTTLE_FILL), Items.CAULDRON);
         }
 
-        // Fruits Delight's jam cauldrons: the glass bottle that took a jam is the empty mason jar now (map and JEI list)
+        // Fruits Delight's jam cauldrons: the glass bottle that took a jam is the empty mason jar now, the slime ball that
+        // made the jello is gelatin (map and JEI list)
         List<Item> fdJam = new ArrayList<>();
         for (Block b : ForgeRegistries.BLOCKS.getValues()) {
             ResourceLocation id = ForgeRegistries.BLOCKS.getKey(b);
@@ -144,8 +148,13 @@ public final class JamCauldrons {
                 c.getInteractions().put(jar, take);
                 fdJam.add(c.asItem());
             }
+            CauldronInteraction set = gelatin == Items.SLIME_BALL ? null : c.getInteractions().remove(Items.SLIME_BALL);
+            if (set != null) c.getInteractions().put(gelatin, set);
         }
-        CauldronRecipe.LIST.replaceAll(r -> r.item() == Items.GLASS_BOTTLE && fdJam.contains(r.block())
-            ? new CauldronRecipe(r.block(), jar, r.count(), r.outBlock(), r.outItem(), r.requiresHeat()) : r);
+        CauldronRecipe.LIST.replaceAll(r -> {
+            if (!fdJam.contains(r.block())) return r;
+            Item with = r.item() == Items.GLASS_BOTTLE ? jar : r.item() == Items.SLIME_BALL ? gelatin : r.item();
+            return with == r.item() ? r : new CauldronRecipe(r.block(), with, r.count(), r.outBlock(), r.outItem(), r.requiresHeat());
+        });
     }
 }

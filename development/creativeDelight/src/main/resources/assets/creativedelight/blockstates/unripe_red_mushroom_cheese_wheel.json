@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "creativedelight:block/cheese/unripe_red_mushroom_cheese_wheel"
+    },
+    "age=1": {
+      "model": "creativedelight:block/cheese/semiripe_red_mushroom_cheese_wheel"
+    }
+  }
+}

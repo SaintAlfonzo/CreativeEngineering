@@ -140,6 +140,7 @@ public class CreativeDelight {
 		com.SaintAlfonzo.creativedelight.loot.BiomeTagCondition.register(modBus);
 		// Powdered sugar block + bucket (food/PowderedSugarRegistry). Item and recipes are KubeJS.
 		com.SaintAlfonzo.creativedelight.food.PowderedSugarRegistry.register(modBus);
+		com.SaintAlfonzo.creativedelight.food.cheese.CheeseRegistry.register(modBus);
 		// Display Delight placed blocks for foods it has none for (compat/DisplayDelightDishes).
 		com.SaintAlfonzo.creativedelight.compat.DisplayDelightDishes.register(modBus);
 		// The oven's leftover slots show on WTHIT through Common's RemainderView (compat/WthitRemainderBuffer).
@@ -189,6 +190,8 @@ public class CreativeDelight {
 		// Crouch-click picks up a placed dish, a full feast or cake, a placed pile (placeable-food #7, placeable_food.md 3.4).
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.PlacedFoodPickup.class);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.SliceReassembly.class);
+		// A cow holds 1500 mB of milk and fills again (dairy-fats-and-batter #6).
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.farm.CowMilk.class);
 		// "Can be eaten when full" on every always-edible food (food-tuning #62).
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.AlwaysEdibleTooltip.class);
 		// Pack flavors (kubejs_startup/creativedelight/flavors.js): the craft, the bonus and the tooltip lines.

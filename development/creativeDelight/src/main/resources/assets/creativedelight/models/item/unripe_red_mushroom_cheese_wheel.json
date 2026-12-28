@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "creativedelight:item/unripe_red_mushroom_cheese_wheel"
+  }
+}

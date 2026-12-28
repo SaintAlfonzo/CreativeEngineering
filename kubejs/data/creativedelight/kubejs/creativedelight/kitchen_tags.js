@@ -38,6 +38,7 @@
 		t.add(e, b.t_cookware_pickup, [b.cooking_pot, b.skillet])
 		if (global.CD.on('miners_delight')) t.add(e, b.t_cookware_pickup, b.copper_pot)
 		if (Platform.isLoaded('farmersrespite')) t.add(e, b.t_cookware_pickup, b.kettle)
+		if (global.CD.on('vintagedelight')) t.add(e, b.t_cookware_pickup, global.item.fermenting_jar)   // the pickling jar (jars #16)
 
 		for (var mat in doughStorage) t.storageBlock(e, mat, doughStorage[mat], { tool: 'shovel' })
 	})

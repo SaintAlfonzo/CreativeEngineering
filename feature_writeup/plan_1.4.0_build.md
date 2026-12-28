@@ -189,6 +189,9 @@ wins; audit defaults no ruling names stand as written there.
   attack only sleepless players uses the same count. Config `[phantoms] sleeplessNights = 5` takes the place of `insomniaMultiplier`.
 - A21 (B51): cooked fish takes Grilled and salt but no other flavor. The Grill uses the smoker's time and burns food at twice that. The
   sugar and ghost pepper pair stays defined but no food can reach it.
+- A22 (step 4b): a heavy Stomping Basin landing starts at 11 armor points and presses 34 % more. A placed Grapevine Pot stays and works until it
+  is broken; its item becomes a Stomping Basin. A cow counts a wooden bucket and a Deployer too; mooshrooms count, goats do not. A jar clicked on a
+  block of jars joins it. Banana Bread is baked in the oven only. The other defaults are in step4b_results.md section 3.
 - A7: stacks of the removed dragon egg shell knife swap to the netherite knife (the new smithing base).
 
 ## Investigation results
@@ -249,10 +252,10 @@ ruled above join the step of the jar they touch.
 | 1 | Wave 1 of the food plan (R3): review the uncommitted diff, finish, check, commit | agent | 2026-12-27, installed | not run | none |
 | 2 | Food plan R4 wave 2 (scripts) and audit F BUILD 1; rulings that need no jar: B6 to B11 worldgen data, B13, B14, B72, B74, B84, B85 (tag), the recipe and tag work of B93 to B96 | agent | 2a done and installed 2026-12-27; 2b (food recipes) done 2026-12-27; 2c (assembly order, wild crops, skewers, enzymes, woods, kit) done 2026-12-27 | not run | step 1 |
 | 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java), B63 dyeing, B66, B67 (tip code), B68, B85 (trim drawing), B87 to B89 (damage tags), B92, dictionary keys of B93, B97 (dimension gate) | agent | done and installed 2026-12-27: 3a (gameplay), 3b (tips), 3c (woods), 3d (B117) | not run | step 1 |
-| 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38, B41, B44, B48, B50 to B57, B59, B62, B70, B71, B93 (kitchen blocks), B97 (its tips), B103, B105 (oven names and tooltips) | agent | 4a done (B16, B51, B52, B103, B105, B108); 4b the rest and B83; 4c food values | not run | step 3 |
+| 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38, B41, B44, B48, B50 to B57, B59, B62, B70, B71, B93 (kitchen blocks), B97 (its tips), B103, B105 (oven names and tooltips) | agent | 4a done (B16, B51, B52, B103, B105, B108); 4b done (the rest, B83, B118); 4c food values | not run | step 3 |
 | 5 | Raspberry Pie (R4 wave 6), B30 | agent | no | not run | step 3 |
 | 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust), B59 to B62, B87 to B91 (Equipment, with B74), B97 (Compat tips), B98 to B101, B104 to B109, B114 to B116, waystone tag with its code (A13) | agent | no | not run | step 3 |
-| 6b | **Own session, high priority.** Creative Frames (B102, A14, A15; not B110 to B112): built from [plan_creative_frames.md](plan_creative_frames.md) by its own session with the prompt in that plan. Code slot: after step 6 is committed and installed, before steps 7 (JEI order, dump), 9 and 10. **When the slot is free, send that session "go"** (`ListAgents`, `SendMessage`): it waits for the message and does not poll | Creative Frames session | no | not run | ready; owner, 2026-12-28, relayed by the Creative Frames session; rows `decor-and-framed-blocks #16`, `#17`; open items in [plan_creative_frames_decisions.md](plan_creative_frames_decisions.md) |
+| 6b | **Own session, high priority.** Creative Frames (B102, A14, A15; not B110 to B112): built from [plan_creative_frames.md](plan_creative_frames.md) by its own session with the prompt in that plan. Code slot: after step 6 is committed and installed, before steps 7 (JEI order, dump), 9 and 10. **When the slot is free, send that session "go"** (`ListAgents`: "Creative Frames build plan 1.4.0"; `SendMessage`): it waits for the message and does not poll | Creative Frames session | no | not run | ready; owner, 2026-12-28, relayed by the Creative Frames session; rows `decor-and-framed-blocks #16`, `#17`; open items in [plan_creative_frames_decisions.md](plan_creative_frames_decisions.md) |
 | 7 | Food families, one dump, can types (R4 wave 8, the two cans of B96); then JEI order fill, [plan_jei_order.md](plan_jei_order.md) steps 3 to 6 (B69) | agent | no | not run | steps 2, 4, 5 |
 | 8 | Lists from the build for the owner: B13 leaf list, B24 changes, B38 keg table, B39 renames; audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
 | 9 | Server runs, then client runs, fix and retest until none fails, the behavior of every accepted tip (B97) included; perf last and alone | agent | no | not run | steps 2 to 7 |
@@ -344,6 +347,8 @@ installed, disk cleared, and whether a changelog bullet was added.
 - 2026-12-27: step 3c built: 469 wood ids cut, all become oak ([results](todo/build_1_4_0/step3c_results.md)). Do not open a world with
   smoked chests or drawers that matters before the before/after test has passed.
 - 2026-12-27: step 3d built: phantoms after 5 sleepless nights (B117), in place of the 2 hour limit.
+- 2026-12-28: step 4b built: Hostile Delight, removed foods, cheeses, pies, oven smoking, mixed jars, cow milk, Stomping Basin, kitchen blocks
+  in the modded woods, lunchbox "Next:" on servers; numbers, defaults and test lines: [step4b_results.md](todo/build_1_4_0/step4b_results.md).
 - 2026-12-28: step 4a built: flavor limits, Grill any meat, mini fruits, End crops, structure farms, lunchbox order, oven names; numbers and
   test lines: [step4a_results.md](todo/build_1_4_0/step4a_results.md). Release check: Fancy Crops, the source of the owner's stem picks, has no license file.
 - Step 9 note (owner, 2026-12-28): no Steady test runs before the rest of Steady is built in step 6 (`food-tuning #68`).

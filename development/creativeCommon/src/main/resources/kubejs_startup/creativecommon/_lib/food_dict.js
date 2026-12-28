@@ -922,7 +922,6 @@ global.food = {}
 	f.sandwich_roll_turtleeggsandwich              = i.turtleeggsandwich;
 	f.sandwich_square_bacon                        = i.bacon_sandwich;
 	f.sandwich_square_bunfungus                    = i.bunfungus_sandwich;
-	f.sandwich_square_chunkwich                    = i.chunkwich;
 	f.sandwich_square_egg_with_bacon               = i.egg_with_bacon_sandwich;
 	f.sandwich_square_ham_and_cheese               = i.ham_and_cheese_sandwich;
 	f.sandwich_square_tomato                       = i.tomato_sandwich;

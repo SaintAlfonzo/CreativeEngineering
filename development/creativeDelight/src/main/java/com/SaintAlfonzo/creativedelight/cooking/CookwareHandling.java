@@ -40,7 +40,7 @@ import net.minecraftforge.items.IItemHandlerModifiable;
 
 /**
  * Cookware handling (TODO cooking/kitchen #27, QoL-7 {@code cookwarePickup}): for the blocks in
- * {@code #creativedelight:cookware_pickup} (cooking pot, copper pot, kettle, skillet).
+ * {@code #creativedelight:cookware_pickup} (cooking pot, copper pot, kettle, skillet, pickling jar).
  * <ul>
  * <li>Sneak right-click with an empty main hand picks the block up: every slot of its inventory (ingredients, meal,
  * containers, output) goes into the player's inventory (overflow drops at the player), and the hand gets the station

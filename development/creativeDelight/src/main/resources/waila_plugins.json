@@ -31,5 +31,21 @@
       "client": "com.SaintAlfonzo.creativedelight.compat.wthit.WthitShippingBin"
     },
     "side": "client"
+  },
+  "creativedelight:cow_milk": {
+    "entrypoints": {
+      "common": "com.SaintAlfonzo.creativedelight.compat.wthit.WthitCowMilk",
+      "client": "com.SaintAlfonzo.creativedelight.compat.wthit.WthitCowMilk"
+    },
+    "side": "*"
+  },
+  "creativedelight:mixed_mason_jars": {
+    "entrypoints": {
+      "client": "com.SaintAlfonzo.creativedelight.compat.wthit.WthitMixedJars"
+    },
+    "side": "client",
+    "required": [
+      "vintagedelight"
+    ]
   }
 }

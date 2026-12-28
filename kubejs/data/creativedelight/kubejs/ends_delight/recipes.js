@@ -28,10 +28,12 @@ ServerEvents.recipes(e => {
 		}
 
 		//######################### Gear #########################
-		// Dragon Tooth Knife: smithed from the Dragon Egg Shell Knife and a Dragon Tooth (End's 2.6.1; 1.19.2 smithing has
-		// no template), replacing 2.1's shapeless craft. Future: the End gear recipes and their CEConfig values (gear #12).
+		// Dragon Tooth Knife: smithed from a Netherite Knife and a Dragon Tooth, replacing End's shapeless craft. The Dragon
+		// Egg Shell Knife, its base before, is out of the pack and becomes a Netherite Knife (gear/tuning #17, #22;
+		// swaps/merges_ends_delight_knife.json). Its values: Creative Equipment func/tune_tools.js.
+		R.remove({ id: 'ends_delight:dragon_egg_shell_knife' }, e)
 		R.remove({ id: 'ends_delight:dragon_tooth_knife' }, e)
-		R.smithing(i.dragon_tooth_knife, i.dragon_egg_shell_knife, i.dragon_tooth, e, 'dragon_tooth_knife')
+		R.smithing(i.dragon_tooth_knife, i.netherite_knife, i.dragon_tooth, e, 'dragon_tooth_knife')
 
 		//######################### Ingredients #########################
 		// Fungus options (mod-additions #15): the crimson fungus inputs take any cookable fungus (crimson, warped, Fungi

@@ -22,11 +22,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.ribs.vintagedelight.block.custom.MasonJarBlock;
+import net.ribs.vintagedelight.block.custom.MixedMasonJarBlock;
 import vectorwing.farmersdelight.common.utility.TextUtils;
 
 /**
  * One item per jar (KOTS 0.3.1's merge of upstream's per-jar item classes and the separate mason_jar item). A jar is
- * placeable, 1 to 4 per block: clicking a block of the same jar adds one, sneaking places a new block. A filled jar is
+ * placeable, 1 to 4 per block: clicking a block of jars adds one (of another kind: {@link MixedMasonJarBlock}), sneaking places a new block. A filled jar is
  * also a pot meal: a plain click eats it and leaves the empty jar (its crafting remainder), like FD's ConsumableItem.
  */
 public class MasonJarItem extends BlockItem {
@@ -49,6 +50,10 @@ public class MasonJarItem extends BlockItem {
                     stack.shrink(1);
                 }
             }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+        if (player != null && !player.isShiftKeyDown() && MixedMasonJarBlock.hasRoom(state)) {
+            if (!level.isClientSide) MixedMasonJarBlock.add(level, pos, state, player, stack);
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         if (player != null && !player.isShiftKeyDown() && this.isEdible()) {

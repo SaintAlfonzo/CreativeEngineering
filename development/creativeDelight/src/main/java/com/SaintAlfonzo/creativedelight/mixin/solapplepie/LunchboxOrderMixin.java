@@ -3,6 +3,7 @@ package com.SaintAlfonzo.creativedelight.mixin.solapplepie;
 
 import com.SaintAlfonzo.creativedelight.lunchbox.LunchboxOrder;
 import com.tarinoita.solsweetpotato.item.foodcontainer.FoodContainerItem;
+import com.tarinoita.solsweetpotato.tracking.FoodList;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -21,11 +22,13 @@ public abstract class LunchboxOrderMixin {
 	@Redirect(method = "m_5922_", at = @At(value = "INVOKE", target = "Lcom/tarinoita/solsweetpotato/item/foodcontainer/FoodContainerItem;getBestFoodSlot(Lnet/minecraftforge/items/ItemStackHandler;Lnet/minecraft/world/entity/player/Player;)I"),
 			remap = false, require = 1)
 	private int creativedelight$slot(ItemStackHandler food, Player player, ItemStack box, Level level, LivingEntity eater) {
-		return LunchboxOrder.eatFrom(box, food, player);
+		FoodList eaten = FoodList.get(player);
+		return LunchboxOrder.eatFrom(box, food, stack -> eaten.simulateFoodAdd(stack.getItem()));
 	}
 
 	@Inject(method = "m_5922_", at = @At("RETURN"), remap = false, require = 1)
 	private void creativedelight$afterMeal(ItemStack box, Level level, LivingEntity eater, CallbackInfoReturnable<ItemStack> cir) {
-		LunchboxOrder.afterMeal(box, FoodContainerItem.getInventory(box));
+		if (!(eater instanceof Player)) return;
+		LunchboxOrder.afterMeal(box, FoodContainerItem.getInventory(box), level.isClientSide, level.getRandom());
 	}
 }

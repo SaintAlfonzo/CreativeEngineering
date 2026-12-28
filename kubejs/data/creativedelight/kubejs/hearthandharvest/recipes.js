@@ -55,6 +55,7 @@ ServerEvents.recipes(e => {
 		F.cookieBake(i.nut_mash_jar, i.peanut_butter_cookie)
 		F.pieBake(i.t_fruits_raspberries, i.raspberry_pie)
 		R.ceBaking([i.pie_crust, grape, grape, grape, F.SWEET, F.SWEET], i.grape_pie, e, 'grape_pie', F.ware.pie)
+		F.pieAssemble([grape, grape, grape, F.SWEET, F.SWEET], i.grape_pie)
 		F.pieBake(i.peanut, i.peanut_butter_pie)
 		F.pieSlice(i.raspberry_pie, i.raspberry_pie_slice)
 		F.pieSlice(i.grape_pie, i.grape_pie_slice)

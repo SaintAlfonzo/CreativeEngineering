@@ -1927,18 +1927,24 @@ global.NCH = {
 	// Keg pouring (bottling by hand at the keg): 250 mB of fluid -> output, in the output's own container (its craft
 	// remainder: tankard, glass bottle).
 	//   R.bncPouring(i.bellini_cocktail, f.bellini_cocktail, e, 'bellini_cocktail')
-	bncPouring(output, fluid, e, idOverride, mb) {
+	// container: what takes the fluid out in place of a glass bottle (a cheese: honeycomb); it is then never poured back.
+	bncPouring(output, fluid, e, idOverride, mb, container) {
 		if (!global.has('brewinandchewin')) return global.NCH._skip('brewinandchewin')
 		if (!e) throw new Error('bncPouring called without event object!')
 		var idSuffix = idOverride != null ? idOverride : global.NCH.toId(output, fluid, "pouring")
 		var ctx = 'bncPouring ' + idSuffix
 		var from = global.NCH._fluidJson(fluid, { allowTag: false, context: ctx + ' fluid' })
-		e.custom({
+		var json = {
 			type: 'brewinandchewin:keg_pouring',
 			fluid: { amount: mb || 250, id: from.fluid },
 			output: global.NCH._itemJson(output, { allowTag: false, context: ctx + ' output' }),
 			unit: 'millibuckets'
-		}).id(`${global.NCH.ns()}:pouring/${idSuffix}`)
+		}
+		if (container) {
+			json.container = global.NCH._itemJson(container, { allowTag: false, context: ctx + ' container' })
+			json.can_fill = false
+		}
+		e.custom(json).id(`${global.NCH.ns()}:pouring/${idSuffix}`)
 	},
 
 	// Vinery's Fermentation Barrel. inputs: 1-3 slots (an entry is one slot; give a repeated fruit once per slot).

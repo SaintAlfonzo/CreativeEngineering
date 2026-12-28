@@ -95,8 +95,6 @@ global.drinkValues = [
 		'prickly_pear_juice', 'nautilus_juice',
 		// tea
 		'ender_nectar', 'hawberry_tea', 'lychee_cherry_tea', 'mango_tea', 'mangosteen_tea', 'peach_tea', 'seacucumbertea',
-		// Hostile Delight's sodas
-		'blazingale', 'dragontonic', 'ghastbrew', 'marinecocktale', 'hostiledelight_soda', 'sunsetade',
 	] },
 ]
 global.drinkValues.forEach(row => {

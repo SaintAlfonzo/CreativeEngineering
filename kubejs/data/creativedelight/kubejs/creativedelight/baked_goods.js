@@ -14,13 +14,10 @@ ServerEvents.recipes(e => {
 	global.CD.recipes(() => {
 
 		//######################### Breads, buns, scones, eclair #########################
-		var BREADS = ['minecraft:bread', 'quark:tweaks/crafting/utility/bent/bread', 'hostiledelight:gbread', // G5 begin (recipe ids, a filter for R.replaceInput)
-			'neapolitan:banana/banana_bread']   // adzuki bun, strawberry scones, strange eclair: oven (neapolitan, endersdelight recipes.js)
+		var BREADS = ['minecraft:bread', 'quark:tweaks/crafting/utility/bent/bread', 'hostiledelight:gbread'] // G5 begin (recipe ids, a filter for R.replaceInput)
+		// adzuki bun, strawberry scones, strange eclair: oven (neapolitan, endersdelight recipes.js); banana bread: oven (baking.js)
 		// G5 end
 		R.replaceInput(BREADS.map(id => ({ id: id })), i.wheat, i.flour, e)
-		// Banana bread: flour or any dough in one recipe (merges/dishes #15, breads-and-dough #2); Create Central Kitchen's dough one goes
-		R.remove({ id: 'create_central_kitchen:crafting/banana_bread_from_dough' }, e)
-		R.replaceInput({ id: 'neapolitan:banana/banana_bread' }, i.flour, [i.flour, i.any_dough], e)
 
 		//######################### Doughs and batter ######################### Sweet potato dough (tag form) and
 		// Rustic's batter: pot, and Slice & Dice's mixer copy of it. The pack's own egg solution batter is written the

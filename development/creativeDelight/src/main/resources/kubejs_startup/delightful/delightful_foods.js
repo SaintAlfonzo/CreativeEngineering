@@ -16,7 +16,6 @@ global.delightfulFoodValues = {
 	rock_candy: [4, 0.5],
 	honey_glazed_walnut: [6, 1.0],
 	nut_butter_bottle: [6, 0.6],
-	chunkwich: [11, 0.4],
 	green_tea_leaf: [1, 0.1],
 	chopped_clover: [1, 0.35],
 }

@@ -6,9 +6,11 @@ import net.minecraft.SharedConstants;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.Bootstrap;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.CraftingContainer;
@@ -29,6 +31,7 @@ import net.minecraftforge.registries.ForgeRegistry;
  */
 public class LunchboxRecipesTest {
 	static int fails = 0, checks = 0;
+	static final RandomSource RANDOM = RandomSource.create(7);
 
 	static void check(boolean ok, String what) {
 		checks++;
@@ -170,6 +173,8 @@ public class LunchboxRecipesTest {
 		check(!plain.hasTag(), "an empty tag is dropped, so clean boxes stay equal");
 
 		order(copper, iron);
+		next(copper);
+		sync(bag, copper, iron, netherite);
 
 		System.out.println(fails == 0 ? "ALL " + checks + " OK" : fails + " FAILED");
 	}
@@ -181,7 +186,7 @@ public class LunchboxRecipesTest {
 			box.getOrCreateTag().putInt(LunchboxOrder.TAG_LAST, slot);
 			food(box).extractItem(slot, 1, false);
 		}
-		LunchboxOrder.afterMeal(box, food(box));
+		LunchboxOrder.afterMeal(box, food(box), false, RANDOM);
 		return slot;
 	}
 
@@ -226,5 +231,111 @@ public class LunchboxRecipesTest {
 		for (int roll = 0; roll < 12; roll++) seen.add(LunchboxOrder.random(food(packed(copper)), roll));
 		check(seen.equals(java.util.Set.of(0, 8)), "random picks filled slots only: " + seen);
 		check(LunchboxOrder.random(food(new ItemStack(copper)), 5) == -1, "random in an empty box picks nothing");
+		check(LunchboxOrder.random(food(packed(copper)), -3) >= 0 && LunchboxOrder.random(food(packed(copper)), Integer.MIN_VALUE) >= 0, "a negative seed picks too");
+	}
+
+	/** Diversity a food adds in these tests: the carrot most, bread and apple the same but for a rounding error. */
+	static double gain(ItemStack food) {
+		return food.is(Items.CARROT) ? 2 : food.is(Items.APPLE) ? 1 + 1.0E-13 : 1;
+	}
+
+	/** One meal as LunchboxOrderMixin runs it on one side; the food eaten. */
+	static Item meal(ItemStack box, boolean client) {
+		int slot = LunchboxOrder.eatFrom(box, food(box), LunchboxRecipesTest::gain);
+		Item eaten = slot < 0 ? Items.AIR : food(box).extractItem(slot, 1, false).getItem();
+		LunchboxOrder.afterMeal(box, food(box), client, RANDOM);
+		return eaten;
+	}
+
+	static Item named(ItemStack box) {
+		int slot = LunchboxOrder.next(box, food(box), LunchboxRecipesTest::gain);
+		return slot < 0 ? Items.AIR : food(box).getStackInSlot(slot).getItem();
+	}
+
+	/** What the client gets for a stack: through a packet's bytes, as FriendlyByteBuf.writeItem and readItem do. */
+	static ItemStack sent(ItemStack box) {
+		FriendlyByteBuf buf = new FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+		buf.writeNbt(LunchboxSync.write(box));
+		ItemStack out = new ItemStack(box.getItem(), box.getCount());
+		LunchboxSync.read(out, buf.readNbt());
+		return out;
+	}
+
+	/** The food named is the food eaten, on both sides, in every order; the seed is the server's (B118). */
+	static void next(Item copper) {
+		for (LunchboxOrder order : LunchboxOrder.values()) {
+			ItemStack server = new ItemStack(copper);
+			food(server).setStackInSlot(1, new ItemStack(Items.APPLE, 4));
+			food(server).setStackInSlot(4, new ItemStack(Items.BREAD, 4));
+			food(server).setStackInSlot(6, new ItemStack(Items.CARROT, 4));
+			LunchboxOrder.set(server, order.ordinal());
+			// a box set to random before it had a seed, then one with it
+			boolean same = true, agree = true;
+			int meals = 0;
+			java.util.Set<Item> kinds = new java.util.HashSet<>();
+			while (named(server) != Items.AIR && meals < 50) {
+				ItemStack client = sent(server);
+				Item shown = named(client);
+				same &= shown == named(server);
+				Item server1 = meal(server, false);
+				agree &= shown == server1 && meal(client, true) == server1;
+				kinds.add(server1);
+				for (int i = 0; i < 9; i++) agree &= food(client).getStackInSlot(i).getCount() == food(server).getStackInSlot(i).getCount();
+				meals++;
+			}
+			check(same && agree, order + ": the client names the food both sides eat");
+			check(meals == 12 && kinds.size() == 3, order + ": 12 foods make 12 meals, none lost or doubled: " + meals);
+			LunchboxOrder.set(server, 0);
+			check(!server.hasTag(), order + ": the eaten-up box has no tag but its order");
+		}
+		ItemStack box = packed(copper);
+		box.setTag(null);
+		LunchboxOrder.set(box, 1);
+		check(!box.getTag().contains(LunchboxOrder.TAG_SEED), "the button alone writes no seed (the client's half)");
+		LunchboxOrder.settle(box, food(box), RANDOM);
+		check(box.getTag().contains(LunchboxOrder.TAG_SEED), "the server gives a random box with food a seed");
+		int seed = box.getTag().getInt(LunchboxOrder.TAG_SEED);
+		LunchboxOrder.settle(box, food(box), RANDOM);
+		check(box.getTag().getInt(LunchboxOrder.TAG_SEED) == seed, "closing the box keeps the seed");
+		LunchboxOrder.set(box, 2);
+		check(!box.getTag().contains(LunchboxOrder.TAG_SEED), "another order drops the seed");
+		LunchboxOrder.set(box, 1);
+		LunchboxOrder.settle(box, food(box), RANDOM);
+		for (int i = 0; i < 9; i++) food(box).setStackInSlot(i, ItemStack.EMPTY);
+		LunchboxOrder.settle(box, food(box), RANDOM);
+		ItemStack plain = new ItemStack(copper);
+		LunchboxOrder.set(plain, 1);
+		check(ItemStack.matches(box, plain), "a box emptied by hand drops the seed and compares like a new random one");
+		ItemStack tie = new ItemStack(copper);
+		food(tie).setStackInSlot(0, new ItemStack(Items.BREAD));
+		food(tie).setStackInSlot(1, new ItemStack(Items.APPLE));
+		check(LunchboxOrder.best(food(tie), LunchboxRecipesTest::gain) == 0, "best: a rounding error is a tie, the first slot wins");
+		check(LunchboxOrder.best(food(tie), s -> s.is(Items.APPLE) ? -1 : -2) == 1, "best picks among foods that add nothing");
+	}
+
+	/** The food travels with the stack's packet and leaves no trace on a stack (B118). */
+	static void sync(Item... boxes) {
+		for (Item item : boxes) {
+			ItemStack box = packed(item);
+			CompoundTag tag = box.getTag().copy(), saved = box.save(new CompoundTag());
+			ItemStack client = sent(box);
+			keeps(client, Lunchboxes.slots(box), Lunchboxes.slots(box) - 1, "sent " + item);
+			check(ItemStack.matches(box, client), item + ": the client's box compares equal (container click)");
+			check(box.getTag().equals(tag) && box.save(new CompoundTag()).equals(saved), item + ": the server's box and its save are unchanged");
+			check(!client.save(new CompoundTag()).toString().contains(LunchboxSync.TAG_FOOD), item + ": the packet key stays on no stack");
+			food(client).setStackInSlot(0, ItemStack.EMPTY);
+			check(food(box).getStackInSlot(0).getCount() == 5, item + ": the two boxes share no stack");
+		}
+		ItemStack box = new ItemStack(boxes[1]);
+		check(LunchboxSync.write(box) == null && !sent(box).hasTag(), "an empty box sends nothing");
+		food(box).setStackInSlot(0, new ItemStack(Items.BREAD));
+		check(!box.hasTag() && !sent(box).hasTag() && ItemStack.matches(box, sent(box)), "a box with food and no tag gets none");
+		CompoundTag big = LunchboxSync.write(box);
+		big.getCompound(LunchboxSync.TAG_FOOD).putInt("Size", 1 << 30);
+		ItemStack read = new ItemStack(boxes[1]);
+		LunchboxSync.read(read, big);
+		check(food(read).getSlots() == 9 && food(read).getStackInSlot(0).is(Items.BREAD), "a sender cannot make a box larger");
+		LunchboxSync.read(read, null);
+		check(!read.hasTag(), "no tag reads as no tag");
 	}
 }

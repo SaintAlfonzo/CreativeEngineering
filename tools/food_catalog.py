@@ -183,8 +183,8 @@ R_SWEET = re.compile(r'(cake_slice|gateau_slice|pie_slice|cheesecake|cookie|cook
 					 r'marshmellow|ice_cream|popsicle|gummy|custard|pudding|gelatine|bonbon|eclair|glazed_berries|caramel|'
 					 r'(caramel|chocolate|honey|sweet)_roll$|waffle|beignet|gingerbread|smore|honeyed_apple|candy_cane|glazed_walnut|glowgurt)')
 R_SKEWER = re.compile(r'(skewer|barbecue_stick)')
-R_HANDHELD = re.compile(r'(sandwich|burger|wrap$|_roll$|_rolls$|skewer|barbecue_stick|kebab|dumplings|stuffed_potato|'
-						r'stuffed_bell_pepper|pizza_slice|quiche_slice|bruschetta|chunkwich|rangoon|meatballs|tempura|'
+R_HANDHELD = re.compile(r'(sandwich|burger|wrap$|_roll$|_rolls$|skewer|barbecue_stick|dumplings|stuffed_potato|'
+						r'stuffed_bell_pepper|pizza_slice|quiche_slice|bruschetta|rangoon|meatballs|tempura|'
 						r'chunk_nugget)')
 R_MEAL = re.compile(r'(pasta|noodles|lasagna|paella|curry|fried_rice|mushroom_rice|ratatouille|platter|fondue|pierogies|'
 					r'omelet|steak_and_potatoes|shepherds_pie|stuffed_pumpkin|roast_chicken|honey_glazed_ham|roasted_mutton|'

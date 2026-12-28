@@ -24,14 +24,19 @@ ServerEvents.recipes(e => {
 			[i.bbq_warped_basin, i.bbq_warped_tray, i.t_warped_logs, 'warped'],
 		]
 		woods.forEach(w => {
-			R.stonecutting(Item.of(w[0], 2), w[2], e, 'bbq_' + w[3] + '_basin_from_logs')
+			R.stonecutting(Item.of(w[0], 2), w[3] === 'oak' ? i.t_bbq_oak_basin_logs : w[2], e, 'bbq_' + w[3] + '_basin_from_logs')
 			R.stonecutting(Item.of(w[1], 4), w[2], e, 'bbq_' + w[3] + '_tray_from_logs')
+		})
+		// Five modded woods have a basin of their own and no tray (their logs still make the oak tray)
+		var modded = [
+			[i.bbq_ancient_basin, i.t_ancient_logs, 'ancient'], [i.bbq_azalea_basin, i.t_azalea_logs, 'azalea'],
+			[i.bbq_blossom_basin, i.t_blossom_logs, 'blossom'], [i.bbq_twisted_basin, i.t_twisted_logs, 'twisted'],
+			[i.bbq_cherry_basin, i.t_cherry_logs, 'cherry'],
+		]
+		modded.filter(w => global.has(w[0])).forEach(w => {
+			R.stonecutting(Item.of(w[0], 2), w[1], e, 'bbq_' + w[2] + '_basin_from_logs')
 		})
 
 		// Skewers (basin, grill, furnace, smoker, campfire, heatless craft): skewers.js, on F.skewer (plan_meals_rolls_bbq.md C2)
-
-		// Combos: Kebab Wrap, Kebab Sandwich and Bibimbap are dropped (owner ruling F6 assumption 4, skewers #1;
-		// Bibimbap earlier, plan_wood_bucket_batch_1121.md R18): no recipes, hidden (removed_items.js), still registered so
-		// saves keep them.
 	})
 })

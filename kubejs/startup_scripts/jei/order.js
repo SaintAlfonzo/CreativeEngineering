@@ -115,7 +115,7 @@ global.jeiOrder.define({
 						jeiI.necromium_knife, jeiI.blazing_knife, jeiI.netherite_opal_knife, jeiI.gilded_netherite_knife,
 					] },
 					{ id: 'end', sort: ['list'], list: [
-						jeiI.end_stone_knife, jeiI.purpur_knife, jeiI.dragon_egg_shell_knife, jeiI.dragon_tooth_knife,
+						jeiI.end_stone_knife, jeiI.purpur_knife, jeiI.dragon_tooth_knife,
 						jeiI.enderite_knife, jeiI.obsidian_infused_enderite_knife,
 					] },
 				] },

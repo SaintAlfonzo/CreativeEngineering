@@ -26,7 +26,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /**
  * Cookware keeps its contents (TODO cooking/kitchen #40, QoL-8 {@code cookwareKeepContents}, kitchen.md 2.12): a
- * cooking pot, copper pot or kettle broken by a survival player, or picked up with QoL-7, keeps its ingredients, meal,
+ * cooking pot, copper pot, kettle or pickling jar broken by a survival player, or picked up with QoL-7, keeps its ingredients, meal,
  * container slot and output in the item ({@code BlockEntityTag}); the kettle also keeps its tank (KettleTankMixin,
  * already so). The leftover slots (remainder buffer, the kettle's bottle boxes, the copper pot's leftover slot) drop.
  * Placing the item restores them (BlockItem's {@code BlockEntityTag} load).
@@ -37,19 +37,20 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
  * slots out (FD / Respite mixins {@code *KeepContentsMixin}, the copper pot in its own code). Unmarked removals
  * (creative breaks, explosions, Create drills, /setblock) drop as before, so nothing is lost when no item follows.
  * <p>
- * The item: glint while it holds anything (mixin.minecraft.ItemStackCookwareGlintMixin) and a "Holds:" tooltip. All
- * three items already stack to 1.
+ * The item: glint while it holds anything (mixin.minecraft.ItemStackCookwareGlintMixin) and a "Holds:" tooltip. The
+ * station items stack to 1; the pickling jar stacks while empty.
  */
 public final class CookwareContents {
 
 	/** Persistent-data key; same string in the Miner's member's CopperPotBlockEntity. */
 	public static final String KEEP_KEY = "creativedelight:keep_contents";
 
-	/** The meal slot of each station's stored inventory: shown by the mods' own "Serves" lines, not by "Holds". */
+	/** The meal slot of each station's stored inventory: shown by the mods' own "Serves" lines, not by "Holds"; -1 = none. */
 	private static final Map<ResourceLocation, Integer> MEAL_SLOT = Map.of(
 			new ResourceLocation("farmersdelight", "cooking_pot"), 6,
 			new ResourceLocation("farmersrespite", "kettle"), 2,
-			new ResourceLocation("miners_delight", "copper_pot"), 4);
+			new ResourceLocation("miners_delight", "copper_pot"), 4,
+			new ResourceLocation("vintagedelight", "fermenting_jar"), -1);
 
 	private CookwareContents() {}
 
@@ -103,7 +104,7 @@ public final class CookwareContents {
 		ResourceLocation id = stationId(stack);
 		if (id == null) return out;
 		int meal = MEAL_SLOT.get(id);
-		ListTag items = be.getCompound("Inventory").getList("Items", Tag.TAG_COMPOUND);
+		ListTag items = be.getCompound(be.contains("Inventory") ? "Inventory" : "inventory").getList("Items", Tag.TAG_COMPOUND);
 		for (int i = 0; i < items.size(); i++) {
 			CompoundTag entry = items.getCompound(i);
 			if (!withMeal && entry.getInt("Slot") == meal) continue;

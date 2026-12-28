@@ -22,11 +22,12 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.ribs.vintagedelight.block.custom.MasonJarBlock;
+import net.ribs.vintagedelight.block.custom.MixedMasonJarBlock;
 
 /**
  * Fruits Delight's jams are mason jars (dishes/jams #1): placed, they are a Vintage mason jar block of that jam
  * (vintagedelight:fd_<fruit>_jam_jar, 1 to 4 per block, its interior texture) instead of Fruits Delight's bottle
- * block. Same use as a Vintage jar: on a block of the same jam it adds one; sneaking places a new block; otherwise
+ * block. Same use as a Vintage jar: on a block of jars it adds one; sneaking places a new block; otherwise
  * the jam is eaten as before. The block gives the Fruits Delight jam back (loot table, empty-hand take, pick block).
  */
 public final class FdJamJars {
@@ -50,6 +51,11 @@ public final class FdJamJars {
         return byItem;
     }
 
+    /** The placed form of a Fruits Delight jam, or null. */
+    public static MasonJarBlock block(Item item) {
+        return map().get(item);
+    }
+
     private static void onUse(PlayerInteractEvent.RightClickBlock e) {
         ItemStack stack = e.getItemStack();
         MasonJarBlock jar = map().get(stack.getItem());
@@ -59,7 +65,8 @@ public final class FdJamJars {
         BlockPos pos = e.getPos();
         BlockState state = level.getBlockState(pos);
         boolean sameJar = state.is(jar) && state.getValue(MasonJarBlock.JARS) < MasonJarBlock.MAX_JARS;
-        if (!sameJar && !player.isShiftKeyDown()) return;   // eaten as before
+        boolean mixed = !sameJar && !player.isShiftKeyDown() && player.mayBuild() && MixedMasonJarBlock.hasRoom(state);
+        if (!sameJar && !mixed && !player.isShiftKeyDown()) return;   // eaten as before
 
         if (sameJar) {
             if (!level.isClientSide) {
@@ -67,6 +74,8 @@ public final class FdJamJars {
                 level.playSound(null, pos, SoundEvents.GLASS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
                 if (!player.getAbilities().instabuild) stack.shrink(1);
             }
+        } else if (mixed) {
+            if (!level.isClientSide) MixedMasonJarBlock.add(level, pos, state, player, stack);
         } else {
             BlockPlaceContext ctx = new BlockPlaceContext(new UseOnContext(player, e.getHand(), e.getHitVec()));
             BlockPos at = ctx.getClickedPos();

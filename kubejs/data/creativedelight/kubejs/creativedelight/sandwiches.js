@@ -54,13 +54,11 @@ ServerEvents.recipes(e => {
 			// Miner's Delight: calamari replaces its removed baked tentacles (creativedelight/members #38)
 			[i.cave_hamburger, [[i.crunchy_bar, i.vegan_patty], i.smoked_bat_wing, CAVE_FILLING, CAVE_FILLING], { first: 1 },
 				['miners_delight:cave_hamburger']],
-			[i.guardianburger, [i.guardianpatty], {}, ['hostiledelight:gburgerrecp']],
 			[i.chicken_sandwich, [i.cooked_chicken, GREENS, i.carrot], { first: 2 },
 				['farmersdelight:chicken_sandwich', 'create_central_kitchen:sequenced_assembly/chicken_sandwich']],
 			[i.chicken_sandwich_with_egg_and_tomato, [i.cooked_chicken, i.cooked_eggs, i.tomato], {},
 				['moredelight:chicken_sandwich_with_egg_and_tomato']],
 			[i.porkchop_sandwich, [i.porkchop_cooked, i.cabbage], {}, ['moredelight:porkchop_sandwich']],
-			[i.guardiansandwich, [i.cookedguardianfillet, i.kelp, i.sea_pickle], {}, ['hostiledelight:gsandrecp']],
 			[i.turtleeggsandwich, [i.friedturtleegg, i.friedturtleegg], {}, ['hostiledelight:teggsandrecp']],
 			[i.crawling_sandwich, [i.shulker_loot, i.mite_crust, i.chorus_fruit], {}, ['endersdelight:crawling_sandwich']],
 			[[i.insect_sandwich, 2],

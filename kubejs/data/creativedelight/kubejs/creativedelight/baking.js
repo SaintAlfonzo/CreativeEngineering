@@ -14,7 +14,7 @@
 //   cookie dough dough + 2 sugar (manual craft)
 //   cake         baked base + frosting + 2 flavor (manual craft), or raw base + frosting + 2 flavor (oven).
 //                Plain cake: 3 frosting, or 2 frosting + a red berry.
-//   pie          oven: crust + 3 fruit + 2 sugar (honey bottles count as sugar), or crust + a full can of that
+//   pie          oven, or one by one on the crust (assembly): crust + 3 fruit + 2 sugar (honey bottles count as sugar), or crust + a full can of that
 //                pie's filling. Filling: 3 fruit + 2 sugar in the cooking pot, an empty can in the container slot.
 //                Filling + crust also crafts by hand (creativedelight/canning.js, from the can json's "pie" field).
 //   cookie       oven only: cookie dough + 2 flavor -> 12 (honey: a bottle or a honeycomb, food-tuning #80)
@@ -46,7 +46,8 @@ ServerEvents.recipes(e => {
 
 		var CAKE = { exp: 0.1, time: 200, tool: i.t_bakeware_cake_pan }
 
-		// [result key, flavor (2 per cake / pie / batch of cookies), pie filling can key (null: none) or a second cake / cookie flavor]
+		// [result key, flavor (2 per cake / pie / batch of cookies), pie filling can key (null: none) or a second cake / cookie flavor,
+		//  a pie's own assembly steps and loops]
 		// G5 begin: CAKES, PIES and COOKIES only reach the global.CD.food family calls below, which skip absent mods' ids
 		var CAKES = [
 			['adzuki_cake', i.roasted_adzuki_beans], ['banana_cake', i.t_fruits_banana],
@@ -60,7 +61,8 @@ ServerEvents.recipes(e => {
 		var PIES = [
 			['apple_pie', i.apple, 'canned_apple_pie_filling'],
 			['chocolate_pie', i.t_bars_chocolate, 'canned_chocolate_pie_filling'],
-			['chorus_pie', i.chorus_fruit, 'canned_chorus_pie_filling'],
+			// its assembly takes the fruit and 250 mB of chorus juice, twice around (baking/baked-goods #4)
+			['chorus_pie', i.chorus_fruit, 'canned_chorus_pie_filling', [i.chorus_fruit, { fill: Fluid.of(global.fluid.chorus_juice, 250) }], 2],
 			['mulberry_pie', i.mulberry, 'canned_mulberry_pie_filling'],
 			['pumpkin_pie', i.pumpkin_slice, 'canned_pumpkin_pie_filling'],
 			['rose_hip_pie', i.rose_hips, 'canned_rose_hip_pie_filling'],
@@ -71,6 +73,8 @@ ServerEvents.recipes(e => {
 			['sweet_potato_pie', i.baked_sweet_potato, 'canned_sweet_potato_pie_filling'],   // Veggies Delight's
 			['truffle_pie', i.truffle, null],                // CCK's (dead: gated on Environmental), from Fungi Delight's truffle (fungi_delight.md 5.1.6)
 			['chorus_fruit_pie', i.chorus_fruit_grain, null], // End's Delight's; no can: Ender's chorus pie owns the chorus filling
+			['cherry_pie', i.t_fruits_cherry, null],          // Create Central Kitchen's block, its item is the pack's (cherry_pie_item.js)
+			['blueberry_pie', i.t_fruits_blueberry, null],    // Delightful's block, its item is the pack's (delightful/pie_items.js)
 		]
 		var HONEY = [i.honey_bottle, i.honeycomb]   // each slot takes either
 		var COOKIES = [
@@ -81,9 +85,7 @@ ServerEvents.recipes(e => {
 			['cherry_cookie', i.cherry],                     // abnormals_delight, Vinery's cherry
 			['bat_cookie', i.smoked_bat_wing],               // Miner's Delight
 			// Maple Cookie (Abnormals Delight's): rusticdelight/recipes.js, syrup + honey (creativedelight/members #16)
-			['blazecookie', i.blaze_rod], ['guardiancookie', i.guardianfillet],   // no ghastcookie: ghast line out (hostile-delight #9)
-			['magicbuttercookie', i.magicalbutter], ['magmacookie', i.magma_cream],
-			['pearlcookie', i.ender_pearl],                  // Hostile Delight's; its Crawling Cookie is merged (hostiledelight/recipes.js)
+			['blazecookie', i.blaze_powder], ['magicbuttercookie', i.magicalbutter],   // Hostile Delight's others are out (hostiledelight/recipes.js)
 			// Create Confectionery's Gingerbread Man (was pressed from gingerdough); Gingerbread itself is a bread (below)
 			['gingerbread_man', i.gingerdough, i.any_sweetener],
 
@@ -169,9 +171,11 @@ ServerEvents.recipes(e => {
 
 		//######################### Pies (pie tin) #########################
 		// The oven refuses an opened can (BakingRecipe skips partial CanServings), so only a full filling bakes a pie.
-		PIES.forEach(p => F.pieBake(p[1], i[p[0]], p[2]))
+		PIES.forEach(p => F.pieBake(p[1], i[p[0]], p[2], p[3], p[4]))
 		// The Truffle Pie's slice had no recipe (food family rule R15): its cutting recipe is gated on Environmental too
 		F.pieSlice(i.truffle_pie, i.truffle_pie_slice)   // G5
+		F.pieSlice(i.cherry_pie, i.cherry_pie_slice) // G5
+		F.pieSlice(i.blueberry_pie, i.blueberry_pie_slice)
 
 		//######################### Cookies (baking sheet) #########################
 		COOKIES.forEach(c => F.cookieBake(c[1], i[c[0]], c[2]))
@@ -217,6 +221,18 @@ ServerEvents.recipes(e => {
 
 		//######################### Breads (baking sheet) #########################
 		// Veggies Delight's cauliflower bread: Creative Delight members #2 (kubejs/data/creativedelight/kubejs/veggiesdelight/recipes.js)
+
+		// Flavored breads (cooking/oven #6): a dough or a loaf with the bread's own flavor. Banana bread is baked only: its grid
+		// craft goes. Waffles: create/recipes.js; Create's sweet rolls are bread, topped by a Spout.
+		F._sweep(i.banana_bread) // G5
+		;[
+			['banana_bread', i.banana_bread, [i.any_dough, i.t_fruits_banana, F.SWEET]], // G5
+			['cantaloupe_bread', i.cantaloupe_bread, [i.any_dough, i.t_fruits_cantaloupe, F.SWEET]],
+			['nether_wart_sourdough', i.nether_wart_sourdough, [n(i.nether_wart, 2), i.red_mushroom, i.brown_mushroom]], // G5
+			['garlic_bread', Item.of(i.garlic_bread, 4), [i.t_bread_loaf, n(i.roasted_garlic_clove, 4)]],
+			['honey_bread', i.honey_bread, [i.t_bread_loaf, [i.honey_bottle, i.honeycomb]]], // G5
+			['glowbread', i.glowbread, [i.glowingsauce, n(i.any_dough, 3)]], // G5
+		].forEach(b => R.ceBaking(b[2], b[1], e, b[0], F.ware.sheet)) // G5
 
 		//######################### Oven and bakeware #########################
 		// Oven: an iron-plate top over a hollow brick box.

@@ -18,7 +18,7 @@ ServerEvents.recipes(e => {
 
 		// input food -> golden food, 8 gold nuggets (forge tag; rose gold counts, as vanilla's golden carrot)
 		var gild = (food, golden) => F.goldenGild(food, golden, i.any_nugget_gold)
-		gild(i.melon, i.golden_melon_slice)
+		gild(i.melon, i.glistering_melon_slice)   // vanilla's glistering melon is the Golden Melon Slice; Golden Food's is merged into it
 		gild(i.sweet_berries, i.golden_sweet_berries)
 		gild(i.glow_berries, i.golden_glow_berries)
 		gild(i.chorus_fruit, i.golden_chorus_fruit)
@@ -39,7 +39,7 @@ ServerEvents.recipes(e => {
 
 		// minecraft:golden_carrot (replaced by Golden Food) -> goldenfood:enchanted_golden_carrot
 		F.goldenEnchant(i.golden_carrot, i.enchanted_golden_carrot)
-		F.goldenEnchant(i.golden_melon_slice, i.enchanted_golden_melon_slice)
+		F.goldenEnchant(i.glistering_melon_slice, i.enchanted_golden_melon_slice)
 		F.goldenEnchant(i.golden_sweet_berries, i.enchanted_golden_sweet_berries)
 		F.goldenEnchant(i.golden_glow_berries, i.enchanted_golden_glow_berries)
 		F.goldenEnchant(i.golden_chorus_fruit, i.enchanted_golden_chorus_fruit)

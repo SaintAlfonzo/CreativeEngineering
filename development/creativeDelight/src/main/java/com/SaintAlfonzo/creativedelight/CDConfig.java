@@ -108,6 +108,7 @@ public final class CDConfig {
 	public static final Cfb CFB;
 	public static final Bees BEES;
 	public static final BrainFreezeConfig BRAIN_FREEZE;
+	public static final CowMilkConfig COW_MILK;
 	public static final ShippingBin SHIPPING_BIN;
 	public static final RabbitTrap RABBIT_TRAP;
 	public static final FruitTreeGrowth FRUIT_TREES;
@@ -207,6 +208,7 @@ public final class CDConfig {
 		BEES = new Bees(b);
 		// [brain_freeze]: from creativecommon-common.toml (COMMON_SECTIONS)
 		BRAIN_FREEZE = new BrainFreezeConfig(b);
+		COW_MILK = new CowMilkConfig(b);
 		SHIPPING_BIN = new ShippingBin(b);
 		RABBIT_TRAP = new RabbitTrap(b);
 		FRUIT_TREES = new FruitTreeGrowth(b);
@@ -660,6 +662,7 @@ public final class CDConfig {
 		public final ForgeConfigSpec.BooleanValue remainderBuffer;
 		public final ForgeConfigSpec.BooleanValue stallWhenFull;
 		public final ForgeConfigSpec.BooleanValue ovenIngredientCounts;
+		public final ForgeConfigSpec.BooleanValue ovenSmoking;
 		public final ForgeConfigSpec.IntValue recycleShowTicks;
 		public final ForgeConfigSpec.IntValue kettleBrewTicks;
 
@@ -686,6 +689,8 @@ public final class CDConfig {
 					"ingredient takes one item from its own slot, and recipes that don't fit the 6 slots drop some of",
 					"their repeated items (feature_writeup/oven.md 2.6). Recipes are built at /reload."
 			).define("ovenIngredientCounts", false);
+
+			ovenSmoking = b.comment("The oven also cooks the foods a smoker does, one at a time, alone and with no bakeware in it.").define("ovenSmoking", true);
 
 			recycleShowTicks = b.comment(
 					"Ticks a leftover recycled into the container slot (a bowl-food ingredient's bowl, a milk bottle's",
@@ -993,6 +998,21 @@ public final class CDConfig {
 	 * a row hits at n x {@code chanceStep}. A hit gives the Brain Freeze effect for the n-th entry of {@code lengths}
 	 * (the last entry from then on) and resets the count. Read live.
 	 */
+	public static final class CowMilkConfig {
+		public final ForgeConfigSpec.BooleanValue enabled;
+		public final ForgeConfigSpec.IntValue capacity;
+		public final ForgeConfigSpec.IntValue perSecond;
+
+		private CowMilkConfig(ForgeConfigSpec.Builder b) {
+			b.comment("Milk in a cow: milking takes 1000 mB with a bucket and 250 mB with a bottle, and works only while the",
+					"cow holds that much; it fills again over time.").push("cow_milk");
+			enabled = b.comment("Off: a cow gives milk without limit.").define("enabled", true);
+			capacity = b.comment("The most a cow holds, in mB.").defineInRange("capacity", 1500, 1000, 100000);
+			perSecond = b.comment("mB a cow makes in a second (16: a bucket in 63 s).").defineInRange("perSecond", 16, 1, 100000);
+			b.pop();
+		}
+	}
+
 	public static final class BrainFreezeConfig {
 		public final ForgeConfigSpec.BooleanValue enabled;
 		public final ForgeConfigSpec.IntValue windowSeconds;

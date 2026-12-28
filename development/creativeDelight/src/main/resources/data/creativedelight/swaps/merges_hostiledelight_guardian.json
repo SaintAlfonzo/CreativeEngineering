@@ -1,0 +1,15 @@
+{
+  "_comment": "Item merge list (swap lists 'merges', SwapLists.java; feature_writeup/item_merges.md 6): Hostile Delight's Guardian Soup is purged onto the bowl of Ocean's Delight's Guardian Stew feast, the only guardian stew, and its Guardian Ratty onto the guardian fillet it was cut from (largecontent/mod-additions #44). Both old items stay registered; recipes, tags and every stack in the world follow the survivor. Their own recipes go in kubejs/data/creativedelight/kubejs/hostiledelight/recipes.js. Never prune.",
+  "requires": [
+    "hostiledelight",
+    "oceansdelight"
+  ],
+  "merges": {
+    "hostiledelight:guardianfillet": [
+      "hostiledelight:guardianpatty"
+    ],
+    "oceansdelight:bowl_of_guardian_soup": [
+      "hostiledelight:guardiansoup"
+    ]
+  }
+}

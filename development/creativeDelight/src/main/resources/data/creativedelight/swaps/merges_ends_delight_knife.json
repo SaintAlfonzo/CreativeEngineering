@@ -1,0 +1,12 @@
+{
+  "_comment": "Item merge list (swap lists 'merges', SwapLists.java; feature_writeup/item_merges.md 6): End's Delight's Dragon Egg Shell Knife is out of the pack and purged onto Farmer's Delight's Netherite Knife, now the base of the Dragon Tooth Knife (gear/tuning #17, #22). It stays registered; every stack in the world follows, enchantments kept. Its craft is removed in kubejs/data/creativedelight/kubejs/ends_delight/recipes.js. Never prune.",
+  "requires": [
+    "ends_delight",
+    "farmersdelight"
+  ],
+  "merges": {
+    "farmersdelight:netherite_knife": [
+      "ends_delight:dragon_egg_shell_knife"
+    ]
+  }
+}

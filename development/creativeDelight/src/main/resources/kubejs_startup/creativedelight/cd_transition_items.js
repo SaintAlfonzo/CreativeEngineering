@@ -36,7 +36,7 @@ StartupEvents.registry('item', e => {
 		// Golden Food: enchanted forms by the apple's assembly (CD goldenfood/golden.js, golden_food.md 3.4). Their item
 		// models point at the golden form's sprite, so the texture is named.
 		['enchanted_golden_carrot',                  'minecraft:item/golden_carrot'],
-		['enchanted_golden_melon_slice',             'goldenfood:item/golden_melon_slice'],
+		['enchanted_golden_melon_slice',             'minecraft:item/glistering_melon_slice'],
 		['enchanted_golden_sweet_berries',           'goldenfood:item/golden_sweet_berries'],
 		['enchanted_golden_glow_berries',            'goldenfood:item/golden_glow_berries'],
 		['enchanted_golden_chorus_fruit',            'goldenfood:item/golden_chorus_fruit'],
@@ -65,6 +65,7 @@ StartupEvents.registry('item', e => {
 		['cherry_blossom_roll'], ['calamari_roll'], ['glowing_calamari_roll'], ['rice_roll_royale'],
 		// Oceanic and Ocean's Delight rolls (CD oceanic_delight and oceansdelight recipes.js, ocean-foods #5)
 		['shrimp_roll'], ['egg_roll'], ['fish_egg_roll'], ['sea_pickle_roll'], ['fugu_roll'], ['elder_guardian_roll'],
+		['guardianroll',             'hostiledelight:items/guardian_roll'],
 		['stuffed_zucchini_boat'],
 		['stuffed_zucchinis'],
 		['turnip_mutton_skewer'],
@@ -108,8 +109,6 @@ StartupEvents.registry('item', e => {
 		['raw_turnip_mutton_skewer',       'barbequesdelight:item/raw_cod_skewer'],
 		['raw_crispy_skewer',              'barbequesdelight:item/raw_cod_skewer'],
 		['raw_caveskewer',                 'barbequesdelight:item/raw_cod_skewer'],
-		['kebab_wrap'],                                               // Barbeque's Delight combos, dropped (skewers #1):
-		['kebab_sandwich'],                                           // kept registered for saves, hidden (removed_items.js)
 		['crawling_sandwich'],
 		// Every other sandwich and wrap (F.sandwich, F.wrapAssemble; breads-and-dough #4, #5). Hostile Delight's sprites are
 		// in its items/ folder, so they are named.
@@ -117,8 +116,8 @@ StartupEvents.registry('item', e => {
 		['steak_sandwich'], ['tomato_sandwich'], ['chicken_sandwich_with_egg_and_tomato'], ['syrup_sandwich'], ['pb_j'],
 		['bunfungus_sandwich'], ['zucchini_sandwich'], ['squid_sandwich'], ['insect_sandwich'], ['cave_hamburger'],
 		['vegan_hamburger'],
-		['guardianburger',           'hostiledelight:items/guardburger'],
-		['guardiansandwich',         'hostiledelight:items/guardian_sandwich'],
+		['guardianburger',           'hostiledelight:items/guardburger'],         // kept registered for saves, hidden with its sandwich
+		['guardiansandwich',         'hostiledelight:items/guardian_sandwich'],   // (hostiledelight/hostile_items.js)
 		['turtleeggsandwich',        'hostiledelight:items/turtle_egg_sandwich'],
 		['taco'], ['insect_wrap'], ['vegan_wrap'],
 		['steak_and_potatoes'],
@@ -131,7 +130,18 @@ StartupEvents.registry('item', e => {
 		['lemon_poppy_muffin',           'creativedelight:item/lemon_poppy_muffin'],
 		['carrot_muffin',                'creativedelight:item/carrot_muffin'],
 		['zucchini_muffin',              'creativedelight:item/zucchini_muffin'],
-		['pumpkin_muffin',               'creativedelight:item/pumpkin_muffin']
+		['pumpkin_muffin',               'creativedelight:item/pumpkin_muffin'],
+		// Pies on their crust (F.pieBake, baking/baked-goods #4). Create Central Kitchen has unfinished sprites for some;
+		// a pie whose item is a block shows those too
+		['apple_pie',                    'create_central_kitchen:item/incomplete_apple_pie'],
+		['mulberry_pie',                 'create_central_kitchen:item/incomplete_mulberry_pie'],
+		['pumpkin_pie',                  'create_central_kitchen:item/incomplete_pumpkin_pie'],
+		['sweet_berry_cheesecake',       'create_central_kitchen:item/incomplete_sweet_berry_cheesecake'],
+		['truffle_pie',                  'create_central_kitchen:item/incomplete_truffle_pie'],
+		['cherry_pie',                   'create_central_kitchen:item/incomplete_cherry_pie'],
+		['blueberry_pie',                'delightful:item/blueberry_pie_slice'],
+		['chocolate_pie'], ['chorus_pie'], ['chorus_fruit_pie'], ['rose_hip_pie'], ['salmonberry_pie'], ['durian_pie'],
+		['pineapple_pie'], ['sweet_potato_pie'], ['raspberry_pie'], ['grape_pie'], ['peanut_butter_pie'],
 	]
 	// G5 end
 	SEQUENCED_ASSEMBLIES.forEach(([key, texture, color]) => R.registerIncomplete(e, key, texture, color))

@@ -11,7 +11,7 @@ ServerEvents.recipes(e => {
 	global.CD.recipes(() => {
 		var F = global.CD.food(e)
 
-		// Its burger and two sandwiches: creativedelight/sandwiches.js
+		// Its Turtle Egg Sandwich: creativedelight/sandwiches.js
 
 		//######################### Gelatin #########################
 		// One Gelatin (dishes/ingredients #30, sweeteners-and-syrups #2), from the Cooking Pot: slime ball, bone meal, sugar.
@@ -32,6 +32,19 @@ ServerEvents.recipes(e => {
 		R.remove({ id: 'hostiledelight:gtartarerecp' }, e)
 		R.shapeless(i.guardiantartar, [i.guardianfillet, i.guardianfillet, global.has('delightful') ? [i.t_crops_cactus, i.cactus_steak] : i.cactus,
 			i.bowl], e, 'spiked_tartare')
+
+		//######################### Guardian Roll ######################### (mod-additions #50) Hostile's two roll recipes
+		// do not parse (shapeless with a pattern's keys): 2 from the craft and the assembly, as the other
+		// two-slice rolls
+		R.shapeless(Item.of(i.guardianroll, 2), [i.guardianfillet, i.guardianfillet, i.cooked_rice], e, 'guardianroll')
+		F.assemble(i.cooked_rice, [i.guardianfillet, i.guardianfillet], Item.of(i.guardianroll, 2))
+
+		//######################### Blazing Sauce ######################### (mod-additions #45) Apple sauce and blaze powder
+		// in a bowl; the pot gives the jar back. Without Vintage Delight upstream's blaze powder recipe stays.
+		if (global.CD.on('vintagedelight')) {
+			R.remove({ id: 'hostiledelight:ardentsaucerecp' }, e)
+			R.fdCooking([i.apple_sauce_jar, i.blaze_powder, i.blaze_powder], i.ardentsauce, e, 'blazing_sauce', 0.35, 200, i.bowl)
+		}
 
 		//######################### Ice cubes ######################### (HTD-24) The ender and slime popsicles take ice
 		// or ice cubes, as every other ice food (neapolitan/recipes.js): #forge:ice_cubes holds both.
@@ -57,6 +70,11 @@ ServerEvents.recipes(e => {
 
 		//######################### Removed items ######################### Frozen Flesh (#44)
 		R.remove({ id: 'hostiledelight:ffleshrecp' }, e)
+		// The burger, sandwich, cookies, jelly and drinks (#44; startup hostile_items.js global.hostileRemovedItems), and the
+		// crafts of the merged Guardian Ratty and Guardian Soup
+		;(global.hostileRemovedItems || []).forEach(id => R.remove({ output: id }, e))
+		R.remove({ id: 'hostiledelight:gpattyrecp' }, e)
+		R.remove({ id: 'hostiledelight:gsouprecp' }, e)
 
 		//######################### Ghast line removed ######################### (owner ruling, hostile-delight #9)
 		// The tentacle and every food made from it (startup hostile_items.js global.hostileGhastItems): no recipe makes or

@@ -192,8 +192,8 @@ public class GrapevinePotBlock extends BaseEntityBlock {
 
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        if (!state.is(newState.getBlock()) && state.getValue(STAGE) <= FULL_STAGE && state.getValue(STORAGE) > 0
-                && level.getBlockEntity(pos) instanceof GrapevinePotBlockEntity pot && pot.getProgress() == 0) {
+        // Pack: the pot is out of the pack, so a broken one gives its grapes back, pressed or not
+        if (!state.is(newState.getBlock()) && state.getValue(STORAGE) > 0) {
             popResource(level, pos, new ItemStack(state.getValue(GRAPEVINE_TYPE).getFruit(), state.getValue(STORAGE)));
         }
         super.onRemove(state, level, pos, newState, movedByPiston);

@@ -46,7 +46,7 @@
 		},
 		{
 			"id": "creativedelight:up_to_four_mason_jars_of_the_same_kind_place",
-			"text": "Up to four mason jars of the same kind place in one block"
+			"text": "Up to four mason jars place in one block, of the same or different kinds"
 		},
 		{
 			"id": "creativedelight:salt_grows_on_a_salt_dust_block_beside_water",
@@ -243,6 +243,10 @@
 		{
 			"id": "creativedelight:put_food_in_a_water_trough_instead_of_water",
 			"text": "Put food in a water trough instead of water and it breeds nearby adult animals"
+		},
+		{
+			"id": "creativedelight:jump_into_a_stomping_basin",
+			"text": "Jump into a stomping basin to press the fruit inside, faster in heavy armor; four basins in a square join into one"
 		},
 		{
 			"id": "creativedelight:fruit_tree_branches",

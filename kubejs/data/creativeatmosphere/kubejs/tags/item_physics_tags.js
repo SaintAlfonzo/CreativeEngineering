@@ -47,6 +47,7 @@ ServerEvents.tags('item', e => {
 		t.add(e, 'creativeatmosphere:physics/family/wood', [
 			i.composter_spruce, i.composter_birch, i.composter_dark_oak, i.composter_jungle, i.composter_acacia,
 			i.composter_mangrove, i.composter_twisted, i.composter_ancient, i.composter_blossom, i.composter_azalea,
+			i.composter_cherry,
 		])
 	}
 	Object.keys(PHYSICS_FAMILIES).forEach(target => {

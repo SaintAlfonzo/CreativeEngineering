@@ -188,20 +188,21 @@ FAMILIES = OrderedDict([
 ])
 
 # Sandwich bread shape by sprite: briefs/baking_baked-goods.md (baked-goods #9) audit. Ham and cheese takes
-# slices or bread; chunkwich and zucchini sandwich were not in the audit (default: square).
+# slices or bread; the zucchini sandwich was not in the audit (default: square).
 SQUARE_SANDWICH = {
 	'farmersdelight:bacon_sandwich', 'moredelight:egg_with_bacon_sandwich', 'moredelight:tomato_sandwich',
 	'delightful:nut_butter_and_jelly_sandwich', 'alexsdelight:bunfungus_sandwich', 'brewinandchewin:ham_and_cheese_sandwich',
-	'delightful:chunkwich', 'veggiesdelight:zucchini_sandwich',
+	'veggiesdelight:zucchini_sandwich',
 }
 # Renamed foods whose dump name still says the old one (renames take effect at the next /dumpall)
 FAMILY_OVERRIDE = {'oceanic_delight:sponge_cake': 'pie/whole', 'oceanic_delight:sponge_cake_slice': 'pie/slice',
-				   # rice bowl with no "rice" in its name (barbeques_delight.md 4 step 10)
-				   'barbequesdelight:bibimbap': 'meal/rice',
 				   # Large Meals (plan_meals_rolls_bbq.md A2, A5): the pot pie is a feast, not a pie; plate meals
 				   'largemeals:mushroom_pot_pie_block': 'feast/whole', 'largemeals:mushroom_pot_pie': 'feast/serving',
 				   'largemeals:cod_deluxe': 'meal/plate', 'largemeals:hearty_lunch': 'meal/plate',
 				   # Hostile's brownies, renamed Magma Gummy and Slime Gummy (largecontent/mod-additions #46, R5)
+				   # Golden by family only: no golden effects or values
+				   'hostiledelight:blazingapple': 'golden', 'hostiledelight:glowapple': 'golden',
+				   'miners_delight:copper_carrot': 'golden',
 				   'hostiledelight:magmabrownie': 'candy/gummy', 'hostiledelight:slimebrownie': 'candy/gummy',
 				   # Gingerbread is a bread baked from gingerdough (baking/baked-goods #39, R9)
 				   'create_confectionery:gingerbread': 'bread/loaf'}
@@ -433,7 +434,7 @@ def classify(r):
 		return 'sandwich/toast'
 	if has(n, 'burger'):
 		return 'sandwich/burger'
-	if has(n, 'sandwich', 'chunkwich'):
+	if has(n, 'sandwich'):
 		return 'sandwich/square' if r['id'] in SQUARE_SANDWICH else 'sandwich/roll'
 	if has(n, 'wrap', 'taco', 'fajita'):
 		return 'sandwich/wrap'

@@ -466,6 +466,7 @@ EXPLICIT = [
 	('pie', 'canned_carrots', None, ['delightful_pumpkin_pie_slice'], True, dict(norecipe=True)),   # pumpkin pies
 	('golden', 'canned_pumpkin_pie', None, ['golden_carrot'], True, dict(norecipe=True)),        # golden carrots
 	('golden', 'canned_golden_carrot', None, ['golden_carrot'], True, dict(norecipe=True)),
+	('golden', 'canned_golden_melon_slice', 'Canned Golden Melon Slice', ['golden_melon_slice'], False, dict(norecipe=True)),   # merged into the glistering one (swaps/merges_goldenfood.json)
 	('golden', 'canned_golden_apples', None, ['golden_apple'], True, dict(norecipe=True, code_fx=True)),
 	('golden', 'canned_enchanted_apples', None, ['enchanted_golden_apple'], True, dict(norecipe=True, code_fx=True)),
 	('soup', 'canned_beetroot_soup', None, ['beetroot_soup'], True, dict(norecipe=True)),

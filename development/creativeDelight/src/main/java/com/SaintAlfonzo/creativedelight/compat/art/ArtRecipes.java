@@ -15,6 +15,9 @@ public final class ArtRecipes {
 
 	// ------------------------------------------------------------------ Cooking for Blockheads racks and fruit baskets
 
+	/** Vinery's cherry planks. Its art is not in the mod's own jar: Creative Brewing serves it from Vinery's jar. */
+	public static final String CHERRY_PLANKS = "vinery:block/dark_cherry_planks";
+
 	/** Wood -> its planks texture (the owner's rack art, textureswapper/rack/, was made from exactly these files). */
 	public static final Map<String, String> PLANKS = new LinkedHashMap<>();
 
@@ -31,6 +34,8 @@ public final class ArtRecipes {
 		PLANKS.put("azalea", "quark:block/azalea_planks");
 		PLANKS.put("bamboo", "quark:block/bamboo_planks");
 		PLANKS.put("driftwood", "upgrade_aquatic:block/driftwood_planks");
+		PLANKS.put("blossom", "quark:block/blossom_planks");
+		PLANKS.put("cherry", CHERRY_PLANKS);
 	}
 
 	/** Used when a wood's mod is not installed (the racks and baskets are registered either way). */
@@ -41,6 +46,9 @@ public final class ArtRecipes {
 
 	/** The tool rack's hooks ({x, y}): kept as Cooking for Blockheads draws them, the board around them takes the wood. */
 	public static final int[][] TOOL_RACK_HOOKS = {{1, 3}, {2, 3}, {0, 4}, {1, 4}, {2, 4}, {3, 4}};
+
+	/** The faces of {@code creativedelight:block/cherry_composter_<face>}, each vanilla's composter face in the planks' colors. */
+	public static final List<String> COMPOSTER_FACES = List.of("side", "top", "bottom");
 
 	public static String fruitBasket(String wood) {
 		return "creativedelight:block/fruit_basket/" + wood;

@@ -433,6 +433,8 @@
 	#ingredient takes one item from its own slot, and recipes that don't fit the 6 slots drop some of
 	#their repeated items (feature_writeup/oven.md 2.6). Recipes are built at /reload.
 	ovenIngredientCounts = false
+	#The oven also cooks the foods a smoker does, one at a time, alone and with no bakeware in it.
+	ovenSmoking = true
 	#Ticks one Farmer's Respite Kettle brew takes (20 = 1 s) for every recipe that names no time of its
 	#own (all of the pack's Kettle recipes). Read when recipes load: /reload to apply.
 	#Range: 1 ~ 72000
@@ -619,3 +621,15 @@
 		peach = true
 		pear = true
 		persimmon = true
+
+#Milk in a cow: milking takes 1000 mB with a bucket and 250 mB with a bottle, and works only while the
+#cow holds that much; it fills again over time.
+[cow_milk]
+	#Off: a cow gives milk without limit.
+	enabled = true
+	#The most a cow holds, in mB.
+	#Range: 1000 ~ 100000
+	capacity = 1500
+	#mB a cow makes in a second (16: a bucket in 63 s).
+	#Range: 1 ~ 100000
+	perSecond = 16

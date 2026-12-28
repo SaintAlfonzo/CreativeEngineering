@@ -114,7 +114,6 @@ global.CB.recipes(() => {
 	add(ef.glowing, gamblersTea)
 	add(ef.night_vision, gamblersTea)
 	add(ef.wither, gamblersTea)
-	add('alexsmobs:oiled', i.fish_oil)
 	// Fungi Delight (Creative Delight member) gives Weak Stomach from code when a food in its alcohol_reaction tag is
 	// eaten (ModEffectEvents; ui/effects #12). Burrowing comes only from its potions, which JEED lists by itself.
 	add('fungidelight:weak_stomach', i.t_fungi_alcohol_reaction)

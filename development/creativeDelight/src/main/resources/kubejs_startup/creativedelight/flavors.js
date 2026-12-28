@@ -122,14 +122,13 @@ global.flavor = {
 		saturation: 2, needs: 'ends_delight', families: meats, add: grilledSkewers },
 	glowing_sauce: { id: 'creativedelight:glowing_sauce', name: 'Glowing Sauce', kind: 'sauce', item: i.glowingsauce, // G5 (needs)
 		saturation: 2, needs: 'hostiledelight', families: meats, add: grilledSkewers },
-	ardent_sauce: { id: 'creativedelight:ardent_sauce', name: 'Ardent Sauce', kind: 'sauce', item: i.ardentsauce, // G5 (needs)
-		saturation: 2, needs: 'hostiledelight', families: meats, add: grilledSkewers },
+	ardent_sauce: { id: 'creativedelight:ardent_sauce', name: 'Blazing Sauce', kind: 'sauce', item: i.ardentsauce, // G5 (needs)
+		saturation: 2, effects: [{ effect: ef.fire_resistance, duration: 600, amplifier: 0 }], needs: 'hostiledelight', families: meats, add: grilledSkewers },
 	relish: { id: 'creativedelight:relish', name: 'Relish', kind: 'sauce', item: [i.relish_jar, i.relish_bottle],
 		saturation: 2, needs: 'vintagedelight', families: meats, add: grilledSkewers },
 	// Grilled (food/seasoning #13, #22): put on only by the Grill when a flipped raw skewer or meat finishes (station: no
 	// craft, no foods). It also adds [food] grilledFlavorSlots flavor slots. Does not count toward
-	// [food] maxFlavors unless grilledCountsTowardMax. Combines with any flavor. Combos (wrap, sandwich, bibimbap) drop
-	// it from the skewers they hold (O35).
+	// [food] maxFlavors unless grilledCountsTowardMax. Combines with any flavor.
 	grilled: { id: 'barbequesdelight:grilled', name: 'Grilled', saturation: 2, station: true, addsSlots: true, combinesAll: true,
 		needs: 'barbequesdelight', families: [], add: [] },
 }

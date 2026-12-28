@@ -42,6 +42,8 @@ public final class BrainFreeze {
 	public static final String MESSAGE = "message.creativedelight.brain_freeze";
 
 	private static final Map<UUID, BrainFreezeRoll> ROLLS = new HashMap<>();
+	/** Creative Atmosphere's frost immunity: no brain freeze under it. Looked up by id, that jar may be absent. */
+	private static final ResourceLocation FROST_IMMUNITY = new ResourceLocation("creativeatmosphere", "frost_immunity");
 	private static MobEffect effect;
 
 	private BrainFreeze() {}
@@ -58,6 +60,8 @@ public final class BrainFreeze {
 		if (!cfg.enabled.get()) return;
 		ItemStack stack = event.getItem();
 		if (stack.isEmpty() || !stack.is(COLD_FOODS)) return;
+		MobEffect immune = ForgeRegistries.MOB_EFFECTS.getValue(FROST_IMMUNITY);
+		if (immune != null && player.hasEffect(immune)) return;
 		BrainFreezeRoll roll = ROLLS.computeIfAbsent(player.getUUID(), u -> new BrainFreezeRoll());
 		int seconds = roll.eat(player.level.getGameTime(), cfg.windowSeconds.get() * 20L, cfg.chanceStep.get(),
 				cfg.lengths.get(), player.getRandom()::nextDouble);

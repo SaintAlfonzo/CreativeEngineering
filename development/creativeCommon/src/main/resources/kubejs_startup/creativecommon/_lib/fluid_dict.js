@@ -67,6 +67,8 @@ f.dread_nog = 'brewinandchewin:dread_nog';
 f.dragon_brew = 'brewinandchewin:dragon_brew'; // registered by the 1.4.0 build
 f.flaxen_cheese = 'brewinandchewin:flaxen_cheese';
 f.scarlet_cheese = 'brewinandchewin:scarlet_cheese';
+f.red_mushroom_cheese = 'creativedelight:red_mushroom_cheese';
+f.warped_cheese = 'creativedelight:warped_cheese';
 
 //Create: Central Kitchen
 f.apple_cider = 'create_central_kitchen:apple_cider';

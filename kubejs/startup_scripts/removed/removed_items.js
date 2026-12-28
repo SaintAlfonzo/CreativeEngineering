@@ -397,12 +397,6 @@ global.removedItems.push(
 	// Alex's Mobs' crow does not spawn: Hearth and Harvest's crow replaces it (plan_hearth_crow_swap.md 6.3; spawn rule
 	// no_alexsmobs_crow in mob_spawns.json, crowSpawnWeight 0). Crows already in saves stay.
 	i.spawn_egg_crow,
-	// Barbeque's Delight's Bibimbap is dropped from the pack (plan_wood_bucket_batch_1121.md R18).
-	i.bibimbap,
-	// and its Kebab Wrap and Kebab Sandwich (owner ruling, skewers #1; plan_meals_rolls_bbq.md assumption 4). Their
-	// assembly incomplete items stay registered (Creative Delight cd_transition_items.js) with no recipe.
-	i.kebab_wrap,
-	i.kebab_sandwich,
 	// Create: Dreams & Desires' gilded rose tools and excavation drill leave the pack (plan_item_physics_2.md P6,
 	// TODO item-physics #19). Recipes removed in creativeengineering/kubejs/engineering/dreams_desires.js.
 	i.gilded_rose_sword,

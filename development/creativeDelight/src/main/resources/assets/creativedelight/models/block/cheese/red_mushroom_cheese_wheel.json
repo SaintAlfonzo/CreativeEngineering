@@ -1,0 +1,9 @@
+{
+  "parent": "brewinandchewin:block/cheese_wheel_template",
+  "textures": {
+    "top": "creativedelight:block/cheese/red_mushroom_cheese_wheel_top",
+    "side": "creativedelight:block/cheese/red_mushroom_cheese_wheel_side",
+    "bottom": "creativedelight:block/cheese/red_mushroom_cheese_wheel_bottom",
+    "particle": "creativedelight:block/cheese/red_mushroom_cheese_wheel_top"
+  }
+}

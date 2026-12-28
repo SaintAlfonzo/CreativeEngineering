@@ -42,14 +42,14 @@ public final class CompartmentPacks {
 		addWorldgen(event);
 		addModData(event);
 		List<Row> on = ROWS.stream().filter(Row::on).toList();
-		if (on.isEmpty()) return;
 		// Textures built from the installed mods' own art (compat/art/CompartmentArt): client resource pack only.
-		if (event.getPackType() == PackType.CLIENT_RESOURCES) {
+		boolean cherry = Compartments.loaded("vinery");
+		if (event.getPackType() == PackType.CLIENT_RESOURCES && (cherry || !on.isEmpty())) {
 			boolean cfb = on.stream().anyMatch(r -> r.compartment().equals(Compartments.CFB));
 			boolean incubation = on.stream().anyMatch(r -> r.compartment().equals(Compartments.INCUBATION));
 			BuiltInPacks.addMemory(event, PackType.CLIENT_RESOURCES, CreativeDelight.MOD_ID + "_compartment_art",
 					"Creative Delight: textures built from installed mods", Pack.Position.BOTTOM,
-					() -> com.SaintAlfonzo.creativedelight.compat.art.CompartmentArt.files(cfb, incubation));
+					() -> com.SaintAlfonzo.creativedelight.compat.art.CompartmentArt.files(cfb, incubation, cherry));
 		}
 		Path root = ModList.get().getModFileById(CreativeDelight.MOD_ID).getFile().findResource("packs");
 		for (Row row : on) {

@@ -56,6 +56,8 @@ WOODS = {
 	'azalea': ('Azalea', 'quark__azalea_planks'),
 	'bamboo': ('Bamboo', 'quark__bamboo_planks'),
 	'driftwood': ('Driftwood', 'upgrade_aquatic__driftwood_planks'),
+	'blossom': ('Blossom', None),  # no reference art: built on the client only (ArtRecipes.PLANKS)
+	'cherry': ('Cherry', None),
 }
 
 RACKS = {

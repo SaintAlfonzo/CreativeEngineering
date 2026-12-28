@@ -18,7 +18,8 @@
 //   cooking trio    breadCook, fruitCook, veggieCook, meatCook, fishCook, eggCook (input, output): furnace, smoker and campfire
 //   oven            cakeBake (flavor, cake, second)  baked base + frosting + 2 flavor (or flavor + second) by hand; raw base in the oven
 //                   pieBake (flavor, pie, can)       crust + 3 flavor + 2 sweet; with a filling can key also the pot
-//                                                     filling and crust + full can
+//                                                     filling and crust + full can; plus pieAssemble
+//                   pieAssemble (steps, pie, loops)  the sequenced assembly on a pie crust, 1 pie
 //                   cheesecakeBake (flavor, cheesecake)  crust + 3 flavor + 1 sweet + a cheese or a milk (bottle or bucket)
 //                   cookieBake (flavor, cookie, second)  cookie dough + 2 flavor (or flavor + second) -> 12
 //                   muffinBake (fruit, muffin, second)  oven 4 on paper; no Cooking Pot route (the mod's pot recipe goes)
@@ -160,14 +161,18 @@ global.CD.food = function (e) {
 				ware.cake)
 		},
 		// can: the filling can's global.item key (its can json's "pie"), or nothing for a pie with no can
-		pieBake(flavour, output, can) {
+		// steps, loops: another assembly than the oven's parts one by one (the chorus pie's)
+		pieBake(flavour, output, can, steps, loops) {
 			F._sweep(output)
 			var s = suffix(output, '')
 			R.ceBaking([i.pie_crust, n(flavour, 3), SWEET, SWEET], Item.of(output, 1), e, s, ware.pie)
+			F.pieAssemble(steps || [flavour, flavour, flavour, SWEET, SWEET], output, loops)
 			if (!can) return
 			R.fdCooking([flavour, flavour, flavour, SWEET, SWEET], Item.of(i[can], 1), e, can + '_pot', V.bake.exp, V.bake.time, i.empty_can)
 			R.ceBaking([i.pie_crust, i[can]], Item.of(output, 1), e, s + '_from_filling', ware.pie)
 		},
+		// The flavor goes on first: it tells the pies on one crust apart (tools/assembly_clash.py)
+		pieAssemble(steps, output, loops) { F.assemble(i.pie_crust, steps, Item.of(output, 1), loops) },
 		// Cheesecakes (Rustic Delight's three; owner ruling F4): a pie with a cheese wedge or slice, a milk bottle or a
 		// milk bucket in one slot; one sweet so it fits the oven's 6 slots (crust, 3 flavor, sweet, cheese or milk).
 		// Sweet Berry Cheesecake is the pack's Sweet Berry Pie and stays a plain pie.

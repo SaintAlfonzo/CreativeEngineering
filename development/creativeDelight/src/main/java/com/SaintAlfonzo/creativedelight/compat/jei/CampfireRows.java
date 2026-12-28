@@ -80,7 +80,7 @@ public final class CampfireRows {
 			JsonObject onFuel = ing("block", "minecraft:campfire", LIT);
 			JsonObject fuel = ing("block_tag", CampfireRain.RAIN_PROOF_FUEL.location().toString(), "Under the campfire");
 			rows.add(row(List.of(onFuel, fuel), rain(), List.of(ing("block", "minecraft:campfire", "Stays lit")),
-					List.of("Rain never puts it out on coal or charcoal."), false));
+					List.of("Rain never puts it out on one of these blocks."), false));
 
 			if (!Blocks.SOUL_CAMPFIRE.defaultBlockState().is(CampfireRain.RAIN_DOUSES)
 					&& (!unlitMod || tomlInt(unlitCfg, "unlitcampfire.soulCampfireRainUnlitTime", -1) < 0)) {

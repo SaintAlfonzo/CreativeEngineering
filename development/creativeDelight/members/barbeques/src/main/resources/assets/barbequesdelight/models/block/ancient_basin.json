@@ -1,0 +1,7 @@
+{
+  "parent": "barbequesdelight:custom/basin",
+  "textures": {
+    "0": "quark:block/stripped_ancient_log",
+    "particle": "quark:block/stripped_ancient_log"
+  }
+}

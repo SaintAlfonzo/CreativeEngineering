@@ -6,10 +6,13 @@
   "plugin": "com.SaintAlfonzo.creativedelight.compat.CDMixinPlugin",
   "mixins": [
     "fruitsdelight.FruitsDelightFoodDataAnchorMixin",
+    "alexsmobs.FishOilNoOiledMixin",
+    "hostiledelight.DioxideBrewingMixin",
     "hostiledelight.DioxideDrownMixin",
     "hostiledelight.CollapsingHurtMixin",
     "hostiledelight.EnderCreamCookieXpMixin",
     "hostiledelight.EnderCreamXpMixin",
+    "hostiledelight.PlainEffectProceduresMixin",
     "mysteriousmountainlib.MmlibFoodPropertiesMixin",
     "upgradeaquatic.MulberryJamMasonJarMixin",
     "fruitsdelight.FruitsDelightLeafCheckMixin",
@@ -81,6 +84,7 @@
     "solapplepie.LunchboxFoodOnlyMixin",
     "solapplepie.LunchboxMenuMixin",
     "solapplepie.LunchboxOrderMixin",
+    "solapplepie.LunchboxSyncMixin",
     "quark.QuarkTopHalfHarvestMixin",
     "thedirtystuff.TobaccoPlacementMixin",
     "farmersrespite.TeaBushSoilMixin",
@@ -108,6 +112,7 @@
     "create.HarvesterWeedsMixin"
   ],
   "client": [
+    "hostiledelight.LiteralTooltipMixin",
     "minecraft.BreakOverlayClipMixin",
     "farmersdelight.CookingPotScreenRemainderMixin",
     "farmersrespite.KettleScreenRemainderMixin",

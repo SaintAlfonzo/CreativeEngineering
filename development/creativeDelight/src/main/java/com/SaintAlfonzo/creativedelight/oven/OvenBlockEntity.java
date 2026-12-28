@@ -1,5 +1,6 @@
 package com.SaintAlfonzo.creativedelight.oven;
 
+import com.SaintAlfonzo.creativedelight.CDConfig;
 import com.SaintAlfonzo.creativecompat.compat.RemainderView;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,10 +29,12 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -162,9 +165,11 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Remain
 		if (level == null) return Optional.empty();
 
 		if (lastRecipeID != null) {
-			Optional<? extends Recipe<?>> last = level.getRecipeManager().byKey(lastRecipeID);
-			if (last.isPresent() && last.get() instanceof BakingRecipe recipe) {
-				if (recipe.matches(wrapper, level)) {
+			Recipe<?> known = level.getRecipeManager().byKey(lastRecipeID).orElse(null);
+			BakingRecipe recipe = BakingRecipe.of(known);
+			if (recipe != null) {
+				// a smoked food only bakes without bakeware, so one put in ends it
+				if (recipe.matches(wrapper, level) && (known instanceof BakingRecipe || wrapper.getItem(TOOL_SLOT).isEmpty())) {
 					return Optional.of(recipe);
 				}
 				if (recipe.getResultItem().sameItem(getMeal())) {
@@ -174,7 +179,8 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Remain
 		}
 
 		if (checkNewRecipe) {
-			Optional<BakingRecipe> recipe = level.getRecipeManager().getRecipeFor(OvenRegistry.BAKING_TYPE.get(), wrapper, level);
+			Optional<BakingRecipe> recipe = level.getRecipeManager().getRecipeFor(OvenRegistry.BAKING_TYPE.get(), wrapper, level)
+					.or(() -> getSmokingRecipe(wrapper));
 			if (recipe.isPresent()) {
 				ResourceLocation newRecipeID = recipe.get().getId();
 				if (lastRecipeID != null && !lastRecipeID.equals(newRecipeID)) {
@@ -187,6 +193,23 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Remain
 
 		checkNewRecipe = false;
 		return Optional.empty();
+	}
+
+	/**
+	 * A smoker recipe for the one food in the oven (cooking/oven #7), after every baking recipe. Not while bakeware lies in the
+	 * tool slot: the parts of a cake or pie go in one by one, and the first egg must not fry meanwhile.
+	 */
+	private Optional<BakingRecipe> getSmokingRecipe(RecipeWrapper wrapper) {
+		if (!CDConfig.COOKING.ovenSmoking.get() || !wrapper.getItem(TOOL_SLOT).isEmpty()) return Optional.empty();
+		ItemStack food = ItemStack.EMPTY;
+		for (int i = 0; i < BakingRecipe.INPUT_SLOTS; ++i) {
+			ItemStack stack = wrapper.getItem(i);
+			if (stack.isEmpty()) continue;
+			if (!food.isEmpty()) return Optional.empty();
+			food = stack;
+		}
+		return level.getRecipeManager().getRecipeFor(RecipeType.SMOKING, new SimpleContainer(food), level)
+				.map(BakingRecipe::of).filter(r -> r.matches(wrapper, level));
 	}
 
 	private boolean hasInput() {
@@ -374,7 +397,8 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Remain
 	public void popUsedExperience(Level level, Vec3 pos) {
 		for (Object2IntMap.Entry<ResourceLocation> entry : usedRecipeTracker.object2IntEntrySet()) {
 			level.getRecipeManager().byKey(entry.getKey()).ifPresent(recipe -> {
-				if (level instanceof ServerLevel serverLevel && recipe instanceof BakingRecipe baking) {
+				BakingRecipe baking = BakingRecipe.of(recipe);
+				if (level instanceof ServerLevel serverLevel && baking != null) {
 					splitAndSpawnExperience(serverLevel, pos, entry.getIntValue(), baking.getExperience());
 				}
 			});

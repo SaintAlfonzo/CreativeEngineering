@@ -42,8 +42,7 @@ ServerEvents.tags('item', e => {
 		// hostiledelight
 		// (Rotten Pie, Green Pie and Green Eggs and Ham are not saltable: largecontent/mod-additions #48)
 		i.aurorasoup, i.carrotmite, i.cookedguardianfillet, i.cookedrottenham, i.glimmeringchowder,
-		i.glowpasta, i.guardianburger, i.guardianross, i.guardiansandwich, i.guardiansashimi,
-		i.guardiansoup, i.guardiantartar, i.miteymeal,
+		i.glowpasta, i.guardianross, i.guardiansashimi, i.guardiantartar, i.miteymeal,
 		// miners_delight
 		i.baked_spider_leg, i.bat_rolls, i.bat_soup, i.cave_hamburger, i.cooked_arthropod, i.glow_ink_pasta,
 		i.insect_sandwich, i.insect_stew, i.insect_wrap, i.seasoned_arthropods, i.squid_sandwich,

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "creativedelight:block/cheese/unripe_warped_cheese_wheel"
+    },
+    "age=1": {
+      "model": "creativedelight:block/cheese/semiripe_warped_cheese_wheel"
+    }
+  }
+}

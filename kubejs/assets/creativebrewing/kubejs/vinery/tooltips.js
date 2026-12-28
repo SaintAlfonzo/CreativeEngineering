@@ -14,7 +14,6 @@ ItemEvents.tooltip(e => {
 	// itself (DrinkBlockItem.BottleSize), since the sizes live in its code; these are the lines it doesn't write.
 	addTooltips(e,
 		// Processing
-		[i.grapevine_pot, ['Fill with grapes of one type, then jump on it to press juice (counts in JEI)', col.norm]],
 		[i.wine_press, ['Mashes apples, then turns the mash and a wine bottle into apple juice', col.norm]],
 		[i.fermentation_barrel, ['Pour in juice (one type at a time) and add the ingredients and a wine bottle', col.norm],
 			['Sneak right-click with an empty hand to pour the juice out', col.norm]],

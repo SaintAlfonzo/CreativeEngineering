@@ -3,7 +3,7 @@
   "containers": [
     {
       "filled": [
-        "hostiledelight:guardiansoup"
+        "oceansdelight:bowl_of_guardian_soup"
       ],
       "empty": "minecraft:bowl",
       "capacity": 1
@@ -12,9 +12,9 @@
   "flowing_texture": "moonlight:soft_fluids/potion_flow",
   "food": {
     "divider": 1,
-    "item": "hostiledelight:guardiansoup"
+    "item": "oceansdelight:bowl_of_guardian_soup"
   },
-  "from_mod": "hostiledelight",
+  "from_mod": "oceansdelight",
   "still_texture": "moonlight:soft_fluids/soup_liquid",
-  "translation_key": "item.hostiledelight.guardiansoup"
+  "translation_key": "item.oceansdelight.bowl_of_guardian_soup"
 }

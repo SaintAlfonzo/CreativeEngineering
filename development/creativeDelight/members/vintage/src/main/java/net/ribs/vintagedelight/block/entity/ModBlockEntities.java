@@ -13,6 +13,9 @@ public class ModBlockEntities {
     public static final RegistryObject<BlockEntityType<FermentingJarBlockEntity>> FERMENTING_JAR_BE = BLOCK_ENTITIES.register("fermenting_be",
         () -> BlockEntityType.Builder.of(FermentingJarBlockEntity::new, ModBlocks.FERMENTING_JAR.get()).build(null));
 
+    public static final RegistryObject<BlockEntityType<MixedMasonJarBlockEntity>> MIXED_MASON_JARS_BE = BLOCK_ENTITIES.register("mixed_mason_jars",
+        () -> BlockEntityType.Builder.of(MixedMasonJarBlockEntity::new, ModBlocks.MIXED_MASON_JARS.get()).build(null));
+
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);
     }

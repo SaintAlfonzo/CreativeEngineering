@@ -266,7 +266,7 @@ NAME_RULES = [
 							  'cooked fried baked grilled smoked dried jerky sausage ham bacon steak cutlet fillet '
 							  'slice pudding tart muffin donut candy chocolate cheese butter cream jam jelly honey '
 							  'syrup dumpling sushi taco wrap bun toast waffle pancake omelet meal dish feast '
-							  'platter skewer kebab dough batter crust biscuit cracker popsicle', parts='')),
+							  'platter skewer dough batter crust biscuit cracker popsicle', parts='')),
 	('organic',    dict(words='bone flesh meat beef pork porkchop chicken mutton venison duck goose fish cod salmon '
 							  'shrimp crab squid tentacle hide leather pelt fur feather slime membrane scale scute '
 							  'shell claw tooth teeth fang horn antler egg eye heart gland sac tongue tail wing beak '

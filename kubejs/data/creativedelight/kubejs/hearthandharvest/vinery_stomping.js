@@ -1,7 +1,8 @@
 // requires: creativedelight
 // requires: hearthandharvest
 // requires: vinery
-// Stomping Basin mirrors of every Vinery Grapevine Pot pressing (plan_bugfix_1114 3.10, owner). The pot turns 3 grapes
+// The Stomping Basin presses Vinery's grapes in place of Vinery's Grapevine Pot, which is out of the pack
+// (alcohol/vineryport #29; swaps/merges_vinery_pot.json). The pot turned 3 grapes
 // of one type and an empty wine bottle into that type's juice bottle (GrapevinePotBlock GRAPES_PER_BOTTLE, takeJuice).
 // The list is Vinery's GrapeTypeRegistry with a fruit and a bottle (read): red, white, savanna, taiga and jungle, red
 // and white each. Hops are a lattice type with no juice and are skipped. No other Vinery stomping exists: the donor
@@ -14,6 +15,7 @@ ServerEvents.recipes(e => {
 	var R = global.NCH.forPack('creativedelight')
 
 	global.CD.recipes(() => {
+		R.remove({ id: 'vinery:grapevine_pot' }, e)
 		;[
 			[i.red_grape,           i.red_grapejuice_wine_bottle,      'red_grapejuice'],
 			[i.white_grape,         i.white_grapejuice_wine_bottle,    'white_grapejuice'],
