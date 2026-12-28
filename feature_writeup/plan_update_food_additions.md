@@ -19,6 +19,11 @@ number and order the owner sets.
 |---|---|---|
 | `food/drinks #11` | plan_food_farming.md | 2026-12-18 |
 
+## Notes
+
+- `dairy-fats-and-batter #14` (owner, 2026-12-28): Vintage Delight's cheese leaves the pack in 1.4.0 (`#13`). Reevaluate it
+  here as a use for Cheese Curds.
+
 ## Order
 
 Not set; the owner orders keyed updates later.
