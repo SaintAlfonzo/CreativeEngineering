@@ -195,3 +195,38 @@ breakdowns in code and both config copies, small Java edits in `ShieldCategory`,
 - `position` and `flags` were read per source class. Mods that build sources through a shared helper (Collective, PuzzlesLib)
   cannot be tied to an id, so a source could be missing.
 - `ieAcid`, `cannon_damage_type` and `overloaded_machine` have no caller that was found; they may never occur.
+
+## 8. Where each damage type goes (OB5, owner 2026-12-27: "sort the damage types")
+
+State after build plan B74, B87 to B91 and the sorting below. Percent blocked by a raised shield; a hit that leaves less than 1
+is blocked in full (B91).
+
+| Shield group | Damage | Copper | Gold | Iron | Diamond | Netherite | Echo | Felsic | Dragon |
+|---|---|---|---|---|---|---|---|---|---|
+| Physical, facing it | melee, arrows and thrown items, bullets, fireballs, explosions, turret bullets; falling blocks looking up; landing on dripstone or an icicle looking down | 40 | 50 | 60 | 70 | 80 | 90 | 95 | 100 |
+| Spikes and thorny plants, any side | cactus, berry bush, wither roots, beanstalk, barbed pane, barbed wire, razor wire, bamboo spikes, guardian spines | 0 | 0 | 0 | 70 | 80 | 90 | 95 | 100 |
+| Fire | flame and fire fan hits | 0 | 30 | 25 | 50 | 100 | 100 | 100 | 100 |
+| Burning ticks | on fire, in fire, magma, stoves | 0 | 0 | 0 | 0 | 100 | 100 | 100 | 100 |
+| Half fire, half physical | foxhound bite, incendiary minigun, Dragon's Breath round | 20 | 40 | 42.5 | 60 | 90 | 95 | 97.5 | 100 |
+| Magic | potions, thorns, sonic boom, dragon breath and its fan, life drain, relics | 0 | 30 | 0 | 25 | 50 | 60 | 75 | 100 |
+| Electric | lightning, Tesla coil, live wires, taser | 50 | 30 | 0 | 0 | 0 | 50 | 75 | 100 |
+| Cold | powder snow and freezing hits (`gear/shields #3`: from echo up only) | 0 | 0 | 0 | 0 | 0 | 50 | 75 | 100 |
+| Chemical | acid | 0 | 30 | 0 | 0 | 0 | 50 | 75 | 100 |
+| Never blocked | lava; Poison, Wither, Toxin and Copper Poisoning ticks; ordinary falls, drowning, suffocation, hunger, void; crushing and cutting machines | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+The half and half row is the average of the fire and physical rows (agent reading of B88).
+
+The sorting itself changes no number:
+
+| Damage id | From | Goes to tag | On a shield |
+|---|---|---|---|
+| `matter_cannon` | AE2 matter cannon | firearm | physical, facing it |
+| `oldguns.firearm`, `oldguns.artillery` | Old Guns bullets, cannon and rockets | firearm | physical, facing it |
+| `spinning_rotor` | Power Grid generator rotor | blunt | never blocked (no position) |
+| `biomancy.primordial_spikes`, `biomancy.chest_bite`, `biomancy.spike_fall_on`, `biomancy.spike_impale` | Biomancy spikes and chest bite | piercing | never blocked (armor-piercing) |
+| `creativeatmosphere.hypothermia`, `.heatstroke`, `.spicy_burn` | body temperature, spicy food | environmental | never blocked |
+| `infection`, `biomancy.bleed`, `biomancy.corrosive_acid`, `brewinandchewin.cardiacArrest` | effect ticks | none, on purpose | never blocked; a tag would make some of them blockable |
+| `slap`, `spear`, `Console`, `despawn`, `nether`, `Stuck-damage`, `Default` | MineColonies, not in the pack | removed | nothing uses them; check `spear` against the other jars first |
+
+Mob hits without a tag of their own (skirmisher, legioner, clay golem, archer, jellyfish) and the Biomancy tooth and acid shots need
+none: their live flags already make them melee or projectile.
