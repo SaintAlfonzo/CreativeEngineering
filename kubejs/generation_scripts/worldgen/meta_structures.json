@@ -260,14 +260,14 @@
       ]
     },
     "creativeworldgen:meta/pillager_tower_siege": {
-      "note": "A standard pillager outpost tower (vanilla or Towns & Towers) with 1 or 2 siege-weapon camps or pillager camps around it.",
+      "note": "A standard pillager outpost tower (vanilla or Towns & Towers) with 1 or 2 siege-weapon camps or pillager camps around it. Share 0.35 -> 0.175: half as common (structures/rates #1, owner, 2026-12-27).",
       "type": "creativeworldgen:meta",
       "biomes": "#minecraft:is_overworld",
       "step": "surface_structures",
       "terrain_adaptation": "beard_thin",
       "spawn_overrides": {},
       "anchor": "#creativeworldgen:meta/pillager_towers",
-      "share": 0.35,
+      "share": 0.175,
       "parts": [
         {
           "structures": "#creativeworldgen:meta/pillager_outworks",
@@ -285,14 +285,14 @@
       ]
     },
     "creativeworldgen:meta/pillager_great_tower_siege": {
-      "note": "A large pillager tower (Mysticrift) with 2 to 4 siege-weapon camps or pillager camps around it.",
+      "note": "A large pillager tower (Mysticrift) with 2 to 4 siege-weapon camps or pillager camps around it. Share 0.3 -> 0.15: half as common (structures/rates #1, owner, 2026-12-27).",
       "type": "creativeworldgen:meta",
       "biomes": "#minecraft:is_overworld",
       "step": "surface_structures",
       "terrain_adaptation": "beard_thin",
       "spawn_overrides": {},
       "anchor": "#creativeworldgen:meta/pillager_large_towers",
-      "share": 0.3,
+      "share": 0.15,
       "parts": [
         {
           "structures": "#creativeworldgen:meta/pillager_outworks",
@@ -310,14 +310,14 @@
       ]
     },
     "creativeworldgen:meta/pillager_stronghold_siege": {
-      "note": "A special pillager outpost (a Towns & Towers fort or the mushroom tower) with 2 or 3 siege-weapon camps or pillager camps around it.",
+      "note": "A special pillager outpost (a Towns & Towers fort or the mushroom tower) with 2 or 3 siege-weapon camps or pillager camps around it. Share 0.4 -> 0.2: half as common (structures/rates #1, owner, 2026-12-27).",
       "type": "creativeworldgen:meta",
       "biomes": "#minecraft:is_overworld",
       "step": "surface_structures",
       "terrain_adaptation": "beard_thin",
       "spawn_overrides": {},
       "anchor": "#creativeworldgen:meta/pillager_strongholds",
-      "share": 0.4,
+      "share": 0.2,
       "parts": [
         {
           "structures": "#creativeworldgen:meta/pillager_outworks",
@@ -335,14 +335,14 @@
       ]
     },
     "creativeworldgen:meta/pillager_camp_siege": {
-      "note": "A pillager camp with 1 or 2 more camps and 1 or 2 siege-weapon camps: 2 to 3 camps and 1 to 2 siege weapons in all.",
+      "note": "A pillager camp with 1 or 2 more camps and 1 or 2 siege-weapon camps: 2 to 3 camps and 1 to 2 siege weapons in all. Share 0.2 -> 0.1: half as common (structures/rates #1, owner, 2026-12-27).",
       "type": "creativeworldgen:meta",
       "biomes": "#minecraft:is_overworld",
       "step": "surface_structures",
       "terrain_adaptation": "beard_thin",
       "spawn_overrides": {},
       "anchor": "#creativeworldgen:meta/pillager_camps",
-      "share": 0.2,
+      "share": 0.1,
       "parts": [
         {
           "structures": "#creativeworldgen:meta/pillager_camps",
@@ -1133,14 +1133,14 @@
       ]
     },
     "creativeworldgen:meta/village_siege_ring": {
-      "note": "A village under siege: 2 to 6 illager siege weapons around it (open land only: the siege camps' own biomes).",
+      "note": "A village under siege: 2 to 6 illager siege weapons around it (open land only: the siege camps' own biomes). Share 0.04 -> 0.02: half as common (structures/rates #1, owner, 2026-12-27).",
       "type": "creativeworldgen:meta",
       "biomes": "#minecraft:is_overworld",
       "step": "surface_structures",
       "terrain_adaptation": "beard_thin",
       "spawn_overrides": {},
       "anchor": "#creativeworldgen:meta/villages",
-      "share": 0.04,
+      "share": 0.02,
       "parts": [
         {
           "structures": "#creativeworldgen:meta/siege_weapons",
@@ -1159,14 +1159,14 @@
       ]
     },
     "creativeworldgen:meta/village_siege_camp": {
-      "note": "A village under siege from one side: 2 to 6 illager siege weapons grouped within 40 blocks of each other outside it.",
+      "note": "A village under siege from one side: 2 to 6 illager siege weapons grouped within 40 blocks of each other outside it. Share 0.04 -> 0.02: half as common (structures/rates #1, owner, 2026-12-27).",
       "type": "creativeworldgen:meta",
       "biomes": "#minecraft:is_overworld",
       "step": "surface_structures",
       "terrain_adaptation": "beard_thin",
       "spawn_overrides": {},
       "anchor": "#creativeworldgen:meta/villages",
-      "share": 0.04,
+      "share": 0.02,
       "parts": [
         {
           "structures": "#creativeworldgen:meta/siege_weapons",

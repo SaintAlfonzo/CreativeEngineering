@@ -349,7 +349,7 @@
     },
     {
       "id": "loading_tips:campfires_can_cook_four_items",
-      "text": "Campfires place unlit and cook four items; rain puts one out unless a coal or charcoal block is under it"
+      "text": "Campfires place unlit and cook four items; rain puts one out unless a hay bale, thatch, coal, charcoal, coke or dried kelp block is under it"
     },
     {
       "id": "loading_tips:bells_alert_villagers_to_raids",

@@ -199,3 +199,5 @@ Deploy your own PiHole!
 OCD ain't cute!
 Thomas Edison is a fraud!
 Stience!
+ISO 8601!
+Free and Open Source!

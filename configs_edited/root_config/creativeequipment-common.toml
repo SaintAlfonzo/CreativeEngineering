@@ -764,7 +764,7 @@
 			#Range: 0 ~ 100
 			magic = 0
 			#Range: 0 ~ 100
-			physical = 20
+			physical = 40
 			#Range: 0 ~ 100
 			elemental = 0
 
@@ -840,7 +840,7 @@
 			#Range: 0 ~ 100
 			magic = 30
 			#Range: 0 ~ 100
-			physical = 30
+			physical = 50
 			#Range: 0 ~ 100
 			elemental = 30
 
@@ -916,7 +916,7 @@
 			#Range: 0 ~ 100
 			magic = 25
 			#Range: 0 ~ 100
-			physical = 50
+			physical = 70
 			#Range: 0 ~ 100
 			elemental = 0
 
@@ -992,7 +992,7 @@
 			#Range: 0 ~ 100
 			magic = 50
 			#Range: 0 ~ 100
-			physical = 60
+			physical = 80
 			#Range: 0 ~ 100
 			elemental = 0
 
@@ -1068,7 +1068,7 @@
 			#Range: 0 ~ 100
 			magic = 60
 			#Range: 0 ~ 100
-			physical = 70
+			physical = 90
 			#Range: 0 ~ 100
 			elemental = 50
 
@@ -1144,7 +1144,7 @@
 			#Range: 0 ~ 100
 			magic = 75
 			#Range: 0 ~ 100
-			physical = 80
+			physical = 95
 			#Range: 0 ~ 100
 			elemental = 75
 
@@ -1294,7 +1294,7 @@
 		#Percent (0-100) of the hit absorbed, per damage kind. 0 = not blocked. See the [shields] header.
 		[shields.iron.reduction]
 			#Range: 0 ~ 100
-			physical = 40
+			physical = 60
 			#Range: 0 ~ 100
 			elemental = 0
 			#Range: 0 ~ 100

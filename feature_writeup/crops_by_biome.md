@@ -541,7 +541,7 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 ### `creativeworldgen:wild/cave_carrots/lush` (Cave Carrot)
 
 - Rate 60 per chunk, height: Y bottom to 44
-- scans for a ceiling/floor; Only on moss: every chunk, 60 cave floor spots tried, Y 44 at most, in place of grass and moss carpet (wild-crops #22, owner, 2026-12-14). Comes on top of the three bands of cave_carrots.
+- scans for a ceiling/floor; Only on moss: every chunk, 6 cave floor spots tried, Y 44 at most, in place of grass and moss carpet: about 1.1 % of the open moss, the share the three bands of cave_carrots give the stone floors of other caves (those run before the moss and never see it). 60 spots gave 5.2 %, 20 gave 3.0 % (runs of 2026-12-17; owner, 2026-12-27, largecontent/mod-additions #7).
 - Added by: wild_crops.json mushroom_spawns:lush_cave_carrots
 - 1 biomes: lush_caves (underground)
 

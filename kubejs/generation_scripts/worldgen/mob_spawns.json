@@ -196,6 +196,23 @@
       "notes": "Chickens in every skylands biome, at twice the spring weight."
     },
     {
+      "id": "cow_sky",
+      "mob": "minecraft:cow",
+      "action": "set",
+      "weight": 24,
+      "min": 4,
+      "max": 4,
+      "where": [
+        "sky"
+      ],
+      "except": [
+        "terralith:skylands",
+        "terralith:skylands_winter"
+      ],
+      "label": "worldgen/biomes #3",
+      "notes": "Three times the cows (8 before) in the spring, summer and autumn skylands. More Mooblooms turns every cow there into a moobloom, so this is the moobloom rate."
+    },
+    {
       "id": "rabbit_savanna",
       "mob": "minecraft:rabbit",
       "action": "set",

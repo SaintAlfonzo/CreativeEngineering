@@ -22,7 +22,11 @@ ServerEvents.tags('block', e => {
 	// out the ones in rain_douses unless the block below is in rain_proof_fuel.
 	// Soul campfires stay out of rain_douses; Tinted Campfires aren't CampfireBlocks, so never ticked.
 	t.add(e, b.t_campfire_rain_douses, b.campfire)
-	t.add(e, b.t_campfire_rain_proof_fuel, [b.coal_block, b.quark_charcoal_block, b.architects_palette_charcoal_block])
+	t.add(e, b.t_campfire_rain_proof_fuel, [b.coal_block, b.quark_charcoal_block, b.architects_palette_charcoal_block,
+		// bale-like and packed fuels (1.4.0 ruling B68; tooltips.js names each); not rice or oat bales, not log piles
+		i.hay_bale, i.straw_bale, i.thatch, i.bamboo_thatch, i.frond_thatch, i.beachgrass_thatch, i.coke, i.petcoke_block,
+		i.biomass_pellet_block, i.dried_kelp_block, i.kelp_block, i.ochre_kelp_block, i.polar_kelp_block, i.thorny_kelp_block,
+		i.tongue_kelp_block])
 
 	// In-world dyeing (Supplementaries [tweaks.dye_blocks], SupplementariesDyeBlocksMixin). Blocks with a block entity
 	// never dye in world (sacks lost their contents, canvas signs their text); no_world_dye is for plain blocks the

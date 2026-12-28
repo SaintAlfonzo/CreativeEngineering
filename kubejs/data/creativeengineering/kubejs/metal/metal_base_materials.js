@@ -645,6 +645,21 @@ R.bulk('shapeless', [
 
 	[Item.of(i.plate_uranium, 9), i.plate_block_uranium, e],
 	[i.plate_block_uranium, Item.of(i.plate_uranium, 9), e],
+
+	[Item.of(i.plate_steel, 9), i.plate_block_steel, e],
+	[i.plate_block_steel, Item.of(i.plate_steel, 9), e],
+
+	[Item.of(i.plate_cast_iron, 9), i.plate_block_cast_iron, e],
+	[i.plate_block_cast_iron, Item.of(i.plate_cast_iron, 9), e],
+
+	[Item.of(i.plate_constantan, 9), i.plate_block_constantan, e],
+	[i.plate_block_constantan, Item.of(i.plate_constantan, 9), e],
+
+	[Item.of(i.plate_electrum, 9), i.plate_block_electrum, e],
+	[i.plate_block_electrum, Item.of(i.plate_electrum, 9), e],
+
+	[Item.of(i.plate_netherite, 9), i.plate_block_netherite, e],
+	[i.plate_block_netherite, Item.of(i.plate_netherite, 9), e],
 ]);
 
 // ---------- Create Plate pressing ----------

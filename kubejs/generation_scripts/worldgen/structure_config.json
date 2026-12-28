@@ -5850,7 +5850,7 @@
       "anchor": [
         "#creativeworldgen:meta/pillager_towers"
       ],
-      "share": 0.35,
+      "share": 0.175,
       "required_parts": [
         [
           "#creativeworldgen:meta/pillager_outworks"
@@ -5862,7 +5862,7 @@
       "anchor": [
         "#creativeworldgen:meta/pillager_large_towers"
       ],
-      "share": 0.3,
+      "share": 0.15,
       "required_parts": [
         [
           "#creativeworldgen:meta/pillager_outworks"
@@ -5874,7 +5874,7 @@
       "anchor": [
         "#creativeworldgen:meta/pillager_strongholds"
       ],
-      "share": 0.4,
+      "share": 0.2,
       "required_parts": [
         [
           "#creativeworldgen:meta/pillager_outworks"
@@ -5886,7 +5886,7 @@
       "anchor": [
         "#creativeworldgen:meta/pillager_camps"
       ],
-      "share": 0.2,
+      "share": 0.1,
       "required_parts": [
         [
           "#creativeworldgen:meta/pillager_camps"
@@ -6210,7 +6210,7 @@
       "anchor": [
         "#creativeworldgen:meta/villages"
       ],
-      "share": 0.04,
+      "share": 0.02,
       "required_parts": [
         [
           "#creativeworldgen:meta/siege_weapons"
@@ -6222,7 +6222,7 @@
       "anchor": [
         "#creativeworldgen:meta/villages"
       ],
-      "share": 0.04,
+      "share": 0.02,
       "required_parts": [
         [
           "#creativeworldgen:meta/siege_weapons"

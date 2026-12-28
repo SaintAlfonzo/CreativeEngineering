@@ -77,7 +77,7 @@ ServerEvents.recipes(e => {
 		// in place of Corn Delight's washed corn (dishes/ingredients #14).
 		R.remove({ id: 'corn_delight:tortilla_raw' }, e)
 		R.remove({ id: 'corn_delight:integration/create/splashing/tortilla_raw' }, e)
-		R.shaped(Item.of(i.tortilla_raw, 3), ['CCC', ' W '], { C: i.cornmeal, W: [i.water_bucket, i.water_bottle] }, e, 'tortilla_raw')
+		R.shaped(Item.of(i.tortilla_raw, 3), ['CCC', ' W '], { C: i.cornmeal, W: [i.t_buckets_water, i.water_bottle] }, e, 'tortilla_raw')
 		if (Platform.isLoaded('create')) {
 			R.createSplashing(i.tortilla_raw, i.cornmeal, e, 'cornmeal_tortilla_raw')
 		}

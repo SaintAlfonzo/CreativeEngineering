@@ -63,6 +63,7 @@ f.red_rum = 'brewinandchewin:red_rum';
 f.withering_dross = 'brewinandchewin:withering_dross';
 f.kombucha = 'brewinandchewin:kombucha';
 f.dread_nog = 'brewinandchewin:dread_nog';
+f.dragon_brew = 'brewinandchewin:dragon_brew'; // registered by the 1.4.0 build
 f.flaxen_cheese = 'brewinandchewin:flaxen_cheese';
 f.scarlet_cheese = 'brewinandchewin:scarlet_cheese';
 

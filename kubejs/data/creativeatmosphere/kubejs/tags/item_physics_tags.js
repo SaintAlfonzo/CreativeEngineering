@@ -54,10 +54,11 @@ ServerEvents.tags('item', e => {
 	})
 
 	// force-sink: wins over any float source (the families, other scripts, ItemPhysic's own list). D4 keeps the heavy
-	// powders here; the poisonous potato and the ender pearl and eye were owner picks before the families.
+	// powders here; the poisonous potato and the ender pearl and eye were owner picks before the families, the golden egg
+	// is item-physics #30 (the generated organic family floats eggs).
 	t.add(e, 'creativeatmosphere:physics/sinks', [
 		i.gunpowder, i.redstone, i.glowstone, i.blaze_powder, i.blaze_rod,
-		i.poisonous_potato, i.ender_pearl, i.ender_eye,
+		i.poisonous_potato, i.ender_pearl, i.ender_eye, i.golden_egg,
 	])
 })
 

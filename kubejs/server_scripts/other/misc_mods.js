@@ -163,5 +163,31 @@ if (Platform.isLoaded('domesticationinnovation')) {
 	R.shaped(i.hay_bed, ['HHH', 'PPP'], { H: i.hay_bale, P: i.planks }, e, 'hay_bed')
 }
 
+// ============================================================
+// Any water bucket, any leaves, any grass (1.4.0 rulings B14 and B13)
+// ============================================================
+
+// The wooden water bucket works where the water bucket does and comes back empty. Left on the metal bucket: recipes that
+// turn the bucket itself into something (Colored Water's dyed buckets, redstone acid, D&D's freezing), where a wooden
+// one would come back as metal.
+;[
+	{ mod: 'davebuildingmod', input: i.water_bucket },
+	{ id: 'create:crafting/appliances/dough' },
+	{ id: 'supplementaries:soap' },
+	{ id: /^lightmanscurrency:traders\/(large_)?vending_machine\/washing$/ },
+	{ id: 'biomancy:clay_ball_from_stone_powder' },
+	{ id: 'create_dd:crafting/fan_catalyst/splashing_sail' },
+	{ id: 'redeco:dripleaf_terrarium' },
+	{ id: 'cookingforblockheads:sink' },
+	{ id: 'engineersdecor:independent/small_freezer_recipe' },
+	{ id: 'miners_delight:copper_pot' },
+	{ id: 'vintagedelight:fermenting_jar' },
+	{ id: 'vintagedelight:oat_dough_from_water' },
+].forEach(filter => { R.replaceInput(filter, i.water_bucket, i.t_buckets_water, e) })
+
+R.replaceInput({ id: 'yuushya:sprouting_dirt' }, i.oak_leaves, i.t_leaves, e)
+R.replaceInput({ id: 'yuushya:sprouting_dirt' }, i.birch_leaves, i.t_leaves, e)
+R.replaceInput({ id: 'botania:redstone_root' }, i.fern, [i.t_grass_like, i.t_tall_grass_like], e)
+
 console.log('misc mods finished')
 })

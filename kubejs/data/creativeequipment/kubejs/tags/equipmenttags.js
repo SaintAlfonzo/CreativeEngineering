@@ -19,15 +19,14 @@ t.add(e, 'creativeequipment:bottled_air/fire_sources', [i.campfire, i.soul_campf
 // Armor Trims allowlist (gear/tuning #14, gear_tuning.md Armor Trims): only standard armor drawn on the vanilla armor
 // model can be trimmed. Creative Common compat/ArmorTrimsItemCache keeps only these in Armor Trims' trimmable list (smithing
 // table, JEI trim pages, the trimmed-item decorator, untrimming); an empty tag means no filter. Out: hats, mob heads,
-// diving gear, backtanks, goggles, Immersive Armors, Wardrobe, Botania and other custom models (audit: gear/tuning #16).
+// diving gear, backtanks, goggles, Immersive Armors, Wardrobe, Botania and other custom models (audit: gear/tuning #16);
+// leather and chainmail (1.4.0 ruling B72); Immersive Engineering steel and PneumaticCraft compressed iron (B85). 38 items.
 var trimPieces = ['helmet', 'chestplate', 'leggings', 'boots']
-var trimSets = ['leather', 'chainmail', 'iron', 'golden', 'diamond', 'netherite',  // vanilla
+var trimSets = ['iron', 'golden', 'diamond', 'netherite',  // vanilla
 	'copper', 'rose_gold', 'echo', 'felsic', 'dragon']                                // Everything Copper, rose gold, D&D echo, Felsic, Dragon Loot
 var trimmable = []
 trimSets.forEach(m => trimPieces.forEach(p => trimmable.push(i[m + '_' + p])))
-trimmable.push(i.turtle_helmet, i.upgraded_dragon_chestplate,
-	i.armor_steel_head, i.armor_steel_chest, i.armor_steel_legs, i.armor_steel_feet,  // Immersive Engineering steel
-	i.compressed_iron_helmet, i.compressed_iron_chestplate, i.compressed_iron_leggings, i.compressed_iron_boots)  // PneumaticCraft
+trimmable.push(i.turtle_helmet, i.upgraded_dragon_chestplate)
 t.add(e, i.t_trimmable_armor, trimmable)
 
 // Dragon-tier gear (every output of end_gear.js's dragonAssembly, dragonloot's own

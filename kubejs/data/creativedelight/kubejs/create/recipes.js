@@ -49,7 +49,7 @@ ServerEvents.recipes(e => {
 		// and its IE crusher flour recipes go (IE crushing below gives the pack's flour)
 		R.remove({ id: 'tmted:crusher/wheat_flour' }, e)
 		R.remove({ id: 'tmted:crusher/wheat_flour_from_bale' }, e)
-		R.shapeless(Item.of(i.dough, 1), [i.flour, i.water_bucket], e)
+		R.shapeless(Item.of(i.dough, 1), [i.flour, i.t_buckets_water], e)
 		if (Platform.isLoaded('immersiveengineering')) {
 			R.ieBottling(i.in_dough, f.t_water, i.flour, e, undefined, 250)
 			if (Platform.isLoaded('create_compressed')) {

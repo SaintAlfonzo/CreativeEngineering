@@ -305,13 +305,15 @@ var i = global.item;
 
 // ############################## Blocks ##############################
 
+	// Rain-proof fuel (#creativecommon:campfire/rain_proof_fuel, creativecompat blocktags.js: the same list; signal smoke
+	// via Creative Common CampfireSignalFuelMixin; gameplay/misc #2, 1.4.0 ruling B68)
+	[i.coal_block, i.charcoal_block, i.architects_palette_charcoal_block, i.hay_bale, i.straw_bale, i.thatch, i.bamboo_thatch,
+		i.frond_thatch, i.beachgrass_thatch, i.coke, i.petcoke_block, i.biomass_pellet_block, i.dried_kelp_block, i.kelp_block,
+		i.ochre_kelp_block, i.polar_kelp_block, i.thorny_kelp_block, i.tongue_kelp_block
+	].forEach(fuel => addTooltips(e, [fuel, ['A campfire on top stays lit in rain and sends signal smoke', col.norm]]));
+
 	addTooltips(e,
 		[i.hay_bale, ['Reduces fall damage', col.good]],
-		// Rain-proof fuel (#creativecommon:campfire/rain_proof_fuel, blocktags; signal smoke via Creative Common
-		// CampfireSignalFuelMixin; gameplay/misc #2)
-		[i.coal_block, ['A campfire on top stays lit in rain and sends signal smoke', col.norm]],
-		[i.charcoal_block, ['A campfire on top stays lit in rain and sends signal smoke', col.norm]],
-		[i.architects_palette_charcoal_block, ['A campfire on top stays lit in rain and sends signal smoke', col.norm]],
 		[i.crying_obsidian, ['Ignite to light permanent soul fire', col.rare]],
 		[i.chain, ["Ends of chain stick to blocks w/o glue, and sides won't stick to slime blocks", col.uncm]]
 	);
@@ -329,8 +331,8 @@ var i = global.item;
 	addTooltipPattern(e, 'minecraft:*_banner', ['Placeable underneath blocks and rope', col.norm]);
 	addTooltips(e,
 		[i.vine, ['Can be trimmed w/ shears to prevent growth', col.norm]],
-		[i.campfire, ['Boosts elytra users upward when placed on hay bale or a coal or charcoal block', col.norm]],
-		[i.soul_campfire, ['Pulls elytra users downward when placed on hay bale or a coal or charcoal block', col.norm]],
+		[i.campfire, ['Boosts elytra users upward when placed on a hay bale, thatch, coal, charcoal, coke or dried kelp block', col.norm]],
+		[i.soul_campfire, ['Pulls elytra users downward when placed on a hay bale, thatch, coal, charcoal, coke or dried kelp block', col.norm]],
 		[i.sponge, ['Can be placed on top of water', col.norm]],
 		// Ropes keep distinct jobs (merges/materials #2, item_merges.md 5.5); names in namechanges.js
 		[i.fd_rope, ['Climbable, supports the growth of tomato vines. Use again to extend rope lower', col.norm]],

@@ -80,11 +80,12 @@ ServerEvents.tags('block', e => {
 		b.mulberry_vine, b.vanilla_vine, b.vanilla_vine_plant,
 		'/^biomesoplenty:(flesh_tendons|hanging_cobweb|spanish_moss|glowworm_silk)(_strand|_plant)?$/'])
 
-	// Wild crops: Farmer's Delight's tag plus the wild plants it misses (Supplementaries wild flax stays out with flax)
+	// Wild crops: Farmer's Delight's tag plus the wild plants it misses (Supplementaries wild flax stays out with flax),
+	// and the Floral Enchantment bushes (potions/enchanting #8: no slowdown of their own any more)
 	t.addMatching(e, PASS.wild_crop, [i.t_wild_crops, i.wild_oats,
 		i.wild_cucumbers, i.wild_ghost_peppers, i.wild_peanuts,
 		i.wild_coffee_bush, i.wild_tea_bush, i.wild_pineapple,
-		i.wild_hops], { except: tiered().filter(x => x !== '#' + PASS.wild_crop) })
+		i.wild_hops, 'floralench:*_bush'], { except: tiered().filter(x => x !== '#' + PASS.wild_crop) })
 
 	// Planted crops: #minecraft:crops misses many modded ones. Supplementaries flax is out (owner). Farmer's
 	// Respite coffee: 2+ blocks from planting, growth `any` (passthrough_growth_any below).
@@ -102,7 +103,7 @@ ServerEvents.tags('block', e => {
 		{ except: [b.tall_blue_pickerelweed, b.tall_purple_pickerelweed]
 			.concat(tiered().filter(x => x !== '#' + PASS.tall_plant)) })
 
-	// Short plants at 1.00. Left out on purpose (they keep their own slowdown, owner): Floral Enchantment bushes,
+	// Short plants at 1.00. Left out on purpose (they keep their own slowdown, owner):
 	// Farmer's Respite wither roots, Neapolitan beanstalk thorns, Upgrade Aquatic pickerelweed.
 	t.addMatching(e, PASS.grass, [i.grass, i.fern, i.dead_bush, i.nether_sprouts,
 		i.crimson_roots, i.warped_roots, i.hanging_roots, b.hanging_roots_wall,
@@ -111,7 +112,7 @@ ServerEvents.tags('block', e => {
 		'flowerpatch:*_patch', i.gossypium,
 		// Botania flowers and mushrooms (owner); floating flowers are solid, left out
 		'#botania:mystical_flowers', '#botania:shiny_flowers', i.t_botania_special_flowers, '/^botania:[a-z_]+_mushroom$/'],
-		{ except: [i.azalea, i.flowering_azalea, 'floralench:*_bush', b.wither_roots, b.wither_roots_plant,
+		{ except: [i.azalea, i.flowering_azalea, b.wither_roots, b.wither_roots_plant,
 			i.beanstalk_thorns, i.blue_pickerelweed, i.purple_pickerelweed]
 			.concat(tiered().filter(x => x !== '#' + PASS.grass)) })
 

@@ -21,7 +21,7 @@ ItemEvents.tooltip(e => {
 
 	//Compass
 	addTooltips(e,
-		[i.explorers_compass, ['Points to any structure!', col.leg], ['Not craftable', col.warn]],
+		[i.explorers_compass, ['Points to any structure!', col.leg], ['Creative only', col.warn]],
 		[i.natures_compass, ['Points to any biome!', col.epic]]
 	);
 
