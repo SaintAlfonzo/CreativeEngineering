@@ -85,7 +85,7 @@ INGREDIENTS = {
 	# whole produce that is cut before eating, and raw produce that is only cooked with
 	'minecraft:melon': 'fruit_melon', 'minecraft:pumpkin': 'fruit_pumpkin', 'fruitsdelight:pineapple': 'fruit_pineapple',
 	'fruitsdelight:durian': 'fruit_durian', 'fruitsdelight:hamimelon': 'fruit_hamimelon', 'delightful:cantaloupe': 'fruit_cantaloupe',
-	'delightful:mini_melon': 'fruit_mini_melon', 'neapolitan:banana_bunch': 'fruit_banana_bunch',
+	'delightful:mini_melon': 'fruit_mini_melon', 'delightful:mini_pumpkin': 'fruit_mini_pumpkin', 'neapolitan:banana_bunch': 'fruit_banana_bunch',
 	'oceanic_delight:sea_grape_fruit': 'fruit_sea_grape', 'farmersrespite:rose_hips': 'fruit_rose_hips',
 	'minecraft:popped_chorus_fruit': 'fruit_cooked_chorus', 'ends_delight:dried_chorus_flower': 'fruit_dried_chorus_flower',
 	'veggiesdelight:garlic': 'veggie_garlic', 'veggiesdelight:mature_dandelion': 'veggie_dandelion',

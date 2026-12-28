@@ -83,6 +83,7 @@ global.food = {}
 	f.fruit_mangosteen                             = i.mangosteen;
 	f.fruit_melon                                  = i.melon_block;
 	f.fruit_mini_melon                             = i.mini_melon;
+	f.fruit_mini_pumpkin                           = i.mini_pumpkin;
 	f.fruit_mulberry                               = i.mulberry;
 	f.fruit_orange                                 = i.orange;
 	f.fruit_peach                                  = i.peach;

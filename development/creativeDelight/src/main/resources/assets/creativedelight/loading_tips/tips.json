@@ -7,7 +7,7 @@
 		},
 		{
 			"id": "creativedelight:a_food_takes_up_to_two_flavors_seasonings_or",
-			"text": "A food takes up to two flavors, seasonings or sauces: each adds saturation and most an effect, and some pairs add more"
+			"text": "A food holds one flavor (a seasoning, a sauce or salt) and grilled food three; each adds saturation, and most an effect"
 		},
 		{
 			"id": "creativedelight:a_can_holds_several_servings_its_tooltip",
@@ -142,7 +142,7 @@
 		},
 		{
 			"id": "creativedelight:cook_skewers_of_meat_fish_or_vegetables_on_a",
-			"text": "Cook skewers of meat, fish or vegetables on a grill; flip them halfway and take them off before they burn"
+			"text": "Cook skewers or any raw meat or fish on a grill; flip them halfway and take them off before they burn"
 		},
 		{
 			"id": "creativedelight:a_kitchen_sink_is_an_endless_water_source",
@@ -176,8 +176,12 @@
 			"text": "Leave a rabbit trap alone for 20 minutes and it may catch a small animal; keep traps more than 8 blocks apart"
 		},
 		{
+			"id": "creativedelight:a_lunchbox_feeds_you_its_food_slot_by_slot",
+			"text": "A lunchbox feeds you its food slot by slot, and a button on it sets another order; bigger ones have more slots"
+		},
+		{
 			"id": "creativedelight:the_brick_oven_needs_a_fire_campfire_lava_or",
-			"text": "The brick Oven needs a fire, campfire, lava or magma block below it, and most bakes need a tray, tin or pan"
+			"text": "The Oven needs a fire, campfire, lava or magma block below it, and most bakes need a tray, tin or pan"
 		},
 		{
 			"id": "creativedelight:a_whale_oil_lamp_burns_through_a_full_tank",

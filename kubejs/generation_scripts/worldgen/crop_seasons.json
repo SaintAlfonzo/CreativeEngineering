@@ -66,11 +66,13 @@
       "fruitsdelight:mango_leaves", "fruitsdelight:bayberry_leaves", "fruitsdelight:mangosteen_leaves",
       "fruitsdelight:durian_leaves", "hearthandharvest:raspberry_bush", "fruitsdelight:lemon_tree",
       "fruitsdelight:orange_leaves", "neapolitan:small_banana_frond", "neapolitan:banana_frond",
-      "neapolitan:large_banana_frond", "myrtrees:rubberwood_sapling", "delightful:mini_melon"
+      "neapolitan:large_banana_frond", "myrtrees:rubberwood_sapling", "delightful:mini_melon",
+      "delightful:mini_melon_plant"
     ],
     "autumn_fruit": [
       "vinery:apple_leaves", "fruitsdelight:apple_leaves", "hearthandharvest:hops", "hearthandharvest:hops_vine",
-      "minecraft:pumpkin_stem", "minecraft:attached_pumpkin_stem", "corn_delight:corn_crop",
+      "minecraft:pumpkin_stem", "minecraft:attached_pumpkin_stem", "delightful:mini_pumpkin_plant",
+      "corn_delight:corn_crop",
       "fruitsdelight:pear_leaves", "veggiesdelight:cauliflower_crop", "veggiesdelight:garlic_crop",
       "minecraft:potatoes", "minecraft:sweet_berry_bush", "fruitsdelight:persimmon_leaves", "rusticdelight:cotton",
       "vintagedelight:peanut_crop", "veggiesdelight:sweet_potato_crop", "neapolitan:vanilla_vine"

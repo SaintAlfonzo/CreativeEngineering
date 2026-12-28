@@ -92,7 +92,7 @@ ServerEvents.tags('block', e => {
 	t.addMatching(e, PASS.crop, ['#minecraft:crops', b.attached_melon_stem, b.attached_pumpkin_stem,
 		b.nether_wart_crop, b.coffee_bush, b.coffee_bush_top,
 		b.coffee_stem, b.coffee_stem_middle, b.coffee_stem_double,
-		b.tea_bush, b.small_tea_bush, b.cantaloupe_plant,
+		b.tea_bush, b.small_tea_bush, b.cantaloupe_plant, b.mini_melon_plant, b.mini_pumpkin_plant,
 		b.sunflower_stem, b.strawberry_bush, b.mint_plant, b.adzuki_sprouts,
 		i.pineapple],
 		{ except: [b.flax_crop].concat(tiered().filter(x => x !== '#' + PASS.crop)) })

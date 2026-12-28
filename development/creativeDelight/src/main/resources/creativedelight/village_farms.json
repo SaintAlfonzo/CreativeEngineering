@@ -1,5 +1,5 @@
 {
-	"_readme": "Village farm crops (creative_delight.md 25, crops.md 2.11). share = chance a field (all blocks of one vanilla crop in a farm piece) is replaced; a replaced field is split 50/50 with the original crop. groups = crop block ids per climate group; templates = pool template id -> group. Group auto is read from the biome temperature and rainfall.",
+	"_readme": "Village farm crops (creative_delight.md 25, crops.md 2.11). share = chance a field (all blocks of one vanilla crop in a farm piece) is replaced; a replaced field is split 50/50 with the original crop. groups = crop block ids per climate group; templates = pool template id -> group. Group auto is read from the biome temperature and rainfall. whole_templates = structures outside villages: every field becomes one crop of the group, wheat when none is loaded.",
 	"share": 0.35,
 	"groups": {
 		"snowy": [
@@ -127,5 +127,15 @@
 		"campsite_structures:farmer_campsite": "auto",
 		"villager_farmer_house:farmer_house": "auto",
 		"terralith:unsorted/villager_outpost": "auto"
+	},
+	"whole_templates": {
+		"kaisyn:outpost/towers/sunflower_plains/base_plate": "auto",
+		"philipsruins:ancient_ruin11": "auto",
+		"philipsruins:level_two_ruins3": "auto",
+		"philipsruins:ruins_house_with_tree": "auto",
+		"takesapillage:bastille/corner/outside_corner_farm": "auto",
+		"takesapillage:pillager_camp/farmland": "auto",
+		"underground_bunkers:underground_bunker/underground_bunkers_room_3": "auto",
+		"underground_bunkers:underground_bunker/underground_bunkers_room_9": "auto"
 	}
 }

@@ -46,7 +46,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  * order they went on doesn't split stacks; only the first and last applied are noted, {@link #FIRST} / {@link #LAST}), and eating it adds each one's bonus on top of the food. Definitions come
  * from KubeJS at startup ({@code development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/flavors.js} -> {@link #define}), on both sides: the
  * server needs them to match {@link FlavorRecipe} and apply the bonus, the client for {@link FlavorTooltip}.
- * Salt's {@code Salted} is its own mechanism and untouched.
+ * Salt's {@code Salted} is its own mechanism, but takes a flavor slot like any other flavor ({@link #canSalt}).
  */
 public final class Flavors {
 
@@ -233,13 +233,19 @@ public final class Flavors {
 				|| da.kinds().combinesAll() || db.kinds().combinesAll());
 	}
 
+	/** {@link #canAdd(List, boolean, List)} for what {@code food} carries now, Salt's salting included. */
+	public static boolean canAdd(ItemStack food, List<ResourceLocation> adding) {
+		return canAdd(of(food), salted(food), adding);
+	}
+
 	/**
 	 * True if every one of {@code adding} is defined, new to the food, every pair among the food's flavors plus
-	 * {@code adding} combines, and the result is within the cap ({@code [food] maxFlavors}; station flavors such as
-	 * {@code grilled} count only with {@code [food] grilledCountsTowardMax}). Flavors that are no longer defined
-	 * count toward nothing.
+	 * {@code adding} combines, and the result is within the cap ({@code [food] maxFlavors}; {@code salted} takes a
+	 * slot, station flavors such as {@code grilled} only with {@code [food] grilledCountsTowardMax}). Flavors that are
+	 * no longer defined count toward nothing. Food seasoned under a higher cap keeps its flavors; it only takes no
+	 * more, except a flavor that needs no slot (Grilled).
 	 */
-	public static boolean canAdd(List<ResourceLocation> existing, List<ResourceLocation> adding) {
+	public static boolean canAdd(List<ResourceLocation> existing, boolean salted, List<ResourceLocation> adding) {
 		List<ResourceLocation> all = new ArrayList<>(existing);
 		for (ResourceLocation id : adding) {
 			if (DEFINITIONS.get(id) == null || all.contains(id)) {
@@ -252,7 +258,24 @@ public final class Flavors {
 			}
 			all.add(id);
 		}
-		return counted(all) <= cap(all);
+		return counted(adding) == 0 || counted(all) + (salted ? 1 : 0) <= cap(all);
+	}
+
+	/** True if {@code food} is not salted yet and has a free flavor slot for the salt (Salt's craft asks this). */
+	public static boolean canSalt(ItemStack food) {
+		List<ResourceLocation> ids = of(food);
+		return !salted(food) && counted(ids) + 1 <= cap(ids);
+	}
+
+	/** The foods the Grill can make, so the ones that can carry Grilled: cooked skewers and cooked meat. */
+	private static final List<TagKey<Item>> GRILLED_FOODS = List.of(
+			TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation("barbequesdelight", "grilled_skewers")),
+			TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation("creativedelight", "food_family/meat/cooked")),
+			TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation("creativedelight", "food_family/meat/cooked_cut")));
+
+	/** True if {@code food} is a cooked skewer or cooked meat ({@link #GRILLED_FOODS}). */
+	public static boolean grillFood(ItemStack food) {
+		return GRILLED_FOODS.stream().anyMatch(food::is);
 	}
 
 	/** The cap for a food carrying {@code ids}: {@code [food] maxFlavors}, plus {@code grilledFlavorSlots} when one of them adds slots (Grilled). */
@@ -292,7 +315,7 @@ public final class Flavors {
 	 * compile against Creative Delight).
 	 */
 	public static boolean addFromStation(ItemStack stack, ResourceLocation id) {
-		if (!canAdd(of(stack), List.of(id))) {
+		if (!canAdd(stack, List.of(id))) {
 			return false;
 		}
 		with(stack, List.of(id));
@@ -334,8 +357,8 @@ public final class Flavors {
 
 	/**
 	 * The food's properties with its flavors' fast, always-edible and transform kinds applied ({@code base} itself
-	 * when none of them changes the food). Items whose {@code getFoodProperties(stack, entity)} calls this get the
-	 * kinds: the Barbeque's Delight skewers and combos (through reflection). Transforms apply in NBT order.
+	 * when none of them changes the food). Every item's {@code getFoodProperties(stack, entity)} asks this
+	 * ({@code mixin.minecraft.ItemFlavorFoodMixin}). Transforms apply in NBT order.
 	 */
 	public static FoodProperties foodProperties(ItemStack stack, @Nullable FoodProperties base) {
 		if (base == null) {

@@ -7,13 +7,21 @@ ServerEvents.tags('item', e => {
 	var i = global.item
 	var t = global.tags
 	t.add(e, i.any_knife, [i.aluminum_knife, i.certus_quartz_knife, i.fluix_knife])
-	t.add(e, i.t_seeds, i.cantaloupe_seeds)
+	t.add(e, i.t_seeds, [i.cantaloupe_seeds, i.mini_melon_seeds, i.mini_pumpkin_seeds])
 	t.add(e, i.t_matcha, i.matcha)
 	t.add(e, i.t_cooked_nuts, [i.roasted_acorn, i.roasted_peanut])
 	t.add(e, i.t_nut_butter, i.nut_mash_jar)   // nut mash is the one nut butter (merges/dishes #7)
 	t.add(e, i.t_crops_cactus, i.cactus_flesh)
 	// 3.8.1: blaze powder and #forge:vegetables/spicy (empty here); the pack's spicy vegetable is the ghost pepper
 	t.add(e, i.t_hot_spices, [i.blaze_powder, i.t_chilipepper])
+})
+
+// The Mini Pumpkin breaks with an axe or a knife, like the mini melon and mini cantaloupe (tags in Delightful's jar)
+ServerEvents.tags('block', e => {
+	if (!global.CD || !global.CD.on('delightful') || !Item.exists(global.item.mini_pumpkin)) return
+	var b = global.blocks
+	global.tags.add(e, b.t_mineable_axe, b.mini_pumpkin)
+	global.tags.add(e, b.t_fd_mineable_knife, b.mini_pumpkin)
 })
 
 // Delightful items in the pack's food and cooking item tags (split by the mod owning each entry). Not behind the

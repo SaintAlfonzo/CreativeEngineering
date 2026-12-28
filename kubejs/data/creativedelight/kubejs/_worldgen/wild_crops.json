@@ -34,7 +34,7 @@
 			"features": ["creativedelight:wild/cabbages"],
 			"requires": "farmersdelight",
 			"disable_modifiers": ["farmersdelight:wild_cabbages"],
-			"notes": "Pack feature: FD's own only tests for sand below; this one also takes dirt, grass (cliff tops) and gravel. 1 in 15 chunks. Gravel is in the feature's ground test; the plant itself takes gravel only once its survival check does (wild-crops #2)."
+			"notes": "Pack feature: FD's own only tests for sand below; this one also takes dirt, grass (cliff tops) and gravel, and turns some stone below it into gravel (wild-crops #2, FM13). 1 in 15 chunks."
 		},
 		"cabbage_grassland": {
 			"label": "Cabbage (grassland)",
@@ -50,14 +50,14 @@
 			"features": ["creativedelight:wild/beetroots"],
 			"requires": "farmersdelight",
 			"disable_modifiers": ["farmersdelight:wild_beetroots"],
-			"notes": "Sand, dirt or gravel. Gravel is in the feature's ground test; the plant itself takes gravel only once its survival check does (wild-crops #2)."
+			"notes": "Sand, dirt or gravel; turns some stone below it into gravel (wild-crops #2, FM13)."
 		},
 		"turnip": {
 			"label": "Turnip",
 			"where": ["sandy beach !snowy", "cliff !snowy"],
 			"features": ["creativedelight:wild/turnips"],
 			"requires": "veggiesdelight",
-			"notes": "Wherever sea beets grow: the port's patch with gravel added to its sand and dirt. 1 in 30 chunks. Gravel is in the feature's ground test; the plant itself takes gravel only once its survival check does (wild-crops #2)."
+			"notes": "Wherever sea beets grow: the port's patch with gravel added to its sand and dirt. 1 in 30 chunks."
 		},
 		"carrot": {
 			"label": "Carrot",
@@ -128,6 +128,13 @@
 			"features": ["creativedelight:wild/pumpkin"],
 			"remove_features": ["minecraft:patch_pumpkin"],
 			"notes": "1 in 31 chunks; the mini pumpkin joins it at 1 in 100 (melons-and-stems #4). Skylands Autumn has Terralith's own pumpkin patch (terralith:skylands/patch_pumpkin) in place of this rule (DF28)."
+		},
+		"mini_pumpkin": {
+			"label": "Mini Pumpkin",
+			"where": ["cold forest !snowy"],
+			"features": ["creativedelight:wild/mini_pumpkin"],
+			"requires": "delightful",
+			"notes": "Where the pumpkin grows, a quarter of the patches, on the same soils: 1 in 100 chunks (melons-and-stems #4)."
 		},
 		"melon": {
 			"label": "Melon",
@@ -342,9 +349,9 @@
 			"label": "Pineapple",
 			"where": ["warm beach", "warm wet coastal"],
 			"requires": "fruitsdelight",
-			"features": ["fruitsdelight:pineapple"],
+			"features": ["creativedelight:wild/pineapple"],
 			"disable_modifiers": ["fruitsdelight:pineapple"],
-			"notes": "Fruits Delight's feature needs sand below; outside beaches it only takes where the coast has sand."
+			"notes": "Pack feature: grows on sand and turns some dirt or grass below it into sand (wild-crops #2, FM13), as Fruits Delight's own needs sand. 1 in 32 chunks."
 		},
 		"hamimelon": {
 			"label": "Cantaloupe",

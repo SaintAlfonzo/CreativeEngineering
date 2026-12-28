@@ -77,6 +77,8 @@ TEST_EST = {
 	'test_donor_warning': 1,
 	'test_electrified': 1,
 	'test_families': 1,
+	'test_flavor_cap': 3,
+	'test_crop_placement': 5,
 	'test_food_dict': 3,
 	'test_frostbitten': 1,
 	'test_frostbitten_assets': 2,

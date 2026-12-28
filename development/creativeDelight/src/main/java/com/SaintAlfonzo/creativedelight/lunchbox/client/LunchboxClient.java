@@ -4,12 +4,20 @@ import java.util.List;
 import java.util.Objects;
 
 import com.SaintAlfonzo.creativedelight.CreativeDelight;
+import com.SaintAlfonzo.creativedelight.lunchbox.LunchboxOrder;
 import com.SaintAlfonzo.creativedelight.lunchbox.Lunchboxes;
+import com.tarinoita.solsweetpotato.item.foodcontainer.FoodContainer;
+import com.tarinoita.solsweetpotato.item.foodcontainer.FoodContainerScreen;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
+import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -26,6 +34,8 @@ public final class LunchboxClient {
 	public static final ResourceLocation SKIN = new ResourceLocation(CreativeDelight.MOD_ID, "lunchbox_skin");
 	public static final ResourceLocation DYED = new ResourceLocation(CreativeDelight.MOD_ID, "lunchbox_dyed");
 
+	private static final int ORDER_WIDTH = 120;
+
 	private LunchboxClient() {}
 
 	private static List<Item> boxes() {
@@ -34,12 +44,30 @@ public final class LunchboxClient {
 	}
 
 	public static void setup(FMLClientSetupEvent event) {
+		MinecraftForge.EVENT_BUS.addListener(LunchboxClient::onScreenInit);
 		event.enqueueWork(() -> {
 			for (Item box : boxes()) {
 				ItemProperties.register(box, SKIN, (stack, level, entity, seed) -> Lunchboxes.skinIndex(stack));
 				ItemProperties.register(box, DYED, (stack, level, entity, seed) -> Lunchboxes.isDyed(stack) ? 1.0F : 0.0F);
 			}
 		});
+	}
+
+	/** The eating order button above the box's screen, at its right end; a click goes to the next order. */
+	private static void onScreenInit(ScreenEvent.Init.Post event) {
+		if (!(event.getScreen() instanceof FoodContainerScreen screen)) return;
+		FoodContainer menu = screen.getMenu();
+		int x = screen.getGuiLeft() + screen.getXSize() - ORDER_WIDTH;
+		event.addListener(new Button(x, Math.max(0, screen.getGuiTop() - 22), ORDER_WIDTH, 20,
+				Component.translatable(LunchboxOrder.of(menu.containerItem).key()), button -> {
+					Minecraft mc = Minecraft.getInstance();
+					if (mc.player == null || mc.gameMode == null) return;
+					LunchboxOrder next = LunchboxOrder.of(menu.containerItem).next();
+					// the menu's own box first (the server's copy may not come back while the screen is open), then the server
+					if (!menu.clickMenuButton(mc.player, next.ordinal())) return;
+					mc.gameMode.handleInventoryButtonClick(menu.containerId, next.ordinal());
+					button.setMessage(Component.translatable(next.key()));
+				}));
 	}
 
 	public static void onItemColors(RegisterColorHandlersEvent.Item event) {

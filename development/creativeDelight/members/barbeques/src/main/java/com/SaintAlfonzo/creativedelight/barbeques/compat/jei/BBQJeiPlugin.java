@@ -3,6 +3,7 @@ package com.SaintAlfonzo.creativedelight.barbeques.compat.jei;
 import com.SaintAlfonzo.creativedelight.barbeques.BBQLang;
 import com.SaintAlfonzo.creativedelight.barbeques.BarbequesDelight;
 import com.SaintAlfonzo.creativedelight.barbeques.compat.PackFlavors;
+import com.SaintAlfonzo.creativedelight.barbeques.recipe.GrillMeats;
 import com.SaintAlfonzo.creativedelight.barbeques.recipe.GrillingRecipe;
 import com.SaintAlfonzo.creativedelight.barbeques.recipe.SkeweringRecipe;
 import com.SaintAlfonzo.creativedelight.barbeques.registry.BBQItems;
@@ -59,6 +60,7 @@ public class BBQJeiPlugin implements IModPlugin {
         }
         RecipeManager rm = Minecraft.getInstance().level.getRecipeManager();
         registration.addRecipes(GRILLING, rm.getAllRecipesFor(BBQRecipes.GRILLING.get()));
+        registration.addRecipes(GRILLING, GrillMeats.all(rm));
         registration.addRecipes(SKEWERING, rm.getAllRecipesFor(BBQRecipes.SKEWERING.get()));
     }
 

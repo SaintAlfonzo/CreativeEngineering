@@ -185,6 +185,8 @@ wins; audit defaults no ruling names stand as written there.
 - A20 (B117): a night counts when the player is online at its end (sunrise) and has not slept during it; sleep, or anything else that
   resets the time without sleep, starts again at 0. Phantoms come from the night after the fifth. The rule that they
   attack only sleepless players uses the same count. Config `[phantoms] sleeplessNights = 5` takes the place of `insomniaMultiplier`.
+- A21 (B51): cooked fish takes Grilled and salt but no other flavor. The Grill uses the smoker's time and burns food at twice that. The
+  sugar and ghost pepper pair stays defined but no food can reach it.
 - A7: stacks of the removed dragon egg shell knife swap to the netherite knife (the new smithing base).
 
 ## Investigation results
@@ -245,7 +247,7 @@ ruled above join the step of the jar they touch.
 | 1 | Wave 1 of the food plan (R3): review the uncommitted diff, finish, check, commit | agent | 2026-12-27, installed | not run | none |
 | 2 | Food plan R4 wave 2 (scripts) and audit F BUILD 1; rulings that need no jar: B6 to B11 worldgen data, B13, B14, B72, B74, B84, B85 (tag), the recipe and tag work of B93 to B96 | agent | 2a done and installed 2026-12-27; 2b (food recipes) done 2026-12-27; 2c (assembly order, wild crops, skewers, enzymes, woods, kit) done 2026-12-27 | not run | step 1 |
 | 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java), B63 dyeing, B66, B67 (tip code), B68, B85 (trim drawing), B87 to B89 (damage tags), B92, dictionary keys of B93, B97 (dimension gate) | agent | done and installed 2026-12-27: 3a (gameplay), 3b (tips), 3c (woods), 3d (B117) | not run | step 1 |
-| 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38, B41, B44, B48, B50 to B57, B59, B62, B70, B71, B93 (kitchen blocks), B97 (its tips), B103, B105 (oven names and tooltips) | agent | parts: 4a B16, B51, B52, B103, B105, B108; 4b the rest and B83; 4c food values | not run | step 3 |
+| 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38, B41, B44, B48, B50 to B57, B59, B62, B70, B71, B93 (kitchen blocks), B97 (its tips), B103, B105 (oven names and tooltips) | agent | 4a done (B16, B51, B52, B103, B105, B108); 4b the rest and B83; 4c food values | not run | step 3 |
 | 5 | Raspberry Pie (R4 wave 6), B30 | agent | no | not run | step 3 |
 | 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust), B59 to B62, B87 to B91 (Equipment, with B74), B97 (Compat tips), B98 to B101, B104 to B109, B114 to B116, waystone tag with its code (A13) | agent | no | not run | step 3 |
 | 6b | **On hold (2026-12-27).** Copycat and framed merge (B102, B110 to B112, A14, A15): the owner made it its own mod, see [plan_creative_frames.md](plan_creative_frames.md); do not build from B110 to B112 | agent | no | not run | stays in 1.4.0, but this build does not touch it now (owner, 2026-12-27, relayed by the investigation session); open items in [plan_creative_frames_decisions.md](plan_creative_frames_decisions.md) |
@@ -340,6 +342,8 @@ installed, disk cleared, and whether a changelog bullet was added.
 - 2026-12-27: step 3c built: 469 wood ids cut, all become oak ([results](todo/build_1_4_0/step3c_results.md)). Do not open a world with
   smoked chests or drawers that matters before the before/after test has passed.
 - 2026-12-27: step 3d built: phantoms after 5 sleepless nights (B117), in place of the 2 hour limit.
+- 2026-12-28: step 4a built: flavor limits, Grill any meat, mini fruits, End crops, structure farms, lunchbox order, oven names; numbers and
+  test lines: [step4a_results.md](todo/build_1_4_0/step4a_results.md). Release check: Fancy Crops, the source of the owner's stem picks, has no license file.
 - Step 9 note (owner, 2026-12-28): no Steady test runs before the rest of Steady is built in step 6 (`food-tuning #68`).
 - Step 9 note: the before world of the wood test uses the jars in `jar_archive/pre_3c/` with the scripts of commit 0cdd02ed5; keep that
   folder until the test has passed.

@@ -45,6 +45,9 @@ ServerEvents.tags('block', e => {
 	var b = global.blocks
 	var t = global.tags
 	t.add(e, b.t_forge_fences, b.rope_fence)
+	// Wild cabbages, sea beets, turnips and sugar cane also stand on gravel (farming/wild-crops #2)
+	t.add(e, b.t_wild_coastal_soil, global.item.gravel)
+	t.add(e, b.t_wild_coastal_crops, [global.item.wild_cabbages, global.item.wild_beetroots])
 	t.add(e, b.t_forge_fence_gates, b.rope_fence_gate)
 	t.add(e, b.t_fd_mineable_knife, b.fd_pumpkin_pie)
 	t.add(e, 'minecraft:mineable/axe', b.hanging_canvas_sign)

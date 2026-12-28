@@ -118,7 +118,7 @@ ClientEvents.lang('en_us', e => {
 		e.renameItem(global.item.tobacco_package, 'Tobacco Bundle')
 	}
 	// Cantaloupe merge (item_merges.md 2.10): Fruits Delight's hamimelon line is the Cantaloupe, Delightful's cantaloupe
-	// (sand crop) the Mini Cantaloupe. Ids unchanged.
+	// the Mini Cantaloupe. Ids unchanged.
 	if (global.has('fruitsdelight')) {
 		e.renameItem(global.item.hamimelon, 'Cantaloupe')
 		e.renameItem(global.item.hamimelon_seeds, 'Cantaloupe Seeds')
@@ -144,7 +144,8 @@ ClientEvents.lang('en_us', e => {
 	e.add('delightful', 'block.delightful.sliced_cantaloupe', 'Sliced Mini Cantaloupe')
 	e.add('delightful', 'block.delightful.cantaloupe_plant', 'Mini Cantaloupe Plant')
 	e.add('delightful', 'delightful.cantaloupe.desc', 'Found in deserts and badlands.')
-	e.add('delightful', 'jei.delightful.info.cantaloupe_seeds', 'Mini Cantaloupe Seeds will sprout when planted in sand next to water.')
+	e.add('delightful', 'jei.delightful.info.cantaloupe_seeds', 'Planted on farmland. Craft Cantaloupe Seeds into them.')
+	e.add('delightful', 'delightful.mini_melon.desc', 'Found in warm, wet biomes. Can grow into a big Melon or be sliced with a Knife.')
 
 	// Lunchbox tiers follow their textures (feature_writeup/lunchboxes.md). The container.* keys are the screen titles.
 	if (global.has('solapplepie')) e.renameItem(global.item.copper_lunchbox, 'Copper Lunchbox')

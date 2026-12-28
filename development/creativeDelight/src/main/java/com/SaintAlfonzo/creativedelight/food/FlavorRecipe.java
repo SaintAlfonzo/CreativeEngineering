@@ -27,7 +27,7 @@ import net.minecraftforge.registries.RegistryObject;
  * Crafting grid, shapeless: one food matching {@code food} plus one of each flavor's ingredient gives the same food
  * (all NBT kept, count 1) with those flavors added ({@link Flavors}). It doesn't match if the food is outside
  * any of their flavorable tags ({@link Flavors#flavorableTag}), already has one of them, or any two of the food's
- * flavors don't combine, the food would go past the cap ({@code [food] maxFlavors}), or a part is a station
+ * flavors don't combine, the food would go past the cap ({@code [food] maxFlavors}, salt included), or a part is a station
  * flavor ({@code grilled}). Type {@code creativedelight:flavor}; emitted by
  * {@code global.NCH.flavor}. Shown on the Flavor JEI page.
  */
@@ -96,7 +96,7 @@ public class FlavorRecipe extends CustomRecipe {
 		ItemStack s = findFood(inv);
 		// station flavors (grilled) are put on by their station only, never crafted
 		return !s.isEmpty() && flavors().stream().noneMatch(Flavors::isStation)
-				&& Flavors.accepts(s, flavors()) && Flavors.canAdd(Flavors.of(s), flavors());
+				&& Flavors.accepts(s, flavors()) && Flavors.canAdd(s, flavors());
 	}
 
 	@Override

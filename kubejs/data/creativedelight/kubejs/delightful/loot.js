@@ -13,4 +13,7 @@ global.LOOT.rules(function (L) {
 
 	// A Mini Melon broken with a knife (no Silk Touch) gives 4 Melon Slices instead (scavenging_mini_melon)
 	L.swapDrop('delightful:blocks/mini_melon', i.mini_melon, { item: i.melon, count: 4 }, { knife: true, silkTouch: false })
+
+	// The Mini Pumpkin the same way, with Pumpkin Slices (melons-and-stems #4)
+	L.swapDrop('delightful:blocks/mini_pumpkin', i.mini_pumpkin, { item: i.pumpkin_slice, count: 4 }, { knife: true, silkTouch: false })
 })

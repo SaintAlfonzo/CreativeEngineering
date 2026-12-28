@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-only
 # Offline test of the lunchbox recipes (Creative Delight lunchbox/, lunchboxes.md; FT06): upgrade, shaped, skin, dye
-# and soap keep the food, name, dye and skin. Spice of Life's item is the real one, from the jar Creative Delight builds against.
+# and soap keep the food, name, dye and skin; the eating order (kitchen #43). Spice of Life's item is the real one, from the jar Creative Delight builds against.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT

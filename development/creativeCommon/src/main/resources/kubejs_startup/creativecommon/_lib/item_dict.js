@@ -2784,6 +2784,9 @@ i.t_food_family_fish_cooked_cut = '#creativedelight:food_family/fish/cooked_cut'
 // Delightful 3.8.1 items backported into the Delightful repack (Creative Delight member, feature_writeup/delightful.md
 // 3): only registered once the Creative Delight jar replaces the 3.4.1 jar, so only Creative Delight's scripts use them.
 i.cantaloupe_seeds             = 'delightful:cantaloupe_seeds';
+i.mini_melon_seeds             = 'delightful:mini_melon_seeds';
+i.mini_pumpkin                 = 'delightful:mini_pumpkin';
+i.mini_pumpkin_seeds           = 'delightful:mini_pumpkin_seeds';
 i.cantaloupe_bread             = 'delightful:cantaloupe_bread';
 i.wrapped_cantaloupe           = 'delightful:wrapped_cantaloupe';
 i.cantaloupe_popsicle          = 'delightful:cantaloupe_popsicle';
@@ -14634,6 +14637,7 @@ i.decorations_venthyr_tea_cups       = 'fantasyfurniture:decorations/venthyr_tea
 i.enchanted_golden_cake              = 'goldenfood:enchanted_golden_cake';
 i.golden_cake                        = 'goldenfood:golden_cake';
 i.blue_bowl                          = 'handcrafted:blue_bowl';
+i.handcrafted_oven                   = 'handcrafted:oven';
 i.blue_cup                           = 'handcrafted:blue_cup';
 i.terracotta_bowl                    = 'handcrafted:terracotta_bowl';
 i.terracotta_cup                     = 'handcrafted:terracotta_cup';
@@ -15815,9 +15819,6 @@ i.t_mushroom_blocks                = '#creativedelight:mushroom_blocks';        
 i.cherry_pie                       = 'create_central_kitchen:cherry_pie';
 i.blueberry_pie                    = 'delightful:blueberry_pie';
 i.green_apple_pie                  = 'delightful:green_apple_pie';
-i.mini_melon_seeds                 = 'delightful:mini_melon_seeds';
-i.mini_pumpkin                     = 'delightful:mini_pumpkin';
-i.mini_pumpkin_seeds               = 'delightful:mini_pumpkin_seeds';
 i.potato_dough_block               = 'creativedelight:potato_dough_block';
 i.red_mushroom_cheese_wedge        = 'creativedelight:red_mushroom_cheese_wedge';
 i.red_mushroom_cheese_wheel        = 'creativedelight:red_mushroom_cheese_wheel';

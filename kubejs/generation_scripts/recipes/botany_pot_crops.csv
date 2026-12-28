@@ -14,6 +14,8 @@
 name,kind,seed,like,categories,drops,growth_ticks,display,dimension,note
 sweet_berry_pips,new,sweet_berry_pips,botanypots:minecraft/crop/sweet_berry_bush,,,,,,Berry Good pips plant the sweet berry bush
 cantaloupe_seeds,new,cantaloupe_seeds,,dirt|farmland,cantaloupe@1|cantaloupe_seeds@0.05,1200,,,like the melon pot crop
+mini_melon_seeds,new,mini_melon_seeds,,dirt|farmland,mini_melon@1|mini_melon_seeds@0.05,1200,mini_melon_plant[age=0]>mini_melon_plant[age=1]>mini_melon_plant[age=2]>mini_melon_plant[age=3],,like the mini cantaloupe
+mini_pumpkin_seeds,new,mini_pumpkin_seeds,,dirt|farmland,mini_pumpkin@1|mini_pumpkin_seeds@0.05,1200,mini_pumpkin_plant[age=0]>mini_pumpkin_plant[age=1]>mini_pumpkin_plant[age=2]>mini_pumpkin_plant[age=3],,like the mini cantaloupe
 salmonberry_pips,new,salmonberry_pips,botanypots:delightful/crop/salmonberries,,,,,,
 blueberry_pips,new,blueberry_pips,fruitsdelight:botanypots/blueberry,,,,,,Hearth and Harvest pips plant the Fruits Delight bush
 raspberry_pips,new,raspberry_pips,,dirt,raspberry@1|raspberry@0.05,1200,,,like the sweet berry pot crop

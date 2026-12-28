@@ -393,7 +393,7 @@ var i = global.item;
 	// kubejs/assets/creativedelight/kubejs/<mod>/client.js
 
 	// Fantasy Furniture's seven ovens run smoking recipes with normal fuel (their OvenBlockEntity); expect 7 matches.
-	addTooltipPattern(e, 'fantasyfurniture:*/oven', ['Works like a smoker', col.norm]);
+	addTooltipPattern(e, 'fantasyfurniture:*/oven', ['Only smokes food, like a smoker: no smelting or baking recipes', col.norm]);
 
 	// Brewin' and Chewin' keg temperature blocks: Creative Brewing (assets/creativebrewing/kubejs/brewinandchewin/tooltips.js).
 

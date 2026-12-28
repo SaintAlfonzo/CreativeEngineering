@@ -767,7 +767,7 @@ public final class CDConfig {
 	/**
 	 * The pack flavor cap ({@code food.Flavors}, feature_writeup/seasonings.md 2): how many flavors one food may carry,
 	 * whether station flavors ({@code grilled}, put on by the Barbeque's Delight Grill) count, and the extra slots
-	 * Grilled gives. Salt's {@code Salted} is separate and never counts. Read live.
+	 * Grilled gives. Salt's {@code Salted} counts as one. Read live.
 	 */
 	public static final class Food {
 		private final ForgeConfigSpec.IntValue maxFlavors;
@@ -780,18 +780,19 @@ public final class CDConfig {
 					"seasonings, food/seasoning #25).").push("food");
 
 			maxFlavors = b.comment(
-					"Most flavors one food may carry. A flavor craft that would go past it does not match.",
-					"Which pairs may share a food is still each flavor's combines list. Salt does not count."
-			).defineInRange("maxFlavors", 2, 1, 16);
+					"Most flavors one food may carry, salt included. A flavor craft that would go past it does not match.",
+					"Food that already carries more keeps them. Which pairs may share a food is still each flavor's",
+					"combines list."
+			).defineInRange("maxFlavors", 1, 1, 16);
 
 			grilledCountsTowardMax = b.comment(
 					"On = Grilled (put on by the Barbeque's Delight Grill) counts toward maxFlavors, and the Grill",
-					"does not add it to a skewer that is already full. Off = it never counts."
+					"does not add it to a food that is already full. Off = it never counts."
 			).define("grilledCountsTowardMax", false);
 
 			grilledFlavorSlots = b.comment(
-					"Flavor slots Grilled adds: a grilled food may carry this many flavors past maxFlavors (Grilled gives",
-					"no saturation of its own; plan_food_batch_1119.md R3, R20)."
+					"Flavor slots Grilled adds: a grilled food may carry this many flavors past maxFlavors, so 3 with the",
+					"defaults, salt included."
 			).defineInRange("grilledFlavorSlots", 2, 0, 16);
 
 			seasonedOverlay = b.comment(
@@ -804,7 +805,7 @@ public final class CDConfig {
 		}
 
 		public int maxFlavors() {
-			return SPEC.isLoaded() ? maxFlavors.get() : 2;
+			return SPEC.isLoaded() ? maxFlavors.get() : 1;
 		}
 
 		public boolean grilledCountsTowardMax() {

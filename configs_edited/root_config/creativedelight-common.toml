@@ -130,16 +130,17 @@
 #seasonings, food/seasoning #25).
 [food]
 	#On = Grilled (put on by the Barbeque's Delight Grill) counts toward maxFlavors, and the Grill
-	#does not add it to a skewer that is already full. Off = it never counts.
+	#does not add it to a food that is already full. Off = it never counts.
 	grilledCountsTowardMax = false
-	#Flavor slots Grilled adds: a grilled food may carry this many flavors past maxFlavors (Grilled gives
-	#no saturation of its own; plan_food_batch_1119.md R3, R20).
+	#Flavor slots Grilled adds: a grilled food may carry this many flavors past maxFlavors, so 3 with the
+	#defaults, salt included.
 	#Range: 0 ~ 16
 	grilledFlavorSlots = 2
-	#Most flavors one food may carry. A flavor craft that would go past it does not match.
-	#Which pairs may share a food is still each flavor's combines list. Salt does not count.
+	#Most flavors one food may carry, salt included. A flavor craft that would go past it does not match.
+	#Food that already carries more keeps them. Which pairs may share a food is still each flavor's
+	#combines list.
 	#Range: 1 ~ 16
-	maxFlavors = 2
+	maxFlavors = 1
 	#Client-side, display only: a seasoned food's icon shows one seasoning overlay, the one of the
 	#"first" or the "last" applied flavor (Salt's salting counts). Food seasoned before this
 	#setting existed shows every overlay, as before (seasoning #36).

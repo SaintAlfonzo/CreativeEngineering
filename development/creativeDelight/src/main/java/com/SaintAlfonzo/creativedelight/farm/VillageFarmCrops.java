@@ -54,10 +54,15 @@ import java.util.Set;
  * field's longer axis (1.19.2 has no whole-piece hook, so the roll is seeded and each block reaches the same answer).
  * Crops are found by block id, so an entry whose mod is not loaded is skipped. Switched by
  * {@code [worldgen] wildCrops}. The growth stage keeps its share of full growth.
+ *
+ * <p>{@code whole_templates} (ruins, pillager camps and bastilles, outposts, bunkers; farming/crops #16; the
+ * woodland mansion the same way, mixin MansionCropsMixin): every field
+ * is replaced whole, no roll and no split, by a crop of the biome's group, wheat when no crop of the group is loaded.
  */
 public final class VillageFarmCrops extends StructureProcessor {
 	public static final Codec<VillageFarmCrops> CODEC = RecordCodecBuilder.create(i -> i.group(
-			Codec.STRING.fieldOf("group").forGetter(p -> p.group)).apply(i, VillageFarmCrops::new));
+			Codec.STRING.fieldOf("group").forGetter(p -> p.group),
+			Codec.BOOL.optionalFieldOf("whole", false).forGetter(p -> p.whole)).apply(i, VillageFarmCrops::new));
 	public static final DeferredRegister<StructureProcessorType<?>> PROCESSORS =
 			DeferredRegister.create(Registry.STRUCTURE_PROCESSOR_REGISTRY, CreativeDelight.MOD_ID);
 	public static final RegistryObject<StructureProcessorType<VillageFarmCrops>> TYPE =
@@ -77,15 +82,17 @@ public final class VillageFarmCrops extends StructureProcessor {
 	private static final String AUTO = "auto";
 	private static final Set<Block> BASE_CROPS = Set.of(Blocks.WHEAT, Blocks.CARROTS, Blocks.POTATOES, Blocks.BEETROOTS);
 
-	/** Parsed file: share, crop ids per group, group per template. */
-	private record Rules(float share, Map<String, List<ResourceLocation>> groups, Map<ResourceLocation, String> templates) {}
+	/** Parsed file: share, crop ids per group, the processor per template. */
+	private record Rules(float share, Map<String, List<ResourceLocation>> groups, Map<ResourceLocation, VillageFarmCrops> templates) {}
 
 	private static volatile Rules rules;
 
 	private final String group;
+	private final boolean whole;
 
-	public VillageFarmCrops(String group) {
+	public VillageFarmCrops(String group, boolean whole) {
 		this.group = group;
+		this.whole = whole;
 	}
 
 	private static Rules rules() {
@@ -111,9 +118,11 @@ public final class VillageFarmCrops extends StructureProcessor {
 			}
 			groups.put(e.getKey(), List.copyOf(ids));
 		}
-		Map<ResourceLocation, String> templates = new HashMap<>();
-		for (var e : root.getAsJsonObject("templates").entrySet()) {
-			templates.put(new ResourceLocation(e.getKey()), e.getValue().getAsString());
+		Map<ResourceLocation, VillageFarmCrops> templates = new HashMap<>();
+		for (String list : List.of("templates", "whole_templates")) {
+			for (var e : root.getAsJsonObject(list).entrySet()) {
+				templates.put(new ResourceLocation(e.getKey()), new VillageFarmCrops(e.getValue().getAsString(), !"templates".equals(list)));
+			}
 		}
 		return new Rules(root.get("share").getAsFloat(), groups, templates);
 	}
@@ -146,6 +155,12 @@ public final class VillageFarmCrops extends StructureProcessor {
 			if (p instanceof IntegerProperty ip && p.getName().equals("age")) return ip;
 		}
 		return null;
+	}
+
+	/** The crop's stage as a share of full growth. */
+	private static float fractionOf(BlockState state) {
+		IntegerProperty age = ageOf(state);
+		return age == null ? 1F : (float) state.getValue(age) / age.getPossibleValues().stream().max(Integer::compare).orElse(1);
 	}
 
 	private static BlockState atStage(Block to, float fraction) {
@@ -194,13 +209,15 @@ public final class VillageFarmCrops extends StructureProcessor {
 		String g = AUTO.equals(group) ? groupOf(level.getBiome(current.pos)) : group;
 		List<Block> options = blocks(rules, g);
 		if (options.isEmpty()) {
-			return current;
+			if (!whole) return current;
+			options = List.of(Blocks.WHEAT);
 		}
 		RandomSource random = RandomSource.create(Mth.getSeed(offset) * 31L + ForgeRegistries.BLOCKS.getKey(base).hashCode());
-		if (random.nextFloat() >= rules.share()) {
+		if (!whole && random.nextFloat() >= rules.share()) {
 			return current;
 		}
 		Block to = options.get(random.nextInt(options.size()));
+		if (whole) return new StructureBlockInfo(current.pos, atStage(to, fractionOf(current.state)), current.nbt);
 		boolean changeFirstHalf = random.nextBoolean();
 		int[] box = extent(template, offset, settings, base);
 		boolean alongX = box[1] - box[0] >= box[3] - box[2];
@@ -210,9 +227,7 @@ public final class VillageFarmCrops extends StructureProcessor {
 		if (inFirstHalf != changeFirstHalf) {
 			return current;
 		}
-		IntegerProperty fromAge = ageOf(current.state);
-		float fraction = fromAge == null ? 1F : (float) current.state.getValue(fromAge) / fromAge.getPossibleValues().stream().max(Integer::compare).orElse(1);
-		return new StructureBlockInfo(current.pos, atStage(to, fraction), current.nbt);
+		return new StructureBlockInfo(current.pos, atStage(to, fractionOf(current.state)), current.nbt);
 	}
 
 	@Override
@@ -239,8 +254,8 @@ public final class VillageFarmCrops extends StructureProcessor {
 				if (template == null || template.left().isEmpty()) {
 					continue;
 				}
-				String group = rules.templates().get(template.left().get());
-				if (group == null) {
+				VillageFarmCrops processor = rules.templates().get(template.left().get());
+				if (processor == null) {
 					continue;
 				}
 				Holder<StructureProcessorList> current = ObfuscationReflectionHelper.getPrivateValue(SinglePoolElement.class, (SinglePoolElement) element, "f_210412_");
@@ -248,7 +263,7 @@ public final class VillageFarmCrops extends StructureProcessor {
 					continue;
 				}
 				try {
-					List<StructureProcessor> list = ImmutableList.<StructureProcessor>builder().addAll(current.value().list()).add(new VillageFarmCrops(group)).build();
+					List<StructureProcessor> list = ImmutableList.<StructureProcessor>builder().addAll(current.value().list()).add(processor).build();
 					ObfuscationReflectionHelper.setPrivateValue(SinglePoolElement.class, (SinglePoolElement) element, Holder.direct(new StructureProcessorList(list)), "f_210412_");
 					elements++;
 				} catch (RuntimeException e) {

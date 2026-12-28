@@ -9,16 +9,14 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import javax.annotation.Nullable;
 
 /**
  * A raw or cooked skewer (1.3.0 BBQSkewerItem). Eating returns the stick. Since the seasoning fold (food/seasoning #11)
  * its seasonings are the pack's ({@link PackFlavors}): Creative Delight shows the tooltip lines and applies the
- * on-eat bonuses; this item asks the framework for the fast, always-edible and effect-transform kinds. Names (O34):
+ * on-eat bonuses, and the fast, always-edible and effect-transform kinds as on any food. Names (O34):
  * seasonings with a prefix (Chili Flavored, Peppered, Garlic, Salted, ...) go in front of the name; Grilled is a
  * tooltip line only.
  */
@@ -50,12 +48,6 @@ public class BBQSkewerItem extends FoodItem {
             }
         }
         return color == null ? name : prefix.append(name.copy().withStyle(color));
-    }
-
-    @Nullable
-    @Override
-    public FoodProperties getFoodProperties(ItemStack stack, @Nullable LivingEntity entity) {
-        return PackFlavors.foodProperties(stack, super.getFoodProperties(stack, entity));
     }
 
     @Override

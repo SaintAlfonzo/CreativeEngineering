@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Void Pepper Sprout (1.1.4 VoidpepperBush): a vine on the faces of the End plant soil around it. It does not spread
@@ -71,6 +72,14 @@ public class VoidpepperBlock extends Block {
         return state;
     }
 
+    /** Whether a sprout can be planted at {@code pos}: one neighbor is soil it grows on ({@link EndSoil#grows}). */
+    private static boolean plantable(BlockGetter level, BlockPos pos) {
+        for (Face f : FACES) {
+            if (EndSoil.grows(level.getBlockState(pos.relative(f.soil)))) return true;
+        }
+        return false;
+    }
+
     /**
      * Soil this sprout is attached to: 0 none, 1 slow, 2 fast. The faces it has, or the block below when it has none.
      */
@@ -85,13 +94,25 @@ public class VoidpepperBlock extends Block {
         return anyFace ? tier : tierOf(level.getBlockState(pos.below()));
     }
 
+    /** The slow soil counts only while no fast soil exists ({@link EndSoil#grows}). */
+    private static boolean growsAnywhere(BlockState state, BlockGetter level, BlockPos pos) {
+        boolean anyFace = false;
+        for (Face f : FACES) {
+            if (!state.getValue(f.prop)) continue;
+            anyFace = true;
+            if (EndSoil.grows(level.getBlockState(pos.relative(f.soil)))) return true;
+        }
+        return !anyFace && EndSoil.grows(level.getBlockState(pos.below()));
+    }
+
     private static int tierOf(BlockState soil) {
         return EndSoil.isFast(soil) ? 2 : EndSoil.isSoil(soil) ? 1 : 0;
     }
 
+    @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return withFaces(context.getLevel(), context.getClickedPos());
+        return !plantable(context.getLevel(), context.getClickedPos()) ? null : withFaces(context.getLevel(), context.getClickedPos());
     }
 
     @Override
@@ -115,7 +136,7 @@ public class VoidpepperBlock extends Block {
     public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (state.getValue(PEPPER)) return;
         int tier = soilTier(state, level, pos);
-        if (tier == 0) return;
+        if (tier == 0 || tier == 1 && !growsAnywhere(state, level, pos)) return;
         double chance = tier == 2 ? EAConfig.VOIDPEPPER_TICK_FAST.get() : EAConfig.VOIDPEPPER_TICK_SLOW.get();
         if (random.nextDouble() >= chance) return;
         level.setBlock(pos, state.setValue(PEPPER, true).setValue(SPREADING, false), Block.UPDATE_CLIENTS);

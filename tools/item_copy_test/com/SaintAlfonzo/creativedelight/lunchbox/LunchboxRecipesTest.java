@@ -25,7 +25,7 @@ import net.minecraftforge.registries.ForgeRegistry;
 
 /**
  * FT06 (tooling/generators-and-tests #8): the lunchbox upgrade, shaped, skin, dye and soap recipes give back the same
- * box: its food, name, dye and skin. Runs the pack's own recipe classes on Spice of Life's own item.
+ * box: its food, name, dye and skin. And the order it feeds in ({@link LunchboxOrder}). Runs the pack's own recipe classes on Spice of Life's own item.
  */
 public class LunchboxRecipesTest {
 	static int fails = 0, checks = 0;
@@ -169,6 +169,62 @@ public class LunchboxRecipesTest {
 		ItemStack plain = Lunchboxes.withoutSkin(Lunchboxes.withoutColor(Lunchboxes.withSkin(Lunchboxes.withColor(new ItemStack(iron), 1), Lunchboxes.LUNCHBAG)));
 		check(!plain.hasTag(), "an empty tag is dropped, so clean boxes stay equal");
 
+		order(copper, iron);
+
 		System.out.println(fails == 0 ? "ALL " + checks + " OK" : fails + " FAILED");
+	}
+
+	/** Eats once in loop order as the box's finishUsingItem does, and gives the slot. */
+	static int eat(ItemStack box) {
+		int slot = LunchboxOrder.nextInLoop(box, food(box));
+		if (slot >= 0) {
+			box.getOrCreateTag().putInt(LunchboxOrder.TAG_LAST, slot);
+			food(box).extractItem(slot, 1, false);
+		}
+		LunchboxOrder.afterMeal(box, food(box));
+		return slot;
+	}
+
+	/** The eating order (kitchen #43): slot by slot with a wrap-around, over empty slots and removed food. */
+	static void order(Item copper, Item iron) {
+		ItemStack box = new ItemStack(copper), fresh = new ItemStack(copper);
+		check(LunchboxOrder.of(box) == LunchboxOrder.LOOP && LunchboxOrder.nextInLoop(box, food(box)) == -1, "an empty box loops and has no next slot");
+		eat(box);
+		check(!box.hasTag(), "asking an empty box writes nothing");
+		food(box).setStackInSlot(1, new ItemStack(Items.APPLE, 2));
+		food(box).setStackInSlot(4, new ItemStack(Items.BREAD, 2));
+		food(box).setStackInSlot(8, new ItemStack(Items.CARROT, 1));
+		check(!box.hasTag(), "filling a box writes no tag");
+		check(eat(box) == 1 && eat(box) == 4 && eat(box) == 8, "slots in turn, empty ones skipped");
+		check(eat(box) == 1, "back to the first filled slot after the last");
+		food(box).setStackInSlot(4, ItemStack.EMPTY);
+		check(eat(box) == -1 && !box.hasTag(), "removed food is skipped, and an eaten-up box has no tag left");
+		check(ItemStack.isSameItemSameTags(box, fresh), "an eaten-up box compares like a new one");
+
+		food(box).setStackInSlot(3, new ItemStack(Items.APPLE, 3));
+		check(eat(box) == 3 && eat(box) == 3, "a single filled slot feeds every time");
+		food(box).setStackInSlot(2, new ItemStack(Items.BREAD));
+		food(box).setStackInSlot(5, new ItemStack(Items.CARROT));
+		check(eat(box) == 5, "food added behind the last slot comes next");
+		box.getOrCreateTag().putInt(LunchboxOrder.TAG_LAST, 13);
+		check(LunchboxOrder.nextInLoop(box, food(box)) == 2 || LunchboxOrder.nextInLoop(box, food(box)) == 3, "a slot past the box's end wraps");
+		food(box).setStackInSlot(0, new ItemStack(Items.STICK));
+		check(LunchboxOrder.after(food(box), 8) != 0, "a slot that is not food is skipped");
+
+		ItemStack larger = Lunchboxes.upgraded(box, new ItemStack(iron));
+		check(larger.getTag() != null && larger.getTag().getInt(LunchboxOrder.TAG_LAST) == 13, "an upgrade keeps the place");
+
+		check(LunchboxOrder.set(box, LunchboxOrder.RANDOM.ordinal()) && LunchboxOrder.of(box) == LunchboxOrder.RANDOM
+				&& !box.getTag().contains(LunchboxOrder.TAG_LAST), "random order is set and forgets the place");
+		check(LunchboxOrder.set(box, LunchboxOrder.BEST.ordinal()) && LunchboxOrder.of(box) == LunchboxOrder.BEST, "best order is set");
+		check(!LunchboxOrder.set(box, 3) && !LunchboxOrder.set(box, -1) && LunchboxOrder.of(box) == LunchboxOrder.BEST, "other button ids change nothing");
+		check(LunchboxOrder.set(box, 0) && LunchboxOrder.of(box) == LunchboxOrder.LOOP && !box.hasTag(), "back to slot by slot leaves no tag");
+		check(!LunchboxOrder.set(new ItemStack(Items.APPLE), 1), "only a lunchbox takes an order");
+		check(LunchboxOrder.LOOP.next().next().next() == LunchboxOrder.LOOP, "the button goes around");
+
+		java.util.Set<Integer> seen = new java.util.HashSet<>();
+		for (int roll = 0; roll < 12; roll++) seen.add(LunchboxOrder.random(food(packed(copper)), roll));
+		check(seen.equals(java.util.Set.of(0, 8)), "random picks filled slots only: " + seen);
+		check(LunchboxOrder.random(food(new ItemStack(copper)), 5) == -1, "random in an empty box picks nothing");
 	}
 }

@@ -334,7 +334,7 @@ ServerEvents.tags('block', e => {
 		'/^farmersdelight:(honey_glazed_ham|rice_roll_medley|roast_chicken|shepherds_pie|stuffed_pumpkin)_block$/',
 		// gourds and fruit blocks (a hard rind: no visual sink), feasts and cakes
 		item.melon_block, item.pumpkin, item.carved_pumpkin, item.jack_o_lantern, item.chorus_fruit_block,
-		'/^delightful:(sliced_)?(cantaloupe|melon|mini_melon|pumpkin)$/', '/^brewinandchewin:(pizza|quiche)$/',
+		'/^delightful:(sliced_)?(cantaloupe|melon|mini_melon|mini_pumpkin|pumpkin)$/', '/^brewinandchewin:(pizza|quiche)$/',
 		'/^vintagedelight:(cheese|meat)_pizza$/', item.cheese_wheel,
 		'/^createaddition:(chocolate|honey)_cake$/', '/^rusticdelight:[a-z_]*(pancakes|cheesecake)$/', item.chorus_pie,
 		'/^goldenfood:(enchanted_)?golden_cake$/', item.hamimelon, item.coffee_cake, item.rose_hip_pie,

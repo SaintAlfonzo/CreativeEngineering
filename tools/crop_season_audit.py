@@ -72,6 +72,7 @@ FALLBACK_ITEMS = {
 	'farmersdelight:onions': 'farmersdelight:onion', 'farmersdelight:rice': 'farmersdelight:rice',
 	'farmersdelight:budding_tomatoes': 'farmersdelight:tomato_seeds',
 	'corn_delight:corn_crop': 'corn_delight:corn_seeds', 'delightful:salmonberry_bush': 'delightful:salmonberry_pips',
+	'delightful:mini_melon_plant': 'delightful:mini_melon_seeds', 'delightful:mini_pumpkin_plant': 'delightful:mini_pumpkin_seeds',
 	'delightful:cantaloupe_plant': 'delightful:cantaloupe_seeds', 'farmersrespite:tea_bush': 'farmersrespite:tea_seeds',
 	'farmersrespite:coffee_stem': 'farmersrespite:coffee_beans',
 	'rusticdelight:bell_peppers': 'rusticdelight:bell_pepper_seeds',

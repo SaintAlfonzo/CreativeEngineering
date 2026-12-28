@@ -249,7 +249,8 @@ CROP_BLOCKS = {
 	# the pack's own json versions of Java features (creativeworldgen:wild/*, Creative Worldgen packs/<modid>/)
 	'farmersdelight:wild_cabbages': 'Cabbage', 'farmersdelight:wild_beetroots': 'Beetroot (Sea Beet)',
 	'farmersdelight:brown_mushroom_colony': 'Brown Mushroom Colony', 'farmersdelight:red_mushroom_colony': 'Red Mushroom Colony',
-	'fruitsdelight:hamimelon': 'Cantaloupe', 'delightful:cantaloupe': 'Mini Cantaloupe',  # item_merges.md 2.10
+	'fruitsdelight:hamimelon': 'Cantaloupe', 'delightful:cantaloupe': 'Mini Cantaloupe', 'delightful:mini_pumpkin': 'Mini Pumpkin',
+	'fruitsdelight:wild_pineapple': 'Pineapple',  # item_merges.md 2.10
 	# Veggies Delight backport (development/creativeDelight/members/veggies)
 	'veggiesdelight:wild_broccoli': 'Broccoli', 'veggiesdelight:wild_cauliflowers': 'Cauliflower',
 	'veggiesdelight:wild_garlic': 'Garlic', 'veggiesdelight:wild_sweet_potatoes': 'Sweet Potato',

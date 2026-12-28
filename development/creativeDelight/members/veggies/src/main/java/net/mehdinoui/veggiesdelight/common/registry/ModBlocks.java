@@ -13,6 +13,9 @@ import net.mehdinoui.veggiesdelight.common.block.crops.SweetPotatoCropBlock;
 import net.mehdinoui.veggiesdelight.common.block.crops.TurnipCropBlock;
 import net.mehdinoui.veggiesdelight.common.block.crops.ZucchiniCropBlock;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -78,6 +81,9 @@ public class ModBlocks {
     }
 
     // Wild plants are flowers (Luck in suspicious stew). Wild turnips also stand on sand and red sand (beaches).
+    /** Gravel, for the wild turnips (farming/wild-crops #2; filled by the pack's farmersdelight/tags.js). */
+    private static final TagKey<Block> COASTAL_SOIL = BlockTags.create(new ResourceLocation("creativedelight", "wild_coastal_soil"));
+
     private static Block wild(boolean onSand) {
         Properties properties = Properties.copy(Blocks.ALLIUM).noCollission().noOcclusion();
         if (!onSand) {
@@ -86,7 +92,8 @@ public class ModBlocks {
         return new FlowerBlock(() -> MobEffects.LUCK, 5, properties) {
             @Override
             protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-                return super.mayPlaceOn(state, level, pos) || state.is(Blocks.SAND) || state.is(Blocks.RED_SAND);
+                return super.mayPlaceOn(state, level, pos) || state.is(Blocks.SAND) || state.is(Blocks.RED_SAND)
+                        || state.is(COASTAL_SOIL);
             }
         };
     }

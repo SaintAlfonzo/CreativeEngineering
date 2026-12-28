@@ -92,8 +92,9 @@ public final class BBQItems {
         Skewer.values();
     }
 
+    /** Burnt Food: what the Grill makes of a skewer or a meat left on too long. No stick back, since meat had none. */
     public static final RegistryObject<Item> BURNT_SKEWER = ITEMS.register("burnt_skewer",
-            () -> new FoodItem(ModItems.basicItem().craftRemainder(Items.STICK).food(new FoodProperties.Builder()
+            () -> new FoodItem(ModItems.basicItem().food(new FoodProperties.Builder()
                     .alwaysEat().nutrition(4).saturationMod(0.2F)
                     .effect(() -> new MobEffectInstance(MobEffects.POISON, 200, 1), 1.0F)
                     .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 200, 1), 1.0F)

@@ -4,11 +4,8 @@ import com.SaintAlfonzo.creativedelight.barbeques.compat.PackFlavors;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -47,11 +44,5 @@ public class BBQSandwichItem extends FoodItem {
             list.add(s.save(new CompoundTag()));
         }
         stack.getOrCreateTag().put(KEY, list);
-    }
-
-    @Nullable
-    @Override
-    public FoodProperties getFoodProperties(ItemStack stack, @Nullable LivingEntity entity) {
-        return PackFlavors.foodProperties(stack, super.getFoodProperties(stack, entity));
     }
 }

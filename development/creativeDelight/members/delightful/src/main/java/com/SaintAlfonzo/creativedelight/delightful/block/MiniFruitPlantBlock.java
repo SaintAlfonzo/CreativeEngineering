@@ -1,13 +1,11 @@
 package com.SaintAlfonzo.creativedelight.delightful.block;
 
-import com.SaintAlfonzo.creativedelight.delightful.DelightfulBackportRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -15,6 +13,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -36,12 +35,18 @@ import net.minecraftforge.common.PlantType;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.registries.ForgeRegistries;
 
+import javax.annotation.Nullable;
+import java.util.function.Supplier;
+
 /**
- * Cantaloupe plant (3.8.1 CantaloupePlantBlock): planted on sand next to water, four ages, light 8 or more to grow.
- * When grown, right-click picks a Cantaloupe and the plant goes back to age 0 (like a berry bush); breaking it
- * gives the seeds, and a Cantaloupe when grown.
+ * Plant of a mini cantaloupe, mini melon or mini pumpkin (3.8.1 CantaloupePlantBlock, with the fruit and the seeds as
+ * arguments): four ages, light 8 or more to grow. When grown, right-click picks the fruit and the plant goes back to age
+ * 0 (like a berry bush); breaking it gives the seeds, and the fruit when grown.
+ *
+ * <p>Seeds go on farmland only, like melon and pumpkin seeds (farming/crops #25). Upstream's cantaloupe grew on sand:
+ * {@code onSand} keeps the plants that already stand there.
  */
-public class CantaloupePlantBlock extends BushBlock implements BonemealableBlock {
+public class MiniFruitPlantBlock extends BushBlock implements BonemealableBlock {
 	public static final int MAX_AGE = 3;
 	public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
 	private static final VoxelShape[] SHAPE_BY_AGE = new VoxelShape[] {
@@ -51,14 +56,22 @@ public class CantaloupePlantBlock extends BushBlock implements BonemealableBlock
 			Block.box(0.0, 0.0, 0.0, 16.0, 8.0, 16.0)
 	};
 
-	public CantaloupePlantBlock(Properties properties) {
+	private final ResourceLocation fruit;
+	private final Supplier<? extends Item> seeds;
+	private final boolean onSand;
+
+	/** {@code fruit}: the fruit's block item; {@code onSand}: a plant already on sand stays there. */
+	public MiniFruitPlantBlock(Properties properties, ResourceLocation fruit, Supplier<? extends Item> seeds, boolean onSand) {
 		super(properties);
+		this.fruit = fruit;
+		this.seeds = seeds;
+		this.onSand = onSand;
 		registerDefaultState(stateDefinition.any().setValue(AGE, 0));
 	}
 
-	/** delightful:cantaloupe is 3.4.1's block item. */
-	private static ItemStack cantaloupe() {
-		Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation("delightful", "cantaloupe"));
+	/** By id: delightful:cantaloupe and mini_melon are 3.4.1's block items. */
+	private ItemStack fruit() {
+		Item item = ForgeRegistries.ITEMS.getValue(fruit);
 		return new ItemStack(item != null ? item : Items.AIR);
 	}
 
@@ -68,12 +81,25 @@ public class CantaloupePlantBlock extends BushBlock implements BonemealableBlock
 
 	@Override
 	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
-		return isMaxAge(state) ? cantaloupe() : new ItemStack(DelightfulBackportRegistry.CANTALOUPE_SEEDS.get());
+		return isMaxAge(state) ? fruit() : new ItemStack(seeds.get());
 	}
 
 	@Override
 	protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-		return state.is(Tags.Blocks.SAND);
+		return state.is(Blocks.FARMLAND);
+	}
+
+	/** Planting (by hand or machine) needs farmland; {@link #canSurvive} is wider for the cantaloupes already on sand. */
+	@Nullable
+	@Override
+	public BlockState getStateForPlacement(BlockPlaceContext context) {
+		return onFarmland(context.getLevel(), context.getClickedPos()) ? super.getStateForPlacement(context) : null;
+	}
+
+	/** Any mod's farmland: the ground under {@code pos} takes a crop. */
+	private boolean onFarmland(BlockGetter level, BlockPos pos) {
+		BlockPos below = pos.below();
+		return level.getBlockState(below).canSustainPlant(level, below, Direction.UP, this);
 	}
 
 	@Override
@@ -105,14 +131,7 @@ public class CantaloupePlantBlock extends BushBlock implements BonemealableBlock
 
 	@Override
 	public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-		BlockPos below = pos.below();
-		if (level.getBlockState(below).canSustainPlant(level, below, Direction.UP, this)) return true;
-		if (!level.getBlockState(below).is(Tags.Blocks.SAND)) return false;
-		for (Direction direction : Direction.Plane.HORIZONTAL) {
-			BlockPos side = below.relative(direction);
-			if (level.getFluidState(side).is(FluidTags.WATER) || level.getBlockState(side).is(Blocks.FROSTED_ICE)) return true;
-		}
-		return false;
+		return onFarmland(level, pos) || onSand && level.getBlockState(pos.below()).is(Tags.Blocks.SAND);
 	}
 
 	@Override
@@ -120,7 +139,7 @@ public class CantaloupePlantBlock extends BushBlock implements BonemealableBlock
 		boolean grown = isMaxAge(state);
 		if (!grown && player.getItemInHand(hand).is(Items.BONE_MEAL)) return InteractionResult.PASS;
 		if (grown) {
-			popResource(level, pos, cantaloupe());
+			popResource(level, pos, fruit());
 			level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + level.random.nextFloat() * 0.4F);
 			BlockState reset = state.setValue(AGE, 0);
 			level.setBlock(pos, reset, 2);
@@ -152,6 +171,6 @@ public class CantaloupePlantBlock extends BushBlock implements BonemealableBlock
 
 	@Override
 	public PlantType getPlantType(BlockGetter level, BlockPos pos) {
-		return PlantType.BEACH;
+		return PlantType.CROP;
 	}
 }
