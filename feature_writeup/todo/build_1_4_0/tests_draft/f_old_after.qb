@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# 1.4.0 build, step 9 draft (2026-12-28): three rows for boot D2, the after boot of the wood world. Run them on the running server
+# 1.4.0 build, step 9 draft (2026-12-28): four rows for boot D2, the after boot of the wood world. Run them on the running server
 # of d_wood_after.qb AFTER that file's rows; needs f_old_before.qb run on boot D1. No prep of its own (README_step4.md, "Old
 # world"). Area x 291000 to 291031, z 30000 to 30031. SWP-23 first: SWP-24 and SWP-26 break the blocks.
 # No row has run.
@@ -146,5 +146,47 @@ expect (verb=items items=|verb=pbot\.inv bot=foldb3 slot=\d+ item=)vintagedeligh
 > cdevtest break 291024 -60 30004 as=foldb3
 expect verb=break drops=vintagedelight:cheese_slice:2\b
 > pbot remove foldb3
+> forceload remove 291000 30000 291031 30031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+@@section 2
+@@title 1.4.0 step 6 part 1, after boot: the old Beer keg keeps its share, the old Dragon Tonics are Dragon Brews
+@@family server/jarsets/pack
+@@feature item_merges creative_brewing
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativebrewing creativecommon creativedelight creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_1_results.md
+@@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common development/creativeDelight/src/main/resources/data/creativedelight/swaps
+
+## SWP-28 | Food world, after: the keg stands at half of the new time, is not finished and brews on; Dragon Tonic merged, Bear Dust kept
+@group A
+@commands the keg and the chest of SWP-27 read on the current jars, `/ccswap` not used; then `/time add 96000`
+@pass time 48000 to 57000 of 96000, still water, inputs untouched; after 4 more days 1000 mB Beer and one of each input used; 3 Dragon Brews and 4 Bear Dust in the chest
+@fails KegBrew.rescale (FermentTimeTotal of the old save), merges_hostiledelight_dragon_brew.json. Run it last on this boot: it moves the clock
+@from test lines 4 and 9 of step6_1_results.md; B38, mod-integration #107
+@absent brewinandchewin:dragon_brew (new in step 6 part 1, not in the registry dump yet)
+@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/utility/KegBrew.java development/creativeDelight/src/main/resources/data/creativedelight/swaps
+pace 0.4
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> season set MID_SPRING
+> time set noon
+> forceload add 291000 30000 291031 30031
+sleep 8
+> cdevtest keg 291008 -60 30022
+expect verb=keg pos=291008,-60,30022 .*time=(4[89]|5[0-6])\d\d\d total=96000 recipe=\S*beer_from_water .*valid=true
+> cdevtest tank 291008 -60 30022
+expect verb=tank .*minecraft:water\*1000\b
+> cdevtest inv 291012 -60 30022
+expect verb=inv slot=0 item=brewinandchewin:dragon_brew\*3\b
+expect verb=inv slot=1 item=alexsmobs:bear_dust\*4\b
+> time add 96000
+sleep 2
+> cdevtest tank 291008 -60 30022
+expect verb=tank .*brewinandchewin:beer\*1000\b
+> data get block 291008 -60 30022 Inventory
+expect 291008, -60, 30022 has the following block data: (?=(.*Count: 1b){4})(?!.*Count: 2b)
 > forceload remove 291000 30000 291031 30031
 reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

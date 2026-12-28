@@ -1142,7 +1142,7 @@ reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (er
 ## FO-83 | Chalky and Cyan Cheese (ids red_mushroom_cheese, warped_cheese): fermented, ripened, cut into 4 wedges, 4 wedges make a wheel
 @group A
 @commands an unripe wheel of each given 300 random ticks, cut four times with a knife; unripe and whole wheels broken; the 2x2 craft; cutting, pouring and fermenting recipes; a Keg with milk, two red mushrooms and sugar beside a campfire
-@pass each ripens to a whole wheel, gives 4 wedges and is gone; broken wheels drop themselves; four wedges craft a wheel; the Keg ends with 1000 mB of red mushroom cheese
+@pass each ripens to a whole wheel, gives 4 wedges and is gone; broken wheels drop themselves; four wedges craft a wheel; the Keg ends with 1000 mB of Chalky Cheese, one day of fermenting after two days of clock
 @fails UnripeCheeseWheelBlock, CheeseWheelBlock, brewinandchewin/cheeses.js. `recipe=none` in the Keg: its heat (a campfire must give step 4) or the slots (rig)
 @from test line 25 of step4b_results.md
 @absent creativedelight:red_mushroom_cheese_wheel creativedelight:red_mushroom_cheese_wedge creativedelight:unripe_red_mushroom_cheese_wheel creativedelight:warped_cheese_wheel creativedelight:warped_cheese_wedge creativedelight:unripe_warped_cheese_wheel creativedelight:red_mushroom_cheese (new in step 4b, not in the registry dump yet)
@@ -1208,14 +1208,15 @@ expect verb=makes id=\S+ result=creativedelight:unripe_warped_cheese_wheel\*1 se
 > cdevtest rdetail warped_cheese_from_milk
 expect verb=rdetail id=\S*warped_cheese_from_milk serializer=brewinandchewin:\S*ferment
 count verb=state pos=\S+ state=\"?minecraft:air == 2
-# the Keg really ferments the red mushroom cheese, beside a lit campfire (step 4)
+# the Keg really ferments the Chalky Cheese, beside a lit campfire (heat step 4); it takes one day (24000) of the day clock since
+# step 6 part 1, at 75% to 125% speed
 > setblock 287212 -60 31006 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:milk",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:red_mushroom",Count:1b},{Slot:1,id:"minecraft:red_mushroom",Count:1b},{Slot:2,id:"minecraft:sugar",Count:1b}]}}
 > setblock 287213 -60 31006 minecraft:campfire[lit=true]
 sleep 6
 > cdevtest keg 287212 -60 31006
-expect verb=keg pos=\S+ .*recipe=\S*red_mushroom_cheese_from_milk
-> cdevtest tickwarp 26000
-waitlog verb=tickwarp .*end=done 900
+expect verb=keg pos=\S+ .*total=24000 recipe=\S*red_mushroom_cheese_from_milk want=4 valid=true
+> time add 48000
+sleep 2
 > cdevtest keg 287212 -60 31006
 > cdevtest tank 287212 -60 31006
 expect verb=tank .*creativedelight:red_mushroom_cheese\*1000\b

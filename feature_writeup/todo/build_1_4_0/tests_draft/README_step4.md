@@ -9,11 +9,11 @@ its own `@@section` and in its own section below.
 | Boot | File | World | Dry-run minutes, without boots |
 |---|---|---|---|
 | F1 | [f_food.qb](f_food.qb), 25 rows (9 + 10 + 4 + 2) | new superflat; restarts once, in the last row of section 2 | 12 to 75, plus the restart |
-| F2 | [f_world.qb](f_world.qb), 2 rows | new normal world, seed 8675309, not shared with `b_crops.qb` | five Chunky runs of up to 1700 chunks: plan an hour |
+| F2 | [f_world.qb](f_world.qb), 3 rows (2 + 1 of step 6, `WG-42`) | new normal world, seed 8675309, not shared with `b_crops.qb` | five Chunky runs of up to 1700 chunks: plan an hour |
 | F3 | [f_client.qb](f_client.qb), 9 rows (5 + 3 + 1) | shared client launch, void capture world | 5 |
 | F4 | [f_pair.qb](f_pair.qb), 6 rows (1 + 5) | client joined to its own superflat server; section 2 first | 9 to 12 |
-| D1 | [f_old_before.qb](f_old_before.qb), 2 rows | the before boot of the wood world, before `d_wood_before.qb` | 1 |
-| D2 | [f_old_after.qb](f_old_after.qb), 3 rows | the after boot of the wood world, after `d_wood_after.qb` | 1 |
+| D1 | [f_old_before.qb](f_old_before.qb), 3 rows (2 + 1 of step 6) | the before boot of the wood world, before `d_wood_before.qb` | 1 |
+| D2 | [f_old_after.qb](f_old_after.qb), 4 rows (3 + 1 of step 6) | the after boot of the wood world, after `d_wood_after.qb` | 1 |
 
 - One game at a time. F4 first (lunchbox on a dedicated server), then F1. In F1 `FO-84` stays the last row of section 2; D1 comes before D2; the
   other rows need no other row.
@@ -88,7 +88,7 @@ The bug `LB-20` first looked for (no "Next" line on a dedicated server) was real
 | HNH-103 | 21, 22 | Stomping Basin in heavy armor; a placed Grapevine Pot works and gives its grapes back | F1 |
 | KT-38 | 8 to 10 | Racks, baskets, cherry composter, five basins: recipes, placing, drops, skewering | F1 |
 | OV-44 | 23 | The Oven smokes a food alone, not with a second food or a baking sheet | F1 |
-| FO-83 | 25 | Red mushroom and warped cheese from Keg to wedges and back | F1 |
+| FO-83 | 25 | Chalky and Cyan Cheese from Keg to wedges and back; the Keg moves by `/time add 48000` since step 6 part 1 | F1 |
 | MG-70 | 16, 22 | The 6 merges of step 4b in chest, ground, inventory and ender chest | F1 |
 | RC-202 | 15, 17, 24 | Removed ids, 16 foods without a recipe, golden melon, knife, breads, pie assemblies | F1 |
 | FO-84 | 14 | Jars, Pickling Jar, pot and cow after `/reload` and a restart | F1, last |

@@ -383,7 +383,7 @@ do [{"screen": "close"}, {"wait": 3}]
 > fill 99760 119 0 99775 127 15 minecraft:air
 > forceload remove 99760 0 99775 15
 do {"macro": "clean_shot_end"}
-look kitchen_all: blossom and cherry racks hang on the wall and look like their planks, the baskets and the cherry composter too, nothing black and pink; basins: five different woods, beef and cabbage lie in the two wells; cheeses: red mushroom and warped tell apart, unripe, half ripe, whole and half eaten are four looks each
+look kitchen_all: blossom and cherry racks hang on the wall and look like their planks, the baskets and the cherry composter too, nothing black and pink; basins: five different woods, beef and cabbage lie in the two wells; cheeses: Chalky (front row) and Cyan (back row) tell apart, unripe, half ripe, whole and half eaten are four looks each
 reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
 
 ## MJ-27 | Looks: mixed jars and their WTHIT lines; the cow's milk line and its refusal

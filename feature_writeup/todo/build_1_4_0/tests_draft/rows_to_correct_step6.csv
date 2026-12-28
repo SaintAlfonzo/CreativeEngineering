@@ -1,0 +1,19 @@
+id,file,wrong_now,fix,covered_by,removed_ids,changed_or_new_ids
+SQ-W3G-05,tools/scratch_query/batches/r1204/w3_play.qb,FermentTime:9560 without FermentTimeTotal finishes a Beer in 12 s; the other kegs show progress after 12 s with the day clock off; Beer from wheat,Beer takes 96000 of day time: set FermentTimeTotal:96000 and /time add; /time add 1000 before each read; 2 hops in place of wheat,AL-99; AL-101,,
+SQ-OM-01,tools/scratch_query/batches/r1203/w1_gameplay.qb,warps up to 8000 ticks for a 4800 tick Pale Jane,48000 of day time: replace watch and tickwarp by /time add 72000 and read the tank,AL-101 (time only),,
+AL-80,tools/scratch_query/batches/r1222/c3_kitchen.qb,tickwarp 8000 to 8002 with the day clock off finishes a Pale Jane,/time add 72000 in place of each warp; keg B must still read 0 while its slots are full,,,
+SQ-AL-14,tools/scratch_query/batches/r1205/S2_alcohol.qb,FermentTime:4790 finishes a Dread Nog in 12 s with the day clock off,add FermentTimeTotal:4800 (rescaled to 47900 of 48000) and /time add 1000,,,
+SQ-AL-16,tools/scratch_query/batches/r1205/S2_alcohol.qb,as SQ-AL-14 with Pale Jane; the emptied keg shows progress after a wait,FermentTimeTotal:4800 and /time add 1000 after each step,,,
+SQ-CBR-01,tools/scratch_query/batches/r1205/S2_alcohol.qb,FermentTime:9560 finishes a Beer in 12 s; Beer from wheat,"FermentTimeTotal:9600, 2 hops, /time add 1000",AL-99,,
+"SQ-W2G-06, SQ-AL-11, SQ-AL-12, SQ-AL-13, SQ-AL-20",tools/scratch_query/batches/r1204/w2_gameplay.qb; tools/scratch_query/batches/r1205/S2_alcohol.qb,FermentTime above 0 after 12 to 30 s with doDaylightCycle false,kegs stand still then: /time add 1000 before the reads; a 0 still means the wrong temperature,,,
+"AL-41, SQ-ATM-81, SQ-ATM-82",tools/scratch_query/batches/r1222/c3_kitchen.qb; tools/scratch_query/batches/r1224/atm_keg.qb,FermentTime above 0 after about 10 s with doDaylightCycle false,/time add 1000 before the reads,,,
+CSW-89,tools/scratch_query/batches/r1224/verbs_heat.qb,"total=9600, quarters at 2400 reached by tickwarp 3400 and 5000 with the day clock off","total=96000, quarters at 24000: /time add 34000 and 50000, and ten times the numbers in the time patterns; the rack half is as before",,,
+CSW-53,tools/scratch_query/batches/r1224/verbs_heat.qb,total=4800 for Steel-Toe Stout; time above 0 after 10 s,total=48000 and /time add 1000 before the snowy reading,AL-101 (times),,
+SQ-RFX-20 (check),tools/scratch_query/batches/r1203/w1_gameplay.qb,FermentTime above 0 after 12 s,true only while the day clock runs (about 30 by day); /time add 1000 makes it safe,,,
+CQ-WL-17,tools/scratch_query/batches/r1205/C3_wthit.qb,the percent rises between two shots 200 ticks apart; Beer from wheat,4 days a batch and clean_shot stops the clock: /time add 12000 between the shots; 2 hops; a new line Time left,CQ-AL-103,,
+CQ-CBA-02,feature_writeup/testing/user_checks.md,place a Keg and brew one Beer,it takes 4 days: sleep or /time add 96000,AL-99,,
+SQ-DRK-12,tools/scratch_query/batches/r1226/drinks.qb,reads hostiledelight:dragontonic as a drink of the table,"the item is merged: read brewinandchewin:dragon_brew, no hunger",AL-102; FO-89,hostiledelight:dragontonic,brewinandchewin:dragon_brew
+SQ-W2FR-08,tools/scratch_query/batches/r1203/w2_food_recipes.qb,stack size of the Dragon Tonic,"merged into Dragon Brew, which stacks to 32",AL-102,hostiledelight:dragontonic,brewinandchewin:dragon_brew
+FF-19,feature_writeup/testing/user_checks.md,JEI shows Cheese Curds in the Cooking Pot,the curds are hidden and have no recipe (B119),RC-203; CQ-FO-86,,
+FO-83,feature_writeup/todo/build_1_4_0/tests_draft/f_food.qb,"waited tickwarp 26000 for the Keg, old cheese name in the pass line","done in this draft: /time add 48000, Chalky Cheese",,,
+KT-39,feature_writeup/todo/build_1_4_0/tests_draft/f_client.qb,look line said red mushroom and warped,done in this draft: Chalky and Cyan,,,

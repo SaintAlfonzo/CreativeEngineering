@@ -1,0 +1,233 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-28): client rows for build step 6, shared launch (full pack, void capture world).
+# One section per step part. Own platforms at y 119, x 100048 to 100159 in steps of 48, z 0 to 15. CQ-UI-06 needs a launch of its
+# own (README_step6.md). What WTHIT, JEI and the Keg screen draw cannot be read back, so those stay LOOK.
+# No row has run.
+
+@@section 1
+@@title 1.4.0 step 6 part 1: Keg screen, WTHIT and JEI days, Dragon Brew and coaster looks, potion names, "Doesn't drop", window icon
+@@family client/screens/food
+@@feature creative_brewing potions wthit_lines creative_common
+@@phase client
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativebrewing creativecommon creativedelight creativecompat creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_1_results.md
+@@code development/creativeBrewing/members/brewin/src/main development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client
+
+## CQ-AL-103 | Keg: moving bar, WTHIT "Time left" in days, a red line when the ingredient fits another heat, JEI times in days
+@group client
+@client true
+@commands a Beer keg at 72000 of 96000: WTHIT, its screen, the screen again after `/time add 12000`, WTHIT again; a Jerky keg without heat; the JEI time of Beer, Strongroot Ale and Flaxen Cheese
+@pass text: 72000 of 96000, then 81000 to 87000; LOOK: as the look lines say
+@fails KegMenu data (0 to 1000 scale), KegWthit, FermentingRecipeCategory. No tooltip on a JEI shot: the hover missed the arrow (rig)
+@from test line 6 of step6_1_results.md; B38, B49
+@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/client/gui development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/integration
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> season set MID_SPRING
+> time set noon
+> forceload add 100048 0 100063 15
+do {"wait": 20}
+> fill 100048 120 0 100063 127 15 minecraft:air
+> fill 100048 119 0 100063 119 15 minecraft:grass_block
+> tp @s 100056.5 120 1.5 0 0
+do {"wait": "chunks"}
+> setblock 100052 120 5 brewinandchewin:keg[facing=north]{FermentTime:72000,FermentTimeTotal:96000,FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"hearthandharvest:hops",Count:1b},{Slot:1,id:"hearthandharvest:hops",Count:1b},{Slot:2,id:"minecraft:dandelion",Count:1b},{Slot:3,id:"minecraft:brown_mushroom",Count:1b}]}}
+> setblock 100060 120 5 brewinandchewin:keg[facing=north]{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:1b},{Slot:1,id:"minecraft:beef",Count:1b},{Slot:2,id:"minecraft:beef",Count:1b}]}}
+do {"wait": 100}
+> cdevtest keg 100052 120 5
+expect verb=keg pos=100052,120,5 step=[234] .*time=72000 total=96000 recipe=\S*beer_from_water .*valid=true
+do {"look": {"from": "100052.5 121.6 2.5", "at": "100052.5 120.5 5.5"}}
+do {"wait": 20}
+do {"target": true, "expect": "block brewinandchewin:keg"}
+shot keg_wthit_75
+do [{"use": "block"}, {"wait": 10}]
+shot keg_screen_75
+> time add 12000
+do {"wait": 20}
+shot keg_screen_later
+do [{"screen": "close"}, {"wait": 20}]
+> cdevtest keg 100052 120 5
+expect verb=keg pos=100052,120,5 .*time=8[1-7]\d\d\d total=96000
+shot keg_wthit_later
+do {"look": {"from": "100060.5 121.6 2.5", "at": "100060.5 120.5 5.5"}}
+do {"wait": 20}
+shot keg_wrong_heat
+> time add 12000
+do [{"screen": "jei_recipes:brewinandchewin:beer"}, {"wait": 5}, {"jei_tab": "brewinandchewin:fermenting"}, {"wait": 5}, {"hover": {"anchor": "center", "x": 10, "y": -95}}, {"wait": 5}]
+shot jei_beer
+do [{"screen": "jei_recipes:brewinandchewin:strongroot_ale"}, {"wait": 5}, {"jei_tab": "brewinandchewin:fermenting"}, {"wait": 5}, {"hover": {"anchor": "center", "x": 10, "y": -95}}, {"wait": 5}]
+shot jei_strongroot
+do [{"screen": "jei_recipes:brewinandchewin:unripe_flaxen_cheese_wheel"}, {"wait": 5}, {"jei_tab": "brewinandchewin:fermenting"}, {"wait": 5}, {"hover": {"anchor": "center", "x": 10, "y": -95}}, {"wait": 5}]
+shot jei_flaxen
+do [{"screen": "close"}, {"wait": 3}]
+> fill 100048 119 0 100063 127 15 minecraft:air
+> forceload remove 100048 0 100063 15
+do {"macro": "clean_shot_end"}
+look keg_wthit_75: `Fermenting: Beer 75%` and `Time left:` about 1 day (24000 divided by the keg speed the line above shows); keg_wthit_later: a higher percent and about half of that time; keg_screen_75 and keg_screen_later: the arrow is three quarters full, then further, bubbles drawn; keg_wrong_heat: a red `Jerky: Must Be Warm`, no time left
+look jei_beer `4 days`, jei_strongroot `2 days`, jei_flaxen `1 day` (not `1 days`), never minutes
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-AL-104 | Looks: Dragon Brew in the hand and on a coaster, Chalky and Cyan wedges put on coasters, the four new Keg fluids
+@group client
+@client true
+@commands the drink held and its tooltip; a wedge of each cheese clicked onto a coaster of its own, beside one with a Dragon Brew and one with a Beer; the screens of four kegs with the two cheeses, Dragon Tonic and Dragon Brew
+@pass text: names, no missing model or texture, both wedges leave the hand and lie on their coasters; LOOK: as the look line says
+@fails brewinandchewin/coaster/*.json (Creative Delight and the port), the coaster tag, cheese_fluids.js, BnCFluidTypes
+@from test lines 10 and 14 of step6_1_results.md; B122, mod-integration #107
+@absent brewinandchewin:dragon_brew brewinandchewin:dragon_tonic creativedelight:red_mushroom_cheese_wedge creativedelight:warped_cheese_wedge creativedelight:red_mushroom_cheese creativedelight:warped_cheese (new in steps 4b and 6 part 1, not in the registry dump yet)
+@code development/creativeBrewing/members/brewin/src/main/resources/assets development/creativeDelight/src/main/resources/assets/creativedelight/brewinandchewin development/creativeDelight/src/main/resources/kubejs_startup/brewinandchewin
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> forceload add 100096 0 100111 15
+do {"wait": 20}
+> fill 100096 120 0 100111 127 15 minecraft:air
+> fill 100096 119 0 100111 119 15 minecraft:smooth_stone
+> tp @s 100104.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+do {"tooltip_text": "brewinandchewin:dragon_brew", "expect": "Dragon Brew"}
+do {"tooltip_text": "brewinandchewin:dragon_brew", "expect": "Tipsy"}
+do {"jei_search": "dragon tonic", "reject": "hostiledelight:dragontonic"}
+do {"jei_search": "dragon brew", "expect": "brewinandchewin:dragon_brew"}
+do {"jei_search": "bear dust", "expect": " n 0 "}
+do {"jei_search": ""}
+> setblock 100103 120 5 brewinandchewin:coaster
+> setblock 100104 120 5 brewinandchewin:coaster
+> setblock 100105 120 5 brewinandchewin:coaster[size=1]{Items:[{Slot:0b,id:"brewinandchewin:dragon_brew",Count:1b}]}
+> setblock 100106 120 5 brewinandchewin:coaster[size=1]{Items:[{Slot:0b,id:"brewinandchewin:beer",Count:1b}]}
+do {"slot": 0}
+> item replace entity @s weapon.mainhand with creativedelight:red_mushroom_cheese_wedge 1
+do {"look": {"from": "100103.5 121.6 3.5", "at": "100103.5 120.05 5.5"}}
+do {"wait": 20}
+do {"target": true, "expect": "block brewinandchewin:coaster"}
+do [{"use": "block"}, {"wait": 10}, {"held": true, "expect": "main empty"}]
+> item replace entity @s weapon.mainhand with creativedelight:warped_cheese_wedge 1
+do {"look": {"from": "100104.5 121.6 3.5", "at": "100104.5 120.05 5.5"}}
+do [{"wait": 20}, {"use": "block"}, {"wait": 10}, {"held": true, "expect": "main empty"}]
+> data get block 100103 120 5 Items
+> data get block 100104 120 5 Items
+expect 100103, 120, 5 has the following block data: .*creativedelight:red_mushroom_cheese_wedge
+expect 100104, 120, 5 has the following block data: .*creativedelight:warped_cheese_wedge
+> item replace entity @s weapon.mainhand with brewinandchewin:dragon_brew 1
+do {"look": {"from": "100105.0 121.8 3.2", "at": "100105.0 120.1 5.5"}}
+do {"wait": 20}
+shot coasters_and_hand hide=crosshair
+> clear @s
+> setblock 100099 120 9 brewinandchewin:keg[facing=north]{FluidTank:{FluidName:"creativedelight:red_mushroom_cheese",Amount:1000}}
+> setblock 100102 120 9 brewinandchewin:keg[facing=north]{FluidTank:{FluidName:"creativedelight:warped_cheese",Amount:1000}}
+> setblock 100106 120 9 brewinandchewin:keg[facing=north]{FluidTank:{FluidName:"brewinandchewin:dragon_tonic",Amount:1000}}
+> setblock 100109 120 9 brewinandchewin:keg[facing=north]{FluidTank:{FluidName:"brewinandchewin:dragon_brew",Amount:1000}}
+do [{"look": {"from": "100099.5 121.6 6.5", "at": "100099.5 120.5 9.5"}}, {"wait": 20}, {"use": "block"}, {"wait": 10}, {"hover": {"anchor": "gui", "x": 132, "y": 33}}, {"wait": 5}]
+shot fluid_chalky
+do [{"screen": "close"}, {"look": {"from": "100102.5 121.6 6.5", "at": "100102.5 120.5 9.5"}}, {"wait": 20}, {"use": "block"}, {"wait": 10}, {"hover": {"anchor": "gui", "x": 132, "y": 33}}, {"wait": 5}]
+shot fluid_cyan
+do [{"screen": "close"}, {"look": {"from": "100106.5 121.6 6.5", "at": "100106.5 120.5 9.5"}}, {"wait": 20}, {"use": "block"}, {"wait": 10}, {"hover": {"anchor": "gui", "x": 132, "y": 33}}, {"wait": 5}]
+shot fluid_dragon_tonic
+do [{"screen": "close"}, {"look": {"from": "100109.5 121.6 6.5", "at": "100109.5 120.5 9.5"}}, {"wait": 20}, {"use": "block"}, {"wait": 10}, {"hover": {"anchor": "gui", "x": 132, "y": 33}}, {"wait": 5}]
+shot fluid_dragon_brew
+do [{"screen": "close"}, {"wait": 3}]
+shell ! grep -E "(Unable to load model|Missing textures? in model|Failed to load texture|missing model for variant).*(dragon_brew|dragon_tonic|cheese)" logs/latest.log
+> gamemode creative @s
+> fill 100096 119 0 100111 127 15 minecraft:air
+> forceload remove 100096 0 100111 15
+do {"macro": "clean_shot_end"}
+look coasters_and_hand: from one side to the other a Chalky and a Cyan wedge in the ripe colors (feature_writeup/renders/cheese_2026-12-28/compare_coaster.png); then two tankards that look alike: the Dragon Brew shows the BEER tankard for now, not a FAIL until the owner takes the pink one (feature_writeup/renders/dragon_brew/coaster_candidate.png); in the hand a pink drink in the approved art. The fluids: chalky and cyan in the unripe colors of compare_keg_fluids.png, both dragon fluids pink or purple and unlike each other, each with its name in the tooltip
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-PO-42 | Names and times of the Fleet-Footed and Climbing potions, all four bottle kinds; their JEI brewing pages
+@group client
+@client true
+@commands tooltip texts of the drinkable, splash and lingering bottle and the arrow, short and long; the JEI uses of the roadrunner feather and the dried banana
+@pass text: eight names without a raw key, 3:00 and 8:00, Climbing lists Jump Boost; LOOK: the brewing pages
+@fails creativecommon en_us.json (item.minecraft.*.effect.*), CommonPotions
+@from potions/potions #7; test line 11 of step6_1_results.md
+@code development/creativeCommon/src/main/resources/assets/creativecommon/lang/en_us.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:fleet_footed\"}", "expect": "Potion of Fleet-Footed"}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:fleet_footed\"}", "expect": "3:00"}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:long_fleet_footed\"}", "expect": "8:00"}
+do {"tooltip_text": "minecraft:splash_potion", "nbt": "{Potion:\"creativecommon:long_fleet_footed\"}", "expect": "Splash Potion of Fleet-Footed"}
+do {"tooltip_text": "minecraft:lingering_potion", "nbt": "{Potion:\"creativecommon:fleet_footed\"}", "expect": "Lingering Potion of Fleet-Footed"}
+do {"tooltip_text": "minecraft:tipped_arrow", "nbt": "{Potion:\"creativecommon:fleet_footed\"}", "expect": "Arrow of Fleet-Footed"}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:climbing\"}", "expect": "Potion of Climbing"}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:climbing\"}", "expect": "Jump Boost.*3:00", "reject": "Jump Boost II"}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:long_climbing\"}", "expect": "8:00"}
+do {"tooltip_text": "minecraft:splash_potion", "nbt": "{Potion:\"creativecommon:climbing\"}", "expect": "Splash Potion of Climbing"}
+do {"tooltip_text": "minecraft:lingering_potion", "nbt": "{Potion:\"creativecommon:long_climbing\"}", "expect": "Lingering Potion of Climbing"}
+do {"tooltip_text": "minecraft:tipped_arrow", "nbt": "{Potion:\"creativecommon:long_climbing\"}", "expect": "Arrow of Climbing"}
+do [{"screen": "jei_uses:alexsmobs:roadrunner_feather"}, {"wait": 5}, {"jei_tab": "minecraft:brewing"}, {"wait": 5}]
+shot jei_feather
+do [{"screen": "jei_uses:neapolitan:dried_banana"}, {"wait": 5}, {"jei_tab": "minecraft:brewing"}, {"wait": 5}]
+shot jei_banana
+do [{"screen": "close"}, {"wait": 3}]
+look jei_feather: Potion of Swiftness (II) and the feather give Potion of Fleet-Footed; jei_banana: Potion of Leaping and the banana give Potion of Climbing
+
+## CQ-WL-45 | WTHIT: "Doesn't drop" in red on budding blocks, with and without a Silk Touch tool in hand
+@group client
+@client true
+@commands Geode's Budding Diamond by hand and with a Silk Touch pickaxe, vanilla Budding Amethyst, a glass block as the control
+@pass LOOK: as the look line says
+@fails WthitSilkTouch.java, the tag creativecommon:wthit/doesnt_drop, creativecompat en_us.json
+@from worldgen B21; test line 18 of step6_1_results.md
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WthitSilkTouch.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> forceload add 100144 0 100159 15
+do {"wait": 20}
+> fill 100144 120 0 100159 127 15 minecraft:air
+> fill 100144 119 0 100159 119 15 minecraft:smooth_stone
+> tp @s 100152.5 120 1.5 0 0
+do {"wait": "chunks"}
+> setblock 100148 120 5 geode:budding_diamond
+> setblock 100152 120 5 minecraft:budding_amethyst
+> setblock 100156 120 5 minecraft:glass
+> gamemode survival @s
+> clear @s
+do {"slot": 0}
+do {"look": {"from": "100148.5 121.6 2.5", "at": "100148.5 120.5 5.5"}}
+do {"wait": 20}
+do {"target": true, "expect": "block geode:budding_diamond"}
+shot diamond_hand
+> item replace entity @s weapon.mainhand with minecraft:netherite_pickaxe{Enchantments:[{id:"minecraft:silk_touch",lvl:1s}]}
+do {"wait": 20}
+shot diamond_silk
+do {"look": {"from": "100152.5 121.6 2.5", "at": "100152.5 120.5 5.5"}}
+do {"wait": 20}
+shot amethyst_silk
+> clear @s
+do {"look": {"from": "100156.5 121.6 2.5", "at": "100156.5 120.5 5.5"}}
+do {"wait": 20}
+shot glass_hand
+> gamemode creative @s
+> fill 100144 119 0 100159 127 15 minecraft:air
+> forceload remove 100144 0 100159 15
+do {"macro": "clean_shot_end"}
+look diamond_hand, diamond_silk, amethyst_silk: one red line `Doesn't drop`, no `Silk Touch Required` line; glass_hand: the usual `Silk Touch Required` line, no `Doesn't drop`
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-UI-05 | Window icon: the pack's four sizes on the game window
+@group client
+@client true
+@commands the X11 property _NET_WM_ICON of the running client's window, read by icon_check.py and compared with the PNGs
+@pass `sizes 256x256 128x128 64x64 32x32`, all four `same`, `pack OK`
+@fails WindowIcon.java, its PNGs in the jar, `[window] icon`. Exit 2: no X11 window found (rig, or a Wayland window, where no program can set one)
+@from ui/misc #1 (B120); test line 15 of step6_1_results.md
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/WindowIcon.java
+shell INST="$INST" python3 "$INST/feature_writeup/todo/build_1_4_0/tests_draft/icon_check.py" pack
+shell ! grep -F "Window icon not set" logs/latest.log
+
+## CQ-UI-06 | Window icon switched off: Minecraft's own icon stays
+@group client
+@client true
+@commands the same reading on a launch with `[window] icon = false` in creativecommon-client.toml
+@pass none of the sizes 256, 128 and 64 is there, `vanilla OK`
+@fails the config read in WindowIcon.apply. A FAIL with the switch still true in the file: the launch lacked its --config (batch fault)
+@from ui/misc #1 (B120); test line 15 of step6_1_results.md
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/WindowIcon.java
+shell grep -qE "^\s*icon = false" config/creativecommon-client.toml
+shell INST="$INST" python3 "$INST/feature_writeup/todo/build_1_4_0/tests_draft/icon_check.py" vanilla

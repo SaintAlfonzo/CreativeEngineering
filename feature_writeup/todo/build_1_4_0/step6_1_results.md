@@ -47,8 +47,8 @@ The port's Kimchi and Pickled Pickles files also say 24000; the pack removes bot
 
 - **Keg times:** the food brief has another table (2, 3 and 4 days); step6_brief 2.3 was used, as ordered. It does not name
   Withering Dross, whose old time was the long one: 4 days. Bellini is brewed from Rice Wine: 2 days.
-- **Kegs:** a keg whose input stops matching or whose output slot is full pauses. Another recipe starts from zero. Away time
-  finishes at most the batch in the keg. The heat is read first on load and holds for the whole time away.
+- **Kegs:** a keg whose input stops matching or whose output slot is full pauses. Another recipe starts from zero. An unloaded
+  keg makes the same batches a loaded one would, as long as its ingredients, water and output slot allow (the brief had one). The heat is read first on load and holds for the whole time away.
 - **Old kegs:** progress keeps its share of the new time (half done stays half done).
 - **Placed Cheese Wheel (B119):** `vintagedelight:blocks/cheese_wheel` still drops the hidden Cheese Slices when a placed
   wheel is broken. Kept, so nobody loses a wheel.
@@ -136,6 +136,7 @@ Draft test FO-83 still uses the old cheese names.
 
 ## 7. Not verified
 
+- The Frosted Dungeon structure (Terralith) still places its own 28 soul fires in Frostfire Caves; B20 names only the patches.
 - Nothing in game: the Keg screen, JEI and WTHIT text, coaster models, fluid textures, the icon on any system, brewing mixes.
 - The reflection from the Keg to the wine clock, and the two-step Dragon Brew with real items.
 - The licenses of the art inside the window icon (Supplementaries, Create, Farmer's Delight): check before release (B120).

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# 1.4.0 build, step 9 draft (2026-12-28): two rows for boot D1, the before boot of the wood world. Run it on the running server
+# 1.4.0 build, step 9 draft (2026-12-28): three rows for boot D1, the before boot of the wood world. Run it on the running server
 # of d_wood_before.qb BEFORE that file's rows: its last row PF-128 copies the world. It has no prep of its own (README_step4.md,
 # "Old world"). Area x 291000 to 291031, z 30000 to 30031, which wood_world.py does not read.
 # No row has run.
@@ -76,5 +76,37 @@ expect verb=state pos=291024,-60,30004 state="?vintagedelight:cheese_wheel\[[^\]
 expect verb=state pos=291028,-60,30004 state="?vintagedelight:cheese_mold\[[^\]]*level=3\b
 > cdevtest inv 291016 -60 30004
 expect verb=inv .*slots=27 filled=4\b
+> forceload remove 291000 30000 291031 30031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+@@section 2
+@@title 1.4.0 step 6 part 1, before boot: a Beer keg at half time and three Dragon Tonics added to the wood world
+@@family server/jarsets/pack
+@@feature item_merges creative_brewing
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativebrewing creativecommon creativedelight creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_1_results.md
+@@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common development/creativeDelight/src/main/resources/data/creativedelight/swaps
+
+## SWP-27 | Food world, before: a Beer keg at half of its 9600 ticks, a chest with Dragon Tonic and Bear Dust
+@group A
+@commands a keg and a chest placed on the before boot of the wood world, read once
+@pass fixture: the old jars say total=9600 and about half of it done, two of each input; 2 filled chest slots
+@fails total=96000: the new jars run here (wood_prep.sh before did not). recipe=none: the old Beer recipe is not 2 hops, dandelion, brown mushroom
+@from test lines 4 and 9 of step6_1_results.md; B38, mod-integration #107
+@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/entity
+pace 0.4
+> forceload add 291000 30000 291031 30031
+sleep 3
+> weather clear 1000000
+> setblock 291008 -60 30022 brewinandchewin:keg{FermentTime:4800,FermentTimeTotal:9600,FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"hearthandharvest:hops",Count:2b},{Slot:1,id:"hearthandharvest:hops",Count:2b},{Slot:2,id:"minecraft:dandelion",Count:2b},{Slot:3,id:"minecraft:brown_mushroom",Count:2b}]}}
+> setblock 291012 -60 30022 minecraft:chest{Items:[{Slot:0b,id:"hostiledelight:dragontonic",Count:3b},{Slot:1b,id:"alexsmobs:bear_dust",Count:4b}]}
+sleep 6
+> cdevtest keg 291008 -60 30022
+expect verb=keg pos=291008,-60,30022 .*time=(4[89]\d\d|5[0-4]\d\d) total=9600 recipe=\S*beer_from_water .*valid=true
+> cdevtest inv 291012 -60 30022
+expect verb=inv .*slots=27 filled=2\b
 > forceload remove 291000 30000 291031 30031
 reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
