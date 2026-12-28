@@ -102,6 +102,15 @@ public class BnCFoods {
       .effect(() -> new MobEffectInstance(MobEffects.WITHER, 1200, 0), 1.0F)
       .alwaysEat()
       .build();
+   // The effects of Hostile Delight's Dragon Tonic, which this drink replaces, with Red Rum's Tipsy and Intoxication
+   public static final FoodProperties DRAGON_BREW = new Builder()
+      .effect(() -> new MobEffectInstance(BnCEffects.TIPSY, 2400, 2), 1.0F)
+      .effect(() -> new MobEffectInstance(BnCEffects.INTOXICATION, 1800, 0, false, false), 1.0F)
+      .effect(() -> new MobEffectInstance(MobEffects.BLINDNESS, 60, 1), 1.0F)
+      .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 3), 1.0F)
+      .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 600, 2), 1.0F)
+      .alwaysEat()
+      .build();
    public static final FoodProperties KOMBUCHA = new Builder()
       .effect(() -> new MobEffectInstance(BnCEffects.TIPSY, 2400, 0), 1.0F)
       .effect(() -> new MobEffectInstance(BnCEffects.INTOXICATION, 1800, 0, false, false), 1.0F)

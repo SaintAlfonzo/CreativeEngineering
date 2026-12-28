@@ -24,7 +24,7 @@ global.alcohol = {
 		// Brewin' and Chewin' (all Tipsy)
 		'beer', 'vodka', 'brewinandchewin_mead', 'rice_wine', 'pale_jane', 'egg_grog', 'glittering_grenadine',
 		'saccharine_rum', 'salty_folly', 'bloody_mary', 'red_rum', 'strongroot_ale', 'steel_toe_stout', 'dread_nog',
-		'withering_dross', 'kombucha',
+		'withering_dross', 'kombucha', 'dragon_brew',
 		// Vinery
 		'apple_cider', 'apple_wine', 'glowing_wine', 'solaris_wine', 'kelp_cider', 'eiswein', 'aegis_wine',
 		'villagers_fright', 'clark_wine', 'jellie_wine', 'noir_wine', 'red_wine', 'strad_wine', 'cherry_wine',

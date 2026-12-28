@@ -100,6 +100,16 @@ public final class VintageClock {
         return server.overworld().getDataStorage().computeIfAbsent(Data::load, Data::new, NAME);
     }
 
+    /** The clock for Brewin' kegs (KegClock, by reflection). */
+    public static long serverTicks(ServerLevel level) {
+        return data(level.getServer()).ticks;
+    }
+
+    /** Clock ticks per day, for the kegs. */
+    public static double serverDayLength(ServerLevel level) {
+        return ticksPerDay(data(level.getServer()).measuredDayTicks());
+    }
+
     /** Server tick, end phase. */
     public static void tick(MinecraftServer server) {
         Data data = data(server);

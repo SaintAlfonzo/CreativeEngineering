@@ -9,7 +9,7 @@ Two kinds of section (SECTIONS below, mirroring the Goal comments in kubejs/data
         sized by the first (whole) source's value, at most 8 (the grid less the can); the other sources are its
         sliced forms and share the same slots and count. No recipe makes a partly full can.
 Effects are copied with scaled durations, except for Canned Goods cans whose own code applies them (code_fx).
-Cans without their own sprite (Creative Delight's assets/creativeengineering/textures/item/<key>.png) get their family's sprite
+Cans without their own sprite (Creative Delight's assets/creativedelight/textures/item/<key>.png) get their family's sprite
 (GROUP_SPRITE, one per section).
 
 Input (run /dumpfood in game first):  kubejs/exported/food/catalog.json, foods.json
@@ -54,7 +54,7 @@ SERVINGS = GEN / 'can_servings.json'
 TYPES = GEN / 'food_types.json'
 COMFORT_NOURISHMENT = GEN / 'comfort_nourishment.json'
 PIZZA_VALUES = INSTANCE / 'development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/pizza_values.js'
-SPRITES = INSTANCE / 'development/creativeDelight/src/main/resources/assets/creativeengineering/textures/item'
+SPRITES = INSTANCE / 'development/creativeDelight/src/main/resources/assets/creativedelight/textures/item'
 
 BEGIN = '// ===== BEGIN GENERATED CANS (tools/gen_can_types.py, do not edit) ====='
 END = '// ===== END GENERATED CANS ====='
@@ -755,6 +755,8 @@ def build(foods, names, keymap_all, keymap_base, types):
 				can_key = 'canned_' + src_key
 				if can_key in keymap_base:
 					can_key = 'canned_ce_' + src_key
+				if can_key in cans:   # listed in EXPLICIT without a recipe (merged into another can)
+					continue
 				add(section, can_key, None, [src_key], False)
 				taken.add(src_key)
 
@@ -781,7 +783,7 @@ def build(foods, names, keymap_all, keymap_base, types):
 	# display names must be unique among the new cans
 	seen = {}
 	for key, c in cans.items():
-		if c['existing']:
+		if c['existing'] or not c['recipes']:   # a merged can may share its survivor's name
 			continue
 		if c['name'] in seen:
 			problems.append('duplicate name %r: %s and %s' % (c['name'], seen[c['name']], key))

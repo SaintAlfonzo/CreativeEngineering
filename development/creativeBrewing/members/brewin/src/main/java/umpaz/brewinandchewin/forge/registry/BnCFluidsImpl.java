@@ -23,6 +23,8 @@ public class BnCFluidsImpl {
    public static final Properties DREAD_NOG_FLUID_PROPERTIES = new Properties(() -> BnCFluidTypes.DREAD_NOG, () -> BnCFluids.DREAD_NOG, () -> BnCFluids.FLOWING_DREAD_NOG);
    public static final Properties WITHERING_DROSS_FLUID_PROPERTIES = new Properties(() -> BnCFluidTypes.WITHERING_DROSS, () -> BnCFluids.WITHERING_DROSS, () -> BnCFluids.FLOWING_WITHERING_DROSS);
    public static final Properties KOMBUCHA_FLUID_PROPERTIES = new Properties(() -> BnCFluidTypes.KOMBUCHA, () -> BnCFluids.KOMBUCHA, () -> BnCFluids.FLOWING_KOMBUCHA);
+   public static final Properties DRAGON_TONIC_FLUID_PROPERTIES = new Properties(() -> BnCFluidTypes.DRAGON_TONIC, () -> BnCFluids.DRAGON_TONIC, () -> BnCFluids.FLOWING_DRAGON_TONIC);
+   public static final Properties DRAGON_BREW_FLUID_PROPERTIES = new Properties(() -> BnCFluidTypes.DRAGON_BREW, () -> BnCFluids.DRAGON_BREW, () -> BnCFluids.FLOWING_DRAGON_BREW);
    public static final Properties FLAXEN_CHEESE_FLUID_PROPERTIES = new Properties(() -> BnCFluidTypes.FLAXEN_CHEESE, () -> BnCFluids.FLAXEN_CHEESE, () -> BnCFluids.FLOWING_FLAXEN_CHEESE);
    public static final Properties SCARLET_CHEESE_FLUID_PROPERTIES = new Properties(() -> BnCFluidTypes.SCARLET_CHEESE, () -> BnCFluids.SCARLET_CHEESE, () -> BnCFluids.FLOWING_SCARLET_CHEESE);
 
@@ -64,6 +66,10 @@ public class BnCFluidsImpl {
       BnCFluids.FLOWING_WITHERING_DROSS = new Flowing(WITHERING_DROSS_FLUID_PROPERTIES);
       BnCFluids.KOMBUCHA = new Source(KOMBUCHA_FLUID_PROPERTIES);
       BnCFluids.FLOWING_KOMBUCHA = new Flowing(KOMBUCHA_FLUID_PROPERTIES);
+      BnCFluids.DRAGON_TONIC = new Source(DRAGON_TONIC_FLUID_PROPERTIES);
+      BnCFluids.FLOWING_DRAGON_TONIC = new Flowing(DRAGON_TONIC_FLUID_PROPERTIES);
+      BnCFluids.DRAGON_BREW = new Source(DRAGON_BREW_FLUID_PROPERTIES);
+      BnCFluids.FLOWING_DRAGON_BREW = new Flowing(DRAGON_BREW_FLUID_PROPERTIES);
       BnCFluids.FLAXEN_CHEESE = new Source(FLAXEN_CHEESE_FLUID_PROPERTIES);
       BnCFluids.FLOWING_FLAXEN_CHEESE = new Flowing(FLAXEN_CHEESE_FLUID_PROPERTIES);
       BnCFluids.SCARLET_CHEESE = new Source(SCARLET_CHEESE_FLUID_PROPERTIES);

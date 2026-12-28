@@ -144,7 +144,7 @@ ServerEvents.recipes(e => {
 		})
 		// G5 end
 		R.bncFermenting(i.root_beer, [i.hanging_roots, i.hanging_roots, i.sugar], f.water, e, 'root_beer')
-		R.bncFermenting(i.moonshine, [i.cornmeal, i.cornmeal, i.sugar], f.water, e, 'moonshine')
+		R.bncFermenting(i.moonshine, [i.cornmeal, i.cornmeal, i.sugar], f.water, e, 'moonshine', { days: 4 })
 
 		// Corn husk is processed as a Corncob (corn_delight/recipes.js, creativedelight/recipes.js); its sources are there too
 		// and in the corn harvest loot modifier.

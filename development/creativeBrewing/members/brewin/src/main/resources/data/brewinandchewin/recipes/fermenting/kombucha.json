@@ -35,5 +35,5 @@
       "modid": "create_central_kitchen"
     }
   ],
-  "fermenting_time": 9600
+  "fermenting_time": 24000
 }

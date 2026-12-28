@@ -87,6 +87,19 @@ if (global.has(global.item.cat_whisker, 'domesticationinnovation')) {
 		[global.item.redstone,    'creativecommon:cats_grace',  'creativecommon:long_cats_grace'])
 }
 
+// Fleet-Footed and Climbing (potions/potions #7): the potions are Creative Common's (effect/CommonPotions), no strong
+// step. Climbing keeps the Jump Boost I of the potion it is made from.
+if (global.has(global.item.roadrunner_feather)) {
+	CB_POTION_MIXES.push(
+		[global.item.roadrunner_feather, 'minecraft:strong_swiftness', 'creativecommon:fleet_footed'],
+		[global.item.redstone,           'creativecommon:fleet_footed', 'creativecommon:long_fleet_footed'])
+}
+if (global.has(global.item.dried_banana, 'vinery')) {
+	CB_POTION_MIXES.push(
+		[global.item.dried_banana, 'minecraft:leaping',       'creativecommon:climbing'],
+		[global.item.redstone,     'creativecommon:climbing', 'creativecommon:long_climbing'])
+}
+
 // Toxin and the Antidote (ruling DF23, ocean-foods #2): both potions are Creative Common's (effect/CommonPotions), one
 // each, no long or strong step. Toxin from Poison II + fugu slice (Ocean's Delight); the Antidote from Toxin + fermented
 // spider eye, or awkward + raw lionfish (Upgrade Aquatic). [reagent, fromPotion, toPotion]

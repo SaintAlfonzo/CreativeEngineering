@@ -65,7 +65,7 @@ ServerEvents.recipes(e => {
 			R.remove({ id: 'farmersdelight:cooking/bellini_cocktail' }, e)
 			R.remove({ id: 'fruitsdelight:mixing/flowing_bellini_cocktail' }, e)
 			R.bncFermenting(Fluid.of(f.bellini_cocktail, 1000), [i.t_fruits_peach, i.t_fruits_peach, i.any_sweetener_brewing, i.t_ice_cubes],
-				f.rice_wine, e, 'bellini_cocktail', { temperature: 2, time: 4800 })
+				f.rice_wine, e, 'bellini_cocktail', { temperature: 2, days: 2 })
 			R.bncPouring(i.bellini_cocktail, f.bellini_cocktail, e, 'bellini_cocktail')
 		}
 

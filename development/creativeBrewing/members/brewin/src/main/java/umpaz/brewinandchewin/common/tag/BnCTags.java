@@ -60,6 +60,8 @@ public class BnCTags {
       public static final TagKey<Fluid> DREAD_NOG = modFluidTag("dread_nog");
       public static final TagKey<Fluid> WITHERING_DROSS = modFluidTag("withering_dross");
       public static final TagKey<Fluid> KOMBUCHA = modFluidTag("kombucha");
+      public static final TagKey<Fluid> DRAGON_TONIC = modFluidTag("dragon_tonic");
+      public static final TagKey<Fluid> DRAGON_BREW = modFluidTag("dragon_brew");
       public static final TagKey<Fluid> FLAXEN_CHEESE = modFluidTag("flaxen_cheese");
       public static final TagKey<Fluid> SCARLET_CHEESE = modFluidTag("scarlet_cheese");
 

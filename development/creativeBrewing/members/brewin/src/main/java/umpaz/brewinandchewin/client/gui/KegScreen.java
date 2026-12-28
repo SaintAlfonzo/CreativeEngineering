@@ -231,7 +231,9 @@ public class KegScreen extends AbstractContainerScreen<KegMenu> implements Recip
       int l = this.menu.getFermentProgressionScaled();
       this.blit(pose, this.leftPos + PROGRESS_ARROW.x(), this.topPos + PROGRESS_ARROW.y(), 176, 4, l + 1, PROGRESS_ARROW.height());
       if (this.menu.isFermenting()) {
-         int bubScale = (int)(this.menu.getProgression() / 80.0F * (float)LEFT_BUBBLE.height()) % (LEFT_BUBBLE.height() + 1);
+         // Port: on the game's time; the progress moves too slowly for it over a ferment of days
+         long time = this.minecraft.level == null ? 0L : this.minecraft.level.getGameTime() % 240000L;
+         int bubScale = (int)(time / 80.0F * (float)LEFT_BUBBLE.height()) % (LEFT_BUBBLE.height() + 1);
          this.blit(pose, this.leftPos + LEFT_BUBBLE.x(), this.topPos + LEFT_BUBBLE.y() - bubScale, 176, 79 - bubScale, LEFT_BUBBLE.width(), bubScale + 1);
          this.blit(pose, this.leftPos + RIGHT_BUBBLE.x(), this.topPos + RIGHT_BUBBLE.y() - bubScale, 186, 79 - bubScale, RIGHT_BUBBLE.width(), bubScale + 1);
       }

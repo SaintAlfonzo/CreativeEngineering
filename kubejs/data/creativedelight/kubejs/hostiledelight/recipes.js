@@ -74,6 +74,8 @@ ServerEvents.recipes(e => {
 		// crafts of the merged Guardian Ratty and Guardian Soup
 		;(global.hostileRemovedItems || []).forEach(id => R.remove({ output: id }, e))
 		R.remove({ id: 'hostiledelight:gpattyrecp' }, e)
+		// The Dragon Tonic merges into the Dragon Brew, which only the keg makes (creativebrewing brewinandchewin/alcohol.js)
+		R.remove({ id: 'hostiledelight:dtonicrecp' }, e)
 		R.remove({ id: 'hostiledelight:gsouprecp' }, e)
 
 		//######################### Ghast line removed ######################### (owner ruling, hostile-delight #9)

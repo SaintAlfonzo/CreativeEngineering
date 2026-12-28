@@ -28,6 +28,8 @@ public class BnCFluidTypes {
    public static final FluidType DREAD_NOG = BnCFluidType.alcohol(Colors.DREAD_NOG);
    public static final FluidType WITHERING_DROSS = BnCFluidType.alcohol(Colors.WITHERING_DROSS);
    public static final FluidType KOMBUCHA = BnCFluidType.alcohol(Colors.KOMBUCHA);
+   public static final FluidType DRAGON_TONIC = BnCFluidType.alcohol(Colors.DRAGON_TONIC);
+   public static final FluidType DRAGON_BREW = BnCFluidType.alcohol(Colors.DRAGON_BREW);
    public static final FluidType FLAXEN_CHEESE = new BnCFluidType(Textures.FLAXEN_STILL_TEXTURE, Textures.FLAXEN_FLOWING_TEXTURE, Colors.DEFAULT);
    public static final FluidType SCARLET_CHEESE = new BnCFluidType(Textures.SCARLET_STILL_TEXTURE, Textures.SCARLET_FLOWING_TEXTURE, Colors.DEFAULT);
 
@@ -51,6 +53,8 @@ public class BnCFluidTypes {
       helper.register(BrewinAndChewin.asResource("dread_nog"), DREAD_NOG);
       helper.register(BrewinAndChewin.asResource("withering_dross"), WITHERING_DROSS);
       helper.register(BrewinAndChewin.asResource("kombucha"), KOMBUCHA);
+      helper.register(BrewinAndChewin.asResource("dragon_tonic"), DRAGON_TONIC);
+      helper.register(BrewinAndChewin.asResource("dragon_brew"), DRAGON_BREW);
       helper.register(BrewinAndChewin.asResource("flaxen_cheese"), FLAXEN_CHEESE);
       helper.register(BrewinAndChewin.asResource("scarlet_cheese"), SCARLET_CHEESE);
    }

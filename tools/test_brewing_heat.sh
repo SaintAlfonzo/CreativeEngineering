@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Headless checks of row temperature #75 (plan_cold_sweat.md 11.3, CS-73): keg heat checkpoints (BnCPackHeat) and
-# Vinery's daily storage re-read (VintageClock.isNewDay). Build first: ./gradlew :creativeBrewing:compileJava --offline
+# Vinery's daily storage re-read (VintageClock.isNewDay), and creative-brewing #5: loaded and unloaded kegs (KegBrew). Build first: ./gradlew :creativeBrewing:compileJava --offline
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT

@@ -30,7 +30,7 @@ import java.util.TreeMap;
 /**
  * The Liquid Diet Log (7), laid out like the Food Dictionary on Apple Pie's book: an overview (how many drinks of the
  * tag solraspberrypie:drinks were had, the last one, a count per drink type), the drinks had (the last 256, latest first)
- * and the drinks not had yet. History only. Drink types are read from the item tags ({@link DrinkPages#type}); without
+ * and the drinks not had yet. Every count takes only drinks of the tag; one that left it stays listed. History only. Drink types are read from the item tags ({@link DrinkPages#type}); without
  * such tags the counts are left out. The book is as wide as the Diet Log ({@code [dietLog] extraWidth}).
  */
 public class LiquidDietLogScreen extends Screen {
@@ -194,7 +194,7 @@ public class LiquidDietLogScreen extends Screen {
 
 	private ItemStack drawGrid(PoseStack pose, DrinkPages.Grid<ItemStack> grid, int mouseX, int mouseY) {
 		header(pose, Component.translatable(grid.tasted() ? "solraspberrypie.liquid.tasted" : "solraspberrypie.liquid.missing",
-				grid.tasted() ? tasted.size() : all - had));
+				grid.tasted() ? had : all - had));
 		ItemStack hovered = null;
 		int x0 = width / 2 - cols * STEP / 2 + 1;
 		for (int i = 0; i < grid.items().size(); i++) {

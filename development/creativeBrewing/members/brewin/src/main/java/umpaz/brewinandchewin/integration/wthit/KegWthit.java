@@ -24,11 +24,12 @@ import umpaz.brewinandchewin.common.BnCConfiguration;
 import umpaz.brewinandchewin.common.block.entity.KegBlockEntity;
 import umpaz.brewinandchewin.common.crafting.KegFermentingRecipe;
 import umpaz.brewinandchewin.common.utility.BnCTextUtils;
+import umpaz.brewinandchewin.common.utility.KegBrew;
 
 /**
  * Port addition, WTHIT plugin (feature_writeup/wthit_lines.md 2.8): the keg's temperature and fermentation, which the
  * keg only syncs to clients when its inventory changes. WTHIT's own Forge lines already list the keg's items and tank.
- * Lines: "Temperature: Warm"; then, while a recipe matches, "Fermenting: Beer 45%" or, when the keg is the wrong
+ * Lines: "Temperature: Warm"; then, while a recipe matches, "Fermenting: Beer 45%" with "Time left: 2.2 days" (at the current speed) or, when the keg is the wrong
  * temperature for it, "Beer: Must Be Cold" (the recipe book's words). With the pack's heat scale on (plan_cold_sweat.md
  * 2.11) the temperature line adds the heat, "Temperature: Warm (64)", and "Keg speed: 110%" follows it. Declared in {@code waila_plugins.json}; off with
  * {@code wthitKeg} in brewinandchewin-client.toml.
@@ -39,6 +40,7 @@ public final class KegWthit implements IWailaCommonPlugin, IWailaClientPlugin, I
     private static final String KEY = "brewinandchewin";
     private static final ResourceLocation TEMPERATURE = new ResourceLocation("brewinandchewin", "keg_temperature");
     private static final ResourceLocation SPEED = new ResourceLocation("brewinandchewin", "keg_speed");
+    private static final ResourceLocation TIME_LEFT = new ResourceLocation("brewinandchewin", "keg_time_left");
     private static final ResourceLocation FERMENTING = new ResourceLocation("brewinandchewin", "keg_fermenting");
 
     @Override
@@ -68,8 +70,10 @@ public final class KegWthit implements IWailaCommonPlugin, IWailaClientPlugin, I
             out.put("Making", r.getResultItem().save(new CompoundTag()));
             out.putInt("Want", r.getTemperature());
             out.putBoolean("Valid", KegBlockEntity.isValidTemp(temperature, r.getTemperature()));
-            out.putInt("Time", keg.getFermentTime());
-            out.putInt("Total", r.getFermentTime());
+            int total = r.getFermentTime();
+            int time = keg.getFermentTime();
+            out.putInt("Percent", total <= 0 ? 0 : (int) Math.min(99L, time * 100L / total));
+            out.putDouble("Left", Math.max(0, total - time) / Math.max(0.001, keg.getPackSpeed()));
         }
         data.raw().put(KEY, out);
     }
@@ -94,10 +98,11 @@ public final class KegWthit implements IWailaCommonPlugin, IWailaClientPlugin, I
         }
         Component making = ItemStack.of(data.getCompound("Making")).getHoverName();
         if (data.getBoolean("Valid")) {
-            int total = data.getInt("Total");
-            int percent = total <= 0 ? 0 : Math.min(99, data.getInt("Time") * 100 / total);
+            String days = KegBrew.days(Math.max(KegBrew.DAY / 10.0, data.getDouble("Left")));
             tooltip.setLine(FERMENTING, new PairComponent(BnCTextUtils.getTranslation("wthit.keg.fermenting"),
-                    Component.translatable("brewinandchewin.wthit.keg.progress", making, percent)));
+                    Component.translatable("brewinandchewin.wthit.keg.progress", making, data.getInt("Percent"))));
+            tooltip.setLine(TIME_LEFT, new PairComponent(BnCTextUtils.getTranslation("wthit.keg.time_left"),
+                    BnCTextUtils.getTranslation(days.equals("1") ? "jei.fermenting.day" : "jei.fermenting.days", days)));
         } else {
             tooltip.setLine(FERMENTING, new PairComponent(making.copy(),
                     Component.translatable("brewinandchewin.container.keg.temperature_requirement",

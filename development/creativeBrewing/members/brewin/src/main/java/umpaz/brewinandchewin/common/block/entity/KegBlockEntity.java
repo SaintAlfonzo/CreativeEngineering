@@ -59,13 +59,15 @@ import umpaz.brewinandchewin.common.utility.BnCItemUtils;
 import umpaz.brewinandchewin.common.utility.BnCPackHeat;
 import umpaz.brewinandchewin.common.utility.BnCTextUtils;
 import umpaz.brewinandchewin.common.utility.FluidUnit;
+import umpaz.brewinandchewin.common.utility.KegBrew;
+import umpaz.brewinandchewin.common.utility.KegClock;
 import umpaz.brewinandchewin.common.utility.KegRecipeWrapper;
 import umpaz.brewinandchewin.forge.container.KegFluidTankForge;
 import umpaz.brewinandchewin.forge.container.KegPipeFluidHandlerForge;
 import vectorwing.farmersdelight.common.block.entity.SyncedBlockEntity;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
 
-public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, Nameable, RecipeHolder {
+public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, Nameable, RecipeHolder, KegBrew.Keg {
    public static final int CONTAINER_SLOT = 4;
    public static final int OUTPUT_SLOT = 5;
    /** Port (alcohol.md 8.4): 2.0's fluid slot pair, filled containers in and the emptied ones out. */
@@ -86,8 +88,14 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
    private final LazyOptional<IItemHandler> inputCap;
    private final LazyOptional<IItemHandler> outputCap;
    private final LazyOptional<?> fluidCap;
-   private int fermentTime;
+   /** Port (creative-brewing #5): the ferment's progress, in units of 24000 a day (KegBrew, KegClock). */
+   private final KegBrew brew = new KegBrew();
    private int fermentTimeTotal;
+   /** The clock at the last tick, saved, so an unloaded keg catches up; -1 = not known (a new keg, an older save). */
+   private long lastClock = -1L;
+   /** The recipe that can ferment now, set by batch() for finish(). */
+   @Nullable
+   private KegFermentingRecipe batchRecipe;
    private Component customName;
    private boolean deferFluidExtraction = false;
    private boolean currentlyOperating = false;
@@ -106,9 +114,6 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
    private double brewHeat = Double.NaN;
    private int brewStep = 3;
    private double brewSpeed = 1.0;
-   private int brewRead = -1;
-   /** Fractional fermenting ticks carried between ticks under packSpeed (not saved; at most one tick lost on reload). */
-   private double fermentCarry;
    protected final ContainerData kegData;
    private final Object2IntOpenHashMap<ResourceLocation> usedRecipeTracker;
    private ResourceLocation lastRecipeID;
@@ -135,8 +140,12 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
       super.load(compound);
       this.inventory.readFromNbt(compound.getCompound("Inventory"));
       this.fluidTank.readFromNbt(compound.getCompound("FluidTank"));
-      this.fermentTime = compound.getInt("FermentTime");
+      this.brew.load((double)compound.getInt("FermentTime") + compound.getDouble("FermentCarry"));
       this.fermentTimeTotal = compound.getInt("FermentTimeTotal");
+      this.lastClock = compound.contains("FermentClock", 4) ? compound.getLong("FermentClock") : -1L;
+      if (compound.contains("FermentRecipe", 8)) {
+         this.lastRecipeID = ResourceLocation.tryParse(compound.getString("FermentRecipe"));
+      }
       if (compound.contains("CustomName", 8)) {
          this.customName = Serializer.fromJson(compound.getString("CustomName"));
       }
@@ -192,8 +201,15 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
       super.saveAdditional(compound);
       compound.put("Inventory", this.inventory.writeToNbt());
       compound.put("FluidTank", this.fluidTank.writeToNbt());
-      compound.putInt("FermentTime", this.fermentTime);
+      compound.putInt("FermentTime", this.getFermentTime());
+      compound.putDouble("FermentCarry", this.brew.progress() - (double)this.getFermentTime());
       compound.putInt("FermentTimeTotal", this.fermentTimeTotal);
+      if (this.lastClock >= 0L) {
+         compound.putLong("FermentClock", this.lastClock);
+      }
+      if (this.lastRecipeID != null) {
+         compound.putString("FermentRecipe", this.lastRecipeID.toString());
+      }
       if (this.customName != null) {
          compound.putString("CustomName", Serializer.toJson(this.customName));
       }
@@ -207,7 +223,7 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
       super.saveAdditional(compound);
       compound.put("Inventory", this.inventory.writeToNbt());
       compound.put("FluidTank", this.fluidTank.writeToNbt());
-      compound.putInt("FermentTime", this.fermentTime);
+      compound.putInt("FermentTime", this.getFermentTime());
       compound.putInt("FermentTimeTotal", this.fermentTimeTotal);
       compound.putInt("Temperature", this.kegTemperature);
       if (!Double.isNaN(this.packHeat)) {
@@ -250,6 +266,9 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
          return false;
       } else if (!this.remaindersFit()) {
          return false;
+      } else if (recipe.getResult().right().isPresent()
+         && !this.inventory.insertItem(OUTPUT_SLOT, recipe.getResult().right().get().copy(), true).isEmpty()) {
+         return false; // Port: a full output slot would swallow the result
       } else if (recipe.getFluidIngredient().isEmpty()) {
          return keg.fluidTank.isEmpty();
       } else {
@@ -259,45 +278,79 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
       }
    }
 
+   /**
+    * Port (creative-brewing #5): ferments for the time since the last tick, one clock step or all the time the keg was
+    * unloaded (KegBrew). The temperature is read first, so a keg that just loaded knows it before it catches up.
+    */
    public static void fermentingTick(Level level, BlockPos pos, BlockState state, KegBlockEntity keg) {
-      boolean didInventoryChange = false;
-
-      if (level.getGameTime() % 80L == 0L) {
+      if (!(level instanceof ServerLevel server)) {
+         return;
+      }
+      boolean heartbeat = level.getGameTime() % 80L == 0L;
+      if (heartbeat || !keg.initialisedTemperature) {
          keg.updateTemperature();
       }
 
-      if (keg.deferFluidExtraction) {
-         keg.deferFluidExtraction = false;
-         List<ItemStack> out = keg.extractInGui(keg.inventory.getStackInSlot(4), keg.inventory.getSlotLimit(5));
+      long now = KegClock.now(server);
+      long passed = keg.lastClock < 0L ? 0L : now - keg.lastClock;
+      keg.lastClock = now;
+      keg.settle();
+      if (passed > 0L) {
+         double before = keg.brew.progress();
+         boolean finished = keg.brew.advance(KegClock.units(server, passed), BnCConfiguration.kegHeatReads(), keg);
+         keg.batchRecipe = null;
+         if (finished) {
+            keg.inventoryChanged();
+         } else if (keg.brew.progress() != before) {
+            keg.setChanged();
+         }
+      }
+      if (heartbeat && (keg.brew.progress() > 0.0 || keg.hasInput())) {
+         keg.setChanged(); // saves the clock of a paused keg too, or it would catch up on the pause
+      }
+   }
+
+   /** Moves fluids between the tank and the container slots: after a batch, and when a slot changed. */
+   private void settle() {
+      if (this.deferFluidExtraction) {
+         this.deferFluidExtraction = false;
+         List<ItemStack> out = this.extractInGui(this.inventory.getStackInSlot(4), this.inventory.getSlotLimit(5));
          if (!out.isEmpty()) {
-            keg.inventory.insertItem(5, out.get(0), false);
+            this.inventory.insertItem(5, out.get(0), false);
          }
       }
 
-      if (keg.checkFluidSlot) {
-         keg.checkFluidSlot = false;
-         while (keg.fillOneFromFluidSlot()) {
+      if (this.checkFluidSlot) {
+         this.checkFluidSlot = false;
+         while (this.fillOneFromFluidSlot()) {
          }
       }
+   }
 
-      if (keg.hasInput()) {
-         Optional<KegFermentingRecipe> recipe = keg.getMatchingRecipe(keg.recipeWrapper);
-         if (recipe.isPresent()) {
-            if (keg.canFerment(recipe.get(), keg)) {
-               didInventoryChange = keg.processFermenting(recipe.get(), keg);
-            } else {
-               keg.fermentTime = Math.max(0, keg.fermentTime - 20);
-            }
-         } else {
-            keg.fermentTime = Math.max(0, keg.fermentTime - 20);
-         }
-      } else if (keg.fermentTime > 0) {
-         keg.fermentTime = Math.max(0, keg.fermentTime - 20);
+   /**
+    * Port (creative-brewing #5): the time of the batch that can ferment now, or 0. A keg that can't (missing or other
+    * ingredients, wrong temperature, no room for the leftovers) pauses and keeps its progress; only another recipe starts
+    * it over (getMatchingRecipe). A changed recipe time keeps the share done, so kegs from older versions finish in step.
+    */
+   @Override
+   public int batch() {
+      this.settle();
+      KegFermentingRecipe recipe = this.hasInput() ? this.getMatchingRecipe(this.recipeWrapper).orElse(null) : null;
+      if (recipe == null || !this.canFerment(recipe, this)) {
+         this.batchRecipe = null;
+         this.brewHeat = Double.NaN; // paused: follow the heat around the keg until it goes on
+         return 0;
       }
+      this.batchRecipe = recipe;
+      this.brew.rescale(this.fermentTimeTotal, recipe.getFermentTime());
+      this.fermentTimeTotal = recipe.getFermentTime();
+      return Math.max(1, this.fermentTimeTotal);
+   }
 
-      if (didInventoryChange) {
-         keg.inventoryChanged();
-      }
+   @Override
+   public double readHeat(int checkpoint) {
+      this.readBrewHeat();
+      return Double.isNaN(this.packHeat) ? 1.0 : this.brewSpeed;
    }
 
    public Optional<KegFermentingRecipe> getRecipeWithoutTemperature() {
@@ -341,7 +394,7 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
             if (recipe.isPresent()) {
                ResourceLocation newRecipeID = recipe.get().getId();
                if (this.lastRecipeID != null && !this.lastRecipeID.equals(newRecipeID)) {
-                  this.fermentTime = 0;
+                  this.brew.reset();
                }
 
                this.lastRecipeID = newRecipeID;
@@ -374,48 +427,42 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
       return false;
    }
 
-   private boolean processFermenting(KegFermentingRecipe recipe, KegBlockEntity keg) {
-      if (this.level == null) {
-         return false;
-      } else {
-         this.fermentTime += this.fermentTicks(recipe.getFermentTime());
-         this.fermentTimeTotal = recipe.getFermentTime();
-         if (this.fermentTime < this.fermentTimeTotal) {
-            this.setChanged();
-            return false;
-         } else {
-            this.fermentTime = 0;
-            if (recipe.getResult().left().isPresent()) {
-               this.deferFluidExtraction = true;
-               keg.fluidTank.setAbstractedFluid(recipe.getResult().left().get());
-               if (!keg.level.isClientSide()) {
-                  Vec3 center = Vec3.atCenterOf(keg.getBlockPos());
-                  keg.level.playSound(null, center.x(), center.y(), center.z(), SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.6F, 0.8F);
-               }
-            }
-
-            if (recipe.getResult().right().isPresent()) {
-               if (recipe.getFluidIngredient().isPresent()) {
-                  keg.fluidTank.drain(recipe.getFluidIngredient().get().amount(), recipe.getUnit(), false);
-               }
-
-               keg.inventory.insertItem(5, recipe.getResult().right().get().copy(), false);
-            }
-
-            for (int i = 0; i < 4; i++) {
-               ItemStack slotStack = this.inventory.getStackInSlot(i);
-               ItemStack remainder = BnCItemUtils.getIngredientRemainder(slotStack);
-               if (!remainder.isEmpty()) {
-                  this.ejectIngredientRemainder(remainder);
-               }
-
-               this.inventory.extractItem(i, 1, false);
-            }
-
-            this.setRecipeUsed(recipe);
-            return true;
+   /** The batch is done: the result, the leftovers and one of each ingredient. */
+   @Override
+   public void finish() {
+      KegFermentingRecipe recipe = this.batchRecipe;
+      KegBlockEntity keg = this;
+      if (this.level == null || recipe == null) {
+         return;
+      }
+      if (recipe.getResult().left().isPresent()) {
+         this.deferFluidExtraction = true;
+         keg.fluidTank.setAbstractedFluid(recipe.getResult().left().get());
+         if (!keg.level.isClientSide()) {
+            Vec3 center = Vec3.atCenterOf(keg.getBlockPos());
+            keg.level.playSound(null, center.x(), center.y(), center.z(), SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.6F, 0.8F);
          }
       }
+
+      if (recipe.getResult().right().isPresent()) {
+         if (recipe.getFluidIngredient().isPresent()) {
+            keg.fluidTank.drain(recipe.getFluidIngredient().get().amount(), recipe.getUnit(), false);
+         }
+
+         keg.inventory.insertItem(5, recipe.getResult().right().get().copy(), false);
+      }
+
+      for (int i = 0; i < 4; i++) {
+         ItemStack slotStack = this.inventory.getStackInSlot(i);
+         ItemStack remainder = BnCItemUtils.getIngredientRemainder(slotStack);
+         if (!remainder.isEmpty()) {
+            this.ejectIngredientRemainder(remainder);
+         }
+
+         this.inventory.extractItem(i, 1, false);
+      }
+
+      this.setRecipeUsed(recipe);
    }
 
    public List<ItemStack> extractInGui(ItemStack slotIn, int maxTakeAmount) {
@@ -787,24 +834,23 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
 
    /** Port (wthit_lines.md 2.8): ticks the current batch has fermented, for the WTHIT keg line. */
    public int getFermentTime() {
-      return this.fermentTime;
+      return (int)this.brew.progress();
    }
 
    /**
-    * Port (alcohol.md 8.7): fermenting, or about to (the last recipe still matches and can run), so pipes leave the base
-    * fluid alone. No recipe lookup by ingredients here, so calling it changes nothing.
+    * Port (alcohol.md 8.7): fermenting, about to (the last recipe still matches and can run) or paused mid-batch at the
+    * wrong temperature, so pipes leave the base fluid alone. No recipe lookup by ingredients here, so calling it changes
+    * nothing.
     */
    public boolean isFermenting() {
-      if (this.fermentTime > 0) {
-         return true;
-      }
       if (this.level == null || this.lastRecipeID == null || !this.hasInput()) {
          return false;
       }
       return this.level
          .getRecipeManager()
          .byKey(this.lastRecipeID)
-         .filter(r -> r instanceof KegFermentingRecipe fermenting && fermenting.matches(this.recipeWrapper, this.level) && this.canFerment(fermenting, this))
+         .filter(r -> r instanceof KegFermentingRecipe fermenting && fermenting.matches(this.recipeWrapper, this.level)
+            && (this.brew.progress() > 0.0 || this.canFerment(fermenting, this)))
          .isPresent();
    }
 
@@ -907,8 +953,8 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
       boolean changed = Double.isNaN(heat) != Double.isNaN(this.packHeat)
          || !Double.isNaN(heat) && (Math.round(heat) != Math.round(this.packHeat) || BnCPackHeat.kegStep(heat) != this.packStep);
       this.setPackHeat(heat);
-      if (this.fermentTime <= 0) {
-         this.readBrewHeat(-1);
+      if (this.brew.progress() <= 0.0) {
+         this.readBrewHeat();
       }
       if (changed) {
          this.inventoryChanged();
@@ -921,29 +967,11 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
       this.packSpeed = Double.isNaN(heat) ? 1.0 : BnCPackHeat.kegSpeed(heat);
    }
 
-   /** Takes the live pack heat as the brew's heat (CS-73); read = the checkpoint index reached, -1 before a ferment. */
-   private void readBrewHeat(int read) {
+   /** Takes the live pack heat as the brew's heat (CS-73): before a ferment and at its checkpoints (KegBrew). */
+   private void readBrewHeat() {
       this.brewHeat = this.packHeat;
       this.brewStep = this.packStep;
       this.brewSpeed = this.packSpeed;
-      this.brewRead = read;
-   }
-
-   /** Fermenting ticks this tick: 1 on the old count, else the brew's speed with the fraction carried over. */
-   private int fermentTicks(int total) {
-      if (Double.isNaN(this.packHeat)) {
-         this.fermentCarry = 0.0;
-         this.brewHeat = Double.NaN;
-         return 1;
-      }
-      int read = BnCPackHeat.brewCheckpoint(this.fermentTime, total, BnCConfiguration.kegHeatReads());
-      if (Double.isNaN(this.brewHeat) || this.fermentTime <= 0 || read > this.brewRead) {
-         this.readBrewHeat(read);
-      }
-      this.fermentCarry += this.brewSpeed;
-      int ticks = (int) this.fermentCarry;
-      this.fermentCarry -= ticks;
-      return ticks;
    }
 
    /** The pack's heat at the keg (0 to 100), or NaN when the keg uses its own heat count. */
@@ -1243,22 +1271,17 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider, N
       return new ContainerData() {
          @Override
          public int get(int index) {
+            // Port: 16 bits each, so the progress goes over as a share, not in ticks
             return switch (index) {
-               case 0 -> KegBlockEntity.this.fermentTime;
-               case 1 -> KegBlockEntity.this.fermentTimeTotal;
+               case 0 -> KegBrew.bar(KegBlockEntity.this.brew.progress(), KegBlockEntity.this.fermentTimeTotal);
+               case 1 -> KegBrew.BAR;
                default -> 0;
             };
          }
 
          @Override
          public void set(int index, int value) {
-            switch (index) {
-               case 0:
-                  KegBlockEntity.this.fermentTime = value;
-                  break;
-               case 1:
-                  KegBlockEntity.this.fermentTimeTotal = value;
-            }
+            // the client's screen has its own copy
          }
 
          @Override

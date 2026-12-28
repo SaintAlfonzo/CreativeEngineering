@@ -21,12 +21,13 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * WTHIT plugin: "Silk Touch Required: True / Drops Differently / False" in three colors (green, yellow, red).
+ * WTHIT plugin: "Silk Touch Required: True / Drops Differently / False" in three colors (green, yellow, red), or
+ * "Doesn't drop" (red) on a block that drops nothing with any tool ({@code creativecommon:wthit/doesnt_drop}).
  * True = the block tag {@code creativecommon:wthit/needs_silk_touch} (nothing drops without Silk Touch),
  * Drops Differently = {@code wthit/silk_touch_differs} (something else drops, Silk Touch gives the block itself),
- * False = any other block, shown only with {@code [wthit] silkTouchShowFalse}. Both tags are generated from the loot
+ * False = any other block, shown only with {@code [wthit] silkTouchShowFalse}. The tags are generated from the loot
  * dump by tools/gen_silk_touch_blocks.py (loot tables never reach the client; block tags do). Hidden while the
- * main-hand tool has Silk Touch. Client-side only. Off with {@code [wthit] silkTouch}.
+ * main-hand tool has Silk Touch, except "Doesn't drop". Client-side only. Off with {@code [wthit] silkTouch}.
  * feature_writeup/wthit_lines.md 2.11.
  */
 public final class WthitSilkTouch implements IWailaClientPlugin, IBlockComponentProvider {
@@ -36,6 +37,8 @@ public final class WthitSilkTouch implements IWailaClientPlugin, IBlockComponent
 			BlockTags.create(new ResourceLocation(CreativeCommon.NS, "wthit/needs_silk_touch"));
 	private static final TagKey<Block> DIFFERS =
 			BlockTags.create(new ResourceLocation(CreativeCommon.NS, "wthit/silk_touch_differs"));
+	private static final TagKey<Block> DOESNT_DROP =
+			BlockTags.create(new ResourceLocation(CreativeCommon.NS, "wthit/doesnt_drop"));
 
 	@Override
 	public void register(IClientRegistrar registrar) {
@@ -47,10 +50,14 @@ public final class WthitSilkTouch implements IWailaClientPlugin, IBlockComponent
 		if (!com.SaintAlfonzo.creativecompat.CompatConfig.WTHIT.silkTouch.get()) {
 			return;
 		}
+		BlockState state = accessor.getBlockState();
+		if (state.is(DOESNT_DROP)) {
+			tooltip.setLine(LINE, Component.translatable("creativecommon.wthit.silk_touch.never").withStyle(ChatFormatting.RED));
+			return;
+		}
 		if (EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SILK_TOUCH, accessor.getPlayer().getMainHandItem()) > 0) {
 			return;
 		}
-		BlockState state = accessor.getBlockState();
 		String key;
 		ChatFormatting color;
 		if (state.is(NEEDS_SILK_TOUCH)) {

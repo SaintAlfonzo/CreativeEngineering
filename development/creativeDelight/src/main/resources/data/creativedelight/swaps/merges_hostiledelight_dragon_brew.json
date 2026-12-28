@@ -1,0 +1,12 @@
+{
+  "_comment": "Item merge list (swap lists 'merges', SwapLists.java; feature_writeup/item_merges.md 6): Hostile Delight's Dragon Tonic is purged onto Brewin' and Chewin's Dragon Brew, a keg drink with the same effects (mod-integration #107). The old item stays registered; tags and every stack in the world follow the survivor. Its cooking pot recipe goes in kubejs/data/creativedelight/kubejs/hostiledelight/recipes.js. Never prune.",
+  "requires": [
+    "hostiledelight",
+    "brewinandchewin"
+  ],
+  "merges": {
+    "brewinandchewin:dragon_brew": [
+      "hostiledelight:dragontonic"
+    ]
+  }
+}

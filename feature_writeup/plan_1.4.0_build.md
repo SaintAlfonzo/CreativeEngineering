@@ -199,6 +199,9 @@ wins; audit defaults no ruling names stand as written there.
 - A23 (step 4c): a root vegetable slot counts whole vegetables, not slices, so eight soups differ from audit E (Beef Stew 8, not 10; Pufferfish
   Stew 14, not 11). Blazing Apple keeps Absorption III; Blazing Sauce gets its Fire Resistance time. Foods with an already ruled Comfort or
   Nourishment keep the length. Raw skewers and meat cultures are edible but do not count as "any raw meat". More: step4c_results.md section 4.
+- A24 (step 6 part 1): keg times are 4 days for drinks from plain liquids, 2 for second-stage drinks, 1 for cheeses and the rest; kegs stand
+  still while the day clock does. Dragon Brew has the Dragon Tonic's effects plus Tipsy and Intoxication, no hunger. A placed Vintage Cheese
+  Wheel still drops its slices. "Doesn't drop" covers the Geode budding blocks and Budding Amethyst.
 - A7: stacks of the removed dragon egg shell knife swap to the netherite knife (the new smithing base).
 
 ## Investigation results
@@ -261,7 +264,7 @@ ruled above join the step of the jar they touch.
 | 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java), B63 dyeing, B66, B67 (tip code), B68, B85 (trim drawing), B87 to B89 (damage tags), B92, dictionary keys of B93, B97 (dimension gate) | agent | done and installed 2026-12-27: 3a (gameplay), 3b (tips), 3c (woods), 3d (B117) | not run | step 1 |
 | 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38, B41, B44, B48, B50 to B57, B59, B62, B70, B71, B93 (kitchen blocks), B97 (its tips), B103, B105 (oven names and tooltips) | agent | yes: 4a done (B16, B51, B52, B103, B105, B108); 4b done (the rest, B83, B118); 4c done (food values and effects); 4d done (B119, `fruit #5`) | not run | step 3 |
 | 5 | Raspberry Pie (R4 wave 6), B30 | agent | yes | not run | step 3 |
-| 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust), B59 to B62, B87 to B91 (Equipment, with B74), B97 (Compat tips), B98 to B101, B104 to B109, B114 to B116, B120 (window icon, Common), waystone tag with its code (A13). In parts: 6.1 Common, Brewing, scripts and the icon; 6.2 Engineering, Atmosphere, Worldgen; 6.3 Equipment and Compat (pets, shields, End death, FTB) | agent | no | not run | step 3 |
+| 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust), B59 to B62, B87 to B91 (Equipment, with B74), B97 (Compat tips), B98 to B101, B104 to B109, B114 to B116, B120 (window icon, Common), waystone tag with its code (A13). In parts: 6.1 done (Common, Brewing, scripts, icon, cheeses B119, B121, B122); 6.2 Engineering, Atmosphere, Worldgen; 6.3 Equipment and Compat (pets, shields, End death, FTB) | agent | no | not run | step 3 |
 | 6b | **Own session, high priority.** Creative Frames (B102, A14, A15; not B110 to B112): built from [plan_creative_frames.md](plan_creative_frames.md) by its own session with the prompt in that plan. Code slot: after step 6 is committed and installed, before steps 7 (JEI order, dump), 9 and 10. **When the slot is free, send that session "go"** (`ListAgents`: "Creative Frames build plan 1.4.0"; `SendMessage`): it waits for the message and does not poll | Creative Frames session | no | not run | ready; owner, 2026-12-28, relayed by the Creative Frames session; rows `decor-and-framed-blocks #16`, `#17`; open items in [plan_creative_frames_decisions.md](plan_creative_frames_decisions.md) |
 | 7 | Food families, one dump, can types (R4 wave 8, the two cans of B96); then JEI order fill, [plan_jei_order.md](plan_jei_order.md) steps 3 to 6 (B69) | agent | no | not run | steps 2, 4, 5 |
 | 8 | Lists from the build for the owner: B13 leaf list, B24 changes, B38 keg table, B39 renames; audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
@@ -354,6 +357,9 @@ installed, disk cleared, and whether a changelog bullet was added.
 - 2026-12-27: step 3c built: 469 wood ids cut, all become oak ([results](todo/build_1_4_0/step3c_results.md)). Do not open a world with
   smoked chests or drawers that matters before the before/after test has passed.
 - 2026-12-27: step 3d built: phantoms after 5 sleepless nights (B117), in place of the 2 hour limit.
+- 2026-12-28: step 6 part 1 built: kegs in days, Dragon Brew, two potions, window icon, cheeses, budding blocks, bear dust, Frostfire; the keg
+  time table and defaults: [step6_1_results.md](todo/build_1_4_0/step6_1_results.md). Owner look: the pink Dragon Brew for the coaster,
+  [coaster_candidate.png](renders/dragon_brew/coaster_candidate.png). `gen_can_types.py` runs again.
 - 2026-12-28: steps 4d and 5 built: Vintage cheese out, Rage Aura off mango; Raspberry Pie screens:
   [step4d_results.md](todo/build_1_4_0/step4d_results.md), [step5_results.md](todo/build_1_4_0/step5_results.md). `gen_can_types.py` stops with
   "duplicate can canned_golden_melon_slice" and wants to move Canned Powdered Milk: fix before step 7.

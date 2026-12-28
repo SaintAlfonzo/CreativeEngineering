@@ -20,10 +20,11 @@ global.hostileGhastItems.forEach(id => global.removedItems.push(id))
 
 // The rest of the removal list (largecontent/mod-additions #44): the burger and sandwich on ground guardian, three
 // cookies, the jelly and the drinks. Ids and stacks stay. Its Guardian Ratty, Guardian Soup, Bone Gelatin and Crawling
-// Cookie are merged instead (swaps/merges_hostiledelight*.json). The Dragon Tonic is hidden here until Creative Brewing's
-// Dragon Brew exists to merge it into (mod-integration #107).
+// Cookie are merged instead (swaps/merges_hostiledelight*.json). The Dragon Tonic merges into
+// Creative Brewing's Dragon Brew (swaps/merges_hostiledelight_dragon_brew.json) and is hidden here without that mod.
 global.hostileRemovedItems = ['guardianburger', 'guardiansandwich', 'guardiancookie', 'magmacookie', 'pearlcookie',
-	'magmajelly', 'hostiledelight_soda', 'blazingale', 'marinecocktale', 'sunsetade', 'dragontonic'].map(k => global.item[k])
+	'magmajelly', 'hostiledelight_soda', 'blazingale', 'marinecocktale', 'sunsetade']
+	.concat(global.has('brewinandchewin') ? [] : ['dragontonic']).map(k => global.item[k])
 global.hostileRemovedItems.forEach(id => global.removedItems.push(id))
 global.removedItems.push('kubejs:incomplete_guardianburger', 'kubejs:incomplete_guardiansandwich')
 

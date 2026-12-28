@@ -13,12 +13,14 @@ public final class CommonClientConfig {
 	public static final LoadingTips LOADING_TIPS;
 	public static final Privacy PRIVACY;
 	public static final ShockedView SHOCKED;
+	public static final Window WINDOW;
 
 	static {
 		ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
 		LOADING_TIPS = new LoadingTips(builder);
 		PRIVACY = new Privacy(builder);
 		SHOCKED = new ShockedView(builder);
+		WINDOW = new Window(builder);
 		CLIENT_SPEC = builder.build();
 	}
 
@@ -74,6 +76,19 @@ public final class CommonClientConfig {
 			zoom = b.comment("Field of view multiplier at Shocked I, II and III (1.0 = no zoom).")
 					.defineList("zoom", java.util.List.of(0.85, 0.7, 0.55), o -> o instanceof Number n && n.doubleValue() >= 0.1 && n.doubleValue() <= 1);
 			b.pop(); // shocked
+		}
+	}
+
+	/** The game window ({@code client.WindowIcon}, TODO ui/misc #1). */
+	public static final class Window {
+		public final ForgeConfigSpec.BooleanValue icon;
+
+		private Window(ForgeConfigSpec.Builder b) {
+			b.comment("Game window.").push("window");
+			icon = b.comment("Use the pack's window and taskbar icon instead of Minecraft's. Applies on the next game start.",
+					"On Linux it has no effect in a native Wayland window, and some docks show the launcher's icon instead."
+			).define("icon", true);
+			b.pop(); // window
 		}
 	}
 }

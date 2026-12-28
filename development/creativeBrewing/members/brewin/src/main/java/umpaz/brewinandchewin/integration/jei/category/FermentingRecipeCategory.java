@@ -37,6 +37,7 @@ import umpaz.brewinandchewin.common.registry.BnCRecipeTypes;
 import umpaz.brewinandchewin.common.utility.AbstractedFluidStack;
 import umpaz.brewinandchewin.common.utility.BnCItemUtils;
 import umpaz.brewinandchewin.common.utility.BnCTextUtils;
+import umpaz.brewinandchewin.common.utility.KegBrew;
 import umpaz.brewinandchewin.integration.jei.BnCJEIRecipeTypes;
 import umpaz.brewinandchewin.integration.jei.KegFermentingPouringRecipe;
 import vectorwing.farmersdelight.common.utility.ClientRenderUtils;
@@ -234,11 +235,8 @@ public class FermentingRecipeCategory implements IRecipeCategory<KegFermentingPo
       if (ClientRenderUtils.isCursorInsideBounds(67, 2, 22, 28, mouseX, mouseY)) {
          int cookTime = recipe.getFermentTime();
          if (cookTime > 0) {
-            if (cookTime >= 1200) {
-               tooltip.add(Component.translatable("gui.jei.category.smelting.time.minutes", cookTime / 1200));
-            } else {
-               tooltip.add(Component.translatable("gui.jei.category.smelting.time.seconds", cookTime / 20));
-            }
+            String days = KegBrew.days(cookTime);
+            tooltip.add(BnCTextUtils.getTranslation(days.equals("1") ? "jei.fermenting.day" : "jei.fermenting.days", days));
          }
 
          float experience = recipe.getExperience();

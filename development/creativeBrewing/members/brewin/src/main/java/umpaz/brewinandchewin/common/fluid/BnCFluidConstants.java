@@ -21,6 +21,9 @@ public class BnCFluidConstants {
       public static final int SALTY_FOLLY = -13080787;
       public static final int BLOODY_MARY = -8120819;
       public static final int RED_RUM = -11397104;
+      // two colors of the Dragon Brew tankard's drink
+      public static final int DRAGON_TONIC = 0xFFDE9DC5;
+      public static final int DRAGON_BREW = 0xFFC54883;
       public static final int WITHERING_DROSS = -15133679;
    }
 

@@ -30,6 +30,7 @@ import umpaz.brewinandchewin.common.utility.AbstractedFluidStack;
 import umpaz.brewinandchewin.common.utility.BnCJson;
 import umpaz.brewinandchewin.common.utility.BnCRecipeUtils;
 import umpaz.brewinandchewin.common.utility.FluidUnit;
+import umpaz.brewinandchewin.common.utility.KegBrew;
 import umpaz.brewinandchewin.common.utility.KegRecipeWrapper;
 
 public class KegFermentingRecipe implements Recipe<KegRecipeWrapper> {
@@ -255,7 +256,7 @@ public class KegFermentingRecipe implements Recipe<KegRecipeWrapper> {
          }
 
          float experience = GsonHelper.getAsFloat(json, "experience", 0.0F);
-         int fermentingTime = GsonHelper.getAsInt(json, "fermenting_time", 9600);
+         int fermentingTime = GsonHelper.getAsInt(json, "fermenting_time", KegBrew.DAY);
          int temperature = GsonHelper.getAsInt(json, "temperature", 3);
          return new KegFermentingRecipe(id, ingredients, category, baseFluid, unit, result, experience, fermentingTime, temperature);
       }

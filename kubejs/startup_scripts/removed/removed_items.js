@@ -397,6 +397,8 @@ global.removedItems.push(
 	// Alex's Mobs' crow does not spawn: Hearth and Harvest's crow replaces it (plan_hearth_crow_swap.md 6.3; spawn rule
 	// no_alexsmobs_crow in mob_spawns.json, crowSpawnWeight 0). Crows already in saves stay.
 	i.spawn_egg_crow,
+	// Alex's Mobs' Bear Dust (mod-integration #146): out of the grizzly bear's drops, server_scripts/other/alexsmobs_loot.js
+	i.bear_dust,
 	// Create: Dreams & Desires' gilded rose tools and excavation drill leave the pack (plan_item_physics_2.md P6,
 	// TODO item-physics #19). Recipes removed in creativeengineering/kubejs/engineering/dreams_desires.js.
 	i.gilded_rose_sword,

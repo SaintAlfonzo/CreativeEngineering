@@ -44,6 +44,10 @@ public class BnCFluids {
    public static FlowingFluid FLOWING_WITHERING_DROSS;
    public static FlowingFluid KOMBUCHA;
    public static FlowingFluid FLOWING_KOMBUCHA;
+   public static FlowingFluid DRAGON_TONIC;
+   public static FlowingFluid FLOWING_DRAGON_TONIC;
+   public static FlowingFluid DRAGON_BREW;
+   public static FlowingFluid FLOWING_DRAGON_BREW;
    public static FlowingFluid FLAXEN_CHEESE;
    public static FlowingFluid FLOWING_FLAXEN_CHEESE;
    public static FlowingFluid SCARLET_CHEESE;
@@ -91,6 +95,10 @@ public class BnCFluids {
       helper.register(BrewinAndChewin.asResource("flowing_withering_dross"), FLOWING_WITHERING_DROSS);
       helper.register(BrewinAndChewin.asResource("kombucha"), KOMBUCHA);
       helper.register(BrewinAndChewin.asResource("flowing_kombucha"), FLOWING_KOMBUCHA);
+      helper.register(BrewinAndChewin.asResource("dragon_tonic"), DRAGON_TONIC);
+      helper.register(BrewinAndChewin.asResource("flowing_dragon_tonic"), FLOWING_DRAGON_TONIC);
+      helper.register(BrewinAndChewin.asResource("dragon_brew"), DRAGON_BREW);
+      helper.register(BrewinAndChewin.asResource("flowing_dragon_brew"), FLOWING_DRAGON_BREW);
       helper.register(BrewinAndChewin.asResource("flaxen_cheese"), FLAXEN_CHEESE);
       helper.register(BrewinAndChewin.asResource("flowing_flaxen_cheese"), FLOWING_FLAXEN_CHEESE);
       helper.register(BrewinAndChewin.asResource("scarlet_cheese"), SCARLET_CHEESE);

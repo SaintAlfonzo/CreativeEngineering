@@ -1875,9 +1875,10 @@ global.NCH = {
 	// output: Fluid.of(id, mB) for a drink / cheese fluid, or an item (Item.of(...)) for a food result.
 	// inputs: 1-4 ingredients, one keg slot each; an array entry = any of those, Item.of(x, 2) takes two slots.
 	// baseFluid: fluid id, '#tag' or Fluid.of(id, mB) (1000 mB unless given); null = an empty tank.
-	// opts: { temperature: 1 cold, 2 chilly, 3 normal (default), 4 warm, 5 hot; time: ticks (default 9600);
+	// opts: { temperature: 1 cold, 2 chilly, 3 normal (default), 4 warm, 5 hot; days: world days (default 1; the keg
+	//   ferments on the clock wine ages on, 24000 a day), or time: the same in ticks;
 	//   xp (default 1); category: 'drinks' (default) | 'meals' }
-	//   R.bncFermenting(Fluid.of(f.beer, 1000), [i.wheat, i.dandelion, i.brown_mushroom], f.water, e, 'beer_from_water')
+	//   R.bncFermenting(Fluid.of(f.beer, 1000), [i.wheat, i.dandelion, i.brown_mushroom], f.water, e, 'beer_from_water', { days: 4 })
 	bncFermenting(output, inputs, baseFluid, e, idOverride, opts) {
 		if (!global.has('brewinandchewin')) return global.NCH._skip('brewinandchewin')
 		opts = opts || {}
@@ -1898,7 +1899,7 @@ global.NCH = {
 			type: 'brewinandchewin:fermenting',
 			ingredients: slots,
 			experience: opts.xp != null ? opts.xp : 1.0,
-			fermenting_time: opts.time != null ? opts.time : 9600,
+			fermenting_time: opts.time != null ? opts.time : Math.round((opts.days != null ? opts.days : 1) * 24000),
 			temperature: opts.temperature != null ? opts.temperature : 3,
 			unit: 'millibuckets'
 		}

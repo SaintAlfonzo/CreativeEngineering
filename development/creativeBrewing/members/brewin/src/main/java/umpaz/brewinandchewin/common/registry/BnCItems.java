@@ -52,6 +52,7 @@ public class BnCItems {
    public static final Item WITHERING_DROSS = new BoozeItem(
       () -> BnCFluids.WITHERING_DROSS, props().stacksTo(16).craftRemainder(TANKARD).food(BnCFoods.WITHERING_DROSS)
    );
+   public static final Item DRAGON_BREW = new BoozeItem(() -> BnCFluids.DRAGON_BREW, props().stacksTo(32).craftRemainder(TANKARD).food(BnCFoods.DRAGON_BREW));
    public static final Item KOMBUCHA = new BoozeItem(() -> BnCFluids.KOMBUCHA, props("farmersrespite").stacksTo(16).craftRemainder(TANKARD).food(BnCFoods.KOMBUCHA));
    public static final Item UNRIPE_FLAXEN_CHEESE_WHEEL = new BlockItem(BnCBlocks.UNRIPE_FLAXEN_CHEESE_WHEEL, props().stacksTo(16));
    public static final Item FLAXEN_CHEESE_WHEEL = new BlockItem(BnCBlocks.FLAXEN_CHEESE_WHEEL, props().stacksTo(16));
@@ -130,6 +131,7 @@ public class BnCItems {
       registerWithTab("steel_toe_stout", STEEL_TOE_STOUT);
       registerWithTab("dread_nog", DREAD_NOG);
       registerWithTab("withering_dross", WITHERING_DROSS);
+      registerWithTab("dragon_brew", DRAGON_BREW);
       registerWithTab("kombucha", KOMBUCHA, "farmersrespite");
       registerWithTab("unripe_flaxen_cheese_wheel", UNRIPE_FLAXEN_CHEESE_WHEEL);
       registerWithTab("flaxen_cheese_wheel", FLAXEN_CHEESE_WHEEL);

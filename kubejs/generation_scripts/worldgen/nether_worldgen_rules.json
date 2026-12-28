@@ -62,6 +62,12 @@
    "feature": "terralith:enchanted/enchanted_oak",
    "from": "minecraft:stripped_warped_stem",
    "to": "minecraft:stripped_acacia_log"
+  },
+  {
+   "note": "Frostfire caves: no soul fire on the blue ice patches (the ceiling lanterns stay)",
+   "feature": "terralith:cave/frostfire/frostfire_patch",
+   "from": "minecraft:soul_fire",
+   "to": "minecraft:air"
   }
  ],
  "literal": [

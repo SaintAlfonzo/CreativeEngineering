@@ -1,0 +1,134 @@
+feature,change,path
+#107 Dragon Brew,changed,development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/fluid/BnCFluidConstants.java
+#107 Dragon Brew,changed,development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/registry/BnCFluids.java
+#107 Dragon Brew,changed,development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/registry/BnCFoods.java
+#107 Dragon Brew,changed,development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/registry/BnCItems.java
+#107 Dragon Brew,changed,development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/tag/BnCTags.java
+#107 Dragon Brew,changed,development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/forge/registry/BnCFluidTypes.java
+#107 Dragon Brew,changed,development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/forge/registry/BnCFluidsImpl.java
+#107 Dragon Brew,added,development/creativeBrewing/members/brewin/src/main/resources/assets/brewinandchewin/brewinandchewin/coaster/dragon_brew.json
+#107 Dragon Brew,changed,development/creativeBrewing/members/brewin/src/main/resources/assets/brewinandchewin/brewinandchewin/fluid_item_displays/default_displays.json
+#107 Dragon Brew,added,development/creativeBrewing/members/brewin/src/main/resources/assets/brewinandchewin/models/block/coaster_dragon_brew.json
+#107 Dragon Brew,added,development/creativeBrewing/members/brewin/src/main/resources/assets/brewinandchewin/models/item/dragon_brew.json
+#107 Dragon Brew,added,development/creativeBrewing/members/brewin/src/main/resources/assets/brewinandchewin/textures/item/dragon_brew.png
+#107 Dragon Brew,added,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/pouring/dragon_brew.json
+#107 Dragon Brew,added,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/tags/fluids/dragon_brew.json
+#107 Dragon Brew,added,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/tags/fluids/dragon_tonic.json
+#107 Dragon Brew,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/tags/items/fermented_drinks.json
+#107 Dragon Brew,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/tags/items/placeable_on_coaster.json
+#107 Dragon Brew,changed,development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/alcohol_drinks.js
+#107 Dragon Brew,changed,development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/fluid_dict.js
+#107 Dragon Brew,added,development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_hostiledelight_dragon_brew.json
+#107 Dragon Brew,changed,development/creativeDelight/src/main/resources/kubejs_startup/hostiledelight/hostile_items.js
+#107 Dragon Brew,changed,kubejs/data/creativedelight/kubejs/hostiledelight/recipes.js
+"#107 Dragon Brew, B120 window icon (file also has rows of other sessions)",changed,feature_writeup/texture_sources/sources.csv
+B120 window icon,changed,development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonClientConfig.java
+B120 window icon,changed,development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java
+B120 window icon,added,development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/WindowIcon.java
+B120 window icon,added,development/creativeCommon/src/main/resources/assets/creativecommon/textures/window/icon_128.png
+B120 window icon,added,development/creativeCommon/src/main/resources/assets/creativecommon/textures/window/icon_256.png
+B120 window icon,added,development/creativeCommon/src/main/resources/assets/creativecommon/textures/window/icon_32.png
+B120 window icon,added,development/creativeCommon/src/main/resources/assets/creativecommon/textures/window/icon_64.png
+B20 Frostfire,generated,kubejs/data/terralith/worldgen/configured_feature/cave/frostfire/frostfire_patch.json
+B20 Frostfire,generated,kubejs/generation_scripts/worldgen/nether_worldgen_manifest.json
+B20 Frostfire,changed,kubejs/generation_scripts/worldgen/nether_worldgen_rules.json
+B21 budding blocks,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WthitSilkTouch.java
+B21 budding blocks,changed,development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json
+B21 budding blocks,changed,kubejs/data/creativecommon/kubejs/tags/wthittags.js
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_basalt_ancient_debris.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_basalt_glowstone.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_basalt_gold_nugget.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_basalt_quartz.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_blackstone_ancient_debris.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_blackstone_glowstone.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_blackstone_gold_nugget.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_blackstone_quartz.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_celestite.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_deepslate_diamond.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_deepslate_emerald.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_deepslate_lapis.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_deepslate_redstone.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_diamond.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_echo.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_emerald.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_lapis.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_nether_ancient_debris.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_nether_glowstone.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_nether_gold_nugget.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_nether_quartz.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_prismarine.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_redstone.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_sculk_diamond.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_sculk_emerald.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_sculk_lapis.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_sculk_redstone.json
+B21 budding blocks,added,kubejs/data/geode/loot_tables/blocks/budding_wrappist.json
+B21 budding blocks,generated,kubejs/generation_scripts/wthit/silk_touch_blocks.json
+B21 budding blocks,changed,tools/gen_silk_touch_blocks.py
+B40 bear dust,added,kubejs/server_scripts/other/alexsmobs_loot.js
+B40 bear dust,changed,kubejs/startup_scripts/removed/removed_items.js
+Liquid Diet Log count,changed,development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/LiquidDietLogScreen.java
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/client/gui/KegScreen.java
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/entity/KegBlockEntity.java
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/entity/container/KegMenu.java
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/crafting/KegFermentingRecipe.java
+creative-brewing #5 kegs,added,development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/utility/KegBrew.java
+creative-brewing #5 kegs,added,development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/utility/KegClock.java
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/integration/jei/category/FermentingRecipeCategory.java
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/integration/wthit/KegWthit.java
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/beer_from_water.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/bloody_mary_from_vodka.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/cocoa_fudge_from_milk.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/dread_nog_from_egg_grog.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/egg_grog_from_milk.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/flaxen_cheese_from_milk.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/glittering_grenadine_from_water.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/jerky.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/kimchi.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/kombucha.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/mead_from_honey.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/pale_jane_from_rice_wine.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/pickled_pickles_from_honey.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/red_rum_from_bloody_mary.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/rice_wine_from_water.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/saccharine_rum_from_mead.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/salty_folly_from_vodka.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/scarlet_cheese_from_milk.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/steel_toe_stout_from_strongroot_ale.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/strongroot_ale_from_beer.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/vodka_from_water.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/brewin/src/main/resources/data/brewinandchewin/recipes/fermenting/withering_dross_from_salty_folly.json
+creative-brewing #5 kegs,changed,development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/wine/VintageClock.java
+creative-brewing #5 kegs,changed,development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
+creative-brewing #5 kegs,changed,kubejs/data/creativedelight/kubejs/fruitsdelight/recipes.js
+creative-brewing #5 kegs,changed,kubejs/data/creativedelight/kubejs/hearthandharvest/recipes.js
+creative-brewing #5 kegs,changed,tools/brewing_heat_test/BrewingHeatTest.java
+creative-brewing #5 kegs,changed,tools/test_brewing_heat.sh
+"creative-brewing #5 kegs, #107 Dragon Brew",changed,development/creativeBrewing/members/brewin/src/main/resources/assets/brewinandchewin/lang/en_us.json
+"creative-brewing #5 kegs, #107 Dragon Brew",changed,kubejs/data/creativebrewing/kubejs/brewinandchewin/alcohol.js
+gen_can_types,generated,development/creativeDelight/src/main/resources/kubejs_startup/minecraft/can_types.js
+gen_can_types,changed,kubejs/generation_scripts/food/can_types.json
+gen_can_types,changed,tools/gen_can_types.py
+potions #7,changed,development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potions.js
+potions #7,changed,development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/CommonPotions.java
+potions #7,changed,development/creativeCommon/src/main/resources/assets/creativecommon/lang/en_us.json
+step 6 part 1 docs,added,feature_writeup/todo/build_1_4_0/step6_1_files.csv
+step 6 part 1 docs,added,feature_writeup/todo/build_1_4_0/step6_1_results.md
+"B119, B121, B122 cheese",already committed,development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js
+"B119, B121, B122 cheese",already committed,development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/compat/JEIVintagePlugin.java
+"B119, B121, B122 cheese",already committed,development/creativeDelight/members/vintage/src/main/resources/assets/vintagedelight/lang/en_us.json
+"B119, B121, B122 cheese",already committed,development/creativeDelight/members/vintage/src/own/assets/vintagedelight/lang/en_us.json
+"B119, B121, B122 cheese",already committed,development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/cheese/CheeseRegistry.java
+"B119, B121, B122 cheese",already committed,development/creativeDelight/src/main/resources/assets/creativedelight/brewinandchewin/coaster/red_mushroom_cheese_wedge.json
+"B119, B121, B122 cheese",already committed,development/creativeDelight/src/main/resources/assets/creativedelight/brewinandchewin/coaster/warped_cheese_wedge.json
+"B119, B121, B122 cheese",already committed,development/creativeDelight/src/main/resources/assets/creativedelight/lang/en_us.json
+"B119, B121, B122 cheese",already committed,development/creativeDelight/src/main/resources/assets/creativedelight/models/block/cheese/coaster_red_mushroom_cheese_wedge.json
+"B119, B121, B122 cheese",already committed,development/creativeDelight/src/main/resources/assets/creativedelight/models/block/cheese/coaster_warped_cheese_wedge.json
+"B119, B121, B122 cheese",already committed,development/creativeDelight/src/main/resources/kubejs_startup/brewinandchewin/cheese_fluids.js
+"B119, B121, B122 cheese",already committed,development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight/vintage_items.js
+"B119, B121, B122 cheese",already committed,kubejs/data/creativedelight/kubejs/brewinandchewin/cheeses.js
+"B119, B121, B122 cheese",already committed,kubejs/data/creativedelight/kubejs/brewinandchewin/tags.js
+"B119, B121, B122 cheese",already committed,kubejs/data/creativedelight/kubejs/creativedelight/cheese_for_milk.js
+"B119, B121, B122 cheese",already committed,kubejs/data/creativedelight/kubejs/creativedelight/milk.js
+"B119, B121, B122 cheese",already committed,kubejs/data/creativedelight/kubejs/vintagedelight/recipes.js
+#107 Dragon Brew,added,feature_writeup/renders/dragon_brew/coaster_candidate.png

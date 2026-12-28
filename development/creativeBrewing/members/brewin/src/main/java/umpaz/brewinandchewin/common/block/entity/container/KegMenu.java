@@ -170,10 +170,6 @@ public class KegMenu extends RecipeBookMenu<KegRecipeWrapper> {
       return j != 0 && i != 0 ? i * 22 / j : 0;
    }
 
-   public float getProgression() {
-      return (float)this.kegData.get(0);
-   }
-
    public int getKegTemperature() {
       return this.blockEntity.getTemperature();
    }

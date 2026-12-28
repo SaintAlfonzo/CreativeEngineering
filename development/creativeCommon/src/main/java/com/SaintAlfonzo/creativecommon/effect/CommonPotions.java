@@ -5,6 +5,7 @@ import com.SaintAlfonzo.creativecommon.CreativeCommon;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModList;
@@ -63,7 +64,9 @@ public final class CommonPotions {
 	/** The Better Beacons potions (long_reach, phantom_bane) are Creative Brewing's (potion/BetterBeaconsPotions). */
 	private static final List<Row> ROWS = List.of(
 			new Row("magic_resistance", new ResourceLocation(CreativeCommon.MODID, "magic_resistance"), null,
-					"did magic_resistance.js fail to register it?", true));
+					"did magic_resistance.js fail to register it?", true),
+			new Row("fleet_footed", new ResourceLocation("alexsmobs", "fleet_footed"), "alexsmobs",
+					"was the effect renamed?", false));
 
 	private static final DeferredRegister<Potion> POTIONS =
 			DeferredRegister.create(ForgeRegistries.POTIONS, CreativeCommon.MODID);
@@ -83,6 +86,10 @@ public final class CommonPotions {
 			add(row, "long_" + row.name(), LONG_DURATION, 0);
 			if (row.levels()) add(row, "strong_" + row.name(), STRONG_DURATION, STRONG_AMPLIFIER);
 		}
+		if (ModList.get().isLoaded("vinery")) {
+			POTIONS.register("climbing", () -> climbing(BASE_DURATION));
+			POTIONS.register("long_climbing", () -> climbing(LONG_DURATION));
+		}
 		POTIONS.register("toxin", () -> new Potion(new MobEffectInstance(Toxin.EFFECT.get(), TOXIN_DURATION, 0)));
 		POTIONS.register("antidote", () -> new Potion(new MobEffectInstance(Toxin.ANTIDOTE.get(), 1, 0)));
 		POTIONS.register("cats_grace", () -> new Potion(new MobEffectInstance(CatsGrace.EFFECT.get(), CATS_GRACE_DURATION, 0)));
@@ -90,6 +97,19 @@ public final class CommonPotions {
 				() -> new Potion(new MobEffectInstance(CatsGrace.EFFECT.get(), LONG_CATS_GRACE_DURATION, 0)));
 		POTIONS.register(modEventBus);
 	}
+
+	/** Climbing (Vinery) keeps the Jump Boost I of the Leaping potion it is brewed from. */
+	private static Potion climbing(int duration) {
+		MobEffectInstance jump = new MobEffectInstance(MobEffects.JUMP, duration, 0);
+		MobEffect effect = ForgeRegistries.MOB_EFFECTS.getValue(CLIMBING);
+		if (effect == null) {
+			LOGGER.error("[creativecommon potions] {} not found while building creativecommon:climbing", CLIMBING);
+			return new Potion(jump);
+		}
+		return new Potion(new MobEffectInstance(effect, duration, 0), jump);
+	}
+
+	private static final ResourceLocation CLIMBING = new ResourceLocation("vinery", "climbing_effect");
 
 	/** Cat's Grace (PET-41): 90 s, 4 min extended, one level. */
 	private static final int CATS_GRACE_DURATION = 90 * S;
