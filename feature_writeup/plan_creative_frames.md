@@ -14,7 +14,7 @@
 [double blocks, superseded](renders/investigations_1.4.0/copycat_framed_iso_4_doubles.png) (4 missing, some corner pieces wrong). Conversion mechanics (mapping superseded):
 [step6b_design.md](todo/build_1_4_0/step6b_design.md).
 
-Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.md) (step 6b). Nothing is built.
+Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.md) (step 6b). Nothing is built. **High priority for 1.4.0.** To build it, use the [execution prompt](#execution-prompt-steps-3-to-5).
 
 ## Owner rulings
 
@@ -73,6 +73,7 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 | CF51 | "forget the water feature" (D12) | No flowing water through partial blocks | 2026-12-28 | chat |
 | CF52 | "move tools and materials to the end. rest of order is approved" | Saw, Reinforcement, Key and Blueprint come after the doubles. The JEI order of CF46 is approved with that change ([grid](renders/creative_frames/jei_order.png)) | 2026-12-28 | chat |
 | CF53 | "move short doors before normal doors. the order is approved itherwise" | Short doors come after the trapdoors and before the normal doors; the order is final | 2026-12-28 | chat |
+| CF54 | "build a plan and prompt to execute the rest of the creative frames plan, put the prompt in the plan, and pin the plan as a high priority 1.4.0 item" | Steps 3 to 5 have a [build plan](#build-plan-steps-3-to-5) and a [prompt](#execution-prompt-steps-3-to-5); row `decor-and-framed-blocks #16` is high priority, version 1.4.0 | 2026-12-28 | chat |
 
 ## Earlier rulings this replaces
 
@@ -84,6 +85,8 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 | B111: rotating stays on the Framed Wrench; wrench takes the block out "Same as copycats" | CF23: Create wrench rotates, Engineer's Hammer removes |
 
 ## Agent defaults, unconfirmed
+
+The main ones were listed to the owner on 2026-12-28; the owner answered with the go for a build plan (CF54) and no objection.
 
 - CF19: now that both show in JEI (CF44), they are Divided Vertical Slab (Horizontal) and (Vertical), the endings FramedBlocks uses.
 - CF44: double items keep today's recipes (their two pieces, or the Framing Saw) and drop themselves when broken.
@@ -148,42 +151,164 @@ The three items that stay (read from the code):
 
 ## Order
 
+Steps 3 to 5 are high priority for 1.4.0 (owner, 2026-12-28), row `decor-and-framed-blocks #16`. Do them in this order: each step uses the
+one before. They finish before steps 7 (JEI order), 9 (runs) and 10 (hand-over) of [plan_1.4.0_build.md](plan_1.4.0_build.md); that session holds those steps until its row 6b says done.
+
 | Step | Work | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1 | Previews for CF9: palette swaps outside the shipped assets, sheet for the listed shapes | agent | wood preview 2026-12-27; recolor dropped (CF21) | not run | none |
-| 2 | Block list: one line per final block (name, source shape, inputs, orientations, recipe, JEI place), with the CF3 list | agent / owner | lists written 2026-12-27, changed 2026-12-28 | not run | JEI order approved 2026-12-28 (CF53); owner go for step 3 |
-| 3 | Mod: blocks, stacking, conversion of placed blocks and stacks, tools, placement preview, Schematicannon | agent | no | not run | step 2 approval |
-| 4 | Textures, names, recipes, tooltips (tool guide, CF23), loading tip, JEI order | agent | no | not run | step 3 |
-| 5 | Tests, writeup, changelog | agent | no | not run | step 4 |
+| 1 | Previews for CF9 and CF47 | agent | done 2026-12-28 | not run | none |
+| 2 | Block lists and JEI order | agent / owner | done 2026-12-28 | not run | none |
+| 3a | Mod skeleton, block table, registry, switches | agent | no | not run | step 6 of the 1.4.0 build done (code slot) |
+| 3b | Extra data on copycat blocks; conversion of placed blocks, stacks, contraptions, schematics | agent | no | not run | 3a |
+| 3c | Tools: Create wrench, Engineer's Hammer, Engineer's Screwdriver, Key, Reinforcement, Blueprint | agent | no | not run | 3b |
+| 3d | Stacking: 38 double blocks by placement | agent | no | not run | 3b |
+| 3e | New blocks: 24, the Horizontal Layer item, the tall door fixes | agent | no | not run | 3b |
+| 3f | Placement outline, Schematicannon, slope collision, rails on slopes | agent | no | not run | 3d, 3e |
+| 4a | Framing Saw change, recipes | agent | no | not run | 3e |
+| 4b | Textures, models, item icons | agent | no | not run | 3e |
+| 4c | Names, tooltips, tool guide, loading tip | agent | no | not run | 3c, 3e |
+| 4d | JEI: hidden items, order; old recipes off | agent | no | not run | 4a |
+| 5a | Headless checks complete, `check_all` | agent | no | not run | 4d |
+| 5b | Server run, then client run, fix and rerun | agent | no | not run | 5a, no other run |
+| 5c | Writeup, test list, user checks, changelog bullet, hand-over | agent | no | not run | 5b |
 
-Trapdoor in a panel (CF11): its own row, built after step 3.
+Trapdoor in a panel (CF11, CF32): row `decor-and-framed-blocks #17`, tested in 5b; code only for trapdoors the panel refuses.
 
-## Execution prompt (step 2)
+## Build plan (steps 3 to 5)
+
+The CSV lists are the source from now on: the script that wrote them is gone, so change a row by hand and keep the pair column right. A
+column `new_code` names what each block needs. Everything below was read from code, not run; check a premise before building on it.
+
+### 3a Skeleton
+
+- `development/creativeFrames`, id `creativeframes`, package `com.SaintAlfonzo.creativeframes`, GPL-3.0-only. Model: `development/creativePaths`
+  (`ce.forge-mod`, `settings.gradle`, `IN_TREE_MODS` in `tools/build_deploy.py`), the sides row as in skill `add-mod`.
+- Needs `framedblocks` [6.8.6,6.9), `copycats` [2.2.2+mc.1.19.2-forge,2.3), `create`, `creativecommon`, `creativecompat`. Optional: `dramaticdoors`,
+  `railways`, `supplementaries`, `immersive_weathering`, `upgrade_aquatic`, `quark`, `everythingcopper`, `gates`, `metalfences`.
+- Compile jars: most are in `development/creativeCommon/libs`; Dramatic Doors is missing there (add its row to `build_jars.csv`).
+- A mixin plugin with one switch per mixin and version ranges, as `CompatMixinPlugin`. With a switch off, the old behavior is back.
+- A small tool turns `creative_frames_blocks.csv` into a JSON in the jar (old id, new id, kind, pieces, group order) and a `check_all` entry fails
+  when the two differ. Code, JEI order and hiding read that JSON, so ids are written once.
+
+### 3b Data and conversion
+
+- Copycat blocks need four more values: reinforced, glow, walk-through, locked shape. Store them beside the block entity data and sync them.
+- Conversion follows [step6b_design.md](todo/build_1_4_0/step6b_design.md) sections 1 to 5: one pure function (old state, old data) -> (new state, new data) or
+  "leave", tested without the game. It reads raw NBT, writes the item as well as the block for copycats, and picks the slot of the part that exists.
+- **Nothing is lost:** if the target cannot hold something (a fluid inside, an inner block the copycat refuses), the old block stays and is counted
+  in the log. Old ids stay registered, never go under `replaces`, and never get an `ItemMerges` entry that drops their data.
+- Order: chunk load first (the event `ItemMerges` uses; check thread and that the tag is the one read later), then stacks (`BlockEntityTag`, count
+  factor for a double slab), then contraptions and structure templates. Pressed buttons and plates convert only at rest.
+- State maps that need care: upright framed slopes -> Vertical Slope; `framed_vertical_half_slope` -> Half Slope; gates -> short doors (values are the same);
+  copycat plates, stone button, iron door and iron trapdoor -> the framed ones (CF27), the opposite direction of the rest.
+
+### 3c Tools (CF23, CF48)
+
+- Create wrench rotates, sneak and right-click still picks up. Engineer's Hammer takes the inner block out. Engineer's Screwdriver turns the texture.
+- Left-click modes of the framed tools move over: hammer modes (water in plates, collapsible split line, item frame background, prism offset) to the
+  Engineer's Hammer; wrench modes (see-through side, sloped face direction) to the Create wrench. FramedBlocks' hint texts name the old tools: change them.
+- Key: fence, wall, pane, bars, stairs, vertical stairs, lattice. Reinforcement: every block; explosion, fire and mob griefing as in `FramedBlockEntity`.
+  Blueprint: copycat blocks need a copy behavior for one slot, for several slots and for layers (one item per layer).
+
+### 3d Stacking (CF20, CF44)
+
+- `AbstractFramedDoubleBlock.getStatePair` gives the two pieces of every double state: build the reverse map from it at start, do not write 38 cases.
+- Second piece on the slanted side fills the block, on the flat side it makes the inverted form. A copycat first piece carries its inner block over.
+- Only straight stairs take a second piece. Slab on slab stays Copycats+ behavior.
+
+### 3e New blocks (CF28, CF33 to CF37, CF47, CF49, CF50)
+
+- Behavior per block: `tooltip` column and [creative_frames_special_blocks.csv](creative_frames_special_blocks.csv). Write it from the behavior; FramedBlocks (LGPL) classes may be
+  extended, Copycats+ (all rights reserved) classes called or extended but never copied.
+- Late closing iron doors: a signal that returns before the delay ends must not leave the door shut while powered (the original does).
+- Tall framed doors: `TallForgeFramedDoorBlock.setPlacedBy` fills two of three parts, `TallDoorGhostRenderBehaviour` draws two of three; fix both.
+
+### 3f Placement, printing, shape
+
+- Outline: Copycats+ has it on 9 blocks and Create on 2 (`PlacementHelpers.register`); add it as the `new_code` column says.
+- Schematicannon: `FramedBlocksInSchematics` is not needed; use Create's `ItemRequirement`. Chest, secret storage, item frames, target, collapsible block, sign
+  and flower pot lose data today: the column says what.
+- Slope and Vertical Slope collide as high as they are drawn (CF31); their rail slopes keep working.
+
+### 4 Recipes, look, text, JEI
+
+- **Saw:** `FramingSawRecipeSerializer.findResultType` refuses blocks of other mods; one mixin there and in the sorting. Recipes through `global.NCH`, ids
+  in the dicts (Creative Common rebuild: one, together with what the 1.4.0 build still needs there).
+- **Textures:** only the runs in the table below. Each output gets a `sources.csv` row with the full arguments, in the same session.
+
+| Output | Source | Palette |
+|---|---|---|
+| Metal behind the frame, 8 doors and trapdoors | `minecraft:block/iron_block` | trapdoor texture of that metal |
+| Frame of the iron, gold, exposed, weathered and oxidized copper button | `framedblocks:block/framed_block` | `minecraft:block/iron_block`; the Gold Trapdoor; `minecraft:block/<stage>_copper` |
+| Frame of the Stone and Large Stone Button | `framedblocks:block/framed_block` | `minecraft:block/stone` |
+
+  Default mode of `palette_swap.py`, as in the [approved preview](renders/creative_frames/new_block_recolor.png). The preview's gold button used the gold
+  trapdoor palette too.
+- **Models:** `create:block/copycat_base` is overridden once to the framed block texture. The 11 "framed while empty" blocks draw the FramedBlocks
+  model until filled. Forge serves only the first jar's copy of a shared asset: put the override where the pack wins. The resource pack
+  "Copycat Framed Block" goes off (`options.txt` and the shipped pack list).
+- **Tooltips:** `tooltip` column on every block; behavior lines on the original blocks marked `yes` in the special list; tool guide on the Framed Block
+  and on the three tools; tooltips for Blueprint, Key, Reinforcement; one loading tip; tip CT-154 rewritten.
+- **JEI:** the order of the CSV as a custom list in `building_sets`; hide the 35 old items; both double and single items as listed.
+
+### 5 Checks
+
+- Headless: conversion per pair and every "leave" case, old NBT keys, stack counts, the reverse pair map against all states, CSV against the
+  registry, a recipe for every visible item, no recipe that gives a hidden one.
+- Server run: old world with every old block, filled, in chunks, chests, a contraption and a schematic; count of inner blocks before and after must match.
+  Then stacking, tools, doors and buttons timing, saw, Schematicannon print, panel with every trapdoor (`#17`).
+- Client run: grid shots of all blocks empty and filled, tall door, new buttons, JEI order against [the grid](renders/creative_frames/jei_order.png), tooltips.
+  No look at motion or field of view: that is the owner's live play.
+- Must keep working: walk speed and camo sounds in Creative Atmosphere (`surface/FramedCamo`, `CopycatsPlusCamo`, `CamoSpeed` and two mixins), Creative
+  Compat's `FramedFlowerPotUnframedMixin` and WTHIT rows, `kubejs/server_scripts/tags/blocktags.js`.
+- Writeup `feature_writeup/creative_frames.md`, tests with prefix `FRM-` (free on 2026-12-28; add it to the index), one changelog bullet.
+
+### Safe defaults for open points
+
+An agent that meets an open point takes the default, writes it under "Agent defaults" and goes on. Never take one that can lose a block or item.
+
+| Point | Default |
+|---|---|
+| Conversion cannot carry something | old block stays, logged |
+| A mixin target differs from this plan | switch off that one feature, log it, go on |
+| Contraption or schematic conversion proves unsafe | leave old blocks there; placed blocks and stacks still convert |
+| An optional mod is missing | its framed versions are not registered into JEI or recipes, ids stay |
+
+## Execution prompt (steps 3 to 5)
+
+Paste into a new session, with the game closed and no other session building or testing. Pasting it also allows the server and client runs of step 5b.
 
 ```text
-Start the Creative Frames work in this repo: step 2 of feature_writeup/plan_creative_frames.md, the block list. Do not build
-the mod yet.
+Execute feature_writeup/plan_creative_frames.md, steps 3a to 5c: build the Creative Frames mod. High priority 1.4.0 work, row
+decor-and-framed-blocks #16.
 
-Read first: CLAUDE.md; the plan (rulings CF1 to CF25 win over B110 to B112 of plan_1.4.0_build.md and over the older block
-map); feature_writeup/todo/build_1_4_0/step6b_design.md (conversion mechanics; its block mapping is superseded);
-feature_writeup/investigations_1.4.0/copycat_framed_map.md and .csv (jar facts; verdicts superseded); the sheets the plan
-links.
+Start
+1. First check: row 6 of the Order table in feature_writeup/plan_1.4.0_build.md says done, committed and installed, and no other session is in
+   role impl. If not, tell me and stop: write no code, run no Gradle and no check_all. If yes: python3 tools/session_role.py impl, and tell
+   the session "*Plan 1.4.0 build" (ListAgents, SendMessage) that you start; it holds its steps 7 to 10 for you.
+2. Read CLAUDE.md, the whole plan (the rulings CF1 to CF53 win over B110 to B112 and over the older map), its decisions doc, both CSV lists,
+   todo/build_1_4_0/step6b_design.md, item_merges.md, texture_sources.md, jei_ordering.md, and the skills port, add-mod and scratch-test with
+   its gotchas.
+3. No game JVM (redacted ps, CLAUDE.md) and testing/RUNNER.md idle before any Gradle run or boot.
+4. Check the plan's premises against the jars and code, then ask me every question in one round. After that never prompt me again: use the
+   plan's safe defaults, write them down, go on. Never do anything that can lose a placed block, an inner block or an item.
 
-Deliver feature_writeup/creative_frames_blocks.csv, one row per final block: name (CF7 words), survivor id, ids it replaces,
-shape and texture source, orientations, inputs (materials held; byte noted), how a double is stacked (both pieces), recipe
-(crafting pattern or Framing Saw, ingredients, output count), JEI position (CF14: simple to complex, families together),
-new code needed (Schematicannon, outline, stacking, tools), tooltip facts (CF10), open question. Plus a second list: modded
-pressure plates, buttons, doors and trapdoors with their own behavior (CF2, CF3), read from kubejs/exported/.
+Work the Order table top to bottom. One code-writing agent at a time; other agents only for reading, docs and judging runs. For each step:
+build, installToMods, headless checks, log on row #16 with tools/todo.py, update the Order table, commit that step's files by path with the
+Co-Authored-By trailer, git push origin HEAD:agent_staging (never main; if it is not a fast-forward, stop and ask me). Leave my uncommitted
+files alone (config/, textures, texturetools/, tools/ files you did not write). feature_writeup/todo/todo.csv holds other
+sessions' uncommitted rows: commit only your own rows, never the whole file.
 
-Check against the jars instead of assuming: that each double in CF20 can be made by placement; where CF9 (framed shapes when
-possible) and CF18 (copycat block survives) would look different in game; how framed textures can be put on copycat models
-without copying Copycats+ art (CF17, CF21); whether the Framing Saw can output another mod's block (not verified).
+Rules: the rulings are settled, do not ask them again. Copy no Copycats+ code or art. Textures only from the plan's table with
+palette_swap.py, each with a sources.csv row; never draw or pixel-edit. No old id is unregistered. Recipes through global.NCH, tags
+through global.tags, ids in the dicts. Link every image in reply text.
 
-Rules: FramedBlocks is LGPL v3; Copycats+ is all rights reserved, so copy none of its code or art. Textures follow the
-CLAUDE.md texture rule. Offline renders use texturetools/core/iso.py, which is uncommitted and belongs to the owner's tool
-work: do not commit it. Declare session_role plan. Another session ("*Plan 1.4.0 build") edits plan_1.4.0_build.md and
-todo.csv: ask it before writing either, and before declaring impl later.
+Step 5b: claim the runner, one game JVM at a time, server before client, scratch copies only, never my worlds. Fix what fails and rerun until
+nothing fails. Step 5c: writeup, FRM- tests, user checks, changelog bullet, python3 tools/check_all.py --docs.
 
-Finish by linking the two lists in a reply, asking the owner the open questions (skill intake), recording the answers in the
-plan, and committing your own files by path (push to agent_staging). Stop there for approval of the list before step 3.
+When 5c is done, tell "*Plan 1.4.0 build" so it can update its row 6b and go on.
+
+Finish with: what was built, what was tested and what not, blocks that stay unconverted and why, open questions, the test ids for me to
+run in game, and any jar not installed. If context runs low, stop at a step boundary with the Order table up to date; a new session
+continues with this same prompt.
 ```
