@@ -98,6 +98,7 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 | CF76 | "2nd block of the same kind is always free for framed and copycat, including bytes. breaking drops 1 of each input block type, which sould be everything input" (D25) | One of each kind of inner block pays for all parts of a block; breaking gives one of each kind back | 2026-12-28 | AskUserQuestion |
 | CF77 | "Expand" (D26) | Doors, buttons and fence gates can be waterlogged | 2026-12-28 | AskUserQuestion |
 | CF78 | "Refusal message, Click again to turn, Joined texture switch, Reinforcement look, add loading tips and tooltips for all of these features" (D27) | All four on both kinds; tooltips and loading tips for all of step 6 | 2026-12-28 | AskUserQuestion |
+| CF79 | "put this in 1.4.1+" | Step 6 (rows `decor-and-framed-blocks #18` to `#25`) is for 1.4.1 or later; steps 1 to 5 stay in 1.4.0 | 2026-12-28 | chat |
 
 ## Earlier rulings this replaces
 
@@ -361,7 +362,7 @@ An agent that meets an open point takes the default, writes it under "Agent defa
 
 ## Next steps (step 6)
 
-**Not started; waits for the owner's go (CF63).** Everything here was read from the code of FramedBlocks 6.8.6, Copycats+ 2.2.2, Create 0.5.1.i and
+**Not started; for 1.4.1 or later (CF79), waits for the owner's go (CF63).** Everything here was read from the code of FramedBlocks 6.8.6, Copycats+ 2.2.2, Create 0.5.1.i and
 the tooltip mods, and from the pictures of the client run. Nothing was tried in game. "Copycat shapes" are the surviving Copycats+, Create and
 Railways blocks, "framed shapes" the FramedBlocks ones and the new metal ones; the `shape` column of the block list says which is which.
 
