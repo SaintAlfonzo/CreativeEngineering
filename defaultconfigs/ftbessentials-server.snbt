@@ -10,4 +10,33 @@
 # 	}
 # }
 
-{ }
+{
+	teleportation: {
+		warp: {
+			enabled: false
+		}
+		rtp: {
+			enabled: false
+		}
+	}
+	misc: {
+		kickme: {
+			enabled: false
+		}
+		trashcan: {
+			enabled: false
+		}
+		rec: {
+			enabled: false
+		}
+		nick: {
+			enabled: false
+		}
+		enderchest: {
+			enabled: false
+		}
+		leaderboard: {
+			enabled: false
+		}
+	}
+}

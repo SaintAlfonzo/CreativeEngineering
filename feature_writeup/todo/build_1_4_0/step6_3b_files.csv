@@ -1,0 +1,62 @@
+feature,change,path
+All parts,added,feature_writeup/todo/build_1_4_0/step6_3b_files.csv
+All parts,added,feature_writeup/todo/build_1_4_0/step6_3b_results.md
+All parts,changed,config/creativecompat-common.toml
+All parts,changed,configs_edited/root_config/creativecompat-common.toml
+All parts,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
+All parts,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java
+All parts,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java
+All parts,changed,development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json
+All parts,changed,development/creativeCompat/src/main/resources/creativecompat.mixins.json
+End death,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/death/EndDeath.java
+End death,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/death/KeepScope.java
+End death,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseEndDeathMixin.java
+End death,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/GameRulesKeepScopeMixin.java
+End death,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LivingEntityEndDeathMixin.java
+End death,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/ServerPlayerEndDeathMixin.java
+End death,added,tools/end_death_test/com/SaintAlfonzo/creativecompat/death/EndDeathTest.java
+End death,added,tools/test_end_death.sh
+End death,changed,tools/check_all.py
+FTB,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/claims/ClaimStore.java
+FTB,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/claims/FtbClaims.java
+FTB,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/FtbChunksClaimsMixin.java
+FTB,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/XaeroClaimOptionsMixin.java
+FTB,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/XaeroHighlighterRegistryMixin.java
+FTB,added,tools/pets_test/com/SaintAlfonzo/creativecompat/claims/ClaimStoreTest.java
+FTB,changed,defaultconfigs/ftbchunks/client-config.snbt
+FTB,changed,defaultconfigs/ftbchunks/ftbchunks-world.snbt
+FTB,changed,defaultconfigs/ftbessentials-server.snbt
+FTB,changed,development/creativeCompat/build.gradle
+FTB,changed,tools/build_deploy.py
+Fixes to part 2,added,development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin/IeRazorWireMixin.java
+Fixes to part 2,changed,development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/AtmosphereMixinPlugin.java
+Fixes to part 2,changed,development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/LeafThorns.java
+Fixes to part 2,changed,development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/WebPaths.java
+Fixes to part 2,changed,development/creativeAtmosphere/src/main/resources/creativeatmosphere.mixins.json
+Fixes to part 2,changed,development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/SkyIslandStructure.java
+Fixes to part 2,changed,tools/passthrough_test/com/SaintAlfonzo/creativeatmosphere/surface/PassRework1115bTest.java
+Pets,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CozyCatDiCommandMixin.java
+Pets,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/DiDrumCommandMixin.java
+Pets,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/FollowOwnerGuardMixin.java
+Pets,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/TamableTameMixin.java
+Pets,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/pets/GuardRules.java
+Pets,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/pets/PetGuard.java
+Pets,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/pets/PetGuardGoal.java
+Pets,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/pets/PetGuardTargetGoal.java
+Pets,added,development/creativeCompat/src/main/resources/data/creativecompat/tags/entity_types/guard_pets.json
+Pets,added,tools/pets_test/com/SaintAlfonzo/creativecompat/pets/PetGuardTest.java
+Pets,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats/CatFeather.java
+Pets,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats/CatModes.java
+Pets,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats/CozyCats.java
+Pets,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/pets/PetRevival.java
+Pets,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/pets/Pets.java
+Pets,changed,development/creativeCompat/src/main/resources/assets/creativecompat/loading_tips/tips.json
+Pets,changed,kubejs/assets/creativecompat/kubejs/names.js
+Pets,changed,tools/test_pets.sh
+Rare Ice,added,development/creativeCompat/src/main/resources/data/creativecompat/swaps/rare_ice.json
+Rare Ice,changed,mod_sides.md
+Rare Ice,removed,configs_edited/root_config/rare-ice.properties
+Vines,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/block/MossTint.java
+Waystones,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WaystoneBreaking.java
+Waystones,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WaystoneListHeightMixin.java
+Waystones,changed,kubejs/data/creativecompat/kubejs/tags/blocktags.js

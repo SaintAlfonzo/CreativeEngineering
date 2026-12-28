@@ -76,6 +76,7 @@ TEST_EST = {
 	'test_curios_columns': 1,
 	'test_donor_warning': 1,
 	'test_electrified': 1,
+	'test_end_death': 1,
 	'test_families': 1,
 	'test_flavor_cap': 3,
 	'test_crop_placement': 5,

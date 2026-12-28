@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativeatmosphere.surface;
 
+import com.SaintAlfonzo.creativecommon.effect.SteadyRules;
+
 import org.jetbrains.annotations.Nullable;
 
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.block.state.BlockState;
@@ -31,6 +34,11 @@ public final class WebPaths {
 
 	private static boolean webWalker(EntityType<?> type) {
 		return type.is(PassThrough.exemptTag(PassTier.COBWEB)) || type.is(PassThrough.exemptAllTag());
+	}
+
+	/** Razor wire's own slowdown leaves this entity alone (mixin/IeRazorWireMixin). */
+	public static boolean passesRazorWire(Entity e) {
+		return webWalker(e.getType()) || SteadyRules.isSteady(e);
 	}
 
 	/** This block is open to the mob planning now. */

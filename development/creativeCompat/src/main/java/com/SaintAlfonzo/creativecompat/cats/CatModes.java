@@ -26,8 +26,10 @@ public final class CatModes {
 		ClickModes mode = ClickModes.next(now(cat), next -> take(cat, owner, next));
 		if (!(owner instanceof ServerPlayer player)) return;
 		String key = "message.creativecompat.cat." + mode.name().toLowerCase(Locale.ROOT);
-		if (mode == ClickModes.FOLLOW && cat.featureState().homeId().isEmpty()) key += "_no_bed";
 		HotbarMessages.send(player, "cat", "mode", Component.translatable(key, cat.getDisplayName()));
+		if (mode == ClickModes.FOLLOW && cat.featureState().homeId().isEmpty()) {
+			HotbarMessages.send(player, "pet_bed", "mode", Component.translatable("message.creativecompat.pet.needs_bed"));
+		}
 	}
 
 	private static ClickModes now(ImprovedCatEntity cat) {

@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.FoliageColor;
 import net.minecraft.world.level.GrassColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -33,6 +34,9 @@ import net.minecraftforge.registries.ForgeRegistries;
  * <p>The tint is {@link #MOSS_BASE} (the color that turns the grayscale texture back into vanilla moss) shifted
  * per channel by the biome's grass color relative to Lush Caves grass, so moss in Lush Caves stays vanilla green
  * and elsewhere moves as far as grass does. Items have no biome and get the base colour.
+ *
+ * <p>With {@code vineGrassColor} on, vines on a wall take the biome's grass color in place of its foliage color. Their
+ * model has a tint index of its own; the item keeps vanilla's color. Cave vines have no tint.
  */
 @Mod.EventBusSubscriber(modid = CreativeCompat.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class MossTint {
@@ -75,6 +79,11 @@ public final class MossTint {
 			if (level == null || pos == null) return MOSS_BASE;
 			return shift(BiomeColors.getAverageGrassColor(level, pos));
 		}, Blocks.MOSS_BLOCK, Blocks.MOSS_CARPET);
+		event.register((state, level, pos, tint) -> {
+			if (level == null || pos == null) return FoliageColor.getDefaultColor();
+			return CompatConfig.MOSS.vineGrassColor.get() ? BiomeColors.getAverageGrassColor(level, pos)
+					: BiomeColors.getAverageFoliageColor(level, pos);
+		}, Blocks.VINE);
 	}
 
 	@SubscribeEvent

@@ -338,6 +338,7 @@ public final class PetRevival {
 
 	/** DI's command: 0 wander, 1 stay, 2 follow. Cozy cats have their own modes. */
 	static void command(LivingEntity pet, int command) {
+		PetGuard.stop(pet);
 		if (pet instanceof IComandableMob commandable && !Pets.isCozy(pet)) commandable.setCommand(command);
 	}
 }

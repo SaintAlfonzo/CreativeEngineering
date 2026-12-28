@@ -1,6 +1,7 @@
 package com.SaintAlfonzo.creativeatmosphere.surface;
 
 import com.SaintAlfonzo.creativeatmosphere.AtmosphereConfig;
+import com.SaintAlfonzo.creativecommon.effect.SteadyRules;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Mob;
@@ -57,6 +58,8 @@ public final class LeafThorns {
 		if (max <= 0) max = SnowLayers.FULL;
 		double pileWalk = PassThrough.layerWalk(pile, values.tier(PassTier.LAYERS), values);
 		if (Double.isNaN(pileWalk)) pileWalk = values.tier(PassTier.LAYERS).leafMaxSlow();
+		// Steady walks at full speed in every pile: measured against its own slowdown, a walk would pass for a sprint
+		if (SteadyRules.isSteady(p)) pileWalk = 1.0;
 		if (!LayerMotion.thornPrick(speed, pileWalk, layers, max, c.thornMinSpeed.get(), c.thornPartialMinSpeed.get(),
 				p.isSprinting())) return;
 		st.thornNext = now + c.thornCooldownTicks.get();

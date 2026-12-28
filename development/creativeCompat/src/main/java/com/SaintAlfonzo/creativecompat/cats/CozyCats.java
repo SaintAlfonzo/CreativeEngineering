@@ -1,6 +1,5 @@
 package com.SaintAlfonzo.creativecompat.cats;
 
-import com.github.alexthe666.citadel.server.entity.IComandableMob;
 import net.cozy.cozysimprovedcats.classes.CatClasses;
 import net.cozy.cozysimprovedcats.config.ModConfig;
 import net.cozy.cozysimprovedcats.entity.custom.ImprovedCatEntity;
@@ -12,7 +11,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
@@ -30,8 +28,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
  *       when a world turns gender on again ({@code mixin/CozyCatEntityMixin}, D12).</li>
  *   <li>Cozy owns cat modes (decision D2): Domestication Innovation's follow / wander / stay right-click is skipped on
  *       Cozy cats ({@code mixin/CatCozyCommandMixin}), and an owner's click goes through Sit and Cozy's Follow,
- *       Wander and Guard ({@link CatModes}; Stay is in the pet bed's menu). A DI command saved on a cat before that is cleared on
- *       load ({@link #clearDiCommand}).</li>
+ *       Wander and Guard ({@link CatModes}; Stay is in the pet bed's menu). DI reads its own command off Cozy's
+ *       mode ({@link #diCommand}).</li>
  *   <li>No ancient fish: Cozy's raw and cooked Ancient Cod and Salmon merge into the vanilla fish (Creative Delight,
  *       {@code kubejs_startup/cozys_improved_cats/item_merges.js}), the config turns off the fishing swap and the mob
  *       drops and lets vanilla cod and salmon tame, and {@link #onTrades} drops the two fisherman trades (Cozy has no
@@ -90,11 +88,12 @@ public final class CozyCats {
 				&& cat.featureState().mode() == CatMode.WANDER;
 	}
 
-	/** DI command 0 (wander, DI's default) on a Cozy cat, so DI's follow goal mixin never holds it in DI stay / wander. */
-	static void clearDiCommand(Cat cat) {
-		if (cat instanceof ImprovedCatEntity && cat instanceof IComandableMob commandable && commandable.getCommand() != 0) {
-			commandable.setCommand(0);
-		}
+	/**
+	 * Domestication Innovation's command of a Cozy cat (from {@code mixin/CozyCatDiCommandMixin}), read off Cozy's mode: 2
+	 * (follow) in Follow, else 0. DI lets a pet follow its owner only at 2.
+	 */
+	public static int diCommand(ImprovedCatEntity cat) {
+		return cat.hasReadableData() && cat.featureState().mode() == CatMode.FOLLOW ? 2 : 0;
 	}
 
 	/** A gender line of a server or client that has the gender system off. */

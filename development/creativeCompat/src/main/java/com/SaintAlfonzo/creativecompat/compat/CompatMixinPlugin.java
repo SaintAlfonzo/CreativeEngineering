@@ -15,7 +15,9 @@ import org.slf4j.LoggerFactory;
  * (development/shared/mixinplugin). A mixin in {@link #NEEDS_MOD} applies when one of its mods is loaded; a mixin in
  * {@link #NEEDS_ALL} only when every one of its mods is (a target in one mod that calls code typed on another). Mixins
  * in neither table change vanilla behavior with no mod to gate them: each has an enable key in the {@code [mixins]}
- * table of creativecompat-common.toml ({@link MixinSwitches}, default on, read here as text at mixin time). The mixins
+ * table of creativecompat-common.toml ({@link MixinSwitches}, default on, read here as text at mixin time). End death
+ * ({@code death.EndDeath}: GameRulesKeepScopeMixin, LivingEntityEndDeathMixin, ServerPlayerEndDeathMixin) has no such keys,
+ * because one of the three without the others loses items; its switch is {@code [end_death] keepInventory}. The mixins
  * use SRG names, remap = false and creativeengineering$ member prefixes.
  */
 public class CompatMixinPlugin extends GatedMixinPlugin {
@@ -27,6 +29,7 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 	private static final List<String> DOMESTICATION = List.of("domesticationinnovation");
 	private static final List<String> COZY = List.of("cozys_improved_cats");
 	private static final List<String> ORE_EXCAVATION = List.of("oreexcavation");
+	private static final List<String> CLAIMS_ON_XAERO = List.of("ftbchunks", "ftbteams", "xaeroworldmap");
 	private static final List<String> IMM_PTL = List.of("imm_ptl_core");
 
 	private static final Map<String, List<String>> NEEDS_MOD = Map.ofEntries(
@@ -119,6 +122,12 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("DiFeatherEntityMixin", DOMESTICATION),
 			// pet beds revive whole pets (pets.PetRevival)
 			Map.entry("DiPetDeathMixin", DOMESTICATION),
+			// the list of waystones fills more of the screen
+			Map.entry("WaystoneListHeightMixin", List.of("waystones")),
+			// wander after the first night in a pet bed, and the guard mode (pets.PetGuard)
+			Map.entry("DiDrumCommandMixin", DOMESTICATION),
+			Map.entry("FollowOwnerGuardMixin", DOMESTICATION),
+			Map.entry("TamableTameMixin", DOMESTICATION),
 			Map.entry("DiPetBedRevivalMixin", DOMESTICATION),
 			Map.entry("DiPetBedRemovedMixin", DOMESTICATION),
 			// the Wayward Lantern's net (pets.PetNet)
@@ -185,6 +194,8 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			// Corpse decay, wither look and live equipment (corpse/, plan_corpses.md 3.1)
 			Map.entry("CorpseDecayMixin", List.of("corpse")),
 			Map.entry("CorpseNameMixin", List.of("corpse")),
+			// no empty corpse for a player who keeps everything (death/EndDeath)
+			Map.entry("CorpseEndDeathMixin", List.of("corpse")),
 			Map.entry("CorpseRendererMixin", List.of("corpse")),
 			// Frozen corpses rise as a bare stray (corpse/FrozenCorpses, snow drifts biomes #21)
 			Map.entry("StrayBareMixin", List.of("corpse")),
@@ -275,6 +286,9 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("xaeroworldmap", "[1.40.11,1.41)"),
 			Map.entry("simplehats", "[1.19.2-0.3.2,1.19.2-0.4)"),
 			Map.entry("domesticationinnovation", "[1.6.1,1.7)"),
+			Map.entry("waystones", "[11.4.2,11.5)"),
+			Map.entry("ftbchunks", "[1902.4.7-build.420,1902.5)"),
+			Map.entry("ftbteams", "[1902.2.14-build.123,1902.3)"),
 			Map.entry("cozys_improved_cats", "[2.1.0,2.2)"),
 			Map.entry("alexsmobs", "[1.21.1,1.22)"),
 			Map.entry("create_gravity", "[1.2.0,1.3)"),
@@ -307,6 +321,10 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 
 	/** Every listed mod must be loaded. */
 	private static final Map<String, List<String>> NEEDS_ALL = Map.ofEntries(
+			// FTB Chunks' claims on Xaero's World Map (claims.FtbClaims, typed on all three)
+			Map.entry("FtbChunksClaimsMixin", CLAIMS_ON_XAERO),
+			Map.entry("XaeroHighlighterRegistryMixin", CLAIMS_ON_XAERO),
+			Map.entry("XaeroClaimOptionsMixin", CLAIMS_ON_XAERO),
 			// Supplementaries' Breezy integration class, only used when Breezy is there too
 			Map.entry("SupplementariesBreezyCompatMixin", List.of("supplementaries", "breezy")),
 			// Sophisticated targets calling SophisticatedPolymorphCompat (typed on sophisticatedcore) for Polymorph
@@ -319,6 +337,8 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("IeArcRecyclingTagsMixin", List.of("immersiveengineering", "kubejs")),
 			// Skips DI's three-mode click on Cozy cats only; nothing to do without both
 			Map.entry("CatCozyCommandMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
+			// DI's follow, stay and wander command of a Cozy cat, read off Cozy's mode
+			Map.entry("CozyCatDiCommandMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
 			// No new Cat Collars: DI's pet beds revive cats
 			Map.entry("CozyNoNewCollarMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
 			// the guide's own pages: pet beds in place of cat beds and collars, no ancient fish (cats.CatGuide)

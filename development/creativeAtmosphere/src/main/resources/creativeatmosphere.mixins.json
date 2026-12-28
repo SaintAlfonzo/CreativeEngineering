@@ -47,6 +47,7 @@
     "IwLayerCollisionMixin",
     "SuppAshCollisionMixin",
     "IeSawdustCollisionMixin",
+    "IeRazorWireMixin",
     "IwLayerRulesMixin",
     "IwSandLayerFallMixin",
     "IwLeafPileReplaceMixin",

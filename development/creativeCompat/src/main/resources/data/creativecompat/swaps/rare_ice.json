@@ -1,0 +1,8 @@
+{
+  "_comment": "Rare Ice is out of the pack (blocks/new #12): its ice loads as plain ice, and what was frozen inside a placed block is lost. Never prune.",
+  "replaces": {
+    "minecraft:ice": [
+      "rare-ice:rare_ice"
+    ]
+  }
+}

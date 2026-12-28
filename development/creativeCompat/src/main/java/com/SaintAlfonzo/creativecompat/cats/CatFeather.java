@@ -164,9 +164,6 @@ public final class CatFeather {
 	public static void onJoin(EntityJoinLevelEvent event) {
 		if (!event.getLevel().isClientSide && event.getEntity() instanceof Cat cat) {
 			cat.goalSelector.addGoal(1, new FeatherAttackGoal(cat));
-			if (ModList.get().isLoaded("cozys_improved_cats")) {
-				CozyCats.clearDiCommand(cat);
-			}
 		}
 	}
 

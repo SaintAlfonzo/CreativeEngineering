@@ -131,6 +131,8 @@ public class CreativeCompat {
 			if (com.SaintAlfonzo.creativecompat.corpse.CorpseSections.CURIOS) com.SaintAlfonzo.creativecompat.corpse.CorpseCurios.register();
 			if (FMLEnvironment.dist == Dist.CLIENT) com.SaintAlfonzo.creativecompat.corpse.CorpseSectionsClient.register(modEventBus);
 		}
+		// a death in the End before the first dragon kill keeps everything (misc-gameplay #5)
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.death.EndDeath.class);
 		// Two flower pots in one block, like candles (compat/DoublePot; flower_pots.md 3.4).
 		com.SaintAlfonzo.creativecompat.compat.DoublePot.register(modEventBus);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.compat.DoublePot.class);
@@ -220,6 +222,13 @@ public class CreativeCompat {
 		// and play with items on the ground ([cats] itemPlaySeconds)
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.cats.CatItemPlayGoal::onJoin);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.cats.CatItemPlayGoal::onLevelTick);
+		if (FMLEnvironment.dist == Dist.CLIENT && ModList.get().isLoaded("ftbchunks") && ModList.get().isLoaded("ftbteams")
+				&& ModList.get().isLoaded("xaeroworldmap")) {
+			com.SaintAlfonzo.creativecompat.claims.FtbClaims.register();
+		}
+		if (ModList.get().isLoaded("waystones")) {
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.compat.WaystoneBreaking::onBreakSpeed);
+		}
 		// Pet cats (feature_writeup/cozy_cats.md 10): DI's Feather on a Stick hooks mobs for cats to attack ([cats]);
 		// Cozy: no ancient fish trades (with Creative Delight's fish merge), no gender line in the collar tooltip while genders are off (the chat line and the DI / Cozy mode split
 		// are mixins).
@@ -241,6 +250,8 @@ public class CreativeCompat {
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.pets.PetNet.class);
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.pets.PetLines.class);
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.pets.PetBonds.class);
+			// wander only after a night in a pet bed, and the guard mode
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.pets.PetGuard.class);
 			if (ModList.get().isLoaded("cozys_improved_cats")) {
 				// the pet bed is the cat home, in place of Cozy's Cat Bed
 				MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.cats.CatHomes.class);

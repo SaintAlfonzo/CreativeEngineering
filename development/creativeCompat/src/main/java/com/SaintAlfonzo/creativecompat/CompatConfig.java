@@ -20,6 +20,7 @@ public final class CompatConfig {
 	public static final MonsterBox MONSTER_BOX;
 	public static final TrashSlot TRASH_SLOT;
 	public static final Cats CATS;
+	public static final Pets PETS;
 	public static final Share SHARE;
 	public static final Afk AFK;
 	public static final Golems GOLEMS;
@@ -39,6 +40,9 @@ public final class CompatConfig {
 	public static final ImmersivePortals IMMERSIVE_PORTALS;
 	public static final PortalGun PORTAL_GUN;
 	public static final Corpses CORPSES;
+	public static final EndDeath END_DEATH;
+	public static final Waystones WAYSTONES;
+	public static final Claims CLAIMS;
 	public static final Icicles ICICLES;
 	public static final DistantHorizons DISTANT_HORIZONS;
 	public static final Mixins MIXINS;
@@ -50,6 +54,7 @@ public final class CompatConfig {
 		MONSTER_BOX = new MonsterBox(builder);
 		TRASH_SLOT = new TrashSlot(builder);
 		CATS = new Cats(builder);
+		PETS = new Pets(builder);
 		// plan_pet_overhaul.md PET-59
 		SHARE = new Share(builder);
 		// the AFK test (misc-gameplay #11, D113)
@@ -77,6 +82,10 @@ public final class CompatConfig {
 		PORTAL_GUN = new PortalGun(builder);
 		// Corpse mod decay (feature_writeup/plan_corpses.md 3.1, rulings 1 to 4, 18 to 20, 23)
 		CORPSES = new Corpses(builder);
+		// misc-gameplay #5
+		END_DEATH = new EndDeath(builder);
+		WAYSTONES = new Waystones(builder);
+		CLAIMS = new Claims(builder);
 		// one icicle item for both icicles (plan_cold_sweat.md 2.8, FB-5)
 		ICICLES = new Icicles(builder);
 		// feature_writeup/perf.md 21
@@ -138,13 +147,62 @@ public final class CompatConfig {
 		}
 	}
 
+	/** Deaths in the End before the first dragon kill ({@code death.EndDeath}, misc-gameplay #5). Server side; read live. */
+	public static final class EndDeath {
+		public final ForgeConfigSpec.BooleanValue keepInventory;
+		public final ForgeConfigSpec.BooleanValue message;
+
+		private EndDeath(ForgeConfigSpec.Builder b) {
+			b.comment("Dying in the End before the first Ender Dragon of the world is killed (server side).").push("end_death");
+			keepInventory = b.comment("The player keeps the inventory, everything worn and the experience, as with the gamerule",
+					"keepInventory, and respawns where they normally would.").define("keepInventory", true);
+			message = b.comment("A line above the hotbar tells the player after such a respawn.").define("message", true);
+			b.pop(); // end_death
+		}
+	}
+
+	/** Waystones: breaking ({@code compat.WaystoneBreaking}) and the list ({@code mixin/WaystoneListHeightMixin}). Read live. */
+	public static final class Waystones {
+		public final ForgeConfigSpec.BooleanValue rightToolOnly;
+		public final ForgeConfigSpec.DoubleValue listHeight;
+
+		private Waystones(ForgeConfigSpec.Builder b) {
+			b.comment("Waystones.").push("waystones");
+			rightToolOnly = b.comment(
+					"Waystones and sharestones do not break under a tool that would not drop them, so the waystone is not lost.",
+					"Which tool does is up to the block tags (the pack: a diamond or netherite pickaxe). Creative mode is free",
+					"of it. Same value on server and clients."
+			).define("rightToolOnly", true);
+			listHeight = b.comment(
+					"Client only: the share of the screen's height the list of waystones may fill (Waystones: 0.6). A page never",
+					"has fewer than 4."
+			).defineInRange("listHeight", 0.85, 0.4, 1.0);
+			b.pop(); // waystones
+		}
+	}
+
+	/** FTB Chunks' claims on Xaero's World Map ({@code claims.FtbClaims}). Client side; read live. */
+	public static final class Claims {
+		public final ForgeConfigSpec.BooleanValue onXaerosMap;
+
+		private Claims(ForgeConfigSpec.Builder b) {
+			b.comment("Claimed chunks of FTB Chunks (client only; the server ignores this section).").push("claims");
+			onXaerosMap = b.comment(
+					"Xaero's World Map and minimap show claimed chunks in their team's color, and a right-click on the world map,",
+					"or a drag with the right button, claims and unclaims them. Reopen the world after a change."
+			).define("onXaerosMap", true);
+			b.pop(); // claims
+		}
+	}
+
 	/** Biome-tinted moss block and moss carpet ({@code block.MossTint}). Client side only. */
 	public static final class Moss {
 		public final ForgeConfigSpec.BooleanValue biomeTint;
 		public final ForgeConfigSpec.DoubleValue tintStrength;
+		public final ForgeConfigSpec.BooleanValue vineGrassColor;
 
 		private Moss(ForgeConfigSpec.Builder b) {
-			b.comment("Moss block and moss carpet color (client only; the server ignores this section).").push("moss");
+			b.comment("Moss block, moss carpet and vine color (client only; the server ignores this section).").push("moss");
 
 			biomeTint = b.comment(
 					"On: moss block and moss carpet take the biome's grass color, like grass blocks.",
@@ -156,6 +214,11 @@ public final class CompatConfig {
 					"grass (where moss keeps its vanilla green); 0.0 = vanilla green everywhere. Chunks pick up",
 					"a change when they re-render (F3+A)."
 			).defineInRange("tintStrength", 1.0, 0.0, 1.0);
+
+			vineGrassColor = b.comment(
+					"On: vines take the biome's grass color, like moss. Off: vanilla's foliage color, like leaves. Chunks pick up",
+					"a change when they re-render (F3+A)."
+			).define("vineGrassColor", true);
 
 			b.pop(); // moss
 		}
@@ -368,6 +431,29 @@ public final class CompatConfig {
 					.defineInRange("buffLevel", 3, 1, 10);
 
 			b.pop(); // cats
+		}
+	}
+
+	/** The guard mode of pets ({@code pets.PetGuard}). Both sides read {@code guard}; the rest is server side. Read live. */
+	public static final class Pets {
+		public final ForgeConfigSpec.BooleanValue guard;
+		public final ForgeConfigSpec.IntValue guardRadius;
+		public final ForgeConfigSpec.IntValue guardLeash;
+		public final ForgeConfigSpec.IntValue guardPostRange;
+
+		private Pets(ForgeConfigSpec.Builder b) {
+			b.comment("Guard mode of pets that have slept in a pet bed. Cozy's Improved Cats cats have their own.").push("pets");
+			guard = b.comment(
+					"A click on a wandering pet makes it guard its bed. Pets of the entity type tag creativecompat:guard_pets",
+					"attack hostile mobs there, all others mark them; both tell their owner. Same value on server and clients."
+			).define("guard", true);
+			guardRadius = b.comment("Blocks around its bed in which a guarding pet looks for hostile mobs and walks.")
+					.defineInRange("guardRadius", 10, 4, 32);
+			guardLeash = b.comment("Blocks from its bed at which a guarding pet lets a hostile mob go.")
+					.defineInRange("guardLeash", 16, 4, 48);
+			guardPostRange = b.comment("Blocks up to which a pet goes to its bed to guard; farther away it guards where it stands.")
+					.defineInRange("guardPostRange", 32, 0, 128);
+			b.pop(); // pets
 		}
 	}
 

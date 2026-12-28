@@ -304,6 +304,8 @@ final class PassRework1115bTest {
 						&& LayerMotion.thornPrick(run * walk6, walk6, 6, 8, 1.0, 1.3, false)
 						&& LayerMotion.thornPrick(w * walk6, walk6, 6, 8, 1.0, 1.3, true)
 						&& !LayerMotion.thornPrick(w * 0.5 * walk6, walk6, 6, 8, 1.0, 1.3, true));
+		check("thorn prick for Steady (full speed, pile factor 1), pile of 6: walking does not, sprinting does",
+				!LayerMotion.thornPrick(w, 1.0, 6, 8, 1.0, 1.3, false) && LayerMotion.thornPrick(run, 1.0, 6, 8, 1.0, 1.3, true));
 		check("G11 light by box at 0.3: rabbit, fox, chicken, baby cow light; wolf, pig, player-sized heavy; 0 = none",
 				SnowLayers.lightByBox(0.4, 0.5, 0.3) && SnowLayers.lightByBox(0.6, 0.7, 0.3)
 						&& SnowLayers.lightByBox(0.4, 0.7, 0.3) && SnowLayers.lightByBox(0.45, 0.7, 0.3)

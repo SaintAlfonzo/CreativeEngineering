@@ -85,7 +85,8 @@ public final class SkyIslandStructure extends Structure {
 		}
 		int y = SkyIslands.height(wanted, highest, SPAN, context.heightAccessor().getMaxBuildHeight());
 		if (y == SkyIslands.NO_ROOM) return Optional.empty();
-		return JigsawPlacement.addPieces(context, pool, Optional.empty(), 1, new BlockPos(x, y, z), false, Optional.empty(), 80);
+		// a start piece is set one block below the height given: its ground level (StructurePoolElement.getGroundLevelDelta) is 1
+		return JigsawPlacement.addPieces(context, pool, Optional.empty(), 1, new BlockPos(x, y + 1, z), false, Optional.empty(), 80);
 	}
 
 	@Override

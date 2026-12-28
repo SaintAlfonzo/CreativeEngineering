@@ -66,6 +66,7 @@ What goes where:
                            defaultconfigs/ into a world only when its serverconfig file is missing, so an
                            existing world keeps old values until these are copied in. Not tracked in history
                            (no removals, no verify): the worlds are picked by hand.
+                           FTB Essentials and FTB Chunks read other names there: WORLD_CONFIG_NAMES
   resourcepacks/, shaderpacks/     zips, folder packs (pack.mcmeta) and shader settings files
 
 Removals are what the from-version had at a path on that target and this one doesn't: an updated jar's
@@ -261,6 +262,13 @@ CATEGORIES = {
 	'server': (('server',), ''),
 }
 TREES = ('kubejs', 'config', 'defaultconfigs', 'server')
+
+# FTB mods read their world files under other names than their defaults (None: not a world file).
+WORLD_CONFIG_NAMES = {
+	'ftbessentials-server.snbt': 'ftbessentials.snbt',
+	'ftbchunks/ftbchunks-world.snbt': 'ftbchunks-world.snbt',
+	'ftbchunks/client-config.snbt': None,
+}
 # Big, client-only and rarely changed: shipped only when new or changed (unless --full).
 INCREMENTAL = ('resourcepacks', 'shaderpacks')
 # Paths from the instance root, on top of what .gitignore already ignores.
@@ -1785,12 +1793,18 @@ def numbered(steps):
 	return [f'{i + 1}. {s}' for i, s in enumerate(x for x in steps if x)]
 
 
+def world_configs(defaults):
+	"""defaultconfigs/ files under the names a world's serverconfig/ holds them."""
+	names = {name: WORLD_CONFIG_NAMES.get(name, name) for name in defaults}
+	return {names[name]: src for name, src in defaults.items() if names[name]}
+
+
 def render_readme(cur, prev, d, dpay, base, payload):
 	pay = cur['payload']
 	update = pay['mode'] == 'update'
 	has = lambda cat: bool(payload.get(cat))
 	folders = lambda cats: ', '.join(f'`{c}/`' for c in cats if has(c))
-	changed_wsc = sorted(payload.get('defaultconfigs', {})) if update else []
+	changed_wsc = sorted(world_configs(payload.get('defaultconfigs', {}))) if update else []
 	world_step = lambda where: (
 		f"Existing worlds: `defaultconfigs/` only reaches a world created after it. Copy the files in "
 		f"`world_serverconfig/` into `<world>/serverconfig/` of {where}, then start it; this replaces those "
@@ -2015,7 +2029,7 @@ def main():
 		if b is not base:
 			dpay['removals'][t] = diff(b, cur)['removals'][t]
 	payload = select_payload(files, cur, base, mode, args.full)
-	payload['world_serverconfig'] = dict(files['defaultconfigs'])   # complete in both modes (docstring)
+	payload['world_serverconfig'] = world_configs(files['defaultconfigs'])   # complete in both modes (docstring)
 	stats = payload_stats(payload)
 	entry = render_entry(cur, prev, d, dpay, stats)
 	if args.dry_run:

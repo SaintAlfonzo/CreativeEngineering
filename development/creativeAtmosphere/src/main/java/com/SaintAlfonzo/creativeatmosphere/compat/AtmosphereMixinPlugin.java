@@ -88,6 +88,8 @@ public class AtmosphereMixinPlugin extends GatedMixinPlugin {
 			Map.entry("IwLayerCollisionMixin", List.of("immersive_weathering")),
 			Map.entry("SuppAshCollisionMixin", SUPPLEMENTARIES),
 			Map.entry("IeSawdustCollisionMixin", List.of("immersiveengineering")),
+			// no razor wire slowdown for Steady holders and spiders (food-tuning #68, mobs/tweaks #26)
+			Map.entry("IeRazorWireMixin", List.of("immersiveengineering")),
 			// layer rules: replacing, full fall damage, 9th layer to the full block (surface/SurfaceLayers)
 			Map.entry("IwLayerRulesMixin", List.of("immersive_weathering")),
 			Map.entry("IwSandLayerFallMixin", List.of("immersive_weathering")),

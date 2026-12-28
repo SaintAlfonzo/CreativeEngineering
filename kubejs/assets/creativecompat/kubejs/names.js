@@ -21,4 +21,7 @@ ClientEvents.lang('en_us', e => {
 	e.add('design_decor', 'block.design_decor.tinted_framed_glass', 'Smooth Tinted Glass')
 	e.add('design_decor', 'block.design_decor.horizontal_tinted_framed_glass', 'Horizontal Smooth Tinted Glass')
 	e.add('design_decor', 'block.design_decor.vertical_tinted_framed_glass', 'Vertical Smooth Tinted Glass')
+
+	// Cozy's guarding cats tell their owner with the line of the other pets (message.creativecompat.pet.marked)
+	e.add('cozys-improved-cats', 'home.cozys-improved-cats.guard_warning', '%s has marked a hostile')
 })

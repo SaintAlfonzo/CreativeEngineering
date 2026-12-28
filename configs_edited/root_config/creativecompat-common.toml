@@ -280,6 +280,31 @@
 	#Range: 0 ~ 3600
 	cooldownSeconds = 5
 
+#Waystones.
+[waystones]
+	#Waystones and sharestones do not break under a tool that would not drop them, so the waystone is not lost.
+	#Which tool does is up to the block tags (the pack: a diamond or netherite pickaxe). Creative mode is free
+	#of it. Same value on server and clients.
+	rightToolOnly = true
+	#Client only: the share of the screen's height the list of waystones may fill (Waystones: 0.6). A page never
+	#has fewer than 4.
+	#Range: 0.4 ~ 1.0
+	listHeight = 0.85
+
+#Claimed chunks of FTB Chunks (client only; the server ignores this section).
+[claims]
+	#Xaero's World Map and minimap show claimed chunks in their team's color, and a right-click on the world map,
+	#or a drag with the right button, claims and unclaims them. Reopen the world after a change.
+	onXaerosMap = true
+
+#Dying in the End before the first Ender Dragon of the world is killed (server side).
+[end_death]
+	#The player keeps the inventory, everything worn and the experience, as with the gamerule
+	#keepInventory, and respawns where they normally would.
+	keepInventory = true
+	#A line above the hotbar tells the player after such a respawn.
+	message = true
+
 #Corpse mod decay on world time (server side). Times are in ticks (20 = 1 second, 24000 = 1 in-game day)
 #and count while the corpse's chunk is unloaded too (caught up when it loads).
 [corpses]
@@ -344,7 +369,7 @@
 	#Shearing a modded vine also removes the same vine hanging below it, as Quark does.
 	cutBelow = true
 
-#Moss block and moss carpet color (client only; the server ignores this section).
+#Moss block, moss carpet and vine color (client only; the server ignores this section).
 [moss]
 	#How far moss follows the grass color. 1.0 = shifts as much as grass does from Lush Caves
 	#grass (where moss keeps its vanilla green); 0.0 = vanilla green everywhere. Chunks pick up
@@ -354,6 +379,9 @@
 	#On: moss block and moss carpet take the biome's grass color, like grass blocks.
 	#Off: vanilla's fixed green moss. Read when models load: press F3+T or restart after changing it.
 	biomeTint = true
+	#On: vines take the biome's grass color, like moss. Off: vanilla's foliage color, like leaves. Chunks pick up
+	#a change when they re-render (F3+A).
+	vineGrassColor = true
 
 #Immersive Portals rendering (client side).
 [immersive_portals]
@@ -437,6 +465,21 @@
 	#Peaceful and neutral mobs (animals, villagers, iron golems, wolves, endermen, zombified piglins, ...) can
 	#be hooked. The caster's own pets never can.
 	hookNeutralAndPassive = false
+
+#Guard mode of pets that have slept in a pet bed. Cozy's Improved Cats cats have their own.
+[pets]
+	#A click on a wandering pet makes it guard its bed. Pets of the entity type tag creativecompat:guard_pets
+	#attack hostile mobs there, all others mark them; both tell their owner. Same value on server and clients.
+	guard = true
+	#Blocks around its bed in which a guarding pet looks for hostile mobs and walks.
+	#Range: 4 ~ 32
+	guardRadius = 10
+	#Blocks from its bed at which a guarding pet lets a hostile mob go.
+	#Range: 4 ~ 48
+	guardLeash = 16
+	#Blocks up to which a pet goes to its bed to guard; farther away it guards where it stands.
+	#Range: 0 ~ 128
+	guardPostRange = 32
 
 #Brewin' and Chewin' coasters (client side).
 [coaster]

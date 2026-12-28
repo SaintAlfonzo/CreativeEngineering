@@ -102,6 +102,10 @@
       "text": "A nature's compass guides you to any biome"
     },
     {
+      "id": "creativecompat:pet_modes",
+      "text": "Right-click your pet with an empty hand to make it stay or follow; once it has slept in a pet bed it can also wander and guard"
+    },
+    {
       "id": "creativecompat:give_your_pet_a_pet_bed_if_it_dies_it_comes",
       "text": "Give your pet a pet bed: if it dies, it comes back there the next morning"
     },

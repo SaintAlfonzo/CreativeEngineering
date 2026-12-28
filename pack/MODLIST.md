@@ -7,7 +7,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 - Java 17
 - JVM args: `-XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:G1NewSizePercent=5 -XX:G1ReservePercent=10 -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=32M`
 
-## Mods (424: 381 both, 43 client)
+## Mods (423: 380 both, 43 client)
 
 | Side | Mod | Mod id | Version | File | Source |
 |---|---|---|---|---|---|
@@ -342,7 +342,6 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | Quark Engineering | `quarkengineering` | QuarkEngineering.jar | `QuarkEngineering.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/quark-engineering/files/4428673) |
 | both | Quark Oddities | `quarkoddities` | 1.18 | `QuarkOddities-1.18.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/quark-oddities/files/3575623) [MR](https://modrinth.com/mod/quark-oddities/version/gvWA7HWA) |
 | both | Quests Additions (Forge) | `questsadditions` | questsadditions-1.19.2-1.4.2.jar | `questsadditions-1.19.2-1.4.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/quests-additions/files/4525499) |
-| both | Rare Ice (Forge/Fabric) | `rare_ice` | 0.5.1 | `rare-ice-0.5.1.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/rare-ice/files/3909206) [MR](https://modrinth.com/mod/rare-ice/version/NoEF2WWX) |
 | both | Re:Deco - Vanilla Furniture | `redeco` | 1.5.0 | `redeco-1.5.0-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/redeco/files/5000565) [MR](https://modrinth.com/mod/redeco/version/Pxh8DgKL) |
 | both | REBIRTH: Paintings | `rebirth_paintings` | REBIRTH: Paintings 5.0.0 \|Minecon Live Update\|1.19.2\| | `REBIRTH Paintings 5.0.0 Backport 1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/rebirth/files/4821821) |
 | both | Redstone Gates | `gates` | gates-1.8.0.jar | `gates-1.8.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/redstone-gates/files/3965215) |
@@ -600,6 +599,7 @@ creativecommon:loading_tips
 | Gems & Jewels | `gemsnjewels-1.19.2-0.3.4.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/gems-jewels/files/5300730) |
 | Glowing Illagers | `glowingraidillagers-1.19.2-1.0.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/glowing-illagers/files/5034770) [MR](https://modrinth.com/mod/glowing-illagers/version/ewGIS3C4) |
 | Nametag Crafting | `name-tag-crafting-recipe-mod-1.0 (3).jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/nametag-crafting/files/6807242) [MR](https://modrinth.com/mod/name-tag-crafting-recipe-mod/version/nZX0ieOB) |
+| Rare Ice (Forge/Fabric) | `rare-ice-0.5.1.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/rare-ice/files/3909206) [MR](https://modrinth.com/mod/rare-ice/version/NoEF2WWX) |
 | Rain should extinguish campfires | `rsec-1.0-1.19.2-forge.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/rain-should-extinguish-campfires/files/5029331) [MR](https://modrinth.com/mod/rain-should-extinguish-campfires/version/FqhndMyk) |
 | Spelunkery | `spelunkery-1.19.2-0.2.6-forge.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/spelunkery/files/4719507) [MR](https://modrinth.com/mod/spelunkery/version/v6sHcul7) |
 | Starter Kit | `starterkit-1.19.2-7.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/starter-kit/files/5473394) [MR](https://modrinth.com/mod/starter-kit/version/nDDhwn2h) |

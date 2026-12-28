@@ -62,6 +62,7 @@ final class Pets {
 	/** Following its owner: not sitting, not tied, in the follow mode of whichever mod runs it. */
 	static boolean following(LivingEntity pet) {
 		if (pet instanceof TamableAnimal animal && animal.isOrderedToSit()) return false;
+		if (PetGuard.guarding(pet)) return false;
 		if (pet instanceof Mob mob && mob.isLeashed() || pet instanceof AbstractHorse) return false;
 		return isCozy(pet) ? CozyRevival.following(pet) : TameableUtils.shouldUnloadToLantern(pet);
 	}

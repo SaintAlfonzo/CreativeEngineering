@@ -10,6 +10,12 @@ ServerEvents.tags('block', e => {
 	t.mineable(e, 'pickaxe', 'diamond', b.monster_box, { exclusive: true })
 	t.add(e, b.t_create_non_movable, b.monster_box)
 
+	// Waystones and sharestones: a lesser pickaxe neither breaks nor loses them (compat/WaystoneBreaking.java)
+	var colours = ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan',
+		'purple', 'blue', 'brown', 'green', 'red', 'black']
+	t.mineable(e, 'pickaxe', 'diamond', [i.waystone, i.mossy_waystone, i.sandy_waystone, i.sharestone]
+		.concat(colours.map(c => i[c + '_sharestone'])))
+
 	// Fans blow through a wet sponge (soapy air, compat/SoapyAir.java, dyeing #10), as Supplementaries' bellows do
 	t.add(e, b.t_create_fan_transparent, i.wet_sponge)
 	t.add(e, b.t_create_dd_industrial_fan_transparent, i.wet_sponge)
@@ -39,8 +45,6 @@ ServerEvents.tags('block', e => {
 	// Immersive Portals mirrors (plan_portal_changes.md 4, IPMirrorGlassMixin): IP takes only GlassBlock, stained glass
 	// and IronBarsBlock panes, so these glass blocks and panes are added. Frosty glass: sneak + flint and steel (plain use
 	// melts the frost).
-	var colours = ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan',
-		'purple', 'blue', 'brown', 'green', 'red', 'black']
 	t.add(e, b.t_mirror_glass, [i.tinted_glass, i.reinforced_tinted_glass,
 		i.tinted_framed_glass, i.horizontal_tinted_framed_glass, i.vertical_tinted_framed_glass,
 		i.createframed_tinted_framed_glass, i.createframed_horizontal_tinted_framed_glass,
