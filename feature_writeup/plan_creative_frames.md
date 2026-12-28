@@ -1,7 +1,7 @@
 # Creative Frames plan (2026-12-27)
 
 **Type:** plan ([layout.md](todo/layout.md) type b). The mod that merges FramedBlocks and Create copycats. Open decisions:
-[plan_creative_frames_decisions.md](plan_creative_frames_decisions.md) (D10 to D12 open). Block lists (step 2):
+[plan_creative_frames_decisions.md](plan_creative_frames_decisions.md) (D12 open). Block lists (step 2):
 [creative_frames_blocks.csv](creative_frames_blocks.csv) and
 [creative_frames_special_blocks.csv](creative_frames_special_blocks.csv). Older block map (jar facts only):
 [copycat_framed_map.md](investigations_1.4.0/copycat_framed_map.md). Sheets:
@@ -65,6 +65,10 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 | CF43 | "ordering by simplest means the closest to existing vanilla block stapes. step, thin, layer, stairs, fence and wall families are too broad and need to be broken up into smaller item sibling pairs" | Changes CF14: shapes vanilla has come first, then cuts of a block, then slopes, then machines and tools; 53 small sibling groups ([grid](renders/creative_frames/jei_order.png)) | 2026-12-28 | chat |
 | CF44 | "show all double blocks in the jei and group them in the correct family and order" | Replaces the JEI part of CF20: the 35 double items stay in JEI, each after the pieces it is made of. Placing the second piece still works | 2026-12-28 | chat |
 | CF45 | "framed doors trapdoors buttons etc should palette swap the base texture to match the provided behavior item" | The new metal blocks get their texture from `palette_swap.py`, with the real block as palette. Which texture is recolored: D10 ([preview](renders/creative_frames/new_block_recolor.png)) | 2026-12-28 | chat |
+| CF46 | "move all double blocks to the end in their current order"; "the jei order should be block, slab, beam, half pillar (rename half beam), mini cube, step, byte, byte panel, panel, half panel, pane, bars, layer, half layer, board, slice, corner slice; horizontal, then vertical version next to it if present. then stairs then half stairs should be grouped, then post, wall, fence, gate, lattices, then slopes then half slopes, special cubes then storage, rails then rail slopes, buttons, large buttons, item frames, lever, torches, sign, flowerpot, pressure plates, trapdoors, doors, tall doors, ladder, shafts, cogs, pipes, headstock, 112-161 in order (skippin the doubles), then the doubles" | Replaces CF43 and the places in CF44 (112 to 161 are the numbers of that older sheet: Slope Layer to the flat corners). Half Pillar becomes Framed Half Beam. Items not named are yellow in the [grid](renders/creative_frames/jei_order.png) until checked | 2026-12-28 | chat |
+| CF47 | "use the wood frame with the metal behind it recolored for the doors and trapdoors and pressure plates, use option b for the framed buttons" (D10) | Doors, trapdoors, plates: wood frame, recolored metal behind it. Buttons: the frame itself recolored. [Preview](renders/creative_frames/new_block_recolor.png) | 2026-12-28 | chat |
+| CF48 | "add tooltips for the framed blueprint, framed key, and framed reinforcement. these, like the new framed tools, should work on all framed blocks in creative frames" (D11) | As written; the copycat blocks need new code for all three | 2026-12-28 | chat |
+| CF49 | "add a framed iron fence gate" | Framed Fence Gate + an Iron Fence Gate (Gates or Metal Fences, both open by redstone only) -> Framed Iron Fence Gate, redstone only | 2026-12-28 | chat |
 
 ## Earlier rulings this replaces
 
@@ -90,6 +94,11 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
   right-click with the Create wrench still picks the block up. The Framed Wrench's
   left-click modes go to the Create wrench, the Framed Hammer's to the Engineer's Hammer.
 
+- CF47: the wooden, stone, light, heavy and obsidian plates already look like this today, so nothing is recolored there. The Stone Button and Large
+  Stone Button follow the button rule too. Palettes: the trapdoor of each metal for its door and trapdoor (the doors have black hinges).
+- CF46: "horizontal, then vertical" puts Horizontal Pane before Pane and Horizontal Half Layer before Vertical Half Layer.
+- CF48: the Key does nothing on shapes that never change with their neighbors.
+
 ## Jar findings (step 2, 2026-12-27)
 
 Read from the code of FramedBlocks 6.8.6, Copycats+ 2.2.2 and Create 0.5.1.i, the pieces also from a headless run. Nothing was tested in game.
@@ -108,9 +117,11 @@ Read from the code of FramedBlocks 6.8.6, Copycats+ 2.2.2 and Create 0.5.1.i, th
 - **Tall framed doors (Dramatic Doors 3.2.7):** hold a block in each of the 3 parts, open like the normal framed doors (wood by hand, iron by redstone
   only), and use the same model code. Two differences: placed with a block in the other hand, only the lower 2 parts are filled, and
   the FramedBlocks preview misses the top part. The mod ships names and icons for short framed doors but no such blocks.
-- **Framed Gate and short door (Dramatic Doors):** same size, opening and redstone. The gate opens alone and is broken by pistons.
-  The short door opens together with a matching door beside it, lies flat against a wall it is placed on, holds water, is opened by
-  villagers (wood), and can be pushed by pistons, since its method against that does not take effect in the jar.
+- **Framed Gate (not the fence gate):** a door one block high and 3 pixels thick at the edge of its block. It stands on the side nearest to you, turns
+  on a left or right hinge (by its neighbors, else by where you click) and swings by 90 degrees. The wooden one opens by hand or redstone, the iron
+  one by redstone only. It needs no floor, opens alone, holds no water, and is broken by pistons. Villagers do not open it.
+- **Short door (Dramatic Doors):** same size and opening. It opens together with a matching door beside it, lies flat against a wall it is placed
+  on, holds water, is opened by villagers (wood), and can be pushed by pistons, since its method against that does not take effect in the jar.
 - **Flowing water through partial blocks:** no mod in the pack does it. All 427 jars, nested ones included, were searched for code that changes how
   fluids flow; what exists covers water wheels, thin ice, worldgen, own fluids and similar. Vanilla rule: fences and slabs take a full
   source, flowing water stops at them (D12).
@@ -120,16 +131,16 @@ Read from the code of FramedBlocks 6.8.6, Copycats+ 2.2.2 and Create 0.5.1.i, th
 
 [Grid of all items in order](renders/creative_frames/jei_order.png). FramedBlocks, Copycats+, Create's two copycats and the seven headstocks
 show 193 items today. 33 leave: 23 framed items whose shape the copycat block takes over, 7 copycat items whose framed version stays
-(CF27), 3 tools. 26 are new: 23 blocks, the Horizontal Layer item, and the two tall framed doors, counted here because they move over from
-Dramatic Doors. Result: 186 items in 180 list rows. Hidden items keep working until converted.
+(CF27), 3 tools. 27 are new: 24 blocks, the Horizontal Layer item, and the two tall framed doors, counted here because they move over from
+Dramatic Doors. Result: 187 items in 181 list rows. Hidden items keep working until converted.
 
 The three items that stay (read from the code):
 
 | Item | Use today | After the merge |
 |---|---|---|
-| Framed Blueprint | Sneak and right-click a framed block copies its type, inner block, glow, walk-through and reinforcement; right-click places a copy and takes every part from the inventory; sneak and right-click in the air clears it. No fluids inside, does not copy the direction | FramedBlocks shapes only (D11) |
-| Framed Key | Right-click locks the shape of a fence, wall, pane, stairs, vertical stairs or lattice, so new neighbors no longer change it; again unlocks | only the Lattice is left, the others become copycat blocks (D11) |
-| Framed Reinforcement | Right-click uses one up: the block resists explosions like obsidian and does not burn; a pickaxe that can mine obsidian takes it off again | FramedBlocks shapes only (D11) |
+| Framed Blueprint | Sneak and right-click a framed block copies its type, inner block, glow, walk-through and reinforcement; right-click places a copy and takes every part from the inventory; sneak and right-click in the air clears it. No fluids inside, does not copy the direction | all framed blocks (CF48) |
+| Framed Key | Right-click locks the shape of a fence, wall, pane, stairs, vertical stairs or lattice, so new neighbors no longer change it; again unlocks | those shapes, copycat ones too, and bars (CF48) |
+| Framed Reinforcement | Right-click uses one up: the block resists explosions like obsidian and does not burn; a pickaxe that can mine obsidian takes it off again | all framed blocks (CF48) |
 
 ## Order
 
