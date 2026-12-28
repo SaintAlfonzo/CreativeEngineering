@@ -160,6 +160,7 @@ Kimchi and Pickled Pickles are not made in the Keg in this pack.
 | Haste potions of Rustic Delight and Miner's Delight | the pack's one Potion of Haste |
 | Rare Ice | plain ice (items frozen inside placed blocks are lost) |
 | Smoked, rubber, spirit and rose wood; Biomes O' Plenty traders, tracks and doors; smoked racks and basket | the oak version ([Every Compat list](../../../development/creativeCommon/src/main/resources/creativecommon/block_cuts.csv), [other mods' list](../../../development/creativeCommon/src/main/resources/creativecommon/mod_block_cuts.csv)) |
+| Canned Stuffed Bell Peppers | Canned Bell Pepper Medley |
 
 ### Gone or hidden
 
@@ -194,6 +195,9 @@ The build picked these where no ruling did. Exact numbers are in the step result
 | Banana Bread is baked in the oven only | also craftable |
 | Mason jars of different kinds can share a block (up to 4); a plain click with a jar adds it | one kind per block |
 | Green apple pie and dragon egg cake are not made (no green apple, no art) | add them later |
+| New cans: Red Mushroom Cheese and Warped Cheese look like the Flaxen Cheese can, Cherry and Blueberry Pie Filling like the pumpkin pie can; Hops Salad follows the salad rule | your own labels |
+| Scones, Croissant and the Hearth and Harvest Waffle have no can | a can for each |
+| Escargot, Slabdish and Coconut Curry count as "other" meals (no meal type in your sheet) | a type for each |
 
 ### Farming and animals
 
@@ -246,6 +250,7 @@ The build picked these where no ruling did. Exact numbers are in the step result
 | A toolbox, valve handle, seat or sail costs 1 dye (a sail still passes its own color on for free); Botany Pots can be dyed; anyone may dye a Sharestone | free as before; owner only |
 | Lunchbox "Next:" line replaces the "between X and Y" range for random order | show the range |
 | Frost Immunity also stops brain freeze | keep brain freeze |
+| The JEI list is filled in one pass. Botania, SecurityCraft, Lightman's Currency, AE2, Create Deco and similar mods stay whole; doors and sheet metal follow all metals; the other guesses are G10 to G18 of [the JEI plan](../../plan_jei_order.md) | your order, after question 12 |
 
 ## 6. Open questions
 
@@ -262,6 +267,7 @@ The build picked these where no ruling did. Exact numbers are in the step result
 | 9 | Before release: may the window icon art be used? | The icon is built from Supplementaries, Create and Farmer's Delight art; the licenses are not checked | [icon](../../renders/game_icon_2026-12-28/icon_final.png) |
 | 10 | Before release: keep the stem fruit art taken from Fancy Crops? | Fancy Crops has no license file | [art sources](../../texture_sources/sources.csv) |
 | 11 | When do you review the loading tips of the other mods? | Only Creative Compat and Creative Delight tips are in | [tip list](../../investigations_1.4.0/loading_tips_review.md) |
+| 12 | Is the JEI order right? | Scroll the whole list once after a restart. Sections that hold mostly whole mods: engineering, building sets, decor, food | [section plan](../../plan_jei_order.md); pictures follow with the client tests |
 
 Also waiting, no answer needed now: the 26 foods without an effect (section 2) get one in a later pass; the Harvestable tooltip
 review is marked for 1.4.0.
