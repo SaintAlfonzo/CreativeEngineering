@@ -18,13 +18,17 @@
 		"FramedLeftClickToolsMixin",
 		"FramedSplitLineMixin",
 		"InnerPrismShapeMixin",
+		"LayerPlacementMixin",
 		"MultiCopycatRulesMixin",
-		"TemplateOldFramesMixin"
+		"TallDoorFillMixin",
+		"TemplateOldFramesMixin",
+		"VillagerDoorMixin"
 	],
 	"client": [
 		"client.CopycatGlowMixin",
 		"client.OverlayItemToolsMixin",
-		"client.OverlayToolsMixin"
+		"client.OverlayToolsMixin",
+		"client.TallDoorPreviewMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

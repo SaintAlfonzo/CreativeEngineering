@@ -7,6 +7,7 @@ import com.SaintAlfonzo.creativeframes.convert.FrameStacks;
 import com.SaintAlfonzo.creativeframes.convert.GameEnv;
 import com.SaintAlfonzo.creativeframes.stack.Stacking;
 import com.SaintAlfonzo.creativeframes.table.FrameTable;
+import com.SaintAlfonzo.creativeframes.tools.DoorBlueprint;
 import com.SaintAlfonzo.creativeframes.tools.ToolClicks;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
@@ -39,8 +40,10 @@ public final class CreativeFrames {
 
 	private void commonSetup(FMLCommonSetupEvent event) {
 		event.enqueueWork(() -> {
+			FrameRegistry.addGateToCopycats();
 			ToolClicks.register();
 			Stacking.register();
+			DoorBlueprint.register();
 		});
 		event.enqueueWork(() -> ItemMerges.addRules(FrameStacks.rules(FrameTable.get().converts(),
 				id -> ForgeRegistries.ITEMS.containsKey(new ResourceLocation(id)), GameEnv.INSTANCE,

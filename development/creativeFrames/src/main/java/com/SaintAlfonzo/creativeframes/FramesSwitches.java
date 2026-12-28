@@ -42,6 +42,10 @@ public final class FramesSwitches {
 		put("FramedCamoClickMixin", "A click with a copycat block on an empty framed block places it.", "framedblocks", "copycats", "create");
 		put("InnerPrismShapeMixin", "The box of the framed inner prism has its notch where the block shows it.", "framedblocks");
 		put("BlueprintCountMixin", "The Framed Blueprint takes the right number of inner blocks when two parts hold the same one.", "framedblocks");
+		put("LayerPlacementMixin", "The Layer goes on floors and ceilings, the Horizontal Layer on walls.", "copycats", "create");
+		put("VillagerDoorMixin", "Villagers open and close the Short Framed Door.");
+		put("TallDoorFillMixin", "A block in the other hand fills all three parts of a tall framed door.", "framedblocks", "dramaticdoors");
+		put("TallDoorPreviewMixin", "The placement preview of a tall framed door shows its top part.", "framedblocks", "dramaticdoors");
 		put("CopycatGlowMixin", "Copycat blocks made to glow light up at once.", "copycats", "create");
 		put("OverlayToolsMixin", "Hints at the crosshair show for the new tools.", "framedblocks");
 		put("OverlayItemToolsMixin", "The rest of these hints.", "framedblocks");

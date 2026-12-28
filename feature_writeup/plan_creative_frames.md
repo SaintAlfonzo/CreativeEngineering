@@ -122,6 +122,14 @@ The main ones were listed to the owner on 2026-12-28; the owner answered with th
 - 3d: a second piece is refused with a message when the inner block of the placed one cannot move into a framed block without loss (it has
   no own item, or framed blocks do not take it). A block in the other hand is not applied to the new piece.
 - 3d: FramedBlocks draws the notch of a sideways inner prism on one side and has it in the click box on the other; the box is corrected.
+- 3e: a late closing iron door or trapdoor follows the signal at the moment its delay ends, so it never stays shut while powered. A tooth one closes
+  by itself only when open and unpowered.
+- 3e: a click with any Supplementaries key locks an unlocked netherite door or trapdoor to that key; sneak-click with the matching key unlocks it. An
+  unlocked one opens by hand, also without Supplementaries.
+- 3e: two metal doors side by side open together through Quark, as all doors do. Villagers open and close the Short Framed Door, not the iron one.
+- 3e: the Layer and the Horizontal Layer make the same block, so each adds to any layer; a broken one drops the Layer. The Layer goes on floors and
+  ceilings, the Horizontal Layer on walls.
+- 3e: a Blueprint copy of a door costs the inner blocks of every part and never copies the lock.
 
 ## Jar findings (step 2, 2026-12-27)
 
@@ -180,7 +188,7 @@ one before. They finish before steps 7 (JEI order), 9 (runs) and 10 (hand-over) 
 | 3b | Extra data on copycat blocks; conversion of placed blocks, stacks, contraptions, schematics | agent | done 2026-12-28, switched off until 3f (`Conversion.READY`) | headless only | none |
 | 3c | Tools: Create wrench, Engineer's Hammer, Engineer's Screwdriver, Key, Reinforcement, Blueprint | agent | done 2026-12-28 | headless only | 3b |
 | 3d | Stacking: 38 double blocks by placement | agent | done 2026-12-28 | headless only | 3b |
-| 3e | New blocks: 24, the Horizontal Layer item, the tall door fixes | agent | no | not run | 3b |
+| 3e | New blocks: 24, the Horizontal Layer item, the tall door fixes | agent | done 2026-12-28, models follow in 4b | headless only | 3b |
 | 3f | Placement outline, Schematicannon, slope collision, rails on slopes | agent | no | not run | 3d, 3e |
 | 4a | Framing Saw change, recipes | agent | no | not run | 3e |
 | 4b | Textures, models, item icons | agent | no | not run | 3e |

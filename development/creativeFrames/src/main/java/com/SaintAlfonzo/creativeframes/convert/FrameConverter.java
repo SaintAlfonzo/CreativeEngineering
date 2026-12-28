@@ -198,7 +198,7 @@ public final class FrameConverter {
 	/** The short framed doors keep FramedBlocks' own data: only the block changes. */
 	private static Result shortDoor(String target, Map<String, String> old, CompoundTag data) {
 		CompoundTag out = data.copy();
-		out.putString("id", "creativeframes:framed_door");
+		out.putString("id", "creativeframes:framed_tile");
 		Map<String, String> state = same(old, "facing", "hinge", "open", "powered", "glowing", "solid");
 		state.put("waterlogged", "false");
 		return new Result(target, state, out, null);

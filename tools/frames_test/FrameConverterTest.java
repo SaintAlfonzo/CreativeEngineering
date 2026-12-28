@@ -203,7 +203,7 @@ public class FrameConverterTest {
 			check(c[0] + " " + c[1] + " part", true, r.state().containsValue(c[2]) || "true".equals(r.state().get(c[2])));
 		}
 		gives("gate", go("framedblocks:framed_gate_door", "facing=north,hinge=left,open=true,powered=false", two), "creativeframes:short_framed_door",
-				two.substring(0, two.length() - 1) + ",id:\"creativeframes:framed_door\"}");
+				two.substring(0, two.length() - 1) + ",id:\"creativeframes:framed_tile\"}");
 		check("water stays", "true", go("framedblocks:framed_slab", "top=true,waterlogged=true", "{}").state().get("waterlogged"));
 
 		gives("iron door", go("copycats:copycat_iron_door", "half=lower,facing=north,ct=true", "{" + at + "Material:" + LOG + "," + stack
