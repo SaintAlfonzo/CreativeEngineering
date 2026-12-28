@@ -60,9 +60,10 @@ import net.minecraftforge.common.util.FakePlayerFactory;
  * simulating, so doors ask the block (no event) and everythingcopper's own static helpers instead.
  *
  * <p>Output: {@code strip/scrape/wax_off/honeycomb: [{from, to, age?, bark?}]}, {@code color_sets: {key: {colors:
- * {dye: id}, base: id?}}}, {@code dye_blocked: [id]} (block entity or {@code #creativeengineering:no_world_dye}, see
+ * {dye: id}, base: id?}}}, {@code dye_blocked: [id]} (block entity or {@code #creativecompat:no_world_dye}, see
  * SupplementariesDyeBlocksMixin), {@code soap: [{from, to, how}]}, {@code soap_washable: [id]} (blocks with their own
  * soap behavior), {@code config: {...}} (live Supplementaries / Immersive Weathering switches),
+ * {@code dyeing: {dye, soap, tools}} (what Creative Compat makes of the clicks, which replaces the color part above),
  * {@code creativeoxidation: {...}} (staged copper items and their state changes, when Creative Oxidation is loaded).
  */
 final class WorldJeiToolPairs {
@@ -160,6 +161,7 @@ final class WorldJeiToolPairs {
 		supplementaries(out, config);
 		immersiveWeathering(config);
 		creativeOxidation(out);
+		dyeing(out);
 		return out;
 	}
 
@@ -174,6 +176,19 @@ final class WorldJeiToolPairs {
 		if (dump == null) return;
 		if (invokeQuiet(dump) instanceof JsonElement section) out.add("creativeoxidation", section);
 		else LOGGER.warn("[dumpworldjei] Creative Oxidation's OxidationJeiData.dump() failed, no creativeoxidation rows");
+	}
+
+	// Creative Compat (what dye, soap, shears and a hoe make of a placed block) -----------------------------------
+
+	/**
+	 * {@code dyeing}: Creative Compat's own answers (DyeingJeiData#dump, by reflection). They take the place of
+	 * {@code color_sets}, {@code dye_blocked} and the {@code color} pairs of {@code soap}, which are Supplementaries'.
+	 */
+	private static void dyeing(JsonObject out) {
+		Method dump = method(classOrNull("com.SaintAlfonzo.creativecompat.dyeing.DyeingJeiData"), "dump");
+		if (dump == null) return;
+		if (invokeQuiet(dump) instanceof JsonElement section) out.add("dyeing", section);
+		else LOGGER.warn("[dumpworldjei] Creative Compat's DyeingJeiData.dump() failed, no rows from its dyeing");
 	}
 
 	// Supplementaries dye / soap -------------------------------------------------------------------------------

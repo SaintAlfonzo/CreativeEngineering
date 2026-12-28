@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativecompat.compat;
 
+import com.SaintAlfonzo.creativecompat.dyeing.BlockOwners;
 import com.SaintAlfonzo.creativecompat.mixin.SoapColorInvoker;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -166,6 +167,8 @@ public final class SoapyAir {
 			return level.setBlock(pos, Block.updateFromNeighbourShapes(
 					ForgeRegistries.BLOCKS.getValue(glass).withPropertiesOf(state), level, pos), 3);
 		}
+		// nobody is there to ask: somebody's shop or waystone keeps its color
+		if (BlockOwners.owned(level, pos, state)) return false;
 		return SoapColorInvoker.creativecompat$changeColor(level, pos, state);
 	}
 

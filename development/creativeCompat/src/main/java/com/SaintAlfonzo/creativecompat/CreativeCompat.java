@@ -200,6 +200,10 @@ public class CreativeCompat {
 				&& (ModList.get().isLoaded("bedspreads") || ModList.get().isLoaded("customizableelytra"))) {
 			modEventBus.addListener(com.SaintAlfonzo.creativecompat.banners.BannerPatternPack::add);
 		}
+		// Dye and soap on placed blocks, the clicks Supplementaries has no hook for (dyeing/DyeClicks, dyeing.md 3)
+		if (ModList.get().isLoaded("supplementaries")) {
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.dyeing.DyeClicks.class);
+		}
 		// Vine shearing ([vine_shearing]): shears stop modded vines and growing-plant tips growing.
 		MinecraftForge.EVENT_BUS.register(VineShearing.class);
 		// Quark monster boxes as vaults ([monster_box]): sneak-only breaking; the tick is mixin.MonsterBoxBlockEntityMixin.

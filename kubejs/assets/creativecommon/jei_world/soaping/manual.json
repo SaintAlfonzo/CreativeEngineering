@@ -1,5 +1,5 @@
 {
- "_note": "Hand-written: Supplementaries 2.4.20 IWashable blocks (GlobeBlock, BambooSpikesBlock, BlackboardBlock, ITextHolderProvider, sign capability) and SoapItem.interactWithPet. Generated rows: tools/jei_world/tab_tools.py.",
+ "_note": "Hand-written: Supplementaries 2.4.20 IWashable blocks (GlobeBlock, BambooSpikesBlock, BlackboardBlock, ITextHolderProvider, sign capability); Creative Compat soap on mobs and on colors kept in a block entity (dyeing/DyeClicks, SoapAdapters). Generated rows: tools/jei_world/tab_tools.py.",
  "rows": [
   {
    "requires": [
@@ -202,8 +202,747 @@
     }
    ],
    "notes": [
-    "Your own wolf: collar back to red.",
-    "Other pets just get a bath."
+    "Your own pet: collar back to red.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "entity": "minecraft:cat",
+     "label": "Tamed by you"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "entity": "minecraft:cat",
+     "label": "Red collar"
+    }
+   ],
+   "notes": [
+    "Your own pet: collar back to red.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "quark",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "entity": "quark:shiba",
+     "label": "Tamed by you"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "entity": "quark:shiba",
+     "label": "Red collar"
+    }
+   ],
+   "notes": [
+    "Your own pet: collar back to red.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "cookingforblockheads",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "cookingforblockheads:cooking_table",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "cookingforblockheads:cooking_table",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: takes the color off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "cookingforblockheads",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "cookingforblockheads:counter",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "cookingforblockheads:counter",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: takes the color off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "cookingforblockheads",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "cookingforblockheads:corner",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "cookingforblockheads:corner",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: takes the color off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "cookingforblockheads",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "cookingforblockheads:fridge",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "cookingforblockheads:fridge",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: takes the color off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "cookingforblockheads",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "cookingforblockheads:sink",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "cookingforblockheads:sink",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: takes the color off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "cookingforblockheads",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "cookingforblockheads:cabinet",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "cookingforblockheads:cabinet",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: takes the color off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "cookingforblockheads",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "cookingforblockheads:hanging_corner",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "cookingforblockheads:hanging_corner",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: takes the color off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "create",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "item": "create:belt_connector",
+     "label": "Dyed belt"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "item": "create:belt_connector",
+     "label": "Undyed belt"
+    }
+   ],
+   "notes": [
+    "Right-click a dyed belt: the whole belt loses its color.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "create",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "create:white_nixie_tube",
+      "create:magenta_nixie_tube",
+      "create:light_blue_nixie_tube",
+      "create:yellow_nixie_tube",
+      "create:lime_nixie_tube",
+      "create:pink_nixie_tube",
+      "create:gray_nixie_tube",
+      "create:light_gray_nixie_tube",
+      "create:cyan_nixie_tube",
+      "create:purple_nixie_tube",
+      "create:blue_nixie_tube",
+      "create:brown_nixie_tube",
+      "create:green_nixie_tube",
+      "create:red_nixie_tube",
+      "create:black_nixie_tube"
+     ],
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "create:nixie_tube"
+    }
+   ],
+   "notes": [
+    "Right-click: the whole row goes back to orange.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "create",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "create:display_board",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "create:display_board",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: every line loses its color.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "pneumaticcraft",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "pneumaticcraft:pneumatic_door",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "pneumaticcraft:pneumatic_door",
+     "label": "White"
+    }
+   ],
+   "notes": [
+    "Right-click: back to white.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "pneumaticcraft",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "pneumaticcraft:aphorism_tile",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "pneumaticcraft:aphorism_tile",
+     "label": "Blue on white"
+    }
+   ],
+   "notes": [
+    "Right-click: border back to blue, tile back to white.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "framedblocks",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "framedblocks:framed_target",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "framedblocks:framed_target",
+     "label": "Red rings"
+    }
+   ],
+   "notes": [
+    "Right-click: rings back to red.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "computercraft",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "computercraft:turtle_normal",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "computercraft:turtle_normal",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: takes the color off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "computercraft",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "computercraft:turtle_advanced",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "computercraft:turtle_advanced",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: takes the color off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "railways",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "railways:big_buffer",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "railways:big_buffer",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: takes the color off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "railways",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "railways:buffer",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "railways:buffer",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: takes the color off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "railways",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "railways:copycat_headstock",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "railways:copycat_headstock",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: takes the color off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "railways",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "railways:headstock",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "railways:headstock",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: takes the color off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "railways",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "railways:small_buffer",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "railways:small_buffer",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: takes the color off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "railways",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "railways:smokestack_caboosestyle",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "railways:smokestack_caboosestyle",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: takes the color off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "railways",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "railways:smokestack_coalburner",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "railways:smokestack_coalburner",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: takes the color off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "railways",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "railways:smokestack_diesel",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "railways:smokestack_diesel",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: takes the color off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "railways",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "railways:smokestack_long",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "railways:smokestack_long",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: takes the color off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "railways",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "railways:smokestack_oilburner",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "railways:smokestack_oilburner",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: takes the color off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "railways",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "railways:smokestack_streamlined",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "railways:smokestack_streamlined",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: takes the color off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "railways",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "railways:smokestack_woodburner",
+     "label": "Dyed"
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "railways:smokestack_woodburner",
+     "label": "Undyed"
+    }
+   ],
+   "notes": [
+    "Right-click: takes the color off.",
+    "Uses one soap."
    ]
   }
  ]

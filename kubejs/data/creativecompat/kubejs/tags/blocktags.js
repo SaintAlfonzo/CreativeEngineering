@@ -34,13 +34,26 @@ ServerEvents.tags('block', e => {
 		i.biomass_pellet_block, i.dried_kelp_block, i.kelp_block, i.ochre_kelp_block, i.polar_kelp_block, i.thorny_kelp_block,
 		i.tongue_kelp_block])
 
-	// In-world dyeing (Supplementaries [tweaks.dye_blocks], SupplementariesDyeBlocksMixin). Blocks with a block entity
-	// never dye in world (sacks lost their contents, canvas signs their text); no_world_dye is for plain blocks the
-	// dyeing audit takes out too (TODO blocks/dyeing #1). Botania's colored plants and petal blocks are Moonlight color
-	// sets, so dye turned one placed flower into another color (dyeing #8, DY-12); floating flowers have a block entity.
-	// Soap leaves these alone too (SupplementariesSoapUndyedMixin; it turned them white, dyeing #9, DF17).
-	t.addMatching(e, b.t_no_world_dye, ['botania:*_mystical_flower', 'botania:*_double_flower', 'botania:*_shiny_flower',
-		'botania:*_mushroom', 'botania:*_buried_petals', 'botania:*_petal_block'])
+	// Dye and soap on placed blocks (Creative Compat's dyeing package, dyeing.md 3).
+	// Neither changes Botania's flowers, mushrooms and petal blocks: Moonlight sees color sets, so one flower turned
+	// into another. Colored water takes no dye; soap still gives the plain water cauldron.
+	const botaniaColors = ['botania:*_mystical_flower', 'botania:*_double_flower', 'botania:*_shiny_flower',
+		'botania:*_floating_flower', 'botania:*_mushroom', 'botania:*_buried_petals', 'botania:*_petal_block']
+	t.addMatching(e, b.t_no_world_dye, botaniaColors.concat(['colored_water:*', b.water_cauldron,
+		// dye on a canvas sign colors its text
+		'farmersdelight:*canvas_sign', 'farmersdelight:*canvas_wall_sign']))
+	t.addMatching(e, b.t_no_soap_wash, botaniaColors)
+	// Blocks with a block entity change only when they are listed here: how each is removed, saved and loaded was read,
+	// and its contents stay (dyeing/BlockSwap). Not listed: vibrant vaults and shipping containers (multiblocks that
+	// spill), beds, bedrolls and hammocks.
+	t.addMatching(e, b.t_world_dye_keeps_data, ['minecraft:*shulker_box', 'minecraft:*_banner', 'minecraft:*campfire',
+		'supplementaries:ceiling_banner_*', 'supplementaries:flag_*', 'supplementaries:sack', 'supplementaries:present',
+		'supplementaries:present_*', 'supplementaries:trapped_present', 'supplementaries:trapped_present_*', 'suppsquared:sack_*',
+		'waystones:*sharestone', 'well:*well', 'twigs:*silt_pot', 'botanypots:*botany_pot', 'tintedcampfires:*_campfire',
+		'projectred_illumination:*_illumar_lamp', 'domesticationinnovation:pet_bed_*', 'creativecompat:large_pet_bed_*',
+		'createframed:*_stained_framed_glass_door', 'create:framed_glass_door', 'create:*_toolbox', 'create:*_valve_handle',
+		'create:placard', 'createdeco:*_placard', 'farmersdelight:*canvas_sign', 'farmersdelight:*canvas_wall_sign',
+		'lightmanscurrency:vending_machine*', 'lightmanscurrency:freezer*', 'lightmanscurrency:card_display*'])
 
 	// Immersive Portals mirrors (plan_portal_changes.md 4, IPMirrorGlassMixin): IP takes only GlassBlock, stained glass
 	// and IronBarsBlock panes, so these glass blocks and panes are added. Frosty glass: sneak + flint and steel (plain use

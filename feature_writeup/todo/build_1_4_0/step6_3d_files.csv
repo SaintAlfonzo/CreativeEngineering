@@ -1,0 +1,42 @@
+feature,change,path
+All parts,added,feature_writeup/todo/build_1_4_0/step6_3d_files.csv
+All parts,added,feature_writeup/todo/build_1_4_0/step6_3d_results.md
+Disables and allow-list,changed,kubejs/data/creativecompat/kubejs/tags/blocktags.js
+Dye and soap with contents,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/BlockOwners.java
+Dye and soap with contents,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/BlockParts.java
+Dye and soap with contents,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/BlockSwap.java
+Dye and soap with contents,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/ColorFamilies.java
+Dye and soap with contents,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/DyeingJeiData.java
+Dye and soap with contents,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/SwapExtras.java
+Dye and soap with contents,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/WorldDye.java
+Dye and soap with contents,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BlockStateSwapMixin.java
+Dye and soap with contents,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LcTraderItemAccessor.java
+Dye and soap with contents,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesSoapBehaviorMixin.java
+Dye and soap with contents,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java
+Dye and soap with contents,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java
+Dye and soap with contents,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SoapyAir.java
+Dye and soap with contents,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesDyeBlocksMixin.java
+Dye and soap with contents,changed,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesSoapUndyedMixin.java
+Dye and soap with contents,changed,development/creativeCompat/src/main/resources/creativecompat.mixins.json
+"Glow ink, tools, pets",added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/DyeClicks.java
+JEI rows,changed,development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump/WorldJeiToolPairs.java
+JEI rows,changed,kubejs/assets/creativecommon/jei_world/dyeing/manual.json
+JEI rows,changed,kubejs/assets/creativecommon/jei_world/soaping/manual.json
+JEI rows,changed,tools/jei_world/tab_tools.py
+Soap adapters,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/SoapAdapters.java
+Soap adapters,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CcTurtleNoWaterWashMixin.java
+Soap adapters,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CreateBeltNoWaterWashMixin.java
+Soap adapters,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/RailsBufferColorAccessor.java
+Soap adapters,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/RailsHeadstockColorAccessor.java
+Tests,added,tools/dyeing_test/ModRuntime.java
+Tests,added,tools/dyeing_test/dyeing/Clicks.java
+Tests,added,tools/dyeing_test/dyeing/DyeingTest.java
+Tests,added,tools/dyeing_test/dyeing/Game.java
+Tests,added,tools/dyeing_test/dyeing/Mods.java
+Tests,added,tools/dyeing_test/stub/Bindings.java
+Tests,added,tools/dyeing_test/stub/NetworkHandler.java
+Tests,added,tools/test_dyeing.sh
+Tests,changed,tools/check_all.py
+Unclean blocks,added,development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/UncleanBlocks.java
+Unclean blocks,added,tools/gen_unclean_blocks.py
+Unclean blocks,generated,development/creativeCompat/src/main/resources/data/creativecompat/dyeing/unclean_blocks.csv

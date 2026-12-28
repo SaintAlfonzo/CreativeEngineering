@@ -1,5 +1,5 @@
 {
- "_note": "Hand-written: Create SailBlock.applyDye, SeatBlock.use, ValveHandleBlock.clicked (0.5.1i). Generated rows: tools/jei_world/tab_tools.py.",
+ "_note": "Hand-written: Create SailBlock.applyDye, SeatBlock.use (0.5.1i), valve handles and glow ink (Creative Compat dyeing/WorldDye, DyeClicks). Generated rows: tools/jei_world/tab_tools.py.",
  "rows": [
   {
    "requires": [
@@ -1308,7 +1308,8 @@
     }
    ],
    "notes": [
-    "Right-click a placed valve handle."
+    "Right-click a placed valve handle.",
+    "Uses one dye."
    ]
   },
   {
@@ -1347,7 +1348,8 @@
     }
    ],
    "notes": [
-    "Right-click a placed valve handle."
+    "Right-click a placed valve handle.",
+    "Uses one dye."
    ]
   },
   {
@@ -1386,7 +1388,8 @@
     }
    ],
    "notes": [
-    "Right-click a placed valve handle."
+    "Right-click a placed valve handle.",
+    "Uses one dye."
    ]
   },
   {
@@ -1425,7 +1428,8 @@
     }
    ],
    "notes": [
-    "Right-click a placed valve handle."
+    "Right-click a placed valve handle.",
+    "Uses one dye."
    ]
   },
   {
@@ -1464,7 +1468,8 @@
     }
    ],
    "notes": [
-    "Right-click a placed valve handle."
+    "Right-click a placed valve handle.",
+    "Uses one dye."
    ]
   },
   {
@@ -1503,7 +1508,8 @@
     }
    ],
    "notes": [
-    "Right-click a placed valve handle."
+    "Right-click a placed valve handle.",
+    "Uses one dye."
    ]
   },
   {
@@ -1542,7 +1548,8 @@
     }
    ],
    "notes": [
-    "Right-click a placed valve handle."
+    "Right-click a placed valve handle.",
+    "Uses one dye."
    ]
   },
   {
@@ -1581,7 +1588,8 @@
     }
    ],
    "notes": [
-    "Right-click a placed valve handle."
+    "Right-click a placed valve handle.",
+    "Uses one dye."
    ]
   },
   {
@@ -1620,7 +1628,8 @@
     }
    ],
    "notes": [
-    "Right-click a placed valve handle."
+    "Right-click a placed valve handle.",
+    "Uses one dye."
    ]
   },
   {
@@ -1659,7 +1668,8 @@
     }
    ],
    "notes": [
-    "Right-click a placed valve handle."
+    "Right-click a placed valve handle.",
+    "Uses one dye."
    ]
   },
   {
@@ -1698,7 +1708,8 @@
     }
    ],
    "notes": [
-    "Right-click a placed valve handle."
+    "Right-click a placed valve handle.",
+    "Uses one dye."
    ]
   },
   {
@@ -1737,7 +1748,8 @@
     }
    ],
    "notes": [
-    "Right-click a placed valve handle."
+    "Right-click a placed valve handle.",
+    "Uses one dye."
    ]
   },
   {
@@ -1776,7 +1788,8 @@
     }
    ],
    "notes": [
-    "Right-click a placed valve handle."
+    "Right-click a placed valve handle.",
+    "Uses one dye."
    ]
   },
   {
@@ -1815,7 +1828,8 @@
     }
    ],
    "notes": [
-    "Right-click a placed valve handle."
+    "Right-click a placed valve handle.",
+    "Uses one dye."
    ]
   },
   {
@@ -1854,7 +1868,8 @@
     }
    ],
    "notes": [
-    "Right-click a placed valve handle."
+    "Right-click a placed valve handle.",
+    "Uses one dye."
    ]
   },
   {
@@ -1893,7 +1908,124 @@
     }
    ],
    "notes": [
-    "Right-click a placed valve handle."
+    "Right-click a placed valve handle.",
+    "Uses one dye."
+   ]
+  },
+  {
+   "requires": [
+    "glow_ink_plus",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "minecraft:white_wool",
+      "minecraft:orange_wool",
+      "minecraft:magenta_wool",
+      "minecraft:light_blue_wool",
+      "minecraft:yellow_wool",
+      "minecraft:lime_wool",
+      "minecraft:pink_wool",
+      "minecraft:gray_wool",
+      "minecraft:light_gray_wool",
+      "minecraft:cyan_wool",
+      "minecraft:purple_wool",
+      "minecraft:blue_wool",
+      "minecraft:brown_wool",
+      "minecraft:green_wool",
+      "minecraft:red_wool",
+      "minecraft:black_wool"
+     ]
+    }
+   ],
+   "action": {
+    "item": "minecraft:glow_ink_sac"
+   },
+   "outputs": [
+    {
+     "blocks": [
+      "glow_ink_plus:glow_white_wool",
+      "glow_ink_plus:glow_orange_wool",
+      "glow_ink_plus:glow_magenta_wool",
+      "glow_ink_plus:glow_light_blue_wool",
+      "glow_ink_plus:glow_yellow_wool",
+      "glow_ink_plus:glow_lime_wool",
+      "glow_ink_plus:glow_pink_wool",
+      "glow_ink_plus:glow_gray_wool",
+      "glow_ink_plus:glow_light_gray_wool",
+      "glow_ink_plus:glow_cyan_wool",
+      "glow_ink_plus:glow_purple_wool",
+      "glow_ink_plus:glow_blue_wool",
+      "glow_ink_plus:glow_brown_wool",
+      "glow_ink_plus:glow_green_wool",
+      "glow_ink_plus:glow_red_wool",
+      "glow_ink_plus:glow_black_wool"
+     ]
+    }
+   ],
+   "linked": true,
+   "notes": [
+    "Right-click the placed block: it glows in its color.",
+    "Uses one glow ink sac."
+   ]
+  },
+  {
+   "requires": [
+    "glow_ink_plus",
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "minecraft:white_carpet",
+      "minecraft:orange_carpet",
+      "minecraft:magenta_carpet",
+      "minecraft:light_blue_carpet",
+      "minecraft:yellow_carpet",
+      "minecraft:lime_carpet",
+      "minecraft:pink_carpet",
+      "minecraft:gray_carpet",
+      "minecraft:light_gray_carpet",
+      "minecraft:cyan_carpet",
+      "minecraft:purple_carpet",
+      "minecraft:blue_carpet",
+      "minecraft:brown_carpet",
+      "minecraft:green_carpet",
+      "minecraft:red_carpet",
+      "minecraft:black_carpet"
+     ]
+    }
+   ],
+   "action": {
+    "item": "minecraft:glow_ink_sac"
+   },
+   "outputs": [
+    {
+     "blocks": [
+      "glow_ink_plus:glow_white_carpet",
+      "glow_ink_plus:glow_orange_carpet",
+      "glow_ink_plus:glow_magenta_carpet",
+      "glow_ink_plus:glow_light_blue_carpet",
+      "glow_ink_plus:glow_yellow_carpet",
+      "glow_ink_plus:glow_lime_carpet",
+      "glow_ink_plus:glow_pink_carpet",
+      "glow_ink_plus:glow_gray_carpet",
+      "glow_ink_plus:glow_light_gray_carpet",
+      "glow_ink_plus:glow_cyan_carpet",
+      "glow_ink_plus:glow_purple_carpet",
+      "glow_ink_plus:glow_blue_carpet",
+      "glow_ink_plus:glow_brown_carpet",
+      "glow_ink_plus:glow_green_carpet",
+      "glow_ink_plus:glow_red_carpet",
+      "glow_ink_plus:glow_black_carpet"
+     ]
+    }
+   ],
+   "linked": true,
+   "notes": [
+    "Right-click the placed block: it glows in its color.",
+    "Uses one glow ink sac."
    ]
   }
  ]

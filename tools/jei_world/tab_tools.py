@@ -9,11 +9,12 @@ Mod behavior this follows, read from the jars:
   axe_stripping). An axe on unaffected or exposed iron only scrapes when the rust level is weathered or rusted (the
   click is eaten otherwise); steel wool scrapes any rust stage, takes wax off its waxed blocks and scrapes one stage off
   the copper in #immersive_weathering:copper. Both need axe_rusting.
-- Supplementaries: dye on a block of a Moonlight color set swaps it for that color and uses one dye ([tweaks]
-  dye_blocks); Creative Common's SupplementariesDyeBlocksMixin stops it on blocks with a block entity and
-  #creativecompat:no_world_dye. Soap (SoapWashableHelper) first uses a block's own wash, then turns a colored
-  block back to its plain one (not beds, not [functional.soap] clean_blacklist), then a sticky piston into a piston,
-  then strips wax and all oxidation at once. Each wash uses one soap.
+- Creative Compat's dyeing package answers Supplementaries' dye click ([tweaks] dye_blocks) and the color step of its
+  soap (dyeing.md 3): tool_pairs.json `dyeing` holds the pairs it gives. A dump from before that has only
+  Supplementaries' own (`color_sets`, `dye_blocked`, `soap`), used then. Soap (SoapWashableHelper) first uses a block's
+  own wash, then takes the dye off, then cleans moss, rust, dirt and sand (unclean_blocks.csv of Creative Compat), then a
+  sticky piston into a piston, then strips wax and all oxidation at once. Each wash uses one soap. Shears and a hoe
+  clean some of the same blocks (in the stripping tab).
 - Creative Oxidation (tool_pairs.json `creativeoxidation`, the member's own rules): its target Create copper blocks
   keep their id and carry the stage and wax as item NBT, so its rows are item stacks with NBT, one linked row per state
   change cycling every target item. Honeycomb waxes; an axe (anything that can scrape) or steel wool takes the wax off
@@ -22,6 +23,7 @@ Mod behavior this follows, read from the jars:
 - Create sails, seats and valve handles dye through their own code (manual rows), so their color sets are left out of
   the generated dye rows.
 """
+import csv
 import re
 from collections import OrderedDict
 
@@ -33,6 +35,9 @@ SOAP = item('supplementaries:soap')
 STEEL_WOOL = item('immersive_weathering:steel_wool')
 COLORS = ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan',
 		  'purple', 'blue', 'brown', 'green', 'red', 'black']
+UNCLEAN = ROOT / 'development/creativeCompat/src/main/resources/data/creativecompat/dyeing/unclean_blocks.csv'
+SHEARS = tag('forge:shears')
+HOE = tag('forge:tools/hoes')
 # Create dyes these itself (manual.json); Moonlight may also list them as color sets.
 CREATE_SELF_DYED = re.compile(r'^create:([a-z_]+_)?(sail|seat|valve_handle)$|^create:sail_frame$')
 
@@ -147,6 +152,15 @@ def _oxidation(dump, soap_on):
 
 def _dyeing(dump):
 	rows = []
+	if 'dyeing' in dump:
+		by_target = OrderedDict()
+		for p in dump['dyeing'].get('dye', []):
+			if not CREATE_SELF_DYED.match(p['to']):
+				by_target.setdefault((p['to'], p['color']), []).append(p['from'])
+		for (target, color), sources in sorted(by_target.items(), key=lambda e: (e[0][0].replace(e[0][1], ''), COLORS.index(e[0][1]))):
+			rows.append(row([blocks(sources, label='Any other color')], [block(target)], action=tag(f'forge:dyes/{color}'),
+							notes=['Right-click the placed block.', 'Uses one dye.'], requires=['supplementaries']))
+		return rows
 	blocked = set(dump.get('dye_blocked', []))
 	for key, s in sorted(dump.get('color_sets', {}).items()):
 		colors = s.get('colors', {})
@@ -167,16 +181,50 @@ def _dyeing(dump):
 	return rows
 
 
+def _unclean():
+	"""[{from, to, how, tool}] of Creative Compat's pairs of unclean blocks and their clean twins."""
+	with open(UNCLEAN, encoding='utf-8', newline='') as f:
+		return [{'from': r['from'], 'to': r['to'], 'how': r['state'], 'tool': r['tool']} for r in csv.DictReader(f)]
+
+
+def _cleaning():
+	"""Shears and a hoe on the unclean blocks that name them."""
+	rows = []
+	for tool, action, note in (('shears', SHEARS, 'Right-click: cuts the growth off. Nothing drops.'),
+							   ('hoe', HOE, 'Right-click: scrapes the mud off.')):
+		for to, froms in _group_by_target([p for p in _unclean() if p['tool'] == tool]).items():
+			rows.append(row([blocks(froms)], [block(to)], action=action, notes=[note], requires=['supplementaries']))
+	return rows
+
+
 def _soaping(dump):
 	rows = []
 	by_how = OrderedDict()
-	for p in dump.get('soap', []):
+	unclean = _unclean()
+	taken = {p['from'] for p in unclean}
+	soap = [p for p in dump.get('soap', []) if p['from'] not in taken]
+	if 'dyeing' in dump:
+		own = dump['dyeing'].get('soap', [])
+		taken |= {p['from'] for p in own}
+		soap = [p for p in soap if p.get('how') != 'color' and p['from'] not in taken] + own
+	else:
+		soap += unclean
+	for p in soap:
 		by_how.setdefault(p.get('how', 'color'), []).append(p)
 	notes = {
 		'color': ['Right-click: washes the dye out.', 'Uses one soap.'],
 		'piston': ['Right-click: washes the slime off.', 'Uses one soap.'],
 		'unoxidise': ['Right-click: takes off wax and all oxidation.', 'Uses one soap.'],
 		'name': ['Right-click: takes off wax and all weathering.', 'Uses one soap.'],
+		'mossy': ['Right-click: washes the moss off.', 'Uses one soap.'],
+		'overgrown': ['Right-click: washes the growth off.', 'Uses one soap.'],
+		'rusty': ['Right-click: washes the rust off.', 'Uses one soap.'],
+		'dirty': ['Right-click: washes the dirt off.', 'Uses one soap.'],
+		'sooty': ['Right-click: washes the soot off.', 'Uses one soap.'],
+		'sandy': ['Right-click: washes the sand off.', 'Uses one soap.'],
+		'ashen': ['Right-click: washes the ash off.', 'Uses one soap.'],
+		'muddy': ['Right-click: washes the mud off.', 'Uses one soap.'],
+		'floral': ['Right-click: washes the flowers off, the moss stays.', 'Uses one soap.'],
 	}
 	for how, pairs in by_how.items():
 		for to, froms in _group_by_target(pairs).items():
@@ -201,7 +249,7 @@ def build(ctx):
 
 	ox = _oxidation(dump, soap_on)
 	return {
-		'stripping': _stripping(dump, iw_strip_bark),
+		'stripping': _stripping(dump, iw_strip_bark) + _cleaning(),
 		'waxing': _waxing(dump, tags, iw_scraping) + ox.get('waxing', []),
 		'dyeing': _dyeing(dump) if dye_on else [],
 		'soaping': (_soaping(dump) if soap_on else []) + ox.get('soaping', []),

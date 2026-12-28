@@ -2,42 +2,59 @@
 package com.SaintAlfonzo.creativecompat.mixin;
 
 import com.SaintAlfonzo.creativecompat.compat.UndyedLook;
-import net.mehvahdjukaar.moonlight.api.set.BlocksColorAPI;
-import net.minecraft.core.Registry;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.level.block.Block;
+import com.SaintAlfonzo.creativecompat.dyeing.BlockSwap;
+import com.SaintAlfonzo.creativecompat.dyeing.WorldDye;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Soap on a placed block of a color set with no base gives the undyed look, not the white member ({@link UndyedLook},
- * ruling DF2). Only set members reach here (the blacklist check right after reads the set key); soap on the block
- * that already has the undyed look does nothing.
- *
- * <p>Blocks in {@code #creativecompat:no_world_dye} are left alone by soap too, the same exclusion the dye tweak uses
- * ({@link SupplementariesDyeBlocksMixin}): soap turned a placed Botania mystical flower white (dyeing #9, ruling DF17).
- * A null result makes {@code tryChangingColor} return false, so the soap does nothing to the block.
+ * Soap on a placed block. Its color step is {@link WorldDye#wash}: the undyed look of sets with no base
+ * ({@link UndyedLook}), blocks in {@code #creativecompat:no_soap_wash} left alone, and the block entity kept in place;
+ * Supplementaries copied it after the old block's removal code had run, which doubled a pot's items. Its last step first
+ * asks {@link WorldDye#clean} (colors in block entities, moss, rust, dirt), and takes wax and patina off both halves of a
+ * door at once.
  */
 @Pseudo
 @Mixin(targets = "net.mehvahdjukaar.supplementaries.common.misc.SoapWashableHelper", remap = false)
 public abstract class SupplementariesSoapUndyedMixin {
 
-	private static final TagKey<Block> NO_WORLD_DYE = TagKey.create(Registry.BLOCK_REGISTRY,
-			new ResourceLocation("creativecompat", "no_world_dye"));
+	/** Whether the last step changed the block; per thread, the client answers the same click. */
+	@Unique
+	private static final ThreadLocal<Boolean> creativecompat$CHANGED = ThreadLocal.withInitial(() -> false);
 
-	@Redirect(method = "tryChangingColor", remap = false, require = 1,
-			at = @At(value = "INVOKE", remap = false,
-					target = "Lnet/mehvahdjukaar/moonlight/api/set/BlocksColorAPI;changeColor(Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/item/DyeColor;)Lnet/minecraft/world/level/block/Block;"))
-	private static Block creativeengineering$undyedBlock(Block block, DyeColor color) {
-		if (color == null && block.defaultBlockState().is(NO_WORLD_DYE)) return null;
-		if (color == null && BlocksColorAPI.getKey(block) != null) {
-			Block undyed = UndyedLook.block(block);
-			if (undyed != null) return undyed == block ? null : undyed;
-		}
-		return BlocksColorAPI.changeColor(block, color);
+	@Inject(method = "tryChangingColor", at = @At("HEAD"), cancellable = true, remap = false, require = 1)
+	private static void creativeengineering$undyedBlock(Level level, BlockPos pos, BlockState state, CallbackInfoReturnable<Boolean> cir) {
+		cir.setReturnValue(WorldDye.wash(level, pos, state));
+	}
+
+	@Inject(method = "tryUnoxidise", at = @At("HEAD"), cancellable = true, remap = false, require = 1)
+	private static void creativecompat$cleanTwin(Level level, BlockPos pos, BlockState state, CallbackInfoReturnable<Boolean> cir) {
+		boolean cleaned = WorldDye.clean(level, pos, state);
+		creativecompat$CHANGED.set(cleaned);
+		if (cleaned) cir.setReturnValue(true);
+	}
+
+	@Redirect(method = "tryUnoxidise", remap = false, require = 1, at = @At(value = "INVOKE", remap = false,
+			target = "Lnet/minecraft/world/level/Level;m_7731_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z"))
+	private static boolean creativecompat$wholeBlock(Level level, BlockPos pos, BlockState clean, int flags) {
+		BlockState state = level.getBlockState(pos);
+		boolean changed = level.isClientSide ? BlockSwap.fits(level, pos, state, clean.getBlock())
+				: BlockSwap.swap(level, pos, state, clean.getBlock());
+		creativecompat$CHANGED.set(changed);
+		return changed;
+	}
+
+	/** No soap is used for a block that could not change. */
+	@Inject(method = "tryUnoxidise", at = @At("RETURN"), cancellable = true, remap = false, require = 1)
+	private static void creativecompat$onlyWhenChanged(Level level, BlockPos pos, BlockState state, CallbackInfoReturnable<Boolean> cir) {
+		if (cir.getReturnValueZ() && !creativecompat$CHANGED.get()) cir.setReturnValue(false);
 	}
 }
