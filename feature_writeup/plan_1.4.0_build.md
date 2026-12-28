@@ -167,6 +167,12 @@ wins; audit defaults no ruling names stand as written there.
   recipe framed cubes have today; blocks that need more than wood keep their extra ingredient; output counts go to the owner as a
   list. The zinc recipes go. Every framed and copycat block is in the Framing Saw at a better yield than its
   crafting pattern (B112); check first that the saw can make another mod's block.
+- A16 (step 6 design, [step6_design.md](todo/build_1_4_0/step6_design.md)): End death keeps XP and Curse of Vanishing items, and
+  counts deaths by other players (`misc-gameplay #5`).
+- A17 (B100, B107): cats keep Cozy's Guard, which warns and marks the monster but never attacks. Axolotls and frogs attack but
+  cannot guard, because their own AI works against added goals. Guard radius 10, chase limit 16, bed within 32 blocks.
+- A18 (B87 to B90, B109): looking up or down for a shield means 45 degrees or steeper. A machine hit with no machine block found
+  nearby is blocked from any side. The Chemthrower's lava and the seething fan are never blocked, as they share lava's id.
 - A7: stacks of the removed dragon egg shell knife swap to the netherite knife (the new smithing base).
 
 ## Investigation results
@@ -238,7 +244,7 @@ ruled above join the step of the jar they touch.
 
 Briefs (premises checked against the code 2026-12-27; read the one for your step before editing):
 [step 1](todo/build_1_4_0/step1_wave1.md), [steps 2 and 3](todo/build_1_4_0/step2_3_brief.md),
-[food: steps 2, 4, 5 and 7](todo/build_1_4_0/step4_5_7_food_brief.md), [step 6](todo/build_1_4_0/step6_brief.md). B77 to B83
+[food: steps 2, 4, 5 and 7](todo/build_1_4_0/step4_5_7_food_brief.md), [step 6](todo/build_1_4_0/step6_brief.md) with its [design](todo/build_1_4_0/step6_design.md) (End death, pets, shields; it wins over the brief). B77 to B83
 answer their owner questions.
 
 Step corrections from the briefs: B30, B37, B47 and B59 (Common part) belong to step 3; B2 to B4, keg times, the hummingbird feeder and knife stats
