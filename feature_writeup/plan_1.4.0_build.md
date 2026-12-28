@@ -128,8 +128,12 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B104 | coke oven, extends B99 | "the creosote slot in the coke oven should accept buckets or sawdust and output filled buckets or soaked sawdust" |
 | B105 | ovens (OB4) | "use steel oven for cooking for blockheads, oven for the creative delight one, and rename any other oven block away from plain 'oven'. each oven block should have an item tooltip describing its behavior, smoke/smelting vs baking recipes" |
 | B106 | shield damage types (OB5) | "sort the damage types and give me a breakdown of where they go to on shields": the list and breakdown are section 8 of [shields_matrix.md](investigations_1.4.0/shields_matrix.md); built with B87 |
+| B107 | extends B100 | "animals that dont attack cant guard" |
+| B108 | extends B105 | "rename handcrafted to rustic oven, give it a note abount only smoking" |
+| B109 | shields, extends B87 to B90 and B106 | "fireballs are half fire half physical as well. gold should block 50 fire, diamond blocks 65. machines count as physical. biomancy spikes is physical, biomany acid is acid" |
+| B110 | extends B102 | "all copy cat blocks will become framed blocks (palette swap and recipe swap), framed blocks that exist as copycat blocks are dropped, all framed blocks should function in the schematicannon, create wrench and preview/extend behavior on copycat blocks should be applied to all framed blocks that remain" |
 
-B100 to B106 were given in the investigation session on 2026-12-27 and relayed here.
+B100 to B110 (B107 to B110 in a second round) were given in the investigation session on 2026-12-27 and relayed here.
 
 Ruled earlier and part of this run: `alcohol/vineryport #29`, `gear/shields #3`, `gameplay/misc #9` (renaming goes in
 the grindstone, `gear-tuning #6`), `misc-gameplay #5` (End only), `potions/potions #7` (the two brews of food plan 4.20).
@@ -147,7 +151,12 @@ wins; audit defaults no ruling names stand as written there.
 - A11 (readings by the investigation session, not the owner's words): B84 no Liquid Diet Log and no first-join books; B88 the
   half and half split, and lava does not wear the shield; B89 "looking down" as the test, and icicle landing leaves the cold
   tag; B95 disabled means hidden without recipe, ids stay.
-- A12 (B105): the third block named Oven, Handcrafted's, is a smoker and becomes "Smoking Oven".
+- A12 (B109, readings of the investigation session): the sides machines and spikes are blocked from, the chest bite counted with
+  the spikes, lingering Corrosive ticks unblocked; section 8 of the shield matrix lists them. Do not use the whole `machinery`
+  tag, and give fireballs and the acid shot their own check, since projectiles are tested first.
+- A14 (B110, reading): the copycat blocks stay as the working blocks and take the framed look, names and recipes. The shape list
+  and the palette sources go to the owner first. A dropped framed block holds a camo block: placed ones need a conversion that
+  keeps it, never a plain id swap.
 - A13 (`structures/contents #10`): waystones enter the diamond pickaxe tag only together with the Creative Compat code that
   stops a lesser tool from breaking them (step 6); the tag alone would destroy the block for nothing.
 - A7: stacks of the removed dragon egg shell knife swap to the netherite knife (the new smithing base).
@@ -208,13 +217,13 @@ ruled above join the step of the jar they touch.
 |---|---|---|---|---|---|
 | 0 | Preflight, premise checks, the start round of questions | agent, owner | no | done 2026-12-27 | none |
 | 1 | Wave 1 of the food plan (R3): review the uncommitted diff, finish, check, commit | agent | 2026-12-27, installed | not run | none |
-| 2 | Food plan R4 wave 2 (scripts) and audit F BUILD 1; rulings that need no jar: B6 to B11 worldgen data, B13, B14, B72, B74, B84, B85 (tag), the recipe and tag work of B93 to B96 | agent | no | not run | step 1 |
+| 2 | Food plan R4 wave 2 (scripts) and audit F BUILD 1; rulings that need no jar: B6 to B11 worldgen data, B13, B14, B72, B74, B84, B85 (tag), the recipe and tag work of B93 to B96 | agent | 2a done and installed 2026-12-27; 2b (food recipes) running, 2c (wild crops, skewers, enzymes, woods, kit) next | not run | step 1 |
 | 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java), B63 dyeing, B66, B67 (tip code), B68, B85 (trim drawing), B87 to B89 (damage tags), B92, dictionary keys of B93, B97 (dimension gate) | agent | no | not run | step 1 |
 | 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38, B41, B44, B48, B50 to B57, B59, B62, B70, B71, B93 (kitchen blocks), B97 (its tips), B103, B105 (oven names and tooltips) | agent | no | not run | step 3 |
 | 5 | Raspberry Pie (R4 wave 6), B30 | agent | no | not run | step 3 |
-| 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust), B59 to B62, B87 to B91 (Equipment, with B74), B97 (Compat tips), B98 to B101, B104 to B106, waystone tag with its code (A13) | agent | no | not run | step 3 |
+| 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust), B59 to B62, B87 to B91 (Equipment, with B74), B97 (Compat tips), B98 to B101, B104 to B109, waystone tag with its code (A13) | agent | no | not run | step 3 |
 | 7 | Food families, one dump, can types (R4 wave 8, the two cans of B96); then JEI order fill, [plan_jei_order.md](plan_jei_order.md) steps 3 to 6 (B69) | agent | no | not run | steps 2, 4, 5 |
-| 8 | Copycat and framed merge proposal (B102). Lists from the build for the owner: B13 leaf list, B24 changes, B38 keg table, B39 renames; audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
+| 8 | Copycat and framed merge: shape list and palette sources for the owner (B102, B110). Lists from the build for the owner: B13 leaf list, B24 changes, B38 keg table, B39 renames; audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
 | 9 | Server runs, then client runs, fix and retest until none fails, the behavior of every accepted tip (B97) included; perf last and alone | agent | no | not run | steps 2 to 7 |
 | 10 | Final `/dumpall`, `check_all`, `check_all --docs`, writeups, test lists, user checks, changelog, hand-over | agent | no | not run | step 9 |
 
@@ -289,3 +298,5 @@ installed, disk cleared, and whether a changelog bullet was added.
   onion, a clashing Steak and Potatoes assembly.
 - 2026-12-27: investigation run finished: rulings B84 to B98, "Investigation results" and the Order steps filled in, tip rule
   added to the prompt. Nothing built by it.
+- 2026-12-27: step 2a built: dictionary keys, B6 to B11 rates, B13, B14, B68, B72 with B85, B74, B78, B80, audit F BUILD 1. Before and
+  after rates: [step2a_results.md](todo/build_1_4_0/step2a_results.md). The waystone tag is held back (A13).

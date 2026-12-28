@@ -198,35 +198,47 @@ breakdowns in code and both config copies, small Java edits in `ShieldCategory`,
 
 ## 8. Where each damage type goes (OB5, owner 2026-12-27: "sort the damage types")
 
-State after build plan B74, B87 to B91 and the sorting below. Percent blocked by a raised shield; a hit that leaves less than 1
+State after build plan B74, B87 to B91, the sorting below and the owner's second answer (2026-12-27): "fireballs are half fire half
+physical as well. gold should block 50 fire, diamond blocks 65. machines count as physical. biomancy spikes is physical, biomany
+acid is acid." Percent blocked by a raised shield; a hit that leaves less than 1
 is blocked in full (B91).
 
 | Shield group | Damage | Copper | Gold | Iron | Diamond | Netherite | Echo | Felsic | Dragon |
 |---|---|---|---|---|---|---|---|---|---|
-| Physical, facing it | melee, arrows and thrown items, bullets, fireballs, explosions, turret bullets; falling blocks looking up; landing on dripstone or an icicle looking down | 40 | 50 | 60 | 70 | 80 | 90 | 95 | 100 |
+| Physical, facing it | melee, arrows and thrown items, bullets, explosions, turret bullets, machines, Biomancy spikes and chest bite; falling blocks looking up; landing on dripstone or an icicle looking down | 40 | 50 | 60 | 70 | 80 | 90 | 95 | 100 |
 | Spikes and thorny plants, any side | cactus, berry bush, wither roots, beanstalk, barbed pane, barbed wire, razor wire, bamboo spikes, guardian spines | 0 | 0 | 0 | 70 | 80 | 90 | 95 | 100 |
-| Fire | flame and fire fan hits | 0 | 30 | 25 | 50 | 100 | 100 | 100 | 100 |
+| Fire | flame and fire fan hits | 0 | 50 | 25 | 65 | 100 | 100 | 100 | 100 |
 | Burning ticks | on fire, in fire, magma, stoves | 0 | 0 | 0 | 0 | 100 | 100 | 100 | 100 |
-| Half fire, half physical | foxhound bite, incendiary minigun, Dragon's Breath round | 20 | 40 | 42.5 | 60 | 90 | 95 | 97.5 | 100 |
+| Half fire, half physical | fireballs, foxhound bite, incendiary minigun, Dragon's Breath round | 20 | 50 | 42.5 | 67.5 | 90 | 95 | 97.5 | 100 |
 | Magic | potions, thorns, sonic boom, dragon breath and its fan, life drain, relics | 0 | 30 | 0 | 25 | 50 | 60 | 75 | 100 |
 | Electric | lightning, Tesla coil, live wires, taser | 50 | 30 | 0 | 0 | 0 | 50 | 75 | 100 |
 | Cold | powder snow and freezing hits (`gear/shields #3`: from echo up only) | 0 | 0 | 0 | 0 | 0 | 50 | 75 | 100 |
-| Chemical | acid | 0 | 30 | 0 | 0 | 0 | 50 | 75 | 100 |
-| Never blocked | lava; Poison, Wither, Toxin and Copper Poisoning ticks; ordinary falls, drowning, suffocation, hunger, void; crushing and cutting machines | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Chemical | acid, Biomancy acid included | 0 | 30 | 0 | 0 | 0 | 50 | 75 | 100 |
+| Never blocked | lava; Poison, Wither, Toxin and Copper Poisoning ticks; ordinary falls, drowning, suffocation, hunger, void | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 The half and half row is the average of the fire and physical rows (agent reading of B88).
 
-The sorting itself changes no number:
+Agent readings of the second answer, not the owner's words:
+
+- Machines and Biomancy spikes carry no position today, so nothing blocks them. They are blocked by facing the block that hits;
+  where the code cannot tell which block that is, from any side. Falling onto Biomancy spikes follows the look-down rule (B89).
+- Machines are the ids of `cutting` plus the machine ids of `blunt` (crushers, roller, train, rotor), not the whole `machinery`
+  tag: that one also holds `fall`, `flyIntoWall`, `cramming` and the anvil. The armor-piercing flag stays, so armor is unchanged.
+- The Biomancy acid shot is acid instead of physical, so copper, iron, diamond and netherite stop blocking it. The lingering
+  Corrosive ticks stay unblocked, like Toxin.
+
+Where each id goes:
 
 | Damage id | From | Goes to tag | On a shield |
 |---|---|---|---|
 | `matter_cannon` | AE2 matter cannon | firearm | physical, facing it |
 | `oldguns.firearm`, `oldguns.artillery` | Old Guns bullets, cannon and rockets | firearm | physical, facing it |
-| `spinning_rotor` | Power Grid generator rotor | blunt | never blocked (no position) |
-| `biomancy.primordial_spikes`, `biomancy.chest_bite`, `biomancy.spike_fall_on`, `biomancy.spike_impale` | Biomancy spikes and chest bite | piercing | never blocked (armor-piercing) |
+| `spinning_rotor` | Power Grid generator rotor | blunt | physical |
+| `biomancy.primordial_spikes`, `biomancy.chest_bite`, `biomancy.spike_fall_on`, `biomancy.spike_impale` | Biomancy spikes and chest bite | piercing | physical |
+| `biomancy.corrosive_acid_projectile` | Biomancy acid shot | chemical | acid |
 | `creativeatmosphere.hypothermia`, `.heatstroke`, `.spicy_burn` | body temperature, spicy food | environmental | never blocked |
 | `infection`, `biomancy.bleed`, `biomancy.corrosive_acid`, `brewinandchewin.cardiacArrest` | effect ticks | none, on purpose | never blocked; a tag would make some of them blockable |
 | `slap`, `spear`, `Console`, `despawn`, `nether`, `Stuck-damage`, `Default` | MineColonies, not in the pack | removed | nothing uses them; check `spear` against the other jars first |
 
-Mob hits without a tag of their own (skirmisher, legioner, clay golem, archer, jellyfish) and the Biomancy tooth and acid shots need
+Mob hits without a tag of their own (skirmisher, legioner, clay golem, archer, jellyfish) and the Biomancy tooth shot need
 none: their live flags already make them melee or projectile.
