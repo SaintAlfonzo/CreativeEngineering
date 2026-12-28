@@ -137,7 +137,7 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B113 | `cooking-recipes #2` | "split the assembly collisions by changing recipe order": no two assemblies share a start item and first step; only the order changes, not the ingredients. Step 2c |
 | B114 | cats, answers A17 | "cats only attack with the feather on a stick": a guarding cat marks and alerts, it does not attack by itself |
 | B115 | shields, replaces a part of A18 | "chemthrower lava and seething fan can be blocked by shields": only touching real lava is never blocked |
-| B116 | pets, replaces B107 | "any mob that cant attack still has a guard mode after resting, where they mark mobs and alert the owner. owners should be alerted by a hotbar message saying 'PETNAME has marked a hostile'". Same day: "pets that attack should also send the hotbar line. the other defaults are good" (confirms A16 to A18) |
+| B116 | pets, replaces B107 | "any mob that cant attack still has a guard mode after resting, where they mark mobs and alert the owner. owners should be alerted by a hotbar message saying 'PETNAME has marked a hostile'". Same day: "pets that attack should also send the hotbar line. the other defaults are good" (confirms marking for axolotls and frogs, and at most one alert every 10 s per pet) |
 
 B100 to B112 (B107 to B112 in later rounds) were given in the investigation session on 2026-12-27 and relayed here.
 
