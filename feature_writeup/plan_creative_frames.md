@@ -34,6 +34,10 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 | CF17 | "addon for both" (D1) | Creative Frames needs FramedBlocks and Copycats+ installed and copies neither | 2026-12-27 | AskUserQuestion |
 | CF18 | "use copycat with framed textures, copycat schematicannon compatability and 'visualization' prebuild outline are desired on all framed blocks so starting from a copycat block is probably easier, but the only textures using copycat shapes have already been noted" (D2) | Where both mods have a shape, the copycat block survives with framed textures. Every framed block gets Schematicannon support and the placement outline. Textures on copycat shapes only as CF9 lists | 2026-12-27 | AskUserQuestion |
 | CF19 | "Keep shape, rename" (D3) | The two thick Divided Panels become Divided Vertical Slab | 2026-12-27 | AskUserQuestion |
+| CF20 | "All stack" (D4) | Every double block is made by placing the second piece into the first; the 34 double items leave JEI ([sheet](renders/investigations_1.4.0/copycat_framed_iso_4_doubles.png)) | 2026-12-27 | AskUserQuestion |
+| CF21 | "framed wood when present, framed block texture on copycat shape when not, give me a render to preview comparing the versions" (D8) | Framed block and its texture where one exists; else the framed block texture on the copycat shape. No recolored copycat art. [Preview](renders/investigations_1.4.0/copycat_framed_iso_5_wood_on_copycat.png) | 2026-12-27 | AskUserQuestion |
+| CF22 | "stays 1.4.0, build session doesnt touch it now" (D7) | Part of 1.4.0; the build session leaves step 6b alone | 2026-12-27 | AskUserQuestion |
+| CF23 | "create wrench rotates, engineers hammer removes, engineers screwdriver rotates texture, add loading tip and tooltip on the tools and a tool guide tooltip on the framed block" (D5) | As written, on framed and copycat shapes alike. Replaces CF4's wrench use | 2026-12-27 | AskUserQuestion |
 
 ## Earlier rulings this replaces
 
@@ -42,14 +46,14 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 | B110: copycat blocks stay, framed twins are dropped | Stands (CF18), inside the new mod |
 | Map section 8: elevated slope slab taken over by the copycat slope layer | CF13: both stay |
 | Map: divided slab and divided panels taken over by the three half layers | CF8: all stay |
-| B111: rotating stays on the Framed Wrench | CF4; D5 |
+| B111: rotating stays on the Framed Wrench; wrench takes the block out "Same as copycats" | CF23: Create wrench rotates, Engineer's Hammer removes |
 
 ## Agent defaults, unconfirmed
 
 - CF6 pairs: horizontal layer is a new item; the copycat layer can already face sideways, so no new shape is needed.
 - Stacking a half slope onto its opposite half gives the Double Half Slope, onto its side half the Divided Slope.
-- The third tool use is the Framed Wrench: it rotates the block and switches its special modes. The Framed Key and Framed
-  Blueprint are not part of the merge.
+- The Framed Hammer, Wrench and Screwdriver are dropped; the Framed Key and Blueprint are not part of the merge. Sneak and
+  right-click with the Create wrench still picks the block up. The Framed Wrench's special modes move with rotation.
 - Modded buttons, doors and trapdoors with their own behavior (CF3): the build lists them from the dump for the owner
   before making any.
 
@@ -57,10 +61,10 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 
 | Step | Work | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1 | Previews for CF9: palette swaps outside the shipped assets, sheet for the listed shapes | agent | no | not run | D8 |
-| 2 | Block list: one line per final block (name, source shape, inputs, orientations, recipe, JEI place), with the CF3 list | agent / owner | no | not run | D4 |
-| 3 | Mod: blocks, stacking, conversion of placed blocks and stacks, tools, placement preview, Schematicannon | agent | no | not run | step 2, D5 |
-| 4 | Textures, names, recipes, tooltips, JEI order | agent | no | not run | step 3, D6 |
+| 1 | Previews for CF9: palette swaps outside the shipped assets, sheet for the listed shapes | agent | wood preview 2026-12-27; recolor dropped (CF21) | not run | row choices for the CF9 list |
+| 2 | Block list: one line per final block (name, source shape, inputs, orientations, recipe, JEI place), with the CF3 list | agent / owner | no | not run | step 1 |
+| 3 | Mod: blocks, stacking, conversion of placed blocks and stacks, tools, placement preview, Schematicannon | agent | no | not run | step 2 |
+| 4 | Textures, names, recipes, tooltips (tool guide, CF23), loading tip, JEI order | agent | no | not run | step 3, D6 |
 | 5 | Tests, writeup, changelog | agent | no | not run | step 4 |
 
 Trapdoor in a panel (CF11): its own row, built after step 3.
