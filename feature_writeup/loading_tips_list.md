@@ -6,7 +6,7 @@ tips in `kubejs/assets/`.
 Do not edit by hand: edit the pack's
 `tips.json` and run the script again. How the tips are shown: [loading_tips.md](loading_tips.md).
 
-Effective list: **346 tips**. In a pack that others override, a tip marked *replaced* shows the
+Effective list: **349 tips**. In a pack that others override, a tip marked *replaced* shows the
 overriding text and *removed* does not show.
 
 | Pack | Folder | Tips in file |
@@ -14,7 +14,7 @@ overriding text and *removed* does not show.
 | Loading Tips | `loading_tips` | 532 |
 | Creative Compat | `development/creativeCompat/src/main/resources` | 73 |
 | Creative Delight | `development/creativeDelight/src/main/resources` | 59 |
-| Creative Tips | `kubejs` | 211 |
+| Creative Tips | `kubejs` | 214 |
 
 ## Loading Tips
 
@@ -850,7 +850,7 @@ Creative Delight: the jar's own tips, shown while it is installed
 
 Creative Tips: Creative Engineering tips for the world loading screen (pack-held, kubejs/assets/creativetips/loading_tips/)
 
-`assets/creativetips/loading_tips/tips.json`, priority 10, override: true, 211 tips, removes 184
+`assets/creativetips/loading_tips/tips.json`, priority 10, override: true, 214 tips, removes 184
 
 1. `loading_tips:you_can_use_an_axe_to_scrape_oxidation_off` Copper turns green over time; honeycomb wax stops it, and an axe scrapes off the wax or one stage of rust *(replacement)*
 2. `loading_tips:crouch_to_avoid_falling_off_ledges` Crouch to avoid falling off ledges *(replacement)*
@@ -878,7 +878,7 @@ Creative Tips: Creative Engineering tips for the world loading screen (pack-held
 24. `loading_tips:barrels_are_cheaper_than_chests` Barrels cost less than chests and open with a block on top, but cannot join into a double chest *(replacement)*
 25. `loading_tips:smokers_cook_food_twice_as_fast` Smokers cook food and blast furnaces smelt ores and raw metal twice as fast as a furnace, but take only their own kind *(replacement)*
 26. `loading_tips:anvils_can_rename_your_items` Anvils rename items cheaply and repair or combine them; costs rise with each use but never become 'Too Expensive' *(replacement)*
-27. `loading_tips:grindstones_remove_enchantments` Grindstones remove every enchantment except curses and give back some XP *(replacement)*
+27. `loading_tips:grindstones_remove_enchantments` Grindstones remove enchantments and rune colors for some XP, keep curses and names, and can rename any item for free *(replacement)*
 28. `loading_tips:lecterns_hold_books_for_reading` A lectern holds a book anyone can read and sends a redstone pulse on each page turn *(replacement)*
 29. `loading_tips:stonecutters_save_stairs_and_slabs` A stonecutter turns one block into stairs, walls or two slabs with no waste *(replacement)*
 30. `loading_tips:hoppers_move_items_between_containers` Hoppers pull items from above, push into the container they face and stop while powered *(replacement)*
@@ -1063,6 +1063,9 @@ Creative Tips: Creative Engineering tips for the world loading screen (pack-held
 209. `loading_tips:frost_walker_boots_let_you_walk_on_water_and` Frost Walker boots freeze the water under you so you can walk on it *(replacement)*
 210. `creativetips:jei_search_prefixes` In the JEI search, @ finds a mod, # tooltip text, $ a tag and ^ a color, as in @create, $logs or ^red *(weight 3)*
 211. `creativetips:jei_search_combined` Search words in JEI add up: @create ^red shows red Create items, and a minus leaves items out, as in ^red -@create *(weight 3)*
+212. `creativetips:grindstone_repair` Sneak and right-click a grindstone with a worn metal sword or axe to repair it for free, up to a third
+213. `creativetips:grindstone_repair_material` With its ingot in the other hand, a grindstone repairs a metal sword or axe up to two thirds; grind enchantments off first
+214. `creativetips:grindstone_repair_deployer` A deployer using a worn metal sword or axe on a grindstone repairs it for free, up to a third
 
 Removes:
 
