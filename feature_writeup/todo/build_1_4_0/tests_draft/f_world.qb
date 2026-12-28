@@ -1,0 +1,99 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-28): worldgen rows for build step 4. World group B: a NEW world of its own (not the one of
+# b_crops.qb: the prep here also swaps mansion rooms). The prep adds one scratch dimension zztest:BIOME per biome (overworld
+# terrain, that biome everywhere). One section per step part, as in f_food.qb. No row has run.
+
+@@section 1
+@@title 1.4.0 step 4a: new wild crops, gravel and sand under them, mansion farm rooms
+@@family server/worldgen/features
+@@feature crops
+@@phase worldgen
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false level-seed=8675309
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in minecraft:taiga minecraft:beach terralith:granite_cliffs terralith:tropical_jungle minecraft:dark_forest; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"%s"}}}' "$b" > "kubejs/data/zztest/dimension/${b#*:}.json"; done
+@@prep B: run d=kubejs/data/minecraft/structures/woodland_mansion; mkdir -p $d && unzip -p "$(ls libraries/net/minecraft/server/1.19.2-*/server-1.19.2-*-extra.jar | head -1)" data/minecraft/structures/woodland_mansion/1x2_a2.nbt > $d/1x2_a2.nbt && test -s $d/1x2_a2.nbt && for n in a1 a3 a4 a5 a6 a7 a8 a9 b1 b2 b3 b4 b5; do cp $d/1x2_a2.nbt $d/1x2_$n.nbt; done
+@@jars creativeworldgen creativedelight creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step4a_results.md
+@@code kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json development/creativeDelight/src/main development/creativeWorldgen/src/main
+
+## CR-124 | Wild mini pumpkins, pineapples, and cliff cabbages, sea beets and turnips on gravel
+@group B, fresh world with zztest dimensions
+@commands Chunky radius 320 in taiga, beach, granite cliffs and tropical jungle; the plants counted in the saved chunks, with the ground beside them
+@pass every count line ends in OK: each plant is there, some pineapples of the tropical jungle stand on sand and some cliff plants on gravel
+@fails wild_crops.json, the features creativedelight:wild/{mini_pumpkin,pineapple,cabbages,beetroots,turnips}; exit 2 = no such dimension: the prep line (batch fault)
+@from farming/melons-and-stems #4, farming/wild-crops #2 (B52)
+@odds 0.01 1600
+> chunky cancel
+> gamerule doMobSpawning false
+> chunky world zztest:taiga
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:taiga 3600
+> chunky world zztest:beach
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:beach 3600
+> chunky world zztest:granite_cliffs
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:granite_cliffs 3600
+> chunky world zztest:tropical_jungle
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:tropical_jungle 3600
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/taiga" '^delightful:mini_pumpkin' --box 1380 1180 2020 1820 --json s.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("s.json"))[sys.argv[1]]; ok=n>=int(sys.argv[2]); print(sys.argv[3], n, "OK" if ok else "BAD"); sys.exit(not ok)' 'total' 1 'taiga mini pumpkins'
+shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/beach" '^fruitsdelight:wild_pineapple$' --box 1380 1180 2020 1820 --json s.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("s.json"))[sys.argv[1]]; ok=n>=int(sys.argv[2]); print(sys.argv[3], n, "OK" if ok else "BAD"); sys.exit(not ok)' 'total' 1 'beach pineapples'
+shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/tropical_jungle" '^fruitsdelight:wild_pineapple$' --box 1380 1180 2020 1820 --json s.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("s.json"))[sys.argv[1]]; ok=n>=int(sys.argv[2]); print(sys.argv[3], n, "OK" if ok else "BAD"); sys.exit(not ok)' 'total' 1 'tropical jungle pineapples'
+shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/tropical_jungle" '^fruitsdelight:wild_pineapple$' --box 1380 1180 2020 1820 --near '^minecraft:sand$' --json s.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("s.json"))[sys.argv[1]]; ok=n>=int(sys.argv[2]); print(sys.argv[3], n, "OK" if ok else "BAD"); sys.exit(not ok)' 'near_^minecraft:sand$' 1 'tropical jungle pineapples on sand'
+shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/beach" '^farmersdelight:wild_cabbages$' --box 1380 1180 2020 1820 --json s.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("s.json"))[sys.argv[1]]; ok=n>=int(sys.argv[2]); print(sys.argv[3], n, "OK" if ok else "BAD"); sys.exit(not ok)' 'total' 1 'beach cabbages'
+shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/granite_cliffs" '^farmersdelight:wild_cabbages$' --box 1380 1180 2020 1820 --json s.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("s.json"))[sys.argv[1]]; ok=n>=int(sys.argv[2]); print(sys.argv[3], n, "OK" if ok else "BAD"); sys.exit(not ok)' 'total' 1 'cliff cabbages'
+shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/beach" '^farmersdelight:wild_beetroots$' --box 1380 1180 2020 1820 --json s.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("s.json"))[sys.argv[1]]; ok=n>=int(sys.argv[2]); print(sys.argv[3], n, "OK" if ok else "BAD"); sys.exit(not ok)' 'total' 1 'beach sea beets'
+shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/granite_cliffs" '^farmersdelight:wild_beetroots$' --box 1380 1180 2020 1820 --json s.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("s.json"))[sys.argv[1]]; ok=n>=int(sys.argv[2]); print(sys.argv[3], n, "OK" if ok else "BAD"); sys.exit(not ok)' 'total' 1 'cliff sea beets'
+shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/beach" '^veggiesdelight:wild_turnips$' --box 1380 1180 2020 1820 --json s.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("s.json"))[sys.argv[1]]; ok=n>=int(sys.argv[2]); print(sys.argv[3], n, "OK" if ok else "BAD"); sys.exit(not ok)' 'total' 1 'beach turnips'
+shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/granite_cliffs" '^veggiesdelight:wild_turnips$' --box 1380 1180 2020 1820 --json s.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("s.json"))[sys.argv[1]]; ok=n>=int(sys.argv[2]); print(sys.argv[3], n, "OK" if ok else "BAD"); sys.exit(not ok)' 'total' 1 'cliff turnips'
+shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/granite_cliffs" '^(farmersdelight:wild_(cabbages|beetroots)|veggiesdelight:wild_turnips)$' --box 1380 1180 2020 1820 --near '^minecraft:gravel$' --json s.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("s.json"))[sys.argv[1]]; ok=n>=int(sys.argv[2]); print(sys.argv[3], n, "OK" if ok else "BAD"); sys.exit(not ok)' 'near_^minecraft:gravel$' 1 'cliff cabbages, sea beets, turnips on gravel'
+look the 11 counts: about 1680 chunks per dimension, so near 17 mini pumpkin patches, 50 pineapple, 110 cabbage and 55 each of sea beet and turnip patches where the ground fits; a count under a fifth of that is worth a look
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## ST-341 | Woodland mansion farm rooms grow a crop of the biome, no wheat
+@group B, fresh world with zztest dimensions
+@commands a mansion placed in a dark forest dimension; the prep turned every 1x2 room into the wheat room, so farm rooms are certain; farmland, biome crops and old crops counted
+@pass farmland and biome crops on it are there, no wheat, carrots, potatoes or beetroots in the mansion box
+@fails MansionCropsMixin, VillageFarmCrops (group auto). No farmland: the swapped room templates did not load (batch fault)
+@from farming/crops #16 (B52)
+@absent minecraft:mansion (a structure id)
+@family server/worldgen/structures
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin
+> chunky cancel
+> gamerule doMobSpawning false
+> gamerule randomTickSpeed 0
+> chunky world zztest:dark_forest
+> chunky shape square
+> chunky center 1720 1520
+> chunky radius 136
+> chunky start
+waitlog Task finished for zztest:dark_forest 3600
+> execute in zztest:dark_forest run forceload add 1600 1400 1839 1639
+sleep 30
+> execute in zztest:dark_forest run place structure minecraft:mansion 1720 64 1520
+waitlog (Generated structure|Failed to place structure|That position is not loaded) 300
+expect Generated structure .?minecraft:mansion
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/dark_forest" '^minecraft:farmland$' --box 1600 1400 1840 1640 --json s.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("s.json"))[sys.argv[1]]; ok=n>=int(sys.argv[2]); print(sys.argv[3], n, "OK" if ok else "BAD"); sys.exit(not ok)' 'total' 1 'mansion farmland'
+shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/dark_forest" '^(farmersdelight:(cabbages|onions|tomatoes)|veggiesdelight:(broccoli|cauliflower|garlic|turnip)_crop|vintagedelight:(oat|cucumber)_crop|corn_delight:corn_crop|immersiveengineering:hemp|minecraft:(pumpkin_stem|sweet_berry_bush)|delightful:salmonberry_bush)$' --box 1600 1400 1840 1640 --near '^minecraft:farmland$' --json s.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("s.json"))[sys.argv[1]]; ok=n>=int(sys.argv[2]); print(sys.argv[3], n, "OK" if ok else "BAD"); sys.exit(not ok)' 'near_^minecraft:farmland$' 1 'mansion biome crops on farmland'
+shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/dark_forest" '^minecraft:(wheat|carrots|potatoes|beetroots)$' --box 1600 1400 1840 1640 --json w.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("w.json"))["total"]; print("mansion old crops", n, "BAD" if n else "OK"); sys.exit(n > 0)'
+> gamerule randomTickSpeed 3
+> execute in zztest:dark_forest run forceload remove all
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)

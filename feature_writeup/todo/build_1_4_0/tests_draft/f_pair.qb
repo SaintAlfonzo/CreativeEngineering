@@ -1,0 +1,93 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-28): pair rows for build step 4 (food): one client joined to its own dedicated
+# server (qrun.py pair). Platform at y 119, x 99720 to 99735, z 0 to 15.
+# No row has run.
+
+@@section 1
+@@title 1.4.0 step 4a: lunchbox order against a dedicated server
+@@family client/screens/food
+@@feature lunchboxes
+@@phase client
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativedelight creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step4a_results.md
+@@code development/creativeDelight/src/main development/creativeDelight/members
+
+## LB-20 | Lunchbox order on a dedicated server: the click reaches it, the tooltip keeps its Next line after a meal
+@group pair
+@client true
+@commands the button clicked through the orders with the box in the main hand, one meal in slot order, one click with the box in the off hand; the tag read on the server, tooltip and slots on the client
+@pass the server has each order the client chose; after the meal the tooltip says "Next: Bread" without the box being opened, and the box then shows one apple and the bread
+@fails a missing "Next" line after the meal is the finding this row looks for: the box contents are a capability, and a stack resent by the server may lack them (LunchboxTooltip.nextLine); an order lost on the server: LunchboxMenuMixin
+@from kitchen #43, items/storage-and-item-loss #16 (B16)
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/solapplepie
+srv> op @a
+srv> gamerule randomTickSpeed 0
+srv> gamerule doMobSpawning false
+srv> forceload add 99720 0 99735 15
+sleep 3
+srv> fill 99720 120 0 99735 127 15 minecraft:air
+srv> fill 99720 119 0 99735 119 15 minecraft:grass_block
+srv> clear @a
+srv> gamemode survival @a
+srv> tp @a 99728.5 120 4.5 0 -30
+srv> setblock 99722 120 12 minecraft:chest{Items:[{Slot:0b,id:"solapplepie:lunchbox",Count:1b,ForgeCaps:{Parent:{Size:9,Items:[{Slot:1,id:"minecraft:apple",Count:2b},{Slot:4,id:"minecraft:bread",Count:1b}]}}}]}
+srv> effect give @a minecraft:saturation 2 20 true
+sleep 4
+do {"wait": "chunks"}
+do {"fly": false}
+do {"slot": 0}
+srv> item replace entity @a weapon.mainhand from block 99722 120 12 container.0
+sleep 2
+do [{"walk": 8, "keys": "sneak use", "after": 4}, {"wait": 5}, {"screen_info": true, "expect": "FoodContainerScreen"}]
+do {"widgets": true, "expect": "Order: slot by slot"}
+do [{"click_widget": "Order: slot by slot"}, {"wait": 5}]
+do {"widgets": true, "expect": "Order: random slot"}
+do [{"screen": "close"}, {"wait": 3}]
+sleep 1
+srv> execute as @a if entity @s[nbt={SelectedItem:{tag:{CELunchboxOrder:"random"}}}] run say LB20 random on the server
+do {"tooltip_text": "held", "expect": "Order: random slot"}
+do [{"walk": 8, "keys": "sneak use", "after": 4}, {"wait": 5}, {"screen_info": true, "expect": "FoodContainerScreen"}]
+do {"widgets": true, "expect": "Order: random slot"}
+do [{"click_widget": "Order: random slot"}, {"wait": 5}]
+do [{"click_widget": "Order: best for diversity"}, {"wait": 5}]
+do {"widgets": true, "expect": "Order: slot by slot"}
+do [{"screen": "close"}, {"wait": 3}]
+sleep 1
+do [{"tooltip_text": "held", "expect": "Order: slot by slot"}, {"tooltip_text": "held", "expect": "Next: Apple"}]
+# one meal in slot order: the server sends the changed box back; the tooltip must still know its contents
+srv> difficulty easy
+srv> effect give @a minecraft:hunger 4 255 true
+sleep 5
+do {"eat": true}
+sleep 2
+srv> execute as @a if entity @s[nbt={SelectedItem:{tag:{CELunchboxLast:1}}}] run say LB20 slot 2 eaten on the server
+do {"tooltip_text": "held", "expect": "Next: Bread"}
+shot tooltip_after_meal hide=hud
+do [{"walk": 8, "keys": "sneak use", "after": 4}, {"wait": 5}, {"screen_info": true, "expect": "FoodContainerScreen"}]
+do {"slot_item": 1, "expect": "minecraft:apple x1"}
+do {"slot_item": 4, "expect": "minecraft:bread x1"}
+do [{"screen": "close"}, {"wait": 3}]
+# off hand
+srv> clear @a
+srv> setblock 99724 120 12 minecraft:chest{Items:[{Slot:0b,id:"solapplepie:lunchbox",Count:1b,ForgeCaps:{Parent:{Size:9,Items:[{Slot:1,id:"minecraft:apple",Count:2b},{Slot:4,id:"minecraft:bread",Count:1b}]}}}]}
+srv> item replace entity @a weapon.offhand from block 99724 120 12 container.0
+srv> effect give @a minecraft:saturation 2 20 true
+sleep 4
+do [{"walk": 8, "keys": "sneak use", "after": 4}, {"wait": 5}, {"screen_info": true, "expect": "FoodContainerScreen"}]
+do [{"click_widget": "Order: slot by slot"}, {"wait": 5}]
+do {"widgets": true, "expect": "Order: random slot"}
+do [{"screen": "close"}, {"wait": 3}]
+sleep 1
+srv> execute as @a if entity @s[nbt={Inventory:[{Slot:-106b,tag:{CELunchboxOrder:"random"}}]}] run say LB20 off hand on the server
+sleep 1
+srv:expect LB20 random on the server
+srv:expect LB20 slot 2 eaten on the server
+srv:expect LB20 off hand on the server
+cli:reject (?i)---- Minecraft Crash Report
+srv> clear @a
+srv> gamemode creative @a
+srv> gamerule randomTickSpeed 3
+srv> forceload remove 99720 0 99735 15
+srv:reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)

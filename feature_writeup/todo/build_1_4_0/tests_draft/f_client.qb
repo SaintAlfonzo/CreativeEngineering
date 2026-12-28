@@ -1,0 +1,308 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-28): client rows for build step 4 (food), shared launch (full pack, void
+# capture world). One section per step part. Own platforms at y 119, x from 99600 in steps of 40, z 0 to 15.
+# No row has run.
+
+@@section 1
+@@title 1.4.0 step 4a: plant and stem looks, lunchbox screen, Grill pages, oven names
+@@family client/world/farming
+@@feature delightful crops lunchboxes barbeques_delight oven
+@@phase client
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativedelight creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step4a_results.md
+@@code development/creativeDelight/src/main development/creativeDelight/members kubejs/assets/creativedelight kubejs/assets/fruitsdelight
+
+## DF-14 | Looks: mini melon, mini pumpkin and mini cantaloupe plants at four stages, and the placed fruits
+@group client
+@client true
+@commands the three plants at ages 0 to 3 in rows, shot together and row by row; the three small fruits between a pumpkin and a cantaloupe
+@pass LOOK: four distinct stages each, right fruit, no missing texture
+@fails blockstates and models of the delightful member
+@from farming/crops #25, farming/melons-and-stems #4 (B52)
+@feature delightful
+@absent delightful:mini_melon_plant delightful:mini_pumpkin_plant delightful:mini_pumpkin (new in step 4a, not in the registry dump yet)
+@code development/creativeDelight/members/delightful
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> forceload add 99600 0 99615 15
+do {"wait": 20}
+> fill 99600 120 0 99615 127 15 minecraft:air
+> fill 99600 119 0 99615 119 15 minecraft:farmland[moisture=7]
+> tp @s 99608.5 120 1.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+> setblock 99603 120 6 delightful:mini_melon_plant[age=0]
+> setblock 99606 120 6 delightful:mini_melon_plant[age=1]
+> setblock 99609 120 6 delightful:mini_melon_plant[age=2]
+> setblock 99612 120 6 delightful:mini_melon_plant[age=3]
+> setblock 99603 120 9 delightful:mini_pumpkin_plant[age=0]
+> setblock 99606 120 9 delightful:mini_pumpkin_plant[age=1]
+> setblock 99609 120 9 delightful:mini_pumpkin_plant[age=2]
+> setblock 99612 120 9 delightful:mini_pumpkin_plant[age=3]
+> setblock 99603 120 12 delightful:cantaloupe_plant[age=0]
+> setblock 99606 120 12 delightful:cantaloupe_plant[age=1]
+> setblock 99609 120 12 delightful:cantaloupe_plant[age=2]
+> setblock 99612 120 12 delightful:cantaloupe_plant[age=3]
+do {"wait": 10}
+do {"look": {"from": "99608.0 125.5 1.5", "at": "99608.0 120.2 9.5"}}
+do {"wait": 10}
+shot plants_all hide=hand,crosshair
+do {"look": {"from": "99608.0 122.2 1.5", "at": "99608.0 120.3 6.5"}}
+do {"wait": 10}
+shot mini_melon_stages hide=hand,crosshair
+do {"look": {"from": "99608.0 122.2 4.5", "at": "99608.0 120.3 9.5"}}
+do {"wait": 10}
+shot mini_pumpkin_stages hide=hand,crosshair
+do {"look": {"from": "99608.0 122.2 7.5", "at": "99608.0 120.3 12.5"}}
+do {"wait": 10}
+shot mini_cantaloupe_stages hide=hand,crosshair
+> fill 99600 119 0 99615 119 15 minecraft:grass_block
+> fill 99600 120 0 99615 122 15 minecraft:air
+> setblock 99603 120 8 minecraft:pumpkin
+> setblock 99605 120 8 delightful:mini_pumpkin
+> setblock 99608 120 8 delightful:mini_melon
+> setblock 99611 120 8 delightful:cantaloupe
+> setblock 99613 120 8 fruitsdelight:hamimelon
+do {"look": {"from": "99608.5 122.5 3.0", "at": "99608.5 120.3 8.5"}}
+do {"wait": 10}
+shot fruit_blocks hide=hand,crosshair
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> gamemode creative @s
+> gamerule randomTickSpeed 3
+> fill 99600 119 0 99615 127 15 minecraft:air
+> forceload remove 99600 0 99615 15
+do {"macro": "clean_shot_end"}
+look plants: each row grows over four different stages, the fruit seen at the last one matches its block; nothing black and pink, no plant floating or sunk; fruit_blocks: the mini pumpkin is a small pumpkin with stem and carved nothing, in the same style as the mini melon and mini cantaloupe
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CR-125 | Looks: the cantaloupe stem with 0 to 4 fruits
+@group client
+@client true
+@commands a grown stem and four attached stems with one to four cantaloupes beside them
+@pass the four-fruit stem keeps all four sides; LOOK: one arm per fruit, new stem art without missing textures
+@fails kubejs/assets/fruitsdelight blockstates and models
+@from farming/melons-and-stems #1
+@feature crops
+@code kubejs/assets/fruitsdelight
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> forceload add 99640 0 99655 15
+do {"wait": 20}
+> fill 99640 120 0 99655 127 15 minecraft:air
+> fill 99640 119 0 99655 119 15 minecraft:grass_block
+> tp @s 99648.5 120 1.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+> setblock 99642 119 7 minecraft:farmland[moisture=7]
+> setblock 99645 119 7 minecraft:farmland[moisture=7]
+> setblock 99648 119 7 minecraft:farmland[moisture=7]
+> setblock 99651 119 7 minecraft:farmland[moisture=7]
+> setblock 99654 119 7 minecraft:farmland[moisture=7]
+> setblock 99642 120 7 fruitsdelight:hamimelon_stem[age=7]
+> setblock 99645 120 6 fruitsdelight:hamimelon
+> setblock 99645 120 7 fruitsdelight:attached_hamimelon_stem[facing=north,north=true,east=false,south=false,west=false]
+> setblock 99648 120 6 fruitsdelight:hamimelon
+> setblock 99649 120 7 fruitsdelight:hamimelon
+> setblock 99648 120 7 fruitsdelight:attached_hamimelon_stem[facing=north,north=true,east=true,south=false,west=false]
+> setblock 99651 120 6 fruitsdelight:hamimelon
+> setblock 99652 120 7 fruitsdelight:hamimelon
+> setblock 99651 120 8 fruitsdelight:hamimelon
+> setblock 99651 120 7 fruitsdelight:attached_hamimelon_stem[facing=north,north=true,east=true,south=true,west=false]
+> setblock 99654 120 6 fruitsdelight:hamimelon
+> setblock 99655 120 7 fruitsdelight:hamimelon
+> setblock 99654 120 8 fruitsdelight:hamimelon
+> setblock 99653 120 7 fruitsdelight:hamimelon
+> setblock 99654 120 7 fruitsdelight:attached_hamimelon_stem[facing=north,north=true,east=true,south=true,west=true]
+do {"wait": 10}
+> execute if block 99654 120 7 fruitsdelight:attached_hamimelon_stem[north=true,east=true,south=true,west=true] run say CR125 four fruits
+do {"wait": 5}
+expect CR125 four fruits
+do {"look": {"from": "99648.5 126.5 1.0", "at": "99648.5 120.2 7.5"}}
+do {"wait": 10}
+shot stems_all hide=hand,crosshair
+do {"look": {"from": "99642.5 122.5 3.5", "at": "99642.5 120.4 7.5"}}
+do {"wait": 10}
+shot stem_no_fruit hide=hand,crosshair
+do {"look": {"from": "99654.5 124.5 4.5", "at": "99654.5 120.4 7.5"}}
+do {"wait": 10}
+shot stem_four_fruits hide=hand,crosshair
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> gamemode creative @s
+> gamerule randomTickSpeed 3
+> fill 99640 119 0 99655 127 15 minecraft:air
+> forceload remove 99640 0 99655 15
+do {"macro": "clean_shot_end"}
+look stems_all from left to right: 0, 1, 2, 3 and 4 fruits, an arm of the stem toward each fruit and none elsewhere, the same colors as the fruit-less stem; no missing texture
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## LB-19 | Lunchbox order button and tooltip in single player, main hand and off hand
+@group client
+@client true
+@commands open a filled lunchbox, click the order button through all three orders with a reopen after each, read the tooltip each time; eat one meal; repeat one click with the box in the off hand
+@pass the label, the tooltip and the saved tag follow each click and survive a reopen; after the apple the tooltip says "Next: Bread"; LOOK: button place and fit at both GUI scales
+@fails LunchboxClient.onScreenInit, LunchboxMenuMixin, LunchboxTooltip. No FoodContainerScreen: the player was not hungry-full or sneaking (batch fault)
+@from kitchen #43, items/storage-and-item-loss #16 (B16)
+@feature lunchboxes
+@family client/screens/food
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/solapplepie
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> forceload add 99680 0 99695 15
+do {"wait": 20}
+> fill 99680 120 0 99695 127 15 minecraft:air
+> fill 99680 119 0 99695 119 15 minecraft:grass_block
+> tp @s 99688.5 120 1.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+> setblock 99682 120 12 minecraft:chest{Items:[{Slot:0b,id:"solapplepie:lunchbox",Count:1b,ForgeCaps:{Parent:{Size:9,Items:[{Slot:1,id:"minecraft:apple",Count:2b},{Slot:4,id:"minecraft:bread",Count:1b}]}}}]}
+> item replace entity @s weapon.mainhand from block 99682 120 12 container.0
+do {"slot": 0}
+do {"look": {"yaw": 0, "pitch": -30}}
+do {"wait": 10}
+do [{"tooltip_text": "held", "expect": "Order: slot by slot"}, {"tooltip_text": "held", "expect": "Next: Apple \\(diversity [+-]\\d+\\.\\d\\d\\)"}]
+do [{"walk": 8, "keys": "sneak use", "after": 4}, {"wait": 5}, {"screen_info": true, "expect": "FoodContainerScreen"}]
+do {"widgets": true, "expect": "Order: slot by slot"}
+shot button_loop hide=hud
+do [{"click_widget": "Order: slot by slot"}, {"wait": 5}]
+do {"widgets": true, "expect": "Order: random slot"}
+do [{"screen": "close"}, {"wait": 3}]
+do [{"tooltip_text": "held", "expect": "Order: random slot"}, {"tooltip_text": "held", "expect": "Diversity: [+-]\\d+\\.\\d\\d to [+-]\\d+\\.\\d\\d"}]
+> execute if entity @s[nbt={SelectedItem:{tag:{CELunchboxOrder:"random"}}}] run say LB19 random saved
+do [{"walk": 8, "keys": "sneak use", "after": 4}, {"wait": 5}, {"screen_info": true, "expect": "FoodContainerScreen"}]
+do {"widgets": true, "expect": "Order: random slot"}
+do [{"click_widget": "Order: random slot"}, {"wait": 5}]
+do {"widgets": true, "expect": "Order: best for diversity"}
+shot button_best hide=hud
+do [{"screen": "close"}, {"wait": 3}]
+do [{"tooltip_text": "held", "expect": "Order: best for diversity"}, {"tooltip_text": "held", "expect": "Next: "}]
+> execute if entity @s[nbt={SelectedItem:{tag:{CELunchboxOrder:"best"}}}] run say LB19 best saved
+do [{"walk": 8, "keys": "sneak use", "after": 4}, {"wait": 5}, {"screen_info": true, "expect": "FoodContainerScreen"}]
+do [{"click_widget": "Order: best for diversity"}, {"wait": 5}]
+do {"widgets": true, "expect": "Order: slot by slot"}
+do [{"screen": "close"}, {"wait": 3}]
+do [{"tooltip_text": "held", "expect": "Order: slot by slot"}, {"tooltip_text": "held", "expect": "Next: Apple"}]
+# a meal moves "Next" on
+> difficulty easy
+> effect give @s minecraft:hunger 4 255 true
+do {"wait": 90}
+do {"eat": true}
+do {"wait": 10}
+do {"tooltip_text": "held", "expect": "Next: Bread"}
+do {"screen": "inventory"}
+do {"wait": 5}
+do [{"screen": "close"}, {"wait": 3}]
+# the same from the off hand
+> clear @s
+> setblock 99684 120 12 minecraft:chest{Items:[{Slot:0b,id:"solapplepie:lunchbox",Count:1b,ForgeCaps:{Parent:{Size:9,Items:[{Slot:1,id:"minecraft:apple",Count:2b},{Slot:4,id:"minecraft:bread",Count:1b}]}}}]}
+> item replace entity @s weapon.offhand from block 99684 120 12 container.0
+> effect give @s minecraft:saturation 2 20 true
+do {"wait": 50}
+do [{"walk": 8, "keys": "sneak use", "after": 4}, {"wait": 5}, {"screen_info": true, "expect": "FoodContainerScreen"}]
+do [{"click_widget": "Order: slot by slot"}, {"wait": 5}]
+do {"widgets": true, "expect": "Order: random slot"}
+do [{"screen": "close"}, {"wait": 3}]
+> execute if entity @s[nbt={Inventory:[{Slot:-106b,tag:{CELunchboxOrder:"random"}}]}] run say LB19 off hand saved
+do [{"walk": 8, "keys": "sneak use", "after": 4}, {"wait": 5}, {"screen_info": true, "expect": "FoodContainerScreen"}]
+do {"widgets": true, "expect": "Order: random slot"}
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": 5}
+expect LB19 random saved
+expect LB19 best saved
+expect LB19 off hand saved
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+> gamemode creative @s
+> gamerule randomTickSpeed 3
+> fill 99680 119 0 99695 127 15 minecraft:air
+> forceload remove 99680 0 99695 15
+do {"macro": "clean_shot_end"}
+look button_loop, button_best: the button sits just above the box screen at its right end, its label fits, it covers no title, slot or JEI entry. Run this row twice, launched with guiScale 2 and with the largest scale the window takes (README, client boot)
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## BBQ-56 | JEI: Grilling pages list raw meat and fish; Burnt Food
+@group client
+@client true
+@commands the Grilling tab from the uses of raw beef, its first two pages, a JEI search for the burnt item by new and old name
+@pass raw beef has a Grilling page; "burnt food" finds the item and "burnt skewer" does not; LOOK: the pages read well
+@fails BBQJeiPlugin, GrillMeats; the lang file of the barbeques member
+@from food/seasoning #22 (B103)
+@feature barbeques_delight
+@family client/jei/food
+@code development/creativeDelight/members/barbeques
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"screen": "jei_uses:minecraft:beef"}
+do {"wait": 10}
+do {"jei_tab": "barbequesdelight:grilling", "expect": "barbequesdelight:grilling"}
+do {"wait": 10}
+shot grill_beef
+do {"screen": "jei_category:barbequesdelight:grilling"}
+do {"wait": 10}
+do {"jei_tab": true, "expect": "barbequesdelight:grilling page 1/"}
+shot grill_page1
+do {"jei_tab": "barbequesdelight:grilling", "page": 2}
+do {"wait": 5}
+shot grill_page2
+do {"screen": "close"}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "burnt food", "expect": "barbequesdelight:burnt_skewer"}
+do {"jei_search": "burnt skewer", "reject": "barbequesdelight:burnt_skewer"}
+do {"tooltip_text": "barbequesdelight:burnt_skewer", "expect": "Burnt Food"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+look grill_beef and the two pages: raw meat and fish beside the skewers, input to Grilled result, the time and "Sneak right click to flip the food" readable, slots on their frames, no page twice
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## OV-43 | Oven, Steel Oven, Rustic Oven and the Fantasy Furniture ovens: names and what each cooks
+@group client
+@client true
+@commands JEI searches "steel oven", "rustic oven", "oven"; the tooltip lines of the ten ovens read as text
+@pass both new names are found; every oven says what it cooks: Steel smelts and smokes, Oven only bakes and needs heat, the other eight only smoke
+@fails kubejs/assets/creativedelight/kubejs client.js files, kubejs/client_scripts/tooltips.js
+@from oven #11 (B105, B108)
+@feature oven
+@family client/tooltips/food
+@code kubejs/assets/creativedelight/kubejs kubejs/client_scripts/tooltips.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": "steel oven", "expect": "cookingforblockheads:oven"}
+do {"jei_search": "rustic oven", "expect": "handcrafted:oven"}
+do {"jei_search": "oven", "expect": "n \\d+ first"}
+do {"wait": 10}
+shot jei_oven hover=jei:creativedelight:oven
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do [{"tooltip_text": "cookingforblockheads:oven", "expect": ": Steel Oven"}, {"tooltip_text": "cookingforblockheads:oven", "expect": "Smelts and smokes food, no baking recipes"}]
+do [{"tooltip_text": "creativedelight:oven", "expect": ": Oven\\s*$"}, {"tooltip_text": "creativedelight:oven", "expect": "Only bakes: its own baking recipes, no smelting or smoking"}, {"tooltip_text": "creativedelight:oven", "expect": "Needs heat below: fire, a lit campfire, lava or magma"}]
+do [{"tooltip_text": "handcrafted:oven", "expect": ": Rustic Oven"}, {"tooltip_text": "handcrafted:oven", "expect": "Only smokes food, like a smoker: no smelting or baking recipes"}]
+do {"tooltip_text": "fantasyfurniture:nordic/oven", "expect": "Only smokes food, like a smoker: no smelting or baking recipes"}
+do {"tooltip_text": "fantasyfurniture:dunmer/oven", "expect": "Only smokes food, like a smoker: no smelting or baking recipes"}
+do {"tooltip_text": "fantasyfurniture:venthyr/oven", "expect": "Only smokes food, like a smoker: no smelting or baking recipes"}
+do {"tooltip_text": "fantasyfurniture:necrolord/oven", "expect": "Only smokes food, like a smoker: no smelting or baking recipes"}
+do {"tooltip_text": "fantasyfurniture:royal/oven", "expect": "Only smokes food, like a smoker: no smelting or baking recipes"}
+do {"tooltip_text": "fantasyfurniture:bone/skeleton/oven", "expect": "Only smokes food, like a smoker: no smelting or baking recipes"}
+do {"tooltip_text": "fantasyfurniture:bone/wither/oven", "expect": "Only smokes food, like a smoker: no smelting or baking recipes"}
+look jei_oven: the hovered Oven has its two lines, each wrapped inside the screen
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
