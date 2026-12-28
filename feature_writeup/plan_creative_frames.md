@@ -1,13 +1,13 @@
 # Creative Frames plan (2026-12-27)
 
 **Type:** plan ([layout.md](todo/layout.md) type b). The mod that merges FramedBlocks and Create copycats. Open decisions:
-[plan_creative_frames_decisions.md](plan_creative_frames_decisions.md) (none open). Block lists (step 2):
+[plan_creative_frames_decisions.md](plan_creative_frames_decisions.md) (D10 to D12 open). Block lists (step 2):
 [creative_frames_blocks.csv](creative_frames_blocks.csv) and
 [creative_frames_special_blocks.csv](creative_frames_special_blocks.csv). Older block map (jar facts only):
 [copycat_framed_map.md](investigations_1.4.0/copycat_framed_map.md). Sheets:
 [framed and copycat look](renders/creative_frames/framed_vs_copycat.png),
 [all 38 doubles with their pieces](renders/creative_frames/doubles_38.png),
-[tall and short doors](renders/creative_frames/tall_short_doors.png), [JEI order](renders/creative_frames/jei_order.png), [steel plate textures](renders/creative_frames/steel_plate_textures.png),
+[tall and short doors](renders/creative_frames/tall_short_doors.png), [JEI order](renders/creative_frames/jei_order.png), [recolor preview](renders/creative_frames/new_block_recolor.png), [steel plate textures](renders/creative_frames/steel_plate_textures.png),
 [overlap](renders/investigations_1.4.0/copycat_framed_iso_1_overlap.png),
 [framed slopes](renders/investigations_1.4.0/copycat_framed_iso_2_framed_slopes.png),
 [framed other](renders/investigations_1.4.0/copycat_framed_iso_3_framed_other.png),
@@ -62,6 +62,9 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 | CF40 | "allow the copper pressure plate to be crafted into the light weighted framed plate" | Framed Pressure Plate + a copper plate of any stage, waxed or not -> Framed Light Weighted Pressure Plate. No framed copper plate (changes CF33) | 2026-12-28 | chat |
 | CF41 | "drop the unweatehred copper button" | No Framed Copper Button; the exposed, weathered and oxidized ones stay (changes CF33) | 2026-12-28 | chat |
 | CF42 | "change steel pressure plate in building ypdate" | Row `metal-and-materials #5` belongs to the building update ([plan_update_building.md](plan_update_building.md)) | 2026-12-28 | chat |
+| CF43 | "ordering by simplest means the closest to existing vanilla block stapes. step, thin, layer, stairs, fence and wall families are too broad and need to be broken up into smaller item sibling pairs" | Changes CF14: shapes vanilla has come first, then cuts of a block, then slopes, then machines and tools; 53 small sibling groups ([grid](renders/creative_frames/jei_order.png)) | 2026-12-28 | chat |
+| CF44 | "show all double blocks in the jei and group them in the correct family and order" | Replaces the JEI part of CF20: the 35 double items stay in JEI, each after the pieces it is made of. Placing the second piece still works | 2026-12-28 | chat |
+| CF45 | "framed doors trapdoors buttons etc should palette swap the base texture to match the provided behavior item" | The new metal blocks get their texture from `palette_swap.py`, with the real block as palette. Which texture is recolored: D10 ([preview](renders/creative_frames/new_block_recolor.png)) | 2026-12-28 | chat |
 
 ## Earlier rulings this replaces
 
@@ -74,8 +77,8 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 
 ## Agent defaults, unconfirmed
 
-- CF19: both blocks are named Divided Vertical Slab. Neither has an item, so the name shows only when looking at one.
-- CF20: the 4 inner doubles missing from the old sheet leave JEI like the others. Item stacks of doubles turn into their two pieces.
+- CF19: now that both show in JEI (CF44), they are Divided Vertical Slab (Horizontal) and (Vertical), the endings FramedBlocks uses.
+- CF44: double items keep today's recipes (their two pieces, or the Framing Saw) and drop themselves when broken.
 - Crafting patterns only where the block is made straight from Framed Blocks (or by CF2, CF3, CF12, CF25); pairs such as Stairs and
   Vertical Stairs turn into each other 1 to 1; every other shape is made in the Framing Saw only. Trapdoor: 6 Framed Blocks -> 2.
 - The saw gives as much as today, or as Copycats+ gives per zinc for shapes only it has. For slabs, bouncy and glowing cubes that equals crafting.
@@ -108,14 +111,25 @@ Read from the code of FramedBlocks 6.8.6, Copycats+ 2.2.2 and Create 0.5.1.i, th
 - **Framed Gate and short door (Dramatic Doors):** same size, opening and redstone. The gate opens alone and is broken by pistons.
   The short door opens together with a matching door beside it, lies flat against a wall it is placed on, holds water, is opened by
   villagers (wood), and can be pushed by pistons, since its method against that does not take effect in the jar.
+- **Flowing water through partial blocks:** no mod in the pack does it. All 427 jars, nested ones included, were searched for code that changes how
+  fluids flow; what exists covers water wheels, thin ice, worldgen, own fluids and similar. Vanilla rule: fences and slabs take a full
+  source, flowing water stops at them (D12).
 - **Outline:** Copycats+ has it on 9 blocks and Create on 2; the lists say where it must be added.
 
 ## JEI: what leaves, what stays
 
 [Grid of all items in order](renders/creative_frames/jei_order.png). FramedBlocks, Copycats+, Create's two copycats and the seven headstocks
-show 193 items today. 68 leave: 35 doubles, 23 framed items whose shape the copycat block takes over, 7 copycat items whose framed version
-stays (CF27), 3 tools. 26 are new: 23 blocks, the Horizontal Layer item, and the two tall framed doors, counted here because they move
-over from Dramatic Doors. Result: 151 items in 145 list rows. Hidden items keep working until converted.
+show 193 items today. 33 leave: 23 framed items whose shape the copycat block takes over, 7 copycat items whose framed version stays
+(CF27), 3 tools. 26 are new: 23 blocks, the Horizontal Layer item, and the two tall framed doors, counted here because they move over from
+Dramatic Doors. Result: 186 items in 180 list rows. Hidden items keep working until converted.
+
+The three items that stay (read from the code):
+
+| Item | Use today | After the merge |
+|---|---|---|
+| Framed Blueprint | Sneak and right-click a framed block copies its type, inner block, glow, walk-through and reinforcement; right-click places a copy and takes every part from the inventory; sneak and right-click in the air clears it. No fluids inside, does not copy the direction | FramedBlocks shapes only (D11) |
+| Framed Key | Right-click locks the shape of a fence, wall, pane, stairs, vertical stairs or lattice, so new neighbors no longer change it; again unlocks | only the Lattice is left, the others become copycat blocks (D11) |
+| Framed Reinforcement | Right-click uses one up: the block resists explosions like obsidian and does not burn; a pickaxe that can mine obsidian takes it off again | FramedBlocks shapes only (D11) |
 
 ## Order
 
