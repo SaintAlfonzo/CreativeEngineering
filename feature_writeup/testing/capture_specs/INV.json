@@ -1,0 +1,611 @@
+{
+ "group": "INV",
+ "world": "inv_flat",
+ "client_config": {},
+ "tests": [
+  {
+   "id": "INV-COMP-1",
+   "covers": [],
+   "title": "PneumaticCraft compressed iron: untrimmed, then coast, sentry and ward trims (gold_ingot)",
+   "expect": "PneumaticCraft compressed iron: untrimmed, then coast, sentry and ward trims (gold_ingot): the trim follows the armor plates, nothing floats, is cut off or is missing (owner look).",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "cmd": "fill $X-6 $Y-1 $Z-4 $X+16 $Y-1 $Z+6 minecraft:smooth_stone"
+    },
+    {
+     "cmd": "fill $X-6 $Y $Z+6 $X+16 $Y+6 $Z+6 minecraft:gray_concrete"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+1 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"untrimmed\"}',ArmorItems:[{id:\"pneumaticcraft:compressed_iron_boots\",Count:1b},{id:\"pneumaticcraft:compressed_iron_leggings\",Count:1b},{id:\"pneumaticcraft:compressed_iron_chestplate\",Count:1b},{id:\"pneumaticcraft:compressed_iron_helmet\",Count:1b}]}"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+3 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"coast\"}',ArmorItems:[{id:\"pneumaticcraft:compressed_iron_boots\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:gold_ingot\"}}},{id:\"pneumaticcraft:compressed_iron_leggings\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:gold_ingot\"}}},{id:\"pneumaticcraft:compressed_iron_chestplate\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:gold_ingot\"}}},{id:\"pneumaticcraft:compressed_iron_helmet\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:gold_ingot\"}}}]}"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+5 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"sentry\"}',ArmorItems:[{id:\"pneumaticcraft:compressed_iron_boots\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:gold_ingot\"}}},{id:\"pneumaticcraft:compressed_iron_leggings\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:gold_ingot\"}}},{id:\"pneumaticcraft:compressed_iron_chestplate\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:gold_ingot\"}}},{id:\"pneumaticcraft:compressed_iron_helmet\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:gold_ingot\"}}}]}"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+7 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"ward\"}',ArmorItems:[{id:\"pneumaticcraft:compressed_iron_boots\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:gold_ingot\"}}},{id:\"pneumaticcraft:compressed_iron_leggings\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:gold_ingot\"}}},{id:\"pneumaticcraft:compressed_iron_chestplate\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:gold_ingot\"}}},{id:\"pneumaticcraft:compressed_iron_helmet\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:gold_ingot\"}}}]}"
+    },
+    {
+     "look": {
+      "from": "$X+4.0 $Y+1.3 $Z-0.4",
+      "at": "$X+4.0 $Y+1.1 $Z+3.0"
+     }
+    },
+    {
+     "wait": "chunks"
+    },
+    {
+     "wait": "40"
+    }
+   ],
+   "capture": [
+    {
+     "name": "",
+     "crop": "full",
+     "max_edge": 1920,
+     "hide": [
+      "chat",
+      "hand",
+      "crosshair",
+      "hud",
+      "toasts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "INV-IRON-1",
+   "covers": [],
+   "title": "vanilla iron (reference): untrimmed, then coast, sentry and ward trims (gold_ingot)",
+   "expect": "vanilla iron (reference): untrimmed, then coast, sentry and ward trims (gold_ingot): the trim follows the armor plates, nothing floats, is cut off or is missing (owner look).",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "cmd": "fill $X-6 $Y-1 $Z-4 $X+16 $Y-1 $Z+6 minecraft:smooth_stone"
+    },
+    {
+     "cmd": "fill $X-6 $Y $Z+6 $X+16 $Y+6 $Z+6 minecraft:gray_concrete"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+1 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"untrimmed\"}',ArmorItems:[{id:\"minecraft:iron_boots\",Count:1b},{id:\"minecraft:iron_leggings\",Count:1b},{id:\"minecraft:iron_chestplate\",Count:1b},{id:\"minecraft:iron_helmet\",Count:1b}]}"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+3 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"coast\"}',ArmorItems:[{id:\"minecraft:iron_boots\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:gold_ingot\"}}},{id:\"minecraft:iron_leggings\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:gold_ingot\"}}},{id:\"minecraft:iron_chestplate\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:gold_ingot\"}}},{id:\"minecraft:iron_helmet\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:gold_ingot\"}}}]}"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+5 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"sentry\"}',ArmorItems:[{id:\"minecraft:iron_boots\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:gold_ingot\"}}},{id:\"minecraft:iron_leggings\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:gold_ingot\"}}},{id:\"minecraft:iron_chestplate\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:gold_ingot\"}}},{id:\"minecraft:iron_helmet\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:gold_ingot\"}}}]}"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+7 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"ward\"}',ArmorItems:[{id:\"minecraft:iron_boots\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:gold_ingot\"}}},{id:\"minecraft:iron_leggings\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:gold_ingot\"}}},{id:\"minecraft:iron_chestplate\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:gold_ingot\"}}},{id:\"minecraft:iron_helmet\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:gold_ingot\"}}}]}"
+    },
+    {
+     "look": {
+      "from": "$X+4.0 $Y+1.3 $Z-0.4",
+      "at": "$X+4.0 $Y+1.1 $Z+3.0"
+     }
+    },
+    {
+     "wait": "chunks"
+    },
+    {
+     "wait": "40"
+    }
+   ],
+   "capture": [
+    {
+     "name": "",
+     "crop": "full",
+     "max_edge": 1920,
+     "hide": [
+      "chat",
+      "hand",
+      "crosshair",
+      "hud",
+      "toasts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "INV-COPPER-1",
+   "covers": [],
+   "title": "Everything Copper copper: untrimmed, then coast, sentry and ward trims (diamond)",
+   "expect": "Everything Copper copper: untrimmed, then coast, sentry and ward trims (diamond): the trim follows the armor plates, nothing floats, is cut off or is missing (owner look).",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "cmd": "fill $X-6 $Y-1 $Z-4 $X+16 $Y-1 $Z+6 minecraft:smooth_stone"
+    },
+    {
+     "cmd": "fill $X-6 $Y $Z+6 $X+16 $Y+6 $Z+6 minecraft:gray_concrete"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+1 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"untrimmed\"}',ArmorItems:[{id:\"everythingcopper:copper_boots\",Count:1b},{id:\"everythingcopper:copper_leggings\",Count:1b},{id:\"everythingcopper:copper_chestplate\",Count:1b},{id:\"everythingcopper:copper_helmet\",Count:1b}]}"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+3 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"coast\"}',ArmorItems:[{id:\"everythingcopper:copper_boots\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:diamond\"}}},{id:\"everythingcopper:copper_leggings\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:diamond\"}}},{id:\"everythingcopper:copper_chestplate\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:diamond\"}}},{id:\"everythingcopper:copper_helmet\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:diamond\"}}}]}"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+5 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"sentry\"}',ArmorItems:[{id:\"everythingcopper:copper_boots\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:diamond\"}}},{id:\"everythingcopper:copper_leggings\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:diamond\"}}},{id:\"everythingcopper:copper_chestplate\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:diamond\"}}},{id:\"everythingcopper:copper_helmet\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:diamond\"}}}]}"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+7 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"ward\"}',ArmorItems:[{id:\"everythingcopper:copper_boots\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:diamond\"}}},{id:\"everythingcopper:copper_leggings\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:diamond\"}}},{id:\"everythingcopper:copper_chestplate\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:diamond\"}}},{id:\"everythingcopper:copper_helmet\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:diamond\"}}}]}"
+    },
+    {
+     "look": {
+      "from": "$X+4.0 $Y+1.3 $Z-0.4",
+      "at": "$X+4.0 $Y+1.1 $Z+3.0"
+     }
+    },
+    {
+     "wait": "chunks"
+    },
+    {
+     "wait": "40"
+    }
+   ],
+   "capture": [
+    {
+     "name": "",
+     "crop": "full",
+     "max_edge": 1920,
+     "hide": [
+      "chat",
+      "hand",
+      "crosshair",
+      "hud",
+      "toasts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "INV-ROSE-1",
+   "covers": [],
+   "title": "rose gold: untrimmed, then coast, sentry and ward trims (diamond)",
+   "expect": "rose gold: untrimmed, then coast, sentry and ward trims (diamond): the trim follows the armor plates, nothing floats, is cut off or is missing (owner look).",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "cmd": "fill $X-6 $Y-1 $Z-4 $X+16 $Y-1 $Z+6 minecraft:smooth_stone"
+    },
+    {
+     "cmd": "fill $X-6 $Y $Z+6 $X+16 $Y+6 $Z+6 minecraft:gray_concrete"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+1 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"untrimmed\"}',ArmorItems:[{id:\"creativeequipment:rose_gold_boots\",Count:1b},{id:\"creativeequipment:rose_gold_leggings\",Count:1b},{id:\"creativeequipment:rose_gold_chestplate\",Count:1b},{id:\"creativeequipment:rose_gold_helmet\",Count:1b}]}"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+3 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"coast\"}',ArmorItems:[{id:\"creativeequipment:rose_gold_boots\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:diamond\"}}},{id:\"creativeequipment:rose_gold_leggings\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:diamond\"}}},{id:\"creativeequipment:rose_gold_chestplate\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:diamond\"}}},{id:\"creativeequipment:rose_gold_helmet\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:diamond\"}}}]}"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+5 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"sentry\"}',ArmorItems:[{id:\"creativeequipment:rose_gold_boots\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:diamond\"}}},{id:\"creativeequipment:rose_gold_leggings\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:diamond\"}}},{id:\"creativeequipment:rose_gold_chestplate\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:diamond\"}}},{id:\"creativeequipment:rose_gold_helmet\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:diamond\"}}}]}"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+7 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"ward\"}',ArmorItems:[{id:\"creativeequipment:rose_gold_boots\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:diamond\"}}},{id:\"creativeequipment:rose_gold_leggings\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:diamond\"}}},{id:\"creativeequipment:rose_gold_chestplate\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:diamond\"}}},{id:\"creativeequipment:rose_gold_helmet\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:diamond\"}}}]}"
+    },
+    {
+     "look": {
+      "from": "$X+4.0 $Y+1.3 $Z-0.4",
+      "at": "$X+4.0 $Y+1.1 $Z+3.0"
+     }
+    },
+    {
+     "wait": "chunks"
+    },
+    {
+     "wait": "40"
+    }
+   ],
+   "capture": [
+    {
+     "name": "",
+     "crop": "full",
+     "max_edge": 1920,
+     "hide": [
+      "chat",
+      "hand",
+      "crosshair",
+      "hud",
+      "toasts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "INV-ECHO-1",
+   "covers": [],
+   "title": "echo: untrimmed, then coast, sentry and ward trims (gold_ingot)",
+   "expect": "echo: untrimmed, then coast, sentry and ward trims (gold_ingot): the trim follows the armor plates, nothing floats, is cut off or is missing (owner look).",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "cmd": "fill $X-6 $Y-1 $Z-4 $X+16 $Y-1 $Z+6 minecraft:smooth_stone"
+    },
+    {
+     "cmd": "fill $X-6 $Y $Z+6 $X+16 $Y+6 $Z+6 minecraft:gray_concrete"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+1 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"untrimmed\"}',ArmorItems:[{id:\"create_deep_dark:echo_armor_boots\",Count:1b},{id:\"create_deep_dark:echo_armor_leggings\",Count:1b},{id:\"create_deep_dark:echo_armor_chestplate\",Count:1b},{id:\"create_deep_dark:echo_armor_helmet\",Count:1b}]}"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+3 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"coast\"}',ArmorItems:[{id:\"create_deep_dark:echo_armor_boots\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:gold_ingot\"}}},{id:\"create_deep_dark:echo_armor_leggings\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:gold_ingot\"}}},{id:\"create_deep_dark:echo_armor_chestplate\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:gold_ingot\"}}},{id:\"create_deep_dark:echo_armor_helmet\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:gold_ingot\"}}}]}"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+5 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"sentry\"}',ArmorItems:[{id:\"create_deep_dark:echo_armor_boots\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:gold_ingot\"}}},{id:\"create_deep_dark:echo_armor_leggings\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:gold_ingot\"}}},{id:\"create_deep_dark:echo_armor_chestplate\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:gold_ingot\"}}},{id:\"create_deep_dark:echo_armor_helmet\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:gold_ingot\"}}}]}"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+7 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"ward\"}',ArmorItems:[{id:\"create_deep_dark:echo_armor_boots\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:gold_ingot\"}}},{id:\"create_deep_dark:echo_armor_leggings\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:gold_ingot\"}}},{id:\"create_deep_dark:echo_armor_chestplate\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:gold_ingot\"}}},{id:\"create_deep_dark:echo_armor_helmet\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:gold_ingot\"}}}]}"
+    },
+    {
+     "look": {
+      "from": "$X+4.0 $Y+1.3 $Z-0.4",
+      "at": "$X+4.0 $Y+1.1 $Z+3.0"
+     }
+    },
+    {
+     "wait": "chunks"
+    },
+    {
+     "wait": "40"
+    }
+   ],
+   "capture": [
+    {
+     "name": "",
+     "crop": "full",
+     "max_edge": 1920,
+     "hide": [
+      "chat",
+      "hand",
+      "crosshair",
+      "hud",
+      "toasts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "INV-FELSIC-1",
+   "covers": [],
+   "title": "felsic: untrimmed, then coast, sentry and ward trims (gold_ingot)",
+   "expect": "felsic: untrimmed, then coast, sentry and ward trims (gold_ingot): the trim follows the armor plates, nothing floats, is cut off or is missing (owner look).",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "cmd": "fill $X-6 $Y-1 $Z-4 $X+16 $Y-1 $Z+6 minecraft:smooth_stone"
+    },
+    {
+     "cmd": "fill $X-6 $Y $Z+6 $X+16 $Y+6 $Z+6 minecraft:gray_concrete"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+1 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"untrimmed\"}',ArmorItems:[{id:\"felsic_gear:felsic_boots\",Count:1b},{id:\"felsic_gear:felsic_leggings\",Count:1b},{id:\"felsic_gear:felsic_chestplate\",Count:1b},{id:\"felsic_gear:felsic_helmet\",Count:1b}]}"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+3 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"coast\"}',ArmorItems:[{id:\"felsic_gear:felsic_boots\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:gold_ingot\"}}},{id:\"felsic_gear:felsic_leggings\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:gold_ingot\"}}},{id:\"felsic_gear:felsic_chestplate\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:gold_ingot\"}}},{id:\"felsic_gear:felsic_helmet\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:gold_ingot\"}}}]}"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+5 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"sentry\"}',ArmorItems:[{id:\"felsic_gear:felsic_boots\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:gold_ingot\"}}},{id:\"felsic_gear:felsic_leggings\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:gold_ingot\"}}},{id:\"felsic_gear:felsic_chestplate\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:gold_ingot\"}}},{id:\"felsic_gear:felsic_helmet\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:gold_ingot\"}}}]}"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+7 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"ward\"}',ArmorItems:[{id:\"felsic_gear:felsic_boots\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:gold_ingot\"}}},{id:\"felsic_gear:felsic_leggings\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:gold_ingot\"}}},{id:\"felsic_gear:felsic_chestplate\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:gold_ingot\"}}},{id:\"felsic_gear:felsic_helmet\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:gold_ingot\"}}}]}"
+    },
+    {
+     "look": {
+      "from": "$X+4.0 $Y+1.3 $Z-0.4",
+      "at": "$X+4.0 $Y+1.1 $Z+3.0"
+     }
+    },
+    {
+     "wait": "chunks"
+    },
+    {
+     "wait": "40"
+    }
+   ],
+   "capture": [
+    {
+     "name": "",
+     "crop": "full",
+     "max_edge": 1920,
+     "hide": [
+      "chat",
+      "hand",
+      "crosshair",
+      "hud",
+      "toasts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "INV-DRAGON-1",
+   "covers": [],
+   "title": "dragon: untrimmed, then coast, sentry and ward trims (gold_ingot)",
+   "expect": "dragon: untrimmed, then coast, sentry and ward trims (gold_ingot): the trim follows the armor plates, nothing floats, is cut off or is missing (owner look).",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "cmd": "fill $X-6 $Y-1 $Z-4 $X+16 $Y-1 $Z+6 minecraft:smooth_stone"
+    },
+    {
+     "cmd": "fill $X-6 $Y $Z+6 $X+16 $Y+6 $Z+6 minecraft:gray_concrete"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+1 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"untrimmed\"}',ArmorItems:[{id:\"dragonloot:dragon_boots\",Count:1b},{id:\"dragonloot:dragon_leggings\",Count:1b},{id:\"dragonloot:dragon_chestplate\",Count:1b},{id:\"dragonloot:dragon_helmet\",Count:1b}]}"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+3 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"coast\"}',ArmorItems:[{id:\"dragonloot:dragon_boots\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:gold_ingot\"}}},{id:\"dragonloot:dragon_leggings\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:gold_ingot\"}}},{id:\"dragonloot:dragon_chestplate\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:gold_ingot\"}}},{id:\"dragonloot:dragon_helmet\",Count:1b,tag:{trim:{pattern:\"armor_trims:coast\",material:\"minecraft:gold_ingot\"}}}]}"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+5 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"sentry\"}',ArmorItems:[{id:\"dragonloot:dragon_boots\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:gold_ingot\"}}},{id:\"dragonloot:dragon_leggings\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:gold_ingot\"}}},{id:\"dragonloot:dragon_chestplate\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:gold_ingot\"}}},{id:\"dragonloot:dragon_helmet\",Count:1b,tag:{trim:{pattern:\"armor_trims:sentry\",material:\"minecraft:gold_ingot\"}}}]}"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+7 $Y $Z+3 {Rotation:[180f,0f],NoBasePlate:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"ward\"}',ArmorItems:[{id:\"dragonloot:dragon_boots\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:gold_ingot\"}}},{id:\"dragonloot:dragon_leggings\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:gold_ingot\"}}},{id:\"dragonloot:dragon_chestplate\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:gold_ingot\"}}},{id:\"dragonloot:dragon_helmet\",Count:1b,tag:{trim:{pattern:\"armor_trims:ward\",material:\"minecraft:gold_ingot\"}}}]}"
+    },
+    {
+     "look": {
+      "from": "$X+4.0 $Y+1.3 $Z-0.4",
+      "at": "$X+4.0 $Y+1.1 $Z+3.0"
+     }
+    },
+    {
+     "wait": "chunks"
+    },
+    {
+     "wait": "40"
+    }
+   ],
+   "capture": [
+    {
+     "name": "",
+     "crop": "full",
+     "max_edge": 1920,
+     "hide": [
+      "chat",
+      "hand",
+      "crosshair",
+      "hud",
+      "toasts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "INV-APPLE-1",
+   "covers": [],
+   "title": "The three nine-apple blocks, front and top",
+   "expect": "The three nine-apple blocks, front and top (owner picks the preferred one for 1.4.0).",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "cmd": "fill $X-6 $Y-1 $Z-4 $X+16 $Y-1 $Z+6 minecraft:smooth_stone"
+    },
+    {
+     "cmd": "fill $X-6 $Y $Z+6 $X+16 $Y+6 $Z+6 minecraft:gray_concrete"
+    },
+    {
+     "cmd": "setblock $X+1 $Y+0 $Z+3 vinery:apple_bag"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+1 $Y+1.0 $Z+3 {Marker:1b,Invisible:1b,NoGravity:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"Apple Bag (Vinery)\"}'}"
+    },
+    {
+     "cmd": "setblock $X+3 $Y+0 $Z+3 fruitsdelight:apple_crate"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+3 $Y+1.0 $Z+3 {Marker:1b,Invisible:1b,NoGravity:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"Apple Crate (Fruits Delight)\"}'}"
+    },
+    {
+     "cmd": "setblock $X+5 $Y+0 $Z+3 quark:apple_crate"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+5 $Y+1.0 $Z+3 {Marker:1b,Invisible:1b,NoGravity:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"Apple Crate (Quark)\"}'}"
+    },
+    {
+     "look": {
+      "from": "$X+3 $Y+2.4 $Z+0",
+      "at": "$X+3.0 $Y+0.6 $Z+3.0"
+     }
+    },
+    {
+     "wait": "chunks"
+    },
+    {
+     "wait": "40"
+    }
+   ],
+   "capture": [
+    {
+     "name": "",
+     "crop": "full",
+     "max_edge": 1920,
+     "hide": [
+      "chat",
+      "hand",
+      "crosshair",
+      "hud",
+      "toasts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "INV-APPLE-2",
+   "covers": [],
+   "title": "The three nine-apple blocks, corner view",
+   "expect": "The three nine-apple blocks, corner view (owner picks the preferred one for 1.4.0).",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "cmd": "fill $X-6 $Y-1 $Z-4 $X+16 $Y-1 $Z+6 minecraft:smooth_stone"
+    },
+    {
+     "cmd": "fill $X-6 $Y $Z+6 $X+16 $Y+6 $Z+6 minecraft:gray_concrete"
+    },
+    {
+     "cmd": "setblock $X+1 $Y+0 $Z+3 vinery:apple_bag"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+1 $Y+1.0 $Z+3 {Marker:1b,Invisible:1b,NoGravity:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"Apple Bag (Vinery)\"}'}"
+    },
+    {
+     "cmd": "setblock $X+3 $Y+0 $Z+3 fruitsdelight:apple_crate"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+3 $Y+1.0 $Z+3 {Marker:1b,Invisible:1b,NoGravity:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"Apple Crate (Fruits Delight)\"}'}"
+    },
+    {
+     "cmd": "setblock $X+5 $Y+0 $Z+3 quark:apple_crate"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+5 $Y+1.0 $Z+3 {Marker:1b,Invisible:1b,NoGravity:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"Apple Crate (Quark)\"}'}"
+    },
+    {
+     "look": {
+      "from": "$X+6.5 $Y+2.2 $Z+0",
+      "at": "$X+3.4 $Y+0.5 $Z+3.0"
+     }
+    },
+    {
+     "wait": "chunks"
+    },
+    {
+     "wait": "40"
+    }
+   ],
+   "capture": [
+    {
+     "name": "",
+     "crop": "full",
+     "max_edge": 1920,
+     "hide": [
+      "chat",
+      "hand",
+      "crosshair",
+      "hud",
+      "toasts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "INV-APPLE-3",
+   "covers": [],
+   "title": "The three nine-apple blocks, from below",
+   "expect": "The three nine-apple blocks, from below (owner picks the preferred one for 1.4.0).",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "cmd": "fill $X-6 $Y-1 $Z-4 $X+16 $Y-1 $Z+6 minecraft:smooth_stone"
+    },
+    {
+     "cmd": "fill $X-6 $Y $Z+6 $X+16 $Y+6 $Z+6 minecraft:gray_concrete"
+    },
+    {
+     "cmd": "setblock $X+1 $Y+2 $Z+3 vinery:apple_bag"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+1 $Y+3.0 $Z+3 {Marker:1b,Invisible:1b,NoGravity:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"Apple Bag (Vinery)\"}'}"
+    },
+    {
+     "cmd": "setblock $X+3 $Y+2 $Z+3 fruitsdelight:apple_crate"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+3 $Y+3.0 $Z+3 {Marker:1b,Invisible:1b,NoGravity:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"Apple Crate (Fruits Delight)\"}'}"
+    },
+    {
+     "cmd": "setblock $X+5 $Y+2 $Z+3 quark:apple_crate"
+    },
+    {
+     "cmd": "summon minecraft:armor_stand $X+5 $Y+3.0 $Z+3 {Marker:1b,Invisible:1b,NoGravity:1b,CustomNameVisible:1b,CustomName:'{\"text\":\"Apple Crate (Quark)\"}'}"
+    },
+    {
+     "look": {
+      "from": "$X+3 $Y+0.6 $Z+0.5",
+      "at": "$X+3.0 $Y+2.6 $Z+3.0"
+     }
+    },
+    {
+     "wait": "chunks"
+    },
+    {
+     "wait": "40"
+    }
+   ],
+   "capture": [
+    {
+     "name": "",
+     "crop": "full",
+     "max_edge": 1920,
+     "hide": [
+      "chat",
+      "hand",
+      "crosshair",
+      "hud",
+      "toasts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "INV-APPLE-4",
+   "covers": [],
+   "title": "The three nine-apple blocks in the inventory",
+   "expect": "Icons of the three blocks (owner picks).",
+   "steps": [
+    {
+     "macro": "clean_shot"
+    },
+    {
+     "cmd": "give @s vinery:apple_bag"
+    },
+    {
+     "cmd": "give @s fruitsdelight:apple_crate"
+    },
+    {
+     "cmd": "give @s quark:apple_crate"
+    },
+    {
+     "screen": "inventory"
+    },
+    {
+     "wait": "20"
+    }
+   ],
+   "capture": [
+    {
+     "name": "",
+     "crop": "gui",
+     "hide": [
+      "chat",
+      "toasts"
+     ]
+    }
+   ]
+  }
+ ]
+}

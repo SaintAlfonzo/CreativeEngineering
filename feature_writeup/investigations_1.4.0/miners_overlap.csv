@@ -1,0 +1,51 @@
+item,name,hunger_saturation_effects,source,counterparts,counterpart_values,counterpart_source,recommendation,note
+miners_delight:copper_pot,Copper Pot,,"5 copper ingots, wooden shovel, water bucket",Cooking Pot (farmersdelight:cooking_pot),,"5 iron ingots, 2 bricks, wooden shovel, water bucket",keep both,4 ingredient slots against 6; own JEI category and leftover slot
+miners_delight:sticky_basket,Sticky Basket,,"4 sticks, 3 cobwebs",Basket (farmersdelight:basket),,"4 bamboo, 3 canvas",keep both,"same function (27 slots, pulls items in); the cave route needs no bamboo"
+miners_delight:stuffed_squid,Stuffed Squid,,"pot: squid, 2 rice, carrot or cave carrot, egg, onion; placed and served in bowls",Cooked Stuffed Cod (oceansdelight:cooked_stuffed_cod); Stuffed Pufferfish (oceanic_delight:stuffed_pufferfish),6 / 9.6,"stuffed cod is cooked, stuffed pufferfish is a pot meal",keep,different fish
+miners_delight:fake_meatloaf,Fake Meatloaf,,"pot: 3 baked cave carrots (one may be a carrot), onion; placed and served",,,,settled,"renamed Veggie Meatloaf, baked cave carrot only (dishes/meals #68, #70), in the 1.4.0 build"
+miners_delight:glazed_arachnid_limbs,Glazed Arachnid Limbs,,"craft: 4 baked spider legs, 2 glow berries, honey bottle, cooked rice, bowl; placed and served",,,,no overlap,only spider feast
+miners_delight:wild_cave_carrots,Wild Cave Carrots,,cave worldgen; cut into gossypium and cave carrots,,,,no overlap,
+miners_delight:gossypium,Gossypium,,cave worldgen; 1 -> 2 string; compost,Cotton (rusticdelight:cotton_boll),,"farm crop, 1 -> 1 string",keep both,"gossypium is the cotton genus, but this is a cave flower"
+miners_delight:cave_carrot_crate,Cave Carrot Crate,,9 cave carrots,Carrot Crate (farmersdelight:carrot_crate),,9 carrots,keep both,each crop has its crate
+miners_delight:cave_carrot,Cave Carrot,3 / 1.5,cave crop,Carrot (minecraft:carrot),3 / 3.6,farm crop,keep both,rates ruled in B40; 37 recipes use it
+miners_delight:baked_cave_carrot,Baked Cave Carrot,5 / 4.5,"smelt, smoke or campfire a cave carrot",,,,no overlap,
+miners_delight:copper_carrot,Copper Carrot,3 / 2.7 minecraft:poison 1 30s,8 copper ingots and a cave carrot; mineshaft chests,Golden Carrot (minecraft:golden_carrot),6 / 7.2 minecraft:regeneration 2 5s; minecraft:absorption 1 120s; farmersdelight:nourishment 1 120s,8 gold nuggets and a carrot,settled,"effects #25, potions/effects #17"
+miners_delight:pasta_with_veggieballs,Pasta with Veggieballs,12 / 24 farmersdelight:comfort 1 240s,"pot: baked cave carrot or vegan patty, pasta, tomato sauce",Pasta with Meatballs (farmersdelight:pasta_with_meatballs),12 / 19.2 farmersdelight:comfort 1 240s,"pot: minced beef, pasta, tomato sauce",keep both,vegetable and meat version
+miners_delight:cave_soup,Cave Soup,10 / 8 farmersdelight:comfort 1 240s,"pot: cave carrot, red mushroom, 2 brown mushrooms",Mushroom Stew (minecraft:mushroom_stew),6 / 7.2,"red and brown mushroom, bowl",keep both,pot meal against hand craft
+miners_delight:vegan_patty,Vegan Patty,3 / 0.9,cut a baked cave carrot -> 2,Cooked Veggie Patty (veggiesdelight:cooked_vegetarian_patty),6 / 9.6,cook the raw patty; also cut a baked cave carrot -> 2,change recipe,choice 2
+miners_delight:vegan_hamburger,Vegan Hamburger,11 / 17.6,burger craft,Hamburger (farmersdelight:hamburger); Vegetarian Burger (veggiesdelight:vegetarian_burger),11 / 17.6; 12 / 19.2,burger crafts,owner picks in game,merges/dishes #13; recipe clash fixed by the uncommitted sandwiches.js
+miners_delight:vegan_wrap,Vegan Wrap,10 / 14,"craft: bread, onion, baked cave carrot or vegan patty",Mutton Wrap (farmersdelight:mutton_wrap),10 / 16,wrap craft with cooked mutton,keep both,tortilla change is breads-and-dough #5
+miners_delight:vegan_steak_and_potatoes,Vegan Steak and Potatoes,12 / 14.4 farmersdelight:nourishment 1 240s,"craft: baked potato, baked cave carrot or vegan patty, onion, cooked rice, bowl",Steak and Potatoes (farmersdelight:steak_and_potatoes),12 / 19.2 farmersdelight:nourishment 1 240s,"craft: baked potato, patty (uncommitted: cooked beef), onion, cooked rice, bowl",keep both,clash through the patty tag is fixed in the uncommitted farmersdelight/recipes.js
+miners_delight:moss,Moss,1 / 0.1,moss block cut with shears on the cutting board -> 4; no recipe uses it,Moss Clump (immersive_weathering:moss_clump),1 / 0.4,moss block -> 4 by hand; 20 recipes use it,merge into Moss Clump,choice 1
+miners_delight:bat_wing,Bat Wing,1 / 0.2 minecraft:nausea 1 30s 40%,bat drop,,,,no overlap,only bat line in the pack
+miners_delight:smoked_bat_wing,Smoked Bat Wing,3 / 0.9,smoke a bat wing,,,,no overlap,
+miners_delight:bat_rolls,Bat Rolls,7 / 6.3,pot,,,,no overlap,
+miners_delight:bat_cookie,Bat Cookie,1 / 0.1,"oven, 12",,,,no overlap,
+miners_delight:improvised_barbecue_stick,Improvised Skewer,7 / 9.8,cook the raw skewer,Barbecue Skewer (farmersdelight:barbecue_stick); Vegetable Skewer (barbequesdelight:grilled_vegetable_skewer),8 / 14.4; 5 / 5 minecraft:regeneration 1 60s 25%,grilled skewers,keep both,part of the skewer family
+miners_delight:bat_soup,Bat Soup,7 / 6.3,pot,,,,no overlap,
+miners_delight:silverfish_eggs,Silverfish Eggs,1 / 0.1,silverfish and infested blocks,,,,no overlap,"insect, not fish roe"
+miners_delight:weird_caviar,Weird Caviar,5 / 1.5,3 silverfish eggs and a bowl,Caviar (oceanic_delight:salmon_eggs),3 / 4.8,"salmon knife kill, chests, net, trader",keep both,insect eggs; only the name is close (owner kept both in caviar and meal sheets)
+miners_delight:arthropod,Arthropod,3 / 0.9 minecraft:nausea 1 30s 40%,"spider, cave spider and silverfish drops; cut a spider leg -> 2",Maggot (alexsmobs:maggot); Mite Crust (endersdelight:mite_crust),1 / 0.4; 1 / 0.2 minecraft:nausea 1 10s,insect meats of other mods,keep,choice 4 (shared tag)
+miners_delight:cooked_arthropod,Cooked Arthropod,5 / 1.5,cook an arthropod,,,,no overlap,
+miners_delight:insect_sandwich,Insect Sandwich,10 / 11,"sandwich craft, 2",,,,no overlap,
+miners_delight:insect_wrap,Insect Wrap,12 / 13.2,wrap craft,Mutton Wrap (farmersdelight:mutton_wrap),10 / 16,wrap craft,keep both,tortilla change is breads-and-dough #5
+miners_delight:insect_stew,Insect Stew,8 / 7.2,pot,,,,no overlap,
+miners_delight:seasoned_arthropods,Seasoned Arthropods,14 / 21 farmersdelight:comfort 1 240s,"craft: cooked arthropod or crunchy bar, weird caviar, bowl",,,,no overlap,
+miners_delight:spider_leg,Spider Leg,6 / 2.4,spider drop,,,,no overlap,no other spider meat; Cave Skewer takes it (ruled 2026-11-17)
+miners_delight:baked_spider_leg,Baked Spider Leg,10 / 4,cook a spider leg,,,,no overlap,
+miners_delight:plate_of_glazed_arachnid_limbs,Plate of Glazed Arachnid Limbs,12 / 19.2 farmersdelight:nourishment 1 240s,serving of the feast,,,,no overlap,
+miners_delight:plate_of_fake_meatloaf,Plate of Fake Meatloaf,8 / 10.4 farmersdelight:comfort 1 120s,serving of the feast,,,,settled,see the feast
+miners_delight:cave_hamburger,Cave Hamburger,12 / 14.4,burger craft with smoked bat wing,Hamburger (farmersdelight:hamburger),11 / 17.6,burger craft,owner picks in game,dish-merges #1
+miners_delight:crunchy_bar,Crunchy Bar,7 / 6.3,"insect bar, 4",,,,no overlap,
+miners_delight:nutritional_bar,Nutritional Bar,10 / 11,"4 crunchy bars, 2 wheat, honey -> 4",Nutrient Bar (biomancy:nutrient_bar),9 / 32.4,9 nutrient paste,keep both,only the names are close
+miners_delight:golden_nutritional_bar,Golden Nutritional Bar,10 / 16 farmersdelight:nourishment 1 120s,8 gold nuggets and a nutritional bar,Nutrient Bar (biomancy:nutrient_bar),9 / 32.4,9 nutrient paste,keep both,always-eat is in the 1.4.0 build
+miners_delight:tentacles_on_a_stick,Tentacles on a Stick,4 / 1.6,none,,,,already removed,hidden
+miners_delight:squid,Squid,3 / 0.9 minecraft:blindness 1 30s 40%,"squid kill, fishing, cat gift",Raw Calamari (rusticdelight:calamari),2 / 0.8,cut from a squid,settled,dishes/ocean #3 (squid -> calamari and ink)
+miners_delight:glow_squid,Glow Squid,3 / 0.9 minecraft:glowing 1 30s,"glow squid kill, fishing",Glowing Calamari (creativedelight:glowing_calamari),2 / 0.8 minecraft:glowing 1 30s,cut from a glow squid,settled,dishes/ocean #3
+miners_delight:baked_squid,Baked Squid,6 / 4.8,cook a squid,Cooked Calamari (rusticdelight:cooked_calamari),5 / 6,cook calamari,settled,whole and cut forms
+miners_delight:tentacles,Tentacles,1 / 0.1,none,,,,already removed,hidden
+miners_delight:baked_tentacles,Baked Tentacles,2 / 0.4,none,,,,already removed,hidden
+miners_delight:squid_sandwich,Squid Sandwich,10 / 9,sandwich craft with cooked squid,,,,no overlap,
+miners_delight:takoyaki,Takoyaki,12 / 13.2 farmersdelight:comfort 1 240s,"pot: 2 tentacles (calamari, squid), dough, onion",Takoyaki (oceanic_delight:takoyaki),9 / 9,"pot: 1 tentacle, dough, egg, kelp -> 2","merge, this one stays",ocean_merges_left.md choice 1
+miners_delight:bowl_of_stuffed_squid,Bowl of Stuffed Squid,10 / 16 farmersdelight:nourishment 1 240s,serving of the feast,,,,keep,see the feast
+miners_delight:glow_ink_pasta,Glow Ink Pasta,14 / 30.8 minecraft:glowing 1 60s; farmersdelight:comfort 1 240s,"pot: raw fish, pasta, glow berries, glow ink sac",Glowing Ink Pasta (hostiledelight:glowpasta); Squid Ink Pasta (farmersdelight:squid_ink_pasta),9 / 16.2; 14 / 21 farmersdelight:comfort 1 240s,"pot: cod (1.4.0: any raw fish), Glowing Sauce, pasta; pot: raw fish, pasta, tomato, ink sac","keep, rename the other",ocean_merges_left.md choice 2

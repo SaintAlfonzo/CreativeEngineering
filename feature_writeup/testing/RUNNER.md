@@ -1,12 +1,14 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-27 15:13
+Updated: 2026-12-27 18:31
 State: idle
 Runner: -
 ETA: -
 Phase: done
-Run: r1227lp2 finished 2026-12-27 15:13: 1/1 steps done; qrun.py drive status r1227lp2
+Run: inv1227 finished 2026-12-27 18:31: inv1227: 11 owner shots (trims on the kept sets, apple blocks) plus 8 steel shots; plan_1.4.0_investigations.md step 3
+Previous: r1227dh finished 2026-12-27 18:17: Distant Horizons 3.4.1 against 3.0.2 (performance-and-server #49); testing ended by the owner, old3 cut off
+Previous: r1227lp2 finished 2026-12-27 15:13: 1/1 steps done; qrun.py drive status r1227lp2
 Previous: ip2 finished 2026-12-27 12:56: ip2 perf suite lootpiles: see plan_item_piles.md
 Previous: ip1 finished 2026-12-27 11:57: ip1 perf suite lootpiles: 17 windows, no failure
 Previous: r1226i finished 2026-12-27 01:14: 2/2 steps done; qrun.py drive status r1226i

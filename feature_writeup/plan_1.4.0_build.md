@@ -38,7 +38,7 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B12 | `potions/potions #4`, `#10` | Keep both placeholder reagents (close `#4`, drop the TODO comment); Conduit Power, Dolphin's Grace and Hero of the Village stay unbrewable |
 | B13 | `recipes/materials #7` | "every recipe that takes them, determine which single leaf crafts should stay, like cherry blossom tea": list the single-leaf crafts kept |
 | B14 | `recipes/wood #5`, `recipes/engineering #9` | The wooden water bucket works in every water bucket recipe (the Every Compat report is in the investigation plan) |
-| B15 | `items/starter-kit #1` | Only the animal and food dictionaries (the book list is in the investigation plan) |
+| B15 | `items/starter-kit #1` | Replaced by B84 |
 | B16 | `storage-and-item-loss #16`, `kitchen #43`, `items/storage-and-item-loss #14` | Lunchboxes eat in loop order by default, button for the others. "keep current tiers as final": `#14` closed without a build |
 | B17 | `interface #28`, `ui/effects #10` | Bigger JEI effect box (about 1.5x height); long provider lists of Dioxide and Collapsing collapse to one entry |
 | B18 | `mob-and-block-tweaks #21` | "colored 1 pixel line in the color of the golden outline used elsewhere with engineers guis" |
@@ -95,7 +95,7 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B69 | `jei/jei-ordering #2` | The run captures the JEI pages as links and fills all sections in the current order; the owner revises afterward |
 | B70 | `gear/tuning #17` | "keep endstone knife and make it copy stones values, purpur should copy flint's values, remove dragon egg shell knife". Stacks of the egg shell knife become the netherite knife (A7) |
 | B71 | `gear/tuning #22` | The dragon tooth knife is the best knife, above netherite: about 6.5 damage, other stats in line with dragon gear, magic damage, smithed from a netherite knife and a dragon tooth |
-| B72 | `gear/tuning #14`, `#16` | Trims on full standard armor only, no chainmail, leather, cloth or unique models. Keep iron, golden, diamond, netherite, copper, rose gold, echo, felsic, dragon and the turtle helmet; remove leather and chainmail. IE steel and PneumaticCraft compressed iron stay as today until the owner has seen their renders |
+| B72 | `gear/tuning #14`, `#16` | Trims on full standard armor only, no chainmail, leather, cloth or unique models. Keep iron, golden, diamond, netherite, copper, rose gold, echo, felsic, dragon and the turtle helmet; remove leather and chainmail. IE steel and PneumaticCraft compressed iron: B85 |
 | B73 | `gear/tuning #16` | "postpone run measure": no trim cost measurement in 1.4.0 runs |
 | B74 | `gear/shields #4` | "The code, 40 to 100": raise the shipped shield config (and `configs_edited`) to the code's physical values |
 | B77 | `structures/sky #4` | Start round. The nine per-chunk island features (1 per 47 x 47 chunks) are thinned to about 1 per 100 x 100 and moved to y 150 to 230; the structure stays at B9's 1 per 400 |
@@ -105,6 +105,21 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B81 | `blocks/new #12` | Start round: Rare Ice is removed; the owner accepts that items frozen inside placed blocks are lost |
 | B82 | `gameplay/misc #9` | Start round: a name box in the grindstone screen, active with one item in; taking the item only renames it |
 | B83 | `alcohol/vineryport #29` | Start round: "remove the vinery pot, ensure hearth and harvests has heavy behavior and expands to 2x2 when placed as so" |
+| B84 | `items/starter-kit #1` | "swap food dict for diet log": the kit holds the Animal Dictionary and the Diet Log. No Food Dictionary, no Liquid Diet Log, and the mods' own first-join books are turned off |
+| B85 | `gear/tuning #14`, `#16`, `gear-tuning #12` | "drop trims from both steel armors" (IE steel, PneumaticCraft compressed iron). Copper, echo and felsic keep trims and their drawing is fixed (today the whole suit is tinted) |
+| B86 | `merges/materials #4` | The Fruits Delight crate is the preferred nine-apple block, for the crate and sack update; no merge now |
+| B87 | `shields #8` | Dispenser fire charges block like other fireballs; Toxin ticks are never blocked; the dragon-breathing fan counts as magic; barbed wire, razor wire, bamboo spikes and guardian spines follow the cactus rule (diamond up); echo and felsic block 100 % of fire |
+| B88 | `shields #8` | "split burning bites and rounds between fire and physical damage. shields cant block lava" |
+| B89 | `shields #9` | "shielding downward before falling on an icicle/dripstone will block the damage as physical" |
+| B90 | `shields #9` | Hits without a position get one and block at the physical value: explosions facing the blast, turret bullets facing the bullet, falling blocks (anvils, dripstone, icicles) looking up |
+| B91 | `shields #8` | The rounding stays: a hit that leaves less than 1 damage is fully blocked |
+| B92 | `performance-and-server #53`, `wood-recipes #2`, `#5` | Remove smoked, rubber and spirit wood, the Biomes O' Plenty variants of Lightman's Currency, Steam 'n' Rails and Dramatic Doors, and the leftovers of woods already cut; the pack's own stacks and placed blocks become oak. Treated wood in Every Compat: "not in 1.4.0, pin to building update" |
+| B93 | `wood-recipes #3`, `#4` | Add Handcrafted furniture recipes for ancient, azalea, blossom, twisted and cherry (after one JEI check); racks and fruit basket in blossom and cherry; tray, basin and cutting board in those five woods and a cherry composter; cherry processing and door recipes. Driftwood: "keep the set, driftwood logs craft to planks, washing logs in create fan creates driftwood" (B78 goes further and stands) |
+| B94 | `mod-integration #254` | A baked cave carrot cuts only into the Cave Carrot Patty; Weird Caviar and Seasoned Arthropods are meat meals; Maggot and Mite Crust join the insect meat tag |
+| B95 | `mod-integration #254`, `#255` | "disable the 2 miners foods and pin them in the cave update, use the current 2 dishes in the pack": Miner's Takoyaki and Glow Ink Pasta off, Oceanic's Takoyaki and Hostile's Glowing Ink Pasta stay as they are. Miner's Moss is disabled and pinned the same way |
+| B96 | `ocean-foods #5`, `canning #29` | Assemblies for the Shrimp, Egg, Caviar, Sea Pickle, Fugu and Elder Guardian Roll (the last two then give 2); Catfish and Flying Fish join the fish tags; heatless crafts for the 12 pot meals; cans for Caviar and Shrimp only; caviar in the Tobiko Roll and one slice of the Salmon Maki hand craft; no fish eggs in Fish and Chips and Cabbage Rolls |
+| B97 | `ui/loadingtips #3`, `interface #45` to `#47` | Tips of Creative Compat and Creative Delight are reviewed ([owner's words](investigations_1.4.0/loading_tips_review.md)); every other jar's tips wait for the owner. A scratch test verifies the behavior of every accepted tip. Nether and End tips show only after the player first enters that dimension. "update all tips to reflect current pack behavior" |
+| B98 | `interface #47` | The village pause after 5 lost Iron Golems stays 20 minutes; only the config comment is corrected |
 
 Ruled earlier and part of this run: `alcohol/vineryport #29`, `gear/shields #3`, `gameplay/misc #9` (renaming goes in
 the grindstone, `gear-tuning #6`), `misc-gameplay #5` (End only), `potions/potions #7` (the two brews of food plan 4.20).
@@ -124,7 +139,44 @@ wins; audit defaults no ruling names stand as written there.
 ## Investigation results
 
 Written here by the [investigation run](plan_1.4.0_investigations.md): one line per item with a link to its report, the
-owner's ruling, and the work it adds to the Order table. Empty until that run; if it has not run, build without it.
+owner's ruling, and the work it adds to the Order table. Run 2026-12-27; reports and images are in
+[investigations_1.4.0/](investigations_1.4.0/) and [renders](renders/investigations_1.4.0/). Each report says what it did
+not verify. Read the report before building its line.
+
+| Item | Report | Ruling | Work added (step) |
+|---|---|---|---|
+| Starter books (B15) | [starter_books.md](investigations_1.4.0/starter_books.md) | B84 | 2: kit; `giveBookOnStartup` off (Alex's Mobs); `giveBooksOnFirstJoin` off (Raspberry Pie) in `defaultconfigs/`, `configs_edited/` and on the live server at deploy |
+| Trim renders (B25) | [renders.md](investigations_1.4.0/renders.md) 1, [IE steel](renders/investigations_1.4.0/ie_steel_all_trims_front.png), [other sets](renders/investigations_1.4.0/trims_other_sets.png) | B85 | 2: trim tag; 3: client mixin so the trim layer uses the trim texture on every item |
+| Apple blocks (B22) | [renders.md](investigations_1.4.0/renders.md) 2, [blocks](renders/investigations_1.4.0/apple_blocks.png) | B86 | none |
+| Shield matrix | [shields_matrix.md](investigations_1.4.0/shields_matrix.md), [table](investigations_1.4.0/shields_matrix.csv) | B87 to B91 | 3: damage tags; 6: Creative Equipment code and config, with B74 |
+| Wood types (B14, B75) | [wood_types.md](investigations_1.4.0/wood_types.md), [table](investigations_1.4.0/wood_types.csv) | B92, B93, B78 | 2: recipes; 3: cuts, swaps, dictionary keys; 4: new kitchen blocks |
+| Miner's overlaps (B40) | [miners_overlap.md](investigations_1.4.0/miners_overlap.md) | B94, B95 | 2: recipes, tag, `meals.csv` cells; 4: the disabled items if a jar must hide them |
+| Seafood merges (B42) | [ocean_merges_left.md](investigations_1.4.0/ocean_merges_left.md) | B95, B96 | 2: tags, recipes; 7: two cans |
+| Caviar recipes (B43) | [caviar_recipes.md](investigations_1.4.0/caviar_recipes.md) | B96 | 2: recipes, with food plan 4.19 |
+| Loading tips (B65) | [loading_tips.md](investigations_1.4.0/loading_tips.md), [review](investigations_1.4.0/loading_tips_review.md) | B97, B98 | 3: dimension gate, with B66 and B67; tips of 2.1 and 2.2 in the step of their jar; wrong texts of section 7; 9: tip check |
+
+Notes for the build:
+
+- B88: a hit that is both a bite or round and fire is reduced half by the fire value and half by the physical value
+  (agent reading). Lava passes every shield and does not wear it.
+- B89 and B90: today's facing check is horizontal only (`ShieldBlocking.facesSource`), so looking up or down needs its
+  own rule. Dripstone landing (`stalagmite`) and icicle landing leave the cold tag and count as physical.
+- B93 trays and cutting boards need the owner's pick of source and palette. Without it, build the blocks that need no new
+  art and leave these two listed as open. The same goes for the two can labels of B96.
+- B95: disabled means hidden and without recipe, like other disabled items; ids stay, so nothing in a world is lost.
+
+Deferred:
+
+| What | Where |
+|---|---|
+| Treated wood in Every Compat | `wood-recipes #5`, version `building` |
+| Uses for Miner's Moss, Takoyaki and Glow Ink Pasta | `mod-integration #255`, version `cave` |
+| More shields in loot tables | `loot-tables #8`, version `loot` |
+| Nine-apple block merge | crate and sack update, B86 |
+| Loading tips of 2.3 to 2.15 | owner's review, `ui/loadingtips #3` |
+| Tip weights | `interface #33` |
+| Loading tips that follow later work | 036 with `items/jars #14`, 201 with `mod-integration #256`, fodder with `gameplay/blockrunner #13` |
+| Rename of one Oven, shield tag housekeeping | [open decisions](plan_1.4.0_build_decisions.md) |
 
 ## Order
 
@@ -135,14 +187,14 @@ ruled above join the step of the jar they touch.
 |---|---|---|---|---|---|
 | 0 | Preflight, premise checks, the start round of questions | agent, owner | no | done 2026-12-27 | none |
 | 1 | Wave 1 of the food plan (R3): review the uncommitted diff, finish, check, commit | agent | 2026-12-27, installed | not run | none |
-| 2 | Food plan R4 wave 2 (scripts) and audit F BUILD 1; rulings that need no jar: B6 to B11 worldgen data, B13, B14, B72, B74, approved tips (B65) | agent | no | not run | step 1 |
-| 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java), B63 dyeing, B66, B67 (tip code), B68 | agent | no | not run | step 1 |
-| 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38, B41, B44, B48, B50 to B57, B59, B62, B70, B71 | agent | no | not run | step 3 |
+| 2 | Food plan R4 wave 2 (scripts) and audit F BUILD 1; rulings that need no jar: B6 to B11 worldgen data, B13, B14, B72, B74, B84, B85 (tag), the recipe and tag work of B93 to B96 | agent | no | not run | step 1 |
+| 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java), B63 dyeing, B66, B67 (tip code), B68, B85 (trim drawing), B87 to B89 (damage tags), B92, dictionary keys of B93, B97 (dimension gate) | agent | no | not run | step 1 |
+| 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38, B41, B44, B48, B50 to B57, B59, B62, B70, B71, B93 (kitchen blocks), B97 (its tips) | agent | no | not run | step 3 |
 | 5 | Raspberry Pie (R4 wave 6), B30 | agent | no | not run | step 3 |
-| 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust), B59 to B62 | agent | no | not run | step 3 |
-| 7 | Food families, one dump, can types (R4 wave 8); then JEI order fill, [plan_jei_order.md](plan_jei_order.md) steps 3 to 6 (B69) | agent | no | not run | steps 2, 4, 5 |
+| 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust), B59 to B62, B87 to B91 (Equipment, with B74), B97 (Compat tips), B98 | agent | no | not run | step 3 |
+| 7 | Food families, one dump, can types (R4 wave 8, the two cans of B96); then JEI order fill, [plan_jei_order.md](plan_jei_order.md) steps 3 to 6 (B69) | agent | no | not run | steps 2, 4, 5 |
 | 8 | Lists from the build for the owner: B13 leaf list, B24 changes, B38 keg table, B39 renames; audit F DONE rows closed | agent | no | not run | steps 2 to 7 |
-| 9 | Server runs, then client runs, fix and retest until none fails; perf last and alone | agent | no | not run | steps 2 to 7 |
+| 9 | Server runs, then client runs, fix and retest until none fails, the behavior of every accepted tip (B97) included; perf last and alone | agent | no | not run | steps 2 to 7 |
 | 10 | Final `/dumpall`, `check_all`, `check_all --docs`, writeups, test lists, user checks, changelog, hand-over | agent | no | not run | step 9 |
 
 Briefs (premises checked against the code 2026-12-27; read the one for your step before editing):
@@ -183,7 +235,8 @@ a time; other subagents where they help. Rules for build agents: food plan R6. N
 texture without the source and palette I named. Never delete an item id without a swap entry (only exception:
 delightful:chunkwich, B33, and the kebab and bibimbap items, B54). Skip everything in
 plan_1.4.0_investigations.md, including gear/shields #4 in audit F; do build what its results added
-to the plan under "Investigation results".
+to the plan under "Investigation results" (read its notes and the linked report first). Loading tips: only the revised
+tips of loading_tips_review.md (Creative Compat and Creative Delight); no tip of another jar until I have reviewed it.
 
 Test: write rows for everything built (test prefixes from testing/test_prefix_index.md). Throwaway servers and clients
 are authorized, one game JVM at a time, Distant Horizons off unless the row needs it. Fix every FAIL or crash, rebuild,
@@ -213,3 +266,5 @@ installed, disk cleared, and whether a changelog bullet was added.
 - 2026-12-27: run started. Premise briefs written, start round answered (B77 to B83), A8 to A10 added.
 - 2026-12-27: step 1 built and installed (Creative Common, Creative Delight). Fixed on review: install lint guard, Chicken Salad
   onion, a clashing Steak and Potatoes assembly.
+- 2026-12-27: investigation run finished: rulings B84 to B98, "Investigation results" and the Order steps filled in, tip rule
+  added to the prompt. Nothing built by it.

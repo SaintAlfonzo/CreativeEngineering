@@ -38,10 +38,10 @@ None.
 
 | Step | Work | Rows | Needs a game | Run state |
 |---|---|---|---|---|
-| 1 | Reports from code, jars and dumps | B14 with B75, B15, B40, B42, B43, `gear/shields #4` | no | not run |
-| 2 | Loading tip fact check and the list ([plan_creative_tips.md](old_plans_need_execute/plan_creative_tips.md) steps 3 and 4; build plan B67: which containers keep contents, which tips read a config) | B65 | no | not run |
-| 3 | Client renders: the three nine-apple blocks; every trim pattern on IE steel and compressed iron | B22, B25 | client capture, no other build or test run active | not run |
-| 4 | Question round on the results, then write them into [plan_1.4.0_build.md](plan_1.4.0_build.md) | all | no | not run |
+| 1 | Reports from code, jars and dumps | B14 with B75, B15, B40, B42, B43, `gear/shields #4` | no | done 2026-12-27 |
+| 2 | Loading tip fact check and the list ([plan_creative_tips.md](old_plans_need_execute/plan_creative_tips.md) steps 3 and 4; build plan B67: which containers keep contents, which tips read a config) | B65 | no | done 2026-12-27 |
+| 3 | Client renders: the three nine-apple blocks; every trim pattern on IE steel and compressed iron | B22, B25 | client capture, no other build or test run active | done 2026-12-27 |
+| 4 | Question round on the results, then write them into [plan_1.4.0_build.md](plan_1.4.0_build.md) | all | no | done 2026-12-27 |
 
 ## Execution prompt
 
@@ -83,3 +83,7 @@ End: say what was added to the build plan, what was deferred, what was not run a
 
 - 2026-12-27: plan split out of the build plan; nothing run.
 - 2026-12-27: owner rulings B72 to B76; measurement postponed, trim renders added, prompt rewritten; nothing run.
+- 2026-12-27: all four steps run. Reports in [investigations_1.4.0/](investigations_1.4.0/), images in
+  [renders](renders/investigations_1.4.0/); rulings are build plan B84 to B98, open items OB4 and OB5. The remaining steel trim
+  shots were skipped after the owner dropped both steel sets; the apple blocks from below came out black. Loading tips of 2.3 to
+  2.15 wait for the owner's review.
