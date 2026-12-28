@@ -138,6 +138,7 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B114 | cats, answers A17 | "cats only attack with the feather on a stick": a guarding cat marks and alerts, it does not attack by itself |
 | B115 | shields, replaces a part of A18 | "chemthrower lava and seething fan can be blocked by shields": only touching real lava is never blocked |
 | B116 | pets, replaces B107 | "any mob that cant attack still has a guard mode after resting, where they mark mobs and alert the owner. owners should be alerted by a hotbar message saying 'PETNAME has marked a hostile'". Same day: "pets that attack should also send the hotbar line. the other defaults are good" (confirms marking for axolotls and frogs, and at most one alert every 10 s per pet) |
+| B117 | `mob-and-block-tweaks #14`, replaces its "twice as late" | "set minimum sleepless nights in a row for phantom spawns to 5, regardless of day length" |
 
 B100 to B112 (B107 to B112 in later rounds) were given in the investigation session on 2026-12-27 and relayed here.
 
@@ -181,6 +182,9 @@ wins; audit defaults no ruling names stand as written there.
   go, the driftwood ones stay. The leftovers of cut woods include river's sign post and bark. The 656 blocks cut earlier become oak too
   in worlds not opened since; converted worlds keep what they have. The cheaper creosote recipe goes with smoked planks.
   Contents of placed chests, drawers and shelves and the curves of tracks are carried over.
+- A20 (B117): a night counts when the player is online at its end (sunrise) and has not slept during it; sleep, or anything else that
+  resets the time without sleep, starts again at 0. Phantoms come from the night after the fifth. The rule that they
+  attack only sleepless players uses the same count. Config `[phantoms] sleeplessNights = 5` takes the place of `insomniaMultiplier`.
 - A7: stacks of the removed dragon egg shell knife swap to the netherite knife (the new smithing base).
 
 ## Investigation results
@@ -240,7 +244,7 @@ ruled above join the step of the jar they touch.
 | 0 | Preflight, premise checks, the start round of questions | agent, owner | no | done 2026-12-27 | none |
 | 1 | Wave 1 of the food plan (R3): review the uncommitted diff, finish, check, commit | agent | 2026-12-27, installed | not run | none |
 | 2 | Food plan R4 wave 2 (scripts) and audit F BUILD 1; rulings that need no jar: B6 to B11 worldgen data, B13, B14, B72, B74, B84, B85 (tag), the recipe and tag work of B93 to B96 | agent | 2a done and installed 2026-12-27; 2b (food recipes) done 2026-12-27; 2c (assembly order, wild crops, skewers, enzymes, woods, kit) done 2026-12-27 | not run | step 1 |
-| 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java), B63 dyeing, B66, B67 (tip code), B68, B85 (trim drawing), B87 to B89 (damage tags), B92, dictionary keys of B93, B97 (dimension gate) | agent | 3a (gameplay) and 3b (tips) done; 3c: B92 wood removals | not run | step 1 |
+| 3 | Creative Common: dicts for every later step first, then audit F BUILD 2, B2 to B4, B17 (`ui/effects #10` if Java), B63 dyeing, B66, B67 (tip code), B68, B85 (trim drawing), B87 to B89 (damage tags), B92, dictionary keys of B93, B97 (dimension gate) | agent | 3a (gameplay) and 3b (tips) done; 3c: B92 wood removals; 3d: B117 phantom nights | not run | step 1 |
 | 4 | Creative Delight: R4 waves 3, 4, 5 and 7, audit F BUILD 7, B16, B24, B33, B34, B37, B39, B40 (cave carrot), keg times of B38, B41, B44, B48, B50 to B57, B59, B62, B70, B71, B93 (kitchen blocks), B97 (its tips), B103, B105 (oven names and tooltips) | agent | no | not run | step 3 |
 | 5 | Raspberry Pie (R4 wave 6), B30 | agent | no | not run | step 3 |
 | 6 | Engineering, Atmosphere, Worldgen, Equipment, Compat: audit F BUILD 3 to 6 and 8, B15, B18 to B21, B27 to B29, B31, B32, B38 (Brewing), B40 (bear dust), B59 to B62, B87 to B91 (Equipment, with B74), B97 (Compat tips), B98 to B101, B104 to B109, B114 to B116, waystone tag with its code (A13) | agent | no | not run | step 3 |
