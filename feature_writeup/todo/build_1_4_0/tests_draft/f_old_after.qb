@@ -55,7 +55,7 @@ reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (er
 @group A
 @commands the unpressed pot landed on and tapped, a grape added to the empty one, all three broken; the Pickling Jar read and broken; an apple sauce jar added to two old strawberry jars
 @pass the placed pots are still pots with 12 grapes; 9, 12 and 1 grapes come back, once, with one pot or basin item each; the jar held 3 and 2; two strawberry jars and the apple sauce come out
-@fails GrapevinePotBlock.onRemove (step 6 jar), FermentingJarBlock, MixedMasonJarBlock.add
+@fails GrapevinePotBlock.onRemove, FermentingJarBlock, MixedMasonJarBlock.add
 @from test line 22 of step4b_results.md, corrected: only the ITEM becomes a Stomping Basin
 @code development/creativeBrewing/members/vinery development/creativeDelight/members/vintage
 pace 0.4

@@ -410,7 +410,7 @@ srv:reject (Unknown (item|block|block type|entity|or incomplete command)|Incorre
 @client true
 @commands a client started with the creative menu on (README, boot F4); a box with 2 apples and 1 bread moved one hotbar slot in the menu; the server's inventory read before and after
 @pass one box, 2 apples and 1 bread on the server after the move
-@fails expected to FAIL: ServerboundSetCreativeModeSlotPacket writes the stack's full tag, not the share tag LunchboxSync fills, so the server gets an empty box. InventoryScreen instead of the menu: the launch option is missing (batch fault). Slots 45 and 46 are the hotbar on an item tab
+@fails a loss is a known limit from before 1.4.0, only doubled food is a FAIL to fix: ServerboundSetCreativeModeSlotPacket writes the stack's full tag, not the share tag LunchboxSync fills, so the server gets an empty box. InventoryScreen instead of the menu: the launch option is missing (batch fault). Slots 45 and 46 are the hotbar on an item tab
 @from section 3 of step4b_results.md; the runner's question
 @code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/solapplepie
 srv> op @a

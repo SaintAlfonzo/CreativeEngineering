@@ -1,6 +1,6 @@
 # Draft test rows for 1.4.0 build step 4 (food)
 
-Written 2026-12-28: step 4a against commit 6e4816760, step 4b against fce985464 and 7f27633db. Linted and dry-run only: no row has run. The rows of steps 1 to 3 are in
+Written 2026-12-28: step 4a against commit 6e4816760, step 4b against fce985464 and 7f27633db, step 4c against 99143430d. Linted and dry-run only: no row has run. The rows of steps 1 to 3 are in
 [README.md](README.md) and [README_step3.md](README_step3.md). The rows of later step 4 parts go into the same files, each part in
 its own `@@section` and in its own section below.
 
@@ -8,17 +8,17 @@ its own `@@section` and in its own section below.
 
 | Boot | File | World | Dry-run minutes, without boots |
 |---|---|---|---|
-| F1 | [f_food.qb](f_food.qb), 19 rows (9 + 10) | new superflat; restarts once, in the last row | 10 to 67, plus the restart |
+| F1 | [f_food.qb](f_food.qb), 23 rows (9 + 10 + 4) | new superflat; restarts once, in the last row of section 2 | 12 to 73, plus the restart |
 | F2 | [f_world.qb](f_world.qb), 2 rows | new normal world, seed 8675309, not shared with `b_crops.qb` | five Chunky runs of up to 1700 chunks: plan an hour |
 | F3 | [f_client.qb](f_client.qb), 8 rows (5 + 3) | shared client launch, void capture world | 5 |
 | F4 | [f_pair.qb](f_pair.qb), 6 rows (1 + 5) | client joined to its own superflat server; section 2 first | 9 to 12 |
 | D1 | [f_old_before.qb](f_old_before.qb), 1 row | the before boot of the wood world, before `d_wood_before.qb` | 1 |
 | D2 | [f_old_after.qb](f_old_after.qb), 2 rows | the after boot of the wood world, after `d_wood_after.qb` | 1 |
 
-- One game at a time. F4 first (lunchbox on a dedicated server), then F1. In F1 `FO-84` stays last; D1 comes before D2; the
+- One game at a time. F4 first (lunchbox on a dedicated server), then F1. In F1 `FO-84` stays the last row of section 2; D1 comes before D2; the
   other rows need no other row.
-- F1 and F2 need their `@@prep` lines: use `qrun.py prep FILE 1 --out OUT --level LEVEL`. F1 is prepared once for both sections: run
-  the prep of section 1, then that of section 2 on the same OUT. Cows need `spawn-animals=true`, which both set. F1's writes eight test structures
+- F1 and F2 need their `@@prep` lines: use `qrun.py prep FILE 1 --out OUT --level LEVEL`. F1 is prepared once for all sections: run
+  the prep of section 1, then those of sections 2 and 3 on the same OUT. Cows need `spawn-animals=true`, which all set. F1's writes eight test structures
   (`zztest:f1` to `f8`), F2's writes five test dimensions and replaces the 1x2 rooms of the mansion by its wheat room. Do not
   judge anything else in the F2 world.
 - F3 runs with `qrun.py client GAME f_client.qb RES`. `LB-19` runs a second time on a launch with the largest GUI scale the window
@@ -116,7 +116,7 @@ If D1 already ran without `f_old_before.qb`, repeat D1. The old jars are those b
 Runner, 2026-12-28: a loss in `LB-25` is a known limit from before 1.4.0 (the pack turns the creative menu off), not a FAIL to fix; only
 doubled food is.
 
-`LB-25` should FAIL. Forge writes the creative slot packet with the stack's full tag, not the share tag (read in the bytecode of
+So `LB-25` should show a loss. Forge writes the creative slot packet with the stack's full tag, not the share tag (read in the bytecode of
 Forge 43.3.9), so `LunchboxSync` never adds the food and the server gets an empty box. In the pack only players who turn the creative
 menu on, or put the box in a slot another way through that packet, can hit it.
 
@@ -127,7 +127,6 @@ menu on, or put the box in a slot another way through that packet, can hit it.
   `lb_named.py`.
 - Two Deployers over cows (`FO-82`), armor stands as stompers and a bot falling into a pot (`HNH-103`, `SWP-24`), a Keg beside a campfire
   (`FO-83`), TNT beside jars (`MJ-26`, `VTD-91`).
-- `HNH-103`, `FO-84` and `SWP-24` need the Creative Brewing jar of step 6: before it a broken pot gives no grapes.
 
 ### Only a person can judge in step 4b
 
@@ -135,9 +134,34 @@ menu on, or put the box in a slot another way through that packet, can hit it.
 
 ### Not covered in step 4b
 
-- Food values and effects (step 4c), the new dumps (step 7), Dragon Tonic's merge (step 6).
+- Food values and effects (step 4c below), the new dumps (step 7), Dragon Tonic's merge (step 6).
 - Live Deployer and Spout lines of the four pies: only their recipes are read; `CQ-FO-85` shows the two loops of the chorus pie.
 - Middle click and pick block of a filled lunchbox in creative.
+
+## Step 4c
+
+"Line" is the line of the table in [step4c_results.md](../step4c_results.md) section 5.
+
+| Test id | Line | What it proves | Boot |
+|---|---|---|---|
+| FO-86 | 1, 2 | Every food has the scripts' hunger, saturation and effects; the generator changes nothing | F1 |
+| GLD-18 | 3 | Golden and Gilded Cake slices (4 and 8 hunger, effects), golden food at full hunger | F1 |
+| FO-87 | 4, 5 | Hunger chance on raw meat and none on raw fish; stick and blaze rod back; 2 cultures from the Cooking Pot | F1 |
+| MJ-28 | 7 to 11 | Salted and renamed jars keep their tag: added, sneak-placed, in water, taken out, broken, creative | F1 |
+
+- `FO-86` prints "skipped:" when a jar or dump is missing; the row then fails as a batch fault. `food_values.py` compares with the scripts
+  in the repo, so the installed Creative Delight jar must be built from the same state. `gen_dish_values.py` reads recipes and tags
+  from the live instance's last dump, not from the test server.
+- The 30 % and 10 % chances are read from the food, not from bites.
+
+### Rigs that were never tried in step 4c
+
+- An item with NBT in `cdevtest use held=...{...}*N`, a sneaking bot placing jars, a Cooking Pot filled with `setblock`.
+
+### Not covered in step 4c
+
+- JEI tooltips (line 6): `FO-86` reads the same effects; how the lines look is a user check.
+- Cans keep the old values until step 7. Rage Aura on the mango foods (audit D) is not built.
 
 ## Older rows that are wrong now
 
