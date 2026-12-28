@@ -84,6 +84,11 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 			Map.entry("DesiresWoodCutMixin", List.of("create_dd")),
 			Map.entry("DesiresWoodTypeCutMixin", List.of("create_dd")),
 			Map.entry("RailwaysDesiresTrackCutMixin", List.of("railways")),
+			// the Biomes O' Plenty woods of three mods, and the curves of cut tracks (performance-and-server #53)
+			Map.entry("RailwaysBopTrackCutMixin", List.of("railways")),
+			Map.entry("LightmansBopCutMixin", List.of("lightmanscurrency")),
+			Map.entry("DramaticDoorsBopCutMixin", List.of("dramaticdoors")),
+			Map.entry("TrackMaterialCutMixin", List.of("create")),
 			// [perf] dimension limit (W2-4); low gravity and the server start fix are Creative Compat's
 			Map.entry("CreateGravityDimensionMixin", List.of("create_gravity")),
 			Map.entry("NeaWhistleGoalSkipMixin", List.of("nock_enough_arrows")),
@@ -111,6 +116,9 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 			Map.entry("everycomp", "[1.19.2-2.5.36,1.19.2-2.6)"),
 			Map.entry("create_dd", "[1.2c.Beta Mid-Dev,1.3)"),
 			Map.entry("railways", "[1.6.6+forge-mc1.19.2,1.7)"),
+			Map.entry("create", "[0.5.1.i,0.5.2)"),
+			Map.entry("lightmanscurrency", "[1.19.2-2.2.1.3g,1.19.2-2.3)"),
+			Map.entry("dramaticdoors", "[1.19.2-3.2.7,1.19.2-3.3)"),
 			Map.entry("create_gravity", "[1.2.0,1.3)"),
 			Map.entry("nock_enough_arrows", "[1.2.0,1.3)"),
 			Map.entry("alexsmobs", "[1.21.1,1.22)"),

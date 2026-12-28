@@ -6,6 +6,8 @@
 // item_merges.js and joins its pack group, so the merge does the rest (recipe inputs, loot, inventories; hidden in JEI,
 // tags stripped). server_scripts/wood/removed_woods.js removes every recipe that makes a purged item first, so the
 // merge can't turn them into duplicate oak recipes. Design and tests: feature_writeup/recipes_wood.md 2.6.
+// Woods that never register (Create: Dreams & Desires' four, other mods' river signs, shelf, bark and board) are cut in
+// Creative Common instead (compat/BlockCuts, creativecommon/mod_block_cuts.csv) and have no entry here.
 
 var i = global.item;
 
@@ -45,60 +47,9 @@ global.removedWoods = {
 		[i.river_cabinet,                     i.oak_cabinet],
 		[i.short_river_door,                  i.short_oak_door],
 		[i.tall_river_door,                   i.tall_oak_door],
-		[i.river_board,                       i.oak_board],
-		[i.upgrade_aquatic_river_bark,        i.bark_oak],
-		[i.hanging_sign_river,                i.hanging_sign_oak],
-		[i.sign_post_river,                   i.sign_post_oak],
-		[i.item_shelf_river,                  i.item_shelf],
-	],
-	// Create: Dreams & Desires rubber wood: no tree, sapling or recipe makes its logs, so the set is merged into oak (its bark too)
-	rubber: [
-		[i.cdd_rubber_button,                     i.button_oak],
-		[i.cdd_rubber_door,                       i.door_oak],
-		[i.cdd_rubber_fence,                      i.fence_oak],
-		[i.cdd_rubber_fence_gate,                 i.fencegate_oak],
-		[i.cdd_rubber_log,                        i.log_oak],
-		[i.cdd_rubber_planks,                     i.planks_oak],
-		[i.cdd_rubber_pressure_plate,             i.pressureplate_oak],
-		[i.cdd_rubber_slab,                       i.slab_oak],
-		[i.cdd_rubber_stairs,                     i.stairs_oak],
-		[i.cdd_rubber_trapdoor,                   i.trapdoor_oak],
-		[i.cdd_rubber_wood,                       i.wood_oak],
-		[i.cdd_stripped_rubber_log,               i.log_oak_stripped],
-		[i.cdd_stripped_rubber_wood,              i.wood_oak_stripped],
-		[i.rubber_board,                          i.oak_board],
-		[i.hanging_sign_rubber,                   i.hanging_sign_oak],
-		[i.sign_post_rubber,                      i.sign_post_oak],
-		[i.item_shelf_rubber,                     i.item_shelf],
-		[i.create_dd_rubber_bark,                 i.bark_oak],
-	],
-	// Create: Dreams & Desires spirit wood: no tree, sapling or recipe makes its logs, so the set is merged into oak (its bark too)
-	spirit: [
-		[i.cdd_spirit_button,                     i.button_oak],
-		[i.cdd_spirit_door,                       i.door_oak],
-		[i.cdd_spirit_fence,                      i.fence_oak],
-		[i.cdd_spirit_fence_gate,                 i.fencegate_oak],
-		[i.cdd_spirit_log,                        i.log_oak],
-		[i.cdd_spirit_planks,                     i.planks_oak],
-		[i.cdd_spirit_pressure_plate,             i.pressureplate_oak],
-		[i.cdd_spirit_slab,                       i.slab_oak],
-		[i.cdd_spirit_stairs,                     i.stairs_oak],
-		[i.cdd_spirit_trapdoor,                   i.trapdoor_oak],
-		[i.cdd_spirit_wood,                       i.wood_oak],
-		[i.cdd_stripped_spirit_log,               i.log_oak_stripped],
-		[i.cdd_stripped_spirit_wood,              i.wood_oak_stripped],
-		[i.spirit_board,                          i.oak_board],
-		[i.hanging_sign_spirit,                   i.hanging_sign_oak],
-		[i.sign_post_spirit,                      i.sign_post_oak],
-		[i.item_shelf_spirit,                     i.item_shelf],
-		[i.create_dd_spirit_bark,                 i.bark_oak],
 	],
 };
 
 Object.keys(global.removedWoods).forEach(wood => global.addItemMerges('pack', global.removedWoods[wood]));
 
 console.log(`[removedWoods] ${Object.keys(global.removedWoods).length} woods merged into oak`)
-
-// Railways tracks of the purged D&D woods: no oak twin, so they are only hidden (their recipes are removed server side)
-global.removedWoodTracks = ['track_create_dd_rubber', 'track_create_dd_rubber_narrow', 'track_create_dd_rubber_wide', 'track_incomplete_create_dd_rubber', 'track_incomplete_create_dd_rubber_narrow', 'track_incomplete_create_dd_rubber_wide', 'track_create_dd_spirit', 'track_create_dd_spirit_narrow', 'track_create_dd_spirit_wide', 'track_incomplete_create_dd_spirit', 'track_incomplete_create_dd_spirit_narrow', 'track_incomplete_create_dd_spirit_wide']
-global.removedWoodTracks.forEach(k => global.removedItems.push(i[k]))

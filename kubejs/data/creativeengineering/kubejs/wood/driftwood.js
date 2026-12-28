@@ -7,9 +7,9 @@
 // '@' for the mods that register the vanilla shapes of a wood; a row without a wood of its own (chest, ladder) lists the
 // oak item too. Left out on purpose, because washing drops item data: storage drawers (contents), beehives (bees) and
 // Lightman's Currency traders. Same-named furniture of mods without a driftwood version (Redeco, Storage Delight) stays.
-// 'river', 'rubber' and 'spirit' are no woods here: those sets become oak.
+// 'river' is no wood here: that set becomes oak.
 var DRIFTWOOD_WOODS = 'oak|spruce|birch|jungle|acacia|dark_oak|mangrove|crimson|warped|twisted|ancient|azalea|blossom|bamboo'
-	+ '|livingwood|dreamwood|shimmerwood|cherry|apple|rubberwood|smoked'
+	+ '|livingwood|dreamwood|shimmerwood|cherry|apple|rubberwood'
 var DRIFTWOOD_BASE = 'minecraft|quark|vinery|architects_palette|create_dd|botania|myrtrees'
 var driftwoodForms = (i) => [
 	// blocks of the wood itself

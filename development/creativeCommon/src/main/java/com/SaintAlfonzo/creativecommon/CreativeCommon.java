@@ -154,6 +154,8 @@ public class CreativeCommon
 		// Remainder buffer (cooking/): Creative Delight; the WTHIT line reads compat.RemainderView. Armor Trims' item
 		// lists cached once the registry locks; the trimmable list resets on tag reload (perf.md 10.2 #1).
 		com.SaintAlfonzo.creativecommon.compat.ArmorTrimsItemCache.init();
+		// Woods Moonlight must not find (compat/BlockCuts, performance-and-server #53); before any registry fills
+		if (net.minecraftforge.fml.ModList.get().isLoaded("moonlight")) com.SaintAlfonzo.creativecommon.compat.BlockCuts.removeWoodTypes();
 		// Emu / duck / goose nests live in their own mod: development/incubationAdditions.
 
 		// Register this class for FORGE bus events (e.g. onServerStarted, attachCaps)

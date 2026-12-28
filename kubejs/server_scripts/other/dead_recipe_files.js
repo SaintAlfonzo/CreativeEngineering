@@ -8,10 +8,10 @@ var R = global.NCH
 var ids = []
 var add = (ns, paths) => paths.forEach(p => ids.push(ns + ':' + p))
 
-// Biomes O' Plenty registers none of these here, and the other jars still ship their variants.
+// Biomes O' Plenty registers none of these here, and the other jars still ship their variants. The recipes of blocks cut
+// with their wood (Steam 'n' Rails tracks) are dropped by Creative Common (compat/BlockCuts).
 ;['cherry', 'dead', 'fir', 'hellbark', 'jacaranda', 'magic', 'mahogany', 'palm', 'redwood', 'umbran', 'willow'].forEach(w => {
 	add('create', [w + '_log', w + '_wood', 'stripped_' + w + '_log', 'stripped_' + w + '_wood'].map(p => 'cutting/compat/biomesoplenty/' + p))
-	add('railways', ['', '_narrow', '_wide'].map(g => 'sequenced_assembly/track_biomesoplenty_' + w + g))
 })
 add('create', ['blue_hydrangea', 'burning_blossom', 'glowflower', 'lavender', 'orange_cosmos', 'pink_daffodil', 'pink_hibiscus',
 	'rose', 'violet', 'wildflower', 'wilted_lily'].map(p => 'milling/compat/biomesoplenty/' + p))

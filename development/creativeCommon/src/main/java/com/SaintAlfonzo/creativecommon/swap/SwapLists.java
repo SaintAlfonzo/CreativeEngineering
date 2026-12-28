@@ -34,7 +34,8 @@ import java.util.stream.Stream;
  *   "removed":    ["oldmod:dropped_thing"],
  *   "merges":     { "mod:survivor": ["othermod:purged"] },
  *   "requires":   ["othermod", "mod"],
- *   "capabilities": { "newmod:cap": ["oldmod:cap"] }
+ *   "capabilities": { "newmod:cap": ["oldmod:cap"] },
+ *   "block_entities": { "mod:type": ["othermod:type"] }
  * }
  * </pre>
  * {@code namespaces} moves every id of the old namespace to the same path in the new one; {@code replaces} names single
@@ -44,7 +45,9 @@ import java.util.stream.Stream;
  * recipes, loot and tags ({@link #scriptMerges}, read by a jar's startup script) and in every stack in the world
  * ({@link ItemMerges}); like {@code replaces} they also remap the purged id once it is no longer registered. A file's
  * {@code requires} (mod ids) gates its merges: they apply only while every listed mod is loaded. {@code capabilities} renames
- * saved capability keys ({@link #renameCapabilityKeys}). The lists are never pruned, so a world last saved on any older version can still be
+ * saved capability keys ({@link #renameCapabilityKeys}). {@code block_entities} names block entity types that both stay
+ * registered: a saved one of the old type that sits on a block of the new type loads as the new type
+ * ({@link BlockEntityRetype}). The lists are never pruned, so a world last saved on any older version can still be
  * read. Read once, from the jars (not from datapacks: {@link SwapRemapper} needs them before any datapack loads).
  */
 public final class SwapLists {
@@ -58,6 +61,7 @@ public final class SwapLists {
 	private final List<Merge> merges;
 	private final Map<ResourceLocation, ResourceLocation> replaces;
 	private final Map<String, String> capabilities;
+	private final Map<String, String> blockEntities;
 
 	/** One item merge: {@code old} gives way to {@code survivor}; listed by {@code modId}, applied while {@code requires} are loaded. */
 	public record Merge(String modId, ResourceLocation old, ResourceLocation survivor, List<String> requires) {
@@ -68,13 +72,14 @@ public final class SwapLists {
 	}
 
 	private SwapLists(Map<String, String> namespaces, Map<ResourceLocation, ResourceLocation> ids, Set<ResourceLocation> removed, List<Merge> merges,
-			Map<ResourceLocation, ResourceLocation> replaces, Map<String, String> capabilities) {
+			Map<ResourceLocation, ResourceLocation> replaces, Map<String, String> capabilities, Map<String, String> blockEntities) {
 		this.namespaces = Collections.unmodifiableMap(namespaces);
 		this.ids = Collections.unmodifiableMap(ids);
 		this.removed = Collections.unmodifiableSet(removed);
 		this.merges = Collections.unmodifiableList(merges);
 		this.replaces = Collections.unmodifiableMap(replaces);
 		this.capabilities = Collections.unmodifiableMap(capabilities);
+		this.blockEntities = Collections.unmodifiableMap(blockEntities);
 	}
 
 	public static SwapLists get() {
@@ -122,6 +127,11 @@ public final class SwapLists {
 		return replaces;
 	}
 
+	/** The {@code block_entities} pairs, saved type id -> the type id it may load as ({@link BlockEntityRetype}). */
+	public Map<String, String> blockEntities() {
+		return blockEntities;
+	}
+
 	/**
 	 * Renames saved capability keys in a {@code ForgeCaps} tag to their new ids, in place, before Forge hands the tag to the
 	 * providers. A new key that is already there wins and the old one is dropped.
@@ -148,6 +158,7 @@ public final class SwapLists {
 		Set<ResourceLocation> merged = new HashSet<>();
 		Map<ResourceLocation, ResourceLocation> replaces = new HashMap<>();
 		Map<String, String> capabilities = new HashMap<>();
+		Map<String, String> blockEntities = new HashMap<>();
 		int files = 0;
 		for (IModInfo mod : ModList.get().getMods()) {
 			Path dir = mod.getOwningFile().getFile().findResource("data", mod.getModId(), "swaps");
@@ -183,6 +194,11 @@ public final class SwapLists {
 							for (JsonElement old : e.getValue().getAsJsonArray()) capabilities.put(old.getAsString(), e.getKey());
 						}
 					}
+					if (root.has("block_entities")) {
+						for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("block_entities").entrySet()) {
+							for (JsonElement old : e.getValue().getAsJsonArray()) blockEntities.put(old.getAsString(), e.getKey());
+						}
+					}
 					if (root.has("removed")) {
 						for (JsonElement old : root.getAsJsonArray("removed")) removed.add(new ResourceLocation(old.getAsString()));
 					}
@@ -209,7 +225,7 @@ public final class SwapLists {
 			}
 		}
 		removed.removeAll(ids.keySet());
-		LOGGER.info("[swaps] {} list file(s): {} namespace move(s), {} single id(s), {} removed id(s), {} item merge(s), {} capability key(s)", files, namespaces.size(), ids.size(), removed.size(), merges.size(), capabilities.size());
-		return new SwapLists(namespaces, ids, removed, merges, replaces, capabilities);
+		LOGGER.info("[swaps] {} list file(s): {} namespace move(s), {} single id(s), {} removed id(s), {} item merge(s), {} capability key(s), {} block entity type(s)", files, namespaces.size(), ids.size(), removed.size(), merges.size(), capabilities.size(), blockEntities.size());
+		return new SwapLists(namespaces, ids, removed, merges, replaces, capabilities, blockEntities);
 	}
 }

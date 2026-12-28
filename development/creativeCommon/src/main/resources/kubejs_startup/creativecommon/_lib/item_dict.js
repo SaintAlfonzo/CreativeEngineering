@@ -2120,35 +2120,8 @@ i.green_asphalt_block = 'create_dd:green_asphalt_block';
 i.red_asphalt_block = 'create_dd:red_asphalt_block';
 i.black_asphalt_block = 'create_dd:black_asphalt_block';
 
-// Dreams & Desires smoked wood
+// Dreams & Desires rubber (the material; its woods are cut, compat/BlockCuts)
 i.rubber = 'create_dd:rubber';
-i.smoked_log = 'create_dd:smoked_log';
-i.smoked_wood = 'create_dd:smoked_wood';
-i.smoked_log_stripped = 'create_dd:stripped_smoked_log';
-i.smoked_wood_stripped = 'create_dd:stripped_smoked_wood';
-i.smoked_planks = 'create_dd:smoked_planks';
-i.smoked_slab = 'create_dd:smoked_slab';
-i.smoked_stairs = 'create_dd:smoked_stairs';
-i.smoked_fence = 'create_dd:smoked_fence';
-i.smoked_fencegate = 'create_dd:smoked_fence_gate';
-i.smoked_door = 'create_dd:smoked_door';
-i.smoked_trapdoor = 'create_dd:smoked_trapdoor';
-i.smoked_button = 'create_dd:smoked_button';
-i.smoked_pressureplate = 'create_dd:smoked_pressure_plate';
-// Wood of any type that smokes into the matching smoked block (wood_tags.js)
-i.t_smokable_log = '#creativecommon:smokable/log';
-i.t_smokable_wood = '#creativecommon:smokable/wood';
-i.t_smokable_log_stripped = '#creativecommon:smokable/log_stripped';
-i.t_smokable_wood_stripped = '#creativecommon:smokable/wood_stripped';
-i.t_smokable_planks = '#creativecommon:smokable/planks';
-i.t_smokable_slab = '#creativecommon:smokable/slab';
-i.t_smokable_stairs = '#creativecommon:smokable/stairs';
-i.t_smokable_fence = '#creativecommon:smokable/fence';
-i.t_smokable_fencegate = '#creativecommon:smokable/fencegate';
-i.t_smokable_door = '#creativecommon:smokable/door';
-i.t_smokable_trapdoor = '#creativecommon:smokable/trapdoor';
-i.t_smokable_button = '#creativecommon:smokable/button';
-i.t_smokable_pressureplate = '#creativecommon:smokable/pressureplate';
 
 // ############################## Immersive Engineering ##############################
 
@@ -2327,7 +2300,6 @@ i.small_springs_weak = '#forge:small_springs_weak';
 
 //Building tags — not present under any key in the new dict
 i.planks = '#minecraft:planks';
-i.t_unsmoked_planks = '#creativeengineering:unsmoked_planks';   // #minecraft:planks minus Dreams & Desires smoked planks (wood_tags.js)
 i.wood_slab = '#minecraft:wooden_slabs';
 i.anystone = '#forge:stone';
 
@@ -9021,8 +8993,6 @@ i.twisted_pillar_trim                    = 'everycomp:hc/architects_palette/twis
 i.everycomp_twisted_shelf                = 'everycomp:hc/architects_palette/twisted_shelf';
 i.twisted_side_table                     = 'everycomp:hc/architects_palette/twisted_side_table';
 i.everycomp_twisted_table                = 'everycomp:hc/architects_palette/twisted_table';
-i.dreamwood_board                        = 'everycomp:hc/botania/dreamwood_board';
-i.livingwood_board                       = 'everycomp:hc/botania/livingwood_board';
 i.everycomp_ancient_bench                = 'everycomp:hc/quark/ancient_bench';
 i.ancient_board                          = 'everycomp:hc/quark/ancient_board';
 i.everycomp_ancient_chair                = 'everycomp:hc/quark/ancient_chair';
@@ -9055,7 +9025,6 @@ i.azalea_pillar_trim                     = 'everycomp:hc/quark/azalea_pillar_tri
 i.everycomp_azalea_shelf                 = 'everycomp:hc/quark/azalea_shelf';
 i.azalea_side_table                      = 'everycomp:hc/quark/azalea_side_table';
 i.everycomp_azalea_table                 = 'everycomp:hc/quark/azalea_table';
-i.bamboo_board                           = 'everycomp:hc/quark/bamboo_board';
 i.everycomp_blossom_bench                = 'everycomp:hc/quark/blossom_bench';
 i.blossom_board                          = 'everycomp:hc/quark/blossom_board';
 i.everycomp_blossom_chair                = 'everycomp:hc/quark/blossom_chair';
@@ -9087,14 +9056,6 @@ i.cherry_pillar_trim                     = 'everycomp:hc/vinery/cherry_pillar_tr
 i.everycomp_cherry_shelf                 = 'everycomp:hc/vinery/cherry_shelf';
 i.cherry_side_table                      = 'everycomp:hc/vinery/cherry_side_table';
 i.everycomp_cherry_table                 = 'everycomp:hc/vinery/cherry_table';
-i.auction_stand_twisted                  = 'everycomp:lc/architects_palette/auction_stand_twisted';
-i.bookshelf_trader_twisted               = 'everycomp:lc/architects_palette/bookshelf_trader_twisted';
-i.shelf_2x2_twisted                      = 'everycomp:lc/architects_palette/shelf_2x2_twisted';
-i.shelf_twisted                          = 'everycomp:lc/architects_palette/shelf_twisted';
-i.auction_stand_cherry                   = 'everycomp:lc/vinery/auction_stand_cherry';
-i.bookshelf_trader_cherry                = 'everycomp:lc/vinery/bookshelf_trader_cherry';
-i.shelf_2x2_cherry                       = 'everycomp:lc/vinery/shelf_2x2_cherry';
-i.shelf_cherry                           = 'everycomp:lc/vinery/shelf_cherry';
 i.stripped_twisted_post                  = 'everycomp:q/architects_palette/stripped_twisted_post';
 i.twisted_bookshelf                      = 'everycomp:q/architects_palette/twisted_bookshelf';
 i.twisted_chest                          = 'everycomp:q/architects_palette/twisted_chest';
@@ -14063,9 +14024,6 @@ i.rubberwood_fruit_basket            = 'creativedelight:rubberwood_fruit_basket'
 i.rubberwood_spice_rack              = 'creativedelight:rubberwood_spice_rack';
 i.rubberwood_tool_rack               = 'creativedelight:rubberwood_tool_rack';
 i.cfb_sink                           = 'cookingforblockheads:sink';
-i.smoked_fruit_basket                = 'creativedelight:smoked_fruit_basket';
-i.smoked_spice_rack                  = 'creativedelight:smoked_spice_rack';
-i.smoked_tool_rack                   = 'creativedelight:smoked_tool_rack';
 i.cfb_spice_rack                     = 'cookingforblockheads:spice_rack';
 i.spruce_fruit_basket                = 'creativedelight:spruce_fruit_basket';
 i.spruce_spice_rack                  = 'creativedelight:spruce_spice_rack';
@@ -14236,9 +14194,6 @@ i.pineapple_slice            = 'fruitsdelight:pineapple_slice';
 i.wild_pineapple             = 'fruitsdelight:wild_pineapple';
 
 // ===== immersive_weathering (21) =====
-i.create_dd_rubber_bark              = 'immersive_weathering:create_dd/rubber_bark';
-i.create_dd_smoked_bark              = 'immersive_weathering:create_dd/smoked_bark';
-i.create_dd_spirit_bark              = 'immersive_weathering:create_dd/spirit_bark';
 i.fruitsdelight_apple_leaf_pile      = 'immersive_weathering:fruitsdelight/apple_leaf_pile';
 i.fruitsdelight_bayberry_leaf_pile   = 'immersive_weathering:fruitsdelight/bayberry_leaf_pile';
 i.fruitsdelight_durian_leaf_pile     = 'immersive_weathering:fruitsdelight/durian_leaf_pile';
@@ -14255,7 +14210,6 @@ i.fruitsdelight_persimmon_leaf_pile  = 'immersive_weathering:fruitsdelight/persi
 i.myrtrees_rubberwood_bark           = 'immersive_weathering:myrtrees/rubberwood_bark';
 i.myrtrees_rubberwood_leaf_pile      = 'immersive_weathering:myrtrees/rubberwood_leaf_pile';
 i.upgrade_aquatic_driftwood_bark     = 'immersive_weathering:upgrade_aquatic/driftwood_bark';
-i.upgrade_aquatic_river_bark         = 'immersive_weathering:upgrade_aquatic/river_bark';
 i.upgrade_aquatic_river_leaf_pile    = 'immersive_weathering:upgrade_aquatic/river_leaf_pile';
 
 // ===== myrtrees (1) =====
@@ -14826,9 +14780,9 @@ i.sticky_it_sticky_note          = 'sticky_it:sticky_note';
 i.sticky_it_eraser               = 'sticky_it:eraser';
 i.labels_label                   = 'labels:label';
 
-// ===== removed woods  -  130 new  (recipes/wood #3, feature_writeup/recipes_wood.md 2.6) =====
-// Upgrade Aquatic's river wood set and every mod's river-wood variant (purged, removed_woods.js), then the oak twins
-// they merge into that no section above maps. The river blocks that stay (Mulberry in game): leaves, sapling and carpet
+// ===== removed woods  (recipes/wood #3, feature_writeup/recipes_wood.md 2.6) =====
+// Upgrade Aquatic's river wood set (purged, removed_woods.js), then the oak twins it merges into that no section above
+// maps. Other mods' river signs, shelf, bark and board never register (performance-and-server #53), so they have no keys. The river blocks that stay (Mulberry in game): leaves, sapling and carpet
 // are mapped above, the hedge and leaf pile here.
 i.river_hedge                      = 'upgrade_aquatic:river_hedge';
 i.river_leaf_pile                  = 'upgrade_aquatic:river_leaf_pile';
@@ -14863,60 +14817,9 @@ i.vertical_river_planks            = 'upgrade_aquatic:vertical_river_planks';
 i.river_cabinet                    = 'abnormals_delight:river_cabinet';
 i.short_river_door                 = 'dramaticdoors:short_river_door';
 i.tall_river_door                  = 'dramaticdoors:tall_river_door';
-i.river_board                      = 'everycomp:hc/upgrade_aquatic/river_board';
-i.hanging_sign_river               = 'supplementaries:upgrade_aquatic/hanging_sign_river';
-i.sign_post_river                  = 'supplementaries:upgrade_aquatic/sign_post_river';
-i.item_shelf_river                 = 'suppsquared:upgrade_aquatic/item_shelf_river';
 
-// ===== removed woods  -  Create: Dreams & Desires rose, rubber, spirit; 246 new (no tree, sapling or recipe makes a
-// log) =====
-// Rose is cut whole (performance-and-server #44, perf.md 11.4): its ids never register, so they have no keys.
-i.cdd_rubber_button                        = 'create_dd:rubber_button';
-i.cdd_rubber_door                          = 'create_dd:rubber_door';
-i.cdd_rubber_fence                         = 'create_dd:rubber_fence';
-i.cdd_rubber_fence_gate                    = 'create_dd:rubber_fence_gate';
-i.cdd_rubber_log                           = 'create_dd:rubber_log';
-i.cdd_rubber_planks                        = 'create_dd:rubber_planks';
-i.cdd_rubber_pressure_plate                = 'create_dd:rubber_pressure_plate';
-i.cdd_rubber_slab                          = 'create_dd:rubber_slab';
-i.cdd_rubber_stairs                        = 'create_dd:rubber_stairs';
-i.cdd_rubber_trapdoor                      = 'create_dd:rubber_trapdoor';
-i.cdd_rubber_wood                          = 'create_dd:rubber_wood';
-i.cdd_stripped_rubber_log                  = 'create_dd:stripped_rubber_log';
-i.cdd_stripped_rubber_wood                 = 'create_dd:stripped_rubber_wood';
-i.rubber_board                             = 'everycomp:hc/create_dd/rubber_board';
-i.hanging_sign_rubber                      = 'supplementaries:create_dd/hanging_sign_rubber';
-i.sign_post_rubber                         = 'supplementaries:create_dd/sign_post_rubber';
-i.item_shelf_rubber                        = 'suppsquared:create_dd/item_shelf_rubber';
-i.cdd_spirit_button                        = 'create_dd:spirit_button';
-i.cdd_spirit_door                          = 'create_dd:spirit_door';
-i.cdd_spirit_fence                         = 'create_dd:spirit_fence';
-i.cdd_spirit_fence_gate                    = 'create_dd:spirit_fence_gate';
-i.cdd_spirit_log                           = 'create_dd:spirit_log';
-i.cdd_spirit_planks                        = 'create_dd:spirit_planks';
-i.cdd_spirit_pressure_plate                = 'create_dd:spirit_pressure_plate';
-i.cdd_spirit_slab                          = 'create_dd:spirit_slab';
-i.cdd_spirit_stairs                        = 'create_dd:spirit_stairs';
-i.cdd_spirit_trapdoor                      = 'create_dd:spirit_trapdoor';
-i.cdd_spirit_wood                          = 'create_dd:spirit_wood';
-i.cdd_stripped_spirit_log                  = 'create_dd:stripped_spirit_log';
-i.cdd_stripped_spirit_wood                 = 'create_dd:stripped_spirit_wood';
-i.spirit_board                             = 'everycomp:hc/create_dd/spirit_board';
-i.hanging_sign_spirit                      = 'supplementaries:create_dd/hanging_sign_spirit';
-i.sign_post_spirit                         = 'supplementaries:create_dd/sign_post_spirit';
-i.item_shelf_spirit                        = 'suppsquared:create_dd/item_shelf_spirit';
-i.track_create_dd_rubber                   = 'railways:track_create_dd_rubber';
-i.track_create_dd_rubber_narrow            = 'railways:track_create_dd_rubber_narrow';
-i.track_create_dd_rubber_wide              = 'railways:track_create_dd_rubber_wide';
-i.track_incomplete_create_dd_rubber        = 'railways:track_incomplete_create_dd_rubber';
-i.track_incomplete_create_dd_rubber_narrow = 'railways:track_incomplete_create_dd_rubber_narrow';
-i.track_incomplete_create_dd_rubber_wide   = 'railways:track_incomplete_create_dd_rubber_wide';
-i.track_create_dd_spirit                   = 'railways:track_create_dd_spirit';
-i.track_create_dd_spirit_narrow            = 'railways:track_create_dd_spirit_narrow';
-i.track_create_dd_spirit_wide              = 'railways:track_create_dd_spirit_wide';
-i.track_incomplete_create_dd_spirit        = 'railways:track_incomplete_create_dd_spirit';
-i.track_incomplete_create_dd_spirit_narrow = 'railways:track_incomplete_create_dd_spirit_narrow';
-i.track_incomplete_create_dd_spirit_wide   = 'railways:track_incomplete_create_dd_spirit_wide';
+// Create: Dreams & Desires' rose, smoked, rubber and spirit woods are cut whole (performance-and-server #44, #53, perf.md
+// 11.4): their ids never register, so they have no keys.
 // ===== removed woods  -  Quark azalea; 7 new (the rest already had keys; farming/trees #5, recipes_wood.md 2.6) =====
 i.abnormals_delight_azalea_cabinet         = 'abnormals_delight:azalea_cabinet';
 i.track_quark_azalea                       = 'railways:track_quark_azalea';

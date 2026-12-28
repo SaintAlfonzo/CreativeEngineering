@@ -1,7 +1,0 @@
-{
-  "parent": "cookingforblockheads:block/fruit_basket",
-  "textures": {
-    "particle": "creativedelight:block/fruit_basket/smoked",
-    "texture": "creativedelight:block/fruit_basket/smoked"
-  }
-}

@@ -58,7 +58,7 @@ global.jeiOrder.define({
 	// read off the id; used by the wood and building_sets sections (R19, R20)
 	facets: {
 		wood_type: jeiStorageWoods.concat(['cherry', 'azalea', 'blossom', 'driftwood', 'ancient', 'twisted', 'charred', 'rubberwood',
-			'rubber', 'smoked', 'spirit', 'livingwood', 'dreamwood', 'shimmerwood']),
+			'livingwood', 'dreamwood', 'shimmerwood']),
 		wood_form: [
 			['planks', '*_planks'], ['stairs', '*_stairs'], ['slab', '*_slab'], ['vertical_slab', '*_vertical_slab'],
 			['fence', '*_fence'], ['fence_gate', '*_fence_gate'], ['door', '*_door'], ['trapdoor', '*_trapdoor'],

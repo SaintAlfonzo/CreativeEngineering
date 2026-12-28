@@ -58,6 +58,7 @@ FAST_LIMIT = 15.0
 # Run after the pool, one at a time: the first measures nanoseconds, the second waits 5 to 8 s for its windows to react
 TIMED_ALONE = {'test_perf_hooks', 'test_texturetools'}
 TEST_EST = {
+	'test_block_cuts': 4,
 	'test_bee_nests': 12,
 	'test_afk': 1,
 	'test_paths': 1,
@@ -140,8 +141,12 @@ PRIVACY_INPUTS = SCRIPT_TREES + ['tools/', 'feature_writeup/', 'config/', 'confi
 LINTS = {
 	'id_owner_lint': (['python3', 'tools/id_owner_lint.py'], ['development/', 'kubejs/data/', 'kubejs/assets/'], 3, False),
 	'dict_lint': (['python3', 'tools/dict_lint.py'], ['development/creativeCommon/', 'tools/dict_lint.py'], 1, False),
-	'block_cuts': (['python3', 'tools/gen_block_cuts.py', '--check'], ['feature_writeup/block_state_cut_list.csv',
-				   'development/creativeCommon/src/main/resources/', 'tools/gen_block_cuts.py'], 1, False),
+	# also reads the swap lists of every jar: none may point at a cut id (plan_1.4.0_build.md B92)
+	'block_cuts': (['python3', 'tools/gen_block_cuts.py', '--check'],
+				   ['feature_writeup/block_state_cut_list.csv', 'feature_writeup/todo/build_1_4_0/step3c_cuts.csv',
+					'development/creativeCommon/src/main/resources/', 'tools/gen_block_cuts.py']
+				   + sorted({str(p.relative_to(ROOT)) for p in ROOT.glob('development/**/src/main/resources/data/*/swaps')
+							 if '/build/' not in str(p)}), 1, False),
 	'trade_lint': (['python3', 'tools/design_rules_audit.py', 'trades', '--fail'], SCRIPT_TREES + ['tools/design_rules_audit.py'], 1, False),
 	'guard_check': (['python3', 'tools/guard_check.py'], SCRIPT_TREES + ['mods/'], 7, False),
 	'optional_ref_audit': (['python3', 'tools/optional_ref_audit.py'], SCRIPT_TREES, 3, False),

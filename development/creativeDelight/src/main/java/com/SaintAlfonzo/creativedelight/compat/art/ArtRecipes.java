@@ -24,7 +24,6 @@ public final class ArtRecipes {
 		PLANKS.put("twisted", "architects_palette:block/twisted_planks");
 		PLANKS.put("dreamwood", "botania:block/dreamwood_planks");
 		PLANKS.put("livingwood", "botania:block/livingwood_planks");
-		PLANKS.put("smoked", "create_dd:block/palettes/wood_types/smoked/smoked_planks");
 		PLANKS.put("treated_wood", "immersiveengineering:block/wooden_decoration/treated_wood_horizontal");
 		PLANKS.put("vertical_treated_wood", "immersiveengineering:block/wooden_decoration/treated_wood_vertical");
 		PLANKS.put("rubberwood", "myrtrees:block/rubberwood_planks");
