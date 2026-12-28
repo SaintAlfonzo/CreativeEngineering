@@ -235,7 +235,7 @@ ServerEvents.tags('block', e => {
 		'vintagedelight:*_crate',   // Vintage Delight cucumber, ghost pepper and peanut crates
 		// Brewin' port: both copy oak planks. The coaster stays untiered: it is 1 px thin, so the block under it counts
 		item.heating_cask, item.ice_crate,
-	], { except: ['/^(copycats|framedblocks):/'] }) // their copycat/framed trapdoors are camouflage
+	], { except: ['/^(copycats|framedblocks|creativeframes):/', '/^dramaticdoors:tall_framed_/'] }) // framed trapdoors and doors are camouflage
 
 	t.addMatching(e, runner.natural_smooth, [
 		// raw stone + its slab/stairs/wall (vanilla, then quark's stones and vertical slabs)
@@ -261,7 +261,7 @@ ServerEvents.tags('block', e => {
 
 	// camouflage: blocks that copy another block's look, so a speed of their own would be arbitrary
 	t.addMatching(e, runner.camouflage, [
-		'@framedblocks', '@copycats', item.copycat_panel, item.copycat_step,
+		'@framedblocks', '@copycats', '@creativeframes', '/^dramaticdoors:tall_framed_/', item.copycat_panel, item.copycat_step,
 	], { except: [item.framing_saw, '/^framedblocks:framed_(glowing_)?item_frame$/'] })
 
 	t.addMatching(e, runner.glass, [

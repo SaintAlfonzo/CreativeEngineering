@@ -6,7 +6,7 @@ tips in `kubejs/assets/`.
 Do not edit by hand: edit the pack's
 `tips.json` and run the script again. How the tips are shown: [loading_tips.md](loading_tips.md).
 
-Effective list: **349 tips**. In a pack that others override, a tip marked *replaced* shows the
+Effective list: **352 tips**. In a pack that others override, a tip marked *replaced* shows the
 overriding text and *removed* does not show.
 
 | Pack | Folder | Tips in file |
@@ -14,6 +14,7 @@ overriding text and *removed* does not show.
 | Loading Tips | `loading_tips` | 532 |
 | Creative Compat | `development/creativeCompat/src/main/resources` | 73 |
 | Creative Delight | `development/creativeDelight/src/main/resources` | 59 |
+| Creative Frames | `development/creativeFrames/src/main/resources` | 3 |
 | Creative Tips | `kubejs` | 214 |
 
 ## Loading Tips
@@ -727,9 +728,9 @@ Creative Compat: the jar's own tips, shown while it is installed
 19. `creativecompat:light_crying_obsidian_for_a_soul_fire_that` Light crying obsidian for a soul fire that never goes out
 20. `creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a` Put a Creeper, Skeleton or Zombie head on a fence: hostile mobs keep 5 blocks away, except raiders on patrol and bosses
 21. `creativecompat:dye_item_frames_quivers_books_lunchboxes_and` Dye item frames, quivers, books, lunchboxes and goggles any color in the crafting grid, mixing dyes as for leather
-22. `creativecompat:place_a_second_framed_slab_or_panel_into_the` Place a second framed slab or panel into the first to mix two materials in one block
-23. `creativecompat:a_sleeping_bag_skips_the_night_without` A sleeping bag skips the night without moving your spawn point
-24. `creativecompat:a_natures_compass_guides_you_to_any_biome` A nature's compass guides you to any biome
+22. `creativecompat:a_sleeping_bag_skips_the_night_without` A sleeping bag skips the night without moving your spawn point
+23. `creativecompat:a_natures_compass_guides_you_to_any_biome` A nature's compass guides you to any biome
+24. `creativecompat:pet_modes` Right-click your pet with an empty hand to make it stay or follow; once it has slept in a pet bed it can also wander and guard
 25. `creativecompat:give_your_pet_a_pet_bed_if_it_dies_it_comes` Give your pet a pet bed: if it dies, it comes back there the next morning
 26. `creativecompat:use_a_deed_of_ownership_on_your_pet_then_let` Use a deed of ownership on your pet, then let another player use it on the pet to make it theirs
 27. `creativecompat:hook_a_mob_with_a_feather_on_a_stick_and` Hook a mob with a feather on a stick and your cats nearby attack it, stronger and tougher for 10 seconds *(while `creativecompat-common:cats.featherHooksMobs` is on)*
@@ -845,6 +846,16 @@ Creative Delight: the jar's own tips, shown while it is installed
 57. `creativedelight:put_food_in_a_water_trough_instead_of_water` Put food in a water trough instead of water and it breeds nearby adult animals
 58. `creativedelight:jump_into_a_stomping_basin` Jump into a stomping basin to press the fruit inside, faster in heavy armor; four basins in a square join into one
 59. `creativedelight:fruit_tree_branches` Fruit trees grow a new branch every {rate} days, so leave them room *(without the config value: Fruit trees slowly grow new branches, so leave them room)*
+
+## Creative Frames
+
+Creative Frames: the jar's own tips, shown while it is installed
+
+`assets/creativeframes/loading_tips/tips.json`, priority 0, 3 tips
+
+1. `creativeframes:tool_guide` Framed blocks: the Create wrench turns them, the Engineer's Hammer empties them, the Engineer's Screwdriver turns the texture
+2. `creativeframes:second_piece` Place a second framed slab, step or slope into the free part of the first to keep two different blocks in one space
+3. `creativeframes:schematics_keep_the_block_inside` Create schematics keep the block inside framed blocks and list it with the materials
 
 ## Creative Tips
 

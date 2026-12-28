@@ -90,10 +90,6 @@
       "text": "Dye item frames, quivers, books, lunchboxes and goggles any color in the crafting grid, mixing dyes as for leather"
     },
     {
-      "id": "creativecompat:place_a_second_framed_slab_or_panel_into_the",
-      "text": "Place a second framed slab or panel into the first to mix two materials in one block"
-    },
-    {
       "id": "creativecompat:a_sleeping_bag_skips_the_night_without",
       "text": "A sleeping bag skips the night without moving your spawn point"
     },

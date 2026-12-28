@@ -318,7 +318,7 @@ MOD_DEFAULTS = {
 	'brewinandchewin': 'food', 'cookingforblockheads': 'metal', 'moredelight': 'food', 'nethersdelight': 'food',
 	'fungidelight': 'food', 'create_central_kitchen': 'food', 'endersdelight': 'food', 'corn_delight': 'food',
 	'alexsdelight': 'food', 'oceansdelight': 'food', 'quarkdelight': 'food', 'berry_good': 'food',
-	'solapplepie': 'food', 'refinedcooking': 'food', 'framedblocks': 'wood', 'copycats': 'metal', 'the_dirty_stuff': 'foliage', 'vinery': 'food', 'tobacconistmod': 'foliage',
+	'solapplepie': 'food', 'refinedcooking': 'food', 'framedblocks': 'wood', 'creativeframes': 'wood', 'copycats': 'metal', 'the_dirty_stuff': 'foliage', 'vinery': 'food', 'tobacconistmod': 'foliage',
 	'colored_water': 'container', 'ppfluids': 'container', 'splash_milk': 'container', 'potionbundles': 'container',
 	'floralench': 'foliage', 'bushierflowers': 'foliage', 'buzzier_bees': 'organic', 'alexsmobs': 'organic',
 	'alexsabnormalities': 'organic', 'untitledduckmod': 'organic', 'upgrade_aquatic': 'organic',

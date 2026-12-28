@@ -1,0 +1,16 @@
+{
+  "tips": [
+    {
+      "id": "creativeframes:tool_guide",
+      "text": "Framed blocks: the Create wrench turns them, the Engineer's Hammer empties them, the Engineer's Screwdriver turns the texture"
+    },
+    {
+      "id": "creativeframes:second_piece",
+      "text": "Place a second framed slab, step or slope into the free part of the first to keep two different blocks in one space"
+    },
+    {
+      "id": "creativeframes:schematics_keep_the_block_inside",
+      "text": "Create schematics keep the block inside framed blocks and list it with the materials"
+    }
+  ]
+}

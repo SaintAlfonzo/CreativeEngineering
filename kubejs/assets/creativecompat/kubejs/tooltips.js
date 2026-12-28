@@ -1,7 +1,7 @@
 // requires: creativecompat
-// Creative Compat: item tooltips for the mod tweaks (misc mods, Quark, Supplementaries, Framed and copycat blocks,
-// flower pots). The helpers and the color palette stay in the pack's tooltips.js and are read here through
-// global.tooltips at event time (each script pack has its own scope).
+// Creative Compat: item tooltips for the mod tweaks (misc mods, Quark, Supplementaries, flower pots; framed blocks, metal
+// doors, buttons and plates: Creative Frames). The helpers and the color palette stay in the pack's tooltips.js and are
+// read here through global.tooltips at event time (each script pack has its own scope).
 ItemEvents.tooltip(e => {
 	var T = global.tooltips
 	if (!T) { console.error('[creativecompat] global.tooltips missing: the pack\'s client_scripts/tooltips.js did not run'); return }
@@ -129,11 +129,8 @@ ItemEvents.tooltip(e => {
 		[i.mud_brick_lattice, ['Can be waterlogged without letting water flow out', col.norm]],
 		[i.crate, ['Stores 640 items, regardless of stack size', col.rare]],
 		[i.destructive_rod, ['Breaks blocks when moved by piston', col.epic]],
-		[i.iron_button, ['Very long pulse', col.norm]],
-		[i.gold_button, ['Very short pulse', col.norm]],
 		[i.grate, ['Unleashed animals won\'t cross, but items fall right through', col.norm]],
 		[i.sturdy_stone, ['Cannot be pushed by pistons', col.norm]],
-		[i.obsidian_pressure_plate, ['Only activates for players', col.rare]],
 		[i.magnet, ['Push and pull magnetic blocks', col.epic]],
 		[i.gravisand, ['Falls when it receives redstone signal, floats if it cannot fall, propagates gravity state to adjacent gravisand', col.epic]],
 		[i.redstone_randomizer, ['Random* output for each input pulse', col.rare]],
@@ -169,8 +166,6 @@ ItemEvents.tooltip(e => {
 		[i.clock_block, ['Displays game time, provides comparator output', col.uncm]],
 		[i.turn_table, ['Rotates block on face, delay based on signal strength', col.norm]],
 		[i.crystal_display, ['Displays a character based on signal strength', col.uncm]],
-		[i.gold_door, ['Disables interaction when powered', col.norm]],
-		[i.gold_trapdoor, ['Disables interaction when powered', col.norm]],
 		[i.blackboard, ['Can be drawn on with chalk, quartz, or dye', col.norm]],
 		[i.bamboo_spikes, ['Can be tipped w/ lingering potions', col.norm]],
 		[i.flute, ['Toot Toot', col.uncm],['Beckons nearby standing pets, can be bound to specific pet (or horse)', col.norm]],
@@ -219,25 +214,6 @@ ItemEvents.tooltip(e => {
 			['Can be used w/ fence to create skull pike, which scares hostile mobs away', col.norm]],
 		[i.wither_head, ['Can be stacked, candles can be placed on top', col.uncm]]
 	);
-
-// ############################## Framed / Copycat Blocks ##############################
-
-	// Create schematics save a copycat's material, but not a FramedBlocks camo (feature_writeup/tooltips.md)
-	addTooltipPattern(e, 'framedblocks:framed_*', {exclude: [i.framed_blueprint, i.framed_hammer, i.framed_key,
-		i.framed_reinforcement, i.framed_screwdriver, i.framed_wrench, i.framed_item_frame, i.framed_glowing_item_frame]},
-		['Create schematics won\'t save the block inside it', col.norm]);
-	addTooltipPattern(e, 'copycats:copycat_*', ['Create schematics save the block inside it', col.norm]);
-	addTooltips(e,
-		[i.copycat_panel, ['Create schematics save the block inside it', col.norm]],
-		[i.copycat_step, ['Create schematics save the block inside it', col.norm]]
-	);
-
-	// Hybrid blocks: one camo per part; the newest camo sets the walk speed (feature_writeup/blockrunner.md 3.3)
-	addTooltips(e,
-		[i.framed_slab, ['Place a second one in the same space to make a hybrid block, one camo per half', col.norm]],
-		[i.framed_panel, ['Place a second one in the same space to make a hybrid block, one camo per half', col.norm]]
-	);
-	addTooltipPattern(e, 'framedblocks:*double*', ['Hybrid block: each part holds its own camo', col.norm]);
 
 // ############################## Soapy Air ##############################
 

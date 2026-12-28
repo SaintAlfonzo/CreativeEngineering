@@ -429,7 +429,7 @@ var i = global.item;
 			['First disc inserted determines album art, use grindstone to remove', col.norm]]
 	);
 
-// ############################## Misc Mods, Quark, Supplementaries, Framed ##############################
+// ############################## Misc Mods, Quark, Supplementaries ##############################
 
 	// Creative Compat (assets/creativecompat/kubejs/tooltips.js).
 
