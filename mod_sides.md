@@ -122,7 +122,7 @@ Mods are matched by **mod id**, so updating a mod to a new version needs no edit
 | both | Customizable Elytra | `customizableelytra` | `customizableelytra-1.19.0-1.7.4.jar` |  |
 | both | Dave's Building Extended | `davebuildingmod` | `dbExtended-1.19.2-6.0.1.jar` |  |
 | both | Decorative Blocks | `decorative_blocks` | `Decorative Blocks-forge-1.19.2-3.0.0.jar` |  |
-| both | Distant Horizons | `distanthorizons` | `DistantHorizons-3.0.2-b-1.19.2-fabric-forge.jar` | Optional on server: sends distant terrain to players |
+| both | Distant Horizons | `distanthorizons` | `DistantHorizons-3.4.1-1.19.2-fabric-forge.jar` | Optional on server: sends distant terrain to players |
 | both | Do A Barrel Roll | `do_a_barrel_roll` | `do-a-barrel-roll-2.6.2+1.19.2-forge.jar` | Optional on server: enforces its settings |
 | both | Domestication Innovation | `domesticationinnovation` | `domesticationinnovation-1.6.1-1.19.2.jar` |  |
 | both | Don't void Arrows | `dont_void_arrows` | `don't void arrows V.1.1-1.19.2.jar` |  |

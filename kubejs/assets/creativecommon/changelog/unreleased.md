@@ -335,6 +335,9 @@
 - **Fixed:** Starting a second /reload before the first was done could crash the server.
 - **Fixed:** Servers free the memory of unloaded chunks while no player is online [kept it until a player joined].
 - **Changed:** Large piles of dropped items cost the server about a third less time, dense piles over half less.
+- **Changed:** Distant Horizons 3.4.1 [3.0.2]: distant terrain in unexplored land fills the whole view in about 4 minutes, rough at first [a fifth of it after 8 minutes].
+- **New:** The nearest distant terrain shows blocks and plants in their real shapes, and there are three cloud layers at different heights [one]. Both can be turned off in the Distant Horizons menu.
+- **Changed:** Distant Horizons settings return to the pack's once.
 
 ## Food and Farming Fixes <!-- icon: minecraft:cooked_beef -->
 

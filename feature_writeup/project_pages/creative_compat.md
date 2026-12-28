@@ -145,7 +145,7 @@ Small changes to how the world looks and reacts, and fixes for mods that draw di
 
 ### Distant terrain and maps
 
-<div class="spoiler"><ul><li><strong>Clouds (Distant Horizons 3.0.2 to 3.0.x):</strong> Distant Horizons' clouds follow the vanilla cloud height.</li><li><strong>The Nether (Distant Horizons 3.0.2 to 3.0.x):</strong> No unvisited chunks are generated, terrain is drawn to 32 chunks and a fog hides the edge.</li><li><strong>Map colors (Xaero's World Map 1.40.11 to 1.40.x):</strong> Accurate block colors are read from the texture atlas, without leaking memory or rereading files from disk after a resource reload.</li></ul></div>
+<div class="spoiler"><ul><li><strong>Clouds (Distant Horizons 3.4.x, from 3.4.1):</strong> Distant Horizons' clouds follow the vanilla cloud height.</li><li><strong>The Nether (Distant Horizons 3.4.x, from 3.4.1):</strong> No unvisited chunks are generated, terrain is drawn to 32 chunks and a fog hides the edge.</li><li><strong>Map colors (Xaero's World Map 1.40.11 to 1.40.x):</strong> Accurate block colors are read from the texture atlas, without leaking memory or rereading files from disk after a resource reload.</li></ul></div>
 
 ### Portals
 

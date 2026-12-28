@@ -80,6 +80,10 @@ public class CreativeCompat {
 		if (FMLEnvironment.dist == Dist.CLIENT && ModList.get().isLoaded("distanthorizons")) {
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.compat.DhDimensionView.class);
 		}
+		// A dedicated server's own generation switch ([distant_horizons] serverGeneration)
+		if (FMLEnvironment.dist == Dist.DEDICATED_SERVER && ModList.get().isLoaded("distanthorizons")) {
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.compat.DhServerGeneration::onServerAboutToStart);
+		}
 
 		// Moved from Creative Common in the wave 2 carve (plan_wave2_publish.md): the Quark glass shard drops
 		// (loot/GlassShardsModifier, feature_writeup/glass_shards.md) and sack sneak pick-up (storage/SneakPickup).

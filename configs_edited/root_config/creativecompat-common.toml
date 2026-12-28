@@ -464,3 +464,9 @@
 	#Range: 0.0 ~ 1.0
 	thickBaseShare = 0.3333
 
+#Distant Horizons.
+[distant_horizons]
+	#Dedicated servers only: may Distant Horizons generate distant terrain nobody has visited? False turns its
+	#generatorPlan off on the server and for the players on it; DistantHorizons.toml keeps its value, which
+	#singleplayer uses. Set true before /dh pregen. Read at server start.
+	serverGeneration = false

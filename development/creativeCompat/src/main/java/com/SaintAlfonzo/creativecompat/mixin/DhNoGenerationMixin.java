@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Distant Horizons 3.0.2 has one generator switch for every dimension (enableDistantGeneration). Here the levels in
+ * Distant Horizons 3.4.1 has one generator switch for every dimension (generatorPlan). Here the levels in
  * {@link DhDimensions#NO_GENERATION} (the Nether) answer "no world gen": no background generation of chunks the player
  * never loaded. Chunks the player does load still become LODs, as with PRE_EXISTING_ONLY. Covers singleplayer
  * (DhClientServerLevel) and the dedicated server (DhServerLevel calls this through super). perf.md 19.

@@ -40,7 +40,7 @@ feature are documented with that feature and only pointed to here.
 | 2.32 | Falling blocks (anvil, sand, gravel) splash on entering water via Effective | `mixin/FallingBlockWaterSplashMixin` | BUILT 2026-10-28, untested (FX-49) |
 | 2.33 | Opening chat with / (or T) sometimes typed the key into the box ("//"), MC-122477 | `ChatOpenArmMixin`, `ChatOpenCharDropMixin`, `util.ChatOpenKeyGuard` | BUILT 2026-11-12, in `mods/`; FX-50 PASS (owner observed 2026-11-13) |
 | 2.34 | Campfires: a coal or charcoal block under a campfire gives signal smoke as a hay bale does (`#creativecommon:campfire/rain_proof_fuel`, the same tag that keeps it lit in rain); the fuel blocks' tooltip says so (`gameplay/misc #2`) | Creative Common `mixin/CampfireSignalFuelMixin` (`CampfireBlock#isSmokeSource`, `m_51323_`), `client_scripts/tooltips.js` | BUILT 2026-12-18 (run r1219), not seen in game (FX-52, FX-53; SQ-CFR-09) |
-| 2.35 | Client crash on a trip into the Nether with Distant Horizons 3.0.2 | `DhBlitVertexStateMixin` (Creative Compat, client) | BUILT 2026-12-24, FX-54 |
+| 2.35 | Client crash on a trip into the Nether with Distant Horizons (3.0.2 and 3.4.1) | `DhBlitVertexStateMixin` (Creative Compat, client) | BUILT 2026-12-24, FX-54 |
 | 2.36 | Server start now and then stopped at "Failed to load datapacks" (KubeJS tag events on several threads) | `KubeJSConsoleSourceLineMixin` (Creative Common) | PASS 2026-12-25 (42 clean starts), FX-55 |
 | 2.37 | JEI had no Immersive Engineering and Petroleum multiblock pages on a client that joined a server | `IeClientTemplateMixin`, `client/LocalMultiblockTemplates` (Creative Compat, client) | BUILT 2026-12-25, FX-56 |
 | 2.38 | JEI dropped the trade pages of two villager professions without a job site block | `JerVillagerNoPoiMixin` (Creative Compat, client) | BUILT 2026-12-25, FX-57 |
@@ -421,6 +421,7 @@ works). Every other character types normally; holding `/` still repeats as in va
 - **Not the cause:** ImmediatelyFast's `fast_buffer_upload`. The client crashes with it on and off (r1224c `dhA`, `dhB`), so it stays on.
 - **Fix:** before each blit the quad's own vertex array is bound with the shared quad index buffer, and the remembered vertex array is dropped.
   Two GL binds per blit, no measurable frame cost expected. Only loaded with Distant Horizons.
+- **3.4.1:** still needed. Without the mixin 2 of 2 launches died on trip 1, with it ten trips passed (r1227dh, 2026-12-27).
 - **Portals, the same fault (`gameplay/tnt-and-portal #38`):** lighting a Flint and Terrasteel Nether portal killed the client under the
   same call, from Immersive Portals' `ViewAreaRenderer.buildPortalViewAreaTrianglesBuffer` (r1225i, CQ-BUG-07, fault address 0x2). The
   portal's area and its screen triangle are now drawn with their own vertex array and the shared triangle index buffer bound first

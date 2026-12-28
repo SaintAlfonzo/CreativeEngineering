@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Distant Horizons 3.0.2 binds its own vertex arrays and buffers with plain GL calls. Minecraft remembers which vertex
+ * Distant Horizons (3.0.2 and 3.4.1) binds its own vertex arrays and buffers with plain GL calls. Minecraft remembers which vertex
  * array and index buffer it bound last and skips binding them again, so after a change of dimension the blit of the
  * entity outline target could draw its quad with no index buffer: the driver read the indices from address 0 and the
  * client died (SIGSEGV under {@code nglDrawElements}). Before each blit the quad's own vertex array is bound with the

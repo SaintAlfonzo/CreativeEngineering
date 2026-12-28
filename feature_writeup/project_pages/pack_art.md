@@ -375,7 +375,7 @@ Usable if credit and license terms are kept; release the finished art under GPLv
 | Curios API | curios-forge-1.19.2-5.1.6.4.jar | LGPL-3.0-or-later |
 | DarkPaintings | DarkPaintings-Forge-1.19.2-13.1.5.jar | LGPL v2.1 |
 | DeathKnell | DeathKnell-Forge-1.19.2-6.0.3.jar | LGPL v2.1 |
-| Distant Horizons | DistantHorizons-3.0.2-b-1.19.2-fabric-forge.jar | LGPL |
+| Distant Horizons | DistantHorizons-3.4.1-1.19.2-fabric-forge.jar | LGPL |
 | Do A Barrel Roll | do-a-barrel-roll-2.6.2+1.19.2-forge.jar | GPL-3.0 |
 | DragonLoot | dragonloot-1.1.15-1.19.2-forge.jar | GPL-3.0-or-later |
 | Easy Magic | EasyMagic-v4.3.3-1.19.2-Forge.jar | MPL-2.0 |

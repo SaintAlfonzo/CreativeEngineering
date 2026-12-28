@@ -270,7 +270,7 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("l2library", "[1.9.7,1.10)"),
 			Map.entry("trashslot", "[12.1.0,12.2)"),
 			Map.entry("trashcans", "[1.0.18,1.1)"),
-			Map.entry("distanthorizons", "[3.0.2-b,3.1)"),
+			Map.entry("distanthorizons", "[3.4.1,3.5)"),
 			Map.entry("effective_fg", "[1.3.4,1.4)"),
 			Map.entry("xaeroworldmap", "[1.40.11,1.41)"),
 			Map.entry("simplehats", "[1.19.2-0.3.2,1.19.2-0.4)"),

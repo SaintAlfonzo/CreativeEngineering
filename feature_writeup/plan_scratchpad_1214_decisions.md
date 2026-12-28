@@ -21,7 +21,9 @@ D115 to D127, D132 to D141 and D150 to D160 except D155 are rulings R107 to R109
 
 D155 is ruling R110 in the plan (owner, 2026-12-17).
 
-No questions are open. This file stays, empty, for reuse by testing and fixes.
+D165 is ruling R111 in the plan (owner, 2026-12-27).
+
+No question is open. The file stays for reuse by testing and fixes.
 
 ## Agent defaults of the unattended run r1218 (agent default, 2026-12-18)
 

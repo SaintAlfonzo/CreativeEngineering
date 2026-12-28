@@ -39,6 +39,7 @@ public final class CompatConfig {
 	public static final PortalGun PORTAL_GUN;
 	public static final Corpses CORPSES;
 	public static final Icicles ICICLES;
+	public static final DistantHorizons DISTANT_HORIZONS;
 	public static final Mixins MIXINS;
 
 	static {
@@ -75,12 +76,29 @@ public final class CompatConfig {
 		CORPSES = new Corpses(builder);
 		// one icicle item for both icicles (plan_cold_sweat.md 2.8, FB-5)
 		ICICLES = new Icicles(builder);
+		// feature_writeup/perf.md 21
+		DISTANT_HORIZONS = new DistantHorizons(builder);
 		// enable keys of the vanilla-changing mixins (compat/MixinSwitches; publish_readiness.md PR-CP-04)
 		MIXINS = new Mixins(builder);
 		SPEC = builder.build();
 	}
 
 	private CompatConfig() {}
+
+	/** Distant Horizons on a dedicated server ({@code compat.DhServerGeneration}). */
+	public static final class DistantHorizons {
+		public final ForgeConfigSpec.BooleanValue serverGeneration;
+
+		private DistantHorizons(ForgeConfigSpec.Builder b) {
+			b.comment("Distant Horizons.").push("distant_horizons");
+			serverGeneration = b.comment(
+					"Dedicated servers only: may Distant Horizons generate distant terrain nobody has visited? False turns its",
+					"generatorPlan off on the server and for the players on it; DistantHorizons.toml keeps its value, which",
+					"singleplayer uses. Set true before /dh pregen. Read at server start."
+			).define("serverGeneration", true);
+			b.pop();
+		}
+	}
 
 	/**
 	 * Immersive Weathering's and Frostbitten Backport's icicles from one item (FB-5, row {@code temperature #31}):

@@ -2084,7 +2084,46 @@ Tests (queue PF.qb section 2):
 - [ ] **PF-25 JEI cheap fixes:** tooltips, `#sapling` / `#placeable` / `^red` results and the hidden donor items the
   same on the release and the held jars, filter and JEI start times noted (CQ-PF-04, queue section 4). partial r1129pf 2026-11-29: tooltip lines of 1,549 items identical; filter and JEI start times in plan_load_tick_perf.md 4.1 (no gain); JEI search results and donor items not compared (needs typing into the JEI field).
 
-## 21. Turbo for Distant Horizons (investigated 2026-12-16, nothing built)
+## 21. Distant Horizons 3.4.1, and Turbo
+
+### 21.1 Update to 3.4.1 (`performance-and-server #49`)
+
+Ruling: the pack updates to 3.4.1 and the existing tweaks follow it, no more testing (owner, 2026-12-27; replaces R102's "test only").
+Measured in run r1227dh (2026-12-27) with `tools/perf/dh_bench.py`: capture client, 6 GB heap, seed 8675309, unexplored land, 64-chunk radius,
+frame limit off. A section is 64 x 64 blocks; the view holds 1600.
+
+| | 3.0.2 | 3.4.1, new effects off | 3.4.1, new effects on |
+|---|---|---|---|
+| Sections after 4 min | 114, 119 | 1600, 1600 | 1600 |
+| Sections after 8 min | 318, 320 | 1600 | 1600 |
+| of these in full detail | all | about 420 | about 400 |
+| Frames per second, 4 directions | 121 / 80 / 87 / 91 and 123 / 81 / 85 / 80 | 102 / 74 / 76 / 78 | 73 / 49 / 60 / 60 |
+| Processor cores in use while filling | 5.8 | 6.4 | 6.5 |
+| Live heap | 4.9 GB | 4.6 GB | 5.0 GB |
+
+- The speed comes from the rough surface pass (ground only, no trees or villages), about 1200 sections in one minute. Full detail follows at the
+  old pace. With `generatorPlan = "CHUNKS_ONLY"` (no rough pass) 407 sections after 8 min.
+- One run per 3.4.1 column (a second run with the effects off died after 5 min), two for 3.0.2; the repeats were cut off when testing ended.
+- Terrain saved by 3.0.2 carries over: all 474 sections were there on the first join with 3.4.1.
+- Nether trips: 3.4.1 still crashes without `DhBlitVertexStateMixin` (2 of 2 launches, trip 1); with it ten trips pass
+  ([fixes_compat.md](fixes_compat.md) 2.35).
+- Unexplained: one run per version died in the Java garbage collector (`G1RebuildRemSetClosure`, `G1CMOopClosure`: a damaged heap), and one
+  3.0.2 run in the mod's SQLite library while the benchmark had the live database open. The benchmark reads a copy since.
+
+**What the pack does with it**
+
+- `config/DistantHorizons.toml`: format 4 -> 6. The mod deletes an older file and starts over (radius 256, updater on), so the pack's
+  values were carried into a file 3.4.1 wrote (`dh_bench.py port`) and `tools/player_config_versions.csv` replaces each player's file once.
+- New effects (R111, owner, 2026-12-27): plant models (`enableNonCollidingBlockModels`, needs `enableBlockModels`) and the extra cloud
+  layers (`enableMultiLayerClouds`) are on; textures and anti-aliasing are off. The table's "on" column has all five on; this mix was
+  not measured and should cost at most that.
+- `enableServerGeneration` is gone: one `generatorPlan` covers singleplayer and servers. Compat's `[distant_horizons] serverGeneration`
+  (pack: false, PFR-9) turns the plan off on a dedicated server through the mod's API (`compat/DhServerGeneration`), so players on it do not
+  ask for terrain either. Set it to true before `/dh pregen`.
+- Compat's Distant Horizons mixins are for `[3.4.1,3.5)`. Clouds: the mod adds 100 to the build height (was 200), so
+  `DhCloudHeightMixin` subtracts 100.
+
+### 21.2 Turbo (investigated 2026-12-16, nothing built)
 
 Row `performance-and-server #47`; question D95 in [plan_scratchpad_1214_decisions.md](plan_scratchpad_1214_decisions.md).
 
@@ -2116,7 +2155,7 @@ server is busy or the player moves fast, about half the disk load, fixes for mem
 Immersive Portals present. That last one and the rendering rewrite make it a candidate for the Nether teleport crash
 (`performance-and-server #8`), whose notes already name a newer Distant Horizons as the next test.
 
-To check with the update: 3.3.3 resets the Distant Horizons config, so the pack's values have to be set again;
+Checked in 21.1: 3.3.3 resets the Distant Horizons config, so the pack's values have to be set again;
 OpenGL 3.3 becomes the minimum (3.2.0); whether distant terrain already saved in a world carries over.
 Creative Compat's two mixins still find their targets in the 3.4.1 jar (`AbstractDhServerLevel.shouldDoWorldGen`, the height
 call in `CloudRenderHandler`); read from the classes only, not run. If distant terrain is still slow after that, Turbo can be ported onto 3.4.1.
