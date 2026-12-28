@@ -1,7 +1,7 @@
 # Creative Frames plan (2026-12-27)
 
 **Type:** plan ([layout.md](todo/layout.md) type b). The mod that merges FramedBlocks and Create copycats. Open decisions:
-[plan_creative_frames_decisions.md](plan_creative_frames_decisions.md). Block map:
+[plan_creative_frames_decisions.md](plan_creative_frames_decisions.md) (none open). Block map:
 [copycat_framed_map.md](investigations_1.4.0/copycat_framed_map.md). Sheets:
 [overlap](renders/investigations_1.4.0/copycat_framed_iso_1_overlap.png),
 [framed slopes](renders/investigations_1.4.0/copycat_framed_iso_2_framed_slopes.png),
@@ -38,6 +38,8 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 | CF21 | "framed wood when present, framed block texture on copycat shape when not, give me a render to preview comparing the versions" (D8) | Framed block and its texture where one exists; else the framed block texture on the copycat shape. No recolored copycat art. [Preview](renders/investigations_1.4.0/copycat_framed_iso_5_wood_on_copycat.png) | 2026-12-27 | AskUserQuestion |
 | CF22 | "stays 1.4.0, build session doesnt touch it now" (D7) | Part of 1.4.0; the build session leaves step 6b alone | 2026-12-27 | AskUserQuestion |
 | CF23 | "create wrench rotates, engineers hammer removes, engineers screwdriver rotates texture, add loading tip and tooltip on the tools and a tool guide tooltip on the framed block" (D5) | As written, on framed and copycat shapes alike. Replaces CF4's wrench use | 2026-12-27 | AskUserQuestion |
+| CF24 | "Wood on copycat, all" (D9) | Fence, fence gate, ladder, beam, step, vertical step, byte, byte panel and wall use the copycat shape with the framed block texture | 2026-12-27 | AskUserQuestion |
+| CF25 | "Framed Block" (D6) | 8 cogwheels, large cogwheels or fluid pipes around a Framed Block give 8 framed ones | 2026-12-27 | AskUserQuestion |
 
 ## Earlier rulings this replaces
 
@@ -51,7 +53,9 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 ## Agent defaults, unconfirmed
 
 - CF6 pairs: horizontal layer is a new item; the copycat layer can already face sideways, so no new shape is needed.
-- Stacking a half slope onto its opposite half gives the Double Half Slope, onto its side half the Divided Slope.
+- Where two pieces can make more than one double block, the way the second piece is placed decides (half slope: onto the
+  opposite half gives the Double Half Slope, onto the side half the Divided Slope).
+- Recipe method stays as B111 and B112 of the build plan (crafting patterns for standard shapes, the Framing Saw for all).
 - The Framed Hammer, Wrench and Screwdriver are dropped; the Framed Key and Blueprint are not part of the merge. Sneak and
   right-click with the Create wrench still picks the block up. The Framed Wrench's special modes move with rotation.
 - Modded buttons, doors and trapdoors with their own behavior (CF3): the build lists them from the dump for the owner
@@ -61,10 +65,10 @@ Extends rulings B102 and B110 to B112 of [plan_1.4.0_build.md](plan_1.4.0_build.
 
 | Step | Work | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1 | Previews for CF9: palette swaps outside the shipped assets, sheet for the listed shapes | agent | wood preview 2026-12-27; recolor dropped (CF21) | not run | row choices for the CF9 list |
+| 1 | Previews for CF9: palette swaps outside the shipped assets, sheet for the listed shapes | agent | wood preview 2026-12-27; recolor dropped (CF21) | not run | none |
 | 2 | Block list: one line per final block (name, source shape, inputs, orientations, recipe, JEI place), with the CF3 list | agent / owner | no | not run | step 1 |
 | 3 | Mod: blocks, stacking, conversion of placed blocks and stacks, tools, placement preview, Schematicannon | agent | no | not run | step 2 |
-| 4 | Textures, names, recipes, tooltips (tool guide, CF23), loading tip, JEI order | agent | no | not run | step 3, D6 |
+| 4 | Textures, names, recipes, tooltips (tool guide, CF23), loading tip, JEI order | agent | no | not run | step 3 |
 | 5 | Tests, writeup, changelog | agent | no | not run | step 4 |
 
 Trapdoor in a panel (CF11): its own row, built after step 3.
