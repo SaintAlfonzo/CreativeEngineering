@@ -24,7 +24,7 @@ Rows: `python3 tools/todo.py find --plan plan_wood_kitchen.md --open`. Open deci
 | R12 | "board a plain, tray a plain are used for the the picks" | Boards and trays use method A, a plain palette swap (`texturetools/specs/wood_kit_kitchen.json`) | 2026-12-28 | chat |
 | R13 | "treated wood (non vertical) should be used for that palette" | Treated wood kitchen textures take the horizontal planks palette | 2026-12-28 | chat |
 | R14 | "use d3 for the base blossom for now" | Blossom base (provisional): cell D3 of the Ancient blend grid (45% Ancient, richer) | 2026-12-28 | chat |
-| R15 | "keep the blossom adjusted version, not every compat" | Cherry ladder and bookshelf are ours (from Blossom's); Every Compat's two ids are marked cut in `block_state_cut_list.csv` | 2026-12-28 | chat |
+| R15 | "keep the blossom adjusted version, not every compat" | Cherry ladder and bookshelf are ours (from Blossom's); Every Compat's two ids are not used; they are cut in Build list step 7 | 2026-12-28 | chat |
 | R16 | "use p3 pale 3 but mark another review woth this render" | Blossom is P3 pale 3, to be reviewed again | 2026-12-28 | chat |
 | R17 | "use w1 for ancient" | Ancient is recolored to W1 pure white (bark kept), built on the client | 2026-12-28 | chat |
 | R18 | "these choices look good" | Blossom P3 pale 3 and Ancient W1 confirmed; the second review is done | 2026-12-28 | chat |
