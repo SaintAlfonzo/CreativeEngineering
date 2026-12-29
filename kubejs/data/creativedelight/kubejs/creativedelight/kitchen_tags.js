@@ -11,6 +11,9 @@
 		oat_dough: [i.oat_dough_block],
 		cucumber_dough: [i.cucumber_dough_block],
 		sourdough: [i.sourdough_block],
+		potato_dough: [i.potato_dough_block],
+		nut_dough: [i.nut_dough_block],
+		nether_sourdough: [i.nether_sourdough_block],
 	}
 
 	ServerEvents.tags('block', e => {

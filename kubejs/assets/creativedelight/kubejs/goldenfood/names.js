@@ -13,6 +13,8 @@ ClientEvents.lang('en_us', e => {
 	if (global.CD.on('goldenfood')) {
 		e.renameItem(global.item.glistering_melon_slice, 'Golden Melon Slice')
 		e.renameItem(global.item.canned_glistering_melon_slice, 'Canned Golden Melon Slice')
+		// our own item (golden_food.md 3.2); the gilded slice is named below
+		e.renameItem(global.item.golden_cake_slice, 'Golden Cake Slice')
 		if (global.has(global.item.glistering_melon_crate)) e.renameItem(global.item.glistering_melon_crate, 'Golden Melon Crate')
 	}
 	var seen = {}

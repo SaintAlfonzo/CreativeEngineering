@@ -5,8 +5,8 @@
 // gilded multiplier, capped at maxHunger; the saturation modifier stays the input's, so saturation points scale with
 // hunger. Its own effects go and it takes the golden or gilded set of its family (fruit, veggie, carrot, meat and fish,
 // sweets, meals); all can be eaten at full hunger. Multipliers, sets and members: `golden` in
-// kubejs/generation_scripts/food/food_tuning.json. A member without an input (Golden Roll slice) keeps its hunger and
-// saturation. Not here: the golden and gilded cakes (block slices, GoldenCakeBlock, same sweets sets). Creative Delight
+// kubejs/generation_scripts/food/food_tuning.json. A member without an input (Golden Roll slice, golden cake slices)
+// keeps its hunger and saturation. Not here: a bite of the placed golden and gilded cakes (GoldenCakeBlock, same sweets sets). Creative Delight
 // startup script, loaded from the jar after the pack's startup_scripts; priority -50 so the input foods' own changes are
 // in first. comfort_nourishment.js (-100) sets Nourishment again from the same sets. Restart to apply.
 ItemEvents.modification(e => {

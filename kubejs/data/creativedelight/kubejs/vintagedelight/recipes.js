@@ -51,13 +51,17 @@ ServerEvents.recipes(e => {
 			'pickle_from_fermenting', { time: 2400 })
 
 		//######################### Kimchi ######################### One kimchi (merges/dishes #9, owner): Vintage's kimchi
-		// wins, Brewin's is removed (vintage_items.js). One recipe (merges/dishes #15, S38): 4 cabbage leaves + salt + any one
-		// pickleable -> 4 kimchi, upstream's time. Upstream's ghost pepper recipe goes into it, so no pickled pepper comes on
-		// the side any more.
+		// wins, Brewin's is removed (vintage_items.js). 4 cabbage leaves + salt + one pickleable -> 4 kimchi and 1 of the
+		// pickled form of that item (dishes/pickles-and-ferments #21), upstream's time. One recipe per pickled item, as the
+		// side output is fixed in a recipe; upstream's ghost pepper recipe is the pepper row.
 		R.remove({ id: 'vintagedelight:fermenting/kimchi_from_fermenting' }, e)
-		R.vdPickling(Item.of(i.vintagedelight_kimchi, 4), [Item.of(i.cabbage_leaf, 4), i.salt,
-			[i.t_chilipepper, i.cucumber, i.onion, i.eggs, i.sea_pickle, i.beetroot, i.t_whole_raw_fish]
-				.concat(global.CD.on('veggiesdelight') ? [i.zucchini] : [])], e, 'kimchi')
+		;[
+			[i.t_chilipepper, i.pickled_pepper], [PICKLE_VEG, i.pickle], [i.onion, i.pickled_onion], [i.eggs, i.pickled_egg],
+			[i.sea_pickle, i.pickled_sea_pickle], [i.beetroot, i.pickled_beetroot], [i.t_whole_raw_fish, i.surstromming],
+		].forEach(([fresh, pickled]) => {
+			R.vdPickling(Item.of(i.vintagedelight_kimchi, 4), [Item.of(i.cabbage_leaf, 4), i.salt, fresh], e,
+				'kimchi_' + pickled.split(':')[1], { secondary: pickled })
+		})
 
 		//######################### Nut mash ######################### One nut butter (merges/dishes #7, owner): Vintage's nut
 		// mash, mason jar only. The bottle and Delightful's nut butter merge into the jar (swaps); the bottle <-> jar crafts

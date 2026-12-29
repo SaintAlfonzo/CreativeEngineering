@@ -30,6 +30,8 @@ ServerEvents.tags('item', e => {
 	if (!global.CD || !global.CD.on('delightful')) return
 	var i = global.item
 	var t = global.tags
+	// nut dough is a plain dough: bread, pasta and every recipe that takes any dough (baking/baked-goods #27)
+	t.add(e, i.any_dough, i.nut_dough)
 	// meals (TODO dishes/meals #1, #2): cooked veggies for heatless soups and stews (minecraft/tags.js has the rule)
 	t.add(e, i.t_soup_veggie_cooked, i.cactus_steak)
 	// fruit salad slices (the rest: minecraft/tags.js, fruitsdelight/tags.js)

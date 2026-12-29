@@ -3,7 +3,7 @@
 [temperature]
 	#The gauge's unit: CELSIUS, FAHRENHEIT, KELVIN, or PACK (the 0 to 100 scale, 50 = comfortable).
 	#Allowed Values: CELSIUS, FAHRENHEIT, KELVIN, PACK
-	gaugeUnit = "FAHRENHEIT"
+	gaugeUnit = "PACK"
 	#How temperatures are shown: PLUS_MINUS (-50 to +50, 0 = the middle of comfortable), CELSIUS,
 	#FAHRENHEIT, KELVIN, or RAW (the 0 to 100 scale itself). Only the display changes.
 	#Allowed Values: PLUS_MINUS, CELSIUS, FAHRENHEIT, KELVIN, RAW

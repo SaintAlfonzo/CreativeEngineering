@@ -174,43 +174,6 @@ if (global.CD) global.CD.genPut('can_types', 'farmersrespite', {
    "pie": "rose_hip_pie",
    "texture": "canned_goods:items/canned_pumpkin_pie"
   },
-  "canned_nether_wart_sourdough": {
-   "section": "bread",
-   "existing": false,
-   "name": "Canned Nether Wart Sourdough",
-   "servings": 4,
-   "hunger": 8,
-   "modifier": 0.2,
-   "meat": false,
-   "fast": false,
-   "always": false,
-   "glow": false,
-   "effects": [
-    {
-     "effect": global.effect.weakness,
-     "ticks": 200,
-     "amp": 0,
-     "chance": 0.8
-    }
-   ],
-   "sources": [
-    "nether_wart_sourdough"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "nether_wart_sourdough"
-       ],
-       "n": 6
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_bread"
-  },
   "canned_blazing_chili": {
    "section": "soup",
    "existing": false,

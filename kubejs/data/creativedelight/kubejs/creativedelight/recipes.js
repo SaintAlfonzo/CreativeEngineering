@@ -27,6 +27,8 @@ ServerEvents.recipes(e => {
 			[i.gingerdough, i.gingerdough_block], [i.cookie_dough, i.cookie_dough_block],
 			[i.sweet_potato_dough, i.sweet_potato_dough_block], [i.oat_dough, i.oat_dough_block],
 			[i.cucumber_dough, i.cucumber_dough_block], [i.sourdough, i.sourdough_block],
+			[i.potato_dough, i.potato_dough_block], [i.nut_dough, i.nut_dough_block],
+			[i.nether_wart_sourdough, i.nether_sourdough_block],
 		// G5 end
 		].filter(d => !global.CD.absentIn(d)).forEach(d => {
 			R.shapeless(Item.of(d[1], 1), [Item.of(d[0], 9)], e)

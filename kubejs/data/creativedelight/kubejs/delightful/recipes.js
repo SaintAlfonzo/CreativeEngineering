@@ -76,8 +76,11 @@ ServerEvents.recipes(e => {
 		//######################### Nuts #########################
 		// Nuts cook in the fruit family's trio (food type raw/fruit holds nuts; CD.FOOD values)
 		F.fruitCook(i.t_nuts_acorn, i.roasted_acorn)
-		// Nut mash (merges/dishes #7, owner): nut dough is removed (vintage_items.js) and has no recipe; nut butter and
-		// the Nut Butter and Jelly Sandwich merge into Vintage's nut mash jar and sandwich (swaps
+		// Nut dough (baking/baked-goods #27): Delightful's nut butter + egg -> 3 with the one nut butter, the nut mash jar
+		// (its empty jar comes back). A plain dough (#forge:dough, tags.js), so it bakes into plain bread.
+		R.shapeless(Item.of(i.nut_dough, 3), [i.t_nut_butter, i.eggs], e, 'nut_dough')
+		F.breadCook(i.nut_dough, i.minecraft_bread)
+		// Nut mash (merges/dishes #7, owner): nut butter and the Nut Butter and Jelly Sandwich merge into Vintage's nut mash jar and sandwich (swaps
 		// merges_delightful.json). Their own recipes go first, so the merge does not carry them over; the nut mash and
 		// sandwich recipes are in vintagedelight/recipes.js and cooking.js.
 		;['delightful:food/cooking/nut_butter_bottle', 'delightful:food/nut_butter_and_jelly_sandwich',

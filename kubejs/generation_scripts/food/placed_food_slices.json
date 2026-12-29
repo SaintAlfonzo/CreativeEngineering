@@ -13,8 +13,8 @@
     "minecraft:cake": "farmersdelight:cake_slice",
     "supplementaries:directional_cake": "farmersdelight:cake_slice",
     "supplementaries:double_cake": "farmersdelight:cake_slice",
-    "goldenfood:golden_cake": "farmersdelight:cake_slice",
-    "goldenfood:enchanted_golden_cake": "farmersdelight:cake_slice",
+    "goldenfood:golden_cake": "goldenfood:golden_cake_slice",
+    "goldenfood:enchanted_golden_cake": "goldenfood:enchanted_golden_cake_slice",
     "neapolitan:vanilla_cake": "abnormals_delight:vanilla_cake_slice",
     "neapolitan:chocolate_cake": "abnormals_delight:chocolate_cake_slice",
     "neapolitan:strawberry_cake": "abnormals_delight:strawberry_cake_slice",
@@ -37,6 +37,8 @@
     "creativedelight:warped_cheese_wheel": "creativedelight:warped_cheese_wedge"
   },
   "knife": {
-    "createaddition:honey_cake": "create_central_kitchen:honey_cake_slice"
+    "createaddition:honey_cake": "create_central_kitchen:honey_cake_slice",
+    "goldenfood:golden_cake": "goldenfood:golden_cake_slice",
+    "goldenfood:enchanted_golden_cake": "goldenfood:enchanted_golden_cake_slice"
   }
 }

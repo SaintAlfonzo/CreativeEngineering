@@ -35,7 +35,7 @@
 			"veggie": [["minecraft_beetroot", "golden_beetroot", "enchanted_golden_beetroot"], ["baked_potato", "golden_baked_potato", "enchanted_golden_baked_potato"], ["dried_kelp", "golden_dried_kelp", "enchanted_golden_dried_kelp"], ["moss_clump", "golden_moss_clump", "enchanted_golden_moss_clump"]],
 			"carrot": [["minecraft_carrot", "golden_carrot", "enchanted_golden_carrot"]],
 			"meat": [["beef_cooked", "golden_cooked_beef", "enchanted_golden_cooked_beef"], ["porkchop_cooked", "golden_cooked_porkchop", "enchanted_golden_cooked_porkchop"], ["mutton_cooked", "golden_cooked_mutton", "enchanted_golden_cooked_mutton"], ["chicken_cooked", "golden_cooked_chicken", "enchanted_golden_cooked_chicken"], ["rabbit_cooked", "golden_cooked_rabbit", "enchanted_golden_cooked_rabbit"], ["cod_cooked", "golden_cooked_cod", "enchanted_golden_cooked_cod"], ["salmon_cooked", "golden_cooked_salmon", "enchanted_golden_cooked_salmon"]],
-			"sweet": [["cookie", "golden_cookie", "enchanted_golden_cookie"], ["pumpkin_pie", "golden_pumpkin_pie", "enchanted_golden_pumpkin_pie"], ["roasted_coffee_beans", "golden_coffee_beans", null]],
+			"sweet": [["cookie", "golden_cookie", "enchanted_golden_cookie"], ["pumpkin_pie", "golden_pumpkin_pie", "enchanted_golden_pumpkin_pie"], ["roasted_coffee_beans", "golden_coffee_beans", null], [null, "golden_cake_slice", "enchanted_golden_cake_slice"]],
 			"meal": [["minecraft_bread", "golden_bread", "enchanted_golden_bread"], ["nutritional_bar", "golden_nutritional_bar", null], ["rice_roll", "golden_roll", null], [null, "golden_roll_slice", null]]
 		}
 	},

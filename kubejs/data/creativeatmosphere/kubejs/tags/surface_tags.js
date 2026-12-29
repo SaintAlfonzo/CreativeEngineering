@@ -279,7 +279,7 @@ ServerEvents.tags('block', e => {
 
 	t.addMatching(e, runner.natural_rough, [
 		b.raw_rock_salt_block,   // raw salt crystals, like raw stone (salt.md 6 S3)
-		b.placed_rock_salt_block,   // the placed lick form of the same block (salt.md 8.1)
+		b.salt_lick,
 		item.podzol, item.mycelium, item.crimson_nylium, item.warped_nylium,
 		item.netherrack, item.basalt, 'minecraft:nether_*_ore', 'supplementaries:ashen_basalt',
 		'minecraft:*coral_block', item.mangrove_roots,
@@ -355,7 +355,7 @@ ServerEvents.tags('block', e => {
 		item.mud, item.muddy_mangrove_roots, item.wet_sponge, item.clay,
 		item.dough_block, item.prepared_flesh_block,
 		item.gingerdough_block, item.cookie_dough_block, item.sweet_potato_dough_block, item.oat_dough_block,
-		item.cucumber_dough_block, item.sourdough_block,
+		item.cucumber_dough_block, item.sourdough_block, item.potato_dough_block, item.nut_dough_block, item.nether_sourdough_block,
 		'creativedelight:*_culture_block',  // meat culture blocks (reserved for Creative Cultivation, creative_delight.md 29.5)
 		// Entrails walk like Porous Flesh (very sticky) with Creative Flesh (FTH plan 3.7, R11)
 		global.has('creativeflesh') ? item.rotten_flesh_block : '/^architects_palette:(rotten_flesh_block|entrails[a-z_]*)$/',

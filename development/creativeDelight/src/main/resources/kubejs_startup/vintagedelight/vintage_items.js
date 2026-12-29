@@ -19,8 +19,7 @@ if (global.has('brewinandchewin')) global.removedItems.push(global.item.kimchi)
 
 // One nut butter (merges/dishes #7, owner): Vintage's nut mash jar is the only one. The nut mash bottle,
 // Delightful's nut butter and its Nut Butter and Jelly Sandwich merge (swaps merges_vintagedelight.json,
-// merges_delightful.json); Delightful's nut dough is removed with its recipe (delightful/recipes.js).
-if (global.has('delightful')) global.removedItems.push(global.item.nut_dough)
+// merges_delightful.json). Delightful's nut dough is in the pack, made with the jar (delightful/recipes.js).
 
 // Ghost charcoal is edible (vintageport #13): no hunger, eaten at any time, Wither I 5 s and Fire Resistance 3 min.
 // Still a furnace fuel.

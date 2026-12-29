@@ -237,9 +237,9 @@ EXPLICIT = [
 	('raw_fish', 'canned_raw_pike', 'Canned Raw Pike', ['pike', 'pike_slice'], False),
 	('raw_fish', 'canned_raw_salmon', 'Canned Raw Salmon', ['salmon', 'salmon_slice'], False),
 	('raw_fish', 'canned_tropical_fish', None, ['tropical_fish'], True),
-	# Oceanic Delight: only these two are canned (canning #29); their labels wait for the owner's source and palette
-	('raw_fish', 'canned_caviar', 'Canned Caviar', ['caviar'], False, dict(needs_sprite=True)),
-	('raw_fish', 'canned_shrimp', 'Canned Shrimp', ['shrimp', 'shrimp_slices'], False, dict(needs_sprite=True)),
+	# Oceanic Delight: only these two are canned (canning #29); their sprites are copies of the salmon can
+	('raw_fish', 'canned_caviar', 'Canned Caviar', ['caviar'], False),
+	('raw_fish', 'canned_shrimp', 'Canned Shrimp', ['shrimp', 'shrimp_slices'], False),
 
 	# Canned Goods' hazard cans: its code applies the bad effects on eating
 	('hazard', 'canned_pufferfishs', None, ['pufferfish'], True, dict(code_fx=True, meal=(4, 2))),   # a fish: Fish Meal
@@ -331,6 +331,8 @@ EXPLICIT = [
 
 	('bread', 'canned_bread', None, ['minecraft_bread'], True),
 	('bread', 'canned_sweet_roll', 'Canned Sweet Rolls', ['sweet_roll'], False),
+	# the id is from when Farmer's Respite's nether wart sourdough was the bread; it is the dough now (baked-goods #27)
+	('bread', 'canned_nether_wart_sourdough', 'Canned Nether Sourdough Loaf', ['nether_sourdough_loaf'], False),
 
 	# pastas (duck and vegetable noodles are canned as pasta)
 	('meal', 'canned_bell_pepper_pasta', 'Canned Bell Pepper Pasta', ['bell_pepper_pasta'], False),
@@ -491,8 +493,8 @@ SKIP = {
 	# scones are never canned (can_parity.md 2.9); croissant and waffle are pastry, whose cans are not decided
 	'bread': {'strawberry_scones', 'bread_slice', 'toast', 'tortilla', 'croissant', 'hh_waffle', 'apple_scone', 'blueberry_scone',
 			  'cherry_scone', 'cranberry_scone', 'lemon_scone', 'orange_scone', 'peach_scone', 'raspberry_scone'},
-	# golden handhelds: the roll family is never canned (roll_delight.md 4 step 13)
-	'golden': {'golden_roll', 'golden_roll_slice'},
+	# golden handhelds: the roll family is never canned (roll_delight.md 4 step 13); no golden cake or slice can either
+	'golden': {'golden_roll', 'golden_roll_slice', 'golden_cake_slice', 'enchanted_golden_cake_slice'},
 }
 # Mod namespaces installed but not yet in a /dumpfood: their cans are configured above and skipped (listed as waiting)
 # until the catalog has their foods. Empty this once the dump is taken. Vintage Delight: vintage_delight.md 4.0 step 8;
@@ -512,7 +514,10 @@ CAN_SPRITE_NOTE = 'canned_goods:items/canned_food'   # fallback sprite (a sectio
 REMOVED = ['canned_food', 'hot_hot_hotpot']
 # Pack items newer than the last /dumpfood: catalog entries from their startup definitions, used only while the
 # catalog lacks them (drop a row once a dump has it). Same fields as catalog.json; saturation = nutrition x mod x 2.
-PENDING_FOODS = []
+PENDING_FOODS = [
+	{'id': 'creativedelight:nether_sourdough_loaf', 'type': 'baked', 'nutrition': 4, 'saturationModifier': 0.2, 'saturation': 1.6, 'flags': '',
+	 'effects': [{'effect': 'minecraft:weakness', 'amplifier': 0, 'seconds': 10, 'chance': 0.8}], 'codeEffects': None, 'remainder': None},
+]
 
 
 def load_json(path):

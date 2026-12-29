@@ -1,6 +1,7 @@
 package com.SaintAlfonzo.creativedelight.golden.registry;
 
 import com.SaintAlfonzo.creativedelight.golden.GoldenFoodMod;
+import com.SaintAlfonzo.creativedelight.golden.content.GoldenCakeBlock;
 import com.SaintAlfonzo.creativedelight.golden.content.GoldenChorusFruitItem;
 import com.SaintAlfonzo.creativedelight.golden.content.ShinyItems;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -41,6 +42,11 @@ public final class GoldenItems {
 			() -> new BlockItem(GoldenBlocks.GOLDEN_CAKE.get(), new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 	public static final RegistryObject<Item> ENCHANTED_GOLDEN_CAKE = ITEMS.register("enchanted_golden_cake",
 			() -> new ShinyItems.Block(GoldenBlocks.ENCHANTED_GOLDEN_CAKE.get(), new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+	/** Our own two items (not upstream's): what a knife cuts off the placed cakes, with the values of one of their bites. */
+	public static final RegistryObject<Item> GOLDEN_CAKE_SLICE = ITEMS.register("golden_cake_slice",
+			() -> new Item(slice(GoldenCakeBlock.Slice.GOLDEN, Rarity.RARE)));
+	public static final RegistryObject<Item> ENCHANTED_GOLDEN_CAKE_SLICE = ITEMS.register("enchanted_golden_cake_slice",
+			() -> new EnchantedGoldenAppleItem(slice(GoldenCakeBlock.Slice.ENCHANTED, Rarity.EPIC)));
 
 	static {
 		// Upstream's registration order (the creative tab lists items in it).
@@ -68,6 +74,10 @@ public final class GoldenItems {
 							 int goldenStack, int enchantedStack) {
 		ITEMS.register("golden_" + food, () -> golden.apply(golden().stacksTo(goldenStack)));
 		ITEMS.register("enchanted_golden_" + food, () -> enchanted.apply(enchanted().stacksTo(enchantedStack)));
+	}
+
+	private static Item.Properties slice(GoldenCakeBlock.Slice slice, Rarity rarity) {
+		return new Item.Properties().rarity(rarity).tab(GoldenTab.TAB).food(slice.food());
 	}
 
 	static Item.Properties golden() {

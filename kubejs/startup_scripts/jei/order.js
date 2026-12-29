@@ -626,12 +626,18 @@ global.jeiOrder.define({
 				// milk is an ingredient (R8)
 				{ id: 'milk', sort: ['list'], list: [jeiI.minecraft_milk_bucket].concat(jeiTyped('fluid', [jeiF.milk])) },
 				{ id: 'tools', sort: ['mod', 'creative'], from: ['farmersdelight:{*_,}{cutting_board,cooking_pot,skillet,stove}', 'farmersdelight:{basket,canvas,rope,safety_net,tree_bark}', 'creativedelight:{baking_dish,baking_sheet,cake_pan,muffin_tin,pie_tin,*_lunchbox}',
-					'creativedelight:*_{fruit_basket,spice_rack,tool_rack}', 'farmersrespite:{kettle,*_kettle}', 'brewinandchewin:{keg,*_keg,heating_cask,ice_crate,tankard,cheese_cloth}', 'barbequesdelight:{*_grill,*basin,*_basin,grill,skewers}', 'miners_delight:{copper_pot,sticky_basket,copper_cup}',
+					'creativedelight:*_{fruit_basket,spice_rack,tool_rack}', 'farmersrespite:{kettle,*_kettle}', 'brewinandchewin:{keg,*_keg,heating_cask,ice_crate,tankard,cheese_cloth}', 'barbequesdelight:{*_grill,*basin,*_basin,tray,*_tray,grill,skewers}', 'miners_delight:{copper_pot,sticky_basket,copper_cup}',
 					'vinery:{fermentation_barrel,wine_press,*stove,wine_bottle,wine_box*,basket}', 'ends_delight:end_stove', 'endersdelight:endstone_stove', 'nethersdelight:{*_stove,nether_bricks_smoker}', 'vintagedelight:{evaporator,empty_mason_jar,fermenting_jar}', 'hearthandharvest:{jug,stomping_basin}', 'supplementaries:{jar,goblet}'],
 					except: ['endersdelight:endstone_stove_*'] },
 				{ id: 'ingredients', sort: ['list', 'mod', 'creative'], from: ['create:{wheat_flour,dough,blaze_cake_base}', '*:{*_,}{flour,dough,batter,crust,salt,syrup,butter,cheese,cheese_wheel,cheese_wedge}', 'salt:*'], food: ['ingredient', 'dairy'],
 					except: ['alexsmobs:*', '*:canned_*'], list: [
 						jeiI.honey_bottle, jeiI.minecraft_egg, jeiI.turtle_egg, jeiI.fermented_spider_eye,
+						// the doughs, then their blocks in the same order (baking/baked-goods #27)
+						jeiI.in_dough, jeiI.oat_dough, jeiI.potato_dough, jeiI.sweet_potato_dough, jeiI.nut_dough, jeiI.cucumber_dough,
+						jeiI.cookie_dough, jeiI.gingerdough, jeiI.sourdough, jeiI.nether_wart_sourdough,
+						jeiI.dough_block, jeiI.oat_dough_block, jeiI.potato_dough_block, jeiI.sweet_potato_dough_block, jeiI.nut_dough_block,
+						jeiI.cucumber_dough_block, jeiI.cookie_dough_block, jeiI.gingerdough_block, jeiI.sourdough_block,
+						jeiI.nether_sourdough_block,
 					] },
 				{ id: 'meat', sort: ['list'], food: ['meat', 'fish', 'egg/cooked'] },
 				{ id: 'produce', sort: ['facet:crop', 'mod', 'creative'], food: ['fruit', 'veggie', 'preserve', 'golden'] },

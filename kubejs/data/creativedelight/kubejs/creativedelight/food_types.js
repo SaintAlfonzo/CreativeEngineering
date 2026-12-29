@@ -29,6 +29,7 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "cherry_scone",
    "cranberry_scone",
    "lemon_scone",
+   "nether_sourdough_loaf",
    "orange_scone",
    "peach_scone"
   ],
@@ -397,6 +398,9 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
   ]
  },
  "canned": {
+  "canned_nether_wart_sourdough": [
+   "nether_sourdough_loaf"
+  ],
   "canned_red_mushroom_cheese": [
    "red_mushroom_cheese_wedge"
   ],

@@ -65,6 +65,7 @@ creativedelight:enzymes,light_powder,ground mushrooms (as powdered sugar)
 ~blasting_sail,metal,Create fan sail (name hit blasting)
 cookingforblockheads:ice_unit,metal,appliance (name hit ice)
 ~^creativedelight:(crimson|warped)_composter$,nether_wood,item-physics #8: nether wood composters float and are lavaproof like their planks (also in item_physics_tags.js)
+~^creativedelight:treated_wood_composter$,heavy_wood,treated wood as its planks (also in item_physics_tags.js)
 ~^creativedelight:[a-z_]+_composter$,wood,item-physics #8: wood composters float and burn to ash (also in item_physics_tags.js)
 rusticdelight:coffee,food,R8 2026-11-28: Rustic coffee floats and burns as food
 rusticdelight:cherry_blossom_coffee,food,R8 2026-11-28: Rustic coffee floats and burns as food
@@ -655,3 +656,4 @@ creativeframes:tooth_trapdoor,wood,framed block: wood like FramedBlocks; newer t
 creativeframes:weathered_copper_button,wood,framed block: wood like FramedBlocks; newer than the dump
 creativeframes:weathered_iron_door,wood,framed block: wood like FramedBlocks; newer than the dump
 creativeframes:weathered_iron_trapdoor,wood,framed block: wood like FramedBlocks; newer than the dump
+delightful:nut_dough,food,a dough: floats and burns like the others (the name rule made it a nut)

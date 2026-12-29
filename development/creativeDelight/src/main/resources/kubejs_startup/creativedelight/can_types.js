@@ -3,6 +3,43 @@
 // Generated cans (values, effects, recipes), creativedelight part. Readers merge every part with global.CD.genMerge('can_types') (creative_delight.md 28.2).
 if (global.CD) global.CD.genPut('can_types', 'creativedelight', {
  "cans": {
+  "canned_nether_wart_sourdough": {
+   "section": "bread",
+   "existing": false,
+   "name": "Canned Nether Sourdough Loaf",
+   "servings": 4,
+   "hunger": 8,
+   "modifier": 0.2,
+   "meat": false,
+   "fast": false,
+   "always": false,
+   "glow": false,
+   "effects": [
+    {
+     "effect": global.effect.weakness,
+     "ticks": 200,
+     "amp": 0,
+     "chance": 0.8
+    }
+   ],
+   "sources": [
+    "nether_sourdough_loaf"
+   ],
+   "recipes": [
+    {
+     "suffix": "",
+     "inputs": [
+      {
+       "any": [
+        "nether_sourdough_loaf"
+       ],
+       "n": 6
+      }
+     ]
+    }
+   ],
+   "texture": "canned_goods:items/canned_bread"
+  },
   "canned_red_mushroom_cheese": {
    "section": "dairy",
    "existing": false,

@@ -8,9 +8,6 @@ if (global.CD) global.CD.genPut('food_types', 'farmersrespite', {
   "raw/fruit": [
    "coffee_berries"
   ],
-  "baked": [
-   "nether_wart_sourdough"
-  ],
   "sweet": [
    "coffee_cake_slice",
    "green_tea_cookie",
@@ -47,6 +44,9 @@ if (global.CD) global.CD.genPut('food_types', 'farmersrespite', {
    "strong_rose_hip_tea",
    "strong_yellow_tea",
    "yellow_tea"
+  ],
+  "ingredient": [
+   "nether_wart_sourdough"
   ]
  },
  "canned": {
@@ -58,9 +58,6 @@ if (global.CD) global.CD.genPut('food_types', 'farmersrespite', {
   ],
   "canned_green_tea_cookie": [
    "green_tea_cookie"
-  ],
-  "canned_nether_wart_sourdough": [
-   "nether_wart_sourdough"
   ],
   "canned_rose_hip_pie_filling": [
    "rose_hip_pie_slice"

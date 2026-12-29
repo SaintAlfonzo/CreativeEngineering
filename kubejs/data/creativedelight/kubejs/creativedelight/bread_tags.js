@@ -21,7 +21,7 @@ ServerEvents.tags('item', e => {
 	// Loaves the Cutting Board slices (dish-merges #3): the plain ones and the flavored ones made from dough or crops. Not
 	// gingerbread (owner), and not garlic bread: a slice toasts into toast, and toast and a clove make garlic bread, so
 	// one garlic bread would come back as four.
-	t.add(e, i.t_sliceable_bread, [i.t_bread_loaf].concat([i.banana_bread, i.cantaloupe_bread, i.nether_wart_sourdough]
+	t.add(e, i.t_sliceable_bread, [i.t_bread_loaf].concat([i.banana_bread, i.cantaloupe_bread, i.nether_sourdough_loaf]
 		.filter(id => global.has(id))))
 	// The loaf side of the sandwich family (breads-and-dough #4, sandwiches.js): every sliceable loaf, and garlic bread
 	t.add(e, i.t_sandwich_loaf, [i.t_sliceable_bread].concat(global.has(i.garlic_bread) ? [i.garlic_bread] : []))

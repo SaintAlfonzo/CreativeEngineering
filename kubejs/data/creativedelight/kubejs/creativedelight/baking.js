@@ -132,7 +132,7 @@ ServerEvents.recipes(e => {
 			R.shapeless(i.cake_base, [i.batter, i.batter, i.batter, i.any_sweetener, i.any_sweetener], e, 'cake_base_batter_manual_only')
 		}
 		// A plain dough block cuts into 3 raw bases (baking/baked-goods #1): 3 dough a base, with no egg or sugar
-		R.fdCutting([i.dough_block, i.sweet_potato_dough_block, i.oat_dough_block].filter(block => Item.exists(block)), i.any_knife,
+		R.fdCutting([i.dough_block, i.sweet_potato_dough_block, i.oat_dough_block, i.potato_dough_block, i.nut_dough_block].filter(block => Item.exists(block)), i.any_knife,
 			Item.of(i.cake_base, 3), e, 'cake_base_from_dough_block')
 		if (global.has(i.cake_base_baked)) {
 			R.ceBaking([n(i.t_flour_or_cornmeal, 2), n(i.eggs, 2), n(i.any_sweetener, 2)], Item.of(i.cake_base_baked, 1), e,
@@ -228,7 +228,7 @@ ServerEvents.recipes(e => {
 		;[
 			['banana_bread', i.banana_bread, [i.any_dough, i.t_fruits_banana, F.SWEET]], // G5
 			['cantaloupe_bread', i.cantaloupe_bread, [i.any_dough, i.t_fruits_cantaloupe, F.SWEET]],
-			['nether_wart_sourdough', i.nether_wart_sourdough, [n(i.nether_wart, 2), i.red_mushroom, i.brown_mushroom]], // G5
+			['nether_sourdough_loaf', i.nether_sourdough_loaf, [n(i.nether_wart, 2), i.red_mushroom, i.brown_mushroom]], // G5
 			['garlic_bread', Item.of(i.garlic_bread, 4), [i.t_bread_loaf, n(i.roasted_garlic_clove, 4)]],
 			['honey_bread', i.honey_bread, [i.t_bread_loaf, [i.honey_bottle, i.honeycomb]]], // G5
 			['glowbread', i.glowbread, [i.glowingsauce, n(i.any_dough, 3)]], // G5

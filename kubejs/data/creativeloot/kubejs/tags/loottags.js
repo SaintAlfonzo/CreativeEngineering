@@ -14,7 +14,8 @@ ServerEvents.tags('item', e => {
 	// golden food: golden apple / carrot + Golden Food's plain golden foods (the enchanted ones and
 	// the notch apple stay out: they're the rare tier)
 	t.add(e, i.t_loot_golden_food, [i.golden_apple, i.golden_carrot])
-	t.addMatching(e, i.t_loot_golden_food, 'goldenfood:golden_*')
+	// (not the golden cake slice, which is only cut from the cake)
+	t.addMatching(e, i.t_loot_golden_food, 'goldenfood:golden_*', { except: i.golden_cake_slice })
 
 	// cold-weather wear for the cold equipment table (creativeloot:chests/cold_equipment, one piece a roll; CS-124,
 	// row corpses #11): curated, not #minecraft:freeze_immune_wearables (that one also holds powered armor, Pneumatic

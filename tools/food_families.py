@@ -211,6 +211,8 @@ FAMILY_OVERRIDE = {'oceanic_delight:sponge_cake': 'pie/savory/whole', 'oceanic_d
 				   'hostiledelight:magmabrownie': 'candy/gummy', 'hostiledelight:slimebrownie': 'candy/gummy',
 				   # Gingerbread is a bread baked from gingerdough (baking/baked-goods #39, R9)
 				   'create_confectionery:gingerbread': 'bread/loaf',
+				   # A dough by the owner's ruling, whose name has no word "dough"; its bread is the loaf (baked-goods #27)
+				   'farmersrespite:nether_wart_sourdough': 'ingredient/dough',
 				   # The owner's sheet, food_family_review.csv (food-tuning #79)
 				   'minecraft:chorus_fruit': 'fruit/whole', 'alexsmobs:cosmic_cod': 'fish/raw',
 				   'quarkdelight:crab_bars': 'snack', 'delightful:wrapped_cantaloupe': 'snack',

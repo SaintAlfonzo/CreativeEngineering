@@ -15,6 +15,7 @@ ServerEvents.recipes(e => {
 
 	global.CD.recipes(() => {
 		var F = global.CD.food(e)
+		var R = global.NCH.forPack('creativedelight')
 
 		// input food -> golden food, 8 gold nuggets (forge tag; rose gold counts, as vanilla's golden carrot)
 		var gild = (food, golden) => F.goldenGild(food, golden, i.any_nugget_gold)
@@ -36,6 +37,14 @@ ServerEvents.recipes(e => {
 		gild(i.cookie, i.golden_cookie)
 		gild(i.pumpkin_pie, i.golden_pumpkin_pie)
 		gild(i.cake, i.golden_cake)
+
+		// Golden and gilded cake slices (cut from the placed cake: generation_scripts/food/placed_food_slices.json): the
+		// whole cake cuts into 7 on the board, as every cake, and 7 slices make it again
+		;[[i.golden_cake, i.golden_cake_slice, 'golden_cake'], [i.enchanted_golden_cake, i.enchanted_golden_cake_slice, 'enchanted_golden_cake']]
+			.forEach(([cake, slice, id]) => {
+				R.fdCutting(cake, i.any_knife, Item.of(slice, 7), e, id)
+				R.shapeless(cake, [Item.of(slice, 7)], e, id + '_from_slices')
+			})
 
 		// minecraft:golden_carrot (replaced by Golden Food) -> goldenfood:enchanted_golden_carrot
 		F.goldenEnchant(i.golden_carrot, i.enchanted_golden_carrot)
