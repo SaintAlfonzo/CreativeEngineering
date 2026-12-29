@@ -7,8 +7,9 @@ plan and leaves this file. When it is empty it stays, with a note saying so, for
 
 D21 to D38 are answered (R33 to R52). Open, due after the delivery test succeeds (R54):
 
-- **D39 Downloads for whitelisted players only.** AutoModpack's download check (`[secrets] validate = true`) works only
-  when the game server serves the files; files on GitHub Pages are open to anyone with the address (R34). (a, rec) The
-  server hosts the pack itself with the check on; first find out from the source whether it can serve a pack signed on
-  the owner's machine (R21, R33). (b) Keep GitHub Pages; only joining the game is restricted by the whitelist.
+- **D39 Where players' files come from** (GitHub Pages compresses them and stock rc.11 rejects that; R54 wants
+  whitelist-only downloads; owner prefers getting content from GitHub). (a, rec) The server fetches the pack from GitHub
+  and serves it to whitelisted players with the stock jar; whether it can serve a pack signed on the owner's machine is
+  unchecked. (b) A patched client jar that downloads from GitHub Pages directly; files are public to anyone with the
+  address, and each AutoModpack update needs the patch again.
   Answer:

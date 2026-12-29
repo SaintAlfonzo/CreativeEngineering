@@ -525,6 +525,10 @@ whose proxy may drop login messages.
 - 2026-12-29: site repository live with a placeholder page; publish script and starter zip built (steps 6, 7); D28 opened (two resource packs whose copies here match no CurseForge file).
 - 2026-12-29: the two resource packs of D28 compared with their CurseForge files: one file differs in each, both on purpose (R40).
 - 2026-12-29: D28 answered (R41); license notice added to the published pack.
+- 2026-12-29: looked for a way round it. No client setting or system property controls the compression offer, and the
+  50 commits on AutoModpack `main` since rc.11 do not change it. Ranged and open-ended file requests offer `zstd,gzip`;
+  the small whole-file request does not, and through it a hosted jar came from GitHub Pages with the right sha1. So a
+  client jar that never offers compression for files would work; stock rc.11 does not.
 - 2026-12-29: first join test. The client read the signed pack from the site and accepted its signature, the Modrinth
   and CurseForge matches resolved, and all 7 files hosted on the site failed (`REMOTE_SOURCE`). Reproduced with
   AutoModpack's own client: GitHub Pages sends `/objects/<sha1>` gzip-compressed, ranges included (76,333 bytes served
