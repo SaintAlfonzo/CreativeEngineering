@@ -386,6 +386,7 @@ whose proxy may drop login messages.
 | R37 | D25 "upgrade instance, ensure player settings are saved on server, then reinstall to test entire pipeline on player machine" | Players on 1.3.0: first update the old instance and join once so the settings store saves their settings, then install fresh from the starter zip. The first player to do so is the full pipeline test. (Agent reading, unconfirmed: the old instance is updated with the `build_deploy.py` payload as before, not with AutoModpack) | 2026-12-29 | prompt 2026-12-29 |
 | R38 | D26 "server hosting and invites are the last step. the server invite will point to whatever host when up and running" | No domain is bought for this; the invite is made last, for the address of the host in use. A later address change means new invites | 2026-12-29 | prompt 2026-12-29 |
 | R39 | D27 "encrypted file on this computer, prompt for my password when signing an update" | The signing key is kept encrypted on the owner's machine; the publish script asks for the password each time | 2026-12-29 | prompt 2026-12-29 |
+| R40 | D28 "both intentional" | The edits in our two resource pack copies stay: `Create Tweaks Compats.zip` without `copper_ingot.png` (so the Create 6 ingot shows), `Engineers_GUIs_1.18.2_v.01.0.zip` with a changed `inventory.png` (old effect icons out, a background for the small effect boxes in). How players get them is open (D28) | 2026-12-29 | chat 2026-12-29 |
 
 ## Order
 
@@ -458,3 +459,4 @@ whose proxy may drop login messages.
 - 2026-12-28: plan reviewed for holes (section "Review for holes"); D21 to D27 opened; AI disclosure added to the three project pages and page_format.md.
 - 2026-12-29: D21 to D27 answered (R33 to R39); publishing steps rewritten for static files signed on the owner's machine; Order steps 6 to 10 added.
 - 2026-12-29: site repository live with a placeholder page; publish script and starter zip built (steps 6, 7); D28 opened (two resource packs whose copies here match no CurseForge file).
+- 2026-12-29: the two resource packs of D28 compared with their CurseForge files: one file differs in each, both on purpose (R40).
