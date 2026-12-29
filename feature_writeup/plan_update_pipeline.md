@@ -471,6 +471,9 @@ whose proxy may drop login messages.
 - 2026-12-29: site repository live with a placeholder page; publish script and starter zip built (steps 6, 7); D28 opened (two resource packs whose copies here match no CurseForge file).
 - 2026-12-29: the two resource packs of D28 compared with their CurseForge files: one file differs in each, both on purpose (R40).
 - 2026-12-29: D28 answered (R41); license notice added to the published pack.
+- 2026-12-29: owner asked for an import test up to AutoModpack before the 1.4.0 content is complete (starter zip only, no signed pack).
+  The zip goes up as pre-release `starter-test-1` of this repository (R29); this machine has no GitHub login for releases,
+  so the owner uploads it. AutoModpack credit and source link added to the zip's `licenses.txt`.
 - 2026-12-29: D29 to D36 answered (R43 to R50); the card art is in the starter zip, previews in
   `renders/starter_card_2026-12-29/`.
 - 2026-12-29: signing key created by the owner; R42 (trial with the real 1.4.0); D29 to D36 opened from a pass over the open points.
