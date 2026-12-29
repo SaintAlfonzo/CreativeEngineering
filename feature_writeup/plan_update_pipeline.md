@@ -450,6 +450,7 @@ whose proxy may drop login messages.
 | R52 | D38 "Throwaway key (Recommended)" | The test is signed with a key in `~/ce_publish_test`; the real key and its version history stay unused | 2026-12-29 | prompt 2026-12-29 |
 | R53 | "i need a deploy payload for a new server in the old deployement pipeline style, as a file and script to copy on a flashdrive to a new machine. signing is not tested this run, that will happen after this succeeds" | The test server is carried as an archive with setup scripts. The GitHub pack goes to the client machine only. The owner's signing steps are left out of this run (replaces the `init`/`publish` steps of R52 for it) | 2026-12-29 | chat 2026-12-29 |
 | R54 | "after AMP delivery is successful and before signing is tested, the AMP secure invite transfer option is needed, since this will be a whitelist server i want strict control of its users" | Order: delivery test, then secure transfer for whitelisted players only, then signing. How: D39 | 2026-12-29 | chat 2026-12-29 |
+| R55 | "the github is public and im not worried about people downloading the files w/o whitelist" | The pack files may be public; the whitelist restricts joining only (narrows R54's download restriction; agent reading: the pinned invite of R20 is still wanted) | 2026-12-29 | chat 2026-12-29 |
 
 ## Order
 
@@ -525,6 +526,9 @@ whose proxy may drop login messages.
 - 2026-12-29: site repository live with a placeholder page; publish script and starter zip built (steps 6, 7); D28 opened (two resource packs whose copies here match no CurseForge file).
 - 2026-12-29: the two resource packs of D28 compared with their CurseForge files: one file differs in each, both on purpose (R40).
 - 2026-12-29: D28 answered (R41); license notice added to the published pack.
+- 2026-12-29: web search. No AutoModpack issue about compression is open. Candidate: Cloudflare Pages built from the
+  GitHub repository. Its docs: `application/octet-stream` is not among the compressed types, `Cache-Control: no-transform`
+  stops compression, 25 MiB per file, 20,000 files (our largest hosted file is 9 MiB). Not tried.
 - 2026-12-29: looked for a way round it. No client setting or system property controls the compression offer, and the
   50 commits on AutoModpack `main` since rc.11 do not change it. Ranged and open-ended file requests offer `zstd,gzip`;
   the small whole-file request does not, and through it a hosted jar came from GitHub Pages with the right sha1. So a
