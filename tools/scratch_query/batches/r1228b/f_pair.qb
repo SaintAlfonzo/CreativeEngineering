@@ -149,8 +149,9 @@ do [{"screen": "close"}, {"wait": 10}]
 do {"slot": 0}
 # the box is not opened from here on
 do {"tooltip_text": "held", "expect": "Next: Apple"}
-srv> effect give @a minecraft:hunger 3 255 true
-sleep 4
+# the first one also empties the saturation of the setup
+srv> effect give @a minecraft:hunger 8 255 true
+sleep 9
 do {"eat": true}
 sleep 2
 srv> execute as @a if entity @s[nbt={SelectedItem:{tag:{CELunchboxLast:1}}}] run say LB21 slot 2 eaten
@@ -224,8 +225,9 @@ srv> say LB22 START
 srv> execute as @a run data get entity @s SelectedItem
 do {"tooltip_text": "held", "expect": "Next: "}
 cli:capture LBN1 Next: ([A-Za-z ]+) \(diversity
-srv> effect give @a minecraft:hunger 3 255 true
-sleep 4
+# the first one also empties the saturation of the setup
+srv> effect give @a minecraft:hunger 8 255 true
+sleep 9
 do {"eat": true}
 sleep 2
 srv> execute as @a run data get entity @s SelectedItem
@@ -319,8 +321,9 @@ sleep 2
 # bread eaten outside the box makes apple the better one, then the other way around
 srv> item replace entity @a hotbar.1 with minecraft:bread 3
 do {"slot": 1}
-srv> effect give @a minecraft:hunger 3 255 true
-sleep 4
+# the first one also empties the saturation of the setup
+srv> effect give @a minecraft:hunger 8 255 true
+sleep 9
 do {"eat": true}
 do {"eat": true}
 do {"eat": true}
@@ -403,8 +406,9 @@ do [{"screen": "close"}, {"wait": 5}]
 sleep 1
 do {"tooltip_text": "held", "expect": "Order: best for diversity"}
 do {"tooltip_text": "held", "expect": "Next: Apple"}
-srv> effect give @a minecraft:hunger 3 255 true
-sleep 4
+# the first one also empties the saturation of the setup
+srv> effect give @a minecraft:hunger 8 255 true
+sleep 9
 do {"eat": true}
 sleep 2
 do {"tooltip_text": "held", "expect": "Order: best for diversity", "reject": "Next:"}
