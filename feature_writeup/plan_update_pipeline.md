@@ -449,6 +449,7 @@ whose proxy may drop login messages.
 | R51 | D37 "another machine, build me a deploy payload for the server from a fresh 1.19.2 forge instance" | The test server runs on another machine, from a zip built here on a new Forge install | 2026-12-29 | prompt 2026-12-29 |
 | R52 | D38 "Throwaway key (Recommended)" | The test is signed with a key in `~/ce_publish_test`; the real key and its version history stay unused | 2026-12-29 | prompt 2026-12-29 |
 | R53 | "i need a deploy payload for a new server in the old deployement pipeline style, as a file and script to copy on a flashdrive to a new machine. signing is not tested this run, that will happen after this succeeds" | The test server is carried as an archive with setup scripts. The GitHub pack goes to the client machine only. The owner's signing steps are left out of this run (replaces the `init`/`publish` steps of R52 for it) | 2026-12-29 | chat 2026-12-29 |
+| R54 | "after AMP delivery is successful and before signing is tested, the AMP secure invite transfer option is needed, since this will be a whitelist server i want strict control of its users" | Order: delivery test, then secure transfer for whitelisted players only, then signing. How: D39 | 2026-12-29 | chat 2026-12-29 |
 
 ## Order
 
@@ -524,6 +525,8 @@ whose proxy may drop login messages.
 - 2026-12-29: site repository live with a placeholder page; publish script and starter zip built (steps 6, 7); D28 opened (two resource packs whose copies here match no CurseForge file).
 - 2026-12-29: the two resource packs of D28 compared with their CurseForge files: one file differs in each, both on purpose (R40).
 - 2026-12-29: D28 answered (R41); license notice added to the published pack.
+- 2026-12-29: small test pack published to the site with a throwaway key kept in `~/ce_publish_test` until testing ends
+  (39 entries, 7 files on the site; live site verified). No join yet. R54 recorded, D39 opened.
 - 2026-12-29: server payload changed to the flash-drive form (R53).
 - 2026-12-29: test server payload and `--list` publishing built (R51, R52).
 - 2026-12-29: small test pack planned (section above); D37, D38 opened. Starter zip release `starter-test-1` published by
