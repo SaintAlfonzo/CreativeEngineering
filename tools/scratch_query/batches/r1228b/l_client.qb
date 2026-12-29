@@ -19,7 +19,7 @@
 @group client
 @client true
 @commands fourteen filled blocks in two rows, one shot as placed, one after lime dye, one after soap; a close shot of campfire, placard, banner and sharestone each time
-@pass every click ok=true. LOOK: in the dyed shots every block is lime on all its parts, in the soaped ones back to the plain look; beef on the fire, the sword on the placard, the goods in the machine and freezer windows, the water in the well and the stone above the sharestone are there in all of them
+@pass every click ok=true. LOOK: in the dyed shots every block but the sharestone (B144: left alone) is lime on all its parts, in the soaped ones back to the plain look; beef on the fire, the sword on the placard, the goods in the machine and freezer windows, the water in the well and the stone above the sharestone are there in all of them
 @fails text ok but the old color or no contents in the picture: the client did not get the new block entity (BlockSwap.put, sendBlockUpdated) or keeps the old renderer data. Placed by the probe with the server hand, so a wrong facing is no FAIL
 @from step6_3d_results.md test Look
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/BlockSwap.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/WorldDye.java
@@ -74,7 +74,7 @@ shot placed_stone hide=hud
 > zdy click * minecraft:lime_dye 101112 120 6 supplementaries:present_lime present_dye
 > zdy click * minecraft:lime_dye 101114 120 6 create:lime_toolbox toolbox_dye
 > zdy click * minecraft:lime_dye 101116 120 6 twigs:lime_silt_pot silt_pot_dye
-> zdy click * minecraft:lime_dye 101118 120 9 waystones:lime_sharestone stone_dye
+> zdy click * minecraft:lime_dye 101118 120 9 = stone_dye
 > zdy click * minecraft:lime_dye 101106 120 6 tintedcampfires:lime_campfire fire_dye
 > zdy click * minecraft:lime_dye 101118 120 6 createdeco:lime_placard placard_dye
 > zdy click * minecraft:lime_dye 101117 120 4 minecraft:lime_banner banner_dye
@@ -100,7 +100,7 @@ shot dyed_stone hide=hud
 > zdy click * supplementaries:soap 101112 120 6 supplementaries:present present_soap
 > zdy click * supplementaries:soap 101114 120 6 create:brown_toolbox toolbox_soap
 > zdy click * supplementaries:soap 101116 120 6 twigs:silt_pot silt_pot_soap
-> zdy click * supplementaries:soap 101118 120 9 waystones:sharestone stone_soap
+> zdy click * supplementaries:soap 101118 120 9 = stone_soap
 > zdy click * supplementaries:soap 101106 120 6 minecraft:campfire fire_soap
 > zdy click * supplementaries:soap 101118 120 6 create:placard placard_soap
 > zdy click * supplementaries:soap 101117 120 4 minecraft:white_banner banner_soap
@@ -119,7 +119,7 @@ shot soaped_stone hide=hud
 > gamemode survival @s
 count \[zdy\] click [a-z_]+_dye ok=true .*ground=0 == 14
 count \[zdy\] click [a-z_]+_soap ok=true .*ground=0 == 14
-look dyed_all against placed_all: every block lime, both halves of machine, freezer, well, door and sharestone; nothing missing, nothing black and purple
+look dyed_all against placed_all: every block but the sharestone lime, both halves of machine, freezer, well and door; the sharestone unchanged; nothing missing, nothing black and purple
 look soaped_all against placed_all: plain again; only the fire (red before, plain now) and the pet bed (red before, white now) differ
 look the _fire shots: beef and potato on the fire in all three; the _placard shots: the sword on it, the banner beside it lime, then white; the _stone shots: the floating stone above both halves
 do [{"screen": "close"}, {"wait": 3}]

@@ -17,7 +17,7 @@
 //   /zct feeder NAME X Y Z          fills the hummingbird feeder there with everything it takes and does not take
 //   /zct nv NAME LABEL              "nv LABEL ticks=N particles=... icon=..." of NAME's Night Vision, 0 = none
 //   /zct size TAG LABEL             hitbox and eye height
-//   /zct tries DIM X Z R N FEATURE LABEL   N runs of the placement rules of a placed feature (not the plant) from the chunks
+//   /zct tries DIM X Z R N FEATURE LABEL [mixed|pure]   (mixed: chunks of river and land, pure: river only) N runs of the placement rules of a placed feature (not the plant) from the chunks
 //                                   within R chunks of block X Z: "tries LABEL river=N passed=N per_1000=N", chunks whose middle is a river
 //   /zct vista NAME                 moves NAME, a spectator, to the loaded spot within 24 blocks with the longest free view
 //   /zct farfog on|off              [fog] netherFarTerrainFog in memory (read when the Nether is entered)
@@ -264,11 +264,13 @@
 		var placed = server.registryAccess().registryOrThrow($Reg.PLACED_FEATURE_REGISTRY).get(new $Rl(a[6]))
 		if (placed == null) throw 'no placed feature ' + a[6]
 		var ctx = new $PCtx(level, level.getChunkSource().getGenerator(), $Opt.of(placed)), random = level.getRandom()
-		var cx = parseInt(a[2]) >> 4, cz = parseInt(a[3]) >> 4, r = parseInt(a[4]), n = parseInt(a[5]), rivers = [], rules = []
+		var cx = parseInt(a[2]) >> 4, cz = parseInt(a[3]) >> 4, r = parseInt(a[4]), n = parseInt(a[5]), rivers = [], rules = [], kind = a[8] || 'middle'
 		for (var x = cx - r; x <= cx + r; x++) for (var z = cz - r; z <= cz + r; z++) {
-			var mid = new $TPos(x * 16 + 8, 62, z * 16 + 8)
 			level.getChunk(x, z)
-			if (String(level.getBiome(mid).unwrapKey().get().location()) == 'minecraft:river') rivers.push(new $TPos(x * 16, 0, z * 16))
+			var river = 0
+			for (var q = 0; q < 16; q++) if (String(level.getNoiseBiome(x * 4 + (q & 3), 15, z * 4 + (q >> 2)).unwrapKey().get().location()) == 'minecraft:river') river++
+			var mid = String(level.getNoiseBiome(x * 4 + 2, 15, z * 4 + 2).unwrapKey().get().location()) == 'minecraft:river'
+			if (kind == 'mixed' ? river > 0 && river < 16 : kind == 'pure' ? river == 16 : mid) rivers.push(new $TPos(x * 16, 0, z * 16))
 		}
 		if (rivers.length == 0) throw 'no river chunk'
 		placed.placement().forEach(rule => rules.push(rule))

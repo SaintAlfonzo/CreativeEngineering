@@ -250,15 +250,15 @@ look armor_20: one row of 10 icons; armor_25: the lower row full, 2.5 icons abov
 do {"macro": "clean_shot_end"}
 reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
 
-## CQ-BP-06 | Backpack with the storage pot skin: held, placed beside a real pot, opened
+## CQ-BP-06 | Backpack with the storage pot skin: held, placed beside a real pot, opened, filled
 @group client
 @client true
 @family client/world/gear
 @feature backpack_skins
 @commands a backpack with the skin tag in the hand, placed, compared with a Storage Pot, opened
-@pass text: the placed block keeps the skin; LOOK: an empty pot in the hand and on the ground, the screen opens. Contents do not show: known
+@pass text: the placed block keeps the skin; LOOK: an empty pot in the hand and on the ground, the screen opens; filled by a hopper it shows its items like the real pot (B124)
 @fails BackpackSkinBakedModelMixin, BackpackSkinItemRendererMixin; an empty shot: the pot is drawn by a renderer only
-@from step6_3a_results.md test 21; items/storage-and-item-loss #11
+@from step6_3a_results.md test 21; step7c_report.md B124; items/storage-and-item-loss #11
 @code kubejs/data/creativeequipment/kubejs/other/backpack_skins.js development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot"}
@@ -293,6 +293,15 @@ do {"wait": 10}
 do [{"use": "block"}, {"wait": 10}]
 shot pot_open
 do [{"screen": "close"}, {"wait": 3}]
+> setblock 100583 121 6 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:poppy",Count:2b},{Slot:1b,id:"minecraft:apple",Count:2b},{Slot:2b,id:"minecraft:carrot",Count:2b}]}
+do {"wait": 80}
+> data get block 100583 120 6
+expect following block data: (?=.*CESkinContents)(?=.*minecraft:poppy)(?=.*minecraft:apple)
+> setblock 100583 121 6 minecraft:air
+do {"look": {"from": "100583.5 122.4 4.6", "at": "100583.5 120.4 6.5"}}
+do {"wait": 20}
+shot pot_filled hide=hand,crosshair
+look pot_filled: a poppy, an apple and a carrot lie in the pot, below its rim
 look pot_held: a storage pot in the hand and the hotbar, not a backpack and not nothing; pot_placed_beside_a_pot: right the backpack, left a real storage pot: the same empty pot; pot_open: the backpack screen opens
 > gamemode creative @s
 > effect clear @s

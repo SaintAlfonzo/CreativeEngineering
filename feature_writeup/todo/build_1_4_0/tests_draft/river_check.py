@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Rice and sugar cane in the river squares of two scratch dimensions (1.4.0 build step 6 part 3c, row WG-45).
+"""Rice and sugar cane of two scratch dimensions against their biomes (1.4.0 build, row WG-45, ruling B138).
 
     river_check.py [X0 Z0 X1 Z1]      run from OUT/srv after `save-all flush`
 
-zztest:jr_jungle and zztest:jr_plains are checkerboards of 64 x 64 block squares, river and jungle or river and plains. Counted are
-only the four chunks in the middle of each river square: a patch reaches at most one chunk, so nothing there comes from the land
-beside it. Rice must be in at least one of them beside jungle and in none beside plains; sugar cane is printed (it needs
-water beside it, so its share of the tries is not known). Exits 1 on BAD. Reads only.
+zztest:jr_jungle and zztest:jr_plains hold two biomes with winding borders, river and jungle or river and plains. A mixed chunk holds
+both (at Y 62, as the placement rule reads it). A patch reaches into the next chunk at most, so beside jungle rice must stand
+in some mixed chunks and only in those or the eight chunks around one; beside plains nowhere. Sugar cane is printed
+(it needs water beside it, so its share of the tries is not known). Exits 1 on BAD. Reads only.
 """
 import collections, glob, os, sys
 
@@ -19,25 +19,22 @@ import region_blocks as R
 PLANTS = {'farmersdelight:wild_rice': 'rice', 'minecraft:sugar_cane': 'cane'}
 
 
-def middle(cx, cz):
-	return ((cx >> 2) + (cz >> 2)) % 2 == 0 and cx & 3 in (1, 2) and cz & 3 in (1, 2)
-
-
 def census(level, box):
-	hits, chunks = collections.Counter(), 0
+	kind, plants = {}, collections.defaultdict(set)
 	for path in sorted(glob.glob(os.path.join(level, 'region', '*.mca'))):
 		for d in R.chunks(path, box):
-			cx, cz = d.get('xPos', 0), d.get('zPos', 0)
-			if not R.full(d) or not R.in_box(cx, cz, box) or not middle(cx, cz): continue
-			chunks += 1
-			found = set()
+			at = d.get('xPos', 0), d.get('zPos', 0)
+			if not R.full(d) or not R.in_box(*at, box): continue
 			for sec in d.get('sections') or []:
+				if sec.get('Y') == 3:
+					pal, idx = R.section_biomes(sec)
+					river = [pal[idx[3 << 4 | q]] == 'minecraft:river' for q in range(16)]   # y 60 to 63
+					kind[at] = 'pure' if all(river) else 'mixed' if any(river) else 'land'
 				names = {e.get('Name') for e in (sec.get('block_states') or {}).get('palette') or []}
-				if not names & set(PLANTS): continue
-				pal, idx = R.section_blocks(sec)
-				found |= {pal[i] for i in set(idx)} & set(PLANTS)
-			for name in found: hits[PLANTS[name]] += 1
-	return hits, chunks
+				if names & set(PLANTS):
+					pal, idx = R.section_blocks(sec)
+					plants[at] |= {PLANTS[pal[i]] for i in set(idx) if pal[i] in PLANTS}
+	return kind, plants
 
 
 def main(argv):
@@ -45,10 +42,14 @@ def main(argv):
 	level = next(l.split('=', 1)[1].strip() for l in open('server.properties') if l.startswith('level-name='))
 	bad = 0
 	for dim in ('jr_jungle', 'jr_plains'):
-		hits, chunks = census(os.path.join(level, 'dimensions/zztest', dim), box)
-		ok = chunks >= 150 and (hits['rice'] > 0) == (dim == 'jr_jungle')
+		kind, plants = census(os.path.join(level, 'dimensions/zztest', dim), box)
+		n = collections.Counter(kind.values())
+		rice = [c for c in plants if 'rice' in plants[c]]
+		stray = [c for c in rice if not any(kind.get((c[0] + i, c[1] + j)) in ('mixed', None) for i in (-1, 0, 1) for j in (-1, 0, 1))]
+		cane = collections.Counter(kind.get(c) for c in plants if 'cane' in plants[c])
+		ok = n['mixed'] >= 60 and not stray and bool(rice) == (dim == 'jr_jungle')
 		bad += not ok
-		print('%s: %d river chunks, rice in %d, sugar cane in %d %s' % (dim, chunks, hits['rice'], hits['cane'], 'OK' if ok else 'BAD'))
+		print('%s: chunks %s, rice in %d (%d away from a mixed chunk), sugar cane %s %s' % (dim, dict(n), len(rice), len(stray), dict(cane), 'OK' if ok else 'BAD'))
 	sys.exit(1 if bad else 0)
 
 

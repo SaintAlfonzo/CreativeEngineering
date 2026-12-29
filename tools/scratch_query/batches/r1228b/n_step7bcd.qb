@@ -285,11 +285,11 @@ expect verb=uses id=\S+ .*serializer=minecraft:smoking
 > pbot remove fo92
 reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zcp|zdy|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
 
-## FO-93 | Stew and goat milk by the bucket, bottle and jar: mooshroom, moobloom, goat; the effect survives; a bucket gives four bowls
+## FO-93 | Stew by the bucket and bottle from a mooshroom and a moobloom, goat milk without limit, no jar of either; the effect survives; a bucket gives four bowls
 @group A
-@commands a mooshroom, a moobloom of one flower and a goat milked with bucket, bottle and jar; a wooden bucket on the mooshroom; the bottle drunk; a bucket with an effect crafted with four bowls
-@pass mushroom and suspicious stew in bucket and bottle, a jar holds stew and goat milk; the wooden bucket stays empty; four suspicious stews keep the effect; the drunk bottle comes back empty
-@fails CowMilk.onMilk, Stews, MilkJar, Moobloom.stewFlower, stews.js
+@commands a mooshroom, a moobloom of one flower and a goat clicked with bucket, bottle and Supplementaries jar; a wooden bucket on the mooshroom; the bottle drunk; a bucket with an effect crafted with four bowls
+@pass mushroom and suspicious stew in bucket and bottle, the jar and the wooden bucket stay empty (B136: no jars); four suspicious stews keep the effect; the drunk bottle comes back empty
+@fails CowMilk.onMilk, Stews, Moobloom.stewFlower, stews.js
 @from step7c_report.md B136
 @absent creativedelight:mushroom_stew_bucket creativedelight:mushroom_stew_bottle creativedelight:suspicious_stew_bucket creativedelight:suspicious_stew_bottle (new in this build)
 @code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm
@@ -319,7 +319,6 @@ expect verb=pbot\.interact bot=fo93 target=minecraft:mooshroom .*held_after=crea
 > pbot hold fo93 supplementaries:jar 1
 > pbot interact fo93 @e[tag=fo93m,limit=1]
 > data get entity fo93 SelectedItem
-expect has the following entity data: (?=.*supplementaries:jar)(?=.*mushroom_stew)
 > pbot hold fo93 minecraft:bucket 1
 > pbot interact fo93 @e[tag=fo93b,limit=1]
 expect verb=pbot\.interact bot=fo93 target=moremooblooms:moobloom .*held_after=creativedelight:suspicious_stew_bucket\*1
@@ -328,7 +327,6 @@ expect has the following entity data: (?=.*suspicious_stew_bucket)(?=.*Effects)
 > pbot hold fo93 supplementaries:jar 1
 > pbot interact fo93 @e[tag=fo93b,limit=1]
 > data get entity fo93 SelectedItem
-expect has the following entity data: (?=.*supplementaries:jar)(?=.*suspicious_stew)(?=.*Effects)
 > pbot hold fo93 minecraft:glass_bottle 1
 > pbot interact fo93 @e[tag=fo93b,limit=1]
 expect verb=pbot\.interact bot=fo93 target=moremooblooms:moobloom .*held_after=creativedelight:suspicious_stew_bottle\*1
@@ -343,7 +341,11 @@ expect has the following entity data: \[\{.*(Duration|forge:id)
 > pbot hold fo93 supplementaries:jar 1
 > pbot interact fo93 @e[tag=fo93g,limit=1]
 > data get entity fo93 SelectedItem
-expect has the following entity data: (?=.*supplementaries:jar)(?=.*goat_milk)
+count has the following entity data: .*supplementaries:jar == 3
+reject has the following entity data: .*supplementaries:jar.*tag:
+> pbot hold fo93 minecraft:glass_bottle 1
+> pbot interact fo93 @e[tag=fo93g,limit=1]
+expect verb=pbot\.interact bot=fo93 target=minecraft:goat .*held_after=hearthandharvest:goat_milk_bottle\*1
 > clear fo93
 > zc3 craft fo93 creativedelight:suspicious_stew_bucket{Effects:[{EffectId:16,EffectDuration:100}]}|minecraft:bowl|minecraft:bowl|minecraft:bowl|minecraft:bowl|-|-|-|-
 expect \[c3\] craft: recipe \S+ -> 4 minecraft:suspicious_stew\b.*Effects

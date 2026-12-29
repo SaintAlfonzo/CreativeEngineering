@@ -106,7 +106,7 @@ do {"wait": "chunks"}
 > gamemode creative @s
 do {"macro": "clean_shot_end"}
 look nether_wastes dark red, basalt_deltas black, crimson_forest orange-red, warped_forest teal, soul_sand_valley brown; near ground clear, fog growing with distance
-look nether_wastes against wastes_far_fogged (same place): the first shows distant terrain without fog past the 8 chunks, the second the same terrain fading into the fog color. For the question in section 7 of the results: which one ships
+look nether_wastes against wastes_far_fogged (same place): the first shows distant terrain without fog past the 8 chunks, the second the same terrain fading into the fog color. The second is the shipped look (B123, netherFarTerrainFog = true)
 reject (\[zct\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
 
 @@section 2
@@ -275,11 +275,11 @@ do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot_end"}
 reject (\[zct\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
 
-## CQ-CMP-102 | WTHIT: bars of engineering blocks and the kitchen station lines only with goggles; a furnace always shows its progress
+## CQ-CMP-102 | WTHIT: energy bars and the kitchen station lines only with goggles; a tank always shows its fluid (B127), a furnace always shows its progress
 @group client
 @client true
 @commands a Create Fluid Tank with water, an LV capacitor, an ME Kitchen Station and a burning furnace, each looked at without and with Engineer's Goggles
-@pass LOOK: bare shots of the first three show name and mod only, goggles shots also the bar or the line; both furnace shots have the progress
+@pass LOOK: bare shots of capacitor and station show name and mod only, the tank its fluid bar, goggles shots also the bar or the line; both furnace shots have the progress
 @fails GoggleLines.hidden, WthitGoggleLinesMixin, [wthit] goggleLines, goggleBars, goggleMods. No bar with goggles either: compare with [wthit] goggleBars = [] before calling it a FAIL
 @from step6_3c_results.md test Goggles; wthit #18
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/GoggleLines.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/GoggleRules.java
@@ -319,7 +319,7 @@ do [{"look": {"from": "100874.5 121.62 2.5", "at": "100874.5 120.5 5.5"}}, {"wai
 shot station_goggles
 do [{"look": {"from": "100878.5 121.62 2.5", "at": "100878.5 120.5 5.5"}}, {"wait": 25}, {"target": true, "expect": "block minecraft:furnace"}]
 shot furnace_goggles
-look tank, capacitor, station: bare = name and mod, no bar and no device line; goggles = fluid bar, energy bar, station line; furnace_bare and furnace_goggles alike, with progress; item lists may show in all
+look capacitor, station: bare = name and mod, no bar and no device line; goggles = energy bar, station line; tank_bare and tank_goggles both with the fluid bar; furnace_bare and furnace_goggles alike, with progress; item lists may show in all
 do [{"screen": "close"}, {"wait": 3}]
 > gamemode creative @s
 > effect clear @s

@@ -453,7 +453,7 @@ do [{"screen": "close"}, {"wait": 3}]
 > fill 99800 119 0 99815 127 15 minecraft:air
 > forceload remove 99800 0 99815 15
 do {"macro": "clean_shot_end"}
-look jars_row: each jar in a block has its own content and lid, the same jar as in the plain block at the right, none floating or sunk; jars_wthit: WTHIT lists `2 Strawberry Jam ...`, the apple jam and the empty jar, one line per kind; cow_full: WTHIT says Milk 1500 / 1500 mB; cow_refused: `This cow has 5xx mB of milk, 1000 mB needed` over the hotbar and WTHIT about 500
+look jars_row: each jar in a block has its own content and lid, the same jar as in the plain block at the right, none floating or sunk; jars_wthit: WTHIT lists `2 Strawberry Jam ...`, the apple jam and the empty jar, one line per kind; cow_full: WTHIT says Milk 1500 / 1500 mB; cow_refused: `This cow has 50x mB of milk, 1000 mB needed` over the hotbar and WTHIT about 500
 reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
 
 ## CQ-FO-85 | JEI: chopsticks page, the Oven beside the Smoker, the chorus pie's two loops, one Golden Melon Slice, removed foods gone
