@@ -160,13 +160,14 @@ do {"wait": 25}
 > summon minecraft:wolf 100632.5 120 4.5 {Tags:["cp25g"],Owner:[I;{U1},{U2},{U3},{U4}],DICommand:0,PersistenceRequired:1b,CustomName:'{"text":"Guardwolf"}',CitadelData:{HasPetBed:1b,PetBedX:100634,PetBedY:120,PetBedZ:8,PetBedDimension:"minecraft:overworld"}}
 do {"look": {"from": "100632.5 121.65 2.0", "at": "100632.5 120.4 4.5"}}
 do {"wait": 5}
-do [{"walk": 3, "keys": "use"}, {"wait": 5}]
+# its own line passes first: the glow lasts as long as one line, 60 ticks
+do [{"walk": 3, "keys": "use"}, {"wait": 80}]
 > summon minecraft:zombie 100634.5 120 11.5 {NoAI:1b,PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.max_health",Base:1000d}],Health:1000f,ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
 do {"macro": "clean_shot_end"}
 do {"look": {"from": "100632.5 121.65 2.0", "at": "100634.5 121.0 11.5"}}
-do {"wait": 25}
+do {"wait": 15}
 shot marked_1
-do {"wait": 45}
+do {"wait": 15}
 shot marked_2
 look bear_guards, elephant_guards: "NAME guards this place"; needs_bed: the bed line; marked_1 or marked_2: "Guardwolf has marked a hostile" and a glowing zombie
 > clear @s

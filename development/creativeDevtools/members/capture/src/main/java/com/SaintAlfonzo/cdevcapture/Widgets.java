@@ -24,7 +24,7 @@ import java.util.Set;
 
 /**
  * Widget actions (TX-05, client_capture.md 2.2), resolved from the open screen, not from screen pixels. Clicks go
- * through the screen's own {@code mouseClicked} / {@code mouseReleased} at the widget's or slot's center, so focus,
+ * through Forge's screen events and the screen's own {@code mouseClicked} / {@code mouseReleased} at the widget's or slot's center, so focus,
  * shift-click and creative-tab handling are the screen's own; the virtual mouse is parked there too (hover state).
  *
  * <pre>
@@ -191,12 +191,12 @@ final class Widgets {
 						if (d.frames < parked + 2) return false;
 						shift0 = VirtualInput.shift;
 						VirtualInput.shift = shift0 || Steps.bool(o, "shift");
-						note = kind + " at " + (int) x + "," + (int) y + " -> " + s.mouseClicked(x, y, button);
+						note = kind + " at " + (int) x + "," + (int) y + " -> " + mouseDown(s, x, y, button);
 						clicked = ticks;
 						return false;
 					}
 					if (ticks == clicked + 1) {
-						if (mc.screen != null) mc.screen.mouseReleased(x, y, button);
+						if (mc.screen != null) mouseUp(mc.screen, x, y, button);
 						VirtualInput.shift = shift0;
 					}
 					return ticks >= clicked + 3;
@@ -332,6 +332,18 @@ final class Widgets {
 			} finally {
 				VirtualInput.shift = s0;
 			}
+		}
+
+		/** A click as {@code MouseHandler.onPress} sends it: Forge's screen events around the screen's own handling. */
+		private static boolean mouseDown(Screen s, double x, double y, int button) {
+			s.afterMouseAction();
+			if (ForgeHooksClient.onScreenMouseClickedPre(s, x, y, button)) return true;
+			return ForgeHooksClient.onScreenMouseClickedPost(s, x, y, button, s.mouseClicked(x, y, button));
+		}
+
+		private static void mouseUp(Screen s, double x, double y, int button) {
+			if (ForgeHooksClient.onScreenMouseReleasedPre(s, x, y, button)) return;
+			ForgeHooksClient.onScreenMouseReleasedPost(s, x, y, button, s.mouseReleased(x, y, button));
 		}
 
 		/** A key down as {@code KeyboardHandler.keyPress} sends it: Forge's screen events around the screen's own handling. */

@@ -458,9 +458,12 @@ shot widget_speed hover=gui:-12,-16
 shot widget_night_vision hover=gui:-12,4
 do [{"press": "t", "shift": true}, {"wait": 10}]
 shell f=config/solraspberrypie-client.toml; grep -E "locked = " $f; grep -q "locked = false" $f
+# vanilla: T in the creative menu also opens the Search tab, where the widget is not drawn; open the inventory tab again
+do [{"screen": "creative:inventory"}, {"wait": 20}, {"assert_screen": "CreativeModeInventoryScreen"}]
 shot unlocked hover=1,200
 do [{"press": "t", "shift": true}, {"wait": 10}]
 shell f=config/solraspberrypie-client.toml; grep -E "locked = " $f; grep -q "locked = true" $f
+do [{"screen": "creative:inventory"}, {"wait": 20}, {"assert_screen": "CreativeModeInventoryScreen"}]
 do [{"click": {"x": 130, "y": 51}}, {"wait": 5}]
 do {"assert_screen": "EffectScreen"}
 do [{"screen": "close"}, {"wait": 5}]
@@ -479,6 +482,13 @@ do [{"hover": "off"}, {"screen": "creative:inventory"}, {"wait": 20}]
 shot inventory_right hover=1,200
 do {"screen": "close"}
 shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml widget x -24
+> gamemode survival @s
+> effect give @s minecraft:haste 60 0
+do [{"wait": 20}, {"screen": "inventory"}, {"wait": 20}]
+shot survival_inventory hover=1,200
+do {"screen": "close"}
+> effect clear @s minecraft:haste
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml widget x -24
 do [{"hover": "off"}, {"screen": "close"}, {"wait": 3}]
 > effect clear @s
 > clear @s
@@ -494,3 +504,4 @@ do {"macro": "clean_shot_end"}
 reject Unknown (item|block)( type)? '|Unknown block type
 look inventory_tab: beside the creative screen's top left corner a bar with Speed (gold) above Night Vision, no creative tab covered, neither effect in the vanilla list; widget_speed says it is permanent from 4, widget_night_vision names slot 1; unlocked: yellowish border
 look combat_tab, combat_effect: no bar; Speed and Night Vision both in the vanilla list. inventory_right: the bar touches the right side of the wider screen and covers no item slot
+look survival_inventory: the bar beside the survival inventory; the effect list holds Haste only, neither Speed nor Night Vision

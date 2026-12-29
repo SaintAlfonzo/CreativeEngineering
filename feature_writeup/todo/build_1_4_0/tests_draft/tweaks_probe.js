@@ -254,7 +254,7 @@
 			}
 		}
 		if (best == null) { out('vista none biome=' + biome); return }
-		p.teleportTo(level, best.eye.x(), best.eye.y() - 1.62, best.eye.z(), best.yaw, 2)
+		p.server.runCommandSilent('execute as ' + p.getGameProfile().getName() + ' at @s run tp @s ' + best.eye.x() + ' ' + (best.eye.y() - 1.62).toFixed(2) + ' ' + best.eye.z() + ' ' + best.yaw + ' 2')
 		out('vista biome=' + biome + ' free=' + best.far.toFixed(0) + ' at=' + best.eye.x() + ',' + (best.eye.y() - 1.62).toFixed(2) + ',' + best.eye.z() + ' yaw=' + best.yaw)
 	}
 

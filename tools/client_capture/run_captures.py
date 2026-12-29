@@ -37,7 +37,8 @@ git-ignored and wiped after the owner has judged it; no tool or agent gives a vi
 scratch_testing_expansion 0). Game dir default ~/.cache/ce_capture/game (eval_client.py setup, then the driver jar
 from development/creativeDevtools/build/libs swapped in, the perf-eval scripts removed, options.txt for captures).
 
---xmx SIZE (any launch): client heap, default 4G (machine has 14 GB; generators-and-tests #45).
+--xmx SIZE (any launch): client heap, default 6G: about 4 GB stay live after a full collection, so 4G spent a quarter of
+the time in full collections (r1228b g1b, 2026-12-29). A pair needs less, the server takes its share (CE_PAIR_XMX).
 
 --display xvfb is EXPERIMENTAL (TX-07, owner D3): an own Xvfb per launch, stopped with the client. Only for tests
 that cannot run otherwise (unattended blocks); the real window stays the default and is required for color rows.
@@ -89,7 +90,7 @@ OPTIONS = {"guiScale": "2", "renderDistance": "6", "simulationDistance": "6", "p
 		   "fullscreen": FULLSCREEN, "narrator": "0", "tutorialStep": "none", "joinedFirstServer": "true",
 		   "skipMultiplayerWarnings": "true", "soundCategory_master": "0.0", "gamma": "0.5", "fov": "0.0",
 		   "overrideWidth": "1280", "overrideHeight": "720", "lang": "en_us", "entityShadows": "true",
-		   "maxFps": "120"}
+		   "maxFps": "30"}
 
 
 # --- specs --------------------------------------------------------------------------------------------------
@@ -340,7 +341,7 @@ def prepare_game(game, jars=(), fresh_config=False, client_config=None, world=No
 
 
 DISPLAY_MODE = "real"  # --display
-XMX = "4G"  # --xmx; the perf evals keep the owner's own heap
+XMX = "6G"  # --xmx; the perf evals keep the owner's own heap
 
 
 def launch(game, plan_path, server=None, ownsrv=None):

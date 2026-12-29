@@ -232,3 +232,31 @@ Minor findings: removed food on the ground leaves an empty item entity (D2); one
 repeated (FO-84); the Canned Goods golden can gives Absorption II and Regeneration III (FO-90); tag `curios:head` holds `minecraft:air` (A1).
 Upgrade Aquatic keeps phantoms off a player who rested in the last 72000 ticks, whatever the pack's five sleepless nights say: this
 shows only when nights are skipped by other players' sleep (EF-54).
+
+## 4. Pair and client runs (2026-12-28 23:00 on)
+
+Batches `f_client`, `g_rp_client`, `h_client`, `i_client`, `j_client`, `k_client` and the pair files `g_lb_server`, `g_rp_server`.
+Launches: `shared` (41 rows), `gui4`, `icon`, `again`, `again4` (GUI scale 4), `g1b`, `g2`, `g2b` (diet screens with a test ladder), `pair2`,
+`dh2` (Distant Horizons), `g4b` (pair), `g3b` and `last` (reruns). Pictures are never judged here: a row whose texts and log are right and whose
+picture is open is OWNER, listed in [user_checks.md](user_checks.md) with its shots.
+
+### Product faults found, all fixed
+
+- **Creative Frames items broke the creative menu's FramedBlocks tab** (`Invalid item in FramedBlocks creative tab`): they have their own tab now.
+- **Chopsticks page in JEI** ran past its edge: two lines a page. **Lunchbox order button** was narrower than its longest word.
+- **Keg tooltip** had an empty "Served in:" line for a drink without a serving item (Dragon Tonic): the line is left out.
+- **Diet effects stayed in the inventory's effect list beside the diet bar.** Cold Sweat stores the unfiltered list again right after the
+  bar's filter ran, in survival as well. The filter works on the stored list now and applies after Cold Sweat
+  (`EffectRenderingInventoryScreenMixin`); a screen without the bar lists every effect.
+
+### Runner findings
+
+- **The test launch dropped the launcher's own line of Java options** (`launch_client.py`): kept now.
+- **Stutter had two causes**: a 4 GB heap with about 3.9 GB in use (159 full collections, 149 s of 10 min), and heavy checks beside the game.
+  Test clients get 6 GB and 30 FPS now (`run_captures.py`); the session that runs a game declares the `test` role, so its Stop hook starts
+  no lint. After that: no full collection in the first minutes, load 3 on 12 threads.
+- **Hover shots** lost the pointer between two steps: `shot NAME hover=center:x,y` and `hover=gui:x,y` do both in one step.
+- **A view probe without a limit hung the Distant Horizons launch**: the `vista` helper called `level.clip` from a script and generated Nether
+  chunks until the heap was full. It walks at most 100 blocks now.
+- `T` in the creative menu opens the Search tab (vanilla's chat key), so a row that presses Shift+T there opens its tab again.
+- `screen inventory` in creative opens Building Blocks: use `creative:inventory`.
