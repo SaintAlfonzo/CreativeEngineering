@@ -1064,6 +1064,9 @@ Answered by the owner 2026-11-02 except D3 (pinned) and D4 (open).
   the JEI pages of Whale Oil and Blubber show the cauldron route only.
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): PASS SQ-PS-03, -04.
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-CF-02, SQ-FO-01, -05, -02, -03, -04, SQ-PS-06.
+- [ ] **CQ-FO-87 Whale oil boiling look:** fill a cauldron with 3 Blubber on stone, then light a campfire under it
+  (or move the heat in). Expected: the floating globs inside the Blubber disappear, bubbles pop on the surface, and after
+  24 seconds it shows oil as before; a full cauldron without heat keeps the globs.
 
 Restart the game first (item_dict gained keys), then load WorldC.
 

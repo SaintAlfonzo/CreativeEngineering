@@ -67,7 +67,7 @@ What goes where:
                            existing world keeps old values until these are copied in. Not tracked in history
                            (no removals, no verify): the worlds are picked by hand.
                            FTB Essentials and FTB Chunks read other names there: WORLD_CONFIG_NAMES
-  resourcepacks/, shaderpacks/     zips, folder packs (pack.mcmeta) and shader settings files
+  resourcepacks/, shaderpacks/     zips, folder packs (pack.mcmeta) and shader settings files, minus PLAYERS_OWN_PACKS
 
 Removals are what the from-version had at a path on that target and this one doesn't: an updated jar's
 old file, a mod removed or moved to client-only (server side), a deleted or now dev-only script.
@@ -275,6 +275,9 @@ WORLD_CONFIG_NAMES = {
 }
 # Big, client-only and rarely changed: shipped only when new or changed (unless --full).
 INCREMENTAL = ('resourcepacks', 'shaderpacks')
+# Resource packs without a license that lets us ship them (fnmatch): never in a payload, and never deleted from a player who
+# has one. Creative Delight makes its crop looks from the player's own Fancy Crops (compat/art/CropArt; ruling B132).
+PLAYERS_OWN_PACKS = ('Fancy Crops*',)
 # Paths from the instance root, on top of what .gitignore already ignores.
 EXCLUDE = [
 	'*.bak',                   # Forge's backups of rewritten configs
@@ -481,6 +484,12 @@ class Preflight:
 
 # ── collecting the current pack ──────────────────────────────────────────────
 
+def players_own_pack(path):
+	"""True for a resource pack of PLAYERS_OWN_PACKS: 'resourcepacks/<name>', 'file/<name>' or the name, zip or folder."""
+	name = re.sub('^(resourcepacks|file)/', '', path).split('/')[0]
+	return any(fnmatch.fnmatch(name, pat) for pat in PLAYERS_OWN_PACKS)
+
+
 def excluded(rel):
 	return any(fnmatch.fnmatch(rel, pat) for pat in EXCLUDE)
 
@@ -635,6 +644,8 @@ def collect(pre, root=ROOT, unknown_side=None, config_mode='full', pack_version=
 	rp = os.path.join(root, 'resourcepacks')
 	for name in sorted(os.listdir(rp)) if os.path.isdir(rp) else []:
 		path = os.path.join(rp, name)
+		if players_own_pack(name):
+			continue
 		if os.path.isfile(path) and name.lower().endswith('.zip'):
 			files['resourcepacks'][name] = path
 		elif os.path.isfile(os.path.join(path, 'pack.mcmeta')):
@@ -1112,7 +1123,8 @@ def diff(prev, cur):
 		a = (prev or {}).get('files', {}).get(cat, {})
 		b = cur['files'][cat]
 		gone = a.keys() - b.keys()
-		kept = {p for p in gone if cat == 'config' and is_player_config('config/' + p)}
+		kept = {p for p in gone if cat == 'config' and is_player_config('config/' + p)
+				or cat == 'resourcepacks' and players_own_pack(p)}
 		moved = {p for p in gone - kept if cat == 'config' and p in cur['files'].get('pack_config', {})}
 		d['files'][cat] = {
 			'added': sorted(b.keys() - a.keys()),
@@ -1124,7 +1136,7 @@ def diff(prev, cur):
 	applied = {'config/' + p for p in cur['files'].get('pack_config', {})}
 	for target in ('server', 'client'):
 		d['removals'][target] = sorted(p for p in installed(prev, target) - installed(cur, target) - applied
-									   if not is_player_config(p)) if prev else []
+									   if not is_player_config(p) and not (p.startswith('resourcepacks/') and players_own_pack(p))) if prev else []
 	return d
 
 
@@ -2022,7 +2034,7 @@ def main():
 		'warnings': pre.warnings + [f'FORCED past: {e}' for e in pre.errors],
 		'payload': {'mode': mode, 'from': base['version'] if base else None, 'config': args.config,
 					**({'fromByTarget': {t: b['version'] for t, b in bases.items()}} if bases else {})},
-		'resourcePackOrder': enabled,
+		'resourcePackOrder': [p for p in enabled if not (p.startswith('file/') and players_own_pack(p))],
 		'mods': mods,
 		'stamps': jar_stamps(files),
 		'files': {cat: {p: sha1(src) for p, src in paths.items()} for cat, paths in files.items()},

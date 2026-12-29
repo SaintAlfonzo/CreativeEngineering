@@ -1061,7 +1061,7 @@
 	#blocks). Sources listed here (Molten Nether Bricks, The Salt's Salt Block, the Hearth and Harvest salt licks)
 	#scan from their own tick like magma; without it they melt only targets that tick themselves. Read once at
 	#startup: a change needs a restart.
-	extraRandomTickBlocks = ["minecraft:snow_block", "minecraft:powder_snow", "immersive_weathering:thin_ice", "immersive_weathering:snow_bricks", "immersive_weathering:snow_brick_slab", "immersive_weathering:snow_brick_stairs", "immersive_weathering:snow_brick_wall", "immersive_weathering:snow_brick_vertical_slab", "architects_palette:coarse_snow", "architects_palette:molten_nether_bricks", "salt:salt_block", "hearthandharvest:lightly_licked_salt_block", "hearthandharvest:well_licked_salt_block", "hearthandharvest:heavily_licked_salt_block", "hearthandharvest:waxed_salt_block", "hearthandharvest:waxed_lightly_licked_salt_block", "hearthandharvest:waxed_well_licked_salt_block", "hearthandharvest:waxed_heavily_licked_salt_block"]
+	extraRandomTickBlocks = ["minecraft:snow_block", "minecraft:powder_snow", "immersive_weathering:thin_ice", "immersive_weathering:snow_bricks", "immersive_weathering:snow_brick_slab", "immersive_weathering:snow_brick_stairs", "immersive_weathering:snow_brick_wall", "immersive_weathering:snow_brick_vertical_slab", "architects_palette:coarse_snow", "architects_palette:molten_nether_bricks", "salt:salt_block", "hearthandharvest:salt_lick"]
 	#Snow layers one Salt Melt use or one salt dispense removes; a Snow Block counts as 8 layers. A salt block
 	#melting by its tick removes as saltSourceSnowLayerOdds says.
 	#Range: 1 ~ 8
@@ -1212,12 +1212,14 @@
 	caveOffAboveY = 64
 	#Crops deep underground in the Overworld, below deepBelowY: this share of growth checks is refused
 	#(0.5 = half speed), on top of the seasons and with crop seasons off too. Nether, End, cave and
-	#mushroom crops grow as usual there, and so does bone meal.
+	#mushroom crops grow as usual there. Bone meal: deepBoneMeal.
 	#Range: 0.0 ~ 1.0
 	deepPenalty = 0.5
-	#Height below which deepPenalty applies.
+	#Height below which deepPenalty and deepBoneMeal apply.
 	#Range: -64 ~ 320
 	deepBelowY = 48
+	#Bone meal works on the crops deepPenalty slows, below deepBelowY in the Overworld.
+	deepBoneMeal = false
 	#false: no crop seasons at all (crops grow at their own speed everywhere).
 	enabled = true
 

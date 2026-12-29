@@ -32,7 +32,14 @@ public final class BackpackSkins {
 	public static final TagKey<Item> SKIN_TAG = TagKey.create(ForgeRegistries.Keys.ITEMS,
 			new ResourceLocation(CreativeEquipment.NS, "backpack_skins"));
 
+	/** The skin that shows the backpack's contents once placed ({@link SkinContents}). */
+	private static final ResourceLocation SHOWS_CONTENTS = new ResourceLocation("vinery", "storage_pot");
+
 	private BackpackSkins() {}
+
+	public static boolean showsContents(@Nullable Block skin) {
+		return skin != null && SHOWS_CONTENTS.equals(ForgeRegistries.BLOCKS.getKey(skin));
+	}
 
 	public static boolean isBackpack(ItemStack stack) {
 		return stack.getItem() instanceof BackpackItem;

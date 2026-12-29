@@ -57,6 +57,27 @@ public final class GuardRules {
 		return !enabled || !slept || !sameDimension || !free(scheme, command, sitting);
 	}
 
+	/**
+	 * Around which point and how far a guard looks for hostile mobs. With its owner near it watches its post, without
+	 * only what comes right up to it (owner).
+	 */
+	public record Watch(boolean fromPost, double radius) {}
+
+	public static Watch watch(boolean ownerNear, int guardRadius, int aloneRange) {
+		return ownerNear ? new Watch(true, guardRadius) : new Watch(false, aloneRange);
+	}
+
+	/** @param toPet, toPost the owner's distances squared; negative when the owner is not in this dimension */
+	public static boolean ownerNear(double toPet, double toPost, int range) {
+		return range == 0 || Math.min(toPet, toPost) >= 0 && Math.min(toPet, toPost) <= (double) range * range;
+	}
+
+	/** Whether a fight goes on: inside the leash around the post, or without the owner close to the pet. */
+	public static boolean holds(boolean ownerNear, double mobToPost, double petToPost, double mobToPet, int leash, int aloneRange) {
+		double alone = aloneRange * 2.0;
+		return (ownerNear || mobToPet <= alone * alone) && mobToPost <= (double) leash * leash && petToPost <= leash * leash * 1.5;
+	}
+
 	/** The command of a new pet: stay when its taming made it sit, else follow. */
 	public static int first(Scheme scheme, boolean sitting) {
 		return scheme == Scheme.CITADEL == sitting ? 1 : 2;

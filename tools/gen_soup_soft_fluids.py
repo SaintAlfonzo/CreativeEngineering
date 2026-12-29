@@ -65,6 +65,12 @@ def capacity(empty):
 # lists, under the fluid's id, so an unlisted one logs "Adding duplicate key moonlight:soft_fluids / <id>" (bone broth:
 # Creative Delight's fluids.js, fluid dict f.bone_broth; TODO dishes/ingredients #36)
 EQUIVALENT = {'farmersdelight:bone_broth': ['creativedelight:bone_broth']}
+# Containers the pack adds to a covered soup, {soft fluid path: [(filled, empty, spaces)]}: the stew bottles and buckets
+# a mooshroom or moobloom is milked into (Creative Delight farm/Stews; a bucket is four bowls)
+EXTRA_CONTAINERS = {
+	f'data/moonlight/moonlight/soft_fluids/{k}.json': [(f'creativedelight:{k}_bottle', 'minecraft:glass_bottle', 1),
+														(f'creativedelight:{k}_bucket', 'minecraft:bucket', 4)]
+	for k in ('mushroom_stew', 'suspicious_stew')}
 # hand-written soft fluids for bottled drinks in the same folder: never written or deleted by this tool
 HAND_WRITTEN = {'nut_milk.json', 'carrot_juice.json', 'dandelion_juice.json', 'turnip_water.json',
 				'fermented_garlic_honey.json',
@@ -183,6 +189,9 @@ def write_covered_overrides(jars, paths, dry_run):
 			if c.get('empty') not in SPACES and c.get('capacity') != capacity(c.get('empty')):
 				c['capacity'] = capacity(c.get('empty'))
 				changed = True
+		for filled, empty, spaces in EXTRA_CONTAINERS.get(path, ()):
+			d.setdefault('containers', []).append({'filled': [filled], 'empty': empty, 'capacity': spaces * JAR_UNIT})
+			changed = True
 		food = d.get('food')
 		if isinstance(food, dict):
 			for c in d.get('containers', []):

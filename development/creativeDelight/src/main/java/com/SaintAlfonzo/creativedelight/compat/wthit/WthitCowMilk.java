@@ -20,7 +20,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.animal.Cow;
 
-/** WTHIT: the milk in an adult cow ({@link CowMilk}), sent by the server. */
+/** WTHIT: the milk (or stew) in an adult cow ({@link CowMilk}), sent by the server. */
 public final class WthitCowMilk implements IWailaCommonPlugin, IWailaClientPlugin, IDataProvider<Cow>, IEntityComponentProvider {
 	private static final ResourceLocation LINE = new ResourceLocation("creativedelight", "cow_milk");
 	private static final String AMOUNT = "creativedelight:cow_milk", CAPACITY = "creativedelight:cow_milk_max";
@@ -46,7 +46,11 @@ public final class WthitCowMilk implements IWailaCommonPlugin, IWailaClientPlugi
 	public void appendBody(ITooltip tooltip, IEntityAccessor accessor, IPluginConfig config) {
 		CompoundTag data = accessor.getData().raw();
 		if (!data.contains(CAPACITY)) return;
-		tooltip.setLine(LINE, new PairComponent(Component.translatable("creativedelight.wthit.cow_milk"),
+		tooltip.setLine(LINE, new PairComponent(Component.translatable(switch (CowMilk.gives(accessor.<Cow>getEntity())) {
+					case MILK -> "creativedelight.wthit.cow_milk";
+					case MUSHROOM_STEW -> "item.minecraft.mushroom_stew";
+					case SUSPICIOUS_STEW -> "item.minecraft.suspicious_stew";
+				}),
 				Component.translatable("creativedelight.wthit.cow_milk.value", data.getInt(AMOUNT), data.getInt(CAPACITY))));
 	}
 }

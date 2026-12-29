@@ -242,7 +242,7 @@
 	#goggles). config/waila/plugin_toggle.json5 names every plugin. Empty = none.
 	goggleLines = ["creativeengineering:electrified", "creativecompat:kitchen_station"]
 	#WTHIT's own bars that need goggles on the blocks of goggleMods: energy, fluid, progress, item. Empty = none.
-	goggleBars = ["energy", "fluid", "progress"]
+	goggleBars = ["energy", "progress"]
 	#The engineering mods, for goggleBars: mod ids, with * for any text.
 	goggleMods = ["create", "create_*", "createaddition", "createappliedkinetics", "creategbd", "sliceanddice", "compressedcreativity", "cccbridge", "railways", "powergrid", "vintageimprovements", "creativeengineering", "creativeoxidation", "immersiveengineering", "immersivepetroleum", "immersiveposts", "more_immersive_wires", "controlengineering", "engineersdecor", "tmted", "pneumaticcraft", "projectred_*", "computercraft", "advancedperipherals", "ae2", "fulleng", "appbot", "appliedcooking", "prettypipes", "ppfluids", "littlelogistics"]
 
@@ -556,6 +556,13 @@
 	#Blocks up to which a pet goes to its bed to guard; farther away it guards where it stands.
 	#Range: 0 ~ 128
 	guardPostRange = 32
+	#Blocks from the pet or its bed within which its owner must be for it to guard, Cozy's cats too. Farther
+	#away (or offline) it leaves its area alone until the owner is back. 0: guards without its owner.
+	#Range: 0 ~ 256
+	guardOwnerRange = 32
+	#With its owner away, a pet that fights still attacks a hostile mob this close to itself, in blocks.
+	#Range: 0 ~ 16
+	guardAloneRange = 3
 
 #Brewin' and Chewin' coasters (client side).
 [coaster]
@@ -683,7 +690,7 @@
 	netherFarTerrain = 12
 	#Distant Horizons: fog on that distant terrain, at the distances and in the color above. Off: distant terrain
 	#has no fog, so past the render distance it stands out against the fogged ground. Read when you enter the Nether.
-	netherFarTerrainFog = false
+	netherFarTerrainFog = true
 
 #Display names (client only).
 [names]

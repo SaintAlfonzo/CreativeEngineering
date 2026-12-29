@@ -502,7 +502,7 @@ def placement_info(mods):
 		elif t == 'minecraft:environment_scan':
 			notes.append('scans for a ceiling/floor')
 		elif t == 'creativedelight:biome_nearby':
-			notes.append(f"only within {m['distance']} blocks of {m['biomes']}")
+			notes.append(f"only in chunks that also hold {m['biomes']}")
 	return rate, ' then '.join(where) or 'surface (feature finds it)', notes
 
 
@@ -640,7 +640,7 @@ def build_rows(fb, world, crop_set, area, oceans, dim_of, notes_by_feature):
 			if crop == COCOA and fid not in JAVA_PLACED:
 				n.append('rate counts trees; cocoa only on vanilla-style jungle trees (CocoaDecorator 0.2)')
 			# the area next to another biome is not known: such a feature counts as nothing in the totals
-			nearby = any(x.startswith('only within ') for x in notes)
+			nearby = any(x.startswith('only in chunks that also hold ') for x in notes)
 			per1000 = {d: 0.0 if nearby else (rate or 0) * pct / 100 * 1000 for d, pct in dims.items()}
 			rows.append(dict(crop=crop, feature=fid, source=src, rate=rate, where=where, ground=ground,
 							 notes='; '.join(n), biomes=sorted(bmap), trees=crop == COCOA,

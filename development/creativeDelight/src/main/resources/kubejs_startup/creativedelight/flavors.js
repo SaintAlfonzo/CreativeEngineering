@@ -57,6 +57,9 @@ var sweetPairRemove = [i.beetroot_brownie_tray]
 // Skewers and cooked meats take the same flavors, all but sugar (food/seasoning #22). Raw skewers take
 // the seasonings, not the sauces. Raw meat takes none: only the Grill would carry a flavor over to the cooked meat.
 var meats = ['meat/cooked', 'meat/cooked_cut']
+// Cooked fish takes seven of the meats' flavors (owner): garlic, onion, pepper, chili, cumin, honey mustard and
+// buffalo; Grilled and salt it had. Raw fish takes none, like raw meat.
+var meatsAndFish = meats.concat(['fish/cooked', 'fish/cooked_cut'])
 var skewers = global.has('barbequesdelight') ? [i.t_raw_skewers, i.t_grilled_skewers] : []
 // Sugar alone (not ghost pepper) also goes on every cookie, scone and misc baked good (owner, R31 in
 // plan_food_batch_1119.md): the cookie and baked/misc families, minus their cans, plus the Creative Delight bakes that
@@ -75,10 +78,10 @@ global.flavor = {
 		families: [], add: popcorn },
 	// whole onion and garlic stay; their milled powders do the same (food/seasoning #28, R6)
 	onion:  { id: 'creativedelight:onion',  name: 'Onion',  item: [i.onion, i.onion_powder], saturation: 2, combines: ['garlic'],
-		families: meats, add: popcorn.concat(skewers) },
+		families: meatsAndFish, add: popcorn.concat(skewers) },
 	garlic: { id: 'creativedelight:garlic', name: 'Garlic', item: [i.garlic, i.garlic_powder], saturation: 2,
 		effects: [{ effect: ef.speed, duration: 200, amplifier: 0 }],
-		families: meats, add: popcorn.concat(skewers) },
+		families: meatsAndFish, add: popcorn.concat(skewers) },
 	// sugar or powdered sugar (not the rest of #forge:sugar: glycerol). Popcorn + sugar is Corn Delight's caramel popcorn,
 	// so not on popcorn. Sweet desserts for the sugar + ghost pepper pair (owner ruling R26; agent's pick, listed
 	// for review, widened by the owner to every pancake): waffles, pancakes, sweet rolls and the brownie; never a
@@ -106,15 +109,15 @@ global.flavor = {
 	// item per craft: a trade gives 64 powders or 16 sauces (O31). Foods by tag: the raw_skewers tag holds the 8 raw
 	// pack skewers too (dishes/meals #50, plan_meals_rolls_bbq.md C3).
 	cumin: { id: 'barbequesdelight:cumin', name: 'Cumin', item: i.cumin_powder, saturation: 2,
-		needs: 'barbequesdelight', families: meats, add: skewers },
+		needs: 'barbequesdelight', families: meatsAndFish, add: skewers },
 	pepper: { id: 'barbequesdelight:pepper', name: 'Pepper', item: i.pepper_powder, saturation: 2, fast: true,
-		needs: 'barbequesdelight', families: meats, add: skewers },
+		needs: 'barbequesdelight', families: meatsAndFish, add: skewers },
 	chili: { id: 'barbequesdelight:chili', name: 'Chili', item: i.chili_powder, saturation: 2, alwaysEdible: true, damage: 2,
-		needs: 'barbequesdelight', families: meats, add: skewers },
+		needs: 'barbequesdelight', families: meatsAndFish, add: skewers },
 	honey_mustard: { id: 'barbequesdelight:honey_mustard', name: 'Honey Mustard', kind: 'sauce', item: i.honey_mustard_sauce,
-		saturation: 2, transform: { chance: 2, duration: 0.5 }, needs: 'barbequesdelight', families: meats, add: grilledSkewers },
+		saturation: 2, transform: { chance: 2, duration: 0.5 }, needs: 'barbequesdelight', families: meatsAndFish, add: grilledSkewers },
 	buffalo: { id: 'barbequesdelight:buffalo', name: 'Buffalo', kind: 'sauce', item: i.buffalo_sauce, saturation: 2, damage: 2,
-		transform: { duration: 0.5, amplifier: 1 }, needs: 'barbequesdelight', families: meats, add: grilledSkewers },
+		transform: { duration: 0.5, amplifier: 1 }, needs: 'barbequesdelight', families: meatsAndFish, add: grilledSkewers },
 	barbeque: { id: 'barbequesdelight:barbeque', name: 'Barbeque', kind: 'sauce', item: i.barbeque_sauce, saturation: 2,
 		transform: { duration: 2 }, needs: 'barbequesdelight', families: meats, add: grilledSkewers },
 	// Sauces from other mods' items (R5): End's Delight chorus sauce, Hostile Delight glowing and ardent sauce, Vintage

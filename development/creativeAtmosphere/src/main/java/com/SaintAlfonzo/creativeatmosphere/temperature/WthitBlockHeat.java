@@ -15,8 +15,9 @@ import net.minecraft.world.level.block.Block;
 
 /**
  * WTHIT: a "Heat" line on heat and cold source blocks (plan_cold_sweat.md 2.11; row temperature #15): the block's own
- * heat value as level and number ("Heat: Hot (83)"), soul flames as "Endothermic". Unlit sources show nothing. Client
- * only; reads the local copy of [temperature.sources] (common config). The keg's own line is Brewin' and Chewin's.
+ * heat value as level and number ("Heat: Hot (83)"), soul flames as "Endothermic". Unlit sources show nothing, and
+ * without a Thermometer no block does ({@link TempClientConfig#wthitReads}). Client only; reads the local copy of
+ * [temperature.sources] (common config). The keg's own line is Brewin' and Chewin's.
  */
 public final class WthitBlockHeat implements IWailaClientPlugin, IBlockComponentProvider {
 
@@ -29,7 +30,7 @@ public final class WthitBlockHeat implements IWailaClientPlugin, IBlockComponent
 
 	@Override
 	public void appendBody(ITooltip tooltip, IBlockAccessor accessor, IPluginConfig config) {
-		if (!WorldTemperature.enabled()) return;
+		if (!WorldTemperature.enabled() || !TempClientConfig.wthitReads()) return;
 		HeatParams h = BlockHeat.heat();
 		double t = BlockHeat.sourceTemp(accessor.getBlockState(), h);
 		if (Double.isNaN(t)) return;

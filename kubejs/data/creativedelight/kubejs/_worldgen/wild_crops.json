@@ -220,7 +220,7 @@
 			"label": "Sugar Cane (jungle rivers)",
 			"where": ["river !cold"],
 			"features": ["creativedelight:wild/sugar_cane_jungle_river"],
-			"notes": "1 of 12 chunks on top of the river's own, together 1 of 6, only where a jungle (#minecraft:is_jungle) lies within 32 blocks (placement modifier creativedelight:biome_nearby; owner, 2026-12-27)."
+			"notes": "1 of 12 chunks on top of the river's own, together 1 of 6, only in chunks that hold a river and a jungle (#minecraft:is_jungle), where the river takes the jungle's weather (placement modifier creativedelight:biome_nearby; owner, 2026-12-28)."
 		},
 		"tomato": {
 			"label": "Tomato",
@@ -275,7 +275,7 @@
 			"where": ["river !cold"],
 			"features": ["creativedelight:wild/rice_jungle_river"],
 			"requires": "farmersdelight",
-			"notes": "1 of 6 chunks, only where a jungle (#minecraft:is_jungle) lies within 32 blocks; no other river has rice (owner, 2026-12-27)."
+			"notes": "1 of 6 chunks, only in chunks that hold a river and a jungle (#minecraft:is_jungle), where the river takes the jungle's weather; no other river has rice (owner, 2026-12-28)."
 		},
 		"bell_pepper": {
 			"label": "Bell Pepper",

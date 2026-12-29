@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.Block;
 
 /**
  * WTHIT's engineering lines ask for Create's goggles ([wthit] goggleLines, goggleBars, goggleMods;
- * {@code mixin.WthitGoggleLinesMixin}): whole plugins, and WTHIT's own energy, fluid and progress bars on the blocks of
+ * {@code mixin.WthitGoggleLinesMixin}): whole plugins, and WTHIT's own energy and progress bars on the blocks of
  * engineering mods. Anything Create takes for goggles counts, helmets and the Curios slot included.
  */
 public final class GoggleLines {

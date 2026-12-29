@@ -17,7 +17,8 @@ import net.minecraft.world.entity.Mob;
 
 /**
  * WTHIT: a mob's temperature level while it is not comfortable (CA-3, row wthit #22), asked from the server by
- * {@link MobTempInfo}. Mobs without a temperature (the immune ones) show nothing.
+ * {@link MobTempInfo}. Mobs without a temperature (the immune ones) show nothing; without a Thermometer no
+ * mob does ({@link TempClientConfig#wthitReads}).
  */
 public final class WthitMobTemperature implements IWailaClientPlugin, IEntityComponentProvider {
 
@@ -30,7 +31,7 @@ public final class WthitMobTemperature implements IWailaClientPlugin, IEntityCom
 
 	@Override
 	public void appendBody(ITooltip tooltip, IEntityAccessor accessor, IPluginConfig config) {
-		if (!WorldTemperature.enabled()) return;
+		if (!WorldTemperature.enabled() || !TempClientConfig.wthitReads()) return;
 		TempSync.MobInfo info = MobTempInfo.info(accessor.getEntity());
 		if (info == null || info.at() == TempScale.Level.COMFORTABLE) return;
 		Component level = Component.translatable("creativeatmosphere.temperature.level." + info.at().id())

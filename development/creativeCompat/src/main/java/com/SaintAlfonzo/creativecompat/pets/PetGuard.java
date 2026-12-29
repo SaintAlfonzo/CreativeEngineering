@@ -60,7 +60,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  * Guard after its free mode: it stays around its bed, or where it stood, and either attacks hostile mobs there (entity
  * type tag {@code creativecompat:guard_pets}) or marks them; both tell the owner. A pet that never slept in one has no
  * wander mode. The mods' saved modes stay as they are: a guard is a pet in its mod's free mode with a mark of ours in its
- * Citadel data, which the client knows too, so both sides read a click alike.
+ * Citadel data, which the client knows too, so both sides read a click alike. While its owner is away it watches only
+ * what comes right up to it ({@link #ownerNear}) and keeps its place and its mode.
  */
 public final class PetGuard {
 
@@ -398,20 +399,30 @@ public final class PetGuard {
 			stop(pet);
 			return;
 		}
-		if (attacks(pet) || !lineDue(pet)) return;
+		if (attacks(pet) || !lineDue(pet) || !ownerNear(pet, post(pet))) return;
 		LivingEntity hostile = nearest(pet, false);
 		if (hostile != null) alert(pet, hostile);
 	}
 
-	/** The nearest hostile mob the pet sees inside the guarded radius. */
+	/** The owner is around: in this dimension and within {@code guardOwnerRange} of the pet or its post. */
+	public static boolean ownerNear(LivingEntity pet, BlockPos post) {
+		UUID id = Pets.owner(pet);
+		Player owner = id == null ? null : pet.level.getPlayerByUUID(id);
+		boolean here = owner != null && owner.isAlive() && !owner.isSpectator();
+		return GuardRules.ownerNear(here ? owner.distanceToSqr(pet) : -1, here ? owner.distanceToSqr(Vec3.atCenterOf(post)) : -1,
+				CompatConfig.PETS.guardOwnerRange.get());
+	}
+
+	/** The nearest hostile mob the pet sees inside the guarded radius; with its owner away, right next to it. */
 	static LivingEntity nearest(LivingEntity pet, boolean attack) {
 		BlockPos post = post(pet);
 		if (post == null) return null;
-		double radius = CompatConfig.PETS.guardRadius.get();
-		Vec3 center = Vec3.atCenterOf(post);
+		GuardRules.Watch watch = GuardRules.watch(ownerNear(pet, post), CompatConfig.PETS.guardRadius.get(), CompatConfig.PETS.guardAloneRange.get());
+		double radius = watch.radius();
+		Vec3 center = watch.fromPost() ? Vec3.atCenterOf(post) : pet.position();
 		LivingEntity best = null;
 		double bestDistance = Double.MAX_VALUE;
-		for (LivingEntity mob : pet.level.getEntitiesOfClass(LivingEntity.class, new AABB(post).inflate(radius),
+		for (LivingEntity mob : pet.level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(center, 2 * radius + 1, 2 * radius + 1, 2 * radius + 1),
 				found -> found instanceof Enemy)) {
 			double distance = mob.distanceToSqr(pet);
 			if (mob == pet || distance >= bestDistance || mob.distanceToSqr(center) > radius * radius || !hostile(mob)
@@ -441,9 +452,10 @@ public final class PetGuard {
 		return pet.level.getGameTime() >= pet.getPersistentData().getLong(NEXT_LINE);
 	}
 
-	/** Glow on the monster and a line for the owner, at most every 10 seconds for a pet. */
+	/** Glow on the monster and a line for the owner, at most every 10 seconds for a pet; nothing while the owner is away. */
 	static void alert(LivingEntity pet, LivingEntity hostile) {
-		if (!lineDue(pet)) return;
+		BlockPos post = post(pet);
+		if (!lineDue(pet) || post == null || !ownerNear(pet, post)) return;
 		pet.getPersistentData().putLong(NEXT_LINE, pet.level.getGameTime() + LINE_EVERY);
 		hostile.addEffect(new MobEffectInstance(MobEffects.GLOWING, GLOW, 0, false, false));
 		UUID owner = Pets.owner(pet);

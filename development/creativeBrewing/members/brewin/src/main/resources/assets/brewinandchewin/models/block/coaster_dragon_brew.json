@@ -1,7 +1,7 @@
 {
   "parent": "brewinandchewin:block/coaster_tankard",
   "textures": {
-    "particle": "brewinandchewin:block/beer",
-    "tankard": "brewinandchewin:block/beer"
+    "particle": "brewinandchewin:block/dragon_brew",
+    "tankard": "brewinandchewin:block/dragon_brew"
   }
 }

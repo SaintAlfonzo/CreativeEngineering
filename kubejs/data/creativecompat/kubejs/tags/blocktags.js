@@ -45,11 +45,11 @@ ServerEvents.tags('block', e => {
 	t.addMatching(e, b.t_no_soap_wash, botaniaColors)
 	// Blocks with a block entity change only when they are listed here: how each is removed, saved and loaded was read,
 	// and its contents stay (dyeing/BlockSwap). Not listed: vibrant vaults and shipping containers (multiblocks that
-	// spill), beds, bedrolls and hammocks.
+	// spill), beds, bedrolls and hammocks, sharestones (dyed as items only; owner).
 	t.addMatching(e, b.t_world_dye_keeps_data, ['minecraft:*shulker_box', 'minecraft:*_banner', 'minecraft:*campfire',
 		'supplementaries:ceiling_banner_*', 'supplementaries:flag_*', 'supplementaries:sack', 'supplementaries:present',
 		'supplementaries:present_*', 'supplementaries:trapped_present', 'supplementaries:trapped_present_*', 'suppsquared:sack_*',
-		'waystones:*sharestone', 'well:*well', 'twigs:*silt_pot', 'botanypots:*botany_pot', 'tintedcampfires:*_campfire',
+		'well:*well', 'twigs:*silt_pot', 'botanypots:*botany_pot', 'tintedcampfires:*_campfire',
 		'projectred_illumination:*_illumar_lamp', 'domesticationinnovation:pet_bed_*', 'creativecompat:large_pet_bed_*',
 		'createframed:*_stained_framed_glass_door', 'create:framed_glass_door', 'create:*_toolbox', 'create:*_valve_handle',
 		'create:placard', 'createdeco:*_placard', 'farmersdelight:*canvas_sign', 'farmersdelight:*canvas_wall_sign',

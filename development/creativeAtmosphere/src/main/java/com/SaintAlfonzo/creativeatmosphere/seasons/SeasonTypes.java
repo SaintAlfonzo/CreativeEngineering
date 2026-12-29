@@ -73,7 +73,7 @@ import java.util.concurrent.ConcurrentHashMap;
  *   with their own day count; the snowy quarter (Early Spring, Late Autumn) falls in the world's winter, so it
  *   lines up with Serene Seasons' winter sub-seasons, and they rain the rest of the year.
  *
- * RESOLVING AN ADAPTIVE COLUMN:
+ * RESOLVING AN ADAPTIVE COLUMN ({@link NeighborBiomes}):
  *   Rings of 8 directions at 8, 16, 24, 32, 48, 64, ... blocks (up to CalendarConfig seasons.adaptiveRadius). At each
  *   point the biome at the surface (MOTION_BLOCKING heightmap) counts if it is not adaptive, not ocean and has
  *   seasonal effects (not blacklisted: caves, oceans). The first ring with any such biome decides by
@@ -120,8 +120,6 @@ public final class SeasonTypes {
 	/** Frozen biomes never read warmer than this (snow below 0.15). */
 	public static final float FROZEN_MAX_TEMPERATURE = 0.1F;
 
-	private static final int[] RING_STEPS = {8, 16, 24, 32, 48, 64, 96, 128, 192, 256};
-	private static final int[][] DIRECTIONS = {{1, 0}, {0, 1}, {-1, 0}, {0, -1}, {1, 1}, {-1, 1}, {-1, -1}, {1, -1}};
 	private static final int CACHE_SIZE = 32768;
 	private static final Map<Level, Map<Long, Holder<Biome>>> CACHES = new WeakHashMap<>();
 	/**
@@ -379,6 +377,12 @@ public final class SeasonTypes {
 
 	// ── adaptive biomes ─────────────────────────────────────────────────
 
+	/** {@code biome} when it is land a river or beach can belong to, null for rivers, beaches, oceans and biomes without seasons. */
+	@Nullable
+	public static Holder<Biome> land(Holder<Biome> biome) {
+		return biome.is(ADAPTIVE) || biome.is(BiomeTags.IS_OCEAN) || !BiomeConfig.enablesSeasonalEffects(biome) ? null : biome;
+	}
+
 	/**
 	 * Whether a sample may read this chunk. {@code hasChunk} also accepts one that is still generating, and reading that
 	 * one holds the whole server until it is done (STRS-35: up to 9 s a tick for players at a shore in new land).
@@ -416,37 +420,18 @@ public final class SeasonTypes {
 
 		int x = (cx << 2) + 2, z = (cz << 2) + 2;
 		int radius = CalendarConfig.SEASONS.adaptiveRadius.get();
-		boolean complete = true;
-		Holder<Biome> found = null;
-		for (int step : RING_STEPS) {
-			if (step > radius) break;
-			Map<Holder<Biome>, Integer> votes = new LinkedHashMap<>();
-			for (int[] d : DIRECTIONS) {
-				int dist = d[0] != 0 && d[1] != 0 ? Math.round(step * 0.7071F) : step;
-				int sx = x + d[0] * dist, sz = z + d[1] * dist;
-				if (!readable(level, sx >> 4, sz >> 4)) {
-					complete = false;
-					continue;
-				}
-				int sy = level.getHeight(Heightmap.Types.MOTION_BLOCKING, sx, sz);
-				Holder<Biome> h = level.getNoiseBiome(sx >> 2, sy >> 2, sz >> 2);
-				if (h.is(ADAPTIVE) || h.is(BiomeTags.IS_OCEAN) || !BiomeConfig.enablesSeasonalEffects(h)) continue;
-				votes.merge(h, 1, Integer::sum);
+		boolean[] complete = {true};
+		Holder<Biome> found = NeighborBiomes.nearest(x, z, radius, (sx, sz) -> {
+			if (!readable(level, sx >> 4, sz >> 4)) {
+				complete[0] = false;
+				return null;
 			}
-			if (!votes.isEmpty()) {
-				int best = 0;
-				for (Map.Entry<Holder<Biome>, Integer> e : votes.entrySet()) {
-					if (e.getValue() > best) {
-						best = e.getValue();
-						found = e.getKey();
-					}
-				}
-				break;
-			}
-		}
+			int sy = level.getHeight(Heightmap.Types.MOTION_BLOCKING, sx, sz);
+			return land(level.getNoiseBiome(sx >> 2, sy >> 2, sz >> 2));
+		});
 
 		Holder<Biome> result = found != null ? found : biome;
-		if (complete) {
+		if (complete[0]) {
 			synchronized (cache) {
 				cache.put(key, result);
 			}

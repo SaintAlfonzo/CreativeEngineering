@@ -310,36 +310,14 @@ public class DyeingTest {
 		}
 	}
 
-	static void sharestones() throws ReflectiveOperationException {
-		var saved = net.blay09.mods.waystones.core.WaystoneManager.get(null);
-		for (String[] pair : new String[][]{{"waystones:sharestone", "waystones:red_sharestone"}, {"waystones:red_sharestone", "waystones:blue_sharestone"},
-				{"waystones:red_sharestone", "waystones:sharestone"}}) {
-			for (BlockPos clicked : List.of(POS, POS.above())) {
-				String what = pair[0] + " -> " + pair[1] + (clicked == POS ? "" : " at the top");
-				Game.World w = laid(tall(block(pair[0])), NOTHING);
-				var low = (net.blay09.mods.waystones.block.entity.WaystoneBlockEntityBase) w.getBlockEntity(POS);
-				var top = (net.blay09.mods.waystones.block.entity.WaystoneBlockEntityBase) w.getBlockEntity(POS.above());
-				java.util.UUID owner = java.util.UUID.randomUUID(), id = java.util.UUID.randomUUID();
-				var record = new net.blay09.mods.waystones.core.Waystone(kind(pair[0]), id, net.minecraft.world.level.Level.OVERWORLD, POS, false, owner);
-				record.setName("Harbor");
-				saved.addWaystone(record);
-				low.initializeFromExisting(w, record, ItemStack.EMPTY);
-				top.initializeFromBase(low);
-				check(BlockSwap.swap(w, clicked, w.getBlockState(clicked), block(pair[1])), what + " changes");
-				check(w.getBlockState(POS).is(block(pair[1])) && w.getBlockState(POS.above()).is(block(pair[1])), what + ": both halves");
-				check(w.getBlockEntity(POS) == low && w.getBlockEntity(POS.above()) == top, what + ": the same block entities");
-				for (var e : List.of(low, top)) {
-					var now = e.getWaystone();
-					check(now.isValid(), what + ": the stone is still in the list");
-					eq(now.getWaystoneUid(), id, what + ": the same stone");
-					eq(now.getName(), "Harbor", what + ": its name");
-					eq(now.getOwnerUid(), owner, what + ": its owner");
-					eq(now.getPos(), POS, what + ": its place");
-					eq(now.getWaystoneType(), kind(pair[1]), what + ": it links to its new color");
-				}
-				eq(saved.getWaystoneById(id).map(x -> x.getWaystoneType()).orElse(null), kind(pair[1]), what + ": the saved list");
-				eq(w.dropped(), List.of(), what + " drops nothing");
-			}
+	/** Dyed as items only (plan_1.4.0_build.md B144): neither dye nor soap changes one that stands in the world. */
+	static void sharestones() {
+		for (String id : List.of("waystones:sharestone", "waystones:red_sharestone")) {
+			eq(ColorFamilies.dyes(block(id)), Map.of(), id + " takes no dye");
+			eq(ColorFamilies.washed(block(id)), null, id + " takes no soap");
+			Game.World w = laid(tall(block(id)), NOTHING);
+			check(!BlockSwap.swap(w, POS, w.getBlockState(POS), block("waystones:blue_sharestone")), id + " is not swapped");
+			check(w.getBlockState(POS).is(block(id)) && w.getBlockState(POS.above()).is(block(id)), id + ": both halves stay");
 		}
 	}
 
@@ -361,11 +339,6 @@ public class DyeingTest {
 			eq(w.dropped(), List.of(), pair[0] + " refused: nothing dropped");
 			check(!BlockSwap.skips(w, POS), pair[0] + " refused: other changes run their code again");
 		}
-	}
-
-	private static ResourceLocation kind(String id) {
-		String color = id.substring("waystones:".length()).replace("sharestone", "").replace("_", "");
-		return net.blay09.mods.waystones.core.WaystoneTypes.getSharestone(color.isEmpty() ? null : DyeColor.byName(color, null));
 	}
 
 	static void traders() {

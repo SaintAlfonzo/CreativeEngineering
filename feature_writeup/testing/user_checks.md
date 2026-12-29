@@ -2077,3 +2077,6 @@ passed. "(hand look, no shot)" rows are owner hand checks in a client.
 
 - **SQ-SB-09** (by eye): at a fort, tower, camp and boat, note the mix of pillagers, archers, skirmishers and legioners that
   respawn. Do this before any more spawn notes.
+
+- **CQ-FO-87** Whale oil boiling look (build step 7f): a full Blubber cauldron over heat loses the floating globs, pops bubbles on
+  the surface, then turns to oil as before; unheated it keeps the globs. | [food.md](../food.md)

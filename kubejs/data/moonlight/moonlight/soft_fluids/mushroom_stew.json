@@ -7,6 +7,20 @@
       ],
       "empty": "minecraft:bowl",
       "capacity": 1
+    },
+    {
+      "filled": [
+        "creativedelight:mushroom_stew_bottle"
+      ],
+      "empty": "minecraft:glass_bottle",
+      "capacity": 1
+    },
+    {
+      "filled": [
+        "creativedelight:mushroom_stew_bucket"
+      ],
+      "empty": "minecraft:bucket",
+      "capacity": 4
     }
   ],
   "equivalent_fluids": [

@@ -105,6 +105,7 @@ public final class CalendarConfig {
 		public final ForgeConfigSpec.IntValue caveOffAboveY;
 		public final ForgeConfigSpec.DoubleValue deepPenalty;
 		public final ForgeConfigSpec.IntValue deepBelowY;
+		public final ForgeConfigSpec.BooleanValue deepBoneMeal;
 
 		private CropSeasons(ForgeConfigSpec.Builder b) {
 			b.comment(
@@ -138,10 +139,12 @@ public final class CalendarConfig {
 			deepPenalty = b.comment(
 					"Crops deep underground in the Overworld, below deepBelowY: this share of growth checks is refused",
 					"(0.5 = half speed), on top of the seasons and with crop seasons off too. Nether, End, cave and",
-					"mushroom crops grow as usual there, and so does bone meal."
+					"mushroom crops grow as usual there. Bone meal: deepBoneMeal."
 			).defineInRange("deepPenalty", 0.5, 0.0, 1.0);
-			deepBelowY = b.comment("Height below which deepPenalty applies.")
+			deepBelowY = b.comment("Height below which deepPenalty and deepBoneMeal apply.")
 					.defineInRange("deepBelowY", 48, -64, 320);
+			deepBoneMeal = b.comment("Bone meal works on the crops deepPenalty slows, below deepBelowY in the Overworld.")
+					.define("deepBoneMeal", false);
 
 			b.pop(); // crop_seasons
 		}

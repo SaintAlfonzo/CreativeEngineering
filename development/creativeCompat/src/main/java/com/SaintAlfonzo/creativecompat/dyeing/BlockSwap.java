@@ -33,7 +33,7 @@ import java.util.Set;
  *     Nothing is copied, so nothing can be lost or doubled, and an open screen keeps working. For that the old block's
  *     removal code and the new block's placing code are skipped at these positions (mixin
  *     {@code BlockStateSwapMixin}, through {@link #skips}): the removal code is what spills a pot's items, deletes a
- *     sharestone or a trader and turns the other half into air.</li>
+ *     waystone or a trader and turns the other half into air.</li>
  * <li><b>Another type,</b> or a color the block entity keeps itself (banners, flags): the new block entity is first made
  *     on the side and loaded from the old one's data; only when it holds every tag of it is the block changed. The old
  *     one is then taken out without its removal code.</li>
@@ -145,7 +145,7 @@ public final class BlockSwap {
 			if (ticking) world.scheduleTick(only.pos, only.now.getBlock(), 1);
 			return true;
 		}
-		SwapExtras.Before before = SwapExtras.before(world, parts.get(0).entity, to);
+		SwapExtras.Before before = SwapExtras.before(to);
 		if (before == SwapExtras.Before.REFUSED) return false;
 		Set<BlockPos> at = new HashSet<>();
 		parts.forEach(p -> at.add(p.pos));

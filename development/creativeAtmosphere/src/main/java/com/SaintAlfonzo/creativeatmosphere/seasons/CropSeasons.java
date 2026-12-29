@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.event.TagsUpdatedEvent;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.player.BonemealEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.EventPriority;
@@ -63,7 +64,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * <p>Growth: every growth check fires Forge's CropGrowEvent.Pre. Off refuses {@code offPenalty} of them. Fertile
  * queues {@code fertileBonus} of them for a second random tick of the same block at the end of the level tick
  * (never nested inside the crop's own tick, and the second tick never queues a third), so the crop's own growth
- * odds, light and soil rules apply to the extra check too. Bone meal is not limited.
+ * odds, light and soil rules apply to the extra check too. Seasons do not limit bone meal; depth does
+ * ({@link #onBonemealDeep}).
  */
 @Mod.EventBusSubscriber(modid = CreativeAtmosphere.MOD_ID)
 public final class CropSeasons {
@@ -398,6 +400,20 @@ public final class CropSeasons {
 		if (event.getResult() == Event.Result.DENY || event.getPos().getY() >= CalendarConfig.CROP_SEASONS.deepBelowY.get()) return;
 		if (!growsSlowDeep(typeOf(event.getState()))) return;
 		if (level.random.nextDouble() < CalendarConfig.CROP_SEASONS.deepPenalty.get()) event.setResult(Event.Result.DENY);
+	}
+
+	/**
+	 * Bone meal does nothing on the same crops down there (owner; {@code deepBoneMeal}): refused before it is
+	 * used up, from a hand, a Dispenser or a Deployer. Grass is no crop and still takes it.
+	 */
+	@SubscribeEvent
+	public static void onBonemealDeep(BonemealEvent event) {
+		if (CalendarConfig.CROP_SEASONS.deepBoneMeal.get() || event.getLevel().dimension() != Level.OVERWORLD) return;
+		if (event.getPos().getY() < CalendarConfig.CROP_SEASONS.deepBelowY.get() && refusesBonemealDeep(typeOf(event.getBlock()))) event.setCanceled(true);
+	}
+
+	static boolean refusesBonemealDeep(@Nullable Type type) {
+		return type != Type.GRASS && growsSlowDeep(type);
 	}
 
 	/** Not the crops that belong underground or in another dimension, and none without a crop type. */

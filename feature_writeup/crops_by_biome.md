@@ -1089,7 +1089,7 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 ### `creativedelight:wild/rice_jungle_river` (Rice)
 
 - Rate 1 in 6.0 chunks, height: surface; ground: full water source 1 deep, air above, on #minecraft:dirt or sand
-- 96 tries within 7 xz of the sea/lake floor; only within 32 blocks of #minecraft:is_jungle; 1 of 6 chunks, only where a jungle (#minecraft:is_jungle) lies within 32 blocks; no other river has rice (owner, 2026-12-27).
+- 96 tries within 7 xz of the sea/lake floor; only in chunks that also hold #minecraft:is_jungle; 1 of 6 chunks, only in chunks that hold a river and a jungle (#minecraft:is_jungle), where the river takes the jungle's weather; no other river has rice (owner, 2026-12-28).
 - Added by: wild_crops.json rice_jungle_river
 - 2 biomes: river (1.88%), terralith:warm_river (1.17%)
 
@@ -1138,7 +1138,7 @@ Same biome words and clause rules; `surface` mode skips ocean and cave biomes, `
 ### `creativedelight:wild/sugar_cane_jungle_river` (Sugar Cane)
 
 - Rate 1 in 12 chunks, height: surface
-- only within 32 blocks of #minecraft:is_jungle; 1 of 12 chunks on top of the river's own, together 1 of 6, only where a jungle (#minecraft:is_jungle) lies within 32 blocks (placement modifier creativedelight:biome_nearby; owner, 2026-12-27).
+- only in chunks that also hold #minecraft:is_jungle; 1 of 12 chunks on top of the river's own, together 1 of 6, only in chunks that hold a river and a jungle (#minecraft:is_jungle), where the river takes the jungle's weather (placement modifier creativedelight:biome_nearby; owner, 2026-12-28).
 - Added by: wild_crops.json sugar_cane_jungle_river
 - 2 biomes: river (1.88%), terralith:warm_river (1.17%)
 

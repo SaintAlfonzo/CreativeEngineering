@@ -142,7 +142,7 @@ global.CEQ.recipes(() => {
 		// Special tools, regen
 		[i.dragon_crossbow, i.crossbow, 'dragon_crossbow', 'minecraft:strong_regeneration', 2],
 		[i.dragon_bow, i.bow, 'dragon_bow', 'minecraft:strong_regeneration', 3],
-		[i.dragon_horse_armor, i.diamond_horse_armor, 'dragon_horse_armor', 'minecraft:strong_regeneration', 3],
+		[i.dragon_horse_armor, i.netherite_horse_armor, 'dragon_horse_armor', 'minecraft:strong_regeneration', 3],
 		[i.dragon_trident, i.trident, 'dragon_trident', 'minecraft:strong_regeneration', 2],
 
 		// Anvil, 6x scales, resistance

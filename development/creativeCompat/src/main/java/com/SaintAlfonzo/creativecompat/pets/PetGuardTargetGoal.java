@@ -32,10 +32,10 @@ final class PetGuardTargetGoal extends Goal {
 	public boolean canContinueToUse() {
 		BlockPos post = PetGuard.post(pet);
 		if (post == null || !hostile.isAlive() || pet.getTarget() != hostile || pet.isLeashed()) return false;
-		double leash = CompatConfig.PETS.guardLeash.get();
 		Vec3 center = Vec3.atCenterOf(post);
-		return hostile.level == pet.level && hostile.distanceToSqr(center) <= leash * leash
-				&& pet.distanceToSqr(center) <= leash * leash * 1.5 && PetGuard.mayAttack(pet, hostile);
+		return hostile.level == pet.level && GuardRules.holds(PetGuard.ownerNear(pet, post), hostile.distanceToSqr(center),
+				pet.distanceToSqr(center), hostile.distanceToSqr(pet), CompatConfig.PETS.guardLeash.get(), CompatConfig.PETS.guardAloneRange.get())
+				&& PetGuard.mayAttack(pet, hostile);
 	}
 
 	@Override

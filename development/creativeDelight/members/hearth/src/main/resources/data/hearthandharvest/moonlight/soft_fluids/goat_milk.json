@@ -1,0 +1,31 @@
+{
+  "containers": [
+    {
+      "filled": [
+        "hearthandharvest:goat_milk_bottle"
+      ],
+      "empty": "minecraft:glass_bottle",
+      "capacity": 1
+    },
+    {
+      "filled": [
+        "hearthandharvest:goat_milk_bucket"
+      ],
+      "fill_sound": "minecraft:item.bucket.fill",
+      "empty_sound": "minecraft:item.bucket.empty",
+      "empty": "minecraft:bucket",
+      "capacity": 4
+    }
+  ],
+  "equivalent_fluids": [
+    "hearthandharvest:goat_milk"
+  ],
+  "flowing_texture": "moonlight:soft_fluids/milk_liquid",
+  "food": {
+    "divider": 1,
+    "item": "hearthandharvest:goat_milk_bottle"
+  },
+  "from_mod": "hearthandharvest",
+  "still_texture": "moonlight:soft_fluids/milk_liquid",
+  "translation_key": "fluid_type.hearthandharvest.goat_milk"
+}

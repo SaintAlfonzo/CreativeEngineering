@@ -630,6 +630,6 @@
 	#The most a cow holds, in mB.
 	#Range: 1000 ~ 100000
 	capacity = 1500
-	#mB a cow makes in a second (16: a bucket in 63 s).
+	#mB a cow makes in a second (4: a bucket in 250 s).
 	#Range: 1 ~ 100000
-	perSecond = 16
+	perSecond = 4

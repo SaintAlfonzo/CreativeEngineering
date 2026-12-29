@@ -90,6 +90,18 @@ public class PetGuardTest {
 		check("ends in another dimension", true, GuardRules.ends(Scheme.ALEX, 0, false, true, false, true));
 		check("ends with the config off", true, GuardRules.ends(Scheme.ALEX, 0, false, true, true, false));
 
+		check("owner 32 blocks from the pet is near", true, GuardRules.ownerNear(32 * 32, 80 * 80, 32));
+		check("owner near the bed, pet farther off", true, GuardRules.ownerNear(60 * 60, 10 * 10, 32));
+		check("owner 33 blocks from both is away", false, GuardRules.ownerNear(33 * 33, 33 * 33, 32));
+		check("owner offline or in another dimension is away", false, GuardRules.ownerNear(-1, -1, 32));
+		check("range 0 guards alone", true, GuardRules.ownerNear(-1, -1, 0));
+		check("owner near: the post's radius", new GuardRules.Watch(true, 10), GuardRules.watch(true, 10, 3));
+		check("owner away: only next to the pet", new GuardRules.Watch(false, 3), GuardRules.watch(false, 10, 3));
+		check("a fight goes on to the leash", true, GuardRules.holds(true, 15 * 15, 12 * 12, 9 * 9, 16, 3));
+		check("a fight ends past the leash", false, GuardRules.holds(true, 17 * 17, 12 * 12, 4, 16, 3));
+		check("owner gone: the fight ends with a mob that is not close", false, GuardRules.holds(false, 25, 4, 7 * 7, 16, 3));
+		check("owner gone: a mob at the pet is fought", true, GuardRules.holds(false, 25, 4, 2 * 2, 16, 3));
+
 		check("new DI pet that sits stays", 1, GuardRules.first(Scheme.CITADEL, true));
 		check("new DI pet that stands follows", 2, GuardRules.first(Scheme.CITADEL, false));
 		check("new Alex's Mobs pet that sits stays", 2, GuardRules.first(Scheme.ALEX, true));

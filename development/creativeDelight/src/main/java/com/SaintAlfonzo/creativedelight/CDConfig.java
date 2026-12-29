@@ -1004,11 +1004,11 @@ public final class CDConfig {
 		public final ForgeConfigSpec.IntValue perSecond;
 
 		private CowMilkConfig(ForgeConfigSpec.Builder b) {
-			b.comment("Milk in a cow: milking takes 1000 mB with a bucket and 250 mB with a bottle, and works only while the",
-					"cow holds that much; it fills again over time.").push("cow_milk");
+			b.comment("Milk in a cow (stew in a mooshroom or moobloom): milking takes 1000 mB with a bucket and 250 mB with a",
+					"bottle or jar, and works only while the cow holds that much; it fills again over time, loaded or not.").push("cow_milk");
 			enabled = b.comment("Off: a cow gives milk without limit.").define("enabled", true);
 			capacity = b.comment("The most a cow holds, in mB.").defineInRange("capacity", 1500, 1000, 100000);
-			perSecond = b.comment("mB a cow makes in a second (16: a bucket in 63 s).").defineInRange("perSecond", 16, 1, 100000);
+			perSecond = b.comment("mB a cow makes in a second (4: a bucket in 250 s).").defineInRange("perSecond", 4, 1, 100000);
 			b.pop();
 		}
 	}

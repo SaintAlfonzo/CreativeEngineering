@@ -183,7 +183,7 @@ public final class CompatConfig {
 			netherFarTerrainFog = b.comment(
 					"Distant Horizons: fog on that distant terrain, at the distances and in the color above. Off: distant terrain",
 					"has no fog, so past the render distance it stands out against the fogged ground. Read when you enter the Nether."
-			).define("netherFarTerrainFog", false);
+			).define("netherFarTerrainFog", true);
 			b.pop(); // fog
 		}
 	}
@@ -531,6 +531,8 @@ public final class CompatConfig {
 		public final ForgeConfigSpec.IntValue guardRadius;
 		public final ForgeConfigSpec.IntValue guardLeash;
 		public final ForgeConfigSpec.IntValue guardPostRange;
+		public final ForgeConfigSpec.IntValue guardOwnerRange;
+		public final ForgeConfigSpec.IntValue guardAloneRange;
 
 		private Pets(ForgeConfigSpec.Builder b) {
 			b.comment("Guard mode of pets that have slept in a pet bed. Cozy's Improved Cats cats have their own.").push("pets");
@@ -544,6 +546,12 @@ public final class CompatConfig {
 					.defineInRange("guardLeash", 16, 4, 48);
 			guardPostRange = b.comment("Blocks up to which a pet goes to its bed to guard; farther away it guards where it stands.")
 					.defineInRange("guardPostRange", 32, 0, 128);
+			guardOwnerRange = b.comment(
+					"Blocks from the pet or its bed within which its owner must be for it to guard, Cozy's cats too. Farther",
+					"away (or offline) it leaves its area alone until the owner is back. 0: guards without its owner."
+			).defineInRange("guardOwnerRange", 32, 0, 256);
+			guardAloneRange = b.comment("With its owner away, a pet that fights still attacks a hostile mob this close to itself, in blocks.")
+					.defineInRange("guardAloneRange", 3, 0, 16);
 			b.pop(); // pets
 		}
 	}
@@ -1034,7 +1042,7 @@ public final class CompatConfig {
 					com.SaintAlfonzo.creativecompat.compat.GoggleRules::isId);
 			goggleBars = b.comment(
 					"WTHIT's own bars that need goggles on the blocks of goggleMods: energy, fluid, progress, item. Empty = none."
-			).defineListAllowEmpty(List.of("goggleBars"), () -> List.of("energy", "fluid", "progress"),
+			).defineListAllowEmpty(List.of("goggleBars"), () -> List.of("energy", "progress"),
 					o -> List.of("energy", "fluid", "progress", "item").contains(o));
 			goggleMods = b.comment(
 					"The engineering mods, for goggleBars: mod ids, with * for any text."

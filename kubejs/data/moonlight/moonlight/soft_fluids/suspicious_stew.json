@@ -7,6 +7,20 @@
       ],
       "empty": "minecraft:bowl",
       "capacity": 1
+    },
+    {
+      "filled": [
+        "creativedelight:suspicious_stew_bottle"
+      ],
+      "empty": "minecraft:glass_bottle",
+      "capacity": 1
+    },
+    {
+      "filled": [
+        "creativedelight:suspicious_stew_bucket"
+      ],
+      "empty": "minecraft:bucket",
+      "capacity": 4
     }
   ],
   "flowing_texture": "moonlight:soft_fluids/potion_flow",

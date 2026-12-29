@@ -49,7 +49,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraftforge.common.IForgeShearable;
@@ -194,6 +196,18 @@ public class Moobloom extends Cow implements Shearable, IForgeShearable {
 			next.add(state != null && variant.entryFor(state) != null ? state : variant.roll(random).state());
 		}
 		if (!next.equals(current)) setFlowers(next);
+	}
+
+	/**
+	 * The flower whose suspicious stew this moobloom gives when milked: one of those it carries that make a stew, else
+	 * (sheared, or only tall flowers grown) the first of its variant that does; null for a variant of none (azaleas).
+	 * Creative Delight's {@code farm/CowMilk} calls it by name.
+	 */
+	@Nullable
+	public Block stewFlower() {
+		List<Block> grown = getFlowers().stream().map(BlockState::getBlock).filter(FlowerBlock.class::isInstance).toList();
+		if (!grown.isEmpty()) return grown.get(random.nextInt(grown.size()));
+		return getVariant().pool().stream().map(f -> f.state().getBlock()).filter(FlowerBlock.class::isInstance).findFirst().orElse(null);
 	}
 
 	/** A calf growing up rolls its flowers; anything turned back into a calf loses them. */

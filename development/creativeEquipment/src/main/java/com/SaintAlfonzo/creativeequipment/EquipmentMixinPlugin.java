@@ -27,6 +27,8 @@ public class EquipmentMixinPlugin extends GatedMixinPlugin {
 			Map.entry("BackpackSkinBakedModelMixin", BACKPACKS),
 			Map.entry("BackpackSkinBlockEntityMixin", BACKPACKS),
 			Map.entry("BackpackSkinBlockShapeMixin", BACKPACKS),
+			Map.entry("BackpackSkinContentsMixin", BACKPACKS),
+			Map.entry("BackpackSkinRendererMixin", BACKPACKS),
 			Map.entry("BackpackSkinWornMixin", BACKPACKS),
 			Map.entry("BackpackSkinEquipMixin", BACKPACKS),
 			// Elytra chestplates take off with Easy Elytra Takeoff (util/ElytraChestplates)

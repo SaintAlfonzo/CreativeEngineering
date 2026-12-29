@@ -167,7 +167,7 @@ final class Clicks {
 		adapters();
 		sequence();
 		trader();
-		sharestoneOwner();
+		sharestone();
 		mossyWaystone();
 		families();
 		tools();
@@ -308,36 +308,22 @@ final class Clicks {
 		Game.set(null, net.minecraftforge.server.ServerLifecycleHooks.class, "currentServer", null);
 	}
 
-	/** Waystones' own rule decides who may dye a sharestone: anyone, or with its option only the owner. */
-	private static void sharestoneOwner() throws ReflectiveOperationException {
-		var config = new net.blay09.mods.waystones.config.WaystonesConfigData();
-		((net.blay09.mods.balm.api.config.AbstractBalmConfig) net.blay09.mods.balm.api.Balm.getConfig()).setActiveConfig(net.blay09.mods.waystones.config.WaystonesConfigData.class, config);
-		for (boolean ownersOnly : new boolean[]{false, true}) {
-			config.restrictions.restrictRenameToOwner = ownersOnly;
-			for (boolean owner : new boolean[]{false, true}) {
-				Block from = block("waystones:red_sharestone");
-				Game.World w = laid(DyeingTest.tall(from), NONE);
-				Player who = player(w, false, true);
-				Game.set(who, net.minecraft.world.entity.Entity.class, "uuid", java.util.UUID.randomUUID());
-				Game.set(who, Player.class, "gameProfile", new com.mojang.authlib.GameProfile(who.getUUID(), "Player"));
-				var record = new net.blay09.mods.waystones.core.Waystone(net.blay09.mods.waystones.core.WaystoneTypes.getSharestone(DyeColor.RED),
-						java.util.UUID.randomUUID(), Level.OVERWORLD, POS, false, owner ? who.getUUID() : java.util.UUID.randomUUID());
-				var low = (net.blay09.mods.waystones.block.entity.WaystoneBlockEntityBase) w.getBlockEntity(POS);
-				low.initializeFromExisting(w, record, ItemStack.EMPTY);
-				((net.blay09.mods.waystones.block.entity.WaystoneBlockEntityBase) w.getBlockEntity(POS.above())).initializeFromBase(low);
-				ItemStack stack = new ItemStack(DyeItem.byColor(DyeColor.BLUE), 5);
-				boolean may = owner || !ownersOnly;
-				InteractionResult said = click(w, who, InteractionHand.MAIN_HAND, stack, POS);
-				String what = "sharestone, owner " + owner + ", owners only " + ownersOnly;
-				eq(said.consumesAction(), may, what);
-				eq(stack.getCount(), may ? 4 : 5, what + ": dye left");
-				check(w.getBlockState(POS).is(may ? block("waystones:blue_sharestone") : from), what + ": its color");
-			}
-		}
+	/** A sharestone in the world takes no dye, whoever clicks (plan_1.4.0_build.md B144). */
+	private static void sharestone() throws ReflectiveOperationException {
+		Block from = block("waystones:red_sharestone");
+		Game.World w = laid(DyeingTest.tall(from), NONE);
+		ItemStack stack = new ItemStack(DyeItem.byColor(DyeColor.BLUE), 5);
+		InteractionResult said = click(w, player(w, false, true), InteractionHand.MAIN_HAND, stack, POS);
+		check(!said.consumesAction(), "dye on a sharestone does nothing");
+		eq(stack.getCount(), 5, "sharestone: dye left");
+		check(w.getBlockState(POS).is(from) && w.getBlockState(POS.above()).is(from), "sharestone: its color");
 	}
 
 	/** Soap on a mossy waystone: the same waystone, both halves clean. */
 	private static void mossyWaystone() throws ReflectiveOperationException {
+		// Waystones asks its config who may change one
+		((net.blay09.mods.balm.api.config.AbstractBalmConfig) net.blay09.mods.balm.api.Balm.getConfig()).setActiveConfig(
+				net.blay09.mods.waystones.config.WaystonesConfigData.class, new net.blay09.mods.waystones.config.WaystonesConfigData());
 		Game.World w = laid(DyeingTest.tall(block("waystones:mossy_waystone")), NONE);
 		var record = new net.blay09.mods.waystones.core.Waystone(net.blay09.mods.waystones.core.WaystoneTypes.WAYSTONE, java.util.UUID.randomUUID(),
 				Level.OVERWORLD, POS, true, null);

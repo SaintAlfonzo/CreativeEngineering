@@ -26,6 +26,8 @@ public final class TempClientConfig {
 	public static final ForgeConfigSpec.DoubleValue BLIZZARD_SNOW;
 	/** The heart badge on the freezing and burning effect icons (CS-218, row temperature #26); read live. */
 	public static final ForgeConfigSpec.BooleanValue EFFECT_ICON_BADGES;
+	/** WTHIT's heat and mob temperature lines ask for a Thermometer ({@link #wthitReads}). */
+	public static final ForgeConfigSpec.BooleanValue WTHIT_THERMOMETER;
 
 	/** The widget's units: Celsius, Fahrenheit, Kelvin or the pack's own 0 to 100 value. */
 	public enum GaugeUnit {
@@ -70,8 +72,16 @@ public final class TempClientConfig {
 				.defineInRange("blizzardSnow", 2.0, 1.0, 4.0);
 		EFFECT_ICON_BADGES = b.comment("Show the freezing and burning heart badge on effect icons (JEI effect pages).")
 				.define("effectIconBadges", true);
+		WTHIT_THERMOMETER = b.comment("WTHIT shows the heat of blocks and the temperature of mobs only while you carry or wear a Thermometer. A",
+				"Thermometer on a wall can be read by anyone.")
+				.define("wthitNeedsThermometer", true);
 		b.pop();
 		SPEC = b.build();
+	}
+
+	/** True while WTHIT's heat and mob temperature lines may show (the server says whether a Thermometer is carried or worn). */
+	static boolean wthitReads() {
+		return !WTHIT_THERMOMETER.get() || TempClientState.thermometer;
 	}
 
 	private TempClientConfig() {}
