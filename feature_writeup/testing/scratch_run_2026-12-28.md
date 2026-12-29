@@ -260,3 +260,19 @@ picture is open is OWNER, listed in [user_checks.md](user_checks.md) with its sh
   chunks until the heap was full. It walks at most 100 blocks now.
 - `T` in the creative menu opens the Search tab (vanilla's chat key), so a row that presses Shift+T there opens its tab again.
 - `screen inventory` in creative opens Building Blocks: use `creative:inventory`.
+
+### Verdicts of the pair and client rows: no product FAIL left
+
+- **PASS** (8): CQ-CMP-106, CQ-DY-30, CQ-UI-05, CQ-UI-06, LB-20, LB-21, LB-23, LB-24.
+- **OWNER** (43, texts and log pass, picture open): BBQ-56, CQ-AL-103, CQ-AL-104, CQ-BR-111, CQ-BR-112, CQ-CMP-100, CQ-CMP-101, CQ-CMP-102, CQ-CMP-103, CQ-CMP-104, CQ-CMP-105, CQ-CMP-88, CQ-CMP-89, CQ-CMP-90, CQ-CMP-91, CQ-CMP-99, CQ-DY-29, CQ-DY-31, CQ-EF-64, CQ-FO-85, CQ-FO-86, CQ-FO-87, CQ-GR-58, CQ-GT-318, CQ-GT-319, CQ-HNH-106, CQ-PETS-25, CQ-PO-42, CQ-RC-206, CQ-RPI-129, CQ-RPI-130, CQ-RPI-131, CQ-RPI-132, CQ-RPI-133, CQ-RPS-17, CQ-SHB-30, CQ-WL-45, CR-125, DF-14, KT-39, LB-19, MJ-27, OV-43.
+
+| ID | Result | Cause |
+|---|---|---|
+| CQ-BP-06 | BATCH-FAULT | The row looked for item names; the block stores slots. The corrected line matches the logged data, the shot shows the items |
+| CQ-CMP-98 | BATCH-FAULT | The soul sand viewpoint fell outside its biome; four biomes and the far fog comparison are there |
+| CQ-GR-59 | BATCH-FAULT | A pattern without the held item's data; its own log shows the right line |
+| LB-22 | HARNESS | The runner's check script; the corrected one passes all five (`pair2_res/lb22_recheck.txt`) |
+| LB-25 | known limit | Food is lost when a filled lunchbox is moved in the creative menu, as before 1.4.0 |
+
+Also seen: the Food Dictionary lists removed foods as not eaten (`food-tuning #91`); JEI leaves the effect list's place empty when the
+diet bar hides the list, which costs no entries.

@@ -380,6 +380,7 @@
 - **Fixed:** Pack names that a mod's own name could replace now always show, among them Large Flower Box, Empty Terrarium, Bayberry Juice, Supreme Pizza, Copper Lunchbox and Iron Lunchbox.
 - **Fixed:** Apple Juice says again that it makes Apple Wine and Hard Cider.
 - **Fixed:** Long texts no longer run out of the page on the Diet Log's Milestones and on JEI's Grape Stomping page.
+- **Fixed:** Diet effects shown in the inventory's diet bar are no longer in the effect list as well.
 - **Fixed:** The game no longer crashes on a trip into the Nether with Distant Horizons.
 - **Fixed:** Sleeping villagers keep their arms and legs straight, and sleeping babies lie still.
 - **Fixed:** JEI lists the effects of a drink in a keg recipe once [twice].

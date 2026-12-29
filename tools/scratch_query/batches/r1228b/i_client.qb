@@ -300,7 +300,8 @@ do [{"screen": "close"}, {"wait": 3}]
 > setblock 100583 121 6 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:poppy",Count:2b},{Slot:1b,id:"minecraft:apple",Count:2b},{Slot:2b,id:"minecraft:carrot",Count:2b}]}
 do {"wait": 80}
 > data get block 100583 120 6
-expect following block data: (?=.*CESkinContents)(?=.*minecraft:poppy)(?=.*minecraft:apple)
+# the block keeps the slots its picture shows, not the items
+expect following block data: .*CESkinContents: \{Layers: \[\{Seed: 0, Slot: 0\}, \{Seed: 1, Slot: 1\}, \{Seed: 2, Slot: 2\}\]\}
 > setblock 100583 121 6 minecraft:air
 do {"look": {"from": "100583.5 122.4 4.6", "at": "100583.5 120.4 6.5"}}
 do {"wait": 20}
