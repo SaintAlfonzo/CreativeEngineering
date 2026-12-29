@@ -9,9 +9,15 @@
   "mangrove": "DecompiledMods/minecraft/assets/minecraft/textures/block/mangrove_planks.png",
   "crimson": "DecompiledMods/minecraft/assets/minecraft/textures/block/crimson_planks.png",
   "warped": "DecompiledMods/minecraft/assets/minecraft/textures/block/warped_planks.png",
-  "ancient": "mods/Quark-3.4-418.jar!assets/quark/textures/block/ancient_planks.png",
+  "ancient": {
+   "planks": "mods/Quark-3.4-418.jar!assets/quark/textures/block/ancient_planks.png",
+   "rule": "ancient"
+  },
   "azalea": "mods/Quark-3.4-418.jar!assets/quark/textures/block/azalea_planks.png",
-  "blossom": "mods/Quark-3.4-418.jar!assets/quark/textures/block/blossom_planks.png",
+  "blossom": {
+   "planks": "mods/Quark-3.4-418.jar!assets/quark/textures/block/blossom_planks.png",
+   "rule": "blossom"
+  },
   "bamboo": "mods/Quark-3.4-418.jar!assets/quark/textures/block/bamboo_planks.png",
   "twisted": "mods/Architects-Palette-1.19.2-1.3.5.jar!assets/architects_palette/textures/block/twisted_planks.png",
   "cherry": "DecompiledMods/letsdo-vinery-fabric-1.5.5/assets/vinery/textures/block/dark_cherry_planks.png",
@@ -31,6 +37,267 @@
    "passes": [
     {}
    ]
+  },
+  "spice_rack": {
+   "template": "mods/cookingforblockheads-forge-1.19.2-13.3.4.jar!assets/cookingforblockheads/textures/block/spicerack.png"
+  },
+  "tool_rack": {
+   "template": "mods/cookingforblockheads-forge-1.19.2-13.3.4.jar!assets/cookingforblockheads/textures/block/tool_rack.png",
+   "keep": [
+    {
+     "pixels": [
+      [1, 3],
+      [2, 3],
+      [0, 4],
+      [1, 4],
+      [2, 4],
+      [3, 4]
+     ]
+    }
+   ]
+  },
+  "fruit_basket": {
+   "copy": "planks"
+  },
+  "basin": {
+   "copy": "planks"
+  },
+  "composter_side": {
+   "template": "DecompiledMods/minecraft/assets/minecraft/textures/block/composter_side.png"
+  },
+  "composter_top": {
+   "template": "DecompiledMods/minecraft/assets/minecraft/textures/block/composter_top.png"
+  },
+  "composter_bottom": {
+   "template": "DecompiledMods/minecraft/assets/minecraft/textures/block/composter_bottom.png"
+  }
+ },
+ "rules": {
+  "blossom": {
+   "wood": {
+    "hue": [340, 18],
+    "sat_above": 0.3,
+    "val_above": 0.08,
+    "val_below": 0.62
+   },
+   "steps": [
+    {
+     "blend": {
+      "from": "mods/Quark-3.4-418.jar!assets/quark/textures/block/blossom_planks.png",
+      "to": "mods/Quark-3.4-418.jar!assets/quark/textures/block/ancient_planks.png",
+      "amount": 0.45,
+      "sat": 0.12
+     }
+    },
+    {
+     "hue": -24
+    },
+    {
+     "lab": {
+      "l": 7,
+      "ab": 0.86
+     }
+    }
+   ]
+  },
+  "ancient": {
+   "wood": {
+    "sat_below": 0.25
+   },
+   "steps": [
+    {
+     "lab": {
+      "l": 1,
+      "ab": 0.1
+     }
+    }
+   ]
+  },
+  "cherry_from_blossom": {
+   "wood": {
+    "hue": [340, 18],
+    "sat_above": 0.3,
+    "val_above": 0.08,
+    "val_below": 0.62
+   },
+   "steps": [
+    {
+     "swap": "DecompiledMods/letsdo-vinery-fabric-1.5.5/assets/vinery/textures/block/dark_cherry_planks.png"
+    }
+   ]
+  }
+ },
+ "sets": {
+  "blossom_set": {
+   "rule": "blossom",
+   "source": "mods/Quark-3.4-418.jar!assets/quark/textures/",
+   "textures": {
+    "block/blossom_planks": {},
+    "block/stripped_blossom_log": {},
+    "block/stripped_blossom_log_top": {},
+    "block/blossom_log_top": {
+     "keep": [
+      {"border": 1}
+     ]
+    },
+    "block/blossom_door_top": {},
+    "block/blossom_door_bottom": {},
+    "item/blossom_door": {},
+    "block/blossom_trapdoor": {},
+    "block/blossom_ladder": {},
+    "block/blossom_bookshelf": {
+     "keep": [
+      {"books": true}
+     ]
+    },
+    "item/blossom_sign": {
+     "keep": [
+      {
+       "rows": [11, 15]
+      }
+     ]
+    },
+    "entity/signs/blossom": {
+     "keep": [
+      {
+       "rows": [16, 31]
+      }
+     ]
+    },
+    "item/blossom_boat": {},
+    "item/blossom_chest_boat": {},
+    "model/entity/boat/blossom": {},
+    "model/entity/chest_boat/blossom": {
+     "keep": [
+      {
+       "rows": [59, 127]
+      }
+     ]
+    },
+    "model/chest/blossom/normal": {},
+    "model/chest/blossom/left": {},
+    "model/chest/blossom/right": {},
+    "model/chest/blossom/trap": {},
+    "model/chest/blossom/trap_left": {},
+    "model/chest/blossom/trap_right": {},
+    "model/chest/blossom/lootr_normal": {},
+    "model/chest/blossom/lootr_trap": {},
+    "model/chest/blossom/lootr_opened": {},
+    "model/chest/blossom/lootr_trap_opened": {}
+   }
+  },
+  "ancient_set": {
+   "rule": "ancient",
+   "source": "mods/Quark-3.4-418.jar!assets/quark/textures/",
+   "textures": {
+    "block/ancient_planks": {},
+    "block/stripped_ancient_log": {},
+    "block/stripped_ancient_log_top": {},
+    "block/ancient_log_top": {
+     "keep": [
+      {"border": 1}
+     ]
+    },
+    "block/ancient_door_top": {},
+    "block/ancient_door_bottom": {},
+    "item/ancient_door": {},
+    "block/ancient_trapdoor": {},
+    "block/ancient_ladder": {},
+    "block/ancient_bookshelf": {
+     "keep": [
+      {"books": true}
+     ]
+    },
+    "item/ancient_sign": {
+     "keep": [
+      {
+       "rows": [11, 15]
+      }
+     ]
+    },
+    "entity/signs/ancient": {
+     "keep": [
+      {
+       "rows": [16, 31]
+      }
+     ]
+    },
+    "item/ancient_boat": {},
+    "item/ancient_chest_boat": {},
+    "model/entity/boat/ancient": {},
+    "model/entity/chest_boat/ancient": {
+     "keep": [
+      {
+       "rows": [59, 127]
+      }
+     ]
+    },
+    "model/chest/ancient/normal": {},
+    "model/chest/ancient/left": {},
+    "model/chest/ancient/right": {},
+    "model/chest/ancient/trap": {
+     "keep": [
+      {
+       "colors_not_in": "model/chest/ancient/normal"
+      }
+     ]
+    },
+    "model/chest/ancient/trap_left": {
+     "keep": [
+      {
+       "colors_not_in": "model/chest/ancient/normal"
+      }
+     ]
+    },
+    "model/chest/ancient/trap_right": {
+     "keep": [
+      {
+       "colors_not_in": "model/chest/ancient/normal"
+      }
+     ]
+    },
+    "model/chest/ancient/lootr_normal": {
+     "keep": [
+      {
+       "colors_not_in": "model/chest/ancient/normal"
+      }
+     ]
+    },
+    "model/chest/ancient/lootr_trap": {
+     "keep": [
+      {
+       "colors_not_in": "model/chest/ancient/normal"
+      }
+     ]
+    },
+    "model/chest/ancient/lootr_opened": {
+     "keep": [
+      {
+       "colors_not_in": "model/chest/ancient/normal"
+      }
+     ]
+    },
+    "model/chest/ancient/lootr_trap_opened": {
+     "keep": [
+      {
+       "colors_not_in": "model/chest/ancient/normal"
+      }
+     ]
+    }
+   }
+  },
+  "cherry_set": {
+   "rule": "cherry_from_blossom",
+   "source": "mods/Quark-3.4-418.jar!assets/quark/textures/",
+   "textures": {
+    "block/blossom_ladder": {"as": "block/cherry_ladder"},
+    "block/blossom_bookshelf": {
+     "as": "block/cherry_bookshelf",
+     "keep": [
+      {"books": true}
+     ]
+    }
+   }
   }
  }
 }
