@@ -7,6 +7,8 @@ import com.mojang.logging.LogUtils;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -35,6 +37,7 @@ public final class EndDeath {
 	private static final Logger LOGGER = LogUtils.getLogger();
 	/** On a dead player: this death keeps everything. Vanilla does not copy it to the new player. */
 	private static final String MARK = "creativecompat:end_kept";
+	private static final int GATEWAYS = 20;
 	/** Ticks after the respawn, so that the line is not hidden by the loading screen. */
 	private static final int LINE_AFTER = 40;
 
@@ -48,13 +51,21 @@ public final class EndDeath {
 		return config && inEnd && hasFight && !killed && !gamerule && !fake;
 	}
 
+	/**
+	 * Whether a dragon ever died, from the fight's saved data: each kill takes one of the 20 gateways off the list, nothing else
+	 * does. {@code hasPreviouslyKilledDragon} cannot tell: it starts as true, and YUNG's Better End Island leaves it so.
+	 */
+	static boolean killed(CompoundTag fight) {
+		return fight.getList("Gateways", Tag.TAG_INT).size() < GATEWAYS;
+	}
+
 	private static boolean keeps(ServerPlayer player) {
 		if (!CompatConfig.SPEC.isLoaded() || !(player.level instanceof ServerLevel level)) return false;
 		EndDragonFight fight = level.dragonFight();
 		// the rule itself, not getBoolean, which answers for the player around this one
 		boolean gamerule = level.getGameRules().getRule(GameRules.RULE_KEEPINVENTORY).get();
 		return keeps(CompatConfig.END_DEATH.keepInventory.get(), level.dimension() == Level.END, fight != null,
-				fight != null && fight.hasPreviouslyKilledDragon(), gamerule, player instanceof FakePlayer);
+				fight != null && killed(fight.saveData()), gamerule, player instanceof FakePlayer);
 	}
 
 	/** Before a dead player drops anything. {@link KeepScope#pop} must follow. */

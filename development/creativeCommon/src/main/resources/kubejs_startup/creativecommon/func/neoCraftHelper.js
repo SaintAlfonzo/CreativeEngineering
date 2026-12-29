@@ -1945,8 +1945,9 @@ global.NCH = {
 	// Keg pouring (bottling by hand at the keg): 250 mB of fluid -> output, in the output's own container (its craft
 	// remainder: tankard, glass bottle).
 	//   R.bncPouring(i.bellini_cocktail, f.bellini_cocktail, e, 'bellini_cocktail')
-	// container: what takes the fluid out in place of a glass bottle (a cheese: honeycomb); it is then never poured back.
-	bncPouring(output, fluid, e, idOverride, mb, container) {
+	// container: what takes the fluid out in place of the output's own container (a cheese: honeycomb); it is then never
+	// poured back, unless pourBack is true (a drink whose item has no craft remainder).
+	bncPouring(output, fluid, e, idOverride, mb, container, pourBack) {
 		if (!global.has('brewinandchewin')) return global.NCH._skip('brewinandchewin')
 		if (!e) throw new Error('bncPouring called without event object!')
 		var idSuffix = idOverride != null ? idOverride : global.NCH.toId(output, fluid, "pouring")
@@ -1960,7 +1961,7 @@ global.NCH = {
 		}
 		if (container) {
 			json.container = global.NCH._itemJson(container, { allowTag: false, context: ctx + ' container' })
-			json.can_fill = false
+			json.can_fill = pourBack === true
 		}
 		e.custom(json).id(`${global.NCH.ns()}:pouring/${idSuffix}`)
 	},

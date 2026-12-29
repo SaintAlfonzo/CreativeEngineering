@@ -80,7 +80,8 @@ R.bncFermenting(Fluid.of(f.steel_toe_stout, 1000), [steelToeMetal, i.crimson_fun
 // Dragon Brew (mod-integration #107): dragon's breath brews to Dragon Tonic, which only goes on to Dragon Brew. It takes
 // Hostile Delight's Ender Cream and Create: Central Kitchen's dragon's breath fluid; keg only
 if (global.CD && global.CD.on('hostiledelight') && global.has('create_central_kitchen')) {
-	R.bncPouring(i.dragon_breath, f.dragon_breath, e, 'dragon_breath')
+	// the bottle is named: Quark's Effective Dragon Breath takes the craft remainder off dragon's breath
+	R.bncPouring(i.dragon_breath, f.dragon_breath, e, 'dragon_breath', 250, i.glass_bottle, true)
 	R.bncFermenting(Fluid.of(f.dragon_tonic, 1000), [i.chorus_fruit, i.amethyst_shard, i.magicalbutter], f.dragon_breath, e,
 		'dragon_tonic_from_dragon_breath', { days: 4 })
 	R.bncFermenting(Fluid.of(f.dragon_brew, 1000), [i.popped_chorus_fruit].concat(GRAIN), f.dragon_tonic, e,

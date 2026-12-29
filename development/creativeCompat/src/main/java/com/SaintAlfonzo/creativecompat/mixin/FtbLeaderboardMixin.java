@@ -23,6 +23,8 @@ public abstract class FtbLeaderboardMixin {
 	private static LiteralCommandNode<CommandSourceStack> creativecompat$leaderboard(CommandDispatcher<CommandSourceStack> dispatcher,
 			LiteralArgumentBuilder<CommandSourceStack> command) {
 		// the ordinal alone would hit another command after an update of the mod
-		return "leaderboard".equals(command.getLiteral()) && !FTBEConfig.LEADERBOARD.isEnabled() ? null : dispatcher.register(command);
+		// asked at each use: the commands register before the world's config is read
+		if ("leaderboard".equals(command.getLiteral())) command.requires(command.getRequirement().and(FTBEConfig.LEADERBOARD));
+		return dispatcher.register(command);
 	}
 }

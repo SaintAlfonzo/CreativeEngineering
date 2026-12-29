@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativecompat.death;
 
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.IntTag;
+import net.minecraft.nbt.ListTag;
+
 /** Offline check of EndDeath's rule and KeepScope: tools/test_end_death.sh. */
 public final class EndDeathTest {
 
@@ -18,6 +22,7 @@ public final class EndDeathTest {
 
 	public static void main(String[] args) throws Exception {
 		rule();
+		killed();
 		scope();
 		System.out.println(failed == 0 ? "ALL " + checks + " OK" : failed + " FAILED of " + checks);
 	}
@@ -32,6 +37,18 @@ public final class EndDeathTest {
 			boolean gamerule = (bits & 16) != 0;
 			boolean fake = (bits & 32) != 0;
 			check("rule " + Integer.toBinaryString(bits), EndDeath.keeps(config, inEnd, hasFight, killed, gamerule, fake), bits == 7);
+		}
+	}
+
+	/** A new world has all 20 gateways, whatever PreviouslyKilled says; every kill takes one, until none is left. */
+	private static void killed() {
+		for (int left = 0; left <= 20; left++) {
+			ListTag gateways = new ListTag();
+			for (int i = 0; i < left; i++) gateways.add(IntTag.valueOf(i));
+			CompoundTag fight = new CompoundTag();
+			fight.put("Gateways", gateways);
+			fight.putBoolean("PreviouslyKilled", true);
+			check(left + " gateways left", EndDeath.killed(fight), left < 20);
 		}
 	}
 

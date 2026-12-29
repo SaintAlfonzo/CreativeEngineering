@@ -3,6 +3,7 @@ package com.SaintAlfonzo.creativecommon.swap;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.event.server.ServerAboutToStartEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.registries.ForgeRegistry;
 import net.minecraftforge.registries.IForgeRegistry;
@@ -34,7 +35,11 @@ public final class SwapRemapper {
 
 	private SwapRemapper() {}
 
-	@SubscribeEvent
+	/**
+	 * Last, so that a listed id keeps its survivor: Supplementaries answers every missing block and item of its namespace with
+	 * {@code ignore()}, which turns a placed block into Forge's dummy block and drops its block entity.
+	 */
+	@SubscribeEvent(priority = EventPriority.LOWEST)
 	public static void onMissingMappings(MissingMappingsEvent event) {
 		SwapLists lists = SwapLists.get();
 		if (lists.isEmpty()) return;

@@ -167,7 +167,10 @@ public final class ColorFamilies {
 			for (String x : middles(family)) {
 				EnumMap<DyeColor, Block> dyed = new EnumMap<>(DyeColor.class);
 				for (DyeColor c : DyeColor.values()) {
-					Block b = block(new ResourceLocation(family.id.replace("{x}", x).replace("{c}", c.getName())));
+					String id = family.id.replace("{x}", x).replace("{c}", c.getName());
+					Block b = block(new ResourceLocation(id));
+					// Dave's Building registers its red and black gilded boiler as "guilded"
+					if (b == null) b = block(new ResourceLocation(id.replace("_gilded_", "_guilded_")));
 					if (b != null) dyed.put(c, b);
 				}
 				if (dyed.isEmpty()) continue;

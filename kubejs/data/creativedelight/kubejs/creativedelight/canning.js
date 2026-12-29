@@ -86,11 +86,8 @@ global.CD.recipes(() => {
 						ids.forEach((id, slot) => {
 							if (typeof id !== 'string') throw new Error(inp.any[slot] + ' is not in item_dict')
 						})
-						if (ids.length === 1) {
-							input.push(inp.n > 1 ? Item.of(ids[0], inp.n) : ids[0])
-						} else {
-							for (var n = 0; n < inp.n; n++) input.push(ids) // every slot takes any of the alternatives
-						}
+						// slot by slot: every slot takes any of the alternatives, and Item.of(tag, n) would be the tag's first item
+						for (var n = 0; n < inp.n; n++) input.push(ids.length === 1 ? ids[0] : ids)
 					})
 					if (typeof i[key] !== 'string') throw new Error(key + ' is not in item_dict')
 					var out = Item.of(i[key], 1)

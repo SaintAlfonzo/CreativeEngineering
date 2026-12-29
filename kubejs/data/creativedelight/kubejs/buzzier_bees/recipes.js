@@ -16,6 +16,6 @@ ServerEvents.recipes(e => {
 		// Honey bread takes a honeycomb for the bottle (food-tuning #80); its pot recipe: create/filling_pot_mirrors.js
 		R.replaceInput({ id: 'buzzier_bees:honey/honey_bread' }, i.honey_bottle, [i.honey_bottle, i.honeycomb], e)
 		// Plain loaves only: toast with honey is More Delight's toast (moredelight/recipes.js)
-		R.replaceInput({ id: 'buzzier_bees:honey/honey_bread' }, i.t_bread, i.t_bread_loaf, e)
+		R.replaceInput({ id: 'buzzier_bees:honey/honey_bread' }, i.minecraft_bread, i.t_bread_loaf, e)
 	})
 })
