@@ -316,9 +316,10 @@ The two resource packs of D36 also open in the browser: 4 browser downloads.
   and the resource packs, with the same signing, checks and typed confirmation as a version. It refuses the real key's
   folder. A resource pack switched on in `options.txt` but missing from `resourcepacks/` is left out and named (now:
   `Copycat Framed Block.zip`).
-- `build_test_server.py` writes `~/ce_publish_test/out/CreativeEngineering2-test-server.zip` (153 MB): Forge 43.3.9
-  installed by Forge's installer, 18 mods, AutoModpack rc.11, `server.toml` (read back by AutoModpack), 4 GB memory.
-  No world, key or `eula.txt`.
+- `build_test_server.py` writes `~/ce_publish_test/out/flashdrive/` (R53): `ce2-test-server.tar.gz` (153 MB: Forge
+  43.3.9 from Forge's installer, 18 mods, AutoModpack rc.11, `server.toml`, 4 GB memory; no world, key or `eula.txt`),
+  `setup.sh`, `setup.ps1`, `README.txt`. Setup needs Java 17 and no internet. `setup.sh` tried here (install, jar
+  check, non-empty folder and damaged archive refused); `setup.ps1` not run.
 - Checked 2026-12-29: publish test 36/36; dry run without push: 39 files, 7 (2 MB) from the site, 4 browser downloads.
   Neither the server nor a join has been run.
 
@@ -447,6 +448,7 @@ whose proxy may drop login messages.
 | R50 | D34 "use an engineers gui treated wood background, crop it so its only wood planks, and pute the game icon inthe middle, show me previews"; then "between b and c" | The card is Engineers GUIs wood planks at 4x with the 128 px game icon in the middle ([card.png](../tools/player_pack/card.png)) | 2026-12-29 | prompt and chat 2026-12-29 |
 | R51 | D37 "another machine, build me a deploy payload for the server from a fresh 1.19.2 forge instance" | The test server runs on another machine, from a zip built here on a new Forge install | 2026-12-29 | prompt 2026-12-29 |
 | R52 | D38 "Throwaway key (Recommended)" | The test is signed with a key in `~/ce_publish_test`; the real key and its version history stay unused | 2026-12-29 | prompt 2026-12-29 |
+| R53 | "i need a deploy payload for a new server in the old deployement pipeline style, as a file and script to copy on a flashdrive to a new machine. signing is not tested this run, that will happen after this succeeds" | The test server is carried as an archive with setup scripts. The GitHub pack goes to the client machine only. The owner's signing steps are left out of this run (replaces the `init`/`publish` steps of R52 for it) | 2026-12-29 | chat 2026-12-29 |
 
 ## Order
 
@@ -522,6 +524,7 @@ whose proxy may drop login messages.
 - 2026-12-29: site repository live with a placeholder page; publish script and starter zip built (steps 6, 7); D28 opened (two resource packs whose copies here match no CurseForge file).
 - 2026-12-29: the two resource packs of D28 compared with their CurseForge files: one file differs in each, both on purpose (R40).
 - 2026-12-29: D28 answered (R41); license notice added to the published pack.
+- 2026-12-29: server payload changed to the flash-drive form (R53).
 - 2026-12-29: test server payload and `--list` publishing built (R51, R52).
 - 2026-12-29: small test pack planned (section above); D37, D38 opened. Starter zip release `starter-test-1` published by
   the owner; its download matches the built zip.
