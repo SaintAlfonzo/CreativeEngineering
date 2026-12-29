@@ -1,4 +1,5 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
+
 # Loading tips: fact check and reading list (`ui/loadingtips #3`, 2026-12-27)
 
 **Type:** investigation report for ruling B65 of [plan_1.4.0_investigations.md](../plan_1.4.0_investigations.md): steps 3
@@ -170,7 +171,7 @@ New:
 - `CT-251`: Consuming ice cream, smoothies and other cold foods less than a minute apart can give you a brain freeze
 - `CT-252`: A dispenser plants the seeds of a seed pouch in a 5x5 area in front of it
 
-'animals have no sex or gender, ', ct179-expand wax list, ct-182 crate already disabled in pack?, ct-204 say good for blending floors walls and paths, ct-228 note sneak breaking, ct231- this applies to all pets correct?, add a tip for mixing items in supps jars, add a tip for sugar cubes effect on horses and dissolving, split CT-146 into 2 tips, add CT-145, add CT-148, add CT-152 and expand it to other non-obvious dyable blocks and also note its dyability like leather (any color), review behavior of CT-154 and update the tooltip, remove 116 until organic mash is fully intergrated,  define 110 to better explain the weak stomach effect, 129 expand to meat, 234 expand to all lighting methods including flint/steel, 121 doesnt mean what harvestable is and should be changed if thats correct, expand 237 feature to cantalope and update tooltip, 244 should refer to 2 different blocks and be split tooltips, 238 should update based on rate config and fall back to 'slowly' if a specific calendar rate cant be noted, add 160, 161, 162 (corrected), 171 and 172 (these arent in 170), 180, 181 (update to include slimy stuff description when added), 185, 187, 188 (reword to 'animals wont cross gates and let items fall through'), 189, 190 (expand to trapdoor, verify behavior), 195 (expand to full faucet behavior), 196 (include soapy bubbles and other bellows behavior), 197, 198, 199, remove fodder until the layer rework is complete on it, 247 note heavy armor effect, 248 expand to all birds when added, 201(may change if mob cage integration work is done in the future, mark a pinned row for the work that points here too), 202, 023 update to match new button behavior built in 1.4.0, 208(expand to cover fluids, items, and dusts, and note capacity difference, merge with other jar content and create as few logical tips as possible to communicate all info), . mark a note to run a scratch test to verify all the behavior in the accepted notes. mark a note to update 036 if the mason jar mixing is implemented. 
+'animals have no sex or gender', ct179 expand wax list, ct182 crate already disabled in pack?, ct204 say good for blending floors walls and paths, ct228 note sneak breaking, ct231 does this applies to all pets correct?, add a tip for mixing items in supps jars, add a tip for sugar cubes effect on horses and dissolving, split CT-146 into 2 tips, add CT-145, add CT-148, add CT-152 and expand it to other non-obvious dyeable blocks and also note its dyeability like leather (any color), review behavior of CT-154 and update the tooltip, remove 116 until organic mash is fully integrated,  define 110 to better explain the weak stomach effect, 129 expand to meat, 234 expand to all lighting methods including flint/steel, 121 doesn't mean what harvestable is and should be changed if that's correct, expand 237 feature to cantaloupe and update tooltip, 244 should refer to 2 different blocks and be split tooltips, 238 should update based on rate config and fall back to 'slowly' if a specific calendar rate cant be noted, add 160, 161, 162 (corrected), 171 and 172 (these aren't in 170), 180, 181 (update to include slimy stuff description when added), 185, 187, 188 (reword to 'animals wont cross gates and let items fall through'), 189, 190 (expand to trapdoor, verify behavior), 195 (expand to full faucet behavior), 196 (include soapy bubbles and other bellows behavior), 197, 198, 199, remove fodder until the layer rework is complete on it, 247 note heavy armor effect, 248 expand to all birds when added, 201(may change if mob cage integration work is done in the future, mark a pinned row for the work that points here too), 202, 023 update to match new button behavior built in 1.4.0, 208(expand to cover fluids, items, and dusts, and note capacity difference, merge with other jar content and create as few logical tips as possible to communicate all info), mark a note to run a scratch test to verify all the behavior in the accepted notes. mark a note to update 036 if the mason jar mixing is implemented. 
 
 Edited:
 
@@ -188,7 +189,7 @@ Edited:
 | `CT-046` | Right-click ripe crops to harvest and replant them; right-clicking with a hoe increases the harvest area | Right-click ripe crops to harvest and replant them; a better hoe harvests a wider area, shown first in its tooltip | true |
 | `CT-048` | Watering cans come in six tiers, copper to dragon; higher tiers hold more and cover a wider area | Watering cans come in six tiers, copper to dragon; bigger tiers hold and cover more; cans also soak farmland and put out fires | true |
 | `CT-049` | Hold fertilizer in your off hand and use a watering can to load it; the can then fertilizes a whole area | Load fertilizer from your off hand into a watering can to fertilize a whole area | true |
-| `CT-075` | Campfires never burn out on their own, but rain puts out an unkindled campfire within seconds; kindle fires with haybales or other fuel blocks placed underneith | Rain puts a campfire out unless coal, charcoal, a hay bale or another fuel block is under it; that fuel also sends smoke up high | corrected |
+| `CT-075` | Campfires never burn out on their own, but rain puts out an unkindled campfire within seconds; kindle fires with haybales or other fuel blocks placed underneath | Rain puts a campfire out unless coal, charcoal, a hay bale or another fuel block is under it; that fuel also sends smoke up high | corrected |
 | `CT-102` | Kill the Ender Dragon with a knife or machete for extra dragon meat and an extra tooth | Kill mobs with a knife for extra drops: Ender Dragon meat and teeth, sheep mutton racks, squid tentacles and Elder Guardian eyes | corrected |
 | `CT-107` | Pigs dig in podzol, mud, rooted dirt and truffle dirt searching for truffles; truffle dirt always gives a truffle; show a truffle to a tamed wolf and it finds truffle dirt | Pigs dig truffles out of podzol, mud, rooted dirt and truffle dirt; show a truffle to a tamed wolf and it finds truffle dirt | true |
 | `CT-111` | Fertile soil needs no tilling; soak it with water and plants grow even faster | Fertile soil needs no tilling and can't be trampled; soak it with a water bucket to make its crops grow faster | corrected |
@@ -217,7 +218,7 @@ Dropped:
 
 Kept:
 
-- `CT-001`: Full armor sets give bonuses: diamond gives Speed, gold gives Luck, netherite gives Fire Resistance
+- `CT-001`: Full armor sets give bonuses: diamond gives Speed, gold gives Luck, netherite gives Fire Immunity
 - `CT-003`: A full set of felsic armor gives longer reach, higher jumps and resistance to magic damage
 - `CT-004`: Full dragon armor stacks resistances, removes fall damage and extends your reach
 - `CT-005`: Dragon horse armor gives your horse Regeneration, extra health and Resistance
@@ -238,7 +239,7 @@ Kept:
 New:
 
 - `CT-255`: Copper gear you wear or carry can poison you once it is fully oxidized; wax it with honeycomb to stop that
-- `CT-256`: Use a glass bottle underwater for a breath of air; a campfire, magma block or lava bucket in the other hand empties a filled one
+- `CT-256`: Use a glass bottle underwater for a breath of air
 - `CT-257`: Dragon gear slowly repairs itself
 
 Edited:
@@ -267,14 +268,14 @@ Kept:
 
 New:
 
-- `CT-211`: Biome, season, weather, height, water and nearby heat set your body temperature; too hot or too cold slows and then hurts you
+- `CT-211`: Biome, season, weather, height, water and nearby heat affect your body temperature; too hot or too cold slows and then hurts you
 - `CT-212`: You can't sleep while hot, burning, cold or freezing; warm up or cool down first
 - `CT-213`: Sew insulation into armor at a sewing table: 2 pieces, 4 for a chestplate; put the armor back in to take it out again
 - `CT-214`: A closed room keeps out weather and night chill, and a campfire or furnace heats it; leaves and gaps don't close a room, doors do
-- `CT-215`: Soul fire, soul torches and soul campfires cool you down in hot places and warm you in cold ones
-- `CT-216`: A filled waterskin gives 4 drinks, hardens lava you use it on, and pulls you toward its water's temperature while held
+- `CT-215`: Soul fire, soul torches and soul campfires burn strangely; they cool you down in hot places and warm you in cold ones
+- `CT-216`: A filled waterskin gives 4 drinks, hardens lava you use it on, and can be poured on yourself to change body temperature
 - `CT-217`: Hot food warms you and cold food cools you for 3 minutes; spicy food burns you a little but shields you from fire and lava
-- `CT-218`: Water and rain leave you wet, and wet clothes hold on to the water's temperature; fire, magma or a dry sponge dries you at once
+- `CT-218`: Water and rain leave you wet, and getting wet holds on to the water's temperature; fire, magma or a dry sponge dries you at once
 - `CT-219`: Right-click a wall with a thermometer to hang it; look at it to read the temperature there
 - `CT-220`: A day lasts 45 minutes and a night 15; a season has three parts of 8 days each
 - `CT-221`: Storms pile snow up deep; you sink in and slow down, so dig a way through with a shovel
@@ -290,7 +291,7 @@ Edited:
 | `CT-041` | A seed's tooltip names its fertile season: crops grow faster in season and slower out of it | A seed's tooltip names its fertile season; crops grow faster in season and slower out of it, and bone meal always works | true |
 | `CT-042` | Glass anywhere in the 16 blocks above a crop makes a greenhouse: no offseason slowdown, but no fertile boost | Glass within 16 blocks above a crop stops its out-of-season slowdown, but also its in-season boost; cover every crop | true |
 | `CT-044` | Cave crops grow best below y 0; Nether and End crops have their own rules | Cave crops grow best below y 0 and slowly above y 64; Nether and End crops grow best in their own dimension and slowly elsewhere | corrected |
-| `CT-045` | Hove over a calendar to see the date, the next season and how many days until it arrives | Hover over a calendar to see the date, the next season and the days until it arrives; hold it to keep the date on screen | true |
+| `CT-045` | Hover over a calendar to see the date, the next season and how many days until it arrives | Hover over a calendar to see the date, the next season and the days until it arrives; hold it to keep the date on screen | true |
 | `CT-078` | Surfaces change how fast you walk: smooth, hard ground speeds you up; soft, dusty or sticky ground slows you down | Hard, smooth ground is faster to walk on, soft, dusty or sticky ground slower; carpet and thin snow count as the block below | true |
 
 Dropped:
@@ -300,7 +301,7 @@ Dropped:
 | `CT-080` | A sticky piston only slows you when its sticky face points up | niche detail | true |
 | `CT-081` | Carpets and thin snow walk like the block beneath them | merged into CT-078 | true |
 
-### 2.5 Creative Brewing (5 kept, 6 edited, 2 new, 6 dropped)
+### 2.5 Creative Brewing (5 kept, 5 edited, 2 new, 7 dropped)
 
 Kept:
 
@@ -324,12 +325,12 @@ Edited:
 | `CT-062` | Fill a grapevine pot with one kind of grape and jump on it to press the juice; heavy armor stomps harder | Fill a grapevine pot with one kind of grape and jump on it to press juice; four good stomps do it | corrected |
 | `CT-064` | A fermentation barrel takes one kind of juice at a time; sneak-click empty-handed to pour it out | A cask takes one kind of juice at a time; [Sneak] and right-click it empty-handed to pour the juice out | corrected |
 | `CT-065` | Plant grapes on a two-high grapevine stem; jungle grapes need a lattice. Shears give the seed back | Plant grape seeds on a grapevine stem and jungle grape seeds on a lattice; shears give the seed back, breaking the plant loses it | corrected |
-| `CT-128` | Stand near a Vinery banner to keep getting its effect | Stand within 8 blocks of a Vinery banner for four extra hearts | true |
 
 Dropped:
 
 | Id | Draft | Reason | Draft was |
 |---|---|---|---|
+| `CT-128` | Stand near a Vinery banner to keep getting its effect | dropped by the owner, 2026-12-29 | true |
 | `CT-057` | Hot and cold blocks change both a keg's temperature and how fast wine ages | merged into CT-056 | true |
 | `CT-058` | Pipes can't drain a keg while it ferments | merged into CT-056 | true |
 | `CT-124` | Kegs only ferment at the right temperature; look at a keg to see what the brew needs | merged into CT-056 | true |
@@ -341,7 +342,7 @@ Dropped:
 
 Kept:
 
-- `CT-083`: Program a precision sawblade with a blueprint to cut a shape in the sawmill
+- `CT-083`: Program a precision sawblade in an engineer's workbench with a blueprint to cut a specific shape in the sawmill
 - `CT-086`: Mechanical crafters need gold, not brass
 
 New:
@@ -376,7 +377,7 @@ Kept:
 
 New:
 
-- `CT-263`: Fall into the void and you drop back out of the sky; land in water, because the ground takes 15 hearts
+- `CT-263`: Fall into the void and you drop back out of the sky; try to land in water, because the ground takes 15 hearts
 
 Edited:
 
@@ -402,7 +403,7 @@ Edited:
 
 | Id | Draft | New text | Draft was |
 |---|---|---|---|
-| `CT-087` | Labels don't block the surface they are placed on from being interaced with; use them on chests with ease | Labels don't block the container they sit on; right-click an item with a written sticky note to label it, an eraser removes it | true |
+| `CT-087` | Labels don't block the surface they are placed on from being interacted with; use them on chests with ease | Labels don't block the container they sit on; right-click an item with a written sticky note to label it, an eraser removes it | true |
 | `CT-090` | Sneak right-click a placed label with an item to show it; glow ink makes the label glow | [Sneak] and right-click a placed label with an item to show it; glow ink makes the label glow | true |
 
 Dropped:

@@ -211,7 +211,7 @@ public final class LoadingTipsTest {
 	private static final Pattern ID = Pattern.compile("[a-z0-9_]+:[a-z0-9_]+");
 	private static final Pattern KEY = Pattern.compile("\\{key:([^{}\\s]+)}");
 	/** Key mappings the tips name; add one here after checking its name in the mod's code or lang file. */
-	private static final Set<String> KEYS = Set.of("key.sneak", "key.attack", "supplementaries.keybind.quiver", "key.creativecompat.share");
+	private static final Set<String> KEYS = Set.of("key.sneak", "key.attack", "key.sprint", "key.jump", "supplementaries.keybind.quiver", "key.creativecompat.share");
 	private static final Set<String> DIMENSIONS = Set.of("minecraft:the_nether", "minecraft:the_end");
 	/** Longest text, key names counted as 10 letters. */
 	private static final int MAX_LENGTH = 135;

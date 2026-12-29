@@ -1,0 +1,121 @@
+{
+  "tips": [
+    {
+      "id": "creativeequipment:full_armor_sets_give_bonuses_diamond_gives",
+      "text": "Full armor sets give bonuses: diamond gives Speed, gold gives Luck, netherite gives Fire Immunity"
+    },
+    {
+      "id": "creativeequipment:full_iron_copper_gold_or_rose_gold_armor",
+      "text": "Full iron, copper, gold or rose gold armor makes shocks hurt more, wooden armor makes fire hurt more; full Faraday armor blocks shocks"
+    },
+    {
+      "id": "creativeequipment:a_full_set_of_felsic_armor_gives_longer",
+      "text": "A full set of felsic armor gives longer reach, higher jumps and resistance to magic damage"
+    },
+    {
+      "id": "creativeequipment:full_dragon_armor_stacks_resistances",
+      "text": "Full dragon armor stacks resistances, removes fall damage and extends your reach",
+      "dimension": "minecraft:the_end"
+    },
+    {
+      "id": "creativeequipment:dragon_horse_armor_gives_your_horse",
+      "text": "Dragon horse armor gives your horse Regeneration, extra health and Resistance",
+      "dimension": "minecraft:the_end"
+    },
+    {
+      "id": "creativeequipment:felsic_gear_can_be_bound_to_dragon_scale",
+      "text": "Felsic gear can be bound to dragon scale to upgrade it into dragon gear",
+      "dimension": "minecraft:the_end"
+    },
+    {
+      "id": "creativeequipment:each_dragon_tool_has_its_own_effect_the",
+      "text": "Each dragon tool has its own effect: the sword drains life from kills and the axe makes targets float",
+      "dimension": "minecraft:the_end"
+    },
+    {
+      "id": "creativeequipment:a_hit_from_a_dragon_shovel_leaves_the",
+      "text": "A hit from a dragon shovel leaves the target disoriented and confused",
+      "dimension": "minecraft:the_end"
+    },
+    {
+      "id": "creativeequipment:holding_a_dragon_bow_turns_you_invisible",
+      "text": "Holding a dragon bow turns you invisible; its arrows slow targets and make them glow",
+      "dimension": "minecraft:the_end"
+    },
+    {
+      "id": "creativeequipment:a_dragon_hoe_can_refund_the_bone_meal_held",
+      "text": "A dragon hoe can refund the bone meal held in your off hand",
+      "config": "creativeequipment-common:bonemeal_charm.enabled",
+      "dimension": "minecraft:the_end"
+    },
+    {
+      "id": "creativeequipment:a_full_set_of_echo_armor_gives_night",
+      "text": "A full set of echo armor gives Night Vision and keeps phantoms away"
+    },
+    {
+      "id": "creativeequipment:echo_tools_defend_too_a_hit_gives_the",
+      "text": "Echo tools defend too: a hit gives the target Weakness II and Darkness for 5 seconds"
+    },
+    {
+      "id": "creativeequipment:better_shields_copper_to_dragon_block_more",
+      "text": "Better shields, copper to dragon, block more of each hit; echo, felsic and dragon ones also buff you; hold [Shift] for stats",
+      "config": "creativeequipment-common:shields.enabled"
+    },
+    {
+      "id": "creativeequipment:wear_a_stepstool_stand_still_and_hold",
+      "text": "Wear a stepstool, stand still and hold [{key:key.sprint} + {key:key.jump}] to step up onto it",
+      "config": "creativeequipment-common:stepstool.enabled"
+    },
+    {
+      "id": "creativeequipment:use_an_air_brake_to_slow_down_while",
+      "text": "Use an air brake to slow down while gliding; go too slow and you stall",
+      "config": "creativeequipment-common:air_brake.enabled"
+    },
+    {
+      "id": "creativeequipment:craft_an_elytra_with_a_dragon_scale_to_get",
+      "text": "Craft an elytra with a dragon scale to get a second elytra. The Ender Dragon drops the scales",
+      "dimension": "minecraft:the_end"
+    },
+    {
+      "id": "creativeequipment:torch_arrows_light_dark_spots_from_afar",
+      "text": "Torch arrows light dark spots from afar; rope arrows hang a climbable rope where they land"
+    },
+    {
+      "id": "creativeequipment:seeker_arrows_home_in_drill_arrows_break_a",
+      "text": "Seeker arrows home in, drill arrows break a block, and teleportation arrows take you where they land"
+    },
+    {
+      "id": "creativeequipment:wandering_traders_sometimes_sell_arrows",
+      "text": "Wandering traders sometimes sell arrows you can't craft, like ethereal and cupid arrows"
+    },
+    {
+      "id": "creativeequipment:rename_a_message_arrow_and_fire_it_your",
+      "text": "Rename a message arrow and fire it: your message shows wherever it lands"
+    },
+    {
+      "id": "creativeequipment:a_dragon_anvil_never_breaks_from_use",
+      "text": "A dragon anvil never breaks from use",
+      "dimension": "minecraft:the_end"
+    },
+    {
+      "id": "creativeequipment:craft_an_elytra_with_dyes_or_a_banner_to",
+      "text": "Craft an elytra with dyes or a banner to style it; the wings can be split and styled one at a time"
+    },
+    {
+      "id": "creativeequipment:copper_gear_you_wear_or_carry_can_poison",
+      "text": "Copper gear you wear or carry can poison you once it is fully oxidized; wax it with honeycomb to stop that",
+      "config": "creativeequipment-common:copper_poisoning.enabled"
+    },
+    {
+      "id": "creativeequipment:use_a_glass_bottle_underwater_for_a_breath",
+      "text": "Use a glass bottle underwater for a breath of air",
+      "config": "creativeequipment-common:bottled_air.enabled"
+    },
+    {
+      "id": "creativeequipment:dragon_gear_slowly_repairs_itself",
+      "text": "Dragon gear slowly repairs itself",
+      "config": "creativeequipment-common:dragon_gear.autorepair.enabled",
+      "dimension": "minecraft:the_end"
+    }
+  ]
+}

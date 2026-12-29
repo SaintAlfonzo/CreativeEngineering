@@ -81,7 +81,7 @@ ItemEvents.tooltip(e => {
 		[i.hookshot_arrow, ['Attaches a lead to target on hit', col.uncm]],
 		[i.ink_arrow, ['Creates a blinding ink cloud on impact', col.uncm]],
 		[i.luminous_arrow, ['Glows when fired', col.norm]],
-		[i.message_arrow, ['Rename and fire to send a message', col.norm]],
+		[i.message_arrow, ['Rename and fire to send a message', col.norm], ['Message for you, sir', col.uncm]],
 		[i.paint_arrow, ['Recolor block or entity, can be dyed', col.norm]],
 		[i.party_arrow, ['Explodes, but in a fun way', col.uncm]],
 		[i.prismarine_arrow, ['Weak in air, strong in water', col.uncm]],

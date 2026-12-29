@@ -1,0 +1,26 @@
+{
+  "tips": [
+    {
+      "id": "creativemagic:a_botania_trinket_case_holds_any_item_like",
+      "text": "A Botania trinket case holds any item like a small chest, and lets you swap your worn trinkets quickly",
+      "config": "creativemagic-common:botania.trinketCaseAnyItem"
+    },
+    {
+      "id": "creativemagic:throw_a_vine_ball_at_a_wall_to_cover_it_in",
+      "text": "Throw a vine ball at a wall to cover it in climbable vines"
+    },
+    {
+      "id": "creativemagic:combine_enchanted_gear_with_a_color_rune",
+      "text": "Combine enchanted gear with a color rune to change the color of its glint"
+    },
+    {
+      "id": "creativemagic:minecarts_launched_off_a_spectral_rail",
+      "text": "Minecarts launched off a spectral rail float a short way and pass through walls, until they hit dreamwood or a rail"
+    },
+    {
+      "id": "creativemagic:only_dark_fire_lights_a_nether_portal_make",
+      "text": "Only Dark Fire lights a Nether portal: make a flint and terrasteel; any other fire ruins the obsidian frame",
+      "dimension": "minecraft:the_nether"
+    }
+  ]
+}

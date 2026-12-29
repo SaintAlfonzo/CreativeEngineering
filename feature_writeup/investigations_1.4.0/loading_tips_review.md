@@ -4,8 +4,7 @@
 **Type:** review notes for `ui/loadingtips #3`, on the list in [loading_tips.md](loading_tips.md). Nothing is written to a
 tip file from here.
 
-**Review state:** sections 2.1 (Creative Compat) and 2.2 (Creative Delight) are reviewed. **Section 2.3 (Creative
-Equipment) is next; 2.3 to 2.15 are unreviewed.**
+**Review state:** all of section 2 (2.1 to 2.15) is reviewed (2.1 and 2.2 on 2026-12-27, 2.3 to 2.15 on 2026-12-29, below).
 
 ## Owner's words, 2.1 and 2.2
 
@@ -169,3 +168,50 @@ Tooltips still wrong in the current source:
 Tooltip to add: "Up to four fruits per stem" on melon, pumpkin and cantaloupe seeds (CT-237).
 
 **Next review:** section 2.3 (Creative Equipment). Sections 2.3 to 2.15 are unreviewed.
+
+## Owner review of 2.3 to 2.15 (2026-12-29)
+
+> tooltip notes: expand 2 to cover all metal armors that are conductive, ensure at least silver is also conductive w/ set
+> bonus. include 164, include and reword 139 (not whoever it hits, wherever it lands). add a joke tooltip to the message
+> arrow 'Message for you, sir'. include 80, include 127, add tooltip on brass hand recipe change like 86, include 93 with
+> crishing language, include 147 as quark behavior and not in contraptions, include 155 and verify the tip, include 156 and
+> add language about being a volitile reagent, verify and include 178, include 71, 73, clarify 142, gate 265 behind nether
+> visit, include 143, 169, 205, 176, 173,
+
+Then: "all of section 2 reviewed". Tips of 2.3 to 2.15 not named here stand as [loading_tips.md](loading_tips.md) lists
+them, with the owner's own edits in that file (CT-001, 083, 128 dropped, 211, 215, 216, 218, 256, 263), already copied to
+`final_text` in [loading_tips.csv](loading_tips.csv). The three unverified new tips (CT-233, 261, 268) stay out unless the
+build confirms them.
+
+On silver and armor sets (AskUserQuestion, 2026-12-29): "ie shoudl have silver. also add rose gold", then, told that no
+installed jar has silver armor: "ah thats right, mark a note for the cave update to ensure silver is conductive". On other
+metal sets: "mark a note that rubber and ertstazt leather can be used as insulation to provide electrical resistance,
+integrate these and their temp effects in 1.4.1+". No further set was picked, so chainmail, netherite, IE steel, Botania
+and PneumaticCraft armor stay as they are.
+
+The message arrow also gets a second item tooltip line: "Message for you, sir" (tooltip, not a loading tip).
+
+"Check" `unverified` means the scratch tip check of B97 has to confirm it.
+
+| Id | New text | Check | Evidence | Note |
+|---|---|---|---|---|
+| `CT-002` | Full iron, copper, gold or rose gold armor makes shocks hurt more, wooden armor makes fire hurt more; full Faraday armor blocks shocks | true | gear_effects.js:51-70; effect/Shocked.java | all the conductive sets today; silver waits for the cave version |
+| `CT-139` | Rename a message arrow and fire it: your message shows wherever it lands | true | nock_enough_arrows MessageArrow: custom name, always visible | owner: not whoever it hits |
+| `CT-164` | A dragon anvil never breaks from use | true | dragonloot mixin AnvilScreenHandlerMixin, AnvilBlockMixin |  |
+| `CT-080` | A sticky piston only slows you when its sticky face points up | true | StickyFacing.java |  |
+| `CT-127` | Chorus wine takes you somewhere unexpected | true | config/vinery-common.toml chorus_wine = vinery:teleport |  |
+| `CT-281` | Brass hands take gold plates, not brass: make one with andesite alloy at the engineer's workbench | true | kubejs/data/creativeengineering/kubejs/engineering/process.js:38-43 | new, like CT-086 |
+| `CT-093` | Netherite shards can't be crafted by hand: put a netherite ingot through Crushing Wheels | true | create_recycle crushing/netherite/scrap_netherite.json | owner: crushing wording |
+| `CT-147` | Quark chains hold blocks together when a piston moves them, no glue needed | unverified | config/quark-common.toml Chains Connect Blocks=true | owner: as Quark behavior, not contraptions |
+| `CT-155` | Power a speaker block with redstone to send your text as chat, a status or title message, or narration | unverified | supplementaries lang gui.supplementaries.speaker_block.* | owner: include and verify |
+| `CT-156` | Cinder flour is a volatile reagent: the right potion turns it into something new, such as redstone or glowstone | true | kubejs/data/creativeengineering/kubejs/engineering/dust.js:26-35 |  |
+| `CT-178` | Copper or lead wire works as solder in the engineer's circuit table | true | item tag immersiveengineering:circuits/solder | owner: verify and include |
+| `CT-071` | Shear a moobloom for its flowers; it grows them back by eating grass | true | config/moremooblooms-common.toml | own tip again; CT-070 keeps its text |
+| `CT-073` | Mooblooms breed on their own flowers, not wheat | true | moobloom food tag | own tip again |
+| `CT-142` | A Botania trinket case holds any item like a small chest, and lets you swap your worn trinkets quickly | true | compat/TrinketCaseRules.java; Botania lexicon baubleBox0 | owner: clarify |
+| `CT-265` | Only Dark Fire lights a Nether portal: make a flint and terrasteel; any other fire ruins the obsidian frame | true | PortalFailureHandler.java | gate: nether (shows after the first visit) |
+| `CT-143` | Throw a vine ball at a wall to cover it in climbable vines | unverified | tooltip only |  |
+| `CT-169` | Combine enchanted gear with a color rune to change the color of its glint | unverified | config/quark-common.toml Color Runes=true |  |
+| `CT-205` | Minecarts launched off a spectral rail float a short way and pass through walls, until they hit dreamwood or a rail | true | Botania lexicon ghostRail0 | ghost rail is named Spectral Rail |
+| `CT-176` | Photograph frames come in three sizes, go on floors and ceilings, and glow with a glow ink sac | unverified | not checked |  |
+| `CT-173` | Right-click a camera with a lens, film or filter to swap it in | unverified | lang only |  |

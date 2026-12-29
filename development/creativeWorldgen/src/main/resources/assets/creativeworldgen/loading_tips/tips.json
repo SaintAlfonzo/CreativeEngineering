@@ -1,0 +1,25 @@
+{
+  "tips": [
+    {
+      "id": "creativeworldgen:wrappist_geodes_grow_in_the_outer_end_the",
+      "text": "Wrappist geodes grow in the outer End; the shard brews into a potion of Long Reach",
+      "dimension": "minecraft:the_end"
+    },
+    {
+      "id": "creativeworldgen:feed_a_cow_the_right_flower_for_a_small",
+      "text": "Feed a cow the right flower for a small chance of a moobloom; shear it for flowers, or bare to get the cow back"
+    },
+    {
+      "id": "creativeworldgen:shear_a_moobloom_for_its_flowers_it_grows",
+      "text": "Shear a moobloom for its flowers; it grows them back by eating grass"
+    },
+    {
+      "id": "creativeworldgen:mooblooms_breed_on_their_own_flowers_not",
+      "text": "Mooblooms breed on their own flowers, not wheat"
+    },
+    {
+      "id": "creativeworldgen:fall_into_the_void_and_you_drop_back_out",
+      "text": "Fall into the void and you drop back out of the sky; try to land in water, because the ground takes 15 hearts"
+    }
+  ]
+}

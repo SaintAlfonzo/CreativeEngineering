@@ -1,0 +1,131 @@
+{
+  "tips": [
+    {
+      "id": "creativeatmosphere:a_seeds_tooltip_names_its_fertile_season",
+      "text": "A seed's tooltip names its fertile season; crops grow faster in season and slower out of it, and bone meal always works",
+      "config": "creativeatmosphere-common:crop_seasons.enabled"
+    },
+    {
+      "id": "creativeatmosphere:glass_within_16_blocks_above_a_crop_stops",
+      "text": "Glass within 16 blocks above a crop stops its out-of-season slowdown, but also its in-season boost; cover every crop",
+      "config": [
+        "creativeatmosphere-common:crop_seasons.enabled",
+        "creativeatmosphere-common:crop_seasons.greenhouse"
+      ]
+    },
+    {
+      "id": "creativeatmosphere:grapes_follow_climate_not_seasons_each",
+      "text": "Grapes follow climate, not seasons: each variety grows best in its own kind of biome",
+      "config": "creativeatmosphere-common:crop_seasons.enabled"
+    },
+    {
+      "id": "creativeatmosphere:cave_crops_grow_best_below_y_0_and_slowly",
+      "text": "Cave crops grow best below y 0 and slowly above y 64; Nether and End crops grow best in their own dimension and slowly elsewhere",
+      "config": "creativeatmosphere-common:crop_seasons.enabled"
+    },
+    {
+      "id": "creativeatmosphere:hover_over_a_calendar_to_see_the_date_the",
+      "text": "Hover over a calendar to see the date, the next season and the days until it arrives; hold it to keep the date on screen"
+    },
+    {
+      "id": "creativeatmosphere:hard_smooth_ground_is_faster_to_walk_on",
+      "text": "Hard, smooth ground is faster to walk on, soft, dusty or sticky ground slower; carpet and thin snow count as the block below"
+    },
+    {
+      "id": "creativeatmosphere:framed_and_copycat_blocks_walk_like_the",
+      "text": "Framed and copycat blocks walk like the block inside them",
+      "config": "creativeatmosphere-common:surface.camouflage.copyCamo"
+    },
+    {
+      "id": "creativeatmosphere:a_sticky_piston_only_slows_you_when_its",
+      "text": "A sticky piston only slows you when its sticky face points up"
+    },
+    {
+      "id": "creativeatmosphere:biome_season_weather_height_water_and",
+      "text": "Biome, season, weather, height, water and nearby heat affect your body temperature; too hot or too cold slows and then hurts you",
+      "config": "creativeatmosphere-common:temperature.enabled"
+    },
+    {
+      "id": "creativeatmosphere:you_cant_sleep_while_hot_burning_cold_or",
+      "text": "You can't sleep while hot, burning, cold or freezing; warm up or cool down first",
+      "config": [
+        "creativeatmosphere-common:temperature.enabled",
+        "creativeatmosphere-common:temperature.effects.enabled"
+      ]
+    },
+    {
+      "id": "creativeatmosphere:sew_insulation_into_armor_at_a_sewing",
+      "text": "Sew insulation into armor at a sewing table: 2 pieces, 4 for a chestplate; put the armor back in to take it out again",
+      "config": "creativeatmosphere-common:temperature.enabled"
+    },
+    {
+      "id": "creativeatmosphere:a_closed_room_keeps_out_weather_and_night",
+      "text": "A closed room keeps out weather and night chill, and a campfire or furnace heats it; leaves and gaps don't close a room, doors do",
+      "config": [
+        "creativeatmosphere-common:temperature.enabled",
+        "creativeatmosphere-common:temperature.sources.enabled"
+      ]
+    },
+    {
+      "id": "creativeatmosphere:soul_fire_soul_torches_and_soul_campfires",
+      "text": "Soul fire, soul torches and soul campfires burn strangely; they cool you down in hot places and warm you in cold ones",
+      "config": [
+        "creativeatmosphere-common:temperature.enabled",
+        "creativeatmosphere-common:temperature.sources.enabled"
+      ]
+    },
+    {
+      "id": "creativeatmosphere:a_filled_waterskin_gives_4_drinks_hardens",
+      "text": "A filled waterskin gives 4 drinks, hardens lava you use it on, and can be poured on yourself to change body temperature",
+      "config": "creativeatmosphere-common:temperature.enabled"
+    },
+    {
+      "id": "creativeatmosphere:hot_food_warms_you_and_cold_food_cools_you",
+      "text": "Hot food warms you and cold food cools you for 3 minutes; spicy food burns you a little but shields you from fire and lava",
+      "config": "creativeatmosphere-common:temperature.enabled"
+    },
+    {
+      "id": "creativeatmosphere:water_and_rain_leave_you_wet_and_being_wet",
+      "text": "Water and rain leave you wet, and getting wet holds on to the water's temperature; fire, magma or a dry sponge dries you at once",
+      "config": [
+        "creativeatmosphere-common:temperature.enabled",
+        "creativeatmosphere-common:temperature.wetness.enabled"
+      ]
+    },
+    {
+      "id": "creativeatmosphere:right_click_a_wall_with_a_thermometer_to",
+      "text": "Right-click a wall with a thermometer to hang it; look at it to read the temperature there",
+      "config": "creativeatmosphere-common:temperature.enabled"
+    },
+    {
+      "id": "creativeatmosphere:a_day_lasts_45_minutes_and_a_night_15_a",
+      "text": "A day lasts 45 minutes and a night 15; a season has three parts of 8 days each",
+      "config": "creativeatmosphere-common:time.enabled"
+    },
+    {
+      "id": "creativeatmosphere:storms_pile_snow_up_deep_you_sink_in_and",
+      "text": "Storms pile snow up deep; you sink in and slow down, so dig a way through with a shovel",
+      "config": "creativeatmosphere-common:snow.ownSnowfall"
+    },
+    {
+      "id": "creativeatmosphere:salt_and_salt_melt_also_melt_packed_ice",
+      "text": "Salt and salt melt also melt packed ice; blue ice melts only while it touches lava",
+      "config": "creativeatmosphere-common:melting.enabled"
+    },
+    {
+      "id": "creativeatmosphere:the_end_has_half_gravity_you_jump_higher",
+      "text": "The End has half gravity: you jump higher and fall damage starts at twice the height, but not while gliding",
+      "dimension": "minecraft:the_end"
+    },
+    {
+      "id": "creativeatmosphere:dropped_wood_burns_after_1_second_in_fire",
+      "text": "Dropped wood burns after 1 second in fire, drinks after 3 and glass after 5; enchanted items survive fire and lava",
+      "config": "creativeatmosphere-common:item_physics.timedBurn"
+    },
+    {
+      "id": "creativeatmosphere:drop_a_worn_tool_in_fire_to_get_some_of",
+      "text": "Drop a worn tool in fire to get some of its material back; diamond tools need lava, wooden ones leave ash",
+      "config": "creativeatmosphere-common:item_physics.toolSalvage"
+    }
+  ]
+}

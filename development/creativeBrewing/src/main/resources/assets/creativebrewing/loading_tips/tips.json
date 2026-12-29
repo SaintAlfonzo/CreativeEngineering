@@ -1,0 +1,52 @@
+{
+  "tips": [
+    {
+      "id": "creativebrewing:hot_or_cold_blocks_warm_or_cool_a_keg_it",
+      "text": "Hot or cold blocks warm or cool a keg; it ferments only at its recipe's temperature, and pipes drain it only once done"
+    },
+    {
+      "id": "creativebrewing:an_intoxicating_drink_makes_you_tipsy_or",
+      "text": "An Intoxicating Drink makes you tipsy or nauseous, and food gives no saturation while it lasts"
+    },
+    {
+      "id": "creativebrewing:wine_ages_faster_in_dark_cold_storage_and",
+      "text": "Wine ages faster in dark, cold storage and slower in warm spots"
+    },
+    {
+      "id": "creativebrewing:wine_bottles_come_in_three_sizes_and_each",
+      "text": "Wine bottles come in three sizes, and each size fits only certain racks"
+    },
+    {
+      "id": "creativebrewing:mash_apples_in_the_apple_press_then_add_a",
+      "text": "Mash apples in the apple press, then add a wine bottle to make apple juice"
+    },
+    {
+      "id": "creativebrewing:a_cask_takes_one_kind_of_juice_at_a_time",
+      "text": "A cask takes one kind of juice at a time; [{key:key.sneak}] + right-click it empty-handed to pour the juice out"
+    },
+    {
+      "id": "creativebrewing:plant_grape_seeds_on_a_grapevine_stem_and",
+      "text": "Plant grape seeds on a grapevine stem and jungle grape seeds on a lattice; shears give the seed back, breaking the plant loses it"
+    },
+    {
+      "id": "creativebrewing:potions_also_come_by_the_bucket_as_plain",
+      "text": "Potions also come by the bucket, as plain, splash and lingering"
+    },
+    {
+      "id": "creativebrewing:dread_nog_raises_your_bad_omen_level_so",
+      "text": "Dread nog raises your Bad Omen level, so expect a bigger raid"
+    },
+    {
+      "id": "creativebrewing:chorus_wine_takes_you_somewhere_unexpected",
+      "text": "Chorus wine takes you somewhere unexpected"
+    },
+    {
+      "id": "creativebrewing:plant_hops_on_the_side_of_a_log_or_on_a",
+      "text": "Plant hops on the side of a log or on a lattice, not on farmland; pick ripe vines with a right-click"
+    },
+    {
+      "id": "creativebrewing:brew_mint_leaves_into_a_mundane_potion_for",
+      "text": "Brew mint leaves into a mundane potion for Frost Immunity: no freezing and a body that stays warm enough"
+    }
+  ]
+}

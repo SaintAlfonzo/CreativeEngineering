@@ -1,0 +1,60 @@
+{
+  "tips": [
+    {
+      "id": "creativeengineering:program_a_precision_sawblade_in_an",
+      "text": "Program a precision sawblade in an engineer's workbench with a blueprint to cut a specific shape in the sawmill"
+    },
+    {
+      "id": "creativeengineering:soak_sawdust_in_creosote_oil_with_a_spout",
+      "text": "Soak sawdust in creosote oil with a spout or bottling machine, then craft it with plain sawdust into wood pellets"
+    },
+    {
+      "id": "creativeengineering:tough_fabric_works_in_place_of_wool_in",
+      "text": "Tough fabric works in place of wool in Create's filters and nozzle, in sleeping bags and in many cushions and curtains"
+    },
+    {
+      "id": "creativeengineering:mechanical_crafters_need_gold_not_brass",
+      "text": "Mechanical crafters need gold, not brass"
+    },
+    {
+      "id": "creativeengineering:netherite_shards_cant_be_crafted_by_hand",
+      "text": "Netherite shards can't be crafted by hand: put a netherite ingot through Crushing Wheels",
+      "dimension": "minecraft:the_nether"
+    },
+    {
+      "id": "creativeengineering:quark_chains_hold_blocks_together_when_a",
+      "text": "Quark chains hold blocks together when a piston moves them, no glue needed"
+    },
+    {
+      "id": "creativeengineering:power_a_speaker_block_with_redstone_to",
+      "text": "Power a speaker block with redstone to send your text as chat, a status or title message, or narration"
+    },
+    {
+      "id": "creativeengineering:cinder_flour_is_a_volatile_reagent_the",
+      "text": "Cinder flour is a volatile reagent: the right potion turns it into something new, such as redstone or glowstone",
+      "dimension": "minecraft:the_nether"
+    },
+    {
+      "id": "creativeengineering:copper_or_lead_wire_works_as_solder_in_the",
+      "text": "Copper or lead wire works as solder in the engineer's circuit table"
+    },
+    {
+      "id": "creativeengineering:caught_by_a_live_wire_jump_or_crouch_to",
+      "text": "Caught by a live wire? Jump or crouch to break free at low and medium voltage; Faraday boots and leggings prevent it"
+    },
+    {
+      "id": "creativeengineering:a_copper_coating_spray_waxes_copper_and_an",
+      "text": "A copper coating spray waxes copper and an oxidizer spray ages it; hold one in your off hand to treat blocks as you place them",
+      "config": "creativeoxidation-common:oxidation.enabled"
+    },
+    {
+      "id": "creativeengineering:weathered_and_oxidized_copper_cauldrons",
+      "text": "Weathered and oxidized copper cauldrons leak water and hold less; wax one to stop it",
+      "config": "creativeoxidation-common:oxidation.enabled"
+    },
+    {
+      "id": "creativeengineering:brass_hands_take_gold_plates_not_brass",
+      "text": "Brass hands take gold plates, not brass: make one with andesite alloy at the engineer's workbench"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "tips": [
+    {
+      "id": "creativeflesh:dont_let_villagers_stand_on_flesh_in_the",
+      "text": "Don't let villagers stand on flesh in the Visceral Heap: after 10 seconds they turn into flesh mobs",
+      "config": "creativeflesh-common:conversion.standingConversion"
+    },
+    {
+      "id": "creativeflesh:flesh_mobs_take_triple_damage_from_fire",
+      "text": "Flesh mobs take triple damage from fire, and Smite works on them"
+    }
+  ]
+}

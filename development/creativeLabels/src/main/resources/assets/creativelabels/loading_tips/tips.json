@@ -1,0 +1,16 @@
+{
+  "tips": [
+    {
+      "id": "creativelabels:labels_dont_block_the_container_they_sit",
+      "text": "Labels don't block the container they sit on; right-click an item with a written sticky note to label it, an eraser removes it"
+    },
+    {
+      "id": "creativelabels:sneak_and_right_click_a_placed_label_with",
+      "text": "[{key:key.sneak}] + right-click a placed label with an item to show it; glow ink makes the label glow"
+    },
+    {
+      "id": "creativelabels:sticky_notes_keep_their_text_when_you_pick",
+      "text": "Sticky notes keep their text when you pick them up, and a placed one remembers who put it up and when"
+    }
+  ]
+}
