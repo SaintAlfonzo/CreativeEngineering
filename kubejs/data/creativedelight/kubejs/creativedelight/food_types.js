@@ -147,6 +147,7 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "canned_cauliflower_bread",
    "canned_cauliflower_soup",
    "canned_cave_soup",
+   "canned_caviar",
    "canned_ce_beetroot_soup",
    "canned_ce_golden_carrot",
    "canned_cesar_salad",
@@ -363,6 +364,7 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "canned_salmonberry_pie_filling",
    "canned_scarlet_cheese",
    "canned_shepherds_pie",
+   "canned_shrimp",
    "canned_shulker",
    "canned_sinigang",
    "canned_sopa_de_macaco",
@@ -398,9 +400,7 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "canned_vegetable_soup",
    "canned_warped_cheese",
    "canned_white_strawberry",
-   "canned_zucchini",
-   "canned_caviar",
-   "canned_shrimp"
+   "canned_zucchini"
   ]
  },
  "canned": {
