@@ -277,7 +277,7 @@ picture is open is OWNER, listed in [user_checks.md](user_checks.md) with its sh
 Also seen: the Food Dictionary lists removed foods as not eaten (`food-tuning #91`); JEI leaves the effect list's place empty when the
 diet bar hides the list, which costs no entries.
 
-## 5. World generation (2026-12-29 02:12 on)
+## 5. World generation (2026-12-29 02:12 to 05:20; every row right, no open failure)
 
 Fresh worlds, seed 8675309, one server after another: `f2` (stopped, no verdict), `b2` (`b_crops`), `b1` (`b_world`), `f3` (`f_world` corrected).
 
@@ -291,7 +291,28 @@ Fresh worlds, seed 8675309, one server after another: `f2` (stopped, no verdict)
   - The Huge Inky Cap found no room in the dark forest (0 of 42 tries; Huge Morel 17, mushroom fields 7): a question for the owner.
 - **F3**: ST-341, WG-42 and CR-128 PASS.
   - CR-124: every crop line right but turnips on cliffs, 0. BF-FIX (product): `wild/turnips.json` had a floor feature that stone never
-    accepts; it now lays coarse dirt on dirt and gravel on stone, as the beetroots do. CR-130 repeats it on a fresh world (`f4`).
+    accepts; it now lays coarse dirt on dirt and gravel on stone, as the beetroots do. CR-130 first ran on the old jar (`f4`,
+    BATCH-FAULT: the wild crop features ship inside Creative Delight); with the rebuilt jar it passes: 17 turnips, 13 of them
+    beside gravel (`f5`).
   - CR-129: Cherry 26867 leaves, Mint 2 plants in the forested highlands and 0 in the highlands (1681 chunks each). Both generate; the row's
     "more than 0" was too strict for 27 tries. The Mint rate is a question for the owner.
+- WG-45 (`f3`): the world is right (rice in 4 chunks beside the jungle, none beside the plains); the probe's rate lines failed on a
+  method closed to scripts. BF-FIX `tweaks_probe.js`; the rerun on the same world (`f3b_res`) passes: rice 81, extra
+  cane 44 and usual cane 42 of 1000 tries in chunks of river and jungle, 0 for rice and extra cane elsewhere.
+- **B1**: ST-338, MB-106, MND-61, ST-339, ST-342, ST-343, WG-43, VH-38 and WG-44 PASS. WG-43: 4 natural sky islands on 40000 chunks (3.9 expected, 17.7
+  before), all over deep ocean, bottoms at y 165 to 222. ST-343: seven kinds of ore in the refinery piles, by depth. ST-339 is the locate check of the new structure rates, the same 257 x 257 chunks as before 1.4.0:
+
+  | Structure | Before | Now | Expected | Bounds |
+  |---|---|---|---|---|
+  | Old refinery, half as common | 77 | 29 | 38 | 24 to 55 |
+  | Shipwreck, 40 % | 19 | 7 | 8 | 2 to 14 |
+  | Beached shipwreck, 40 % | 20 | 12 | 8 | 2 to 15 |
+  | Driftwood flotilla, 1.8 times | 9 | 17 | 16 | 8 to 27 |
+  | Jungle temples, all three | 23 | 6 | 4 | 0 to 12 |
+  | Sieges, half as common | 9 | 4 | 4 | 0 to 10 |
+  | Meteorite, about 1 per 600 x 600 chunks | 2 | 0 | 0 | 0 to 1 |
+  | Floating island, a third | 1 | 1 | 0 | 0 to 2 |
+
+- WG-44, first numbers for driftwood, chunks that hold any per 1000: one-biome worlds ocean 4.6, beach 0, swamp 5.5, river 1.1 (3 of 2706,
+  two servers). The natural world of `b1` (40912 chunks): oceans 4 to 11 with the flotillas, beach 3.3, river 0 of 1111.
 - `crop_check.py` prints LOW for a crop with none found where 10 or more tries were made.

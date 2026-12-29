@@ -2095,6 +2095,7 @@ Questions first:
 - **Diet bar lock key** (owner) Shift+T in the creative menu also opens its Search tab, because T is vanilla's chat key there; the pack turns that menu off -> keep, or another key
 - **Huge Inky Cap in the dark forest** (owner) never finds room under the trees: 0 of 42 tries in 1681 chunks, where the Huge Morel has 17 (mushroom fields: 7 and 11) -> keep it to mushroom fields in practice, or let it grow in less space
 - **Mint ponds in the grassy mountains** (owner) are close to absent: 0 mint in 1681 chunks of highlands and 2 mint plants in 1681 chunks of forested highlands, at the ruled 1 try in 62 chunks (about 27 tries each). A pond needs flat grass with grass or dirt on all four sides, so most tries on a slope fail -> keep, or raise the tries (1 in 4 before 1.4.0; 1 in 15 would give about four times as many)
+- **Driftwood on rivers and beaches** (owner) is rare at the new rates: 0 of 1111 river chunks and 2 of 608 beach chunks in a natural world, where 4 to 11 of 1000 ocean chunks have some (flotillas included). Most tries miss the bank -> fine, or raise the river and beach tries
 
 Looks:
 
