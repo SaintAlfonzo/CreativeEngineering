@@ -14,6 +14,9 @@ Engineers GUIs, by Schäferd (schaeferd_cz)
   for the small effect boxes is added.
   Copyright (c) Schäferd
 
+The picture of the instance in the launcher uses the wood background of Engineers GUIs
+(assets/minecraft/textures/gui/demo_background.png), cropped and enlarged, with the icon of this modpack on it.
+
 Both are under the MIT License:
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated

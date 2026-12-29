@@ -21,8 +21,8 @@
  "starter": {
   "zip_name": "CreativeEngineering2-starter.zip",
   "instance_name": "Creative Engineering 2",
-  "icon": "development/creativeCommon/src/main/resources/assets/creativecommon/textures/window/icon_256.png",
-  "icon_is_placeholder": true,
+  "icon": "tools/player_pack/card.png",
+  "icon_is_placeholder": false,
   "max_memory_mb": null,
   "jvm_args": null
  }

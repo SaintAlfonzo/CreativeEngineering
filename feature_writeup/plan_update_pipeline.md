@@ -267,8 +267,7 @@ before mods load.
 - **Rehearsal 2026-12-29** (whole pack, test key, not pushed): 2729 files, 34 s, 51 MB on the public site, no donor jar
   among them, 11 browser downloads (the 9 blocked mods, `Golden crit.zip`, `create_style_pretty_fluid_pipes.zip`).
 - **Starter zip:** AutoModpack rc.11, its client presets, name, icon. Placeholders in
-  [settings.json](../tools/player_pack/settings.json): icon (the game's window icon; ATLauncher shows a 300x150 card),
-  memory (`releases #12`), Java arguments.
+  [settings.json](../tools/player_pack/settings.json): memory (`releases #12`), Java arguments.
 
 **Server, once hosted (last step, R38):**
 
@@ -383,11 +382,20 @@ whose proxy may drop login messages.
 | R34 | D22 "a github pages would be a new project that acts as a landing page for the install of the pack correct? if so use this choice" | GitHub Pages: a new repository `SaintAlfonzo.github.io` holds the install landing page and the pack files. The condition holds: a user site is served at the root of its address | 2026-12-29 | prompt 2026-12-29 |
 | R35 | D23 "On at game start (Recommended)" | Client preset `update-selected-modpack-on-launch = true` (replaces R18) | 2026-12-29 | prompt 2026-12-29 |
 | R36 | D24 "Keep it on (Recommended)" | `pack_config/` stays on and AutoModpack only delivers the folder (replaces that part of R31); `releases #13` is no longer needed | 2026-12-29 | prompt 2026-12-29 |
-| R37 | D25 "upgrade instance, ensure player settings are saved on server, then reinstall to test entire pipeline on player machine" | Players on 1.3.0: first update the old instance and join once so the settings store saves their settings, then install fresh from the starter zip. The first player to do so is the full pipeline test. (Agent reading, unconfirmed: the old instance is updated with the `build_deploy.py` payload as before, not with AutoModpack) | 2026-12-29 | prompt 2026-12-29 |
+| R37 | D25 "upgrade instance, ensure player settings are saved on server, then reinstall to test entire pipeline on player machine" | Players on 1.3.0: first update the old instance and join once so the settings store saves their settings, then install fresh from the starter zip. The first player to do so is the full pipeline test. The old instance is updated by hand with the `build_deploy.py` payload (R43) | 2026-12-29 | prompt 2026-12-29 |
 | R38 | D26 "server hosting and invites are the last step. the server invite will point to whatever host when up and running" | No domain is bought for this; the invite is made last, for the address of the host in use. A later address change means new invites | 2026-12-29 | prompt 2026-12-29 |
 | R39 | D27 "encrypted file on this computer, prompt for my password when signing an update" | The signing key is kept encrypted on the owner's machine; the publish script asks for the password each time | 2026-12-29 | prompt 2026-12-29 |
 | R40 | D28 "both intentional" | The edits in our two resource pack copies stay: `Create Tweaks Compats.zip` without `copper_ingot.png` (so the Create 6 ingot shows), `Engineers_GUIs_1.18.2_v.01.0.zip` with a changed `inventory.png` (old effect icons out, a background for the small effect boxes in). How players get them: R41 | 2026-12-29 | chat 2026-12-29 |
 | R41 | "both mit!" | Both edited packs ship as they are from the public site; the publish script adds the MIT text, authors and changes as `licenses/resource_packs.txt` | 2026-12-29 | chat 2026-12-29 |
+| R42 | "testing will occur with a real 1.4.0 signed update, executed after it is determined that all 1.4.0 content is complete" | The trial (`releases #9`) uses the real 1.4.0, signed and published to the site, once all 1.4.0 content is complete; no separate trial pack. The files are public from then on | 2026-12-29 | chat 2026-12-29 |
+| R43 | D29 "Hand-copied update (Recommended)" | Old 1.3.0 instances get 1.4.0 as the `build_deploy.py` payload copied by hand, one last time; AutoModpack is never added to them | 2026-12-29 | prompt 2026-12-29 |
+| R44 | D30 "Same world moves (Recommended)" | The current world moves to the new host, and the saved player settings inside it move along | 2026-12-29 | prompt 2026-12-29 |
+| R45 | D31 "defaults for now, mark a publish pipeline low priority item to finish key assignment" | The pack ships no keybinds for now, so each mod's defaults apply. Finishing the key assignment is `releases #4`, low priority | 2026-12-29 | prompt 2026-12-29 |
+| R46 | D32 "Windows, Linux" | Windows and Linux are supported and tested; macOS is not | 2026-12-29 | prompt 2026-12-29 |
+| R47 | D33 "Measure in the trial (Recommended)" | Memory is measured in the 1.4.0 trial here and on the Windows test machine, and set in the zip before any invite (`releases #12`) | 2026-12-29 | prompt 2026-12-29 |
+| R48 | D35 "Draft after the trial" | The landing page is written from what the trial showed; it goes live only after the cleanup (R30) | 2026-12-29 | prompt 2026-12-29 |
+| R49 | D36 "Keep both" | `Golden crit.zip` and `create_style_pretty_fluid_pipes.zip` stay in the player pack: 11 browser downloads | 2026-12-29 | prompt 2026-12-29 |
+| R50 | D34 "use an engineers gui treated wood background, crop it so its only wood planks, and pute the game icon inthe middle, show me previews"; then "between b and c" | The card is Engineers GUIs wood planks at 4x with the 128 px game icon in the middle ([card.png](../tools/player_pack/card.png)) | 2026-12-29 | prompt and chat 2026-12-29 |
 
 ## Order
 
@@ -401,10 +409,11 @@ whose proxy may drop login messages.
 | 4c | `releases #6` | agent | 2026-12-24 | headless only | player settings store on the server (R12); blocks the first public update that carries `pack_config/` |
 | 5 | `releases #5` | agent / owner | no | not run | CurseForge export: own mods as projects, pack built in the CurseForge App, resource packs in, no shaders (R3) |
 | 6 | `releases #11` | agent | 2026-12-29 | offline 31/31 (`tools/test_publish_pack.sh`), rehearsal without push | the owner runs `init`; a version staged with `build_deploy.py` |
-| 7 | `releases #10` | agent | 2026-12-29 | built, not imported | placeholders: card art, memory (`releases #12`) |
-| 8 | `releases #9` | agent | no | not run | trial on a throwaway server and client; needs steps 6 and 7 and the owner's go |
+| 7 | `releases #10` | agent | 2026-12-29 | built, not imported | placeholder: memory (`releases #12`) |
+| 8 | `releases #9` | agent | no | not run | trial on a throwaway server and client with the real signed 1.4.0; needs all 1.4.0 content complete (R42) |
 | 9 | `releases #9` | owner / one player | no | not run | R37 on a player's machine (Windows and Linux); needs step 8 |
-| 10 | `releases #5` | owner | no | not run | host chosen, server set up, invites sent (R38); link public only after R30 |
+| 10 | `releases #5` | agent / owner | no | not run | landing page drafted from the trial's results, owner review (R48); needs step 9; live only after R30 |
+| 11 | `releases #5` | owner | no | not run | host chosen, the world moved (R44), server set up, invites sent (R38); needs step 10 and the memory value (R47) |
 
 ## Running changes
 
@@ -462,3 +471,6 @@ whose proxy may drop login messages.
 - 2026-12-29: site repository live with a placeholder page; publish script and starter zip built (steps 6, 7); D28 opened (two resource packs whose copies here match no CurseForge file).
 - 2026-12-29: the two resource packs of D28 compared with their CurseForge files: one file differs in each, both on purpose (R40).
 - 2026-12-29: D28 answered (R41); license notice added to the published pack.
+- 2026-12-29: D29 to D36 answered (R43 to R50); the card art is in the starter zip, previews in
+  `renders/starter_card_2026-12-29/`.
+- 2026-12-29: signing key created by the owner; R42 (trial with the real 1.4.0); D29 to D36 opened from a pass over the open points.

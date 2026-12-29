@@ -187,7 +187,9 @@ with tempfile.TemporaryDirectory() as t:
 	ok('starter zip is reproducible', amp.file_hash(out) == first)
 	with zipfile.ZipFile(out) as z:
 		cfg = z.read('instance.cfg').decode()
-		ok('starter zip holds only the five files', len(z.namelist()) == 5)
+		ok('starter zip holds only the six files', sorted(z.namelist()) == sorted((
+			'mmc-pack.json', 'instance.cfg', f'{build_starter_zip.ICON}.png', 'licenses.txt',
+			f'.minecraft/mods/{settings["automodpack"]["file"]}', '.minecraft/automodpack/client.toml')))
 	ok('no launch commands', 'Command' not in cfg)
 	ok('no memory value while it is a placeholder', settings['starter']['max_memory_mb'] is not None or 'Mem' not in cfg)
 print(f'publish_pack: {passed} checks passed')

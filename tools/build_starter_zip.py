@@ -60,6 +60,8 @@ def build(home, out):
 	icon = os.path.join(amp.ROOT, starter['icon'])
 	with open(icon, 'rb') as f:
 		icon_bytes = f.read()
+	with open(os.path.join(amp.HERE, 'resource_pack_notices.txt'), 'rb') as f:   # the card holds Engineers GUIs art
+		notices = f.read()
 	with open(jar, 'rb') as f:
 		jar_bytes = f.read()
 	with tempfile.TemporaryDirectory() as tmp:   # the jar itself reads the presets, so a renamed key is caught here
@@ -73,6 +75,7 @@ def build(home, out):
 		'mmc-pack.json': json.dumps({'components': components, 'formatVersion': 1}, indent=1).encode() + b'\n',
 		'instance.cfg': instance_cfg(starter).encode('latin-1'),
 		f'{ICON}.png': icon_bytes,
+		'licenses.txt': notices,
 		f'.minecraft/mods/{conf["automodpack"]["file"]}': jar_bytes,
 		'.minecraft/automodpack/client.toml': CLIENT_TOML.encode(),
 	}
