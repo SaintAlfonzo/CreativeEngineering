@@ -7,5 +7,4 @@ Answer by id in chat or after `Answer:`; "rec" takes the recommended option. An 
 plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes. Every
 recommendation is an agent proposal.
 
-No open questions (2026-12-27): OB1 to OB3 are rulings B27 to B29, OB4 is B105 and OB5 is B106 in the plan. This file stays
-for reuse by testing and fixes.
+No open questions (2026-12-28): OC1 to OC3 are rulings B153 to B155 in the plan. This file stays for reuse.

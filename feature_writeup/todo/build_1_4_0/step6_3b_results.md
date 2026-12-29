@@ -13,7 +13,7 @@ package folders left out).
 |---|---|---|
 | `misc-gameplay #5` End death, A16 | built | `CP death/EndDeath.java`, `KeepScope.java` |
 | Pets: guard and marking (B100, B114, B116, A17) | built | `CP pets/PetGuard.java`, `GuardRules.java` |
-| Pets: a bed before wandering (B118 pets, `mod-integration #257`) | built; it replaces "wander without a bed" of the task text | `CP pets/PetGuard.java`, `cats/CatModes.java` |
+| Pets: a bed before wandering (B158 pets, `mod-integration #257`) | built; it replaces "wander without a bed" of the task text | `CP pets/PetGuard.java`, `cats/CatModes.java` |
 | Cozy cats in Follow stand still (found) | fixed | `CP mixin/CozyCatDiCommandMixin.java` |
 | CT-231 | written with the new rule | `CP assets/creativecompat/loading_tips/tips.json` |
 | CT-233, CT-261, CT-268 | held: the plan wants them confirmed in game. For CT-233 the code lets every player use the command (level 0) | - |
@@ -22,7 +22,7 @@ package folders left out).
 | `misc-gameplay #16` vines | built, config | `CP block/MossTint.java` |
 | B32 FTB Essentials, FTB Chunks | defaults and the deploy tool's names built | `defaultconfigs/`, `tools/build_deploy.py` |
 | B32 claims on Xaero's map | built: shown, claimed and unclaimed there | `CP claims/FtbClaims.java` |
-| B27, B45, B81 Rare Ice | swap and lists done; **the jar is still in `mods/`** (section 3) | `CP data/creativecompat/swaps/rare_ice.json` |
+| B27, B45, B81 Rare Ice | swap and lists done; jar moved to `disabledmods/` 2026-12-29 (section 3) | `CP data/creativecompat/swaps/rare_ice.json` |
 | Razor wire for Steady and spiders | fixed | `CA mixin/IeRazorWireMixin.java` |
 | Leaf thorns for Steady | fixed | `CA surface/LeafThorns.java` |
 | Sky island height | fixed | `CW worldgen/SkyIslandStructure.java` |
@@ -127,7 +127,7 @@ run before it failed `test_perf_gen`, a timing check, while a second check_all s
 
 ## 6. Defaults taken
 
-- **B118 pets over the task text:** no pet wanders without a bed, cats included. Cozy cats need a linked bed, as Cozy has it.
+- **B158 pets over the task text:** no pet wanders without a bed, cats included. Cozy cats need a linked bed, as Cozy has it.
 - Pets that wander already keep it until the next click. Pets born tame and pets tamed without vanilla's taming call (foxes, rabbits,
   axolotls, frogs) start in their mod's mode.
 - Horses and their kin and chested elephants have no guard mode: every click on them does something else.

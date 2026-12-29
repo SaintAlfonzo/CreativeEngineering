@@ -145,7 +145,15 @@ feature_writeup/texture_sources/source_unknown.csv
 
 - animals killed by other animals for food drop less meat and bones in place of those that dont drop
 
-- steel cauldron holds more
+- steel cauldron holds 
+
+- humanoid enemies break down doors by opening them in normal, require door rienforcement and add door locks to all doors
+- securitycraft
+    - reiforcemnt
+        - hopefully a block state, totally remove otherwise
+        - dont dim, show in wthit and on break attempts
+    - modules
+        - tedious, count cost in original device craft and allow all functions on placements
 
 - water flows through partial blocks like fence and gates, similar to original update aquatic waterlogging snapshot behavior
 
@@ -176,7 +184,8 @@ feature_writeup/texture_sources/source_unknown.csv
         - single growth step at dawn
             - cheese production and aging
             - brewing and alcohol aging
-            - fruit tree growth
+            - fruit tree 
+            - cow milk tank refill
             - crop growth
                 - growth % value is stored with crop and stage reflects to update it after certain milestones
                 - this allows more granular growth behavior
@@ -215,3 +224,22 @@ feature_writeup/texture_sources/source_unknown.csv
     - moss growing on trees
         - can be tied to daily growth
     - mushroooms, mushroom colonies, and moss growing on stumps on grass near other mushrooms/moss/greenery
+
+- disable auto emptying bottles when using for air underwater with heat in offhand
+
+- drop outline tints on special framed blocks, like sticky, target, pressure plates and doors (intake 2026-12-28 -> plan_creative_frames.md)
+
+- death to freezing leaves corps vertically frozen in place
+    - add frost overlay and capture player arm/leg/head positions upon death and set corpse articultiono to be the same
+    - corpse changes to frostbitten when emptied and despawns after timer just like other corpses
+    - integrate with bleedout mod, can be thawed by others in this time
+
+- greenhouse rooms
+    - require at least a partial glass ceiling
+    - allow non rectangle rooms
+    - crops in room without sky access have slight penalty
+
+- no canned bell pepper medleys, stuffed bell peppers
+- kegs and wine aging should be affected by room temp, audit current aging/temp checks and merge into primary room temp check 
+
+- finish tipsy and intoxicated merge

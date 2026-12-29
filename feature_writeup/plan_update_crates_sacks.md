@@ -19,6 +19,7 @@ number and order the owner sets.
 | Row | Plan before | Date |
 |---|---|---|
 | `flowers #7` | plan_food_farming.md | 2026-12-22 |
+| `storage-and-item-loss #18` | none | 2026-12-28 |
 
 ## Order
 

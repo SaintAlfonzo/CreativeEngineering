@@ -31,6 +31,7 @@ Rows: `python3 tools/todo.py find --plan plan_wood_kitchen.md --open`. Open deci
 | R19 | "no vertical treated wood block types, any treated wood plank should count for the treated wood family" | One treated wood family; recipes take `#forge:treated_wood`; the vertical treated spice rack, tool rack and fruit basket are removed (placed ones become treated wood: agent default, unconfirmed) | 2026-12-28 | chat |
 | R20 | "use the treated wood for the basin and tray" | Treated tray and basin are made from treated planks; the basin uses the planks texture (horizontal, R13) | 2026-12-28 | chat |
 | R21 | "all ingredient basins should use plansk instead of stripped log" | Every Ingredients Basin, the 9 vanilla ones included, takes its wood's planks texture; recipes unchanged | 2026-12-28 | chat |
+| R22 | "blossom color should be changed to p3 pale 1" | Blossom is P3 pale 1 (replaces R16 and R18 for Blossom); twisted stays in (R11) and placed vertical treated racks become treated wood (R19), both confirmed | 2026-12-28 | AskUserQuestion |
 
 ## Where things stand (checked 2026-12-28)
 
@@ -82,12 +83,12 @@ only; kept as drawn: the bark (log side), the 1 px bark ring of the log top, lea
 (y >= 11), bookshelf books (x 1..14, y 2..6 and 9..14, HSV value > 0.45).
 
 - **Blossom wood pixel:** HSV hue <= 18 or >= 340 degrees, saturation > 0.3, value between 0.08 and 0.62.
-- **Blossom P3 pale 3**, per pixel color `c`:
+- **Blossom P3 pale 1**, per pixel color `c`:
   1. Planks pairs: `a` in Quark `blossom_planks`, `b` the same pixel after a plain palette swap of those planks onto
      `ancient_planks`; `d` = `mix(a, b, 0.45, lab)` with saturation +0.12; delta = Lab(d) - Lab(a), mean per color `a`.
   2. D3(c) = Lab(c) + the delta interpolated by c's Lab L (clamped at the ends).
   3. P3(c) = D3(c) with hue -24 degrees, then D3(c)'s Lab L put back.
-  4. Result: Lab L + 21 (clamped to 0..100), a and b times 0.58.
+  4. Result: Lab L + 7 (clamped to 0..100), a and b times 0.86.
 - **Ancient W1:** wood pixel = HSV saturation < 0.25; Lab L + 1, a and b times 0.1.
 - **Cherry ladder and bookshelf:** Quark's original Blossom ones, wood pixels plain-swapped onto Vinery's
   `dark_cherry_planks`.
@@ -101,3 +102,4 @@ only; kept as drawn: the bark (log side), the 1 px bark ring of the log top, lea
 - 2026-12-28: wood kit built (`texturetools/core/woodkit.py`, `cli/wood_kit.py`, board and tray only); two methods rendered (D5); Blossom grids rendered (D4). No game textures or blocks changed yet.
 - 2026-12-28: owner picked method A and a provisional Blossom base; [pinker versions on the whole set](renders/wood_boards_trays/blossom_pink_set.png) rendered (D4).
 - 2026-12-28: owner approved the renders and queued the build for 1.4.0; nothing built in game yet.
+- 2026-12-28: R22, Blossom moves to P3 pale 1; the approved kitchen renders still show pale 3.

@@ -360,7 +360,7 @@ reject (\[zcp\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|
 @commands own wolf, crow and (sneaking) grizzly bear clicked six times with an empty hand; the wolf in follow and hurt fed cooked beef; a wolf and a crow tamed through the game's own call
 @pass commands 1 and 2 (crow 1 to 3) come up, 0 never; the fed wolf still has command 2, more health and the bot one beef less; the new wolf has 1 (stay) and sits, the new crow 1 (Alex's Mobs: 1 follow, 2 stay)
 @fails 0 seen: PetGuard.onClick SKIP_WANDER; the fed wolf changes: the giving back in onServerTick; the new pets have 0: TamableTameMixin, PetGuard.settle
-@from step6_3b_results.md tests Pet without a bed, Feeding while following, New pet; B118
+@from step6_3b_results.md tests Pet without a bed, Feeding while following, New pet; B158
 pace 0.4
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
@@ -485,7 +485,7 @@ reject (\[zcp\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|
 @commands two wolves in follow, one that slept in a bed, a third on guard, and a goose on guard; the drum struck three times (wander, stay, follow)
 @pass after wander: slept 0, the other still 2, the guard over; after stay 1 and 1; after follow 2 and 2; the goose, on guard before the first and again before the third, is off guard after both
 @fails DiDrumCommandMixin, GuardRules.drum. Only the goose stays on guard: a jar older than step 6 part 3c, or creativecompat$endGuard (the glow that every pet in reach gets)
-@from step6_3b_results.md test Drum; B118
+@from step6_3b_results.md test Drum; B158
 pace 0.4
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false

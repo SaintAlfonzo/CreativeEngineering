@@ -23,7 +23,7 @@
   "instance_name": "Creative Engineering 2",
   "icon": "tools/player_pack/card.png",
   "icon_is_placeholder": false,
-  "max_memory_mb": null,
+  "max_memory_mb": 6144,
   "jvm_args": null
  }
 }
