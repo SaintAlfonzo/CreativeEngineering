@@ -383,6 +383,11 @@ installed, disk cleared, and whether a changelog bullet was added.
 - 2026-12-27: step 3c built: 469 wood ids cut, all become oak ([results](todo/build_1_4_0/step3c_results.md)). Do not open a world with
   smoked chests or drawers that matters before the before/after test has passed.
 - 2026-12-27: step 3d built: phantoms after 5 sleepless nights (B117), in place of the 2 hour limit.
+- 2026-12-28: steps 7b to 7f built and installed, dump `b140_dump3`, generators rerun: [art_7e.md](todo/build_1_4_0/art_7e.md),
+  [dough_art.md](todo/build_1_4_0/dough_art.md), [plan_wood_kitchen.md](plan_wood_kitchen.md). No animal is milked into a jar (B136 replaces
+  the last line of A22 about goats and mooshrooms).
+- 2026-12-28: step 9, server rows: no FAIL left ([run doc](testing/scratch_run_2026-12-28.md), "Resumed run"). Fixed: Suspicious Stew by the
+  bucket did not craft into bowls. Step 10's changelog and writeups are written (commit bf0c4a18e).
 - 2026-12-28: step 7 built: food families, cans, JEI order, two dumps, three bugs of step 4 fixed: [step7_results.md](todo/build_1_4_0/step7_results.md).
 - 2026-12-28: fix to part 3d: campfires take dye, Tinted Campfires' own click listener is off (it wasted dye and spilled food), Create's free dye asks for
   building rights. Next is step 6b; its session was not open at this point, so the go has not been sent.

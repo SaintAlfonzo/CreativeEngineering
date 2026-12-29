@@ -39,6 +39,9 @@ srv> execute as @a run solapplepie clear @s
 srv> effect give @a minecraft:saturation 2 20 true
 sleep 4
 do {"wait": "chunks"}
+# a join asks "Save your settings on this server?" on top of everything until it is answered
+sleep 5
+do [{"screen": "close"}, {"wait": 10}]
 do {"fly": false}
 do {"slot": 0}
 srv> setblock 99722 120 12 minecraft:chest{Items:[{Slot:0b,id:"solapplepie:lunchbox",Count:1b,ForgeCaps:{Parent:{Size:9,Items:[{Slot:1,id:"minecraft:apple",Count:2b},{Slot:4,id:"minecraft:bread",Count:1b}]}}}]}
@@ -127,6 +130,9 @@ srv> execute as @a run solapplepie clear @s
 srv> effect give @a minecraft:saturation 2 20 true
 sleep 4
 do {"wait": "chunks"}
+# a join asks "Save your settings on this server?" on top of everything until it is answered
+sleep 5
+do [{"screen": "close"}, {"wait": 10}]
 do {"fly": false}
 do {"slot": 0}
 srv> setblock 99722 120 12 minecraft:chest{Items:[{Slot:0b,id:"solapplepie:lunchbox",Count:1b,ForgeCaps:{Parent:{Size:9,Items:[{Slot:1,id:"minecraft:apple",Count:1b},{Slot:4,id:"minecraft:bread",Count:1b},{Slot:6,id:"minecraft:cookie",Count:1b}]}}}]}
@@ -137,6 +143,9 @@ do [{"screen": "close"}, {"wait": 5}, {"press": "escape"}, {"wait": "screen:Paus
 srv:waitlog joined the game 180
 sleep 10
 do {"wait": "chunks"}
+# a join asks "Save your settings on this server?" on top of everything until it is answered
+sleep 5
+do [{"screen": "close"}, {"wait": 10}]
 do {"slot": 0}
 # the box is not opened from here on
 do {"tooltip_text": "held", "expect": "Next: Apple"}
@@ -198,6 +207,9 @@ srv> execute as @a run solapplepie clear @s
 srv> effect give @a minecraft:saturation 2 20 true
 sleep 4
 do {"wait": "chunks"}
+# a join asks "Save your settings on this server?" on top of everything until it is answered
+sleep 5
+do [{"screen": "close"}, {"wait": 10}]
 do {"fly": false}
 do {"slot": 0}
 srv> setblock 99722 120 12 minecraft:chest{Items:[{Slot:0b,id:"solapplepie:lunchbox",Count:1b,ForgeCaps:{Parent:{Size:9,Items:[{Slot:0,id:"minecraft:apple",Count:1b},{Slot:1,id:"minecraft:bread",Count:1b},{Slot:2,id:"minecraft:cookie",Count:1b},{Slot:3,id:"minecraft:carrot",Count:1b},{Slot:4,id:"minecraft:baked_potato",Count:1b},{Slot:5,id:"minecraft:cooked_cod",Count:1b},{Slot:6,id:"minecraft:cooked_chicken",Count:1b},{Slot:7,id:"minecraft:cooked_beef",Count:1b}]}}}]}
@@ -296,6 +308,9 @@ srv> execute as @a run solapplepie clear @s
 srv> effect give @a minecraft:saturation 2 20 true
 sleep 4
 do {"wait": "chunks"}
+# a join asks "Save your settings on this server?" on top of everything until it is answered
+sleep 5
+do [{"screen": "close"}, {"wait": 10}]
 do {"fly": false}
 do {"slot": 0}
 srv> setblock 99722 120 12 minecraft:chest{Items:[{Slot:0b,id:"solapplepie:lunchbox",Count:1b,tag:{CELunchboxOrder:"best"},ForgeCaps:{Parent:{Size:9,Items:[{Slot:0,id:"minecraft:apple",Count:2b},{Slot:1,id:"minecraft:bread",Count:2b}]}}}]}
@@ -366,6 +381,9 @@ srv> execute as @a run solapplepie clear @s
 srv> effect give @a minecraft:saturation 2 20 true
 sleep 4
 do {"wait": "chunks"}
+# a join asks "Save your settings on this server?" on top of everything until it is answered
+sleep 5
+do [{"screen": "close"}, {"wait": 10}]
 do {"fly": false}
 do {"slot": 0}
 srv> setblock 99722 120 12 minecraft:chest{Items:[{Slot:0b,id:"solapplepie:lunchbox",Count:1b,ForgeCaps:{Parent:{Size:9,Items:[{Slot:1,id:"minecraft:apple",Count:1b},{Slot:4,id:"minecraft:bread",Count:1b}]}}}]}
@@ -429,6 +447,9 @@ srv> execute as @a run solapplepie clear @s
 srv> effect give @a minecraft:saturation 2 20 true
 sleep 4
 do {"wait": "chunks"}
+# a join asks "Save your settings on this server?" on top of everything until it is answered
+sleep 5
+do [{"screen": "close"}, {"wait": 10}]
 do {"fly": false}
 do {"slot": 0}
 srv> setblock 99722 120 12 minecraft:chest{Items:[{Slot:0b,id:"solapplepie:lunchbox",Count:1b,ForgeCaps:{Parent:{Size:9,Items:[{Slot:1,id:"minecraft:apple",Count:2b},{Slot:4,id:"minecraft:bread",Count:1b}]}}}]}

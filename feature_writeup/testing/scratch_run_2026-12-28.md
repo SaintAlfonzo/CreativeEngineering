@@ -153,6 +153,18 @@ step 7 rows, `e1_res`). Verdicts: section 3, "Resumed run".
 
 ## 3. Verdicts
 
+### Resumed run, servers (2026-12-28 21:00 to 22:45): no FAIL left
+
+- **D1b (old jars)**: PASS SWP-33, SWP-35A.
+- **D2**: PASS PF-129, PF-130, PF-131, PF-132, PF-133, PF-134, PF-135, SWP-23, SWP-24, SWP-26, SWP-28, SWP-30, SWP-32, SWP-34, SWP-35.
+- **E2 (J1 section 1, C1 and J1 reruns)**: PASS CR-126, GR-57, PETS-22, SQ-CMP-81, SQ-CMP-82, SQ-CMP-83, SQ-CMP-84, SQ-CMP-85, SQ-CMP-87; BATCH-FAULT SQ-PTH-31.
+- **E1 (F1, H1, L1 reruns, steps 7b to 7f)**: PASS AL-102, CR-127, DY-26, DY-28, FO-82, FO-89, FO-91, FO-92, FO-93, FO-94, GLD-19, HNH-104,
+  HNH-105, KT-40, KT-41, PETS-26, SHB-29; BATCH-FAULT SQ-PTH-31, SWP-36 (passes on P1).
+- **G3 (standalone)**: PASS SQ-RPS-17.
+- **P1**: PASS SWP-36.
+
+The tables below are the first run; a row named above has its verdict from the resumed run.
+
 ### D1: 7 PASS, 0 FAIL, 3 BATCH-FAULT
 
 PASS: PF-125, PF-126, SWP-22, SWP-25, SWP-27, SWP-29, SWP-31.

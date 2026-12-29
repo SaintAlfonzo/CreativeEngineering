@@ -539,6 +539,9 @@ reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zcp|zdy|zpwg9c)\] (err
 pace 0.3
 > forceload add 288576 31000 288639 31063
 sleep 3
+# a rerun on the same world: a chest set over the old one ends empty
+> fill 288576 -60 31058 288604 -60 31061 minecraft:air
+sleep 1
 > setblock 288578 -60 31059 minecraft:stone
 > setblock 288578 -60 31060 creativedelight:birch_spice_rack[facing=south]
 > setblock 288580 -60 31059 minecraft:stone
