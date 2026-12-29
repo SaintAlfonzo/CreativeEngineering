@@ -1,0 +1,22 @@
+{
+ "_note": "Settings of tools/publish_pack.py and tools/build_starter_zip.py (feature_writeup/plan_update_pipeline.md). null = placeholder, left out of the zip.",
+ "automodpack": {
+  "version": "5.0.0-rc.11",
+  "file": "automodpack-5.0.0-rc.11.jar",
+  "url": "https://cdn.modrinth.com/data/k68glP2e/versions/dJoTyC7s/automodpack-5.0.0-rc.11.jar",
+  "sha256": "171646a9aca5e4bd28b07796c14628c879d79cc7c6070fb5e302ca4752625642"
+ },
+ "site": {
+  "url": "https://saintalfonzo.github.io",
+  "remote": "git@github.com:SaintAlfonzo/SaintAlfonzo.github.io.git"
+ },
+ "pack_name": "Creative Engineering 2",
+ "starter": {
+  "zip_name": "CreativeEngineering2-starter.zip",
+  "instance_name": "Creative Engineering 2",
+  "icon": "development/creativeCommon/src/main/resources/assets/creativecommon/textures/window/icon_256.png",
+  "icon_is_placeholder": true,
+  "max_memory_mb": null,
+  "jvm_args": null
+ }
+}

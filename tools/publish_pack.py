@@ -1,0 +1,602 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
+"""Sign a pack version on this machine and publish it to the players' download site
+(feature_writeup/plan_update_pipeline.md R33 to R39, releases #11).
+
+  python3 tools/publish_pack.py init                      once: create the signing key, protected by your password
+  python3 tools/publish_pack.py publish --version 1.4.0   build, sign, show the changes, ask, push
+  python3 tools/publish_pack.py publish --working-tree --no-push    the same on the current files, never pushed
+  python3 tools/publish_pack.py verify                    check the live site, 10 minutes after a publish
+  python3 tools/publish_pack.py invite <server address>   the address players add (last step of server setup)
+
+init and publish ask for the password: run them yourself in a terminal. The password is never an argument.
+
+The files are exactly the client half of a version staged by tools/build_deploy.py: every path and sha1 comes from
+deploy/history/<version>.json, so players and server get the same files. The unmodified AutoModpack jar runs without
+Minecraft, signs the pack and writes a static export; before anything is pushed the export is checked against that list
+and its signature against the recorded fingerprint. The plain key exists only in /dev/shm while the jar runs.
+
+Publishing folder (~/ce_publish, or --home / CE_PUBLISH_HOME): signing-key.gpg (keep a copy elsewhere), fingerprint.txt,
+work/ (AutoModpack's version journal: back it up too), data/, cache/, out/.
+"""
+import argparse
+import contextlib
+import fcntl
+import getpass
+import gzip
+import hashlib
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'player_pack'))
+import amp
+from amp import ROOT, Stop, file_hash
+
+SHM = '/dev/shm'
+SHM_PREFIX = 'ce_publish.'       # use_home() adds the publishing folder's own mark
+SITE_DEFAULT = '~/pages/SaintAlfonzo.github.io'
+DOCUMENTS = ('head', 'journal', 'head.sig')
+MIN_PASSWORD = 12
+FILE_LIMIT = 100 * 1000 * 1000    # GitHub refuses larger files
+SITE_LIMIT = 950 * 1000 * 1000    # GitHub Pages: 1 GB per site
+LINK_FROM = 1 << 20               # larger files are hard-linked into the work folder, smaller ones copied
+NOREPLY = re.compile(r'@users\.noreply\.github\.com$')
+HEX64 = re.compile(r'^[0-9a-f]{64}$')
+
+SERVER_TOML = '''modpack-host = false
+generate-modpack-on-start = true
+self-updater = false
+advertise-versions-to-sync = false
+
+[modpack]
+name = %(name)s
+auto-exclude-server-side-mods = "DISABLED"
+exclude = []
+editable = ["options.txt"]
+merge = ["options.txt"]
+
+[groups.main]
+selection = "REQUIRED"
+
+[network]
+connection-mode = "HTTP"
+bind-address = "127.0.0.1"
+bind-port = 25599
+fallback-downloads = false
+
+[secrets]
+validate = false
+
+[export-http]
+directory = "export"
+'''
+
+
+# ── password and key ─────────────────────────────────────────────────────────
+
+def use_home(arg):
+	"""The publishing folder; folders in memory carry its mark, so a run only ever cleans up after its own folder."""
+	global SHM_PREFIX
+	home = amp.publish_home(arg)
+	SHM_PREFIX = f'ce_publish.{hashlib.sha1(home.encode()).hexdigest()[:10]}.'
+	return home
+
+
+def ask_password(prompt):
+	if not sys.stdin.isatty():
+		raise Stop('this step asks for your password: run it yourself in a terminal')
+	return getpass.getpass(prompt)
+
+
+def gpg(args, password, data=None):
+	"""gpg with its own empty home (no keyring, no cached password); the password goes through a pipe."""
+	home = tempfile.mkdtemp(prefix=SHM_PREFIX, dir=SHM)
+	read, write = os.pipe()
+	try:
+		os.write(write, password.encode() + b'\n')
+		os.close(write)
+		return subprocess.run(['gpg', '--homedir', home, '--batch', '--quiet', '--no-symkey-cache', '--pinentry-mode', 'loopback',
+							   '--passphrase-fd', str(read), *args], input=data, stdout=subprocess.PIPE,
+							  stderr=subprocess.PIPE, pass_fds=(read,))
+	finally:
+		os.close(read)
+		subprocess.run(['gpgconf', '--homedir', home, '--kill', 'gpg-agent'], stderr=subprocess.DEVNULL)
+		shutil.rmtree(home, ignore_errors=True)
+
+
+def encrypt(plain, password, path):
+	done = gpg(['--symmetric', '--cipher-algo', 'AES256', '--s2k-mode', '3', '--s2k-digest-algo', 'SHA512',
+				'--s2k-count', '65011712', '--output', '-'], password, plain)
+	if done.returncode:
+		raise Stop('gpg could not encrypt the key: ' + done.stderr.decode(errors='replace').strip())
+	with open(os.open(path + '.part', os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), 'wb') as f:
+		f.write(done.stdout)
+		f.flush()
+		os.fsync(f.fileno())
+	os.replace(path + '.part', path)
+
+
+def decrypt(path, password):
+	done = gpg(['--decrypt', path], password)
+	if done.returncode:
+		raise Stop('wrong password, or the key file is damaged')
+	return done.stdout
+
+
+@contextlib.contextmanager
+def memory_folder():
+	"""A private folder in memory, removed on every way out except a hard kill (the next run removes that one)."""
+	folder = tempfile.mkdtemp(prefix=SHM_PREFIX, dir=SHM)
+	try:
+		yield folder
+	finally:
+		shutil.rmtree(folder, ignore_errors=True)
+
+
+def remove_leftovers():
+	for name in os.listdir(SHM):
+		path = os.path.join(SHM, name)
+		if name.startswith(SHM_PREFIX) and os.stat(path, follow_symlinks=False).st_uid == os.getuid():
+			shutil.rmtree(path, ignore_errors=True)
+			print(f'removed {path}, left by a run that was killed')
+
+
+def key_paths(home):
+	return os.path.join(home, 'signing-key.gpg'), os.path.join(home, 'fingerprint.txt')
+
+
+def recorded_fingerprint(home):
+	path = key_paths(home)[1]
+	if not os.path.isfile(path):
+		raise Stop('no signing key yet: run "publish_pack.py init" first')
+	with open(path, encoding='utf8') as f:
+		value = f.read().strip()
+	if not HEX64.match(value):
+		raise Stop(f'{path} does not hold a fingerprint')
+	return value
+
+
+def init(home):
+	key, fingerprint_file = key_paths(home)
+	if os.path.exists(key) or os.path.exists(fingerprint_file):
+		raise Stop(f'{home} already has a signing key. A new one would lock out every player who has the invite.')
+	password = ask_password(f'New password for the signing key (at least {MIN_PASSWORD} characters): ')
+	if len(password) < MIN_PASSWORD:
+		raise Stop('too short; nothing was created')
+	if ask_password('Again: ') != password:
+		raise Stop('the two passwords differ; nothing was created')
+	with memory_folder() as folder:
+		plain = os.path.join(folder, 'signing-key')
+		fingerprint = amp.tool(home, 'new-key', plain)
+		if not HEX64.match(fingerprint):
+			raise Stop(f'unexpected answer from AutoModpack: {fingerprint}')
+		with open(plain, 'rb') as f:
+			data = f.read()
+		encrypt(data, password, key)
+		if decrypt(key, password) != data:
+			os.remove(key)
+			raise Stop('the encrypted key did not read back; nothing was kept')
+	with open(fingerprint_file, 'w', encoding='utf8') as f:
+		f.write(fingerprint + '\n')
+	print(f'signing key: {key}\nfingerprint: {fingerprint}\n'
+		  'Copy signing-key.gpg to a USB stick now. Without the file or the password every player needs a new invite.')
+
+
+# ── the pack's files ─────────────────────────────────────────────────────────
+
+def client_files(record):
+	"""{path in the game folder: (category, path in the category, sha1)} of a version record's client half.
+
+	Shader packs and switched-off resource packs stay out (R3)."""
+	import build_deploy as bd
+	enabled = {p[len('file/'):] for p in record['resourcePackOrder'] if p.startswith('file/')}
+	out = {}
+	for category, files in record['files'].items():
+		targets, folder = (bd.CATEGORIES.get(category) or bd.RETIRED_CATEGORIES[category])
+		if 'client' not in targets or category == 'shaderpacks':
+			continue
+		for rel, sha in files.items():
+			if category == 'resourcepacks' and rel.split('/')[0] not in enabled:
+				continue
+			out[f'{folder}/{rel}'] = (category, rel, sha)
+	return out
+
+
+def places(category, rel, extra):
+	"""Where a staged file can be found again, best first."""
+	import build_deploy as bd
+	if category in ('mods', 'client_mods'):
+		yield os.path.join(ROOT, 'mods', rel)
+	elif category == 'pack_config':
+		yield os.path.join(ROOT, 'config', rel)
+	else:
+		if category == 'defaultconfigs':
+			yield os.path.join(bd.SERVER_CONFIG_EDITS, rel)
+		yield os.path.join(ROOT, category, rel)
+	yield os.path.join(bd.OUT, category, rel)
+	if (category, rel) in extra:
+		yield extra[category, rel]
+
+
+def generated_files(version, folder):
+	"""The files build_deploy.py writes while staging, made again: they never sit in the instance."""
+	import build_deploy as bd
+	files = {'kubejs': {}, 'pack_config': {}}
+	with contextlib.redirect_stdout(None):
+		bd.stage_pack_version(files, version, folder)
+		bd.stage_pack_config(files, folder)
+	return {(category, rel): path for category, paths in files.items() for rel, path in paths.items()}
+
+
+def staged_version(version, folder):
+	"""(record, {path: (source, sha1)}) of a version build_deploy.py staged; every file is found by its sha1."""
+	import build_deploy as bd
+	if not re.fullmatch(r'\d+(\.\d+)+', version):
+		raise Stop(f'not a version: {version}')
+	if not os.path.isfile(bd.history_path(version)):
+		raise Stop(f'{version} is not staged: run "python3 tools/build_deploy.py --version {version}" first')
+	with open(bd.history_path(version), encoding='utf8') as f:
+		record = json.load(f)
+	extra = generated_files(version, folder)
+	found, lost = {}, []
+	for target, (category, rel, sha) in sorted(client_files(record).items()):
+		for path in places(category, rel, extra):
+			if os.path.isfile(path) and file_hash(path) == sha:
+				found[target] = (path, sha)
+				break
+		else:
+			lost.append(target)
+	if lost:
+		raise Stop(f'{len(lost)} file(s) changed since {version} was staged, so players would not match the server:\n  '
+				   + '\n  '.join(lost[:15]) + ('\n  ...' if len(lost) > 15 else '')
+				   + '\nStage a new version with build_deploy.py and publish that one.')
+	return record, found
+
+
+def working_tree(folder):
+	"""The same for the instance as it is now: for trials, never pushed."""
+	import build_deploy as bd
+	pre = bd.Preflight()
+	files, mods = bd.collect(pre, config_mode='split', pack_version='0.0.0')
+	bd.stage_pack_version(files, '0.0.0', folder)
+	bd.stage_pack_config(files, folder)
+	for text in pre.warnings + pre.errors:
+		print('build_deploy: ' + text)
+	enabled, _ = bd.enabled_resource_packs()
+	record = {'resourcePackOrder': enabled, 'stamps': bd.jar_stamps(files),
+			  'files': {c: {rel: None for rel in paths} for c, paths in files.items()}}
+	return record, {t: (files[c][rel], file_hash(files[c][rel])) for t, (c, rel, _) in client_files(record).items()}
+
+
+def options_txt(record):
+	"""Partial options.txt that switches the pack's resource packs on; merged into the player's own file."""
+	import build_deploy as bd
+	packs = [p for p in record['resourcePackOrder'] if p.startswith('file/') and not bd.players_own_pack(p)]
+	flagged = bd.enabled_resource_packs()[1]
+	return ''.join(f'{key}:{json.dumps(["...", *values], ensure_ascii=False)}\n' for key, values in (
+		('resourcePacks', packs), ('incompatibleResourcePacks', [p for p in packs if p in flagged])) if values)
+
+
+def stage(home, found, options, label):
+	"""Writes AutoModpack's input folder; returns {path: sha1} of what the published pack must contain."""
+	work = os.path.join(home, 'work')
+	group = os.path.join(work, 'automodpack', 'host-modpack', 'main')
+	shutil.rmtree(group, ignore_errors=True)
+	want = {}
+	for target, (source, sha) in found.items():
+		path = os.path.join(group, target)
+		os.makedirs(os.path.dirname(path), exist_ok=True)
+		if os.path.getsize(source) >= LINK_FROM:
+			try:
+				os.link(source, path)
+			except OSError:
+				shutil.copyfile(source, path)
+		else:
+			shutil.copyfile(source, path)
+		want[target] = sha
+	if options:
+		os.makedirs(group, exist_ok=True)
+		path = os.path.join(group, 'options.txt')
+		with open(path, 'w', encoding='utf8') as f:
+			f.write(options)
+		want['options.txt'] = file_hash(path)
+	with open(os.path.join(work, 'automodpack', 'server.toml'), 'w', encoding='utf8') as f:
+		f.write(SERVER_TOML % {'name': json.dumps(amp.settings()['pack_name'])})
+	with open(os.path.join(work, 'automodpack', 'host-modpack', 'patch-notes.md'), 'w', encoding='utf8') as f:
+		f.write(f'Version {label}\n')
+	return want
+
+
+# ── signing and checks ───────────────────────────────────────────────────────
+
+def pack_files(export):
+	"""{path: sha1} the exported pack gives players."""
+	with open(os.path.join(export, 'head'), encoding='utf8') as f:
+		groups = json.load(f)['policy']['groups']
+	return {path: entry['sha1'] for group in groups.values() for kind in ('files', 'merges')
+			for path, entry in (group.get(kind) or {}).items()}
+
+
+def sign(home, password):
+	"""Runs AutoModpack once with the key in memory; returns (export folder, log)."""
+	work = os.path.join(home, 'work')
+	export = os.path.join(work, 'export')
+	shutil.rmtree(export, ignore_errors=True)
+	link = os.path.join(work, 'automodpack', 'credentials', 'signing-key')
+	os.makedirs(os.path.dirname(link), mode=0o700, exist_ok=True)
+	with memory_folder() as folder:
+		plain = os.path.join(folder, 'signing-key')
+		with open(os.open(plain, os.O_WRONLY | os.O_CREAT, 0o600), 'wb') as f:
+			f.write(decrypt(key_paths(home)[0], password))
+		if amp.tool(home, 'fingerprint', plain) != recorded_fingerprint(home):
+			raise Stop('the key file does not belong to fingerprint.txt')
+		with contextlib.suppress(FileNotFoundError):
+			os.remove(link)
+		os.symlink(plain, link)
+		try:
+			# Hosting is off, so the jar publishes, exports, then stops with "Modpack host failed to start".
+			# The exit code says nothing; check_export() decides.
+			done = amp.java(home, '-Dorg.apache.logging.log4j.level=INFO', 'pl.skidam.automodpack_core.Server', cwd=work)
+		finally:
+			os.remove(link)
+	log = os.path.join(home, 'last_run.log')
+	with open(log, 'w', encoding='utf8') as f:
+		f.write(done.stdout)
+	if not all(os.path.isfile(os.path.join(export, d)) for d in DOCUMENTS):
+		problems = [line for line in done.stdout.splitlines() if re.search(r'\b(WARN|ERROR)\b', line)
+					and 'host failed to start' not in line]
+		raise Stop(f'AutoModpack made no signed export (whole log: {log}):\n  ' + '\n  '.join(problems[-8:] or ['no reason given']))
+	return export
+
+
+def check_export(home, export, want):
+	"""The signature is ours and the pack holds exactly the files asked for."""
+	signer = amp.tool(home, 'verify', export)
+	if signer != recorded_fingerprint(home):
+		raise Stop(f'the export is signed by {signer}, not by your key')
+	have = pack_files(export)
+	if have != want:
+		odd = sorted(set(have.items()) ^ set(want.items()))
+		raise Stop('the signed pack is not the staged one:\n  ' + '\n  '.join(sorted({p for p, _ in odd})[:15]))
+	objects = os.path.join(export, 'objects')
+	hosted = {name: os.path.getsize(os.path.join(objects, name)) for name in os.listdir(objects)}
+	for name, size in hosted.items():
+		if file_hash(os.path.join(objects, name)) != name:
+			raise Stop(f'exported file {name} is damaged')
+		if size >= FILE_LIMIT:
+			raise Stop(f'exported file {name} is {size / 1e6:.0f} MB; GitHub refuses files of 100 MB and more')
+	return hosted
+
+
+def privacy_patterns():
+	"""The owner's private terms (untracked .privacy_terms) and home folder paths."""
+	path = os.path.join(ROOT, '.privacy_terms')
+	if not os.path.isfile(path):
+		raise Stop('.privacy_terms is missing, so the public files cannot be checked for private data')
+	with open(path, encoding='utf8') as f:
+		terms = [line.strip() for line in f if line.strip() and not line.startswith('#')]
+	return re.compile('|'.join([*map(re.escape, terms), r'/home/[a-z]', r'[a-z]:\\\\?users\\']).encode(), re.I)
+
+
+def check_privacy(export, want, hosted):
+	"""No file the public site would carry holds private data. Jars, images and sounds are not looked into."""
+	pattern, hits = privacy_patterns(), []
+	for path, sha in sorted(want.items()):
+		if sha not in hosted or path.lower().endswith(('.jar', '.png', '.ogg')):
+			continue
+		with open(os.path.join(export, 'objects', sha), 'rb') as f:
+			data = f.read()
+		if path.endswith('.gz'):
+			data = gzip.decompress(data)
+		if pattern.search(path.encode()) or pattern.search(data):
+			hits.append(path)
+	if hits:
+		raise Stop('private data (a .privacy_terms entry or a home folder path) in files the public site would carry:\n  '
+				   + '\n  '.join(hits[:20]))
+
+
+def report(before, want, hosted, record, home):
+	"""Prints what players will get; the full list goes to last_changes.txt."""
+	lines = [f'+ {p}' for p in sorted(want.keys() - before.keys())]
+	lines += [f'~ {p}' for p in sorted(p for p in want.keys() & before.keys() if want[p] != before[p])]
+	lines += [f'- {p}' for p in sorted(before.keys() - want.keys())]
+	path = os.path.join(home, 'last_changes.txt')
+	with open(path, 'w', encoding='utf8') as f:
+		f.write('\n'.join(lines) + '\n')
+	print(f'\n{len(want)} files in the pack: ' + ', '.join(
+		f'{sum(line[0] == mark for line in lines)} {word}' for mark, word in (('+', 'new'), ('~', 'changed'), ('-', 'removed'))))
+	jars = [line for line in lines if line.endswith('.jar')]
+	for line in jars[:40]:
+		print('  ' + line)
+	if len(jars) > 40:
+		print(f'  ... {len(jars) - 40} more jars')
+	print(f'  whole list: {path}')
+	print(f'{len(hosted)} files, {sum(hosted.values()) / 1e6:.0f} MB, come from the public site; the rest from Modrinth and CurseForge')
+	with open(os.path.join(home, 'last_run.log'), encoding='utf8') as f:
+		browser = sorted(set(re.findall(r'Players will download (.+?) in their browser', f.read())))
+	if browser:
+		print(f'{len(browser)} open in the player\'s browser (the author blocks other downloads): '
+			  + ', '.join(os.path.basename(p) for p in browser))
+	own = set(record.get('stamps') or ())
+	foreign = sorted(p for p, sha in want.items() if sha in hosted and p.endswith(('.jar', '.zip')) and os.path.basename(p) not in own)
+	if foreign:
+		print('Not on Modrinth or CurseForge and without our jar stamp, so the PUBLIC site would carry them. Check that you may share each:')
+		for p in foreign:
+			print('  ' + p)
+
+
+# ── the site repository ──────────────────────────────────────────────────────
+
+def git(site, *args, check=True):
+	done = subprocess.run(['git', '-C', site, *args], text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+	if check and done.returncode:
+		raise Stop(f'git {" ".join(args[:2])} failed in {site}:\n  {done.stdout.strip()}')
+	return done.stdout.strip()
+
+
+def check_site(site, remote):
+	if not os.path.isdir(os.path.join(site, '.git')):
+		raise Stop(f'no site repository at {site} (--site)')
+	if git(site, 'remote', 'get-url', 'origin') != remote:
+		raise Stop(f'{site} does not push to {remote}')
+	if git(site, 'branch', '--show-current') != 'main':
+		raise Stop(f'{site} is not on branch main')
+	if git(site, 'status', '--porcelain'):
+		raise Stop(f'{site} has uncommitted changes')
+	if not NOREPLY.search(git(site, 'config', 'user.email', check=False)):
+		raise Stop(f'{site}: git user.email is not a GitHub noreply address, and commits there are public')
+	git(site, 'fetch', '--quiet', 'origin', 'main')
+	if git(site, 'rev-parse', 'HEAD') != git(site, 'rev-parse', 'origin/main'):
+		raise Stop(f'{site} and GitHub differ: push or pull there first')
+
+
+def check_history(site, export):
+	"""The live journal must be the start of the new one, or players' games would see a different pack."""
+	live = os.path.join(site, 'journal')
+	if not os.path.isfile(live):
+		return
+	with open(live, 'rb') as a, open(os.path.join(export, 'journal'), 'rb') as b:
+		if not b.read().startswith(a.read()):
+			raise Stop('the version journal in the publishing folder does not continue the published one: '
+					   'restore work/ from a backup (or from the machine that published last)')
+
+
+def update_site(home, site, export, hosted):
+	"""Copies the export; files of the version before stay one round, for players in the middle of a download."""
+	objects = os.path.join(site, 'objects')
+	os.makedirs(objects, exist_ok=True)
+	before = set(pack_files(site).values()) if os.path.isfile(os.path.join(site, 'head')) else set()
+	policy = {json.load(open(os.path.join(d, 'head'), encoding='utf8'))['policySha1'] for d in (site, export)
+			  if os.path.isfile(os.path.join(d, 'head'))}
+	for name in os.listdir(objects):
+		if name not in hosted and name not in before | policy:
+			os.remove(os.path.join(objects, name))
+	for name in hosted:
+		if not os.path.isfile(os.path.join(objects, name)):
+			shutil.copyfile(os.path.join(export, 'objects', name), os.path.join(objects, name))
+	for name in DOCUMENTS:
+		shutil.copyfile(os.path.join(export, name), os.path.join(site, name))
+	open(os.path.join(site, '.nojekyll'), 'a').close()
+	total = sum(os.path.getsize(os.path.join(d, f)) for d, _, names in os.walk(site) if '.git' not in d.split(os.sep) for f in names)
+	if total > SITE_LIMIT:
+		git(site, 'reset', '--hard', '--quiet')
+		git(site, 'clean', '-fdq', 'objects')
+		raise Stop(f'the site would be {total / 1e6:.0f} MB; GitHub Pages allows 1 GB. Nothing was pushed.')
+
+
+def publish(home, site, version, push):
+	remote = amp.settings()['site']['remote']
+	recorded_fingerprint(home)
+	if push:
+		check_site(site, remote)
+	with tempfile.TemporaryDirectory(prefix='ce-pack-') as folder:
+		print('collecting the files...')
+		record, found = staged_version(version, folder) if version else working_tree(folder)
+		want = stage(home, found, options_txt(record), version or 'trial')
+	password = ask_password('Password for the signing key: ')
+	print('building and signing (looks every mod up on Modrinth and CurseForge)...')
+	export = sign(home, password)
+	del password
+	hosted = check_export(home, export, want)
+	check_privacy(export, want, hosted)
+	before = pack_files(site) if os.path.isfile(os.path.join(site, 'head')) else {}
+	report(before, want, hosted, record, home)
+	if not push:
+		print(f'\nNot pushed. The signed export is in {export}')
+		return
+	check_history(site, export)
+	answer = f'publish {version}'
+	if input(f'\nEveryone with the invite gets this. Type "{answer}" to push it, anything else to stop: ').strip() != answer:
+		raise Stop('stopped; nothing was pushed')
+	update_site(home, site, export, hosted)
+	git(site, 'add', '-A', '--', *DOCUMENTS, 'objects', '.nojekyll')
+	git(site, 'commit', '--quiet', '-m', f'Pack {version}')
+	git(site, 'push', '--quiet', 'origin', 'main')
+	print(f'pushed {version}. GitHub keeps old copies for 10 minutes: then run "publish_pack.py verify" and start the server.')
+
+
+def fetch(url):
+	request = urllib.request.Request(url, headers={'User-Agent': 'pack-publish-script'})
+	with urllib.request.urlopen(request, timeout=60) as r:
+		return r.read()
+
+
+def verify(home, site):
+	"""The live documents are the ones pushed, signed by our key, and the site's jars can be downloaded."""
+	url = amp.settings()['site']['url']
+	with tempfile.TemporaryDirectory() as folder:
+		for name in DOCUMENTS:
+			with open(os.path.join(folder, name), 'wb') as f:
+				f.write(fetch(f'{url}/{name}'))
+			if file_hash(os.path.join(folder, name)) != file_hash(os.path.join(site, name)):
+				raise Stop(f'{url}/{name} is not the pushed one yet: wait and try again')
+		if amp.tool(home, 'verify', folder) != recorded_fingerprint(home):
+			raise Stop('the live site is NOT signed by your key')
+		jars = {sha: path for path, sha in pack_files(folder).items() if path.endswith('.jar')}
+	hosted = [sha for sha in jars if os.path.isfile(os.path.join(site, 'objects', sha))]
+	with tempfile.TemporaryDirectory() as folder:
+		for sha in hosted:
+			path = os.path.join(folder, 'object')
+			with open(path, 'wb') as f:
+				f.write(fetch(f'{url}/objects/{sha}'))
+			if file_hash(path) != sha:
+				raise Stop(f'{jars[sha]} arrives damaged from the site')
+	print(f'live site: signed by your key, same as pushed, {len(hosted)} jar(s) downloaded and checked')
+
+
+def main():
+	ap = argparse.ArgumentParser(description='Sign a pack version and publish it to the download site.')
+	ap.add_argument('--home', help='publishing folder (default ~/ce_publish)')
+	ap.add_argument('--site', default=SITE_DEFAULT, help=f'site repository (default {SITE_DEFAULT})')
+	sub = ap.add_subparsers(dest='command', required=True)
+	sub.add_parser('init', help='create the signing key')
+	p = sub.add_parser('publish', help='build, sign, show, ask, push')
+	p.add_argument('--version', help='a version staged with build_deploy.py')
+	p.add_argument('--working-tree', action='store_true', help='the current files instead; needs --no-push')
+	p.add_argument('--no-push', action='store_true', help='stop after the signed export')
+	sub.add_parser('verify', help='check the live site')
+	p = sub.add_parser('invite', help='the address players add')
+	p.add_argument('address')
+	args = ap.parse_args()
+	if args.command == 'publish' and bool(args.version) == args.working_tree:
+		ap.error('publish needs --version, or --working-tree with --no-push')
+	if args.command == 'publish' and args.working_tree and not args.no_push:
+		ap.error('--working-tree is for trials only: add --no-push')
+
+	def stop(*_):
+		raise Stop('interrupted')
+	for s in (signal.SIGTERM, signal.SIGHUP):
+		signal.signal(s, stop)
+	try:
+		home = use_home(args.home)
+		site = os.path.abspath(os.path.expanduser(args.site))
+		with open(os.path.join(home, '.lock'), 'w') as lock:
+			try:
+				fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+			except OSError:
+				raise Stop('another publish_pack.py is running') from None
+			remove_leftovers()
+			if args.command == 'init':
+				init(home)
+			elif args.command == 'publish':
+				publish(home, site, args.version, not args.no_push)
+			elif args.command == 'verify':
+				verify(home, site)
+			else:
+				if not re.fullmatch(r'[A-Za-z0-9.\-]+(:\d{1,5})?', args.address):
+					raise Stop(f'not a server address: {args.address}')
+				print(f'{args.address}#amp2={recorded_fingerprint(home)}')
+	except (Stop, KeyboardInterrupt) as e:
+		sys.exit(f'ERROR: {e or "interrupted"}')
+
+
+if __name__ == '__main__':
+	main()

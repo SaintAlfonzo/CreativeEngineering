@@ -242,17 +242,33 @@ before mods load.
   `pack_config/` would overlap with its update and editable rules.
 - **Not checked:** behavior with our pack, load order against `PackConfigApply`, ATLauncher starter import.
 
-## Publishing, server setup and sharing (planned, not tried; R33 to R39)
+## Publishing, server setup and sharing (publish script and starter zip built 2026-12-29; not used for real, not tried in game)
 
-**Each update, on the owner's machine** (one script, `releases #11`):
+**Each update, on the owner's machine**, with [publish_pack.py](../tools/publish_pack.py). The owner runs `init` and
+`publish` in their own terminal; the password is never an argument, and both stop when there is no terminal.
 
-1. `build_deploy.py` stages the payload; its client part is copied to the publishing folder (outside this instance).
-2. The script asks for the password in the owner's own terminal (never through an agent or a command argument) and
-   decrypts the signing key into a memory-only folder.
-3. The unmodified AutoModpack jar runs without Minecraft, publishes, and exports the static files with their signature.
-   The script removes the plain key, also when a step fails.
-4. The script lists new, changed and removed files and checks the signature's fingerprint against the recorded one. The
-   owner confirms; then it pushes to `SaintAlfonzo.github.io`.
+| Command | What it does |
+|---|---|
+| `python3 tools/publish_pack.py init` | Once: makes the signing key, encrypted with the password (gpg, AES-256), in `~/ce_publish/` |
+| `python3 tools/publish_pack.py publish --version X` | Builds, signs, shows the changes, asks, pushes to the site |
+| `python3 tools/publish_pack.py publish --working-tree --no-push` | The same on the current files, never pushed |
+| `python3 tools/publish_pack.py verify` | 10 minutes later: the live site is the pushed one and signed by the key |
+| `python3 tools/publish_pack.py invite <address>` | Prints the invite |
+| `python3 tools/build_starter_zip.py` | Writes `~/ce_publish/out/CreativeEngineering2-starter.zip` |
+
+- **Files:** the client half of a version staged by `build_deploy.py`, found by the sha1 in `deploy/history/X.json`. A file
+  that changed since staging stops the run, so players and server cannot differ. Without shader packs and switched-off
+  resource packs; a partial `options.txt` switches the enabled packs on.
+- **Signing:** the unmodified jar runs without Minecraft and opens no port. The plain key is in `/dev/shm` only while it runs.
+- **Checked before the push:** the signature is ours, the pack holds exactly the staged files, the public files hold no
+  private data (`.privacy_terms`, home folder paths), and the version journal continues the published one.
+- **Back up** `~/ce_publish/signing-key.gpg` and `~/ce_publish/work/` (the version journal; without it the next publish is
+  refused).
+- **Rehearsal 2026-12-29** (whole pack, test key, not pushed): 2729 files, 34 s, 51 MB on the public site, no donor jar
+  among them, 11 browser downloads (the 9 blocked mods, `Golden crit.zip`, `create_style_pretty_fluid_pipes.zip`).
+- **Starter zip:** AutoModpack rc.11, its client presets, name, icon. Placeholders in
+  [settings.json](../tools/player_pack/settings.json): icon (the game's window icon; ATLauncher shows a 300x150 card),
+  memory (`releases #12`), Java arguments.
 
 **Server, once hosted (last step, R38):**
 
@@ -307,7 +323,7 @@ D21 to D27 are answered: R33 to R39.
   A bad release is undone by publishing a fixed or older payload as a new signed version.
 - A new AutoModpack version is a hand swap of one jar by each player: it does not ship its own jar, and its self-updater
   only runs while no pack is active. So rc.11 stays until a fix is needed.
-- Two resource packs are on neither site. `Quark Programmer Art.zip` is not ours and is switched off here, so it stays out
+- Resource packs on neither site: `Quark Programmer Art.zip` is not ours and is switched off here, so it stays out
   (R3, enabled packs only). `CE2 Iron Armor Fix.zip` (two iron armor textures) ships from our file host.
 - Players must add the server with the full invite address. A plain address trusts whatever key answers first.
 - GitHub Pages ([limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)): 1 GB per
@@ -382,8 +398,8 @@ whose proxy may drop login messages.
 | 4b | `releases #5` | agent | 2026-12-24 | headless only | R13 first-run rule: early-read configs (FerriteCore, ModernFix, Rubidium, ImmediatelyFast, Packet Fixer; check each mod) ship directly in the pack's `config/` as CurseForge overrides, so a first install has them before any code runs (ATLauncher replaces override files on each update, which suits these technical files); everything else stays in `pack_config/` |
 | 4c | `releases #6` | agent | 2026-12-24 | headless only | player settings store on the server (R12); blocks the first public update that carries `pack_config/` |
 | 5 | `releases #5` | agent / owner | no | not run | CurseForge export: own mods as projects, pack built in the CurseForge App, resource packs in, no shaders (R3) |
-| 6 | `releases #11` | agent | no | not run | publish script, then the landing page repository (owner creates it) |
-| 7 | `releases #10` | agent | no | not run | starter zip script; memory value waits for `releases #12` |
+| 6 | `releases #11` | agent | 2026-12-29 | offline 31/31 (`tools/test_publish_pack.sh`), rehearsal without push | the owner runs `init`; a version staged with `build_deploy.py` |
+| 7 | `releases #10` | agent | 2026-12-29 | built, not imported | placeholders: card art, memory (`releases #12`) |
 | 8 | `releases #9` | agent | no | not run | trial on a throwaway server and client; needs steps 6 and 7 and the owner's go |
 | 9 | `releases #9` | owner / one player | no | not run | R37 on a player's machine (Windows and Linux); needs step 8 |
 | 10 | `releases #5` | owner | no | not run | host chosen, server set up, invites sent (R38); link public only after R30 |
@@ -441,3 +457,4 @@ whose proxy may drop login messages.
   Without both it saves `options.txt` alone and offers only on a fresh install (`releases #13`).
 - 2026-12-28: plan reviewed for holes (section "Review for holes"); D21 to D27 opened; AI disclosure added to the three project pages and page_format.md.
 - 2026-12-29: D21 to D27 answered (R33 to R39); publishing steps rewritten for static files signed on the owner's machine; Order steps 6 to 10 added.
+- 2026-12-29: site repository live with a placeholder page; publish script and starter zip built (steps 6, 7); D28 opened (two resource packs whose copies here match no CurseForge file).
