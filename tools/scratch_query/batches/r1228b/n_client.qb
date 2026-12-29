@@ -1,0 +1,123 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, steps 7e and 7f (2026-12-28): looks of the Salt Lick, the Courier Spawn Point and the boiling Blubber cauldron, void
+# capture world, shared launch. Own platforms at y 119, x 102000 to 102111 in steps of 48, z 0 to 15.
+
+@@section 1
+@@title 1.4.0 steps 7e and 7f: looks of Salt Lick, Courier Spawn Point and the boiling whale oil cauldron
+@@family client/world/food
+@@feature salt farming_for_blockheads food
+@@phase client
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativedelight creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/art_7e.md
+@@code development/creativeDelight/members/hearth/src/main/resources/assets/hearthandharvest development/creativeDelight/src/main/resources/assets/farmingforblockheads
+
+## CQ-HNH-106 | Looks: Salt Lick with 3, 2 and 1 layers, the empty tray, beside a Rock Salt Block; item tooltip
+@group client
+@client true
+@commands four licks and a Rock Salt Block in a row, one shot from the front and one from above
+@pass LOOK: as renders/art_preview/salt_lick_tray.png: a wooden tray 2 px high under all four, pink salt to 16, 11 and 6 px, softer with each layer; no missing texture, no gap between tray and salt
+@from art_7e.md; B152, B153, B155
+@absent hearthandharvest:salt_lick hearthandharvest:salt_lick_tray (new in this build, not in the dumps before r1228dump3)
+@code development/creativeDelight/members/hearth/src/main/resources/assets/hearthandharvest
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> weather clear
+> effect clear @s
+> clear @s
+> forceload add 102000 0 102015 15
+do {"wait": 20}
+> fill 102000 120 0 102015 127 15 minecraft:air
+> fill 102000 119 0 102015 119 15 minecraft:smooth_stone
+> tp @s 102007.5 120 2.5 0 0
+do {"wait": "chunks"}
+> setblock 102011 120 7 salt:raw_rock_salt_block
+> setblock 102009 120 7 hearthandharvest:salt_lick[layers=3]
+> setblock 102007 120 7 hearthandharvest:salt_lick[layers=2]
+> setblock 102005 120 7 hearthandharvest:salt_lick[layers=1]
+> setblock 102003 120 7 hearthandharvest:salt_lick_tray
+do {"look": {"from": "102007.5 122.4 2.6", "at": "102007.5 120.3 7.5"}}
+do {"wait": 20}
+shot licks_front hide=hand,crosshair
+do {"look": {"from": "102006.0 122.6 4.6", "at": "102004.8 120.0 7.5"}}
+do {"wait": 10}
+shot licks_low_and_tray hide=hand,crosshair
+> fill 102000 119 0 102015 127 15 minecraft:air
+> forceload remove 102000 0 102015 15
+do {"macro": "clean_shot_end"}
+
+## CQ-SHB-30 | Looks: Courier Spawn Point from four sides and from above
+@group client
+@client true
+@commands four blocks, one per facing, seen from the front and from above
+@pass LOOK: as row B of renders/art_preview/courier_small_package.png: spruce table, map and compass on top uncovered, one small package turned aside; drawers on the north side of the one facing north
+@from art_7e.md; B151
+@code development/creativeDelight/src/main/resources/assets/farmingforblockheads
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> weather clear
+> clear @s
+> forceload add 102048 0 102063 15
+do {"wait": 20}
+> fill 102048 120 0 102063 127 15 minecraft:air
+> fill 102048 119 0 102063 119 15 minecraft:smooth_stone
+> tp @s 102055.5 120 2.5 0 0
+do {"wait": "chunks"}
+> setblock 102058 120 7 farmingforblockheads:courier_spawn[facing=north]
+> setblock 102056 120 7 farmingforblockheads:courier_spawn[facing=east]
+> setblock 102054 120 7 farmingforblockheads:courier_spawn[facing=south]
+> setblock 102052 120 7 farmingforblockheads:courier_spawn[facing=west]
+do {"look": {"from": "102055.5 122.8 3.4", "at": "102055.5 120.6 7.5"}}
+do {"wait": 20}
+shot courier_four_sides hide=hand,crosshair
+do {"look": {"from": "102057.4 122.7 5.2", "at": "102058.5 120.9 7.5"}}
+do {"wait": 10}
+shot courier_close hide=hand,crosshair
+> fill 102048 119 0 102063 127 15 minecraft:air
+> forceload remove 102048 0 102063 15
+do {"macro": "clean_shot_end"}
+
+## CQ-FO-87 | Whale oil boiling look: a full Blubber cauldron over heat has no globs inside and pops bubbles, then turns to oil
+@group client
+@client true
+@commands two full Blubber cauldrons, one on stone, one on a lit campfire; one shot at once, one after the first step
+@pass LOOK: boiling: the Blubber surface without globs under it, bubbles pop on top; unheated: globs show; after 24 s the heated one shows oil
+@from B156
+@owner the look is the owner's
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/fats/WhaleOilCauldronBlock.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> weather clear
+> clear @s
+> forceload add 102096 0 102111 15
+do {"wait": 20}
+> fill 102096 120 0 102111 127 15 minecraft:air
+> fill 102096 119 0 102111 119 15 minecraft:smooth_stone
+> tp @s 102103.5 120 3.5 0 0
+do {"wait": "chunks"}
+> setblock 102105 120 7 minecraft:stone
+> setblock 102102 120 7 minecraft:campfire[lit=true]
+> setblock 102105 121 7 creativedelight:whale_oil_cauldron[level=3]
+> setblock 102102 121 7 creativedelight:whale_oil_cauldron[level=3]
+> setblock 102102 120 7 minecraft:campfire[lit=false]
+> setblock 102102 120 7 minecraft:campfire[lit=true]
+do {"look": {"from": "102104.0 124.2 5.6", "at": "102104.0 121.8 7.5"}}
+do {"wait": 60}
+shot blubber_resting_left_boiling_right hide=hand,crosshair
+do {"look": {"from": "102102.5 123.6 6.4", "at": "102102.5 121.9 7.5"}}
+do {"wait": 30}
+shot blubber_boiling_close hide=hand,crosshair
+do {"wait": 480}
+do {"look": {"from": "102104.0 124.2 5.6", "at": "102104.0 121.8 7.5"}}
+do {"wait": 20}
+shot after_first_step hide=hand,crosshair
+> fill 102096 119 0 102111 127 15 minecraft:air
+> forceload remove 102096 0 102111 15
+do {"macro": "clean_shot_end"}

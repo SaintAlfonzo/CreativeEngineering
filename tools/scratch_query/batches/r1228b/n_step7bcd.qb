@@ -1,0 +1,588 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, steps 7b, 7c and 7d (2026-12-28): recipes, drops, swaps, milk, bone meal, guard pets, dough and golden cakes.
+# Superflat, x 288576 to 288639, z 31000 to 31063. SWP-36 restarts the server: run it last.
+
+@@section 1
+@@title 1.4.0 steps 7b to 7d: wood kitchen blocks, stews, dough blocks, rulings
+@@family server/blocks/food
+@@feature creative_delight
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@prep difficulty=normal spawn-monsters=false spawn-animals=false
+@@jars creativecommon creativedelight creativecompat creativeatmosphere creativedevtools
+@@sources feature_writeup/plan_wood_kitchen.md feature_writeup/todo/build_1_4_0/dough_art.md feature_writeup/plan_1.4.0_build.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight
+
+## KT-40 | Wood kitchen blocks: recipes of the boards, basins, trays, composters, the cherry ladder and bookshelf in every further wood
+@group A
+@commands `/cdevtest makes` of the 33 blocks; three crafts in a grid: mixed treated planks, mixed treated slabs, dreamwood board
+@pass each block has its recipe; a log gives 2 basins or 4 trays on the Stonecutter, a treated plank 1 and 1; mixed treated planks and slabs work; the dreamwood planks give the dreamwood board, not the spruce one
+@fails cutting_boards.js, barbequesdelight/recipes.js, composters.js, cherry_wood.js; no recipe for a whole wood: its mod guard
+@from step7b_report.md, Tests; wood-recipes #4, #8, #10
+@absent farmersdelight:ancient_cutting_board farmersdelight:azalea_cutting_board farmersdelight:blossom_cutting_board farmersdelight:twisted_cutting_board farmersdelight:cherry_cutting_board farmersdelight:bamboo_cutting_board farmersdelight:driftwood_cutting_board farmersdelight:dreamwood_cutting_board farmersdelight:treated_wood_cutting_board barbequesdelight:ancient_basin barbequesdelight:ancient_tray barbequesdelight:azalea_basin barbequesdelight:azalea_tray barbequesdelight:blossom_basin barbequesdelight:blossom_tray barbequesdelight:twisted_basin barbequesdelight:twisted_tray barbequesdelight:cherry_basin barbequesdelight:cherry_tray barbequesdelight:bamboo_basin barbequesdelight:bamboo_tray barbequesdelight:driftwood_basin barbequesdelight:driftwood_tray barbequesdelight:dreamwood_basin barbequesdelight:dreamwood_tray barbequesdelight:treated_wood_basin barbequesdelight:treated_wood_tray creativedelight:bamboo_composter creativedelight:driftwood_composter creativedelight:dreamwood_composter creativedelight:treated_wood_composter creativedelight:cherry_ladder creativedelight:cherry_bookshelf (some are new in this build)
+@code kubejs/data/creativedelight/kubejs
+pace 0.3
+> forceload add 288576 31000 288639 31063
+sleep 3
+> pbot spawn kt40 288578.5 -60 31002.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to kt40 30
+> cdevtest makes farmersdelight:ancient_cutting_board
+expect verb=makes id=\S+ result=farmersdelight:ancient_cutting_board\*\d+ serializer=minecraft:crafting_shaped
+> cdevtest makes barbequesdelight:ancient_basin
+expect verb=makes id=\S+ result=barbequesdelight:ancient_basin\*2 serializer=minecraft:stonecutting
+> cdevtest makes barbequesdelight:ancient_tray
+expect verb=makes id=\S+ result=barbequesdelight:ancient_tray\*4 serializer=minecraft:stonecutting
+> cdevtest makes farmersdelight:azalea_cutting_board
+expect verb=makes id=\S+ result=farmersdelight:azalea_cutting_board\*\d+ serializer=minecraft:crafting_shaped
+> cdevtest makes barbequesdelight:azalea_basin
+expect verb=makes id=\S+ result=barbequesdelight:azalea_basin\*2 serializer=minecraft:stonecutting
+> cdevtest makes barbequesdelight:azalea_tray
+expect verb=makes id=\S+ result=barbequesdelight:azalea_tray\*4 serializer=minecraft:stonecutting
+> cdevtest makes farmersdelight:blossom_cutting_board
+expect verb=makes id=\S+ result=farmersdelight:blossom_cutting_board\*\d+ serializer=minecraft:crafting_shaped
+> cdevtest makes barbequesdelight:blossom_basin
+expect verb=makes id=\S+ result=barbequesdelight:blossom_basin\*2 serializer=minecraft:stonecutting
+> cdevtest makes barbequesdelight:blossom_tray
+expect verb=makes id=\S+ result=barbequesdelight:blossom_tray\*4 serializer=minecraft:stonecutting
+> cdevtest makes farmersdelight:twisted_cutting_board
+expect verb=makes id=\S+ result=farmersdelight:twisted_cutting_board\*\d+ serializer=minecraft:crafting_shaped
+> cdevtest makes barbequesdelight:twisted_basin
+expect verb=makes id=\S+ result=barbequesdelight:twisted_basin\*2 serializer=minecraft:stonecutting
+> cdevtest makes barbequesdelight:twisted_tray
+expect verb=makes id=\S+ result=barbequesdelight:twisted_tray\*4 serializer=minecraft:stonecutting
+> cdevtest makes farmersdelight:cherry_cutting_board
+expect verb=makes id=\S+ result=farmersdelight:cherry_cutting_board\*\d+ serializer=minecraft:crafting_shaped
+> cdevtest makes barbequesdelight:cherry_basin
+expect verb=makes id=\S+ result=barbequesdelight:cherry_basin\*2 serializer=minecraft:stonecutting
+> cdevtest makes barbequesdelight:cherry_tray
+expect verb=makes id=\S+ result=barbequesdelight:cherry_tray\*4 serializer=minecraft:stonecutting
+> cdevtest makes farmersdelight:bamboo_cutting_board
+expect verb=makes id=\S+ result=farmersdelight:bamboo_cutting_board\*\d+ serializer=minecraft:crafting_shaped
+> cdevtest makes barbequesdelight:bamboo_basin
+expect verb=makes id=\S+ result=barbequesdelight:bamboo_basin\*2 serializer=minecraft:stonecutting
+> cdevtest makes barbequesdelight:bamboo_tray
+expect verb=makes id=\S+ result=barbequesdelight:bamboo_tray\*4 serializer=minecraft:stonecutting
+> cdevtest makes farmersdelight:driftwood_cutting_board
+expect verb=makes id=\S+ result=farmersdelight:driftwood_cutting_board\*\d+ serializer=minecraft:crafting_shaped
+> cdevtest makes barbequesdelight:driftwood_basin
+expect verb=makes id=\S+ result=barbequesdelight:driftwood_basin\*2 serializer=minecraft:stonecutting
+> cdevtest makes barbequesdelight:driftwood_tray
+expect verb=makes id=\S+ result=barbequesdelight:driftwood_tray\*4 serializer=minecraft:stonecutting
+> cdevtest makes farmersdelight:dreamwood_cutting_board
+expect verb=makes id=\S+ result=farmersdelight:dreamwood_cutting_board\*\d+ serializer=minecraft:crafting_shaped
+> cdevtest makes barbequesdelight:dreamwood_basin
+expect verb=makes id=\S+ result=barbequesdelight:dreamwood_basin\*2 serializer=minecraft:stonecutting
+> cdevtest makes barbequesdelight:dreamwood_tray
+expect verb=makes id=\S+ result=barbequesdelight:dreamwood_tray\*4 serializer=minecraft:stonecutting
+> cdevtest makes farmersdelight:treated_wood_cutting_board
+expect verb=makes id=\S+ result=farmersdelight:treated_wood_cutting_board\*\d+ serializer=minecraft:crafting_shaped
+> cdevtest makes barbequesdelight:treated_wood_basin
+expect verb=makes id=\S+ result=barbequesdelight:treated_wood_basin\*1 serializer=minecraft:stonecutting
+> cdevtest makes barbequesdelight:treated_wood_tray
+expect verb=makes id=\S+ result=barbequesdelight:treated_wood_tray\*1 serializer=minecraft:stonecutting
+> cdevtest makes creativedelight:bamboo_composter
+expect verb=makes id=\S+ result=creativedelight:bamboo_composter\*1 serializer=minecraft:crafting_shaped
+> cdevtest makes creativedelight:driftwood_composter
+expect verb=makes id=\S+ result=creativedelight:driftwood_composter\*1 serializer=minecraft:crafting_shaped
+> cdevtest makes creativedelight:dreamwood_composter
+expect verb=makes id=\S+ result=creativedelight:dreamwood_composter\*1 serializer=minecraft:crafting_shaped
+> cdevtest makes creativedelight:treated_wood_composter
+expect verb=makes id=\S+ result=creativedelight:treated_wood_composter\*1 serializer=minecraft:crafting_shaped
+> cdevtest makes creativedelight:cherry_ladder
+expect verb=makes id=creativedelight:\S*cherry_ladder\S* result=creativedelight:cherry_ladder\*4\b
+> cdevtest makes creativedelight:cherry_bookshelf
+expect verb=makes id=creativedelight:\S*cherry_bookshelf\S* result=creativedelight:cherry_bookshelf\*1\b
+reject verb=makes id=\S+ result=everycomp:q/vinery/cherry_(ladder|bookshelf)
+> pbot remove kt40
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zcp|zdy|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## KT-41 | Wood kitchen blocks in the world: each stands, drops itself; a mob climbs the cherry ladder tag
+@group A
+@commands the 33 blocks set in a row and their loot rolled with an iron axe; the climbable and mining tags
+@pass every block drops itself once (the Cherry Bookshelf 3 Books, itself with Silk Touch); cherry_ladder is climbable; every board, basin, tray and composter is mined with an axe
+@fails a missing loot table (KubeJS `defaultLoot` or the kit's table), mineable tags in tags.js
+@from step7b_report.md, Tests
+@absent farmersdelight:ancient_cutting_board farmersdelight:azalea_cutting_board farmersdelight:blossom_cutting_board farmersdelight:twisted_cutting_board farmersdelight:cherry_cutting_board farmersdelight:bamboo_cutting_board farmersdelight:driftwood_cutting_board farmersdelight:dreamwood_cutting_board farmersdelight:treated_wood_cutting_board barbequesdelight:ancient_basin barbequesdelight:ancient_tray barbequesdelight:azalea_basin barbequesdelight:azalea_tray barbequesdelight:blossom_basin barbequesdelight:blossom_tray barbequesdelight:twisted_basin barbequesdelight:twisted_tray barbequesdelight:cherry_basin barbequesdelight:cherry_tray barbequesdelight:bamboo_basin barbequesdelight:bamboo_tray barbequesdelight:driftwood_basin barbequesdelight:driftwood_tray barbequesdelight:dreamwood_basin barbequesdelight:dreamwood_tray barbequesdelight:treated_wood_basin barbequesdelight:treated_wood_tray creativedelight:bamboo_composter creativedelight:driftwood_composter creativedelight:dreamwood_composter creativedelight:treated_wood_composter creativedelight:cherry_ladder creativedelight:cherry_bookshelf (some are new in this build)
+@code development/creativeDelight/members
+pace 0.2
+> forceload add 288576 31000 288639 31063
+sleep 3
+> setblock 288578 -60 31006 farmersdelight:ancient_cutting_board
+> cdevtest loot 288578 -60 31006 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?farmersdelight:ancient_cutting_board\S* .*drops=\S*farmersdelight:ancient_cutting_board:1\b
+> setblock 288580 -60 31006 farmersdelight:azalea_cutting_board
+> cdevtest loot 288580 -60 31006 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?farmersdelight:azalea_cutting_board\S* .*drops=\S*farmersdelight:azalea_cutting_board:1\b
+> setblock 288582 -60 31006 farmersdelight:blossom_cutting_board
+> cdevtest loot 288582 -60 31006 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?farmersdelight:blossom_cutting_board\S* .*drops=\S*farmersdelight:blossom_cutting_board:1\b
+> setblock 288584 -60 31006 farmersdelight:twisted_cutting_board
+> cdevtest loot 288584 -60 31006 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?farmersdelight:twisted_cutting_board\S* .*drops=\S*farmersdelight:twisted_cutting_board:1\b
+> setblock 288586 -60 31006 farmersdelight:cherry_cutting_board
+> cdevtest loot 288586 -60 31006 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?farmersdelight:cherry_cutting_board\S* .*drops=\S*farmersdelight:cherry_cutting_board:1\b
+> setblock 288588 -60 31006 farmersdelight:bamboo_cutting_board
+> cdevtest loot 288588 -60 31006 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?farmersdelight:bamboo_cutting_board\S* .*drops=\S*farmersdelight:bamboo_cutting_board:1\b
+> setblock 288590 -60 31006 farmersdelight:driftwood_cutting_board
+> cdevtest loot 288590 -60 31006 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?farmersdelight:driftwood_cutting_board\S* .*drops=\S*farmersdelight:driftwood_cutting_board:1\b
+> setblock 288592 -60 31006 farmersdelight:dreamwood_cutting_board
+> cdevtest loot 288592 -60 31006 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?farmersdelight:dreamwood_cutting_board\S* .*drops=\S*farmersdelight:dreamwood_cutting_board:1\b
+> setblock 288594 -60 31006 farmersdelight:treated_wood_cutting_board
+> cdevtest loot 288594 -60 31006 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?farmersdelight:treated_wood_cutting_board\S* .*drops=\S*farmersdelight:treated_wood_cutting_board:1\b
+> setblock 288596 -60 31006 barbequesdelight:ancient_basin
+> cdevtest loot 288596 -60 31006 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?barbequesdelight:ancient_basin\S* .*drops=\S*barbequesdelight:ancient_basin:1\b
+> setblock 288598 -60 31006 barbequesdelight:ancient_tray
+> cdevtest loot 288598 -60 31006 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?barbequesdelight:ancient_tray\S* .*drops=\S*barbequesdelight:ancient_tray:1\b
+> setblock 288600 -60 31006 barbequesdelight:azalea_basin
+> cdevtest loot 288600 -60 31006 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?barbequesdelight:azalea_basin\S* .*drops=\S*barbequesdelight:azalea_basin:1\b
+> setblock 288602 -60 31006 barbequesdelight:azalea_tray
+> cdevtest loot 288602 -60 31006 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?barbequesdelight:azalea_tray\S* .*drops=\S*barbequesdelight:azalea_tray:1\b
+> setblock 288604 -60 31006 barbequesdelight:blossom_basin
+> cdevtest loot 288604 -60 31006 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?barbequesdelight:blossom_basin\S* .*drops=\S*barbequesdelight:blossom_basin:1\b
+> setblock 288606 -60 31006 barbequesdelight:blossom_tray
+> cdevtest loot 288606 -60 31006 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?barbequesdelight:blossom_tray\S* .*drops=\S*barbequesdelight:blossom_tray:1\b
+> setblock 288608 -60 31006 barbequesdelight:twisted_basin
+> cdevtest loot 288608 -60 31006 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?barbequesdelight:twisted_basin\S* .*drops=\S*barbequesdelight:twisted_basin:1\b
+> setblock 288578 -60 31008 barbequesdelight:twisted_tray
+> cdevtest loot 288578 -60 31008 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?barbequesdelight:twisted_tray\S* .*drops=\S*barbequesdelight:twisted_tray:1\b
+> setblock 288580 -60 31008 barbequesdelight:cherry_basin
+> cdevtest loot 288580 -60 31008 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?barbequesdelight:cherry_basin\S* .*drops=\S*barbequesdelight:cherry_basin:1\b
+> setblock 288582 -60 31008 barbequesdelight:cherry_tray
+> cdevtest loot 288582 -60 31008 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?barbequesdelight:cherry_tray\S* .*drops=\S*barbequesdelight:cherry_tray:1\b
+> setblock 288584 -60 31008 barbequesdelight:bamboo_basin
+> cdevtest loot 288584 -60 31008 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?barbequesdelight:bamboo_basin\S* .*drops=\S*barbequesdelight:bamboo_basin:1\b
+> setblock 288586 -60 31008 barbequesdelight:bamboo_tray
+> cdevtest loot 288586 -60 31008 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?barbequesdelight:bamboo_tray\S* .*drops=\S*barbequesdelight:bamboo_tray:1\b
+> setblock 288588 -60 31008 barbequesdelight:driftwood_basin
+> cdevtest loot 288588 -60 31008 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?barbequesdelight:driftwood_basin\S* .*drops=\S*barbequesdelight:driftwood_basin:1\b
+> setblock 288590 -60 31008 barbequesdelight:driftwood_tray
+> cdevtest loot 288590 -60 31008 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?barbequesdelight:driftwood_tray\S* .*drops=\S*barbequesdelight:driftwood_tray:1\b
+> setblock 288592 -60 31008 barbequesdelight:dreamwood_basin
+> cdevtest loot 288592 -60 31008 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?barbequesdelight:dreamwood_basin\S* .*drops=\S*barbequesdelight:dreamwood_basin:1\b
+> setblock 288594 -60 31008 barbequesdelight:dreamwood_tray
+> cdevtest loot 288594 -60 31008 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?barbequesdelight:dreamwood_tray\S* .*drops=\S*barbequesdelight:dreamwood_tray:1\b
+> setblock 288596 -60 31008 barbequesdelight:treated_wood_basin
+> cdevtest loot 288596 -60 31008 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?barbequesdelight:treated_wood_basin\S* .*drops=\S*barbequesdelight:treated_wood_basin:1\b
+> setblock 288598 -60 31008 barbequesdelight:treated_wood_tray
+> cdevtest loot 288598 -60 31008 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?barbequesdelight:treated_wood_tray\S* .*drops=\S*barbequesdelight:treated_wood_tray:1\b
+> setblock 288600 -60 31008 creativedelight:bamboo_composter
+> cdevtest loot 288600 -60 31008 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?creativedelight:bamboo_composter\S* .*drops=\S*creativedelight:bamboo_composter:1\b
+> setblock 288602 -60 31008 creativedelight:driftwood_composter
+> cdevtest loot 288602 -60 31008 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?creativedelight:driftwood_composter\S* .*drops=\S*creativedelight:driftwood_composter:1\b
+> setblock 288604 -60 31008 creativedelight:dreamwood_composter
+> cdevtest loot 288604 -60 31008 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?creativedelight:dreamwood_composter\S* .*drops=\S*creativedelight:dreamwood_composter:1\b
+> setblock 288606 -60 31008 creativedelight:treated_wood_composter
+> cdevtest loot 288606 -60 31008 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?creativedelight:treated_wood_composter\S* .*drops=\S*creativedelight:treated_wood_composter:1\b
+> setblock 288608 -60 31009 minecraft:stone
+> setblock 288608 -60 31008 creativedelight:cherry_ladder
+> cdevtest loot 288608 -60 31008 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?creativedelight:cherry_ladder\S* .*drops=\S*creativedelight:cherry_ladder:1\b
+> setblock 288578 -60 31010 creativedelight:cherry_bookshelf
+> cdevtest loot 288578 -60 31010 tool=minecraft:iron_axe rolls=1
+expect verb=loot state="?creativedelight:cherry_bookshelf\S* .*drops=\S*minecraft:book:3\b
+> cdevtest tag block minecraft:climbable
+expect verb=tag .*creativedelight:cherry_ladder
+> cdevtest tag block minecraft:mineable/axe
+expect verb=tag .*farmersdelight:ancient_cutting_board\b
+expect verb=tag .*farmersdelight:azalea_cutting_board\b
+expect verb=tag .*farmersdelight:blossom_cutting_board\b
+expect verb=tag .*farmersdelight:twisted_cutting_board\b
+expect verb=tag .*farmersdelight:cherry_cutting_board\b
+expect verb=tag .*farmersdelight:bamboo_cutting_board\b
+expect verb=tag .*farmersdelight:driftwood_cutting_board\b
+expect verb=tag .*farmersdelight:dreamwood_cutting_board\b
+expect verb=tag .*farmersdelight:treated_wood_cutting_board\b
+expect verb=tag .*barbequesdelight:ancient_basin\b
+expect verb=tag .*barbequesdelight:ancient_tray\b
+expect verb=tag .*barbequesdelight:azalea_basin\b
+expect verb=tag .*barbequesdelight:azalea_tray\b
+expect verb=tag .*barbequesdelight:blossom_basin\b
+expect verb=tag .*barbequesdelight:blossom_tray\b
+expect verb=tag .*barbequesdelight:twisted_basin\b
+expect verb=tag .*barbequesdelight:twisted_tray\b
+expect verb=tag .*barbequesdelight:cherry_basin\b
+expect verb=tag .*barbequesdelight:cherry_tray\b
+expect verb=tag .*barbequesdelight:bamboo_basin\b
+expect verb=tag .*barbequesdelight:bamboo_tray\b
+expect verb=tag .*barbequesdelight:driftwood_basin\b
+expect verb=tag .*barbequesdelight:driftwood_tray\b
+expect verb=tag .*barbequesdelight:dreamwood_basin\b
+expect verb=tag .*barbequesdelight:dreamwood_tray\b
+expect verb=tag .*barbequesdelight:treated_wood_basin\b
+expect verb=tag .*barbequesdelight:treated_wood_tray\b
+expect verb=tag .*creativedelight:bamboo_composter\b
+expect verb=tag .*creativedelight:driftwood_composter\b
+expect verb=tag .*creativedelight:dreamwood_composter\b
+expect verb=tag .*creativedelight:treated_wood_composter\b
+expect verb=tag .*creativedelight:cherry_ladder\b
+expect verb=tag .*creativedelight:cherry_bookshelf\b
+> fill 288576 -60 31004 288639 -58 31014 minecraft:air
+> kill @e[type=item,x=288576,y=-62,z=31000,dx=64,dy=8,dz=20]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zcp|zdy|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## FO-92 | Dough blocks: potato, nut and nether sourdough pack and unpack, smoke into a Bread Block; Nut Dough and the Nether Sourdough Loaf
+@group A
+@commands `/cdevtest makes` of the blocks, the doughs and the loaf; three crafts in a grid
+@pass 9 dough make the block and back; nut butter and an egg make 3 Nut Dough; the loaf bakes from Nether Wart Sourdough in the furnace, smoker, campfire and oven
+@fails creativedelight/recipes.js, delightful/recipes.js, farmersrespite/recipes.js, baking.js
+@from step7d_report.md; baking/baked-goods #27, B150
+@absent creativedelight:potato_dough_block creativedelight:nut_dough_block creativedelight:nether_sourdough_block creativedelight:nether_sourdough_loaf delightful:nut_dough (new in this build)
+@code kubejs/data/creativedelight/kubejs
+pace 0.3
+> forceload add 288576 31000 288639 31063
+sleep 3
+> pbot spawn fo92 288578.5 -60 31002.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to fo92 30
+> zc3 craft fo92 creativedelight:potato_dough|creativedelight:potato_dough|creativedelight:potato_dough|creativedelight:potato_dough|creativedelight:potato_dough|creativedelight:potato_dough|creativedelight:potato_dough|creativedelight:potato_dough|creativedelight:potato_dough
+expect \[c3\] craft: recipe \S+ -> 1 creativedelight:potato_dough_block\b
+> zc3 craft fo92 creativedelight:potato_dough_block|-|-|-|-|-|-|-|-
+expect \[c3\] craft: recipe \S+ -> 9 creativedelight:potato_dough\b
+> zc3 craft fo92 delightful:nut_dough|delightful:nut_dough|delightful:nut_dough|delightful:nut_dough|delightful:nut_dough|delightful:nut_dough|delightful:nut_dough|delightful:nut_dough|delightful:nut_dough
+expect \[c3\] craft: recipe \S+ -> 1 creativedelight:nut_dough_block\b
+> zc3 craft fo92 creativedelight:nut_dough_block|-|-|-|-|-|-|-|-
+expect \[c3\] craft: recipe \S+ -> 9 delightful:nut_dough\b
+> zc3 craft fo92 farmersrespite:nether_wart_sourdough|farmersrespite:nether_wart_sourdough|farmersrespite:nether_wart_sourdough|farmersrespite:nether_wart_sourdough|farmersrespite:nether_wart_sourdough|farmersrespite:nether_wart_sourdough|farmersrespite:nether_wart_sourdough|farmersrespite:nether_wart_sourdough|farmersrespite:nether_wart_sourdough
+expect \[c3\] craft: recipe \S+ -> 1 creativedelight:nether_sourdough_block\b
+> zc3 craft fo92 creativedelight:nether_sourdough_block|-|-|-|-|-|-|-|-
+expect \[c3\] craft: recipe \S+ -> 9 farmersrespite:nether_wart_sourdough\b
+> cdevtest makes delightful:nut_dough
+expect verb=makes id=\S+ result=delightful:nut_dough\*3 serializer=minecraft:crafting_shapeless
+> cdevtest makes creativedelight:nether_sourdough_loaf
+expect verb=makes id=\S+ result=creativedelight:nether_sourdough_loaf\*\d+ serializer=minecraft:smelting
+expect verb=makes id=\S+ result=creativedelight:nether_sourdough_loaf\*\d+ serializer=minecraft:smoking
+expect verb=makes id=\S+ result=creativedelight:nether_sourdough_loaf\*\d+ serializer=minecraft:campfire_cooking
+expect verb=makes id=\S+ result=creativedelight:nether_sourdough_loaf\*\d+ serializer=creativedelight:baking
+> cdevtest uses creativedelight:nether_sourdough_block
+expect verb=uses id=\S+ .*serializer=minecraft:smoking
+> pbot remove fo92
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zcp|zdy|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## FO-93 | Stew and goat milk by the bucket, bottle and jar: mooshroom, moobloom, goat; the effect survives; a bucket gives four bowls
+@group A
+@commands a mooshroom, a moobloom of one flower and a goat milked with bucket, bottle and jar; a wooden bucket on the mooshroom; the bottle drunk; a bucket with an effect crafted with four bowls
+@pass mushroom and suspicious stew in bucket and bottle, a jar holds stew and goat milk; the wooden bucket stays empty; four suspicious stews keep the effect; the drunk bottle comes back empty
+@fails CowMilk.onMilk, Stews, MilkJar, Moobloom.stewFlower, stews.js
+@from step7c_report.md B136
+@absent creativedelight:mushroom_stew_bucket creativedelight:mushroom_stew_bottle creativedelight:suspicious_stew_bucket creativedelight:suspicious_stew_bottle (new in this build)
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm
+pace 0.3
+> gamerule doMobSpawning false
+> forceload add 288576 31000 288639 31063
+sleep 3
+> pbot spawn fo93 288590.5 -60 31024.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to fo93 30
+> clear fo93
+> effect clear fo93
+> pbot pickup fo93 off
+> summon minecraft:mooshroom 288590.5 -60 31026.5 {NoAI:1b,Age:0,PersistenceRequired:1b,Tags:["fo93m"]}
+> summon moremooblooms:moobloom 288592.5 -60 31024.5 {NoAI:1b,Age:0,PersistenceRequired:1b,Tags:["fo93b"]}
+> summon minecraft:goat 288588.5 -60 31024.5 {NoAI:1b,Age:0,PersistenceRequired:1b,Tags:["fo93g"]}
+sleep 1
+> data get entity @e[tag=fo93b,limit=1] Variant
+> pbot hold fo93 creativedelight:wooden_bucket 1
+> pbot interact fo93 @e[tag=fo93m,limit=1]
+expect verb=pbot\.interact bot=fo93 target=minecraft:mooshroom .*result=FAIL held_after=creativedelight:wooden_bucket\*1
+> pbot hold fo93 minecraft:bucket 1
+> pbot interact fo93 @e[tag=fo93m,limit=1]
+expect verb=pbot\.interact bot=fo93 target=minecraft:mooshroom .*held_after=creativedelight:mushroom_stew_bucket\*1
+> pbot hold fo93 minecraft:glass_bottle 1
+> pbot interact fo93 @e[tag=fo93m,limit=1]
+expect verb=pbot\.interact bot=fo93 target=minecraft:mooshroom .*held_after=creativedelight:mushroom_stew_bottle\*1
+> pbot hold fo93 supplementaries:jar 1
+> pbot interact fo93 @e[tag=fo93m,limit=1]
+> data get entity fo93 SelectedItem
+expect has the following entity data: (?=.*supplementaries:jar)(?=.*mushroom_stew)
+> pbot hold fo93 minecraft:bucket 1
+> pbot interact fo93 @e[tag=fo93b,limit=1]
+expect verb=pbot\.interact bot=fo93 target=moremooblooms:moobloom .*held_after=creativedelight:suspicious_stew_bucket\*1
+> data get entity fo93 SelectedItem
+expect has the following entity data: (?=.*suspicious_stew_bucket)(?=.*Effects)
+> pbot hold fo93 supplementaries:jar 1
+> pbot interact fo93 @e[tag=fo93b,limit=1]
+> data get entity fo93 SelectedItem
+expect has the following entity data: (?=.*supplementaries:jar)(?=.*suspicious_stew)(?=.*Effects)
+> pbot hold fo93 minecraft:glass_bottle 1
+> pbot interact fo93 @e[tag=fo93b,limit=1]
+expect verb=pbot\.interact bot=fo93 target=moremooblooms:moobloom .*held_after=creativedelight:suspicious_stew_bottle\*1
+> pbot hunger fo93 6
+> effect clear fo93
+> pbot eat fo93
+sleep 3
+> data get entity fo93 ActiveEffects
+> data get entity fo93 SelectedItem
+expect has the following entity data: .*minecraft:glass_bottle
+expect has the following entity data: \[\{.*(Duration|forge:id)
+> pbot hold fo93 supplementaries:jar 1
+> pbot interact fo93 @e[tag=fo93g,limit=1]
+> data get entity fo93 SelectedItem
+expect has the following entity data: (?=.*supplementaries:jar)(?=.*goat_milk)
+> clear fo93
+> zc3 craft fo93 creativedelight:suspicious_stew_bucket{Effects:[{EffectId:16,EffectDuration:100}]}|minecraft:bowl|minecraft:bowl|minecraft:bowl|minecraft:bowl|-|-|-|-
+expect \[c3\] craft: recipe \S+ -> 4 minecraft:suspicious_stew\b.*Effects
+> zc3 craft fo93 creativedelight:mushroom_stew_bucket|minecraft:bowl|minecraft:bowl|minecraft:bowl|minecraft:bowl|-|-|-|-
+expect \[c3\] craft: recipe \S+ -> 4 minecraft:mushroom_stew\b
+> kill @e[tag=fo93m]
+> kill @e[tag=fo93b]
+> kill @e[tag=fo93g]
+> pbot remove fo93
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zcp|zdy|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## FO-94 | Cooked fish takes seven more flavors; sugar, cheese and raw fish do not
+@group A
+@commands cooked cod with each of the seven flavors, with sugar and with cheese; raw cod with onion
+@pass seven crafts give flavored cooked cod; the last three give nothing
+@fails flavors.js (families fish/cooked), food_families.json
+@from step7c_report.md B142
+@code development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/flavors.js
+pace 0.3
+> forceload add 288576 31000 288639 31063
+sleep 3
+> pbot spawn fo94 288578.5 -60 31002.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to fo94 30
+> zc3 craft fo94 minecraft:cooked_cod|creativedelight:onion_powder|-|-|-|-|-|-|-
+expect \[c3\] craft: recipe \S+ -> 1 minecraft:cooked_cod\b.*:onion"
+> zc3 craft fo94 minecraft:cooked_cod|creativedelight:garlic_powder|-|-|-|-|-|-|-
+expect \[c3\] craft: recipe \S+ -> 1 minecraft:cooked_cod\b.*:garlic"
+> zc3 craft fo94 minecraft:cooked_cod|barbequesdelight:cumin_powder|-|-|-|-|-|-|-
+expect \[c3\] craft: recipe \S+ -> 1 minecraft:cooked_cod\b.*:cumin"
+> zc3 craft fo94 minecraft:cooked_cod|barbequesdelight:pepper_powder|-|-|-|-|-|-|-
+expect \[c3\] craft: recipe \S+ -> 1 minecraft:cooked_cod\b.*:pepper"
+> zc3 craft fo94 minecraft:cooked_cod|barbequesdelight:chili_powder|-|-|-|-|-|-|-
+expect \[c3\] craft: recipe \S+ -> 1 minecraft:cooked_cod\b.*:chili"
+> zc3 craft fo94 minecraft:cooked_cod|barbequesdelight:honey_mustard_sauce|-|-|-|-|-|-|-
+expect \[c3\] craft: recipe \S+ -> 1 minecraft:cooked_cod\b.*:honey_mustard"
+> zc3 craft fo94 minecraft:cooked_cod|barbequesdelight:buffalo_sauce|-|-|-|-|-|-|-
+expect \[c3\] craft: recipe \S+ -> 1 minecraft:cooked_cod\b.*:buffalo"
+> zc3 craft fo94 minecraft:cooked_cod|minecraft:sugar|-|-|-|-|-|-|-
+> zc3 craft fo94 minecraft:cooked_cod|vintagedelight:cheese_slice|-|-|-|-|-|-|-
+> zc3 craft fo94 minecraft:cod|creativedelight:onion_powder|-|-|-|-|-|-|-
+count \[c3\] craft: recipe \S+ -> \d+ == 7
+> pbot remove fo94
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(zcp|zdy|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## GLD-19 | Golden cakes: seven slices on the Cutting Board and back; the slice gives the bite's food and effects
+@group A
+@commands `/cdevtest makes` of the slices and cakes; seven slices in a grid; a slice eaten
+@pass the board cuts each cake into 7 slices, 7 slices make it again; the golden slice feeds 4 and gives Regeneration, the gilded one 8
+@fails goldenfood/golden.js, GoldenItems.slice
+@from step7d_report.md B147
+@absent goldenfood:golden_cake_slice goldenfood:enchanted_golden_cake_slice (new in this build)
+@code development/creativeDelight/members/golden
+pace 0.3
+> forceload add 288576 31000 288639 31063
+sleep 3
+> pbot spawn gld19 288578.5 -60 31002.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to gld19 30
+> cdevtest makes goldenfood:golden_cake_slice
+> cdevtest makes goldenfood:enchanted_golden_cake_slice
+expect verb=makes id=\S+ result=goldenfood:golden_cake_slice\*7 serializer=farmersdelight:cutting
+expect verb=makes id=\S+ result=goldenfood:enchanted_golden_cake_slice\*7 serializer=farmersdelight:cutting
+> zc3 craft gld19 goldenfood:golden_cake_slice|goldenfood:golden_cake_slice|goldenfood:golden_cake_slice|goldenfood:golden_cake_slice|goldenfood:golden_cake_slice|goldenfood:golden_cake_slice|goldenfood:golden_cake_slice|-|-
+expect \[c3\] craft: recipe \S+ -> 1 goldenfood:golden_cake\b
+> cdevtest food goldenfood:golden_cake_slice
+> cdevtest food goldenfood:enchanted_golden_cake_slice
+look the two food lines: 4 hunger with the effects of a bite, 8 hunger with the gilded effects
+> pbot remove gld19
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zcp|zdy|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## CR-127 | Bone meal does nothing on crops below Y 48: hand, Dispenser and Deployer; at Y 48 it works
+@group A
+@commands wheat at Y 47 and Y 48; 8 Bone Meal by hand, 4 in a Dispenser beside it, 4 in a Deployer above it
+@pass at Y 47 the three wheats stay at age 0 and no Bone Meal is used; at Y 48 each grows and uses some
+@fails CropSeasons.onBonemealDeep, [crop_seasons] deepBoneMeal
+@from step7c_report.md B137
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons/CropSeasons.java
+pace 0.3
+> forceload add 288576 31000 288639 31063
+> gamerule randomTickSpeed 0
+sleep 3
+> setblock 288600 46 31040 minecraft:farmland[moisture=7]
+> setblock 288600 47 31040 minecraft:wheat[age=0]
+> setblock 288604 46 31040 minecraft:farmland[moisture=7]
+> setblock 288604 47 31040 minecraft:wheat[age=0]
+> setblock 288608 46 31040 minecraft:farmland[moisture=7]
+> setblock 288608 47 31040 minecraft:wheat[age=0]
+> cdevtest use 288600 47 31040 held=minecraft:bone_meal*8 face=up
+> cdevtest state 288600 47 31040
+> setblock 288604 47 31041 minecraft:dispenser[facing=north]{Items:[{Slot:0b,id:"minecraft:bone_meal",Count:4b}]}
+> setblock 288604 48 31041 minecraft:redstone_block
+> zpwg9c deployer 288608 49 31040 minecraft:bone_meal 4
+> setblock 288616 47 31040 minecraft:farmland[moisture=7]
+> setblock 288616 48 31040 minecraft:wheat[age=0]
+> setblock 288620 47 31040 minecraft:farmland[moisture=7]
+> setblock 288620 48 31040 minecraft:wheat[age=0]
+> setblock 288624 47 31040 minecraft:farmland[moisture=7]
+> setblock 288624 48 31040 minecraft:wheat[age=0]
+> cdevtest use 288616 48 31040 held=minecraft:bone_meal*8 face=up
+> cdevtest state 288616 48 31040
+> setblock 288620 48 31041 minecraft:dispenser[facing=north]{Items:[{Slot:0b,id:"minecraft:bone_meal",Count:4b}]}
+> setblock 288620 49 31041 minecraft:redstone_block
+> zpwg9c deployer 288624 50 31040 minecraft:bone_meal 4
+sleep 2
+> cdevtest tickwarp 200
+waitlog verb=tickwarp .*end=done 60
+> cdevtest state 288604 47 31040
+> cdevtest state 288608 47 31040
+> cdevtest inv 288604 47 31041
+> cdevtest be 288608 49 31040
+> cdevtest state 288620 48 31040
+> cdevtest state 288624 48 31040
+> cdevtest inv 288620 48 31041
+> cdevtest be 288624 50 31040
+count verb=state pos=2886\d\d,47,31040 state="?minecraft:wheat\[age=0\] == 3
+count verb=state pos=2886\d\d,48,31040 state="?minecraft:wheat\[age=[1-7]\] == 3
+expect verb=use main=minecraft:bone_meal\*8\b
+expect verb=use main=minecraft:bone_meal\*7\b
+expect verb=inv slot=0 item=minecraft:bone_meal\*4\b
+expect verb=inv slot=0 item=minecraft:bone_meal\*3\b
+look the two Deployer lines: 4 Bone Meal left at Y 49, fewer at Y 50
+> gamerule randomTickSpeed 3
+> fill 288600 46 31040 288624 51 31041 minecraft:air
+> kill @e[type=item,x=288576,y=-62,z=31000,dx=64,dy=120,dz=64]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zcp|zdy|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## PETS-26 | Guard wolf while its owner is 60 blocks away: only a zombie right beside it; with the owner back, one at 8 blocks
+@group A
+@commands a wolf on guard, the bot moved 60 blocks off; a zombie at 8 blocks, then one at 2; the bot back and a zombie at 8
+@pass away: no target at 8 blocks, target at 2; owner near: target at 8 blocks; guard=true all the time
+@fails PetGuard.ownerNear, GuardRules.watch, [pets] guardOwnerRange and guardAloneRange
+@from step7c_report.md B139, B143
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/pets
+pace 0.4
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set midnight
+> forceload add 288560 31000 288703 31063
+sleep 3
+> pbot spawn p26 288612.5 -60 31052.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to p26 30
+> clear p26
+> effect clear p26
+> pbot pickup p26 off
+> data get entity p26 UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> setblock 288612 -60 31054 domesticationinnovation:pet_bed_red
+> summon minecraft:wolf 288612.5 -60 31055.5 {Tags:["p26w"],Owner:[I;{U1},{U2},{U3},{U4}],DICommand:0,PersistenceRequired:1b,CitadelData:{HasPetBed:1b,PetBedX:288612,PetBedY:-60,PetBedZ:31054,PetBedDimension:"minecraft:overworld"}}
+sleep 1
+> pbot interact p26 @e[tag=p26w,limit=1]
+sleep 1
+> zcp pet p26w start
+expect \[zcp\] pet start minecraft:wolf .*guard=true
+> tp p26 288672.5 -60 31052.5
+sleep 1
+> summon minecraft:zombie 288620.5 -60 31055.5 {Tags:["p26z"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:100f,Attributes:[{Name:"minecraft:generic.max_health",Base:100d}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+sleep 5
+> zcp pet p26w far8
+expect \[zcp\] pet far8 .*target=none .*
+> kill @e[tag=p26z]
+> execute at @e[tag=p26w,limit=1] run summon minecraft:zombie ~2 ~ ~ {Tags:["p26y"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:100f,Attributes:[{Name:"minecraft:generic.max_health",Base:100d}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+sleep 3
+> zcp pet p26w far2
+expect \[zcp\] pet far2 .*target=(?!none)
+> kill @e[tag=p26y]
+sleep 3
+> tp p26 288612.5 -60 31052.5
+sleep 2
+> summon minecraft:zombie 288620.5 -60 31055.5 {Tags:["p26x"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:100f,Attributes:[{Name:"minecraft:generic.max_health",Base:100d}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+sleep 3
+> zcp pet p26w near8
+expect \[zcp\] pet near8 .*target=(?!none)
+> kill @e[tag=p26x]
+> kill @e[tag=p26w]
+> setblock 288612 -60 31054 minecraft:air
+> pbot remove p26
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zcp|zdy|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SWP-36 | Livingwood, Rubberwood and vertical treated racks and baskets of an older world load as oak or treated ones
+@group A
+@commands birch, jungle and acacia racks and baskets placed and stored; the world saved, their ids renamed to the removed ones while the server is down (rename_ids.py), loaded
+@pass six oak and three treated blocks with their facing, the basket's content and the nine stored items with their counts
+@fails swaps/compartments.json. "0 in level.dat": the rename found no donor (rig)
+@from step7b_report.md, Tests; plan_wood_kitchen.md R10, R19
+@code development/creativeDelight/src/main/resources/data/creativedelight/swaps
+pace 0.3
+> forceload add 288576 31000 288639 31063
+sleep 3
+> setblock 288578 -60 31059 minecraft:stone
+> setblock 288578 -60 31060 creativedelight:birch_spice_rack[facing=south]
+> setblock 288580 -60 31059 minecraft:stone
+> setblock 288580 -60 31060 creativedelight:birch_tool_rack[facing=south]
+> setblock 288582 -60 31060 creativedelight:birch_fruit_basket[facing=south]
+> setblock 288584 -60 31059 minecraft:stone
+> setblock 288584 -60 31060 creativedelight:jungle_spice_rack[facing=south]
+> setblock 288586 -60 31059 minecraft:stone
+> setblock 288586 -60 31060 creativedelight:jungle_tool_rack[facing=south]
+> setblock 288588 -60 31060 creativedelight:jungle_fruit_basket[facing=south]
+> setblock 288590 -60 31059 minecraft:stone
+> setblock 288590 -60 31060 creativedelight:acacia_spice_rack[facing=south]
+> setblock 288592 -60 31059 minecraft:stone
+> setblock 288592 -60 31060 creativedelight:acacia_tool_rack[facing=south]
+> setblock 288594 -60 31060 creativedelight:acacia_fruit_basket[facing=south]
+> data merge block 288582 -60 31060 {Items:[{Slot:0b,id:"minecraft:apple",Count:5b}]}
+> cdevtest inv 288582 -60 31060
+> setblock 288600 -60 31060 minecraft:chest{Items:[{Slot:0b,id:"creativedelight:birch_spice_rack",Count:2b},{Slot:1b,id:"creativedelight:birch_tool_rack",Count:3b},{Slot:2b,id:"creativedelight:birch_fruit_basket",Count:4b},{Slot:3b,id:"creativedelight:jungle_spice_rack",Count:5b},{Slot:4b,id:"creativedelight:jungle_tool_rack",Count:6b},{Slot:5b,id:"creativedelight:jungle_fruit_basket",Count:7b},{Slot:6b,id:"creativedelight:acacia_spice_rack",Count:8b},{Slot:7b,id:"creativedelight:acacia_tool_rack",Count:9b},{Slot:8b,id:"creativedelight:acacia_fruit_basket",Count:10b}]}
+> save-all flush
+waitlog Saved the game 60
+edit cd "$OUT/srv" && python3 -I "$INST/tools/scratch_query/rename_ids.py" "$(sed -n s/^level-name=//p server.properties)" creativedelight:birch_spice_rack=creativedelight:livingwood_spice_rack creativedelight:birch_tool_rack=creativedelight:livingwood_tool_rack creativedelight:birch_fruit_basket=creativedelight:livingwood_fruit_basket creativedelight:jungle_spice_rack=creativedelight:rubberwood_spice_rack creativedelight:jungle_tool_rack=creativedelight:rubberwood_tool_rack creativedelight:jungle_fruit_basket=creativedelight:rubberwood_fruit_basket creativedelight:acacia_spice_rack=creativedelight:vertical_treated_wood_spice_rack creativedelight:acacia_tool_rack=creativedelight:vertical_treated_wood_tool_rack creativedelight:acacia_fruit_basket=creativedelight:vertical_treated_wood_fruit_basket
+restart
+> forceload add 288576 31000 288639 31063
+sleep 4
+> cdevtest state 288578 -60 31060
+expect verb=state pos=288578,-60,31060 state="?creativedelight:oak_spice_rack\[facing=south
+> cdevtest state 288580 -60 31060
+expect verb=state pos=288580,-60,31060 state="?creativedelight:oak_tool_rack\[facing=south
+> cdevtest state 288582 -60 31060
+expect verb=state pos=288582,-60,31060 state="?creativedelight:oak_fruit_basket\[facing=south
+> cdevtest state 288584 -60 31060
+expect verb=state pos=288584,-60,31060 state="?creativedelight:oak_spice_rack\[facing=south
+> cdevtest state 288586 -60 31060
+expect verb=state pos=288586,-60,31060 state="?creativedelight:oak_tool_rack\[facing=south
+> cdevtest state 288588 -60 31060
+expect verb=state pos=288588,-60,31060 state="?creativedelight:oak_fruit_basket\[facing=south
+> cdevtest state 288590 -60 31060
+expect verb=state pos=288590,-60,31060 state="?creativedelight:treated_wood_spice_rack\[facing=south
+> cdevtest state 288592 -60 31060
+expect verb=state pos=288592,-60,31060 state="?creativedelight:treated_wood_tool_rack\[facing=south
+> cdevtest state 288594 -60 31060
+expect verb=state pos=288594,-60,31060 state="?creativedelight:treated_wood_fruit_basket\[facing=south
+> cdevtest inv 288600 -60 31060
+expect verb=inv slot=0 item=creativedelight:oak_spice_rack\*2\b
+expect verb=inv slot=1 item=creativedelight:oak_tool_rack\*3\b
+expect verb=inv slot=2 item=creativedelight:oak_fruit_basket\*4\b
+expect verb=inv slot=3 item=creativedelight:oak_spice_rack\*5\b
+expect verb=inv slot=4 item=creativedelight:oak_tool_rack\*6\b
+expect verb=inv slot=5 item=creativedelight:oak_fruit_basket\*7\b
+expect verb=inv slot=6 item=creativedelight:treated_wood_spice_rack\*8\b
+expect verb=inv slot=7 item=creativedelight:treated_wood_tool_rack\*9\b
+expect verb=inv slot=8 item=creativedelight:treated_wood_fruit_basket\*10\b
+> data get block 288582 -60 31060
+expect following block data: .*minecraft:apple
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zcp|zdy|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

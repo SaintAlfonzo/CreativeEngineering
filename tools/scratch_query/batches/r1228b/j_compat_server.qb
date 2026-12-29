@@ -629,7 +629,7 @@ reject (\[zcp\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|
 
 ## PETS-22 | Marking: sugar glider, axolotl and frog on guard make a zombie glow and do not fight it; at most one mark in 10 s
 @group A
-@commands the three pets that slept, each alone in a glass pen 40 blocks from the next, clicked in wander; a zombie at 6 blocks; the ticks until its next line read about 4, 8 and 14 s after the zombie came
+@commands the three pets that slept, 30 blocks apart, the owner in the middle (within 32 blocks, B139), clicked in wander; a zombie at 6 blocks; the ticks until its next line read about 4, 8 and 14 s after the zombie came
 @pass guard=true for all three; each zombie glows once, keeps 20 health and is no target; the wait runs down from 4 to 8 s and is long again at 14 s: one mark in 10 s
 @fails guard=false for one: Domestication Innovation's own NBT keys (Tamed, DICommand) or PetGuard.scheme; no glow: line of sight, PetGuard.onLivingTick; damage: PetGuard.attacks (the tag guard_pets, brain mobs)
 @from step6_3b_results.md test Marking; B116
@@ -649,17 +649,21 @@ sleep 1
 > pbot pickup ptd off
 > data get entity ptd UUID
 capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
-> summon alexsmobs:sugar_glider 292074.5 -60 31060.5 {Tags:["p22s"],Owner:[I;{U1},{U2},{U3},{U4}],SugarGliderCommand:0,PersistenceRequired:1b,CitadelData:{HasPetBed:1b,PetBedX:292076,PetBedY:-60,PetBedZ:31060,PetBedDimension:"minecraft:overworld"}}
-> summon minecraft:axolotl 292108.5 -60 31060.5 {Tags:["p22a"],Owner:[I;{U1},{U2},{U3},{U4}],Tamed:1b,DICommand:0,PersistenceRequired:1b,CitadelData:{HasPetBed:1b,PetBedX:292110,PetBedY:-60,PetBedZ:31060,PetBedDimension:"minecraft:overworld"}}
-> summon minecraft:frog 292144.5 -60 31060.5 {Tags:["p22f"],Owner:[I;{U1},{U2},{U3},{U4}],Tamed:1b,DICommand:0,PersistenceRequired:1b,CitadelData:{HasPetBed:1b,PetBedX:292146,PetBedY:-60,PetBedZ:31060,PetBedDimension:"minecraft:overworld"}}
+> summon alexsmobs:sugar_glider 292082.5 -60 31060.5 {Tags:["p22s"],Owner:[I;{U1},{U2},{U3},{U4}],SugarGliderCommand:0,PersistenceRequired:1b,CitadelData:{HasPetBed:1b,PetBedX:292084,PetBedY:-60,PetBedZ:31060,PetBedDimension:"minecraft:overworld"}}
+> summon minecraft:axolotl 292112.5 -60 31060.5 {Tags:["p22a"],Owner:[I;{U1},{U2},{U3},{U4}],Tamed:1b,DICommand:0,PersistenceRequired:1b,CitadelData:{HasPetBed:1b,PetBedX:292114,PetBedY:-60,PetBedZ:31060,PetBedDimension:"minecraft:overworld"}}
+> summon minecraft:frog 292142.5 -60 31060.5 {Tags:["p22f"],Owner:[I;{U1},{U2},{U3},{U4}],Tamed:1b,DICommand:0,PersistenceRequired:1b,CitadelData:{HasPetBed:1b,PetBedX:292144,PetBedY:-60,PetBedZ:31060,PetBedDimension:"minecraft:overworld"}}
+sleep 1
+> tp ptd 292080.5 -60 31060.5
 sleep 1
 > pbot interact ptd @e[tag=p22s,limit=1]
-> tp ptd 292106.5 -60 31060.5
+> tp ptd 292110.5 -60 31060.5
 sleep 1
 > pbot interact ptd @e[tag=p22a,limit=1]
-> tp ptd 292142.5 -60 31060.5
+> tp ptd 292140.5 -60 31060.5
 sleep 1
 > pbot interact ptd @e[tag=p22f,limit=1]
+sleep 1
+> tp ptd 292112.5 -60 31058.5
 sleep 1
 > zcp pet p22s glider
 > zcp pet p22a axolotl
@@ -667,9 +671,9 @@ sleep 1
 expect \[zcp\] pet glider alexsmobs:sugar_glider command=0 .*guard=true
 expect \[zcp\] pet axolotl minecraft:axolotl command=0 .*guard=true
 expect \[zcp\] pet frog minecraft:frog command=0 .*guard=true
-> summon minecraft:zombie 292080.5 -60 31060.5 {Tags:["p22zs"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
-> summon minecraft:zombie 292114.5 -60 31060.5 {Tags:["p22za"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
-> summon minecraft:zombie 292150.5 -60 31060.5 {Tags:["p22zf"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+> summon minecraft:zombie 292088.5 -60 31060.5 {Tags:["p22zs"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+> summon minecraft:zombie 292118.5 -60 31060.5 {Tags:["p22za"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+> summon minecraft:zombie 292148.5 -60 31060.5 {Tags:["p22zf"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:20f,Attributes:[{Name:"minecraft:generic.max_health",Base:20d}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
 sleep 1.2
 > zcp mob p22zs zglider
 > zcp mob p22za zaxolotl

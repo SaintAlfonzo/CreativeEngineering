@@ -1,0 +1,204 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, steps 7e and 7f (2026-12-28): Salt Lick, Courier Spawn Point, whale oil boiling. World group A (superflat).
+# Area x 287560 to 287607, z 31000 to 31047. The old-world lines (SWP-33, SWP-34) are in n_old_licks.qb.
+
+@@section 1
+@@title 1.4.0 steps 7e and 7f: Salt Lick, Courier Spawn Point, whale oil boiling state
+@@family server/player/food
+@@feature salt farming_for_blockheads food
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=false
+@@jars creativedelight creativecommon creativeatmosphere creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/art_7e.md
+@@code development/creativeDelight/members/hearth/src/main/java/com/SaintAlfonzo/creativedelight/hearth/salt development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/fats
+
+## HNH-104 | Salt Lick: recipe, layers put back by hand and dispenser, wax, drops, the empty tray, plain Rock Salt Blocks
+@group A
+@commands the recipe in a 3x3 grid; Rock Salt on licks of 1, 2 and 3 layers; a dispenser; honeycomb and axe; loot of a full, a worn and an empty lick; a Rock Salt Block set, placed and clicked
+@pass 4 Rock Salt Blocks and 2 Spruce Slabs give 1 Salt Lick, 4 Rock Salt still a Rock Salt Block; one Rock Salt adds one layer, a full lick and the tray take none; waxing keeps the layers; a full lick drops plain, a worn one with its layers, the tray 2 Spruce Slabs; a Rock Salt Block stays salt:raw_rock_salt_block and takes no honeycomb
+@fails crow_salt_recipes.js, SaltLick, SaltEvents, loot tables salt_lick and salt_lick_tray
+@from art_7e.md; B152, B153, B155
+@absent hearthandharvest:salt_lick hearthandharvest:salt_lick_tray (new in this build, not in the dumps before r1228dump3)
+@code development/creativeDelight/members/hearth/src/main/java/com/SaintAlfonzo/creativedelight/hearth/salt kubejs/data/creativedelight/kubejs/hearthandharvest
+pace 0.4
+> gamerule doMobSpawning false
+> forceload add 287560 31000 287607 31047
+sleep 3
+> pbot spawn hnh104 287562.5 -60 31002.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to hnh104 30
+> clear hnh104
+> pbot pickup hnh104 off
+> zc3 craft hnh104 salt:raw_rock_salt_block|salt:raw_rock_salt_block|-|salt:raw_rock_salt_block|salt:raw_rock_salt_block|-|minecraft:spruce_slab|minecraft:spruce_slab|-
+expect \[c3\] craft: recipe \S+ -> 1 hearthandharvest:salt_lick\b
+> zc3 craft hnh104 salt:raw_rock_salt|salt:raw_rock_salt|-|salt:raw_rock_salt|salt:raw_rock_salt|-|-|-|-
+expect \[c3\] craft: recipe \S+ -> 1 salt:raw_rock_salt_block\b
+> setblock 287566 -60 31004 hearthandharvest:salt_lick[layers=1]
+> cdevtest use 287566 -60 31004 held=salt:raw_rock_salt*4 face=north
+> cdevtest state 287566 -60 31004
+expect verb=state pos=287566,-60,31004 state="?hearthandharvest:salt_lick\[layers=2,waxed=false\]
+> cdevtest use 287566 -60 31004 held=salt:raw_rock_salt*4 face=north
+> cdevtest state 287566 -60 31004
+expect verb=state pos=287566,-60,31004 state="?hearthandharvest:salt_lick\[layers=3,waxed=false\]
+> cdevtest use 287566 -60 31004 held=salt:raw_rock_salt*4 face=north
+expect verb=use main=salt:raw_rock_salt\*4 off=empty state="?hearthandharvest:salt_lick\[layers=3
+> setblock 287570 -60 31004 hearthandharvest:salt_lick[layers=2]
+> cdevtest use 287570 -60 31004 held=minecraft:honeycomb face=north
+> cdevtest state 287570 -60 31004
+expect verb=state pos=287570,-60,31004 state="?hearthandharvest:salt_lick\[layers=2,waxed=true\]
+> cdevtest loot 287570 -60 31004 tool=minecraft:iron_pickaxe rolls=1
+expect verb=loot .*drops=\S*hearthandharvest:salt_lick\S*:1\b
+> cdevtest use 287570 -60 31004 held=minecraft:iron_axe face=north
+> cdevtest state 287570 -60 31004
+expect verb=state pos=287570,-60,31004 state="?hearthandharvest:salt_lick\[layers=2,waxed=false\]
+> cdevtest break 287570 -60 31004 held=minecraft:iron_pickaxe keep
+sleep 1
+> data get entity @e[type=item,limit=1,sort=nearest,x=287570,y=-60,z=31004,distance=..4] Item
+expect has the following entity data: (?=.*hearthandharvest:salt_lick)(?=.*BlockStateTag)(?=.*layers: "2")
+> kill @e[type=item,x=287570,y=-60,z=31004,distance=..4]
+> setblock 287574 -60 31004 hearthandharvest:salt_lick
+> cdevtest break 287574 -60 31004 held=minecraft:iron_pickaxe keep
+sleep 1
+> data get entity @e[type=item,limit=1,sort=nearest,x=287574,y=-60,z=31004,distance=..4] Item
+expect has the following entity data: (?!.*BlockStateTag)(?=.*hearthandharvest:salt_lick)
+> kill @e[type=item,x=287574,y=-60,z=31004,distance=..4]
+> setblock 287578 -60 31004 hearthandharvest:salt_lick_tray
+> cdevtest use 287578 -60 31004 held=salt:raw_rock_salt*4 face=north
+> cdevtest state 287578 -60 31004
+expect verb=state pos=287578,-60,31004 state="?hearthandharvest:salt_lick_tray
+> cdevtest loot 287578 -60 31004 tool=none rolls=1
+expect verb=loot .*drops=\S*minecraft:spruce_slab:2\b
+> setblock 287582 -60 31004 hearthandharvest:salt_lick[layers=2]
+> setblock 287582 -60 31005 minecraft:dispenser[facing=north]
+> data merge block 287582 -60 31005 {Items:[{Slot:0b,id:"salt:raw_rock_salt",Count:4b}]}
+> setblock 287582 -59 31005 minecraft:redstone_block
+sleep 1
+> cdevtest state 287582 -60 31004
+expect verb=state pos=287582,-60,31004 state="?hearthandharvest:salt_lick\[layers=3,waxed=false\]
+> setblock 287586 -60 31004 salt:raw_rock_salt_block
+> cdevtest use 287590 -61 31004 held=salt:raw_rock_salt_block face=up stand=287588,-60,31004
+> cdevtest use 287590 -60 31004 held=minecraft:honeycomb face=north
+> cdevtest state 287586 -60 31004
+> cdevtest state 287590 -60 31004
+expect verb=state pos=287586,-60,31004 state="?salt:raw_rock_salt_block
+expect verb=state pos=287590,-60,31004 state="?salt:raw_rock_salt_block
+> cdevtest tagsof hearthandharvest:salt_lick
+expect verb=tagsof .*melting/salt\b
+> cdevtest tag block creativeatmosphere:melting/salt
+reject verb=tag .*melting/salt n=\d+ ids=\S*salt_lick_tray
+> pbot remove hnh104
+bootreject Salt lick POI clash
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## HNH-105 | Salt Lick: cows lick the last layer off, the empty tray stays and 1 Salt drops; a Rock Salt Block beside them is left alone
+@group A
+@commands four cows and a bot in a 13x13 pen with a lick of 1 layer and a Rock Salt Block, `tickwarp 12000`
+@pass the lick is a salt_lick_tray and 1 Salt lies near it, the Rock Salt Block is unchanged
+@fails StayNearSaltGoal, SaltLick.wear, the POI type. Still 1 layer with four cows alive: about 40 licks at 1 in 8, so a FAIL
+@from art_7e.md; B152, B155
+@absent hearthandharvest:salt_lick hearthandharvest:salt_lick_tray (new in this build, not in the dumps before r1228dump3)
+@code development/creativeDelight/members/hearth/src/main/java/com/SaintAlfonzo/creativedelight/hearth/salt
+pace 0.4
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 1000
+> forceload add 287560 31000 287607 31047
+sleep 3
+> fill 287590 -60 31020 287602 -60 31020 minecraft:oak_fence
+> fill 287590 -60 31032 287602 -60 31032 minecraft:oak_fence
+> fill 287590 -60 31020 287590 -60 31032 minecraft:oak_fence
+> fill 287602 -60 31020 287602 -60 31032 minecraft:oak_fence
+> pbot spawn hnh105 287596.5 -60 31026.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to hnh105 30
+> clear hnh105
+> pbot pickup hnh105 off
+> setblock 287594 -60 31026 hearthandharvest:salt_lick[layers=1]
+> setblock 287599 -60 31026 salt:raw_rock_salt_block
+> summon minecraft:cow 287596 -60 31023 {PersistenceRequired:1b}
+> summon minecraft:cow 287596 -60 31029 {PersistenceRequired:1b}
+> summon minecraft:cow 287598 -60 31023 {PersistenceRequired:1b}
+> summon minecraft:cow 287598 -60 31029 {PersistenceRequired:1b}
+> cdevtest tickwarp 5500
+waitlog verb=tickwarp end=done ticks=5500 600
+> cdevtest items 287594 -60 31026 3 keep
+> cdevtest tickwarp 5500
+waitlog verb=tickwarp end=done ticks=5500 600
+> cdevtest items 287594 -60 31026 3 keep
+> cdevtest state 287594 -60 31026
+> cdevtest state 287599 -60 31026
+> cdevtest entities 287596 -60 31026 9 type=minecraft:cow
+expect verb=state pos=287594,-60,31026 state="?hearthandharvest:salt_lick_tray
+expect verb=items items=\S*vintagedelight:salt_dust:1\b
+expect verb=state pos=287599,-60,31026 state="?salt:raw_rock_salt_block
+> pbot remove hnh105
+> kill @e[type=minecraft:cow,x=287596,y=-60,z=31026,distance=..12]
+> gamerule doDaylightCycle true
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SHB-29 | Courier Spawn Point: planks, cartography table and chest make one; the front faces the placer
+@group A
+@commands the recipe in a 3x3 grid, the old trapdoor recipe, one placed facing each of two ways, loot
+@pass 1 Courier Spawn Point from PPP / PTP / PCP with mixed planks; 8 trapdoors around a chest give none; placed looking south it faces north; it drops itself
+@fails shipping_bin.js, CourierSpawnBlock.getStateForPlacement
+@from art_7e.md; B151, B154
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/shippingbin/CourierSpawnBlock.java kubejs/data/creativedelight/kubejs/creativedelight/shipping_bin.js
+pace 0.4
+> forceload add 287560 31000 287607 31047
+sleep 3
+> pbot spawn shb29 287566.5 -60 31012.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to shb29 30
+> clear shb29
+> pbot pickup shb29 off
+> zc3 craft shb29 minecraft:oak_planks|minecraft:spruce_planks|minecraft:oak_planks|minecraft:birch_planks|minecraft:cartography_table|minecraft:oak_planks|minecraft:oak_planks|minecraft:chest|minecraft:oak_planks
+expect \[c3\] craft: recipe \S+ -> 1 farmingforblockheads:courier_spawn\b
+> zc3 craft shb29 minecraft:oak_trapdoor|minecraft:oak_trapdoor|minecraft:oak_trapdoor|minecraft:oak_trapdoor|minecraft:chest|minecraft:oak_trapdoor|minecraft:oak_trapdoor|minecraft:oak_trapdoor|minecraft:oak_trapdoor
+reject \[c3\] craft: recipe \S*courier_spawn\S* -> .*\n.*trapdoor
+> pbot hold shb29 farmingforblockheads:courier_spawn 2
+> tp shb29 287566.5 -60 31012.5 0 45
+sleep 1
+> pbot use shb29 287566 -61 31014 up
+sleep 1
+> cdevtest state 287566 -60 31014
+expect verb=state pos=287566,-60,31014 state="?farmingforblockheads:courier_spawn\[facing=north\]
+> cdevtest loot 287566 -60 31014 tool=none rolls=1
+expect verb=loot .*drops=\S*farmingforblockheads:courier_spawn:1\b
+> pbot remove shb29
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## FO-91 | Whale oil cauldron: the boiling state follows the heat below, the step to oil and the time stay
+@group A
+@commands Blubber into a cauldron on stone, a lit campfire put below, put out, lit again; the scheduled step after 480 ticks
+@pass full without heat boiling=false; with a lit campfire below boiling=true at once, false when it goes out, true when lit again; then level 2 with oil=true, boiling=false; two Blubber over heat never boil
+@fails WhaleOilCauldronBlock.updateShape, tick
+@from B156; the look is CQ-FO-87
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/fats/WhaleOilCauldronBlock.java
+pace 0.2
+> forceload add 287560 31000 287607 31047
+sleep 3
+> setblock 287570 -60 31024 minecraft:stone
+> setblock 287570 -59 31024 minecraft:cauldron
+> cdevtest use 287570 -59 31024 held=creativedelight:blubber*4 face=north
+> cdevtest use 287570 -59 31024 held=creativedelight:blubber*4 face=north
+> cdevtest use 287570 -59 31024 held=creativedelight:blubber*4 face=north
+> cdevtest state 287570 -59 31024
+expect verb=state pos=287570,-59,31024 state="?creativedelight:whale_oil_cauldron\[boiling=false,level=3,oil=false\]
+> setblock 287570 -60 31024 minecraft:campfire[lit=true]
+> cdevtest state 287570 -59 31024
+expect verb=state pos=287570,-59,31024 state="?creativedelight:whale_oil_cauldron\[boiling=true,level=3,oil=false\]
+> setblock 287570 -60 31024 minecraft:campfire[lit=false]
+> cdevtest state 287570 -59 31024
+expect verb=state pos=287570,-59,31024 state="?creativedelight:whale_oil_cauldron\[boiling=false,level=3,oil=false\]
+> setblock 287570 -60 31024 minecraft:campfire[lit=true]
+> cdevtest state 287570 -59 31024
+expect verb=state pos=287570,-59,31024 state="?creativedelight:whale_oil_cauldron\[boiling=true,level=3,oil=false\]
+> setblock 287574 -60 31024 minecraft:campfire[lit=true]
+> setblock 287574 -59 31024 creativedelight:whale_oil_cauldron[level=2]
+> cdevtest state 287574 -59 31024
+expect verb=state pos=287574,-59,31024 state="?creativedelight:whale_oil_cauldron\[boiling=false,level=2,oil=false\]
+sleep 26
+> cdevtest state 287570 -59 31024
+expect verb=state pos=287570,-59,31024 state="?creativedelight:whale_oil_cauldron\[boiling=false,level=2,oil=true\]
+> cdevtest state 287574 -59 31024
+count verb=state pos=287574,-59,31024 state="?creativedelight:whale_oil_cauldron\[boiling=false,level=2,oil=false\] == 2
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded)

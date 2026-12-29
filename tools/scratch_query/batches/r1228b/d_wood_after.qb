@@ -21,10 +21,10 @@
 ## PF-129 | Wood cut: boot log on an old world
 @group A
 @commands boot log of the current jars on the saved before world
-@pass 698 Every Compat blocks and 409 other ids cut, one wood merged into oak, the four Create: Dreams & Desires woods, Lightman's Currency and Dramatic Doors Biomes O' Plenty parts and river left out; no survivor missing, no track material lost, no dictionary id missing
+@pass 700 Every Compat blocks and 409 other ids cut, one wood merged into oak, the four Create: Dreams & Desires woods, Lightman's Currency and Dramatic Doors Biomes O' Plenty parts and river left out; no survivor missing, no track material lost, no dictionary id missing
 @fails counts: creativecommon/block_cuts.csv and mod_block_cuts.csv; a missing "left out" line: that mixin did not apply (mod version range in CommonMixinPlugin); `survivor is not registered`: a target in swaps/block_cuts.json or mod_block_cuts.json
 @from wood-recipes #2, performance-and-server #53
-bootexpect \[block cuts\] 698 Every Compat blocks listed as cut
+bootexpect \[block cuts\] 700 Every Compat blocks listed as cut
 bootexpect \[block cuts\] 409 block and item ids of cut woods of other mods listed
 bootexpect 1 woods merged into oak
 bootexpect \[block cuts\] Create: Dreams & Desires Rose wood left out

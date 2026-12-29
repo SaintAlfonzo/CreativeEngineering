@@ -960,11 +960,11 @@ expect \[zdy\] collar sheep_2 color=white used=0$
 > forceload remove 294336 31008 294351 31023
 reject (\[zdy\] (error|note no trader)|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|No player was found|no such bot|no such item|That position is not loaded)
 
-## DY-28 | A dyed sharestone links to its new color and keeps name, id and owner, also after a reload; a mossy waystone soaped from either half stays the same waystone
+## DY-28 | Dye and soap leave a placed sharestone alone (B144); a mossy waystone soaped from either half stays the same waystone
 @group A
-@commands two sharestones, a plain and a red one, get names; red dye on the plain one, blue on its upper half, area unloaded and loaded, soap; the list of each color is read after every step; two named mossy waystones get soap on the lower and on the upper half
-@pass dyStoneA is listed under red, then blue, then plain, and only there; both halves show the same type, name, id and owner before and after; the waystones are waystones:waystone on both halves with name and id as before
-@fails type wrong or listed twice: SwapExtras.after. valid=false: the record was dropped with the old block. Only one half changed: BlockParts
+@commands two sharestones, a plain and a red one, get names; red and blue dye on the plain one, soap on the red one, on both halves; two named mossy waystones get soap on the lower and on the upper half
+@pass the four clicks change nothing and use nothing, both stones stay in the list of their color; the waystones are waystones:waystone on both halves with name and id as before
+@fails a dyed sharestone: SwapExtras.before. Only one half changed: BlockParts
 @from step6_3d_results.md test Sharestone; dyeing.md 2
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/SwapExtras.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/BlockParts.java
 pace 0.4
@@ -990,51 +990,22 @@ capture A \[zdy\] stone start half=0 .* id=(\S+) owner=(\S+) at=
 capture L \[zdy\] stone mlow half=0 .* id=(\S+) owner=
 > zdy stone 294368 -60 31012 mhigh
 capture H \[zdy\] stone mhigh half=0 .* id=(\S+) owner=
-> zdy links red red0
-> zdy click dysa minecraft:red_dye 294356 -60 31012 waystones:red_sharestone to_red
-> zdy links red red1
+> zdy click dysa minecraft:red_dye 294356 -60 31012 = dye_low
+> zdy click dysa minecraft:blue_dye 294356 -59 31012 = dye_high
+> zdy click dysa supplementaries:soap 294360 -60 31012 = soap_low
+> zdy click dysa supplementaries:soap 294360 -59 31012 = soap_high
+> zdy stone 294356 -60 31012 {A1}_{A2}
 > zdy links plain plain1
-> zdy click dysa minecraft:blue_dye 294356 -59 31012 waystones:blue_sharestone to_blue
-> zdy links red red2
-> zdy links blue blue2
-# save and load the area again
-> tp dysa 295000 -60 31600
-> forceload remove 294352 31008 294383 31023
-sleep 60
-> data get block 294366 -61 31012
-expect That position is not loaded
-> forceload add 294352 31008 294383 31023
-sleep 4
-> tp dysa 294366 -60 31010
-sleep 1
-> zdy stone 294356 -60 31012 {A1}_{A2}
-> zdy links blue blue3
-> zdy click dysa supplementaries:soap 294356 -60 31012 waystones:sharestone to_plain
-> zdy links plain plain4
-> zdy links blue blue4
-> zdy stone 294356 -60 31012 {A1}_{A2}
+> zdy links red red1
 > zdy click dysa supplementaries:soap 294364 -60 31012 waystones:waystone moss_low
 > zdy stone 294364 -60 31012 low_{L1}
 > zdy click dysa supplementaries:soap 294368 -59 31012 waystones:waystone moss_high
 > zdy stone 294368 -60 31012 high_{H1}
-count \[zdy\] click (to_red|to_blue|to_plain|moss_low|moss_high) ok=true .*ground=0 == 5
-expect \[zdy\] links red0 n=\d+ (?!.*dyStoneA)
-expect \[zdy\] links red0 n=\d+ .*\bdyStoneB\b
-expect \[zdy\] links red1 n=\d+ .*\bdyStoneA\b
+count \[zdy\] click (dye|soap)_(low|high) ok=true .*used=0 == 4
+count \[zdy\] click (moss_low|moss_high) ok=true .*ground=0 == 2
+expect \[zdy\] links plain1 n=\d+ .*\bdyStoneA\b
 expect \[zdy\] links red1 n=\d+ .*\bdyStoneB\b
-expect \[zdy\] links plain1 n=\d+ (?!.*dyStoneA)
-expect \[zdy\] links plain1 n=\d+ (?!.*dyStoneB)
-expect \[zdy\] links red2 n=\d+ (?!.*dyStoneA)
-expect \[zdy\] links red2 n=\d+ .*\bdyStoneB\b
-expect \[zdy\] links blue2 n=\d+ .*\bdyStoneA\b
-expect \[zdy\] links blue2 n=\d+ (?!.*dyStoneB)
-expect \[zdy\] links blue3 n=\d+ .*\bdyStoneA\b
-expect \[zdy\] links blue3 n=\d+ (?!.*dyStoneB)
-expect \[zdy\] links plain4 n=\d+ .*\bdyStoneA\b
-expect \[zdy\] links plain4 n=\d+ (?!.*dyStoneB)
-expect \[zdy\] links blue4 n=\d+ (?!.*dyStoneA)
-expect \[zdy\] links blue4 n=\d+ (?!.*dyStoneB)
-count \[zdy\] stone ([0-9a-f-]+)_(\S+) half=\d block=waystones:blue_sharestone valid=true type=waystones:blue_sharestone name=dyStoneA id=\1 owner=\2 at=294356, -60, 31012 == 2
+expect \[zdy\] links red1 n=\d+ (?!.*dyStoneA)
 count \[zdy\] stone ([0-9a-f-]+)_(\S+) half=\d block=waystones:sharestone valid=true type=waystones:sharestone name=dyStoneA id=\1 owner=\2 at=294356, -60, 31012 == 2
 count \[zdy\] stone low_(\S+) half=\d block=waystones:waystone valid=true type=waystones:waystone name=dyMossLow id=\1 owner= == 2
 count \[zdy\] stone high_(\S+) half=\d block=waystones:waystone valid=true type=waystones:waystone name=dyMossHigh id=\1 owner= == 2

@@ -820,12 +820,13 @@ count verb=entities type=minecraft:item (?=.*fermenting_jar)(?=.*minecraft:diamo
 > pbot remove vtd91
 reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
 
-## FO-82 | Cow milk runs out: a bucket and two bottles, the third refused, a bucket again after 65 s; the same for a wooden bucket and a Deployer
+## FO-82 | Cow milk runs out: a bucket and two bottles, the third refused, a bucket again after 255 s (B136: 4 mB a second); the same for a wooden bucket and a Deployer
 @group A
-@commands one cow milked by hand with a bucket, three bottles and a wooden bucket, then again after 1300 ticks; a mooshroom and a goat with two buckets each; two Deployers with 8 buckets over a cow for 500 ticks
-@pass bucket and two bottles fill, the third bottle and the wooden bucket are refused and stay empty in the hand; after the wait the wooden bucket fills; the mooshroom refuses its second bucket, the goat does not; each Deployer has filled one bucket and its cow holds 500 mB
+@commands one cow milked by hand with a bucket, three bottles and a wooden bucket, then again after 5100 ticks; a mooshroom and a goat with two buckets each; two Deployers with 8 buckets over a cow for 500 ticks
+@pass bucket and two bottles fill, the third bottle and the wooden bucket are refused and stay empty in the hand; after the wait the wooden bucket fills; the mooshroom gives a Mushroom Stew Bucket and refuses the second, the goat gives milk without limit; each Deployer has filled one bucket and its cow holds 500 mB
 @fails CowMilk.onMilk, [cow_milk] in creativedelight-common.toml, hearthandharvest-common.toml bottleMilking. No milk bucket at all in a Deployer: the zpwg9c rig (cow two below the Deployer)
 @from test lines 18 and 19 of step4b_results.md
+@absent creativedelight:mushroom_stew_bucket (new in this build)
 @code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm
 pace 0.3
 > gamerule doMobSpawning false
@@ -857,11 +858,11 @@ expect Found 2 matching items on player fo82
 > pbot hold fo82 creativedelight:wooden_bucket 1
 > pbot interact fo82 @e[tag=fo82a,limit=1]
 expect verb=pbot\.interact bot=fo82 .*result=FAIL held_after=creativedelight:wooden_bucket\*1
-> cdevtest tickwarp 1300
-waitlog verb=tickwarp .*end=done 120
+> cdevtest tickwarp 5100
+waitlog verb=tickwarp .*end=done 400
 > pbot interact fo82 @e[tag=fo82a,limit=1]
 expect verb=pbot\.interact bot=fo82 .*held_after=creativedelight:wooden_milk_bucket\*1
-# a mooshroom has the same store, a goat none
+# a mooshroom has the same store but gives stew, a goat has none
 > pbot hold fo82 minecraft:bucket 1
 > pbot interact fo82 @e[tag=fo82m,limit=1]
 > pbot hold fo82 minecraft:bucket 1
@@ -872,9 +873,10 @@ count verb=pbot\.interact bot=fo82 .*result=FAIL held_after=minecraft:bucket\*1 
 > pbot interact fo82 @e[tag=fo82g,limit=1]
 > pbot hold fo82 minecraft:bucket 1
 > pbot interact fo82 @e[tag=fo82g,limit=1]
-# 1 cow, 1 mooshroom, 2 goat; a refused bucket would make it 3
-count verb=pbot\.interact bot=fo82 .*held_after=(minecraft:milk_bucket|hearthandharvest:goat_milk_bucket)\*1 == 4
-# two Deployers with 8 buckets each, run for 500 ticks: a second milking needs 625 more
+expect verb=pbot\.interact bot=fo82 target=minecraft:mooshroom .*held_after=creativedelight:mushroom_stew_bucket\*1
+# 1 cow, 2 goat
+count verb=pbot\.interact bot=fo82 .*held_after=(minecraft:milk_bucket|hearthandharvest:goat_milk_bucket)\*1 == 3
+# two Deployers with 8 buckets each, run for 500 ticks: a second milking needs 2000 more
 > summon minecraft:cow 287070.5 -60 31024.5 {NoAI:1b,Age:0,PersistenceRequired:1b,Tags:["fo82d1"]}
 > summon minecraft:cow 287084.5 -60 31024.5 {NoAI:1b,Age:0,PersistenceRequired:1b,Tags:["fo82d2"]}
 > zpwg9c deployer 287070 -58 31024 minecraft:bucket 8

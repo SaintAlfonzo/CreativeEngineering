@@ -1,0 +1,133 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 7e (2026-12-28): old salt licks through the swap list. Section 1 runs on the wood world with the old jars (boot D1b,
+# prep of d_wood_before.qb on an empty world), section 2 on the current jars (D2): region/r.568.58.mca of the first world is copied
+# into the D2 world, whose saved registry has the same old ids. Area x 291040 to 291071, z 30000 to 30031.
+
+@@section 1
+@@title 1.4.0 step 7e, before boot: worn, waxed and placed licks and their items
+@@family server/jarsets/pack
+@@feature salt
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativecommon creativedelight creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/art_7e.md
+@@code development/creativeDelight/src/main/resources/data/creativedelight/swaps
+
+## SWP-33 | Old licks, before: all eight blocks placed, seven items in a chest, a Rock Salt Block set without an update
+@group A
+@commands the old ids placed and read once
+@pass fixture: eight blocks with their old ids, 7 filled slots, one generated-like Rock Salt Block
+@fails an unknown id: the current jars are in srv/mods
+@from art_7e.md, Saves
+@code development/creativeDelight/src/main/resources/data/creativedelight/swaps
+pace 0.4
+> forceload add 291040 30000 291071 30031
+sleep 3
+> setblock 291042 -60 30004 hearthandharvest:placed_rock_salt_block
+> setblock 291044 -60 30004 hearthandharvest:lightly_licked_salt_block
+> setblock 291046 -60 30004 hearthandharvest:well_licked_salt_block
+> setblock 291048 -60 30004 hearthandharvest:heavily_licked_salt_block
+> setblock 291050 -60 30004 hearthandharvest:waxed_salt_block
+> setblock 291052 -60 30004 hearthandharvest:waxed_lightly_licked_salt_block
+> setblock 291054 -60 30004 hearthandharvest:waxed_well_licked_salt_block
+> setblock 291056 -60 30004 hearthandharvest:waxed_heavily_licked_salt_block
+> cdevtest place 291058 -60 30004 salt:raw_rock_salt_block flags=18
+> setblock 291042 -60 30010 minecraft:chest{Items:[{Slot:0b,id:"hearthandharvest:lightly_licked_salt_block",Count:3b},{Slot:1b,id:"hearthandharvest:well_licked_salt_block",Count:4b},{Slot:2b,id:"hearthandharvest:heavily_licked_salt_block",Count:5b},{Slot:3b,id:"hearthandharvest:waxed_salt_block",Count:6b},{Slot:4b,id:"hearthandharvest:waxed_lightly_licked_salt_block",Count:7b},{Slot:5b,id:"hearthandharvest:waxed_well_licked_salt_block",Count:8b},{Slot:6b,id:"hearthandharvest:waxed_heavily_licked_salt_block",Count:9b}]}
+> cdevtest count 291040 -60 30004 291058 -60 30004 hearthandharvest:placed_rock_salt_block
+> cdevtest state 291056 -60 30004
+> cdevtest state 291058 -60 30004
+> cdevtest inv 291042 -60 30010
+expect verb=state pos=291056,-60,30004 state="?hearthandharvest:waxed_heavily_licked_salt_block
+expect verb=inv .*slots=27 filled=7\b
+look the state of 291058: the old jars turn any block set in a loaded chunk into the placed lick, whatever the flags
+> save-all flush
+sleep 5
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded)
+
+## SWP-35A | Every Compat's cherry ladder and bookshelf, before: placed on four sides, one in water, and stored
+@group A
+@commands the old ids placed and read once
+@pass fixture: four ladders, one waterlogged, one bookshelf, two filled slots
+@fails an unknown id: the current jars are in srv/mods
+@from step7b_report.md, Tests; wood-recipes #10
+@code development/creativeCommon/src/main/resources/data/creativecommon/swaps
+pace 0.4
+> forceload add 291040 30000 291071 30031
+sleep 3
+> setblock 291050 -60 30020 minecraft:stone
+> setblock 291050 -60 30019 everycomp:q/vinery/cherry_ladder[facing=north]
+> setblock 291050 -60 30021 everycomp:q/vinery/cherry_ladder[facing=south]
+> setblock 291049 -60 30020 everycomp:q/vinery/cherry_ladder[facing=west]
+> setblock 291051 -60 30020 everycomp:q/vinery/cherry_ladder[facing=east,waterlogged=true]
+> setblock 291054 -60 30020 everycomp:q/vinery/cherry_bookshelf
+> setblock 291056 -60 30020 minecraft:chest{Items:[{Slot:0b,id:"everycomp:q/vinery/cherry_ladder",Count:11b},{Slot:1b,id:"everycomp:q/vinery/cherry_bookshelf",Count:12b}]}
+> cdevtest state 291051 -60 30020
+> cdevtest inv 291056 -60 30020
+expect verb=state pos=291051,-60,30020 state="?everycomp:q/vinery/cherry_ladder
+expect verb=inv .*slots=27 filled=2\b
+> save-all flush
+sleep 5
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded)
+
+@@section 2
+@@title 1.4.0 step 7e, after boot: the old licks are Salt Licks
+@@family server/jarsets/pack
+@@feature salt
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativecommon creativedelight creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/art_7e.md
+@@code development/creativeDelight/src/main/resources/data/creativedelight/swaps
+
+## SWP-34 | Old licks, after: eight full Salt Licks, seven stacks with their counts
+@group A
+@commands the blocks and the chest of SWP-33 read on the current jars
+@pass 8 hearthandharvest:salt_lick with 3 layers, unwaxed; the 7 stacks are Salt Licks with counts 3 to 9; no error names an old id
+@fails swaps/salt_lick.json
+@from art_7e.md, Saves
+@absent hearthandharvest:salt_lick hearthandharvest:salt_lick_tray (new in this build, not in the dumps before r1228dump3)
+@code development/creativeDelight/src/main/resources/data/creativedelight/swaps
+pace 0.4
+> forceload add 291040 30000 291071 30031
+sleep 5
+> cdevtest count 291040 -60 30004 291057 -60 30004 hearthandharvest:salt_lick
+expect verb=count .*n=8\b
+> cdevtest state 291042 -60 30004
+> cdevtest state 291056 -60 30004
+expect verb=state pos=291042,-60,30004 state="?hearthandharvest:salt_lick\[layers=3,waxed=false\]
+expect verb=state pos=291056,-60,30004 state="?hearthandharvest:salt_lick\[layers=3,waxed=false\]
+> cdevtest inv 291042 -60 30010
+expect verb=inv slot=0 item=hearthandharvest:salt_lick\*3\b
+expect verb=inv slot=3 item=hearthandharvest:salt_lick\*6\b
+expect verb=inv slot=6 item=hearthandharvest:salt_lick\*9\b
+expect verb=inv .*slots=27 filled=7\b
+bootreject (?i)(exception|error).*(licked_salt|placed_rock_salt|waxed_salt)
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded)
+
+## SWP-35 | Every Compat's cherry ladder and bookshelf, after: ours, with facing, water and counts
+@group A
+@commands the blocks and the chest of SWP-35A read on the current jars
+@pass creativedelight:cherry_ladder with the same facing and water, creativedelight:cherry_bookshelf, 11 and 12 items
+@fails data/creativecommon/swaps/block_cuts.json
+@from step7b_report.md, Tests; wood-recipes #10
+@absent creativedelight:cherry_ladder creativedelight:cherry_bookshelf (new in this build)
+@code development/creativeCommon/src/main/resources/data/creativecommon/swaps
+pace 0.4
+> forceload add 291040 30000 291071 30031
+sleep 5
+> cdevtest state 291050 -60 30019
+> cdevtest state 291050 -60 30021
+> cdevtest state 291049 -60 30020
+> cdevtest state 291051 -60 30020
+> cdevtest state 291054 -60 30020
+> cdevtest inv 291056 -60 30020
+expect verb=state pos=291050,-60,30019 state="?creativedelight:cherry_ladder\[facing=north,waterlogged=false
+expect verb=state pos=291050,-60,30021 state="?creativedelight:cherry_ladder\[facing=south,waterlogged=false
+expect verb=state pos=291049,-60,30020 state="?creativedelight:cherry_ladder\[facing=west,waterlogged=false
+expect verb=state pos=291051,-60,30020 state="?creativedelight:cherry_ladder\[facing=east,waterlogged=true
+expect verb=state pos=291054,-60,30020 state="?creativedelight:cherry_bookshelf
+expect verb=inv slot=0 item=creativedelight:cherry_ladder\*11\b
+expect verb=inv slot=1 item=creativedelight:cherry_bookshelf\*12\b
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded)
