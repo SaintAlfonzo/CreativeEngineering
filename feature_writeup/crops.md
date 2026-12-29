@@ -1527,7 +1527,8 @@ yet; each has a suggested direction for you to approve or reject.
   peppers, coffee), bananas, lemons and five fruit trees all land in the 8 jungles. Melon, cocoa, bell pepper, RD coffee, rice, banana, cranberry, jungle grapes,
   lychee, mango, mangosteen, durian, peach and bayberry trees all spawn there. Temperate land gets
   carrots, onions, corn, pumpkins and a few fruit trees.
-- **V5 Two coffees and two apples.** 2026-10-03: both apple trees now spawn in oak forests until they're merged;
+- **V5 Two coffees and two apples.** RESOLVED: coffee settled by the `food/drinks #3` merge (2026-10-22), both apple trees
+  drop the same item. 2026-10-03: both apple trees now spawn in oak forests until they're merged;
   Farmer's Respite coffee no longer spawns (V18). Rustic Delight coffee (jungle) and Farmer's Respite coffee (Basalt
   Deltas) are different items. Vinery apple trees (plains, meadow) and Fruits Delight apple trees (forests)
   also differ. Decide whether both stay, or unify them through tags/recipes (the item_dict rule).
@@ -1579,7 +1580,8 @@ yet; each has a suggested direction for you to approve or reject.
 - **V17 Rubberwood leaves drop apples.** FIXED 2026-10-21: `myrtrees:blocks/rubberwood_leaves` is in
   `08_leaf_apples.js` TABLES. The 2026-10-18 loot dump (all mods) has no other leaf table with apples besides the
   Fruits Delight and Vinery apple trees. CR-57.
-- **V18 Farmer's Respite coffee has no source now.** Its only source was the Basalt Deltas bushes: no chest loot, no
+- **V18 Farmer's Respite coffee has no source now.** RESOLVED: no source needed, `food/drinks #3` removed Respite's coffee
+  (2026-10-22). Its only source was the Basalt Deltas bushes: no chest loot, no
   trades. Options: merge it into Rustic Delight coffee (the item_dict/recipes route), or spawn FR coffee bushes again
   somewhere (they need basalt or magma).
 - **V19 Biomes with no wild crop.** 13 land biomes match no rule: the stone and ice peaks (frozen, jagged, stony,

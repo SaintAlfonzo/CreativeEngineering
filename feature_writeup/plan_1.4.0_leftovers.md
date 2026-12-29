@@ -69,7 +69,7 @@ unanswered decision is skipped and reported; the rest of its step goes on.
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1 Cleanup | The 81 table rows and the seven "already built" rows: `S+` marks from the [run doc](testing/scratch_run_2026-12-28.md), log lines, statuses, rekeys (L2, L4, L10, L24, L26, L27; `seasoning #46` -> `food_additions`), closes (L25), the `wild-crops #4` docs; new rows for L6, L13, L21 (magic review) and L26, and for LB-25 if none exists | `doc-pass` | no | not run | none |
+| 1 Cleanup | The 81 table rows and the seven "already built" rows: `S+` marks from the [run doc](testing/scratch_run_2026-12-28.md), log lines, statuses, rekeys (L2, L4, L10, L24, L26, L27; `seasoning #46` -> `food_additions`), closes (L25), the `wild-crops #4` docs; new rows for L6, L13, L21 (magic review) and L26, and for LB-25 if none exists | `doc-pass` | done 2026-12-29 | - | none |
 | 2 Scripts and data | `creativedelight/members #14` (seed share 0.01), `seasoning #40` (two salt JEI world rows), `jei-coverage #34`, `structures/rates-and-groups #1`, `structures/terrain #8`, `wild-crops #28` | agent | no | not run | rates of `rates-and-groups #1` wait for the owner's pick (L15) |
 | 3 Creative Common and Brewing | `potions/potions #7`, Common keys and tags that later steps need | agent | no | not run | none |
 | 4 Creative Delight | `farming/crops #46`, `#33` (copy the five picked PNGs, [sheet](../textureswapper/eval/watering_cans/sheet.png), `sources.csv` rows), `cakes-and-pies #1`, `ingredients #45`, `cans/canning #20` (Java), `cans/canning #1` leftover, `dishes/jams #3`, `ports/fungiport #2` names, `dishes/meals #10`, `#37`, `seasoning #45`, `crops #73`, the LB-25 lunchbox bug | agent | no | not run | none |
@@ -111,3 +111,5 @@ and whether a changelog bullet was added.
 - 2026-12-29: plan written from four read-only premise checks; nothing built, no row changed.
 - 2026-12-29: L2 to L29 recorded; every decision answered.
 - 2026-12-29: of the pack's creative items only `createaddition:creative_energy` and a tab icon are outside both JEI tags.
+- 2026-12-29: step 1 done: 81 table rows and the seven built rows have status, tier and log; 8 new rows (`cakes-and-pies #11`, `pancakes #1`, `tooltips #43`, `#44`,
+  `potions #12`, `dairy-fats-and-batter #15`, `food-tuning #92`, `storage-and-item-loss #22` for LB-25); [seasoning_effects.md](seasoning_effects.md) added. Flavor pair bonuses stay (B51).

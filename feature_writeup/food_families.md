@@ -3230,6 +3230,10 @@ No direct members; see the subfamilies.
 
 ### 4.3 Findings: stated rules the members break (2026-10-22 dumps)
 
+2026-12-29: a dated record, not rechecked against the 1.4.0 families (current paths in 4.10, current counts in 3.2). The
+family rules of 3.1 still open (D1) moved to the food additions update (owner, 2026-12-29); `food/types-and-tuning #13`
+is closed.
+
 From the rule and planned rows in 3.2 (detail per member in 3.4):
 
 | # | Family | Finding |

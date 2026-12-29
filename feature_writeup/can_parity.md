@@ -93,6 +93,26 @@ directly; nothing regenerates this file.
 | [Ingredients](#ingredients) | 22 | 1 | 0 | 21 | 1 | 0 | 1 | 0 |
 | **Total** | **867** | **299** | **0** | **568** | **277** | **48** | **277** | **156** |
 
+### Additives per section <a id="additives"></a>
+
+The additive recipes of the generated cans (`SECTIONS` in [gen_can_types.py](../tools/gen_can_types.py)). Salt means salt
+or bone broth, sweet means sugar or a honey bottle, vinegar is the vinegar jar.
+
+| Section | Additive |
+|---|---|
+| Raw veggie | salt, vinegar |
+| Raw fruit | sweet, vinegar |
+| Raw meat, raw fish | salt, vinegar |
+| Special | sweet |
+| Cookies | sugar |
+| Cooked veggie | salt only (no bone broth) |
+| Cooked meat, soup | salt |
+| Salad | vinegar |
+| Dessert | sweet |
+| Hazard, bread, meal, pie, feast, drink, golden, dairy, preserve, cake | none |
+
+B57 (owner, 2026-12-27, [plan_1.4.0_build.md](plan_1.4.0_build.md)): canned salads take vinegar.
+
 ## 2. Sheets
 
 ### 2.1 Raw veggie <a id="raw-veggie"></a>

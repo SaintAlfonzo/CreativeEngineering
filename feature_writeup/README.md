@@ -95,6 +95,7 @@ prefix, its owner doc and the renamed ones are in
 | Roll Delight 1.3.1 | [roll_delight.md](roll_delight.md) | `ROLL-` |
 | Large Meals 1.3.0 | [large_meals.md](large_meals.md) | `LGM-01..20 drafted; scratch SQ-LGM-01..10` |
 | Seasonings and sauces catalog | [seasonings.md](seasonings.md) | none |
+| Seasoning effects, one row per flavor | [seasoning_effects.md](seasoning_effects.md) | none |
 | Barbeque's Delight 1.3.0 | [barbeques_delight.md](barbeques_delight.md) | `BBQ-` |
 | Carnivore 1.5.0 | [carnivore.md](archive/carnivore.md) | `CRN-` |
 | Nether's Delight 4.0 update | [nethers_delight.md](nethers_delight.md) | none |

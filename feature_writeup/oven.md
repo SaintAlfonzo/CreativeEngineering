@@ -427,8 +427,8 @@ overrides the muffin recipe ids. If muffins still can't be cooked in game, the c
 - **Heat conductors allowed** (as FD). **Furnaces aren't oven heat** (stoves-and-ovens group). Brewin's
   `heating_cask` isn't in the tag. It was written when the pack's Brewin 2.0 jar had no such block; the 4.5.0 port
   (in the pack since 1.0.8) has it, and adding it is still open ([briefs/cooking_oven.md](briefs/cooking_oven.md)).
-- The oven's crafting pattern is a placeholder (the bakeware is hammered, 2.5); not checked for clashes with every
-  mod's recipes ([briefs/cooking_oven.md](briefs/cooking_oven.md) #2).
+- The oven's crafting pattern (the bakeware is hammered, 2.5) clashes with no other recipe: `tools/recipe_clash.py
+  --output creativedelight:oven`, 2026-12-27, 0 clashes over 17451 recipes ([TODO](todo/todo.csv) `cooking/oven #2`).
 - FD's `SkilletItem` held near a heat source ignores `lit`, so a cold oven counts for it (same as a cold stove).
 - Brewin kegs count a lit oven within range as heat.
 - **Fixed 2026-10-21 (Creative Common 1.1.01, not deployed):** bottles and buckets waiting in the overflow buffer
