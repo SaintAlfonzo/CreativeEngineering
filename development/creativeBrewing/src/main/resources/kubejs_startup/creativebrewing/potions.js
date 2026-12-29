@@ -100,6 +100,25 @@ if (global.has(global.item.dried_banana, 'vinery')) {
 		[global.item.redstone,     'creativecommon:climbing', 'creativecommon:long_climbing'])
 }
 
+// Water Walker, Lava Walker, Magnet and Experience (potions/potions #7, L21 of plan_1.4.0_leftovers.md): Vinery's effects, the
+// potions are Creative Common's (effect/CommonPotions). Lava Walker is Water Walker turned with a fermented spider eye,
+// the long one too, as vanilla does. No strong walkers: both do the same at every level. Magnet starts from a Thick
+// Potion because awkward + iron block is Resistance.
+if (global.has('vinery')) {
+	CB_POTION_MIXES.push(
+		[global.item.lily_pad,             'minecraft:awkward',                'creativecommon:water_walker'],
+		[global.item.redstone,             'creativecommon:water_walker',      'creativecommon:long_water_walker'],
+		[global.item.fermented_spider_eye, 'creativecommon:water_walker',      'creativecommon:lava_walker'],
+		[global.item.fermented_spider_eye, 'creativecommon:long_water_walker', 'creativecommon:long_lava_walker'],
+		[global.item.redstone,             'creativecommon:lava_walker',       'creativecommon:long_lava_walker'],
+		[global.item.block_iron,           'minecraft:thick',                  'creativecommon:magnet'],
+		[global.item.redstone,             'creativecommon:magnet',            'creativecommon:long_magnet'],
+		[global.item.glowstone,            'creativecommon:magnet',            'creativecommon:strong_magnet'],
+		[global.item.experience_bottle,    'minecraft:awkward',                'creativecommon:experience'],
+		[global.item.redstone,             'creativecommon:experience',        'creativecommon:long_experience'],
+		[global.item.glowstone,            'creativecommon:experience',        'creativecommon:strong_experience'])
+}
+
 // Toxin and the Antidote (ruling DF23, ocean-foods #2): both potions are Creative Common's (effect/CommonPotions), one
 // each, no long or strong step. Toxin from Poison II + fugu slice (Ocean's Delight); the Antidote from Toxin + fermented
 // spider eye, or awkward + raw lionfish (Upgrade Aquatic). [reagent, fromPotion, toPotion]

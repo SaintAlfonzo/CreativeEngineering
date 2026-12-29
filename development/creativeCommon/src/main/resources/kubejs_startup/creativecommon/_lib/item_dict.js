@@ -2852,6 +2852,7 @@ i.t_veggie_noodle_veg = '#creativedelight:veggie_noodle_veg';
 // Seeds eaten raw and used in edible-seed recipes (trail mix; dishes/ingredients #40; CD creativedelight/tags.js)
 i.t_edible_seeds = '#creativedelight:edible_seeds';
 i.t_shrimps = '#forge:shrimps'; // Oceanic Delight's shrimp and shrimp slices
+i.t_shrimp_rice_fryables = '#alexsmobs:shrimp_rice_fryables'; // what a tamed mantis shrimp fries into Shrimp Fried Rice (dishes/meals #10)
 
 //Farmer's Delight
 i.cabbage_roll_veg = '#farmersdelight:cabbage_roll_ingredients';

@@ -11,4 +11,6 @@ No open questions (2026-12-29): every question is a ruling L2 to L33 in the plan
 
 ## Agent defaults (unconfirmed)
 
-None yet.
+- `structures/rates-and-groups #1`: the bunker's high ground is a hard limit (surface y 100 or higher), none under lower ground.
+- `potions/potions #7`: Magnet brews from a Thick Potion (Awkward + iron block is Resistance). Both walkers keep Vinery's
+  orange-red bottle color.

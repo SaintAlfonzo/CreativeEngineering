@@ -66,7 +66,13 @@ public final class CommonPotions {
 			new Row("magic_resistance", new ResourceLocation(CreativeCommon.MODID, "magic_resistance"), null,
 					"did magic_resistance.js fail to register it?", true),
 			new Row("fleet_footed", new ResourceLocation("alexsmobs", "fleet_footed"), "alexsmobs",
-					"was the effect renamed?", false));
+					"was the effect renamed?", false),
+			// Vinery's effects (potions/potions #7). The walkers do the same at every level ([effects] levelCaps); Magnet
+			// reaches 1 block further and Experience gives another half of every orb per level.
+			new Row("water_walker", new ResourceLocation("vinery", "water_walker"), "vinery", "was the effect renamed?", false),
+			new Row("lava_walker", new ResourceLocation("vinery", "lava_walker"), "vinery", "was the effect renamed?", false),
+			new Row("magnet", new ResourceLocation("vinery", "magnet"), "vinery", "was the effect renamed?", true),
+			new Row("experience", new ResourceLocation("vinery", "experience_effect"), "vinery", "was the effect renamed?", true));
 
 	private static final DeferredRegister<Potion> POTIONS =
 			DeferredRegister.create(ForgeRegistries.POTIONS, CreativeCommon.MODID);

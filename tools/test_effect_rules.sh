@@ -3,7 +3,8 @@
 # Offline check of Creative Common's plain effect rules: worn armor renewal (effect/GearRules, effects #23), phantoms
 # (effect/PhantomRules, mob-and-block-tweaks #14), Steady (effect/SteadyMath, food-tuning #68), effect columns
 # (client/EffectColumnWidths, raspberry-pie-publish #52), and the Haste potion ids of effects_potions.json (potions/effects
-# #17), held effects that pause while crouching (tool_effects.js, B4). Build first: ./gradlew :creativeCommon:compileJava --offline
+# #17), held effects that pause while crouching (tool_effects.js, B4), and the
+# brewing mixes of potions.js (no clash, every potion made and named; potions/potions #7). Build first: ./gradlew :creativeCommon:compileJava --offline
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
@@ -12,6 +13,7 @@ cd "$ROOT"
 javac -proc:none -cp "$CLS" -d "$T" tools/effect_rules_test/EffectRulesTest.java
 java -cp "$T:$CLS" EffectRulesTest
 node tools/effect_rules_test/held_effects_test.js
+node tools/effect_rules_test/potion_mixes_test.js
 python3 - <<'PY'
 import json, re, sys
 res = 'development/creativeCommon/src/main/resources/'
