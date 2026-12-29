@@ -287,6 +287,50 @@ before mods load.
    (blocked CurseForge files through the browser).
 3. Player closes the game and starts it again, then joins.
 
+## Small test pack (planned 2026-12-29; not built)
+
+Owner: "build a plan to build a small pack instance that i can test the AMP pipeline on my server", with the resource
+packs and some basic mods, to see whether the transfer works. It comes before the 1.4.0 trial (R42) and replaces none
+of it.
+
+**Path under test:** the starter zip (release `starter-test-1`, imported as is) -> invite -> a small server that only
+names the download address -> signed pack on the GitHub Pages site -> files from Modrinth, CurseForge, the site and the
+browser -> restart -> join.
+
+**Pack (client side):** 21 mods, the 28 resource packs (12 MB), the `options.txt` that switches them on, the license
+notice. No configs, scripts or own content mods.
+
+| Group | Mods | Also on the server |
+|---|---|---|
+| Libraries | Architectury, Cloth Config, Bookshelf, CreativeCore, Puzzles Lib, Balm, Curios, Bad Packets, Kotlin for Forge | yes |
+| Basic and quality of life | JEI, WTHIT, AppleSkin, Clumps, Packet Fixer, FerriteCore | yes |
+| Client only | Mouse Tweaks, Controlling, Rubidium | no |
+| Hosted by the site | Room for Two (our backport, 74 KB) | yes |
+| Browser download | Elytra Bombing, Nock Enough Arrows | yes |
+
+The two resource packs of D36 also open in the browser: 4 browser downloads.
+
+**Build (agent):**
+
+1. `publish_pack.py publish --list tools/player_pack/test_pack.txt`: publishes only the listed mods and the resource
+   packs, with the same signing, checks and typed confirmation as a version. Offline test added.
+2. A server folder outside the instance: Forge 43.3.9, the "also on the server" mods, the AutoModpack jar,
+   `server.toml` from [automodpack_audit.md](automodpack_audit.md), a new world.
+
+**Run (owner):** `init` and `publish` in your terminal; start the server; join from the imported instance with the
+invite; accept, finish the browser downloads, restart, join.
+
+**Passes when:**
+
+- the client's `mods/` or AutoModpack folder holds every listed file with the published sha1, and the game joins;
+- the resource packs are on without touching the menu;
+- the 4 browser downloads are picked up on Linux (and Windows when tried);
+- a second publish (one mod removed, one added) is applied on the next join;
+- a key or resolution changed by the player stays after that update.
+
+**Afterwards:** the test files are removed from the site before 1.4.0 is published, and the test instance is deleted.
+Where the server runs and which key signs: D37, D38.
+
 ## Review for holes (2026-12-28; AutoModpack rc.11 source and docs, our code; nothing run)
 
 D21 to D27 are answered: R33 to R39.
@@ -471,6 +515,8 @@ whose proxy may drop login messages.
 - 2026-12-29: site repository live with a placeholder page; publish script and starter zip built (steps 6, 7); D28 opened (two resource packs whose copies here match no CurseForge file).
 - 2026-12-29: the two resource packs of D28 compared with their CurseForge files: one file differs in each, both on purpose (R40).
 - 2026-12-29: D28 answered (R41); license notice added to the published pack.
+- 2026-12-29: small test pack planned (section above); D37, D38 opened. Starter zip release `starter-test-1` published by
+  the owner; its download matches the built zip.
 - 2026-12-29: owner asked for an import test up to AutoModpack before the 1.4.0 content is complete (starter zip only, no signed pack).
   The zip goes up as pre-release `starter-test-1` of this repository (R29); this machine has no GitHub login for releases,
   so the owner uploads it. AutoModpack credit and source link added to the zip's `licenses.txt`.
