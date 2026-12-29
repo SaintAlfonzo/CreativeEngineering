@@ -11,7 +11,7 @@
 @@date 2026-12-28
 @@reviewed 2026-12-28
 @@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false level-seed=8675309
-@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in minecraft:taiga minecraft:beach terralith:granite_cliffs terralith:tropical_jungle minecraft:dark_forest; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"%s"}}}' "$b" > "kubejs/data/zztest/dimension/${b#*:}.json"; done
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in minecraft:taiga minecraft:beach terralith:granite_cliffs terralith:tropical_jungle minecraft:dark_forest terralith:highlands terralith:forested_highlands; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"%s"}}}' "$b" > "kubejs/data/zztest/dimension/${b#*:}.json"; done
 @@prep B: run d=kubejs/data/minecraft/structures/woodland_mansion; mkdir -p $d && unzip -p "$(ls libraries/net/minecraft/server/1.19.2-*/server-1.19.2-*-extra.jar | head -1)" data/minecraft/structures/woodland_mansion/1x2_a2.nbt > $d/1x2_a2.nbt && test -s $d/1x2_a2.nbt && for n in a1 a3 a4 a5 a6 a7 a8 a9 b1 b2 b3 b4 b5; do cp $d/1x2_a2.nbt $d/1x2_$n.nbt; done
 @@jars creativeworldgen creativedelight creativecommon creativedevtools
 @@sources feature_writeup/todo/build_1_4_0/step4a_results.md
@@ -97,6 +97,55 @@ shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^
 > gamerule randomTickSpeed 3
 > execute in zztest:dark_forest run forceload remove all
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## CR-128 | A wild Lychee tree grows on grass, like the Orange tree
+@group B, fresh world with zztest dimensions
+@commands each tree feature placed 12 blocks apart on a grass platform in the overworld, its leaves counted by a fill that replaces them
+@pass both trees are placed and have leaves
+@fails lychee_tree_wild of Fruits Delight
+@from CR-121 of this run: no Lychee in 1681 jungle chunks at 22 tries, too few to tell
+@code kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json
+> forceload add 3000 3000 3031 3031
+sleep 10
+> fill 3000 200 3000 3031 200 3031 minecraft:grass_block
+> fill 3000 201 3000 3031 220 3031 minecraft:air
+> place feature fruitsdelight:tree/lychee_tree_wild 3008 201 3008
+> place feature fruitsdelight:tree/orange_tree_wild 3022 201 3008
+> fill 3000 201 3000 3015 220 3031 minecraft:stone replace fruitsdelight:lychee_leaves
+> fill 3016 201 3000 3031 220 3031 minecraft:stone replace fruitsdelight:orange_leaves
+count Successfully filled [1-9]\d* block == 3
+expect Placed .*lychee_tree_wild
+expect Placed .*orange_tree_wild
+> forceload remove all
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## CR-129 | Mint and Cherry grow in grassy mountains
+@group B, fresh world with zztest dimensions
+@commands Chunky over the highlands (Mint) and the forested highlands (Mint, Cherry); their blocks counted
+@pass each count above 0
+@fails wild_crops.json rules mint and cherry (cold grassy mountain, mountain forest)
+@from CR-122 of this run: none in the grove, whose ground is snow blocks, so no try finds grass there
+@code kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json
+> chunky cancel
+> gamerule doMobSpawning false
+> chunky world zztest:highlands
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:highlands 3600
+> chunky world zztest:forested_highlands
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:forested_highlands 3600
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/highlands" '^neapolitan:mint$' --box 1380 1180 2020 1820 --json s.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("s.json"))[sys.argv[1]]; ok=n>=int(sys.argv[2]); print(sys.argv[3], n, "OK" if ok else "BAD"); sys.exit(not ok)' 'total' 1 'highlands mint'
+shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/forested_highlands" '^neapolitan:mint$' --box 1380 1180 2020 1820 --json s.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("s.json"))[sys.argv[1]]; ok=n>=int(sys.argv[2]); print(sys.argv[3], n, "OK" if ok else "BAD"); sys.exit(not ok)' 'total' 1 'forested highlands mint'
+shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/forested_highlands" '^vinery:cherry_leaves$' --box 1380 1180 2020 1820 --json s.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("s.json"))[sys.argv[1]]; ok=n>=int(sys.argv[2]); print(sys.argv[3], n, "OK" if ok else "BAD"); sys.exit(not ok)' 'total' 1 'forested highlands cherry'
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
 @@section 2
 @@title 1.4.0 step 6 part 1: Frostfire Caves without soul fire

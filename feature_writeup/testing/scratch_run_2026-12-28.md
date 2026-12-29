@@ -276,3 +276,17 @@ picture is open is OWNER, listed in [user_checks.md](user_checks.md) with its sh
 
 Also seen: the Food Dictionary lists removed foods as not eaten (`food-tuning #91`); JEI leaves the effect list's place empty when the
 diet bar hides the list, which costs no entries.
+
+## 5. World generation (2026-12-29 02:12 on)
+
+Fresh worlds, seed 8675309, one server after another: `f2` (stopped, no verdict), `b2` (`b_crops`), `b1` (`b_world`), `f3` (`f_world` corrected).
+
+- BF-FIX `f_world`: section 1's `@@prep` held section 3's river dimensions, so its own were missing and Chunky ran in the overworld. The server
+  waited 25 minutes; the watch now reports a log without new lines for 6 minutes.
+- **B2**: CR-120 PASS. The other three rows stopped on single lines of `crop_check.py`, none a fault of the pack:
+  - CR-121: an onion in the savanna stands beside onion crates and planted onions, a structure's farm. No Lychee at 22 tries: other trees
+    in that jungle succeed at about 6 of 100, so chance; CR-128 grows one.
+  - CR-122: no Mint, Cherry or Persimmon in the grove, whose ground is snow blocks. CR-129 looks for them in grassy mountains.
+  - SQ-FGD-12m: no Cabbage at 13 tries in the dark forest, where other vegetables succeed at 3 to 18 of 100. Colonies: 8 and 24 of 1000 chunks.
+  - The Huge Inky Cap found no room in the dark forest (0 of 42 tries; Huge Morel 17, mushroom fields 7): a question for the owner.
+- `crop_check.py` prints LOW for a crop with none found where 10 or more tries were made.

@@ -7,10 +7,11 @@
 DIMENSION is a value of the CSV's `dimension` column; its world folder is <level-name>/dimensions/zztest/DIMENSION. A chunk
 counts once per crop when it holds the crop's block. `per_1000_chunks` is the configured rate of placement tries, not of
 plants: a try can fail on its ground, and a patch or a crown reaches into the next chunk. So a crop with rate 0 must be
-missing, one with 10 or more expected tries must be there, and no crop may sit in more than 4 (patch, wet) or 7 (tree)
+missing (a farm of a village structure may bring its own: look at the blocks beside it), one with 10 or more expected tries must be there
+(60 for a tree: in a dense jungle about 6 of 100 tries find room), and no crop may sit in more than 4 (patch, wet) or 7 (tree)
 times its expected chunks plus 3. `wet` crops need water beside them: their lower bound is only printed. Mushroom colonies
 of all four kinds, caves included: at most 130 of 1000 chunks (expected about 67 in mushroom fields, 42 in dark forest, plus caves).
-Exits 1 on any BAD. Reads only.
+LOW marks a crop with none found where 10 or more tries were made: not a failure, look why. Exits 1 on any BAD. Reads only.
 """
 import collections, csv, glob, os, sys
 
@@ -66,9 +67,9 @@ def main(argv):
 			rate, n = float(r['per_1000_chunks']), hits[r['block']]
 			want = rate * chunks / 1000
 			if not rate: ok = n == 0
-			else: ok = n <= (7 if r['kind'] == 'tree' else 4) * want + 3 and (n > 0 or want < 10 or r['kind'] == 'wet')
+			else: ok = n <= (7 if r['kind'] == 'tree' else 4) * want + 3 and (n > 0 or want < (60 if r['kind'] == 'tree' else 10) or r['kind'] == 'wet')
 			bad += not ok
-			if rate or n: print('  %s %s: %d chunks, %.1f tries expected%s' % ('ok ' if ok else 'BAD', r['crop'], n, want,
+			if rate or n: print('  %s %s: %d chunks, %.1f tries expected%s' % ('BAD' if not ok else 'LOW' if want >= 10 and not n else 'ok ', r['crop'], n, want,
 				' (needs water beside it)' if r['kind'] == 'wet' else ''))
 		share = 1000 * hits['colony'] / max(chunks, 1)
 		ok = share <= 130

@@ -2093,6 +2093,7 @@ Questions first:
 - **Vinery cherry leaf pile** (owner) has flowers at 1 to 7 layers and plain leaves at 8 ([5 layers](../../test_captures/judgement/qrun_shared_res/CQ-BR-111_cherry_5_third.png), [8 layers](../../test_captures/judgement/qrun_shared_res/CQ-BR-111_cherry_8_third.png)) -> which one is right
 - **Steady** (owner) removes the slowdown of mud and soul sand, but the player still stands 2 pixels lower in them, while its page says "you do not sink into soft ground" -> keep, or reword the page
 - **Diet bar lock key** (owner) Shift+T in the creative menu also opens its Search tab, because T is vanilla's chat key there; the pack turns that menu off -> keep, or another key
+- **Huge Inky Cap in the dark forest** (owner) never finds room under the trees: 0 of 42 tries in 1681 chunks, where the Huge Morel has 17 (mushroom fields: 7 and 11) -> keep it to mushroom fields in practice, or let it grow in less space
 
 Looks:
 
