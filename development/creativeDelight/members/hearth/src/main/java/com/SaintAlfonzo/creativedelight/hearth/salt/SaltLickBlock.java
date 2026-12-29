@@ -14,8 +14,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * The salt lick: one to three layers of salt on a wooden tray, 6, 11 and 16 px high. Every interaction lives in
- * {@link SaltEvents}. Without salt it is another block, {@link HHSaltRegistry#SALT_LICK_TRAY}, so block tags (a salt source
- * melts ice) and the POI type never count an empty tray as salt. A waxed lick is not licked and does not wear.
+ * {@link SaltEvents}. Without salt it is another block, {@link HHSaltRegistry#SALT_LICK_TRAY}, so the POI type never
+ * counts an empty tray as salt. Neither melts ice (B166). A waxed lick is not licked and does not wear.
  */
 public class SaltLickBlock extends Block {
     public static final int MAX_LAYERS = 3;

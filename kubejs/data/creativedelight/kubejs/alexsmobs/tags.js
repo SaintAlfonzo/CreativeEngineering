@@ -13,4 +13,8 @@ ServerEvents.tags('item', e => {
 		i.catfish_cooked_mob,
 		i.lobster_tail_cooked,
 	])
+
+	// What a tamed mantis shrimp takes and fries into Shrimp Fried Rice (dishes/meals #10, L5): rice is in the tag upstream.
+	// Alex's Mobs reads the tag in two places only: the shrimp taking the item and its frying goal.
+	t.add(e, i.t_shrimp_rice_fryables, [i.cooked_rice, i.fried_rice])
 })

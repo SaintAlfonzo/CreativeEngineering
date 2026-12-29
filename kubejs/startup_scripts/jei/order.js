@@ -665,7 +665,7 @@ global.jeiOrder.define({
 			] },
 			{ id: 'vegetation', children: [
 				{ id: 'overworld', sort: ['list', 'mod', 'creative'],
-					from: ['*:{*_,}{coral,coral_fan,coral_block,coral_shower,grass,fern,flowers,flower_pile,flower,clover,mushroom,mushroom_colony,ivy,weeds}', '*:{*_,}kelp{,_block}', 'quark:glow_shroom*', 'quark:{cut_vine,glow_lichen_growth,moss_paste}', 'twigs:petrified_lichen',
+					from: ['*:{*_,}{coral,coral_fan,coral_block,coral_shower,grass,fern,flowers,flower_pile,flower,clover,mushroom,mushroom_colony,ivy,weeds}', '*:{*_,}kelp{,_block}', 'quark:glow_shroom*', 'fungidelight:{*_mushroom_block,*_mushroom_edge,*_mushroom_stem,inky_goo_veil}', 'quark:{cut_vine,glow_lichen_growth,moss_paste}', 'twigs:petrified_lichen',
 						'upgrade_aquatic:{*beachgrass,*pickerelweed*,*_searocket,flowering_rush}', 'immersive_weathering:{ivy,weeds,moss_clump,golden_moss_clump,*_flower*}', 'buzzier_bees:buttercup', 'farmersdelight:sandy_shrub', 'neapolitan:*frond*'],
 					except: ['*:{potted_*,*_pot}', '*:*terrarium', '*:canned_*', '*:boiled_*', 'alexsmobs:*', 'ends_delight:*', 'endersdelight:*', 'floralench:*', 'handcrafted:*'],
 					list: [
@@ -698,7 +698,7 @@ global.jeiOrder.define({
 					jeiI.red_sandstone, jeiI.prismarine, jeiI.obsidian, jeiI.crying_obsidian, jeiI.bedrock,
 				] },
 				// by stone, then by treatment, then block, stairs, slab, wall
-				{ id: 'variety', sort: ['facet:stone', 'mod', 'creative'], from: ['create:{limestone,asurine,crimsite,ochrum,veridium,scoria,scorchia}', 'create_dd:{breccia,dolomite,gabbro,weathered_limestone}', 'quark:{limestone,jasper,shale,permafrost}', 'twigs:{rhyolite,schist,bloodstone,silt,packed_silt,rocky_dirt}', 'immersive_weathering:{permafrost,cryosol,fluvisol,vertisol,silt,humus,rooted_grass_block,cracked_mud,vitrified_sand}', '*:{cobbled_,}{marble,slate,travertine}', 'supplementaries:raked_gravel', '*:{*_,}coralstone'] },
+				{ id: 'variety', sort: ['facet:stone', 'mod', 'creative'], from: ['create:{limestone,asurine,crimsite,ochrum,veridium,scoria,scorchia}', 'create_dd:{breccia,dolomite,gabbro,weathered_limestone}', 'quark:{limestone,jasper,shale,permafrost}', 'twigs:{rhyolite,schist,bloodstone,silt,packed_silt,rocky_dirt}', 'fungidelight:truffle_dirt', 'immersive_weathering:{permafrost,cryosol,fluvisol,vertisol,silt,humus,rooted_grass_block,cracked_mud,vitrified_sand}', '*:{cobbled_,}{marble,slate,travertine}', 'supplementaries:raked_gravel', '*:{*_,}coralstone'] },
 				{ id: 'decor', sort: ['facet:stone', 'facet:stone_cut', 'facet:shape', 'mod', 'creative'], from: jeiStones(jeiStoneNames.earth).concat(['quark:sturdy_stone', 'minecraft:{reinforced_deepslate,infested_chiseled_stone_bricks}', '*:{*_,}coralstone_{stairs,slab,vertical_slab,wall}', 'supplementaries:stone_tile*', 'immersive_weathering:{mossy,sandy,snowy}_*', 'upgrade_aquatic:luminous_prismarine*']), except: ['immersive_weathering:mossy_brick*', '*:{stone,smooth_stone}_{fence,fence_gate}', 'immersive_weathering:*brick_wall_*', '*:incomplete_*'] },
 			] },
 			{ id: 'nether_earth', children: [

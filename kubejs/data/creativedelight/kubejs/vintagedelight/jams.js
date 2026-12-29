@@ -139,6 +139,16 @@ ServerEvents.recipes(e => {
 					String(p[1]).split(':')[1], 1.0, 400, i.empty_mason_jar)
 			})
 
+		//######################### Bread with Jam #########################
+		// dishes/jams #3: Upgrade Aquatic's Mulberry Bread merges into Fruits Delight's Bread with Jam (swaps
+		// merges_upgrade_aquatic_bread.json). Its craft goes; bread and any jar of the pack's sweet jams makes the survivor, as a
+		// Fruits Delight jam does in its own recipe (that one adds the jam's effect, so its jams stay out of this list).
+		if (global.CD.on('fruitsdelight')) {
+			R.remove({ id: 'upgrade_aquatic:mulberry_bread' }, e)
+			var breadJams = packJams().filter(j => j.ok && j.n !== 'pepper').map(j => j.jar)
+			R.shapeless(i.jelly_bread, [i.minecraft_bread, breadJams], e, 'jelly_bread_from_pack_jam')
+		}
+
 		//######################### Pack jam line (dishes/jams #8) #########################
 		// Upgrade Aquatic's mulberry jam bottle and block merge into the mulberry jam jar and jam block (swaps
 		// merges_upgrade_aquatic_jams.json). Their bottle crafts and Create Central Kitchen's bottle and 250 mB recipes go;

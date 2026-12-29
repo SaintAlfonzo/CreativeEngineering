@@ -501,7 +501,9 @@ global.CD.recipes(() => {
 	// ============================================================
 
 	// Goal
-	// TBD
+	// (1 Pasta x0.75) sized meals, 4 Meals/can
+	// 2 pastas -> canned pasta
+	// Copy effect with shorter duration (0.75x)
 
 	// Food- Hunger Points, Saturation
 
@@ -510,8 +512,8 @@ global.CD.recipes(() => {
 
 	// Your suggestions for other meals in alignment with irl canning and the other cans in this mod?
 
-	// Placeholder until the goal is set (gen_can_types.py SECTIONS 'meal'): 2 pastas -> 4 meals of 0.75 pasta, effects
-	// 0.75x. Duck and vegetable noodles can as Pasta with Duck / Vegetable Pasta.
+	// Generated: can_types.json, section meal. The values follow the food each can holds. Duck and vegetable noodles can as
+	// Pasta with Duck / Vegetable Pasta.
 	canSection('meal')
 
 	// ============================================================
@@ -543,14 +545,14 @@ global.CD.recipes(() => {
 	// ============================================================
 
 	// Goal
-	// 1~2 feasts -> 6-8 meals
+	// 1 placed feast -> 6 meals, each worth the feast's serving
 
 	// Food- Hunger Points, Saturation
 
 	// All, including stuffed shulker, combine nether delight into single canned hoglin feast
 
-	// Placeholder (section feast): one placed feast block -> 6 servings worth the feast's serving. The stuffed hoglin's
-	// three plates share Canned Hoglin Feast (valued as the ham plate).
+	// Generated: can_types.json, section feast. The stuffed hoglin's three plates share Canned Hoglin Feast
+	// (valued as the ham plate).
 	canSection('feast')
 
 	// ============================================================
@@ -558,13 +560,15 @@ global.CD.recipes(() => {
 	// ============================================================
 
 	// Goal
-	// TBD
+	// (1 Drink) sized meals, 4 Meals/can
+	// 4 drinks -> canned drink
+	// Effect same as the drink
 
 	// Food- Hunger Points, Saturation
 
-	// Honey bottles, milk (powdered milk)
+	// Honey bottles, milk (powdered milk), Bayberry Juice
 
-	// Placeholder (section drink): 4 -> 4 servings. Honey reuses Canned Goods' can (its code clears poison); Canned Powdered
+	// Generated: can_types.json, section drink. Honey reuses Canned Goods' can (its code clears poison); Canned Powdered
 	// Milk clears every effect like milk (cans.js), 1 hunger. Buckets and bottles are given back by the crafting grid.
 	canSection('drink')
 
@@ -592,7 +596,7 @@ global.CD.recipes(() => {
 	// ============================================================
 
 	// Goal
-	// TBD
+	// Fruit Meal (5 hunger, 3 saturation), 3 Meals/can
 
 	// Food- Hunger Points, Saturation
 

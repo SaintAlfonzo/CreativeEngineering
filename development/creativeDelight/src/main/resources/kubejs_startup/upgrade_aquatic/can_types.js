@@ -528,36 +528,6 @@ if (global.CD) global.CD.genPut('can_types', 'upgrade_aquatic', {
     }
    ],
    "texture": "canned_goods:items/canned_beef"
-  },
-  "canned_mulberry_bread": {
-   "section": "bread",
-   "existing": false,
-   "name": "Canned Mulberry Bread",
-   "servings": 4,
-   "hunger": 18,
-   "modifier": 0.4,
-   "meat": false,
-   "fast": false,
-   "always": false,
-   "glow": false,
-   "effects": [],
-   "sources": [
-    "mulberry_bread"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "mulberry_bread"
-       ],
-       "n": 6
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_bread"
   }
  }
 })

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "hearthandharvest:item/watering_can"
+    "layer0": "hearthandharvest:item/dragon_watering_can"
   }
 }

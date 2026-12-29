@@ -14,3 +14,7 @@ No open questions (2026-12-29): every question is a ruling L2 to L33 in the plan
 - `structures/rates-and-groups #1`: the bunker's high ground is a hard limit (surface y 100 or higher), none under lower ground.
 - `potions/potions #7`: Magnet brews from a Thick Potion (Awkward + iron block is Resistance). Both walkers keep Vinery's
   orange-red bottle color.
+- `mod-integration #264`: the Rock Salt item still adds a lick layer as before (B166 names only the block, which costs four).
+  An empty tray takes Rock Salt Blocks only; sneaking places the block.
+- `dishes/jams #3`: the Mulberry Bread can becomes Canned Bread (10 / 12 per serving, was 18 / 14.4).
+- `ports/fungiport #2`: six Fungi foods just outside the type bands keep their values.

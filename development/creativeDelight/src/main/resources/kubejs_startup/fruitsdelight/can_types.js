@@ -1501,61 +1501,6 @@ if (global.CD) global.CD.genPut('can_types', 'fruitsdelight', {
    ],
    "texture": "canned_goods:items/canned_baked_potato"
   },
-  "canned_bayberry_soup": {
-   "section": "soup",
-   "existing": false,
-   "name": "Canned Bayberry Soup",
-   "servings": 8,
-   "hunger": 1,
-   "modifier": 0.0,
-   "meat": false,
-   "fast": false,
-   "always": true,
-   "glow": false,
-   "effects": [
-    {
-     "effect": global.effect.leaf_piercing,
-     "ticks": 150,
-     "amp": 0,
-     "chance": 1
-    }
-   ],
-   "sources": [
-    "bayberry_soup"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "bayberry_soup"
-       ],
-       "n": 6
-      }
-     ]
-    },
-    {
-     "suffix": "_broth",
-     "inputs": [
-      {
-       "any": [
-        "bayberry_soup"
-       ],
-       "n": 3
-      },
-      {
-       "any": [
-        "salt",
-        "bone_broth"
-       ],
-       "n": 1
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_rabit_stew"
-  },
   "canned_durian_pie_filling": {
    "section": "pie",
    "existing": false,
@@ -1764,6 +1709,43 @@ if (global.CD) global.CD.genPut('can_types', 'fruitsdelight', {
     }
    ],
    "texture": "canned_goods:items/canned_food"
+  },
+  "canned_bayberry_soup": {
+   "section": "drink",
+   "existing": false,
+   "name": "Canned Bayberry Juice",
+   "servings": 4,
+   "hunger": 1,
+   "modifier": 0.0,
+   "meat": false,
+   "fast": false,
+   "always": true,
+   "glow": false,
+   "effects": [
+    {
+     "effect": global.effect.leaf_piercing,
+     "ticks": 200,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
+   "sources": [
+    "bayberry_soup"
+   ],
+   "recipes": [
+    {
+     "suffix": "",
+     "inputs": [
+      {
+       "any": [
+        "bayberry_soup"
+       ],
+       "n": 4
+      }
+     ]
+    }
+   ],
+   "texture": "canned_goods:items/canned_honey_bottles"
   },
   "canned_pear_with_rock_sugar": {
    "section": "dessert",

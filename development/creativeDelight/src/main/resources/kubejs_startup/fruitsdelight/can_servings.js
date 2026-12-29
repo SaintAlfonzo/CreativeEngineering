@@ -5,7 +5,7 @@
 if (global.CD) global.CD.genPut('can_servings', 'fruitsdelight', {
  "servings": {
   "canned_mango_salad": 8,
-  "canned_bayberry_soup": 8,
+  "canned_bayberry_soup": 4,
   "canned_fig_chicken_stew": 8,
   "canned_bayberry": 3,
   "canned_blueberry": 3,

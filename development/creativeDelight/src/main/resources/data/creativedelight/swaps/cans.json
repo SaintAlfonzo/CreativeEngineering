@@ -1,6 +1,10 @@
 {
-  "_comment": "Cans that gave way to another can (swap lists 'replaces', SwapLists.java). Canned Stuffed Bell Peppers is no longer made (TODO canning #23, owner 2026-11-22): old ones load as Canned Bell Pepper Medley. Never prune.",
+  "_comment": "Cans that gave way to another can (swap lists 'replaces', SwapLists.java). Canned Stuffed Bell Peppers is no longer made (TODO canning #23, owner 2026-11-22): old ones load as Canned Bell Pepper Medley. Canned Mulberry Bread went with Mulberry Bread (dishes/jams #3) and loads as Canned Bread. Never prune.",
   "replaces": {
+    "canned_goods:canned_bread": [
+      "creativedelight:canned_mulberry_bread",
+      "creativeengineering:canned_mulberry_bread"
+    ],
     "creativedelight:canned_bell_pepper_medley": [
       "creativedelight:canned_stuffed_bell_peppers",
       "creativeengineering:canned_stuffed_bell_peppers"

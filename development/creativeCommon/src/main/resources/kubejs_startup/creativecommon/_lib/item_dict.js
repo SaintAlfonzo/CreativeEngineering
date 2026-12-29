@@ -13703,7 +13703,7 @@ i.salt_melt                     = 'salt:salt_melt';     // 64 uses, melts ice an
 i.any_potato                    = '#forge:vegetables/potato';       // potato, potato slices
 i.any_bell_pepper               = '#forge:crops/bell_pepper';       // green, red, yellow
 // ===== BEGIN GENERATED CANS (tools/gen_can_types.py, do not edit) =====
-// 305 cans: raw veggie/fruit/meat/fish, hazard, special, cookies, cooked, bread, salad, soup, meal, pie, feast, drink, golden, dairy, preserve, dessert (kubejs/generation_scripts/food/can_types.json)
+// 304 cans: raw veggie/fruit/meat/fish, hazard, special, cookies, cooked, bread, salad, soup, meal, pie, feast, drink, golden, dairy, preserve, dessert (kubejs/generation_scripts/food/can_types.json)
 i.canned_beetroot                           = 'creativedelight:canned_beetroot';
 i.canned_cabbage                            = 'creativedelight:canned_cabbage';
 i.canned_carrot                             = 'creativedelight:canned_carrot';
@@ -13818,7 +13818,6 @@ i.canned_cooked_perch                       = 'creativedelight:canned_cooked_per
 i.canned_cooked_pike                        = 'creativedelight:canned_cooked_pike';
 i.canned_cooked_lionfish                    = 'creativedelight:canned_cooked_lionfish';
 i.canned_surstromming                       = 'creativedelight:canned_surstromming';
-i.canned_bayberry_soup                      = 'creativedelight:canned_bayberry_soup';
 i.canned_ratatouille                        = 'creativedelight:canned_ratatouille';
 i.canned_bat_soup                           = 'creativedelight:canned_bat_soup';
 i.canned_cave_soup                          = 'creativedelight:canned_cave_soup';
@@ -13893,6 +13892,7 @@ i.canned_pale_bell_pepper_medley            = 'creativedelight:canned_pale_bell_
 i.canned_dark_bell_pepper_medley            = 'creativedelight:canned_dark_bell_pepper_medley';
 i.canned_lasagna                            = 'creativedelight:canned_lasagna';
 i.canned_powdered_milk                      = 'creativedelight:canned_powdered_milk';
+i.canned_bayberry_soup                      = 'creativedelight:canned_bayberry_soup';
 i.canned_flaxen_cheese                      = 'creativedelight:canned_flaxen_cheese';
 i.canned_scarlet_cheese                     = 'creativedelight:canned_scarlet_cheese';
 i.canned_red_mushroom_cheese                = 'creativedelight:canned_red_mushroom_cheese';
@@ -13909,7 +13909,6 @@ i.canned_cauliflower_bread                  = 'creativedelight:canned_cauliflowe
 i.canned_cornbread                          = 'creativedelight:canned_cornbread';
 i.canned_garlic_bread                       = 'creativedelight:canned_garlic_bread';
 i.canned_honey_bread                        = 'creativedelight:canned_honey_bread';
-i.canned_mulberry_bread                     = 'creativedelight:canned_mulberry_bread';
 i.canned_sourdough_bread                    = 'creativedelight:canned_sourdough_bread';
 i.canned_bowl_of_exotic_fruits              = 'creativedelight:canned_bowl_of_exotic_fruits';
 i.canned_broccoli_salad                     = 'creativedelight:canned_broccoli_salad';

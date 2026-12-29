@@ -15,7 +15,7 @@ not a flavor in this file; it takes a flavor slot.
 | Onion | seasoning | Onion, onion powder | none; pairs with Garlic (+1) | Cooked meat and fish, skewers, popcorn |
 | Garlic | seasoning | Garlic, garlic powder | Speed I 10 s; pairs with Onion (+1) | Cooked meat and fish, skewers, popcorn |
 | Sugar | seasoning | Sugar, powdered sugar | none; pairs with Ghost Pepper (+1) | Waffles, pancakes, sweet rolls, brownies, cookies, scones, misc baked goods |
-| Ghost Pepper | seasoning | Ghost pepper powder | none; pairs with Sugar (+1) | Cooked meat, skewers, popcorn, sweet desserts (no cookies or scones) |
+| Ghost Pepper | seasoning | Ghost pepper powder | none; pairs with Sugar (+1) | Cooked meat and fish, skewers, popcorn, sweet desserts (no cookies or scones) |
 | Ice | seasoning | Ice cubes | none | Juices, smoothies, lemonades, sodas |
 | Void Pepper | seasoning | Crushed void pepper | none | Popcorn |
 | Cumin | seasoning | Cumin powder | none | Cooked meat and fish, skewers |
@@ -23,9 +23,9 @@ not a flavor in this file; it takes a flavor slot.
 | Chili | seasoning | Chili powder | edible when full; 2 fire damage | Cooked meat and fish, skewers |
 | Honey Mustard | sauce | Honey mustard sauce | the food's effects: chance x2, duration x0.5 | Cooked meat and fish, grilled skewers |
 | Buffalo | sauce | Buffalo sauce | 2 damage; the food's effects: duration x0.5, level +1 | Cooked meat and fish, grilled skewers |
-| Barbeque | sauce | Barbeque sauce | the food's effects: duration x2 | Cooked meat, grilled skewers |
-| Chorus Sauce | sauce | Chorus sauce | none | Cooked meat, grilled skewers |
-| Glowing Sauce | sauce | Glowing sauce | none | Cooked meat, grilled skewers |
-| Blazing Sauce | sauce | Ardent sauce | Fire Resistance 30 s | Cooked meat, grilled skewers |
-| Relish | sauce | Relish jar or bottle | none | Cooked meat, grilled skewers |
+| Barbeque | sauce | Barbeque sauce | the food's effects: duration x2 | Cooked meat and fish, grilled skewers |
+| Chorus Sauce | sauce | Chorus sauce | none | Cooked meat and fish, grilled skewers |
+| Glowing Sauce | sauce | Glowing sauce | none | Cooked meat and fish, grilled skewers |
+| Blazing Sauce | sauce | Ardent sauce | Fire Resistance 30 s | Cooked meat and fish, grilled skewers |
+| Relish | sauce | Relish jar or bottle | none | Cooked meat and fish, grilled skewers |
 | Grilled | station (Grill) | none: the Grill puts it on | takes no flavor slot and adds two | Raw skewers and meat flipped on the Grill |

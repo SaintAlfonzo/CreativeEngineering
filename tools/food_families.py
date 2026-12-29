@@ -1673,7 +1673,9 @@ def main():
 		if key_val.get(k) in rows:
 			rows[key_val[k]]['excluded'] = True
 	# items Creative Delight and Creative Brewing scripts hide (the pack's own list is in `removed`)
-	for i in merged_ids | PP.jar_removed_ids(key_val):
+	# and items a swap list replaced for good, still named by an older dump
+	gone = fc.replaced_ids() - set(key_val.values())
+	for i in merged_ids | gone | PP.jar_removed_ids(key_val):
 		if i in rows:
 			rows[i]['excluded'] = True
 	unsheeted = [i for i, r in rows.items() if classify(r) == 'meal/other' and i not in meal_sheet()]

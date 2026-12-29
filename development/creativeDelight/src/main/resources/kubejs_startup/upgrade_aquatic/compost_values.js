@@ -33,7 +33,6 @@
 	C.values('baked', [
 		[i.boiled_blue_pickerelweed,   0.3],
 		[i.boiled_purple_pickerelweed, 0.3],
-		[i.mulberry_bread,             0.85],
 	])
 
 	C.values('cakes_pies', [

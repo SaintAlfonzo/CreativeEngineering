@@ -131,6 +131,7 @@ OVERRIDES = {
 	'brewinandchewin:jerky': 'cooked/meat',
 	'pneumaticcraft:chips': 'cooked/veggie',
 	'pneumaticcraft:cod_n_chips': 'handheld',
+	'minecraft:fermented_spider_eye': 'ingredient',	# edible since 1.4.0, no poison (ingredients #45); typed on the next /dumpfood
 	'delightful:chopped_clover': 'ingredient',
 	'delightful:chunk_nugget': 'handheld',
 	'delightful:acorn': 'raw/fruit',
@@ -317,6 +318,15 @@ def type_tag_key(t):
 
 
 # ── classification ───────────────────────────────────────────────────────────
+
+def replaced_ids():
+	"""Ids a swap list replaces for good (their item is gone): a dump older than the swap entry still names them."""
+	out = set()
+	for f in sorted((INSTANCE / 'development/creativeDelight/src/main/resources/data/creativedelight/swaps').glob('*.json')):
+		for olds in json.loads(f.read_text(encoding='utf-8')).get('replaces', {}).values():
+			out.update(olds)
+	return out
+
 
 def excluded_reason(fid):
 	if fid in EXCLUDE:
@@ -548,6 +558,9 @@ def main():
 	feast_servings = {b['serving'] for b in blocks if b.get('serving')} - {'farmersdelight:kelp_roll_slice'}
 	src, key_val, by_id = parse_dict()
 	taken = set(key_val)
+	gone = {fid for fid in replaced_ids() if not by_id.get(fid)}
+	foods = [f for f in foods if f['id'] not in gone]
+	food_ids -= gone
 
 	# canned: only cans that are food, with the crossed/missing recipes fixed by name
 	canned_src = {c: set(s) for c, s in canned_src.items() if c in food_ids}

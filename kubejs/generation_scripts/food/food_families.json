@@ -392,8 +392,7 @@
    "hearthandharvest:waffle",
    "hostiledelight:glowbread",
    "neapolitan:adzuki_bun",
-   "neapolitan:strawberry_scones",
-   "upgrade_aquatic:mulberry_bread"
+   "neapolitan:strawberry_scones"
   ],
   "ingredient": [],
   "ingredient/dough": [
@@ -1746,7 +1745,6 @@
    "creativedelight:canned_miso_with_bamboo_sprouts",
    "creativedelight:canned_mixed_salad",
    "creativedelight:canned_mulberry",
-   "creativedelight:canned_mulberry_bread",
    "creativedelight:canned_mulberry_cookie",
    "creativedelight:canned_mulberry_pie_filling",
    "creativedelight:canned_mushroom_pot_pie",

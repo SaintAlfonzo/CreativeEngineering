@@ -294,7 +294,6 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "canned_miso_with_bamboo_sprouts",
    "canned_mixed_salad",
    "canned_mulberry",
-   "canned_mulberry_bread",
    "canned_mulberry_cookie",
    "canned_mulberry_pie_filling",
    "canned_mushroom_pot_pie",

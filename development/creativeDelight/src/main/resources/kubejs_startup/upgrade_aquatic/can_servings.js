@@ -8,7 +8,6 @@ if (global.CD) global.CD.genPut('can_servings', 'upgrade_aquatic', {
   "canned_cooked_perch": 3,
   "canned_cooked_pike": 3,
   "canned_cooked_lionfish": 3,
-  "canned_mulberry_bread": 4,
   "canned_raw_lionfish": 4,
   "canned_raw_perch": 4,
   "canned_raw_pike": 4,

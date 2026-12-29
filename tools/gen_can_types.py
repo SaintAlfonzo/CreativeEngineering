@@ -92,8 +92,9 @@ SECTIONS = OrderedDict([
 	('bread',        dict(mult=2,    servings=4,  n=6, dur=1.0,  fast=False, extra=[])),
 	('salad',        dict(mult=1.25, servings=8,  n=6, dur=0.75, fast=True,  extra=[('_vinegar', VINEGAR, 5, 1)])),
 	('soup',         dict(mult=1.25, servings=8,  n=6, dur=0.75, fast=False, extra=[('_broth', SALT, 3, 1)])),
-	# placeholder goals (canning.js says TBD): pasta 2 bowls -> 4 meals of 0.75 bowl; pie 4 slices -> 4 slice meals
-	# (+ pie crust turns a full can back into the pie); feast 1 placed feast -> 6 servings; drink 4 -> 4
+	# meals, pies, feasts and drinks follow the values of the food they hold (canning.js, CK2): pasta 2 bowls -> 4
+	# meals of 0.75 bowl; pie 4 slices -> 4 slice meals (+ pie crust turns a full can back into the pie); feast 1 placed
+	# feast -> 6 servings; drink 4 -> 4
 	('meal',         dict(mult=0.75, servings=4,  n=2, dur=0.75, fast=False, extra=[])),
 	('pie',          dict(mult=1,    servings=4,  n=4, dur=1.0,  fast=False, extra=[])),
 	('feast',        dict(mult=1,    servings=6,  n=1, dur=1.0,  fast=False, extra=[])),
@@ -318,8 +319,6 @@ EXPLICIT = [
 
 	('soup', 'canned_rabbit_stew', None, ['rabbit_stew'], True),
 	('soup', 'canned_mushrooms', None, ['mushroom_stew'], True),
-	# Bayberry Soup is typed drink, so the soup loop does not find it; its can (shipped) stays
-	('soup', 'canned_bayberry_soup', 'Canned Bayberry Soup', ['bayberry_soup'], False),
 	# Farmer's Delight's Ratatouille (TODO cans/canning #18): a vegetable stew, canned like the soups
 	('soup', 'canned_ratatouille', 'Canned Ratatouille', ['ratatouille'], False),
 	# Miner's Delight (owner): these four only; Miner's stays in UNDECIDED_MODS so no other food is canned and the
@@ -450,6 +449,8 @@ EXPLICIT = [
 	# any full milk bucket, iron or wooden, cow, goat or nut milk (plan_wood_bucket_batch_1121.md R1, R11)
 	('drink', 'canned_powdered_milk', 'Canned Powdered Milk', ['minecraft_milk_bucket'], False,
 	 dict(input=['t_milk_buckets'], values=dict(hunger=1, modifier=0.1, always=True, clear_effects=True))),
+	# Bayberry Juice (id bayberry_soup, a soup can until 1.4.0; canning #1)
+	('drink', 'canned_bayberry_soup', 'Canned Bayberry Juice', ['bayberry_soup'], False),
 
 	# cheese wedges: 4 in a Cooking Pot, the empty can in its container slot
 	('dairy', 'canned_flaxen_cheese', 'Canned Flaxen Cheese', ['flaxen_cheese_wedge'], False),
@@ -493,7 +494,7 @@ SKIP = {
 			 'mushroom_stew_bottle', 'suspicious_stew_bottle'},   # one bowl in a bottle: the stew's own can stands for it
 	# scones are never canned (can_parity.md 2.9); croissant and waffle are pastry, whose cans are not decided
 	'bread': {'strawberry_scones', 'bread_slice', 'toast', 'tortilla', 'croissant', 'hh_waffle', 'apple_scone', 'blueberry_scone',
-			  'cherry_scone', 'cranberry_scone', 'lemon_scone', 'orange_scone', 'peach_scone', 'raspberry_scone'},
+			  'cherry_scone', 'cranberry_scone', 'lemon_scone', 'orange_scone', 'peach_scone', 'raspberry_scone', 'mulberry_bread'},   # mulberry bread: merged into Bread with Jam (dishes/jams #3)
 	# golden handhelds: the roll family is never canned (roll_delight.md 4 step 13); no golden cake or slice can either
 	'golden': {'golden_roll', 'golden_roll_slice', 'golden_cake_slice', 'enchanted_golden_cake_slice'},
 }

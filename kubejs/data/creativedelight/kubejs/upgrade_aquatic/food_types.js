@@ -22,9 +22,6 @@ if (global.CD) global.CD.genPut('food_types', 'upgrade_aquatic', {
    "cooked_perch",
    "cooked_pike"
   ],
-  "baked": [
-   "mulberry_bread"
-  ],
   "ingredient": [
    "mulberry_jam_bottle"
   ]
@@ -49,9 +46,6 @@ if (global.CD) global.CD.genPut('food_types', 'upgrade_aquatic', {
   ],
   "canned_mulberry": [
    "mulberry"
-  ],
-  "canned_mulberry_bread": [
-   "mulberry_bread"
   ],
   "canned_raw_lionfish": [
    "lionfish"

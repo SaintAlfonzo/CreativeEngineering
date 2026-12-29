@@ -454,8 +454,8 @@ ServerEvents.tags('block', e => {
 		item.cardboard_box, item.cardboard_scrap,
 		// the salt blocks in their licked stages (salt:salt_block precedent)
 		'/^hearthandharvest:(waxed_)?([a-z]+_licked_)?salt_block$/',
-		// nests and mushroom caps (#forge:mushroom_caps precedent)
-		'/^(incubation|hearthandharvest|creativedelight):[a-z_]*nest$/', '/^fungidelight:[a-z_]+_mushroom_block$/',
+		// nests, mushroom caps and stems (#forge:mushroom_caps, #forge:mushroom_stems precedent)
+		'/^(incubation|hearthandharvest|creativedelight):[a-z_]*nest$/', '/^fungidelight:[a-z_]+_mushroom_(block|edge|stem)$/',
 		'/^farmersdelight:(full|half)_tatami_mat$/', '/^hearthandharvest:(hay|straw)_rug$/',
 	])
 	t.addMatching(e, runner.tilled, [b.tilled_end_stone, 'neapolitan:adzuki_soil'])

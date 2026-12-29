@@ -5,7 +5,10 @@
 // Creative Delight QoL-6 (creative_delight.md 8), switch [qol] jeiInfoPages.
 JEIEvents.information(e => {
 	if (!global.CD || !global.CD.qol('jeiInfoPages')) return
-	e.addItem(global.item.shrimp_fried_rice, [
-		Text.of('A tamed Mantis Shrimp fries the rice it holds on a furnace. It can also be cooked in a Cooking Pot.'),
+	var i = global.item
+	e.addItem(Ingredient.of([i.shrimp_fried_rice, i.rice, i.cooked_rice, i.fried_rice]), [
+		Text.of('Give a tamed Mantis Shrimp Rice, Cooked Rice or Fried Rice. It fries it into Shrimp Fried Rice on a furnace or a campfire nearby.'),
+		Text.of('Sneak and use the shrimp to get the dish.'),
+		Text.of('Shrimp Fried Rice can also be cooked in a Cooking Pot.'),
 	])
 })

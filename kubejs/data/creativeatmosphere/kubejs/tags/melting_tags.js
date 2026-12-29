@@ -10,7 +10,7 @@ ServerEvents.tags('block', e => {
 	// ---------------- salt ----------------
 	if (global.has('salt')) t.add(e, b.t_melt_salt, [b.salt_salt_block, b.raw_rock_salt_block])
 	if (global.has('vintagedelight')) t.addMatching(e, b.t_melt_salt, [b.vintage_salt_blocks, b.vintage_evaporator])
-	if (global.has('hearthandharvest')) t.add(e, b.t_melt_salt, b.salt_lick)
+	// Not the Hearth and Harvest salt lick: it melts nothing (B166)
 
 	// ---------------- fire ----------------
 	// A block with a lit property counts only while lit (campfires, braziers, candelabras). Magma gives light 3, so it

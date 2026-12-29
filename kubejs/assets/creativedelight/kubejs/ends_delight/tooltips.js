@@ -14,4 +14,6 @@ ItemEvents.tooltip(e => {
 	e.add(i.dragon_tooth, tipLine('Ender Dragon drop; more when killed with a knife or machete', 'text'))
 	e.add(i.shulker_meat, tipLine('Dropped when Shulker is killed with a knife or machete', 'text'))
 	e.add(i.enderman_gristle, tipLine('Dropped when Enderman is killed with a knife or machete', 'text'))
+	// cakes-and-pies #1: both eggs crack on a Cutting Board (vanilla's row: data/.../ends_delight/recipes.js)
+	;[i.dragon_egg, i.non_hatchable_dragon_egg].forEach(id => e.add(id, tipLine('Can be cut with a Nether Star', 'text')))
 })
