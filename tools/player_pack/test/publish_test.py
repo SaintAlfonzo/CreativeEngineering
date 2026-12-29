@@ -126,7 +126,7 @@ with tempfile.TemporaryDirectory() as t:
 	ok('first version pushed', shipped() == ['Pack 1.0.0', 'landing'])
 	ok('landing page kept', open(os.path.join(site, 'index.html')).read() == 'landing')
 	ok('pack holds every file, server scripts and dot files too',
-	   set(pp.pack_files(site)) == set(files) | {'options.txt'})
+	   set(pp.pack_files(site)) == set(files) | {'options.txt', pp.NOTICES})
 	ok('site is signed by the key', amp.tool(home, 'verify', site) == fingerprint)
 	ok('no plain key left', not plain_keys(home, site) and not in_memory())
 
@@ -175,6 +175,10 @@ with tempfile.TemporaryDirectory() as t:
 	quiet(pp.remove_leftovers)
 	ok('a killed run is cleaned up, another folder\'s run is not', not in_memory() and os.path.isdir(other))
 	os.rmdir(other)
+
+	with open(os.path.join(amp.HERE, 'resource_pack_notices.txt'), encoding='utf8') as f:
+		notices = f.read()
+	ok('every shared pack has its license notice', all(p in notices for p in settings['may_share']))
 
 	out = os.path.join(t, 'starter.zip')
 	build_starter_zip.build(home, out)

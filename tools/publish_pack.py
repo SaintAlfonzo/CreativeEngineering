@@ -42,6 +42,7 @@ from amp import ROOT, Stop, file_hash
 
 SHM = '/dev/shm'
 SHM_PREFIX = 'ce_publish.'       # use_home() adds the publishing folder's own mark
+NOTICES = 'licenses/resource_packs.txt'    # in the pack: license texts of the edited packs we hand out ourselves
 SITE_DEFAULT = '~/pages/SaintAlfonzo.github.io'
 DOCUMENTS = ('head', 'journal', 'head.sig')
 MIN_PASSWORD = 12
@@ -197,6 +198,7 @@ def client_files(record):
 
 	Shader packs and switched-off resource packs stay out (R3)."""
 	import build_deploy as bd
+	left_out = amp.settings()['leave_out']
 	enabled = {p[len('file/'):] for p in record['resourcePackOrder'] if p.startswith('file/')}
 	out = {}
 	for category, files in record['files'].items():
@@ -206,7 +208,8 @@ def client_files(record):
 		for rel, sha in files.items():
 			if category == 'resourcepacks' and rel.split('/')[0] not in enabled:
 				continue
-			out[f'{folder}/{rel}'] = (category, rel, sha)
+			if f'{folder}/{rel}' not in left_out:
+				out[f'{folder}/{rel}'] = (category, rel, sha)
 	return out
 
 
@@ -308,6 +311,10 @@ def stage(home, found, options, label):
 		with open(path, 'w', encoding='utf8') as f:
 			f.write(options)
 		want['options.txt'] = file_hash(path)
+	path = os.path.join(group, NOTICES)
+	os.makedirs(os.path.dirname(path), exist_ok=True)
+	shutil.copyfile(os.path.join(amp.HERE, 'resource_pack_notices.txt'), path)
+	want[NOTICES] = file_hash(path)
 	with open(os.path.join(work, 'automodpack', 'server.toml'), 'w', encoding='utf8') as f:
 		f.write(SERVER_TOML % {'name': json.dumps(amp.settings()['pack_name'])})
 	with open(os.path.join(work, 'automodpack', 'host-modpack', 'patch-notes.md'), 'w', encoding='utf8') as f:
@@ -425,8 +432,9 @@ def report(before, want, hosted, record, home):
 	if browser:
 		print(f'{len(browser)} open in the player\'s browser (the author blocks other downloads): '
 			  + ', '.join(os.path.basename(p) for p in browser))
-	own = set(record.get('stamps') or ())
-	foreign = sorted(p for p, sha in want.items() if sha in hosted and p.endswith(('.jar', '.zip')) and os.path.basename(p) not in own)
+	own, cleared = set(record.get('stamps') or ()), amp.settings()['may_share']
+	foreign = sorted(p for p, sha in want.items() if sha in hosted and p.endswith(('.jar', '.zip'))
+					 and os.path.basename(p) not in own and p not in cleared)
 	if foreign:
 		print('Not on Modrinth or CurseForge and without our jar stamp, so the PUBLIC site would carry them. Check that you may share each:')
 		for p in foreign:
