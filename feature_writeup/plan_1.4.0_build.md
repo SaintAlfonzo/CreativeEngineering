@@ -141,6 +141,15 @@ All 2026-12-27, AskUserQuestion, unless a date is given. Quoted text is the owne
 | B117 | `mob-and-block-tweaks #14`, replaces its "twice as late" | "set minimum sleepless nights in a row for phantom spawns to 5, regardless of day length" |
 | B118 | `kitchen #43` | Owner, 2026-12-28: "build a fix to keep the client updated on what the next food in the box with the current setting will be if eaten". The tooltip names the real next food in all three settings, on servers too; random picks its next food in advance, so the worst to best range goes (step 4b) |
 | B158 | pets, replaces the wander half of B100 (`mod-integration #257`) | "all pets require a bed to wander" (owner, 2026-12-28): a pet must have slept in a pet bed before it can wander, and the line without one reads "Sleeping at a pet bed unlocks more modes". Guard rules (B116) stay. CT-231 follows |
+| B159 | `gear/echo #1` (A8, A26; over B2) | Owner, 2026-12-29, AskUserQuestion: Darkness on echo tool hits is level I |
+| B160 | `wood-recipes #1`, `structures/contents #2` (A19; over B78 for these items) | Owner, 2026-12-29, AskUserQuestion: "lightmans should only use vanilla wood, drop the rest", read as the nine 1.19.2 woods. Placed ones turn to oak and keep stock and money |
+| B161 | `food/seasoning #22` (A21) | Owner, 2026-12-29, AskUserQuestion: "fish takes meat, a full flavor audit is marked for food additions": cooked fish takes the flavors meat takes; the audit is its own row |
+| B162 | `food-tuning`, cow milk (A22) | Owner, 2026-12-29, AskUserQuestion: "include goat milking": a goat can be milked with a wooden bucket or a Deployer |
+| B163 | `gear/tuning #5` (A26) | Owner, 2026-12-29, AskUserQuestion: Dragon horse armor is made from netherite horse armor |
+| B164 | `creative-compat-publish #49` (A28; over the 2026-12-02 ruling) | Owner, 2026-12-29, AskUserQuestion: "distant terrain should have same fog as close terrain" |
+| B165 | in-world dyeing (A29) | Owner, 2026-12-29, AskUserQuestion: "disable in world sharestone dying" |
+| B166 | `largecontent/mod-additions #59` (A31) | Owner, 2026-12-29, AskUserQuestion: "rocksalt block can refill tray 1 layer per block (so more efficient than breaking and replacing), dispensers should add layers from any side of the lick, salt lick melts no ice"; "add a tooltip about the rock salt refilling to the lick" |
+| B167 | Mint, driftwood, Huge Inky Cap (A32) | Owner, 2026-12-29, AskUserQuestion: "Raise all three": Mint ponds, driftwood on rivers and beaches and Huge Inky Caps in the dark forest are raised until they show up in a test world; the numbers are reported |
 | B119 | `dairy-fats-and-batter #13` | Owner, 2026-12-28: "remove the vintage delight cheese from the pack and leave a note in food additions to reevaluate it for cheese curd use". Wheel and slice hidden without recipe, ids stay; recipes naming the slice (Cheeseburger) take `#forge:cheese`. Owner, 2026-12-28: "hide both": the Cheese Mold and Cheese Curds are hidden without recipe the same way |
 | B120 | `ui/misc #1` | Owner, 2026-12-28: the window and taskbar icon is [icon_final.png](renders/game_icon_2026-12-28/icon_final.png): iso cube, unpowered Supplementaries cog block on top, light engineering left, lit Farmer's Delight stove front right, "a 2 px outline of the gold casing on each side" (Create brass casing, laid on with `combine_tex.py`). Creative Common sets it; the shipped PNG needs a `sources.csv` row. The source art is from other mods: check their licenses before release |
 | B121 | `dishes/ingredients #9`, `food-textures #2` | Owner, 2026-12-28: Red Mushroom Cheese is named **Chalky Cheese** and mirrors the Flaxen recipe (it already does); Warped Cheese is named **Cyan Cheese** and mirrors the Scarlet recipe (change: sugar in place of any brewing sweetener). Display names only (lang, the two Keg fluids, tips, JEI text), ids stay. New art is committed (f42d2feb8, fd5a1e267) and must be in the built and installed Creative Delight jar, as must B119 |
@@ -188,79 +197,12 @@ the grindstone, `gear-tuning #6`), `misc-gameplay #5` (End only), `potions/potio
 
 ## Agent defaults (unconfirmed)
 
-None waiting. A1 to A5 are rulings B45 to B49. Where an audit or the food plan differs from a ruling here, the ruling
-wins; audit defaults no ruling names stand as written there.
+None. A1 to A5 are rulings B45 to B49. The owner answered A6 to A33 on 2026-12-29:
 
-- A6: B50 "served raw" includes rolls with kelp or sea pickle; the run lists every food that gets or loses an effect.
-- A8: `minecraft:darkness` in B2 is applied at level II as ruled, although DF4 (2026-12-05) found some effects have no level II.
-- A9 (B83): the grapevine pot item swaps to the stomping basin and its recipe goes. The block stays registered so placed pots
-  load; breaking one gives its contents back.
-- A10 (B78): washing is Create's fan washing, one recipe per item type of the driftwood set, from any other wood's form.
-- A11 (readings by the investigation session, not the owner's words): B84 no Liquid Diet Log and no first-join books; B88 the
-  half and half split, and lava does not wear the shield; B89 "looking down" as the test, and icicle landing leaves the cold
-  tag; B95 disabled means hidden without recipe, ids stay.
-- A12 (B109, readings of the investigation session): the sides machines and spikes are blocked from, the chest bite counted with
-  the spikes, lingering Corrosive ticks unblocked; section 8 of the shield matrix lists them. Do not use the whole `machinery`
-  tag, and give fireballs and the acid shot their own check, since projectiles are tested first.
-- A14 (B110, reading): the copycat blocks stay as the working blocks and take the framed look, names and recipes. The shape list
-  and the palette sources go to the owner first. A dropped framed block holds a camo block: placed ones need a conversion that
-  keeps it, never a plain id swap. Map and size of the work: [copycat_framed_map.md](investigations_1.4.0/copycat_framed_map.md);
-  its section 8 is answered by B111.
-- A13 (`structures/contents #10`): waystones enter the diamond pickaxe tag only together with the Creative Compat code that
-  stops a lesser tool from breaking them (step 6); the tag alone would destroy the block for nothing.
-- A15 (B111): the base item is the Framed Block (`copycats:copycat_block`, in place of `framed_cube`), 4 from the plank and stick
-  recipe framed cubes have today; blocks that need more than wood keep their extra ingredient; output counts go to the owner as a
-  list. The zinc recipes go. Every framed and copycat block is in the Framing Saw at a better yield than its
-  crafting pattern (B112); check first that the saw can make another mod's block.
-- A16 (step 6 design, [step6_design.md](todo/build_1_4_0/step6_design.md)): End death keeps XP and Curse of Vanishing items, and
-  counts deaths by other players (`misc-gameplay #5`).
-- A17 (B100, B114, B116): axolotls and frogs guard by marking, because their own AI works against an attack goal. A pet that
-  attacks while guarding also makes its target glow, so that the hotbar line is true. Guard radius 10, chase limit 16, bed within 32 blocks; a mark glows for 3 s and the
-  line comes at most every 10 s, the times Cozy uses for cats.
-- A18 (B87 to B90, B109): looking up or down for a shield means 45 degrees or steeper. A machine hit with no machine block found
-  nearby is blocked from any side. The Chemthrower's lava and the seething fan (B115) count as fire, like Create's lava fan.
-- A19 (B92, B78; [step3c_design.md](todo/build_1_4_0/step3c_design.md)): the switched-off twisted and cherry Lightman's Currency blocks
-  go, the driftwood ones stay. The leftovers of cut woods include river's sign post and bark. The 656 blocks cut earlier become oak too
-  in worlds not opened since; converted worlds keep what they have. The cheaper creosote recipe goes with smoked planks.
-  Contents of placed chests, drawers and shelves and the curves of tracks are carried over.
-- A20 (B117): a night counts when the player is online at its end (sunrise) and has not slept during it; sleep, or anything else that
-  resets the time without sleep, starts again at 0. Phantoms come from the night after the fifth. The rule that they
-  attack only sleepless players uses the same count. Config `[phantoms] sleeplessNights = 5` takes the place of `insomniaMultiplier`.
-- A21 (B51): cooked fish takes Grilled and salt but no other flavor. The Grill uses the smoker's time and burns food at twice that. The
-  sugar and ghost pepper pair stays defined but no food can reach it.
-- A22 (step 4b): a heavy Stomping Basin landing starts at 11 armor points and presses 34 % more. A placed Grapevine Pot stays and works until it
-  is broken; its item becomes a Stomping Basin. A cow counts a wooden bucket and a Deployer too; mooshrooms count, goats do not. A jar clicked on a
-  block of jars joins it. Banana Bread is baked in the oven only. The other defaults are in step4b_results.md section 3.
-- A23 (step 4c): a root vegetable slot counts whole vegetables, not slices, so eight soups differ from audit E (Beef Stew 8, not 10; Pufferfish
-  Stew 14, not 11). Blazing Apple keeps Absorption III; Blazing Sauce gets its Fire Resistance time. Foods with an already ruled Comfort or
-  Nourishment keep the length. Raw skewers and meat cultures are edible but do not count as "any raw meat". More: step4c_results.md section 4.
-- A24 (step 6 part 1): keg times are 4 days for drinks from plain liquids, 2 for second-stage drinks, 1 for cheeses and the rest; kegs stand
-  still while the day clock does. Dragon Brew has the Dragon Tonic's effects plus Tipsy and Intoxication, no hunger. A placed Vintage Cheese
-  Wheel still drops its slices. "Doesn't drop" covers the Geode budding blocks and Budding Amethyst.
-- A25 (step 6 part 2): Pinned, Shocked and wire hold still hold a Steady player; Hanging Cobweb counts as a web for everyone; spiders also walk
-  through razor wire, which still hurts them; only the coke oven soaks sawdust; upgraded gear comes out undamaged; crops below Y 48 grow at half
-  speed only in the Overworld; a refinery pile is one ore, diamond 1 in 12 below Y 0. An unloaded keg makes as many batches as a loaded one.
-- A26 (step 6 part 3a): echo Darkness shows as I (level cap). Dragon horse armor (15) is still made from diamond horse armor. The grindstone name
-  box appears with one item in; a shift-click needs room for the whole result. The gamerule `grindstoneRepairsAll` is off.
-- A27 (step 6 part 3b): horses, their kin and chested elephants have no guard mode; elephant, grizzly bear and saddled komodo dragon take it by
-  sneak and click. Neutral mobs count as hostile once angry. With the owner offline, guards leave Creepers and Ghasts. Pets that already
-  wander without a bed keep it until the next click. The switched-off FTB Essentials commands are off for operators too. Portstones and
-  warp plates keep their tool. Hanging Cobweb is not in the pack (Creative Worldgen keeps it out), so its part of A25 has no effect.
-- A28 (step 6 part 3c): Nether fog colors are one shade per named color, `[fog]` in the config; distant terrain keeps no fog (ruling of 2026-12-02).
-  Squid 0.75 of vanilla. Two hits per corpse stage. "Beside a jungle" is within 32 blocks. Goggles hide engineering lines and bars; block heat,
-  mob temperature, thermometer, pot slots and the harvest line stay visible. `/cc` needs permission level 2.
-- A29 (step 6 part 3d): Vibrant Vaults and shipping containers cannot be dyed or soaped in the world, because they spill or double what they hold;
-  beds, bedrolls, hammocks, sleeping bags and skull candles are left out too. Dye also works on undyed blocks. A toolbox, valve handle, seat or sail costs 1 dye; a sail still passes its own color on for free.
-  Lightman's machines need the trader's `editSettings` right; anyone may dye a sharestone, as anyone may rename one here. Botany pots can be dyed.
-- A30 (step 7): no can for scones, Croissant and Waffle; Escargot, Slabdish and Coconut Curry in `meal/other`; the two cheese cans and pie fillings use
-  existing can sprites; JEI guesses G10 to G18 of [plan_jei_order.md](plan_jei_order.md).
-- A31 (steps 7e, 7f): the empty Salt Lick tray takes no Rock Salt back and is a block of its own, so it melts no ice; honeycomb still stops
-  the wear; a worn lick keeps its layers when broken; every old lick, placed or worn, loads as a full Salt Lick. The Courier Spawn Point's
-  front faces the player who places it. The whale oil cauldron goes back to the resting look when the heat below is gone.
-- A32 (step 9): rates the owner ruled stay as they are although little grows: Mint ponds, driftwood on rivers and beaches, Huge Inky
-  Caps in the dark forest. The measured numbers are questions in [user_checks.md](testing/user_checks.md).
-- A33 (step 9): wild turnips on stone cliffs get gravel under them, as the sea beets do; without it none grew there.
-- A7: stacks of the removed dragon egg shell knife swap to the netherite knife (the new smithing base).
+- Confirmed as built: A6, A7, A9 to A13, A16 to A18, A20, A23 to A25, A27, A30 (no cans for scones, Croissant and Waffle), A33.
+- Changed: A8, A19, A21, A22, A26, A28, A29, A31, A32 -> B159 to B167.
+- Superseded: A14 and A15 by the Creative Frames rulings (CF17, CF18, CF27 and on, [plan_creative_frames.md](plan_creative_frames.md)): one
+  merged set, keeping the block of the mod whose behavior is wanted.
 
 ## Investigation results
 

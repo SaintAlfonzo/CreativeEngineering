@@ -1,0 +1,59 @@
+id,class,proposed_status,evidence,left,needs_owner
+cakes-and-pies #3,BUILT,Testing (S C),kubejs/data/creativedelight/kubejs/creativedelight/baking.js:176 truffle pie cut; kubejs/generation_scripts/food/placed_food_slices.json:40 honey cake knife; SliceReassembly.java:80; RC-202 PASS (pie assemblies; no knife-slice test found),tests field is empty; needs a knife-slice look,
+cakes-and-pies #6,BUILT,Complete (S+),tools/food_families.py:118-126; feature_writeup/todo/build_1_4_0/step7_results.md s1; RC-207 PASS,,
+baking/baked-goods #2,BUILT,Testing (C P),"kubejs/data/creativedelight/kubejs/creativedelight/baking.js:193-195, new_foods.js:34 (five new muffins, copied art B44); SQ-FF-23/26 PASS",,
+dishes/jams #3,LEFTOVER,In Progress,no mulberry_bread removal or swap in scripts or swaps; development/creativeDelight/src/main/resources/kubejs_startup/upgrade_aquatic/compost_values.js:36; item_dict.js:13638,"Merge upgrade_aquatic:mulberry_bread into fruitsdelight:jelly_bread: swaps merges json, remove recipe, compost row, canned_mulberry_bread row, rerun generators; creativeDelight jar. Size S",
+merges/baking #1,BUILT,Testing (S C P T),kubejs/data/creativedelight/kubejs/supplementaries/recipes.js:42 pot recipe; supplementaries/tags.js:7 syrup tag; art accepted 2026-11-02,,
+creativedelight/members #6,BUILT,Testing (P),kubejs/data/creativedelight/kubejs/oceanic_delight/fishing_net_tags.js; B96 step2b; guardian merge ruled out 2026-12-26; SQ-CDM-06 PASS,,
+dishes/pickles-and-ferments #9,BUILT,Testing (S C P),kubejs/data/creativedelight/kubejs/vintagedelight/recipes.js:107-108,Test VTD-35 expectation changes (audit_D); no verdict found for the new recipe,
+meals #72,BUILT,Testing (C),development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/jei/FeastPlatingCategory.java; RC-65,JEI client look; no verdict checked,
+meals #75,BUILT,Complete (S+),tools/food_families.py meal/meat|fish|veggie|fruit|other; step7 s1; RC-207 PASS,,
+dishes/ingredients #9,BUILT,Testing (C P T),"red/warped cheese: step4b/step6_1, step7 cans; FO-83 PASS; SQ-FF-19 PASS","Details also list more colors, longer ageing, more per slice, ripening shelf, later inky/morel: none built or ruled",Keep these on this row or split off
+dishes/ingredients #30,BUILT,Testing (C P),kubejs/data/creativedelight/kubejs/hostiledelight/recipes.js:20-22; texture kubejs/assets/hostiledelight/textures/items/refined_gelatin.png (sources.csv:75); RC-196 PASS,,
+dishes/meals #6,BUILT,Testing (P),"Glistering Melon Slice renamed Golden Melon Slice with mixer and arc furnace routes: step4b_results.md (B55/B79); RC-202, MG-70 PASS",,
+dishes/meals #13,BUILT,Testing (S C P T),"tools/food_catalog.py:65,372; kubejs/data/creativedelight/kubejs/barbequesdelight/food_types.js:8 handheld/skewer",No row-named test id,
+dishes/meals #21,BUILT,Testing (C P),"kubejs/data/creativedelight/kubejs/creativedelight/meal_slots.js; step2b; RC-196, VD-55 PASS",,
+dishes/meals #33,BLOCKED,In Progress,kubejs/data/creativedelight/kubejs/veggiesdelight/recipes.js:69-77 built; CQ-MG-68 PASS,"Two textures still noodle art: members/veggies potato_noodle.png, potato_noodles.png",Art source and palette
+dishes/ocean #6,BUILT,Testing (C P),kubejs/data/creativedelight/kubejs/oceanic_delight/recipes.js:20-32; cans tools/gen_can_types.py:241-242; VD-55 PASS,"Can sprites are straight copies, sources.csv:773-774 status confirm (B129)",
+dishes/pickles-and-ferments #2,BUILT,Testing (S C P),kubejs/data/creativedelight/kubejs/oceansdelight/recipes.js:43-45 squid and pickles; vintagedelight/recipes.js:49,,
+merges/dishes #5,BUILT,Testing (S P),kubejs/data/creativedelight/kubejs/brewinandchewin/recipes.js:71 bone broth,,
+merges/dishes #8,BUILT,Testing (C P),kubejs/data/creativedelight/kubejs/brewinandchewin/recipes.js:22-49; CQ-MG-60 quiche pass 2026-12-27,"""Best nutrients"" note left in the row, no ruling",
+sweeteners-and-syrups #2,BUILT,Complete (S+),kubejs/data/creativedelight/kubejs/hostiledelight/recipes.js:20-22; fruitsdelight/recipes.js:53-59; vintagedelight/jams.js:158; RC-196 PASS,,
+drinks #26,BUILT,Complete (S+),"tools/food_families.py drink/smoothie, drink/lemonade; step7 s1; RC-207 PASS",,
+drinks #19,BUILT,Testing (S C),"kubejs/data/creativedelight/kubejs/creativedelight/drinks.js:63; kubejs/startup_scripts/removed/removed_items.js:379,430",No row-named test id,
+food/drinks #2,BLOCKED,Testing / In Progress,drink rules built (food/drinks #15); audit_D: done apart from art,Recolored teas; placeable teas belong to display_delight,"Tea palettes, or close and drop recolor"
+farming/wild-crops #10,BUILT,Complete (S),SQ-RD-26 PASS r1204 (row log),Changelog bullet check,
+wild-crops #27,LEFTOVER,Planned,rates built (step2c); CR-120..129 census ran (feature_writeup/testing/scratch_run_2026-12-28.md s5); tools/gen_crop_worldgen_table.py has no inside-biome column,Inside-biome column in the crop table tool; counted spawn census of all 4.22 crops against plan rates. No jar. Size S (plus a scratch run),Huge inky cap found no room in dark forest; mint 0 in highlands: retune?
+farming/wild-crops #1,BUILT,Testing (P T),"rates step2c, gravel and mini pumpkin step4a, jungle river step6_3c (BiomeNearby.java); CR-120, CR-121, CR-123, SQ-FGD-12m PASS",World check is wild-crops #27,
+farming/wild-crops #4,DOC,Testing (P T),kubejs/server_scripts/economy/wandering_trades.js:38 has strawberry and salmonberry pips (commit 38286ff9b),"Mark crops.md V5/V18 resolved; row log 2026-12-27 says pips not added, now stale; CR-84",Pips are in the trader although 2026-12-27 note says not added: keep or remove
+food-tuning #15,BLOCKED,Planned,"config/solraspberrypie-client.toml:83 customOrder = []; JEI order built in step 7, jei/jei-ordering #2 still Testing",Fill customOrder from JEI food order (+configs_edited). Size S,Accept the JEI food order first?
+food/seasoning #12,BUILT,Testing (P),"kubejs/data/creativedelight/kubejs/salt/trades.js:12, barbequesdelight/trades.js:17; SE1 ""as now""; SQ-SALT2-07 PASS",Other flavors belong to food_additions (audit_B),
+food/types-and-tuning #19,BUILT,Testing (S+ P),"tools/gen_dish_values.py, development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/dish_values.js (step4c); FO-86, FO-87 PASS",,
+food/types-and-tuning #20,BUILT,Testing (S+ P),development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/seafood_effects.js (step4c); FO-86 PASS,,
+food/types-and-tuning #24,BUILT,Testing (S+ P),"development/creativeDelight/src/main/resources/kubejs_startup/goldenfood/golden_values.js, GoldenCakeBlock.java (step4c); GLD-18, FO-86 PASS",,
+food/types-and-tuning #35,BLOCKED,Planned,"liquid_diet_log.png is a copy (sources.csv:117); owner to draw, raspberry_pie.md 7",New log texture,Owner draws it or names source and palette
+seasoning #40,LEFTOVER,In Progress,development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt/SaltLayerMelt.java (use and dispenser); kubejs/assets/creativecommon/jei_world/salt/manual.json:2 still says those rows are gone,"Restore the two salt-dust JEI world rows in manual.json, fix its note and item_merges.md 517. No jar. Size S",
+food-tuning #73,BUILT,Testing (S+ P T),"golden_values.js, food_tuning.json (step4c), cans step7; GLD-18, FO-90 PASS",,
+food-tuning #82,DOC,Complete,draft feature_writeup/todo/food_drafts/meals.csv; built under dishes/meals #21; RC-196 PASS,Close the row,
+food/placeable #3,REKEY,version display_delight,"plan_food_farming.md 4.15 R2/R18; audit_D.md ""out of 1.4.0 (display_delight key)""",Move version key,Confirm the key change
+food/seasoning #1,BLOCKED,In Progress,kubejs/data/creativedelight/kubejs/salt/tags.js:78-90 saltable by family; create_salting.js; S2-02 PASS,Salt nutrition cap (salt.md S7) not built (no tools/gen_salt_values.py); per-seasoning JEI S11 future,Is S7 superseded by flavors +2 saturation only?
+food/seasoning #5,DOC,Testing (P T),development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/flavors.js:89 sugar,"Write feature_writeup/seasoning_effects.md, one row per flavor (ruled 2026-11-17)",
+food/types-and-tuning #1,BUILT,Testing (S+ P T),"dish_values.js, food_tuning.json; step4c, step7 (0 of 1758 differ); FO-86, FO-87 PASS",,
+food/types-and-tuning #3,BUILT,Testing (P T),"golden_values.js; GoldenCakeBlock.java; GLD-18, FO-86 PASS",,
+food/types-and-tuning #8,BUILT,Testing (S+ P T),tools/gen_dish_values.py soups (step4c); FO-86 PASS,,
+food/types-and-tuning #9,BUILT,Testing (S+ P T),"cultures and pot yield 2: kubejs/data/creativedelight/kubejs/creativedelight/cultivated_meat.js; FO-86, FO-87 PASS",,
+food/types-and-tuning #13,DOC,Complete for 1.4.0,"food_families.md 4.10; step7 s1 (1672 foods, 0 unsorted); RC-207 PASS",Refresh 3.2 compliance/4.3 findings; open D1 family rules,Close on 4.15 rulings and move rest of D1 to food_additions?
+textures/food #5,BUILT,Testing (S+ P T),tools/gen_comfort_nourishment.py; step4c s3 (97 foods); comfort_nourishment.json regenerated c8a9f2073; FO-86 PASS,26 foods without a form marked needs_effect,
+cans/canning #19,DOC,Testing (P),"B57: canned salads keep vinegar; sugar variants at tools/gen_can_types.py:83,88,89,106",Record the additive list per section and the B57 answer; no code,
+cans/canning #1,LEFTOVER,In Progress,"golden 1/3 done gen_can_types.py:104; but :322 canned_bayberry_soup still soup section; TBD/placeholder at :95 and canning.js:504,561,595","Move Bayberry Soup can to drink section, drop TBD/placeholder text, update can_parity.md 3.1/4; creativeDelight jar. Size S",
+cooking/oven #2,DOC,Testing (P),tools/recipe_clash.py --output creativedelight:oven 0 clashes (audit_D); OV-44 PASS,oven.md:430 still says not checked,
+mobs/mooblooms #3,BUILT,Testing (P T),SQ-GAP-02 PASS r1216sr,Retune only after play,Play look at moobloom shares
+largecontent/mod-additions #14,DOC,Complete,"B53 ""dont change roll medley recipes""; placeable rolls split to mod-integration #251 (display_delight); no sushi_roll tag built",Close per B53,Do any non-medley roll recipes still need opening? none found
+largecontent/mod-additions #51,BUILT,Testing (S P),kubejs/data/creativedelight/kubejs/hostiledelight/recipes.js:24-36,No row-named test id,
+mod-integration #108,BUILT,Complete (S+),"golden_values.js always-eat; roll_delight.md:143,553 updated; GLD-18 PASS",,
+hostile-delight #1,BUILT,Complete,"kubejs/data/creativedelight/kubejs/hostiledelight/recipes.js:54-64; HTD-48, MG-69, RC-193 PASS",,
+largecontent/mod-additions #5,BUILT,Testing (P),"step2b B95/B96; caviar and shrimp cans gen_can_types.py:241-242; VD-55, SQ-CM-32/35 PASS",,
+largecontent/mod-additions #6,BUILT,Testing (P T),kubejs/data/creativedelight/kubejs/hostiledelight/recipes.js; EnderCreamXpMixin.java:22; HTD-49 PASS,Dragon Tonic removal is mod-integration #107,
+largecontent/mod-additions #7,BUILT,Testing (C P T),step2b B94/B95; development/creativeDelight/src/main/resources/kubejs_startup/miners_delight/miners_items.js:9; MND-61 PASS,Names audit CQ-MND-NAMES; overlap review MND-40,Is MND-40 answered by B40/B94/B95?
+ports/fungiport #2,LEFTOVER,In Progress,"members/fungi lang en_us.json:12,15 still ""With""; jei_info.js exists","Names ""With""->""with""; 16-food value check vs type bands; verify stack sizes, JEI coverage, BlockRunner tiers for huge mushroom blocks, WTHIT icons (not verified built). creativeDelight jar. Size S/M",Trade review and spawn rates after play
+merges/materials #4,REKEY,version crates_sacks,"plan_1.4.0_build.md B86 (B22): Fruits Delight crate preferred, no merge now",Move version key,

@@ -1,0 +1,24 @@
+id,class,proposed_status,evidence,left,needs_owner
+creative-compat-publish #35,BUILT,Testing,development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/AtmosphereConfig.java:75 default 0.125; configs_edited/root_config/creativeatmosphere-common.toml:1092; live config/creativeelements-common.toml 0.125. Test CMP-44,C tier,no
+raspberry-pie-publish #54,DOC,Complete,Ruled out: B58 no joke line (feature_writeup/todo/build_1_4_0/step4_5_7_food_brief.md:39); no such text in source,"Close the row, log B58",no
+trees #9,DOC,Testing,"cooking_1_4_0/audit_D.md:121: built as gameplay/blockrunner #15, #16; also development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/LeafCross.java. Look CQ-PS15B-05",Point row at blockrunner #15; set tests C,no
+stack-sizes #4,BUILT,Testing,feature_writeup/todo/build_1_4_0/step7_results.md:19 regenerated; kubejs/generation_scripts/stacks/stack_sizes.json 2026-12-29; feature_writeup/stack_sizes.md:3,S tier: no stack test found in the run doc,no
+gear-tuning #12,BUILT,Testing,feature_writeup/todo/build_1_4_0/step3a_results.md:37 (B85); development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ArmorTrimTextureMixin.java,C tier; no client test id found for the trim drawing: add a user check,no
+shields #10,BUILT,Complete,feature_writeup/todo/build_1_4_0/step6_3a_results.md:13; SH-48 to SH-51 PASS in feature_writeup/testing/scratch_run_2026-12-28.md,Status only,no
+interface #46,LEFTOVER,Planned,"No test row names a CT id (only LTP-19, LTP-20 for chat tips); plan_1.4.0_build.md step 9 says tips included, not evidenced","Scratch rows and run for the behavior of every accepted tip (test files only, no jar), L",yes
+tooltips #18,BLOCKED,Planned,No list or result found,Read all tooltips in game and list overrides,yes
+interface #47,BUILT,Testing,"feature_writeup/todo/build_1_4_0/step3b_results.md; kubejs/assets/creativecompat/kubejs/tooltips.js (quiver, sack, bombs fixed, framed line gone; tooltips.md:307); ovens B105 in step4a_results.md; CompatConfig.java:614 golem comment",C tier,no
+ui/loadingtips #3,LEFTOVER,In Progress,"Tip files in 12 jars (commit 88b3a8bdf); CSV comparison finds CT-121 reviewed but not shipped; held CT-062, 233, 261, 268 stay out","CT-121 in Creative Delight loading_tips/tips.json, jar creativeDelight, S; then Testing (C+)",yes
+items/jars #11,BUILT,Testing,cooking_1_4_0/audit_D.md:193; development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/jam/FdJamJars.java:29,C P tiers,no
+blocks/framed-and-decor #14,BUILT,Testing,feature_writeup/todo/build_1_4_0/step7bf_results.md:13; KT-40 PASS in feature_writeup/testing/scratch_run_2026-12-28.md; Livingwood and Rubberwood pinned,"Open tiers (C, P)",no
+gameplay/blockrunner #5,BLOCKED,In Progress,"BR-28 PASS (scratch_run_2026-12-23b.md); kubejs/exported/surface_audit.json 2026-12-29 has about 159 blocks with friction, jump or speed outliers",Owner decides the outlier list (BR-60); BR-29 optional,yes
+misc-gameplay #19,BUILT,Complete,"SQ-CFR-09, SQ-OM-06 PASS in feature_writeup/testing/scratch_run_2026-12-28.md; JEI row development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/jei/CampfireRows.java:81",Status only,no
+potions/potions #4,BUILT,Testing,B12; no TODO or placeholder left in development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potions.js,S P tiers,no
+potions/potions #10,BUILT,Testing,"B12: three effects stay unbrewable; potions.js:135,278-281 own luck routes",S P tiers,no
+recipes/magic #1,BUILT,Testing,kubejs/assets/creativecompat/kubejs/tooltips.js:24 Creative only (D6). Test RA-07,S P tiers,no
+recipes/progression #1,BUILT,Testing,same tooltips.js:24,S C P tiers,no
+wood-recipes #1,DOC,Complete,"feature_writeup/investigations_1.4.0/wood_types.md; rulings B92, B93",Close the row (tests none),no
+wood-recipes #3,BUILT,Testing,feature_writeup/todo/build_1_4_0/step2c_results.md:118; RW-36 PASS in feature_writeup/testing/scratch_run_2026-12-28.md,C tier: one JEI check of a furniture recipe,no
+texture-tooling #14,BUILT,Complete,"texturetools/specs/wood_kit_kitchen.json holds board, tray, spice rack, tool rack, basket, basin, composter; texturetools/core/woodkit.py; R12",Status only (tests none),no
+pack/server #21,REKEY,Testing,"Cuts moved to performance-and-server #29; feature_writeup/plan_1.4.0_setup.md:56 (S33, building update); audits/2026-12-24/block_states.csv 50 lines, no marks",P tier: Immersive Posts arm and truss (SQ-IPO-02),yes
+pack/server #38,DOC,Testing,instance.json maximumMemory is now 6144; code parts in (row log); Xaero blending stays on,Log it; C tier CQ-PNE-01 LOOK (scratch_run_2026-12-10.md),yes
