@@ -201,7 +201,10 @@ with tempfile.TemporaryDirectory() as t:
 		cfg = z.read('instance.cfg').decode()
 		ok('starter zip holds only the six files', sorted(z.namelist()) == sorted((
 			'mmc-pack.json', 'instance.cfg', f'{build_starter_zip.ICON}.png', 'licenses.txt',
-			f'.minecraft/mods/{settings["automodpack"]["file"]}', '.minecraft/automodpack/client.toml')))
+			f'.minecraft/mods/{os.path.basename(amp.client_jar(home))}', '.minecraft/automodpack/client.toml')))
+		notice = z.read('licenses.txt').decode()
+		ok('licenses.txt says whether AutoModpack is modified',
+		   ('modified for this pack' if settings['automodpack'].get('client_fix') else ', unmodified') in notice)
 	ok('no launch commands', 'Command' not in cfg)
 	ok('no memory value while it is a placeholder', settings['starter']['max_memory_mb'] is not None or 'Mem' not in cfg)
 print(f'publish_pack: {passed} checks passed')

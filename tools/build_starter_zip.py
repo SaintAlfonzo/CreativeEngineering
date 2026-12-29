@@ -5,7 +5,7 @@
   python3 tools/build_starter_zip.py [--home DIR] [--out FILE]
 
 MultiMC format: Minecraft and Forge versions, the instance's name, icon, memory and Java arguments, the pinned
-AutoModpack jar and its client presets. No server address, no launch commands, nothing else. Values come from
+AutoModpack jar (with the client fix while settings.json has one) and its client presets. No server address, no launch commands, nothing else. Values come from
 tools/player_pack/settings.json; those still null or marked as placeholders are listed at the end of the run.
 Same settings = same zip, byte for byte.
 """
@@ -34,7 +34,7 @@ CLIENT_READ = ('update-selected-modpack-on-launch=true self-updater=false sync-a
 AMP_NOTICE = '''AutoModpack {version}, by Skidam
   https://modrinth.com/mod/automodpack
   Source: https://github.com/Skidamek/AutoModpack/tree/v{version}
-  File: mods/{file}, unmodified
+  File: mods/{file}, {state}
   License: LGPL-3.0-or-later; the text is in the file, under META-INF/licenses/automodpack
 
 '''
@@ -65,12 +65,14 @@ def build(home, out):
 		raise amp.Stop(f'pack/manifest.json names loader {pack["loader"]}, expected Forge')
 	components = [{'important': True, 'uid': 'net.minecraft', 'version': pack['minecraft']},
 				  {'uid': 'net.minecraftforge', 'version': pack['loader']['version']}]
-	jar = amp.amp_jar(home)
+	jar = amp.client_jar(home)
+	name = os.path.basename(jar)
+	state = 'modified for this pack: META-INF/ce-modified in it holds the change and its source' if name != conf['automodpack']['file'] else 'unmodified'
 	icon = os.path.join(amp.ROOT, starter['icon'])
 	with open(icon, 'rb') as f:
 		icon_bytes = f.read()
 	with open(os.path.join(amp.HERE, 'resource_pack_notices.txt'), 'rb') as f:   # the card holds Engineers GUIs art
-		notices = AMP_NOTICE.format(**conf['automodpack']).encode() + f.read()
+		notices = AMP_NOTICE.format(version=conf['automodpack']['version'], file=name, state=state).encode() + f.read()
 	with open(jar, 'rb') as f:
 		jar_bytes = f.read()
 	with tempfile.TemporaryDirectory() as tmp:   # the jar itself reads the presets, so a renamed key is caught here
@@ -85,7 +87,7 @@ def build(home, out):
 		'instance.cfg': instance_cfg(starter).encode('latin-1'),
 		f'{ICON}.png': icon_bytes,
 		'licenses.txt': notices,
-		f'.minecraft/mods/{conf["automodpack"]["file"]}': jar_bytes,
+		f'.minecraft/mods/{name}': jar_bytes,
 		'.minecraft/automodpack/client.toml': CLIENT_TOML.encode(),
 	}
 	os.makedirs(os.path.dirname(out), exist_ok=True)

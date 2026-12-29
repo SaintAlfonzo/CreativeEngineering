@@ -4,7 +4,9 @@ import hashlib
 import json
 import os
 import subprocess
+import tempfile
 import urllib.request
+import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -48,20 +50,77 @@ def publish_home(arg=None):
 	return home
 
 
-def amp_jar(home):
-	"""The pinned AutoModpack jar; downloaded once, and its hash is checked on every use."""
-	pin = settings()['automodpack']
-	path = os.path.join(home, 'cache', pin['file'])
+def pinned(home, name, url, sha256):
+	"""A file in the publishing folder's cache; downloaded once, and its hash is checked on every use."""
+	path = os.path.join(home, 'cache', name)
 	if not os.path.isfile(path):
 		os.makedirs(os.path.dirname(path), exist_ok=True)
-		print(f'downloading {pin["file"]}...')
-		request = urllib.request.Request(pin['url'], headers={'User-Agent': 'pack-publish-script'})
+		print(f'downloading {name}...')
+		request = urllib.request.Request(url, headers={'User-Agent': 'pack-publish-script'})
 		with urllib.request.urlopen(request, timeout=60) as r, open(path + '.part', 'wb') as f:
 			f.write(r.read())
 		os.replace(path + '.part', path)
 	have = file_hash(path, 'sha256')
-	if have != pin['sha256']:
-		raise Stop(f'{path} has sha256 {have}, settings.json pins {pin["sha256"]}: delete the file and check the download')
+	if have != sha256:
+		raise Stop(f'{path} has sha256 {have}, settings.json pins {sha256}: delete the file and check the download')
+	return path
+
+
+def amp_jar(home):
+	"""The pinned official AutoModpack jar: publishing and the server use this one."""
+	pin = settings()['automodpack']
+	return pinned(home, pin['file'], pin['url'], pin['sha256'])
+
+
+FIX_NOTICE = '''This is a modified copy of AutoModpack {version} by Skidam, https://github.com/Skidamek/AutoModpack
+Changed for Creative Engineering 2: one class, {source}
+The full changed source and the patch are in this folder. Everything else is the official file (sha256 {sha256}).
+License of the changed file: LGPL-3.0-or-later, as the original (META-INF/licenses/automodpack/LICENSE.txt).
+'''
+
+
+def client_jar(home):
+	"""The jar players get: the official one, or with settings "client_fix" that jar with one class rebuilt from its patched source."""
+	pin = settings()['automodpack']
+	fix = pin.get('client_fix')
+	official = amp_jar(home)
+	if not fix:
+		return official
+	source = pinned(home, f'{pin["version"]}-{os.path.basename(fix["source"])}', fix['source_url'] + fix['source'], fix['source_sha256'])
+	patch = os.path.join(ROOT, fix['patch'])
+	path = os.path.join(home, 'cache', fix['file'])
+	with tempfile.TemporaryDirectory(prefix='ce-amp-') as tmp:
+		changed = os.path.join(tmp, os.path.basename(fix['source']))
+		for call in (['patch', '--silent', '--fuzz=0', '-o', changed, source, patch],
+					 ['javac', '--release', '17', '-proc:none', '-nowarn', '-g:lines,source', '-cp', classpath(home),
+					  '-d', os.path.join(tmp, 'classes'), changed]):
+			done = subprocess.run(call, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+			if done.returncode:
+				raise Stop(f'{call[0]} failed on the AutoModpack client fix:\n{done.stdout}')
+		classes = {}
+		for d, _, names in os.walk(os.path.join(tmp, 'classes')):
+			for n in names:
+				with open(os.path.join(d, n), 'rb') as f:
+					classes[os.path.relpath(os.path.join(d, n), os.path.join(tmp, 'classes')).replace(os.sep, '/')] = f.read()
+		added = {'NOTICE.txt': FIX_NOTICE.format(**{**pin, 'source': fix['source']}).encode()}
+		for p in (changed, patch):
+			with open(p, 'rb') as f:
+				added[os.path.basename(p)] = f.read()
+		with zipfile.ZipFile(official) as old, zipfile.ZipFile(path + '.part', 'w') as new:
+			stem = fix['source'].split('/java/')[1][:-len('.java')]
+			was = {n for n in old.namelist() if n == stem + '.class' or n.startswith(stem + '$')}
+			if was != set(classes):
+				raise Stop(f'the rebuilt classes are not the official ones: {sorted(was ^ set(classes))}')
+			for info in old.infolist():
+				new.writestr(info, classes.get(info.filename, None) or old.read(info))
+			for name, data in added.items():
+				info = zipfile.ZipInfo('META-INF/ce-modified/' + name, (1980, 1, 1, 0, 0, 0))
+				info.external_attr, info.compress_type = 0o644 << 16, zipfile.ZIP_DEFLATED
+				new.writestr(info, data)
+	have = file_hash(path + '.part', 'sha256')
+	if have != fix['sha256']:
+		raise Stop(f'the patched client jar has sha256 {have}, settings.json pins {fix["sha256"]}: check the change, then update the pin')
+	os.replace(path + '.part', path)
 	return path
 
 

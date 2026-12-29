@@ -1,0 +1,26 @@
+Creative Engineering 2 change to AutoModpack 5.0.0-rc.11 (LGPL-3.0-or-later, by Skidam), 2026-12-29.
+A ranged file request names "identity", as HttpFileDownloader already does. GitHub Pages compresses a range when it is
+offered and then counts it in compressed bytes, which the size check rejects.
+--- a/core/src/main/java/pl/skidam/automodpack_core/protocol/Connection.java
++++ b/core/src/main/java/pl/skidam/automodpack_core/protocol/Connection.java
+@@ -47,8 +47,8 @@
+ 	// TE is a connection option the sender must name in Connection. Every coded request offers both: an answer coded
+ 	// in content although TE was offered shows a hop dropped TE. Accept-Encoding also serves servers before 5.0.0
+ 	// stable, which code a range itself; the object hash still judges every byte either way.
+-	private static final String CODINGS_OFFER = "TE: " + WireCodec.offeredEncodings() + "\r\nConnection: TE\r\n"
+-			+ ACCEPT_ENCODING;
++	private static final String TRANSFER_CODINGS_OFFER = "TE: " + WireCodec.offeredEncodings() + "\r\nConnection: TE\r\n";
++	private static final String CODINGS_OFFER = TRANSFER_CODINGS_OFFER + ACCEPT_ENCODING;
+ 	// Our own server never redirects; the cap exists for foreign static hosts, so only a misconfigured redirect loop touches it.
+ 	private static final int MAX_REDIRECTS = 3;
+ 	// Response header lines are tiny; a line past this or a block of this many lines is a hostile or broken peer.
+@@ -499,7 +499,8 @@
+ 		String end = take.endInclusive() >= 0 ? "-" + take.endInclusive() : "-";
+ 		String range = take.endInclusive() >= 0 || take.offset() > 0 ? "Range: bytes=" + take.offset() + end + "\r\n"
+ 				: "";
+-		return range + (take.offerEncoding() ? CODINGS_OFFER : "");
++		if (range.isEmpty()) return take.offerEncoding() ? CODINGS_OFFER : "";
++		return range + (take.offerEncoding() ? TRANSFER_CODINGS_OFFER : "") + "Accept-Encoding: identity\r\n";
+ 	}
+ 
+ 	private void deliverObject(Pending<Path> request, ObjectTake take, ResponseHead head) throws IOException {
