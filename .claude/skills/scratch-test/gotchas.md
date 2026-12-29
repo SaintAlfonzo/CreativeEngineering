@@ -941,7 +941,10 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   on the next Spice of Life screen. `screen jei_recipes:ID` takes no NBT (ResourceLocationException) (r1211w3a).
 - A setup `tp` in a pair row is followed by server "moved too quickly! 20.2,1.0,-6.0" lines (the full tp delta);
   a sprint reject must allow those: `moved (wrongly|too quickly! -?\d\.\d+,)` (r1211w3a CQ-SRM-04, CQ-BR-12).
-- A capture `do {"hover"}` followed by a separate `shot` loses the hover: use `shot NAME hover=x,y`, or
+- `click_widget {"class": "Button", "n": 0}` matches every class whose name contains Button, such as the page arrows of a
+  book (`PageFlipButton`): print `{"widgets": true}` first and count n in that list (r1228b CQ-RPI-131).
+- A capture `do {"hover"}` followed by a separate `shot` loses the hover: use `shot NAME hover=x,y`,
+  `hover=center:x,y` (from the middle of the screen, the same at every GUI scale), `hover=gui:x,y` (container screens), or
   `hover=jei:ID` for an entry of JEI's list (item tooltips are judged only there; owner, 2026-12-23). In the creative
   inventory, slot 36 is a grid item, not the hotbar (r1222c CQ-CMP-71).
 

@@ -123,13 +123,13 @@ shot coasters_and_hand hide=crosshair
 > setblock 100106 120 9 brewinandchewin:keg[facing=north]{FluidTank:{FluidName:"brewinandchewin:dragon_tonic",Amount:1000}}
 > setblock 100109 120 9 brewinandchewin:keg[facing=north]{FluidTank:{FluidName:"brewinandchewin:dragon_brew",Amount:1000}}
 do [{"look": {"from": "100099.5 121.65 6.5", "at": "100099.5 120.5 9.5"}}, {"wait": 20}, {"use": "block"}, {"wait": 10}, {"hover": {"anchor": "gui", "x": 132, "y": 33}}, {"wait": 5}]
-shot fluid_chalky
+shot fluid_chalky hover=gui:132,33
 do [{"screen": "close"}, {"look": {"from": "100102.5 121.65 6.5", "at": "100102.5 120.5 9.5"}}, {"wait": 20}, {"use": "block"}, {"wait": 10}, {"hover": {"anchor": "gui", "x": 132, "y": 33}}, {"wait": 5}]
-shot fluid_cyan
+shot fluid_cyan hover=gui:132,33
 do [{"screen": "close"}, {"look": {"from": "100106.5 121.65 6.5", "at": "100106.5 120.5 9.5"}}, {"wait": 20}, {"use": "block"}, {"wait": 10}, {"hover": {"anchor": "gui", "x": 132, "y": 33}}, {"wait": 5}]
-shot fluid_dragon_tonic
+shot fluid_dragon_tonic hover=gui:132,33
 do [{"screen": "close"}, {"look": {"from": "100109.5 121.65 6.5", "at": "100109.5 120.5 9.5"}}, {"wait": 20}, {"use": "block"}, {"wait": 10}, {"hover": {"anchor": "gui", "x": 132, "y": 33}}, {"wait": 5}]
-shot fluid_dragon_brew
+shot fluid_dragon_brew hover=gui:132,33
 do [{"screen": "close"}, {"wait": 3}]
 shell ! grep -E "(Unable to load model|Missing textures? in model|Failed to load texture|missing model for variant).*(dragon_brew|dragon_tonic|cheese)" logs/latest.log
 > gamemode creative @s

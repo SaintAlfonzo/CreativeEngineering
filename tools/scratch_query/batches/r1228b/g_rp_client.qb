@@ -74,16 +74,11 @@ sleep 1
 > item replace entity @s weapon.mainhand with solapplepie:food_book
 do [{"wait": 5}, {"use": "item"}, {"wait": "screen:FoodBookScreen"}, {"wait": 10}, {"scroll": -1}, {"wait": 10}]
 shot ladder_ends
-do [{"hover": {"anchor": "center", "x": -97, "y": -44}}, {"wait": 5}]
-shot four_first
-do [{"hover": {"anchor": "center", "x": -83, "y": -57}}, {"wait": 5}]
-shot four_last
-do [{"hover": {"anchor": "center", "x": -52, "y": -70}}, {"wait": 5}]
-shot three_top
-do [{"hover": {"anchor": "center", "x": -10, "y": -70}}, {"wait": 5}]
-shot five_last
-do [{"hover": {"anchor": "center", "x": 89, "y": -70}}, {"wait": 5}]
-shot eight_more
+shot four_first hover=center:-97,-44
+shot four_last hover=center:-83,-57
+shot three_top hover=center:-52,-70
+shot five_last hover=center:-10,-70
+shot eight_more hover=center:89,-70
 do [{"hover": "off"}, {"screen": "close"}, {"wait": 3}]
 > effect clear @s
 > clear @s
@@ -158,16 +153,13 @@ do {"effects": true, "expect": "minecraft:jump_boost"}
 do {"effects": true, "expect": "minecraft:water_breathing"}
 do [{"click_widget": {"class": "TipButton", "n": 1}}, {"wait": 15}, {"widgets": true, "expect": "\"Confirm\""}]
 shot drop_panel
-do [{"hover": {"anchor": "center", "x": -20, "y": 25}}, {"wait": 5}]
-shot drop_cut_line
-do [{"hover": {"anchor": "center", "x": 60, "y": 55}}, {"wait": 5}]
-shot drop_this_slot
+shot drop_cut_line hover=center:-20,25
+shot drop_this_slot hover=center:60,55
 do [{"hover": "off"}, {"click_widget": "Cancel"}, {"wait": 10}]
 > solrp diversity get @s
 do [{"click_widget": {"class": "TipButton", "n": 0}}, {"wait": 10}, {"click_widget": {"class": "Button", "n": 0}}, {"wait": 15}, {"widgets": true, "expect": "\"Confirm\""}]
 shot change_panel
-do [{"hover": {"anchor": "center", "x": 50, "y": 77}}, {"wait": 5}]
-shot change_rest
+shot change_rest hover=center:50,77
 do [{"hover": "off"}, {"click_widget": "Cancel"}, {"wait": 10}]
 > solrp diversity get @s
 do {"effects": true, "expect": "minecraft:night_vision"}
@@ -249,30 +241,30 @@ sleep 2
 do [{"wait": 5}, {"use": "item"}, {"wait": "screen:FoodBookScreen"}, {"wait": 10}, {"widgets": true}]
 do [{"scroll": -1}, {"wait": 3}, {"scroll": -1}, {"wait": 10}]
 shot eaten_newest
-do [{"click_widget": {"class": "Button", "n": 0}}, {"wait": 10}]
+do [{"click_widget": {"class": "Button", "n": 2}}, {"wait": 10}]
 shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "MOD_NAME"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
 shot eaten_latest
 do [{"scroll": -1}, {"wait": 10}]
 shot uneaten_mod_name
-do [{"click_widget": {"class": "Button", "n": 0}}, {"wait": 10}]
+do [{"click_widget": {"class": "Button", "n": 2}}, {"wait": 10}]
 shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "NAME"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
 shot uneaten_name
-do [{"click_widget": {"class": "Button", "n": 0}}, {"wait": 10}]
+do [{"click_widget": {"class": "Button", "n": 2}}, {"wait": 10}]
 shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "EASIEST"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
 shot uneaten_easiest
-do [{"click_widget": {"class": "Button", "n": 0}}, {"wait": 10}]
+do [{"click_widget": {"class": "Button", "n": 2}}, {"wait": 10}]
 shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "HARDEST"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
 shot uneaten_hardest
-do [{"click_widget": {"class": "Button", "n": 0}}, {"wait": 10}]
+do [{"click_widget": {"class": "Button", "n": 2}}, {"wait": 10}]
 shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "HIGHEST_FOOD"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
 shot uneaten_highest_food
-do [{"click_widget": {"class": "Button", "n": 0}}, {"wait": 10}]
+do [{"click_widget": {"class": "Button", "n": 2}}, {"wait": 10}]
 shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "HIGHEST_SATURATION"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
 shot uneaten_highest_saturation
-do [{"click_widget": {"class": "Button", "n": 0}}, {"wait": 10}]
+do [{"click_widget": {"class": "Button", "n": 2}}, {"wait": 10}]
 shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "HIGHEST_DIVERSITY"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
 shot uneaten_highest_diversity
-do [{"click_widget": {"class": "Button", "n": 0}}, {"wait": 10}]
+do [{"click_widget": {"class": "Button", "n": 2}}, {"wait": 10}]
 shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "MOD_NAME"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
 shot uneaten_back
 do {"screen": "close"}
@@ -364,8 +356,7 @@ do {"widgets": true, "expect": "FlipButton \"\" (529|369|289) "}
 do {"widgets": true, "expect": "\"Done\" \\d+ (368|278|233) 56 20"}
 shot wide_overview
 do [{"click_widget": {"class": "FlipButton", "n": 1}}, {"wait": 10}]
-do [{"hover": {"anchor": "center", "x": -63, "y": -51}}, {"wait": 5}]
-shot wide_tasted
+shot wide_tasted hover=center:-63,-51
 do {"hover": "off"}
 do [{"scroll": -1}, {"wait": 10}]
 shot wide_untried
@@ -379,8 +370,7 @@ do [{"wait": 5}, {"use": "item"}, {"wait": "screen:LiquidDietLogScreen"}, {"wait
 do {"widgets": true, "expect": "FlipButton \"\" (505|345|265) "}
 shot narrow_overview
 do [{"click_widget": {"class": "FlipButton", "n": 1}}, {"wait": 10}]
-do [{"hover": {"anchor": "center", "x": -45, "y": -51}}, {"wait": 5}]
-shot narrow_tasted
+shot narrow_tasted hover=center:-45,-51
 do {"hover": "off"}
 do [{"scroll": -1}, {"wait": 10}]
 shot narrow_untried
@@ -461,34 +451,31 @@ do {"screen": "close"}
 do {"wait": 20}
 do {"effects": true, "expect": "minecraft:speed"}
 do {"effects": true, "expect": "minecraft:night_vision"}
-# the inventory tab. The clicks are the widget's first icon at a GUI size of 480x270, 640x360 and 960x540
-do [{"screen": "inventory"}, {"wait": 20}, {"assert_screen": "CreativeModeInventoryScreen"}]
+# the inventory tab (a plain `screen inventory` opens Building Blocks). The click is the widget's first icon at GUI scale 4 (480x270)
+do [{"screen": "creative:inventory"}, {"wait": 20}, {"assert_screen": "CreativeModeInventoryScreen"}]
 shot inventory_tab
-do [{"hover": {"anchor": "gui", "x": -12, "y": -16}}, {"wait": 5}]
-shot widget_speed
-do [{"hover": {"anchor": "gui", "x": -12, "y": 4}}, {"wait": 5}]
-shot widget_night_vision
+shot widget_speed hover=gui:-12,-16
+shot widget_night_vision hover=gui:-12,4
 do [{"press": "t", "shift": true}, {"wait": 10}]
 shell f=config/solraspberrypie-client.toml; grep -E "locked = " $f; grep -q "locked = false" $f
 shot unlocked
 do [{"press": "t", "shift": true}, {"wait": 10}]
 shell f=config/solraspberrypie-client.toml; grep -E "locked = " $f; grep -q "locked = true" $f
-do [{"click": {"x": 130, "y": 51}}, {"wait": 5}, {"click": {"x": 210, "y": 96}}, {"wait": 5}, {"click": {"x": 370, "y": 186}}, {"wait": 5}]
+do [{"click": {"x": 130, "y": 51}}, {"wait": 5}]
 do {"assert_screen": "EffectScreen"}
 do [{"screen": "close"}, {"wait": 5}]
 do [{"screen": "creative:combat"}, {"wait": 20}, {"assert_screen": "CreativeModeInventoryScreen"}]
 do {"hover": "off"}
 shot combat_tab
-do [{"hover": {"effect": 0}}, {"wait": 5}]
-shot combat_effect
+shot combat_effect hover=effect:0
 do [{"press": "t", "shift": true}, {"wait": 10}]
 shell f=config/solraspberrypie-client.toml; grep -E "locked = " $f; grep -q "locked = true" $f
-do [{"click": {"x": 130, "y": 51}}, {"wait": 5}, {"click": {"x": 210, "y": 96}}, {"wait": 5}, {"click": {"x": 370, "y": 186}}, {"wait": 5}]
+do [{"click": {"x": 130, "y": 51}}, {"wait": 5}]
 do {"assert_screen": "CreativeModeInventoryScreen"}
 do [{"screen": "close"}, {"wait": 5}]
 shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml widget x 176
 sleep 2
-do [{"hover": "off"}, {"screen": "inventory"}, {"wait": 20}]
+do [{"hover": "off"}, {"screen": "creative:inventory"}, {"wait": 20}]
 shot inventory_right
 do {"screen": "close"}
 shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml widget x -24

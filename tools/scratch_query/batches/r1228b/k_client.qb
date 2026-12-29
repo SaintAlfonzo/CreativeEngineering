@@ -236,7 +236,7 @@ do {"wait": "chunks"}
 > gamerule doDaylightCycle false
 > gamerule doWeatherCycle false
 > tag @s remove ce_temp_on
-> summon mca:male_villager 100824.5 120 5.5 {NoAI:1b,PersistenceRequired:1b,Tags:["k101"],Rotation:[180f,0f]}
+> summon mca:male_villager 100824.5 120 5.5 {ageState:5,gender:1,clothes:"mca:skins/clothing/normal/male/farmer/0.png",hair:"mca:skins/hair/male/5.png",NoAI:1b,PersistenceRequired:1b,Tags:["k101"],Rotation:[180f,0f]}
 > data merge entity @e[tag=k101,limit=1] {ArmorItems:[{},{},{id:"minecraft:iron_chestplate",Count:1b},{}]}
 do {"wait": 200}
 do [{"look": {"from": "100824.5 121.65 2.8", "at": "100824.5 121.0 5.5"}}, {"wait": 20}, {"use": "entity"}, {"wait": "screen:InteractScreen"}, {"wait": 10}, {"click_widget": "Inventory"}, {"wait": "screen:VillagerInventoryScreen"}, {"wait": 10}]
