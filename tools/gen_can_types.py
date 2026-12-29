@@ -489,7 +489,8 @@ EXPLICIT = [
 # soup keys that are not canned; salads without a can
 SKIP = {
 	'salad': {'maggot_salad', 'potato_salad', 'moredelight_potato_salad'},
-	'soup': {'cavern_explorer_stew', 'chorus_stew_wood', 'endermite_stew_wood', 'suspicious_stew'},
+	'soup': {'cavern_explorer_stew', 'chorus_stew_wood', 'endermite_stew_wood', 'suspicious_stew',
+			 'mushroom_stew_bottle', 'suspicious_stew_bottle'},   # one bowl in a bottle: the stew's own can stands for it
 	# scones are never canned (can_parity.md 2.9); croissant and waffle are pastry, whose cans are not decided
 	'bread': {'strawberry_scones', 'bread_slice', 'toast', 'tortilla', 'croissant', 'hh_waffle', 'apple_scone', 'blueberry_scone',
 			  'cherry_scone', 'cranberry_scone', 'lemon_scone', 'orange_scone', 'peach_scone', 'raspberry_scone'},
@@ -514,10 +515,7 @@ CAN_SPRITE_NOTE = 'canned_goods:items/canned_food'   # fallback sprite (a sectio
 REMOVED = ['canned_food', 'hot_hot_hotpot']
 # Pack items newer than the last /dumpfood: catalog entries from their startup definitions, used only while the
 # catalog lacks them (drop a row once a dump has it). Same fields as catalog.json; saturation = nutrition x mod x 2.
-PENDING_FOODS = [
-	{'id': 'creativedelight:nether_sourdough_loaf', 'type': 'baked', 'nutrition': 4, 'saturationModifier': 0.2, 'saturation': 1.6, 'flags': '',
-	 'effects': [{'effect': 'minecraft:weakness', 'amplifier': 0, 'seconds': 10, 'chance': 0.8}], 'codeEffects': None, 'remainder': None},
-]
+PENDING_FOODS = []
 
 
 def load_json(path):

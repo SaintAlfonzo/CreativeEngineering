@@ -31618,6 +31618,8 @@
    "inputs": [
     {
      "blocks": [
+      "davebuildingmod:black_guilded_boiler",
+      "davebuildingmod:red_guilded_boiler",
       "davebuildingmod:green_gilded_boiler",
       "davebuildingmod:brown_gilded_boiler",
       "davebuildingmod:blue_gilded_boiler",
@@ -31655,6 +31657,8 @@
    "inputs": [
     {
      "blocks": [
+      "davebuildingmod:black_guilded_boiler",
+      "davebuildingmod:red_guilded_boiler",
       "davebuildingmod:green_gilded_boiler",
       "davebuildingmod:brown_gilded_boiler",
       "davebuildingmod:blue_gilded_boiler",
@@ -31692,6 +31696,8 @@
    "inputs": [
     {
      "blocks": [
+      "davebuildingmod:black_guilded_boiler",
+      "davebuildingmod:red_guilded_boiler",
       "davebuildingmod:green_gilded_boiler",
       "davebuildingmod:brown_gilded_boiler",
       "davebuildingmod:blue_gilded_boiler",
@@ -31729,6 +31735,8 @@
    "inputs": [
     {
      "blocks": [
+      "davebuildingmod:black_guilded_boiler",
+      "davebuildingmod:red_guilded_boiler",
       "davebuildingmod:green_gilded_boiler",
       "davebuildingmod:brown_gilded_boiler",
       "davebuildingmod:blue_gilded_boiler",
@@ -31766,6 +31774,8 @@
    "inputs": [
     {
      "blocks": [
+      "davebuildingmod:black_guilded_boiler",
+      "davebuildingmod:red_guilded_boiler",
       "davebuildingmod:green_gilded_boiler",
       "davebuildingmod:brown_gilded_boiler",
       "davebuildingmod:blue_gilded_boiler",
@@ -31803,6 +31813,8 @@
    "inputs": [
     {
      "blocks": [
+      "davebuildingmod:black_guilded_boiler",
+      "davebuildingmod:red_guilded_boiler",
       "davebuildingmod:green_gilded_boiler",
       "davebuildingmod:brown_gilded_boiler",
       "davebuildingmod:blue_gilded_boiler",
@@ -31840,6 +31852,8 @@
    "inputs": [
     {
      "blocks": [
+      "davebuildingmod:black_guilded_boiler",
+      "davebuildingmod:red_guilded_boiler",
       "davebuildingmod:green_gilded_boiler",
       "davebuildingmod:brown_gilded_boiler",
       "davebuildingmod:blue_gilded_boiler",
@@ -31877,6 +31891,8 @@
    "inputs": [
     {
      "blocks": [
+      "davebuildingmod:black_guilded_boiler",
+      "davebuildingmod:red_guilded_boiler",
       "davebuildingmod:green_gilded_boiler",
       "davebuildingmod:brown_gilded_boiler",
       "davebuildingmod:blue_gilded_boiler",
@@ -31914,6 +31930,8 @@
    "inputs": [
     {
      "blocks": [
+      "davebuildingmod:black_guilded_boiler",
+      "davebuildingmod:red_guilded_boiler",
       "davebuildingmod:green_gilded_boiler",
       "davebuildingmod:brown_gilded_boiler",
       "davebuildingmod:blue_gilded_boiler",
@@ -31951,6 +31969,8 @@
    "inputs": [
     {
      "blocks": [
+      "davebuildingmod:black_guilded_boiler",
+      "davebuildingmod:red_guilded_boiler",
       "davebuildingmod:green_gilded_boiler",
       "davebuildingmod:brown_gilded_boiler",
       "davebuildingmod:blue_gilded_boiler",
@@ -31988,6 +32008,8 @@
    "inputs": [
     {
      "blocks": [
+      "davebuildingmod:black_guilded_boiler",
+      "davebuildingmod:red_guilded_boiler",
       "davebuildingmod:green_gilded_boiler",
       "davebuildingmod:brown_gilded_boiler",
       "davebuildingmod:blue_gilded_boiler",
@@ -32025,6 +32047,8 @@
    "inputs": [
     {
      "blocks": [
+      "davebuildingmod:black_guilded_boiler",
+      "davebuildingmod:red_guilded_boiler",
       "davebuildingmod:green_gilded_boiler",
       "davebuildingmod:brown_gilded_boiler",
       "davebuildingmod:purple_gilded_boiler",
@@ -32062,6 +32086,8 @@
    "inputs": [
     {
      "blocks": [
+      "davebuildingmod:black_guilded_boiler",
+      "davebuildingmod:red_guilded_boiler",
       "davebuildingmod:green_gilded_boiler",
       "davebuildingmod:blue_gilded_boiler",
       "davebuildingmod:purple_gilded_boiler",
@@ -32099,6 +32125,8 @@
    "inputs": [
     {
      "blocks": [
+      "davebuildingmod:black_guilded_boiler",
+      "davebuildingmod:red_guilded_boiler",
       "davebuildingmod:brown_gilded_boiler",
       "davebuildingmod:blue_gilded_boiler",
       "davebuildingmod:purple_gilded_boiler",
@@ -33402,6 +33430,84 @@
    "outputs": [
     {
      "block": "davebuildingmod:black_gilded_steel_tank"
+    }
+   ],
+   "notes": [
+    "Right-click the placed block.",
+    "Uses one dye."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "davebuildingmod:black_guilded_boiler",
+      "davebuildingmod:green_gilded_boiler",
+      "davebuildingmod:brown_gilded_boiler",
+      "davebuildingmod:blue_gilded_boiler",
+      "davebuildingmod:purple_gilded_boiler",
+      "davebuildingmod:cyan_gilded_boiler",
+      "davebuildingmod:light_gray_gilded_boiler",
+      "davebuildingmod:gray_gilded_boiler",
+      "davebuildingmod:pink_gilded_boiler",
+      "davebuildingmod:lime_gilded_boiler",
+      "davebuildingmod:yellow_gilded_boiler",
+      "davebuildingmod:magenta_gilded_boiler",
+      "davebuildingmod:orange_gilded_boiler",
+      "davebuildingmod:white_gilded_boiler",
+      "davebuildingmod:light_blue_gilded_boiler"
+     ],
+     "label": "Any other color"
+    }
+   ],
+   "action": {
+    "tag": "forge:dyes/red"
+   },
+   "outputs": [
+    {
+     "block": "davebuildingmod:red_guilded_boiler"
+    }
+   ],
+   "notes": [
+    "Right-click the placed block.",
+    "Uses one dye."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "davebuildingmod:red_guilded_boiler",
+      "davebuildingmod:green_gilded_boiler",
+      "davebuildingmod:brown_gilded_boiler",
+      "davebuildingmod:blue_gilded_boiler",
+      "davebuildingmod:purple_gilded_boiler",
+      "davebuildingmod:cyan_gilded_boiler",
+      "davebuildingmod:light_gray_gilded_boiler",
+      "davebuildingmod:gray_gilded_boiler",
+      "davebuildingmod:pink_gilded_boiler",
+      "davebuildingmod:lime_gilded_boiler",
+      "davebuildingmod:yellow_gilded_boiler",
+      "davebuildingmod:magenta_gilded_boiler",
+      "davebuildingmod:orange_gilded_boiler",
+      "davebuildingmod:white_gilded_boiler",
+      "davebuildingmod:light_blue_gilded_boiler"
+     ],
+     "label": "Any other color"
+    }
+   ],
+   "action": {
+    "tag": "forge:dyes/black"
+   },
+   "outputs": [
+    {
+     "block": "davebuildingmod:black_guilded_boiler"
     }
    ],
    "notes": [

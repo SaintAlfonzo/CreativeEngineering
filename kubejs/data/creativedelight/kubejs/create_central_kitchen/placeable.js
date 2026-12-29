@@ -5,6 +5,7 @@
 // Placeable food tags, create_central_kitchen part. Readers merge every part with global.CD.genMerge('placeable') (creative_delight.md 28.2).
 if (global.CD) global.CD.genPut('placeable', 'create_central_kitchen', {
  "placeable": [
+  "cherry_pie",
   "truffle_pie"
  ]
 })

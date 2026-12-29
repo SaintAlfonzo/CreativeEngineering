@@ -35,6 +35,7 @@ if (global.CD) global.CD.genPut('placeable', 'brewinandchewin', {
   "bloody_mary",
   "brewinandchewin_mead",
   "creamy_onion_soup",
+  "dragon_brew",
   "dread_nog",
   "egg_grog",
   "fiery_fondue",

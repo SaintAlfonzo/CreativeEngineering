@@ -1830,6 +1830,52 @@
    ]
   },
   {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"moonlight:mushroom_stew\",Count:12,CachedColor:-21111}}}",
+     "label": "Holding 12"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "creativedelight:mushroom_stew_bottle"
+    }
+   ],
+   "notes": [
+    "Takes 1 of 12."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"moonlight:mushroom_stew\",Count:12,CachedColor:-21111}}}",
+     "label": "Holding 12"
+    },
+    {
+     "item": "minecraft:bucket"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "creativedelight:mushroom_stew_bucket"
+    }
+   ],
+   "notes": [
+    "Takes 4 of 12."
+   ]
+  },
+  {
    "inputs": [
     {
      "item": "supplementaries:jar",
@@ -1908,6 +1954,52 @@
    ],
    "notes": [
     "Takes 1 of 12."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"moonlight:suspicious_stew\",Count:12,CachedColor:-4528033}}}",
+     "label": "Holding 12"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "creativedelight:suspicious_stew_bottle"
+    }
+   ],
+   "notes": [
+    "Takes 1 of 12."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"moonlight:suspicious_stew\",Count:12,CachedColor:-4528033}}}",
+     "label": "Holding 12"
+    },
+    {
+     "item": "minecraft:bucket"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "creativedelight:suspicious_stew_bucket"
+    }
+   ],
+   "notes": [
+    "Takes 4 of 12."
    ]
   },
   {

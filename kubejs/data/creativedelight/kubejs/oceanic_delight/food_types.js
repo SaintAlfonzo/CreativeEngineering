@@ -68,5 +68,13 @@ if (global.CD) global.CD.genPut('food_types', 'oceanic_delight', {
    "sea_grape_juice"
   ]
  },
- "canned": {}
+ "canned": {
+  "canned_caviar": [
+   "caviar"
+  ],
+  "canned_shrimp": [
+   "shrimp",
+   "shrimp_slices"
+  ]
+ }
 })

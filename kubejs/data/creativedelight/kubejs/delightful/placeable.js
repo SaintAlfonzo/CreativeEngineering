@@ -7,6 +7,7 @@ if (global.CD) global.CD.genPut('placeable', 'delightful', {
  "placeable": [
   "baklava",
   "berry_matcha_latte",
+  "blueberry_pie",
   "cactus_chili",
   "cactus_soup",
   "ender_nectar",

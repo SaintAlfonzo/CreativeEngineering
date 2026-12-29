@@ -661,6 +661,10 @@
 			"effect": "nourishment",
 			"seconds": 60
 		},
+		"enchanted_golden_cake_slice": {
+			"effect": "nourishment",
+			"seconds": 60
+		},
 		"enchanted_golden_carrot": {
 			"effect": "nourishment",
 			"seconds": 60
@@ -730,6 +734,10 @@
 			"seconds": 30
 		},
 		"golden_bread": {
+			"effect": "nourishment",
+			"seconds": 30
+		},
+		"golden_cake_slice": {
 			"effect": "nourishment",
 			"seconds": 30
 		},

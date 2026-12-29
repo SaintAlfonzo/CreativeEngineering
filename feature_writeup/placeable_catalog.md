@@ -9,12 +9,12 @@ Source: **/dumpplaceable (live)**
 | Tag | Tooltip line | Items |
 |---|---|---|
 | `#creativedelight:placeable` | "Placeable" | 297 |
-| `#creativedelight:placeable/sneak` | "(while sneaking)" | 198 |
+| `#creativedelight:placeable/sneak` | "(while sneaking)" | 196 |
 | `#creativedelight:placeable_on_plate` | "Placeable on plate" | 55 |
 | `#creativedelight:placeable_on_small_plate` | "Placeable on small plate" | 25 |
-| `#creativedelight:placeable_on_coaster` | "Placeable on a coaster" | 167 |
+| `#creativedelight:placeable_on_coaster` | "Placeable on a coaster" | 168 |
 
-462 items in total across 36 mods.
+463 items in total across 36 mods.
 
 ## Catalog by mod
 
@@ -53,7 +53,7 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 | Lobster Pasta | `alexsdelight:lobster_pasta` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Maggot Salad | `alexsdelight:maggot_salad` | P | S |  |  |  | DD: sneak + right click the top of a block |
 
-### brewinandchewin (31)
+### brewinandchewin (32)
 
 | Item | Id | P | S | Pl | SP | C | How |
 |---|---|---|---|---|---|---|---|
@@ -63,6 +63,7 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 | Cheesy Fish Pasta | `brewinandchewin:cheesy_pasta` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Creamy Onion Soup | `brewinandchewin:creamy_onion_soup` | P | S |  |  | C | DD: sneak + right click the top of a block; coaster: right click a coaster |
 | Crimson Lasagna | `brewinandchewin:horror_lasagna` | P | S |  |  |  | DD: sneak + right click the top of a block |
+| Dragon Brew | `brewinandchewin:dragon_brew` |  |  |  |  | C | coaster: right click a coaster |
 | Dread Nog | `brewinandchewin:dread_nog` |  |  |  |  | C | coaster: right click a coaster |
 | Egg Grog | `brewinandchewin:egg_grog` |  |  |  |  | C | coaster: right click a coaster |
 | Fiery Fondue | `brewinandchewin:fiery_fondue` | P | S |  |  | C | DD: sneak + right click the top of a block; coaster: right click a coaster |
@@ -100,7 +101,7 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 | Item | Id | P | S | Pl | SP | C | How |
 |---|---|---|---|---|---|---|---|
 | Classic Corn Dog | `corn_delight:classic_corn_dog` |  |  | Pl |  |  | DD: right click an empty Food Plate (sneak to put the whole stack) |
-| Corn Soup | `corn_delight:corn_soup` | P | S |  |  |  | DD: sneak + right click the top of a block |
+| Corn Stew | `corn_delight:corn_soup` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Cornbread Stuffing | `corn_delight:cornbread_stuffing` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Creamed Corn | `corn_delight:creamed_corn` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Creamy Corn Drink | `corn_delight:creamy_corn_drink` | P | S |  |  |  | DD: sneak + right click the top of a block |
@@ -116,10 +117,11 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 |---|---|---|---|---|---|---|---|
 | Cat Food Bowl | `cozys-improved-cats:cat_food_bowl` | P |  |  |  |  | own block (CatFoodBowlBlock): right click |
 
-### create_central_kitchen (1)
+### create_central_kitchen (2)
 
 | Item | Id | P | S | Pl | SP | C | How |
 |---|---|---|---|---|---|---|---|
+| Cherry Pie | `create_central_kitchen:cherry_pie` | P |  |  |  |  | own block (PieBlock): right click |
 | Truffle Pie | `create_central_kitchen:truffle_pie` | P |  |  |  |  | own block (PieBlock): right click |
 
 ### createaddition (2)
@@ -141,11 +143,12 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 | Plain Popcorn Box | `creativedelight:plain_popcorn_box` | P |  |  |  |  | own block (PopcornBoxBlock): right click |
 | Void Pepper Popcorn Box | `creativedelight:void_pepper_popcorn_box` | P |  |  |  |  | own block (PopcornBoxBlock): right click |
 
-### delightful (24)
+### delightful (25)
 
 | Item | Id | P | S | Pl | SP | C | How |
 |---|---|---|---|---|---|---|---|
 | Baklava | `delightful:baklava` | P |  |  |  |  | own block (BaklavaBlock): right click |
+| Blueberry Pie | `delightful:blueberry_pie` | P |  |  |  |  | own block (PieBlock): right click |
 | Bowl of Stuffed Cantaloupe | `delightful:stuffed_cantaloupe` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Cactus Chili | `delightful:cactus_chili` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Cactus Soup | `delightful:cactus_soup` | P | S |  |  |  | DD: sneak + right click the top of a block |
@@ -174,18 +177,18 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 
 | Item | Id | P | S | Pl | SP | C | How |
 |---|---|---|---|---|---|---|---|
-| Amberveil Stew | `endersdelight:amberveil_stew` | P | S |  |  |  | DD: sneak + right click the top of a block |
+| Amberveil Soup | `endersdelight:amberveil_stew` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Amberveiled Curry | `endersdelight:amberveiled_curry` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Bowl of Stuffed Shulker | `endersdelight:stuffed_shulker_bowl` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Chorus Juice | `endersdelight:chorus_juice` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Chorus Pie | `endersdelight:chorus_pie` | P |  |  |  |  | own block (PieBlock): right click |
 | Chorus Pie Slice | `endersdelight:chorus_pie_slice` |  |  |  | SP |  | DD: right click an empty Small Food Plate |
-| Chorus Stew | `endersdelight:chorus_stew` | P | S |  |  |  | DD: sneak + right click the top of a block |
+| Chorus Soup | `endersdelight:chorus_stew` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Crawling Sandwich | `endersdelight:crawling_sandwich` |  |  | Pl |  |  | DD: right click an empty Food Plate (sneak to put the whole stack) |
 | Crispy Skewer | `endersdelight:crispy_skewer` |  |  | Pl |  |  | DD: right click an empty Food Plate (sneak to put the whole stack) |
 | End Chicken Curry | `endersdelight:chicken_curry` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Ender Paella | `endersdelight:ender_paella` | P | S |  |  |  | DD: sneak + right click the top of a block |
-| Endermite Stew | `endersdelight:endermite_stew` | P | S |  |  |  | DD: sneak + right click the top of a block |
+| Endermite Soup | `endersdelight:endermite_stew` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Pearl Pasta | `endersdelight:pearl_pasta` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Steak with French Fries | `endersdelight:steak_fries` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Strange Eclair | `endersdelight:strange_eclair` |  |  | Pl |  |  | DD: right click an empty Food Plate (sneak to put the whole stack) |
@@ -221,7 +224,7 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 | Plate of Grilled Shulker | `ends_delight:grilled_shulker` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Roasted Dragon Steak | `ends_delight:roasted_dragon_steak` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Shulker Omelette | `ends_delight:shulker_omelette` | P | S |  |  |  | DD: sneak + right click the top of a block |
-| Shulker Soup | `ends_delight:shulker_soup` | P | S |  |  |  | DD: sneak + right click the top of a block |
+| Shulker Stew | `ends_delight:shulker_soup` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Slice of Chorus Fruit Pie | `ends_delight:chorus_fruit_pie_slice` |  |  |  | SP |  | DD: right click an empty Small Food Plate |
 | Steamed Dragon Egg | `ends_delight:steamed_dragon_egg_block` | P |  |  |  |  | own block (SteamedDragonEggBlock): right click |
 | Stir Fried Shulker Meat | `ends_delight:stir_fried_shulker_meat` | P | S |  |  |  | DD: sneak + right click the top of a block |
@@ -237,7 +240,7 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 | Honeyed Tankards | `fantasyfurniture:decorations/tankards_honeymead` |  |  |  |  | C | coaster: right click a coaster (pack coaster model) |
 | Mead Bottles | `fantasyfurniture:decorations/nordic_mead_bottles` |  |  |  |  | C | coaster: right click a coaster (pack coaster model) |
 | Milk Tankards | `fantasyfurniture:decorations/tankards_milk` |  |  |  |  | C | coaster: right click a coaster (pack coaster model) |
-| Mushroom Stew Bowl | `fantasyfurniture:decorations/bowl_mushroom_stew` |  |  |  |  | C | coaster: right click a coaster (pack coaster model) |
+| Mushroom Soup Bowl | `fantasyfurniture:decorations/bowl_mushroom_stew` |  |  |  |  | C | coaster: right click a coaster (pack coaster model) |
 | Potion Bottles | `fantasyfurniture:decorations/potion_bottles` |  |  |  |  | C | coaster: right click a coaster (pack coaster model) |
 | Potion Bottles | `fantasyfurniture:decorations/potion_bottles_dyeable` |  |  |  |  | C | coaster: right click a coaster (pack coaster model) |
 | Royal Chalices | `fantasyfurniture:decorations/royal_chalices` |  |  |  |  | C | coaster: right click a coaster (pack coaster model) |
@@ -264,7 +267,7 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 | Cabbage | `farmersdelight:cabbage` |  |  |  |  | C | coaster: right click a coaster |
 | Cabbage Rolls | `farmersdelight:cabbage_rolls` |  |  | Pl | SP |  | DD: right click an empty Food Plate (sneak to put the whole stack); DD: right click an empty Small Food Plate |
 | Chicken Sandwich | `farmersdelight:chicken_sandwich` |  |  | Pl |  |  | DD: right click an empty Food Plate (sneak to put the whole stack) |
-| Chicken Soup | `farmersdelight:chicken_soup` | P | S |  |  | C | DD: sneak + right click the top of a block; coaster: right click a coaster |
+| Chicken Stew | `farmersdelight:chicken_soup` | P | S |  |  | C | DD: sneak + right click the top of a block; coaster: right click a coaster |
 | Chocolate Pie | `farmersdelight:chocolate_pie` | P |  |  |  |  | own block (PieBlock): right click |
 | Cod Roll | `farmersdelight:cod_roll` |  |  | Pl | SP | C | DD: right click an empty Food Plate (sneak to put the whole stack); DD: right click an empty Small Food Plate; coaster: right click a coaster |
 | Cooked Rice | `farmersdelight:cooked_rice` | P | S |  |  | C | DD: sneak + right click the top of a block; coaster: right click a coaster |
@@ -292,15 +295,15 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 | Mushroom Rice | `farmersdelight:mushroom_rice` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Mutton Wrap | `farmersdelight:mutton_wrap` |  |  | Pl |  |  | DD: right click an empty Food Plate (sneak to put the whole stack) |
 | Nether Salad | `farmersdelight:nether_salad` | P | S |  |  | C | DD: sneak + right click the top of a block; coaster: right click a coaster |
-| Noodle Soup | `farmersdelight:noodle_soup` | P | S |  |  | C | DD: sneak + right click the top of a block; coaster: right click a coaster |
 | Onion | `farmersdelight:onion` |  |  |  |  | C | coaster: right click a coaster |
 | Pasta with Meatballs | `farmersdelight:pasta_with_meatballs` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Pasta with Mutton Chop | `farmersdelight:pasta_with_mutton_chop` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Plate of Honey Glazed Ham | `farmersdelight:honey_glazed_ham` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Plate of Roast Chicken | `farmersdelight:roast_chicken` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Plate of Shepherd's Pie | `farmersdelight:shepherds_pie` | P | S |  |  |  | DD: sneak + right click the top of a block |
+| Pork Stew | `farmersdelight:noodle_soup` | P | S |  |  | C | DD: sneak + right click the top of a block; coaster: right click a coaster |
 | Pumpkin Slice | `farmersdelight:pumpkin_slice` |  |  |  |  | C | coaster: right click a coaster |
-| Pumpkin Soup | `farmersdelight:pumpkin_soup` | P | S |  |  | C | DD: sneak + right click the top of a block; coaster: right click a coaster |
+| Pumpkin Stew | `farmersdelight:pumpkin_soup` | P | S |  |  | C | DD: sneak + right click the top of a block; coaster: right click a coaster |
 | Ratatouille | `farmersdelight:ratatouille` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Rice Roll Medley | `farmersdelight:rice_roll_medley_block` | P |  |  |  |  | own block (RiceRollMedleyBlock): right click |
 | Roast Chicken | `farmersdelight:roast_chicken_block` | P |  |  |  |  | own block (RoastChickenBlock): right click |
@@ -364,8 +367,8 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 | Lemon Jam | `fruitsdelight:lemon_jelly` | P | S |  |  |  | own block (JellyBottleBlock): sneak + right click |
 | Lychee Jam | `fruitsdelight:lychee_jelly` | P | S |  |  |  | own block (JellyBottleBlock): sneak + right click |
 | Mango Jam | `fruitsdelight:mango_jelly` | P | S |  |  |  | own block (JellyBottleBlock): sneak + right click |
-| Mangosteen Cake | `fruitsdelight:mangosteen_cake` | P | S |  |  |  | own block (MangosteenCakeBlock): sneak + right click |
 | Mangosteen Jam | `fruitsdelight:mangosteen_jelly` | P | S |  |  |  | own block (JellyBottleBlock): sneak + right click |
+| Mangosteen Platter | `fruitsdelight:mangosteen_cake` | P | S |  |  |  | own block (MangosteenCakeBlock): sneak + right click |
 | Melon Jam | `fruitsdelight:melon_jelly` | P | S |  |  |  | own block (JellyBottleBlock): sneak + right click |
 | Orange Jam | `fruitsdelight:orange_jelly` | P | S |  |  |  | own block (JellyBottleBlock): sneak + right click |
 | Peach Jam | `fruitsdelight:peach_jelly` | P | S |  |  |  | own block (JellyBottleBlock): sneak + right click |
@@ -434,7 +437,7 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 | Omurice | `largemeals:omurice_block` | P |  |  |  |  | own block (MealFeastBlock): right click |
 | Pasta with Mushroom Sauce | `largemeals:pasta_with_mushroom_sauce` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Potato Soup | `largemeals:potato_soup` | P | S |  |  |  | DD: sneak + right click the top of a block |
-| Pufferfish Broth | `largemeals:pufferfish_broth` | P | S |  |  |  | DD: sneak + right click the top of a block |
+| Pufferfish Stew | `largemeals:pufferfish_broth` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Red Soup | `largemeals:red_soup` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Rice Pudding | `largemeals:rice_pudding` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Roasted Rack of Mutton | `largemeals:roasted_mutton_rack_block` | P |  |  |  |  | own block (MealFeastBlock): right click |
@@ -460,16 +463,16 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 | Cooked Salmon | `minecraft:cooked_salmon` |  |  |  |  | C | coaster: right click a coaster |
 | Cookie | `minecraft:cookie` |  |  | Pl |  | C | DD: right click an empty Food Plate (sneak to put the whole stack); coaster: right click a coaster |
 | Gilded Apple | `minecraft:enchanted_golden_apple` |  |  |  |  | C | coaster: right click a coaster |
-| Glistering Melon Slice | `minecraft:glistering_melon_slice` |  |  |  |  | C | coaster: right click a coaster |
 | Glow Berries | `minecraft:glow_berries` |  |  |  |  | C | coaster: right click a coaster |
 | Golden Apple | `minecraft:golden_apple` |  |  |  |  | C | coaster: right click a coaster |
 | Golden Carrot | `minecraft:golden_carrot` |  |  |  |  | C | coaster: right click a coaster |
+| Golden Melon Slice | `minecraft:glistering_melon_slice` |  |  |  |  | C | coaster: right click a coaster |
 | Honey Bottle | `minecraft:honey_bottle` |  |  |  |  | C | coaster: right click a coaster |
 | Melon Slice | `minecraft:melon_slice` |  |  |  |  | C | coaster: right click a coaster |
 | minecraft:bowl | `minecraft:bowl` |  |  |  |  | C | coaster: right click a coaster |
 | minecraft:egg | `minecraft:egg` |  |  |  |  | C | coaster: right click a coaster |
 | minecraft:glass_bottle | `minecraft:glass_bottle` |  |  |  |  | C | coaster: right click a coaster |
-| Mushroom Stew | `minecraft:mushroom_stew` | P | S |  |  | C | DD: sneak + right click the top of a block; coaster: right click a coaster |
+| Mushroom Soup | `minecraft:mushroom_stew` | P | S |  |  | C | DD: sneak + right click the top of a block; coaster: right click a coaster |
 | Poisonous Potato | `minecraft:poisonous_potato` |  |  |  |  | C | coaster: right click a coaster |
 | Potato | `minecraft:potato` |  |  |  |  | C | coaster: right click a coaster |
 | Pufferfish | `minecraft:pufferfish` |  |  |  |  | C | coaster: right click a coaster |
@@ -483,30 +486,28 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 | Raw Rabbit | `minecraft:rabbit` |  |  |  |  | C | coaster: right click a coaster |
 | Raw Salmon | `minecraft:salmon` |  |  |  |  | C | coaster: right click a coaster |
 | Steak | `minecraft:cooked_beef` |  |  |  |  | C | coaster: right click a coaster |
-| Suspicious Stew | `minecraft:suspicious_stew` |  |  |  |  | C | coaster: right click a coaster |
+| Suspicious Soup | `minecraft:suspicious_stew` |  |  |  |  | C | coaster: right click a coaster |
 | Sweet Berries | `minecraft:sweet_berries` |  |  |  |  | C | coaster: right click a coaster |
 | Tropical Fish | `minecraft:tropical_fish` |  |  |  |  | C | coaster: right click a coaster |
 | Uncraftable Potion | `minecraft:potion` |  |  |  |  | C | coaster: right click a coaster |
 
-### miners_delight (15)
+### miners_delight (13)
 
 | Item | Id | P | S | Pl | SP | C | How |
 |---|---|---|---|---|---|---|---|
-| Bowl Of Stuffed Squid | `miners_delight:bowl_of_stuffed_squid` | P | S |  |  |  | DD: sneak + right click the top of a block |
+| Bowl of Stuffed Squid | `miners_delight:bowl_of_stuffed_squid` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Cave Hamburger | `miners_delight:cave_hamburger` |  |  | Pl |  |  | DD: right click an empty Food Plate (sneak to put the whole stack) |
 | Cave Soup | `miners_delight:cave_soup` | P | S |  |  |  | DD: sneak + right click the top of a block |
-| Fake Meatloaf | `miners_delight:fake_meatloaf` | P |  |  |  |  | own block (TrayFeastBlock): right click |
 | Glazed Arachnid Limbs | `miners_delight:glazed_arachnid_limbs` | P |  |  |  |  | own block (TrayFeastBlock): right click |
-| Glow Ink Pasta | `miners_delight:glow_ink_pasta` | P | S |  |  |  | DD: sneak + right click the top of a block |
-| Pasta With Veggieballs | `miners_delight:pasta_with_veggieballs` | P | S |  |  |  | DD: sneak + right click the top of a block |
-| Plate Of Fake Meatloaf | `miners_delight:plate_of_fake_meatloaf` | P | S |  |  |  | DD: sneak + right click the top of a block |
-| Plate Of Glazed Arachnid Limbs | `miners_delight:plate_of_glazed_arachnid_limbs` | P | S |  |  |  | DD: sneak + right click the top of a block |
+| Pasta with Veggieballs | `miners_delight:pasta_with_veggieballs` | P | S |  |  |  | DD: sneak + right click the top of a block |
+| Plate of Glazed Arachnid Limbs | `miners_delight:plate_of_glazed_arachnid_limbs` | P | S |  |  |  | DD: sneak + right click the top of a block |
+| Plate of Veggie Meatloaf | `miners_delight:plate_of_fake_meatloaf` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Squid Sandwich | `miners_delight:squid_sandwich` |  |  | Pl |  |  | DD: right click an empty Food Plate (sneak to put the whole stack) |
 | Stuffed Squid | `miners_delight:stuffed_squid` | P |  |  |  |  | own block (StuffedSquidFeastBlock): right click |
-| Takoyaki | `miners_delight:takoyaki` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Vegan Hamburger | `miners_delight:vegan_hamburger` |  |  | Pl |  |  | DD: right click an empty Food Plate (sneak to put the whole stack) |
-| Vegan Steak And Potatoes | `miners_delight:vegan_steak_and_potatoes` | P | S |  |  |  | DD: sneak + right click the top of a block |
+| Vegan Steak and Potatoes | `miners_delight:vegan_steak_and_potatoes` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Vegan Wrap | `miners_delight:vegan_wrap` |  |  | Pl |  |  | DD: right click an empty Food Plate (sneak to put the whole stack) |
+| Veggie Meatloaf | `miners_delight:fake_meatloaf` | P |  |  |  |  | own block (TrayFeastBlock): right click |
 
 ### moredelight (2)
 
@@ -548,12 +549,12 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 
 | Item | Id | P | S | Pl | SP | C | How |
 |---|---|---|---|---|---|---|---|
-| Bowl of Guardian Soup | `oceansdelight:bowl_of_guardian_soup` | P | S |  |  |  | DD: sneak + right click the top of a block |
+| Bowl of Guardian Stew | `oceansdelight:bowl_of_guardian_soup` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Braised Sea Pickle | `oceansdelight:braised_sea_pickle` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Cooked Stuffed Cod | `oceansdelight:cooked_stuffed_cod` |  |  | Pl |  |  | DD: right click an empty Food Plate (sneak to put the whole stack) |
 | Elder Guardian Roll | `oceansdelight:elder_guardian_roll` |  |  | Pl | SP |  | DD: right click an empty Food Plate (sneak to put the whole stack); DD: right click an empty Small Food Plate |
 | Fugu Roll | `oceansdelight:fugu_roll` |  |  | Pl | SP |  | DD: right click an empty Food Plate (sneak to put the whole stack); DD: right click an empty Small Food Plate |
-| Guardian Soup | `oceansdelight:guardian_soup` | P |  |  |  |  | own block (GuardianSoupBlock): right click |
+| Guardian Stew | `oceansdelight:guardian_soup` | P |  |  |  |  | own block (GuardianSoupBlock): right click |
 | Honey Fried Kelp | `oceansdelight:honey_fried_kelp` |  |  | Pl |  |  | DD: right click an empty Food Plate (sneak to put the whole stack) |
 | Seagrass Salad | `oceansdelight:seagrass_salad` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Squid Rings | `oceansdelight:squid_rings` | P | S |  |  |  | DD: sneak + right click the top of a block |
@@ -596,7 +597,7 @@ P = placeable, S = sneak to place, Pl = on Food Plate, SP = on Small Food Plate,
 | Beetroot Brownie Tray | `veggiesdelight:beetroot_brownie_tray` | P |  |  |  |  | own block (PieBlock): right click |
 | Carrot Cake | `veggiesdelight:carrot_cake` | P |  |  |  |  | own block (CarrotCakeBlock): right click |
 | Cauliflower Kuku | `veggiesdelight:cauliflower_kuku` | P | S |  |  |  | DD: sneak + right click the top of a block |
-| Dandelion Greens And Eggs | `veggiesdelight:dandelion_and_eggs` | P | S |  |  |  | DD: sneak + right click the top of a block |
+| Dandelion Greens and Eggs | `veggiesdelight:dandelion_and_eggs` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Lasagna | `veggiesdelight:lasagna_pan` | P |  |  |  |  | own block (LasagnaPanBlock): right click |
 | Shakshouka | `veggiesdelight:shakshouka` | P | S |  |  |  | DD: sneak + right click the top of a block |
 | Stuffed Bell Peppers | `veggiesdelight:stuffed_bellpeppers_block` | P |  |  |  |  | own block (StuffedBellpeppersBlock): right click |
@@ -709,6 +710,8 @@ These place a crop or bush, so they get no "Placeable" line.
 |---|---|---|
 | `delightful:nut_butter_and_jelly_sandwich` | Food Plate | `displaydelight:df_plated_nut_butter_and_jelly_sandwich` |
 | `farmersrespite:coffee` | placed | `displaydelight:fr_coffee` |
+| `miners_delight:glow_ink_pasta` | placed | `displaydelight:md_glow_ink_pasta` |
+| `miners_delight:takoyaki` | placed | `displaydelight:md_takoyaki` |
 
 **In a `displaydelight:*` tag but no DD block drops it**, so DD's own "Can be placed" line was wrong. The pack strips DD's line everywhere, so these show nothing.
 
@@ -728,4 +731,13 @@ These place a crop or bush, so they get no "Placeable" line.
 - **Supplementaries item shelf, Quark/Supplementaries pedestals and frames**: generic item display.
 - **Supplementaries cake stacking**: a second vanilla cake can go on top of a placed one; the cake is already tagged.
 - **Supplementaries placeable sticks / gunpowder / books**: not food.
+
+## Review: food-looking block items left out
+
+Matched the wide block-class net but not the food rules. Add real foods to `INCLUDE` in the tool.
+
+| Id | Block class |
+|---|---|
+| `creativedelight:red_mushroom_cheese_wheel` | CheeseWheelBlock |
+| `creativedelight:warped_cheese_wheel` | CheeseWheelBlock |
 

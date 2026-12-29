@@ -51,6 +51,10 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "cheese_toast",
    "glowing_calamari_roll"
   ],
+  "soup": [
+   "mushroom_stew_bottle",
+   "suspicious_stew_bottle"
+  ],
   "meal": [
    "kelp_encrusted_cod"
   ],
@@ -394,7 +398,9 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "canned_vegetable_soup",
    "canned_warped_cheese",
    "canned_white_strawberry",
-   "canned_zucchini"
+   "canned_zucchini",
+   "canned_caviar",
+   "canned_shrimp"
   ]
  },
  "canned": {

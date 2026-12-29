@@ -2270,6 +2270,58 @@
    ]
   },
   {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "creativedelight:mushroom_stew_bottle"
+    },
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"moonlight:mushroom_stew\",Count:1,CachedColor:-21111}}}",
+     "label": "1 of 12 filled"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    }
+   ],
+   "notes": [
+    "Each adds 1 of 12; 12 fill a jar."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "creativedelight:mushroom_stew_bucket"
+    },
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"moonlight:mushroom_stew\",Count:4,CachedColor:-21111}}}",
+     "label": "4 of 12 filled"
+    },
+    {
+     "item": "minecraft:bucket"
+    }
+   ],
+   "notes": [
+    "Each adds 4 of 12; 3 fill a jar."
+   ]
+  },
+  {
    "inputs": [
     {
      "items": [
@@ -2412,6 +2464,60 @@
    ],
    "notes": [
     "Each adds 1 of 12; 12 fill a jar.",
+    "One potion kind per jar."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "creativedelight:suspicious_stew_bottle"
+    },
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"moonlight:suspicious_stew\",Count:1,CachedColor:-4528033}}}",
+     "label": "1 of 12 filled"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    }
+   ],
+   "notes": [
+    "Each adds 1 of 12; 12 fill a jar.",
+    "One potion kind per jar."
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight"
+   ],
+   "inputs": [
+    {
+     "item": "creativedelight:suspicious_stew_bucket"
+    },
+    {
+     "item": "supplementaries:jar"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "supplementaries:jar",
+     "nbt": "{BlockEntityTag:{FluidHolder:{Fluid:\"moonlight:suspicious_stew\",Count:4,CachedColor:-4528033}}}",
+     "label": "4 of 12 filled"
+    },
+    {
+     "item": "minecraft:bucket"
+    }
+   ],
+   "notes": [
+    "Each adds 4 of 12; 3 fill a jar.",
     "One potion kind per jar."
    ]
   },

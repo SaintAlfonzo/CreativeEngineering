@@ -4242,78 +4242,6 @@
    "inputs": [
     {
      "blocks": [
-      "hearthandharvest:waxed_lightly_licked_salt_block"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "hearthandharvest:lightly_licked_salt_block"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "hearthandharvest:waxed_well_licked_salt_block"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "hearthandharvest:well_licked_salt_block"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "hearthandharvest:waxed_heavily_licked_salt_block"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "hearthandharvest:heavily_licked_salt_block"
-    }
-   ],
-   "notes": [
-    "Right-click: takes off wax and all weathering.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
       "quark:waxed_red_corundum"
      ]
     }
@@ -10065,6 +9993,8 @@
    "inputs": [
     {
      "blocks": [
+      "davebuildingmod:black_guilded_boiler",
+      "davebuildingmod:red_guilded_boiler",
       "davebuildingmod:green_gilded_boiler",
       "davebuildingmod:brown_gilded_boiler",
       "davebuildingmod:blue_gilded_boiler",
@@ -11534,23 +11464,7 @@
    "inputs": [
     {
      "blocks": [
-      "floralench:lilac_mossy_stone_brick",
-      "floralench:orange_tulip_mossy_stone_brick",
-      "floralench:wither_rose_mossy_stone_brick",
-      "floralench:peony_mossy_stone_brick",
-      "floralench:allium_mossy_stone_brick",
-      "floralench:lily_of_the_valley_mossy_stone_brick",
-      "floralench:cornflower_mossy_stone_brick",
-      "floralench:red_tulip_mossy_stone_brick",
-      "floralench:dandelion_mossy_stone_brick",
-      "floralench:poppy_mossy_stone_brick",
-      "floralench:oxeye_daisy_mossy_stone_brick",
-      "floralench:sunflower_mossy_stone_brick",
-      "floralench:blue_orchid_mossy_stone_brick",
-      "floralench:pink_tulip_mossy_stone_brick",
-      "floralench:white_tulip_mossy_stone_brick",
-      "floralench:azure_bluet_mossy_stone_brick",
-      "floralench:rose_bush_mossy_stone_brick"
+      "quark:mossy_cobblestone_vertical_slab"
      ]
     }
    ],
@@ -11559,95 +11473,7 @@
    },
    "outputs": [
     {
-     "block": "minecraft:mossy_stone_bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the flowers off, the moss stays.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "floralench:poppy_mossy_cobblestone",
-      "floralench:red_tulip_mossy_cobblestone",
-      "floralench:rose_bush_mossy_cobblestone",
-      "floralench:wither_rose_mossy_cobblestone",
-      "floralench:peony_mossy_cobblestone",
-      "floralench:orange_tulip_mossy_cobblestone",
-      "floralench:white_tulip_mossy_cobblestone",
-      "floralench:dandelion_mossy_cobblestone",
-      "floralench:lily_of_the_valley_mossy_cobblestone",
-      "floralench:azure_bluet_mossy_cobblestone",
-      "floralench:oxeye_daisy_mossy_cobblestone",
-      "floralench:lilac_mossy_cobblestone",
-      "floralench:allium_mossy_cobblestone",
-      "floralench:sunflower_mossy_cobblestone",
-      "floralench:cornflower_mossy_cobblestone",
-      "floralench:pink_tulip_mossy_cobblestone",
-      "floralench:blue_orchid_mossy_cobblestone"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:mossy_cobblestone"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the flowers off, the moss stays.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "supplementaries:ashen_basalt"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:basalt"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the ash off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dean_brick_tiles_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dean_brick_tiles_slab_vert"
+     "block": "quark:cobblestone_vertical_slab"
     }
    ],
    "notes": [
@@ -11662,7 +11488,7 @@
    "inputs": [
     {
      "blocks": [
-      "createdeco:mossy_dean_bricks_slab"
+      "createdeco:mossy_red_long_bricks_wall"
      ]
     }
    ],
@@ -11671,7 +11497,7 @@
    },
    "outputs": [
     {
-     "block": "createdeco:dean_bricks_slab"
+     "block": "createdeco:red_long_bricks_wall"
     }
    ],
    "notes": [
@@ -11686,7 +11512,9 @@
    "inputs": [
     {
      "blocks": [
-      "createdeco:mossy_scarlet_brick_tiles_wall"
+      "createdeco:mossy_red_bricks_wall",
+      "twigs:mossy_brick_wall",
+      "immersive_weathering:mossy_brick_wall"
      ]
     }
    ],
@@ -11695,7 +11523,7 @@
    },
    "outputs": [
     {
-     "block": "createdeco:scarlet_brick_tiles_wall"
+     "block": "minecraft:brick_wall"
     }
    ],
    "notes": [
@@ -11710,7 +11538,7 @@
    "inputs": [
     {
      "blocks": [
-      "createdeco:mossy_worn_short_bricks_wall"
+      "createdeco:mossy_blue_short_bricks_stairs"
      ]
     }
    ],
@@ -11719,7 +11547,7 @@
    },
    "outputs": [
     {
-     "block": "createdeco:worn_short_bricks_wall"
+     "block": "createdeco:blue_short_bricks_stairs"
     }
    ],
    "notes": [
@@ -11734,7 +11562,7 @@
    "inputs": [
     {
      "blocks": [
-      "createdeco:mossy_pearl_short_bricks"
+      "createdeco:mossy_pearl_bricks_slab_vert"
      ]
     }
    ],
@@ -11743,7 +11571,7 @@
    },
    "outputs": [
     {
-     "block": "createdeco:pearl_short_bricks"
+     "block": "createdeco:pearl_bricks_slab_vert"
     }
    ],
    "notes": [
@@ -11758,7 +11586,7 @@
    "inputs": [
     {
      "blocks": [
-      "createdeco:mossy_red_long_bricks_slab"
+      "createdeco:mossy_blue_bricks_stairs"
      ]
     }
    ],
@@ -11767,7 +11595,7 @@
    },
    "outputs": [
     {
-     "block": "createdeco:red_long_bricks_slab"
+     "block": "createdeco:blue_bricks_stairs"
     }
    ],
    "notes": [
@@ -11782,7 +11610,9 @@
    "inputs": [
     {
      "blocks": [
-      "createdeco:mossy_scarlet_brick_tiles_stairs"
+      "createdeco:mossy_red_bricks_slab",
+      "twigs:mossy_brick_slab",
+      "immersive_weathering:mossy_brick_slab"
      ]
     }
    ],
@@ -11791,7 +11621,7 @@
    },
    "outputs": [
     {
-     "block": "createdeco:scarlet_brick_tiles_stairs"
+     "block": "minecraft:brick_slab"
     }
    ],
    "notes": [
@@ -11806,7 +11636,7 @@
    "inputs": [
     {
      "blocks": [
-      "createdeco:mossy_dusk_brick_tiles_slab_vert"
+      "createdeco:mossy_worn_short_bricks_slab"
      ]
     }
    ],
@@ -11815,7 +11645,7 @@
    },
    "outputs": [
     {
-     "block": "createdeco:dusk_brick_tiles_slab_vert"
+     "block": "createdeco:worn_short_bricks_slab"
     }
    ],
    "notes": [
@@ -11830,7 +11660,7 @@
    "inputs": [
     {
      "blocks": [
-      "createdeco:mossy_worn_brick_tiles_slab_vert"
+      "createdeco:mossy_worn_brick_tiles"
      ]
     }
    ],
@@ -11839,7 +11669,7 @@
    },
    "outputs": [
     {
-     "block": "createdeco:worn_brick_tiles_slab_vert"
+     "block": "createdeco:worn_brick_tiles"
     }
    ],
    "notes": [
@@ -11854,7 +11684,7 @@
    "inputs": [
     {
      "blocks": [
-      "quark:mossy_cobblestone_bricks"
+      "immersive_weathering:mossy_stone"
      ]
     }
    ],
@@ -11863,7 +11693,7 @@
    },
    "outputs": [
     {
-     "block": "quark:cobblestone_bricks"
+     "block": "minecraft:stone"
     }
    ],
    "notes": [
@@ -11902,7 +11732,7 @@
    "inputs": [
     {
      "blocks": [
-      "createdeco:mossy_dean_bricks_stairs"
+      "quark:mossy_stone_brick_vertical_slab"
      ]
     }
    ],
@@ -11911,417 +11741,7 @@
    },
    "outputs": [
     {
-     "block": "createdeco:dean_bricks_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:mossy_stone_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:stone_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dusk_long_bricks_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dusk_long_bricks_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "securitycraft:reinforced_mossy_cobblestone_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "securitycraft:reinforced_cobblestone_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_worn_long_bricks_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:worn_long_bricks_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_red_short_bricks_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:red_short_bricks_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dean_short_bricks_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dean_short_bricks_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_blue_brick_tiles_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:blue_brick_tiles_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dean_bricks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dean_bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dean_long_bricks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dean_long_bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dusk_bricks_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dusk_bricks_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dusk_long_bricks_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dusk_long_bricks_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:mossy_bricks",
-      "createdeco:mossy_red_bricks",
-      "twigs:mossy_bricks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "botania:mossy_livingrock_bricks_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "botania:livingrock_bricks_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_worn_long_bricks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:worn_long_bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_blue_long_bricks_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:blue_long_bricks_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_blue_long_bricks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:blue_long_bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_pearl_long_bricks_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:pearl_long_bricks_stairs"
+     "block": "quark:stone_brick_vertical_slab"
     }
    ],
    "notes": [
@@ -12360,7 +11780,7 @@
    "inputs": [
     {
      "blocks": [
-      "createdeco:mossy_pearl_bricks_slab"
+      "botania:mossy_livingrock_bricks"
      ]
     }
    ],
@@ -12369,7 +11789,7 @@
    },
    "outputs": [
     {
-     "block": "createdeco:pearl_bricks_slab"
+     "block": "botania:livingrock_bricks"
     }
    ],
    "notes": [
@@ -12384,9 +11804,7 @@
    "inputs": [
     {
      "blocks": [
-      "createdeco:mossy_red_bricks_stairs",
-      "immersive_weathering:mossy_brick_stairs",
-      "twigs:mossy_brick_stairs"
+      "createdeco:mossy_dean_brick_tiles_wall"
      ]
     }
    ],
@@ -12395,7 +11813,295 @@
    },
    "outputs": [
     {
-     "block": "minecraft:brick_stairs"
+     "block": "createdeco:dean_brick_tiles_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:mossy_chiseled_stone_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:chiseled_stone_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_scarlet_short_bricks_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:scarlet_short_bricks_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_red_bricks_slab_vert"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:red_bricks_slab_vert"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_pearl_brick_tiles_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:pearl_brick_tiles_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "minecraft:mossy_stone_brick_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:stone_brick_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "securitycraft:reinforced_mossy_cobblestone_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "securitycraft:reinforced_cobblestone_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "twigs:mossy_cobblestone_brick_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "twigs:cobblestone_brick_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_blue_long_bricks_slab_vert"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:blue_long_bricks_slab_vert"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "securitycraft:reinforced_mossy_cobblestone"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "securitycraft:reinforced_cobblestone"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:mossy_stone_vertical_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "quark:stone_vertical_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_red_brick_tiles_slab_vert"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:red_brick_tiles_slab_vert"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dean_brick_tiles_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dean_brick_tiles_stairs"
     }
    ],
    "notes": [
@@ -12434,7 +12140,7 @@
    "inputs": [
     {
      "blocks": [
-      "createdeco:mossy_blue_brick_tiles"
+      "redeco:mossy_cobblestone_stepping_stones"
      ]
     }
    ],
@@ -12443,7 +12149,441 @@
    },
    "outputs": [
     {
-     "block": "createdeco:blue_brick_tiles"
+     "block": "redeco:cobblestone_stepping_stones"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dean_short_bricks_slab_vert"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dean_short_bricks_slab_vert"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:mossy_stone_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:stone_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_blue_long_bricks_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:blue_long_bricks_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "minecraft:mossy_cobblestone_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:cobblestone_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_red_short_bricks_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:red_short_bricks_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:mossy_brick_stairs",
+      "createdeco:mossy_red_bricks_stairs",
+      "twigs:mossy_brick_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:brick_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_red_short_bricks_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:red_short_bricks_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "twigs:mossy_cobblestone_brick_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "twigs:cobblestone_brick_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dean_long_bricks_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dean_long_bricks_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_scarlet_bricks_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:scarlet_bricks_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_scarlet_short_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:scarlet_short_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "minecraft:mossy_stone_brick_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:stone_brick_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dean_brick_tiles_slab_vert"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dean_brick_tiles_slab_vert"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "quark:mossy_cobblestone_bricks_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "quark:cobblestone_bricks_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_pearl_bricks_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:pearl_bricks_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_pearl_long_bricks_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:pearl_long_bricks_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_scarlet_long_bricks_slab_vert"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:scarlet_long_bricks_slab_vert"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_red_long_bricks_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:red_long_bricks_stairs"
     }
    ],
    "notes": [
@@ -12482,6 +12622,488 @@
    "inputs": [
     {
      "blocks": [
+      "createdeco:mossy_red_brick_tiles"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:red_brick_tiles"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_blue_short_bricks_slab_vert"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:blue_short_bricks_slab_vert"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_worn_bricks_slab_vert"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:worn_bricks_slab_vert"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_pearl_short_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:pearl_short_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_scarlet_bricks_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:scarlet_bricks_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dean_short_bricks_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dean_short_bricks_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "philipsruins:mossy_dark_brick"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "philipsruins:dark_brick"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "securitycraft:reinforced_mossy_stone_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "securitycraft:reinforced_stone_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_blue_short_bricks_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:blue_short_bricks_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_pearl_bricks_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:pearl_bricks_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_blue_brick_tiles_slab_vert"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:blue_brick_tiles_slab_vert"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_red_brick_tiles_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:red_brick_tiles_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_scarlet_short_bricks_slab_vert"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:scarlet_short_bricks_slab_vert"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_red_long_bricks_slab_vert"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:red_long_bricks_slab_vert"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dean_bricks_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dean_bricks_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dusk_bricks_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dusk_bricks_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "quark:mossy_cobblestone_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "quark:cobblestone_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dean_long_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dean_long_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "twigs:mossy_bricks",
+      "createdeco:mossy_red_bricks",
+      "immersive_weathering:mossy_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_scarlet_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:scarlet_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
       "immersive_weathering:mossy_stone_slab"
      ]
     }
@@ -12506,7 +13128,7 @@
    "inputs": [
     {
      "blocks": [
-      "securitycraft:reinforced_mossy_stone_brick_stairs"
+      "securitycraft:reinforced_mossy_stone_brick_wall"
      ]
     }
    ],
@@ -12515,7 +13137,7 @@
    },
    "outputs": [
     {
-     "block": "securitycraft:reinforced_stone_brick_stairs"
+     "block": "securitycraft:reinforced_stone_brick_wall"
     }
    ],
    "notes": [
@@ -12530,7 +13152,7 @@
    "inputs": [
     {
      "blocks": [
-      "twigs:mossy_cobblestone_bricks"
+      "createdeco:mossy_dusk_brick_tiles"
      ]
     }
    ],
@@ -12539,7 +13161,7 @@
    },
    "outputs": [
     {
-     "block": "twigs:cobblestone_bricks"
+     "block": "createdeco:dusk_brick_tiles"
     }
    ],
    "notes": [
@@ -12554,7 +13176,7 @@
    "inputs": [
     {
      "blocks": [
-      "createdeco:mossy_dusk_bricks_slab"
+      "createdeco:mossy_scarlet_bricks_stairs"
      ]
     }
    ],
@@ -12563,7 +13185,7 @@
    },
    "outputs": [
     {
-     "block": "createdeco:dusk_bricks_slab"
+     "block": "createdeco:scarlet_bricks_stairs"
     }
    ],
    "notes": [
@@ -12578,7 +13200,7 @@
    "inputs": [
     {
      "blocks": [
-      "botania:mossy_livingrock_bricks"
+      "createdeco:mossy_scarlet_long_bricks_wall"
      ]
     }
    ],
@@ -12587,7 +13209,7 @@
    },
    "outputs": [
     {
-     "block": "botania:livingrock_bricks"
+     "block": "createdeco:scarlet_long_bricks_wall"
     }
    ],
    "notes": [
@@ -12602,7 +13224,7 @@
    "inputs": [
     {
      "blocks": [
-      "minecraft:mossy_cobblestone_slab"
+      "createdeco:mossy_scarlet_brick_tiles_slab_vert"
      ]
     }
    ],
@@ -12611,7 +13233,7 @@
    },
    "outputs": [
     {
-     "block": "minecraft:cobblestone_slab"
+     "block": "createdeco:scarlet_brick_tiles_slab_vert"
     }
    ],
    "notes": [
@@ -12626,9 +13248,7 @@
    "inputs": [
     {
      "blocks": [
-      "twigs:mossy_brick_slab",
-      "immersive_weathering:mossy_brick_slab",
-      "createdeco:mossy_red_bricks_slab"
+      "createdeco:mossy_dusk_brick_tiles_slab_vert"
      ]
     }
    ],
@@ -12637,7 +13257,7 @@
    },
    "outputs": [
     {
-     "block": "minecraft:brick_slab"
+     "block": "createdeco:dusk_brick_tiles_slab_vert"
     }
    ],
    "notes": [
@@ -12652,7 +13272,7 @@
    "inputs": [
     {
      "blocks": [
-      "createdeco:mossy_dusk_long_bricks_stairs"
+      "securitycraft:reinforced_mossy_cobblestone_slab"
      ]
     }
    ],
@@ -12661,7 +13281,175 @@
    },
    "outputs": [
     {
-     "block": "createdeco:dusk_long_bricks_stairs"
+     "block": "securitycraft:reinforced_cobblestone_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dean_long_bricks_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dean_long_bricks_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_blue_bricks_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:blue_bricks_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "securitycraft:reinforced_mossy_stone_brick_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "securitycraft:reinforced_stone_brick_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_scarlet_brick_tiles_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:scarlet_brick_tiles_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_scarlet_brick_tiles_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:scarlet_brick_tiles_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dusk_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dusk_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "twigs:mossy_cobblestone_brick_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "twigs:cobblestone_brick_slab"
     }
    ],
    "notes": [
@@ -12724,7 +13512,7 @@
    "inputs": [
     {
      "blocks": [
-      "createdeco:mossy_dusk_short_bricks_wall"
+      "createdeco:mossy_red_short_bricks_slab_vert"
      ]
     }
    ],
@@ -12733,3201 +13521,7 @@
    },
    "outputs": [
     {
-     "block": "createdeco:dusk_short_bricks_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_scarlet_bricks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:scarlet_bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dusk_long_bricks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dusk_long_bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "botania:mossy_dreamwood_planks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "botania:dreamwood_planks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_pearl_short_bricks_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:pearl_short_bricks_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dusk_long_bricks_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dusk_long_bricks_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_pearl_bricks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:pearl_bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "minecraft:mossy_stone_bricks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:stone_bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_worn_bricks_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:worn_bricks_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_red_long_bricks_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:red_long_bricks_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dean_long_bricks_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dean_long_bricks_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_pearl_brick_tiles_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:pearl_brick_tiles_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_worn_long_bricks_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:worn_long_bricks_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_worn_brick_tiles_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:worn_brick_tiles_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "quark:mossy_stone_brick_vertical_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "quark:stone_brick_vertical_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_pearl_brick_tiles_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:pearl_brick_tiles_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_pearl_short_bricks_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:pearl_short_bricks_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dusk_bricks_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dusk_bricks_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "twigs:mossy_cobblestone_brick_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "twigs:cobblestone_brick_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_pearl_brick_tiles_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:pearl_brick_tiles_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_worn_short_bricks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:worn_short_bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dean_long_bricks_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dean_long_bricks_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "minecraft:mossy_stone_brick_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:stone_brick_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_pearl_long_bricks_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:pearl_long_bricks_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dean_short_bricks_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dean_short_bricks_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_worn_short_bricks_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:worn_short_bricks_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dean_short_bricks_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dean_short_bricks_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:mossy_brick_vertical_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "quark:brick_vertical_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "minecraft:infested_mossy_stone_bricks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:infested_stone_bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_red_short_bricks_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:red_short_bricks_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_worn_bricks_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:worn_bricks_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "philipsruins:mossy_dark_brick"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "philipsruins:dark_brick"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_scarlet_long_bricks_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:scarlet_long_bricks_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "waystones:mossy_waystone"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "waystones:waystone"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "botania:mossy_livingrock_bricks_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "botania:livingrock_bricks_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_worn_brick_tiles_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:worn_brick_tiles_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dean_brick_tiles_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dean_brick_tiles_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_red_long_bricks_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:red_long_bricks_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:mossy_stone_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:stone_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_pearl_long_bricks_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:pearl_long_bricks_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dean_long_bricks_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dean_long_bricks_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:mossy_stone_vertical_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "quark:stone_vertical_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_scarlet_brick_tiles"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:scarlet_brick_tiles"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "botania:mossy_livingrock_bricks_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "botania:livingrock_bricks_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_pearl_short_bricks_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:pearl_short_bricks_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_worn_brick_tiles"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:worn_brick_tiles"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_red_bricks_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:red_bricks_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "minecraft:mossy_cobblestone_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:cobblestone_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "securitycraft:reinforced_mossy_cobblestone_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "securitycraft:reinforced_cobblestone_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_worn_short_bricks_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:worn_short_bricks_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "quark:mossy_cobblestone_bricks_vertical_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "quark:cobblestone_bricks_vertical_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_blue_long_bricks_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:blue_long_bricks_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dusk_brick_tiles"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dusk_brick_tiles"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_scarlet_long_bricks_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:scarlet_long_bricks_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dusk_short_bricks_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dusk_short_bricks_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "quark:mossy_cobblestone_bricks_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "quark:cobblestone_bricks_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dusk_short_bricks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dusk_short_bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_worn_bricks_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:worn_bricks_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "redeco:mossy_cobblestone_stepping_stones"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "redeco:cobblestone_stepping_stones"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "securitycraft:reinforced_mossy_stone_brick_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "securitycraft:reinforced_stone_brick_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dean_bricks_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dean_bricks_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_blue_bricks_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:blue_bricks_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dusk_short_bricks_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dusk_short_bricks_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_scarlet_short_bricks_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:scarlet_short_bricks_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_scarlet_long_bricks_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:scarlet_long_bricks_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "twigs:mossy_cobblestone_brick_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "twigs:cobblestone_brick_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_pearl_bricks_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:pearl_bricks_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_red_short_bricks_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:red_short_bricks_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_red_long_bricks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:red_long_bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_scarlet_bricks_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:scarlet_bricks_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_pearl_bricks_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:pearl_bricks_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_scarlet_bricks_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:scarlet_bricks_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_worn_long_bricks_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:worn_long_bricks_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_pearl_long_bricks_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:pearl_long_bricks_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "architects_palette:heavy_mossy_stone_bricks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "architects_palette:heavy_stone_bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_blue_bricks_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:blue_bricks_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_blue_short_bricks_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:blue_short_bricks_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "quark:mossy_cobblestone_bricks_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "quark:cobblestone_bricks_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "securitycraft:reinforced_mossy_cobblestone_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "securitycraft:reinforced_cobblestone_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_red_bricks_wall",
-      "twigs:mossy_brick_wall",
-      "immersive_weathering:mossy_brick_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:brick_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dean_brick_tiles_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dean_brick_tiles_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_pearl_brick_tiles"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:pearl_brick_tiles"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_pearl_bricks_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:pearl_bricks_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_red_brick_tiles_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:red_brick_tiles_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_scarlet_long_bricks_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:scarlet_long_bricks_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:mossy_chiseled_stone_bricks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:chiseled_stone_bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "securitycraft:reinforced_mossy_stone_brick_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "securitycraft:reinforced_stone_brick_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dusk_brick_tiles_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dusk_brick_tiles_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dusk_short_bricks_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dusk_short_bricks_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dusk_brick_tiles_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dusk_brick_tiles_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:mossy_stone"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:stone"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_scarlet_short_bricks_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:scarlet_short_bricks_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dusk_brick_tiles_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dusk_brick_tiles_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dusk_bricks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dusk_bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_red_brick_tiles"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:red_brick_tiles"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_scarlet_short_bricks_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:scarlet_short_bricks_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "minecraft:mossy_stone_brick_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:stone_brick_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_blue_brick_tiles_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:blue_brick_tiles_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_red_short_bricks_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:red_short_bricks_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "securitycraft:reinforced_mossy_stone_bricks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "securitycraft:reinforced_stone_bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dean_short_bricks_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dean_short_bricks_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "twigs:mossy_cobblestone_brick_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "twigs:cobblestone_brick_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "botania:mossy_livingwood_planks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "botania:livingwood_planks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_worn_brick_tiles_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:worn_brick_tiles_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_scarlet_long_bricks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:scarlet_long_bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "quark:mossy_cobblestone_vertical_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "quark:cobblestone_vertical_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_blue_short_bricks_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:blue_short_bricks_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dean_long_bricks_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dean_long_bricks_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_scarlet_short_bricks_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:scarlet_short_bricks_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_blue_brick_tiles_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:blue_brick_tiles_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_blue_brick_tiles_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:blue_brick_tiles_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dean_brick_tiles_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dean_brick_tiles_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "securitycraft:reinforced_mossy_cobblestone"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "securitycraft:reinforced_cobblestone"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_pearl_short_bricks_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:pearl_short_bricks_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_scarlet_bricks_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:scarlet_bricks_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_red_brick_tiles_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:red_brick_tiles_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_blue_short_bricks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:blue_short_bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_red_brick_tiles_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:red_brick_tiles_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_red_long_bricks_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:red_long_bricks_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_blue_long_bricks_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:blue_long_bricks_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dusk_bricks_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dusk_bricks_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_red_brick_tiles_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:red_brick_tiles_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_worn_long_bricks_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:worn_long_bricks_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_blue_short_bricks_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:blue_short_bricks_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_dean_bricks_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:dean_bricks_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_scarlet_bricks_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:scarlet_bricks_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "minecraft:mossy_cobblestone"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:cobblestone"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_scarlet_brick_tiles_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:scarlet_brick_tiles_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_blue_short_bricks_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:blue_short_bricks_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_worn_bricks_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:worn_bricks_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_blue_long_bricks_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:blue_long_bricks_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "minecraft:mossy_stone_brick_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:stone_brick_wall"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_blue_bricks_slab_vert"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:blue_bricks_slab_vert"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_blue_bricks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:blue_bricks"
+     "block": "createdeco:red_short_bricks_slab_vert"
     }
    ],
    "notes": [
@@ -15966,7 +13560,7 @@
    "inputs": [
     {
      "blocks": [
-      "createdeco:mossy_dean_brick_tiles"
+      "createdeco:mossy_blue_bricks"
      ]
     }
    ],
@@ -15975,55 +13569,7 @@
    },
    "outputs": [
     {
-     "block": "createdeco:dean_brick_tiles"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "createdeco:mossy_scarlet_short_bricks"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "createdeco:scarlet_short_bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the moss off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "minecraft:mossy_cobblestone_wall"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:cobblestone_wall"
+     "block": "createdeco:blue_bricks"
     }
    ],
    "notes": [
@@ -16062,6 +13608,534 @@
    "inputs": [
     {
      "blocks": [
+      "createdeco:mossy_dusk_bricks_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dusk_bricks_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_worn_brick_tiles_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:worn_brick_tiles_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dean_short_bricks_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dean_short_bricks_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "minecraft:mossy_cobblestone"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:cobblestone"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dean_brick_tiles_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dean_brick_tiles_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_worn_bricks_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:worn_bricks_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_worn_long_bricks_slab_vert"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:worn_long_bricks_slab_vert"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_worn_long_bricks_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:worn_long_bricks_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dean_bricks_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dean_bricks_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_pearl_bricks_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:pearl_bricks_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_worn_brick_tiles_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:worn_brick_tiles_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dusk_long_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dusk_long_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "quark:mossy_cobblestone_bricks_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "quark:cobblestone_bricks_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_worn_bricks_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:worn_bricks_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_scarlet_bricks_slab_vert"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:scarlet_bricks_slab_vert"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dusk_bricks_slab_vert"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dusk_bricks_slab_vert"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_blue_long_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:blue_long_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_pearl_short_bricks_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:pearl_short_bricks_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_blue_bricks_slab_vert"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:blue_bricks_slab_vert"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dusk_long_bricks_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dusk_long_bricks_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "botania:mossy_livingrock_bricks_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "botania:livingrock_bricks_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_worn_short_bricks_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:worn_short_bricks_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
       "createdeco:mossy_dean_short_bricks"
      ]
     }
@@ -16086,7 +14160,7 @@
    "inputs": [
     {
      "blocks": [
-      "immersive_weathering:sandy_stone_vertical_slab"
+      "createdeco:mossy_dusk_long_bricks_slab"
      ]
     }
    ],
@@ -16095,11 +14169,11 @@
    },
    "outputs": [
     {
-     "block": "quark:stone_vertical_slab"
+     "block": "createdeco:dusk_long_bricks_slab"
     }
    ],
    "notes": [
-    "Right-click: washes the sand off.",
+    "Right-click: washes the moss off.",
     "Uses one soap."
    ]
   },
@@ -16110,7 +14184,7 @@
    "inputs": [
     {
      "blocks": [
-      "immersive_weathering:sandy_cobblestone"
+      "architects_palette:heavy_mossy_stone_bricks"
      ]
     }
    ],
@@ -16119,11 +14193,11 @@
    },
    "outputs": [
     {
-     "block": "minecraft:cobblestone"
+     "block": "architects_palette:heavy_stone_bricks"
     }
    ],
    "notes": [
-    "Right-click: washes the sand off.",
+    "Right-click: washes the moss off.",
     "Uses one soap."
    ]
   },
@@ -16134,7 +14208,7 @@
    "inputs": [
     {
      "blocks": [
-      "immersive_weathering:sandy_chiseled_stone_bricks"
+      "createdeco:mossy_red_long_bricks"
      ]
     }
    ],
@@ -16143,11 +14217,11 @@
    },
    "outputs": [
     {
-     "block": "minecraft:chiseled_stone_bricks"
+     "block": "createdeco:red_long_bricks"
     }
    ],
    "notes": [
-    "Right-click: washes the sand off.",
+    "Right-click: washes the moss off.",
     "Uses one soap."
    ]
   },
@@ -16158,7 +14232,7 @@
    "inputs": [
     {
      "blocks": [
-      "immersive_weathering:sandy_stone_brick_wall"
+      "createdeco:mossy_dean_long_bricks_slab_vert"
      ]
     }
    ],
@@ -16167,11 +14241,11 @@
    },
    "outputs": [
     {
-     "block": "minecraft:stone_brick_wall"
+     "block": "createdeco:dean_long_bricks_slab_vert"
     }
    ],
    "notes": [
-    "Right-click: washes the sand off.",
+    "Right-click: washes the moss off.",
     "Uses one soap."
    ]
   },
@@ -16182,7 +14256,7 @@
    "inputs": [
     {
      "blocks": [
-      "immersive_weathering:sandy_cobblestone_slab"
+      "createdeco:mossy_worn_brick_tiles_wall"
      ]
     }
    ],
@@ -16191,11 +14265,11 @@
    },
    "outputs": [
     {
-     "block": "minecraft:cobblestone_slab"
+     "block": "createdeco:worn_brick_tiles_wall"
     }
    ],
    "notes": [
-    "Right-click: washes the sand off.",
+    "Right-click: washes the moss off.",
     "Uses one soap."
    ]
   },
@@ -16206,7 +14280,7 @@
    "inputs": [
     {
      "blocks": [
-      "immersive_weathering:sandy_stone_brick_slab"
+      "createdeco:mossy_dusk_short_bricks_slab"
      ]
     }
    ],
@@ -16215,11 +14289,11 @@
    },
    "outputs": [
     {
-     "block": "minecraft:stone_brick_slab"
+     "block": "createdeco:dusk_short_bricks_slab"
     }
    ],
    "notes": [
-    "Right-click: washes the sand off.",
+    "Right-click: washes the moss off.",
     "Uses one soap."
    ]
   },
@@ -16230,7 +14304,7 @@
    "inputs": [
     {
      "blocks": [
-      "immersive_weathering:sandy_cobblestone_vertical_slab"
+      "botania:mossy_livingrock_bricks_slab"
      ]
     }
    ],
@@ -16239,11 +14313,11 @@
    },
    "outputs": [
     {
-     "block": "quark:cobblestone_vertical_slab"
+     "block": "botania:livingrock_bricks_slab"
     }
    ],
    "notes": [
-    "Right-click: washes the sand off.",
+    "Right-click: washes the moss off.",
     "Uses one soap."
    ]
   },
@@ -16254,7 +14328,7 @@
    "inputs": [
     {
      "blocks": [
-      "immersive_weathering:sandy_cobblestone_wall"
+      "createdeco:mossy_red_long_bricks_slab"
      ]
     }
    ],
@@ -16263,11 +14337,11 @@
    },
    "outputs": [
     {
-     "block": "minecraft:cobblestone_wall"
+     "block": "createdeco:red_long_bricks_slab"
     }
    ],
    "notes": [
-    "Right-click: washes the sand off.",
+    "Right-click: washes the moss off.",
     "Uses one soap."
    ]
   },
@@ -16278,7 +14352,7 @@
    "inputs": [
     {
      "blocks": [
-      "immersive_weathering:sandy_stone_brick_vertical_slab"
+      "createdeco:mossy_worn_long_bricks_wall"
      ]
     }
    ],
@@ -16287,11 +14361,11 @@
    },
    "outputs": [
     {
-     "block": "quark:stone_brick_vertical_slab"
+     "block": "createdeco:worn_long_bricks_wall"
     }
    ],
    "notes": [
-    "Right-click: washes the sand off.",
+    "Right-click: washes the moss off.",
     "Uses one soap."
    ]
   },
@@ -16302,7 +14376,7 @@
    "inputs": [
     {
      "blocks": [
-      "immersive_weathering:sandy_stone"
+      "createdeco:mossy_red_brick_tiles_stairs"
      ]
     }
    ],
@@ -16311,11 +14385,11 @@
    },
    "outputs": [
     {
-     "block": "minecraft:stone"
+     "block": "createdeco:red_brick_tiles_stairs"
     }
    ],
    "notes": [
-    "Right-click: washes the sand off.",
+    "Right-click: washes the moss off.",
     "Uses one soap."
    ]
   },
@@ -16326,7 +14400,127 @@
    "inputs": [
     {
      "blocks": [
-      "immersive_weathering:sandy_stone_wall"
+      "securitycraft:reinforced_mossy_cobblestone_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "securitycraft:reinforced_cobblestone_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_worn_bricks_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:worn_bricks_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_worn_long_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:worn_long_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dean_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dean_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_pearl_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:pearl_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:mossy_stone_wall"
      ]
     }
    ],
@@ -16339,7 +14533,7 @@
     }
    ],
    "notes": [
-    "Right-click: washes the sand off.",
+    "Right-click: washes the moss off.",
     "Uses one soap."
    ]
   },
@@ -16350,7 +14544,7 @@
    "inputs": [
     {
      "blocks": [
-      "immersive_weathering:sandy_stone_stairs"
+      "createdeco:mossy_red_brick_tiles_slab"
      ]
     }
    ],
@@ -16359,11 +14553,11 @@
    },
    "outputs": [
     {
-     "block": "minecraft:stone_stairs"
+     "block": "createdeco:red_brick_tiles_slab"
     }
    ],
    "notes": [
-    "Right-click: washes the sand off.",
+    "Right-click: washes the moss off.",
     "Uses one soap."
    ]
   },
@@ -16374,7 +14568,7 @@
    "inputs": [
     {
      "blocks": [
-      "immersive_weathering:sandy_stone_brick_stairs"
+      "createdeco:mossy_red_short_bricks_slab"
      ]
     }
    ],
@@ -16383,11 +14577,11 @@
    },
    "outputs": [
     {
-     "block": "minecraft:stone_brick_stairs"
+     "block": "createdeco:red_short_bricks_slab"
     }
    ],
    "notes": [
-    "Right-click: washes the sand off.",
+    "Right-click: washes the moss off.",
     "Uses one soap."
    ]
   },
@@ -16398,7 +14592,7 @@
    "inputs": [
     {
      "blocks": [
-      "immersive_weathering:sandy_stone_bricks"
+      "createdeco:mossy_worn_short_bricks"
      ]
     }
    ],
@@ -16407,11 +14601,11 @@
    },
    "outputs": [
     {
-     "block": "minecraft:stone_bricks"
+     "block": "createdeco:worn_short_bricks"
     }
    ],
    "notes": [
-    "Right-click: washes the sand off.",
+    "Right-click: washes the moss off.",
     "Uses one soap."
    ]
   },
@@ -16422,7 +14616,175 @@
    "inputs": [
     {
      "blocks": [
-      "immersive_weathering:sandy_cobblestone_stairs"
+      "securitycraft:reinforced_mossy_stone_brick_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "securitycraft:reinforced_stone_brick_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_worn_short_bricks_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:worn_short_bricks_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_blue_short_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:blue_short_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dusk_brick_tiles_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dusk_brick_tiles_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_pearl_long_bricks_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:pearl_long_bricks_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_worn_long_bricks_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:worn_long_bricks_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dean_bricks_slab_vert"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dean_bricks_slab_vert"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "minecraft:mossy_cobblestone_stairs"
      ]
     }
    ],
@@ -16435,7 +14797,7 @@
     }
    ],
    "notes": [
-    "Right-click: washes the sand off.",
+    "Right-click: washes the moss off.",
     "Uses one soap."
    ]
   },
@@ -16446,7 +14808,7 @@
    "inputs": [
     {
      "blocks": [
-      "immersive_weathering:sandy_stone_slab"
+      "createdeco:mossy_scarlet_long_bricks_stairs"
      ]
     }
    ],
@@ -16455,11 +14817,11 @@
    },
    "outputs": [
     {
-     "block": "minecraft:stone_slab"
+     "block": "createdeco:scarlet_long_bricks_stairs"
     }
    ],
    "notes": [
-    "Right-click: washes the sand off.",
+    "Right-click: washes the moss off.",
     "Uses one soap."
    ]
   },
@@ -16470,7 +14832,7 @@
    "inputs": [
     {
      "blocks": [
-      "architects_palette:overgrown_algal_brick_stairs"
+      "createdeco:mossy_worn_brick_tiles_slab_vert"
      ]
     }
    ],
@@ -16479,11 +14841,1235 @@
    },
    "outputs": [
     {
-     "block": "architects_palette:algal_brick_stairs"
+     "block": "createdeco:worn_brick_tiles_slab_vert"
     }
    ],
    "notes": [
-    "Right-click: washes the growth off.",
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "botania:mossy_dreamwood_planks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "botania:dreamwood_planks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "minecraft:mossy_cobblestone_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:cobblestone_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_blue_long_bricks_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:blue_long_bricks_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_scarlet_short_bricks_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:scarlet_short_bricks_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "twigs:mossy_cobblestone_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "twigs:cobblestone_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dusk_bricks_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dusk_bricks_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_blue_long_bricks_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:blue_long_bricks_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_pearl_brick_tiles_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:pearl_brick_tiles_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dean_long_bricks_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dean_long_bricks_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dusk_brick_tiles_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dusk_brick_tiles_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_pearl_short_bricks_slab_vert"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:pearl_short_bricks_slab_vert"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "waystones:mossy_waystone"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "waystones:waystone"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_blue_brick_tiles_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:blue_brick_tiles_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "minecraft:infested_mossy_stone_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:infested_stone_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dean_short_bricks_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dean_short_bricks_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_scarlet_brick_tiles"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:scarlet_brick_tiles"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dusk_short_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dusk_short_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "botania:mossy_livingwood_planks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "botania:livingwood_planks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_scarlet_long_bricks_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:scarlet_long_bricks_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dusk_long_bricks_slab_vert"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dusk_long_bricks_slab_vert"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_pearl_long_bricks_slab_vert"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:pearl_long_bricks_slab_vert"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "botania:mossy_livingrock_bricks_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "botania:livingrock_bricks_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "minecraft:mossy_stone_brick_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:stone_brick_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dusk_long_bricks_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dusk_long_bricks_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "quark:mossy_cobblestone_bricks_vertical_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "quark:cobblestone_bricks_vertical_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dusk_short_bricks_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dusk_short_bricks_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_pearl_brick_tiles"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:pearl_brick_tiles"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_blue_brick_tiles"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:blue_brick_tiles"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_pearl_brick_tiles_slab_vert"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:pearl_brick_tiles_slab_vert"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "minecraft:mossy_stone_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:stone_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_pearl_short_bricks_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:pearl_short_bricks_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dusk_brick_tiles_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dusk_brick_tiles_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_pearl_long_bricks_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:pearl_long_bricks_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dusk_short_bricks_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dusk_short_bricks_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_blue_brick_tiles_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:blue_brick_tiles_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_pearl_short_bricks_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:pearl_short_bricks_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:mossy_brick_vertical_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "quark:brick_vertical_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dean_bricks_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dean_bricks_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_scarlet_long_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:scarlet_long_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_scarlet_short_bricks_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:scarlet_short_bricks_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dusk_short_bricks_slab_vert"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dusk_short_bricks_slab_vert"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_blue_brick_tiles_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:blue_brick_tiles_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_dean_brick_tiles"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:dean_brick_tiles"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "createdeco:mossy_blue_short_bricks_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "createdeco:blue_short_bricks_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the moss off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "sootychimneys:dirty_mud_brick_chimney"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "sootychimneys:mud_brick_chimney"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the soot off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "sootychimneys:dirty_iron_chimney"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "sootychimneys:iron_chimney"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the soot off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "sootychimneys:dirty_stone_brick_chimney"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "sootychimneys:stone_brick_chimney"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the soot off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "sootychimneys:dirty_copper_chimney"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "sootychimneys:copper_chimney"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the soot off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "sootychimneys:dirty_terracotta_chimney"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "sootychimneys:terracotta_chimney"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the soot off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "sootychimneys:dirty_brick_chimney"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "sootychimneys:brick_chimney"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the soot off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "sootychimneys:dirty_cobblestone_chimney"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "sootychimneys:cobblestone_chimney"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the soot off.",
     "Uses one soap."
    ]
   },
@@ -16504,30 +16090,6 @@
    "outputs": [
     {
      "block": "architects_palette:algal_bricks"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the growth off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "architects_palette:overgrown_algal_brick_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "architects_palette:algal_brick_slab"
     }
    ],
    "notes": [
@@ -16590,7 +16152,7 @@
    "inputs": [
     {
      "blocks": [
-      "dramaticdoors:tall_rusty_sheet_metal_door"
+      "architects_palette:overgrown_algal_brick_slab"
      ]
     }
    ],
@@ -16599,7 +16161,135 @@
    },
    "outputs": [
     {
-     "block": "dramaticdoors:tall_sheet_metal_door"
+     "block": "architects_palette:algal_brick_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the growth off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "architects_palette:overgrown_algal_brick_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "architects_palette:algal_brick_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the growth off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "floralench:oxeye_daisy_mossy_stone_brick",
+      "floralench:rose_bush_mossy_stone_brick",
+      "floralench:blue_orchid_mossy_stone_brick",
+      "floralench:azure_bluet_mossy_stone_brick",
+      "floralench:red_tulip_mossy_stone_brick",
+      "floralench:lily_of_the_valley_mossy_stone_brick",
+      "floralench:lilac_mossy_stone_brick",
+      "floralench:dandelion_mossy_stone_brick",
+      "floralench:pink_tulip_mossy_stone_brick",
+      "floralench:peony_mossy_stone_brick",
+      "floralench:wither_rose_mossy_stone_brick",
+      "floralench:sunflower_mossy_stone_brick",
+      "floralench:cornflower_mossy_stone_brick",
+      "floralench:orange_tulip_mossy_stone_brick",
+      "floralench:poppy_mossy_stone_brick",
+      "floralench:allium_mossy_stone_brick",
+      "floralench:white_tulip_mossy_stone_brick"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:mossy_stone_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the flowers off, the moss stays.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "floralench:blue_orchid_mossy_cobblestone",
+      "floralench:lilac_mossy_cobblestone",
+      "floralench:allium_mossy_cobblestone",
+      "floralench:pink_tulip_mossy_cobblestone",
+      "floralench:red_tulip_mossy_cobblestone",
+      "floralench:white_tulip_mossy_cobblestone",
+      "floralench:sunflower_mossy_cobblestone",
+      "floralench:oxeye_daisy_mossy_cobblestone",
+      "floralench:orange_tulip_mossy_cobblestone",
+      "floralench:peony_mossy_cobblestone",
+      "floralench:dandelion_mossy_cobblestone",
+      "floralench:lily_of_the_valley_mossy_cobblestone",
+      "floralench:rose_bush_mossy_cobblestone",
+      "floralench:poppy_mossy_cobblestone",
+      "floralench:cornflower_mossy_cobblestone",
+      "floralench:azure_bluet_mossy_cobblestone",
+      "floralench:wither_rose_mossy_cobblestone"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:mossy_cobblestone"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the flowers off, the moss stays.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:rusted_iron_bars"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:iron_bars"
     }
    ],
    "notes": [
@@ -16614,7 +16304,7 @@
    "inputs": [
     {
      "blocks": [
-      "dustrial_decor:rusty_sheet_metal_plating_stairs"
+      "dustrial_decor:rusty_sheet_metal_paneling"
      ]
     }
    ],
@@ -16623,7 +16313,56 @@
    },
    "outputs": [
     {
-     "block": "dustrial_decor:sheet_metal_plating_stairs"
+     "block": "dustrial_decor:sheet_metal_paneling"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "dramaticdoors:short_rusty_iron_door",
+      "dramaticdoors:short_rusted_iron_door"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "dramaticdoors:short_iron_door"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "dustrial_decor:rusty_sheet_metal_treading_vertical_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "dustrial_decor:sheet_metal_treading_vertical_slab"
     }
    ],
    "notes": [
@@ -16662,321 +16401,6 @@
    "inputs": [
     {
      "blocks": [
-      "immersive_weathering:rusted_plate_iron_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:plate_iron_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the rust off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "dustrial_decor:rusty_sheet_metal_trapdoor"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "dustrial_decor:sheet_metal_trapdoor"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the rust off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:rusted_cut_iron_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:cut_iron_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the rust off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "dustrial_decor:rusty_sheet_metal_plating_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "dustrial_decor:sheet_metal_plating_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the rust off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:rusted_plate_iron_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:plate_iron_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the rust off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "quark:rusty_iron_plate_stairs"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "quark:iron_plate_stairs"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the rust off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "dustrial_decor:rusty_iron_trapdoor",
-      "immersive_weathering:rusted_iron_trapdoor"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:iron_trapdoor"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the rust off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:rusted_plate_iron_vertical_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:plate_iron_vertical_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the rust off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "dramaticdoors:short_rusted_iron_door",
-      "dramaticdoors:short_rusty_iron_door"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "dramaticdoors:short_iron_door"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the rust off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "dustrial_decor:rusty_sheet_metal_plating_vertical_slab"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "dustrial_decor:sheet_metal_plating_vertical_slab"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the rust off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:rusted_iron_door",
-      "dustrial_decor:rusty_iron_door"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "minecraft:iron_door"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the rust off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "immersive_weathering:rusted_plate_iron"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "immersive_weathering:plate_iron"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the rust off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "dustrial_decor:rusty_sheet_metal_plating"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "dustrial_decor:sheet_metal_plating"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the rust off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
       "dramaticdoors:short_rusty_sheet_metal_door"
      ]
     }
@@ -16987,31 +16411,6 @@
    "outputs": [
     {
      "block": "dramaticdoors:short_sheet_metal_door"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the rust off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "dramaticdoors:tall_rusted_iron_door",
-      "dramaticdoors:tall_rusty_iron_door"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "dramaticdoors:tall_iron_door"
     }
    ],
    "notes": [
@@ -17050,6 +16449,128 @@
    "inputs": [
     {
      "blocks": [
+      "immersive_weathering:rusted_iron_trapdoor",
+      "dustrial_decor:rusty_iron_trapdoor"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:iron_trapdoor"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "dustrial_decor:rusty_sheet_metal_trapdoor"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "dustrial_decor:sheet_metal_trapdoor"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "dustrial_decor:rusty_iron_door",
+      "immersive_weathering:rusted_iron_door"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:iron_door"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "quark:rusty_iron_plate_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "quark:iron_plate_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:rusted_cut_iron_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:cut_iron_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
       "dustrial_decor:rusty_sheet_metal_door"
      ]
     }
@@ -17060,6 +16581,127 @@
    "outputs": [
     {
      "block": "dustrial_decor:sheet_metal_door"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "dustrial_decor:rusty_sheet_metal_plating_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "dustrial_decor:sheet_metal_plating_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "quark:rusty_iron_plate_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "quark:iron_plate_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "dramaticdoors:tall_rusty_iron_door",
+      "dramaticdoors:tall_rusted_iron_door"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "dramaticdoors:tall_iron_door"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:rusted_plate_iron"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:plate_iron"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "dustrial_decor:rusty_sheet_metal_walling"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "dustrial_decor:sheet_metal_walling"
     }
    ],
    "notes": [
@@ -17098,7 +16740,7 @@
    "inputs": [
     {
      "blocks": [
-      "dustrial_decor:rusty_sheet_metal_paneling"
+      "dustrial_decor:rusty_sheet_metal_treading_slab"
      ]
     }
    ],
@@ -17107,7 +16749,247 @@
    },
    "outputs": [
     {
-     "block": "dustrial_decor:sheet_metal_paneling"
+     "block": "dustrial_decor:sheet_metal_treading_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "quark:rusty_iron_plate_vertical_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "quark:iron_plate_vertical_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "dramaticdoors:tall_rusty_sheet_metal_door"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "dramaticdoors:tall_sheet_metal_door"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "quark:rusty_iron_plate"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "quark:iron_plate"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:rusted_plate_iron_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:plate_iron_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "dustrial_decor:rusty_iron_block"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:iron_block"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:rusted_plate_iron_stairs"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:plate_iron_stairs"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:rusted_cut_iron_vertical_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:cut_iron_vertical_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:rusted_plate_iron_vertical_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:plate_iron_vertical_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "dustrial_decor:rusty_sheet_metal_plating"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "dustrial_decor:sheet_metal_plating"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the rust off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "dustrial_decor:rusty_sheet_metal_plating_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "dustrial_decor:sheet_metal_plating_slab"
     }
    ],
    "notes": [
@@ -17170,7 +17052,7 @@
    "inputs": [
     {
      "blocks": [
-      "dustrial_decor:rusty_sheet_metal_treading_slab"
+      "dustrial_decor:rusty_sheet_metal_plating_vertical_slab"
      ]
     }
    ],
@@ -17179,7 +17061,7 @@
    },
    "outputs": [
     {
-     "block": "dustrial_decor:sheet_metal_treading_slab"
+     "block": "dustrial_decor:sheet_metal_plating_vertical_slab"
     }
    ],
    "notes": [
@@ -17194,7 +17076,7 @@
    "inputs": [
     {
      "blocks": [
-      "immersive_weathering:rusted_iron_bars"
+      "immersive_weathering:sandy_stone_vertical_slab"
      ]
     }
    ],
@@ -17203,11 +17085,11 @@
    },
    "outputs": [
     {
-     "block": "minecraft:iron_bars"
+     "block": "quark:stone_vertical_slab"
     }
    ],
    "notes": [
-    "Right-click: washes the rust off.",
+    "Right-click: washes the sand off.",
     "Uses one soap."
    ]
   },
@@ -17218,7 +17100,7 @@
    "inputs": [
     {
      "blocks": [
-      "quark:rusty_iron_plate_vertical_slab"
+      "immersive_weathering:sandy_cobblestone_stairs"
      ]
     }
    ],
@@ -17227,11 +17109,11 @@
    },
    "outputs": [
     {
-     "block": "quark:iron_plate_vertical_slab"
+     "block": "minecraft:cobblestone_stairs"
     }
    ],
    "notes": [
-    "Right-click: washes the rust off.",
+    "Right-click: washes the sand off.",
     "Uses one soap."
    ]
   },
@@ -17242,7 +17124,7 @@
    "inputs": [
     {
      "blocks": [
-      "quark:rusty_iron_plate_slab"
+      "immersive_weathering:sandy_stone_slab"
      ]
     }
    ],
@@ -17251,11 +17133,11 @@
    },
    "outputs": [
     {
-     "block": "quark:iron_plate_slab"
+     "block": "minecraft:stone_slab"
     }
    ],
    "notes": [
-    "Right-click: washes the rust off.",
+    "Right-click: washes the sand off.",
     "Uses one soap."
    ]
   },
@@ -17266,7 +17148,7 @@
    "inputs": [
     {
      "blocks": [
-      "quark:rusty_iron_plate"
+      "immersive_weathering:sandy_stone_brick_stairs"
      ]
     }
    ],
@@ -17275,11 +17157,11 @@
    },
    "outputs": [
     {
-     "block": "quark:iron_plate"
+     "block": "minecraft:stone_brick_stairs"
     }
    ],
    "notes": [
-    "Right-click: washes the rust off.",
+    "Right-click: washes the sand off.",
     "Uses one soap."
    ]
   },
@@ -17290,7 +17172,7 @@
    "inputs": [
     {
      "blocks": [
-      "dustrial_decor:rusty_sheet_metal_treading_vertical_slab"
+      "immersive_weathering:sandy_stone_brick_slab"
      ]
     }
    ],
@@ -17299,11 +17181,11 @@
    },
    "outputs": [
     {
-     "block": "dustrial_decor:sheet_metal_treading_vertical_slab"
+     "block": "minecraft:stone_brick_slab"
     }
    ],
    "notes": [
-    "Right-click: washes the rust off.",
+    "Right-click: washes the sand off.",
     "Uses one soap."
    ]
   },
@@ -17314,7 +17196,7 @@
    "inputs": [
     {
      "blocks": [
-      "immersive_weathering:rusted_cut_iron_vertical_slab"
+      "immersive_weathering:sandy_cobblestone"
      ]
     }
    ],
@@ -17323,11 +17205,11 @@
    },
    "outputs": [
     {
-     "block": "immersive_weathering:cut_iron_vertical_slab"
+     "block": "minecraft:cobblestone"
     }
    ],
    "notes": [
-    "Right-click: washes the rust off.",
+    "Right-click: washes the sand off.",
     "Uses one soap."
    ]
   },
@@ -17338,7 +17220,7 @@
    "inputs": [
     {
      "blocks": [
-      "dustrial_decor:rusty_iron_block"
+      "immersive_weathering:sandy_stone_stairs"
      ]
     }
    ],
@@ -17347,11 +17229,11 @@
    },
    "outputs": [
     {
-     "block": "minecraft:iron_block"
+     "block": "minecraft:stone_stairs"
     }
    ],
    "notes": [
-    "Right-click: washes the rust off.",
+    "Right-click: washes the sand off.",
     "Uses one soap."
    ]
   },
@@ -17362,7 +17244,7 @@
    "inputs": [
     {
      "blocks": [
-      "dustrial_decor:rusty_sheet_metal_walling"
+      "immersive_weathering:sandy_cobblestone_vertical_slab"
      ]
     }
    ],
@@ -17371,11 +17253,203 @@
    },
    "outputs": [
     {
-     "block": "dustrial_decor:sheet_metal_walling"
+     "block": "quark:cobblestone_vertical_slab"
     }
    ],
    "notes": [
-    "Right-click: washes the rust off.",
+    "Right-click: washes the sand off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:sandy_stone_brick_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:stone_brick_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the sand off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:sandy_stone_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "immersive_weathering:stone_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the sand off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:sandy_chiseled_stone_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:chiseled_stone_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the sand off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:sandy_cobblestone_wall"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:cobblestone_wall"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the sand off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:sandy_cobblestone_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:cobblestone_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the sand off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:sandy_stone"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:stone"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the sand off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:sandy_stone_brick_vertical_slab"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "quark:stone_brick_vertical_slab"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the sand off.",
+    "Uses one soap."
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:sandy_stone_bricks"
+     ]
+    }
+   ],
+   "action": {
+    "item": "supplementaries:soap"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:stone_bricks"
+    }
+   ],
+   "notes": [
+    "Right-click: washes the sand off.",
     "Uses one soap."
    ]
   },
@@ -17458,7 +17532,7 @@
    "inputs": [
     {
      "blocks": [
-      "sootychimneys:dirty_copper_chimney"
+      "supplementaries:ashen_basalt"
      ]
     }
    ],
@@ -17467,155 +17541,11 @@
    },
    "outputs": [
     {
-     "block": "sootychimneys:copper_chimney"
+     "block": "minecraft:basalt"
     }
    ],
    "notes": [
-    "Right-click: washes the soot off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "sootychimneys:dirty_terracotta_chimney"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "sootychimneys:terracotta_chimney"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the soot off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "sootychimneys:dirty_cobblestone_chimney"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "sootychimneys:cobblestone_chimney"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the soot off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "sootychimneys:dirty_brick_chimney"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "sootychimneys:brick_chimney"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the soot off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "sootychimneys:dirty_stone_brick_chimney"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "sootychimneys:stone_brick_chimney"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the soot off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "sootychimneys:dirty_iron_chimney"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "sootychimneys:iron_chimney"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the soot off.",
-    "Uses one soap."
-   ]
-  },
-  {
-   "requires": [
-    "supplementaries"
-   ],
-   "inputs": [
-    {
-     "blocks": [
-      "sootychimneys:dirty_mud_brick_chimney"
-     ]
-    }
-   ],
-   "action": {
-    "item": "supplementaries:soap"
-   },
-   "outputs": [
-    {
-     "block": "sootychimneys:mud_brick_chimney"
-    }
-   ],
-   "notes": [
-    "Right-click: washes the soot off.",
+    "Right-click: washes the ash off.",
     "Uses one soap."
    ]
   },

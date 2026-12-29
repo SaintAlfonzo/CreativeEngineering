@@ -4465,6 +4465,147 @@
     }
    ]
   },
+  "canned_caviar": {
+   "section": "raw_fish",
+   "existing": false,
+   "name": "Canned Caviar",
+   "servings": 4,
+   "hunger": 4,
+   "modifier": 0.25,
+   "meat": false,
+   "fast": false,
+   "always": false,
+   "glow": false,
+   "effects": [],
+   "sources": [
+    "caviar"
+   ],
+   "recipes": [
+    {
+     "suffix": "",
+     "inputs": [
+      {
+       "any": [
+        "caviar"
+       ],
+       "n": 2
+      }
+     ]
+    },
+    {
+     "suffix": "_broth",
+     "inputs": [
+      {
+       "any": [
+        "caviar"
+       ],
+       "n": 2
+      },
+      {
+       "any": [
+        "salt",
+        "bone_broth"
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "suffix": "_vinegar",
+     "inputs": [
+      {
+       "any": [
+        "caviar"
+       ],
+       "n": 2
+      },
+      {
+       "any": [
+        "vinegar"
+       ],
+       "n": 1
+      }
+     ]
+    }
+   ],
+   "texture": null
+  },
+  "canned_shrimp": {
+   "section": "raw_fish",
+   "existing": false,
+   "name": "Canned Shrimp",
+   "servings": 4,
+   "hunger": 4,
+   "modifier": 0.25,
+   "meat": false,
+   "fast": false,
+   "always": false,
+   "glow": false,
+   "effects": [
+    {
+     "effect": "minecraft:nausea",
+     "ticks": 300,
+     "amp": 0,
+     "chance": 0.9
+    }
+   ],
+   "sources": [
+    "shrimp",
+    "shrimp_slices"
+   ],
+   "recipes": [
+    {
+     "suffix": "",
+     "inputs": [
+      {
+       "any": [
+        "shrimp",
+        "shrimp_slices"
+       ],
+       "n": 4
+      }
+     ]
+    },
+    {
+     "suffix": "_broth",
+     "inputs": [
+      {
+       "any": [
+        "shrimp",
+        "shrimp_slices"
+       ],
+       "n": 3
+      },
+      {
+       "any": [
+        "salt",
+        "bone_broth"
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "suffix": "_vinegar",
+     "inputs": [
+      {
+       "any": [
+        "shrimp",
+        "shrimp_slices"
+       ],
+       "n": 3
+      },
+      {
+       "any": [
+        "vinegar"
+       ],
+       "n": 1
+      }
+     ]
+    }
+   ],
+   "texture": null
+  },
   "canned_pufferfishs": {
    "section": "hazard",
    "existing": true,

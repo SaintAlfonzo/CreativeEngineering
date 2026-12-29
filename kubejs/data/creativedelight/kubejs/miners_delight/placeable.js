@@ -9,22 +9,18 @@ if (global.CD) global.CD.genPut('placeable', 'miners_delight', {
   "cave_soup",
   "fake_meatloaf",
   "glazed_arachnid_limbs",
-  "glow_ink_pasta",
   "pasta_with_veggieballs",
   "plate_of_fake_meatloaf",
   "plate_of_glazed_arachnid_limbs",
   "stuffed_squid",
-  "takoyaki",
   "vegan_steak_and_potatoes"
  ],
  "placeable/sneak": [
   "bowl_of_stuffed_squid",
   "cave_soup",
-  "glow_ink_pasta",
   "pasta_with_veggieballs",
   "plate_of_fake_meatloaf",
   "plate_of_glazed_arachnid_limbs",
-  "takoyaki",
   "vegan_steak_and_potatoes"
  ],
  "placeable_on_plate": [

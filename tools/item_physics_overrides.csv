@@ -656,4 +656,6 @@ creativeframes:tooth_trapdoor,wood,framed block: wood like FramedBlocks; newer t
 creativeframes:weathered_copper_button,wood,framed block: wood like FramedBlocks; newer than the dump
 creativeframes:weathered_iron_door,wood,framed block: wood like FramedBlocks; newer than the dump
 creativeframes:weathered_iron_trapdoor,wood,framed block: wood like FramedBlocks; newer than the dump
+creativedelight:potato_dough_block,food,a dough block: like the other dough blocks (the name rule made it a vegetable)
+creativedelight:nether_sourdough_block,food,a dough block: like the other dough blocks (the name rule made it stone)
 delightful:nut_dough,food,a dough: floats and burns like the others (the name rule made it a nut)
