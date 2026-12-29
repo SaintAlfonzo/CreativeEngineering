@@ -14,7 +14,8 @@ ServerEvents.recipes(e => {
 		if (stew) stew.modifyResult((grid, result) => {
 			var bucket = grid.find(Ingredient.of(i.suspicious_stew_bucket))
 			var out = result.copy()
-			if (bucket != null && bucket.hasTag()) out.setTag(bucket.getTag().copy())
+			var tag = bucket == null ? null : bucket.getNbt()   // KubeJS's names: getTag and hasTag() are not visible to scripts
+			if (tag) out.setNbt(tag.copy())
 			return out
 		})
 	})

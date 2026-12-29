@@ -28,7 +28,8 @@ pace 0.4
 > forceload add 294000 31008 294063 31023
 sleep 3
 > pbot spawn dyca 294030.5 -60 31016.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to dyca 30
+waitlog (\[starter-kit\] .* kit given to dyca|dyca joined the game) 30
+sleep 3
 sleep 1
 > clear dyca
 > effect clear dyca
@@ -230,7 +231,8 @@ pace 0.4
 > forceload add 294064 31008 294095 31023
 sleep 3
 > pbot spawn dycb 294080.5 -60 31016.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to dycb 30
+waitlog (\[starter-kit\] .* kit given to dycb|dycb joined the game) 30
+sleep 3
 sleep 1
 > clear dycb
 > effect clear dycb
@@ -311,7 +313,8 @@ pace 0.4
 > forceload add 294096 31008 294111 31023
 sleep 3
 > pbot spawn dycc 294104.5 -60 31016.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to dycc 30
+waitlog (\[starter-kit\] .* kit given to dycc|dycc joined the game) 30
+sleep 3
 sleep 1
 > clear dycc
 > effect clear dycc
@@ -372,13 +375,15 @@ pace 0.4
 > forceload add 294112 31008 294143 31023
 sleep 3
 > pbot spawn dycd 294128.5 -60 31010.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to dycd 30
+waitlog (\[starter-kit\] .* kit given to dycd|dycd joined the game) 30
+sleep 3
 sleep 1
 > clear dycd
 > effect clear dycd
 > pbot pickup dycd off
 > pbot spawn dyce 294132.5 -60 31010.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to dyce 30
+waitlog (\[starter-kit\] .* kit given to dyce|dyce joined the game) 30
+sleep 3
 sleep 1
 > clear dyce
 > effect clear dyce
@@ -469,7 +474,8 @@ pace 0.4
 > forceload add 294144 31008 294175 31023
 sleep 3
 > pbot spawn dycf 294160.5 -60 31016.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to dycf 30
+waitlog (\[starter-kit\] .* kit given to dycf|dycf joined the game) 30
+sleep 3
 sleep 1
 > clear dycf
 > effect clear dycf
@@ -544,13 +550,15 @@ pace 0.4
 > forceload add 294176 31008 294207 31023
 sleep 3
 > pbot spawn dyra 294190.5 -60 31016.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to dyra 30
+waitlog (\[starter-kit\] .* kit given to dyra|dyra joined the game) 30
+sleep 3
 sleep 1
 > clear dyra
 > effect clear dyra
 > pbot pickup dyra off
 > pbot spawn dyrb 294187.5 -60 31016.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to dyrb 30
+waitlog (\[starter-kit\] .* kit given to dyrb|dyrb joined the game) 30
+sleep 3
 sleep 1
 > clear dyrb
 > effect clear dyrb
@@ -617,13 +625,15 @@ pace 0.4
 > forceload add 294208 31008 294223 31023
 sleep 3
 > pbot spawn dyrc 294213.5 -60 31017.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to dyrc 30
+waitlog (\[starter-kit\] .* kit given to dyrc|dyrc joined the game) 30
+sleep 3
 sleep 1
 > clear dyrc
 > effect clear dyrc
 > pbot pickup dyrc off
 > pbot spawn dyrd 294216.5 -60 31017.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to dyrd 30
+waitlog (\[starter-kit\] .* kit given to dyrd|dyrd joined the game) 30
+sleep 3
 sleep 1
 > clear dyrd
 > effect clear dyrd
@@ -670,7 +680,8 @@ pace 0.4
 > forceload add 294224 31008 294239 31023
 sleep 3
 > pbot spawn dyfa 294228.5 -60 31016.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to dyfa 30
+waitlog (\[starter-kit\] .* kit given to dyfa|dyfa joined the game) 30
+sleep 3
 sleep 1
 > clear dyfa
 > effect clear dyfa
@@ -712,7 +723,8 @@ pace 0.4
 > forceload add 294240 31008 294255 31023
 sleep 3
 > pbot spawn dyfb 294244.5 -60 31016.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to dyfb 30
+waitlog (\[starter-kit\] .* kit given to dyfb|dyfb joined the game) 30
+sleep 3
 sleep 1
 > clear dyfb
 > effect clear dyfb
@@ -758,7 +770,8 @@ pace 0.4
 > forceload add 294256 31008 294271 31023
 sleep 3
 > pbot spawn dyfc 294264.5 -60 31016.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to dyfc 30
+waitlog (\[starter-kit\] .* kit given to dyfc|dyfc joined the game) 30
+sleep 3
 sleep 1
 > clear dyfc
 > effect clear dyfc
@@ -805,7 +818,8 @@ pace 0.4
 > forceload add 294288 31008 294335 31023
 sleep 3
 > pbot spawn dyfd 294310.5 -60 31016.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to dyfd 30
+waitlog (\[starter-kit\] .* kit given to dyfd|dyfd joined the game) 30
+sleep 3
 sleep 1
 > clear dyfd
 > effect clear dyfd
@@ -837,13 +851,14 @@ sleep 1
 > setblock 294314 -60 31011 domesticationinnovation:pet_bed_red
 > zdy click dyfd minecraft:blue_dye 294314 -60 31011 domesticationinnovation:pet_bed_blue petbed_dye
 > zdy click dyfd supplementaries:soap 294314 -60 31011 domesticationinnovation:pet_bed_white petbed_soap
-> setblock 294320 -60 31011 davebuildingmod:white_gilded_boiler
 > setblock 294323 -60 31011 dustrial_decor:blue_neon_light
-# Dave's Building spells the red and black one "guilded"
+# Dave's Building spells the red and black one "guilded"; a placed boiler turns into its steel one by itself within 3 s, so each click follows its setblock at once
+> setblock 294320 -60 31011 davebuildingmod:white_gilded_boiler
 > zdy click dyfd minecraft:red_dye 294320 -60 31011 davebuildingmod:red_guilded_boiler boiler_red
 > zdy click dyfd supplementaries:soap 294320 -60 31011 davebuildingmod:white_gilded_boiler boiler_red_soap
-> zdy click dyfd minecraft:black_dye 294320 -60 31011 davebuildingmod:black_guilded_boiler boiler_black
-> zdy click dyfd supplementaries:soap 294320 -60 31011 davebuildingmod:white_gilded_boiler boiler_black_soap
+> setblock 294317 -60 31011 davebuildingmod:white_gilded_boiler
+> zdy click dyfd minecraft:black_dye 294317 -60 31011 davebuildingmod:black_guilded_boiler boiler_black
+> zdy click dyfd supplementaries:soap 294317 -60 31011 davebuildingmod:white_gilded_boiler boiler_black_soap
 > zdy click dyfd minecraft:lime_dye 294323 -60 31011 = neon_no_lime
 > zdy place dyfd creativecompat:large_pet_bed_red 294328 -60 31011
 > zdy click dyfd minecraft:blue_dye 294328 -60 31011 creativecompat:large_pet_bed_blue large_dye
@@ -901,13 +916,15 @@ pace 0.4
 > forceload add 294336 31008 294351 31023
 sleep 3
 > pbot spawn dypa 294340.5 -60 31010.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to dypa 30
+waitlog (\[starter-kit\] .* kit given to dypa|dypa joined the game) 30
+sleep 3
 sleep 1
 > clear dypa
 > effect clear dypa
 > pbot pickup dypa off
 > pbot spawn dypb 294342.5 -60 31010.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to dypb 30
+waitlog (\[starter-kit\] .* kit given to dypb|dypb joined the game) 30
+sleep 3
 sleep 1
 > clear dypb
 > effect clear dypb
@@ -971,7 +988,8 @@ pace 0.4
 > forceload add 294352 31008 294383 31023
 sleep 3
 > pbot spawn dysa 294366.5 -60 31016.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to dysa 30
+waitlog (\[starter-kit\] .* kit given to dysa|dysa joined the game) 30
+sleep 3
 sleep 1
 > clear dysa
 > effect clear dysa

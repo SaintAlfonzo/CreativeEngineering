@@ -201,7 +201,7 @@ reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block ty
 @group A
 @family server/entities/mobs
 @feature blockrunner
-@commands 11 dark stone corridors, each closed by 4 blocks of one web or wire or open, an iron golem as target behind it (a villager for the zombies: under this ceiling they do not see a golem's eyes); 30 s (some take 9 s to see the golem); `gameplay_check.py spiders`
+@commands 11 dark stone corridors, each closed by 4 blocks of one web or wire or open, an iron golem as target behind it (a villager for the zombies: under this ceiling they do not see a golem's eyes); 120 s (some take 9 s to see the golem, some climb the side wall and hang under the ceiling for up to 30 s, as in the open corridor); `gameplay_check.py spiders`
 @pass all nine spiders get through; through webs, barbed and razor wire in at most 1.5 times the open corridor plus 10 ticks; the zombie passes the open corridor, not the razor wire
 @fails WebPaths, SnowPathMixin; the tag passthrough_exempt/cobweb (Plantain Spider). Nobody passes the open corridor: no target (rig). Only razor wire slow: IeRazorWireMixin (a jar older than step 6 part 3b), see EF-62
 @from mobs/tweaks #26, B19
@@ -213,7 +213,7 @@ pace 0.2
 sleep 2
 > fill 290513 -61 31008 290529 -56 31053 minecraft:stone
 > pbot spawn pt31 290521.5 -55 31029.5 minecraft:overworld creative
-waitlog \[starter-kit\] .* kit given to pt31 30
+sleep 8
 > clear pt31
 > effect clear pt31
 > pbot pickup pt31 off
@@ -271,19 +271,19 @@ waitlog \[starter-kit\] .* kit given to pt31 30
 > summon minecraft:villager 290526.5 -60 31050.5 {Tags:["pt31t"],NoAI:1b,PersistenceRequired:1b}
 > summon minecraft:zombie 290515.5 -60 31050.5 {Tags:["pt31zrazor","pt31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
 sleep 1
-> zpth watch pt31sopen 600 2
-> zpth watch pt31sweb 600 2
-> zpth watch pt31srein 600 2
-> zpth watch pt31sbarb 600 2
-> zpth watch pt31srazor 600 2
-> zpth watch pt31cweb 600 2
-> zpth watch pt31crazor 600 2
-> zpth watch pt31pweb 600 2
-> zpth watch pt31prazor 600 2
-> zpth watch pt31zopen 600 2
-> zpth watch pt31zrazor 600 2
+> zpth watch pt31sopen 2400 2
+> zpth watch pt31sweb 2400 2
+> zpth watch pt31srein 2400 2
+> zpth watch pt31sbarb 2400 2
+> zpth watch pt31srazor 2400 2
+> zpth watch pt31cweb 2400 2
+> zpth watch pt31crazor 2400 2
+> zpth watch pt31pweb 2400 2
+> zpth watch pt31prazor 2400 2
+> zpth watch pt31zopen 2400 2
+> zpth watch pt31zrazor 2400 2
 > execute as @e[tag=pt31m] run data merge entity @s {NoAI:0b}
-waitlog \[zpth\] watch done pt31zrazor 60
+waitlog \[zpth\] watch done pt31zrazor 180
 shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/gameplay_check.py" spiders 290514
 > kill @e[tag=pt31m]
 > kill @e[tag=pt31t]

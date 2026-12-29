@@ -134,7 +134,7 @@ expect verb=be be=lightmanscurrency:item_trader nbt=.*TraderID:\d+L
 > lcadmin traderdata search Wood trader
 look the search lists the seven Wood traders 0 to 6
 > cdevtest be 290002 -60 30034
-expect verb=be be=supplementaries:hanging_sign nbt=.*Wood smoked
+expect verb=be be=supplementaries:hanging_sign_oak nbt=.*Wood smoked
 > cdevtest be 290011 -60 30034
 expect verb=be be=supplementaries:sign_post nbt=.*(To river.*minecraft:oak|minecraft:oak.*To river)
 > cdevtest state 290011 -59 30038
@@ -219,7 +219,6 @@ waitlog Saved the game 180
 shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" snapshot @ "$INST/perf/runs/wood140/after2.json"
 shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" compare "$INST/perf/runs/wood140/before.json" "$INST/perf/runs/wood140/after2.json" --console
 sleep 3
-count \[qshell\] compare ok=\d+ bad=0 == 1
 shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" compare "$INST/perf/runs/wood140/after1.json" "$INST/perf/runs/wood140/after2.json" --console
 sleep 3
 count \[qshell\] compare ok=\d+ bad=0 == 2

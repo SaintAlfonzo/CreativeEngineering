@@ -3,6 +3,7 @@
 # of d_wood_after.qb AFTER that file's rows; needs f_old_before.qb run on boot D1. No prep of its own (README_step4.md, "Old
 # world"). Area x 291000 to 291031, z 30000 to 30031. SWP-23 first: SWP-24 and SWP-26 break the blocks. SWP-28 last: its four days melt
 # the ice of SWP-30 (r1228b).
+# On a fresh D2 world run SWP-30 before d_wood_after.qb: PF-133 restarts the server (its boot log goes) and the ice melts meanwhile.
 # No row has run.
 
 @@section 1

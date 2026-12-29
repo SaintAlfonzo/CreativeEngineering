@@ -26,7 +26,8 @@ pace 0.3
 > forceload add 288576 31000 288639 31063
 sleep 3
 > pbot spawn kt40 288578.5 -60 31002.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to kt40 30
+waitlog (\[starter-kit\] .* kit given to kt40|kt40 joined the game) 30
+sleep 3
 > cdevtest makes farmersdelight:ancient_cutting_board
 expect verb=makes id=\S+ result=farmersdelight:ancient_cutting_board\*\d+ serializer=minecraft:crafting_shaped
 > cdevtest makes barbequesdelight:ancient_basin
@@ -260,7 +261,8 @@ pace 0.3
 > forceload add 288576 31000 288639 31063
 sleep 3
 > pbot spawn fo92 288578.5 -60 31002.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to fo92 30
+waitlog (\[starter-kit\] .* kit given to fo92|fo92 joined the game) 30
+sleep 3
 > zc3 craft fo92 creativedelight:potato_dough|creativedelight:potato_dough|creativedelight:potato_dough|creativedelight:potato_dough|creativedelight:potato_dough|creativedelight:potato_dough|creativedelight:potato_dough|creativedelight:potato_dough|creativedelight:potato_dough
 expect \[c3\] craft: recipe \S+ -> 1 creativedelight:potato_dough_block\b
 > zc3 craft fo92 creativedelight:potato_dough_block|-|-|-|-|-|-|-|-
@@ -298,7 +300,8 @@ pace 0.3
 > forceload add 288576 31000 288639 31063
 sleep 3
 > pbot spawn fo93 288590.5 -60 31024.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to fo93 30
+waitlog (\[starter-kit\] .* kit given to fo93|fo93 joined the game) 30
+sleep 3
 > clear fo93
 > effect clear fo93
 > pbot pickup fo93 off
@@ -321,7 +324,7 @@ expect verb=pbot\.interact bot=fo93 target=minecraft:mooshroom .*held_after=crea
 > data get entity fo93 SelectedItem
 > pbot hold fo93 minecraft:bucket 1
 > pbot interact fo93 @e[tag=fo93b,limit=1]
-expect verb=pbot\.interact bot=fo93 target=moremooblooms:moobloom .*held_after=creativedelight:suspicious_stew_bucket\*1
+expect verb=pbot\.interact bot=fo93 target=moremooblooms:moobloom .*held_after="?creativedelight:suspicious_stew_bucket\*1
 > data get entity fo93 SelectedItem
 expect has the following entity data: (?=.*suspicious_stew_bucket)(?=.*Effects)
 > pbot hold fo93 supplementaries:jar 1
@@ -329,7 +332,7 @@ expect has the following entity data: (?=.*suspicious_stew_bucket)(?=.*Effects)
 > data get entity fo93 SelectedItem
 > pbot hold fo93 minecraft:glass_bottle 1
 > pbot interact fo93 @e[tag=fo93b,limit=1]
-expect verb=pbot\.interact bot=fo93 target=moremooblooms:moobloom .*held_after=creativedelight:suspicious_stew_bottle\*1
+expect verb=pbot\.interact bot=fo93 target=moremooblooms:moobloom .*held_after="?creativedelight:suspicious_stew_bottle\*1
 > pbot hunger fo93 6
 > effect clear fo93
 > pbot eat fo93
@@ -368,7 +371,8 @@ pace 0.3
 > forceload add 288576 31000 288639 31063
 sleep 3
 > pbot spawn fo94 288578.5 -60 31002.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to fo94 30
+waitlog (\[starter-kit\] .* kit given to fo94|fo94 joined the game) 30
+sleep 3
 > zc3 craft fo94 minecraft:cooked_cod|creativedelight:onion_powder|-|-|-|-|-|-|-
 expect \[c3\] craft: recipe \S+ -> 1 minecraft:cooked_cod\b.*:onion"
 > zc3 craft fo94 minecraft:cooked_cod|creativedelight:garlic_powder|-|-|-|-|-|-|-
@@ -402,7 +406,8 @@ pace 0.3
 > forceload add 288576 31000 288639 31063
 sleep 3
 > pbot spawn gld19 288578.5 -60 31002.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to gld19 30
+waitlog (\[starter-kit\] .* kit given to gld19|gld19 joined the game) 30
+sleep 3
 > cdevtest makes goldenfood:golden_cake_slice
 > cdevtest makes goldenfood:enchanted_golden_cake_slice
 expect verb=makes id=\S+ result=goldenfood:golden_cake_slice\*7 serializer=farmersdelight:cutting
@@ -485,7 +490,8 @@ pace 0.4
 > forceload add 288560 31000 288703 31063
 sleep 3
 > pbot spawn p26 288612.5 -60 31052.5 minecraft:overworld survival
-waitlog \[starter-kit\] .* kit given to p26 30
+waitlog (\[starter-kit\] .* kit given to p26|p26 joined the game) 30
+sleep 3
 > clear p26
 > effect clear p26
 > pbot pickup p26 off
@@ -548,7 +554,7 @@ sleep 3
 > setblock 288592 -60 31059 minecraft:stone
 > setblock 288592 -60 31060 creativedelight:acacia_tool_rack[facing=south]
 > setblock 288594 -60 31060 creativedelight:acacia_fruit_basket[facing=south]
-> data merge block 288582 -60 31060 {Items:[{Slot:0b,id:"minecraft:apple",Count:5b}]}
+> data merge block 288582 -60 31060 {ItemHandler:{Size:27,Items:[{Slot:0,id:"minecraft:apple",Count:5b}]}}
 > cdevtest inv 288582 -60 31060
 > setblock 288600 -60 31060 minecraft:chest{Items:[{Slot:0b,id:"creativedelight:birch_spice_rack",Count:2b},{Slot:1b,id:"creativedelight:birch_tool_rack",Count:3b},{Slot:2b,id:"creativedelight:birch_fruit_basket",Count:4b},{Slot:3b,id:"creativedelight:jungle_spice_rack",Count:5b},{Slot:4b,id:"creativedelight:jungle_tool_rack",Count:6b},{Slot:5b,id:"creativedelight:jungle_fruit_basket",Count:7b},{Slot:6b,id:"creativedelight:acacia_spice_rack",Count:8b},{Slot:7b,id:"creativedelight:acacia_tool_rack",Count:9b},{Slot:8b,id:"creativedelight:acacia_fruit_basket",Count:10b}]}
 > save-all flush
@@ -586,5 +592,5 @@ expect verb=inv slot=6 item=creativedelight:treated_wood_spice_rack\*8\b
 expect verb=inv slot=7 item=creativedelight:treated_wood_tool_rack\*9\b
 expect verb=inv slot=8 item=creativedelight:treated_wood_fruit_basket\*10\b
 > data get block 288582 -60 31060
-expect following block data: .*minecraft:apple
+expect following block data: .*(minecraft:apple.*Count: 5b|Count: 5b.*minecraft:apple)
 reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zcp|zdy|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

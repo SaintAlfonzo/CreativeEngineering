@@ -132,6 +132,25 @@ RC-196 passed with the fixed scripts and needs no rerun.
 `perf/runs/wood140/before_world/`, and its contents list `perf/runs/wood140/before.json`. The prep line of `d_wood_after.qb` copies the
 world into each new D2 server.
 
+### Resumed 2026-12-28 21:00: reruns on the jars of steps 7b to 7f
+
+Boots: D1b (old jars, `d1b_res`), D2 (`d2b_res`), E2 (J1's section 1 with C1's and J1's corrected rows, `e2_res`), E1 (F1, H1, L1 and the
+step 7 rows, `e1_res`). Verdicts: section 3, "Resumed run".
+
+- D2: the licks of D1b were put into the wood world with `tools/scratch_query/merge_chunks.py`; the region file holds the keg and cheese chunks
+  too, so it must not be copied whole.
+- BF-FIX PF-131, PF-133: Supplementaries has one block entity type per hanging sign wood; two comparisons in one row are counted together.
+- BF-FIX SWP-30: run it first on a fresh D2 world. PF-133 restarts the server (its boot log goes), and the ice melts.
+- BF-FIX SQ-PTH-31: a spider may climb the side wall and hang under the corridor's ceiling before it reaches the block, also in the open
+  corridor. The watch is 120 s now. Each kind of spider crossed each block at full pace on these jars, over four runs.
+- BF-FIX DY-26: Dave's Building turns each placed old boiler into its steel one within 3 s, dyed or not. Dye is right on both; the row clicks at once.
+- BF-FIX SWP-36: a fruit basket keeps its content under `ItemHandler`.
+- BF-FIX: a returning bot gets no starter kit; the rows of `n_step7bcd.qb` and `l_dyeing_server.qb` accept the join line.
+- FIXED FO-93: Suspicious Stew by the bucket did not craft into bowls (`stews.js` called item methods KubeJS renames); script only, no jar.
+- The Discord removal (`releases #8`, another session) reached the test servers from E1 on.
+- Upgrade Aquatic lets no phantom attack a player who rested within 72000 ticks. Five pack nights take longer, also when others sleep
+  through them, so B117 holds.
+
 ## 3. Verdicts
 
 ### D1: 7 PASS, 0 FAIL, 3 BATCH-FAULT
