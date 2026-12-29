@@ -604,6 +604,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   sampled chunk surface, else it reports `nearest_player=none mobs=0` (r1211w2b FBB-13, SQ-FBB-15b).
 ## Rhino and KubeJS probes
 
+- `level.clip(...)` called from a script ran on without an end and generated chunks until the heap was full (r1228b, cause unknown): step along
+  the line yourself, with a limit and `isLoaded` first. `p.teleportTo(level, x, y, z, yaw, pitch)` is ambiguous: use the `tp` command.
 - NEVER load an ungenerated chunk from a KubeJS command (`getChunkAt`, `getBiome`, `getHeight` on new land): the server
   thread holds Rhino's lock while waiting for generation and a worldgen worker needs it = deadlock, kill -9. `forceload
   add` first (vanilla, no Rhino), probe, `forceload remove`. Biome without chunk loads:
@@ -768,6 +770,9 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 
 ## Worldgen and structures
 
+- `chunky world NAME` with a dimension the server does not have changes nothing, and `chunky start` then runs in the overworld: the row's
+  `waitlog Task finished for NAME` waits its full hour on an idle server (r1228b, `f_world`: a section's `@@prep` line had been replaced by
+  another section's). Compare the dimensions a section uses with those its `@@prep` writes before the boot, and watch for a silent log.
 - `/dumpall` (its trade dump) queues hundreds of treasure-map searches in Async Locator's one thread; a later `/locate` waits
   behind them for many minutes. Restart the server between the dump and any locate (r1204t).
 - `/place feature` of a feature with a rarity filter (1 in 10) prints "Failed to place feature" most tries: repeat it 40 times, not 10
@@ -816,6 +821,15 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - `@phase worldgen` rows with `@group A` or `C` get a superflat world from the driver, so `locate` of a structure or biome answers "Could not find" in milliseconds (SQ-PST-12, SQ-TER-01b, SQ-META31-04b in r1129cmr). Such rows need `@group B` (or a fresh normal world) or a `/place` rewrite.
 ## Clients
 
+- **Smooth clients (r1228b)**: capture clients start with 6 GB and 30 FPS (`run_captures.py` defaults). At 4 GB the full pack keeps about
+  3.9 GB alive: 159 full collections took 149 s of 10 minutes, seen as 15 FPS and then 90. Measure before blaming the machine:
+  `jstat -gcutil PID` (column FGC) and the load.
+- The session that runs a game declares `session_role.py test`. In the `impl` role its own Stop hook starts the heavy checks beside the game
+  after every reply (load 20 to 28 on 12 threads). Run the code checks yourself between launches.
+- `click` goes through Forge's mouse events since r1228b (`Widgets.mouseDown`). Before, a click missed everything that listens to
+  `ScreenEvent.MouseButtonPressed`, such as the diet bar: an older FAIL of that kind is the tool's.
+- `T` in the creative menu opens the Search tab, as vanilla's chat key does: open `creative:inventory` again after a row pressed it. A plain
+  `screen inventory` in creative opens Building Blocks.
 - The capture driver fails a step whose command returns 0, so `data get ... Fire` reading 0 needs `"allow_fail": true` plus an
   `expect` on the text (r1223 FBB-35).
 - Item searches and hovers are evaluated only in JEI, never in the creative menu search (owner, 2026-12-23): a row that

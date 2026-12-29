@@ -253,7 +253,7 @@ each launch the runner:
 - sets in `options.txt`: `guiScale:2`, `renderDistance:6`, `simulationDistance:6`, `pauseOnLostFocus:false`,
   `fullscreen:false`, `overrideWidth:1280`, `overrideHeight:720`, `narrator:0`, `tutorialStep:none`,
   `joinedFirstServer:true`, `skipMultiplayerWarnings:true`, `soundCategory_master:0.0`, `gamma:0.5`, `fov:0.0`,
-  `lang:en_us`, `maxFps:120`;
+  `lang:en_us`, `maxFps:30`;
 - launches with `eval_client.py launch` (the user's `-Xmx`, a JFR recording, `DISPLAY` default `:1`, the one-JVM
   check) and passes `-Dcdevcapture.plan=<plan>` through `JAVA_TOOL_OPTIONS` (eval_client has no JVM-argument hook).
   No `--server` for runs: the integrated server is the server, so a run is one JVM.

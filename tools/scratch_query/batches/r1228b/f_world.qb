@@ -11,7 +11,7 @@
 @@date 2026-12-28
 @@reviewed 2026-12-28
 @@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false level-seed=8675309
-@@prep B: run mkdir -p kubejs/data/zztest/dimension && A='"temperature":[-2,2],"humidity":[-2,2],"continentalness":[-2,2],"erosion":[-2,2],"depth":[-2,2],"offset":0' && for b in jungle plains; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:multi_noise","biomes":[{"biome":"minecraft:river","parameters":{%s,"weirdness":[-2,0]}},{"biome":"minecraft:%s","parameters":{%s,"weirdness":[0,2]}}]}}}' "$A" "$b" "$A" > "kubejs/data/zztest/dimension/jr_$b.json"; done
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in minecraft:taiga minecraft:beach terralith:granite_cliffs terralith:tropical_jungle minecraft:dark_forest; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"%s"}}}' "$b" > "kubejs/data/zztest/dimension/${b#*:}.json"; done
 @@prep B: run d=kubejs/data/minecraft/structures/woodland_mansion; mkdir -p $d && unzip -p "$(ls libraries/net/minecraft/server/1.19.2-*/server-1.19.2-*-extra.jar | head -1)" data/minecraft/structures/woodland_mansion/1x2_a2.nbt > $d/1x2_a2.nbt && test -s $d/1x2_a2.nbt && for n in a1 a3 a4 a5 a6 a7 a8 a9 b1 b2 b3 b4 b5; do cp $d/1x2_a2.nbt $d/1x2_$n.nbt; done
 @@jars creativeworldgen creativedelight creativecommon creativedevtools
 @@sources feature_writeup/todo/build_1_4_0/step4a_results.md
@@ -142,7 +142,7 @@ reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|In
 @@reviewed 2026-12-28
 @@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false level-seed=8675309
 @@prep copy feature_writeup/todo/build_1_4_0/tests_draft/tweaks_probe.js kubejs/server_scripts/zz_tweaks_probe.js
-@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in jungle plains; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:checkerboard","scale":2,"biomes":["minecraft:river","minecraft:%s"]}}}' "$b" > "kubejs/data/zztest/dimension/jr_$b.json"; done
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && A='"temperature":[-2,2],"humidity":[-2,2],"continentalness":[-2,2],"erosion":[-2,2],"depth":[-2,2],"offset":0' && for b in jungle plains; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:multi_noise","biomes":[{"biome":"minecraft:river","parameters":{%s,"weirdness":[-2,0]}},{"biome":"minecraft:%s","parameters":{%s,"weirdness":[0,2]}}]}}}' "$A" "$b" "$A" > "kubejs/data/zztest/dimension/jr_$b.json"; done
 @@jars creativedelight creativecommon creativedevtools
 @@sources feature_writeup/todo/build_1_4_0/step6_3c_results.md
 @@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops/BiomeNearby.java kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json
