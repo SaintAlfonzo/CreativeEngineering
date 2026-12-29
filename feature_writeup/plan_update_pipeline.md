@@ -525,6 +525,11 @@ whose proxy may drop login messages.
 - 2026-12-29: site repository live with a placeholder page; publish script and starter zip built (steps 6, 7); D28 opened (two resource packs whose copies here match no CurseForge file).
 - 2026-12-29: the two resource packs of D28 compared with their CurseForge files: one file differs in each, both on purpose (R40).
 - 2026-12-29: D28 answered (R41); license notice added to the published pack.
+- 2026-12-29: first join test. The client read the signed pack from the site and accepted its signature, the Modrinth
+  and CurseForge matches resolved, and all 7 files hosted on the site failed (`REMOTE_SOURCE`). Reproduced with
+  AutoModpack's own client: GitHub Pages sends `/objects/<sha1>` gzip-compressed, ranges included (76,333 bytes served
+  as 69,053), and rc.11 stops with `ObjectSizeMismatchException`. GitHub Pages cannot serve the pack files as planned
+  (R34). `publish_pack.py verify` asked for no compression, so it passed.
 - 2026-12-29: small test pack published to the site with a throwaway key kept in `~/ce_publish_test` until testing ends
   (39 entries, 7 files on the site; live site verified). No join yet. R54 recorded, D39 opened.
 - 2026-12-29: server payload changed to the flash-drive form (R53).
