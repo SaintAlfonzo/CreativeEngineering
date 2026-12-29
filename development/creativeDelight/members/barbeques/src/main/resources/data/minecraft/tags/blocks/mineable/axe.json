@@ -14,6 +14,10 @@
     {"id": "barbequesdelight:blossom_basin", "required": false},
     {"id": "barbequesdelight:twisted_basin", "required": false},
     {"id": "barbequesdelight:cherry_basin", "required": false},
+    {"id": "barbequesdelight:bamboo_basin", "required": false},
+    {"id": "barbequesdelight:driftwood_basin", "required": false},
+    {"id": "barbequesdelight:dreamwood_basin", "required": false},
+    {"id": "barbequesdelight:treated_wood_basin", "required": false},
     "barbequesdelight:tray",
     "barbequesdelight:spruce_tray",
     "barbequesdelight:birch_tray",
@@ -22,6 +26,15 @@
     "barbequesdelight:dark_oak_tray",
     "barbequesdelight:mangrove_tray",
     "barbequesdelight:crimson_tray",
-    "barbequesdelight:warped_tray"
+    "barbequesdelight:warped_tray",
+    {"id": "barbequesdelight:ancient_tray", "required": false},
+    {"id": "barbequesdelight:azalea_tray", "required": false},
+    {"id": "barbequesdelight:blossom_tray", "required": false},
+    {"id": "barbequesdelight:twisted_tray", "required": false},
+    {"id": "barbequesdelight:cherry_tray", "required": false},
+    {"id": "barbequesdelight:bamboo_tray", "required": false},
+    {"id": "barbequesdelight:driftwood_tray", "required": false},
+    {"id": "barbequesdelight:dreamwood_tray", "required": false},
+    {"id": "barbequesdelight:treated_wood_tray", "required": false}
   ]
 }

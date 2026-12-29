@@ -133,6 +133,7 @@ TEST_EST = {
 	'test_train_map': 6,
 	'test_wild_crops': 5,
 	'test_wild_flowers': 7,
+	'test_wood_art': 4,
 	'test_worldgen_tools': 59,
 	'test_yuushya_data': 1,
 	'test_yuushya_share': 3,

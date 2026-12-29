@@ -1,0 +1,7 @@
+{
+  "parent": "barbequesdelight:custom/basin",
+  "textures": {
+    "0": "botania:block/dreamwood_planks",
+    "particle": "botania:block/dreamwood_planks"
+  }
+}

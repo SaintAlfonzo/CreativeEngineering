@@ -21,14 +21,14 @@ import net.minecraftforge.registries.RegistryObject;
 
 import java.util.Collections;
 import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
-import java.util.TreeMap;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
 /**
- * The grill, the basin and tray in each vanilla wood, the basin in five modded woods, and their block entities. Ids and properties as 1.3.0's BBQDBlocks;
+ * The grill, the basin and tray in each vanilla wood and in nine modded ones, and their block entities. Ids and properties as 1.3.0's BBQDBlocks;
  * oak keeps 1.3.0's plain {@code basin} / {@code tray} ids, the other woods are {@code <wood>_basin} / {@code <wood>_tray}.
  */
 public final class BBQBlocks {
@@ -39,7 +39,7 @@ public final class BBQBlocks {
     public static final RegistryObject<GrillBlock> GRILL = BLOCKS.register("grill", () -> new GrillBlock(
             BlockBehaviour.Properties.of(Material.METAL, MaterialColor.METAL).strength(0.5F, 6.0F).sound(SoundType.LANTERN)
                     .noOcclusion().lightLevel(GrillBlock::lightLevel)));
-    /** The basin is made from the wood's stripped log, the tray from its planks; both copy the planks' properties. */
+    /** Basin and tray show the wood's planks and copy the planks' properties. */
     public enum Wood {
         OAK, SPRUCE, BIRCH, JUNGLE, ACACIA, DARK_OAK, MANGROVE, CRIMSON, WARPED;
 
@@ -66,12 +66,14 @@ public final class BBQBlocks {
     }
 
     public static final Map<Wood, RegistryObject<BasinBlock>> BASINS = woods("basin", BasinBlock::new);
-    /** Wood -> the mod it comes from: basins only (no tray), registered only with that mod. */
-    private static final Map<String, String> MODDED_WOODS = Map.of("ancient", "quark", "azalea", "quark", "blossom", "quark",
-            "twisted", "architects_palette", "cherry", "vinery");
+    /** Modded wood and the mod it comes from (plan_wood_kitchen.md): basin and tray register only with that mod. */
+    private static final String[][] MODDED_WOODS = {{"ancient", "quark"}, {"azalea", "quark"}, {"blossom", "quark"},
+            {"twisted", "architects_palette"}, {"cherry", "vinery"}, {"bamboo", "quark"}, {"driftwood", "upgrade_aquatic"},
+            {"dreamwood", "botania"}, {"treated_wood", "immersiveengineering"}};
     /** Block id -> basin, for the modded woods whose mod is loaded. */
-    public static final Map<String, RegistryObject<BasinBlock>> MODDED_BASINS = moddedBasins();
+    public static final Map<String, RegistryObject<BasinBlock>> MODDED_BASINS = modded("basin", BasinBlock::new);
     public static final Map<Wood, RegistryObject<TrayBlock>> TRAYS = woods("tray", TrayBlock::new);
+    public static final Map<String, RegistryObject<TrayBlock>> MODDED_TRAYS = modded("tray", TrayBlock::new);
     public static final RegistryObject<BasinBlock> BASIN = BASINS.get(Wood.OAK);
     public static final RegistryObject<TrayBlock> TRAY = TRAYS.get(Wood.OAK);
 
@@ -83,24 +85,19 @@ public final class BBQBlocks {
         return Collections.unmodifiableMap(map);
     }
 
-    /** Vanilla planks' properties: the wood's own planks may not be registered yet. */
-    private static Map<String, RegistryObject<BasinBlock>> moddedBasins() {
-        Map<String, RegistryObject<BasinBlock>> map = new TreeMap<>();
-        MODDED_WOODS.forEach((wood, mod) -> {
-            if (ModList.get().isLoaded(mod)) {
-                String id = wood + "_basin";
-                map.put(id, BLOCKS.register(id, () -> new BasinBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).noOcclusion())));
-            }
-        });
+    /** Oak planks' properties: the wood's own planks may not be registered yet. */
+    private static <B extends Block> Map<String, RegistryObject<B>> modded(String base, Function<BlockBehaviour.Properties, B> factory) {
+        Map<String, RegistryObject<B>> map = new LinkedHashMap<>();
+        for (String[] wood : MODDED_WOODS) {
+            if (!ModList.get().isLoaded(wood[1])) continue;
+            String id = wood[0] + "_" + base;
+            map.put(id, BLOCKS.register(id, () -> factory.apply(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).noOcclusion())));
+        }
         return Collections.unmodifiableMap(map);
     }
 
-    private static Block[] basins() {
-        return Stream.concat(BASINS.values().stream(), MODDED_BASINS.values().stream()).map(RegistryObject::get).toArray(Block[]::new);
-    }
-
-    private static Block[] all(Map<Wood, ? extends RegistryObject<? extends Block>> map) {
-        return map.values().stream().map(RegistryObject::get).toArray(Block[]::new);
+    private static Block[] all(Map<Wood, ? extends RegistryObject<? extends Block>> vanilla, Map<String, ? extends RegistryObject<? extends Block>> modded) {
+        return Stream.concat(vanilla.values().stream(), modded.values().stream()).map(RegistryObject::get).toArray(Block[]::new);
     }
 
     @SuppressWarnings("DataFlowIssue")
@@ -108,10 +105,10 @@ public final class BBQBlocks {
             () -> BlockEntityType.Builder.of(GrillBlockEntity::new, GRILL.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final RegistryObject<BlockEntityType<BasinBlockEntity>> BASIN_BE = BLOCK_ENTITIES.register("basin",
-            () -> BlockEntityType.Builder.of(BasinBlockEntity::new, basins()).build(null));
+            () -> BlockEntityType.Builder.of(BasinBlockEntity::new, all(BASINS, MODDED_BASINS)).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final RegistryObject<BlockEntityType<TrayBlockEntity>> TRAY_BE = BLOCK_ENTITIES.register("tray",
-            () -> BlockEntityType.Builder.of(TrayBlockEntity::new, all(TRAYS)).build(null));
+            () -> BlockEntityType.Builder.of(TrayBlockEntity::new, all(TRAYS, MODDED_TRAYS)).build(null));
 
     private BBQBlocks() {
     }

@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 
-/** The composter's item: furnace fuel like vanilla's composter (300 ticks), none for the nether woods. */
+/** A wood block's item with its burn time: composters as vanilla's (300 ticks, none for the nether woods), compat/CherryWood. */
 public class WoodComposterItem extends BlockItem {
 
 	private final int burnTime;

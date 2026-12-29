@@ -1,0 +1,7 @@
+{
+  "parent": "barbequesdelight:custom/tray",
+  "textures": {
+    "1": "barbequesdelight:block/azalea_tray",
+    "particle": "barbequesdelight:block/azalea_tray"
+  }
+}

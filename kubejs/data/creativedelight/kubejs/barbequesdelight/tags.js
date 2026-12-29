@@ -2,9 +2,9 @@
 // requires: barbequesdelight
 // Tags of the Barbeque's Delight port (Creative Delight member barbequesdelight, barbeques_delight.md 4 step 2). The port's
 // own data has raw_skewers / grilled_skewers and the mineable tags; the eight raw pack skewers join raw_skewers here. 1.3.0's CarryOn blacklist is dropped (no CarryOn in the pack).
-// [basin key, its logs' tag key]: the modded woods with a basin of their own and no tray (each with its mod)
-var BBQ_MODDED_LOGS = [['bbq_ancient_basin', 't_ancient_logs'], ['bbq_azalea_basin', 't_azalea_logs'],
-	['bbq_blossom_basin', 't_blossom_logs'], ['bbq_twisted_basin', 't_twisted_logs'], ['bbq_cherry_basin', 't_cherry_logs']]
+// The modded woods with a basin and tray of their own made from logs (dict keys bbq_<wood>_basin, bbq_<wood>_tray and
+// t_<wood>_logs); treated wood is the tenth, made from planks. Read by recipes.js too.
+var BBQ_MODDED_WOODS = ['ancient', 'azalea', 'blossom', 'twisted', 'cherry', 'bamboo', 'driftwood', 'dreamwood']
 
 ServerEvents.tags('item', e => {
 	if (!global.CD || !global.CD.on('barbequesdelight')) return
@@ -45,19 +45,19 @@ ServerEvents.tags('item', e => {
 	t.add(e, i.t_skewering_bacon, i.t_raw_bacon)
 	t.add(e, i.t_skewering_fruit, i.fruit)
 
-	// The oak basin and tray take every log except the 8 woods with a basin and tray of their own (modded logs included),
-	// as FD's spruce cutting board takes planks (cutting_boards.js)
-	t.addMatching(e, i.t_bbq_oak_logs, i.any_log, { except: [i.t_spruce_logs, i.t_birch_logs, i.t_jungle_logs,
-		i.t_acacia_logs, i.t_dark_oak_logs, i.t_mangrove_logs, i.t_crimson_logs, i.t_warped_logs] })
-	t.addMatching(e, i.t_bbq_oak_basin_logs, i.any_log, { except: [i.t_spruce_logs, i.t_birch_logs, i.t_jungle_logs,
-		i.t_acacia_logs, i.t_dark_oak_logs, i.t_mangrove_logs, i.t_crimson_logs, i.t_warped_logs]
-		.concat(BBQ_MODDED_LOGS.filter(w => global.has(i[w[0]])).map(w => i[w[1]])) })
+	// The oak basin and tray take every log except the woods with a basin and tray of their own (other modded logs
+	// included), as FD's spruce cutting board takes planks (cutting_boards.js)
+	var others = [i.t_spruce_logs, i.t_birch_logs, i.t_jungle_logs, i.t_acacia_logs, i.t_dark_oak_logs, i.t_mangrove_logs,
+		i.t_crimson_logs, i.t_warped_logs].concat(BBQ_MODDED_WOODS.map(w => i['t_' + w + '_logs']).filter(l => global.has(l)))
+	t.addMatching(e, i.t_bbq_oak_logs, i.any_log, { except: others })
+	t.addMatching(e, i.t_bbq_oak_basin_logs, i.any_log, { except: others })
 })
 
 ServerEvents.tags('block', e => {
 	if (!global.CD || !global.CD.on('barbequesdelight')) return
 	var t = global.tags
 	var b = global.blocks
+	var i = global.item
 
 	// The grill's built-in campfire goes out in rain by the pack rule (3.4.1): GrillBlockEntity checks this tag, as
 	// Creative Compat's CampfireRain does for the plain campfire
@@ -68,5 +68,9 @@ ServerEvents.tags('block', e => {
 	t.add(e, b.t_blockrunner_wood, [b.bbq_basin, b.bbq_tray, b.bbq_spruce_basin, b.bbq_spruce_tray, b.bbq_birch_basin,
 		b.bbq_birch_tray, b.bbq_jungle_basin, b.bbq_jungle_tray, b.bbq_acacia_basin, b.bbq_acacia_tray, b.bbq_dark_oak_basin,
 		b.bbq_dark_oak_tray, b.bbq_mangrove_basin, b.bbq_mangrove_tray, b.bbq_crimson_basin, b.bbq_crimson_tray,
-		b.bbq_warped_basin, b.bbq_warped_tray].concat(BBQ_MODDED_LOGS.map(w => b[w[0]]).filter(x => global.has(x))))
+		b.bbq_warped_basin, b.bbq_warped_tray])
+	BBQ_MODDED_WOODS.filter(w => global.has(i['t_' + w + '_logs'])).forEach(w => {
+		t.add(e, b.t_blockrunner_wood, [b['bbq_' + w + '_basin'], b['bbq_' + w + '_tray']])
+	})
+	if (global.has('immersiveengineering')) t.add(e, b.t_blockrunner_wood, [b.bbq_treated_wood_basin, b.bbq_treated_wood_tray])
 })

@@ -35,8 +35,8 @@ var driftwoodForms = (i) => [
 	['stripped_post', i.stripped_driftwood_post, ['quark:stripped_%_post', 'everycomp:q/[a-z_]+/stripped_%_post']],
 	['chest', i.driftwood_chest, ['minecraft:chest', 'quark:%_chest', 'everycomp:q/[a-z_]+/%_chest']],
 	['trapped_chest', i.driftwood_trapped_chest, ['minecraft:trapped_chest', 'quark:%_trapped_chest', 'everycomp:q/[a-z_]+/%_trapped_chest']],
-	['bookshelf', i.driftwood_bookshelf, ['minecraft:bookshelf', 'quark:%_bookshelf', 'everycomp:q/[a-z_]+/%_bookshelf']],
-	['ladder', i.ladder_driftwood, ['minecraft:ladder', 'quark:%_ladder', 'everycomp:q/[a-z_]+/%_ladder']],
+	['bookshelf', i.driftwood_bookshelf, ['minecraft:bookshelf', '(quark|creativedelight):%_bookshelf', 'everycomp:q/[a-z_]+/%_bookshelf']],
+	['ladder', i.ladder_driftwood, ['minecraft:ladder', '(quark|creativedelight):%_ladder', 'everycomp:q/[a-z_]+/%_ladder']],
 	// boats
 	['boat', i.driftwood_boat, ['@:%_boat']],
 	['chest_boat', i.driftwood_chest_boat, ['@:%_chest_boat']],
@@ -71,6 +71,10 @@ var driftwoodForms = (i) => [
 	['spice_rack', i.driftwood_spice_rack, ['creativedelight:%_spice_rack']],
 	['tool_rack', i.driftwood_tool_rack, ['creativedelight:%_tool_rack']],
 	['fruit_basket', i.driftwood_fruit_basket, ['creativedelight:%_fruit_basket']],
+	['cutting_board', i.driftwood_cutting_board, ['farmersdelight:(%_)?cutting_board']],
+	['tray', i.bbq_driftwood_tray, ['barbequesdelight:(%_)?tray']],
+	['basin', i.bbq_driftwood_basin, ['barbequesdelight:(%_)?basin']],
+	['composter', i.composter_driftwood, ['minecraft:composter', 'creativedelight:%_composter']],
 	// Another Furniture
 ].concat(
 	['bench', 'chair', 'drawer', 'planter_box', 'shelf', 'shutter', 'table'].map(f =>

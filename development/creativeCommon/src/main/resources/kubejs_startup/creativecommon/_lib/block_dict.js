@@ -62,7 +62,9 @@ b.t_framedblocks_frameable = '#framedblocks:frameable'; // FramedBlocks camo for
 b.sack = 'supplementaries:sack';
 b.suppsquared_sacks = 'suppsquared:sack_*';          // Supplementaries Squared's 16 dyed sacks
 b.stone_cutting_boards = ['farmersdelight:granite_cutting_board', 'farmersdelight:andesite_cutting_board', 'farmersdelight:diorite_cutting_board'];  // cooking/kitchen #25
-b.wood_cutting_boards = ['farmersdelight:oak_cutting_board', 'farmersdelight:birch_cutting_board', 'farmersdelight:jungle_cutting_board', 'farmersdelight:acacia_cutting_board', 'farmersdelight:dark_oak_cutting_board', 'farmersdelight:mangrove_cutting_board', 'farmersdelight:crimson_cutting_board', 'farmersdelight:warped_cutting_board'];  // cooking/kitchen #38
+b.wood_cutting_boards = ['farmersdelight:oak_cutting_board', 'farmersdelight:birch_cutting_board', 'farmersdelight:jungle_cutting_board', 'farmersdelight:acacia_cutting_board', 'farmersdelight:dark_oak_cutting_board', 'farmersdelight:mangrove_cutting_board', 'farmersdelight:crimson_cutting_board', 'farmersdelight:warped_cutting_board',
+	'farmersdelight:ancient_cutting_board', 'farmersdelight:azalea_cutting_board', 'farmersdelight:blossom_cutting_board', 'farmersdelight:twisted_cutting_board', 'farmersdelight:cherry_cutting_board',
+	'farmersdelight:bamboo_cutting_board', 'farmersdelight:driftwood_cutting_board', 'farmersdelight:dreamwood_cutting_board', 'farmersdelight:treated_wood_cutting_board'];  // cooking/kitchen #38
 b.cfb_counter = 'cookingforblockheads:counter';   // 15 px worktops: cutting board support (TODO cooking/kitchen #8)
 b.cfb_corner = 'cookingforblockheads:corner';
 // Counter toppers (Creative Common CounterToppers, TODO cooking/kitchen #20): plates, plated foods, coaster on a counter
@@ -205,6 +207,10 @@ b.bbq_azalea_basin = 'barbequesdelight:azalea_basin';
 b.bbq_blossom_basin = 'barbequesdelight:blossom_basin';
 b.bbq_twisted_basin = 'barbequesdelight:twisted_basin';
 b.bbq_cherry_basin = 'barbequesdelight:cherry_basin';
+b.bbq_bamboo_basin = 'barbequesdelight:bamboo_basin';
+b.bbq_driftwood_basin = 'barbequesdelight:driftwood_basin';
+b.bbq_dreamwood_basin = 'barbequesdelight:dreamwood_basin';
+b.bbq_treated_wood_basin = 'barbequesdelight:treated_wood_basin';
 b.bbq_spruce_tray = 'barbequesdelight:spruce_tray';
 b.bbq_birch_tray = 'barbequesdelight:birch_tray';
 b.bbq_jungle_tray = 'barbequesdelight:jungle_tray';
@@ -213,6 +219,15 @@ b.bbq_dark_oak_tray = 'barbequesdelight:dark_oak_tray';
 b.bbq_mangrove_tray = 'barbequesdelight:mangrove_tray';
 b.bbq_crimson_tray = 'barbequesdelight:crimson_tray';
 b.bbq_warped_tray = 'barbequesdelight:warped_tray';
+b.bbq_ancient_tray = 'barbequesdelight:ancient_tray';
+b.bbq_azalea_tray = 'barbequesdelight:azalea_tray';
+b.bbq_blossom_tray = 'barbequesdelight:blossom_tray';
+b.bbq_twisted_tray = 'barbequesdelight:twisted_tray';
+b.bbq_cherry_tray = 'barbequesdelight:cherry_tray';
+b.bbq_bamboo_tray = 'barbequesdelight:bamboo_tray';
+b.bbq_driftwood_tray = 'barbequesdelight:driftwood_tray';
+b.bbq_dreamwood_tray = 'barbequesdelight:dreamwood_tray';
+b.bbq_treated_wood_tray = 'barbequesdelight:treated_wood_tray';
 // Roll Delight port (Creative Delight member `roll`, roll_delight.md 3.2); unresolved until CD carries the member
 b.legendary_roll_medley = 'roll_delight:legendary_roll_medley';   // FeastBlock, 8 servings
 b.mythical_roll_medley = 'roll_delight:mythical_roll_medley';     // FeastBlock, 8 servings
@@ -367,9 +382,8 @@ b.salt_salt_block = 'salt:salt_block';
 b.raw_rock_salt_block = 'salt:raw_rock_salt_block';
 b.vintage_salt_blocks = 'vintagedelight:*salt*';                // salt, salt block, bricks, pillar, smooth, lamps (SaltBlockTicks.MELTERS)
 b.vintage_evaporator = 'vintagedelight:evaporator';
-b.hh_salt_lick_stages = 'hearthandharvest:*licked_salt_block';  // lightly / well / heavily licked, waxed or not (HHSaltRegistry)
-b.hh_waxed_salt_block = 'hearthandharvest:waxed_salt_block';
-b.placed_rock_salt_block = 'hearthandharvest:placed_rock_salt_block';  // player-placed Rock Salt Block, lick stage 0 (placed-only licks)
+b.salt_lick = 'hearthandharvest:salt_lick';
+b.salt_lick_tray = 'hearthandharvest:salt_lick_tray';  // what an emptied salt lick leaves; no item
 // Modded flame lights counted as fire (plan 3.8 table, dump); the non-flame ones of the same mods are left out
 b.melt_fire_supplementaries_sconces = 'supplementaries:sconce*';  // every sconce and wall sconce, the sconce lever
 b.melt_fire_supplementaries_lanterns = 'supplementaries:*lantern'; // brass, copper, crimson, lead, silver, wall lantern

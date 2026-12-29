@@ -122,6 +122,7 @@
     "farmersdelight.CookingPotMealTooltipMixin",
     "farmersrespite.KettleMealTooltipMixin",
     "minecraft.FlavoredItemModelMixin",
+    "minecraft.PackOrderWoodArtMixin",
     "createcentralkitchen.CckCookingGuideMealTooltipMixin",
     "createcentralkitchen.CckBrewingGuideMealTooltipMixin",
     "farmersdelight.CuttingBoardRendererOffsetMixin",

@@ -18,7 +18,7 @@ public final class ArtRecipes {
 	/** Vinery's cherry planks. Its art is not in the mod's own jar: Creative Brewing serves it from Vinery's jar. */
 	public static final String CHERRY_PLANKS = "vinery:block/dark_cherry_planks";
 
-	/** Wood -> its planks texture (the owner's rack art, textureswapper/rack/, was made from exactly these files). */
+	/** Wood -> its planks texture, as its mod draws it ({@link WoodArt} gives Blossom and Ancient their new colors first). */
 	public static final Map<String, String> PLANKS = new LinkedHashMap<>();
 
 	static {
@@ -26,10 +26,7 @@ public final class ArtRecipes {
 			PLANKS.put(w, "minecraft:block/" + w + "_planks");
 		PLANKS.put("twisted", "architects_palette:block/twisted_planks");
 		PLANKS.put("dreamwood", "botania:block/dreamwood_planks");
-		PLANKS.put("livingwood", "botania:block/livingwood_planks");
 		PLANKS.put("treated_wood", "immersiveengineering:block/wooden_decoration/treated_wood_horizontal");
-		PLANKS.put("vertical_treated_wood", "immersiveengineering:block/wooden_decoration/treated_wood_vertical");
-		PLANKS.put("rubberwood", "myrtrees:block/rubberwood_planks");
 		PLANKS.put("ancient", "quark:block/ancient_planks");
 		PLANKS.put("azalea", "quark:block/azalea_planks");
 		PLANKS.put("bamboo", "quark:block/bamboo_planks");
@@ -44,11 +41,24 @@ public final class ArtRecipes {
 	public static final String CFB_SPICE_RACK = "cookingforblockheads:block/spicerack";
 	public static final String CFB_TOOL_RACK = "cookingforblockheads:block/tool_rack";
 
-	/** The tool rack's hooks ({x, y}): kept as Cooking for Blockheads draws them, the board around them takes the wood. */
+	/** The tool rack's hooks ({x, y}): put back as Cooking for Blockheads draws them after the whole rack took the wood's colors. */
 	public static final int[][] TOOL_RACK_HOOKS = {{1, 3}, {2, 3}, {0, 4}, {1, 4}, {2, 4}, {3, 4}};
 
-	/** The faces of {@code creativedelight:block/cherry_composter_<face>}, each vanilla's composter face in the planks' colors. */
-	public static final List<String> COMPOSTER_FACES = List.of("side", "top", "bottom");
+	// ------------------------------------------------------------------ Vinery's cherry
+
+	/** Cherry texture -> the shape that takes the cherry planks' colors. */
+	public static final Map<String, String> CHERRY_KITCHEN = new LinkedHashMap<>();
+	/** Cherry texture -> Quark's Blossom texture whose wood pixels take the cherry planks' colors. */
+	public static final Map<String, String> CHERRY_FROM_BLOSSOM = new LinkedHashMap<>();
+
+	static {
+		for (String face : List.of("side", "top", "bottom"))
+			CHERRY_KITCHEN.put("creativedelight:block/cherry_composter_" + face, "minecraft:block/composter_" + face);
+		CHERRY_KITCHEN.put("farmersdelight:block/cherry_cutting_board", "farmersdelight:block/cutting_board");
+		CHERRY_KITCHEN.put("barbequesdelight:block/cherry_tray", "farmersdelight:block/crate_bottom");
+		for (String block : List.of("ladder", "bookshelf"))
+			CHERRY_FROM_BLOSSOM.put("creativedelight:block/cherry_" + block, "quark:block/blossom_" + block);
+	}
 
 	public static String fruitBasket(String wood) {
 		return "creativedelight:block/fruit_basket/" + wood;

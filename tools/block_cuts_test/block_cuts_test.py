@@ -46,7 +46,8 @@ def lists():
 	twins = G.twins()
 	for old, new in (('everycomp:q/create_dd/rose_chest', 'quark:oak_chest'), ('everycomp:sd/botania/dreamwood_trim', 'storagedrawers:oak_trim'),
 					 ('everycomp:hc/domum_ornamentum/cactus_extra_drawer_3', 'handcrafted:oak_drawer_3'),
-					 ('everycomp:q/quark/bamboo_ladder', 'minecraft:ladder'), ('everycomp:q/myrtrees/rubberwood_hedge', 'quark:oak_hedge')):
+					 ('everycomp:q/quark/bamboo_ladder', 'minecraft:ladder'), ('everycomp:q/myrtrees/rubberwood_hedge', 'quark:oak_hedge'),
+					 ('everycomp:q/vinery/cherry_ladder', 'creativedelight:cherry_ladder')):
 		check(f'{old} -> {new}', G.survivor(old, twins) == new, str(G.survivor(old, twins)))
 
 

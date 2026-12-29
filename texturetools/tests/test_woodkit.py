@@ -4,11 +4,15 @@ import contextlib
 import io
 import json
 import os
+import sys
 import tempfile
 import unittest
 
 import numpy as np
 from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT)
 
 from texturetools.cli import wood_kit
 from texturetools.core import woodkit

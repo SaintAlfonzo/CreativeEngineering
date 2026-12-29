@@ -117,6 +117,7 @@ ItemEvents.tooltip(e => {
 	addTooltipPattern(e, 'createdeco:*_ladder', ['Right click to extend ladder, can hang below a supported ladder', col.norm]);
 	addTooltipPattern(e, 'create:*_ladder', ['Right click to extend ladder, can hang below a supported ladder', col.norm]);
 	addTooltipPattern(e, 'quark:*_ladder', ['Right click to extend ladder, can hang below a supported ladder', col.norm]);
+	addTooltipPattern(e, 'creativedelight:*_ladder', ['Right click to extend ladder, can hang below a supported ladder', col.norm]);
 	addTooltips(e,
 		[i.ladder_oak, ['Right click to extend ladder, can hang below a supported ladder', col.norm]],
 		[i.rainbow_rune, ['Recolor enchantment shine!', col.epic]],

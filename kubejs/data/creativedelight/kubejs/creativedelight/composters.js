@@ -4,14 +4,14 @@
 // (#minecraft:wooden_slabs, mixed species too) stays, so one species' slabs match both and Polymorph offers the choice
 // (it lists by translation key, so creativedelight's wood composter before minecraft's; plan_wood_bucket_batch_1121 R20). Each wood
 // composter crafts back into the vanilla one (shapeless, 1 to 1). Tags:
-// #creativedelight:composters (block + item: vanilla's and the 13), axe mining.
+// #creativedelight:composters (block + item: vanilla's and the 17), axe mining.
 //
 // Wrapped in an IIFE: all server scripts share one top-level scope.
 
 (function () {
 var i = global.item
 
-// [composter, slab]; the modded composters and their slabs exist only with their mods (Architect's Palette, Quark, Vinery)
+// [composter, slab]; the modded composters and their slabs exist only with their mods
 var species = [
 	[i.composter_spruce, i.slab_spruce],
 	[i.composter_birch, i.slab_birch],
@@ -25,7 +25,11 @@ var species = [
 var loaded = species.slice()
 if (global.has('architects_palette')) loaded.push([i.composter_twisted, i.slab_twisted])
 if (global.has('quark')) loaded.push([i.composter_ancient, i.slab_ancient], [i.composter_blossom, i.slab_blossom], [i.composter_azalea, i.slab_azalea])
+if (global.has('quark')) loaded.push([i.composter_bamboo, i.bamboo_planks_slab])
 if (global.has(i.cherry_slab)) loaded.push([i.composter_cherry, i.cherry_slab])
+if (global.has('upgrade_aquatic')) loaded.push([i.composter_driftwood, i.slab_driftwood])
+if (global.has('botania')) loaded.push([i.composter_dreamwood, i.dreamwood_planks_slab])
+if (global.has('immersiveengineering')) loaded.push([i.composter_treated_wood, i.t_treated_wood_slabs]) // any treated slab
 // only loaded composters: an absent mod's composter would make the NCH shapeless recipe and the tag entries fail
 var composters = [i.composter].concat(loaded.map(s => s[0]))
 

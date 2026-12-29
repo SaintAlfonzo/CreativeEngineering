@@ -1,0 +1,8 @@
+{
+  "parent": "barbequesdelight:custom/tray_support",
+  "textures": {
+    "1": "barbequesdelight:block/driftwood_tray",
+    "2": "barbequesdelight:block/driftwood_tray",
+    "particle": "barbequesdelight:block/driftwood_tray"
+  }
+}

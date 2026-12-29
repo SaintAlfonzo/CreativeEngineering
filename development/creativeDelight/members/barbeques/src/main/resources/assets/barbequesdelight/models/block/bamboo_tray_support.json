@@ -1,0 +1,8 @@
+{
+  "parent": "barbequesdelight:custom/tray_support",
+  "textures": {
+    "1": "barbequesdelight:block/bamboo_tray",
+    "2": "barbequesdelight:block/bamboo_tray",
+    "particle": "barbequesdelight:block/bamboo_tray"
+  }
+}

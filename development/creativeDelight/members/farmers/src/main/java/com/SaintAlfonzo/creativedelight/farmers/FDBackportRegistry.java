@@ -24,11 +24,13 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import vectorwing.farmersdelight.common.block.CuttingBoardBlock;
 import vectorwing.farmersdelight.common.registry.ModBlockEntityTypes;
 import java.lang.reflect.Field;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -118,15 +120,32 @@ public final class FDBackportRegistry {
 	}
 
 	/**
-	 * Wood cutting boards (TODO cooking/kitchen #38, pack addition): FD's board in the other vanilla woods (FD's own board
-	 * is the spruce one). Same block class and block entity as FD's; properties copied from the wood's planks (map color,
-	 * nether woods not flammable) with FD's board strength 2.0. Axe-mineable through the pack tag.
+	 * Boards of the modded woods (plan_wood_kitchen.md, wood-recipes #7): wood -> the mod it comes from. Cherry's texture is
+	 * made on the client from Vinery's planks (Creative Delight compat/art/WoodArt), the others ship here.
 	 */
-	public static final List<RegistryObject<Block>> WOOD_CUTTING_BOARDS = List.of(
-			woodBoard("oak", Blocks.OAK_PLANKS), woodBoard("birch", Blocks.BIRCH_PLANKS),
-			woodBoard("jungle", Blocks.JUNGLE_PLANKS), woodBoard("acacia", Blocks.ACACIA_PLANKS),
-			woodBoard("dark_oak", Blocks.DARK_OAK_PLANKS), woodBoard("mangrove", Blocks.MANGROVE_PLANKS),
-			woodBoard("crimson", Blocks.CRIMSON_PLANKS), woodBoard("warped", Blocks.WARPED_PLANKS));
+	private static final String[][] MODDED_BOARDS = {{"ancient", "quark"}, {"azalea", "quark"}, {"blossom", "quark"},
+			{"twisted", "architects_palette"}, {"cherry", "vinery"}, {"bamboo", "quark"}, {"driftwood", "upgrade_aquatic"},
+			{"dreamwood", "botania"}, {"treated_wood", "immersiveengineering"}};
+
+	/**
+	 * Wood cutting boards (TODO cooking/kitchen #38, pack addition): FD's board in the other woods (FD's own board is the
+	 * spruce one). Same block class and block entity as FD's; properties copied from the wood's planks (map color,
+	 * nether woods not flammable) with FD's board strength 2.0. A modded wood's board registers only with its mod and
+	 * copies oak planks (its own may not be registered yet). Axe-mineable through the pack tag.
+	 */
+	public static final List<RegistryObject<Block>> WOOD_CUTTING_BOARDS = woodBoards();
+
+	private static List<RegistryObject<Block>> woodBoards() {
+		List<RegistryObject<Block>> boards = new ArrayList<>(List.of(
+				woodBoard("oak", Blocks.OAK_PLANKS), woodBoard("birch", Blocks.BIRCH_PLANKS),
+				woodBoard("jungle", Blocks.JUNGLE_PLANKS), woodBoard("acacia", Blocks.ACACIA_PLANKS),
+				woodBoard("dark_oak", Blocks.DARK_OAK_PLANKS), woodBoard("mangrove", Blocks.MANGROVE_PLANKS),
+				woodBoard("crimson", Blocks.CRIMSON_PLANKS), woodBoard("warped", Blocks.WARPED_PLANKS)));
+		for (String[] wood : MODDED_BOARDS) {
+			if (ModList.get().isLoaded(wood[1])) boards.add(woodBoard(wood[0], Blocks.OAK_PLANKS));
+		}
+		return List.copyOf(boards);
+	}
 
 	private static RegistryObject<Block> woodBoard(String wood, Block planks) {
 		String name = wood + "_cutting_board";

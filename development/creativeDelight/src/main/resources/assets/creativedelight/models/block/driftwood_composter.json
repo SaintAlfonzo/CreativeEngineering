@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/composter",
+  "textures": {
+    "particle": "creativedelight:block/driftwood_composter_side",
+    "top": "creativedelight:block/driftwood_composter_top",
+    "bottom": "creativedelight:block/driftwood_composter_bottom",
+    "side": "creativedelight:block/driftwood_composter_side",
+    "inside": "creativedelight:block/driftwood_composter_bottom"
+  }
+}

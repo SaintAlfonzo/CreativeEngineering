@@ -1,7 +1,7 @@
 {
   "parent": "barbequesdelight:custom/basin",
   "textures": {
-    "0": "minecraft:block/stripped_acacia_log",
-    "particle": "minecraft:block/stripped_acacia_log"
+    "0": "minecraft:block/acacia_planks",
+    "particle": "minecraft:block/acacia_planks"
   }
 }

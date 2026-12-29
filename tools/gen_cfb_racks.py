@@ -7,9 +7,8 @@ Writes into the compartment's built-in pack, development/creativeDelight/src/mai
 (added only while Cooking for Blockheads is loaded, compat/CompartmentPacks.java). Every id and file is in the
 creativedelight namespace (plan D6); CfB's namespace is only named as model parents and the fridge texture:
   - no textures: the rack and fruit basket textures (creativedelight:block/rack/<wood>_<rack>, block/fruit_basket/<wood>)
-    are built on the client from the installed mods' planks and CfB's own rack art (compat/art/CompartmentArt.java,
-    recipes in compat/art/ArtRecipes.java; license audit 2026-11-04). textureswapper/rack/ keeps the owner's reference
-    art those recipes reproduce;
+    are built on the client from the installed mods' planks and CfB's own rack art (compat/art/WoodArt.java, license
+    audit 2026-11-04), as texturetools/specs/wood_kit_kitchen.json makes them (tools/test_wood_art.sh);
   - per rack: blockstate, block model (parent = CfB's spice_rack / tool_rack model, only the texture swapped; CfB's
     models are named, never copied), item model, loot table (drops itself, keeps a custom name like CfB's);
   - assets/creativedelight/lang/en_us.json (block names; lang files of every pack are merged, so CD's own lang in the
@@ -24,46 +23,39 @@ The wood list must match compat/cookingforblockheads/rack/RackWoods.java and com
 """
 import json
 import os
-import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, 'development', 'creativeDelight', 'src', 'main', 'resources', 'packs', 'cookingforblockheads')
-SRC = os.path.join(ROOT, 'textureswapper', 'rack')
 NS = 'creativedelight'
 CFB = 'cookingforblockheads'  # CfB's own namespace: model parents and the fridge texture only
 
-# wood key -> (display name, texture file stem in textureswapper/rack/<folder>/)
-# immersiveengineering__treated_wood.png is the same picture as _horizontal (and IE has no plain treated_wood
-# planks block), so it is not used.
+# wood key -> display name
 WOODS = {
-	'oak': ('Oak', 'minecraft__oak_planks'),
-	'spruce': ('Spruce', 'minecraft__spruce_planks'),
-	'birch': ('Birch', 'minecraft__birch_planks'),
-	'jungle': ('Jungle', 'minecraft__jungle_planks'),
-	'acacia': ('Acacia', 'minecraft__acacia_planks'),
-	'dark_oak': ('Dark Oak', 'minecraft__dark_oak_planks'),
-	'mangrove': ('Mangrove', 'minecraft__mangrove_planks'),
-	'crimson': ('Crimson', 'minecraft__crimson_planks'),
-	'warped': ('Warped', 'minecraft__warped_planks'),
-	'twisted': ('Twisted', 'architects_palette__twisted_planks'),
-	'dreamwood': ('Dreamwood', 'botania__dreamwood_planks'),
-	'livingwood': ('Livingwood', 'botania__livingwood_planks'),
-	'treated_wood': ('Treated Wood', 'immersiveengineering__treated_wood_horizontal'),
-	'vertical_treated_wood': ('Vertical Treated Wood', 'immersiveengineering__treated_wood_vertical'),
-	'rubberwood': ('Rubberwood', 'myrtrees__rubberwood_planks'),
-	'ancient': ('Ancient', 'quark__ancient_planks'),
-	'azalea': ('Azalea', 'quark__azalea_planks'),
-	'bamboo': ('Bamboo', 'quark__bamboo_planks'),
-	'driftwood': ('Driftwood', 'upgrade_aquatic__driftwood_planks'),
-	'blossom': ('Blossom', None),  # no reference art: built on the client only (ArtRecipes.PLANKS)
-	'cherry': ('Cherry', None),
+	'oak': 'Oak',
+	'spruce': 'Spruce',
+	'birch': 'Birch',
+	'jungle': 'Jungle',
+	'acacia': 'Acacia',
+	'dark_oak': 'Dark Oak',
+	'mangrove': 'Mangrove',
+	'crimson': 'Crimson',
+	'warped': 'Warped',
+	'twisted': 'Twisted',
+	'dreamwood': 'Dreamwood',
+	'treated_wood': 'Treated Wood',
+	'ancient': 'Ancient',
+	'azalea': 'Azalea',
+	'bamboo': 'Bamboo',
+	'driftwood': 'Driftwood',
+	'blossom': 'Blossom',
+	'cherry': 'Cherry',
 }
 
 RACKS = {
-	# rack id suffix -> (CfB model, art folder, display suffix)
-	'spice_rack': ('spice_rack', 'swapped_spicerack', 'Spice Rack'),
-	'tool_rack': ('tool_rack', 'toolrack_final', 'Tool Rack'),
+	# rack id suffix -> (CfB model, display suffix)
+	'spice_rack': ('spice_rack', 'Spice Rack'),
+	'tool_rack': ('tool_rack', 'Tool Rack'),
 }
 
 FILL = {
@@ -122,9 +114,9 @@ def dump(obj):
 
 
 def outputs():
-	"""Yield (relative path, text or source file path)."""
+	"""Yield (relative path, text)."""
 	lang = {}
-	for wood, (name, stem) in WOODS.items():
+	for wood, name in WOODS.items():
 		# fruit basket: CfB's model with its oak planks texture swapped for this wood's planks (plain planks art)
 		fid = f'{wood}_fruit_basket'
 		ftex = f'{NS}:block/fruit_basket/{wood}'
@@ -140,7 +132,7 @@ def outputs():
 							 'functions': [{'function': 'minecraft:copy_name', 'source': 'block_entity'}]}],
 				'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
 		lang[f'block.{NS}.{fid}'] = f'{name} Fruit Basket'
-		for rack, (cfb_model, folder, label) in RACKS.items():
+		for rack, (cfb_model, label) in RACKS.items():
 			rid = f'{wood}_{rack}'
 			tex = f'{NS}:block/rack/{rid}'
 			yield f'assets/{NS}/blockstates/{rid}.json', dump({'variants': {
@@ -170,24 +162,13 @@ def main():
 	changed = []
 	for rel, content in outputs():
 		path = os.path.join(RES, rel)
-		if isinstance(content, tuple):
-			src = content[1]
-			if not os.path.isfile(src):
-				sys.exit(f'missing art: {src}')
-			same = os.path.isfile(path) and open(src, 'rb').read() == open(path, 'rb').read()
-			if not same:
-				changed.append(rel)
-				if not check:
-					os.makedirs(os.path.dirname(path), exist_ok=True)
-					shutil.copyfile(src, path)
-		else:
-			same = os.path.isfile(path) and open(path, encoding='utf-8').read() == content
-			if not same:
-				changed.append(rel)
-				if not check:
-					os.makedirs(os.path.dirname(path), exist_ok=True)
-					with open(path, 'w', encoding='utf-8') as f:
-						f.write(content)
+		same = os.path.isfile(path) and open(path, encoding='utf-8').read() == content
+		if not same:
+			changed.append(rel)
+			if not check:
+				os.makedirs(os.path.dirname(path), exist_ok=True)
+				with open(path, 'w', encoding='utf-8') as f:
+					f.write(content)
 	print(f'{len(changed)} file(s) {"would change" if check else "written"}')
 	if check and changed:
 		for c in changed[:20]:

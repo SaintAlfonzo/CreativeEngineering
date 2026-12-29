@@ -6,6 +6,7 @@ import com.SaintAlfonzo.creativedelight.barbeques.compat.PackFlavors;
 import com.SaintAlfonzo.creativedelight.barbeques.recipe.GrillMeats;
 import com.SaintAlfonzo.creativedelight.barbeques.recipe.GrillingRecipe;
 import com.SaintAlfonzo.creativedelight.barbeques.recipe.SkeweringRecipe;
+import com.SaintAlfonzo.creativedelight.barbeques.registry.BBQBlocks;
 import com.SaintAlfonzo.creativedelight.barbeques.registry.BBQItems;
 import com.SaintAlfonzo.creativedelight.barbeques.registry.BBQRecipes;
 import mezz.jei.api.IModPlugin;
@@ -68,6 +69,7 @@ public class BBQJeiPlugin implements IModPlugin {
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(new ItemStack(BBQItems.GRILL.get()), GRILLING);
         BBQItems.BASINS.values().forEach(basin -> registration.addRecipeCatalyst(new ItemStack(basin.get()), SKEWERING));
+        BBQBlocks.MODDED_BASINS.values().forEach(basin -> registration.addRecipeCatalyst(new ItemStack(basin.get()), SKEWERING));
     }
 
     static ItemStack withCount(ItemStack stack, int count) {

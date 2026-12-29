@@ -1,0 +1,7 @@
+{
+  "parent": "barbequesdelight:custom/basin",
+  "textures": {
+    "0": "quark:block/bamboo_planks",
+    "particle": "quark:block/bamboo_planks"
+  }
+}

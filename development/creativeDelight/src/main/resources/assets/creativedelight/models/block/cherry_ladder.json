@@ -1,0 +1,8 @@
+{
+  "parent": "quark:block/ladder_but_not_the_vanilla_one_so_resourcepacks_dont_override_it",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "creativedelight:block/cherry_ladder",
+    "texture": "creativedelight:block/cherry_ladder"
+  }
+}

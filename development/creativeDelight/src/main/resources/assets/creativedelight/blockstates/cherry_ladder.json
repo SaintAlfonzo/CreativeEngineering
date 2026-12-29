@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "creativedelight:block/cherry_ladder"
+    },
+    "facing=east": {
+      "model": "creativedelight:block/cherry_ladder",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "creativedelight:block/cherry_ladder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "creativedelight:block/cherry_ladder",
+      "y": 270
+    }
+  }
+}

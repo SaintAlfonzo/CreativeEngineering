@@ -7,7 +7,7 @@ import net.minecraft.server.packs.PackType;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.forgespi.language.IModFileInfo;
 
-import java.awt.image.BufferedImage;
+import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -21,13 +21,13 @@ import java.util.Map;
  * installed jars when the resource pack loads (like Creative Brewing's Vinery bottle looks), so CD's jar ships none of
  * it (license audit TODO licence/cd #1 and mobs/nests #2). Served as the hidden resource pack
  * {@code creativedelight_compartment_art} at the bottom of the stack (CompartmentPacks); resource packs and
- * kubejs/assets still override any of the paths. Recipes in {@link ArtRecipes}; sources are read from each mod's own
- * jar (vanilla from the vanilla pack), never from the resource pack stack, so the result is the same with any resource
- * pack on.
+ * kubejs/assets still override any of the paths. Recipes in {@link ArtRecipes} and {@link WoodArt};
+ * sources are read from each mod's own jar (vanilla from the vanilla pack), never from the resource pack stack, so the
+ * result is the same with any resource pack on.
  */
 public final class CompartmentArt {
 
-	private static Map<String, byte[]> files;
+	private static Map<String, byte[]> files, quarkSets;
 
 	private CompartmentArt() {}
 
@@ -42,58 +42,37 @@ public final class CompartmentArt {
 	private static Map<String, byte[]> build(boolean cfb, boolean incubation, boolean cherry) {
 		Map<String, byte[]> out = new HashMap<>();
 		List<String> missing = new ArrayList<>();
-		if (cfb) racks(out, missing);
+		WoodArt wood = new WoodArt(CompartmentArt::file, missing);
+		if (cfb) add(out, "racks", wood::racks);
 		if (incubation) incubation(out, missing);
-		if (cherry) cherryComposter(out, missing);
+		if (cherry) add(out, "cherry", wood::cherry);
 		CreativeDelight.LOGGER.info("[compartment art] {} textures built from installed mods{}", out.size(),
 				missing.isEmpty() ? "" : "; sources not found (fallback or left out): " + missing);
 		return out;
 	}
 
-	private static void racks(Map<String, byte[]> out, List<String> missing) {
-		BufferedImage spice = image(ArtRecipes.CFB_SPICE_RACK, missing);
-		BufferedImage tool = image(ArtRecipes.CFB_TOOL_RACK, missing);
-		boolean[][] keep = null;
-		if (tool != null) {
-			keep = new boolean[tool.getHeight()][tool.getWidth()];
-			for (int[] h : ArtRecipes.TOOL_RACK_HOOKS) keep[h[1]][h[0]] = true;
-		}
-		for (Map.Entry<String, String> e : ArtRecipes.PLANKS.entrySet()) {
-			String wood = e.getKey();
-			byte[] planksPng = bytes(e.getValue());
-			if (planksPng == null) {
-				missing.add(e.getValue());
-				planksPng = bytes(ArtRecipes.FALLBACK_PLANKS);
-				if (planksPng == null) continue;
-			}
-			try {
-				BufferedImage planks = Recolour.read(planksPng);
-				List<Integer> palette = Recolour.palette(planks);
-				out.put(ArtRecipes.file(ArtRecipes.fruitBasket(wood)), planksPng);
-				if (spice != null)
-					out.put(ArtRecipes.file(ArtRecipes.rack(wood, "spice_rack")), Recolour.png(Recolour.paletteSwap(spice, palette, null)));
-				if (tool != null)
-					out.put(ArtRecipes.file(ArtRecipes.rack(wood, "tool_rack")), Recolour.png(Recolour.paletteSwap(tool, palette, keep)));
-			} catch (Exception ex) {
-				CreativeDelight.LOGGER.warn("[compartment art] {} racks: {}", wood, ex.toString());
-			}
+	/** Quark's Blossom and Ancient woods in their new colors: a pack of its own, above the mods' files (CompartmentPacks). */
+	public static Map<String, byte[]> quarkSets() {
+		synchronized (CompartmentArt.class) {
+			if (quarkSets != null) return quarkSets;
+			quarkSets = new HashMap<>();
+			List<String> missing = new ArrayList<>();
+			add(quarkSets, "Blossom and Ancient", new WoodArt(CompartmentArt::file, missing)::quarkSets);
+			CreativeDelight.LOGGER.info("[wood art] {} Blossom and Ancient textures recolored{}", quarkSets.size(),
+					missing.isEmpty() ? "" : "; not found (Quark's own look stays): " + missing);
+			return quarkSets;
 		}
 	}
 
-	/** The other wood composters' textures ship in the jar; Vinery's art may not, so this one is made here the same way. */
-	private static void cherryComposter(Map<String, byte[]> out, List<String> missing) {
-		BufferedImage planks = image(ArtRecipes.CHERRY_PLANKS, missing);
-		if (planks == null) planks = image(ArtRecipes.FALLBACK_PLANKS, missing);
-		if (planks == null) return;
-		List<Integer> palette = Recolour.palette(planks);
-		for (String face : ArtRecipes.COMPOSTER_FACES) {
-			BufferedImage shape = image("minecraft:block/composter_" + face, missing);
-			if (shape == null) continue;
-			try {
-				out.put(ArtRecipes.file("creativedelight:block/cherry_composter_" + face), Recolour.png(Recolour.paletteSwap(shape, palette, null)));
-			} catch (Exception ex) {
-				CreativeDelight.LOGGER.warn("[compartment art] cherry composter {}: {}", face, ex.toString());
-			}
+	private interface Maker {
+		Map<String, byte[]> make() throws IOException;
+	}
+
+	private static void add(Map<String, byte[]> out, String what, Maker maker) {
+		try {
+			out.putAll(maker.make());
+		} catch (IOException | RuntimeException ex) {
+			CreativeDelight.LOGGER.warn("[compartment art] {}: {}", what, ex.toString());
 		}
 	}
 
@@ -113,20 +92,6 @@ public final class CompartmentArt {
 		}
 	}
 
-	private static BufferedImage image(String id, List<String> missing) {
-		byte[] b = bytes(id);
-		if (b == null) {
-			missing.add(id);
-			return null;
-		}
-		try {
-			return Recolour.read(b);
-		} catch (Exception ex) {
-			missing.add(id);
-			return null;
-		}
-	}
-
 	/** Vinery's art as Creative Brewing's port serves it (by name: this jar does not build against the port), or null. */
 	private static byte[] vineryArt(String file) throws ReflectiveOperationException {
 		if (!ModList.get().isLoaded("vinery")) return null;
@@ -136,8 +101,12 @@ public final class CompartmentArt {
 
 	/** The texture's bytes from its own mod's jar (vanilla: the vanilla pack), or null. */
 	static byte[] bytes(String id) {
-		String file = ArtRecipes.file(id);
-		String ns = id.substring(0, id.indexOf(':'));
+		return file(ArtRecipes.file(id));
+	}
+
+	/** A file {@code assets/<namespace>/...} from the jar of the mod with that id (vanilla: the vanilla pack), or null. */
+	static byte[] file(String file) {
+		String ns = file.split("/")[1];
 		try {
 			if (ns.equals("minecraft")) {
 				ResourceLocation rl = new ResourceLocation(ns, file.substring(("assets/" + ns + "/").length()));

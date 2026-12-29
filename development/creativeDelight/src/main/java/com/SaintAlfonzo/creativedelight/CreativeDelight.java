@@ -94,6 +94,8 @@ public class CreativeDelight {
 		TreatedSticks.register(FMLJavaModLoadingContext.get().getModEventBus());
 		// Wooden bucket and its farm fluids (farm/bucket/)
 		com.SaintAlfonzo.creativedelight.farm.bucket.WoodenBuckets.register(FMLJavaModLoadingContext.get().getModEventBus());
+		// Mushroom and suspicious stew by the bucket and bottle, from a mooshroom or moobloom (farm/CowMilk)
+		com.SaintAlfonzo.creativedelight.farm.Stews.register(FMLJavaModLoadingContext.get().getModEventBus());
 		// Whale Oil Lamp (fats/)
 		com.SaintAlfonzo.creativedelight.fats.WhaleOilLamp.register(FMLJavaModLoadingContext.get().getModEventBus());
 		com.SaintAlfonzo.creativedelight.cooking.CauldronBoiling.register(FMLJavaModLoadingContext.get().getModEventBus());
@@ -102,6 +104,7 @@ public class CreativeDelight {
 		com.SaintAlfonzo.creativedelight.food.popcorn.PopcornBoxes.register(FMLJavaModLoadingContext.get().getModEventBus());
 		// Wood composters, one per species (farm/composter/, feature_writeup/composting.md); moved from Creative Common (W2-9)
 		com.SaintAlfonzo.creativedelight.farm.composter.WoodComposters.register(FMLJavaModLoadingContext.get().getModEventBus());
+		com.SaintAlfonzo.creativedelight.compat.CherryWood.register(FMLJavaModLoadingContext.get().getModEventBus());
 		// Shipping Bin port (farm/shippingbin/, farming_for_blockheads.md; needs upstream/)
 		com.SaintAlfonzo.creativedelight.farm.shippingbin.ShippingBin.register(FMLJavaModLoadingContext.get().getModEventBus());
 		com.SaintAlfonzo.creativedelight.farm.rabbittrap.RabbitTrap.register(FMLJavaModLoadingContext.get().getModEventBus());
@@ -272,6 +275,7 @@ public class CreativeDelight {
 
 		@SubscribeEvent
 		public static void onItemColors(RegisterColorHandlersEvent.Item event) {
+			com.SaintAlfonzo.creativedelight.farm.Stews.onItemColors(event);
 			if (ModList.get().isLoaded("solapplepie")) {
 				com.SaintAlfonzo.creativedelight.lunchbox.client.LunchboxClient.onItemColors(event);
 			}

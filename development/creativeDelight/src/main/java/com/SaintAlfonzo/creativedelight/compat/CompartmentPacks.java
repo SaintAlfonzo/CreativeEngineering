@@ -2,8 +2,11 @@ package com.SaintAlfonzo.creativedelight.compat;
 
 import com.SaintAlfonzo.creativedelight.CreativeDelight;
 import com.SaintAlfonzo.creativedelight.shared.BuiltInPacks;
+import com.SaintAlfonzo.creativedelight.shared.MemoryPackResources;
+import com.google.common.base.Suppliers;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 import net.minecraftforge.event.AddPackFindersEvent;
 import net.minecraftforge.fml.ModList;
 
@@ -41,6 +44,8 @@ public final class CompartmentPacks {
 	public static void add(AddPackFindersEvent event) {
 		addWorldgen(event);
 		addModData(event);
+		addCropArt(event);
+		addWoodArt(event);
 		List<Row> on = ROWS.stream().filter(Row::on).toList();
 		// Textures built from the installed mods' own art (compat/art/CompartmentArt): client resource pack only.
 		boolean cherry = Compartments.loaded("vinery");
@@ -56,6 +61,29 @@ public final class CompartmentPacks {
 			BuiltInPacks.addFolder(event, root.resolve(row.folder()), CreativeDelight.MOD_ID + ":" + row.folder(), row.title(),
 					Pack.Position.BOTTOM, "Creative Delight");
 		}
+	}
+
+	/** Crop looks made from the player's own Fancy Crops, or vanilla (compat/art/CropArt): above the jars whose files it replaces, below the player's packs (PackOrderWoodArtMixin). */
+	private static void addCropArt(AddPackFindersEvent event) {
+		if (event.getPackType() != PackType.CLIENT_RESOURCES || !com.SaintAlfonzo.creativedelight.compat.art.CropArt.wanted()) return;
+		String id = com.SaintAlfonzo.creativedelight.compat.art.WoodArt.CROP_PACK;
+		event.addRepositorySource((consumer, constructor) -> {
+			// one map for each time the game opens the pack
+			Pack pack = Pack.create(id, true, () -> new MemoryPackResources(id, PackType.CLIENT_RESOURCES, "Creative Delight: crop looks",
+					Suppliers.memoize(com.SaintAlfonzo.creativedelight.compat.art.CropArt::files)), constructor, Pack.Position.TOP, PackSource.BUILT_IN);
+			if (pack != null) consumer.accept(pack);
+		});
+	}
+
+	/**
+	 * Quark's Blossom and Ancient in their new colors (plan_wood_kitchen.md). They replace files of Quark's jar, so the pack
+	 * has to lie above the mods' own files and still below KubeJS and every pack the player picks: no position does both, so
+	 * mixin/minecraft/PackOrderWoodArtMixin moves it right above {@code mod_resources}, whatever options.txt says.
+	 */
+	private static void addWoodArt(AddPackFindersEvent event) {
+		if (!Compartments.loaded("quark")) return;
+		BuiltInPacks.addMemory(event, PackType.CLIENT_RESOURCES, com.SaintAlfonzo.creativedelight.compat.art.WoodArt.PACK, "Creative Delight: Blossom and Ancient wood",
+				Pack.Position.TOP, com.SaintAlfonzo.creativedelight.compat.art.CompartmentArt::quarkSets);
 	}
 
 	/**

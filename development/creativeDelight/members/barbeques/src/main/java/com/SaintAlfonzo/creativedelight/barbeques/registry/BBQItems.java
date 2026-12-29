@@ -46,7 +46,12 @@ public final class BBQItems {
     public static final RegistryObject<Item> TRAY = TRAYS.get(BBQBlocks.Wood.OAK);
 
     static {
-        BBQBlocks.MODDED_BASINS.forEach((id, block) -> ITEMS.register(id, () -> new BlockItem(block.get(), ModItems.basicItem())));
+        moddedItems(BBQBlocks.MODDED_BASINS);
+        moddedItems(BBQBlocks.MODDED_TRAYS);
+    }
+
+    private static void moddedItems(Map<String, ? extends RegistryObject<? extends Block>> blocks) {
+        blocks.forEach((id, block) -> ITEMS.register(id, () -> new BlockItem(block.get(), ModItems.basicItem())));
     }
 
     private static Map<BBQBlocks.Wood, RegistryObject<Item>> blockItems(Map<BBQBlocks.Wood, ? extends RegistryObject<? extends Block>> blocks) {
