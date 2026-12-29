@@ -526,6 +526,12 @@ whose proxy may drop login messages.
 - 2026-12-29: site repository live with a placeholder page; publish script and starter zip built (steps 6, 7); D28 opened (two resource packs whose copies here match no CurseForge file).
 - 2026-12-29: the two resource packs of D28 compared with their CurseForge files: one file differs in each, both on purpose (R40).
 - 2026-12-29: D28 answered (R41); license notice added to the published pack.
+- 2026-12-29: final check: the failure is an AutoModpack client bug. It sends `Accept-Encoding` with a `Range` request and
+  compares the `Content-Range` length with the uncompressed size without looking at `Content-Encoding`; RFC 9110 section
+  14.1.2 counts ranges in compressed bytes, so GitHub's answer is valid. Built from source, `main` (`0eb0206`) fails 7 of
+  7 hosted files; the same source without `Accept-Encoding` on ranged requests gets 7 of 7 with the right sha1. The patch
+  is two lines in `Connection.objectHeaders`. Bug report drafted for the owner to file. GitHub Pages has no way to turn
+  compression off (no setting, no custom headers, type picked by file extension, and AutoModpack's names have none).
 - 2026-12-29: web search. No AutoModpack issue about compression is open. Candidate: Cloudflare Pages built from the
   GitHub repository. Its docs: `application/octet-stream` is not among the compressed types, `Cache-Control: no-transform`
   stops compression, 25 MiB per file, 20,000 files (our largest hosted file is 9 MiB). Not tried.
