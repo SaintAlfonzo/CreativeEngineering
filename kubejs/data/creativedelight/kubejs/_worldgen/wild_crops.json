@@ -332,7 +332,7 @@
 			"features": ["creativedelight:wild/mint_pond"],
 			"requires": "neapolitan",
 			"disable_modifiers": ["neapolitan:add_feature/mint_pond"],
-			"notes": "1 in 62 chunks, about as rare as giant bell peppers; stays in the snowy mountains (owner, 2026-12-27). The mint pond needs a flat grass spot, so rocky peaks are left out by 'grassy'."
+			"notes": "1 try in 4 chunks, Neapolitan's own rate (1 in 62 showed none in a test world; owner, 2026-12-29, wild-crops #28); stays in the snowy mountains (owner, 2026-12-27). The pond needs a flat grass spot at one exact height, so about 1 try in 25 leaves mint: about 10 ponds per 1000 chunks, as rare as giant bell peppers. No pond on snow blocks (groves); rocky peaks are left out by 'grassy'."
 		},
 		"banana": {
 			"label": "Banana",

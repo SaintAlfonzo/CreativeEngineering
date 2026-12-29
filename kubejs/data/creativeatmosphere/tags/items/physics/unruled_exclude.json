@@ -44,7 +44,6 @@
   {"id": "createaddition:copper_rod", "required": false},
   {"id": "createaddition:copper_spool", "required": false},
   {"id": "createaddition:copper_wire", "required": false},
-  {"id": "createaddition:creative_energy", "required": false},
   {"id": "createaddition:electrum_ingot", "required": false},
   {"id": "createaddition:electrum_nugget", "required": false},
   {"id": "createaddition:electrum_rod", "required": false},

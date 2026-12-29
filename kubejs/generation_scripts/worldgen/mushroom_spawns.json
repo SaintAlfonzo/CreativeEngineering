@@ -11,7 +11,7 @@
     "  mode: surface (vegetal_decoration; biomes marked ocean or cave never match) or cave (underground_decoration;",
     "    every biome can match, the placed features search a cave floor below sea level and 13+ blocks under the surface).",
     "  where / add / except / features / disable_modifiers / label / notes: as in wild_crops.json.",
-    "  step: the decoration step, if not the mode's. Lush cave rules need vegetal_decoration: the moss is placed in that step.",
+    "  step: the decoration step, if not the mode's. Lush cave rules need vegetal_decoration: the moss is placed in that step. The huge inky cap of the dark forest needs a step before the trees.",
     "Rates live in the placed features (development/creativeWorldgen packs/<modid>/data/creativeworldgen/worldgen/placed_feature/wild/mushrooms/):",
     "  Morel, inky cap and all colonies are a quarter of their rates before 2026-12-27, about 100 tries per 1000 chunks with",
     "    the caves counted; the huge ones 1 in 40 chunks (owner; plan_food_farming.md 4.22).",
@@ -44,8 +44,16 @@
       "label": "Inky Cap (dark forest)",
       "mode": "surface",
       "where": ["dark_oak forest !mountain"],
-      "features": ["creativeworldgen:wild/mushrooms/inky_cap_patch_sparse", "creativeworldgen:wild/mushrooms/inky_cap_colonies_sparse", "creativeworldgen:wild/mushrooms/huge_inky_cap_sparse"],
-      "notes": "Patch 1 in 5460, colony 1 in 240, huge 1 in 40 chunks."
+      "features": ["creativeworldgen:wild/mushrooms/inky_cap_patch_sparse", "creativeworldgen:wild/mushrooms/inky_cap_colonies_sparse"],
+      "notes": "Patch 1 in 5460, colony 1 in 240."
+    },
+    "huge_inky_cap_dark_forest": {
+      "label": "Huge Inky Cap (dark forest)",
+      "mode": "surface",
+      "step": "fluid_springs",
+      "where": ["dark_oak forest !mountain"],
+      "features": ["creativeworldgen:wild/mushrooms/huge_inky_cap_sparse"],
+      "notes": "1 in 40 chunks. It needs 7 x 7 blocks free 4 to 6 above the ground, which the canopy never leaves (0 of 42 tries), so it is placed before the trees, in the step ahead of vegetal_decoration, and the trees grow around it (owner, 2026-12-29, wild-crops #28)."
     },
     "morel_dark_forest_swamp": {
       "label": "Morel (dark forest, swamps)",

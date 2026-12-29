@@ -11686,6 +11686,7 @@
   "createaddition:cake_base_baked": ["food", "name", "cake", "float/burn", ["floats"]],
   "createaddition:capacitor": ["machine", "name", "capacitor", "sink/fireproof", ["fireproof"]],
   "createaddition:chocolate_cake": ["food", "material", "CAKE/WOOL", "float/burn", ["floats"]],
+  "createaddition:creative_energy": ["metal", "material", "METAL/METAL", "sink/burn", []],
   "createaddition:diamond_grit": ["powder", "tag", "#forge:dusts", "sink/fireproof", ["fireproof"]],
   "createaddition:diamond_grit_sandpaper": ["lavaproof", "name", "diamond", "sink/lavaproof", ["lavaproof"]],
   "createaddition:digital_adapter": ["metal", "material", "METAL/METAL", "sink/fireproof", ["fireproof"]],

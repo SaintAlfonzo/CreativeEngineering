@@ -651,7 +651,7 @@ change, and saving the config file sorts a running JEI again. The `wood` section
 ### 14.4 Technical and creative items
 
 Creative Atmosphere's `OperatorOnlyJEI` reads two generated tags (`tools/item_physics_audit.py`): `physics/jei_operator_only`
-(28 technical, admin and debug items; permission level 2 or more) and `physics/jei_creative_only` (22 creative versions of
+(28 technical, admin and debug items; permission level 2 or more) and `physics/jei_creative_only` (23 creative versions of
 real items; also creative mode). Test IP-64.
 
 ### 14.5 Rules and sort modes in `order.js`

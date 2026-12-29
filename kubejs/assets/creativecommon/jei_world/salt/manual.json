@@ -1,5 +1,5 @@
 {
- "_note": "Hand-written: Salt 1.2.4.1 Dissolving, Melting, ISaltBlock.onSaltRandomTick, Salt$Blocks dissolved states (javap), values from config/salt-common.toml. Melting.meltBlock places water only when the dimension is ultra-warm (bytecode tests ultraWarm(), the config text says water), so outside the Nether a melted block becomes air. Salt clusters and evaporation have Salt's own JEI pages. Pack changes (patcherMod block.SaltBlockTicks, item_merges.md 2.9): Vintage's salt blocks melt like The Salt's, the Salt Layer also dissolves, raw rock salt block never dissolves. Salt dust does not melt ice when used or dispensed (The Salt binds that to its own salt item), so those two rows are gone. Evaporator: Vintage SaltBlock, growth speed 50 (chance 0.5 per random tick); it grows when water is beside and the block above is air, or when a salt layer below 8 sits on it.",
+ "_note": "Hand-written: Salt 1.2.4.1 Dissolving, Melting, ISaltBlock.onSaltRandomTick, Salt$Blocks dissolved states (javap), values from config/salt-common.toml. Salt clusters and evaporation have Salt's own JEI pages. Pack changes (patcherMod block.SaltBlockTicks, item_merges.md 2.9): Vintage's salt blocks melt like The Salt's, the Salt Layer also dissolves, raw rock salt block never dissolves. Melting is Creative Atmosphere's (melting/Melting.java, feature_writeup/melting.md): ice leaves water outside the Nether, packed ice becomes ice, snow loses layers. Salt dust melts one stage by hand (Creative Delight salt/SaltLayerMelt.onUseSalt) and from a dispenser (The Salt's SALT_DISPENSER_BEHAVIOR, registered on salt dust), 4 snow layers at a time (saltMeltSnowLayers). Evaporator: Vintage SaltBlock, growth speed 50 (chance 0.5 per random tick); it grows when water is beside and the block above is air, or when a salt layer below 8 sits on it.",
  "rows": [
   {
    "requires": [
@@ -153,14 +153,95 @@
    ],
    "outputs": [
     {
+     "fluid": "minecraft:water",
+     "amount": 1000,
+     "label": "From ice; nothing is left in the Nether"
+    },
+    {
+     "block": "minecraft:ice",
+     "label": "From packed ice"
+    },
+    {
      "block": "minecraft:air",
-     "label": "Melts away"
+     "label": "Snow melts away, 1 to 3 layers at a time"
     }
    ],
    "notes": [
     "Random tick 40%: melts touching ice or snow",
     "Any salt block, salt lamp or Salt Layer",
-    "Water is only left in the Nether"
+    "Packed ice turns to ice first"
+   ]
+  },
+  {
+   "requires": [
+    "salt",
+    "vintagedelight"
+   ],
+   "inputs": [
+    {
+     "block_tag": "salt:meltables"
+    }
+   ],
+   "action": {
+    "item": "vintagedelight:salt_dust",
+    "label": "Use on the block"
+   },
+   "outputs": [
+    {
+     "fluid": "minecraft:water",
+     "amount": 1000,
+     "label": "From ice; nothing is left in the Nether"
+    },
+    {
+     "block": "minecraft:ice",
+     "label": "From packed ice"
+    },
+    {
+     "block": "minecraft:air",
+     "label": "Snow melts away, 4 layers at a time"
+    }
+   ],
+   "notes": [
+    "Use salt on ice or snow to melt it; uses one",
+    "Packed ice turns to ice first"
+   ]
+  },
+  {
+   "requires": [
+    "salt",
+    "vintagedelight"
+   ],
+   "inputs": [
+    {
+     "item": "minecraft:dispenser",
+     "label": "Facing the block"
+    },
+    {
+     "block_tag": "salt:meltables"
+    }
+   ],
+   "action": {
+    "item": "vintagedelight:salt_dust",
+    "label": "In the dispenser"
+   },
+   "outputs": [
+    {
+     "fluid": "minecraft:water",
+     "amount": 1000,
+     "label": "From ice; nothing is left in the Nether"
+    },
+    {
+     "block": "minecraft:ice",
+     "label": "From packed ice"
+    },
+    {
+     "block": "minecraft:air",
+     "label": "Snow melts away, 4 layers at a time"
+    }
+   ],
+   "notes": [
+    "A dispenser melts the block in front; uses one",
+    "Packed ice turns to ice first"
    ]
   },
   {

@@ -177,7 +177,7 @@ saturation [0.8], Chocolate and Vegetable pancake servings 4 / 0.6 [3 / 0.6], ho
 
 ### 5.4 Loot, worldgen, villages, trades, names
 
-- Dark seeds: `minecraft:chests/ancient_city` and `ancient_city_ice_box`, share 0.03, one seed. Pale seeds: the 11
+- Dark seeds: `minecraft:chests/ancient_city` and `ancient_city_ice_box`, share 0.01, one seed. Pale seeds: the 11
   `skyvillages:chests/sky_village_*` tables and `cloudstorage:chests/loot_balloon`, same share (`rusticdelight/loot.js`;
   marked for the loot overhaul, TODO). Crates and bags of the new colors unpack like the base ones.
 - Rare Wandering Trader offer: Pale or Dark seeds, 1 seed for 48 emeralds (5 until 2026-11-02, 5.11), 3 uses (`rusticdelight/trades.js`). The port keeps
@@ -306,7 +306,7 @@ rows, 3 golden routes, no missing incomplete item; every touched startup and cli
 | Decision | Result |
 |---|---|
 | Stackable Pancake as the pancake family base (`merges/baking #2`) | No. Every pancake keeps its own recipes; the family rule is written without a base item |
-| Pale / Dark seed rarity | Very rare, 95th to 99th percentile. Chests (ancient city, ice box, sky villages, cloud balloon): 1 seed, share 0.03 [0.04, 1-3] in `rusticdelight/loot.js`. Wandering Trader: 1 seed, 48 emeralds [5], rare pool, 3 uses, `rusticdelight/trades.js` |
+| Pale / Dark seed rarity | Very rare, 95th to 99th percentile. Chests (ancient city, ice box, sky villages, cloud balloon): 1 seed, share 0.01 [0.04, 1-3] in `rusticdelight/loot.js`. Wandering Trader: 1 seed, 48 emeralds [5], rare pool, 3 uses, `rusticdelight/trades.js` |
 | Pancake recolours (`merges/baking #1`) | Accepted as they look |
 | Syrup stack size | 64 [16]: `rusticdelight:syrup` in `FOOD_OVERRIDES` of `tools/gen_stack_sizes.py`, `stack_sizes.json` regenerated (startup script, full restart) |
 | Syrup recipe / sap change | Pinned until Dreams & Desires sap, rubber and Myrtwood rubber are integrated |

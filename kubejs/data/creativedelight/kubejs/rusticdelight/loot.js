@@ -3,7 +3,7 @@
 // Rustic Delight 1.7.0 chest loot (feature_writeup/rustic_delight.md 5.4). The upstream jungle temple, village and
 // shipwreck seed swaps are not ported (members/rustic bake_upstream.py); the Pale and Dark seeds come only from these
 // chests and the Wandering Trader (economy/wandering_trades.js), so the wild and giant pepper patches stay base
-// colours. Very rare (owner, 95th to 99th percentile): one seed, share 0.03. Marked for the loot overhaul (TODO loot).
+// colours. Very rare (owner, 95th to 99th percentile): one seed, share 0.01. Marked for the loot overhaul (TODO loot).
 //
 // The rules sit in a callback, so nothing leaks into the top-level scope all server scripts share.
 
@@ -24,7 +24,7 @@ global.LOOT.rules(function (L) {
 
 	// Dark seeds: ancient city chests (the sculk chests and the ice box)
 	;['minecraft:chests/ancient_city', 'minecraft:chests/ancient_city_ice_box'].forEach(function (table) {
-		L.add(table, i.dark_bell_pepper_seeds, { share: 0.03, count: 1 })
+		L.add(table, i.dark_bell_pepper_seeds, { share: 0.01, count: 1 })
 	})
 	// Pale seeds: sky village house chests and the cloud balloon chest
 	// (Sky Villages is a data folder of the pack, kubejs/data/skyvillages, so there is no mod to ask for)
@@ -34,6 +34,6 @@ global.LOOT.rules(function (L) {
 	// G5 end
 	if (global.has('cloudstorage')) SKY.push('cloudstorage:chests/loot_balloon')
 	SKY.forEach(function (table) {
-		L.add(table, i.pale_bell_pepper_seeds, { share: 0.03, count: 1 })
+		L.add(table, i.pale_bell_pepper_seeds, { share: 0.01, count: 1 })
 	})
 })

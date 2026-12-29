@@ -514,10 +514,8 @@ recipe and its cake-from-slices craft are removed first (`neapolitan/item_merges
 - Salt: Vintage Salt Blocks already placed stay in the world and drop The Salt's block. The Salt's own melting /
   dissolving of a dropped salt item does not apply to salt dust.
 - Salt merge gaps (audit 2026-10-26):
-  - Open, owner to decide: using salt on ice or snow, or dispensing it, no longer melts it. The Salt binds right-click
-    melting (`SaltItem.useOn`) and the dispenser behavior to `salt:salt` itself, not the tag, so salt dust does
-    neither. The two world JEI rows that promised it are removed. Fix if wanted: a Creative Common use-on / dispenser hook
-    for `#forge:salts`.
+  - Closed 2026-12-29 (`seasoning #40`): salt dust melts ice and snow one stage by hand and from a dispenser (Creative
+    Delight `SaltLayerMelt`); the two world JEI rows are back.
   - Open, minor: the Salt Layer has a block item ("Salt Layer", Vintage's creative tab). It drops salt dust
     (1 per layer), not itself.
   - Closed 2026-10-26: layer and Vintage salt blocks melt / dissolve, old Vintage Salt Blocks stop growing layers,

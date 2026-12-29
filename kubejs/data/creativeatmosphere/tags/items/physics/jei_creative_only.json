@@ -12,6 +12,7 @@
   {"id": "create:creative_fluid_tank", "required": false},
   {"id": "create:creative_motor", "required": false},
   {"id": "create_dd:creative_casing", "required": false},
+  {"id": "createaddition:creative_energy", "required": false},
   {"id": "immersiveengineering:capacitor_creative", "required": false},
   {"id": "littlelogistics:creative_capacitor", "required": false},
   {"id": "pneumaticcraft:creative_compressed_iron_block", "required": false},

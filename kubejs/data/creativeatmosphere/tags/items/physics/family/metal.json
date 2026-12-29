@@ -921,6 +921,7 @@
   {"id": "createaddition:accumulator", "required": false},
   {"id": "createaddition:alternator", "required": false},
   {"id": "createaddition:brass_rod", "required": false},
+  {"id": "createaddition:creative_energy", "required": false},
   {"id": "createaddition:digital_adapter", "required": false},
   {"id": "createaddition:electric_motor", "required": false},
   {"id": "createaddition:electrum_amulet", "required": false},

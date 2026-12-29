@@ -110,8 +110,10 @@ ServerEvents.tags('worldgen/structure', function (e) {
 	// Air-only trim (Creative Common TemplateTrim#trimAir): only air in columns with nothing solid is dropped. Terralith's
 	// spire (adaptation none) saves a 94x98 air box around its base layer that cut a square notch into the hills; the
 	// full trim would also drop the snow on its upper layers (110 to 273 snow-only columns per layer, resting on the
-	// layer below), so it gets this one and keeps its own adaptation.
-	global.tags.add(e, 'creativeworldgen:template_trim/air', ['terralith:spire'])
+	// layer below), so it gets this one and keeps its own adaptation. The witch village (fixed height 68) no longer carves
+	// (packs/villagesandpillages, structures/terrain #8); 4,725 of its pieces' 11,830 saved air blocks are in columns without
+	// a block, so beside a hill only the columns of a path, house or tree are opened, not the whole box.
+	global.tags.add(e, 'creativeworldgen:template_trim/air', ['terralith:spire', 'villagesandpillages:village_witch'])
 
 	// Sunk starts: start_height below 0 sinks these templates into the ground on purpose, and the beard levels the ground
 	// at the surface they were projected to instead of at their sunk bottom layer (Creative Common TerrainAdaptation#sink).

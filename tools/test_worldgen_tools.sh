@@ -5,6 +5,7 @@
 #   3. EarthFillTest: earth-fill and water-fill counting, template earth and water through rotation, pool elements, overrides, seabed
 #   4. node: CEConfig [worldgen.debug] structureDensity scales every set's rate exactly (tools/structure_density_check.js)
 #   5. TerrainAdaptationTest: template trim (kinds, columns, real ported templates), tag precedence, distance fields, soft beard vs vanilla
+#  5b. the witch village override: the mod's own file but for the terrain carving
 #   6. MetaTest: meta structures (codec on the real meta_structures.json and bad input, the anchor's frequency roll, reach and clearance)
 #   7. FitTest: biome fits (the node sim's staged fits parsed by StructureBiomeFits, bad input, fit unions, value-based membership)
 #   8. LocateTest: locate counters (misses before a hit, stages, batch capture) and Distant Horizons' fake seabed roll
@@ -53,6 +54,18 @@ echo "== 4. debug structure density"
 node tools/structure_density_check.js || status=1
 echo "== 5. terrain adaptation + template trim"
 java -cp "$T/stub:$T/test:$CP" com.SaintAlfonzo.creativeworldgen.worldgen.TerrainAdaptationTest "$ROOT" 2>&1 | grep -E '^(ok|FAIL|ALL|[0-9]+ FAILED)|Exception|Error' || status=1
+echo "== 5b. witch village: Villages & Pillages' own structure file without the carving"
+python3 - <<'PY' || status=1
+import glob, json, sys, zipfile
+ours = json.load(open('development/creativeWorldgen/src/main/resources/packs/villagesandpillages/data/villagesandpillages/worldgen/structure/village_witch.json'))
+mod = json.loads(zipfile.ZipFile(glob.glob('mods/villagesandpillages-*.jar')[0]).read('data/villagesandpillages/worldgen/structure/village_witch.json'))
+ours.pop('__comment')
+none = ours.pop('enhanced_terrain_adaptation') == {'type': 'yungsapi:none'}
+mod.pop('enhanced_terrain_adaptation')
+ok = none and ours == mod and ours['start_height'] == {'absolute': 68}
+print('ok   no carving, height 68, the rest as in the mod' if ok else 'FAIL the override differs from the mod\'s file in more than the carving')
+sys.exit(not ok)
+PY
 echo "== 6. meta structures"
 java -cp "$T/stub:$T/test:$CP" com.SaintAlfonzo.creativeworldgen.worldgen.MetaTest "$ROOT" 2>&1 | grep -E '^(ok|FAIL|ALL|[0-9]+ FAILED)|Exception|Error' || status=1
 echo "== 7. biome fits"

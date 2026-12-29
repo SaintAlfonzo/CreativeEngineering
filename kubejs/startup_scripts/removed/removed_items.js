@@ -84,7 +84,6 @@ global.removedItems.push(
 	i.nugget_copper_ie,
 	i.crushed_quicksilver_pile,
 	i.createaddition_spool,
-	i.creative_energy,
 	i.festive_spool,
 	i.gold_spool,
 	i.electrum_spool,

@@ -50,6 +50,10 @@ docs; nothing was run. Check each premise again before editing.
 | L27 | `pack/server #21` | Moves to the building update | 2026-12-29 | AskUserQuestion |
 | L28 | `farming/wild-crops #4` | The trader keeps the strawberry and salmonberry pips; the note is corrected | 2026-12-29 | AskUserQuestion |
 | L29 | `food-tuning #15` | Fill the Food Dictionary sort now from today's JEI order | 2026-12-29 | AskUserQuestion |
+| L30 | `structures/rates-and-groups #1` | Option B of [underground_rates.md](todo/leftovers_1_4_0/underground_rates.md): about a third fewer (was LD1) | 2026-12-29 | owner, relayed by session "Coordinator" |
+| L31 | same row, underground bunker | "yes, let it generate rarely, prioritize generation under mountains and other high terrain" (was LD2) | 2026-12-29 | owner, relayed by the same session |
+| L32 | `misc-gameplay #7` | "Everywhere": 45 s of air, then 1 heart every 3 s on any End trip without both a diving helmet and a filled backtank (was LD3) | 2026-12-29 | owner, relayed by the same session |
+| L33 | `tooltips #29` | The 17 families of [tip_families.md](todo/leftovers_1_4_0/tip_families.md) as listed. "other defaults are approved": Nether and End tips hidden in the book until the first visit, no librarian gift, 20% per library chest, 30% per librarian house chest, 2% per dungeon chest (was LD4) | 2026-12-29 | owner, relayed by the same session |
 
 ## Premise results for the build rows
 
@@ -70,7 +74,7 @@ unanswered decision is skipped and reported; the rest of its step goes on.
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
 | 1 Cleanup | The 81 table rows and the seven "already built" rows: `S+` marks from the [run doc](testing/scratch_run_2026-12-28.md), log lines, statuses, rekeys (L2, L4, L10, L24, L26, L27; `seasoning #46` -> `food_additions`), closes (L25), the `wild-crops #4` docs; new rows for L6, L13, L21 (magic review) and L26, and for LB-25 if none exists | `doc-pass` | done 2026-12-29 | - | none |
-| 2 Scripts and data | `creativedelight/members #14` (seed share 0.01), `seasoning #40` (two salt JEI world rows), `jei-coverage #34`, `structures/rates-and-groups #1`, `structures/terrain #8`, `wild-crops #28` | agent | no | not run | rates of `rates-and-groups #1` wait for the owner's pick (L15) |
+| 2 Scripts and data | `creativedelight/members #14` (seed share 0.01), `seasoning #40` (two salt JEI world rows), `jei-coverage #34`, `structures/rates-and-groups #1`, `structures/terrain #8`, `wild-crops #28` | agent | all but `rates-and-groups #1`, installed 2026-12-29: [results](todo/leftovers_1_4_0/step2_results.md) | not run | none |
 | 3 Creative Common and Brewing | `potions/potions #7`, Common keys and tags that later steps need | agent | no | not run | none |
 | 4 Creative Delight | `farming/crops #46`, `#33` (copy the five picked PNGs, [sheet](../textureswapper/eval/watering_cans/sheet.png), `sources.csv` rows), `cakes-and-pies #1`, `ingredients #45`, `cans/canning #20` (Java), `cans/canning #1` leftover, `dishes/jams #3`, `ports/fungiport #2` names, `dishes/meals #10`, `#37`, `seasoning #45`, `crops #73`, the LB-25 lunchbox bug | agent | no | not run | none |
 | 5 Other jars | Atmosphere: `gameplay/tnt-and-portal #1` (64), `misc-gameplay #7`. Raspberry Pie: `tooltips #42`, AppleSkin can line of `ui/tooltips #2`. Compat: `interface #32`, `items/storage-and-item-loss #5`; `ui/tooltips #2` rest. Owning jar or script: `echo-gear #1`, `gear-tuning #14`, `wood-recipes #11`, `creative-compat-publish #66`, `#67`, `mod-integration #264`, `food-tuning #91`, `food-tuning #15` | agent | no | not run | none |
@@ -113,3 +117,4 @@ and whether a changelog bullet was added.
 - 2026-12-29: of the pack's creative items only `createaddition:creative_energy` and a tab icon are outside both JEI tags.
 - 2026-12-29: step 1 done: 81 table rows and the seven built rows have status, tier and log; 8 new rows (`cakes-and-pies #11`, `pancakes #1`, `tooltips #43`, `#44`,
   `potions #12`, `dairy-fats-and-batter #15`, `food-tuning #92`, `storage-and-item-loss #22` for LB-25); [seasoning_effects.md](seasoning_effects.md) added. Flavor pair bonuses stay (B51).
+- 2026-12-29: step 2 built except the underground groups (L30, L31 answered after it). WG-44 now expects 3 river and 2 beach tries a chunk.

@@ -15,11 +15,11 @@ physics tags. "Differs" = the family's behavior is not what the item does now.
 
 | Items | In a physics tag now | Differs from family | Mod default only | Unclassified |
 |---|---|---|---|---|
-| 19958 | 18512 | 704 | 0 | 0 |
+| 19959 | 18512 | 705 | 0 | 0 |
 
 | Rung | Items |
 |---|---|
-| material | 8760 |
+| material | 8761 |
 | tag | 3282 |
 | name | 2256 |
 | override | 1259 |
@@ -49,7 +49,7 @@ physics tags. "Differs" = the family's behavior is not what the item does now.
 | lavaproof | sink | lavaproof | 1063 | obsidian, nether and end stone, quartz, diamond, netherite, code fire-resistant blocks (R29), specials (R31, R34); was refractory (R33); stony blocks narrowed by P7 |
 | lavaproof_float | float | lavaproof | 457 | code fire-resistant non-block items (R29), purpur (R31), manaweave (R35), floating specials (R34) |
 | stone | sink | fireproof | 1895 | overworld stone, cobblestone, deepslate, overworld ores, stone tools, dead coral (P7, R31) |
-| metal | sink | fireproof | 4259 | ingots, plates, metal blocks, metal parts and tools, Create components (R12), compasses (R31) |
+| metal | sink | fireproof | 4260 | ingots, plates, metal blocks, metal parts and tools, Create components (R12), compasses (R31) |
 | machine | sink | fireproof | 822 | composite devices: circuits, storage, computers, electronics, redstone components (R3) |
 | masonry | sink | fireproof | 1322 | fired clay, bricks, terracotta, concrete, tiles, plaster, sandstone, smooth stone (R6) |
 | earth | sink | fireproof | 400 | sand, gravel, dirt, mud, clay, ash, soot, soul sand, loose mineral |
@@ -141,6 +141,7 @@ Sorted by items needing attention (unclassified + mod default + differs).
 | corn_delight | 24 | 24 | 0 | 0 | 1 | food 17, produce 2, foliage 2 |
 | create_enchantment_industry | 6 | 6 | 0 | 0 | 1 | metal 2, container 2, fiber 1 |
 | create_factory | 21 | 20 | 0 | 0 | 1 | food 21 |
+| createaddition | 25 | 21 | 0 | 0 | 1 | metal 10, food 4, fuel 3 |
 | creativecompat | 19 | 18 | 0 | 0 | 1 | fiber 18, packed 1 |
 | decorative_blocks | 46 | 44 | 0 | 0 | 1 | wood 31, nether_wood 8, metal 4 |
 | exposure | 19 | 18 | 0 | 0 | 1 | fiber 12, machine 4, wood 2 |
@@ -198,7 +199,6 @@ Sorted by items needing attention (unclassified + mod default + differs).
 | create_questing | 1 | 1 | 0 | 0 | 0 | fiber 1 |
 | create_tweaked_controllers | 1 | 1 | 0 | 0 | 0 | machine 1 |
 | create_vibrant_vaults | 101 | 101 | 0 | 0 | 0 | metal 101 |
-| createaddition | 24 | 21 | 0 | 0 | 0 | metal 9, food 4, fuel 3 |
 | createappliedkinetics | 13 | 13 | 0 | 0 | 0 | machine 11, stone 2 |
 | createdeco | 612 | 612 | 0 | 0 | 0 | masonry 416, metal 186, lavaproof 8 |
 | createframed | 170 | 34 | 0 | 0 | 0 | glass 136, wood 17, metal 17 |
@@ -1342,6 +1342,12 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
 | `cake_paste` | food (name) | sink/burn | float/burn |
+
+### createaddition (1)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `creative_energy` | metal (material) | sink/burn | sink/fireproof |
 
 ### creativecompat (1)
 
