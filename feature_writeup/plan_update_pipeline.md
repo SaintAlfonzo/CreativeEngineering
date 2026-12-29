@@ -214,6 +214,119 @@ instance's `instance.json`).
   that brings `pack_config/` to an existing install has no record yet, so it replaces every functional config that
   differs, player edits included (agent default, unconfirmed).
 
+## AutoModpack (2026-12-28; source 0eb0206 of 2026-12-26 and its docs read, nothing installed or run)
+
+[AutoModpack](https://github.com/Skidamek/AutoModpack) (LGPL-3.0-or-later): a mod on the server and the client. The
+server publishes its pack over the Minecraft port; the client installs it on join and later updates at game start,
+before mods load.
+
+- **Versions:** 1.19.2 Forge is supported. Newest release for it 4.0.7 (2026-10-23); the v5 line the docs describe is
+  beta (5.0.0-rc.11, 2026-12-24).
+- **Files:** default is server `mods/` (server-only exclusion reads Fabric metadata) and `kubejs/` without
+  `server_scripts`. Configs, resource packs and client-only mods are added by hand
+  (`automodpack/host-modpack/main/`). Pack mods load on the client from `automodpack/client/active/mods/`, not `mods/`.
+  It removes only files it installed.
+- **Downloads:** Modrinth / CurseForge first; the server sends the rest (our 21 jars, about 30 MB, plus scripts and
+  configs). `fallback-downloads = true` (default) also lets it send third-party jars, blocked ones included; `false`
+  stops that, and blocked CurseForge files open in the player's browser.
+- **Configs:** `editable` (default `options.txt`, `config/**`) keeps player changes until the server's file changes (our
+  R4); `merge` (v5 after rc.10) sets single keys, which `pack_config/` cannot.
+- **Trust:** pinned server fingerprint in the address; the server can put any code on players' machines. Jars on
+  neither site are listed with a 10 s delay (our 21).
+- **First join:** an empty Forge instance with the AutoModpack jar, or an exported starter pack (`.mrpack` lists
+  ATLauncher). Existing instances keep old jars in `mods/` unless the player ticks "Move to Timeline".
+- **Pack conflicts found by reading:**
+  [StaleJarHandles](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/StaleJarHandles.java)
+  only closes handles of jars in `mods/`, so a Linux client with about 420 pack jars elsewhere may hit the GLFW crash
+  again. `upstream/` goes through the pack (R22). The pack version handshake and
+  `pack_config/` would overlap with its update and editable rules.
+- **Not checked:** behavior with our pack, load order against `PackConfigApply`, ATLauncher starter import.
+
+## Publishing, server setup and sharing (planned, not tried; R33 to R39)
+
+**Each update, on the owner's machine** (one script, `releases #11`):
+
+1. `build_deploy.py` stages the payload; its client part is copied to the publishing folder (outside this instance).
+2. The script asks for the password in the owner's own terminal (never through an agent or a command argument) and
+   decrypts the signing key into a memory-only folder.
+3. The unmodified AutoModpack jar runs without Minecraft, publishes, and exports the static files with their signature.
+   The script removes the plain key, also when a step fails.
+4. The script lists new, changed and removed files and checks the signature's fingerprint against the recorded one. The
+   owner confirms; then it pushes to `SaintAlfonzo.github.io`.
+
+**Server, once hosted (last step, R38):**
+
+1. Install the pinned AutoModpack jar; write `automodpack/server.toml` from [automodpack_audit.md](automodpack_audit.md)
+   with `modpack-host = false`, `connection-mode = "HTTP"`, the GitHub Pages address as `advertised-host`, port 443, and
+   `[secrets] validate = false`. The server gets no signing key of ours.
+2. Join once with a clean starter instance.
+3. Make the invite: the server's address plus the fingerprint of the owner's key (`<address>#amp2=<fingerprint>`), and
+   send it to players privately (R20). Never run `/automodpack invite` on the game server: it would print that server's
+   own key.
+
+## Player invite pipeline (R24; planned, not tried)
+
+1. Player imports the release link in ATLauncher (a MultiMC-format zip: AutoModpack jar, `client.toml` presets, name,
+   art, memory, Java arguments).
+2. Player presses Play, adds the server with the invite address, presses Install; AutoModpack downloads everything
+   (blocked CurseForge files through the browser).
+3. Player closes the game and starts it again, then joins.
+
+## Review for holes (2026-12-28; AutoModpack rc.11 source and docs, our code; nothing run)
+
+D21 to D27 are answered: R33 to R39.
+
+**Found, answered by the owner:**
+
+- **Signing needs no modified AutoModpack (D21, D22).** The jar runs without Minecraft (`Server.main`), and `export-http`
+  writes the pack plus a signature for any static web host (`HttpExporter`). Published that way from the owner's machine,
+  the signing key never reaches the game server. A game that knows the fingerprint refuses a missing signature or
+  another key (`ManifestFetcher.judgeSignature`). The game server only names the download address
+  (`modpack-host = false`, `connection-mode = "HTTP"`). Needs `[secrets] validate = false`: whoever has the address can
+  download the files.
+- **A broken update can lock a player out (D23).** With R18 the game starts with the files on disk and asks for updates
+  only on join, so a pack that crashes at start cannot fetch its own fix.
+- **R31 switches off more than the version screen (D24).** The settings store reads which client configs are the
+  player's from `pack_config/_player_files.txt`, and pushed defaults (`releases #7`) use the same list. AutoModpack's
+  `editable` replaces a player's file whenever ours changes. `kubejs/pack_version.txt` does reach clients.
+- **Players on 1.3.0 have no migration path (D25).** The zip makes a new instance. Worlds, maps and waypoints stay behind.
+- **The invite belongs to one address (D26).** Moving hosts changes the address, and every player needs a new invite.
+- **Losing the signing key** gives the server a new identity; every player must remove the old pin (D27).
+
+**Agent defaults (say so to change one):**
+
+- Moving to the new instance: the settings store brings back options, keybinds and client configs only. The landing page
+  lists the folders to copy by hand (single-player worlds, Xaero maps and waypoints, Distant Horizons data).
+- The settings-saving join (R37) needs AutoModpack not required on the server for that time.
+- The pack is built from the staged client payload of `build_deploy.py`, not from the live server's folders: it already
+  leaves out dev files and includes the client-only parts (resource packs).
+- AutoModpack never goes into this dev instance; the publishing copy runs in its own folder.
+- Release order: back up the world, stop the server, upload the signed pack, update the server, wait 10 minutes after
+  the upload, start it, join once, tell players. GitHub Pages caches each file for 10 minutes; a game that gets a mix of
+  old and new files stops with a "pack is updating" error and installs nothing (`PackUpdatingException`, from source).
+  A bad release is undone by publishing a fixed or older payload as a new signed version.
+- A new AutoModpack version is a hand swap of one jar by each player: it does not ship its own jar, and its self-updater
+  only runs while no pack is active. So rc.11 stays until a fix is needed.
+- Two resource packs are on neither site. `Quark Programmer Art.zip` is not ours and is switched off here, so it stays out
+  (R3, enabled packs only). `CE2 Iron Armor Fix.zip` (two iron armor textures) ships from our file host.
+- Players must add the server with the full invite address. A plain address trusts whatever key answers first.
+- GitHub Pages ([limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)): 1 GB per
+  site, 100 GB a month (soft), one such site per account. The landing page never shows the server address or the invite,
+  and goes live only when R30 allows. Everything in the repository is public, unpublished jars included.
+
+**Accepted risks:** the encrypted key has no second copy (R39), so a lost disk or forgotten password means a new invite for
+every player. A hacked game server could offer an older pack that we signed (inference from the source, not tested).
+
+**Closed by reading:** the Distant Horizons updater is off in our config. Kotlin for Forge (nested `kfflang`) is the only
+jar with an early-loading service.
+
+**For the trial (`releases #9`):** Kotlin for Forge from AutoModpack's folder; the Linux window crash
+([StaleJarHandles](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/StaleJarHandles.java)
+was written for jars in `mods/`); a pack published without Minecraft (it records no loader or game version); an update that
+crashes at start, then its fix; a game server whose own key differs from the pack's (from source: only the pack's
+signature is compared with the invite); an unsigned and a wrongly signed pack; Packet Fixer beside AutoModpack's login; a host
+whose proxy may drop login messages.
+
 ## Owner rulings
 
 | # | Item (owner's words) | Ruling | Date | Source |
@@ -234,6 +347,29 @@ instance's `instance.json`).
 | R14 | D11 "look good" | The server stores `options.txt` (keybinds, video, resolution, sounds) plus the client configs `CONFIG_CLASSES` marks as player settings | 2026-12-13 | chat 2026-12-13 |
 | R15 | D12 "look good" | The client asks once on join ("Save your settings on this server?"), saves again on later joins; after an update or fresh install one confirmation screen restores them, then asks to restart | 2026-12-13 | chat 2026-12-13 |
 | R16 | "keep pack config" | Configs ship in `pack_config/` (ATLauncher-owned, replaced each update) and Creative Common copies them into `config/` (the player's copy) per R4; only the early-read perf configs ship directly in `config/` (step 4b) | 2026-12-13 | chat 2026-12-13 |
+| R17 | "automodpack is absolutely the best choice for updates at this point in pack development. curseforge publishing and a built version in the app for stable versions will be the end goal, but many mods are not ready for publish yet and will remain private" | AutoModpack updates players now, after an audit, its version clamped; CurseForge publishing later for stable versions | 2026-12-28 | chat 2026-12-28 |
+| R18 | "updates wait til a player joins" | Client preset `update-selected-modpack-on-launch = false` | 2026-12-28 | chat 2026-12-28 |
+| R19 | "purge any discord integration in the pack" | No Discord integration ships (`releases #8`) | 2026-12-28 | chat 2026-12-28 |
+| R20 | "/automodpack invite <address> will be used, mark this as the final step in server setup and sharing" | Players get the pinned address from `invite`; it is the last step of server setup | 2026-12-28 | chat 2026-12-28 |
+| R21 | "i will sign every update" | Each update is signed by the owner with a key kept off the server; design not written, needs a modified AutoModpack | 2026-12-28 | chat 2026-12-28 |
+| R22 | "donor jars come from the server" | The AutoModpack pack includes `upstream/*.jar`; DonorJars stays as the fallback (replaces the audit section's "upstream/ must stay with DonorJars") | 2026-12-28 | chat 2026-12-28 |
+| R23 | "automodpack will download the blocked mods, linux and windows testing is needed for forced browser download exactly as atlauncher does it" | The 9 blocked mods come through AutoModpack, not the starter pack; its browser download is tested on Linux and Windows against ATLauncher's behavior | 2026-12-28 | chat 2026-12-28 |
+| R24 | "a release link will be imported into atlauncher by players, the zip will populate all atlauncher flavor data and memory/other pack settings, and the bootstrap AMP instance will download all needed files on server invite, a reboot will bring the player into the instance ready to join" | Player invite pipeline (section "Player invite pipeline") | 2026-12-28 | chat 2026-12-28 |
+| R25 | "a test of the AMP transfer and of the pack zip link import is needed" | Both tested in the trial (`releases #9`) | 2026-12-28 | chat 2026-12-28 |
+| R26 | D14 "5.0.0-rc.11" | AutoModpack pinned at 5.0.0-rc.11 on server and players | 2026-12-28 | prompt 2026-12-28 |
+| R27 | D15 "build this and include it in the github download as soon as pack testing is started. finish pipeline before players join" | The signed-update check is built into the starter download from the start of pack testing; no player joins before the pipeline is finished | 2026-12-28 | prompt 2026-12-28 |
+| R28 | D18 "needs investigation on this machine on ideal ram amount, coordinated investigating on other machines and OSs. none for now, pinned as a tsting item" | Memory is a testing item: measured here and on other machines and systems before the zip sets it; no launch commands in the zip (read from "none for now") | 2026-12-28 | prompt 2026-12-28 |
+| R29 | D17 "This project's repo" | The starter zip is a release of this repository | 2026-12-28 | prompt 2026-12-28 |
+| R30 | D20 "after cleanup, define info cleanup removes" | Players get the link only after `publish-readiness #2` is done | 2026-12-28 | prompt 2026-12-28 |
+| R31 | D16 "off, keep code, ensure saving user configs and prompt is still enabled" | `pack_config/` copying and the version screen off on the AutoModpack route; the player settings store keeps saving client configs and prompting | 2026-12-28 | prompt 2026-12-28 |
+| R32 | D19 "Yes, both" | Whitelist and online mode required | 2026-12-28 | prompt 2026-12-28 |
+| R33 | D21 "Sign here, stock jar (Recommended)" | The pack is built and signed on the owner's machine with the unmodified AutoModpack and served as static files; no fork (replaces "needs a modified AutoModpack" in R21 and the jar check in R27) | 2026-12-29 | prompt 2026-12-29 |
+| R34 | D22 "a github pages would be a new project that acts as a landing page for the install of the pack correct? if so use this choice" | GitHub Pages: a new repository `SaintAlfonzo.github.io` holds the install landing page and the pack files. The condition holds: a user site is served at the root of its address | 2026-12-29 | prompt 2026-12-29 |
+| R35 | D23 "On at game start (Recommended)" | Client preset `update-selected-modpack-on-launch = true` (replaces R18) | 2026-12-29 | prompt 2026-12-29 |
+| R36 | D24 "Keep it on (Recommended)" | `pack_config/` stays on and AutoModpack only delivers the folder (replaces that part of R31); `releases #13` is no longer needed | 2026-12-29 | prompt 2026-12-29 |
+| R37 | D25 "upgrade instance, ensure player settings are saved on server, then reinstall to test entire pipeline on player machine" | Players on 1.3.0: first update the old instance and join once so the settings store saves their settings, then install fresh from the starter zip. The first player to do so is the full pipeline test. (Agent reading, unconfirmed: the old instance is updated with the `build_deploy.py` payload as before, not with AutoModpack) | 2026-12-29 | prompt 2026-12-29 |
+| R38 | D26 "server hosting and invites are the last step. the server invite will point to whatever host when up and running" | No domain is bought for this; the invite is made last, for the address of the host in use. A later address change means new invites | 2026-12-29 | prompt 2026-12-29 |
+| R39 | D27 "encrypted file on this computer, prompt for my password when signing an update" | The signing key is kept encrypted on the owner's machine; the publish script asks for the password each time | 2026-12-29 | prompt 2026-12-29 |
 
 ## Order
 
@@ -246,6 +382,11 @@ instance's `instance.json`).
 | 4b | `releases #5` | agent | 2026-12-24 | headless only | R13 first-run rule: early-read configs (FerriteCore, ModernFix, Rubidium, ImmediatelyFast, Packet Fixer; check each mod) ship directly in the pack's `config/` as CurseForge overrides, so a first install has them before any code runs (ATLauncher replaces override files on each update, which suits these technical files); everything else stays in `pack_config/` |
 | 4c | `releases #6` | agent | 2026-12-24 | headless only | player settings store on the server (R12); blocks the first public update that carries `pack_config/` |
 | 5 | `releases #5` | agent / owner | no | not run | CurseForge export: own mods as projects, pack built in the CurseForge App, resource packs in, no shaders (R3) |
+| 6 | `releases #11` | agent | no | not run | publish script, then the landing page repository (owner creates it) |
+| 7 | `releases #10` | agent | no | not run | starter zip script; memory value waits for `releases #12` |
+| 8 | `releases #9` | agent | no | not run | trial on a throwaway server and client; needs steps 6 and 7 and the owner's go |
+| 9 | `releases #9` | owner / one player | no | not run | R37 on a player's machine (Windows and Linux); needs step 8 |
+| 10 | `releases #5` | owner | no | not run | host chosen, server set up, invites sent (R38); link public only after R30 |
 
 ## Running changes
 
@@ -266,3 +407,37 @@ instance's `instance.json`).
 - 2026-12-13: R16 keep the pack_config split; milestone writeup pass.
 - 2026-12-13: donor count is 11 since Large Meals was bundled (R11 replaced); `tooling/generators-and-tests #12` set Testing (built as R6). Milestone writeup: deploy.md "Player updates (CurseForge)", tests PLU-01 to PLU-04.
 - 2026-12-24 (plan_1.4.0_setup step 7): 4b built: `build_deploy.py --config split` is the default, `EARLY_CONFIGS` (ten files, found by scanning every mixin plugin for config file names) ship in `config/`, the rest only in `pack_config/`; files that moved are not removals. 4c built: player settings store (Creative Common `playersettings/`), deploy.md "Player settings kept on the server", PLU-05 to PLU-07. Agent defaults: one copy per player and world; the host of a single-player world is skipped; a server cannot write any file the client's own list does not name.
+- 2026-12-28: routes rechecked at the owner's question (docs and ATLauncher source read, nothing built).
+  CurseForge's [code and file safety policy](https://support.curseforge.com/support/solutions/articles/9000305672-code-and-file-safety-policy):
+  mods fetch JARs at runtime only from the CurseForge or Modrinth API, every address is written in code, no scripts or
+  programs fetched. So a CurseForge-published updater reading a GitHub manifest is out, and whether DonorJars' direct CDN
+  URLs pass is open (R10). ATLauncher also checks Technic and FTB packs for updates; no FTB submission route found;
+  a Technic zip would redistribute every jar in it. packwiz-installer (not a mod, pre-launch command) stays possible.
+- 2026-12-28: donor downloads: Modrinth's API needs no key and finds a file by sha1 (one lookup tried), covering 10 of
+  the 13 donors.csv jars; the CurseForge API needs a per-developer key that its terms forbid sharing, so the 3
+  CurseForge-only jars would be browser downloads. Not built. Also noted: AutoModpack lists 1.19.2 Forge releases
+  (5.0.0-rc.11, 2026-12-24), not evaluated. pack/manifest.json: 402 of 423 mods have a CurseForge source; the other 21
+  are ours or forks, 3 of them published per release_ledger.csv.
+
+- 2026-12-28: AutoModpack audit written up in [automodpack_audit.md](automodpack_audit.md) (owner: AutoModpack for
+  updates, private for now; CurseForge publishing and a built app version later for stable releases).
+
+- 2026-12-28: donor licenses read (jar, Modrinth, license files): an express permission to redistribute only for Ender's
+  Delight (MIT). Vinery forbids hosting elsewhere in so many words; Create (assets), Tempad (non-code), Golden Food,
+  Miner's (both), Roll, Farming for Blockheads and Farmer's Structures are all rights reserved; Via Romana (RSL) bars
+  public hosting; Oceanic Delight says MIT in the jar and ARR on Modrinth. R22 (serve them from the server) stands until
+  the owner says otherwise. CurseForge question drafted: [curseforge_moderator_question.md](curseforge_moderator_question.md).
+- 2026-12-28: AutoModpack rc.11 looks up every jar or zip on Modrinth and CurseForge wherever it sits
+  (`ModpackContentType.needsPlatformLookup`, read, not run), so `upstream/*.jar` with `fallback-downloads = false`
+  downloads donors from the official sites into the client's `upstream/` and the server does not send them. Meets R22
+  without rehosting. In the releases #9 trial.
+- 2026-12-28: starter zip format (ATLauncher source read, not tried): use the MultiMC format (`mmc-pack.json`,
+  `instance.cfg`, `.minecraft/`), not the CurseForge one, which carries no memory or Java settings. `instance.cfg`:
+  `name`, `iconKey` (png at the zip root), `MaxMemAlloc`, `JVMArgs`, `JavaPath`, and commands, which ATLauncher enables
+  without asking (ship none). Imports from a plain URL too, such as a GitHub release asset.
+- 2026-12-28: the zip link must name a fixed release tag or asset: `releases/latest/download/` points at whatever this repository released last.
+- 2026-12-28: R31 needs code (read, not built): the settings store takes its client config list from
+  `pack_config/_player_files.txt` and offers a restore after an update only when `kubejs/pack_version.txt` changes.
+  Without both it saves `options.txt` alone and offers only on a fresh install (`releases #13`).
+- 2026-12-28: plan reviewed for holes (section "Review for holes"); D21 to D27 opened; AI disclosure added to the three project pages and page_format.md.
+- 2026-12-29: D21 to D27 answered (R33 to R39); publishing steps rewritten for static files signed on the owner's machine; Order steps 6 to 10 added.

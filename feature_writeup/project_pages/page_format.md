@@ -11,10 +11,13 @@ Markdown with inline HTML, pasted into CurseForge's Markdown description editor.
 3. Optional: `## Mods that require <name>` (library jars only), a plain bullet list.
 4. Optional: one or two plain paragraphs on how the features are switched (config file, restart rule, the version
    guard for changes that touch another mod's code, how a mod-specific line is marked).
-5. `## At a glance` (owner, 2026-12-01): one bullet per family, in page order, `**Family name:**` and one sentence on
+5. `## AI disclosure` (owner, 2026-12-28; every page): a visible paragraph, never in a spoiler, with the README's meaning:
+   Claude writes most of the code, the author directs, decides and tests, textures are not AI-generated. Check the
+   texture sentence against [sources.csv](../texture_sources/sources.csv) for each mod.
+6. `## At a glance` (owner, 2026-12-01): one bullet per family, in page order, `**Family name:**` and one sentence on
    what that family does to the game. A reader who stops here knows everything the mod touches.
-6. The **feature families** (below), separated by `***`.
-7. Reference sections, in this order and in the same family header style: settings (one spoiler with a table),
+7. The **feature families** (below), separated by `***`.
+8. Reference sections, in this order and in the same family header style: settings (one spoiler with a table),
    Requirements (table), Source, issues and license.
 
 ## Families

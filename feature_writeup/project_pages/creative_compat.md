@@ -24,6 +24,12 @@ Settings are in `config/creativecompat-common.toml`. Changes to vanilla behavior
 
 ***
 
+## <u><strong>AI disclosure</strong></u>
+
+This mod is built with AI. Claude (Anthropic), run through Claude Code, writes most of the code, data and documentation under the author's direction; the author sets the design, makes the decisions and tests in game. Textures are not AI-generated: they are human-made art, or recolors of it.
+
+***
+
 ## At a glance
 
 *   **Walking and movement:** every block has a surface tier that sets your walking speed; crops, vines, webs, snow and leaf piles can be walked through and slow you down; soft blocks sink you in slightly.

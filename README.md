@@ -7,6 +7,13 @@ This repo holds the pack's own source: scripts, data, configs and the custom mod
 resource packs and shaders are not committed; [`pack/MODLIST.md`](pack/MODLIST.md) and
 [`pack/manifest.json`](pack/manifest.json) list every one with version, download link and sha1.
 
+## AI disclosure
+
+This project is built with AI. Claude (Anthropic), run through Claude Code, writes most of the code, scripts, data and
+documentation under the owner's direction; the owner sets the design, makes the decisions and tests in game. Commits
+made with Claude carry a `Co-Authored-By: Claude` line. Textures are not AI-generated: they are human-made art, or
+recolors of it made with the pack's own tools ([texture sources](feature_writeup/texture_sources.md)).
+
 ## What is custom to this pack
 
 ### The Creative mods (`development/`)
@@ -88,8 +95,7 @@ standalone mods.
 - Some third-party mods still contact outside hosts, which see your IP address: Forge's update check
   (`config/fml.toml`), the Distant Horizons auto-updater, Simple Hats seasonal downloads, and the update notices of
   Immersive Engineering and Immersive Portals. Each can be turned off in its config.
-- A server logs each login with the player's IP address, as vanilla does. If its owner configures Lightman's Discord,
-  chat is relayed to Discord.
+- A server logs each login with the player's IP address, as vanilla does.
 
 ## Repository layout
 

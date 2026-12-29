@@ -27,6 +27,12 @@ Settings are in `config/creativecommon-common.toml` (client settings in `creativ
 
 ***
 
+## <u><strong>AI disclosure</strong></u>
+
+This mod is built with AI. Claude (Anthropic), run through Claude Code, writes most of the code, data and documentation under the author's direction; the author sets the design, makes the decisions and tests in game. Textures are not AI-generated: they are human-made art, or recolors of it.
+
+***
+
 ## At a glance
 
 *   **Effects and potions:** Magic Resistance and Wither Immunity, potions for 12 vanilla effects, and config rules that cap, swap, block or recategorize any effect.
