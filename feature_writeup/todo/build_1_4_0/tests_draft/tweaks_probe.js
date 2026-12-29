@@ -260,7 +260,7 @@
 
 	function tries(server, a) {
 		var $Key = Java.loadClass('net.minecraft.resources.ResourceKey'), $Reg = Java.loadClass('net.minecraft.core.Registry'), $Rl = Java.loadClass('net.minecraft.resources.ResourceLocation')
-		var $Opt = Java.loadClass('java.util.Optional'), $PCtx = Java.loadClass('net.minecraft.world.level.levelgen.placement.PlacementContext')
+		var $Streams = Java.loadClass('com.google.common.collect.Streams'), $Opt = Java.loadClass('java.util.Optional'), $PCtx = Java.loadClass('net.minecraft.world.level.levelgen.placement.PlacementContext')
 		var level = zctLevel(server, a[1])
 		if (level == null) throw 'no dimension ' + a[1]
 		var placed = server.registryAccess().registryOrThrow($Reg.PLACED_FEATURE_REGISTRY).get(new $Rl(a[6]))
@@ -281,7 +281,8 @@
 			var spots = [rivers[i % rivers.length]]
 			rules.forEach(rule => {
 				var next = []
-				spots.forEach(s => rule.getPositions(ctx, random, s).forEach(q => next.push(q)))
+				// a stream's own methods are closed to scripts, a static helper reads it; one position is enough for pass or fail
+				spots.forEach(s => { var q = $Streams.findLast(rule.getPositions(ctx, random, s)); if (q.isPresent()) next.push(q.get()) })
 				spots = next
 			})
 			if (spots.length > 0) passed++

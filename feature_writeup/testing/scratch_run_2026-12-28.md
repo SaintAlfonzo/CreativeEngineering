@@ -289,4 +289,9 @@ Fresh worlds, seed 8675309, one server after another: `f2` (stopped, no verdict)
   - CR-122: no Mint, Cherry or Persimmon in the grove, whose ground is snow blocks. CR-129 looks for them in grassy mountains.
   - SQ-FGD-12m: no Cabbage at 13 tries in the dark forest, where other vegetables succeed at 3 to 18 of 100. Colonies: 8 and 24 of 1000 chunks.
   - The Huge Inky Cap found no room in the dark forest (0 of 42 tries; Huge Morel 17, mushroom fields 7): a question for the owner.
+- **F3**: ST-341, WG-42 and CR-128 PASS.
+  - CR-124: every crop line right but turnips on cliffs, 0. BF-FIX (product): `wild/turnips.json` had a floor feature that stone never
+    accepts; it now lays coarse dirt on dirt and gravel on stone, as the beetroots do. CR-130 repeats it on a fresh world (`f4`).
+  - CR-129: Cherry 26867 leaves, Mint 2 plants in the forested highlands and 0 in the highlands (1681 chunks each). Both generate; the row's
+    "more than 0" was too strict for 27 tries. The Mint rate is a question for the owner.
 - `crop_check.py` prints LOW for a crop with none found where 10 or more tries were made.

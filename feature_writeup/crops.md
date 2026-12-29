@@ -744,8 +744,9 @@ in [crops_by_biome.md](crops_by_biome.md). Rates and tiers: [plan_food_farming.m
   (ruling B138) they place where the chunk holds both a river and a jungle biome and the nearest land, by the river
   weather's neighbor search (`seasons/NeighborBiomes`), is a jungle: where the weather is a jungle's (was any jungle
   within 32 blocks). Cold rivers have neither. New chunks only.
-- **Gravel.** Wild cabbage, sea beet and turnip stand on gravel as well as sand and dirt; sugar cane stands on gravel with
-  water beside it. Melons generate on mud.
+- **Gravel.** Wild cabbage, sea beet and turnip stand on gravel as well as sand and dirt, and their patches turn some bare
+  stone into gravel, so they grow on cliffs (CR-124, CR-130). Sugar cane stands on gravel with water beside it. Melons
+  generate on mud.
 - **Mini pumpkin** patches lie beside pumpkins, 1 in 100 chunks.
 
 **Cold wet biomes (for cranberries):** Terralith Caldera (crater lake, tagged wet), Cloud Forest (misty mountain forest),

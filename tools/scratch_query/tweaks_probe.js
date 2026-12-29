@@ -236,29 +236,31 @@
 	}
 
 	function vista(p) {
-		var level = p.level, best = null, at = p.blockPosition(), $Ctx = Java.loadClass('net.minecraft.world.level.ClipContext')
+		var level = p.level, best = null, at = p.blockPosition()
 		var biome = String(level.getBiome(at).unwrapKey().get().location())
 		for (var dx = -24; dx <= 24; dx += 12) for (var dz = -24; dz <= 24; dz += 12) for (var y = 40; y <= 100; y += 12) {
 			var pos = new $TPos(at.getX() + dx, y, at.getZ() + dz)
 			if (!level.isLoaded(pos) || !level.getBlockState(pos).isAir() || String(level.getBiome(pos).unwrapKey().get().location()) != biome) continue
 			var eye = new $TVec(pos.getX() + 0.5, y + 0.5, pos.getZ() + 0.5)
 			for (var yaw = 0; yaw < 360; yaw += 15) {
-				var a = yaw * Math.PI / 180, far = 0
-				// 24 + 100 blocks stay inside the 8 loaded chunks
-				var to = eye.add(-Math.sin(a) * 100, -8, Math.cos(a) * 100)
-				var hit = level.clip(new $Ctx(eye, to, $Ctx.Block.VISUAL, $Ctx.Fluid.NONE, p))
-				far = hit.getLocation().distanceTo(eye)
+				// own steps instead of level.clip: a clip called from here ran on without an end and generated chunks
+				var a = yaw * Math.PI / 180, sx = -Math.sin(a) * 2, sz = Math.cos(a) * 2, far = 0
+				for (var n = 1; n <= 50; n++) {
+					var at2 = new $TPos(Math.floor(pos.getX() + 0.5 + sx * n), Math.floor(y + 0.5 - 0.16 * n), Math.floor(pos.getZ() + 0.5 + sz * n))
+					if (!level.isLoaded(at2) || !level.getBlockState(at2).isAir()) break
+					far = n * 2
+				}
 				if (best == null || far > best.far) best = { far: far, eye: eye, yaw: yaw }
 			}
 		}
 		if (best == null) { out('vista none biome=' + biome); return }
-		p.teleportTo(level, best.eye.x(), best.eye.y() - 1.62, best.eye.z(), best.yaw, 2)
+		p.server.runCommandSilent('execute as ' + p.getGameProfile().getName() + ' at @s run tp @s ' + best.eye.x() + ' ' + (best.eye.y() - 1.62).toFixed(2) + ' ' + best.eye.z() + ' ' + best.yaw + ' 2')
 		out('vista biome=' + biome + ' free=' + best.far.toFixed(0) + ' at=' + best.eye.x() + ',' + (best.eye.y() - 1.62).toFixed(2) + ',' + best.eye.z() + ' yaw=' + best.yaw)
 	}
 
 	function tries(server, a) {
 		var $Key = Java.loadClass('net.minecraft.resources.ResourceKey'), $Reg = Java.loadClass('net.minecraft.core.Registry'), $Rl = Java.loadClass('net.minecraft.resources.ResourceLocation')
-		var $Opt = Java.loadClass('java.util.Optional'), $PCtx = Java.loadClass('net.minecraft.world.level.levelgen.placement.PlacementContext')
+		var $Streams = Java.loadClass('com.google.common.collect.Streams'), $Opt = Java.loadClass('java.util.Optional'), $PCtx = Java.loadClass('net.minecraft.world.level.levelgen.placement.PlacementContext')
 		var level = zctLevel(server, a[1])
 		if (level == null) throw 'no dimension ' + a[1]
 		var placed = server.registryAccess().registryOrThrow($Reg.PLACED_FEATURE_REGISTRY).get(new $Rl(a[6]))
@@ -279,7 +281,8 @@
 			var spots = [rivers[i % rivers.length]]
 			rules.forEach(rule => {
 				var next = []
-				spots.forEach(s => rule.getPositions(ctx, random, s).forEach(q => next.push(q)))
+				// a stream's own methods are closed to scripts, a static helper reads it; one position is enough for pass or fail
+				spots.forEach(s => { var q = $Streams.findLast(rule.getPositions(ctx, random, s)); if (q.isPresent()) next.push(q.get()) })
 				spots = next
 			})
 			if (spots.length > 0) passed++

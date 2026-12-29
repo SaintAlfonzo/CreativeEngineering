@@ -147,6 +147,27 @@ shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^
 shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/forested_highlands" '^vinery:cherry_leaves$' --box 1380 1180 2020 1820 --json s.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("s.json"))[sys.argv[1]]; ok=n>=int(sys.argv[2]); print(sys.argv[3], n, "OK" if ok else "BAD"); sys.exit(not ok)' 'total' 1 'forested highlands cherry'
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
 
+## CR-130 | Turnips grow on stone cliffs, on the gravel their patch makes, as sea beets do
+@group B, fresh world with zztest dimensions
+@commands Chunky radius 320 in granite cliffs; the turnips counted, with the ground beside them
+@pass both counts above 0
+@fails creativedelight:wild/turnips floor_feature (one half coarse dirt on soil, one half gravel on stone)
+@from CR-124 of this run: no turnip in 1681 chunks of granite cliffs, where 22 chunks had sea beets
+@code kubejs/data/creativedelight/worldgen/configured_feature/wild/turnips.json
+> chunky cancel
+> gamerule doMobSpawning false
+> chunky world zztest:granite_cliffs
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:granite_cliffs 3600
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/granite_cliffs" '^veggiesdelight:wild_turnips$' --box 1380 1180 2020 1820 --json s.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("s.json"))[sys.argv[1]]; ok=n>=int(sys.argv[2]); print(sys.argv[3], n, "OK" if ok else "BAD"); sys.exit(not ok)' 'total' 1 'cliff turnips'
+shell python3 "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/granite_cliffs" '^veggiesdelight:wild_turnips$' --box 1380 1180 2020 1820 --near '^minecraft:gravel$' --json s.json > /dev/null && python3 -c 'import json,sys; n=json.load(open("s.json"))[sys.argv[1]]; ok=n>=int(sys.argv[2]); print(sys.argv[3], n, "OK" if ok else "BAD"); sys.exit(not ok)' 'near_^minecraft:gravel$' 1 'cliff turnips on gravel'
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
 @@section 2
 @@title 1.4.0 step 6 part 1: Frostfire Caves without soul fire
 @@family server/worldgen/features
